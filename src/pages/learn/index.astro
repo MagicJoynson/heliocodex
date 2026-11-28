@@ -12,7 +12,7 @@ const inStrand = (id: string) => lessons.filter((l) => l.data.strand === id);
 const words = (s: string) => (s.match(/\S+/g) ?? []).length;
 const minutes = (l: Lesson, level: string) => {
   const lv = l.levels.find((x) => levelOf(x) === level);
-  return lv ? Math.max(1, Math.round(words((lv.body ?? '').replace(/<[^>]+>/g, ' ')) / 220)) : 0;
+  return lv ? Math.max(1, Math.round(words((lv.body ?? '').replace(/<[^>]+>/g, ' ')) / 200)) : 0;
 };
 const levelsOf = (l: Lesson) => LEVEL_ORDER.filter((k) => l.levels.some((x) => levelOf(x) === k));
 const hasLevel = (k: string) => lessons.filter((l) => levelsOf(l).includes(k)).length;
@@ -123,8 +123,16 @@ const START_PIC = { src: '/img/learn/earth-blue-marble-apollo-17.jpg', width: 11
                 <a href={`/learn/${l.id}`}>
                   <span class="c-pic">{i === 0 && t ? <img src={t.src} class:list={[{ face: t.face }]} alt="" width="160" height="100" loading="lazy" decoding="async" /> : null}</span>
                   <span class="c-words">
-                    <span class="c-title">{i === 0 && <span class="c-first">Begin · </span>}{l.data.title}</span>
-                    <span class="c-line">{l.data.summary}</span>
+                    {i === 0 && l.data.title.toLowerCase() === s.name.toLowerCase() ? (
+                      <>
+                        <span class="c-title"><span class="c-first">Begin · </span><span class="vh">{l.data.title}. </span>{l.data.summary}</span>
+                      </>
+                    ) : (
+                      <>
+                        <span class="c-title">{i === 0 && <span class="c-first">Begin · </span>}{l.data.title}</span>
+                        <span class="c-line">{l.data.summary}</span>
+                      </>
+                    )}
                     <span class="c-meta"><span class="dp-bars" aria-hidden="true">{LEVEL_ORDER.map((k) => <i class:list={{ on: levelsOf(l).includes(k) }} />)}</span><span>{levelsOf(l).length} depths</span><span class="sep" aria-hidden="true">·</span><span>{minutes(l, 'first-look')} min first look</span></span>
                   </span>
                 </a>
@@ -210,7 +218,7 @@ const START_PIC = { src: '/img/learn/earth-blue-marble-apollo-17.jpg', width: 11
   .c-title { font: 400 1.25rem/1.2 var(--r-serif); }
   .c-first { font: 400 .82rem/1 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
   .rows a:hover .c-title { color: var(--accent); }
-  .c-line { font: 300 1rem/1.45 var(--r-serif); color: var(--ink-soft); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .c-line { font: 300 1rem/1.45 var(--r-serif); color: var(--ink-soft); }
   .c-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .6rem; font: 400 .82rem/1.6 var(--r-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-faint); }
   .c-meta .dp-bars { margin-right: .3rem; }
   .all { margin: .4rem 0 0; padding-top: .6rem; border-top: 1px solid var(--rule); font: 400 .86rem/1.3 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; }
