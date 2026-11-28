@@ -1,15 +1,15 @@
 ---
 import { PLANNED_LESSONS } from '../../data/plan';
 import Reading from '../../layouts/Reading.astro';
+import tones from '../../data/image-tones.json';
 import { PACKS, packLessons } from '../../lib/learn/packs';
-import { PLACES, IDEAS, SUBJECT_ORDER, TICKS, along, thumb } from '../../lib/learn/map';
+import { PLACES, SUBJECT_ORDER, along, thumb } from '../../lib/learn/map';
 import { allLessons, allTerms, allFacts, STRAND_NAMES, LEVEL_NAMES, LEVEL_ORDER, levelOf, type Lesson } from '../../lib/v2/margin/content';
 
 const [lessons, terms, facts] = await Promise.all([allLessons(), allTerms(), allFacts()]);
 const byId = new Map(lessons.map((l) => [l.id, l]));
 const inStrand = (id: string) => lessons.filter((l) => l.data.strand === id);
 const words = (s: string) => (s.match(/\S+/g) ?? []).length;
-/** Reading time of one level, in whole minutes (about 220 words a minute, markup and all counted loosely). */
 const minutes = (l: Lesson, level: string) => {
   const lv = l.levels.find((x) => levelOf(x) === level);
   return lv ? Math.max(1, Math.round(words((lv.body ?? '').replace(/<[^>]+>/g, ' ')) / 220)) : 0;
@@ -18,9 +18,24 @@ const levelsOf = (l: Lesson) => LEVEL_ORDER.filter((k) => l.levels.some((x) => l
 const hasLevel = (k: string) => lessons.filter((l) => levelsOf(l).includes(k)).length;
 const packMinutes = (ids: string[]) => ids.reduce((n, id) => { const l = byId.get(id); return n + (l ? minutes(l, 'first-look') : 0); }, 0);
 
+// each lesson gets a picture of its own where it has one: the first good photograph no other lesson on this page has taken
+const lit = tones as Record<string, number>;
+const taken = new Set<string>();
+const pic = (l: Lesson) => {
+  const found: string[] = [];
+  for (const lv of l.levels) for (const m of (lv.body ?? '').matchAll(/src="(\/img\/learn\/(?!charts\/)[^"]+\.(?:jpg|png|webp))"/g)) found.push(m[1]);
+  const own = found.find((x) => (lit[x] ?? 1) >= 0.08 && !taken.has(x));
+  if (own) { taken.add(own); return { src: own, face: false }; }
+  const t = thumb(l);
+  if (t) taken.add(t.src);
+  return t;
+};
+
+const SHOWN = 2;
 const subjects = SUBJECT_ORDER.filter((id) => inStrand(id).length).map((id) => {
   const place = PLACES.find((p) => p.strand === id);
-  return { id, name: STRAND_NAMES[id], list: inStrand(id), place, more: (PLANNED_LESSONS[id]?.length ?? 0) > 0, a: place ? along(place.from) : 0, b: place ? along(place.to) : 0 };
+  const list = inStrand(id);
+  return { id, name: STRAND_NAMES[id], list, shown: list.slice(0, SHOWN).map((l) => ({ l, t: pic(l) })), place, more: (PLANNED_LESSONS[id]?.length ?? 0) > 0, a: place ? along(place.from) : 0, b: place ? along(place.to) : 0 };
 });
 const places = subjects.filter((s) => s.place);
 const ideas = subjects.filter((s) => !s.place);
@@ -28,30 +43,31 @@ const tint = (t: number) => `color-mix(in oklab, #f0c27a, #8eaeff ${Math.round(t
 const first = PACKS[0];
 const routes = PACKS.slice(1);
 const n = lessons.length;
+const deeper = lessons.filter((l) => levelsOf(l).includes('the-physics') || levelsOf(l).includes('the-frontier'));
+const START_PIC = { src: '/img/learn/earth-blue-marble-apollo-17.jpg', width: 1100, height: 1100 };
 ---
-<Reading title="Lessons" path="/learn" description={`Every lesson on Heliocodex in one place: ${n} lessons on ${subjects.length} subjects, from the ground under your feet to the oldest light, each written at up to four depths.`}>
+<Reading title="Lessons" path="/learn" description={`${n} lessons on ${subjects.length} subjects, from the ground under your feet to the oldest light, each written at up to four depths.`}>
   <header class="reading-head with-pic" style="--pic: url(/img/learn/orion-nebula-hubble.jpg)">
     <p class="label">Learn</p>
     <h1>Every lesson, in one place</h1>
-    <p class="lead">{n} lessons on {subjects.length} subjects, from the ground under your feet to the oldest light. Each one is written at more than one depth, so you can stop at the idea or go on to the numbers and the equations.</p>
+    <p class="lead">{n} lessons on {subjects.length} subjects, from the ground under your feet to the oldest light. Each is written at more than one depth, so you can stop at the idea or go on to the numbers and the equations.</p>
   </header>
 
   <section class="depths" aria-labelledby="depth-h">
     <h2 id="depth-h" class="vh">The four depths</h2>
     <ol>
       {LEVEL_ORDER.map((k, i) => (
-        <li style={`--s:${i + 1}`}>
+        <li>
           <span class="dp-bars" aria-hidden="true">{LEVEL_ORDER.map((_, j) => <i class:list={{ on: j <= i }} />)}</span>
           <span class="dp-name">{LEVEL_NAMES[k].name}</span>
           <span class="dp-about">{LEVEL_NAMES[k].reader}</span>
-          <span class="dp-n">{hasLevel(k) === n ? 'Every lesson' : `${hasLevel(k)} lessons`}</span>
         </li>
       ))}
     </ol>
   </section>
 
   <section class="start" aria-labelledby="start-h">
-    <a class="start-pic" href={`/learn/packs/${first.id}`} tabindex="-1" aria-hidden="true"><img src={first.photo.src} alt="" width={first.photo.width} height={first.photo.height} /></a>
+    <a class="start-pic" href={`/learn/packs/${first.id}`} tabindex="-1" aria-hidden="true"><img src={START_PIC.src} alt="" width={START_PIC.width} height={START_PIC.height} /></a>
     <div class="start-words">
       <p class="label">New here? Start here</p>
       <h2 id="start-h">{first.name}</h2>
@@ -66,7 +82,7 @@ const n = lessons.length;
   <section class="routes" aria-labelledby="routes-h">
     <div class="sec-head">
       <h2 id="routes-h">Routes through the lessons</h2>
-      <p>Each route gathers one subject from every part of the site and puts the lessons in the order that makes them easiest to follow. Times are for the first look of each lesson.</p>
+      <p>One subject gathered from every part of the site, in the order that makes it easiest to follow.</p>
     </div>
     <ul>
       {routes.map((p) => {
@@ -76,7 +92,6 @@ const n = lessons.length;
             <a href={`/learn/packs/${p.id}`}>
               <span class="r-disc"><img src={p.photo.src} alt="" width="64" height="64" loading="lazy" decoding="async" /></span>
               <span class="r-name">{p.name}</span>
-              <span class="r-blurb">{p.blurb}</span>
               <span class="r-meta">{ids.length} lessons · about {packMinutes(ids)} min</span>
             </a>
           </li>
@@ -85,37 +100,14 @@ const n = lessons.length;
     </ul>
   </section>
 
-  <div class="catalogue" id="all">
-    <div class="sec-head full">
-      <h2 id="all-h">All the lessons</h2>
-      <p>Subjects run from near to far, by how long their light takes to reach you, then the ideas that run through all of it. Inside a subject the lessons are in the order to read them.</p>
+  <section class="catalogue" aria-labelledby="all-h">
+    <div class="sec-head">
+      <h2 id="all-h">By subject</h2>
+      <p>Near to far, by how long their light takes to reach you. Each shows where to begin; the link opens every lesson on it.</p>
     </div>
-
-    <div class="tools" role="search">
-      <label class="f-text"><span class="vh">Find a lesson by name</span><input id="f-q" type="search" placeholder="Find a lesson, e.g. “black hole”" autocomplete="off" /></label>
-      <div class="f-levels" role="group" aria-label="Show only lessons that go as deep as">
-        <span class="f-lab">Goes as deep as</span>
-        {LEVEL_ORDER.slice(1).map((k) => <button type="button" data-level={k} aria-pressed="false">{LEVEL_NAMES[k].name}</button>)}
-      </div>
-      <p class="f-count" id="f-count" role="status" aria-live="polite"></p>
-      <button type="button" class="f-clear" id="f-clear">Clear</button>
-    </div>
-
-    <nav class="rail" aria-label="Subjects">
-      <p class="label">Near to far</p>
-      <ol>
-        {places.map((s) => <li><a href={`#s-${s.id}`}><span>{s.name}</span><b>{s.list.length}</b></a></li>)}
-      </ol>
-      <p class="label">Ideas that run through all of it</p>
-      <ol>
-        {ideas.map((s) => <li><a href={`#s-${s.id}`}><span>{s.name}</span><b>{s.list.length}</b></a></li>)}
-      </ol>
-    </nav>
-
-    <div class="list">
+    <div class="grid">
       {subjects.map((s, si) => (
-        <section class="subject" id={`s-${s.id}`} aria-labelledby={`h-${s.id}`} data-subject>
-          {si === places.length && <p class="group-label label">Ideas that run through all of it</p>}
+        <section class="subject" id={`s-${s.id}`} aria-labelledby={`h-${s.id}`}>
           <header>
             <h3 id={`h-${s.id}`}><a href={`/learn/subject/${s.id}`}>{s.name}</a>{s.more && <span class="outline-n" aria-hidden="true"></span>}</h3>
             {s.place ? (
@@ -126,211 +118,128 @@ const n = lessons.length;
             ) : <p class="reach">Runs through every place</p>}
           </header>
           <ol class="rows">
-            {s.list.map((l, i) => {
-              const t = thumb(l);
-              const lv = levelsOf(l);
-              return (
-                <li data-lesson data-levels={lv.join(' ')} data-text={`${l.data.title} ${l.data.summary}`.toLowerCase()}>
-                  <a href={`/learn/${l.id}`}>
-                    <span class="c-pic">{t ? <img src={t.src} class:list={[{ face: t.face }]} alt="" width="160" height="100" loading="lazy" decoding="async" /> : null}</span>
-                    <span class="c-words">
-                      <span class="c-title">{l.data.title}</span>
-                      <span class="c-line">{l.data.summary}</span>
-                      <span class="c-meta">
-                        <span class="dp-bars" aria-hidden="true">{LEVEL_ORDER.map((k) => <i class:list={{ on: lv.includes(k) }} />)}</span>
-                        <span class="dn"><span class="vh">Depths: </span>{lv.map((k) => LEVEL_NAMES[k].name).join(', ')}</span><span class="dc">{lv.length} depths</span><span class="sep" aria-hidden="true"> · </span><span class="mins">{minutes(l, 'first-look')} min first look</span>
-                      </span>
-                    </span>
-                  </a>
-                </li>
-              );
-            })}
+            {s.shown.map(({ l, t }, i) => (
+              <li class:list={{ extra: i >= 2, lead: i === 0 }}>
+                <a href={`/learn/${l.id}`}>
+                  <span class="c-pic">{i === 0 && t ? <img src={t.src} class:list={[{ face: t.face }]} alt="" width="160" height="100" loading="lazy" decoding="async" /> : null}</span>
+                  <span class="c-words">
+                    <span class="c-title">{i === 0 && <span class="c-first">Begin · </span>}{l.data.title}</span>
+                    <span class="c-line">{l.data.summary}</span>
+                    <span class="c-meta"><span class="dp-bars" aria-hidden="true">{LEVEL_ORDER.map((k) => <i class:list={{ on: levelsOf(l).includes(k) }} />)}</span><span>{levelsOf(l).length} depths</span><span class="sep" aria-hidden="true">·</span><span>{minutes(l, 'first-look')} min first look</span></span>
+                  </span>
+                </a>
+              </li>
+            ))}
           </ol>
-          {s.more && <p class="more">More lessons on this subject are on the way.</p>}
+          <p class="all"><a href={`/learn/subject/${s.id}`}>{s.list.length > SHOWN ? `All ${s.list.length} lessons` : `The ${s.list.length === 1 ? 'lesson' : `${s.list.length} lessons`} in order`}<span aria-hidden="true"> →</span></a></p>
         </section>
       ))}
-      <p class="none" id="f-none" hidden>No lesson matches. Try a shorter word, or clear the filters.</p>
-      <p class="look"><a href="/glossary">Glossary</a>, {terms.length} words in one plain sentence each. <a href="/learn/facts">Facts</a>, {facts.length} short ones with a number and where it comes from.</p>
     </div>
-  </div>
-</Reading>
+  </section>
 
-<script>
-  // Narrow the list by name and depth. The full list is always in the page, so nothing here is needed to read it, and nothing is stored.
-  const q = document.getElementById('f-q') as HTMLInputElement | null;
-  const count = document.getElementById('f-count');
-  const none = document.getElementById('f-none');
-  const clear = document.getElementById('f-clear');
-  const rows = [...document.querySelectorAll<HTMLElement>('[data-lesson]')];
-  const subjects = [...document.querySelectorAll<HTMLElement>('[data-subject]')];
-  const btns = [...document.querySelectorAll<HTMLButtonElement>('.f-levels button')];
-  const rail = [...document.querySelectorAll<HTMLAnchorElement>('.rail a')];
-  function apply() {
-    const text = (q?.value ?? '').trim().toLowerCase();
-    const need = btns.filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.dataset.level!);
-    let shown = 0;
-    for (const r of rows) {
-      const ok = (!text || r.dataset.text!.includes(text)) && need.every((k) => r.dataset.levels!.split(' ').includes(k));
-      r.hidden = !ok;
-      if (ok) shown++;
-    }
-    for (const s of subjects) {
-      const any = s.querySelector('[data-lesson]:not([hidden])') != null;
-      s.hidden = !any;
-      s.querySelector<HTMLElement>('.more')!?.toggleAttribute('hidden', !!(text || need.length));
-      const a = rail.find((x) => x.getAttribute('href') === '#' + s.id);
-      a?.parentElement?.toggleAttribute('hidden', !any);
-    }
-    if (none) none.hidden = shown > 0;
-    const on = !!(text || need.length);
-    clear?.toggleAttribute('data-on', on);
-    if (count) count.textContent = text || need.length ? `Showing ${shown} of ${rows.length} lessons` : '';
-  }
-  q?.addEventListener('input', apply);
-  clear?.addEventListener('click', () => { if (q) q.value = ''; btns.forEach((b) => b.setAttribute('aria-pressed', 'false')); apply(); q?.focus(); });
-  btns.forEach((b) => b.addEventListener('click', () => { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); apply(); }));
-  document.body.classList.add('js');
-  // the subject you are reading is marked on the rail
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((es) => {
-      for (const e of es) if (e.isIntersecting) rail.forEach((a) => a.classList.toggle('here', a.getAttribute('href') === '#' + (e.target as HTMLElement).id));
-    }, { rootMargin: '-20% 0px -70% 0px' });
-    subjects.forEach((s) => io.observe(s));
-  }
-</script>
+  <section class="deeper" aria-labelledby="deep-h">
+    <div class="sec-head">
+      <h2 id="deep-h">For the equations</h2>
+      <p>{deeper.length} lessons go on to a depth with the physics worked through, and a few to what is still argued over.</p>
+    </div>
+    <ul>{deeper.map((l) => <li><a href={`/learn/${l.id}`}>{l.data.title}</a></li>)}</ul>
+    <p class="look"><a href="/glossary">Glossary</a>, {terms.length} words in one plain sentence each. <a href="/learn/facts">Facts</a>, {facts.length} short ones with a number and where it comes from.</p>
+  </section>
+</Reading>
 
 <style>
   h2 { font: 400 clamp(1.6rem, 2.6vw, 2.1rem)/1.12 var(--r-serif); letter-spacing: -.01em; margin: 0; }
   .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .sec-head { display: grid; gap: .6rem; margin-bottom: 1.6rem; max-width: 44rem; }
-  .sec-head p { font: 300 1.02rem/1.5 var(--r-serif); color: var(--ink-faint); margin: 0; }
+  .sec-head { display: grid; gap: .6rem; margin-bottom: 1.8rem; max-width: 44rem; }
+  .sec-head p { font: 300 1.05rem/1.5 var(--r-serif); color: var(--ink-faint); margin: 0; }
 
   /* the four depths, set out once as a key: more bars lit, more depth */
-  .depths ol { list-style: none; margin: 0 0 2.4rem; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 2rem; border-top: 1px solid var(--rule); }
-  .depths li { display: grid; gap: .3rem; padding: 1.1rem 0 .4rem; align-content: start; }
+  .depths ol { list-style: none; margin: 0 0 2.2rem; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 2rem; border-top: 1px solid var(--rule); }
+  .depths li { display: grid; gap: .3rem; padding: 1.2rem 0 .4rem; align-content: start; }
   .dp-bars { display: inline-flex; gap: 3px; align-items: flex-end; height: 14px; }
   .dp-bars i { display: block; width: 5px; height: 6px; background: rgba(236,231,220,.18); border-radius: 1px; }
   .dp-bars i:nth-child(2) { height: 8px; } .dp-bars i:nth-child(3) { height: 11px; } .dp-bars i:nth-child(4) { height: 14px; }
   .dp-bars i.on { background: var(--accent); }
-  .dp-name { font: 400 1.2rem/1.2 var(--r-serif); margin-top: .3rem; }
-  .dp-about { font: 300 .98rem/1.4 var(--r-serif); color: var(--ink-soft); }
-  .dp-n { font: 400 .82rem/1.4 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+  .dp-name { font: 400 1.22rem/1.2 var(--r-serif); margin-top: .3rem; }
+  .dp-about { font: 300 1rem/1.4 var(--r-serif); color: var(--ink-soft); }
 
-  .start { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: 2rem 3.5rem; align-items: center; padding: 2.2rem 0 2.6rem; border-top: 1px solid var(--rule); }
+  .start { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: 2rem 3.5rem; align-items: center; padding: 2.2rem 0 2.4rem; border-top: 1px solid var(--rule); }
   .start-pic { display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 4px; background: #000; }
   .start-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .start h2 { font: 300 clamp(2rem, 3.4vw, 2.8rem)/1.05 var(--r-serif); letter-spacing: -.015em; margin: .7rem 0 .9rem; }
   .start-line { font: 300 1.12rem/1.6 var(--r-serif); color: var(--ink-soft); margin: 0; }
-  .start-go { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; margin: 1.5rem 0 0; font: 400 .82rem/1.3 var(--r-mono); letter-spacing: .12em; text-transform: uppercase; }
+  .start-go { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; margin: 1.6rem 0 0; font: 400 .82rem/1.3 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; }
   .start-btn { padding: 15px 22px; border-radius: 999px; background: var(--accent); color: #160f05 !important; text-decoration: none; }
   .start-btn:hover { background: #f3d4a2; }
   .start-link { text-decoration: none; border-bottom: 1px solid rgba(233,196,138,.5); padding: 10px 0 3px; }
 
   /* routes: a plain ruled list in two columns, a small round photograph leading each */
-  .routes { padding: 2.4rem 0 1rem; border-top: 1px solid var(--rule); }
-  .routes ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 3rem; }
-  .routes a { display: grid; grid-template-columns: 4rem minmax(0, 1fr); grid-template-areas: 'disc name' 'disc blurb' 'disc meta'; gap: .15rem 1.2rem; padding: 1.1rem 0 1.2rem; border-top: 1px solid var(--rule); text-decoration: none; color: var(--ink); align-content: start; }
-  .r-disc { grid-area: disc; width: 4rem; height: 4rem; border-radius: 50%; overflow: hidden; background: #000; box-shadow: 0 0 0 1px var(--rule); align-self: start; }
+  .routes { padding: 2.4rem 0 2.4rem; border-top: 1px solid var(--rule); }
+  .routes ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 3.5rem; }
+  .routes a { display: grid; grid-template-columns: 3.6rem minmax(0, 1fr); grid-template-areas: 'disc name' 'disc meta'; gap: .15rem 1.2rem; align-items: center; padding: 1rem 0; border-top: 1px solid var(--rule); text-decoration: none; color: var(--ink); }
+  .r-disc { grid-area: disc; width: 3.6rem; height: 3.6rem; border-radius: 50%; overflow: hidden; background: #000; box-shadow: 0 0 0 1px var(--rule); }
   .r-disc img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .r-name { grid-area: name; font: 400 1.22rem/1.25 var(--r-serif); }
-  .r-blurb { grid-area: blurb; font: 300 .96rem/1.45 var(--r-serif); color: var(--ink-faint); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .r-meta { grid-area: meta; font: 400 .82rem/1.5 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); margin-top: .2rem; }
+  .r-name { grid-area: name; font: 400 1.25rem/1.25 var(--r-serif); align-self: end; }
+  .r-meta { grid-area: meta; font: 400 .82rem/1.5 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); align-self: start; }
   .routes a:hover .r-name { color: var(--accent); }
   .routes a:hover .r-disc { box-shadow: 0 0 0 1px var(--accent), 0 0 20px rgba(233,196,138,.25); }
 
-  /* the catalogue: a rail of subjects on the left that stays with you, every lesson on the right */
-  .catalogue { display: grid; grid-template-columns: 15rem minmax(0, 1fr); grid-template-areas: 'head head' 'tools tools' 'rail list'; gap: 0 3.5rem; padding-top: 2.6rem; border-top: 1px solid var(--rule); margin-top: 1.2rem; scroll-margin-top: 4rem; }
-  .sec-head.full { grid-area: head; max-width: 44rem; }
-  .tools { grid-area: tools; display: flex; flex-wrap: wrap; gap: .9rem 1.6rem; align-items: center; padding: 0 0 1.4rem; margin-bottom: .4rem; border-bottom: 1px solid var(--rule); }
-  .f-text input { width: min(22rem, 80vw); font: 300 1rem/1.2 var(--r-serif); color: var(--ink); background: rgba(236,231,220,.05); border: 1px solid var(--rule); border-radius: 999px; padding: .7rem 1.1rem; }
-  .f-text input::placeholder { color: var(--ink-faint); }
-  .f-text input:focus-visible, .f-levels button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .f-levels { display: none; flex-wrap: wrap; gap: .5rem; align-items: center; }
-  :global(body.js) .f-levels { display: flex; }
-  .f-lab { font: 400 .82rem/1 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); margin-right: .3rem; }
-  .f-levels button { font: 400 1rem/1 var(--r-serif); color: var(--ink-soft); background: none; border: 1px solid var(--rule); border-radius: 999px; padding: .55rem .95rem; cursor: pointer; }
-  .f-levels button[aria-pressed='true'] { background: var(--accent); color: #160f05; border-color: var(--accent); }
-  .f-count { font: 400 .82rem/1.4 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0; min-height: 1em; }
-  .f-text, .f-clear { display: none; }
-  :global(body.js) .f-text { display: block; }
-  :global(body.js) .f-clear[data-on] { display: inline-block; }
-  .f-clear { font: 400 .82rem/1 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); background: none; border: 0; border-bottom: 1px solid rgba(233,196,138,.5); padding: .5rem 0 .3rem; cursor: pointer; }
-  .f-clear:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .tools { }
-  .rail { grid-area: rail; align-self: start; position: sticky; top: calc(var(--header-h, 56px) + 1.2rem); max-height: calc(100vh - var(--header-h, 56px) - 2.4rem); overflow: auto; padding: .6rem 0 1rem; }
-  .rail ol { list-style: none; margin: .6rem 0 1.6rem; padding: 0; }
-  .rail a { display: flex; justify-content: space-between; gap: .8rem; align-items: baseline; padding: .42rem 0 .42rem .9rem; border-left: 1px solid var(--rule); text-decoration: none; font: 300 .98rem/1.3 var(--r-serif); color: var(--ink-soft); }
-  .rail a b { font: 400 .82rem/1 var(--r-mono); color: var(--ink-faint); }
-  .rail a:hover, .rail a.here { color: var(--accent); border-left-color: var(--accent); }
-  .look { font: 300 1rem/1.6 var(--r-serif); color: var(--ink-faint); margin: 1rem 0 0; padding-top: 1.6rem; border-top: 1px solid var(--rule); }
-
-  .list { grid-area: list; min-width: 0; }
-  .subject { padding: 0 0 2.6rem; scroll-margin-top: 5rem; }
-  .group-label { padding: 1.4rem 0 1.6rem; margin-top: .6rem; border-top: 1px solid var(--rule); }
-  .subject header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem 1.5rem; padding-bottom: .9rem; }
-  .subject h3 { font: 400 clamp(1.5rem, 2.2vw, 1.85rem)/1.15 var(--r-serif); letter-spacing: -.01em; margin: 0; }
+  /* by subject: two columns of ruled sections, each showing where to begin and a way into the rest */
+  .catalogue { padding: 2.8rem 0 1rem; border-top: 1px solid var(--rule); }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 4rem; grid-auto-flow: row dense; }
+  .subject { padding: 1.3rem 0 1.8rem; border-top: 1px solid var(--rule); scroll-margin-top: 5rem; }
+  .subject header { display: grid; gap: .4rem; padding-bottom: .9rem; }
+  .subject h3 { font: 400 clamp(1.55rem, 2.2vw, 1.9rem)/1.15 var(--r-serif); letter-spacing: -.01em; margin: 0; }
   .subject h3 a { text-decoration: none; }
-  .subject h3 a::after { content: ' →'; color: var(--accent); }
-  .reach { display: flex; align-items: center; gap: .8rem; font: 400 .82rem/1.4 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); margin: 0; }
+  .subject h3 a:hover { color: var(--accent); }
+  .reach { display: flex; align-items: center; gap: .8rem; font: 400 .82rem/1.4 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); margin: 0; }
   .mini { position: relative; width: 6.5rem; height: 12px; flex: none; }
   .mini::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--rule); }
   .mini-bar { position: absolute; top: 50%; left: calc(var(--a) * 100%); width: max(calc((var(--b) - var(--a)) * 100%), 8px); height: 5px; margin-top: -2.5px; border-radius: 3px; background: var(--tint); box-shadow: 0 0 10px color-mix(in srgb, var(--tint) 45%, transparent); }
   .mini-bar.dot { width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; }
   .rows { list-style: none; margin: 0; padding: 0; }
   .rows li { border-top: 1px solid var(--rule); }
-  .rows li[hidden], .subject[hidden], .rail li[hidden] { display: none; }
-  .rows a { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1.2rem; align-items: center; padding: .7rem 0; color: var(--ink); text-decoration: none; }
-  .c-pic { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #000; border-radius: 3px; }
+  .rows a { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 1.2rem; align-items: center; padding: .8rem 0; color: var(--ink); text-decoration: none; }
+  .c-pic { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #000; border-radius: 3px; }
   .c-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
   .c-pic img.face { object-fit: contain; transform: scale(.82); }
+  .rows li:not(.lead) a { grid-template-columns: minmax(0, 1fr); padding: .6rem 0; }
+  .rows li:not(.lead) .c-pic, .rows li:not(.lead) .c-line { display: none; }
   .rows a:hover .c-pic img:not(.face) { transform: scale(1.04); }
-  .c-words { display: grid; gap: .3rem; }
-  .c-title { font: 400 1.28rem/1.2 var(--r-serif); }
+  .c-words { display: grid; gap: .35rem; }
+  .c-title { font: 400 1.25rem/1.2 var(--r-serif); }
+  .c-first { font: 400 .82rem/1 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
   .rows a:hover .c-title { color: var(--accent); }
-  .c-line { font: 300 1rem/1.45 var(--r-serif); color: var(--ink-soft); }
-  .c-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .5rem; font: 400 .82rem/1.6 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); }
+  .c-line { font: 300 1rem/1.45 var(--r-serif); color: var(--ink-soft); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .c-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .6rem; font: 400 .82rem/1.6 var(--r-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-faint); }
   .c-meta .dp-bars { margin-right: .3rem; }
-  .dc { display: none; }
-  .more { display: flex; align-items: center; font: 300 .98rem/1.4 var(--r-serif); color: var(--ink-faint); margin: .9rem 0 0; padding-top: .9rem; border-top: 1px dashed rgba(233,196,138,.35); }
-  .more .outline-n { margin: 0 .6rem 0 0; }
-  .none { font: 300 1.1rem/1.5 var(--r-serif); color: var(--ink-soft); padding: 2rem 0; }
+  .all { margin: .4rem 0 0; padding-top: .6rem; border-top: 1px solid var(--rule); font: 400 .86rem/1.3 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; }
+  .all a { text-decoration: none; border-bottom: 1px solid rgba(233,196,138,.5); padding: 10px 0 3px; }
+  .all a:focus-visible, .rows a:focus-visible, .routes a:focus-visible, .deeper a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .deeper { padding: 2.8rem 0 1rem; border-top: 1px solid var(--rule); }
+  .deeper ul { list-style: none; margin: 0; padding: 0; columns: 3 18rem; column-gap: 3rem; }
+  .deeper li { break-inside: avoid; padding: .4rem 0; font: 300 1.04rem/1.35 var(--r-serif); }
+  .look { font: 300 1.02rem/1.6 var(--r-serif); color: var(--ink-faint); margin: 2rem 0 0; padding-top: 1.6rem; border-top: 1px solid var(--rule); }
   /* lessons still being written are marked quietly: a dashed ring, never a count */
-  .outline-n { display: inline-block; width: 6px; height: 6px; margin-left: 9px; vertical-align: .15em; border: 1px dashed var(--accent); border-radius: 50%; opacity: .85; flex: none; }
+  .outline-n { display: inline-block; width: 6px; height: 6px; margin-left: 9px; vertical-align: .15em; border: 1px dashed var(--accent); border-radius: 50%; opacity: .85; }
 
   @media (max-width: 1000px) {
     .depths ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .catalogue { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'head' 'tools' 'rail' 'list'; }
-    /* on a narrower screen the rail becomes a strip you slide along, held under the header */
-    .rail { position: sticky; top: var(--header-h, 56px); z-index: 5; max-height: none; overflow-x: auto; overflow-y: hidden; margin: 0 calc(-1 * var(--gutter, 20px)); padding: .5rem var(--gutter, 20px); background: color-mix(in srgb, var(--bg, #07080d) 94%, transparent); border-bottom: 1px solid var(--rule); display: flex; gap: .4rem 1.4rem; scrollbar-width: thin; }
-    .rail .label { display: none; }
-    .rail ol { display: flex; gap: .3rem 1.2rem; margin: 0; flex: none; }
-    .rail li { flex: none; }
-    .rail a { border: 0; padding: .55rem 0; white-space: nowrap; border-bottom: 2px solid transparent; }
-    .rail a b { display: none; }
-    .rail a:hover, .rail a.here { border-bottom-color: var(--accent); }
-    .list { padding-top: 1.6rem; }
-    .subject { scroll-margin-top: 8.5rem; }
+    .grid { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 760px) {
     .start { grid-template-columns: 1fr; }
-    .routes ul { grid-template-columns: minmax(0, 1fr); }
-    .rows a { grid-template-columns: minmax(0, 1fr) 4.5rem; gap: .9rem; align-items: start; padding: .75rem 0; }
-    .r-blurb { display: none; }
-    .routes a { padding: .8rem 0; align-content: center; grid-template-columns: 3.2rem minmax(0, 1fr); gap: .1rem 1rem; }
-    .r-disc { width: 3.2rem; height: 3.2rem; grid-row: 1 / span 2; }
-    .routes a { grid-template-areas: 'disc name' 'disc meta'; }
     .start-pic { aspect-ratio: 2 / 1; }
-    .c-pic { grid-column: 2; grid-row: 1; aspect-ratio: 1; }
-    .c-words { grid-column: 1; grid-row: 1; }
+    .routes ul { grid-template-columns: minmax(0, 1fr); }
+    .rows li.lead a { grid-template-columns: minmax(0, 1fr) 4.5rem; gap: .9rem; align-items: start; padding: .85rem 0; }
+    .lead .c-pic { grid-column: 2; grid-row: 1; aspect-ratio: 1; }
+    .lead .c-words { grid-column: 1; grid-row: 1; }
     .c-title { font-size: 1.18rem; }
-    .c-line { font-size: .96rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-    .c-meta { font-size: .82rem; }
-    .dn, .sep { display: none; }
-    .c-meta { gap: 0 .7rem; }
-    .dc { display: inline; }
-    .reach { font-size: .82rem; }
+    .c-line { font-size: .96rem; }
+    .rows li.extra { display: none; }
+    .sep { display: none; }
     .mini { width: 4.5rem; }
   }
-  @media (max-width: 520px) { .depths ol { gap: 0 1.2rem; } .dp-about { font-size: .94rem; } }
   @media (prefers-reduced-motion: reduce) { .c-pic img { transition: none; } }
 </style>
