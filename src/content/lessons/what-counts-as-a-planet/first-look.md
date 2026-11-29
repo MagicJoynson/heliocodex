@@ -19,7 +19,7 @@ None of this makes Pluto dull. In July 2015 the spacecraft New Horizons flew pas
 
 A dwarf planet, in NASA's words, orbits the Sun and is nearly round but has not been able to clear its orbit of debris. NASA explains that Pluto was reclassified because other objects might cross its orbit.
 
-The IAU has so far recognised five dwarf planets. In order of distance from the Sun they are Ceres, Pluto, Haumea, Makemake and Eris, and NASA says the IAU thinks there may be many more, perhaps more than a hundred, still to be found. Haumea spins so fast that it is stretched into the shape of a football. Makemake is the second-brightest object in the Kuiper belt, after Pluto. Eris was discovered on 5 January 2005 by Mike Brown, Chad Trujillo and David Rabinowitz, and is nearly the same size as Pluto.
+The IAU has so far recognised five dwarf planets. In order of distance from the Sun they are Ceres, Pluto, Haumea, Makemake and Eris, and there may be many more, perhaps more than a hundred, still to be found. Haumea spins so fast that it is stretched into the shape of a football. Makemake is the second-brightest object in the Kuiper belt, after Pluto. Eris was discovered on 5 January 2005 by Mike Brown, Chad Trujillo and David Rabinowitz, and is nearly the same size as Pluto.
 
 Pluto is only about 2,380 kilometres wide, roughly half the width of the United States, and it is orbited by five known moons. The largest, Charon, is about half Pluto's size, the largest moon in the Solar System compared with the planet it orbits, so that the two are sometimes called a double planet. Pluto was named by an 11-year-old girl, Venetia Burney of Oxford, in 1930.
 
