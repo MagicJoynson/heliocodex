@@ -94,15 +94,23 @@ export function createFlight(canvas: HTMLElement) {
   // ---- input
   const keys = new Set<string>();
   const typing = (e: Event) => !!(e.target as HTMLElement)?.closest?.('input, textarea, select, [contenteditable]');
+  // a key that is still "held" when its keyup never came would fly you on for ever, so every way a keyup can go missing lets go of all keys:
+  // the window losing focus or being hidden, a right-click menu, a shortcut chord (macOS sends no keyup for any key while Cmd is down), and the page being put away
+  const letGo = () => { keys.clear(); pointers.clear(); pinch0 = 0; pad = 0; };
+  const modifier = (c: string) => c === 'MetaLeft' || c === 'MetaRight' || c === 'OSLeft' || c === 'OSRight' || c === 'ControlLeft' || c === 'ControlRight' || c === 'AltLeft' || c === 'AltRight';
   addEventListener('keydown', (e) => {
-    if (typing(e) || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.metaKey || e.ctrlKey || e.altKey || modifier(e.code)) { letGo(); return; }
+    if (typing(e)) return;
     keys.add(e.code);
     if (mode === 'free' && !e.repeat && e.code === 'Period') setGear(gear + 1);
     if (mode === 'free' && !e.repeat && e.code === 'Comma') setGear(gear - 1);
     if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown'].includes(e.code) && mode !== 'idle' && !(e.target as HTMLElement)?.closest?.('button, a, [role="tab"]')) e.preventDefault();
   });
-  addEventListener('keyup', (e) => keys.delete(e.code));
-  addEventListener('blur', () => keys.clear());
+  addEventListener('keyup', (e) => { if (e.metaKey || modifier(e.code)) keys.clear(); else keys.delete(e.code); });
+  addEventListener('blur', letGo);
+  addEventListener('pagehide', letGo);
+  addEventListener('contextmenu', letGo);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) letGo(); });
 
   let look = { dx: 0, dy: 0 };
   let zoomBy = 1; // multiplied into the goal distance on the next step
@@ -138,6 +146,7 @@ export function createFlight(canvas: HTMLElement) {
   };
   canvas.addEventListener('pointerup', end);
   canvas.addEventListener('pointercancel', end);
+  canvas.addEventListener('lostpointercapture', end); // a finger or button released where no pointerup reaches us
   canvas.addEventListener('wheel', (e) => {
     e.preventDefault();
     // Firefox reports lines, not pixels; a trackpad pinch arrives as a wheel with ctrlKey
@@ -345,7 +354,8 @@ export function createFlight(canvas: HTMLElement) {
       const pushing = !calming && (f !== 0 || s !== 0 || u !== 0);
       if (stopRamp > 0) stopRamp = Math.max(0, stopRamp - wall);
       // letting go: in the walking-pace gears (local to Faster) you stop within about half a second; only the warp gears coast on
-      const tau = calming ? 0.3 : k('KeyX') ? 0.08 : pushing ? 0.28 + 0.12 * gear : stopRamp > 0 ? 0.3 : gear <= 3 ? 0.11 + 0.025 * gear : 0.5 + 0.18 * gear;
+      // the warp gears glide for about a second and a half at most (3 tau to 5% of the speed you let go at), then the rest is taken off quickly: letting go always ends in a stop
+      const tau = calming ? 0.3 : k('KeyX') ? 0.08 : pushing ? 0.28 + 0.12 * gear : stopRamp > 0 ? 0.3 : gear <= 3 ? 0.11 + 0.025 * gear : coastOver ? 0.1 : 0.3 + 0.025 * gear;
       // coasting: from letting go until the speed is down to 5% of what it was then; it cannot come back on by itself
       if (pushing) { pushPeak = len(vel); coastOver = false; }
       else if (pushPeak <= 0 || calming || len(vel) <= Math.max(0.05 * pushPeak, 0.5)) coastOver = true;
@@ -355,6 +365,8 @@ export function createFlight(canvas: HTMLElement) {
       // momentum too: the speed you already have is held to the same rule, so a long glide cannot carry you into a body
       // it comes down over about a tenth of a second (not in one frame), faster only as the surface gets close, and never so slowly that the surface is under a tenth of a second (or three frames) away
       { const sp = len(vel); if (sp > 0) { const nv = norm(vel); const cap = eased(nv, sp); if (cap < sp) { const room = roomAhead ? roomAhead(nv) : Infinity; const tts = room / sp; const hard = room / Math.max(0.1, 3 * dt); const tau2 = clamp(0.3 * tts, 0.02, 0.12); const soft = cap + (sp - cap) * Math.exp(-dt / tau2); const to = Math.min(soft, Math.max(hard, cap)); const c = Math.min(sp, to) / sp; vel[0] *= c; vel[1] *= c; vel[2] *= c; } } }
+      // not pushing and down to a crawl (a ten-thousandth of your height a second, or 5 cm a second): at rest, not creeping for ever
+      if (!pushing && !calming && len(vel) < Math.max(0.05, 1e-4 * h)) { vel[0] = vel[1] = vel[2] = 0; }
       pos[0] += vel[0] * dt; pos[1] += vel[1] * dt; pos[2] += vel[2] * dt;
 
       // never below the ground
@@ -453,7 +465,7 @@ export function createFlight(canvas: HTMLElement) {
     /** where a trip in progress is going, or the focus */
     get target() { return cr ? cr.to : focus; },
     get dist() { return dist; },
-    setPad(v: number) { pad = v; },
+    setPad(v: number) { pad = mode === 'free' ? v : 0; },
     setReduced(v: boolean) { reduced = v; if (v) spin = { az: 0, el: 0 }; },
     /** the look slider: 0.25 to 3, 1 is the default */
     setLookSens(v: number) { lookSens = clamp(v, 0.25, 3); },
@@ -520,7 +532,7 @@ export function createFlight(canvas: HTMLElement) {
     /** brake at once: a trip in progress ends where the camera is, and you are flying free with no speed */
     stop() { if (mode === 'cruise') { cr = null; mode = 'free'; vel[0] = cruiseVel[0]; vel[1] = cruiseVel[1]; vel[2] = cruiseVel[2]; stopRamp = 1; } },
     /** fly yourself from where you are */
-    setFree() { if (mode === 'cruise') return; if (mode !== 'free') vel[0] = vel[1] = vel[2] = 0; mode = 'free'; calm = null; },
+    setFree() { if (mode === 'cruise') return; if (mode !== 'free') vel[0] = vel[1] = vel[2] = 0; mode = 'free'; calm = null; pad = 0; },
     /** Esc in free flight: ease to a halt over a second or so, then circle `f` */
     calmTo(f: Focus) { if (mode === 'free') calm = { f, t: 0 }; },
     /** back to orbiting a focus, from wherever free flight left you */
