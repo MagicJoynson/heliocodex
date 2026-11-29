@@ -59,7 +59,7 @@ const september = photoScene({
 const autumn = photoScene({
   src: '/img/learn/earth-blue-marble-apollo-17.jpg',
   caption: 'A real photograph: the whole Earth, taken by the crew of Apollo 17 on 7 December 1972 on their way to the Moon. Credit: NASA.',
-  say: ['22 September: life begins', '30 December, six in the morning: the dinosaurs are gone'], zoom: [0.85, 1], focus: [0.5, 0.5],
+  say: ['22 September: the oldest claimed life', '30 December, six in the morning: the dinosaurs are gone'], zoom: [0.85, 1], focus: [0.5, 0.5],
 });
 
 // ---- 6. the last day
