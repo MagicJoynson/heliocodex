@@ -24,16 +24,16 @@ Sirius, the brightest star in the night sky, is a pair as well. Its partner is a
 
 Planets can live in these families too. One, called Kepler-16b, goes round two stars at once. From there you would see two suns in the sky.
 
-**More than half.** NASA says that more than half of all stars in the sky have one or more partners. A single star with a family of planets, as in our own solar system, is in the minority.
+**How common.** A careful survey of 454 stars like the Sun found that 56 in every 100 systems were single stars. The other systems hold more than one star each, so counting stars rather than systems, about two in every three stars like the Sun have a partner.
 
 **Mismatched pairs.** The two stars in a pair can be very different. A mid-sized yellow star like the Sun might be locked in orbit with a far smaller, cooler red dwarf. Some partners also age fast and swell into red giants or supergiants, while their small companions stay stable.
 
-**Two suns in the sky.** Binary systems can have planets that see two stars overhead, like the made-up world of Tatooine in Star Wars. Kepler-16b, mentioned above, is a real one, and astronomers confirmed it in 2011. HD 131399 is a three-star system with a giant gas planet about four times the mass of Jupiter orbiting its central star while two more stars circle both at a much greater distance.
+**Two suns in the sky.** Planets can orbit two stars at once, and see two suns overhead, like the made-up world of Tatooine in Star Wars. Kepler-16b, mentioned above, is a real one. Astronomers announced it in 2011, found because its two stars pass in front of each other and its own passes dim them too.
 
-**Eclipses that weigh stars.** From the Earth, some binary stars pass in front of each other. This is valuable to science. NASA says that watching how the light changes as one star crosses the other can reveal their masses, their sizes, their exact orbits and even what they are made of.
+**Eclipses that weigh stars.** From the Earth, some binary stars pass in front of each other. This is valuable to science. watching how the light changes as one star crosses the other can reveal their masses, their sizes, their exact orbits and even what they are made of.
 
-**Pairs that feed.** In an X-ray binary, one star has already died in a supernova and left behind a white dwarf, a neutron star or a black hole. If the partners are close enough, the stronger gravity of the dead star drains gas off its companion. The gas heats to more than a million degrees as it falls in and shines in X-rays. These systems let scientists study things like the pulses from a spinning neutron star.
+**Pairs that feed.** In an X-ray binary, one star has already died and left behind a white dwarf, a neutron star or a black hole. If the partners are close enough, the stronger gravity of the dead star drains gas off its companion. The gas heats to more than a million degrees as it falls in and shines in X-rays. These systems let scientists study things like the pulses from a spinning neutron star.
 
-**When pairs collide.** Two neutron stars in orbit can spiral together and collide. NASA says these collisions make some of the universe's heavy elements, such as gold, platinum and iodine.
+**When pairs collide.** Two neutron stars in orbit can spiral together and collide. These collisions make some of the universe's heavy elements, such as gold, platinum and iodine.
 
 **How many stars can there be?** Up to seven have been seen in one system. A recently found six-star system, called TYC 7037-89-1, is built from three pairs of eclipsing stars. Two of the pairs orbit each other about every four years, and the third pair circles the other two roughly every 2,000 years.
