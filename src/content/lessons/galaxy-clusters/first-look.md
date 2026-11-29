@@ -16,3 +16,11 @@ Even the gas is not most of it. Add up the galaxies and the gas, and there is no
 There is a way to weigh a cluster without trusting any of this. Its gravity bends the light of galaxies far behind it into streaks and arcs, and the more mass, the more bending. This cluster, Abell 370, is doing it. The arcs give the same answer: far more mass than can be seen.
 
 Clusters are still being built. Galaxies first gather into small groups of a few dozen, like the Local Group that holds the Milky Way. Groups fall together into clusters, and clusters into bigger clusters, over billions of years. Each crash heats the gas a little more.
+
+Clusters are so big that they have weather. The Hydra A cluster is large enough that its light takes millions of years to cross it. Chandra sees weather systems millions of light years across, where cooler clouds of about 50 million degrees fall into much larger and hotter ones.
+
+The most celebrated collision is the Bullet Cluster, about 3.8 billion light years away. It was made when two large clusters ran into each other, the most energetic event known in the universe since the big bang. The hot gas in each cluster, which holds most of the ordinary matter, was slowed by a drag like air resistance, and the bullet-shaped clump is the gas of one cluster that passed through the other. Dark matter was not slowed, because it does not interact with itself or with the gas except through gravity. So the dark matter clumps moved ahead of the gas. A map made by lensing shows where most of the mass lies, and it is clearly apart from the gas. If gas were the most massive part, as some alternative theories of gravity suggest, that would not be seen. The Chandra team took it as direct evidence that dark matter is needed.
+
+The gas at the centres of clusters holds a puzzle. It is squeezed so hard there that it should lose energy and cool, and early X-ray observations suggested that hundreds of new stars or cool gas clouds ought to be forming every year in the middle of many clusters. Astronomers found some, but not nearly enough.
+
+The hot gas also gives astronomers a way to test ideas about the universe. The pressure in it is an accurate probe of how much dark matter a cluster holds, and counting the largest clusters in X-ray surveys lets astronomers compare theories for what the universe is made of and how it has grown.
