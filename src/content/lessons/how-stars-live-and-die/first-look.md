@@ -4,7 +4,9 @@ sources:
   - { label: "NASA, Sun facts", url: "https://science.nasa.gov/sun/facts/" }
   - { label: "NASA, Types of stars", url: "https://science.nasa.gov/universe/stars/types/" }
   - { label: "Wikipedia, SN 1987A", url: "https://en.wikipedia.org/wiki/SN_1987A" }
-  - { label: "Wikipedia, Crab Nebula", url: "https://en.wikipedia.org/wiki/Crab_Nebula" }
+  - { label: "NASA, Hubble Messier catalog: M1, the Crab Nebula", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-1/" }
+  - { label: "NASA, Hubble Messier catalog: M42, the Orion Nebula", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-42/" }
+  - { label: "NASA, Hubble Messier catalog: M57, the Ring Nebula", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-57/" }
   - { label: "Wikipedia, Neutron star", url: "https://en.wikipedia.org/wiki/Neutron_star" }
 ---
 Stars are not for ever. They are born, they shine for a very long time, and they die.
@@ -17,7 +19,7 @@ When the fuel in the middle runs low, a star swells into a giant. What happens n
 
 **Nobody has watched a star age.** A human life is far too short, so astronomers put millions of stars of every age in order, like a crowd with people of every age in it.
 
-**Birth.** Stars form in clouds like the Orion Nebula, about 1,300 light years away, which you can just see without a telescope as a faint smudge in Orion's sword. Where the cloud is a little denser, gravity pulls it together. Stars are rarely born alone: one cloud makes hundreds or thousands of them at once.
+**Birth.** Stars form in clouds like the Orion Nebula, the closest large star-forming region to the Earth, which you can just see without a telescope as a faint smudge in Orion's sword. Where the cloud is a little denser, gravity pulls it together. Stars are rarely born alone: one cloud makes hundreds or thousands of them at once.
 
 **A long, steady middle.** For about nine tenths of its life a star burns hydrogen quietly in its middle. How long that lasts depends on its size, and the surprise is that heavier stars live shorter lives. A star ten times as heavy as the Sun burns through its fuel so much faster that it lasts only about 30 million years, a three-hundredth of the time. A small red star, much lighter than the Sun, burns so slowly that it could shine for trillions of years. That is far longer than the universe has existed, so no small red star has ever yet died of old age.
 

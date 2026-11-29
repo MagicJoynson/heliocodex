@@ -3,10 +3,10 @@ sources:
   - { label: "NASA, Basics of Space Flight, chapter 3", url: "https://science.nasa.gov/learn/basics-of-space-flight/chapter3-1/" }
   - { label: "NASA NSSDC Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
   - { label: "NASA NSSDC Moon fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
-  - { label: "Wikipedia, International Space Station", url: "https://en.wikipedia.org/wiki/International_Space_Station" }
-  - { label: "Wikipedia, Sputnik 1", url: "https://en.wikipedia.org/wiki/Sputnik_1" }
-  - { label: "Wikipedia, Kepler's laws of planetary motion", url: "https://en.wikipedia.org/wiki/Kepler%27s_laws_of_planetary_motion" }
-  - { label: "Wikipedia, Halley's Comet", url: "https://en.wikipedia.org/wiki/Halley%27s_Comet" }
+  - { label: "NASA, Space Station facts and figures", url: "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/" }
+  - { label: "NASA NSSDC, Sputnik 1", url: "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1957-001B" }
+  - { label: "NASA, Orbits and Kepler's laws", url: "https://science.nasa.gov/resource/orbits-and-keplers-laws/" }
+  - { label: "NASA, 1P/Halley", url: "https://science.nasa.gov/solar-system/comets/1p-halley/" }
 ---
 Throw a ball and it curves down to the ground. Throw it harder and it lands further away. Isaac Newton asked what would happen if you kept going.
 
