@@ -27,3 +27,9 @@ That is why the patterns are not real groups. The three stars of Orion's Belt si
 Every star you can see by eye belongs to our own galaxy, the Milky Way, and almost all of them are in our own small part of it. Nine in ten are within 1,000 light years. The galaxy is 100,000 light years across.
 
 In the 3D view you can do what nobody can do from the ground: move away and look at these stars from the side.
+
+Joining the dots is a bit like a dot-to-dot puzzle: draw lines between the stars, use lots of imagination, and the picture looks like an object, an animal or a person. The Plough, called the Big Dipper in America, is a well-known example, and an astronaut on the International Space Station has photographed it. Different cultures around the world have had different names and numbers of constellations, depending on what people thought they saw.
+
+What you can see also depends on the time of year and on where you stand. NASA's Space Place notes that the constellations you can see at night depend on the time of year, and that your place on the Earth decides which stars you see and how high they rise. Because the Earth goes round the Sun once a year, our view of space through the night changes as we orbit, so the sky looks slightly different from one night to the next, and the stars appear each night to move slightly west of where they were the night before. On 21 September, for example, someone in the Northern Hemisphere will probably see Pisces but not Virgo, because Virgo is on the other side of the Sun and its stars are up only in the daytime, lost in the Sun's glare.
+
+The Northern and Southern Hemispheres point in different directions, so a stargazer in Australia sees a slightly different set of constellations from one in the United States. Orion is the same one for both of them, which is why the photograph above shows him upside down. Seen from the south, the pattern we know is simply turned the other way up.

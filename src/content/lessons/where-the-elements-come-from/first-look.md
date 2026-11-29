@@ -18,3 +18,11 @@ Heavy stars end in a supernova, which throws out the oxygen, silicon and other a
 Gold needs something rarer still. In August 2017 astronomers watched two dead stars, called neutron stars, crash into each other in a galaxy 130 million light years away. The glow that followed had the marks of freshly made heavy atoms in it. Most of the gold and platinum on the Earth is thought to have been made in crashes like that one.
 
 So you are a mixture. The hydrogen in the water you drink is as old as the universe. The oxygen you breathe came from heavy stars, the carbon in your body from small ones, and much of the iron in your blood from exploding white dwarfs.
+
+NASA's chart of where each element on the Earth came from, drawn up with the astronomer Jennifer Johnson of Ohio State University, makes the same point at a glance. Most of the elements have cosmic origins. Some were created with the birth of the universe, and others during the lives or deaths of stars. The chart shows the main source of each one, and where two sources contribute about equally, both are shown.
+
+Inside a big star the steps come in order, and each one needs a higher temperature and lasts for a shorter time than the one before. NASA's table of the stages runs from hydrogen burning, which takes about 10 million years, through helium, carbon, neon and oxygen, and the last stage, silicon burning, makes iron in just 0.01 of a year, a few days. The star ends up layered like an onion, with different elements being made in shells around the core. Fusion stops at iron because, unlike the elements before it, iron gives out no energy when it is fused: it has the most stable nucleus of all.
+
+Some elements heavier than iron, up to about zirconium, are made another way, by neutron capture. In large stars the neutrons come from helium meeting neon, and the process takes thousands of years. The heaviest, such as gold, need something rarer still, as described above.
+
+The stardust is something we can now see being made. When ESO's telescopes watched the star Betelgeuse fade, they found that a bubble of gas thrown out by the star had cooled and condensed into solid dust. ESO's astronomers noted that dust thrown out by cool, evolved stars like this could go on to become the building blocks of terrestrial planets and of life.
