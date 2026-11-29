@@ -16,3 +16,13 @@ Stars close to the pole star go round it in small circles and never set. In Brit
 How high the pole star stands depends on where you are. At the North Pole it is straight overhead. At the equator it sits on the horizon. In between, its height in degrees is the same as your latitude. Sailors found their way by it for centuries.
 
 One more thing. The stars come round a little faster than the Sun does. The Earth turns once in 23 hours and 56 minutes, so each star rises about four minutes earlier every night. Over the months those minutes add up, and that is why winter and summer have different stars.
+
+For thousands of years people believed the stars were fixed to the inside of a great hollow sphere, with the Earth at its centre. NASA's historical pages on the sky explain that we now know the sphere is not real, since it is the Earth that turns and the stars are too far off for us to see them move. The idea is still handy, though, and astronomers still talk of "the celestial sphere" because the pictures it gives are the same either way.
+
+The sphere has the same landmarks as the Earth. Its two points of rotation are the celestial poles, and halfway between them is the celestial equator, which is the longest circle any star traces. The ground cuts the sphere in half, so only half the sky can be seen at any time. That is why new stars keep climbing over the eastern horizon while others sink below the western one.
+
+If you fix a camera on a tripod, aim it at the pole and leave the shutter open on a dark night, every star smears into an arc, and all the arcs are centred on the same point. ESO's picture of star trails above the Paranal Observatory in Chile is a photograph of exactly that.
+
+Polaris is not exactly at the pole, though its daily circle is small enough that it can be treated as a pivot. NASA's pages call the bright star near the pole a lucky accident, and point out that it was not always so and will not be so in a few thousand years. The southern sky has no star of comparable brightness to mark its pole.
+
+The same sky-turning is the reason a telescope has to be moved all night. Even a slow turn is greatly magnified in an eyepiece, so a star drifts out of the field of view in moments. Many telescopes are mounted with one axis parallel to the Earth's own axis, and a motor turns that axis once a day to cancel the Earth's spin. The pole star's height also ties the sky to the ground. Each degree of latitude, the same degree by which Polaris's height changes as you travel north or south, is 111.1 kilometres of ground, which makes the whole circle round the Earth about 40,000 kilometres, according to one mathematical study of the pole star.
