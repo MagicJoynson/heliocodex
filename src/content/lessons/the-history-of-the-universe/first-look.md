@@ -1,6 +1,7 @@
 ---
 sources:
   - { label: "NASA, Overview of the universe: cosmic history", url: "https://science.nasa.gov/universe/overview/" }
+  - { label: "NASA, WMAP overview", url: "https://science.nasa.gov/mission/wmap/wmap-overview/" }
   - { label: "ESA, Planck and the cosmic microwave background", url: "https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_and_the_cosmic_microwave_background" }
   - { label: "ESA/Hubble, Hubble sees galaxies galore: the Ultra Deep Field (2004)", url: "https://esahubble.org/images/heic0406a/" }
   - { label: "Smithsonian National Museum of Natural History, Homo sapiens", url: "https://humanorigins.si.edu/evidence/human-fossils/species/homo-sapiens" }
@@ -16,4 +17,12 @@ Two thirds of the year go by before there is a Sun. It forms, with the Earth and
 
 Life begins in the sea by about 22 September. For nearly all the time since, it stays small and simple. The dinosaurs are wiped out at about six in the morning on 30 December.
 
-The last day is where we come in. Our own kind of human appears at about eleven minutes to midnight on 31 December. A long human life lasts less than a fifth of a second. Everything in every history book happened in the last few seconds before the bell.
+The last day is where we come in. Our own kind of human appears at about eleven minutes to midnight on 31 December. A long human life lasts less than a fifth of a second. Everything in every history book happened in the last dozen seconds before the bell.
+
+**Before the calendar starts.** The first moments are too quick to show on a calendar, so here is what came before. At the start, the universe expanded faster than the speed of light for a fraction of a second, which is called cosmic inflation. Cosmologists think inflation explains many things we see today, such as the flatness of the universe on the largest scales, but nobody is sure what came before it or what powered it. Then, in the first minutes, protons and neutrons collided and made the first elements, hydrogen and helium with traces of lithium and beryllium. By five minutes most of today's helium had formed.
+
+**The dark ages.** After the glowing fog cleared, the universe became opaque again to ultraviolet light, because the hydrogen atoms absorbed light. For about 200 million years there were no stars. NASA says the first, when they formed, were 30 to 300 times more massive than the Sun and millions of times brighter. Their ultraviolet light broke apart the surrounding hydrogen, a process called reionization, and by the time the universe was 1 billion years old, stars and galaxies had made nearly all the gas transparent, as it is today.
+
+**A speeding-up end.** For several billion years the expansion of the universe slowed down as matter pulled on itself with its gravity. Scientists suspect that a mysterious substance called dark energy is now speeding the expansion up.
+
+**How the age is known.** The 13.8 billion years comes from measuring the oldest light. NASA's WMAP probe mapped tiny differences in the temperature of the cosmic microwave background across the whole sky, and those differences reveal the size, matter content, age, geometry and fate of the universe. WMAP's own figure was 13.77 billion years, and the later Planck satellite gave 13.8, and the two agree to within a quarter of a per cent.
