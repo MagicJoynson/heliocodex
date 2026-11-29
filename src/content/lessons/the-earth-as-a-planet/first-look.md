@@ -1,6 +1,7 @@
 ---
 sources:
   - { label: "NASA, Earth facts", url: "https://science.nasa.gov/earth/facts/" }
+  - { label: "Dodd et al. 2017, Evidence for early life in Earth's oldest hydrothermal vent precipitates (Nature 543, 60)", url: "https://www.nature.com/articles/nature21377" }
   - { label: "NASA, Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
   - { label: "NASA, View of the Earth seen by the Apollo 17 crew (AS17-148-22727)", url: "https://images.nasa.gov/details/as17-148-22727" }
 ---
@@ -14,4 +15,12 @@ The air is thin too. Nearly four fifths of it is nitrogen and one fifth is oxyge
 
 The molten metal deep inside does one more thing. As the Earth turns, it makes the whole planet a magnet. That magnet reaches far out into space and turns aside most of the stream of particles that blows from the Sun. Some are steered down towards the poles, where they strike the air and make it glow. Those are the northern and southern lights.
 
-And there is life. It is thought to have begun in the sea about 3.8 billion years ago, and it has since changed the air, the rocks and the colour of the land. So far, nobody has found it anywhere else.
+And there is life. NASA says the oceans gave it a place to begin, and the oldest claimed evidence of it is about 3.8 billion years old, though that evidence is still argued over. Life has since changed the air, the rocks and the colour of the land. So far, nobody has found it anywhere else.
+
+The ground does not stay still. NASA says the Earth's outer shell, the crust and the upper mantle, is divided into huge plates that are constantly moving. The North American plate, for example, moves west over the Pacific basin at about the rate at which a fingernail grows. Where plates grind past each other, ride over each other, collide or split apart, they cause earthquakes and build mountains. The crust is about 30 kilometres thick on land and only about 5 kilometres at the bottom of the sea. Nearly all of the Earth's volcanoes are hidden under the oceans, and Hawaii's Mauna Kea is taller from base to summit than Mount Everest, though most of it is under water. Earth's longest mountain range is also under the sea, and is four times longer than the Andes, Rockies and Himalayas combined.
+
+The planet is tilted. Its axis leans 23.4 degrees from the plane of its orbit, and that tilt is what gives us seasons. For part of the year the northern half leans towards the Sun and has summer while the southern half has winter, and six months later it is the other way round. The Earth turns once in 23.9 hours and goes round the Sun in 365.25 days, and that extra quarter of a day is why a leap day is added every four years.
+
+It is also the only planet in the Solar System with just one moon. NASA says the Moon is likely the result of a collision billions of years ago, when a large chunk of rock smashed into the young Earth and the chunks that were thrown out clumped together. The Moon helps to steady the Earth's wobble, which has made the climate less variable over thousands of years. It is about 384,400 kilometres away, so 30 Earth-sized planets could fit in between.
+
+The magnetic field is not fixed either. The geologic record shows that the magnetic field reverses about every 300,000 years on average, though the timing is very irregular. NASA says such a reversal is very unlikely to happen for at least another thousand years, and that compass needles would point in many directions for a few centuries while the switch was being made.
