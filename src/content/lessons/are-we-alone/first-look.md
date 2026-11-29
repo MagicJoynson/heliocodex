@@ -1,6 +1,9 @@
 ---
 sources:
   - { label: "NASA, Astrobiology", url: "https://science.nasa.gov/astrobiology/" }
+  - { label: "NASA, Enceladus", url: "https://science.nasa.gov/saturn/moons/enceladus/" }
+  - { label: "NASA, Ceres facts", url: "https://science.nasa.gov/dwarf-planets/ceres/facts/" }
+  - { label: "NASA, Mars facts", url: "https://science.nasa.gov/mars/facts/" }
 ---
 Is there life anywhere else? It is one of the oldest questions people have asked, and the honest answer today is that nobody knows.
 
@@ -26,3 +29,13 @@ All life on Earth needs liquid water, so that is the first thing to look for. Ma
 </figure>
 
 Spacecraft are on their way to some of these places now.
+
+NASA has been at it for a long time. It awarded its first exobiology grant in 1959, and its astrobiology programme asks how life began, how it evolved on the Earth, and where it might exist elsewhere. Several current missions each take one piece of the search.
+
+Europa Clipper is the first mission to make a detailed study of Jupiter's moon Europa, where scientists predict a salty ocean under the icy crust may hold the building blocks of life. The Perseverance rover and its helicopter Ingenuity went to Mars to study its geology, look for signs of ancient microbial life, and collect samples of rock and soil that might one day be brought back to the Earth. Scientists don't expect anything to be living on Mars now. They are looking for signs of life from long ago, when the planet was warmer and wetter. OSIRIS-REx brought home material from the asteroid Bennu, which may show whether asteroids that hit the Earth billions of years ago brought water and other ingredients of life.
+
+Saturn's moon Enceladus sprays its ocean out into space, where a spacecraft can sample it. From those samples scientists have found most of the chemical ingredients needed for life, and the moon likely has hot vents on the sea floor that release mineral-rich water. Even the dwarf planet Ceres has water. If anything lives there, it is likely to be very small microbes, and if not, there may be signs it harboured life in the past.
+
+The next big step is the Habitable Worlds Observatory, a large space telescope recommended by the US decadal survey of astronomy in 2020. It is to be the first telescope designed specifically to search for signs of life on planets orbiting other stars.
+
+Enceladus is a good example of how quickly the picture can change. NASA's Cassini spacecraft found in 2005 that water vapour and ice particles gush from the moon's surface at about 400 metres a second, and the eruptions appear to be continuous. Nobody had expected to find a small, frozen moon doing that.
