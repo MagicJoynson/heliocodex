@@ -15,7 +15,7 @@ export const lens = photoScene({
 });
 
 // ---- 1. the whole line, to scale
-const MARKS: [number, string, string][] = [[0, '1 Jan', 'The start'], [0.2, '6 Jan', 'First stars'], [9.2, '1 Sep', 'The Sun'], [10, '22 Sep', 'Life'], [13.8, '31 Dec', 'Now']];
+const MARKS: [number, string, string][] = [[0, '1 Jan', 'The start'], [0.2, '6 Jan', 'First stars'], [9.2, '1 Sep', 'The Sun'], [10, '22 Sep', 'Oldest claimed life'], [13.8, '31 Dec', 'Now']];
 const timeline: Scene = {
   caption: 'The whole history of the universe as one line, to scale, with the dates it gets when 13.8 billion years are squeezed into one calendar year. The dates were worked out here.',
   stillAt: 5,
@@ -59,7 +59,7 @@ const september = photoScene({
 const autumn = photoScene({
   src: '/img/learn/earth-blue-marble-apollo-17.jpg',
   caption: 'A real photograph: the whole Earth, taken by the crew of Apollo 17 on 7 December 1972 on their way to the Moon. Credit: NASA.',
-  say: ['22 September: life begins', '30 December, six in the morning: the dinosaurs are gone'], zoom: [0.85, 1], focus: [0.5, 0.5],
+  say: ['22 September: the oldest claimed life', '30 December, six in the morning: the dinosaurs are gone'], zoom: [0.85, 1], focus: [0.5, 0.5],
 });
 
 // ---- 6. the last day

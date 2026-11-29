@@ -24,13 +24,13 @@ lastChecked: 2026-11-11
 | The first stars | About 200 million years after the start | 6 January |
 | Small young galaxies, as in the Hubble Ultra Deep Field | About 800 million years after the start | 22 January |
 | The Sun, the Earth and the planets form | About 4.6 billion years ago | 1 September |
-| Life begins on the Earth | About 3.8 billion years ago | 22 September |
+| The oldest claimed evidence of life on the Earth | About 3.8 billion years ago (disputed) | 22 September |
 | An asteroid ends the age of the dinosaurs | 66 million years ago | About 6 in the morning, 30 December |
 | Our own species appears | About 300,000 years ago | About 11 minutes to midnight, 31 December |
 | A human life of 80 years | | Less than a fifth of a second |
 
 <figure class="photo">
-  <img src="/img/learn/charts/cosmic-calendar-year.svg" alt="A strip for the twelve months of a year with marks on 1 January, 1 September, 22 September and 30 December, and a key: the start; the Sun and Earth; life begins; the dinosaurs end; and at 11.49 pm on 31 December, us" width="800" height="560" loading="lazy" />
+  <img src="/img/learn/charts/cosmic-calendar-year.svg" alt="A strip for the twelve months of a year with marks on 1 January, 1 September, 22 September and 30 December, and a key: the start; the Sun and Earth; oldest claimed evidence of life; the dinosaurs end; and at 11.49 pm on 31 December, us" width="800" height="560" loading="lazy" />
   <figcaption><b>A chart.</b> Some of the dates in the table, marked on one year. The last two marks sit on top of each other at this size.</figcaption>
 </figure>
 
