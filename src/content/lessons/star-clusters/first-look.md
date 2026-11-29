@@ -25,7 +25,7 @@ There is a second kind, far bigger. A globular cluster is a ball of many thousan
 
 **Three kinds.** NASA's Hubble team sorts clusters into three types. They can hold as few as ten stars or as many as millions, and in most cases the stars formed together from the same cloud of gas and dust.
 
-**Embedded clusters** are the youngest. They are newborn and still-forming stars wrapped in the gas and dust they came from, so they are very hard to see in ordinary light, and Hubble studies them in infrared. This stage typically lasts 2 to 7 million years and that embedded clusters are likely the basic unit of star formation, since a large share of all stars are born in them.
+**Embedded clusters** are the youngest. They are newborn and still-forming stars wrapped in the gas and dust they came from, so they are very hard to see in ordinary light, and Hubble studies them in infrared. This stage typically lasts 2 to 7 million years, and embedded clusters are likely the basic unit of star formation, since a large share of all stars are born in them.
 
 **Open clusters** have between a few dozen and a few thousand stars, spread loosely enough that you can pick out single stars with a telescope, and sometimes with the naked eye. That is why they look open. Most are found in the arms of spiral galaxies and their stars are young. The shape is untidy rather than round, with a lot of gas between the stars. As a cluster goes round its galaxy, passing objects pull on it and its stars slowly disperse. The Milky Way has more than a thousand open clusters, and NASA notes that our Sun may have formed in one.
 

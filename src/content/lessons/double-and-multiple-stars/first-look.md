@@ -2,6 +2,7 @@
 sources:
   - { label: "NASA, Multiple star systems", url: "https://science.nasa.gov/universe/stars/multiple-star-systems/" }
   - { label: "Bond et al. 2017, The Astrophysical Journal 840, 70", url: "https://doi.org/10.3847/1538-4357/aa6af8" }
+  - { label: "Raghavan et al. 2010, The Astrophysical Journal Supplement 190, 1", url: "https://doi.org/10.1088/0067-0049/190/1/1" }
   - { label: "Doyle et al. 2011, Science 333, 1602", url: "https://doi.org/10.1126/science.1210923" }
 ---
 The Sun is a star on its own. A great many stars are not. They come in pairs, each one going round the other, held together by gravity. A pair like this is called a double star, or a binary.
@@ -28,9 +29,9 @@ Planets can live in these families too. One, called Kepler-16b, goes round two s
 
 **Mismatched pairs.** The two stars in a pair can be very different. A mid-sized yellow star like the Sun might be locked in orbit with a far smaller, cooler red dwarf. Some partners also age fast and swell into red giants or supergiants, while their small companions stay stable.
 
-**Two suns in the sky.** Planets can orbit two stars at once, and see two suns overhead, like the made-up world of Tatooine in Star Wars. Kepler-16b, mentioned above, is a real one. Astronomers announced it in 2011, found because its two stars pass in front of each other and its own passes dim them too.
+**Two suns in the sky.** Planets can orbit two stars at once, and see two suns overhead, like the made-up world of Tatooine in Star Wars. Kepler-16b, mentioned above, is a real one. Astronomers announced it in 2011, found because its two stars pass in front of each other and the planet itself passes in front of them and dims them too.
 
-**Eclipses that weigh stars.** From the Earth, some binary stars pass in front of each other. This is valuable to science. watching how the light changes as one star crosses the other can reveal their masses, their sizes, their exact orbits and even what they are made of.
+**Eclipses that weigh stars.** From the Earth, some binary stars pass in front of each other. This is valuable to science, because watching how the light changes as one star crosses the other can reveal their masses, their sizes, their exact orbits and even what they are made of.
 
 **Pairs that feed.** In an X-ray binary, one star has already died and left behind a white dwarf, a neutron star or a black hole. If the partners are close enough, the stronger gravity of the dead star drains gas off its companion. The gas heats to more than a million degrees as it falls in and shines in X-rays. These systems let scientists study things like the pulses from a spinning neutron star.
 
