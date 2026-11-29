@@ -4,7 +4,7 @@ sources:
   - { label: "NASA NSSDC Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
   - { label: "NASA NSSDC Moon fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
   - { label: "NASA, Space Station facts and figures", url: "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/" }
-  - { label: "NASA NSSDC, Sputnik 1", url: "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1957-001B" }
+  - { label: "NASA, Sputnik 1", url: "https://www.nasa.gov/image-article/sputnik-1/" }
   - { label: "NASA, Orbits and Kepler's laws", url: "https://science.nasa.gov/resource/orbits-and-keplers-laws/" }
   - { label: "NASA, 1P/Halley", url: "https://science.nasa.gov/solar-system/comets/1p-halley/" }
 ---
@@ -21,7 +21,7 @@ That is an orbit: falling, and missing, for ever.
   <figcaption><b>A drawing.</b> Isaac Newton's thought experiment, from his <i>Treatise of the System of the World</i>, published in 1728. Each faster shot falls just as fast as the last but travels further sideways while it falls. The gold path is fast enough that the round ground drops away beneath it as quickly as it falls. The mountain is drawn far too tall: a real one would need to stand above the air, more than 100 km high.</figcaption>
 </figure>
 
-**It really is that fast.** The International Space Station is an orbiting cannonball with people inside. It flies about 400 km up at roughly 28,000 km/h, which is 7.7 km every second, and goes round the Earth once in about 93 minutes. Its crew see the Sun rise and set about sixteen times in every day. The first thing humans ever put into orbit was a metal ball called Sputnik 1, launched by the Soviet Union on 4 October 1957. It went round in about 96 minutes, and its simple radio signal could be heard by anyone with the right receiver.
+**It really is that fast.** The International Space Station is an orbiting cannonball with people inside. It flies a few hundred kilometres up at nearly 28,000 km/h, which is about 8 km every second, and goes round the Earth about every 90 minutes. Its crew see the Sun rise and set about sixteen times in every day. The first thing humans ever put into orbit was a metal ball called Sputnik 1, launched by the Soviet Union on 4 October 1957. It carried a simple radio transmitter, and it started the space age.
 
 **Higher is slower.** Gravity is weaker further from the Earth, so a higher orbit needs less speed, and it is also a longer way round. A satellite 35,786 km up takes 23 hours 56 minutes to go once round, exactly as long as the Earth takes to turn once, so it seems to hang over one spot on the equator. Many television and weather satellites sit there. The Moon is about nine times as far from the Earth's middle, at 384,400 km. It moves at only about 1 km every second and takes 27.3 days to go round.
 

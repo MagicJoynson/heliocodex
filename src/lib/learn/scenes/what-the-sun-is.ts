@@ -1,6 +1,6 @@
 /**
  * Pictures for the lesson "What the Sun is". Figures match the lesson: the nearest star is 270,000
- * times further than the Sun; the Sun is 109 Earths wide and holds 99.86% of the Solar System's
+ * times further than the Sun; the Sun is 109 Earths wide and holds 99.8% of the Solar System's
  * mass; the core is the inner quarter of the radius and the radiative zone reaches 70% of it.
  */
 import { type Scene, INK, SOFT, ACCENT, clamp, ease, label, stars, rng, nf } from '../stage';
@@ -65,7 +65,7 @@ const bigScene: Scene = {
     if (k > 0) {
       ctx.globalAlpha = k;
       line(ctx, [x0, y, x0 + (x1 - x0) * 0.9986, y], '#ffd08a', 5); line(ctx, [x0 + (x1 - x0) * 0.9986, y, x1, y], '#5d8fd6', 5);
-      label(ctx, 'The Sun: 99.86% of all the mass', x0, y - 14, { colour: ACCENT }); label(ctx, 'All the rest', x1, y - 14, { align: 'right', colour: SOFT });
+      label(ctx, 'The Sun: 99.8% of all the mass', x0, y - 14, { colour: ACCENT }); label(ctx, 'All the rest', x1, y - 14, { align: 'right', colour: SOFT });
       ctx.globalAlpha = 1;
     }
     say('109 Earths across', '1.3 million Earths would fit inside');

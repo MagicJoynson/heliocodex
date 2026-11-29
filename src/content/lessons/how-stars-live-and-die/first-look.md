@@ -36,7 +36,7 @@ When the fuel in the middle runs low, a star swells into a giant. What happens n
 
 **What is left.** Sometimes the collapsed middle becomes a neutron star: more than the mass of the Sun packed into a ball only about 20 km across. If the star was heavier still, nothing can stop the collapse, and it becomes a black hole.
 
-**Stars that have been seen to die.** In the year 1054 astronomers in China and elsewhere saw a new star, bright enough to see by day for about three weeks. It was a supernova, and its remains, the Crab Nebula, can be photographed today. In February 1987 a star exploded in the Large Magellanic Cloud, a small galaxy next to ours, and could be seen without a telescope. It was the nearest supernova since 1604.
+**Stars that have been seen to die.** In the year 1054 astronomers in China and elsewhere saw a new star, bright enough to see by day for weeks. It was a supernova, and its remains, the Crab Nebula, can be photographed today. In February 1987 a star exploded in the Large Magellanic Cloud, a small galaxy next to ours, and could be seen without a telescope. It was the nearest supernova since 1604.
 
 <figure class="photo">
   <img src="/img/learn/crab-nebula-hubble.jpg" alt="A ragged oval cloud laced with orange and green threads, glowing blue inside." width="1100" height="1100" loading="lazy" />
