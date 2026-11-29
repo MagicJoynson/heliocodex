@@ -1,6 +1,12 @@
 ---
 sources:
   - { label: "NASA, Basics of Space Flight, chapter 3", url: "https://science.nasa.gov/learn/basics-of-space-flight/chapter3-1/" }
+  - { label: "NASA NSSDC Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
+  - { label: "NASA NSSDC Moon fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
+  - { label: "Wikipedia, International Space Station", url: "https://en.wikipedia.org/wiki/International_Space_Station" }
+  - { label: "Wikipedia, Sputnik 1", url: "https://en.wikipedia.org/wiki/Sputnik_1" }
+  - { label: "Wikipedia, Kepler's laws of planetary motion", url: "https://en.wikipedia.org/wiki/Kepler%27s_laws_of_planetary_motion" }
+  - { label: "Wikipedia, Halley's Comet", url: "https://en.wikipedia.org/wiki/Halley%27s_Comet" }
 ---
 Throw a ball and it curves down to the ground. Throw it harder and it lands further away. Isaac Newton asked what would happen if you kept going.
 
@@ -14,5 +20,17 @@ That is an orbit: falling, and missing, for ever.
   <img src="/img/learn/charts/falling-round-the-earth.svg" alt="A drawing of the Earth with a tall mountain on top. Three dashed curves leave the mountain top and fall to the ground, each further round than the last. A fourth path, in gold, goes all the way round the Earth without touching it." width="1240" height="720" loading="lazy" />
   <figcaption><b>A drawing.</b> Isaac Newton's thought experiment, from his <i>Treatise of the System of the World</i>, published in 1728. Each faster shot falls just as fast as the last but travels further sideways while it falls. The gold path is fast enough that the round ground drops away beneath it as quickly as it falls. The mountain is drawn far too tall: a real one would need to stand above the air, more than 100 km high.</figcaption>
 </figure>
+
+**It really is that fast.** The International Space Station is an orbiting cannonball with people inside. It flies about 400 km up at roughly 28,000 km/h, which is 7.7 km every second, and goes round the Earth once in about 93 minutes. Its crew see the Sun rise and set about sixteen times in every day. The first thing humans ever put into orbit was a metal ball called Sputnik 1, launched by the Soviet Union on 4 October 1957. It went round in about 96 minutes, and its simple radio signal could be heard by anyone with the right receiver.
+
+**Higher is slower.** Gravity is weaker further from the Earth, so a higher orbit needs less speed, and it is also a longer way round. A satellite 35,786 km up takes 23 hours 56 minutes to go once round, exactly as long as the Earth takes to turn once, so it seems to hang over one spot on the equator. Many television and weather satellites sit there. The Moon is about nine times further out still, at 384,400 km. It moves at only about 1 km every second and takes 27.3 days to go round.
+
+**The Earth is in orbit too.** The Earth goes round the Sun at 29.8 km every second, which is more than 107,000 km/h, and one lap takes a year. You are moving at that speed now, and you cannot feel it, because everything round you is moving with you. In turn the whole Sun and its planets circle the middle of the Milky Way.
+
+**Orbits are ovals, not circles.** Newton's cannonball would go round in a perfect circle only at exactly the right speed. At other speeds the path becomes a stretched circle called an ellipse. The Earth's path is nearly a circle, but not quite: in early January we are about 147 million km from the Sun and in early July about 152 million km. The astronomer Johannes Kepler worked out in 1609 that the planets move in ellipses, by studying careful measurements of Mars. Comets can follow very stretched ellipses. Halley's Comet swings in close to the Sun, then out beyond Neptune, and comes back about every 76 years.
+
+**Falling too slowly.** A satellite that is too slow does not stay up. Its path dips towards the ground, and if it dips into the thin upper air it is slowed by it, drops lower, meets thicker air and burns up. Even the Space Station, high above most of the air, brushes against a few stray atoms and slowly sinks, so every so often its engines are fired to lift it again.
+
+**Going too fast.** Go faster than the circular speed and the orbit stretches into a longer oval. Go fast enough, about 11.2 km every second from the surface of the Earth, and the path never closes: the ball leaves for good.
 
 Nothing holds the Moon up. It is falling round the Earth, and the Earth is falling round the Sun.

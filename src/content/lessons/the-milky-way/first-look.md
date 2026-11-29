@@ -2,6 +2,8 @@
 sources:
   - { label: "NASA, Galaxies", url: "https://science.nasa.gov/universe/galaxies/" }
   - { label: "ESA, Gaia", url: "https://www.esa.int/Science_Exploration/Space_Science/Gaia" }
+  - { label: "Nobel Prize in Physics 2020: black holes and the centre of our galaxy", url: "https://www.nobelprize.org/prizes/physics/2020/summary/" }
+  - { label: "NASA, the Andromeda Galaxy", url: "https://science.nasa.gov/universe/galaxies/andromeda/" }
 ---
 On a clear, dark night far from street lights, you can see a pale, cloudy band stretching across the sky. People long ago called it the Milky Way.
 
@@ -18,8 +20,19 @@ The whole disc turns. The Sun and its planets go round the centre at about 230 k
 
 Nobody has ever taken a picture of the Milky Way from outside. Nothing we have made has left it, or will for a very long time. Every picture of the whole galaxy is a drawing made from measurements.
 
-
 <figure class="photo">
   <img src="/img/learn/ngc-6744-eso.jpg" alt="A spiral galaxy seen nearly face on, with a yellow centre and loose blue arms dotted with pink." width="1100" height="926" loading="lazy" />
   <figcaption><b>A photograph.</b> Not the Milky Way, but probably a fair likeness: the spiral galaxy NGC 6744, taken with the 2.2-metre telescope at La Silla in Chile. Someone there, looking back, would see us much like this. Credit: ESO, CC BY 4.0.</figcaption>
 </figure>
+
+**How big it is.** The disc is about 100,000 light years across, which is a hundred times wider than it is thick. Light, the fastest thing there is, takes 100,000 years to cross it. The Sun is about 26,700 light years from the middle, so the light from the centre of the galaxy that reaches us tonight set out about 26,700 years ago, in the last ice age.
+
+**Why we see a band.** Because we are inside a flat disc, there are far more stars in the direction along it than in any other direction, and they blend into a glow. Great dark lanes cut through the band. These are not gaps. They are clouds of dust, which hide the stars behind them. The dust is the reason we cannot see the middle of the galaxy in ordinary light, and why the middle has to be studied in infrared light and radio waves, which pass through dust.
+
+**What is in the middle.** At the centre of the Milky Way is a black hole about four million times the mass of the Sun, called Sagittarius A*. Astronomers worked out that it was there by following the paths of stars that swing round it, and in 2022 the Event Horizon Telescope produced its first picture, a ring of glowing gas round a dark hole. The 2020 Nobel Prize in Physics was shared in part for the work that showed it was there.
+
+**A map from the inside.** The European Space Agency's Gaia spacecraft has measured the positions and movements of nearly two billion stars, more than any survey before it. From that, astronomers are building a three-dimensional map of our part of the galaxy and watching how it turns. Even so, it is only a small fraction of all the galaxy's stars.
+
+**Not alone.** The Milky Way has neighbours. The two Magellanic Clouds, seen in the photograph above, are small galaxies that circle ours and can be seen with the naked eye from the southern half of the world. The nearest big spiral is the Andromeda Galaxy, about two and a half million light years away. On a dark night, from the northern half of the world, it can be seen as a faint smudge without a telescope. It is among the most distant things anyone can see with their own eyes.
+
+The galaxy is the home of everything this site describes: the Sun and its planets, every star you can see, and most of the nebulae. Beyond it are the other galaxies, and beyond them the rest of the universe.
