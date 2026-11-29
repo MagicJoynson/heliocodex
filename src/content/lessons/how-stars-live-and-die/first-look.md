@@ -15,7 +15,7 @@ Then, for most of its life, almost nothing changes. The Sun has shone steadily f
 
 When the fuel in the middle runs low, a star swells into a giant. What happens next depends on its size. A star like the Sun puffs its outer layers gently away and leaves a small, hot ember. A heavy star blows itself apart.
 
-**Nobody has watched a star age.** A human life is far too short, so astronomers put millions of stars of every age in order, like a crowd of every age.
+**Nobody has watched a star age.** A human life is far too short, so astronomers put millions of stars of every age in order, like a crowd with people of every age in it.
 
 **Birth.** Stars form in clouds like the Orion Nebula, about 1,300 light years away, which you can just see without a telescope as a faint smudge in Orion's sword. Where the cloud is a little denser, gravity pulls it together. Stars are rarely born alone: one cloud makes hundreds or thousands of them at once.
 
