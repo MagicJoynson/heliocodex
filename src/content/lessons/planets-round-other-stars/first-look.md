@@ -4,7 +4,7 @@ sources:
 ---
 The Sun is a star, and it has planets. For centuries people wondered whether other stars have planets too. Until the 1990s nobody knew.
 
-Now we know that most of them do. More than 6,000 planets have been found round other stars, as NASA's list stood on 11 November 2026, and there are probably more planets in our galaxy than there are stars.
+Now we know that most of them do. More than 6,000 planets have been found round other stars, as of November 2026, and there are probably more planets in our galaxy than there are stars.
 
 They are very hard to see. A planet gives out no light of its own, and it sits right beside a star that is millions or billions of times brighter. Looking for one is like looking for a moth beside a lighthouse from hundreds of kilometres away.
 
@@ -26,3 +26,13 @@ So astronomers watch the star instead. If a planet passes in front of its star, 
 </figure>
 
 Many of the planets found this way are nothing like ours. Some are giants so close to their star that a year lasts three days.
+
+An exoplanet is any planet beyond the Solar System. Most circle other stars, but some, called rogue planets, are free-floating and belong to no star. Planets are believed to number in the billions, and the first were found just over three decades ago. Most of those found so far are in a relatively small region of the galaxy, within thousands of light years of the Sun. Even the nearest known, Proxima Centauri b, is about 4.2 light years away.
+
+The planets found are not all like ours. By measuring both the size and the weight of a planet, astronomers can tell what it is made of, and the range runs from rocky, like the Earth and Venus, to gas-rich, like Jupiter and Saturn. Some may be dominated by water or ice, others by iron or carbon. There are lava worlds covered in molten seas, and puffy planets as light as Styrofoam.
+
+The TESS satellite, which launched in 2018, finds planets the way described above. It stares at patches of the sky, watching for the dips in starlight that a transit causes, and more than 1,000 of the candidates it has found have since been confirmed. It has also found a planet by a second method, microlensing, in which the light of a distant star is magnified by a nearer star passing in front of it.
+
+One nearby star, TRAPPIST-1, about 40 light years away, has seven Earth-sized planets. The first of them were found in 2016 by the TRAPPIST telescope in Chile, and NASA's Spitzer Space Telescope and several ground-based telescopes uncovered the rest.
+
+The question people most want to ask is whether any of these planets could hold life. The answer starts with the habitable zone: the region round a star where a planet could have liquid water on its surface, not too hot and not too cold. Whether life exists beyond the Earth is, NASA says, one of the most profound questions of all time.
