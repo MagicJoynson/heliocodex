@@ -16,3 +16,11 @@ The third is what the universe is made of. For a few minutes at the start, the w
 The fourth is that the past looks different. Light from far away is old, so looking far is looking back. This real photograph reaches back about 13 billion years. The most distant galaxies in it are small, ragged and young. If the universe had always been here, far-off galaxies would look just like the ones nearby.
 
 Any one of these might be explained some other way. Nobody has found another idea that explains all four at once. That is what it means to say the Big Bang is well established: not that it has been seen, but that it keeps passing tests it could have failed.
+
+The oldest light has a story of its own. For roughly the first 380,000 years the universe was filled with a hot plasma of particles, mostly protons, neutrons and electrons, mixed with light. The light kept colliding with free electrons, so it could not travel far, like being in a fog. By about 380,000 years the universe had cooled to around 3,000 kelvin, and at that point electrons combined with protons into hydrogen atoms. With no free electrons left, the light could move freely and the universe became transparent.
+
+This glow, left over from the Big Bang, fills the whole universe. Space has been stretching ever since, and it has stretched the wavelength of that light to roughly a millimetre, which is why it is now a microwave glow at just 2.7 kelvin, a little above absolute zero. There are about 400 of these photons in every cubic centimetre of space, according to ESA.
+
+The prediction came first. George Gamow, Ralph Alpher and Robert Herman worked out in the late 1940s that the light should exist, while they were studying how the first light elements were made. It was found by accident in the 1960s. The European Space Agency's Planck observatory later mapped the glow across the whole sky with more sensitivity and resolution than any earlier mission, and the faint patches in the map carry traces of the seeds from which the stars and galaxies eventually grew.
+
+This is the furthest back in time that we can explore using light, and the pattern in it holds a complex story that helps scientists understand the history of the universe both before and after the light was released.
