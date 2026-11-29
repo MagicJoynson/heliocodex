@@ -1,6 +1,8 @@
 ---
 sources:
   - { label: "NASA, TRAPPIST-1", url: "https://science.nasa.gov/exoplanets/trappist1/" }
+  - { label: "ESO, Three potentially habitable worlds found around nearby ultracool dwarf star (2016)", url: "https://www.eso.org/public/news/eso1615/" }
+  - { label: "NASA Exoplanet Archive, TRAPPIST-1 system overview", url: "https://exoplanetarchive.ipac.caltech.edu/overview/TRAPPIST-1" }
 ---
 About 40 light years from here there is a small, dim, red star called TRAPPIST-1. It is only a little wider than Jupiter.
 
