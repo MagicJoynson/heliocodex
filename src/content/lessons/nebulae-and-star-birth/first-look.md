@@ -2,6 +2,7 @@
 sources:
   - { label: "NASA Space Place, What is a nebula?", url: "https://spaceplace.nasa.gov/nebula/en/" }
   - { label: "NASA, Messier 42 (the Orion Nebula)", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-42/" }
+  - { label: "Kounkel et al. 2017, The Gould's Belt Distances Survey (GOBELINS), Orion Nebula Cluster distance", url: "https://arxiv.org/abs/1609.04041" }
   - { label: "NASA, Stars", url: "https://science.nasa.gov/universe/stars/" }
 ---
 The space between the stars is not quite empty. Here and there it holds huge clouds of gas and dust. A cloud like this is called a nebula, which is the Latin word for cloud.
@@ -23,3 +24,11 @@ Other nebulae mark the end of a star, not the start. When a star dies, it throws
 </figure>
 
 In time that gas drifts into new clouds, and new stars are made from it.
+
+**Two kinds of cloud.** A nebula is a giant cloud of dust and gas in space. Some are made of gas and dust that a dying star sheds or blasts out, as in a planetary nebula or a supernova remnant. Others are regions where new stars are just beginning to form. The Orion Nebula is the second kind, and the Ring Nebula above is the first.
+
+**The cosmic fire.** The Maya of Mesoamerica believed the Orion Nebula was the cosmic fire of creation, and NASA calls it a stellar nursery that many cultures have known through history. It is bright enough to see without a telescope, at apparent magnitude 4, and January is the best month to look. NASA's page gives the distance as 1,500 light years, which makes it the closest large star-forming region to the Earth. A careful survey with a network of radio telescopes, called GOBELINS, measured about 1,300 light years, and that is the figure used here.
+
+**The four that shine.** The bright middle of the nebula is the home of four massive young stars called the Trapezium, because they sit in a small four-sided pattern. Ultraviolet light from these stars is carving a cavity in the nebula and holding back the growth of hundreds of smaller stars. Hubble's sharpest picture of the whole nebula was made from 520 separate exposures in different colours of light and holds over a billion pixels. In it, orange shows hydrogen, green shows oxygen, and red shows sulphur and infrared light.
+
+**Planets in the making.** Hubble has also found small, dark, flat discs of dust round newborn stars in the Orion Nebula. In one picture a disc is seen edge-on, like an interstellar frisbee, with its star hidden. The disc may be a planetary system in the making, and our own solar system probably formed from a disc like this 4.5 billion years ago.

@@ -16,3 +16,15 @@ We only ever see one side. The Moon turns once in exactly the time it takes to g
 Nobody had seen the far side until a Soviet spacecraft photographed it in 1959. It was a surprise. It has hardly any dark seas, only craters upon craters. It is not dark, though. It gets as much sunlight as the side we see.
 
 Twelve people have walked on the Moon, all of them between July 1969 and December 1972. Their footprints are still there. The Moon has no air and no weather to wear them away.
+
+**Seas and highlands.** NASA says the light areas are called the highlands. The dark seas, in Latin the maria, are huge impact basins that were later flooded with lava, between 4.2 and 1.2 billion years ago. Because the two kinds of ground differ in age and in the rock they are made of, they help show how the early crust may have formed as an ocean of molten rock crystallised. Nearly the whole Moon is covered by a layer of charcoal-grey powdery dust and rocky rubble, called regolith, made by billions of years of impacts. With so little air to stop them, asteroids, meteoroids and comets have rained on it ever since, which is why it is so crowded with craters. Tycho, one of the best known, is more than 85 km wide.
+
+**Why we get phases.** The Moon is lit by the Sun all the time, half at once. As it goes round the Earth, we see more or less of the lit half. At full moon the side facing us is fully lit. At new moon the far side has full sunlight and our side is in its night. This is why NASA calls "dark side of the Moon" misleading. It is the far side, and it gets its share of daylight. The Moon takes 27 days to orbit the Earth and to turn once on its axis, but because the Earth is moving round the Sun too, the cycle of phases that we see takes about 29 days.
+
+**A hard place to live.** The Moon has only a very thin, weak atmosphere called an exosphere, which is no use for breathing and gives no protection from the Sun's radiation or from impacts. Gravity at the surface is one-sixth of the Earth's, so astronauts seem to bounce when they walk. In full Sun the surface reaches about 127 degrees Celsius, and in darkness it drops to about minus 173.
+
+**Water.** Scientists once thought the Moon was dry. The first definite discovery of water came in 2008, when India's Chandrayaan-1 detected hydroxyl molecules across the surface, most of all near the poles. Later missions found high concentrations of ice in permanently shadowed regions at the poles. In 2020 NASA's SOFIA aircraft confirmed water on the sunlit surface too, in the large crater Clavius.
+
+**Moving away.** The Moon is slowly drifting away from us, by about 3.8 cm, or an inch and a half, every year.
+
+**What astronauts brought home.** The Apollo missions returned 382 kg of lunar rock and soil, which scientists are still studying. More than 105 robotic spacecraft have been launched to explore the Moon, and it is the only world beyond Earth that people have so far visited. Left behind are pieces of equipment, American flags and even a camera.
