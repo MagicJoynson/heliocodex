@@ -17,11 +17,11 @@ This had happened once before. Ceres, found in 1801, was called a planet at firs
 
 None of this makes Pluto dull. In July 2015 the spacecraft New Horizons flew past and sent back the first close pictures. They show a world with five moons and a pale plain the shape of a heart. Not everyone agrees with the 2006 decision, and people still argue about it.
 
-The three tests were set by the International Astronomical Union, and its wording for a dwarf planet is "an object in orbit around the Sun that is large enough to pull itself into a nearly round shape but has not been able to clear its orbit of debris". Pluto, NASA explains, falls into that class because it lies beyond Neptune, where other objects might cross its path.
+A dwarf planet, in NASA's words, orbits the Sun and is nearly round but has not been able to clear its orbit of debris. NASA explains that Pluto was reclassified because other objects might cross its orbit.
 
-The IAU has so far recognised five dwarf planets. In order of distance from the Sun they are Ceres, Pluto, Haumea, Makemake and Eris, and the IAU says there may be many more, perhaps more than a hundred, still to be found. Haumea spins so fast that it is stretched into the shape of a football. Makemake is the second-brightest object in the Kuiper belt, after Pluto. Eris was discovered on 5 January 2005 by Mike Brown, Chad Trujillo and David Rabinowitz, and is nearly the same size as Pluto.
+The IAU has so far recognised five dwarf planets. In order of distance from the Sun they are Ceres, Pluto, Haumea, Makemake and Eris, and NASA says the IAU thinks there may be many more, perhaps more than a hundred, still to be found. Haumea spins so fast that it is stretched into the shape of a football. Makemake is the second-brightest object in the Kuiper belt, after Pluto. Eris was discovered on 5 January 2005 by Mike Brown, Chad Trujillo and David Rabinowitz, and is nearly the same size as Pluto.
 
-Pluto is only about 1,400 miles wide, about half the width of the United States, and it is orbited by five known moons. The largest, Charon, is about half Pluto's size, the largest moon in the Solar System compared with the planet it orbits, so that the two are sometimes called a double planet. Pluto was named by an 11-year-old girl, Venetia Burney of Oxford, in 1930.
+Pluto is only about 2,380 kilometres wide, roughly half the width of the United States, and it is orbited by five known moons. The largest, Charon, is about half Pluto's size, the largest moon in the Solar System compared with the planet it orbits, so that the two are sometimes called a double planet. Pluto was named by an 11-year-old girl, Venetia Burney of Oxford, in 1930.
 
 Ceres, the only dwarf planet in the inner Solar System, is the largest object in the asteroid belt and holds a quarter of the belt's mass. Pluto is still 14 times more massive. Ceres was the first dwarf planet visited by a spacecraft, NASA's Dawn, which arrived in 2015.
 

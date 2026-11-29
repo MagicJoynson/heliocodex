@@ -1,7 +1,9 @@
 ---
 sources:
   - { label: "Kopparapu and others 2013, Habitable zones around main-sequence stars: new estimates", url: "https://arxiv.org/abs/1301.6674" }
+  - { label: "NASA NSSDC, Venus fact sheet (464 °C, surface pressure 92 bar)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html" }
   - { label: "NASA, Venus facts", url: "https://science.nasa.gov/venus/venus-facts/" }
+  - { label: "NASA NSSDC, Mars fact sheet (average temperature about -65 °C)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html" }
   - { label: "NASA, Mars facts", url: "https://science.nasa.gov/mars/facts/" }
   - { label: "NASA, Earth facts", url: "https://science.nasa.gov/earth/facts/" }
   - { label: "NASA, Enceladus", url: "https://science.nasa.gov/saturn/moons/enceladus/" }
@@ -20,8 +22,6 @@ And water turns up outside the zone altogether. This is Enceladus, a small moon 
 
 The zone is only part of the picture, because places that are now dry or cold may once have been different. NASA's missions have found plenty of evidence that Mars was much wetter and warmer, with a thicker atmosphere, billions of years ago. So scientists do not expect living things on Mars now. They are looking for signs of life from long ago.
 
-Venus has a surprise of its own. About 50 kilometres up, the temperature is 30 to 70 °C and the air pressure is similar to that on the Earth's surface, a range that could suit microbes that live in extreme places on the Earth. At the tops of the clouds there are dark streaks that absorb ultraviolet light and have so far not been explained. The most likely explanation is fine particles, ice crystals or a chemical compound, but some astrobiologists have considered whether they could be microbes. NASA stresses that none of the findings is compelling evidence for life in the clouds.
+Venus has a surprise of its own. About 50 kilometres up, the temperature is 30 to 70 °C and the air pressure is similar to that on the Earth's surface, a range that could suit microbes that live in extreme places on the Earth. At the tops of the clouds there are dark streaks that absorb ultraviolet light and have so far not been explained. The most likely explanation is fine particles, ice crystals or a chemical compound, but some astrobiologists have considered whether they could be microbes. Winds at the cloud tops reach 360 kilometres an hour, yet scientists cannot explain why the streaks stay intact. NASA stresses that none of the findings is compelling evidence for life in the clouds.
 
 Enceladus is only about 500 kilometres across, as wide as Arizona. Its surface temperature is about −201 °C, and yet it is not cold and inactive underneath. Jets of water vapour and ice particles shoot into space at about 400 metres a second, and from samples taken by spacecraft scientists have found most of the chemical ingredients needed for life. They think there are hot vents on the sea floor, releasing mineral-rich water into the ocean.
-
-Those streaks sit at the tops of the clouds, which winds measured at up to 360 kilometres an hour whip around the planet, and scientists cannot yet say why the streaks stay intact in them.
