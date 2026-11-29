@@ -1,192 +1,253 @@
 ---
 import { PLANNED_LESSONS } from '../../data/plan';
 import Reading from '../../layouts/Reading.astro';
+import tones from '../../data/image-tones.json';
 import { PACKS, packLessons } from '../../lib/learn/packs';
-import { PLACES, IDEAS, TICKS, along } from '../../lib/learn/map';
-import { allLessons, allTerms, allFacts, STRAND_NAMES } from '../../lib/v2/margin/content';
+import { PLACES, SUBJECT_ORDER, along, thumb } from '../../lib/learn/map';
+import { allLessons, allTerms, allFacts, STRAND_NAMES, LEVEL_NAMES, LEVEL_ORDER, levelOf, type Lesson } from '../../lib/v2/margin/content';
 
 const [lessons, terms, facts] = await Promise.all([allLessons(), allTerms(), allFacts()]);
+const byId = new Map(lessons.map((l) => [l.id, l]));
 const inStrand = (id: string) => lessons.filter((l) => l.data.strand === id);
-const count = (n: number) => `${n} ${n === 1 ? 'lesson' : 'lessons'}`;
-const planned = (id: string) => PLANNED_LESSONS[id]?.length ?? 0;
-// nearer places glow the colour of sunlight, the farthest the cold blue of very old light
+const words = (s: string) => (s.match(/\S+/g) ?? []).length;
+const minutes = (l: Lesson, level: string) => {
+  const lv = l.levels.find((x) => levelOf(x) === level);
+  return lv ? Math.max(1, Math.round(words((lv.body ?? '').replace(/<[^>]+>/g, ' ')) / 200)) : 0;
+};
+const levelsOf = (l: Lesson) => LEVEL_ORDER.filter((k) => l.levels.some((x) => levelOf(x) === k));
+const hasLevel = (k: string) => lessons.filter((l) => levelsOf(l).includes(k)).length;
+const packMinutes = (ids: string[]) => ids.reduce((n, id) => { const l = byId.get(id); return n + (l ? minutes(l, 'first-look') : 0); }, 0);
+
+// each lesson gets a picture of its own where it has one: the first good photograph no other lesson on this page has taken
+const lit = tones as Record<string, number>;
+const taken = new Set<string>();
+const pic = (l: Lesson) => {
+  const found: string[] = [];
+  for (const lv of l.levels) for (const m of (lv.body ?? '').matchAll(/src="(\/img\/learn\/(?!charts\/)[^"]+\.(?:jpg|png|webp))"/g)) found.push(m[1]);
+  const own = found.find((x) => (lit[x] ?? 1) >= 0.08 && !taken.has(x));
+  if (own) { taken.add(own); return { src: own, face: false }; }
+  const t = thumb(l);
+  if (t) taken.add(t.src);
+  return t;
+};
+
+const SHOWN = 2;
+const subjects = SUBJECT_ORDER.filter((id) => inStrand(id).length).map((id) => {
+  const place = PLACES.find((p) => p.strand === id);
+  const list = inStrand(id);
+  return { id, name: STRAND_NAMES[id], list, shown: list.slice(0, SHOWN).map((l) => ({ l, t: pic(l) })), place, more: (PLANNED_LESSONS[id]?.length ?? 0) > 0, a: place ? along(place.from) : 0, b: place ? along(place.to) : 0 };
+});
+const places = subjects.filter((s) => s.place);
+const ideas = subjects.filter((s) => !s.place);
 const tint = (t: number) => `color-mix(in oklab, #f0c27a, #8eaeff ${Math.round(t * 100)}%)`;
-const places = PLACES.map((p) => {
-  const a = along(p.from), b = along(p.to);
-  return { ...p, name: STRAND_NAMES[p.strand], lessons: inStrand(p.strand), a, b, tint: tint((a + b) / 2) };
-}).filter((p) => p.lessons.length);
-const ideas = IDEAS.map((id) => ({ id, name: STRAND_NAMES[id], lessons: inStrand(id) })).filter((i) => i.lessons.length);
 const first = PACKS[0];
-// the other packs are drawn as discs whose area grows with the number of lessons in them
-const most = Math.max(...PACKS.slice(1).map((p) => packLessons(p).length));
-const packs = PACKS.slice(1).map((p) => ({ ...p, n: packLessons(p).length, d: Math.sqrt(packLessons(p).length / most) }));
-const ticks = TICKS.filter((t) => t.s > 1);
+const routes = PACKS.slice(1);
+const n = lessons.length;
+const deeper = lessons.filter((l) => levelsOf(l).includes('the-physics') || levelsOf(l).includes('the-frontier'));
+const START_PIC = { src: '/img/learn/earth-blue-marble-apollo-17.jpg', width: 1100, height: 1100 };
 ---
-<Reading title="Learn" path="/learn" description="Short lessons on how space works, from why there are seasons to what the Sun is made of, from the ground under your feet to the oldest light there is.">
+<Reading title="Lessons" path="/learn" description={`${n} lessons on ${subjects.length} subjects, from the ground under your feet to the oldest light, each written at up to four depths.`}>
   <header class="reading-head with-pic" style="--pic: url(/img/learn/orion-nebula-hubble.jpg)">
     <p class="label">Learn</p>
-    <h1>How it all works</h1>
-    <p class="lead">{lessons.length} short lessons, each written at more than one depth. The first look needs nothing but curiosity; the next level down has the numbers and the reasons.</p>
+    <h1>Every lesson, in one place</h1>
+    <p class="lead">{n} lessons on {subjects.length} subjects, from the ground under your feet to the oldest light. Each is written at more than one depth, so you can stop at the idea or go on to the numbers and the equations.</p>
   </header>
 
-  <section class="start" aria-labelledby="start-h">
-    <a class="start-pic" href={`/learn/packs/${first.id}`} tabindex="-1" aria-hidden="true"><img src={first.photo.src} alt="" width={first.photo.width} height={first.photo.height} /></a>
-    <div class="start-words">
-      <p class="label">New here? Start here</p>
-      <h2 id="start-h">{first.name}</h2>
-      <p class="start-line">{first.blurb} About five minutes each.</p>
-      <p class="start-go">
-        <a class="start-btn" href={`/learn/${packLessons(first)[0]}`}>Begin the first lesson</a>
-        <a class="start-link" href={`/learn/packs/${first.id}`}>See all {packLessons(first).length}</a>
-      </p>
-    </div>
-  </section>
-
-  <section class="outward" aria-labelledby="out-h">
-    <div class="out-head">
-      <h2 id="out-h">Outward from here</h2>
-      <p>Every place the lessons go, set out by how long its light takes to reach you. Each step along the scale is ten times longer than the one before. A small dashed ring beside a number means more lessons on that subject are on the way.</p>
-    </div>
-    <div class="scale" aria-hidden="true">
-      <span class="scale-here">Here</span>
-      <span class="scale-track">{ticks.map((t) => <i style={`--x:${along(t.s)}`}><b>{t.label}</b></i>)}</span>
-    </div>
-    <ol class="places">
-      {places.map((p) => (
+  <section class="depths" aria-labelledby="depth-h">
+    <h2 id="depth-h" class="vh">The four depths</h2>
+    <ol>
+      {LEVEL_ORDER.map((k, i) => (
         <li>
-          <a href={`/learn/subject/${p.strand}`} style={`--a:${p.a};--b:${p.b};--tint:${p.tint}`}>
-            <span class="p-name">{p.name}</span>
-            <span class="p-count">{count(p.lessons.length)}{planned(p.strand) > 0 && <span class="outline-n" aria-hidden="true"></span>}</span>
-            <span class="p-track" aria-hidden="true">{ticks.map((t) => <i style={`--x:${along(t.s)}`} />)}<span class:list={['p-bar', { dot: p.b - p.a < 0.012 }]} /></span>
-            <span class="p-reach">{p.reach}</span>
-          </a>
+          <span class="dp-bars" aria-hidden="true">{LEVEL_ORDER.map((_, j) => <i class:list={{ on: j <= i }} />)}</span>
+          <span class="dp-name">{LEVEL_NAMES[k].name}</span>
+          <span class="dp-about">{LEVEL_NAMES[k].reader}</span>
         </li>
       ))}
     </ol>
   </section>
 
-  <div class="lower">
-    <section class="ideas" aria-labelledby="ideas-h">
-      <h2 id="ideas-h">Ideas that run through all of it</h2>
-      <p class="sub">Not places but the rules and the tools: what holds everything together, and how anyone knows.</p>
-      <ul>
-        {ideas.map((i) => (
+  <section class="start" aria-labelledby="start-h">
+    <a class="start-pic" href={`/learn/packs/${first.id}`} tabindex="-1" aria-hidden="true"><img src={START_PIC.src} alt="" width={START_PIC.width} height={START_PIC.height} /></a>
+    <div class="start-words">
+      <p class="label">New here? Start here</p>
+      <h2 id="start-h">{first.name}</h2>
+      <p class="start-line">{first.blurb}</p>
+      <p class="start-go">
+        <a class="start-btn" href={`/learn/${packLessons(first)[0]}`}>Begin the first lesson</a>
+        <a class="start-link" href={`/learn/packs/${first.id}`}>The whole route, about {packMinutes(packLessons(first))} minutes</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="routes" aria-labelledby="routes-h">
+    <div class="sec-head">
+      <h2 id="routes-h">Routes through the lessons</h2>
+      <p>One subject gathered from every part of the site, in the order that makes it easiest to follow.</p>
+    </div>
+    <ul>
+      {routes.map((p) => {
+        const ids = packLessons(p);
+        return (
           <li>
-            <a class="i-name" href={`/learn/subject/${i.id}`}>{i.name}</a>
-            <span class="i-count">{i.lessons.length}{planned(i.id) > 0 && <span class="outline-n" aria-hidden="true"></span>}</span>
-            <p>{i.lessons.slice(0, 3).map((l) => l.data.title).join(' · ')}</p>
+            <a href={`/learn/packs/${p.id}`}>
+              <span class="r-disc"><img src={p.photo.src} alt="" width="64" height="64" loading="lazy" decoding="async" /></span>
+              <span class="r-name">{p.name}</span>
+              <span class="r-meta">{ids.length} lessons · about {packMinutes(ids)} min</span>
+            </a>
           </li>
-        ))}
-      </ul>
-    </section>
-
-    <aside class="side">
-      <section class="lookups" aria-labelledby="look-h">
-        <h2 id="look-h">Look something up</h2>
-        <p><a href="/glossary">Glossary</a> {terms.length} words, each in one plain sentence.</p>
-        <p><a href="/learn/facts">Facts</a> {facts.length} short facts with a number in them, and where each comes from.</p>
-      </section>
-    </aside>
-  </div>
-
-  <section class="packs" aria-labelledby="packs-h">
-    <h2 id="packs-h">Lesson packs</h2>
-    <p class="sub">One subject, from every part of the site, in the best order to read it. Drawn to scale by how many lessons they hold.</p>
-    <ul class="discs">
-      {packs.map((p) => (
-        <li style={`--d:${p.d}`}>
-          <a href={`/learn/packs/${p.id}`}>
-            <span class="disc"><img src={p.photo.src} alt="" width={p.photo.width} height={p.photo.height} loading="lazy" /></span>
-            <span class="d-name">{p.name}</span>
-            <span class="d-count">{p.n} lessons</span>
-          </a>
-        </li>
-      ))}
+        );
+      })}
     </ul>
+  </section>
+
+  <section class="catalogue" aria-labelledby="all-h">
+    <div class="sec-head">
+      <h2 id="all-h">By subject</h2>
+      <p>Near to far, by how long their light takes to reach you. Each shows where to begin; the link opens every lesson on it.</p>
+    </div>
+    <div class="grid">
+      {subjects.map((s, si) => (
+        <section class="subject" id={`s-${s.id}`} aria-labelledby={`h-${s.id}`}>
+          <header>
+            <h3 id={`h-${s.id}`}><a href={`/learn/subject/${s.id}`}>{s.name}</a>{s.more && <span class="outline-n" aria-hidden="true"></span>}</h3>
+            {s.place ? (
+              <p class="reach">
+                <span class="mini" aria-hidden="true"><span class:list={['mini-bar', { dot: s.b - s.a < 0.012 }]} style={`--a:${s.a};--b:${s.b};--tint:${tint((s.a + s.b) / 2)}`} /></span>
+                {s.place.reach}
+              </p>
+            ) : <p class="reach">Runs through every place</p>}
+          </header>
+          <ol class="rows">
+            {s.shown.map(({ l, t }, i) => (
+              <li class:list={{ extra: i >= 2, lead: i === 0 }}>
+                <a href={`/learn/${l.id}`}>
+                  <span class="c-pic">{i === 0 && t ? <img src={t.src} class:list={[{ face: t.face }]} alt="" width="160" height="100" loading="lazy" decoding="async" /> : null}</span>
+                  <span class="c-words">
+                    {i === 0 && l.data.title.toLowerCase() === s.name.toLowerCase() ? (
+                      <>
+                        <span class="c-title"><span class="c-first">Begin · </span><span class="vh">{l.data.title}. </span>{l.data.summary}</span>
+                      </>
+                    ) : (
+                      <>
+                        <span class="c-title">{i === 0 && <span class="c-first">Begin · </span>}{l.data.title}</span>
+                        <span class="c-line">{l.data.summary}</span>
+                      </>
+                    )}
+                    <span class="c-meta"><span class="dp-bars" aria-hidden="true">{LEVEL_ORDER.map((k) => <i class:list={{ on: levelsOf(l).includes(k) }} />)}</span><span>{levelsOf(l).length} depths</span><span class="sep" aria-hidden="true">·</span><span>{minutes(l, 'first-look')} min first look</span></span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ol>
+          <p class="all"><a href={`/learn/subject/${s.id}`}>{s.list.length > SHOWN ? `All ${s.list.length} lessons` : `The ${s.list.length === 1 ? 'lesson' : `${s.list.length} lessons`} in order`}<span aria-hidden="true"> →</span></a></p>
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <section class="deeper" aria-labelledby="deep-h">
+    <div class="sec-head">
+      <h2 id="deep-h">For the equations</h2>
+      <p>{deeper.length} lessons go on to a depth with the physics worked through, and a few to what is still argued over.</p>
+    </div>
+    <ul>{deeper.map((l) => <li><a href={`/learn/${l.id}`}>{l.data.title}</a></li>)}</ul>
+    <p class="look"><a href="/glossary">Glossary</a>, {terms.length} words in one plain sentence each. <a href="/learn/facts">Facts</a>, {facts.length} short ones with a number and where it comes from.</p>
   </section>
 </Reading>
 
 <style>
   h2 { font: 400 clamp(1.6rem, 2.6vw, 2.1rem)/1.12 var(--r-serif); letter-spacing: -.01em; margin: 0; }
-  .sub { font: 300 1.02rem/1.5 var(--r-serif); color: var(--ink-faint); margin: .6rem 0 1.6rem; max-width: 34rem; }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .sec-head { display: grid; gap: .6rem; margin-bottom: 1.8rem; max-width: 44rem; }
+  .sec-head p { font: 300 1.05rem/1.5 var(--r-serif); color: var(--ink-faint); margin: 0; }
 
-  .start { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: 2rem 3.5rem; align-items: center; padding: 2.4rem 0 2.8rem; border-top: 1px solid var(--rule); }
+  /* the four depths, set out once as a key: more bars lit, more depth */
+  .depths ol { list-style: none; margin: 0 0 2.2rem; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 2rem; border-top: 1px solid var(--rule); }
+  .depths li { display: grid; gap: .3rem; padding: 1.2rem 0 .4rem; align-content: start; }
+  .dp-bars { display: inline-flex; gap: 3px; align-items: flex-end; height: 14px; }
+  .dp-bars i { display: block; width: 5px; height: 6px; background: rgba(236,231,220,.18); border-radius: 1px; }
+  .dp-bars i:nth-child(2) { height: 8px; } .dp-bars i:nth-child(3) { height: 11px; } .dp-bars i:nth-child(4) { height: 14px; }
+  .dp-bars i.on { background: var(--accent); }
+  .dp-name { font: 400 1.22rem/1.2 var(--r-serif); margin-top: .3rem; }
+  .dp-about { font: 300 1rem/1.4 var(--r-serif); color: var(--ink-soft); }
+
+  .start { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: 2rem 3.5rem; align-items: center; padding: 2.2rem 0 2.4rem; border-top: 1px solid var(--rule); }
   .start-pic { display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 4px; background: #000; }
   .start-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .start h2 { font: 300 clamp(2rem, 3.4vw, 2.8rem)/1.05 var(--r-serif); letter-spacing: -.015em; margin: .7rem 0 .9rem; }
   .start-line { font: 300 1.12rem/1.6 var(--r-serif); color: var(--ink-soft); margin: 0; }
-  .start-go { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; margin: 1.5rem 0 0; font: 400 .76rem/1 var(--r-mono); letter-spacing: .12em; text-transform: uppercase; }
+  .start-go { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; margin: 1.6rem 0 0; font: 400 .82rem/1.3 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; }
   .start-btn { padding: 15px 22px; border-radius: 999px; background: var(--accent); color: #160f05 !important; text-decoration: none; }
   .start-btn:hover { background: #f3d4a2; }
-  .start-link { text-decoration: none; border-bottom: 1px solid rgba(233,196,138,.5); padding-bottom: 3px; }
+  .start-link { text-decoration: none; border-bottom: 1px solid rgba(233,196,138,.5); padding: 10px 0 3px; }
 
-  /* the map: one row per place, its reach drawn on a scale of light-travel time */
-  .outward { --name-col: 17rem; --reach-col: 15rem; padding: 2.6rem 0 1rem; border-top: 1px solid var(--rule); }
-  .out-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .6rem 2rem; margin-bottom: 1.8rem; }
-  .out-head p { font: 300 1.02rem/1.5 var(--r-serif); color: var(--ink-faint); margin: 0; max-width: 34rem; }
-  .scale { display: grid; grid-template-columns: var(--name-col) minmax(0, 1fr) var(--reach-col); gap: 0 1.6rem; font: 400 .66rem/1 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); padding-bottom: .7rem; }
-  .scale-here { grid-column: 1; text-align: right; }
-  .scale-track { grid-column: 2; position: relative; height: 2.2em; margin: 0 10px; }
-  .scale-track i:nth-child(even) b { top: 1.2em; }
-  .scale-track i { position: absolute; left: calc(var(--x) * 100%); font-style: normal; }
-  .scale-track b { position: absolute; left: 0; transform: translateX(-50%); white-space: nowrap; font-weight: 400; }
-  .places { list-style: none; margin: 0; padding: 0; }
-  .places a { display: grid; grid-template-columns: var(--name-col) minmax(0, 1fr) var(--reach-col); grid-template-areas: 'name track reach' 'count track reach'; gap: .1rem 1.6rem; align-items: center; padding: .85rem 0; border-top: 1px solid var(--rule); color: var(--ink); text-decoration: none; }
-  .places li:last-child a { border-bottom: 1px solid var(--rule); }
-  .p-name { grid-area: name; font: 400 1.3rem/1.2 var(--r-serif); text-align: right; align-self: end; text-decoration: underline; text-decoration-color: rgba(236,231,220,.35); text-decoration-thickness: 1px; text-underline-offset: .2em; }
-  .p-count { grid-area: count; font: 400 .7rem/1.4 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); text-align: right; align-self: start; }
-  .p-reach { grid-area: reach; font: 300 .98rem/1.35 var(--r-serif); color: var(--ink-soft); }
-  .p-track { grid-area: track; position: relative; height: 2.6rem; margin: 0 10px; }
-  .p-track::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--rule); }
-  .p-track i { position: absolute; left: calc(var(--x) * 100%); top: 30%; bottom: 30%; width: 1px; background: rgba(236,231,220,.1); }
-  .p-bar { position: absolute; top: 50%; left: calc(var(--a) * 100%); width: max(calc((var(--b) - var(--a)) * 100%), 14px); height: 6px; margin-top: -3px; border-radius: 3px; background: var(--tint); box-shadow: 0 0 14px color-mix(in srgb, var(--tint) 45%, transparent); transition: height .2s ease, margin .2s ease; }
-  .p-bar.dot { width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; }
-  .places a:hover .p-name { color: var(--accent); }
-  .places a:hover .p-bar:not(.dot) { height: 10px; margin-top: -5px; }
-  .places a:hover { background: linear-gradient(90deg, transparent, rgba(236,231,220,.03) 30%, transparent); }
+  /* routes: a plain ruled list in two columns, a small round photograph leading each */
+  .routes { padding: 2.4rem 0 2.4rem; border-top: 1px solid var(--rule); }
+  .routes ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 3.5rem; }
+  .routes a { display: grid; grid-template-columns: 3.6rem minmax(0, 1fr); grid-template-areas: 'disc name' 'disc meta'; gap: .15rem 1.2rem; align-items: center; padding: 1rem 0; border-top: 1px solid var(--rule); text-decoration: none; color: var(--ink); }
+  .r-disc { grid-area: disc; width: 3.6rem; height: 3.6rem; border-radius: 50%; overflow: hidden; background: #000; box-shadow: 0 0 0 1px var(--rule); }
+  .r-disc img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .r-name { grid-area: name; font: 400 1.25rem/1.25 var(--r-serif); align-self: end; }
+  .r-meta { grid-area: meta; font: 400 .82rem/1.5 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); align-self: start; }
+  .routes a:hover .r-name { color: var(--accent); }
+  .routes a:hover .r-disc { box-shadow: 0 0 0 1px var(--accent), 0 0 20px rgba(233,196,138,.25); }
 
-  .lower { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: 3rem 5rem; padding: 3.2rem 0 0; }
-  .ideas ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.4rem; }
-  .ideas li { padding: 1rem 0 1.1rem; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 1fr auto; gap: .35rem 1rem; align-content: start; }
-  .i-name { font: 400 1.22rem/1.25 var(--r-serif); text-decoration: underline; text-decoration-color: rgba(236,231,220,.35); text-decoration-thickness: 1px; text-underline-offset: .2em; }
-  .i-name::after { content: ' →'; color: var(--accent); }
-  .i-count { font: 400 .74rem/1.9 var(--r-mono); color: var(--ink-faint); }
-  .ideas li p { grid-column: 1 / -1; font: 300 .94rem/1.45 var(--r-serif); color: var(--ink-faint); margin: 0; }
+  /* by subject: two columns of ruled sections, each showing where to begin and a way into the rest */
+  .catalogue { padding: 2.8rem 0 1rem; border-top: 1px solid var(--rule); }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 4rem; grid-auto-flow: row dense; }
+  .subject { padding: 1.3rem 0 1.8rem; border-top: 1px solid var(--rule); scroll-margin-top: 5rem; }
+  .subject header { display: grid; gap: .4rem; padding-bottom: .9rem; }
+  .subject h3 { font: 400 clamp(1.55rem, 2.2vw, 1.9rem)/1.15 var(--r-serif); letter-spacing: -.01em; margin: 0; }
+  .subject h3 a { text-decoration: none; }
+  .subject h3 a:hover { color: var(--accent); }
+  .reach { display: flex; align-items: center; gap: .8rem; font: 400 .82rem/1.4 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); margin: 0; }
+  .mini { position: relative; width: 6.5rem; height: 12px; flex: none; }
+  .mini::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--rule); }
+  .mini-bar { position: absolute; top: 50%; left: calc(var(--a) * 100%); width: max(calc((var(--b) - var(--a)) * 100%), 8px); height: 5px; margin-top: -2.5px; border-radius: 3px; background: var(--tint); box-shadow: 0 0 10px color-mix(in srgb, var(--tint) 45%, transparent); }
+  .mini-bar.dot { width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; }
+  .rows { list-style: none; margin: 0; padding: 0; }
+  .rows li { border-top: 1px solid var(--rule); }
+  .rows a { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 1.2rem; align-items: center; padding: .8rem 0; color: var(--ink); text-decoration: none; }
+  .c-pic { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #000; border-radius: 3px; }
+  .c-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+  .c-pic img.face { object-fit: contain; transform: scale(.82); }
+  .rows li:not(.lead) a { grid-template-columns: minmax(0, 1fr); padding: .6rem 0; }
+  .rows li:not(.lead) .c-pic, .rows li:not(.lead) .c-line { display: none; }
+  .rows a:hover .c-pic img:not(.face) { transform: scale(1.04); }
+  .c-words { display: grid; gap: .35rem; }
+  .c-title { font: 400 1.25rem/1.2 var(--r-serif); }
+  .c-first { font: 400 .82rem/1 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .rows a:hover .c-title { color: var(--accent); }
+  .c-line { font: 300 1rem/1.45 var(--r-serif); color: var(--ink-soft); }
+  .c-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .6rem; font: 400 .82rem/1.6 var(--r-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-faint); }
+  .c-meta .dp-bars { margin-right: .3rem; }
+  .all { margin: .4rem 0 0; padding-top: .6rem; border-top: 1px solid var(--rule); font: 400 .86rem/1.3 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; }
+  .all a { text-decoration: none; border-bottom: 1px solid rgba(233,196,138,.5); padding: 10px 0 3px; }
+  .all a:focus-visible, .rows a:focus-visible, .routes a:focus-visible, .deeper a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-  .side { display: grid; gap: 2.6rem; align-content: start; }
-  .packs { margin-top: 3.4rem; padding-top: 2.6rem; border-top: 1px solid var(--rule); }
-  .discs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 2rem 1rem; }
-  .discs li { min-width: 0; }
-  .discs a { display: grid; justify-items: center; text-align: center; gap: .3rem; text-decoration: none; color: var(--ink); }
-  .disc { display: block; width: calc(2.6rem + var(--d) * 5rem); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: #000; margin: calc((1 - var(--d)) * 2.5rem) 0 .7rem; box-shadow: 0 0 0 1px var(--rule); transition: box-shadow .3s ease; }
-  .disc img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .discs a:hover .disc { box-shadow: 0 0 0 1px var(--accent), 0 0 24px rgba(233,196,138,.25); }
-  .d-name { font: 400 1.04rem/1.25 var(--r-serif); }
-  .discs a:hover .d-name { color: var(--accent); }
-  .d-count { font: 400 .68rem/1.4 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
-  .lookups { padding-top: .2rem; }
-  .lookups h2 { font-size: 1.3rem; margin-bottom: .8rem; }
-  .lookups p { font: 300 1rem/1.5 var(--r-serif); color: var(--ink-faint); margin: .4rem 0 0; }
-  .lookups a { font: 400 1.12rem/1.3 var(--r-serif); margin-right: .5rem; }
+  .deeper { padding: 2.8rem 0 1rem; border-top: 1px solid var(--rule); }
+  .deeper ul { list-style: none; margin: 0; padding: 0; columns: 3 18rem; column-gap: 3rem; }
+  .deeper li { break-inside: avoid; padding: .4rem 0; font: 300 1.04rem/1.35 var(--r-serif); }
+  .look { font: 300 1.02rem/1.6 var(--r-serif); color: var(--ink-faint); margin: 2rem 0 0; padding-top: 1.6rem; border-top: 1px solid var(--rule); }
+  /* lessons still being written are marked quietly: a dashed ring, never a count */
+  .outline-n { display: inline-block; width: 6px; height: 6px; margin-left: 9px; vertical-align: .15em; border: 1px dashed var(--accent); border-radius: 50%; opacity: .85; }
 
-  @media (max-width: 1100px) { .outward { --name-col: 13rem; --reach-col: 11rem; } }
-  @media (max-width: 980px) { .lower { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 1000px) {
+    .depths ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid { grid-template-columns: minmax(0, 1fr); }
+  }
   @media (max-width: 760px) {
     .start { grid-template-columns: 1fr; }
-    .scale { grid-template-columns: minmax(0, 1fr); }
-    .scale-here { display: none; }
-    .scale-track { grid-column: 1; }
-    .places a { grid-template-columns: 1fr auto; grid-template-areas: 'name count' 'track track' 'reach reach'; gap: .2rem 1rem; padding: .9rem 0 1rem; }
-    .p-name, .p-count { text-align: left; align-self: baseline; }
-    .p-track { height: 1.6rem; }
-    .p-reach { font-size: .92rem; color: var(--ink-faint); }
-    .ideas ul { grid-template-columns: minmax(0, 1fr); }
-    .discs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem .8rem; }
-    .disc { width: calc(2.2rem + var(--d) * 3.6rem); margin-top: calc((1 - var(--d)) * 1.8rem); }
-    .d-name { font-size: .95rem; }
+    .start-pic { aspect-ratio: 2 / 1; }
+    .routes ul { grid-template-columns: minmax(0, 1fr); }
+    .rows li.lead a { grid-template-columns: minmax(0, 1fr) 4.5rem; gap: .9rem; align-items: start; padding: .85rem 0; }
+    .lead .c-pic { grid-column: 2; grid-row: 1; aspect-ratio: 1; }
+    .lead .c-words { grid-column: 1; grid-row: 1; }
+    .c-title { font-size: 1.18rem; }
+    .c-line { font-size: .96rem; }
+    .rows li.extra { display: none; }
+    .sep { display: none; }
+    .mini { width: 4.5rem; }
   }
-  @media (prefers-reduced-motion: reduce) { .p-bar, .disc { transition: none; } }
-  /* lessons still being written are marked quietly: a dashed ring, never a count */
-  .outline-n { display: inline-block; width: 6px; height: 6px; margin-left: 7px; vertical-align: .1em; border: 1px dashed var(--accent); border-radius: 50%; opacity: .85; }
-  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) { .c-pic img { transition: none; } }
 </style>
