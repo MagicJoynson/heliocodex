@@ -2,6 +2,7 @@
 sources:
   - { label: "ESA Gaia Data Release 3", url: "https://www.cosmos.esa.int/web/gaia/dr3" }
   - { label: "NASA, Types of stars", url: "https://science.nasa.gov/universe/stars/types/" }
+  - { label: "NASA, Exoplanets (Proxima Centauri b)", url: "https://science.nasa.gov/exoplanets/" }
   - { label: "HYG star database v4.4, David Nash", url: "https://codeberg.org/astronexus/hyg" }
 ---
 The Sun is a star, and the other stars are suns. They look like tiny points only because they are so far away.
