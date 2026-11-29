@@ -30,3 +30,11 @@ Most of the Sun's neighbours are like that. In the list of stars this site draws
 So the night sky gives the wrong idea. The stars you can see are the rare, powerful ones that show up from a long way off. The ordinary stars, the small red ones, are all around us and invisible.
 
 In the 3D view every dot is a real star, placed where a catalogue of measured positions puts it.
+
+Red dwarfs are the smallest main sequence stars, a fraction of the Sun's size and mass, and the coolest, and they look more orange than red. They also live a very long time. The energy released in a red dwarf's core stirs the whole star, so that fresh hydrogen is carried down to the core, and this lets the star burn through its supply slowly over trillions of years. NASA says that some of the lightest, with a third of the Sun's mass, may last up to about 14 trillion years, which is longer than the universe has existed. Because they are born in much greater numbers than heavy stars, and last so long, red dwarfs make up around 75 per cent of all the stars in the Milky Way.
+
+The nearest star that you can see with the naked eye is not Proxima. It is Alpha Centauri, also called Rigil Kentaurus, in the southern constellation Centaurus, and it is the closest main sequence star you can see unaided. It is a close pair of stars, with Proxima going round the two of them, and Proxima is the part that cannot be seen without a telescope.
+
+A few red dwarfs can be found with a backyard telescope. Lalande 21185 in Ursa Major is one in the north, and Lacaille 8760 in Microscopium is one in the south. Fainter still are the brown dwarfs, which are not true stars. They have between 13 and 80 times the mass of Jupiter, too little for the steady fusion that powers a star, and they give out almost no visible light. One of them, LSR J1835+3259, lies 20 light years away in Lyra. Astronomers have seen a few brown dwarfs in infrared light, but none can be seen with the eye or a backyard telescope.
+
+Proxima has a planet, too. Proxima b is the closest planet known outside the Solar System, about 4 light years away.
