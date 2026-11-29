@@ -28,3 +28,15 @@ Nobody knows yet whether they do. Telescopes are trying to find out now.
 </figure>
 
 No telescope can show what these planets look like. Any picture you see of them, including ours, is an informed guess.
+
+**A system found by watching a star flicker.** In February 2017 NASA announced that the star hosts the largest batch of Earth-sized planets found in the habitable zone of a single star. The discovery came from 21 days of near-continuous observation of the star by NASA's Spitzer Space Telescope. The star is a red dwarf of the very faintest kind, called an ultra-cool dwarf.
+
+**Seven worlds, named by letters.** The planets are labelled b to h, counting out from the star. The innermost, b, goes round in a day and a half, and the outermost, h, in a little under 19 days. They are so close together that, as NASA's page says, the proportions of the system look more like Jupiter and its moons than like our solar system. All seven could easily fit inside the orbit of Mercury.
+
+**Which ones could be wet.** Three of the planets, e, f and g, are in the habitable zone, the range of distances at which liquid water could exist on a planet with the right atmosphere. NASA says that any of the seven could have water on them, though the three in the zone are more likely to have liquid water. In 2018 closer study suggested some of them might hold far more water than the Earth's oceans, as water vapour for the planets nearest the star, liquid water for others, and ice for the farthest.
+
+**What they are made of.** That 2018 study pinned down the density of each planet more precisely. NASA says it made TRAPPIST-1 the most thoroughly known planetary system apart from our own. The planets are about 8 per cent less dense than they would be if they were made of the same mix as the Earth, so their makeup must differ somewhat. The ratio of materials such as iron, oxygen, magnesium and silicon is probably about the same across all seven.
+
+**First results from Webb.** Several telescopes have studied the seven planets, including Spitzer, Kepler, Hubble and now the James Webb Space Telescope. In March 2023 the first science from Webb was released. It measured the temperature on the day side of the innermost planet, TRAPPIST-1b, and found little evidence of an atmosphere. Hubble had earlier made the first spectroscopic survey of the Earth-sized planets in the habitable zone.
+
+**What is still unknown.** Whether any of the habitable-zone planets keeps an atmosphere is exactly what the telescopes are trying to find out.
