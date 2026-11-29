@@ -15,7 +15,7 @@ export const lens = photoScene({
 });
 
 // ---- 1. the whole line, to scale
-const MARKS: [number, string, string][] = [[0, '1 Jan', 'The start'], [0.2, '6 Jan', 'First stars'], [9.2, '1 Sep', 'The Sun'], [10, '22 Sep', 'Life'], [13.8, '31 Dec', 'Now']];
+const MARKS: [number, string, string][] = [[0, '1 Jan', 'The start'], [0.2, '6 Jan', 'First stars'], [9.2, '1 Sep', 'The Sun'], [10, '22 Sep', 'Oldest claimed life'], [13.8, '31 Dec', 'Now']];
 const timeline: Scene = {
   caption: 'The whole history of the universe as one line, to scale, with the dates it gets when 13.8 billion years are squeezed into one calendar year. The dates were worked out here.',
   stillAt: 5,
