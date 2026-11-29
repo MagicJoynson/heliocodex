@@ -1035,6 +1035,10 @@ import { sections } from '../lib/nav';
       const off = () => { world.setPad(0); pad.classList.remove('on'); };
       pad.addEventListener('pointerup', off);
       pad.addEventListener('pointercancel', off);
+      // a finger that slides off, a call coming in, the page being hidden: no pointerup reaches the pad, and the ship must not fly on
+      pad.addEventListener('lostpointercapture', off);
+      addEventListener('blur', off);
+      document.addEventListener('visibilitychange', () => { if (document.hidden) off(); });
 
       if (params.has('low')) { body.classList.add('in', 'arrived'); $('controls').removeAttribute('inert'); $('step-back').removeAttribute('inert'); $('threshold').setAttribute('inert', ''); }
     </script>
