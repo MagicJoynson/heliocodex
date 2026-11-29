@@ -1,6 +1,6 @@
 facts:
   - id: sun-mass-share
-    text: "The Sun holds 99.86% of all the mass in the Solar System. Jupiter has most of what is left."
+    text: "The Sun holds 99.8% of all the mass in the Solar System. Jupiter has most of what is left."
     about: [sun, solar-system]
     basis: worked-out
     source: { label: "NASA NSSDC planetary fact sheets", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" }

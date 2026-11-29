@@ -20,7 +20,7 @@ const packMinutes = (ids: string[]) => ids.reduce((n, id) => { const l = byId.ge
 
 // each lesson gets a picture of its own where it has one: the first good photograph no other lesson on this page has taken
 const lit = tones as Record<string, number>;
-const taken = new Set<string>();
+const taken = new Set<string>(['/img/learn/earth-blue-marble-apollo-17.jpg']);
 const pic = (l: Lesson) => {
   const found: string[] = [];
   for (const lv of l.levels) for (const m of (lv.body ?? '').matchAll(/src="(\/img\/learn\/(?!charts\/)[^"]+\.(?:jpg|png|webp))"/g)) found.push(m[1]);
@@ -37,11 +37,23 @@ const subjects = SUBJECT_ORDER.filter((id) => inStrand(id).length).map((id) => {
   const list = inStrand(id);
   return { id, name: STRAND_NAMES[id], list, shown: list.slice(0, SHOWN).map((l) => ({ l, t: pic(l) })), place, more: (PLANNED_LESSONS[id]?.length ?? 0) > 0, a: place ? along(place.from) : 0, b: place ? along(place.to) : 0 };
 });
+// a route's round picture is its own photograph, unless a lesson on this page has already taken it: then the first other good photograph from its lessons
+const routePic = (p: (typeof PACKS)[number]) => {
+  if (!taken.has(p.photo.src)) { taken.add(p.photo.src); return p.photo.src; }
+  for (const id of packLessons(p)) {
+    const l = byId.get(id);
+    if (!l) continue;
+    for (const lv of l.levels) for (const m of (lv.body ?? '').matchAll(/src="(\/img\/learn\/(?!charts\/)[^"]+\.(?:jpg|png|webp))"/g)) {
+      if ((lit[m[1]] ?? 1) >= 0.08 && !taken.has(m[1])) { taken.add(m[1]); return m[1]; }
+    }
+  }
+  return p.photo.src;
+};
 const places = subjects.filter((s) => s.place);
 const ideas = subjects.filter((s) => !s.place);
 const tint = (t: number) => `color-mix(in oklab, #f0c27a, #8eaeff ${Math.round(t * 100)}%)`;
 const first = PACKS[0];
-const routes = PACKS.slice(1);
+const routes = PACKS.slice(1).map((p) => ({ p, src: routePic(p) }));
 const n = lessons.length;
 const deeper = lessons.filter((l) => levelsOf(l).includes('the-physics') || levelsOf(l).includes('the-frontier'));
 const START_PIC = { src: '/img/learn/earth-blue-marble-apollo-17.jpg', width: 1100, height: 1100 };
@@ -85,12 +97,12 @@ const START_PIC = { src: '/img/learn/earth-blue-marble-apollo-17.jpg', width: 11
       <p>One subject gathered from every part of the site, in the order that makes it easiest to follow.</p>
     </div>
     <ul>
-      {routes.map((p) => {
+      {routes.map(({ p, src }) => {
         const ids = packLessons(p);
         return (
           <li>
             <a href={`/learn/packs/${p.id}`}>
-              <span class="r-disc"><img src={p.photo.src} alt="" width="64" height="64" loading="lazy" decoding="async" /></span>
+              <span class="r-disc"><img src={src} alt="" width="64" height="64" loading="lazy" decoding="async" /></span>
               <span class="r-name">{p.name}</span>
               <span class="r-meta">{ids.length} lessons · about {packMinutes(ids)} min</span>
             </a>

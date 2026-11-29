@@ -47,7 +47,7 @@ export const bodies: Body[] = [
     discovery: 'Known since prehistory',
     tiltDeg: 7.25,
     summary: [
-      'The Sun is a G2V star, an ordinary yellow dwarf about 4.6 billion years old. It holds 99.86 per cent of the mass of the whole solar system, and its gravity is the reason anything here orbits anything.',
+      'The Sun is a G2V star, an ordinary yellow dwarf about 4.6 billion years old. It holds 99.8 per cent of the mass of the whole solar system, and its gravity is the reason anything here orbits anything.',
       'It shines by fusing hydrogen into helium in its core, converting about four million tonnes of matter into energy every second. That energy takes thousands of years to work its way out through the star, then about eight minutes and twenty seconds to cross space to Earth.',
     ],
     sections: [
