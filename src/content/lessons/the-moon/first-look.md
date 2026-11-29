@@ -25,6 +25,6 @@ Twelve people have walked on the Moon, all of them between July 1969 and Decembe
 
 **Water.** Scientists once thought the Moon was dry. The first definite discovery of water came in 2008, when India's Chandrayaan-1 detected hydroxyl molecules across the surface, most of all near the poles. Later missions found high concentrations of ice in permanently shadowed regions at the poles. In 2020 NASA's SOFIA aircraft confirmed water on the sunlit surface too, in the large crater Clavius.
 
-**Moving away.** The Moon is slowly drifting from us, by about an inch, or 2.5 cm, every year.
+**Moving away.** The Moon is slowly drifting away from us, by about 3.8 cm, or an inch and a half, every year.
 
 **What astronauts brought home.** The Apollo missions returned 382 kg of lunar rock and soil, which scientists are still studying. More than 105 robotic spacecraft have been launched to explore the Moon, and it is the only world beyond Earth that people have so far visited. Left behind are pieces of equipment, American flags and even a camera.
