@@ -15,7 +15,7 @@ Then, for most of its life, almost nothing changes. The Sun has shone steadily f
 
 When the fuel in the middle runs low, a star swells into a giant. What happens next depends on its size. A star like the Sun puffs its outer layers gently away and leaves a small, hot ember. A heavy star blows itself apart.
 
-**Nobody has watched it happen.** A human life is far too short to see a star age, so astronomers put millions of stars of every age in order, like a crowd with children, parents and grandparents in it.
+**Nobody has watched a star age.** A human life is far too short, so astronomers put millions of stars of every age in order, like a crowd of every age.
 
 **Birth.** Stars form in clouds like the Orion Nebula, about 1,300 light years away, which you can just see without a telescope as a faint smudge in Orion's sword. Where the cloud is a little denser, gravity pulls it together. Stars are rarely born alone: one cloud makes hundreds or thousands of them at once.
 
@@ -23,7 +23,7 @@ When the fuel in the middle runs low, a star swells into a giant. What happens n
 
 **Swelling.** In about five billion years the Sun will use up the hydrogen in its middle. It will then swell to many times its present size and turn red, and will probably swallow Mercury and Venus. Whether it reaches the Earth is not settled.
 
-**A gentle ending.** A star like the Sun lets its outer layers drift into space, forming a glowing shell of gas that is lit by the hot core for a few thousand years. The core that is left is called a white dwarf. It has about half the mass of the Sun, squeezed into a ball the size of the Earth, so a teaspoonful of it would weigh several tonnes. It no longer makes any energy and simply cools down over a very long time.
+**A gentle ending.** A star like the Sun lets its outer layers drift into space, forming a glowing shell of gas that is lit by the hot core for some thousands of years. The core that is left is called a white dwarf. It has about half the mass of the Sun, squeezed into a ball the size of the Earth, so a teaspoonful of it would weigh several tonnes. It no longer makes any energy and simply cools down over a very long time.
 
 <figure class="photo">
   <img src="/img/learn/ring-nebula-hubble.jpg" alt="An oval ring of orange gas round a blue middle, with a small white dot at its centre." width="1100" height="1100" loading="lazy" />
@@ -34,11 +34,11 @@ When the fuel in the middle runs low, a star swells into a giant. What happens n
 
 **What is left.** Sometimes the collapsed middle becomes a neutron star: more than the mass of the Sun packed into a ball only about 20 km across. If the star was heavier still, nothing can stop the collapse, and it becomes a black hole.
 
-**Stars that have been seen to die.** In the year 1054 astronomers in China and elsewhere saw a new bright star appear for weeks. It was a supernova, and its remains, the Crab Nebula, can be photographed today. In February 1987 a star exploded in the Large Magellanic Cloud, a small galaxy next to ours, and could be seen without a telescope. It was the nearest supernova since 1604.
+**Stars that have been seen to die.** In the year 1054 astronomers in China and elsewhere saw a new star, bright enough to see by day for about three weeks. It was a supernova, and its remains, the Crab Nebula, can be photographed today. In February 1987 a star exploded in the Large Magellanic Cloud, a small galaxy next to ours, and could be seen without a telescope. It was the nearest supernova since 1604.
 
 <figure class="photo">
   <img src="/img/learn/crab-nebula-hubble.jpg" alt="A ragged oval cloud laced with orange and green threads, glowing blue inside." width="1100" height="1100" loading="lazy" />
   <figcaption><b>A photograph.</b> The Crab Nebula, 6,500 light years away, by the Hubble Space Telescope. It is the wreck of a heavy star that was seen to explode in the year 1054, and it is still spreading. Credit: NASA, ESA, J. Hester and A. Loll (Arizona State University), CC BY 4.0.</figcaption>
 </figure>
 
-**Nothing is wasted.** Almost every element heavier than hydrogen and helium was made inside stars. When stars die they scatter what they have made, and it goes into new clouds, new stars and new planets. The iron in your blood was made in a star that died before the Sun was born.
+**Nothing is wasted.** Almost every element heavier than hydrogen and helium was made inside stars. When stars die they scatter what they have made, and it goes into new clouds and new worlds.

@@ -4,6 +4,8 @@ sources:
   - { label: "ESA, Gaia", url: "https://www.esa.int/Science_Exploration/Space_Science/Gaia" }
   - { label: "Nobel Prize in Physics 2020: black holes and the centre of our galaxy", url: "https://www.nobelprize.org/prizes/physics/2020/summary/" }
   - { label: "NASA, the Andromeda Galaxy", url: "https://science.nasa.gov/universe/galaxies/andromeda/" }
+  - { label: "Event Horizon Telescope, Sagittarius A*", url: "https://eventhorizontelescope.org/" }
+  - { label: "Reid and others 2019, Astrophysical Journal 885, 131", url: "https://arxiv.org/abs/1910.03357" }
 ---
 On a clear, dark night far from street lights, you can see a pale, cloudy band stretching across the sky. People long ago called it the Milky Way.
 
@@ -31,8 +33,8 @@ Nobody has ever taken a picture of the Milky Way from outside. Nothing we have m
 
 **What is in the middle.** At the centre of the Milky Way is a black hole about four million times the mass of the Sun, called Sagittarius A*. Astronomers worked out that it was there by following the paths of stars that swing round it, and in 2022 the Event Horizon Telescope produced its first picture, a ring of glowing gas round a dark hole. The 2020 Nobel Prize in Physics was shared in part for the work that showed it was there.
 
-**A map from the inside.** The European Space Agency's Gaia spacecraft has measured the positions and movements of nearly two billion stars, more than any survey before it. From that, astronomers are building a three-dimensional map of our part of the galaxy and watching how it turns. Even so, it is only a small fraction of all the galaxy's stars.
+**A map from the inside.** The European Space Agency's Gaia spacecraft has measured the positions of about 1.8 billion stars, and the distances and movements of about 1.5 billion of them, more than any survey before it. From that, astronomers are building a three-dimensional map of our part of the galaxy and watching how it turns. Even so, it is only a small fraction of all the galaxy's stars.
 
-**Not alone.** The Milky Way has neighbours. The two Magellanic Clouds, seen in the photograph above, are small galaxies that circle ours and can be seen with the naked eye from the southern half of the world. The nearest big spiral is the Andromeda Galaxy, about two and a half million light years away. On a dark night, from the northern half of the world, it can be seen as a faint smudge without a telescope. It is among the most distant things anyone can see with their own eyes.
+**Neighbours.** The Milky Way has neighbours. The two Magellanic Clouds, seen in the photograph above, are small galaxies that lie close beside ours and can be seen with the naked eye from the southern half of the world. The nearest big spiral is the Andromeda Galaxy, about two and a half million light years away. On a dark night, from the northern half of the world, it can be seen as a faint smudge without a telescope. It is among the most distant things anyone can see with their own eyes.
 
-The galaxy is the home of everything this site describes: the Sun and its planets, every star you can see, and most of the nebulae. Beyond it are the other galaxies, and beyond them the rest of the universe.
+The galaxy is home to the Sun and its planets, to nearly every star you can see, and to most of the nebulae. Beyond it are the other galaxies, and beyond them the rest of the universe.

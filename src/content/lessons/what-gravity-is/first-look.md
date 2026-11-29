@@ -6,6 +6,7 @@ sources:
   - { label: "Wikipedia, Philosophiae Naturalis Principia Mathematica", url: "https://en.wikipedia.org/wiki/Philosophi%C3%A6_Naturalis_Principia_Mathematica" }
   - { label: "Wikipedia, Eddington experiment", url: "https://en.wikipedia.org/wiki/Eddington_experiment" }
   - { label: "NASA NSSDC Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
+  - { label: "NASA, Tides", url: "https://science.nasa.gov/moon/tides/" }
   - { label: "NASA NSSDC Moon fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
 ---
 Drop a ball and it falls. The same thing that pulls the ball down holds the Moon near the Earth and the Earth near the Sun. It is called gravity.
@@ -20,11 +21,11 @@ The second is distance. The further away you go, the weaker the pull gets. But i
 
 **Heavy and light fall together.** It seems obvious that a heavy thing should fall faster than a light one. Air gets in the way of that idea: a feather drifts down because the air holds it back. On the Moon there is no air. On 2 August 1971 the astronaut David Scott stood on the Moon during the Apollo 15 mission, held out a hammer and a feather, and let go of both. They fell side by side and hit the ground together. A heavier thing is pulled harder, but it is also harder to get moving, and the two cancel out exactly.
 
-**Why space is full of balls.** Gravity pulls everything towards its own middle. A lump of rock or ice that is big enough is pulled into a ball by its own weight, because every part of it is drawn in towards the centre. That is why the Sun, the planets and the larger moons are round, while small asteroids and comet nuclei are lumpy: they are too small for their own pull to squash them into shape.
+**Why space is full of balls.** Gravity pulls everything towards its own middle. A lump of rock or ice that is big enough is pulled into a ball by its own weight, because every part of it is drawn in towards the centre. That is why the Sun, the planets and the big moons are round, while small asteroids and comets are lumpy: they are too small for their own pull to squash them into shape.
 
 **Where it gets weaker.** Go twice as far from the middle of the Earth and the pull falls to a quarter. Three times as far and it falls to a ninth. Even so, the pull is never zero. The Space Station flies about 400 km up, which is only a little way out compared with the width of the Earth, and the pull up there is still nearly nine tenths of what it is on the ground. Astronauts float because they and the station are falling together, all the way round the Earth, and nothing presses on anything else. They do not float because the pull has gone.
 
-**The Moon and the tides.** The Moon pulls on the Earth too, and it pulls hardest on the side facing it. The water in the oceans can move, so it is drawn into a slight bulge towards the Moon, and the Earth turning beneath the bulge gives the tides on the shore.
+**The Moon and the tides.** The Moon pulls on the Earth too, and it pulls hardest on the side facing it. The water in the oceans can move, so it piles up into two bulges, one facing the Moon and one on the far side, and the Earth turning beneath them gives two high tides a day.
 
 **Two ways of seeing it.** Isaac Newton set out the rule in a book published in 1687. He showed that the force that makes an apple fall and the force that keeps the Moon in its path are one and the same, and that it falls off in a regular way with distance. The rule still works well enough to send spacecraft to Saturn. In 1915 Albert Einstein described gravity in a different way, as the bending of space and time by anything that has mass. The two agree wherever the pull is weak, and Einstein's explanation does better where it is strong. In 1919 astronomers photographed stars close to the edge of the Sun during an eclipse and found their light had been bent by about the amount Einstein predicted. The lesson on [gravity as bent space and time](/learn/gravity-as-bent-space-and-time) tells the rest of that story.
 
