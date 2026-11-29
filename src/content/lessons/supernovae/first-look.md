@@ -26,6 +26,6 @@ We owe these explosions a great deal. Stars make oxygen, silicon and iron inside
 
 **Odd names.** The two types were first told apart by looking at the light, not at the cause. Type Ia spectra show no hydrogen lines and Type II spectra do. Usually that matches the causes, because heavy stars are mostly hydrogen on the outside and a white dwarf is bare. But a very heavy star can blow its hydrogen away before it explodes, and then it too has no hydrogen lines. Those are called Type Ib.
 
-**How much energy.** NASA calls supernovae one of the most energetic explosions in nature, with the power of a bomb of 10 to the power 28 megatons, which is a few octillion nuclear warheads. For the heavy stars the energy comes from gravity. For the white dwarf kind it comes from runaway fusion.
+**How much energy.** NASA calls supernovae one of the most energetic explosions in nature, with a power NASA puts at about 10 to the power 28 megatons of explosive. For the heavy stars the energy comes from gravity. For the white dwarf kind it comes from runaway fusion.
 
 **Why it matters to us.** NASA lists three jobs that supernovae do for a galaxy. They scatter heavy elements around it, they heat the thin gas between the stars, and they speed up cosmic rays. The first is the one that matters most to us, because the new stars and planets that form later are made from gas that earlier stars have enriched in this way.
