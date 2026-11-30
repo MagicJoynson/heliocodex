@@ -432,7 +432,9 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     ? { centre: () => bodyPos, radius: terrain.radius, ground: (d) => terrain.groundAt(d) }
     : { centre: () => posOf(id), radius: radOf(id), ...(ellipsoidOf(id) ? { ground: (d: V3) => surfaceAlong(id, d, radOf(id)) - radOf(id), flat: true } : {}) };
   const sunFocus: Focus = { centre: () => sunPos, radius: 695_700_000 };
-  flight.orbitAt(sunFocus, 30 * AU, enterDir, true);
+  // the held view at the doorway: how far out, in au (the inner system and the giants at 12, the whole family at 30); ?hold= to try others
+  const HOLD_AU = THREE.MathUtils.clamp(Number(params.get('hold')) || 12, 2, 60);
+  flight.orbitAt(sunFocus, HOLD_AU * AU, enterDir, true);
   let entered = false;
   let focusName = 'the Sun', focusKey = 'sun';
   if (params.has('low')) {
@@ -1014,13 +1016,14 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     enter(secs = 7, to?: string): boolean {
       if (pendingFly) { pendingFly.reject(abort('replaced by the way in')); pendingFly = null; }
       entered = true;
+      flight.setDrift(0);
       loadFar();
       if (to && to !== bodySlug && engine.canFlyTo(to)) {
         engine.flyTo({ target: to }, { secs: reduced ? 0 : secs }).catch(() => {});
         return true;
       }
       // the overview: the view is already here (held), so it is simply let go of: no trip, nothing to wait for
-      flight.orbitAt(sunFocus, 30 * AU, enterDir);
+      flight.release();
       focusKey = 'sun'; focusName = 'the Sun';
       if (reduced) o.onJump?.();
       return false;
@@ -1041,6 +1044,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     get rate() { return system.rate; },
     /** reduced motion: every trip is a jump hidden by a quick fade, and nothing drifts */
     setReduced(v: boolean) { reduced = v; flight.setReduced(v); },
+    /** the held view at the doorway turns slowly about the Sun (radians a second); not with reduced motion */
+    drift(v: number) { flight.setDrift(v); },
     /** the look slider, 0.25 to 3 (1 is about 0.08 degrees a pixel) */
     setLookSens(v: number) { flight.setLookSens(v); },
     /** brake at once, mid-trip: you stay where you are, flying free, and the place named is the one nearest */

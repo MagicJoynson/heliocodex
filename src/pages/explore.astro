@@ -67,7 +67,7 @@ import { sections } from '../lib/nav';
     <canvas id="space" tabindex="-1" aria-label="The Solar System at its true size and distance. The whole journey is also available as a list at Travel the universe in a list, and the controls work from the keyboard."></canvas>
 
     <section class="threshold" id="threshold">
-      <p class="name">Heliocodex</p>
+      <h1 class="name">Fly the real Solar System</h1>
       <p class="line">The Sun and its worlds at their true size and distance. Start from the whole Solar System, click any planet or moon to visit it, then keep going, past the stars, out to the oldest light there is.</p>
       <button class="aperture" id="enter" type="button" aria-label="Enter">
         <svg viewBox="0 0 200 200" aria-hidden="true">
@@ -549,6 +549,7 @@ import { sections } from '../lib/nav';
           },
         });
         world.setReduced(reducedNow());
+        world.drift(reducedNow() ? 0 : 0.018);
         world.setBigger(!!prefs.big);
         world.setQuality(prefs.quality ?? 'auto');
         $('status').textContent = params.has('debug') ? `Ready · ${world.backend} · ${world.depthMode}` : matchMedia('(pointer: coarse)').matches ? 'Tap the ring to go in' : 'Click the ring, or press Enter';
@@ -824,7 +825,7 @@ import { sections } from '../lib/nav';
       const sizeIn = document.querySelectorAll<HTMLInputElement>('input[name="size"]');
       const motionIn = document.querySelectorAll<HTMLInputElement>('input[name="motion"]');
       for (const i of sizeIn) { i.checked = (i.value === 'big') === !!prefs.big; i.addEventListener('change', () => { prefs.big = i.value === 'big'; world.setBigger(prefs.big); save(); }); }
-      for (const i of motionIn) { i.checked = (i.value === 'reduced') === reducedNow(); i.addEventListener('change', () => { prefs.reduced = i.value === 'reduced'; world.setReduced(prefs.reduced); body.classList.toggle('calm', prefs.reduced); save(); }); }
+      for (const i of motionIn) { i.checked = (i.value === 'reduced') === reducedNow(); i.addEventListener('change', () => { prefs.reduced = i.value === 'reduced'; world.setReduced(prefs.reduced); if (prefs.reduced) world.drift(0); body.classList.toggle('calm', prefs.reduced); save(); }); }
       body.classList.toggle('calm', reducedNow());
       // look sensitivity and speed lines: kept with the other view choices
       { const ls = $('look-sens') as HTMLInputElement, lv = $('look-sens-v') as HTMLOutputElement;
@@ -1086,18 +1087,18 @@ import { sections } from '../lib/nav';
       @media (max-width: 980px) { .menu-btn { display: block; } }
 
       /* ---- threshold */
-      .threshold::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 46% 40% at 50% 46%, rgba(0,0,0,.82) 0%, rgba(0,0,0,.55) 55%, rgba(0,0,0,0) 100%); transition: opacity 1s ease; }
+      .threshold::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 40% 34% at 50% 46%, rgba(0,0,0,.6) 0%, rgba(0,0,0,.34) 60%, rgba(0,0,0,0) 100%); transition: opacity 1s ease; }
       body.in .threshold::before { opacity: 0; }
       .threshold { position: fixed; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; text-align: center; padding: 24px; transition: opacity 1s ease .2s; }
       /* the title and intro sit on a dark backing so the orbit labels under them (Uranus, Jupiter) do not show through the words */
-      .name { font: 200 clamp(2.8rem, 9vw, 6.4rem)/1 var(--serif); letter-spacing: .02em; margin: 0 0 .9rem; }
+      .name { font: 200 clamp(2.2rem, 6.4vw, 4.6rem)/1.05 var(--serif); letter-spacing: .01em; margin: 0 0 .9rem; max-width: 12em; text-wrap: balance; }
       .line { font: italic 300 clamp(1rem, .9rem + .5vw, 1.25rem)/1.5 var(--serif); color: var(--soft); margin: 0 0 clamp(36px, 7vh, 64px); max-width: 26em; }
       /* the planet labels stay off until you are in: they sat under the title, the intro and the Enter ring */
       .deep-labels { transition: opacity .6s ease; } body:not(.arrived) .deep-labels { opacity: 0; }
       @media (max-height: 520px) { .threshold { padding-top: 62px; padding-bottom: 12px; } .name { font-size: 2.4rem; margin-bottom: .4rem; } .line { font-size: 1rem; margin-bottom: 12px; max-width: 40em; } .threshold .aperture { width: 112px; } .note { margin-top: 10px; } }
       .aperture { position: relative; width: clamp(150px, 22vmin, 210px); aspect-ratio: 1; display: grid; place-items: center; transition: transform .8s cubic-bezier(.6,0,.3,1), opacity .5s ease .4s; }
       .aperture svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-      .ring { fill: none; stroke: rgba(236,231,220,.55); stroke-width: .8; vector-effect: non-scaling-stroke; transition: stroke .4s, r .8s cubic-bezier(.6,0,.3,1); }
+      .ring { fill: none; stroke: rgba(241,201,142,.7); stroke-width: .8; vector-effect: non-scaling-stroke; transition: stroke .4s, r .8s cubic-bezier(.6,0,.3,1); }
       .ring.inner { stroke: rgba(236,231,220,.22); }
       .ticks line { stroke: rgba(236,231,220,.35); stroke-width: .7; vector-effect: non-scaling-stroke; }
       .word { font: 400 .8125rem/1 var(--mono); letter-spacing: .32em; text-transform: uppercase; padding-left: .32em; transition: opacity .3s; }

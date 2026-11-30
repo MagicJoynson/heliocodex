@@ -62,6 +62,7 @@ export function createFlight(canvas: HTMLElement) {
   const ROUTE_N = 400; let routeLen: Float64Array | null = null; let routeFor: unknown = null; // the length of the trip in hand, step by step
   let cruiseVel: V3 = [0, 0, 0]; // how the camera was moving on a trip, so Stop can slow it down instead of freezing it
   let mode: 'idle' | 'orbit' | 'cruise' | 'free' = 'idle';
+  let drift = 0;
   let speedMul = 1;
   let gear = 0; // 0 local, 1..GEARS.length the fixed speeds
   let onGear: ((g: number) => void) | null = null;
@@ -305,6 +306,12 @@ export function createFlight(canvas: HTMLElement) {
       const p = add(focus.centre(), scale(dir, dist));
       pos[0] = p[0]; pos[1] = p[1]; pos[2] = p[2];
       lookAlong(scale(dir, -1), UP);
+    } else if (mode === 'idle' && drift && !reduced) {
+      // the held view at the doorway: turning very slowly about the Sun, so the system is seen to be alive
+      dir = turn(dir, drift * Math.min(wall, 0.1), 0);
+      const p = add(focus.centre(), scale(dir, dist));
+      pos[0] = p[0]; pos[1] = p[1]; pos[2] = p[2];
+      lookAlong(scale(dir, -1), UP);
     }
 
     const rel = sub(pos, near.centre);
@@ -472,6 +479,10 @@ export function createFlight(canvas: HTMLElement) {
     onTap(cb: (x: number, y: number) => void) { onTap = cb; },
     /** + and − on screen: one press is a factor of about 2.5 */
     zoom(steps: number) { zoomBy *= Math.pow(0.4, steps); },
+    /** let go of the held view where it is, so it can be turned and zoomed from here */
+    release() { drift = 0; if (mode === 'idle') mode = 'orbit'; },
+    /** the held view turns slowly about its focus (radians a second); 0 holds it still. Off with reduced motion. */
+    setDrift(v: number) { drift = v; },
     /** look at a focus from a side and distance at once, without moving there */
     orbitAt(f: Focus, d: number, side: V3, hold = false) {
       focus = f; loCap = Infinity; calm = null; dir = clampEl(norm(side)); dist = distGoal = d; cr = null; mode = hold ? 'idle' : 'orbit';
