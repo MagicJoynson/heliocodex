@@ -25,8 +25,10 @@ const inside: Scene = {
     for (const p of CLOUD) { const a = p.a + t * 0.25 * p.s, r = p.r * R * (1 + 0.04 * Math.sin(t * 2 + p.a * 7)); ctx.fillStyle = `rgba(150,198,255,${0.85 - p.r * 0.45})`; ctx.fillRect(cx + Math.cos(a) * r, cy + Math.sin(a) * r, 2.2, 2.2); }
     dot(ctx, cx, cy, 3, ACCENT);
     const lx = cx + R * 0.75, wide = w > 560;
-    line(ctx, [cx + 4, cy - 3, cx + R * 0.45, cy - R * 0.6], 'rgba(236,231,220,.5)');
-    label(ctx, 'The nucleus', cx + R * 0.45 + 5, cy - R * 0.6 - 8, { align: 'left', colour: ACCENT }); label(ctx, 'protons and neutrons', cx + R * 0.45 + 5, cy - R * 0.6 + 8, { align: 'left', colour: SOFT, size: 11 });
+    // on a phone the nucleus is named below the haze, with the line ending where the text begins, so it crosses neither the text nor the dots
+    const nx = wide ? cx + R * 0.45 : cx + R * 0.25, ny2 = wide ? cy - R * 0.6 : cy + R * 1.18;
+    line(ctx, [cx + 4, cy + (wide ? -3 : 3), nx, ny2], 'rgba(236,231,220,.5)');
+    label(ctx, 'The nucleus', nx + 8, ny2 - (wide ? 8 : 0), { align: 'left', colour: ACCENT }); label(ctx, 'protons and neutrons', nx + 8, ny2 + (wide ? 8 : 16), { align: 'left', colour: SOFT, size: 11 });
     label(ctx, 'Electrons', wide ? lx + 30 : cx - R * 0.2, wide ? cy + R * 0.5 : cy + R + 14, { align: wide ? 'left' : 'right', colour: 'rgba(160,200,255,1)' });
     say('Mostly empty', 'Nearly all the mass is in a speck at the centre');
   },
@@ -66,12 +68,12 @@ const forces: Scene = {
   stillAt: 6,
   draw({ ctx, w, h, t, say }) {
     backdrop(ctx, w, h, 0.2);
-    const wide = w > 560, x0 = w * 0.07, x1 = w * 0.93, top = h * 0.07, rowH = (h * 0.64) / 4, ny = wide ? 0.3 : 0.2, X = (e: number) => x0 + ((e + 42) / 42) * (x1 - x0);
+    const wide = w > 560, x0 = w * 0.07, x1 = w * 0.93, top = h * 0.07, rowH = (h * (w > 560 ? 0.64 : 0.86)) / 4, ny = wide ? 0.3 : 0.17, X = (e: number) => x0 + ((e + 42) / 42) * (x1 - x0);
     for (let e = -36; e <= 0; e += 6) line(ctx, [X(e), top, X(e), top + rowH * 4], 'rgba(236,231,220,.1)');
     FORCES.forEach(([name, e, does], i) => {
       const k = ease(clamp((t - 0.3 - i * 0.9) / 1, 0, 1)), y = top + i * rowH, bh = Math.max(4, rowH * (wide ? 0.26 : 0.2));
-      ctx.fillStyle = i === 3 ? ACCENT : 'rgba(233,196,138,.6)'; ctx.fillRect(x0, y + rowH * (wide ? 0.56 : 0.68), (X(e) - x0) * k, bh);
-      if (k > 0.05) { label(ctx, name, x0, y + rowH * ny, { align: 'left', colour: '#fff', size: wide ? 12 : 11 }); label(ctx, does, x1, y + rowH * ny + (wide ? 0 : 16), { align: 'right', colour: SOFT, size: wide ? 12 : 10 }); }
+      ctx.fillStyle = i === 3 ? ACCENT : 'rgba(233,196,138,.6)'; ctx.fillRect(x0, y + rowH * (wide ? 0.56 : 0.78), (X(e) - x0) * k, bh);
+      if (k > 0.05) { label(ctx, name, x0, y + rowH * ny, { align: 'left', colour: '#fff', size: wide ? 12 : 11 }); label(ctx, does, x1, y + rowH * ny + (wide ? 0 : 15), { align: 'right', colour: SOFT, size: wide ? 12 : 10 }); }
     });
     say('Four forces, wildly unequal', 'Gravity is the weakest by far');
   },

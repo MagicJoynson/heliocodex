@@ -55,7 +55,7 @@ function chart(ctx: CanvasRenderingContext2D, w: number, top: number, room: numb
       ctx.fillStyle = `rgba(${ORIGIN[keys[0]].rgb},${mix(0.16, 0.92, k)})`; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + s, y); ctx.lineTo(x, y + s); ctx.closePath(); ctx.fill();
       ctx.fillStyle = `rgba(${ORIGIN[keys[1]].rgb},${mix(0.16, 0.92, k)})`; ctx.beginPath(); ctx.moveTo(x + s, y); ctx.lineTo(x + s, y + s); ctx.lineTo(x, y + s); ctx.closePath(); ctx.fill();
     }
-    if (cell >= 15) { ctx.fillStyle = k < 0 ? (pick?.(z) ? '#14110c' : 'rgba(236,231,220,.55)') : k > 0.5 ? '#14110c' : 'rgba(236,231,220,.5)'; ctx.letterSpacing = cell < 22 ? '-1px' : '0px'; ctx.fillText(SYMBOLS[z - 1], x + s / 2, y + s / 2 + 0.5); }
+    if (cell >= 15) { ctx.fillStyle = k < 0 ? (pick?.(z) ? '#14110c' : 'rgba(236,231,220,.55)') : k > 0.5 ? '#14110c' : 'rgba(236,231,220,.5)'; ctx.letterSpacing = cell < 22 ? '-1.5px' : '0px'; ctx.fillText(SYMBOLS[z - 1], x + s / 2, y + s / 2 + 0.5); }
   }
   ctx.letterSpacing = '0px';
   return top + cell * 9.4;
