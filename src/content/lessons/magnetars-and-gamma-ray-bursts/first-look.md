@@ -7,6 +7,7 @@ sources:
   - { label: "Wikipedia, Gamma-ray burst", url: "https://en.wikipedia.org/wiki/Gamma-ray_burst" }
   - { label: "Wikipedia, GRB 221009A", url: "https://en.wikipedia.org/wiki/GRB_221009A" }
   - { label: "NASA Scientific Visualization Studio, NASA missions detect record-breaking burst", url: "https://svs.gsfc.nasa.gov/14227" }
+  - { label: "Wikipedia, SGR 1935+2154", url: "https://en.wikipedia.org/wiki/SGR_1935%2B2154" }
 ---
 What is the strongest magnet there is? A dead star. When a heavy star blows up, its centre can be crushed into a neutron star: a ball about 20 km across that weighs more than the Sun. Every neutron star is strongly magnetic. About one in ten is thought to be born far stronger still, and is called a magnetar. A strong magnet you can hold has a strength of about 1 on the scale that scientists use. A magnetar can reach 100 billion.
 
