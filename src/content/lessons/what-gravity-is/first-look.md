@@ -29,7 +29,7 @@ The second is distance. The further away you go, the weaker the pull gets. But i
 
 <figure class="photo">
   <img src="/img/learn/earth-moon-dscovr-2015.jpg" alt="The whole sunlit Earth, blue with white cloud, with the grey Moon passing in front of it." width="900" height="900" loading="lazy" />
-  <figcaption><b>A photograph.</b> The Earth and the Moon, held together by gravity, in one frame. The DSCOVR spacecraft, 1.5 million km away, caught the Moon crossing in front of the Earth in July 2015. The side of the Moon in view is the far side, which never faces the Earth. Credit: NASA/NOAA.</figcaption>
+  <figcaption><b>A photograph.</b> The Earth and the Moon, held together by gravity, in one frame. The DSCOVR spacecraft, about 1.6 million km (a million miles) away, caught the Moon crossing in front of the Earth in July 2015. The side of the Moon in view is the far side, which never faces the Earth. Credit: NASA/NOAA.</figcaption>
 </figure>
 
 **Two ways of seeing it.** Isaac Newton set out the rule in a book published in 1687. He showed that the force that makes an apple fall and the force that keeps the Moon in its path are one and the same, and that it falls off in a regular way with distance. The rule still works well enough to send spacecraft to Saturn. In 1915 Albert Einstein described gravity in a different way, as the bending of space and time by anything that has mass. The two agree wherever the pull is weak, and Einstein's explanation does better where it is strong. In 1919 astronomers photographed stars close to the edge of the Sun during an eclipse and found their light had been bent by about the amount Einstein predicted. The lesson on [gravity as bent space and time](/learn/gravity-as-bent-space-and-time) tells the rest of that story.
