@@ -68,7 +68,7 @@ import { sections } from '../lib/nav';
 
     <section class="threshold" id="threshold">
       <h1 class="name">Fly the real Solar System</h1>
-      <p class="line">The Sun and its worlds at their true size and distance. Start from the whole Solar System, click any planet or moon to visit it, then keep going, past the stars, out to the oldest light there is.</p>
+      <p class="line">The Sun and its worlds at their true distances (the planets are drawn larger here so they show). Start from the whole Solar System, click any planet or moon to visit it, then keep going, past the stars, out to the oldest light there is.</p>
       <button class="aperture" id="enter" type="button" aria-label="Enter">
         <svg viewBox="0 0 200 200" aria-hidden="true">
           <circle class="ring outer" cx="100" cy="100" r="96" />
@@ -550,7 +550,9 @@ import { sections } from '../lib/nav';
         });
         world.setReduced(reducedNow());
         world.drift(reducedNow() ? 0 : 0.018);
-        world.setBigger(!!prefs.big);
+        world.setBigger(true); // at the doorway the planets are drawn larger so they can be seen; put back once you are in
+        placeGlow();
+        addEventListener('resize', placeGlow);
         world.setQuality(prefs.quality ?? 'auto');
         $('status').textContent = params.has('debug') ? `Ready · ${world.backend} · ${world.depthMode}` : matchMedia('(pointer: coarse)').matches ? 'Tap the ring to go in' : 'Click the ring, or press Enter';
         // every moon, where it really is; loaded after the engine is running
@@ -1002,6 +1004,8 @@ import { sections } from '../lib/nav';
         }, 150);
       }
 
+      // where the Sun is, for the warm glow behind the ring
+      function placeGlow() { const [sx, sy] = world.sunScreen(); const th = $('threshold'); th.style.setProperty('--sx', `${sx}px`); th.style.setProperty('--sy', `${sy}px`); }
       // ---- going in
       let wentDirect = false;
       const ap = $('enter');
@@ -1012,6 +1016,7 @@ import { sections } from '../lib/nav';
         ap.style.setProperty('--dx', `${sx - (r.left + r.width / 2)}px`);
         ap.style.setProperty('--dy', `${sy - (r.top + r.height / 2)}px`);
         body.classList.add('in');
+        setTimeout(() => world.setBigger(!!prefs.big), 900);
         if (!prefs.entered) { prefs.entered = true; save(); }
         // a link to somewhere (?go=saturn) goes straight there; the way in past Mars is for visitors who came with no destination
         setTimeout(() => { const g = params.get('go'); wentDirect = world.enter(5, g && !g.startsWith('star:') && !params.has('d') ? g : undefined); }, reducedNow() ? 300 : 700);
@@ -1089,6 +1094,14 @@ import { sections } from '../lib/nav';
       /* ---- threshold */
       .threshold::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 40% 34% at 50% 46%, rgba(0,0,0,.6) 0%, rgba(0,0,0,.34) 60%, rgba(0,0,0,0) 100%); transition: opacity 1s ease; }
       body.in .threshold::before { opacity: 0; }
+      /* the Sun's warm glow, and the ring's slow breath */
+      .threshold::after { content: ''; position: absolute; left: var(--sx, 50%); top: var(--sy, 46%); width: min(70vmin, 520px); aspect-ratio: 1; translate: -50% -50%; z-index: -1; pointer-events: none; border-radius: 50%; background: radial-gradient(circle, rgba(255,226,170,.55) 0%, rgba(255,190,100,.28) 14%, rgba(255,150,60,.10) 38%, rgba(255,150,60,0) 68%); animation: breathe 7s ease-in-out infinite; transition: opacity .8s ease; }
+      body.in .threshold::after { opacity: 0; animation: none; }
+      @keyframes breathe { 0%, 100% { opacity: .75; scale: .96; } 50% { opacity: 1; scale: 1.04; } }
+      .aperture .ring.outer { animation: ringpulse 7s ease-in-out infinite; }
+      @keyframes ringpulse { 0%, 100% { stroke-opacity: .55; } 50% { stroke-opacity: 1; } }
+      body.calm .threshold::after, body.calm .aperture .ring.outer { animation: none; }
+      @media (prefers-reduced-motion: reduce) { .threshold::after, .aperture .ring.outer { animation: none; } }
       .threshold { position: fixed; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; text-align: center; padding: 24px; transition: opacity 1s ease .2s; }
       /* the title and intro sit on a dark backing so the orbit labels under them (Uranus, Jupiter) do not show through the words */
       .name { font: 200 clamp(2.2rem, 6.4vw, 4.6rem)/1.05 var(--serif); letter-spacing: .01em; margin: 0 0 .9rem; max-width: 12em; text-wrap: balance; }

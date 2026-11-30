@@ -374,6 +374,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
 
   const flight = createFlight(o.canvas);
   let reduced = false;
+  const saveData = !!(navigator as unknown as { connection?: { saveData?: boolean } }).connection?.saveData || params.has('still');
+  let lastDraw = 0, stillUntil = performance.now() + 3500;
   const fwdOf = (): V3 => { const v = new THREE.Vector3(0, 0, -1).applyQuaternion(flight.q); return [v.x, v.y, v.z]; };
   // a click or tap on a body (or its name) goes there
   /** the body (or moon) under a point of the screen, if any */
@@ -504,6 +506,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   const ratioFloor = () => maxRatio * (qMode === 'sharp' ? 0.8 : 0.45);
   let ratio = ratioCap();
   function resize() {
+    stillUntil = performance.now() + 1500;
     const w = o.canvas.clientWidth, h = o.canvas.clientHeight;
     // never more pixels than the tier can afford, whatever the screen
     ratio = Math.min(ratio, Math.sqrt(quality.maxPx / Math.max(1, w * h)));
@@ -614,7 +617,15 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   let lastMode = flight.mode;
   let cruising = false;
 
+  // the doorway is held at half rate (30 a second is plenty for a slow turn) and, with reduced motion or
+  // data saving on, drawn only for a moment and then left as a still frame until you go in or resize
   function frame() {
+    if (!entered) {
+      const t0 = performance.now();
+      if ((reduced || saveData) && t0 > stillUntil) return;
+      if (t0 - lastDraw < 28) return;
+      lastDraw = t0;
+    }
     timer.update();
     fpsCount++;
     { const now = performance.now(); if (now - fpsAt >= 1000) { fpsShown = Math.round((fpsCount * 1000) / (now - fpsAt)); fpsCount = 0; fpsAt = now; } }
@@ -1043,7 +1054,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     get timeMs() { return system.timeMs; },
     get rate() { return system.rate; },
     /** reduced motion: every trip is a jump hidden by a quick fade, and nothing drifts */
-    setReduced(v: boolean) { reduced = v; flight.setReduced(v); },
+    setReduced(v: boolean) { reduced = v; stillUntil = performance.now() + 1500; flight.setReduced(v); },
     /** the held view at the doorway turns slowly about the Sun (radians a second); not with reduced motion */
     drift(v: number) { flight.setDrift(v); },
     /** the look slider, 0.25 to 3 (1 is about 0.08 degrees a pixel) */
