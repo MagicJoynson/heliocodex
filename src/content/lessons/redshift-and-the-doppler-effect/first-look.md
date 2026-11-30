@@ -5,6 +5,7 @@ sources:
   - { label: "Physics Today, The fall and rise of the Doppler effect", url: "https://physicstoday.aip.org/features/the-fall-and-rise-of-the-doppler-effect" }
   - { label: "Wikipedia, Vesto Slipher", url: "https://en.wikipedia.org/wiki/Vesto_Slipher" }
   - { label: "Wikipedia, JADES-GS-z14-0", url: "https://en.wikipedia.org/wiki/JADES-GS-z14-0" }
+  - { label: "Pound and Rebka, Apparent weight of photons, Physical Review Letters 4, 337 (1960)", url: "https://doi.org/10.1103/PhysRevLett.4.337" }
   - { label: "Wikipedia, Pound-Rebka experiment", url: "https://en.wikipedia.org/wiki/Pound%E2%80%93Rebka_experiment" }
 ---
 Stand by a road as an ambulance goes past and listen to the siren. The note is high as it comes towards you and drops the moment it passes. The siren itself has not changed. Sound is a train of waves, and a moving siren chases its own waves, so the ones in front are squeezed together and the ones behind are stretched apart. Squeezed waves sound higher and stretched waves sound lower. This is the Doppler effect, named after Christian Doppler, who described it in 1842.
