@@ -83,12 +83,10 @@ const kepler: Scene = {
     dot(ctx, cx + Math.cos(pa) * R, cy + Math.sin(pa) * R, 4.5, '#9fc0e6');
     // the planet's name and its 229 days ride together on the outside of its orbit, in the planet's own colour, away from the stars
     const per = w > 560 ? 'Planet: 229 days' : '229 days', ux = Math.cos(pa), uy = Math.sin(pa), px = cx + ux * R, py = cy + uy * R, PL = '#9fc0e6';
-    if (Math.abs(ux) > 0.5) {
-      const al = ux > 0 ? 'left' : 'right', lx = px + ux * 10;
-      label(ctx, 'Kepler-16b', lx, py + uy * 6 - 5, { align: al, colour: PL, size: 10 }); label(ctx, per, lx, py + uy * 6 + 8, { align: al, colour: PL, size: 10 });
-    } else {
-      const d = uy > 0 ? 14 : -26;
-      label(ctx, 'Kepler-16b', px, py + d, { align: 'center', colour: PL, size: 10 }); label(ctx, per, px, py + d + 13, { align: 'center', colour: PL, size: 10 });
+    {
+      // always beside the planet, never above or below it, where the top and bottom of the drawing would push the text onto the dot
+      const al = ux >= 0 ? 'left' : 'right', lx = px + (ux >= 0 ? 15 : -15);
+      label(ctx, 'Kepler-16b', lx, py + uy * 6 - 8, { align: al, colour: PL, size: 10 }); label(ctx, per, lx, py + uy * 6 + 9, { align: al, colour: PL, size: 10, nudge: true });
     }
     label(ctx, 'Stars: 41 days', cx, cy + r2 + 22, { align: 'center', colour: FAINT, size: 9 });
     say('A planet that has two suns', 'The pair turns about five and a half times for each lap of the planet');

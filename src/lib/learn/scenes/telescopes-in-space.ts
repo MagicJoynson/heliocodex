@@ -30,7 +30,7 @@ const air: Scene = {
         ctx.fillStyle = colour; ctx.beginPath();
         if (reach < 1) { ctx.fillRect(x - 7, y - 1, 14, 2.5); } else { ctx.moveTo(x - 5, y - 8); ctx.lineTo(x + 5, y - 8); ctx.lineTo(x, y); ctx.fill(); }
       }
-      label(ctx, wide || name !== 'Ultraviolet' ? name : 'UV', x, top - 10, { align: 'center', colour: reach < 1 ? SOFT : '#fff', size: wide ? 12 : 10 });
+      label(ctx, wide || name !== 'Ultraviolet' ? name : 'UV', x, top - 10, { align: 'center', colour: reach < 1 ? SOFT : '#fff', size: wide ? 12 : 10, nudge: true });
     });
     label(ctx, 'The air', x0 + 6, ground - 10, { align: 'left', colour: 'rgba(200,220,245,.9)', size: 11 });
     label(ctx, 'The ground', x0, ground + 16, { align: 'left', colour: SOFT, size: 11 });

@@ -72,7 +72,7 @@ const jets: Scene = {
     ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(cx, cy, r, 0, TAU); ctx.fill();
     dot(ctx, cx, cy, Math.max(2.5, r * 0.09), '#000');
     dot(ctx, w * 0.95, cy, 3, '#5f8fc4'); label(ctx, wide ? 'In the beam: a burst is seen' : 'Sees a burst', w * 0.96, cy + 18, { align: 'right', colour: ACCENT, size: 11 });
-    dot(ctx, cx + r * 0.6, h * 0.08, 3, '#5f8fc4'); label(ctx, wide ? 'Off to the side: nothing is seen' : 'Sees nothing', cx + r * 0.6 + 8, h * 0.08 + 4, { align: 'left', colour: SOFT, size: 11 });
+    dot(ctx, cx + r * 0.6, h * 0.08, 3, '#5f8fc4'); label(ctx, wide ? 'Off to the side: nothing is seen' : 'Sees nothing', cx + r * 0.6 + 8, h * 0.08 + 4, { align: 'left', colour: SOFT, size: 11, nudge: true });
     label(ctx, 'A dying star', cx, cy + r + 16, { align: 'center', colour: SOFT, size: 11 });
     say('Two thin jets', 'A burst is seen only if a jet points at us');
   },

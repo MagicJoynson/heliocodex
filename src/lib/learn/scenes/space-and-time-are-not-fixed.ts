@@ -30,7 +30,7 @@ const addScene: Scene = {
     line(ctx, [L, y1 + 12, L + span, y1 + 12], 'rgba(236,231,220,.25)');
     const tx = L + x * span * 0.4; ctx.fillStyle = '#5d6672'; ctx.fillRect(tx - 34, y1 - 6, 46, 16); ctx.fillStyle = '#39404a'; ctx.fillRect(tx - 34, y1 - 6, 10, 16);
     dot(ctx, tx + 12 + x * span * 0.2, y1 - 10, 3.5, ACCENT);
-    label(ctx, 'Train: 100 km/h', L, y1 - 30, { align: 'left', colour: SOFT }); label(ctx, 'Ball: 100 + 50 = 150 km/h', L + span, y1 - 30, { align: 'right', colour: ACCENT });
+    label(ctx, 'Train: 100 km/h', L, y1 - 30, { align: 'left', colour: SOFT }); label(ctx, 'Ball: 100 + 50 = 150 km/h', L + span, y1 - 30, { align: 'right', colour: ACCENT, nudge: true });
     // the ship and its light
     line(ctx, [L, y2 + 12, L + span, y2 + 12], 'rgba(236,231,220,.12)', 1);
     const sx = L + x * span * 0.45; ctx.fillStyle = '#8f8a80'; ctx.beginPath(); ctx.moveTo(sx + 14, y2); ctx.lineTo(sx - 16, y2 - 8); ctx.lineTo(sx - 10, y2); ctx.lineTo(sx - 16, y2 + 8); ctx.closePath(); ctx.fill();
@@ -57,7 +57,7 @@ const clockScene: Scene = {
     ctx.strokeStyle = 'rgba(255,245,225,.3)'; ctx.lineWidth = 1; ctx.beginPath();
     const q0 = Math.floor(q / lap) * lap; for (let k = 0; k <= 60; k++) { const qq = q0 + ((q - q0) * k) / 60, pp = qq % 2, xx = x0 + ((qq % lap) / lap) * (x1 - x0), yy = top + H * (pp < 1 ? pp : 2 - pp); k ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); } ctx.stroke();
     mirrors(mx); sun(ctx, mx, ym, 3, 1, '255,245,225');
-    label(ctx, 'Moving at 87% of the speed of light', (x0 + x1) / 2, bot + 16, { align: 'center' }); label(ctx, ticks(Math.floor(q)), (x0 + x1) / 2, bot + 32, { align: 'center', colour: ACCENT });
+    label(ctx, 'Moving at 87% of the speed of light', (x0 + x1) / 2, bot + 16, { align: 'center', nudge: true }); label(ctx, ticks(Math.floor(q)), (x0 + x1) / 2, bot + 32, { align: 'center', colour: ACCENT });
     say('A moving clock runs slow', 'The light has further to go and cannot hurry');
   },
 };

@@ -69,7 +69,7 @@ const lives: Scene = {
       ctx.fillStyle = colour; ctx.fillRect(x0, y + rowH * 0.52, Math.max(1.5, len), Math.max(4, rowH * 0.26));
       if (over) { ctx.fillStyle = colour; ctx.beginPath(); ctx.moveTo(x1, y + rowH * 0.52 - 3); ctx.lineTo(x1 + 8, y + rowH * 0.65); ctx.lineTo(x1, y + rowH * 0.78 + 3); ctx.fill(); }
       label(ctx, name, x0, y + rowH * 0.32, { align: 'left', colour: '#fff', size: wide ? 12 : 11 });
-      label(ctx, gyr >= 1000 ? `${gyr / 1000} trillion years` : `${gyr} billion years`, x1, y + rowH * 0.32, { align: 'right', colour: SOFT, size: wide ? 12 : 10 });
+      label(ctx, gyr >= 1000 ? `${gyr / 1000} trillion years` : `${gyr} billion years`, x1, y + rowH * (wide ? 0.32 : 0.9), { align: 'right', colour: SOFT, size: wide ? 12 : 10 });
     });
     const s = span >= 1000 ? `${(span / 1000).toFixed(span >= 9990 ? 0 : 1)} trillion years` : `${Math.round(span)} billion years`;
     label(ctx, `The chart is ${s} wide`, w / 2, top + BARS.length * rowH + 16, { align: 'center', colour: ACCENT, size: 11 });

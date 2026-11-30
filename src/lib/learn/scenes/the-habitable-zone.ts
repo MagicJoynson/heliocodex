@@ -29,7 +29,7 @@ const zone: Scene = {
     WORLDS.forEach(([name, a, yr, c], i) => {
       ctx.strokeStyle = 'rgba(236,231,220,.3)'; ctx.beginPath(); ctx.arc(cx, cy, a * au, 0, TAU); ctx.stroke();
       const ang = -0.5 + i * 0.9 - (t * 0.5) / yr, x = cx + Math.cos(ang) * a * au, y = cy + Math.sin(ang) * a * au;
-      dot(ctx, x, y, 4, c); label(ctx, name, x + 8, y - 6, { align: 'left' });
+      dot(ctx, x, y, 4, c); label(ctx, name, x + 8, y - 6, { align: 'left', nudge: true });
     });
     label(ctx, 'The zone', cx, cy - 1.7 * au - 14 >= 10 ? cy - 1.7 * au - 14 : cy + 1.7 * au + 14, { align: 'center', colour: '#8fdcaa' }); // above the zone's outer edge, where no planet or planet name goes
     say('Not too hot, not too cold', 'Venus is outside. The Earth and Mars are inside');

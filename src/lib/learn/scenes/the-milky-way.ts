@@ -28,11 +28,11 @@ export const lens: Scene = {
     // the Sun, 27,000 light years from the centre
     const sx = cx + (27000 / 50000) * (W / 2), pulse = 0.5 + 0.5 * Math.sin(t * 2.2);
     ring(ctx, sx, cy, 5 + pulse * 3, 'rgba(255,217,138,.35)'); dot(ctx, sx, cy, 2.6, SUN);
-    line(ctx, [sx, cy + 10, sx, cy + 48], 'rgba(233,196,138,.6)'); label(ctx, 'The Sun, 27,000 light years out', sx + 8, cy + 60, { align: 'right', colour: ACCENT, size: 10 });
+    line(ctx, [sx, cy + 10, sx, cy + 56], 'rgba(233,196,138,.6)'); label(ctx, 'The Sun, 27,000 light years out', sx + 8, cy + 68, { align: 'right', colour: ACCENT, size: 10 });
     line(ctx, [x0, cy - T - 26, x0 + W, cy - T - 26], 'rgba(236,231,220,.5)'); line(ctx, [x0, cy - T - 32, x0, cy - T - 20], 'rgba(236,231,220,.5)'); line(ctx, [x0 + W, cy - T - 32, x0 + W, cy - T - 20], 'rgba(236,231,220,.5)');
     label(ctx, 'About 100,000 light years across', cx, cy - T - 42, { align: 'center', colour: SOFT, size: 10 });
-    label(ctx, 'Thick: about 1,000', x0 + W * 0.04, cy + 26, { align: 'left', colour: FAINT, size: 10 });
-    label(ctx, 'Bulge', cx, cy + W * 0.03 + 14, { align: 'center', colour: FAINT, size: 10 });
+    line(ctx, [x0 + W * 0.04 + 8, cy + T / 2 + 3, x0 + W * 0.04 + 8, cy + 17], 'rgba(236,231,220,.5)'); label(ctx, 'Thick: about 1,000', x0 + W * 0.04, cy + 26, { align: 'left', colour: FAINT, size: 10 });
+    label(ctx, 'Bulge', cx, cy + 46, { align: 'center', colour: FAINT, size: 10 });
     say('A disc as thin as a CD, a hundred times wider than it is thick', 'We live inside it, about half way out');
   },
 };
@@ -52,7 +52,7 @@ const lap: Scene = {
     const sa = w0 * t; dot(ctx, cx + Math.cos(sa) * sunR, cy + Math.sin(sa) * sunR, 3.4, SUN);
     label(ctx, 'The Sun', cx + Math.cos(sa) * sunR, cy + Math.sin(sa) * sunR - 14, { align: 'center', colour: ACCENT, size: 10 });
     dot(ctx, cx, cy, 3, 'rgba(255,235,195,.9)');
-    label(ctx, 'Centre', cx, cy + 16, { align: 'center', colour: FAINT, size: 10 });
+    label(ctx, 'Centre', cx, cy + 16, { align: 'center', colour: FAINT, size: 10, nudge: true });
     label(ctx, `${Math.floor(((t * w0) % TAU) / TAU * 230)} million years into the Sun’s 230 million year lap`, cx, cy + R + 22, { align: 'center', colour: SOFT, size: 10 });
     say('Everything goes round the centre', 'Stars nearer in finish a lap sooner');
   },

@@ -50,12 +50,13 @@ export function rng(seed: number): () => number {
 const room = new WeakMap<CanvasRenderingContext2D, { w: number; h: number; boxes: { x0: number; x1: number; y0: number; y1: number }[] }>();
 
 export function label(ctx: CanvasRenderingContext2D, text: string, x: number, y: number, opts: { align?: CanvasTextAlign; colour?: string; size?: number; nudge?: boolean; plate?: boolean | string } = {}): void {
-  const size = opts.size ?? 11, align = opts.align ?? 'left', up = text.toUpperCase();
+  const r = room.get(ctx);
+  // lettering is never smaller than 13 px on a narrow drawing, whatever size the scene asked for
+  const size = Math.max(opts.size ?? 11, r && r.w < 560 ? 13 : 0), align = opts.align ?? 'left', up = text.toUpperCase();
   ctx.font = `400 ${size}px ${MONO}`;
   ctx.textAlign = align;
   ctx.textBaseline = 'middle';
   ctx.fillStyle = opts.colour ?? FAINT;
-  const r = room.get(ctx);
   if (!r) { ctx.fillText(up, x, y); return; }
   // keep every label inside the drawing: a long one goes on two lines, and each line is moved in from the edges
   const margin = 4, fit = r.w - margin * 2;

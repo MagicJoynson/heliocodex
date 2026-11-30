@@ -78,7 +78,7 @@ const cooling: Scene = {
     if (pts.length >= 4) line(ctx, pts, ACCENT, 1.8);
     dot(ctx, x0 + k * (x1 - x0), base - f(k) * (base - top), 3.5, '#fff');
     label(ctx, 'Hotter', x0 + 6, top + 4, { align: 'left', colour: SOFT, size: 10 });
-    label(ctx, 'Young', x0, base + 15, { align: 'left', colour: SOFT, size: 10 }); label(ctx, 'Billions of years', x1, base + 15, { align: 'right', colour: SOFT, size: 10 });
+    label(ctx, 'Young', x0, base + 15, { align: 'left', colour: SOFT, size: 10 }); label(ctx, 'Billions of years', x1, base + 15, { align: 'right', colour: SOFT, size: 10, nudge: true });
     label(ctx, k < 0.25 ? 'Like a small star' : k < 0.7 ? 'Cooler than a flame' : 'Colder than a kitchen', cx, cy + r * 1.5 + 14, { align: 'center', colour: '#fff', size: 11 });
     say('Nothing to keep it warm', 'A brown dwarf cools and fades for its whole life');
   },

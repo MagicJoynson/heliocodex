@@ -70,9 +70,9 @@ const steps: Scene = {
     const wide = w > 560, x0 = w * 0.07, x1 = w * 0.93, top = h * 0.08, rowH = (h * 0.62) / STEPS.length, lo = 5, hi = 24, X = (km: number) => x0 + ((Math.log10(km) - lo) / (hi - lo)) * (x1 - x0);
     for (let e = 6; e <= 24; e += 3) line(ctx, [X(10 ** e), top - 4, X(10 ** e), top + rowH * STEPS.length], 'rgba(236,231,220,.1)');
     STEPS.forEach(([name, km, mult], i) => {
-      const k = ease(clamp((t - 0.4 - i * 1.1) / 1, 0, 1)), y = top + i * rowH, bh = Math.max(4, rowH * 0.28);
-      ctx.fillStyle = i === STEPS.length - 1 ? ACCENT : 'rgba(233,196,138,.6)'; ctx.fillRect(x0, y + rowH * 0.55, (X(km) - x0) * k, bh);
-      if (k > 0.05) { label(ctx, name, x0, y + rowH * 0.3, { align: 'left', colour: '#fff', size: wide ? 12 : 11 }); if (mult && k >= 1) label(ctx, mult, x1, y + rowH * 0.3, { align: 'right', colour: SOFT, size: wide ? 12 : 11 }); }
+      const k = ease(clamp((t - 0.4 - i * 1.1) / 1, 0, 1)), y = top + i * rowH, bh = Math.max(4, rowH * (wide ? 0.28 : 0.18)), ny = wide ? 0.3 : 0.2;
+      ctx.fillStyle = i === STEPS.length - 1 ? ACCENT : 'rgba(233,196,138,.6)'; ctx.fillRect(x0, y + rowH * (wide ? 0.55 : 0.74), (X(km) - x0) * k, bh);
+      if (k > 0.05) { label(ctx, name, x0, y + rowH * ny, { align: 'left', colour: '#fff', size: wide ? 12 : 11 }); if (mult && k >= 1) label(ctx, mult, x1, y + rowH * ny + (wide ? 0 : 16), { align: 'right', colour: SOFT, size: wide ? 12 : 11 }); }
     });
     say('Five steps, each resting on the last', 'Every one made the universe far bigger');
   },

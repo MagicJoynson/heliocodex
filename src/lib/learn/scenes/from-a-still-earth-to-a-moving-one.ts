@@ -60,7 +60,9 @@ const overtake: Scene = {
     const [ex, ey, mx, my] = pos(tau), sx = clamp(seen(tau), w * 0.06, w * 0.94);
     line(ctx, [ex, ey, sx, sky], 'rgba(236,231,220,.35)', 1, [3, 4]);
     dot(ctx, ex, ey, 4, '#5f8fc4'); dot(ctx, mx, my, 3.5, '#d9825b'); dot(ctx, sx, sky, 3, '#fff');
-    label(ctx, 'Earth', ex + 8, ey + 4, { align: 'left', colour: SOFT }); label(ctx, 'Mars', mx + 8, my - 4, { align: 'left', colour: SOFT });
+    // each name sits on the outer side of its planet, away from the Sun's glow
+    const out = (x: number, y: number, name: string) => { const dx = x - cx, dy = y - cy, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d; label(ctx, name, x + ux * 12, y + uy * 12, { align: ux > 0.35 ? 'left' : ux < -0.35 ? 'right' : 'center', colour: SOFT, nudge: true }); };
+    out(ex, ey, 'Earth'); out(mx, my, 'Mars');
     label(ctx, 'Where Mars is seen among the stars', w * 0.06, sky - 11, { align: 'left', colour: SOFT, size: 11 });
     say('Copernicus, 1543: put the Sun in the middle', 'The loop is only the Earth overtaking');
   },
@@ -88,10 +90,10 @@ const ellipse: Scene = {
     const M = (t * 0.7) % TAU; let Ea = M; for (let i = 0; i < 5; i++) Ea = M + E * Math.sin(Ea);
     const px = cx - a * Math.cos(Ea), py = cy - b * Math.sin(Ea);
     line(ctx, [sx, cy, px, py], 'rgba(236,231,220,.3)'); dot(ctx, px, py, 3.5, '#d9825b');
-    if (w > 560) { label(ctx, 'Nearest: fastest', cx - a - 8, cy, { align: 'right', colour: SOFT }); label(ctx, 'Furthest: slowest', cx + a + 8, cy, { align: 'left', colour: SOFT }); }
+    if (w > 560) { label(ctx, 'Nearest: fastest', cx - a - 16, cy, { align: 'right', colour: SOFT }); label(ctx, 'Furthest: slowest', cx + a + 16, cy, { align: 'left', colour: SOFT }); }
     else {
-      label(ctx, 'Nearest:', cx - a - 7, cy - 8, { align: 'right', colour: SOFT, size: 11 }); label(ctx, 'fastest', cx - a - 7, cy + 7, { align: 'right', colour: SOFT, size: 11 });
-      label(ctx, 'Furthest:', cx + a + 7, cy - 8, { align: 'left', colour: SOFT, size: 11 }); label(ctx, 'slowest', cx + a + 7, cy + 7, { align: 'left', colour: SOFT, size: 11 });
+      label(ctx, 'Nearest:', cx - a - 14, cy - 8, { align: 'right', colour: SOFT, size: 11 }); label(ctx, 'fastest', cx - a - 14, cy + 7, { align: 'right', colour: SOFT, size: 11 });
+      label(ctx, 'Furthest:', cx + a + 14, cy - 8, { align: 'left', colour: SOFT, size: 11 }); label(ctx, 'slowest', cx + a + 14, cy + 7, { align: 'left', colour: SOFT, size: 11 });
     }
     say('Kepler, 1609: not a circle', 'An ellipse, with the Sun to one side');
   },
@@ -108,7 +110,7 @@ const fall: Scene = {
     line(ctx, [xa, top, xa, top + drop * k * k], 'rgba(233,196,138,.5)', 1, [3, 4]);
     dot(ctx, xa, top + drop * k * k, 6, '#c8553d');
     label(ctx, 'An apple', xa, top - 16, { align: 'center', colour: '#fff' });
-    label(ctx, '4.9 metres', xa + 14, top + drop * 0.5, { align: 'left', colour: ACCENT });
+    label(ctx, w < 560 ? '4.9 m' : '4.9 metres', xa + 14, top + drop * 0.5, { align: 'left', colour: ACCENT });
     // the Moon: a straight path, and the bend away from it
     const L = Math.min(w * 0.4, 220), bend = 16 * k * k;
     line(ctx, [xm - L / 2, top + 20, xm + L / 2, top + 20], 'rgba(236,231,220,.3)', 1, [3, 4]);
@@ -116,7 +118,7 @@ const fall: Scene = {
     dot(ctx, xm - L / 2 + L * k, top + 20 + bend, 7, '#cfcabd');
     label(ctx, 'The Moon', xm, top - 16, { align: 'center', colour: '#fff' });
     label(ctx, 'Straight on, if nothing pulled', xm, top + 6, { align: 'center', colour: SOFT, size: 11 });
-    if (k >= 1) { label(ctx, '1.4 millimetres', xm, top + 62, { align: 'center', colour: ACCENT }); label(ctx, 'towards the Earth', xm, top + 78, { align: 'center', colour: SOFT }); }
+    if (k >= 1) { label(ctx, '1.4 millimetres', xm, top + 62, { align: 'center', colour: ACCENT }); label(ctx, 'towards the Earth', xm, top + 78, { align: 'center', colour: SOFT, nudge: true }); }
     say('Newton, 1687: one pull for both', 'The Moon is falling too, 3,600 times more gently');
   },
 };

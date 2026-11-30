@@ -24,7 +24,7 @@ export const lens: Scene = {
     for (let i = 0; i < 7; i++) { const a = r() * TAU, d = Math.sqrt(r()) * group * 0.4, s = group * (0.07 + r() * 0.1); dot(ctx, gx + Math.cos(a) * d, gy + Math.sin(a) * d * 0.6, s, 'rgba(60,28,10,.85)'); }
     const ex = Math.min(cx + R + 60, w - 70), ey = cy - R * 0.5, k = 0.5 + 0.5 * Math.sin(t * 1.6);
     dot(ctx, ex, ey, Math.max(1.6, px(EARTH_KM) / 2), '#7fb2e5'); ring(ctx, ex, ey, 6 + k * 3, 'rgba(127,178,229,.35)');
-    label(ctx, 'The Earth, to scale', ex, ey + 22, { align: 'center', colour: SOFT, size: 10 });
+    label(ctx, 'The Earth, to scale', ex, ey - 24, { align: 'center', colour: SOFT, size: 10 });
     line(ctx, [gx, gy + group * 0.5, gx, cy + R + 14], 'rgba(233,196,138,.6)'); label(ctx, 'A big group: about ten Earths wide', gx, cy + R + 26, { align: 'center', colour: ACCENT, size: 10 });
     say('Spots as big as planets', 'Small only because the Sun is so much bigger');
   },
@@ -65,7 +65,7 @@ const timeline: Scene = {
       if (X(yr) > x0 + (x1 - x0) * k) return;
       const up = i % 2 === 0, level = i < 2 ? 0 : i < 4 ? 1 : 0, ly = up ? y - 58 - level * 0 : y + 50 + (i === 3 ? 22 : 0), edge = X(yr) < x0 + 50 ? 'left' : X(yr) > x1 - 50 ? 'right' : 'center';
       line(ctx, [X(yr), y, X(yr), up ? ly + 8 : ly - 8], 'rgba(233,196,138,.5)'); dot(ctx, X(yr), y, 3.2, ACCENT);
-      label(ctx, `${yr}`, X(yr), ly, { align: edge as CanvasTextAlign, colour: ACCENT, size: 10 }); label(ctx, name, X(yr), ly + (up ? -14 : 14), { align: edge as CanvasTextAlign, colour: SOFT, size: 9 });
+      label(ctx, `${yr}`, X(yr), ly, { align: edge as CanvasTextAlign, colour: ACCENT, size: 10, nudge: true }); label(ctx, name, X(yr), ly + (up ? -14 : 14), { align: edge as CanvasTextAlign, colour: SOFT, size: 9, nudge: true });
     });
     // the year marks go on last, on a dark patch, so that no event's line runs through one
     for (let yr = 1600; yr <= 2000; yr += 100) label(ctx, String(yr), X(yr), y + 18, { align: 'center', colour: FAINT, size: 9, plate: true });
@@ -86,7 +86,7 @@ const race: Scene = {
       const y = y0 + i * step, f = clamp(hours / hr, 0, 1), x = x0 + (x1 - x0) * f;
       line(ctx, [x0, y, x1, y], 'rgba(236,231,220,.12)');
       dot(ctx, x, y, 5, col); label(ctx, name, x0 + 8, y - 16, { align: 'left', colour: SOFT, size: 10 });
-      if (f >= 1) label(ctx, `Arrives: ${when}`, x1 - 8, y - 16, { align: 'right', colour: ACCENT, size: 10 });
+      if (f >= 1) label(ctx, `Arrives: ${when}`, x1 - 8, y - 16, { align: 'right', colour: ACCENT, size: 10, nudge: true });
     });
     label(ctx, hours < 1 ? `${Math.round(hours * 60)} minutes gone` : `${hours.toFixed(1)} hours gone`, w / 2, y0 + step * 2 + 48, { align: 'center', colour: SOFT, size: 11 });
     say('Light comes first, the storm cloud later', 'A warning of hours to days');

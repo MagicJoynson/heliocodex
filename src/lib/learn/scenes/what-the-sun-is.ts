@@ -44,7 +44,7 @@ const surface = photoScene({
     const k = ease((t - 3) / 1.5); if (k <= 0) return;
     const ex = x + pw * 0.64, ey = y + ph * 0.665, r = Math.max((pw * 0.93) / 109 / 2, 1.2);
     ctx.globalAlpha = k; dot(ctx, ex, ey, r, '#2f5fa8'); ring(ctx, ex, ey, r + 5, 'rgba(11,11,12,.7)');
-    ctx.font = '400 11px "IBM Plex Mono", monospace'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = 'rgba(11,11,12,.9)'; ctx.fillText('THE EARTH, TO SCALE', ex + r + 10, ey);
+    ctx.font = `400 ${ctx.canvas.clientWidth < 520 ? 13 : 11}px "IBM Plex Mono", monospace`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = 'rgba(11,11,12,.9)'; ctx.fillText('THE EARTH, TO SCALE', ex + r + 10, ey);
     ctx.globalAlpha = 1;
   },
 });
@@ -65,7 +65,7 @@ const bigScene: Scene = {
     if (k > 0) {
       ctx.globalAlpha = k;
       line(ctx, [x0, y, x0 + (x1 - x0) * 0.9986, y], '#ffd08a', 5); line(ctx, [x0 + (x1 - x0) * 0.9986, y, x1, y], '#5d8fd6', 5);
-      label(ctx, 'The Sun: 99.8% of all the mass', x0, y - 14, { colour: ACCENT }); label(ctx, 'All the rest', x1, y - 14, { align: 'right', colour: SOFT });
+      label(ctx, w < 560 ? 'The Sun: 99.8% of mass' : 'The Sun: 99.8% of all the mass', x0, y - 14, { colour: ACCENT }); label(ctx, 'All the rest', x1, y - 14, { align: 'right', colour: SOFT });
       ctx.globalAlpha = 1;
     }
     say('109 Earths across', '1.3 million Earths would fit inside');
