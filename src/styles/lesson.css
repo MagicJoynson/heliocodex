@@ -55,11 +55,18 @@ body:has(.lesson) { background: #0b0b0c; }
   .story-stage .cap { font-size: .74rem; line-height: 1.35; }
   .say { min-height: 3.1rem; font-size: 1.05rem; }
   .story-steps { padding: 0 var(--gutter) 8svh; }
-  .story-steps li, .story-steps li:first-child { min-height: 40svh; align-content: start; padding-top: 2.2rem; }
+  .story-steps li, .story-steps li:first-child { min-height: 18svh; align-content: start; padding-top: 1.6rem; }
   .story-steps li:last-child { min-height: 30svh; }
-  .story-steps .prose { font-size: 1.24rem; }
+  .story-steps .prose { font-size: 1.24rem; font-weight: 400; }
+  /* the paragraph being read: brighter than the others (17.6 to 1 against 7.3 to 1) and marked by a thin gold rule */
+  .is-live .story-steps li { color: #a39d90; }
+  .is-live .story-steps li[data-on] { color: #f7f2e8; }
+  .is-live .story-steps li .prose { padding-left: .8rem; border-left: 2px solid transparent; transition: border-color .5s ease; }
+  .is-live .story-steps li[data-on] .prose { border-left-color: var(--accent); }
 }
-@media (prefers-reduced-motion: reduce) { .is-live .story-steps li { transition: none; } }
+/* a tall phone gets no taller picture than the 844 px one the scenes were laid out for, and the words get the rest */
+@media (max-width: 760px) and (min-height: 860px) { .story-stage { height: 422px; } }
+@media (prefers-reduced-motion: reduce) { .is-live .story-steps li, .is-live .story-steps li .prose { transition: none; } }
 
 /* ---- what follows the story */
 .lesson .l-rest { padding-top: clamp(40px, 7vw, 96px); }
