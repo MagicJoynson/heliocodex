@@ -22,6 +22,11 @@ They do not suck things in from far away. If the Sun were swapped for a black ho
 
 **Seeing the invisible.** A black hole gives out and reflects no light, so it cannot be seen directly. Astronomers find one from what it does to its surroundings. Gas falling towards one forms a spinning ring, called an accretion disc, which glows across many kinds of light, including X-rays. Stars that circle one move in a way that gives it away. Gravitational lensing, the bending of light by something heavy, can pick out a black hole that is on its own. And when two black holes or other very heavy objects speed up round each other, they send out ripples in space called gravitational waves, which special detectors can measure.
 
+<figure class="photo">
+  <img src="/img/learn/m87-jet-hubble.jpg" alt="A bright yellow galaxy centre with a narrow, knotted blue streak pointing away from it." width="1222" height="1276" loading="lazy" />
+  <figcaption><b>A photograph.</b> A black hole seen by what it does. This is the centre of the galaxy M87, taken by the Hubble Space Telescope. The blue streak is a jet of particles thrown out from just outside the black hole at nearly the speed of light. Credit: The Hubble Heritage Team (STScI/AURA) and NASA/ESA, CC BY 4.0.</figcaption>
+</figure>
+
 **Our galaxy's black hole.** Almost every large galaxy has a supermassive black hole at its centre, with hundreds of thousands to billions of times the mass of the Sun. Ours is called Sagittarius A*, and it has about 4 million times the Sun's mass. Astronomers proved it was there by following the orbits of stars near the centre of the Milky Way, work that won the 2020 Nobel Prize in Physics. Compared with some, ours is small: the black hole in a galaxy called Holmberg 15A has at least 40 billion times the Sun's mass.
 
 **How many there are.** Around 50 stellar-mass black holes in the Milky Way are confirmed or suspected, nearly all found because they have a star as a partner. A black hole that pulls gas off a companion in this way is called an X-ray binary. NASA says scientists think our galaxy may hold as many as 100 million.
