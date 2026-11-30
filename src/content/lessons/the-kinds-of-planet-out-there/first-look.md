@@ -16,6 +16,12 @@ The first kind to turn up was a shock. In 1995 a giant planet was found going ro
 
 The commonest kind found so far lies between the Earth and Neptune in size. More than half of the planets on the chart are in that band, and the Solar System has nothing in it at all. The smaller ones are called super-Earths and may be rock. The larger are called mini-Neptunes and are probably wrapped in deep gas. Nobody yet knows what most of them are really like.
 
+There is a puzzling gap in the middle of this band. Data from NASA's Kepler spacecraft showed that planets between 1.5 and 2 times the width of the Earth are rare. It is called the Fulton gap, after Benjamin Fulton, who led the paper that described it. One idea is that a planet which grows past this size quickly drags in thick hydrogen and helium and balloons into a gassy world, while a smaller one cannot hold such an atmosphere and stays rocky. Another is that some of the small rocky planets close to their stars are the cores of Neptune-like worlds whose gas has been stripped away. NASA says that explaining the gap will need a far better understanding of how planetary systems form.
+
+The way the first hot Jupiters were found is worth knowing. A giant that close in tugs its star to and fro, and the starlight shifts slightly in colour as it moves. That shift could be measured in the early days of planet hunting, so these planets were found first. Some go round their stars in as few as 18 hours. It is still an open question whether they are born close in or form further out and move inward. If giants do migrate, that may say something about the early history of our own giants.
+
 Some are stranger still. A planet called 55 Cancri e, 41 light years away, goes round its star in 18 hours. It always keeps the same face to the star. That side is at about 2,400 degrees, hot enough for the rock to be molten.
+
+The chart also shows how little is certain. A super-Earth, NASA says, can be made of gas, rock, or a mixture of the two, and it is between 2 and 10 times the mass of the Earth. Two planets of the same size can be quite different inside. Telling them apart will take measurements of their air, and the chart can give none of that.
 
 Hardly any of these worlds has been seen directly. This is one that has. The bright spot is a planet a few times as heavy as Jupiter, still forming inside the disc of gas and dust round a very young star. The star itself has been blocked out so that its glare does not drown the planet.
