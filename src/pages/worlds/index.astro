@@ -18,7 +18,7 @@ const fmtAu = (a: number) => (a < 10 ? a.toFixed(2) : a < 100 ? a.toFixed(1) : M
 const fmtLight = (au: number) => { const s = au * LIGHT_S; return s < 7200 ? `${s < 600 ? (s / 60).toFixed(1) : Math.round(s / 60)} min` : s < 172800 ? `${(s / 3600).toFixed(1)} hr` : `${(s / 86400).toFixed(1)} days`; };
 const fmtYear = (au: number) => { const d = 365.25 * au ** 1.5; if (d < 1000) return `${Math.round(d)} days`; const y = d / 365.25; return `${y < 10 ? y.toFixed(1) : y < 1000 ? Math.round(y) : (Math.round(y / 10) * 10).toLocaleString('en-GB')} yr`; };
 const fmtKm = (r: number) => r < 1 ? `${Math.round(r * 1000)} m` : `${r < 10 ? r.toFixed(1) : Math.round(r).toLocaleString('en-GB')} km`;
-const KINDS: Record<string, string> = { 'near-earth': 'Near-Earth asteroid', 'main-belt': 'Asteroid', trojan: 'Jupiter Trojan asteroid', centaur: 'Centaur', 'kuiper-belt': 'Kuiper belt object' };
+const KINDS: Record<string, string> = { 'near-earth': 'Near-Earth asteroid', 'main-belt': 'Asteroid', trojan: 'Jupiter Trojan asteroid', centaur: 'Centaur', 'kuiper-belt': 'Kuiper belt object', detached: 'Detached object' };
 const tidy = (t?: string) => t?.replace(/'/g, '’');
 const moonsOf = (id: string) => outlineWorlds.filter((b) => b.kind === 'moon' && b.parent === id)
   .sort((a, b) => ((a.orbit as { aKm: number }).aKm) - ((b.orbit as { aKm: number }).aKm));
@@ -49,9 +49,10 @@ const ZONES: Zone[] = [
     about: `Jupiter, Saturn, Uranus and Neptune, with nearly all of the Sun’s known moons. Sunlight takes ${lt(rows.find((w) => w.id === 'jupiter')!.a)} to reach Jupiter and ${lt(rows.find((w) => w.id === 'neptune')!.a)} to reach Neptune.` },
   { id: 'kuiper', name: 'Kuiper belt', from: 31, to: 100, min: 28, max: 70, ticks: [30, 40, 50, 60, 70], rows: kuiper,
     about: 'Icy worlds beyond Neptune, among them Pluto and most of the other dwarf planets. Many keep time with Neptune. Plutinos, Pluto among them, go round twice for every three of its orbits; Twotinos go round once for every two.' },
-  { id: 'far', name: 'Far out', from: 100, to: 1100, min: 0, max: 1100, ticks: [200, 400, 600, 800, 1000], rows: far,
-    about: 'Past the Kuiper belt only a few bodies are known, on long stretched paths. Sunlight takes days, not hours, to reach the far end of Sedna’s.' },
+  { id: 'far', name: 'Far out', from: 100, to: 1100, min: 0, max: 1500, ticks: [250, 500, 750, 1000, 1250], rows: far,
+    about: 'Past the Kuiper belt only a handful of bodies are known, on long stretched paths. Sedna and 2012 VP113 never come nearer than about 76 and 80 au. Leleākūhonua takes about 49,000 years to go round once.' },
 ];
+const SHORT: Record<string, string> = { inner: 'Inner', belt: 'Belt', giants: 'Giants', kuiper: 'Kuiper', far: 'Far out' };
 const pct = (z: Zone, au: number) => Math.min(100, Math.max(0, ((au - z.min) / (z.max - z.min)) * 100));
 
 // the overview strip: every region on one scale where each step is a multiple
@@ -79,7 +80,7 @@ const kuiperMarks = [{ t: 'Plutinos', au: res(NEP, 2, 3), hi: 0 }, { t: 'Twotino
 
   <figure class="ov" aria-label="The five regions of the Solar System on one scale of distance from the Sun, where each step is a multiple: inner planets, asteroid belt, giant planets, Kuiper belt and far out.">
     <div class="ov-strip" aria-hidden="true">
-      {ZONES.map((z, i) => <i class:list={['ov-z', { alt: i % 2 }]} style={`--a:${lx(z.from)};--b:${lx(z.to)}`}><span>{z.name}</span></i>)}
+      {ZONES.map((z, i) => <i class:list={['ov-z', { alt: i % 2 }]} style={`--a:${lx(z.from)};--b:${lx(z.to)}`}><span class="zn"><span class="f">{z.name}</span><span class="s">{SHORT[z.id]}</span></span></i>)}
       {planetRows.map((p) => <b class="ov-p" style={`--x:${lx(p.a)}`} />)}
       <u class="ov-sun" />
     </div>
@@ -178,7 +179,8 @@ const kuiperMarks = [{ t: 'Plutinos', au: res(NEP, 2, 3), hi: 0 }, { t: 'Twotino
   .ov-strip { position: relative; height: 3.4rem; border-bottom: 1px solid var(--rule); }
   .ov-z { position: absolute; top: 0; bottom: 0; left: calc(var(--a) * 1%); width: calc((var(--b) - var(--a)) * 1%); background: rgba(233,196,138,.07); border-left: 1px solid rgba(236,231,220,.16); }
   .ov-z.alt { background: rgba(233,196,138,.13); }
-  .ov-z span { position: absolute; left: .6rem; top: .55rem; font: 400 .95rem/1.2 var(--r-serif); color: var(--ink-soft); white-space: nowrap; }
+  .ov-z .zn .s { display: none; }
+  .ov-z .zn { position: absolute; left: .6rem; top: .55rem; font: 400 .95rem/1.2 var(--r-serif); color: var(--ink-soft); white-space: nowrap; }
   .ov-p { position: absolute; bottom: -4px; left: calc(var(--x) * 1%); width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--accent); }
   .ov-sun { position: absolute; left: -.9rem; bottom: -.9rem; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: #f6d38e; box-shadow: 0 0 26px rgba(246,211,142,.55); }
   .ov-ticks { position: relative; height: 1.6rem; margin-top: .5rem; }
@@ -271,7 +273,10 @@ const kuiperMarks = [{ t: 'Plutinos', au: res(NEP, 2, 3), hi: 0 }, { t: 'Twotino
   @media (max-width: 860px) {
     .zbox { --who: 0px; --fg: 0px; }
     .z-head { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
-    .ov-z span { display: none; }
+    .ov-z .zn .f { display: none; }
+    .ov-z .zn .s { display: inline; }
+    .ov-z .zn { font-size: .8125rem; left: .3rem; }
+    .ov-strip { height: 3rem; }
     .ov-nav { grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--rule); }
     .ov-nav li { border-left: 0; border-bottom: 1px solid var(--rule); }
     .ov-nav a { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .7rem 0; min-height: 44px; }

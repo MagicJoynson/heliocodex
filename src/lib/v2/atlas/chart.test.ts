@@ -357,7 +357,7 @@ test('the guide: a place with nothing written about it gives empty lists, not an
 });
 
 test('small bodies: every one is in a list, on a drawing or excused, inside its frame and named', () => {
-  assert.equal(smallBodies.length, 26);
+  assert.equal(smallBodies.length, 28);
   const orbitOf = (id: string) => (isPlanet(id) ? planetOrbit(id, JD_2026) : (allBodies.find((b) => b.id === id)!.orbit as KeplerOrbit));
   for (const b of smallBodies) {
     assert.ok(smallGroups.some((g) => g.id === groupOf(b.group)), `${b.id} is in no list`);

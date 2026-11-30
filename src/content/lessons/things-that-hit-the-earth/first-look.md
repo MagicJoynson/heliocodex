@@ -5,17 +5,24 @@ sources:
   - { label: "NASA, DART’s final images prior to impact", url: "https://www.nasa.gov/solar-system/darts-final-images-prior-to-impact/" }
   - { label: "NASA, DART mission impact changed asteroid’s motion in space", url: "https://www.nasa.gov/news-release/nasa-confirms-dart-mission-impact-changed-asteroids-motion-in-space/" }
   - { label: "NASA/JPL, Small-Body Database (count of near-Earth objects on 11 November 2026)", url: "https://ssd.jpl.nasa.gov/tools/sbdb_query.html" }
+  - { label: "Wikipedia, Tunguska event", url: "https://en.wikipedia.org/wiki/Tunguska_event" }
+  - { label: "Wikipedia, Meteor Crater", url: "https://en.wikipedia.org/wiki/Meteor_Crater" }
+  - { label: "Wikipedia, Chelyabinsk meteor", url: "https://en.wikipedia.org/wiki/Chelyabinsk_meteor" }
+  - { label: "Wikipedia, Hera (spacecraft)", url: "https://en.wikipedia.org/wiki/Hera_(spacecraft)" }
+  - { label: "Wikipedia, Chicxulub crater", url: "https://en.wikipedia.org/wiki/Chicxulub_crater" }
 ---
-This hole in the Arizona desert is 1.2 kilometres wide and 180 metres deep. It was made about 50,000 years ago, in a few seconds, by a lump of rock and metal from space. The lump was only 30 to 50 metres across. What did the damage was its speed.
+This hole in the Arizona desert is 1.2 kilometres wide and 180 metres deep. It was made about 50,000 years ago, in a few seconds, by a lump of rock and metal from space. The lump was only 30 to 50 metres across. What did the damage was its speed. It is called Meteor Crater. In the early 1900s a mining engineer, Daniel Barringer, was sure a mass of iron lay buried under the floor and spent 27 years drilling for it. He never found it.
 
-Bigger ones have come. About 66 million years ago, a far bigger one struck what is now the coast of Mexico. The crater it left is about 180 kilometres wide and is buried now, but its edge still shows as a faint curved dip in the ground. The impact is linked to the loss of more than seven in every ten kinds of living thing on the Earth, the dinosaurs among them.
+Bigger ones have come. About 66 million years ago, a far bigger one struck what is now the coast of Mexico. The crater it left is about 180 kilometres wide and is buried now, but its edge still shows as a faint curved dip in the ground. The clue was a thin layer of clay found in rocks of that age round the world, rich in iridium, a metal that is rare in the Earth's crust but common in asteroids. A team led by Luis Alvarez pointed this out in 1980. The impact is linked to the loss of more than seven in every ten kinds of living thing on the Earth, the dinosaurs among them.
 
 The small ones are common and the big ones are very rare. A rock ten metres across arrives about once in ten years and makes a brilliant fireball and a bang. One big enough to dig a crater like Arizona's comes about once in a thousand years. One ten kilometres across, big enough to change the whole world, comes about once in a hundred million.
 
-The last one to hurt people came on 15 February 2013. A rock the size of a house came in over the city of Chelyabinsk in Russia and burst in the air with the force of about 440,000 tonnes of explosive. The blast broke windows over a wide area, and hundreds of people were hurt, mostly by flying glass.
+Something in between came down over Siberia on 30 June 1908. It burst in the air above the Tunguska river and flattened about 2,150 square kilometres of forest, more than the whole of Greater London. Nobody reached the centre until 1927, and no piece of the rock has ever been formally identified.
 
-So astronomers keep watch. Telescopes sweep the sky every clear night for anything whose path comes near the Earth's, and by 11 November 2026 more than 43,000 such objects had been found. Once an orbit is known, it can be worked out many years ahead.
+The last one to hurt people came on 15 February 2013. A rock the size of a house came in over the city of Chelyabinsk in Russia and burst in the air with the force of about 440,000 tonnes of explosive. The blast broke windows over a wide area, and about 1,500 people were hurt, mostly by flying glass. More than 7,200 buildings were damaged.
+
+So astronomers keep watch. Telescopes sweep the sky every clear night for anything whose path comes near the Earth's, and by 11 November 2026 more than 43,000 such objects had been found. Once an orbit is known, it can be worked out many years ahead. NASA's Center for Near Earth Object Studies says it is highly unlikely that an asteroid big enough to cause widespread damage will hit the Earth in the next 100 years or more. An asteroid counts as potentially hazardous if it comes within 7.5 million kilometres of the Earth's orbit and is at least 140 metres across. One that size is expected about every 20,000 years, and would dig a crater one to two kilometres wide.
 
 In 2022 came the next step: seeing whether one could be moved. NASA picked a small asteroid called Dimorphos, 160 metres long, which circles a larger one. It was no danger to anybody. On 26 September a spacecraft called DART was flown straight into it at about 22,500 kilometres an hour. This is one of the last pictures it sent, eleven seconds before it hit.
 
-It worked. Before the crash, Dimorphos took 11 hours 55 minutes to go once round its companion. Afterwards it took 11 hours 23 minutes. For the first time, people had changed the path of something in the sky.
+It worked. Before the crash, Dimorphos took 11 hours 55 minutes to go once round its companion. Afterwards it took 11 hours 23 minutes, 32 minutes shorter. The European spacecraft Hera is due at the pair in late 2026 to look at what DART left behind. For the first time, people had changed the path of something in the sky.

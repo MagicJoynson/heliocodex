@@ -632,6 +632,54 @@
    "meanRadiusKm": 1.7
   },
   {
+   "id": "2012-vp113",
+   "name": "2012 VP113",
+   "kind": "asteroid",
+   "parent": "sun",
+   "group": "detached",
+   "seen": "unresolved",
+   "why": "Found in 2012 and announced in 2014. Its orbit never brings it nearer to the Sun than about 80 au, far beyond Neptune, as with Sedna.",
+   "designation": "(2012 VP113)",
+   "orbitClass": "TransNeptunian Object",
+   "orbit": {
+    "type": "kepler",
+    "frame": "ecliptic-j2000",
+    "epochJd": 2461200.5,
+    "aKm": 40020569902.20225,
+    "e": 0.6985589359876868,
+    "iDeg": 24.00179208811373,
+    "nodeDeg": 90.8926204194851,
+    "periDeg": 294.2852296107872,
+    "mDeg": 3.834281215098069,
+    "periodDays": 1598215.035300078
+   },
+   "elementsEpochJd": 2461200.5
+  },
+  {
+   "id": "leleakuhonua",
+   "name": "Leleākūhonua",
+   "kind": "asteroid",
+   "parent": "sun",
+   "group": "detached",
+   "seen": "unresolved",
+   "why": "Found in 2015 and announced in 2018. One lap of the Sun takes it about 49,000 years.",
+   "designation": "541132 Leleakuhonua (2015 TG387)",
+   "orbitClass": "TransNeptunian Object",
+   "orbit": {
+    "type": "kepler",
+    "frame": "ecliptic-j2000",
+    "epochJd": 2461200.5,
+    "aKm": 201194982189.08154,
+    "e": 0.951905319172072,
+    "iDeg": 11.67887107280718,
+    "nodeDeg": 301.1344316943008,
+    "periDeg": 118.2293603285907,
+    "mDeg": 359.6185683300886,
+    "periodDays": 18015073.01262409
+   },
+   "elementsEpochJd": 2461200.5
+  },
+  {
    "id": "hale-bopp",
    "name": "Comet Hale-Bopp",
    "kind": "comet",
