@@ -9,6 +9,8 @@ sources:
   - { label: "NASA image library, The Day the Earth Smiled (PIA17172)", url: "https://images.nasa.gov/details/PIA17172" }
   - { label: "Wikipedia, OSIRIS-REx", url: "https://en.wikipedia.org/wiki/OSIRIS-REx" }
   - { label: "Wikipedia, New Horizons", url: "https://en.wikipedia.org/wiki/New_Horizons" }
+  - { label: "NASA, Parker Solar Probe", url: "https://science.nasa.gov/mission/parker-solar-probe/" }
+  - { label: "NASA, Ingenuity Mars helicopter", url: "https://science.nasa.gov/mission/mars-2020-perseverance/ingenuity-mars-helicopter/" }
   - { label: "Wikipedia, Parker Solar Probe", url: "https://en.wikipedia.org/wiki/Parker_Solar_Probe" }
   - { label: "Wikipedia, Artemis II (furthest distance of people from the Earth)", url: "https://en.wikipedia.org/wiki/Artemis_II" }
 ---
