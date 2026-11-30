@@ -3,6 +3,9 @@ sources:
   - { label: "NASA, Saturn facts", url: "https://science.nasa.gov/saturn/facts/" }
   - { label: "Wikipedia, Rings of Saturn (Galileo in 1610 and 1612; mass from Cassini)", url: "https://en.wikipedia.org/wiki/Rings_of_Saturn" }
   - { label: "Wikipedia, Ring system (Chariklo, Haumea, Quaoar)", url: "https://en.wikipedia.org/wiki/Ring_system" }
+  - { label: "NASA, Mimas (mean diameter about 394 km)", url: "https://science.nasa.gov/saturn/moons/mimas/" }
+  - { label: "Iess et al., Measurement and implications of Saturn’s gravity field and ring mass, Science 364 (2019)", url: "https://doi.org/10.1126/science.aat2965" }
+  - { label: "NASA, Enceladus (about 500 km across)", url: "https://science.nasa.gov/saturn/moons/enceladus/" }
 ---
 Saturn's rings look solid, like a hat brim. They are not.
 
@@ -34,7 +37,12 @@ Saturn is not the only planet with rings. Jupiter, Uranus and Neptune have them 
 
 **See them yourself.** Saturn's rings are one of the few wonders of the sky that a small telescope really shows. Magnifying 30 times is enough to see that the planet has a ring round it. Binoculars are not quite enough: through them Saturn looks slightly oval.
 
-**How much is there?** Much less than it seems. Sweep up every piece of the rings and press them into one ball of ice, and the ball would be about 320 km across (a sum from the mass that the Cassini spacecraft measured). That is smaller than Saturn's little moon Mimas. The rings look grand because the ice is spread so thinly over so wide an area.
+**How much is there?** Much less than it seems. Sweep up every piece of the rings and press them into one ball of ice, and the ball would be about 300 km across if the ice were packed solid (a sum from the mass that the Cassini spacecraft measured). That is smaller than Saturn's little moon Mimas. The rings look grand because the ice is spread so thinly over so wide an area.
+
+<figure class="photo">
+  <img src="/img/learn/charts/saturn-ring-ice-ball.svg" alt="A chart of three bars: all of Saturn’s ring ice packed solid into one ball about 300 km across, Mimas 394 km and Enceladus 500 km." width="800" height="334" loading="lazy" />
+  <figcaption><b>A chart.</b> The ring ice as one ball, beside two of Saturn’s moons. The ball is a sum: the ring mass Cassini measured, packed as solid ice, gives about 300 km, and the real figure could be a tenth either side. The moons are from NASA’s pages on Mimas and Enceladus.</figcaption>
+</figure>
 
 **Round and round.** The pieces near the inner edge of the bright rings go round Saturn in about 8 hours. Those at the outer edge take about 14 (sums). So the inner pieces are always overtaking the outer ones. Neighbouring pieces are travelling at almost the same speed, though, so when they touch it is a gentle nudge, at about the pace of a snail.
 

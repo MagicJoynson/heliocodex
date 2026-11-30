@@ -8,6 +8,8 @@ sources:
   - { label: "NASA, Perseverance instruments: MOXIE", url: "https://mars.nasa.gov/mars2020/spacecraft/instruments/" }
   - { label: "NASA image library, Clementine mosaic of the Moon's south pole (PIA00001)", url: "https://images.nasa.gov/details/PIA00001" }
   - { label: "NASA image library, Engineers lower MOXIE into Perseverance (PIA24176)", url: "https://images.nasa.gov/details/PIA24176" }
+  - { label: "NASA, Apollo 11 mission overview (launch 16 July 1969; lunar orbit at 75 hours 50 minutes)", url: "https://www.nasa.gov/history/apollo-11-mission-overview/" }
+  - { label: "NASA/JPL, Mars 2020 Perseverance quick facts (launch 30 July 2020, landing 18 February 2021)", url: "https://www.jpl.nasa.gov/news/press_kits/mars_2020/landing/quick_facts" }
 lastChecked: 2026-11-13
 recheck: { what: "The Artemis, Moon base and Chinese landing plans and dates, and whether Starship has been refuelled in orbit", by: 2027-02-13 }
 ---
@@ -31,6 +33,11 @@ Ice is the most useful thing that could be found there. Melted, it is water to d
 **The plan, as it stood in November 2026.** NASA's next crewed flight, Artemis III, is meant to stay close to home in 2027: astronauts will practise docking their Orion capsule with the landers that will one day take them down. The first landing is now planned for Artemis IV, in 2028, near the south pole. Two companies are building landers, SpaceX and Blue Origin. China is building its own rocket, capsule and lander, and aims to put two people on the Moon by 2030. All of these dates are plans, and plans in spaceflight often slip.
 
 **Then Mars.** Mars is a very different journey. The Moon is about three days away. Mars is about seven months away, and a ship can only set off when the two planets line up, which happens about every 26 months. A crew could not turn round halfway. Once there they might have to wait more than a year for the planets to line up again for the trip home.
+
+<figure class="photo">
+  <img src="/img/learn/charts/moon-and-mars-trip-days.svg" alt="A chart of two bars: a crewed trip to lunar orbit, 3.2 days, a very short bar; an uncrewed cruise to Mars and a landing, 203 days, a bar about sixty times longer." width="800" height="250" loading="lazy" />
+  <figcaption><b>A chart.</b> Two real journeys, and not a like-for-like race. Apollo 11 was a crewed fast trip, timed to entering orbit round the Moon (75 hours 50 minutes, NASA); the landing came at about 4.3 days. Perseverance was an uncrewed cruise, timed all the way to landing (30 July 2020 to 18 February 2021, NASA/JPL), on an efficient path and not the fastest possible. The Moon trip is short mainly because the Moon is so near: about 1.3 light seconds away (384,400 km).</figcaption>
+</figure>
 
 The air on Mars is thin, less than one hundredth as thick as the Earth's, and almost all carbon dioxide. It cannot be breathed, but it can be used.
 
