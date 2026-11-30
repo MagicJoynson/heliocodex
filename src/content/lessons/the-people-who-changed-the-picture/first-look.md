@@ -11,6 +11,11 @@ sources:
 ---
 Most of what is known about the sky was not found in one flash by one genius. It was found by people sitting with photographs, charts and numbers for months, noticing something small that did not fit. Here are four of them. All four worked in the 20th century, and each one changed how the whole universe is pictured.
 
+<figure class="photo">
+  <img src="/img/learn/charts/changing-the-picture-working-lives.svg" alt="A timeline of four bars: Leavitt from the 1890s to 1921, Payne from the 1920s to the 1960s, Bell from the 1960s to now, Rubin from the 1950s to the 2010s." width="800" height="496" loading="lazy" />
+  <figcaption><b>A chart.</b> When the four worked, by decade, drawn from the working lives given below. Together they cover more than a hundred years.</figcaption>
+</figure>
+
 **Henrietta Leavitt: how far away things are.** Working life: the 1890s to 1921.
 
 <figure class="photo">
