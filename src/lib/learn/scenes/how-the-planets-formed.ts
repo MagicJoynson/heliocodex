@@ -119,7 +119,7 @@ const frost: Scene = {
     if (narrow) {
       // on a phone the two sides are too narrow to centre long labels in, so each hugs the frost line from its own side, on two lines
       label(ctx, 'Too hot for ice', xs - 6, hy, { align: 'right', colour: SOFT, size: 10 });
-      label(ctx, 'Cold enough for ice too', xs + 6, hy, { align: 'left', colour: SOFT, size: 10 });
+      label(ctx, 'Cold enough for ice too', xs + 6, hy, { align: 'left', colour: SOFT, size: 10, nudge: true });
       label(ctx, 'Rock and metal:', xs - 6, y + 90, { align: 'right', colour: ACCENT, size: 10 });
       label(ctx, 'small planets', xs - 6, y + 104, { align: 'right', colour: ACCENT, size: 10 });
       label(ctx, 'More to build', xs + 6, y + 90, { align: 'left', colour: ACCENT, size: 10 });
@@ -127,7 +127,7 @@ const frost: Scene = {
     } else {
       label(ctx, 'Too hot for ice', (x0 + xs) / 2, hy, { align: 'center', colour: SOFT, size: 10 });
       label(ctx, 'Rock and metal only: small, rocky planets', (x0 + xs) / 2, y + 96, { align: 'center', colour: ACCENT, size: 10 });
-      label(ctx, 'Cold enough for ice too', (xs + x1) / 2, hy, { align: 'center', colour: SOFT, size: 10 });
+      label(ctx, 'Cold enough for ice too', (xs + x1) / 2, hy, { align: 'center', colour: SOFT, size: 10, nudge: true });
       label(ctx, 'Far more to build from: giant planets', (xs + x1) / 2, y + 96, { align: 'center', colour: ACCENT, size: 10 });
     }
     say('Rock near the Sun, giants far out', 'Ice could stay solid only where it was cold');

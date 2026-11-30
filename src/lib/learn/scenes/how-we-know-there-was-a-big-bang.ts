@@ -37,7 +37,7 @@ const hubble: Scene = {
     line(ctx, [x0, y0, x0 + (x1 - x0) * k, y0 + (y1 - y0) * k], ACCENT, 1.8);
     GAL.forEach(([d, v], i) => { if (i / GAL.length < k) dot(ctx, x0 + d * (x1 - x0), y0 + clamp(v, 0.02, 1) * (y1 - y0), 2.6, 'rgba(190,215,255,.9)'); });
     label(ctx, 'Distance', x1, y0 + 18, { align: 'right', colour: SOFT }); label(ctx, 'Speed away', x0 + 6, y1 + 4, { align: 'left', colour: SOFT });
-    label(ctx, '100 million light years', x0 + (x1 - x0) * 0.5, y0 + 18, { align: 'center' }); label(ctx, '2,100 km/s', w > 560 ? x0 - 6 : x0 + 9, y0 + (y1 - y0) * 0.5 + (w > 560 ? 4 : -6), { align: w > 560 ? 'right' : 'left' });
+    label(ctx, '100 million light years', x0 + (x1 - x0) * 0.5, y0 + 18, { align: 'center', nudge: true }); label(ctx, '2,100 km/s', w > 560 ? x0 - 6 : x0 + 9, y0 + (y1 - y0) * 0.5 + (w > 560 ? 4 : -6), { align: w > 560 ? 'right' : 'left' });
     line(ctx, [x0 + (x1 - x0) * 0.5, y0, x0 + (x1 - x0) * 0.5, y0 - 5], 'rgba(236,231,220,.6)'); line(ctx, [x0, y0 + (y1 - y0) * 0.5, x0 + 5, y0 + (y1 - y0) * 0.5], 'rgba(236,231,220,.6)');
     say('Twice as far, twice as fast', 'Just what stretching space would do');
   },

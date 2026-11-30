@@ -17,7 +17,7 @@ const MADE = ('B B L C C L L H H H H H H H H HW H HW H HW H W W W W W W W HW HW 
 type Key = 'B' | 'C' | 'L' | 'H' | 'W' | 'M' | 'D' | 'X';
 const ORIGIN: Record<Key, { rgb: string; name: string; short: string; such: string }> = {
   B: { rgb: '200,170,240', name: 'The first minutes of the universe', short: 'The first minutes', such: 'Hydrogen and helium' },
-  C: { rgb: '120,215,205', name: 'Fast particles hitting atoms in space', short: 'Particles hitting atoms', such: 'Beryllium and boron' },
+  C: { rgb: '120,215,205', name: 'Fast particles hitting atoms in space', short: 'Fast particles', such: 'Beryllium and boron' },
   L: { rgb: '240,150,80', name: 'Small stars at the end of their lives', short: 'Small stars', such: 'Carbon, nitrogen and lead' },
   H: { rgb: '130,170,250', name: 'Heavy stars and their supernovae', short: 'Heavy stars', such: 'Oxygen, magnesium and silicon' },
   W: { rgb: '235,235,225', name: 'White dwarfs that blow up', short: 'White dwarfs', such: 'Iron, nickel and chromium' },
@@ -45,7 +45,7 @@ function place(z: number): [number, number] {
 /** Draws the chart. `tone(z, keys)` gives how strongly to colour a cell, 0 to 1, or -1 for a plain cell. */
 function chart(ctx: CanvasRenderingContext2D, w: number, top: number, room: number, tone: (z: number, keys: Key[]) => number, pick?: (z: number) => boolean): number {
   const cell = Math.min((w - 16) / 18, room / 9.4), x0 = (w - cell * 18) / 2, pad = cell > 22 ? 1.5 : 1;
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `600 ${Math.max(7, Math.round(cell * 0.4))}px "IBM Plex Mono", ui-monospace, monospace`;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `600 ${Math.max(cell >= 18 ? 13 : 7, Math.round(cell * 0.4))}px "IBM Plex Mono", ui-monospace, monospace`;
   for (let z = 1; z <= 118; z++) {
     const [c, r] = place(z), x = x0 + c * cell + pad, y = top + r * cell + pad, s = cell - pad * 2, keys = MADE[z - 1].split('') as Key[], k = tone(z, keys);
     if (k < 0) { ctx.fillStyle = pick?.(z) ? ACCENT : 'rgba(236,231,220,.1)'; ctx.fillRect(x, y, s, s); }
@@ -172,9 +172,9 @@ const chartScene: Scene = {
   draw({ ctx, w, h, t, say }) {
     backdrop(ctx, w, h, 0.3);
     const per = 2.8, loop = ORDER.length * per + 5, x = t % loop, i = Math.floor(x / per), all = i >= ORDER.length, key = ORDER[Math.min(i, ORDER.length - 1)];
-    const bottom = chart(ctx, w, h * 0.04, h * (w > 620 ? 0.66 : 0.6), (_z, keys) => (all ? 1 : keys.includes(key) ? 1 : 0.12));
+    const bottom = chart(ctx, w, h * 0.04, h * (w > 620 ? 0.66 : 0.68), (_z, keys) => (all ? 1 : keys.includes(key) ? 1 : 0.12));
     // the key
-    const wide = w > 620, rows = ORDER.length / 2, ky = bottom + 12, step = clamp((h * 0.97 - ky) / rows, 12, 15), kx = wide ? w * 0.1 : w * 0.06;
+    const wide = w > 620, rows = ORDER.length / 2, ky = bottom + 12, step = clamp((h * 0.99 - ky) / rows, wide ? 12 : 14, 15), kx = wide ? w * 0.1 : w * 0.06;
     ORDER.forEach((o, j) => {
       const lx = kx + Math.floor(j / rows) * w * 0.44, ly = ky + (j % rows) * step, on = all || o === key;
       ctx.fillStyle = `rgba(${ORIGIN[o].rgb},${on ? 0.95 : 0.3})`; ctx.fillRect(lx, ly - 4, 8, 8);

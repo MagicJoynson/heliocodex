@@ -73,7 +73,7 @@ const far: Scene = {
     ctx.save(); ctx.translate(xa, y); ctx.rotate(-0.4); ctx.scale(1, 0.35); glow(ctx, 0, 0, R, '200,220,255', 0.4); ctx.restore(); label(ctx, 'Andromeda', xa, y + R * 0.4 + 26, { align: 'center', colour: ACCENT, size: 10 });
     const b = beat(t / 3); dot(ctx, xa + 6, y - 6, 1.4 + b * 1.2, '#fff1cf');
     line(ctx, [xo + R * 0.9, y, xa - R * 0.9, y], 'rgba(236,231,220,.25)');
-    label(ctx, 'Very faint, yet a slow beat: far too distant', w / 2, y - 70, { align: 'center', colour: SOFT, size: 10 });
+    label(ctx, 'Very faint, yet a slow beat: far too distant', w / 2, y - 70, { align: 'center', colour: SOFT, size: 10, nudge: true });
     say('Hubble found a Cepheid in Andromeda in 1923', 'It was far outside our own galaxy');
   },
 };

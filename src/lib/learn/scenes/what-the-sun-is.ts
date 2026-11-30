@@ -44,7 +44,7 @@ const surface = photoScene({
     const k = ease((t - 3) / 1.5); if (k <= 0) return;
     const ex = x + pw * 0.64, ey = y + ph * 0.665, r = Math.max((pw * 0.93) / 109 / 2, 1.2);
     ctx.globalAlpha = k; dot(ctx, ex, ey, r, '#2f5fa8'); ring(ctx, ex, ey, r + 5, 'rgba(11,11,12,.7)');
-    ctx.font = '400 11px "IBM Plex Mono", monospace'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = 'rgba(11,11,12,.9)'; ctx.fillText('THE EARTH, TO SCALE', ex + r + 10, ey);
+    ctx.font = `400 ${ctx.canvas.clientWidth < 520 ? 13 : 11}px "IBM Plex Mono", monospace`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = 'rgba(11,11,12,.9)'; ctx.fillText('THE EARTH, TO SCALE', ex + r + 10, ey);
     ctx.globalAlpha = 1;
   },
 });
