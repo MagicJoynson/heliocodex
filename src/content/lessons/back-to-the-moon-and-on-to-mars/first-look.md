@@ -35,8 +35,8 @@ Ice is the most useful thing that could be found there. Melted, it is water to d
 **Then Mars.** Mars is a very different journey. The Moon is about three days away. Mars is about seven months away, and a ship can only set off when the two planets line up, which happens about every 26 months. A crew could not turn round halfway. Once there they might have to wait more than a year for the planets to line up again for the trip home.
 
 <figure class="photo">
-  <img src="/img/learn/charts/moon-and-mars-trip-days.svg" alt="A chart of two bars: Apollo 11 to the Moon, 3.2 days, a very short bar; Perseverance to Mars, 203 days, a bar sixty times longer." width="800" height="250" loading="lazy" />
-  <figcaption><b>A chart.</b> Two real journeys. Apollo 11 took 75 hours 50 minutes from launch to lunar orbit (NASA). Perseverance launched on 30 July 2020 and landed on 18 February 2021 (NASA/JPL), which is 203 days.</figcaption>
+  <img src="/img/learn/charts/moon-and-mars-trip-days.svg" alt="A chart of two bars: a crewed trip to lunar orbit, 3.2 days, a very short bar; an uncrewed cruise to Mars and a landing, 203 days, a bar about sixty times longer." width="800" height="250" loading="lazy" />
+  <figcaption><b>A chart.</b> Two real journeys, and not a like-for-like race. Apollo 11 was a crewed fast trip, timed to entering orbit round the Moon (75 hours 50 minutes, NASA); the landing came at about 4.3 days. Perseverance was an uncrewed cruise, timed all the way to landing (30 July 2020 to 18 February 2021, NASA/JPL), on an efficient path and not the fastest possible. The Moon trip is short mainly because the Moon is so near: about 1.3 light seconds away.</figcaption>
 </figure>
 
 The air on Mars is thin, less than one hundredth as thick as the Earth's, and almost all carbon dioxide. It cannot be breathed, but it can be used.
