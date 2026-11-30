@@ -10,7 +10,7 @@ export const groups: { id: string; name: string; note: string }[] = [
   { id: 'further-out', name: 'Further out', note: 'A Trojan sharing Jupiter’s orbit, a centaur among the giant planets, and a small world of the Kuiper belt.' },
   { id: 'comet', name: 'Comets', note: 'Bodies of ice and dust on stretched orbits. Near the Sun the ice turns to gas and carries dust off with it, making the coma and tails. Their own jets push them about, so a comet’s place along its orbit is less sure than an asteroid’s.' },
 ];
-export const groupOf = (g: string) => (g === 'trojan' || g === 'centaur' || g === 'kuiper-belt' ? 'further-out' : g);
+export const groupOf = (g: string) => (g === 'trojan' || g === 'centaur' || g === 'kuiper-belt' || g === 'detached' ? 'further-out' : g);
 
 /** Which bodies each drawing shows. Planets are there for scale. */
 export const shown: Record<string, string[]> = {
@@ -21,6 +21,8 @@ export const shown: Record<string, string[]> = {
 };
 /** Chosen bodies whose orbits fit on no drawing here, and why. */
 export const offChart: Record<string, string> = {
+  '2012-vp113': 'Its orbit reaches about 455 au from the Sun, nine times as far as the widest drawing here, so it is in the list only.',
+  leleakuhonua: 'Its orbit reaches about 2,600 au from the Sun, more than fifty times as far as the widest drawing here, so it is in the list only.',
   'hale-bopp': 'Its orbit reaches about 354 au from the Sun, seven times as far as the widest drawing here, so it is in the list only.',
 };
 
@@ -55,7 +57,7 @@ const figures: Figure[] = [
 export const smallBodiesPlate: PlateSpec = {
   parent: 'sun',
   title: 'Asteroids and comets',
-  lead: 'More than a million and a half small bodies are known to orbit the Sun, and no drawing could hold them. So this chart does two things. It draws the real paths of 26 that are worth knowing by name, most of them because a spacecraft has been there. And it shows, as a count, where all the rest are.',
+  lead: 'More than a million and a half small bodies are known to orbit the Sun, and no drawing could hold them. So this chart does two things. It draws the real paths of 25 of the 28 worth knowing by name, most of them because a spacecraft has been there. The other three go too far out to fit. And it shows, as a count, where all the rest are.',
   equatorKm: 695_700,
   rings: [
     { name: 'Asteroid belt', innerKm: 2.06 * AU_KM, outerKm: 3.27 * AU_KM, faint: true, only: 'belt' },

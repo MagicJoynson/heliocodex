@@ -50,6 +50,8 @@ CHOSEN = [
     ("81P", "wild-2", "Comet Wild 2", "comet", "comet", "partly", "NASA's Stardust spacecraft flew through its coma in 2004 and brought the dust back to Earth."),
     ("103P", "hartley-2", "Comet Hartley 2", "comet", "comet", "partly", "Photographed by NASA's Deep Impact spacecraft in 2010."),
     ("67P", "churyumov-gerasimenko", "Comet 67P", "comet", "comet", "mapped", "In full, Churyumov-Gerasimenko, after the two astronomers who found it. The European spacecraft Rosetta orbited it for two years from 2014 and set a lander, Philae, on it."),
+    ("2012 VP113", "2012-vp113", "2012 VP113", "asteroid", "detached", "unresolved", "Found in 2012 and announced in 2014. Its orbit never brings it nearer to the Sun than about 80 au, far beyond Neptune, as with Sedna."),
+    ("541132", "leleakuhonua", "Leleākūhonua", "asteroid", "detached", "unresolved", "Found in 2015 and announced in 2018. One lap of the Sun takes it about 49,000 years."),
     ("C/1995 O1", "hale-bopp", "Comet Hale-Bopp", "comet", "comet", "unresolved", "One of the brightest comets of the last century, visible to the naked eye for a year and a half around 1997."),
 ]
 

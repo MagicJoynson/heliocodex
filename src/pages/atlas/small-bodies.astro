@@ -1,5 +1,5 @@
 ---
-// The chart of small bodies: 26 asteroids and comets on their real paths round the Sun, and a
+// The chart of small bodies: 28 asteroids and comets on their real paths round the Sun, and a
 // count of where every known asteroid orbits. Built like the Solar System chart.
 import Reading from '../../layouts/Reading.astro';
 import Plate, { type Drawn } from '../../components/atlas/Plate.astro';
@@ -59,7 +59,7 @@ const beyond = smallSpread.outer.counts.reduce((n, c) => n + c, 0);
 const pct = Math.round((inBelt / smallSpread.counted) * 100);
 const two = (v: number) => v.toFixed(2);
 ---
-<Reading title="Asteroids and comets · Atlas" path="/atlas/small-bodies" description="A chart of 26 asteroids and comets on their real orbits round the Sun, drawn to scale from above, and a count of where every known asteroid orbits.">
+<Reading title="Asteroids and comets · Atlas" path="/atlas/small-bodies" description="A chart of 28 asteroids and comets on their real orbits round the Sun, drawn to scale from above, and a count of where every known asteroid orbits.">
   <header class="reading-head">
     <p class="label">Atlas · Small bodies</p>
     <h1>{spec.title}</h1>
