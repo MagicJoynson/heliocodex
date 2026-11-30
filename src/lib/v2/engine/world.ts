@@ -280,7 +280,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     // until its map arrives the ball is plain grey; when it does, the colour comes up over about a second instead of popping in
     void globe;
     setDim(p, MAP_DIM);
-    lazyMaps.set(p, () => { loader.loadAsync(`/textures/${TEX[p]}`).then((t) => { map.image = t.image; map.needsUpdate = true; if (reducedMotion) setDim(p, 1); else mapFades.push({ id: p, t0: performance.now() }); }).catch((e) => { setDim(p, 1); console.error(`the map of ${p} did not load`, e); }); });
+    lazyMaps.set(p, () => { loader.loadAsync(`/textures/${TEX[p]}`).then((t) => { map.image = t.image; map.needsUpdate = true; stillUntil = performance.now() + 1500; if (reducedMotion || saveData) setDim(p, 1); else mapFades.push({ id: p, t0: performance.now() }); }).catch((e) => { setDim(p, 1); console.error(`the map of ${p} did not load`, e); }); });
   }
   // the four largest moons of each world, which are the ones whose shadows can be seen crossing it
   const casterLists = new Map<string, { id: string; r: number }[]>();
@@ -374,6 +374,10 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
 
   const flight = createFlight(o.canvas);
   let reduced = false;
+  const nav = navigator as unknown as { connection?: { saveData?: boolean }; deviceMemory?: number };
+  // data saving on, or a device that says it has 2 GB or less of memory or 2 cores or fewer, is held to a still frame
+  const saveData = !!nav.connection?.saveData || params.has('still') || (nav.deviceMemory !== undefined && nav.deviceMemory <= 2) || (navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency <= 2);
+  let lastDraw = 0, stillUntil = performance.now() + 6000;
   const fwdOf = (): V3 => { const v = new THREE.Vector3(0, 0, -1).applyQuaternion(flight.q); return [v.x, v.y, v.z]; };
   // a click or tap on a body (or its name) goes there
   /** the body (or moon) under a point of the screen, if any */
@@ -432,7 +436,9 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     ? { centre: () => bodyPos, radius: terrain.radius, ground: (d) => terrain.groundAt(d) }
     : { centre: () => posOf(id), radius: radOf(id), ...(ellipsoidOf(id) ? { ground: (d: V3) => surfaceAlong(id, d, radOf(id)) - radOf(id), flat: true } : {}) };
   const sunFocus: Focus = { centre: () => sunPos, radius: 695_700_000 };
-  flight.orbitAt(sunFocus, 30 * AU, enterDir, true);
+  // the held view at the doorway: how far out, in au (the inner system and the giants at 12, the whole family at 30); ?hold= to try others
+  const HOLD_AU = THREE.MathUtils.clamp(Number(params.get('hold')) || (o.canvas.clientWidth < 700 ? 5 : 7), 2, 60);
+  flight.orbitAt(sunFocus, HOLD_AU * AU, enterDir, true);
   let entered = false;
   let focusName = 'the Sun', focusKey = 'sun';
   if (params.has('low')) {
@@ -502,6 +508,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   const ratioFloor = () => maxRatio * (qMode === 'sharp' ? 0.8 : 0.45);
   let ratio = ratioCap();
   function resize() {
+    stillUntil = performance.now() + 1500;
     const w = o.canvas.clientWidth, h = o.canvas.clientHeight;
     // never more pixels than the tier can afford, whatever the screen
     ratio = Math.min(ratio, Math.sqrt(quality.maxPx / Math.max(1, w * h)));
@@ -574,7 +581,15 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
    * you land on is ever out of scale.
    */
   let bigger = false;
-  const sizeBoost = (id: string, d: number) => (bigger && PLANETS.includes(id) ? Math.max(1, (d * 0.024) / radOf(id)) : 1);
+  // at the doorway the planets are drawn larger so they show: the inner four a little (they sit close round the Sun),
+  // the giants more. Narrow screens use less of both. Back to the visitor's own choice once they are in.
+  let doorway: { inner: number; giant: number } | null = null;
+  const INNER = ['mercury', 'venus', 'earth', 'mars'];
+  const sizeBoost = (id: string, d: number) => {
+    if (!PLANETS.includes(id)) return 1;
+    if (doorway) return Math.max(1, (d * (INNER.includes(id) ? doorway.inner : doorway.giant)) / radOf(id));
+    return bigger ? Math.max(1, (d * 0.024) / radOf(id)) : 1;
+  };
   /**
    * The body that matters most from here: the one that looks biggest. The current one is kept until
    * another looks a quarter bigger, so the choice cannot flicker on the line between two.
@@ -612,7 +627,15 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   let lastMode = flight.mode;
   let cruising = false;
 
+  // the doorway is held at half rate (30 a second is plenty for a slow turn) and, with reduced motion or
+  // data saving on, drawn only for a moment and then left as a still frame until you go in or resize
   function frame() {
+    if (!entered) {
+      const t0 = performance.now();
+      if ((reduced || saveData) && t0 > stillUntil) return;
+      if (t0 - lastDraw < 28) return;
+      lastDraw = t0;
+    }
     timer.update();
     fpsCount++;
     { const now = performance.now(); if (now - fpsAt >= 1000) { fpsShown = Math.round((fpsCount * 1000) / (now - fpsAt)); fpsCount = 0; fpsAt = now; } }
@@ -1014,13 +1037,15 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     enter(secs = 7, to?: string): boolean {
       if (pendingFly) { pendingFly.reject(abort('replaced by the way in')); pendingFly = null; }
       entered = true;
+      flight.setDrift(0);
+      setTimeout(() => { doorway = null; }, 900); // the planets settle to their true size under the fade
       loadFar();
       if (to && to !== bodySlug && engine.canFlyTo(to)) {
         engine.flyTo({ target: to }, { secs: reduced ? 0 : secs }).catch(() => {});
         return true;
       }
       // the overview: the view is already here (held), so it is simply let go of: no trip, nothing to wait for
-      flight.orbitAt(sunFocus, 30 * AU, enterDir);
+      flight.release();
       focusKey = 'sun'; focusName = 'the Sun';
       if (reduced) o.onJump?.();
       return false;
@@ -1035,12 +1060,75 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     zoom(steps: number) { flight.zoom(steps); },
     /** planets drawn bigger than life, so the whole system can be seen and clicked */
     setBigger(v: boolean) { bigger = v; },
+    /** the held view at the doorway: planets drawn larger (less on narrow screens), and the view turned so that none of
+     *  them lands on the words (rects, in canvas pixels) or under the ring (circle, centred on the Sun) */
+    placeDoorway(narrow: boolean, avoid: { x0: number; y0: number; x1: number; y1: number }[], ringR: number) {
+      if (entered) return 0;
+      doorway = narrow ? { inner: 0.017, giant: 0.02 } : { inner: 0.009, giant: 0.017 };
+      const W = o.canvas.clientWidth, H = o.canvas.clientHeight, dist = HOLD_AU * AU;
+      const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+      const tmp = new THREE.PerspectiveCamera(camera.fov, W / H, 0.01, 1e5);
+      const cx = W / 2, cy = H / 2;
+      let best = 0, bestE = 0.62, bestScore = Infinity, bestI = 0;
+      const dbgBy = new Map<number, string>(), visBy = new Map<number, number>();
+      const fromSunV = (x: number, y: number) => Math.hypot(x - cx, y - cy);
+      const viewFor = (az: number, e: number) => new THREE.Vector3(...norm(add(add(scale(toSun, 0.7), scale(side, 0.55)), scale(north, e)))).applyAxisAngle(new THREE.Vector3(0, 1, 0), az).normalize();
+      const SWAY = 0.12; // radians either side the slow sway reaches (the same number as world.drift)
+      // near the usual view (the planets keep their lit side toward us): turned a little either way, and looked at from a little higher or lower
+      const tries: [number, number][] = [];
+      for (const e of [0.62, 0.5, 0.75]) for (let k = 0; k <= 16; k++) tries.push([((k % 2 ? 1 : -1) * Math.ceil(k / 2) * 0.1), e]);
+      for (let i = 0; i < tries.length; i++) {
+        const [az, e] = tries[i];
+        let worst = 0;
+        for (const sw of [-SWAY, 0, SWAY]) {
+          const d = viewFor(az + sw, e);
+          const camP = d.clone().multiplyScalar(dist / AU);
+          tmp.position.copy(camP); tmp.up.set(0, 1, 0); tmp.lookAt(0, 0, 0); tmp.updateMatrixWorld(true); tmp.updateProjectionMatrix();
+          let pen = 0, vis = 0; const dbg: string[] = [];
+          for (const id of PLANETS) {
+            const pr = posOf(id), v = new THREE.Vector3(pr[0] / AU, pr[1] / AU, pr[2] / AU);
+            const depth = v.clone().sub(camP).dot(d.clone().negate());
+            if (depth <= 0.01) { pen += 1e6; continue; }
+            const pd = v.clone().sub(camP).length() * AU;
+            const rpx = ((radOf(id) * sizeBoost(id, pd)) / AU / depth / tan) * (H / 2);
+            const s = v.clone().applyMatrix4(tmp.matrixWorldInverse).applyMatrix4(tmp.projectionMatrix);
+            const px = (s.x + 1) / 2 * W, py = (1 - s.y) / 2 * H;
+            const m = rpx + 16;
+            for (const r of avoid) { // distance from the disc to the rectangle
+              const dx = Math.max(r.x0 - px, 0, px - r.x1), dy = Math.max(r.y0 - py, 0, py - r.y1);
+              if (Math.hypot(dx, dy) < m) pen += 100 + (m - Math.hypot(dx, dy));
+            }
+            if (!INNER.includes(id) && depth < dist / AU) pen += id === 'jupiter' || id === 'saturn' ? 30 : 4; // on our side of the Sun it shows its night side: not wanted
+            if (sw === 0) dbg.push(`${id}:${Math.round(px)},${Math.round(py)} r${rpx.toFixed(1)} d${depth.toFixed(1)}`);
+            const fromSun = Math.hypot(px - cx, py - cy);
+            if (INNER.includes(id)) { if (fromSun < rpx + 8 || Math.abs(fromSun - ringR) < rpx + 3 || (narrow && id !== 'mercury' && fromSun < ringR + rpx)) pen += 100; } // never on the Sun, never cut by the ring, and all but Mercury clear of it
+            else if (fromSun < ringR + rpx + 8) pen += 100 + (ringR + rpx - fromSun); // not under the ring
+            const inView = px > rpx + 4 && px < W - rpx - 4 && py > 60 + rpx && py < H - rpx - 4;
+            if (inView && fromSunV(px, py) > ringR + rpx && rpx >= 4) vis++;
+            const fullyOut = px + rpx < 0 || px - rpx > W || py + rpx < 56 || py - rpx > H;
+            if (!inView) pen += !fullyOut ? 20 : id === 'jupiter' || id === 'saturn' ? 40 : 1; // in view, or wholly out of it: never half cut by an edge or the header
+          }
+          if (sw === 0) { dbgBy.set(i, dbg.join(' | ')); visBy.set(i, vis); }
+          worst = Math.max(worst, pen);
+        }
+        const score = worst + i * 0.05; // nearest the usual view wins a tie
+        if (score < bestScore) { bestScore = score; best = az; bestE = e; bestI = i; }
+        if (worst === 0) break;
+      }
+      const shown = visBy.get(bestI) ?? 0;
+      if (params.has('debug')) console.log('doorway', { best, bestE, bestScore, W, H }, dbgBy.get(bestI));
+      const dir = viewFor(best, bestE);
+      flight.orbitAt(sunFocus, HOLD_AU * AU, [dir.x, dir.y, dir.z] as V3, true);
+      return shown; // how many planets can be seen clear of the ring
+    },
     setQuality(v: 'auto' | 'smooth' | 'sharp') { qMode = v; ratio = ratioCap(); resize(); },
     get quality() { return qMode; },
     get timeMs() { return system.timeMs; },
     get rate() { return system.rate; },
     /** reduced motion: every trip is a jump hidden by a quick fade, and nothing drifts */
-    setReduced(v: boolean) { reduced = v; flight.setReduced(v); },
+    setReduced(v: boolean) { reduced = v; stillUntil = performance.now() + 1500; flight.setReduced(v); },
+    /** the held view at the doorway turns slowly about the Sun (radians a second); not with reduced motion */
+    drift(v: number) { flight.setDrift(v); },
     /** the look slider, 0.25 to 3 (1 is about 0.08 degrees a pixel) */
     setLookSens(v: number) { flight.setLookSens(v); },
     /** brake at once, mid-trip: you stay where you are, flying free, and the place named is the one nearest */
