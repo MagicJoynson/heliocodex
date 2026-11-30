@@ -33,7 +33,7 @@ Some active galaxies also fire out two thin jets of fast particles, one each way
   <figcaption><b>A photograph.</b> The centre of the galaxy M87, by the Hubble Space Telescope. The blue streak is a jet of particles thrown out from just outside the black hole at nearly the speed of light. Credit: The Hubble Heritage Team (STScI/AURA) and NASA/ESA, CC BY 4.0.</figcaption>
 </figure>
 
-The different names may be partly a matter of where we stand. A blazar is an active galaxy with its jets pointing almost straight at the Earth, and that is why it looks brighter than the others. Some of the Seyfert types may likewise differ only in the angle at which we look into the centre. Our own galaxy has a giant black hole too, but it is quiet at present. The Milky Way is not an active galaxy.
+The different names may be partly a matter of where we stand. A blazar is an active galaxy with its jets pointing almost straight at the Earth, and that is why it looks brighter than the others. The two kinds of Seyfert may likewise differ because of the angle at which we look into the centre. Our own galaxy has a giant black hole too, but it is quiet at present. The Milky Way is not an active galaxy.
 
 
 <figure class="photo">
