@@ -5,6 +5,8 @@ sources:
   - { label: "NASA, James Webb Space Telescope", url: "https://science.nasa.gov/mission/webb/" }
   - { label: "Wikipedia, James Webb Space Telescope", url: "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope" }
   - { label: "Wikipedia, Space telescope", url: "https://en.wikipedia.org/wiki/Space_telescope" }
+  - { label: "NASA, Roman Space Telescope launch", url: "https://science.nasa.gov/mission/roman-space-telescope/roman-launch/" }
+  - { label: "NASA, About the Roman Space Telescope", url: "https://science.nasa.gov/mission/roman-space-telescope/introducing-the-roman-space-telescope/" }
   - { label: "Wikipedia, Nancy Grace Roman Space Telescope", url: "https://en.wikipedia.org/wiki/Nancy_Grace_Roman_Space_Telescope" }
   - { label: "ESA/Hubble, M100 before and after the first servicing mission", url: "https://esahubble.org/images/opo9401a/" }
   - { label: "ESA/Webb, Webb's first deep field", url: "https://esawebb.org/images/weic2209a/" }
@@ -13,10 +15,12 @@ Why would anyone put a telescope in space, where nobody can reach it to mend it?
 
 The best known is the Hubble Space Telescope. It was carried up by a space shuttle on 24 April 1990 and is still working. It is the size of a bus, 13 metres long, with a mirror 2.4 metres across. It circles the Earth a little under 500 km up, at about 27,000 km an hour, and goes round once every 95 minutes.
 
-Hubble began with a disaster. Its first pictures were blurred. The mirror had been ground to the wrong shape: too flat at the edge by 2.2 thousandths of a millimetre, about a fiftieth of the width of a hair. Hubble had been built to be visited, and in December 1993 seven astronauts flew up and fitted it with what were, in effect, glasses. The pictures have been sharp ever since.
+Hubble began with a disaster. Its first pictures were blurred. The mirror had been ground to the wrong shape: too flat at the edge by 2.2 thousandths of a millimetre, about a fiftieth of the width of a hair. Hubble had been built to be visited, and in December 1993 seven astronauts flew up and fitted it with what were, in effect, glasses. The pictures have been sharp ever since. There were five visits in all, and each one replaced worn parts and fitted new instruments, which is a large part of why Hubble has lasted so long. By NASA's count it has made more than 1.7 million observations. It sees from the ultraviolet through the light we can see and into the near infrared.
 
 Hubble's successor is the James Webb Space Telescope, launched on 25 December 2021. Its mirror is 6.5 metres across, too wide for any rocket, so it is made of 18 six-sided pieces that were folded for launch and opened out in space. Each piece is coated in a film of real gold, because gold is very good at reflecting infrared light, the kind Webb is built to see.
 
 Infrared matters for two reasons. It passes through dust, so Webb can see into the clouds where stars are being born. And the light of the earliest galaxies has been stretched on its long journey until it is infrared and nothing else. But everything warm glows in infrared, the telescope included. So Webb sits 1.5 million km from the Earth, behind a sunshield the size of a tennis court, and stays colder than 223 degrees below freezing.
+
+The newest arrival is the Nancy Grace Roman Space Telescope, which was launched on 30 August 2026 on its way to the same distant spot as Webb. It is named after NASA's first chief of astronomy. Its mirror is 2.4 metres across, the same size as Hubble's, and it was a gift to NASA from the National Reconnaissance Office, which had built it for another purpose. What is new is the camera. It has about 300 million pixels and sees a patch of sky 100 times larger than Hubble's cameras do, with comparable sharpness. Hubble looks closely at one small place at a time. Roman is built to survey huge areas of sky and to count the galaxies in them.
 
 Webb's first deep picture was shown on 11 July 2022. It covers a patch of sky the size of a grain of sand held at arm's length, and it holds thousands of galaxies. Some of their light set out more than 13 billion years ago. There are dozens of other telescopes in space, for X-rays, gamma rays and more, and every one of them is there for the same reason: to get above the air.
