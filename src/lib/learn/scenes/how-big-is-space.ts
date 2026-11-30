@@ -177,14 +177,14 @@ const nextScene: Scene = {
     const view = 1_800 * Math.pow((PROXIMA_M * 1.25) / 1_800, k), pxPerM = (w * 0.76) / view;
     const fadeFor = (r: number) => clamp((r - 6) / 24) * clamp((Math.hypot(w, h) - r) / 80);
     // labels are placed in order of importance, and a ring's name is left out while it would sit on one already placed (the ring itself stays)
-    const taken: number[][] = [], wid = (text: string) => text.length * 6.6 + 4;
+    const taken: number[][] = [], wid = (text: string) => text.length * (w < 520 ? 8 : 6.8) + 4, hh = w < 520 ? 8 : 5;
     const put = (text: string, x: number, y: number, right: boolean, colour?: string): boolean => {
-      const wd = wid(text), x0 = Math.min(Math.max(right ? x - wd : x, 4), w - 4 - wd), box = [x0, x0 + wd, y - 5, y + 5]; // where label() will keep it
+      const wd = wid(text), x0 = Math.min(Math.max(right ? x - wd : x, 4), w - 4 - wd), box = [x0, x0 + wd, y - hh, y + hh]; // where label() will keep it
       if (taken.some((o) => box[0] < o[1] + 3 && o[0] < box[1] + 3 && box[2] < o[3] + 3 && o[2] < box[3] + 3)) return false;
       taken.push(box); label(ctx, text, x0, y, { align: 'left', colour, plate: true }); return true;
     };
     const px = cx + PROXIMA_M * pxPerM, pa = px < w + 20 ? clamp((w + 20 - px) / 60) : 0;
-    if (pa > 0) { ctx.globalAlpha = pa; put('Proxima Centauri', px, cy - 24, true, ACCENT); put('a ball 3 cm across', px, cy - 10, true); ctx.globalAlpha = 1; }
+    if (pa > 0) { ctx.globalAlpha = pa; put('Proxima Centauri', px, cy - 26, true, ACCENT); put('a ball 3 cm across', px, cy - 9, true); ctx.globalAlpha = 1; }
     put('The Sun and all its planets', cx - 4, cy + 16, false, k > 0.4 ? ACCENT : FAINT);
     const nep = 710 * pxPerM;
     if (nep > 26) put('Neptune\'s orbit, 710 m', cx + nep * 0.72 + 8, cy - nep * 0.72, false, SOFT);

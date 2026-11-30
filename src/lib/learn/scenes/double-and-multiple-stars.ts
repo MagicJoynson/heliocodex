@@ -85,10 +85,10 @@ const kepler: Scene = {
     const per = w > 560 ? 'Planet: 229 days' : '229 days', ux = Math.cos(pa), uy = Math.sin(pa), px = cx + ux * R, py = cy + uy * R, PL = '#9fc0e6';
     if (Math.abs(ux) > 0.5) {
       const al = ux > 0 ? 'left' : 'right', lx = px + ux * 10;
-      label(ctx, 'Kepler-16b', lx, py + uy * 6 - 5, { align: al, colour: PL, size: 10 }); label(ctx, per, lx, py + uy * 6 + 8, { align: al, colour: PL, size: 10 });
+      label(ctx, 'Kepler-16b', lx, py + uy * 6 - 8, { align: al, colour: PL, size: 10 }); label(ctx, per, lx, py + uy * 6 + 9, { align: al, colour: PL, size: 10, nudge: true });
     } else {
       const d = uy > 0 ? 14 : -26;
-      label(ctx, 'Kepler-16b', px, py + d, { align: 'center', colour: PL, size: 10 }); label(ctx, per, px, py + d + 13, { align: 'center', colour: PL, size: 10 });
+      label(ctx, 'Kepler-16b', px, py + d, { align: 'center', colour: PL, size: 10 }); label(ctx, per, px, py + d + 16, { align: 'center', colour: PL, size: 10, nudge: true });
     }
     label(ctx, 'Stars: 41 days', cx, cy + r2 + 22, { align: 'center', colour: FAINT, size: 9 });
     say('A planet that has two suns', 'The pair turns about five and a half times for each lap of the planet');

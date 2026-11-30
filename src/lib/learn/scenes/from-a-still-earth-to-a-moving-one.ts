@@ -116,7 +116,7 @@ const fall: Scene = {
     dot(ctx, xm - L / 2 + L * k, top + 20 + bend, 7, '#cfcabd');
     label(ctx, 'The Moon', xm, top - 16, { align: 'center', colour: '#fff' });
     label(ctx, 'Straight on, if nothing pulled', xm, top + 6, { align: 'center', colour: SOFT, size: 11 });
-    if (k >= 1) { label(ctx, '1.4 millimetres', xm, top + 62, { align: 'center', colour: ACCENT }); label(ctx, 'towards the Earth', xm, top + 78, { align: 'center', colour: SOFT }); }
+    if (k >= 1) { label(ctx, '1.4 millimetres', xm, top + 62, { align: 'center', colour: ACCENT }); label(ctx, 'towards the Earth', xm, top + 78, { align: 'center', colour: SOFT, nudge: true }); }
     say('Newton, 1687: one pull for both', 'The Moon is falling too, 3,600 times more gently');
   },
 };

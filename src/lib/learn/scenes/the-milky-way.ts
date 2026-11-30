@@ -31,7 +31,7 @@ export const lens: Scene = {
     line(ctx, [sx, cy + 10, sx, cy + 56], 'rgba(233,196,138,.6)'); label(ctx, 'The Sun, 27,000 light years out', sx + 8, cy + 68, { align: 'right', colour: ACCENT, size: 10 });
     line(ctx, [x0, cy - T - 26, x0 + W, cy - T - 26], 'rgba(236,231,220,.5)'); line(ctx, [x0, cy - T - 32, x0, cy - T - 20], 'rgba(236,231,220,.5)'); line(ctx, [x0 + W, cy - T - 32, x0 + W, cy - T - 20], 'rgba(236,231,220,.5)');
     label(ctx, 'About 100,000 light years across', cx, cy - T - 42, { align: 'center', colour: SOFT, size: 10 });
-    label(ctx, 'Thick: about 1,000', x0 + W * 0.04, cy + 26, { align: 'left', colour: FAINT, size: 10 });
+    line(ctx, [x0 + W * 0.04 + 8, cy + T / 2 + 3, x0 + W * 0.04 + 8, cy + 17], 'rgba(236,231,220,.5)'); label(ctx, 'Thick: about 1,000', x0 + W * 0.04, cy + 26, { align: 'left', colour: FAINT, size: 10 });
     label(ctx, 'Bulge', cx, cy + 46, { align: 'center', colour: FAINT, size: 10 });
     say('A disc as thin as a CD, a hundred times wider than it is thick', 'We live inside it, about half way out');
   },

@@ -65,7 +65,7 @@ const curve: Scene = {
     if (k > 0.3) { dot(ctx, X(3.5), y0 - (y0 - y1) * 0.92, 4, '#fff'); label(ctx, 'The peak', X(3.5) + 10, y0 - (y0 - y1) * 0.92 - 4, { align: 'left' }); }
     if (k >= 1) { dot(ctx, X(13.8), y0 - rate(13.8) * (y0 - y1) * 0.92, 4, '#fff'); label(ctx, 'Now', X(13.8), y0 - rate(13.8) * (y0 - y1) * 0.92 - 14, { align: 'right' }); }
     label(ctx, 'The start', x0, y0 + 18, { align: 'left', colour: SOFT }); label(ctx, '13.8 billion years', x1, y0 + 18, { align: 'right', colour: SOFT });
-    label(ctx, 'Stars made each year', x1, y1 + 4, { align: 'right', colour: SOFT });
+    label(ctx, 'Stars made each year', x1, y1 + 4, { align: 'right', colour: SOFT, nudge: true });
     say('The busiest days are long past', 'Stars are now made at about a fourteenth of the peak rate');
   },
 };

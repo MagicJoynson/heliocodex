@@ -65,7 +65,7 @@ const bigScene: Scene = {
     if (k > 0) {
       ctx.globalAlpha = k;
       line(ctx, [x0, y, x0 + (x1 - x0) * 0.9986, y], '#ffd08a', 5); line(ctx, [x0 + (x1 - x0) * 0.9986, y, x1, y], '#5d8fd6', 5);
-      label(ctx, 'The Sun: 99.8% of all the mass', x0, y - 14, { colour: ACCENT }); label(ctx, 'All the rest', x1, y - 14, { align: 'right', colour: SOFT });
+      label(ctx, w < 560 ? 'The Sun: 99.8% of mass' : 'The Sun: 99.8% of all the mass', x0, y - 14, { colour: ACCENT }); label(ctx, 'All the rest', x1, y - 14, { align: 'right', colour: SOFT });
       ctx.globalAlpha = 1;
     }
     say('109 Earths across', '1.3 million Earths would fit inside');

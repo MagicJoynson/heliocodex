@@ -87,11 +87,11 @@ const both: Scene = {
     backdrop(ctx, w, h, 0.4);
     const r = Math.min(w * 0.11, h * 0.14), y = h * 0.26, xa = w * 0.28, xb = w * 0.72, k = ease(clamp((t - 1) / 2.5, 0, 1));
     ball(ctx, xa, y, r, '#c9a27a', '#5c4632'); ball(ctx, xb, y, r, '#cfe3ee', '#5d86a0');
-    label(ctx, 'Same width', w / 2, y + 4, { align: 'center', colour: SOFT });
+    label(ctx, 'Same width', w / 2, w < 560 ? y + r + 18 : y + 4, { align: 'center', colour: SOFT });
     const by = h * 0.62, bw = Math.min(w * 0.3, 190);
     ([[xa, 1, 'Heavy: rock'], [xb, 0.22, 'Light: gas']] as [number, number, string][]).forEach(([x, m, txt]) => {
       ctx.strokeStyle = 'rgba(236,231,220,.35)'; ctx.strokeRect(x - bw / 2, by, bw, 12); ctx.fillStyle = ACCENT; ctx.fillRect(x - bw / 2, by, bw * m * k, 12);
-      label(ctx, 'Mass, from the wobble', x, by - 10, { align: 'center', colour: SOFT }); if (k > 0.95) label(ctx, txt, x, by + 32, { align: 'center' });
+      label(ctx, w < 560 ? 'Mass: the wobble' : 'Mass, from the wobble', x, by - 10, { align: 'center', colour: SOFT }); if (k > 0.95) label(ctx, txt, x, by + 32, { align: 'center' });
     });
     say('Width from the dip, mass from the wobble', 'Together they say what a planet is made of');
   },

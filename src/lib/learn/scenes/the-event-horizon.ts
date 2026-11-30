@@ -109,7 +109,7 @@ const riverScene: Scene = {
     });
     line(ctx, [at(noReturn), y - 3, at(noReturn), y + deep], 'rgba(233,196,138,.35)', 1, [2, 4]);
     label(ctx, 'Here the water matches the swimmer', at(noReturn), y + deep + 16, { align: 'center', colour: ACCENT, plate: true });
-    label(ctx, 'Slow water', x0, y + deep + 16); label(ctx, 'The falls', x1, y - 16, { align: 'right' });
+    label(ctx, 'Slow water', x0, y + deep + (w < 560 ? 36 : 16)); label(ctx, 'The falls', x1, y - 16, { align: 'right' });
     say('Upstream of the line, every swimmer gets away', 'Past it, every swimmer goes over');
   },
 };

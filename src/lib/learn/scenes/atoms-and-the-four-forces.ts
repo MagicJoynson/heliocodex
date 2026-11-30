@@ -66,12 +66,12 @@ const forces: Scene = {
   stillAt: 6,
   draw({ ctx, w, h, t, say }) {
     backdrop(ctx, w, h, 0.2);
-    const wide = w > 560, x0 = w * 0.07, x1 = w * 0.93, top = h * 0.07, rowH = (h * 0.64) / 4, X = (e: number) => x0 + ((e + 42) / 42) * (x1 - x0);
+    const wide = w > 560, x0 = w * 0.07, x1 = w * 0.93, top = h * 0.07, rowH = (h * 0.64) / 4, ny = wide ? 0.3 : 0.2, X = (e: number) => x0 + ((e + 42) / 42) * (x1 - x0);
     for (let e = -36; e <= 0; e += 6) line(ctx, [X(e), top, X(e), top + rowH * 4], 'rgba(236,231,220,.1)');
     FORCES.forEach(([name, e, does], i) => {
-      const k = ease(clamp((t - 0.3 - i * 0.9) / 1, 0, 1)), y = top + i * rowH, bh = Math.max(4, rowH * 0.26);
-      ctx.fillStyle = i === 3 ? ACCENT : 'rgba(233,196,138,.6)'; ctx.fillRect(x0, y + rowH * 0.56, (X(e) - x0) * k, bh);
-      if (k > 0.05) { label(ctx, name, x0, y + rowH * 0.3, { align: 'left', colour: '#fff', size: wide ? 12 : 11 }); label(ctx, does, x1, y + rowH * 0.3, { align: 'right', colour: SOFT, size: wide ? 12 : 10 }); }
+      const k = ease(clamp((t - 0.3 - i * 0.9) / 1, 0, 1)), y = top + i * rowH, bh = Math.max(4, rowH * (wide ? 0.26 : 0.2));
+      ctx.fillStyle = i === 3 ? ACCENT : 'rgba(233,196,138,.6)'; ctx.fillRect(x0, y + rowH * (wide ? 0.56 : 0.68), (X(e) - x0) * k, bh);
+      if (k > 0.05) { label(ctx, name, x0, y + rowH * ny, { align: 'left', colour: '#fff', size: wide ? 12 : 11 }); label(ctx, does, x1, y + rowH * ny + (wide ? 0 : 16), { align: 'right', colour: SOFT, size: wide ? 12 : 10 }); }
     });
     say('Four forces, wildly unequal', 'Gravity is the weakest by far');
   },
