@@ -23,6 +23,11 @@ That is an orbit: falling, and missing, for ever.
 
 **It really is that fast.** The International Space Station is an orbiting cannonball with people inside. It flies a few hundred kilometres up at nearly 28,000 km/h, which is about 8 km every second, and goes round the Earth about every 90 minutes. Its crew see the Sun rise and set about sixteen times in every day. The first thing humans ever put into orbit was a metal ball called Sputnik 1, launched by the Soviet Union on 4 October 1957. It carried a simple radio transmitter, and it started the space age.
 
+<figure class="photo">
+  <img src="/img/learn/hubble-in-orbit-2009.jpg" alt="The Hubble Space Telescope, a silver tube with two wing-like solar panels, floating above the Earth." width="1100" height="730" loading="lazy" />
+  <figcaption><b>A photograph.</b> Another orbiting cannonball: the Hubble Space Telescope, taken from the space shuttle Atlantis on 19 May 2009. Like the Space Station, it is falling round the Earth and missing it. Credit: NASA.</figcaption>
+</figure>
+
 **Higher is slower.** Gravity is weaker further from the Earth, so a higher orbit needs less speed, and it is also a longer way round. A satellite 35,786 km up takes 23 hours 56 minutes to go once round, exactly as long as the Earth takes to turn once, so it seems to hang over one spot on the equator. Many television and weather satellites sit there. The Moon is about nine times as far from the Earth's middle, at 384,400 km. It moves at only about 1 km every second and takes 27.3 days to go round.
 
 **The Earth is in orbit too.** The Earth goes round the Sun at 29.8 km every second, which is more than 107,000 km/h, and one lap takes a year. You are moving at that speed now, and you cannot feel it, because everything round you is moving with you. In turn the whole Sun and its planets circle the middle of the Milky Way.

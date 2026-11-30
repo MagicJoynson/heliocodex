@@ -24,3 +24,8 @@ In 2019 astronomers published the first picture of this. It shows a glowing ring
 **At the centre.** General relativity also predicts a point at the very middle, called the singularity, where matter would be crushed to infinite density. NASA is careful here: it is not known whether the singularity is a real physical thing or only a sign of the limits of relativity. Nobody has seen inside a black hole, and nothing from inside can ever be sent out to us.
 
 **The first sight of an edge.** Until 2019 nobody had seen the outline of a black hole. The picture of M87 was made by the Event Horizon Telescope, which links radio telescopes around the world to act as one telescope as big as the Earth. What it shows is the shadow, the closest we can come to a photograph of an object that gives out no light at all.
+
+<figure class="photo">
+  <img src="/img/learn/sagittarius-a-star-eht.jpg" alt="A glowing orange ring with three brighter knots round a dark centre." width="1200" height="1200" loading="lazy" />
+  <figcaption><b>A photograph.</b> A second black hole, with the same glowing ring round a dark middle: Sagittarius A*, the black hole at the centre of our own galaxy, 27,000 light years away. Made from radio waves and published on 12 May 2022. The colour was chosen. Credit: EHT Collaboration, CC BY 4.0.</figcaption>
+</figure>
