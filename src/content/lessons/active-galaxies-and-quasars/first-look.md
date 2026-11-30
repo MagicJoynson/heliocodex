@@ -22,6 +22,10 @@ The brightest active galaxies are called quasars. A quasar can give out thousand
   <figcaption><b>A photograph.</b> The quasar 3C 273, by the Hubble Space Telescope. It looks like a star, but it is the centre of a galaxy 2.5 billion light years away. The four spikes are made inside the telescope. The faint streak at the upper left is one of its jets. This picture shows about 200,000 light years of it. A 2024 Hubble study gives the whole jet as about 300,000. Credit: ESA/Hubble and NASA, CC BY 4.0.</figcaption>
 </figure>
 
+The first quasar to be recognised was 3C 273, pictured above. In 1963 the astronomer Maarten Schmidt worked out that it was 2.5 billion light years away, much too far to be a star. It had to be giving out far more energy than anyone had imagined, and that opened a puzzle: what could power it? The likeliest answer was material falling onto a black hole. NASA adds that quasar activity may come in episodes, and that the whole phase may last only about 10 million years, a short time for a galaxy. Once the black hole has used up the gas near it, it goes quiet.
+
+Not all active galaxies are so fierce. The commonest are called Seyfert galaxies, after Carl Seyfert, who first spotted them in 1943. They give out the least energy of any active galaxy, and in ordinary light they look like normal galaxies. Their glow shows up best in infrared light and sometimes in X-rays.
+
 Some active galaxies also fire out two thin jets of fast particles, one each way, reaching far beyond the galaxy itself.
 
 <figure class="photo">
@@ -29,7 +33,7 @@ Some active galaxies also fire out two thin jets of fast particles, one each way
   <figcaption><b>A photograph.</b> The centre of the galaxy M87, by the Hubble Space Telescope. The blue streak is a jet of particles thrown out from just outside the black hole at nearly the speed of light. Credit: The Hubble Heritage Team (STScI/AURA) and NASA/ESA, CC BY 4.0.</figcaption>
 </figure>
 
-Our own galaxy has a giant black hole too, but it is quiet at present. The Milky Way is not an active galaxy.
+The different names may be partly a matter of where we stand. A blazar is an active galaxy with its jets pointing almost straight at the Earth, and that is why it looks brighter than the others. Some of the Seyfert types may likewise differ only in the angle at which we look into the centre. Our own galaxy has a giant black hole too, but it is quiet at present. The Milky Way is not an active galaxy.
 
 
 <figure class="photo">
