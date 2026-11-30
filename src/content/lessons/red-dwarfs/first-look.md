@@ -19,4 +19,9 @@ That slowness is their great secret. The Sun will shine for about 10 billion yea
 
 They are not quiet, though. Many red dwarfs throw off sudden flares, bursts of light and X-rays from tangled magnetism at the surface. In March 2016 Proxima brightened 68 times over in a flare that lasted minutes. For a moment the star could just have been seen without a telescope, by someone under a dark sky who happened to be looking.
 
+<figure class="photo">
+  <img src="/img/learn/proxima-xray-chandra.jpg" alt="A bright orange dot at the centre of a dark square, with a faint glow round it and a few fainter dots." width="576" height="576" loading="lazy" />
+  <figcaption><b>A photograph.</b> A red dwarf in X-rays. This is Proxima Centauri, seen by NASA’s Chandra X-ray Observatory. Chandra and the European XMM-Newton telescope have shown that its surface is in turmoil, with explosive flares almost all the time. The star is a point of X-rays; the faint glow round it is an effect of the instrument, and the two dots above are of unknown origin and may be background sources. The picture is 1.5 arcminutes across, and the colour was added, because X-rays cannot be seen by eye. Credit: NASA/CXC/SAO.</figcaption>
+</figure>
+
 Red dwarfs have planets, plenty of them, and mostly small rocky ones. Proxima has at least two. One, Proxima b, is at least as heavy as the Earth and sits where water could be liquid. To be warm enough it must huddle close: its year lasts 11 days. That close, a planet is probably held with one face always towards its star, one side in endless day and the other in endless night, and takes the full force of every flare. Whether anything could live there is one of the big open questions. Barnard's Star has planets too, four small ones found in 2024 and 2025, and TRAPPIST-1, about 40 light years away, has seven Earth-sized worlds round a red dwarf hardly bigger than Jupiter.

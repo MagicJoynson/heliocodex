@@ -7,6 +7,11 @@ sources:
 ---
 The stars of a winter evening are not the stars of a summer one. In December Orion stands high in the south after dark. By June he has gone, and you could search all night without finding him. He has not moved. We have.
 
+<figure class="photo">
+  <img src="/img/learn/orion-above-vlt-eso.jpg" alt="A sky crowded with stars and the band of the Milky Way above the dark shapes of four large telescope buildings, with the stars of Orion at upper left." width="917" height="1100" loading="lazy" />
+  <figcaption><b>A photograph.</b> Orion, the stars of a winter evening, over the Very Large Telescope in Chile. From the southern half of the world he hangs head down: the three stars of the Belt are at upper left, with the reddish glow of the Orion Nebula beside them. Credit: ESO/Y. Beletsky, CC BY 4.0.</figcaption>
+</figure>
+
 The Earth goes round the Sun once a year. At night you are on the side of the Earth that faces away from the Sun, looking out into space. As the Earth moves round its orbit, that outward view swings slowly round too. In December it points towards Orion. Six months later it points the opposite way, and Orion is up in the daytime, lost in the glare of the Sun.
 
 Seen from the Earth, the Sun seems to creep along in front of the stars, about one degree a day, and returns to where it began after a year. Its path is called the ecliptic. The constellations it passes in front of are the zodiac, and it spends about a month in each. You never see the one the Sun is in, because it is up only by day.

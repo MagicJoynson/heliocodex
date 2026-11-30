@@ -26,3 +26,8 @@ Some are stranger still. A planet called 55 Cancri e, 41 light years away, goes 
 The chart also shows how little is certain. A super-Earth, NASA says, can be made of gas, rock, or a mixture of the two, and it can be up to about twice the size of the Earth and up to 10 times its mass. Two planets of the same size can be quite different inside. Telling them apart will take measurements of their air, and the chart can give none of that.
 
 Hardly any of these worlds has been seen directly. This is one that has. The bright spot is a planet a few times as heavy as Jupiter, still forming inside the disc of gas and dust round a very young star. The star itself has been blocked out so that its glare does not drown the planet.
+
+<figure class="photo">
+  <img src="/img/learn/beta-pictoris-b-vlt.jpg" alt="A dark disc hiding a star, a thin band of dust across it, and two bright dots on opposite sides of a thin ring." width="1100" height="707" loading="lazy" />
+  <figcaption><b>A photograph.</b> Another planet that has been seen. This is Beta Pictoris b, about 60 light years away: the star is hidden, the dust disc was recorded in 1996, and the two bright dots in the circle are the planet in 2003 and in 2009, on opposite sides of its star. The thin ring is ESO’s drawing of the orbit, with the tilt exaggerated. Credit: ESO/A.-M. Lagrange, CC BY 4.0.</figcaption>
+</figure>
