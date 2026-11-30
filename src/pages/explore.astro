@@ -82,7 +82,7 @@ import { sections } from '../lib/nav';
       <div class="th-bottom">
       <p class="note alt"><a href="/explore/list">Prefer text? Travel the universe as a list</a></p>
       <p class="note" id="status">Loading the Solar System…</p>
-      <p class="note small">Planets are drawn larger here so they show</p>
+      <p class="note small" id="bigcap" hidden>Planets are drawn larger here so they show</p>
       <div class="nope" id="nope" hidden>
         <p>This browser cannot draw the 3D view, but the rest of Heliocodex works without it. <a href="/explore/list">The whole journey is also here as a plain list.</a></p>
         <p class="links"><a href="/learn">Learn</a><a href="/worlds">The Solar System</a><a href="/sky">Tonight’s sky</a><a href="/atlas">Atlas</a></p>
@@ -1017,7 +1017,8 @@ import { sections } from '../lib/nav';
         const box = (el: Element | null) => { const r = el?.getBoundingClientRect(); return r && r.width ? { x0: r.left - cv.left, y0: r.top - cv.top, x1: r.right - cv.left, y1: r.bottom - cv.top } : null; };
         const rects = ['.th-top .name', '.th-top .line', '.th-bottom .alt a', '#status'].map((s) => box(th.querySelector(s))).filter((r): r is NonNullable<typeof r> => !!r);
         const ring = $('enter').getBoundingClientRect();
-        world.placeDoorway(cv.width < 700, rects, ring.width / 2);
+        const shown = world.placeDoorway(cv.width < 700, rects, ring.width / 2);
+        $('bigcap').hidden = shown < 3; // the line about larger planets only where several can be seen
         placeGlow2();
       }
       function placeGlow2() { const [sx, sy] = world.sunScreen(); const th = $('threshold'); th.style.setProperty('--sx', `${sx}px`); th.style.setProperty('--sy', `${sy}px`); }
@@ -1137,6 +1138,7 @@ import { sections } from '../lib/nav';
       .aperture:focus-visible { outline: none; }
       .aperture::after { content: ''; position: absolute; inset: 47%; border-radius: 50%; background: radial-gradient(circle, #fff6e6 0%, rgba(255,214,150,.6) 35%, rgba(255,180,90,0) 70%); opacity: 0; transition: opacity .5s ease .3s, inset .8s cubic-bezier(.6,0,.3,1); }
       .note.small { margin-top: 10px; opacity: .8; }
+      @media (max-width: 600px) { .threshold .aperture { width: 104px; } }
       body.in .note.small { opacity: 0; }
       .note.alt { margin-top: 14px; opacity: .9; } .note.alt a { color: var(--soft); display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; }
       .note { margin: clamp(28px, 5vh, 48px) 0 0; font: 400 .8125rem/1.5 var(--mono); letter-spacing: .08em; color: var(--faint); text-transform: uppercase; }
