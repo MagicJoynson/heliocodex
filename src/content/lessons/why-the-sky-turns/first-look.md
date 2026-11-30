@@ -24,8 +24,8 @@ The sphere has the same landmarks as the Earth. Its two points of rotation are t
 If you fix a camera on a tripod, aim it at the pole and leave the shutter open on a dark night, every star smears into an arc, and all the arcs are centred on the same point. ESO's picture of star trails above the Paranal Observatory in Chile is a photograph of exactly that.
 
 <figure class="photo">
-  <img src="/img/learn/star-trails-paranal-laser-eso.jpg" alt="Long curved star trails circling a point in the sky above a mountain, with a thin orange beam rising from the mountain top." width="1400" height="932" loading="lazy" />
-  <figcaption><b>A photograph.</b> The arcs of a turning sky, over Paranal in Chile. The photographer, Fred Kamphues, took several long exposures and stacked them. As the Earth rotates, the stars draw long arcs centred on the south celestial pole. The orange beam is a laser from one of the Very Large Telescope’s four main telescopes, made visible by the long exposure. Credit: ESO/F. Kamphues, CC BY 4.0.</figcaption>
+  <img src="/img/learn/star-trails-gemini-north-noirlab.jpg" alt="Circles of star trails filling the sky above a silver telescope dome on a mountain top, with a thin orange laser beam rising from the dome." width="1400" height="915" loading="lazy" />
+  <figcaption><b>A photograph.</b> The same turning, seen in the north. Over Gemini North on Maunakea in Hawaii, the stars draw circles round Polaris, which stays almost still at the middle because it sits almost straight above the Earth’s north pole. The thin orange beam is a laser the telescope sends up to help it sharpen its view. Credit: International Gemini Observatory/NOIRLab/NSF/AURA/T. Matsopoulos, CC BY 4.0.</figcaption>
 </figure>
 
 Polaris is not exactly at the pole, though its daily circle is small enough that it can be treated as a pivot. NASA's pages call the bright star near the pole a lucky accident, and point out that it was not always so and will not be so in a few thousand years. The southern sky has no star of comparable brightness to mark its pole.

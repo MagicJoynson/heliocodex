@@ -29,5 +29,5 @@ Hardly any of these worlds has been seen directly. This is one that has. The bri
 
 <figure class="photo">
   <img src="/img/learn/beta-pictoris-b-vlt.jpg" alt="A dark disc hiding a star, a thin band of dust across it, and two bright dots on opposite sides of a thin ring." width="1100" height="707" loading="lazy" />
-  <figcaption><b>A photograph.</b> Another planet that has been seen. This is Beta Pictoris b, 70 light years away: the star is hidden, the dust disc was recorded in 1996, and the two bright dots in the circle are the planet in 2003 and in 2009, on opposite sides of its star. The thin ring is ESO’s drawing of the orbit, with the tilt exaggerated. Credit: ESO/A.-M. Lagrange, CC BY 4.0.</figcaption>
+  <figcaption><b>A photograph.</b> Another planet that has been seen. This is Beta Pictoris b, about 60 light years away: the star is hidden, the dust disc was recorded in 1996, and the two bright dots in the circle are the planet in 2003 and in 2009, on opposite sides of its star. The thin ring is ESO’s drawing of the orbit, with the tilt exaggerated. Credit: ESO/A.-M. Lagrange, CC BY 4.0.</figcaption>
 </figure>
