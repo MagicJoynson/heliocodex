@@ -19,3 +19,23 @@ import '../styles/header.css';
     );
   })}
 </nav>
+<script>
+  // Escape closes an open panel without moving focus away (WCAG 1.4.13); it opens again when the pointer or focus moves to another heading
+  const nav = document.querySelector<HTMLElement>('.site-nav');
+  if (nav) {
+    let shut: HTMLElement | null = null;
+    const reopen = () => { shut?.removeAttribute('data-dismissed'); shut = null; };
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      // the heading with focus inside it, else the one under the pointer
+      const item = nav.querySelector<HTMLElement>('.nav-item:focus-within') ?? nav.querySelector<HTMLElement>('.nav-item:hover');
+      if (!item) return;
+      reopen(); shut = item; item.setAttribute('data-dismissed', '');
+      if (item.contains(document.activeElement)) item.querySelector<HTMLElement>('.nav-top')?.focus();
+    });
+    const moved = (e: Event) => { if (shut && (e.target as HTMLElement).closest('.nav-item') !== shut) reopen(); };
+    nav.addEventListener('pointerover', moved);
+    nav.addEventListener('focusin', moved);
+    nav.addEventListener('pointerleave', reopen);
+  }
+</script>
