@@ -62,7 +62,7 @@ const presets = kind === 'gravity' ? gravity : horizon;
         const r = surfaceGravity(Number(fa.value), Number(fb!.value));
         if (!r) { out.innerHTML = row('Result', 'Type a mass and a radius above zero.'); return; }
         html = row('Gravity at the surface', `${show(r.g)} m/s²`) + row('Compared with the Earth', `${show(r.times)} ×`) + row('Speed to escape', `${show(r.escape)} km/s`) + row('Someone who weighs 70 kg on Earth', `${show(70 * r.times)} kg`);
-        if (r.light) { warn.textContent = 'The speed to escape is more than the speed of light: this is smaller than a black hole of the same mass. Nothing, not even light, gets out.'; warn.hidden = false; }
+        if (r.light) { warn.textContent = 'The speed to escape is the speed of light or more: this is no bigger than a black hole of the same mass. Nothing, not even light, gets out.'; warn.hidden = false; }
       } else {
         const r = horizon(Number(fa.value));
         if (!r) { out.innerHTML = row('Result', 'Type a mass above zero.'); return; }
@@ -70,7 +70,8 @@ const presets = kind === 'gravity' ? gravity : horizon;
       }
       out.innerHTML = html;
     }
-    const mark = () => buttons.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.a) === Number(fa.value) && (!fb || Number(b.dataset.b) === Number(fb.value)))));
+    const close = (x: number, y: number) => Math.abs(x - y) <= 1e-5 * Math.abs(x);
+    const mark = () => buttons.forEach((b) => b.setAttribute('aria-pressed', String(close(Number(b.dataset.a), Number(fa.value)) && (!fb || close(Number(b.dataset.b), Number(fb.value))))));
     for (const b of buttons) b.addEventListener('click', () => { fa.value = String(Number(Number(b.dataset.a).toPrecision(6))); if (fb) fb.value = b.dataset.b!; mark(); work(); });
     for (const f of [fa, fb]) f?.addEventListener('input', () => { mark(); work(); });
     buttons[kind === 'gravity' ? 0 : 1].click();

@@ -190,10 +190,11 @@ body:has(.lesson) { background: #0b0b0c; }
 .calc-body { display: grid; gap: 1.1rem; min-width: 0; }
 .calc-fields { display: flex; flex-wrap: wrap; gap: .8rem 1.8rem; }
 .calc-fields label { font: 400 .8125rem/1.2 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); display: flex; align-items: center; gap: .6rem; }
-.calc-fields input { font: 400 1rem/1.2 var(--r-mono); color: var(--ink); background: transparent; border: 1px solid var(--rule); border-radius: 3px; padding: .55rem .6rem; width: 9.5rem; min-height: 44px; }
+.calc-fields input { font: 400 1rem/1.2 var(--r-mono); color: var(--ink); background: transparent; border: 1px solid var(--ink-faint); border-radius: 3px; padding: .55rem .6rem; width: 9.5rem; min-height: 44px; }
 .calc-fields input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .calc-out { margin: 0; display: grid; gap: 0; max-width: 40rem; }
 .calc-out > div { display: flex; justify-content: space-between; align-items: baseline; gap: 1.4rem; padding: .6rem 0; border-top: 1px solid var(--rule); }
 .calc-out dt { font: 300 1rem/1.4 var(--r-serif); color: var(--ink-soft); }
 .calc-out dd { margin: 0; font: 400 1.05rem/1.3 var(--r-mono); color: var(--accent); text-align: right; }
 .works-presets button { min-height: 24px; }
+.calc [data-warn] { font: 400 1rem/1.5 var(--r-serif); font-style: normal; color: var(--accent); border-left: 2px solid var(--accent); padding-left: .8rem; }

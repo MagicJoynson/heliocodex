@@ -13,5 +13,5 @@ near('Sun width', horizon(1)!.widthKm, 5.906, 0.001);
 if (!surfaceGravity(1, horizon(GM.earth / GM.sun)!.radiusKm * 0.99)!.light) { bad++; console.log('FAIL light inside horizon'); }
 if (surfaceGravity(1, 6371)!.light) { bad++; console.log('FAIL light escapes Earth'); }
 if (surfaceGravity(0, 5) || surfaceGravity(1, -1) || horizon(0) || horizon(NaN)) { bad++; console.log('FAIL bad input'); }
-if (show(9.8) !== '9.8' || show(274.3) !== '274' || show(2.953) !== '2.95' || !show(8.87e-3 * 1e-6).includes('10⁻')) { bad++; console.log('FAIL show', show(9.8), show(274.3), show(2.953), show(8.87e-9)); }
+if (show(9.8) !== '9.8' || show(274.3) !== '274' || show(2.953) !== '2.95' || !show(8.87e-9).includes('10⁻') || show(12698975) !== '1.27 × 10⁷' || show(175972) !== '176,000') { bad++; console.log('FAIL show', show(9.8), show(274.3), show(2.953), show(8.87e-9)); }
 console.log(bad ? `${bad} failed` : 'calc: all pass'); process.exit(bad ? 1 : 0);

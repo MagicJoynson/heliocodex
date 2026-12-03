@@ -36,9 +36,11 @@ export function show(n: number, digits = 3): string {
   if (!isFinite(n)) return '—';
   if (n === 0) return '0';
   const a = Math.abs(n);
-  if (a >= 1e9 || a < 1e-3) { const [m, e] = n.toExponential(digits - 1).split('e'); return `${m} × 10${sup(Number(e))}`; }
-  const d = a >= 1000 ? 0 : Math.max(0, digits - 1 - Math.floor(Math.log10(a)));
-  return n.toLocaleString('en-GB', { maximumFractionDigits: d, minimumFractionDigits: 0 });
+  if (a < 1e-3) { const [m, e] = n.toExponential(digits - 1).split('e'); return `${m} × 10${sup(Number(e))}`; }
+  if (a >= 1e6) { const [m, e] = n.toExponential(digits - 1).split('e'); return `${m} × 10${sup(Number(e))}`; }
+  const d = Math.max(0, digits - 1 - Math.floor(Math.log10(a)));
+  const r = a >= 1000 ? Math.round(n / 10 ** (Math.floor(Math.log10(a)) - digits + 1)) * 10 ** (Math.floor(Math.log10(a)) - digits + 1) : n;
+  return r.toLocaleString('en-GB', { maximumFractionDigits: d, minimumFractionDigits: 0 });
 }
 const SUP: Record<string, string> = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
 const sup = (e: number) => String(e).split('').map((c) => SUP[c] ?? c).join('');
