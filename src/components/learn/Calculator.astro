@@ -108,10 +108,12 @@ const caps = {
         html = row('Radius of the horizon', lengthText(r.radiusKm)) + row('Width, twice that', lengthText(r.widthKm)) + row('Average density inside', `${show(r.densityKgM3)} kg/m³`);
       } else if (kind === 'orbit') {
         const r = fh!.value === '' ? null : orbit(world.gm, world.r, Number(fh!.value));
+        if (Number(fh!.value) > 1e12) return ask('Type a height under a trillion kilometres.');
         if (!r) return ask('Type a height of zero or more.');
         html = row('Distance from the centre', `${show(r.r, 4)} km`) + row('Speed of a circular orbit', `${show(r.circular)} km/s`) + row('Speed to escape from there', `${show(r.escape)} km/s`) + row('Time to go round once', timeText(r.periodS));
       } else {
         const t = fa!.value === '' ? null : lightSeconds(Number(fa!.value) * Number(unit!.value));
+        if (Number(fa!.value) * Number(unit!.value) > 5e23) return ask('That is further than the observable universe reaches, about 4 × 10²³ km. Try something smaller.');
         if (t === null || Number(fa!.value) === 0) return ask('Type a distance above zero.');
         html = row('Light takes', timeText(t)) + row('The distance in kilometres', `${show(Number(fa!.value) * Number(unit!.value), 4)} km`);
       }
