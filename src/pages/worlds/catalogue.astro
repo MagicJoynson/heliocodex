@@ -1,0 +1,209 @@
+---
+// Every world that has a page on the site, as one table that can be narrowed and re-ordered: by kind, by what it
+// orbits, by size, distance from the Sun or the year it was found. Figures are the same measured ones the world pages
+// use (JPL radii and orbits, discovery years). The page works without script as a full list in size order; script
+// adds the controls, which only hide and re-order rows and store nothing.
+import Reading from '../../layouts/Reading.astro';
+import { outlineWorlds, PLANET_PAGES, sunAu, kindName, nameOf, why } from '../../lib/worlds';
+import { goFor } from '../../lib/objects';
+import { allBodies, body } from '../../data/bodies/index';
+import { WORLD_PAGES } from '../../data/world-pages';
+import type { Body } from '../../lib/v2/atlas/types';
+
+const radius = (b: Body) => b.meanRadiusKm ?? (b.radiiKm ? Math.cbrt(b.radiiKm[0] * b.radiiKm[1] * b.radiiKm[2]) : undefined);
+const tidy = (t: string) => t.replace(/'/g, '’');
+const km = (r: number) => (r < 1 ? `${Math.round(r * 1000)} m` : r < 10 ? `${r.toFixed(1)} km` : `${Math.round(r).toLocaleString('en-GB')} km`);
+
+const planets = PLANET_PAGES.filter((p) => p !== 'sun').map((id) => body(id)!);
+const worlds = [...planets, ...outlineWorlds.filter((b, i, a) => a.findIndex((x) => x.id === b.id) === i)];
+
+type Row = { id: string; widthText: string; name: string; href: string; cls: string; clsKey: string; parent: string; parentId: string; d: number; au: number; year: number | null; photo: boolean; go: string | null };
+// the planets are not in the discovery data: five were known to the ancients, two were found with a telescope (Herschel 1781; Neptune from Le Verrier's sums, seen by Galle in 1846)
+const FOUND: Record<string, number> = {
+  uranus: 1781, neptune: 1846, pluto: 1930, ceres: 1801, pallas: 1802, juno: 1804, vesta: 1807, hygiea: 1849, psyche: 1852, lutetia: 1852,
+  mathilde: 1885, ida: 1884, eros: 1898, gaspra: 1916, hektor: 1907, chiron: 1977,
+  quaoar: 2002, sedna: 2003, haumea: 2003, orcus: 2004, eris: 2005, makemake: 2005, gonggong: 2007,
+  encke: 1786, borrelly: 1904, 'tempel-1': 1867, 'wild-2': 1978, 'churyumov-gerasimenko': 1969, 'hartley-2': 1986, 'hale-bopp': 1995,
+  itokawa: 1998, bennu: 1999, ryugu: 1999, didymos: 1996, apophis: 2004, '2012-vp113': 2012, arrokoth: 2014, leleakuhonua: 2015,
+};
+const ANCIENT = new Set(['mercury', 'venus', 'mars', 'jupiter', 'saturn', 'moon', 'halley']);
+// sizes measured by a spacecraft but not in the body data: Puck about 162 km across (Voyager 2); Arrokoth about 35 km long (New Horizons)
+const WIDTH: Record<string, [number, string?]> = { puck: [162], arrokoth: [35, 'about 35 km long'] };
+const rows: Row[] = worlds.map((b) => {
+  const planet = planets.includes(b);
+  const r = radius(b);
+  const page = WORLD_PAGES[b.id];
+  const GROUP: Record<string, string> = { centaur: 'Centaur', 'kuiper-belt': 'Kuiper belt object', detached: 'Detached object', trojan: 'Jupiter Trojan asteroid', 'near-earth': 'Near-Earth asteroid' };
+  const cls = planet ? 'Planet' : GROUP[why(b.id)?.group ?? ''] ?? kindName(b);
+  const w = WIDTH[b.id];
+  const dKm = w ? w[0] : r ? r * 2 : 0;
+  return {
+    id: b.id, widthText: w?.[1] ?? (dKm ? km(dKm) : 'Size uncertain'), name: tidy(b.name), href: planet ? `/${b.id}` : `/worlds/${b.id}`, cls,
+    clsKey: planet ? 'planet' : b.kind === 'dwarf' ? 'dwarf' : b.kind,
+    parent: planet ? 'Sun' : tidy(nameOf(b.parent)).replace(/^the /i, '').replace(/^./, (c) => c.toUpperCase()), parentId: planet ? 'sun' : (b.parent ?? 'sun'),
+    d: dKm, au: sunAu(b), year: b.discovered?.year ?? FOUND[b.id] ?? null,
+    photo: planet || !!(page?.picture || page?.globe), go: goFor(b),
+  };
+});
+const sizeFirst = (a: Row, b: Row) => (b.d || -1) - (a.d || -1);
+rows.sort(sizeFirst);
+
+const KEYS: [string, string][] = [['planet', 'Planets'], ['dwarf', 'Dwarf planets'], ['moon', 'Moons'], ['asteroid', 'Asteroids and small bodies'], ['comet', 'Comets']];
+const clsOptions = KEYS.filter(([k]) => rows.some((r) => r.clsKey === k));
+const orbitIds = [...new Set(rows.map((r) => r.parentId))].sort((a, b) => (allBodies.find((x) => x.id === a) ? sunAu(allBodies.find((x) => x.id === a)!) : 0) - (allBodies.find((x) => x.id === b) ? sunAu(allBodies.find((x) => x.id === b)!) : 0));
+const orbitOptions = orbitIds.map((id) => [id, id === 'sun' ? 'The Sun' : tidy(nameOf(id)).replace(/^the /, 'The ')] as [string, string]);
+---
+<Reading title="Every world, by the numbers" path="/worlds/catalogue" description="Every planet, moon, dwarf planet, asteroid and comet with a page on Heliocodex in one table: filter by kind, by what it orbits, and sort by size, distance or year of discovery.">
+  <header class="cat-head">
+    <h1>Every world, by the numbers</h1>
+    <p class="lead">All the planets, moons, dwarf planets, asteroids and comets that have a page here, in one list. Narrow it by kind or by what it goes round, and order it by size, distance from the Sun or the year it was found. <a href="/worlds">The Solar System by distance</a> shows the same worlds laid out in space.</p>
+  </header>
+
+  <details class="cat-fold" data-fold open hidden><summary>Filters and order</summary>
+  <form class="cat-controls" data-controls role="search" aria-label="Filter the worlds" onsubmit="return false">
+    <label class="f f-q"><span>Name</span><input type="search" name="q" autocomplete="off" spellcheck="false" /></label>
+    <label class="f"><span>Kind</span>
+      <select name="kind"><option value="">All kinds</option>{clsOptions.map(([k, n]) => <option value={k}>{n}</option>)}</select></label>
+    <label class="f"><span>Goes round</span>
+      <select name="orbits"><option value="">Anything</option>{orbitOptions.map(([k, n]) => <option value={k}>{n}</option>)}</select></label>
+    <label class="f"><span>Order by</span>
+      <select name="sort"><option value="size">Largest</option><option value="small">Smallest</option><option value="near">Nearest the Sun</option><option value="far">Farthest from the Sun</option><option value="new">Latest found</option><option value="old">Earliest found</option><option value="name">Name, A to Z</option></select></label>
+    <label class="f"><span>Width</span>
+      <select name="size"><option value="">Any size</option><option value="s">Under 100 km</option><option value="m">100 to 1,000 km</option><option value="l">1,000 km or more</option></select></label>
+    <label class="f"><span>Found</span>
+      <select name="era"><option value="">Any time</option><option value="a">Before 1800, or ancient</option><option value="b">1800 to 1899</option><option value="c">1900 to 1999</option><option value="d">2000 onwards</option></select></label>
+    <label class="c"><input type="checkbox" name="photo" /> <span>Has a photograph</span></label>
+    <button type="button" class="reset" data-reset>Clear</button>
+  </form>
+  </details>
+  <p class="cat-count" data-count role="status" aria-live="polite">{rows.length} worlds</p>
+
+  <div class="cat-wrap">
+    <table class="cat" data-table>
+      <thead><tr><th scope="col">World</th><th scope="col">Kind</th><th scope="col">Goes round</th><th scope="col" class="n">Width</th><th scope="col" class="n">Distance from the Sun</th><th scope="col" class="n">Found</th><th scope="col"><span class="vh">Links</span></th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr data-name={r.name.toLowerCase()} data-kind={r.clsKey} data-orbits={r.parentId} data-d={r.d} data-au={r.au} data-year={r.year ?? (ANCIENT.has(r.id) ? -3000 : '')} data-photo={r.photo ? '1' : '0'}>
+            <th scope="row"><a href={r.href}>{r.name}</a></th>
+            <td data-l="Kind">{r.cls}</td>
+            <td data-l="Goes round">{r.parent}</td>
+            <td class="n" data-l="Width">{r.widthText}</td>
+            <td class="n" data-l="Distance from the Sun">{r.au < 10 ? r.au.toFixed(2) : r.au < 100 ? r.au.toFixed(1) : Math.round(r.au).toLocaleString('en-GB')} au</td>
+            <td class="n" data-l="Found">{r.year ?? (ANCIENT.has(r.id) ? 'Ancient' : r.id === 'earth' ? 'Home world' : 'Not recorded')}</td>
+            <td class="go">{r.go && <a href={`/explore?go=${r.go}`}>In 3D<span class="vh"> (fly to {r.name})</span></a>}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="cat-none" data-none hidden>No world matches. <button type="button" class="reset" data-reset>Clear the filters</button></p>
+  <p class="cat-note">Width is twice the mean radius (JPL; for lumpy bodies, the radius of a sphere of the same volume; Puck and Arrokoth from the Voyager 2 and New Horizons flybys). Distance is half the longest width of the orbit, which for a planet is close to its average distance; comets and some asteroids swing far nearer and farther. A moon shows its planet’s distance. Worlds whose size is still uncertain come last when ordered by size. “Found” is the year of discovery. Mercury, Venus, Mars, Jupiter, Saturn, the Moon and Halley’s Comet have been known since antiquity. Where credit or the date is shared, the year is that of the first images: Haumea 2003 (credit disputed, announced 2005), Eris 2005 (found in 2003 images, announced 2005), 2012 VP113 2012 (announced 2014). The list covers the worlds that have a page on this site, not every body known: <a href="/worlds">the Solar System by distance</a> says how many moons each planet has.</p>
+</Reading>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-controls]');
+  const fold = document.querySelector<HTMLDetailsElement>('[data-fold]');
+  const tbody = document.querySelector<HTMLTableSectionElement>('[data-table] tbody');
+  if (form && tbody) {
+    const rows = [...tbody.rows];
+    const count = document.querySelector<HTMLElement>('[data-count]')!;
+    const none = document.querySelector<HTMLElement>('[data-none]')!;
+    const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement | HTMLSelectElement;
+    const num = (r: HTMLElement, k: string) => (r.dataset[k] === '' ? NaN : Number(r.dataset[k]));
+    const ORDER: Record<string, (a: HTMLElement, b: HTMLElement) => number> = {
+      size: (a, b) => (num(b, 'd') || -1) - (num(a, 'd') || -1), small: (a, b) => (num(a, 'd') || 1e12) - (num(b, 'd') || 1e12),
+      near: (a, b) => num(a, 'au') - num(b, 'au'), far: (a, b) => num(b, 'au') - num(a, 'au'),
+      new: (a, b) => (num(b, 'year') || -1e9) - (num(a, 'year') || -1e9), old: (a, b) => (isNaN(num(a, 'year')) ? 1e9 : num(a, 'year')) - (isNaN(num(b, 'year')) ? 1e9 : num(b, 'year')),
+      name: (a, b) => (a.dataset.name ?? '').localeCompare(b.dataset.name ?? '', 'en-GB'),
+    };
+    const NAMES = ['q', 'kind', 'orbits', 'sort', 'size', 'era'];
+    const sizeOk = (d: number, b: string) => !b || (b === 's' ? d > 0 && d < 100 : b === 'm' ? d >= 100 && d < 1000 : d >= 1000);
+    const eraOk = (y: number, b: string) => !b || (!isNaN(y) && (b === 'a' ? y < 1800 : b === 'b' ? y >= 1800 && y < 1900 : b === 'c' ? y >= 1900 && y < 2000 : y >= 2000));
+    function apply(write = true): void {
+      const q = (field('q') as HTMLInputElement).value.trim().toLowerCase();
+      const kind = field('kind').value, orbits = field('orbits').value, sort = field('sort').value || 'size';
+      const photo = (field('photo') as HTMLInputElement).checked, size = field('size').value, era = field('era').value;
+      let shown = 0;
+      for (const r of rows) {
+        const ok = (!q || (r.dataset.name ?? '').includes(q)) && (!kind || r.dataset.kind === kind) && (!orbits || r.dataset.orbits === orbits)
+          && (!photo || r.dataset.photo === '1') && sizeOk(num(r, 'd'), size) && eraOk(num(r, 'year'), era);
+        r.hidden = !ok; if (ok) shown++;
+      }
+      [...rows].sort((a, b) => (ORDER[sort] ?? ORDER.size)(a, b)).forEach((r) => tbody!.appendChild(r));
+      count.textContent = shown === rows.length ? `${rows.length} worlds` : shown === 0 ? 'No worlds match' : `${shown} of ${rows.length} worlds`;
+      none.hidden = shown > 0;
+      if (write) {
+        // the choices live in the address so a filtered list can be shared; nothing is stored on the device
+        const u = new URLSearchParams();
+        for (const n of NAMES) { const v = field(n).value; if (v && !(n === 'sort' && v === 'size')) u.set(n, v); }
+        if (photo) u.set('photo', '1');
+        history.replaceState(null, '', location.pathname + (u.size ? `?${u}` : ''));
+      }
+    }
+    const p = new URLSearchParams(location.search);
+    for (const n of NAMES) { const v = p.get(n); if (v !== null) { const f = field(n); f.value = v; if (f.value !== v) f.value = ''; } }
+    (field('photo') as HTMLInputElement).checked = p.get('photo') === '1';
+    if (fold) { fold.hidden = false; if (matchMedia('(max-width: 760px)').matches && !location.search) fold.open = false; }
+    form.addEventListener('input', () => apply());
+    form.addEventListener('change', () => apply());
+    document.querySelectorAll('[data-reset]').forEach((b) => b.addEventListener('click', () => { form.reset(); apply(); field('q').focus(); }));
+    apply(false);
+  }
+</script>
+
+<style>
+  .cat-head { max-width: 52rem; margin-bottom: clamp(20px, 3vw, 32px); }
+  .cat-head h1 { font: 300 clamp(1.8rem, 3.2vw, 2.6rem)/1.1 var(--r-serif); margin: 0 0 .9rem; text-wrap: balance; }
+  .cat-head .lead { font: 300 clamp(1.08rem, 1rem + .3vw, 1.25rem)/1.55 var(--r-serif); color: var(--ink-soft); margin: 0; }
+  .cat-fold > summary { font: 400 .8125rem/1 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); cursor: pointer; padding: 14px 0; min-height: 44px; list-style: none; border-top: 1px solid var(--rule); }
+  .cat-fold > summary::-webkit-details-marker { display: none; }
+  .cat-fold > summary::after { content: ' +'; }
+  .cat-fold[open] > summary::after { content: ' −'; }
+  .cat-fold[hidden] { display: none; }
+  .cat-controls { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: end; padding: 4px 0 18px; border-bottom: 1px solid var(--rule); }
+  .f { display: grid; gap: 5px; font: 400 .8125rem/1 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+  .f input, .f select { font: 400 1rem/1.2 var(--r-serif); color: var(--ink); background: transparent; border: 1px solid var(--rule); border-radius: 3px; padding: 9px 10px; min-height: 44px; letter-spacing: 0; text-transform: none; }
+  .f select option { background: #0e1018; color: var(--ink); }
+  .f-q input { min-width: 12rem; }
+  .c { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font: 400 1rem/1.2 var(--r-serif); color: var(--ink-soft); }
+  .c input { width: 20px; height: 20px; accent-color: var(--accent); }
+  .reset { font: 400 .8125rem/1 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); background: none; border: 0; border-bottom: 1px solid rgba(255,179,71,.5); padding: 12px 0 6px; cursor: pointer; min-height: 44px; }
+  .cat-count { font: 400 .8125rem/1.4 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); margin: 14px 0 6px; }
+  .cat-wrap { overflow-x: auto; }
+  .cat { width: 100%; border-collapse: collapse; font: 400 1rem/1.35 var(--r-serif); }
+  .cat th, .cat td { text-align: left; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
+  .cat thead th { font: 400 .8125rem/1.3 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+  .cat .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .cat tbody th { font-weight: 400; }
+  .cat tbody th a { color: var(--ink); text-decoration: none; border-bottom: 1px solid rgba(236,231,220,.3); }
+  .cat tbody th a:hover, .cat tbody th a:focus-visible { color: var(--accent); border-bottom-color: var(--accent); }
+  .cat td { color: var(--ink-soft); }
+  .cat .go { white-space: nowrap; }
+  .cat .go a { font: 400 .8125rem/1.2 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(255,179,71,.5); padding-bottom: 2px; }
+  .cat tr[hidden] { display: none; }
+  .cat-none { font: 300 1.1rem/1.5 var(--r-serif); color: var(--ink-soft); margin: 1.2rem 0; }
+  .cat-none[hidden] { display: none; }
+  .cat-none .reset { padding: 0 0 2px; min-height: 0; display: inline; }
+  .cat-note { font: 300 .95rem/1.55 var(--r-serif); color: var(--ink-faint); max-width: 46rem; margin: 1.4rem 0 0; }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (max-width: 760px) {
+    .cat thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .cat, .cat tbody, .cat tr, .cat tbody th, .cat td { display: block; }
+    .cat tr { padding: 10px 0; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 10px; }
+    .cat tr[hidden] { display: none; }
+    .cat th, .cat td { border: 0; padding: 0; }
+    .cat tbody th { grid-column: 1 / -1; font-size: 1.2rem; padding-bottom: 2px; }
+    .cat td { grid-column: span 2; }
+    .cat td:nth-of-type(1) { grid-column: span 2; }
+    .cat td:nth-of-type(2) { grid-column: span 4; }
+    .cat td::before { content: attr(data-l); display: block; font: 400 .8125rem/1.4 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); }
+    .cat .n { text-align: left; white-space: normal; }
+    .cat td { padding-bottom: 4px; }
+    .cat .go { grid-column: 1 / -1; padding-top: 0; }
+    .cat .go a { display: inline-block; padding: 8px 0 6px; }
+    .f, .f input, .f select { width: 100%; }
+    .f { flex: 1 1 calc(50% - 10px); min-width: 0; }
+    .f-q { flex-basis: 100%; }
+    .c { flex: 1 1 calc(50% - 10px); }
+  }
+</style>
