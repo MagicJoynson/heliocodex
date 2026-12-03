@@ -9,7 +9,7 @@ import SiteSearch from '../components/SiteSearch.astro';
 const site = Astro.site!;
 const title = 'Explore in 3D · Heliocodex';
 const description = 'Fly through the Solar System at its true size, from beyond Neptune to the ground of Mars, then out past the stars to the oldest light.';
-import { sections } from '../lib/nav';
+import { groups } from '../lib/nav';
 ---
 <!doctype html>
 <html lang="en-GB">
@@ -59,8 +59,10 @@ import { sections } from '../lib/nav';
     </header>
     <nav class="menu" id="menu" aria-label="Main, small screens" hidden>
       <a href="/"><b>Home</b><span>Where to start</span></a>
-      {sections.filter((x) => x.href !== '/explore').map((x) => <a href={x.href}><b>{x.label}</b><span>{x.about}</span></a>)}
-      <a href="/sources"><b>Sources</b><span>Where every number comes from</span></a>
+      {groups.map((g) => {
+        const rows = g.sections.filter((x) => x.href !== '/explore');
+        return rows.length ? <><p class="menu-h">{g.name}</p>{rows.map((x) => <a href={x.href} data-outline={x.outline ? '' : undefined}><b>{x.label}</b><span>{x.about}</span></a>)}</> : null;
+      })}
     </nav>
 
     <main id="main" tabindex="-1">
@@ -1100,6 +1102,7 @@ import { sections } from '../lib/nav';
       .menu[hidden] { display: none; }
       .menu a { display: grid; gap: 3px; padding: 12px 18px; text-decoration: none; color: var(--ink); border-bottom: 1px solid rgba(236,231,220,.07); }
       .menu a:last-child { border-bottom: 0; }
+      .menu .menu-h { margin: 0; padding: 14px 18px 6px; font: 400 .8125rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
       .menu b { font: 400 1.1rem/1.2 var(--serif); }
       .menu span { font: 300 .9rem/1.35 var(--serif); color: var(--faint); }
       .menu a:hover, .menu a:focus-visible { background: rgba(241,201,142,.08); outline: none; }
