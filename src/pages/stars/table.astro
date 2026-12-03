@@ -1,0 +1,185 @@
+---
+// Every star that has a page on the site, as one table that can be narrowed and re-ordered: by constellation, by kind
+// of star, by distance and by how bright it looks. The figures come from the same star file (HYG, from Hipparcos) and
+// the same readings the star pages use. Script adds the controls, which only hide and re-order rows and store nothing;
+// without script the page is the full list, brightest first.
+import Reading from '../../layouts/Reading.astro';
+import { pageStars } from '../../lib/sky/starlist';
+import { LY_PER_PC, classOf, starHref } from '../../lib/sky/star';
+
+const CLASS_NAME: Record<string, string> = { O: 'O, blue', B: 'B, blue-white', A: 'A, white', F: 'F, yellow-white', G: 'G, yellow', K: 'K, orange', M: 'M, red', D: 'White dwarf' };
+const stars = pageStars().filter((s) => !s.companionOf).map((s) => ({ s, k: classOf(s.spect, s.bv, s.distPc), ly: s.distPc * LY_PER_PC })).sort((a, b) => a.s.appMag - b.s.appMag);
+const cons = [...new Set(stars.map((r) => r.s.constellation).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'en-GB'));
+const ly = (n: number) => (n < 10 ? n.toFixed(1) : n < 1000 ? String(Math.round(n)) : Math.round(n).toLocaleString('en-GB'));
+const mag = (m: number) => (m < 0 ? '−' : '') + Math.abs(m).toFixed(1);
+const lum = (l: number) => (l >= 100 ? Math.round(l).toLocaleString('en-GB') : l >= 1 ? l.toFixed(1).replace(/\.0$/, '') : l >= 0.01 ? l.toFixed(2) : l.toExponential(0).replace('e-', ' × 10⁻').replace('e+', ' × 10'));
+---
+<Reading title="Every star, by the numbers" path="/stars/table" description={`${stars.length.toLocaleString('en-GB')} stars with a page on Heliocodex in one table: filter by constellation, kind of star, distance and brightness, and sort by how bright, how near or how luminous.`}>
+  <header class="cat-head">
+    <p class="label"><a href="/stars">Meet a star</a> · Every star in a table</p>
+    <h1>Every star, by the numbers</h1>
+    <p class="lead">All {stars.length.toLocaleString('en-GB')} stars that have a page here, in one list. Narrow it by constellation, kind of star, distance or brightness, and order it by how bright it looks, how near it is or how much light it really gives out.</p>
+  </header>
+
+  <details class="cat-fold" data-fold open hidden><summary>Filters and order</summary>
+  <form class="cat-controls" data-controls role="search" aria-label="Filter the stars" onsubmit="return false">
+    <label class="f f-q"><span>Name</span><input type="search" name="q" autocomplete="off" spellcheck="false" /></label>
+    <label class="f"><span>Constellation</span>
+      <select name="con"><option value="">All constellations</option>{cons.map((c) => <option value={c.toLowerCase()}>{c}</option>)}</select></label>
+    <label class="f"><span>Kind of star</span>
+      <select name="kind"><option value="">All kinds</option>{Object.entries(CLASS_NAME).map(([k, n]) => <option value={k}>{n}</option>)}</select></label>
+    <label class="f"><span>Distance</span>
+      <select name="dist"><option value="">Any distance</option><option value="a">Within 25 light years</option><option value="b">25 to 100 light years</option><option value="c">100 to 500 light years</option><option value="d">500 to 2,000 light years</option><option value="e">Over 2,000 light years</option></select></label>
+    <label class="f"><span>How bright it looks</span>
+      <select name="look"><option value="">Any</option><option value="a">The brightest: magnitude 2.5 or brighter</option><option value="b">Easy to see: 2.5 to 4.5</option><option value="c">Fainter to the eye: 4.5 to 6.5</option><option value="d">Needs binoculars: fainter than 6.5</option></select></label>
+    <label class="f"><span>Order by</span>
+      <select name="sort"><option value="bright">Brightest in our sky</option><option value="near">Nearest</option><option value="far">Farthest</option><option value="lum">Most luminous</option><option value="dim">Least luminous</option><option value="name">Name, A to Z</option></select></label>
+    <label class="c"><input type="checkbox" name="named" /> <span>Has a name of its own</span></label>
+    <button type="button" class="reset" data-reset>Clear</button>
+  </form>
+  </details>
+  <p class="cat-count" data-count role="status" aria-live="polite">{stars.length.toLocaleString('en-GB')} stars</p>
+
+  <div class="cat-wrap">
+    <table class="cat" data-table>
+      <thead><tr><th scope="col">Star</th><th scope="col">Constellation</th><th scope="col">Kind</th><th scope="col" class="n">Distance</th><th scope="col" class="n">Looks like</th><th scope="col" class="n">Gives out</th></tr></thead>
+      <tbody>
+        {stars.map(({ s, k, ly: d }) => (
+          <tr data-k={k} data-d={d.toFixed(1)} data-m={s.appMag.toFixed(1)} data-g={Number(s.lumSun.toPrecision(3))} data-i={s.index}{...(s.proper ? { 'data-p': '' } : {})}>
+            <th scope="row"><a href={starHref(s)}>{s.name}</a></th>
+            <td>{s.constellation}</td>
+            <td>{CLASS_NAME[k] ?? 'Not known'}</td>
+            <td class="n">{ly(d)} ly</td>
+            <td class="n">mag {mag(s.appMag)}</td>
+            <td class="n">{lum(s.lumSun)} Suns</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="cat-none" data-none hidden>No star matches. <button type="button" class="reset" data-reset>Clear the filters</button></p>
+  <p class="cat-note">Distance is in light years, from the star file (HYG, built on the Hipparcos catalogue), with the corrected distances this site uses for the well-known stars. "Looks like" is apparent magnitude: the smaller the number, the brighter the star, and 6.5 is about the faintest the eye sees under a dark sky. "Gives out" is how much light the star really makes, as a number of Suns. Kind is the star's spectral class, read from its catalogue type and its measured colour together, the same way its own page reads it. Stars known only as the second of a close pair are left out.</p>
+</Reading>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-controls]');
+  const fold = document.querySelector<HTMLDetailsElement>('[data-fold]');
+  const tbody = document.querySelector<HTMLTableSectionElement>('[data-table] tbody');
+  if (form && tbody) {
+    const rows = [...tbody.rows];
+    const count = document.querySelector<HTMLElement>('[data-count]')!;
+    const none = document.querySelector<HTMLElement>('[data-none]')!;
+    const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement | HTMLSelectElement;
+    const num = (r: HTMLElement, k: string) => Number(r.dataset[k]);
+    // the names and constellations are read from the cells, and the 3D links are added here, so the page carries each once
+    for (const r of rows) {
+      const name = r.cells[0].textContent!;
+      r.dataset.n = name.toLowerCase(); r.dataset.c = r.cells[1].textContent!.toLowerCase();
+      const td = document.createElement('td'); td.className = 'go';
+      const a = document.createElement('a'); a.href = `/explore?go=star:${r.dataset.i}`; a.innerHTML = `In 3D<span class="vh"> (fly to ${name})</span>`;
+      td.append(a); r.append(td);
+    }
+    const ORDER: Record<string, (a: HTMLElement, b: HTMLElement) => number> = {
+      bright: (a, b) => num(a, 'm') - num(b, 'm'), near: (a, b) => num(a, 'd') - num(b, 'd'), far: (a, b) => num(b, 'd') - num(a, 'd'),
+      lum: (a, b) => num(b, 'g') - num(a, 'g'), dim: (a, b) => num(a, 'g') - num(b, 'g'),
+      name: (a, b) => (a.dataset.n ?? '').localeCompare(b.dataset.n ?? '', 'en-GB', { numeric: true }),
+    };
+    const NAMES = ['q', 'con', 'kind', 'dist', 'look', 'sort'];
+    const distOk = (d: number, b: string) => !b || (b === 'a' ? d < 25 : b === 'b' ? d >= 25 && d < 100 : b === 'c' ? d >= 100 && d < 500 : b === 'd' ? d >= 500 && d < 2000 : d >= 2000);
+    const lookOk = (m: number, b: string) => !b || (b === 'a' ? m <= 2.5 : b === 'b' ? m > 2.5 && m <= 4.5 : b === 'c' ? m > 4.5 && m <= 6.5 : m > 6.5);
+    const nf = new Intl.NumberFormat('en-GB');
+    let laid = 'bright'; // the order the rows are in now
+    function apply(write = true): void {
+      const q = (field('q') as HTMLInputElement).value.trim().toLowerCase();
+      const con = field('con').value, kind = field('kind').value, dist = field('dist').value, look = field('look').value, sort = field('sort').value || 'bright';
+      const named = (field('named') as HTMLInputElement).checked;
+      let shown = 0;
+      for (const r of rows) {
+        const ok = (!q || (r.dataset.n ?? '').includes(q)) && (!con || r.dataset.c === con) && (!kind || r.dataset.k === kind)
+          && (!named || r.dataset.p !== undefined) && distOk(num(r, 'd'), dist) && lookOk(num(r, 'm'), look);
+        if (r.hidden === ok) r.hidden = !ok; // only touch a row that changes
+        if (ok) shown++;
+      }
+      if (sort !== laid) { // moving 3,000 rows is the slow part: only do it when the order changes
+        const order = ORDER[sort] ?? ORDER.bright, frag = document.createDocumentFragment();
+        [...rows].sort(order).forEach((r) => frag.appendChild(r));
+        tbody!.appendChild(frag); laid = sort;
+      }
+      count.textContent = shown === rows.length ? `${nf.format(rows.length)} stars` : shown === 0 ? 'No stars match' : `${nf.format(shown)} of ${nf.format(rows.length)} stars`;
+      none.hidden = shown > 0;
+      if (write) {
+        // the choices live in the address so a filtered list can be shared; nothing is stored on the device
+        const u = new URLSearchParams();
+        for (const n of NAMES) { const v = field(n).value; if (v && !(n === 'sort' && v === 'bright')) u.set(n, v); }
+        if (named) u.set('named', '1');
+        history.replaceState(null, '', location.pathname + (u.size ? `?${u}` : ''));
+      }
+    }
+    const p = new URLSearchParams(location.search);
+    for (const n of NAMES) { const v = p.get(n); if (v !== null) { const f = field(n); f.value = v; if (f.value !== v) f.value = ''; } }
+    (field('named') as HTMLInputElement).checked = p.get('named') === '1';
+    if (fold) { fold.hidden = false; if (matchMedia('(max-width: 760px)').matches && !location.search) fold.open = false; }
+    let t = 0;
+    form.addEventListener('input', (e) => { clearTimeout(t); t = window.setTimeout(() => apply(), (e.target as HTMLElement).tagName === 'INPUT' && (e.target as HTMLInputElement).type === 'search' ? 120 : 0); });
+    document.querySelectorAll('[data-reset]').forEach((b) => b.addEventListener('click', () => { form.reset(); apply(); field('q').focus(); }));
+    apply(false);
+  }
+</script>
+
+<style>
+  .cat-head { max-width: 52rem; margin-bottom: clamp(20px, 3vw, 32px); }
+  .cat-head h1 { font: 300 clamp(1.8rem, 3.2vw, 2.6rem)/1.1 var(--r-serif); margin: 0 0 .9rem; text-wrap: balance; }
+  .cat-head .lead { font: 300 clamp(1.08rem, 1rem + .3vw, 1.25rem)/1.55 var(--r-serif); color: var(--ink-soft); margin: 0; }
+  .cat-fold > summary { font: 400 .8125rem/1 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); cursor: pointer; padding: 14px 0; min-height: 44px; list-style: none; border-top: 1px solid var(--rule); }
+  .cat-fold > summary::-webkit-details-marker { display: none; }
+  .cat-fold > summary::after { content: ' +'; }
+  .cat-fold[open] > summary::after { content: ' −'; }
+  .cat-fold[hidden] { display: none; }
+  .cat-controls { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: end; padding: 4px 0 18px; border-bottom: 1px solid var(--rule); }
+  .f { display: grid; gap: 5px; font: 400 .8125rem/1 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+  .f input, .f select { font: 400 1rem/1.2 var(--r-serif); color: var(--ink); background: transparent; border: 1px solid var(--rule); border-radius: 3px; padding: 9px 10px; min-height: 44px; letter-spacing: 0; text-transform: none; }
+  .f select option { background: #0e1018; color: var(--ink); }
+  .f-q input { min-width: 12rem; }
+  .c { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font: 400 1rem/1.2 var(--r-serif); color: var(--ink-soft); }
+  .c input { width: 20px; height: 20px; accent-color: var(--accent); }
+  .reset { font: 400 .8125rem/1 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); background: none; border: 0; border-bottom: 1px solid rgba(255,179,71,.5); padding: 12px 0 6px; cursor: pointer; min-height: 44px; }
+  .cat-count { font: 400 .8125rem/1.4 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); margin: 14px 0 6px; }
+  .cat-wrap { overflow-x: auto; }
+  .cat { width: 100%; border-collapse: collapse; font: 400 1rem/1.35 var(--r-serif); }
+  .cat th, .cat td { text-align: left; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
+  .cat thead th { font: 400 .8125rem/1.3 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+  .cat .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .cat tbody th { font-weight: 400; }
+  .cat tbody th a { color: var(--ink); text-decoration: none; border-bottom: 1px solid rgba(236,231,220,.3); }
+  .cat tbody th a:hover, .cat tbody th a:focus-visible { color: var(--accent); border-bottom-color: var(--accent); }
+  .cat td { color: var(--ink-soft); }
+  .cat .go { white-space: nowrap; }
+  .cat .go a { font: 400 .8125rem/1.2 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(255,179,71,.5); padding-bottom: 2px; }
+  .cat tr[hidden] { display: none; }
+  .cat-none { font: 300 1.1rem/1.5 var(--r-serif); color: var(--ink-soft); margin: 1.2rem 0; }
+  .cat-none[hidden] { display: none; }
+  .cat-none .reset { padding: 0 0 2px; min-height: 0; display: inline; }
+  .cat-note { font: 300 .95rem/1.55 var(--r-serif); color: var(--ink-faint); max-width: 46rem; margin: 1.4rem 0 0; }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (max-width: 760px) {
+    .cat thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .cat, .cat tbody, .cat tr, .cat tbody th, .cat td { display: block; }
+    .cat tr { padding: 10px 0; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 10px; }
+    .cat tr[hidden] { display: none; }
+    .cat th, .cat td { border: 0; padding: 0; }
+    .cat tbody th { grid-column: 1 / -1; font-size: 1.2rem; padding-bottom: 2px; }
+    .cat td { grid-column: span 2; }
+    .cat td:nth-of-type(1) { grid-column: span 3; }
+    .cat td:nth-of-type(2) { grid-column: span 3; }
+    .cat td::before { content: var(--l); display: block; font: 400 .8125rem/1.4 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); }
+    .cat .n { text-align: left; white-space: normal; }
+    .cat td:nth-of-type(1) { --l: 'Constellation'; } .cat td:nth-of-type(2) { --l: 'Kind'; } .cat td:nth-of-type(3) { --l: 'Distance'; } .cat td:nth-of-type(4) { --l: 'Looks like'; } .cat td:nth-of-type(5) { --l: 'Gives out'; } .cat td.go::before { content: none; }
+    .cat td { padding-bottom: 4px; }
+    .cat .go { grid-column: 1 / -1; padding-top: 0; }
+    .cat .go a { display: inline-block; padding: 8px 0 6px; }
+    .f, .f input, .f select { width: 100%; }
+    .f { flex: 1 1 calc(50% - 10px); min-width: 0; }
+    .f-q { flex-basis: 100%; }
+    .c { flex: 1 1 calc(50% - 10px); }
+  }
+</style>

@@ -11,7 +11,7 @@ export function allStars(): PageStar[] {
   const meta = JSON.parse(readFileSync('public/data/deep/stars-meta.json', 'utf8')) as { fields: string[]; stars: unknown[][] };
   const figures = JSON.parse(readFileSync('public/data/deep/constellations.json', 'utf8')) as { id: string; name: string }[];
   const bin = readFileSync('public/data/deep/stars.bin'), names = new Map(figures.map((f) => [f.id, f.name]));
-  const seen = new Set<string>(['catalogue', 'in']), out: PageStar[] = [];
+  const seen = new Set<string>(['catalogue', 'in', 'table']), out: PageStar[] = [];
   for (const row of meta.stars) {
     const s = Object.fromEntries(meta.fields.map((f, i) => [f, row[i]])) as unknown as Star;
     const constellation = names.get(s.con) ?? '';

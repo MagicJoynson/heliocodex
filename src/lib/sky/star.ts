@@ -93,6 +93,12 @@ export function reading(spect: string | null, bv: number | null, distPc: number)
   return { colour: CLASSES[ORDER[seen]], stage, type: wrong && !/comp/i.test(given) ? '' : type, fromColour: at >= 0 && at !== seen, trusted: false };
 }
 
+/** The class of a star as one letter (O B A F G K M, or D for a white dwarf), from the same reading the star's page uses. Empty when it cannot be told. */
+export function classOf(spect: string | null, bv: number | null, distPc: number): string {
+  const c = reading(spect, bv, distPc).colour;
+  return c === 'a white dwarf' ? 'D' : Object.keys(CLASSES).find((k) => CLASSES[k] === c) ?? '';
+}
+
 export const nf = (n: number, digits = 0) => n.toLocaleString('en-GB', { maximumFractionDigits: digits, minimumFractionDigits: digits });
 /** A figure rounded to two significant digits, so it does not claim more than is known. */
 export function round2(n: number): string {
