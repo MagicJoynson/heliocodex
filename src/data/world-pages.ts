@@ -60,7 +60,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
   },
 
   europa: {
-    lead: 'An ice-covered moon of Jupiter with a salty ocean underneath, holding about twice as much water as all the Earth’s oceans.',
+    lead: 'An ice-covered moon of Jupiter with a salty ocean underneath, thought to hold about twice as much water as all the Earth’s oceans.',
     temperature: { value: '−160 °C', note: 'The warmest it gets, at the equator. The poles are colder.' },
     picture: {
       src: '/img/learn/europa-galileo.jpg', width: 1100, height: 1488,
@@ -69,11 +69,11 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     },
     chapters: [
       { title: 'What it looks like up close', paras: [
-        'Europa is a ball of white ice scored with long brown lines. It is one of the smoothest solid bodies in the Solar System, with no mountains and very few craters. Rocks from space must have hit it as often as they hit its neighbours, so something keeps wiping the surface clean. Counting the few craters that are there gives an age for the surface of somewhere between 40 and 90 million years: young, for a world.',
+        'Europa is a ball of white ice scored with long brown lines. It is one of the smoothest solid bodies in the Solar System: NASA describes a surface with no large craters, tall cliffs or mountains. It is not flat, though. Some of the cracks have built up into ridges hundreds of metres tall, and in places the ice is broken into jumbled blocks. Rocks from space must have hit it as often as they hit its neighbours, so something keeps wiping the surface clean. Counting the few craters that are there gives an age for the surface of somewhere between 40 and 90 million years: young, for a world.',
         'Close up, the lines are ridges and cracks, often in pairs, that run for hundreds of kilometres. In places the ice has broken into rafts that have shifted and frozen again in new positions, like pack ice on a polar sea. The brown colour is thought to come from salts and sulphur compounds brought up from below and darkened by Jupiter’s radiation.',
       ] },
       { title: 'What it is made of', paras: [
-        'Europa is 3,122 km across, a little smaller than our Moon. Inside is rock round a metal core. Outside is a shell of ice, and under the ice, almost certainly, an ocean of salty water about a hundred kilometres deep. It holds about twice as much water as all the Earth’s oceans.',
+        'Europa is 3,122 km across, a little smaller than our Moon. Inside is rock round a metal core. Outside is a shell of ice, and under the ice, almost certainly, an ocean of salty water. NASA’s estimate is between 60 and 150 km deep, under an ice shell thought to be 15 to 25 km thick, and neither figure is firm. Taking the middle of the range, it would hold about twice as much water as all the Earth’s oceans.',
         'The best evidence came from the Galileo spacecraft in the late 1990s. As Europa moves through Jupiter’s magnetic field, it makes a magnetic field of its own that switches back and forth. That is what a layer of salty, electrically conducting water would do, and it fits nothing else as well.',
         'In 2023 the Webb telescope found carbon dioxide frozen into the surface in a broken-up region called Tara Regio. The way it is spread out suggests that the carbon came up from the ocean.',
       ] },
