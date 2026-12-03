@@ -154,7 +154,7 @@ const lum = (l: number) => (l >= 100 ? Math.round(l).toLocaleString('en-GB') : l
   .cat tbody th a:hover, .cat tbody th a:focus-visible { color: var(--accent); border-bottom-color: var(--accent); }
   .cat td { color: var(--ink-soft); }
   .cat :global(.go) { white-space: nowrap; }
-  .cat :global(.go a) { font: 400 .8125rem/1.2 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(255,179,71,.5); padding-bottom: 2px; }
+  .cat :global(.go a) { display: inline-flex; align-items: center; min-height: 24px; font: 400 .8125rem/1.2 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(255,179,71,.5); padding-bottom: 2px; }
   .cat tr[hidden] { display: none; }
   .cat-none { font: 300 1.1rem/1.5 var(--r-serif); color: var(--ink-soft); margin: 1.2rem 0; }
   .cat-none[hidden] { display: none; }
