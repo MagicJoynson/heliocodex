@@ -71,7 +71,7 @@ import { groups } from '../lib/nav';
     <section class="threshold" id="threshold">
       <div class="th-top">
       <h1 class="name">Fly the real Solar System</h1>
-      <p class="line">The Sun and its worlds at their true distances. Click any planet or moon to visit it, then keep going, past the stars, out to the oldest light there is.</p>
+      <p class="line">The Sun and its worlds at their true distances. <span class="fine-only">Click</span><span class="coarse-only">Tap</span> any planet or moon to visit it, then keep going, past the stars, out to the oldest light there is.</p>
       </div>
       <button class="aperture" id="enter" type="button" aria-label="Enter">
         <svg viewBox="0 0 200 200" aria-hidden="true">
@@ -474,7 +474,8 @@ import { groups } from '../lib/nav';
               if (cr) {
                 const name = world?.focus.name ?? r.target;
                 const fromSun = world ? Math.hypot(...world.mapState().cam) : 0;
-                if (prevMode !== 'cruise' || $('eta-n').textContent !== cap(name)) { $('eta-n').textContent = cap(name); wayLast = fromSun; wayMin = Infinity; $('eta-w').textContent = ''; }
+                const shown = name === 'Rigil Kentaurus' ? 'Rigil Kentaurus (Alpha Centauri)' : cap(name);
+                if (prevMode !== 'cruise' || $('eta-n').textContent !== shown) { $('eta-n').textContent = shown; wayLast = fromSun; wayMin = Infinity; $('eta-w').textContent = ''; }
                 // the distance left along the route. It is held still while the view turns (nothing is moving yet), and never shown rising:
                 // the route is measured in steps, which can wobble by a hair
                 const secs = r.secsLeft, left = r.toGo ?? r.dist, togo = (wayMin = r.turning && wayMin < Infinity ? wayMin : Math.min(wayMin, left));
