@@ -9,6 +9,7 @@ import { keplerPosition } from './kepler';
 import { landmarks } from './landmarks';
 import { bodyMarks, landmarkMarks, layout, readLength, RULES, spread, TOP } from './ruler';
 import { positionAU } from '../../orbit';
+import { NEXT, nextFor } from '../margin/next';
 import { chainFor, LADDER, pick, PLACE_NAMES, type MarginData } from '../margin/pick';
 import { places } from './places';
 import { LY_PER_PC, R, R0_PC, armAngle, clusters, dotPath, groupGalaxies, limits, milkyWay, modelOnPage, nearStars, onPage, placeLabels, skyStars, webGalaxies } from './deep';
@@ -494,3 +495,31 @@ test('the charts beyond: dots outside the frame are not drawn, and no two names 
 
 console.log(failed.length ? `\n${failed.length} failed` : '\nall passed');
 if (failed.length) throw new Error(`${failed.length} atlas tests failed`);
+
+// ---- "where to next" (margin/next.ts)
+test('where to next: every suggested place exists and is not the place it is suggested from', () => {
+  const known = new Set([...allBodies.map((b) => b.id), ...LADDER]);
+  for (const [from, list] of Object.entries(NEXT)) {
+    assert.ok(known.has(from), `${from} is not a body or a scale place`);
+    assert.ok(list.length >= 1, `${from} has no suggestions`);
+    for (const n of list) {
+      assert.ok(known.has(n.target), `${from}: ${n.target} is not a body or a scale place`);
+      assert.ok(n.target !== from, `${from} suggests itself`);
+      assert.ok(n.why.length > 20 && !n.why.includes('!'), `${from} -> ${n.target}: the reason is missing or shouts`);
+    }
+  }
+});
+
+test('where to next: the nearest subject with a list wins, and the visitor is never sent where they already are', () => {
+  const all = () => true;
+  const overIo = nextFor(chainFor({ near: 'io', band: 'orbit', km: 500 }, whoIs), 'io', all);
+  assert.ok(overIo.length >= 2 && overIo.every((n) => n.target !== 'io'));
+  assert.ok(overIo.some((n) => n.target === 'europa'));
+  // a moon with no list of its own falls back to its planet's
+  const overAmalthea = nextFor(['amalthea', 'jupiter', 'sun', 'solar-system'], 'amalthea', all);
+  assert.ok(overAmalthea.some((n) => n.target === 'europa'));
+  // places the 3D view cannot place are left out
+  assert.equal(nextFor(['jupiter'], 'jupiter', () => false).length, 0);
+  assert.ok(nextFor(['jupiter'], 'europa', all).every((n) => n.target !== 'europa'));
+  assert.equal(nextFor(['nowhere'], 'nowhere', all).length, 0);
+});

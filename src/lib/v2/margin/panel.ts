@@ -10,6 +10,7 @@ import { fmtKm } from '../atlas/chart';
 import { fmtAu } from '../atlas/sun';
 import { LIGHT_YEAR_M, RULES, TOP } from '../atlas/ruler';
 import { places, placeById } from '../atlas/places';
+import { nextFor } from './next';
 import { pick, PLACE_NAMES, type MarginData, type MFact, type MLesson, type MTerm } from './pick';
 
 type Kids = (Node | string | null | undefined | false)[];
@@ -135,6 +136,9 @@ export function mountMargin(engine: Engine): void {
       kids.push(el('p', { class: 'm-what' }, `The nearest world is ${theName(near.id)}.`), el('div', { class: 'm-acts' }, flyButton(near.id, `Go to ${theName(near.id)}`)));
     }
     if (meet) kids.push(el('p', { class: 'm-what' }, `You are at ${meet[0]}.`), el('div', { class: 'm-acts' }, el('a', { class: 'm-act', href: `/stars/${meet[1]}`, target: '_blank', rel: 'noopener' }, `Meet ${meet[0]}`)));
+    const ahead = nextFor(got.chain, ctx.near, (id) => engine.canFlyTo(id));
+    if (ahead.length) kids.push(el('h3', null, 'Where to next'), el('ul', { class: 'm-next' }, ...ahead.map((n) => el('li', null,
+      el('p', { class: 'm-title' }, theName(n.target).replace(/^the /, 'The ')), el('p', null, n.why), el('div', { class: 'm-acts' }, flyButton(n.target, 'Fly there'))))));
     kids.push(el('h3', null, 'Worth knowing'));
     kids.push(got.facts.length ? el('ul', null, ...got.facts.map(factItem)) : el('p', { class: 'm-none' }, 'Nothing has been written about this place yet.'));
     if (got.wider.length) kids.push(el('h3', null, b ? 'And round about' : 'Nearby'), el('ul', null, ...got.wider.map(factItem)));
