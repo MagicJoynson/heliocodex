@@ -125,7 +125,7 @@ export function createJourney(canvas: HTMLCanvasElement, haze: HTMLElement, worl
   const endAlt = o.handoverAlt;
   // the worlds whose opening words sit on the left: the planet starts a little right of centre so the name is not printed across it
   const SHIFTED: Record<string, [number, number]> = { mars: [0.22, 0.72], earth: [0.2, 0.74], jupiter: [0.2, 0.7], mercury: [0.25, 0.7] };
-  let clock = performance.now(), tSim = 0, shifted = 0, zoomed = 1;
+  let clock = performance.now(), tSim = 0, shifted = 0, shiftedY = 0, zoomed = 1;
   function frame(now: number) {
     const dt = Math.min((now - clock) / 1000, 0.1);
     clock = now;
@@ -217,10 +217,23 @@ export function createJourney(canvas: HTMLCanvasElement, haze: HTMLElement, worl
       {
         const W = innerWidth, H = innerHeight, fr = SHIFTED[document.body.dataset.world ?? ''];
         const k = fr && !small && W >= 981 && W > H * 1.2 ? 1 - ease(clamp01(p / 0.12)) : 0;
-        const sh = fr ? W * fr[0] * k : 0, zm = fr ? 1 - (1 - fr[1]) * k : 1;
-        if (Math.abs(sh - shifted) > 0.25 || Math.abs(zm - zoomed) > 0.002) {
-          shifted = sh; zoomed = zm; camA.zoom = zm;
-          if (sh === 0) camA.clearViewOffset(); else camA.setViewOffset(W, H, -sh, 0, W, H);
+        let sh = fr ? W * fr[0] * k : 0, zm = fr ? 1 - (1 - fr[1]) * k : 1, sy = 0;
+        // on a phone the planet starts as a whole disc in the space above the words, not behind them, and eases to full size as the fall begins
+        if (small && H > W * 1.1) {
+          const kp = 1 - ease(clamp01(p / 0.12));
+          if (kp > 0) {
+            const kick = document.querySelector<HTMLElement>('.beat[data-p="0"] .kicker');
+            const top = 62, bottom = (kick ? kick.getBoundingClientRect().top + scrollY : H * 0.4) - 14;
+            const D = Math.max(80, Math.min(bottom - top, W * 0.78)), cy = top + Math.max(0, bottom - top - D) / 2 + D / 2;
+            const r1 = (H / 2) * Math.tan(Math.asin(1 / (1 + o.startAltRadii))) / Math.tan(THREE.MathUtils.degToRad(camA.fov / 2));
+            const ext = document.body.dataset.world === 'saturn' ? 2.35 : 1; // Saturn's rings reach well beyond the globe
+            const z0 = Math.min(1, (D / 2) / (r1 * ext));
+            zm = 1 - (1 - z0) * kp; sy = (H / 2 - cy) * kp;
+          }
+        }
+        if (Math.abs(sh - shifted) > 0.25 || Math.abs(sy - shiftedY) > 0.25 || Math.abs(zm - zoomed) > 0.002) {
+          shifted = sh; shiftedY = sy; zoomed = zm; camA.zoom = zm;
+          if (sh === 0 && sy === 0) camA.clearViewOffset(); else camA.setViewOffset(W, H, -sh, sy, W, H);
           camA.updateProjectionMatrix();
         }
       }
