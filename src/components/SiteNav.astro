@@ -1,5 +1,5 @@
 ---
-// The main navigation: four headings chosen from what the site is for, each opening the pages under it.
+// The main navigation: five headings chosen from what the site is for, each opening the pages under it.
 // Used by every header: ordinary pages and the planet pages.
 import { groups } from '../lib/nav';
 interface Props { path: string }
@@ -8,16 +8,14 @@ import '../styles/header.css';
 ---
 <nav class="site-nav" aria-label="Main">
   {groups.map((g) => {
-    // the 3D view has its own item, so it does not also light up the Solar System heading
-    const here = g.sections.some((x) => x.href !== '/explore' && x.match(path)) || path === g.href;
+    const here = g.sections.some((x) => x.match(path)) || path === g.href;
     return (
       <div class="nav-item">
-        <a class="nav-top" href={g.href} aria-current={here ? 'page' : undefined}>{g.name}</a>
+        <a class={g.id === 'explore' ? 'nav-top nav-3d' : 'nav-top'} href={g.href} aria-current={here ? 'page' : undefined}>{g.name}</a>
         <div class="nav-panel">
           {g.sections.map((x) => <a href={x.href} data-outline={x.outline ? '' : undefined}><b>{x.label}</b><span>{x.about}</span></a>)}
         </div>
       </div>
     );
   })}
-  <div class="nav-item"><a class="nav-top nav-3d" href="/explore" aria-current={path.startsWith('/explore') ? 'page' : undefined}>Explore in 3D</a></div>
 </nav>

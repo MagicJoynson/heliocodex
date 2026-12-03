@@ -1,12 +1,13 @@
 /** The one list of sections, used by every header on the site: ordinary pages, the planet pages and the 3D view. */
 import { SHOW_OUTLINES } from './site';
-export type Group = 'system' | 'sky' | 'learn' | 'ref';
+export type Group = 'explore' | 'system' | 'sky' | 'learn' | 'ref';
 export interface Section { href: string; label: string; about: string; group: Group; match: (path: string) => boolean; outline?: boolean }
 const PLANETS = /^\/(sun|mercury|venus|earth|mars|jupiter|saturn|uranus|neptune)$/;
 export const sections: Section[] = [
-  { href: '/worlds', group: 'system', label: 'The Solar System', about: 'Every planet, moon and small world, by distance from the Sun', match: (p) => p.startsWith('/worlds') || PLANETS.test(p) },
-  { href: '/explore', group: 'system', label: 'Explore in 3D', about: 'The Sun and its worlds at their true size and distance', match: (p) => p.startsWith('/explore') },
-  { href: '/atlas', group: 'system', label: 'The Atlas', about: 'Charts of everything, drawn to scale, from the planets to the cosmic web', match: (p) => p.startsWith('/atlas') },
+  { href: '/worlds', group: 'system', label: 'The Solar System', about: 'Every planet, moon and small world, by distance from the Sun', match: (p) => (p.startsWith('/worlds') && !p.startsWith('/worlds/catalogue')) || PLANETS.test(p) },
+  { href: '/worlds/catalogue', group: 'system', label: 'Catalogue of worlds', about: 'Every world in one table: filter by kind, size, orbit and when it was found', match: (p) => p.startsWith('/worlds/catalogue') },
+  { href: '/explore', group: 'explore', label: 'Explore in 3D', about: 'The Sun and its worlds at their true size and distance', match: (p) => p.startsWith('/explore') },
+  { href: '/atlas', group: 'explore', label: 'The Atlas', about: 'Charts of everything, drawn to scale, from the planets to the cosmic web', match: (p) => p.startsWith('/atlas') },
   { href: '/sky', group: 'sky', label: 'Tonight’s sky', about: 'What is above you right now, wherever you are', match: (p) => p.startsWith('/sky') && !p.startsWith('/sky/week') && !p.startsWith('/sky/events') },
   { href: '/sky/week', group: 'sky', label: 'Sky this week', about: 'The Moon, planets and meteor showers over the next seven days, and the eclipses ahead', match: (p) => p.startsWith('/sky/week') },
   { href: '/sky/events', group: 'sky', label: 'Sky events', about: 'Oppositions, close pairings and the Moon’s nearest and farthest, over the next two years', match: (p) => p.startsWith('/sky/events') },
@@ -19,7 +20,7 @@ export const sections: Section[] = [
   { href: '/sources', group: 'ref', label: 'Sources', about: 'Where every figure and picture comes from', match: (p) => p.startsWith('/sources') },
 ];
 
-/** The four top-level headings, each with the page it opens. */
-export const GROUP_NAMES: Record<Group, string> = { system: 'Solar System', sky: 'Sky', learn: 'Learn', ref: 'Reference' };
-export const GROUP_HREF: Record<Group, string> = { system: '/worlds', sky: '/sky', learn: '/learn', ref: '/glossary' };
+/** The five top-level headings, each with the page it opens. */
+export const GROUP_NAMES: Record<Group, string> = { explore: 'Explore', system: 'Solar System', sky: 'Stars and sky', learn: 'Learn', ref: 'Reference' };
+export const GROUP_HREF: Record<Group, string> = { explore: '/explore', system: '/worlds', sky: '/sky', learn: '/learn', ref: '/glossary' };
 export const groups = (Object.keys(GROUP_NAMES) as Group[]).map((g) => ({ id: g, name: GROUP_NAMES[g], href: GROUP_HREF[g], sections: sections.filter((s) => s.group === g && (SHOW_OUTLINES || !s.outline)) }));
