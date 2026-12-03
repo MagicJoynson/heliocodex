@@ -52,3 +52,27 @@ export function lengthText(km: number): string {
   if (m >= 1) return `${show(m)} m`;
   return `${show(m * 1000)} mm`;
 }
+
+export interface Orbit { r: number; circular: number; escape: number; periodS: number }
+/** A circular orbit at `heightKm` above a world with gravity parameter `gm` (km³/s²) and radius `radiusKm`. */
+export function orbit(gm: number, radiusKm: number, heightKm: number): Orbit | null {
+  if (!(gm > 0) || !(radiusKm > 0) || !(heightKm >= 0) || !isFinite(heightKm)) return null;
+  const r = radiusKm + heightKm;
+  return { r, circular: Math.sqrt(gm / r), escape: Math.sqrt((2 * gm) / r), periodS: 2 * Math.PI * Math.sqrt((r * r * r) / gm) };
+}
+
+export const AU_KM = 149_597_870.7;
+export const LY_KM = C * 365.25 * 86_400; // the light-year: light in one Julian year
+/** How long light takes to go `km`, in seconds. */
+export function lightSeconds(km: number): number | null { return km >= 0 && isFinite(km) ? km / C : null; }
+
+/** A time said in the unit that suits it. */
+export function timeText(s: number): string {
+  if (s < 1e-3) return `${show(s * 1e6)} millionths of a second`;
+  if (s < 1) return `${show(s * 1000)} thousandths of a second`;
+  if (s < 120) return `${show(s)} seconds`;
+  if (s < 7200) return `${show(s / 60)} minutes`;
+  if (s < 172_800) return `${show(s / 3600)} hours`;
+  if (s < 86_400 * 730) return `${show(s / 86_400)} days`;
+  return `${show(s / (86_400 * 365.25))} years`;
+}

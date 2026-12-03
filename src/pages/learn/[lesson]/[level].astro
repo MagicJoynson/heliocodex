@@ -55,6 +55,8 @@ const title = (id: string) => lessons.find((l) => l.id === id)!.data.title;
     {figure === 'black-hole-sizes' && <BlackHoleSizes />}
     {figure === 'gravity-calculator' && <Calculator kind="gravity" />}
     {figure === 'horizon-calculator' && <Calculator kind="horizon" />}
+    {figure === 'orbit-calculator' && <Calculator kind="orbit" />}
+    {figure === 'light-calculator' && <Calculator kind="light" />}
 
     <section class="row" id={level}>
       <div class="hang sticks">

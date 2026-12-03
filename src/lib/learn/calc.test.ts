@@ -1,4 +1,4 @@
-import { surfaceGravity, horizon, show, GM } from './calc';
+import { surfaceGravity, horizon, show, GM, orbit, lightSeconds, timeText, AU_KM, LY_KM } from './calc';
 let bad = 0;
 const near = (name: string, got: number, want: number, tol: number) => { if (Math.abs(got - want) > tol * Math.abs(want)) { bad++; console.log(`FAIL ${name}: got ${got}, want ${want}`); } };
 // the table in "What gravity is", the physics level: Earth 9.82, Moon 1.62, Mars 3.73, Sun 274 (m/s²)
@@ -14,4 +14,14 @@ if (!surfaceGravity(1, horizon(GM.earth / GM.sun)!.radiusKm * 0.99)!.light) { ba
 if (surfaceGravity(1, 6371)!.light) { bad++; console.log('FAIL light escapes Earth'); }
 if (surfaceGravity(0, 5) || surfaceGravity(1, -1) || horizon(0) || horizon(NaN)) { bad++; console.log('FAIL bad input'); }
 if (show(9.8) !== '9.8' || show(274.3) !== '274' || show(2.953) !== '2.95' || !show(8.87e-9).includes('10⁻') || show(12698975) !== '1.27 × 10⁷' || show(175972) !== '176,000') { bad++; console.log('FAIL show', show(9.8), show(274.3), show(2.953), show(8.87e-9)); }
+// "Real orbits" in What an orbit is: the Space Station 400 km up at 7.7 km/s in 93 minutes; 35,786 km up at 3.1 km/s in one turn of the Earth; the Moon at 384,400 km from the centre, about 1 km/s
+const iss = orbit(GM.earth, 6371, 400)!; near('ISS v', iss.circular, 7.67, 0.005); near('ISS T', iss.periodS / 60, 92.4, 0.005); near('ISS esc/v', iss.escape / iss.circular, Math.SQRT2, 1e-9);
+const geo = orbit(GM.earth, 6371, 35786)!; near('geo v', geo.circular, 3.07, 0.005); near('geo T', geo.periodS / 3600, 23.93, 0.002);
+near('Moon v', orbit(GM.earth, 0.001, 384400)!.circular, 1.018, 0.005);
+near('surface escape', orbit(GM.earth, 6371, 0)!.escape, 11.19, 0.003);
+if (orbit(GM.earth, 6371, -5) || orbit(0, 5, 5)) { bad++; console.log('FAIL orbit bad input'); }
+// light: the Sun 499 s (8 min 19 s), the Moon 1.28 s, Proxima 4.25 years, 1 light-year is a year
+near('Sun light', lightSeconds(AU_KM)!, 499.0, 0.001); near('Moon light', lightSeconds(384400)!, 1.282, 0.002); near('ly', lightSeconds(LY_KM)! / 86400 / 365.25, 1, 1e-9);
+if (lightSeconds(-1) !== null || lightSeconds(NaN) !== null) { bad++; console.log('FAIL light bad input'); }
+if (timeText(499) !== '8.32 minutes' || timeText(1.282) !== '1.28 seconds' || !timeText(4.25 * 365.25 * 86400).includes('years')) { bad++; console.log('FAIL timeText', timeText(499), timeText(1.282)); }
 console.log(bad ? `${bad} failed` : 'calc: all pass'); process.exit(bad ? 1 : 0);

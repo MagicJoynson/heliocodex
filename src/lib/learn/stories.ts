@@ -11,6 +11,8 @@ export const LEVEL_FIGURES: Record<string, string> = {
   'what-a-black-hole-is/how-it-works': 'black-hole-sizes',
   'what-a-black-hole-is/the-physics': 'horizon-calculator',
   'what-gravity-is/the-physics': 'gravity-calculator',
+  'what-an-orbit-is/how-it-works': 'orbit-calculator',
+  'how-big-is-space/how-it-works': 'light-calculator',
 };
 
 /** The pictures for a lesson, fetched only when its page is open. One file in ./scenes for each lesson, named after it. */

@@ -1,8 +1,8 @@
 ---
 // A sum the reader can work: surface gravity from a mass and a radius, or the size of a black hole from a mass.
 // The sums are in src/lib/learn/calc.ts and match the worked figures in the lesson text below.
-import { GM } from '../../lib/learn/calc';
-interface Props { kind: 'gravity' | 'horizon' }
+import { GM, AU_KM, LY_KM } from '../../lib/learn/calc';
+interface Props { kind: 'gravity' | 'horizon' | 'orbit' | 'light' }
 const { kind } = Astro.props;
 const E = GM.earth, R = { earth: 6371.0, moon: 1737.4, mars: 3389.5, jupiter: 69911, sun: 695700 };
 const earths = (gm: number) => gm / E;
@@ -21,59 +21,124 @@ const horizon = [
   { name: 'Sagittarius A*', a: 4.3e6 },
   { name: 'M87*', a: 6.5e9 },
 ];
-const presets = kind === 'gravity' ? gravity : horizon;
+const worlds = [
+  { name: 'The Earth', gm: GM.earth, r: R.earth },
+  { name: 'The Moon', gm: GM.moon, r: R.moon },
+  { name: 'Mars', gm: GM.mars, r: R.mars },
+  { name: 'Jupiter', gm: GM.jupiter, r: R.jupiter },
+];
+const heights = [{ name: 'Space Station, 400 km', km: 400 }, { name: 'Weather satellite, 35,786 km', km: 35786 }, { name: 'Just above the ground', km: 0 }];
+const distances = [
+  { name: 'Across the Earth', km: 12742 }, { name: 'To the Moon', km: 384400 }, { name: 'To the Sun', km: AU_KM }, { name: 'To Neptune', km: 30.07 * AU_KM },
+  { name: 'To the nearest star', km: 4.25 * LY_KM }, { name: 'To the middle of the Milky Way', km: 26700 * LY_KM }, { name: 'To Andromeda', km: 2.5e6 * LY_KM },
+];
+const presets = kind === 'gravity' ? gravity : kind === 'horizon' ? horizon : kind === 'orbit' ? worlds : distances;
+const notes = {
+  gravity: 'Choose a world, or type a mass and a radius of your own.',
+  horizon: 'Choose a mass, or type your own, and see how small it would have to be crushed.',
+  orbit: 'Choose a world and a height, or type your own height, and see how fast a circular orbit goes.',
+  light: 'Choose a distance, or type your own, and see how long its light takes to arrive.',
+};
+const caps = {
+  gravity: 'Gravity at the surface is g = GM/R², and the speed to escape is √(2GM/R). The Earth is 1 Earth mass; the Sun is about 333,000.',
+  horizon: 'The radius of the horizon is 2GM/c². The average density is the mass over the volume of that sphere.',
+  orbit: 'A circular orbit at distance r from the centre goes at √(GM/r) and takes 2π√(r³/GM). The speed to escape is 1.41 times that. Height is measured from the surface, so r is the radius plus the height.',
+  light: 'Light goes 299,792 km every second. A light year is the distance it covers in a year, 9.461 million million km, and an au is 149.6 million km.',
+};
 ---
 <section class="works calc" data-calc={kind} aria-labelledby={`calc-${kind}`}>
   <div>
     <h2 id={`calc-${kind}`}>Try it</h2>
-    <p class="note">{kind === 'gravity' ? 'Choose a world, or type a mass and a radius of your own.' : 'Choose a mass, or type your own, and see how small it would have to be crushed.'}</p>
+    <p class="note">{notes[kind]}</p>
   </div>
   <div class="calc-body">
     <div class="works-presets">
-      {presets.map((p) => <button type="button" data-a={p.a} data-b={'b' in p ? p.b : undefined} aria-pressed="false">{p.name}</button>)}
+      {presets.map((p: any) => <button type="button" data-a={p.a ?? p.gm ?? p.km} data-b={p.b ?? p.r} aria-pressed="false">{p.name}</button>)}
     </div>
+    {kind === 'orbit' && (
+      <div class="works-presets" aria-label="Heights">
+        {heights.map((h) => <button type="button" data-height={h.km} aria-pressed="false">{h.name}</button>)}
+      </div>
+    )}
     <div class="calc-fields">
       {kind === 'gravity' ? (
         <>
           <label>Mass <input type="number" inputmode="decimal" step="any" min="0" data-field="a" /> <span>Earths</span></label>
           <label>Radius <input type="number" inputmode="decimal" step="any" min="0" data-field="b" /> <span>km</span></label>
         </>
-      ) : (
+      ) : kind === 'horizon' ? (
         <label>Mass <input type="number" inputmode="decimal" step="any" min="0" data-field="a" /> <span>Suns</span></label>
+      ) : kind === 'orbit' ? (
+        <label>Height above the surface <input type="number" inputmode="decimal" step="any" min="0" data-field="h" /> <span>km</span></label>
+      ) : (
+        <>
+          <label>Distance <input type="number" inputmode="decimal" step="any" min="0" data-field="a" /></label>
+          <label>in <select data-field="unit"><option value="1">kilometres</option><option value={AU_KM}>au</option><option value={LY_KM}>light years</option></select></label>
+        </>
       )}
     </div>
     <div role="status" aria-live="polite"><dl class="calc-out"></dl><p class="cap" data-warn hidden></p></div>
-    <p class="cap">{kind === 'gravity' ? 'Gravity at the surface is g = GM/R², and the speed to escape is √(2GM/R). The Earth is 1 Earth mass; the Sun is about 333,000.' : 'The radius of the horizon is 2GM/c². The average density is the mass over the volume of that sphere.'}</p>
+    <p class="cap">{caps[kind]}</p>
   </div>
 </section>
 
 <script>
-  import { surfaceGravity, horizon, lengthText, show } from '../../lib/learn/calc';
+  import { surfaceGravity, horizon, orbit, lightSeconds, timeText, lengthText, show, AU_KM, LY_KM } from '../../lib/learn/calc';
 
   for (const host of document.querySelectorAll<HTMLElement>('[data-calc]')) {
     const kind = host.dataset.calc, out = host.querySelector<HTMLElement>('.calc-out')!, warn = host.querySelector<HTMLElement>('[data-warn]')!;
-    const fa = host.querySelector<HTMLInputElement>('[data-field="a"]')!, fb = host.querySelector<HTMLInputElement>('[data-field="b"]');
+    const field = (n: string) => host.querySelector<HTMLInputElement>(`[data-field="${n}"]`);
+    const fa = field('a'), fb = field('b'), fh = field('h'), unit = host.querySelector<HTMLSelectElement>('select[data-field="unit"]');
     const buttons = [...host.querySelectorAll<HTMLButtonElement>('button[data-a]')];
+    const heights = [...host.querySelectorAll<HTMLButtonElement>('button[data-height]')];
     const row = (k: string, v: string) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
+    const ask = (t: string) => { out.innerHTML = row('Result', t); };
+    const world = { gm: 0, r: 0 }; // the chosen world, for the orbit calculator
     function work(): void {
       warn.hidden = true;
       let html = '';
       if (kind === 'gravity') {
-        const r = surfaceGravity(Number(fa.value), Number(fb!.value));
-        if (!r) { out.innerHTML = row('Result', 'Type a mass and a radius above zero.'); return; }
+        const r = surfaceGravity(Number(fa!.value), Number(fb!.value));
+        if (!r) return ask('Type a mass and a radius above zero.');
         html = row('Gravity at the surface', `${show(r.g)} m/s²`) + row('Compared with the Earth', `${show(r.times)} ×`) + row('Speed to escape', `${show(r.escape)} km/s`) + row('Someone who weighs 70 kg on Earth', `${show(70 * r.times)} kg`);
         if (r.light) { warn.textContent = 'The speed to escape is the speed of light or more: this is no bigger than a black hole of the same mass. Nothing, not even light, gets out.'; warn.hidden = false; }
-      } else {
-        const r = horizon(Number(fa.value));
-        if (!r) { out.innerHTML = row('Result', 'Type a mass above zero.'); return; }
+      } else if (kind === 'horizon') {
+        const r = horizon(Number(fa!.value));
+        if (!r) return ask('Type a mass above zero.');
         html = row('Radius of the horizon', lengthText(r.radiusKm)) + row('Width, twice that', lengthText(r.widthKm)) + row('Average density inside', `${show(r.densityKgM3)} kg/m³`);
+      } else if (kind === 'orbit') {
+        const r = fh!.value === '' ? null : orbit(world.gm, world.r, Number(fh!.value));
+        if (Number(fh!.value) > 1e12) return ask('Type a height under a trillion kilometres.');
+        if (!r) return ask('Type a height of zero or more.');
+        html = row('Distance from the centre', `${show(r.r, 4)} km`) + row('Speed of a circular orbit', `${show(r.circular)} km/s`) + row('Speed to escape from there', `${show(r.escape)} km/s`) + row('Time to go round once', timeText(r.periodS));
+      } else {
+        const t = fa!.value === '' ? null : lightSeconds(Number(fa!.value) * Number(unit!.value));
+        if (Number(fa!.value) * Number(unit!.value) > 5e23) return ask('That is further than the observable universe reaches, about 4 × 10²³ km. Try something smaller.');
+        if (t === null || Number(fa!.value) === 0) return ask('Type a distance above zero.');
+        html = row('Light takes', timeText(t)) + row('The distance in kilometres', `${show(Number(fa!.value) * Number(unit!.value), 4)} km`);
       }
       out.innerHTML = html;
     }
     const close = (x: number, y: number) => Math.abs(x - y) <= 1e-5 * Math.abs(x);
-    const mark = () => buttons.forEach((b) => b.setAttribute('aria-pressed', String(close(Number(b.dataset.a), Number(fa.value)) && (!fb || close(Number(b.dataset.b), Number(fb.value))))));
-    for (const b of buttons) b.addEventListener('click', () => { fa.value = String(Number(Number(b.dataset.a).toPrecision(6))); if (fb) fb.value = b.dataset.b!; mark(); work(); });
-    for (const f of [fa, fb]) f?.addEventListener('input', () => { mark(); work(); });
-    buttons[kind === 'gravity' ? 0 : 1].click();
+    const mark = () => {
+      if (kind === 'orbit') {
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(close(Number(b.dataset.a), world.gm))));
+        heights.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.height) === Number(fh!.value))));
+      } else if (kind === 'light') {
+        const km = Number(fa!.value) * Number(unit!.value);
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(close(Number(b.dataset.a), km))));
+      } else buttons.forEach((b) => b.setAttribute('aria-pressed', String(close(Number(b.dataset.a), Number(fa!.value)) && (!fb || close(Number(b.dataset.b), Number(fb.value))))));
+    };
+    for (const b of buttons) b.addEventListener('click', () => {
+      const v = Number(b.dataset.a);
+      if (kind === 'orbit') { world.gm = v; world.r = Number(b.dataset.b); }
+      else if (kind === 'light') { const u = v < 5e6 ? 1 : v < 0.1 * LY_KM ? AU_KM : LY_KM; unit!.value = String(u); fa!.value = String(Number((v / u).toPrecision(6))); }
+      else { fa!.value = String(Number(v.toPrecision(6))); if (fb) fb.value = b.dataset.b!; }
+      mark(); work();
+    });
+    for (const b of heights) b.addEventListener('click', () => { fh!.value = b.dataset.height!; mark(); work(); });
+    for (const f of [fa, fb, fh, unit]) { f?.addEventListener('input', () => { mark(); work(); }); f?.addEventListener('change', () => { mark(); work(); }); }
+    buttons[kind === 'horizon' ? 1 : kind === 'light' ? 1 : 0].click();
+    if (kind === 'orbit') heights[0].click();
   }
 </script>
