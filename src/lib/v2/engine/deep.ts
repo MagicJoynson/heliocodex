@@ -659,7 +659,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     const flip = !fig && !fixed && (set ? off![0] < 0 : x + w > limit);
     const bx = flip ? x - w + 8 : x;
     if (bx < 6 || ((fig || set) && bx + w > limit)) return false;
-    if (set && (y < 70 || y > view.heightPx - 20)) return false;
+    if (y < (set ? 70 : 128) || (set && y > view.heightPx - 20)) return false; // nothing is named under the header or the scale strip
     // the earlier (more important) one wins, and all keep clear of the panels and captions drawn over the view
     if (!free(bx, y, w)) return false;
     placed.push([bx, y, w]);
