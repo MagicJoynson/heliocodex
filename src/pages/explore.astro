@@ -571,7 +571,7 @@ import { sections } from '../lib/nav';
         import('../lib/v2/margin/panel').then(({ mountMargin }) => mountMargin(world));
         // testing: ?debug exposes the engine to scripts
         if (params.has('debug')) { (window as unknown as { __w: typeof world }).__w = world; body.classList.add('debug'); }
-        // testing: ?t=2017-06-01 sets the clock
+        // ?t=2027-01-01 sets the date (the Sky events links use it, with ?go=<planet>)
         if (params.get('t')) world.setTime(params.get('t'));
       } catch (e) {
         $('status').hidden = true;
