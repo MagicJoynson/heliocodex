@@ -1,0 +1,17 @@
+import { surfaceGravity, horizon, show, GM } from './calc';
+let bad = 0;
+const near = (name: string, got: number, want: number, tol: number) => { if (Math.abs(got - want) > tol * Math.abs(want)) { bad++; console.log(`FAIL ${name}: got ${got}, want ${want}`); } };
+// the table in "What gravity is", the physics level: Earth 9.82, Moon 1.62, Mars 3.73, Sun 274 (m/s²)
+const E = surfaceGravity(1, 6371.0)!; near('Earth g', E.g, 9.82, 0.003); near('Earth x', E.times, 1, 1e-9); near('Earth escape', E.escape, 11.19, 0.003);
+const moon = surfaceGravity(GM.moon / GM.earth, 1737.4)!; near('Moon g', moon.g, 1.62, 0.005); near('Moon x', moon.times, 0.165, 0.01);
+const mars = surfaceGravity(GM.mars / GM.earth, 3389.5)!; near('Mars g', mars.g, 3.73, 0.005); near('Mars x', mars.times, 0.380, 0.01);
+const sun = surfaceGravity(GM.sun / GM.earth, 695_700)!; near('Sun g', sun.g, 274, 0.003); near('Sun x', sun.times, 27.9, 0.005); near('Sun escape', sun.escape, 617.5, 0.003);
+// "The size of the horizon": the Sun 2.953 km, the Earth 8.87 mm
+near('Sun r_s', horizon(1)!.radiusKm, 2.953, 0.001); near('Earth r_s', horizon(GM.earth / GM.sun)!.radiusKm * 1e6, 8.87, 0.002);
+near('Sun width', horizon(1)!.widthKm, 5.906, 0.001);
+// a body of one Earth mass squeezed to its horizon is a black hole: light does not escape
+if (!surfaceGravity(1, horizon(GM.earth / GM.sun)!.radiusKm * 0.99)!.light) { bad++; console.log('FAIL light inside horizon'); }
+if (surfaceGravity(1, 6371)!.light) { bad++; console.log('FAIL light escapes Earth'); }
+if (surfaceGravity(0, 5) || surfaceGravity(1, -1) || horizon(0) || horizon(NaN)) { bad++; console.log('FAIL bad input'); }
+if (show(9.8) !== '9.8' || show(274.3) !== '274' || show(2.953) !== '2.95' || !show(8.87e-9).includes('10⁻') || show(12698975) !== '1.27 × 10⁷' || show(175972) !== '176,000') { bad++; console.log('FAIL show', show(9.8), show(274.3), show(2.953), show(8.87e-9)); }
+console.log(bad ? `${bad} failed` : 'calc: all pass'); process.exit(bad ? 1 : 0);
