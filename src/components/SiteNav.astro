@@ -25,12 +25,13 @@ import '../styles/header.css';
   if (nav) {
     let shut: HTMLElement | null = null;
     const reopen = () => { shut?.removeAttribute('data-dismissed'); shut = null; };
-    nav.addEventListener('keydown', (e) => {
+    document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
-      const item = (e.target as HTMLElement).closest<HTMLElement>('.nav-item');
+      // the heading with focus inside it, else the one under the pointer
+      const item = nav.querySelector<HTMLElement>('.nav-item:focus-within') ?? nav.querySelector<HTMLElement>('.nav-item:hover');
       if (!item) return;
       reopen(); shut = item; item.setAttribute('data-dismissed', '');
-      item.querySelector<HTMLElement>('.nav-top')?.focus();
+      if (item.contains(document.activeElement)) item.querySelector<HTMLElement>('.nav-top')?.focus();
     });
     const moved = (e: Event) => { if (shut && (e.target as HTMLElement).closest('.nav-item') !== shut) reopen(); };
     nav.addEventListener('pointerover', moved);
