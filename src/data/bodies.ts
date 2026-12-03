@@ -339,7 +339,7 @@ export const bodies: Body[] = [
     discovery: 'Known since prehistory',
     tiltDeg: 3.13,
     summary: [
-      'Jupiter is the largest planet by far. It has about two and a half times the mass of all the other planets combined, and more than 1,300 Earths could fit inside it.',
+      'Jupiter is the largest planet by far. It has more than twice the mass of all the other planets combined, and more than 1,300 Earths could fit inside it.',
       'It is a ball of hydrogen and helium with no solid surface. Deeper down, the pressure turns hydrogen into a liquid metal, which is thought to generate its powerful magnetic field.',
     ],
     sections: [

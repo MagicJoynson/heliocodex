@@ -50,4 +50,4 @@ Two things follow. A "red" star gives out most of its light as infrared, and loo
 - *Gravitational waves.* Since 2015, detectors have felt black holes and neutron stars colliding. In August 2017 one such collision was caught both ways, as a wave and then as light.
 - *Cosmic rays.* Fast particles from space strike the air all the time. They carry electric charge, so the magnetism of the galaxy bends their paths and most cannot be traced back to where they began.
 
-Light is no longer quite the only messenger. Ripples in space itself, called gravitational waves, were first picked up in 2015, and ghostly particles called neutrinos reach us from the Sun's core. But they are whispers beside the flood of light.
+Light is the main messenger, not the only one. Ripples in space itself, called gravitational waves, were first picked up in 2015, and ghostly particles called neutrinos reach us from the Sun's core. But they are whispers beside the flood of light.

@@ -6,6 +6,15 @@ import { moonCount, MOONS_AS_OF_TEXT } from '../data/moon-counts';
 import { fmt, daysToYear, hoursToDay } from './format';
 import { ratio, type Cell } from './record';
 
+// the four giants have no ground, so "sunrise to sunrise" would promise a surface that is not there
+const GIANT_DAY_NOTE = 'No ground, so no sunrise as such: this is how long the planet takes to turn once, as NASA lists it.';
+const GIANT_DAY: Record<string, string> = {
+  jupiter: GIANT_DAY_NOTE + ' The cloud tops near the equator turn faster: 9 h 50 min against 9 h 55 min for the interior.',
+  saturn: GIANT_DAY_NOTE,
+  uranus: GIANT_DAY_NOTE + ' It spins backwards.',
+  neptune: GIANT_DAY_NOTE,
+};
+
 /** Temperatures, from the NSSDC fact sheets (Mercury's range from NASA Science's "Mercury facts"): for the giants, the air where its pressure is the same as at sea level here. */
 export const TEMPS: Record<string, { value: string; note: string; short: string; kind: string }> = {
   sun: { value: 'About 5,500 °C', short: 'about 5,500 °C', note: 'At the visible surface. The core is about 15 million °C.', kind: 'visible surface' },
@@ -50,7 +59,7 @@ export function planetCells(world: string): Cell[] {
     { key: 'temperature', label: `Temperature, ${t.kind}`, value: t.value, note: t.note },
     { key: 'mass', label: 'Mass', value: sci(kg), unit: 'kg', note: isEarth ? 'The yardstick for the other planets.' : `${ratio(ph.mass_1e24kg / EARTH.mass_1e24kg, 'the Earth’s')}.` },
     { key: 'orbit', label: 'A year (sidereal)', value: daysToYear(ph.orbit_period_days).split(' ')[0], unit: daysToYear(ph.orbit_period_days).split(' ').slice(1).join(' '), note: isEarth ? 'Once round the Sun against the stars: 365.256 days. The seasons repeat a little sooner, every 365.242 days (the tropical year).' : 'Once round the Sun against the stars, in the Earth’s days or years.' },
-    { key: 'day', label: 'A day', value: hoursToDay(ph.day_hours).split(' ')[0], unit: hoursToDay(ph.day_hours).split(' ').slice(1).join(' '), note: ph.rotation_hours < 0 ? 'Sunrise to sunrise. It spins backwards.' : 'Sunrise to sunrise.' },
+    { key: 'day', label: 'A day', value: hoursToDay(ph.day_hours).split(' ')[0], unit: hoursToDay(ph.day_hours).split(' ').slice(1).join(' '), note: GIANT_DAY[world] ?? (ph.rotation_hours < 0 ? 'Sunrise to sunrise. It spins backwards.' : 'Sunrise to sunrise.') },
     { key: 'density', label: 'Density', value: fmt(ph.density_kgm3 / 1000, 2), unit: 'times water', note: DENSITY_SAYS[world] },
     { key: 'moons', label: 'Moons', value: n === 0 ? 'None' : String(n), note: n === 0 ? undefined : `Known, as of ${MOONS_AS_OF_TEXT}, from NASA JPL.` },
   ];
