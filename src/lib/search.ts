@@ -176,14 +176,29 @@ export function wireSearch(form: HTMLFormElement, btn?: HTMLButtonElement) {
     show(typed.length > 0);
   };
   form.addEventListener('focusout', (e) => { if (e.relatedTarget && e.relatedTarget !== input) show(false); });
-  list.addEventListener('click', (e) => { const li = (e.target as Element).closest<HTMLElement>('li[data-href]'); if (li) location.href = li.dataset.href!; });
+  // On the 3D view a result that can be flown to flies there in place, and the box empties; every other result opens its page.
+  const open = (h: Entry | undefined, href: string) => {
+    if (h?.[5] && location.pathname.startsWith('/explore')) {
+      const flown = !window.dispatchEvent(new CustomEvent('hc-go', { detail: { go: h[5] }, cancelable: true }));
+      if (flown) {
+        input.value = ''; hits = []; at = -1; asked = ''; show(false); input.blur();
+        if (btn) { document.body.classList.remove('finding'); btn.setAttribute('aria-expanded', 'false'); }
+        return;
+      }
+    }
+    location.href = href;
+  };
+  list.addEventListener('click', (e) => { const li = (e.target as Element).closest<HTMLElement>('li[data-href]'); if (li) open(hits[Number(li.id.split('-').pop())], li.dataset.href!); });
   input.addEventListener('focus', () => { loadIndex(); });
   input.addEventListener('input', async () => {
     asked = input.value;
     let all: Entry[] = [];
     try { all = await loadIndex(); } catch { /* offline: Enter still goes to the search page */ }
     if (asked !== input.value) return; // a newer keystroke is already on its way
-    hits = rank(all, input.value); at = hits.length ? 0 : -1; paint();
+    hits = rank(all, input.value);
+    // in the 3D view a place you can fly to comes before a page that would take you out of it (the order within each stays as ranked)
+    if (location.pathname.startsWith('/explore')) hits = [...hits.filter((h) => h[5]), ...hits.filter((h) => !h[5])];
+    at = hits.length ? 0 : -1; paint();
   });
   input.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowDown' && hits.length) { e.preventDefault(); if (list.hidden) show(true); else at = (at + 1) % (hits.length + 1); paint(); }
@@ -194,7 +209,7 @@ export function wireSearch(form: HTMLFormElement, btn?: HTMLButtonElement) {
       else if (btn && document.body.classList.contains('finding')) { document.body.classList.remove('finding'); btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
     }
   });
-  form.addEventListener('submit', (e) => { if (!list.hidden && at >= 0 && hits[at]) { e.preventDefault(); location.href = hits[at][2]; } else if (!list.hidden && at === hits.length && hits.length) { e.preventDefault(); location.href = `/search?q=${encodeURIComponent(input.value.trim())}`; } });
+  form.addEventListener('submit', (e) => { if (!list.hidden && at >= 0 && hits[at]) { e.preventDefault(); open(hits[at], hits[at][2]); } else if (!list.hidden && at === hits.length && hits.length) { e.preventDefault(); location.href = `/search?q=${encodeURIComponent(input.value.trim())}`; } });
   document.addEventListener('click', (e) => { if (!form.contains(e.target as Node) && e.target !== btn) show(false); });
   if (!btn) return;
   document.addEventListener('keydown', (e) => {
