@@ -5,6 +5,7 @@
 import Reading from '../../layouts/Reading.astro';
 import { upcoming } from '../../lib/sky/upcoming';
 import type { Item } from '../../lib/sky/calendar';
+import { see3d } from '../../lib/sky/see3d';
 
 const start = new Date(Date.now() - 2 * 86400000), end = new Date(start.getTime() + 2 * 365.25 * 86400000);
 const all = upcoming(start, end);
@@ -38,6 +39,7 @@ const built = start.toISOString();
         <time class="ev-next-when" id="ev-next-when" datetime={first.at.toISOString()}><b>{day(first.at)}</b> <span>{clock(first.at)}</span></time>
         <p class="ev-next-why" id="ev-next-why">{first.text}</p>
         {first.figure && <p class="fig" id="ev-next-fig">{first.figure}</p>}
+        <p class="see3d" id="ev-next-3d" hidden><a href="/explore"></a></p>
         <p class="ev-tz" id="ev-tz">Times are in Universal Time (UT); your own clock comes first where your browser knows it.</p>
       </div>
     )}
@@ -60,6 +62,7 @@ const built = start.toISOString();
                 <h3>{e.title}</h3>
                 <p>{e.text}</p>
                 {e.figure && <p class="fig">{e.figure}</p>}
+                {(() => { const v = see3d(e.title, e.at); return v ? <p class="see3d"><a href={v.href}>See {v.planet} in 3D on this date</a></p> : null; })()}
               </div>
             </li>
           ))}
@@ -120,6 +123,8 @@ const built = start.toISOString();
     const w = box.querySelector('#ev-next-when'), t = nx.querySelector('.when');
     w.replaceChildren(...[...t.children].map((c) => c.cloneNode(true)));
     w.dateTime = t.dateTime;
+    const l3 = nx.querySelector('.see3d a'), b3 = box.querySelector('#ev-next-3d');
+    if (b3) { if (l3) { b3.querySelector('a').href = l3.href; b3.querySelector('a').textContent = l3.textContent; b3.hidden = false; } else b3.hidden = true; }
     const z = box.querySelector('#ev-tz'); if (z) z.textContent = t.querySelector('.ut') ? 'Shown on your own clock, with Universal Time (UT) underneath.' : 'Times are in Universal Time (UT).';
   } else if (box) box.hidden = true;
   document.querySelectorAll('.mn').forEach((m) => {
@@ -145,6 +150,10 @@ const built = start.toISOString();
   .ev-next-when .ut { display: inline-block; text-transform: none; letter-spacing: .03em; opacity: .75; }
   .ev-next-why { font: 300 1.2rem/1.6 var(--r-serif); color: var(--ink-soft); margin: .9rem 0 0; max-width: 38rem; }
   .ev-next .fig { font: 400 .875rem/1.5 var(--r-mono); letter-spacing: .04em; color: var(--accent); margin: .6rem 0 0; }
+  .see3d[hidden] { display: none; }
+  .evi p.see3d, .ev-next .see3d { font: 400 .8125rem/1.5 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; margin: .7rem 0 0; }
+  .see3d a { display: inline-block; padding: .35rem 0; color: var(--accent); text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+  .see3d a:hover, .see3d a:focus-visible { color: var(--ink); }
   .ev-tz { font: 400 .8125rem/1.5 var(--r-mono); letter-spacing: .03em; color: var(--ink-faint); margin: 1.1rem 0 0; }
   .evi-eclipse h3::before { background: #ece7dc; }
   .ev-month[hidden] { display: none !important; }

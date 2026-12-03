@@ -657,6 +657,9 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     if (fig) x -= w / 2;
     // a name that would run past the right edge sits to the left of its dot instead; one that cannot fit either way is left out
     const flip = !fig && !fixed && (set ? off![0] < 0 : x + w > limit);
+    // a world right at the edge sits under the Codex tab's strip, where the view is cut off: its name moves in to end at that strip, and loses its ring
+    const nudge = flip && !set && x + 8 > limit ? x + 8 - limit : 0;
+    x -= nudge;
     const bx = flip ? x - w + 8 : x;
     if (bx < 6 || ((fig || set) && bx + w > limit)) return false;
     if (y < (set ? 70 : 128) || (set && y > view.heightPx - 20)) return false; // nothing is named under the header or the scale strip
@@ -674,11 +677,11 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     el.style.cursor = go ? 'pointer' : '';
     el.style.padding = fig ? (go ? '7px 8px' : '0') : flip ? (go ? '7px 12px 7px 8px' : '0 12px 0 0') : (go ? '7px 8px 7px 12px' : '0 0 0 12px');
     el.style.display = '';
-    const sig = `${kind}|${flip ? 1 : 0}|${set ? 1 : 0}`;
+    const sig = `${kind}|${flip ? 1 : 0}|${set || nudge ? 1 : 0}`;
     if (el.dataset.sig !== sig) {
       // a constellation is an area, not a point: no ring, and a cooler, spaced-out name
       el.style.backgroundImage = fig ? 'none' : flip ? ringBgR : ringBg;
-      el.style.backgroundSize = set ? '0 0' : '';
+      el.style.backgroundSize = set || nudge ? '0 0' : '';
       el.style.color = fig ? 'rgba(160,185,215,.7)' : 'rgba(236,231,220,.72)';
       el.style.letterSpacing = fig ? '.22em' : '.08em';
       el.style.textTransform = fig ? 'uppercase' : 'none';
