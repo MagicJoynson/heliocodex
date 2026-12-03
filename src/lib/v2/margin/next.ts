@@ -52,7 +52,7 @@ export const NEXT: Record<string, Next[]> = {
   ],
   europa: [
     { target: 'ganymede', why: 'The largest moon in the Solar System, next out from Europa.' },
-    { target: 'io', why: 'The moon closer in, kept molten by tides.' },
+    { target: 'io', why: 'The moon closer in, kept hot by tides.' },
     { target: 'jupiter', why: 'The giant they all circle.' },
   ],
   ganymede: [
@@ -80,7 +80,7 @@ export const NEXT: Record<string, Next[]> = {
   ],
   uranus: [
     { target: 'miranda', why: 'A small moon with a patchwork of very different landscapes.' },
-    { target: 'neptune', why: 'The last planet, found by sums before it was seen.' },
+    { target: 'neptune', why: 'The last planet, located by calculation before it was recognised.' },
   ],
   neptune: [
     { target: 'triton', why: 'A large moon that goes round Neptune backwards, probably a captured Kuiper belt world.' },
@@ -92,7 +92,7 @@ export const NEXT: Record<string, Next[]> = {
   ],
   pluto: [
     { target: 'charon', why: 'So large beside Pluto that the two circle a point in the space between them.' },
-    { target: 'neptune', why: 'The planet Pluto keeps time with, going round twice for every three of its orbits.' },
+    { target: 'neptune', why: 'Pluto goes round the Sun twice for every three of Neptune’s orbits.' },
   ],
   charon: [
     { target: 'pluto', why: 'The dwarf planet Charon is locked face to face with.' },
