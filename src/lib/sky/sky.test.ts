@@ -155,5 +155,19 @@ test('Week: local midnight survives the clocks changing (London, 26 Oct 2025, 25
 test('Week: Moon lit fraction near 0 at new Moon and near 1 at full', () => {
   near(moonLit(at('2025-11-20T06:47:00Z')).lit, 0, 0.01, 'new'); near(moonLit(at('2025-12-04T23:14:00Z')).lit, 1, 0.01, 'full');
 });
+import { glance } from './glance';
+const hm = (d: Date) => d.toISOString().slice(11, 16);
+test('Glance: London on the night of the new Moon (9 Dec 2026) is dark and moonless', () => {
+  const g = glance(new Date('2026-12-09T12:00:00Z'), 51.5, -0.12, hm);
+  if (g.tier !== 'dark' || g.moonlessHours < 3 || g.moon.lit > 0.05) throw new Error(JSON.stringify({ t: g.tier, h: g.moonlessHours, lit: g.moon.lit }));
+});
+test('Glance: London on the night of the full Moon (23 Dec 2026) is a Moon night', () => {
+  const g = glance(new Date('2026-12-23T12:00:00Z'), 51.5, -0.12, hm);
+  if (g.tier !== 'bright' || g.moon.lit < 0.95) throw new Error(JSON.stringify({ t: g.tier, h: g.moonlessHours, lit: g.moon.lit }));
+});
+test('Glance: Tromso at midsummer does not get dark', () => {
+  const g = glance(new Date('2026-06-21T12:00:00Z'), 69.65, 18.96, hm);
+  if (g.dark || g.tier !== 'light' || g.planets.length) throw new Error(JSON.stringify(g.tier));
+});
 console.log(failed.length ? `\n${failed.length} failed` : '\nall passed');
 if (failed.length) throw new Error(`${failed.length} sky tests failed`);

@@ -36,8 +36,8 @@ export function show(n: number, digits = 3): string {
   if (!isFinite(n)) return '—';
   if (n === 0) return '0';
   const a = Math.abs(n);
-  if (a < 1e-3) { const [m, e] = n.toExponential(digits - 1).split('e'); return `${m} × 10${sup(Number(e))}`; }
-  if (a >= 1e6) { const [m, e] = n.toExponential(digits - 1).split('e'); return `${m} × 10${sup(Number(e))}`; }
+  if (a < 1e-3) { const [m, e] = n.toExponential(digits - 1).split('e'); return `${m.includes('.') ? m.replace(/\.?0+$/, '') : m} × 10${sup(Number(e))}`; }
+  if (a >= 1e6) { const [m, e] = n.toExponential(digits - 1).split('e'); return `${m.includes('.') ? m.replace(/\.?0+$/, '') : m} × 10${sup(Number(e))}`; }
   const d = Math.max(0, digits - 1 - Math.floor(Math.log10(a)));
   const r = a >= 1000 ? Math.round(n / 10 ** (Math.floor(Math.log10(a)) - digits + 1)) * 10 ** (Math.floor(Math.log10(a)) - digits + 1) : n;
   return r.toLocaleString('en-GB', { maximumFractionDigits: d, minimumFractionDigits: 0 });
@@ -68,6 +68,7 @@ export function lightSeconds(km: number): number | null { return km >= 0 && isFi
 
 /** A time said in the unit that suits it. */
 export function timeText(s: number): string {
+  if (s < 1e-6) return `${show(s)} seconds`;
   if (s < 1e-3) return `${show(s * 1e6)} millionths of a second`;
   if (s < 1) return `${show(s * 1000)} thousandths of a second`;
   if (s < 120) return `${show(s)} seconds`;

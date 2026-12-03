@@ -24,6 +24,7 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
         <p class="sky-note" id="sky-note" hidden></p>
         <p class="sky-note sky-share-note" id="sky-share-note" role="status"></p>
         <p class="sky-hint" id="sky-hint">Drag to look round. Touch a star.</p>
+        <a class="sky-glance-link" href="#glance">Is tonight worth going out? ↓</a>
       </header>
 
       <aside class="sky-card" id="sky-card" aria-live="polite" hidden></aside>
@@ -89,6 +90,13 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
     </div>
 
     <div class="sky-rest">
+      <section class="glance" id="glance" aria-labelledby="glance-h">
+        <p class="label" id="glance-h">Tonight at a glance</p>
+        <p class="glance-head" id="glance-head" role="status">Working it out…</p>
+        <dl class="glance-facts" id="glance-facts"></dl>
+        <p class="glance-note">Worked out from the Sun, the Moon and the planets for the place you chose. It cannot see cloud, so look out of the window before you go.</p>
+      </section>
+
       <section class="up" aria-labelledby="up-h">
         <div class="up-words">
           <p class="label" id="up-h">Up now, all the way round</p>
@@ -131,6 +139,7 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
   import { moment, toSky, sunFromEarth, planetFromEarth, moonSky, PLANETS, type Moment } from '../lib/sky/place';
   import { CITIES, guess, zoneOf, clockIn, dayIn, clocksDiffer } from '../lib/sky/cities';
   import { readPlace, keepPlace, forgetPlace } from '../lib/sky/remember';
+  import { glance } from '../lib/sky/glance';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const root = document.querySelector<HTMLElement>('.sky')!, box = $('sky-view');
@@ -392,6 +401,21 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
     lat.value = la.toFixed(2); lon.value = lo.toFixed(2);
     note.textContent = why; $('sky-where-name').textContent = name;
     render();
+    showGlance();
+  }
+  /** "Tonight at a glance": is tonight worth going out for? Always for the coming night at the chosen place, whatever the slider says. */
+  function showGlance(): void {
+    const g = glance(new Date(), where.lat, where.lon, (d) => clockIn(d, where.zone));
+    const at = (d: Date) => clockIn(d, where.zone);
+    $('glance-head').textContent = g.headline;
+    const rows: [string, string][] = [];
+    rows.push(['Dark', g.dark ? `${g.evening.getTime() - Date.now() < 60000 ? 'Now' : `From about ${at(g.evening)}`} until about ${at(g.morning)}` : 'Not properly dark tonight']);
+    const m = g.moon;
+    const moonWhen = m.upAtDusk ? (m.sets ? `, sets about ${at(m.sets)}` : ', up all night') : m.rises ? `, rises about ${at(m.rises)}` : ', down all night';
+    rows.push(['Moon', `${m.name}, ${Math.round(m.lit * 100)}% lit${moonWhen}`]);
+    rows.push(['Planets', g.planets.length ? g.planets.map((p) => `${p.name} ${p.text}`).join('. ') + '.' : g.dark ? 'None bright enough to be easy to see by eye are well up tonight.' : 'Too much light to say.']);
+    const dl = $('glance-facts'); dl.replaceChildren();
+    for (const [k, v] of rows) { const row = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = k; dd.textContent = v; row.append(dt, dd); dl.append(row); }
   }
   /** Minutes from now until it is properly dark, or 0 if it already is. Null where it does not get dark tonight. */
   function untilDark(): number | null {
@@ -608,6 +632,16 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
 
   /* below the sky: what is up, as words beside the horizon unrolled, then a two-column colophon */
   .sky-rest { max-width: var(--page); margin: 0 auto; padding: clamp(40px, 6vw, 80px) var(--gutter, 24px) clamp(48px, 7vw, 96px); }
+  .glance { scroll-margin-top: 80px; margin: 0 0 clamp(40px, 6vw, 72px); padding-bottom: clamp(32px, 5vw, 56px); border-bottom: 1px solid var(--rule); }
+  .glance-head { font: 300 clamp(1.45rem, 3.4vw, 2.1rem)/1.3 var(--r-serif); color: var(--ink); margin: .4rem 0 1.4rem; max-width: 40rem; }
+  .glance-facts { margin: 0 0 1rem; display: grid; gap: .9rem; max-width: 46rem; }
+  .glance-facts :global(div) { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: .3rem 1.2rem; }
+  .glance-facts :global(dt) { font: 400 .75rem/1.9 var(--r-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint); }
+  .glance-facts :global(dd) { margin: 0; font: 300 1.12rem/1.55 var(--r-serif); color: var(--ink-soft); }
+  .glance-note { font: 300 .95rem/1.55 var(--r-serif); color: var(--ink-faint); max-width: 40rem; margin: 0; }
+  @media (max-width: 560px) { .glance-facts :global(div) { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+  .sky-glance-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: .2rem; font: 400 .7rem/1.5 var(--r-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
+  .sky-glance-link:hover, .sky-glance-link:focus-visible { border-bottom-color: var(--accent); }
   .up { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
   .sky-rest { --r-serif: 'Spectral', Georgia, serif; --r-mono: 'IBM Plex Mono', ui-monospace, monospace; }
   .sky-rest .up-list :global(p) { font: 300 1.12rem/1.55 var(--r-serif); color: var(--ink-soft); margin: 0 0 .8rem; }

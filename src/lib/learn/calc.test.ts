@@ -24,4 +24,5 @@ if (orbit(GM.earth, 6371, -5) || orbit(0, 5, 5)) { bad++; console.log('FAIL orbi
 near('Sun light', lightSeconds(AU_KM)!, 499.0, 0.001); near('Moon light', lightSeconds(384400)!, 1.282, 0.002); near('ly', lightSeconds(LY_KM)! / 86400 / 365.25, 1, 1e-9);
 if (lightSeconds(-1) !== null || lightSeconds(NaN) !== null) { bad++; console.log('FAIL light bad input'); }
 if (timeText(499) !== '8.32 minutes' || timeText(1.282) !== '1.28 seconds' || !timeText(4.25 * 365.25 * 86400).includes('years')) { bad++; console.log('FAIL timeText', timeText(499), timeText(1.282)); }
+if (show(1e23, 4) !== '1 × 10²³' || show(1.5e12, 4) !== '1.5 × 10¹²' || timeText(3.3e-9) !== '3.3 × 10⁻⁹ seconds') { bad++; console.log('FAIL show', show(1e23, 4), show(1.5e12, 4), timeText(3.3e-9)); }
 console.log(bad ? `${bad} failed` : 'calc: all pass'); process.exit(bad ? 1 : 0);
