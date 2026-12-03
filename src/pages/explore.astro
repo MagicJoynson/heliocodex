@@ -648,8 +648,12 @@ import { groups } from '../lib/nav';
           b.addEventListener('click', () => { shutPops(); goTo(id); });
           row.appendChild(b);
         }
+        if (head === 'Further out') { h.classList.add('goto-far'); row.classList.add('goto-far-row'); }
         list.appendChild(row);
       }
+      // the planets, then the places beyond them: a visitor looking for a galaxy should not scroll past fifty moons
+      { const far = list.querySelector<HTMLElement>('.goto-far'), farRow = list.querySelector<HTMLElement>('.goto-far-row'), firstRow = list.querySelector('.goto-row');
+        if (far && farRow && firstRow) { firstRow.after(far); far.after(farRow); } }
       // search: type a name, go there. Places and the named stars of the catalogue.
       const find = document.createElement('input');
       find.type = 'search'; find.id = 'goto-find'; find.autocomplete = 'off'; find.placeholder = 'Search: Mars, Sirius…'; find.setAttribute('aria-label', 'Search for a place or a star'); find.className = 'goto-find';
@@ -689,7 +693,7 @@ import { groups } from '../lib/nav';
         const h = document.createElement('p'); h.className = 'goto-h goto-famous'; h.textContent = 'Famous stars';
         const row = document.createElement('div'); row.className = 'goto-row';
         for (const n of FAMOUS) { const st = stars.find(([, nm]) => nm === n); if (!st) continue; const b = document.createElement('button'); b.type = 'button'; b.textContent = n === 'Rigil Kentaurus' ? 'Alpha Centauri' : n; b.addEventListener('click', () => { shutPops(); goTo(`star:${st[0]}`); }); row.appendChild(b); }
-        if (row.children.length) { const f = list.querySelector('.goto-foot'); list.insertBefore(h, f); list.insertBefore(row, f); }
+        if (row.children.length) { const after = list.querySelector('.goto-far-row')?.nextSibling ?? list.querySelector('.goto-foot'); list.insertBefore(h, after); list.insertBefore(row, after); }
       };
       $('goto-btn').addEventListener('click', () => { showStars(); loadCatalogue(); renderMarks(); });
       find.addEventListener('focus', loadCatalogue);
@@ -739,6 +743,14 @@ import { groups } from '../lib/nav';
         go();
       }
 
+      // The header search flies here when a result is a place in the 3D view (see wireSearch)
+      window.addEventListener('hc-go', (e) => {
+        const id = (e as CustomEvent<{ go: string }>).detail.go;
+        e.preventDefault();
+        if (body.classList.contains('in')) { goTo(id); ($('space') as HTMLElement).focus({ preventScroll: true }); }
+        else location.href = `/explore?go=${encodeURIComponent(id)}`;
+      });
+
       // Back: the place before this one. Saved places: kept in this browser only (see the cookies page)
       const goBack = () => {
         if (trail.length < 2 || !body.classList.contains('in')) return;
@@ -761,8 +773,8 @@ import { groups } from '../lib/nav';
       const marksWrap = document.createElement('div'); marksWrap.className = 'goto-marks';
       marksWrap.append(marksHead, marksRow);
       list.insertBefore(marksWrap, groups[0]);
-      // Save sits beside the search box, so it never covers the list
-      bar.appendChild(saveBtn);
+      // Save sits at the foot of the list, under everything, so the search has the top to itself
+      const foot = document.createElement('div'); foot.className = 'goto-foot'; foot.appendChild(saveBtn); list.appendChild(foot);
       function renderMarks() {
         marksRow.replaceChildren();
         const ms = prefs.marks ?? [];
@@ -776,7 +788,8 @@ import { groups } from '../lib/nav';
         }
         const here = world.focus;
         saveBtn.hidden = !here.id || (prefs.marks ?? []).some((m) => m[0] === here.id) || (prefs.marks ?? []).length >= 12 || !world.canFlyTo(here.id);
-        saveBtn.textContent = 'Save'; saveBtn.title = `Save ${here.name} to your places`; saveBtn.setAttribute('aria-label', `Save ${here.name} to your places`);
+        foot.hidden = saveBtn.hidden;
+        saveBtn.textContent = 'Save this place'; saveBtn.title = `Save ${here.name} to your places`; saveBtn.setAttribute('aria-label', `Save ${here.name} to your places`);
       }
       saveBtn.addEventListener('click', () => {
         const here = world.focus;
@@ -1188,8 +1201,10 @@ import { groups } from '../lib/nav';
       .goto-bar { position: sticky; top: 0; z-index: 2; margin: 0 -18px 10px; padding: 16px 18px 8px; background: rgba(9,9,11,.97); }
       .goto-bar { display: flex; align-items: center; gap: 8px; }
       .goto-bar .goto-find { margin: 0; flex: 1; min-width: 0; }
-      .goto-bar .save-place { flex: none; margin: 0; padding: 0 14px; min-height: 44px; }
-      .goto-list.searching .save-place { display: none; }
+      .goto-foot[hidden] { display: none; }
+      .goto-foot { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(236,231,220,.08); }
+      .goto-foot .save-place { margin: 0; padding: 0 14px; min-height: 44px; }
+      .goto-list.searching .goto-foot { display: none; }
       .goto-results { display: grid; margin: 0 0 10px; }
       .goto-results[hidden] { display: none; }
       .goto-hit { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; width: 100%; min-height: 48px; padding: 8px 0; text-align: left; border-bottom: 1px solid rgba(236,231,220,.08); }
