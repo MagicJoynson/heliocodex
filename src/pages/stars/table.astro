@@ -21,7 +21,7 @@ const lum = (l: number) => (l >= 100 ? Math.round(l).toLocaleString('en-GB') : l
     <p class="lead">All {stars.length.toLocaleString('en-GB')} stars that have a page here, in one list. Narrow it by constellation, kind of star, distance or brightness, and order it by how bright it looks, how near it is or how much visible light it gives out.</p>
   </header>
 
-  <details class="cat-fold" data-fold open hidden><summary>Filters and order</summary>
+  <details class="cat-fold" data-fold open><summary>Filters and order</summary>
   <form class="cat-controls" data-controls role="search" aria-label="Filter the stars" onsubmit="return false">
     <label class="f f-q"><span>Name</span><input type="search" name="q" autocomplete="off" spellcheck="false" /></label>
     <label class="f"><span>Constellation</span>
@@ -38,14 +38,16 @@ const lum = (l: number) => (l >= 100 ? Math.round(l).toLocaleString('en-GB') : l
     <button type="button" class="reset" data-reset>Clear</button>
   </form>
   </details>
+  <script is:inline>if (matchMedia('(max-width: 760px)').matches && !location.search) document.querySelector('[data-fold]').open = false;</script>
   <p class="cat-count" data-count role="status" aria-live="polite">{stars.length.toLocaleString('en-GB')} stars</p>
 
+  <noscript><style>.cat-fold { display: none; } .cat tr[hidden] { display: table-row; }</style></noscript>
   <div class="cat-wrap">
     <table class="cat" data-table>
       <thead><tr><th scope="col">Star</th><th scope="col">Constellation</th><th scope="col">Kind</th><th scope="col" class="n">Distance</th><th scope="col" class="n">Looks like</th><th scope="col" class="n">Gives out</th></tr></thead>
       <tbody>
-        {stars.map(({ s, k, ly: d }) => (
-          <tr data-k={k} data-d={d.toFixed(1)} data-m={s.appMag.toFixed(1)} data-g={Number(s.lumSun.toPrecision(3))} data-i={s.index}{...(s.proper ? { 'data-p': '' } : {})}>
+        {stars.map(({ s, k, ly: d }, i) => (
+          <tr hidden={i >= 250} data-k={k} data-d={d.toFixed(1)} data-m={s.appMag.toFixed(1)} data-g={Number(s.lumSun.toPrecision(3))} data-i={s.index}{...(s.proper ? { 'data-p': '' } : {})}>
             <th scope="row"><a href={starHref(s)}>{s.name}</a></th>
             <td>{s.constellation}</td>
             <td>{CLASS_NAME[k] ?? 'Not known'}</td>
@@ -57,6 +59,7 @@ const lum = (l: number) => (l >= 100 ? Math.round(l).toLocaleString('en-GB') : l
       </tbody>
     </table>
   </div>
+  <p class="cat-moreline"><button type="button" class="cat-more" data-more hidden></button></p>
   <p class="cat-none" data-none hidden>No star matches. <button type="button" class="reset" data-reset>Clear the filters</button></p>
   <p class="cat-note">Distance is in light years, from the star file (HYG, built on the Hipparcos catalogue), with the corrected distances this site uses for the well-known stars. "Looks like" is apparent magnitude: the smaller the number, the brighter the star, and 6.5 is about the faintest the eye sees under a dark sky. "Gives out" is the star's visible light as a number of Suns, the same figure its own page uses; cool red stars give out much of their energy as infrared light the eye cannot see. Kind is the star's spectral class, read from its catalogue type and its measured colour together, the same way its own page reads it. Stars known only as the second of a close pair are left out.</p>
 </Reading>
@@ -71,14 +74,17 @@ const lum = (l: number) => (l >= 100 ? Math.round(l).toLocaleString('en-GB') : l
     const none = document.querySelector<HTMLElement>('[data-none]')!;
     const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement | HTMLSelectElement;
     const num = (r: HTMLElement, k: string) => Number(r.dataset[k]);
-    // the names and constellations are read from the cells, and the 3D links are added here, so the page carries each once
-    for (const r of rows) {
-      const name = r.cells[0].textContent!;
-      r.dataset.n = name.toLowerCase(); r.dataset.c = r.cells[1].textContent!.toLowerCase();
+    // the names and constellations are read from the cells, and the 3D links are added here (when a row is first shown),
+    // so the page carries each once and the browser only lays out the rows in view
+    for (const r of rows) { r.dataset.n = r.cells[0].textContent!.toLowerCase(); r.dataset.c = r.cells[1].textContent!.toLowerCase(); }
+    const addGo = (r: HTMLTableRowElement) => {
       const td = document.createElement('td'); td.className = 'go';
-      const a = document.createElement('a'); a.href = `/explore?go=star:${r.dataset.i}`; a.innerHTML = `In 3D<span class="vh"> (fly to ${name})</span>`;
+      const a = document.createElement('a'); a.href = `/explore?go=star:${r.dataset.i}`; a.innerHTML = `In 3D<span class="vh"> (fly to ${r.cells[0].textContent})</span>`;
       td.append(a); r.append(td);
-    }
+    };
+    const PAGE = 250, STEP = 500;
+    let limit = PAGE;
+    const more = document.querySelector<HTMLButtonElement>('[data-more]')!;
     const ORDER: Record<string, (a: HTMLElement, b: HTMLElement) => number> = {
       bright: (a, b) => num(a, 'm') - num(b, 'm'), near: (a, b) => num(a, 'd') - num(b, 'd'), far: (a, b) => num(b, 'd') - num(a, 'd'),
       lum: (a, b) => num(b, 'g') - num(a, 'g'), dim: (a, b) => num(a, 'g') - num(b, 'g'),
@@ -93,19 +99,25 @@ const lum = (l: number) => (l >= 100 ? Math.round(l).toLocaleString('en-GB') : l
       const q = (field('q') as HTMLInputElement).value.trim().toLowerCase();
       const con = field('con').value, kind = field('kind').value, dist = field('dist').value, look = field('look').value, sort = field('sort').value || 'bright';
       const named = (field('named') as HTMLInputElement).checked;
-      let shown = 0;
-      for (const r of rows) {
-        const ok = (!q || (r.dataset.n ?? '').includes(q)) && (!con || r.dataset.c === con) && (!kind || r.dataset.k === kind)
-          && (!named || r.dataset.p !== undefined) && distOk(num(r, 'd'), dist) && lookOk(num(r, 'm'), look);
-        if (r.hidden === ok) r.hidden = !ok; // only touch a row that changes
-        if (ok) shown++;
-      }
       if (sort !== laid) { // moving 3,000 rows is the slow part: only do it when the order changes
         const order = ORDER[sort] ?? ORDER.bright, frag = document.createDocumentFragment();
         [...rows].sort(order).forEach((r) => frag.appendChild(r));
         tbody!.appendChild(frag); laid = sort;
       }
-      count.textContent = shown === rows.length ? `${nf.format(rows.length)} stars` : shown === 0 ? 'No stars match' : `${nf.format(shown)} of ${nf.format(rows.length)} stars`;
+      // only the first `limit` matches are laid out: 3,000 rows at once is slow to draw, especially on a phone
+      let shown = 0;
+      for (const r of tbody!.rows) {
+        const ok = (!q || (r.dataset.n ?? '').includes(q)) && (!con || r.dataset.c === con) && (!kind || r.dataset.k === kind)
+          && (!named || r.dataset.p !== undefined) && distOk(num(r, 'd'), dist) && lookOk(num(r, 'm'), look);
+        if (ok) shown++;
+        const vis = ok && shown <= limit;
+        if (r.hidden === vis) { r.hidden = !vis; }
+        if (vis && r.cells.length < 7) addGo(r);
+      }
+      const showing = Math.min(shown, limit);
+      count.textContent = shown === rows.length && shown <= limit ? `${nf.format(rows.length)} stars` : shown === 0 ? 'No stars match' : shown > limit ? `${nf.format(shown)} ${shown === rows.length ? '' : `of ${nf.format(rows.length)} `}stars, showing the first ${nf.format(showing)}` : `${nf.format(shown)} of ${nf.format(rows.length)} stars`;
+      more.hidden = shown <= limit;
+      if (shown > limit) more.textContent = `Show ${nf.format(Math.min(STEP, shown - limit))} more`;
       none.hidden = shown > 0;
       if (write) {
         // the choices live in the address so a filtered list can be shared; nothing is stored on the device
@@ -118,10 +130,11 @@ const lum = (l: number) => (l >= 100 ? Math.round(l).toLocaleString('en-GB') : l
     const p = new URLSearchParams(location.search);
     for (const n of NAMES) { const v = p.get(n); if (v !== null) { const f = field(n); f.value = v; if (f.value !== v) f.value = ''; } }
     (field('named') as HTMLInputElement).checked = p.get('named') === '1';
-    if (fold) { fold.hidden = false; if (matchMedia('(max-width: 760px)').matches && !location.search) fold.open = false; }
+    if (fold) { if (matchMedia('(max-width: 760px)').matches && !location.search) fold.open = false; }
     let t = 0;
-    form.addEventListener('input', (e) => { clearTimeout(t); t = window.setTimeout(() => apply(), (e.target as HTMLElement).tagName === 'INPUT' && (e.target as HTMLInputElement).type === 'search' ? 120 : 0); });
-    document.querySelectorAll('[data-reset]').forEach((b) => b.addEventListener('click', () => { form.reset(); apply(); field('q').focus(); }));
+    form.addEventListener('input', (e) => { clearTimeout(t); limit = PAGE; t = window.setTimeout(() => apply(), (e.target as HTMLElement).tagName === 'INPUT' && (e.target as HTMLInputElement).type === 'search' ? 120 : 0); });
+    document.querySelectorAll('[data-reset]').forEach((b) => b.addEventListener('click', () => { form.reset(); limit = PAGE; apply(); field('q').focus(); }));
+    more.addEventListener('click', () => { const was = limit; limit += STEP; apply(false); const next = tbody!.rows[was]; if (next && !next.hidden) (next.querySelector('a') as HTMLElement)?.focus({ preventScroll: false }); });
     apply(false);
   }
 </script>
@@ -156,6 +169,9 @@ const lum = (l: number) => (l >= 100 ? Math.round(l).toLocaleString('en-GB') : l
   .cat :global(.go) { white-space: nowrap; }
   .cat :global(.go a) { display: inline-flex; align-items: center; min-height: 24px; font: 400 .8125rem/1.2 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(255,179,71,.5); padding-bottom: 2px; }
   .cat tr[hidden] { display: none; }
+  .cat-moreline { margin: 1.2rem 0 0; }
+  .cat-more { font: 400 .8125rem/1 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); background: none; border: 0; border-bottom: 1px solid rgba(255,179,71,.5); padding: 14px 0 12px; min-height: 44px; cursor: pointer; }
+  .cat-more[hidden] { display: none; }
   .cat-none { font: 300 1.1rem/1.5 var(--r-serif); color: var(--ink-soft); margin: 1.2rem 0; }
   .cat-none[hidden] { display: none; }
   .cat-none .reset { padding: 0 0 2px; min-height: 0; display: inline; }
