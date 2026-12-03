@@ -10,6 +10,7 @@ import { allTerms, allLessons, allFacts } from '../lib/v2/margin/content';
 import { sections } from '../lib/nav';
 import { landmarks } from '../lib/v2/atlas/landmarks';
 import { goFor, goStar, lessonsAbout } from '../lib/objects';
+import { DEEP_SKY } from '../data/deep-sky';
 
 // What people call a world instead of its name. Each is plain description that is true of that world.
 const NICKNAME: Record<string, string> = {
@@ -47,8 +48,8 @@ export const GET: APIRoute = async () => {
     const also = [...new Set([s.catalogue, plain])].filter((x) => x && x !== s.name).concat([s.hip ? `HIP ${s.hip}` : '', s.hd ? `HD ${s.hd}` : '']).filter(Boolean).join(' ');
     out.push([s.name, s.proper ? 'Star' : 'Star (catalogue)', `/stars/${s.slug}`, also || undefined, undefined, goStar(s.index)]);
   }
-  // The nebula the 3D view flies to. Its page is the lesson about star birth, which is about it.
-  out.push(['Orion Nebula', 'Nebula', '/learn/nebulae-and-star-birth', 'M42 Messier 42 great nebula', undefined, 'orion-nebula', 'nebulae-and-star-birth']);
+  // The galaxies and nebulae with a page of their own. Each opens that page; the ones the 3D view can place also fly there.
+  for (const d of DEEP_SKY) out.push([d.name.replace(/^The /, ''), /galaxy/i.test(d.kind) ? 'Galaxy' : 'Nebula', `/deep-sky/${d.id}`, d.also, undefined, d.go, d.lessons.join(' ')]);
   // The Atlas's landmarks: the Pleiades, the Magellanic Cloud, Andromeda, the Milky Way's black hole. Each opens its entry in the Atlas.
   const ALSO: Record<string, string> = {
     pleiades: 'Seven Sisters M45', andromeda: 'M31 Messier 31', m87: 'Messier 87 Virgo A', 'large-magellanic-cloud': 'LMC',

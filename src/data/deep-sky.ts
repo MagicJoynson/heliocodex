@@ -1,0 +1,253 @@
+/**
+ * Galaxies and nebulae with a page of their own. Everything here is written by hand from a named source:
+ * a figure that has no source is left out, and a figure that sources disagree on says so.
+ * Each page uses the record layout (src/lib/record.ts), so the data sheet reads the same as for a world or a star.
+ */
+import type { CellKey } from '../lib/record';
+
+export interface DeepSkyCell { key: CellKey; label?: string; value: string; unit?: string; note?: string }
+export interface DeepSky {
+  id: string;
+  name: string;
+  /** one line under the name: what sort of thing it is */
+  kind: string;
+  /** a plain description for search and the share card, one sentence of measured fact */
+  summary: string;
+  lead: string;
+  constellation: string;
+  cells: DeepSkyCell[];
+  chapters: { title: string; paras: string[] }[];
+  photo: { src: string; width: number; height: number; alt: string; caption: string };
+  /** the id /explore?go= takes, where the 3D view can place it */
+  go?: string;
+  /** the Atlas entry, where there is one */
+  atlas?: string;
+  lessons: string[];
+  sources: { label: string; url: string }[];
+  /** other names people look it up by */
+  also: string;
+}
+
+export const DEEP_SKY: DeepSky[] = [
+  {
+    id: 'andromeda-galaxy',
+    name: 'The Andromeda Galaxy',
+    kind: 'Spiral galaxy',
+    summary: 'The Andromeda Galaxy (M31) is a spiral galaxy 2.5 million light years away in the constellation Andromeda, the nearest large galaxy to the Milky Way.',
+    lead: 'The nearest large galaxy to our own, and a faint smudge you can see without a telescope from a dark site.',
+    constellation: 'Andromeda',
+    also: 'M31 Messier 31 NGC 224 Andromeda',
+    cells: [
+      { key: 'distance', value: '2.5', unit: 'million light years', note: 'Light leaving it now arrives in 2.5 million years. A survey of nearby galaxies (McConnachie 2012) puts it at 783 kiloparsecs, which is 2.55 million light years.' },
+      { key: 'size', value: '260,000', unit: 'light years across', note: 'NASA’s figure. Where a galaxy ends is a matter of definition, so other surveys give smaller widths.' },
+      { key: 'type', value: 'Spiral', note: 'A flat turning disc with arms and a bright centre, tilted so that we see it at a slant. Catalogued as M31 and NGC 224.' },
+      { key: 'seen', value: 'Unaided eye', note: 'From a dark site, as a faint, long smudge in the constellation Andromeda.' },
+      { key: 'found', label: 'Shown to be a galaxy', value: '1923', note: 'Edwin Hubble found variable stars in it whose brightness gave its distance, and put it far outside the Milky Way.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'The Andromeda Galaxy is the largest galaxy near the Milky Way, and the two are the main members of the Local Group, the small family of galaxies we belong to. Its light takes about 2.5 million years to reach us.',
+          'A Hubble mosaic of part of the galaxy separates about 200 million of its stars, and still only a small part of the galaxy’s stars can be told apart one by one.',
+          'Infrared pictures from NASA’s Spitzer telescope show rings of dust in its disc. Astronomers read them as the mark of a collision with its small neighbour M32 more than 200 million years ago.',
+        ],
+      },
+      {
+        title: 'Where it is going',
+        paras: [
+          'Andromeda is coming towards us at about 110 kilometres a second. In 2012 Hubble measurements were taken to mean a head-on meeting in about 4 billion years. In 2025 a team led by Till Sawala ran the sums again with Hubble and Gaia measurements and found only a roughly even chance that the two galaxies merge in the next 10 billion years. The outcome is not settled.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/andromeda-hubble-mosaic.jpg', width: 1280, height: 299,
+      alt: 'A long, narrow picture of a tilted spiral galaxy: a bright yellow centre, lanes of dark dust and a blue outer rim crowded with stars.',
+      caption: '<b>A photograph.</b> Part of the Hubble mosaic of Andromeda, cut down in size. Credit: NASA, ESA, B. Williams (University of Washington), CC BY 4.0.',
+    },
+    go: 'local-group',
+    atlas: '/atlas#mark-andromeda',
+    lessons: ['how-it-all-ends', 'how-galaxies-form-and-change', 'kinds-of-galaxy'],
+    sources: [
+      { label: 'NASA Science, Andromeda Galaxy', url: 'https://science.nasa.gov/universe/galaxies/andromeda/' },
+      { label: 'ESA/Hubble, heic2501a', url: 'https://esahubble.org/images/heic2501a/' },
+      { label: 'NASA, Hubble shows the Milky Way is destined for a head-on collision (2012)', url: 'https://science.nasa.gov/missions/hubble/nasas-hubble-shows-milky-way-is-destined-for-head-on-collision/' },
+      { label: 'Sawala and others 2025, Nature Astronomy', url: 'https://www.nature.com/articles/s41550-025-02563-1' },
+      { label: 'McConnachie 2012, Astronomical Journal 144, 4', url: 'https://ui.adsabs.harvard.edu/abs/2012AJ....144....4M' },
+    ],
+  },
+  {
+    id: 'crab-nebula',
+    name: 'The Crab Nebula',
+    kind: 'Supernova remnant',
+    summary: 'The Crab Nebula (M1) is the remains of a star that exploded in 1054, about 6,500 light years away in Taurus, with a pulsar at its centre that turns about 30 times a second.',
+    lead: 'What is left of a star that Chinese astronomers saw explode in the year 1054.',
+    constellation: 'Taurus',
+    also: 'M1 Messier 1 NGC 1952 SN 1054 supernova remnant pulsar',
+    cells: [
+      { key: 'distance', value: '6,500', unit: 'light years', note: 'The figure ESA/Hubble gives for the nebula. Measuring distances inside the Galaxy this way is hard, and published values for the Crab differ somewhat.' },
+      { key: 'size', value: 'About 10', unit: 'light years across', note: 'NASA’s Hubble page. It is still growing.' },
+      { key: 'type', value: 'Supernova remnant', note: 'Gas thrown off by an exploding star, lit from inside by the pulsar it left behind.' },
+      { key: 'found', label: 'Exploded', value: '1054', note: 'Recorded by Chinese astronomers as a new bright star. It is the first entry, M1, in Charles Messier’s catalogue of fuzzy objects that are not comets.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'The Crab Nebula is the cloud of gas left when a massive star ran out of fuel, collapsed and exploded as a supernova. The explosion was seen from Earth in 1054 and recorded by Chinese astronomers.',
+          'At its heart is a neutron star, the collapsed core of that star, turning about 30 times every second. It sends out beams of radiation that sweep past us like a lighthouse, so it seems to pulse about 30 times a second. Its radiation lights the gas around it, which is why the Crab shines.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/crab-nebula-hubble.jpg', width: 1100, height: 1100,
+      alt: 'A ragged oval cloud laced with orange and green threads, glowing blue inside.',
+      caption: '<b>A photograph.</b> The Crab Nebula by the Hubble Space Telescope, with the colours chosen. Credit: NASA, ESA and Allison Loll/Jeff Hester (Arizona State University), with acknowledgement to Davide De Martin (ESA/Hubble), CC BY 4.0.',
+    },
+    lessons: ['supernovae', 'neutron-stars-and-pulsars', 'how-stars-live-and-die'],
+    sources: [
+      { label: 'ESA/Hubble, heic0515a', url: 'https://esahubble.org/images/heic0515a/' },
+      { label: 'NASA Science, The Crab Nebula', url: 'https://science.nasa.gov/missions/hubble/the-crab-nebula/' },
+      { label: 'NASA Science, Messier 1', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-1/' },
+    ],
+  },
+  {
+    id: 'orion-nebula',
+    name: 'The Orion Nebula',
+    kind: 'Star-forming nebula',
+    summary: 'The Orion Nebula (M42) is a cloud of glowing gas about 1,300 light years away where stars are forming, visible to the unaided eye below Orion’s belt.',
+    lead: 'A cloud of glowing gas where new stars are being made, and the fuzzy patch below Orion’s belt.',
+    constellation: 'Orion',
+    also: 'M42 Messier 42 NGC 1976 great nebula Trapezium',
+    cells: [
+      { key: 'distance', value: 'About 1,300', unit: 'light years', note: 'The Orion Nebula Cluster is 388 ± 5 parsecs away, about 1,265 light years (Kounkel and others 2017, from radio positions across several years). Older sources, including the 2006 Hubble release, say 1,500.' },
+      { key: 'size', value: 'About 11', unit: 'light years in the Hubble picture', note: 'The mosaic covers 30 arcminutes of sky, which is about 11 light years at this distance. The cloud itself reaches further.' },
+      { key: 'type', value: 'Emission nebula', note: 'Gas lit up by the ultraviolet light of young, hot stars inside it.' },
+      { key: 'seen', value: 'Unaided eye', note: 'As a fuzzy patch in Orion’s sword, below the three stars of the belt. Binoculars show it clearly.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'The Orion Nebula is a stellar nursery: a cloud of gas and dust in which stars are forming now. More than 3,000 stars of different sizes show in the Hubble mosaic, most of them newly made.',
+          'The brightest region at its centre is home to four heavy stars called the Trapezium, after the shape they make. Their ultraviolet light carves a cavity in the cloud and lights it. Near them are young stars still ringed by discs of material, the discs planets may form in, which are too small to see in the picture.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/orion-nebula-hubble.jpg', width: 1100, height: 1100,
+      alt: 'A great glowing cloud of pink, orange and grey gas with a bright hollow near the middle.',
+      caption: '<b>A photograph.</b> The Orion Nebula by the Hubble Space Telescope. Credit: NASA, ESA, M. Robberto (STScI/ESA) and the Hubble Space Telescope Orion Treasury Project Team, CC BY 4.0.',
+    },
+    go: 'orion-nebula',
+    lessons: ['nebulae-and-star-birth', 'how-stars-live-and-die'],
+    sources: [
+      { label: 'ESA/Hubble, heic0601a', url: 'https://esahubble.org/images/heic0601a/' },
+      { label: 'Kounkel and others 2017, GOBELINS survey (arXiv 1609.04041)', url: 'https://arxiv.org/abs/1609.04041' },
+    ],
+  },
+  {
+    id: 'pillars-of-creation',
+    name: 'The Pillars of Creation',
+    kind: 'Columns of gas and dust in the Eagle Nebula',
+    summary: 'The Pillars of Creation are columns of gas and dust in the Eagle Nebula, 6,500 light years away in Serpens, where new stars are forming.',
+    lead: 'Three columns of gas and dust inside the Eagle Nebula, with new stars forming in their tips.',
+    constellation: 'Serpens',
+    also: 'Eagle Nebula M16 NGC 6611 pillars Hubble Webb',
+    cells: [
+      { key: 'distance', value: '6,500', unit: 'light years', note: 'NASA’s figure for the Eagle Nebula, which the pillars sit in.' },
+      { key: 'type', value: 'Columns', note: 'Gas and dust. Dense cloud left standing as the light of nearby young stars wears the rest away.' },
+      { key: 'found', label: 'Famous pictures', value: '1995', note: 'Hubble photographed them in 1995. Webb’s infrared picture of 2022 shows the stars inside.' },
+    ],
+    chapters: [
+      {
+        title: 'What they are',
+        paras: [
+          'The pillars look like rock arches and spires, but they are filled with thin gas and dust, and they are changing all the time. They sit inside the much larger Eagle Nebula, a star-forming cloud in the constellation Serpens.',
+          'Where a knot of gas and dust inside a pillar grows massive enough, it collapses under its own gravity, slowly heats up and eventually becomes a star. Young stars still forming in the pillars throw out jets that run into the surrounding cloud, which shows as wavy lines at the edges of some columns.',
+          'Visible light and infrared show different things. Hubble’s picture shows the dust as dark and solid. In infrared the dust thins out and the stars inside show through. The colours in both pictures were chosen.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/pillars-hubble-and-webb.jpg', width: 1100, height: 950,
+      alt: 'Two pictures of the same tall pillars of cloud side by side: dark and solid on the left, thinner and full of stars on the right.',
+      caption: '<b>Two real pictures, side by side.</b> Left: the Hubble telescope, mostly in visible light. Right: the Webb telescope, in infrared. Credit: NASA, ESA, Hubble Heritage Team (left); NASA, ESA, CSA, STScI (right). CC BY 4.0.',
+    },
+    lessons: ['the-whole-spectrum', 'nebulae-and-star-birth'],
+    sources: [
+      { label: 'NASA Science, Webb’s portrait of the Pillars of Creation', url: 'https://science.nasa.gov/missions/webb/nasas-webb-takes-star-filled-portrait-of-pillars-of-creation/' },
+    ],
+  },
+  {
+    id: 'large-magellanic-cloud',
+    name: 'The Large Magellanic Cloud',
+    kind: 'Irregular dwarf galaxy',
+    summary: 'The Large Magellanic Cloud is a small irregular galaxy about 163,000 light years away that orbits the Milky Way, visible to the unaided eye from the Southern Hemisphere.',
+    lead: 'A small galaxy that circles our own, and the home of the nearest supernova seen in modern times.',
+    constellation: 'Dorado and Mensa',
+    also: 'LMC Magellanic Clouds Tarantula Nebula SN 1987A',
+    cells: [
+      { key: 'distance', value: '163,000', unit: 'light years', note: 'The figure NASA’s Swift pages use, which the lessons here use too. A survey of nearby galaxies (McConnachie 2012) gives about 50 kiloparsecs, which is 163,000 light years.' },
+      { key: 'type', value: 'Irregular', note: 'A small galaxy without a clear shape, scattered with glowing clouds where stars are being born.' },
+      { key: 'seen', value: 'Unaided eye', note: 'From the Southern Hemisphere, as a faint glowing patch. It never rises for most of Europe.' },
+      { key: 'found', label: 'A star exploded in it', value: '1987', note: 'Supernova 1987A, the nearest supernova seen for centuries.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'The Large Magellanic Cloud and its smaller partner, the Small Magellanic Cloud, are the two closest major galaxies to the Milky Way. They orbit each other and the Milky Way, and NASA puts them about 163,000 and 200,000 light years away.',
+          'The Large Cloud is small and irregular, and full of glowing nebulae, the plainest sign that new stars are being born. One of them, the Tarantula Nebula, is the brightest stellar nursery in our cosmic neighbourhood.',
+          'In February 1987 a star in the Large Cloud exploded. Supernova 1987A is the nearest supernova seen in modern times, and Hubble has photographed its ring of gas for decades.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/supernova-1987a-hubble.jpg', width: 1100, height: 1100,
+      alt: 'A small bright ring like a string of pearls, with two fainter, larger loops round it, among scattered stars.',
+      caption: '<b>A photograph, not of the whole galaxy.</b> What is left of Supernova 1987A in the Large Magellanic Cloud, by the Hubble Space Telescope. Credit: ESA/Hubble and NASA, CC BY 4.0.',
+    },
+    go: 'local-group',
+    atlas: '/atlas#mark-large-magellanic-cloud',
+    lessons: ['supernovae', 'kinds-of-galaxy'],
+    sources: [
+      { label: 'NASA, Swift surveys of the Magellanic Clouds', url: 'https://svs.gsfc.nasa.gov/11293' },
+      { label: 'NASA Science, Large Magellanic Cloud', url: 'https://science.nasa.gov/universe/galaxies/large-magellanic-cloud/' },
+      { label: 'McConnachie 2012, Astronomical Journal 144, 4', url: 'https://ui.adsabs.harvard.edu/abs/2012AJ....144....4M' },
+    ],
+  },
+  {
+    id: 'whirlpool-galaxy',
+    name: 'The Whirlpool Galaxy',
+    kind: 'Spiral galaxy',
+    summary: 'The Whirlpool Galaxy (M51) is a spiral galaxy about 25 million light years away in Canes Venatici, seen face on, with a smaller galaxy at the end of one arm.',
+    lead: 'A spiral galaxy seen square on, so that its arms show as clearly as in a drawing.',
+    constellation: 'Canes Venatici',
+    also: 'M51 Messier 51 NGC 5194 NGC 5195 spiral',
+    cells: [
+      { key: 'distance', value: 'About 25', unit: 'million light years', note: 'ESA/Hubble’s figure. Published measurements differ by a few million light years depending on the method.' },
+      { key: 'type', value: 'Spiral', note: 'A classic spiral, seen face on. A smaller galaxy, NGC 5195, sits at the end of one arm.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'The Whirlpool is a spiral galaxy in Canes Venatici, the Hunting Dogs. We look straight down on its disc, and it is close enough that astronomers can study how a typical spiral is built and how it makes stars.',
+          'Its arms are lined with pink clouds of glowing gas, where stars are forming, and blue clusters of young stars. A smaller yellow galaxy, NGC 5195, lies at the end of one arm.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/whirlpool-m51-hubble.jpg', width: 1100, height: 763,
+      alt: 'A spiral galaxy seen face on, with two long arms lined with pink and blue, and a smaller yellow galaxy at the end of one arm.',
+      caption: '<b>A photograph.</b> The Whirlpool Galaxy by the Hubble Space Telescope. Credit: NASA, ESA, S. Beckwith and the Hubble Heritage Team, CC BY 4.0.',
+    },
+    lessons: ['kinds-of-galaxy', 'how-galaxies-form-and-change'],
+    sources: [
+      { label: 'ESA/Hubble, heic0506a', url: 'https://esahubble.org/images/heic0506a/' },
+    ],
+  },
+];
+
+export const deepSky = (id: string) => DEEP_SKY.find((d) => d.id === id);
