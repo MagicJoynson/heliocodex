@@ -9,6 +9,8 @@ export const STORY_LESSONS: readonly string[] = Object.keys(import.meta.glob('./
 /** Extra pictures placed above the text of one level of one lesson. */
 export const LEVEL_FIGURES: Record<string, string> = {
   'what-a-black-hole-is/how-it-works': 'black-hole-sizes',
+  'what-a-black-hole-is/the-physics': 'horizon-calculator',
+  'what-gravity-is/the-physics': 'gravity-calculator',
 };
 
 /** The pictures for a lesson, fetched only when its page is open. One file in ./scenes for each lesson, named after it. */

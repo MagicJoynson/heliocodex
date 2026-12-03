@@ -4,6 +4,7 @@
 import { render } from 'astro:content';
 import Reading from '../../../layouts/Reading.astro';
 import BlackHoleSizes from '../../../components/learn/BlackHoleSizes.astro';
+import Calculator from '../../../components/learn/Calculator.astro';
 import '../../../styles/lesson.css';
 import { allLessons, STRAND_NAMES, LEVEL_NAMES, LEVEL_ORDER, levelOf, type Lesson } from '../../../lib/v2/margin/content';
 import { lessonLd } from '../../../lib/site';
@@ -52,6 +53,8 @@ const title = (id: string) => lessons.find((l) => l.id === id)!.data.title;
     </ol>
 
     {figure === 'black-hole-sizes' && <BlackHoleSizes />}
+    {figure === 'gravity-calculator' && <Calculator kind="gravity" />}
+    {figure === 'horizon-calculator' && <Calculator kind="horizon" />}
 
     <section class="row" id={level}>
       <div class="hang sticks">

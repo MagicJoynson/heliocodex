@@ -1,0 +1,78 @@
+---
+// A sum the reader can work: surface gravity from a mass and a radius, or the size of a black hole from a mass.
+// The sums are in src/lib/learn/calc.ts and match the worked figures in the lesson text below.
+import { GM } from '../../lib/learn/calc';
+interface Props { kind: 'gravity' | 'horizon' }
+const { kind } = Astro.props;
+const E = GM.earth, R = { earth: 6371.0, moon: 1737.4, mars: 3389.5, jupiter: 69911, sun: 695700 };
+const earths = (gm: number) => gm / E;
+const gravity = [
+  { name: 'The Earth', a: 1, b: R.earth },
+  { name: 'The Moon', a: earths(GM.moon), b: R.moon },
+  { name: 'Mars', a: earths(GM.mars), b: R.mars },
+  { name: 'Jupiter', a: earths(GM.jupiter), b: R.jupiter },
+  { name: 'The Sun', a: earths(GM.sun), b: R.sun },
+  { name: 'A neutron star', a: 1.4 * earths(GM.sun), b: 12 },
+];
+const horizon = [
+  { name: 'The Earth', a: E / GM.sun },
+  { name: 'The Sun', a: 1 },
+  { name: 'A star of 10 Suns', a: 10 },
+  { name: 'Sagittarius A*', a: 4.3e6 },
+  { name: 'M87*', a: 6.5e9 },
+];
+const presets = kind === 'gravity' ? gravity : horizon;
+---
+<section class="works calc" data-calc={kind} aria-labelledby={`calc-${kind}`}>
+  <div>
+    <h2 id={`calc-${kind}`}>Try it</h2>
+    <p class="note">{kind === 'gravity' ? 'Choose a world, or type a mass and a radius of your own.' : 'Choose a mass, or type your own, and see how small it would have to be crushed.'}</p>
+  </div>
+  <div class="calc-body">
+    <div class="works-presets">
+      {presets.map((p) => <button type="button" data-a={p.a} data-b={'b' in p ? p.b : undefined} aria-pressed="false">{p.name}</button>)}
+    </div>
+    <div class="calc-fields">
+      {kind === 'gravity' ? (
+        <>
+          <label>Mass <input type="number" inputmode="decimal" step="any" min="0" data-field="a" /> <span>Earths</span></label>
+          <label>Radius <input type="number" inputmode="decimal" step="any" min="0" data-field="b" /> <span>km</span></label>
+        </>
+      ) : (
+        <label>Mass <input type="number" inputmode="decimal" step="any" min="0" data-field="a" /> <span>Suns</span></label>
+      )}
+    </div>
+    <div role="status" aria-live="polite"><dl class="calc-out"></dl><p class="cap" data-warn hidden></p></div>
+    <p class="cap">{kind === 'gravity' ? 'Gravity at the surface is g = GM/R², and the speed to escape is √(2GM/R). The Earth is 1 Earth mass; the Sun is about 333,000.' : 'The radius of the horizon is 2GM/c². The average density is the mass over the volume of that sphere.'}</p>
+  </div>
+</section>
+
+<script>
+  import { surfaceGravity, horizon, lengthText, show } from '../../lib/learn/calc';
+
+  for (const host of document.querySelectorAll<HTMLElement>('[data-calc]')) {
+    const kind = host.dataset.calc, out = host.querySelector<HTMLElement>('.calc-out')!, warn = host.querySelector<HTMLElement>('[data-warn]')!;
+    const fa = host.querySelector<HTMLInputElement>('[data-field="a"]')!, fb = host.querySelector<HTMLInputElement>('[data-field="b"]');
+    const buttons = [...host.querySelectorAll<HTMLButtonElement>('button[data-a]')];
+    const row = (k: string, v: string) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
+    function work(): void {
+      warn.hidden = true;
+      let html = '';
+      if (kind === 'gravity') {
+        const r = surfaceGravity(Number(fa.value), Number(fb!.value));
+        if (!r) { out.innerHTML = row('Result', 'Type a mass and a radius above zero.'); return; }
+        html = row('Gravity at the surface', `${show(r.g)} m/s²`) + row('Compared with the Earth', `${show(r.times)} ×`) + row('Speed to escape', `${show(r.escape)} km/s`) + row('Someone who weighs 70 kg on Earth', `${show(70 * r.times)} kg`);
+        if (r.light) { warn.textContent = 'The speed to escape is more than the speed of light: this is smaller than a black hole of the same mass. Nothing, not even light, gets out.'; warn.hidden = false; }
+      } else {
+        const r = horizon(Number(fa.value));
+        if (!r) { out.innerHTML = row('Result', 'Type a mass above zero.'); return; }
+        html = row('Radius of the horizon', lengthText(r.radiusKm)) + row('Width, twice that', lengthText(r.widthKm)) + row('Average density inside', `${show(r.densityKgM3)} kg/m³`);
+      }
+      out.innerHTML = html;
+    }
+    const mark = () => buttons.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.a) === Number(fa.value) && (!fb || Number(b.dataset.b) === Number(fb.value)))));
+    for (const b of buttons) b.addEventListener('click', () => { fa.value = String(Number(Number(b.dataset.a).toPrecision(6))); if (fb) fb.value = b.dataset.b!; mark(); work(); });
+    for (const f of [fa, fb]) f?.addEventListener('input', () => { mark(); work(); });
+    buttons[kind === 'gravity' ? 0 : 1].click();
+  }
+</script>
