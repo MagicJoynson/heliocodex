@@ -9,7 +9,7 @@ import { ratio, type Cell } from './record';
 // the four giants have no ground, so "sunrise to sunrise" would promise a surface that is not there
 const GIANT_DAY_NOTE = 'No ground, so no sunrise as such: this is how long the planet takes to turn once, as NASA lists it.';
 const GIANT_DAY: Record<string, string> = {
-  jupiter: GIANT_DAY_NOTE + ' The cloud tops near the equator turn about five minutes faster.',
+  jupiter: GIANT_DAY_NOTE + ' The cloud tops near the equator turn faster: 9 h 50 min against 9 h 55 min for the interior.',
   saturn: GIANT_DAY_NOTE,
   uranus: GIANT_DAY_NOTE + ' It spins backwards.',
   neptune: GIANT_DAY_NOTE,

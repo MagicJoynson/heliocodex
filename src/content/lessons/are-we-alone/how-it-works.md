@@ -21,7 +21,7 @@ Two lessons are usually drawn. Life may start readily where conditions allow, th
 | Place | Why | What is happening |
 |---|---|---|
 | Mars | Had lakes and rivers more than 3 billion years ago. Now cold and dry, with ice below ground | The Perseverance rover has explored an ancient lake bed since 2021 and has set aside rock samples. In 2024 it found a rock with chemical patterns that on Earth are often, but not always, made by microbes. Settling it needs the samples in a laboratory, and there is at present no agreed plan to bring them back |
-| Europa (moon of Jupiter) | A salt water ocean under the ice, holding about twice the water of all the Earth's oceans | Europa Clipper, launched in 2024, arrives in 2030. Europe's Juice mission arrives at Jupiter in 2031 |
+| Europa (moon of Jupiter) | A salt water ocean under the ice, thought to hold about twice the water of all the Earth's oceans | Europa Clipper, launched in 2024, arrives in 2030. Europe's Juice mission arrives at Jupiter in 2031 |
 | Enceladus (moon of Saturn) | Sprays its ocean into space through cracks. The Cassini spacecraft flew through the spray and found salts, carbon compounds, hydrogen and phosphates | No mission on its way yet |
 | Titan (moon of Saturn) | Thick air, lakes of liquid methane, and rich carbon chemistry | Dragonfly, a flying lander, is due to launch in 2028 and arrive in 2034 |
 

@@ -24,7 +24,7 @@ const rock = photoScene({
   pointers: [{ at: [0.4, 0.42], to: [0.5, 0.08], text: 'The spots', align: 'left' }],
 });
 
-const europa = photoScene({ src: '/img/learn/europa-galileo.jpg', caption: EUROPA, say: ['Europa: a sea under the ice', 'More than twice the water of all the Earth’s oceans'], zoom: [0.9, 1.05], focus: [0.45, 0.5] });
+const europa = photoScene({ src: '/img/learn/europa-galileo.jpg', caption: EUROPA, say: ['Europa: a sea under the ice', 'Thought to hold about twice the water of all the Earth’s oceans'], zoom: [0.9, 1.05], focus: [0.45, 0.5] });
 
 const enceladus = photoScene({
   src: '/img/learn/enceladus-jets-cassini.jpg',
