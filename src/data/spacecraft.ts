@@ -1,0 +1,230 @@
+// The spacecraft pages: each is a short, sourced account of one NASA mission. Every figure and date below is
+// from the mission's own NASA pages (the sources listed on each entry), and the pictures are ones already on the
+// site, with the credit and licence the sources page gives for them. "Status" is as NASA's page said on the
+// date given in `asOf`: a live figure such as a distance is never written here, because it would go stale.
+import type { Cell } from '../lib/record';
+
+export interface Craft {
+  id: string;
+  name: string;
+  /** One line under the name: what kind of craft it is. */
+  kind: string;
+  launched: string; // ISO date
+  /** Where it went, for the index. */
+  to: string;
+  /** 'Ended' with its date, or what it is doing now. */
+  status: 'active' | 'ended';
+  asOf: string;
+  lead: string;
+  cells: Cell[];
+  picture?: { src: string; width: number; height: number; alt: string; caption: string };
+  chapters: { title: string; paras: string[] }[];
+  /** Pages on this site that go with it: [label, href]. */
+  more: [string, string][];
+  sources: { label: string; url: string }[];
+}
+
+const AS_OF = '3 December 2026';
+
+export const CRAFT: Craft[] = [
+  {
+    id: 'voyager-1',
+    name: 'Voyager 1',
+    kind: 'Flyby probe, NASA',
+    launched: '1977-09-05',
+    to: 'Jupiter, Saturn, then interstellar space',
+    status: 'active',
+    asOf: AS_OF,
+    lead: 'Launched in 1977 to fly past Jupiter and Saturn, and now the most distant human-made object, out in the space between the stars.',
+    cells: [
+      { key: 'found', label: 'Launched', value: '5 September 1977', note: 'From Cape Canaveral, on a Titan IIIE-Centaur rocket.' },
+      { key: 'mass', label: 'Mass', value: '722', unit: 'kg', note: 'At launch.' },
+      { key: 'seen', label: 'Status', value: 'Still sending', note: `On its extended mission, as NASA said on ${AS_OF}.` },
+      { key: 'distance', label: 'A milestone', value: '1 light-day', note: 'On 18 November 2026 it became the first human-made object to be one light-day from the Earth. A radio message now takes a whole day to reach it.' },
+      { key: 'type', label: 'Kind', value: 'Flyby probe', note: 'It never orbited anything. It flew past each planet once.' },
+    ],
+    picture: {
+      src: '/img/learn/pale-blue-dot-voyager.jpg', width: 1100, height: 1088,
+      alt: 'A grainy dark picture crossed by pale bands of light, with one tiny pale speck in the right-hand band.',
+      caption: '<b>A photograph.</b> The Earth from 40 au away. Voyager 1 took this on 14 February 1990 from beyond Neptune, 6 billion km out. The Earth is the pale speck in the right-hand band of light, which is sunlight scattered inside the camera. Credit: NASA/JPL-Caltech.',
+    },
+    chapters: [
+      { title: 'What it was built to do', paras: [
+        'Voyager 1 and its twin, Voyager 2, were planned as a close look at Jupiter and Saturn. They replaced a much larger plan for four spacecraft that would have toured all the outer planets, which NASA cancelled in January 1972 because of the cost. The two were launched in 1977 instead, to Jupiter and Saturn.',
+        'Voyager 1 left after Voyager 2, on 5 September. It took a faster route, left the asteroid belt first, and overtook its twin on 15 December 1977.',
+      ] },
+      { title: 'What it found', paras: [
+        'It flew past Jupiter in March 1979 and Saturn in November 1980. At Jupiter it found a thin ring and two new moons, Thebe and Metis. At Saturn it found five new moons and a new ring, the G ring. It also showed active volcanoes on Io, one of the surprises of the mission.',
+        'On 14 February 1990 it turned its camera back and photographed the Earth from 6 billion km away. The picture above is part of that portrait, known as the Pale Blue Dot.',
+      ] },
+      { title: 'Where it is now', paras: [
+        'Voyager 1 crossed the edge of the Sun’s bubble of wind and magnetic field, the heliopause, in August 2012, and was the first spacecraft to reach interstellar space. It is still sending news of the particles and fields it meets, through NASA’s Deep Space Network.',
+        'It carries a Golden Record, a 12-inch gold-plated copper disc of sounds and pictures chosen to show the variety of life and culture on the Earth. The record is a greeting for anyone who finds it, and it will be a very long time before anyone could.',
+      ] },
+    ],
+    more: [['Voyager 2', '/spacecraft/voyager-2'], ['Jupiter', '/jupiter'], ['Saturn', '/saturn'], ['Robot explorers (lesson)', '/learn/robot-explorers']],
+    sources: [
+      { label: 'NASA, Voyager mission pages', url: 'https://science.nasa.gov/mission/voyager/' },
+      { label: 'NASA, Voyager 1', url: 'https://science.nasa.gov/mission/voyager/voyager-1/' },
+      { label: 'NASA, Voyager mission overview', url: 'https://science.nasa.gov/mission/voyager/mission-overview/' },
+    ],
+  },
+  {
+    id: 'voyager-2',
+    name: 'Voyager 2',
+    kind: 'Flyby probe, NASA',
+    launched: '1977-08-20',
+    to: 'Jupiter, Saturn, Uranus, Neptune, then interstellar space',
+    status: 'active',
+    asOf: AS_OF,
+    lead: 'The only spacecraft to have visited Uranus and Neptune, and the second to reach interstellar space.',
+    cells: [
+      { key: 'found', label: 'Launched', value: '20 August 1977', note: 'From Cape Canaveral, a little before its twin.' },
+      { key: 'mass', label: 'Mass', value: '722', unit: 'kg', note: 'At launch, the same as Voyager 1.' },
+      { key: 'seen', label: 'Status', value: 'Still sending', note: `On its extended mission, as NASA said on ${AS_OF}.` },
+      { key: 'distance', label: 'Planets visited', value: '4', note: 'Jupiter, Saturn, Uranus and Neptune. It is the only craft to have studied all four close up.' },
+      { key: 'type', label: 'Kind', value: 'Flyby probe', note: 'Each planet was one pass, and gravity bent its path on to the next.' },
+    ],
+    picture: {
+      src: '/img/learn/neptune-voyager-2.jpg', width: 1100, height: 1098,
+      alt: 'The deep blue globe of Neptune with a dark oval storm and thin white clouds.',
+      caption: '<b>A photograph, with chosen colours.</b> Neptune from Voyager 2 in August 1989, the only spacecraft to have been there. The blue is deeper than the eye would see. Credit: NASA/JPL.',
+    },
+    chapters: [
+      { title: 'What it was built to do', paras: [
+        'Voyager 2 was launched first, on 20 August 1977, on a slower path than its twin. It was built for Jupiter and Saturn, but in 1974 mission planners saw that if the first Voyager did well, the second could be sent on to Uranus and Neptune, using each planet’s gravity as a slingshot. That is what happened.',
+      ] },
+      { title: 'What it found', paras: [
+        'The dates of its close passes were Jupiter on 9 July 1979, Saturn on 25 August 1981, Uranus on 24 January 1986 and Neptune on 25 August 1989. Nothing has been back to Uranus or Neptune since, so nearly everything close up that we know about those two worlds comes from these few days.',
+        'At Uranus it found 10 new moons and two new rings. At Neptune it found five moons, four rings and a huge dark storm, the Great Dark Spot. It also found a 14th moon of Jupiter.',
+      ] },
+      { title: 'Where it is now', paras: [
+        'Voyager 2 crossed the termination shock, where the solar wind slows down, in August 2007, and left the Sun’s bubble, the heliopause, on 5 November 2018. NASA announced the crossing in December that year. It is still sending data about the space between the stars.',
+      ] },
+    ],
+    more: [['Voyager 1', '/spacecraft/voyager-1'], ['Uranus', '/uranus'], ['Neptune', '/neptune'], ['Fly to Neptune in 3D', '/explore?go=neptune']],
+    sources: [
+      { label: 'NASA, Voyager 2', url: 'https://science.nasa.gov/mission/voyager/voyager-2/' },
+      { label: 'NASA, Voyager mission overview', url: 'https://science.nasa.gov/mission/voyager/mission-overview/' },
+    ],
+  },
+  {
+    id: 'galileo',
+    name: 'Galileo',
+    kind: 'Orbiter and atmospheric probe, NASA',
+    launched: '1989-10-18',
+    to: 'Jupiter and its moons',
+    status: 'ended',
+    asOf: '21 September 2003',
+    lead: 'The first spacecraft to orbit an outer planet, and the one that found good signs of an ocean under the ice of Europa.',
+    cells: [
+      { key: 'found', label: 'Launched', value: '18 October 1989', note: 'From the cargo bay of the space shuttle Atlantis.' },
+      { key: 'mass', label: 'Mass', value: '2,223', unit: 'kg', note: 'At launch, including 925 kg of fuel.' },
+      { key: 'seen', label: 'Ended', value: '21 September 2003', note: 'It was steered into Jupiter on purpose, to protect Europa.' },
+      { key: 'distance', label: 'Orbits of Jupiter', value: '34', note: 'Over almost eight years, passing the big moons 35 times.' },
+      { key: 'type', label: 'Kind', value: 'Orbiter and probe', note: 'It also dropped a probe into Jupiter’s atmosphere.' },
+    ],
+    picture: {
+      src: '/img/learn/io-galileo-1999.jpg', width: 900, height: 900,
+      alt: 'Io as a yellow, orange and pale green globe dotted with black spots and red rings.',
+      caption: '<b>A photograph, stitched together from many.</b> Io, from NASA’s Galileo spacecraft on 3 July 1999, in colours close to what the eye would see. There are no craters from falling rocks to be seen. Lava and sulphur from its volcanoes, the dark spots, bury them too quickly. Credit: NASA/JPL/University of Arizona.',
+    },
+    chapters: [
+      { title: 'What it was built to do', paras: [
+        'Galileo was named for the man who found Jupiter’s four big moons in 1610. It was meant to stay with Jupiter for years, which none of the four spacecraft that had flown past before it could do, and to look at the planet, its moons and its magnetic bubble in far more detail.',
+        'It was meant to fly straight there, but when the rocket planned for it was cancelled, a weaker one had to be used. Galileo took a long way round instead, passing Venus once and the Earth twice to gain speed, and reached Jupiter in December 1995. On the way it became the first spacecraft to meet an asteroid, Gaspra, in October 1991, and then Ida in August 1993, where it found the first moon known to circle an asteroid. It also watched the pieces of comet Shoemaker-Levy 9 hit Jupiter in July 1994.',
+        'One thing went wrong: its big main antenna, 4.8 metres across, never opened fully, because probably three of its 18 ribs stuck in the closed position. Between 1993 and 1996 the team wrote new software and improved the ground stations so that the mission could be flown through the craft’s small low-gain antennas instead.',
+      ] },
+      { title: 'What it found', paras: [
+        'The probe it released in July 1995 hit Jupiter’s atmosphere on 7 December 1995 at 47.6 km a second and measured it as it fell. The mix of gases was not the same as in the Sun, which tells us something about how Jupiter formed.',
+        'At the moons, Galileo found that Io’s volcanic activity may be about 100 times greater than the Earth’s. It found that Ganymede has a magnetic field of its own, the first moon known to have one. Its magnetic readings give evidence for a layer of salty liquid water inside Europa, Ganymede and Callisto, and support the idea of an ocean under the ice of Europa.',
+      ] },
+      { title: 'How it ended', paras: [
+        'By 2003 Galileo was nearly out of fuel. NASA sent it into Jupiter on 21 September, at 48.2 km a second, on purpose, to protect a possible ocean under the ice of Europa, one of Galileo’s own discoveries. It took radio signals about 52 minutes to cross the gap between it and the Earth on that day.',
+      ] },
+    ],
+    more: [['Jupiter', '/jupiter'], ['Europa', '/worlds/europa'], ['Io', '/worlds/io'], ['Fly to Jupiter in 3D', '/explore?go=jupiter']],
+    sources: [
+      { label: 'NASA, Galileo mission page (overview, quick facts and results)', url: 'https://science.nasa.gov/mission/galileo/' },
+    ],
+  },
+  {
+    id: 'cassini-huygens',
+    name: 'Cassini–Huygens',
+    kind: 'Orbiter and Titan probe, NASA with ESA and ASI',
+    launched: '1997-10-15',
+    to: 'Saturn and Titan',
+    status: 'ended',
+    asOf: '15 September 2017',
+    lead: 'Thirteen years at Saturn: the first spacecraft to orbit it, and the one that found jets of water on Enceladus and seas on Titan.',
+    cells: [
+      { key: 'found', label: 'Launched', value: '15 October 1997', note: 'From Cape Canaveral, on a Titan IVB-Centaur rocket.' },
+      { key: 'mass', label: 'Mass', value: '5,712', unit: 'kg', note: 'At launch, with fuel and the Huygens probe. At the end it weighed 2,125 kg.' },
+      { key: 'seen', label: 'Ended', value: '15 September 2017', note: 'Deliberately flown into Saturn.' },
+      { key: 'distance', label: 'Orbits of Saturn', value: '294', note: 'Including 127 close passes of Titan and 23 of Enceladus.' },
+      { key: 'type', label: 'Kind', value: 'Orbiter and probe', note: 'The Cassini orbiter, and Huygens, a European lander for Titan.' },
+    ],
+    picture: {
+      src: '/img/learn/saturn-backlit-cassini-2013.jpg', width: 1400, height: 544,
+      alt: 'The dark disc of Saturn with the Sun hidden behind it, circled by its glowing golden rings and by faint pale blue outer rings.',
+      caption: '<b>A real picture, joined from many photographs.</b> Saturn from behind, with the Sun hidden by the planet, taken by the Cassini spacecraft on 19 July 2013. The colours are close to what the eye would see. Credit: NASA/JPL-Caltech/SSI.',
+    },
+    chapters: [
+      { title: 'What it was built to do', paras: [
+        'Cassini–Huygens was a joint mission of NASA, the European Space Agency and the Italian Space Agency. It was two craft in one: the Cassini orbiter, to study Saturn, its rings and its moons for years, and Huygens, a probe built by Europe to go down through the thick air of Titan, Saturn’s biggest moon.',
+        'It needed gravity from other planets to get there: two passes of Venus, one of the Earth and one of Jupiter. It reached Saturn on 1 July 2004 (UTC), and the planet’s family became its home for 13 years.',
+      ] },
+      { title: 'What it found', paras: [
+        'Huygens was released on 24 December 2004 and went down through Titan’s air on 14 January 2005, the most distant landing any spacecraft had made. Later, Cassini’s radar showed Titan has three seas and hundreds of smaller lakes, filled not with water but with liquid methane.',
+        'Cassini found that the small moon Enceladus sprays jets of water ice and vapour from cracks near its south pole, from an ocean of liquid water below the ice. NASA counts two ocean worlds found by the mission, Enceladus and Titan. It also discovered six named moons.',
+      ] },
+      { title: 'How it ended', paras: [
+        'Cassini’s fuel was nearly gone by 2017. Its team ended the mission with a series called the Grand Finale and then plunged it into the planet on 15 September 2017. That way the craft could never reach Enceladus or Titan one day, and the moons stay unspoiled for future missions to explore.',
+      ] },
+    ],
+    more: [['Saturn', '/saturn'], ['Enceladus', '/worlds/enceladus'], ['Titan', '/worlds/titan'], ['Fly to Saturn in 3D', '/explore?go=saturn']],
+    sources: [
+      { label: 'NASA, Cassini–Huygens', url: 'https://science.nasa.gov/mission/cassini/' },
+      { label: 'NASA, Cassini quick facts', url: 'https://science.nasa.gov/mission/cassini/quick-facts/' },
+    ],
+  },
+  {
+    id: 'new-horizons',
+    name: 'New Horizons',
+    kind: 'Flyby probe, NASA',
+    launched: '2006-01-19',
+    to: 'Pluto, then the Kuiper belt',
+    status: 'active',
+    asOf: AS_OF,
+    lead: 'The first spacecraft to visit Pluto, and the second to explore a world of the Kuiper belt, still travelling outward.',
+    cells: [
+      { key: 'found', label: 'Launched', value: '19 January 2006', note: 'From Cape Canaveral, on an Atlas V rocket.' },
+      { key: 'mass', label: 'Mass', value: '478', unit: 'kg', note: 'At launch.' },
+      { key: 'seen', label: 'Status', value: 'Still sending', note: `Out beyond Pluto in the Kuiper belt, as NASA said on ${AS_OF}.` },
+      { key: 'distance', label: 'Pluto flyby', value: '14 July 2015', note: 'Passing 12,500 km from the surface.' },
+      { key: 'type', label: 'Kind', value: 'Flyby probe', note: 'Far too fast to stop or to orbit anything.' },
+    ],
+    picture: {
+      src: '/img/learn/pluto-new-horizons.jpg', width: 1100, height: 1100,
+      alt: 'The globe of Pluto: a large pale, smooth, heart-shaped plain on the right, dark reddish ground at the lower left, and cratered country round the edges.',
+      caption: '<b>A photograph.</b> Pluto on 14 July 2015, by NASA’s New Horizons spacecraft. The colours have been strengthened to bring out the differences across the surface, so this is not quite what the eye would see. Credit: NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute.',
+    },
+    chapters: [
+      { title: 'What it was built to do', paras: [
+        'No spacecraft had ever visited Pluto when New Horizons set off. The mission, run by NASA and the Johns Hopkins Applied Physics Laboratory, was to fly past it and its moons, and then on to whatever else it could reach in the Kuiper belt, the ring of icy bodies beyond Neptune.',
+        'It left the Earth at about 58,500 km an hour, the fastest launch speed of any human-made object relative to the Earth. A pass of Jupiter on 28 February 2007 added another 14,000 km an hour and cut three years off the journey. Its power comes from a spare generator from the Cassini mission.',
+      ] },
+      { title: 'What it found', paras: [
+        'On 14 July 2015 it passed within 12,500 km of Pluto, after a journey of more than nine years. It showed a world with mountains of water ice, a bright plain about 1,000 km across shaped like a heart, and a thin blue haze. Its biggest moon, Charon, has a red cap at its pole and a canyon that wraps round its middle.',
+        'On 1 January 2019 it flew past a second target, a small Kuiper belt object called Arrokoth, the most distant world explored up close. On the way it had also photographed Jupiter’s moons Io, Europa and Ganymede.',
+      ] },
+      { title: 'Where it is now', paras: [
+        'On 1 October 2024 New Horizons reached 60 times the Earth’s distance from the Sun, twice as far out as Pluto was on the day of the flyby. It is still working, still heading out through the Kuiper belt, and still sending data.',
+      ] },
+    ],
+    more: [['Pluto', '/worlds/pluto'], ['Charon', '/worlds/charon'], ['Arrokoth', '/worlds/arrokoth']],
+    sources: [
+      { label: 'NASA, New Horizons', url: 'https://science.nasa.gov/mission/new-horizons/' },
+    ],
+  },
+];
