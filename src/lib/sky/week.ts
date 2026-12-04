@@ -278,10 +278,10 @@ export interface PlanetWeek {
   rises: Date | null; sets: Date | null;
 }
 /** The moment the evening sky is dark enough to look: the Sun 12 degrees down (or now, if it already is), and the moment the morning sky stops being. */
-export function nightEdges(from: Date, lat: number, lon: number, depth = -12): { evening: Date; morning: Date; dark: boolean } {
+export function nightEdges(from: Date, lat: number, lon: number, depth = -12, lead = 3): { evening: Date; morning: Date; dark: boolean } {
   const sun = alt.sun(lat, lon), horizon = 24 * 3600000;
   let evening = from, dark = true;
-  if (sun(from) >= depth + 3) {
+  if (sun(from) >= depth + lead) {
     const e = first(sun, depth, from, new Date(from.getTime() + horizon), false);
     if (e) evening = e; else dark = false;
   }

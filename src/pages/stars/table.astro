@@ -41,7 +41,7 @@ const lum = (l: number) => (l >= 100 ? Math.round(l).toLocaleString('en-GB') : l
   <script is:inline>if (matchMedia('(max-width: 760px)').matches && !location.search) document.querySelector('[data-fold]').open = false;</script>
   <p class="cat-count" data-count role="status" aria-live="polite">{stars.length.toLocaleString('en-GB')} stars</p>
 
-  <noscript><style>.cat-fold { display: none; } .cat tr[hidden] { display: table-row; }</style></noscript>
+  <noscript><style>.cat-fold { display: none; } .cat tr[hidden] { display: table-row !important; } @media (max-width: 760px) { .cat tr[hidden] { display: grid !important; } }</style></noscript>
   <div class="cat-wrap">
     <table class="cat" data-table>
       <thead><tr><th scope="col">Star</th><th scope="col">Constellation</th><th scope="col">Kind</th><th scope="col" class="n">Distance</th><th scope="col" class="n">Looks like</th><th scope="col" class="n">Gives out</th></tr></thead>

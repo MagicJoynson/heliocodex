@@ -169,5 +169,12 @@ test('Glance: Tromso at midsummer does not get dark', () => {
   const g = glance(new Date('2026-06-21T12:00:00Z'), 69.65, 18.96, hm);
   if (g.dark || g.tier !== 'light' || g.planets.length) throw new Error(JSON.stringify(g.tier));
 });
+test('Glance: Sydney just after astronomical dawn on the full Moon still gives one sensible night', () => {
+  for (const t of ['2026-12-23T16:30:00Z', '2026-12-23T17:00:00Z', '2026-12-23T17:10:00Z', '2026-12-23T17:30:00Z']) {
+    const from = new Date(t), g = glance(from, -33.87, 151.21, hm);
+    const hours = (g.morning.getTime() - g.evening.getTime()) / 3600000;
+    if (hours > 9 || g.evening.getTime() < from.getTime() - 1000 || g.tier === 'dark') throw new Error(`${t} ${hours.toFixed(1)} h, ${g.tier}`);
+  }
+});
 console.log(failed.length ? `\n${failed.length} failed` : '\nall passed');
 if (failed.length) throw new Error(`${failed.length} sky tests failed`);

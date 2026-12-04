@@ -27,7 +27,7 @@ export interface Glance {
 }
 
 export function glance(from: Date, lat: number, lon: number, clock: (d: Date) => string): Glance {
-  const edges = nightEdges(from, lat, lon, -18), { evening, morning } = edges;
+  const edges = nightEdges(from, lat, lon, -18, 0), { evening, morning } = edges;
   const moonAlt = (d: Date) => moonSky(moment(d, lat, lon)).altDeg;
   const { lit, waxing } = moonLit(new Date((evening.getTime() + morning.getTime()) / 2));
   const cr = crossings(moonAlt, evening, morning, 10 * MIN);
