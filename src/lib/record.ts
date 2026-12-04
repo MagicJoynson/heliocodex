@@ -6,16 +6,23 @@
  * Builds HTML strings so both Astro pages and the star pages (which are built as strings) can use it.
  */
 export type CellKey = 'distance' | 'size' | 'temperature' | 'mass' | 'light' | 'orbit' | 'day' | 'seen' | 'density' | 'moons' | 'type' | 'found';
-export interface Cell { key: CellKey; label: string; value: string; unit?: string; note?: string }
+/** Where one figure comes from, shown under it on request. Only what the source states: nothing is filled in to look complete. */
+export interface Prov { measure: string; kind: string; frame?: string; also?: string; unc: string; source: string; url: string; updated: string; checked: string }
+export interface Cell { key: CellKey; label: string; value: string; unit?: string; note?: string; prov?: Prov }
 const ORDER: CellKey[] = ['distance', 'size', 'temperature', 'mass', 'light', 'orbit', 'day', 'seen', 'density', 'moons', 'type', 'found'];
 const LABEL: Record<CellKey, string> = { distance: 'Distance', size: 'Size', temperature: 'Temperature', mass: 'Mass', light: 'Light given out', orbit: 'Once round', day: 'A day', moons: 'Moons', seen: 'Seen from the Earth', density: 'Density', type: 'Type', found: 'Found' };
 
 export const esc = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 
+function provBlock(p: Prov): string {
+  const row = (k: string, v: string) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
+  return `<details class="rc-prov"><summary>Source details</summary><dl>${row('Measurement', esc(p.measure))}${p.frame ? row('Reference', esc(p.frame)) : ''}${row('Kind of figure', esc(p.kind))}${p.also ? row('Also given', esc(p.also)) : ''}${row('Uncertainty', esc(p.unc))}${row('Source', `<a href="${p.url}" rel="noopener">${esc(p.source)}</a>`)}${row('Source date', esc(p.updated))}${row('Checked here', esc(p.checked))}</dl></details>`;
+}
+
 export function sheet(cells: Cell[]): string {
   const have = new Map(cells.map((c) => [c.key, c]));
   const list = ORDER.filter((k) => have.has(k)).map((k) => have.get(k)!);
-  return `<dl class="rec-sheet">${list.map((c) => `<div class="rc" data-k="${c.key}"><dt>${c.label || LABEL[c.key]}</dt><dd><b>${c.value}</b>${c.unit ? ` <span>${c.unit}</span>` : ''}${c.note ? `<p>${c.note}</p>` : ''}</dd></div>`).join('')}</dl>`;
+  return `<dl class="rec-sheet">${list.map((c) => `<div class="rc" data-k="${c.key}"><dt>${c.label || LABEL[c.key]}</dt><dd><b>${c.value}</b>${c.unit ? ` <span>${c.unit}</span>` : ''}${c.note ? `<p>${c.note}</p>` : ''}${c.prov ? provBlock(c.prov) : ''}</dd></div>`).join('')}</dl>`;
 }
 
 /** The top of a record: where it sits, its name and kind on one line, and one sentence. */
