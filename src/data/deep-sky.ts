@@ -267,7 +267,7 @@ export const DEEP_SKY: DeepSky[] = [
     constellation: 'Lyra',
     also: 'M57 Messier 57 NGC 6720 planetary nebula white dwarf',
     cells: [
-      { key: 'distance', value: '2,000', unit: 'light years', note: 'NASA’s Messier catalogue figure. ESA/Hubble’s page for the picture below says about 2,500, so the sources differ.' },
+      { key: 'distance', value: '2,000', unit: 'light years', note: 'NASA’s Messier catalogue figure. ESA/Hubble’s page for this picture says about 2,500, so the sources differ.' },
       { key: 'type', value: 'Planetary nebula', note: 'Gas shed by a dying star. The name is old and has nothing to do with planets.' },
     ],
     chapters: [
@@ -295,27 +295,27 @@ export const DEEP_SKY: DeepSky[] = [
     name: 'The Triangulum Galaxy',
     kind: 'Spiral galaxy',
     summary: 'The Triangulum Galaxy (M33) is a spiral galaxy about 3 million light years away in the constellation Triangulum, about half the size of the Milky Way.',
-    lead: 'The third large galaxy of our Local Group, after the Milky Way and Andromeda.',
+    lead: 'A spiral galaxy about half the size of the Milky Way, in the triangle-shaped constellation Triangulum.',
     constellation: 'Triangulum',
     also: 'M33 Messier 33 NGC 598 Triangulum pinwheel spiral Local Group',
     cells: [
       { key: 'distance', value: 'About 3', unit: 'million light years', note: 'NASA’s and ESA/Hubble’s figure.' },
       { key: 'size', value: 'About half', unit: 'the Milky Way’s size', note: 'NASA’s Messier catalogue page. It gives no width in light years.' },
-      { key: 'type', value: 'Spiral', note: 'A flat disc with arms, seen at a slant.' },
+      { key: 'type', value: 'Spiral', note: 'A flat disc with spiral arms.' },
     ],
     chapters: [
       {
         title: 'What it is',
         paras: [
-          'The Triangulum Galaxy is a spiral galaxy in the small triangle of stars that gives the constellation its name. It is about half the size of the Milky Way, and part of the family of galaxies we belong to, the Local Group.',
-          'The Hubble picture below is a mosaic of about 54 separate pointings of the telescope. It shows the centre of the galaxy and its inner spiral arms, not the whole galaxy. Millions of stars, hundreds of star clusters and bright glowing clouds can be told apart in it.',
+          'The Triangulum Galaxy is a spiral galaxy in the triangle-shaped constellation Triangulum, about 3 million light years away. It is about half the size of the Milky Way.',
+          'The Hubble picture here is a mosaic of about 54 separate pointings of the telescope. It shows the centre of the galaxy and its inner spiral arms, not the whole galaxy. Millions of stars, hundreds of star clusters and bright glowing clouds can be told apart in it.',
         ],
       },
     ],
     photo: {
       src: '/img/learn/triangulum-galaxy-hubble.jpg', width: 1100, height: 619,
       alt: 'A wide field of countless stars, with curving arms of blue stars and pink glowing clouds crossing dark dust lanes.',
-      caption: '<b>A photograph of the central part of the galaxy.</b> A Hubble mosaic of the Triangulum Galaxy, cut down in size. Credit: NASA, ESA, and M. Durbin, J. Dalcanton and B. F. Williams (University of Washington), CC BY 4.0.',
+      caption: '<b>A photograph of the central part of the galaxy.</b> A Hubble mosaic of the Triangulum Galaxy, cut down in size. Credit: NASA, ESA, and M. Durbin, J. Dalcanton, and B. F. Williams (University of Washington), CC BY 4.0.',
     },
     go: 'local-group',
     lessons: ['kinds-of-galaxy', 'how-galaxies-form-and-change'],
@@ -335,7 +335,7 @@ export const DEEP_SKY: DeepSky[] = [
     cells: [
       { key: 'distance', value: 'About 30', unit: 'million light years', note: 'ESA/Hubble’s figure. NASA’s Messier page says 28 million, so the sources differ.' },
       { key: 'size', value: '50,000', unit: 'light years across', note: 'ESA/Hubble’s figure.' },
-      { key: 'mass', label: 'Mass', value: '800 billion', unit: 'Suns', note: 'Both NASA and ESA/Hubble give this, for one of the most massive members of its group of galaxies.' },
+      { key: 'mass', label: 'Mass', value: '800 billion', unit: 'Suns', note: 'Both NASA and ESA/Hubble give this figure. ESA/Hubble calls it one of the most massive objects in its group of galaxies.' },
       { key: 'type', value: 'Spiral', note: 'Tilted nearly edge-on, so we see the disc from the side.' },
     ],
     chapters: [
