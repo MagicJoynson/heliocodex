@@ -81,7 +81,7 @@ export const CRAFT: Craft[] = [
     cells: [
       { key: 'found', label: 'Launched', value: '20 August 1977', note: 'From Cape Canaveral, a little before its twin.' },
       { key: 'mass', label: 'Mass', value: '722', unit: 'kg', note: 'At launch, the same as Voyager 1.' },
-      { key: 'seen', label: 'Status', value: 'Extended mission', note: 'NASA said on 19 November 2026 that new energy-saving steps should keep its science instruments running until at least the 50th anniversary of its launch, in 2027.' },
+      { key: 'seen', label: 'Status', value: 'Extended mission', note: 'NASA said on 19 November 2026 that the latest energy-saving effort should keep its science instruments running until at least the 50th anniversary of its launch, in 2027.' },
       { key: 'distance', label: 'Planets visited', value: '4', note: 'Jupiter, Saturn, Uranus and Neptune. It is the only craft to have studied all four close up.' },
       { key: 'type', label: 'Kind', value: 'Flyby probe', note: 'Each planet was one pass, and gravity bent its path on to the next.' },
     ],
@@ -99,7 +99,7 @@ export const CRAFT: Craft[] = [
         'At Uranus it found 10 new moons and two new rings. At Neptune it found new moons, four rings and a huge dark storm, the Great Dark Spot. It also found a 14th moon of Jupiter.',
       ] },
       { title: 'Where it is now', paras: [
-        'Voyager 2 crossed the termination shock, where the solar wind slows down, in August 2007, and left the Sun’s bubble, the heliopause, on 5 November 2018. NASA announced the crossing in December that year. NASA said on 19 November 2026 that its new energy-saving steps should keep its science instruments running until at least the 50th anniversary of its launch next year.',
+        'Voyager 2 crossed the termination shock, where the solar wind slows down, in August 2007, and left the Sun’s bubble, the heliopause, on 5 November 2018. NASA announced the crossing in December that year. NASA said on 19 November 2026 that its the latest energy-saving effort should keep its science instruments running until at least the 50th anniversary of its launch next year.',
       ] },
     ],
     more: [['Voyager 1', '/spacecraft/voyager-1'], ['Uranus', '/uranus'], ['Neptune', '/neptune'], ['Fly to Neptune in 3D', '/explore?go=neptune']],
@@ -217,7 +217,7 @@ export const CRAFT: Craft[] = [
         'It left the Earth at about 58,500 km an hour, the fastest launch speed of any human-made object relative to the Earth. A pass of Jupiter on 28 February 2007 added another 14,000 km an hour and cut three years off the journey. Its power comes from a spare generator from the Cassini mission.',
       ] },
       { title: 'What it found', paras: [
-        'On 14 July 2015 it passed within 12,500 km of Pluto, after a journey of more than nine years. It showed a world with mountains of water ice, a bright plain about 1,000 km across shaped like a heart, and a thin blue haze. Its biggest moon, Charon, has a red cap at its pole and a canyon that wraps round its middle.',
+        'On 14 July 2015 it passed within 12,500 km of Pluto, after a journey of more than nine years. It showed a world with icy mountains, a bright plain about 1,000 km across shaped like a heart, and a thin blue haze. Its biggest moon, Charon, has a reddish cap at its pole and a canyon that wraps round its middle.',
         'On 1 January 2019 it flew past a second target, a small Kuiper belt object called Arrokoth, the most distant world explored up close. On the way it had also photographed Jupiter’s moons Io, Europa and Ganymede.',
       ] },
       { title: 'Where it is now', paras: [
