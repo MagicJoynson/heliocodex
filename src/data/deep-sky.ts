@@ -18,11 +18,8 @@ export interface DeepSky {
   cells: DeepSkyCell[];
   chapters: { title: string; paras: string[] }[];
   photo: { src: string; width: number; height: number; alt: string; caption: string };
-<<<<<<< HEAD
   /** a second picture, shown in the first chapter */
   photo2?: { src: string; width: number; height: number; alt: string; caption: string };
-=======
->>>>>>> 46ba566e76c3984a5ce9f691e4104fc8b58fb44a
   /** the id /explore?go= takes, where the 3D view can place it */
   go?: string;
   /** the Atlas entry, where there is one */
@@ -147,10 +144,7 @@ export const DEEP_SKY: DeepSky[] = [
     lessons: ['nebulae-and-star-birth', 'how-stars-live-and-die'],
     sources: [
       { label: 'ESA/Hubble, heic0601a', url: 'https://esahubble.org/images/heic0601a/' },
-<<<<<<< HEAD
       { label: 'NASA, Hubble Messier catalog: M42, the Orion Nebula (constellation Orion)', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-42/' },
-=======
->>>>>>> 46ba566e76c3984a5ce9f691e4104fc8b58fb44a
       { label: 'Kounkel and others 2017, GOBELINS survey (arXiv 1609.04041)', url: 'https://arxiv.org/abs/1609.04041' },
     ],
   },
@@ -163,11 +157,7 @@ export const DEEP_SKY: DeepSky[] = [
     constellation: 'Serpens',
     also: 'Eagle Nebula M16 NGC 6611 pillars Hubble Webb',
     cells: [
-<<<<<<< HEAD
       { key: 'distance', value: '6,500', unit: 'light years', note: 'The figure on NASA’s Webb page for the Eagle Nebula, which the pillars sit in. NASA’s Messier 16 page and ESA/Hubble say 7,000, so the sources differ.' },
-=======
-      { key: 'distance', value: '6,500', unit: 'light years', note: 'NASA’s figure for the Eagle Nebula, which the pillars sit in.' },
->>>>>>> 46ba566e76c3984a5ce9f691e4104fc8b58fb44a
       { key: 'type', value: 'Columns', note: 'Gas and dust. Dense cloud left standing as the light of nearby young stars wears the rest away.' },
       { key: 'found', label: 'Famous pictures', value: '1995', note: 'Hubble first photographed them in 1995 and again in 2014. Webb’s infrared picture of 2022 shows the stars inside.' },
     ],
@@ -188,10 +178,7 @@ export const DEEP_SKY: DeepSky[] = [
     },
     lessons: ['the-whole-spectrum', 'nebulae-and-star-birth'],
     sources: [
-<<<<<<< HEAD
       { label: 'NASA, Hubble Messier catalog: M16, the Eagle Nebula (constellation Serpens)', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-16/' },
-=======
->>>>>>> 46ba566e76c3984a5ce9f691e4104fc8b58fb44a
       { label: 'NASA Science, Webb’s portrait of the Pillars of Creation', url: 'https://science.nasa.gov/missions/webb/nasas-webb-takes-star-filled-portrait-of-pillars-of-creation/' },
     ],
   },
@@ -220,7 +207,6 @@ export const DEEP_SKY: DeepSky[] = [
       },
     ],
     photo: {
-<<<<<<< HEAD
       src: '/img/learn/lmc-vista-eso.jpg', width: 1100, height: 1229,
       alt: 'A mottled glow of old stars along a central bar, with arms of fainter stars and clouds spreading out on a black background.',
       caption: '<b>A picture from an infrared telescope, with the colours chosen.</b> The Large Magellanic Cloud and its surroundings, seen by the VISTA survey telescope in infrared light. Credit: ESO/VMC Survey, CC BY 4.0, cut down in size.',
@@ -229,22 +215,14 @@ export const DEEP_SKY: DeepSky[] = [
       src: '/img/learn/supernova-1987a-hubble.jpg', width: 1100, height: 1100,
       alt: 'A small bright ring like a string of pearls, with two fainter, larger loops round it, among scattered stars.',
       caption: '<b>A photograph of one small part.</b> What is left of Supernova 1987A, by the Hubble Space Telescope. Credit: ESA/Hubble and NASA, CC BY 4.0.',
-=======
-      src: '/img/learn/supernova-1987a-hubble.jpg', width: 1100, height: 1100,
-      alt: 'A small bright ring like a string of pearls, with two fainter, larger loops round it, among scattered stars.',
-      caption: '<b>A photograph, not of the whole galaxy.</b> What is left of Supernova 1987A in the Large Magellanic Cloud, by the Hubble Space Telescope. Credit: ESA/Hubble and NASA, CC BY 4.0.',
->>>>>>> 46ba566e76c3984a5ce9f691e4104fc8b58fb44a
     },
     go: 'local-group',
     atlas: '/atlas#mark-large-magellanic-cloud',
     lessons: ['supernovae', 'kinds-of-galaxy'],
     sources: [
       { label: 'NASA, Swift surveys of the Magellanic Clouds', url: 'https://svs.gsfc.nasa.gov/11293' },
-<<<<<<< HEAD
       { label: 'ESO, The Large Magellanic Cloud revealed by VISTA (eso1914a; lists the constellation as Mensa)', url: 'https://www.eso.org/public/images/eso1914a/' },
       { label: 'IAU, the 88 constellations and their boundaries (Delporte 1930)', url: 'https://www.iau.org/public/themes/constellations/' },
-=======
->>>>>>> 46ba566e76c3984a5ce9f691e4104fc8b58fb44a
       { label: 'NASA Science, Large Magellanic Cloud', url: 'https://science.nasa.gov/universe/galaxies/large-magellanic-cloud/' },
       { label: 'McConnachie 2012, Astronomical Journal 144, 4', url: 'https://ui.adsabs.harvard.edu/abs/2012AJ....144....4M' },
     ],
@@ -280,7 +258,6 @@ export const DEEP_SKY: DeepSky[] = [
       { label: 'ESA/Hubble, heic0506a', url: 'https://esahubble.org/images/heic0506a/' },
     ],
   },
-<<<<<<< HEAD
   {
     id: 'ring-nebula',
     name: 'The Ring Nebula',
@@ -312,8 +289,6 @@ export const DEEP_SKY: DeepSky[] = [
       { label: 'NASA, Hubble Messier catalog: M57, the Ring Nebula', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-57/' },
     ],
   },
-=======
->>>>>>> 46ba566e76c3984a5ce9f691e4104fc8b58fb44a
 ];
 
 export const deepSky = (id: string) => DEEP_SKY.find((d) => d.id === id);
