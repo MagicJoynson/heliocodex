@@ -54,7 +54,7 @@ Saturn has the same arrangement on a smaller scale. Enceladus goes round twice f
 
 **Why Neptune and Pluto never meet.** Pluto's stretched orbit brings it closer to the Sun than Neptune for 20 years in every 248. That looks like a collision waiting to happen. But three laps of Neptune take 494 years and two laps of Pluto take 496, near enough the same (sums from NASA's figures). Whenever Pluto is crossing Neptune's path, Neptune is far away round the other side of its orbit. The two never come closer than about 17 times the distance from the Earth to the Sun.
 
-**Chains round other stars.** The seven planets of TRAPPIST-1 are in step all the way along: in the time the outermost goes round twice, the others go round 3, 4, 6, 9, 15 and 24 times. A star called HD 110067 has six planets in a chain of the same kind. Such chains are thought to be left over from the way planets drift inward through the disc they form in. They are fragile, and a system that still has one has probably been undisturbed since it formed.
+**Chains round other stars.** The seven planets of TRAPPIST-1 are in step all the way along: in the time the outermost goes round twice, the others go round 3, 4, 6, 9, 15 and 24 times. A star called HD 110067 has six planets in a chain of the same kind. Such chains are thought to be left over from the way planets drift inward through the disc they form in. A system that still has one has probably been undisturbed since it formed.
 
 **Common mistakes.**
 

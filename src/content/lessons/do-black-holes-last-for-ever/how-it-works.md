@@ -1,6 +1,10 @@
 ---
 sources:
   - { label: "Wikipedia, Hawking radiation", url: "https://en.wikipedia.org/wiki/Hawking_radiation" }
+  - { label: "D. N. Page, Hawking radiation and black hole thermodynamics, New J. Phys. 7 (2005)", url: "https://arxiv.org/abs/hep-th/0409024" }
+  - { label: "M. C. LoPresto, Some Simple Black Hole Thermodynamics, The Physics Teacher 41 (2003)", url: "https://web.stanford.edu/~oas/SI/SRGR/lib/BlackHoleThermoShort.pdf" }
+  - { label: "Fermi-LAT Collaboration, Search for Gamma-Ray Emission from Local Primordial Black Holes, ApJ 857 (2018)", url: "https://arxiv.org/abs/1802.00100" }
+  - { label: "J. Steinhauer, Observation of quantum Hawking radiation and its entanglement in an analogue black hole, Nature Physics 12 (2016)", url: "https://arxiv.org/abs/1510.00621" }
   - { label: "S. W. Hawking, Black hole explosions?, Nature 248 (1974)", url: "https://www.nature.com/articles/248030a0" }
   - { label: "NASA image library, Stephen Hawking at NASA's 50th anniversary lecture", url: "https://images.nasa.gov/details/200804210009HQ" }
   - { label: "NASA image library, Fermi sees the gamma-ray sky", url: "https://images.nasa.gov/details/GSFC_20171208_Archive_e002215" }

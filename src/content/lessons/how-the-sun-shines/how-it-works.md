@@ -4,8 +4,9 @@ sources:
   - { label: "Nobel Prize in Physics 2002 (solar neutrinos detected)", url: "https://www.nobelprize.org/prizes/physics/2002/summary/" }
   - { label: "Nobel Prize in Physics 2015 (neutrinos change type)", url: "https://www.nobelprize.org/prizes/physics/2015/summary/" }
   - { label: "NASA NSSDC Sun fact sheet (mass and output)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
-  - { label: "Wikipedia, Solar core (power at the centre)", url: "https://en.wikipedia.org/wiki/Solar_core" }
-  - { label: "Wikipedia, Faint young Sun paradox", url: "https://en.wikipedia.org/wiki/Faint_young_Sun_paradox" }
+  - { label: "NASA Marshall Space Flight Center, Solar Physics: the interior", url: "https://solarscience.msfc.nasa.gov/interior.shtml" }
+  - { label: "ABC Science, Dr Karl: Lazy Sun is less energetic than compost", url: "http://www.abc.net.au/science/articles/2012/04/17/3478276.htm" }
+  - { label: "Feulner, The faint young Sun problem (Reviews of Geophysics, 2012)", url: "https://arxiv.org/abs/1204.4449" }
 lastChecked: 2026-11-10
 ---
 **An old puzzle.** In the 1800s nobody knew what kept the Sun hot. The best idea was that it was slowly shrinking, and that the squeeze warmed it. That would keep it going for a few tens of millions of years. Geologists and biologists, though, were finding that the Earth was far older than that. Something was missing.
@@ -43,11 +44,11 @@ Mass into energy: Einstein's rule says that energy is mass times the speed of li
 
 Lifetime: only the innermost tenth of the Sun's hydrogen ever gets hot enough to fuse, and fusion turns 0.7 per cent of it into energy. That store, divided by the output, lasts about 10 billion years. The Sun is 4.6 billion years old, so it is about half-way.
 
-**A surprisingly feeble furnace.** The Sun's core is not a raging explosion. At the very centre, each cubic metre makes about 276 watts. Volume for volume, that is about what a warm compost heap gives off, and less than a living human body. The Sun is bright because it is huge and because the heat takes so long to get out, not because any one part of it is working hard.
+**A surprisingly feeble furnace.** The Sun's core is not a raging explosion. At the very centre, each cubic metre makes about 276 watts. Volume for volume, that is about what a warm compost heap gives off. The Sun is bright because it is huge and because the heat takes so long to get out, not because any one part of it is working hard.
 
 **The steps.** Fusion in the Sun goes in three stages. Two protons join to make a heavy form of hydrogen, and one of them turns into a neutron as they do so. This is the slow step that sets the pace of the whole Sun. That nucleus quickly picks up a third proton to make a light form of helium. Lastly, two of those collide and make one ordinary helium nucleus, throwing two protons back. In all, four protons go in and one helium nucleus comes out, with two neutrinos.
 
-**The Sun is slowly getting brighter.** As hydrogen turns to helium, the core becomes denser and hotter and the fusion runs a little faster. The Sun gives out about 30 per cent more light now than it did when it formed. That slow rise will go on, and in about a billion years it will make the Earth too hot for its seas.
+**The Sun is slowly getting brighter.** As hydrogen turns to helium, the core becomes denser and hotter and the fusion runs a little faster. The Sun gives out about 40 per cent more light now than it did when it formed. That slow rise will go on, and in about a billion years it will make the Earth too hot for its seas.
 
 **Listening to the inside.** There is a second way of checking the core, besides neutrinos. The whole Sun rings like a bell. Sound waves cross its interior and make the surface rise and fall, in millions of overlapping notes, with periods of about five minutes. The exact notes depend on the temperature and density all the way down. They match the model of the Sun's interior to within a fraction of one per cent.
 

@@ -39,7 +39,7 @@ The step from pebbles to planetesimals is the hard one. Pebbles tend to bounce o
 
 **Why two kinds.** Near the Sun the disc was hot, and only rock and metal were solid. Those make up a small share of the material, so the inner planets stayed small. Beyond the frost line, between where Mars and Jupiter are now, water froze as well, and there was several times more solid stuff to build with. Out there, cores grew to about ten times the mass of the Earth while the gas was still around. A core that heavy pulls in hydrogen and helium without limit. Jupiter and Saturn are the result. Uranus and Neptune grew more slowly and caught less gas before it was gone.
 
-**The last big collision.** The Earth's final major impact, with a body about the size of Mars, is thought to have thrown off the material that became the Moon, about 4.5 billion years ago.
+**The last big collision.** The Earth's final major impact, with a body at least as big as Mars, is thought to have thrown off the material that became the Moon, about 4.5 billion years ago.
 
 **Planets move.** The planets probably did not form exactly where they are. Computer models in which the giants shifted their orbits early on do a better job of explaining the thin asteroid belt, the tilted orbits in the Kuiper Belt and the small size of Mars. This is the least settled part of the story, and there are several competing versions.
 

@@ -7,9 +7,10 @@ sources:
   - { label: "NASA, Mars facts", url: "https://science.nasa.gov/mars/facts/" }
   - { label: "NASA, InSight science highlights", url: "https://science.nasa.gov/mission/insight/science-highlights/" }
   - { label: "University of Colorado, MAVEN findings reveal how Mars' atmosphere was lost to space (2017)", url: "https://www.colorado.edu/today/2017/03/30/maven-findings-reveal-how-mars-atmosphere-was-lost-space" }
+  - { label: "Lobanov, Chicherov and Sharov, The 50th Anniversary of the Start of Drilling the Kola Superdeep Well (Arktika i Sever, 2021)", url: "https://arcticandnorth.ru/upload/iblock/df4/267_284.pdf" }
   - { label: "Wikipedia, Kola Superdeep Borehole", url: "https://en.wikipedia.org/wiki/Kola_Superdeep_Borehole" }
 ---
-The deepest hole ever drilled is in the far north of Russia. Work on it began in 1970, and by 1989 it had reached 12,262 metres. It is 23 centimetres wide. The centre of the Earth is 6,371 kilometres down, so after nineteen years the drill had gone less than a five-hundredth of the way. The drill was not stopped by hard rock. In 1992 work on one branch of the hole was halted because the rock at about 11,900 metres was at 180 degrees, hotter than expected. Nobody has seen the inside of a planet. It has had to be worked out.
+The deepest hole ever drilled is in the far north of Russia. Work on it began in 1970, and by 1990 it had reached 12,262 metres. At the bottom it is about 21 centimetres wide. The centre of the Earth is 6,371 kilometres down, so after twenty years the drill had gone less than a five-hundredth of the way. The rock grew hot, about 180 degrees at 10 kilometres down and over 200 at the bottom, but it was money that ended the work, in 1992. Nobody has seen the inside of a planet. It has had to be worked out.
 
 Earthquakes do the work. A big one shakes the whole planet, and the shaking travels right through it to instruments on the far side. There are two kinds of wave. One kind can pass through liquid and one cannot. On the far side of the Earth from an earthquake, the second kind never arrives. Something liquid is in the way.
 

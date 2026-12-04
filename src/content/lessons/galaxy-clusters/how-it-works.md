@@ -4,7 +4,8 @@ sources:
   - { label: "Chandra X-ray Observatory, Groups and clusters of galaxies", url: "https://chandra.harvard.edu/xray_sources/galaxy_clusters.html" }
   - { label: "Chandra X-ray Observatory, 1E 0657-56: the Bullet Cluster (2006)", url: "https://chandra.harvard.edu/photo/2006/1e0657/" }
   - { label: "ESA/Hubble, The Coma Galaxy Cluster as seen by Hubble (2008)", url: "https://esahubble.org/images/heic0813a/" }
-  - { label: "Wikipedia, Coma Cluster", url: "https://en.wikipedia.org/wiki/Coma_Cluster" }
+  - { label: "de Swart, Bertone and van Dongen, How dark matter came to matter (Nature Astronomy, 2017)", url: "https://arxiv.org/abs/1703.00013" }
+  - { label: "Mei and others, The ACS Virgo Cluster Survey XIII: SBF distance catalog and the 3D structure of the Virgo Cluster (2007)", url: "https://arxiv.org/abs/astro-ph/0702510" }
   - { label: "Wikipedia, Virgo Cluster", url: "https://en.wikipedia.org/wiki/Virgo_Cluster" }
   - { label: "Chandra X-ray Observatory, Perseus Cluster sound waves (2003)", url: "https://chandra.harvard.edu/press/03_releases/press_090903.html" }
 lastChecked: 2026-11-11
@@ -30,7 +31,7 @@ lastChecked: 2026-11-11
 
 **The first sign of dark matter.** In 1933 the Swiss astronomer Fritz Zwicky measured how fast the galaxies of the Coma Cluster were moving, using the shifts of the lines in their light. They were going far too fast. With only the mass he could see, the cluster should have flown apart long ago. He wrote that it must be held together by "dunkle Materie", dark matter. Hardly anyone took the idea seriously for decades.
 
-**Two famous clusters.** The Virgo Cluster is the nearest large one. Its centre is about 54 million light years away and it has about 1,300 galaxies, perhaps as many as 2,000. Our own Local Group lies on its outskirts. The Coma Cluster is about 320 million light years away and has more than 1,000 identified galaxies.
+**Two famous clusters.** The Virgo Cluster is the nearest large one. Its centre is about 54 million light years away and it has about 1,300 galaxies, perhaps as many as 2,000. Our own Local Group is part of the same great supercluster of galaxies. The Coma Cluster is about 300 million light years away and has more than 1,000 identified galaxies.
 
 **A worked example: why the gas gives out X-rays.** The galaxies in a big cluster move at about 1,000 km a second, and the gas between them is held by the same gravity, so its particles move at about that speed too. For a gas, speed is temperature. A gas of hydrogen whose particles move at 1,000 km a second is at about 40 million degrees (a sum, from the mass of a hydrogen nucleus). Anything that hot gives out X-rays, not visible light, which is why this gas went unseen until X-ray telescopes were put in orbit in the 1970s.
 

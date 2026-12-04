@@ -21,7 +21,7 @@ When the far galaxy, the near one and the Earth sit almost exactly in a line, th
 
 When the line-up is a little off, the ring breaks into separate copies. The four bright dots here, known as the Einstein Cross and found in 1985, are one single quasar, the blazing centre of a far galaxy, seen four times over. Its light set out about 10 billion years ago. The faint glow in the middle is the galaxy doing the bending, whose light has taken only about half a billion years to get here.
 
-The paths are not the same length, so the four pictures arrive at different times, and astronomers use the delays to measure how fast the universe is expanding. In 1937 Fritz Zwicky suggested that galaxies could act as lenses. It was confirmed in 1979, when two close quasars turned out to be a single one seen twice.
+The paths are not the same length, so the four pictures arrive at different times, and astronomers use the delays to measure how fast the universe is expanding. In 1937 Fritz Zwicky suggested that galaxies could act as lenses. The first example was found in 1979, when two close quasars turned out to be a single one seen twice.
 
 Bending the light also gathers it. Light that was heading wide of the Earth is turned towards us, so the thing behind looks brighter than it has any right to. In 2022 Hubble picked out a single star, nicknamed Earendel, whose light set out 12.9 billion years ago. A cluster of galaxies in front of it makes it look a thousand times brighter or more. Without that, no telescope could have seen it.
 

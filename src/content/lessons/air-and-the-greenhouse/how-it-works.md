@@ -6,7 +6,8 @@ sources:
   - { label: "NASA NSSDC Venus fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html" }
   - { label: "NASA NSSDC Mars fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html" }
   - { label: "NASA NSSDC Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
-  - { label: "Wikipedia, John Tyndall", url: "https://en.wikipedia.org/wiki/John_Tyndall" }
+  - { label: "Royal Institution, Who discovered the greenhouse effect?", url: "https://www.rigb.org/blog/2019/may/who-discovered-the-greenhouse-effect" }
+  - { label: "John Tyndall, Contributions to Molecular Physics in the Domain of Radiant Heat (1872), Internet Archive", url: "https://archive.org/stream/contributionsto01tyndgoog/contributionsto01tyndgoog_djvu.txt" }
 lastChecked: 2026-11-10
 ---
 **How the blanket works.** Sunlight arrives mostly as visible light, and air is transparent to that. The ground soaks it up, warms, and gives the energy back out as infrared, which is heat you cannot see. Some gases, carbon dioxide and water vapour above all, absorb infrared. They catch the heat on its way out and send part of it back down. The ground ends up warmer than it would be with no air.
