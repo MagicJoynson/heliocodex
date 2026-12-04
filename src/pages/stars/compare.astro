@@ -79,7 +79,7 @@ import { compareEntries as all } from '../../lib/sky/compare';
   const $ = <T extends Element = HTMLElement>(q: string) => document.querySelector<T>(q)!;
   const width = (e: E) => e.r >= 100 ? nf(Math.round(e.r / 10) * 10) : e.r >= 10 ? nf(Math.round(e.r)) : sig(e.r, 2);
   const nm = (e: E) => (e.id === 'sun' ? 'the Sun' : e.name);
-  const suns = (e: E) => e.id === 'sun' ? '1 Sun' : e.rUnc ? `${e.r} ± ${e.rUnc} Suns` : Math.abs(width(e) - 1) < 0.005 ? 'about 1 Sun' : `${width(e)} Suns`;
+  const suns = (e: E) => e.id === 'sun' ? '1 Sun' : e.rUnc ? `${e.r} ± ${e.rUnc} Suns` : Math.abs(Number(width(e)) - 1) < 0.005 ? 'about 1 Sun' : `${width(e)} Suns`;
   const sunsL = (l: number) => l >= 0.995 && l < 1.005 ? '1 Sun' : `${lum(l)} Suns`;
   const km = (e: E) => { const m = e.r * SUN_WIDTH_KM / 1e6; return m >= 100 ? `${nf(Math.round(m))} million` : `${sig(m, 3)} million`; };
   const lum = (l: number) => l >= 100 ? nf(Math.round(l)) : l >= 1 ? sig(l, 3) : sig(l, 2);

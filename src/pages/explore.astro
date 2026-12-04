@@ -96,6 +96,9 @@ import { groups } from '../lib/nav';
     <!-- where you are, as a path: Milky Way / Solar System / Jupiter. Each part flies there -->
     <nav class="crumbs" id="crumbs" aria-label="Where you are" inert></nav>
 
+    <!-- the Solar System from above: the planets where they are now, and you. Only inside the planets' reach; hidden on a phone, where there is no room -->
+    <div class="minimap" id="minimap" aria-hidden="true"><svg viewBox="0 0 140 140" width="140" height="140"></svg><span>From above</span></div>
+
     <!-- Back: the place you were at before (the only part of the old place panel that is kept) -->
     <button type="button" class="back-chip" id="step-back" disabled title="Back to the place you were at before (B)" inert><span aria-hidden="true">←</span> <span id="back-name">Back</span></button>
 
@@ -331,6 +334,8 @@ import { groups } from '../lib/nav';
         if (v >= 1000) return `${Math.round(v / 1000).toLocaleString('en-GB')} km/s`;
         return `${Math.round(v)} m/s`;
       };
+      // past the speed of light the readout says so: this is a way of looking round, not travel as it could happen
+      const accel = (v: number) => (v >= 299_792_458 ? ' · faster than light, simulated' : '');
       // a catalogue star the camera has flown to is shown at the distance its page gives (Gaia for Proxima Centauri),
       // not at where the camera stopped, which is a little short of it
       let focusId = '';
@@ -454,7 +459,7 @@ import { groups } from '../lib/nav';
               // circling: how far from what you are looking at; flying yourself: how high above the ground
               $('r-k').textContent = r.far ? 'Your distance from the Sun' : r.mode === 'free' ? `Height above ${r.target}` : name === 'the Sun' ? 'Distance to the Sun\u2019s surface' : `Distance to ${name}`;
               $('r-v').textContent = fmt(r.mode === 'free' || r.far ? (r.far ? shown(r.alt) : r.alt) : r.dist);
-              $('r-k2').textContent = r.mode === 'free' ? (r.coasting ? `${fmtSpeed(r.speed)} · coasting, X to stop` : fmtSpeed(r.speed)) : football && r.far ? `Sun as a football: ${fmt(shown(r.alt) * (0.22 / (SUN_WIDTH_KM * 1000)))}` : '';
+              $('r-k2').textContent = r.mode === 'free' ? (r.coasting ? `${fmtSpeed(r.speed)}${accel(r.speed)} · coasting, X to stop` : `${fmtSpeed(r.speed)}${accel(r.speed)}`) : football && r.far ? `Sun as a football: ${fmt(shown(r.alt) * (0.22 / (SUN_WIDTH_KM * 1000)))}` : '';
             }
             $('tech').textContent = r.tech;
             $('gen').textContent = r.note ?? '';
@@ -487,7 +492,7 @@ import { groups } from '../lib/nav';
                 body.classList.toggle('trip-end', secs < 1.2);
                 $('eta-k').textContent = r.turning ? 'Turning to face' : 'On the way to';
                 $('eta-d').textContent = `${fmt(togo)} to go · ${secs < 1 ? 'arriving' : `${Math.round(secs)} s`}`;
-                $('eta-s').textContent = r.turning ? 'Not moving yet' : r.speed > 0 ? fmtSpeed(r.speed) : '';
+                $('eta-s').textContent = r.turning ? 'Not moving yet' : r.speed > 0 ? `${fmtSpeed(r.speed)}${accel(r.speed)}` : '';
                 ($('eta-f') as HTMLElement).style.width = `${Math.max(0, Math.min(100, r.arriving * 100)).toFixed(1)}%`;
                 tripEnd = r.endFromSun ?? -1;
                 // how far from the Sun you are now, and the last landmark distance passed since setting off (wayLast is where the trip
@@ -593,7 +598,7 @@ import { groups } from '../lib/nav';
       const tourEl = $('tour');
       const pops = ['goto', 'time', 'view'].map((id) => ({ wrap: $(id), btn: $(`${id}-btn`), sheet: $(id === 'goto' ? 'goto-list' : `${id}-sheet`) }));
       // an open sheet hides only what it would sit on top of
-      const coverable = () => ['.readout', '#pad', '#gears', '#margin-tab', '.back-chip', '.gen', '#hint', '#scale', '#eta'].map((s) => document.querySelector(s) as HTMLElement | null).filter((e): e is HTMLElement => !!e);
+      const coverable = () => ['.readout', '#pad', '#gears', '#margin-tab', '.back-chip', '.minimap', '.gen', '#hint', '#scale', '#eta'].map((s) => document.querySelector(s) as HTMLElement | null).filter((e): e is HTMLElement => !!e);
       const syncSheet = () => {
         const open = pops.find((p) => !p.sheet.hidden);
         body.classList.toggle('sheet-open', !!open);
@@ -1028,6 +1033,31 @@ import { groups } from '../lib/nav';
         }, 150);
       }
 
+      // ---- the Solar System from above. Distances are squeezed (square root) so Mercury and Neptune both fit; the rings are each planet's own distance now
+      {
+        const box = $('minimap'), svg = box.querySelector('svg')!;
+        const NS = 'http://www.w3.org/2000/svg', C = 70, R = 60, REACH = 35 * 1.495978707e11;
+        const mk = (t: string, a: Record<string, string>) => { const n = document.createElementNS(NS, t); for (const k in a) n.setAttribute(k, a[k]); svg.append(n); return n; };
+        const at = (x: number, z: number): [number, number] => { const d = Math.hypot(x, z) || 1, r = R * Math.sqrt(Math.min(d, REACH) / REACH); return [C + (x / d) * r, C + (z / d) * r]; };
+        let built = false; const dots = new Map<string, SVGElement>(), rings = new Map<string, SVGElement>(); let you: SVGElement, sunDot: SVGElement;
+        const paint = () => {
+          const m = world.mapState(), d = Math.hypot(...m.cam);
+          const show = d < 60 * 1.495978707e11 && !!m.planets.length;
+          box.classList.toggle('on', show); if (!show) return;
+          if (!built) {
+            built = true;
+            for (const p of m.planets) rings.set(p.id, mk('circle', { cx: String(C), cy: String(C), r: '0', class: 'mm-ring' }));
+            sunDot = mk('circle', { cx: String(C), cy: String(C), r: '3.5', class: 'mm-sun' });
+            for (const p of m.planets) dots.set(p.id, mk('circle', { r: '2.2', class: 'mm-dot' }));
+            you = mk('path', { d: 'M0,-6 L4.2,4.5 L0,2.2 L-4.2,4.5 Z', class: 'mm-you' });
+          }
+          for (const p of m.planets) { const dd = Math.hypot(p.at[0], p.at[2]); rings.get(p.id)!.setAttribute('r', String(R * Math.sqrt(Math.min(dd, REACH) / REACH))); const [x, y] = at(p.at[0], p.at[2]); const e = dots.get(p.id)!; e.setAttribute('cx', x.toFixed(1)); e.setAttribute('cy', y.toFixed(1)); e.classList.toggle('mm-focus', p.id === m.focus); }
+          const [yx, yy] = at(m.cam[0], m.cam[2]); const ang = Math.atan2(m.heading[0], -m.heading[1]) * 180 / Math.PI;
+          you.setAttribute('transform', `translate(${yx.toFixed(1)} ${yy.toFixed(1)}) rotate(${ang.toFixed(0)})`);
+        };
+        setInterval(() => { if (!document.hidden && world && body.classList.contains('arrived')) paint(); }, 200);
+      }
+
       // ---- the path: where you are, one level at a time, each part a way to fly there. Worked out from how far you are from the Sun
       // (which tells the level: Solar System, stellar neighbourhood, Milky Way, Universe) and from the place you were last sent to.
       {
@@ -1307,6 +1337,17 @@ import { groups } from '../lib/nav';
       .crumbs button { cursor: pointer; border-bottom: 1px solid transparent; }
       .crumbs button:hover, .crumbs button:focus-visible { color: var(--warm); }
       .crumbs button:focus-visible { outline: 2px solid var(--warm); outline-offset: 3px; }
+      .minimap { position: fixed; z-index: 18; right: var(--gut); top: calc(var(--top) + 112px); width: 140px; opacity: 0; pointer-events: none; transition: opacity .8s ease; text-shadow: 0 1px 8px #000; }
+      body.arrived .minimap.on { opacity: 1; }
+      .minimap span { display: block; margin-top: 2px; text-align: center; font: 400 .8125rem/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+      .minimap svg { display: block; }
+      .minimap .mm-ring { fill: none; stroke: rgba(236,231,220,.16); stroke-width: 1; }
+      .minimap .mm-sun { fill: #ffb347; }
+      .minimap .mm-dot { fill: #ebe6db; }
+      .minimap .mm-focus { fill: var(--warm); r: 3.4; }
+      .minimap .mm-you { fill: none; stroke: var(--warm); stroke-width: 1.4; stroke-linejoin: round; }
+      @media (max-width: 760px) { .minimap { display: none; } }
+      body.ui-hidden .minimap { opacity: 0 !important; }
       .back-chip { position: fixed; z-index: 20; left: var(--gut); top: calc(var(--top) + 158px); min-width: 44px; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--glass); border: 1px solid var(--line); color: var(--ink); font: 400 .8125rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; opacity: 0; pointer-events: none; transition: opacity .8s ease .4s; }
       body.arrived .back-chip { opacity: 1; pointer-events: auto; }
       .back-chip:disabled { display: none; }

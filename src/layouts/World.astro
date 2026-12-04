@@ -20,6 +20,7 @@ import { lessonsAbout } from '../lib/objects';
 import { thumb as lessonThumb } from '../lib/learn/map';
 import { shareFor } from '../lib/share';
 import { recordLd } from '../lib/site';
+import { craftTo } from '../lib/endings';
 /**
  * Shared bones of a "world" page: the fixed 3D canvas, the haze, the altitude ruler and the scroll
  * driver. Everything you see (type, colour, layout, copy) belongs to the page that uses it.
@@ -61,6 +62,7 @@ const glance: [string, string][] = world === 'sun'
       ['Gravity at the surface', `${fmt(planet.physical.gravity_ms2 / 9.81, 2)} × the Earth's`],
       ['Known moons', `${n === 0 ? 'none' : n}, as of ${MOONS_AS_OF_TEXT}`],
     ];
+const crafts = craftTo(`/${world}`);
 const moonChart = plates[world] && n > 0 ? `/atlas/${world}` : null;
 // the two discs: this world and the Earth, at their true sizes against each other
 const big = Math.max(radius, EARTH_KM);
@@ -150,6 +152,7 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
           {moonChart && <a class="more-link" href={moonChart}>Chart of its {n === 1 ? 'moon' : 'moons'}</a>}
           <a class="more-link" href="/worlds">Next to the other worlds</a>
           <a class="more-link" href="/sky">Find it in tonight's sky</a>
+          {crafts.map((c) => <a class="more-link" href={`/spacecraft/${c.id}`}>Mission: {c.name}</a>)}
         </p>
         {about.length > 0 && (
           <div class="ml-about">
