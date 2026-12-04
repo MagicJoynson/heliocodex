@@ -20,8 +20,8 @@ export const SCOPES: Scope[] = [
     asOf: '25 November 2024',
     lead: 'A telescope that has circled the Earth for more than thirty years, seeing from above the air that blurs every telescope on the ground.',
     cells: [
-      { key: 'found', label: 'Launched', value: '24 April 1990', note: 'Aboard the space shuttle Discovery.' },
-      { key: 'size', label: 'Main mirror', value: '2.4', unit: 'm across', note: 'About 7.8 feet, as NASA’s Hubble figures give it.' },
+      { key: 'found', label: 'Launched', value: '24 April 1990', note: 'Aboard the space shuttle Discovery, on mission STS-31.' },
+      { key: 'size', label: 'Main mirror', value: '2.4', unit: 'm across', note: 'About 7.8 feet, as NASA’s Hubble figures give it. NASA says both mirrors are made of a high-silicon, ultra-low expansion glass developed by Corning Glass Works.' },
       { key: 'distance', label: 'Height', value: '483', unit: 'km', note: 'About 300 miles above the Earth’s surface, going round once every 95 minutes. NASA’s Webb pages give 560 km and 600 km, and we have not found a NASA page that explains the difference; we use the figure from the Hubble pages.' },
       { key: 'seen', label: 'Status', value: 'One gyroscope', note: 'NASA’s Hubble design page of 25 November 2024 says that Hubble has three working gyroscopes but uses one. NASA’s observatory page, updated 15 June 2026, says Hubble has more than doubled its original lifespan.' },
       { key: 'type', label: 'Sees', value: 'Ultraviolet to near infrared', note: 'Light from just beyond violet to just beyond red.' },
@@ -50,6 +50,7 @@ export const SCOPES: Scope[] = [
       { label: 'NASA, Hubble by the numbers', url: 'https://science.nasa.gov/mission/hubble/overview/about-hubble/hubble-by-the-numbers/' },
       { label: 'NASA, Hubble’s instruments', url: 'https://science.nasa.gov/mission/hubble/observatory/design/instruments/' },
       { label: 'NASA, Hubble’s observatory page', url: 'https://science.nasa.gov/mission/hubble/observatory/' },
+      { label: 'NASA, Hubble’s optics', url: 'https://science.nasa.gov/mission/hubble/observatory/design/optics/' },
       { label: 'NASA, Hubble’s design', url: 'https://science.nasa.gov/mission/hubble/observatory/design/' },
       { label: 'NASA, missions to Hubble', url: 'https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/' },
     ],
