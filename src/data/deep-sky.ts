@@ -222,7 +222,7 @@ export const DEEP_SKY: DeepSky[] = [
     sources: [
       { label: 'NASA, Swift surveys of the Magellanic Clouds', url: 'https://svs.gsfc.nasa.gov/11293' },
       { label: 'ESO, The Large Magellanic Cloud revealed by VISTA (eso1914a; lists the constellation as Mensa)', url: 'https://www.eso.org/public/images/eso1914a/' },
-      { label: 'IAU, the 88 constellations and their boundaries (Delporte 1930)', url: 'https://www.iau.org/public/themes/constellations/' },
+      { label: 'Constellation boundaries (Delporte 1930, as set by the IAU), VizieR catalogue VI/49', url: 'https://cdsarc.cds.unistra.fr/viz-bin/cat/VI/49' },
       { label: 'NASA Science, Large Magellanic Cloud', url: 'https://science.nasa.gov/universe/galaxies/large-magellanic-cloud/' },
       { label: 'McConnachie 2012, Astronomical Journal 144, 4', url: 'https://ui.adsabs.harvard.edu/abs/2012AJ....144....4M' },
     ],
@@ -267,7 +267,7 @@ export const DEEP_SKY: DeepSky[] = [
     constellation: 'Lyra',
     also: 'M57 Messier 57 NGC 6720 planetary nebula white dwarf',
     cells: [
-      { key: 'distance', value: '2,000', unit: 'light years', note: 'NASA’s Messier catalogue figure.' },
+      { key: 'distance', value: '2,000', unit: 'light years', note: 'NASA’s Messier catalogue figure. ESA/Hubble’s page for the picture below says about 2,500, so the sources differ.' },
       { key: 'type', value: 'Planetary nebula', note: 'Gas shed by a dying star. The name is old and has nothing to do with planets.' },
     ],
     chapters: [
@@ -287,6 +287,7 @@ export const DEEP_SKY: DeepSky[] = [
     lessons: ['how-stars-live-and-die', 'nebulae-and-star-birth'],
     sources: [
       { label: 'NASA, Hubble Messier catalog: M57, the Ring Nebula', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-57/' },
+      { label: 'ESA/Hubble, heic1310a', url: 'https://esahubble.org/images/heic1310a/' },
     ],
   },
 ];
