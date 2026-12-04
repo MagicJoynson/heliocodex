@@ -22,7 +22,7 @@ export const SCOPES: Scope[] = [
     cells: [
       { key: 'found', label: 'Launched', value: '24 April 1990', note: 'Aboard the space shuttle Discovery.' },
       { key: 'size', label: 'Main mirror', value: '2.4', unit: 'm across', note: 'About 7.8 feet, as NASA’s Hubble figures give it.' },
-      { key: 'distance', label: 'Height', value: '483', unit: 'km', note: 'About 300 miles above the Earth’s surface, going round once every 95 minutes. NASA’s Webb pages say 560 km, and we have not found a NASA page that explains the difference; we use the figure from the Hubble pages.' },
+      { key: 'distance', label: 'Height', value: '483', unit: 'km', note: 'About 300 miles above the Earth’s surface, going round once every 95 minutes. NASA’s Webb pages give 560 km and 600 km, and we have not found a NASA page that explains the difference; we use the figure from the Hubble pages.' },
       { key: 'seen', label: 'Status', value: 'One gyroscope', note: 'NASA’s Hubble design page of 25 November 2024 says that Hubble has three working gyroscopes but uses one. NASA’s observatory page, updated 15 June 2026, says Hubble has more than doubled its original lifespan.' },
       { key: 'type', label: 'Sees', value: 'Ultraviolet to near infrared', note: 'Light from just beyond violet to just beyond red.' },
     ],
@@ -37,11 +37,11 @@ export const SCOPES: Scope[] = [
         'It has been visited five times by astronauts, between 1993 and 2009. The first visit, in December 1993, fitted equipment that corrected a flaw in Hubble’s main mirror. The last, in May 2009, was the final one.',
       ] },
       { title: 'What it carries', paras: [
-        'NASA lists five instruments as current: the Advanced Camera for Surveys, the Cosmic Origins Spectrograph, the Space Telescope Imaging Spectrograph, Wide Field Camera 3 and the Fine Guidance Sensors. NASA calls Wide Field Camera 3 the main imager on the telescope. The list is from a NASA page last updated in September 2024.',
-        'Most of the pictures of galaxies and nebulae on this site were taken by Hubble, and credited to it where they appear.',
+        'NASA lists six instruments: the Advanced Camera for Surveys, the Cosmic Origins Spectrograph, the Space Telescope Imaging Spectrograph, Wide Field Camera 3, the Fine Guidance Sensors and the Near Infrared Camera and Multi-Object Spectrometer. The last is in hibernation, and NASA says most of its work is done by the others. NASA calls Wide Field Camera 3 the main imager on the telescope. The list is from a NASA page last updated in September 2024.',
+        'Many of the pictures of galaxies and nebulae on this site were taken by Hubble, and are credited to it where they appear.',
       ] },
       { title: 'Where it is now', paras: [
-        'Gyroscopes keep Hubble pointing steadily, and they wear out. NASA says that during its history eight out of 22 gyroscopes have failed, and its design page of 25 November 2024 says that Hubble has three working gyroscopes but uses one. NASA’s observatory page, updated on 15 June 2026, describes the telescope without announcing an end date.',
+        'Gyroscopes keep Hubble pointing steadily, and NASA says they eventually wear out and fail. Its design page of 25 November 2024 says that Hubble has three working gyroscopes of its six, but uses one. NASA’s observatory page, updated on 15 June 2026, describes the telescope without announcing an end date.',
       ] },
     ],
     more: [['Telescopes in space (lesson)', '/learn/telescopes-in-space'], ['Telescopes (lesson)', '/learn/telescopes']],
@@ -49,6 +49,7 @@ export const SCOPES: Scope[] = [
       { label: 'NASA, Hubble', url: 'https://science.nasa.gov/mission/hubble/' },
       { label: 'NASA, Hubble by the numbers', url: 'https://science.nasa.gov/mission/hubble/overview/about-hubble/hubble-by-the-numbers/' },
       { label: 'NASA, Hubble’s instruments', url: 'https://science.nasa.gov/mission/hubble/observatory/design/instruments/' },
+      { label: 'NASA, Hubble’s observatory page', url: 'https://science.nasa.gov/mission/hubble/observatory/' },
       { label: 'NASA, Hubble’s design', url: 'https://science.nasa.gov/mission/hubble/observatory/design/' },
       { label: 'NASA, missions to Hubble', url: 'https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/' },
     ],
@@ -116,7 +117,7 @@ export const SCOPES: Scope[] = [
     picture: {
       src: '/img/learn/bullet-cluster-xray-chandra.jpg', width: 900, height: 728,
       alt: 'A glowing cloud with a bright cone-shaped clump on its right side, on black.',
-      caption: '<b>A picture made from X-ray data, with the colour chosen.</b> Gas at millions of degrees between the galaxies of the Bullet Cluster, seen by Chandra. In ordinary light this gas does not show at all. Credit: NASA/CXC/CfA/M. Markevitch et al.',
+      caption: '<b>A picture made from X-ray data, with the colour chosen.</b> Gas at millions of degrees between the galaxies of the Bullet Cluster, seen by Chandra. This gas is not visible in ordinary light. Credit: NASA/CXC/CfA/M. Markevitch et al.',
     },
     chapters: [
       { title: 'What it was built to do', paras: [
@@ -160,8 +161,8 @@ export const SCOPES: Scope[] = [
         'ESA says it mapped the positions, distances, motions and properties of nearly two billion stars and other objects, and that it far exceeded its planned lifetime of five years.',
       ] },
       { title: 'How it ended', paras: [
-        'Gaia stopped taking new science observations on 15 January 2025. ESA said the remaining cold gas, used to steer it, was falling by about a dozen grams a day and was reaching its end in early 2025.',
-        'Two burns of its thrusters moved it away from L2, the first on 7 March and the last on 27 March 2025. On 27 March the team switched off its instruments and systems one at a time. ESA says its retirement orbit round the Sun should keep it from coming within 10 million kilometres of the Earth for at least the next century.',
+        'Gaia stopped taking new science observations on 15 January 2025. ESA said the remaining cold gas, which keeps it spinning and scanning the sky, was falling by about a dozen grams a day and was reaching its end in early 2025.',
+        'Two burns of its thrusters moved it away from L2, the first on 7 March and the last on 27 March 2025. On 27 March the team switched off its instruments and systems one at a time. ESA says its retirement orbit round the Sun will make it unlikely to come within 10 million kilometres of the Earth for at least the next century.',
       ] },
       { title: 'About its data', paras: [
         'This page is about the spacecraft. We have not used Gaia’s star catalogue on this site, and we say nothing here about the terms for using it.',
@@ -199,7 +200,7 @@ export const SCOPES: Scope[] = [
         'Comparing those pictures shows what has changed or moved: exploding stars, asteroids, and objects that brighten and fade.',
       ] },
       { title: 'The name', paras: [
-        'It is named for the astronomer Vera Rubin. The observatory says she provided the first convincing evidence for dark matter. With Kent Ford she studied more than 60 galaxies and found that stars at the outer edges were moving as fast as those near the centre.',
+        'It is named for the astronomer Vera Rubin. The observatory says her work provided convincing evidence for dark matter. With Kent Ford she studied more than 60 galaxies and found that stars at the outer edges were moving as fast as those near the centre.',
       ] },
       { title: 'What it has found', paras: [
         'In a news item of 30 June 2026 the observatory said that in about six weeks of early surveys it had discovered over 11,000 never-before-seen asteroids, including 33 near-Earth objects and 380 trans-Neptunian objects.',
@@ -212,6 +213,7 @@ export const SCOPES: Scope[] = [
       { label: 'Rubin Observatory, how Rubin works', url: 'https://rubinobservatory.org/explore/how-rubin-works/technology' },
       { label: 'Rubin Observatory, First Look', url: 'https://rubinobservatory.org/gallery/image-releases/rubin-first-look' },
       { label: 'Rubin Observatory, the survey begins', url: 'https://rubinobservatory.org/news/action-rubin-lsst-begins' },
+      { label: 'Rubin Observatory, media use policy', url: 'https://rubinobservatory.org/gallery/media-policy' },
       { label: 'Rubin Observatory, Vera Rubin', url: 'https://rubinobservatory.org/about/vera-rubin' },
     ],
   },
