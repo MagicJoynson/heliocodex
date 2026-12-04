@@ -37,8 +37,8 @@ Payne's thesis was the first doctorate in astronomy from Radcliffe College, for 
 Nothing as big as an ordinary star could flash that fast: light takes 1.3 seconds to cross only 400,000 km, less than a third of the width of the Sun. The source had to be small. The team's paper in February 1968 suggested a white dwarf or a neutron star. It turned out to be a neutron star, the collapsed core of a heavy star that has exploded: more mass than the Sun in a ball about 20 km across, spinning and sweeping a radio beam past the Earth like a lighthouse. The pulsar in the Crab Nebula, found in 1968, turns 30 times a second.
 
 <figure class="photo">
-  <img src="/img/learn/crab-pulsar-hubble.jpg" alt="Blue-white wisps and rings of gas round two bright stars close together, with orange threads at the edges." width="1100" height="1075" loading="lazy" />
-  <figcaption><b>A photograph.</b> The heart of the Crab Nebula, by the Hubble Space Telescope. The pulsar is the right-hand one of the two bright stars near the middle. Credit: NASA and ESA. Acknowledgement: J. Hester (Arizona State University) and M. Weisskopf (NASA Marshall). A NASA picture, used under NASA's image use policy.</figcaption>
+  <img src="/img/learn/crab-pulsar-hubble.jpg" alt="A dense field of bright knots and wisps of gas, with two bright stars close together near the middle." width="1100" height="1083" loading="lazy" />
+  <figcaption><b>A photograph.</b> The heart of the Crab Nebula, by the Hubble Space Telescope. The pulsar is the left-hand one of the two bright stars near the middle. Credit: Jeff Hester and Paul Scowen (Arizona State University), and NASA/ESA, CC BY 4.0.</figcaption>
 </figure>
 
 In 2018 Bell, by then Jocelyn Bell Burnell, was given a Special Breakthrough Prize of 3 million dollars. She gave all of it to a fund, run by the Institute of Physics, that helps women, students from minority ethnic groups and refugees to train as physics researchers.

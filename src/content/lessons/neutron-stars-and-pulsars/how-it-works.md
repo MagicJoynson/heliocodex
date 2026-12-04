@@ -26,8 +26,8 @@ A neutron star is one of the three things a star can leave behind when it dies. 
 **Pulsars.** Most neutron stars we know of were found as pulsars. A pulsar has a very strong magnetic field, which drives particles out along its two magnetic poles, and those particles make powerful beams of light. The magnetic poles are usually not lined up with the axis the star spins on, so the beams swing round as it turns. We see a pulse each time a beam crosses us, at intervals from thousandths of a second to a few seconds. The light is on all the time. Like a lighthouse, you only see it when it points at you.
 
 <figure class="photo">
-  <img src="/img/learn/crab-pulsar-hubble.jpg" alt="Blue-white wisps and rings of gas round two bright stars close together, with orange threads at the edges." width="1100" height="1075" loading="lazy" />
-  <figcaption><b>A photograph.</b> The heart of the Crab Nebula, by the Hubble Space Telescope. The pulsar is the right-hand one of the two bright stars near the middle. The rings round it are waves driven outward by its spin. Credit: NASA and ESA. Acknowledgement: J. Hester (Arizona State University) and M. Weisskopf (NASA Marshall). A NASA picture, used under NASA's image use policy.</figcaption>
+  <img src="/img/learn/crab-pulsar-hubble.jpg" alt="A dense field of bright knots and wisps of gas, with two bright stars close together near the middle." width="1100" height="1083" loading="lazy" />
+  <figcaption><b>A photograph.</b> The heart of the Crab Nebula, by the Hubble Space Telescope. The pulsar is the left-hand one of the two bright stars near the middle. Credit: Jeff Hester and Paul Scowen (Arizona State University), and NASA/ESA, CC BY 4.0.</figcaption>
 </figure>
 
 **The Crab.** The Crab Nebula is the cloud left by the supernova of 1054, about 6,500 light years away and about 11 light years across. The pulsar at its centre turns 30 times a second. For a ball 20 km across, that means a point on its equator is moving at nearly 1,900 km every second (a sum).
