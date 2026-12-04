@@ -6,6 +6,8 @@
 import Reading from '../../layouts/Reading.astro';
 import { pageStars } from '../../lib/sky/starlist';
 import { LY_PER_PC, classOf, starHref } from '../../lib/sky/star';
+import { compareEntries } from '../../lib/sky/compare';
+const comparable = new Set(compareEntries.map((e) => e.href));
 
 const CLASS_NAME: Record<string, string> = { O: 'O, blue', B: 'B, blue-white', A: 'A, white', F: 'F, yellow-white', G: 'G, yellow', K: 'K, orange', M: 'M, red', D: 'White dwarf' };
 const stars = pageStars().filter((s) => !s.companionOf).map((s) => ({ s, k: classOf(s.spect, s.bv, s.distPc), ly: s.distPc * LY_PER_PC })).sort((a, b) => a.s.appMag - b.s.appMag);

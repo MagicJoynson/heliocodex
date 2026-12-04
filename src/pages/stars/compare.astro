@@ -5,42 +5,7 @@
 // well-known stars. Mass and lifetime are left out on purpose: the star file does not hold them, and a figure worked
 // out for each star would be a guess. The two choices live in the address; nothing is stored on the device.
 import Reading from '../../layouts/Reading.astro';
-import SIZES from '../../data/star-sizes.json';
-import { pageStars } from '../../lib/sky/starlist';
-import { SUN_WIDTH_KM } from '../../lib/sun';
-import { LY_PER_PC, tint, reading, surfaceTemperature, tidySpect, starHref } from '../../lib/sky/star';
-
-const SIZE = SIZES as unknown as Record<string, [number, 'm' | 'e', string]>;
-interface Entry { id: string; name: string; href: string; r: number; how: 'm' | 'e' | 'sun'; k: number; kOver: boolean; kHow: string; rUnc?: number; lum: number; ly: number; type: string; rgb: string; con: string }
-
-// the Sun first: its own figures, from the NASA fact sheet (effective temperature 5,772 K)
-const sun: Entry = { id: 'sun', name: 'The Sun', href: '/sun', r: 1, how: 'sun', k: 5772, kOver: false, kHow: 'NASA fact sheet', lum: 1, ly: 0, type: 'G2 V', rgb: tint(0.65).join(','), con: '' };
-const list: Entry[] = [];
-for (const s of pageStars()) {
-  if (s.companionOf || !s.proper || !s.hd) continue;
-  const ang = SIZE[String(s.hd)];
-  if (!ang) continue;
-  const r = (ang[0] / 1000 / 206264.806) * s.distPc * 3.0857e13 / SUN_WIDTH_KM;
-  addStar(s, r, ang[1]);
-}
-function addStar(s: ReturnType<typeof pageStars>[number], r: number, how: 'm' | 'e', rUnc?: number) {
-  if (!(r > 0)) return;
-  const t = surfaceTemperature(s);
-  const k = t.byType ? t.typeK : t.hasColour ? (s.bv < -0.05 ? Math.floor(t.kelvin / 1000) * 1000 : t.kelvin) : 0;
-  if (!k) return;
-  const spect = reading(s.spect, s.bv, s.distPc);
-  list.push({
-    id: s.slug, name: s.name, href: starHref(s), r: Number(r.toPrecision(3)), how, rUnc, k, kOver: !t.byType && t.hasColour && s.bv < -0.05,
-    kHow: t.byType ? 'its spectral type' : 'its colour', lum: Number(s.lumSun.toPrecision(3)), ly: Number((s.distPc * LY_PER_PC).toPrecision(4)),
-    type: tidySpect(s.spect) || spect.type, rgb: (t.hasColour ? tint(s.bv) : [236, 231, 220]).join(','), con: s.constellation,
-  });
-}
-// Proxima Centauri has no Henry Draper number, so it is not in the size catalogue: its width is the VLTI measurement of
-// Ségransan and others (2003, A&A 397, L5, table 2, Gl 551): 0.145 ± 0.011 Suns, from an angular diameter of 1.044 ± 0.08 mas.
-const proxima = pageStars().find((s) => s.slug === 'proxima-centauri');
-if (proxima) addStar(proxima, 0.145, 'm', 0.011);
-list.sort((a, b) => a.name.localeCompare(b.name, 'en-GB'));
-const all = [sun, ...list];
+import { compareEntries as all } from '../../lib/sky/compare';
 ---
 <Reading title="Compare two stars" path="/stars/compare" description={`Put any two of ${all.length} named stars side by side: how wide each is, how hot, how much light it gives out and how far away it is, drawn to scale.`}>
   <header class="cmp-head">
@@ -60,11 +25,18 @@ const all = [sun, ...list];
   </form>
 
   <figure class="cmp-stage" data-stage>
-    <svg viewBox="0 0 800 340" role="img" aria-labelledby="stage-t" preserveAspectRatio="xMidYMid meet">
+    <svg viewBox="0 0 800 430" role="img" aria-labelledby="stage-t" preserveAspectRatio="xMidYMid meet" data-svg>
       <title id="stage-t" data-title>Two stars drawn side by side</title>
+      <defs>
+        <radialGradient id="ga"></radialGradient><radialGradient id="gb"></radialGradient>
+        <radialGradient id="ca"></radialGradient><radialGradient id="cb"></radialGradient>
+      </defs>
       <line x1="20" y1="170" x2="780" y2="170" class="axis" />
-      <circle data-disc="a" cx="200" cy="170" r="60" />
-      <circle data-disc="b" cx="600" cy="170" r="60" />
+      <g data-ring="a" class="ring"></g><g data-ring="b" class="ring"></g>
+      <circle data-corona="a" cx="200" cy="170" r="0" fill="url(#ca)" /><circle data-corona="b" cx="600" cy="170" r="0" fill="url(#cb)" />
+      <circle data-disc="a" cx="200" cy="170" r="60" fill="url(#ga)" />
+      <circle data-disc="b" cx="600" cy="170" r="60" fill="url(#gb)" />
+      <g data-ruler class="ruler"></g>
     </svg>
     <figcaption class="names">
       <div><b data-name="a"></b><span data-sub="a"></span></div>
@@ -120,13 +92,77 @@ const all = [sun, ...list];
     if (log) { const f = (r: number) => 28 + 272 * (Math.log10(r) + 1.5) / 4.5; return [f(a.r), f(b.r)]; }
     const big = Math.max(a.r, b.r); return [MAXD * a.r / big, MAXD * b.r / big];
   }
+  // the discs: limb darkening (the edge of a star is darker and redder than its middle, because we look through cooler gas there),
+  // a faint corona in the star's own colour, a ring with four chart ticks, and a ruler. All drawn here; nothing is loaded.
+  const NS = 'http://www.w3.org/2000/svg';
+  const mix = (rgb: string, to: number, k: number) => rgb.split(',').map((v) => Math.round(Number(v) + (to - Number(v)) * k));
+  function stops(id: string, list: [number, number[], number][]): void {
+    const g = document.getElementById(id)!; g.replaceChildren();
+    for (const [o, c, op] of list) { const st = document.createElementNS(NS, 'stop'); st.setAttribute('offset', String(o)); st.setAttribute('stop-color', `rgb(${c.join(',')})`); st.setAttribute('stop-opacity', String(op)); g.append(st); }
+  }
+  function setStops(a: E, b: E): void {
+    for (const [k, e] of [['a', a], ['b', b]] as const) {
+      stops(`g${k}`, [[0, mix(e.rgb, 255, 0.22), 1], [0.6, mix(e.rgb, 255, 0.03), 1], [0.9, mix(e.rgb, 0, 0.16), 1], [1, mix(e.rgb, 0, 0.36), 1]]);
+      stops(`c${k}`, [[0.667, mix(e.rgb, 255, 0), 0.07], [0.75, mix(e.rgb, 255, 0), 0.03], [0.9, mix(e.rgb, 255, 0), 0.008], [1, mix(e.rgb, 255, 0), 0]]);
+    }
+  }
+  const el = (tag: string, attrs: Record<string, string | number>, text?: string) => { const n = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v)); if (attrs['font-size']) (n as SVGElement).style.fontSize = `${attrs['font-size']}px`; if (text) n.textContent = text; return n; };
+  function ruler(a: E, b: E, log: boolean, big: number): void {
+    const g = document.querySelector('[data-ruler]')!; g.replaceChildren();
+    // lettering is set to about 14 px on screen whatever the size of the drawing
+    const Y = 372, FS = 14 / Math.max((document.querySelector('[data-svg]') as SVGSVGElement).getBoundingClientRect().width / 800, 0.2);
+    if (log) {
+      // an axis for width in Suns, log scale, with each star marked on it
+      const X = (r: number) => 60 + 680 * (Math.log10(r) + 1.5) / 4.5;
+      g.append(el('line', { x1: X(10 ** -1.5), x2: X(1000), y1: Y, y2: Y }));
+      for (const [v, t] of [[0.1, '0.1'], [1, '1 Sun'], [10, '10'], [100, '100'], [1000, '1,000']] as const) { g.append(el('line', { x1: X(v), x2: X(v), y1: Y - 8, y2: Y + 8 })); g.append(el('text', { x: X(v), y: Y + 12 + FS, 'text-anchor': 'middle', 'font-size': FS }, t)); }
+      for (const [e, k] of [[a, 'a'], [b, 'b']] as const) { const x = X(e.r); g.append(el('path', { d: `M${x - 9},${Y - 22} L${x + 9},${Y - 22} L${x},${Y - 6} Z`, class: 'mark', fill: `rgb(${e.rgb})`, 'data-k': k })); }
+    } else {
+      // a scale bar: a round number of Suns, chosen to fit
+      let n = 1; while ((MAXD * n) / big < 60) n *= 10; while ((MAXD * n) / big > 380) n /= 10;
+      const w = (MAXD * n) / big, x0 = 60;
+      g.append(el('line', { x1: x0, x2: x0 + w, y1: Y, y2: Y }));
+      for (let i = 0; i <= 10; i++) g.append(el('line', { x1: x0 + (w * i) / 10, x2: x0 + (w * i) / 10, y1: Y - (i % 5 === 0 ? 10 : 5), y2: Y + (i % 5 === 0 ? 10 : 5) }));
+      const label = `${n < 1 ? n : nf(n)} ${n === 1 ? 'Sun' : n < 1 ? 'of a Sun' : 'Suns'} wide · ${nf(Math.round(n * SUN_WIDTH_KM / 1e5) / 10)} million km`;
+      g.append(el('text', { x: x0, y: Y - 16, 'font-size': FS, class: 'cap' }, label));
+    }
+  }
+  const cur = { da: 0, db: 0, raf: 0 };
+  let last: [number, number, E, E, boolean] | null = null;
+  // the lettering is sized to the drawing's width on screen, so it is set again whenever that width changes
+  new ResizeObserver(() => { if (last) render(...last); }).observe(document.querySelector('[data-svg]')!);
+  function render(da: number, db: number, a: E, b: E, log: boolean): void {
+    for (const [k, d, cx] of [['a', da, 200], ['b', db, 600]] as const) {
+      const r = Math.max(d / 2, MIN / 2), disc = document.querySelector<SVGCircleElement>(`[data-disc="${k}"]`)!;
+      disc.setAttribute('r', String(r));
+      const cor = document.querySelector<SVGCircleElement>(`[data-corona="${k}"]`)!; cor.setAttribute('r', d >= 24 ? String(r * 1.5) : '0');
+      const ring = document.querySelector(`[data-ring="${k}"]`)!; ring.replaceChildren();
+      const R = Math.max(r, 3) + 18; ring.append(el('circle', { cx, cy: 170, r: R }));
+      for (const [dx, dy] of [[0, -1], [1, 0], [0, 1], [-1, 0]]) ring.append(el('line', { x1: cx + dx * R, y1: 170 + dy * R, x2: cx + dx * (R + 9), y2: 170 + dy * (R + 9) }));
+    }
+    ruler(a, b, log, Math.max(a.r, b.r));
+    last = [da, db, a, b, log];
+  }
+  function tween(da: number, db: number, a: E, b: E, log: boolean): void {
+    cancelAnimationFrame(cur.raf);
+    const from = [cur.da || da, cur.db || db];
+    cur.da = da; cur.db = db;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !from[0]) { render(da, db, a, b, log); return; }
+    const t0 = performance.now(), dur = 650;
+    const step = (t: number) => {
+      const k = Math.min(1, (t - t0) / dur), e = 1 - (1 - k) ** 3;
+      render(from[0] + (da - from[0]) * e, from[1] + (db - from[1]) * e, a, b, log);
+      if (k < 1) cur.raf = requestAnimationFrame(step);
+    };
+    cur.raf = requestAnimationFrame(step);
+  }
   function draw(): void {
     const a = by.get(sel('a').value) ?? data[0], b = by.get(sel('b').value) ?? data[0];
     const log = (form.elements.namedItem('scale') as RadioNodeList).value === 'log';
     const [da, db] = diameters(a, b, log);
-    for (const [k, e, d, cx] of [['a', a, da, 200], ['b', b, db, 600]] as const) {
-      const c = document.querySelector<SVGCircleElement>(`[data-disc="${k}"]`)!;
-      c.setAttribute('r', String(Math.max(d / 2, MIN / 2))); c.setAttribute('cx', String(cx)); c.setAttribute('fill', `rgb(${e.rgb})`);
+    setStops(a, b);
+    tween(da, db, a, b, log);
+    for (const [k, e] of [['a', a], ['b', b]] as const) {
       $(`[data-name="${k}"]`).textContent = e.name;
       $(`[data-sub="${k}"]`).textContent = `${e.type}${e.con ? ` · ${e.con}` : ''}`;
       $(`[data-h="${k}"]`).textContent = e.name;
@@ -176,8 +212,12 @@ const all = [sun, ...list];
   .scale input { width: 20px; height: 20px; accent-color: var(--accent); }
   .cmp-stage { margin: 0; padding: clamp(12px, 2vw, 24px) 0 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); background: #05060a; }
   .cmp-stage svg { display: block; width: 100%; height: auto; max-height: 60vh; }
+  .cmp-stage :global(.ruler line), .cmp-stage :global(.ring line) { stroke: rgba(235,230,219,.45); stroke-width: 1; }
+  .cmp-stage :global(.ring circle) { fill: none; stroke: rgba(235,230,219,.22); stroke-width: 1; stroke-dasharray: 1 5; }
+  .cmp-stage :global(.ruler text) { fill: #b9b3a6; font-family: var(--r-mono, monospace); letter-spacing: .04em; }
+  .cmp-stage :global(.ruler .mark) { stroke: none; }
   .cmp-stage .axis { stroke: rgba(235,230,219,.16); stroke-width: 1; stroke-dasharray: 2 6; }
-  .cmp-stage circle { stroke: rgba(235,230,219,.25); stroke-width: 1; }
+  .cmp-stage circle[data-disc] { stroke: none; }
   .names { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 clamp(8px, 2vw, 24px) 6px; text-align: center; }
   .names b { display: block; font: 400 clamp(1.15rem, 1rem + .6vw, 1.5rem)/1.2 var(--r-serif); color: var(--ink); }
   .names span { display: block; font: 400 .8125rem/1.5 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); }
