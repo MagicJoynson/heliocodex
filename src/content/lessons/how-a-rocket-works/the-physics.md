@@ -2,9 +2,14 @@
 sources:
   - { label: "NASA Glenn Research Center, Ideal rocket equation", url: "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ideal-rocket-equation/" }
   - { label: "NASA Glenn Research Center, Specific impulse", url: "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/specific-impulse/" }
+  - { label: "NASA et al., Saturn V News Reference (December 1968)", url: "https://archive.org/details/saturn-v-news-reference" }
+  - { label: "NASA Marshall Space Flight Center, Saturn V Flight Manual SA-503", url: "https://ntrs.nasa.gov/citations/19750063889" }
   - { label: "Wikipedia, Rocketdyne F-1 (thrust, flow and specific impulse)", url: "https://en.wikipedia.org/wiki/Rocketdyne_F-1" }
   - { label: "Wikipedia, Rocketdyne J-2 (specific impulse)", url: "https://en.wikipedia.org/wiki/Rocketdyne_J-2" }
   - { label: "Wikipedia, Tsiolkovsky rocket equation", url: "https://en.wikipedia.org/wiki/Tsiolkovsky_rocket_equation" }
+  - { label: "NASA/JPL, Dawn at Ceres press kit (March 2015)", url: "https://solarsystem.nasa.gov/system/downloadable_items/2733_dawn-ceres.pdf" }
+  - { label: "NASA NSSDCA, Dawn spacecraft details", url: "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2007-043A" }
+  - { label: "Rayman and Garner, In-Flight Operation of the Dawn Ion Propulsion System Through Completion of the Final Orbit Around Dwarf Planet Ceres (NASA NTRS)", url: "https://ntrs.nasa.gov/citations/20210008613" }
   - { label: "Wikipedia, Dawn (spacecraft): mass, xenon, ion engine and speed gained", url: "https://en.wikipedia.org/wiki/Dawn_(spacecraft)" }
   - { label: "NASA NSSDC Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
   - { label: "NIST, the Newtonian constant of gravitation", url: "https://physics.nist.gov/cgi-bin/cuu/Value?bg" }

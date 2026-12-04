@@ -5,7 +5,8 @@ sources:
   - { label: "NASA, Dr Robert H. Goddard, American rocketry pioneer", url: "https://www.nasa.gov/dr-robert-h-goddard-american-rocketry-pioneer/" }
   - { label: "NASA image library, Goddard and the rocket of 16 March 1926", url: "https://images.nasa.gov/details/9132833" }
   - { label: "NASA, What was the Saturn V?", url: "https://www.nasa.gov/learning-resources/for-kids-and-students/what-was-the-saturn-v-grades-5-8/" }
-  - { label: "Wikipedia, Saturn V (stage masses and burn times)", url: "https://en.wikipedia.org/wiki/Saturn_V" }
+  - { label: "NASA et al., Saturn V News Reference (December 1968)", url: "https://archive.org/details/saturn-v-news-reference" }
+  - { label: "NASA Marshall Space Flight Center, Saturn V Flight Manual SA-503", url: "https://ntrs.nasa.gov/citations/19750063889" }
   - { label: "Wikipedia, Falcon 9 (landings, as of 7 November 2026)", url: "https://en.wikipedia.org/wiki/Falcon_9" }
   - { label: "NASA image library, Falcon 9 landing after the Crew-13 launch", url: "https://images.nasa.gov/details/NHQ20261001_admin_0012" }
 lastChecked: 2026-11-11

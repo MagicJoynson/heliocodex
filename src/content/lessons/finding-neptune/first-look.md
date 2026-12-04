@@ -1,6 +1,10 @@
 ---
 sources:
-  - { label: "Wikipedia, Discovery of Neptune", url: "https://en.wikipedia.org/wiki/Discovery_of_Neptune" }
+  - { label: "Krajnović, That Star Is Not on the Map: The German Side of the Discovery (in Neptune: From Grand Discovery to a World Revealed, arXiv)", url: "https://arxiv.org/abs/2108.06305" }
+  - { label: "Smithsonian Institution, Gould, Report on the History of the Discovery of Neptune (1850)", url: "https://archive.org/details/reportonhistoryo00goul" }
+  - { label: "Royal Astronomical Society, Adams, An Explanation of the Observed Irregularities in the Motion of Uranus (Monthly Notices 7, 1846)", url: "https://archive.org/details/paper-doi-10_1093_mnras_7_9_149" }
+  - { label: "Laskar, Des premiers travaux de Le Verrier à la découverte de Neptune (Comptes Rendus Physique, arXiv)", url: "https://arxiv.org/abs/1710.03688" }
+  - { label: "Bernieri et al., Systematic errors in Galileo's astronomical observations and alleged anomalies in the position of Neptune (Journal of Astronomical History and Heritage, 2022)", url: "https://arxiv.org/abs/2207.06097" }
   - { label: "NASA Science, Neptune", url: "https://science.nasa.gov/neptune/" }
   - { label: "NASA NSSDC Neptune fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html" }
   - { label: "Wikimedia Commons, Urbain Le Verrier, lithograph (public domain)", url: "https://commons.wikimedia.org/wiki/File:Urbain_Le_Verrier.jpg" }

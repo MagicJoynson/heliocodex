@@ -1,11 +1,15 @@
 ---
 sources:
   - { label: "SETI Institute, Project Ozma", url: "https://www.seti.org/research/seti-101/project-ozma/" }
-  - { label: "Wikipedia, Wow! signal", url: "https://en.wikipedia.org/wiki/Wow!_signal" }
-  - { label: "Wikipedia, Arecibo message", url: "https://en.wikipedia.org/wiki/Arecibo_message" }
+  - { label: "Big Ear Radio Observatory, The Big Ear Wow! Signal: What We Know and Don't Know After 20 Years", url: "http://www.bigear.org/wow20th.htm" }
+  - { label: "Big Ear Radio Observatory, Explanation of the Code 6EQUJ5 on the Wow! Computer Printout", url: "http://www.bigear.org/6equj5.htm" }
+  - { label: "Gray and Marvel, A VLA Search for the Ohio State Wow (Astrophysical Journal 546, 2001)", url: "http://www.bigear.org/Gray-Marvel.pdf" }
+  - { label: "Berkeley SETI Research Center, Breakthrough Listen Search for the WOW! Signal", url: "https://seti.berkeley.edu/wow/" }
+  - { label: "Mendez, Ceballos and Zuluaga, Arecibo Wow! I: An Astrophysical Explanation for the Wow! Signal (arXiv:2408.08513)", url: "https://arxiv.org/abs/2408.08513" }
+  - { label: "Cornell Chronicle, It's the 25th anniversary of Earth's first (and only) attempt to phone E.T.", url: "https://news.cornell.edu/stories/1999/11/25th-anniversary-first-attempt-phone-et-0" }
   - { label: "NASA, Voyager: what is on the Golden Record", url: "https://science.nasa.gov/mission/voyager/golden-record-contents/" }
   - { label: "NASA, Mementos of Earth (PIA17035)", url: "https://science.nasa.gov/photojournal/mementos-of-earth" }
-  - { label: "Wikipedia, Fermi paradox", url: "https://en.wikipedia.org/wiki/Fermi_paradox" }
+  - { label: "Los Alamos National Laboratory (E. M. Jones), Where is everybody? An account of Fermi's question (LA-10311-MS)", url: "https://www.osti.gov/biblio/5746675" }
   - { label: "ESA/Hubble, Hubble image of globular cluster M13 (opo0840a)", url: "https://esahubble.org/images/opo0840a/" }
 lastChecked: 2026-11-11
 ---

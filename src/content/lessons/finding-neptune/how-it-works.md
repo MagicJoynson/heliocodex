@@ -1,13 +1,16 @@
 ---
 sources:
-  - { label: "Wikipedia, Discovery of Neptune", url: "https://en.wikipedia.org/wiki/Discovery_of_Neptune" }
-  - { label: "Wikipedia, Urbain Le Verrier", url: "https://en.wikipedia.org/wiki/Urbain_Le_Verrier" }
-  - { label: "Wikipedia, John Couch Adams", url: "https://en.wikipedia.org/wiki/John_Couch_Adams" }
+  - { label: "Krajnović, That Star Is Not on the Map: The German Side of the Discovery (in Neptune: From Grand Discovery to a World Revealed, arXiv)", url: "https://arxiv.org/abs/2108.06305" }
+  - { label: "Smithsonian Institution, Gould, Report on the History of the Discovery of Neptune (1850)", url: "https://archive.org/details/reportonhistoryo00goul" }
+  - { label: "Royal Astronomical Society, Adams, An Explanation of the Observed Irregularities in the Motion of Uranus (Monthly Notices 7, 1846)", url: "https://archive.org/details/paper-doi-10_1093_mnras_7_9_149" }
+  - { label: "Laskar, Des premiers travaux de Le Verrier à la découverte de Neptune (Comptes Rendus Physique, arXiv)", url: "https://arxiv.org/abs/1710.03688" }
+  - { label: "Bernieri et al., Systematic errors in Galileo's astronomical observations and alleged anomalies in the position of Neptune (Journal of Astronomical History and Heritage, 2022)", url: "https://arxiv.org/abs/2207.06097" }
+  - { label: "NASA Science, Triton", url: "https://science.nasa.gov/neptune/moons/triton/" }
   - { label: "NASA NSSDC Neptune fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html" }
   - { label: "NASA NSSDC Uranus fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html" }
-  - { label: "Wikipedia, Neptune", url: "https://en.wikipedia.org/wiki/Neptune" }
-  - { label: "Wikipedia, Vulcan (hypothetical planet)", url: "https://en.wikipedia.org/wiki/Vulcan_(hypothetical_planet)" }
-  - { label: "Wikipedia, Planets beyond Neptune (Planet X and the discovery of Pluto)", url: "https://en.wikipedia.org/wiki/Planets_beyond_Neptune" }
+  - { label: "NASA Science, Neptune facts", url: "https://science.nasa.gov/neptune/facts/" }
+  - { label: "Standish, Planet X: No dynamical evidence in the optical observations (Astronomical Journal, 1993)", url: "https://ui.adsabs.harvard.edu/abs/1993AJ....105.2000S" }
+  - { label: "IAU Commission 4, Historical Reflections on the Work of IAU Commission 4 (Ephemerides) (arXiv)", url: "https://arxiv.org/abs/1511.01546" }
   - { label: "Batygin and Brown, Evidence for a distant giant planet in the Solar System (Astronomical Journal, 2016)", url: "https://arxiv.org/abs/1601.05438" }
   - { label: "Live Science, Planet Nine: is the search for this elusive world nearly over?", url: "https://www.livescience.com/space/planets/planet-nine-is-the-search-for-this-elusive-world-nearly-over" }
 lastChecked: 2026-11-13

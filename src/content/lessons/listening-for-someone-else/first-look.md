@@ -1,11 +1,15 @@
 ---
 sources:
   - { label: "SETI Institute, Project Ozma", url: "https://www.seti.org/research/seti-101/project-ozma/" }
-  - { label: "Wikipedia, Wow! signal", url: "https://en.wikipedia.org/wiki/Wow!_signal" }
-  - { label: "Wikipedia, Arecibo message", url: "https://en.wikipedia.org/wiki/Arecibo_message" }
+  - { label: "Big Ear Radio Observatory, The Big Ear Wow! Signal: What We Know and Don't Know After 20 Years", url: "http://www.bigear.org/wow20th.htm" }
+  - { label: "Big Ear Radio Observatory, Explanation of the Code 6EQUJ5 on the Wow! Computer Printout", url: "http://www.bigear.org/6equj5.htm" }
+  - { label: "Gray and Marvel, A VLA Search for the Ohio State Wow (Astrophysical Journal 546, 2001)", url: "http://www.bigear.org/Gray-Marvel.pdf" }
+  - { label: "Berkeley SETI Research Center, Breakthrough Listen Search for the WOW! Signal", url: "https://seti.berkeley.edu/wow/" }
+  - { label: "Mendez, Ceballos and Zuluaga, Arecibo Wow! I: An Astrophysical Explanation for the Wow! Signal (arXiv:2408.08513)", url: "https://arxiv.org/abs/2408.08513" }
+  - { label: "Cornell Chronicle, It's the 25th anniversary of Earth's first (and only) attempt to phone E.T.", url: "https://news.cornell.edu/stories/1999/11/25th-anniversary-first-attempt-phone-et-0" }
   - { label: "NASA, Voyager: what is on the Golden Record", url: "https://science.nasa.gov/mission/voyager/golden-record-contents/" }
   - { label: "NASA, Mementos of Earth (PIA17035)", url: "https://science.nasa.gov/photojournal/mementos-of-earth" }
-  - { label: "Wikipedia, Fermi paradox", url: "https://en.wikipedia.org/wiki/Fermi_paradox" }
+  - { label: "Los Alamos National Laboratory (E. M. Jones), Where is everybody? An account of Fermi's question (LA-10311-MS)", url: "https://www.osti.gov/biblio/5746675" }
   - { label: "ESA/Hubble, Hubble image of globular cluster M13 (opo0840a)", url: "https://esahubble.org/images/opo0840a/" }
 ---
 Where to listen was worked out first. In 1959 two physicists at Cornell, Philip Morrison and Giuseppe Cocconi, suggested that anyone trying to be heard might use the pitch that hydrogen gives off naturally, 1420 megahertz, since hydrogen is the commonest element in the universe and any clever species would know it. Then in the spring of 1960 a young astronomer called Frank Drake pointed a radio dish 26 metres wide at two nearby stars, Tau Ceti and Epsilon Eridani, each about 11 light years away, and listened. The search was named Project Ozma, after the land of Oz, a place very far away and populated by strange beings. He was not listening for words. He was looking for one thing nature does not make: a radio signal squeezed into a single sharp note. Stars and gas clouds hiss across a wide band. A transmitter sings on one pitch. For six hours a day, for three months, Drake heard only hiss.

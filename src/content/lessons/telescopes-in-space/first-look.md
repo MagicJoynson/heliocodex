@@ -1,12 +1,21 @@
 ---
 sources:
   - { label: "NASA, Hubble Space Telescope: about and mission facts", url: "https://science.nasa.gov/mission/hubble/overview/about-hubble/" }
+  - { label: "NASA, The History of Hubble", url: "https://science.nasa.gov/mission/hubble/overview/the-history-of-hubble/" }
+  - { label: "NASA, Astronaut Missions to Hubble", url: "https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/" }
+  - { label: "NASA, Why Have a Telescope in Space?", url: "https://science.nasa.gov/mission/hubble/overview/why-a-space-telescope-in-space/" }
   - { label: "Wikipedia, Hubble Space Telescope", url: "https://en.wikipedia.org/wiki/Hubble_Space_Telescope" }
   - { label: "NASA, James Webb Space Telescope", url: "https://science.nasa.gov/mission/webb/" }
+  - { label: "NASA, Webb Fact Sheet", url: "https://science.nasa.gov/mission/webb/fact-sheet/" }
+  - { label: "NASA, Webb's Mirrors", url: "https://science.nasa.gov/mission/webb/webbs-mirrors/" }
+  - { label: "NASA, Webb's Sunshield", url: "https://science.nasa.gov/mission/webb/webbs-sunshield/" }
+  - { label: "NASA, Webb's Orbit", url: "https://science.nasa.gov/mission/webb/orbit/" }
+  - { label: "NASA, Webb's First Images", url: "https://science.nasa.gov/mission/webb/webbs-first-images/" }
   - { label: "Wikipedia, James Webb Space Telescope", url: "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope" }
   - { label: "Wikipedia, Space telescope", url: "https://en.wikipedia.org/wiki/Space_telescope" }
   - { label: "NASA, Roman Space Telescope launch", url: "https://science.nasa.gov/mission/roman-space-telescope/roman-launch/" }
   - { label: "NASA, About the Roman Space Telescope", url: "https://science.nasa.gov/mission/roman-space-telescope/introducing-the-roman-space-telescope/" }
+  - { label: "NASA, NASA Telescope Named for 'Mother of Hubble' Nancy Grace Roman", url: "https://www.nasa.gov/press-release/nasa-telescope-named-for-mother-of-hubble-nancy-grace-roman/" }
   - { label: "Wikipedia, Nancy Grace Roman Space Telescope", url: "https://en.wikipedia.org/wiki/Nancy_Grace_Roman_Space_Telescope" }
   - { label: "ESA/Hubble, M100 before and after the first servicing mission", url: "https://esahubble.org/images/opo9401a/" }
   - { label: "ESA/Webb, Webb's first deep field", url: "https://esawebb.org/images/weic2209a/" }

@@ -1,19 +1,20 @@
 ---
 sources:
   - { label: "Wikipedia, Artemis program", url: "https://en.wikipedia.org/wiki/Artemis_program" }
-  - { label: "Wikipedia, Artemis I", url: "https://en.wikipedia.org/wiki/Artemis_I" }
-  - { label: "Wikipedia, Artemis II", url: "https://en.wikipedia.org/wiki/Artemis_II" }
+  - { label: "NASA, Artemis I", url: "https://www.nasa.gov/mission/artemis-i/" }
+  - { label: "NASA, Artemis II", url: "https://www.nasa.gov/mission/artemis-ii/" }
+  - { label: "NASA, Artemis III", url: "https://www.nasa.gov/mission/artemis-iii/" }
   - { label: "SpacePolicyOnline, NASA is full steam ahead on Artemis III, IV and V (23 October 2026)", url: "https://spacepolicyonline.com/news/nasa-is-full-steam-ahead-on-artemis-iii-iv-and-v/" }
   - { label: "The Register, NASA ditches the Lunar Gateway (24 March 2026)", url: "https://www.theregister.com/2026/03/24/goodbye_lunar_gateway_nasa_ditches/" }
   - { label: "CGTN, China gears up for crewed Moon landing by 2030 (28 February 2026)", url: "https://news.cgtn.com/news/2026-02-28/China-gears-up-for-crewed-moon-landing-by-2030-1L7SwMwUaVa/p.html" }
-  - { label: "Wikipedia, LCROSS", url: "https://en.wikipedia.org/wiki/LCROSS" }
+  - { label: "Colaprete and others, Detection of water in the LCROSS ejecta plume (Science, 2010)", url: "https://doi.org/10.1126/science.1186986" }
   - { label: "Li and others, Direct evidence of surface exposed water ice in the lunar polar regions (PNAS, 2018)", url: "https://www.pnas.org/doi/10.1073/pnas.1802345115" }
   - { label: "NASA NSSDC Moon fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
   - { label: "NASA NSSDC Mars fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html" }
   - { label: "NASA, NASA's oxygen-generating experiment MOXIE completes Mars mission (2023)", url: "https://www.nasa.gov/missions/mars-2020-perseverance/perseverance-rover/nasas-oxygen-generating-experiment-moxie-completes-mars-mission/" }
   - { label: "Zeitlin and others, Measurements of energetic particle radiation in transit to Mars on the Mars Science Laboratory (Science, 2013)", url: "https://www.science.org/doi/10.1126/science.1235989" }
   - { label: "NASA Office of the Chief Health and Medical Officer, Radiation protection technical brief", url: "https://www.nasa.gov/wp-content/uploads/2023/03/radiation-protection-technical-brief-ochmo.pdf" }
-  - { label: "Wikipedia, Perseverance (rover)", url: "https://en.wikipedia.org/wiki/Perseverance_(rover)" }
+  - { label: "NASA/JPL, Mars 2020 Perseverance quick facts", url: "https://www.jpl.nasa.gov/news/press_kits/mars_2020/landing/quick_facts" }
   - { label: "NASA image library, Crescent Earth over the lunar horizon, Artemis II (art002e015231)", url: "https://images.nasa.gov/details/art002e015231" }
 lastChecked: 2026-11-13
 recheck: { what: "The Artemis, Moon base and Chinese landing plans and dates, and whether Starship has been refuelled in orbit", by: 2027-02-13 }

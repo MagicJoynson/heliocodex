@@ -6,7 +6,9 @@ sources:
   - { label: "NASA, DART mission impact changed asteroid’s motion in space", url: "https://www.nasa.gov/news-release/nasa-confirms-dart-mission-impact-changed-asteroids-motion-in-space/" }
   - { label: "NASA/JPL, Small-Body Database (count of near-Earth objects on 11 November 2026)", url: "https://ssd.jpl.nasa.gov/tools/sbdb_query.html" }
   - { label: "Wikipedia, Tunguska event", url: "https://en.wikipedia.org/wiki/Tunguska_event" }
+  - { label: "Meteor Crater (Barringer Crater Company), Home page (age about 50,000 years, impactor about 150 feet)", url: "https://meteorcrater.com/" }
   - { label: "Wikipedia, Meteor Crater", url: "https://en.wikipedia.org/wiki/Meteor_Crater" }
+  - { label: "NASA/JPL CNEOS, Additional details on the large fireball event over Russia on Feb. 15, 2013", url: "https://cneos.jpl.nasa.gov/news/fireball_130301.html" }
   - { label: "Wikipedia, Chelyabinsk meteor", url: "https://en.wikipedia.org/wiki/Chelyabinsk_meteor" }
   - { label: "Wikipedia, Hera (spacecraft)", url: "https://en.wikipedia.org/wiki/Hera_(spacecraft)" }
   - { label: "Wikipedia, Chicxulub crater", url: "https://en.wikipedia.org/wiki/Chicxulub_crater" }

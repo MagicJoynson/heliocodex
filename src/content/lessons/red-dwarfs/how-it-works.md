@@ -2,8 +2,23 @@
 sources:
   - { label: "Adams and Laughlin, A dying universe (Reviews of Modern Physics, 1997): main-sequence lifetime of a star of 0.1 solar masses", url: "https://arxiv.org/abs/astro-ph/9701131" }
   - { label: "Wikipedia, Red dwarf", url: "https://en.wikipedia.org/wiki/Red_dwarf" }
+  - { label: "RECONS (Georgia State University), Census of objects nearer than 10 parsecs", url: "http://www.recons.org/census.posted.htm" }
+  - { label: "Mamajek (University of Rochester), A modern mean dwarf stellar colour and effective temperature sequence", url: "http://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt" }
+  - { label: "Dieterich et al. 2014, The Solar Neighborhood XXXII: The hydrogen burning limit (arXiv)", url: "https://arxiv.org/abs/1312.1736" }
+  - { label: "Adams, Laughlin and Graves 2004, Red dwarfs and the end of the main sequence (Revista Mexicana de Astronomia y Astrofisica)", url: "http://www.astroscu.unam.mx/rmaa/RMxAC..22/PDF/RMxAC..22_adams.pdf" }
   - { label: "Wikipedia, Proxima Centauri", url: "https://en.wikipedia.org/wiki/Proxima_Centauri" }
+  - { label: "ESO, Planet found in the habitable zone around Proxima Centauri (eso1629)", url: "https://www.eso.org/public/news/eso1629/" }
+  - { label: "Anglada-Escude et al. 2016, A terrestrial planet candidate in a temperate orbit around Proxima Centauri (Nature, arXiv)", url: "https://arxiv.org/abs/1609.03449" }
+  - { label: "Faria et al. 2022, A candidate short-period sub-Earth orbiting Proxima Centauri (arXiv)", url: "https://arxiv.org/abs/2202.05188" }
+  - { label: "Suarez Mascareno et al. 2025, Diving into the planetary system of Proxima with NIRPS (arXiv)", url: "https://arxiv.org/abs/2507.21751" }
+  - { label: "Howard et al. 2018, The first naked-eye superflare detected from Proxima Centauri (arXiv)", url: "https://arxiv.org/abs/1804.02001" }
+  - { label: "MacGregor et al. 2021, Discovery of an extremely short duration flare from Proxima Centauri (arXiv)", url: "https://arxiv.org/abs/2104.09519" }
+  - { label: "Kervella, Thevenin and Lovis 2017, Proxima's orbit around Alpha Centauri (arXiv)", url: "https://arxiv.org/abs/1611.03495" }
   - { label: "Wikipedia, Barnard's Star", url: "https://en.wikipedia.org/wiki/Barnard%27s_Star" }
+  - { label: "RECONS (Georgia State University), The 100 nearest star systems", url: "http://www.recons.org/TOP100.posted.htm" }
+  - { label: "Basant et al. 2025, Four sub-Earth planets orbiting Barnard's Star from MAROON-X and ESPRESSO (arXiv)", url: "https://arxiv.org/abs/2503.08095" }
+  - { label: "France et al. 2020, The high-energy radiation environment around a 10 Gyr M dwarf (arXiv)", url: "https://arxiv.org/abs/2009.01259" }
+  - { label: "Bobylev 2010, Searching for stars closely encountering with the Solar System (arXiv)", url: "https://arxiv.org/abs/1003.2160" }
   - { label: "ESA/Hubble, Hubble's view of Proxima Centauri", url: "https://esahubble.org/images/potw1343a/" }
 lastChecked: 2026-11-12
 ---
