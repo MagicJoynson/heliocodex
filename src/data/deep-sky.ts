@@ -374,7 +374,7 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'What it is',
         paras: [
-          'The Helix is a planetary nebula: the glowing shell of gas thrown off by a dying star like the Sun. Seen from Earth it looks like a simple doughnut, but ESA/Hubble reports new evidence that it is two gas discs, set nearly at right angles to each other.',
+          'The Helix is a planetary nebula: the glowing shell of gas thrown off by a dying star like the Sun. Seen from Earth it looks like a simple doughnut, but ESA/Hubble says new evidence suggests it is two gas discs, set nearly at right angles to each other.',
           'The picture here joins a Hubble view of the middle with a wider view from the four-metre telescope at Cerro Tololo in Chile.',
         ],
       },
@@ -382,7 +382,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/helix-nebula-hubble.jpg', width: 900, height: 970,
       alt: 'A huge ring of blue, green and red gas with a darker centre, scattered with comet-like streaks pointing inwards.',
-      caption: '<b>A photograph.</b> The Helix Nebula, from the Hubble Space Telescope and the Mosaic II camera on the 4-metre telescope at Cerro Tololo, with the colours chosen. Credit: NASA, ESA, C.R. O’Dell (Vanderbilt University), and M. Meixner, P. McCullough, and G. Bacon (Space Telescope Science Institute), CC BY 4.0.',
+      caption: '<b>A photograph.</b> The Helix Nebula, from the Hubble Space Telescope and the Mosaic II camera on the 4-metre telescope at Cerro Tololo, cut down in size. Credit: NASA, ESA, C.R. O’Dell (Vanderbilt University), and M. Meixner, P. McCullough, and G. Bacon (Space Telescope Science Institute), CC BY 4.0.',
     },
     lessons: ['how-stars-live-and-die', 'nebulae-and-star-birth'],
     sources: [
@@ -398,14 +398,14 @@ export const DEEP_SKY: DeepSky[] = [
     constellation: 'Tucana',
     also: 'SMC Magellanic Clouds Tucana 47 Tucanae dwarf galaxy',
     cells: [
-      { key: 'distance', value: 'About 200,000', unit: 'light years', note: 'ESO’s figure, which NASA’s pages for the Clouds also use. That is a twelfth of the distance to the Andromeda Galaxy.' },
+      { key: 'distance', value: 'About 200,000', unit: 'light years', note: 'ESO’s figure. That is a twelfth of the distance to the Andromeda Galaxy.' },
       { key: 'type', value: 'Irregular dwarf', note: 'A small galaxy without a clear shape.' },
     ],
     chapters: [
       {
         title: 'What it is',
         paras: [
-          'The Small Magellanic Cloud is a dwarf galaxy, the more petite twin of the Large Magellanic Cloud. The two are among our closest galaxy neighbours. Both are oddly shaped, which astronomers put down to their pull on each other and on the Milky Way.',
+          'The Small Magellanic Cloud is a dwarf galaxy, the more petite twin of the Large Magellanic Cloud. The two are among our closest galaxy neighbours. Both are oddly shaped, which ESO puts down to their interactions with each other and with the Milky Way.',
           'The picture shows millions of its stars, seen in infrared light that passes through the galaxy’s dust. Most of its stars formed more recently than those in larger neighbouring galaxies. The very bright ball at the right of the picture is the globular cluster 47 Tucanae, which is much closer to us than the galaxy itself.',
         ],
       },
@@ -413,7 +413,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/smc-vista-eso.jpg', width: 1100, height: 974,
       alt: 'A dense glow of countless stars in an irregular cloud, with a very bright round cluster at the right edge.',
-      caption: '<b>A picture from an infrared telescope, with the colours chosen.</b> The Small Magellanic Cloud as seen by the VISTA survey telescope, cut down in size. Credit: ESO/VISTA VMC, CC BY 4.0.',
+      caption: '<b>A picture made from infrared light.</b> The Small Magellanic Cloud as seen by the VISTA survey telescope, cut down in size. Credit: ESO/VISTA VMC, CC BY 4.0.',
     },
     lessons: ['kinds-of-galaxy'],
     sources: [
@@ -453,6 +453,8 @@ export const DEEP_SKY: DeepSky[] = [
     sources: [
       { label: 'NASA, Hubble Messier catalog: M16, the Eagle Nebula', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-16/' },
       { label: 'ESO, The Eagle Nebula (eso0926a)', url: 'https://www.eso.org/public/images/eso0926a/' },
+      { label: 'ESA/Hubble, heic1501a (7,000 light years; Serpens Cauda)', url: 'https://esahubble.org/images/heic1501a/' },
+      { label: 'NASA Science, Webb’s portrait of the Pillars of Creation (6,500 light years)', url: 'https://science.nasa.gov/missions/webb/nasas-webb-takes-star-filled-portrait-of-pillars-of-creation/' },
     ],
   },
 ];
