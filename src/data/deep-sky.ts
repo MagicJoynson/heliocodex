@@ -358,6 +358,103 @@ export const DEEP_SKY: DeepSky[] = [
       { label: 'NASA, Hubble Messier catalog: M104, the Sombrero Galaxy', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-104/' },
     ],
   },
+  {
+    id: 'helix-nebula',
+    name: 'The Helix Nebula',
+    kind: 'Planetary nebula',
+    summary: 'The Helix Nebula (NGC 7293) is the glowing gas of a dying Sun-like star, about 700 light years away in the constellation Aquarius.',
+    lead: 'The gas shed by a dying star like the Sun, seen from Earth as a doughnut.',
+    constellation: 'Aquarius',
+    also: 'NGC 7293 Caldwell 63 planetary nebula eye of god',
+    cells: [
+      { key: 'distance', value: '700', unit: 'light years', note: 'ESA/Hubble’s figure.' },
+      { key: 'type', value: 'Planetary nebula', note: 'The glowing gaseous envelope expelled by a dying, Sun-like star.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'The Helix is a planetary nebula: the glowing shell of gas thrown off by a dying star like the Sun. Seen from Earth it looks like a simple doughnut, but ESA/Hubble reports new evidence that it is two gas discs, set nearly at right angles to each other.',
+          'The picture here joins a Hubble view of the middle with a wider view from the four-metre telescope at Cerro Tololo in Chile.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/helix-nebula-hubble.jpg', width: 900, height: 970,
+      alt: 'A huge ring of blue, green and red gas with a darker centre, scattered with comet-like streaks pointing inwards.',
+      caption: '<b>A photograph.</b> The Helix Nebula, from the Hubble Space Telescope and the Mosaic II camera on the 4-metre telescope at Cerro Tololo, with the colours chosen. Credit: NASA, ESA, C.R. O’Dell (Vanderbilt University), and M. Meixner, P. McCullough, and G. Bacon (Space Telescope Science Institute), CC BY 4.0.',
+    },
+    lessons: ['how-stars-live-and-die', 'nebulae-and-star-birth'],
+    sources: [
+      { label: 'ESA/Hubble, opo0432d', url: 'https://esahubble.org/images/opo0432d/' },
+    ],
+  },
+  {
+    id: 'small-magellanic-cloud',
+    name: 'The Small Magellanic Cloud',
+    kind: 'Irregular dwarf galaxy',
+    summary: 'The Small Magellanic Cloud is a dwarf galaxy about 200,000 light years away in the constellation Tucana, the smaller twin of the Large Magellanic Cloud.',
+    lead: 'A dwarf galaxy and the smaller twin of the Large Magellanic Cloud, among the closest galaxies to the Milky Way.',
+    constellation: 'Tucana',
+    also: 'SMC Magellanic Clouds Tucana 47 Tucanae dwarf galaxy',
+    cells: [
+      { key: 'distance', value: 'About 200,000', unit: 'light years', note: 'ESO’s figure, which NASA’s pages for the Clouds also use. That is a twelfth of the distance to the Andromeda Galaxy.' },
+      { key: 'type', value: 'Irregular dwarf', note: 'A small galaxy without a clear shape.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'The Small Magellanic Cloud is a dwarf galaxy, the more petite twin of the Large Magellanic Cloud. The two are among our closest galaxy neighbours. Both are oddly shaped, which astronomers put down to their pull on each other and on the Milky Way.',
+          'The picture shows millions of its stars, seen in infrared light that passes through the galaxy’s dust. Most of its stars formed more recently than those in larger neighbouring galaxies. The very bright ball at the right of the picture is the globular cluster 47 Tucanae, which is much closer to us than the galaxy itself.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/smc-vista-eso.jpg', width: 1100, height: 974,
+      alt: 'A dense glow of countless stars in an irregular cloud, with a very bright round cluster at the right edge.',
+      caption: '<b>A picture from an infrared telescope, with the colours chosen.</b> The Small Magellanic Cloud as seen by the VISTA survey telescope, cut down in size. Credit: ESO/VISTA VMC, CC BY 4.0.',
+    },
+    lessons: ['kinds-of-galaxy'],
+    sources: [
+      { label: 'ESO, VISTA’s view of the Small Magellanic Cloud (eso1714a)', url: 'https://www.eso.org/public/images/eso1714a/' },
+      { label: 'ESO, VISTA peeks through the Small Magellanic Cloud’s dusty veil (eso1714)', url: 'https://www.eso.org/public/news/eso1714/' },
+    ],
+  },
+  {
+    id: 'eagle-nebula',
+    name: 'The Eagle Nebula',
+    kind: 'Star-forming nebula and star cluster',
+    summary: 'The Eagle Nebula (M16) is a star-forming cloud and young star cluster about 7,000 light years away in Serpens, home of the Pillars of Creation.',
+    lead: 'A glowing cloud and a cluster of young stars, with the Pillars of Creation at its heart.',
+    constellation: 'Serpens',
+    also: 'M16 Messier 16 NGC 6611 IC 4703 star queen nebula',
+    cells: [
+      { key: 'distance', value: '7,000', unit: 'light years', note: 'NASA, ESO and ESA/Hubble give this. NASA’s Webb page on the Pillars says 6,500, so the sources differ.' },
+      { key: 'size', value: '70 by 55', unit: 'light years', note: 'NASA’s Messier catalogue page.' },
+      { key: 'type', value: 'Two objects', note: 'Nebula and cluster. M16 is the name of two things: an emission nebula, IC 4703, and an open star cluster, NGC 6611, inside it.' },
+      { key: 'found', label: 'Found', value: '1745', note: 'By the Swiss astronomer Jean-Philippe Loys de Chéseaux, NASA says.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'M16 is the collective name for two objects: the Eagle Nebula, an emission nebula of glowing gas, and the open star cluster inside it. NASA gives its size as 70 by 55 light years. It lies in Serpens, in the part called Serpens Cauda.',
+          'This wide picture is from the 2.2-metre telescope at La Silla in Chile. In the middle you can pick out the Pillars of Creation, with other pillars nearby in the same star-forming region and a very large number of stars. The pillars are only 4 to 5 light years tall, a small part of the whole.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/eagle-nebula-eso.jpg', width: 1100, height: 1100,
+      alt: 'A wide field of stars in a red glowing cloud, with dark columns of dust in the middle and a bright cluster of blue stars at the upper right.',
+      caption: '<b>A photograph.</b> The Eagle Nebula by the Wide-Field Imager on the MPG/ESO 2.2-metre telescope at La Silla, cut down in size. Credit: ESO, CC BY 4.0.',
+    },
+    lessons: ['nebulae-and-star-birth', 'the-whole-spectrum'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M16, the Eagle Nebula', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-16/' },
+      { label: 'ESO, The Eagle Nebula (eso0926a)', url: 'https://www.eso.org/public/images/eso0926a/' },
+    ],
+  },
 ];
 
 export const deepSky = (id: string) => DEEP_SKY.find((d) => d.id === id);
