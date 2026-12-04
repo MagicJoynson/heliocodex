@@ -1,0 +1,40 @@
+---
+// Moments when astronomers found something out, one page each, in date order. Each is written only from sources we
+// read, and says what it leaves out.
+import Reading from '../../layouts/Reading.astro';
+import { EPISODES } from '../../data/history';
+const list = [...EPISODES].sort((a, b) => a.year - b.year);
+---
+<Reading title="History of astronomy" path="/history" description="Moments when astronomers found something out: Galileo’s moons of Jupiter, the transits of Venus, Uranus, Neptune and the expanding Universe, each from its sources.">
+  <header class="reading-head">
+    <p class="label">History</p>
+    <h1>How we found out</h1>
+    <p class="lead">Some of what we know was found out on one night, or by one expedition, or by one paper. Here are some of those moments, each told only as far as its sources go.</p>
+  </header>
+  <section class="row">
+    <div class="hang"><h2>In date order</h2></div>
+    <div class="prose">
+      <ol class="craft-list">
+        {list.map((c) => (
+          <li>
+            <h3><a href={`/history/${c.id}`}>{c.name}</a></h3>
+            <p class="cl-meta">{c.when} · {c.kind}</p>
+            <p>{c.lead}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="cl-note">For the machines we built to look, see <a href="/telescopes">Telescopes</a> and <a href="/spacecraft">Spacecraft</a>; for the dates and sizes, <a href="/discovery">Discovery</a>.</p>
+    </div>
+  </section>
+</Reading>
+
+<style>
+  .craft-list { list-style: none; margin: 0; padding: 0; }
+  .craft-list li { border-top: 1px solid var(--rule); padding: 1rem 0 1.1rem; }
+  .craft-list li:last-child { border-bottom: 1px solid var(--rule); }
+  .craft-list h3 { font-size: 1.35rem; margin: 0 0 .25rem; }
+  .craft-list h3 a { color: var(--ink); text-decoration-color: rgba(233,196,138,.5); text-underline-offset: .18em; }
+  .craft-list p { margin: 0 0 .35rem; max-width: 40rem; }
+  .craft-list .cl-meta { font: 400 .8125rem/1.5 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+  .cl-note { margin-top: 1.4rem; max-width: 40rem; color: var(--ink-soft); }
+</style>
