@@ -99,7 +99,7 @@ export const CRAFT: Craft[] = [
         'At Uranus it found 10 new moons and two new rings. At Neptune it found new moons, four rings and a huge dark storm, the Great Dark Spot. It also found a 14th moon of Jupiter.',
       ] },
       { title: 'Where it is now', paras: [
-        'Voyager 2 crossed the termination shock, where the solar wind slows down, in August 2007, and left the Sun’s bubble, the heliopause, on 5 November 2018. NASA announced the crossing in December that year. NASA said on 19 November 2026 that its the latest energy-saving effort should keep its science instruments running until at least the 50th anniversary of its launch next year.',
+        'Voyager 2 crossed the termination shock, where the solar wind slows down, in August 2007, and left the Sun’s bubble, the heliopause, on 5 November 2018. NASA announced the crossing in December that year. NASA said on 19 November 2026 that the latest energy-saving effort should keep its science instruments running until at least the 50th anniversary of its launch next year.',
       ] },
     ],
     more: [['Voyager 1', '/spacecraft/voyager-1'], ['Uranus', '/uranus'], ['Neptune', '/neptune'], ['Fly to Neptune in 3D', '/explore?go=neptune']],
