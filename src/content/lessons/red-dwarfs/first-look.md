@@ -27,7 +27,7 @@ A red dwarf is a real star. It makes its light the way the Sun does, by pressing
 
 That slowness is their great secret. The Sun will shine for about 10 billion years. A red dwarf with a tenth of the Sun's mass will shine for more than 6 trillion years, hundreds of times longer. A red dwarf also stirs itself like a pan of soup (the smaller ones, below about a third of the Sun's mass, all the way through), so it can use up nearly all of its hydrogen, where the Sun will use only the part at its centre. The universe is 13.8 billion years old. No red dwarf has ever died of old age, anywhere. There has not been time.
 
-They are not quiet, though. Many red dwarfs throw off sudden flares, bursts of light and X-rays from tangled magnetism at the surface. In March 2016 Proxima brightened 68 times over in a flare that lasted minutes. For a moment the star could just have been seen without a telescope, by someone under a dark sky who happened to be looking.
+They are not quiet, though. Many red dwarfs throw off sudden flares, bursts of light and X-rays from tangled magnetism at the surface. In March 2016 Proxima brightened 68 times over in a flare that lasted about an hour. For a moment the star could just have been seen without a telescope, by someone under a dark sky who happened to be looking.
 
 <figure class="photo">
   <img src="/img/learn/proxima-xray-chandra.jpg" alt="A bright orange dot at the centre of a dark square, with a faint glow round it and a few fainter dots." width="576" height="576" loading="lazy" />

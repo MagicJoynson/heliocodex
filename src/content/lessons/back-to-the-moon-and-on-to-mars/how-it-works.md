@@ -32,7 +32,7 @@ recheck: { what: "The Artemis, Moon base and Chinese landing plans and dates, an
 | **Artemis II**, 1 to 10 April 2026 | Four people round the far side of the Moon and back, without landing |
 | **Artemis III**, planned for 2027 | A crew stays in orbit round the Earth and practises docking Orion with test versions of the two landers |
 | **Artemis IV**, planned for 2028 | The first landing since 1972, near the Moon's south pole |
-| **Artemis V**, planned for 2028 | The second landing, and the start of a base |
+| **Artemis V**, planned for 2028 | The second landing |
 
 Until February 2026 Artemis III was to be the landing. NASA changed it to a test closer to home so that each new piece is tried before people depend on it. In March 2026 NASA also said it would pause the Gateway, a small station that was to circle the Moon, and put its hardware towards a base on the surface near the south pole instead.
 
@@ -47,7 +47,7 @@ China is following its own path. It is building a rocket, Long March 10, a capsu
 
 **Why fuel made on the Moon is worth so much.** To leave a world for good, a spacecraft has to reach its escape velocity. From the Earth that is 11.2 km a second. From the Moon it is 2.38 km a second. The energy needed for each kilogram goes with the square of the speed, so lifting a kilogram clear of the Moon takes about 22 times less energy than lifting it clear of the Earth (a sum: 11.2 ÷ 2.38 = 4.7, and 4.7 × 4.7 = 22). There is no air on the Moon to push through either. Water, oxygen and fuel made there and sent onwards start with a huge head start.
 
-**How much water, and where.** In October 2009 the LCROSS spacecraft steered its spent rocket stage into Cabeus, a crater near the south pole that never sees the Sun. LCROSS flew through the cloud of material thrown up and measured it before it hit the crater too. About 5.6 per cent of the material, by weight, was water. In 2018 a team reading data from an instrument on India's Chandrayaan-1 spacecraft found the fingerprint of ice lying in the open, in shadowed places near both poles. How much ice there is in all, and how deep it goes, is still not known. Finding out is one of the main jobs for the robot landers going there first.
+**How much water, and where.** In October 2009 the LCROSS spacecraft steered its spent rocket stage into Cabeus, a crater near the south pole that never sees the Sun. LCROSS flew through the cloud of material thrown up and measured it before it hit the crater too. About 5.6 per cent of the sunlit material, by weight, was water, give or take 2.9. In 2018 a team reading data from an instrument on India's Chandrayaan-1 spacecraft found the fingerprint of ice lying in the open, in shadowed places near both poles. How much ice there is in all, and how deep it goes, is still not known. Finding out is one of the main jobs for the robot landers going there first.
 
 The shadows exist because the Moon hardly tilts. Its equator sits only about 1.5 degrees from the plane of its path round the Sun, compared with 23.4 degrees for the Earth. Near the poles the Sun always stays low, and deep crater floors stay dark for ever.
 

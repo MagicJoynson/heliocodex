@@ -43,7 +43,7 @@ lastChecked: 2026-11-11
 
 None of that is life. It shows that the parts are made easily and are probably lying about on every young planet. The step from the parts to a living cell is the one that nobody has yet explained or repeated.
 
-**Life began early here.** The Earth is 4.54 billion years old. The oldest undisputed traces of life are layered mounds built by microbes at least 3.5 billion years ago, and there are disputed chemical signs from earlier still. For most of the time since, all life was single cells. Animals large enough to see came in only the last 600 million years or so.
+**Life began early here.** The Earth is 4.54 billion years old. Among the oldest traces of life are layered mounds built by microbes at least 3.5 billion years ago, and there are disputed chemical signs from earlier still. For most of the time since, all life was single cells. Animals large enough to see came in only the last 600 million years or so.
 
 **More limits.**
 
@@ -58,7 +58,7 @@ Every one of these still needs liquid water. Nothing has been found that lives w
 
 **How life might be spotted from far away.** Nobody can visit a planet round another star, but its air can be read from its light. A living planet changes its air. The Earth's air is one fifth oxygen only because plants and microbes keep making it. Without them it would be gone within a few million years. Oxygen and methane found together would be a strong hint, since the two destroy each other and something must be making both.
 
-In 2025 a team reported possible signs of a gas called dimethyl sulphide in the air of a planet named K2-18b. On the Earth that gas is made almost entirely by living things. Other astronomers looked at the same data and were not persuaded that the gas is there at all. A claim like this needs several independent checks before it means anything.
+In 2025 a team reported possible signs of a gas called dimethyl sulphide in the air of a planet named K2-18b. On the Earth that gas is made mainly by living things, though other sources are not ruled out. Other astronomers looked at the same data and were not persuaded that the gas is there at all. A claim like this needs several independent checks before it means anything.
 
 **Common mistakes.**
 

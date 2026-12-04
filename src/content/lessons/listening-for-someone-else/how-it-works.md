@@ -19,9 +19,9 @@ lastChecked: 2026-11-11
 
 | Character | 6 | E | Q | U | J | 5 |
 |---|---|---|---|---|---|---|
-| Strength, in multiples of the background | 6 | 14 | 26 | 30 | 19 | 5 |
+| Strength, in standard deviations above the baseline | 6 | 14 | 26 | 30 | 19 | 5 |
 
-It is not a message. It is the shape a steady source makes as it drifts through the telescope's view. The telescope, called Big Ear, could not turn: it watched whatever the Earth's rotation carried past, and any one spot stayed in view for 72 seconds. The signal came from the direction of the constellation Sagittarius, at a pitch very close to hydrogen's. Searches in 1987, 1989, 1995 to 1996, 1999 and 2022 found nothing there. In 2024 one team suggested a natural cause: a cold cloud of hydrogen suddenly made to shine by an outburst from a star behind it. That is not confirmed either.
+It is not a message. It is the shape a steady source makes as it drifts through the telescope's view. The telescope, called Big Ear, could not turn: it watched whatever the Earth's rotation carried past, and any one spot stayed in view for 72 seconds. The signal came from the direction of the constellation Sagittarius, at a pitch very close to hydrogen's. Searches in 1987, 1989, 1995 to 1996, 1999 and 2022 found nothing there. In 2024 one team suggested a natural cause: a cold cloud of hydrogen suddenly made to shine by a flare from a magnetar. That is not confirmed either.
 
 **What the Arecibo message says.** 1,679 is 23 times 73, and no other pair of whole numbers gives it, so there are only two ways to set the message out in rows, and only one makes sense. The picture shows the numbers 1 to 10, the atoms life is made of, the shape of DNA, a human figure, the Solar System and the telescope that sent it. Its authors, led by Frank Drake, meant it more as a show of what could be done than a real attempt to talk.
 

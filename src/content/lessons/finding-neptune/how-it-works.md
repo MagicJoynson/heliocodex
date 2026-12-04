@@ -27,7 +27,7 @@ recheck: { what: "Whether Planet Nine, or any other large planet beyond Neptune,
 | 1843 to 1845 | John Couch Adams works on the problem in Cambridge |
 | 10 November 1845 | Urbain Le Verrier presents his first paper on Uranus in Paris |
 | 1 June 1846 | Le Verrier gives the unknown planet's position |
-| 8 and 12 August 1846 | James Challis at Cambridge sees it without recognising it |
+| 4 and 12 August 1846 | James Challis at Cambridge sees it without recognising it |
 | 31 August 1846 | Le Verrier gives its mass and orbit |
 | night of 23 to 24 September 1846 | Johann Galle and Heinrich d'Arrest find it in Berlin |
 | 10 October 1846 | William Lassell finds Neptune's largest moon, Triton |
