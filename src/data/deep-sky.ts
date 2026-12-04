@@ -481,7 +481,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/black-eye-galaxy-hubble.jpg', width: 1100, height: 950,
       alt: 'A spiral galaxy with a bright golden core, a dark brown band of dust across one side of it and faint blue spiral arms around it.',
-      caption: '<b>A photograph.</b> The Black Eye Galaxy, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble and NASA, J. Lee and the PHANGS-HST Team; acknowledgement: Judy Schmidt, CC BY 4.0.',
+      caption: '<b>A photograph.</b> The Black Eye Galaxy, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA, J. Lee and the PHANGS-HST Team; Acknowledgement: Judy Schmidt. CC BY 4.0.',
     },
     lessons: ['kinds-of-galaxy'],
     sources: [
