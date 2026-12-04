@@ -82,7 +82,7 @@ const all = [sun, ...list];
         <tr data-row="width"><th scope="row">Width</th><td data-c="a"></td><td data-c="b"></td><td data-c="x"></td></tr>
         <tr data-row="km"><th scope="row">Width in kilometres</th><td data-c="a"></td><td data-c="b"></td><td data-c="x"></td></tr>
         <tr data-row="temp"><th scope="row">Surface temperature</th><td data-c="a"></td><td data-c="b"></td><td data-c="x"></td></tr>
-        <tr data-row="lum"><th scope="row">Light given out</th><td data-c="a"></td><td data-c="b"></td><td data-c="x"></td></tr>
+        <tr data-row="lum"><th scope="row">Visible light given out</th><td data-c="a"></td><td data-c="b"></td><td data-c="x"></td></tr>
         <tr data-row="type"><th scope="row">Spectral type</th><td data-c="a"></td><td data-c="b"></td><td data-c="x"></td></tr>
         <tr data-row="dist"><th scope="row">Distance from us</th><td data-c="a"></td><td data-c="b"></td><td data-c="x"></td></tr>
       </tbody>
@@ -91,7 +91,7 @@ const all = [sun, ...list];
   <p class="cmp-links"><a data-link="a"></a> <a data-link="b"></a></p>
 
   <noscript><p class="cmp-note">This page needs JavaScript to draw the two stars. <a href="/stars/table">Every star in a table</a> lists the same figures without it.</p></noscript>
-  <p class="cmp-note">Width is the star's measured or estimated angular size in our sky times its distance (JMMC Measured Stellar Diameters Catalogue, or its Stellar Diameters Catalogue v2 where marked “estimated”). The Sun is 1,391,400 km across. Temperature is read from the star's spectral type, or worked out from its colour, so it is a guide and not a measurement; the Sun's is NASA's effective temperature. Light given out is visible light, in Suns. Proxima Centauri's width is the interferometer measurement of Ségransan and others (2003, Astronomy and Astrophysics 397, L5): 0.145 ± 0.011 Suns. Distances are in light years: the Hipparcos figure, or a modern one for the well-known stars. Mass and lifetime are not shown: the star file this page uses does not hold them, and a figure worked out for each star would be a guess. The discs are flat circles in each star's colour as seen from here; the real surfaces are not so even.</p>
+  <p class="cmp-note">Width is the star's measured or estimated angular size in our sky times its distance (JMMC Measured Stellar Diameters Catalogue, or its Stellar Diameters Catalogue v2 where marked “estimated”). The Sun is 1,391,400 km across. Temperature is read from the star's spectral type, or worked out from its colour, so it is a guide and not a measurement; the Sun's is NASA's effective temperature. Visible light given out is in Suns and leaves out the infrared and ultraviolet, so a cool star such as Mira or Proxima gives out far more in total than its row shows. Proxima Centauri's width is the interferometer measurement of Ségransan and others (2003, Astronomy and Astrophysics 397, L5): 0.145 ± 0.011 Suns. Distances are in light years: the Hipparcos figure, or a modern one for the well-known stars. Mass and lifetime are not shown: the star file this page uses does not hold them, and a figure worked out for each star would be a guess. The discs are flat circles in each star's colour as seen from here; the real surfaces are not so even.</p>
   <script type="application/json" id="cmp-data" set:html={JSON.stringify(all)}></script>
 </Reading>
 
@@ -112,8 +112,8 @@ const all = [sun, ...list];
   const km = (e: E) => { const m = e.r * SUN_WIDTH_KM / 1e6; return m >= 100 ? `${nf(Math.round(m))} million` : `${sig(m, 3)} million`; };
   const lum = (l: number) => l >= 100 ? nf(Math.round(l)) : l >= 1 ? sig(l, 3) : sig(l, 2);
   const dist = (e: E) => e.id === 'sun' ? '8 min 19 s of light' : `${e.ly < 10 ? sig(e.ly, 3) : e.ly < 1000 ? nf(Math.round(e.ly)) : nf(Math.round(e.ly / 10) * 10)} light years`;
-  const times = (x: number) => x >= 0.995 && x < 1.005 ? 'the same' : x >= 100 ? `${nf(Math.round(x / 10) * 10)} times` : x >= 10 ? `${nf(Math.round(x))} times` : x >= 1 ? `${sig(x, 2)} times` : x >= 0.01 ? `${sig(x * 100, 2)} per cent` : `1 in ${nf(Math.round(1 / x / 10) * 10)}`;
-  const timesAbove = (x: number) => x >= 0.995 && x < 1.005 ? 'the same' : x >= 1 ? times(x) : `${times(x)} of it`;
+  const times = (x: number) => x >= 0.95 && x < 1.05 ? 'about the same' : x >= 100 ? `${nf(Math.round(x / 10) * 10)} times` : x >= 10 ? `${nf(Math.round(x))} times` : x >= 1 ? `${sig(x, 2)} times` : x >= 0.01 ? `${sig(x * 100, 2)} per cent` : `1 in ${nf(Number((1 / x).toPrecision(2)))}`;
+  const timesAbove = (x: number) => x >= 0.95 && x < 1.05 ? 'about the same' : x >= 1 ? times(x) : `${times(x)} of it`;
   // how a disc is drawn: true proportion (the larger fills the stage, the smaller is a dot when it is tiny) or a log scale
   const MAXD = 300, MIN = 5;
   function diameters(a: E, b: E, log: boolean): [number, number] {
@@ -136,7 +136,7 @@ const all = [sun, ...list];
     const ratio = b.r / a.r;
     const hi = ratio >= 1 ? b : a, lo = ratio >= 1 ? a : b, rr = ratio >= 1 ? ratio : 1 / ratio;
     const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
-    $('[data-verdict]').textContent = a.id === b.id ? 'The same star twice: pick a different one to compare.' : rr < 1.005 ? 'The two are the same width.' : `${cap(nm(hi))} is ${times(rr)} as wide as ${nm(lo)}.`;
+    $('[data-verdict]').textContent = a.id === b.id ? 'The same star twice: pick a different one to compare.' : rr < 1.05 ? 'The two are about the same width.' : `${cap(nm(hi))} is ${times(rr)} as wide as ${nm(lo)}.`;
     const tiny = Math.min(da, db) < MIN;
     $('[data-scalenote]').textContent = log ? 'Log scale: every tenfold step in width adds the same distance on screen, so the discs are not to proportion. The first line above gives the true ratio.'
       : tiny ? `True proportion: the smaller star would be ${(Math.min(da, db)).toFixed(2)} px wide, so it is shown as a dot. Switch to the log scale to see it as a disc.` : 'True proportion: both discs are drawn to the same scale.';

@@ -276,6 +276,7 @@ import { groups } from '../lib/nav';
     <script>
       import { createWorld } from '../lib/v2/engine/world';
       import { GEARS } from '../lib/v2/engine/flight';
+      import { SUN_WIDTH_KM } from '../lib/sun';
       const $ = (id: string) => document.getElementById(id)!;
       const body = document.body;
 
@@ -450,7 +451,7 @@ import { groups } from '../lib/nav';
               // circling: how far from what you are looking at; flying yourself: how high above the ground
               $('r-k').textContent = r.far ? 'Your distance from the Sun' : r.mode === 'free' ? `Height above ${r.target}` : name === 'the Sun' ? 'Distance to the Sun\u2019s surface' : `Distance to ${name}`;
               $('r-v').textContent = fmt(r.mode === 'free' || r.far ? (r.far ? shown(r.alt) : r.alt) : r.dist);
-              $('r-k2').textContent = r.mode === 'free' ? (r.coasting ? `${fmtSpeed(r.speed)} · coasting, X to stop` : fmtSpeed(r.speed)) : football && r.far ? `Sun as a football: ${fmt(shown(r.alt) * (0.22 / 1.3927e9))}` : '';
+              $('r-k2').textContent = r.mode === 'free' ? (r.coasting ? `${fmtSpeed(r.speed)} · coasting, X to stop` : fmtSpeed(r.speed)) : football && r.far ? `Sun as a football: ${fmt(shown(r.alt) * (0.22 / (SUN_WIDTH_KM * 1000)))}` : '';
             }
             $('tech').textContent = r.tech;
             $('gen').textContent = r.note ?? '';
