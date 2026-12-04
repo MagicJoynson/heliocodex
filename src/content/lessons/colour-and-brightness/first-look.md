@@ -2,8 +2,9 @@
 sources:
   - { label: "NASA, Types of stars", url: "https://science.nasa.gov/universe/stars/types/" }
   - { label: "ESA, Gaia's Hertzsprung-Russell diagram", url: "https://www.esa.int/ESA_Multimedia/Images/2018/04/Gaia_s_Hertzsprung-Russell_diagram" }
-  - { label: "Wikipedia, Sirius", url: "https://en.wikipedia.org/wiki/Sirius" }
-  - { label: "Wikipedia, Rigel", url: "https://en.wikipedia.org/wiki/Rigel" }
+  - { label: "Bond and others, The Sirius system and its astrophysical puzzles (Astrophysical Journal, 2017)", url: "https://arxiv.org/abs/1703.10625" }
+  - { label: "de Almeida and others, Distances of the blue supergiants P Cygni and Rigel (MNRAS, 2022)", url: "https://arxiv.org/abs/2204.00372" }
+  - { label: "Moravveji and others, Asteroseismology of the nearby SN-II progenitor Rigel (Astrophysical Journal, 2012)", url: "https://arxiv.org/abs/1201.0843" }
   - { label: "Wikipedia, List of brightest stars", url: "https://en.wikipedia.org/wiki/List_of_brightest_stars" }
 ---
 Look closely on a clear night and you will see that the stars are not all white. Betelgeuse, in the shoulder of Orion, is orange. Rigel, at Orion's foot, is blue-white.

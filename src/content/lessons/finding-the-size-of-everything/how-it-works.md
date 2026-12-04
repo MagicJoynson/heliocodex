@@ -1,15 +1,25 @@
 ---
 sources:
-  - { label: "Wikipedia, Lunar distance", url: "https://en.wikipedia.org/wiki/Lunar_distance" }
+  - { label: "NASA Goddard NSSDC, Moon Fact Sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
+  - { label: "NASA Goddard, How distant is the Moon? (Hipparchus)", url: "https://pwg.gsfc.nasa.gov/stargaze/Shipparc.htm" }
+  - { label: "Folkner et al., The Planetary and Lunar Ephemerides DE430 and DE431 (NASA ILRS)", url: "https://ilrs.gsfc.nasa.gov/docs/2014/196C.pdf" }
+  - { label: "NASA Eclipse Web Site, Transits of Venus", url: "https://eclipse.gsfc.nasa.gov/transit/transit.html" }
+  - { label: "NASA Eclipse Web Site, Transits of Venus: Six Millennium Catalog", url: "https://eclipse.gsfc.nasa.gov/transit/catalog/VenusCatalog.html" }
+  - { label: "Ohio State University (R. Pogge), How far to the Sun? The Venus Transits of 1761 and 1769", url: "http://www.astronomy.ohio-state.edu/~pogge/Ast161/Unit4/venussun.html" }
   - { label: "Wikipedia, Transit of Venus", url: "https://en.wikipedia.org/wiki/Transit_of_Venus" }
   - { label: "NASA image library, SDO view of the 2012 transit of Venus", url: "https://images.nasa.gov/details/GSFC_20171208_Archive_e001729" }
+  - { label: "Bessel, On the parallax of 61 Cygni, Monthly Notices of the Royal Astronomical Society 4 (1838)", url: "https://articles.adsabs.harvard.edu/pdf/1838MNRAS...4..152B" }
   - { label: "Wikipedia, 61 Cygni", url: "https://en.wikipedia.org/wiki/61_Cygni" }
+  - { label: "Leavitt, 1777 Variables in the Magellanic Clouds, Annals of Harvard College Observatory 60 (1908)", url: "https://articles.adsabs.harvard.edu/pdf/1908AnHar..60...87L" }
+  - { label: "Leavitt and Pickering, Periods of 25 Variable Stars in the Small Magellanic Cloud, Harvard Circular 173 (1912)", url: "https://articles.adsabs.harvard.edu/pdf/1912HarCi.173....1L" }
   - { label: "Wikipedia, Henrietta Swan Leavitt", url: "https://en.wikipedia.org/wiki/Henrietta_Swan_Leavitt" }
-  - { label: "Wikipedia, Great Debate (astronomy)", url: "https://en.wikipedia.org/wiki/Great_Debate_(astronomy)" }
+  - { label: "Shapley and Curtis, The Scale of the Universe, Bulletin of the National Research Council (1921)", url: "https://archive.org/details/scaleofuniverse00shap" }
+  - { label: "Hubble, Cepheids in Spiral Nebulae, The Observatory 48 (1925)", url: "https://articles.adsabs.harvard.edu/pdf/1925Obs....48..139H" }
+  - { label: "NASA Science, NASA's Hubble Traces Hidden History of Andromeda Galaxy", url: "https://science.nasa.gov/missions/hubble/nasas-hubble-traces-hidden-history-of-andromeda-galaxy/" }
   - { label: "Wikipedia, Edwin Hubble", url: "https://en.wikipedia.org/wiki/Edwin_Hubble" }
 lastChecked: 2026-11-12
 ---
-**The Moon.** The average distance of the Moon is 384,399 km, which is 60.3 times the radius of the Earth. Hipparchus's range of 62 to 73 was a remarkable result for a man with no telescope and no clock. Today the distance is measured by timing flashes of laser light bounced off mirrors that the Apollo crews and Soviet rovers left on the surface. It is known to within a few tenths of a metre, and the Moon is found to be moving away by 3.8 cm a year.
+**The Moon.** The average distance of the Moon is 384,400 km, which is 60.3 times the radius of the Earth. Hipparchus's range of 62 to 73 was a remarkable result for a man with no telescope and no clock. Today the distance is measured by timing flashes of laser light bounced off mirrors that the Apollo crews and Soviet rovers left on the surface. It is known to within a few tenths of a metre, and the Moon is found to be moving away by 3.8 cm a year.
 
 **Why Venus?** Edmond Halley proposed the method in 1691 and worked it out fully in 1716. Seen from two places far apart on the Earth, Venus crosses the Sun along slightly different lines and takes a slightly different time over it. From that difference and the distance between the two places, the distance of the Sun follows. Halley knew he would not live to see it tried. Venus crosses the Sun twice, eight years apart, and then not again for more than a century.
 

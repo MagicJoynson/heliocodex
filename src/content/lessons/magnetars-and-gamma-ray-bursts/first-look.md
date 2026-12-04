@@ -2,18 +2,31 @@
 sources:
   - { label: "Hurley and others, An exceptionally bright flare from SGR 1806-20 (Nature, 2005): spike energy at 15 kpc", url: "https://arxiv.org/abs/astro-ph/0502329" }
   - { label: "Wikipedia, Magnetar", url: "https://en.wikipedia.org/wiki/Magnetar" }
+  - { label: "Kaspi and Beloborodov, Magnetars (Annual Review of Astronomy and Astrophysics, 2017)", url: "https://arxiv.org/abs/1703.00068" }
+  - { label: "McGill University, McGill Online Magnetar Catalog", url: "https://www.physics.mcgill.ca/~pulsar/magnetar/main.html" }
+  - { label: "NASA, Chandra Studies Extraordinary Magnetar", url: "https://www.nasa.gov/image-article/chandra-studies-extraordinary-magnetar/" }
   - { label: "Wikipedia, SGR 1806-20", url: "https://en.wikipedia.org/wiki/SGR_1806%E2%88%9220" }
   - { label: "Wikipedia, SGR 1900+14", url: "https://en.wikipedia.org/wiki/SGR_1900%2B14" }
+  - { label: "NASA JPL, Strange Ring Found Circling Dead Star", url: "https://www.jpl.nasa.gov/news/strange-ring-found-circling-dead-star/" }
   - { label: "Wikipedia, Gamma-ray burst", url: "https://en.wikipedia.org/wiki/Gamma-ray_burst" }
+  - { label: "NASA, A Brief History of the Discovery of Cosmic Gamma-Ray Bursts", url: "https://science.nasa.gov/apod/a-brief-history-of-the-discovery-of-cosmic-gamma-ray-bursts/" }
+  - { label: "Costa and others, Discovery of the X-ray afterglow of the gamma-ray burst of February 28 1997", url: "https://arxiv.org/abs/astro-ph/9706065" }
+  - { label: "Racusin and others, GRB 080319B: a naked-eye stellar blast from the distant Universe", url: "https://arxiv.org/abs/0805.1557" }
+  - { label: "LIGO, Virgo, Fermi GBM and INTEGRAL, Gravitational waves and gamma-rays from a binary neutron star merger", url: "https://arxiv.org/abs/1710.05834" }
+  - { label: "Melott and others, Did a gamma-ray burst initiate the late Ordovician mass extinction?", url: "https://arxiv.org/abs/astro-ph/0309415" }
+  - { label: "Fong and others, A decade of short-duration gamma-ray burst broad-band afterglows", url: "https://arxiv.org/abs/1509.02922" }
   - { label: "Wikipedia, GRB 221009A", url: "https://en.wikipedia.org/wiki/GRB_221009A" }
+  - { label: "Burns and others, GRB 221009A, The BOAT", url: "https://arxiv.org/abs/2302.14037" }
+  - { label: "Tiengo and others, The power of the rings: the GRB 221009A soft X-ray emission from its dust-scattering halo", url: "https://arxiv.org/abs/2302.11518" }
+  - { label: "Blanchard and others, JWST observations of the extraordinary GRB 221009A reveal an ordinary supernova", url: "https://arxiv.org/abs/2308.14197" }
   - { label: "NASA Scientific Visualization Studio, NASA missions detect record-breaking burst", url: "https://svs.gsfc.nasa.gov/14227" }
-  - { label: "Wikipedia, SGR 1935+2154", url: "https://en.wikipedia.org/wiki/SGR_1935%2B2154" }
+  - { label: "CHIME/FRB Collaboration, A bright millisecond-duration radio burst from a Galactic magnetar", url: "https://arxiv.org/abs/2005.10324" }
 ---
 What is the strongest magnet there is? A dead star. When a heavy star blows up, its centre can be crushed into a neutron star: a ball about 20 km across that weighs more than the Sun. Every neutron star is strongly magnetic. About one in ten is thought to be born far stronger still, and is called a magnetar. A strong magnet you can hold has a strength of about 1 on the scale that scientists use. A magnetar can reach 100 billion.
 
 Nothing on the Earth comes close, and nothing could survive near one. From 1,000 km away a magnetar's field would pull the atoms of your body out of shape, so that the chemistry of life stopped working. From half way to the Moon it could wipe every bank card on the Earth. Only about thirty are known, all thousands of light years away. The idea was put forward in 1992 by Robert Duncan and Christopher Thompson, to explain mysterious repeating bursts of gamma rays that nobody could place. A magnetar does not stay dangerous. Its field fades after about 10,000 years and the flares stop, so there may be 30 million or more silent ones in our galaxy. One of them sits inside a ring of warm dust seven light years across.
 
-A field that strong puts the star's hard crust under enormous strain. Now and then the crust cracks. This is a starquake, and it lets out a flash of gamma rays, the most energetic kind of light. On 27 December 2004 a magnetar on the far side of our galaxy flared. In about a fifth of a second it gave out as much energy as the Sun does in a quarter of a million years. That is the measured figure if the star is about 49,000 light years away and shone equally in every direction. It was more than 40,000 light years away, and the flash still jolted the top of the Earth's air.
+A field that strong puts the star's hard crust under enormous strain. Now and then the crust cracks. This is a starquake, and it lets out a flash of gamma rays, the most energetic kind of light. On 27 December 2004 a magnetar on the far side of our galaxy flared. In about a fifth of a second it gave out as much energy as the Sun does in a quarter of a million years. That is the measured figure if the star is about 49,000 light years away and shone equally in every direction. It was about 30,000 to 50,000 light years away, depending on the measurement, and the flash still jolted the top of the Earth's air.
 
 There are bigger flashes yet. In 1967 American satellites built to watch for secret nuclear bomb tests picked up bursts of gamma rays coming from space. Satellites now catch about one a day. Each comes from a far galaxy and, for a few seconds, can outshine everything else in the sky in gamma rays. Most are the death of a very heavy star whose centre falls in to make a black hole. Two thin jets punch out through the star at nearly the speed of light, and a burst is seen only if one jet points at us.
 

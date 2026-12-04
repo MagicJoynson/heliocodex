@@ -4,13 +4,18 @@ sources:
   - { label: "Wikimedia Commons, Leavitt's 1912 figures (public domain)", url: "https://commons.wikimedia.org/wiki/File:Leavitt_1912_figures_1%262.png" }
   - { label: "Wikipedia, Henrietta Swan Leavitt", url: "https://en.wikipedia.org/wiki/Henrietta_Swan_Leavitt" }
   - { label: "Payne, Stellar Atmospheres (Harvard Observatory Monographs 1, 1925)", url: "https://ui.adsabs.harvard.edu/abs/1925PhDT.........1P/abstract" }
-  - { label: "Wikipedia, Cecilia Payne-Gaposchkin", url: "https://en.wikipedia.org/wiki/Cecilia_Payne-Gaposchkin" }
+  - { label: "Lost Women of Science, The Highest of All Ceilings: Astronomer Cecilia Payne", url: "https://www.lostwomenofscience.org/podcast-episodes/the-highest-of-all-ceilings-astronomer-cecilia-payne" }
+  - { label: "Smithsonian Magazine, A Century Ago, Cecilia Payne-Gaposchkin Showed Us What Stars Are Made Of", url: "https://www.smithsonianmag.com/science-nature/a-century-ago-pioneering-astrophysicist-cecilia-payne-gaposchkin-showed-us-what-stars-are-made-of-180986193/" }
   - { label: "Asplund and others, The chemical composition of the Sun (Annual Review of Astronomy and Astrophysics, 2009)", url: "https://arxiv.org/abs/0909.0948" }
   - { label: "Hewish, Bell and others, Observation of a rapidly pulsating radio source (Nature, 1968)", url: "https://www.nature.com/articles/217709a0" }
+  - { label: "Burnell, Little Green Men, White Dwarfs or Pulsars? (Cosmic Search, 1977)", url: "http://www.bigear.org/vol1no1/burnell.htm" }
+  - { label: "Breakthrough Prize Foundation, Jocelyn Bell Burnell, 2018 Special Breakthrough Prize", url: "https://breakthroughprize.org/News/47" }
   - { label: "Wikipedia, Jocelyn Bell Burnell", url: "https://en.wikipedia.org/wiki/Jocelyn_Bell_Burnell" }
+  - { label: "ATNF Pulsar Catalogue, PSR B1919+21 (spin frequency 0.74777 Hz)", url: "https://www.atnf.csiro.au/research/pulsar/psrcat/" }
   - { label: "Wikipedia, PSR B1919+21", url: "https://en.wikipedia.org/wiki/PSR_B1919%2B21" }
   - { label: "Rubin and Ford, Rotation of the Andromeda Nebula from a spectroscopic survey of emission regions (Astrophysical Journal, 1970)", url: "https://ui.adsabs.harvard.edu/abs/1970ApJ...159..379R/abstract" }
-  - { label: "Wikipedia, Vera Rubin", url: "https://en.wikipedia.org/wiki/Vera_Rubin" }
+  - { label: "Rubin, Seeing dark matter in the Andromeda galaxy (Physics Today, 2006)", url: "https://physicstoday.aip.org/article/59/12/8/387114" }
+  - { label: "Bahcall, Vera Rubin tribute (PNAS, 2017, PubMed Central copy)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5338491" }
   - { label: "NASA NSSDC planetary fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" }
   - { label: "Planck Collaboration, Planck 2018 results VI: cosmological parameters", url: "https://arxiv.org/abs/1807.06209" }
   - { label: "Vera C. Rubin Observatory, First Look (23 June 2025)", url: "https://rubinobservatory.org/news/rubin-first-look" }

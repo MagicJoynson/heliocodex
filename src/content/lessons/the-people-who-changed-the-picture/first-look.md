@@ -1,9 +1,13 @@
 ---
 sources:
   - { label: "Library of Congress, Henrietta Swan Leavitt", url: "https://blogs.loc.gov/inside_adams/2019/12/henriettaleavitt/" }
-  - { label: "Wikipedia, Henrietta Swan Leavitt", url: "https://en.wikipedia.org/wiki/Henrietta_Swan_Leavitt" }
-  - { label: "Wikipedia, Cecilia Payne-Gaposchkin", url: "https://en.wikipedia.org/wiki/Cecilia_Payne-Gaposchkin" }
+  - { label: "Harvard Center for Astrophysics, Remembering Astronomer Henrietta Swan Leavitt", url: "https://www.cfa.harvard.edu/news/remembering-astronomer-henrietta-swan-leavitt" }
+  - { label: "Carnegie Institution, 1912: Henrietta Leavitt Discovers the Distance Key", url: "https://cosmology.carnegiescience.edu/timeline/1912.html" }
+  - { label: "Lost Women of Science, The Highest of All Ceilings: Astronomer Cecilia Payne", url: "https://www.lostwomenofscience.org/podcast-episodes/the-highest-of-all-ceilings-astronomer-cecilia-payne" }
+  - { label: "Smithsonian Magazine, A Century Ago, Cecilia Payne-Gaposchkin Showed Us What Stars Are Made Of", url: "https://www.smithsonianmag.com/science-nature/a-century-ago-pioneering-astrophysicist-cecilia-payne-gaposchkin-showed-us-what-stars-are-made-of-180986193/" }
+  - { label: "Burnell, Little Green Men, White Dwarfs or Pulsars? (Cosmic Search, 1977)", url: "http://www.bigear.org/vol1no1/burnell.htm" }
   - { label: "Wikipedia, Jocelyn Bell Burnell", url: "https://en.wikipedia.org/wiki/Jocelyn_Bell_Burnell" }
+  - { label: "Rubin, Seeing dark matter in the Andromeda galaxy (Physics Today, 2006)", url: "https://physicstoday.aip.org/article/59/12/8/387114" }
   - { label: "Wikipedia, Vera Rubin", url: "https://en.wikipedia.org/wiki/Vera_Rubin" }
   - { label: "Wikimedia Commons, Henrietta Swan Leavitt (about 1898, public domain)", url: "https://commons.wikimedia.org/wiki/File:Henrietta_Swan_Leavitt.jpg" }
   - { label: "Wikimedia Commons, Cecilia Payne-Gaposchkin, Smithsonian Institution/Science Service (public domain)", url: "https://commons.wikimedia.org/wiki/File:Cecilia_Helena_Payne-Gaposchkin_(1900-1979)_-_Science_Service.jpg" }

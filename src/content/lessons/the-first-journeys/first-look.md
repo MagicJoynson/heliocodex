@@ -1,17 +1,26 @@
 ---
 sources:
-  - { label: "Wikipedia, Sputnik 1", url: "https://en.wikipedia.org/wiki/Sputnik_1" }
+  - { label: "NASA History, Korolev, Sputnik, and the International Geophysical Year", url: "https://www.nasa.gov/history/sputnik/siddiqi.html" }
+  - { label: "NASA History, Sputnik and the Dawn of the Space Age", url: "https://www.nasa.gov/history/sputnik/index.html" }
+  - { label: "Russian Space Web, Sputnik's mission", url: "http://www.russianspaceweb.com/sputnik_mission.html" }
   - { label: "Russian Space Web, The Vostok (3A No. 3) mission", url: "http://www.russianspaceweb.com/vostok1.html" }
   - { label: "NASA, Welcomes record-setting Artemis II moonfarers back to Earth", url: "https://www.nasa.gov/news-release/nasa-welcomes-record-setting-artemis-ii-moonfarers-back-to-earth/" }
-  - { label: "Wikipedia, Apollo 13", url: "https://en.wikipedia.org/wiki/Apollo_13" }
+  - { label: "NASA, Apollo 13 mission overview", url: "https://www.nasa.gov/history/apollo-13-mission-overview/" }
+  - { label: "ESA, The flight of Vostok 1", url: "https://www.esa.int/About_Us/ESA_history/50_years_of_humans_in_space/The_flight_of_Vostok_1" }
   - { label: "Wikipedia, Vostok 1", url: "https://en.wikipedia.org/wiki/Vostok_1" }
-  - { label: "Wikipedia, Apollo 8", url: "https://en.wikipedia.org/wiki/Apollo_8" }
+  - { label: "NASA, Apollo 8", url: "https://www.nasa.gov/mission/apollo-8/" }
+  - { label: "NASA Apollo Flight Journal, Apollo 8 Day 3: Approaching the Moon", url: "https://apollojournals.org/afj/ap08fj/11day3_black_approach.html" }
+  - { label: "NASA Apollo Flight Journal, Apollo 8 Day 4: Final Orbit", url: "https://apollojournals.org/afj/ap08fj/22a-day4_final_orbit.html" }
+  - { label: "NASA Apollo Flight Journal, Apollo 8 Video Index (TV Broadcast 4)", url: "https://apollojournals.org/afj/ap08fj/a08-videoindex.html" }
+  - { label: "NASA, The Apollo Program", url: "https://www.nasa.gov/the-apollo-program/" }
+  - { label: "NASA Astromaterials, Apollo lunar sample collection", url: "https://curator.jsc.nasa.gov/lunar/" }
   - { label: "Wikipedia, Apollo program", url: "https://en.wikipedia.org/wiki/Apollo_program" }
+  - { label: "NASA, Apollo 11 mission overview", url: "https://www.nasa.gov/history/apollo-11-mission-overview/" }
+  - { label: "NASA Apollo Lunar Surface Journal, Apollo 11 summary", url: "https://apollojournals.org/alsj/a11/a11.summary.html" }
   - { label: "Wikipedia, Apollo 11", url: "https://en.wikipedia.org/wiki/Apollo_11" }
   - { label: "Wikipedia, List of Apollo missions", url: "https://en.wikipedia.org/wiki/List_of_Apollo_missions" }
   - { label: "NASA, Apollo landing site coordinates", url: "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html" }
   - { label: "Wikipedia, Moon landing", url: "https://en.wikipedia.org/wiki/Moon_landing" }
-  - { label: "Wikipedia, Artemis II", url: "https://en.wikipedia.org/wiki/Artemis_II" }
   - { label: "NASA image library, Earthset from Artemis II (art002e021278)", url: "https://images.nasa.gov/details/art002e021278" }
   - { label: "NASA image library, Harrison Schmitt beside a boulder (AS17-140-21496)", url: "https://images.nasa.gov/details/as17-140-21496" }
 ---
