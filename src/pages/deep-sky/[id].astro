@@ -46,10 +46,18 @@ const wide = d.photo.width / d.photo.height > 2;
         </figure>
       </section>
     )}
-    {d.chapters.map((c) => (
+    {d.chapters.map((c, i) => (
       <section class="row">
         <div class="hang"><h2>{c.title}</h2></div>
-        <div class="prose">{c.paras.map((t) => <p>{t}</p>)}</div>
+        <div class="prose">
+          {i === 0 && d.photo2 && (
+            <figure class="closeup">
+              <img src={d.photo2.src} alt={d.photo2.alt} width={d.photo2.width} height={d.photo2.height} loading="lazy" />
+              <figcaption set:html={d.photo2.caption} />
+            </figure>
+          )}
+          {c.paras.map((t) => <p>{t}</p>)}
+        </div>
       </section>
     ))}
     <section class="row small">

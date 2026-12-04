@@ -18,6 +18,8 @@ export interface DeepSky {
   cells: DeepSkyCell[];
   chapters: { title: string; paras: string[] }[];
   photo: { src: string; width: number; height: number; alt: string; caption: string };
+  /** a second picture, shown in the first chapter */
+  photo2?: { src: string; width: number; height: number; alt: string; caption: string };
   /** the id /explore?go= takes, where the 3D view can place it */
   go?: string;
   /** the Atlas entry, where there is one */
@@ -142,6 +144,7 @@ export const DEEP_SKY: DeepSky[] = [
     lessons: ['nebulae-and-star-birth', 'how-stars-live-and-die'],
     sources: [
       { label: 'ESA/Hubble, heic0601a', url: 'https://esahubble.org/images/heic0601a/' },
+      { label: 'NASA, Hubble Messier catalog: M42, the Orion Nebula (constellation Orion)', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-42/' },
       { label: 'Kounkel and others 2017, GOBELINS survey (arXiv 1609.04041)', url: 'https://arxiv.org/abs/1609.04041' },
     ],
   },
@@ -154,7 +157,7 @@ export const DEEP_SKY: DeepSky[] = [
     constellation: 'Serpens',
     also: 'Eagle Nebula M16 NGC 6611 pillars Hubble Webb',
     cells: [
-      { key: 'distance', value: '6,500', unit: 'light years', note: 'NASA’s figure for the Eagle Nebula, which the pillars sit in.' },
+      { key: 'distance', value: '6,500', unit: 'light years', note: 'The figure on NASA’s Webb page for the Eagle Nebula, which the pillars sit in. NASA’s Messier 16 page and ESA/Hubble say 7,000, so the sources differ.' },
       { key: 'type', value: 'Columns', note: 'Gas and dust. Dense cloud left standing as the light of nearby young stars wears the rest away.' },
       { key: 'found', label: 'Famous pictures', value: '1995', note: 'Hubble first photographed them in 1995 and again in 2014. Webb’s infrared picture of 2022 shows the stars inside.' },
     ],
@@ -175,6 +178,7 @@ export const DEEP_SKY: DeepSky[] = [
     },
     lessons: ['the-whole-spectrum', 'nebulae-and-star-birth'],
     sources: [
+      { label: 'NASA, Hubble Messier catalog: M16, the Eagle Nebula (constellation Serpens)', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-16/' },
       { label: 'NASA Science, Webb’s portrait of the Pillars of Creation', url: 'https://science.nasa.gov/missions/webb/nasas-webb-takes-star-filled-portrait-of-pillars-of-creation/' },
     ],
   },
@@ -203,15 +207,22 @@ export const DEEP_SKY: DeepSky[] = [
       },
     ],
     photo: {
+      src: '/img/learn/lmc-spitzer-infrared.jpg', width: 1100, height: 1100,
+      alt: 'A mottled glow of blue stars along a central bar, ringed by red and orange clouds of dust, on black.',
+      caption: '<b>A picture from an infrared telescope, with the colours chosen.</b> About a third of the galaxy, seen by the Spitzer Space Telescope. Blue is starlight from older stars; the red and orange clouds are dust warmed by young stars. Credit: NASA/JPL-Caltech/M. Meixner (STScI) and the SAGE Legacy Team. Used under NASA’s image use policy.',
+    },
+    photo2: {
       src: '/img/learn/supernova-1987a-hubble.jpg', width: 1100, height: 1100,
       alt: 'A small bright ring like a string of pearls, with two fainter, larger loops round it, among scattered stars.',
-      caption: '<b>A photograph, not of the whole galaxy.</b> What is left of Supernova 1987A in the Large Magellanic Cloud, by the Hubble Space Telescope. Credit: ESA/Hubble and NASA, CC BY 4.0.',
+      caption: '<b>A photograph of one small part.</b> What is left of Supernova 1987A, by the Hubble Space Telescope. Credit: ESA/Hubble and NASA, CC BY 4.0.',
     },
     go: 'local-group',
     atlas: '/atlas#mark-large-magellanic-cloud',
     lessons: ['supernovae', 'kinds-of-galaxy'],
     sources: [
       { label: 'NASA, Swift surveys of the Magellanic Clouds', url: 'https://svs.gsfc.nasa.gov/11293' },
+      { label: 'NASA Spitzer, Large Magellanic Cloud in the Infrared (ssc2006-17a1)', url: 'https://www.spitzer.caltech.edu/image/ssc2006-17a1-large-magellanic-cloud-in-the-infrared' },
+      { label: 'Wikipedia, Large Magellanic Cloud and Dorado (for the constellations)', url: 'https://en.wikipedia.org/wiki/Large_Magellanic_Cloud' },
       { label: 'NASA Science, Large Magellanic Cloud', url: 'https://science.nasa.gov/universe/galaxies/large-magellanic-cloud/' },
       { label: 'McConnachie 2012, Astronomical Journal 144, 4', url: 'https://ui.adsabs.harvard.edu/abs/2012AJ....144....4M' },
     ],
@@ -245,6 +256,37 @@ export const DEEP_SKY: DeepSky[] = [
     lessons: ['kinds-of-galaxy', 'how-galaxies-form-and-change'],
     sources: [
       { label: 'ESA/Hubble, heic0506a', url: 'https://esahubble.org/images/heic0506a/' },
+    ],
+  },
+  {
+    id: 'ring-nebula',
+    name: 'The Ring Nebula',
+    kind: 'Planetary nebula',
+    summary: 'The Ring Nebula (M57) is a shell of gas cast off by a dying Sun-like star, about 2,000 light years away in the constellation Lyra.',
+    lead: 'The outer layers of a star like the Sun, drifting away round the white dwarf it has left behind.',
+    constellation: 'Lyra',
+    also: 'M57 Messier 57 NGC 6720 planetary nebula white dwarf',
+    cells: [
+      { key: 'distance', value: '2,000', unit: 'light years', note: 'NASA’s Messier catalogue figure.' },
+      { key: 'type', value: 'Planetary nebula', note: 'Gas shed by a dying star. The name is old and has nothing to do with planets.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'A star like the Sun, near the end of its life, puffs its outer layers off into space. The glowing shell of gas is the Ring Nebula, and the small dot in its middle is what is left of the star: a white dwarf.',
+          'It sits in Lyra, about 2,000 light years away. The Sun will go through the same change, many billions of years from now.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/ring-nebula-hubble.jpg', width: 1100, height: 1100,
+      alt: 'A glowing oval ring of blue, green and orange gas with a faint dot at its centre.',
+      caption: '<b>A photograph.</b> The Ring Nebula by the Hubble Space Telescope, with the colours chosen. Credit: NASA, ESA and C. Robert O’Dell (Vanderbilt University), CC BY 4.0.',
+    },
+    lessons: ['how-stars-live-and-die', 'nebulae-and-star-birth'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M57, the Ring Nebula', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-57/' },
     ],
   },
 ];
