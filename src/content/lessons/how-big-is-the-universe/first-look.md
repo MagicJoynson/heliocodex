@@ -1,10 +1,14 @@
 ---
 sources:
   - { label: "Wikipedia, Observable universe", url: "https://en.wikipedia.org/wiki/Observable_universe" }
+  - { label: "Planck Collaboration, Planck 2018 results. VI. Cosmological parameters", url: "https://arxiv.org/abs/1807.06209" }
+  - { label: "Conselice et al., The evolution of galaxy number density at z < 8 and its implications (2016)", url: "https://arxiv.org/abs/1607.03909" }
+  - { label: "ESA, How many stars are there in the Universe?", url: "https://www.esa.int/Science_Exploration/Space_Science/Herschel/How_many_stars_are_there_in_the_Universe" }
   - { label: "Astronomy magazine, The size of the universe (June 2024)", url: "https://www.astronomy.com/science/size-of-the-universe/" }
   - { label: "NASA, WMAP overview", url: "https://science.nasa.gov/mission/wmap/wmap-overview/" }
   - { label: "Davis and Lineweaver, Expanding confusion (2003)", url: "https://arxiv.org/abs/astro-ph/0310808" }
   - { label: "ESA/Hubble, Hubble's deepest view ever of the Universe (heic0406)", url: "https://esahubble.org/news/heic0406/" }
+  - { label: "Goodwin, Gribbin and Hendry, The Milky Way is just an average spiral (1997)", url: "https://arxiv.org/abs/astro-ph/9704216" }
   - { label: "Wikipedia, Milky Way (size and number of stars)", url: "https://en.wikipedia.org/wiki/Milky_Way" }
   - { label: "Wikipedia, Cosmic microwave background (release about 380,000 years after the Big Bang)", url: "https://en.wikipedia.org/wiki/Cosmic_microwave_background" }
 ---

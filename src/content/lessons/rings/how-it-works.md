@@ -5,9 +5,10 @@ sources:
   - { label: "NASA, Uranus facts", url: "https://science.nasa.gov/uranus/facts/" }
   - { label: "NASA, Jupiter facts", url: "https://science.nasa.gov/jupiter/jupiter-facts/" }
   - { label: "NASA, Neptune facts", url: "https://science.nasa.gov/neptune/neptune-facts/" }
-  - { label: "Wikipedia, Rings of Saturn (Keeler 1895; mass)", url: "https://en.wikipedia.org/wiki/Rings_of_Saturn" }
-  - { label: "Wikipedia, Rings of Uranus (discovery, 10 March 1977)", url: "https://en.wikipedia.org/wiki/Rings_of_Uranus" }
-  - { label: "Wikipedia, Ring system (Quaoar)", url: "https://en.wikipedia.org/wiki/Ring_system" }
+  - { label: "Keeler, A Spectroscopic Proof of the Meteoric Constitution of Saturn's Rings, Astrophysical Journal 1 (1895), p. 416", url: "https://archive.org/details/astrophysicaljo02unkngoog" }
+  - { label: "Iess et al., Measurement and implications of Saturn's gravity field and ring mass, Science 364 (2019)", url: "https://doi.org/10.1126/science.aat2965" }
+  - { label: "Elliot, Dunham and Mink, The rings of Uranus, Nature 267 (1977)", url: "https://www.osti.gov/etdeweb/biblio/5351488" }
+  - { label: "Morgado et al., A dense ring of the trans-Neptunian object Quaoar outside its Roche limit, Nature 614 (2023)", url: "https://www.research.ed.ac.uk/en/publications/a-dense-ring-of-the-trans-neptunian-object-quaoar-outside-its-roc/" }
   - { label: "NASA NSSDC Saturn fact sheet (density, radius)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html" }
 lastChecked: 2026-11-10
 ---

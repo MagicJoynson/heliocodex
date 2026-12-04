@@ -3,11 +3,11 @@ sources:
   - { label: "NASA, Stars", url: "https://science.nasa.gov/universe/stars/" }
   - { label: "NASA, Sun facts", url: "https://science.nasa.gov/sun/facts/" }
   - { label: "NASA, Types of stars", url: "https://science.nasa.gov/universe/stars/types/" }
-  - { label: "Wikipedia, SN 1987A", url: "https://en.wikipedia.org/wiki/SN_1987A" }
+  - { label: "ESO, Press release eso0708 on SN 1987A", url: "https://www.eso.org/public/news/eso0708/" }
   - { label: "NASA, Hubble Messier catalog: M1, the Crab Nebula", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-1/" }
   - { label: "NASA, Hubble Messier catalog: M42, the Orion Nebula", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-42/" }
   - { label: "NASA, Hubble Messier catalog: M57, the Ring Nebula", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-57/" }
-  - { label: "Wikipedia, Neutron star", url: "https://en.wikipedia.org/wiki/Neutron_star" }
+  - { label: "NASA Imagine the Universe, Neutron stars", url: "https://imagine.gsfc.nasa.gov/science/objects/neutron_stars1.html" }
 ---
 Stars are not for ever. They are born, they shine for a very long time, and they die.
 

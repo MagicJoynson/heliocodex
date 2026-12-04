@@ -3,10 +3,12 @@ sources:
   - { label: "NASA, Hubble Space Telescope", url: "https://science.nasa.gov/mission/hubble/" }
   - { label: "NASA, James Webb Space Telescope", url: "https://science.nasa.gov/mission/webb/" }
   - { label: "ESO, Extremely Large Telescope", url: "https://elt.eso.org/" }
+  - { label: "ESO, ELT primary mirror (M1)", url: "https://elt.eso.org/mirror/" }
   - { label: "Vera C. Rubin Observatory", url: "https://rubinobservatory.org/" }
-  - { label: "Wikipedia, W. M. Keck Observatory", url: "https://en.wikipedia.org/wiki/W._M._Keck_Observatory" }
+  - { label: "Lawrence Berkeley National Laboratory, The Keck Telescope", url: "http://www2.lbl.gov/Science-Articles/Archive/keck-telescope.html" }
   - { label: "Wikipedia, Extremely Large Telescope (978 square metres, 798 segments)", url: "https://en.wikipedia.org/wiki/Extremely_Large_Telescope" }
-  - { label: "Wikipedia, Event Horizon Telescope", url: "https://en.wikipedia.org/wiki/Event_Horizon_Telescope" }
+  - { label: "ESO, Astronomers Capture First Image of a Black Hole (eso1907)", url: "https://www.eso.org/public/news/eso1907/" }
+  - { label: "Event Horizon Telescope Collaboration, First M87 Event Horizon Telescope Results. I. The Shadow of the Supermassive Black Hole", url: "https://arxiv.org/abs/1906.11238" }
 lastChecked: 2026-11-10
 ---
 **Two jobs.** A telescope does two things, and both depend on the width of its main lens or mirror, called its aperture.
@@ -30,7 +32,7 @@ Magnifying is the easy part: any telescope can be made to magnify as much as you
 
 **The trouble with air.** Air is always moving, and it bends starlight this way and that many times a second. That is why stars twinkle, and it smears their images to several times the size a big telescope could otherwise achieve. There are three answers. Build on high mountains in dry places, above much of the air. Put the telescope in space, as with Hubble. Or measure the blurring as it happens and bend a thin mirror hundreds of times a second to cancel it, which is how the largest telescopes on the ground now match or beat Hubble's sharpness.
 
-**Other kinds of light.** Radio waves are far longer than light waves, so to see the same detail a radio telescope must be vastly wider. The largest single dish, in China, is 500 m across. Better still, the signals from dishes far apart can be combined so that they act like parts of one dish as wide as the gap between them. In 2019 a team linking radio dishes on four continents, in effect a telescope the size of the Earth, published the first picture of the shadow of a black hole, in a galaxy about 55 million light years away.
+**Other kinds of light.** Radio waves are far longer than light waves, so to see the same detail a radio telescope must be vastly wider. The largest single dish, in China, is 500 m across. Better still, the signals from dishes far apart can be combined so that they act like parts of one dish as wide as the gap between them. In 2019 a team linking radio dishes at six sites around the world, in effect a telescope the size of the Earth, published the first picture of the shadow of a black hole, in a galaxy about 55 million light years away.
 
 **A worked example: how sharp?** The smallest angle a telescope can separate is about 1.22 times the wavelength of the light divided by the width of the mirror. For green light, 550 millionths of a millimetre, the sums come out like this.
 
@@ -53,7 +55,7 @@ Infrared brings one more problem. Anything warm glows in infrared, including a t
 
 **From the eye to the chip.** Until the 1800s the only detector was the eye, which keeps no record and cannot add up light. Photographic plates could, but they caught only a few per cent of the light that fell on them. The electronic chips used since the 1980s catch most of it. Swapping plates for chips did as much for old telescopes as doubling their width would have done.
 
-**A telescope the size of the Earth.** The picture of the black hole's shadow was made at a wavelength of 1.3 mm, with dishes up to about 12,700 km apart. The same sum gives a finest detail of about 25 millionths of a second of arc. That is enough to make out something 5 cm across on the Moon (a sum).
+**A telescope the size of the Earth.** The picture of the black hole's shadow was made at a wavelength of 1.3 mm, with dishes up to about 10,700 km apart. The same sum gives a finest detail of about 25 millionths of a second of arc. That is enough to make out something 5 cm across on the Moon (a sum).
 
 **Common mistakes.**
 

@@ -5,7 +5,7 @@ sources:
   - { label: "Tananbaum and others, Highlights and discoveries from the Chandra X-ray Observatory (2014), on the Crab's spin-down power", url: "https://arxiv.org/abs/1405.7847" }
   - { label: "Hurley and others, An exceptionally bright flare from SGR 1806-20 (Nature, 2005): spike energy at 15 kpc", url: "https://arxiv.org/abs/astro-ph/0502329" }
   - { label: "Wikipedia, Earth's magnetic field (strength at the surface)", url: "https://en.wikipedia.org/wiki/Earth%27s_magnetic_field" }
-  - { label: "Wikipedia, Solar luminosity (the IAU's value)", url: "https://en.wikipedia.org/wiki/Solar_luminosity" }
+  - { label: "Mamajek and others, IAU 2015 Resolution B3 on Recommended Nominal Conversion Constants for Selected Solar and Planetary Properties", url: "https://arxiv.org/abs/1510.07674" }
   - { label: "NIST, the Newtonian constant of gravitation", url: "https://physics.nist.gov/cgi-bin/cuu/Value?bg" }
 lastChecked: 2026-11-13
 ---

@@ -1,6 +1,8 @@
 ---
 sources:
   - { label: "NASA, Visible light", url: "https://science.nasa.gov/ems/09_visiblelight/" }
+  - { label: "Royal Society, Lockyer, Notice of an Observation of the Spectrum of a Solar Prominence (1868)", url: "https://archive.org/details/paper-doi-10_1098_rspl_1868_0011" }
+  - { label: "Royal Society, Ramsay, On a Gas showing the Spectrum of Helium (1895)", url: "https://archive.org/details/paper-doi-10_1098_rspl_1895_0006" }
   - { label: "Wikipedia, Helium (history of its discovery)", url: "https://en.wikipedia.org/wiki/Helium" }
 ---
 Nobody has ever been to a star. Nobody has even sent a machine to one, apart from our own Sun. Yet we know what stars are made of.
@@ -30,7 +32,7 @@ In this way people found a new element in the Sun before anyone had found it on 
 
 **What else the lines tell.** They are more than a list of ingredients. If a star is coming towards us, the whole pattern of lines slides a little towards the blue end. If it is going away, the pattern slides towards the red. How strong each line is tells how hot the star is. From one streak of light, astronomers can read what a star is made of, how hot it is, how fast it is moving and how fast it spins.
 
-**The story of helium.** On 18 August 1868 there was a total eclipse of the Sun over India. A French astronomer, Jules Janssen, looked at the light from the Sun's edge and saw a bright yellow line that nobody could place. Two months later an English astronomer, Norman Lockyer, saw the same line from Britain and decided it must belong to an unknown element. Helium was found on the Earth 27 years later, in 1895.
+**The story of helium.** On 18 August 1868 there was a total eclipse of the Sun over India. A French astronomer, Jules Janssen, looked at the light from the Sun's edge and saw a bright yellow line that nobody could place. Two months later an English astronomer, Norman Lockyer, saw a bright yellow line in the Sun's edge from Britain. At first he thought it might be hydrogen, but within a couple of years it was clear that it belonged to an unknown element. Helium was found on the Earth 27 years later, in 1895.
 
 **Common mistakes.**
 

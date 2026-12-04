@@ -6,9 +6,11 @@ sources:
   - { label: "Nobel Prize in Physics 1974, Antony Hewish", url: "https://www.nobelprize.org/prizes/physics/1974/hewish/facts/" }
   - { label: "Nobel Prize in Physics 1993, press release", url: "https://www.nobelprize.org/prizes/physics/1993/press-release/" }
   - { label: "Wikipedia, PSR B1919+21 (the first pulsar)", url: "https://en.wikipedia.org/wiki/PSR_B1919%2B21" }
-  - { label: "Wikipedia, PSR J1748-2446ad (716 turns a second)", url: "https://en.wikipedia.org/wiki/PSR_J1748%E2%88%922446ad" }
+  - { label: "Hessels and others, A radio pulsar spinning at 716 Hz (Science, 2006)", url: "https://arxiv.org/abs/astro-ph/0601337" }
   - { label: "Wikipedia, PSR B1257+12", url: "https://en.wikipedia.org/wiki/PSR_B1257%2B12" }
-  - { label: "Wikipedia, GW170817", url: "https://en.wikipedia.org/wiki/GW170817" }
+  - { label: "LIGO Scientific Collaboration and Virgo Collaboration, GW170817: Observation of Gravitational Waves from a Binary Neutron Star Inspiral (Physical Review Letters, 2017)", url: "https://arxiv.org/abs/1710.05832" }
+  - { label: "LIGO Scientific Collaboration, Virgo Collaboration and others, Multi-messenger Observations of a Binary Neutron Star Merger (Astrophysical Journal Letters, 2017)", url: "https://arxiv.org/abs/1710.05833" }
+  - { label: "Pian and others, Spectroscopic identification of r-process nucleosynthesis in a double neutron star merger (Nature, 2017)", url: "https://arxiv.org/abs/1710.05858" }
 lastChecked: 2026-11-10
 ---
 A neutron star is one of the three things a star can leave behind when it dies. Which one depends on how heavy the crushed core is.
