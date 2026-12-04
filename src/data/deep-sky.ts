@@ -267,7 +267,7 @@ export const DEEP_SKY: DeepSky[] = [
     constellation: 'Lyra',
     also: 'M57 Messier 57 NGC 6720 planetary nebula white dwarf',
     cells: [
-      { key: 'distance', value: '2,000', unit: 'light years', note: 'NASA’s Messier catalogue figure. ESA/Hubble’s page for the picture below says about 2,500, so the sources differ.' },
+      { key: 'distance', value: '2,000', unit: 'light years', note: 'NASA’s Messier catalogue figure. ESA/Hubble’s page for this picture says about 2,500, so the sources differ.' },
       { key: 'type', value: 'Planetary nebula', note: 'Gas shed by a dying star. The name is old and has nothing to do with planets.' },
     ],
     chapters: [
@@ -288,6 +288,74 @@ export const DEEP_SKY: DeepSky[] = [
     sources: [
       { label: 'NASA, Hubble Messier catalog: M57, the Ring Nebula', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-57/' },
       { label: 'ESA/Hubble, heic1310a', url: 'https://esahubble.org/images/heic1310a/' },
+    ],
+  },
+  {
+    id: 'triangulum-galaxy',
+    name: 'The Triangulum Galaxy',
+    kind: 'Spiral galaxy',
+    summary: 'The Triangulum Galaxy (M33) is a spiral galaxy about 3 million light years away in the constellation Triangulum, about half the size of the Milky Way.',
+    lead: 'A spiral galaxy about half the size of the Milky Way, in the triangle-shaped constellation Triangulum.',
+    constellation: 'Triangulum',
+    also: 'M33 Messier 33 NGC 598 Triangulum pinwheel spiral Local Group',
+    cells: [
+      { key: 'distance', value: 'About 3', unit: 'million light years', note: 'NASA’s and ESA/Hubble’s figure.' },
+      { key: 'size', value: 'About half', unit: 'the Milky Way’s size', note: 'NASA’s Messier catalogue page. It gives no width in light years.' },
+      { key: 'type', value: 'Spiral', note: 'A flat disc with spiral arms.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'The Triangulum Galaxy is a spiral galaxy in the triangle-shaped constellation Triangulum, about 3 million light years away. It is about half the size of the Milky Way.',
+          'The Hubble picture here is a mosaic of about 54 separate pointings of the telescope. It shows the centre of the galaxy and its inner spiral arms, not the whole galaxy. Millions of stars, hundreds of star clusters and bright glowing clouds can be told apart in it.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/triangulum-galaxy-hubble.jpg', width: 1100, height: 619,
+      alt: 'A wide field of countless stars, with curving arms of blue stars and pink glowing clouds crossing dark dust lanes.',
+      caption: '<b>A photograph of the central part of the galaxy.</b> A Hubble mosaic of the Triangulum Galaxy, cut down in size. Credit: NASA, ESA, and M. Durbin, J. Dalcanton, and B. F. Williams (University of Washington), CC BY 4.0.',
+    },
+    go: 'local-group',
+    lessons: ['kinds-of-galaxy', 'how-galaxies-form-and-change'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M33, the Triangulum Galaxy', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-33/' },
+      { label: 'ESA/Hubble, heic1901a', url: 'https://esahubble.org/images/heic1901a/' },
+    ],
+  },
+  {
+    id: 'sombrero-galaxy',
+    name: 'The Sombrero Galaxy',
+    kind: 'Spiral galaxy',
+    summary: 'The Sombrero Galaxy (M104) is a spiral galaxy about 30 million light years away in Virgo, seen nearly edge-on, with a bright core and a thick dark lane of dust.',
+    lead: 'A spiral galaxy tilted almost edge-on, with a bright bulge and a dark dust lane round its middle.',
+    constellation: 'Virgo',
+    also: 'M104 Messier 104 NGC 4594 spiral edge-on Virgo cluster',
+    cells: [
+      { key: 'distance', value: 'About 30', unit: 'million light years', note: 'ESA/Hubble’s figure. NASA’s Messier page says 28 million, so the sources differ.' },
+      { key: 'size', value: '50,000', unit: 'light years across', note: 'ESA/Hubble’s figure.' },
+      { key: 'mass', label: 'Mass', value: '800 billion', unit: 'Suns', note: 'Both NASA and ESA/Hubble give this figure. ESA/Hubble calls it one of the most massive objects in its group of galaxies.' },
+      { key: 'type', value: 'Spiral', note: 'Tilted nearly edge-on, so we see the disc from the side.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'The Sombrero Galaxy is a spiral galaxy in Virgo, at the southern edge of the rich Virgo cluster of galaxies. It is tilted nearly edge-on to us. That shows a brilliant white, bulbous core ringed by thick dust lanes.',
+          'NASA notes that it holds roughly 2,000 globular clusters, which are tight balls of very old stars.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/sombrero-galaxy-hubble.jpg', width: 1100, height: 617,
+      alt: 'A galaxy seen edge-on: a bright white bulge, a dark band of dust across its middle and a faint thin disc stretching to either side.',
+      caption: '<b>A photograph.</b> A Hubble mosaic of the Sombrero Galaxy, cut down in size. Credit: NASA/ESA and The Hubble Heritage Team (STScI/AURA), CC BY 4.0.',
+    },
+    lessons: ['kinds-of-galaxy'],
+    sources: [
+      { label: 'ESA/Hubble, opo0328a', url: 'https://esahubble.org/images/opo0328a/' },
+      { label: 'NASA, Hubble Messier catalog: M104, the Sombrero Galaxy', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-104/' },
     ],
   },
 ];
