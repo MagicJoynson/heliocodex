@@ -4,25 +4,25 @@ import Reading from '../layouts/Reading.astro';
 // A dated list of changes made because something was wrong or overstated. Add a line whenever a fact is corrected;
 // a typo or a wording polish does not belong here. Newest first.
 const log: { date: string; iso: string; what: string; why: string; where: { label: string; href: string }[] }[] = [
-  { date: '3 December 2026', iso: '2026-12-03', what: 'Jupiter\'s mass is now given as "more than twice" that of all the other planets together, not "2.5 times".', why: 'The sums give 2.47, but NASA says "more than twice", and a rounded ratio claimed more than the masses support.', where: [{ label: 'Jupiter', href: '/jupiter' }] },
-  { date: '3 December 2026', iso: '2026-12-03', what: 'Europa\'s ocean is now given as 60 to 150 km deep, under 15 to 25 km of ice, and the page says neither figure is firm.', why: 'A single figure of "about a hundred kilometres" hid how wide the estimates are. The ocean lesson already gave the range.', where: [{ label: 'Europa', href: '/worlds/europa' }, { label: 'Ocean moons', href: '/learn/ocean-moons' }] },
-  { date: '3 December 2026', iso: '2026-12-03', what: 'Europa is no longer said to have "no mountains". Its surface lacks large mountains, craters and tall cliffs, but ridges hundreds of metres high and jumbled "chaos" terrain exist.', why: 'NASA\'s description is of a surface without large relief, which is not the same as none.', where: [{ label: 'Europa', href: '/worlds/europa' }] },
-  { date: '3 December 2026', iso: '2026-12-03', what: 'The day-length note for the four giant planets now says they have no ground and so no sunrise as such. Jupiter\'s adds that the cloud tops at the equator turn about five minutes faster than the interior (9 h 50 min against 9 h 55 min).', why: 'The 9.93 hours is the length of day NASA gives, so the number stands, but "sunrise to sunrise" suits a planet with a surface.', where: [{ label: 'Jupiter', href: '/jupiter' }, { label: 'Saturn', href: '/saturn' }] },
-  { date: '3 December 2026', iso: '2026-12-03', what: 'The lesson "Light is the only messenger" is now "Light is the main messenger".', why: 'Gravitational waves, neutrinos and cosmic rays also carry news from space, and the lesson itself said so.', where: [{ label: 'The lesson', href: '/learn/light-the-only-messenger' }] },
+  { date: '3 December 2026', iso: '2026-12-03', what: 'Jupiter’s mass is now given as “more than twice” that of all the other planets together, not “about two and a half times”.', why: 'The sums give 2.47, but NASA says “more than twice”, and a rounded ratio claimed more than the masses support.', where: [{ label: 'Jupiter', href: '/jupiter' }] },
+  { date: '3 December 2026', iso: '2026-12-03', what: 'Europa’s ocean is now given as 60 to 150 km deep, under an ice shell thought to be 15 to 25 km thick, and the page says neither figure is firm. Its water is now “thought to hold” about twice as much as Earth’s oceans, a figure that rests on the middle of those ranges. The page’s later note on ice thickness now agrees with them.', why: 'A single figure of “about a hundred kilometres” hid how wide the estimates are, and the twice-the-water claim was stated as fact. The ocean lesson already gave the ranges.', where: [{ label: 'Europa', href: '/worlds/europa' }, { label: 'Ocean moons', href: '/learn/ocean-moons' }] },
+  { date: '3 December 2026', iso: '2026-12-03', what: 'Europa is no longer said to have “no mountains”. The page now says NASA describes a surface with no large craters, tall cliffs or mountains, and adds that ridges hundreds of metres tall have built up and the ice is broken into jumbled blocks in places.', why: 'NASA’s description is of a surface without large relief, which is not the same as none.', where: [{ label: 'Europa', href: '/worlds/europa' }] },
+  { date: '3 December 2026', iso: '2026-12-03', what: 'The day-length note for the four giant planets now says they have no ground and so no sunrise as such. Jupiter’s adds that the cloud tops at the equator turn about five minutes faster than the interior (9 h 50 min against 9 h 55 min).', why: 'The 9.93 hours is the length of day NASA gives, so the number stands, but “sunrise to sunrise” suits a planet with a surface.', where: [{ label: 'Jupiter', href: '/jupiter' }, { label: 'Saturn', href: '/saturn' }, { label: 'Uranus', href: '/uranus' }, { label: 'Neptune', href: '/neptune' }] },
+  { date: '3 December 2026', iso: '2026-12-03', what: 'The lesson “Light is the only messenger” is now “Light is the main messenger”, and the line “The only messenger we have” in its pack blurb now says “The main messenger”.', why: 'Gravitational waves, neutrinos and cosmic rays also carry news from space, and the lesson itself said so.', where: [{ label: 'The lesson', href: '/learn/light-the-only-messenger' }] },
 ];
 ---
 <Reading title="Corrections" path="/corrections" description="How to tell Heliocodex about a mistake, what happens next, and a dated list of the facts that have been corrected.">
   <header class="reading-head">
     <p class="label">Corrections</p>
     <h1>When we get something wrong</h1>
-    <p class="lead">Every page is checked against its sources, and some are still wrong or too sure of themselves. Here is how to tell us, and what we have already put right.</p>
+    <p class="lead">We check pages against their sources, and some still contain mistakes or sound surer than the evidence allows. Here is how to tell us, and what we have already put right.</p>
   </header>
 
   <section class="row">
     <div class="hang"><h2>Telling us</h2></div>
     <div class="prose">
-      <p>Use the "Report a mistake" link at the foot of any page, which opens an email with the page already named, or write to <a href="mailto:support@fallinghippo.com">support@fallinghippo.com</a>. A source we can read helps most: a paper, a mission page or a catalogue entry.</p>
-      <p>We check each report against the original source, not against another website. If it is right, we change the page and add a line below. If the sources disagree, or a figure is an estimate, we say so on the page. If a report turns out to be mistaken, we reply and explain why.</p>
+      <p>Use the “Report a mistake” link at the foot of a lesson, planet, world or star page, which opens an email with the page already named, or write to <a href="mailto:support@fallinghippo.com">support@fallinghippo.com</a> with the page address. A source we can read helps most: a paper, a mission page or a catalogue entry. Please leave out names, ages and schools.</p>
+      <p>We check each report against the original source, not against another website. If it is right, we change the page and add a line below. If the sources disagree, or a figure is an estimate, we say so on the page. If a report turns out to be mistaken, we will try to reply and explain why.</p>
     </div>
   </section>
 
@@ -36,7 +36,7 @@ const log: { date: string; iso: string; what: string; why: string; where: { labe
             <p class="log-when"><time datetime={c.iso}>{c.date}</time></p>
             <p class="log-what">{c.what}</p>
             <p class="log-why">{c.why}</p>
-            <p class="log-where">{c.where.map((w, i) => <>{i > 0 && ', '}<a href={w.href}>{w.label}</a></>)}</p>
+            <p class="log-where">{c.where.map((w) => <a href={w.href}>{w.label}</a>)}</p>
           </li>
         ))}
       </ol>
@@ -52,5 +52,6 @@ const log: { date: string; iso: string; what: string; why: string; where: { labe
   .log .log-when { font: 400 .8125rem/1.4 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); }
   .log .log-what { font: 400 1.15rem/1.5 var(--r-serif); color: var(--ink); }
   .log .log-why { color: var(--ink-soft); }
-  .log .log-where { font: 300 .95rem/1.5 var(--r-serif); color: var(--ink-faint); }
+  .log .log-where { font: 300 .95rem/1.5 var(--r-serif); color: var(--ink-faint); display: flex; flex-wrap: wrap; gap: 0 1.1rem; }
+  .log .log-where a { display: inline-flex; align-items: center; min-height: 44px; }
 </style>

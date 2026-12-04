@@ -86,7 +86,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
         'NASA’s Europa Clipper was launched on 14 October 2024 and is due at Jupiter in 2030, to fly past Europa about fifty times. The European Space Agency’s JUICE, launched in April 2023, will pass Europa twice on its way to Ganymede.',
       ] },
       { title: 'What is still unknown', paras: [
-        'Nobody knows how thick the ice is. Estimates run from a few kilometres to more than twenty, and the answer matters: thin ice would let water and the surface mix.',
+        'Nobody knows exactly how thick the ice is. NASA gives 15 to 25 km as the usual estimate, published estimates have run from a few kilometres to several tens, and a recent Juno measurement of one region found about 29 km. The answer matters: thin ice would let water and the surface mix.',
         'The Hubble Space Telescope has twice seen what may be plumes of water vapour above Europa, in 2012 and 2016, but the signs were faint and have not been confirmed.',
         'Above all, nobody knows whether the ocean has what life would need besides water: a supply of energy and the right chemistry. Europa Clipper is built to find out whether it could. It will not look for life itself.',
       ] },
