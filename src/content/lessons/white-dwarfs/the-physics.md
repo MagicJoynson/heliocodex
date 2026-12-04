@@ -3,6 +3,8 @@ sources:
   - { label: "Bond and others, The Sirius system and its astrophysical puzzles (Astrophysical Journal, 2017): orbit, parallax, masses, and Sirius B's temperature, radius and brightness", url: "https://arxiv.org/abs/1703.10625" }
   - { label: "Barstow and others, Hubble Space Telescope spectroscopy of the Balmer lines in Sirius B (Monthly Notices of the Royal Astronomical Society, 2005): the measured gravitational redshift", url: "https://arxiv.org/abs/astro-ph/0506600" }
   - { label: "Bonolis, Stellar structure and compact objects before 1940 (European Physical Journal H, 2017): Chandrasekhar's limiting mass", url: "https://arxiv.org/abs/1703.09991" }
+  - { label: "NASA Imagine the Universe, White dwarfs: the Chandrasekhar limit of 1.4 Suns", url: "https://imagine.gsfc.nasa.gov/science/objects/dwarfs2.html" }
+  - { label: "Chandra X-ray Observatory, White dwarfs", url: "https://chandra.harvard.edu/xray_sources/white_dwarfs.html" }
   - { label: "NIST, fundamental physical constants", url: "https://physics.nist.gov/cuu/Constants/" }
   - { label: "The Nobel Prize in Physics 1983", url: "https://www.nobelprize.org/prizes/physics/1983/summary/" }
 lastChecked: 2026-11-13

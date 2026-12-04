@@ -41,7 +41,7 @@ The third line is 23 hours 56 minutes and not 24 hours because that is how long 
 
 **Three common mistakes.**
 
-- *A satellite needs its engine running to stay up.* It does not. Above the air there is nothing to slow it, and a thing that is not slowed keeps going. The Moon has circled for about 4.5 billion years with no engine at all. Engines are for getting into orbit and for changing it. The lowest satellites are a small exception, because a trace of air reaches even 400 km. The International Space Station sinks by about 90 m a day, which is about 2.7 km a month, and is pushed back up from time to time.
+- *A satellite needs its engine running to stay up.* It does not. Above the air there is nothing to slow it, and a thing that is not slowed keeps going. The Moon has circled for about 4.5 billion years with no engine at all. Engines are for getting into orbit and for changing it. The lowest satellites are a small exception, because a trace of air reaches even 400 km. The International Space Station sinks by about 2.7 km a month and is pushed back up from time to time.
 - *Getting to space is about going up.* Height is the easy part. Lifting a kilogram 400 km takes about an eighth of the energy needed to get it moving sideways at 7.7 km/s (a sum from the figures above). That is why a rocket starts to lean over soon after it leaves the pad. Nearly all of its fuel is spent on going sideways.
 - *There is no gravity in orbit.* If that were true, a satellite would fly off in a straight line. Gravity is the only thing bending its path.
 
