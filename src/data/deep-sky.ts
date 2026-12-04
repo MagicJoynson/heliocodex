@@ -457,6 +457,38 @@ export const DEEP_SKY: DeepSky[] = [
       { label: 'NASA Science, Webb’s portrait of the Pillars of Creation (6,500 light years)', url: 'https://science.nasa.gov/missions/webb/nasas-webb-takes-star-filled-portrait-of-pillars-of-creation/' },
     ],
   },
+  {
+    id: 'black-eye-galaxy',
+    name: 'The Black Eye Galaxy',
+    kind: 'Spiral galaxy',
+    summary: 'The Black Eye Galaxy (M64, NGC 4826) is a spiral galaxy about 17 million light years away in Coma Berenices, named for the dark band of dust across one side of its bright core.',
+    lead: 'A spiral galaxy with a dark band of dust across one side of its bright centre, like a black eye.',
+    constellation: 'Coma Berenices',
+    also: 'M64 Messier 64 NGC 4826 Evil Eye spiral dust lane Coma Berenices',
+    cells: [
+      { key: 'distance', value: '17', unit: 'million light years', note: 'Both ESA/Hubble and NASA’s Messier page give this figure.' },
+      { key: 'type', value: 'Spiral', note: 'A spiral galaxy with a dark, dusty band across its bright core.' },
+      { key: 'found', label: 'Found', value: '1779', note: 'By the English astronomer Edward Pigott, ESA/Hubble says. Charles Messier found it independently in 1780, NASA says. NASA’s page gives a different year, 1719, for Pigott’s sighting, so the sources differ on the date.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'The Black Eye Galaxy is a spiral galaxy in the constellation Coma Berenices. It is named for the dark band of dust that curves across one side of its bright core, which gives it the look of a black eye. Its catalogue names are M64 and NGC 4826.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/black-eye-galaxy-hubble.jpg', width: 1100, height: 950,
+      alt: 'A spiral galaxy with a bright golden core, a dark brown band of dust across one side of it and faint blue spiral arms around it.',
+      caption: '<b>A photograph.</b> The Black Eye Galaxy, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA, J. Lee and the PHANGS-HST Team; Acknowledgement: Judy Schmidt. CC BY 4.0.',
+    },
+    lessons: ['kinds-of-galaxy'],
+    sources: [
+      { label: 'ESA/Hubble, potw2108a: Eye in the Sky', url: 'https://esahubble.org/images/potw2108a/' },
+      { label: 'NASA, Hubble Messier catalog: M64, the Black Eye Galaxy', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-64/' },
+    ],
+  },
 ];
 
 export const deepSky = (id: string) => DEEP_SKY.find((d) => d.id === id);

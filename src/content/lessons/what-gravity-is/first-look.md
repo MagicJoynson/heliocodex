@@ -3,8 +3,8 @@ sources:
   - { label: "NASA, Basics of Space Flight: gravity and mechanics", url: "https://science.nasa.gov/learn/basics-of-space-flight/chapter3-1/" }
   - { label: "NASA, Moon facts", url: "https://science.nasa.gov/moon/facts/" }
   - { label: "NASA, Apollo 15 hammer and feather drop", url: "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_15_feather_drop.html" }
-  - { label: "Wikipedia, Philosophiae Naturalis Principia Mathematica", url: "https://en.wikipedia.org/wiki/Philosophi%C3%A6_Naturalis_Principia_Mathematica" }
-  - { label: "Wikipedia, Eddington experiment", url: "https://en.wikipedia.org/wiki/Eddington_experiment" }
+  - { label: "The Newton Project, Principia (1687) Book III, De Mundi Systemate", url: "https://www.newtonproject.ox.ac.uk/view/texts/normalized/NATP00301" }
+  - { label: "Dyson, Eddington & Davidson, Phil. Trans. R. Soc. A 220 (1920), deflection of light at the 1919 eclipse", url: "https://zenodo.org/records/1432106" }
   - { label: "NASA NSSDC Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
   - { label: "NASA, Tides", url: "https://science.nasa.gov/moon/tides/" }
   - { label: "NASA NSSDC Moon fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
@@ -32,6 +32,6 @@ The second is distance. The further away you go, the weaker the pull gets. But i
   <figcaption><b>A photograph.</b> The Earth and the Moon, held together by gravity, in one frame. The DSCOVR spacecraft, about 1.6 million km (a million miles) away, caught the Moon crossing in front of the Earth in July 2015. The side of the Moon in view is the far side, which never faces the Earth. Credit: NASA/NOAA.</figcaption>
 </figure>
 
-**Two ways of seeing it.** Isaac Newton set out the rule in a book published in 1687. He showed that the force that makes an apple fall and the force that keeps the Moon in its path are one and the same, and that it falls off in a regular way with distance. The rule still works well enough to send spacecraft to Saturn. In 1915 Albert Einstein described gravity in a different way, as the bending of space and time by anything that has mass. The two agree wherever the pull is weak, and Einstein's explanation does better where it is strong. In 1919 astronomers photographed stars close to the edge of the Sun during an eclipse and found their light had been bent by about the amount Einstein predicted. The lesson on [gravity as bent space and time](/learn/gravity-as-bent-space-and-time) tells the rest of that story.
+**Two ways of seeing it.** Isaac Newton set out the rule in a book published in 1687. He showed that the force that holds the Moon in its path is the same pull that acts on falling things at the Earth's surface, and that it falls off in a regular way with distance. (The story of the apple is not in the book.) The rule still works well enough to send spacecraft to Saturn. In 1915 Albert Einstein described gravity in a different way, as the bending of space and time by anything that has mass. The two agree wherever the pull is weak, and Einstein's explanation does better where it is strong. In 1919 astronomers photographed stars close to the edge of the Sun during an eclipse and found their light had been bent by about the amount Einstein predicted. The lesson on [gravity as bent space and time](/learn/gravity-as-bent-space-and-time) tells the rest of that story.
 
 To get away from the Earth altogether you need to be moving at about 11.2 km every second. Anything slower, even if it goes up for a very long way, is pulled back in the end.

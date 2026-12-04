@@ -3,7 +3,7 @@ sources:
   - { label: "NASA, the planets", url: "https://science.nasa.gov/solar-system/planets/" }
   - { label: "NASA NSSDC planetary fact sheets", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" }
   - { label: "NASA, Galileo's probe into Jupiter", url: "https://science.nasa.gov/mission/galileo-jupiter-atmospheric-probe/" }
-  - { label: "Wikipedia, IAU definition of planet", url: "https://en.wikipedia.org/wiki/IAU_definition_of_planet" }
+  - { label: "IAU, 2006 General Assembly: Result of the IAU Resolution votes", url: "https://www.iau.org/IAU/Iau/News/PR2006/iau-2006-general-assembly-resolution-votes.aspx" }
 ---
 The eight planets fall into three groups.
 

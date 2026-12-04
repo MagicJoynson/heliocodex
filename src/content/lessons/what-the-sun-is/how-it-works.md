@@ -4,8 +4,9 @@ sources:
   - { label: "NASA, Sun facts", url: "https://science.nasa.gov/sun/facts/" }
   - { label: "NOAA Space Weather Prediction Center, Sunspots and the solar cycle", url: "https://www.swpc.noaa.gov/phenomena/sunspotssolar-cycle" }
   - { label: "NASA/JPL astrodynamic parameters", url: "https://ssd.jpl.nasa.gov/astro_par.html" }
-  - { label: "Wikipedia, Homestake experiment", url: "https://en.wikipedia.org/wiki/Homestake_experiment" }
-  - { label: "Wikipedia, Helioseismology", url: "https://en.wikipedia.org/wiki/Helioseismology" }
+  - { label: "Lande, Raymond Davis Jr., Biographical Memoir (National Academy of Sciences): the Homestake chlorine detector", url: "https://www.nasonline.org/wp-content/uploads/2024/06/davis-raymond.pdf" }
+  - { label: "SNO Collaboration, Direct evidence for neutrino flavor transformation from neutral-current interactions (2002)", url: "https://arxiv.org/abs/nucl-ex/0106015" }
+  - { label: "Christensen-Dalsgaard, Helioseismology (Reviews of Modern Physics, 2002)", url: "https://arxiv.org/abs/astro-ph/0207403" }
   - { label: "NASA NSSDC Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
   - { label: "NASA Space Place, Why is the sky blue?", url: "https://spaceplace.nasa.gov/blue-sky/en/" }
 ---
@@ -36,7 +37,7 @@ The Sun does not turn as a solid body. Its equator goes round in about 25 days a
 
 The first is sound. The whole Sun rings like a bell. Its surface rises and falls by a small amount, in patches, about once every five minutes, as sound waves from below reach the top and bounce back down. The waves travel at a speed that depends on the temperature and the stuff they pass through, so the pattern at the surface shows what lies beneath, in the same way that earthquake waves show the inside of the Earth. This is how the depth of the convective zone and the turning speed of the layers below were measured.
 
-The second is a particle. Fusion in the core makes neutrinos, which pass through the rest of the Sun as if it were not there and reach the Earth eight minutes later. Tens of billions of them pass through every square centimetre of the Earth, and of you, each second, and almost none are stopped. In the late 1960s Raymond Davis began catching a few of them with a tank of 380 cubic metres of dry-cleaning fluid, nearly 1.5 km down a gold mine in South Dakota. He found only a third of the number expected. For thirty years nobody knew whether the Sun or the sum was wrong. It was neither: neutrinos come in three kinds and change from one to another on the way, and his tank could catch only one kind. Detectors that catch all three found the full number in 2001. The fusion in the core is happening at the rate the theory says.
+The second is a particle. Fusion in the core makes neutrinos, which pass through the rest of the Sun as if it were not there and reach the Earth eight minutes later. Tens of billions of them pass through every square centimetre of the Earth, and of you, each second, and almost none are stopped. In the late 1960s Raymond Davis began catching a few of them with a tank of several hundred thousand litres of dry-cleaning fluid, nearly 1.5 km down a gold mine in South Dakota. He found only a third of the number expected. For thirty years nobody knew whether the Sun or the sum was wrong. It was neither: neutrinos come in three kinds and change from one to another on the way, and his tank could catch only one kind. Detectors that catch all three found the full number in 2001. The fusion in the core is happening at the rate the theory says.
 
 **Checking the 4 million tonnes.** Einstein's equation says energy is mass multiplied by the speed of light squared. Turn that round: divide the Sun's output, 3.83 × 10<sup>26</sup> watts, by the speed of light squared, and the answer is 4.26 million tonnes of mass every second. NASA's fact sheet gives the same figure.
 
