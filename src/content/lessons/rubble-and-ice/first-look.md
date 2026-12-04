@@ -3,6 +3,7 @@ sources:
   - { label: "NASA, Asteroids", url: "https://science.nasa.gov/solar-system/asteroids/" }
   - { label: "NASA, Kuiper Belt", url: "https://science.nasa.gov/solar-system/kuiper-belt/" }
   - { label: "NASA, Ceres", url: "https://science.nasa.gov/dwarf-planets/ceres/facts/" }
+  - { label: "NASA, Asteroids: facts", url: "https://science.nasa.gov/solar-system/asteroids/facts/" }
   - { label: "Wikipedia, Asteroid belt", url: "https://en.wikipedia.org/wiki/Asteroid_belt" }
   - { label: "NASA, OSIRIS-REx", url: "https://science.nasa.gov/mission/osiris-rex/" }
 ---

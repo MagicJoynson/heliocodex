@@ -5,8 +5,8 @@ sources:
   - { label: "CERN, The Large Hadron Collider: facts and figures", url: "https://home.cern/science/accelerators/large-hadron-collider" }
   - { label: "NASA, Sun facts", url: "https://science.nasa.gov/sun/facts/" }
   - { label: "Wikimedia Commons, Einstein at the patent office (photograph by Lucien Chavan, public domain)", url: "https://commons.wikimedia.org/wiki/File:Einstein_patentoffice.jpg" }
-  - { label: "Wikipedia, Time dilation (muon lifetime and the Rossi and Hall experiment, 1941)", url: "https://en.wikipedia.org/wiki/Time_dilation" }
-  - { label: "Wikipedia, Speed of light (exact value and the definition of the metre)", url: "https://en.wikipedia.org/wiki/Speed_of_light" }
+  - { label: "Clifford Will, Special relativity: a centenary perspective (2005): the muon measurements", url: "https://arxiv.org/abs/gr-qc/0504085" }
+  - { label: "NIST, Meter", url: "https://www.nist.gov/si-redefinition/meter" }
 ---
 In 1905 this man, aged 26, was a clerk in the patent office in Bern, in Switzerland. In his spare time he was thinking about light. That year Albert Einstein published a paper, "On the Electrodynamics of Moving Bodies", with an idea that changed what people mean by space and by time. It is called special relativity, and it begins with one odd fact.
 

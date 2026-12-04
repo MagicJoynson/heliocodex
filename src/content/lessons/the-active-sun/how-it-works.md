@@ -5,9 +5,11 @@ sources:
   - { label: "NOAA Space Weather Prediction Center, Sunspots and the solar cycle", url: "https://www.swpc.noaa.gov/phenomena/sunspotssolar-cycle" }
   - { label: "NOAA Space Weather Prediction Center, Coronal mass ejections", url: "https://www.swpc.noaa.gov/phenomena/coronal-mass-ejections" }
   - { label: "NASA, Parker Solar Probe", url: "https://science.nasa.gov/mission/parker-solar-probe/" }
-  - { label: "Wikipedia, Heinrich Schwabe", url: "https://en.wikipedia.org/wiki/Heinrich_Schwabe" }
-  - { label: "Wikipedia, Maunder Minimum", url: "https://en.wikipedia.org/wiki/Maunder_Minimum" }
-  - { label: "Wikipedia, Carrington Event", url: "https://en.wikipedia.org/wiki/Carrington_Event" }
+  - { label: "Arlt, The sunspot observations by Samuel Heinrich Schwabe (Astronomische Nachrichten, 2011)", url: "https://arxiv.org/abs/1110.3620" }
+  - { label: "Usoskin et al., The Maunder minimum (1645-1715) was indeed a Grand minimum (Astronomy & Astrophysics, 2015)", url: "https://arxiv.org/abs/1507.05191" }
+  - { label: "Beckman and Mahoney, The Maunder Minimum and climate change (STScI LISA III meeting)", url: "http://www.stsci.edu/stsci/meetings/lisa3/beckmanj.html" }
+  - { label: "Hayakawa et al., Low-latitude aurorae during the extreme space weather events in 1859 (Astrophysical Journal, 2019)", url: "https://arxiv.org/abs/1811.02786" }
+  - { label: "Green and Boardsen, Duration and extent of the great auroral storm of 1859 (Advances in Space Research, 2006)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5215858" }
 lastChecked: 2026-11-10
 ---
 **It is all magnetism.** The Sun is made of plasma, gas so hot that it carries electric currents, and moving currents make magnetic fields. The Sun does not turn as a solid ball. Its equator goes round in about 25 days and the regions near its poles take about 36. That difference drags the magnetic field round and round, winding it up like elastic until it is tangled and strained.

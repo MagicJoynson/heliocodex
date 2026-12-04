@@ -7,8 +7,11 @@ sources:
   - { label: "ESA/Hubble, Hubble finds the most distant star ever seen (2022)", url: "https://esahubble.org/news/heic2203/" }
   - { label: "NASA, Roman Space Telescope: microlensing", url: "https://science.nasa.gov/mission/roman-space-telescope/microlensing/" }
   - { label: "NASA Exoplanet Archive, planets by discovery method (counted 11 November 2026)", url: "https://exoplanetarchive.ipac.caltech.edu/" }
-  - { label: "Wikipedia, Gravitational lens (Newtonian half, Zwicky 1937, Twin QSO 1979, time delays)", url: "https://en.wikipedia.org/wiki/Gravitational_lens" }
-  - { label: "Wikipedia, Eddington experiment (1919)", url: "https://en.wikipedia.org/wiki/Eddington_experiment" }
+  - { label: "Renn and Sauer, Eclipses of the Stars: Mandl, Einstein, and the Early History of Gravitational Lensing (Max Planck Institute for the History of Science, 2000)", url: "https://www.mpiwg-berlin.mpg.de/Preprints/P160.PDF" }
+  - { label: "Sauer and Schütz, Gravitational lensing (arXiv, 2019)", url: "https://arxiv.org/abs/1905.07174" }
+  - { label: "Walsh, Carswell and Weymann, 0957+561 A, B: twin quasistellar objects or gravitational lens? (Nature, 1979)", url: "https://www.osti.gov/etdeweb/biblio/5911385" }
+  - { label: "Kundić and others 1997, A robust determination of the time delay in 0957+561A,B", url: "https://arxiv.org/abs/astro-ph/9610162" }
+  - { label: "Kennefick, Not only because of theory: Dyson, Eddington and the competing myths of the 1919 eclipse expedition (2007)", url: "https://arxiv.org/abs/0709.0685" }
 ---
 This is a real photograph of a crowd of galaxies called Abell 370, billions of light years away. The yellowish blobs belong to the crowd. The thin blue streaks and arcs do not. They are galaxies much further off, lying behind it, and the gravity of the whole crowd has bent their light on its way to us and smeared them out of shape. How much the light bends depends on the mass in the way, seen or not, so a lens works as a pair of scales. Clusters weigh several times more than their stars and gas can account for, which is one of the main reasons for thinking dark matter is there.
 

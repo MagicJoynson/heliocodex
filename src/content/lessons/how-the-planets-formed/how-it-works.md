@@ -3,8 +3,14 @@ sources:
   - { label: "NASA, Solar System facts", url: "https://science.nasa.gov/solar-system/solar-system-facts/" }
   - { label: "ESO, ALMA image of the disc around HL Tauri", url: "https://www.eso.org/public/news/eso1436/" }
   - { label: "NASA, Exoplanets", url: "https://science.nasa.gov/exoplanets/" }
+  - { label: "Connelly et al., The Absolute Chronology and Thermal Processing of Solids in the Solar Protoplanetary Disk (Science, 2012)", url: "https://pubmed.ncbi.nlm.nih.gov/23118187/" }
+  - { label: "Kruijer et al., Age of Jupiter inferred from the distinct genetics and formation times of meteorites (PNAS, 2017)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5495263" }
+  - { label: "Canup, Forming a Moon with an Earth-like Composition via a Giant Impact (Science, 2012)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6476314" }
+  - { label: "Tsiganis et al., Origin of the orbital architecture of the giant planets of the Solar System (Nature, 2005)", url: "https://pubmed.ncbi.nlm.nih.gov/15917800/" }
   - { label: "Wikipedia, Formation and evolution of the Solar System", url: "https://en.wikipedia.org/wiki/Formation_and_evolution_of_the_Solar_System" }
-  - { label: "Wikipedia, PDS 70", url: "https://en.wikipedia.org/wiki/PDS_70" }
+  - { label: "ESO, First confirmed image of a newborn planet caught in the dust around young star", url: "https://www.eso.org/public/news/eso1821/" }
+  - { label: "Keppler et al., Discovery of a planetary-mass companion within the gap of the transition disk around PDS 70 (A&A, 2018)", url: "https://arxiv.org/abs/1806.11568" }
+  - { label: "Benisty et al., A Circumplanetary Disk Around PDS70c (ApJL, 2021)", url: "https://arxiv.org/abs/2108.07123" }
 lastChecked: 2026-11-10
 ---
 Nobody saw it happen. The account below is pieced together from three kinds of evidence: the pattern of the Solar System today, the ages and make-up of meteorites, and discs that telescopes can see around young stars now. The outline is well supported. Several of the steps are still being worked out, and the lesson says where.

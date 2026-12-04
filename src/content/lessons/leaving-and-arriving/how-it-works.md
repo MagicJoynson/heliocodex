@@ -4,9 +4,9 @@ sources:
   - { label: "NASA, Voyager", url: "https://science.nasa.gov/mission/voyager/" }
   - { label: "NASA, Parker Solar Probe", url: "https://science.nasa.gov/mission/parker-solar-probe/" }
   - { label: "NASA NSSDC Mars fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html" }
-  - { label: "Wikipedia, Voyager 1", url: "https://en.wikipedia.org/wiki/Voyager_1" }
-  - { label: "Wikipedia, Mars Reconnaissance Orbiter", url: "https://en.wikipedia.org/wiki/Mars_Reconnaissance_Orbiter" }
-  - { label: "Wikipedia, Mars Climate Orbiter", url: "https://en.wikipedia.org/wiki/Mars_Climate_Orbiter" }
+  - { label: "NASA, Voyager 1", url: "https://science.nasa.gov/mission/voyager/voyager-1/" }
+  - { label: "NASA, Mars Reconnaissance Orbiter", url: "https://science.nasa.gov/mission/mars-reconnaissance-orbiter/" }
+  - { label: "NASA, Mars Climate Orbiter Mishap Investigation Board Phase I Report", url: "https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf" }
 lastChecked: 2026-11-10
 ---
 **Two speeds.** Two numbers govern leaving any world.

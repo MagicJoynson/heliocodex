@@ -6,8 +6,8 @@ sources:
   - { label: "NASA, Janus", url: "https://science.nasa.gov/saturn/moons/janus/" }
   - { label: "NASA NSSDC Jovian satellite fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html" }
   - { label: "NASA NSSDC Mercury fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html" }
-  - { label: "Wikipedia, Kirkwood gap", url: "https://en.wikipedia.org/wiki/Kirkwood_gap" }
-  - { label: "Wikipedia, HD 110067", url: "https://en.wikipedia.org/wiki/HD_110067" }
+  - { label: "Minton and Malhotra, A record of planet migration in the main asteroid belt (Nature, 2009; arXiv copy)", url: "https://arxiv.org/abs/0906.4574" }
+  - { label: "Luque and others, A resonant sextuplet of sub-Neptunes transiting the bright star HD 110067 (Nature, 2023; arXiv copy)", url: "https://arxiv.org/abs/2311.17775" }
 lastChecked: 2026-11-10
 ---
 **Whole numbers.** Two moons are in resonance when their periods are in a simple ratio, such as 2 to 1. Then they meet at the same point of their orbits every time, and each meeting pulls the same way as the last. Small pulls that would otherwise cancel out add up instead.

@@ -3,7 +3,8 @@ sources:
   - { label: "NASA, tour of the electromagnetic spectrum", url: "https://science.nasa.gov/ems/" }
   - { label: "NASA NSSDC Sun fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
   - { label: "NASA, the James Webb Space Telescope", url: "https://science.nasa.gov/mission/webb/" }
-  - { label: "Wikipedia, Rømer's determination of the speed of light", url: "https://en.wikipedia.org/wiki/R%C3%B8mer%27s_determination_of_the_speed_of_light" }
+  - { label: "Royal Society, Philosophical Transactions no. 136, Rømer on the motion of light (1677, Internet Archive abridgement)", url: "https://archive.org/stream/philosophicaltra02royarich/philosophicaltra02royarich_djvu.txt" }
+  - { label: "Scholberg, Supernova Neutrino Detection (Annual Review of Nuclear and Particle Science)", url: "https://arxiv.org/abs/1205.6003" }
   - { label: "Wikipedia, SN 1987A: neutrino emissions", url: "https://en.wikipedia.org/wiki/SN_1987A" }
   - { label: "NASA, Lunar rocks and soils from Apollo missions", url: "https://curator.jsc.nasa.gov/lunar/" }
 ---

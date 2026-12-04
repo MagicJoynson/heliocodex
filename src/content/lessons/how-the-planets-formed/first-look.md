@@ -2,7 +2,7 @@
 sources:
   - { label: "NASA, Solar System facts", url: "https://science.nasa.gov/solar-system/solar-system-facts/" }
   - { label: "ESO, ALMA image of the disc around HL Tauri", url: "https://www.eso.org/public/news/eso1436/" }
-  - { label: "Wikipedia, Formation and evolution of the Solar System (age from meteorites)", url: "https://en.wikipedia.org/wiki/Formation_and_evolution_of_the_Solar_System" }
+  - { label: "Connelly et al., The Absolute Chronology and Thermal Processing of Solids in the Solar Protoplanetary Disk (Science, 2012)", url: "https://pubmed.ncbi.nlm.nih.gov/23118187/" }
 ---
 The Sun and its planets were all made together, about 4.6 billion years ago, from one cloud of gas and dust.
 

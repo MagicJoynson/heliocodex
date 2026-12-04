@@ -4,6 +4,7 @@ sources:
   - { label: "NASA, Kuiper Belt", url: "https://science.nasa.gov/solar-system/kuiper-belt/" }
   - { label: "NASA, Oort Cloud", url: "https://science.nasa.gov/solar-system/oort-cloud/" }
   - { label: "NASA, Lucy mission", url: "https://science.nasa.gov/mission/lucy/" }
+  - { label: "Minton and Malhotra, A record of planet migration in the main asteroid belt (Nature, 2009)", url: "http://www.eaps.purdue.edu/minton/docs/Nature%202009%20Minton.pdf" }
   - { label: "Wikipedia, Kirkwood gap", url: "https://en.wikipedia.org/wiki/Kirkwood_gap" }
   - { label: "NASA, Psyche", url: "https://science.nasa.gov/mission/psyche/" }
   - { label: "NASA, Ceres", url: "https://science.nasa.gov/dwarf-planets/ceres/facts/" }
