@@ -237,13 +237,13 @@ export const CRAFT: Craft[] = [
     launched: '2011-08-05',
     to: 'Jupiter',
     status: 'active',
-    asOf: '5 May 2026',
+    asOf: '4 May 2026',
     lead: 'A solar-powered spacecraft that has been circling Jupiter since 2016, looking at what lies beneath the clouds: the core, the magnetic field and the storms.',
     cells: [
       { key: 'found', label: 'Launched', value: '5 August 2011', note: 'From Cape Canaveral, on an Atlas V rocket.' },
       { key: 'mass', label: 'Solar arrays', value: '3', note: 'Each reaches about 9 metres from the craft. Juno is the first solar-powered spacecraft NASA designed to work so far from the Sun.' },
-      { key: 'seen', label: 'Status', value: 'Extended mission', note: 'NASA’s news of 5 May 2026 describes a close pass of the moon Thebe on 1 May. Its mission page still gives September 2025 as the planned end of the extended mission, and says nothing newer about the end.' },
-      { key: 'distance', label: 'Arrived', value: '4 July 2016', note: 'In Pacific time, which is 5 July by universal time. It slowed with a 35-minute engine burn. Its orbit began at 53 days long and had been shortened to 33 days by February 2024.' },
+      { key: 'seen', label: 'Status', value: 'Extended mission', note: 'NASA’s image release of 4 May 2026 describes a close pass of the moon Thebe on 1 May. Its mission page still gives September 2025 as the planned end of the extended mission, and says nothing newer about the end.' },
+      { key: 'distance', label: 'Arrived', value: '4 July 2016', note: 'It slowed with a 35-minute engine burn. Its orbit began at 53 days long and had been shortened to 33 days by February 2024.' },
       { key: 'type', label: 'Kind', value: 'Orbiter', note: 'It stays in orbit round Jupiter, swinging in to about 3,500 km above the cloud tops and out again.' },
     ],
     picture: {
@@ -253,16 +253,16 @@ export const CRAFT: Craft[] = [
     },
     chapters: [
       { title: 'What it was built to do', paras: [
-        'Juno was launched on 5 August 2011 to look beneath Jupiter’s clouds, which no earlier spacecraft could do. Where the Galileo craft had worked on batteries and a nuclear generator, Juno’s power comes from three large solar panels, even though Jupiter gets far less sunlight than the Earth.',
+        'Juno was launched on 5 August 2011 to look beneath Jupiter’s clouds, which no earlier spacecraft could do. Where the Galileo craft ran on nuclear generators, Juno’s power comes from three large solar panels, even though Jupiter gets far less sunlight than the Earth.',
         'It reached Jupiter on 4 July 2016 and has passed close to the planet again and again since. The team counts each close pass as an orbit, and the first, long orbits were later shortened to 33 days.',
       ] },
       { title: 'What it found', paras: [
-        'Jupiter’s bands of cloud are not only on the surface. NASA reports that the belts and zones reach about 3,000 km below the cloud tops. Deeper down, the core is larger than expected but partly dissolved, described as dilute, or “fuzzy”. The magnetic field is far stronger than the Earth’s in places.',
+        'Jupiter’s bands of cloud are not only on the surface. NASA reports that the belts and zones reach about 3,000 km below the cloud tops. Deeper down, the core is larger than expected but partly dissolved, described as dilute, or “fuzzy”.',
         'Round each pole there are storms of a kind nobody had seen: a central cyclone at the north pole surrounded by eight more, each more than 4,000 km across. The Great Red Spot has roots that run about 320 km deep, and it has shrunk from twice the Earth’s width in 1979 to about 1.3 times now.',
         'Juno has also been a visitor to the moons. It flew by Ganymede on 7 June 2021 and Europa on 29 September 2022, and by Io in December 2023 and February 2024, where it showed fresh lava fields.',
       ] },
       { title: 'Where it is now', paras: [
-        'The first, main mission ended in July 2021. NASA then extended it with 42 more orbits. NASA’s own page still gives September 2025 as the planned end of that extension, and says the spacecraft’s orbit would then decay on its own. Later NASA news, including a close pass of the moon Thebe on 1 May 2026, shows it was still working that spring.',
+        'The first, main mission ended in July 2021. NASA then extended it with 42 more orbits. NASA’s own page still gives September 2025 as the planned end of that extension, and says the spacecraft’s orbit would then decay on its own. Later NASA news, including the 1 May 2026 close pass of the moon Thebe, shows it was still working that spring.',
       ] },
     ],
     more: [['Jupiter', '/jupiter'], ['Europa', '/worlds/europa'], ['Io', '/worlds/io'], ['Ganymede', '/worlds/ganymede'], ['Fly to Jupiter in 3D', '/explore?go=jupiter']],
