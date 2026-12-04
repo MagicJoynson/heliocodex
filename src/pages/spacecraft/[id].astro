@@ -14,7 +14,7 @@ const c = CRAFT.find((x) => x.id === id)!;
 const crumbs: [string, string][] = [['Spacecraft', '/spacecraft']];
 const headHtml = head({ crumbs, name: c.name, kind: c.kind, lead: c.lead });
 const lead = c.picture;
-const desc = `${c.name}: ${c.lead}`.slice(0, 158);
+const desc = c.lead.slice(0, 158);
 ---
 <Reading title={c.name} path={`/spacecraft/${c.id}`} description={desc}>
   <article class="rec craft-record">
@@ -50,4 +50,5 @@ const desc = `${c.name}: ${c.lead}`.slice(0, 158);
 
 <style is:global>
   .rec-sheet dd b { white-space: normal; overflow-wrap: anywhere; }
+  .rec-go a { display: inline-flex; align-items: center; min-height: 44px; padding-bottom: 0; }
 </style>

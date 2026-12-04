@@ -1,7 +1,7 @@
 // The spacecraft pages: each is a short, sourced account of one NASA mission. Every figure and date below is
 // from the mission's own NASA pages (the sources listed on each entry), and the pictures are ones already on the
-// site, with the credit and licence the sources page gives for them. "Status" is as NASA's page said on the
-// date given in `asOf`: a live figure such as a distance is never written here, because it would go stale.
+// site, with the credit and licence the sources page gives for them. "Status" is tied to a dated NASA statement,
+// and `asOf` is that date: a live figure such as a distance is never written here, because it would go stale.
 import type { Cell } from '../lib/record';
 
 export interface Craft {
@@ -24,8 +24,6 @@ export interface Craft {
   sources: { label: string; url: string }[];
 }
 
-const AS_OF = '3 December 2026';
-
 export const CRAFT: Craft[] = [
   {
     id: 'voyager-1',
@@ -34,19 +32,19 @@ export const CRAFT: Craft[] = [
     launched: '1977-09-05',
     to: 'Jupiter, Saturn, then interstellar space',
     status: 'active',
-    asOf: AS_OF,
+    asOf: '19 November 2026',
     lead: 'Launched in 1977 to fly past Jupiter and Saturn, and now the most distant human-made object, out in the space between the stars.',
     cells: [
       { key: 'found', label: 'Launched', value: '5 September 1977', note: 'From Cape Canaveral, on a Titan IIIE-Centaur rocket.' },
       { key: 'mass', label: 'Mass', value: '722', unit: 'kg', note: 'At launch.' },
-      { key: 'seen', label: 'Status', value: 'Still sending', note: `On its extended mission, as NASA said on ${AS_OF}.` },
+      { key: 'seen', label: 'Status', value: 'Signal only', note: 'NASA said on 18 November 2026 that it had stopped sending science and engineering data on 14 November. A plain radio signal still arrives, and engineers are looking for the cause.' },
       { key: 'distance', label: 'A milestone', value: '1 light-day', note: 'On 18 November 2026 it became the first human-made object to be one light-day from the Earth. A radio message now takes a whole day to reach it.' },
       { key: 'type', label: 'Kind', value: 'Flyby probe', note: 'It never orbited anything. It flew past each planet once.' },
     ],
     picture: {
       src: '/img/learn/pale-blue-dot-voyager.jpg', width: 1100, height: 1088,
       alt: 'A grainy dark picture crossed by pale bands of light, with one tiny pale speck in the right-hand band.',
-      caption: '<b>A photograph.</b> The Earth from 40 au away. Voyager 1 took this on 14 February 1990 from beyond Neptune, 6 billion km out. The Earth is the pale speck in the right-hand band of light, which is sunlight scattered inside the camera. Credit: NASA/JPL-Caltech.',
+      caption: '<b>A photograph, reprocessed in 2020 from the 1990 frames.</b> The Earth from 40 au away. Voyager 1 took the original on 14 February 1990 from beyond Neptune, 6 billion km out. The Earth is the pale speck in the right-hand band of light, which is sunlight scattered inside the camera. Credit: NASA/JPL-Caltech.',
     },
     chapters: [
       { title: 'What it was built to do', paras: [
@@ -58,7 +56,7 @@ export const CRAFT: Craft[] = [
         'On 14 February 1990 it turned its camera back and photographed the Earth from 6 billion km away. The picture above is part of that portrait, known as the Pale Blue Dot.',
       ] },
       { title: 'Where it is now', paras: [
-        'Voyager 1 crossed the edge of the Sun’s bubble of wind and magnetic field, the heliopause, in August 2012, and was the first spacecraft to reach interstellar space. It is still sending news of the particles and fields it meets, through NASA’s Deep Space Network.',
+        'Voyager 1 crossed the edge of the Sun’s bubble of wind and magnetic field, the heliopause, in August 2012, and was the first spacecraft to reach interstellar space. On 14 November 2026 the team found that it had stopped sending science and engineering data. Only a carrier signal, a plain radio tone, now arrives, which NASA says shows that its attitude control computer is still doing its job. NASA said on 18 November that engineers were working on the cause, and that finding it may take weeks or longer.',
         'It carries a Golden Record, a 12-inch gold-plated copper disc of sounds and pictures chosen to show the variety of life and culture on the Earth. The record is a greeting for anyone who finds it, and it will be a very long time before anyone could.',
       ] },
     ],
@@ -67,6 +65,8 @@ export const CRAFT: Craft[] = [
       { label: 'NASA, Voyager mission pages', url: 'https://science.nasa.gov/mission/voyager/' },
       { label: 'NASA, Voyager 1', url: 'https://science.nasa.gov/mission/voyager/voyager-1/' },
       { label: 'NASA, Voyager mission overview', url: 'https://science.nasa.gov/mission/voyager/mission-overview/' },
+      { label: 'NASA Voyager blog, 18 November 2026', url: 'https://science.nasa.gov/blogs/voyager/2026/11/18/voyager-1-engineers-analyze-data-issue-ready-to-confirm-light-day/' },
+      { label: 'NASA news release, 19 November 2026', url: 'https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/' },
     ],
   },
   {
@@ -76,19 +76,19 @@ export const CRAFT: Craft[] = [
     launched: '1977-08-20',
     to: 'Jupiter, Saturn, Uranus, Neptune, then interstellar space',
     status: 'active',
-    asOf: AS_OF,
+    asOf: '19 November 2026',
     lead: 'The only spacecraft to have visited Uranus and Neptune, and the second to reach interstellar space.',
     cells: [
       { key: 'found', label: 'Launched', value: '20 August 1977', note: 'From Cape Canaveral, a little before its twin.' },
       { key: 'mass', label: 'Mass', value: '722', unit: 'kg', note: 'At launch, the same as Voyager 1.' },
-      { key: 'seen', label: 'Status', value: 'Still sending', note: `On its extended mission, as NASA said on ${AS_OF}.` },
+      { key: 'seen', label: 'Status', value: 'Extended mission', note: 'NASA said on 19 November 2026 that new energy-saving steps should keep its science instruments running until at least the 50th anniversary of its launch, in 2027.' },
       { key: 'distance', label: 'Planets visited', value: '4', note: 'Jupiter, Saturn, Uranus and Neptune. It is the only craft to have studied all four close up.' },
       { key: 'type', label: 'Kind', value: 'Flyby probe', note: 'Each planet was one pass, and gravity bent its path on to the next.' },
     ],
     picture: {
       src: '/img/learn/neptune-voyager-2.jpg', width: 1100, height: 1098,
       alt: 'The deep blue globe of Neptune with a dark oval storm and thin white clouds.',
-      caption: '<b>A photograph, with chosen colours.</b> Neptune from Voyager 2 in August 1989, the only spacecraft to have been there. The blue is deeper than the eye would see. Credit: NASA/JPL.',
+      caption: '<b>A photograph, in made-up colours.</b> Neptune from Voyager 2 in August 1989, the only spacecraft to have been there. NASA made the picture from images taken through green and orange filters, so the colours are not exactly what the eye would see. Credit: NASA/JPL.',
     },
     chapters: [
       { title: 'What it was built to do', paras: [
@@ -96,16 +96,18 @@ export const CRAFT: Craft[] = [
       ] },
       { title: 'What it found', paras: [
         'The dates of its close passes were Jupiter on 9 July 1979, Saturn on 25 August 1981, Uranus on 24 January 1986 and Neptune on 25 August 1989. Nothing has been back to Uranus or Neptune since, so nearly everything close up that we know about those two worlds comes from these few days.',
-        'At Uranus it found 10 new moons and two new rings. At Neptune it found five moons, four rings and a huge dark storm, the Great Dark Spot. It also found a 14th moon of Jupiter.',
+        'At Uranus it found 10 new moons and two new rings. At Neptune it found new moons, four rings and a huge dark storm, the Great Dark Spot. It also found a 14th moon of Jupiter.',
       ] },
       { title: 'Where it is now', paras: [
-        'Voyager 2 crossed the termination shock, where the solar wind slows down, in August 2007, and left the Sun’s bubble, the heliopause, on 5 November 2018. NASA announced the crossing in December that year. It is still sending data about the space between the stars.',
+        'Voyager 2 crossed the termination shock, where the solar wind slows down, in August 2007, and left the Sun’s bubble, the heliopause, on 5 November 2018. NASA announced the crossing in December that year. NASA said on 19 November 2026 that its new energy-saving steps should keep its science instruments running until at least the 50th anniversary of its launch next year.',
       ] },
     ],
     more: [['Voyager 1', '/spacecraft/voyager-1'], ['Uranus', '/uranus'], ['Neptune', '/neptune'], ['Fly to Neptune in 3D', '/explore?go=neptune']],
     sources: [
       { label: 'NASA, Voyager 2', url: 'https://science.nasa.gov/mission/voyager/voyager-2/' },
       { label: 'NASA, Voyager mission overview', url: 'https://science.nasa.gov/mission/voyager/mission-overview/' },
+      { label: 'NASA news release, 10 December 2018', url: 'https://www.nasa.gov/news-release/nasas-voyager-2-probe-enters-interstellar-space/' },
+      { label: 'NASA news release, 19 November 2026', url: 'https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/' },
     ],
   },
   {
@@ -119,15 +121,15 @@ export const CRAFT: Craft[] = [
     lead: 'The first spacecraft to orbit an outer planet, and the one that found good signs of an ocean under the ice of Europa.',
     cells: [
       { key: 'found', label: 'Launched', value: '18 October 1989', note: 'From the cargo bay of the space shuttle Atlantis.' },
-      { key: 'mass', label: 'Mass', value: '2,223', unit: 'kg', note: 'At launch, including 925 kg of fuel.' },
+      { key: 'mass', label: 'Mass', value: '2,223', unit: 'kg', note: 'The orbiter alone at launch, with 925 kg of fuel. The probe weighed extra.' },
       { key: 'seen', label: 'Ended', value: '21 September 2003', note: 'It was steered into Jupiter on purpose, to protect Europa.' },
-      { key: 'distance', label: 'Orbits of Jupiter', value: '34', note: 'Over almost eight years, passing the big moons 35 times.' },
+      { key: 'distance', label: 'Orbits of Jupiter', value: '34', note: 'Over almost eight years, with 35 close passes of moons.' },
       { key: 'type', label: 'Kind', value: 'Orbiter and probe', note: 'It also dropped a probe into Jupiter’s atmosphere.' },
     ],
     picture: {
       src: '/img/learn/io-galileo-1999.jpg', width: 900, height: 900,
       alt: 'Io as a yellow, orange and pale green globe dotted with black spots and red rings.',
-      caption: '<b>A photograph, stitched together from many.</b> Io, from NASA’s Galileo spacecraft on 3 July 1999, in colours close to what the eye would see. There are no craters from falling rocks to be seen. Lava and sulphur from its volcanoes, the dark spots, bury them too quickly. Credit: NASA/JPL/University of Arizona.',
+      caption: '<b>A photograph, joined from many.</b> Io, from NASA’s Galileo spacecraft on 3 July 1999, in colours close to what the eye would see. Credit: NASA/JPL/University of Arizona.',
     },
     chapters: [
       { title: 'What it was built to do', paras: [
@@ -167,7 +169,7 @@ export const CRAFT: Craft[] = [
     picture: {
       src: '/img/learn/saturn-backlit-cassini-2013.jpg', width: 1400, height: 544,
       alt: 'The dark disc of Saturn with the Sun hidden behind it, circled by its glowing golden rings and by faint pale blue outer rings.',
-      caption: '<b>A real picture, joined from many photographs.</b> Saturn from behind, with the Sun hidden by the planet, taken by the Cassini spacecraft on 19 July 2013. The colours are close to what the eye would see. Credit: NASA/JPL-Caltech/SSI.',
+      caption: '<b>A photograph, joined from many.</b> Saturn from behind, with the Sun hidden by the planet, taken by the Cassini spacecraft on 19 July 2013. The colours are close to what the eye would see. Credit: NASA/JPL-Caltech/SSI.',
     },
     chapters: [
       { title: 'What it was built to do', paras: [
@@ -176,7 +178,7 @@ export const CRAFT: Craft[] = [
       ] },
       { title: 'What it found', paras: [
         'Huygens was released on 24 December 2004 and went down through Titan’s air on 14 January 2005, the most distant landing any spacecraft had made. Later, Cassini’s radar showed Titan has three seas and hundreds of smaller lakes, filled not with water but with liquid methane.',
-        'Cassini found that the small moon Enceladus sprays jets of water ice and vapour from cracks near its south pole, from an ocean of liquid water below the ice. NASA counts two ocean worlds found by the mission, Enceladus and Titan. It also discovered six named moons.',
+        'Cassini found that the small moon Enceladus sprays jets of water ice and vapour from cracks near its south pole, from an ocean of liquid water below the ice. NASA calls both Enceladus and Titan ocean worlds. The mission also discovered six named moons.',
       ] },
       { title: 'How it ended', paras: [
         'Cassini’s fuel was nearly gone by 2017. Its team ended the mission with a series called the Grand Finale and then plunged it into the planet on 15 September 2017. That way the craft could never reach Enceladus or Titan one day, and the moons stay unspoiled for future missions to explore.',
@@ -195,12 +197,12 @@ export const CRAFT: Craft[] = [
     launched: '2006-01-19',
     to: 'Pluto, then the Kuiper belt',
     status: 'active',
-    asOf: AS_OF,
+    asOf: '1 October 2024',
     lead: 'The first spacecraft to visit Pluto, and the second to explore a world of the Kuiper belt, still travelling outward.',
     cells: [
       { key: 'found', label: 'Launched', value: '19 January 2006', note: 'From Cape Canaveral, on an Atlas V rocket.' },
       { key: 'mass', label: 'Mass', value: '478', unit: 'kg', note: 'At launch.' },
-      { key: 'seen', label: 'Status', value: 'Still sending', note: `Out beyond Pluto in the Kuiper belt, as NASA said on ${AS_OF}.` },
+      { key: 'seen', label: 'Status', value: 'Travelling on', note: 'Heading out through the Kuiper belt: 60 times the Earth’s distance from the Sun on 1 October 2024.' },
       { key: 'distance', label: 'Pluto flyby', value: '14 July 2015', note: 'Passing 12,500 km from the surface.' },
       { key: 'type', label: 'Kind', value: 'Flyby probe', note: 'Far too fast to stop or to orbit anything.' },
     ],
@@ -219,12 +221,13 @@ export const CRAFT: Craft[] = [
         'On 1 January 2019 it flew past a second target, a small Kuiper belt object called Arrokoth, the most distant world explored up close. On the way it had also photographed Jupiter’s moons Io, Europa and Ganymede.',
       ] },
       { title: 'Where it is now', paras: [
-        'On 1 October 2024 New Horizons reached 60 times the Earth’s distance from the Sun, twice as far out as Pluto was on the day of the flyby. It is still working, still heading out through the Kuiper belt, and still sending data.',
+        'On 1 October 2024 New Horizons reached 60 times the Earth’s distance from the Sun, twice as far out as Pluto was on the day of the flyby. It is still heading out through the Kuiper belt. NASA’s mission page has its latest news.',
       ] },
     ],
     more: [['Pluto', '/worlds/pluto'], ['Charon', '/worlds/charon'], ['Arrokoth', '/worlds/arrokoth']],
     sources: [
       { label: 'NASA, New Horizons', url: 'https://science.nasa.gov/mission/new-horizons/' },
+      { label: 'NASA, 10 things: looking back at Pluto', url: 'https://science.nasa.gov/missions/new-horizons/10-things-looking-back-at-pluto/' },
     ],
   },
 ];

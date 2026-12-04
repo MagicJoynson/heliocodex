@@ -129,7 +129,7 @@ const NESTS = [{ cls: 'wide', W: 720, LX: 400, ...nest(340, 40) }, { cls: 'narro
   .m-line i b, .p-chart i b { position: absolute; top: -1.3rem; transform: translateX(-50%); font: 400 .8125rem/1 var(--r-mono); color: var(--ink-faint); font-weight: 400; }
   .m-item { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--l) * 3.4rem + .8rem); display: grid; gap: .15rem; padding-left: .6rem; border-left: 1px dashed rgba(233,196,138,.6); white-space: nowrap; }
   .m-item.flip { transform: translateX(-100%); padding: 0 .6rem 0 0; border-left: 0; border-right: 1px dashed rgba(233,196,138,.6); text-align: right; }
-  .m-item.has-page { text-decoration: none; color: inherit; }
+  .m-item.has-page { text-decoration: none; color: inherit; min-height: 44px; }
   .m-item.has-page em { color: var(--ink); text-decoration: underline; text-decoration-color: rgba(233,196,138,.7); text-underline-offset: .2em; }
   .m-item.has-page:hover em, .m-item.has-page:focus-visible em { color: var(--accent); }
   .m-more { font: 300 .95rem/1.55 var(--r-serif); color: var(--ink-faint); margin: 1rem 0 0; max-width: 40rem; }
