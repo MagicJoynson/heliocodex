@@ -23,7 +23,7 @@ What will happen to the Sun when it runs low on fuel? You might expect it to shr
 
 You can see stars that have already done this. Arcturus, the bright orange star of spring evenings, is a red giant 37 light years away and 26 times as wide as the Sun. Aldebaran, the red eye of the Bull, is 46 times as wide. Each has about the same mass as the Sun. They show what the Sun will become. Giants are rare, but they are so bright that many of the stars you can see by eye are giants.
 
-Heavier stars go further. A star born with more than about eight times the Sun's mass becomes a supergiant. Antares, the red heart of the Scorpion, is about 700 times as wide as the Sun, an estimate that is less certain than the others. Put it where the Sun is and its surface would lie well beyond the orbit of Mars. Astronomers have joined telescopes together to make a picture of its face, mottled with great rising and sinking masses of gas.
+Heavier stars go further. A star born with more than about eight times the Sun's mass becomes a supergiant. Antares, the red heart of the Scorpion, is about 680 times as wide as the Sun, an estimate that is less certain than the others. Put it where the Sun is and its surface would lie well beyond the orbit of Mars. Astronomers have joined telescopes together to make a picture of its face, mottled with great rising and sinking masses of gas.
 
 The most famous supergiant is Betelgeuse, the red shoulder of Orion. It is about 760 times as wide as the Sun, though measurements differ, and it is never quite the same from month to month. Late in 2019 it faded to less than half its usual brightness, and people wondered if it was about to explode. It had only coughed out a cloud of gas, which cooled into dust and hid part of its face.
 

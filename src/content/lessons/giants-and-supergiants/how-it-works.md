@@ -29,7 +29,7 @@ lastChecked: 2026-11-12
 | Aldebaran | Red giant | 46 | Half way to Mercury |
 | Rigel | Blue supergiant | 74 | Nearly to Mercury |
 | The Sun in 5 billion years | Red giant | more than 200 | About as far as the Earth |
-| Antares | Red supergiant | about 700 | More than twice as far as Mars |
+| Antares | Red supergiant | about 680 | More than twice as far as Mars |
 | Betelgeuse | Red supergiant | about 760 | Into the belt of asteroids beyond Mars |
 | WOH G64 | Red supergiant, changing (see below) | 1,540 to about 2,000 | Past Jupiter, three-quarters of the way to Saturn |
 
