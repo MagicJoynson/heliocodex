@@ -19,7 +19,7 @@ export const EPISODES: Episode[] = [
     kind: 'Observation, 1610',
     year: 1610,
     when: '1610',
-    lead: 'With a small telescope he made himself, Galileo found four moons going round Jupiter: the first worlds found circling something other than the Earth.',
+    lead: 'With a small telescope he made himself, Galileo found four moons going round Jupiter: the first moons discovered beyond Earth, as NASA puts it.',
     cells: [
       { key: 'found', label: 'When', value: '1610', note: 'NASA gives 1610 as the year Galileo Galilei first observed Jupiter’s four largest moons.' },
       { key: 'type', label: 'Instrument', value: 'A small telescope', note: 'NASA’s Jupiter page calls it a small, homemade telescope, and its page on the moons calls it an early version of the telescope.' },
@@ -39,7 +39,7 @@ export const EPISODES: Episode[] = [
         'NASA’s page on Neptune adds a footnote: in 1612 Galileo recorded Neptune, which he took for a fixed star. He did not know it was a planet.',
       ] },
       { title: 'What this page leaves out', paras: [
-        'The day he first saw the moons, the book in which he published the news, and what he said about the Moon’s mountains are not on the NASA pages we could read, so we have not written them here. The pictures of the Moon on this page are from his book of 1610, as credited under it.',
+        'The day he first saw the moons, and what he reported about the Moon’s mountains, are not on the NASA pages we could read, so we have not written them here. The drawings of the Moon above are from his book of 1610, as credited under them, and we say nothing more about the book.',
       ] },
     ],
     more: [['Jupiter', '/jupiter'], ['Galileo, the spacecraft', '/spacecraft/galileo'], ['From a still Earth to a moving one (lesson)', '/learn/from-a-still-earth-to-a-moving-one']],
@@ -138,7 +138,7 @@ export const EPISODES: Episode[] = [
     picture: {
       src: '/img/learn/neptune-voyager-2.jpg', width: 1100, height: 1098,
       alt: 'The deep blue globe of Neptune with a dark oval storm and thin white clouds.',
-      caption: '<b>A photograph, with chosen colours.</b> Neptune from Voyager 2 in August 1989, the only spacecraft to have been there. The blue is deeper than the eye would see. Credit: NASA/JPL.',
+      caption: '<b>A photograph, with chosen colours.</b> Neptune from Voyager 2 in August 1989, the only spacecraft to have been there. It is made from images taken through green and orange filters, so the colours are not exactly what the eye would see. Credit: NASA/JPL.',
     },
     chapters: [
       { title: 'A planet found with sums', paras: [
@@ -149,7 +149,7 @@ export const EPISODES: Episode[] = [
         'NASA’s timeline notes that in 1612 Galileo recorded Neptune as a fixed star, without knowing what it was.',
       ] },
       { title: 'What this page leaves out', paras: [
-        'The NASA pages we could read do not name the astronomers who made the prediction, or give the day of the discovery, so we leave them out of this page. The lesson on finding Neptune tells the full story, with its own sources.',
+        'The NASA pages we could read do not name the astronomers who made the prediction, and give the date of the discovery only through the Triton sentence above, so we leave them out of this page. The lesson on finding Neptune tells the full story, with its own sources.',
       ] },
     ],
     more: [['Neptune', '/neptune'], ['Finding Neptune (lesson)', '/learn/finding-neptune']],
@@ -166,15 +166,15 @@ export const EPISODES: Episode[] = [
     when: '1929',
     lead: 'Edwin Hubble found that the more distant a galaxy is, the faster it is moving away: the Universe is expanding.',
     cells: [
-      { key: 'found', label: 'When', value: '15 March 1929', note: 'The date of the issue of the Proceedings of the National Academy of Sciences that printed it. The paper says it was communicated on 17 January 1929.' },
+      { key: 'found', label: 'When', value: '1929', note: 'The paper, in volume 15 of the Proceedings of the National Academy of Sciences, says it was communicated on 17 January 1929.' },
       { key: 'type', label: 'Distances measured', value: '24 nebulae', note: 'The paper says that individual distances were estimated for only 24 of the 46 nebulae with known velocities.' },
-      { key: 'seen', label: 'The rule', value: '500', unit: 'km/s per megaparsec', note: 'He took this round number from his two solutions, which gave 465 ± 50 and 513 ± 60. A megaparsec is about 3.26 million light years.' },
+      { key: 'seen', label: 'The rule', value: '500', unit: 'km/s per megaparsec', note: 'He took this round number from his two solutions, which gave 465 ± 50 and 513 ± 60.' },
       { key: 'size', label: 'Where', value: 'Mount Wilson Observatory', note: 'The paper gives the Mount Wilson Observatory of the Carnegie Institution of Washington. NASA says Hubble worked with the 100-inch Hooker telescope there.' },
     ],
     chapters: [
       { title: 'What the paper showed', paras: [
-        'In March 1929 the Proceedings of the National Academy of Sciences printed Edwin Hubble’s paper, A relation between distance and radial velocity among extra-galactic nebulae. At that time galaxies were still called nebulae.',
-        'The paper says radial velocities were known for 46 extra-galactic nebulae, and that distances could be estimated for only 24. For those, he wrote that the data indicate a linear correlation between distances and velocities: twice as far, twice as fast.',
+        'In 1929 the Proceedings of the National Academy of Sciences printed Edwin Hubble’s paper, A relation between distance and radial velocity among extra-galactic nebulae. The paper uses the word nebulae for what we now call galaxies.',
+        'The paper says radial velocities were known for 46 extra-galactic nebulae, and that distances could be estimated for only 24. For those, he wrote that the data indicate a linear correlation between distances and velocities. He called it a roughly linear relation and a first approximation, good over a restricted range of distance.',
         'He adopted a rate of 500 kilometres a second for each million parsecs of distance.',
       ] },
       { title: 'The man and the telescope', paras: [
@@ -182,13 +182,12 @@ export const EPISODES: Episode[] = [
         'NASA also credits him with showing that Cepheid variable stars in Andromeda were much farther away than those in the Milky Way.',
       ] },
       { title: 'What this page leaves out', paras: [
-        'The paper uses velocities that others had measured, and it names Lundmark in a footnote. It does not name Slipher in the text we read, and it does not mention Lemaître’s earlier work. We have not added the story of who measured what first, because we have not read a source that tells it.',
+        'The paper uses velocities that others had measured, and it names Lundmark in the text. It does not name Slipher in the text we read, and it does not mention Lemaître’s earlier work. We have not added the story of who measured what first, because we have not read a source that tells it.',
       ] },
     ],
     more: [['The expanding Universe (lesson)', '/learn/the-expanding-universe'], ['Redshift and the Doppler effect (lesson)', '/learn/redshift-and-the-doppler-effect']],
     sources: [
       { label: 'Hubble, A relation between distance and radial velocity among extra-galactic nebulae (PNAS, 1929), scan at the Internet Archive', url: 'https://archive.org/details/hubble736874' },
-      { label: 'PubMed Central, the same paper', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC522427/' },
       { label: 'NASA, Edwin Hubble', url: 'https://science.nasa.gov/people/edwin-hubble/' },
     ],
   },
