@@ -1,12 +1,22 @@
 ---
 sources:
+  - { label: "Spiegel, Burrows and Milsom, The Deuterium-Burning Mass Limit for Brown Dwarfs and Giant Planets", url: "https://arxiv.org/abs/1008.5150" }
   - { label: "Wikipedia, Brown dwarf", url: "https://en.wikipedia.org/wiki/Brown_dwarf" }
+  - { label: "Xuan et al., The cool brown dwarf Gliese 229 B is a close binary", url: "https://arxiv.org/abs/2410.11953" }
+  - { label: "Thompson et al., Gliese 229 B dynamical masses", url: "https://arxiv.org/abs/2502.05359" }
   - { label: "Wikipedia, Gliese 229", url: "https://en.wikipedia.org/wiki/Gliese_229" }
   - { label: "ESA/Hubble, Brown dwarf Gliese 229B", url: "https://esahubble.org/images/opo9548a/" }
+  - { label: "Luhman, Discovery of a Binary Brown Dwarf at 2 Parsecs from the Sun", url: "https://arxiv.org/abs/1303.2401" }
+  - { label: "Crossfield et al., A Global Cloud Map of the Nearest Known Brown Dwarf", url: "https://arxiv.org/abs/1401.8145" }
+  - { label: "Bedin et al., Luhman 16 AB astrometric masses", url: "https://arxiv.org/abs/2403.08865" }
+  - { label: "Biller et al., The JWST Weather Report from the Nearest Brown Dwarfs I", url: "https://arxiv.org/abs/2407.09194" }
+  - { label: "ESO, Astronomers map the weather on the nearest brown dwarf (eso1404)", url: "https://www.eso.org/public/news/eso1404/" }
   - { label: "Wikipedia, Luhman 16", url: "https://en.wikipedia.org/wiki/Luhman_16" }
   - { label: "ESO, Surface map of Luhman 16B", url: "https://www.eso.org/public/images/eso1404b/" }
+  - { label: "Luhman, Discovery of a ~250 K Brown Dwarf at 2 pc from the Sun", url: "https://arxiv.org/abs/1404.6501" }
+  - { label: "Luhman et al., JWST/NIRSpec Observations of the Coldest Known Brown Dwarf", url: "https://arxiv.org/abs/2311.17316" }
   - { label: "Wikipedia, WISE 0855-0714", url: "https://en.wikipedia.org/wiki/WISE_0855%E2%88%920714" }
-  - { label: "Wikipedia, Teide 1", url: "https://en.wikipedia.org/wiki/Teide_1" }
+  - { label: "Rebolo et al., Brown Dwarfs in the Pleiades Cluster Confirmed by the Lithium Test", url: "https://arxiv.org/abs/astro-ph/9607002" }
 ---
 What do you call something too big to be a planet and too small to be a star? A brown dwarf. A star shines because its centre is hot and squeezed enough to burn hydrogen. That takes at least 80 times the mass of Jupiter. Anything lighter never lights properly. Brown dwarfs are the ones that fell short: balls of gas between about 13 and 80 times the mass of Jupiter, made the way stars are made, but without a star's fire. Even the 13 has a meaning: above it, a brown dwarf can burn a rarer, heavier form of hydrogen called deuterium for a while, and glows brighter for it.
 

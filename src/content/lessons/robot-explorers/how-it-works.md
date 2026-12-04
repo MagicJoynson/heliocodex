@@ -3,14 +3,21 @@ sources:
   - { label: "NASA, Voyager mission overview", url: "https://science.nasa.gov/mission/voyager/mission-overview/" }
   - { label: "NASA, Where are Voyager 1 and Voyager 2 now?", url: "https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/" }
   - { label: "NASA Photojournal, Neptune full disk (PIA01492)", url: "https://photojournal.jpl.nasa.gov/catalog/PIA01492" }
-  - { label: "Wikipedia, Perseverance (rover)", url: "https://en.wikipedia.org/wiki/Perseverance_(rover)" }
+  - { label: "NASA, Mars 2020 Perseverance rover", url: "https://science.nasa.gov/mission/mars-2020-perseverance/" }
+  - { label: "NASA, Perseverance rover components", url: "https://science.nasa.gov/mission/mars-2020-perseverance/rover-components/" }
+  - { label: "NASA JPL, Mars 2020 landing press kit: quick facts", url: "https://www.jpl.nasa.gov/news/press_kits/mars_2020/landing/quick_facts/" }
+  - { label: "NASA JPL, Mars 2020 landing press kit: mission", url: "https://www.jpl.nasa.gov/news/press_kits/mars_2020/landing/mission/" }
+  - { label: "NASA JPL Robotics, Terrain Relative Navigation", url: "https://www-robotics.jpl.nasa.gov/what-we-do/flight-projects/mars-2020-rover/terrain-relative-navigation/" }
   - { label: "NASA, Curiosity (Mars Science Laboratory)", url: "https://science.nasa.gov/mission/msl-curiosity/" }
   - { label: "NASA, Cassini-Huygens", url: "https://science.nasa.gov/mission/cassini/" }
   - { label: "NASA image library, The Day the Earth Smiled (PIA17172)", url: "https://images.nasa.gov/details/PIA17172" }
-  - { label: "Wikipedia, OSIRIS-REx", url: "https://en.wikipedia.org/wiki/OSIRIS-REx" }
-  - { label: "Wikipedia, New Horizons", url: "https://en.wikipedia.org/wiki/New_Horizons" }
-  - { label: "Wikipedia, Parker Solar Probe", url: "https://en.wikipedia.org/wiki/Parker_Solar_Probe" }
-  - { label: "Wikipedia, Artemis II (furthest distance of people from the Earth)", url: "https://en.wikipedia.org/wiki/Artemis_II" }
+  - { label: "NASA, OSIRIS-REx", url: "https://science.nasa.gov/mission/osiris-rex/" }
+  - { label: "NASA, Asteroid Bennu sample reveals mix of life's ingredients", url: "https://www.nasa.gov/news-release/nasas-asteroid-bennu-sample-reveals-mix-of-lifes-ingredients/" }
+  - { label: "NASA, 101955 Bennu", url: "https://science.nasa.gov/solar-system/asteroids/101955-bennu/" }
+  - { label: "NASA, New Horizons", url: "https://science.nasa.gov/mission/new-horizons/" }
+  - { label: "NASA, Parker Solar Probe", url: "https://science.nasa.gov/mission/parker-solar-probe/" }
+  - { label: "NASA, Parker Solar Probe makes history with closest pass to Sun", url: "https://science.nasa.gov/science-research/heliophysics/nasas-parker-solar-probe-makes-history-with-closest-pass-to-sun/" }
+  - { label: "NASA, Artemis II crew eclipses record for farthest human spaceflight", url: "https://www.nasa.gov/news-release/nasas-artemis-ii-crew-eclipses-record-for-farthest-human-spaceflight" }
 lastChecked: 2026-11-11
 ---
 **Four ways to visit a world.** Each is harder than the one before, and each tells you more.
