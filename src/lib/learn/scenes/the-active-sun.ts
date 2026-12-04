@@ -1,19 +1,20 @@
 /**
  * Pictures for the lesson "The active Sun", all from the lesson's own figures. A big group of sunspots
- * is about ten Earths wide; the Sun is 1,392,700 km across and the Earth 12,742 km. Sunspot centres
+ * is about ten Earths wide; the Sun is 1,391,400 km across and the Earth 12,742 km. Sunspot centres
  * are about 3,900 °C and the surface round them about 5,500 °C. A flare's light takes 8 minutes to
  * reach us, a typical cloud about two days and the cloud of 1859 17.6 hours. The dates are the ones
  * the lesson gives. The look of the Sun and the spots is a drawing of the idea.
  */
 import { type Scene, SOFT, ACCENT, FAINT, clamp, ease, label, stars, rng } from '../stage';
 import { TAU, dot, line, ring } from '../kit';
+import { SUN_WIDTH_KM } from '../../sun';
 
 const backdrop = stars(100, 811);
-const SUN_KM = 1392700, EARTH_KM = 12742;
+const SUN_KM = SUN_WIDTH_KM, EARTH_KM = 12742;
 
 // ---- 1. a spot group beside the Earth, to scale
 export const lens: Scene = {
-  caption: 'The Sun with a big group of sunspots, and the Earth beside it at the same scale. The Sun is 1,392,700 km across and the Earth 12,742 km, so the Earth is a small dot. A big group can be ten Earths wide. The look of the disc and the spots is a drawing of the idea.',
+  caption: 'The Sun with a big group of sunspots, and the Earth beside it at the same scale. The Sun is 1,391,400 km across and the Earth 12,742 km, so the Earth is a small dot. A big group can be ten Earths wide. The look of the disc and the spots is a drawing of the idea.',
   stillAt: 3,
   draw({ ctx, w, h, t, say }) {
     backdrop(ctx, w, h, 0.25);

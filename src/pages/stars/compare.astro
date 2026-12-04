@@ -1,0 +1,205 @@
+---
+// Two stars side by side: how wide, how hot, how much light, how far. The figures are the ones the star pages use:
+// width from the JMMC angular-diameter catalogues with the star's distance, temperature from its spectral type or
+// colour, light and distance from the HYG star file (Hipparcos) and the corrected distances this site uses for the
+// well-known stars. Mass and lifetime are left out on purpose: the star file does not hold them, and a figure worked
+// out for each star would be a guess. The two choices live in the address; nothing is stored on the device.
+import Reading from '../../layouts/Reading.astro';
+import SIZES from '../../data/star-sizes.json';
+import { pageStars } from '../../lib/sky/starlist';
+import { SUN_WIDTH_KM } from '../../lib/sun';
+import { LY_PER_PC, tint, reading, surfaceTemperature, tidySpect, starHref } from '../../lib/sky/star';
+
+const SIZE = SIZES as unknown as Record<string, [number, 'm' | 'e', string]>;
+interface Entry { id: string; name: string; href: string; r: number; how: 'm' | 'e' | 'sun'; k: number; kOver: boolean; kHow: string; rUnc?: number; lum: number; ly: number; type: string; rgb: string; con: string }
+
+// the Sun first: its own figures, from the NASA fact sheet (effective temperature 5,772 K)
+const sun: Entry = { id: 'sun', name: 'The Sun', href: '/sun', r: 1, how: 'sun', k: 5772, kOver: false, kHow: 'NASA fact sheet', lum: 1, ly: 0, type: 'G2 V', rgb: tint(0.65).join(','), con: '' };
+const list: Entry[] = [];
+for (const s of pageStars()) {
+  if (s.companionOf || !s.proper || !s.hd) continue;
+  const ang = SIZE[String(s.hd)];
+  if (!ang) continue;
+  const r = (ang[0] / 1000 / 206264.806) * s.distPc * 3.0857e13 / SUN_WIDTH_KM;
+  addStar(s, r, ang[1]);
+}
+function addStar(s: ReturnType<typeof pageStars>[number], r: number, how: 'm' | 'e', rUnc?: number) {
+  if (!(r > 0)) return;
+  const t = surfaceTemperature(s);
+  const k = t.byType ? t.typeK : t.hasColour ? (s.bv < -0.05 ? Math.floor(t.kelvin / 1000) * 1000 : t.kelvin) : 0;
+  if (!k) return;
+  const spect = reading(s.spect, s.bv, s.distPc);
+  list.push({
+    id: s.slug, name: s.name, href: starHref(s), r: Number(r.toPrecision(3)), how, rUnc, k, kOver: !t.byType && t.hasColour && s.bv < -0.05,
+    kHow: t.byType ? 'its spectral type' : 'its colour', lum: Number(s.lumSun.toPrecision(3)), ly: Number((s.distPc * LY_PER_PC).toPrecision(4)),
+    type: tidySpect(s.spect) || spect.type, rgb: (t.hasColour ? tint(s.bv) : [236, 231, 220]).join(','), con: s.constellation,
+  });
+}
+// Proxima Centauri has no Henry Draper number, so it is not in the size catalogue: its width is the VLTI measurement of
+// Ségransan and others (2003, A&A 397, L5, table 2, Gl 551): 0.145 ± 0.011 Suns, from an angular diameter of 1.044 ± 0.08 mas.
+const proxima = pageStars().find((s) => s.slug === 'proxima-centauri');
+if (proxima) addStar(proxima, 0.145, 'm', 0.011);
+list.sort((a, b) => a.name.localeCompare(b.name, 'en-GB'));
+const all = [sun, ...list];
+---
+<Reading title="Compare two stars" path="/stars/compare" description={`Put any two of ${all.length} named stars side by side: how wide each is, how hot, how much light it gives out and how far away it is, drawn to scale.`}>
+  <header class="cmp-head">
+    <p class="label"><a href="/stars">Meet a star</a> · Compare two stars</p>
+    <h1>Compare two stars</h1>
+    <p class="lead">Choose two. Each is drawn to the same scale, so the width you see is the width it has. When one dwarfs the other, switch to the log scale to see both at once.</p>
+  </header>
+
+  <form class="cmp-pick" data-form onsubmit="return false" aria-label="Choose two stars">
+    <label class="f"><span>First star</span><select name="a">{all.map((e) => <option value={e.id}>{e.name}</option>)}</select></label>
+    <button type="button" class="swap" data-swap aria-label="Swap the two stars">Swap</button>
+    <label class="f"><span>Second star</span><select name="b">{all.map((e) => <option value={e.id}>{e.name}</option>)}</select></label>
+    <fieldset class="scale"><legend>Scale</legend>
+      <label><input type="radio" name="scale" value="true" checked /> <span>True proportion</span></label>
+      <label><input type="radio" name="scale" value="log" /> <span>Log scale</span></label>
+    </fieldset>
+  </form>
+
+  <figure class="cmp-stage" data-stage>
+    <svg viewBox="0 0 800 340" role="img" aria-labelledby="stage-t" preserveAspectRatio="xMidYMid meet">
+      <title id="stage-t" data-title>Two stars drawn side by side</title>
+      <line x1="20" y1="170" x2="780" y2="170" class="axis" />
+      <circle data-disc="a" cx="200" cy="170" r="60" />
+      <circle data-disc="b" cx="600" cy="170" r="60" />
+    </svg>
+    <figcaption class="names">
+      <div><b data-name="a"></b><span data-sub="a"></span></div>
+      <div><b data-name="b"></b><span data-sub="b"></span></div>
+    </figcaption>
+    <p class="verdict" data-verdict role="status" aria-live="polite"></p>
+    <p class="scalenote" data-scalenote></p>
+  </figure>
+
+  <div class="cmp-wrap">
+    <table class="cmp" data-table>
+      <caption class="vh">The two stars in numbers</caption>
+      <thead><tr><th scope="col"><span class="vh">Quantity</span></th><th scope="col" data-h="a"></th><th scope="col" data-h="b"></th><th scope="col">Second against first</th></tr></thead>
+      <tbody>
+        <tr data-row="width"><th scope="row">Width</th><td data-c="a"></td><td data-c="b"></td><td data-c="x"></td></tr>
+        <tr data-row="km"><th scope="row">Width in kilometres</th><td data-c="a"></td><td data-c="b"></td><td data-c="x"></td></tr>
+        <tr data-row="temp"><th scope="row">Surface temperature</th><td data-c="a"></td><td data-c="b"></td><td data-c="x"></td></tr>
+        <tr data-row="lum"><th scope="row">Visible light given out</th><td data-c="a"></td><td data-c="b"></td><td data-c="x"></td></tr>
+        <tr data-row="type"><th scope="row">Spectral type</th><td data-c="a"></td><td data-c="b"></td><td data-c="x"></td></tr>
+        <tr data-row="dist"><th scope="row">Distance from us</th><td data-c="a"></td><td data-c="b"></td><td data-c="x"></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="cmp-links"><a data-link="a"></a> <a data-link="b"></a></p>
+
+  <noscript><p class="cmp-note">This page needs JavaScript to draw the two stars. <a href="/stars/table">Every star in a table</a> lists the same figures without it.</p></noscript>
+  <p class="cmp-note">Width is the star's measured or estimated angular size in our sky times its distance (JMMC Measured Stellar Diameters Catalogue, or its Stellar Diameters Catalogue v2 where marked “estimated”). The Sun is 1,391,400 km across. Temperature is read from the star's spectral type, or worked out from its colour, so it is a guide and not a measurement; the Sun's is NASA's effective temperature. Visible light given out is in Suns and leaves out the infrared and ultraviolet, so a cool star such as Mira or Proxima gives out far more in total than its row shows. Proxima Centauri's width is the interferometer measurement of Ségransan and others (2003, Astronomy and Astrophysics 397, L5): 0.145 ± 0.011 Suns. Distances are in light years: the Hipparcos figure, or a modern one for the well-known stars. Mass and lifetime are not shown: the star file this page uses does not hold them, and a figure worked out for each star would be a guess. The discs are flat circles in each star's colour as seen from here; the real surfaces are not so even.</p>
+  <script type="application/json" id="cmp-data" set:html={JSON.stringify(all)}></script>
+</Reading>
+
+<script>
+  import { SUN_WIDTH_KM } from '../../lib/sun';
+  interface E { id: string; name: string; href: string; r: number; how: 'm' | 'e' | 'sun'; rUnc?: number; k: number; kOver: boolean; kHow: string; lum: number; ly: number; type: string; rgb: string; con: string }
+  const data: E[] = JSON.parse(document.getElementById('cmp-data')!.textContent!);
+  const by = new Map(data.map((e) => [e.id, e]));
+  const form = document.querySelector<HTMLFormElement>('[data-form]')!;
+  const sel = (n: string) => form.elements.namedItem(n) as HTMLSelectElement;
+  const nf = (n: number, d = 0) => n.toLocaleString('en-GB', { maximumFractionDigits: d });
+  const sig = (n: number, s = 3) => nf(Number(n.toPrecision(s)), 6);
+  const $ = <T extends Element = HTMLElement>(q: string) => document.querySelector<T>(q)!;
+  const width = (e: E) => e.r >= 100 ? nf(Math.round(e.r / 10) * 10) : e.r >= 10 ? nf(Math.round(e.r)) : sig(e.r, 2);
+  const nm = (e: E) => (e.id === 'sun' ? 'the Sun' : e.name);
+  const suns = (e: E) => e.id === 'sun' ? '1 Sun' : e.rUnc ? `${e.r} ± ${e.rUnc} Suns` : `${width(e)} Suns`;
+  const sunsL = (l: number) => l >= 0.995 && l < 1.005 ? '1 Sun' : `${lum(l)} Suns`;
+  const km = (e: E) => { const m = e.r * SUN_WIDTH_KM / 1e6; return m >= 100 ? `${nf(Math.round(m))} million` : `${sig(m, 3)} million`; };
+  const lum = (l: number) => l >= 100 ? nf(Math.round(l)) : l >= 1 ? sig(l, 3) : sig(l, 2);
+  const dist = (e: E) => e.id === 'sun' ? '8 min 19 s of light' : `${e.ly < 10 ? sig(e.ly, 3) : e.ly < 1000 ? nf(Math.round(e.ly)) : nf(Math.round(e.ly / 10) * 10)} light years`;
+  const times = (x: number) => x >= 0.95 && x < 1.05 ? 'about the same' : x >= 100 ? `${nf(Math.round(x / 10) * 10)} times` : x >= 10 ? `${nf(Math.round(x))} times` : x >= 1 ? `${sig(x, 2)} times` : x >= 0.01 ? `${sig(x * 100, 2)} per cent` : `1 in ${nf(Number((1 / x).toPrecision(2)))}`;
+  const timesAbove = (x: number) => x >= 0.95 && x < 1.05 ? 'about the same' : x >= 1 ? times(x) : `${times(x)} of it`;
+  // how a disc is drawn: true proportion (the larger fills the stage, the smaller is a dot when it is tiny) or a log scale
+  const MAXD = 300, MIN = 5;
+  function diameters(a: E, b: E, log: boolean): [number, number] {
+    if (log) { const f = (r: number) => 28 + 272 * (Math.log10(r) + 1.5) / 4.5; return [f(a.r), f(b.r)]; }
+    const big = Math.max(a.r, b.r); return [MAXD * a.r / big, MAXD * b.r / big];
+  }
+  function draw(): void {
+    const a = by.get(sel('a').value) ?? data[0], b = by.get(sel('b').value) ?? data[0];
+    const log = (form.elements.namedItem('scale') as RadioNodeList).value === 'log';
+    const [da, db] = diameters(a, b, log);
+    for (const [k, e, d, cx] of [['a', a, da, 200], ['b', b, db, 600]] as const) {
+      const c = document.querySelector<SVGCircleElement>(`[data-disc="${k}"]`)!;
+      c.setAttribute('r', String(Math.max(d / 2, MIN / 2))); c.setAttribute('cx', String(cx)); c.setAttribute('fill', `rgb(${e.rgb})`);
+      $(`[data-name="${k}"]`).textContent = e.name;
+      $(`[data-sub="${k}"]`).textContent = `${e.type}${e.con ? ` · ${e.con}` : ''}`;
+      $(`[data-h="${k}"]`).textContent = e.name;
+      const link = $<HTMLAnchorElement>(`[data-link="${k}"]`); link.href = e.href; link.textContent = `${e.name}: the full page`;
+    }
+    $('[data-title]').textContent = `${nm(a)} and ${nm(b)} drawn ${log ? 'on a log scale' : 'to the same scale'}`;
+    const ratio = b.r / a.r;
+    const hi = ratio >= 1 ? b : a, lo = ratio >= 1 ? a : b, rr = ratio >= 1 ? ratio : 1 / ratio;
+    const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+    $('[data-verdict]').textContent = a.id === b.id ? 'The same star twice: pick a different one to compare.' : rr < 1.05 ? 'The two are about the same width.' : `${cap(nm(hi))} is ${times(rr)} as wide as ${nm(lo)}.`;
+    const tiny = Math.min(da, db) < MIN;
+    $('[data-scalenote]').textContent = log ? 'Log scale: every tenfold step in width adds the same distance on screen, so the discs are not to proportion. The first line above gives the true ratio.'
+      : tiny ? `True proportion: the smaller star would be ${(Math.min(da, db)).toFixed(2)} px wide, so it is shown as a dot. Switch to the log scale to see it as a disc.` : 'True proportion: both discs are drawn to the same scale.';
+    const row = (n: string, va: string, vb: string, x: string) => { const r = document.querySelector(`[data-row="${n}"]`)!; r.querySelector('[data-c="a"]')!.innerHTML = va; r.querySelector('[data-c="b"]')!.innerHTML = vb; r.querySelector('[data-c="x"]')!.textContent = x; };
+    const how = (e: E) => e.how === 'e' ? ' <small>estimated</small>' : e.how === 'm' ? ' <small>measured</small>' : '';
+    const tmp = (e: E) => `${e.kOver ? 'Over ' : ''}${nf(e.k)} K <small>${e.kHow}</small>`;
+    row('width', `${suns(a)}${how(a)}`, `${suns(b)}${how(b)}`, timesAbove(ratio));
+    row('km', km(a), km(b), '');
+    row('temp', tmp(a), tmp(b), b.kOver || a.kOver ? '' : timesAbove(b.k / a.k));
+    row('lum', sunsL(a.lum), sunsL(b.lum), timesAbove(b.lum / a.lum));
+    row('type', a.type, b.type, '');
+    row('dist', dist(a), dist(b), '');
+    const u = new URLSearchParams(); u.set('a', a.id); u.set('b', b.id); if (log) u.set('scale', 'log');
+    history.replaceState(null, '', `${location.pathname}?${u}`);
+  }
+  const p = new URLSearchParams(location.search);
+  sel('a').value = by.has(p.get('a') ?? '') ? p.get('a')! : 'sun';
+  sel('b').value = by.has(p.get('b') ?? '') ? p.get('b')! : (by.has('sirius') ? 'sirius' : data[1].id);
+  if (p.get('scale') === 'log') (form.querySelector('input[value="log"]') as HTMLInputElement).checked = true;
+  form.addEventListener('input', draw);
+  document.querySelector('[data-swap]')!.addEventListener('click', () => { const t = sel('a').value; sel('a').value = sel('b').value; sel('b').value = t; draw(); });
+  draw();
+</script>
+
+<style>
+  .cmp-head { max-width: 52rem; margin-bottom: clamp(20px, 3vw, 32px); }
+  .cmp-head h1 { font: 300 clamp(1.8rem, 3.2vw, 2.6rem)/1.1 var(--r-serif); margin: 0 0 .9rem; text-wrap: balance; }
+  .cmp-head .lead { font: 300 clamp(1.08rem, 1rem + .3vw, 1.25rem)/1.55 var(--r-serif); color: var(--ink-soft); margin: 0; }
+  .cmp-pick { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: end; padding: 14px 0 18px; border-top: 1px solid var(--rule); }
+  .f { display: grid; gap: 5px; font: 400 .8125rem/1 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+  .f select { font: 400 1rem/1.2 var(--r-serif); color: var(--ink); background: transparent; border: 1px solid var(--rule); border-radius: 3px; padding: 9px 10px; min-height: 44px; min-width: 15rem; letter-spacing: 0; text-transform: none; }
+  .f select option { background: #0e1018; color: var(--ink); }
+  .swap { font: 400 .8125rem/1 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); background: none; border: 0; border-bottom: 1px solid rgba(255,179,71,.5); padding: 12px 0 8px; cursor: pointer; min-height: 44px; }
+  .scale { border: 0; padding: 0; margin: 0 0 0 auto; display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; }
+  .scale legend { float: left; margin-right: 14px; padding: 0; font: 400 .8125rem/44px var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+  .scale label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font: 400 1rem/1.2 var(--r-serif); color: var(--ink-soft); }
+  .scale input { width: 20px; height: 20px; accent-color: var(--accent); }
+  .cmp-stage { margin: 0; padding: clamp(12px, 2vw, 24px) 0 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); background: #05060a; }
+  .cmp-stage svg { display: block; width: 100%; height: auto; max-height: 60vh; }
+  .cmp-stage .axis { stroke: rgba(235,230,219,.16); stroke-width: 1; stroke-dasharray: 2 6; }
+  .cmp-stage circle { stroke: rgba(235,230,219,.25); stroke-width: 1; }
+  .names { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 clamp(8px, 2vw, 24px) 6px; text-align: center; }
+  .names b { display: block; font: 400 clamp(1.15rem, 1rem + .6vw, 1.5rem)/1.2 var(--r-serif); color: var(--ink); }
+  .names span { display: block; font: 400 .8125rem/1.5 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); }
+  .verdict { font: 300 clamp(1.15rem, 1rem + .6vw, 1.45rem)/1.4 var(--r-serif); color: var(--ink); text-align: center; margin: 14px 12px 4px; }
+  .scalenote { font: 400 .8125rem/1.5 var(--r-mono); letter-spacing: .04em; color: var(--ink-faint); text-align: center; margin: 0 12px 16px; }
+  .cmp-wrap { overflow-x: auto; margin-top: 22px; }
+  .cmp { width: 100%; border-collapse: collapse; font: 400 1rem/1.35 var(--r-serif); }
+  .cmp th, .cmp td { text-align: left; padding: 11px 14px 11px 0; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
+  .cmp thead th { font: 400 1rem/1.3 var(--r-serif); color: var(--ink); }
+  .cmp thead th:last-child { font: 400 .8125rem/1.3 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+  .cmp tbody th { font: 400 .8125rem/1.3 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); white-space: nowrap; }
+  .cmp td { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .cmp td:last-child { color: var(--ink-soft); }
+  .cmp :global(small) { font: 400 .8125rem/1.3 var(--r-mono); letter-spacing: .04em; color: var(--ink-faint); margin-left: .35rem; }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .cmp-links { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 14px 0 0; }
+  .cmp-links a { display: inline-flex; align-items: center; min-height: 44px; font: 400 .8125rem/1.2 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(255,179,71,.45); }
+  .cmp-note { font: 300 .95rem/1.55 var(--r-serif); color: var(--ink-faint); max-width: 46rem; margin: 1.4rem 0 0; }
+  @media (max-width: 760px) {
+    .f, .f select { width: 100%; min-width: 0; } .f { flex: 1 1 100%; } .swap { order: 3; } .scale { margin: 0; }
+    .cmp th, .cmp td { padding-right: 8px; font-size: .95rem; }
+    .cmp thead th:last-child, .cmp td:last-child { display: none; }
+    .cmp tbody th { white-space: normal; }
+  }
+</style>

@@ -29,9 +29,9 @@ predict:
       - head: "A light year is a distance, not a time."
         text: "Light travels 299,792 km every second, so in a year it covers about 9.46 million million km. Proxima Centauri's light takes four and a quarter years to arrive, which is why astronomers say it is 4.25 light years away, and why we see it as it was four and a quarter years ago."
     working:
-      - "The Sun is 1,392,700 km wide. Shrunk to 22 cm, one metre of the model stands for 6.33 million km."
-      - "One astronomical unit, 149.6 million km, becomes 23.63 m. Neptune, 30.07 au out, is about 710 m away."
-      - "Proxima Centauri is 4.2465 light years, or 268,550 au, away. That is 268,550 × 23.63 m, about 6,346 km."
+      - "The Sun is 1,391,400 km wide. Shrunk to 22 cm, one metre of the model stands for 6.32 million km."
+      - "One astronomical unit, 149.6 million km, becomes 23.65 m. Neptune, 30.07 au out, is about 710 m away."
+      - "Proxima Centauri is 4.2465 light years, or 268,550 au, away. That is 268,550 × 23.65 m, about 6,350 km."
       - "Voyager 1, 172 au from the Sun in November 2026, would be about 4 km from the football."
       - "The Milky Way, about 100,000 light years across, becomes about 149 million km, close to the real distance from the Sun to the Earth."
       - "The Andromeda galaxy, 2.5 million light years away, becomes about 3.7 billion km, 25 times that."

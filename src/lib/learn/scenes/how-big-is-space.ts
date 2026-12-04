@@ -5,6 +5,7 @@
  */
 import { type Scene, INK, SOFT, FAINT, ACCENT, clamp, ease, label as stageLabel, stars, nf } from '../stage';
 import { photoScene, sun, dot, ring, line } from '../kit';
+import { SUN_WIDTH_KM } from '../../sun';
 
 /** Phone text floor: nothing is drawn under 13 px on a narrow canvas. */
 const label: typeof stageLabel = (ctx, text, x, y, o = {}) => {
@@ -18,7 +19,7 @@ const label: typeof stageLabel = (ctx, text, x, y, o = {}) => {
 };
 
 const backdrop = stars(110, 3);
-const SUN_KM = 1_392_700, AU_KM = 149_597_871, LIGHT_KM_S = 299_792.458;
+const SUN_KM = SUN_WIDTH_KM, AU_KM = 149_597_871, LIGHT_KM_S = 299_792.458;
 const BALL_M = 0.22, M_PER_AU = (AU_KM / SUN_KM) * BALL_M;      // 23.6 m
 const PLANETS: [string, number, number][] = [                     // name, distance in au, width in km
   ['Mercury', 0.387, 4879], ['Venus', 0.723, 12104], ['Earth', 1, 12742], ['Mars', 1.524, 6779],
@@ -87,7 +88,7 @@ const planetsScene: Scene = {
     const view = 70 * Math.pow(1600 / 70, k);                     // metres across the shorter side
     const pxPerM = (s * 0.94) / view;
     pitch(ctx, cx, cy, pxPerM, clamp(1.2 - k * 0.6));
-    const shown: [string, string, string][] = [['Earth', 'a peppercorn', '24 m'], ['Jupiter', 'a large marble', '120 m'], ['Neptune', 'a pea', '710 m']];
+    const shown: [string, string, string][] = [['Earth', 'a peppercorn', '24 m'], ['Jupiter', 'a large marble', '123 m'], ['Neptune', 'a pea', '710 m']];
     shown.forEach(([name, what, far], i) => {
       const au = PLANETS.find((p) => p[0] === name)![1], r = au * M_PER_AU * pxPerM;
       if (r < 10) return;
@@ -106,7 +107,7 @@ const planetsScene: Scene = {
 
 // ---- 2b. the Moon, 6 cm from the Earth
 const EARTH_KM = 12_742, MOON_KM = 3_474, MOON_DIST_KM = 384_400;
-const KM_PER_M = SUN_KM / BALL_M;                                 // 6.33 million km to the metre
+const KM_PER_M = SUN_KM / BALL_M;                                 // 6.32 million km to the metre
 const moonScene: Scene = {
   caption: 'The Earth and the Moon on the football scale, with a ruler in centimetres. The Earth is a grain 2 mm wide and the Moon a speck about half a millimetre wide, 6 cm away. Every place people have visited in person is in the gap between them.',
   stillAt: 3,

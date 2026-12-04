@@ -1,4 +1,5 @@
 import { sheet, head, type Cell } from '../record';
+import { SUN_WIDTH_KM } from '../sun';
 import SIZES from '../../data/star-sizes.json';
 import DISTANCES from '../../data/star-distances.json';
 import { STAR_STORIES } from '../../data/star-stories';
@@ -163,6 +164,23 @@ const esc = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 const BAYER = /^(Alpha|Beta|Gamma|Delta|Epsilon|Zeta|Eta|Theta|Iota|Kappa|Lambda|Mu|Nu|Xi|Omicron|Pi|Rho|Sigma|Tau|Upsilon|Phi|Chi|Psi|Omega)\b/;
 
 /**
+ * A star's surface temperature as its page states it. For hot stars colour is a poor thermometer, and dust on the way
+ * reddens it, so where the catalogue's type can be trusted and is O or B, or is hotter than the colour, the type gives
+ * the temperature; a colour bluer than the type allows cannot be dust, so there the colour's own figure stands.
+ * `byType` is the figure from the type (or null), `kelvin` the one from colour (0 with no colour).
+ */
+export function surfaceTemperature(star: Star) {
+  const hasColour = star.bv !== null && star.bv !== undefined && !Number.isNaN(star.bv);
+  const kelvin = hasColour ? Math.round(temperature(star.bv) / 100) * 100 : 0;
+  const { trusted, fromColour } = reading(star.spect, star.bv, star.distPc);
+  const given = (star.spect ?? '').trim().replace(/^sd/, ''), at = ORDER.indexOf(given[0]?.toUpperCase() ?? '');
+  const fromType = trusted && (at <= 1 || !hasColour || classOfColour(star.bv) > at) ? typeTemperature(star.spect) : null;
+  const byType = fromType !== null && (!hasColour || kelvin <= fromType) ? fromType : null;
+  const typeK = byType ? Number(byType.toPrecision(2)) : 0, reddened = byType !== null && hasColour && kelvin < typeK * 0.8 && classOfColour(star.bv) > at;
+  return { hasColour, kelvin, byType, typeK, reddened, fromColour };
+}
+
+/**
  * A star's whole page, as the words and marks that go inside its <article>. The pages built ahead
  * of time and the shared page for catalogue stars both use this, so every star is described the same way.
  */
@@ -171,15 +189,8 @@ export function starPage(star: PageStar): { html: string; title: string; descrip
   // the nearest star is given to the hundredth, the figure the lesson and the 3D view use
   const lyText = star.slug === 'proxima-centauri' ? ly.toFixed(2) : round2(ly);
   const hasColour = star.bv !== null && star.bv !== undefined && !Number.isNaN(star.bv);
-  const kelvin = hasColour ? Math.round(temperature(star.bv) / 100) * 100 : 0, rgb = (hasColour ? tint(star.bv) : [236, 231, 220]).join(',');
-  const { colour, stage, type: spect, trusted, fromColour } = reading(star.spect, star.bv, star.distPc), modern = MODERN[star.slug];
-  // For hot stars colour is a poor thermometer, and dust on the way reddens it, so where the catalogue's
-  // type can be trusted and is O or B, or is hotter than the colour, the type gives the temperature.
-  const given = (star.spect ?? '').trim().replace(/^sd/, ''), at = ORDER.indexOf(given[0]?.toUpperCase() ?? '');
-  const fromType = trusted && (at <= 1 || !hasColour || classOfColour(star.bv) > at) ? typeTemperature(star.spect) : null;
-  // a colour bluer than the type allows cannot be dust, so there the colour's own figure stands
-  const byType = fromType !== null && (!hasColour || kelvin <= fromType) ? fromType : null;
-  const typeK = byType ? Number(byType.toPrecision(2)) : 0, reddened = byType !== null && hasColour && kelvin < typeK * 0.8 && classOfColour(star.bv) > at;
+  const { kelvin, byType, typeK, reddened, fromColour } = surfaceTemperature(star), rgb = (hasColour ? tint(star.bv) : [236, 231, 220]).join(',');
+  const { colour, stage, type: spect } = reading(star.spect, star.bv, star.distPc), modern = MODERN[star.slug];
   const doubt = modern?.note ?? DISTANCE_NOTES[star.slug] ?? distanceNote(star.distPc);
   const rank = star.rank ?? star.index + 1, byEye = star.appMag <= 6.5, onChart = star.appMag < 4.5, lum = star.lumSun, n = esc(star.name);
   const unnamed = !star.proper && !star.catalogue && !star.hip && !star.hd, called = unnamed ? 'This star' : n, it = unnamed ? 'this star' : n;
@@ -207,9 +218,9 @@ export function starPage(star: PageStar): { html: string; title: string; descrip
     : hasColour
       ? { key: 'temperature', label: 'Temperature', value: star.bv < -0.05 ? `Over ${nf(Math.floor(kelvin / 1000) * 1000)}` : nf(kelvin), unit: 'K, roughly', note: 'At the surface, from its colour. The Sun’s is 5,772 K.' }
       : null;
-  // its true size: the angle it fills in our sky, measured or estimated, times its distance (Sun = 1,392,700 km across)
+  // its true size: the angle it fills in our sky, measured or estimated, times its distance (Sun = 1,391,400 km across)
   const ang = star.proper && star.hd ? SIZE[String(star.hd)] : undefined;
-  const suns = ang ? (ang[0] / 1000 / 206264.806) * star.distPc * 3.0857e13 / 1.3927e6 : 0;
+  const suns = ang ? (ang[0] / 1000 / 206264.806) * star.distPc * 3.0857e13 / SUN_WIDTH_KM : 0;
   const reach = (au: number) => au > 5.2 ? 'beyond Jupiter' : au > 1.52 ? 'beyond Mars' : au > 1 ? 'beyond the Earth' : au > 0.72 ? 'beyond Venus' : au > 0.39 ? 'beyond Mercury' : `${Math.round((au / 0.387) * 100)} per cent of the way to Mercury`;
   const sizeWord = (x: number) => x >= 100 ? nf(Math.round(x / 10) * 10) : x >= 10 ? nf(Math.round(x)) : x.toFixed(1);
   const sizeCell: Cell | null = ang ? { key: 'size', label: 'Size', value: sizeWord(suns), unit: (suns >= 0.95 && suns < 1.05 ? 'Sun across' : 'Suns across') + (ang[1] === 'e' ? ', roughly' : ''), note: `${ang[1] === 'm' ? 'From its measured' : 'From its estimated'} size in our sky and its distance.${suns >= 100 ? ` Put in place of the Sun, its surface would reach ${reach(suns / 2 * 0.00465)}.` : ''}` } : null;
