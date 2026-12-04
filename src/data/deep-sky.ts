@@ -207,9 +207,9 @@ export const DEEP_SKY: DeepSky[] = [
       },
     ],
     photo: {
-      src: '/img/learn/lmc-spitzer-infrared.jpg', width: 1100, height: 1100,
-      alt: 'A mottled glow of blue stars along a central bar, ringed by red and orange clouds of dust, on black.',
-      caption: '<b>A picture from an infrared telescope, with the colours chosen.</b> About a third of the galaxy, seen by the Spitzer Space Telescope. Blue is starlight from older stars; the red and orange clouds are dust warmed by young stars. Credit: NASA/JPL-Caltech/M. Meixner (STScI) and the SAGE Legacy Team. Used under NASA’s image use policy.',
+      src: '/img/learn/lmc-vista-eso.jpg', width: 1100, height: 1229,
+      alt: 'A mottled glow of old stars along a central bar, with arms of fainter stars and clouds spreading out on a black background.',
+      caption: '<b>A picture from an infrared telescope, with the colours chosen.</b> The Large Magellanic Cloud and its surroundings, seen by the VISTA survey telescope in infrared light. Credit: ESO/VMC Survey, CC BY 4.0, cut down in size.',
     },
     photo2: {
       src: '/img/learn/supernova-1987a-hubble.jpg', width: 1100, height: 1100,
@@ -221,8 +221,8 @@ export const DEEP_SKY: DeepSky[] = [
     lessons: ['supernovae', 'kinds-of-galaxy'],
     sources: [
       { label: 'NASA, Swift surveys of the Magellanic Clouds', url: 'https://svs.gsfc.nasa.gov/11293' },
-      { label: 'NASA Spitzer, Large Magellanic Cloud in the Infrared (ssc2006-17a1)', url: 'https://www.spitzer.caltech.edu/image/ssc2006-17a1-large-magellanic-cloud-in-the-infrared' },
-      { label: 'Wikipedia, Large Magellanic Cloud and Dorado (for the constellations)', url: 'https://en.wikipedia.org/wiki/Large_Magellanic_Cloud' },
+      { label: 'ESO, The Large Magellanic Cloud revealed by VISTA (eso1914a; lists the constellation as Mensa)', url: 'https://www.eso.org/public/images/eso1914a/' },
+      { label: 'IAU, the 88 constellations and their boundaries (Delporte 1930)', url: 'https://www.iau.org/public/themes/constellations/' },
       { label: 'NASA Science, Large Magellanic Cloud', url: 'https://science.nasa.gov/universe/galaxies/large-magellanic-cloud/' },
       { label: 'McConnachie 2012, Astronomical Journal 144, 4', url: 'https://ui.adsabs.harvard.edu/abs/2012AJ....144....4M' },
     ],
