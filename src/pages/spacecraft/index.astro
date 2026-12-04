@@ -1,0 +1,41 @@
+---
+// The spacecraft that explored the Solar System, one page each, newest launch last. Every page is written from the
+// mission's own NASA pages.
+import Reading from '../../layouts/Reading.astro';
+import { CRAFT } from '../../data/spacecraft';
+const list = [...CRAFT].sort((a, b) => a.launched.localeCompare(b.launched));
+const when = (iso: string) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<Reading title="Spacecraft" path="/spacecraft" description="The spacecraft that explored the Solar System: when each was launched, where it went, what it found and what became of it.">
+  <header class="reading-head">
+    <p class="label">Spacecraft</p>
+    <h1>The spacecraft that went to look</h1>
+    <p class="lead">Every close picture of a planet or a moon beyond the Earth was taken by a machine that someone built and sent. Here are some of them: what each was for, what it found, and where it is now.</p>
+  </header>
+  <section class="row">
+    <div class="hang"><h2>In order of launch</h2></div>
+    <div class="prose">
+      <ol class="craft-list">
+        {list.map((c) => (
+          <li>
+            <h3><a href={`/spacecraft/${c.id}`}>{c.name}</a></h3>
+            <p class="cl-meta">Launched {when(c.launched)} · {c.to} · {c.status === 'active' ? 'still travelling' : `ended ${c.asOf}`}</p>
+            <p>{c.lead}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="cl-note">For the whole story of how we sent them, see the lesson on <a href="/learn/robot-explorers">robot explorers</a>, and for the dates of the others, <a href="/discovery">Discovery</a>.</p>
+    </div>
+  </section>
+</Reading>
+
+<style>
+  .craft-list { list-style: none; margin: 0; padding: 0; }
+  .craft-list li { border-top: 1px solid var(--rule); padding: 1rem 0 1.1rem; }
+  .craft-list li:last-child { border-bottom: 1px solid var(--rule); }
+  .craft-list h3 { font-size: 1.35rem; margin: 0 0 .25rem; }
+  .craft-list h3 a { color: var(--ink); text-decoration-color: rgba(233,196,138,.5); text-underline-offset: .18em; }
+  .craft-list p { margin: 0 0 .35rem; max-width: 40rem; }
+  .craft-list .cl-meta { font: 400 .8125rem/1.5 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+  .cl-note { margin-top: 1.4rem; max-width: 40rem; color: var(--ink-soft); }
+</style>
