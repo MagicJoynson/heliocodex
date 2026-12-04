@@ -1,0 +1,54 @@
+---
+// One page for each telescope in src/data/spacecraft.ts: a data sheet, a picture, a short account of what it was for,
+// what it found and where it is now, and the pages every statement comes from.
+import Reading from '../../layouts/Reading.astro';
+import { SCOPES } from '../../data/telescopes';
+import { sheet, head } from '../../lib/record';
+import '../../styles/record.css';
+
+export function getStaticPaths() {
+  return SCOPES.map((c) => ({ params: { id: c.id } }));
+}
+const { id } = Astro.params as { id: string };
+const c = SCOPES.find((x) => x.id === id)!;
+const crumbs: [string, string][] = [['Telescopes', '/telescopes']];
+const headHtml = head({ crumbs, name: c.name, kind: c.kind, lead: c.lead });
+const lead = c.picture;
+const desc = c.lead.slice(0, 158);
+---
+<Reading title={c.name} path={`/telescopes/${c.id}`} description={desc}>
+  <article class="rec craft-record">
+    <Fragment set:html={headHtml} />
+    <section class:list={['rec-top', { 'no-pic': !lead }]}>
+      {lead && (
+        <figure class:list={['rec-pic', { tall: lead.height > lead.width * 1.25 }]}>
+          <img src={lead.src} alt={lead.alt} width={lead.width} height={lead.height} />
+          <figcaption set:html={lead.caption} />
+        </figure>
+      )}
+      <div>
+        <Fragment set:html={sheet(c.cells)} />
+        <p class="rec-go">
+          {c.more.map(([label, href]) => <a href={href}>{label}</a>)}
+        </p>
+      </div>
+    </section>
+    {c.chapters.map((ch) => (
+      <section class="row">
+        <div class="hang"><h2>{ch.title}</h2></div>
+        <div class="prose">{ch.paras.map((t) => <p>{t}</p>)}</div>
+      </section>
+    ))}
+    <section class="row small">
+      <div class="hang"><h2>Where this comes from</h2></div>
+      <div class="prose">
+        <p>{c.sources.map((s, i) => <>{i > 0 && '; '}<a href={s.url} rel="noopener">{s.label}</a></>)}. {c.status === 'active' ? `What it is doing now is as the source said on ${c.asOf}.` : ''}{lead ? ' The picture is credited under it and listed on the ' : ' Credits for the pictures on this site are on the '}<a href="/sources">sources page</a>.</p>
+      </div>
+    </section>
+  </article>
+</Reading>
+
+<style is:global>
+  .rec-sheet dd b { white-space: normal; overflow-wrap: anywhere; }
+  .rec-go a { display: inline-flex; align-items: center; min-height: 44px; padding-bottom: 0; }
+</style>

@@ -1,0 +1,41 @@
+---
+// The spacecraft that explored the Solar System, one page each, newest launch last. Every page is written from the
+// operator's own pages.
+import Reading from '../../layouts/Reading.astro';
+import { SCOPES } from '../../data/telescopes';
+const list = [...SCOPES].sort((a, b) => a.launched.localeCompare(b.launched));
+const when = (iso: string) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<Reading title="Telescopes" path="/telescopes" description="The great telescopes: Hubble, Webb, Chandra, Gaia and the Vera C. Rubin Observatory. What each sees, what it found and where it is now.">
+  <header class="reading-head">
+    <p class="label">Telescopes</p>
+    <h1>The telescopes that went to look</h1>
+    <p class="lead">Most of what we know about the Universe beyond the Solar System came through a few great telescopes. Here are some: what each sees, what it found, and where it is now.</p>
+  </header>
+  <section class="row">
+    <div class="hang"><h2>In order of first light</h2></div>
+    <div class="prose">
+      <ol class="craft-list">
+        {list.map((c) => (
+          <li>
+            <h3><a href={`/telescopes/${c.id}`}>{c.name}</a></h3>
+            <p class="cl-meta">{c.began ?? 'Launched'} {when(c.launched)} · {c.to} · {c.status === 'active' ? `last reported ${c.asOf}` : `ended ${c.asOf}`}</p>
+            <p>{c.lead}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="cl-note">For the spacecraft that visited other worlds, see <a href="/spacecraft">Spacecraft</a>; for how telescopes work, the lesson on <a href="/learn/telescopes-in-space">telescopes in space</a>; and for the dates and sizes, <a href="/discovery">Discovery</a>.</p>
+    </div>
+  </section>
+</Reading>
+
+<style>
+  .craft-list { list-style: none; margin: 0; padding: 0; }
+  .craft-list li { border-top: 1px solid var(--rule); padding: 1rem 0 1.1rem; }
+  .craft-list li:last-child { border-bottom: 1px solid var(--rule); }
+  .craft-list h3 { font-size: 1.35rem; margin: 0 0 .25rem; }
+  .craft-list h3 a { color: var(--ink); text-decoration-color: rgba(233,196,138,.5); text-underline-offset: .18em; }
+  .craft-list p { margin: 0 0 .35rem; max-width: 40rem; }
+  .craft-list .cl-meta { font: 400 .8125rem/1.5 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+  .cl-note { margin-top: 1.4rem; max-width: 40rem; color: var(--ink-soft); }
+</style>
