@@ -80,7 +80,7 @@ const orbitOptions = orbitIds.map((id) => [id, id === 'sun' ? 'The Sun' : tidy(n
 
   <div class="cat-wrap">
     <table class="cat" data-table>
-      <thead><tr><th scope="col">World</th><th scope="col">Kind</th><th scope="col">Goes round</th><th scope="col" class="n">Width</th><th scope="col" class="n">Distance from the Sun</th><th scope="col" class="n">Found</th><th scope="col"><span class="vh">Links</span></th></tr></thead>
+      <thead><tr><th scope="col" data-sort="name">World</th><th scope="col">Kind</th><th scope="col">Goes round</th><th scope="col" class="n" data-sort="size,small" data-dir="descending,ascending">Width</th><th scope="col" class="n" data-sort="near,far">Distance from the Sun</th><th scope="col" class="n" data-sort="old,new">Found</th><th scope="col"><span class="vh">Links</span></th></tr></thead>
       <tbody>
         {rows.map((r) => (
           <tr data-name={r.name.toLowerCase()} data-kind={r.clsKey} data-orbits={r.parentId} data-d={r.d} data-au={r.au} data-year={r.year ?? (ANCIENT.has(r.id) ? -3000 : '')} data-photo={r.photo ? '1' : '0'}>
@@ -140,6 +140,16 @@ const orbitOptions = orbitIds.map((id) => [id, id === 'sun' ? 'The Sun' : tidy(n
         history.replaceState(null, '', location.pathname + (u.size ? `?${u}` : ''));
       }
     }
+    // the column headings sort the table: press once for one way, again for the other. They set the same menu as above.
+    const heads = [...document.querySelectorAll<HTMLTableCellElement>('th[data-sort]')];
+    for (const th of heads) {
+      const [first, second] = th.dataset.sort!.split(','), label = th.textContent!;
+      const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'th-sort'; btn.textContent = label;
+      btn.addEventListener('click', () => { const f = field('sort'); f.value = (f.value || 'size') === first && second ? second : first; apply(); markSort(); });
+      th.replaceChildren(btn);
+    }
+    function markSort(): void { const v = field('sort').value || 'size'; for (const th of heads) { const [a, b] = th.dataset.sort!.split(','); const dir = (th.dataset.dir ?? 'ascending,descending').split(','); th.setAttribute('aria-sort', v === a ? dir[0] : v === b ? dir[1] : 'none'); } }
+    form.addEventListener('input', markSort); form.addEventListener('change', markSort);
     const p = new URLSearchParams(location.search);
     for (const n of NAMES) { const v = p.get(n); if (v !== null) { const f = field(n); f.value = v; if (f.value !== v) f.value = ''; } }
     (field('photo') as HTMLInputElement).checked = p.get('photo') === '1';
@@ -147,7 +157,7 @@ const orbitOptions = orbitIds.map((id) => [id, id === 'sun' ? 'The Sun' : tidy(n
     form.addEventListener('input', () => apply());
     form.addEventListener('change', () => apply());
     document.querySelectorAll('[data-reset]').forEach((b) => b.addEventListener('click', () => { form.reset(); apply(); field('q').focus(); }));
-    apply(false);
+    apply(false); markSort();
   }
 </script>
 
@@ -175,6 +185,9 @@ const orbitOptions = orbitIds.map((id) => [id, id === 'sun' ? 'The Sun' : tidy(n
   .cat thead th { font: 400 .8125rem/1.3 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
   .cat .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .cat tbody th { font-weight: 400; }
+  .cat :global(.th-sort) { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; background: none; border: 0; padding: 12px 0; min-height: 44px; min-width: 44px; cursor: pointer; border-bottom: 1px solid transparent; }
+  .cat :global(.th-sort:hover), .cat :global(.th-sort:focus-visible) { color: var(--accent); border-bottom-color: var(--accent); }
+  .cat th[aria-sort='ascending'] :global(.th-sort)::after { content: ' ↑'; } .cat th[aria-sort='descending'] :global(.th-sort)::after { content: ' ↓'; }
   .cat tbody th a { color: var(--ink); text-decoration: none; border-bottom: 1px solid rgba(236,231,220,.3); }
   .cat tbody th a:hover, .cat tbody th a:focus-visible { color: var(--accent); border-bottom-color: var(--accent); }
   .cat td { color: var(--ink-soft); }

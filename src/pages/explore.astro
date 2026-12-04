@@ -93,6 +93,9 @@ import { groups } from '../lib/nav';
       <noscript><p class="nope-ns">The 3D view needs JavaScript. <a href="/explore/list">The whole journey is available as a plain list</a>. Everything else is on the <a href="/learn">Learn</a>, <a href="/worlds">Solar System</a>, <a href="/sky">Sky</a> and <a href="/atlas">Atlas</a> pages.</p></noscript>
     </section>
 
+    <!-- where you are, as a path: Milky Way / Solar System / Jupiter. Each part flies there -->
+    <nav class="crumbs" id="crumbs" aria-label="Where you are" inert></nav>
+
     <!-- Back: the place you were at before (the only part of the old place panel that is kept) -->
     <button type="button" class="back-chip" id="step-back" disabled title="Back to the place you were at before (B)" inert><span aria-hidden="true">←</span> <span id="back-name">Back</span></button>
 
@@ -521,7 +524,7 @@ import { groups } from '../lib/nav';
             if (!body.classList.contains('touring') && wentDirect) world.setFree(true);
             $('controls').removeAttribute('inert');
             $('step-back').removeAttribute('inert'); refreshBack();
-            $('scale').removeAttribute('inert');
+            $('scale').removeAttribute('inert'); $('crumbs').removeAttribute('inert');
             $('threshold').setAttribute('inert', '');
             $('said').textContent = `The 3D view is ready, at ${world.focus.name}. The controls are at the end of the page. Press M for the guide.`;
             if (!prefs.coached) { $('coach').hidden = false; body.classList.add('coaching'); }
@@ -553,7 +556,7 @@ import { groups } from '../lib/nav';
             body.classList.remove('in', 'arrived');
             document.documentElement.classList.remove('quick');
             $('controls').setAttribute('inert', '');
-            $('step-back').setAttribute('inert', '');
+            $('step-back').setAttribute('inert', ''); $('crumbs').setAttribute('inert', '');
             $('threshold').removeAttribute('inert');
           },
         });
@@ -1025,6 +1028,54 @@ import { groups } from '../lib/nav';
         }, 150);
       }
 
+      // ---- the path: where you are, one level at a time, each part a way to fly there. Worked out from how far you are from the Sun
+      // (which tells the level: Solar System, stellar neighbourhood, Milky Way, Universe) and from the place you were last sent to.
+      {
+        const nav = $('crumbs');
+        let parent = new Map<string, string>(), pname = new Map<string, string>(), ready = false;
+        import('../data/bodies/index').then(({ allBodies }) => { parent = new Map(allBodies.map((b) => [b.id, b.parent ?? ''])); pname = new Map(allBodies.map((b) => [b.id, b.name])); ready = true; }).catch(() => { ready = true; });
+        const PLANETS = ['mercury', 'venus', 'earth', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'];
+        const MW: Crumb = ['Milky Way', 'milky-way'], SS: Crumb = ['Solar System', 'solar-system'], NB: Crumb = ['Stellar neighbourhood', 'neighbourhood'], UN: Crumb = ['Universe', 'cosmic-web'];
+        type Crumb = [string, string | null];
+        const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+        let shownKey = '';
+        function path(): Crumb[] {
+          const L = Math.log10(Math.max(Math.hypot(...world.mapState().cam), 1));
+          const id = focusId || 'sun', name = cap(pname.get(id) ?? (world.focus.id === id ? world.focus.name : id));
+          const inSystem = id === 'sun' || id === 'solar-system' || PLANETS.includes(id) || (parent.has(id) && !id.startsWith('star:'));
+          if (id.startsWith('star:') && L < 18.7) return [MW, NB, [name, null]];
+          if (L >= 23.7) return [[UN[0], null]];
+          if (L >= 18.7) return [UN, [MW[0], null]];
+          if (L >= 14.5 || !inSystem) return id === 'local-group' ? [UN, [name, null]] : [MW, [NB[0], null]];
+          if (id === 'solar-system') return [MW, [SS[0], null]];
+          const chain: Crumb[] = [MW, SS];
+          const p = parent.get(id);
+          if (p && p !== 'sun') {
+            const up = parent.get(p);                       // a moon of a moon is not held, but a moon of a dwarf planet is
+            if (up && up !== 'sun') chain.push([cap(pname.get(up) ?? up), up]);
+            chain.push([cap(pname.get(p) ?? p), p]);
+          }
+          chain.push([name, null]);
+          return chain;
+        }
+        function paint(): void {
+          if (!ready) return;
+          const list = path(), key = JSON.stringify(list);
+          if (key === shownKey) return; shownKey = key;
+          nav.replaceChildren();
+          const ol = document.createElement('ol');
+          list.forEach(([label, go], i) => {
+            const li = document.createElement('li');
+            if (i === 0 && list.length > 3) li.className = 'far';
+            if (go && i < list.length - 1) { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.addEventListener('click', () => { goTo(go); ($('space') as HTMLElement).focus({ preventScroll: true }); }); li.append(b); }
+            else { const sp = document.createElement('span'); sp.textContent = label; if (i === list.length - 1) sp.setAttribute('aria-current', 'location'); li.append(sp); }
+            ol.append(li);
+          });
+          nav.append(ol);
+        }
+        setInterval(() => { if (!document.hidden && world && body.classList.contains('arrived')) paint(); }, 250);
+      }
+
       // where the Sun is, for the warm glow behind the ring
       function placeGlow() {
         if (body.classList.contains('in')) return;
@@ -1078,7 +1129,7 @@ import { groups } from '../lib/nav';
       addEventListener('blur', off);
       document.addEventListener('visibilitychange', () => { if (document.hidden) off(); });
 
-      if (params.has('low')) { body.classList.add('in', 'arrived'); $('controls').removeAttribute('inert'); $('step-back').removeAttribute('inert'); $('threshold').setAttribute('inert', ''); }
+      if (params.has('low')) { body.classList.add('in', 'arrived'); $('controls').removeAttribute('inert'); $('step-back').removeAttribute('inert'); $('crumbs').removeAttribute('inert'); $('threshold').setAttribute('inert', ''); }
     </script>
 
     <style is:global>
@@ -1231,7 +1282,7 @@ import { groups } from '../lib/nav';
       .help dd { margin: 0; font: 300 1.0625rem/1.45 var(--serif); color: var(--soft); }
       @media (max-width: 520px) { .help dl div { grid-template-columns: 1fr; gap: 2px; } }
       /* hide the controls (H): only the view is left */
-      body.ui-hidden .top, body.ui-hidden .menu, body.ui-hidden .controls, body.ui-hidden .hud, body.ui-hidden .scale, body.ui-hidden .back-chip, body.ui-hidden .gen, body.ui-hidden .hint, body.ui-hidden .pad,
+      body.ui-hidden .top, body.ui-hidden .menu, body.ui-hidden .controls, body.ui-hidden .hud, body.ui-hidden .scale, body.ui-hidden .back-chip, body.ui-hidden .crumbs, body.ui-hidden .gen, body.ui-hidden .hint, body.ui-hidden .pad,
       body.ui-hidden .coach, body.ui-hidden .tour, body.ui-hidden .aim, body.ui-hidden .eta, body.ui-hidden .margin, body.ui-hidden #margin-tab, body.ui-hidden .deep-labels, body.ui-hidden .tech { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
       .ui-show { position: fixed; z-index: 50; right: var(--gut); bottom: var(--bot); min-height: 44px; padding: 0 16px; border: 1px solid rgba(236,231,220,.2); border-radius: 999px; background: transparent; font: 400 .8125rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--soft); opacity: .4; transition: opacity .4s ease; }
       .ui-show[hidden] { display: none; }
@@ -1244,7 +1295,19 @@ import { groups } from '../lib/nav';
       body.no-centre .centre, body.tripping .centre, body.ui-hidden .centre, body.help-open .centre { opacity: 0; }
       .hint { position: fixed; z-index: 15; left: 50%; bottom: calc(var(--bot) + 66px); transform: translateX(-50%); margin: 0; padding: 10px 16px; width: max-content; max-width: min(44rem, calc(100vw - 2 * var(--gut))); text-align: center; font: 300 1rem/1.4 var(--serif); color: var(--ink); background: var(--glass); border: 1px solid var(--line); border-radius: 14px; opacity: 0; pointer-events: none; transition: opacity .8s ease; }
 
-      .back-chip { position: fixed; z-index: 20; left: var(--gut); top: calc(var(--top) + 112px); min-width: 44px; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--glass); border: 1px solid var(--line); color: var(--ink); font: 400 .8125rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; opacity: 0; pointer-events: none; transition: opacity .8s ease .4s; }
+      .crumbs { position: fixed; z-index: 19; left: var(--gut); top: calc(var(--top) + 112px); max-width: calc(100vw - 2 * var(--gut)); opacity: 0; pointer-events: none; transition: opacity .8s ease .4s; }
+      body.arrived .crumbs { opacity: 1; pointer-events: auto; }
+      .crumbs ol { display: flex; flex-wrap: wrap; align-items: center; margin: 0; padding: 0; list-style: none; font: 400 .8125rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+      .crumbs li { display: inline-flex; align-items: center; }
+      .crumbs li + li::before { content: '/'; color: var(--faint); margin: 0 .55rem; }
+      .crumbs button, .crumbs span { display: inline-flex; align-items: center; min-height: 44px; padding: 0; font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--soft); background: none; border: 0; text-shadow: 0 1px 8px #000; }
+      .crumbs span[aria-current] { color: var(--ink); }
+      .crumbs li:last-child { flex: none; } .crumbs li:not(:last-child) { min-width: 0; } .crumbs li:not(:last-child) > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      @media (max-width: 600px) { .crumbs ol { flex-wrap: nowrap; letter-spacing: .06em; } .crumbs li.far { display: none; } .crumbs li.far + li::before { content: none; } }
+      .crumbs button { cursor: pointer; border-bottom: 1px solid transparent; }
+      .crumbs button:hover, .crumbs button:focus-visible { color: var(--warm); }
+      .crumbs button:focus-visible { outline: 2px solid var(--warm); outline-offset: 3px; }
+      .back-chip { position: fixed; z-index: 20; left: var(--gut); top: calc(var(--top) + 158px); min-width: 44px; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--glass); border: 1px solid var(--line); color: var(--ink); font: 400 .8125rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; opacity: 0; pointer-events: none; transition: opacity .8s ease .4s; }
       body.arrived .back-chip { opacity: 1; pointer-events: auto; }
       .back-chip:disabled { display: none; }
       .back-chip:hover { color: var(--warm); border-color: rgba(241,201,142,.6); }
@@ -1436,10 +1499,10 @@ import { groups } from '../lib/nav';
       @media (min-width: 761px) and (max-width: 1180px) { .pad { right: calc(var(--gut) + 44px); } }
       @media (max-height: 520px) { .pad { right: calc(var(--gut) + 44px); bottom: calc(var(--bot) + 66px); height: 116px; padding: 16px 0; } }
       @media (max-width: 600px) {
-        .gen { top: calc(var(--top) + 164px); }
+        .gen { top: calc(var(--top) + 210px); }
         .eta { left: var(--gut); right: var(--gut); width: auto; margin: 0; bottom: calc(var(--dock) + 10px); }
         .eta-w { min-height: 2.6em; }
-        body:has(.back-chip:not(:disabled)) .gen { left: var(--gut); top: calc(var(--top) + 164px); }
+        body:has(.back-chip:not(:disabled)) .gen { left: var(--gut); top: calc(var(--top) + 210px); }
         .controls .pill:focus-visible { outline-offset: -4px; }
       }
 
@@ -1458,7 +1521,7 @@ import { groups } from '../lib/nav';
       .tech { display: none; } body.debug .tech { display: block; }
       .tech { position: fixed; z-index: 5; right: var(--gut); top: calc(var(--top) + 48px); margin: 0; max-width: 60vw; text-align: right; font: 400 .8125rem/1.5 var(--mono); letter-spacing: .06em; color: rgba(236,231,220,.38); pointer-events: none; }
       /* what is drawn from a model, and what was measured, for wherever you are: always shown, beside the map */
-      .gen { position: fixed; z-index: 5; top: calc(var(--top) + 112px); left: var(--gut); right: var(--gut); max-width: min(26rem, calc(100vw - 2 * var(--gut) - 48px)); margin: 0; font: 400 .9375rem/1.45 var(--serif); font-style: normal; color: var(--ink); background: rgba(8, 8, 10, .62); border-left: 2px solid rgba(241, 201, 142, .6); padding: .4rem .7rem; text-shadow: 0 1px 8px #000; pointer-events: none; }
+      .gen { position: fixed; z-index: 5; top: calc(var(--top) + 158px); left: var(--gut); right: var(--gut); max-width: min(26rem, calc(100vw - 2 * var(--gut) - 48px)); margin: 0; font: 400 .9375rem/1.45 var(--serif); font-style: normal; color: var(--ink); background: rgba(8, 8, 10, .62); border-left: 2px solid rgba(241, 201, 142, .6); padding: .4rem .7rem; text-shadow: 0 1px 8px #000; pointer-events: none; }
       .gen:empty { display: none; }
       .gen.illus { font: 500 .8125rem/1.4 var(--sans, system-ui, sans-serif); font-style: normal; color: var(--ink, #f4efe4); background: rgba(8, 6, 4, .78); border: 1px solid rgba(241, 201, 142, .55); border-radius: 6px; padding: .45rem .65rem; text-shadow: none; }
       body:not(.in) .gen, body.margin-open .gen { visibility: hidden; }
