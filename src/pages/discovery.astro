@@ -72,6 +72,7 @@ const NESTS = [{ cls: 'wide', W: 720, LX: 400, ...nest(340, 40) }, { cls: 'narro
 
   <section class="d-part" aria-labelledby="t-h">
     <h2 id="t-h">Telescopes, by the width of their main mirror</h2>
+    <p class="t-more">Read about <a href="/telescopes/hubble">Hubble</a>, <a href="/telescopes/webb">Webb</a>, <a href="/telescopes/chandra">Chandra</a>, <a href="/telescopes/gaia">Gaia</a> and the <a href="/telescopes/vera-rubin-observatory">Vera C. Rubin Observatory</a> on <a href="/telescopes">their own pages</a>.</p>
     {NESTS.map((n) => (
       <svg class:list={['t-nest', n.cls]} width={n.W} height={n.H} viewBox={`0 0 ${n.W} ${n.H}`} role="img" aria-label="The main mirrors of eight telescopes as circles to one scale, all set in the same corner.">
         <line x1="0" y1={n.S + 22} x2={n.S + 20} y2={n.S + 22} class="t-base" />
@@ -163,4 +164,6 @@ const NESTS = [{ cls: 'wide', W: 720, LX: 400, ...nest(340, 40) }, { cls: 'narro
     .p-name, .p-row.flip .p-name { left: 0; right: 0; top: 0; display: flex; justify-content: space-between; align-items: baseline; gap: .8rem; }
     .p-name small { margin: 0; }
   }
+  .t-more { max-width: 40rem; margin: 0 0 1rem; color: var(--ink-soft); }
+  .t-more a { display: inline-block; min-height: 44px; line-height: 44px; }
 </style>
