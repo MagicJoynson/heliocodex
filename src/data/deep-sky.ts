@@ -42,7 +42,6 @@ export const DEEP_SKY: DeepSky[] = [
       { key: 'size', value: '260,000', unit: 'light years across', note: 'NASA’s figure. Where a galaxy ends is a matter of definition, so other surveys give smaller widths.' },
       { key: 'type', value: 'Spiral', note: 'A flat turning disc with arms and a bright centre, tilted so that we see it at a slant. Catalogued as M31 and NGC 224.' },
       { key: 'seen', value: 'Unaided eye', note: 'From a dark site, as a faint, long smudge in the constellation Andromeda.' },
-      { key: 'found', label: 'Shown to be a galaxy', value: '1923', note: 'Edwin Hubble found variable stars in it whose brightness gave its distance, and put it far outside the Milky Way.' },
     ],
     chapters: [
       {
@@ -56,7 +55,7 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'Where it is going',
         paras: [
-          'Andromeda is coming towards us at about 110 kilometres a second. In 2012 Hubble measurements were taken to mean a head-on meeting in about 4 billion years. In 2025 a team led by Till Sawala ran the sums again with Hubble and Gaia measurements and found only a roughly even chance that the two galaxies merge in the next 10 billion years. The outcome is not settled.',
+          'Andromeda is coming towards us at about 250,000 miles an hour, which is about 110 kilometres a second. In 2012 Hubble measurements were taken to mean a head-on meeting in about 4 billion years, with the two galaxies merging some time after that. In 2025 a team led by Till Sawala ran the sums again with Hubble and Gaia measurements and found only a roughly even chance that the two galaxies merge in the next 10 billion years. The outcome is not settled.',
         ],
       },
     ],
@@ -86,7 +85,7 @@ export const DEEP_SKY: DeepSky[] = [
     also: 'M1 Messier 1 NGC 1952 SN 1054 supernova remnant pulsar',
     cells: [
       { key: 'distance', value: '6,500', unit: 'light years', note: 'The figure ESA/Hubble gives for the nebula. Measuring distances inside the Galaxy this way is hard, and published values for the Crab differ somewhat.' },
-      { key: 'size', value: 'About 10', unit: 'light years across', note: 'NASA’s Hubble page. It is still growing.' },
+      { key: 'size', value: 'About 10', unit: 'light years across', note: 'NASA’s Hubble page. It is still growing, and the figure depends on where the edge is drawn: NASA’s Messier 1 page gives six light years for the remnant.' },
       { key: 'type', value: 'Supernova remnant', note: 'Gas thrown off by an exploding star, lit from inside by the pulsar it left behind.' },
       { key: 'found', label: 'Exploded', value: '1054', note: 'Recorded by Chinese astronomers as a new bright star. It is the first entry, M1, in Charles Messier’s catalogue of fuzzy objects that are not comets.' },
     ],
@@ -120,7 +119,7 @@ export const DEEP_SKY: DeepSky[] = [
     constellation: 'Orion',
     also: 'M42 Messier 42 NGC 1976 great nebula Trapezium',
     cells: [
-      { key: 'distance', value: 'About 1,300', unit: 'light years', note: 'The Orion Nebula Cluster is 388 ± 5 parsecs away, about 1,265 light years (Kounkel and others 2017, from radio positions across several years). Older sources, including the 2006 Hubble release, say 1,500.' },
+      { key: 'distance', value: 'About 1,300', unit: 'light years', note: 'The Orion Nebula Cluster is 388 ± 5 parsecs away, about 1,265 light years (Kounkel and others 2017, from radio positions measured over about two years). Older sources, including the 2006 Hubble release, say 1,500.' },
       { key: 'size', value: 'About 11', unit: 'light years in the Hubble picture', note: 'The mosaic covers 30 arcminutes of sky, which is about 11 light years at this distance. The cloud itself reaches further.' },
       { key: 'type', value: 'Emission nebula', note: 'Gas lit up by the ultraviolet light of young, hot stars inside it.' },
       { key: 'seen', value: 'Unaided eye', note: 'As a fuzzy patch in Orion’s sword, below the three stars of the belt. Binoculars show it clearly.' },
@@ -130,7 +129,7 @@ export const DEEP_SKY: DeepSky[] = [
         title: 'What it is',
         paras: [
           'The Orion Nebula is a stellar nursery: a cloud of gas and dust in which stars are forming now. More than 3,000 stars of different sizes show in the Hubble mosaic, most of them newly made.',
-          'The brightest region at its centre is home to four heavy stars called the Trapezium, after the shape they make. Their ultraviolet light carves a cavity in the cloud and lights it. Near them are young stars still ringed by discs of material, the discs planets may form in, which are too small to see in the picture.',
+          'The brightest region at its centre is home to four heavy stars called the Trapezium, after the shape they make. Their light makes the surrounding gas glow. Near them are young stars still ringed by discs of material, the discs planets may form in, which are too small to see in the picture.',
         ],
       },
     ],
@@ -157,7 +156,7 @@ export const DEEP_SKY: DeepSky[] = [
     cells: [
       { key: 'distance', value: '6,500', unit: 'light years', note: 'NASA’s figure for the Eagle Nebula, which the pillars sit in.' },
       { key: 'type', value: 'Columns', note: 'Gas and dust. Dense cloud left standing as the light of nearby young stars wears the rest away.' },
-      { key: 'found', label: 'Famous pictures', value: '1995', note: 'Hubble photographed them in 1995. Webb’s infrared picture of 2022 shows the stars inside.' },
+      { key: 'found', label: 'Famous pictures', value: '1995', note: 'Hubble first photographed them in 1995 and again in 2014. Webb’s infrared picture of 2022 shows the stars inside.' },
     ],
     chapters: [
       {
@@ -172,7 +171,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/pillars-hubble-and-webb.jpg', width: 1100, height: 950,
       alt: 'Two pictures of the same tall pillars of cloud side by side: dark and solid on the left, thinner and full of stars on the right.',
-      caption: '<b>Two real pictures, side by side.</b> Left: the Hubble telescope, mostly in visible light. Right: the Webb telescope, in infrared. Credit: NASA, ESA, Hubble Heritage Team (left); NASA, ESA, CSA, STScI (right). CC BY 4.0.',
+      caption: '<b>Two real pictures, side by side.</b> Left: the Hubble telescope, mostly in visible light. Right: the Webb telescope, in infrared. Credit: NASA, ESA, Hubble Heritage Team (left); NASA, ESA, CSA, STScI; J. DePasquale, A. Koekemoer, A. Pagan (right). CC BY 4.0.',
     },
     lessons: ['the-whole-spectrum', 'nebulae-and-star-birth'],
     sources: [
@@ -184,14 +183,14 @@ export const DEEP_SKY: DeepSky[] = [
     name: 'The Large Magellanic Cloud',
     kind: 'Irregular dwarf galaxy',
     summary: 'The Large Magellanic Cloud is a small irregular galaxy about 163,000 light years away that orbits the Milky Way, visible to the unaided eye from the Southern Hemisphere.',
-    lead: 'A small galaxy that circles our own, and the home of the nearest supernova seen in modern times.',
+    lead: 'A small galaxy that circles our own, and the home of Supernova 1987A.',
     constellation: 'Dorado and Mensa',
     also: 'LMC Magellanic Clouds Tarantula Nebula SN 1987A',
     cells: [
-      { key: 'distance', value: '163,000', unit: 'light years', note: 'The figure NASA’s Swift pages use, which the lessons here use too. A survey of nearby galaxies (McConnachie 2012) gives about 50 kiloparsecs, which is 163,000 light years.' },
+      { key: 'distance', value: '163,000', unit: 'light years', note: 'The figure NASA’s Swift pages use, which the lessons here use too. A survey of nearby galaxies (McConnachie 2012) gives about 50 kiloparsecs, which is 163,000 light years. NASA’s own page on the galaxy says nearly 200,000, so the sources differ.' },
       { key: 'type', value: 'Irregular', note: 'A small galaxy without a clear shape, scattered with glowing clouds where stars are being born.' },
       { key: 'seen', value: 'Unaided eye', note: 'From the Southern Hemisphere, as a faint glowing patch. It never rises for most of Europe.' },
-      { key: 'found', label: 'A star exploded in it', value: '1987', note: 'Supernova 1987A, the nearest supernova seen for centuries.' },
+      { key: 'found', label: 'A star exploded in it', value: '1987', note: 'Supernova 1987A, the first supernova bright enough to see with the naked eye since 1604.' },
     ],
     chapters: [
       {
@@ -199,7 +198,7 @@ export const DEEP_SKY: DeepSky[] = [
         paras: [
           'The Large Magellanic Cloud and its smaller partner, the Small Magellanic Cloud, are the two closest major galaxies to the Milky Way. They orbit each other and the Milky Way, and NASA puts them about 163,000 and 200,000 light years away.',
           'The Large Cloud is small and irregular, and full of glowing nebulae, the plainest sign that new stars are being born. One of them, the Tarantula Nebula, is the brightest stellar nursery in our cosmic neighbourhood.',
-          'In February 1987 a star in the Large Cloud exploded. Supernova 1987A is the nearest supernova seen in modern times, and Hubble has photographed its ring of gas for decades.',
+          'In February 1987 a star in the Large Cloud exploded. Supernova 1987A was the first supernova visible to the naked eye since 1604, and Hubble has photographed its ring of gas since.',
         ],
       },
     ],

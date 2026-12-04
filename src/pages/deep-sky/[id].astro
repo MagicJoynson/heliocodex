@@ -32,7 +32,7 @@ const wide = d.photo.width / d.photo.height > 2;
       <div>
         <Fragment set:html={sheet(cells)} />
         <p class="rec-go">
-          {d.go && <a href={`/explore?go=${d.go}`}>Fly to it in 3D</a>}
+          {d.go && <a href={`/explore?go=${d.go}`}>{d.go === 'local-group' ? 'Fly to the Local Group in 3D' : 'Fly to it in 3D'}</a>}
           {d.atlas && <a href={d.atlas}>On the charts</a>}
           {lessons.map((l) => <a href={`/learn/${l.id}`}>Lesson: {l.data.title}</a>)}
         </p>
