@@ -3,8 +3,9 @@ sources:
   - { label: "OpenStax Astronomy 2e, 20.1 The interstellar medium", url: "https://openstax.org/books/astronomy-2e/pages/20-1-the-interstellar-medium" }
   - { label: "OpenStax Astronomy 2e, 20.2 Interstellar gas", url: "https://openstax.org/books/astronomy-2e/pages/20-2-interstellar-gas" }
   - { label: "ESO, How to become a star: the dark cloud Barnard 68 (2001)", url: "https://www.eso.org/public/news/eso0102/" }
-  - { label: "Wikipedia, Interstellar medium (Hartmann 1904)", url: "https://en.wikipedia.org/wiki/Interstellar_medium" }
-  - { label: "Wikipedia, Local Bubble", url: "https://en.wikipedia.org/wiki/Local_Bubble" }
+  - { label: "Hartmann, Investigations on the spectrum and orbit of delta Orionis, Astrophysical Journal 19, 268 (1904; scan in Internet Archive)", url: "https://archive.org/details/sim_astrophysical-journal_1904-05_19_4" }
+  - { label: "Harvard CfA, A 1,000-light-year-wide bubble surrounds Earth (Local Bubble, 2022)", url: "https://www.cfa.harvard.edu/news/1000-light-year-wide-bubble-surrounding-earth-source-all-nearby-young-stars" }
+  - { label: "Zucker et al., The Local Bubble's origin in star formation and supernovae (Nature 2022, arXiv)", url: "https://arxiv.org/abs/2201.05124" }
 lastChecked: 2026-11-11
 ---
 **How much is there.** Of the material between the stars, about 99 parts in 100 are gas and about 1 is dust. All of it together comes to roughly 15 per cent of the mass of the galaxy's stars, about 10 billion times the mass of the Sun.

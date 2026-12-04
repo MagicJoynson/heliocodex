@@ -2,7 +2,7 @@
 sources:
   - { label: "Bond and others, The Sirius system and its astrophysical puzzles (Astrophysical Journal, 2017): orbit, parallax, masses, and Sirius B's temperature, radius and brightness", url: "https://arxiv.org/abs/1703.10625" }
   - { label: "Barstow and others, Hubble Space Telescope spectroscopy of the Balmer lines in Sirius B (Monthly Notices of the Royal Astronomical Society, 2005): the measured gravitational redshift", url: "https://arxiv.org/abs/astro-ph/0506600" }
-  - { label: "Wikipedia, Chandrasekhar limit (the full formula and its number in front)", url: "https://en.wikipedia.org/wiki/Chandrasekhar_limit" }
+  - { label: "Bonolis, Stellar structure and compact objects before 1940 (European Physical Journal H, 2017): Chandrasekhar's limiting mass", url: "https://arxiv.org/abs/1703.09991" }
   - { label: "NIST, fundamental physical constants", url: "https://physics.nist.gov/cuu/Constants/" }
   - { label: "The Nobel Prize in Physics 1983", url: "https://www.nobelprize.org/prizes/physics/1983/summary/" }
 lastChecked: 2026-11-13
@@ -72,7 +72,7 @@ $$
 M \sim \left(\frac{\hbar c}{G}\right)^{3/2} \frac{1}{(2 m_H)^2}
 $$
 
-With NIST's constants that is 0.46 Suns. This is an order-of-magnitude argument, not a result: the $\sim$ signs mean every number in front has been dropped, so 0.46 says only that the limit is about the mass of the Sun, and that above it gravity beats the electrons whatever the size. Chandrasekhar's full calculation puts the numbers back. It works out the pressure and density at every depth, with the electrons' energy treated exactly and the star's mass concentrated towards its centre, and the number in front comes out as 3.10, giving 1.43 Suns. It earned him a share of the Nobel prize in 1983. Sirius B, at 1.018, is safely below. The remarkable thing is what goes into the limit: Planck's constant, the speed of light, the constant of gravity and the mass of a proton, and nothing about any particular star.
+With NIST's constants that is 0.46 Suns. This is an order-of-magnitude argument, not a result: the $\sim$ signs mean every number in front has been dropped, so 0.46 says only that the limit is about the mass of the Sun, and that above it gravity beats the electrons whatever the size. Chandrasekhar's full calculation puts the numbers back. It works out the pressure and density at every depth, with the electrons' energy treated exactly and the star's mass concentrated towards its centre, and the limit comes out at about 1.4 Suns. It earned him a share of the Nobel prize in 1983. Sirius B, at 1.018, is safely below. The remarkable thing is what goes into the limit: Planck's constant, the speed of light, the constant of gravity and the mass of a proton, and nothing about any particular star.
 
 <figure class="photo">
   <img src="/img/learn/charts/electrons-against-gravity.svg" alt="A graph of energy per electron against how far the star is squeezed. Three straight lines rise from the corner. The middle one is labelled electrons push out. A steeper line above it is labelled gravity, heavier star, and a shallower one below is labelled gravity, lighter star." width="800" height="640" loading="lazy" />

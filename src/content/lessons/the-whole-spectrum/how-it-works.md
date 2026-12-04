@@ -4,9 +4,13 @@ sources:
   - { label: "NASA, Introduction to the electromagnetic spectrum", url: "https://science.nasa.gov/ems/01_intro/" }
   - { label: "NASA, Chandra X-ray Observatory", url: "https://science.nasa.gov/mission/chandra/" }
   - { label: "NASA, James Webb Space Telescope", url: "https://science.nasa.gov/mission/webb/" }
-  - { label: "Wikipedia, Karl Guthe Jansky", url: "https://en.wikipedia.org/wiki/Karl_Guthe_Jansky" }
+  - { label: "NRAO, Karl Jansky and the Discovery of Cosmic Radio Waves", url: "https://legacy.nrao.edu/epo/aoc/puente/jansky/hist_jansky.shtml" }
+  - { label: "NRAO, Jansky @90: The Origins of a New Window on the Universe", url: "https://public.nrao.edu/news/jansky-90-the-origins-of-a-new-window-on-the-universe" }
+  - { label: "NASA HEASARC, Early Observation of Sco X-1", url: "https://heasarc.gsfc.nasa.gov/docs/objects/binaries/scox1_1962.html" }
+  - { label: "Chandra X-ray Center, X-ray Astronomy: Sco X-1", url: "https://chandra.si.edu/xray_sources/sco/sco.html" }
   - { label: "Wikipedia, Scorpius X-1", url: "https://en.wikipedia.org/wiki/Scorpius_X-1" }
-  - { label: "Wikipedia, Gamma-ray burst (Vela satellites, 1967)", url: "https://en.wikipedia.org/wiki/Gamma-ray_burst" }
+  - { label: "NASA, A Brief History of the Discovery of Cosmic Gamma-Ray Bursts", url: "https://science.nasa.gov/apod/a-brief-history-of-the-discovery-of-cosmic-gamma-ray-bursts" }
+  - { label: "NASA, Gamma-ray Bursts: Harvesting Knowledge From the Universe's Most Powerful Explosions", url: "https://science.nasa.gov/universe/gamma-ray-bursts-harvesting-knowledge-from-the-universes-most-powerful-explosions/" }
 lastChecked: 2026-11-10
 ---
 **One thing, many sizes.** Light is a wave, a ripple in electric and magnetic fields, and it travels through empty space at 299,792 km a second. What differs from one kind of light to another is the wavelength, the distance from one crest to the next. Shorter waves carry more energy.

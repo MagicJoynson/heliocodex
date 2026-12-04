@@ -3,7 +3,10 @@ sources:
   - { label: "ESA, Planck and the cosmic microwave background", url: "https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_and_the_cosmic_microwave_background" }
   - { label: "NASA, WMAP overview", url: "https://science.nasa.gov/mission/wmap/wmap-overview/" }
   - { label: "Nobel Prize in Physics 1978: discovery of the cosmic microwave background", url: "https://www.nobelprize.org/prizes/physics/1978/summary/" }
-  - { label: "Wikipedia, Discovery of cosmic microwave background radiation", url: "https://en.wikipedia.org/wiki/Discovery_of_cosmic_microwave_background_radiation" }
+  - { label: "Penzias and Wilson, A Measurement of Excess Antenna Temperature at 4080 Mc/s, Astrophysical Journal 142, 419 (1965)", url: "https://articles.adsabs.harvard.edu/pdf/1965ApJ...142..419P" }
+  - { label: "Dicke, Peebles, Roll and Wilkinson, Cosmic Black-Body Radiation, Astrophysical Journal 142, 414 (1965)", url: "https://articles.adsabs.harvard.edu/pdf/1965ApJ...142..414D" }
+  - { label: "Smithsonian Magazine, How two pigeons helped scientists confirm the Big Bang theory", url: "https://www.smithsonianmag.com/smithsonian-institution/how-scientists-confirmed-big-bang-theory-owe-it-all-to-a-pigeon-trap-180949741/" }
+  - { label: "Fixsen, The temperature of the cosmic microwave background, Astrophysical Journal 707, 916 (2009, arXiv)", url: "https://arxiv.org/abs/0911.1955" }
   - { label: "Wikipedia, Cosmic microwave background (2.725 K, 411 photons per cubic centimetre)", url: "https://en.wikipedia.org/wiki/Cosmic_microwave_background" }
   - { label: "Nobel Prize in Physics 2006 (COBE)", url: "https://www.nobelprize.org/prizes/physics/2006/summary/" }
 lastChecked: 2026-11-11
@@ -35,7 +38,7 @@ The later Planck spacecraft, with a sharper map, gave 13.8 billion years, which 
 
 **The map's colours.** The map shows microwaves, which have no colour. Red was chosen for the slightly warmer patches and blue for the slightly cooler. The glow of our own galaxy, which lies across the middle of the sky, has been taken out.
 
-**How the glow was found.** In 1964 Arno Penzias and Robert Wilson were testing a radio antenna at wavelengths of about 7 centimetres and could not get rid of a faint hiss. It came from every direction, day and night, in every season. They checked the wiring. They cleared out a pair of pigeons that were nesting in the horn and cleaned up after them. The hiss stayed. Meanwhile, 60 km away at Princeton, a group led by Robert Dicke was building an instrument to look for exactly this glow. A telephone call between the two groups settled what the hiss was. Penzias and Wilson put its temperature at 3.5 degrees above absolute zero, and their published note says only that there is an unexplained signal.
+**How the glow was found.** In 1964 Arno Penzias and Robert Wilson were testing a radio antenna at wavelengths of about 7 centimetres and could not get rid of a faint hiss. It came from every direction, day and night, in every season. They checked the wiring. They cleared out a pair of pigeons that were nesting in the horn and cleaned up after them. The hiss stayed. Meanwhile, 60 km away at Princeton, a group led by Robert Dicke was building an instrument to look for exactly this glow. A telephone call between the two groups settled what the hiss was. Penzias and Wilson put its temperature at 3.5 degrees above absolute zero, and their published note reports the excess signal and, rather than explaining it themselves, points to the explanation offered by Dicke's group in a companion paper.
 
 **The numbers.** The fog cleared about 380,000 years after the start, when the gas had cooled to about 3,000 degrees above absolute zero, and it then glowed orange-white, much as the surface of a cool star does. Today the glow is at 2.725 degrees. The ratio of the two, about 1,100, is how much the universe has stretched since, and the light has been stretched with it: its peak has moved from about one thousandth of a millimetre, just beyond red, to about one millimetre, a microwave (sums from the two temperatures).
 

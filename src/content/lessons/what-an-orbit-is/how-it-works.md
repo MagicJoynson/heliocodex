@@ -5,7 +5,7 @@ sources:
   - { label: "NASA NSSDC Moon fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
   - { label: "Wikipedia, Gemini 4: the rendezvous attempt", url: "https://en.wikipedia.org/wiki/Gemini_4" }
   - { label: "Wikipedia, International Space Station: orbital decay", url: "https://en.wikipedia.org/wiki/International_Space_Station" }
-  - { label: "Wikipedia, Galactic year", url: "https://en.wikipedia.org/wiki/Galactic_year" }
+  - { label: "NASA StarChild, How fast does the Sun orbit the galaxy (Question of the Month)", url: "https://starchild.gsfc.nasa.gov/docs/StarChild/questions/question18.html" }
 ---
 The speed for Newton's cannon can be worked out from two facts.
 
@@ -41,12 +41,12 @@ The third line is 23 hours 56 minutes and not 24 hours because that is how long 
 
 **Three common mistakes.**
 
-- *A satellite needs its engine running to stay up.* It does not. Above the air there is nothing to slow it, and a thing that is not slowed keeps going. The Moon has circled for about 4.5 billion years with no engine at all. Engines are for getting into orbit and for changing it. The lowest satellites are a small exception, because a trace of air reaches even 400 km. The International Space Station sinks by about 2 km a month and is pushed back up from time to time.
+- *A satellite needs its engine running to stay up.* It does not. Above the air there is nothing to slow it, and a thing that is not slowed keeps going. The Moon has circled for about 4.5 billion years with no engine at all. Engines are for getting into orbit and for changing it. The lowest satellites are a small exception, because a trace of air reaches even 400 km. The International Space Station sinks by about 90 m a day, which is about 2.7 km a month and is pushed back up from time to time.
 - *Getting to space is about going up.* Height is the easy part. Lifting a kilogram 400 km takes about an eighth of the energy needed to get it moving sideways at 7.7 km/s (a sum from the figures above). That is why a rocket starts to lean over soon after it leaves the pad. Nearly all of its fuel is spent on going sideways.
 - *There is no gravity in orbit.* If that were true, a satellite would fly off in a straight line. Gravity is the only thing bending its path.
 
 **Slow down to catch up.** In orbit, steering by common sense fails. In June 1965 the astronaut James McDivitt, flying Gemini 4, tried to fly up to the used rocket stage that had put him in orbit. He pointed at it and fired his thrusters, and the stage drew further away. Thrusting forwards raised his orbit, and a higher orbit is a slower one, so he fell behind. To catch something ahead of you in orbit you have to brake. Braking drops you into a lower, quicker orbit that gains on the target from below. Engineers worked out the method later that year, and every docking since has used it.
 
-**The Earth is in orbit too.** The Earth goes round the Sun at an average of 29.78 km/s, which is about 2.6 million km a day and 940 million km a year. Its orbit is a slightly stretched circle, so the speed changes: 30.29 km/s in early January, when the Earth is closest to the Sun, and 29.29 km/s in early July, when it is furthest. The Sun is in orbit as well. It carries the whole Solar System round the centre of the galaxy at about 230 km/s, and one lap takes about 225 million years. Since the Sun formed it has been round about 20 times.
+**The Earth is in orbit too.** The Earth goes round the Sun at an average of 29.78 km/s, which is about 2.6 million km a day and 940 million km a year. Its orbit is a slightly stretched circle, so the speed changes: 30.29 km/s in early January, when the Earth is closest to the Sun, and 29.29 km/s in early July, when it is furthest. The Sun is in orbit as well. It carries the whole Solar System round the centre of the galaxy at about 230 km/s, and one lap takes about 230 million years. Since the Sun formed it has been round about 20 times.
 
 Not one of these numbers depends on what is being thrown. A grain of dust and a space station at the same height keep the same orbit at the same speed.
