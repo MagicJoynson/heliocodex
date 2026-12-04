@@ -79,7 +79,7 @@ import { compareEntries as all } from '../../lib/sky/compare';
   const $ = <T extends Element = HTMLElement>(q: string) => document.querySelector<T>(q)!;
   const width = (e: E) => e.r >= 100 ? nf(Math.round(e.r / 10) * 10) : e.r >= 10 ? nf(Math.round(e.r)) : sig(e.r, 2);
   const nm = (e: E) => (e.id === 'sun' ? 'the Sun' : e.name);
-  const suns = (e: E) => e.id === 'sun' ? '1 Sun' : e.rUnc ? `${e.r} ± ${e.rUnc} Suns` : `${width(e)} Suns`;
+  const suns = (e: E) => e.id === 'sun' ? '1 Sun' : e.rUnc ? `${e.r} ± ${e.rUnc} Suns` : Math.abs(width(e) - 1) < 0.005 ? 'about 1 Sun' : `${width(e)} Suns`;
   const sunsL = (l: number) => l >= 0.995 && l < 1.005 ? '1 Sun' : `${lum(l)} Suns`;
   const km = (e: E) => { const m = e.r * SUN_WIDTH_KM / 1e6; return m >= 100 ? `${nf(Math.round(m))} million` : `${sig(m, 3)} million`; };
   const lum = (l: number) => l >= 100 ? nf(Math.round(l)) : l >= 1 ? sig(l, 3) : sig(l, 2);
@@ -205,7 +205,7 @@ import { compareEntries as all } from '../../lib/sky/compare';
   .f { display: grid; gap: 5px; font: 400 .8125rem/1 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
   .f select { font: 400 1rem/1.2 var(--r-serif); color: var(--ink); background: transparent; border: 1px solid var(--rule); border-radius: 3px; padding: 9px 10px; min-height: 44px; min-width: 15rem; letter-spacing: 0; text-transform: none; }
   .f select option { background: #0e1018; color: var(--ink); }
-  .swap { font: 400 .8125rem/1 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); background: none; border: 0; border-bottom: 1px solid rgba(255,179,71,.5); padding: 12px 0 8px; cursor: pointer; min-height: 44px; }
+  .swap { font: 400 .8125rem/1 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); background: none; border: 0; border-bottom: 1px solid rgba(255,179,71,.5); padding: 12px 6px 8px; cursor: pointer; min-height: 44px; min-width: 44px; }
   .scale { border: 0; padding: 0; margin: 0 0 0 auto; display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; }
   .scale legend { float: left; margin-right: 14px; padding: 0; font: 400 .8125rem/44px var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
   .scale label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font: 400 1rem/1.2 var(--r-serif); color: var(--ink-soft); }
@@ -220,7 +220,7 @@ import { compareEntries as all } from '../../lib/sky/compare';
   .cmp-stage circle[data-disc] { stroke: none; }
   .names { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 clamp(8px, 2vw, 24px) 6px; text-align: center; }
   .names b { display: block; font: 400 clamp(1.15rem, 1rem + .6vw, 1.5rem)/1.2 var(--r-serif); color: var(--ink); }
-  .names span { display: block; font: 400 .8125rem/1.5 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); }
+  .names span { display: block; font: 400 .8125rem/1.5 var(--r-mono); letter-spacing: .06em; color: var(--ink-faint); }
   .verdict { font: 300 clamp(1.15rem, 1rem + .6vw, 1.45rem)/1.4 var(--r-serif); color: var(--ink); text-align: center; margin: 14px 12px 4px; }
   .scalenote { font: 400 .8125rem/1.5 var(--r-mono); letter-spacing: .04em; color: var(--ink-faint); text-align: center; margin: 0 12px 16px; }
   .cmp-wrap { overflow-x: auto; margin-top: 22px; }

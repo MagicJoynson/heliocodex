@@ -1032,8 +1032,8 @@ import { groups } from '../lib/nav';
       // (which tells the level: Solar System, stellar neighbourhood, Milky Way, Universe) and from the place you were last sent to.
       {
         const nav = $('crumbs');
-        let parent = new Map<string, string>(), pname = new Map<string, string>();
-        import('../data/bodies/index').then(({ allBodies }) => { parent = new Map(allBodies.map((b) => [b.id, b.parent ?? ''])); pname = new Map(allBodies.map((b) => [b.id, b.name])); }).catch(() => {});
+        let parent = new Map<string, string>(), pname = new Map<string, string>(), ready = false;
+        import('../data/bodies/index').then(({ allBodies }) => { parent = new Map(allBodies.map((b) => [b.id, b.parent ?? ''])); pname = new Map(allBodies.map((b) => [b.id, b.name])); ready = true; }).catch(() => { ready = true; });
         const PLANETS = ['mercury', 'venus', 'earth', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'];
         const MW: Crumb = ['Milky Way', 'milky-way'], SS: Crumb = ['Solar System', 'solar-system'], NB: Crumb = ['Stellar neighbourhood', 'neighbourhood'], UN: Crumb = ['Universe', 'cosmic-web'];
         type Crumb = [string, string | null];
@@ -1041,7 +1041,7 @@ import { groups } from '../lib/nav';
         let shownKey = '';
         function path(): Crumb[] {
           const L = Math.log10(Math.max(Math.hypot(...world.mapState().cam), 1));
-          const id = focusId || 'sun', name = cap(world?.focus.name ?? id);
+          const id = focusId || 'sun', name = cap(pname.get(id) ?? (world.focus.id === id ? world.focus.name : id));
           const inSystem = id === 'sun' || id === 'solar-system' || PLANETS.includes(id) || (parent.has(id) && !id.startsWith('star:'));
           if (id.startsWith('star:') && L < 18.7) return [MW, NB, [name, null]];
           if (L >= 23.7) return [[UN[0], null]];
@@ -1059,12 +1059,14 @@ import { groups } from '../lib/nav';
           return chain;
         }
         function paint(): void {
+          if (!ready) return;
           const list = path(), key = JSON.stringify(list);
           if (key === shownKey) return; shownKey = key;
           nav.replaceChildren();
           const ol = document.createElement('ol');
           list.forEach(([label, go], i) => {
             const li = document.createElement('li');
+            if (i === 0 && list.length > 3) li.className = 'far';
             if (go && i < list.length - 1) { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.addEventListener('click', () => { goTo(go); ($('space') as HTMLElement).focus({ preventScroll: true }); }); li.append(b); }
             else { const sp = document.createElement('span'); sp.textContent = label; if (i === list.length - 1) sp.setAttribute('aria-current', 'location'); li.append(sp); }
             ol.append(li);
@@ -1300,6 +1302,8 @@ import { groups } from '../lib/nav';
       .crumbs li + li::before { content: '/'; color: var(--faint); margin: 0 .55rem; }
       .crumbs button, .crumbs span { display: inline-flex; align-items: center; min-height: 44px; padding: 0; font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--soft); background: none; border: 0; text-shadow: 0 1px 8px #000; }
       .crumbs span[aria-current] { color: var(--ink); }
+      .crumbs li:last-child { flex: none; } .crumbs li:not(:last-child) { min-width: 0; } .crumbs li:not(:last-child) > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      @media (max-width: 600px) { .crumbs ol { flex-wrap: nowrap; letter-spacing: .06em; } .crumbs li.far { display: none; } .crumbs li.far + li::before { content: none; } }
       .crumbs button { cursor: pointer; border-bottom: 1px solid transparent; }
       .crumbs button:hover, .crumbs button:focus-visible { color: var(--warm); }
       .crumbs button:focus-visible { outline: 2px solid var(--warm); outline-offset: 3px; }
