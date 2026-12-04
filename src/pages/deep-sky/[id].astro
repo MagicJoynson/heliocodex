@@ -1,0 +1,60 @@
+---
+// A galaxy or nebula with a page of its own, in the record layout. The text and figures are written by hand in
+// src/data/deep-sky.ts, each from a named source, and the photograph is credited under it.
+import Reading from '../../layouts/Reading.astro';
+import { DEEP_SKY, deepSky } from '../../data/deep-sky';
+import { allLessons } from '../../lib/v2/margin/content';
+import { sheet, head, type Cell } from '../../lib/record';
+import { recordLd } from '../../lib/site';
+import '../../styles/record.css';
+
+export function getStaticPaths() {
+  return DEEP_SKY.map((d) => ({ params: { id: d.id } }));
+}
+const { id } = Astro.params as { id: string };
+const d = deepSky(id)!;
+const lessons = (await allLessons()).filter((l) => d.lessons.includes(l.id));
+const cells: Cell[] = d.cells.map((c) => ({ ...c, label: c.label ?? '' }));
+const crumbs: [string, string][] = [['Galaxies and nebulae', '/deep-sky']];
+const headHtml = head({ crumbs, name: d.name, kind: `${d.kind} in ${d.constellation}`, lead: d.lead });
+const wide = d.photo.width / d.photo.height > 2;
+---
+<Reading jsonld={recordLd({ path: `/deep-sky/${d.id}`, name: d.name, description: d.summary, kind: d.kind, trail: crumbs })} title={`${d.name}: ${d.kind.toLowerCase()}`} path={`/deep-sky/${d.id}`} description={d.summary}>
+  <article class="rec deep-record">
+    <Fragment set:html={headHtml} />
+    <section class:list={['rec-top', { 'no-pic': wide }]}>
+      {!wide && (
+        <figure class="rec-pic">
+          <img src={d.photo.src} alt={d.photo.alt} width={d.photo.width} height={d.photo.height} />
+          <figcaption set:html={d.photo.caption} />
+        </figure>
+      )}
+      <div>
+        <Fragment set:html={sheet(cells)} />
+        <p class="rec-go">
+          {d.go && <a href={`/explore?go=${d.go}`}>{d.go === 'local-group' ? 'Fly to the Local Group in 3D' : 'Fly to it in 3D'}</a>}
+          {d.atlas && <a href={d.atlas}>On the charts</a>}
+          {lessons.map((l) => <a href={`/learn/${l.id}`}>Lesson: {l.data.title}</a>)}
+        </p>
+      </div>
+    </section>
+    {wide && (
+      <section class="row wide">
+        <figure class="rec-pic">
+          <img src={d.photo.src} alt={d.photo.alt} width={d.photo.width} height={d.photo.height} />
+          <figcaption set:html={d.photo.caption} />
+        </figure>
+      </section>
+    )}
+    {d.chapters.map((c) => (
+      <section class="row">
+        <div class="hang"><h2>{c.title}</h2></div>
+        <div class="prose">{c.paras.map((t) => <p>{t}</p>)}</div>
+      </section>
+    ))}
+    <section class="row small">
+      <div class="hang"><h2>Where this comes from</h2></div>
+      <div class="prose"><p>{d.sources.map((s, i) => <>{i > 0 && '; '}<a href={s.url} rel="noopener">{s.label}</a></>)}. Picture credits are also on <a href="/sources">Sources</a>.</p></div>
+    </section>
+  </article>
+</Reading>
