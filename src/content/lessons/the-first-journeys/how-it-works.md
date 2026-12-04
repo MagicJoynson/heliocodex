@@ -1,18 +1,24 @@
 ---
 sources:
-  - { label: "Wikipedia, Sputnik 1", url: "https://en.wikipedia.org/wiki/Sputnik_1" }
+  - { label: "NASA History, Korolev, Sputnik, and the International Geophysical Year", url: "https://www.nasa.gov/history/sputnik/siddiqi.html" }
+  - { label: "NASA History, Sputnik and the Dawn of the Space Age", url: "https://www.nasa.gov/history/sputnik/index.html" }
+  - { label: "Russian Space Web, Sputnik's mission", url: "http://www.russianspaceweb.com/sputnik_mission.html" }
+  - { label: "ESA, The flight of Vostok 1", url: "https://www.esa.int/About_Us/ESA_history/50_years_of_humans_in_space/The_flight_of_Vostok_1" }
   - { label: "Wikipedia, Vostok 1", url: "https://en.wikipedia.org/wiki/Vostok_1" }
+  - { label: "NASA, The Apollo Program", url: "https://www.nasa.gov/the-apollo-program/" }
+  - { label: "NASA Astromaterials, Apollo lunar sample collection", url: "https://curator.jsc.nasa.gov/lunar/" }
   - { label: "Wikipedia, Apollo program", url: "https://en.wikipedia.org/wiki/Apollo_program" }
+  - { label: "NASA, Apollo 11 mission overview", url: "https://www.nasa.gov/history/apollo-11-mission-overview/" }
+  - { label: "NASA Apollo Lunar Surface Journal, Apollo 11 summary", url: "https://apollojournals.org/alsj/a11/a11.summary.html" }
   - { label: "Wikipedia, Apollo 11", url: "https://en.wikipedia.org/wiki/Apollo_11" }
   - { label: "Wikipedia, List of Apollo missions", url: "https://en.wikipedia.org/wiki/List_of_Apollo_missions" }
   - { label: "NASA, Apollo landing site coordinates", url: "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html" }
   - { label: "Wikipedia, Moon landing", url: "https://en.wikipedia.org/wiki/Moon_landing" }
-  - { label: "Wikipedia, Artemis II", url: "https://en.wikipedia.org/wiki/Artemis_II" }
   - { label: "NASA image library, Earthset from Artemis II (art002e021278)", url: "https://images.nasa.gov/details/art002e021278" }
   - { label: "NASA image library, Harrison Schmitt beside a boulder (AS17-140-21496)", url: "https://images.nasa.gov/details/as17-140-21496" }
 lastChecked: 2026-11-11
 ---
-**Sputnik.** The ball itself held little more than batteries and a radio. Four aerials trailed behind it, each in two parts 2.4 and 2.9 metres long. Its path took it from 215 km above the ground at the lowest to 939 km at the highest. The batteries ran out on 26 October 1957. The thin air at that height slowly dragged it down, and it burned up on 4 January 1958 after 1,440 trips round the Earth. Sputnik is simply the Russian word for a satellite.
+**Sputnik.** The ball itself held little more than batteries and a radio. Four aerials trailed behind it, each in two parts 2.4 and 2.9 metres long. Its path took it from about 228 km above the ground at the lowest to about 947 km at the highest. The batteries ran out on 26 October 1957. The thin air at that height slowly dragged it down, and it burned up on 4 January 1958 after 1,440 trips round the Earth. Sputnik is simply the Russian word for a satellite.
 
 **Gagarin's flight.** His spacecraft, Vostok 1, was a ball 2.3 metres across. It weighed 4,725 kg at launch. It went no lower than 181 km and no higher than 327 km. It was not built to land gently with a person inside, so at a height of 7 km Gagarin was thrown clear in his seat and came down under his own parachute, in farmland near the Russian town of Engels. Some sources give the length of the flight as 106 minutes.
 

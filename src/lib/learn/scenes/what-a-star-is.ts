@@ -1,6 +1,6 @@
 /**
  * Pictures for the lesson "What a star is". Sizes used: Jupiter is a tenth of the Sun's width (NASA),
- * Proxima Centauri about a seventh (ESO), and the red supergiant Antares about 700 times (ESO, 2017).
+ * Proxima Centauri about a seventh (ESO), and the red supergiant Antares about 680 times (Ohnaka and others, 2013).
  */
 import { type Scene, INK, SOFT, ACCENT, clamp, ease, mix, label, stars, rng } from '../stage';
 import { TAU, photoScene, globe, sun, dot, ring } from '../kit';
@@ -76,7 +76,7 @@ const BODIES: { name: string; note: string; suns: number; lit: string; dark: str
   { name: 'Jupiter', note: 'a planet, for size', suns: 0.1, lit: '214,186,150', dark: '90,70,50' },
   { name: 'Proxima Centauri', note: 'a small red star', suns: 0.14, lit: '255,140,90', dark: '150,50,30' },
   { name: 'The Sun', note: '', suns: 1, lit: '255,236,170', dark: '255,170,70' },
-  { name: 'Antares', note: 'a red supergiant', suns: 700, lit: '255,150,80', dark: '190,60,30' },
+  { name: 'Antares', note: 'a red supergiant', suns: 680, lit: '255,150,80', dark: '190,60,30' },
 ];
 const sizesScene: Scene = {
   caption: 'Jupiter, the small red star Proxima Centauri, the Sun and the supergiant Antares, to the same scale, pulling back until Antares fits. Widths from NASA and ESO. The ring for Mars\'s orbit is worked out here: Antares is wider than it.',
@@ -98,7 +98,7 @@ const sizesScene: Scene = {
       }
       if (i === 3 && k > 0.9) { ring(ctx, cx, cy, (2 * 1.524 * 107.5 * sunPx) / 2, 'rgba(11,11,12,.55)', 1, [3, 5]); label(ctx, 'The orbit of Mars, for size', Math.min(Math.max(cx, 100), w - 100), cy + 1.524 * 107.5 * sunPx - 12, { align: 'center', colour: 'rgba(11,11,12,.8)' }); }
     });
-    say(k < 0.05 ? 'The smallest stars are hardly wider than Jupiter' : k < 1 ? 'Pulling back' : 'Antares: about 700 Suns wide', k >= 1 ? 'The Sun is the dot at the left' : 'All to the same scale');
+    say(k < 0.05 ? 'The smallest stars are hardly wider than Jupiter' : k < 1 ? 'Pulling back' : 'Antares: about 680 Suns wide', k >= 1 ? 'The Sun is the dot at the left' : 'All to the same scale');
   },
 };
 

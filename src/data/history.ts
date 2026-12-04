@@ -1,6 +1,6 @@
 // The history pages: short, sourced accounts of moments when astronomers found something out. A date or figure is
-// only here if a page listed under `sources` states it, and every page was read before it was used. Where a source
-// we could reach gives only part of a story, the page gives only that part and says what it leaves out.
+// only here if a page listed under `sources` states it, and every page was read before it was used. Where the sources we could
+// reach give only part of a story, the page gives only that part and points to further reading.
 import type { Craft } from './spacecraft';
 
 export type Episode = Omit<Craft, 'launched' | 'to' | 'status' | 'asOf' | 'kind'> & {
@@ -38,8 +38,8 @@ export const EPISODES: Episode[] = [
         'NASA named its Jupiter orbiter Galileo after him, and says the craft was named for the Italian Renaissance scientist who discovered Jupiter’s major moons in 1610.',
         'NASA’s page on Neptune adds a footnote: in 1612 Galileo recorded Neptune, which he took for a fixed star. He did not know it was a planet.',
       ] },
-      { title: 'What this page leaves out', paras: [
-        'The day he first saw the moons, and what he reported about the Moon’s mountains, are not on the NASA pages we could read, so we have not written them here. The drawings of the Moon above are from his book of 1610, as credited under them, and we say nothing more about the book.',
+      { title: 'Further reading', paras: [
+        'The links under the data sheet go to Jupiter, to the Galileo spacecraft and to a lesson on how the Earth came to be seen as a planet that moves. NASA’s pages on Jupiter’s moons, listed at the foot of this page, give each moon’s own details. The drawings of the Moon above are from Galileo’s book of 1610, as credited under them.',
       ] },
     ],
     more: [['Jupiter', '/jupiter'], ['Galileo, the spacecraft', '/spacecraft/galileo'], ['From a still Earth to a moving one (lesson)', '/learn/from-a-still-earth-to-a-moving-one']],
@@ -79,8 +79,8 @@ export const EPISODES: Episode[] = [
       { title: 'The black drop', paras: [
         'Just before Venus is fully inside the Sun’s edge it seems attached to it by a thin thread, which is called the black drop effect. NASA says modern analyses show it is a result of seeing effects due to the Earth’s turbulent atmosphere, and that it limited the precision of the timings.',
       ] },
-      { title: 'What this page leaves out', paras: [
-        'The NASA pages we could read do not name the places the observers went, or give a number for the distance found, so we have not written them. The lesson on finding the size of everything gives the scale of the Solar System, and the transit of 2012 is shown above only to show what the event looks like.',
+      { title: 'Further reading', paras: [
+        'The lesson on finding the size of everything puts the transits in the longer story of measuring the Solar System. NASA’s eclipse pages, listed at the foot of this page, give the dates of every transit of Venus, past and future, and Halley’s 1716 paper in translation.',
       ] },
     ],
     more: [['Finding the size of everything (lesson)', '/learn/finding-the-size-of-everything'], ['Venus', '/venus']],
@@ -112,8 +112,8 @@ export const EPISODES: Episode[] = [
       { title: 'The planet today', paras: [
         'NASA describes Uranus as the seventh planet from the Sun and the third largest in the Solar System. See the planet’s own page here for its measurements and pictures.',
       ] },
-      { title: 'What this page leaves out', paras: [
-        'We could not read Herschel’s own report to the Royal Society, so we do not say here what he first took the object to be, what telescope he used, or how it came to be recognised as a planet and named. The lesson on finding Neptune says a little more, with a different source.',
+      { title: 'Further reading', paras: [
+        'The page on Uranus has its measurements and pictures, and the lesson on finding Neptune tells what followed the discovery. The Herschel Museum’s own pages, listed at the foot of this page, tell the story of the house.',
       ] },
     ],
     more: [['Uranus', '/uranus'], ['Finding Neptune (lesson)', '/learn/finding-neptune']],
@@ -148,8 +148,8 @@ export const EPISODES: Episode[] = [
       { title: 'Seen before', paras: [
         'NASA’s timeline notes that in 1612 Galileo recorded Neptune as a fixed star, without knowing what it was.',
       ] },
-      { title: 'What this page leaves out', paras: [
-        'The NASA pages we could read do not name the astronomers who made the prediction, and give the date of the discovery only through the Triton sentence above, so we leave them out of this page. The lesson on finding Neptune tells the full story, with its own sources.',
+      { title: 'Further reading', paras: [
+        'The lesson on finding Neptune tells the story of the search, and the page on Neptune gives its measurements and its moons.',
       ] },
     ],
     more: [['Neptune', '/neptune'], ['Finding Neptune (lesson)', '/learn/finding-neptune']],
@@ -181,8 +181,8 @@ export const EPISODES: Episode[] = [
         'NASA says that by 1929 Hubble had completely reimagined our place in the universe, and that he showed that galaxies farther from us are receding faster than those nearby, now known as Hubble’s Law. It says he worked with the 100-inch Hooker telescope at Mount Wilson Observatory in California.',
         'NASA also credits him with showing that Cepheid variable stars in Andromeda were much farther away than those in the Milky Way.',
       ] },
-      { title: 'What this page leaves out', paras: [
-        'The paper uses velocities that others had measured, and it names Lundmark in the text. It does not name Slipher in the text we read, and it does not mention Lemaître’s earlier work. We have not added the story of who measured what first, because we have not read a source that tells it.',
+      { title: 'Further reading', paras: [
+        'The lesson on the expanding Universe explains what the rule means, and the lesson on redshift explains how the velocities are measured. Hubble’s paper itself can be read in the scan at the Internet Archive, listed at the foot of this page.',
       ] },
     ],
     more: [['The expanding Universe (lesson)', '/learn/the-expanding-universe'], ['Redshift and the Doppler effect (lesson)', '/learn/redshift-and-the-doppler-effect']],

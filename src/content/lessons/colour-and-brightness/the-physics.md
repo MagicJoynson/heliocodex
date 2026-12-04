@@ -5,7 +5,6 @@ sources:
   - { label: "IAU 2015 Resolution B3, nominal values for the Sun (radius, power, surface temperature)", url: "https://arxiv.org/abs/1510.07674" }
   - { label: "NASA NSSDC Earth fact sheet (sunlight at the Earth's distance)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
   - { label: "Bond and others, The Sirius system and its astrophysical puzzles (Astrophysical Journal, 2017): Sirius A's radius and power", url: "https://arxiv.org/abs/1703.10625" }
-  - { label: "Wikipedia, Sirius (Sirius A's surface temperature)", url: "https://en.wikipedia.org/wiki/Sirius" }
 lastChecked: 2026-11-13
 ---
 The level before used two rules: the peak of a star's light moves with temperature, and each square metre of a hot surface gives out power that rises steeply with temperature. This level gets both rules, with their numbers, from one formula, and then tests the formula against the most accurate measurement of sunlight yet made. The sums are done here unless a source is named.

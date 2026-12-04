@@ -1,11 +1,24 @@
 ---
 sources:
-  - { label: "Wikipedia, Geocentric model", url: "https://en.wikipedia.org/wiki/Geocentric_model" }
-  - { label: "Wikipedia, Eratosthenes", url: "https://en.wikipedia.org/wiki/Eratosthenes" }
-  - { label: "Wikipedia, De revolutionibus orbium coelestium", url: "https://en.wikipedia.org/wiki/De_revolutionibus_orbium_coelestium" }
-  - { label: "Wikipedia, Sidereus Nuncius", url: "https://en.wikipedia.org/wiki/Sidereus_Nuncius" }
+  - { label: "Copernicus (trans. Wallis), On the Revolutions of the Heavenly Spheres, Internet Archive", url: "https://archive.org/download/OnTheRevolutionsOfTheHeavenlySpheres/The%20Revolutions%20of%20the%20Heavenly%20Spheres_djvu.txt" }
+  - { label: "Cambridge University HPS, Copernicus's Book", url: "https://www.sites.hps.cam.ac.uk/starry/coperbooks.html" }
+  - { label: "Galileo (trans. Carlos), The Sidereal Messenger, Internet Archive", url: "https://www.archive.org/download/siderealmessenge80gali/siderealmessenge80gali_djvu.txt" }
+  - { label: "Galileo, Letter to Benedetto Castelli, 30 December 1610 (Wikisource)", url: "https://it.wikisource.org/wiki/Lettere_(Galileo)/IV" }
+  - { label: "NASA Science, Jupiter's Moons", url: "https://science.nasa.gov/jupiter/moons/" }
+  - { label: "Bavarian Academy of Sciences, Kepler's planetary laws", url: "https://kepler.badw.de/en/on-johannes-kepler/the-planetary-laws.html" }
+  - { label: "UCAR High Altitude Observatory, Johannes Kepler (1571-1630)", url: "https://www2.hao.ucar.edu/education/scientists/johannes-kepler-1571-1630" }
+  - { label: "MacTutor, Kepler's Planetary Laws", url: "https://mathshistory.st-andrews.ac.uk/HistTopics/Keplers_laws/" }
   - { label: "Wikipedia, Kepler’s laws of planetary motion", url: "https://en.wikipedia.org/wiki/Kepler%27s_laws_of_planetary_motion" }
-  - { label: "Wikipedia, Philosophiæ Naturalis Principia Mathematica", url: "https://en.wikipedia.org/wiki/Philosophi%C3%A6_Naturalis_Principia_Mathematica" }
+  - { label: "Newton (trans. Motte), Mathematical Principles of Natural Philosophy, Internet Archive", url: "https://archive.org/stream/IsaacNewtonPrincipiaEnglish1846/Isaac-Newton-Principia-English-1846_djvu.txt" }
+  - { label: "NASA NSSDC, Mars Fact Sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html" }
+  - { label: "NASA NSSDC, Earth Fact Sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
+  - { label: "NASA NSSDC, Moon Fact Sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
+  - { label: "MacTutor, Eratosthenes", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Eratosthenes/" }
+  - { label: "Wikipedia, Eratosthenes", url: "https://en.wikipedia.org/wiki/Eratosthenes" }
+  - { label: "Archimedes, The Sand Reckoner (Aristarchus passage), Tuttle", url: "https://mysite.du.edu/~etuttle/classics/aristarc.htm" }
+  - { label: "Vatican Observatory, Heliocentrism Condemned (1616 and 1620 decrees)", url: "https://www.vaticanobservatory.org/?p=174412" }
+  - { label: "Kelly, Galileo’s Three Repudiations of Copernicanism, The Historical Journal (2026)", url: "https://doi.org/10.1017/S0018246X26101411" }
+  - { label: "Bessel's first stellar parallaxes, The First Stellar Parallaxes Revisited (arXiv)", url: "https://arxiv.org/pdf/2009.11913" }
   - { label: "NASA image library, lunar eclipse of 14 March 2025", url: "https://images.nasa.gov/details/MAF_20250314_LunarEclipse_composite" }
 ---
 Stand outside and it seems obvious. The ground is still. The Sun, the Moon and the stars wheel overhead. For most of history almost everyone believed just that: the Earth sits still in the middle, and the sky turns round it. They were not fools. They did know the Earth was a ball. One reason is in this photograph. When the Earth's shadow crosses the Moon in an eclipse, its edge is always curved. Around 240 BC a Greek called Eratosthenes even measured how big the ball is, using shadows, and came close. His answer was about 250,000 stadia, a Greek unit whose exact length is uncertain. If it was about 160 metres, as some scholars think, he was within 1 per cent of the true distance of roughly 40,000 km.

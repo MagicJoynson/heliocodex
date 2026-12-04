@@ -2,10 +2,23 @@
 sources:
   - { label: "Hurley and others, An exceptionally bright flare from SGR 1806-20 (Nature, 2005): spike energy at 15 kpc", url: "https://arxiv.org/abs/astro-ph/0502329" }
   - { label: "Wikipedia, Magnetar", url: "https://en.wikipedia.org/wiki/Magnetar" }
+  - { label: "Kaspi and Beloborodov, Magnetars (Annual Review of Astronomy and Astrophysics, 2017)", url: "https://arxiv.org/abs/1703.00068" }
+  - { label: "McGill University, McGill Online Magnetar Catalog", url: "https://www.physics.mcgill.ca/~pulsar/magnetar/main.html" }
+  - { label: "NASA, Chandra Studies Extraordinary Magnetar", url: "https://www.nasa.gov/image-article/chandra-studies-extraordinary-magnetar/" }
   - { label: "Wikipedia, SGR 1806-20", url: "https://en.wikipedia.org/wiki/SGR_1806%E2%88%9220" }
   - { label: "Wikipedia, SGR 1900+14", url: "https://en.wikipedia.org/wiki/SGR_1900%2B14" }
+  - { label: "NASA JPL, Strange Ring Found Circling Dead Star", url: "https://www.jpl.nasa.gov/news/strange-ring-found-circling-dead-star/" }
   - { label: "Wikipedia, Gamma-ray burst", url: "https://en.wikipedia.org/wiki/Gamma-ray_burst" }
+  - { label: "NASA, A Brief History of the Discovery of Cosmic Gamma-Ray Bursts", url: "https://science.nasa.gov/apod/a-brief-history-of-the-discovery-of-cosmic-gamma-ray-bursts/" }
+  - { label: "Costa and others, Discovery of the X-ray afterglow of the gamma-ray burst of February 28 1997", url: "https://arxiv.org/abs/astro-ph/9706065" }
+  - { label: "Racusin and others, GRB 080319B: a naked-eye stellar blast from the distant Universe", url: "https://arxiv.org/abs/0805.1557" }
+  - { label: "LIGO, Virgo, Fermi GBM and INTEGRAL, Gravitational waves and gamma-rays from a binary neutron star merger", url: "https://arxiv.org/abs/1710.05834" }
+  - { label: "Melott and others, Did a gamma-ray burst initiate the late Ordovician mass extinction?", url: "https://arxiv.org/abs/astro-ph/0309415" }
+  - { label: "Fong and others, A decade of short-duration gamma-ray burst broad-band afterglows", url: "https://arxiv.org/abs/1509.02922" }
   - { label: "Wikipedia, GRB 221009A", url: "https://en.wikipedia.org/wiki/GRB_221009A" }
+  - { label: "Burns and others, GRB 221009A, The BOAT", url: "https://arxiv.org/abs/2302.14037" }
+  - { label: "Tiengo and others, The power of the rings: the GRB 221009A soft X-ray emission from its dust-scattering halo", url: "https://arxiv.org/abs/2302.11518" }
+  - { label: "Blanchard and others, JWST observations of the extraordinary GRB 221009A reveal an ordinary supernova", url: "https://arxiv.org/abs/2308.14197" }
   - { label: "NASA Scientific Visualization Studio, NASA missions detect record-breaking burst", url: "https://svs.gsfc.nasa.gov/14227" }
 lastChecked: 2026-11-12
 ---
@@ -29,7 +42,7 @@ The strongest magnetar field is about two thousand million million times the Ear
 
 **A short life.** A magnetar's field fades in about 10,000 years, and the flaring stops. So for every one seen, a great many must have gone quiet. One estimate is 30 million or more in our galaxy.
 
-**The flare of 2004.** The magnetar is called SGR 1806−20. It is at most 20 km across and turns once in 7.5 seconds. Its distance is given as about 42,000 light years. The opening spike lasted about a fifth of a second. Hurley and colleagues measured its energy as nearly 4 followed by 39 noughts in joules, assuming the star is 15 kiloparsecs (49,000 light years) away and shone equally in every direction. At the closer distance above it would be about a quarter less. Its gamma rays made the top of the Earth's air swell for a moment. An earlier flare, on 27 August 1998, came from the magnetar inside the ring of dust, 20,000 light years away. It kept the night-time upper air almost as electrified as it is by day.
+**The flare of 2004.** The magnetar is called SGR 1806−20. It is at most 20 km across and turns once in 7.5 seconds. Its distance is uncertain: catalogues give about 28,000 light years, while Hurley's team used 12 to 15 kiloparsecs, which is 39,000 to 49,000. The opening spike lasted about a fifth of a second. Hurley and colleagues measured its energy as nearly 4 followed by 39 noughts in joules, assuming the star is 15 kiloparsecs (49,000 light years) away and shone equally in every direction. At the closer distance above it would be about a quarter less. Its gamma rays made the top of the Earth's air swell for a moment. An earlier flare, on 27 August 1998, came from the magnetar inside the ring of dust, 20,000 light years away. It kept the night-time upper air almost as electrified as it is by day.
 
 **Radio flashes.** Since 2007 radio telescopes have caught bright flashes lasting a thousandth of a second from far galaxies, and nobody knew what made them. On 28 April 2020 a magnetar in our own galaxy gave off just such a flash. At least some of them, then, come from magnetars.
 

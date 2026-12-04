@@ -1,17 +1,25 @@
 ---
 sources:
-  - { label: "Wikipedia, Red giant", url: "https://en.wikipedia.org/wiki/Red_giant" }
-  - { label: "Wikipedia, Arcturus", url: "https://en.wikipedia.org/wiki/Arcturus" }
-  - { label: "Wikipedia, Aldebaran", url: "https://en.wikipedia.org/wiki/Aldebaran" }
-  - { label: "Wikipedia, Rigel", url: "https://en.wikipedia.org/wiki/Rigel" }
-  - { label: "Wikipedia, Betelgeuse", url: "https://en.wikipedia.org/wiki/Betelgeuse" }
-  - { label: "Wikipedia, List of largest stars", url: "https://en.wikipedia.org/wiki/List_of_largest_stars" }
+  - { label: "Schröder and Smith, Distant future of the Sun and Earth revisited (MNRAS, 2008)", url: "https://arxiv.org/abs/0801.4031" }
+  - { label: "Ramírez and Allende Prieto, Fundamental parameters and chemical composition of Arcturus (ApJ, 2011)", url: "https://arxiv.org/abs/1109.4425" }
+  - { label: "Hatzes and others, Long-lived, long-period radial velocity variations in Aldebaran (A&A, 2015)", url: "https://arxiv.org/abs/1505.03454" }
+  - { label: "Baines and others, Fundamental parameters of 87 stars from the Navy Precision Optical Interferometer (AJ, 2018)", url: "https://arxiv.org/abs/1712.08109" }
+  - { label: "Przybilla and others, Quantitative spectroscopy of BA-type supergiants (A&A, 2006)", url: "https://arxiv.org/abs/astro-ph/0509669" }
+  - { label: "Przybilla and others, Mixing of CNO-cycled matter in massive stars (A&A, 2010)", url: "https://arxiv.org/abs/1005.2278" }
+  - { label: "Moravveji and others, Asteroseismology of the nearby SN-II progenitor Rigel (ApJ, 2012)", url: "https://arxiv.org/abs/1201.0843" }
+  - { label: "Joyce and others, Standing on the shoulders of giants: new mass and distance estimates for Betelgeuse (arXiv, 2020)", url: "https://arxiv.org/abs/2006.09837" }
+  - { label: "Wheeler and Chatzopoulos, Betelgeuse: a review (Astronomy and Geophysics, 2023)", url: "https://arxiv.org/abs/2306.09449" }
+  - { label: "Neuhäuser and others, Colour evolution of Betelgeuse and Antares over two millennia (MNRAS, 2022)", url: "https://arxiv.org/abs/2207.04702" }
+  - { label: "Levesque and others, The physical properties of the red supergiant WOH G64: the largest star known? (2009)", url: "https://arxiv.org/abs/0903.2260" }
+  - { label: "Michelson and Pease, Measurement of the diameter of alpha Orionis with the interferometer (ApJ, 1921)", url: "https://ui.adsabs.harvard.edu/abs/1921ApJ....53..249M/abstract" }
+  - { label: "ESO, Vigorous atmospheric motions in the red supergiant Antares (eso1726)", url: "https://www.eso.org/public/news/eso1726/" }
+  - { label: "Ohnaka and others, High spectral resolution imaging of the dynamical atmosphere of Antares (A&A, 2013)", url: "https://arxiv.org/abs/1304.4800" }
   - { label: "ESO, First close-up picture of a star outside our galaxy", url: "https://www.eso.org/public/news/eso2417/" }
 lastChecked: 2026-11-12
 ---
 **Why swell?** It seems backwards that a star running out of fuel should grow. The key is the centre. When the hydrogen there is gone, nothing holds the centre up, so it shrinks under its own weight and heats. Hydrogen just outside it begins to burn in a thin shell, faster than the centre ever burned. All that extra heat pushes the outer layers out, and as they spread they cool, from white-yellow to orange-red. So a red giant is two things at once: a small, dense, very hot centre, and a vast, thin, cool wrapping.
 
-**The Sun's turn.** The Sun will stay a red giant for about a billion years. Near the end its centre will reach about 100 million degrees, hot enough for helium to burn into carbon and oxygen. In a star of the Sun's mass this starts in a sudden burst called the helium flash, hidden deep inside. By then the Sun will have blown about 38 per cent of its mass away into space. At last the outer layers drift off as a glowing shell called a planetary nebula, and the bare centre is left as a white dwarf.
+**The Sun's turn.** The Sun will stay a red giant for about a billion years. Near the end its centre will reach about 100 million degrees, hot enough for helium to burn into carbon and oxygen. In a star of the Sun's mass this starts in a sudden burst called the helium flash, hidden deep inside. By then the Sun will have blown about a third of its mass away into space, and nearly half by the end. At last the outer layers drift off, and the bare centre is left as a white dwarf. For a star as light as the Sun the shell is small and faint, and some calculations say it will not make a proper planetary nebula.
 
 **How big, compared with the planets?** The Sun is 1.39 million km wide. These widths are from Wikipedia, and the last column was worked out here from them.
 
@@ -21,7 +29,7 @@ lastChecked: 2026-11-12
 | Aldebaran | Red giant | 46 | Half way to Mercury |
 | Rigel | Blue supergiant | 74 | Nearly to Mercury |
 | The Sun in 5 billion years | Red giant | more than 200 | About as far as the Earth |
-| Antares | Red supergiant | about 760 | More than twice as far as Mars |
+| Antares | Red supergiant | about 680 | More than twice as far as Mars |
 | Betelgeuse | Red supergiant | about 760 | Into the belt of asteroids beyond Mars |
 | WOH G64 | Red supergiant, changing (see below) | 1,540 to about 2,000 | Past Jupiter, three-quarters of the way to Saturn |
 
@@ -34,7 +42,7 @@ lastChecked: 2026-11-12
 
 **How empty?** Betelgeuse has perhaps 14 times the mass of the Sun, spread through a space that would hold about 440 million Suns. On average that makes it about 27,000 times thinner than the air at sea level. Worked out here, taking it as 760 times the Sun's width. A supergiant has been called a red-hot vacuum, and the edge of one is not a surface at all but a slow fading out.
 
-**Measuring a star's face.** Every star but the Sun looks like a point, even in most telescopes. On 13 December 1920 Albert Michelson and Francis Pease measured the width of Betelgeuse at Mount Wilson in California, by combining light from two mirrors set 6 metres apart on the front of the telescope. It was the first star after the Sun to have its size measured. The modern pictures are made the same way, with whole telescopes tens of metres apart.
+**Measuring a star's face.** Every star but the Sun looks like a point, even in most telescopes. On 13 December 1920 Albert Michelson and Francis Pease measured the width of Betelgeuse at Mount Wilson in California, by combining light from two mirrors set about 3 metres apart on the front of the telescope. The modern pictures are made the same way, with whole telescopes tens of metres apart.
 
 **The dimming of Betelgeuse.** It began in October 2019. By the middle of February 2020 the star had dropped out of the ten brightest in the sky, to about the twentieth. By April 2023 it was brighter than usual. Betelgeuse always varies, with one beat of about 400 days and a slower one of about 2,100.
 
