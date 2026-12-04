@@ -19,7 +19,7 @@ const when = (iso: string) => new Date(iso + 'T12:00:00Z').toLocaleDateString('e
         {list.map((c) => (
           <li>
             <h3><a href={`/spacecraft/${c.id}`}>{c.name}</a></h3>
-            <p class="cl-meta">Launched {when(c.launched)} · {c.to} · {c.status === 'active' ? 'still travelling' : `ended ${c.asOf}`}</p>
+            <p class="cl-meta">Launched {when(c.launched)} · {c.to} · {c.status === 'active' ? `last reported ${c.asOf}` : `ended ${c.asOf}`}</p>
             <p>{c.lead}</p>
           </li>
         ))}

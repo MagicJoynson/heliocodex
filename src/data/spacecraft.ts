@@ -230,4 +230,83 @@ export const CRAFT: Craft[] = [
       { label: 'NASA, 10 things: looking back at Pluto', url: 'https://science.nasa.gov/missions/new-horizons/10-things-looking-back-at-pluto/' },
     ],
   },
+  {
+    id: 'juno',
+    name: 'Juno',
+    kind: 'Orbiter, NASA',
+    launched: '2011-08-05',
+    to: 'Jupiter',
+    status: 'active',
+    asOf: '5 May 2026',
+    lead: 'A solar-powered spacecraft that has been circling Jupiter since 2016, looking at what lies beneath the clouds: the core, the magnetic field and the storms.',
+    cells: [
+      { key: 'found', label: 'Launched', value: '5 August 2011', note: 'From Cape Canaveral, on an Atlas V rocket.' },
+      { key: 'mass', label: 'Solar arrays', value: '3', note: 'Each reaches about 9 metres from the craft. Juno is the first solar-powered spacecraft NASA designed to work so far from the Sun.' },
+      { key: 'seen', label: 'Status', value: 'Extended mission', note: 'NASA’s news of 5 May 2026 describes a close pass of the moon Thebe on 1 May. Its mission page still gives September 2025 as the planned end of the extended mission, and says nothing newer about the end.' },
+      { key: 'distance', label: 'Arrived', value: '4 July 2016', note: 'In Pacific time, which is 5 July by universal time. It slowed with a 35-minute engine burn. Its orbit began at 53 days long and had been shortened to 33 days by February 2024.' },
+      { key: 'type', label: 'Kind', value: 'Orbiter', note: 'It stays in orbit round Jupiter, swinging in to about 3,500 km above the cloud tops and out again.' },
+    ],
+    picture: {
+      src: '/img/learn/jupiter-juno-2019.jpg', width: 900, height: 900,
+      alt: 'Jupiter as a banded ball of cream, tan and white swirling cloud, with the Great Red Spot near its upper right edge.',
+      caption: '<b>A photograph, with boosted colours.</b> Jupiter from NASA’s Juno spacecraft on 12 February 2019. Everything in view is cloud. The Great Red Spot, at upper right, is a storm wider than the Earth. Credit: NASA/JPL-Caltech/SwRI/MSSS, processed by Kevin M. Gill (CC BY).',
+    },
+    chapters: [
+      { title: 'What it was built to do', paras: [
+        'Juno was launched on 5 August 2011 to look beneath Jupiter’s clouds, which no earlier spacecraft could do. Where the Galileo craft had worked on batteries and a nuclear generator, Juno’s power comes from three large solar panels, even though Jupiter gets far less sunlight than the Earth.',
+        'It reached Jupiter on 4 July 2016 and has passed close to the planet again and again since. The team counts each close pass as an orbit, and the first, long orbits were later shortened to 33 days.',
+      ] },
+      { title: 'What it found', paras: [
+        'Jupiter’s bands of cloud are not only on the surface. NASA reports that the belts and zones reach about 3,000 km below the cloud tops. Deeper down, the core is larger than expected but partly dissolved, described as dilute, or “fuzzy”. The magnetic field is far stronger than the Earth’s in places.',
+        'Round each pole there are storms of a kind nobody had seen: a central cyclone at the north pole surrounded by eight more, each more than 4,000 km across. The Great Red Spot has roots that run about 320 km deep, and it has shrunk from twice the Earth’s width in 1979 to about 1.3 times now.',
+        'Juno has also been a visitor to the moons. It flew by Ganymede on 7 June 2021 and Europa on 29 September 2022, and by Io in December 2023 and February 2024, where it showed fresh lava fields.',
+      ] },
+      { title: 'Where it is now', paras: [
+        'The first, main mission ended in July 2021. NASA then extended it with 42 more orbits. NASA’s own page still gives September 2025 as the planned end of that extension, and says the spacecraft’s orbit would then decay on its own. Later NASA news, including a close pass of the moon Thebe on 1 May 2026, shows it was still working that spring.',
+      ] },
+    ],
+    more: [['Jupiter', '/jupiter'], ['Europa', '/worlds/europa'], ['Io', '/worlds/io'], ['Ganymede', '/worlds/ganymede'], ['Fly to Jupiter in 3D', '/explore?go=jupiter']],
+    sources: [
+      { label: 'NASA, Juno', url: 'https://science.nasa.gov/mission/juno/' },
+      { label: 'NASA, Juno orbits', url: 'https://science.nasa.gov/mission/juno/juno-orbits/' },
+      { label: 'NASA, Juno stories', url: 'https://science.nasa.gov/mission/juno/stories/' },
+    ],
+  },
+  {
+    id: 'parker-solar-probe',
+    name: 'Parker Solar Probe',
+    kind: 'Sun probe, NASA',
+    launched: '2018-08-12',
+    to: 'The Sun’s outer atmosphere',
+    status: 'active',
+    asOf: '10 September 2026',
+    lead: 'The first spacecraft to fly through the Sun’s outer atmosphere, and the fastest human-made object.',
+    cells: [
+      { key: 'found', label: 'Launched', value: '12 August 2018', note: 'From Cape Canaveral, on a Delta IV Heavy rocket.' },
+      { key: 'mass', label: 'Mass', value: '685', unit: 'kg', note: 'At launch.' },
+      { key: 'seen', label: 'Status', value: 'Extended to 2029', note: 'NASA said on 10 September 2026 that the mission has been extended into 2029, and that the probe sent a beacon on 7 September showing its systems were working normally.' },
+      { key: 'distance', label: 'Fastest', value: '700,000 km/h', note: 'The record speed, set on 24 December 2024, at its closest approach, about 6.2 million km from the Sun.' },
+      { key: 'type', label: 'Kind', value: 'Sun probe', note: 'It flies through the Sun’s outer atmosphere, the corona, and out again, on an orbit that brings it back again and again.' },
+    ],
+    chapters: [
+      { title: 'What it was built to do', paras: [
+        'The Sun’s outer atmosphere, the corona, is far hotter than the Sun’s visible surface, and the solar wind pours out of it. Nobody could tell where the wind really begins without going there. Parker Solar Probe was built to fly into it.',
+        'It is named for Dr Eugene N. Parker, who pioneered the modern understanding of the Sun. NASA says it was the first of its missions to be named for a living researcher. Parker died on 15 March 2022, aged 94.',
+        'It was launched on 12 August 2018. A carbon-composite heat shield 11.43 cm thick, built to withstand temperatures of nearly 1,377 °C, stands between the spacecraft and the Sun. NASA says the craft has no temperature sensor on the front of the shield, but that models put it at about 930 °C at closest approach.',
+      ] },
+      { title: 'What it found', paras: [
+        'On 14 December 2021 NASA announced that Parker had flown through the Sun’s upper atmosphere, the first time a spacecraft had touched the Sun.',
+        'It has set records for speed and for closeness: about 700,000 km/h at its closest approach on 24 December 2024, within about 6.2 million km of the Sun. NASA says it has matched both records on seven passes since then, most recently on 4 September 2026.',
+      ] },
+      { title: 'Where it is now', paras: [
+        'NASA said on 10 September 2026 that, after a review of its heliophysics missions that year, Parker Solar Probe’s mission has been extended into 2029. It sent a beacon tone on 7 September to show that its systems were working normally.',
+      ] },
+    ],
+    more: [['The Sun', '/sun'], ['The Sun in 3D', '/explore?go=sun']],
+    sources: [
+      { label: 'NASA, Parker Solar Probe', url: 'https://science.nasa.gov/mission/parker-solar-probe/' },
+      { label: 'NASA Parker blog, 10 September 2026', url: 'https://science.nasa.gov/blogs/parker-solar-probe/2026/09/10/after-latest-swing-past-sun-nasas-parker-solar-probe-checks-in/' },
+      { label: 'NASA Parker blog, 11 June 2026', url: 'https://science.nasa.gov/blogs/parker-solar-probe/2026/06/11/parker-solar-probe-makes-28th-close-pass-of-sun/' },
+    ],
+  },
 ];
