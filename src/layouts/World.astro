@@ -3,6 +3,7 @@ import Analytics from '../components/Analytics.astro';
 import '../styles/phone-floor.css';
 import '../styles/print.css';
 import { groups } from '../lib/nav';
+import { SUN_RADIUS_KM } from '../lib/sun';
 import SiteNav from '../components/SiteNav.astro';
 import SiteSearch from '../components/SiteSearch.astro';
 import PrintFrom from '../components/PrintFrom.astro';
@@ -42,7 +43,7 @@ const i = order.indexOf(world);
 const near = [order[i - 1], order[i + 1]].filter(Boolean).map((slug) => bodies.find((b) => b.slug === slug)!);
 // the ending's reference block: the same few numbers and two small drawings for every world
 const planet = (facts.planets as unknown as Record<string, { physical: Record<string, number>; elements: { a_au: number } }>)[world];
-const EARTH_KM = 6371, SUN_KM = 695700;
+const EARTH_KM = 6371, SUN_KM = SUN_RADIUS_KM;
 const radius = world === 'sun' ? SUN_KM : planet.physical.radius_mean_km;
 const LO = Math.log2(0.25), HI = Math.log2(40);
 const along = (a: number) => (Math.log2(a) - LO) / (HI - LO);
@@ -51,7 +52,7 @@ const lightMin = world === 'sun' ? 0 : planet.elements.a_au * 8.317;
 const lightSays = lightMin < 60 ? `${fmt(lightMin, 1)} minutes` : `${Math.floor(lightMin / 60)} h ${Math.round(lightMin % 60)} min`;
 const n = moonCount(world);
 const glance: [string, string][] = world === 'sun'
-  ? [['Width', '1,392,700 km, 109 Earths'], ['Surface', 'about 5,500 °C'], ['Light to the Earth', '8 min 19 s'], ['Worlds going round it', '8 planets and countless smaller bodies']]
+  ? [['Width', '1,391,400 km, 109 Earths'], ['Surface', 'about 5,500 °C'], ['Light to the Earth', '8 min 19 s'], ['Worlds going round it', '8 planets and countless smaller bodies']]
   : [
       ['From the Sun', `${fmt(planet.elements.a_au, 3)} au, ${lightSays} of light`],
       ['Width', `${fmt(radius * 2)} km, ${fmt(radius / EARTH_KM, 2)} × the Earth`],

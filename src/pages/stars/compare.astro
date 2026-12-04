@@ -7,10 +7,11 @@
 import Reading from '../../layouts/Reading.astro';
 import SIZES from '../../data/star-sizes.json';
 import { pageStars } from '../../lib/sky/starlist';
+import { SUN_WIDTH_KM } from '../../lib/sun';
 import { LY_PER_PC, tint, reading, surfaceTemperature, tidySpect, starHref } from '../../lib/sky/star';
 
 const SIZE = SIZES as unknown as Record<string, [number, 'm' | 'e', string]>;
-interface Entry { id: string; name: string; href: string; r: number; how: 'm' | 'e' | 'sun'; k: number; kOver: boolean; kHow: string; lum: number; ly: number; type: string; rgb: string; con: string }
+interface Entry { id: string; name: string; href: string; r: number; how: 'm' | 'e' | 'sun'; k: number; kOver: boolean; kHow: string; rUnc?: number; lum: number; ly: number; type: string; rgb: string; con: string }
 
 // the Sun first: its own figures, from the NASA fact sheet (effective temperature 5,772 K)
 const sun: Entry = { id: 'sun', name: 'The Sun', href: '/sun', r: 1, how: 'sun', k: 5772, kOver: false, kHow: 'NASA fact sheet', lum: 1, ly: 0, type: 'G2 V', rgb: tint(0.65).join(','), con: '' };
@@ -19,18 +20,25 @@ for (const s of pageStars()) {
   if (s.companionOf || !s.proper || !s.hd) continue;
   const ang = SIZE[String(s.hd)];
   if (!ang) continue;
-  const r = (ang[0] / 1000 / 206264.806) * s.distPc * 3.0857e13 / 1.3927e6;
-  if (!(r > 0)) continue;
+  const r = (ang[0] / 1000 / 206264.806) * s.distPc * 3.0857e13 / SUN_WIDTH_KM;
+  addStar(s, r, ang[1]);
+}
+function addStar(s: ReturnType<typeof pageStars>[number], r: number, how: 'm' | 'e', rUnc?: number) {
+  if (!(r > 0)) return;
   const t = surfaceTemperature(s);
   const k = t.byType ? t.typeK : t.hasColour ? (s.bv < -0.05 ? Math.floor(t.kelvin / 1000) * 1000 : t.kelvin) : 0;
-  if (!k) continue;
+  if (!k) return;
   const spect = reading(s.spect, s.bv, s.distPc);
   list.push({
-    id: s.slug, name: s.name, href: starHref(s), r: Number(r.toPrecision(3)), how: ang[1], k, kOver: !t.byType && t.hasColour && s.bv < -0.05,
+    id: s.slug, name: s.name, href: starHref(s), r: Number(r.toPrecision(3)), how, rUnc, k, kOver: !t.byType && t.hasColour && s.bv < -0.05,
     kHow: t.byType ? 'its spectral type' : 'its colour', lum: Number(s.lumSun.toPrecision(3)), ly: Number((s.distPc * LY_PER_PC).toPrecision(4)),
     type: tidySpect(s.spect) || spect.type, rgb: (t.hasColour ? tint(s.bv) : [236, 231, 220]).join(','), con: s.constellation,
   });
 }
+// Proxima Centauri has no Henry Draper number, so it is not in the size catalogue: its width is the VLTI measurement of
+// Ségransan and others (2003, A&A 397, L5, table 2, Gl 551): 0.145 ± 0.011 Suns, from an angular diameter of 1.044 ± 0.08 mas.
+const proxima = pageStars().find((s) => s.slug === 'proxima-centauri');
+if (proxima) addStar(proxima, 0.145, 'm', 0.011);
 list.sort((a, b) => a.name.localeCompare(b.name, 'en-GB'));
 const all = [sun, ...list];
 ---
@@ -83,12 +91,13 @@ const all = [sun, ...list];
   <p class="cmp-links"><a data-link="a"></a> <a data-link="b"></a></p>
 
   <noscript><p class="cmp-note">This page needs JavaScript to draw the two stars. <a href="/stars/table">Every star in a table</a> lists the same figures without it.</p></noscript>
-  <p class="cmp-note">Width is the star's measured or estimated angular size in our sky times its distance (JMMC Measured Stellar Diameters Catalogue, or its Stellar Diameters Catalogue v2 where marked “estimated”). The Sun is 1,392,700 km across. Temperature is read from the star's spectral type, or worked out from its colour, so it is a guide and not a measurement; the Sun's is NASA's effective temperature. Light given out is visible light, in Suns. Distances are in light years: the Hipparcos figure, or a modern one for the well-known stars. Mass and lifetime are not shown: the star file this page uses does not hold them, and a figure worked out for each star would be a guess. The discs are flat circles in each star's colour as seen from here; the real surfaces are not so even.</p>
+  <p class="cmp-note">Width is the star's measured or estimated angular size in our sky times its distance (JMMC Measured Stellar Diameters Catalogue, or its Stellar Diameters Catalogue v2 where marked “estimated”). The Sun is 1,391,400 km across. Temperature is read from the star's spectral type, or worked out from its colour, so it is a guide and not a measurement; the Sun's is NASA's effective temperature. Light given out is visible light, in Suns. Proxima Centauri's width is the interferometer measurement of Ségransan and others (2003, Astronomy and Astrophysics 397, L5): 0.145 ± 0.011 Suns. Distances are in light years: the Hipparcos figure, or a modern one for the well-known stars. Mass and lifetime are not shown: the star file this page uses does not hold them, and a figure worked out for each star would be a guess. The discs are flat circles in each star's colour as seen from here; the real surfaces are not so even.</p>
   <script type="application/json" id="cmp-data" set:html={JSON.stringify(all)}></script>
 </Reading>
 
 <script>
-  interface E { id: string; name: string; href: string; r: number; how: 'm' | 'e' | 'sun'; k: number; kOver: boolean; kHow: string; lum: number; ly: number; type: string; rgb: string; con: string }
+  import { SUN_WIDTH_KM } from '../../lib/sun';
+  interface E { id: string; name: string; href: string; r: number; how: 'm' | 'e' | 'sun'; rUnc?: number; k: number; kOver: boolean; kHow: string; lum: number; ly: number; type: string; rgb: string; con: string }
   const data: E[] = JSON.parse(document.getElementById('cmp-data')!.textContent!);
   const by = new Map(data.map((e) => [e.id, e]));
   const form = document.querySelector<HTMLFormElement>('[data-form]')!;
@@ -97,9 +106,10 @@ const all = [sun, ...list];
   const sig = (n: number, s = 3) => nf(Number(n.toPrecision(s)), 6);
   const $ = <T extends Element = HTMLElement>(q: string) => document.querySelector<T>(q)!;
   const width = (e: E) => e.r >= 100 ? nf(Math.round(e.r / 10) * 10) : e.r >= 10 ? nf(Math.round(e.r)) : sig(e.r, 2);
-  const suns = (e: E) => e.id === 'sun' ? '1 Sun' : `${width(e)} Suns`;
+  const nm = (e: E) => (e.id === 'sun' ? 'the Sun' : e.name);
+  const suns = (e: E) => e.id === 'sun' ? '1 Sun' : e.rUnc ? `${e.r} ± ${e.rUnc} Suns` : `${width(e)} Suns`;
   const sunsL = (l: number) => l >= 0.995 && l < 1.005 ? '1 Sun' : `${lum(l)} Suns`;
-  const km = (e: E) => { const m = e.r * 1.3927; return m >= 100 ? `${nf(Math.round(m))} million` : `${sig(m, 3)} million`; };
+  const km = (e: E) => { const m = e.r * SUN_WIDTH_KM / 1e6; return m >= 100 ? `${nf(Math.round(m))} million` : `${sig(m, 3)} million`; };
   const lum = (l: number) => l >= 100 ? nf(Math.round(l)) : l >= 1 ? sig(l, 3) : sig(l, 2);
   const dist = (e: E) => e.id === 'sun' ? '8 min 19 s of light' : `${e.ly < 10 ? sig(e.ly, 3) : e.ly < 1000 ? nf(Math.round(e.ly)) : nf(Math.round(e.ly / 10) * 10)} light years`;
   const times = (x: number) => x >= 0.995 && x < 1.005 ? 'the same' : x >= 100 ? `${nf(Math.round(x / 10) * 10)} times` : x >= 10 ? `${nf(Math.round(x))} times` : x >= 1 ? `${sig(x, 2)} times` : x >= 0.01 ? `${sig(x * 100, 2)} per cent` : `1 in ${nf(Math.round(1 / x / 10) * 10)}`;
@@ -122,10 +132,11 @@ const all = [sun, ...list];
       $(`[data-h="${k}"]`).textContent = e.name;
       const link = $<HTMLAnchorElement>(`[data-link="${k}"]`); link.href = e.href; link.textContent = `${e.name}: the full page`;
     }
-    $('[data-title]').textContent = `${a.name} and ${b.name} drawn ${log ? 'on a log scale' : 'to the same scale'}`;
+    $('[data-title]').textContent = `${nm(a)} and ${nm(b)} drawn ${log ? 'on a log scale' : 'to the same scale'}`;
     const ratio = b.r / a.r;
     const hi = ratio >= 1 ? b : a, lo = ratio >= 1 ? a : b, rr = ratio >= 1 ? ratio : 1 / ratio;
-    $('[data-verdict]').textContent = a.id === b.id ? 'The same star twice: pick a different one to compare.' : rr < 1.005 ? 'The two are the same width.' : `${hi.name} is ${times(rr)} as wide as ${lo.name}.`;
+    const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+    $('[data-verdict]').textContent = a.id === b.id ? 'The same star twice: pick a different one to compare.' : rr < 1.005 ? 'The two are the same width.' : `${cap(nm(hi))} is ${times(rr)} as wide as ${nm(lo)}.`;
     const tiny = Math.min(da, db) < MIN;
     $('[data-scalenote]').textContent = log ? 'Log scale: every tenfold step in width adds the same distance on screen, so the discs are not to proportion. The first line above gives the true ratio.'
       : tiny ? `True proportion: the smaller star would be ${(Math.min(da, db)).toFixed(2)} px wide, so it is shown as a dot. Switch to the log scale to see it as a disc.` : 'True proportion: both discs are drawn to the same scale.';

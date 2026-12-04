@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { SIMPLEX3 } from './shaders';
 import type { Planet } from './planet';
+import { SUN_RADIUS_KM } from '../sun';
 
 /**
  * The Sun seen from space down to a few thousand kilometres up, in white light.
@@ -12,7 +13,7 @@ import type { Planet } from './planet';
  * Detail fades in octave by octave as it grows bigger than a pixel.
  */
 
-export const SUN_KM = 695700;
+export const SUN_KM = SUN_RADIUS_KM;
 
 /** a sunspot: latitude and longitude in degrees, umbra and penumbra radius in km */
 export type Spot = [number, number, number, number];

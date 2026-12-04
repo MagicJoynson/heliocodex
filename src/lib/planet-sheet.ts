@@ -59,7 +59,7 @@ function prov(world: string, key: Cell['key']): Prov | undefined {
       return world === 'sun' ? { ...base, measure: 'Mean distance from the Earth, one astronomical unit', kind: 'A defined length: the astronomical unit is fixed by agreement at 149,597,870,700 m', unc: 'None: it is a definition.', source: 'NASA/JPL Solar System Dynamics glossary: astronomical unit (the definition adopted by the IAU in 2012)', url: 'https://ssd.jpl.nasa.gov/glossary/au.html', updated: 'Defined by the IAU in August 2012' }
         : { ...base, measure: 'Mean distance from the Sun (semimajor axis of the orbit)', frame: 'Heliocentric orbit, mean elements', kind: 'Fitted to observations: the orbit is solved from many positions of the planet over centuries', also: `Nearest ${fmt(ph!.perihelion_1e6km)} million km, farthest ${fmt(ph!.aphelion_1e6km)} million km`, source: 'NASA/JPL Solar System Dynamics, approximate positions of the planets', url: 'https://ssd.jpl.nasa.gov/planets/approx_pos.html', updated: 'Elements for the years 1800 to 2050' };
     case 'size':
-      return world === 'sun' ? { ...base, measure: 'Diameter of the visible surface (the photosphere)', kind: 'Observationally derived', also: 'The fact sheet gives a mean radius of 695,700 km, a width of 1,391,400 km. The older figure shown here, 1,392,700 km, is the one used across Heliocodex; the two differ by 0.1 per cent' }
+      return world === 'sun' ? { ...base, measure: 'Diameter of the visible surface (the photosphere)', kind: 'Observationally derived', also: 'Twice the nominal solar radius, 695,700 km, as in the fact sheet' }
         : { ...base, measure: 'Volumetric mean radius, doubled', frame: 'Radius of a sphere with the same volume as the planet', kind: 'Observationally derived: from spacecraft, radio occultations and imaging', also: `Equatorial radius ${fmt(ph!.radius_equatorial_km)} km${giant ? ', taken at the 1 bar level of the clouds' : ''}; polar radius ${fmt(ph!.radius_polar_km)} km` };
     case 'temperature':
       return { ...base, measure: TEMPS[world].kind.charAt(0).toUpperCase() + TEMPS[world].kind.slice(1), kind: world === 'mercury' ? 'Observationally derived. The night-to-day range is from NASA Science, not the fact sheet' : 'Observationally derived. It is one level or one average, not a single number for the whole planet', frame: giant ? 'At 1 bar of pressure, the pressure at sea level on the Earth: the planet has no ground to measure from' : undefined, ...(world === 'mercury' ? { source: 'NASA Science, Mercury facts and the NSSDC Mercury Fact Sheet', url: 'https://science.nasa.gov/mercury/facts/' } : {}) };
@@ -91,7 +91,7 @@ function planetCellsRaw(world: string): Cell[] {
   if (world === 'sun') {
     return [
       { key: 'distance', label: 'From the Earth', value: '1', unit: 'au on average', note: 'About 150 million km. Its light takes 8 minutes 19 seconds to reach us.' },
-      { key: 'size', label: 'Size', value: '1,392,700', unit: 'km across', note: '109 times the Earth’s width.' },
+      { key: 'size', label: 'Size', value: '1,391,400', unit: 'km across', note: '109 times the Earth’s width.' },
       { key: 'temperature', label: `Temperature, ${t.kind}`, value: t.value, note: t.note },
       { key: 'mass', label: 'Mass', value: sci(1.989e30), unit: 'kg', note: '333,000 times the Earth’s, and 99.8 per cent of everything that goes round it.' },
       { key: 'day', label: 'Turns once in', value: 'About 25', unit: 'days', note: 'At its equator. Near the poles it takes about 35, because it is not solid.' },

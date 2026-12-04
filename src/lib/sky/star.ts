@@ -1,4 +1,5 @@
 import { sheet, head, type Cell } from '../record';
+import { SUN_WIDTH_KM } from '../sun';
 import SIZES from '../../data/star-sizes.json';
 import DISTANCES from '../../data/star-distances.json';
 import { STAR_STORIES } from '../../data/star-stories';
@@ -217,9 +218,9 @@ export function starPage(star: PageStar): { html: string; title: string; descrip
     : hasColour
       ? { key: 'temperature', label: 'Temperature', value: star.bv < -0.05 ? `Over ${nf(Math.floor(kelvin / 1000) * 1000)}` : nf(kelvin), unit: 'K, roughly', note: 'At the surface, from its colour. The Sun’s is 5,772 K.' }
       : null;
-  // its true size: the angle it fills in our sky, measured or estimated, times its distance (Sun = 1,392,700 km across)
+  // its true size: the angle it fills in our sky, measured or estimated, times its distance (Sun = 1,391,400 km across)
   const ang = star.proper && star.hd ? SIZE[String(star.hd)] : undefined;
-  const suns = ang ? (ang[0] / 1000 / 206264.806) * star.distPc * 3.0857e13 / 1.3927e6 : 0;
+  const suns = ang ? (ang[0] / 1000 / 206264.806) * star.distPc * 3.0857e13 / SUN_WIDTH_KM : 0;
   const reach = (au: number) => au > 5.2 ? 'beyond Jupiter' : au > 1.52 ? 'beyond Mars' : au > 1 ? 'beyond the Earth' : au > 0.72 ? 'beyond Venus' : au > 0.39 ? 'beyond Mercury' : `${Math.round((au / 0.387) * 100)} per cent of the way to Mercury`;
   const sizeWord = (x: number) => x >= 100 ? nf(Math.round(x / 10) * 10) : x >= 10 ? nf(Math.round(x)) : x.toFixed(1);
   const sizeCell: Cell | null = ang ? { key: 'size', label: 'Size', value: sizeWord(suns), unit: (suns >= 0.95 && suns < 1.05 ? 'Sun across' : 'Suns across') + (ang[1] === 'e' ? ', roughly' : ''), note: `${ang[1] === 'm' ? 'From its measured' : 'From its estimated'} size in our sky and its distance.${suns >= 100 ? ` Put in place of the Sun, its surface would reach ${reach(suns / 2 * 0.00465)}.` : ''}` } : null;
