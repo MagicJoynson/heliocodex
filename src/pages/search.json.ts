@@ -14,6 +14,7 @@ import { DEEP_SKY } from '../data/deep-sky';
 import { CRAFT } from '../data/spacecraft';
 import { SCOPES } from '../data/telescopes';
 import { EPISODES } from '../data/history';
+import { MISSIONS, PEOPLE, idOf } from '../data/plan';
 
 // What people call a world instead of its name. Each is plain description that is true of that world.
 const NICKNAME: Record<string, string> = {
@@ -42,8 +43,13 @@ export const GET: APIRoute = async () => {
   // The last field is words a question can find, never shown: first the questions a lesson answers, divided by |, then after || a glossary meaning, or a lesson's summary and its facts.
   for (const t of await allTerms()) out.push([t.term, 'Glossary', `/glossary#${t.id}`, t.also.join(' ') || undefined, `||${t.short} ${t.more ?? ''}`.trim()]);
   const facts = factList;
-  for (const l of lessonList) out.push([l.data.title, 'Lesson', `/learn/${l.id}`, undefined, `${l.data.asks.join('|')}||${[l.data.summary, ...facts.filter((f) => f.about.includes(l.id)).map((f) => f.text)].join(' ')}`]);
-  for (const s of sections) out.push([s.label, 'Page', s.href]);
+  // A lesson that tells a mission's story is found by the mission's name too, rather than the mission getting a second, thinner result.
+  const COVERS: Record<string, string> = { 'Sputnik 1': 'the-first-journeys', 'Luna 3': 'the-first-journeys', 'Vostok 1': 'the-first-journeys', 'Apollo 8': 'the-first-journeys', 'Apollo 11': 'the-first-journeys', Curiosity: 'robot-explorers', Perseverance: 'robot-explorers' };
+  const coverOf = (id: string) => Object.keys(COVERS).filter((m) => COVERS[m] === id).join(' ') || undefined;
+  for (const l of lessonList) out.push([l.data.title, 'Lesson', `/learn/${l.id}`, coverOf(l.id), `${l.data.asks.join('|')}||${[l.data.summary, ...facts.filter((f) => f.about.includes(l.id)).map((f) => f.text)].join(' ')}`]);
+  // Words people use for what a page holds, where the page's own name does not say it.
+  const PAGE_ALSO: Record<string, string> = { '/sky/events': 'eclipse eclipses opposition greatest elongation close pairing conjunction', '/sky/week': 'meteor showers Perseids Geminids Quadrantids Leonids', '/discovery': 'people missions astronomers' };
+  for (const s of sections) out.push([s.label, 'Page', s.href, PAGE_ALSO[s.href]]);
   out.push(['A fact at a time', 'Page', '/learn/facts/random', 'random fact surprising']);
   for (const s of pageStars()) {
     // "Alpha-1 Centauri" is also found as "Alpha Centauri", the way people type a double star's name
@@ -57,6 +63,10 @@ export const GET: APIRoute = async () => {
   for (const c of CRAFT) out.push([c.name, 'Spacecraft', `/spacecraft/${c.id}`, `${c.kind} mission probe`, `||${c.lead}`]);
   for (const t of SCOPES) out.push([t.name, 'Telescope', `/telescopes/${t.id}`, `${t.kind} observatory`, `||${t.lead}`]);
   for (const e of EPISODES) out.push([e.name, 'History', `/history/${e.id}`, `${e.kind} history of astronomy`, `||${e.lead}`]);
+  // The people and the missions on the Discovery page. A mission with a page of its own is already listed above as a spacecraft; the rest open their place on the timeline.
+  const named = new Set(out.map((e) => e[0].toLowerCase()));
+  for (const p of PEOPLE) out.push([p.name, 'Person', `/discovery#p-${idOf(p.name)}`, 'astronomer scientist', `||${p.name}, ${p.born} to ${p.died ?? 'now'}.`]);
+  for (const m of MISSIONS) if (!COVERS[m.name] && !named.has(m.name.toLowerCase()) && !CRAFT.some((c) => c.name === m.name)) out.push([m.name, 'Mission', `/discovery#m-${idOf(m.name)}`, 'space mission probe', `||${m.name}, launched ${m.year}, to ${m.to}.`]);
   // The Atlas's landmarks: the Pleiades, the Magellanic Cloud, Andromeda, the Milky Way's black hole. Each opens its entry in the Atlas.
   const ALSO: Record<string, string> = {
     pleiades: 'Seven Sisters M45', andromeda: 'M31 Messier 31', m87: 'Messier 87 Virgo A', 'large-magellanic-cloud': 'LMC',

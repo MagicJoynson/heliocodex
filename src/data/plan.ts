@@ -114,3 +114,6 @@ export const TELESCOPES: { name: string; metres: number; year: number | null; ki
   { name: 'Keck I', metres: 10, year: 1993, kind: 'light' },
   { name: 'Extremely Large Telescope', metres: 39, year: null, kind: 'light' },
 ];
+
+/** An anchor id for a name on the Discovery page: "Cecilia Payne-Gaposchkin" is "cecilia-payne-gaposchkin". */
+export const idOf = (name: string) => name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
