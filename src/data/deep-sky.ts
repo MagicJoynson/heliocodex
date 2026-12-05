@@ -1136,7 +1136,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m10-globular-cluster-hubble.jpg', width: 1100, height: 1100,
       alt: 'A rich ball of white, blue and orange stars, packed thickest at the centre and thinning out towards the edges.',
-      caption: '<b>A photograph.</b> Messier 10, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
+      caption: '<b>A photograph.</b> The central region of Messier 10, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
     },
     lessons: ['star-clusters'],
     sources: [
@@ -1240,7 +1240,7 @@ export const DEEP_SKY: DeepSky[] = [
     ],
     photo: {
       src: '/img/learn/m62-globular-cluster-hubble.jpg', width: 1100, height: 1129,
-      alt: 'A ball of pale pink and white stars with a dense bright core, and orange stars scattered across the dark sky around it.',
+      alt: 'Part of a ball of pale pink and white stars, densest at the left edge of the frame, with orange stars scattered across the dark sky to the right.',
       caption: '<b>A photograph.</b> Messier 62, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA, S. Anderson et al. CC BY 4.0.',
     },
     lessons: ['star-clusters'],
@@ -1297,13 +1297,13 @@ export const DEEP_SKY: DeepSky[] = [
     cells: [
       { key: 'distance', value: 'About 32', unit: 'million light years', note: 'Both NASA and ESA/Hubble give this figure.' },
       { key: 'type', value: 'Spiral', note: 'A galaxy with arms of stars and gas winding out from its centre.' },
-      { key: 'found', label: 'Found', value: '1780', note: 'By Charles Messier’s observing assistant, NASA says.' },
+      { key: 'found', label: 'Found', value: '1780', note: 'By Charles Messier’s observing assistant, the French astronomer Pierre Méchain, NASA says.' },
     ],
     chapters: [
       {
         title: 'What it is',
         paras: [
-          'Messier 74 is a spiral galaxy in the constellation Pisces. NASA says Charles Messier’s observing assistant found it in 1780.',
+          'Messier 74 is a spiral galaxy in the constellation Pisces. NASA says Charles Messier’s observing assistant, the French astronomer Pierre Méchain, found it in 1780.',
           'ESA/Hubble titled its picture of it “Hubble Gazes into M74”.',
         ],
       },
@@ -1324,7 +1324,7 @@ export const DEEP_SKY: DeepSky[] = [
     name: 'Messier 66',
     kind: 'Spiral galaxy',
     summary: 'Messier 66 is a spiral galaxy in the constellation Leo, about 35 million light years away, found in 1780 by Charles Messier.',
-    lead: 'A spiral galaxy in Leo that ESA/Hubble calls the heavyweight of the Leo Triplet.',
+    lead: 'A spiral galaxy in Leo that an ESA/Hubble headline calls the heavyweight of the Leo Triplet.',
     constellation: 'Leo',
     m: 66,
     ly: 35000000,
@@ -1345,8 +1345,8 @@ export const DEEP_SKY: DeepSky[] = [
     ],
     photo: {
       src: '/img/learn/m66-galaxy-hubble.jpg', width: 1100, height: 762,
-      alt: 'A tilted spiral galaxy with a bright core, dark brown lanes of dust curving through its arms and pink glowing clouds of gas.',
-      caption: '<b>A photograph.</b> Messier 66, from the Hubble Space Telescope, cut down in size. Credit: NASA, ESA and the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration. Acknowledgement: Davide De Martin and Robert Gendler. CC BY 4.0.',
+      alt: 'A close-up of a tilted spiral galaxy, its bright core at the top, dark brown lanes of dust curving through its arms and pink glowing clouds of gas.',
+      caption: '<b>A photograph.</b> Part of Messier 66, from the Hubble Space Telescope, cut down in size. Credit: NASA, ESA and the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration. Acknowledgement: Davide De Martin and Robert Gendler. CC BY 4.0.',
     },
     lessons: ['kinds-of-galaxy'],
     sources: [
