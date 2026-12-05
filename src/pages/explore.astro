@@ -282,7 +282,7 @@ import { groups } from '../lib/nav';
     <script>
       import { createWorld } from '../lib/v2/engine/world';
       import { GEARS } from '../lib/v2/engine/flight';
-      import { DRAWN, DRAWN_STAR, DRAWN_PLAIN, KIND_LABEL } from '../data/drawn-from';
+      import { DRAWN, DRAWN_STAR, DRAWN_PLAIN, DRAWN_POINT, KIND_LABEL } from '../data/drawn-from';
       import { SUN_WIDTH_KM } from '../lib/sun';
       const $ = (id: string) => document.getElementById(id)!;
       const body = document.body;
@@ -337,10 +337,13 @@ import { groups } from '../lib/nav';
       };
       const kinds: Record<string, string> = {}; // what each result is, shown beside its name
       // what the place you are at is drawn from: measured, reconstructed or illustrative. Only close to a body; far out the place's own note says it
-      const drawnLine = (r: { far?: boolean; mode: string }) => {
+      const noSize = new Set<string>();
+      const drawnLine = (r: { far?: boolean; mode: string; alt?: number }) => {
         const id = focusId || world?.focus.id || '';
-        if (r.far || !id || r.mode !== 'free') return '';
-        const d = id.startsWith('star:') ? DRAWN_STAR : DRAWN[id] ?? (kinds[id] && /^(Moon of|Dwarf|Asteroid|Comet|Small)/.test(kinds[id]) ? DRAWN_PLAIN : undefined);
+        const star = id.startsWith('star:');
+        // a star is always "far" from the Sun, so it counts as near when you are within 50 light years of it
+        if (!id || r.mode !== 'free' || (star ? (r.alt ?? Infinity) > 50 * LY : r.far)) return '';
+        const d = star ? DRAWN_STAR : DRAWN[id] ?? (noSize.has(id) ? DRAWN_POINT : kinds[id] && /^(Moon of|Dwarf|Asteroid|Comet|Small)/.test(kinds[id]) ? DRAWN_PLAIN : undefined);
         return d ? `${KIND_LABEL[d.kind]}: ${d.line.charAt(0).toLowerCase()}${d.line.slice(1)}` : '';
       };
       // past the speed of light the readout says so: this is a way of looking round, not travel as it could happen
@@ -471,7 +474,7 @@ import { groups } from '../lib/nav';
               $('r-k2').textContent = r.mode === 'free' ? (r.coasting ? `${fmtSpeed(r.speed)}${accel(r.speed)} · coasting, X to stop` : `${fmtSpeed(r.speed)}${accel(r.speed)}`) : football && r.far ? `Sun as a football: ${fmt(shown(r.alt) * (0.22 / (SUN_WIDTH_KM * 1000)))}` : '';
             }
             $('tech').textContent = r.tech;
-            $('gen').textContent = r.note ?? drawnLine(r);
+            $('gen').textContent = (r.far ? drawnLine(r) || r.note : r.note ?? drawnLine(r)) ?? '';
             $('gen').classList.toggle('illus', !!r.illustrative);
             body.classList.toggle('far', !!r.far);
             body.classList.toggle('free', r.mode === 'free');
@@ -688,6 +691,7 @@ import { groups } from '../lib/nav';
       import('../data/bodies/index').then(({ allBodies }) => {
         bodyList = allBodies.filter((b) => b.id && b.name).map((b) => [b.id, b.name] as [string, string]);
         const nameOf = new Map(allBodies.map((b) => [b.id, b.name]));
+        for (const b of allBodies) if (!b.meanRadiusKm) noSize.add(b.id);
         for (const b of allBodies) kinds[b.id] = b.kind === 'moon' ? `Moon of ${nameOf.get(b.parent ?? '') ?? 'a planet'}` : b.kind === 'dwarf' ? 'Dwarf planet' : b.kind === 'asteroid' ? 'Asteroid' : b.kind === 'comet' ? 'Comet' : b.kind === 'planet' ? 'Planet' : b.kind === 'star' ? 'Star' : kinds[b.id] ?? 'Place';
       }).catch(() => {});
       let catalogue: [string, string, string][] = []; // id, shown name, text searched

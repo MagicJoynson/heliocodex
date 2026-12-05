@@ -20,16 +20,18 @@ export const DRAWN: Record<string, Drawn> = {
   ganymede: { kind: 'reconstructed', line: 'A mosaic of Galileo and Voyager pictures (USGS), in the grey they were taken in. The poles are filled in' },
   callisto: { kind: 'reconstructed', line: 'A mosaic of Galileo and Voyager pictures (USGS), in the grey they were taken in. The poles are filled in' },
   titan: { kind: 'reconstructed', line: 'A map from Cassini pictures (NASA, USGS), in the grey they were taken in. The poles are filled in' },
-  enceladus: { kind: 'reconstructed', line: 'A map from Cassini pictures (NASA). We turned its exaggerated colour down and filled the gaps' },
-  dione: { kind: 'reconstructed', line: 'A map from Cassini pictures (NASA). We turned its exaggerated colour down and filled the gaps' },
-  rhea: { kind: 'reconstructed', line: 'A map from Cassini pictures (NASA). We turned its exaggerated colour down and filled the gaps' },
-  moon: { kind: 'illustrative', line: 'A colour picture of the surface from Solar System Scope. It gives the look; this site does not record what it is built from' },
+  enceladus: { kind: 'reconstructed', line: 'A map from Cassini pictures (NASA). We turned NASA’s exaggerated colour down and filled the gaps' },
+  dione: { kind: 'reconstructed', line: 'A map from Cassini pictures (NASA). We turned NASA’s exaggerated colour down and filled the gaps' },
+  rhea: { kind: 'reconstructed', line: 'A map from Cassini pictures (NASA). We turned NASA’s exaggerated colour down and filled the gaps' },
+  moon: { kind: 'measured', line: `The surface is built from NASA mission pictures, ${SSS}` },
   sun: { kind: 'illustrative', line: 'A texture picture from Solar System Scope. The real surface boils and changes; this does not' },
-  venus: { kind: 'illustrative', line: 'A picture of the clouds from Solar System Scope. The surface beneath them cannot be seen by a camera' },
-  uranus: { kind: 'illustrative', line: 'A colour picture from Solar System Scope. It gives the look; this site does not record what it is built from' },
-  neptune: { kind: 'illustrative', line: 'A colour picture from Solar System Scope. It gives the look; this site does not record what it is built from' },
+  venus: { kind: 'illustrative', line: 'A picture of the clouds, as put together by Solar System Scope. A camera in visible light cannot see the surface beneath them' },
+  uranus: { kind: 'measured', line: `The cloud tops are built from NASA mission pictures, ${SSS}` },
+  neptune: { kind: 'measured', line: `The cloud tops are built from NASA mission pictures, ${SSS}` },
 };
 /** the same for anything without its own entry: a star, or a body drawn as a plain globe */
-export const DRAWN_STAR: Drawn = { kind: 'measured', line: 'Position and brightness are measured (Hipparcos, by way of the HYG catalogue). The star is drawn as a point of light, with no surface' };
-export const DRAWN_PLAIN: Drawn = { kind: 'illustrative', line: 'Its path and size are measured. Its surface has no map here, so it is drawn as a plain globe' };
+export const DRAWN_STAR: Drawn = { kind: 'measured', line: 'Hipparcos (by way of the HYG catalogue) measured its position and brightness. It is drawn as a point of light, with no surface' };
+export const DRAWN_PLAIN: Drawn = { kind: 'illustrative', line: 'Its path and mean size are measured. Its surface has no map here, so it is drawn as a plain globe' };
+/** a body whose size is not on record: the engine can only show where it is */
+export const DRAWN_POINT: Drawn = { kind: 'illustrative', line: 'Its path is measured. Its size is not recorded here, so it is shown as a point of light' };
 export const KIND_LABEL: Record<DrawnKind, string> = { measured: 'Measured', reconstructed: 'Reconstructed', illustrative: 'Illustrative' };
