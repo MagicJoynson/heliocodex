@@ -118,6 +118,8 @@ export function rank(all: Entry[], query: string, max = 8): Entry[] {
       else if (meaning.every((t) => inWords(t))) s = 32;
       else if (meaning.every((t) => inWords(t) || inAsk(t))) s = tokens.length > 1 ? 34 : 36;
       else if (tokens.length > 1 && meaning.every((t) => inWords(t) || inAsk(t) || L.textWords!.some((w) => w.startsWith(t)))) s = 46;
+      // One word that no name or question holds but a summary does (a person's name, say): the lessons and terms that say it, after everything named by it.
+      else if (tokens.length === 1 && meaning.length === 1 && tokens[0].length >= 5 && L.textWords!.some((w) => w === tokens[0] || w === tokens[0] + 's')) s = 48; // the apostrophe is dropped, so "Einstein's" is "einsteins"
     }
     // A longer question that names a place or a star ("how far is the moon"): offer it first. The whole word must match.
     if (s < 0 && tokens.length > 1 && nameWords.length === 1 && e[1] !== 'Page' && e[1] !== 'Star (catalogue)' && kindRank(e[1]) <= 2 && meaning.some((t) => t.length >= 3 && stem(nameWords[0]) === t)) s = 33;
