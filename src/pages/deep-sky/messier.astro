@@ -1,0 +1,97 @@
+---
+// The objects that carry a Messier number, in one table. Rows come from the same data as the object pages.
+import Reading from '../../layouts/Reading.astro';
+import { DEEP_SKY } from '../../data/deep-sky';
+const rows = DEEP_SKY.filter((d) => d.m && d.ly)
+  .map((d) => {
+    const c = d.cells.find((x) => x.key === 'distance');
+    return { d, m: d.m!, ly: d.ly!, dist: c ? `${c.value} ${c.unit ?? ''}`.trim() : '' };
+  })
+  .sort((a, b) => a.m - b.m);
+---
+<Reading title="The Messier catalogue" path="/deep-sky/messier" description="The galaxies, nebulae and star clusters on Heliocodex that carry a Messier number, in one sortable table: number, name, kind, constellation and distance.">
+  <header class="ms-head">
+    <h1>The Messier catalogue</h1>
+    <p class="lead">Every object here that carries a Messier number, in one table. Press a heading to sort by it. Each name opens its page, with the sources for its figures. More are added as their pages are written.</p>
+  </header>
+  <p class="ms-count" role="status" aria-live="polite">{rows.length} objects</p>
+  <div class="ms-wrap">
+    <table class="ms" data-table>
+      <thead><tr>
+        <th scope="col" class="n" data-key="m">Messier</th>
+        <th scope="col" data-key="name">Name</th>
+        <th scope="col" data-key="kind">Kind</th>
+        <th scope="col" data-key="con">Constellation</th>
+        <th scope="col" class="n" data-key="ly">Distance</th>
+      </tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr data-m={r.m} data-name={r.d.name.replace(/^The /, '').toLowerCase()} data-kind={r.d.kind.toLowerCase()} data-con={r.d.constellation.toLowerCase()} data-ly={r.ly}>
+            <td class="n" data-l="Messier">M{r.m}</td>
+            <th scope="row"><a href={`/deep-sky/${r.d.id}`}>{r.d.name}</a></th>
+            <td data-l="Kind">{r.d.kind}</td>
+            <td data-l="Constellation">{r.d.constellation}</td>
+            <td class="n" data-l="Distance">{r.dist}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="ms-note">Distances are the figure each page leads with. Where NASA, ESA or ESO give different figures, the page says so. Back to <a href="/deep-sky">all galaxies and nebulae</a>.</p>
+</Reading>
+
+<script>
+  const table = document.querySelector<HTMLTableElement>('[data-table]');
+  const tbody = table?.querySelector('tbody');
+  if (table && tbody) {
+    const heads = [...table.querySelectorAll<HTMLTableCellElement>('th[data-key]')];
+    const NUM = new Set(['m', 'ly']);
+    let key = 'm', dir = 1;
+    for (const th of heads) {
+      const label = th.textContent!;
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'th-sort'; btn.textContent = label;
+      btn.addEventListener('click', () => { dir = key === th.dataset.key! ? -dir : 1; key = th.dataset.key!; apply(); });
+      th.textContent = ''; th.appendChild(btn);
+    }
+    function apply(): void {
+      const rows = [...tbody!.querySelectorAll<HTMLTableRowElement>('tr')];
+      rows.sort((a, b) => {
+        const x = a.dataset[key] ?? '', y = b.dataset[key] ?? '';
+        const c = NUM.has(key) ? Number(x) - Number(y) : x.localeCompare(y, 'en-GB');
+        return (c || Number(a.dataset.m) - Number(b.dataset.m)) * dir;
+      });
+      rows.forEach((r) => tbody!.appendChild(r));
+      for (const th of heads) th.setAttribute('aria-sort', th.dataset.key === key ? (dir === 1 ? 'ascending' : 'descending') : 'none');
+    }
+    apply();
+  }
+</script>
+
+<style>
+  .ms-head h1 { font: 300 clamp(2.4rem, 5.5vw, 4rem)/1.05 var(--r-serif); margin: 0 0 1rem; }
+  .ms-head .lead { max-width: 42rem; font: 300 1.2rem/1.55 var(--r-serif); color: var(--ink-soft); }
+  .ms-count { font: 400 .8125rem/1.4 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); margin: 28px 0 6px; }
+  .ms-wrap { overflow-x: auto; }
+  .ms { width: 100%; border-collapse: collapse; font: 400 1rem/1.35 var(--r-serif); }
+  .ms th, .ms td { text-align: left; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
+  .ms thead th { font: 400 .8125rem/1.3 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+  .ms .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ms tbody th { font-weight: 400; }
+  .ms :global(.th-sort) { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; background: none; border: 0; padding: 12px 0; min-height: 44px; min-width: 44px; cursor: pointer; border-bottom: 1px solid transparent; text-align: inherit; }
+  .ms :global(.th-sort:hover), .ms :global(.th-sort:focus-visible) { color: var(--accent); border-bottom-color: var(--accent); }
+  .ms th[aria-sort='ascending'] :global(.th-sort)::after { content: ' ↑'; } .ms th[aria-sort='descending'] :global(.th-sort)::after { content: ' ↓'; }
+  .ms tbody th a { color: var(--ink); text-decoration: none; border-bottom: 1px solid rgba(236,231,220,.3); }
+  .ms tbody th a:hover, .ms tbody th a:focus-visible { color: var(--accent); border-bottom-color: var(--accent); }
+  .ms td { color: var(--ink-soft); }
+  .ms-note { font: 300 .95rem/1.55 var(--r-serif); color: var(--ink-faint); max-width: 46rem; margin: 1.4rem 0 0; }
+  @media (max-width: 760px) {
+    .ms thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .ms, .ms tbody, .ms tr, .ms tbody th, .ms td { display: block; }
+    .ms tr { padding: 10px 0; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 10px; }
+    .ms th, .ms td { border: 0; padding: 0 0 4px; }
+    .ms tbody th { grid-column: 1 / -1; font-size: 1.2rem; order: -1; }
+    .ms td::before { content: attr(data-l); display: block; font: 400 .8125rem/1.4 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); }
+    .ms .n { text-align: left; white-space: normal; }
+  }
+</style>

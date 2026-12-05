@@ -15,6 +15,10 @@ export interface DeepSky {
   summary: string;
   lead: string;
   constellation: string;
+  /** Messier catalogue number, where the object has one */
+  m?: number;
+  /** distance in light years, for sorting the Messier table; the cell holds the figure as written */
+  ly?: number;
   cells: DeepSkyCell[];
   chapters: { title: string; paras: string[] }[];
   photo: { src: string; width: number; height: number; alt: string; caption: string };
@@ -38,6 +42,8 @@ export const DEEP_SKY: DeepSky[] = [
     summary: 'The Andromeda Galaxy (M31) is a spiral galaxy 2.5 million light years away in the constellation Andromeda, the nearest large galaxy to the Milky Way.',
     lead: 'The nearest large galaxy to our own, and a faint smudge you can see without a telescope from a dark site.',
     constellation: 'Andromeda',
+    m: 31,
+    ly: 2500000,
     also: 'M31 Messier 31 NGC 224 Andromeda',
     cells: [
       { key: 'distance', value: '2.5', unit: 'million light years', note: 'Light leaving it now arrives in 2.5 million years. A survey of nearby galaxies (McConnachie 2012) puts it at 783 kiloparsecs, which is 2.55 million light years.' },
@@ -84,6 +90,8 @@ export const DEEP_SKY: DeepSky[] = [
     summary: 'The Crab Nebula (M1) is the remains of a star that exploded in 1054, about 6,500 light years away in Taurus, with a pulsar at its centre that turns about 30 times a second.',
     lead: 'What is left of a star that Chinese astronomers saw explode in the year 1054.',
     constellation: 'Taurus',
+    m: 1,
+    ly: 6500,
     also: 'M1 Messier 1 NGC 1952 SN 1054 supernova remnant pulsar',
     cells: [
       { key: 'distance', value: '6,500', unit: 'light years', note: 'The figure ESA/Hubble gives for the nebula. Measuring distances inside the Galaxy this way is hard, and published values for the Crab differ somewhat.' },
@@ -119,6 +127,8 @@ export const DEEP_SKY: DeepSky[] = [
     summary: 'The Orion Nebula (M42) is a cloud of glowing gas about 1,300 light years away where stars are forming, visible to the unaided eye below Orion’s belt.',
     lead: 'A cloud of glowing gas where new stars are being made, and the fuzzy patch below Orion’s belt.',
     constellation: 'Orion',
+    m: 42,
+    ly: 1300,
     also: 'M42 Messier 42 NGC 1976 great nebula Trapezium',
     cells: [
       { key: 'distance', value: 'About 1,300', unit: 'light years', note: 'The Orion Nebula Cluster is 388 ± 5 parsecs away, about 1,265 light years (Kounkel and others 2017, from radio positions measured over about two years). Older sources, including the 2006 Hubble release, say 1,500.' },
@@ -234,6 +244,8 @@ export const DEEP_SKY: DeepSky[] = [
     summary: 'The Whirlpool Galaxy (M51) is a spiral galaxy about 25 million light years away in Canes Venatici, seen face on, with a smaller galaxy at the end of one arm.',
     lead: 'A spiral galaxy seen square on, so that its arms show as clearly as in a drawing.',
     constellation: 'Canes Venatici',
+    m: 51,
+    ly: 25000000,
     also: 'M51 Messier 51 NGC 5194 NGC 5195 spiral',
     cells: [
       { key: 'distance', value: 'About 25', unit: 'million light years', note: 'ESA/Hubble’s figure. Published measurements differ by a few million light years depending on the method.' },
@@ -265,6 +277,8 @@ export const DEEP_SKY: DeepSky[] = [
     summary: 'The Ring Nebula (M57) is a shell of gas cast off by a dying Sun-like star, about 2,000 light years away in the constellation Lyra.',
     lead: 'The outer layers of a star like the Sun, drifting away round the white dwarf it has left behind.',
     constellation: 'Lyra',
+    m: 57,
+    ly: 2000,
     also: 'M57 Messier 57 NGC 6720 planetary nebula white dwarf',
     cells: [
       { key: 'distance', value: '2,000', unit: 'light years', note: 'NASA’s Messier catalogue figure. ESA/Hubble’s page for this picture says about 2,500, so the sources differ.' },
@@ -297,6 +311,8 @@ export const DEEP_SKY: DeepSky[] = [
     summary: 'The Triangulum Galaxy (M33) is a spiral galaxy about 3 million light years away in the constellation Triangulum, about half the size of the Milky Way.',
     lead: 'A spiral galaxy about half the size of the Milky Way, in the triangle-shaped constellation Triangulum.',
     constellation: 'Triangulum',
+    m: 33,
+    ly: 3000000,
     also: 'M33 Messier 33 NGC 598 Triangulum pinwheel spiral Local Group',
     cells: [
       { key: 'distance', value: 'About 3', unit: 'million light years', note: 'NASA’s and ESA/Hubble’s figure.' },
@@ -331,6 +347,8 @@ export const DEEP_SKY: DeepSky[] = [
     summary: 'The Sombrero Galaxy (M104) is a spiral galaxy about 30 million light years away in Virgo, seen nearly edge-on, with a bright core and a thick dark lane of dust.',
     lead: 'A spiral galaxy tilted almost edge-on, with a bright bulge and a dark dust lane round its middle.',
     constellation: 'Virgo',
+    m: 104,
+    ly: 30000000,
     also: 'M104 Messier 104 NGC 4594 spiral edge-on Virgo cluster',
     cells: [
       { key: 'distance', value: 'About 30', unit: 'million light years', note: 'ESA/Hubble’s figure. NASA’s Messier page says 28 million, so the sources differ.' },
@@ -428,6 +446,8 @@ export const DEEP_SKY: DeepSky[] = [
     summary: 'The Eagle Nebula (M16) is a star-forming cloud and young star cluster about 7,000 light years away in Serpens, home of the Pillars of Creation.',
     lead: 'A glowing cloud and a cluster of young stars, with the Pillars of Creation at its heart.',
     constellation: 'Serpens',
+    m: 16,
+    ly: 7000,
     also: 'M16 Messier 16 NGC 6611 IC 4703 star queen nebula',
     cells: [
       { key: 'distance', value: '7,000', unit: 'light years', note: 'NASA, ESO and ESA/Hubble give this. NASA’s Webb page on the Pillars says 6,500, so the sources differ.' },
@@ -464,6 +484,8 @@ export const DEEP_SKY: DeepSky[] = [
     summary: 'The Black Eye Galaxy (M64, NGC 4826) is a spiral galaxy about 17 million light years away in Coma Berenices, named for the dark band of dust across one side of its bright core.',
     lead: 'A spiral galaxy with a dark band of dust across one side of its bright centre, like a black eye.',
     constellation: 'Coma Berenices',
+    m: 64,
+    ly: 17000000,
     also: 'M64 Messier 64 NGC 4826 Evil Eye spiral dust lane Coma Berenices',
     cells: [
       { key: 'distance', value: '17', unit: 'million light years', note: 'Both ESA/Hubble and NASA’s Messier page give this figure.' },
@@ -487,6 +509,287 @@ export const DEEP_SKY: DeepSky[] = [
     sources: [
       { label: 'ESA/Hubble, potw2108a: Eye in the Sky', url: 'https://esahubble.org/images/potw2108a/' },
       { label: 'NASA, Hubble Messier catalog: M64, the Black Eye Galaxy', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-64/' },
+    ],
+  },
+  {
+    id: 'hercules-cluster',
+    name: 'The Hercules Cluster',
+    kind: 'Globular cluster',
+    summary: 'The Hercules Cluster (M13) is a globular cluster of stars about 25,000 light years away in the constellation Hercules, found by Edmond Halley in 1714.',
+    lead: 'A tight ball of very old stars, seen here at its crowded centre.',
+    constellation: 'Hercules',
+    m: 13,
+    ly: 25000,
+    also: 'M13 Messier 13 globular cluster Hercules Halley',
+    cells: [
+      { key: 'distance', value: '25,000', unit: 'light years', note: 'Both NASA and ESA/Hubble give this figure.' },
+      { key: 'type', value: 'Globular cluster', note: 'A tight ball of very old stars held together by gravity.' },
+      { key: 'found', label: 'Found', value: '1714', note: 'By Edmond Halley, NASA says.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'The Hercules Cluster, Messier 13, is a globular cluster in the constellation Hercules. NASA says Edmond Halley, of Halley’s comet fame, found it in 1714.',
+          'ESA/Hubble calls this view “The crowded heart of the Hercules globular cluster”. It shows the centre, where the stars are packed most closely.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m13-hercules-cluster-hubble.jpg', width: 1100, height: 1100,
+      alt: 'A dense field of thousands of white, blue and gold stars, packed more closely towards the middle.',
+      caption: '<b>A photograph.</b> The centre of the Hercules Cluster, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble and NASA, CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M13, the Hercules Cluster', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-13/' },
+      { label: 'ESA/Hubble, potw1011a: The crowded heart of the Hercules globular cluster', url: 'https://esahubble.org/images/potw1011a/' },
+    ],
+  },
+  {
+    id: 'messier-2',
+    name: 'Messier 2',
+    kind: 'Globular cluster',
+    summary: 'Messier 2 is a globular cluster of stars in the constellation Aquarius, 37,000 light years away by NASA’s figure and 55,000 by ESA/Hubble’s, found by Jean-Dominique Maraldi in 1746.',
+    lead: 'A tight ball of very old stars whose distance two space agencies give differently.',
+    constellation: 'Aquarius',
+    m: 2,
+    ly: 37000,
+    also: 'M2 Messier 2 globular cluster Aquarius Maraldi',
+    cells: [
+      { key: 'distance', value: 'About 37,000', unit: 'light years', note: 'NASA’s Messier catalogue figure. ESA/Hubble’s page for this picture says 55,000, so the sources differ.' },
+      { key: 'size', value: 'Over 150', unit: 'light years across', note: 'NASA’s Messier catalogue page.' },
+      { key: 'type', value: 'Globular cluster', note: 'A tight ball of very old stars held together by gravity.' },
+      { key: 'found', label: 'Found', value: '1746', note: 'By the French astronomer Jean-Dominique Maraldi, NASA says.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 2 is a globular cluster in the constellation Aquarius. NASA says it is more than 150 light years across.',
+          'ESA/Hubble titled its picture of it “The largest of its kind”.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m2-globular-cluster-hubble.jpg', width: 1100, height: 1106,
+      alt: 'A dense ball of white, blue and orange stars, thickest at the centre and thinning out towards the edges.',
+      caption: '<b>A photograph.</b> Messier 2, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA, G. Piotto et al., CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M2', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-2/' },
+      { label: 'ESA/Hubble, potw1913a: The largest of its kind', url: 'https://esahubble.org/images/potw1913a/' },
+    ],
+  },
+  {
+    id: 'dumbbell-nebula',
+    name: 'The Dumbbell Nebula',
+    kind: 'Planetary nebula',
+    summary: 'The Dumbbell Nebula (M27) is a planetary nebula about 1,200 light years away in the constellation Vulpecula, spotted by Charles Messier in 1764.',
+    lead: 'The glowing gas of a dying star, seen in close-up.',
+    constellation: 'Vulpecula',
+    m: 27,
+    ly: 1200,
+    also: 'M27 Messier 27 planetary nebula Vulpecula Messier',
+    cells: [
+      { key: 'distance', value: '1,200', unit: 'light years', note: 'Both NASA and ESA/Hubble give this figure.' },
+      { key: 'type', value: 'Planetary nebula', note: 'The glowing gas shed by a dying star.' },
+      { key: 'found', label: 'Found', value: '1764', note: 'Spotted by Charles Messier, NASA says.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'M27, the Dumbbell Nebula, is a planetary nebula in the constellation Vulpecula. NASA says Charles Messier spotted it in 1764.',
+          'The picture is a close-up of a small part of the nebula, which ESA/Hubble titled “Close-up of M27, the Dumbbell Nebula”. NASA’s page puts the knots of gas in it at 17 billion to 56 billion kilometres across.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/dumbbell-nebula-hubble.jpg', width: 1100, height: 654,
+      alt: 'A close view of glowing gas in blue, green and orange, with a bright yellow wedge of light and a scatter of small stars.',
+      caption: '<b>A photograph.</b> A close-up of part of the Dumbbell Nebula, from the Hubble Space Telescope, cut down in size. Credit: NASA/ESA and the Hubble Heritage Team (STScI/AURA), CC BY 4.0.',
+    },
+    lessons: ['how-stars-live-and-die', 'nebulae-and-star-birth'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M27, the Dumbbell Nebula', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-27/' },
+      { label: 'ESA/Hubble, opo0306a: Close-up of M27, the Dumbbell Nebula', url: 'https://esahubble.org/images/opo0306a/' },
+    ],
+  },
+  {
+    id: 'lagoon-nebula',
+    name: 'The Lagoon Nebula',
+    kind: 'Emission nebula',
+    summary: 'The Lagoon Nebula (M8) is a glowing cloud of gas about 5,200 light years away in the constellation Sagittarius, found by Giovanni Battista Hodierna in 1654.',
+    lead: 'A glowing cloud of gas, seen here in close-up at its centre.',
+    constellation: 'Sagittarius',
+    m: 8,
+    ly: 5200,
+    also: 'M8 Messier 8 emission nebula Sagittarius Hodierna',
+    cells: [
+      { key: 'distance', value: 'About 5,200', unit: 'light years', note: 'NASA’s Messier catalogue figure. ESA/Hubble’s pages give 5,000 for this picture and 4,500 for another, so the sources differ.' },
+      { key: 'type', value: 'Emission nebula', note: 'A cloud of gas that glows.' },
+      { key: 'found', label: 'Found', value: '1654', note: 'By the Italian astronomer Giovanni Battista Hodierna, NASA says.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'The Lagoon Nebula, Messier 8, is an emission nebula in the constellation Sagittarius. NASA says Giovanni Battista Hodierna found it in 1654.',
+          'The picture shows the centre of the nebula. ESA/Hubble titled it “Waves breaking in the stellar lagoon”.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/lagoon-nebula-hubble.jpg', width: 1100, height: 562,
+      alt: 'A close view of glowing yellow and green gas in rippled layers, with a few blue stars along the top edge.',
+      caption: '<b>A photograph.</b> The centre of the Lagoon Nebula, from the Hubble Space Telescope, cut down in size. Credit: NASA, ESA. CC BY 4.0.',
+    },
+    lessons: ['nebulae-and-star-birth'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M8, the Lagoon Nebula', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-8/' },
+      { label: 'ESA/Hubble, heic1015a: Waves breaking in the stellar lagoon', url: 'https://esahubble.org/images/heic1015a/' },
+    ],
+  },
+  {
+    id: 'omega-nebula',
+    name: 'The Omega Nebula',
+    kind: 'Emission nebula',
+    summary: 'The Omega Nebula (M17), also called the Swan Nebula, is a glowing cloud of gas about 5,500 light years away in the constellation Sagittarius, found by Jean-Philippe Loys de Chéseaux in 1745.',
+    lead: 'A glowing cloud of gas, seen here in a small region of its turbulent edge.',
+    constellation: 'Sagittarius',
+    m: 17,
+    ly: 5500,
+    also: 'M17 Messier 17 Swan Nebula emission nebula Sagittarius Chéseaux',
+    cells: [
+      { key: 'distance', value: '5,500', unit: 'light years', note: 'Both NASA and ESA/Hubble give this figure.' },
+      { key: 'type', value: 'Emission nebula', note: 'A cloud of gas that glows.' },
+      { key: 'found', label: 'Found', value: '1745', note: 'By the Swiss astronomer Jean-Philippe Loys de Chéseaux, NASA says.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 17 is known as the Omega Nebula and the Swan Nebula. It is an emission nebula in the constellation Sagittarius. NASA says Jean-Philippe Loys de Chéseaux found it in 1745, the same year as the Eagle Nebula.',
+          'The picture is of a small region inside it, which ESA/Hubble titled “A perfect storm of turbulent gases”.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/omega-nebula-hubble.jpg', width: 1100, height: 893,
+      alt: 'Ridges of glowing orange and gold gas rising from the lower right in front of a pale blue-green haze, with a few small stars.',
+      caption: '<b>A photograph.</b> A small region of the Omega Nebula, from the Hubble Space Telescope, cut down in size. Credit: European Space Agency, NASA, and J. Hester (Arizona State University), CC BY 4.0.',
+    },
+    lessons: ['nebulae-and-star-birth'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M17, the Omega Nebula', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-17/' },
+      { label: 'ESA/Hubble, heic0305a: A perfect storm of turbulent gases', url: 'https://esahubble.org/images/heic0305a/' },
+    ],
+  },
+  {
+    id: 'trifid-nebula',
+    name: 'The Trifid Nebula',
+    kind: 'Star-forming nebula',
+    summary: 'The Trifid Nebula (M20) is a star-forming nebula in the constellation Sagittarius, 5,000 light years away by NASA’s figure and 9,000 by ESA/Hubble’s, found by Charles Messier in 1764.',
+    lead: 'A star-forming cloud of gas and dust, seen here in close-up.',
+    constellation: 'Sagittarius',
+    m: 20,
+    ly: 5000,
+    also: 'M20 Messier 20 Trifid star-forming nebula Sagittarius Messier',
+    cells: [
+      { key: 'distance', value: 'About 5,000', unit: 'light years', note: 'NASA’s Messier catalogue figure. ESA/Hubble’s page for this picture says 9,000, so the sources differ widely.' },
+      { key: 'type', value: 'Nebula', note: 'A cloud of gas and dust in which stars are forming.' },
+      { key: 'found', label: 'Found', value: '1764', note: 'By Charles Messier, NASA says.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'M20, the Trifid Nebula, is a star-forming nebula in the constellation Sagittarius. NASA says Charles Messier discovered it in 1764.',
+          'ESA/Hubble titled its picture of it “The Trifid Nebula: stellar sibling rivalry”.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/trifid-nebula-hubble.jpg', width: 1100, height: 1084,
+      alt: 'Pillars and ridges of dark and glowing orange gas against a blue-green haze, with a few bright pink stars, in an image with notched corners.',
+      caption: '<b>A photograph.</b> A view of the Trifid Nebula, from the Hubble Space Telescope, cut down in size. Credit: NASA/ESA and Jeff Hester (Arizona State University), CC BY 4.0.',
+    },
+    lessons: ['nebulae-and-star-birth'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M20, the Trifid Nebula', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-20/' },
+      { label: 'ESA/Hubble, opo9942a: The Trifid Nebula: stellar sibling rivalry', url: 'https://esahubble.org/images/opo9942a/' },
+    ],
+  },
+  {
+    id: 'messier-81',
+    name: 'Messier 81',
+    kind: 'Spiral galaxy',
+    summary: 'Messier 81 is a spiral galaxy about 11.6 million light years away in the constellation Ursa Major, found by Johann Elert Bode in 1774.',
+    lead: 'A grand design spiral galaxy, with arms winding in towards a bright core.',
+    constellation: 'Ursa Major',
+    m: 81,
+    ly: 11600000,
+    also: 'M81 Messier 81 Bode\'s Galaxy spiral Ursa Major Bode',
+    cells: [
+      { key: 'distance', value: 'About 11.6', unit: 'million light years', note: 'NASA’s Messier catalogue figure. ESA/Hubble’s page for this picture says 12 million, so the sources differ.' },
+      { key: 'type', value: 'Spiral', note: 'ESA/Hubble calls it a grand design spiral.' },
+      { key: 'found', label: 'Found', value: '1774', note: 'By the German astronomer Johann Elert Bode, NASA says. He found its neighbour M82 the same year.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 81 is a spiral galaxy in the constellation Ursa Major. NASA says Johann Elert Bode found it in 1774, together with its neighbour M82, the Cigar Galaxy.',
+          'ESA/Hubble’s picture shows the whole galaxy.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/bodes-galaxy-hubble.jpg', width: 1100, height: 739,
+      alt: 'A spiral galaxy with a bright cream-coloured core and thin spiral arms winding round it against a dark sky.',
+      caption: '<b>A photograph.</b> Messier 81, from the Hubble Space Telescope, cut down in size. Credit: NASA, ESA and the Hubble Heritage Team (STScI/AURA). Acknowledgment: A. Zezas and J. Huchra (Harvard-Smithsonian Center for Astrophysics), CC BY 4.0.',
+    },
+    lessons: ['kinds-of-galaxy'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M81', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-81/' },
+      { label: 'ESA/Hubble, heic0710a: Hubble photographs grand design spiral galaxy M81', url: 'https://esahubble.org/images/heic0710a/' },
+    ],
+  },
+  {
+    id: 'cigar-galaxy',
+    name: 'The Cigar Galaxy',
+    kind: 'Galaxy',
+    summary: 'The Cigar Galaxy (M82) is a galaxy about 12 million light years away in the constellation Ursa Major, found by Johann Elert Bode in 1774.',
+    lead: 'The neighbour of Messier 81, seen here at its core.',
+    constellation: 'Ursa Major',
+    m: 82,
+    ly: 12000000,
+    also: 'M82 Messier 82 Cigar Galaxy Ursa Major Bode',
+    cells: [
+      { key: 'distance', value: '12', unit: 'million light years', note: 'Both NASA and ESA/Hubble give this figure.' },
+      { key: 'type', value: 'Galaxy', note: 'NASA’s Messier catalogue lists it as a spiral galaxy.' },
+      { key: 'found', label: 'Found', value: '1774', note: 'By the German astronomer Johann Elert Bode, NASA says. He found its neighbour M81 the same year.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'M82 is called the Cigar Galaxy. NASA says Johann Elert Bode found it in 1774, along with its neighbour M81.',
+          'The picture is ESA/Hubble’s view of its core, titled “Smoke without fire: a different view of the cigar galaxy”.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/cigar-galaxy-hubble.jpg', width: 1100, height: 1080,
+      alt: 'The bright centre of a galaxy seen from the side, with dark red-brown threads of dust streaming out above and below a white glowing band.',
+      caption: '<b>A photograph.</b> The core of the Cigar Galaxy, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA, CC BY 4.0.',
+    },
+    lessons: ['kinds-of-galaxy'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M82, the Cigar Galaxy', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-82/' },
+      { label: 'ESA/Hubble, potw1201a: Smoke without fire: a different view of the cigar galaxy', url: 'https://esahubble.org/images/potw1201a/' },
     ],
   },
 ];
