@@ -59,7 +59,7 @@ const orbitOptions = orbitIds.map((id) => [id, id === 'sun' ? 'The Sun' : tidy(n
     <p class="lead">All the planets, moons, dwarf planets, asteroids and comets that have a page here, in one list. Narrow it by kind or by what it goes round, and order it by size, distance from the Sun or the year it was found. <a href="/worlds">The Solar System by distance</a> shows the same worlds laid out in space.</p>
   </header>
 
-  <details class="cat-fold" data-fold open hidden><summary>Filters and order</summary>
+  <details class="cat-fold" data-fold open><summary>Filters and order</summary>
   <form class="cat-controls" data-controls role="search" aria-label="Filter the worlds" onsubmit="return false">
     <label class="f f-q"><span>Name</span><input type="search" name="q" autocomplete="off" spellcheck="false" /></label>
     <label class="f"><span>Kind</span>
@@ -76,6 +76,8 @@ const orbitOptions = orbitIds.map((id) => [id, id === 'sun' ? 'The Sun' : tidy(n
     <button type="button" class="reset" data-reset>Clear</button>
   </form>
   </details>
+  <script is:inline>if (matchMedia('(max-width: 760px)').matches && !location.search) document.querySelector('[data-fold]').open = false;</script>
+  <noscript><style>.cat-fold { display: none; }</style></noscript>
   <p class="cat-count" data-count role="status" aria-live="polite">{rows.length} worlds</p>
 
   <div class="cat-wrap">
