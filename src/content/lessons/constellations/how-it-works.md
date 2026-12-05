@@ -3,7 +3,8 @@ sources:
   - { label: "NASA Space Place, What are constellations?", url: "https://spaceplace.nasa.gov/constellations/en/" }
   - { label: "HYG star database v4.4, David Nash", url: "https://codeberg.org/astronexus/hyg" }
   - { label: "IAU, The Constellations (1922, Delporte, 1930)", url: "https://www.iau.org/IAU/IAU/Astronomy-FAQs/Constellations.aspx" }
-  - { label: "Wikipedia, Axial precession (25,772 years; Thuban, Vega)", url: "https://en.wikipedia.org/wiki/Axial_precession" }
+  - { label: "Western Washington University, Spanel Planetarium, Precession", url: "https://astro101.wwu.edu/a101_precession.html" }
+  - { label: "University of Rochester, Precession of the equinoxes", url: "https://www.pas.rochester.edu/~blackman/ast104/precession.html" }
   - { label: "Ian Ridpath, Star Tales: Lacaille's southern survey", url: "http://www.ianridpath.com/startales/startales1d.html" }
   - { label: "Ian Ridpath, Star Tales: Bayer's Uranometria and Bayer letters", url: "http://www.ianridpath.com/startales/bayer.html" }
 lastChecked: 2026-11-10

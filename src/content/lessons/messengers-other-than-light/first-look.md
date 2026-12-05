@@ -15,7 +15,7 @@ Neutrinos are the hardest to stop. They are made wherever atoms are being built 
 
 Catching one takes a huge detector and a lot of patience. Under that building, 5,160 light sensors hang on 86 cables frozen into the ice, between about one and a half and two and a half kilometres down. Together they watch a cubic kilometre of clear ice. Once in a long while a neutrino hits an atom in it and makes a faint streak of light, and the sensors record the streak.
 
-Neutrinos bring news from places light cannot get out of. When this star blew up in 1987, three detectors caught 25 neutrinos from its collapsing core. They were recorded before anyone saw the light, because light has to work its way out through the star and neutrinos do not.
+Neutrinos bring news from places light cannot get out of. When this star blew up in 1987, three detectors caught about two dozen neutrinos from its collapsing core. They were recorded before anyone saw the light, because light has to work its way out through the star and neutrinos do not.
 
 Cosmic rays are the second messenger. They are the bare centres of atoms, mostly hydrogen, flung across space at nearly the speed of light. When one hits the top of the air it breaks into a shower of smaller particles miles long, and it is the shower that is caught. In 1991 one single particle arrived carrying as much energy as a hard tennis serve.
 

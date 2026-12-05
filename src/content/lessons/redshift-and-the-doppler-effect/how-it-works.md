@@ -1,11 +1,13 @@
 ---
 sources:
+  - { label: "NASA LAMBDA, Cosmic Microwave Background (CMB)", url: "https://lambda.gsfc.nasa.gov/education/graphic_history/microwaves.html" }
+  - { label: "Physics Today, Half of Nobel Prize in Physics honors exoplanet trailblazers", url: "https://physicstoday.aip.org/news/half-of-nobel-prize-in-physics-honors-exoplanet-trailblazers" }
   - { label: "Wikipedia, Redshift", url: "https://en.wikipedia.org/wiki/Redshift" }
   - { label: "Wikipedia, Doppler effect", url: "https://en.wikipedia.org/wiki/Doppler_effect" }
   - { label: "Physics Today, The fall and rise of the Doppler effect", url: "https://physicstoday.aip.org/features/the-fall-and-rise-of-the-doppler-effect" }
   - { label: "Way, Origins of the Expanding Universe: V. M. Slipher and the discovery of the expansion (arXiv:1212.5499)", url: "https://arxiv.org/abs/1212.5499" }
   - { label: "Hubble, A relation between distance and radial velocity among extra-galactic nebulae (PNAS 15, 1929; archive.org copy)", url: "https://archive.org/stream/hubble736874/A%20relation%20between%20distance%20and%20radial%20velocity%20among%20extra-galactic%20nebulae%20by%20Edwin%20Hubble_djvu.txt" }
-  - { label: "Wikipedia, Vesto Slipher", url: "https://en.wikipedia.org/wiki/Vesto_Slipher" }
+  - { label: "National Academy of Sciences, Biographical Memoir of Vesto Melvin Slipher", url: "https://www.nasonline.org/wp-content/uploads/2024/10/Slipher-Vesto.pdf" }
   - { label: "Carniani et al., Spectroscopic confirmation of two luminous galaxies at z~14 (arXiv:2405.18485)", url: "https://arxiv.org/abs/2405.18485" }
   - { label: "Schouws et al., Detection of [OIII]88um in JADES-GS-z14-0 at z=14.1793 (arXiv:2409.20549)", url: "https://arxiv.org/abs/2409.20549" }
   - { label: "Naidu et al., A Cosmic Miracle: a remarkably luminous galaxy at z=14.44 confirmed with JWST (arXiv:2505.11263)", url: "https://arxiv.org/abs/2505.11263" }

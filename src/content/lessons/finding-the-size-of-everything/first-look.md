@@ -6,17 +6,21 @@ sources:
   - { label: "NASA Eclipse Web Site, Transits of Venus", url: "https://eclipse.gsfc.nasa.gov/transit/transit.html" }
   - { label: "NASA Eclipse Web Site, Transits of Venus: Six Millennium Catalog", url: "https://eclipse.gsfc.nasa.gov/transit/catalog/VenusCatalog.html" }
   - { label: "Ohio State University (R. Pogge), How far to the Sun? The Venus Transits of 1761 and 1769", url: "http://www.astronomy.ohio-state.edu/~pogge/Ast161/Unit4/venussun.html" }
-  - { label: "Wikipedia, Transit of Venus", url: "https://en.wikipedia.org/wiki/Transit_of_Venus" }
+  - { label: "NASA Eclipse Web Site, Halley, A New Method of Determining the Parallax of the Sun (Phil. Trans. 1716)", url: "https://eclipse.gsfc.nasa.gov/transit/HalleyParallax.html" }
+  - { label: "Museum of the History of Science, Oxford, The Transit Method", url: "https://www.mhs.ox.ac.uk/venus/html/exhibition/transit-method.html" }
+  - { label: "IMCCE (Paris Observatory), Venus transit of 1761, commented texts", url: "https://vt2004.imcce.fr/CDs/CD-VT-histoire/html_english/textescommentes1761.html" }
+  - { label: "Smithsonian Libraries, Chasing Venus: Observing the Transits of Venus 1631-2004", url: "https://www.sil.si.edu/exhibitions/chasing-venus/measuring.htm" }
   - { label: "NASA image library, SDO view of the 2012 transit of Venus", url: "https://images.nasa.gov/details/GSFC_20171208_Archive_e001729" }
   - { label: "Bessel, On the parallax of 61 Cygni, Monthly Notices of the Royal Astronomical Society 4 (1838)", url: "https://articles.adsabs.harvard.edu/pdf/1838MNRAS...4..152B" }
-  - { label: "Wikipedia, 61 Cygni", url: "https://en.wikipedia.org/wiki/61_Cygni" }
+  - { label: "ESA Gaia, Image of the Week: 61 Cygni and the first stellar parallaxes", url: "https://www.cosmos.esa.int/web/gaia/iow_20250115" }
   - { label: "Leavitt, 1777 Variables in the Magellanic Clouds, Annals of Harvard College Observatory 60 (1908)", url: "https://articles.adsabs.harvard.edu/pdf/1908AnHar..60...87L" }
   - { label: "Leavitt and Pickering, Periods of 25 Variable Stars in the Small Magellanic Cloud, Harvard Circular 173 (1912)", url: "https://articles.adsabs.harvard.edu/pdf/1912HarCi.173....1L" }
-  - { label: "Wikipedia, Henrietta Swan Leavitt", url: "https://en.wikipedia.org/wiki/Henrietta_Swan_Leavitt" }
+  - { label: "MacTutor (University of St Andrews), Henrietta Swan Leavitt", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Leavitt/" }
+  - { label: "Harvard CfA, Following Her Stars: Henrietta S. Leavitt", url: "https://following-her-stars.sites.cfa.harvard.edu/the-computers/henrietta-s-leavitt" }
   - { label: "Shapley and Curtis, The Scale of the Universe, Bulletin of the National Research Council (1921)", url: "https://archive.org/details/scaleofuniverse00shap" }
   - { label: "Hubble, Cepheids in Spiral Nebulae, The Observatory 48 (1925)", url: "https://articles.adsabs.harvard.edu/pdf/1925Obs....48..139H" }
   - { label: "NASA Science, NASA's Hubble Traces Hidden History of Andromeda Galaxy", url: "https://science.nasa.gov/missions/hubble/nasas-hubble-traces-hidden-history-of-andromeda-galaxy/" }
-  - { label: "Wikipedia, Edwin Hubble", url: "https://en.wikipedia.org/wiki/Edwin_Hubble" }
+  - { label: "NASA Science, Hubble views the star that changed the universe (V1 in Andromeda)", url: "https://science.nasa.gov/missions/hubble/hubble-views-the-star-that-changed-the-universe/" }
 ---
 How far away is the Moon? You cannot pace it out. The Greeks did it with geometry. Around 129 BC an astronomer called Hipparchus compared how an eclipse of the Sun looked from two towns a known distance apart, and worked out that the Moon is between 62 and 73 times as far away as the Earth's centre is from its surface. The true figure is 60. This drawing is to scale. You could fit thirty Earths in a row into the gap, and light takes one and a quarter seconds to cross it.
 

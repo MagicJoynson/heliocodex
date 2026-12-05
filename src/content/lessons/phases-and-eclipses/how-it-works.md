@@ -8,7 +8,9 @@ sources:
   - { label: "NASA Goddard, Catalog of Solar Eclipses 1901 to 2000", url: "https://eclipse.gsfc.nasa.gov/SEcat5/SE1901-2000.html" }
   - { label: "NASA Goddard, Catalog of Solar Eclipses 2001 to 2100", url: "https://eclipse.gsfc.nasa.gov/SEcat5/SE2001-2100.html" }
   - { label: "NASA Science, Types of solar eclipses", url: "https://science.nasa.gov/eclipses/types/" }
-  - { label: "Wikipedia, Solar eclipse", url: "https://en.wikipedia.org/wiki/Solar_eclipse" }
+  - { label: "UNLV Physics, Solar eclipse geometry", url: "https://www.physics.unlv.edu/~jeffery/astro/eclipse/solar_eclipse_geometry.html" }
+  - { label: "NASA Goddard, Total Solar Eclipse of 2008 August 1 (NASA/TP-2007-214149), Section 1", url: "https://eclipse.gsfc.nasa.gov/SEpubs/20080801/section1.html" }
+  - { label: "Royal Astronomical Society, How to see best solar eclipse visible from UK since 1999", url: "https://ras.ac.uk/news-and-press/news/how-see-best-solar-eclipse-visible-uk-1999" }
 ---
 **Two kinds of month.** Measured against the stars, the Moon goes round the Earth in 27.32 days. The phases take longer to repeat, 29.53 days, because in that time the Earth has moved about a twelfth of the way round the Sun and the Moon has to travel a bit further to get back in line.
 

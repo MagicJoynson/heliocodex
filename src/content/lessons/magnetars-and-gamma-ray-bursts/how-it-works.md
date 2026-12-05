@@ -1,13 +1,18 @@
 ---
 sources:
   - { label: "Hurley and others, An exceptionally bright flare from SGR 1806-20 (Nature, 2005): spike energy at 15 kpc", url: "https://arxiv.org/abs/astro-ph/0502329" }
+  - { label: "Duncan and Thompson, Formation of very strongly magnetized neutron stars: implications for gamma-ray bursts (ApJ Letters 392, 1992)", url: "https://adsabs.harvard.edu/pdf/1992ApJ...392L...9D" }
+  - { label: "Beniamini and others, Formation rates and evolution histories of magnetars", url: "https://arxiv.org/abs/1903.06718" }
   - { label: "Wikipedia, Magnetar", url: "https://en.wikipedia.org/wiki/Magnetar" }
   - { label: "Kaspi and Beloborodov, Magnetars (Annual Review of Astronomy and Astrophysics, 2017)", url: "https://arxiv.org/abs/1703.00068" }
   - { label: "McGill University, McGill Online Magnetar Catalog", url: "https://www.physics.mcgill.ca/~pulsar/magnetar/main.html" }
   - { label: "NASA, Chandra Studies Extraordinary Magnetar", url: "https://www.nasa.gov/image-article/chandra-studies-extraordinary-magnetar/" }
+  - { label: "EurekAlert, Rare gamma-ray flare from a distant star disturbs Earth's daytime ionosphere", url: "https://www.eurekalert.org/news-releases/915499" }
+  - { label: "Physics Today, Record gamma-ray flare is attributed to a hypermagnetized neutron star in our galaxy", url: "https://physicstoday.aip.org/news/record-gamma-ray-flare-is-attributed-to-a-hypermagnetized-neutron-star-in-our-galaxy" }
   - { label: "Wikipedia, SGR 1806-20", url: "https://en.wikipedia.org/wiki/SGR_1806%E2%88%9220" }
   - { label: "Wikipedia, SGR 1900+14", url: "https://en.wikipedia.org/wiki/SGR_1900%2B14" }
   - { label: "NASA JPL, Strange Ring Found Circling Dead Star", url: "https://www.jpl.nasa.gov/news/strange-ring-found-circling-dead-star/" }
+  - { label: "NASA Fermi, Fermi Gamma-ray Space Telescope: Exploring the Extreme Universe", url: "https://fermi.gsfc.nasa.gov/science/eteu/grbs/" }
   - { label: "Wikipedia, Gamma-ray burst", url: "https://en.wikipedia.org/wiki/Gamma-ray_burst" }
   - { label: "NASA, A Brief History of the Discovery of Cosmic Gamma-Ray Bursts", url: "https://science.nasa.gov/apod/a-brief-history-of-the-discovery-of-cosmic-gamma-ray-bursts/" }
   - { label: "Costa and others, Discovery of the X-ray afterglow of the gamma-ray burst of February 28 1997", url: "https://arxiv.org/abs/astro-ph/9706065" }
@@ -15,6 +20,7 @@ sources:
   - { label: "LIGO, Virgo, Fermi GBM and INTEGRAL, Gravitational waves and gamma-rays from a binary neutron star merger", url: "https://arxiv.org/abs/1710.05834" }
   - { label: "Melott and others, Did a gamma-ray burst initiate the late Ordovician mass extinction?", url: "https://arxiv.org/abs/astro-ph/0309415" }
   - { label: "Fong and others, A decade of short-duration gamma-ray burst broad-band afterglows", url: "https://arxiv.org/abs/1509.02922" }
+  - { label: "LHAASO Collaboration, Very high energy gamma-ray emission beyond 10 TeV from GRB 221009A", url: "https://arxiv.org/abs/2310.08845" }
   - { label: "Wikipedia, GRB 221009A", url: "https://en.wikipedia.org/wiki/GRB_221009A" }
   - { label: "Burns and others, GRB 221009A, The BOAT", url: "https://arxiv.org/abs/2302.14037" }
   - { label: "Tiengo and others, The power of the rings: the GRB 221009A soft X-ray emission from its dust-scattering halo", url: "https://arxiv.org/abs/2302.11518" }
@@ -50,7 +56,7 @@ The strongest magnetar field is about two thousand million million times the Ear
 
 **Working out how far.** For thirty years nobody knew whether the bursts came from the edge of the Solar System or the edge of the universe. In February 1997 the Italian and Dutch satellite BeppoSAX caught a burst and then found its fading glow in X-rays, quickly enough for telescopes on the ground to look. A burst that May was the first to have its distance measured: 6 billion light years. On 19 March 2008 the glow of a burst 7.5 billion light years away was, for about half a minute, just bright enough to have been seen by eye.
 
-**The BOAT.** Its catalogue name is GRB 221009A. The main burst lasted about ten minutes. It was picked up by Voyager 1, far beyond the planets, and by spacecraft circling Mars. A detector in China recorded particles of light from it each carrying about 7 million million times the energy of a particle of visible light. Worked out here from the 18 million million electron volts reported. Twenty separate dust rings were counted. The James Webb Space Telescope later found the exploding star that caused it. The figure of once in ten thousand years has been questioned.
+**The BOAT.** Its catalogue name is GRB 221009A. The main burst lasted about ten minutes. It was picked up by Voyager 1, far beyond the planets, and by spacecraft circling Mars. A detector in China recorded particles of light from it each carrying at least 4 million million times the energy of a particle of visible light. Worked out here from the more than 10 million million electron volts reported. Twenty separate dust rings were counted. The James Webb Space Telescope later found the exploding star that caused it. The figure of once in ten thousand years has been questioned.
 
 **Are we in danger?** A burst a few thousand light years away, with its jet pointed straight at the Earth, could strip much of the ozone layer that keeps out the Sun's ultraviolet. Some scientists have suggested that this happened about 450 million years ago and helped to cause a great dying in the seas. It is only a suggestion. Bursts are rare in a galaxy like ours, and no known star is both close enough and aimed at us.
 

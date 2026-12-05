@@ -2,7 +2,8 @@
 sources:
   - { label: "NASA, Moon phases", url: "https://science.nasa.gov/moon/moon-phases/" }
   - { label: "NASA, eclipses", url: "https://science.nasa.gov/eclipses/" }
-  - { label: "Wikipedia, Solar eclipse: how often they occur", url: "https://en.wikipedia.org/wiki/Solar_eclipse" }
+  - { label: "NASA Goddard, Catalog of Solar Eclipses 1901 to 2000", url: "https://eclipse.gsfc.nasa.gov/SEcat5/SE1901-2000.html" }
+  - { label: "Jones et al., The Frequency of Solar Eclipses for a Given Place: A New Approach to a Classic Question", url: "https://arxiv.org/abs/2602.04797" }
 ---
 Half of the Moon is always lit by the Sun, just as half of the Earth is always in daylight. What changes is how much of that lit half is turned towards us.
 

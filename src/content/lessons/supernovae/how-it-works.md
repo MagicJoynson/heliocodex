@@ -41,7 +41,7 @@ A supernova is not one thing. Two quite different stars can end this way, and as
 
 The star that blew up was already in the catalogues. It was a blue supergiant about 20 times as heavy as the Sun. That was a surprise, because theory had expected a red supergiant.
 
-The day before anyone saw the light, three detectors deep underground, in Japan, the United States and what was then the Soviet Union, had each recorded a burst of neutrinos within a few seconds of one another: 12, 8 and 5 of them, 25 in all. Neutrinos are particles that pass through almost anything, so they came straight out of the collapsing core. Theory had said that a collapsing core should give off a flood of them. Those 25 were the proof.
+The day before anyone saw the light, three detectors deep underground, in Japan, the United States and what was then the Soviet Union, had each recorded a burst of neutrinos within a few seconds of one another: 12, 8 and 5 of them, 25 in all by the usual count. Neutrinos are particles that pass through almost anything, so they came straight out of the collapsing core. Theory had said that a collapsing core should give off a flood of them. Those 25 were the proof.
 
 **How often.** In a galaxy like ours a supernova goes off about once a century. The last ones seen in our own galaxy were in 1572, studied by Tycho Brahe, and in 1604, studied by Johannes Kepler. Every one studied since has been in another galaxy.
 

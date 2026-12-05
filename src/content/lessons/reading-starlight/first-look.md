@@ -3,7 +3,7 @@ sources:
   - { label: "NASA, Visible light", url: "https://science.nasa.gov/ems/09_visiblelight/" }
   - { label: "Royal Society, Lockyer, Notice of an Observation of the Spectrum of a Solar Prominence (1868)", url: "https://archive.org/details/paper-doi-10_1098_rspl_1868_0011" }
   - { label: "Royal Society, Ramsay, On a Gas showing the Spectrum of Helium (1895)", url: "https://archive.org/details/paper-doi-10_1098_rspl_1895_0006" }
-  - { label: "Wikipedia, Helium (history of its discovery)", url: "https://en.wikipedia.org/wiki/Helium" }
+  - { label: "Science History Institute, The High-Flying, Death-Defying Discovery of Helium", url: "https://sciencehistory.org/stories/magazine/the-high-flying-death-defying-discovery-of-helium/" }
 ---
 Nobody has ever been to a star. Nobody has even sent a machine to one, apart from our own Sun. Yet we know what stars are made of.
 

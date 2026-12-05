@@ -14,13 +14,13 @@ sources:
   - { label: "NASA Apollo Flight Journal, Apollo 8 Video Index (TV Broadcast 4)", url: "https://apollojournals.org/afj/ap08fj/a08-videoindex.html" }
   - { label: "NASA, The Apollo Program", url: "https://www.nasa.gov/the-apollo-program/" }
   - { label: "NASA Astromaterials, Apollo lunar sample collection", url: "https://curator.jsc.nasa.gov/lunar/" }
-  - { label: "Wikipedia, Apollo program", url: "https://en.wikipedia.org/wiki/Apollo_program" }
   - { label: "NASA, Apollo 11 mission overview", url: "https://www.nasa.gov/history/apollo-11-mission-overview/" }
   - { label: "NASA Apollo Lunar Surface Journal, Apollo 11 summary", url: "https://apollojournals.org/alsj/a11/a11.summary.html" }
+  - { label: "NASA, The decision to go to the Moon (Kennedy, 25 May 1961)", url: "https://www.nasa.gov/history/the-decision-to-go-to-the-moon" }
+  - { label: "NASA NSSDC, Apollo Lunar Landings (1969-1972)", url: "https://nssdc.gsfc.nasa.gov/planetary/lunar/apolloland.html" }
+  - { label: "NASA History, Apollo Program Summary Report data (SP-4214, appendix 5: crews, launch data, surface activity)", url: "https://www.nasa.gov/wp-content/uploads/static/history/SP-4214/app5.html" }
   - { label: "Wikipedia, Apollo 11", url: "https://en.wikipedia.org/wiki/Apollo_11" }
-  - { label: "Wikipedia, List of Apollo missions", url: "https://en.wikipedia.org/wiki/List_of_Apollo_missions" }
   - { label: "NASA, Apollo landing site coordinates", url: "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html" }
-  - { label: "Wikipedia, Moon landing", url: "https://en.wikipedia.org/wiki/Moon_landing" }
   - { label: "NASA image library, Earthset from Artemis II (art002e021278)", url: "https://images.nasa.gov/details/art002e021278" }
   - { label: "NASA image library, Harrison Schmitt beside a boulder (AS17-140-21496)", url: "https://images.nasa.gov/details/as17-140-21496" }
 ---

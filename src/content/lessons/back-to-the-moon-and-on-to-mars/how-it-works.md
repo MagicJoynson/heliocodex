@@ -1,6 +1,6 @@
 ---
 sources:
-  - { label: "Wikipedia, Artemis program", url: "https://en.wikipedia.org/wiki/Artemis_program" }
+  - { label: "NASA, NASA Adds Mission to Artemis Lunar Program, Updates Architecture (27 February 2026)", url: "https://www.nasa.gov/news-release/nasa-adds-mission-to-artemis-lunar-program-updates-architecture/" }
   - { label: "NASA, Artemis I", url: "https://www.nasa.gov/mission/artemis-i/" }
   - { label: "NASA, Artemis II", url: "https://www.nasa.gov/mission/artemis-ii/" }
   - { label: "NASA, Artemis III", url: "https://www.nasa.gov/mission/artemis-iii/" }

@@ -6,7 +6,7 @@ sources:
   - { label: "ESA/Hubble, The Coma Galaxy Cluster as seen by Hubble (2008)", url: "https://esahubble.org/images/heic0813a/" }
   - { label: "de Swart, Bertone and van Dongen, How dark matter came to matter (Nature Astronomy, 2017)", url: "https://arxiv.org/abs/1703.00013" }
   - { label: "Mei and others, The ACS Virgo Cluster Survey XIII: SBF distance catalog and the 3D structure of the Virgo Cluster (2007)", url: "https://arxiv.org/abs/astro-ph/0702510" }
-  - { label: "Wikipedia, Virgo Cluster", url: "https://en.wikipedia.org/wiki/Virgo_Cluster" }
+  - { label: "Binggeli, The Virgo Cluster (NASA/IPAC Extragalactic Database essay)", url: "https://ned.ipac.caltech.edu/level5/ESSAYS/Binggeli/binggeli.html" }
   - { label: "Chandra X-ray Observatory, Perseus Cluster sound waves (2003)", url: "https://chandra.harvard.edu/press/03_releases/press_090903.html" }
 lastChecked: 2026-11-11
 ---

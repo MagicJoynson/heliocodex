@@ -3,8 +3,9 @@ sources:
   - { label: "NASA, Basics of Space Flight, chapter 3", url: "https://science.nasa.gov/learn/basics-of-space-flight/chapter3-1/" }
   - { label: "NASA NSSDC Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
   - { label: "NASA NSSDC Moon fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
-  - { label: "Wikipedia, Gemini 4: the rendezvous attempt", url: "https://en.wikipedia.org/wiki/Gemini_4" }
-  - { label: "Wikipedia, International Space Station: orbital decay", url: "https://en.wikipedia.org/wiki/International_Space_Station" }
+  - { label: "NASA, Gemini Program Mission Report: Gemini IV (MSC-G-R-65-3), NASA Technical Reports Server", url: "https://ntrs.nasa.gov/api/citations/19670095754/downloads/19670095754.pdf" }
+  - { label: "NASA, Gemini 4 Extravehicular Activity, NASA Technical Reports Server", url: "https://ntrs.nasa.gov/api/citations/19650019648/downloads/19650019648.pdf" }
+  - { label: "ESA, ATV5: putting the brakes on the ISS", url: "https://blogs.esa.int/orion/?p=10284" }
   - { label: "NASA StarChild, How fast does the Sun orbit the galaxy (Question of the Month)", url: "https://starchild.gsfc.nasa.gov/docs/StarChild/questions/question18.html" }
 ---
 The speed for Newton's cannon can be worked out from two facts.
@@ -41,7 +42,7 @@ The third line is 23 hours 56 minutes and not 24 hours because that is how long 
 
 **Three common mistakes.**
 
-- *A satellite needs its engine running to stay up.* It does not. Above the air there is nothing to slow it, and a thing that is not slowed keeps going. The Moon has circled for about 4.5 billion years with no engine at all. Engines are for getting into orbit and for changing it. The lowest satellites are a small exception, because a trace of air reaches even 400 km. The International Space Station sinks by about 2.7 km a month and is pushed back up from time to time.
+- *A satellite needs its engine running to stay up.* It does not. Above the air there is nothing to slow it, and a thing that is not slowed keeps going. The Moon has circled for about 4.5 billion years with no engine at all. Engines are for getting into orbit and for changing it. The lowest satellites are a small exception, because a trace of air reaches even 400 km. The International Space Station sinks by about 2 km a month and is pushed back up from time to time.
 - *Getting to space is about going up.* Height is the easy part. Lifting a kilogram 400 km takes about an eighth of the energy needed to get it moving sideways at 7.7 km/s (a sum from the figures above). That is why a rocket starts to lean over soon after it leaves the pad. Nearly all of its fuel is spent on going sideways.
 - *There is no gravity in orbit.* If that were true, a satellite would fly off in a straight line. Gravity is the only thing bending its path.
 

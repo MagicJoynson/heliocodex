@@ -3,7 +3,8 @@ sources:
   - { label: "NASA, What is a Lagrange point?", url: "https://science.nasa.gov/resource/what-is-a-lagrange-point/" }
   - { label: "NASA, James Webb Space Telescope", url: "https://science.nasa.gov/mission/webb/" }
   - { label: "NASA, SOHO", url: "https://science.nasa.gov/mission/soho/" }
-  - { label: "Wikipedia, Jupiter trojan", url: "https://en.wikipedia.org/wiki/Jupiter_trojan" }
+  - { label: "NASA, How were the Trojan asteroids discovered and named?", url: "https://www.nasa.gov/missions/how-were-the-trojan-asteroids-discovered-and-named/" }
+  - { label: "arXiv:2204.10316, Trojan populations and large collisions with Earth (abstract)", url: "https://arxiv.org/abs/2204.10316" }
 ---
 Things in space do not usually stay put. But there are a few special places where they nearly can.
 

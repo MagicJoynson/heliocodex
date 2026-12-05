@@ -2,7 +2,11 @@
 sources:
   - { label: "Leavitt and Pickering, Periods of 25 variable stars in the Small Magellanic Cloud (Harvard College Observatory Circular 173, 1912)", url: "https://ui.adsabs.harvard.edu/abs/1912HarCi.173....1L/abstract" }
   - { label: "Wikimedia Commons, Leavitt's 1912 figures (public domain)", url: "https://commons.wikimedia.org/wiki/File:Leavitt_1912_figures_1%262.png" }
-  - { label: "Wikipedia, Henrietta Swan Leavitt", url: "https://en.wikipedia.org/wiki/Henrietta_Swan_Leavitt" }
+  - { label: "Royal Astronomical Society, Professor Jocelyn Bell Burnell wins Special Breakthrough Prize", url: "https://ras.ac.uk/news-and-press/news/professor-jocelyn-bell-burnell-wins-special-breakthrough-prize" }
+  - { label: "Royal Swedish Academy of Sciences, Antony Hewish (1974 Nobel Prize in Physics)", url: "https://www.kva.se/en/prize-laureate/antony-hewish-2/" }
+  - { label: "Chandra X-ray Center, Crab Nebula in Context", url: "https://chandra.harvard.edu/photo/1999/0052/0052_context.html" }
+  - { label: "NASA Science, Hubble Views the Star That Changed the Universe", url: "https://science.nasa.gov/missions/hubble/hubble-views-the-star-that-changed-the-universe/" }
+  - { label: "The Harvard Crimson, Written in the Stars", url: "https://www.thecrimson.com/article/2016/9/13/retrospection-first-female-professor" }
   - { label: "Payne, Stellar Atmospheres (Harvard Observatory Monographs 1, 1925)", url: "https://ui.adsabs.harvard.edu/abs/1925PhDT.........1P/abstract" }
   - { label: "Lost Women of Science, The Highest of All Ceilings: Astronomer Cecilia Payne", url: "https://www.lostwomenofscience.org/podcast-episodes/the-highest-of-all-ceilings-astronomer-cecilia-payne" }
   - { label: "Smithsonian Magazine, A Century Ago, Cecilia Payne-Gaposchkin Showed Us What Stars Are Made Of", url: "https://www.smithsonianmag.com/science-nature/a-century-ago-pioneering-astrophysicist-cecilia-payne-gaposchkin-showed-us-what-stars-are-made-of-180986193/" }
@@ -10,15 +14,14 @@ sources:
   - { label: "Hewish, Bell and others, Observation of a rapidly pulsating radio source (Nature, 1968)", url: "https://www.nature.com/articles/217709a0" }
   - { label: "Burnell, Little Green Men, White Dwarfs or Pulsars? (Cosmic Search, 1977)", url: "http://www.bigear.org/vol1no1/burnell.htm" }
   - { label: "Breakthrough Prize Foundation, Jocelyn Bell Burnell, 2018 Special Breakthrough Prize", url: "https://breakthroughprize.org/News/47" }
-  - { label: "Wikipedia, Jocelyn Bell Burnell", url: "https://en.wikipedia.org/wiki/Jocelyn_Bell_Burnell" }
   - { label: "ATNF Pulsar Catalogue, PSR B1919+21 (spin frequency 0.74777 Hz)", url: "https://www.atnf.csiro.au/research/pulsar/psrcat/" }
-  - { label: "Wikipedia, PSR B1919+21", url: "https://en.wikipedia.org/wiki/PSR_B1919%2B21" }
   - { label: "Rubin and Ford, Rotation of the Andromeda Nebula from a spectroscopic survey of emission regions (Astrophysical Journal, 1970)", url: "https://ui.adsabs.harvard.edu/abs/1970ApJ...159..379R/abstract" }
   - { label: "Rubin, Seeing dark matter in the Andromeda galaxy (Physics Today, 2006)", url: "https://physicstoday.aip.org/article/59/12/8/387114" }
   - { label: "Bahcall, Vera Rubin tribute (PNAS, 2017, PubMed Central copy)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5338491" }
   - { label: "NASA NSSDC planetary fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" }
   - { label: "Planck Collaboration, Planck 2018 results VI: cosmological parameters", url: "https://arxiv.org/abs/1807.06209" }
   - { label: "Vera C. Rubin Observatory, First Look (23 June 2025)", url: "https://rubinobservatory.org/news/rubin-first-look" }
+  - { label: "Wikipedia, Henrietta Swan Leavitt", url: "https://en.wikipedia.org/wiki/Henrietta_Swan_Leavitt" }
 ---
 **Leavitt's law, 1912.** Leavitt had already listed 1,777 stars that change in brightness in the two Magellanic Clouds, in a paper of 1908. For 25 of those in the Small Cloud she worked out the period, the time each takes to brighten, fade and brighten again. The shortest took just over a day and the longest 127 days. When she set each star's brightness against its period, the points fell along a line.
 

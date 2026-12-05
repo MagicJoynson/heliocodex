@@ -3,7 +3,9 @@ sources:
   - { label: "NASA/JPL astrodynamic parameters", url: "https://ssd.jpl.nasa.gov/astro_par.html" }
   - { label: "ESA Gaia Data Release 3", url: "https://www.cosmos.esa.int/web/gaia/dr3" }
   - { label: "NASA, where the Voyagers are now", url: "https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/" }
-  - { label: "Wikipedia, 61 Cygni: Bessel's measurement of 1838", url: "https://en.wikipedia.org/wiki/61_Cygni" }
+  - { label: "Reid and Menten, The First Stellar Parallaxes Revisited (2020): Bessel's 1838 paper on 61 Cygni", url: "https://arxiv.org/abs/2009.11913" }
+  - { label: "Perryman, The History of Astrometry (European Physical Journal H, 2012): Bessel's 0.314 arcseconds for 61 Cygni", url: "https://arxiv.org/abs/1209.3563" }
+  - { label: "Max Planck Institute for Radio Astronomy, The Distances of the Stars (2020): 61 Cygni at 10.4 light years", url: "https://www.mpifr-bonn.mpg.de/pressreleases/2020/11" }
   - { label: "ESA, Hipparcos overview", url: "https://www.esa.int/Science_Exploration/Space_Science/Hipparcos_overview" }
   - { label: "UC San Diego (APOLLO project), The Basics of Lunar Ranging", url: "https://tmurphy.physics.ucsd.edu/apollo/basics.html" }
   - { label: "NIST, To the Moon and Back in 2.5 Seconds", url: "https://www.nist.gov/nist-time-capsule/any-object-any-need-call-nist/moon-and-back-25-seconds" }

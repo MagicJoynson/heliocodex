@@ -1,6 +1,5 @@
 ---
 sources:
-  - { label: "Wikipedia, Hawking radiation", url: "https://en.wikipedia.org/wiki/Hawking_radiation" }
   - { label: "D. N. Page, Hawking radiation and black hole thermodynamics, New J. Phys. 7 (2005)", url: "https://arxiv.org/abs/hep-th/0409024" }
   - { label: "M. C. LoPresto, Some Simple Black Hole Thermodynamics, The Physics Teacher 41 (2003)", url: "https://web.stanford.edu/~oas/SI/SRGR/lib/BlackHoleThermoShort.pdf" }
   - { label: "Fermi-LAT Collaboration, Search for Gamma-Ray Emission from Local Primordial Black Holes, ApJ 857 (2018)", url: "https://arxiv.org/abs/1802.00100" }

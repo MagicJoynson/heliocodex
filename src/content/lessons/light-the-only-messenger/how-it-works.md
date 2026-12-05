@@ -5,7 +5,7 @@ sources:
   - { label: "NASA, the James Webb Space Telescope", url: "https://science.nasa.gov/mission/webb/" }
   - { label: "Royal Society, Philosophical Transactions no. 136, Rømer on the motion of light (1677, Internet Archive abridgement)", url: "https://archive.org/stream/philosophicaltra02royarich/philosophicaltra02royarich_djvu.txt" }
   - { label: "Scholberg, Supernova Neutrino Detection (Annual Review of Nuclear and Particle Science)", url: "https://arxiv.org/abs/1205.6003" }
-  - { label: "Wikipedia, SN 1987A: neutrino emissions", url: "https://en.wikipedia.org/wiki/SN_1987A" }
+  - { label: "Vissani, Costantini, Fulgione et al., What is the Issue with SN1987A Neutrinos? (arXiv)", url: "https://arxiv.org/abs/1008.4726" }
   - { label: "NASA, Lunar rocks and soils from Apollo missions", url: "https://curator.jsc.nasa.gov/lunar/" }
 ---
 Light crosses empty space at 299,792 km every second, and nothing that carries news goes faster. Because that speed is fixed, a distance and a delay are the same thing: the Sun is 8.3 light minutes away, and what we see of it is 8.3 minutes old.
@@ -47,7 +47,7 @@ Two things follow. A "red" star gives out most of its light as infrared, and loo
 **The other messengers.** A few kinds of news do not come as light.
 
 - *Things brought back.* The Apollo crews carried home 382 kg of Moon rock between 1969 and 1972, and robot craft have returned grains from asteroids, a comet and the solar wind. Meteorites deliver pieces of asteroids, the Moon and Mars for nothing.
-- *Neutrinos.* On 23 February 1987 three detectors caught a burst of 25 neutrinos in under 13 seconds, two to three hours before astronomers saw a star explode in a small galaxy next to ours. The neutrinos had come straight out of the collapsing core. The light had to wait for the blast to reach the star's surface.
+- *Neutrinos.* On 23 February 1987 three detectors caught a burst of about two dozen neutrinos in under 13 seconds, two to three hours before astronomers saw a star explode in a small galaxy next to ours. The neutrinos had come straight out of the collapsing core. The light had to wait for the blast to reach the star's surface.
 - *Gravitational waves.* Since 2015, detectors have felt black holes and neutron stars colliding. In August 2017 one such collision was caught both ways, as a wave and then as light.
 - *Cosmic rays.* Fast particles from space strike the air all the time. They carry electric charge, so the magnetism of the galaxy bends their paths and most cannot be traced back to where they began.
 

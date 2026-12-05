@@ -6,6 +6,7 @@ sources:
   - { label: "NASA, DART mission impact changed asteroid’s motion in space", url: "https://www.nasa.gov/news-release/nasa-confirms-dart-mission-impact-changed-asteroids-motion-in-space/" }
   - { label: "Renne and others 2013, Science 339, 684: the date of the Chicxulub impact, 66 million years ago", url: "https://ui.adsabs.harvard.edu/abs/2013Sci...339..684R/abstract" }
   - { label: "NASA, Hubble sees boulders escaping from asteroid Dimorphos", url: "https://science.nasa.gov/missions/hubble/hubble-sees-boulders-escaping-from-asteroid-dimorphos/" }
+  - { label: "ESA, Hera spacecraft in 'rectangular orbit' around target asteroids (11 November 2026)", url: "https://www.esa.int/articles/hera-spacecraft-in-rectangular-orbit-around-target-asteroids" }
   - { label: "ESA, Hera", url: "https://www.esa.int/Space_Safety/Hera/Hera_mission_overview" }
   - { label: "NASA/JPL, Small-Body Database (counts on 11 November 2026)", url: "https://ssd.jpl.nasa.gov/tools/sbdb_query.html" }
 lastChecked: 2026-11-11
@@ -50,6 +51,6 @@ lastChecked: 2026-11-11
   <figcaption><b>A photograph.</b> Dimorphos on 19 December 2022, nearly four months after the crash, by the Hubble Space Telescope. The tail is dust knocked off by DART. The faint dots round the asteroid are 37 boulders, from 1 to 7 metres across, drifting away at less than 1 km an hour. The blue is the colour chosen for the picture. Credit: NASA, ESA, D. Jewitt (UCLA), CC BY 4.0; image processing by Alyssa Pagan (STScI).</figcaption>
 </figure>
 
-**What comes next.** The European Space Agency's Hera spacecraft was launched on 7 October 2024 to go and look at the result. It is due to reach the two asteroids around the turn of 2026 and 2027, to measure the mass of Dimorphos and see what DART did to it.
+**What comes next.** The European Space Agency's Hera spacecraft was launched on 7 October 2024 to go and look at the result. It had reached the two asteroids by 11 November 2026, to measure the mass of Dimorphos and see what DART did to it.
 
 A push like DART's is small. It works only if the asteroid is found many years before it would arrive, so that a tiny change in its speed has time to grow into a miss. That is why the watching matters as much as the hitting.

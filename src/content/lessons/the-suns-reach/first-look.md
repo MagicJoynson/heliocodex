@@ -2,8 +2,9 @@
 sources:
   - { label: "NASA, The heliosphere", url: "https://science.nasa.gov/heliophysics/focus-areas/heliosphere/" }
   - { label: "NASA, Voyager", url: "https://science.nasa.gov/mission/voyager/" }
-  - { label: "Wikipedia, Solar wind (history)", url: "https://en.wikipedia.org/wiki/Solar_wind" }
-  - { label: "Wikipedia, Voyager 1", url: "https://en.wikipedia.org/wiki/Voyager_1" }
+  - { label: "NASA Goddard, Heliosphere (history of the solar wind: Biermann, Parker, Mariner 2)", url: "https://science.gsfc.nasa.gov/attic/sunearthday.nasa.gov/2006/locations/heliosphere.php" }
+  - { label: "NASA JPL, Mariner 2", url: "https://www.jpl.nasa.gov/missions/mariner-2/" }
+  - { label: "NASA, NASA's Voyager 1 Makes History, Reaching One Light-Day From Earth", url: "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/" }
 ---
 The Sun gives out more than light. It also blows a wind.
 

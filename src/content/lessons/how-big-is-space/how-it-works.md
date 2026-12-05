@@ -9,7 +9,10 @@ sources:
   - { label: "Murphy, Lunar laser ranging: the millimeter challenge (Reports on Progress in Physics, 2013)", url: "https://arxiv.org/abs/1309.6294" }
   - { label: "NIST, To the Moon and Back in 2.5 Seconds", url: "https://www.nist.gov/nist-time-capsule/any-object-any-need-call-nist/moon-and-back-25-seconds" }
   - { label: "NASA GSFC, Apollo laser ranging and accuracy of eclipse predictions", url: "https://eclipse.gsfc.nasa.gov/SEhelp/ApolloLaser.html" }
-  - { label: "Wikipedia, Asteroid belt", url: "https://en.wikipedia.org/wiki/Asteroid_belt" }
+  - { label: "NASA, Asteroid facts", url: "https://science.nasa.gov/solar-system/asteroids/facts/" }
+  - { label: "NASA, Pioneer 10", url: "https://science.nasa.gov/mission/pioneer-10/" }
+  - { label: "NASA, Pioneer 10 crosses the asteroid belt", url: "https://www.nasa.gov/image-article/pioneer-10-crosses-the-asteroid-belt/" }
+  - { label: "Astronomy magazine, How do spacecraft avoid collisions in the asteroid belt? (average gap about 965,600 km, quoting a university planetarium)", url: "https://www.astronomy.com/science/how-do-spacecraft-avoid-collisions-in-the-asteroid-belt/" }
 ---
 No single ruler works for space. Each step outward is so much bigger than the last that the only sensible way to count is in powers of ten, with a new unit every few steps.
 
