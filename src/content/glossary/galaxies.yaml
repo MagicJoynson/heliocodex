@@ -215,6 +215,6 @@ terms:
     term: Event Horizon Telescope
     also: [EHT]
     short: "A global network of radio dishes, working together as one, that imaged the glowing ring around the black hole candidate at the heart of the galaxy M87."
-    more: "In 2017 eight stations at six sites observed at a wavelength of 1.3 mm, with baselines up to 10,700 km. The ring measured 42 ± 3 microarcseconds across. With M87 taken to be 16.8 million parsecs away, the team derived a central mass of (6.5 ± 0.7) × 10⁹ Suns. The image is consistent with the shadow of a Kerr black hole as general relativity predicts."
+    more: "In 2017 eight stations at six sites observed at a wavelength of 1.3 mm, with baselines up to 10,700 km. The ring measured 42 ± 3 microarcseconds across. With M87 taken to be 16.8 ± 0.8 million parsecs away, the team derived a central mass of (6.5 ± 0.7) × 10⁹ Suns. The image is consistent with the shadow of a Kerr black hole, as expected from general relativity."
     see: [interferometer, supermassive-black-hole, event-horizon, radio-waves]
     lesson: the-event-horizon
