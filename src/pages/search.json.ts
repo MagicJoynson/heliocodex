@@ -11,6 +11,9 @@ import { sections } from '../lib/nav';
 import { landmarks } from '../lib/v2/atlas/landmarks';
 import { goFor, goStar, lessonsAbout } from '../lib/objects';
 import { DEEP_SKY } from '../data/deep-sky';
+import { CRAFT } from '../data/spacecraft';
+import { SCOPES } from '../data/telescopes';
+import { EPISODES } from '../data/history';
 
 // What people call a world instead of its name. Each is plain description that is true of that world.
 const NICKNAME: Record<string, string> = {
@@ -50,6 +53,10 @@ export const GET: APIRoute = async () => {
   }
   // The galaxies and nebulae with a page of their own. Each opens that page; the ones the 3D view can place also fly there.
   for (const d of DEEP_SKY) out.push([d.name.replace(/^The /, ''), /galaxy/i.test(d.kind) ? 'Galaxy' : /^(globular|open) cluster/i.test(d.kind) ? 'Star cluster' : 'Nebula', `/deep-sky/${d.id}`, `${d.also}${d.m ? ' M' + d.m + ' Messier ' + d.m : ''}`, undefined, d.go, d.lessons.join(' ')]);
+  // The spacecraft, telescope and history pages: each opens that page, and is found by what it was, where it went and its first line.
+  for (const c of CRAFT) out.push([c.name, 'Spacecraft', `/spacecraft/${c.id}`, `${c.kind} mission probe`, `||${c.lead}`]);
+  for (const t of SCOPES) out.push([t.name, 'Telescope', `/telescopes/${t.id}`, `${t.kind} observatory`, `||${t.lead}`]);
+  for (const e of EPISODES) out.push([e.name, 'History', `/history/${e.id}`, `${e.kind} history of astronomy`, `||${e.lead}`]);
   // The Atlas's landmarks: the Pleiades, the Magellanic Cloud, Andromeda, the Milky Way's black hole. Each opens its entry in the Atlas.
   const ALSO: Record<string, string> = {
     pleiades: 'Seven Sisters M45', andromeda: 'M31 Messier 31', m87: 'Messier 87 Virgo A', 'large-magellanic-cloud': 'LMC',

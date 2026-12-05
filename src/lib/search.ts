@@ -114,7 +114,7 @@ export function rank(all: Entry[], query: string, max = 8): Entry[] {
     // A question. The exact question a lesson answers comes first; then lessons whose questions or title hold every meaningful word; then any text that does.
     if (s < 0 && meaning.length && e[4]) {
       const L = list[i], inWords = (t: string) => L.words.some((w) => (tokens.length > 1 ? w === t || stem(w) === t : w.startsWith(t))), inAsk = (t: string) => !!L.askWords?.some((w) => w.startsWith(t));
-      if (L.asks?.includes(q.replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim())) s = 5;
+      if (L.asks?.includes(q.replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim())) s = tokens.length > 1 ? 5 : 12; // one word an author listed as a question still comes after a record named by it ("voyager" shows the Voyager pages first)
       else if (meaning.every((t) => inWords(t))) s = 32;
       else if (meaning.every((t) => inWords(t) || inAsk(t))) s = tokens.length > 1 ? 34 : 36;
       else if (tokens.length > 1 && meaning.every((t) => inWords(t) || inAsk(t) || L.textWords!.some((w) => w.startsWith(t)))) s = 46;

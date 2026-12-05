@@ -33,6 +33,10 @@ for (const [q, want] of [['red planet', 'Mars'], ['biggest moon', 'Ganymede'], [
 // famous named things a lesson or page covers, found by the name people type
 for (const [q, want] of [['valles marineris', 'Mars'], ['cassini division', 'Rings'], ['tycho', 'The Moon'], ['sea of tranquility', 'first journeys'], ['pillars of creation', 'Pillars of Creation'], ['crab nebula', 'Crab Nebula'], ['eagle nebula', 'Eagle Nebula'], ['ring nebula', 'Ring Nebula'], ['whirlpool galaxy', 'Whirlpool Galaxy'], ['chicxulub', 'Things that hit'], ['tunguska', 'Things that hit'], ['tess', 'Telescopes in space'], ['supermoon', 'Phases'], ['perseids', 'Falling rocks'], ['geminids', 'Falling rocks'], ['leonids', 'Falling rocks'], ['apollo 11', 'first journeys']] as const)
   test(`named feature: "${q}" finds ${want} first`, () => assert.ok(top(q, 1)[0].includes(want), `got ${top(q, 3).join(', ')}`));
+for (const [q, want] of [['voyager 2', 'Voyager 2'], ['hubble space telescope', 'Hubble Space Telescope'], ['webb', 'James Webb Space Telescope'], ['new horizons', 'New Horizons'], ['transit of venus', 'transits of Venus'], ['galileo moons of jupiter', 'Galileo and the moons of Jupiter']] as const)
+  test(`spacecraft, telescope and history pages: "${q}" finds ${want} in the first three`, () => assert.ok(top(q, 3).some((n) => n.toLowerCase().includes(want.toLowerCase())), `got ${top(q, 3).join(', ')}`));
+test('a spacecraft name puts the craft pages before the lesson that mentions them', () => { const t = top('voyager', 3); assert.deepEqual(t.slice(0, 2).sort(), ['Voyager 1', 'Voyager 2'], `got ${t.join(', ')}`); });
+test('a telescope name puts the telescope page first', () => assert.equal(top('hubble space', 1)[0], 'Hubble Space Telescope'));
 test('short words are not guessed at', () => assert.equal(rank(all, 'xyq').length, 0));
 test('catalogue numbers are matched as typed only', () => assert.ok(rank(all, 'HD 99999999').length === 0));
 test('empty query gives nothing', () => assert.equal(rank(all, '   ').length, 0));
