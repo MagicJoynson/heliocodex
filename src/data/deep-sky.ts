@@ -586,14 +586,14 @@ export const DEEP_SKY: DeepSky[] = [
     id: 'dumbbell-nebula',
     name: 'The Dumbbell Nebula',
     kind: 'Planetary nebula',
-    summary: 'The Dumbbell Nebula (M27) is a planetary nebula about 1,200 light years away in the constellation Vulpecula, spotted by Charles Messier in 1764.',
+    summary: 'The Dumbbell Nebula (M27) is a planetary nebula more than 1,200 light years away in the constellation Vulpecula, spotted by Charles Messier in 1764.',
     lead: 'The glowing gas of a dying star, seen in close-up.',
     constellation: 'Vulpecula',
     m: 27,
     ly: 1200,
     also: 'M27 Messier 27 planetary nebula Vulpecula Messier',
     cells: [
-      { key: 'distance', value: '1,200', unit: 'light years', note: 'Both NASA and ESA/Hubble give this figure.' },
+      { key: 'distance', value: 'More than 1,200', unit: 'light years', note: 'NASA and ESA/Hubble both give this figure.' },
       { key: 'type', value: 'Planetary nebula', note: 'The glowing gas shed by a dying star.' },
       { key: 'found', label: 'Found', value: '1764', note: 'Spotted by Charles Messier, NASA says.' },
     ],
@@ -628,7 +628,7 @@ export const DEEP_SKY: DeepSky[] = [
     ly: 5200,
     also: 'M8 Messier 8 emission nebula Sagittarius Hodierna',
     cells: [
-      { key: 'distance', value: 'About 5,200', unit: 'light years', note: 'NASA’s Messier catalogue figure. ESA/Hubble’s pages give 5,000 for this picture and 4,500 for another, so the sources differ.' },
+      { key: 'distance', value: 'About 5,200', unit: 'light years', note: 'NASA’s Messier catalogue figure. ESA/Hubble’s page for this picture says 5,000, so the sources differ slightly.' },
       { key: 'type', value: 'Emission nebula', note: 'A cloud of gas that glows.' },
       { key: 'found', label: 'Found', value: '1654', note: 'By the Italian astronomer Giovanni Battista Hodierna, NASA says.' },
     ],
@@ -713,7 +713,7 @@ export const DEEP_SKY: DeepSky[] = [
     ],
     photo: {
       src: '/img/learn/trifid-nebula-hubble.jpg', width: 1100, height: 1084,
-      alt: 'Pillars and ridges of dark and glowing orange gas against a blue-green haze, with a few bright pink stars, in an image with notched corners.',
+      alt: 'Pillars and ridges of dark and glowing orange gas against a blue-green haze, with a few bright pink stars. The lower left of the picture is a black rectangular gap.',
       caption: '<b>A photograph.</b> A view of the Trifid Nebula, from the Hubble Space Telescope, cut down in size. Credit: NASA/ESA and Jeff Hester (Arizona State University), CC BY 4.0.',
     },
     lessons: ['nebulae-and-star-birth'],
@@ -733,7 +733,7 @@ export const DEEP_SKY: DeepSky[] = [
     ly: 11600000,
     also: 'M81 Messier 81 Bode\'s Galaxy spiral Ursa Major Bode',
     cells: [
-      { key: 'distance', value: 'About 11.6', unit: 'million light years', note: 'NASA’s Messier catalogue figure. ESA/Hubble’s page for this picture says 12 million, so the sources differ.' },
+      { key: 'distance', value: 'About 11.6', unit: 'million light years', note: 'NASA’s Messier catalogue figure. ESA/Hubble’s text agrees, but its object table says 12 million, so the sources differ.' },
       { key: 'type', value: 'Spiral', note: 'ESA/Hubble calls it a grand design spiral.' },
       { key: 'found', label: 'Found', value: '1774', note: 'By the German astronomer Johann Elert Bode, NASA says. He found its neighbour M82 the same year.' },
     ],
@@ -742,7 +742,7 @@ export const DEEP_SKY: DeepSky[] = [
         title: 'What it is',
         paras: [
           'Messier 81 is a spiral galaxy in the constellation Ursa Major. NASA says Johann Elert Bode found it in 1774, together with its neighbour M82, the Cigar Galaxy.',
-          'ESA/Hubble’s picture shows the whole galaxy.',
+          'ESA/Hubble’s picture shows most of the galaxy.',
         ],
       },
     ],

@@ -16,7 +16,7 @@ const rows = DEEP_SKY.filter((d) => d.m && d.ly)
   </header>
   <p class="ms-count" role="status" aria-live="polite">{rows.length} objects</p>
   <div class="ms-wrap">
-    <table class="ms" data-table>
+    <table class="ms" data-table aria-label="Messier objects">
       <thead><tr>
         <th scope="col" class="n" data-key="m">Messier</th>
         <th scope="col" data-key="name">Name</th>
@@ -26,12 +26,12 @@ const rows = DEEP_SKY.filter((d) => d.m && d.ly)
       </tr></thead>
       <tbody>
         {rows.map((r) => (
-          <tr data-m={r.m} data-name={r.d.name.replace(/^The /, '').toLowerCase()} data-kind={r.d.kind.toLowerCase()} data-con={r.d.constellation.toLowerCase()} data-ly={r.ly}>
-            <td class="n" data-l="Messier">M{r.m}</td>
-            <th scope="row"><a href={`/deep-sky/${r.d.id}`}>{r.d.name}</a></th>
-            <td data-l="Kind">{r.d.kind}</td>
-            <td data-l="Constellation">{r.d.constellation}</td>
-            <td class="n" data-l="Distance">{r.dist}</td>
+          <tr role="row" data-m={r.m} data-name={r.d.name.replace(/^The /, '').toLowerCase()} data-kind={r.d.kind.toLowerCase()} data-con={r.d.constellation.toLowerCase()} data-ly={r.ly}>
+            <td role="cell" class="n" data-l="Messier">M{r.m}</td>
+            <th scope="row" role="rowheader"><a href={`/deep-sky/${r.d.id}`}>{r.d.name}</a></th>
+            <td role="cell" data-l="Kind">{r.d.kind}</td>
+            <td role="cell" data-l="Constellation">{r.d.constellation}</td>
+            <td role="cell" class="n" data-l="Distance">{r.dist}</td>
           </tr>
         ))}
       </tbody>
@@ -51,9 +51,10 @@ const rows = DEEP_SKY.filter((d) => d.m && d.ly)
       const label = th.textContent!;
       const btn = document.createElement('button');
       btn.type = 'button'; btn.className = 'th-sort'; btn.textContent = label;
-      btn.addEventListener('click', () => { dir = key === th.dataset.key! ? -dir : 1; key = th.dataset.key!; apply(); });
+      btn.addEventListener('click', () => { announce = true; dir = key === th.dataset.key! ? -dir : 1; key = th.dataset.key!; apply(); });
       th.textContent = ''; th.appendChild(btn);
     }
+    let announce = false;
     function apply(): void {
       const rows = [...tbody!.querySelectorAll<HTMLTableRowElement>('tr')];
       rows.sort((a, b) => {
@@ -63,6 +64,9 @@ const rows = DEEP_SKY.filter((d) => d.m && d.ly)
       });
       rows.forEach((r) => tbody!.appendChild(r));
       for (const th of heads) th.setAttribute('aria-sort', th.dataset.key === key ? (dir === 1 ? 'ascending' : 'descending') : 'none');
+      const count = document.querySelector('.ms-count');
+      const name = heads.find((th) => th.dataset.key === key)?.textContent ?? '';
+      if (count && announce) count.textContent = `${rows.length} objects, sorted by ${name.toLowerCase()}, ${dir === 1 ? 'ascending' : 'descending'}`;
     }
     apply();
   }
@@ -86,9 +90,10 @@ const rows = DEEP_SKY.filter((d) => d.m && d.ly)
   .ms td { color: var(--ink-soft); }
   .ms-note { font: 300 .95rem/1.55 var(--r-serif); color: var(--ink-faint); max-width: 46rem; margin: 1.4rem 0 0; }
   @media (max-width: 760px) {
-    .ms thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-    .ms, .ms tbody, .ms tr, .ms tbody th, .ms td { display: block; }
-    .ms tr { padding: 10px 0; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 10px; }
+    .ms thead, .ms thead tr { display: flex; flex-wrap: wrap; gap: 0 18px; }
+    .ms thead th { padding: 0; border: 0; }
+    .ms, .ms tbody, .ms tbody th, .ms td { display: block; }
+    .ms tbody tr { padding: 10px 0; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 10px; }
     .ms th, .ms td { border: 0; padding: 0 0 4px; }
     .ms tbody th { grid-column: 1 / -1; font-size: 1.2rem; order: -1; }
     .ms td::before { content: attr(data-l); display: block; font: 400 .8125rem/1.4 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); }
