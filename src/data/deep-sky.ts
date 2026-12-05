@@ -1109,6 +1109,286 @@ export const DEEP_SKY: DeepSky[] = [
       { label: 'ESA/Hubble, potw1203a: Core of Messier 100 in super high res', url: 'https://esahubble.org/images/potw1203a/' },
     ],
   },
+  {
+    id: 'messier-10',
+    name: 'Messier 10',
+    kind: 'Globular cluster',
+    summary: 'Messier 10 is a globular cluster of stars in the constellation Ophiuchus, about 15,000 light years away, found by Charles Messier in 1764.',
+    lead: 'A tight ball of very old stars.',
+    constellation: 'Ophiuchus',
+    m: 10,
+    ly: 15000,
+    also: 'M10 Messier 10 globular cluster Ophiuchus Messier',
+    cells: [
+      { key: 'distance', value: '15,000', unit: 'light years', note: 'Both NASA and ESA/Hubble give this figure.' },
+      { key: 'type', value: 'Globular cluster', note: 'A tight ball of very old stars held together by gravity.' },
+      { key: 'found', label: 'Found', value: '1764', note: 'By Charles Messier, NASA says.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 10 is a globular cluster in the constellation Ophiuchus. NASA says Charles Messier found it in 1764.',
+          'ESA/Hubble titled its picture of it “Globular cluster M 10”.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m10-globular-cluster-hubble.jpg', width: 1100, height: 1100,
+      alt: 'A rich ball of white, blue and orange stars, packed thickest at the centre and thinning out towards the edges.',
+      caption: '<b>A photograph.</b> Messier 10, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M10', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-10/' },
+      { label: 'ESA/Hubble, potw1225a: Globular cluster M 10', url: 'https://esahubble.org/images/potw1225a/' },
+    ],
+  },
+  {
+    id: 'messier-12',
+    name: 'Messier 12',
+    kind: 'Globular cluster',
+    summary: 'Messier 12 is a globular cluster of stars in the constellation Ophiuchus, about 23,000 light years away, found by Charles Messier in 1764.',
+    lead: 'A tight ball of very old stars.',
+    constellation: 'Ophiuchus',
+    m: 12,
+    ly: 23000,
+    also: 'M12 Messier 12 globular cluster Ophiuchus Messier',
+    cells: [
+      { key: 'distance', value: '23,000', unit: 'light years', note: 'Both NASA and ESA/Hubble give this figure.' },
+      { key: 'type', value: 'Globular cluster', note: 'A tight ball of very old stars held together by gravity.' },
+      { key: 'found', label: 'Found', value: '1764', note: 'By Charles Messier, NASA says.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 12 is a globular cluster in the constellation Ophiuchus. NASA says Charles Messier found it in 1764.',
+          'ESA/Hubble titled its picture of it “Cluster’s deceptive serenity hides violent past”.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m12-globular-cluster-hubble.jpg', width: 1100, height: 1046,
+      alt: 'A loose ball of white, blue and orange stars scattered across a dark background, a little denser towards the middle.',
+      caption: '<b>A photograph.</b> Messier 12, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M12', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-12/' },
+      { label: 'ESA/Hubble, potw1113a: Cluster’s deceptive serenity hides violent past', url: 'https://esahubble.org/images/potw1113a/' },
+    ],
+  },
+  {
+    id: 'messier-30',
+    name: 'Messier 30',
+    kind: 'Globular cluster',
+    summary: 'Messier 30 is a globular cluster of stars in the constellation Capricornus, about 27,500 light years away, found by Charles Messier in 1764.',
+    lead: 'A tight ball of very old stars.',
+    constellation: 'Capricornus',
+    m: 30,
+    ly: 27500,
+    also: 'M30 Messier 30 globular cluster Capricornus Messier',
+    cells: [
+      { key: 'distance', value: '27,500', unit: 'light years', note: 'Both NASA and ESA/Hubble give this figure.' },
+      { key: 'type', value: 'Globular cluster', note: 'A tight ball of very old stars held together by gravity.' },
+      { key: 'found', label: 'Found', value: '1764', note: 'By Charles Messier, NASA says.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 30 is a globular cluster in the constellation Capricornus. NASA says Charles Messier found it in 1764.',
+          'ESA/Hubble titled its picture of it “Lessons from a stellar instructor”.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m30-globular-cluster-hubble.jpg', width: 1100, height: 970,
+      alt: 'A ball of gold, orange and blue stars crowded around a pale, bright centre.',
+      caption: '<b>A photograph.</b> Messier 30, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA, M. Libralato, G. Piotto, A. Sarajedini. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M30', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-30/' },
+      { label: 'ESA/Hubble, potm2610a: Lessons from a stellar instructor', url: 'https://esahubble.org/images/potm2610a/' },
+    ],
+  },
+  {
+    id: 'messier-62',
+    name: 'Messier 62',
+    kind: 'Globular cluster',
+    summary: 'Messier 62 is a globular cluster of stars in the constellation Ophiuchus, about 22,200 light years away, found by Charles Messier in 1771.',
+    lead: 'A tight ball of very old stars.',
+    constellation: 'Ophiuchus',
+    m: 62,
+    ly: 22200,
+    also: 'M62 Messier 62 globular cluster Ophiuchus Messier',
+    cells: [
+      { key: 'distance', value: 'About 22,200', unit: 'light years', note: 'NASA’s Messier catalogue figure. ESA/Hubble’s page for this picture says 22,000, so the sources differ slightly.' },
+      { key: 'type', value: 'Globular cluster', note: 'A tight ball of very old stars held together by gravity.' },
+      { key: 'found', label: 'Found', value: '1771', note: 'By Charles Messier, NASA says.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 62 is a globular cluster in the constellation Ophiuchus. NASA says Charles Messier found it in 1771.',
+          'ESA/Hubble titled its picture of it “Comet or cluster?”.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m62-globular-cluster-hubble.jpg', width: 1100, height: 1129,
+      alt: 'A ball of pale pink and white stars with a dense bright core, and orange stars scattered across the dark sky around it.',
+      caption: '<b>A photograph.</b> Messier 62, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA, S. Anderson et al. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M62', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-62/' },
+      { label: 'ESA/Hubble, potw1915a: Comet or cluster?', url: 'https://esahubble.org/images/potw1915a/' },
+    ],
+  },
+  {
+    id: 'messier-92',
+    name: 'Messier 92',
+    kind: 'Globular cluster',
+    summary: 'Messier 92 is a globular cluster of stars in the constellation Hercules, about 27,000 light years away, found by Johann Elert Bode in 1777.',
+    lead: 'A tight ball of very old stars.',
+    constellation: 'Hercules',
+    m: 92,
+    ly: 27000,
+    also: 'M92 Messier 92 globular cluster Hercules Bode',
+    cells: [
+      { key: 'distance', value: 'About 27,000', unit: 'light years', note: 'NASA’s Messier catalogue figure. ESA/Hubble’s page for this picture says 25,000, so the sources differ.' },
+      { key: 'type', value: 'Globular cluster', note: 'A tight ball of very old stars held together by gravity.' },
+      { key: 'found', label: 'Found', value: '1777', note: 'By the German astronomer Johann Elert Bode, NASA says.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 92 is a globular cluster in the constellation Hercules. NASA says the German astronomer Johann Elert Bode found it in 1777.',
+          'ESA/Hubble titled its picture of it “All that glitters”.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m92-globular-cluster-hubble.jpg', width: 1100, height: 1079,
+      alt: 'A dense ball of white and pale blue stars, packed most tightly at the centre, with a few orange stars scattered around it.',
+      caption: '<b>A photograph.</b> Messier 92, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA; Acknowledgement: Gilles Chapdelaine. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M92', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-92/' },
+      { label: 'ESA/Hubble, potw1449a: All that glitters', url: 'https://esahubble.org/images/potw1449a/' },
+    ],
+  },
+  {
+    id: 'messier-74',
+    name: 'Messier 74',
+    kind: 'Spiral galaxy',
+    summary: 'Messier 74 is a spiral galaxy in the constellation Pisces, about 32 million light years away, found in 1780 by Charles Messier’s observing assistant.',
+    lead: 'A spiral galaxy whose arms are threaded with dust lanes and glowing gas.',
+    constellation: 'Pisces',
+    m: 74,
+    ly: 32000000,
+    also: 'M74 Messier 74 spiral galaxy Pisces',
+    cells: [
+      { key: 'distance', value: 'About 32', unit: 'million light years', note: 'Both NASA and ESA/Hubble give this figure.' },
+      { key: 'type', value: 'Spiral', note: 'A galaxy with arms of stars and gas winding out from its centre.' },
+      { key: 'found', label: 'Found', value: '1780', note: 'By Charles Messier’s observing assistant, NASA says.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 74 is a spiral galaxy in the constellation Pisces. NASA says Charles Messier’s observing assistant found it in 1780.',
+          'ESA/Hubble titled its picture of it “Hubble Gazes into M74”.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m74-galaxy-hubble.jpg', width: 1100, height: 995,
+      alt: 'A spiral galaxy seen face-on, with a pale gold core, winding arms threaded with dust and dotted with pink glowing clouds of gas.',
+      caption: '<b>A photograph.</b> Messier 74, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA, R. Chandar. CC BY 4.0.',
+    },
+    lessons: ['kinds-of-galaxy'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M74', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-74/' },
+      { label: 'ESA/Hubble, potw2235a: Hubble Gazes into M74', url: 'https://esahubble.org/images/potw2235a/' },
+    ],
+  },
+  {
+    id: 'messier-66',
+    name: 'Messier 66',
+    kind: 'Spiral galaxy',
+    summary: 'Messier 66 is a spiral galaxy in the constellation Leo, about 35 million light years away, found in 1780 by Charles Messier.',
+    lead: 'A spiral galaxy in Leo that ESA/Hubble calls the heavyweight of the Leo Triplet.',
+    constellation: 'Leo',
+    m: 66,
+    ly: 35000000,
+    also: 'M66 Messier 66 spiral galaxy Leo',
+    cells: [
+      { key: 'distance', value: 'About 35', unit: 'million light years', note: 'Both NASA and ESA/Hubble give this figure.' },
+      { key: 'type', value: 'Spiral', note: 'A galaxy with arms of stars and gas winding out from its centre.' },
+      { key: 'found', label: 'Found', value: '1780', note: 'By Charles Messier, NASA says.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 66 is a spiral galaxy in the constellation Leo. NASA says Charles Messier discovered it in 1780.',
+          'ESA/Hubble titled its picture of it “Hubble snaps heavyweight of the Leo Triplet”.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m66-galaxy-hubble.jpg', width: 1100, height: 762,
+      alt: 'A tilted spiral galaxy with a bright core, dark brown lanes of dust curving through its arms and pink glowing clouds of gas.',
+      caption: '<b>A photograph.</b> Messier 66, from the Hubble Space Telescope, cut down in size. Credit: NASA, ESA and the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration. Acknowledgement: Davide De Martin and Robert Gendler. CC BY 4.0.',
+    },
+    lessons: ['kinds-of-galaxy'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M66', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-66/' },
+      { label: 'ESA/Hubble, heic1006a: Hubble snaps heavyweight of the Leo Triplet', url: 'https://esahubble.org/images/heic1006a/' },
+    ],
+  },
+  {
+    id: 'messier-77',
+    name: 'Messier 77',
+    kind: 'Spiral galaxy',
+    summary: 'Messier 77 is a spiral galaxy in the constellation Cetus, about 45 million light years away, found in 1780 by Pierre Méchain.',
+    lead: 'A spiral galaxy seen face-on.',
+    constellation: 'Cetus',
+    m: 77,
+    ly: 45000000,
+    also: 'M77 Messier 77 spiral galaxy Cetus',
+    cells: [
+      { key: 'distance', value: 'About 45', unit: 'million light years', note: 'Both NASA and ESA/Hubble give this figure.' },
+      { key: 'type', value: 'Spiral', note: 'A galaxy with arms of stars and gas winding out from its centre.' },
+      { key: 'found', label: 'Found', value: '1780', note: 'First identified as a nebula by the French astronomer Pierre Méchain, NASA says.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 77 is a spiral galaxy in the constellation Cetus. NASA says the French astronomer Pierre Méchain first identified it, as a nebula, in 1780.',
+          'ESA/Hubble titled its picture of it “The squid and the whale”.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m77-galaxy-hubble.jpg', width: 1100, height: 1195,
+      alt: 'A face-on spiral galaxy with a bright core, arms lined with pink clouds of glowing gas and brown dust, and a bright spiked star at the lower left.',
+      caption: '<b>A photograph.</b> Messier 77, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA, L. C. Ho, D. Thilker. CC BY 4.0.',
+    },
+    lessons: ['kinds-of-galaxy'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M77', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-77/' },
+      { label: 'ESA/Hubble, potw2515a: The squid and the whale', url: 'https://esahubble.org/images/potw2515a/' },
+    ],
+  },
 ];
 
 export const deepSky = (id: string) => DEEP_SKY.find((d) => d.id === id);
