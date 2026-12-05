@@ -1689,6 +1689,1524 @@ export const DEEP_SKY: DeepSky[] = [
       { label: 'ESA/Hubble, potw2515a: The squid and the whale', url: 'https://esahubble.org/images/potw2515a/' },
     ],
   },
+  {
+    id: 'messier-9',
+    name: 'Messier 9',
+    kind: 'Globular cluster',
+    summary: 'Messier 9 is a globular cluster of stars in the constellation Ophiuchus, 25,000 light years away, found by Charles Messier in 1764.',
+    lead: 'A globular cluster near the centre of the Milky Way, whose shape the galaxy’s central mass has warped.',
+    constellation: 'Ophiuchus',
+    m: 9,
+    ly: 25000,
+    also: 'M9 Messier 9 globular cluster Ophiuchus',
+    cells: [
+      { key: 'distance', value: '25,000', unit: 'light years', note: 'Both NASA and ESA/Hubble give this figure.' },
+      { key: 'type', value: 'Globular cluster', note: 'A tight ball of very old stars held together by gravity.' },
+      { key: 'found', label: 'Found', value: '1764', note: 'By Charles Messier, NASA says.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 9 is a globular cluster in Ophiuchus, 25,000 light years away. NASA lists it among the globular clusters closest to the centre of the Milky Way. Its stars are held together by gravity and most of them sit near the middle. Charles Messier found it in 1764.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'NASA says the pull of the Milky Way’s central mass has warped the cluster, so it looks less round than similar clusters. Hubble resolves stars right into the centre, and they show in different colours. NASA says red stars have lower surface temperatures, while blue ones are extremely hot.',
+          'NASA’s picture of the core combines visible, infrared and ultraviolet exposures. ESA’s, the one on this page, was made from blue, visible and near-infrared filters (435, 555 and 814 nanometres) of Hubble’s Advanced Camera for Surveys.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 8.4. NASA says a small telescope shows it, and suggests July.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m9-globular-cluster-hubble.jpg', width: 1100, height: 1100,
+      alt: 'A round ball of white and blue stars, crowded towards the centre, with scattered orange and red stars across a dark background.',
+      caption: '<b>A photograph.</b> Messier 9, from the Hubble Space Telescope, reduced in size. Credit: NASA &amp; ESA. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M9', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-9/' },
+      { label: 'ESA/Hubble, heic1205a: Hubble image of Messier 9', url: 'https://esahubble.org/images/heic1205a/' },
+    ],
+  },
+  {
+    id: 'wild-duck-cluster',
+    name: 'The Wild Duck Cluster',
+    kind: 'Open cluster',
+    summary: 'The Wild Duck Cluster (Messier 11) is an open cluster of stars in the constellation Scutum, about 6,200 light years away, found by Gottfried Kirch in 1681.',
+    lead: 'A rich, compact open cluster whose brightest stars make a V, like a flock of ducks in flight.',
+    constellation: 'Scutum',
+    m: 11,
+    ly: 6200,
+    also: 'M11 Messier 11 Wild Duck Cluster open cluster Scutum Kirch',
+    cells: [
+      { key: 'distance', value: 'About 6,200', unit: 'light years', note: 'NASA’s Messier catalogue figure. ESA/Hubble’s data table for this picture says 6,000.' },
+      { key: 'type', value: 'Open cluster', note: 'A loose group of stars that formed together and are only weakly held by gravity.' },
+      { key: 'found', label: 'Found', value: '1681', note: 'By the German astronomer Gottfried Kirch, NASA says.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'The Wild Duck Cluster, Messier 11, is an open cluster in Scutum, about 6,200 light years away by NASA’s figure. ESA/Hubble’s data table says 6,000. Its brightest stars form a rough V, like a flock of migrating waterfowl, which gives the cluster its name. Gottfried Kirch, a German astronomer, found it in 1681.',
+          'NASA counts over 2,900 stars in it. ESA says its few thousand stars include many blue ones at the centre, which are the hottest and youngest.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'NASA calls it one of the richest and most compact open clusters in the sky, and the most distant of the 26 Messier open clusters visible to the naked eye. Astronomers estimate it formed roughly 220 million years ago, going by its brightest, hottest main-sequence stars.',
+          'Open clusters are loosely bound, so they live shorter lives than globular clusters. ESA says M11 is likely to disperse in a few million years as other objects pull its members away. NASA notes that it is one of the few open clusters in the catalogue that Hubble has observed. The picture combines visible and ultraviolet exposures, and a black stripe in the original marks the gap between two camera detectors.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 6.3. Through binoculars it looks like a triangular patch of light, and NASA suggests August.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m11-wild-duck-cluster-hubble.jpg', width: 1100, height: 1056,
+      alt: 'Scattered white, blue and orange stars of many brightnesses across a black background.',
+      caption: '<b>A photograph.</b> The Wild Duck Cluster, Messier 11, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA, P. Dobbie et al. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M11', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-11/' },
+      { label: 'ESA/Hubble, potw1912a: Wild cosmic ducks', url: 'https://esahubble.org/images/potw1912a/' },
+    ],
+  },
+  {
+    id: 'messier-28',
+    name: 'Messier 28',
+    kind: 'Globular cluster',
+    summary: 'Messier 28 is a globular cluster of stars in the constellation Sagittarius, 18,000 light years away, the first known to contain a millisecond pulsar.',
+    lead: 'A globular cluster that holds a pulsar spinning about once every three milliseconds.',
+    constellation: 'Sagittarius',
+    m: 28,
+    ly: 18000,
+    also: 'M28 Messier 28 globular cluster Sagittarius millisecond pulsar',
+    cells: [
+      { key: 'distance', value: '18,000', unit: 'light years', note: 'Both NASA and ESA/Hubble give this figure.' },
+      { key: 'type', value: 'Globular cluster', note: 'A tight ball of very old stars held together by gravity.' },
+      { key: 'found', label: 'Found', value: '1764', note: 'By Charles Messier.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 28 is a globular cluster in Sagittarius, 18,000 light years away; NASA and ESA/Hubble agree. Charles Messier found it in 1764. ESA says he first catalogued it as a round nebula containing no star, which was an error: it is a cluster of stars.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'ESA calls it the first globular cluster known to contain a millisecond pulsar, PSR B1821-24. A pulsar sends radiation from its poles that sweeps past Earth like a lighthouse beam, so it seems to pulse. This one was found in 1986 with the Lovell Telescope in England. NASA says the dense neutron star at its heart rotates once every three milliseconds; ESA says about once.',
+          'Hubble’s picture of the centre combines visible, infrared and ultraviolet light.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 7.7. It is hard to see from Earth: only very faintly in binoculars, with large telescopes needed to resolve its stars. NASA suggests August.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m28-globular-cluster-hubble.jpg', width: 1100, height: 1072,
+      alt: 'A round ball of white and blue stars, thickest towards the top of the frame, among orange and red stars on a dark background.',
+      caption: '<b>A photograph.</b> Messier 28, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA, J. E. Grindlay et al. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M28', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-28/' },
+      { label: 'ESA/Hubble, potw1910a: Nebulous, but no nebula', url: 'https://esahubble.org/images/potw1910a/' },
+    ],
+  },
+  {
+    id: 'messier-43',
+    name: 'Messier 43',
+    kind: 'Star-forming nebula',
+    summary: 'Messier 43 is a star-forming nebula in the constellation Orion, 1,600 light years away by NASA’s figure, next to the Orion Nebula.',
+    lead: 'A small star-forming nebula that sits beside the Orion Nebula.',
+    constellation: 'Orion',
+    m: 43,
+    ly: 1600,
+    also: 'M43 Messier 43 De Mairan’s Nebula Orion nebula',
+    cells: [
+      { key: 'distance', value: 'About 1,600', unit: 'light years', note: 'NASA’s Messier catalogue figure. ESA/Hubble gives about 1,400 for the Orion molecular cloud complex it belongs to.' },
+      { key: 'type', value: 'Nebula', note: 'A cloud of gas and dust in which stars are forming.' },
+      { key: 'found', label: 'Recognised', value: '1731', note: 'As a distinct nebula by the French astronomer Jean-Jacques d’Ortous de Mairan, NASA says.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 43, which ESA/Hubble calls De Mairan’s Nebula, is a star-forming nebula in Orion. It is the neighbour of the Orion Nebula (M42), separated from it only by a dark dust lane. NASA says the French astronomer Jean-Jacques d’Ortous de Mairan recognised it as a distinct nebula in 1731.',
+          'NASA gives its distance as 1,600 light years. ESA gives about 1,400 for the whole Orion molecular cloud complex, which it calls one of the closest massive star-forming regions to Earth.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'NASA says a massive star lights M43 and sculpts it with its radiation. Because of its small size and single shaping star, astronomers call it a miniature Orion Nebula. Both nebulae lie in the Orion Molecular Cloud Complex, which also holds the Horsehead and Flame nebulae.',
+          'ESA says the picture shows several hot young stars and many features around younger stars still wrapped in dust. Hubble has studied the wider complex for two decades. The picture was made with the Advanced Camera for Surveys, using a visible filter (coloured blue) and a near-infrared filter (coloured red).',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 9.0. NASA says a small telescope shows it, and suggests January.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m43-de-mairans-nebula-hubble.jpg', width: 1100, height: 1120,
+      alt: 'Curling brown and blue clouds of gas and dust with several bright white stars, one very bright with spikes.',
+      caption: '<b>A photograph.</b> Messier 43, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
+    },
+    lessons: ['nebulae-and-star-birth'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M43', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-43/' },
+      { label: 'ESA/Hubble, potw1109a: Orion’s lesser-known nebula takes centre stage', url: 'https://esahubble.org/images/potw1109a/' },
+    ],
+  },
+  {
+    id: 'messier-49',
+    name: 'Messier 49',
+    kind: 'Elliptical galaxy',
+    summary: 'Messier 49 is an elliptical galaxy in the constellation Virgo, 60 million light years away by NASA’s figure, found by Charles Messier in 1771.',
+    lead: 'A giant yellow elliptical galaxy that holds about 6,000 globular clusters.',
+    constellation: 'Virgo',
+    m: 49,
+    ly: 60000000,
+    also: 'M49 Messier 49 elliptical galaxy Virgo cluster NGC 4472',
+    cells: [
+      { key: 'distance', value: 'About 60 million', unit: 'light years', note: 'NASA’s Messier catalogue figure. ESA/Hubble’s text and table say 56 million.' },
+      { key: 'size', value: '157,000', unit: 'light years across', note: 'ESA/Hubble’s figure.' },
+      { key: 'type', value: 'Elliptical galaxy', note: 'A smooth, rounded galaxy with little structure and older stars than a spiral.' },
+      { key: 'found', label: 'Found', value: '1771', note: 'By Charles Messier.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 49 is an elliptical galaxy in Virgo, 60 million light years away by NASA’s figure and 56 million by ESA/Hubble’s. ESA gives its diameter as 157,000 light years and calls it brighter than any other galaxy at its distance or nearer. NASA’s caption says it holds about 200 billion stars.',
+          'Charles Messier found it in 1771. NASA says it was the first object discovered in the Virgo Cluster and the first elliptical galaxy detected outside the Local Group.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'NASA says it holds roughly 6,000 globular clusters and ESA about 6,000, where the Milky Way has about 150. ESA says it is very yellow, its stars older and redder than the Sun, and that its last major star formation was about six billion years ago.',
+          'An X-ray source at its core points to a supermassive black hole. NASA estimates its mass at roughly 565 million Suns, and ESA says more than 500 million. The Hubble picture uses infrared light, so the X-rays do not show in it.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 9.4. NASA says it shows in binoculars, and suggests May.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m49-galaxy-hubble.jpg', width: 1100, height: 911,
+      alt: 'A smooth, round glow of pale yellow light, brightest at the centre and fading outwards, on a dark background with one bright star at upper right.',
+      caption: '<b>A photograph.</b> Messier 49, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA, J. Blakenslee, P Cote et al. CC BY 4.0.',
+    },
+    lessons: ['kinds-of-galaxy'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M49', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-49/' },
+      { label: 'ESA/Hubble, potw1911a: Invisible X-rays', url: 'https://esahubble.org/images/potw1911a/' },
+    ],
+  },
+  {
+    id: 'messier-53',
+    name: 'Messier 53',
+    kind: 'Globular cluster',
+    summary: 'Messier 53 is a globular cluster of stars in the constellation Coma Berenices, about 59,700 light years away, found by Johann Elert Bode in 1775.',
+    lead: 'A distant globular cluster with an unusual number of blue stragglers.',
+    constellation: 'Coma Berenices',
+    m: 53,
+    ly: 59700,
+    also: 'M53 Messier 53 NGC 5024 globular cluster Coma Berenices Bode',
+    cells: [
+      { key: 'distance', value: 'About 59,700', unit: 'light years', note: 'NASA’s Messier catalogue figure. ESA/Hubble’s table says 60,000.' },
+      { key: 'type', value: 'Globular cluster', note: 'A tight ball of very old stars held together by gravity.' },
+      { key: 'found', label: 'Found', value: '1775', note: 'By Johann Elert Bode, NASA says.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 53, also catalogued as NGC 5024, is a globular cluster in Coma Berenices, about 59,700 light years away by NASA’s figure. NASA calls it one of the most distant globular clusters from Earth. ESA says it lies on the outer edge of the galaxy, about as far from the galactic centre as from the Sun. Johann Elert Bode found it in 1775.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'It has an unusual number of blue stragglers, stars that look brighter and younger than they should in a cluster whose stars are expected to be about the same age. ESA frames them as stars rebelling against stellar evolution theory. NASA says they are probably produced by close encounters, possibly collisions, in the dense centre, and that their precise nature remains mysterious.',
+          'The picture was made from visible and infrared exposures with the Wide Field Channel of Hubble’s Advanced Camera for Surveys.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 8.3. NASA says a small telescope shows it, larger ones resolve its stars, and May is best.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m53-globular-cluster-hubble.jpg', width: 1100, height: 1132,
+      alt: 'A round ball of white and blue stars, thickest at the centre and thinning outwards, with a few orange stars across a dark background.',
+      caption: '<b>A photograph.</b> Messier 53, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M53', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-53/' },
+      { label: 'ESA/Hubble, potw1140a: Spot the difference — Hubble spies another globular cluster, but with a secret', url: 'https://esahubble.org/images/potw1140a/' },
+    ],
+  },
+  {
+    id: 'messier-54',
+    name: 'Messier 54',
+    kind: 'Globular cluster',
+    summary: 'Messier 54 is a globular cluster in the constellation Sagittarius, 90,000 light years away, the first globular cluster found outside the Milky Way.',
+    lead: 'A globular cluster that belongs to a dwarf galaxy the Milky Way is slowly swallowing.',
+    constellation: 'Sagittarius',
+    m: 54,
+    ly: 90000,
+    also: 'M54 Messier 54 globular cluster Sagittarius dwarf galaxy',
+    cells: [
+      { key: 'distance', value: 'About 90,000', unit: 'light years', note: 'NASA and ESA/Hubble both give about this figure.' },
+      { key: 'type', value: 'Globular cluster', note: 'A tight ball of very old stars held together by gravity.' },
+      { key: 'found', label: 'Found', value: '1778', note: 'By Charles Messier.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 54 is a globular cluster in Sagittarius, about 90,000 light years away, a figure NASA and ESA/Hubble share. Charles Messier found it in 1778. Both pages say that at first look it could be just another globular cluster.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'NASA and ESA call it the first globular cluster found outside the Milky Way. It belongs to the Sagittarius Dwarf Elliptical Galaxy, a satellite of the Milky Way, which astronomers recognised in 1994, more than two centuries after Messier’s discovery. The Milky Way’s gravity is slowly engulfing that dwarf galaxy, and the two are expected to merge eventually.',
+          'ESA’s picture is a composite from the Wide Field Channel of the Advanced Camera for Surveys, with a visible filter coloured blue and a near-infrared filter coloured red.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 8.4. NASA says binoculars show a small patch, larger telescopes are needed to resolve its stars, and August is best.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m54-globular-cluster-hubble.jpg', width: 1100, height: 1078,
+      alt: 'A round ball of white stars, very dense and bright at the centre, among blue and orange stars on a dark background.',
+      caption: '<b>A photograph.</b> Messier 54, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M54', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-54/' },
+      { label: 'ESA/Hubble, potw1145a: First globular cluster outside the Milky Way', url: 'https://esahubble.org/images/potw1145a/' },
+    ],
+  },
+  {
+    id: 'messier-56',
+    name: 'Messier 56',
+    kind: 'Globular cluster',
+    summary: 'Messier 56 is a globular cluster of stars in the constellation Lyra, about 33,000 light years away, found by Charles Messier in 1779.',
+    lead: 'An old globular cluster, of a kind that may have been captured from another galaxy.',
+    constellation: 'Lyra',
+    m: 56,
+    ly: 33000,
+    also: 'M56 Messier 56 NGC 6779 globular cluster Lyra',
+    cells: [
+      { key: 'distance', value: 'About 33,000', unit: 'light years', note: 'NASA’s Messier catalogue figure, which ESA/Hubble’s text repeats. ESA’s data table says 35,000.' },
+      { key: 'type', value: 'Globular cluster', note: 'A tight ball of very old stars held together by gravity.' },
+      { key: 'found', label: 'Found', value: '1779', note: 'By Charles Messier.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 56, also catalogued as NGC 6779, is a globular cluster in Lyra, about 33,000 light years away. Charles Messier found it in 1779; ESA says he first observed it in January that year and described it as a nebula without stars. ESA puts its age at about 13 billion years.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'Both pages say it has few elements heavier than hydrogen and helium. ESA says that typically points to stars born early in the universe, and NASA that it may. Most clusters with this chemistry lie along a plane in the Milky Way’s halo. ESA says this suggests such clusters were captured from a satellite galaxy, rather than being the oldest members of the Milky Way’s own system, as once thought, and NASA that they may have been.',
+          'ESA adds that M56 lies near the plane of the Galaxy, so foreground and background stars can contaminate its light. Astronomers separate them with a colour–brightness diagram and compare it with stellar evolution theory to find the cluster’s properties.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 8.3. NASA says a small telescope can show it, and that August is the easiest month.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m56-globular-cluster-hubble.jpg', width: 1100, height: 1126,
+      alt: 'A loose ball of white and blue stars with a brighter centre, among scattered orange stars on a dark background.',
+      caption: '<b>A photograph.</b> Messier 56, from the Hubble Space Telescope, reduced in size. Credit: NASA &amp; ESA. Acknowledgement: Gilles Chapdelaine. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M56', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-56/' },
+      { label: 'ESA/Hubble, potw1234a: A collection of ancient stars', url: 'https://esahubble.org/images/potw1234a/' },
+    ],
+  },
+  {
+    id: 'messier-59',
+    name: 'Messier 59',
+    kind: 'Elliptical galaxy',
+    summary: 'Messier 59 is an elliptical galaxy in the constellation Virgo, 60 million light years away by NASA’s figure, found by Johann Gottfried Koehler in 1779.',
+    lead: 'An elliptical galaxy in the Virgo Cluster whose inner core spins against the rest.',
+    constellation: 'Virgo',
+    m: 59,
+    ly: 60000000,
+    also: 'M59 Messier 59 NGC 4621 elliptical galaxy Virgo cluster',
+    cells: [
+      { key: 'distance', value: 'About 60 million', unit: 'light years', note: 'NASA’s Messier catalogue figure. ESA/Hubble’s text says approximately 50 million.' },
+      { key: 'type', value: 'Elliptical galaxy', note: 'A smooth, rounded galaxy with little structure and older stars than a spiral.' },
+      { key: 'found', label: 'Found', value: '1779', note: 'By Johann Gottfried Koehler, NASA says.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 59, also catalogued as NGC 4621, is an elliptical galaxy in Virgo, 60 million light years away by NASA’s figure and approximately 50 million by ESA/Hubble’s. NASA says Johann Gottfried Koehler found it and M60 in spring 1779 while observing Comet Bode. ESA says he was credited with it just days before Messier added it to his catalogue.',
+          'NASA calls it one of the largest ellipticals in the Virgo Cluster but less massive and less luminous than others there.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'NASA says the inner 200 light years rotate in the opposite direction to the rest of the galaxy, the smallest region in a galaxy known to do so. It holds about 2,200 globular clusters, which NASA calls an unusually high number, and a supermassive black hole of about 270 million Suns.',
+          'ESA says M59 bucks the trend somewhat, with signs of star formation: newborn stars in a disc near its core. NASA’s second Hubble picture was taken to study early-type galaxies, to learn their structure and how galaxies and clusters formed.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 9.8. NASA says small telescopes may show an oval shape with a bright centre, larger ones do not reveal much more, and May is best.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m59-galaxy-hubble.jpg', width: 1100, height: 877,
+      alt: 'An oval, pale yellow galaxy with a bright centre, tilted across a dark background with a few small stars and faint background galaxies.',
+      caption: '<b>A photograph.</b> Messier 59, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA, P. Cote. CC BY 4.0.',
+    },
+    lessons: ['kinds-of-galaxy'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M59', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-59/' },
+      { label: 'ESA/Hubble, potw1921a: Bucking the trend', url: 'https://esahubble.org/images/potw1921a/' },
+    ],
+  },
+  {
+    id: 'messier-60',
+    name: 'Messier 60',
+    kind: 'Elliptical galaxy',
+    summary: 'Messier 60 is an elliptical galaxy in the constellation Virgo, 54 million light years away by NASA’s figure, with a central black hole of about 4.5 billion Suns.',
+    lead: 'A giant elliptical galaxy with an unusually heavy black hole and a dwarf companion that may be a stripped remnant.',
+    constellation: 'Virgo',
+    m: 60,
+    ly: 54000000,
+    also: 'M60 Messier 60 NGC 4649 elliptical galaxy Virgo M60-UCD1',
+    cells: [
+      { key: 'distance', value: 'About 54 million', unit: 'light years', note: 'NASA’s Messier catalogue figure. ESA/Hubble’s table says 50 million.' },
+      { key: 'size', value: '120,000', unit: 'light years across', note: 'NASA’s and ESA/Hubble’s figure.' },
+      { key: 'type', value: 'Elliptical galaxy', note: 'A smooth, rounded galaxy with little structure and older stars than a spiral.' },
+      { key: 'found', label: 'Found', value: '1779', note: 'By Johann Gottfried Koehler, NASA says.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 60, also catalogued as NGC 4649, is an elliptical galaxy in Virgo, 54 million light years away by NASA’s figure and 50 million by ESA/Hubble’s. NASA says Johann Gottfried Koehler found it in 1779 and that it is the third-brightest member of the Virgo Cluster, which NASA says holds more than 1,300 galaxies.',
+          'Both pages give its diameter as 120,000 light years. NASA says it is as massive as a trillion Suns, and ESA estimates 400 billion stars.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'NASA says a central black hole of 4.5 billion Suns makes it one of the most massive black holes found. The ESA picture on this page carries an inset of M60-UCD1, a dwarf galaxy 300 light years across with about 140 million stars. ESA says a monster black hole at its centre makes up 15 per cent of its mass, much too big for a dwarf galaxy to have formed in. Both pages say it may be the stripped remnant of a larger galaxy that M60 tore apart, and NASA calls the black hole circumstantial evidence for that.',
+          'NASA’s second Hubble picture shows M60 beside the smaller spiral NGC 4647, a pair known as Arp 116. The galaxies appear to overlap but show no new star formation, which would be one of the clearest signs of interaction. NASA says recent studies suggest some tidal interaction may have begun.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 9.8. NASA says a small telescope shows the central region, a larger one can reveal NGC 4647, and May is best.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m60-galaxy-hubble.jpg', width: 1100, height: 751,
+      alt: 'A large, smooth, pale yellow galaxy with a bright centre, and an inset box at upper right showing a magnified small bright dot, the dwarf galaxy M60-UCD1.',
+      caption: '<b>A photograph.</b> Messier 60 with an inset of the dwarf galaxy M60-UCD1, from the Hubble Space Telescope, reduced in size. Credit: NASA, ESA and A. Seth (University of Utah, USA). CC BY 4.0.',
+    },
+    lessons: ['kinds-of-galaxy'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M60', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-60/' },
+      { label: 'ESA/Hubble, heic1419b: Hubble image of Messier 60 and M60-UCD1', url: 'https://esahubble.org/images/heic1419b/' },
+    ],
+  },
+  {
+    id: 'messier-65',
+    name: 'Messier 65',
+    kind: 'Spiral galaxy',
+    summary: 'Messier 65 is a spiral galaxy in the constellation Leo, 35 million light years away by NASA’s figure, and a member of the Leo Triplet.',
+    lead: 'A spiral galaxy of the Leo Triplet in which a supernova exploded in March 2013.',
+    constellation: 'Leo',
+    m: 65,
+    ly: 35000000,
+    also: 'M65 Messier 65 NGC 3623 spiral galaxy Leo Triplet SN 2013am',
+    cells: [
+      { key: 'distance', value: 'About 35 million', unit: 'light years', note: 'NASA’s Messier catalogue figure. ESA/Hubble gives 40 million.' },
+      { key: 'type', value: 'Spiral galaxy', note: 'A flat, turning disc of stars with arms.' },
+      { key: 'found', label: 'Found', value: '1780', note: 'By Charles Messier, together with its neighbour M66 on the same night, NASA says.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 65 is a spiral galaxy in Leo and a member of the Leo Triplet, with M66 and NGC 3628. NASA gives its distance as roughly 35 million light years and ESA/Hubble as about 40 million. Charles Messier found it in 1780, together with M66, on the same night.',
+          'ESA says Messier recorded it as a faint nebula with no stars. That was wrong: it is a spiral galaxy with billions of stars. The picture shows tightly wound spiral arms, dark dust lanes and a bright centre crowded with stars.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'A star in M65 exploded as a supernova in March 2013. ESA says it briefly rivalled the whole galaxy in brightness and was fading when its page was published. The supernova is not in this picture, which ESA titled “Messier 65 through the years”.',
+          'NASA says the picture is a composite of visible and infrared Hubble exposures of the galaxy’s centre. The stair-step edge comes from the camera’s four detectors, which leave black gaps where their coverage does not overlap.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 10.3. NASA says a small telescope shows it in the same field as M66 and NGC 3628, and suggests April.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m65-galaxy-hubble.jpg', width: 1100, height: 1121,
+      alt: 'The bright centre of a spiral galaxy, with brown dust lanes curling across a pale glow, and a stepped black corner at upper left where the camera detectors do not overlap.',
+      caption: '<b>A photograph.</b> The centre of Messier 65, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
+    },
+    lessons: ['kinds-of-galaxy'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M65', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-65/' },
+      { label: 'ESA/Hubble, potw1352a: Messier 65 through the years', url: 'https://esahubble.org/images/potw1352a/' },
+    ],
+  },
+  {
+    id: 'messier-68',
+    name: 'Messier 68',
+    kind: 'Globular cluster',
+    summary: 'Messier 68 is a globular cluster of stars in the constellation Hydra, about 33,000 light years away, found by Charles Messier in 1780.',
+    lead: 'A globular cluster about 100 light years across, in Hydra.',
+    constellation: 'Hydra',
+    m: 68,
+    ly: 33000,
+    also: 'M68 Messier 68 NGC 4590 globular cluster Hydra',
+    cells: [
+      { key: 'distance', value: 'About 33,000', unit: 'light years', note: 'NASA’s Messier catalogue figure, which ESA/Hubble’s text repeats. ESA’s data table says 35,000.' },
+      { key: 'size', value: 'About 100', unit: 'light years across', note: 'NASA says a little more than 100, ESA about 100.' },
+      { key: 'type', value: 'Globular cluster', note: 'A tight ball of very old stars held together by gravity.' },
+      { key: 'found', label: 'Found', value: '1780', note: 'By Charles Messier.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 68 is a globular cluster in Hydra, about 33,000 light years away. ESA/Hubble’s text gives the same figure as NASA, though ESA’s own data table says 35,000. Charles Messier found it in 1780. NASA says its stars span a little more than 100 light years; ESA says about 100.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'NASA says the Milky Way holds about 150 globular clusters, each with hundreds of thousands to millions of stars that stay bound for many billions of years. ESA says its stars are old, more than 10 billion years, and contain fewer heavy elements than the Sun.',
+          'ESA’s picture combines visible (606 nanometre) and infrared (814 nanometre) light from the Wide Field Channel of Hubble’s Advanced Camera for Surveys.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 8.0. NASA says binoculars show it, and suggests April.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m68-globular-cluster-hubble.jpg', width: 1100, height: 1128,
+      alt: 'A round ball of white and blue stars, thickest at the centre, among golden and red stars on a dark background.',
+      caption: '<b>A photograph.</b> Messier 68, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M68', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-68/' },
+      { label: 'ESA/Hubble, potw1231a: A ten billion year stellar dance', url: 'https://esahubble.org/images/potw1231a/' },
+    ],
+  },
+  {
+    id: 'messier-69',
+    name: 'Messier 69',
+    kind: 'Globular cluster',
+    summary: 'Messier 69 is a globular cluster of stars in the constellation Sagittarius, about 29,700 light years away, one of the most metal-rich known.',
+    lead: 'One of the most metal-rich globular clusters on record.',
+    constellation: 'Sagittarius',
+    m: 69,
+    ly: 29700,
+    also: 'M69 Messier 69 NGC 6637 globular cluster Sagittarius',
+    cells: [
+      { key: 'distance', value: 'About 29,700', unit: 'light years', note: 'NASA’s Messier catalogue figure, which ESA/Hubble’s text repeats. ESA’s data table says 30,000.' },
+      { key: 'type', value: 'Globular cluster', note: 'A tight ball of very old stars held together by gravity.' },
+      { key: 'found', label: 'Found', value: '1780', note: 'By Charles Messier.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 69, also catalogued as NGC 6637, is a globular cluster in Sagittarius, about 29,700 light years away. Charles Messier found it in 1780.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'NASA says it is one of the most metal-rich globular clusters ever observed, with more than ten times as much iron in its stars as other globular clusters of the same age. In astronomy a metal is any element heavier than hydrogen and helium. Ancient clusters have much lower metal abundances than recent stars such as the Sun. ESA says astronomers use the stellar make-up of M69 to trace the chemical evolution of the cosmos.',
+          'ESA’s picture shows golden foreground stars looking large against thousands of white, silvery cluster stars. It was made from visible and near-infrared exposures with the Advanced Camera for Surveys.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 8.3. NASA says binoculars show it, most easily in August.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m69-globular-cluster-hubble.jpg', width: 1100, height: 1114,
+      alt: 'A round ball of white and pale violet stars, brightest at the centre, among golden and red stars on a dark background.',
+      caption: '<b>A photograph.</b> Messier 69, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M69', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-69/' },
+      { label: 'ESA/Hubble, potw1240a: Cosmic riches', url: 'https://esahubble.org/images/potw1240a/' },
+    ],
+  },
+  {
+    id: 'messier-70',
+    name: 'Messier 70',
+    kind: 'Globular cluster',
+    summary: 'Messier 70 is a globular cluster of stars in the constellation Sagittarius, 30,000 light years away, found by Charles Messier in 1780.',
+    lead: 'A compact globular cluster whose core has collapsed, orbiting close to the Milky Way’s centre.',
+    constellation: 'Sagittarius',
+    m: 70,
+    ly: 30000,
+    also: 'M70 Messier 70 NGC 6681 globular cluster Sagittarius core collapse',
+    cells: [
+      { key: 'distance', value: '30,000', unit: 'light years', note: 'Both NASA and ESA/Hubble give this figure.' },
+      { key: 'size', value: 'About 68', unit: 'light years across', note: 'ESA/Hubble’s figure.' },
+      { key: 'type', value: 'Globular cluster', note: 'A tight ball of very old stars held together by gravity.' },
+      { key: 'found', label: 'Found', value: '1780', note: 'By Charles Messier.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 70 is a globular cluster in Sagittarius, 30,000 light years away; NASA and ESA/Hubble agree. Charles Messier found it in 1780. ESA says it is roughly 68 light years across.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'NASA says it has more stars at its core than the average globular cluster, because it has gone through core collapse. ESA says this makes it get brighter towards the middle. NASA says about a fifth of the roughly 150 globular clusters of the Milky Way have done the same.',
+          'ESA says it orbits close to the centre of the Milky Way and calls it remarkable that the cluster has held together despite the galaxy’s gravitational pull there. The picture is a visible and infrared view from the Advanced Camera for Surveys.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 9.1. NASA says a small telescope shows it, and suggests August. ESA says it can be seen, albeit very faintly, with binoculars in dark skies.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m70-globular-cluster-hubble.jpg', width: 1100, height: 1119,
+      alt: 'A compact ball of white stars, very dense at the centre, among golden stars on a dark background.',
+      caption: '<b>A photograph.</b> Messier 70, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M70', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-70/' },
+      { label: 'ESA/Hubble, potw1215a: Tight and bright', url: 'https://esahubble.org/images/potw1215a/' },
+    ],
+  },
+  {
+    id: 'messier-71',
+    name: 'Messier 71',
+    kind: 'Globular cluster',
+    summary: 'Messier 71 is a globular cluster of stars in the constellation Sagitta, 13,000 light years away, long mistaken for an open cluster.',
+    lead: 'A sparse globular cluster that was once taken for an open cluster.',
+    constellation: 'Sagitta',
+    m: 71,
+    ly: 13000,
+    also: 'M71 Messier 71 NGC 6838 globular cluster Sagitta Cheseaux',
+    cells: [
+      { key: 'distance', value: 'About 13,000', unit: 'light years', note: 'NASA and ESA/Hubble both give about this figure.' },
+      { key: 'size', value: 'About 27', unit: 'light years across', note: 'NASA and ESA/Hubble both give about this figure.' },
+      { key: 'type', value: 'Globular cluster', note: 'A tight ball of very old stars held together by gravity.' },
+      { key: 'found', label: 'First seen', value: 'Mid-18th century', note: 'By Jean-Philippe de Cheseaux, both NASA and ESA/Hubble say.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 71 is a globular cluster in Sagitta, about 13,000 light years away and about 27 light years across; NASA and ESA/Hubble give both figures. NASA calls it one of the smallest globular clusters of its kind. Both pages say Jean-Philippe de Cheseaux first spotted it in the mid-18th century.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'For many years it was thought to be an open cluster. In the 1970s astronomers concluded that it is a relatively sparse globular cluster, and ESA titled its picture “Messier 71: an unusual globular cluster”. NASA says its stars are roughly 9 to 10 billion years old and have few elements other than hydrogen and helium.',
+          'The picture combines visible and near-infrared exposures from the Wide Field Channel of the Advanced Camera for Surveys, with the visible filter coloured blue and the near-infrared filter coloured red.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 6.1. NASA says binoculars show a faint patch of light, and suggests September.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m71-globular-cluster-hubble.jpg', width: 1100, height: 1111,
+      alt: 'A loose scatter of white and blue stars, only mildly thicker at the centre, among golden stars on a dark background.',
+      caption: '<b>A photograph.</b> Messier 71, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble and NASA. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M71', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-71/' },
+      { label: 'ESA/Hubble, potw1018a: Messier 71: an unusual globular cluster', url: 'https://esahubble.org/images/potw1018a/' },
+    ],
+  },
+  {
+    id: 'messier-72',
+    name: 'Messier 72',
+    kind: 'Globular cluster',
+    summary: 'Messier 72 is a globular cluster of stars in the constellation Aquarius, about 50,000 light years away, found by Pierre Méchain in 1780.',
+    lead: 'One of the most remote globular clusters in the Messier catalogue.',
+    constellation: 'Aquarius',
+    m: 72,
+    ly: 50000,
+    also: 'M72 Messier 72 NGC 6981 globular cluster Aquarius Méchain',
+    cells: [
+      { key: 'distance', value: 'About 50,000', unit: 'light years', note: 'Both NASA and ESA/Hubble give about this figure.' },
+      { key: 'type', value: 'Globular cluster', note: 'A tight ball of very old stars held together by gravity.' },
+      { key: 'found', label: 'Found', value: '1780', note: 'By Pierre Méchain, a colleague of Charles Messier, NASA says.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 72 is a globular cluster in Aquarius, about 50,000 light years away; NASA and ESA/Hubble agree. Pierre Méchain, a colleague of Charles Messier, found it in 1780, the first of five clusters he found while assisting Messier. NASA calls it one of the most remote clusters in Messier’s catalogue.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'ESA’s picture, released in 2025 as part of its series for Hubble’s 35th anniversary, adds ultraviolet data to earlier visible-light observations. Both pages explain the colours: blue stars were once more massive and are now hotter after using up their hydrogen, while the bright red objects are lower-mass red giants. NASA says studying clusters at several wavelengths helps show how they formed.',
+          'ESA describes thousands of bright stars, a bluer core and a yellower shell, with a distant spiral galaxy in one corner. NASA’s other picture, from visible and infrared light, also shows a distant spiral galaxy near the lower left.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 9.4. NASA says it looks like a faint patch in small telescopes, and suggests September.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m72-globular-cluster-hubble.jpg', width: 1100, height: 1111,
+      alt: 'A round ball of stars with a blue core and an orange-red outer shell, with a small spiral galaxy at the lower left.',
+      caption: '<b>A photograph.</b> Messier 72, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA, A. Sarajedini, G. Piotto, M. Libralato. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M72', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-72/' },
+      { label: 'ESA/Hubble, potw2516a: A glittering cluster shines again', url: 'https://esahubble.org/images/potw2516a/' },
+    ],
+  },
+  {
+    id: 'messier-75',
+    name: 'Messier 75',
+    kind: 'Globular cluster',
+    summary: 'Messier 75 is a globular cluster of stars in the constellation Sagittarius, about 67,500 light years away, found by Pierre Méchain in 1780.',
+    lead: 'The most centrally concentrated globular cluster in the Messier catalogue.',
+    constellation: 'Sagittarius',
+    m: 75,
+    ly: 67500,
+    also: 'M75 Messier 75 NGC 6864 globular cluster Sagittarius Méchain',
+    cells: [
+      { key: 'distance', value: 'About 67,500', unit: 'light years', note: 'NASA’s Messier catalogue figure. ESA/Hubble says around 67,000.' },
+      { key: 'type', value: 'Globular cluster', note: 'A tight ball of very old stars held together by gravity.' },
+      { key: 'found', label: 'Found', value: '1780', note: 'By Pierre Méchain in August; Messier observed it in October and added it to his catalogue, NASA says.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 75 is a globular cluster in Sagittarius, about 67,500 light years away by NASA’s figure and around 67,000 by ESA/Hubble’s. Pierre Méchain found it in August 1780, and NASA says Messier observed it in October and added it to his catalogue. Both pages give about 400,000 stars, and ESA puts its luminosity at about 180,000 Suns.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'NASA calls it the most centrally concentrated globular cluster in Messier’s catalogue, with most of its stars in a large nucleus, and astronomers think it is around 13 billion years old. ESA calls it one of the most densely populated clusters ever found, and notes that globular clusters usually sit in the outer, less crowded parts of galaxies.',
+          'NASA says Hubble research on it has looked at the stellar populations of globular clusters and at whether it might hold an intermediate-mass black hole, of about 100 to 1 million Suns, at its centre.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 8.6. NASA says it is easy to see in binoculars and telescopes because of its condensed centre, and in binoculars it looks much like a star. A telescope of 10 inches or more should resolve some of its stars. NASA suggests September.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m75-globular-cluster-hubble.jpg', width: 1100, height: 799,
+      alt: 'A dense, glowing ball of white stars, extremely bright and crowded at the centre, among blue and golden stars on a dark background.',
+      caption: '<b>A photograph.</b> Messier 75, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA, F. Ferraro et al. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M75', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-75/' },
+      { label: 'ESA/Hubble, potw1916a: Crowded cluster', url: 'https://esahubble.org/images/potw1916a/' },
+    ],
+  },
+  {
+    id: 'messier-84',
+    name: 'Messier 84',
+    kind: 'Elliptical galaxy',
+    summary: 'Messier 84 is an elliptical galaxy in the constellation Virgo, about 60 million light years away, with a supermassive black hole at its core.',
+    lead: 'An elliptical galaxy in the Virgo Cluster whose core holds a supermassive black hole.',
+    constellation: 'Virgo',
+    m: 84,
+    ly: 60000000,
+    also: 'M84 Messier 84 NGC 4374 elliptical galaxy Virgo cluster',
+    cells: [
+      { key: 'distance', value: 'About 60 million', unit: 'light years', note: 'Both NASA and ESA/Hubble give about this figure.' },
+      { key: 'type', value: 'Elliptical galaxy', note: 'A smooth, rounded galaxy that glows mainly with older stars, as ellipticals do.' },
+      { key: 'found', label: 'Found', value: '1781', note: 'By Charles Messier, NASA says.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 84, also catalogued as NGC 4374, is an elliptical galaxy in Virgo, about 60 million light years away; NASA and ESA/Hubble agree. Charles Messier found it in 1781. NASA says its stars are mostly old, as in other ellipticals, and ESA places it in the heavily populated centre of the Virgo Cluster, which it says holds more than 1,000 galaxies.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'NASA says its core is home to a supermassive black hole, with stars circling it at 880,000 miles an hour. ESA says earlier observations with Hubble’s spectrograph showed the black hole, by mapping the motion of gas and stars. NASA also points to distinctive warped dust lanes across the core, and to two supernovae, in 1957 and 1991.',
+          'ESA’s picture combines visible, infrared and hydrogen-glow filters on the core only, not the whole galaxy, and ESA says it is likely the best image of the region ever captured. The picture covers a field of only about half an arcminute, so it is small.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 10.1. NASA says a moderately sized telescope can pick it out, and suggests May.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m84-galaxy-hubble.jpg', width: 597, height: 634,
+      alt: 'The bright white-yellow core of a galaxy with brown dust lanes crossing it, fading to a pale glow with a few faint stars around.',
+      caption: '<b>A photograph.</b> The core of Messier 84, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
+    },
+    lessons: ['kinds-of-galaxy'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M84', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-84/' },
+      { label: 'ESA/Hubble, potw1522a: A fascinating core', url: 'https://esahubble.org/images/potw1522a/' },
+    ],
+  },
+  {
+    id: 'messier-85',
+    name: 'Messier 85',
+    kind: 'Elliptical or lenticular galaxy',
+    summary: 'Messier 85 is an elliptical or lenticular galaxy in the constellation Coma Berenices, 60 million light years away by NASA’s figure, found by Pierre Méchain in 1781.',
+    lead: 'A galaxy of about 400 billion mostly old stars that probably merged with another galaxy billions of years ago.',
+    constellation: 'Coma Berenices',
+    m: 85,
+    ly: 60000000,
+    also: 'M85 Messier 85 NGC 4382 elliptical lenticular galaxy Coma Berenices Virgo cluster',
+    cells: [
+      { key: 'distance', value: 'About 60 million', unit: 'light years', note: 'NASA’s Messier catalogue figure. ESA/Hubble says around 50 million.' },
+      { key: 'type', value: 'Elliptical or lenticular', note: 'NASA says it is either one. ESA says it lies between the two.' },
+      { key: 'found', label: 'Found', value: '1781', note: 'By Pierre Méchain, both NASA and ESA/Hubble say.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 85 is a galaxy in Coma Berenices, 60 million light years away by NASA’s figure and around 50 million by ESA/Hubble’s. Pierre Méchain found it in 1781. NASA calls it either an elliptical or a lenticular galaxy, and ESA says it lies somewhere between the two. NASA places it in the Virgo Cluster.',
+          'Both pages say it holds about 400 billion stars, mostly old.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'NASA says it likely merged with another galaxy 4 to 7 billion years ago, and ESA that the merger was more than 4 billion years ago and likely set off star formation. The centre holds young stars, under 3 billion years old by NASA’s account, probably from a late burst of star formation.',
+          'On the black hole the pages differ. NASA says the core may contain a supermassive black hole, while ESA says it is unclear whether one exists, judging from the speeds of stars. NASA also notes a supernova spotted to the north-east of the centre in 2006, and an interaction with the spiral NGC 4394 and the elliptical MCG 3-32-38.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 9.2. NASA calls it relatively faint and hard to see in binoculars or small telescopes. An 8-inch telescope shows a dim, elongated patch, and May is best.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m85-galaxy-hubble.jpg', width: 1100, height: 1162,
+      alt: 'A round, smooth, pale yellow glow with a bright centre, fading outwards on a dark background, with one blue star at upper left.',
+      caption: '<b>A photograph.</b> The centre of Messier 85, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA, R. O’Connell. CC BY 4.0.',
+    },
+    lessons: ['kinds-of-galaxy'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M85', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-85/' },
+      { label: 'ESA/Hubble, potw1905a: The darkness within?', url: 'https://esahubble.org/images/potw1905a/' },
+    ],
+  },
+  {
+    id: 'messier-86',
+    name: 'Messier 86',
+    kind: 'Elliptical or lenticular galaxy',
+    summary: 'Messier 86 is an elliptical or lenticular galaxy in the constellation Virgo, 52 million light years away by NASA’s figure, moving towards us.',
+    lead: 'A Virgo Cluster galaxy that is moving towards us while most of the cluster moves away.',
+    constellation: 'Virgo',
+    m: 86,
+    ly: 52000000,
+    also: 'M86 Messier 86 NGC 4406 elliptical lenticular galaxy Virgo cluster',
+    cells: [
+      { key: 'distance', value: 'About 52 million', unit: 'light years', note: 'NASA’s Messier catalogue figure. ESA/Hubble says about 50 million.' },
+      { key: 'type', value: 'Elliptical or lenticular', note: 'NASA says it is one or the other, and ESA says the classification is debated.' },
+      { key: 'found', label: 'Found', value: '1781', note: 'By Charles Messier, NASA says.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 86 is a galaxy in Virgo, 52 million light years away by NASA’s figure and about 50 million by ESA/Hubble’s. Charles Messier found it in 1781. NASA calls it either a lenticular or an elliptical galaxy, and ESA says its classification remains unclear. NASA calls it one of the brightest members of the Virgo Cluster and says it holds about 3,800 globular clusters.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'NASA says most of the Virgo Cluster is receding from us, but M86 is approaching, moving towards the cluster’s centre from the far side. ESA gives its speed as over 875,000 kilometres an hour. ESA adds that ram-pressure stripping is pulling gas and dust out of it, leaving a trail of hot gas that glows in X-rays.',
+          'Both pages say the Hubble observations were made to study the cores of early-type galaxies, their central structure and their history. NASA’s picture shows about half of the galaxy and its globular clusters as points, with an edge-on galaxy at the lower left.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 9.2. NASA says binoculars and small telescopes show it near other Virgo galaxies, with M84 in the same view. A telescope of 8 inches or more reveals fainter galaxies in the field. May is best.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m86-galaxy-hubble.jpg', width: 1100, height: 981,
+      alt: 'A round, smooth, pale glow with a bright white centre, fading outwards on a dark background, with a faint small galaxy at the left.',
+      caption: '<b>A photograph.</b> Messier 86, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA, P. Cote et al. CC BY 4.0.',
+    },
+    lessons: ['kinds-of-galaxy'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M86', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-86/' },
+      { label: 'ESA/Hubble, potw1938a: Beacon of Light', url: 'https://esahubble.org/images/potw1938a/' },
+    ],
+  },
+  {
+    id: 'messier-88',
+    name: 'Messier 88',
+    kind: 'Spiral galaxy',
+    summary: 'Messier 88 is a spiral galaxy in the constellation Coma Berenices, 63 million light years away, found by Charles Messier in 1781.',
+    lead: 'A spiral galaxy of the Virgo Cluster whose gas is being stripped away as it falls towards the cluster’s centre.',
+    constellation: 'Coma Berenices',
+    m: 88,
+    ly: 63000000,
+    also: 'M88 Messier 88 NGC 4501 spiral galaxy Coma Berenices Virgo cluster',
+    cells: [
+      { key: 'distance', value: '63 million', unit: 'light years', note: 'Both NASA and ESA/Hubble give this figure.' },
+      { key: 'type', value: 'Spiral galaxy', note: 'A flat, turning disc of stars with arms and a bright centre.' },
+      { key: 'found', label: 'Found', value: '1781', note: 'By Charles Messier, NASA says.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 88, also catalogued as NGC 4501, is a spiral galaxy 63 million light years away; NASA and ESA/Hubble agree. NASA says it lies in Coma Berenices but belongs to the Virgo Cluster, and holds about 400 billion stars. Charles Messier found it in 1781, on the same night as eight other Messier objects.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'Both pages give its central supermassive black hole an estimated mass of about 100 million Suns, and NASA says the galaxy has an active nucleus. ESA says the black hole appears to be driving outflows of gas.',
+          'Both pages say M88 is moving towards the centre of the Virgo Cluster and will make its closest approach to M87 in 200 to 300 million years; ESA says it is now about 2 million light years from M87. ESA says ram-pressure stripping is under way: its gas disc is truncated and compressed on the leading edge, and it has less cold gas than expected for its size.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 9.5. NASA calls it one of the brighter Messier galaxies. A large pair of binoculars shows it from a dark site in good conditions, and smaller telescopes show an elongated shape with a brighter core. May is best.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m88-galaxy-hubble.jpg', width: 1100, height: 526,
+      alt: 'A tilted spiral galaxy with tightly wound arms, a pale yellow centre, dark red dust lanes and pink dots of star formation, on a dark background.',
+      caption: '<b>A photograph.</b> Messier 88, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA, D. Thilker and the MAUVE-HST Team. CC BY 4.0.',
+    },
+    lessons: ['kinds-of-galaxy'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M88', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-88/' },
+      { label: 'ESA/Hubble, potm2605a: Journey to the centre of a galaxy cluster', url: 'https://esahubble.org/images/potm2605a/' },
+    ],
+  },
+  {
+    id: 'messier-89',
+    name: 'Messier 89',
+    kind: 'Elliptical galaxy',
+    summary: 'Messier 89 is an elliptical galaxy in the constellation Virgo, about 50 million light years away by NASA’s figure, found by Charles Messier in 1781.',
+    lead: 'An almost perfectly round elliptical galaxy with shells and plumes that may be left by past mergers.',
+    constellation: 'Virgo',
+    m: 89,
+    ly: 50000000,
+    also: 'M89 Messier 89 NGC 4552 elliptical galaxy Virgo cluster',
+    cells: [
+      { key: 'distance', value: 'About 50 million', unit: 'light years', note: 'NASA’s Messier catalogue figure. ESA/Hubble’s text says 55 million.' },
+      { key: 'type', value: 'Elliptical galaxy', note: 'A smooth, rounded galaxy with little structure and older stars than a spiral.' },
+      { key: 'found', label: 'Found', value: '1781', note: 'By Charles Messier.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 89 is an elliptical galaxy in Virgo, 50 million light years away by NASA’s figure and 55 million by ESA/Hubble’s. Both pages give about 100 billion stars. NASA says it holds well over 2,000 globular clusters, and ESA that it is slightly smaller than the Milky Way. Charles Messier found it in 1781.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'NASA calls it almost exactly circular and ESA says it appears perfectly spherical, which is unusual for an elliptical galaxy. ESA adds that this could be the viewing angle.',
+          'ESA says a structure of gas and dust extends about 150,000 light years from the centre, with jets of about 100,000 light years. The shells and plumes around it may come from past mergers, and the jets suggest the galaxy was more active in the past. NASA calls it the first galaxy found with an extended envelope, likely because of its many stars and globular clusters, and estimates a central black hole of about a billion Suns.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'NASA says it takes a telescope of 8 inches or more to see it, as a faint ball of light, and suggests May.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m89-galaxy-hubble.jpg', width: 1100, height: 825,
+      alt: 'A round, smooth, pale glow with a bright white centre, fading outwards, with a small edge-on galaxy below it on a dark background.',
+      caption: '<b>A photograph.</b> Messier 89, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA, S. Faber et al. CC BY 4.0.',
+    },
+    lessons: ['kinds-of-galaxy'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M89', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-89/' },
+      { label: 'ESA/Hubble, potw1902a: Messier Monday', url: 'https://esahubble.org/images/potw1902a/' },
+    ],
+  },
+  {
+    id: 'messier-90',
+    name: 'Messier 90',
+    kind: 'Spiral galaxy',
+    summary: 'Messier 90 is a spiral galaxy in the constellation Virgo, 59 million light years away by NASA’s figure, moving out of the Virgo Cluster towards us.',
+    lead: 'A spiral galaxy that passed near the centre of the Virgo Cluster and lost gas on the way.',
+    constellation: 'Virgo',
+    m: 90,
+    ly: 59000000,
+    also: 'M90 Messier 90 NGC 4569 spiral galaxy Virgo cluster',
+    cells: [
+      { key: 'distance', value: 'About 59 million', unit: 'light years', note: 'NASA’s Messier catalogue figure. ESA/Hubble says 55 million.' },
+      { key: 'type', value: 'Spiral galaxy', note: 'A flat, turning disc of stars with arms and a bright centre.' },
+      { key: 'found', label: 'Found', value: '1781', note: 'By Charles Messier, NASA says.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 90, also catalogued as NGC 4569, is a spiral galaxy in Virgo, 59 million light years away by NASA’s figure and 55 million by ESA/Hubble’s. NASA says Charles Messier found it in 1781 while looking at other Virgo galaxies, and that it holds about a trillion stars and about a thousand globular clusters.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'Both pages say it passed near the centre of the Virgo Cluster about 300 million years ago, and that dense gas between the cluster’s galaxies stripped its own gas away and created its diffuse halo. Star formation is now active only in the inner disc; NASA says interactions with neighbours likely stripped the material needed in the outer regions.',
+          'NASA says M90 is escaping the cluster, and both pages say it is moving towards us,. NASA says it is expected to turn into a lenticular galaxy over billions of years and eventually fade. ESA’s picture uses Hubble’s Wide Field Camera 3, with hydrogen glow shown in the inner disc.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 9.5. NASA says binoculars show it in a clear, dark sky, larger telescopes show the arms and bright core, and May is best.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m90-galaxy-hubble.jpg', width: 1100, height: 999,
+      alt: 'A tilted spiral galaxy with a bright centre, a dusty disc with red-brown lanes and blue and pink star-forming patches, and a pale halo, on a dark background.',
+      caption: '<b>A photograph.</b> Messier 90, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA, D. Thilker, J. Lee and the PHANGS-HST Team. CC BY 4.0.',
+    },
+    lessons: ['kinds-of-galaxy'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M90', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-90/' },
+      { label: 'ESA/Hubble, potw2442a: A yet better view', url: 'https://esahubble.org/images/potw2442a/' },
+    ],
+  },
+  {
+    id: 'messier-95',
+    name: 'Messier 95',
+    kind: 'Spiral galaxy',
+    summary: 'Messier 95 is a barred spiral galaxy in the constellation Leo, about 33 million light years away by NASA’s figure, found by Pierre Méchain in 1781.',
+    lead: 'A barred spiral galaxy with an inner ring of new stars, in the Leo I group.',
+    constellation: 'Leo',
+    m: 95,
+    ly: 33000000,
+    also: 'M95 Messier 95 NGC 3351 barred spiral galaxy Leo Leo I group',
+    cells: [
+      { key: 'distance', value: 'About 33 million', unit: 'light years', note: 'NASA’s Messier catalogue figure. ESA/Hubble says 35 million.' },
+      { key: 'type', value: 'Barred spiral galaxy', note: 'A spiral galaxy with a bar of stars across its centre.' },
+      { key: 'found', label: 'Found', value: '1781', note: 'By Pierre Méchain, a colleague of Charles Messier, both NASA and ESA/Hubble say.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 95, also catalogued as NGC 3351, is a barred spiral galaxy in Leo, 33 million light years away by NASA’s figure and 35 million by ESA/Hubble’s. Pierre Méchain found it in 1781, and ESA says Messier catalogued it four days later. NASA says it holds about 40 billion stars and lies close to M96, M105 and fainter galaxies of the Leo I group.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'ESA says a bar cuts through its centre, with an inner ring that is forming new stars. NASA says its tightly wound, nearly circular arms are full of young blue stars. ESA also notes a supernova, SN 2012aw, in an outer spiral arm, whose progenitor was a red supergiant of up to 26 Suns.',
+          'NASA says its picture combines two Hubble programmes: one on links between young stars, cold gas and molecular clouds, and one on more than 50,000 gas clouds in 19 nearby galaxies. Together they aim to help astronomers understand star formation.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 9.7. NASA says a good pair of binoculars shows it as a hazy smudge on a clear, dark night, and suggests April.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m95-galaxy-hubble.jpg', width: 1100, height: 1056,
+      alt: 'The bright centre and inner spiral arms of a galaxy at upper left, with a pale glow, red-brown dust lanes and scattered blue stars across the rest of the frame.',
+      caption: '<b>A photograph.</b> Messier 95, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
+    },
+    lessons: ['kinds-of-galaxy'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M95', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-95/' },
+      { label: 'ESA/Hubble, potw1841a: Rings upon rings', url: 'https://esahubble.org/images/potw1841a/' },
+    ],
+  },
+  {
+    id: 'messier-96',
+    name: 'Messier 96',
+    kind: 'Spiral galaxy',
+    summary: 'Messier 96 is a spiral galaxy in the constellation Leo, 35 million light years away, the brightest galaxy of its group.',
+    lead: 'A lopsided spiral galaxy whose arms and off-centre core may owe their shape to its neighbours’ pull.',
+    constellation: 'Leo',
+    m: 96,
+    ly: 35000000,
+    also: 'M96 Messier 96 NGC 3368 spiral galaxy Leo Leo I group',
+    cells: [
+      { key: 'distance', value: '35 million', unit: 'light years', note: 'Both NASA and ESA/Hubble give this figure.' },
+      { key: 'type', value: 'Spiral galaxy', note: 'A flat, turning disc of stars with arms and a bright centre.' },
+      { key: 'found', label: 'Found', value: '1781', note: 'By Pierre Méchain, NASA says.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 96, also catalogued as NGC 3368, is a spiral galaxy in Leo, 35 million light years away; NASA and ESA/Hubble agree. Pierre Méchain found it in 1781, and NASA says it was added to Messier’s catalogue four days later. NASA says it is about the same mass and size as the Milky Way. ESA calls it the brightest galaxy in its group, and NASA says the group includes M105, M95 and several fainter galaxies.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'Its dust and gas are unevenly spread, its arms are weak and its core is off-centre. NASA says the asymmetry is due to the gravitational pull of neighbouring galaxies, and ESA that it may be the result of a galactic tug of war.',
+          'A ring of young, massive stars embedded in gas clouds lies in its outskirts. NASA says the 2025 picture adds filters that show ionised hydrogen, which traces star formation, and that this helps tell a starburst galaxy from one with an active nucleus. ESA says earlier Hubble pictures of the galaxy came out in 2015 and 2018.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 10.1, very dim. NASA says a medium-sized telescope shows it most easily, and suggests April.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m96-galaxy-hubble.jpg', width: 1100, height: 1046,
+      alt: 'A nearly face-on spiral galaxy with a bright off-centre core, red-brown dust lanes, a ring of blue stars and pink gas bubbles, on a dark background.',
+      caption: '<b>A photograph.</b> Messier 96, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA, F. Belfiore, D. Calzetti. CC BY 4.0.',
+    },
+    lessons: ['kinds-of-galaxy'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M96', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-96/' },
+      { label: 'ESA/Hubble, potw2534a: Taking a third look', url: 'https://esahubble.org/images/potw2534a/' },
+    ],
+  },
+  {
+    id: 'messier-98',
+    name: 'Messier 98',
+    kind: 'Spiral galaxy',
+    summary: 'Messier 98 is a spiral galaxy in the constellation Coma Berenices, about 44 million light years away, found by Pierre Méchain in 1781.',
+    lead: 'One of the faintest objects in Messier’s catalogue, a spiral galaxy that is moving towards the Milky Way.',
+    constellation: 'Coma Berenices',
+    m: 98,
+    ly: 44000000,
+    also: 'M98 Messier 98 NGC 4192 spiral galaxy Coma Berenices Virgo cluster',
+    cells: [
+      { key: 'distance', value: 'About 44 million', unit: 'light years', note: 'NASA’s Messier catalogue figure. ESA/Hubble says 45 million.' },
+      { key: 'type', value: 'Spiral galaxy', note: 'A flat, turning disc of stars with arms and a bright centre.' },
+      { key: 'found', label: 'Found', value: '1781', note: 'By Pierre Méchain, a colleague of Charles Messier, both NASA and ESA/Hubble say.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 98 is a spiral galaxy that NASA says belongs to the Virgo Cluster but appears in the neighbouring constellation Coma Berenices. NASA gives its distance as 44 million light years and ESA/Hubble as 45 million. Pierre Méchain found it in 1781, and both pages call it one of the faintest objects in Messier’s catalogue.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'NASA says it holds about a trillion stars, ESA says it is estimated to, and NASA says it is moving towards the Milky Way. NASA calls its nucleus active, meaning the centre is brighter than the rest of the galaxy. Both pages describe many star-forming regions, and ESA says the galaxy makes new stars at a high rate.',
+          'The picture is a portion near the core, taken in 1995 with Hubble’s Wide Field and Planetary Camera 2 in visible and infrared light. Both pages say it was part of a study of galaxy cores in the Virgo Cluster.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 10.1. NASA says it takes at least a medium-sized telescope to see well, and suggests May.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m98-galaxy-hubble.jpg', width: 1077, height: 587,
+      alt: 'A close view of the dust-streaked disc of a spiral galaxy, with a bright yellow core at upper left, brown dust lanes and blue stars, with a stepped black edge below.',
+      caption: '<b>A photograph.</b> Part of Messier 98 near its core, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA, V. Rubin et al. CC BY 4.0.',
+    },
+    lessons: ['kinds-of-galaxy'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M98', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-98/' },
+      { label: 'ESA/Hubble, potw1925a: Trillions of stars', url: 'https://esahubble.org/images/potw1925a/' },
+    ],
+  },
+  {
+    id: 'messier-99',
+    name: 'Messier 99',
+    kind: 'Spiral galaxy',
+    summary: 'Messier 99 is a spiral galaxy in the constellation Coma Berenices, 55 million light years away by NASA’s figure, home to the unclassified outburst PTF 10fqs.',
+    lead: 'A grand-design spiral galaxy in which an outburst called PTF 10fqs has defied classification.',
+    constellation: 'Coma Berenices',
+    m: 99,
+    ly: 55000000,
+    also: 'M99 Messier 99 NGC 4254 spiral galaxy Coma Berenices Virgo cluster PTF 10fqs',
+    cells: [
+      { key: 'distance', value: 'About 55 million', unit: 'light years', note: 'NASA’s Messier catalogue figure. ESA/Hubble says around 50 million.' },
+      { key: 'type', value: 'Spiral galaxy', note: 'A flat, turning disc of stars with long, clearly defined arms.' },
+      { key: 'found', label: 'Found', value: '1781', note: 'By Pierre Méchain, NASA says.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 99 is a grand-design spiral galaxy in Coma Berenices, 55 million light years away by NASA’s figure and around 50 million by ESA/Hubble’s. Pierre Méchain found it in 1781, NASA says. ESA calls it one of over a thousand galaxies in the Virgo Cluster, the closest cluster to us.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'The yellow-orange star in the top-left corner of the picture, PTF 10fqs, was first spotted by the Palomar Transient Facility. NASA says it was found in April 2010. Both pages say it is brighter than a nova but fainter than a supernova, and that it has so far defied classification. ESA says scientists have offered a number of possible explanations, including that a giant planet fell into its star, which NASA calls an intriguing suggestion.',
+          'Both pages say Hubble’s measurements will let other telescopes locate the star later, after the afterglow of the outburst fades. The picture shows one side of the galaxy’s spiral arms in visible, infrared and ultraviolet light. ESA says it was entered in Hubble’s Hidden Treasures competition by Matej Novak.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 10.4. NASA says it takes a moderately sized telescope, and suggests May.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m99-galaxy-hubble.jpg', width: 1100, height: 909,
+      alt: 'Part of a spiral galaxy filling the frame, with blue and white star clusters and pale gas along curving arms, and brown dust lanes between them.',
+      caption: '<b>A photograph.</b> Part of Messier 99, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA. Acknowledgement: Matej Novak. CC BY 4.0.',
+    },
+    lessons: ['kinds-of-galaxy'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M99', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-99/' },
+      { label: 'ESA/Hubble, potw1223a: A bright spark in a nearby spiral galaxy', url: 'https://esahubble.org/images/potw1223a/' },
+    ],
+  },
+  {
+    id: 'messier-105',
+    name: 'Messier 105',
+    kind: 'Elliptical galaxy',
+    summary: 'Messier 105 is an elliptical galaxy in the constellation Leo, 32 million light years away by NASA’s figure, found by Pierre Méchain in 1781.',
+    lead: 'An elliptical galaxy that looked dead until Hubble found young stars in it.',
+    constellation: 'Leo',
+    m: 105,
+    ly: 32000000,
+    also: 'M105 Messier 105 NGC 3379 elliptical galaxy Leo Leo I group Méchain',
+    cells: [
+      { key: 'distance', value: 'About 32 million', unit: 'light years', note: 'NASA’s Messier catalogue figure. ESA/Hubble says about 30 million.' },
+      { key: 'type', value: 'Elliptical galaxy', note: 'A smooth, rounded galaxy with little structure and older stars than a spiral.' },
+      { key: 'found', label: 'Found', value: '1781', note: 'By Pierre Méchain. It was added to Messier’s catalogue in 1947, NASA says.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 105, also catalogued as NGC 3379, is an elliptical galaxy in Leo, 32 million light years away by NASA’s figure and about 30 million by ESA/Hubble’s. Pierre Méchain found it in 1781, a few days after M95 and M96. NASA says it was not in Messier’s original catalogue and was added in 1947, after Helen S. Hogg found a letter by Méchain.',
+          'NASA calls it the largest elliptical in the Messier catalogue that is not in the Virgo Cluster, and places it in the M96 group with M95 and M96. ESA calls it the brightest elliptical in the Leo I group.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'Stars near its centre move very rapidly, orbiting a supermassive black hole with an estimated mass of about 200 million Suns. ESA says the black hole makes the core shine far brighter than its surroundings, a system known as an active galactic nucleus.',
+          'Hubble found young stars and star clusters in what was thought to be a dead galaxy. ESA says it is now thought to form roughly one Sun-like star every 10,000 years. ESA also says its closest neighbour is the lenticular galaxy NGC 3384, and that a ring of hydrogen gas encircles both, with star-forming activity spotted in it.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 10.2. NASA says a small telescope is enough, and that larger telescopes also show the fainter galaxies NGC 3384 and NGC 3389 nearby. April is best.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m105-galaxy-hubble.jpg', width: 1100, height: 1115,
+      alt: 'A round, smooth, pale glow with a bright white centre, fading outwards, on a very dark background with a few faint specks.',
+      caption: '<b>A photograph.</b> Messier 105, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA, C. Sarazin et al. CC BY 4.0.',
+    },
+    lessons: ['kinds-of-galaxy'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M105', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-105/' },
+      { label: 'ESA/Hubble, potw1901a: The heart of the Lion', url: 'https://esahubble.org/images/potw1901a/' },
+    ],
+  },
+  {
+    id: 'messier-107',
+    name: 'Messier 107',
+    kind: 'Globular cluster',
+    summary: 'Messier 107 is a globular cluster of stars in the constellation Ophiuchus, 20,000 light years away, found by Pierre Méchain in 1782.',
+    lead: 'A globular cluster that is not very dense, so its stars stand out one by one.',
+    constellation: 'Ophiuchus',
+    m: 107,
+    ly: 20000,
+    also: 'M107 Messier 107 NGC 6171 globular cluster Ophiuchus Méchain',
+    cells: [
+      { key: 'distance', value: '20,000', unit: 'light years', note: 'Both NASA and ESA/Hubble give this figure.' },
+      { key: 'type', value: 'Globular cluster', note: 'A tight ball of very old stars held together by gravity.' },
+      { key: 'found', label: 'Found', value: '1782', note: 'By Pierre Méchain, both NASA and ESA/Hubble say. William Herschel recorded it independently in 1783.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 107 is a globular cluster in Ophiuchus, 20,000 light years away; NASA and ESA/Hubble agree. Pierre Méchain found it in 1782, and William Herschel recorded it independently in 1783. ESA says Helen Sawyer Hogg added it to Messier’s catalogue in 1947.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'Both pages say it is not particularly dense, so its stars are not packed as tightly as in M53 or M54 and are easier to tell apart. Globular clusters hold hundreds of thousands of ancient stars that have shone for many billions of years, and both pages say their origin and effect are still somewhat unclear. NASA counts about 150 globular clusters in the Milky Way, and ESA more than 150.',
+          'The picture combines visible and infrared exposures from the Wide Field Channel of the Advanced Camera for Surveys.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 8.9. NASA says a small telescope or binoculars show it, and suggests July.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m107-globular-cluster-hubble.jpg', width: 1100, height: 1123,
+      alt: 'A loose ball of white and golden stars, denser at the centre, among scattered stars on a dark background.',
+      caption: '<b>A photograph.</b> Messier 107, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M107', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-107/' },
+      { label: 'ESA/Hubble, potw1229a: An audience of stellar flashbulbs', url: 'https://esahubble.org/images/potw1229a/' },
+    ],
+  },
+  {
+    id: 'messier-110',
+    name: 'Messier 110',
+    kind: 'Dwarf elliptical galaxy',
+    summary: 'Messier 110 is a dwarf elliptical galaxy in the constellation Andromeda, a satellite of the Andromeda Galaxy about 2.7 million light years away by NASA’s figure.',
+    lead: 'A small elliptical companion of the Andromeda Galaxy that is not as dead as it looks.',
+    constellation: 'Andromeda',
+    m: 110,
+    ly: 2700000,
+    also: 'M110 Messier 110 NGC 205 dwarf elliptical galaxy Andromeda satellite Local Group',
+    cells: [
+      { key: 'distance', value: 'About 2.7 million', unit: 'light years', note: 'NASA’s Messier catalogue figure. ESA/Hubble’s data table says 3 million.' },
+      { key: 'type', value: 'Dwarf elliptical galaxy', note: 'A small, smooth galaxy with no arms and mostly old stars.' },
+      { key: 'found', label: 'Found', value: '1773', note: 'By Charles Messier, NASA says.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 110 is a dwarf elliptical galaxy, a satellite of the Andromeda Galaxy (M31) and a member of the Local Group. NASA gives its distance as about 2.7 million light years and ESA/Hubble’s table as 3 million. Charles Messier found it in 1773, NASA says, and it holds about 10 billion stars and at least eight globular clusters.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'Elliptical galaxies are generally smooth, with no arms and no notable pockets of star formation, and are often called dead compared with spirals. ESA titled its picture “Not So Dead After All”: NASA says there is evidence of a population of young blue stars at the centre, and ESA that signs of young, blue stars hint it may not be so dead.',
+          'NASA’s picture, made with Hubble’s Wide Field and Planetary Camera 2 in visible and near-infrared light, shows a few dark patches. It was taken to study how globular clusters develop.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 8.0. NASA says it is fairly easy to spot with a telescope under dark skies, near the core of the Andromeda Galaxy. Small telescopes show a faint patch and larger ones an oval with a brighter core. November is best.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m110-galaxy-hubble.jpg', width: 1100, height: 825,
+      alt: 'A dim, grainy field of faint stars thickening towards a bright core at the right edge, with a dark patch of dust to the left of centre.',
+      caption: '<b>A photograph.</b> Part of Messier 110, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA, L.Ferrarese et al. CC BY 4.0.',
+    },
+    lessons: ['kinds-of-galaxy'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M110', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-110/' },
+      { label: 'ESA/Hubble, potw1937a: Not So Dead After All', url: 'https://esahubble.org/images/potw1937a/' },
+    ],
+  },
+  {
+    id: 'messier-61',
+    name: 'Messier 61',
+    kind: 'Spiral galaxy',
+    summary: 'Messier 61 is a barred spiral galaxy in the constellation Virgo, 55 million light years away by NASA’s figure, found by Barnaba Oriani in 1779.',
+    lead: 'A starburst spiral galaxy in which seven supernovae have been seen.',
+    constellation: 'Virgo',
+    m: 61,
+    ly: 55000000,
+    also: 'M61 Messier 61 NGC 4303 barred spiral galaxy Virgo cluster starburst Oriani',
+    cells: [
+      { key: 'distance', value: 'About 55 million', unit: 'light years', note: 'NASA’s Messier catalogue figure. ESA/Hubble says more than 52 million.' },
+      { key: 'type', value: 'Barred spiral galaxy', note: 'A spiral galaxy with a bar of stars across its centre.' },
+      { key: 'found', label: 'Found', value: '1779', note: 'By Barnaba Oriani, NASA says. Messier saw it the same night and took it for a comet.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 61 is a barred spiral galaxy in Virgo, 55 million light years away by NASA’s figure and more than 52 million by ESA/Hubble’s. NASA says it belongs to the Virgo Cluster. Barnaba Oriani found it in 1779, and Messier noticed it the same night but took it for a passing comet. ESA says it appears almost face-on.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'Both pages call it a starburst galaxy, with intense star formation and bright red patches in its arms. NASA says seven supernovae have been observed in it, the most of any Messier galaxy.',
+          'An X-ray source at its heart leads astronomers to believe, NASA says, that it holds a supermassive black hole. ESA says the black hole is more than 5 million times the mass of the Sun. The ESA picture combines Hubble data with one band, hydrogen-alpha at 656 nanometres, from the FORS2 camera on ESO’s Very Large Telescope.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 10.2. NASA says it takes a moderately sized telescope, and suggests May.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m61-galaxy-hubble.jpg', width: 1100, height: 1073,
+      alt: 'A nearly face-on spiral galaxy with a bright yellow core, red-brown dust lanes, blue star clusters and pink star-forming patches along its arms.',
+      caption: '<b>A photograph.</b> Messier 61, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA, ESO, J. Lee and the PHANGS-HST Team. CC BY 4.0.',
+    },
+    lessons: ['kinds-of-galaxy'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M61', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-61/' },
+      { label: 'ESA/Hubble, potw2114a: Spiral Snapshot', url: 'https://esahubble.org/images/potw2114a/' },
+    ],
+  },
+  {
+    id: 'messier-79',
+    name: 'Messier 79',
+    kind: 'Globular cluster',
+    summary: 'Messier 79 is a globular cluster of stars in the constellation Lepus, about 41,000 light years away by NASA’s figure, found by Pierre Méchain in 1780.',
+    lead: 'A globular cluster that may have come to the Milky Way from a smaller galaxy.',
+    constellation: 'Lepus',
+    m: 79,
+    ly: 41000,
+    also: 'M79 Messier 79 NGC 1904 globular cluster Lepus Méchain Canis Major Dwarf',
+    cells: [
+      { key: 'distance', value: 'About 41,000', unit: 'light years', note: 'NASA’s Messier catalogue figure. ESA/Hubble says about 40,000.' },
+      { key: 'size', value: 'About 120', unit: 'light years across', note: 'ESA/Hubble’s figure.' },
+      { key: 'type', value: 'Globular cluster', note: 'A tight ball of very old stars held together by gravity.' },
+      { key: 'found', label: 'Found', value: '1780', note: 'By Pierre Méchain, both NASA and ESA/Hubble say.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 79, also catalogued as NGC 1904, is a globular cluster in Lepus, about 41,000 light years away by NASA’s figure and about 40,000 by ESA/Hubble’s. Pierre Méchain found it in 1780, and ESA says William Herschel resolved its stars about four years later. ESA gives roughly 120 light years across, about 150,000 stars and estimates its age at 11.7 billion years.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'NASA says it is one of two Messier globular clusters that the Milky Way might have taken from nearby galaxies, and that it may have come from the Canis Major Dwarf Galaxy. It is about 60,000 light years from the galactic centre, and NASA calls it one of few Milky Way globular clusters on the far side of the sky from the centre.',
+          'NASA says it has blue stragglers, which astronomers suspect form from stellar mergers or from one star pulling material off a neighbour. ESA says most of the blue stars in its picture are ageing, helium-burning stars, and that the reddish stars are bright giants near the end of their lives.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is about 8. NASA says binoculars show its dense heart as a small fuzzy patch, at least a medium-sized telescope is needed to resolve its stars, and January is best.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m79-globular-cluster-hubble.jpg', width: 1100, height: 733,
+      alt: 'A round ball of white stars, thickest at the centre, among orange, red and blue stars on a dark background.',
+      caption: '<b>A photograph.</b> Messier 79, from the Hubble Space Telescope, reduced in size. Credit: NASA and ESA. Acknowledgement: S. Djorgovski (Caltech) and F. Ferraro (University of Bologna). CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M79', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-79/' },
+      { label: 'ESA/Hubble, potw1751a: A snowstorm of stars', url: 'https://esahubble.org/images/potw1751a/' },
+    ],
+  },
 ];
 
 export const deepSky = (id: string) => DEEP_SKY.find((d) => d.id === id);
