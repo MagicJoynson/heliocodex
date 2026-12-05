@@ -4,9 +4,9 @@ import Reading from '../../layouts/Reading.astro';
 import { DEEP_SKY } from '../../data/deep-sky';
 const dist = (d: (typeof DEEP_SKY)[number]) => { const c = d.cells.find((x) => x.key === 'distance'); return c ? `${c.value} ${c.unit}` : ''; };
 const galaxies = DEEP_SKY.filter((d) => /galaxy/i.test(d.kind));
-const clusters = DEEP_SKY.filter((d) => /^(globular|open) cluster/i.test(d.kind));
+const clusters = DEEP_SKY.filter((d) => /^(globular|open) cluster|star cloud/i.test(d.kind));
 const nebulae = DEEP_SKY.filter((d) => !galaxies.includes(d) && !clusters.includes(d));
-const groups = [['Galaxies', galaxies], ['Nebulae and their remains', nebulae], ['Star clusters', clusters]] as const;
+const groups = [['Galaxies', galaxies], ['Nebulae and their remains', nebulae], ['Star clusters and clouds', clusters]] as const;
 ---
 <Reading title="Galaxies and nebulae" path="/deep-sky" description="Pages on single galaxies and nebulae: the Andromeda Galaxy, the Crab and Orion nebulae, the Pillars of Creation, the Large Magellanic Cloud and the Whirlpool Galaxy.">
   <header class="ds-head">

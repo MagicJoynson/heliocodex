@@ -3232,7 +3232,7 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'The picture',
         paras: [
-          'The colours are close to true. The exposures were made in June 1996 through blue, visual and red filters with the Burrell Schmidt telescope of Case Western Reserve University, on Kitt Peak near Tucson in Arizona. It was taken at Kitt Peak, near Tucson, in Arizona, as a student project of the National Science Foundation’s Research Experiences for Undergraduates programme. The field is 22 arcminutes wide.',
+          'The colours are close to true. The exposures were made in June 1996 through blue, visual and red filters with the Burrell Schmidt telescope of Case Western Reserve University, on Kitt Peak near Tucson in Arizona. It was taken at Kitt Peak, near Tucson, in Arizona, during the National Science Foundation’s Research Experiences for Undergraduates programme. The field is 22 arcminutes wide.',
         ],
       },
     ],
@@ -3318,7 +3318,7 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'The picture',
         paras: [
-          'Six exposures in blue, visual and red filters make up this picture, taken in July 1995 with the Burrell Schmidt telescope of Case Western Reserve University on Kitt Peak. It was taken at Kitt Peak, near Tucson, in Arizona, as a student project of the National Science Foundation’s Research Experiences for Undergraduates programme. It covers 35 arcminutes.',
+          'Six exposures in blue, visual and red filters make up this picture, taken in July 1995 with the Burrell Schmidt telescope of Case Western Reserve University on Kitt Peak. It was taken at Kitt Peak, near Tucson, in Arizona, during the National Science Foundation’s Research Experiences for Undergraduates programme. It covers 35 arcminutes.',
         ],
       },
     ],
@@ -3357,7 +3357,7 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'The picture',
         paras: [
-          'The colours are close to true. The exposures were made in June 1996 through blue, visual and red filters with the Burrell Schmidt telescope of Case Western Reserve University, on Kitt Peak. It was taken at Kitt Peak, near Tucson, in Arizona, as a student project of the National Science Foundation’s Research Experiences for Undergraduates programme. The field is 23.7 arcminutes wide.',
+          'The colours are close to true. The exposures were made in June 1996 through blue, visual and red filters with the Burrell Schmidt telescope of Case Western Reserve University, on Kitt Peak. It was taken at Kitt Peak, near Tucson, in Arizona, during the National Science Foundation’s Research Experiences for Undergraduates programme. The field is 23.7 arcminutes wide.',
         ],
       },
     ],
@@ -3435,7 +3435,7 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'The picture',
         paras: [
-          'The colours are close to true. The exposures were made in July 1996 through blue, visual and red filters with the Burrell Schmidt telescope of Case Western Reserve University, on Kitt Peak. It was taken at Kitt Peak, near Tucson, in Arizona, as a student project of the National Science Foundation’s Research Experiences for Undergraduates programme. The field is 34.6 arcminutes wide.',
+          'The colours are close to true. The exposures were made in July 1996 through blue, visual and red filters with the Burrell Schmidt telescope of Case Western Reserve University, on Kitt Peak. It was taken at Kitt Peak, near Tucson, in Arizona, during the National Science Foundation’s Research Experiences for Undergraduates programme. The field is 34.6 arcminutes wide.',
         ],
       },
     ],
@@ -4411,6 +4411,440 @@ export const DEEP_SKY: DeepSky[] = [
     lessons: ['star-clusters'],
     sources: [
       { label: 'NOIRLab, image noao-02463: M67', url: 'https://noirlab.edu/public/images/noao-02463/' },
+    ],
+  },
+  {
+    id: 'messier-7',
+    name: 'Messier 7',
+    kind: 'Open cluster',
+    summary: 'Messier 7 is an open cluster in Scorpius, about 800 to 1,000 light years away, known since Ptolemy mentioned it in the year 130.',
+    lead: 'A cluster set against the Milky Way that Ptolemy mentioned nearly 1,900 years ago.',
+    constellation: 'Scorpius',
+    m: 7,
+    ly: 1000,
+    also: 'M7 Messier 7 NGC 6475 Ptolemy cluster open cluster Scorpius',
+    cells: [
+      { key: 'distance', value: '800 to 1,000', unit: 'light years', note: 'The distance is uncertain. 800 is the usual figure, and recent work suggests 1,000.' },
+      { key: 'size', value: '20 to 25', unit: 'light years across', note: 'About 20 at 800 light years, and about 25 at 1,000.' },
+      { key: 'type', value: 'Open cluster', note: 'A group of stars in the same part of the sky, loosely bound together.' },
+      { key: 'seen', label: 'Age', value: 'Over 200 million', unit: 'years', note: 'The age does not depend on which distance is right.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 7 (NGC 6475) is an open cluster in Scorpius, set against the Milky Way, with stars scattered behind it like dust. It lies close to its neighbour M6 on the sky.',
+          'The astronomer Ptolemy mentioned it in the year 130, so it has been known for a very long time. Its 80-odd stars are more than 200 million years old.',
+        ],
+      },
+      {
+        title: 'How far away is it?',
+        paras: [
+          'The distance is uncertain. At 800 light years the stars spread over about 20 light years. Recent work suggests 1,000 light years, which makes the cluster about 25 light years across. Either way, the age stays the same.',
+        ],
+      },
+      {
+        title: 'The picture',
+        paras: [
+          'This colour composite was made from CCD images taken in June and July 1995 with the Burrell Schmidt telescope of Case Western Reserve University, on Kitt Peak, in Arizona. It was taken during the National Science Foundation’s Research Experiences for Undergraduates programme at Kitt Peak National Observatory.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m7-noirlab.jpg', width: 1100, height: 1100,
+      alt: 'A tight group of bright blue-white stars at the centre of a dense, dusty, golden Milky Way star field with dark lanes of dust.',
+      caption: '<b>A photograph.</b> Messier 7, from a ground-based telescope, reduced in size. Credit: N.A.Sharp, REU program/NOIRLab/NSF/AURA. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NOIRLab, image noao-m7: M7', url: 'https://noirlab.edu/public/images/noao-m7/' },
+    ],
+  },
+  {
+    id: 'messier-21',
+    name: 'Messier 21',
+    kind: 'Open cluster',
+    summary: 'Messier 21 is a young open cluster in Sagittarius, with probably fewer than 60 stars, close on the sky to the Trifid Nebula.',
+    lead: 'A small, young cluster with its stars packed towards the middle, close to the Trifid Nebula on the sky.',
+    constellation: 'Sagittarius',
+    m: 21,
+    also: 'M21 Messier 21 NGC 6531 open cluster Sagittarius Trifid',
+    cells: [
+      { key: 'type', value: 'Open cluster', note: 'A group of stars in the same part of the sky, loosely bound together.' },
+      { key: 'seen', label: 'Age', value: 'A few million', unit: 'years', note: 'Most likely. That is young for a star cluster.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 21 (NGC 6531) is an open cluster in Sagittarius. It has probably fewer than 60 stars, but they range widely in brightness and gather strongly towards the middle.',
+          'It is most likely young, only a few million years old, which counts as young for a cluster. Its distance is uncertain.',
+        ],
+      },
+      {
+        title: 'A neighbour',
+        paras: [
+          'On the sky M21 lies close to M20, the Trifid Nebula. A wider but lower-resolution picture shows the two together.',
+        ],
+      },
+      {
+        title: 'The picture',
+        paras: [
+          'The colours are close to true. Eleven exposures through blue, visual and red filters make up the picture, taken in July 1995 and June 1996 with the Burrell Schmidt telescope of Case Western Reserve University, on Kitt Peak in Arizona, during the National Science Foundation’s Research Experiences for Undergraduates programme at Kitt Peak National Observatory. The field is 28.8 arcminutes wide.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m21-noirlab.jpg', width: 1100, height: 1100,
+      alt: 'A compact knot of white and blue-white stars in the middle of a rich field of fainter stars.',
+      caption: '<b>A photograph.</b> Messier 21, from a ground-based telescope, reduced in size. Credit: REU program/NOIRLab/NSF/AURA. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NOIRLab, image noao-m21: M21', url: 'https://noirlab.edu/public/images/noao-m21/' },
+    ],
+  },
+  {
+    id: 'messier-25',
+    name: 'Messier 25',
+    kind: 'Open cluster',
+    summary: 'Messier 25 is a middle-aged open cluster in Sagittarius, around 2,000 light years away and about 90 million years old, which has only an Index Catalogue number.',
+    lead: 'A conspicuous cluster that, oddly, never got an NGC number.',
+    constellation: 'Sagittarius',
+    m: 25,
+    ly: 2000,
+    also: 'M25 Messier 25 IC 4725 open cluster Sagittarius',
+    cells: [
+      { key: 'distance', value: 'Around 2,000', unit: 'light years' },
+      { key: 'size', value: 'Twenty-odd', unit: 'light years across' },
+      { key: 'type', value: 'Open cluster', note: 'A group of stars in the same part of the sky, loosely bound together.' },
+      { key: 'seen', label: 'Age', value: 'About 90 million', unit: 'years', note: 'Middle-aged for a cluster.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 25 is a fairly conspicuous open cluster in Sagittarius. It is about 90 million years old, which is middle-aged for a cluster, about 2,000 light years off and roughly twenty-odd light years wide.',
+          'It is catalogued as IC 4725, a number from the Index Catalogue, rather than as an NGC object. NOIRLab says it is unclear why a reasonably conspicuous cluster was left out of the New General Catalogue.',
+        ],
+      },
+      {
+        title: 'The picture',
+        paras: [
+          'Six frames through blue, visual and red filters make up the picture, taken in June 1996 with the Burrell Schmidt telescope of Case Western Reserve University, on Kitt Peak in Arizona, during the National Science Foundation’s Research Experiences for Undergraduates programme at Kitt Peak National Observatory. The field is 42.3 arcminutes wide.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m25-noirlab.jpg', width: 1100, height: 1100,
+      alt: 'A loose cluster of bright white stars near the centre of a dense field of golden and white stars.',
+      caption: '<b>A photograph.</b> Messier 25, from a ground-based telescope, reduced in size. Credit: Hillary Mathis, Vanessa Harvey, REU program/NOIRLab/NSF/AURA. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NOIRLab, image noao-m25: M25', url: 'https://noirlab.edu/public/images/noao-m25/' },
+    ],
+  },
+  {
+    id: 'messier-41',
+    name: 'Messier 41',
+    kind: 'Open cluster',
+    summary: 'Messier 41 is an open cluster in Canis Major, roughly 2,300 light years away and about 200 million years old, with only about a hundred stars.',
+    lead: 'A cluster of about a hundred stars with several orange red giants.',
+    constellation: 'Canis Major',
+    m: 41,
+    ly: 2300,
+    also: 'M41 Messier 41 NGC 2287 open cluster Canis Major',
+    cells: [
+      { key: 'distance', value: 'Roughly 2,300', unit: 'light years' },
+      { key: 'size', value: 'Around 25', unit: 'light years across' },
+      { key: 'type', value: 'Open cluster', note: 'A group of stars in the same part of the sky, loosely bound together.' },
+      { key: 'seen', label: 'Age', value: 'About 200 million', unit: 'years' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 41 (NGC 2287) is an open cluster in Canis Major. It holds only about a hundred stars, and several of them are red giants, which look orange. It is roughly 2,300 light years away, around 25 light years across, and about 200 million years old.',
+        ],
+      },
+      {
+        title: 'In the picture',
+        paras: [
+          'The bright star at lower left is a blue giant that lies in front of the cluster. It is not a member.',
+        ],
+      },
+      {
+        title: 'The picture',
+        paras: [
+          'The colours are close to true. Eleven exposures through blue, visual and red filters make up the picture, taken in September 1997 with the Burrell Schmidt telescope of Case Western Reserve University, on Kitt Peak in Arizona. The field is 42.3 arcminutes wide.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m41-noirlab.jpg', width: 1100, height: 1100,
+      alt: 'A loose cluster of white and orange stars scattered across a dark field.',
+      caption: '<b>A photograph.</b> Messier 41, from a ground-based telescope, reduced in size. Credit: NOIRLab/NSF/AURA. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NOIRLab, image noao-m41: M41', url: 'https://noirlab.edu/public/images/noao-m41/' },
+    ],
+  },
+  {
+    id: 'messier-44',
+    name: 'Messier 44',
+    kind: 'Open cluster',
+    summary: 'Messier 44, the Beehive Cluster or Praesepe, is among the closest open clusters, close to 600 light years away, and easy to see without a telescope.',
+    lead: 'The Beehive Cluster: easy to see by eye, and one of the first things Galileo looked at.',
+    constellation: 'Cancer',
+    m: 44,
+    ly: 600,
+    also: 'M44 Messier 44 Beehive Cluster Praesepe NGC 2632 open cluster Cancer',
+    cells: [
+      { key: 'distance', value: 'Close to 600', unit: 'light years', note: 'Among the closest open clusters.' },
+      { key: 'size', value: 'More than twice', unit: 'the Moon’s width on the sky' },
+      { key: 'type', value: 'Open cluster', note: 'A group of stars in the same part of the sky, loosely bound together.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 44 (NGC 2632) is the Beehive Cluster, also called Praesepe, a Latin word for a manger. You can see it easily without a telescope, and it spans more than twice the width of the full Moon. People have noted it since prehistoric times.',
+          'Galileo was among the first to point his new telescope at it. At close to 600 light years it is among the closest open clusters to us.',
+        ],
+      },
+      {
+        title: 'The picture',
+        paras: [
+          'The colours are close to true. Fifteen exposures through blue, visual and red filters make up the picture, taken in January 1997 with the Burrell Schmidt telescope of Case Western Reserve University, on Kitt Peak in Arizona.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m44-noirlab.jpg', width: 1100, height: 1100,
+      alt: 'A scatter of white, golden and a few orange stars across a dark field, with no obvious centre.',
+      caption: '<b>A photograph.</b> Messier 44, from a ground-based telescope, reduced in size. Credit: NOIRLab/NSF/AURA. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NOIRLab, image noao-m44: M44', url: 'https://noirlab.edu/public/images/noao-m44/' },
+    ],
+  },
+  {
+    id: 'messier-45',
+    name: 'Messier 45',
+    kind: 'Open cluster',
+    summary: 'Messier 45, the Pleiades, is an open cluster in Taurus, easy to see without a telescope and wrapped in blue nebulosity.',
+    lead: 'The Pleiades, or Seven Sisters: hot, bright stars lit up in a blue haze of dust.',
+    constellation: 'Taurus',
+    m: 45,
+    also: 'M45 Messier 45 Pleiades Seven Sisters Subaru open cluster Taurus',
+    cells: [
+      { key: 'type', value: 'Open cluster', note: 'A group of stars in the same part of the sky, loosely bound together.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 45 is the Pleiades, an open cluster that is easy to see without a telescope. It goes by other names too. Its other names include the Seven Sisters, and Japanese speakers call it Subaru.',
+          'Several hot, luminous, massive stars dominate the cluster.',
+        ],
+      },
+      {
+        title: 'The blue haze',
+        paras: [
+          'The blue glow around the brightest stars is starlight scattered by dust grains in the gas between us and the stars.',
+        ],
+      },
+      {
+        title: 'The picture',
+        paras: [
+          'The picture was made with the wide-field Mosaic camera on the WIYN 0.9-metre telescope at Kitt Peak, in Arizona, from observations through blue, visual and infrared filters shown as blue, green and red. North is to the right and east is up.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m45-noirlab.jpg', width: 1100, height: 803,
+      alt: 'Bright blue-white stars wrapped in soft blue wisps of nebulosity, with fainter reddish stars scattered around them.',
+      caption: '<b>A photograph.</b> Messier 45, from a ground-based telescope, reduced in size. Credit: NOIRLab/NSF/AURA/T.A. Rector (University of Alaska Anchorage), R. Cool (University of Arizona) and WIYN. CC BY 4.0.',
+    },
+    lessons: ['star-clusters', 'nebulae-and-star-birth'],
+    sources: [
+      { label: 'NOIRLab, image noao-m45: M45', url: 'https://noirlab.edu/public/images/noao-m45/' },
+    ],
+  },
+  {
+    id: 'messier-76',
+    name: 'Messier 76',
+    kind: 'Planetary nebula',
+    summary: 'Messier 76, the Little Dumbbell, is a planetary nebula in Perseus, about 2,500 light years away by a very uncertain estimate and among the faintest objects in Messier’s list.',
+    lead: 'Among the faintest objects in Messier’s list, with a shape astronomers cannot yet fully explain.',
+    constellation: 'Perseus',
+    m: 76,
+    ly: 2500,
+    also: 'M76 Messier 76 Little Dumbbell Cork Butterfly Barbell NGC 650 NGC 651 planetary nebula Perseus',
+    cells: [
+      { key: 'distance', value: 'About 2,500', unit: 'light years', note: 'Very uncertain.' },
+      { key: 'size', value: 'About 0.7', unit: 'light years across', note: 'Also uncertain.' },
+      { key: 'type', value: 'Planetary nebula', note: 'A shell of gas thrown off by a dying star.' },
+      { key: 'seen', label: 'Brightness', value: 'Fainter than magnitude 12', note: 'Its light is spread thinly.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 76 is a planetary nebula in Perseus. It has been called the Cork, the Butterfly and the Barbell Nebula, but most often it is called the Little Dumbbell. It lies about 2,500 light years away, though that figure is very uncertain, and measures about 0.7 light years, which is also uncertain.',
+          'Herschel thought it was two nebulae that he could not separate, so it has two NGC numbers, 650 and 651. It is among the faintest objects in Messier’s list: fainter than magnitude 12 in total light, with its glow spread thinly.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'The middle of the nebula is a rectangle with sharp edges. Around it run faint, wispy extensions that look like two overlapping ovals centred on the rectangle’s short axis.',
+          'The star that made it is still there, at photographic magnitude 16.5. Estimates of its mass run from 0.6 to 0.9 times the Sun’s, and of its temperature from below 100,000 to above 170,000 kelvin.',
+          'Nobody can yet say how that star threw off its gas in this shape. The two best ideas are two rings sharing one axis, or a distorted pair of such rings on the surface of a cone. Both have some trouble matching the brightness and the velocities, and the cone idea does slightly better.',
+        ],
+      },
+      {
+        title: 'The picture',
+        paras: [
+          'The picture was made from data taken in December 1996 with the WIYN 0.9-metre telescope, and covers 4.8 arcminutes.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m76-noirlab.jpg', width: 750, height: 750,
+      alt: 'A glowing pale blue-green nebula shaped like a pinched rectangle, with pink edges and faint wisps, among bright stars.',
+      caption: '<b>A photograph.</b> Messier 76, from a ground-based telescope, reduced in size. Credit: N.A.Sharp/NOIRLab/NSF/AURA. CC BY 4.0.',
+    },
+    lessons: ['nebulae-and-star-birth', 'how-stars-live-and-die'],
+    sources: [
+      { label: 'NOIRLab, image noao-m76-kpno-0-9-meter: M76', url: 'https://noirlab.edu/public/images/noao-m76-kpno-0-9-meter/' },
+    ],
+  },
+  {
+    id: 'messier-97',
+    name: 'Messier 97',
+    kind: 'Planetary nebula',
+    summary: 'Messier 97, the Owl Nebula, is a fairly intricate planetary nebula in Ursa Major, dimmer than most of Messier’s objects.',
+    lead: 'The Owl Nebula, a fairly intricate planetary nebula.',
+    constellation: 'Ursa Major',
+    m: 97,
+    also: 'M97 Messier 97 Owl Nebula NGC 3587 planetary nebula Ursa Major',
+    cells: [
+      { key: 'type', value: 'Planetary nebula', note: 'A shell of gas thrown off by a dying star.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 97 (NGC 3587) is the Owl Nebula, a planetary nebula in Ursa Major. It is a fairly intricate planetary nebula, and dimmer than most of Messier’s objects.',
+        ],
+      },
+      {
+        title: 'The picture',
+        paras: [
+          'This picture was taken with the 0.9-metre telescope at Kitt Peak National Observatory.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m97-noirlab.jpg', width: 500, height: 455,
+      alt: 'A round, pale green nebula with a darker patch at the centre and a thin reddish rim, with a few stars around it.',
+      caption: '<b>A photograph.</b> Messier 97, from a ground-based telescope, reduced in size. Credit: NOIRLab/NSF/AURA. CC BY 4.0.',
+    },
+    lessons: ['nebulae-and-star-birth', 'how-stars-live-and-die'],
+    sources: [
+      { label: 'NOIRLab, image noao-m97: M97', url: 'https://noirlab.edu/public/images/noao-m97/' },
+    ],
+  },
+  {
+    id: 'messier-106',
+    name: 'Messier 106',
+    kind: 'Spiral galaxy',
+    summary: 'Messier 106 is a spiral galaxy of type Sb in Canes Venatici, around 25 million light years away, and a Seyfert galaxy.',
+    lead: 'A spiral galaxy with strong dust lanes and a nucleus whose spectrum shows strong emission lines.',
+    constellation: 'Canes Venatici',
+    m: 106,
+    ly: 25000000,
+    also: 'M106 Messier 106 NGC 4258 spiral galaxy Canes Venatici Seyfert',
+    cells: [
+      { key: 'distance', value: 'Around 25', unit: 'million light years' },
+      { key: 'type', value: 'Spiral galaxy', note: 'A flat, turning disc of stars with arms. Sb means moderately tight arms.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 106 (NGC 4258) is a spiral galaxy of type Sb, in Canes Venatici. We see it more edge on than face on, at about the same tilt as the Andromeda Galaxy, and strong dust lanes trace its spiral structure back almost to the nucleus.',
+          'It is around 25 million light years away. It is possibly part of a loose group with M108 and M109, though others assign it elsewhere.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'It is a somewhat peculiar spiral, and is sometimes thought to hint at a bar. It is also a Seyfert galaxy, which means the spectrum of its nucleus shows strong emission lines.',
+        ],
+      },
+      {
+        title: 'The picture',
+        paras: [
+          'The picture is in full colour, made from nine images through blue, visual and red filters, taken in June 1996 with the Burrell Schmidt telescope of Case Western Reserve University, on Kitt Peak in Arizona, during the National Science Foundation’s Research Experiences for Undergraduates programme at Kitt Peak National Observatory. North is at the top and east is to the left.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m106-noirlab.jpg', width: 1100, height: 1100,
+      alt: 'A tilted spiral galaxy with a bright centre and dark dust lanes along its arms, with a smaller galaxy at upper right.',
+      caption: '<b>A photograph.</b> Messier 106, from a ground-based telescope, reduced in size. Credit: N.A.Sharp, REU program/NOIRLab/NSF/AURA. CC BY 4.0.',
+    },
+    lessons: ['kinds-of-galaxy'],
+    sources: [
+      { label: 'NOIRLab, image noao-m106: M106', url: 'https://noirlab.edu/public/images/noao-m106/' },
+    ],
+  },
+  {
+    id: 'messier-24',
+    name: 'Messier 24',
+    kind: 'Star cloud',
+    summary: 'Messier 24, the Sagittarius Star Cloud, is a patch of the Milky Way in Sagittarius that Messier listed as a nebulosity.',
+    lead: 'A patch of the Milky Way’s Sagittarius arm, made of many stars at different distances.',
+    constellation: 'Sagittarius',
+    m: 24,
+    also: 'M24 Messier 24 Sagittarius Star Cloud NGC 6603 Barnard 92 Barnard 93 star cloud',
+    cells: [
+      { key: 'size', value: 'A degree and a half', unit: 'across on the sky' },
+      { key: 'type', value: 'Star cloud', note: 'A patch of the Milky Way where many stars at different distances lie in the same direction.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 24 is something of an oddity. In Messier’s own catalogue it is described as a nebulosity about one and a half degrees wide. It is really countless stars lying at many different distances in the same direction. It is part of the Sagittarius arm of our Galaxy.',
+        ],
+      },
+      {
+        title: 'In the picture',
+        paras: [
+          'The picture shows most of the central part of the cloud. The small open cluster NGC 6603 is at upper left. At upper right are two dark nebulae, Barnard 92 and Barnard 93.',
+        ],
+      },
+      {
+        title: 'The picture',
+        paras: [
+          'It combines seven frames through blue, visual and red filters, taken in June 1996 with the Burrell Schmidt telescope of Case Western Reserve University, on Kitt Peak in Arizona, with a further nine frames from September 1997. The 1996 frames were taken during the National Science Foundation’s Research Experiences for Undergraduates programme.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m24-noirlab.jpg', width: 1100, height: 1018,
+      alt: 'A dense field of countless faint white and golden stars, with dark patches of dust at the top and a small cluster at upper left.',
+      caption: '<b>A photograph.</b> Messier 24, from a ground-based telescope, reduced in size. Credit: Vanessa Harvey, REU program/NOIRLab/NSF/AURA. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NOIRLab, image noao-m24: M24', url: 'https://noirlab.edu/public/images/noao-m24/' },
     ],
   },
 ];
