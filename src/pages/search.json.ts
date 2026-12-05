@@ -45,7 +45,9 @@ export const GET: APIRoute = async () => {
   const facts = factList;
   // A lesson that tells a mission's story is found by the mission's name too, rather than the mission getting a second, thinner result.
   const COVERS: Record<string, string> = { 'Sputnik 1': 'the-first-journeys', 'Luna 3': 'the-first-journeys', 'Vostok 1': 'the-first-journeys', 'Apollo 8': 'the-first-journeys', 'Apollo 11': 'the-first-journeys', Curiosity: 'robot-explorers', Perseverance: 'robot-explorers' };
-  const coverOf = (id: string) => Object.keys(COVERS).filter((m) => COVERS[m] === id).join(' ') || undefined;
+  // People a lesson tells about, who have no page of their own: found by name, where the lesson's text names them.
+  const TOLD: Record<string, string> = { 'Neil Armstrong': 'the-first-journeys', 'Yuri Gagarin': 'the-first-journeys', Ptolemy: 'from-a-still-earth-to-a-moving-one', Eratosthenes: 'from-a-still-earth-to-a-moving-one', Hipparchus: 'finding-the-size-of-everything', Aristotle: 'phases-and-eclipses', binoculars: 'looking-up-for-yourself' };
+  const coverOf = (id: string) => [...Object.entries(COVERS), ...Object.entries(TOLD)].filter(([, l]) => l === id).map(([m]) => m).join(' ') || undefined;
   for (const l of lessonList) out.push([l.data.title, 'Lesson', `/learn/${l.id}`, coverOf(l.id), `${l.data.asks.join('|')}||${[l.data.summary, ...facts.filter((f) => f.about.includes(l.id)).map((f) => f.text)].join(' ')}`]);
   // Words people use for what a page holds, where the page's own name does not say it.
   const PAGE_ALSO: Record<string, string> = { '/sky/events': 'eclipse eclipses opposition greatest elongation close pairing conjunction', '/sky/week': 'meteor showers Perseids Geminids Quadrantids Leonids', '/discovery': 'people missions astronomers' };
