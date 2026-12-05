@@ -2,7 +2,7 @@
 sources:
   - { label: "Kennefick, Not only because of theory: Dyson, Eddington and the competing myths of the 1919 eclipse expedition (2007), quoting the 1920 report and Harvey's 1979 re-measurement", url: "https://arxiv.org/abs/0709.0685" }
   - { label: "Fomalont and others, Progress in measurements of the gravitational bending of radio waves using the VLBA (Astrophysical Journal, 2009)", url: "https://arxiv.org/abs/0904.3992" }
-  - { label: "Sauer and Schütz, Gravitational lensing (arXiv, 2019)", url: "https://arxiv.org/abs/1905.07174" }
+  - { label: "Sauer and Schütz, Exploring Gravitational Lensing (arXiv, 2019)", url: "https://arxiv.org/abs/1905.07174" }
   - { label: "NASA JPL, astrodynamic parameters (the Sun's gravity)", url: "https://ssd.jpl.nasa.gov/astro_par.html" }
   - { label: "IAU 2015 Resolution B3, the Sun's nominal radius", url: "https://arxiv.org/abs/1510.07674" }
 lastChecked: 2026-11-13

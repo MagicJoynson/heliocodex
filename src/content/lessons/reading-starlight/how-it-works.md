@@ -24,7 +24,7 @@ Joseph von Fraunhofer mapped hundreds of these dark lines in sunlight in 1814 wi
 | Shift, all together, towards red or blue | Whether the star is moving away or towards us, and how fast |
 | Width | How fast the star spins, and the pressure of its gas |
 
-**Two discoveries.** In 1868 astronomers saw a line in the Sun's light that matched no known element. Within a couple of years they concluded it was a new one, and called it helium. It was not found on Earth until 1895.
+**Two discoveries.** In 1868 astronomers saw a line in the Sun's light that matched no known element. In time it was concluded that it was a new one, and it was called helium. It was not found on Earth until 1895.
 
 In 1925 Cecilia Payne worked out from the strengths of the lines that stars are made overwhelmingly of hydrogen and helium, with everything else a small trace. This was so unexpected that she was persuaded to describe her own result as probably not real. It was right. By mass the Sun is about 73 per cent hydrogen and 25 per cent helium.
 

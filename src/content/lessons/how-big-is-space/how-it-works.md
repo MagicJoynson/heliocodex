@@ -71,7 +71,7 @@ Voyager 1 is the fastest thing to have left the Solar System, and it has been fl
 
 **A common mistake: the pictures in books.** Nearly every picture of the Solar System shows the planets as fat balls in a row, close together. No picture on a page can show both their sizes and their distances truly. On a page 30 cm wide with Neptune at the edge, the Sun would be a dot a tenth of a millimetre across and the Earth too small to print.
 
-**Another: the asteroid belt is crowded.** Films show spacecraft dodging rocks. The belt holds millions of asteroids, but it is so large that the average gap between neighbours is close to a million kilometres, more than twice the distance from the Earth to the Moon. Spacecraft have crossed it many times, and very few rocks have ever hit one. From one asteroid you would see the next as a point of light, if at all.
+**Another: the asteroid belt is crowded.** Films show spacecraft dodging rocks. The belt holds millions of asteroids, but it is so large that the average gap between neighbours is close to a million kilometres, more than twice the distance from the Earth to the Moon. Spacecraft have crossed it many times without trouble. From one asteroid you would see the next as a point of light, if at all.
 
 **How much is out there.** Our galaxy holds at least 100 billion stars, and the part of the universe that can be seen holds galaxies in numbers of the same order or more. The distances between stars are huge compared with the stars themselves, which is why they almost never collide. Galaxies are another matter. The Andromeda Galaxy is only about 25 widths of the Milky Way away, so galaxies are packed far closer for their size than stars are, and they run into each other often.
 

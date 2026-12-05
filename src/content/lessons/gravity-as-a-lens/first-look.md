@@ -8,7 +8,7 @@ sources:
   - { label: "NASA, Roman Space Telescope: microlensing", url: "https://science.nasa.gov/mission/roman-space-telescope/microlensing/" }
   - { label: "NASA Exoplanet Archive, planets by discovery method (counted 11 November 2026)", url: "https://exoplanetarchive.ipac.caltech.edu/" }
   - { label: "Renn and Sauer, Eclipses of the Stars: Mandl, Einstein, and the Early History of Gravitational Lensing (Max Planck Institute for the History of Science, 2000)", url: "https://www.mpiwg-berlin.mpg.de/Preprints/P160.PDF" }
-  - { label: "Sauer and Schütz, Gravitational lensing (arXiv, 2019)", url: "https://arxiv.org/abs/1905.07174" }
+  - { label: "Sauer and Schütz, Exploring Gravitational Lensing (arXiv, 2019)", url: "https://arxiv.org/abs/1905.07174" }
   - { label: "Walsh, Carswell and Weymann, 0957+561 A, B: twin quasistellar objects or gravitational lens? (Nature, 1979)", url: "https://www.osti.gov/etdeweb/biblio/5911385" }
   - { label: "Kundić and others 1997, A robust determination of the time delay in 0957+561A,B", url: "https://arxiv.org/abs/astro-ph/9610162" }
   - { label: "Kennefick, Not only because of theory: Dyson, Eddington and the competing myths of the 1919 eclipse expedition (2007)", url: "https://arxiv.org/abs/0709.0685" }

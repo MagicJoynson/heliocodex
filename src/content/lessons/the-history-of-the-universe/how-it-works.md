@@ -38,7 +38,7 @@ lastChecked: 2026-11-11
 
 <figure class="photo">
   <img src="/img/learn/webb-first-deep-field.jpg" alt="Thousands of galaxies of every colour, some stretched into arcs, with a few spiked stars in front" width="1100" height="1122" loading="lazy" />
-  <figcaption><b>A real picture, in infrared.</b> January, seen from here. The James Webb Space Telescope picture shown on 11 July 2022: the cluster of galaxies SMACS 0723 and thousands of galaxies beyond it, some so far off that their light set out in the first weeks of the calendar. The stars with spikes are in our own galaxy. The colours were chosen. Credit: NASA, ESA, CSA, STScI, CC BY 4.0.</figcaption>
+  <figcaption><b>A real picture, in infrared.</b> January, seen from here. The James Webb Space Telescope picture released on 12 July 2022: the cluster of galaxies SMACS 0723 and thousands of galaxies beyond it, some so far off that their light set out in the first weeks of the calendar. The stars with spikes are in our own galaxy. The colours were chosen. Credit: NASA, ESA, CSA, STScI, CC BY 4.0.</figcaption>
 </figure>
 
 **Why the dates are rounded.** The early dates are known only roughly. "About 200 million years" for the first stars could be out by tens of millions, which is a day or more on the calendar. The age of the universe itself is known to about 1 per cent.

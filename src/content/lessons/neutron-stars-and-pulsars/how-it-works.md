@@ -7,6 +7,7 @@ sources:
   - { label: "Nobel Prize in Physics 1993, press release", url: "https://www.nobelprize.org/prizes/physics/1993/press-release/" }
   - { label: "Wikipedia, PSR B1919+21 (the first pulsar)", url: "https://en.wikipedia.org/wiki/PSR_B1919%2B21" }
   - { label: "Hessels and others, A radio pulsar spinning at 716 Hz (Science, 2006)", url: "https://arxiv.org/abs/astro-ph/0601337" }
+  - { label: "Wolszczan and Frail, A planetary system around the millisecond pulsar PSR1257 + 12 (Nature, 1992)", url: "https://www.nature.com/articles/355145a0" }
   - { label: "Wikipedia, PSR B1257+12", url: "https://en.wikipedia.org/wiki/PSR_B1257%2B12" }
   - { label: "LIGO Scientific Collaboration and Virgo Collaboration, GW170817: Observation of Gravitational Waves from a Binary Neutron Star Inspiral (Physical Review Letters, 2017)", url: "https://arxiv.org/abs/1710.05832" }
   - { label: "LIGO Scientific Collaboration, Virgo Collaboration and others, Multi-messenger Observations of a Binary Neutron Star Merger (Astrophysical Journal Letters, 2017)", url: "https://arxiv.org/abs/1710.05833" }

@@ -5,7 +5,7 @@ sources:
   - { label: "ESO, Extremely Large Telescope", url: "https://elt.eso.org/" }
   - { label: "ESO, ELT primary mirror (M1)", url: "https://elt.eso.org/mirror/" }
   - { label: "Vera C. Rubin Observatory", url: "https://rubinobservatory.org/" }
-  - { label: "Lawrence Berkeley National Laboratory, The Keck Telescope", url: "http://www2.lbl.gov/Science-Articles/Archive/keck-telescope.html" }
+  - { label: "Lawrence Berkeley National Laboratory, Keck Revolution in Telescope Design Pioneered at Lawrence Berkeley Lab", url: "http://www2.lbl.gov/Science-Articles/Archive/keck-telescope.html" }
   - { label: "Wikipedia, Extremely Large Telescope (978 square metres, 798 segments)", url: "https://en.wikipedia.org/wiki/Extremely_Large_Telescope" }
   - { label: "ESO, Astronomers Capture First Image of a Black Hole (eso1907)", url: "https://www.eso.org/public/news/eso1907/" }
   - { label: "Event Horizon Telescope Collaboration, First M87 Event Horizon Telescope Results. I. The Shadow of the Supermassive Black Hole", url: "https://arxiv.org/abs/1906.11238" }

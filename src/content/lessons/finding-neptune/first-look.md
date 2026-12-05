@@ -34,9 +34,9 @@ Uranus did not follow the tables. At first it ran a little ahead of where it sho
   <figcaption><b>A printed portrait.</b> Urbain Le Verrier, in a lithograph printed in Paris in the 19th century. Public domain, by way of Wikimedia Commons.</figcaption>
 </figure>
 
-Adams told the observatory at Cambridge, which was slow to search. Le Verrier published his answer in 1846 and, unable to stir up interest in Paris, wrote to Johann Galle at the Berlin Observatory, telling him where to look.
+Adams told the observatory at Cambridge, which was slow to search. Le Verrier published his answer in 1846 and wrote to Johann Galle at the Berlin Observatory, telling him where to look.
 
-**The night of 23 September 1846.** The letter reached Galle that day. That night he and a student, Heinrich d'Arrest, pointed their telescope at the place. D'Arrest suggested comparing what they saw with a new, detailed chart of the stars in that part of the sky. After about an hour of looking Galle called out a faint star, and d'Arrest found that it was not on the chart. It was less than one degree from where Le Verrier had said, about two widths of the full Moon. Over the next nights it moved slowly against the stars. It was a planet.
+**The night of 23 September 1846.** The letter reached Galle that day. That night he and a student, Heinrich d'Arrest, pointed their telescope at the place. After about an hour of looking they had found nothing, and Galle was ready to give up. Then d'Arrest suggested comparing the sky with a new, detailed chart of the stars in that part of the sky. Galle called out a faint star, and d'Arrest found that it was not on the chart. It was less than one degree from where Le Verrier had said, about two widths of the full Moon. Over the next nights it moved slowly against the stars. It was a planet.
 
 **What had been seen before.** Galileo had drawn Neptune in his notebook in December 1612 and January 1613, beside Jupiter, without knowing it was a planet. The Cambridge astronomer James Challis, searching on Adams's numbers, had seen it twice in August 1846 but had not compared his notes in time to notice that it moved. Seeing something is not the same as knowing what it is.
 

@@ -4,11 +4,11 @@ sources:
   - { label: "NOAA, What is a hydrothermal vent?", url: "https://oceanservice.noaa.gov/facts/vents.html" }
   - { label: "US National Park Service, Life in extreme heat (Yellowstone)", url: "https://www.nps.gov/yell/learn/nature/life-in-extreme-heat.htm" }
   - { label: "ESA, Tiny animals survive exposure to space", url: "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Research/Tiny_animals_survive_exposure_to_space" }
-  - { label: "Takai and others, Cell proliferation at 122 °C by a hyperthermophilic methanogen under high pressure (PNAS, 2008)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2490668" }
+  - { label: "Takai and others, Cell proliferation at 122°C and isotopically heavy CH4 production by a hyperthermophilic methanogen under high-pressure cultivation (PNAS, 2008)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2490668" }
   - { label: "NASA, Can we find life?", url: "https://science.nasa.gov/exoplanets/can-we-find-life/" }
   - { label: "NASA, Asteroid Bennu sample reveals mix of life's ingredients (2025)", url: "https://www.nasa.gov/news-release/nasas-asteroid-bennu-sample-reveals-mix-of-lifes-ingredients/" }
   - { label: "Lazcano and Bada, The 1953 Stanley L. Miller experiment (Origins of Life and Evolution of the Biosphere, 2003; NASA NTRS)", url: "https://ntrs.nasa.gov/api/citations/20050139759/downloads/20050139759.pdf" }
-  - { label: "Glavin and others, Extraterrestrial amino acids in the CM2 chondrites Aguas Zarcas and Murchison (NASA Goddard, 2021)", url: "https://science.gsfc.nasa.gov/sed/content/uploadFiles/publication_files/Glavin2020%20AZ.pdf" }
+  - { label: "Glavin and others, Extraterrestrial amino acids and L-enantiomeric excesses in the CM2 carbonaceous chondrites Aguas Zarcas and Murchison (NASA Goddard, 2021)", url: "https://science.gsfc.nasa.gov/sed/content/uploadFiles/publication_files/Glavin2020%20AZ.pdf" }
   - { label: "Schopf, Fossil evidence of Archaean life (Philosophical Transactions of the Royal Society B, 2006)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC1578735" }
   - { label: "Slade and Radman, Oxidative stress resistance in Deinococcus radiodurans (Microbiology and Molecular Biology Reviews, 2011)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3063356" }
   - { label: "Madhusudhan and others, New constraints on DMS and DMDS in the atmosphere of K2-18 b from JWST MIRI (arXiv, 2025)", url: "https://arxiv.org/abs/2504.12267" }

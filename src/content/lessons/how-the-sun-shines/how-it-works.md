@@ -13,7 +13,7 @@ lastChecked: 2026-11-10
 
 The answer came in the 1920s and 1930s. Arthur Eddington pointed out that four hydrogen atoms weigh slightly more than one helium atom, and that if the Sun could turn one into the other, the missing weight would appear as energy. Hans Bethe and others then worked out how it could happen.
 
-**The furnace.** In the Sun's core the temperature is nearly 16 million degrees and the gas is 150 times denser than water. Hydrogen nuclei, which are single protons, fly about at great speed. They all carry the same electric charge, so they push each other away, and even at this heat they should hardly ever touch. They manage it only because, on the very small scale, particles do not have sharp edges, and now and then two get close enough to merge. For any one proton that takes billions of years. The Sun has so many that it happens constantly.
+**The furnace.** In the Sun's core the temperature is about 15 million degrees and the gas is 150 times denser than water. Hydrogen nuclei, which are single protons, fly about at great speed. They all carry the same electric charge, so they push each other away, and even at this heat they should hardly ever touch. They manage it only because, on the very small scale, particles do not have sharp edges, and now and then two get close enough to merge. For any one proton that takes billions of years. The Sun has so many that it happens constantly.
 
 Step by step, four protons become one helium nucleus. The helium has 0.7 per cent less mass than the protons that went in. That difference is the Sun's entire output.
 

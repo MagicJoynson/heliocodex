@@ -6,7 +6,7 @@ sources:
   - { label: "Gray and Marvel, A VLA Search for the Ohio State Wow (Astrophysical Journal 546, 2001)", url: "http://www.bigear.org/Gray-Marvel.pdf" }
   - { label: "Berkeley SETI Research Center, Breakthrough Listen Search for the WOW! Signal", url: "https://seti.berkeley.edu/wow/" }
   - { label: "Mendez, Ceballos and Zuluaga, Arecibo Wow! I: An Astrophysical Explanation for the Wow! Signal (arXiv:2408.08513)", url: "https://arxiv.org/abs/2408.08513" }
-  - { label: "Cornell Chronicle, It's the 25th anniversary of Earth's first (and only) attempt to phone E.T.", url: "https://news.cornell.edu/stories/1999/11/25th-anniversary-first-attempt-phone-et-0" }
+  - { label: "Cornell Chronicle, It's the 25th anniversary of Earth's first attempt to phone E.T.", url: "https://news.cornell.edu/stories/1999/11/25th-anniversary-first-attempt-phone-et-0" }
   - { label: "NASA, Voyager: what is on the Golden Record", url: "https://science.nasa.gov/mission/voyager/golden-record-contents/" }
   - { label: "NASA, Mementos of Earth (PIA17035)", url: "https://science.nasa.gov/photojournal/mementos-of-earth" }
   - { label: "Los Alamos National Laboratory (E. M. Jones), Where is everybody? An account of Fermi's question (LA-10311-MS)", url: "https://www.osti.gov/biblio/5746675" }
@@ -21,7 +21,7 @@ lastChecked: 2026-11-11
 |---|---|---|---|---|---|---|
 | Strength, in standard deviations above the baseline | 6 | 14 | 26 | 30 | 19 | 5 |
 
-It is not a message. It is the shape a steady source makes as it drifts through the telescope's view. The telescope, called Big Ear, could not turn: it watched whatever the Earth's rotation carried past, and any one spot stayed in view for 72 seconds. The signal came from the direction of the constellation Sagittarius, at a pitch very close to hydrogen's. Searches in 1987, 1989, 1995 to 1996, 1999 and 2022 found nothing there. In 2024 one team suggested a natural cause: a cold cloud of hydrogen suddenly made to shine by a flare from a magnetar. That is not confirmed either.
+It is not a message. It is the shape a steady source makes as it drifts through the telescope's view. The telescope, called Big Ear, could not turn: it watched whatever the Earth's rotation carried past, and any one spot stayed in view for 72 seconds. The signal came from the direction of the constellation Sagittarius, at a pitch very close to hydrogen's. Searches in 1987, 1989, 1995 to 1996 and 2022 found nothing there. In 2024 one team suggested a natural cause: a cold cloud of hydrogen suddenly made to shine by a flare from a magnetar. That is not confirmed either.
 
 **What the Arecibo message says.** 1,679 is 23 times 73, and no other pair of whole numbers gives it, so there are only two ways to set the message out in rows, and only one makes sense. The picture shows the numbers 1 to 10, the atoms life is made of, the shape of DNA, a human figure, the Solar System and the telescope that sent it. Its authors, led by Frank Drake, meant it more as a show of what could be done than a real attempt to talk.
 

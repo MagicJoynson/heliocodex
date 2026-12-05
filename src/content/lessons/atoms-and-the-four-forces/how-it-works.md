@@ -7,7 +7,7 @@ sources:
   - { label: "NIST, CODATA proton-electron mass ratio", url: "https://physics.nist.gov/cgi-bin/cuu/Value?mpsme" }
   - { label: "NIST, CODATA fine-structure constant", url: "https://physics.nist.gov/cgi-bin/cuu/Value?alph" }
   - { label: "NIST, CODATA proton rms charge radius", url: "https://physics.nist.gov/cgi-bin/cuu/Value?rp" }
-  - { label: "IUPAC, Names of the elements 113, 115, 117 and 118", url: "https://iupac.org/iupac-announces-the-names-of-the-elements-113-115-117-and-118/" }
+  - { label: "IUPAC, IUPAC announces the names of the elements 113, 115, 117, and 118", url: "https://iupac.org/iupac-announces-the-names-of-the-elements-113-115-117-and-118/" }
   - { label: "CERN, The Standard Model", url: "https://home.cern/science/physics/standard-model" }
   - { label: "CERN, Dark matter", url: "https://home.cern/science/physics/dark-matter" }
   - { label: "Wikimedia Commons, Atomic resolution Au(100), by Erwin Rossen", url: "https://commons.wikimedia.org/wiki/File:Atomic_resolution_Au100.JPG" }

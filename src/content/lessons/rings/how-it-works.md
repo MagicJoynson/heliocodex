@@ -41,13 +41,13 @@ lastChecked: 2026-11-10
 
 The same sum for the Earth and a body like the Moon gives about 18,000 km from the Earth's centre. The Moon is at 384,400 km and in no danger. Mars's inner moon Phobos is slowly spiralling inwards, and in a few tens of millions of years it will reach the limit for Mars and may be pulled apart into a ring.
 
-**How the rings of Uranus were found.** On 10 March 1977 astronomers flying in an aircraft fitted with a telescope watched Uranus pass in front of a star, hoping to measure the planet's air. Before the planet reached the star, the star winked out briefly, five times. After the planet had passed, it winked five times more, in the reverse order. Something thin and dark lay on both sides of Uranus at matching distances. Nobody had seen the rings themselves. The same method found the rings of Chariklo, Haumea and Quaoar.
+**How the rings of Uranus were found.** On 10 March 1977 astronomers flying in an aircraft fitted with a telescope watched Uranus pass in front of a star, hoping to measure the planet's air. Before the planet reached the star, the star winked out briefly, five times. After the planet had passed, it winked five times more. Something thin and dark lay on both sides of Uranus at matching distances. Nobody had seen the rings themselves. The same method found the rings of Chariklo, Haumea and Quaoar.
 
 **The rings as an instrument.** Saturn itself is not perfectly still inside. The planet quivers, and its changing pull raises faint spiral ripples in the rings, in the way that a small earthquake shakes a seismograph. By reading the ripples in Cassini's pictures, researchers have worked out how fast the deep interior of Saturn turns and that its core is large and blurred, without sharp edges. The clouds, which move at different speeds at different latitudes, could never show this.
 
 **Rain from the rings.** Tiny charged grains of ice are pulled out of the rings along Saturn's magnetic field and fall into the planet. From the measured rate, a NASA study in 2018 estimated that the rings could be gone in about 300 million years. Taken with their low mass and clean ice, that suggests we are living at a lucky time to see them, in the middle of a show that has not always been on and will not last.
 
-**A ring that should not exist.** The ring of Quaoar, announced in 2023, lies at more than seven times that body's radius, far outside its Roche limit. By the reasoning above it ought to have gathered into a small moon within a few decades. It has not. It may be that the icy pieces bounce off each other too briskly to stick. The puzzle is not settled, and it shows that the Roche limit is a guide and not a law.
+**A ring that should not exist.** The ring of Quaoar, announced in 2023, lies at more than seven times that body's radius, far outside its Roche limit. By the reasoning above it ought to have gathered into a small moon. It has not, and why is not yet clear. The puzzle is not settled, and it shows that the Roche limit is a guide and not a law.
 
 **Common mistakes.**
 

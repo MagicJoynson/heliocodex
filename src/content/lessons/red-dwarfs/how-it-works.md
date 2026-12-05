@@ -7,7 +7,7 @@ sources:
   - { label: "Dieterich et al. 2014, The Solar Neighborhood XXXII: The hydrogen burning limit (arXiv)", url: "https://arxiv.org/abs/1312.1736" }
   - { label: "Adams, Laughlin and Graves 2004, Red dwarfs and the end of the main sequence (Revista Mexicana de Astronomia y Astrofisica)", url: "http://www.astroscu.unam.mx/rmaa/RMxAC..22/PDF/RMxAC..22_adams.pdf" }
   - { label: "Wikipedia, Proxima Centauri", url: "https://en.wikipedia.org/wiki/Proxima_Centauri" }
-  - { label: "ESO, Planet found in the habitable zone around Proxima Centauri (eso1629)", url: "https://www.eso.org/public/news/eso1629/" }
+  - { label: "ESO, Planet Found in Habitable Zone Around Nearest Star (eso1629)", url: "https://www.eso.org/public/news/eso1629/" }
   - { label: "Anglada-Escude et al. 2016, A terrestrial planet candidate in a temperate orbit around Proxima Centauri (Nature, arXiv)", url: "https://arxiv.org/abs/1609.03449" }
   - { label: "Faria et al. 2022, A candidate short-period sub-Earth orbiting Proxima Centauri (arXiv)", url: "https://arxiv.org/abs/2202.05188" }
   - { label: "Suarez Mascareno et al. 2025, Diving into the planetary system of Proxima with NIRPS (arXiv)", url: "https://arxiv.org/abs/2507.21751" }
