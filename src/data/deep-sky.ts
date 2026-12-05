@@ -814,15 +814,15 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'What it is',
         paras: [
-          'Messier 81 is a spiral galaxy in Ursa Major, 11.6 million light years away by NASA’s figure. ESA/Hubble’s text matches it but its table says 12 million. Johann Elert Bode found it in 1774. NASA calls it one of the brightest galaxies in the night sky.',
+          'Messier 81 is a spiral galaxy in Ursa Major, 11.6 million light years away by NASA’s figure. ESA/Hubble’s text matches it but its table says 12 million. Johann Elert Bode found it in 1774. NASA counts it among the brightest galaxies in the night sky.',
           'ESA says its picture, released in 2007, was the sharpest ever taken of this grand-design spiral. Hubble resolves individual stars, open and globular clusters, and glowing gas.',
         ],
       },
       {
         title: 'What stands out',
         paras: [
-          'NASA says its spiral arms run into the nucleus and are made of young, hot blue stars formed in the past few million years. Another population formed in an episode of star formation about 600 million years ago. The central bulge holds older, redder stars and is significantly larger than the Milky Way’s.',
-          'At the centre is a black hole of about 70 million solar masses, roughly 15 times the Milky Way’s. Earlier Hubble research showed that black hole size is proportional to the mass of the galaxy’s bulge.',
+          'NASA says its spiral arms run into the nucleus and are made of young, hot blue stars that are only a few million years old. Another population formed in an episode of star formation about 600 million years ago. The central bulge holds older, redder stars and is significantly larger than the Milky Way’s.',
+          'At the centre is a black hole of about 70 million solar masses, roughly 15 times the Milky Way’s. Earlier Hubble research showed that the mass of a black hole goes up in step with the mass of its galaxy’s bulge.',
         ],
       },
       {
