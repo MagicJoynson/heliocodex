@@ -243,3 +243,16 @@ terms:
     short: "The largest volcano known on any planet, on Mars. Its summit is about 21 km above the average level of the surface."
     more: "That is nearly two and a half times the height of Everest above the sea. Mars's crust is not broken into moving plates, so a volcano stays over its source of lava and can keep growing."
     see: [terrestrial-planet, atmosphere]
+  - id: golden-record
+    term: Golden Record
+    also: [Voyager record]
+    short: "A 12-inch gold-plated copper disk carried on each Voyager spacecraft, holding sounds and images meant to tell any finder about Earth."
+    more: "A committee chaired by Carl Sagan chose 115 images, natural sounds such as surf and thunder, spoken greetings in 55 languages and about 90 minutes of music. It would be found and played only if there are advanced spacefaring civilisations in interstellar space, and Voyager would take about 40,000 years to make a close approach to another planetary system."
+    see: [heliopause, light-year, astronomical-unit]
+    lesson: robot-explorers
+  - id: pale-blue-dot
+    term: Pale Blue Dot
+    short: "The picture of Earth taken by Voyager 1 on 14 February 1990, from about 6 billion kilometres away, in which our planet is less than one pixel across."
+    more: "Carl Sagan originated the idea of turning Voyager's cameras back towards home, and the picture comes from the first family portrait of the Solar System. NASA gives the distance as approximately 3.8 billion miles (6 billion kilometres). Earth was a crescent only 0.12 of a pixel in size, so it is not fully resolved. The name comes from the title of Sagan's 1994 book, and the colours in the modern reprocessed version are technically false colour."
+    see: [astronomical-unit, planet, light-time]
+    lesson: the-suns-reach
