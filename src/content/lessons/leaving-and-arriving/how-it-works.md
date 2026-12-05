@@ -4,9 +4,9 @@ sources:
   - { label: "NASA, Voyager", url: "https://science.nasa.gov/mission/voyager/" }
   - { label: "NASA, Parker Solar Probe", url: "https://science.nasa.gov/mission/parker-solar-probe/" }
   - { label: "NASA NSSDC Mars fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html" }
-  - { label: "Wikipedia, Voyager 1", url: "https://en.wikipedia.org/wiki/Voyager_1" }
-  - { label: "Wikipedia, Mars Reconnaissance Orbiter", url: "https://en.wikipedia.org/wiki/Mars_Reconnaissance_Orbiter" }
-  - { label: "Wikipedia, Mars Climate Orbiter", url: "https://en.wikipedia.org/wiki/Mars_Climate_Orbiter" }
+  - { label: "NASA, Voyager 1", url: "https://science.nasa.gov/mission/voyager/voyager-1/" }
+  - { label: "NASA, Mars Reconnaissance Orbiter", url: "https://science.nasa.gov/mission/mars-reconnaissance-orbiter/" }
+  - { label: "NASA, Mars Climate Orbiter Mishap Investigation Board Phase I Report", url: "https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf" }
 lastChecked: 2026-11-10
 ---
 **Two speeds.** Two numbers govern leaving any world.
@@ -49,7 +49,7 @@ Reaching orbit takes about 9.4 km a second in all, counting what is lost to grav
 
 **Why the Sun is the hardest place to reach.** The Earth goes round the Sun at 29.8 km a second, and anything launched from it starts with that sideways speed. To fall into the Sun a spacecraft would have to cancel nearly all of it. To leave the Solar System from here it needs to reach 42.1 km a second, which is only another 12.3 (a sum: escape speed is 1.414 times orbital speed). Dropping to the Sun takes more than twice the change of speed that leaving it behind does. Hence the Parker Solar Probe's seven passes of Venus. At its closest to the Sun it travels at about 700,000 km an hour, close to 200 km a second, faster than anything else ever built.
 
-**How far coasting gets you.** Voyager 1, launched in 1977, is leaving at about 17 km a second. It is expected to reach a distance of one light-day from the Earth, 25.9 billion km, on about 18 November 2026. Its radio signals will then take a full day to arrive. The nearest star is 4.24 light-years away, which is more than 1,500 light-days. At Voyager's speed that would be a journey of about 75,000 years (a sum).
+**How far coasting gets you.** Voyager 1, launched in 1977, is leaving at about 17 km a second. NASA says it reached a distance of one light-day from the Earth, 25.9 billion km, on 18 November 2026. Its radio signals now take a full day to arrive. The nearest star is 4.24 light-years away, which is more than 1,500 light-days. At Voyager's speed that would be a journey of about 75,000 years (a sum).
 
 **Arriving in practice.** NASA's Mars Reconnaissance Orbiter reached Mars in March 2006 and fired its engine to be captured into a long, looping orbit. It then spent six months dipping into the top of the Martian air on every lap, losing a little speed each time, until the orbit was the low circle it needed. That saved a great weight of fuel.
 

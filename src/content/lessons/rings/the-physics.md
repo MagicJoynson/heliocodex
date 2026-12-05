@@ -4,7 +4,7 @@ sources:
   - { label: "NASA NSSDC, Saturn fact sheet (radius, density, GM and the flattening of its gravity, J2)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html" }
   - { label: "NASA JPL, mean orbital elements of Saturn's moons (distances, Mimas's period)", url: "https://ssd.jpl.nasa.gov/sats/elem/" }
   - { label: "NASA JPL, physical parameters of Saturn's moons (masses and densities)", url: "https://ssd.jpl.nasa.gov/sats/phys_par/" }
-  - { label: "Iess and others, Measurement and implications of Saturn's gravity field and ring mass (Science, 2019), with the value as quoted by Wikipedia, Rings of Saturn", url: "https://doi.org/10.1126/science.aat2965" }
+  - { label: "Iess and others, Measurement and implications of Saturn's gravity field and ring mass (Science, 2019)", url: "https://doi.org/10.1126/science.aat2965" }
   - { label: "Buratti and others, Close Cassini flybys of Saturn's ring moons Pan, Daphnis, Atlas, Pandora, and Epimetheus (Science, 2019)", url: "https://doi.org/10.1126/science.aat2349" }
   - { label: "Spitale and Porco, Free unstable modes and massive bodies in Saturn's outer B ring (Astronomical Journal, 2010)", url: "https://arxiv.org/abs/0912.3489" }
   - { label: "Wikipedia, Roche limit (Roche's figure of 2.44 for a fluid body, worked out in 1848)", url: "https://en.wikipedia.org/wiki/Roche_limit" }

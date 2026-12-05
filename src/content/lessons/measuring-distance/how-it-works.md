@@ -5,7 +5,8 @@ sources:
   - { label: "NASA, where the Voyagers are now", url: "https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/" }
   - { label: "Wikipedia, 61 Cygni: Bessel's measurement of 1838", url: "https://en.wikipedia.org/wiki/61_Cygni" }
   - { label: "ESA, Hipparcos overview", url: "https://www.esa.int/Science_Exploration/Space_Science/Hipparcos_overview" }
-  - { label: "Wikipedia, Lunar Laser Ranging experiments", url: "https://en.wikipedia.org/wiki/Lunar_Laser_Ranging_experiment" }
+  - { label: "UC San Diego (APOLLO project), The Basics of Lunar Ranging", url: "https://tmurphy.physics.ucsd.edu/apollo/basics.html" }
+  - { label: "NIST, To the Moon and Back in 2.5 Seconds", url: "https://www.nist.gov/nist-time-capsule/any-object-any-need-call-nist/moon-and-back-25-seconds" }
 ---
 Each unit is tied to something that can be measured.
 

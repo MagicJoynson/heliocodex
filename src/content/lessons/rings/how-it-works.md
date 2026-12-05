@@ -5,9 +5,10 @@ sources:
   - { label: "NASA, Uranus facts", url: "https://science.nasa.gov/uranus/facts/" }
   - { label: "NASA, Jupiter facts", url: "https://science.nasa.gov/jupiter/jupiter-facts/" }
   - { label: "NASA, Neptune facts", url: "https://science.nasa.gov/neptune/neptune-facts/" }
-  - { label: "Wikipedia, Rings of Saturn (Keeler 1895; mass)", url: "https://en.wikipedia.org/wiki/Rings_of_Saturn" }
-  - { label: "Wikipedia, Rings of Uranus (discovery, 10 March 1977)", url: "https://en.wikipedia.org/wiki/Rings_of_Uranus" }
-  - { label: "Wikipedia, Ring system (Quaoar)", url: "https://en.wikipedia.org/wiki/Ring_system" }
+  - { label: "Keeler, A Spectroscopic Proof of the Meteoric Constitution of Saturn's Rings, Astrophysical Journal 1 (1895), p. 416", url: "https://archive.org/details/astrophysicaljo02unkngoog" }
+  - { label: "Iess et al., Measurement and implications of Saturn's gravity field and ring mass, Science 364 (2019)", url: "https://doi.org/10.1126/science.aat2965" }
+  - { label: "Elliot, Dunham and Mink, The rings of Uranus, Nature 267 (1977)", url: "https://www.osti.gov/etdeweb/biblio/5351488" }
+  - { label: "Morgado et al., A dense ring of the trans-Neptunian object Quaoar outside its Roche limit, Nature 614 (2023)", url: "https://www.research.ed.ac.uk/en/publications/a-dense-ring-of-the-trans-neptunian-object-quaoar-outside-its-roc/" }
   - { label: "NASA NSSDC Saturn fact sheet (density, radius)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html" }
 lastChecked: 2026-11-10
 ---
@@ -40,13 +41,13 @@ lastChecked: 2026-11-10
 
 The same sum for the Earth and a body like the Moon gives about 18,000 km from the Earth's centre. The Moon is at 384,400 km and in no danger. Mars's inner moon Phobos is slowly spiralling inwards, and in a few tens of millions of years it will reach the limit for Mars and may be pulled apart into a ring.
 
-**How the rings of Uranus were found.** On 10 March 1977 astronomers flying in an aircraft fitted with a telescope watched Uranus pass in front of a star, hoping to measure the planet's air. Before the planet reached the star, the star winked out briefly, five times. After the planet had passed, it winked five times more, in the reverse order. Something thin and dark lay on both sides of Uranus at matching distances. Nobody had seen the rings themselves. The same method found the rings of Chariklo, Haumea and Quaoar.
+**How the rings of Uranus were found.** On 10 March 1977 astronomers flying in an aircraft fitted with a telescope watched Uranus pass in front of a star, hoping to measure the planet's air. Before the planet reached the star, the star winked out briefly, five times. After the planet had passed, it winked five times more. Something thin and dark lay on both sides of Uranus at matching distances. Nobody had seen the rings themselves. The same method found the rings of Chariklo, Haumea and Quaoar.
 
 **The rings as an instrument.** Saturn itself is not perfectly still inside. The planet quivers, and its changing pull raises faint spiral ripples in the rings, in the way that a small earthquake shakes a seismograph. By reading the ripples in Cassini's pictures, researchers have worked out how fast the deep interior of Saturn turns and that its core is large and blurred, without sharp edges. The clouds, which move at different speeds at different latitudes, could never show this.
 
 **Rain from the rings.** Tiny charged grains of ice are pulled out of the rings along Saturn's magnetic field and fall into the planet. From the measured rate, a NASA study in 2018 estimated that the rings could be gone in about 300 million years. Taken with their low mass and clean ice, that suggests we are living at a lucky time to see them, in the middle of a show that has not always been on and will not last.
 
-**A ring that should not exist.** The ring of Quaoar, announced in 2023, lies at more than seven times that body's radius, far outside its Roche limit. By the reasoning above it ought to have gathered into a small moon within a few decades. It has not. It may be that the icy pieces bounce off each other too briskly to stick. The puzzle is not settled, and it shows that the Roche limit is a guide and not a law.
+**A ring that should not exist.** The ring of Quaoar, announced in 2023, lies at more than seven times that body's radius, far outside its Roche limit. By the reasoning above it ought to have gathered into a small moon. It has not, and why is not yet clear. The puzzle is not settled, and it shows that the Roche limit is a guide and not a law.
 
 **Common mistakes.**
 

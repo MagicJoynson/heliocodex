@@ -4,14 +4,16 @@ sources:
   - { label: "NOAA, What is a hydrothermal vent?", url: "https://oceanservice.noaa.gov/facts/vents.html" }
   - { label: "US National Park Service, Life in extreme heat (Yellowstone)", url: "https://www.nps.gov/yell/learn/nature/life-in-extreme-heat.htm" }
   - { label: "ESA, Tiny animals survive exposure to space", url: "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Research/Tiny_animals_survive_exposure_to_space" }
-  - { label: "Wikipedia, Methanopyrus (for Takai and others, 2008)", url: "https://en.wikipedia.org/wiki/Methanopyrus" }
+  - { label: "Takai and others, Cell proliferation at 122°C and isotopically heavy CH4 production by a hyperthermophilic methanogen under high-pressure cultivation (PNAS, 2008)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2490668" }
   - { label: "NASA, Can we find life?", url: "https://science.nasa.gov/exoplanets/can-we-find-life/" }
   - { label: "NASA, Asteroid Bennu sample reveals mix of life's ingredients (2025)", url: "https://www.nasa.gov/news-release/nasas-asteroid-bennu-sample-reveals-mix-of-lifes-ingredients/" }
-  - { label: "Wikipedia, Miller-Urey experiment", url: "https://en.wikipedia.org/wiki/Miller%E2%80%93Urey_experiment" }
-  - { label: "Wikipedia, Murchison meteorite", url: "https://en.wikipedia.org/wiki/Murchison_meteorite" }
-  - { label: "Wikipedia, Earliest known life forms", url: "https://en.wikipedia.org/wiki/Earliest_known_life_forms" }
-  - { label: "Wikipedia, Deinococcus radiodurans", url: "https://en.wikipedia.org/wiki/Deinococcus_radiodurans" }
-  - { label: "Wikipedia, K2-18b", url: "https://en.wikipedia.org/wiki/K2-18b" }
+  - { label: "Lazcano and Bada, The 1953 Stanley L. Miller experiment (Origins of Life and Evolution of the Biosphere, 2003; NASA NTRS)", url: "https://ntrs.nasa.gov/api/citations/20050139759/downloads/20050139759.pdf" }
+  - { label: "Glavin and others, Extraterrestrial amino acids and L-enantiomeric excesses in the CM2 carbonaceous chondrites Aguas Zarcas and Murchison (NASA Goddard, 2021)", url: "https://science.gsfc.nasa.gov/sed/content/uploadFiles/publication_files/Glavin2020%20AZ.pdf" }
+  - { label: "Schopf, Fossil evidence of Archaean life (Philosophical Transactions of the Royal Society B, 2006)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC1578735" }
+  - { label: "Slade and Radman, Oxidative stress resistance in Deinococcus radiodurans (Microbiology and Molecular Biology Reviews, 2011)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3063356" }
+  - { label: "Madhusudhan and others, New constraints on DMS and DMDS in the atmosphere of K2-18 b from JWST MIRI (arXiv, 2025)", url: "https://arxiv.org/abs/2504.12267" }
+  - { label: "Taylor, Are there spectral features in the MIRI/LRS transmission spectrum of K2-18b? (arXiv, 2025)", url: "https://arxiv.org/abs/2504.15916" }
+  - { label: "Stevenson and others, K2-18b does not meet the standards of evidence for life (arXiv, 2025)", url: "https://arxiv.org/abs/2508.05961" }
 lastChecked: 2026-11-11
 ---
 **Why water.** Water dissolves the things a cell feeds on and lets the chemistry inside a cell go on. NASA's list of what to look for on another world starts with it for that reason.
@@ -41,7 +43,7 @@ lastChecked: 2026-11-11
 
 None of that is life. It shows that the parts are made easily and are probably lying about on every young planet. The step from the parts to a living cell is the one that nobody has yet explained or repeated.
 
-**Life began early here.** The Earth is 4.54 billion years old. The oldest undisputed traces of life are layered mounds built by microbes at least 3.5 billion years ago, and there are disputed chemical signs from earlier still. For most of the time since, all life was single cells. Animals large enough to see came in only the last 600 million years or so.
+**Life began early here.** The Earth is 4.54 billion years old. Among the oldest traces of life are layered mounds built by microbes at least 3.5 billion years ago, and there are disputed chemical signs from earlier still. For most of the time since, all life was single cells. Animals large enough to see came in only the last 600 million years or so.
 
 **More limits.**
 
@@ -56,7 +58,7 @@ Every one of these still needs liquid water. Nothing has been found that lives w
 
 **How life might be spotted from far away.** Nobody can visit a planet round another star, but its air can be read from its light. A living planet changes its air. The Earth's air is one fifth oxygen only because plants and microbes keep making it. Without them it would be gone within a few million years. Oxygen and methane found together would be a strong hint, since the two destroy each other and something must be making both.
 
-In 2025 a team reported possible signs of a gas called dimethyl sulphide in the air of a planet named K2-18b. On the Earth that gas is made almost entirely by living things. Other astronomers looked at the same data and were not persuaded that the gas is there at all. A claim like this needs several independent checks before it means anything.
+In 2025 a team reported possible signs of a gas called dimethyl sulphide in the air of a planet named K2-18b. On the Earth that gas is made mainly by living things, though other sources are not ruled out. Other astronomers looked at the same data and were not persuaded that the gas is there at all. A claim like this needs several independent checks before it means anything.
 
 **Common mistakes.**
 

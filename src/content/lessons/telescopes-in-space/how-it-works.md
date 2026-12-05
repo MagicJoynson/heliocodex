@@ -1,10 +1,20 @@
 ---
 sources:
   - { label: "NASA, Hubble Space Telescope: about and mission facts", url: "https://science.nasa.gov/mission/hubble/overview/about-hubble/" }
+  - { label: "NASA, The History of Hubble", url: "https://science.nasa.gov/mission/hubble/overview/the-history-of-hubble/" }
+  - { label: "NASA, Astronaut Missions to Hubble", url: "https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/" }
+  - { label: "NASA, Hubble Science Highlights", url: "https://science.nasa.gov/mission/hubble/science/science-highlights/" }
+  - { label: "NASA, Hubble vs. Webb", url: "https://science.nasa.gov/mission/hubble/observatory/hubble-vs-webb/" }
   - { label: "Wikipedia, Hubble Space Telescope", url: "https://en.wikipedia.org/wiki/Hubble_Space_Telescope" }
   - { label: "NASA, James Webb Space Telescope", url: "https://science.nasa.gov/mission/webb/" }
+  - { label: "NASA, Webb Fact Sheet", url: "https://science.nasa.gov/mission/webb/fact-sheet/" }
+  - { label: "NASA, Webb's Sunshield", url: "https://science.nasa.gov/mission/webb/webbs-sunshield/" }
+  - { label: "NASA, Webb's Orbit", url: "https://science.nasa.gov/mission/webb/orbit/" }
+  - { label: "NASA, Webb Deployment", url: "https://science.nasa.gov/mission/webb/deployment/" }
+  - { label: "ESA, Europe's role in JWST", url: "https://sci.esa.int/web/jwst/-/45728-europe-s-role" }
   - { label: "Wikipedia, James Webb Space Telescope", url: "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope" }
   - { label: "Wikipedia, Space telescope", url: "https://en.wikipedia.org/wiki/Space_telescope" }
+  - { label: "NASA, 9 Things to Know About NASA's Nancy Grace Roman Space Telescope", url: "https://science.nasa.gov/missions/roman-space-telescope/9-things-to-know-about-nasas-nancy-grace-roman-space-telescope/" }
   - { label: "Wikipedia, Nancy Grace Roman Space Telescope", url: "https://en.wikipedia.org/wiki/Nancy_Grace_Roman_Space_Telescope" }
   - { label: "ESA/Hubble, M100 before and after the first servicing mission", url: "https://esahubble.org/images/opo9401a/" }
   - { label: "ESA/Webb, Webb's first deep field", url: "https://esawebb.org/images/weic2209a/" }
@@ -16,7 +26,7 @@ lastChecked: 2026-11-12
 
 **The flaw, and the repair.** Hubble's mirror is one of the most exactly made objects there is. It was made exactly wrong. A measuring device used to check its shape had been put together with one lens 1.3 mm out of place, so the mirror was polished with great care to the wrong curve. The error at the edge, 2.2 thousandths of a millimetre, is about a fiftieth of the width of a hair, taking a hair as a tenth of a millimetre. Worked out here. Because the error was known so exactly, it could be cancelled. In December 1993 the shuttle *Endeavour* carried up a new camera with the opposite error built in, and a set of small mirrors on arms to correct the light for the other instruments. Astronauts visited Hubble five times in all, the last time in May 2009, replacing cameras, batteries and the spinning wheels that keep it pointed. It can hold its aim to within 0.007 of a second of arc. That is the width of a human hair seen from about 3 km away. Worked out here, taking a hair as a tenth of a millimetre.
 
-**What Hubble has done.** By March 2024 Hubble had made more than 1.7 million observations, and astronomers had written more than 23,000 papers from them, according to NASA. It fixed the rate at which the universe is expanding, helped to show that the expansion is speeding up, showed that nearly every large galaxy has a giant black hole in the middle, and took the long "deep field" pictures that showed thousands of galaxies in patches of sky that had looked empty.
+**What Hubble has done.** By March 2024 Hubble had made more than 1.7 million observations, and astronomers had written more than 23,000 papers from them, according to NASA. It made the first precise measurement of the rate at which the universe is expanding, helped to show that the expansion is speeding up, showed that nearly every large galaxy has a giant black hole in the middle, and took the long "deep field" pictures that showed thousands of galaxies in patches of sky that had looked empty.
 
 **Webb.** The James Webb Space Telescope was built by NASA with the European and Canadian space agencies, and cost about 10 billion US dollars. Its mirror collects 25.4 square metres of light against Hubble's 4.0, more than six times as much. It sees light with wavelengths from 0.6 to 28.5 thousandths of a millimetre, from orange light far out into the infrared. Its five-layer sunshield measures 14.2 by 21.2 metres. Nobody can visit it: it circles a balance point called L2, four times as far away as the Moon, where the Sun, the Earth and the Moon all stay on the same side and one shield can block all three. It took a month to get there, and the unfolding had hundreds of steps that each had to work first time. All of them did.
 

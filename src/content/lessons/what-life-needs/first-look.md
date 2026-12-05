@@ -4,7 +4,7 @@ sources:
   - { label: "NOAA, What is a hydrothermal vent?", url: "https://oceanservice.noaa.gov/facts/vents.html" }
   - { label: "US National Park Service, Life in extreme heat (Yellowstone)", url: "https://www.nps.gov/yell/learn/nature/life-in-extreme-heat.htm" }
   - { label: "ESA, Tiny animals survive exposure to space", url: "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Research/Tiny_animals_survive_exposure_to_space" }
-  - { label: "Wikipedia, Methanopyrus (for Takai and others, 2008)", url: "https://en.wikipedia.org/wiki/Methanopyrus" }
+  - { label: "Takai and others, Cell proliferation at 122°C and isotopically heavy CH4 production by a hyperthermophilic methanogen under high-pressure cultivation (PNAS, 2008)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2490668" }
   - { label: "NASA, Can we find life?", url: "https://science.nasa.gov/exoplanets/can-we-find-life/" }
 ---
 Everything known about life comes from one place. This is it. Nobody has yet found a living thing, or the trace of one, anywhere else. So to guess where else life might be, the only thing to do is to ask what life here cannot do without, and then go looking for worlds that have it.

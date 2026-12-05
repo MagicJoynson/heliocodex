@@ -27,7 +27,7 @@ The answer is that the Earth's own pull joins in. At the right spot, it adds to 
 
 **Not steady, but cheap.** The first three points are like the top of a hill: a ball placed exactly on top stays, but the slightest nudge sends it rolling away. Spacecraft do not sit on them. They trace wide, slow loops around them, and fire small thrusters every few weeks to stay close. Webb uses only a little fuel a year this way and should last well over twenty years.
 
-**Steady: the Trojans.** L4 and L5 are different. An object nudged away from either of them is steered back, and ends up circling the point slowly. Things that wander in can stay for billions of years. Jupiter has gathered many thousands of asteroids at its two, called Trojans. NASA's Lucy spacecraft is on its way to see them at close range and reaches the first group in 2027. Mars and Neptune have Trojans of their own, and so does the Earth, though only two small ones are known.
+**Steady: the Trojans.** L4 and L5 are different. An object nudged away from either of them is steered back, and ends up circling the point slowly. Many of the Jupiter Trojans have stayed for billions of years, though a newcomer is not always so lucky. Jupiter has gathered many thousands of asteroids at its two, called Trojans. NASA's Lucy spacecraft is on its way to see them at close range and reaches the first group in 2027. Mars and Neptune have Trojans of their own, and so does the Earth, though only two small ones are known.
 
 **A worked example: where is L1?** For a small body going round a much larger one, L1 and L2 lie at a distance from the small body equal to the size of its orbit times the cube root of its mass divided by three times the mass of the large one.
 

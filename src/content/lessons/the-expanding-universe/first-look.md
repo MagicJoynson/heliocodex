@@ -2,9 +2,9 @@
 sources:
   - { label: "NASA, The Big Bang", url: "https://science.nasa.gov/universe/the-big-bang/" }
   - { label: "NASA, Overview of the universe", url: "https://science.nasa.gov/universe/overview/" }
-  - { label: "Wikipedia, Hubble's law", url: "https://en.wikipedia.org/wiki/Hubble%27s_law" }
-  - { label: "Wikipedia, Cosmic microwave background", url: "https://en.wikipedia.org/wiki/Cosmic_microwave_background" }
-  - { label: "Wikipedia, Georges Lemaître", url: "https://en.wikipedia.org/wiki/Georges_Lema%C3%AEtre" }
+  - { label: "Hubble, A relation between distance and radial velocity among extra-galactic nebulae (PNAS, 1929)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC522427/" }
+  - { label: "Lemaître, A homogeneous universe of constant mass and increasing radius (1927; English republication, General Relativity and Gravitation, 2013)", url: "https://doi.org/10.1007/s10714-013-1548-3" }
+  - { label: "ESA, Planck and the cosmic microwave background", url: "https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_and_the_cosmic_microwave_background" }
   - { label: "Nobel Prize in Physics 1978: Penzias and Wilson", url: "https://www.nobelprize.org/prizes/physics/1978/summary/" }
 ---
 About a hundred years ago, astronomers measuring distant galaxies found something nobody expected. Nearly all of them are moving away from us. And the further away a galaxy is, the faster it is going.

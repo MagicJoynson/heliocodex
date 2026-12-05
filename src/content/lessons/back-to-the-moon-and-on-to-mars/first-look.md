@@ -1,9 +1,8 @@
 ---
 sources:
   - { label: "NASA, Artemis", url: "https://www.nasa.gov/humans-in-space/artemis/" }
-  - { label: "Wikipedia, Artemis program", url: "https://en.wikipedia.org/wiki/Artemis_program" }
   - { label: "SpacePolicyOnline, NASA is full steam ahead on Artemis III, IV and V (23 October 2026)", url: "https://spacepolicyonline.com/news/nasa-is-full-steam-ahead-on-artemis-iii-iv-and-v/" }
-  - { label: "Wikipedia, LCROSS", url: "https://en.wikipedia.org/wiki/LCROSS" }
+  - { label: "Colaprete and others, Detection of water in the LCROSS ejecta plume (Science, 2010)", url: "https://doi.org/10.1126/science.1186986" }
   - { label: "NASA, NASA's oxygen-generating experiment MOXIE completes Mars mission (2023)", url: "https://www.nasa.gov/missions/mars-2020-perseverance/perseverance-rover/nasas-oxygen-generating-experiment-moxie-completes-mars-mission/" }
   - { label: "NASA, Perseverance instruments: MOXIE", url: "https://mars.nasa.gov/mars2020/spacecraft/instruments/" }
   - { label: "NASA image library, Clementine mosaic of the Moon's south pole (PIA00001)", url: "https://images.nasa.gov/details/PIA00001" }

@@ -2,7 +2,8 @@
 sources:
   - { label: "NASA, Hubble Space Telescope", url: "https://science.nasa.gov/mission/hubble/" }
   - { label: "NASA, James Webb Space Telescope", url: "https://science.nasa.gov/mission/webb/" }
-  - { label: "Wikipedia, Hubble Deep Field", url: "https://en.wikipedia.org/wiki/Hubble_Deep_Field" }
+  - { label: "NASA/STScI, Hubble's Deepest View of the Universe Unveils Bewildering Galaxies Across Billions of Years", url: "https://science.nasa.gov/missions/hubble/hubbles-deepest-view-of-the-universe-unveils-bewildering-galaxies-across-billions-of-years" }
+  - { label: "Ferguson, Dickinson & Williams, The Hubble Deep Fields (Annual Review of Astronomy and Astrophysics, 2000)", url: "https://arxiv.org/abs/astro-ph/0004319" }
 ---
 Most people think a telescope is for making things look bigger. Its main job is something else: to catch more light.
 

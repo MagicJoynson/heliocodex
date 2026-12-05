@@ -5,8 +5,9 @@ sources:
   - { label: "NASA image library, Shannon Walker on the treadmill (ISS024-E-007998)", url: "https://images.nasa.gov/details/iss024e007998" }
   - { label: "NASA image library, David Saint-Jacques in the cupola (iss058e003901)", url: "https://images.nasa.gov/details/iss058e003901" }
   - { label: "NASA image library, Bruce McCandless flying free (S84-27031)", url: "https://images.nasa.gov/details/S84-27031" }
-  - { label: "Wikipedia, Valeri Polyakov", url: "https://en.wikipedia.org/wiki/Valeri_Polyakov" }
-  - { label: "Wikipedia, List of spaceflight records", url: "https://en.wikipedia.org/wiki/List_of_spaceflight_records" }
+  - { label: "NASA History, Mir Space Station (SP-4225)", url: "https://www.nasa.gov/history/SP-4225/mir/mir.htm" }
+  - { label: "NASA, Mir Mission Chronicle (NASA/TP-98-207890), Mir 17", url: "https://www.nasa.gov/wp-content/uploads/static/history/SP-4225/documentation/mmc/mirmc-mir17.pdf" }
+  - { label: "NASA, President Trump Welcomes Home Record-breaking NASA Astronaut Peggy Whitson", url: "https://www.nasa.gov/news-release/president-trump-welcomes-home-record-breaking-nasa-astronaut-peggy-whitson/" }
 ---
 About 400 km above your head there is a house. It is 109 metres from end to end, about the length of a football pitch, and it weighs about 420 tonnes. It was carried up in pieces and bolted together in orbit. Seven people usually live in it. Since November 2000 there has not been one moment when it was empty, so for more than 25 years some of the human race has always been off the planet. It is the International Space Station.
 
@@ -20,4 +21,4 @@ More than 15 countries take part in running the station, through five space agen
 
 Nothing is wasted up there, because everything has to be brought by rocket. The air is cleaned and used again. So is the water, including the crew's sweat and breath. In return they get this: a bay window with seven panes that looks straight down on the Earth. This is the Canadian astronaut David Saint-Jacques photographing the ground going by in 2019.
 
-Sometimes the work is outside. A spacesuit is a small spacecraft shaped like a person, with its own air, cooling and radio. This is Bruce McCandless on 7 February 1984, the first person to fly free with no line tying him to his ship. The American record for total time in space is held by Peggy Whitson, who passed 665 days on 2 September 2017. The longest anyone has stayed in space in one go is 437 days. A journey to Mars and back would take longer still, and nobody yet knows how well people would stand it. On the way out, the crew would be weightless for about six months, then live at about a third of the Earth's gravity on Mars, and then have to get used to full weight again on coming home.
+Sometimes the work is outside. A spacesuit is a small spacecraft shaped like a person, with its own air, cooling and radio. This is Bruce McCandless on 7 February 1984, the first person to fly free with no line tying him to his ship. The American record for total time in space is held by Peggy Whitson, who had spent 665 days in space in all by the end of her 2017 flight. The longest anyone has stayed in space in one go is 437 days. A journey to Mars and back would take longer still, and nobody yet knows how well people would stand it. On the way out, the crew would be weightless for about six months, then live at about a third of the Earth's gravity on Mars, and then have to get used to full weight again on coming home.

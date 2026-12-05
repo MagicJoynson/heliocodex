@@ -3,6 +3,10 @@ sources:
   - { label: "NASA, Black holes", url: "https://science.nasa.gov/universe/black-holes/" }
   - { label: "ESO, first image of the black hole at the heart of our galaxy (2022)", url: "https://www.eso.org/public/news/eso2208-eht-mw/" }
   - { label: "Nobel Prize in Physics 2020: black holes and the centre of our galaxy", url: "https://www.nobelprize.org/prizes/physics/2020/summary/" }
+  - { label: "John Michell, On the Means of Discovering the Distance, Magnitude, &c. of the Fixed Stars, Philosophical Transactions 74 (1784), via Internet Archive", url: "https://archive.org/details/bim_eighteenth-century_philosophical-transactio_royal-society-great-bri_1784_74" }
+  - { label: "K. Schwarzschild, On the gravitational field of a mass point according to Einstein's theory (1916), English translation, arXiv", url: "https://arxiv.org/abs/physics/9905030" }
+  - { label: "MacTutor, Karl Schwarzschild", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Schwarzschild/" }
+  - { label: "Scientific American, Pioneering Physicist John Wheeler Dies at 96", url: "https://www.scientificamerican.com/article/pioneering-physicist-john-wheeler-dies/" }
   - { label: "Wikipedia, Black hole (history: Michell, Schwarzschild)", url: "https://en.wikipedia.org/wiki/Black_hole" }
 lastChecked: 2026-11-10
 ---

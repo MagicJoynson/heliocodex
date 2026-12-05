@@ -4,6 +4,10 @@ sources:
   - { label: "NASA Goddard eclipse pages", url: "https://eclipse.gsfc.nasa.gov/eclipse.html" }
   - { label: "NASA, Moon phases", url: "https://science.nasa.gov/moon/moon-phases/" }
   - { label: "NASA Goddard, Eclipses and the saros", url: "https://eclipse.gsfc.nasa.gov/SEsaros/SEsaros.html" }
+  - { label: "NASA Space Place, Total solar eclipse", url: "https://spaceplace.nasa.gov/total-solar-eclipse/en/" }
+  - { label: "NASA Goddard, Catalog of Solar Eclipses 1901 to 2000", url: "https://eclipse.gsfc.nasa.gov/SEcat5/SE1901-2000.html" }
+  - { label: "NASA Goddard, Catalog of Solar Eclipses 2001 to 2100", url: "https://eclipse.gsfc.nasa.gov/SEcat5/SE2001-2100.html" }
+  - { label: "NASA Science, Types of solar eclipses", url: "https://science.nasa.gov/eclipses/types/" }
   - { label: "Wikipedia, Solar eclipse", url: "https://en.wikipedia.org/wiki/Solar_eclipse" }
 ---
 **Two kinds of month.** Measured against the stars, the Moon goes round the Earth in 27.32 days. The phases take longer to repeat, 29.53 days, because in that time the Earth has moved about a twelfth of the way round the Sun and the Moon has to travel a bit further to get back in line.
@@ -29,7 +33,7 @@ The two ranges overlap. When the Moon looks bigger than the Sun the eclipse is t
 
 **It will not last.** The Moon is moving away from the Earth by 3.8 cm a year. As it goes it looks smaller. Several hundred million years from now it will be too small to cover the Sun even at its nearest, and there will be no more total eclipses. In the distant past it was closer and covered the Sun with room to spare. We live in the stretch of time when the fit is nearly exact.
 
-**Eclipses repeat.** Three rhythms of the Moon's orbit come back into step every 18 years, 11 days and 8 hours. After that time the Sun, Earth and Moon return to almost the same line-up and an eclipse repeats. Babylonian astronomers knew of this cycle more than two thousand years ago, and it is called the saros. The odd 8 hours matter: the Earth has made an extra third of a turn, so each repeat falls about a third of the way round the world. The total eclipse seen from Cornwall on 11 August 1999 came back over the United States on 21 August 2017, and returns over China and Japan on 2 September 2035.
+**Eclipses repeat.** Three rhythms of the Moon's orbit come back into step every 18 years, 11 days and 8 hours. After that time the Sun, Earth and Moon return to almost the same line-up and an eclipse repeats. Babylonian astronomers noticed eclipses repeating in this way more than two thousand years ago, and the cycle is called the saros. The odd 8 hours matter: the Earth has made an extra third of a turn, so each repeat falls about a third of the way round the world. The total eclipse seen from Cornwall on 11 August 1999 came back over the United States on 21 August 2017, and returns over China and Japan on 2 September 2035.
 
 **How rare for one place.** The last total eclipse of the Sun visible from the mainland of Britain was that one in 1999. The next is on 23 September 2090.
 

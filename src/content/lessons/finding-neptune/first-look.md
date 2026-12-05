@@ -1,6 +1,10 @@
 ---
 sources:
-  - { label: "Wikipedia, Discovery of Neptune", url: "https://en.wikipedia.org/wiki/Discovery_of_Neptune" }
+  - { label: "Krajnović, That Star Is Not on the Map: The German Side of the Discovery (in Neptune: From Grand Discovery to a World Revealed, arXiv)", url: "https://arxiv.org/abs/2108.06305" }
+  - { label: "Smithsonian Institution, Gould, Report on the History of the Discovery of Neptune (1850)", url: "https://archive.org/details/reportonhistoryo00goul" }
+  - { label: "Royal Astronomical Society, Adams, An Explanation of the Observed Irregularities in the Motion of Uranus (Monthly Notices 7, 1846)", url: "https://archive.org/details/paper-doi-10_1093_mnras_7_9_149" }
+  - { label: "Laskar, Des premiers travaux de Le Verrier à la découverte de Neptune (Comptes Rendus Physique, arXiv)", url: "https://arxiv.org/abs/1710.03688" }
+  - { label: "Bernieri et al., Systematic errors in Galileo's astronomical observations and alleged anomalies in the position of Neptune (Journal of Astronomical History and Heritage, 2022)", url: "https://arxiv.org/abs/2207.06097" }
   - { label: "NASA Science, Neptune", url: "https://science.nasa.gov/neptune/" }
   - { label: "NASA NSSDC Neptune fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html" }
   - { label: "Wikimedia Commons, Urbain Le Verrier, lithograph (public domain)", url: "https://commons.wikimedia.org/wiki/File:Urbain_Le_Verrier.jpg" }
@@ -30,9 +34,9 @@ Uranus did not follow the tables. At first it ran a little ahead of where it sho
   <figcaption><b>A printed portrait.</b> Urbain Le Verrier, in a lithograph printed in Paris in the 19th century. Public domain, by way of Wikimedia Commons.</figcaption>
 </figure>
 
-Adams told the observatory at Cambridge, which was slow to search. Le Verrier published his answer in 1846 and, unable to stir up interest in Paris, wrote to Johann Galle at the Berlin Observatory, telling him where to look.
+Adams told the observatory at Cambridge, which was slow to search. Le Verrier published his answer in 1846 and wrote to Johann Galle at the Berlin Observatory, telling him where to look.
 
-**The night of 23 September 1846.** Galle got the letter that morning. That night he and a student, Heinrich d'Arrest, pointed their telescope at the place. D'Arrest suggested comparing what they saw with a new, detailed chart of the stars in that part of the sky. Within an hour Galle called out a faint star, and d'Arrest found that it was not on the chart. It was less than one degree from where Le Verrier had said, about two widths of the full Moon. Over the next nights it moved slowly against the stars. It was a planet.
+**The night of 23 September 1846.** The letter reached Galle that day. That night he and a student, Heinrich d'Arrest, pointed their telescope at the place. After about an hour of looking they had found nothing, and Galle was ready to give up. Then d'Arrest suggested comparing the sky with a new, detailed chart of the stars in that part of the sky. Galle called out a faint star, and d'Arrest found that it was not on the chart. It was less than one degree from where Le Verrier had said, about two widths of the full Moon. Over the next nights it moved slowly against the stars. It was a planet.
 
 **What had been seen before.** Galileo had drawn Neptune in his notebook in December 1612 and January 1613, beside Jupiter, without knowing it was a planet. The Cambridge astronomer James Challis, searching on Adams's numbers, had seen it twice in August 1846 but had not compared his notes in time to notice that it moved. Seeing something is not the same as knowing what it is.
 

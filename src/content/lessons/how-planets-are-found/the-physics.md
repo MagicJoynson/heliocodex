@@ -6,7 +6,8 @@ sources:
   - { label: "Brogi and others, Detection of molecular absorption in the dayside of exoplanet 51 Pegasi b? (Astrophysical Journal Letters, 2013)", url: "https://arxiv.org/abs/1302.6242" }
   - { label: "Birkby and others, Discovery of water at high spectral resolution in the atmosphere of 51 Peg b (Astronomical Journal, 2017): 70 < i < 82.2 degrees", url: "https://arxiv.org/abs/1701.07257" }
   - { label: "Stassun and others 2017 (Astronomical Journal), the archive's source for HD 209458 b", url: "https://ui.adsabs.harvard.edu/abs/2017AJ....153..136S/abstract" }
-  - { label: "Wikipedia, HD 209458 b (the first planet seen to transit)", url: "https://en.wikipedia.org/wiki/HD_209458_b" }
+  - { label: "Henry and others, A transiting 51 Peg-like planet (Astrophysical Journal Letters, 2000)", url: "https://doi.org/10.1086/312458" }
+  - { label: "Charbonneau and others, Detection of planetary transits across a Sun-like star (Astrophysical Journal Letters, 2000)", url: "https://arxiv.org/abs/astro-ph/9911436" }
   - { label: "NASA NSSDC Sun fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
   - { label: "NASA NSSDC Jupiter fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html" }
   - { label: "NIST, the Newtonian constant of gravitation", url: "https://physics.nist.gov/cgi-bin/cuu/Value?bg" }

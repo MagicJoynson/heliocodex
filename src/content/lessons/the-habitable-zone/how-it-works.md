@@ -6,8 +6,8 @@ sources:
   - { label: "NASA, Enceladus", url: "https://science.nasa.gov/saturn/moons/enceladus/" }
   - { label: "NASA Photojournal, Venus from Mariner 10 (PIA23791)", url: "https://photojournal.jpl.nasa.gov/catalog/PIA23791" }
   - { label: "Wikipedia, Habitable zone (history of the idea)", url: "https://en.wikipedia.org/wiki/Habitable_zone" }
-  - { label: "Wikipedia, Faint young Sun paradox", url: "https://en.wikipedia.org/wiki/Faint_young_Sun_paradox" }
-  - { label: "Wikipedia, Proxima Centauri b", url: "https://en.wikipedia.org/wiki/Proxima_Centauri_b" }
+  - { label: "Feulner, The faint young Sun problem (Reviews of Geophysics, 2012)", url: "https://arxiv.org/abs/1204.4449" }
+  - { label: "Anglada-Escudé and others, A terrestrial planet candidate in a temperate orbit around Proxima Centauri (Nature, 2016)", url: "https://arxiv.org/abs/1609.03449" }
   - { label: "NASA, About half of Sun-like stars could host rocky, potentially habitable planets (2020)", url: "https://www.nasa.gov/missions/kepler/about-half-of-sun-like-stars-could-host-rocky-potentially-habitable-planets/" }
 lastChecked: 2026-11-11
 ---
