@@ -4837,6 +4837,61 @@ export const DEEP_SKY: DeepSky[] = [
       { label: 'NOIRLab, image noao-m24: M24', url: 'https://noirlab.edu/public/images/noao-m24/' },
     ],
   },
+  {
+    id: 'messier-87',
+    name: 'Messier 87',
+    kind: 'Elliptical galaxy',
+    summary: 'Messier 87 is a giant elliptical galaxy in the constellation Virgo, about 54 million light years away, with a black hole at its centre that fires out a jet.',
+    lead: 'The giant at the heart of the Virgo Cluster, with a blue jet shooting from its core.',
+    constellation: 'Virgo',
+    m: 87,
+    ly: 54000000,
+    also: 'M87 Messier 87 NGC 4486 Virgo A elliptical galaxy Virgo Cluster jet black hole',
+    cells: [
+      { key: 'distance', value: 'About 54', unit: 'million light years', note: 'NASA and the text of the ESA/Hubble page say 54. ESA/Hubble’s data table says 55.' },
+      { key: 'size', value: '120,000', unit: 'light years across', note: 'ESA/Hubble’s figure for the galaxy’s diameter.' },
+      { key: 'type', value: 'Elliptical galaxy', note: 'A smooth, rounded galaxy. ESA/Hubble describes the bulk of M87 as a smooth population of older stars.' },
+      { key: 'found', label: 'Found', value: '1781', note: 'By Charles Messier, NASA says.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 87 is a giant elliptical galaxy in Virgo. It is the dominant galaxy at the middle of the Virgo Cluster, a family of about 2,000 galaxies. NASA and ESA both give its distance as 54 million light years in their text, though ESA’s data table says 55 million. ESA gives its diameter as 120,000 light years.',
+          'Charles Messier found it in 1781, NASA says. It holds several trillion stars. For comparison, NASA says the Milky Way holds only a few hundred billion.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'At the centre of M87 sits a supermassive black hole. Gas falls towards it, and the energy released is thrown back out as a stream of subatomic particles moving at close to the speed of light. This is the jet, and in the picture it shows up as a blue streak pointing away from the core.',
+          'M87 also has a huge crowd of globular clusters, which are tight balls of very old stars. ESA/Hubble says there are 13,000. NASA says roughly 15,000. Either way it is far more than the Milky Way’s 150 or so, which is NASA’s figure. Both agencies say M87 may have gathered some of them by pulling them from dwarf galaxies nearby, which today seem to have none of their own.',
+        ],
+      },
+      {
+        title: 'The picture',
+        paras: [
+          'The picture was made from Hubble data taken in 2003 and 2006 with its Advanced Camera for Surveys, through three filters: blue (475 nanometres), visible (606) and infrared (814). The yellow glow comes from billions of stars that are too faint to pick out one by one. The star-like dots scattered across the field include the globular clusters. The field is about 3 arcminutes wide.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 9.6, and NASA says a small telescope can show it, most easily in May.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m87-elliptical-galaxy-hubble.jpg', width: 1100, height: 1089,
+      alt: 'A large, smooth, yellow-white glow of stars, brightest at the centre, scattered with tiny points of light, with a short blue jet pointing out from the core.',
+      caption: '<b>A photograph.</b> Messier 87, from the Hubble Space Telescope, reduced in size. Credit: NASA, ESA, and the Hubble Heritage Team (STScI/AURA); Acknowledgment: P. Cote (Herzberg Institute of Astrophysics) and E. Baltz (Stanford University). CC BY 4.0.',
+    },
+    lessons: ['kinds-of-galaxy', 'active-galaxies-and-quasars'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M87', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-87/' },
+      { label: 'ESA/Hubble, heic0815f: Lord of the stars', url: 'https://esahubble.org/images/heic0815f/' },
+    ],
+  },
 ];
 
 export const deepSky = (id: string) => DEEP_SKY.find((d) => d.id === id);
