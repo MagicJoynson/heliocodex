@@ -14,6 +14,7 @@ import { sheet, head, ratio, sig, type Cell } from '../../lib/record';
 import { SHOW_OUTLINES, recordLd } from '../../lib/site';
 import { shareFor } from '../../lib/share';
 import { sunAu } from '../../lib/worlds';
+import { craftTo } from '../../lib/endings';
 import '../../styles/record.css';
 
 export function getStaticPaths() {
@@ -109,6 +110,8 @@ const meR = Math.max(1.2, rMe * sk), meCx = parEdge + 50 + meR;
 const moonR = cmp ? cmp * sk : 0, moonCx = meCx + meR + 50 + moonR;
 // the record leads with the whole world; a close view moves into the first chapter
 const go = goFor(b);
+const crafts = craftTo(`/worlds/${b.id}`);
+const siblings = b.parent ? outlineWorlds.filter((w) => w.parent === b.parent && w.id !== b.id).sort((m, n) => (o.aKm - (m.orbit as { aKm: number }).aKm) ** 2 - (o.aKm - (n.orbit as { aKm: number }).aKm) ** 2).slice(0, 5) : [];
 const related = lessonsAbout(await allLessons(), b.id, b.name.replace(/^The /, ''), 2, await allFacts());
 const lead = page ? (page.globe ?? page.picture ?? null) : null;
 const closeup = page?.globe ? (page.picture ?? null) : null;
@@ -218,6 +221,15 @@ const moonR2 = MOON_KM * sk2;
       <section class="row small wo-later">
         <div class="hang"><h2>Being written</h2></div>
         <div class="prose"><p>{CHAPTERS[b.kind].join(' · ')}</p></div>
+      </section>
+    )}
+    {(crafts.length > 0 || siblings.length > 0) && (
+      <section class="row small">
+        <div class="hang"><h2>Keep exploring</h2></div>
+        <div class="prose">
+          {crafts.length > 0 && <p class="rec-go">{crafts.map((c) => <a href={`/spacecraft/${c.id}`}>Mission: {c.name}</a>)}</p>}
+          {siblings.length > 0 && <p class="rec-go">{siblings.map((w) => <a href={`/worlds/${w.id}`}>{w.name}</a>)}<a href="/worlds/catalogue">All worlds, in a table</a></p>}
+        </div>
       </section>
     )}
     <section class="row small">

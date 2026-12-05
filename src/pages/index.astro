@@ -26,6 +26,14 @@ const strip = portraits.map((p) => ({ ...p, h: (p.km / jupiterKm) / p.disc, w: (
 const sun = strip[0];
 const worlds = strip.slice(1);
 import Tonight from '../components/Tonight.astro';
+// one ladder from a single world to the whole universe; each figure is already stated on its own page or in the 3D view
+const scales: { name: string; size: string; go: string; page?: string; pageLabel?: string }[] = [
+  { name: 'The Earth', size: '12,742 km across', go: 'earth', page: '/earth', pageLabel: 'Read about it' },
+  { name: 'The Solar System', size: 'Neptune is 4.5 billion km from the Sun', go: 'solar-system', page: '/worlds', pageLabel: 'Every world' },
+  { name: 'The nearest stars', size: 'Proxima Centauri is 4.25 light years away', go: 'neighbourhood', page: '/stars', pageLabel: 'The stars' },
+  { name: 'The Milky Way', size: 'About 100,000 light years across', go: 'milky-way', page: '/atlas/galaxies', pageLabel: 'Galaxies' },
+  { name: 'The universe we can see', size: 'About 93 billion light years across', go: 'cosmic-web' },
+];
 ---
 <Base title="Heliocodex: the Sun, its worlds and everything beyond" path="/" jsonld={{ '@context': 'https://schema.org', ...siteLd, potentialAction: { '@type': 'SearchAction', target: 'https://heliocodex.com/search?q={search_term_string}', 'query-input': 'required name=search_term_string' } }} description="The Sun, its planets and everything beyond, from real photographs and measurements. Explore it in 3D, learn how it works, or see what is above you tonight.">
   <script is:inline>
@@ -72,6 +80,21 @@ import Tonight from '../components/Tonight.astro';
   </section>
 
   <div class="reading home">
+    <section class="band" aria-labelledby="b-scale">
+      <h2 id="b-scale"><a href="/explore">Explore by scale</a></h2>
+      <div class="b-body">
+        <ol class="b-scale">
+          {scales.map((r) => (
+            <li>
+              <span class="bs-name">{r.name}</span>
+              <span class="bs-size">{r.size}</span>
+              <span class="bs-go"><a href={`/explore?go=${r.go}`} aria-label={`Fly there: ${r.name}, in 3D`}>Fly there</a>{r.page && <a href={r.page}>{r.pageLabel}</a>}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
     <section class="band" aria-labelledby="b-learn">
       <h2 id="b-learn"><a href="/learn">Learn</a></h2>
       <div class="b-body">
@@ -204,6 +227,17 @@ import Tonight from '../components/Tonight.astro';
 
   .home { padding-top: 0; padding-bottom: clamp(24px, 3vw, 40px); }
   /* the breadth of the site, by name: one compact band per part */
+  .b-scale { list-style: none; margin: 0; padding: 0 0 0 22px; position: relative; display: grid; gap: 0; }
+  .b-scale::before { content: ''; position: absolute; left: 4px; top: 14px; bottom: 14px; width: 1px; background: rgba(235,230,219,.28); }
+  .b-scale li { position: relative; display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr) auto; gap: .3rem 1.4rem; align-items: baseline; padding: 11px 0; border-top: 1px solid rgba(235,230,219,.1); }
+  .b-scale li:first-child { border-top: 0; }
+  .b-scale li::before { content: ''; position: absolute; left: -22px; top: 19px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+  .bs-name { font: 400 1.15rem/1.3 var(--r-serif); color: var(--ink); }
+  .bs-size { font: 400 .8125rem/1.4 var(--r-mono); letter-spacing: .06em; color: var(--ink-soft); }
+  .bs-go { display: inline-flex; flex-wrap: wrap; gap: 0 1.2rem; }
+  .bs-go a { display: inline-flex; align-items: center; min-height: 44px; font: 400 .8125rem/1.2 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
+  .bs-go a:hover, .bs-go a:focus-visible { border-bottom-color: var(--accent); }
+  @media (max-width: 760px) { .b-scale li { grid-template-columns: minmax(0, 1fr); gap: .1rem; padding: 10px 0 4px; } .b-scale li::before { top: 16px; } .bs-go { gap: 0 1.4rem; } }
   .band { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); gap: .8rem 3rem; padding: clamp(22px, 3vw, 34px) 0; border-top: 1px solid var(--rule); }
   .band h2 { font: 400 clamp(1.35rem, 2vw, 1.7rem)/1.15 var(--r-serif); margin: 0; }
   .band h2 a { color: var(--ink); text-decoration: none; }
