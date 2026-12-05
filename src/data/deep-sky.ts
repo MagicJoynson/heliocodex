@@ -530,8 +530,20 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'What it is',
         paras: [
-          'The Hercules Cluster, Messier 13, is a globular cluster in the constellation Hercules. NASA says Edmond Halley, of Halley’s comet fame, found it in 1714.',
-          'ESA/Hubble calls this view “The crowded heart of the Hercules globular cluster”. It shows the centre, where the stars are packed most closely.',
+          'The Hercules Cluster, Messier 13, is a globular cluster about 25,000 light years away. Edmond Halley found it in 1714. Charles Messier added it to his catalogue in 1764, believing it held no stars, and its individual stars were not resolved until 1779.',
+          'ESA/Hubble gives its diameter as about 145 light years. NASA counts more than 100,000 stars, ESA says hundreds of thousands, and NASA says the density near the core is about 100 times that near the Sun.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'NASA notes blue stragglers in it, stars that look younger than their neighbours. In 1974 radio astronomers aimed the Arecibo message at it. ESA notes that planets are very rare in the dense environments of globular clusters.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 5.8, and ESA says it is visible to the unaided eye. NASA calls it one of the brightest clusters visible from the northern hemisphere, with binoculars good enough and July the best month.',
         ],
       },
     ],
@@ -566,8 +578,20 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'What it is',
         paras: [
-          'Messier 2 is a globular cluster in the constellation Aquarius. NASA says it is more than 150 light years across.',
-          'ESA/Hubble titled its picture of it “The largest of its kind”.',
+          'Messier 2 is a globular cluster in Aquarius: more than 150,000 stars held together by gravity, with most of the mass packed towards the centre and streams of stars reaching outwards. Jean-Dominique Maraldi found it in 1746 while observing a comet, and NASA says it was the first globular cluster added to the Messier catalogue.',
+          'NASA gives its width as more than 150 light years and calls it one of the largest clusters of its kind. ESA/Hubble’s page for the picture gives roughly 175 light years, so the two sources are close but not the same.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'ESA/Hubble puts its age at 13 billion years, which makes it one of the oldest clusters tied to the Milky Way. The ESA picture was made from ultraviolet and optical filters of Hubble’s Wide Field Camera 3, at 275, 336 and 438 nanometres.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 6.3, so it can be seen with the naked eye in ideal conditions. NASA suggests October as the best month, and says large telescopes are needed to resolve individual stars.',
         ],
       },
     ],
@@ -601,8 +625,19 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'What it is',
         paras: [
-          'M27, the Dumbbell Nebula, is a planetary nebula in the constellation Vulpecula. NASA says Charles Messier spotted it in 1764.',
-          'The picture is a close-up of a small part of the nebula, which ESA/Hubble titled “Close-up of M27, the Dumbbell Nebula”. NASA’s page puts the knots of gas in it at 17 billion to 56 billion kilometres across.',
+          'The Dumbbell Nebula, Messier 27, is a planetary nebula in Vulpecula, more than 1,200 light years away, by both NASA’s and ESA/Hubble’s account. Charles Messier found it in 1764, and it was the first planetary nebula ever discovered. NASA says the label planetary nebula is a bit of a misnomer, because it comes from the round, planet-like look of these objects in small telescopes. It is the glowing remains of an old star that shed its outer layers.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'Hubble’s picture shows knots of gas, some finger-like and pointing at the central star, which lies outside the frame. NASA says the knots typically range from 17 to 56 billion kilometres across and each holds about three Earth masses. They form when stellar winds are strong enough to remove small particles but not a larger clump.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 7.5. Two bright lobes give it the dumbbell look through backyard telescopes. A small telescope shows it, and NASA suggests September.',
         ],
       },
     ],
@@ -636,8 +671,21 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'What it is',
         paras: [
-          'The Lagoon Nebula, Messier 8, is an emission nebula in the constellation Sagittarius. NASA says Giovanni Battista Hodierna found it in 1654.',
-          'The picture shows the centre of the nebula. ESA/Hubble titled it “Waves breaking in the stellar lagoon”.',
+          'The Lagoon Nebula, Messier 8, is an emission nebula in Sagittarius about 5,200 light years away by NASA’s figure; ESA/Hubble’s table says 5,000. Giovanni Battista Hodierna found it in 1654. NASA says he was cataloguing nebulous objects so that they would not be mistaken for comets.',
+          'It shines because young stars embedded in it give off ionising ultraviolet radiation, which makes the hydrogen around them glow.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'The star cluster NGC 6530 lies in the nebula. NASA says it has several thousand stars and is about 4,350 light years away. Hubble studied proplyds in it, which are protoplanetary discs lit up by nearby stars. Most known proplyds are in the Orion Nebula, according to NASA.',
+          'Hubble also imaged the hourglass region, where funnels of gas about half a light year long sit near the bright star Herschel 36. In the ESA picture, a blue-white flare at upper left is scattered light from a bright star outside the frame.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 6.0. It is faintly visible to the naked eye in dark skies and easy in binoculars or a small telescope. NASA suggests August.',
         ],
       },
     ],
@@ -671,8 +719,20 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'What it is',
         paras: [
-          'Messier 17 is known as the Omega Nebula and the Swan Nebula. It is an emission nebula in the constellation Sagittarius. NASA says Jean-Philippe Loys de Chéseaux found it in 1745, the same year as the Eagle Nebula.',
-          'The picture is of a small region inside it, which ESA/Hubble titled “A perfect storm of turbulent gases”.',
+          'The Omega Nebula, Messier 17, also called the Swan Nebula, is in Sagittarius about 5,500 light years away. Jean-Philippe Loys de Chéseaux found it in 1745. NASA calls it one of the largest star-forming regions in the Milky Way, and ESA/Hubble calls it an extremely massive and luminous molecular nebula.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'NASA says it contains one of the youngest star clusters in the galaxy, about a million years old, with many young stars hidden behind gas and dust. Their radiation erodes dense cold clouds, and one pocket of gas is about ten times larger than of the solar system.',
+          'The ESA picture shows a region about three light years across, taken with Hubble’s Wide Field and Planetary Camera 2 on 29 and 30 May 1999 and released on 24 April 2003, the 13th anniversary of Hubble’s launch. Ultraviolet light from young massive stars sculpts and lights the gas, and pressure at the tips of the waves may trigger new star formation.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 6. It shows in binoculars, near M16 and M18, and NASA suggests August.',
         ],
       },
     ],
@@ -706,8 +766,21 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'What it is',
         paras: [
-          'M20, the Trifid Nebula, is a star-forming nebula in the constellation Sagittarius. NASA says Charles Messier discovered it in 1764.',
-          'ESA/Hubble titled its picture of it “The Trifid Nebula: stellar sibling rivalry”.',
+          'The Trifid Nebula, Messier 20, is a star-forming nebula in Sagittarius. Charles Messier found it in 1764. NASA gives its distance as 5,000 light years and ESA/Hubble’s page as 9,000, so the sources differ.',
+          'ESA says many thousands of newly formed stars lie in it, and that embryonic stars are forming in a cloud of dust and gas that the neighbouring massive star will eat away.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'NASA’s 1997 picture shows two thin, finger-like jets from a dense cloud, each about three-quarters of a light year long. NASA says the intense radiation of the bright central group blows away gas, so new star formation has stopped there. ESA says a young, very hot star buried in the cloud is the source of the jet, and that the cloud is destined to be eaten away by the glare of the massive neighbouring star.',
+          'NASA’s page sets a recent Hubble picture beside one from 1997 and follows Herbig-Haro 399, a plasma jet thrown out at intervals, across 29 years to show it expanding. The picture on this page is ESA’s, credited to Jeff Hester of Arizona State University.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 6.3. NASA says a small telescope can pick it out, and suggests August.',
         ],
       },
     ],
@@ -741,8 +814,21 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'What it is',
         paras: [
-          'Messier 81 is a spiral galaxy in the constellation Ursa Major. NASA says Johann Elert Bode found it in 1774, together with its neighbour M82, the Cigar Galaxy.',
-          'ESA/Hubble’s picture shows most of the galaxy.',
+          'Messier 81 is a spiral galaxy in Ursa Major, 11.6 million light years away by NASA’s figure. ESA/Hubble’s text matches it but its table says 12 million. Johann Elert Bode found it in 1774. NASA calls it one of the brightest galaxies in the night sky.',
+          'ESA says its picture, released in 2007, was the sharpest ever taken of this grand-design spiral. Hubble resolves individual stars, open and globular clusters, and glowing gas.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'NASA says its spiral arms run into the nucleus and are made of young, hot blue stars formed in the past few million years. Another population formed in an episode of star formation about 600 million years ago. The central bulge holds older, redder stars and is significantly larger than the Milky Way’s.',
+          'At the centre is a black hole of about 70 million solar masses, roughly 15 times the Milky Way’s. Earlier Hubble research showed that black hole size is proportional to the mass of the galaxy’s bulge.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 6.9. Binoculars show a faint patch in the same field as M82, and a small telescope resolves the core. NASA suggests April.',
         ],
       },
     ],
@@ -776,8 +862,20 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'What it is',
         paras: [
-          'M82 is called the Cigar Galaxy. NASA says Johann Elert Bode found it in 1774, along with its neighbour M81.',
-          'The picture is ESA/Hubble’s view of its core, titled “Smoke without fire: a different view of the cigar galaxy”.',
+          'The Cigar Galaxy, Messier 82, is in Ursa Major, about 12 million light years away. Johann Elert Bode found it in 1774 along with M81. ESA calls it unusually bright.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'Its centre forms stars about ten times faster than the whole Milky Way. NASA says this starburst is driven by gravitational interaction with its neighbour M81. Radiation and winds from the new stars compress gas into more stars, and the burst will probably fade in a few tens of millions of years as the gas runs out.',
+          'ESA/Hubble says its core picture isolates glowing gas and blocks most starlight, so dust lanes show in silhouette against glowing gas with the stars almost invisible. An earlier Hubble view showed the galaxy full of stars, and the difference is down to the filters.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 8.4. Binoculars show a patch of light in the same field as M81, and larger telescopes are needed to resolve the core. NASA suggests April.',
         ],
       },
     ],
@@ -811,8 +909,21 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'What it is',
         paras: [
-          'Messier 3 is a globular cluster in the constellation Canes Venatici. NASA says Charles Messier found it in 1764.',
-          'ESA/Hubble titled its picture of it “Blue rejuvenation”.',
+          'Messier 3 is a globular cluster in Canes Venatici, 34,000 light years away. NASA and ESA/Hubble agree on that distance, on about half a million stars (NASA says over 500,000) and on an age of eight billion years. Both call it one of the largest and brightest globular clusters known.',
+          'Charles Messier found it in 1764, the first object in his catalogue that he discovered himself, and took it for a nebula with no stars in it. William Herschel resolved its individual stars in 1784.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'No other known cluster holds as many variable stars: at least 274, according to NASA, and ESA says 274 is the highest number found in any globular cluster. At least 170 of them are RR Lyrae stars. Their pulsation period is tied to how bright they really are, so astronomers use them as distance markers.',
+          'ESA also explains blue stragglers, which look younger than their neighbours because they are bluer and more luminous, and suggests a star can gain mass, for example from a companion, and turn bluer.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 6.2. It shows in binoculars, and NASA suggests June as the best month.',
         ],
       },
     ],
@@ -846,8 +957,20 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'What it is',
         paras: [
-          'Messier 4 is a globular cluster in the constellation Scorpius. NASA says the Swiss astronomer Jean-Philippe Loys de Chéseaux found it in 1746.',
-          'ESA/Hubble titled its picture of it “Globular Star Cluster M4”.',
+          'Messier 4 is a globular cluster in Scorpius and, by NASA’s figure, the closest one to Earth, at 5,500 light years. ESA/Hubble’s page gives 7,000, so the sources differ. NASA counts more than 100,000 stars, while ESA’s caption says several hundred thousand. Jean-Philippe Loys de Chéseaux, a Swiss astronomer, found it in 1746.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'NASA estimates its age at around 13 billion years, and says astronomers can use clusters like it to estimate the age of the universe. NASA says it should hold up to 40,000 white dwarfs. Hubble’s observations of them took nearly eight days of exposure spread over 67 days, and the faintest are less than a billionth as bright as the faintest stars the naked eye can see.',
+          'Hubble helped find a planet in the cluster in July 2003, PSR B1620-26 b, 2.5 times the mass of Jupiter. It orbits a pair made of a white dwarf and a pulsar. ESA adds that the cluster may hold an unseen black hole of up to 800 solar masses at its core.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 5.9. NASA says it is fairly easy to find in a small telescope, close to the orange-red star Antares, and best spotted in July.',
         ],
       },
     ],
@@ -881,8 +1004,20 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'What it is',
         paras: [
-          'Messier 5 is a globular cluster in the constellation Serpens. NASA says the German astronomer Gottfried Kirch found it in 1702.',
-          'ESA/Hubble titled its picture of it “Breathing new life into an old cluster”.',
+          'Messier 5 is a globular cluster in Serpens, about 25,000 light years away; NASA and ESA/Hubble agree on that. The German astronomer Gottfried Kirch found it in 1702. NASA’s Hubble caption says the composite picture shows more than 100,000 stars, while ESA says such clusters can hold up to a few million.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'It is one of the oldest globular clusters in the Milky Way, with most of its stars formed more than 12 billion years ago. The most massive stars used up their fuel in under a million years, which leaves old, low-mass red giants and blue horizontal-branch stars.',
+          'Among them are blue stragglers. NASA says they come from collisions between stars or other stellar interactions, and ESA from collisions or from mass passing between the stars of a binary. The close-up covers about 20 light years near the core.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 6.7. It looks like a patch of light in binoculars, and NASA suggests June.',
         ],
       },
     ],
@@ -916,8 +1051,21 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'What it is',
         paras: [
-          'Messier 15 is a globular cluster in the constellation Pegasus. NASA says Jean-Dominique Maraldi found it in 1746.',
-          'ESA/Hubble titled its picture of it “New Hubble image of star cluster Messier 15”.',
+          'Messier 15 is a globular cluster in Pegasus, about 35,000 light years away. Jean-Dominique Maraldi found it in 1746 while hunting for comets. It is one of the densest globular clusters known, with most of its mass in the core.',
+          'NASA and ESA/Hubble give its age as around 12 billion years.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'It was the first globular cluster known to hold a planetary nebula, Pease 1, which Francis G. Pease detected in 1928. Only four are known in globular clusters.',
+          'NASA says a black hole thought to exist at its centre is about 4,000 times the mass of the Sun, and ESA says it has been found to have a rare type of black hole. Stellar black holes are about 10 solar masses and supermassive ones can reach billions.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 6.2. It shows in binoculars, and NASA suggests September.',
         ],
       },
     ],
@@ -952,8 +1100,20 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'What it is',
         paras: [
-          'Messier 22 is a globular cluster in the constellation Sagittarius. NASA says the German astronomer Abraham Ihle found it in 1665.',
-          'ESA/Hubble titled its picture of it “The crammed centre of Messier 22”.',
+          'Messier 22 is a globular cluster in Sagittarius, 10,000 light years away and one of the closest to Earth among the roughly 150 in the Milky Way. NASA gives its width as about 70 light years, and says it looks as large as the full Moon in the sky. The German amateur Abraham Ihle found it in August 1665 while searching for Saturn.',
+          'Globular clusters are typically 12 to 13 billion years old. Dust and gas in between us dim its starlight.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'NASA says it hosts two stellar-mass black holes and six objects of planet size that do not orbit a star. It is also one of the few clusters with a planetary nebula; NASA says four are known in globular clusters, while ESA/Hubble says only three.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 5.1. It can be seen with the naked eye in ideal conditions, and NASA suggests August.',
         ],
       },
     ],
@@ -987,8 +1147,20 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'What it is',
         paras: [
-          'The Sunflower Galaxy, Messier 63, is a spiral galaxy in the constellation Canes Venatici. NASA says Pierre Méchain found it in 1779.',
-          'ESA/Hubble titled its picture of it “A galactic sunflower”.',
+          'The Sunflower Galaxy, Messier 63, is a flocculent spiral, which means a spiral without well-defined arms, in Canes Venatici. NASA gives its distance as about 27 million light years. ESA/Hubble’s text agrees but its data table says 35 million, so the sources differ. It belongs to the M51 Group, named after the Whirlpool Galaxy.',
+          'Pierre Méchain found it in 1779, one of 24 objects he contributed to Messier’s catalogue. It became Messier’s 63rd entry, published in 1781.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'Its arms look bright because of recently formed blue-white giant stars, and show more clearly in infrared. NASA says astronomers study flocculent spirals because what drives star formation in them is unclear. ESA describes the arms winding around a yellow core.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 9.3. It looks like a faint patch in small telescopes, and NASA suggests May.',
         ],
       },
     ],
@@ -1022,9 +1194,20 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'What it is',
         paras: [
-          'The Southern Pinwheel, Messier 83, is a spiral galaxy in the constellation Hydra. NASA says Nicolas Louis de Lacaille found it in 1752.',
-          'The picture is a close-up of the stars near the core of the galaxy.',
-          'ESA/Hubble titled its picture of it “Hubble Wide Field Camera 3 image details star birth in galaxy M83”.',
+          'The Southern Pinwheel, Messier 83, is a spiral galaxy in Hydra, about 15 million light years away. The French astronomer Nicolas Louis de Lacaille found it in 1752. ESA/Hubble says it is about two times closer than the Whirlpool Galaxy.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'It is forming stars faster than the Milky Way, especially in its nucleus, and ESA says a bar across the core may drive most of that. Hubble’s mosaic shows hundreds of thousands of stars, thousands of star clusters and many supernova remnants. NASA says bubbles from nearly 300 supernovae, where ESA counts about 60 remnants, which it says is five times more than were known before, so the two may not be counting the same thing.',
+          'The young clusters are only a few million years old. Their ultraviolet light makes the surrounding hydrogen glow, pinkish in NASA’s words and reddish in ESA’s, and their winds clear the gas to reveal blue clusters of about 1 to 10 million years.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 7.5. NASA calls it one of the brightest spiral galaxies in the night sky, within reach of binoculars, and suggests June.',
         ],
       },
     ],
@@ -1058,8 +1241,20 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'What it is',
         paras: [
-          'Messier 94 is a spiral galaxy in the constellation Canes Venatici. NASA says Pierre Méchain found it in 1781, and that it is also catalogued as NGC 4736.',
-          'ESA/Hubble titled its picture of it “Starburst galaxy Messier 94”.',
+          'Messier 94, also catalogued as NGC 4736, is a spiral galaxy in Canes Venatici, 16 million light years away by NASA’s figure; ESA/Hubble’s table says 15 million. Pierre Méchain found it in 1781.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'Two faint spiral arms beyond the core were found recently, which roughly tripled the diameter once believed to be about 30,000 light years. NASA also notes that it is deficient in dark matter compared with other galaxies, and that astronomers do not know why.',
+          'A bright ring of rapid star formation, a starburst ring, circles the core. A pressure wave from the centre likely compresses gas and dust there into denser clouds where stars form.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 9.0. A small telescope shows it, and NASA suggests May.',
         ],
       },
     ],
@@ -1093,8 +1288,20 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'What it is',
         paras: [
-          'Messier 100 is a spiral galaxy in the constellation Coma Berenices. NASA says Pierre Méchain found it in 1781.',
-          'ESA/Hubble titled its picture of it “Core of Messier 100 in super high res”.',
+          'Messier 100 is a grand-design spiral galaxy in Coma Berenices, with prominent arms swirling around its nucleus. NASA gives its distance as 56 million light years, measured from Cepheid stars; ESA/Hubble says about 50 million, so the sources differ. It belongs to the Virgo cluster, which NASA says holds about 2,500 galaxies. Pierre Méchain found it in 1781.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'Hubble found Cepheid variable stars in its arms. Their pulsation period sets their real brightness, which gives the distance. NASA credits Wendy L. Freedman and colleagues with the observations. ESA says the galaxy became famous in the early 1990s from before-and-after pictures of Hubble’s repair.',
+          'It has an active nucleus, a supermassive black hole swallowing material. Its arms host several small black holes, including the youngest ever observed in our cosmic neighbourhood, from a supernova seen in 1979.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 10.1. Small telescopes show a faint patch. NASA suggests May.',
         ],
       },
     ],
@@ -1128,8 +1335,20 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'What it is',
         paras: [
-          'Messier 10 is a globular cluster in the constellation Ophiuchus. NASA says Charles Messier found it in 1764.',
-          'ESA/Hubble titled its picture of it “Globular cluster M 10”.',
+          'Messier 10 is a globular cluster in Ophiuchus, about 15,000 light years away. ESA/Hubble says it is about 80 light years across, roughly two-thirds the size of the Moon in the sky, with very diffuse outer regions and a core too dim to see with the naked eye.',
+          'NASA says Charles Messier found it in 1764. ESA says he described it in the first edition of his catalogue, published in 1774, which is the catalogue date rather than a discovery year.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'NASA picks out its large population of blue stragglers, stars that look younger than those around them. NASA says they arise from collisions between stars or other stellar interactions, and the cluster’s stars are thought to have formed together. NASA’s ultraviolet image comes from an archive programme on globular clusters, and ESA’s visible and infrared picture shows the brightest central region, about 13 light years across, from a Hubble survey of Milky Way globulars.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 6.4. It shows in binoculars, and NASA suggests July.',
         ],
       },
     ],
@@ -1163,8 +1382,20 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'What it is',
         paras: [
-          'Messier 12 is a globular cluster in the constellation Ophiuchus. NASA says Charles Messier found it in 1764.',
-          'ESA/Hubble titled its picture of it “Cluster’s deceptive serenity hides violent past”.',
+          'Messier 12 is a globular cluster in Ophiuchus, about 23,000 light years away. Charles Messier found it in 1764. ESA/Hubble puts the total at about 200,000 stars.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'It looks calm, but ESA says the picture hides a violent past. Measurements with the Very Large Telescope covered more than 16,000 of its stars and found far fewer low-mass stars than expected. NASA says astronomers suspect that gravity stripped away up to a million low-mass stars as the cluster passed through denser parts of the Milky Way.',
+          'It is also loose for a globular cluster, yet it hosts many X-ray binaries, which is unexpected. NASA says material can pass from one star to its companion, producing X-rays, while ESA says such binaries form from very close encounters between stars in crowded regions.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 7.7. It shows in binoculars, and NASA suggests July.',
         ],
       },
     ],
@@ -1198,8 +1429,20 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'What it is',
         paras: [
-          'Messier 30 is a globular cluster in the constellation Capricornus. NASA says Charles Messier found it in 1764.',
-          'ESA/Hubble titled its picture of it “Lessons from a stellar instructor”.',
+          'Messier 30 is a globular cluster in Capricornus, about 27,500 light years away by NASA’s figure and ESA/Hubble’s newer page; an older ESA page says 28,000. Charles Messier found it in 1764, and it is also catalogued as NGC 7099. ESA/Hubble’s 2009 release on this cluster says it is about 90 light years across, holds several hundred thousand stars and formed 13 billion years ago.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'Hubble data from the Wide Field and Planetary Camera 2 identified two kinds of blue stragglers in it, made by near head-on collisions and by mass passing between binary stars. ESA adds that M30 and many other globulars orbit opposite to the spin of the galaxy, so they may have been captured.',
+          'A Hubble survey reached stars down to about 20 per cent of the Sun’s mass, and a 15-year programme tracked their movement.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 7.7. It shows in binoculars, and NASA suggests October.',
         ],
       },
     ],
@@ -1212,6 +1455,7 @@ export const DEEP_SKY: DeepSky[] = [
     sources: [
       { label: 'NASA, Hubble Messier catalog: M30', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-30/' },
       { label: 'ESA/Hubble, potm2610a: Lessons from a stellar instructor', url: 'https://esahubble.org/images/potm2610a/' },
+      { label: 'ESA/Hubble, heic0918a: Messier 30 release of 2009', url: 'https://esahubble.org/images/heic0918a/' },
     ],
   },
   {
@@ -1233,8 +1477,20 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'What it is',
         paras: [
-          'Messier 62 is a globular cluster in the constellation Ophiuchus. NASA says Charles Messier found it in 1771.',
-          'ESA/Hubble titled its picture of it “Comet or cluster?”.',
+          'Messier 62 is a globular cluster in Ophiuchus, about 22,200 light years away by NASA’s figure (ESA/Hubble says 22,000), found by Charles Messier in 1771. NASA says its core holds about 150,000 stars, and ESA says its dense core has a mass of nearly a million Suns. It is almost 12 billion years old.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'It is one of the most irregularly shaped globular clusters in the galaxy. NASA says it is likely subject to tidal forces that displace many stars towards the southeast, and ESA describes a comet-like shape with a bright head and an extended tail. It also lies near the galactic centre.',
+          'In 2013 a stellar-mass black hole was found in it. ESA calls it the first found in a Milky Way globular cluster, where NASA says one of the first. NASA adds that Chandra data show many X-ray binaries, likely formed in close stellar encounters.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 6.6. NASA says it is easy to find using Antares, a hazy patch in binoculars, with a telescope of 8 inches or larger needed to resolve more stars. It suggests July.',
         ],
       },
     ],
@@ -1268,8 +1524,19 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'What it is',
         paras: [
-          'Messier 92 is a globular cluster in the constellation Hercules. NASA says the German astronomer Johann Elert Bode found it in 1777.',
-          'ESA/Hubble titled its picture of it “All that glitters”.',
+          'Messier 92 is a globular cluster in Hercules, one of the brightest in the Milky Way. NASA gives its distance as 27,000 light years and ESA/Hubble’s table says 25,000. Johann Elert Bode found it in 1777. It holds roughly 330,000 stars.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'It is among the oldest clusters in the Milky Way, with an age almost the same as the Universe’s. It is mostly hydrogen and helium with only traces of other elements. ESA calls it an Oosterhoff type II cluster. NASA says studying the composition of globulars like this helps astronomers estimate their age.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 6.3. It is visible to the naked eye from a dark site in good conditions, and NASA suggests July.',
         ],
       },
     ],
@@ -1303,8 +1570,19 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'What it is',
         paras: [
-          'Messier 74 is a spiral galaxy in the constellation Pisces. NASA says Charles Messier’s observing assistant, the French astronomer Pierre Méchain, found it in 1780.',
-          'ESA/Hubble titled its picture of it “Hubble Gazes into M74”.',
+          'Messier 74, which ESA/Hubble also calls the Phantom Galaxy, is a face-on spiral in Pisces about 32 million light years away. Pierre Méchain, Messier’s observing assistant, found it in 1780. It is a grand-design spiral, with symmetrical arms traced by dust lanes.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'Pink patches along the arms are H II regions, where hydrogen glows from the ultraviolet light of young hot stars. ESA says the observations are part of research on how spirals like this one grew, including dating star clusters and mapping dust lanes. It was also one of the first targets of the James Webb Space Telescope.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 10.0, but its light is spread thinly, and NASA calls it one of the harder Messier objects to see through small telescopes. It suggests November.',
         ],
       },
     ],
@@ -1338,8 +1616,19 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'What it is',
         paras: [
-          'Messier 66 is a spiral galaxy in the constellation Leo. NASA says Charles Messier discovered it in 1780.',
-          'ESA/Hubble titled its picture of it “Hubble snaps heavyweight of the Leo Triplet”.',
+          'Messier 66 is a spiral galaxy in Leo, 35 million light years away by NASA’s figure. ESA/Hubble calls it the largest member of the Leo Triplet and gives about 100,000 light years across. Charles Messier found it in 1780 with its neighbour M65. The third member of the Triplet, NGC 3628, was found by William Herschel in 1784.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'Its arms are asymmetric and its core looks off-centre. NASA and ESA both put this down, probably, to the gravitational pull of the other two galaxies in the Triplet. The ESA picture was made from near-infrared, green and hydrogen-glow filters (814W, 555W and H-alpha).',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 8.9. A small telescope shows it, and NASA suggests April.',
         ],
       },
     ],
@@ -1373,8 +1662,19 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'What it is',
         paras: [
-          'Messier 77 is a spiral galaxy in the constellation Cetus. NASA says the French astronomer Pierre Méchain first identified it, as a nebula, in 1780.',
-          'ESA/Hubble titled its picture of it “The squid and the whale”.',
+          'Messier 77, which ESA/Hubble calls the Squid Galaxy, is a spiral in Cetus, 45 million light years away. NASA lists it among the largest galaxies in the Messier catalogue. Pierre Méchain identified it in 1780. Early astronomers took it for a spiral nebula or a star cluster, and ESA notes that Méchain and Messier were both comet hunters. ESA says the name comes from filaments curling round the disc like squid tentacles.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'It is a Seyfert galaxy, with an intensely active core that is very bright in X-rays and ultraviolet. NASA says the brightness of the core in Hubble’s ultraviolet image fluctuates, which points to a hidden energy source, most likely a supermassive black hole. The visible and infrared view shows pockets of star formation along the arms and dust lanes around the core.',
+        ],
+      },
+      {
+        title: 'Seeing it',
+        paras: [
+          'Its apparent magnitude is 9.6. A small telescope shows it, and NASA suggests December.',
         ],
       },
     ],
