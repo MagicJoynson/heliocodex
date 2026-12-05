@@ -143,7 +143,7 @@ export const EPISODES: Episode[] = [
     chapters: [
       { title: 'A planet found with sums', paras: [
         'NASA says Neptune was the first planet located using math. NASA says it was located through mathematical predictions rather than through observations of the sky.',
-        'NASA’s timeline dates this to 1846, when the number of known planets rose to eight. NASA adds that Neptune’s largest moon, Triton, was found the same year, by the English merchant and astronomer William Lassell on 10 October 1846, 17 days after a Berlin observatory discovered Neptune.',
+        'NASA’s timeline dates this to 1846, when the number of known planets rose to eight. NASA adds that Neptune’s largest moon, Triton, was found the same year. The English brewer and astronomer William Lassell found it on 10 October 1846, 17 days after a Berlin observatory discovered Neptune.',
       ] },
       { title: 'Seen before', paras: [
         'NASA’s timeline notes that in 1612 Galileo recorded Neptune as a fixed star, without knowing what it was.',

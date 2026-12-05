@@ -149,7 +149,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
         'The largest dark region, Galileo Regio, is about 3,200 km across. Its craters have softened over billions of years, because ice at Ganymede’s temperatures slowly flows.',
       ] },
       { title: 'What it is made of', paras: [
-        'Ganymede is the largest moon in the Solar System, 5,268 km across. It is wider than the planet Mercury, though it has less than half Mercury’s mass, because it is roughly half ice. Inside are layers: an iron core, a rocky mantle, and thick ice on top.',
+        'Ganymede is the largest moon in the Solar System, 5,262 km across. It is wider than the planet Mercury, though it has less than half Mercury’s mass, because it is roughly half ice. Inside are layers: an iron core, a rocky mantle, and thick ice on top.',
         'It is the only moon known to make its own magnetic field, found by the Galileo spacecraft in 1996. The field is strong enough to make auroras, glowing bands of light round its poles.',
         'Those auroras gave away an ocean. In 2015 a team using the Hubble Space Telescope watched them rock back and forth as Jupiter’s own field swept past. They rocked less than they should have, as if something inside was pushing back. A deep layer of salty water, conducting electricity, would do exactly that. It probably holds more water than all the Earth’s oceans.',
       ] },
@@ -1371,7 +1371,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     ],
   },
   sedna: {
-    lead: 'A small, very red world on a path so long that it takes about 11,400 years to go round the Sun once.',
+    lead: 'A small, very red world on a path so long that it takes about 12,700 years to go round the Sun once.',
     chapters: [
       { title: 'What it looks like', paras: [
         'No spacecraft has been near it, and it is too small and far away to show anything but a dot. Sedna is about 1,000 km across. It is among the reddest things in the Solar System.',

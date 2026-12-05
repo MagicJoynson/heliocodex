@@ -28,7 +28,7 @@ facts:
     about: [haumea]
     source: { label: "NASA, Haumea", url: "https://science.nasa.gov/dwarf-planets/haumea/" }
   - id: sedna-orbit
-    text: "Sedna never comes nearer the Sun than 76 au, well over twice Neptune's distance, and swings out to about 1,000 au. One orbit takes more than 11,000 years."
+    text: "Sedna never comes nearer the Sun than 76 au, well over twice Neptune's distance, and swings out to about 1,000 au. One orbit takes about 12,700 years."
     about: [sedna]
     source: { label: "NASA/JPL Small-Body Database", url: "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=90377" }
   - id: halley-return

@@ -27,7 +27,7 @@ Some gases in the air work like a blanket. They let sunshine in and stop some of
 Venus has a blanket that is far too thick. Mars has almost none. The Earth's is just thick enough to keep the oceans from freezing.
 
 <figure class="photo">
-  <img src="/img/learn/charts/three-planets-temperature.svg" alt="A temperature scale from cold blue to hot red with Mars at minus 65 degrees, Earth at 15 and Venus at 464, beyond the mark where lead melts." width="800" height="430" loading="lazy" />
+  <img src="/img/learn/charts/three-planets-temperature.svg" alt="A temperature scale from cold blue to hot red with Mars at minus 59 degrees, Earth at 15 and Venus at 464, beyond the mark where lead melts." width="800" height="430" loading="lazy" />
   <figcaption><b>A chart.</b> The average temperature at the ground on each planet, in degrees Celsius. Figures from NASA.</figcaption>
 </figure>
 

@@ -42,7 +42,7 @@ There is a trick that goes with this. The night cells are thickest away from the
 | Venus | The brightest thing in the night sky after the Moon. |
 | Mars, Jupiter and Saturn | Bright and steady. Planets twinkle less than stars because each is a tiny disc and not a point. |
 | The Plough and Cassiopeia | In the north, and from Britain they never set. |
-| Sirius | The brightest star in the night sky, 8.5 light years away. |
+| Sirius | The brightest star in the night sky, 8.6 light years away. |
 | The Pleiades | A cluster of more than a thousand stars, of which the eye shows six or seven. |
 | The Milky Way | A faint grey band, from a dark place. |
 | The Andromeda Galaxy | A faint smudge, 2.5 million light years away, from a dark place. |

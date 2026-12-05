@@ -19,7 +19,7 @@ const p = phys(body.slug) as Record<string, number> | undefined;
 const e = (facts.planets as any)[body.slug]?.elements;
 
 const strip = isSun
-  ? [['Radius', '695,700 km'], ['Surface', '5,772 K'], ['Age', '~4.6 billion years'], ['Light to Earth', '8 min 20 s']]
+  ? [['Radius', '695,700 km'], ['Surface', '5,772 K'], ['Age', '~4.6 billion years'], ['Light to Earth', '8 min 19 s']]
   : [
       ['Distance', `${fmt(e.a_au, 3)} au`],
       ['Radius', `${fmt(p!.radius_mean_km)} km`],

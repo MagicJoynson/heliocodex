@@ -51,7 +51,7 @@ A second of arc is one 3,600th of a degree. The same sum shows why no telescope 
 
 **What the air lets through.** The air is clear to visible light and to radio waves, and to very little else. It blocks nearly all ultraviolet, X-rays and gamma rays, which is fortunate for living things, and most infrared. Telescopes for those kinds of light have to go into space, or at least to the driest mountain tops.
 
-Infrared brings one more problem. Anything warm glows in infrared, including a telescope. Webb therefore sits behind a sunshield the size of a tennis court and is kept at about 230 degrees below freezing, so that its own glow does not drown out what it is looking at.
+Infrared brings one more problem. Anything warm glows in infrared, including a telescope. Webb therefore sits behind a sunshield the size of a tennis court and is kept colder than 223 degrees below freezing, so that its own glow does not drown out what it is looking at.
 
 **From the eye to the chip.** Until the 1800s the only detector was the eye, which keeps no record and cannot add up light. Photographic plates could, but they caught only a few per cent of the light that fell on them. The electronic chips used since the 1980s catch most of it. Swapping plates for chips did as much for old telescopes as doubling their width would have done.
 

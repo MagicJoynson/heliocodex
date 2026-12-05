@@ -69,7 +69,7 @@ export const SCOPES: Scope[] = [
       { key: 'size', label: 'Main mirror', value: '6.5', unit: 'm across', note: 'Eighteen hexagonal pieces of beryllium coated with gold, each 1.32 metres across, flat side to flat side.' },
       { key: 'distance', label: 'Orbit', value: '1.5 million', unit: 'km from Earth', note: 'It circles the Sun at the second Lagrange point, L2, taking about six months to go round once. NASA gives 24 January 2022 as its arrival there.' },
       { key: 'seen', label: 'Status', value: 'Active mission', note: 'NASA’s Webb page lists it as an active mission, with a feature story dated 23 November 2026. NASA’s fact sheet, updated 20 November 2026, gives a mission duration of 5 to 10 years.' },
-      { key: 'type', label: 'Sees', value: 'Infrared', note: 'Wavelengths from 0.6 to 28.5 microns, which is from red light to deep infrared. It works below 50 kelvin, about minus 370 degrees Fahrenheit.' },
+      { key: 'type', label: 'Sees', value: 'Infrared', note: 'Wavelengths from 0.6 to 28.5 microns, which is from orange light to deep infrared. It works below 50 kelvin, about minus 370 degrees Fahrenheit.' },
     ],
     picture: {
       src: '/img/learn/webb-mirror-goddard-2017.jpg', width: 1100, height: 1100,

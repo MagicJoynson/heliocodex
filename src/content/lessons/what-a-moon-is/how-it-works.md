@@ -34,7 +34,7 @@ Triton, Neptune's one large moon, goes round backwards. No moon can form that wa
 
 Mars's two moons are tiny. Phobos is so close in that it creeps 1.8 metres nearer to Mars every century. In about 50 million years it will either hit the planet or be pulled apart into a ring.
 
-**How far a planet can reach.** A planet can only hold a moon inside the region where its own pull beats the Sun's. Astronomers call it the Hill sphere. Saturn's reaches about 65 million km, and its outermost moons range as far as 40 million km from it. Mercury and Venus are so close to the Sun that their regions are small, and nothing has stayed.
+**How far a planet can reach.** A planet can only hold a moon inside the region where its own pull beats the Sun's. Astronomers call it the Hill sphere. Saturn's reaches about 65 million km, and its outermost moons range as far as 27 million km from it. Mercury and Venus are so close to the Sun that their regions are small, and nothing has stayed.
 
 **Why the giants have so many.** The size of that region depends on the planet's mass and its distance from the Sun. Worked out from NASA's masses and distances, the Earth's reaches about 1.5 million km, four times as far as the Moon. Jupiter's reaches about 53 million km and Saturn's about 65 million. The giants swept a far larger volume of space, at a time when there was far more loose material about, and kept some of what came by.
 
@@ -49,7 +49,7 @@ Mars's two moons are tiny. Phobos is so close in that it creeps 1.8 metres neare
 
 The shares are sums from NASA's widths. A moon and its planet really circle a balance point between them. For the Earth and Moon that point is 4,670 km from the Earth's centre, which is still inside the Earth, so it is fair to say the Moon goes round us. For Pluto and Charon the balance point lies in open space between them. Each circles it, and some astronomers call the pair a double world.
 
-**Bigger than a planet, but lighter.** Ganymede is 5,268 km across and Titan 5,150 km. Mercury is only 4,879 km. Yet Mercury has more than twice the mass of Ganymede. Mercury is rock and iron, and the two big moons are about half ice.
+**Bigger than a planet, but lighter.** Ganymede is 5,262 km across and Titan 5,150 km. Mercury is only 4,879 km. Yet Mercury has more than twice the mass of Ganymede. Mercury is rock and iron, and the two big moons are about half ice.
 
 **How new moons are found.** The moons still being found are a few kilometres across and hundreds of millions of kilometres away, far too faint to show in one picture. Astronomers take dozens of long exposures of the sky round a planet over several hours. A computer then slides the pictures over one another at every speed and direction a moon might be moving, and adds them up. If a moon is there, its light piles up into a dot. The candidate has to be followed for a year or more before its orbit is certain and it is added to the list. In March 2025 a single announcement added 128 moons to Saturn's count.
 

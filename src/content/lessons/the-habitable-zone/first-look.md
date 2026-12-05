@@ -3,7 +3,7 @@ sources:
   - { label: "Kopparapu and others 2013, Habitable zones around main-sequence stars: new estimates", url: "https://arxiv.org/abs/1301.6674" }
   - { label: "NASA NSSDC, Venus fact sheet (464 °C, surface pressure 92 bar)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html" }
   - { label: "NASA, Venus facts", url: "https://science.nasa.gov/venus/venus-facts/" }
-  - { label: "NASA NSSDC, Mars fact sheet (average temperature about -65 °C)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html" }
+  - { label: "NASA NSSDC, Mars fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html" }
   - { label: "NASA, Mars facts", url: "https://science.nasa.gov/mars/facts/" }
   - { label: "NASA, Earth facts", url: "https://science.nasa.gov/earth/facts/" }
   - { label: "NASA, Enceladus", url: "https://science.nasa.gov/saturn/moons/enceladus/" }
@@ -12,7 +12,7 @@ Life as we know it needs liquid water. Too near a star, water boils away. Too fa
 
 Venus is well inside the inner edge, and it shows what happens there. It is nearly the same size as the Earth and may once have had water. Now its surface is at about 464 °C, hot enough to melt lead, under air 92 times as heavy as ours. The white in this picture is the top of its clouds.
 
-Mars is inside the zone, and it is a frozen desert. It averages about −65 °C. The zone only says a planet could hold water if it had enough air to keep warm, and Mars has almost none: less than a hundredth of the Earth's. Being in the zone is not enough.
+Mars is inside the zone, and it is a frozen desert. It averages about −59 °C. The zone only says a planet could hold water if it had enough air to keep warm, and Mars has almost none: less than a hundredth of the Earth's. Being in the zone is not enough.
 
 The Earth sits only just inside the inner edge, by that estimate. And its place is not the whole reason it is comfortable. With no blanket of air at all, the Earth would average about −18 °C and the seas would freeze. The air adds about 33 degrees. A planet's own air matters as much as where it is.
 

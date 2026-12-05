@@ -14,7 +14,7 @@ facts:
     basis: worked-out
     source: { label: "NASA/JPL, planetary satellite mean elements", url: "https://ssd.jpl.nasa.gov/sats/elem/" }
   - id: moons-furthest
-    text: "The most distant moon known is a small body called S/2021 N 1. It circles Neptune about 50 million km out, a third of the distance from the Earth to the Sun, and takes 27 years to go round once."
+    text: "The most distant moon known is a small body called S/2021 N 1. It circles Neptune about 50 million km out, a third of the distance from the Earth to the Sun, and takes about 28 years to go round once."
     about: [neptune]
     source: { label: "NASA/JPL, planetary satellite mean elements", url: "https://ssd.jpl.nasa.gov/sats/elem/" }
   - id: galilean-discovery

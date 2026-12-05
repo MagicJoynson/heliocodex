@@ -69,7 +69,7 @@ function prov(world: string, key: Cell['key']): Prov | undefined {
       return { ...base, measure: 'Sidereal orbit period', frame: 'One full turn round the Sun against the fixed stars', kind: 'Fitted to observations', also: world === 'earth' ? 'Tropical year, the cycle of the seasons: 365.242 days' : undefined };
     case 'day': {
       const spin = world === 'sun' ? 609.12 : ph!.rotation_hours;
-      return { ...base, measure: world === 'sun' ? 'Rotation period: it varies with latitude, shorter at the equator (about 25 days) and longer near the poles (about 35)' : giant ? 'Length of day, from the rotation period' : 'Length of day, sunrise to sunrise', frame: SPIN_FRAME[world], kind: world === 'sun' ? 'Observationally derived: timed from features that move with the visible surface' : 'Observationally derived: from timing the planet’s turn', also: `Sidereal rotation period ${Math.abs(spin)} hours${spin < 0 ? ', backwards' : ''}${world === 'sun' ? ' (25.4 days), the value NASA adopts for 16 degrees of latitude' : ''}` };
+      return { ...base, measure: world === 'sun' ? 'Rotation period: it varies with latitude, shorter at the equator (about 25 days) and longer near the poles (about 36)' : giant ? 'Length of day, from the rotation period' : 'Length of day, sunrise to sunrise', frame: SPIN_FRAME[world], kind: world === 'sun' ? 'Observationally derived: timed from features that move with the visible surface' : 'Observationally derived: from timing the planet’s turn', also: `Sidereal rotation period ${Math.abs(spin)} hours${spin < 0 ? ', backwards' : ''}${world === 'sun' ? ' (25.4 days), the value NASA adopts for 16 degrees of latitude' : ''}` };
     }
     case 'density':
       return { ...base, measure: 'Mean density', kind: 'Worked out: mass divided by volume, so it carries the errors of both' };
@@ -94,7 +94,7 @@ function planetCellsRaw(world: string): Cell[] {
       { key: 'size', label: 'Size', value: '1,391,400', unit: 'km across', note: '109 times the Earth’s width.' },
       { key: 'temperature', label: `Temperature, ${t.kind}`, value: t.value, note: t.note },
       { key: 'mass', label: 'Mass', value: sci(1.989e30), unit: 'kg', note: '333,000 times the Earth’s, and 99.8 per cent of everything that goes round it.' },
-      { key: 'day', label: 'Turns once in', value: 'About 25', unit: 'days', note: 'At its equator. Near the poles it takes about 35, because it is not solid.' },
+      { key: 'day', label: 'Turns once in', value: 'About 25', unit: 'days', note: 'At its equator. Near the poles it takes about 36, because it is not solid.' },
       { key: 'density', label: 'Density', value: '1.41', unit: 'times water', note: 'Hot gas, packed tightest at the centre.' },
     ];
   }

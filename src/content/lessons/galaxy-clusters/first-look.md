@@ -5,7 +5,7 @@ sources:
   - { label: "Chandra X-ray Observatory, 1E 0657-56: the Bullet Cluster (2006)", url: "https://chandra.harvard.edu/photo/2006/1e0657/" }
   - { label: "ESA/Hubble, The last of the Frontier Fields: Abell 370 (2017)", url: "https://esahubble.org/images/heic1711a/" }
 ---
-Nearly every smudge in this photograph is a whole galaxy. They belong to the Coma Cluster, about 300 million light years away, which holds thousands of them. Most are smooth yellow ovals full of old stars. Gravity holds them all together, and they swarm round one another like bees.
+Nearly every smudge in this photograph is a whole galaxy. They belong to the Coma Cluster, about 300 million light years away, which holds more than a thousand of them. Most are smooth yellow ovals full of old stars. Gravity holds them all together, and they swarm round one another like bees.
 
 A cluster is the largest thing gravity holds together. The Coma Cluster is more than 20 million light years across. Our whole galaxy, a hundred thousand light years wide, is a dot beside it: you could lay 200 Milky Ways side by side from one edge of the cluster to the other.
 
