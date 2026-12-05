@@ -3207,6 +3207,1212 @@ export const DEEP_SKY: DeepSky[] = [
       { label: 'ESA/Hubble, potw1751a: A snowstorm of stars', url: 'https://esahubble.org/images/potw1751a/' },
     ],
   },
+  {
+    id: 'messier-18',
+    name: 'Messier 18',
+    kind: 'Open cluster',
+    summary: 'Messier 18 is a small, thinly populated open cluster in Sagittarius, about 5,000 light years away and only around 30 million years old.',
+    lead: 'A sparse young cluster with fewer than two dozen stars.',
+    constellation: 'Sagittarius',
+    m: 18,
+    ly: 5000,
+    also: 'M18 Messier 18 NGC 6613 open cluster Sagittarius',
+    cells: [
+      { key: 'distance', value: 'About 5,000', unit: 'light years' },
+      { key: 'type', value: 'Open cluster', note: 'A group of stars in the same part of the sky, loosely bound together.' },
+      { key: 'seen', label: 'Age', value: 'About 30 million', unit: 'years', note: 'Young for a cluster. The Sun is about 4.6 billion years old.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 18 (NGC 6613) is an open cluster in the constellation Sagittarius, about 5,000 light years from us. It has fewer than two dozen member stars spread over a wide area, so astronomers call it a poor cluster. It is young, only around 30 million years old.',
+        ],
+      },
+      {
+        title: 'The picture',
+        paras: [
+          'The colours are close to true. The exposures were made in June 1996 through blue, visual and red filters with the Burrell Schmidt telescope of Case Western Reserve University, on Kitt Peak near Tucson in Arizona. It was taken at Kitt Peak, near Tucson, in Arizona, as a student project of the National Science Foundation’s Research Experiences for Undergraduates programme. The field is 22 arcminutes wide.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m18-noirlab.jpg', width: 1100, height: 1100,
+      alt: 'A sparse scatter of white and blue-white stars of different brightness on a dark background, with no obvious centre.',
+      caption: '<b>A photograph.</b> Messier 18, from a ground-based telescope, reduced in size. Credit: Hillary Mathis, REU program/NOIRLab/NSF/AURA. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NOIRLab, image noao-m18: M18', url: 'https://noirlab.edu/public/images/noao-m18/' },
+    ],
+  },
+  {
+    id: 'messier-19',
+    name: 'Messier 19',
+    kind: 'Globular cluster',
+    summary: 'Messier 19 is a globular cluster in Ophiuchus, over 28,000 light years away and one of the Messier globulars nearest the centre of the Milky Way.',
+    lead: 'An elongated globular cluster that lies beyond the galactic centre.',
+    constellation: 'Ophiuchus',
+    m: 19,
+    ly: 28000,
+    also: 'M19 Messier 19 NGC 6273 globular cluster Ophiuchus',
+    cells: [
+      { key: 'distance', value: 'Over 28,000', unit: 'light years' },
+      { key: 'size', value: 'About 65', unit: 'light years across', note: 'Along its long axis. It is one of the most elongated globular clusters.' },
+      { key: 'type', value: 'Globular cluster', note: 'One of the oldest, densest and most populous kinds of star cluster in the Milky Way.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 19 (NGC 6273) is a globular cluster in Ophiuchus, about nine degrees north of the plane of the Milky Way. It lies a little to the west of the direction of the galactic centre, but on the far side of it. That puts it over 28,000 light years from us and a little over 5,000 light years from the centre, one of the closest Messier globulars to it.',
+          'It is moving away from us at 146 kilometres per second. Of the Messier globulars it is one of the most elongated, about 65 light years along its long axis. Its brightest stars shine at magnitude 14.8, and the whole cluster at magnitude 6.8, bright enough to find with binoculars.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'Because it lies near the plane and the middle of the Galaxy, a faint haze of dust sits behind it and it appears among a crowd of stars.',
+          'The stars of a globular cluster formed together, so they are all about the same age. In M19 that is around 13 billion years, among the oldest stars in the Galaxy. They are also all at nearly the same distance from us, which makes a globular cluster a good place to study how stars age.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m19-noirlab.jpg', width: 1100, height: 1073,
+      alt: 'A dense, slightly oval ball of white and golden stars, brightest at the centre, in a crowded field of fainter stars.',
+      caption: '<b>A photograph.</b> Messier 19, from a ground-based telescope, reduced in size. Credit: NOIRLab/NSF/AURA. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NOIRLab, image noao-m19: M19', url: 'https://noirlab.edu/public/images/noao-m19/' },
+    ],
+  },
+  {
+    id: 'messier-23',
+    name: 'Messier 23',
+    kind: 'Open cluster',
+    summary: 'Messier 23 is a bright, rich star cluster in Sagittarius, some 2,200 light years away and over 200 million years old.',
+    lead: 'A large cluster in the Milky Way’s plane, with dust hiding stars behind it.',
+    constellation: 'Sagittarius',
+    m: 23,
+    ly: 2200,
+    also: 'M23 Messier 23 NGC 6494 open cluster Sagittarius',
+    cells: [
+      { key: 'distance', value: 'About 2,200', unit: 'light years' },
+      { key: 'size', value: 'About 20', unit: 'light years across', note: 'About 30 arcminutes on the sky.' },
+      { key: 'type', value: 'Open cluster', note: 'A group of stars in the same part of the sky, loosely bound together.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 23 (NGC 6494) is a bright, rich cluster in Sagittarius. It is some 2,200 light years away and about 20 light years across, which is around 30 arcminutes of sky. It is more than 200 million years old, and its outline is irregular.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'The cluster lies in the plane of the Milky Way, where dust dims and reddens the starlight behind it. In this picture you can see black patches where dust hides the more distant stars. The bright star at upper right is in front of the cluster.',
+        ],
+      },
+      {
+        title: 'The picture',
+        paras: [
+          'Six exposures in blue, visual and red filters make up this picture, taken in July 1995 with the Burrell Schmidt telescope of Case Western Reserve University on Kitt Peak. It was taken at Kitt Peak, near Tucson, in Arizona, as a student project of the National Science Foundation’s Research Experiences for Undergraduates programme. It covers 35 arcminutes.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m23-noirlab.jpg', width: 1100, height: 1100,
+      alt: 'A rich, uneven scatter of white and blue-white stars with dark patches where dust blocks the light, and one bright star at upper right.',
+      caption: '<b>A photograph.</b> Messier 23, from a ground-based telescope, reduced in size. Credit: N.A.Sharp, REU program/NOIRLab/NSF/AURA. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NOIRLab, image noao-m23: M23', url: 'https://noirlab.edu/public/images/noao-m23/' },
+    ],
+  },
+  {
+    id: 'messier-26',
+    name: 'Messier 26',
+    kind: 'Open cluster',
+    summary: 'Messier 26 is a fairly compact open cluster in Scutum, about 5,000 light years away and around 90 million years old.',
+    lead: 'A compact cluster set against a very crowded part of the Milky Way.',
+    constellation: 'Scutum',
+    m: 26,
+    ly: 5000,
+    also: 'M26 Messier 26 NGC 6694 open cluster Scutum',
+    cells: [
+      { key: 'distance', value: 'About 5,000', unit: 'light years' },
+      { key: 'type', value: 'Open cluster', note: 'A group of stars in the same part of the sky, loosely bound together.' },
+      { key: 'seen', label: 'Age', value: 'Around 90 million', unit: 'years' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 26 (NGC 6694) is an open cluster in the constellation Scutum. It is about 5,000 light years away and around 90 million years old. The cluster is fairly compact, and in a deep picture like this it has to stand out against a thick field of Milky Way stars behind it.',
+        ],
+      },
+      {
+        title: 'The picture',
+        paras: [
+          'The colours are close to true. The exposures were made in June 1996 through blue, visual and red filters with the Burrell Schmidt telescope of Case Western Reserve University, on Kitt Peak. It was taken at Kitt Peak, near Tucson, in Arizona, as a student project of the National Science Foundation’s Research Experiences for Undergraduates programme. The field is 23.7 arcminutes wide.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m26-noirlab.jpg', width: 1100, height: 1100,
+      alt: 'A modest knot of white and blue-white stars against a dense, uneven carpet of fainter Milky Way stars.',
+      caption: '<b>A photograph.</b> Messier 26, from a ground-based telescope, reduced in size. Credit: Hillary Mathis, Vanessa Harvey, REU program/NOIRLab/NSF/AURA. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NOIRLab, image noao-m26: M26', url: 'https://noirlab.edu/public/images/noao-m26/' },
+    ],
+  },
+  {
+    id: 'messier-29',
+    name: 'Messier 29',
+    kind: 'Open cluster',
+    summary: 'Messier 29 is an open cluster in Cygnus, between 4,000 and 6,000 light years away, dimmed by dust.',
+    lead: 'A coarse cluster in a crowded part of the Milky Way whose distance is uncertain.',
+    constellation: 'Cygnus',
+    m: 29,
+    ly: 5000,
+    also: 'M29 Messier 29 NGC 6913 open cluster Cygnus',
+    cells: [
+      { key: 'distance', value: '4,000 to 6,000', unit: 'light years', note: 'The range is wide because the dust in the way is strong and not well measured.' },
+      { key: 'type', value: 'Open cluster', note: 'A group of stars in the same part of the sky, loosely bound together.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 29 (NGC 6913) is an open cluster in Cygnus. It lies in a crowded stretch of the Milky Way, and its stars are more widely spaced than in some other clusters.',
+          'Nobody knows its distance exactly. It could be anywhere from 4,000 to 6,000 light years away, because dust between us and the cluster dims it by an amount that is not well measured. Without that dust it would look several times brighter.',
+        ],
+      },
+      {
+        title: 'The picture',
+        paras: [
+          'The picture combines sixteen frames taken with the 2.1-metre telescope at Kitt Peak on the night of 18 to 19 June 2003. Its colours are close to true.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m29-noirlab.jpg', width: 1100, height: 1100,
+      alt: 'A loose group of bright white and blue-white stars at the centre of a field of fainter stars.',
+      caption: '<b>A photograph.</b> Messier 29, from a ground-based telescope, reduced in size. Credit: Hillary Mathis/NOIRLab/NSF/AURA. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NOIRLab, image noao-m29: M29', url: 'https://noirlab.edu/public/images/noao-m29/' },
+    ],
+  },
+  {
+    id: 'messier-34',
+    name: 'Messier 34',
+    kind: 'Open cluster',
+    summary: 'Messier 34 is an open cluster in Perseus, 1,400 light years away, with about a hundred stars.',
+    lead: 'A cluster of about a hundred stars that you can see without a telescope in good conditions.',
+    constellation: 'Perseus',
+    m: 34,
+    ly: 1400,
+    also: 'M34 Messier 34 NGC 1039 open cluster Perseus',
+    cells: [
+      { key: 'distance', value: '1,400', unit: 'light years' },
+      { key: 'size', value: 'About a dozen', unit: 'light years across' },
+      { key: 'type', value: 'Open cluster', note: 'A group of stars in the same part of the sky, loosely bound together.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 34 (NGC 1039) is an open cluster in the direction of Perseus, 1,400 light years away. It holds about a hundred stars in a region around a dozen light years across. Under good conditions you can see it without a telescope.',
+        ],
+      },
+      {
+        title: 'The picture',
+        paras: [
+          'The colours are close to true. The exposures were made in July 1996 through blue, visual and red filters with the Burrell Schmidt telescope of Case Western Reserve University, on Kitt Peak. It was taken at Kitt Peak, near Tucson, in Arizona, as a student project of the National Science Foundation’s Research Experiences for Undergraduates programme. The field is 34.6 arcminutes wide.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m34-noirlab.jpg', width: 1100, height: 1100,
+      alt: 'A broad, loose scatter of bright white and blue-white stars of many brightnesses, spread across the whole frame.',
+      caption: '<b>A photograph.</b> Messier 34, from a ground-based telescope, reduced in size. Credit: REU program/NOIRLab/NSF/AURA. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NOIRLab, image noao-m34: M34', url: 'https://noirlab.edu/public/images/noao-m34/' },
+    ],
+  },
+  {
+    id: 'messier-35',
+    name: 'Messier 35',
+    kind: 'Open cluster',
+    summary: 'Messier 35 is an open cluster in Gemini, about 2,800 light years away and some 110 million years old, with a fainter, compact neighbour, NGC 2158.',
+    lead: 'A cluster of a couple of hundred stars that is visible without a telescope in good conditions.',
+    constellation: 'Gemini',
+    m: 35,
+    ly: 2800,
+    also: 'M35 Messier 35 NGC 2168 NGC 2158 open cluster Gemini',
+    cells: [
+      { key: 'distance', value: 'About 2,800', unit: 'light years' },
+      { key: 'type', value: 'Open cluster', note: 'A group of stars in the same part of the sky, loosely bound together.' },
+      { key: 'seen', label: 'Age', value: 'Some 110 million', unit: 'years' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 35 is an open cluster in the constellation Gemini, with a couple of hundred stars. In good conditions you can see it without a telescope. It is about 2,800 light years away and some 110 million years old.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'Just south-west of M35, at lower right in the picture, lies NGC 2158. It is fainter and more compact, and it is hard to see in a small telescope, but it shows up clearly in a long exposure from a good mountain site like this one.',
+        ],
+      },
+      {
+        title: 'The picture',
+        paras: [
+          'Twelve exposures in blue, visual and red filters went into this picture, taken in January 1997 with the Burrell Schmidt telescope of Case Western Reserve University on Kitt Peak. Its colours are close to true.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m35-noirlab.jpg', width: 1100, height: 943,
+      alt: 'A large, rich scatter of bright blue-white stars, with a small, dense knot of fainter stars near the lower right.',
+      caption: '<b>A photograph.</b> Messier 35, from a ground-based telescope, reduced in size. Credit: N.A.Sharp/NOIRLab/NSF/AURA. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NOIRLab, image noao-m35: M35', url: 'https://noirlab.edu/public/images/noao-m35/' },
+    ],
+  },
+  {
+    id: 'messier-36',
+    name: 'Messier 36',
+    kind: 'Open cluster',
+    summary: 'Messier 36 is an open cluster in Auriga, about 4,000 light years away, much younger than its neighbours M37 and M38 and with no evolved red giants.',
+    lead: 'One of three bright Auriga clusters, and a good deal younger than the other two.',
+    constellation: 'Auriga',
+    m: 36,
+    ly: 4000,
+    also: 'M36 Messier 36 NGC 1960 open cluster Auriga',
+    cells: [
+      { key: 'distance', value: 'About 4,000', unit: 'light years', note: 'M37 and M38 lie at similar distances.' },
+      { key: 'type', value: 'Open cluster', note: 'A group of stars in the same part of the sky, loosely bound together.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 36 (NGC 1960) is one of three bright open clusters in the southern part of Auriga. The other two are M37 and M38. All three are about 4,000 light years away.',
+          'M36 is considerably younger than the other two. It has no red giants, which are stars that have swollen late in life.',
+        ],
+      },
+      {
+        title: 'The picture',
+        paras: [
+          'This colour picture combines CCD exposures taken in January 1997 with the 0.9-metre telescope at Kitt Peak, near Tucson in Arizona. The field is 20.4 arcminutes wide.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m36-noirlab.jpg', width: 1100, height: 1100,
+      alt: 'A compact group of bright blue-white stars, with fainter stars scattered around it on a dark background.',
+      caption: '<b>A photograph.</b> Messier 36, from a ground-based telescope, reduced in size. Credit: NOIRLab/NSF/AURA. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NOIRLab, image noao-m36: M36', url: 'https://noirlab.edu/public/images/noao-m36/' },
+    ],
+  },
+  {
+    id: 'messier-37',
+    name: 'Messier 37',
+    kind: 'Open cluster',
+    summary: 'Messier 37 is an open cluster in Auriga, about 4,600 light years away, with some 200 stars across 27 light years; it is the richest of three in the region.',
+    lead: 'The brightest and richest of the three Auriga clusters.',
+    constellation: 'Auriga',
+    m: 37,
+    ly: 4600,
+    also: 'M37 Messier 37 NGC 2099 open cluster Auriga',
+    cells: [
+      { key: 'distance', value: 'About 4,600', unit: 'light years' },
+      { key: 'size', value: '27', unit: 'light years across' },
+      { key: 'type', value: 'Open cluster', note: 'A group of stars in the same part of the sky, loosely bound together.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 37 (NGC 2099) is an open cluster in Auriga. It has around 200 stars across a width of 27 light years and lies some 4,600 light years away. Of the three clusters in this part of the sky, M36, M37 and M38, it is the brightest and the richest.',
+        ],
+      },
+      {
+        title: 'The picture',
+        paras: [
+          'This colour picture combines CCD exposures taken in December 1994 with the 0.9-metre telescope at Kitt Peak, near Tucson in Arizona. The field is 14.2 by 11.3 arcminutes.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m37-noirlab.jpg', width: 1100, height: 880,
+      alt: 'A dense, rich cluster of many fine white and golden stars, concentrated at the centre of the frame.',
+      caption: '<b>A photograph.</b> Messier 37, from a ground-based telescope, reduced in size. Credit: NOIRLab/NSF/AURA. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NOIRLab, image noao-m37: M37', url: 'https://noirlab.edu/public/images/noao-m37/' },
+    ],
+  },
+  {
+    id: 'messier-38',
+    name: 'Messier 38',
+    kind: 'Open cluster',
+    summary: 'Messier 38 is an open cluster in Auriga, a little over 4,000 light years away and about 200 million years old.',
+    lead: 'A middle-aged cluster whose brightest stars some people see as a slanting cross or the Greek letter pi.',
+    constellation: 'Auriga',
+    m: 38,
+    ly: 4000,
+    also: 'M38 Messier 38 NGC 1912 open cluster Auriga',
+    cells: [
+      { key: 'distance', value: 'Somewhat over 4,000', unit: 'light years' },
+      { key: 'type', value: 'Open cluster', note: 'A group of stars in the same part of the sky, loosely bound together.' },
+      { key: 'seen', label: 'Age', value: 'About 200 million', unit: 'years', note: 'Intermediate age.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 38 (NGC 1912) is an open cluster in Auriga, a little over 4,000 light years away. It is about 200 million years old, which makes it middle-aged for a cluster. It lies near M36 and M37 on the sky. Others had found it before Messier put it on his list.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'Some observers see its brightest stars as a slanting cross, or as the Greek letter pi.',
+        ],
+      },
+      {
+        title: 'The picture',
+        paras: [
+          'Twelve exposures in blue, visual and red filters went into this picture, taken in January 1997 with the Burrell Schmidt telescope of Case Western Reserve University on Kitt Peak. Its colours are close to true, and the field is 47.4 arcminutes wide.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m38-noirlab.jpg', width: 1100, height: 1100,
+      alt: 'A wide scatter of white and golden stars, with the brightest forming a loose slanting cross at the centre.',
+      caption: '<b>A photograph.</b> Messier 38, from a ground-based telescope, reduced in size. Credit: NOIRLab/NSF/AURA. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NOIRLab, image noao-m38: M38', url: 'https://noirlab.edu/public/images/noao-m38/' },
+    ],
+  },
+  {
+    id: 'messier-39',
+    name: 'Messier 39',
+    kind: 'Open cluster',
+    summary: 'Messier 39 is a loose open cluster in Cygnus, about 800 light years away, with around 30 members.',
+    lead: 'A loose cluster with widely spaced stars, quite close to us.',
+    constellation: 'Cygnus',
+    m: 39,
+    ly: 800,
+    also: 'M39 Messier 39 NGC 7092 open cluster Cygnus',
+    cells: [
+      { key: 'distance', value: 'About 800', unit: 'light years', note: 'Quite close to Earth.' },
+      { key: 'type', value: 'Open cluster', note: 'A group of stars in the same part of the sky, loosely bound together.' },
+      { key: 'seen', label: 'Age', value: 'Two to three hundred million', unit: 'years' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 39 (NGC 7092) is an open cluster in Cygnus. Its stars are loosely and widely spaced. It is about 800 light years away, which is close for a cluster, and it has around 30 members. It is two to three hundred million years old.',
+        ],
+      },
+      {
+        title: 'The picture',
+        paras: [
+          'This picture combines 33 frames taken on the night of 15 September 2003 with the Mosaic camera on the WIYN 0.9-metre telescope at Kitt Peak. The camera has eight separate detectors, so the telescope was nudged a little between exposures to fill the gaps between them.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m39-noirlab.jpg', width: 1100, height: 1100,
+      alt: 'A sparse, wide scatter of bright white and blue-white stars of varied brightness across a dark field.',
+      caption: '<b>A photograph.</b> Messier 39, from a ground-based telescope, reduced in size. Credit: WIYN/KPNO/NOIRLab/NSF/AURA/H. Schweiker. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NOIRLab, image noao-m39: M39', url: 'https://noirlab.edu/public/images/noao-m39/' },
+    ],
+  },
+  {
+    id: 'messier-46',
+    name: 'Messier 46',
+    kind: 'Open cluster',
+    summary: 'Messier 46 is a rich open cluster in Puppis, 5,400 light years away, with a planetary nebula, NGC 2438, that is almost certainly not a true member.',
+    lead: 'A rich cluster with over 150 bright stars, and a planetary nebula that is probably in front of it.',
+    constellation: 'Puppis',
+    m: 46,
+    ly: 5400,
+    also: 'M46 Messier 46 NGC 2437 NGC 2438 open cluster Puppis planetary nebula OH231.8+4.2',
+    cells: [
+      { key: 'distance', value: '5,400', unit: 'light years' },
+      { key: 'size', value: 'About 30', unit: 'light years across', note: '28 arcminutes on the sky.' },
+      { key: 'type', value: 'Open cluster', note: 'A group of stars in the same part of the sky, loosely bound together.' },
+      { key: 'seen', label: 'Age', value: 'Probably around 300 million', unit: 'years' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 46 (NGC 2437) is a rich open cluster in Puppis. It is 5,400 light years away and spans 28 arcminutes, which is about 30 light years. It has over 150 bright stars and perhaps more than 500 in all. Its age is probably around 300 million years.',
+        ],
+      },
+      {
+        title: 'What stands out',
+        paras: [
+          'On the cluster’s northern edge, up and to the left of centre, sits a planetary nebula, NGC 2438. It looks like part of the cluster but almost certainly is not. It moves at a different speed, and its distance is only a little over half that of M46, so it lies in front.',
+          'Just to its left is a strikingly red object. This is not a flaw in the camera. It is a nebula of the kind called protoplanetary, named OH231.8+4.2 and also catalogued as IRAS 07399-1435, and it is closer to us than NGC 2438. Most of its material was shed by an ageing star at its centre. It has two lobes that are still expanding, and they shine both by their own glow and by reflected light.',
+        ],
+      },
+      {
+        title: 'The picture',
+        paras: [
+          'The colours are close to true. Eleven exposures in blue, visual and red filters make up the picture, taken with the Burrell Schmidt telescope of Case Western Reserve University on Kitt Peak.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m46-noirlab.jpg', width: 1100, height: 1100,
+      alt: 'A rich field of white and blue-white stars with a small ring-shaped nebula at upper left of centre and a small red patch beside it.',
+      caption: '<b>A photograph.</b> Messier 46, from a ground-based telescope, reduced in size. Credit: N.A.Sharp/NOIRLab/NSF/AURA. CC BY 4.0.',
+    },
+    lessons: ['star-clusters', 'nebulae-and-star-birth'],
+    sources: [
+      { label: 'NOIRLab, image noao-m46: M46', url: 'https://noirlab.edu/public/images/noao-m46/' },
+    ],
+  },
+  {
+    id: 'messier-47',
+    name: 'Messier 47',
+    kind: 'Open cluster',
+    summary: 'Messier 47 is a bright, coarse open cluster of some 50 stars in Puppis, about 1,600 light years away.',
+    lead: 'A bright, coarse cluster that a keen eye can just see as a faint smudge from a dark site.',
+    constellation: 'Puppis',
+    m: 47,
+    ly: 1600,
+    also: 'M47 Messier 47 NGC 2422 open cluster Puppis',
+    cells: [
+      { key: 'distance', value: 'About 1,600', unit: 'light years' },
+      { key: 'size', value: 'About 14', unit: 'light years across', note: 'About 30 arcminutes, the size of the full Moon.' },
+      { key: 'type', value: 'Open cluster', note: 'A group of stars in the same part of the sky, loosely bound together.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 47 (NGC 2422) is an open cluster in Puppis with some 50 bright stars. Several observers knew of it before Messier found it for himself. From a good dark site a well-practised eye can just see it as a dim, fuzzy spot.',
+          'It is about 1,600 light years away. On the sky it covers about as much as the full Moon, 30 arcminutes, which is some 14 light years.',
+        ],
+      },
+      {
+        title: 'The picture',
+        paras: [
+          'The colours are close to true. Fifteen exposures in blue, visual and red filters make up the picture, taken in January 1997 with the Burrell Schmidt telescope of Case Western Reserve University on Kitt Peak. The field is 40.6 arcminutes wide.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m47-noirlab.jpg', width: 1100, height: 1100,
+      alt: 'A coarse scatter of bright white and blue-white stars, with a few orange ones, in the middle of a dark field.',
+      caption: '<b>A photograph.</b> Messier 47, from a ground-based telescope, reduced in size. Credit: NOIRLab/NSF/AURA. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NOIRLab, image noao-m47: M47', url: 'https://noirlab.edu/public/images/noao-m47/' },
+    ],
+  },
+  {
+    id: 'messier-48',
+    name: 'Messier 48',
+    kind: 'Open cluster',
+    summary: 'Messier 48 is an open cluster in Hydra, 1,500 light years away and about 300 million years old, that went unidentified until the 1950s because of an error in Messier’s published position.',
+    lead: 'A cluster that was lost to astronomers for generations because its published position was five degrees out.',
+    constellation: 'Hydra',
+    m: 48,
+    ly: 1500,
+    also: 'M48 Messier 48 NGC 2548 open cluster Hydra lost Messier object',
+    cells: [
+      { key: 'distance', value: '1,500', unit: 'light years' },
+      { key: 'type', value: 'Open cluster', note: 'A group of stars in the same part of the sky, loosely bound together.' },
+      { key: 'seen', label: 'Age', value: 'About 300 million', unit: 'years' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 48 (NGC 2548) is an open cluster in Hydra. It is 1,500 light years away and about 300 million years old. It holds close to a hundred stars spread across a wide patch of sky, and in good conditions you can see it without a telescope.',
+        ],
+      },
+      {
+        title: 'A lost object',
+        paras: [
+          'Messier’s published position for M48 was five degrees wrong, so astronomers could not match any cluster to it until the 1950s. That makes it perhaps the most missing of all the missing Messier objects.',
+        ],
+      },
+      {
+        title: 'The picture',
+        paras: [
+          'The colours are close to true. Twelve exposures in blue, visual and red filters make up the picture, taken in January 1997 with the Burrell Schmidt telescope of Case Western Reserve University on Kitt Peak. The field is 40.6 arcminutes wide.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m48-noirlab.jpg', width: 1100, height: 1100,
+      alt: 'A broad, loose scatter of white and blue-white stars of many brightnesses, with a slightly denser middle.',
+      caption: '<b>A photograph.</b> Messier 48, from a ground-based telescope, reduced in size. Credit: NOIRLab/NSF/AURA. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NOIRLab, image noao-m48: M48', url: 'https://noirlab.edu/public/images/noao-m48/' },
+    ],
+  },
+  {
+    id: 'messier-50',
+    name: 'Messier 50',
+    kind: 'Open cluster',
+    summary: 'Messier 50 is an open cluster in Monoceros, about 3,000 light years away and around 20 light years across.',
+    lead: 'A modest cluster of perhaps a couple of hundred stars that some see as heart-shaped.',
+    constellation: 'Monoceros',
+    m: 50,
+    ly: 3000,
+    also: 'M50 Messier 50 NGC 2323 open cluster Monoceros',
+    cells: [
+      { key: 'distance', value: 'About 3,000', unit: 'light years' },
+      { key: 'size', value: 'Around 20', unit: 'light years across' },
+      { key: 'type', value: 'Open cluster', note: 'A group of stars in the same part of the sky, loosely bound together.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 50 (NGC 2323) is an open cluster in Monoceros. It has perhaps a couple of hundred stars in a space around 20 light years wide, and is about 3,000 light years away. Some observers see it as heart-shaped.',
+        ],
+      },
+      {
+        title: 'The picture',
+        paras: [
+          'The colours are close to true. Twelve exposures in blue, visual and red filters make up the picture, taken in September 1997 with the Burrell Schmidt telescope of Case Western Reserve University on Kitt Peak.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m50-noirlab.jpg', width: 1100, height: 1100,
+      alt: 'A compact, rounded group of many white and blue-white stars against a field of fainter stars.',
+      caption: '<b>A photograph.</b> Messier 50, from a ground-based telescope, reduced in size. Credit: NOIRLab/NSF/AURA. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NOIRLab, image noao-m50: M50', url: 'https://noirlab.edu/public/images/noao-m50/' },
+    ],
+  },
+  {
+    id: 'messier-52',
+    name: 'Messier 52',
+    kind: 'Open cluster',
+    summary: 'Messier 52 is an open cluster in Cassiopeia, about 7,000 light years away, close on the sky to the Bubble Nebula.',
+    lead: 'A distant cluster; the bright reddish star just right of centre is not a member.',
+    constellation: 'Cassiopeia',
+    m: 52,
+    ly: 7000,
+    also: 'M52 Messier 52 NGC 7654 open cluster Cassiopeia Bubble Nebula',
+    cells: [
+      { key: 'distance', value: 'About 7,000', unit: 'light years' },
+      { key: 'type', value: 'Open cluster', note: 'A group of stars in the same part of the sky, loosely bound together.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 52 (NGC 7654) is an open cluster in Cassiopeia, about 7,000 light years away. The Bubble Nebula lies close by on the sky. The bright reddish star just right of the middle of this picture is not part of the cluster.',
+        ],
+      },
+      {
+        title: 'The picture',
+        paras: [
+          'The picture combines CCD exposures in red, green and blue light, taken at Kitt Peak near Tucson with the Burrell Schmidt telescope of Case Western Reserve University.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m52-noirlab.jpg', width: 1024, height: 683,
+      alt: 'A dense cluster of white and blue-white stars with one conspicuous orange-red star just right of centre.',
+      caption: '<b>A photograph.</b> Messier 52, from a ground-based telescope, reduced in size. Credit: NOIRLab/NSF/AURA. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NOIRLab, image noao-m52: M52', url: 'https://noirlab.edu/public/images/noao-m52/' },
+    ],
+  },
+  {
+    id: 'messier-55',
+    name: 'Messier 55',
+    kind: 'Globular cluster',
+    summary: 'Messier 55 is a globular cluster in Sagittarius, about 18,000 light years away and 100 light years across, large on the sky and very loose.',
+    lead: 'A globular cluster so loose that it hardly looks like one.',
+    constellation: 'Sagittarius',
+    m: 55,
+    ly: 18000,
+    also: 'M55 Messier 55 NGC 6809 globular cluster Sagittarius',
+    cells: [
+      { key: 'distance', value: 'About 18,000', unit: 'light years' },
+      { key: 'size', value: 'About 100', unit: 'light years across', note: 'About two thirds of the Moon’s width on the sky.' },
+      { key: 'type', value: 'Globular cluster', note: 'A ball of stars held together by gravity.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 55 (NGC 6809) is a globular cluster in Sagittarius, about 18,000 light years away and 100 light years across. On the sky it is large, about two thirds the width of the Moon. Its stars are so loosely gathered that it hardly looks like a globular cluster at all.',
+        ],
+      },
+      {
+        title: 'The picture',
+        paras: [
+          'This composite was made from exposures taken in June 1996 with the Burrell Schmidt telescope of Case Western Reserve University, as part of the National Science Foundation’s Research Experiences for Undergraduates programme at Kitt Peak.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m55-noirlab.jpg', width: 1100, height: 1100,
+      alt: 'A loose, round swarm of white and golden stars, thinning gradually from the centre outwards.',
+      caption: '<b>A photograph.</b> Messier 55, from a ground-based telescope, reduced in size. Credit: Hillary Mathis, REU Program/NOIRLab/NSF/AURA. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NOIRLab, image noao-m55: M55', url: 'https://noirlab.edu/public/images/noao-m55/' },
+    ],
+  },
+  {
+    id: 'messier-58',
+    name: 'Messier 58',
+    kind: 'Spiral galaxy',
+    summary: 'Messier 58 is a barred spiral galaxy in Virgo, a member of the Virgo Cluster about 60 million light years away.',
+    lead: 'A spiral galaxy with a weak bar, classed by some between plain and barred spirals.',
+    constellation: 'Virgo',
+    m: 58,
+    ly: 60000000,
+    also: 'M58 Messier 58 NGC 4579 spiral galaxy Virgo cluster',
+    cells: [
+      { key: 'distance', value: 'About 60', unit: 'million light years', note: 'The distance of the Virgo Cluster.' },
+      { key: 'type', value: 'Spiral galaxy', note: 'A flat, turning disc of stars with arms and a bright centre.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 58 (NGC 4579) is a spiral galaxy in Virgo, listed as type SBc. Its bar is not strong, so some astronomers place it between ordinary and barred spirals.',
+          'It belongs to the Virgo Cluster, the biggest galaxy cluster in our local supercluster, about 60 million light years away. The Messier galaxies in the cluster are M49, M59, M60, M61, M84, M85, M86, M87, M88, M89, M90, M91, M98, M99 and M100.',
+        ],
+      },
+      {
+        title: 'The picture',
+        paras: [
+          'This CCD composite was taken in April 1998 with the 0.9-metre telescope at Kitt Peak.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m58-noirlab.jpg', width: 1100, height: 1100,
+      alt: 'A spiral galaxy seen at a slant, with a bright yellow-white centre, a faint bar and loose bluish arms on a dark background.',
+      caption: '<b>A photograph.</b> Messier 58, from a ground-based telescope, reduced in size. Credit: NOIRLab/NSF/AURA. CC BY 4.0.',
+    },
+    lessons: ['kinds-of-galaxy'],
+    sources: [
+      { label: 'NOIRLab, image noao-m58: M58', url: 'https://noirlab.edu/public/images/noao-m58/' },
+    ],
+  },
+  {
+    id: 'messier-73',
+    name: 'Messier 73',
+    kind: 'Open cluster',
+    summary: 'Messier 73 is four bright stars in Aquarius that may be a sparse open cluster or only a chance alignment.',
+    lead: 'A minor Messier object that nobody has settled as a real cluster.',
+    constellation: 'Aquarius',
+    m: 73,
+    also: 'M73 Messier 73 NGC 6994 open cluster asterism Aquarius',
+    cells: [
+      { key: 'type', value: 'Open cluster or asterism', note: 'An asterism is a chance pattern of stars that are not really related.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 73 (NGC 6994) is a small group of four bright stars in Aquarius with little else around them. Messier’s early telescope probably showed it as a faint smudge, which is likely why he listed it.',
+        ],
+      },
+      {
+        title: 'Is it a cluster?',
+        paras: [
+          'Some people think the four stars are unrelated and only line up by chance, which astronomers call an asterism. Others think they may be a real group, though a very sparse one. Little research has gone into settling it.',
+        ],
+      },
+      {
+        title: 'The picture',
+        paras: [
+          'This picture was taken in July 1997 with the 0.9-metre telescope at Kitt Peak, as part of the National Science Foundation’s Research Experiences for Undergraduates programme.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m73-noirlab.jpg', width: 1100, height: 1100,
+      alt: 'Four bright white stars in a small cluster at the centre of a field of fainter stars.',
+      caption: '<b>A photograph.</b> Messier 73, from a ground-based telescope, reduced in size. Credit: REU program/NOIRLab/NSF/AURA. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NOIRLab, image noao-m73: M73', url: 'https://noirlab.edu/public/images/noao-m73/' },
+    ],
+  },
+  {
+    id: 'messier-78',
+    name: 'Messier 78',
+    kind: 'Reflection nebula',
+    summary: 'Messier 78 is the brightest diffuse reflection nebula in the sky, about 1,600 light years away and around 4 light years across, in the Orion complex.',
+    lead: 'The brightest reflection nebula in the sky, part of Orion’s star-forming region.',
+    constellation: 'Orion',
+    m: 78,
+    ly: 1600,
+    also: 'M78 Messier 78 NGC 2068 reflection nebula Orion',
+    cells: [
+      { key: 'distance', value: 'About 1,600', unit: 'light years' },
+      { key: 'size', value: 'Around 4', unit: 'light years across' },
+      { key: 'type', value: 'Reflection nebula', note: 'A cloud of dust that shines by reflecting the light of nearby stars.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 78 (NGC 2068) is a cloud of dust that shines by reflecting the light of nearby stars. It is the brightest nebula of this kind in the sky. It lies about 1,600 light years away and is around 4 light years across.',
+          'It is part of the Orion complex, a large region of gas and dust where stars are forming.',
+        ],
+      },
+      {
+        title: 'The picture',
+        paras: [
+          'This picture was taken in 2006 with the Mosaic camera on the 4-metre Mayall telescope at Kitt Peak.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m78-noirlab.jpg', width: 1100, height: 1117,
+      alt: 'A bluish cloud of dust glowing around bright stars, with dark dust lanes threading across it and a rich field of stars around.',
+      caption: '<b>A photograph.</b> Messier 78, from a ground-based telescope, reduced in size. Credit: T. A. Rector/University of Alaska Anchorage, H. Schweiker/WIYN and NOIRLab/NSF/AURA. CC BY 4.0.',
+    },
+    lessons: ['nebulae-and-star-birth'],
+    sources: [
+      { label: 'NOIRLab, image noao-m78: M78', url: 'https://noirlab.edu/public/images/noao-m78/' },
+    ],
+  },
+  {
+    id: 'messier-80',
+    name: 'Messier 80',
+    kind: 'Globular cluster',
+    summary: 'Messier 80 is a globular cluster in Scorpius, over 27,000 light years away and one of the densest, with several hundred thousand stars.',
+    lead: 'One of the densest globular clusters.',
+    constellation: 'Scorpius',
+    m: 80,
+    ly: 27000,
+    also: 'M80 Messier 80 NGC 6093 globular cluster Scorpius',
+    cells: [
+      { key: 'distance', value: 'Over 27,000', unit: 'light years' },
+      { key: 'size', value: 'Around 70', unit: 'light years across' },
+      { key: 'type', value: 'Globular cluster', note: 'A tight ball of very old stars held together by gravity.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 80 (NGC 6093) is a globular cluster in Scorpius, over 27,000 light years away. It is one of the densest of its kind: several hundred thousand stars sit within a width of around seventy light years.',
+        ],
+      },
+      {
+        title: 'The picture',
+        paras: [
+          'This picture was made in March 1995 with the T2KA CCD camera on the 0.9-metre telescope at Kitt Peak.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m80-noirlab.jpg', width: 1024, height: 1024,
+      alt: 'A dense round ball of white and golden stars, packed tightly at the centre and thinning outwards.',
+      caption: '<b>A photograph.</b> Messier 80, from a ground-based telescope, reduced in size. Credit: NOIRLab/NSF/AURA. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NOIRLab, image noao-m80: M80', url: 'https://noirlab.edu/public/images/noao-m80/' },
+    ],
+  },
+  {
+    id: 'messier-91',
+    name: 'Messier 91',
+    kind: 'Spiral galaxy',
+    summary: 'Messier 91 is a barred spiral galaxy in Coma Berenices, a member of the Virgo Cluster about 60 million light years away.',
+    lead: 'A barred spiral with a clear bar, once thought of as the lost Messier object.',
+    constellation: 'Coma Berenices',
+    m: 91,
+    ly: 60000000,
+    also: 'M91 Messier 91 NGC 4548 barred spiral galaxy Coma Berenices Virgo cluster lost Messier object',
+    cells: [
+      { key: 'distance', value: 'About 60', unit: 'million light years', note: 'The distance of the Virgo Cluster.' },
+      { key: 'type', value: 'Barred spiral galaxy', note: 'A spiral galaxy with a bar of stars across its centre.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 91 (NGC 4548) is a spiral galaxy in Coma Berenices, listed as type SBb. Its bar is easy to see. M91 was once regarded as the “lost” Messier object.',
+          'It belongs to the Virgo Cluster, the biggest galaxy cluster in our local supercluster, about 60 million light years away. The Messier galaxies in the cluster are M49, M58, M59, M60, M61, M84, M85, M86, M87, M88, M89, M90, M98, M99 and M100.',
+        ],
+      },
+      {
+        title: 'The picture',
+        paras: [
+          'This CCD composite was taken in April 1998 with the 0.9-metre telescope at Kitt Peak.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m91-noirlab.jpg', width: 1100, height: 1100,
+      alt: 'A barred spiral galaxy with a bright yellow centre, a bar of stars across it and faint spiral arms, on a dark background.',
+      caption: '<b>A photograph.</b> Messier 91, from a ground-based telescope, reduced in size. Credit: NOIRLab/NSF/AURA. CC BY 4.0.',
+    },
+    lessons: ['kinds-of-galaxy'],
+    sources: [
+      { label: 'NOIRLab, image noao-m91: M91', url: 'https://noirlab.edu/public/images/noao-m91/' },
+    ],
+  },
+  {
+    id: 'messier-93',
+    name: 'Messier 93',
+    kind: 'Open cluster',
+    summary: 'Messier 93 is a small, bright open cluster in Puppis, about 3,500 light years away, with maybe 100 members.',
+    lead: 'A small, bright cluster of perhaps a hundred stars.',
+    constellation: 'Puppis',
+    m: 93,
+    ly: 3500,
+    also: 'M93 Messier 93 NGC 2447 open cluster Puppis',
+    cells: [
+      { key: 'distance', value: 'Around 3,500', unit: 'light years' },
+      { key: 'size', value: 'About 25', unit: 'light years across' },
+      { key: 'type', value: 'Open cluster', note: 'A group of stars in the same part of the sky, loosely bound together.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 93 (NGC 2447) is an open cluster in Puppis. It is small but bright, with maybe 100 stars spread over some 25 light years, and lies around 3,500 light years away.',
+        ],
+      },
+      {
+        title: 'The picture',
+        paras: [
+          'This colour picture was made from exposures taken on 20 and 21 September 1997 with the Burrell Schmidt telescope of Case Western Reserve University on Kitt Peak.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m93-noirlab.jpg', width: 1100, height: 756,
+      alt: 'A compact group of bright white and blue-white stars in a field of fainter stars.',
+      caption: '<b>A photograph.</b> Messier 93, from a ground-based telescope, reduced in size. Credit: NOIRLab/NSF/AURA. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NOIRLab, image noao-m93: M93', url: 'https://noirlab.edu/public/images/noao-m93/' },
+    ],
+  },
+  {
+    id: 'messier-102',
+    name: 'Messier 102',
+    kind: 'Lenticular galaxy',
+    summary: 'Messier 102 is the one disputed entry in Messier’s catalogue; this picture shows the Spindle Galaxy, NGC 5866, a lenticular galaxy in Draco.',
+    lead: 'The one disputed entry in Messier’s list, which may be the Spindle Galaxy.',
+    constellation: 'Draco',
+    m: 102,
+    also: 'M102 Messier 102 NGC 5866 Spindle Galaxy lenticular galaxy Draco Méchain',
+    cells: [
+      { key: 'type', value: 'Lenticular galaxy', note: 'Essentially a spiral galaxy without the spiral structure. Type S0.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 102 is the only entry in Messier’s catalogue whose identity is really in dispute. Some astronomers think it was a mistaken second sighting of M101, and Messier’s friend Méchain said as much some years after he first reported it.',
+          'Others argue that both men did see the Spindle Galaxy, NGC 5866, in Draco, and that is the galaxy shown here. It is a lenticular galaxy, type S0: in effect a spiral galaxy without the spiral arms.',
+        ],
+      },
+      {
+        title: 'The picture',
+        paras: [
+          'This picture was made in March 1995 with the T2KA CCD camera on the 0.9-metre telescope at Kitt Peak.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m102-noirlab.jpg', width: 1024, height: 1024,
+      alt: 'A galaxy seen almost edge on, a thin bright disc with a dark dust lane along it and a glowing bulge at the centre.',
+      caption: '<b>A photograph.</b> Messier 102, from a ground-based telescope, reduced in size. Credit: NOIRLab/NSF/AURA. CC BY 4.0.',
+    },
+    lessons: ['kinds-of-galaxy'],
+    sources: [
+      { label: 'NOIRLab, image noao-m102: M102', url: 'https://noirlab.edu/public/images/noao-m102/' },
+    ],
+  },
+  {
+    id: 'messier-103',
+    name: 'Messier 103',
+    kind: 'Open cluster',
+    summary: 'Messier 103 is a distant open cluster in Cassiopeia, about 8,000 light years away and 14 light years across.',
+    lead: 'A distant cluster that Messier added from his colleague Méchain’s observations.',
+    constellation: 'Cassiopeia',
+    m: 103,
+    ly: 8000,
+    also: 'M103 Messier 103 NGC 581 open cluster Cassiopeia Méchain',
+    cells: [
+      { key: 'distance', value: 'About 8,000', unit: 'light years' },
+      { key: 'size', value: '14', unit: 'light years across' },
+      { key: 'type', value: 'Open cluster', note: 'A group of stars in the same part of the sky, loosely bound together.' },
+      { key: 'seen', label: 'Age', value: 'Perhaps over 20 million', unit: 'years', note: 'NOIRLab says there is some dispute over its age.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 103 (NGC 581) is an open cluster in Cassiopeia. It is one of the more distant open clusters, about 8,000 light years away. It looks small on the sky, but at that distance it is 14 light years across. This picture covers only 8.6 arcminutes.',
+          'It may be more than 20 million years old, though astronomers disagree about its age. Messier did not observe it himself: it is one of the extra objects added from Méchain’s observations. The bright pair of stars at upper right are not part of it.',
+        ],
+      },
+      {
+        title: 'The picture',
+        paras: [
+          'The colours are close to true. Fifteen exposures in blue, visual and red filters make up the picture, taken on the night of 24 December 2000 with the 2.1-metre telescope at Kitt Peak.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m103-noirlab.jpg', width: 1100, height: 1100,
+      alt: 'A small, tight group of bright blue-white stars in a rich field, with a bright pair of stars at upper right.',
+      caption: '<b>A photograph.</b> Messier 103, from a ground-based telescope, reduced in size. Credit: Hillary Mathis, N.A.Sharp/NOIRLab/NSF/AURA. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NOIRLab, image noao-m103: M103', url: 'https://noirlab.edu/public/images/noao-m103/' },
+    ],
+  },
+  {
+    id: 'messier-108',
+    name: 'Messier 108',
+    kind: 'Spiral galaxy',
+    summary: 'Messier 108 is a nearly edge-on spiral galaxy in Ursa Major, around 40 to 50 million light years away.',
+    lead: 'A nearly edge-on spiral that is often called very dusty, with little or no bulge.',
+    constellation: 'Ursa Major',
+    m: 108,
+    ly: 45000000,
+    also: 'M108 Messier 108 NGC 3556 spiral galaxy Ursa Major',
+    cells: [
+      { key: 'distance', value: '40 to 50', unit: 'million light years', note: 'In a loose group of galaxies that includes M109 and possibly M106.' },
+      { key: 'type', value: 'Spiral galaxy', note: 'A flat, turning disc of stars with arms.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 108 (NGC 3556) is a spiral galaxy in Ursa Major, listed as type Sc. We see it almost edge on. It has little or no central bulge and no strong centre, and its spiral arms are not clearly defined. NOIRLab’s caption calls it, with some understatement, very dusty.',
+          'It is around 40 to 50 million light years away, in a loose group of galaxies that includes M109 and possibly M106.',
+        ],
+      },
+      {
+        title: 'The picture',
+        paras: [
+          'This picture was made in January 1997 with the T2KA CCD camera on the 0.9-metre telescope at Kitt Peak.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m108-noirlab.jpg', width: 1100, height: 734,
+      alt: 'A long, narrow galaxy seen almost edge on, with a mottled, dusty disc and no bright central bulge.',
+      caption: '<b>A photograph.</b> Messier 108, from a ground-based telescope, reduced in size. Credit: NOIRLab/NSF/AURA. CC BY 4.0.',
+    },
+    lessons: ['kinds-of-galaxy'],
+    sources: [
+      { label: 'NOIRLab, image noao-m108: M108', url: 'https://noirlab.edu/public/images/noao-m108/' },
+    ],
+  },
+  {
+    id: 'messier-109',
+    name: 'Messier 109',
+    kind: 'Barred spiral galaxy',
+    summary: 'Messier 109 is a barred spiral galaxy in Ursa Major, around 40 to 50 million light years away.',
+    lead: 'A barred spiral in a loose group with M108.',
+    constellation: 'Ursa Major',
+    m: 109,
+    ly: 45000000,
+    also: 'M109 Messier 109 NGC 3992 barred spiral galaxy Ursa Major',
+    cells: [
+      { key: 'distance', value: '40 to 50', unit: 'million light years', note: 'In a loose group of galaxies that includes M108 and possibly M106.' },
+      { key: 'type', value: 'Barred spiral galaxy', note: 'A spiral galaxy with a bar of stars across its centre.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 109 (NGC 3992) is a barred spiral galaxy in Ursa Major, listed as type SBc. It is around 40 to 50 million light years away, in a loose group of galaxies that includes M108 and possibly M106.',
+        ],
+      },
+      {
+        title: 'The picture',
+        paras: [
+          'This picture was made in January 1997 with the T2KA CCD camera on the 0.9-metre telescope at Kitt Peak.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m109-noirlab.jpg', width: 1100, height: 734,
+      alt: 'A barred spiral galaxy seen at a slant, with a bright bar across a yellow centre and faint, loosely wound arms.',
+      caption: '<b>A photograph.</b> Messier 109, from a ground-based telescope, reduced in size. Credit: NOIRLab/NSF/AURA. CC BY 4.0.',
+    },
+    lessons: ['kinds-of-galaxy'],
+    sources: [
+      { label: 'NOIRLab, image noao-m109: M109', url: 'https://noirlab.edu/public/images/noao-m109/' },
+    ],
+  },
+  {
+    id: 'messier-14',
+    name: 'Messier 14',
+    kind: 'Globular cluster',
+    summary: 'Messier 14 is a globular cluster in Ophiuchus, about 29,000 light years away and about 72 light years across, somewhat looser than many.',
+    lead: 'A globular cluster that is a little looser than most, and almost perfectly round.',
+    constellation: 'Ophiuchus',
+    m: 14,
+    ly: 29000,
+    also: 'M14 Messier 14 NGC 6402 globular cluster Ophiuchus',
+    cells: [
+      { key: 'distance', value: 'About 29,000', unit: 'light years' },
+      { key: 'size', value: 'About 72', unit: 'light years across' },
+      { key: 'type', value: 'Globular cluster', note: 'A ball of stars held together by gravity.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 14 (NGC 6402) is a globular cluster in Ophiuchus, about 29,000 light years away and about 72 light years across. It is somewhat looser than many globular clusters. Its outline is very nearly circular on the sky.',
+        ],
+      },
+      {
+        title: 'The picture',
+        paras: [
+          'This picture was made from CCD exposures taken in April 1998 with the 0.9-metre telescope at Kitt Peak. The field is 11.6 arcminutes wide.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m14-noirlab.jpg', width: 1100, height: 1100,
+      alt: 'A round ball of white and golden stars, brightest and densest at the centre and thinning outwards, in a field of fainter stars.',
+      caption: '<b>A photograph.</b> Messier 14, from a ground-based telescope, reduced in size. Credit: NOIRLab/NSF/AURA. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NOIRLab, image noao-m14: M14', url: 'https://noirlab.edu/public/images/noao-m14/' },
+    ],
+  },
+  {
+    id: 'messier-32',
+    name: 'Messier 32',
+    kind: 'Dwarf elliptical galaxy',
+    summary: 'Messier 32 is a dwarf elliptical galaxy in Andromeda, a companion of the Andromeda Galaxy and only 2,400 light years across.',
+    lead: 'A small elliptical companion of the Andromeda Galaxy.',
+    constellation: 'Andromeda',
+    m: 32,
+    also: 'M32 Messier 32 NGC 221 dwarf elliptical galaxy Andromeda companion of M31',
+    cells: [
+      { key: 'size', value: '2,400', unit: 'light years across', note: 'A dwarf by galactic standards.' },
+      { key: 'type', value: 'Dwarf elliptical galaxy', note: 'A small, smooth galaxy with no arms. E2 is its shape class: a mildly flattened oval.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 32 (NGC 221) is a dwarf elliptical galaxy of type E2, one of the companions of the great Andromeda Galaxy, M31. It also lies in the constellation Andromeda. By galaxy standards it is tiny, only 2,400 light years across.',
+        ],
+      },
+      {
+        title: 'The picture',
+        paras: [
+          'This picture was taken in 1975 with the 4-metre Mayall telescope at Kitt Peak.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m32-noirlab.jpg', width: 1100, height: 880,
+      alt: 'A smooth, round-ish glow, bright and white at the centre and fading outwards, with a few faint stars around it.',
+      caption: '<b>A photograph.</b> Messier 32, from a ground-based telescope, reduced in size. Credit: NOIRLab/NSF/AURA. CC BY 4.0.',
+    },
+    lessons: ['kinds-of-galaxy'],
+    sources: [
+      { label: 'NOIRLab, image noao-02326: M32', url: 'https://noirlab.edu/public/images/noao-02326/' },
+    ],
+  },
+  {
+    id: 'messier-67',
+    name: 'Messier 67',
+    kind: 'Open cluster',
+    summary: 'Messier 67 is an open cluster in Cancer, some 2,500 light years away and believed to be 10 billion years old, one of the oldest known.',
+    lead: 'One of the oldest known open clusters.',
+    constellation: 'Cancer',
+    m: 67,
+    ly: 2500,
+    also: 'M67 Messier 67 NGC 2682 open cluster Cancer',
+    cells: [
+      { key: 'distance', value: 'Some 2,500', unit: 'light years' },
+      { key: 'size', value: '12', unit: 'light years across' },
+      { key: 'type', value: 'Open cluster', note: 'A group of stars in the same part of the sky, loosely bound together.' },
+      { key: 'seen', label: 'Age', value: 'Believed 10 billion', unit: 'years', note: 'Very old for an open cluster.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 67 (NGC 2682) is an open cluster in Cancer. It is believed to be 10 billion years old, which makes it one of the oldest open clusters known. It holds about 500 stars in a space 12 light years across and lies some 2,500 light years away.',
+        ],
+      },
+      {
+        title: 'The picture',
+        paras: [
+          'This picture was taken in 1975 with the 4-metre Mayall telescope at Kitt Peak.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m67-noirlab.jpg', width: 1100, height: 880,
+      alt: 'A rich, rounded cluster of many white and golden stars, concentrated towards the centre of the frame.',
+      caption: '<b>A photograph.</b> Messier 67, from a ground-based telescope, reduced in size. Credit: NOIRLab/NSF/AURA. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NOIRLab, image noao-02463: M67', url: 'https://noirlab.edu/public/images/noao-02463/' },
+    ],
+  },
 ];
 
 export const deepSky = (id: string) => DEEP_SKY.find((d) => d.id === id);
