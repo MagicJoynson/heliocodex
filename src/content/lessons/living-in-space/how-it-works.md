@@ -5,8 +5,9 @@ sources:
   - { label: "NASA image library, Shannon Walker on the treadmill (ISS024-E-007998)", url: "https://images.nasa.gov/details/iss024e007998" }
   - { label: "NASA image library, David Saint-Jacques in the cupola (iss058e003901)", url: "https://images.nasa.gov/details/iss058e003901" }
   - { label: "NASA image library, Bruce McCandless flying free (S84-27031)", url: "https://images.nasa.gov/details/S84-27031" }
-  - { label: "Wikipedia, Valeri Polyakov", url: "https://en.wikipedia.org/wiki/Valeri_Polyakov" }
-  - { label: "Wikipedia, List of spaceflight records", url: "https://en.wikipedia.org/wiki/List_of_spaceflight_records" }
+  - { label: "NASA History, Mir Space Station (SP-4225)", url: "https://www.nasa.gov/history/SP-4225/mir/mir.htm" }
+  - { label: "NASA, Mir Mission Chronicle (NASA/TP-98-207890), Mir 17", url: "https://www.nasa.gov/wp-content/uploads/static/history/SP-4225/documentation/mmc/mirmc-mir17.pdf" }
+  - { label: "NASA, President Trump Welcomes Home Record-breaking NASA Astronaut Peggy Whitson", url: "https://www.nasa.gov/news-release/president-trump-welcomes-home-record-breaking-nasa-astronaut-peggy-whitson/" }
 lastChecked: 2026-11-11
 ---
 **The station in numbers.** These are NASA's own figures.
@@ -37,7 +38,7 @@ Five space agencies from 15 countries built it and run it together.
 
 **Going outside.** The first person to leave a spacecraft and float in space was the Soviet cosmonaut Alexei Leonov, in March 1965. For nearly twenty years after that everyone who went outside was tied on. Bruce McCandless flew free of the Space Shuttle Challenger using a backpack with small gas jets, and a crewmate photographed him through the window when he was at his furthest from the ship.
 
-**The longest stays.** Valeri Polyakov, a Russian doctor, lived on the space station Mir from 8 January 1994 to 22 March 1995: 437 days in one stretch, which is still the record. He went partly to find out whether a person could stand a journey as long as one to Mars.
+**The longest stays.** Valeri Polyakov, a Russian doctor, lived on the space station Mir from 8 January 1994 to 22 March 1995: 437 days in one stretch, which is still the record.
 
 <figure class="photo">
   <img src="/img/learn/iss-cupola-saint-jacques-2019.jpg" alt="A man in a dark top floats among windows set in a ring, holding a camera with a long lens. Through the windows are blue sea and white cloud." width="1100" height="733" loading="lazy" />

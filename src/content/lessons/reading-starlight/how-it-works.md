@@ -3,9 +3,10 @@ sources:
   - { label: "NASA, Visible light", url: "https://science.nasa.gov/ems/09_visiblelight/" }
   - { label: "Nobel Prize in Physics 2019 (a planet round a Sun-like star)", url: "https://www.nobelprize.org/prizes/physics/2019/summary/" }
   - { label: "NASA, James Webb Space Telescope", url: "https://science.nasa.gov/mission/webb/" }
-  - { label: "Wikipedia, William Huggins", url: "https://en.wikipedia.org/wiki/William_Huggins" }
-  - { label: "Wikipedia, Nebulium", url: "https://en.wikipedia.org/wiki/Nebulium" }
-  - { label: "Wikipedia, Fraunhofer lines", url: "https://en.wikipedia.org/wiki/Fraunhofer_lines" }
+  - { label: "Royal Society, Huggins, On the Spectra of some of the Nebulae (Phil. Trans. 1864)", url: "https://archive.org/details/philtrans01845403" }
+  - { label: "Astronomical Society of the Pacific, Bowen, The Origin of the Chief Nebular Lines (1927)", url: "https://articles.adsabs.harvard.edu/pdf/1927PASP...39..295B" }
+  - { label: "Annalen der Physik, Kirchhoff, Ueber die Fraunhofer'schen Linien (1860)", url: "https://zenodo.org/record/1423666" }
+  - { label: "Bavarian Academy of Sciences, Fraunhofer, Bestimmung des Brechungs- und Farbenzerstreuungs-Vermögens (Ostwald's Klassiker ed.)", url: "https://archive.org/details/bub_gb_FNgEAAAAYAAJ" }
 lastChecked: 2026-11-10
 ---
 In 1835 the philosopher Auguste Comte chose the make-up of the stars as his example of something people could never know. He was wrong within thirty years.
@@ -23,7 +24,7 @@ Joseph von Fraunhofer mapped hundreds of these dark lines in sunlight in 1814 wi
 | Shift, all together, towards red or blue | Whether the star is moving away or towards us, and how fast |
 | Width | How fast the star spins, and the pressure of its gas |
 
-**Two discoveries.** In 1868 astronomers saw a line in the Sun's light that matched no known element. They concluded it was a new one, and called it helium. It was not found on Earth until 1895.
+**Two discoveries.** In 1868 astronomers saw a line in the Sun's light that matched no known element. In time it was concluded that it was a new one, and it was called helium. It was not found on Earth until 1895.
 
 In 1925 Cecilia Payne worked out from the strengths of the lines that stars are made overwhelmingly of hydrogen and helium, with everything else a small trace. This was so unexpected that she was persuaded to describe her own result as probably not real. It was right. By mass the Sun is about 73 per cent hydrogen and 25 per cent helium.
 
@@ -42,11 +43,11 @@ On the largest scale, the light of nearly every galaxy is shifted towards the re
   <figcaption><b>A chart.</b> The four lines of hydrogen that the eye can see, at 410, 434, 486 and 656 nanometres, drawn as bright lines and as dark lines. The positions are measured ones, and the colours of the band are a guide.</figcaption>
 </figure>
 
-A hot, dense body gives a smooth band. A thin, hot gas gives bright lines. A cooler gas in front of a hot body gives dark lines. Which of the three a telescope sees says at once what kind of thing it is looking at. On 29 August 1864 the English astronomer William Huggins turned a spectroscope on a small, glowing cloud called the Cat's Eye Nebula, expecting the dark-line spectrum of a crowd of faint stars. He saw a few bright lines and nothing else. The cloud was glowing gas. Until then nobody had known whether such clouds were gas or distant swarms of stars.
+A hot, dense body gives a smooth band. A thin, hot gas gives bright lines. A cooler gas in front of a hot body gives dark lines. Which of the three a telescope sees says at once what kind of thing it is looking at. On 29 August 1864 the English astronomer William Huggins turned a spectroscope on a small, glowing cloud called the Cat's Eye Nebula. He saw a few bright lines and nothing else. The cloud was glowing gas. Until then nobody had known whether such clouds were gas or distant swarms of stars.
 
 **A worked example.** The size of a shift, as a fraction of the wavelength, is the speed divided by the speed of light, which is 299,792 km a second. Hydrogen's red line is at 656.28 nanometres. For a star moving away at 30 km a second, the line moves by 656.28 × 30 ÷ 299,792, which is 0.066 of a nanometre: one part in ten thousand, easy to measure. The 50 metres a second of 51 Pegasi is a shift of one part in six million. The 9 centimetres a second that the Earth gives the Sun is three parts in ten billion (all three are sums). That is why finding an Earth round a star like the Sun this way is still beyond the best instruments.
 
-**Lines that fooled everyone.** Huggins's nebula had bright green lines that matched no element known on the Earth. For sixty years they were put down to a new element, named nebulium. In 1927 the American physicist Ira Bowen showed that they come from ordinary oxygen, in gas so thin that its atoms can sit undisturbed for long enough to give out light that they never get the chance to give out in a laboratory. Helium was a new element and nebulium was not. An unknown line is a question, and sometimes the answer is a known atom in an unfamiliar state.
+**Lines that fooled everyone.** Huggins's nebula had bright green lines that matched no element known on the Earth. For sixty years they were put down to a new element, named nebulium. In 1927 the American physicist Ira Bowen showed that they come from oxygen that has lost two electrons, in gas so thin that its atoms can sit undisturbed for long enough to give out light that they never get the chance to give out in a laboratory. Helium was a new element and nebulium was not. An unknown line is a question, and sometimes the answer is a known atom in an unfamiliar state.
 
 **Why an atom has lines at all.** The electrons in an atom can have only certain fixed amounts of energy, like the rungs of a ladder. When an electron drops from one rung to a lower one, the atom gives out light of exactly the energy between the two. When light of exactly that energy arrives, the electron can take it in and climb. Every element has its own ladder, so every element has its own lines. This was worked out by Niels Bohr in 1913, almost a century after Fraunhofer drew his map of more than 570 lines.
 

@@ -7,8 +7,11 @@ sources:
   - { label: "ESA/Hubble, Hubble finds the most distant star ever seen (2022)", url: "https://esahubble.org/news/heic2203/" }
   - { label: "NASA, Roman Space Telescope: microlensing", url: "https://science.nasa.gov/mission/roman-space-telescope/microlensing/" }
   - { label: "NASA Exoplanet Archive, planets by discovery method (counted 11 November 2026)", url: "https://exoplanetarchive.ipac.caltech.edu/" }
-  - { label: "Wikipedia, Gravitational lens (Newtonian half, Zwicky 1937, Twin QSO 1979, time delays)", url: "https://en.wikipedia.org/wiki/Gravitational_lens" }
-  - { label: "Wikipedia, Eddington experiment (1919)", url: "https://en.wikipedia.org/wiki/Eddington_experiment" }
+  - { label: "Renn and Sauer, Eclipses of the Stars: Mandl, Einstein, and the Early History of Gravitational Lensing (Max Planck Institute for the History of Science, 2000)", url: "https://www.mpiwg-berlin.mpg.de/Preprints/P160.PDF" }
+  - { label: "Sauer and Schütz, Exploring Gravitational Lensing (arXiv, 2019)", url: "https://arxiv.org/abs/1905.07174" }
+  - { label: "Walsh, Carswell and Weymann, 0957+561 A, B: twin quasistellar objects or gravitational lens? (Nature, 1979)", url: "https://www.osti.gov/etdeweb/biblio/5911385" }
+  - { label: "Kundić and others 1997, A robust determination of the time delay in 0957+561A,B", url: "https://arxiv.org/abs/astro-ph/9610162" }
+  - { label: "Kennefick, Not only because of theory: Dyson, Eddington and the competing myths of the 1919 eclipse expedition (2007)", url: "https://arxiv.org/abs/0709.0685" }
 ---
 This is a real photograph of a crowd of galaxies called Abell 370, billions of light years away. The yellowish blobs belong to the crowd. The thin blue streaks and arcs do not. They are galaxies much further off, lying behind it, and the gravity of the whole crowd has bent their light on its way to us and smeared them out of shape. How much the light bends depends on the mass in the way, seen or not, so a lens works as a pair of scales. Clusters weigh several times more than their stars and gas can account for, which is one of the main reasons for thinking dark matter is there.
 
@@ -18,7 +21,7 @@ When the far galaxy, the near one and the Earth sit almost exactly in a line, th
 
 When the line-up is a little off, the ring breaks into separate copies. The four bright dots here, known as the Einstein Cross and found in 1985, are one single quasar, the blazing centre of a far galaxy, seen four times over. Its light set out about 10 billion years ago. The faint glow in the middle is the galaxy doing the bending, whose light has taken only about half a billion years to get here.
 
-The paths are not the same length, so the four pictures arrive at different times, and astronomers use the delays to measure how fast the universe is expanding. In 1937 Fritz Zwicky suggested that galaxies could act as lenses. It was confirmed in 1979, when two close quasars turned out to be a single one seen twice.
+The paths are not the same length, so the four pictures arrive at different times, and astronomers use the delays to measure how fast the universe is expanding. In 1937 Fritz Zwicky suggested that galaxies could act as lenses. The first example was found in 1979, when two close quasars turned out to be a single one seen twice.
 
 Bending the light also gathers it. Light that was heading wide of the Earth is turned towards us, so the thing behind looks brighter than it has any right to. In 2022 Hubble picked out a single star, nicknamed Earendel, whose light set out 12.9 billion years ago. A cluster of galaxies in front of it makes it look a thousand times brighter or more. Without that, no telescope could have seen it.
 

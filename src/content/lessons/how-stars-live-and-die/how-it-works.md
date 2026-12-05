@@ -4,7 +4,10 @@ sources:
   - { label: "NASA, Stars", url: "https://science.nasa.gov/universe/stars/" }
   - { label: "NASA, Types of stars", url: "https://science.nasa.gov/universe/stars/types/" }
   - { label: "NASA, Sun facts", url: "https://science.nasa.gov/sun/facts/" }
+  - { label: "ESO, Press release eso0708 on SN 1987A", url: "https://www.eso.org/public/news/eso0708/" }
+  - { label: "Scholberg, Supernova Neutrino Detection (Annual Review of Nuclear and Particle Science, 2012)", url: "https://arxiv.org/abs/1205.6003" }
   - { label: "Wikipedia, SN 1987A", url: "https://en.wikipedia.org/wiki/SN_1987A" }
+  - { label: "NASA Imagine the Universe, White dwarfs", url: "https://imagine.gsfc.nasa.gov/science/objects/dwarfs2.html" }
   - { label: "Wikipedia, Chandrasekhar limit", url: "https://en.wikipedia.org/wiki/Chandrasekhar_limit" }
 lastChecked: 2026-11-10
 ---

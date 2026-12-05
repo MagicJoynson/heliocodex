@@ -5,8 +5,11 @@ sources:
   - { label: "NASA, IMAP mission", url: "https://science.nasa.gov/mission/imap/" }
   - { label: "NASA, Mars facts", url: "https://science.nasa.gov/mars/facts/" }
   - { label: "Wikipedia, Solar wind (Biermann, Parker, Mariner 2)", url: "https://en.wikipedia.org/wiki/Solar_wind" }
+  - { label: "NASA, NASA Spacecraft Embarks on Historic Journey Into Interstellar Space", url: "https://www.nasa.gov/news-release/nasa-spacecraft-embarks-on-historic-journey-into-interstellar-space/" }
+  - { label: "NASA JPL, NASA's Voyager 2 Probe Enters Interstellar Space", url: "https://www.jpl.nasa.gov/news/news.php?feature=7301" }
+  - { label: "NASA JPL, Voyager 2 Proves Solar System Is Squashed", url: "https://www.jpl.nasa.gov/news/voyager-2-proves-solar-system-is-squashed/" }
   - { label: "Wikipedia, Heliosphere (termination shock crossings)", url: "https://en.wikipedia.org/wiki/Heliosphere" }
-  - { label: "Wikipedia, Parker Solar Probe", url: "https://en.wikipedia.org/wiki/Parker_Solar_Probe" }
+  - { label: "NASA, NASA Renames Solar Probe Mission to Honor Pioneering Physicist Eugene Parker", url: "https://www.nasa.gov/feature/goddard/2017/nasa-renames-solar-probe-mission-to-honor-pioneering-physicist-eugene-parker" }
 lastChecked: 2026-11-10
 ---
 **Why there is a wind.** The Sun's outer atmosphere, the corona, is so hot that the Sun's gravity cannot hold on to it. It boils away into space all the time. This is the solar wind: mostly protons and electrons, carrying some of the Sun's magnetic field along with them.

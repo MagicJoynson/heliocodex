@@ -5,9 +5,11 @@ sources:
   - { label: "NOAA Space Weather Prediction Center, Sunspots and the solar cycle", url: "https://www.swpc.noaa.gov/phenomena/sunspotssolar-cycle" }
   - { label: "NOAA Space Weather Prediction Center, Coronal mass ejections", url: "https://www.swpc.noaa.gov/phenomena/coronal-mass-ejections" }
   - { label: "NASA, Parker Solar Probe", url: "https://science.nasa.gov/mission/parker-solar-probe/" }
-  - { label: "Wikipedia, Heinrich Schwabe", url: "https://en.wikipedia.org/wiki/Heinrich_Schwabe" }
-  - { label: "Wikipedia, Maunder Minimum", url: "https://en.wikipedia.org/wiki/Maunder_Minimum" }
-  - { label: "Wikipedia, Carrington Event", url: "https://en.wikipedia.org/wiki/Carrington_Event" }
+  - { label: "Arlt, The sunspot observations by Samuel Heinrich Schwabe (Astronomische Nachrichten, 2011)", url: "https://arxiv.org/abs/1110.3620" }
+  - { label: "Usoskin et al., The Maunder minimum (1645-1715) was indeed a Grand minimum (Astronomy & Astrophysics, 2015)", url: "https://arxiv.org/abs/1507.05191" }
+  - { label: "Beckman and Mahoney, The Maunder Minimum and climate change (STScI LISA III meeting)", url: "http://www.stsci.edu/stsci/meetings/lisa3/beckmanj.html" }
+  - { label: "Hayakawa et al., Low-latitude aurorae during the extreme space weather events in 1859 (Astrophysical Journal, 2019)", url: "https://arxiv.org/abs/1811.02786" }
+  - { label: "Green and Boardsen, Duration and extent of the great auroral storm of 1859 (Advances in Space Research, 2006)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5215858" }
 lastChecked: 2026-11-10
 ---
 **It is all magnetism.** The Sun is made of plasma, gas so hot that it carries electric currents, and moving currents make magnetic fields. The Sun does not turn as a solid ball. Its equator goes round in about 25 days and the regions near its poles take about 36. That difference drags the magnetic field round and round, winding it up like elastic until it is tangled and strained.
@@ -33,7 +35,7 @@ lastChecked: 2026-11-10
 
 **When the cycle stopped.** Between about 1645 and 1715 sunspots almost vanished. Astronomers were looking, with good telescopes, and in some decades saw fewer spots than now appear in a single busy week. The gap is called the Maunder Minimum. It shows that the eleven-year beat is not guaranteed, and nobody can yet say when it might falter again.
 
-**How fast a storm travels.** Light from a flare takes 8 minutes to reach the Earth, so by the time a flare is seen, its X-rays have already arrived. The cloud of gas is slower. A typical one takes about two days to cover the 150 million km, which works out at about 870 km a second. The cloud of 1859 took only 17.6 hours, which is about 2,400 km a second (both are sums from the distance and the time).
+**How fast a storm travels.** Light from a flare takes 8 minutes to reach the Earth, so by the time a flare is seen, its X-rays have already arrived. The cloud of gas is slower. A typical one takes about two days to cover the 150 million km, which works out at about 870 km a second. The cloud of 1859 took only about 17 hours, which is about 2,500 km a second (both are sums from the distance and the time).
 
 **How warnings are given.** Spacecraft watch the Sun from a point 1.5 million km from the Earth on the sunward side. They see flares at once and can watch a cloud set off. As the cloud sweeps over them they measure its speed and, most important, which way its magnetic field points, because a cloud does most damage when its field is opposite to the Earth's. At 500 km a second the cloud then needs about 50 minutes to cover the last 1.5 million km, and a very fast one needs less than a quarter of an hour (sums). That short gap is the firm warning that grid operators get. Forecasts made days ahead are rougher.
 

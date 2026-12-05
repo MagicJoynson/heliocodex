@@ -1,6 +1,7 @@
 ---
 sources:
-  - { label: "Wikipedia, Observable universe", url: "https://en.wikipedia.org/wiki/Observable_universe" }
+  - { label: "Planck Collaboration, Planck 2018 results. VI. Cosmological parameters", url: "https://arxiv.org/abs/1807.06209" }
+  - { label: "Conselice et al., The evolution of galaxy number density at z < 8 and its implications (2016)", url: "https://arxiv.org/abs/1607.03909" }
   - { label: "Astronomy magazine, The size of the universe (June 2024)", url: "https://www.astronomy.com/science/size-of-the-universe/" }
   - { label: "NASA, WMAP overview", url: "https://science.nasa.gov/mission/wmap/wmap-overview/" }
   - { label: "Davis and Lineweaver, Expanding confusion (2003)", url: "https://arxiv.org/abs/astro-ph/0310808" }

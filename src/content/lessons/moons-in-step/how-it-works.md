@@ -6,8 +6,8 @@ sources:
   - { label: "NASA, Janus", url: "https://science.nasa.gov/saturn/moons/janus/" }
   - { label: "NASA NSSDC Jovian satellite fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html" }
   - { label: "NASA NSSDC Mercury fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html" }
-  - { label: "Wikipedia, Kirkwood gap", url: "https://en.wikipedia.org/wiki/Kirkwood_gap" }
-  - { label: "Wikipedia, HD 110067", url: "https://en.wikipedia.org/wiki/HD_110067" }
+  - { label: "Minton and Malhotra, A record of planet migration in the main asteroid belt (Nature, 2009; arXiv copy)", url: "https://arxiv.org/abs/0906.4574" }
+  - { label: "Luque and others, A resonant sextuplet of sub-Neptunes transiting the bright star HD 110067 (Nature, 2023; arXiv copy)", url: "https://arxiv.org/abs/2311.17775" }
 lastChecked: 2026-11-10
 ---
 **Whole numbers.** Two moons are in resonance when their periods are in a simple ratio, such as 2 to 1. Then they meet at the same point of their orbits every time, and each meeting pulls the same way as the last. Small pulls that would otherwise cancel out add up instead.
@@ -54,7 +54,7 @@ Saturn has the same arrangement on a smaller scale. Enceladus goes round twice f
 
 **Why Neptune and Pluto never meet.** Pluto's stretched orbit brings it closer to the Sun than Neptune for 20 years in every 248. That looks like a collision waiting to happen. But three laps of Neptune take 494 years and two laps of Pluto take 496, near enough the same (sums from NASA's figures). Whenever Pluto is crossing Neptune's path, Neptune is far away round the other side of its orbit. The two never come closer than about 17 times the distance from the Earth to the Sun.
 
-**Chains round other stars.** The seven planets of TRAPPIST-1 are in step all the way along: in the time the outermost goes round twice, the others go round 3, 4, 6, 9, 15 and 24 times. A star called HD 110067 has six planets in a chain of the same kind. Such chains are thought to be left over from the way planets drift inward through the disc they form in. They are fragile, and a system that still has one has probably been undisturbed since it formed.
+**Chains round other stars.** The seven planets of TRAPPIST-1 are in step all the way along: in the time the outermost goes round twice, the others go round 3, 4, 6, 9, 15 and 24 times. A star called HD 110067 has six planets in a chain of the same kind. Such chains are thought to be left over from the way planets drift inward through the disc they form in. A system that still has one has probably been undisturbed since it formed.
 
 **Common mistakes.**
 

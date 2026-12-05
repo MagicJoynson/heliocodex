@@ -2,10 +2,10 @@
 sources:
   - { label: "NASA Space Place, What are constellations?", url: "https://spaceplace.nasa.gov/constellations/en/" }
   - { label: "HYG star database v4.4, David Nash", url: "https://codeberg.org/astronexus/hyg" }
-  - { label: "Wikipedia, IAU designated constellations (1922, Delporte, 1930)", url: "https://en.wikipedia.org/wiki/IAU_designated_constellations" }
+  - { label: "IAU, The Constellations (1922, Delporte, 1930)", url: "https://www.iau.org/IAU/IAU/Astronomy-FAQs/Constellations.aspx" }
   - { label: "Wikipedia, Axial precession (25,772 years; Thuban, Vega)", url: "https://en.wikipedia.org/wiki/Axial_precession" }
-  - { label: "Wikipedia, Nicolas-Louis de Lacaille", url: "https://en.wikipedia.org/wiki/Nicolas-Louis_de_Lacaille" }
-  - { label: "Wikipedia, Bayer designation", url: "https://en.wikipedia.org/wiki/Bayer_designation" }
+  - { label: "Ian Ridpath, Star Tales: Lacaille's southern survey", url: "http://www.ianridpath.com/startales/startales1d.html" }
+  - { label: "Ian Ridpath, Star Tales: Bayer's Uranometria and Bayer letters", url: "http://www.ianridpath.com/startales/bayer.html" }
 lastChecked: 2026-11-10
 ---
 The word constellation is used in two ways. To most people it is a figure made by joining bright stars. To astronomers it is one of 88 areas that together cover the whole sky, so that every star, galaxy and passing comet is in exactly one of them. The figures are old and came first. The areas are the modern, official version.

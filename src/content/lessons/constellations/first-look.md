@@ -2,8 +2,10 @@
 sources:
   - { label: "NASA Space Place, What are constellations?", url: "https://spaceplace.nasa.gov/constellations/en/" }
   - { label: "HYG star database v4.4, David Nash", url: "https://codeberg.org/astronexus/hyg" }
+  - { label: "IAU, The Constellations", url: "https://www.iau.org/IAU/IAU/Astronomy-FAQs/Constellations.aspx" }
   - { label: "Wikipedia, IAU designated constellations", url: "https://en.wikipedia.org/wiki/IAU_designated_constellations" }
-  - { label: "Wikipedia, Hydra (constellation)", url: "https://en.wikipedia.org/wiki/Hydra_(constellation)" }
+  - { label: "Ian Ridpath, Star Tales: Hydra", url: "http://www.ianridpath.com/startales/hydra.html" }
+  - { label: "Ian Ridpath, Star Tales: Crux", url: "http://www.ianridpath.com/startales/crux.html" }
   - { label: "Wikipedia, Big Dipper", url: "https://en.wikipedia.org/wiki/Big_Dipper" }
 ---
 Look at the stars for long enough and you start to see shapes: a hunter, a plough, a cross. People everywhere have done this, and different peoples saw different pictures in the same stars. These join-the-dots pictures are constellations.

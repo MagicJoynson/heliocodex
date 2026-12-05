@@ -5,8 +5,8 @@ sources:
   - { label: "NIST, Pair of aluminium atomic clocks reveal Einstein’s relativity at a personal scale (2010)", url: "https://www.nist.gov/news-events/news/2010/09/nist-pair-aluminum-atomic-clocks-reveal-einsteins-relativity-personal-scale" }
   - { label: "Richard Pogge, Ohio State University, Real-world relativity: the GPS navigation system", url: "https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps.html" }
   - { label: "ESO, First image of a black hole (2019). Picture: EHT Collaboration, CC BY 4.0", url: "https://www.eso.org/public/news/eso1907/" }
-  - { label: "Wikipedia, Eddington experiment (organisers and expeditions, 1919)", url: "https://en.wikipedia.org/wiki/Eddington_experiment" }
-  - { label: "Wikipedia, Apollo 15 (the hammer and feather)", url: "https://en.wikipedia.org/wiki/Apollo_15" }
+  - { label: "Dyson, Eddington and Davidson, A determination of the deflection of light by the Sun’s gravitational field (Phil. Trans. R. Soc. A, 1920)", url: "https://zenodo.org/record/1432106" }
+  - { label: "NASA, Apollo Lunar Surface Journal: Apollo 15, The Hammer and the Feather", url: "https://apollojournals.org/alsj/a15/a15.clsout3.html" }
   - { label: "Walter Isaacson, How Einstein reinvented reality (Scientific American): the 1907 thought in the patent office", url: "https://www.scientificamerican.com/article/how-einstein-reinvented-reality/" }
 ---
 Newton's law of gravity says how strongly two things pull on each other, and it works beautifully. It never said how the pull gets across empty space. In 1915 Einstein gave an answer that did away with the pull altogether. A heavy thing like the Sun bends the space and time round it. A planet is not being tugged. It is going as straight as it can through space that is curved.

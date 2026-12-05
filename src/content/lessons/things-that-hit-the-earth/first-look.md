@@ -6,7 +6,9 @@ sources:
   - { label: "NASA, DART mission impact changed asteroid’s motion in space", url: "https://www.nasa.gov/news-release/nasa-confirms-dart-mission-impact-changed-asteroids-motion-in-space/" }
   - { label: "NASA/JPL, Small-Body Database (count of near-Earth objects on 11 November 2026)", url: "https://ssd.jpl.nasa.gov/tools/sbdb_query.html" }
   - { label: "Wikipedia, Tunguska event", url: "https://en.wikipedia.org/wiki/Tunguska_event" }
+  - { label: "Meteor Crater (Barringer Crater Company), Home page (age about 50,000 years, impactor about 150 feet)", url: "https://meteorcrater.com/" }
   - { label: "Wikipedia, Meteor Crater", url: "https://en.wikipedia.org/wiki/Meteor_Crater" }
+  - { label: "NASA/JPL CNEOS, Additional details on the large fireball event over Russia on Feb. 15, 2013", url: "https://cneos.jpl.nasa.gov/news/fireball_130301.html" }
   - { label: "Wikipedia, Chelyabinsk meteor", url: "https://en.wikipedia.org/wiki/Chelyabinsk_meteor" }
   - { label: "Wikipedia, Hera (spacecraft)", url: "https://en.wikipedia.org/wiki/Hera_(spacecraft)" }
   - { label: "Wikipedia, Chicxulub crater", url: "https://en.wikipedia.org/wiki/Chicxulub_crater" }
@@ -25,4 +27,4 @@ So astronomers keep watch. Telescopes sweep the sky every clear night for anythi
 
 In 2022 came the next step: seeing whether one could be moved. NASA picked a small asteroid called Dimorphos, 160 metres long, which circles a larger one. It was no danger to anybody. On 26 September a spacecraft called DART was flown straight into it at about 22,500 kilometres an hour. This is one of the last pictures it sent, eleven seconds before it hit.
 
-It worked. Before the crash, Dimorphos took 11 hours 55 minutes to go once round its companion. Afterwards it took 11 hours 23 minutes, 32 minutes shorter. The European spacecraft Hera is due at the pair in late 2026 to look at what DART left behind. For the first time, people had changed the path of something in the sky.
+It worked. Before the crash, Dimorphos took 11 hours 55 minutes to go once round its companion. Afterwards it took 11 hours 23 minutes, 32 minutes shorter. The European spacecraft Hera is due at the pair around the turn of 2026 and 2027 to look at what DART left behind. For the first time, people had changed the path of something in the sky.

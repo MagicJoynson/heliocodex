@@ -1,13 +1,16 @@
 ---
 sources:
-  - { label: "Wikipedia, Discovery of Neptune", url: "https://en.wikipedia.org/wiki/Discovery_of_Neptune" }
-  - { label: "Wikipedia, Urbain Le Verrier", url: "https://en.wikipedia.org/wiki/Urbain_Le_Verrier" }
-  - { label: "Wikipedia, John Couch Adams", url: "https://en.wikipedia.org/wiki/John_Couch_Adams" }
+  - { label: "Krajnović, That Star Is Not on the Map: The German Side of the Discovery (in Neptune: From Grand Discovery to a World Revealed, arXiv)", url: "https://arxiv.org/abs/2108.06305" }
+  - { label: "Smithsonian Institution, Gould, Report on the History of the Discovery of Neptune (1850)", url: "https://archive.org/details/reportonhistoryo00goul" }
+  - { label: "Royal Astronomical Society, Adams, An Explanation of the Observed Irregularities in the Motion of Uranus (Monthly Notices 7, 1846)", url: "https://archive.org/details/paper-doi-10_1093_mnras_7_9_149" }
+  - { label: "Laskar, Des premiers travaux de Le Verrier à la découverte de Neptune (Comptes Rendus Physique, arXiv)", url: "https://arxiv.org/abs/1710.03688" }
+  - { label: "Bernieri et al., Systematic errors in Galileo's astronomical observations and alleged anomalies in the position of Neptune (Journal of Astronomical History and Heritage, 2022)", url: "https://arxiv.org/abs/2207.06097" }
+  - { label: "NASA Science, Triton", url: "https://science.nasa.gov/neptune/moons/triton/" }
   - { label: "NASA NSSDC Neptune fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html" }
   - { label: "NASA NSSDC Uranus fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html" }
-  - { label: "Wikipedia, Neptune", url: "https://en.wikipedia.org/wiki/Neptune" }
-  - { label: "Wikipedia, Vulcan (hypothetical planet)", url: "https://en.wikipedia.org/wiki/Vulcan_(hypothetical_planet)" }
-  - { label: "Wikipedia, Planets beyond Neptune (Planet X and the discovery of Pluto)", url: "https://en.wikipedia.org/wiki/Planets_beyond_Neptune" }
+  - { label: "NASA Science, Neptune facts", url: "https://science.nasa.gov/neptune/facts/" }
+  - { label: "Standish, Planet X: No dynamical evidence in the optical observations (Astronomical Journal, 1993)", url: "https://ui.adsabs.harvard.edu/abs/1993AJ....105.2000S" }
+  - { label: "IAU Commission 4, Historical Reflections on the Work of IAU Commission 4 (Ephemerides) (arXiv)", url: "https://arxiv.org/abs/1511.01546" }
   - { label: "Batygin and Brown, Evidence for a distant giant planet in the Solar System (Astronomical Journal, 2016)", url: "https://arxiv.org/abs/1601.05438" }
   - { label: "Live Science, Planet Nine: is the search for this elusive world nearly over?", url: "https://www.livescience.com/space/planets/planet-nine-is-the-search-for-this-elusive-world-nearly-over" }
 lastChecked: 2026-11-13
@@ -24,7 +27,7 @@ recheck: { what: "Whether Planet Nine, or any other large planet beyond Neptune,
 | 1843 to 1845 | John Couch Adams works on the problem in Cambridge |
 | 10 November 1845 | Urbain Le Verrier presents his first paper on Uranus in Paris |
 | 1 June 1846 | Le Verrier gives the unknown planet's position |
-| 8 and 12 August 1846 | James Challis at Cambridge sees it without recognising it |
+| 4 and 12 August 1846 | James Challis at Cambridge sees it without recognising it |
 | 31 August 1846 | Le Verrier gives its mass and orbit |
 | night of 23 to 24 September 1846 | Johann Galle and Heinrich d'Arrest find it in Berlin |
 | 10 October 1846 | William Lassell finds Neptune's largest moon, Triton |
@@ -39,7 +42,7 @@ Their orbits were wrong, but their positions for 1846 were close. That was partl
 
 **Neptune in numbers.** It is about 30 times as far from the Sun as the Earth is, 4,500 million km. It is about four times as wide as the Earth and 17 times as heavy. At its distance it is far too faint to see without a telescope. One trip round the Sun takes about 165 years, so in July 2011 Neptune finished the first whole orbit anyone has seen since it was found.
 
-**The trick that failed.** Mercury's orbit is a slightly stretched loop, and the loop itself turns slowly round the Sun. Almost all of that turning is explained by the pulls of the other planets, but not quite. In 1859 Le Verrier suggested another unseen planet, inside Mercury's orbit, and it was given a name, Vulcan. People reported seeing it, but nobody could find it again. In 1915 Albert Einstein showed that his new theory of gravity, general relativity, explains the leftover turning exactly. There was no planet. That time the law of gravity was what needed changing.
+**The trick that failed.** Mercury's orbit is a slightly stretched loop, and the loop itself turns slowly round the Sun. Almost all of that turning is explained by the pulls of the other planets, but not quite. In 1859 Le Verrier suggested another unseen planet, inside Mercury's orbit, and it was given a name, Vulcan. People reported seeing it, but nobody could find it again. In 1915 Albert Einstein showed that his new theory of gravity, general relativity, explains the leftover turning almost exactly. There was no planet. That time the law of gravity was what needed changing.
 
 **Planet X and Pluto.** In the early 1900s Percival Lowell thought the paths of Uranus and Neptune still did not quite fit, and searched for a "Planet X". In 1930 Clyde Tombaugh, at Lowell's observatory, found Pluto. But Pluto is far too small to pull on Uranus or Neptune noticeably. The leftover errors were later traced to a small mistake in the mass used for Neptune, put right after Voyager 2 flew past in 1989. Pluto was found in a good search for a wrong reason.
 

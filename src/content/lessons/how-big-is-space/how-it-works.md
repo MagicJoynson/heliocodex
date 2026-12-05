@@ -6,7 +6,9 @@ sources:
   - { label: "NASA, the Andromeda Galaxy", url: "https://science.nasa.gov/universe/galaxies/andromeda-galaxy/" }
   - { label: "NASA, Voyager 1", url: "https://science.nasa.gov/mission/voyager/voyager-1/" }
   - { label: "NASA NSSDC Moon fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
-  - { label: "Wikipedia, Lunar Laser Ranging experiments", url: "https://en.wikipedia.org/wiki/Lunar_Laser_Ranging_experiment" }
+  - { label: "Murphy, Lunar laser ranging: the millimeter challenge (Reports on Progress in Physics, 2013)", url: "https://arxiv.org/abs/1309.6294" }
+  - { label: "NIST, To the Moon and Back in 2.5 Seconds", url: "https://www.nist.gov/nist-time-capsule/any-object-any-need-call-nist/moon-and-back-25-seconds" }
+  - { label: "NASA GSFC, Apollo laser ranging and accuracy of eclipse predictions", url: "https://eclipse.gsfc.nasa.gov/SEhelp/ApolloLaser.html" }
   - { label: "Wikipedia, Asteroid belt", url: "https://en.wikipedia.org/wiki/Asteroid_belt" }
 ---
 No single ruler works for space. Each step outward is so much bigger than the last that the only sensible way to count is in powers of ten, with a new unit every few steps.
@@ -69,7 +71,7 @@ Voyager 1 is the fastest thing to have left the Solar System, and it has been fl
 
 **A common mistake: the pictures in books.** Nearly every picture of the Solar System shows the planets as fat balls in a row, close together. No picture on a page can show both their sizes and their distances truly. On a page 30 cm wide with Neptune at the edge, the Sun would be a dot a tenth of a millimetre across and the Earth too small to print.
 
-**Another: the asteroid belt is crowded.** Films show spacecraft dodging rocks. The belt holds millions of asteroids, but it is so large that the average gap between neighbours is close to a million kilometres, more than twice the distance from the Earth to the Moon. Spacecraft have crossed it many times and none has hit anything. From one asteroid you would see the next as a point of light, if at all.
+**Another: the asteroid belt is crowded.** Films show spacecraft dodging rocks. The belt holds millions of asteroids, but it is so large that the average gap between neighbours is close to a million kilometres, more than twice the distance from the Earth to the Moon. Spacecraft have crossed it many times without trouble. From one asteroid you would see the next as a point of light, if at all.
 
 **How much is out there.** Our galaxy holds at least 100 billion stars, and the part of the universe that can be seen holds galaxies in numbers of the same order or more. The distances between stars are huge compared with the stars themselves, which is why they almost never collide. Galaxies are another matter. The Andromeda Galaxy is only about 25 widths of the Milky Way away, so galaxies are packed far closer for their size than stars are, and they run into each other often.
 

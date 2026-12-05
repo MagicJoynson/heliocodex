@@ -8,7 +8,7 @@ import { photoScene, line } from '../kit';
 const backdrop = stars(70, 1990);
 const HUBBLE = 'A real photograph: the Hubble Space Telescope in orbit, taken from the space shuttle Atlantis on 19 May 2009, just after the last crew to visit had let it go. The curve of the Earth is at the bottom left. Credit: NASA.';
 
-const DEEP = 'A real picture by the James Webb Space Telescope, shown on 11 July 2022: the cluster of galaxies SMACS 0723 and thousands of galaxies beyond it. The stars with spikes are in our own galaxy. Everything else is a galaxy. Taken in infrared, so the colours were chosen. Credit: NASA, ESA, CSA, STScI. CC BY 4.0.';
+const DEEP = 'A real picture by the James Webb Space Telescope, first shown in July 2022: the cluster of galaxies SMACS 0723 and thousands of galaxies beyond it. The stars with spikes are in our own galaxy. Everything else is a galaxy. Taken in infrared, so the colours were chosen. Credit: NASA, ESA, CSA, STScI. CC BY 4.0.';
 
 export const lens = photoScene({ src: '/img/learn/webb-first-deep-field.jpg', caption: DEEP, say: ['', ''], hero: true, cover: true, zoom: [1, 1.1], focus: [0.6, 0.5] });
 

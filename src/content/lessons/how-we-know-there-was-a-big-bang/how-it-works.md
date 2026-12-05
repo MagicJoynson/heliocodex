@@ -4,7 +4,7 @@ sources:
   - { label: "ESA, Planck and the cosmic microwave background", url: "https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_and_the_cosmic_microwave_background" }
   - { label: "Particle Data Group, review of Big Bang nucleosynthesis (2024)", url: "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-bbang-nucleosynthesis.pdf" }
   - { label: "ESA/Hubble, Hubble sees galaxies galore: the Ultra Deep Field (2004)", url: "https://esahubble.org/images/heic0406a/" }
-  - { label: "Wikipedia, Big Bang: the name", url: "https://en.wikipedia.org/wiki/Big_Bang" }
+  - { label: "Kragh, Big Bang: the etymology of a name (Astronomy & Geophysics, 2013)", url: "https://academic.oup.com/astrogeo/article/54/2/2.28/221107" }
   - { label: "The Nobel Prize in Physics 1978", url: "https://www.nobelprize.org/prizes/physics/1978/summary/" }
   - { label: "NASA, COBE", url: "https://science.nasa.gov/mission/cobe/" }
 lastChecked: 2026-11-11

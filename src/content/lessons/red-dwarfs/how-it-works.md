@@ -2,8 +2,23 @@
 sources:
   - { label: "Adams and Laughlin, A dying universe (Reviews of Modern Physics, 1997): main-sequence lifetime of a star of 0.1 solar masses", url: "https://arxiv.org/abs/astro-ph/9701131" }
   - { label: "Wikipedia, Red dwarf", url: "https://en.wikipedia.org/wiki/Red_dwarf" }
+  - { label: "RECONS (Georgia State University), Census of objects nearer than 10 parsecs", url: "http://www.recons.org/census.posted.htm" }
+  - { label: "Mamajek (University of Rochester), A modern mean dwarf stellar colour and effective temperature sequence", url: "http://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt" }
+  - { label: "Dieterich et al. 2014, The Solar Neighborhood XXXII: The hydrogen burning limit (arXiv)", url: "https://arxiv.org/abs/1312.1736" }
+  - { label: "Adams, Laughlin and Graves 2004, Red dwarfs and the end of the main sequence (Revista Mexicana de Astronomia y Astrofisica)", url: "http://www.astroscu.unam.mx/rmaa/RMxAC..22/PDF/RMxAC..22_adams.pdf" }
   - { label: "Wikipedia, Proxima Centauri", url: "https://en.wikipedia.org/wiki/Proxima_Centauri" }
+  - { label: "ESO, Planet Found in Habitable Zone Around Nearest Star (eso1629)", url: "https://www.eso.org/public/news/eso1629/" }
+  - { label: "Anglada-Escude et al. 2016, A terrestrial planet candidate in a temperate orbit around Proxima Centauri (Nature, arXiv)", url: "https://arxiv.org/abs/1609.03449" }
+  - { label: "Faria et al. 2022, A candidate short-period sub-Earth orbiting Proxima Centauri (arXiv)", url: "https://arxiv.org/abs/2202.05188" }
+  - { label: "Suarez Mascareno et al. 2025, Diving into the planetary system of Proxima with NIRPS (arXiv)", url: "https://arxiv.org/abs/2507.21751" }
+  - { label: "Howard et al. 2018, The first naked-eye superflare detected from Proxima Centauri (arXiv)", url: "https://arxiv.org/abs/1804.02001" }
+  - { label: "MacGregor et al. 2021, Discovery of an extremely short duration flare from Proxima Centauri (arXiv)", url: "https://arxiv.org/abs/2104.09519" }
+  - { label: "Kervella, Thevenin and Lovis 2017, Proxima's orbit around Alpha Centauri (arXiv)", url: "https://arxiv.org/abs/1611.03495" }
   - { label: "Wikipedia, Barnard's Star", url: "https://en.wikipedia.org/wiki/Barnard%27s_Star" }
+  - { label: "RECONS (Georgia State University), The 100 nearest star systems", url: "http://www.recons.org/TOP100.posted.htm" }
+  - { label: "Basant et al. 2025, Four sub-Earth planets orbiting Barnard's Star from MAROON-X and ESPRESSO (arXiv)", url: "https://arxiv.org/abs/2503.08095" }
+  - { label: "France et al. 2020, The high-energy radiation environment around a 10 Gyr M dwarf (arXiv)", url: "https://arxiv.org/abs/2009.01259" }
+  - { label: "Bobylev 2010, Searching for stars closely encountering with the Solar System (arXiv)", url: "https://arxiv.org/abs/1003.2160" }
   - { label: "ESA/Hubble, Hubble's view of Proxima Centauri", url: "https://esahubble.org/images/potw1343a/" }
 lastChecked: 2026-11-12
 ---
@@ -14,7 +29,7 @@ lastChecked: 2026-11-12
 | Star | Distance | Mass, Sun = 1 | Notes |
 | --- | --- | --- | --- |
 | Proxima Centauri | 4.25 light years | 0.12 | The nearest star. It circles the pair of stars called Alpha Centauri about once in 547,000 years |
-| Barnard's Star | 5.96 light years | 0.16 | About 10 billion years old. Four small planets, all confirmed by 2025 |
+| Barnard's Star | 5.96 light years | 0.16 | About 10 billion years old. Four small planets reported by 2025, two of them still candidates |
 | TRAPPIST-1 | about 40 light years | 0.09 | Seven planets about the size of the Earth |
 
 **Proxima.** It was found in 1915 by Robert Innes at the Union Observatory in Johannesburg. Its surface is at about 2,830 kelvin and it turns once in about 85 days. Taking all its light and heat together it gives out about 0.16 per cent of the Sun's power, which is one part in about 640. In visible light alone it gives out far less, about one part in 18,000. Both fractions were worked out here from the percentages given by Wikipedia. Full daylight cut by 18,000 times is about the light of late dusk.
@@ -23,9 +38,9 @@ lastChecked: 2026-11-12
 
 **Stirred, not layered.** In the Sun, the helium made at the centre stays at the centre. The fuel there runs out while most of the Sun's hydrogen, further out, is never used. A red dwarf below about a third of the Sun's mass is different. It boils from the centre to the surface, so the helium is carried away and fresh hydrogen is carried in. Small fuel tank, tiny flame, and nearly every drop used: that is why they last so long. A star like Barnard's should shine for about 2,500 billion years.
 
-**What happens in the end?** Nobody has seen it, because it has not happened yet. The theory is that the smaller red dwarfs never swell into red giants as the Sun will. They slowly grow hotter and bluer for a few billion years and then fade into white dwarfs made of helium.
+**What happens in the end?** Nobody has seen it, because it has not happened yet. The theory is that the smaller red dwarfs never swell into red giants as the Sun will. They slowly grow hotter and bluer for trillions of years and then fade into white dwarfs made of helium.
 
-**Flares and life.** The flare of March 2016 on Proxima is thought to be one of about five as large each year. On 6 May 2019 another was, for a moment, the brightest ever recorded from the star in ultraviolet light. A planet close in would need a thick atmosphere or a strong magnetic shield to keep its air. There is another side to it: red dwarfs calm down as they age, and they offer a steady home for a thousand times longer than the Sun can.
+**Flares and life.** The flare of March 2016 on Proxima is thought to be one of about five as large each year. On 1 May 2019 another was, for a moment, the brightest ever recorded from the star in ultraviolet light. A planet close in would need a thick atmosphere or a strong magnetic shield to keep its air. There is another side to it: red dwarfs calm down as they age, and they offer a steady home for a thousand times longer than the Sun can.
 
 **Proxima's planets.** Proxima b was announced on 24 August 2016. It is at least 1.06 times as heavy as the Earth and lies 0.048 of the Earth's distance from its star, eight times closer than Mercury is to the Sun. Worked out here. A second, smaller planet, Proxima d, goes round in 5.1 days and was confirmed in 2025. A third has been claimed and is disputed.
 

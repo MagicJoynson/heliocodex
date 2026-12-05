@@ -3,8 +3,14 @@ sources:
   - { label: "NASA, Solar System facts", url: "https://science.nasa.gov/solar-system/solar-system-facts/" }
   - { label: "ESO, ALMA image of the disc around HL Tauri", url: "https://www.eso.org/public/news/eso1436/" }
   - { label: "NASA, Exoplanets", url: "https://science.nasa.gov/exoplanets/" }
+  - { label: "Connelly et al., The Absolute Chronology and Thermal Processing of Solids in the Solar Protoplanetary Disk (Science, 2012)", url: "https://pubmed.ncbi.nlm.nih.gov/23118187/" }
+  - { label: "Kruijer et al., Age of Jupiter inferred from the distinct genetics and formation times of meteorites (PNAS, 2017)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5495263" }
+  - { label: "Canup, Forming a Moon with an Earth-like Composition via a Giant Impact (Science, 2012)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6476314" }
+  - { label: "Tsiganis et al., Origin of the orbital architecture of the giant planets of the Solar System (Nature, 2005)", url: "https://pubmed.ncbi.nlm.nih.gov/15917800/" }
   - { label: "Wikipedia, Formation and evolution of the Solar System", url: "https://en.wikipedia.org/wiki/Formation_and_evolution_of_the_Solar_System" }
-  - { label: "Wikipedia, PDS 70", url: "https://en.wikipedia.org/wiki/PDS_70" }
+  - { label: "ESO, First confirmed image of a newborn planet caught in the dust around young star", url: "https://www.eso.org/public/news/eso1821/" }
+  - { label: "Keppler et al., Discovery of a planetary-mass companion within the gap of the transition disk around PDS 70 (A&A, 2018)", url: "https://arxiv.org/abs/1806.11568" }
+  - { label: "Benisty et al., A Circumplanetary Disk Around PDS70c (ApJL, 2021)", url: "https://arxiv.org/abs/2108.07123" }
 lastChecked: 2026-11-10
 ---
 Nobody saw it happen. The account below is pieced together from three kinds of evidence: the pattern of the Solar System today, the ages and make-up of meteorites, and discs that telescopes can see around young stars now. The outline is well supported. Several of the steps are still being worked out, and the lesson says where.
@@ -33,7 +39,7 @@ The step from pebbles to planetesimals is the hard one. Pebbles tend to bounce o
 
 **Why two kinds.** Near the Sun the disc was hot, and only rock and metal were solid. Those make up a small share of the material, so the inner planets stayed small. Beyond the frost line, between where Mars and Jupiter are now, water froze as well, and there was several times more solid stuff to build with. Out there, cores grew to about ten times the mass of the Earth while the gas was still around. A core that heavy pulls in hydrogen and helium without limit. Jupiter and Saturn are the result. Uranus and Neptune grew more slowly and caught less gas before it was gone.
 
-**The last big collision.** The Earth's final major impact, with a body about the size of Mars, is thought to have thrown off the material that became the Moon, about 4.5 billion years ago.
+**The last big collision.** The Earth's final major impact, with a body at least as big as Mars, is thought to have thrown off the material that became the Moon, about 4.5 billion years ago.
 
 **Planets move.** The planets probably did not form exactly where they are. Computer models in which the giants shifted their orbits early on do a better job of explaining the thin asteroid belt, the tilted orbits in the Kuiper Belt and the small size of Mars. This is the least settled part of the story, and there are several competing versions.
 
