@@ -4569,14 +4569,9 @@ export const DEEP_SKY: DeepSky[] = [
         ],
       },
       {
-        title: 'In the picture',
-        paras: [
-          'The bright star at lower left is a blue giant that lies in front of the cluster. It is not a member.',
-        ],
-      },
-      {
         title: 'The picture',
         paras: [
+          'The bright star at lower left is a blue giant that lies in front of the cluster. It is not a member.',
           'The colours are close to true. Eleven exposures through blue, visual and red filters make up the picture, taken in September 1997 with the Burrell Schmidt telescope of Case Western Reserve University, on Kitt Peak in Arizona. The field is 42.3 arcminutes wide.',
         ],
       },
@@ -4825,14 +4820,9 @@ export const DEEP_SKY: DeepSky[] = [
         ],
       },
       {
-        title: 'In the picture',
-        paras: [
-          'The picture shows most of the central part of the cloud. The small open cluster NGC 6603 is at upper left. At upper right are two dark nebulae, Barnard 92 and Barnard 93.',
-        ],
-      },
-      {
         title: 'The picture',
         paras: [
+          'The picture shows most of the central part of the cloud. The small open cluster NGC 6603 is at upper left. At upper right are two dark nebulae, Barnard 92 and Barnard 93.',
           'It combines seven frames through blue, visual and red filters, taken in June 1996 with the Burrell Schmidt telescope of Case Western Reserve University, on Kitt Peak in Arizona, with a further nine frames from September 1997. The 1996 frames were taken during the National Science Foundation’s Research Experiences for Undergraduates programme.',
         ],
       },
