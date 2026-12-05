@@ -282,6 +282,7 @@ import { groups } from '../lib/nav';
     <script>
       import { createWorld } from '../lib/v2/engine/world';
       import { GEARS } from '../lib/v2/engine/flight';
+      import { DRAWN, DRAWN_STAR, DRAWN_PLAIN, KIND_LABEL } from '../data/drawn-from';
       import { SUN_WIDTH_KM } from '../lib/sun';
       const $ = (id: string) => document.getElementById(id)!;
       const body = document.body;
@@ -333,6 +334,14 @@ import { groups } from '../lib/nav';
         if (v >= 299_792_458) return `${(v / 299_792_458).toLocaleString('en-GB', { maximumFractionDigits: v < 2.997e9 ? 1 : 0 })} × light speed`;
         if (v >= 1000) return `${Math.round(v / 1000).toLocaleString('en-GB')} km/s`;
         return `${Math.round(v)} m/s`;
+      };
+      const kinds: Record<string, string> = {}; // what each result is, shown beside its name
+      // what the place you are at is drawn from: measured, reconstructed or illustrative. Only close to a body; far out the place's own note says it
+      const drawnLine = (r: { far?: boolean; mode: string }) => {
+        const id = focusId || world?.focus.id || '';
+        if (r.far || !id || r.mode !== 'free') return '';
+        const d = id.startsWith('star:') ? DRAWN_STAR : DRAWN[id] ?? (kinds[id] && /^(Moon of|Dwarf|Asteroid|Comet|Small)/.test(kinds[id]) ? DRAWN_PLAIN : undefined);
+        return d ? `${KIND_LABEL[d.kind]}: ${d.line.charAt(0).toLowerCase()}${d.line.slice(1)}` : '';
       };
       // past the speed of light the readout says so: this is a way of looking round, not travel as it could happen
       const accel = (v: number) => (v >= 299_792_458 ? ' · faster than light, simulated' : '');
@@ -462,7 +471,7 @@ import { groups } from '../lib/nav';
               $('r-k2').textContent = r.mode === 'free' ? (r.coasting ? `${fmtSpeed(r.speed)}${accel(r.speed)} · coasting, X to stop` : `${fmtSpeed(r.speed)}${accel(r.speed)}`) : football && r.far ? `Sun as a football: ${fmt(shown(r.alt) * (0.22 / (SUN_WIDTH_KM * 1000)))}` : '';
             }
             $('tech').textContent = r.tech;
-            $('gen').textContent = r.note ?? '';
+            $('gen').textContent = r.note ?? drawnLine(r);
             $('gen').classList.toggle('illus', !!r.illustrative);
             body.classList.toggle('far', !!r.far);
             body.classList.toggle('free', r.mode === 'free');
@@ -675,7 +684,6 @@ import { groups } from '../lib/nav';
       const ALIASES: [string, string][] = [['pleiades', 'Seven Sisters'], ['pleiades', 'M45'], ['orion-nebula', 'M42'], ['orion-nebula', 'Orion'], ['local-group', 'Andromeda'], ['local-group', 'Triangulum'], ['local-group', 'Magellanic Clouds'], ['milky-way', 'Galactic Centre'], ['cosmic-web', 'Virgo Cluster'], ['cosmic-web', 'Great Attractor']];
       // every body we hold an orbit for (moons, dwarf planets, asteroids, comets), and every catalogue star by name, Bayer name, HD or HIP number
       let bodyList: [string, string][] = [];
-      const kinds: Record<string, string> = {}; // what each result is, shown beside its name
       PLACES.forEach(([head, ps], gi) => { for (const [id] of ps) kinds[id] = gi === 0 ? (id === 'sun' ? 'Star' : 'Planet') : gi === 7 ? 'Place' : gi === 6 ? 'Small body' : gi === 5 ? 'Dwarf planet or moon' : /moons/.test(head) ? 'Moon' : 'Place'; });
       import('../data/bodies/index').then(({ allBodies }) => {
         bodyList = allBodies.filter((b) => b.id && b.name).map((b) => [b.id, b.name] as [string, string]);
