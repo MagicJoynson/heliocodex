@@ -31,7 +31,7 @@ lastChecked: 2026-11-12
 | MoM-z14, the most distant galaxy confirmed by 2025 | 14.44 | 15.4 times |
 | The oldest light in the universe | 1,089 | 1,090 times |
 
-The oldest light of all was given off by glowing gas at about 3,000 degrees, when the universe was about 379,000 years old. It has been stretched so far that it now arrives as microwaves, as if from something only 2.7 degrees above the coldest possible temperature.
+The oldest light of all was given off by glowing gas at about 3,000 degrees, when the universe was about 380,000 years old. It has been stretched so far that it now arrives as microwaves, as if from something only 2.7 degrees above the coldest possible temperature.
 
 **Three kinds of redshift.** The first is the Doppler kind, from movement through space. The second is the stretching of space, which is the one that matters for far galaxies. It is not really a speed at all, and it is a mistake to read a large z as "faster than light". The third comes from gravity: light climbing away from a heavy object loses a little energy and is reddened. In 1960 Robert Pound and Glen Rebka measured this at Harvard University by sending gamma rays 22.5 metres up a tower. The shift was 2.5 parts in a thousand million million, as Einstein's theory said it should be.
 

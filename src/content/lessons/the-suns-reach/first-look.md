@@ -28,7 +28,7 @@ Far beyond the last planet, the wind finally runs out of push. That is where the
   <figcaption><b>A chart.</b> Distances from the Sun, counting the distance from the Sun to the Earth as 1. The edge is where the two Voyagers crossed it, in 2012 and 2018. Their distances are for 12 November 2026, from NASA's JPL Horizons service.</figcaption>
 </figure>
 
-Two spacecraft, Voyager 1 and Voyager 2, have flown all the way out of the bubble. They were launched in 1977 and they are still going.
+Two spacecraft, Voyager 1 and Voyager 2, have flown all the way out of the bubble. They were launched in 1977 and they are still travelling, though Voyager 1 stopped sending science data on 14 November 2026.
 
 
 <figure class="photo">

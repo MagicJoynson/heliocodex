@@ -11,7 +11,7 @@ export const STAR_STORIES: Record<string, StarStory> = {
   sirius: {
     paras: [
       'The name comes from a Greek word meaning scorching or glowing. It is the brightest star in the night sky, partly because it is so close: the Sirius system is only 8.6 light years away, the fifth nearest star system known.',
-      'Sirius is a pair. In 1862 a faint companion, Sirius B, was first seen beside the glare of the bright star. NASA’s Hubble Space Telescope later weighed it and found a mass 98 per cent of the Sun’s, packed into a ball 12,000 kilometres across, less than the width of the Earth. It is a white dwarf, the dead core of a star.',
+      'Sirius is a pair. In 1862 a faint companion, Sirius B, was first seen beside the glare of the bright star. NASA’s Hubble Space Telescope later weighed it and found a mass just over the Sun’s own, packed into a ball about 11,300 kilometres across, less than the width of the Earth. It is a white dwarf, the dead core of a star.',
     ],
     sources: [['NASA: Astronomers use Hubble to weigh the Dog Star’s companion', 'https://science.nasa.gov/missions/hubble/astronomers-use-hubble-to-weigh-dog-stars-companion/'], IAU],
   },
@@ -25,7 +25,7 @@ export const STAR_STORIES: Record<string, StarStory> = {
   'rigil-kentaurus': {
     paras: [
       'The name comes from Arabic and means the foot of the centaur, after the figure of Centaurus in which it sits. It is also called Alpha Centauri, and it is the brightest star in its constellation.',
-      'To the eye it is one point of light, but it is really two stars much like the Sun that circle each other, and a third, dim red star, Proxima Centauri, circles them far out. Proxima is the nearest star to the Sun, a little over four light years away. In 2016 astronomers using ESO’s HARPS instrument at La Silla in Chile announced a planet around Proxima, Proxima b, with at least 1.3 times the Earth’s mass, going round once every 11.2 days.',
+      'To the eye it is one point of light, but it is really two stars much like the Sun that circle each other, and a third, dim red star, Proxima Centauri, circles them far out. Proxima is the nearest star to the Sun, a little over four light years away. In 2016 astronomers using ESO’s HARPS instrument at La Silla in Chile announced a planet around Proxima, Proxima b, with at least about 1.06 times the Earth’s mass, going round once every 11.2 days.',
     ],
     sources: [['ESO: A planet found in orbit around Proxima Centauri (eso1629)', 'https://www.eso.org/public/news/eso1629/'], IAU],
   },

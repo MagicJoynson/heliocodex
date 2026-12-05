@@ -7,7 +7,7 @@ sources:
   - { label: "Braga-Ribas et al., A ring system detected around the Centaur (10199) Chariklo, Nature 508 (2014)", url: "https://arxiv.org/abs/1409.7259" }
   - { label: "Ortiz et al., The size, shape, density and ring of the dwarf planet Haumea from a stellar occultation, Nature 550 (2017)", url: "https://arxiv.org/abs/2006.03113" }
   - { label: "Morgado et al., A dense ring of the trans-Neptunian object Quaoar outside its Roche limit, Nature 614 (2023)", url: "https://www.research.ed.ac.uk/en/publications/a-dense-ring-of-the-trans-neptunian-object-quaoar-outside-its-roc/" }
-  - { label: "NASA, Mimas (mean diameter about 394 km)", url: "https://science.nasa.gov/saturn/moons/mimas/" }
+  - { label: "NASA, Mimas", url: "https://science.nasa.gov/saturn/moons/mimas/" }
   - { label: "Iess et al., Measurement and implications of Saturn’s gravity field and ring mass, Science 364 (2019)", url: "https://doi.org/10.1126/science.aat2965" }
   - { label: "NASA, Enceladus (about 500 km across)", url: "https://science.nasa.gov/saturn/moons/enceladus/" }
 ---
@@ -44,7 +44,7 @@ Saturn is not the only planet with rings. Jupiter, Uranus and Neptune have them 
 **How much is there?** Much less than it seems. Sweep up every piece of the rings and press them into one ball of ice, and the ball would be about 300 km across if the ice were packed solid (a sum from the mass that the Cassini spacecraft measured). That is smaller than Saturn's little moon Mimas. The rings look grand because the ice is spread so thinly over so wide an area.
 
 <figure class="photo">
-  <img src="/img/learn/charts/saturn-ring-ice-ball.svg" alt="A chart of three bars: all of Saturn’s ring ice packed solid into one ball about 300 km across, Mimas 394 km and Enceladus 500 km." width="800" height="334" loading="lazy" />
+  <img src="/img/learn/charts/saturn-ring-ice-ball.svg" alt="A chart of three bars: all of Saturn’s ring ice packed solid into one ball about 300 km across, Mimas 396 km and Enceladus 500 km." width="800" height="334" loading="lazy" />
   <figcaption><b>A chart.</b> The ring ice as one ball, beside two of Saturn’s moons. The ball is a sum: the ring mass Cassini measured, packed as solid ice, gives about 300 km, and the real figure could be a tenth either side. The moons are from NASA’s pages on Mimas and Enceladus.</figcaption>
 </figure>
 

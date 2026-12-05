@@ -34,7 +34,7 @@ In the first three, the cloud is lit by stars or hides them. The last two are cl
 
 **Seeing inside.** Dust hides new stars from ordinary telescopes. Infrared light gets through dust far better than visible light does, which is one reason the Webb telescope works in infrared. Its pictures show parts of these clouds that could not be seen before.
 
-**Clouds from dying stars.** A star like the Sun ends by blowing its outer layers away. The bare core left in the middle, a white dwarf, lights up the drifting gas with ultraviolet. The result is called a planetary nebula. The name is an accident of history. In early telescopes some of these clouds looked like the round discs of planets. They have nothing to do with planets. The Helix Nebula is one, about 650 light years away. The Sun is expected to make one of its own.
+**Clouds from dying stars.** A star like the Sun ends by blowing its outer layers away. The bare core left in the middle, a white dwarf, lights up the drifting gas with ultraviolet. The result is called a planetary nebula. The name is an accident of history. In early telescopes some of these clouds looked like the round discs of planets. They have nothing to do with planets. The Helix Nebula is one, about 700 light years away. The Sun is expected to make one of its own.
 
 A heavy star ends in a supernova, which throws its material out at 15,000 to 40,000 km a second. The Crab Nebula is the wreck of one that was seen in the year 1054, bright enough to show in daylight for weeks.
 

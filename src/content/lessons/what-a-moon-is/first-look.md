@@ -27,7 +27,7 @@ Moons are not all alike. Ganymede and Titan are bigger than the planet Mercury. 
 
 <figure class="photo">
   <img src="/img/learn/ganymede-juno-2021.jpg" alt="Part of a large grey globe with dark old ground, paler grooved bands and bright craters with rays." width="898" height="1050" loading="lazy" />
-  <figcaption><b>A photograph.</b> Ganymede, the largest moon of all, from NASA's Juno spacecraft on 7 June 2021. It was taken through one filter, so it is in black and white. Ganymede is 5,268 km across, wider than Mercury. Credit: NASA/JPL-Caltech/SwRI/MSSS.</figcaption>
+  <figcaption><b>A photograph.</b> Ganymede, the largest moon of all, from NASA's Juno spacecraft on 7 June 2021. It was taken through one filter, so it is in black and white. Ganymede is 5,262 km across, wider than Mercury. Credit: NASA/JPL-Caltech/SwRI/MSSS.</figcaption>
 </figure>
 
 **How big is ours?** The Moon is 3,475 km across, a little over a quarter of the width of the Earth. Four moons in the Solar System are bigger, but all of them belong to giant planets. For the size of its planet, ours is unusually large.

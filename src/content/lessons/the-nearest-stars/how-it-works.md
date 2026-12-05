@@ -22,7 +22,7 @@ The space round the Sun is the one part of the galaxy where we can count nearly 
 | Barnard's Star | 5.9 | About 1/2,300 |
 | Wolf 359 | 7.8 | About 1/50,000 |
 | Lalande 21185 | 8.3 | About 1/180 |
-| Sirius | 8.6 | 22 |
+| Sirius | 8.6 | 23 |
 | Ross 154 | 9.7 | About 1/1,900 |
 
 Two of the eight outshine the Sun. Five are red dwarfs, hundreds or thousands of times fainter. The column counts visible light only. Cool stars also give out infrared, which the eye cannot see and this column leaves out.
@@ -35,6 +35,6 @@ Two of the eight outshine the Sun. Five are red dwarfs, hundreds or thousands of
 
 **Why the sky misleads.** A star's brightness in the sky depends on two things: how much light it gives out and how far away it is. Sirius is the brightest star in the night sky mostly because it is close. Rigel, in Orion, gives out about 2,000 times more light from a hundred times further off. Meanwhile most of the stars within 20 light years cannot be seen at all. Count the stars you can see and you would think most stars are giants. Count the stars that are really there and the typical star is small, red and dim.
 
-**How far that is.** Voyager 1, launched in 1977, is the most distant thing people have made. After nearly fifty years it is about one light day from the Sun. Proxima is 1,550 times further.
+**How far that is.** Voyager 1, launched in 1977, is the most distant thing people have made. After nearly fifty years it is about one light day from the Earth. Proxima is 1,550 times further.
 
 **Small and long-lived.** Red dwarfs are the smallest stars that shine by fusion, a fraction of the Sun's size and mass. They use their fuel so slowly, and stir it so thoroughly, that they can last for trillions of years. Some are expected to live longer than the universe has existed so far.

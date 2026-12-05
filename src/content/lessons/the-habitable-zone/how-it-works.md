@@ -17,7 +17,7 @@ lastChecked: 2026-11-11
 |---|---|---|---|
 | Venus | 0.72 | No, too close | About 464 °C |
 | Earth | 1 | Yes, only just | About 15 °C |
-| Mars | 1.52 | Yes | About −65 °C |
+| Mars | 1.52 | Yes | About −59 °C |
 
 **Why the Earth looks so near the edge.** The model has no clouds in it. Clouds reflect sunlight, so a real planet can probably sit a little closer to its star than the model says. Other estimates put the edges in slightly different places. The zone is best treated as a rough band, not a sharp line.
 

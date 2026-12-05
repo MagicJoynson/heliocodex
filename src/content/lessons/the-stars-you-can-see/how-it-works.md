@@ -24,7 +24,7 @@ The further away a star is, the less sure its distance. Figures of a few hundred
 
 | Star | Distance in light years | Magnitude |
 |---|---|---|
-| Sirius | 9 | -1.46 |
+| Sirius | 9 | -1.44 |
 | Vega | 25 | 0.0 |
 | Arcturus | 37 | -0.1 |
 | Canopus | 310 | -0.6 |

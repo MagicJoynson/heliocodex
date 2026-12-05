@@ -43,7 +43,7 @@ const figures: Figure[] = [
   },
   {
     id: 'sedna', numeral: 'III', title: 'Out to Sedna',
-    caption: 'Sedna takes about eleven thousand years to go round once, and at its furthest is over a thousand times the Earth’s distance from the Sun. The square is the whole of drawing II, and the small ring inside it is Neptune’s orbit.',
+    caption: 'Sedna takes about twelve thousand seven hundred years to go round once, and at its furthest is over a thousand times the Earth’s distance from the Sun. The square is the whole of drawing II, and the small ring inside it is Neptune’s orbit.',
     families: [], spanKm: 560 * AU_KM, centreKm: [47 * AU_KM, 461 * AU_KM], view: 'ecliptic', unit: 'au', marks: 'outer',
     names: { sedna: 178 },
   },

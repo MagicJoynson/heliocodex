@@ -452,7 +452,7 @@ export const bodies: Body[] = [
     ],
     quickFacts: [
       'Winds reach about 400 m/s near the equator.',
-      'A day is about 10 hours 33 minutes.',
+      'A day is about 10 hours 39 minutes.',
       'One orbit takes nearly 29.5 Earth years.',
     ],
   },

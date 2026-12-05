@@ -27,7 +27,7 @@ const FOUND: Record<string, number> = {
   itokawa: 1998, bennu: 1999, ryugu: 1999, didymos: 1996, apophis: 2004, '2012-vp113': 2012, arrokoth: 2014, leleakuhonua: 2015,
 };
 const ANCIENT = new Set(['mercury', 'venus', 'mars', 'jupiter', 'saturn', 'moon', 'halley']);
-// sizes measured by a spacecraft but not in the body data: Puck about 162 km across (Voyager 2); Arrokoth about 35 km long (New Horizons)
+// sizes measured by a spacecraft but not in the body data: Puck about 162 km across (Voyager 2); Arrokoth about 36 km long (New Horizons)
 const WIDTH: Record<string, [number, string?]> = { puck: [162], arrokoth: [35, 'about 35 km long'] };
 const rows: Row[] = worlds.map((b) => {
   const planet = planets.includes(b);

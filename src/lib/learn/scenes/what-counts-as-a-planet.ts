@@ -92,7 +92,7 @@ const testScene: Scene = {
 const ceres = photoScene({
   src: '/img/learn/ceres-dawn.jpg',
   caption: 'A real photograph: Ceres, pieced together from pictures by NASA’s Dawn spacecraft. Credit: NASA/JPL-Caltech/UCLA/MPS/DLR/IDA.',
-  say: ['Ceres: a planet, then an asteroid, now a dwarf planet', 'Found in 1801, and about 950 kilometres wide'],
+  say: ['Ceres: a planet, then an asteroid, now a dwarf planet', 'Found in 1801, and about 940 kilometres wide'],
   zoom: [0.96, 1.04],
 });
 

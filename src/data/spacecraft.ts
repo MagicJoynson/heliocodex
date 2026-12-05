@@ -96,7 +96,7 @@ export const CRAFT: Craft[] = [
       ] },
       { title: 'What it found', paras: [
         'The dates of its close passes were Jupiter on 9 July 1979, Saturn on 25 August 1981, Uranus on 24 January 1986 and Neptune on 25 August 1989. Nothing has been back to Uranus or Neptune since, so nearly everything close up that we know about those two worlds comes from these few days.',
-        'At Uranus it found 10 new moons and two new rings. At Neptune it found new moons, four rings and a huge dark storm, the Great Dark Spot. It also found a 14th moon of Jupiter.',
+        'At Uranus it found 10 new moons and two new rings. At Neptune it found new moons, four of its five rings and a huge dark storm, the Great Dark Spot. It also found Adrastea, one of Jupiter’s small inner moons.',
       ] },
       { title: 'Where it is now', paras: [
         'Voyager 2 crossed the termination shock, where the solar wind slows down, in August 2007, and left the Sun’s bubble, the heliopause, on 5 November 2018. NASA announced the crossing in December that year. NASA said on 19 November 2026 that the latest energy-saving effort should keep its science instruments running until at least the 50th anniversary of its launch next year.',
@@ -221,7 +221,7 @@ export const CRAFT: Craft[] = [
         'On 1 January 2019 it flew past a second target, a small Kuiper belt object called Arrokoth, the most distant world explored up close. On the way it had also photographed Jupiter’s moons Io, Europa and Ganymede.',
       ] },
       { title: 'Where it is now', paras: [
-        'On 1 October 2024 New Horizons reached 60 times the Earth’s distance from the Sun, twice as far out as Pluto was on the day of the flyby. It is still heading out through the Kuiper belt. NASA’s mission page has its latest news.',
+        'On 1 October 2024 New Horizons reached 60 times the Earth’s distance from the Sun, nearly twice as far out as Pluto was on the day of the flyby. It is still heading out through the Kuiper belt. NASA’s mission page has its latest news.',
       ] },
     ],
     more: [['Pluto', '/worlds/pluto'], ['Charon', '/worlds/charon'], ['Arrokoth', '/worlds/arrokoth']],
@@ -285,7 +285,7 @@ export const CRAFT: Craft[] = [
       { key: 'found', label: 'Launched', value: '12 August 2018', note: 'From Cape Canaveral, on a Delta IV Heavy rocket.' },
       { key: 'mass', label: 'Mass', value: '685', unit: 'kg', note: 'At launch.' },
       { key: 'seen', label: 'Status', value: 'Extended to 2029', note: 'NASA said on 10 September 2026 that the mission has been extended into 2029, and that the probe sent a beacon on 7 September showing its systems were working normally.' },
-      { key: 'distance', label: 'Fastest', value: '700,000 km/h', note: 'The record speed, set on 24 December 2024, at its closest approach, about 6.2 million km from the Sun.' },
+      { key: 'distance', label: 'Fastest', value: '690,000 km/h', note: 'The record speed, set on 24 December 2024, at its closest approach, about 6.1 million km above the Sun’s surface.' },
       { key: 'type', label: 'Kind', value: 'Sun probe', note: 'It flies through the Sun’s outer atmosphere, the corona, and out again, on an orbit that brings it back again and again.' },
     ],
     chapters: [
@@ -296,7 +296,7 @@ export const CRAFT: Craft[] = [
       ] },
       { title: 'What it found', paras: [
         'On 14 December 2021 NASA announced that Parker had flown through the Sun’s upper atmosphere, the first time a spacecraft had touched the Sun.',
-        'It has set records for speed and for closeness: about 700,000 km/h at its closest approach on 24 December 2024, within about 6.2 million km of the Sun. NASA says it has matched both records on seven passes since then, most recently on 4 September 2026.',
+        'It has set records for speed and for closeness: about 690,000 km/h at its closest approach on 24 December 2024, within about 6.1 million km of the Sun’s surface. NASA says it has matched both records on seven passes since then, most recently on 4 September 2026.',
       ] },
       { title: 'Where it is now', paras: [
         'NASA said on 10 September 2026 that, after a review of its heliophysics missions that year, Parker Solar Probe’s mission has been extended into 2029. It sent a beacon tone on 7 September to show that its systems were working normally.',

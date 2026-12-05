@@ -31,7 +31,7 @@ lastChecked: 2026-11-11
 
 **The Voyagers.** Voyager 2 was launched on 20 August 1977 and Voyager 1 on 5 September 1977. Between them they explored Jupiter, Saturn, Uranus and Neptune and 48 of their moons. Voyager 1 crossed out of the Sun's bubble of wind into the space between the stars in August 2012, and Voyager 2 followed on 5 November 2018. They are the only spacecraft to have worked out there.
 
-**A light-day away.** NASA expects Voyager 1 to pass 25.9 billion km from the Earth on 18 November 2026. Light and radio take 24 hours to cross that distance. A question sent to the spacecraft that day gets its answer two days later. The furthest any person has been from the Earth is 406,771 km, on the Artemis II flight of April 2026. Divide one distance by the other and you get about 64,000. Worked out here.
+**A light-day away.** NASA reported Voyager 1 passing 25.9 billion km from the Earth on 18 November 2026. Light and radio take 24 hours to cross that distance. A question sent to the spacecraft that day gets its answer two days later. The furthest any person has been from the Earth is 406,771 km, on the Artemis II flight of April 2026. Divide one distance by the other and you get about 64,000. Worked out here.
 
 **How long the signal takes.** Radio travels at the speed of light, and nothing can be sent faster.
 
@@ -53,7 +53,7 @@ New Horizons could send its pictures home only slowly from so far away. The last
 
 **What was in the dust from Bennu.** Bennu is about half a kilometre across. In January 2025 the teams studying the sample reported 14 of the 20 amino acids that living things on the Earth use to build proteins. They found no sign of life itself. What the dust shows is that such ingredients can be made in space, with no life to make them.
 
-**The fastest thing ever built.** The Parker Solar Probe was launched on 12 August 2018 to fly through the outer air of the Sun. On 24 December 2024 it passed 6.16 million km above the Sun's surface at 690,000 km an hour, which is 191 km every second. It hides behind a shield 11.4 cm thick, made to stand about 1,370 °C.
+**The fastest thing ever built.** The Parker Solar Probe was launched on 12 August 2018 to fly through the outer air of the Sun. On 24 December 2024 it passed 6.1 million km above the Sun's surface at 690,000 km an hour, which is 191 km every second. It hides behind a shield 11.4 cm thick, made to stand about 1,370 °C.
 
 <figure class="photo">
   <img src="/img/learn/curiosity-selfie-vera-rubin-ridge.jpg" alt="A six-wheeled rover with a tall camera mast stands on a slope of broken reddish rock under a dusty pink sky, with a mountain rising behind it." width="1100" height="785" loading="lazy" />

@@ -23,7 +23,7 @@ The answer is that the Earth's own pull joins in. At the right spot, it adds to 
 | L4 | On the Earth's orbit, a sixth of a lap ahead | Yes | Two small asteroids found so far |
 | L5 | On the Earth's orbit, a sixth of a lap behind | Yes | None found yet |
 
-**Why L2 suits telescopes.** From L2 the Sun, Earth and Moon are all in the same part of the sky. A telescope there can hide from the heat and glare of all three behind one sunshade and look out at the rest of the universe in the cold and dark. Webb's mirror has to stay below about −220 °C to see faint infrared light, and that would be impossible near the Earth.
+**Why L2 suits telescopes.** From L2 the Sun, Earth and Moon are all in the same part of the sky. A telescope there can hide from the heat and glare of all three behind one sunshade and look out at the rest of the universe in the cold and dark. Webb's mirror has to stay below about −223 °C to see faint infrared light, and that would be impossible near the Earth.
 
 **Not steady, but cheap.** The first three points are like the top of a hill: a ball placed exactly on top stays, but the slightest nudge sends it rolling away. Spacecraft do not sit on them. They trace wide, slow loops around them, and fire small thrusters every few weeks to stay close. Webb uses only a little fuel a year this way and should last well over twenty years.
 

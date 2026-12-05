@@ -31,6 +31,6 @@ It shines because of what goes on in the middle. There the gas is so hot and so 
 
 **Never look straight at it.** The Sun is bright enough to damage the eye in moments, even when most of it is hidden in an eclipse. Use special eclipse glasses, or project its image onto card.
 
-**Going to touch it.** In December 2024 NASA's Parker Solar Probe flew to within about 6 million km of the Sun's surface, travelling at about 700,000 km/h, the closest and the fastest that any spacecraft has been. It flies through the corona itself.
+**Going to touch it.** In December 2024 NASA's Parker Solar Probe flew to within about 6.1 million km of the Sun's surface, travelling at about 690,000 km/h, the closest and the fastest that any spacecraft has been. It flies through the corona itself.
 
 The Sun is an ordinary star, of middling size and middle age. Almost every other light in the night sky is a star, in many sizes and colours, a long way off. Study this one closely and you learn a great deal about the others.

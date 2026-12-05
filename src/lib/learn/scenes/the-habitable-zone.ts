@@ -41,7 +41,7 @@ const venus = photoScene({ src: '/img/learn/venus-mariner-10.jpg', caption: VENU
 const mars = photoScene({
   src: '/img/learn/mars-viking-global.jpg',
   caption: 'A real picture pieced together from about 1,000 photographs by NASA’s Viking 1 orbiter, taken through red and violet filters, with the green worked out from those two. The long scar below the middle is the canyon Valles Marineris. Credit: NASA/JPL/USGS.',
-  say: ['Mars: in the zone, and frozen', 'About −65 °C, with hardly any air'], zoom: [0.8, 0.95], focus: [0.5, 0.5], tag: 'Photo mosaic',
+  say: ['Mars: in the zone, and frozen', 'About −59 °C, with hardly any air'], zoom: [0.8, 0.95], focus: [0.5, 0.5], tag: 'Photo mosaic',
 });
 const earth = photoScene({
   src: '/img/learn/earth-blue-marble-apollo-17.jpg',
