@@ -56,7 +56,7 @@ export const landmarks: Landmark[] = [
   { id: 'laniakea', name: 'The Laniakea supercluster', value: 'about 520 million light years wide', metres: 5.2e8 * LY, side: 'size',
     note: 'The great gathering of about a hundred thousand galaxies that ours belongs to, mapped by which way the galaxies are flowing.',
     source: { label: 'Tully et al. 2014, Nature 513, 71', url: 'https://doi.org/10.1038/nature13674' } },
-  { id: 'observable-universe', name: 'Everything we can see', value: 'about 92 billion light years wide', metres: 9.2e10 * LY, side: 'size',
+  { id: 'observable-universe', name: 'Everything we can see', value: 'about 93 billion light years wide', metres: 9.3e10 * LY, side: 'size',
     note: 'The observable universe: the part whose light has had time to reach us. It is wider than twice its age in light years because space has stretched while the light was travelling. Nobody knows how much lies beyond.',
     source: { label: 'Gott et al. 2005, Astrophysical Journal 624, 463: A Map of the Universe', url: 'https://doi.org/10.1086/428890' } },
 

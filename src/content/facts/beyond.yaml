@@ -45,7 +45,7 @@ facts:
     basis: theory
     source: { label: "NASA, Oort cloud facts", url: "https://science.nasa.gov/solar-system/oort-cloud/facts/" }
   - id: oort-cloud-voyager
-    text: "Voyager 1 covers about a million miles a day. NASA's figures are that, at that speed, it will not reach the inner edge of the Oort cloud for about 300 years by NASA's reckoning, which puts the inner edge nearer than the 2,000 au used here, and may take 30,000 years to come out of the far side."
+    text: "Voyager 1 covers about a million miles a day. NASA's figures are that, at that speed, it will not reach the inner edge of the Oort cloud for about 300 years. That is NASA's figure; measured to the 2,000 au used here, it would be about 500 years more, and may take 30,000 years to come out of the far side."
     about: [oort-cloud, voyager-1]
     basis: worked-out
     source: { label: "NASA, Oort cloud facts", url: "https://science.nasa.gov/solar-system/oort-cloud/facts/" }

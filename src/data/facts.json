@@ -102,7 +102,7 @@
     "radius_polar_km": 6356.752,
     "radius_mean_km": 6371.0,
     "density_kgm3": 5513.0,
-    "gravity_ms2": 9.81,
+    "gravity_ms2": 9.82,
     "escape_kms": 11.186,
     "albedo_bond": 0.294,
     "albedo_geometric": 0.434,

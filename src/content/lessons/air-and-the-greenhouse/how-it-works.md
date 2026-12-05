@@ -19,7 +19,7 @@ lastChecked: 2026-11-10
 | Distance from the Sun (Earth = 1) | 0.72 | 1 | 1.52 |
 | Air pressure at the ground (Earth = 1) | 92 | 1 | 0.006 |
 | The air is mostly | Carbon dioxide, 96% | Nitrogen 78%, oxygen 21% | Carbon dioxide, 95% |
-| Average temperature at the ground | About 464 °C | About 15 °C | About −65 °C |
+| Average temperature at the ground | About 464 °C | About 15 °C | About −59 °C |
 | Warming from the greenhouse effect | About 500 degrees | About 33 degrees | About 5 degrees |
 
 **Venus** is the extreme. Its clouds are so bright that it soaks up less sunlight than the Earth does, even though it is closer to the Sun. With no greenhouse effect it would be colder than we are. Instead its crushing carbon dioxide air holds the surface at about 464 °C, day and night, pole to equator. That is hotter than Mercury, which is much nearer the Sun.
@@ -36,7 +36,7 @@ lastChecked: 2026-11-10
 | Share reflected back to space | 77% | 29% | 25% |
 | Sunlight kept, averaged over the whole globe | 150 | 240 | 110 |
 | Temperature that balances it | −47 °C | −18 °C | −63 °C |
-| Real temperature at the ground | 464 °C | 15 °C | About −65 °C |
+| Real temperature at the ground | 464 °C | 15 °C | About −59 °C |
 
 Two things stand out. Venus keeps less sunlight than the Earth does, because its bright clouds throw three quarters of it away. By this sum Venus ought to be colder than the Earth. And the gap between the last two rows is the greenhouse effect: about 510 degrees for Venus, 33 for the Earth, and too small to be sure of for Mars.
 

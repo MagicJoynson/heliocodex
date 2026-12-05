@@ -34,7 +34,7 @@ Galaxies are not scattered evenly. They gather in groups and in great clusters o
 
 <figure class="photo">
   <img src="/img/learn/coma-cluster-hubble.jpg" alt="Dozens of galaxies of different shapes and sizes scattered across a black field." width="1100" height="781" loading="lazy" />
-  <figcaption><b>A photograph.</b> Part of the Coma Cluster, which holds thousands of galaxies, by the Hubble Space Telescope. Nearly every smudge here is a galaxy. Credit: NASA, ESA and the Hubble Heritage Team (STScI/AURA), with thanks to D. Carter and the Coma HST ACS Treasury Team, CC BY 4.0.</figcaption>
+  <figcaption><b>A photograph.</b> Part of the Coma Cluster, which holds more than a thousand galaxies, by the Hubble Space Telescope. Nearly every smudge here is a galaxy. Credit: NASA, ESA and the Hubble Heritage Team (STScI/AURA), with thanks to D. Carter and the Coma HST ACS Treasury Team, CC BY 4.0.</figcaption>
 </figure>
 
 NASA's descriptions add detail. A spiral is like a giant rotating pinwheel, with a pancake-like disc and a bulge at the centre, and its arms may be wound tightly or loosely. Some arms cannot be seen because we view the galaxy edge on. Round the disc lies a halo of old stars, star clusters and dark matter. The youngest stars form in the gas-rich arms. Both the Milky Way and Andromeda are barred spirals, a subtype that makes up two thirds of the spirals, with a band of stars, gas and dust across the centre. A bar suggests that a galaxy has reached full maturity.

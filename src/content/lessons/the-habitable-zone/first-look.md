@@ -3,7 +3,7 @@ sources:
   - { label: "Kopparapu and others 2013, Habitable zones around main-sequence stars: new estimates", url: "https://arxiv.org/abs/1301.6674" }
   - { label: "NASA NSSDC, Venus fact sheet (464 °C, surface pressure 92 bar)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html" }
   - { label: "NASA, Venus facts", url: "https://science.nasa.gov/venus/venus-facts/" }
-  - { label: "NASA NSSDC, Mars fact sheet (average temperature mean temperature)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html" }
+  - { label: "NASA NSSDC, Mars fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html" }
   - { label: "NASA, Mars facts", url: "https://science.nasa.gov/mars/facts/" }
   - { label: "NASA, Earth facts", url: "https://science.nasa.gov/earth/facts/" }
   - { label: "NASA, Enceladus", url: "https://science.nasa.gov/saturn/moons/enceladus/" }

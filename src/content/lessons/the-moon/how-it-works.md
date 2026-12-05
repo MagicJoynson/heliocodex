@@ -10,7 +10,7 @@ lastChecked: 2026-11-11
 ---
 | | The Moon | Compared with the Earth |
 |---|---|---|
-| Width | 3,475 km | A little over a quarter |
+| Width | 3,476 km | A little over a quarter |
 | Mass | | About one eighty-first |
 | Pull of gravity at the surface | 1.62 metres per second, each second | One sixth |
 | Distance from the Earth | 384,400 km on average | About 30 Earths side by side |

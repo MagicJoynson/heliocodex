@@ -25,7 +25,7 @@ export const STAR_STORIES: Record<string, StarStory> = {
   'rigil-kentaurus': {
     paras: [
       'The name comes from Arabic and means the foot of the centaur, after the figure of Centaurus in which it sits. It is also called Alpha Centauri, and it is the brightest star in its constellation.',
-      'To the eye it is one point of light, but it is really two stars much like the Sun that circle each other, and a third, dim red star, Proxima Centauri, circles them far out. Proxima is the nearest star to the Sun, a little over four light years away. In 2016 astronomers using ESO’s HARPS instrument at La Silla in Chile announced a planet around Proxima, Proxima b, with at least about 1.06 times the Earth’s mass, going round once every 11.2 days.',
+      'To the eye it is one point of light, but it is really two stars much like the Sun that circle each other, and a third, dim red star, Proxima Centauri, circles them far out. Proxima is the nearest star to the Sun, a little over four light years away. In 2016 astronomers using ESO’s HARPS instrument at La Silla in Chile announced a planet around Proxima, Proxima b, going round once every 11.2 days. The latest work gives it a mass of at least about 1.06 times the Earth’s.',
     ],
     sources: [['ESO: A planet found in orbit around Proxima Centauri (eso1629)', 'https://www.eso.org/public/news/eso1629/'], IAU],
   },

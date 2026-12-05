@@ -34,13 +34,13 @@ A moon fails the first test, because it goes round a planet. That is why our Moo
 
 | Name | Where | Width | Found |
 |---|---|---|---|
-| Ceres | The asteroid belt, between Mars and Jupiter | About 940 km | 1801 |
+| Ceres | The asteroid belt, between Mars and Jupiter | About 950 km | 1801 |
 | Pluto | Beyond Neptune | 2,377 km | 1930 |
 | Haumea | Beyond Neptune | About 2,300 km at its longest, but shaped like an egg and only about 1,000 km through its shortest way | 2003 or 2004 (two teams claim it) |
 | Makemake | Beyond Neptune | About 1,430 km | 2005 |
 | Eris | Beyond Neptune, further out than Pluto | 2,326 km | 2005 |
 
-For comparison, the Moon is 3,475 km wide and the Earth 12,742 km. The width of Ceres is twice the radius NASA gives, worked out here. The size of Eris was measured in 2010 by timing how long it hid a star, and Haumea's in 2017 in the same way.
+For comparison, the Moon is 3,476 km wide and the Earth 12,742 km. The width of Ceres is twice the radius NASA gives, worked out here. The size of Eris was measured in 2010 by timing how long it hid a star, and Haumea's in 2017 in the same way.
 
 **Eris.** Eris was found on 5 January 2005 by Mike Brown, Chad Trujillo and David Rabinowitz, on pictures taken at Palomar Observatory in 2003. It is very nearly the size of Pluto, about 50 km narrower, and lies much further from the Sun. Its discovery is what forced the question.
 

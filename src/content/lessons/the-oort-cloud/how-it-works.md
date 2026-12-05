@@ -16,7 +16,7 @@ The Oort cloud is an idea that fits the evidence, not a place anyone has photogr
 | Inner edge of the Oort cloud | 2,000 to 5,000 au | 10 to 28 days |
 | Outer edge of the Oort cloud | 10,000 to 100,000 au | Perhaps a year and a half |
 
-If the outer edge is at 100,000 au, that is about 1.6 light years, more than a third of the way to the nearest star. Voyager 1, the most distant spacecraft, covers about a million miles (1.6 million km) a day. NASA's figures are that, at that speed, it will not reach the inner edge for about 300 years by NASA's reckoning, which puts the inner edge nearer than the 2,000 au used here (from 2,000 au it would be about 500 years), and may need 30,000 years to come out of the far side.
+If the outer edge is at 100,000 au, that is about 1.6 light years, more than a third of the way to the nearest star. Voyager 1, the most distant spacecraft, covers about a million miles (1.6 million km) a day. NASA's figures are that, at that speed, it will not reach the inner edge for about 300 years. That is NASA's figure; measured to the 2,000 au used here, it would be about 500 years more, and may need 30,000 years to come out of the far side.
 
 **Why a cloud and not a belt.** The planets, the asteroid belt and most of the Kuiper belt go round the Sun the same way in roughly the same flat plane. Oort cloud objects are not thought to. Their orbits can be tilted at any angle, passing over, under and around the Sun, so together they fill a thick round shell.
 
