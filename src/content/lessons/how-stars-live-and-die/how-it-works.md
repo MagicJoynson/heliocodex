@@ -9,7 +9,7 @@ sources:
   - { label: "Vissani and others, What is the issue with SN1987A neutrinos? (arXiv:1008.4726)", url: "https://arxiv.org/abs/1008.4726" }
   - { label: "Smartt, Progenitors of core-collapse supernovae (Annual Review of Astronomy and Astrophysics, 2009; arXiv:0908.0700)", url: "https://arxiv.org/abs/0908.0700" }
   - { label: "NASA Imagine the Universe, White dwarfs", url: "https://imagine.gsfc.nasa.gov/science/objects/dwarfs2.html" }
-  - { label: "Chandra X-ray Observatory, Chandra: The Man Behind The Name", url: "https://chandra.harvard.edu/press/fact5-2.html" }
+  - { label: "Chandra X-ray Observatory, Chandra Fact Sheet - the Man Behind the Name", url: "https://chandra.harvard.edu/press/fact5-2.html" }
 lastChecked: 2026-11-10
 ---
 Nobody has watched a star live out its life. A human lifetime is far too short. What we have instead is millions of stars at every age, like a photograph of a crowd, and the physics to put them in order. Most of this lesson is that reasoning, tested against what telescopes see.

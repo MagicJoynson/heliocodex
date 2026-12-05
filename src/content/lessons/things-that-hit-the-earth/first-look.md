@@ -31,4 +31,4 @@ So astronomers keep watch. Telescopes sweep the sky every clear night for anythi
 
 In 2022 came the next step: seeing whether one could be moved. NASA picked a small asteroid called Dimorphos, 160 metres long, which circles a larger one. It was no danger to anybody. On 26 September a spacecraft called DART was flown straight into it at about 22,500 kilometres an hour. This is one of the last pictures it sent, eleven seconds before it hit.
 
-It worked. Before the crash, Dimorphos took 11 hours 55 minutes to go once round its companion. Afterwards it took 11 hours 23 minutes, 32 minutes shorter. The European spacecraft Hera is due at the pair around the turn of 2026 and 2027 to look at what DART left behind. For the first time, people had changed the path of something in the sky.
+It worked. Before the crash, Dimorphos took 11 hours 55 minutes to go once round its companion. Afterwards it took 11 hours 23 minutes, 32 minutes shorter. The European spacecraft Hera reached the pair in November 2026 to look at what DART left behind. For the first time, people had changed the path of something in the sky.

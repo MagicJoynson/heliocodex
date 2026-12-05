@@ -16,7 +16,7 @@ sources:
   - { label: "ESA, 3 February (Luna 9 soft landing)", url: "https://esa.int/Science_Exploration/Space_Science/3_February" }
   - { label: "ESA, First woman in space: Valentina", url: "https://esa.int/About_Us/ESA_history/50_years_of_humans_in_space/First_woman_in_space_Valentina" }
   - { label: "ESA, 18 March (Leonov's first spacewalk)", url: "https://www.esa.int/Science_Exploration/Space_Science/18_March" }
-  - { label: "Smithsonian Air and Space, Chang'e 3 lands on the Moon", url: "https://www.smithsonianmag.com/air-space-magazine/change-3-lands-on-the-moon-180948746/" }
+  - { label: "Smithsonian Air and Space, Chang'e-3 On The Moon", url: "https://www.smithsonianmag.com/air-space-magazine/change-3-lands-on-the-moon-180948746/" }
   - { label: "The Planetary Society, Chang'e-4 success", url: "https://www.planetary.org/articles/change4-success" }
   - { label: "The Planetary Society, Chandrayaan-3", url: "https://planetary.org/space-missions/chandrayaan-3" }
   - { label: "JAXA, SLIM press release, 20 January 2024", url: "https://global.jaxa.jp/press/2024/01/20240120-1_e.html" }
