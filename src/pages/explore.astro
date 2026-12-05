@@ -1042,7 +1042,7 @@ import { groups } from '../lib/nav';
         let built = false; const dots = new Map<string, SVGElement>(), rings = new Map<string, SVGElement>(); let you: SVGElement, sunDot: SVGElement;
         const paint = () => {
           const m = world.mapState(), d = Math.hypot(...m.cam);
-          const show = d < 60 * 1.495978707e11 && !!m.planets.length;
+          const show = d < 70 * 1.495978707e11 && !!m.planets.length;
           box.classList.toggle('on', show); if (!show) return;
           if (!built) {
             built = true;
@@ -1346,6 +1346,7 @@ import { groups } from '../lib/nav';
       .minimap .mm-dot { fill: #ebe6db; }
       .minimap .mm-focus { fill: var(--warm); r: 3.4; }
       .minimap .mm-you { fill: none; stroke: var(--warm); stroke-width: 1.4; stroke-linejoin: round; }
+      @media (min-width: 761px) and (max-width: 1180px) { .minimap { right: calc(var(--gut) + 48px); } }
       @media (max-width: 760px) { .minimap { display: none; } }
       body.ui-hidden .minimap { opacity: 0 !important; }
       .back-chip { position: fixed; z-index: 20; left: var(--gut); top: calc(var(--top) + 158px); min-width: 44px; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--glass); border: 1px solid var(--line); color: var(--ink); font: 400 .8125rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; opacity: 0; pointer-events: none; transition: opacity .8s ease .4s; }

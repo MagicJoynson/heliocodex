@@ -88,7 +88,7 @@ const scales: { name: string; size: string; go: string; page?: string; pageLabel
             <li>
               <span class="bs-name">{r.name}</span>
               <span class="bs-size">{r.size}</span>
-              <span class="bs-go"><a href={`/explore?go=${r.go}`} aria-label={`Fly to ${r.name.toLowerCase()} in 3D`}>Fly there</a>{r.page && <a href={r.page}>{r.pageLabel}</a>}</span>
+              <span class="bs-go"><a href={`/explore?go=${r.go}`} aria-label={`Fly there: ${r.name}, in 3D`}>Fly there</a>{r.page && <a href={r.page}>{r.pageLabel}</a>}</span>
             </li>
           ))}
         </ol>
