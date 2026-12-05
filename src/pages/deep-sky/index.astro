@@ -4,13 +4,14 @@ import Reading from '../../layouts/Reading.astro';
 import { DEEP_SKY } from '../../data/deep-sky';
 const dist = (d: (typeof DEEP_SKY)[number]) => { const c = d.cells.find((x) => x.key === 'distance'); return c ? `${c.value} ${c.unit}` : ''; };
 const galaxies = DEEP_SKY.filter((d) => /galaxy/i.test(d.kind));
-const nebulae = DEEP_SKY.filter((d) => !/galaxy/i.test(d.kind));
-const groups = [['Galaxies', galaxies], ['Nebulae and their remains', nebulae]] as const;
+const clusters = DEEP_SKY.filter((d) => /^(globular|open) cluster/i.test(d.kind));
+const nebulae = DEEP_SKY.filter((d) => !galaxies.includes(d) && !clusters.includes(d));
+const groups = [['Galaxies', galaxies], ['Nebulae and their remains', nebulae], ['Star clusters', clusters]] as const;
 ---
 <Reading title="Galaxies and nebulae" path="/deep-sky" description="Pages on single galaxies and nebulae: the Andromeda Galaxy, the Crab and Orion nebulae, the Pillars of Creation, the Large Magellanic Cloud and the Whirlpool Galaxy.">
   <header class="ds-head">
     <h1>Galaxies and nebulae</h1>
-    <p class="lead">One page for each famous object beyond the stars: its distance, size and kind, a real photograph, and where the figures come from. More are added as they are written.</p>
+    <p class="lead">One page for each famous object beyond the stars: its distance, size and kind, a real photograph, and where the figures come from. More are added as they are written. The <a href="/deep-sky/messier">Messier catalogue</a> lists the ones that carry a Messier number in one sortable table.</p>
   </header>
   {groups.map(([title, list]) => (
     <section class="ds-group">

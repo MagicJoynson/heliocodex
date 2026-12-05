@@ -27,6 +27,9 @@
 .rec-sheet dd b { font-weight: 400; white-space: nowrap; }
 .rec-sheet dd sup { font-size: .58em; line-height: 0; vertical-align: .75em; margin-left: .04em; }
 .rec-sheet dd > span { font-size: .55em; color: var(--ink-soft); }
+/* Deep-sky values are phrases ("About 11.6 million"), so the figure may wrap between words but a unit never splits from itself. */
+.deep-record .rec-sheet dd b { white-space: normal; overflow-wrap: anywhere; }
+.deep-record .rec-sheet dd > span { white-space: nowrap; }
 .rec-sheet .rc p { font: 400 .92rem/1.45 var(--r-serif); color: var(--ink-soft); margin: .35rem 0 0; }
 .rec-sheet .rc:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .rec-go { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; margin: 1.1rem 0 0; }
