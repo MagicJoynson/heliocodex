@@ -7,7 +7,7 @@ sources:
   - { label: "Iess and others, Measurement and implications of Saturn's gravity field and ring mass (Science, 2019)", url: "https://doi.org/10.1126/science.aat2965" }
   - { label: "Buratti and others, Close Cassini flybys of Saturn's ring moons Pan, Daphnis, Atlas, Pandora, and Epimetheus (Science, 2019)", url: "https://doi.org/10.1126/science.aat2349" }
   - { label: "Spitale and Porco, Free unstable modes and massive bodies in Saturn's outer B ring (Astronomical Journal, 2010)", url: "https://arxiv.org/abs/0912.3489" }
-  - { label: "Wikipedia, Roche limit (Roche's figure of 2.44 for a fluid body, worked out in 1848)", url: "https://en.wikipedia.org/wiki/Roche_limit" }
+  - { label: "Rappaport and others, The Roche limit for close-orbiting planets (2013): the fluid-body coefficient 2.44, after Roche", url: "https://arxiv.org/abs/1307.4080" }
 lastChecked: 2026-11-13
 ---
 This level works out where a planet's rings must end and its moons can begin, and why the main gap in Saturn's rings is where it is. It checks both against the positions measured by spacecraft, and then weighs the rings, using the mass Cassini measured in its last months. The sums are done here unless a source is named.
@@ -43,7 +43,7 @@ d &= R \left(\frac{2 \rho_P}{\rho_m}\right)^{1/3} \\
 \end{aligned}
 $$
 
-The moon's size has dropped out: only the two densities matter. A moon that keeps one face to the planet, as most close moons do, is also spinning once each lap, and the spin adds a further $GMs/d^3$ drawing the near side away from the moon's centre. The number in front becomes $3^{1/3}$, which is 1.44. And a loose pile with no strength at all does not stay round: it stretches into an egg, which makes it weaker still. Édouard Roche worked out that case in 1848, as the level on tides says, and found 2.44.
+The moon's size has dropped out: only the two densities matter. A moon that keeps one face to the planet, as most close moons do, is also spinning once each lap, and the spin adds a further $GMs/d^3$ drawing the near side away from the moon's centre. The number in front becomes $3^{1/3}$, which is 1.44. And a loose pile with no strength at all does not stay round: it stretches into an egg, which makes it weaker still. Édouard Roche worked out that case in 1849, as the level on tides says, and found 2.44.
 
 **Real data: where the rings end.** Saturn's density is 0.687 of water's, and ice is 0.92. The cube root of their ratio is 0.907, so
 

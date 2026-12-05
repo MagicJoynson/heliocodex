@@ -4,7 +4,8 @@ sources:
   - { label: "NASA, Kuiper Belt", url: "https://science.nasa.gov/solar-system/kuiper-belt/" }
   - { label: "NASA, Ceres", url: "https://science.nasa.gov/dwarf-planets/ceres/facts/" }
   - { label: "NASA, Asteroids: facts", url: "https://science.nasa.gov/solar-system/asteroids/facts/" }
-  - { label: "Wikipedia, Asteroid belt", url: "https://en.wikipedia.org/wiki/Asteroid_belt" }
+  - { label: "NASA/JPL, Ceres: keeping well-guarded secrets for 215 years", url: "https://www.jpl.nasa.gov/news/ceres-keeping-well-guarded-secrets-for-215-years/" }
+  - { label: "NASA/JPL, Small-Body Database Query API (asteroid counts)", url: "https://ssd-api.jpl.nasa.gov/sbdb_query.api?fields=spkid&sb-kind=a&limit=1" }
   - { label: "NASA, OSIRIS-REx", url: "https://science.nasa.gov/mission/osiris-rex/" }
 ---
 The Sun has eight planets. It also has millions of smaller things going round it.
@@ -32,7 +33,7 @@ Now and then one of the icy ones falls in towards the Sun, warms up and grows a 
   <figcaption><b>A chart.</b> Even the biggest leftovers are small. Pluto, and Ceres and Vesta from the asteroid belt, drawn to scale beside our Moon.</figcaption>
 </figure>
 
-**How many, and how big?** More than 1.4 million asteroids have been found and given numbers, and more turn up every night. Almost all are small. The biggest thing in the asteroid belt, Ceres, is 940 km across, and only a few hundred are more than 100 km wide. Most are the size of a hill or a house.
+**How many, and how big?** More than 1.4 million asteroids have been found, and more turn up every night. Almost all are small. The biggest thing in the asteroid belt, Ceres, is 940 km across, and only a few hundred are more than 100 km wide. Most are the size of a hill or a house.
 
 **Not a crowd.** Films show spacecraft dodging through tumbling rocks. The real belt is nearly empty. The asteroids are spread through a ring of space so huge that each one is, on average, about a million kilometres from its nearest neighbour. Standing on one, you would not see another.
 

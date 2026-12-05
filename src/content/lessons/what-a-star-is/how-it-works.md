@@ -3,7 +3,8 @@ sources:
   - { label: "NASA, Stars", url: "https://science.nasa.gov/universe/stars/" }
   - { label: "NASA, Types of stars", url: "https://science.nasa.gov/universe/stars/types/" }
   - { label: "NASA, Sun facts", url: "https://science.nasa.gov/sun/facts/" }
-  - { label: "Wikipedia, Cecilia Payne-Gaposchkin", url: "https://en.wikipedia.org/wiki/Cecilia_Payne-Gaposchkin" }
+  - { label: "DeVorkin, C.H. Payne, H.N. Russell and standards of evidence in early stellar spectroscopy (J. Astronomical History and Heritage, 2010)", url: "https://adsabs.harvard.edu/pdf/2010JAHH...13..139D" }
+  - { label: "Russell, On the Composition of the Sun's Atmosphere, Astrophysical Journal 70 (1929)", url: "https://adsabs.harvard.edu/pdf/1929ApJ....70...11R" }
   - { label: "NASA, Tour of the electromagnetic spectrum", url: "https://science.nasa.gov/ems/" }
 lastChecked: 2026-11-10
 ---

@@ -8,7 +8,7 @@ sources:
   - { label: "NRAO, Jansky @90: The Origins of a New Window on the Universe", url: "https://public.nrao.edu/news/jansky-90-the-origins-of-a-new-window-on-the-universe" }
   - { label: "NASA HEASARC, Early Observation of Sco X-1", url: "https://heasarc.gsfc.nasa.gov/docs/objects/binaries/scox1_1962.html" }
   - { label: "Chandra X-ray Center, X-ray Astronomy: Sco X-1", url: "https://chandra.si.edu/xray_sources/sco/sco.html" }
-  - { label: "Wikipedia, Scorpius X-1", url: "https://en.wikipedia.org/wiki/Scorpius_X-1" }
+  - { label: "Giacconi, The Dawn of X-ray Astronomy (Nobel Lecture, 2002)", url: "https://www.nobelprize.org/uploads/2018/06/giacconi-lecture.pdf" }
   - { label: "NASA, A Brief History of the Discovery of Cosmic Gamma-Ray Bursts", url: "https://science.nasa.gov/apod/a-brief-history-of-the-discovery-of-cosmic-gamma-ray-bursts" }
   - { label: "NASA, Gamma-ray Bursts: Harvesting Knowledge From the Universe's Most Powerful Explosions", url: "https://science.nasa.gov/universe/gamma-ray-bursts-harvesting-knowledge-from-the-universes-most-powerful-explosions/" }
 lastChecked: 2026-11-10

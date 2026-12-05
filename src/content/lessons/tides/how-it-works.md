@@ -3,8 +3,8 @@ sources:
   - { label: "NASA, tides", url: "https://science.nasa.gov/moon/tides/" }
   - { label: "NASA, Io", url: "https://science.nasa.gov/jupiter/jupiter-moons/io/" }
   - { label: "NASA, Moon facts", url: "https://science.nasa.gov/moon/facts/" }
-  - { label: "Wikipedia, Tidal acceleration: the geological record", url: "https://en.wikipedia.org/wiki/Tidal_acceleration" }
-  - { label: "Wikipedia, Rance Tidal Power Station", url: "https://en.wikipedia.org/wiki/Rance_Tidal_Power_Station" }
+  - { label: "Williams, Geological constraints on the Precambrian history of Earth's rotation and the Moon's orbit (Reviews of Geophysics, 2000): 620 million year old rhythmites", url: "https://doi.org/10.1029/1999RG900016" }
+  - { label: "Tethys (PNNL), La Rance tidal barrage, Annex IV metadata: opened 1966, 24 turbines, 240 MW", url: "https://tethys.pnnl.gov/sites/default/files/sites/Annex_IV_Metadata_-_La_Rance.pdf" }
   - { label: "NASA, Comet Shoemaker-Levy 9", url: "https://science.nasa.gov/solar-system/comets/p-shoemaker-levy-9/" }
   - { label: "NASA NSSDC Sun fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
 ---

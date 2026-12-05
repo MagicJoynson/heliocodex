@@ -6,6 +6,8 @@ sources:
   - { label: "NASA, Hubble Science Highlights", url: "https://science.nasa.gov/mission/hubble/science/science-highlights/" }
   - { label: "NASA, Hubble vs. Webb", url: "https://science.nasa.gov/mission/hubble/observatory/hubble-vs-webb/" }
   - { label: "Wikipedia, Hubble Space Telescope", url: "https://en.wikipedia.org/wiki/Hubble_Space_Telescope" }
+  - { label: "NASA, Hubble's Mirror Flaw", url: "https://science.nasa.gov/mission/hubble/overview/hubbles-mirror-flaw" }
+  - { label: "NASA, STS-61 (Hubble Servicing Mission 1)", url: "https://www.nasa.gov/mission_pages/shuttle/shuttlemissions/archives/sts-61.html" }
   - { label: "NASA, James Webb Space Telescope", url: "https://science.nasa.gov/mission/webb/" }
   - { label: "NASA, Webb Fact Sheet", url: "https://science.nasa.gov/mission/webb/fact-sheet/" }
   - { label: "NASA, Webb's Sunshield", url: "https://science.nasa.gov/mission/webb/webbs-sunshield/" }
@@ -14,8 +16,11 @@ sources:
   - { label: "ESA, Europe's role in JWST", url: "https://sci.esa.int/web/jwst/-/45728-europe-s-role" }
   - { label: "Wikipedia, James Webb Space Telescope", url: "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope" }
   - { label: "Wikipedia, Space telescope", url: "https://en.wikipedia.org/wiki/Space_telescope" }
+  - { label: "NASA, Introduction to the Electromagnetic Spectrum", url: "https://science.nasa.gov/ems/01_intro" }
+  - { label: "NASA Goddard SVS, 50th Anniversary of NASA's OAO 2 Mission", url: "https://svs.gsfc.nasa.gov/12916" }
+  - { label: "ESO, Extremely Large Telescope facts", url: "https://elt.eso.org/about/facts" }
   - { label: "NASA, 9 Things to Know About NASA's Nancy Grace Roman Space Telescope", url: "https://science.nasa.gov/missions/roman-space-telescope/9-things-to-know-about-nasas-nancy-grace-roman-space-telescope/" }
-  - { label: "Wikipedia, Nancy Grace Roman Space Telescope", url: "https://en.wikipedia.org/wiki/Nancy_Grace_Roman_Space_Telescope" }
+  - { label: "NASA, Primary Mirror for NASA's Roman Space Telescope Completed", url: "https://www.nasa.gov/missions/roman-space-telescope/primary-mirror-for-nasas-roman-space-telescope-completed" }
   - { label: "ESA/Hubble, M100 before and after the first servicing mission", url: "https://esahubble.org/images/opo9401a/" }
   - { label: "ESA/Webb, Webb's first deep field", url: "https://esawebb.org/images/weic2209a/" }
 lastChecked: 2026-11-12

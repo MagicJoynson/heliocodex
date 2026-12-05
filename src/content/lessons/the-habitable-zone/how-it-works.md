@@ -5,7 +5,8 @@ sources:
   - { label: "NASA, Mars facts", url: "https://science.nasa.gov/mars/facts/" }
   - { label: "NASA, Enceladus", url: "https://science.nasa.gov/saturn/moons/enceladus/" }
   - { label: "NASA Photojournal, Venus from Mariner 10 (PIA23791)", url: "https://photojournal.jpl.nasa.gov/catalog/PIA23791" }
-  - { label: "Wikipedia, Habitable zone (history of the idea)", url: "https://en.wikipedia.org/wiki/Habitable_zone" }
+  - { label: "Smithsonian National Air and Space Museum, Who came up with the 'Habitable Zone'? (Su-Shu Huang, 1959; Goldilocks name)", url: "https://howthingsfly.si.edu/ask-an-explainer/who-came-habitable-zone" }
+  - { label: "Huang, Limiting sizes of the habitable planets (NASA Technical Note D-499, 1960)", url: "https://ntrs.nasa.gov/citations/19980227746" }
   - { label: "Feulner, The faint young Sun problem (Reviews of Geophysics, 2012)", url: "https://arxiv.org/abs/1204.4449" }
   - { label: "Anglada-Escudé and others, A terrestrial planet candidate in a temperate orbit around Proxima Centauri (Nature, 2016)", url: "https://arxiv.org/abs/1609.03449" }
   - { label: "NASA, About half of Sun-like stars could host rocky, potentially habitable planets (2020)", url: "https://www.nasa.gov/missions/kepler/about-half-of-sun-like-stars-could-host-rocky-potentially-habitable-planets/" }

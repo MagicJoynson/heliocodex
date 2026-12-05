@@ -11,6 +11,9 @@ sources:
   - { label: "ESO, First confirmed image of a newborn planet caught in the dust around young star", url: "https://www.eso.org/public/news/eso1821/" }
   - { label: "Keppler et al., Discovery of a planetary-mass companion within the gap of the transition disk around PDS 70 (A&A, 2018)", url: "https://arxiv.org/abs/1806.11568" }
   - { label: "Benisty et al., A Circumplanetary Disk Around PDS70c (ApJL, 2021)", url: "https://arxiv.org/abs/2108.07123" }
+  - { label: "Raymond and Morbidelli, Planet formation: key mechanisms and global models", url: "https://arxiv.org/abs/2002.05756" }
+  - { label: "Woolfson, Planet formation and the evolution of the Solar System", url: "https://arxiv.org/abs/1709.07294" }
+  - { label: "NIST, How Do You Know the Age of Fossils and Other Old Things?", url: "https://www.nist.gov/node/1875781" }
 lastChecked: 2026-11-10
 ---
 Nobody saw it happen. The account below is pieced together from three kinds of evidence: the pattern of the Solar System today, the ages and make-up of meteorites, and discs that telescopes can see around young stars now. The outline is well supported. Several of the steps are still being worked out, and the lesson says where.

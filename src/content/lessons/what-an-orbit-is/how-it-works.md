@@ -3,8 +3,9 @@ sources:
   - { label: "NASA, Basics of Space Flight, chapter 3", url: "https://science.nasa.gov/learn/basics-of-space-flight/chapter3-1/" }
   - { label: "NASA NSSDC Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
   - { label: "NASA NSSDC Moon fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
-  - { label: "Wikipedia, Gemini 4: the rendezvous attempt", url: "https://en.wikipedia.org/wiki/Gemini_4" }
-  - { label: "Wikipedia, International Space Station: orbital decay", url: "https://en.wikipedia.org/wiki/International_Space_Station" }
+  - { label: "NASA, Gemini Program Mission Report: Gemini IV (MSC-G-R-65-3), NASA Technical Reports Server", url: "https://ntrs.nasa.gov/api/citations/19670095754/downloads/19670095754.pdf" }
+  - { label: "NASA, Gemini 4 Extravehicular Activity, NASA Technical Reports Server", url: "https://ntrs.nasa.gov/api/citations/19650019648/downloads/19650019648.pdf" }
+  - { label: "ESA, ATV5: putting the brakes on the ISS", url: "https://blogs.esa.int/orion/?p=10284" }
   - { label: "NASA StarChild, How fast does the Sun orbit the galaxy (Question of the Month)", url: "https://starchild.gsfc.nasa.gov/docs/StarChild/questions/question18.html" }
 ---
 The speed for Newton's cannon can be worked out from two facts.

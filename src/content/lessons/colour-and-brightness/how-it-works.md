@@ -7,7 +7,8 @@ sources:
   - { label: "de Almeida and others, Distances of the blue supergiants P Cygni and Rigel (MNRAS, 2022)", url: "https://arxiv.org/abs/2204.00372" }
   - { label: "Moravveji and others, Asteroseismology of the nearby SN-II progenitor Rigel (Astrophysical Journal, 2012)", url: "https://arxiv.org/abs/1201.0843" }
   - { label: "Joyce and others, Standing on the shoulders of giants: new mass and distance estimates for Betelgeuse (2020)", url: "https://arxiv.org/abs/2006.09837" }
-  - { label: "Wikipedia, Annie Jump Cannon", url: "https://en.wikipedia.org/wiki/Annie_Jump_Cannon" }
+  - { label: "University of St Andrews, MacTutor, Annie Jump Cannon", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Cannon/" }
+  - { label: "Science History Institute, Cecilia Payne-Gaposchkin", url: "https://www.sciencehistory.org/education/scientific-biographies/cecilia-payne-gaposchkin/" }
 lastChecked: 2026-11-10
 ---
 **Colour is temperature.** Anything hot and dense glows, and the hotter it is the bluer its light. So the colour of a star gives the temperature of its surface, with no need to go there. Temperatures here are in kelvin: the same size of degree as Celsius, counted from absolute zero.
@@ -56,7 +57,7 @@ Take Sirius B, the white dwarf that goes round Sirius. Its surface is at about 2
 
 Betelgeuse is the opposite case. At 3,600 K each square metre gives out about a seventh of what the Sun's does, but the whole star gives out something like 65,000 to 87,000 times the Sun's light. Only a star roughly 700 times as wide as the Sun has enough surface to do that.
 
-**How the classes were made.** The seven classes were put in their present order at Harvard College Observatory by Annie Jump Cannon. Working from photographs of spectra between 1896 and 1940, she classified about 350,000 stars by eye, more than anyone before or since. In 1925 Cecilia Payne showed what the classes meant. The stars are nearly all made of the same things, mostly hydrogen and helium, and the lines differ from class to class because the temperatures differ.
+**How the classes were made.** The seven classes were put in their present order at Harvard College Observatory by Annie Jump Cannon. Working from photographs of spectra between 1896 and 1940, she classified about 350,000 stars by eye. In 1925 Cecilia Payne showed what the classes meant. The stars are nearly all made of the same things, mostly hydrogen and helium, and the lines differ from class to class because the temperatures differ.
 
 **Common mistakes.**
 

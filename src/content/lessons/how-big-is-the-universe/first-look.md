@@ -1,6 +1,5 @@
 ---
 sources:
-  - { label: "Wikipedia, Observable universe", url: "https://en.wikipedia.org/wiki/Observable_universe" }
   - { label: "Planck Collaboration, Planck 2018 results. VI. Cosmological parameters", url: "https://arxiv.org/abs/1807.06209" }
   - { label: "Conselice et al., The evolution of galaxy number density at z < 8 and its implications (2016)", url: "https://arxiv.org/abs/1607.03909" }
   - { label: "ESA, How many stars are there in the Universe?", url: "https://www.esa.int/Science_Exploration/Space_Science/Herschel/How_many_stars_are_there_in_the_Universe" }
@@ -10,7 +9,7 @@ sources:
   - { label: "ESA/Hubble, Hubble's deepest view ever of the Universe (heic0406)", url: "https://esahubble.org/news/heic0406/" }
   - { label: "Goodwin, Gribbin and Hendry, The Milky Way is just an average spiral (1997)", url: "https://arxiv.org/abs/astro-ph/9704216" }
   - { label: "Wikipedia, Milky Way (size and number of stars)", url: "https://en.wikipedia.org/wiki/Milky_Way" }
-  - { label: "Wikipedia, Cosmic microwave background (release about 380,000 years after the Big Bang)", url: "https://en.wikipedia.org/wiki/Cosmic_microwave_background" }
+  - { label: "ESA, Planck and the cosmic microwave background (formed about 380,000 years after the Big Bang)", url: "https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_and_the_cosmic_microwave_background" }
 ---
 Nobody can see the whole universe. Light travels fast, but not infinitely fast, and the universe is 13.8 billion years old. So the only light that has reached us is light that has had time to. Round the Earth there is a great ball of space from which light has arrived. Anything beyond it is out of sight, however good the telescope. That ball is called the observable universe. The limit is set by the speed of light and not by our telescopes. Light from the Sun takes about eight minutes to reach us, light from the Andromeda Galaxy about 2.5 million years, and light from the edge about 13.8 billion.
 

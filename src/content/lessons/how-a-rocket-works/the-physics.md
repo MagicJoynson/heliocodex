@@ -4,13 +4,12 @@ sources:
   - { label: "NASA Glenn Research Center, Specific impulse", url: "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/specific-impulse/" }
   - { label: "NASA et al., Saturn V News Reference (December 1968)", url: "https://archive.org/details/saturn-v-news-reference" }
   - { label: "NASA Marshall Space Flight Center, Saturn V Flight Manual SA-503", url: "https://ntrs.nasa.gov/citations/19750063889" }
-  - { label: "Wikipedia, Rocketdyne F-1 (thrust, flow and specific impulse)", url: "https://en.wikipedia.org/wiki/Rocketdyne_F-1" }
-  - { label: "Wikipedia, Rocketdyne J-2 (specific impulse)", url: "https://en.wikipedia.org/wiki/Rocketdyne_J-2" }
-  - { label: "Wikipedia, Tsiolkovsky rocket equation", url: "https://en.wikipedia.org/wiki/Tsiolkovsky_rocket_equation" }
+  - { label: "NASA Marshall, Saturn V Flight Evaluation Trend Report AS-501 through AS-508 (S-IC and S-IVB engine specific impulse), Internet Archive/ibiblio copy", url: "https://www.ibiblio.org/apollo/Documents/Saturn_V_Flight_Evaluation_Trend_Report_AS-501_thru_508.pdf" }
+  - { label: "Tsiolkovsky, Exploration of the Universe with Reaction Machines (written 1898, first published 1903), translation in NASA, Exploring the Unknown vol. I, doc. 1-5", url: "https://web.stanford.edu/~cantwell/AA283_Course_Material/AA283_Resources/Tsiolkovsky,%20Exploration%20of%20the%20Universe%20with%20Reaction%20Machines%201898.pdf" }
   - { label: "NASA/JPL, Dawn at Ceres press kit (March 2015)", url: "https://solarsystem.nasa.gov/system/downloadable_items/2733_dawn-ceres.pdf" }
   - { label: "NASA NSSDCA, Dawn spacecraft details", url: "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2007-043A" }
   - { label: "Rayman and Garner, In-Flight Operation of the Dawn Ion Propulsion System Through Completion of the Final Orbit Around Dwarf Planet Ceres (NASA NTRS)", url: "https://ntrs.nasa.gov/citations/20210008613" }
-  - { label: "Wikipedia, Dawn (spacecraft): mass, xenon, ion engine and speed gained", url: "https://en.wikipedia.org/wiki/Dawn_(spacecraft)" }
+  - { label: "NASA/JPL, Dawn mission, Ion Propulsion (archived 2013; specific impulse 3100 s, thrust 90 mN)", url: "https://webarchive.library.unt.edu/web/20130218172313id_/http://dawn.jpl.nasa.gov/mission/ion_prop.asp" }
   - { label: "NASA NSSDC Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
   - { label: "NIST, the Newtonian constant of gravitation", url: "https://physics.nist.gov/cgi-bin/cuu/Value?bg" }
 lastChecked: 2026-11-13
@@ -100,6 +99,6 @@ The total is 11.47 km/s, with the same fuel, the same engines and the same cargo
 
 **Try it yourself.** Dawn, the spacecraft that went round the asteroid Vesta and the dwarf planet Ceres, weighed 1,217.7 kg at launch and carried 425 kg of xenon for its ion engines. The ion engines threw out xenon at a specific impulse of 3,100 seconds, with a thrust of 90 thousandths of a newton, about the weight of two sheets of paper. How much speed could the xenon give it?
 
-The answer: ${v_e = 30.4}$ km a second and the mass ratio is $1217.7 / 792.7$, so the ion engines could give it up to 13 km a second. NASA gives the speed Dawn actually gained from them as 11.5 km a second. A rocket with the J-2 engines of the Saturn V's upper stages, at 421 seconds, would need a mass ratio of 16 to do the same: 94 per cent fuel, against Dawn's 35 per cent. The price is time. A thrust that small speeds Dawn up by about 6 metres a second each day, so adding 1 km a second takes about five months (a sum). A chemical rocket does that in a minute or two, so ion engines are no use for leaving the ground, and very good for long journeys once in space.
+The answer: ${v_e = 30.4}$ km a second and the mass ratio is $1217.7 / 792.7$, so the ion engines could give it up to 13 km a second. NASA gives the speed Dawn actually gained from them as 11.5 km a second. A rocket with the J-2 engines of the Saturn V's upper stages, at about 425 seconds, would need a mass ratio of 16 to do the same: 94 per cent fuel, against Dawn's 35 per cent. The price is time. A thrust that small speeds Dawn up by about 6 metres a second each day, so adding 1 km a second takes about five months (a sum). A chemical rocket does that in a minute or two, so ion engines are no use for leaving the ground, and very good for long journeys once in space.
 
 **What this level leaves out.** The rocket equation gives the speed a rocket would gain with nothing in its way. A real launch loses some to gravity, while the engines hold the rocket up instead of speeding it along, and some to the air. Planners add those losses to the orbital speed when they size a rocket. Speeds also add differently close to the speed of light, but no rocket has come anywhere near that.

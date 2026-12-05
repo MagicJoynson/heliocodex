@@ -7,7 +7,8 @@ sources:
   - { label: "Dicke, Peebles, Roll and Wilkinson, Cosmic Black-Body Radiation, Astrophysical Journal 142, 414 (1965)", url: "https://articles.adsabs.harvard.edu/pdf/1965ApJ...142..414D" }
   - { label: "Smithsonian Magazine, How two pigeons helped scientists confirm the Big Bang theory", url: "https://www.smithsonianmag.com/smithsonian-institution/how-scientists-confirmed-big-bang-theory-owe-it-all-to-a-pigeon-trap-180949741/" }
   - { label: "Fixsen, The temperature of the cosmic microwave background, Astrophysical Journal 707, 916 (2009, arXiv)", url: "https://arxiv.org/abs/0911.1955" }
-  - { label: "Wikipedia, Cosmic microwave background (2.725 K, 411 photons per cubic centimetre)", url: "https://en.wikipedia.org/wiki/Cosmic_microwave_background" }
+  - { label: "Planck Collaboration, Planck 2018 results. I. Overview and the cosmological legacy of Planck (arXiv:1807.06205)", url: "https://arxiv.org/abs/1807.06205" }
+  - { label: "Planck Collaboration, Planck 2018 results. VI. Cosmological parameters (arXiv:1807.06209)", url: "https://arxiv.org/abs/1807.06209" }
   - { label: "Nobel Prize in Physics 2006 (COBE)", url: "https://www.nobelprize.org/prizes/physics/2006/summary/" }
 lastChecked: 2026-11-11
 ---

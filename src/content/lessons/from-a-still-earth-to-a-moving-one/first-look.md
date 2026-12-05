@@ -8,13 +8,12 @@ sources:
   - { label: "Bavarian Academy of Sciences, Kepler's planetary laws", url: "https://kepler.badw.de/en/on-johannes-kepler/the-planetary-laws.html" }
   - { label: "UCAR High Altitude Observatory, Johannes Kepler (1571-1630)", url: "https://www2.hao.ucar.edu/education/scientists/johannes-kepler-1571-1630" }
   - { label: "MacTutor, Kepler's Planetary Laws", url: "https://mathshistory.st-andrews.ac.uk/HistTopics/Keplers_laws/" }
-  - { label: "Wikipedia, Kepler’s laws of planetary motion", url: "https://en.wikipedia.org/wiki/Kepler%27s_laws_of_planetary_motion" }
   - { label: "Newton (trans. Motte), Mathematical Principles of Natural Philosophy, Internet Archive", url: "https://archive.org/stream/IsaacNewtonPrincipiaEnglish1846/Isaac-Newton-Principia-English-1846_djvu.txt" }
   - { label: "NASA NSSDC, Mars Fact Sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html" }
   - { label: "NASA NSSDC, Earth Fact Sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
   - { label: "NASA NSSDC, Moon Fact Sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
   - { label: "MacTutor, Eratosthenes", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Eratosthenes/" }
-  - { label: "Wikipedia, Eratosthenes", url: "https://en.wikipedia.org/wiki/Eratosthenes" }
+  - { label: "Cleomedes, On the Circular Motions of the Celestial Bodies (Russian translation by A. I. Shchetnikov), Schole 4(2), 2010", url: "https://classics.nsu.ru/schole/4/4-2-cleom.pdf" }
   - { label: "Archimedes, The Sand Reckoner (Aristarchus passage), Tuttle", url: "https://mysite.du.edu/~etuttle/classics/aristarc.htm" }
   - { label: "Vatican Observatory, Heliocentrism Condemned (1616 and 1620 decrees)", url: "https://www.vaticanobservatory.org/?p=174412" }
   - { label: "Kelly, Galileo’s Three Repudiations of Copernicanism, The Historical Journal (2026)", url: "https://doi.org/10.1017/S0018246X26101411" }

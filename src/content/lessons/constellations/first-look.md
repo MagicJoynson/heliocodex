@@ -3,10 +3,13 @@ sources:
   - { label: "NASA Space Place, What are constellations?", url: "https://spaceplace.nasa.gov/constellations/en/" }
   - { label: "HYG star database v4.4, David Nash", url: "https://codeberg.org/astronexus/hyg" }
   - { label: "IAU, The Constellations", url: "https://www.iau.org/IAU/IAU/Astronomy-FAQs/Constellations.aspx" }
-  - { label: "Wikipedia, IAU designated constellations", url: "https://en.wikipedia.org/wiki/IAU_designated_constellations" }
+  - { label: "Ian Ridpath, Star Tales, chapter 1 (Lutterworth Press extract)", url: "https://www.lutterworth.com/wp-content/uploads/extracts/star-tales-ch1.pdf" }
+  - { label: "Alexander Jones, The Legacy of Ancient Near Eastern Astronomy (Bulletin of the Canadian Society for Mesopotamian Studies 39, 2004)", url: "https://archive.nyu.edu/jspui/bitstream/2451/60892/2/Jones%202004%20Legacy%20ANE%20Astronomy%20BCSMS.pdf" }
+  - { label: "Linda Hall Library, Frederick de Houtman", url: "https://www.lindahall.org/about/news/scientist-of-the-day/frederick-de-houtman/" }
   - { label: "Ian Ridpath, Star Tales: Hydra", url: "http://www.ianridpath.com/startales/hydra.html" }
   - { label: "Ian Ridpath, Star Tales: Crux", url: "http://www.ianridpath.com/startales/crux.html" }
   - { label: "Wikipedia, Big Dipper", url: "https://en.wikipedia.org/wiki/Big_Dipper" }
+  - { label: "EarthSky, Big and Little Dippers highlight northern sky", url: "https://earthsky.org/tonightpost/favorite-star-patterns/big-and-little-dippers-highlight-northern-sky" }
 ---
 Look at the stars for long enough and you start to see shapes: a hunter, a plough, a cross. People everywhere have done this, and different peoples saw different pictures in the same stars. These join-the-dots pictures are constellations.
 

@@ -5,7 +5,7 @@ sources:
   - { label: "Bond and others, The Sirius system and its astrophysical puzzles (Astrophysical Journal, 2017)", url: "https://arxiv.org/abs/1703.10625" }
   - { label: "de Almeida and others, Distances of the blue supergiants P Cygni and Rigel (MNRAS, 2022)", url: "https://arxiv.org/abs/2204.00372" }
   - { label: "Moravveji and others, Asteroseismology of the nearby SN-II progenitor Rigel (Astrophysical Journal, 2012)", url: "https://arxiv.org/abs/1201.0843" }
-  - { label: "Wikipedia, List of brightest stars", url: "https://en.wikipedia.org/wiki/List_of_brightest_stars" }
+  - { label: "ESA, The 150 stars in the Hipparcos Catalogue with highest apparent magnitude", url: "https://www.cosmos.esa.int/documents/532822/553347/table365-new.pdf/71c27a1d-5893-438a-8999-187dc1d5ce84" }
 ---
 Look closely on a clear night and you will see that the stars are not all white. Betelgeuse, in the shoulder of Orion, is orange. Rigel, at Orion's foot, is blue-white.
 

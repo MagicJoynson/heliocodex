@@ -1,5 +1,7 @@
 ---
 sources:
+  - { label: "NASA LAMBDA, Cosmic Microwave Background (CMB)", url: "https://lambda.gsfc.nasa.gov/education/graphic_history/microwaves.html" }
+  - { label: "Physics Today, Half of Nobel Prize in Physics honors exoplanet trailblazers", url: "https://physicstoday.aip.org/news/half-of-nobel-prize-in-physics-honors-exoplanet-trailblazers" }
   - { label: "Wikipedia, Redshift", url: "https://en.wikipedia.org/wiki/Redshift" }
   - { label: "Wikipedia, Doppler effect", url: "https://en.wikipedia.org/wiki/Doppler_effect" }
   - { label: "Physics Today, The fall and rise of the Doppler effect", url: "https://physicstoday.aip.org/features/the-fall-and-rise-of-the-doppler-effect" }

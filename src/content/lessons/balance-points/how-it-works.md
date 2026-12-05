@@ -4,8 +4,14 @@ sources:
   - { label: "NASA, James Webb Space Telescope", url: "https://science.nasa.gov/mission/webb/" }
   - { label: "NASA, SOHO", url: "https://science.nasa.gov/mission/soho/" }
   - { label: "NASA, Lucy mission", url: "https://science.nasa.gov/mission/lucy/" }
-  - { label: "Wikipedia, Earth trojan", url: "https://en.wikipedia.org/wiki/Earth_trojan" }
-  - { label: "Wikipedia, Jupiter trojan", url: "https://en.wikipedia.org/wiki/Jupiter_trojan" }
+  - { label: "NASA/JPL, NASA's WISE finds Earth's first Trojan asteroid", url: "https://www.jpl.nasa.gov/news/nasas-wise-finds-earths-first-trojan-asteroid/" }
+  - { label: "P. Wiegert (Western University), Earth's first Trojan asteroid: 2010 TK7", url: "https://physics.uwo.ca/~pwiegert/2010TK7/" }
+  - { label: "Hui and others, confirmation of 2020 XL5 as an Earth Trojan (arXiv:2111.05058)", url: "https://arxiv.org/abs/2111.05058" }
+  - { label: "arXiv:2302.11086, twilight survey for Earth Trojans (abstract)", url: "https://arxiv.org/abs/2302.11086" }
+  - { label: "NASA, How were the Trojan asteroids discovered and named?", url: "https://www.nasa.gov/missions/how-were-the-trojan-asteroids-discovered-and-named/" }
+  - { label: "arXiv:2204.10316, Trojan populations and large collisions with Earth (abstract)", url: "https://arxiv.org/abs/2204.10316" }
+  - { label: "arXiv:1111.1127, Mars Trojans (abstract)", url: "https://arxiv.org/abs/1111.1127" }
+  - { label: "Observation of two new L4 Neptune Trojans in the Dark Energy Survey supernova fields (arXiv:1507.05177)", url: "https://arxiv.org/abs/1507.05177" }
   - { label: "NASA NSSDC Jupiter fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html" }
 lastChecked: 2026-11-10
 ---

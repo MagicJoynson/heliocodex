@@ -5,10 +5,11 @@ sources:
   - { label: "NASA, Messier 1 (the Crab Nebula)", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-1/" }
   - { label: "Nobel Prize in Physics 1974, Antony Hewish", url: "https://www.nobelprize.org/prizes/physics/1974/hewish/facts/" }
   - { label: "Nobel Prize in Physics 1993, press release", url: "https://www.nobelprize.org/prizes/physics/1993/press-release/" }
-  - { label: "Wikipedia, PSR B1919+21 (the first pulsar)", url: "https://en.wikipedia.org/wiki/PSR_B1919%2B21" }
+  - { label: "University of Cambridge, Journeys of Discovery: Pulsars", url: "https://www.cam.ac.uk/stories/journeysofdiscovery-pulsars" }
+  - { label: "National Geographic, Jocelyn Bell Burnell wins Breakthrough Prize for pulsar discovery", url: "https://www.nationalgeographic.com/science/article/news-jocelyn-bell-burnell-breakthrough-prize-pulsars-astronomy" }
   - { label: "Hessels and others, A radio pulsar spinning at 716 Hz (Science, 2006)", url: "https://arxiv.org/abs/astro-ph/0601337" }
   - { label: "Wolszczan and Frail, A planetary system around the millisecond pulsar PSR1257 + 12 (Nature, 1992)", url: "https://www.nature.com/articles/355145a0" }
-  - { label: "Wikipedia, PSR B1257+12", url: "https://en.wikipedia.org/wiki/PSR_B1257%2B12" }
+  - { label: "Implications of the PSR 1257+12 planetary system for isolated millisecond pulsars (arXiv:astro-ph/0012042)", url: "https://arxiv.org/abs/astro-ph/0012042" }
   - { label: "LIGO Scientific Collaboration and Virgo Collaboration, GW170817: Observation of Gravitational Waves from a Binary Neutron Star Inspiral (Physical Review Letters, 2017)", url: "https://arxiv.org/abs/1710.05832" }
   - { label: "LIGO Scientific Collaboration, Virgo Collaboration and others, Multi-messenger Observations of a Binary Neutron Star Merger (Astrophysical Journal Letters, 2017)", url: "https://arxiv.org/abs/1710.05833" }
   - { label: "Pian and others, Spectroscopic identification of r-process nucleosynthesis in a double neutron star merger (Nature, 2017)", url: "https://arxiv.org/abs/1710.05858" }

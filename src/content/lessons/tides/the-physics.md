@@ -6,8 +6,9 @@ sources:
   - { label: "NASA NSSDC Saturn fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html" }
   - { label: "NASA NSSDC Saturnian rings fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/satringfact.html" }
   - { label: "NASA NSSDC Jupiter fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html" }
-  - { label: "Wikipedia, Roche limit", url: "https://en.wikipedia.org/wiki/Roche_limit" }
-  - { label: "Wikipedia, Comet Shoemaker-Levy 9", url: "https://en.wikipedia.org/wiki/Comet_Shoemaker%E2%80%93Levy_9" }
+  - { label: "Rappaport and others, The Roche limit for close-orbiting planets (2013): the fluid-body coefficient 2.44, after Roche", url: "https://arxiv.org/abs/1307.4080" }
+  - { label: "Movshovitz, Asphaug and Korycansky, Numerical modeling of the disruption of Comet D/1993 F2 Shoemaker-Levy 9 (2012): perijove 1.33 Jupiter radii, more than 20 fragments", url: "https://arxiv.org/abs/1207.3386" }
+  - { label: "Asphaug and Benz, Size, density, and structure of Comet Shoemaker-Levy 9 inferred from the physics of tidal breakup (Icarus, 1996)", url: "https://experts.arizona.edu/en/publications/size-density-and-structure-of-comet-shoemaker-levy-9-inferred-fro/" }
   - { label: "NASA, Moon facts (moving away 3.8 cm a year)", url: "https://science.nasa.gov/moon/facts/" }
   - { label: "NIST, the Newtonian constant of gravitation", url: "https://physics.nist.gov/cgi-bin/cuu/Value?bg" }
 lastChecked: 2026-11-13
@@ -111,7 +112,7 @@ d &= R \left(\frac{2 \rho_P}{\rho_m}\right)^{1/3} \\
 \end{aligned}
 $$
 
-This is for a rigid ball held only by its gravity. A moon that can flow, or a loose pile of rubble, is stretched out of shape by the tide, which makes it easier to pull apart. Édouard Roche worked out in 1848 that for a fluid the number in front is about 2.44 instead of 1.26.
+This is for a rigid ball held only by its gravity. A moon that can flow, or a loose pile of rubble, is stretched out of shape by the tide, which makes it easier to pull apart. Édouard Roche worked out in 1849 that for a fluid the number in front is about 2.44 instead of 1.26.
 
 The numbers going in: Saturn's radius at its equator is 60,268 km and its mean density 687 kg/m³, and ice is 917 kg/m³. The Earth's is 5,513 kg/m³ and the Moon's 3,344. Jupiter's radius is 71,492 km and its density 1,326 kg/m³, and Shoemaker-Levy 9's density has been estimated at about 500 kg/m³.
 
@@ -121,7 +122,7 @@ The numbers going in: Saturn's radius at its equator is 60,268 km and its mean d
 | The Moon round the Earth | 9,500 km | 18,400 km |
 | Shoemaker-Levy 9 round Jupiter | 125,000 km | 241,000 km |
 
-Saturn's main rings reach from 74,658 km to 136,780 km from its centre, and the fluid limit for ice falls close to their outer edge. Inside it, loose ice cannot gather into a moon. Shoemaker-Levy 9 passed just over 40,000 km above Jupiter's cloud tops in July 1992, about 111,000 km from the centre. That was inside even the limit for a rigid ball, and the comet broke into more than 20 pieces. The Moon is 384,400 km away, twenty times further than its limit.
+Saturn's main rings reach from 74,658 km to 136,780 km from its centre, and the fluid limit for ice falls close to their outer edge. Inside it, loose ice cannot gather into a moon. Shoemaker-Levy 9 passed about 24,000 km above Jupiter's cloud tops in July 1992, about 95,000 km from the centre. That was inside even the limit for a rigid ball, and the comet broke into more than 20 pieces. The Moon is 384,400 km away, twenty times further than its limit.
 
 **Why the day grows longer.** The level before says that the Moon moves away by 3.8 cm a year, and that the day grows longer by about 2 thousandths of a second a century. The two are the same fact, because angular momentum, the quantity of spin, is never lost, only passed on. Energy is different: much of it is turned into heat as the tides rub.
 

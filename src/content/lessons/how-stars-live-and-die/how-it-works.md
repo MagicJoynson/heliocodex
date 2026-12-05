@@ -6,9 +6,10 @@ sources:
   - { label: "NASA, Sun facts", url: "https://science.nasa.gov/sun/facts/" }
   - { label: "ESO, Press release eso0708 on SN 1987A", url: "https://www.eso.org/public/news/eso0708/" }
   - { label: "Scholberg, Supernova Neutrino Detection (Annual Review of Nuclear and Particle Science, 2012)", url: "https://arxiv.org/abs/1205.6003" }
-  - { label: "Wikipedia, SN 1987A", url: "https://en.wikipedia.org/wiki/SN_1987A" }
+  - { label: "Vissani and others, What is the issue with SN1987A neutrinos? (arXiv:1008.4726)", url: "https://arxiv.org/abs/1008.4726" }
+  - { label: "Smartt, Progenitors of core-collapse supernovae (Annual Review of Astronomy and Astrophysics, 2009; arXiv:0908.0700)", url: "https://arxiv.org/abs/0908.0700" }
   - { label: "NASA Imagine the Universe, White dwarfs", url: "https://imagine.gsfc.nasa.gov/science/objects/dwarfs2.html" }
-  - { label: "Wikipedia, Chandrasekhar limit", url: "https://en.wikipedia.org/wiki/Chandrasekhar_limit" }
+  - { label: "Chandra X-ray Observatory, Chandra: The Man Behind The Name", url: "https://chandra.harvard.edu/press/fact5-2.html" }
 lastChecked: 2026-11-10
 ---
 Nobody has watched a star live out its life. A human lifetime is far too short. What we have instead is millions of stars at every age, like a photograph of a crowd, and the physics to put them in order. Most of this lesson is that reasoning, tested against what telescopes see.
@@ -57,7 +58,7 @@ Carry that rule up to ten Suns and the star lasts about 300 times less long than
 
 **How anyone knows the order.** The best evidence comes from star clusters. All the stars in a cluster were born together from one cloud, so they are the same age and differ only in mass. In a young cluster even the heavy blue stars are still on the main sequence. In an older one the heaviest have gone and the top of the main sequence is missing. The older the cluster, the lower the point at which the main sequence stops. That is the theory's prediction, and it is what telescopes see in cluster after cluster. The oldest clusters come out at 12 to 13 billion years, a little less than the age of the universe, as they should.
 
-**A death that was watched.** On 23 February 1987 a star blew up in the Large Magellanic Cloud, a small galaxy about 163,000 light years away. It was the nearest supernova seen since 1604, before the telescope was invented. Two to three hours before the light arrived, detectors deep underground in Japan, the United States and the Soviet Union recorded a burst of neutrinos, 25 in all. That is what the theory of a collapsing core had predicted: the neutrinos get out at once and the light has to wait for the blast to reach the surface. Old photographs showed which star had gone. It was a blue supergiant of about 20 Suns, and it is no longer there.
+**A death that was watched.** On 23 February 1987 a star blew up in the Large Magellanic Cloud, a small galaxy about 163,000 light years away. It was the nearest supernova seen since 1604, before the telescope was invented. Two to three hours before the light arrived, detectors deep underground in Japan, the United States and the Soviet Union recorded a burst of neutrinos, 25 in all by the usual count. That is what the theory of a collapsing core had predicted: the neutrinos get out at once and the light has to wait for the blast to reach the surface. Old photographs showed which star had gone. It was a blue supergiant of about 20 Suns, and it is no longer there.
 
 **Stars that never start, and a limit at the end.** A ball of gas lighter than about a twelfth of the Sun never gets hot enough in the middle to fuse hydrogen. It glows dull red from the heat of its collapse and slowly fades. These are brown dwarfs. At the other end of life there is a limit too. A white dwarf cannot be heavier than about 1.4 Suns. Above that, the pressure that holds it up fails, and it collapses or explodes. Subrahmanyan Chandrasekhar's work on this limit won a Nobel Prize in 1983.
 

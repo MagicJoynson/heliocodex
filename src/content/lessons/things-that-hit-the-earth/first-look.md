@@ -5,13 +5,17 @@ sources:
   - { label: "NASA, DART’s final images prior to impact", url: "https://www.nasa.gov/solar-system/darts-final-images-prior-to-impact/" }
   - { label: "NASA, DART mission impact changed asteroid’s motion in space", url: "https://www.nasa.gov/news-release/nasa-confirms-dart-mission-impact-changed-asteroids-motion-in-space/" }
   - { label: "NASA/JPL, Small-Body Database (count of near-Earth objects on 11 November 2026)", url: "https://ssd.jpl.nasa.gov/tools/sbdb_query.html" }
+  - { label: "NASA Earth Observatory, A cosmic explosion over Siberia", url: "https://science.nasa.gov/earth/earth-observatory/a-cosmic-explosion-over-siberia-154488" }
   - { label: "Wikipedia, Tunguska event", url: "https://en.wikipedia.org/wiki/Tunguska_event" }
   - { label: "Meteor Crater (Barringer Crater Company), Home page (age about 50,000 years, impactor about 150 feet)", url: "https://meteorcrater.com/" }
   - { label: "Wikipedia, Meteor Crater", url: "https://en.wikipedia.org/wiki/Meteor_Crater" }
   - { label: "NASA/JPL CNEOS, Additional details on the large fireball event over Russia on Feb. 15, 2013", url: "https://cneos.jpl.nasa.gov/news/fireball_130301.html" }
+  - { label: "Scientific American, Chelyabinsk eyewitnesses help scientists resolve meteor mysteries", url: "https://www.scientificamerican.com/article/chelyabinsk-meteor-eyewitness-trajectory/" }
   - { label: "Wikipedia, Chelyabinsk meteor", url: "https://en.wikipedia.org/wiki/Chelyabinsk_meteor" }
-  - { label: "Wikipedia, Hera (spacecraft)", url: "https://en.wikipedia.org/wiki/Hera_(spacecraft)" }
-  - { label: "Wikipedia, Chicxulub crater", url: "https://en.wikipedia.org/wiki/Chicxulub_crater" }
+  - { label: "ESA, Hera spacecraft in 'rectangular orbit' around target asteroids (11 November 2026)", url: "https://www.esa.int/articles/hera-spacecraft-in-rectangular-orbit-around-target-asteroids" }
+  - { label: "JAXA, Hera mission summary", url: "https://hera.isas.jaxa.jp/wp-hera/en/mission/" }
+  - { label: "Schulte and others, The Chicxulub asteroid impact and mass extinction at the Cretaceous-Paleogene boundary (Science, 2010)", url: "https://www3.nd.edu/~cneal/CRN_Papers/Schulte10_Sci_Chicxulub.pdf" }
+  - { label: "UC Berkeley, Renne and others: the Chicxulub impact dated to 66,038,000 years ago", url: "https://vcresearch.berkeley.edu/node/19488" }
 ---
 This hole in the Arizona desert is 1.2 kilometres wide and 180 metres deep. It was made about 50,000 years ago, in a few seconds, by a lump of rock and metal from space. The lump was only 30 to 50 metres across. What did the damage was its speed. It is called Meteor Crater. In the early 1900s a mining engineer, Daniel Barringer, was sure a mass of iron lay buried under the floor and spent 27 years drilling for it. He never found it.
 

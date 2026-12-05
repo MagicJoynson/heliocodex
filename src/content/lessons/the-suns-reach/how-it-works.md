@@ -4,11 +4,15 @@ sources:
   - { label: "NASA, Voyager", url: "https://science.nasa.gov/mission/voyager/" }
   - { label: "NASA, IMAP mission", url: "https://science.nasa.gov/mission/imap/" }
   - { label: "NASA, Mars facts", url: "https://science.nasa.gov/mars/facts/" }
-  - { label: "Wikipedia, Solar wind (Biermann, Parker, Mariner 2)", url: "https://en.wikipedia.org/wiki/Solar_wind" }
+  - { label: "NASA Goddard, Heliosphere (history of the solar wind: Biermann, Parker, Mariner 2)", url: "https://science.gsfc.nasa.gov/attic/sunearthday.nasa.gov/2006/locations/heliosphere.php" }
+  - { label: "NASA JPL, Mariner 2", url: "https://www.jpl.nasa.gov/missions/mariner-2/" }
+  - { label: "Cranmer, Solar Wind Origin (Oxford Research Encyclopedia of Physics, arXiv 2025)", url: "https://arxiv.org/abs/2507.13460" }
+  - { label: "Swaczyna and others, Very Local Interstellar Medium Revealed by Complete Solar Cycle of Interstellar Neutral Helium Observations with IBEX (ApJS, 2022)", url: "https://arxiv.org/abs/2201.05463" }
+  - { label: "NASA, NASA's MAVEN Reveals Most of Mars' Atmosphere Was Lost to Space", url: "https://www.nasa.gov/press-release/nasas-maven-reveals-most-of-mars-atmosphere-was-lost-to-space" }
   - { label: "NASA, NASA Spacecraft Embarks on Historic Journey Into Interstellar Space", url: "https://www.nasa.gov/news-release/nasa-spacecraft-embarks-on-historic-journey-into-interstellar-space/" }
   - { label: "NASA JPL, NASA's Voyager 2 Probe Enters Interstellar Space", url: "https://www.jpl.nasa.gov/news/news.php?feature=7301" }
   - { label: "NASA JPL, Voyager 2 Proves Solar System Is Squashed", url: "https://www.jpl.nasa.gov/news/voyager-2-proves-solar-system-is-squashed/" }
-  - { label: "Wikipedia, Heliosphere (termination shock crossings)", url: "https://en.wikipedia.org/wiki/Heliosphere" }
+  - { label: "NASA, Voyager Interstellar Mission", url: "https://science.nasa.gov/mission/voyager/interstellar-mission" }
   - { label: "NASA, NASA Renames Solar Probe Mission to Honor Pioneering Physicist Eugene Parker", url: "https://www.nasa.gov/feature/goddard/2017/nasa-renames-solar-probe-mission-to-honor-pioneering-physicist-eugene-parker" }
 lastChecked: 2026-11-10
 ---

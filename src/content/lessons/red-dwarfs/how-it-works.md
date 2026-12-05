@@ -1,20 +1,19 @@
 ---
 sources:
   - { label: "Adams and Laughlin, A dying universe (Reviews of Modern Physics, 1997): main-sequence lifetime of a star of 0.1 solar masses", url: "https://arxiv.org/abs/astro-ph/9701131" }
-  - { label: "Wikipedia, Red dwarf", url: "https://en.wikipedia.org/wiki/Red_dwarf" }
   - { label: "RECONS (Georgia State University), Census of objects nearer than 10 parsecs", url: "http://www.recons.org/census.posted.htm" }
   - { label: "Mamajek (University of Rochester), A modern mean dwarf stellar colour and effective temperature sequence", url: "http://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt" }
   - { label: "Dieterich et al. 2014, The Solar Neighborhood XXXII: The hydrogen burning limit (arXiv)", url: "https://arxiv.org/abs/1312.1736" }
   - { label: "Adams, Laughlin and Graves 2004, Red dwarfs and the end of the main sequence (Revista Mexicana de Astronomia y Astrofisica)", url: "http://www.astroscu.unam.mx/rmaa/RMxAC..22/PDF/RMxAC..22_adams.pdf" }
-  - { label: "Wikipedia, Proxima Centauri", url: "https://en.wikipedia.org/wiki/Proxima_Centauri" }
   - { label: "ESO, Planet Found in Habitable Zone Around Nearest Star (eso1629)", url: "https://www.eso.org/public/news/eso1629/" }
   - { label: "Anglada-Escude et al. 2016, A terrestrial planet candidate in a temperate orbit around Proxima Centauri (Nature, arXiv)", url: "https://arxiv.org/abs/1609.03449" }
   - { label: "Faria et al. 2022, A candidate short-period sub-Earth orbiting Proxima Centauri (arXiv)", url: "https://arxiv.org/abs/2202.05188" }
   - { label: "Suarez Mascareno et al. 2025, Diving into the planetary system of Proxima with NIRPS (arXiv)", url: "https://arxiv.org/abs/2507.21751" }
   - { label: "Howard et al. 2018, The first naked-eye superflare detected from Proxima Centauri (arXiv)", url: "https://arxiv.org/abs/1804.02001" }
   - { label: "MacGregor et al. 2021, Discovery of an extremely short duration flare from Proxima Centauri (arXiv)", url: "https://arxiv.org/abs/2104.09519" }
+  - { label: "Innes 1915, A faint star of large proper motion (Union Observatory Circular 30)", url: "https://articles.adsabs.harvard.edu/pdf/1915CiUO...30..235I" }
   - { label: "Kervella, Thevenin and Lovis 2017, Proxima's orbit around Alpha Centauri (arXiv)", url: "https://arxiv.org/abs/1611.03495" }
-  - { label: "Wikipedia, Barnard's Star", url: "https://en.wikipedia.org/wiki/Barnard%27s_Star" }
+  - { label: "Barnard 1916, A small star with large proper-motion (Astronomical Journal 29, 181)", url: "https://articles.adsabs.harvard.edu/pdf/1916AJ.....29..181B" }
   - { label: "RECONS (Georgia State University), The 100 nearest star systems", url: "http://www.recons.org/TOP100.posted.htm" }
   - { label: "Basant et al. 2025, Four sub-Earth planets orbiting Barnard's Star from MAROON-X and ESPRESSO (arXiv)", url: "https://arxiv.org/abs/2503.08095" }
   - { label: "France et al. 2020, The high-energy radiation environment around a 10 Gyr M dwarf (arXiv)", url: "https://arxiv.org/abs/2009.01259" }
@@ -32,7 +31,7 @@ lastChecked: 2026-11-12
 | Barnard's Star | 5.96 light years | 0.16 | About 10 billion years old. Four small planets reported by 2025, two of them still candidates |
 | TRAPPIST-1 | about 40 light years | 0.09 | Seven planets about the size of the Earth |
 
-**Proxima.** It was found in 1915 by Robert Innes at the Union Observatory in Johannesburg. Its surface is at about 2,830 kelvin and it turns once in about 85 days. Taking all its light and heat together it gives out about 0.16 per cent of the Sun's power, which is one part in about 640. In visible light alone it gives out far less, about one part in 18,000. Both fractions were worked out here from the percentages given by Wikipedia. Full daylight cut by 18,000 times is about the light of late dusk.
+**Proxima.** It was found in 1915 by Robert Innes at the Union Observatory in Johannesburg. Its surface is at about 3,000 kelvin and it turns once in about 85 days. Taking all its light and heat together it gives out about 0.16 per cent of the Sun's power, which is one part in about 640. In visible light alone it gives out far less, about one part in 18,000. Both fractions were worked out here from the percentages given by Wikipedia. Full daylight cut by 18,000 times is about the light of late dusk.
 
 **Barnard's Star.** The second nearest red dwarf moves across the sky faster than any other star, 10.3 seconds of arc a year. That is the width of the full Moon in about 175 years. Worked out here. The American astronomer Edward Barnard measured the movement in 1916. The star is coming closer, and in about 10,000 years it will pass 3.75 light years from the Sun.
 

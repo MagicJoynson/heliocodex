@@ -7,7 +7,7 @@ sources:
   - { label: "K. Schwarzschild, On the gravitational field of a mass point according to Einstein's theory (1916), English translation, arXiv", url: "https://arxiv.org/abs/physics/9905030" }
   - { label: "MacTutor, Karl Schwarzschild", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Schwarzschild/" }
   - { label: "Scientific American, Pioneering Physicist John Wheeler Dies at 96", url: "https://www.scientificamerican.com/article/pioneering-physicist-john-wheeler-dies/" }
-  - { label: "Wikipedia, Black hole (history: Michell, Schwarzschild)", url: "https://en.wikipedia.org/wiki/Black_hole" }
+  - { label: "Nobel Committee for Physics, Scientific Background on the Nobel Prize in Physics 2020: Theoretical foundation for black holes", url: "https://www.nobelprize.org/uploads/2020/10/advanced-physicsprize2020.pdf" }
 lastChecked: 2026-11-10
 ---
 Nobody has been near a black hole, and no probe could report back from inside one. What follows comes from Einstein's theory of gravity, general relativity. That theory has passed every test made of it so far, including the tests made close to black holes. Where it is known to run out, this lesson says so.
