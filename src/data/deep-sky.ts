@@ -818,7 +818,7 @@ export const DEEP_SKY: DeepSky[] = [
     ],
     photo: {
       src: '/img/learn/m3-globular-cluster-hubble.jpg', width: 1100, height: 962,
-      alt: 'A dense ball of white, blue and orange stars, thickest at the centre, with a black strip along the bottom edge.',
+      alt: 'A dense ball of white, blue and orange stars, thickest and brightest at the centre and thinning out towards the edges.',
       caption: '<b>A photograph.</b> Messier 3, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA, G. Piotto et al. CC BY 4.0.',
     },
     lessons: ['star-clusters'],
@@ -910,13 +910,13 @@ export const DEEP_SKY: DeepSky[] = [
     cells: [
       { key: 'distance', value: 'About 35,000', unit: 'light years', note: 'ESA/Hubble’s figure, and the one in the text of NASA’s Messier page. NASA’s table gives 33,600, so the sources differ slightly.' },
       { key: 'type', value: 'Globular cluster', note: 'A tight ball of very old stars held together by gravity.' },
-      { key: 'found', label: 'Found', value: '1746', note: 'By the French astronomer Jean-Dominique Maraldi, NASA says.' },
+      { key: 'found', label: 'Found', value: '1746', note: 'By Jean-Dominique Maraldi, NASA says.' },
     ],
     chapters: [
       {
         title: 'What it is',
         paras: [
-          'Messier 15 is a globular cluster in the constellation Pegasus. NASA says the French astronomer Jean-Dominique Maraldi found it in 1746.',
+          'Messier 15 is a globular cluster in the constellation Pegasus. NASA says Jean-Dominique Maraldi found it in 1746.',
           'ESA/Hubble titled its picture of it “New Hubble image of star cluster Messier 15”.',
         ],
       },
@@ -995,7 +995,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/sunflower-galaxy-hubble.jpg', width: 1098, height: 1029,
       alt: 'A spiral galaxy seen at a slant, with a golden core and ragged dusty arms flecked with blue stars.',
-      caption: '<b>A photograph.</b> Part of the Sunflower Galaxy, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
+      caption: '<b>A photograph.</b> The Sunflower Galaxy, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
     },
     lessons: ['kinds-of-galaxy'],
     sources: [
@@ -1050,7 +1050,7 @@ export const DEEP_SKY: DeepSky[] = [
     ly: 16000000,
     also: 'M94 Messier 94 spiral galaxy Canes Venatici Méchain',
     cells: [
-      { key: 'distance', value: 'About 16', unit: 'million light years', note: 'NASA’s Messier catalogue figure. ESA/Hubble’s page for this picture says 15 million, so the sources differ.' },
+      { key: 'distance', value: 'About 16', unit: 'million light years', note: 'NASA’s Messier catalogue figure, which ESA/Hubble’s text also gives. ESA/Hubble’s object table says 15 million, so the sources differ.' },
       { key: 'type', value: 'Spiral', note: 'A galaxy with arms of stars and gas winding out from its centre.' },
       { key: 'found', label: 'Found', value: '1781', note: 'By Pierre Méchain, NASA says.' },
     ],
@@ -1066,7 +1066,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m94-galaxy-hubble.jpg', width: 1002, height: 981,
       alt: 'A spiral galaxy seen from above, with a bright cream core, a ring of golden dust lanes and blue-white spiral arms.',
-      caption: '<b>A photograph.</b> Messier 94, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
+      caption: '<b>A photograph.</b> Messier 94, from the Hubble Space Telescope. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
     },
     lessons: ['kinds-of-galaxy'],
     sources: [
@@ -1101,7 +1101,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m100-galaxy-hubble.jpg', width: 1007, height: 1061,
       alt: 'The core of a spiral galaxy, with a golden centre and blue-white arms with dark dust lanes winding round it.',
-      caption: '<b>A photograph.</b> The core of Messier 100, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
+      caption: '<b>A photograph.</b> The core of Messier 100, from the Hubble Space Telescope. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
     },
     lessons: ['kinds-of-galaxy'],
     sources: [
