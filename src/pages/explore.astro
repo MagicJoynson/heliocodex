@@ -338,13 +338,13 @@ import { groups } from '../lib/nav';
       const kinds: Record<string, string> = {}; // what each result is, shown beside its name
       // what the place you are at is drawn from: measured, reconstructed or illustrative. Only close to a body; far out the place's own note says it
       const noSize = new Set<string>();
-      const drawnLine = (r: { far?: boolean; mode: string; alt?: number }) => {
+      const drawnLine = (r: { far?: boolean; mode: string; alt?: number }): { head: string; full: string } | null => {
         const id = focusId || world?.focus.id || '';
         const star = id.startsWith('star:');
         // a star is always "far" from the Sun, so it counts as near when you are within 50 light years of it
-        if (!id || r.mode !== 'free' || (star ? (r.alt ?? Infinity) > 50 * LY : r.far)) return '';
+        if (!id || r.mode !== 'free' || (star ? (r.alt ?? Infinity) > 50 * LY : r.far)) return null;
         const d = star ? DRAWN_STAR : DRAWN[id] ?? (noSize.has(id) ? DRAWN_POINT : kinds[id] && /^(Moon of|Dwarf|Asteroid|Comet|Small)/.test(kinds[id]) ? DRAWN_PLAIN : undefined);
-        return d ? `${KIND_LABEL[d.kind]}: ${d.line.charAt(0).toLowerCase()}${d.line.slice(1)}` : '';
+        return d ? { head: `${KIND_LABEL[d.kind]} · ${d.short}`, full: `${KIND_LABEL[d.kind]}: ${d.line.charAt(0).toLowerCase()}${d.line.slice(1)}.` } : null;
       };
       // past the speed of light the readout says so: this is a way of looking round, not travel as it could happen
       const accel = (v: number) => (v >= 299_792_458 ? ' · faster than light, simulated' : '');
@@ -474,7 +474,19 @@ import { groups } from '../lib/nav';
               $('r-k2').textContent = r.mode === 'free' ? (r.coasting ? `${fmtSpeed(r.speed)}${accel(r.speed)} · coasting, X to stop` : `${fmtSpeed(r.speed)}${accel(r.speed)}`) : football && r.far ? `Sun as a football: ${fmt(shown(r.alt) * (0.22 / (SUN_WIDTH_KM * 1000)))}` : '';
             }
             $('tech').textContent = r.tech;
-            $('gen').textContent = (r.far ? drawnLine(r) || r.note : r.note ?? drawnLine(r)) ?? '';
+            {
+              const dl = drawnLine(r), gen = $('gen'), d = dl && (r.far || r.note === undefined) ? dl : null;
+              const sig = d ? d.head + '|' + d.full : r.note ?? '';
+              if (gen.dataset.sig !== sig) {
+                gen.dataset.sig = sig; gen.replaceChildren();
+                if (d) {
+                  const b = document.createElement('button'); b.type = 'button'; b.className = 'dr'; b.setAttribute('aria-expanded', 'false'); b.textContent = d.head;
+                  const f = document.createElement('span'); f.className = 'dr-full'; f.hidden = true; f.textContent = d.full;
+                  b.addEventListener('click', () => { f.hidden = !f.hidden; b.setAttribute('aria-expanded', String(!f.hidden)); });
+                  gen.append(b, f);
+                } else gen.textContent = r.note ?? '';
+              }
+            }
             $('gen').classList.toggle('illus', !!r.illustrative);
             body.classList.toggle('far', !!r.far);
             body.classList.toggle('free', r.mode === 'free');
@@ -1575,9 +1587,17 @@ import { groups } from '../lib/nav';
       .tech { display: none; } body.debug .tech { display: block; }
       .tech { position: fixed; z-index: 5; right: var(--gut); top: calc(var(--top) + 48px); margin: 0; max-width: 60vw; text-align: right; font: 400 .8125rem/1.5 var(--mono); letter-spacing: .06em; color: rgba(236,231,220,.38); pointer-events: none; }
       /* what is drawn from a model, and what was measured, for wherever you are: always shown, beside the map */
+      .gen .dr { display: inline-flex; align-items: center; min-height: 44px; padding: 0; background: none; border: 0; color: var(--soft); font: 400 .8125rem/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; text-align: left; cursor: pointer; pointer-events: auto; text-shadow: 0 1px 8px #000; }
+      .gen .dr:hover, .gen .dr:focus-visible { color: var(--warm); }
+      @media (max-width: 600px) { .gen .dr { font: 400 .9375rem/1.2 var(--serif); letter-spacing: .01em; text-transform: none; } }
+      .gen .dr-full { display: block; padding-bottom: 6px; pointer-events: none; }
+      .gen .dr-full[hidden] { display: none; }
       .gen { position: fixed; z-index: 5; top: calc(var(--top) + 158px); left: var(--gut); right: var(--gut); max-width: min(26rem, calc(100vw - 2 * var(--gut) - 48px)); margin: 0; font: 400 .9375rem/1.45 var(--serif); font-style: normal; color: var(--ink); background: rgba(8, 8, 10, .62); border-left: 2px solid rgba(241, 201, 142, .6); padding: .4rem .7rem; text-shadow: 0 1px 8px #000; pointer-events: none; }
       .gen:empty { display: none; }
       .gen.illus { font: 500 .8125rem/1.4 var(--sans, system-ui, sans-serif); font-style: normal; color: var(--ink, #f4efe4); background: rgba(8, 6, 4, .78); border: 1px solid rgba(241, 201, 142, .55); border-radius: 6px; padding: .45rem .65rem; text-shadow: none; }
+      .gen:has(.dr) { background: none; border-left: 0; padding: 0; max-width: min(34rem, calc(100vw - 2 * var(--gut) - 48px)); }
+      .gen:has(.dr-full:not([hidden])) { background: rgba(8, 8, 10, .8); padding: 0 .7rem; }
+      .gen .dr-full { font: 400 .9375rem/1.45 var(--serif); text-transform: none; letter-spacing: 0; color: var(--ink); }
       body:not(.in) .gen, body.margin-open .gen { visibility: hidden; }
 
       @media (prefers-reduced-motion: reduce) {
