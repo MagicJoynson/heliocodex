@@ -792,6 +792,323 @@ export const DEEP_SKY: DeepSky[] = [
       { label: 'ESA/Hubble, potw1201a: Smoke without fire: a different view of the cigar galaxy', url: 'https://esahubble.org/images/potw1201a/' },
     ],
   },
+  {
+    id: 'messier-3',
+    name: 'Messier 3',
+    kind: 'Globular cluster',
+    summary: 'Messier 3 is a globular cluster of stars in the constellation Canes Venatici, about 34,000 light years away, found by Charles Messier in 1764.',
+    lead: 'A tight ball of very old stars.',
+    constellation: 'Canes Venatici',
+    m: 3,
+    ly: 34000,
+    also: 'M3 Messier 3 globular cluster Canes Venatici Messier',
+    cells: [
+      { key: 'distance', value: '34,000', unit: 'light years', note: 'Both NASA and ESA/Hubble give this figure.' },
+      { key: 'type', value: 'Globular cluster', note: 'A tight ball of very old stars held together by gravity.' },
+      { key: 'found', label: 'Found', value: '1764', note: 'By Charles Messier, NASA says.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 3 is a globular cluster in the constellation Canes Venatici. NASA says Charles Messier found it in 1764.',
+          'ESA/Hubble titled its picture of it “Blue rejuvenation”.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m3-globular-cluster-hubble.jpg', width: 1100, height: 962,
+      alt: 'A dense ball of white, blue and orange stars, thickest at the centre, with a black strip along the bottom edge.',
+      caption: '<b>A photograph.</b> Messier 3, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA, G. Piotto et al. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M3', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-3/' },
+      { label: 'ESA/Hubble, potw1914a: Blue rejuvenation', url: 'https://esahubble.org/images/potw1914a/' },
+    ],
+  },
+  {
+    id: 'messier-4',
+    name: 'Messier 4',
+    kind: 'Globular cluster',
+    summary: 'Messier 4 is a globular cluster of stars in the constellation Scorpius, about 5,500 light years away, found by Jean-Philippe Loys de Chéseaux in 1746.',
+    lead: 'A tight ball of very old stars.',
+    constellation: 'Scorpius',
+    m: 4,
+    ly: 5500,
+    also: 'M4 Messier 4 globular cluster Scorpius Chéseaux',
+    cells: [
+      { key: 'distance', value: 'About 5,500', unit: 'light years', note: 'NASA’s Messier catalogue figure. ESA/Hubble’s page for this picture says 7,000, so the sources differ.' },
+      { key: 'type', value: 'Globular cluster', note: 'A tight ball of very old stars held together by gravity.' },
+      { key: 'found', label: 'Found', value: '1746', note: 'By the Swiss astronomer Jean-Philippe Loys de Chéseaux, NASA says.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 4 is a globular cluster in the constellation Scorpius. NASA says the Swiss astronomer Jean-Philippe Loys de Chéseaux found it in 1746.',
+          'ESA/Hubble titled its picture of it “Globular Star Cluster M4”.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m4-globular-cluster-hubble.jpg', width: 1100, height: 1091,
+      alt: 'A field of many white and blue stars, with a few bright orange stars at the lower left.',
+      caption: '<b>A photograph.</b> Messier 4, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M4', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-4/' },
+      { label: 'ESA/Hubble, potw1236a: Globular Star Cluster M4', url: 'https://esahubble.org/images/potw1236a/' },
+    ],
+  },
+  {
+    id: 'messier-5',
+    name: 'Messier 5',
+    kind: 'Globular cluster',
+    summary: 'Messier 5 is a globular cluster of stars in the constellation Serpens, about 25,000 light years away, found by Gottfried Kirch in 1702.',
+    lead: 'A tight ball of very old stars.',
+    constellation: 'Serpens',
+    m: 5,
+    ly: 25000,
+    also: 'M5 Messier 5 globular cluster Serpens Kirch',
+    cells: [
+      { key: 'distance', value: '25,000', unit: 'light years', note: 'Both NASA and ESA/Hubble give this figure.' },
+      { key: 'type', value: 'Globular cluster', note: 'A tight ball of very old stars held together by gravity.' },
+      { key: 'found', label: 'Found', value: '1702', note: 'By the German astronomer Gottfried Kirch, NASA says.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 5 is a globular cluster in the constellation Serpens. NASA says the German astronomer Gottfried Kirch found it in 1702.',
+          'ESA/Hubble titled its picture of it “Breathing new life into an old cluster”.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m5-globular-cluster-hubble.jpg', width: 1100, height: 1100,
+      alt: 'A dense ball of white, blue and gold stars, thickest at the centre and thinning out towards the edges.',
+      caption: '<b>A photograph.</b> Messier 5, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M5', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-5/' },
+      { label: 'ESA/Hubble, potw1118a: Breathing new life into an old cluster', url: 'https://esahubble.org/images/potw1118a/' },
+    ],
+  },
+  {
+    id: 'messier-15',
+    name: 'Messier 15',
+    kind: 'Globular cluster',
+    summary: 'Messier 15 is a globular cluster of stars in the constellation Pegasus, about 35,000 light years away, found by Jean-Dominique Maraldi in 1746.',
+    lead: 'A tight ball of very old stars.',
+    constellation: 'Pegasus',
+    m: 15,
+    ly: 35000,
+    also: 'M15 Messier 15 globular cluster Pegasus Maraldi',
+    cells: [
+      { key: 'distance', value: 'About 35,000', unit: 'light years', note: 'ESA/Hubble’s figure, and the one in the text of NASA’s Messier page. NASA’s table gives 33,600, so the sources differ slightly.' },
+      { key: 'type', value: 'Globular cluster', note: 'A tight ball of very old stars held together by gravity.' },
+      { key: 'found', label: 'Found', value: '1746', note: 'By the French astronomer Jean-Dominique Maraldi, NASA says.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 15 is a globular cluster in the constellation Pegasus. NASA says the French astronomer Jean-Dominique Maraldi found it in 1746.',
+          'ESA/Hubble titled its picture of it “New Hubble image of star cluster Messier 15”.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m15-globular-cluster-hubble.jpg', width: 1100, height: 1182,
+      alt: 'A ball of white and blue stars packed tightly into a bright centre, with orange stars scattered around it.',
+      caption: '<b>A photograph.</b> Messier 15, from the Hubble Space Telescope, cut down in size. Credit: NASA, ESA. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M15', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-15/' },
+      { label: 'ESA/Hubble, heic1321a: New Hubble image of star cluster Messier 15', url: 'https://esahubble.org/images/heic1321a/' },
+    ],
+  },
+  {
+    id: 'messier-22',
+    name: 'Messier 22',
+    kind: 'Globular cluster',
+    summary: 'Messier 22 is a globular cluster of stars in the constellation Sagittarius, about 10,000 light years away, found by Abraham Ihle in 1665.',
+    lead: 'A tight ball of very old stars.',
+    constellation: 'Sagittarius',
+    m: 22,
+    ly: 10000,
+    also: 'M22 Messier 22 globular cluster Sagittarius Ihle',
+    cells: [
+      { key: 'distance', value: '10,000', unit: 'light years', note: 'Both NASA and ESA/Hubble give this figure.' },
+      { key: 'size', value: 'About 70', unit: 'light years across', note: 'NASA’s Messier catalogue page.' },
+      { key: 'type', value: 'Globular cluster', note: 'A tight ball of very old stars held together by gravity.' },
+      { key: 'found', label: 'Found', value: '1665', note: 'By the German astronomer Abraham Ihle, NASA says.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 22 is a globular cluster in the constellation Sagittarius. NASA says the German astronomer Abraham Ihle found it in 1665.',
+          'ESA/Hubble titled its picture of it “The crammed centre of Messier 22”.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m22-globular-cluster-hubble.jpg', width: 1100, height: 1123,
+      alt: 'A crowded field of white, blue and gold stars, spread fairly evenly across the picture.',
+      caption: '<b>A photograph.</b> The centre of Messier 22, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
+    },
+    lessons: ['star-clusters'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M22', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-22/' },
+      { label: 'ESA/Hubble, potw1514a: The crammed centre of Messier 22', url: 'https://esahubble.org/images/potw1514a/' },
+    ],
+  },
+  {
+    id: 'sunflower-galaxy',
+    name: 'The Sunflower Galaxy',
+    kind: 'Spiral galaxy',
+    summary: 'The Sunflower Galaxy is a spiral galaxy in the constellation Canes Venatici, about 27 million light years away, found by Pierre Méchain in 1779.',
+    lead: 'A spiral galaxy with a golden core and arms ragged with dust.',
+    constellation: 'Canes Venatici',
+    m: 63,
+    ly: 27000000,
+    also: 'M63 Messier 63 spiral galaxy Canes Venatici Méchain Sunflower Galaxy',
+    cells: [
+      { key: 'distance', value: 'About 27', unit: 'million light years', note: 'NASA’s Messier catalogue figure, which ESA/Hubble’s text also gives. ESA/Hubble’s object table says 35 million, so the sources differ.' },
+      { key: 'type', value: 'Spiral', note: 'A galaxy with arms of stars and gas winding out from its centre.' },
+      { key: 'found', label: 'Found', value: '1779', note: 'By the French astronomer Pierre Méchain, NASA says.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'The Sunflower Galaxy, Messier 63, is a spiral galaxy in the constellation Canes Venatici. NASA says Pierre Méchain found it in 1779.',
+          'ESA/Hubble titled its picture of it “A galactic sunflower”.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/sunflower-galaxy-hubble.jpg', width: 1098, height: 1029,
+      alt: 'A spiral galaxy seen at a slant, with a golden core and ragged dusty arms flecked with blue stars.',
+      caption: '<b>A photograph.</b> Part of the Sunflower Galaxy, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
+    },
+    lessons: ['kinds-of-galaxy'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M63', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-63/' },
+      { label: 'ESA/Hubble, potw1536a: A galactic sunflower', url: 'https://esahubble.org/images/potw1536a/' },
+    ],
+  },
+  {
+    id: 'southern-pinwheel',
+    name: 'The Southern Pinwheel',
+    kind: 'Spiral galaxy',
+    summary: 'The Southern Pinwheel is a spiral galaxy in the constellation Hydra, about 15 million light years away, found by Nicolas Louis de Lacaille in 1752.',
+    lead: 'A spiral galaxy in Hydra, seen here in close-up near its core.',
+    constellation: 'Hydra',
+    m: 83,
+    ly: 15000000,
+    also: 'M83 Messier 83 spiral galaxy Hydra Lacaille Southern Pinwheel',
+    cells: [
+      { key: 'distance', value: 'About 15', unit: 'million light years', note: 'Both NASA and ESA/Hubble give this figure.' },
+      { key: 'type', value: 'Spiral', note: 'A galaxy with arms of stars and gas winding out from its centre.' },
+      { key: 'found', label: 'Found', value: '1752', note: 'By the French astronomer Nicolas Louis de Lacaille, NASA says.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'The Southern Pinwheel, Messier 83, is a spiral galaxy in the constellation Hydra. NASA says Nicolas Louis de Lacaille found it in 1752.',
+          'The picture is a close-up of the stars near the core of the galaxy.',
+          'ESA/Hubble titled its picture of it “Hubble Wide Field Camera 3 image details star birth in galaxy M83”.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/southern-pinwheel-hubble.jpg', width: 1100, height: 1106,
+      alt: 'Pink and red clouds of glowing gas and dark lanes of dust winding along a spiral arm, among many small blue stars.',
+      caption: '<b>A photograph.</b> A close-up of the stars near the core of Messier 83, from the Hubble Space Telescope, cut down in size. Credit: NASA, ESA and the Hubble Heritage Team (STScI/AURA). CC BY 4.0.',
+    },
+    lessons: ['kinds-of-galaxy'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M83', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-83/' },
+      { label: 'ESA/Hubble, opo0929b: Hubble Wide Field Camera 3 image details star birth in galaxy M83', url: 'https://esahubble.org/images/opo0929b/' },
+    ],
+  },
+  {
+    id: 'messier-94',
+    name: 'Messier 94',
+    kind: 'Spiral galaxy',
+    summary: 'Messier 94 is a spiral galaxy in the constellation Canes Venatici, about 16 million light years away, found by Pierre Méchain in 1781.',
+    lead: 'A spiral galaxy with a bright core, a ring of dust and blue-white arms.',
+    constellation: 'Canes Venatici',
+    m: 94,
+    ly: 16000000,
+    also: 'M94 Messier 94 spiral galaxy Canes Venatici Méchain',
+    cells: [
+      { key: 'distance', value: 'About 16', unit: 'million light years', note: 'NASA’s Messier catalogue figure. ESA/Hubble’s page for this picture says 15 million, so the sources differ.' },
+      { key: 'type', value: 'Spiral', note: 'A galaxy with arms of stars and gas winding out from its centre.' },
+      { key: 'found', label: 'Found', value: '1781', note: 'By Pierre Méchain, NASA says.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 94 is a spiral galaxy in the constellation Canes Venatici. NASA says Pierre Méchain found it in 1781, and that it is also catalogued as NGC 4736.',
+          'ESA/Hubble titled its picture of it “Starburst galaxy Messier 94”.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m94-galaxy-hubble.jpg', width: 1002, height: 981,
+      alt: 'A spiral galaxy seen from above, with a bright cream core, a ring of golden dust lanes and blue-white spiral arms.',
+      caption: '<b>A photograph.</b> Messier 94, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
+    },
+    lessons: ['kinds-of-galaxy'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M94', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-94/' },
+      { label: 'ESA/Hubble, potw1542a: Starburst galaxy Messier 94', url: 'https://esahubble.org/images/potw1542a/' },
+    ],
+  },
+  {
+    id: 'messier-100',
+    name: 'Messier 100',
+    kind: 'Spiral galaxy',
+    summary: 'Messier 100 is a spiral galaxy in the constellation Coma Berenices, about 56 million light years away, found by Pierre Méchain in 1781.',
+    lead: 'A spiral galaxy, seen here at its core.',
+    constellation: 'Coma Berenices',
+    m: 100,
+    ly: 56000000,
+    also: 'M100 Messier 100 spiral galaxy Coma Berenices Méchain',
+    cells: [
+      { key: 'distance', value: 'About 56', unit: 'million light years', note: 'NASA’s Messier catalogue figure. ESA/Hubble’s page for this picture says 50 million, so the sources differ.' },
+      { key: 'type', value: 'Spiral', note: 'A galaxy with arms of stars and gas winding out from its centre.' },
+      { key: 'found', label: 'Found', value: '1781', note: 'By the French astronomer Pierre Méchain, NASA says.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Messier 100 is a spiral galaxy in the constellation Coma Berenices. NASA says Pierre Méchain found it in 1781.',
+          'ESA/Hubble titled its picture of it “Core of Messier 100 in super high res”.',
+        ],
+      },
+    ],
+    photo: {
+      src: '/img/learn/m100-galaxy-hubble.jpg', width: 1007, height: 1061,
+      alt: 'The core of a spiral galaxy, with a golden centre and blue-white arms with dark dust lanes winding round it.',
+      caption: '<b>A photograph.</b> The core of Messier 100, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
+    },
+    lessons: ['kinds-of-galaxy'],
+    sources: [
+      { label: 'NASA, Hubble Messier catalog: M100', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-100/' },
+      { label: 'ESA/Hubble, potw1203a: Core of Messier 100 in super high res', url: 'https://esahubble.org/images/potw1203a/' },
+    ],
+  },
 ];
 
 export const deepSky = (id: string) => DEEP_SKY.find((d) => d.id === id);
