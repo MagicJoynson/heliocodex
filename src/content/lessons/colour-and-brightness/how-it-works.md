@@ -21,7 +21,7 @@ Astronomers sort stars into seven main classes by the pattern of dark lines in t
 | B | Blue-white | 10,000 to 30,000 K | Rigel |
 | A | White | 7,500 to 10,000 K | Sirius, Vega |
 | F | Yellow-white | 6,000 to 7,500 K | Procyon |
-| G | Yellow | 5,200 to 6,000 K | The Sun (5,772 K) |
+| G | Yellow (the Sun's light is white, see the first look) | 5,200 to 6,000 K | The Sun (5,772 K) |
 | K | Orange | 3,700 to 5,200 K | Arcturus |
 | M | Red | Below 3,700 K | Betelgeuse, Proxima Centauri |
 

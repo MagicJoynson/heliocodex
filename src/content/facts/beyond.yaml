@@ -117,7 +117,7 @@ facts:
     basis: theory
     source: { label: "Sawala et al. 2025, Nature Astronomy 9, 1206", url: "https://doi.org/10.1038/s41550-025-02563-1" }
   - id: local-group-dwarfs
-    text: "The Local Group has two big galaxies, the Milky Way and Andromeda, and one middling one, Triangulum. Nearly all the rest are dwarfs, and the faintest give out only a few hundred times the light of the Sun, less than many single stars. About a hundred galaxies are known in and around it."
+    text: "The Local Group has two big galaxies, the Milky Way and Andromeda, and one middling one, Triangulum. Nearly all the rest are dwarfs, the faintest giving out only a few hundred Suns' light. More than 50 are counted as members, and about a hundred if the dwarfs near its edge are included."
     about: [local-group, kinds-of-galaxy]
     basis: worked-out
     source: { label: "McConnachie 2012, Astronomical Journal 144, 4", url: "https://doi.org/10.1088/0004-6256/144/1/4" }

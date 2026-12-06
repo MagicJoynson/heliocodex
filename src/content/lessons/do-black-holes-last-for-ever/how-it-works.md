@@ -25,7 +25,7 @@ lastChecked: 2026-11-12
 
 The last one would be about a tenth of a millimetre across. Nothing is known that could make a black hole so small today.
 
-**How long?** The time a black hole takes to vanish goes as its mass multiplied by itself twice. Ten times the mass lasts a thousand times as long. For the Sun's mass the figure is 2.1 followed by 67 noughts of years. For the largest black holes known, of about a hundred billion Suns, it is 2 followed by 100 noughts. Both follow from the formula for how long a black hole takes to evaporate, set out by LoPresto in 2003. They leave out the long wait before space is cold enough for the shrinking to start.
+**How long?** The time a black hole takes to vanish goes as its mass multiplied by itself twice. Ten times the mass lasts a thousand times as long. For the Sun's mass the figure is 2.1 followed by 67 noughts of years. For the largest black holes known, of up to about a hundred billion Suns (estimates for the heaviest run from 66 to 100 billion), it is 2 followed by 100 noughts. Both follow from the formula for how long a black hole takes to evaporate, set out by LoPresto in 2003. They leave out the long wait before space is cold enough for the shrinking to start.
 
 **The last second.** With one second to go, a black hole has a mass of about 230 tonnes, the mass of a large aeroplane, packed into a space far smaller than an atom. All of it becomes energy: about 20 thousand million million million joules, or about 5 million megatonnes of TNT. That is about 100,000 times the largest bomb ever exploded. Worked out here from the formula, taking that bomb as 50 megatonnes. What happens at the very end nobody knows, because the sum stops working when the black hole is small enough.
 
