@@ -63,9 +63,9 @@ const runaway: Scene = {
 };
 
 // ---- 5. the times
-const TIMES: [string, string, number][] = [['The age of the universe', '14 billion years', 10.14], ['A black hole as heavy as the Sun', '2 followed by 67 noughts', 67.3], ['The one at the centre of our galaxy', '2 followed by 87 noughts', 87.2], ['The heaviest measured directly (40 billion Suns)', '1 followed by 99 noughts', 99.1]];
+const TIMES: [string, string, number][] = [['The age of the universe', '14 billion years', 10.14], ['A black hole as heavy as the Sun', '2 followed by 67 noughts', 67.3], ['The one at the centre of our galaxy', '2 followed by 87 noughts', 87.2], ['The heaviest measured (40 billion Suns)', '1 followed by 99 noughts', 99.1]];
 const times: Scene = {
-  caption: 'A chart of time from theory, in years. The scale is not an even one: each faint upright line marks ten more noughts on the number of years than the one before. On an even scale the bar for the age of the universe could not be seen at all. The third figure was worked out here. The others are from Wikipedia.',
+  caption: 'A chart of time from theory, in years. The scale is not an even one: each faint upright line marks ten more noughts on the number of years than the one before. On an even scale the bar for the age of the universe could not be seen at all. Each time follows from the formula in LoPresto (2003), worked out here for the mass.',
   stillAt: 6,
   draw({ ctx, w, h, t, say }) {
     const wide = w > 560, x0 = w * 0.07, x1 = w * 0.93, top = h * 0.06, rowH = (h * 0.66) / TIMES.length, X = (e: number) => x0 + (e / 104) * (x1 - x0);
