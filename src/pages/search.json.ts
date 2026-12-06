@@ -53,6 +53,7 @@ export const GET: APIRoute = async () => {
   const PAGE_ALSO: Record<string, string> = { '/sky/events': 'eclipse eclipses opposition greatest elongation close pairing conjunction', '/sky/week': 'meteor showers Perseids Geminids Quadrantids Leonids', '/discovery': 'people missions astronomers' };
   for (const s of sections) out.push([s.label, 'Page', s.href, PAGE_ALSO[s.href]]);
   out.push(['A fact at a time', 'Page', '/learn/facts/random', 'random fact surprising']);
+  out.push(['Saved and read', 'Page', '/saved', 'bookmarks saved pages progress lessons read forget']);
   for (const s of pageStars()) {
     // "Alpha-1 Centauri" is also found as "Alpha Centauri", the way people type a double star's name
     const plain = s.catalogue?.replace(/^(\w+)-\d+ /, '$1 ');
