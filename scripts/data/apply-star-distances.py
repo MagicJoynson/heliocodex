@@ -10,17 +10,18 @@ import json, math, struct
 
 dist = json.load(open('src/data/star-distances.json'))
 meta = json.load(open('public/data/deep/stars-meta.json'))
-index = {s[1]: s[0] for s in meta['stars'] if s[1]}
+index = {s[1] or s[2]: s[0] for s in meta['stars'] if s[1] or s[2]}
 path = 'public/data/deep/stars.bin'
 buf = bytearray(open(path, 'rb').read())
 for rec in dist.values():
-    i = index[rec['proper']]
+    name = rec.get('proper') or rec['catalogue']
+    i = index[name]
     x, y, z, absmag, ci = struct.unpack_from('<5f', buf, i * 20)
     r = math.sqrt(x * x + y * y + z * z)
     k = rec['pc'] / r
     if abs(k - 1) < 0.0005:
-        print(f"{rec['proper']}: already at {rec['pc']} pc")
+        print(f"{name}: already at {rec['pc']} pc")
         continue
     struct.pack_into('<5f', buf, i * 20, x * k, y * k, z * k, absmag - 5 * math.log10(k), ci)
-    print(f"{rec['proper']}: {r:.4f} pc -> {rec['pc']} pc")
+    print(f"{name}: {r:.4f} pc -> {rec['pc']} pc")
 open(path, 'wb').write(buf)
