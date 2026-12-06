@@ -26,7 +26,7 @@ export function allStars(): PageStar[] {
       }
       if (slug) seen.add(slug);
     }
-    const modern = s.proper ? MODERN[slug] : undefined;
+    const modern = s.proper || s.catalogue ? MODERN[slug] : undefined;
     if (modern) {
       // the same light seen from farther off means a brighter star
       const grow = (modern.pc / s.distPc) ** 2;
