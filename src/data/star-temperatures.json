@@ -4,20 +4,23 @@
     "unit": "K, give or take 100",
     "by": "Pavlenko and others (2017), as used by Faria and others (2022)",
     "url": "https://arxiv.org/abs/2202.05188",
-    "note": "At the surface. Faria and others (2022) use 2,900 K, give or take 100, taken from Pavlenko and others (2017). Other careful figures differ a little: about 3,050 K in the 2016 discovery paper of Proxima b, and 2,930 K for a typical M5.5 dwarf in Mamajek’s table. The Sun’s is 5,772 K."
+    "note": "At the surface. Faria and others (2022) use 2,900 K, give or take 100, taken from Pavlenko and others (2017). Other careful figures differ a little: about 3,050 K in the 2016 discovery paper of Proxima b, and 2,930 K for a typical M5.5 dwarf in Mamajek’s table. The Sun’s is 5,772 K.",
+    "kelvin": 2900
   },
   "betelgeuse": {
     "value": "3,600",
     "unit": "K, give or take 25",
     "by": "Levesque and Massey (2020), as used by Joyce and others (2020)",
     "url": "https://arxiv.org/abs/2006.09837",
-    "note": "At the surface. Joyce and others (2020) adopt 3,600 K, give or take 25, from a 2020 study of the star’s spectrum, and say other studies suggest it may be a little low. The Sun’s is 5,772 K."
+    "note": "At the surface. Joyce and others (2020) adopt 3,600 K, give or take 25, from a 2020 study of the star’s spectrum, and say other studies suggest it is too low and could be hotter by as much as 200 K. The Sun’s is 5,772 K.",
+    "kelvin": 3600
   },
   "mira": {
-    "value": "2,900 to 3,200",
-    "unit": "K, as it swells and shrinks",
+    "value": "3,000",
+    "unit": "K, give or take 200",
     "by": "Woodruff and others (2004)",
     "url": "https://arxiv.org/abs/astro-ph/0404248",
-    "note": "At the surface, and it changes as the star pulses. Woodruff and others (2004) measured 3,192 K (give or take 200) at one point in its cycle and 2,918 K (give or take 183) at another. The Sun’s is 5,772 K."
+    "note": "At the surface. Woodruff and others (2004) measured 3,192 K (give or take 200) and 2,918 K (give or take 183) at two points in its cycle. The two differ by less than their errors, so the data do not show how much it changes as it pulses, and about 3,000 K is a fair figure. The Sun’s is 5,772 K.",
+    "kelvin": 3000
   }
 }
