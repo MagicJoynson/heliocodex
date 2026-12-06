@@ -7,6 +7,7 @@ sources:
   - { label: "ESO, First image of the black hole at the heart of our galaxy (2022). Photograph: EHT Collaboration, CC BY 4.0", url: "https://www.eso.org/public/news/eso2208-eht-mw/" }
   - { label: "ESA/Hubble, the jet of M87. Photograph: The Hubble Heritage Team (STScI/AURA) and NASA/ESA, CC BY 4.0", url: "https://esahubble.org/images/opo0020a/" }
   - { label: "NASA, Where are Voyager 1 and Voyager 2 now", url: "https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/" }
+  - { label: "Shemmer and others, Near-infrared spectroscopy of high-redshift active galactic nuclei I (ApJ 614, 2004): TON 618 black hole mass", url: "https://arxiv.org/abs/astro-ph/0406559" }
   - { label: "Nobel Prize in Physics 2020: black holes and the centre of our galaxy", url: "https://www.nobelprize.org/prizes/physics/2020/summary/" }
   - { label: "Nobel Prize in Physics 2017: the detection of gravitational waves", url: "https://www.nobelprize.org/prizes/physics/2017/summary/" }
 lastChecked: 2026-11-11
@@ -31,7 +32,7 @@ What it shows is M87\*, a black hole of 6.5 billion Suns, 55 million light years
 | A star of 10 Suns | 59 km | A marathon and a half |
 | The black hole at the centre of our galaxy (4.3 million Suns) | 25 million km | 18 Suns side by side |
 | M87\*, the one in the photograph (6.5 billion Suns) | 38 billion km | Four times the width of Neptune's orbit |
-| One of the heaviest estimated (66 billion Suns; the figure varies between studies) | 390 billion km | 43 times the width of Neptune's orbit |
+| One of the heaviest estimated, TON 618 (66 billion Suns, a rough estimate good to about a factor of two) | 390 billion km | 43 times the width of Neptune's orbit |
 
 Nothing is going to crush the Earth or the Sun like this. Nature has only a few ways of doing it.
 

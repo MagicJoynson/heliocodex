@@ -2,6 +2,7 @@
 sources:
   - { label: "S. W. Hawking, Information loss in black holes, Physical Review D 72 (2005)", url: "https://arxiv.org/abs/hep-th/0507171" }
   - { label: "D. N. Page, Hawking radiation and black hole thermodynamics, New J. Phys. 7 (2005)", url: "https://arxiv.org/abs/hep-th/0409024" }
+  - { label: "Mehrgan and others, A 40 billion solar mass black hole in the extreme core of Holm 15A (ApJ 887, 2019)", url: "https://arxiv.org/abs/1907.10608" }
   - { label: "M. C. LoPresto, Some Simple Black Hole Thermodynamics, The Physics Teacher 41 (2003)", url: "https://web.stanford.edu/~oas/SI/SRGR/lib/BlackHoleThermoShort.pdf" }
   - { label: "Fermi-LAT Collaboration, Search for Gamma-Ray Emission from Local Primordial Black Holes, ApJ 857 (2018)", url: "https://arxiv.org/abs/1802.00100" }
   - { label: "J. Steinhauer, Observation of quantum Hawking radiation and its entanglement in an analogue black hole, Nature Physics 12 (2016)", url: "https://arxiv.org/abs/1510.00621" }
@@ -25,7 +26,7 @@ lastChecked: 2026-11-12
 
 The last one would be about a tenth of a millimetre across. Nothing is known that could make a black hole so small today.
 
-**How long?** The time a black hole takes to vanish goes as its mass multiplied by itself twice. Ten times the mass lasts a thousand times as long. For the Sun's mass the figure is 2.1 followed by 67 noughts of years. For a black hole of a hundred billion Suns, near the top of what has been estimated (the best-measured heavy ones are nearer 40 billion), it is 2 followed by 100 noughts. Both follow from the formula for how long a black hole takes to evaporate, set out by LoPresto in 2003. They leave out the long wait before space is cold enough for the shrinking to start.
+**How long?** The time a black hole takes to vanish goes as its mass multiplied by itself twice. Ten times the mass lasts a thousand times as long. For the Sun's mass the figure is 2.1 followed by 67 noughts of years. For the heaviest black hole whose mass has been measured directly, about 40 billion Suns (Mehrgan and others, 2019), it is about 1 followed by 99 noughts. Both follow from the formula for how long a black hole takes to evaporate, set out by LoPresto in 2003. They leave out the long wait before space is cold enough for the shrinking to start.
 
 **The last second.** With one second to go, a black hole has a mass of about 230 tonnes, the mass of a large aeroplane, packed into a space far smaller than an atom. All of it becomes energy: about 20 thousand million million million joules, or about 5 million megatonnes of TNT. That is about 100,000 times the largest bomb ever exploded. Worked out here from the formula, taking that bomb as 50 megatonnes. What happens at the very end nobody knows, because the sum stops working when the black hole is small enough.
 
