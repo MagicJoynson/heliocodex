@@ -68,6 +68,7 @@ const lesson = lessonOf(path);
     try { localStorage.getItem('heliocodex-saved'); save.hidden = false; if (read) read.hidden = false; show(); } catch (e) { /* storage refused: the buttons stay hidden */ }
     save.addEventListener('click', () => {
       const k = toggleSaved(load(), path, title);
+      if (!isSaved(k, path) && !isSaved(load(), path)) { note('Your saved list is full: remove a page first'); return; }
       if (!write(k)) { note('This browser would not keep it'); return; }
       announce(); show(); note(isSaved(k, path) ? 'Page saved' : 'Page removed');
     });

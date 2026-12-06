@@ -34,7 +34,7 @@ test('an empty state removes the key, leaving nothing behind', () => {
 test('clearAll removes the key', () => { const m = memory(); write({ read: ['a'], saved: [] }, m); clearAll(m); assert.equal(m.data.size, 0); });
 test('odd stored values are dropped, never trusted', () => {
   assert.deepEqual(parse('not json'), { read: [], saved: [] });
-  assert.deepEqual(parse(JSON.stringify({ read: ['ok', 3, '<script>', 'ok'], saved: [{ path: 'https://evil.example', title: 'x' }, { path: '/fine', title: 't' }, { path: '/x', title: 5 }] })), { read: ['ok'], saved: [{ path: '/fine', title: 't' }] });
+  assert.deepEqual(parse(JSON.stringify({ read: ['ok', 3, '<script>', 'ok'], saved: [{ path: 'https://evil.example', title: 'x' }, { path: '//evil.example', title: 'x' }, { path: '/fine', title: 't' }, { path: '/x', title: 5 }] })), { read: ['ok'], saved: [{ path: '/fine', title: 't' }] });
 });
 test('the lesson is found from a lesson address and from a deeper level, and not from other learn pages', () => {
   assert.equal(lessonOf('/learn/black-holes'), 'black-holes'); assert.equal(lessonOf('/learn/black-holes/the-physics/'), 'black-holes');

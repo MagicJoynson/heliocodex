@@ -19,9 +19,9 @@ export function parse(raw: string | null): Kept {
   if (!raw) return empty();
   try {
     const v = JSON.parse(raw) as { read?: unknown; saved?: unknown };
-    const read = Array.isArray(v.read) ? [...new Set(v.read.filter((x): x is string => typeof x === 'string' && /^[a-z0-9-]{1,80}$/.test(x)))] : [];
+    const read = Array.isArray(v.read) ? [...new Set(v.read.filter((x): x is string => typeof x === 'string' && /^[a-z0-9-]{1,80}$/.test(x)))].slice(0, 1000) : [];
     const saved = Array.isArray(v.saved)
-      ? v.saved.filter((s): s is Saved => !!s && typeof (s as Saved).path === 'string' && typeof (s as Saved).title === 'string' && /^\/[A-Za-z0-9\-._~/]*$/.test((s as Saved).path))
+      ? v.saved.filter((s): s is Saved => !!s && typeof (s as Saved).path === 'string' && typeof (s as Saved).title === 'string' && /^\/(?!\/)[A-Za-z0-9\-._~/]*$/.test((s as Saved).path))
           .map((s) => ({ path: s.path.replace(/(.)\/$/, '$1'), title: s.title.slice(0, 160) })).slice(0, MAX_SAVED)
       : [];
     return { read, saved };

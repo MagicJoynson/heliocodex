@@ -17,7 +17,7 @@ const lessons = (await allLessons()).map((l) => ({ id: l.id, title: l.data.title
   <section class="row" aria-labelledby="read-h">
     <div class="hang"><h2 id="read-h">Lessons you have read</h2></div>
     <div class="prose">
-      <p class="sv-count" id="sv-count" role="status" aria-live="polite">Looking in this browser…</p>
+      <p class="sv-count" id="sv-count" role="status" aria-live="polite" tabindex="-1">Looking in this browser…</p>
       <div class="sv-bar" aria-hidden="true"><i id="sv-fill"></i></div>
       <ul class="sv-list" id="sv-read" aria-label="Lessons you have marked as read"></ul>
       <p class="sv-help" id="sv-read-empty" hidden>Nothing marked yet. Open any lesson and press “Mark this lesson as read” at the foot of the page.</p>
@@ -51,6 +51,7 @@ const lessons = (await allLessons()).map((l) => ({ id: l.id, title: l.data.title
 </Reading>
 
 <style is:global>
+  .sv-count:focus { outline: none; }
   .sv-count { font: 400 1.15rem/1.5 var(--r-serif); color: var(--ink); margin: 0 0 .7rem; }
   .sv-bar { height: 6px; background: rgba(236,231,220,.14); border-radius: 3px; max-width: 28rem; overflow: hidden; margin-bottom: 1.2rem; }
   .sv-bar i { display: block; height: 100%; width: 0; background: var(--accent); }
@@ -93,8 +94,8 @@ const lessons = (await allLessons()).map((l) => ({ id: l.id, title: l.data.title
     const known = k.read.filter((id) => titleOf.has(id));
     $('sv-count').textContent = usable ? `You have marked ${known.length} of ${lessons.length} lessons as read.` : 'This browser is not keeping anything for this site.';
     $('sv-fill').style.width = `${lessons.length ? Math.round((known.length / lessons.length) * 100) : 0}%`;
-    const readList = $('sv-read'); readList.replaceChildren(...known.map((id) => row(`/learn/${id}`, titleOf.get(id)!, () => { write(toggleRead(load(), id)); announce(); draw(); }, 'lesson')));
-    const savedList = $('sv-saved'); savedList.replaceChildren(...k.saved.map((s) => row(s.path, s.title, () => { write(toggleSaved(load(), s.path, s.title)); announce(); draw(); }, 'page')));
+    const readList = $('sv-read'); readList.replaceChildren(...known.map((id) => row(`/learn/${id}`, titleOf.get(id)!, () => { write(toggleRead(load(), id)); announce(); draw(); $('sv-count').focus(); }, 'lesson')));
+    const savedList = $('sv-saved'); savedList.replaceChildren(...k.saved.map((s) => row(s.path, s.title, () => { write(toggleSaved(load(), s.path, s.title)); announce(); draw(); $('sv-count').focus(); }, 'page')));
     $('sv-read-empty').hidden = !usable || known.length > 0;
     $('sv-saved-empty').hidden = !usable || k.saved.length > 0;
     $('sv-blocked').hidden = usable;
@@ -105,7 +106,7 @@ const lessons = (await allLessons()).map((l) => ({ id: l.id, title: l.data.title
   $('sv-no').addEventListener('click', () => { $('sv-confirm').hidden = true; draw(); $('sv-forget').focus(); });
   $('sv-yes').addEventListener('click', () => {
     clearAll(); announce(); $('sv-confirm').hidden = true; draw();
-    $('sv-say').textContent = 'Done. Nothing from this site is kept in this browser now.';
+    $('sv-say').textContent = 'Done. Nothing from this site is kept in this browser now.'; $('sv-count').focus();
   });
   onChange(draw);
   draw();
