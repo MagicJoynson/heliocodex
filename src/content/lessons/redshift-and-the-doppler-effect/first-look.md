@@ -23,7 +23,7 @@ Stand by a road as an ambulance goes past and listen to the siren. The note is h
 
 Light is a wave too, and does the same. Light from something coming towards you is squeezed, which shifts it towards the blue end of the rainbow. Light from something going away is stretched towards the red. These are called blueshift and redshift. You could never see the change by eye, because it is far too small. But the light of a star is crossed by dark lines at exactly known places, and a shift moves every line the same way. Measure how far the lines have moved and you have the speed.
 
-In 1912 an American astronomer called Vesto Slipher did this for the Andromeda galaxy, and found it rushing towards us at about 300 km every second. It was the fastest thing anyone had measured. He went on to other galaxies, and by 1917 he had 25. The surprise was that 22 of the 25 were moving away.
+In 1912 an American astronomer called Vesto Slipher did this for the Andromeda galaxy, and found it rushing towards us at about 300 km every second. (That is measured from the Sun. Taking out the Sun's own motion round the Galaxy leaves about 110 km a second, the figure used elsewhere on this site.) It was the fastest thing anyone had measured. He went on to other galaxies, and by 1917 he had 25. The surprise was that 22 of the 25 were moving away.
 
 In 1929 Edwin Hubble added distances and found the rule: the further away a galaxy is, the redder its light. The reason is stranger than a siren. The galaxies are not flying through space like ambulances. Space itself is growing, and it stretches the light that is crossing it. The longer the light has been travelling, the more it has been stretched.
 

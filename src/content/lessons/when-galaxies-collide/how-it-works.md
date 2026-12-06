@@ -32,7 +32,7 @@ Material can also pour towards the middle, where most large galaxies keep a gian
 
 **The galaxy inside our own.** Stars keep a memory of where they came from in the way they move. In 2018 a team using the Gaia space telescope picked out about 30,000 stars, from seven million measured, that travel on long stretched paths the opposite way to most of the Milky Way. They are the remains of another galaxy, named Gaia-Enceladus, which merged with ours about 10 billion years ago. It was about the size of one of the Magellanic Clouds. The Milky Way was much smaller then than it is now, so the two were matched at about four to one. Thirteen globular clusters follow the same paths and must have come with it. Its stars now make up most of the inner part of the halo, the thin scatter of old stars round the disc, and the shake it gave the young Milky Way may have helped to puff up the thick layer of the disc.
 
-**Andromeda.** The nearest large galaxy is coming towards us at about 110 km/s, which has been known from its light since 1912. What its light cannot show is how fast it is moving sideways, and that decides whether it hits or misses.
+**Andromeda.** The nearest large galaxy is coming towards us at about 110 km/s (once the Sun's own motion is taken out), and that it is approaching has been known from its light since 1912. What its light cannot show is how fast it is moving sideways, and that decides whether it hits or misses.
 
 | Year | What was measured | Conclusion |
 | --- | --- | --- |
