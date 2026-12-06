@@ -6,26 +6,26 @@ sources:
   - { label: "NASA, DART mission impact changed asteroid’s motion in space", url: "https://www.nasa.gov/news-release/nasa-confirms-dart-mission-impact-changed-asteroids-motion-in-space/" }
   - { label: "NASA/JPL, Small-Body Database (count of near-Earth objects on 11 November 2026)", url: "https://ssd.jpl.nasa.gov/tools/sbdb_query.html" }
   - { label: "NASA Earth Observatory, A cosmic explosion over Siberia", url: "https://science.nasa.gov/earth/earth-observatory/a-cosmic-explosion-over-siberia-154488" }
-  - { label: "Wikipedia, Tunguska event", url: "https://en.wikipedia.org/wiki/Tunguska_event" }
+  - { label: "Scientific American, The Tunguska Mystery 100 Years Later", url: "https://www.scientificamerican.com/article/the-tunguska-mystery-100-years-later/" }
   - { label: "Meteor Crater (Barringer Crater Company), Home page (age about 50,000 years, impactor about 150 feet)", url: "https://meteorcrater.com/" }
-  - { label: "Wikipedia, Meteor Crater", url: "https://en.wikipedia.org/wiki/Meteor_Crater" }
+  - { label: "Meteor Crater (Barringer Crater Company), The Barringer Crater", url: "https://meteorcrater.com/learn/the-barringer-crater/" }
   - { label: "NASA/JPL CNEOS, Additional details on the large fireball event over Russia on Feb. 15, 2013", url: "https://cneos.jpl.nasa.gov/news/fireball_130301.html" }
   - { label: "Scientific American, Chelyabinsk eyewitnesses help scientists resolve meteor mysteries", url: "https://www.scientificamerican.com/article/chelyabinsk-meteor-eyewitness-trajectory/" }
-  - { label: "Wikipedia, Chelyabinsk meteor", url: "https://en.wikipedia.org/wiki/Chelyabinsk_meteor" }
+  - { label: "Borovicka, The Chelyabinsk event (IAU Astronomy in Focus 1, 2016)", url: "https://doi.org/10.1017/S1743921316002982" }
   - { label: "ESA, Hera spacecraft in 'rectangular orbit' around target asteroids (11 November 2026)", url: "https://www.esa.int/articles/hera-spacecraft-in-rectangular-orbit-around-target-asteroids" }
   - { label: "JAXA, Hera mission summary", url: "https://hera.isas.jaxa.jp/wp-hera/en/mission/" }
   - { label: "Schulte and others, The Chicxulub asteroid impact and mass extinction at the Cretaceous-Paleogene boundary (Science, 2010)", url: "https://www3.nd.edu/~cneal/CRN_Papers/Schulte10_Sci_Chicxulub.pdf" }
   - { label: "UC Berkeley, Renne and others: the Chicxulub impact dated to 66,038,000 years ago", url: "https://vcresearch.berkeley.edu/node/19488" }
 ---
-This hole in the Arizona desert is 1.2 kilometres wide and 180 metres deep. It was made about 50,000 years ago, in a few seconds, by a lump of rock and metal from space. The lump was only 30 to 50 metres across. What did the damage was its speed. It is called Meteor Crater. In the early 1900s a mining engineer, Daniel Barringer, was sure a mass of iron lay buried under the floor and spent 27 years drilling for it. He never found it.
+This hole in the Arizona desert is 1.2 kilometres wide and 180 metres deep. It was made about 50,000 years ago, in a few seconds, by a lump of rock and metal from space. The lump was only 30 to 50 metres across. What did the damage was its speed. It is called Meteor Crater. In the early 1900s a mining engineer, Daniel Barringer, was sure a mass of iron lay buried under the floor and spent 26 years drilling for it. He never found it.
 
 Bigger ones have come. About 66 million years ago, a far bigger one struck what is now the coast of Mexico. The crater it left is about 180 kilometres wide and is buried now, but its edge still shows as a faint curved dip in the ground. The clue was a thin layer of clay found in rocks of that age round the world, rich in iridium, a metal that is rare in the Earth's crust but common in asteroids. A team led by Luis Alvarez pointed this out in 1980. The impact is linked to the loss of more than seven in every ten kinds of living thing on the Earth, the dinosaurs among them.
 
 The small ones are common and the big ones are very rare. A rock ten metres across arrives about once in ten years and makes a brilliant fireball and a bang. One big enough to dig a crater like Arizona's comes about once in a thousand years. One ten kilometres across, big enough to change the whole world, comes about once in a hundred million.
 
-Something in between came down over Siberia on 30 June 1908. It burst in the air above the Tunguska river and flattened about 2,150 square kilometres of forest, more than the whole of Greater London. Nobody reached the centre until 1927, and no piece of the rock has ever been formally identified.
+Something in between came down over Siberia on 30 June 1908. It burst in the air above the Tunguska river and flattened more than 2,000 square kilometres of forest, more than the whole of Greater London. Nobody reached the centre until 1927, and no piece of the rock has ever been formally identified.
 
-The last one to hurt people came on 15 February 2013. A rock the size of a house came in over the city of Chelyabinsk in Russia and burst in the air with the force of about 440,000 tonnes of explosive. The blast broke windows over a wide area, and about 1,500 people were hurt, mostly by flying glass. More than 7,200 buildings were damaged.
+The last one to hurt people came on 15 February 2013. A rock the size of a house came in over the city of Chelyabinsk in Russia and burst in the air with the force of about 440,000 tonnes of explosive. The blast broke windows over a wide area, and about 1,600 people were hurt, mostly by flying glass. More than 7,200 buildings were damaged.
 
 So astronomers keep watch. Telescopes sweep the sky every clear night for anything whose path comes near the Earth's, and by 11 November 2026 more than 43,000 such objects had been found. Once an orbit is known, it can be worked out many years ahead. NASA says it is highly unlikely that an asteroid big enough to cause widespread damage will hit the Earth in the next 100 years or more. An asteroid counts as potentially hazardous if it comes within 7.5 million kilometres of the Earth's orbit and is at least 140 metres across. One that size is expected about every 20,000 years, and would dig a crater one to two kilometres wide.
 

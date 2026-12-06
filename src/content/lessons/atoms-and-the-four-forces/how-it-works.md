@@ -4,7 +4,10 @@ sources:
   - { label: "American Institute of Physics, Alpha particles and the atom (Rutherford, Geiger and Marsden)", url: "https://history.aip.org/exhibits/rutherford/sections/alpha-particles-atom.html" }
   - { label: "HyperPhysics (Georgia State University), Coupling constants for the fundamental forces", url: "https://hyperphysics.gsu.edu/hbase/Forces/couple.html" }
   - { label: "Wikipedia, Atom", url: "https://en.wikipedia.org/wiki/Atom" }
-  - { label: "Wikipedia, Fundamental interaction", url: "https://en.wikipedia.org/wiki/Fundamental_interaction" }
+  - { label: "OpenStax, Chemistry 2e, 2.1 Early Ideas in Atomic Theory", url: "https://openstax.org/books/chemistry-2e/pages/2-1-early-ideas-in-atomic-theory" }
+  - { label: "OpenStax, Chemistry 2e, 2.2 Evolution of Atomic Theory", url: "https://openstax.org/books/chemistry-2e/pages/2-2-evolution-of-atomic-theory" }
+  - { label: "OpenStax, University Physics Volume 3, 10.1 Properties of Nuclei", url: "https://openstax.org/books/university-physics-volume-3/pages/10-1-properties-of-nuclei" }
+  - { label: "OpenStax, University Physics Volume 3, 11.1 Introduction to Particle Physics", url: "https://openstax.org/books/university-physics-volume-3/pages/11-1-introduction-to-particle-physics" }
   - { label: "John Dalton, A New System of Chemical Philosophy (1808), Internet Archive", url: "https://archive.org/details/newsystemofchemi01daltuoft" }
   - { label: "J. J. Thomson, Cathode Rays, Philosophical Magazine 44 (1897), transcription on Wikisource", url: "https://en.wikisource.org/wiki/Cathode_Rays" }
   - { label: "NIST, CODATA proton-electron mass ratio", url: "https://physics.nist.gov/cgi-bin/cuu/Value?mpsme" }
@@ -38,7 +41,7 @@ An atom has as many electrons as protons, so its charges balance and it has none
 |---|---|---|---|
 | Strong | 1 | About the width of a nucleus | Holds protons and neutrons together |
 | Electric and magnetic | 1/137 | Without limit | Holds atoms together. Light is its messenger |
-| Weak | About 1/100,000 | A thousand times less than the strong force | Turns one kind of particle into another, as in radioactive decay |
+| Weak | About 1/1,000,000 | A thousand times less than the strong force | Turns one kind of particle into another, as in radioactive decay |
 | Gravity | About 6 parts in a thousand million million million million million million | Without limit | Pulls all mass together |
 
 The strengths are for particles very close together, and depend on how they are compared, so treat them as rough.
