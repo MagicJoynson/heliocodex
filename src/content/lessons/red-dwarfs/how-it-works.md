@@ -31,7 +31,7 @@ lastChecked: 2026-11-12
 | Barnard's Star | 5.96 light years | 0.16 | About 10 billion years old. Four small planets reported by 2025, two of them still candidates |
 | TRAPPIST-1 | about 40 light years | 0.09 | Seven planets about the size of the Earth |
 
-**Proxima.** It was found in 1915 by Robert Innes at the Union Observatory in Johannesburg. Its surface is at about 3,000 kelvin and it turns once in about 85 days. Taking all its light and heat together it gives out about 0.16 per cent of the Sun's power, which is one part in about 640. In visible light alone it gives out far less, about one part in 18,000. Both fractions were worked out here from published figures for its luminosity. Full daylight cut by 18,000 times is about the light of late dusk.
+**Proxima.** It was found in 1915 by Robert Innes at the Union Observatory in Johannesburg. Its surface is at about 2,900 kelvin and it turns once in about 85 days. Taking all its light and heat together it gives out about 0.16 per cent of the Sun's power, which is one part in about 640. In visible light alone it gives out far less, about one part in 18,000. Both fractions were worked out here from published figures for its luminosity. Full daylight cut by 18,000 times is about the light of late dusk.
 
 **Barnard's Star.** The second nearest red dwarf moves across the sky faster than any other star, 10.3 seconds of arc a year. That is the width of the full Moon in about 175 years. Worked out here. The American astronomer Edward Barnard measured the movement in 1916. The star is coming closer, and in about 10,000 years it will pass 3.75 light years from the Sun.
 

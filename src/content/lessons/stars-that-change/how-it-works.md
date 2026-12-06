@@ -2,6 +2,7 @@
 sources:
   - { label: "ESA/Hubble, Hubble image of variable star RS Puppis", url: "https://esahubble.org/images/heic1323a/" }
   - { label: "SEDS, Mira (Omicron Ceti)", url: "https://spider.seds.org/spider/Vars/mira.html" }
+  - { label: "Woodruff et al. 2004, The diameter of Mira measured with the VLTI (Astronomy & Astrophysics 421, 703)", url: "https://arxiv.org/abs/astro-ph/0404248" }
   - { label: "Society for Popular Astronomy, Guide to Algol (Beta Persei)", url: "https://www.popastro.com/variablestar/reference/guides/guide-to-algol-beta-persei/" }
   - { label: "ESO, Telescope sees surface of dim Betelgeuse", url: "https://www.eso.org/public/news/eso2003/" }
   - { label: "ESO, Mystery of Betelgeuse’s dip in brightness solved", url: "https://www.eso.org/public/news/eso2109/" }
@@ -40,7 +41,7 @@ The figures for how much each changes are in light the eye can see. Those for Mi
   <figcaption><b>A photograph.</b> RS Puppis, a pulsing star about 6,500 light years away, by the Hubble Space Telescope. It brightens and fades by almost five times every 40 days or so. Each brightening travels out through the dust round the star and lights it up shell by shell, which astronomers call a light echo. Credit: NASA, ESA and the Hubble Heritage Team (STScI/AURA)-Hubble/Europe Collaboration. Acknowledgment: H. Bond (STScI and Penn State University), CC BY 4.0.</figcaption>
 </figure>
 
-**Mira.** Mira is a red giant about 300 light years away and somewhere between 400 and 700 times as wide as the Sun, depending on the measurement and the moment. Its swings are much bigger than a Cepheid's and not so regular. Some peaks are a good deal brighter than others. Its surface is cool even for a red giant, between about 1,900 and 2,600 kelvins as it swells and shrinks.
+**Mira.** Mira is a red giant about 350 light years away, give or take 40. Measured in infrared light by Woodruff and colleagues in 2004, it is roughly 330 to 400 times as wide as the Sun, and some measurements in other kinds of light give as much as 700, so the size depends on the measurement and the moment. Its swings are much bigger than a Cepheid's and not so regular. Some peaks are a good deal brighter than others. Its surface is cool even for a red giant, between about 2,900 and 3,200 kelvins as it swells and shrinks (the same 2004 study measured 2,918 and 3,192, each give or take about 200).
 
 **Algol.** The two stars of Algol are far too close together to be told apart in a telescope. We happen to see their orbit almost edge on, so each passes in front of the other once in every circuit. When the fainter star covers the brighter one, the light drops for just over 9 hours from start to finish. When the brighter one covers the fainter, the dip is too small to notice by eye. Its fading had been noticed long before anyone understood it. In the 1780s the astronomer John Goodricke gave the right explanation. He was also the one who found the changes in Delta Cephei, in 1784.
 
