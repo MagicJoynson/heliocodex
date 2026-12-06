@@ -1,0 +1,26 @@
+{
+  "proxima-centauri": {
+    "value": "2,900",
+    "unit": "K, give or take 100",
+    "by": "Pavlenko and others (2017)",
+    "url": "https://arxiv.org/abs/1706.04678",
+    "note": "At the surface. Pavlenko and others (2017, A&A 606, A49) fitted models to the star’s spectrum, found the best match at 2,900 K, and took the usual value for dwarfs of its type, 2,900 K give or take 100. Faria and others (2022) use the same figure. Other careful figures differ a little: about 3,050 K in the same paper’s introduction and in the 2016 discovery paper of Proxima b, and 2,930 K for a typical M5.5 dwarf in Mamajek’s table. The Sun’s is 5,772 K.",
+    "kelvin": 2900
+  },
+  "betelgeuse": {
+    "value": "3,600",
+    "unit": "K, give or take 25",
+    "by": "Levesque and Massey (2020)",
+    "url": "https://arxiv.org/abs/2002.10463",
+    "note": "At the surface. Levesque and Massey (2020, ApJ Letters) fitted the star’s spectrum in early 2020 and found 3,600 K, give or take 25; their figure for 2004 was 3,650 K. Joyce and others (2020) adopt it but say other studies suggest it is too low and could be hotter by as much as 200 K. The Sun’s is 5,772 K.",
+    "kelvin": 3600
+  },
+  "mira": {
+    "value": "3,000",
+    "unit": "K, give or take 200",
+    "by": "Woodruff and others (2004)",
+    "url": "https://arxiv.org/abs/astro-ph/0404248",
+    "note": "At the surface. Woodruff and others (2004) measured 3,192 K (give or take 200) and 2,918 K (give or take 183) at two points in its cycle. The two differ by less than their errors, so the data do not show how much it changes as it pulses, and about 3,000 K is a fair figure. The Sun’s is 5,772 K.",
+    "kelvin": 3000
+  }
+}

@@ -1,4 +1,5 @@
 // Read at build time only: the Sun and every named star the comparison tool can draw (a width on record, and a temperature).
+import TEMPS from '../../data/star-temperatures.json';
 import SIZES from '../../data/star-sizes.json';
 import { pageStars } from './starlist';
 import { SUN_WIDTH_KM } from '../sun';
@@ -20,12 +21,13 @@ for (const s of pageStars()) {
 function addStar(s: ReturnType<typeof pageStars>[number], r: number, how: 'm' | 'e', rUnc?: number) {
   if (!(r > 0)) return;
   const t = surfaceTemperature(s);
-  const k = t.byType ? t.typeK : t.hasColour ? (s.bv < -0.05 ? Math.floor(t.kelvin / 1000) * 1000 : t.kelvin) : 0;
+  const measured = (TEMPS as unknown as Record<string, { kelvin: number }>)[s.slug]?.kelvin;
+  const k = measured ? measured : t.byType ? t.typeK : t.hasColour ? (s.bv < -0.05 ? Math.floor(t.kelvin / 1000) * 1000 : t.kelvin) : 0;
   if (!k) return;
   const spect = reading(s.spect, s.bv, s.distPc);
   list.push({
-    id: s.slug, name: s.name, href: starHref(s), r: Number(r.toPrecision(3)), how, rUnc, k, kOver: !t.byType && t.hasColour && s.bv < -0.05,
-    kHow: t.byType ? 'its spectral type' : 'its colour', lum: Number(s.lumSun.toPrecision(3)), ly: Number((s.distPc * LY_PER_PC).toPrecision(4)),
+    id: s.slug, name: s.name, href: starHref(s), r: Number(r.toPrecision(3)), how, rUnc, k, kOver: !measured && !t.byType && t.hasColour && s.bv < -0.05,
+    kHow: measured ? 'a published measurement' : t.byType ? 'its spectral type' : 'its colour', lum: Number(s.lumSun.toPrecision(3)), ly: Number((s.distPc * LY_PER_PC).toPrecision(4)),
     type: tidySpect(s.spect) || spect.type, rgb: (t.hasColour ? tint(s.bv) : [236, 231, 220]).join(','), con: s.constellation,
   });
 }
