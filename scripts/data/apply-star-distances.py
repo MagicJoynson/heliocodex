@@ -25,3 +25,16 @@ for rec in dist.values():
     struct.pack_into('<5f', buf, i * 20, x * k, y * k, z * k, absmag - 5 * math.log10(k), ci)
     print(f"{name}: {r:.4f} pc -> {rec['pc']} pc")
 open(path, 'wb').write(buf)
+
+# keep stars-meta.json (the table the pages read first) at the same distances, so no file disagrees:
+# distance, absolute magnitude and luminosity move together, as above. Also safe to run twice.
+rows = {s[0]: s for s in meta['stars']}
+for rec in dist.values():
+    row = rows[index[rec.get('proper') or rec['catalogue']]]
+    k = rec['pc'] / row[7]
+    if abs(k - 1) < 0.0005:
+        continue
+    row[7] = round(rec['pc'], 3)
+    row[9] = round(row[9] - 5 * math.log10(k), 2)
+    row[11] = float(f"{row[11] * k * k:.4g}")
+open('public/data/deep/stars-meta.json', 'w').write(json.dumps(meta, separators=(',', ':'), ensure_ascii=False))

@@ -39,6 +39,6 @@
     "pc": 281.28,
     "by": "Gaia Data Release 3 (Gaia Collaboration, 2023)",
     "url": "https://www.cosmos.esa.int/web/gaia/dr3",
-    "note": "Delta Cephei is the star that gave the Cepheid stars their name. Gaia Data Release 3 gives its parallax as 3.555 thousandths of an arcsecond, give or take 0.148, which puts it at about 917 light years, give or take 40. The catalogue this site draws on has about 865 (the Hipparcos 2007 reduction gives 3.77 ± 0.16), and the Hubble Space Telescope measurement of Benedict and others (2002), 3.66 ± 0.15, gives about 890: the three agree within their errors."
+    "note": "Delta Cephei is the star that gave the Cepheid stars their name. Gaia Data Release 3 gives its parallax as 3.555 thousandths of an arcsecond, give or take 0.148, which puts it at 917 light years, give or take 40 (the figure above is rounded to 920). The catalogue this site draws on has about 865 (the Hipparcos 2007 reduction gives 3.77 ± 0.16), and the Hubble Space Telescope measurement of Benedict and others (2002), 3.66 ± 0.15, gives about 890: the three agree within their errors."
   }
 }
