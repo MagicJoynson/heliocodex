@@ -69,7 +69,7 @@ def catalogue_name(r):
 # src/lib/sky/star.ts reads too. They are drawn here at that distance, and their absolute magnitude moves with it,
 # so each looks as bright in the sky as the catalogue made it (npm run test:sky checks the result).
 import json as _json
-CORRECTED = {v['proper']: v['pc'] for v in _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'src', 'data', 'star-distances.json'))).values()}
+CORRECTED = {(v.get('proper') or v['catalogue']): v['pc'] for v in _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'src', 'data', 'star-distances.json'))).values()}
 
 rows = []
 names = []
@@ -92,8 +92,9 @@ with gzip.open(os.path.join(src, 'hyg_v44.csv.gz'), 'rt') as f:
         x, y, z = eq_to_engine(float(r['x']), float(r['y']), float(r['z']))
         app = absmag + 5 * math.log10(dist / 10)
         name = r['proper'].strip() or (catalogue_name(r) if dist < 7.7 else '')  # within 25 light years
-        if name in CORRECTED:
-            k = CORRECTED[name] / dist
+        key = name if name in CORRECTED else catalogue_name(r)  # a star with only a catalogue name is matched by it
+        if key in CORRECTED:
+            k = CORRECTED[key] / dist
             x, y, z, absmag = x * k, y * k, z * k, absmag - 5 * math.log10(k)
         rows.append((app, x, y, z, absmag, ci, name))
 rows.sort(key=lambda s: s[0])
