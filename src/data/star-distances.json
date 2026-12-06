@@ -17,15 +17,15 @@
     "proper": "Rigil Kentaurus",
     "pc": 1.3384,
     "by": "Kervella and others (2016)",
-    "url": "https://arxiv.org/abs/1611.03495",
-    "note": "Alpha Centauri A and B are one close pair, so they share one distance. Kervella and others (2016) give the pair’s shift against the background stars as 747.17 thousandths of an arcsecond, give or take 0.61, which gives 4.37 light years. The catalogue this site draws on has about 4.32, from the Hipparcos satellite."
+    "url": "https://arxiv.org/abs/1610.06079",
+    "note": "Alpha Centauri A and B are one close pair, so they share one distance. Kervella and others (2016, A&A 594, A107) worked out the pair’s parallax from a fit to their orbit and radial velocities as 747.17 thousandths of an arcsecond, give or take 0.61, which gives 4.37 light years. The catalogue this site draws on has about 4.32, from the Hipparcos satellite."
   },
   "toliman": {
     "proper": "Toliman",
     "pc": 1.3384,
     "by": "Kervella and others (2016)",
-    "url": "https://arxiv.org/abs/1611.03495",
-    "note": "Alpha Centauri A and B are one close pair, so they share one distance. Kervella and others (2016) give the pair’s shift against the background stars as 747.17 thousandths of an arcsecond, give or take 0.61, which gives 4.37 light years. The catalogue this site draws on has about 4.32, from the Hipparcos satellite."
+    "url": "https://arxiv.org/abs/1610.06079",
+    "note": "Alpha Centauri A and B are one close pair, so they share one distance. Kervella and others (2016, A&A 594, A107) worked out the pair’s parallax from a fit to their orbit and radial velocities as 747.17 thousandths of an arcsecond, give or take 0.61, which gives 4.37 light years. The catalogue this site draws on has about 4.32, from the Hipparcos satellite."
   },
   "mira": {
     "proper": "Mira",

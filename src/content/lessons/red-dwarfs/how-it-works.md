@@ -8,6 +8,7 @@ sources:
   - { label: "ESO, Planet Found in Habitable Zone Around Nearest Star (eso1629)", url: "https://www.eso.org/public/news/eso1629/" }
   - { label: "Anglada-Escude et al. 2016, A terrestrial planet candidate in a temperate orbit around Proxima Centauri (Nature, arXiv)", url: "https://arxiv.org/abs/1609.03449" }
   - { label: "Faria et al. 2022, A candidate short-period sub-Earth orbiting Proxima Centauri (arXiv)", url: "https://arxiv.org/abs/2202.05188" }
+  - { label: "Pavlenko et al. 2017, Flare activity and photospheric analysis of Proxima Centauri (arXiv)", url: "https://arxiv.org/abs/1706.04678" }
   - { label: "Suarez Mascareno et al. 2025, Diving into the planetary system of Proxima with NIRPS (arXiv)", url: "https://arxiv.org/abs/2507.21751" }
   - { label: "Howard et al. 2018, The first naked-eye superflare detected from Proxima Centauri (arXiv)", url: "https://arxiv.org/abs/1804.02001" }
   - { label: "MacGregor et al. 2021, Discovery of an extremely short duration flare from Proxima Centauri (arXiv)", url: "https://arxiv.org/abs/2104.09519" }
