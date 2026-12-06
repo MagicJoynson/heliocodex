@@ -131,7 +131,7 @@ const START_PIC = { src: '/img/learn/earth-blue-marble-apollo-17.jpg', width: 11
           </header>
           <ol class="rows">
             {s.shown.map(({ l, t }, i) => (
-              <li class:list={{ extra: i >= 2, lead: i === 0 }}>
+              <li class:list={{ extra: i >= 2, lead: i === 0 }} data-lesson={l.id}>
                 <a href={`/learn/${l.id}`}>
                   <span class="c-pic">{i === 0 && t ? <img src={t.src} class:list={[{ face: t.face }]} alt="" width="160" height="100" loading="lazy" decoding="async" /> : null}</span>
                   <span class="c-words">
@@ -228,6 +228,7 @@ const START_PIC = { src: '/img/learn/earth-blue-marble-apollo-17.jpg', width: 11
   .rows a:hover .c-pic img:not(.face) { transform: scale(1.04); }
   .c-words { display: grid; gap: .35rem; }
   .c-title { font: 400 1.25rem/1.2 var(--r-serif); }
+  li.is-read .c-title::after { content: ' · Read'; font: 400 .8125rem/1 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
   .c-first { font: 400 .82rem/1 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
   .rows a:hover .c-title { color: var(--accent); }
   .c-line { font: 300 1rem/1.45 var(--r-serif); color: var(--ink-soft); }
@@ -263,3 +264,13 @@ const START_PIC = { src: '/img/learn/earth-blue-marble-apollo-17.jpg', width: 11
   }
   @media (prefers-reduced-motion: reduce) { .c-pic img { transition: none; } }
 </style>
+
+<script>
+  // A lesson the reader has marked as read says so. Read from this browser's own storage; nothing is sent anywhere.
+  import { load, onChange } from '../../lib/keep';
+  const mark = () => {
+    const read = new Set(load().read);
+    document.querySelectorAll<HTMLElement>('li[data-lesson]').forEach((li) => li.classList.toggle('is-read', read.has(li.dataset.lesson!)));
+  };
+  mark(); onChange(mark);
+</script>

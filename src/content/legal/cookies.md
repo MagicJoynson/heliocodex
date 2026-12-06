@@ -2,7 +2,7 @@
 title: "Cookies and storage"
 description: "Exactly what Heliocodex keeps in your browser, why, for how long and how to remove it. There are no cookies."
 lead: "Heliocodex sets no cookies and loads nothing from advertisers. This page lists the only things it ever keeps on your device, how its visit counting works, how to switch that off, and what the site reads from your device."
-updated: 2026-11-24
+updated: 2026-12-06
 ---
 
 <div class="short-version">
@@ -14,6 +14,7 @@ updated: 2026-11-24
 - One thing is kept for good: the place you chose on the sky map. **Forget my place** on that page removes it.
 - One thing is kept until you close the tab: a one-word note, used only if the 3D view's graphics fail and the page has to start again.
 - One more is kept only if you use the switch below: a note that you don't want to be counted.
+- One more is kept only if you press “Save this page” or “Mark this lesson as read”: a short list of the pages you saved and the lessons you marked. The page **Saved and read** shows it and wipes it.
 - We count visits with Cloudflare Web Analytics, which sets no cookies. You can switch it off below, and it switches itself off if your browser sends Do Not Track or Global Privacy Control.
 - Nothing kept on your device is ever sent to us.
 - There is no cookie banner, because nothing here needs your consent until you choose to play a video, and pressing play is that choice. You are told, and you can opt out.
@@ -44,12 +45,13 @@ This page covers every use of your device's storage by heliocodex.com, the visit
 | --- | --- | --- | --- | --- | --- |
 | heliocodex-sky-place | Local storage | The name of the place you chose on the sky map, and its latitude and longitude. If you used your device's position, it is rounded to about 11 km first. | Only when you choose a place yourself on the sky map: from the list, by typing a position, or by tapping "Use where I am". Not for the first guess the page makes. | Until you tap "Forget my place", clear this site's data, or your browser clears it | So the sky map opens on your place next time, and so the star pages, the birthday-star finder and the "Tonight" strip on the home page can show your sky |
 | heliocodex-no-count | Local storage | The single character 1 | Only if you press the switch in section 1 to stop being counted | Until you switch counting back on, or clear this site's data | To remember that you don't want to be counted |
+| heliocodex-saved | Local storage | A short list in two parts: the address and title of each page you saved (up to 200), and the name of each lesson you marked as read. No dates, no counts, nothing else. | Only when you press "Save this page" or "Mark this lesson as read" at the foot of a page. Never automatically. | Until you remove every item, tap "Forget everything on this page" on the Saved and read page, clear this site's data, or your browser clears it | So that you can come back to pages you chose to keep, and see which lessons you have finished. It is kept in this browser only and is not shared between devices |
 | heliocodex-view | Local storage | Your choices in the 3D view's Settings panel: whether planets are drawn at true size or easier to see, whether trips glide or use reduced motion, how sharp the picture is kept, whether moon orbit lines are shown, and any places you chose to save with Save this place (a short list of place names, up to twelve), how sensitive looking round is (the slider), whether fast trips show speed lines, whether the faint ring in the middle of the view shows while you fly (only stored if you turn it off), whether you have already seen the three first-visit prompts, and whether you have been into the 3D view before (so it opens without asking you to press Enter a second time) | Only when you change one of those choices, save or forget a place, or go into the 3D view for the first time | Until you change them again, clear this site's data, or your browser clears it | So the 3D view opens the way you set it up last time |
 | hc-gl | Session storage | The single character 1 | Only if the 3D view's graphics stop working within about fifteen seconds of starting | Until you close that browser tab | So that when the page restarts it uses WebGL 2, a more widely supported way of drawing, instead of trying the same thing again |
 | hc-from | Session storage | The address of the page you were reading, its heading, and how far down it you had scrolled | Only when you follow a link from a page into the 3D view | Until you close that browser tab | So the 3D view can offer a way back to that page, and put you back where you were on it |
 | hc-at | Session storage | The name of the place you were last looking at in the 3D view, such as "mars" | When the 3D view moves to a new place | Until you close that browser tab | So that going back into the 3D view in the same tab carries on from where you were |
 
-That is the full list, plus the opt-out note in the next paragraph. Nothing else is written to local storage, session storage, IndexedDB or cookies. You can check for yourself in your browser's developer tools, under the Application or Storage tab.
+That is the full list. Nothing else is written to local storage, session storage, IndexedDB or cookies. You can check for yourself in your browser's developer tools, under the Application or Storage tab.
 
 Your browser also keeps its ordinary cache of the pages, pictures and data files it has fetched from us, so that it needn't download them again. That is part of how browsers work and isn't something the site does.
 
@@ -69,8 +71,8 @@ Some of what the site does depends on facts about your device. These are read in
 PECR lets a website store or read information without consent in some situations. The ones relevant here are in Schedule A1 to the regulations, most of which came into force on 5 February 2026 under the Data (Use and Access) Act 2025.
 
 - **Counting visits (the statistics exception).** Paragraph 5 of the same schedule allows storage or access whose sole purpose is to collect statistics to improve a website, where the figures are shared only to help make those improvements, the visitor is told clearly, and the visitor has a simple, free way to object. We use Cloudflare Web Analytics for that purpose and no other. This page tells you, and the switch in section 1 is the way to object, as is a Do Not Track or Global Privacy Control signal, which stops the script loading at all. Cloudflare states the script reads the browser's Performance API timings and does not store anything in the browser or access cookies, local storage or session storage, so it may not even need an exception, but we treat it as if it does.
-- **Strictly necessary for a service you asked for.** This covers technical storage that is strictly necessary for a service you have requested, and its examples include recording selections you have made on a website and keeping a device safe or preventing technical faults. The place you choose on the sky map is a selection you have made, kept so that the page does what you asked next time. The note about graphics is there to deal with a technical fault.
-- **Adapting the site to your preferences.** This covers storage or access whose only purpose is to adapt how the website looks or works to your preferences, as long as you are told clearly what it is for and have a simple, free way to object. The place you chose, and the reading of your screen, motion setting and time zone, are used for that and nothing else. You are told here and on the sky map, and you can object whenever you like with **Forget my place**, or by clearing your site data. The site works without any of it.
+- **Strictly necessary for a service you asked for.** This covers technical storage that is strictly necessary for a service you have requested, and its examples include recording selections you have made on a website and keeping a device safe or preventing technical faults. The place you choose on the sky map, the pages you save and the lessons you mark as read are selections you have made, kept so that the site does what you asked next time. The note about graphics is there to deal with a technical fault.
+- **Adapting the site to your preferences.** This covers storage or access whose only purpose is to adapt how the website looks or works to your preferences, as long as you are told clearly what it is for and have a simple, free way to object. The place you chose, and the reading of your screen, motion setting and time zone, are used for that and nothing else. You are told here and on the sky map, and you can object whenever you like with **Forget my place**, with the buttons on the [Saved and read](/saved) page, or by clearing your site data. The site works without any of it.
 
 - **Videos (consent).** Anything Google stores or reads when you press play on a video is covered by your consent, given by pressing play after being told what it does (paragraph 2 of Schedule A1). Nothing from YouTube loads before that.
 
@@ -97,6 +99,7 @@ If you follow a link from a Heliocodex page to NASA, a journal or any other site
 ## 8. How to remove or block what is kept
 
 - **The sky map place.** Tap **Forget my place** on the sky map. It removes the item at once.
+- **Saved pages and read lessons.** Use the Remove buttons or **Forget everything on this page** on the [Saved and read](/saved) page, or press the same button again on a page to undo it. Each removes the items at once.
 - **Everything the site keeps.** In your browser's settings, clear this site's data. The wording differs between browsers, but it is usually under Privacy, then Site settings or Cookies and site data, then heliocodex.com. Closing a private or incognito window also clears it.
 - **Visit counting.** Use the switch in section 1, send a Do Not Track or Global Privacy Control signal, or block cloudflareinsights.com.
 - **The note about graphics.** Closing the tab clears it.

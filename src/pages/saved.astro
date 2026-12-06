@@ -1,0 +1,112 @@
+---
+// Saved and read: the pages and lessons a reader has chosen to keep. Everything here is read from this browser's own
+// local storage (src/lib/keep.ts) when the page loads; the page we serve is the same for everyone and holds no one's choices.
+import Reading from '../layouts/Reading.astro';
+import { allLessons } from '../lib/v2/margin/content';
+const lessons = (await allLessons()).map((l) => ({ id: l.id, title: l.data.title })).sort((a, b) => a.title.localeCompare(b.title));
+---
+<Reading title="Saved and read" path="/saved" description="The pages you have saved and the lessons you have marked as read, kept in your own browser and nowhere else.">
+  <header class="reading-head">
+    <p class="label"><a href="/learn">Learn</a> / Saved and read</p>
+    <h1>Saved and read</h1>
+    <p class="lead">The pages you have saved and the lessons you have marked as read. They are kept in this browser on this device, never sent to us, and you can wipe them below.</p>
+  </header>
+
+  <script id="lesson-list" type="application/json" set:html={JSON.stringify(lessons)} />
+
+  <section class="row" aria-labelledby="read-h">
+    <div class="hang"><h2 id="read-h">Lessons you have read</h2></div>
+    <div class="prose">
+      <p class="sv-count" id="sv-count" role="status" aria-live="polite">Looking in this browser…</p>
+      <div class="sv-bar" aria-hidden="true"><i id="sv-fill"></i></div>
+      <ul class="sv-list" id="sv-read" aria-label="Lessons you have marked as read"></ul>
+      <p class="sv-help" id="sv-read-empty" hidden>Nothing marked yet. Open any lesson and press “Mark this lesson as read” at the foot of the page.</p>
+    </div>
+  </section>
+
+  <section class="row" aria-labelledby="saved-h">
+    <div class="hang"><h2 id="saved-h">Pages you have saved</h2></div>
+    <div class="prose">
+      <ul class="sv-list" id="sv-saved" aria-label="Pages you have saved"></ul>
+      <p class="sv-help" id="sv-saved-empty" hidden>Nothing saved yet. Lessons, worlds, planets and star pages have a “Save this page” button at the foot.</p>
+    </div>
+  </section>
+
+  <section class="row" aria-labelledby="wipe-h">
+    <div class="hang"><h2 id="wipe-h">Keeping and forgetting</h2></div>
+    <div class="prose">
+      <p>This list lives in your browser’s local storage, under the name <code>heliocodex-saved</code>. It holds the addresses and titles of the pages you saved and the names of the lessons you marked, and nothing else: no dates, no account, no count of how long you read. It exists only once you press one of those buttons. We never receive it, so we cannot see it or recover it, and it will not follow you to another browser or device. Clearing this site’s data in your browser removes it too. Details are on the <a href="/cookies">cookies and storage page</a>.</p>
+      <div class="sv-wipe">
+        <button type="button" class="sv-btn" id="sv-forget" hidden>Forget everything on this page</button>
+        <span class="sv-confirm" id="sv-confirm" hidden>
+          <span>This removes every saved page and read lesson from this browser.</span>
+          <button type="button" class="sv-btn sv-danger" id="sv-yes">Yes, forget them</button>
+          <button type="button" class="sv-btn" id="sv-no">Keep them</button>
+        </span>
+        <p class="sv-say" id="sv-say" role="status" aria-live="polite"></p>
+      </div>
+      <p class="sv-help" id="sv-blocked" hidden>This browser is not letting the site keep anything, so there is nothing to show here. That is fine: every page works the same without it.</p>
+    </div>
+  </section>
+</Reading>
+
+<style is:global>
+  .sv-count { font: 400 1.15rem/1.5 var(--r-serif); color: var(--ink); margin: 0 0 .7rem; }
+  .sv-bar { height: 6px; background: rgba(236,231,220,.14); border-radius: 3px; max-width: 28rem; overflow: hidden; margin-bottom: 1.2rem; }
+  .sv-bar i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .sv-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+  .sv-list:empty { display: none; }
+  .sv-list li::before { content: none; }
+  .sv-list li { display: flex; align-items: center; justify-content: space-between; gap: .8rem; border-bottom: 1px solid var(--rule); }
+  .sv-list a { display: flex; align-items: center; min-height: 44px; flex: 1; color: var(--ink); text-decoration-color: rgba(233,196,138,.5); text-underline-offset: .2em; }
+  .sv-x { font: 400 .8125rem/1 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; min-height: 44px; min-width: 44px; padding: 0 .8rem; color: var(--ink-soft); background: none; border: 0; cursor: pointer; }
+  .sv-x:hover, .sv-x:focus-visible { color: var(--accent); }
+  .sv-help { color: var(--ink-soft); max-width: 40rem; }
+  .sv-wipe { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin-top: 1.2rem; }
+  .sv-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .8rem; }
+  .sv-confirm[hidden], .sv-btn[hidden], .sv-help[hidden] { display: none; }
+  .sv-btn { font: 400 .8125rem/1 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); background: none; border: 1px solid rgba(236,231,220,.34); border-radius: 2px; padding: 0 1rem; min-height: 44px; cursor: pointer; }
+  .sv-btn:hover, .sv-btn:focus-visible { border-color: var(--accent); color: var(--accent); }
+  .sv-danger { border-color: rgba(233,196,138,.7); }
+  .sv-say { margin: 0; color: var(--accent); min-height: 1.3em; width: 100%; }
+  .sv-say:empty { display: none; }
+</style>
+
+<script>
+  import { load, write, clearAll, toggleSaved, toggleRead, onChange, announce } from '../lib/keep';
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const lessons: { id: string; title: string }[] = JSON.parse($('lesson-list').textContent || '[]');
+  const titleOf = new Map(lessons.map((l) => [l.id, l.title]));
+  let usable = true;
+  try { localStorage.getItem('heliocodex-saved'); } catch { usable = false; }
+
+  // Every piece of text is set as text, never as markup: what is stored is shown, not run.
+  const row = (href: string | null, text: string, remove: () => void, what: string) => {
+    const li = document.createElement('li');
+    if (href) { const a = document.createElement('a'); a.href = href; a.textContent = text; li.append(a); } else { const s = document.createElement('span'); s.textContent = text; li.append(s); }
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'sv-x'; b.textContent = 'Remove'; b.setAttribute('aria-label', `Remove ${what}: ${text}`);
+    b.addEventListener('click', remove); li.append(b); return li;
+  };
+
+  const draw = () => {
+    const k = load();
+    const known = k.read.filter((id) => titleOf.has(id));
+    $('sv-count').textContent = usable ? `You have marked ${known.length} of ${lessons.length} lessons as read.` : 'This browser is not keeping anything for this site.';
+    $('sv-fill').style.width = `${lessons.length ? Math.round((known.length / lessons.length) * 100) : 0}%`;
+    const readList = $('sv-read'); readList.replaceChildren(...known.map((id) => row(`/learn/${id}`, titleOf.get(id)!, () => { write(toggleRead(load(), id)); announce(); draw(); }, 'lesson')));
+    const savedList = $('sv-saved'); savedList.replaceChildren(...k.saved.map((s) => row(s.path, s.title, () => { write(toggleSaved(load(), s.path, s.title)); announce(); draw(); }, 'page')));
+    $('sv-read-empty').hidden = !usable || known.length > 0;
+    $('sv-saved-empty').hidden = !usable || k.saved.length > 0;
+    $('sv-blocked').hidden = usable;
+    $('sv-forget').hidden = !usable || (known.length === 0 && k.saved.length === 0);
+    if ($('sv-forget').hidden) $('sv-confirm').hidden = true;
+  };
+  $('sv-forget').addEventListener('click', () => { $('sv-forget').hidden = true; $('sv-confirm').hidden = false; $('sv-yes').focus(); });
+  $('sv-no').addEventListener('click', () => { $('sv-confirm').hidden = true; draw(); $('sv-forget').focus(); });
+  $('sv-yes').addEventListener('click', () => {
+    clearAll(); announce(); $('sv-confirm').hidden = true; draw();
+    $('sv-say').textContent = 'Done. Nothing from this site is kept in this browser now.';
+  });
+  onChange(draw);
+  draw();
+</script>

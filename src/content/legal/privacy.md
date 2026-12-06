@@ -2,7 +2,7 @@
 title: "Privacy policy"
 description: "What personal data Heliocodex handles, why, who sees it, how long it is kept and what your rights are. In short, almost none."
 lead: "Heliocodex is built so that it does not need to know who you are. This page says exactly what does reach us, what stays on your own device, and what you can do about either."
-updated: 2026-11-24
+updated: 2026-12-06
 ---
 
 <div class="short-version">
@@ -13,6 +13,7 @@ updated: 2026-11-24
 - This site sets no cookies and shows no adverts. It counts visits with Cloudflare Web Analytics, which uses no cookies and doesn't follow you from one visit to the next. You can switch even that off, and it respects your browser's Do Not Track and Global Privacy Control settings. Nothing you do here is profiled.
 - Our web host, Cloudflare, sees your IP address and basic technical details when your browser asks for a page. That is how every website works. We don't download, keep or look at those logs.
 - The sky map can use your position, but only if you tap "Use where I am" and your browser says yes. The position is worked out in your browser and is never sent to us. It is remembered on your device so that other pages can use it, and you can remove it with "Forget my place".
+- You can save pages and mark lessons as read. Those choices are kept in your own browser only, never sent to us, and you can remove them on the Saved and read page.
 - If you email us, we use what you send to reply and keep a record of the conversation.
 - We never sell personal data and we don't share it with advertisers.
 - You have rights over your data, including to see it, correct it and have it deleted. Email privacy@fallinghippo.com and a person will deal with it.
@@ -144,15 +145,16 @@ You have the right to object to any use based on legitimate interests (see secti
 
 Cookies are small files a website saves on your device. Similar technologies include local storage, pixels and device fingerprinting. The Privacy and Electronic Communications Regulations 2003 (PECR) say a website must ask for your consent before storing or reading anything on your device, unless it's strictly necessary for a service you asked for or falls within another exception listed in the regulations. Since 5 February 2026 those exceptions include one for adapting how a website looks or works to your preferences, as long as you are told and can easily object.
 
-Heliocodex sets no cookies. It keeps up to six small things in your browser, all described in full on the [cookies and storage page](/cookies):
+Heliocodex sets no cookies. It keeps up to seven small things in your browser, all described in full on the [cookies and storage page](/cookies):
 
 - the place you chose on the sky map, in local storage, so that the sky map, the star pages and the "Tonight" strip on the home page can show your sky;
 - your choices in the 3D view's Settings panel (planet sizes, motion, picture quality, moon orbit lines and the centre ring) and any places you save in the 3D view, in local storage, but only once you change one;
 - a one-word note in session storage, kept only until you close the tab, if the 3D view's graphics fail on your device and the page has to restart on a different graphics method;
-- two notes in session storage, also kept only until you close the tab: the page you were reading when you stepped into the 3D view, with how far down it you were, so the 3D view can offer a way back, and the place you were last looking at in the 3D view, so that going back in the same tab carries on from there; and
+- two notes in session storage, also kept only until you close the tab: the page you were reading when you stepped into the 3D view, with how far down it you were, so the 3D view can offer a way back, and the place you were last looking at in the 3D view, so that going back in the same tab carries on from there;
+- a short list in local storage of the pages you saved and the lessons you marked as read, which exists only once you press "Save this page" or "Mark this lesson as read"; and
 - a note in local storage that says you have chosen not to be counted, which exists only if you use the switch on the cookies page.
 
-None of them is used for advertising or tracking, and none is sent to us. You can remove the first with **Forget my place** or by clearing this site's data in your browser.
+None of them is used for advertising or tracking, and none is sent to us. You can remove the first with **Forget my place**, the saved pages and read lessons on the [Saved and read](/saved) page, or all of them by clearing this site's data in your browser.
 
 The site also reads a few facts about your device inside your browser, such as the size of the screen, whether you use a touch screen, how much memory and how many processor cores it has, whether it can run WebGPU or WebGL, whether you have asked for reduced motion and the time zone it is set to. They decide how detailed to make the 3D scenes and which city to guess. They stay in your browser.
 
@@ -207,7 +209,7 @@ We keep personal data only for as long as we need it for the purpose we collecte
 
 Cloudflare doesn't publish a fixed retention period for the server logs it keeps when serving a customer's site. Its privacy policy says it keeps personal information for a period that is consistent with its business purposes and then deletes it. We don't download, copy or keep these logs ourselves.
 
-The place saved on the sky map stays on your device for as long as you leave it there. We can't delete it for you, because we never have it, but you can remove it yourself in a second with **Forget my place**.
+The place saved on the sky map, and the pages and lessons you chose to keep, stay on your device for as long as you leave them there. We can't delete them for you, because we never have them, but you can remove them yourself in a second with **Forget my place** and the **Forget everything on this page** button on the [Saved and read](/saved) page.
 
 Emails deleted from our mailbox may remain in Google's backups for a short time before they are permanently removed, in line with Google's data processing terms.
 
@@ -243,7 +245,7 @@ The UK GDPR gives you the following rights over your personal data. Some only ap
 | To withdraw consent | Where we rely on consent, to withdraw it at any time. This doesn't affect anything we did before you withdrew it. We don't currently rely on consent on this site. |
 | To complain | To complain to us, and to the Information Commission (see section 18). |
 
-Most of these rights are about data we hold. For the place saved on your device, you don't need to ask us for anything: **Forget my place** on the sky map, or your browser's own controls, do it immediately.
+Most of these rights are about data we hold. For what is saved on your device (the sky map place, saved pages and read lessons), you don't need to ask us for anything: **Forget my place** on the sky map, the buttons on the [Saved and read](/saved) page, or your browser's own controls, do it immediately.
 
 ## 14. How to use your rights
 
