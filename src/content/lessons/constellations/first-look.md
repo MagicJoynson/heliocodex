@@ -8,7 +8,8 @@ sources:
   - { label: "Linda Hall Library, Frederick de Houtman", url: "https://www.lindahall.org/about/news/scientist-of-the-day/frederick-de-houtman/" }
   - { label: "Ian Ridpath, Star Tales: Hydra", url: "http://www.ianridpath.com/startales/hydra.html" }
   - { label: "Ian Ridpath, Star Tales: Crux", url: "http://www.ianridpath.com/startales/crux.html" }
-  - { label: "Wikipedia, Big Dipper", url: "https://en.wikipedia.org/wiki/Big_Dipper" }
+  - { label: "Richard Hinckley Allen, Star Names: Their Lore and Meaning, Ursa Major (LacusCurtius transcription)", url: "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Topics/astronomy/_Texts/secondary/ALLSTA/Ursa_Major*.html" }
+  - { label: "Space.com, Doorstep Astronomy: See the Big Dipper", url: "https://www.space.com/5323-doorstep-astronomy-big-dipper.html" }
   - { label: "EarthSky, Big and Little Dippers highlight northern sky", url: "https://earthsky.org/tonightpost/favorite-star-patterns/big-and-little-dippers-highlight-northern-sky" }
 ---
 Look at the stars for long enough and you start to see shapes: a hunter, a plough, a cross. People everywhere have done this, and different peoples saw different pictures in the same stars. These join-the-dots pictures are constellations.

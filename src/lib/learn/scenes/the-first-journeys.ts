@@ -48,7 +48,7 @@ const earthrise = photoScene({
 const aldrin = photoScene({
   src: '/img/learn/aldrin-apollo-11.jpg',
   caption: 'A real photograph: Buzz Aldrin on the Moon on 20 July 1969, taken by Neil Armstrong, who is reflected in the visor. Credit: NASA.',
-  say: ['20 July 1969', 'Two and a half hours outside, watched by 600 million people'], zoom: [0.98, 1.12], focus: [0.5, 0.4],
+  say: ['20 July 1969', 'Two and a half hours outside, watched by 650 million people'], zoom: [0.98, 1.12], focus: [0.5, 0.4],
 });
 
 const sites = photoScene({

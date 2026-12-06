@@ -10,7 +10,8 @@ sources:
   - { label: "EurekAlert, Rare gamma-ray flare from a distant star disturbs Earth's daytime ionosphere", url: "https://www.eurekalert.org/news-releases/915499" }
   - { label: "Physics Today, Record gamma-ray flare is attributed to a hypermagnetized neutron star in our galaxy", url: "https://physicstoday.aip.org/news/record-gamma-ray-flare-is-attributed-to-a-hypermagnetized-neutron-star-in-our-galaxy" }
   - { label: "Wikipedia, SGR 1806-20", url: "https://en.wikipedia.org/wiki/SGR_1806%E2%88%9220" }
-  - { label: "Wikipedia, SGR 1900+14", url: "https://en.wikipedia.org/wiki/SGR_1900%2B14" }
+  - { label: "Hurley and others, A giant periodic flare from the soft gamma repeater SGR1900+14 (Nature, 1999)", url: "https://arxiv.org/abs/astro-ph/9811443" }
+  - { label: "UC Berkeley, news release of 14 December 1999 on the ionosphere and SGR 1900+14", url: "https://newsarchive.berkeley.edu/news/media/releases/99legacy/12-14-1999.html" }
   - { label: "NASA JPL, Strange Ring Found Circling Dead Star", url: "https://www.jpl.nasa.gov/news/strange-ring-found-circling-dead-star/" }
   - { label: "NASA Fermi, Fermi Gamma-ray Space Telescope: Exploring the Extreme Universe", url: "https://fermi.gsfc.nasa.gov/science/eteu/grbs/" }
   - { label: "Wikipedia, Gamma-ray burst", url: "https://en.wikipedia.org/wiki/Gamma-ray_burst" }
@@ -21,7 +22,7 @@ sources:
   - { label: "Melott and others, Did a gamma-ray burst initiate the late Ordovician mass extinction?", url: "https://arxiv.org/abs/astro-ph/0309415" }
   - { label: "Fong and others, A decade of short-duration gamma-ray burst broad-band afterglows", url: "https://arxiv.org/abs/1509.02922" }
   - { label: "LHAASO Collaboration, Very high energy gamma-ray emission beyond 10 TeV from GRB 221009A", url: "https://arxiv.org/abs/2310.08845" }
-  - { label: "Wikipedia, GRB 221009A", url: "https://en.wikipedia.org/wiki/GRB_221009A" }
+  - { label: "Hayes and Gallagher, A Significant Sudden Ionospheric Disturbance associated with Gamma-Ray Burst GRB 221009A", url: "https://arxiv.org/abs/2210.15284" }
   - { label: "Burns and others, GRB 221009A, The BOAT", url: "https://arxiv.org/abs/2302.14037" }
   - { label: "Tiengo and others, The power of the rings: the GRB 221009A soft X-ray emission from its dust-scattering halo", url: "https://arxiv.org/abs/2302.11518" }
   - { label: "Blanchard and others, JWST observations of the extraordinary GRB 221009A reveal an ordinary supernova", url: "https://arxiv.org/abs/2308.14197" }

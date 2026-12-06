@@ -27,7 +27,7 @@ About 44 tonnes of this material is estimated to fall on the Earth every day, ne
 
 | When | What happened |
 |---|---|
-| 2013, Chelyabinsk, Russia | A rock about 20 m across burst roughly 30 km up. The blast broke windows across the city and about 1,500 people were hurt, mostly by flying glass. |
+| 2013, Chelyabinsk, Russia | A rock about 20 m across burst roughly 30 km up. The blast broke windows across the city and about 1,600 people were hurt, mostly by flying glass. |
 | 1908, Tunguska, Siberia | An object perhaps 50 m across burst in the air and flattened about 2,000 square kilometres of forest. |
 | About 50,000 years ago, Arizona | An iron meteorite about 50 m across dug Meteor Crater, 1.2 km wide. |
 | 66 million years ago, Mexico | An asteroid about 10 km across made the Chicxulub crater, some 180 km wide. It is the main reason the dinosaurs died out. |

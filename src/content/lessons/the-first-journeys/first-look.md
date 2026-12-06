@@ -7,7 +7,7 @@ sources:
   - { label: "NASA, Welcomes record-setting Artemis II moonfarers back to Earth", url: "https://www.nasa.gov/news-release/nasa-welcomes-record-setting-artemis-ii-moonfarers-back-to-earth/" }
   - { label: "NASA, Apollo 13 mission overview", url: "https://www.nasa.gov/history/apollo-13-mission-overview/" }
   - { label: "ESA, The flight of Vostok 1", url: "https://www.esa.int/About_Us/ESA_history/50_years_of_humans_in_space/The_flight_of_Vostok_1" }
-  - { label: "Wikipedia, Vostok 1", url: "https://en.wikipedia.org/wiki/Vostok_1" }
+  - { label: "NASA History, This New Ocean: A History of Project Mercury (SP-4201), Vostok 1 chapter", url: "https://www.nasa.gov/wp-content/uploads/2023/02/sp-4201.pdf" }
   - { label: "NASA, Apollo 8", url: "https://www.nasa.gov/mission/apollo-8/" }
   - { label: "NASA Apollo Flight Journal, Apollo 8 Day 3: Approaching the Moon", url: "https://apollojournals.org/afj/ap08fj/11day3_black_approach.html" }
   - { label: "NASA Apollo Flight Journal, Apollo 8 Day 4: Final Orbit", url: "https://apollojournals.org/afj/ap08fj/22a-day4_final_orbit.html" }
@@ -19,7 +19,7 @@ sources:
   - { label: "NASA, The decision to go to the Moon (Kennedy, 25 May 1961)", url: "https://www.nasa.gov/history/the-decision-to-go-to-the-moon" }
   - { label: "NASA NSSDC, Apollo Lunar Landings (1969-1972)", url: "https://nssdc.gsfc.nasa.gov/planetary/lunar/apolloland.html" }
   - { label: "NASA History, Apollo Program Summary Report data (SP-4214, appendix 5: crews, launch data, surface activity)", url: "https://www.nasa.gov/wp-content/uploads/static/history/SP-4214/app5.html" }
-  - { label: "Wikipedia, Apollo 11", url: "https://en.wikipedia.org/wiki/Apollo_11" }
+  - { label: "NASA NSSDC, Apollo 11", url: "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo11info.html" }
   - { label: "NASA, Apollo landing site coordinates", url: "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html" }
   - { label: "NASA image library, Earthset from Artemis II (art002e021278)", url: "https://images.nasa.gov/details/art002e021278" }
   - { label: "NASA image library, Harrison Schmitt beside a boulder (AS17-140-21496)", url: "https://images.nasa.gov/details/as17-140-21496" }
@@ -30,7 +30,7 @@ On 12 April 1961 a Soviet air force pilot called Yuri Gagarin sat on top of a ro
 
 Six weeks later the American president, John Kennedy, asked his country to land a man on the Moon before the 1960s were over. In December 1968 three men, Frank Borman, Jim Lovell and Bill Anders, became the first people to leave the Earth behind. Their spacecraft, Apollo 8, took about three days to reach the Moon and circled it ten times over about twenty hours. On Christmas Eve they made a television broadcast in which they read the first ten verses of the Book of Genesis, and it was watched by a very large audience around the world. On the way round they saw this: the Earth coming up over the Moon's edge. Anders took the photograph.
 
-On 20 July 1969 Neil Armstrong and Buzz Aldrin landed on the Moon while Michael Collins circled overhead. About six hours later Armstrong climbed down onto the surface. "That's one small step for a man, one giant leap for mankind." About 600 million people watched on television, a fifth of everyone alive. The two men spent two and a half hours outside, and collected 21.5 kg of lunar rock and soil. They had spent more than 21 hours on the surface before they rejoined Collins, and the crew splashed down in the Pacific on 24 July. This is Aldrin, photographed by Armstrong. Look in the visor and you can see Armstrong taking the picture.
+On 20 July 1969 Neil Armstrong and Buzz Aldrin landed on the Moon while Michael Collins circled overhead. About six hours later Armstrong climbed down onto the surface. "That's one small step for a man, one giant leap for mankind." About 650 million people watched on television, a fifth of everyone alive. The two men spent two and a half hours outside, and collected 21.5 kg of lunar rock and soil. They had spent more than 21 hours on the surface before they rejoined Collins, and the crew splashed down in the Pacific on 24 July. This is Aldrin, photographed by Armstrong. Look in the visor and you can see Armstrong taking the picture.
 
 Five more landings followed. Between July 1969 and December 1972, twelve people walked on the Moon, at the six places marked on this photograph. They brought back 382 kg of rock and soil, which is still being studied. One flight, Apollo 13, never landed. An oxygen tank burst on the way out, and the crew, Jim Lovell, Jack Swigert and Fred Haise, swung round the Moon without landing and only just got home. They splashed down in the South Pacific on 17 April 1970.
 

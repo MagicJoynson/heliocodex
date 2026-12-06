@@ -2,7 +2,13 @@
 sources:
   - { label: "NASA LAMBDA, Cosmic Microwave Background (CMB)", url: "https://lambda.gsfc.nasa.gov/education/graphic_history/microwaves.html" }
   - { label: "Physics Today, Half of Nobel Prize in Physics honors exoplanet trailblazers", url: "https://physicstoday.aip.org/news/half-of-nobel-prize-in-physics-honors-exoplanet-trailblazers" }
-  - { label: "Wikipedia, Redshift", url: "https://en.wikipedia.org/wiki/Redshift" }
+  - { label: "NASA, Imagine the Universe! Dictionary (redshift, cosmological redshift, z)", url: "https://imagine.gsfc.nasa.gov/resources/dictionary.html" }
+  - { label: "NASA Science, Hubble Cosmological Redshift", url: "https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-cosmological-redshift/" }
+  - { label: "ESA, Planck and the cosmic microwave background", url: "https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_and_the_cosmic_microwave_background" }
+  - { label: "OpenStax, Astronomy 2e, 5.6 The Doppler Effect", url: "https://openstax.org/books/astronomy-2e/pages/5-6-the-doppler-effect" }
+  - { label: "OpenStax, Astronomy 2e, 21.4 Planets beyond the Solar System: Search and Discovery", url: "https://openstax.org/books/astronomy-2e/pages/21-4-planets-beyond-the-solar-system-search-and-discovery" }
+  - { label: "OpenStax, Astronomy 2e, 18.2 Measuring Stellar Masses", url: "https://openstax.org/books/astronomy-2e/pages/18-2-measuring-stellar-masses" }
+  - { label: "OpenStax, Astronomy 2e, 26.3 Properties of Galaxies", url: "https://openstax.org/books/astronomy-2e/pages/26-3-properties-of-galaxies" }
   - { label: "Wikipedia, Doppler effect", url: "https://en.wikipedia.org/wiki/Doppler_effect" }
   - { label: "Physics Today, The fall and rise of the Doppler effect", url: "https://physicstoday.aip.org/features/the-fall-and-rise-of-the-doppler-effect" }
   - { label: "Way, Origins of the Expanding Universe: V. M. Slipher and the discovery of the expansion (arXiv:1212.5499)", url: "https://arxiv.org/abs/1212.5499" }
@@ -14,6 +20,7 @@ sources:
   - { label: "Fixsen, The temperature of the cosmic microwave background (arXiv:0911.1955)", url: "https://arxiv.org/abs/0911.1955" }
   - { label: "Planck Collaboration, Planck 2018 results VI: cosmological parameters (arXiv:1807.06209)", url: "https://arxiv.org/abs/1807.06209" }
   - { label: "Will, The confrontation between general relativity and experiment (Living Reviews in Relativity, arXiv:gr-qc/0103036)", url: "https://arxiv.org/abs/gr-qc/0103036" }
+  - { label: "Okun, Selivanov and Telegdi, On the interpretation of the redshift in a static gravitational field (Am. J. Phys. 68, 115; arXiv:physics/9907017)", url: "https://arxiv.org/abs/physics/9907017" }
   - { label: "Wikipedia, Pound-Rebka experiment", url: "https://en.wikipedia.org/wiki/Pound%E2%80%93Rebka_experiment" }
 lastChecked: 2026-11-12
 ---

@@ -4,7 +4,7 @@ sources:
   - { label: "NASA History, Sputnik and the Dawn of the Space Age", url: "https://www.nasa.gov/history/sputnik/index.html" }
   - { label: "Russian Space Web, Sputnik's mission", url: "http://www.russianspaceweb.com/sputnik_mission.html" }
   - { label: "ESA, The flight of Vostok 1", url: "https://www.esa.int/About_Us/ESA_history/50_years_of_humans_in_space/The_flight_of_Vostok_1" }
-  - { label: "Wikipedia, Vostok 1", url: "https://en.wikipedia.org/wiki/Vostok_1" }
+  - { label: "NASA History, This New Ocean: A History of Project Mercury (SP-4201), Vostok 1 chapter", url: "https://www.nasa.gov/wp-content/uploads/2023/02/sp-4201.pdf" }
   - { label: "NASA, The Apollo Program", url: "https://www.nasa.gov/the-apollo-program/" }
   - { label: "NASA Astromaterials, Apollo lunar sample collection", url: "https://curator.jsc.nasa.gov/lunar/" }
   - { label: "NASA, Apollo 11 mission overview", url: "https://www.nasa.gov/history/apollo-11-mission-overview/" }
@@ -21,7 +21,7 @@ sources:
   - { label: "The Planetary Society, Chandrayaan-3", url: "https://planetary.org/space-missions/chandrayaan-3" }
   - { label: "JAXA, SLIM press release, 20 January 2024", url: "https://global.jaxa.jp/press/2024/01/20240120-1_e.html" }
   - { label: "NASA, Intuitive Machines Odysseus landing", url: "https://www.nasa.gov/news-release/nasa-tech-contributes-to-soft-moon-landing-agency-science-underway" }
-  - { label: "Wikipedia, Apollo 11", url: "https://en.wikipedia.org/wiki/Apollo_11" }
+  - { label: "NASA NSSDC, Apollo 11", url: "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo11info.html" }
   - { label: "NASA, Apollo landing site coordinates", url: "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html" }
   - { label: "NASA image library, Earthset from Artemis II (art002e021278)", url: "https://images.nasa.gov/details/art002e021278" }
   - { label: "NASA image library, Harrison Schmitt beside a boulder (AS17-140-21496)", url: "https://images.nasa.gov/details/as17-140-21496" }
