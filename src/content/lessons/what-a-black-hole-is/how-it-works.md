@@ -31,7 +31,7 @@ What it shows is M87\*, a black hole of 6.5 billion Suns, 55 million light years
 | A star of 10 Suns | 59 km | A marathon and a half |
 | The black hole at the centre of our galaxy (4.3 million Suns) | 25 million km | 18 Suns side by side |
 | M87\*, the one in the photograph (6.5 billion Suns) | 38 billion km | Four times the width of Neptune's orbit |
-| One of the heaviest known (66 billion Suns) | 390 billion km | 43 times the width of Neptune's orbit |
+| One of the heaviest estimated (66 billion Suns; the figure varies between studies) | 390 billion km | 43 times the width of Neptune's orbit |
 
 Nothing is going to crush the Earth or the Sun like this. Nature has only a few ways of doing it.
 
