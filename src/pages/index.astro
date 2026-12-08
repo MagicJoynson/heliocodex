@@ -99,11 +99,11 @@ const ways: { name: string; text: string; href: string }[] = [
       <h2 id="look-h">Look at these.</h2>
       <div class="look-grid">
         {looks.map((l) => (
-          <a class="lk" href={`/deep-sky/${l.id}`}>
+          <figure class="lkf"><a class="lk" href={`/deep-sky/${l.id}`}>
             <img src={l.src} alt={l.alt} loading="lazy" decoding="async" />
-            <span class="lk-c">{l.credit}</span>
             <span class="lk-t"><span class="lk-k">{l.kind.length <= 28 ? l.kind : 'Nebula'}{l.dist && ` · ${l.dist}`}</span><b>{l.name}</b><span class="lk-l">{l.lead}</span></span>
           </a>
+          <figcaption class="cr">{l.credit}</figcaption></figure>
         ))}
       </div>
       <p class="credits"><a href="/deep-sky">All the galaxies and nebulae</a></p>
@@ -260,9 +260,11 @@ const ways: { name: string; text: string; href: string }[] = [
   }
 
   /* look at these: one tall picture and two shorter, each a real object with its own page */
-  .look-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); grid-template-rows: repeat(2, clamp(210px, 20vw, 290px)); gap: 6px; margin-top: 2rem; }
+  .look-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 6px; margin-top: 2rem; }
   .lk { position: relative; overflow: hidden; display: block; color: var(--ink); text-decoration: none; background: #0b0c12; }
-  .lk:first-child { grid-row: span 2; }
+  .lkf { margin: 0; display: flex; flex-direction: column; min-width: 0; }
+  .lkf:first-child { grid-row: span 2; }
+  .lkf .lk { flex: 1; min-height: clamp(210px, 20vw, 290px); }
   .lk img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
   .lk::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(7,8,13,.94) 0%, rgba(7,8,13,.35) 40%, rgba(7,8,13,0) 62%); }
   .lk-t { position: absolute; z-index: 2; left: 18px; right: 14px; bottom: 14px; display: grid; gap: .25rem; }
@@ -272,8 +274,9 @@ const ways: { name: string; text: string; href: string }[] = [
   .lk:hover img, .lk:focus-visible img { transform: scale(1.03); }
   .lk:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
   @media (max-width: 760px) {
-    .look-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: 300px 230px 230px; }
-    .lk:first-child { grid-row: auto; }
+    .look-grid { grid-template-columns: minmax(0, 1fr); }
+    .lkf:first-child { grid-row: auto; }
+    .lkf .lk { min-height: 260px; }
   }
 
   /* four ways in: plain rows, no cards */
