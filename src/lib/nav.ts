@@ -4,6 +4,7 @@ export type Group = 'explore' | 'universe' | 'sky' | 'learn' | 'ref';
 export interface Section { href: string; label: string; about: string; group: Group; match: (path: string) => boolean; outline?: boolean }
 const PLANETS = /^\/(sun|mercury|venus|earth|mars|jupiter|saturn|uranus|neptune)$/;
 export const sections: Section[] = [
+  { href: '/universe', group: 'universe', label: 'Near to far', about: 'The universe in three steps, from a planet to a galaxy', match: (p) => p === '/universe' },
   { href: '/worlds', group: 'universe', label: 'The Solar System', about: 'Every planet, moon and small world, by distance from the Sun', match: (p) => (p.startsWith('/worlds') && !p.startsWith('/worlds/catalogue')) || PLANETS.test(p) },
   { href: '/worlds/catalogue', group: 'universe', label: 'Catalogue of worlds', about: 'Every world in one table: filter by kind, size, orbit and when it was found', match: (p) => p.startsWith('/worlds/catalogue') },
   { href: '/explore', group: 'explore', label: 'Explore in 3D', about: 'The Sun and its worlds at their true size and distance', match: (p) => p.startsWith('/explore') },

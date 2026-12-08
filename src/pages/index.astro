@@ -32,17 +32,17 @@ import { DEEP_SKY } from '../data/deep-sky';
 const earth = portraits.find((p) => p.slug === 'earth')!;
 const jupiter = portraits.find((p) => p.slug === 'jupiter')!;
 const reach: { name: string; size: string; go: string; page?: string; pageLabel?: string; src: string; alt: string; credit: string; pos?: string }[] = [
-  { name: 'The Earth', size: '12,742 km across', go: 'earth', page: '/earth', pageLabel: 'Read about it', src: earth.src, alt: earth.alt, credit: `The Earth, ${plainCredit(earth.credit)}`, pos: '50% 50%' },
-  { name: 'The Solar System', size: 'Neptune is 4.5 billion km from the Sun', go: 'solar-system', page: '/worlds', pageLabel: 'Every world', src: jupiter.src, alt: jupiter.alt, credit: `Jupiter, ${plainCredit(jupiter.credit)}`, pos: '50% 50%' },
-  { name: 'The nearest stars', size: 'Proxima Centauri is 4.25 light years away', go: 'neighbourhood', page: '/stars', pageLabel: 'The stars', src: '/img/learn/proxima-centauri-hubble.jpg', alt: 'A single bright star with four thin spikes of light, among a few faint stars.', credit: 'Proxima Centauri, ESA/Hubble and NASA, CC BY 4.0', pos: '50% 50%' },
-  { name: 'The Milky Way', size: 'About 100,000 light years across', go: 'milky-way', page: '/atlas/galaxies', pageLabel: 'Galaxies', src: '/img/learn/milky-way-panorama-eso.jpg', alt: 'The whole sky pieced together, with the Milky Way as a bright band across the middle.', credit: 'The Milky Way, ESO/S. Brunier, CC BY 4.0', pos: '50% 50%' },
-  { name: 'The universe we can see', size: 'About 93 billion light years across', go: 'cosmic-web', src: '/img/learn/hubble-ultra-deep-field.jpg', alt: 'A black sky crowded with small galaxies of many shapes and colours.', credit: 'The Hubble Ultra Deep Field, NASA, ESA, S. Beckwith (STScI) and the HUDF Team, CC BY 4.0', pos: '50% 50%' },
+  { name: 'The Earth', size: '12,742 km across', go: 'earth', page: '/earth', pageLabel: 'Read', src: earth.src, alt: earth.alt, credit: `Apollo 17 crew, ${plainCredit(earth.credit)}`, pos: '50% 50%' },
+  { name: 'The Solar System', size: 'Neptune is 4.5 billion km from the Sun', go: 'solar-system', page: '/worlds', pageLabel: 'Every world', src: jupiter.src, alt: jupiter.alt, credit: `Jupiter: ${plainCredit(jupiter.credit)}`, pos: '50% 50%' },
+  { name: 'The nearest stars', size: 'Proxima Centauri is 4.25 light years away', go: 'neighbourhood', page: '/stars', pageLabel: 'The stars', src: '/img/learn/proxima-centauri-hubble.jpg', alt: 'A single bright star with four thin spikes of light, among a few faint stars.', credit: 'ESA/Hubble and NASA, CC BY 4.0', pos: '50% 50%' },
+  { name: 'The Milky Way', size: 'About 100,000 light years across', go: 'milky-way', page: '/atlas/galaxies', pageLabel: 'Galaxies', src: '/img/learn/milky-way-panorama-eso.jpg', alt: 'The whole sky pieced together, with the Milky Way as a bright band across the middle.', credit: 'ESO/S. Brunier, CC BY 4.0', pos: '50% 50%' },
+  { name: 'The universe we can see', size: 'About 93 billion light years across', go: 'cosmic-web', src: '/img/learn/hubble-ultra-deep-field.jpg', alt: 'A black sky crowded with small galaxies of many shapes and colours.', credit: 'NASA, ESA, S. Beckwith (STScI) and the HUDF Team, CC BY 4.0', pos: '50% 50%' },
 ];
 // three real objects beyond the Solar System, from the deep-sky pages (their own picture, credit and distance)
 const lookIds = ['whirlpool-galaxy', 'crab-nebula', 'pillars-of-creation'];
 const looks = lookIds.map((id) => DEEP_SKY.find((d) => d.id === id)).filter((d): d is NonNullable<typeof d> => !!d).map((d) => {
   const dist = d.cells.find((c) => c.key === 'distance');
-  return { id: d.id, name: d.name, kind: d.kind, dist: dist ? `${dist.value} ${dist.unit ?? ''}`.trim() : '', lead: d.lead, src: d.photo.src, alt: d.photo.alt, credit: `${d.name}, ${plainCredit(d.photo.caption)}` };
+  return { id: d.id, name: d.name, kind: d.kind, dist: dist ? `${dist.value} ${dist.unit ?? ''}`.trim() : '', lead: d.lead, src: d.photo.src, alt: d.photo.alt, credit: plainCredit(d.photo.caption) + (/colours chosen/.test(d.photo.caption) ? '; colours chosen' : '') };
 });
 const orion = DEEP_SKY.find((d) => d.id === 'orion-nebula')!;
 const ways: { name: string; text: string; href: string }[] = [
@@ -69,7 +69,7 @@ const ways: { name: string; text: string; href: string }[] = [
       <p class="win-lede">Real photographs, real measurements, and a model you can fly through.</p>
       <p class="win-cta"><a class="win-enter" href="/explore?enter=1">Enter the universe</a><a class="win-alt" href="/explore?tour=1">Take the guided tour in 3D</a></p>
     </div>
-    <p class="win-cap"><b>The Orion Nebula</b>, about 1,300 light years away. NASA, ESA, M. Robberto (Space Telescope Science Institute/ESA) and the Hubble Space Telescope Orion Treasury Project Team, CC BY 4.0. <a href={`/deep-sky/${orion.id}`}>Read about it</a></p>
+    <p class="win-cap"><b>The Orion Nebula</b>, about 1,300 light years away. NASA, ESA, M. Robberto (Space Telescope Science Institute/ESA) and the Hubble Space Telescope Orion Treasury Project Team, CC BY 4.0, cropped. <a href={`/deep-sky/${orion.id}`}>Read about it</a></p>
   </section>
 
   <Tonight />
@@ -86,10 +86,10 @@ const ways: { name: string; text: string; href: string }[] = [
               <span class="rp-t"><span class="rp-fig">{r.size}</span><b>{r.name}</b></span>
             </a>
             {r.page && <a class="rp-more" href={r.page}>{r.pageLabel}</a>}
+            <p class="cr">{r.credit}</p>
           </li>
         ))}
       </ol>
-      <p class="credits">Pictures: {reach.map((r) => r.credit).join('; ')}.</p>
     </div>
   </section>
 
@@ -101,11 +101,12 @@ const ways: { name: string; text: string; href: string }[] = [
         {looks.map((l) => (
           <a class="lk" href={`/deep-sky/${l.id}`}>
             <img src={l.src} alt={l.alt} loading="lazy" decoding="async" />
+            <span class="lk-c">{l.credit}</span>
             <span class="lk-t"><span class="lk-k">{l.kind.length <= 28 ? l.kind : 'Nebula'}{l.dist && ` · ${l.dist}`}</span><b>{l.name}</b><span class="lk-l">{l.lead}</span></span>
           </a>
         ))}
       </div>
-      <p class="credits">Pictures: {looks.map((l) => l.credit).join('; ')}. <a href="/deep-sky">All the galaxies and nebulae</a></p>
+      <p class="credits"><a href="/deep-sky">All the galaxies and nebulae</a></p>
     </div>
   </section>
 
@@ -197,7 +198,7 @@ const ways: { name: string; text: string; href: string }[] = [
   .win-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
   .win::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,8,13,.82) 0%, rgba(7,8,13,.5) 38%, rgba(7,8,13,0) 66%), linear-gradient(0deg, rgba(7,8,13,.9) 0%, rgba(7,8,13,0) 42%); }
   .win-text { position: relative; z-index: 2; padding: 0 var(--edge) clamp(76px, 12vh, 120px); max-width: calc(46rem + var(--edge)); }
-  .win-k { font: 400 .8125rem/1.4 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: #ffd9a0; margin: 0 0 .9rem; }
+  .win-k { font: 400 .8125rem/1.4 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: #ffd9a0; margin: 0 0 .9rem; text-shadow: 0 1px 8px rgba(7,8,13,.9), 0 0 2px rgba(7,8,13,.9); }
   .win h1 { font: 350 clamp(2.3rem, 4.6vw, 4.1rem)/1.06 'Fraunces Variable', Georgia, serif; letter-spacing: -.02em; margin: 0; max-width: 15ch; text-wrap: balance; color: #f4efe4; }
   .win h1 em { font-style: italic; color: #ffcf8a; }
   .win-lede { font: 400 1.15rem/1.5 var(--serif); color: #f0ebe0; margin: 1.1rem 0 0; max-width: 28rem; }
@@ -234,8 +235,13 @@ const ways: { name: string; text: string; href: string }[] = [
   .credits a { color: var(--accent); }
 
   /* how far will you go: five photographs, each a step further out; the rows grow as they go */
-  .reach-row { list-style: none; margin: 2rem 0 0; padding: 0; display: flex; gap: 6px; height: clamp(300px, 30vw, 420px); }
-  .reach-row li { position: relative; overflow: hidden; flex: 1 1 0; min-width: 0; }
+  .reach-row { list-style: none; margin: 2rem 0 0; padding: 0; display: flex; gap: 6px; align-items: flex-start; }
+  /* each step out gets a wider picture than the last */
+  .reach-row li { position: relative; flex: 1 1 0; min-width: 0; }
+  .reach-row li:nth-child(2) { flex-grow: 1.2; } .reach-row li:nth-child(3) { flex-grow: 1.45; } .reach-row li:nth-child(4) { flex-grow: 1.8; } .reach-row li:nth-child(5) { flex-grow: 2.3; }
+  .reach-row .rp { position: relative; height: clamp(300px, 30vw, 420px); overflow: hidden; }
+  .cr { margin: .45rem 0 0; font: 300 .8125rem/1.4 var(--serif); color: var(--ink-faint); }
+  .lk-c { position: absolute; z-index: 2; top: 10px; left: 10px; right: 10px; width: fit-content; max-width: calc(100% - 20px); padding: 4px 8px; font: 400 .8125rem/1.35 var(--serif); color: #e6e0d4; background: rgba(7,8,13,.72); }
   
   .rp { position: absolute; inset: 0; display: block; color: var(--ink); text-decoration: none; }
   .rp img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
@@ -248,8 +254,9 @@ const ways: { name: string; text: string; href: string }[] = [
   .rp-more { position: absolute; z-index: 3; top: 10px; right: 10px; padding: 6px 11px; font: 400 .8125rem/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #ffd9a0; background: rgba(7,8,13,.7); border: 1px solid rgba(255,179,71,.5); border-radius: 999px; text-decoration: none; }
   .rp-more:hover, .rp-more:focus-visible { background: rgba(255,179,71,.2); }
   @media (max-width: 860px) {
-    .reach-row { flex-direction: column; height: auto; }
-    .reach-row li { flex: none !important; height: 190px; }
+    .reach-row { overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .5rem; }
+    .reach-row li { flex: 0 0 78% !important; scroll-snap-align: start; }
+    .reach-row .rp { height: 260px; }
   }
 
   /* look at these: one tall picture and two shorter, each a real object with its own page */
