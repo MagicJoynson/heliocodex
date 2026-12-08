@@ -1,0 +1,60 @@
+---
+// The Universe: every part of the site that is about a place, in order of distance, each with a real picture and the one sentence that says what is there.
+// Only parts that are written appear. Everything here is a link to a page that exists.
+import Reading from '../layouts/Reading.astro';
+import { portraits } from '../lib/portraits';
+import { DEEP_SKY } from '../data/deep-sky';
+const plainCredit = (c: string) => c.replace(/<[^>]+>/g, '').replace(/^[\s\S]*?Credit:\s*/, '').replace(/\.$/, '').trim();
+const jupiter = portraits.find((p) => p.slug === 'jupiter')!;
+const whirl = DEEP_SKY.find((d) => d.id === 'whirlpool-galaxy')!;
+const parts: { name: string; scale: string; text: string; src: string; alt: string; credit: string; links: [string, string][] }[] = [
+  { name: 'The Solar System', scale: 'Out to Neptune, 4.5 billion km from the Sun', text: 'The Sun, the eight planets and their moons, with the small worlds between and beyond, each on a page of its own.', src: jupiter.src, alt: jupiter.alt, credit: `Jupiter, ${plainCredit(jupiter.credit)}`, links: [['Every world, by distance', '/worlds'], ['Catalogue of worlds', '/worlds/catalogue'], ['Fly it in 3D', '/explore?go=solar-system']] },
+  { name: 'Stars', scale: 'From the Sun to stars thousands of light years away', text: 'Every star you can see with the eye, and many you cannot, with how far, how bright and how hot each one is.', src: '/img/learn/proxima-centauri-hubble.jpg', alt: 'A single bright star with four thin spikes of light, among a few faint stars.', credit: 'Proxima Centauri, ESA/Hubble and NASA, CC BY 4.0', links: [['Meet a star', '/stars'], ['Compare two stars', '/stars/compare'], ['Fly to the nearest stars', '/explore?go=neighbourhood']] },
+  { name: 'Galaxies and nebulae', scale: 'From the Milky Way out to other galaxies', text: 'One page for each famous object beyond the stars: its distance, size and kind, a real photograph, and where each figure comes from.', src: whirl.photo.src, alt: whirl.photo.alt, credit: `${whirl.name}, ${plainCredit(whirl.photo.caption)}`, links: [['All the galaxies and nebulae', '/deep-sky'], ['Messier catalogue', '/deep-sky/messier'], ['Charts of the galaxies', '/atlas/galaxies']] },
+];
+---
+<Reading title="The Universe" path="/universe" description="Every place on Heliocodex in order of distance: the Solar System, the stars, and the galaxies and nebulae beyond, each with real photographs and measured figures.">
+  <header class="reading-head">
+    <p class="label">Universe</p>
+    <h1>Near to far</h1>
+    <p class="lead">Everything here is a place, in order of distance. Start with your own neighbourhood, or fly out to the oldest light there is.</p>
+    <p class="u-go"><a class="u-btn" href="/explore?enter=1">Enter the universe in 3D</a></p>
+  </header>
+  <ol class="u-list">
+    {parts.map((p) => (
+      <li class="u-part">
+        <img src={p.src} alt={p.alt} loading="lazy" decoding="async" />
+        <div class="u-t">
+          <p class="u-scale">{p.scale}</p>
+          <h2>{p.name}</h2>
+          <p class="u-text">{p.text}</p>
+          <p class="u-links">{p.links.map(([l, h]) => <a href={h}>{l}</a>)}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <p class="u-credit">Pictures: {parts.map((p) => p.credit).join('; ')}.</p>
+  <section class="u-more">
+    <h2>How we know</h2>
+    <p><a href="/spacecraft">Spacecraft</a>, <a href="/telescopes">telescopes</a> and <a href="/history">the moments astronomers found something out</a>.</p>
+  </section>
+</Reading>
+
+<style>
+  .u-go { margin: 1.4rem 0 0; }
+  .u-btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; border-radius: 999px; font: 500 .9rem/1 var(--sans); text-decoration: none; background: var(--accent); color: #1a1205; }
+  .u-btn:hover { background: #ffc673; }
+  .u-list { list-style: none; margin: 2.4rem 0 0; padding: 0; display: grid; gap: 3rem; }
+  .u-part { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2rem 3rem; align-items: center; }
+  .u-part:nth-child(even) img { order: 2; }
+  .u-part img { width: 100%; height: clamp(240px, 28vw, 380px); object-fit: cover; display: block; background: #000; }
+  .u-scale { font: 400 .8125rem/1.4 var(--mono); letter-spacing: .06em; color: var(--accent); margin: 0 0 .4rem; }
+  .u-t h2 { font: 350 clamp(1.7rem, 3vw, 2.4rem)/1.1 'Fraunces Variable', Georgia, serif; margin: 0 0 .6rem; }
+  .u-text { font: 400 1.08rem/1.55 var(--serif); color: var(--ink-soft); margin: 0 0 1rem; max-width: 30rem; }
+  .u-links { display: flex; flex-wrap: wrap; gap: .2rem 1.4rem; margin: 0; }
+  .u-links a { display: inline-flex; align-items: center; min-height: 44px; font: 400 .8125rem/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
+  .u-links a:hover, .u-links a:focus-visible { border-bottom-color: var(--accent); }
+  .u-credit { margin: 2rem 0 0; font: 300 .875rem/1.5 var(--serif); color: var(--ink-faint); }
+  .u-more { margin-top: 3rem; }
+  @media (max-width: 760px) { .u-part { grid-template-columns: minmax(0, 1fr); } .u-part:nth-child(even) img { order: 0; } }
+</style>
