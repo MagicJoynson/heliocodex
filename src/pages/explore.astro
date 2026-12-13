@@ -1359,10 +1359,10 @@ import { groups } from '../lib/nav';
       .centre svg { display: block; width: 100%; height: 100%; fill: none; stroke: rgba(236,231,220,.7); stroke-width: 1; stroke-linecap: round; }
       body.arrived.free .centre { opacity: .38; }
       body.no-centre .centre, body.tripping .centre, body.ui-hidden .centre, body.help-open .centre { opacity: 0; }
-      .clock { position: fixed; z-index: 14; left: var(--gut); bottom: calc(var(--bot) + 6px); margin: 0; display: none; gap: 2px 14px; flex-wrap: wrap; font: 400 .8125rem/1.4 var(--mono); letter-spacing: .05em; color: var(--soft); text-shadow: 0 0 8px rgba(0,0,0,.9); pointer-events: none; }
+      .clock { position: fixed; z-index: 14; left: 50%; transform: translateX(-50%); bottom: calc(var(--bot) + 14px); margin: 0; display: none; gap: 2px 14px; flex-wrap: nowrap; white-space: nowrap; font: 400 .8125rem/1.4 var(--mono); letter-spacing: .05em; color: var(--soft); text-shadow: 0 0 8px rgba(0,0,0,.9); pointer-events: none; }
       body.in .clock { display: flex; }
       .clock.live #clock-mode { color: var(--warm); }
-      @media (max-width: 760px) { .clock { bottom: calc(var(--bot) + 210px); flex-direction: column; } }
+      @media (max-width: 1100px) { .clock { display: none !important; } } /* the Time button carries the date on small screens, where there is no room for a second readout */
       .hint { position: fixed; z-index: 15; left: 50%; bottom: calc(var(--bot) + 66px); transform: translateX(-50%); margin: 0; padding: 10px 16px; width: max-content; max-width: min(44rem, calc(100vw - 2 * var(--gut))); text-align: center; font: 300 1rem/1.4 var(--serif); color: var(--ink); background: var(--glass); border: 1px solid var(--line); border-radius: 14px; opacity: 0; pointer-events: none; transition: opacity .8s ease; }
 
       .crumbs { position: fixed; z-index: 19; left: var(--gut); top: calc(var(--top) + 112px); max-width: calc(100vw - 2 * var(--gut)); opacity: 0; pointer-events: none; transition: opacity .8s ease .4s; }
