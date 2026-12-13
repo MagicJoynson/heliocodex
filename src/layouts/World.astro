@@ -368,13 +368,15 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
       .beat:first-child { min-height: 100svh; align-content: end; padding-bottom: 12svh; }
       .beat.last { min-height: 100svh; align-content: end; padding-bottom: 12svh; padding-top: 22svh; }
       .copy { max-width: 31rem; position: relative; }
-      /* a soft pool of shade behind copy that sits over bright sky */
-      .ground .copy::before, .sky .copy::before { content: ''; position: absolute; inset: -12% -18%; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, var(--scrim, rgba(0,0,0,.3)), transparent); }
+      /* a soft pool of shade behind every block of copy, so it reads over bright sky, cloud or sea (the text only, never a card) */
+      .beat:not(:first-of-type) .copy::before { content: ''; position: absolute; inset: -14% -20%; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgba(3,6,12,.76) 0%, rgba(3,6,12,.6) 64%, transparent), radial-gradient(closest-side, var(--scrim, rgba(0,0,0,.3)), transparent); }
+      .ground .copy::before { background: radial-gradient(closest-side, rgba(3,6,12,.84) 0%, rgba(3,6,12,.68) 66%, transparent), radial-gradient(closest-side, var(--scrim, rgba(0,0,0,.3)), transparent) !important; }
+      .beat:not(:first-of-type) .copy { isolation: isolate; }
       .beat.wide .copy { max-width: 36rem; }
       h1, h2 { font-family: var(--display); font-weight: 400; margin: 0 0 .5em; line-height: 1.04; text-wrap: balance; }
       .copy p { margin: 0 0 1em; color: var(--ink); text-shadow: var(--tshadow); text-wrap: pretty; }
       .kicker { font: 400 .8rem/1.2 var(--mono) !important; letter-spacing: .1em; text-transform: uppercase; color: var(--accent) !important; margin-bottom: 1.2em !important; }
-      .aside { font-size: .84em; color: var(--ink-faint) !important; }
+      .aside { font-size: .875em; color: var(--ink) !important; text-shadow: 0 0 6px rgba(3,6,12,.95), 0 0 16px rgba(3,6,12,.9); }
       .figure-caption, figcaption { font: 400 .74rem/1.5 var(--mono); letter-spacing: .03em; color: var(--ink-soft); margin-top: 8px; max-width: 46em; text-shadow: 0 1px 10px rgba(10,5,4,.8); }
       .numbers { margin: 0 0 1.6em; display: grid; max-width: 29rem; }
       .numbers div { display: flex; align-items: baseline; gap: 8px; padding: .32em 0; }

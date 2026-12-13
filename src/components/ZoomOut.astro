@@ -1,0 +1,147 @@
+---
+/**
+ * The home page's opening: a scroll-driven zoom out from the Earth to the edge of what can be seen.
+ * Six pictures, each one wider than the last. A readout in mono shows how wide the view is, worked out
+ * between the stop figures on a log scale. Without script, or with reduced motion, the Earth stays put and
+ * the "Start at home" row below carries the same steps.
+ */
+import facts from '../data/facts.json';
+const au = Object.values(facts.planets as unknown as Record<string, { elements: { a_au: number } }>).map((p) => p.elements.a_au);
+const KM_PER_AU = 149597870.7;
+const neptuneOrbit = Math.max(...au) * 2 * KM_PER_AU; // width of Neptune's orbit, km
+const maxA = Math.max(...au);
+// each stop: what is in view, how wide the view is (km), the picture and its credit
+const LY = 9.4607e12;
+const plates = [
+  { id: 'earth', name: 'The Earth', km: 12742, src: '/img/bodies/earth.jpg', w: 900, h: 900, alt: 'The whole Earth, with Africa, the white ice of Antarctica and swirls of cloud over blue sea.', credit: 'Apollo 17 crew, NASA', kind: 'disc' },
+  { id: 'sun', name: 'The Sun', km: 1391400, src: '/img/bodies/sun-sdo.jpg', w: 1600, h: 1523, alt: 'The Sun as a glowing orange-red ball, finely mottled, with brighter patches where loops of magnetic field rise above the surface.', credit: 'NASA/SDO, colour chosen', kind: 'disc' },
+  { id: 'system', name: 'The Solar System', km: neptuneOrbit, kind: 'orbits', credit: 'Orbits drawn from JPL elements' },
+  { id: 'stars', name: 'The nearest stars', km: 9 * LY, src: '/img/learn/proxima-centauri-hubble.jpg', w: 0, h: 0, alt: 'A single bright star with four thin spikes of light, among a few faint stars.', credit: 'ESA/Hubble and NASA, CC BY 4.0', kind: 'photo' },
+  { id: 'galaxy', name: 'The Milky Way', km: 1e5 * LY, src: '/img/learn/milky-way-panorama-eso.jpg', w: 0, h: 0, alt: 'The whole sky pieced together, with the Milky Way as a bright band across the middle.', credit: 'ESO/S. Brunier, CC BY 4.0', kind: 'photo' },
+  { id: 'universe', name: 'The universe we can see', km: 9.3e10 * LY, src: '/img/learn/hubble-ultra-deep-field.jpg', w: 0, h: 0, alt: 'A black sky crowded with small galaxies of many shapes and colours.', credit: 'NASA, ESA, S. Beckwith (STScI) and the HUDF Team, CC BY 4.0', kind: 'photo' },
+];
+// the orbit drawing: radii to one linear scale, Neptune's at 44 of a 100-unit half-width
+const orbitR = Object.entries(facts.planets as unknown as Record<string, { elements: { a_au: number } }>).map(([k, p]) => ({ k, r: (p.elements.a_au / maxA) * 44 }));
+---
+<section class="zoom" aria-labelledby="zoom-h" data-plates={JSON.stringify(plates.map((p) => ({ id: p.id, name: p.name, km: p.km, credit: p.credit })))}>
+  <div class="zoom-stage">
+    <div class="zoom-plates" aria-hidden="false">
+      {plates.map((p, i) => (
+        <figure class={`zp zp-${p.kind}`} data-i={i} style={i === 0 ? '' : 'opacity:0'}>
+          {p.kind === 'orbits' ? (
+            <svg viewBox="-50 -50 100 100" role="img" aria-label="The eight planets' orbits drawn to one scale, with the Sun at the middle and Neptune's orbit outermost." preserveAspectRatio="xMidYMid meet">
+              {orbitR.map((o) => <circle cx="0" cy="0" r={o.r.toFixed(3)} fill="none" stroke="#ffb347" stroke-opacity=".9" vector-effect="non-scaling-stroke" style="stroke-width:1.5px" />)}
+              <circle cx="0" cy="0" r=".7" fill="#ffd18a" />
+            </svg>
+          ) : p.kind === 'photo' ? (
+            <img src={p.src} alt={p.alt} decoding="async" loading="lazy" />
+          ) : (
+            <img src={p.src} alt={p.alt} width={p.w} height={p.h} decoding="async" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} />
+          )}
+        </figure>
+      ))}
+    </div>
+    <div class="zoom-shade" aria-hidden="true"></div>
+    <div class="zoom-text">
+      <h1 id="zoom-h">Everything up there, measured.</h1>
+      <p class="zoom-cta"><a class="zoom-enter" href="/explore">Enter the universe</a></p>
+    </div>
+    <p class="zoom-gauge" aria-hidden="true"><span class="zg-label" id="zg-name">The Earth</span><span class="zg-val" id="zg-val">12,742 km across</span></p>
+    <p class="zoom-hint" id="zoom-hint">Scroll to move out</p>
+    <p class="zoom-credit" id="zg-credit"></p>
+  </div>
+  <noscript><p class="zoom-ns">The Earth, 12,742 km across. Photograph: Apollo 17 crew, NASA.</p></noscript>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.zoom');
+  if (root) {
+    const meta: { id: string; name: string; km: number; credit: string }[] = JSON.parse(root.dataset.plates!);
+    const els = Array.from(root.querySelectorAll<HTMLElement>('.zp'));
+    const name = document.getElementById('zg-name')!;
+    const val = document.getElementById('zg-val')!;
+    const credit = document.getElementById('zg-credit')!;
+    const hint = document.getElementById('zoom-hint')!;
+    const LY = 9.4607e12;
+    const logs = meta.map((m) => Math.log10(m.km));
+    const fmt = (km: number) => {
+      const n = (x: number, d = 0) => x.toLocaleString('en-GB', { maximumFractionDigits: d });
+      const sig = (x: number) => (x >= 100 ? Math.round(x / 10 ** (Math.floor(Math.log10(x)) - 1)) * 10 ** (Math.floor(Math.log10(x)) - 1) : x >= 10 ? Math.round(x) : Math.round(x * 10) / 10);
+      const ly = km / LY;
+      if (ly >= 1e9) return `${n(sig(ly / 1e9), 1)} billion light years`;
+      if (ly >= 1e6) return `${n(sig(ly / 1e6), 1)} million light years`;
+      if (ly >= 1000) return `${n(sig(ly), 0)} light years`;
+      if (ly >= 1) return `${n(sig(ly), 1)} light ${sig(ly) === 1 ? 'year' : 'years'}`;
+      if (km >= 1e9) return `${n(sig(km / 1e9), 1)} billion km`;
+      if (km >= 1e6) return `${n(sig(km / 1e6), 1)} million km`;
+      return `${n(sig(km))} km`;
+    };
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const last = meta.length - 1;
+    let shown = -1;
+    const draw = () => {
+      if (reduce.matches) { root.classList.remove('live'); return; }
+      root.classList.add('live');
+      const r = root.getBoundingClientRect();
+      const run = r.height - innerHeight;
+      const t = Math.min(1, Math.max(0, -r.top / Math.max(1, run))); // 0..1 through the pinned stretch
+      const f = t * last; // plate position, 0..last
+      els.forEach((el, i) => {
+        const d = f - i; // 0 when this plate is centred; negative: coming in; positive: going away
+        let o = 0, s = 1;
+        if (d >= 0) { o = Math.max(0, 1 - d * 1.35); s = 1 - Math.min(d, 1) * 0.55; }
+        else { o = Math.max(0, 1 + d * 1.35); s = 1 + Math.min(-d, 1) * 1.5; }
+        el.style.opacity = o.toFixed(3);
+        el.style.transform = `scale(${s.toFixed(4)})`;
+        el.style.visibility = o < 0.01 ? 'hidden' : 'visible';
+      });
+      const lo = Math.min(last - 1, Math.floor(f));
+      const frac = f - lo;
+      const lg = logs[lo] + (logs[lo + 1] - logs[lo]) * frac;
+      const near = Math.round(f);
+      if (near !== shown) { shown = near; name.textContent = meta[near].name; credit.textContent = meta[near].credit; }
+      val.textContent = `${fmt(10 ** lg)} across`;
+      hint.style.opacity = t < 0.02 ? '1' : '0';
+    };
+    let ticking = false;
+    const on = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; draw(); }); } };
+    addEventListener('scroll', on, { passive: true });
+    addEventListener('resize', on);
+    reduce.addEventListener('change', draw);
+    draw();
+  }
+</script>
+
+<style>
+  .zoom { position: relative; background: #07080d; height: 560svh; }
+  .zoom:not(.live) { height: auto; }
+  .zoom-stage { position: sticky; top: 0; height: 100svh; min-height: 520px; overflow: hidden; }
+  .zoom:not(.live) .zoom-stage { position: relative; height: min(820px, calc(100svh - 56px)); }
+  .zoom-plates, .zp { position: absolute; inset: 0; margin: 0; }
+  .zp { display: grid; place-items: center; will-change: transform, opacity; transform-origin: 50% 46%; }
+  .zp img { display: block; }
+  .zp-disc img { width: min(72vw, 74svh); height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; box-shadow: 0 0 120px rgba(255,179,71,.08); }
+  .zp-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .zp-orbits svg { width: min(92vw, 92svh); height: min(92vw, 92svh); }
+  .zoom-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgba(7,8,13,.94) 0%, rgba(7,8,13,.7) 26%, rgba(7,8,13,0) 55%), linear-gradient(180deg, rgba(7,8,13,.6) 0%, rgba(7,8,13,0) 22%); }
+  .zoom-text { position: absolute; z-index: 2; left: 0; right: 0; bottom: clamp(64px, 11svh, 110px); padding: 0 var(--edge); }
+  .zoom h1 { font: 350 clamp(2.4rem, 5.2vw, 4.6rem)/1.04 'Fraunces Variable', Georgia, serif; letter-spacing: -.02em; margin: 0; max-width: 14ch; text-wrap: balance; color: #f4efe4; }
+  .zoom-cta { margin: 1.4rem 0 0; }
+  .zoom-enter { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; font: 500 .95rem/1 var(--mono); letter-spacing: .02em; text-decoration: none; background: var(--accent); color: #1a1205; border: 1px solid var(--accent); }
+  .zoom-enter:hover { background: #ffc673; }
+  .zoom-enter:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .zoom-gauge { position: absolute; z-index: 2; right: var(--edge); top: clamp(76px, 12svh, 120px); margin: 0; display: grid; justify-items: end; gap: .15rem; text-align: right; text-shadow: 0 0 10px rgba(7,8,13,.95); }
+  .zg-label { font: 350 1.25rem/1.2 'Fraunces Variable', Georgia, serif; color: #f4efe4; }
+  .zg-val { font: 400 .875rem/1.4 var(--mono); letter-spacing: .04em; color: #ffd9a0; }
+  .zoom-hint { position: absolute; z-index: 2; right: var(--edge); bottom: 46px; margin: 0; font: 400 .8125rem/1.4 var(--mono); letter-spacing: .06em; color: #ece7dc; transition: opacity .3s; }
+  .zoom-credit { position: absolute; z-index: 2; right: var(--edge); bottom: 16px; margin: 0; max-width: 28rem; text-align: right; font: italic 400 .8125rem/1.4 var(--serif); color: #d8d2c5; }
+  .zoom:not(.live) .zoom-hint, .zoom:not(.live) .zoom-gauge { display: none; }
+  .zoom-ns { position: absolute; left: var(--edge); bottom: 16px; margin: 0; font: italic 400 .8125rem/1.4 var(--serif); color: #d8d2c5; }
+  @media (max-width: 760px) {
+    .zoom-gauge { top: 76px; right: auto; left: var(--edge); justify-items: start; text-align: left; }
+    .zoom h1 { font-size: 2.4rem; }
+    .zoom-hint { right: auto; left: var(--edge); bottom: 50px; }
+    .zoom-credit { left: var(--edge); right: var(--edge); max-width: none; text-align: left; bottom: 14px; }
+    .zoom-text { bottom: 96px; }
+  }
+</style>

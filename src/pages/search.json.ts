@@ -41,7 +41,7 @@ export const GET: APIRoute = async () => {
   for (const s of allStars()) if (s.constellation) cons.add(s.constellation);
   for (const c of [...cons].sort()) out.push([c, 'Constellation', `/stars/in/${slugOf(c)}`]);
   // The last field is words a question can find, never shown: first the questions a lesson answers, divided by |, then after || a glossary meaning, or a lesson's summary and its facts.
-  for (const t of await allTerms()) out.push([t.term, 'Glossary', `/glossary#${t.id}`, t.also.join(' ') || undefined, `||${t.short} ${t.more ?? ''}`.trim()]);
+  for (const t of await allTerms()) out.push([t.term, 'Glossary', `/glossary/${t.id}`, t.also.join(' ') || undefined, `||${t.short} ${t.more ?? ''}`.trim()]);
   const facts = factList;
   // A lesson that tells a mission's story is found by the mission's name too, rather than the mission getting a second, thinner result.
   const COVERS: Record<string, string> = { 'Sputnik 1': 'the-first-journeys', 'Luna 3': 'the-first-journeys', 'Vostok 1': 'the-first-journeys', 'Apollo 8': 'the-first-journeys', 'Apollo 11': 'the-first-journeys', Curiosity: 'robot-explorers', Perseverance: 'robot-explorers' };

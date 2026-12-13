@@ -42,6 +42,7 @@ import { groups } from '../lib/nav';
           var q = new URLSearchParams(location.search), quick = q.has('enter') || q.has('go') || q.has('tour');
           if (!quick && document.referrer) { var r = new URL(document.referrer); quick = r.origin === location.origin && r.pathname.indexOf('/explore') !== 0; }
           if (!quick) quick = JSON.parse(localStorage.getItem('heliocodex-view') || '{}').entered === true;
+          quick = true; // the model starts at once; the ring only shows when the graphics check fails
           if (quick) document.documentElement.classList.add('quick');
         } catch (e) {}
       })();
@@ -95,6 +96,7 @@ import { groups } from '../lib/nav';
 
     <!-- where you are, as a path: Milky Way / Solar System / Jupiter. Each part flies there -->
     <nav class="crumbs" id="crumbs" aria-label="Where you are" inert></nav>
+    <p class="clock" id="clock" aria-hidden="true"><span id="clock-date"></span><span id="clock-mode"></span></p>
 
     <!-- the Solar System from above: the planets where they are now, and you. Only inside the planets' reach; hidden on a phone, where there is no room -->
     <div class="minimap" id="minimap" aria-hidden="true"><svg viewBox="0 0 140 140" width="140" height="140"></svg><span>From above</span></div>
@@ -928,6 +930,16 @@ import { groups } from '../lib/nav';
         $('time-reset').addEventListener('click', () => { world.setTime(null); world.setRate(1); for (const i of speedIn) i.checked = i.value === '1'; rev.checked = false; refresh(); $('said').textContent = 'Time is back to now.'; });
         let timer = 0;
         $('time-btn').addEventListener('click', () => { refresh(); });
+        // a small readout that is always there once you are in: the model's date and how fast its clock runs
+        const clockDate = $('clock-date'), clockMode = $('clock-mode');
+        const tick = () => {
+          const ms = world.timeMs, r = world.rate, live = r === 1 && Math.abs(ms - Date.now()) < 5000;
+          const d = new Date(ms);
+          clockDate.textContent = `${d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}, ${d.toISOString().slice(11, 16)} UTC`;
+          clockMode.textContent = live ? 'Live, real rate' : r === 0 ? 'Paused' : `${r < 0 ? 'Backwards, ' : ''}${Math.abs(r).toLocaleString('en-GB')}× real rate`;
+          document.getElementById('clock')!.classList.toggle('live', live);
+        };
+        tick(); window.setInterval(tick, 500);
         new MutationObserver(() => {
           const open = !$('time-sheet').hidden;
           if (open && !timer) timer = window.setInterval(refresh, 300);
@@ -1159,7 +1171,7 @@ import { groups } from '../lib/nav';
         setTimeout(() => { const g = params.get('go'); wentDirect = world.enter(5, g && !g.startsWith('star:') && !params.has('d') ? g : undefined); }, reducedNow() ? 300 : 700);
       }
       ap.addEventListener('click', go);
-      if (linkedTo || document.documentElement.classList.contains('quick')) setTimeout(go, 250);
+      if (document.documentElement.classList.contains('quick')) setTimeout(go, 250);
       addEventListener('keydown', (e) => { if (e.key === 'Enter' && !body.classList.contains('in') && !(e.target as HTMLElement)?.closest?.('a, button')) go(); });
       // Skip ahead cuts to the last moment of the trip, behind a quick dip to black so the view does not lurch
       $('skip').addEventListener('click', () => { const v = $('veil'); v.classList.remove('lift'); void v.offsetWidth; v.classList.add('lift'); world.skip(); ($('space') as HTMLElement).focus({ preventScroll: true }); });
@@ -1347,6 +1359,10 @@ import { groups } from '../lib/nav';
       .centre svg { display: block; width: 100%; height: 100%; fill: none; stroke: rgba(236,231,220,.7); stroke-width: 1; stroke-linecap: round; }
       body.arrived.free .centre { opacity: .38; }
       body.no-centre .centre, body.tripping .centre, body.ui-hidden .centre, body.help-open .centre { opacity: 0; }
+      .clock { position: fixed; z-index: 14; left: var(--gut); bottom: calc(var(--bot) + 6px); margin: 0; display: none; gap: 2px 14px; flex-wrap: wrap; font: 400 .8125rem/1.4 var(--mono); letter-spacing: .05em; color: var(--soft); text-shadow: 0 0 8px rgba(0,0,0,.9); pointer-events: none; }
+      body.in .clock { display: flex; }
+      .clock.live #clock-mode { color: var(--warm); }
+      @media (max-width: 760px) { .clock { bottom: calc(var(--bot) + 210px); flex-direction: column; } }
       .hint { position: fixed; z-index: 15; left: 50%; bottom: calc(var(--bot) + 66px); transform: translateX(-50%); margin: 0; padding: 10px 16px; width: max-content; max-width: min(44rem, calc(100vw - 2 * var(--gut))); text-align: center; font: 300 1rem/1.4 var(--serif); color: var(--ink); background: var(--glass); border: 1px solid var(--line); border-radius: 14px; opacity: 0; pointer-events: none; transition: opacity .8s ease; }
 
       .crumbs { position: fixed; z-index: 19; left: var(--gut); top: calc(var(--top) + 112px); max-width: calc(100vw - 2 * var(--gut)); opacity: 0; pointer-events: none; transition: opacity .8s ease .4s; }

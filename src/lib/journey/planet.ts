@@ -312,8 +312,11 @@ export function createPlanet(look: PlanetLook, maxTex: number, wantHi: boolean):
   const loader = new THREE.TextureLoader();
   const blank = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1);
   blank.needsUpdate = true;
+  // below 800 px wide the 2K copies are used: a phone cannot show the extra detail, and the clouds alone fall from 1.5 MB to 0.5 MB
+  const small = typeof matchMedia === 'function' && matchMedia('(max-width: 800px)').matches;
+  const TEX = small ? 2048 : 4096;
   const load = (f: string, srgb = true, cb?: (t: THREE.Texture) => void) => {
-    const t = loader.load(`/textures/${f}`, cb);
+    const t = loader.load(`/textures/${small ? f.replace(/^4k_/, '2k_') : f}`, cb);
     t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
     t.anisotropy = 8;
     t.wrapS = THREE.RepeatWrapping;
@@ -342,7 +345,7 @@ export function createPlanet(look: PlanetLook, maxTex: number, wantHi: boolean):
     limbDark: { value: look.limbDark },
     exposure: { value: look.exposure ?? 1 },
     saturation: { value: look.saturation ?? 1 },
-    texRes: { value: 4096 },
+    texRes: { value: TEX },
     time: { value: 0 },
     kind: { value: kind },
     hasRings: { value: look.rings ? 1 : 0 },
@@ -352,7 +355,7 @@ export function createPlanet(look: PlanetLook, maxTex: number, wantHi: boolean):
   };
   const ringTex = look.rings ? createRingTexture() : null;
   if (ringTex) uni.ringTex.value = ringTex;
-  if (look.mapHi && wantHi && maxTex >= 8192) {
+  if (look.mapHi && wantHi && !small && maxTex >= 8192) {
     load(look.mapHi, true, (t) => { uni.map.value = t; uni.texRes.value = 8192; });
   }
 
@@ -367,7 +370,7 @@ export function createPlanet(look: PlanetLook, maxTex: number, wantHi: boolean):
 
   let cloudMesh: THREE.Mesh | null = null;
   const cloudUni = {
-    cloudMap: uni.cloudMap, sunDir: { value: sun }, shift: uni.cloudShift, texRes: { value: 4096 }, opacity: { value: 1 },
+    cloudMap: uni.cloudMap, sunDir: { value: sun }, shift: uni.cloudShift, texRes: { value: TEX }, opacity: { value: 1 },
   };
   if (look.clouds) {
     cloudMesh = new THREE.Mesh(
