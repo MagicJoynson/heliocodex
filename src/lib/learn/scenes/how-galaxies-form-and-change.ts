@@ -9,7 +9,7 @@ import { TAU, photoScene, dot, line } from '../kit';
 const backdrop = stars(90, 877);
 const HUDF = 'A real photograph: the Hubble Ultra Deep Field, with nearly 10,000 galaxies. The smallest, reddest ones are seen as they were when the universe was about 800 million years old. Credit: NASA, ESA, S. Beckwith (STScI) and the HUDF Team, CC BY 4.0.';
 
-export const lens = photoScene({ src: '/img/learn/hubble-ultra-deep-field.jpg', caption: HUDF, say: ['', ''], hero: true, cover: true, zoom: [1.3, 1.5], focus: [0.6, 0.4] });
+export const lens = photoScene({ src: '/img/learn/bodes-galaxy-hubble.jpg', caption: 'A real photograph: Bode’s Galaxy, a spiral about 11.6 million light years away, by the Hubble Space Telescope. Credit: NASA, ESA and the Hubble Heritage Team (STScI/AURA). Acknowledgment: A. Zezas and J. Huchra (Harvard-Smithsonian Center for Astrophysics), CC BY 4.0.', say: ['', ''], hero: true, cover: true, zoom: [1, 1.12], focus: [0.28, 0.5] });
 
 const early = photoScene({ src: '/img/learn/hubble-ultra-deep-field.jpg', caption: HUDF, say: ['Looking back', 'The faint ones are small, ragged and young'], cover: true, zoom: [1.3, 1.7], focus: [0.6, 0.4] });
 
