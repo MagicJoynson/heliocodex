@@ -141,9 +141,9 @@ const kuiperMarks = [{ t: 'Plutinos', au: res(NEP, 2, 3), hi: 0 }, { t: 'Twotino
             const x = (au: number) => pct(z, au).toFixed(2);
             const cut = r.Q > z.max, cutl = r.q < z.min;
             return (
-              <li class:list={['zrow', 'wrow', { cut, cutl }]} style={`--q:${x(Math.max(r.q, z.min))};--Q:${cut ? 100 : x(r.Q)};--a:${x(r.a)};--d:${r.d}px`}>
+              <li class:list={['zrow', 'wrow', { cut, cutl, pl: r.planet, np: !thumb(r.id) }]} style={`--q:${x(Math.max(r.q, z.min))};--Q:${cut ? 100 : x(r.Q)};--a:${x(r.a)};--d:${r.d}px`}>
                 <div class:list={['who', { pic: !!thumb(r.id) }]}>
-                  {thumb(r.id) && <a class="th" href={r.href} tabindex="-1" aria-hidden="true"><img src={thumb(r.id)!} alt="" width="56" height="56" loading="lazy" decoding="async" /></a>}
+                  {thumb(r.id) && <a class="th" href={r.href} tabindex="-1" aria-hidden="true"><img src={thumb(r.id)!} alt="" width={r.planet ? 112 : 88} height={r.planet ? 112 : 88} loading="lazy" decoding="async" /></a>}
                   <span class="wt"><a class="nm" href={r.href}>{r.name}</a>
                   <span class="kd">{r.kind}</span>{!r.planet && <span class="kd">{fmtAu(r.q)}–{fmtAu(r.Q)} au</span>}</span>
                 </div>
@@ -207,7 +207,7 @@ const kuiperMarks = [{ t: 'Plutinos', au: res(NEP, 2, 3), hi: 0 }, { t: 'Twotino
   .z-head h2 { font: 300 clamp(1.5rem, 2.4vw, 1.9rem)/1.1 var(--r-serif); margin: 0; }
   .z-about { font: 300 1.05rem/1.55 var(--r-serif); color: var(--ink-soft); margin: 0; max-width: 40rem; }
   .z-after { font: 300 1rem/1.55 var(--r-serif); color: var(--ink-faint); margin: 1.2rem 0 0; max-width: 44rem; }
-  .zbox { position: relative; --who: 15rem; --fg: 24rem; border-top: 1px solid var(--rule); background: linear-gradient(rgba(236,231,220,.02), transparent 40%); }
+  .zbox { position: relative; --who: 18.5rem; --fg: 24rem; border-top: 1px solid var(--rule); background: linear-gradient(rgba(236,231,220,.02), transparent 40%); }
   .zrows { list-style: none; margin: 0; padding: 0; }
   .zrow { display: grid; grid-template-columns: var(--who) minmax(0, 1fr) var(--fg); align-items: center; column-gap: 0; }
   .zrow .t { position: absolute; inset: 0 1rem; }
@@ -232,7 +232,11 @@ const kuiperMarks = [{ t: 'Plutinos', au: res(NEP, 2, 3), hi: 0 }, { t: 'Twotino
   .wrow > .more { grid-area: more; }
   .zaxis + .zrows, .zaxis + .zhist { }
   .who.pic { display: flex; align-items: center; gap: .75rem; }
-  .who .th { flex: none; display: block; width: 56px; height: 56px; border-radius: 50%; overflow: hidden; background: #0b0c12; }
+  .who .th { flex: none; display: block; width: 88px; height: 88px; border-radius: 50%; overflow: hidden; background: #0b0c12; box-shadow: 0 0 0 1px rgba(236,231,220,.12), 0 8px 24px rgba(0,0,0,.45); }
+  .pl .who .th { width: 112px; height: 112px; }
+  .pl .who .nm { font-size: 1.6rem; }
+  .wrow:not(.np) { padding: 1rem 0 1.1rem; }
+  .pl { background: linear-gradient(90deg, rgba(233,196,138,.05), transparent 70%); }
   .who .th img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .who .wt { min-width: 0; }
   .who .nm { display: block; font: 400 1.1rem/1.25 var(--r-serif); color: var(--ink); }
@@ -302,6 +306,14 @@ const kuiperMarks = [{ t: 'Plutinos', au: res(NEP, 2, 3), hi: 0 }, { t: 'Twotino
   .zaxis .t em { display: block; right: -.1rem; top: 1.1rem; }
     .zaxis .t b { top: .3rem; }
     .wrow { padding: .85rem 0; }
+    .wrow:not(.np) { padding: 1.3rem 0 1.2rem; }
+    .who .th { width: 76px; height: 76px; }
+    .pl .who .th { width: 104px; height: 104px; }
+    .pl .who .nm { font-size: 1.5rem; }
+    .who.pic { gap: 1rem; }
+    .np .who .kd { display: inline; }
+    .np .who .kd + .kd::before { content: ' · '; }
+    .np .ch { min-height: 2.4rem; }
     .wrow > .who { padding: 0; }
     .ch { min-height: 3rem; margin-top: .1rem; }
     .wrow .ch .t { inset: 0 .9rem 1.2rem; }

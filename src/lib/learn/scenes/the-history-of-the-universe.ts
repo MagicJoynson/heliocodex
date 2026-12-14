@@ -8,11 +8,7 @@ import { TAU, photoScene, dot, line } from '../kit';
 
 const backdrop = stars(90, 503);
 
-export const lens = photoScene({
-  src: '/img/learn/hubble-ultra-deep-field.jpg',
-  caption: 'A real photograph: the Hubble Ultra Deep Field. The faintest galaxies in it are seen as they were about 800 million years after the start. Credit: NASA, ESA, S. Beckwith (STScI) and the HUDF Team, CC BY 4.0.',
-  say: ['', ''], hero: true, cover: true, zoom: [1.05, 1.2], focus: [0.5, 0.5],
-});
+export const lens = photoScene({ src: '/img/learn/coma-cluster-hubble.jpg', caption: 'A real photograph: part of the Coma Cluster, which holds more than a thousand galaxies, by the Hubble Space Telescope. Credit: NASA, ESA and the Hubble Heritage Team (STScI/AURA), with thanks to D. Carter and the Coma HST ACS Treasury Team, CC BY 4.0.', say: ['', ''], hero: true, cover: true, zoom: [1.05, 1.2], focus: [0.5, 0.5] });
 
 // ---- 1. the whole line, to scale
 const MARKS: [number, string, string][] = [[0, '1 Jan', 'The start'], [0.2, '6 Jan', 'First stars'], [9.2, '1 Sep', 'The Sun'], [10, '22 Sep', 'Oldest claimed life'], [13.8, '31 Dec', 'Now']];

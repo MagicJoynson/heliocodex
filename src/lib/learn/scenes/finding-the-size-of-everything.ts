@@ -58,7 +58,7 @@ const leavitt = photoScene({
   say: ['Henrietta Leavitt, 1912', 'The slower a star beats, the brighter it truly is'], zoom: [0.98, 1.1], focus: [0.5, 0.35],
 });
 
-const andromeda = photoScene({ src: '/img/learn/andromeda-hubble-mosaic.jpg', caption: M31, say: ['1923: Andromeda is another galaxy', '2.5 million light years away'], zoom: [1, 1.04], focus: [0.5, 0.5] });
+const andromeda = photoScene({ src: '/img/learn/andromeda-hubble-mosaic.jpg', caption: M31, say: ['1923: Andromeda is another galaxy', '2.5 million light years away'], zoom: [1, 1.04], focus: [0.5, 0.5], edge: 0.3 });
 
 // ---- 6. each step, and how much bigger it made things
 const STEPS: [string, number, string][] = [['The Moon', 384399, ''], ['The Sun', 149.6e6, '390 times further'], ['The first star', 1.0785e14, '700,000 times further'], ['The first galaxy', 2.365e19, '200,000 times further'], ['The furthest we can see', 4.4e23, '19,000 times further']];

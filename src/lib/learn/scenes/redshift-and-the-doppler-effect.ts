@@ -9,7 +9,7 @@ const backdrop = stars(80, 1842);
 const HUDF = 'A real photograph: the Hubble Ultra Deep Field, with nearly 10,000 galaxies. The smallest, reddest ones are the most distant, and their light has been stretched the most. Credit: NASA, ESA, S. Beckwith (STScI) and the HUDF Team, CC BY 4.0.';
 const M31 = 'A real photograph: the Andromeda galaxy, pieced together from more than 600 pictures taken by the Hubble Space Telescope over ten years. Credit: NASA, ESA, B. Williams (University of Washington), CC BY 4.0.';
 
-export const lens = photoScene({ src: '/img/learn/hubble-ultra-deep-field.jpg', caption: HUDF, say: ['', ''], hero: true, cover: true, zoom: [1.3, 1.5], focus: [0.4, 0.6] });
+export const lens = photoScene({ src: '/img/learn/abell-370-hubble.jpg', caption: 'A real photograph: the galaxy cluster Abell 370, by the Hubble Space Telescope. The stretched arcs are far more distant galaxies, bent and brightened by the cluster’s gravity. Credit: NASA, ESA/Hubble, HST Frontier Fields, CC BY 4.0.', say: ['', ''], hero: true, cover: true, zoom: [1, 1.1], focus: [0.5, 0.45] });
 
 /** A colour for a wavelength in nanometres, good enough for a drawing of a rainbow. */
 function hue(nm: number): string {
@@ -59,7 +59,7 @@ const lines: Scene = {
   },
 };
 
-const andromeda = photoScene({ src: '/img/learn/andromeda-hubble-mosaic.jpg', caption: M31, say: ['Andromeda, measured in 1912', 'Coming towards us at about 300 km every second'], zoom: [1, 1.04], focus: [0.5, 0.5] });
+const andromeda = photoScene({ src: '/img/learn/andromeda-hubble-mosaic.jpg', caption: M31, say: ['Andromeda, measured in 1912', 'Coming towards us at about 300 km every second'], zoom: [1, 1.04], focus: [0.5, 0.5], edge: 0.3 });
 
 // ---- 4. light stretched as space grows
 const stretch: Scene = {

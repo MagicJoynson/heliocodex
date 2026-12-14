@@ -8,7 +8,7 @@ import { TAU, photoScene, dot, line } from '../kit';
 
 const M31 = 'A real photograph: the Andromeda galaxy, pieced together from more than 600 pictures taken by the Hubble Space Telescope over ten years. Credit: NASA, ESA, B. Williams (University of Washington), CC BY 4.0.';
 
-export const lens = photoScene({ src: '/img/learn/hubble-ultra-deep-field.jpg', caption: 'A real photograph: the Hubble Ultra Deep Field, a patch of sky that looks empty to the eye. Almost every speck is a whole galaxy. Credit: NASA, ESA, S. Beckwith (STScI) and the HUDF Team, CC BY 4.0.', say: ['', ''], hero: true, zoom: [1, 1.06], focus: [0.5, 0.5] });
+export const lens = photoScene({ src: '/img/learn/antennae-galaxies-hubble.jpg', caption: 'A real photograph: the Antennae Galaxies, two galaxies in the middle of colliding, by the Hubble Space Telescope. Credit: ESA/Hubble and NASA, CC BY 4.0.', say: ['', ''], hero: true, cover: true, zoom: [1, 1.1], focus: [0.5, 0.5] });
 
 const sun = photoScene({
   src: '/img/learn/ring-nebula-hubble.jpg',
@@ -16,7 +16,7 @@ const sun = photoScene({
   say: ['The Sun’s own ending', 'More than 5 billion years from now'], zoom: [0.9, 1.05], focus: [0.5, 0.5],
 });
 
-const andromeda = photoScene({ src: '/img/learn/andromeda-hubble-mosaic.jpg', caption: M31, say: ['Andromeda, 2.5 million light years away', 'An even chance of meeting the Milky Way within 10 billion years'], zoom: [1, 1.04], focus: [0.5, 0.5] });
+const andromeda = photoScene({ src: '/img/learn/andromeda-hubble-mosaic.jpg', caption: M31, say: ['Andromeda, 2.5 million light years away', 'An even chance of meeting the Milky Way within 10 billion years'], zoom: [1, 1.04], focus: [0.5, 0.5], edge: 0.3 });
 
 // ---- 3. the lights go out
 const R = rng(97);

@@ -61,6 +61,8 @@ export interface PhotoOptions {
   cover?: boolean;
   /** For the top of a page: keep the picture to the right, clear of the words. */
   hero?: boolean;
+  /** How much of the usual melting-in of the edges to keep, from 0 to 1. A picture whose own edges are clean can use less. */
+  edge?: number;
   pointers?: Pointer[];
   /** The small word in the corner, for a picture that is real data but not a photograph. */
   tag?: string;
@@ -88,7 +90,7 @@ export function photoScene(o: PhotoOptions): Scene {
       if (o.cover || o.hero) { if (pw >= roomW) x = clamp(x, roomX + roomW - pw, roomX); if (ph >= h) y = clamp(y, h - ph, 0); }
       ctx.drawImage(img, x, y, pw, ph);
       // the edges of the photograph are melted into the page, so it never sits in a hard box
-      const soft = Math.min(w, h) * (o.hero ? 0.3 : 0.12);
+      const soft = Math.min(w, h) * (o.hero ? 0.3 : 0.12) * (o.edge ?? 1);
       const fade = (x0: number, y0: number, x1: number, y1: number, rx: number, ry: number, rw: number, rh: number) => {
         const g = ctx.createLinearGradient(x0, y0, x1, y1);
         g.addColorStop(0, 'rgba(11,11,12,1)'); g.addColorStop(1, 'rgba(11,11,12,0)');
