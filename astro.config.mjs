@@ -9,7 +9,14 @@ import { existsSync } from 'node:fs';
 // <lastmod> for the sitemap: the date of the last commit that changed the files a page is made from. Where git
 // cannot say (no history in the build), the page is listed without a date rather than with a made-up one.
 const changed = new Map();
+// Cloudflare Pages builds from a shallow clone (one commit), where every page would get that one commit's date.
+// Fetch the rest of the history first; if that cannot be done, say nothing rather than give every page the deploy date.
+const git = (...args) => execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+const isShallow = () => { try { return git('rev-parse', '--is-shallow-repository') === 'true'; } catch { return false; } };
+if (isShallow()) { try { git('fetch', '--quiet', '--unshallow'); } catch { /* no network or no remote: lastmod is left out below */ } }
+const noHistory = isShallow();
 function lastCommit(paths) {
+  if (noHistory) return '';
   const key = paths.join('|');
   if (!changed.has(key)) {
     let when = '';
