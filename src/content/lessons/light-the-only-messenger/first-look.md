@@ -26,7 +26,7 @@ Light is fast, but space is big enough that even light takes its time.
 So you never see the sky as it is. You see the Sun as it was 8 minutes ago. On a dark night you can see the Andromeda Galaxy as a faint smudge, and that light set out before there were any people.
 
 <figure class="photo">
-  <img src="/img/learn/andromeda-hubble-mosaic.jpg" alt="A long, tilted disc of stars with a bright centre and dark lanes of dust." width="1280" height="299" loading="lazy" />
+  <img src="/img/learn/andromeda-hubble-mosaic.jpg" alt="A long, tilted disc of stars with a bright centre and dark lanes of dust." width="2000" height="373" loading="lazy" />
   <figcaption><b>A photograph.</b> The Andromeda galaxy as it was 2.5 million years ago, which is the only way anyone can see it. Pieced together from more than 600 pictures taken by the Hubble Space Telescope. Credit: NASA, ESA, B. Williams (University of Washington), CC BY 4.0.</figcaption>
 </figure>
 
