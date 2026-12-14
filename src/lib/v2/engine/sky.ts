@@ -81,7 +81,7 @@ export function createSky(opts: { catalogue?: boolean } = {}) {
   const sunMat = new THREE.SpriteNodeMaterial({ transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true });
   const sunDisc = uniform(0.05); // disc radius as a fraction of the sprite's half-width
   const sunBoost = uniform(1); // lifts a Sun too small to show as a disc, so it is still the brightest thing
-  const sunTex = new THREE.TextureLoader().load('/textures/4k_sun.webp');
+  const sunTex = new THREE.TextureLoader().load(matchMedia('(max-width: 800px)').matches ? '/textures/2k_sun.webp' : '/textures/4k_sun.webp'); // a phone shows the Sun in under 1,000 px, so it gets the 2K map (200 KB, not 590 KB)
   sunTex.colorSpace = THREE.SRGBColorSpace;
   sunTex.wrapS = sunTex.wrapT = THREE.RepeatWrapping;
   {
