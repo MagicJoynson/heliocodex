@@ -75,7 +75,7 @@ const ways: { name: string; text: string; href: string }[] = [
           <li>
             <a class="rp" href={`/explore?go=${r.go}`} aria-label={`${r.size} ${r.name}. Fly there in 3D`}>
               <img src={r.src} alt={r.alt} loading="lazy" decoding="async" style={`object-position:${r.pos ?? '50% 50%'}`} />
-              <span class="rp-t"><span class="rp-fig">{r.size}</span><b>{r.name}</b></span>
+              <span class="rp-t"><span class="rp-fig">{r.size}</span>{" "}<b>{r.name}</b></span>
             </a>
             {r.page && <a class="rp-more" href={r.page}>{r.pageLabel}</a>}
             <p class="cr">{r.credit}</p>
