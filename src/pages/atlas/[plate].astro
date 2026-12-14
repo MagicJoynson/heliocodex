@@ -80,7 +80,7 @@ const data = {
         {loose > 0 && <li><svg viewBox="0 0 44 16" class="key-line" aria-hidden="true"><g class="orbit fwd dashed"><path class="line" d="M2 8H42" /></g></svg><span><strong>Broken line.</strong> {loose > unplaced && `The moon can be more than ${LOOSE_FIT_DEG}° from where we draw it. ${count(loose - unplaced, 'orbit is', 'orbits are')} like this. The pull of the Sun and of other moons keeps changing these paths, and a simple orbit cannot follow them exactly.`}{unplaced > 0 && ` For ${count(unplaced, 'moon', 'moons')} we have no run of positions to fit an orbit to, so ${unplaced === 1 ? 'it has' : 'they have'} a line and no dot.`}</span></li>}
       </ul>
       <p>{unmeasured > 0 && (moons.length === 1 ? 'Nobody has measured its size. ' : unmeasured === moons.length ? `Nobody has measured the size of ${moons.length === 2 ? 'either' : 'any of them'}. ` : `Nobody has measured the size of ${unmeasured} of the ${moons.length}. `)}{fitted.length > 0 && `${fitted.length === 1 ? 'The orbit' : 'Each orbit'} is a slowly turning ellipse fitted to positions from NASA’s Jet Propulsion Laboratory for the years 2000 to ${Math.max(...fitted.map((m) => m.orbit.fit!.to))}.`}{stale.length > 0 && ` JPL’s record of ${stale.map((m) => m.name).join(' and ')} ends in ${stale[0].orbit.fit!.to}, so its place today is that orbit run forward, and nothing can yet check it.`}{fitted.length > 0 && ' The list gives how far out each fit can be.'} Touch a row to pick out its orbit.</p>
-      <p class="print-hide"><button type="button" class="print-button" onclick="window.print()">Print these drawings</button></p>
+      <p class="print-hide"><button type="button" class="print-button" data-print>Print these drawings</button></p>
     </div>
   </section>
 

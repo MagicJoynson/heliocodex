@@ -115,7 +115,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
       ] },
       { title: 'How it was found', paras: [
         'Galileo Galilei found Io on 7 January 1610, at first seeing it and Europa as one point of light. Io is named after a woman loved by Zeus in Greek myth.',
-        'Its volcanoes were predicted before they were seen. In a paper published on 2 March 1979, three scientists, Stan Peale, Patrick Cassen and Ray Reynolds, worked out that the tides should melt Io’s insides. Voyager 1 passed Io three days later. On 8 March the engineer Linda Morabito, studying a Voyager picture, noticed a pale cloud standing off the edge of the moon. It was a volcanic plume.',
+        'Its volcanoes were predicted before they were seen. In a paper published on 2 March 1979, three scientists, Stan Peale, Patrick Cassen and Ray Reynolds, worked out that the tides should melt Io’s insides. Voyager 1 passed Io three days later. On 9 March the engineer Linda Morabito, processing a Voyager picture taken the day before, noticed a pale cloud standing off the edge of the moon. It was a volcanic plume.',
       ] },
       { title: 'Spacecraft that have seen it', paras: [
         'Voyager 1 and 2 found nine erupting volcanoes in 1979. The Galileo spacecraft, in orbit round Jupiter from 1995 to 2003, flew close past Io several times, though each pass through Jupiter’s radiation damaged it a little more. The New Horizons spacecraft photographed a great plume from the volcano Tvashtar on its way to Pluto in 2007.',
@@ -129,7 +129,8 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     sources: [
       { label: 'NASA, Io', url: 'https://science.nasa.gov/jupiter/jupiter-moons/io/' },
       { label: 'NASA, Juno Io flybys', url: 'https://science.nasa.gov/mission/juno/' },
-      { label: 'Wikipedia, Volcanism on Io (the 1979 prediction and discovery)', url: 'https://en.wikipedia.org/wiki/Volcanism_on_Io' },
+      { label: 'Peale, Cassen and Reynolds, Melting of Io by tidal dissipation, Science 203, 892 (1979)', url: 'https://www.science.org/doi/10.1126/science.203.4383.892' },
+      { label: 'Morabito, Discovery of volcanic activity on Io: a historical review (2012)', url: 'https://arxiv.org/abs/1211.2554' },
     ],
   },
 
@@ -2146,18 +2147,19 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
         'Its surface is mostly water ice, and it is very bright.',
       ] },
       { title: 'How it was found', paras: [
-        'Michael Brown’s team found it in January 2005 with the Keck telescope on Mauna Kea in Hawaii, and it was the first moon found going round Haumea. Both Haumea’s moons are named for Hawaiian deities: Hiʻiaka, the patron goddess of the island of Hawaii and of hula dancers, is the daughter of the goddess Haumea.',
+        'Michael Brown’s team found it in January 2005 with the Keck telescope on Mauna Kea in Hawaii, and it was the first moon found going round Haumea. Both Haumea’s moons are named from Hawaiian mythology, in homage to the place where they were found. Hiʻiaka is a daughter of the goddess Haumea.',
       ] },
       { title: 'Spacecraft that have seen it', paras: [
         'None. It has only been seen from the Earth, with large telescopes, and from space telescopes.',
       ] },
       { title: 'What is still unknown', paras: [
-        'Its exact size and shape, and how it formed. It and Namaka are thought to be pieces of ice thrown off when something struck Haumea long ago. It goes round Haumea every 49 days at about 49,400 km.',
+        'Its exact size and shape, and how it formed. It and Namaka are thought to be pieces of ice thrown off when something struck Haumea long ago. It goes round Haumea every 49 days at about 49,500 km.',
       ] },
     ],
     sources: [
       { label: 'NASA, Haumea', url: 'https://science.nasa.gov/dwarf-planets/haumea/' },
-      { label: 'Wikipedia, Hiʻiaka', url: 'https://en.wikipedia.org/wiki/Hi%CA%BBiaka_(moon)' },
+      { label: 'Brown et al., Keck laser guide star adaptive optics discovery of a satellite to 2003 EL61, Astrophysical Journal 632, L45 (2005)', url: 'https://iopscience.iop.org/article/10.1086/497641' },
+      { label: 'Brown, The discovery of 2003 EL61 (Caltech)', url: 'https://web.gps.caltech.edu/~mbrown/2003EL61/' },
     ],
   },
   namaka: {
