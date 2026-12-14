@@ -31,6 +31,6 @@ The last four rows are from Fred Adams and Gregory Laughlin's paper of 1997, whi
 **What was found in 2025.** The Dark Energy Spectroscopic Instrument in Arizona measured the distances of nearly 15 million galaxies and quasars. Put together with other measurements, its results fit better if dark energy has been getting weaker than if it has stayed the same. Physicists count a result as a discovery when the odds of a fluke are below about one in 3.5 million, which they call "5 sigma". These results reach between 2.8 and 4.2 sigma, depending on which other measurements are added.
 
 <figure class="photo">
-  <img src="/img/learn/andromeda-hubble-mosaic.jpg" alt="A long, narrow picture of a tilted spiral galaxy: a bright yellow centre, lanes of dark dust and a blue outer rim crowded with stars." width="1280" height="299" loading="lazy" />
+  <img src="/img/learn/andromeda-hubble-mosaic.jpg" alt="A long, narrow picture of a tilted spiral galaxy: a bright yellow centre, lanes of dark dust and a blue outer rim crowded with stars." width="2000" height="373" loading="lazy" />
   <figcaption><b>A photograph.</b> The Andromeda galaxy, pieced together from more than 600 pictures taken by the Hubble Space Telescope over ten years. About 200 million separate stars can be told apart in the full picture. Credit: NASA, ESA, B. Williams (University of Washington), CC BY 4.0.</figcaption>
 </figure>

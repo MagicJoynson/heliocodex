@@ -226,10 +226,10 @@ const milkyWay = photoScene({
   say: ['The Milky Way: 100,000 light years across', 'On the football scale, 150 million km'],
   cover: true, zoom: [1, 1.15], focus: [0.5, 0.5],
 });
-const M31 = 'A real photograph: the Andromeda galaxy, pieced together from more than 600 pictures taken by the Hubble Space Telescope over ten years. The jagged edge is where the separate pictures stop. Credit: NASA, ESA, B. Williams (University of Washington), CC BY 4.0.';
+const M31 = 'A real photograph: the Andromeda galaxy, pieced together from more than 600 pictures taken by the Hubble Space Telescope over ten years. Credit: NASA, ESA, B. Williams (University of Washington), CC BY 4.0.';
 const andromeda = photoScene({
   src: '/img/learn/andromeda-hubble-mosaic.jpg', caption: M31,
-  say: ['Andromeda: 2.5 million light years away', 'On the football scale, 3.7 billion km'], cover: true, zoom: [1, 1.12], focus: [0.42, 0.5],
+  say: ['Andromeda: 2.5 million light years away', 'On the football scale, 3.7 billion km'], zoom: [1, 1.04], focus: [0.5, 0.5],
 });
 const oldestLight = photoScene({
   src: '/img/learn/cmb-wmap-9-year.jpg',

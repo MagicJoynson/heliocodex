@@ -68,9 +68,9 @@ export const DEEP_SKY: DeepSky[] = [
       },
     ],
     photo: {
-      src: '/img/learn/andromeda-hubble-mosaic.jpg', width: 1280, height: 299,
+      src: '/img/learn/andromeda-hubble-mosaic.jpg', width: 2000, height: 373,
       alt: 'A long, narrow picture of a tilted spiral galaxy: a bright yellow centre, lanes of dark dust and a blue outer rim crowded with stars.',
-      caption: '<b>A photograph.</b> Part of the Hubble mosaic of Andromeda, cut down in size. Credit: NASA, ESA, B. Williams (University of Washington), CC BY 4.0.',
+      caption: '<b>A photograph.</b> Part of the Hubble mosaic of Andromeda, cropped and cut down in size. Credit: NASA, ESA, B. Williams (University of Washington), CC BY 4.0.',
     },
     go: 'local-group',
     atlas: '/atlas#mark-andromeda',
