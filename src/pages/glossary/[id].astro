@@ -1,0 +1,46 @@
+---
+// One page for each glossary word, so each can be found by its own name: /glossary/accretion-disc
+import Reading from '../../layouts/Reading.astro';
+import { allTerms, allLessons } from '../../lib/v2/margin/content';
+import { supText as sup } from '../../lib/record';
+
+export async function getStaticPaths() {
+  const terms = await allTerms();
+  return terms.map((t) => ({ params: { id: t.id }, props: { t } }));
+}
+const { t } = Astro.props;
+const terms = await allTerms();
+const lessons = await allLessons();
+const byId = new Map(terms.map((x) => [x.id, x]));
+const lesson = t.lesson ? lessons.find((l) => l.id === t.lesson) : undefined;
+const plain = (s: string) => s.replace(/<[^>]+>/g, '');
+const description = plain(`${t.short}${t.more ? ' ' + t.more : ''}`).slice(0, 300);
+const path = `/glossary/${t.id}`;
+const ld = { '@context': 'https://schema.org', '@type': 'DefinedTerm', name: t.term, alternateName: t.also.length ? t.also : undefined, description: plain(t.short), url: `https://heliocodex.com${path}`, inDefinedTermSet: { '@type': 'DefinedTermSet', name: 'Heliocodex glossary', url: 'https://heliocodex.com/glossary' } };
+---
+<Reading title={`${t.term}: what it means`} path={path} description={description} jsonld={ld}>
+  <header class="reading-head gt-head">
+    <p class="gt-back"><a href="/glossary">Glossary</a></p>
+    <h1>{t.term}</h1>
+    {t.also.length > 0 && <p class="gt-also">Also: {t.also.join(', ')}</p>}
+  </header>
+  <div class="gt-body">
+    <p class="gt-short" set:html={sup(t.short)} />
+    {t.more && <p class="gt-more" set:html={sup(t.more)} />}
+    {lesson && <p class="gt-less">Read more in the lesson <a href={`/learn/${lesson.id}`}>{lesson.data.title}</a>.</p>}
+    {t.see.length > 0 && (
+      <p class="gt-see">Related words: {t.see.map((s, i) => <>{i > 0 && ', '}<a href={`/glossary/${s}`}>{byId.get(s)!.term}</a></>)}</p>
+    )}
+  </div>
+</Reading>
+
+<style>
+  .gt-head h1 { font: 350 clamp(2.2rem, 5vw, 3.6rem)/1.08 'Fraunces Variable', Georgia, serif; margin: 0; letter-spacing: -.015em; }
+  .gt-back { margin: 0 0 .8rem; font: 400 .9375rem/1.4 var(--r-serif); }
+  .gt-back a { color: var(--ink-soft); }
+  .gt-also { margin: .6rem 0 0; font: 400 .875rem/1.4 var(--r-mono); letter-spacing: .03em; color: var(--ink-soft); }
+  .gt-body { max-width: 38rem; margin-top: 1.6rem; }
+  .gt-short { font: 400 1.4rem/1.5 var(--r-serif); color: var(--ink); margin: 0 0 1rem; }
+  .gt-more, .gt-less, .gt-see { font: 300 1.12rem/1.6 var(--r-serif); color: var(--ink-soft); margin: 0 0 1rem; }
+  .gt-body a { color: var(--accent); }
+</style>

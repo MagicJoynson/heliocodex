@@ -55,7 +55,6 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
       { label: 'NASA, Titan', url: 'https://science.nasa.gov/saturn/moons/titan/' },
       { label: 'ESA, Huygens', url: 'https://www.esa.int/Science_Exploration/Space_Science/Cassini-Huygens' },
       { label: 'NASA, Dragonfly', url: 'https://science.nasa.gov/mission/dragonfly/' },
-      { label: 'Wikipedia, Titan (moon)', url: 'https://en.wikipedia.org/wiki/Titan_(moon)' },
     ],
   },
 
@@ -95,7 +94,6 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
       { label: 'NASA, Europa', url: 'https://science.nasa.gov/jupiter/jupiter-moons/europa/' },
       { label: 'NASA, Europa Clipper', url: 'https://science.nasa.gov/mission/europa-clipper/' },
       { label: 'NASA, Webb finds carbon source on surface of Jupiter’s moon Europa (2023)', url: 'https://science.nasa.gov/missions/webb/nasas-webb-finds-carbon-source-on-surface-of-jupiters-moon-europa/' },
-      { label: 'Wikipedia, Europa (moon)', url: 'https://en.wikipedia.org/wiki/Europa_(moon)' },
     ],
   },
 
@@ -131,7 +129,6 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     sources: [
       { label: 'NASA, Io', url: 'https://science.nasa.gov/jupiter/jupiter-moons/io/' },
       { label: 'NASA, Juno Io flybys', url: 'https://science.nasa.gov/mission/juno/' },
-      { label: 'Wikipedia, Io (moon)', url: 'https://en.wikipedia.org/wiki/Io_(moon)' },
       { label: 'Wikipedia, Volcanism on Io (the 1979 prediction and discovery)', url: 'https://en.wikipedia.org/wiki/Volcanism_on_Io' },
     ],
   },
@@ -170,7 +167,6 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
       { label: 'NASA, Ganymede', url: 'https://science.nasa.gov/jupiter/jupiter-moons/ganymede/' },
       { label: 'NASA, Hubble observations suggest a subsurface ocean on Jupiter’s largest moon (2015)', url: 'https://science.nasa.gov/missions/hubble/nasas-hubble-observations-suggest-underground-ocean-on-jupiters-largest-moon/' },
       { label: 'ESA, JUICE', url: 'https://www.esa.int/Science_Exploration/Space_Science/Juice' },
-      { label: 'Wikipedia, Ganymede (moon)', url: 'https://en.wikipedia.org/wiki/Ganymede_(moon)' },
     ],
   },
   callisto: {
@@ -206,7 +202,6 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     sources: [
       { label: 'NASA, Callisto', url: 'https://science.nasa.gov/jupiter/jupiter-moons/callisto/' },
       { label: 'ESA, JUICE', url: 'https://www.esa.int/Science_Exploration/Space_Science/Juice' },
-      { label: 'Wikipedia, Callisto (moon)', url: 'https://en.wikipedia.org/wiki/Callisto_(moon)' },
     ],
   },
 
@@ -246,7 +241,6 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     sources: [
       { label: 'NASA, Enceladus', url: 'https://science.nasa.gov/saturn/moons/enceladus/' },
       { label: 'NASA, Cassini finds global ocean in Saturn’s moon Enceladus (2015)', url: 'https://science.nasa.gov/missions/cassini/cassini-finds-global-ocean-in-saturns-moon-enceladus/' },
-      { label: 'Wikipedia, Enceladus', url: 'https://en.wikipedia.org/wiki/Enceladus' },
     ],
   },
 
@@ -282,7 +276,6 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     sources: [
       { label: 'NASA, Triton', url: 'https://science.nasa.gov/neptune/moons/triton/' },
       { label: 'NASA Image Library, Global color mosaic of Triton (PIA00317)', url: 'https://images.nasa.gov/details/PIA00317' },
-      { label: 'Wikipedia, Triton (moon)', url: 'https://en.wikipedia.org/wiki/Triton_(moon)' },
     ],
   },
 
@@ -319,7 +312,6 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     sources: [
       { label: 'NASA, Earth’s Moon', url: 'https://science.nasa.gov/moon/' },
       { label: 'NASA, LCROSS impact data indicates water on the Moon (2009)', url: 'https://nssdc.gsfc.nasa.gov/planetary/text/lcross_pr_20091113.txt' },
-      { label: 'Wikipedia, Moon', url: 'https://en.wikipedia.org/wiki/Moon' },
     ],
   },
 

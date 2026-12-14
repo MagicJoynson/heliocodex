@@ -270,10 +270,7 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
       .wnav a { color: var(--ink-soft); }
       /* the opening words sit over the brightest view of the planet: a soft shade behind them keeps them readable */
       main > .beat:first-of-type { position: relative; isolation: isolate; }
-      main > .beat:first-of-type::before { content: ''; position: absolute; z-index: -1; inset: -10vh -6vw -6vh -6vw; pointer-events: none;
-        background: radial-gradient(ellipse 60% 70% at 18% 55%, rgba(0,0,0,.62), rgba(0,0,0,.35) 45%, transparent 75%); }
       main > .beat:first-of-type :is(h1, p) { text-shadow: 0 1px 3px rgba(0,0,0,.55), 0 2px 24px rgba(0,0,0,.55); }
-      @media (max-width: 760px) { main > .beat:first-of-type::before { background: linear-gradient(to top, rgba(0,0,0,.72), rgba(0,0,0,.4) 55%, transparent 90%); } }
       .wgroup { display: flex; gap: clamp(12px, 1.6vw, 22px); }
       .wgroup + .wgroup { padding-left: clamp(12px, 1.6vw, 22px); border-left: 1px solid rgba(255,255,255,.22); }
       .wgroup[data-group='explore'] a { color: var(--ink); }
@@ -368,13 +365,16 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
       .beat:first-child { min-height: 100svh; align-content: end; padding-bottom: 12svh; }
       .beat.last { min-height: 100svh; align-content: end; padding-bottom: 12svh; padding-top: 22svh; }
       .copy { max-width: 31rem; position: relative; }
-      /* a soft pool of shade behind copy that sits over bright sky */
-      .ground .copy::before, .sky .copy::before { content: ''; position: absolute; inset: -12% -18%; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, var(--scrim, rgba(0,0,0,.3)), transparent); }
+      /* a soft dark cloud behind every block of copy: a blurred shadow, so there is no edge to see anywhere, only shade that thins out.
+         Under the text it holds .68, which keeps 4.5:1 over the brightest scene pixels (white clouds, the sun's glint, a pale planet limb). */
+      .copy { isolation: isolate; }
+      .copy::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: 4rem; background: rgba(4,7,12,.68); box-shadow: 0 0 8rem 5.5rem rgba(4,7,12,.74); }
+      @media (max-width: 760px) { .copy::before { box-shadow: 0 0 5rem 3.4rem rgba(4,7,12,.74); } }
       .beat.wide .copy { max-width: 36rem; }
       h1, h2 { font-family: var(--display); font-weight: 400; margin: 0 0 .5em; line-height: 1.04; text-wrap: balance; }
       .copy p { margin: 0 0 1em; color: var(--ink); text-shadow: var(--tshadow); text-wrap: pretty; }
       .kicker { font: 400 .8rem/1.2 var(--mono) !important; letter-spacing: .1em; text-transform: uppercase; color: var(--accent) !important; margin-bottom: 1.2em !important; }
-      .aside { font-size: .84em; color: var(--ink-faint) !important; }
+      .aside { font-size: .875em; color: var(--ink) !important; text-shadow: 0 0 6px rgba(3,6,12,.95), 0 0 16px rgba(3,6,12,.9); }
       .figure-caption, figcaption { font: 400 .74rem/1.5 var(--mono); letter-spacing: .03em; color: var(--ink-soft); margin-top: 8px; max-width: 46em; text-shadow: 0 1px 10px rgba(10,5,4,.8); }
       .numbers { margin: 0 0 1.6em; display: grid; max-width: 29rem; }
       .numbers div { display: flex; align-items: baseline; gap: 8px; padding: .32em 0; }

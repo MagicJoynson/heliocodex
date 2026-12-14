@@ -27,9 +27,11 @@ import '../../styles/record.css';
     page.querySelector('h1')!.textContent = title;
     document.getElementById('cat-note')!.innerHTML = `${why} <a href="/stars">Meet a star</a> lists every star by constellation.`;
   };
-  if (!Number.isInteger(n) || n < 0) fail('No star chosen', 'This page shows one star at a time, picked from the sky map or from a constellation\'s list.');
-  else fetch('/data/stars/catalogue.json').then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).then((d: { fields: string[]; cons: Record<string, string>; stars: (string | number | null)[][] }) => {
-    const row = d.stars.find((s) => s[0] === n);
+  const chosen = Number.isInteger(n) && n >= 0;
+  fetch('/data/stars/catalogue.json').then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).then((d: { fields: string[]; cons: Record<string, string>; stars: (string | number | null)[][] }) => {
+    // with no star chosen, show the brightest one in the list, so the page is never empty
+    const rk = d.fields.indexOf('rank');
+    const row = chosen ? d.stars.find((s) => s[0] === n) : [...d.stars].sort((a, b) => Number(a[rk] ?? 1e9) - Number(b[rk] ?? 1e9))[0];
     if (!row) return fail('Not in this list', 'That number is not one of the catalogue stars. It may be a star with a page of its own.');
     const f = Object.fromEntries(d.fields.map((k, i) => [k, row[i]])) as Record<string, never>;
     const constellation = d.cons[f.con] ?? '';

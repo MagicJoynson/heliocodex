@@ -1,4 +1,4 @@
-:root { --hd-line: var(--line, #232738); --hd-raised: var(--bg-raised, #0e1018); --hd-serif: var(--serif, 'Spectral', Georgia, serif); --hd-sans: var(--sans, 'Inter Variable', system-ui, sans-serif); --hd-ink: var(--ink, #ebe6db); --hd-soft: var(--ink-soft, #c9c3b6); --hd-faint: var(--ink-faint, #9a958a); --hd-accent: var(--accent, #ffb347); --hd-h: var(--header-h, 56px); --hd-gutter: var(--gutter, 16px); }
+:root { --hd-line: var(--line, #232738); --hd-raised: var(--bg-raised, #0e1018); --hd-serif: var(--serif, 'Spectral', Georgia, serif); --hd-sans: var(--sans, 'Spectral', Georgia, serif); --hd-ink: var(--ink, #ebe6db); --hd-soft: var(--ink-soft, #c9c3b6); --hd-faint: var(--ink-faint, #9a958a); --hd-accent: var(--accent, #ffb347); --hd-h: var(--header-h, 56px); --hd-gutter: var(--gutter, 16px); }
 .site-nav { display: flex; align-items: stretch; height: 100%; margin-left: auto; }
 .nav-item { position: relative; display: flex; align-items: center; }
 .nav-top { display: flex; align-items: center; height: 100%; padding: 0 clamp(10px, 1.2vw, 18px); font: 400 1.02rem/1 var(--hd-serif); color: var(--hd-ink); text-decoration: none; white-space: nowrap; }
@@ -8,7 +8,7 @@
 .nav-item:hover .nav-panel, .nav-item:focus-within .nav-panel { opacity: 1; visibility: visible; transform: none; }
 .nav-item:last-child .nav-panel { left: auto; right: 0; }
 .nav-item[data-dismissed] .nav-panel { opacity: 0; visibility: hidden; transform: translateY(4px); }
-.site-nav .nav-3d, .site-nav .nav-item:hover .nav-3d, .site-nav .nav-item:focus-within .nav-3d { color: #ffb347; } /* the brand amber on every page, whatever accent a planet page uses */
+.site-nav .nav-3d[aria-current], .site-nav .nav-item:hover .nav-3d, .site-nav .nav-item:focus-within .nav-3d { color: #ffb347; } /* amber only while the 3D view is the page you are on, so two items never look active */
 .nav-3d:hover { text-decoration: underline; text-underline-offset: .3em; }
 .nav-panel a { display: grid; gap: 2px; padding: 10px 18px; text-decoration: none; }
 .nav-panel a:hover, .nav-panel a:focus-visible { background: color-mix(in srgb, var(--hd-accent) 9%, transparent); outline-offset: -2px; }

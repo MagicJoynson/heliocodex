@@ -10,6 +10,9 @@ import { moonCount, MOONS_AS_OF_TEXT } from '../../data/moon-counts';
 import facts from '../../data/facts.json';
 import { WORLD_PAGES } from '../../data/world-pages';
 const written = (id: string) => !!WORLD_PAGES[id];
+import { existsSync } from 'node:fs';
+// a small round picture for every world that has a real photograph (made from the one on its own page, which carries the credit)
+const thumb = (id: string) => (existsSync(`public/img/thumbs/${id}.jpg`) ? `/img/thumbs/${id}.jpg` : null);
 
 const radius = (b: { meanRadiusKm?: number; radiiKm?: [number, number, number] }) => b.meanRadiusKm ?? (b.radiiKm ? Math.cbrt(b.radiiKm[0] * b.radiiKm[1] * b.radiiKm[2]) : undefined);
 const ECC: Record<string, number> = Object.fromEntries(Object.entries((facts as unknown as { planets: Record<string, { physical: { eccentricity: number } }> }).planets).map(([k, v]) => [k, v.physical.eccentricity]));
@@ -139,9 +142,10 @@ const kuiperMarks = [{ t: 'Plutinos', au: res(NEP, 2, 3), hi: 0 }, { t: 'Twotino
             const cut = r.Q > z.max, cutl = r.q < z.min;
             return (
               <li class:list={['zrow', 'wrow', { cut, cutl }]} style={`--q:${x(Math.max(r.q, z.min))};--Q:${cut ? 100 : x(r.Q)};--a:${x(r.a)};--d:${r.d}px`}>
-                <div class="who">
-                  <a class="nm" href={r.href}>{r.name}</a>
-                  <span class="kd">{r.kind}</span>{!r.planet && <span class="kd">{fmtAu(r.q)}–{fmtAu(r.Q)} au</span>}
+                <div class:list={['who', { pic: !!thumb(r.id) }]}>
+                  {thumb(r.id) && <a class="th" href={r.href} tabindex="-1" aria-hidden="true"><img src={thumb(r.id)!} alt="" width="56" height="56" loading="lazy" decoding="async" /></a>}
+                  <span class="wt"><a class="nm" href={r.href}>{r.name}</a>
+                  <span class="kd">{r.kind}</span>{!r.planet && <span class="kd">{fmtAu(r.q)}–{fmtAu(r.Q)} au</span>}</span>
                 </div>
                 <div class="ch" aria-hidden="true"><div class="t">{z.ticks.map((t) => <i class="tk" data-t={t.toLocaleString('en-GB')} style={`--x:${pct(z, t)}`} />)}<span class="rg" /><span class:list={['dt', { solid: r.solid }]} /></div></div>
                 <dl class="fg">
@@ -165,7 +169,7 @@ const kuiperMarks = [{ t: 'Plutinos', au: res(NEP, 2, 3), hi: 0 }, { t: 'Twotino
     </section>
   ))}
 
-  <p class="w-more">Orbit sizes and radii: NASA/JPL Solar System Dynamics and the JPL Small-Body Database. Moon counts: JPL’s list of planetary satellites, read on {MOONS_AS_OF_TEXT}. Light time and year length are worked out from the distance. Each line runs from a world’s nearest point to the Sun to its farthest, with the dot at its average distance; a line that runs off the edge of its chart carries on. Stars have their own pages under <a href="/stars">Stars</a>.</p>
+  <p class="w-more">Round pictures are cut from the photograph on each world’s own page, where it is credited in full. Orbit sizes and radii: NASA/JPL Solar System Dynamics and the JPL Small-Body Database. Moon counts: JPL’s list of planetary satellites, read on {MOONS_AS_OF_TEXT}. Light time and year length are worked out from the distance. Each line runs from a world’s nearest point to the Sun to its farthest, with the dot at its average distance; a line that runs off the edge of its chart carries on. Stars have their own pages under <a href="/stars">Stars</a>.</p>
 </Reading>
 
 <style>
@@ -203,7 +207,7 @@ const kuiperMarks = [{ t: 'Plutinos', au: res(NEP, 2, 3), hi: 0 }, { t: 'Twotino
   .z-head h2 { font: 300 clamp(1.5rem, 2.4vw, 1.9rem)/1.1 var(--r-serif); margin: 0; }
   .z-about { font: 300 1.05rem/1.55 var(--r-serif); color: var(--ink-soft); margin: 0; max-width: 40rem; }
   .z-after { font: 300 1rem/1.55 var(--r-serif); color: var(--ink-faint); margin: 1.2rem 0 0; max-width: 44rem; }
-  .zbox { position: relative; --who: 12rem; --fg: 24rem; border-top: 1px solid var(--rule); background: linear-gradient(rgba(236,231,220,.02), transparent 40%); }
+  .zbox { position: relative; --who: 15rem; --fg: 24rem; border-top: 1px solid var(--rule); background: linear-gradient(rgba(236,231,220,.02), transparent 40%); }
   .zrows { list-style: none; margin: 0; padding: 0; }
   .zrow { display: grid; grid-template-columns: var(--who) minmax(0, 1fr) var(--fg); align-items: center; column-gap: 0; }
   .zrow .t { position: absolute; inset: 0 1rem; }
@@ -227,6 +231,10 @@ const kuiperMarks = [{ t: 'Plutinos', au: res(NEP, 2, 3), hi: 0 }, { t: 'Twotino
   .wrow > .fg { grid-area: fg; }
   .wrow > .more { grid-area: more; }
   .zaxis + .zrows, .zaxis + .zhist { }
+  .who.pic { display: flex; align-items: center; gap: .75rem; }
+  .who .th { flex: none; display: block; width: 56px; height: 56px; border-radius: 50%; overflow: hidden; background: #0b0c12; }
+  .who .th img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .who .wt { min-width: 0; }
   .who .nm { display: block; font: 400 1.1rem/1.25 var(--r-serif); color: var(--ink); }
   .who .nm:hover { color: var(--accent); }
   .who .kd { display: block; margin-top: .15rem; font: 400 .8125rem/1.35 var(--r-mono); color: var(--ink-faint); }

@@ -26,14 +26,17 @@ const strip = portraits.map((p) => ({ ...p, h: (p.km / jupiterKm) / p.disc, w: (
 const sun = strip[0];
 const worlds = strip.slice(1);
 import Tonight from '../components/Tonight.astro';
+import WhatsNew from '../components/WhatsNew.astro';
+import ZoomOut from '../components/ZoomOut.astro';
 import { DEEP_SKY } from '../data/deep-sky';
 // one ladder from a single world to the whole universe; each figure is already stated on its own page or in the 3D view.
 // Every picture is one the site already shows and credits elsewhere; the credit line sits under the row.
 const earth = portraits.find((p) => p.slug === 'earth')!;
 const jupiter = portraits.find((p) => p.slug === 'jupiter')!;
+const neptune = portraits.find((p) => p.slug === 'neptune')!;
 const reach: { name: string; size: string; go: string; page?: string; pageLabel?: string; src: string; alt: string; credit: string; pos?: string }[] = [
-  { name: 'The Earth', size: '12,742 km across', go: 'earth', page: '/earth', pageLabel: 'Read', src: earth.src, alt: earth.alt, credit: `Apollo 17 crew, ${plainCredit(earth.credit)}`, pos: '50% 50%' },
-  { name: 'The Solar System', size: 'Neptune is 4.5 billion km from the Sun', go: 'solar-system', page: '/worlds', pageLabel: 'Every world', src: jupiter.src, alt: jupiter.alt, credit: `Jupiter: ${plainCredit(jupiter.credit)}`, pos: '50% 50%' },
+  { name: 'The Earth', size: '12,742 km across', go: 'earth', page: '/earth', pageLabel: 'Earth page', src: earth.src, alt: earth.alt, credit: `Apollo 17 crew, ${plainCredit(earth.credit)}`, pos: '50% 50%' },
+  { name: 'The Solar System', size: 'Neptune is 4.5 billion km from the Sun', go: 'solar-system', page: '/worlds', pageLabel: 'Every world', src: neptune.src, alt: neptune.alt, credit: `Neptune, ${plainCredit(neptune.credit)}`, pos: '50% 50%' },
   { name: 'The nearest stars', size: 'Proxima Centauri is 4.25 light years away', go: 'neighbourhood', page: '/stars', pageLabel: 'The stars', src: '/img/learn/proxima-centauri-hubble.jpg', alt: 'A single bright star with four thin spikes of light, among a few faint stars.', credit: 'ESA/Hubble and NASA, CC BY 4.0', pos: '50% 50%' },
   { name: 'The Milky Way', size: 'About 100,000 light years across', go: 'milky-way', page: '/atlas/galaxies', pageLabel: 'Galaxies', src: '/img/learn/milky-way-panorama-eso.jpg', alt: 'The whole sky pieced together, with the Milky Way as a bright band across the middle.', credit: 'ESO/S. Brunier, CC BY 4.0', pos: '50% 50%' },
   { name: 'The universe we can see', size: 'About 93 billion light years across', go: 'cosmic-web', src: '/img/learn/hubble-ultra-deep-field.jpg', alt: 'A black sky crowded with small galaxies of many shapes and colours.', credit: 'NASA, ESA, S. Beckwith (STScI) and the HUDF Team, CC BY 4.0', pos: '50% 50%' },
@@ -44,7 +47,6 @@ const looks = lookIds.map((id) => DEEP_SKY.find((d) => d.id === id)).filter((d):
   const dist = d.cells.find((c) => c.key === 'distance');
   return { id: d.id, name: d.name, kind: d.kind, dist: dist ? `${dist.value} ${dist.unit ?? ''}`.trim() : '', lead: d.lead, src: d.photo.src, alt: d.photo.alt, credit: plainCredit(d.photo.caption) + (/colours chosen/.test(d.photo.caption) ? '; colours chosen' : '') };
 });
-const orion = DEEP_SKY.find((d) => d.id === 'orion-nebula')!;
 const ways: { name: string; text: string; href: string }[] = [
   { name: 'Fly', text: 'The whole model, from the Earth out to the oldest light there is.', href: '/explore?enter=1' },
   { name: 'Learn', text: `${lessons.length} lessons, each from a first look to the equations.`, href: '/learn' },
@@ -52,36 +54,24 @@ const ways: { name: string; text: string; href: string }[] = [
   { name: 'Try', text: 'Put two stars side by side, drawn to scale.', href: '/stars/compare' },
 ];
 ---
-<Base title="Heliocodex: a universe beyond imagination, within reach" path="/" jsonld={{ '@context': 'https://schema.org', ...siteLd, potentialAction: { '@type': 'SearchAction', target: 'https://heliocodex.com/search?q={search_term_string}', 'query-input': 'required name=search_term_string' } }} description="From the world under your feet to the oldest light there is, in real photographs and measurements. Fly through it in 3D, learn how it works, or see what is above you tonight.">
+<Base title="Heliocodex: everything up there, measured" path="/" jsonld={{ '@context': 'https://schema.org', ...siteLd, potentialAction: { '@type': 'SearchAction', target: 'https://heliocodex.com/search?q={search_term_string}', 'query-input': 'required name=search_term_string' } }} description="From the world under your feet to the oldest light there is, in real photographs and measurements. Fly through it in 3D, learn how it works, or see what is above you tonight.">
   <script is:inline>
     // links made before the 3D view moved (/?go=mars and the like) still land in it
     if (/[?&](go|gl)=?/.test(location.search)) location.replace('/explore' + location.search + location.hash);
   </script>
 
-  <section class="win" aria-labelledby="home-h">
-    <picture>
-      <source media="(max-width: 760px)" srcset="/img/hero/orion-hubble-900-portrait.jpg" width="900" height="1395" />
-      <img class="win-img" src="/img/hero/orion-hubble-2400.jpg" alt="The Orion Nebula: glowing pink, gold and blue gas shaped into folds and arcs, with bright young stars at its heart." width="2400" height="1350" fetchpriority="high" />
-    </picture>
-    <div class="win-text">
-      <p class="win-k">Heliocodex</p>
-      <h1 id="home-h">A universe beyond imagination, <em>within reach.</em></h1>
-      <p class="win-lede">Real photographs, real measurements, and a model you can fly through.</p>
-      <p class="win-cta"><a class="win-enter" href="/explore?enter=1">Enter the universe</a><a class="win-alt" href="/explore?tour=1">Take the guided tour in 3D</a></p>
-    </div>
-    <p class="win-cap"><b>The Orion Nebula</b>, about 1,300 light years away. NASA, ESA, M. Robberto (Space Telescope Science Institute/ESA) and the Hubble Space Telescope Orion Treasury Project Team, CC BY 4.0, cropped. <a href={`/deep-sky/${orion.id}`}>Read about it</a></p>
-  </section>
+  <ZoomOut />
 
   <Tonight />
+  <WhatsNew />
 
   <section class="reach" aria-labelledby="reach-h">
     <div class="wrap">
-      <p class="k">How far will you go</p>
       <h2 id="reach-h">Start at home. Keep going.</h2>
       <ol class="reach-row">
         {reach.map((r) => (
           <li>
-            <a class="rp" href={`/explore?go=${r.go}`} aria-label={`Fly there: ${r.name}, in 3D`}>
+            <a class="rp" href={`/explore?go=${r.go}`} aria-label={`${r.size} ${r.name}. Fly there in 3D`}>
               <img src={r.src} alt={r.alt} loading="lazy" decoding="async" style={`object-position:${r.pos ?? '50% 50%'}`} />
               <span class="rp-t"><span class="rp-fig">{r.size}</span><b>{r.name}</b></span>
             </a>
@@ -95,8 +85,7 @@ const ways: { name: string; text: string; href: string }[] = [
 
   <section class="look" aria-labelledby="look-h">
     <div class="wrap">
-      <p class="k">Beyond the Solar System</p>
-      <h2 id="look-h">Look at these.</h2>
+      <h2 id="look-h">Three objects beyond the Solar System.</h2>
       <div class="look-grid">
         {looks.map((l) => (
           <figure class="lkf"><a class="lk" href={`/deep-sky/${l.id}`}>
@@ -112,15 +101,14 @@ const ways: { name: string; text: string; href: string }[] = [
 
   <section class="ways" aria-labelledby="ways-h">
     <div class="wrap">
-      <p class="k">Four ways in</p>
-      <h2 id="ways-h">Fly, learn, look up, try.</h2>
+      <h2 id="ways-h">What you can do here.</h2>
       <ul class="ways-list">
         {ways.map((w) => <li><a href={w.href}><b>{w.name}</b><span>{w.text}</span><i aria-hidden="true">→</i></a></li>)}
       </ul>
     </div>
   </section>
 
-  <section class="ss-head" aria-labelledby="ss-h"><div class="wrap"><p class="k">The Solar System</p><h2 id="ss-h">The Sun and its eight planets, to one scale.</h2></div></section>
+  <section class="ss-head" aria-labelledby="ss-h"><div class="wrap"><h2 id="ss-h">The Sun and its eight planets, to one scale.</h2></div></section>
 
   <section class="home-hero" aria-label="The Sun and the eight planets">
     <figure class="family" tabindex="0" aria-label="The Sun's eight planets to one scale. On a phone, scroll sideways.">
@@ -137,6 +125,7 @@ const ways: { name: string; text: string; href: string }[] = [
         </ol>
       </div>
       <figcaption>
+        <span class="swipe">Swipe sideways for the outer planets →</span>
         The Sun and its eight planets in real spacecraft photographs, all drawn to one scale. The distances would never fit: at this size, Neptune would be <b id="nep">about 5 kilometres</b> off to the right. <a href="/explore">See it at true size and distance</a>.
       </figcaption>
     </figure>
@@ -193,35 +182,6 @@ const ways: { name: string; text: string; href: string }[] = [
 
 <style>
 
-  /* the front door: one real photograph fills the first screen. The slogan sits low on the left, over the dark part of the picture. */
-  .win { position: relative; overflow: hidden; background: #07080d; min-height: clamp(560px, calc(100svh - 56px), 860px); display: grid; align-content: end; border-bottom: 1px solid rgba(236,231,220,.12); }
-  .win-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
-  .win::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,8,13,.82) 0%, rgba(7,8,13,.5) 38%, rgba(7,8,13,0) 66%), linear-gradient(0deg, rgba(7,8,13,.9) 0%, rgba(7,8,13,0) 42%); }
-  .win-text { position: relative; z-index: 2; padding: 0 var(--edge) clamp(76px, 12vh, 120px); max-width: calc(46rem + var(--edge)); }
-  .win-k { font: 400 .8125rem/1.4 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: #ffd9a0; margin: 0 0 .9rem; text-shadow: 0 1px 8px rgba(7,8,13,.9), 0 0 2px rgba(7,8,13,.9); }
-  .win h1 { font: 350 clamp(2.3rem, 4.6vw, 4.1rem)/1.06 'Fraunces Variable', Georgia, serif; letter-spacing: -.02em; margin: 0; max-width: 15ch; text-wrap: balance; color: #f4efe4; }
-  .win h1 em { font-style: italic; color: #ffcf8a; }
-  .win-lede { font: 400 1.15rem/1.5 var(--serif); color: #f0ebe0; margin: 1.1rem 0 0; max-width: 28rem; }
-  .win-cta { display: flex; flex-wrap: wrap; gap: .8rem 1rem; align-items: center; margin: 1.6rem 0 0; }
-  .win-enter, .win-alt { display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; border-radius: 999px; font: 500 .9rem/1 var(--sans); text-decoration: none; border: 1px solid var(--accent); }
-  .win-enter { background: var(--accent); color: #1a1205; }
-  .win-enter:hover { background: #ffc673; }
-  .win-alt { color: #ffd9a0; background: rgba(7,8,13,.45); }
-  .win-alt:hover { background: rgba(255,179,71,.16); }
-  .win-enter:focus-visible, .win-alt:focus-visible, .win-cap a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-  .win-cap { position: absolute; z-index: 2; right: var(--edge); bottom: 18px; margin: 0; max-width: 24rem; text-align: right; font: italic 400 .8125rem/1.45 var(--serif); color: #d8d2c5; }
-  .win-cap b { font-style: normal; font-weight: 400; color: #f4efe4; }
-  .win-cap a { color: #ffd9a0; }
-  @media (max-width: 760px) {
-    .win { min-height: 0; height: min(760px, calc(100svh - 56px)); }
-    .win-img { object-position: 50% 30%; }
-    .win::after { background: linear-gradient(0deg, rgba(7,8,13,.96) 0%, rgba(7,8,13,.7) 38%, rgba(7,8,13,.1) 78%); }
-    .win-text { padding-bottom: 150px; max-width: none; }
-    .win h1 { font-size: 2.3rem; }
-    .win-lede { font-size: 1.05rem; }
-    .win-cap { left: var(--edge); right: var(--edge); max-width: none; text-align: left; bottom: 14px; }
-  }
-
   /* the sections below the photograph share one outer width and one kind of heading */
   .wrap { max-width: var(--page); margin: 0 auto; padding: 0 var(--gutter); }
   .reach, .look, .ways, 
@@ -251,7 +211,7 @@ const ways: { name: string; text: string; href: string }[] = [
   .rp b { font: 350 1.25rem/1.15 'Fraunces Variable', Georgia, serif; }
   .rp:hover img, .rp:focus-visible img { transform: scale(1.03); }
   .rp:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
-  .rp-more { position: absolute; z-index: 3; top: 10px; right: 10px; padding: 6px 11px; font: 400 .8125rem/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #ffd9a0; background: rgba(7,8,13,.7); border: 1px solid rgba(255,179,71,.5); border-radius: 999px; text-decoration: none; }
+  .rp-more { white-space: nowrap; position: absolute; z-index: 3; top: 10px; right: 10px; padding: 6px 11px; font: 400 .8125rem/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #ffd9a0; background: rgba(7,8,13,.7); border: 1px solid rgba(255,179,71,.5); border-radius: 999px; text-decoration: none; }
   .rp-more:hover, .rp-more:focus-visible { background: rgba(255,179,71,.2); }
   @media (max-width: 860px) {
     .reach-row { overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .5rem; }
@@ -312,6 +272,8 @@ const ways: { name: string; text: string; href: string }[] = [
   .worlds a:hover span, .worlds a:focus-visible span { color: var(--accent); }
   .family figcaption { position: relative; z-index: 2; font: italic 300 .95rem/1.5 'Spectral', Georgia, serif; color: var(--ink-soft); max-width: none; padding: 1rem var(--edge) 0; margin-left: 0; }
   .family figcaption > * , .family figcaption { text-wrap: pretty; }
+  .swipe { display: none; }
+  @media (max-width: 760px) { .swipe { display: block; margin-bottom: .4rem; font: 400 .8125rem/1.4 var(--mono); letter-spacing: .04em; font-style: normal; color: var(--accent); } }
   .family figcaption b { font-weight: 400; color: var(--ink-soft); }
   .family figcaption a { color: var(--ink-soft); text-decoration-color: rgba(233,196,138,.5); text-underline-offset: .18em; }
   /* on a phone all eight fit across, still to one scale; the small rocky planets' names alternate above and below */

@@ -111,7 +111,7 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
       <dl class="words">
         {words.map((t) => (
           <div>
-            <dt><a href={`/glossary#${t.id}`}>{t.term}</a></dt>
+            <dt><a href={`/glossary/${t.id}`}>{t.term}</a></dt>
             <dd>{t.short}</dd>
           </div>
         ))}
