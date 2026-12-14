@@ -61,7 +61,8 @@ import { PLANNED_LESSONS } from '../../data/plan';
     </div>
     <div class="sh-words" id="sh-words">
       <h1>Pick one and say hello</h1>
-      <p class="lead"><span class="long">Every star you can see is a sun, with its own distance, colour and story. </span>{withPage.length.toLocaleString('en-GB')} of them have a page here, {stars.length} have a name, and this is the sky tonight with them in place. Touch a named one.</p>
+      <p class="lead"><span class="long">Every star you can see is a sun, with its own distance, colour and story. </span>{withPage.length.toLocaleString('en-GB')} of them have a page here, {stars.length} have a name, and this is the sky tonight with them in place.</p>
+      <p class="place" id="sh-place"></p>
       <p class="go"><a class="btn" href="/sky">Open the sky map</a><a class="btn alt" href="/stars/table">Every star in a table</a><a class="btn alt" href="/stars/compare">Compare two stars</a></p>
     </div>
   </header>
@@ -170,6 +171,7 @@ import { PLANNED_LESSONS } from '../../data/plan';
   .sh-words { position: relative; padding: clamp(3rem, 10vw, 7rem) var(--gutter, 24px) clamp(1.4rem, 3vw, 2.4rem); max-width: calc(var(--page, 76rem)); width: 100%; margin: 0 auto; background: linear-gradient(to top, rgba(5,7,12,.94) 0%, rgba(5,7,12,.82) 55%, rgba(5,7,12,0) 100%); }
   @media (min-width: 900px) { .sh-words { width: auto; max-width: 34rem; margin: 0 auto 0 max(var(--gutter, 24px), calc((100vw - var(--page, 76rem)) / 2 + var(--gutter, 24px))); padding: 0 0 clamp(2rem, 5vw, 4rem); background: none; } }
   .sh-words h1 { font: 300 clamp(2.5rem, 6.4vw, 4.8rem)/1 var(--r-serif); letter-spacing: -.02em; margin: 0 0 1rem; text-wrap: balance; max-width: 40rem; }
+  .sh-words .place { margin: .5rem 0 0; font: 400 .8125rem/1.4 var(--r-mono); letter-spacing: .02em; color: var(--ink-soft); }
   .sh-words .lead { font: 300 clamp(1.12rem, 1rem + .45vw, 1.3rem)/1.5 var(--r-serif); color: var(--ink-soft); margin: 0; max-width: 38rem; }
   @media (max-width: 599px) { .sh-words { padding-top: 1.5rem; } .sh-words h1 { font-size: 2.3rem; margin-bottom: .6rem; } .sh-words .lead { font-size: 1rem; } .sh-words .long { display: none; } .sh-words .go { gap: 8px; margin-top: 1rem; } .sh-words .go .btn { min-height: 44px; padding: 0 1rem; font-size: .95rem; } }
   .starpick { position: absolute; z-index: 2; transform: translate(-50%, -135%); padding: .55rem .9rem; border-radius: 999px; background: rgba(9,10,14,.94); border: 1px solid rgba(255,255,255,.28); color: var(--ink); font: 400 1rem/1 var(--r-serif); text-decoration: none; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center; }
@@ -296,6 +298,10 @@ import { PLANNED_LESSONS } from '../../data/plan';
   if (box && canvas && words && pick) {
     const ctx = canvas.getContext('2d')!;
     const kept = readPlace(), g = CITIES[guess()];
+    const tap = matchMedia('(pointer: coarse)').matches ? 'Touch' : 'Click';
+    const hereName = kept ? (kept.name || 'your saved place') : g[0];
+    const note = document.getElementById('sh-place');
+    if (note) note.textContent = kept ? `The sky tonight from ${hereName}, the place you chose on the sky map. ${tap} a named star to meet it.` : `The sky tonight from ${hereName}, a guess from your device\u2019s clock. Choose your own place on the sky map. ${tap} a named star to meet it.`;
     const lat = kept ? kept.lat : g[1], lon = kept ? kept.lon : g[2];
     let data: SkyData | null = null, marks: Mark[] = [], off = 0;
     const paint = () => {
@@ -310,6 +316,9 @@ import { PLANNED_LESSONS } from '../../data/plan';
       off = side ? Math.min(W * 0.4, r.right - b.left + 24) : 0;
       const w = W - off;
       ctx.translate(off, 0);
+      // the sky is drawn beside the words, so its left edge fades out rather than ending on a line
+      const fade = off ? `linear-gradient(to right, transparent ${Math.max(0, off - 40)}px, #000 ${off + 120}px)` : 'none';
+      canvas.style.webkitMaskImage = fade; canvas.style.maskImage = fade;
       const room: Room = side ? { foot: h, clear: [], top: 0 } : { foot: r.top - b.top + 24, clear: [], top: 0 };
       marks = draw(ctx, w, h, data, moment(new Date(), lat, lon), wholeSky(w, h, room), { figures: true, names: true, path: true }, null, room);
     };

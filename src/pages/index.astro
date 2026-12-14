@@ -20,7 +20,10 @@ const startPack = PACKS.find((p) => p.id === 'start-here')!;
 const picks = ['how-stars-live-and-die', 'what-a-black-hole-is', 'the-expanding-universe', 'when-galaxies-collide', 'how-galaxies-form-and-change', 'the-cosmic-web'].map((id) => lessons.find((l) => l.id === id)).filter((l) => l && cover(l)).slice(0, 3).map((l) => ({ id: l!.id, title: l!.data.title, summary: l!.data.summary, pic: cover(l!) }));
 const plainCredit = (c: string) => c.replace(/<[^>]+>/g, '').replace(/^[\s\S]*?Credit:\s*/, '').replace(/\.$/, '').trim();
 // every subject with the picture of the first lesson in it that has one, so the subjects can be browsed by eye
-const strandCards = strands.map((g) => { const withPic = lessons.filter((l) => l.data.strand === g.strand).sort((a, b) => a.data.order - b.data.order).find((l) => cover(l)); return { ...g, pic: withPic ? cover(withPic) : undefined, from: withPic?.data.title }; }).map((g) => ({ ...g, credit: g.pic ? plainCredit(g.pic.caption) : '' }));
+// a credit that fits on one line: where a caption has no "Credit:" marker, its last sentence is the credit
+const oneLine = (c: string) => { const t = plainCredit(c); if (/Credit:/.test(c)) return t.length > 120 ? t.split(/\.\s+(?=[A-Z])/)[0] : t; const parts = t.split(/(?<=\.)\s+/).filter(Boolean); return (parts[parts.length - 1] ?? t).replace(/\.$/, ''); };
+const usedPics = new Set<string>(picks.filter((p) => p.pic).map((p) => p.pic!.src));
+const strandCards = strands.map((g) => { const withPic = lessons.filter((l) => l.data.strand === g.strand).sort((a, b) => a.data.order - b.data.order).find((l) => { const c = cover(l); return c && !usedPics.has(c.src); }); const pic = withPic ? cover(withPic) : undefined; if (pic) usedPics.add(pic.src); return { ...g, pic: pic ?? undefined, credit: pic ? oneLine(pic.caption) : '' }; });
 const jupiterKm = portraits.find((p) => p.slug === 'jupiter')!.km;
 // every picture is sized so that its disc is (diameter ÷ Jupiter's) × --j across
 const strip = portraits.map((p) => ({ ...p, h: (p.km / jupiterKm) / p.disc, w: (p.km / jupiterKm) / p.disc * (p.width / p.height) }));
@@ -146,15 +149,15 @@ const ways: { name: string; text: string; href: string }[] = [
           </a>
           <ul class="b-picks">
             {picks.map((l) => (
-              <li><a href={`/learn/${l.id}`}>{l.pic && <img src={l.pic.src} alt="" width="160" height="160" loading="lazy" decoding="async" />}<span><b>{l.title}</b><span>{l.summary}</span>{l.pic && <small class="b-cr">{plainCredit(l.pic.caption)}</small>}</span></a></li>
+              <li><a href={`/learn/${l.id}`}>{l.pic && <img src={l.pic.src} alt="" width="160" height="160" loading="lazy" decoding="async" />}<span><b>{l.title}</b><span>{l.summary}</span>{l.pic && <small class="b-cr">{oneLine(l.pic.caption)}</small>}</span></a></li>
             ))}
           </ul>
         </div>
         <p class="b-k">Or choose a subject</p>
         <ul class="b-subj">
           {strandCards.map((g) => <li><a href={`/learn/subject/${g.strand}`}>{g.pic && <img src={g.pic.src} alt="" width="320" height="180" loading="lazy" decoding="async" />}<span>{g.name}</span></a>{g.credit && <small class="b-cr">{g.credit}</small>}</li>)}
+          <li class="b-subj-all"><a href="/learn"><span>All {lessons.length} lessons</span><small class="b-cr">Every subject, in order</small></a></li>
         </ul>
-        <p class="b-more-lessons"><a class="b-all" href="/learn">All {lessons.length} lessons</a></p>
       </div>
     </section>
 
@@ -363,9 +366,11 @@ const ways: { name: string; text: string; href: string }[] = [
   .b-cr-lead { padding: 0 1.5rem 1.2rem; margin-top: -.6rem; }
   .b-picks a > span > .b-cr { margin-top: .35rem; }
   .b-cr { display: block; margin-top: .3rem; font: 400 .8125rem/1.35 var(--r-mono); letter-spacing: .01em; color: var(--ink-soft); }
-  .b-subj { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 1rem 1.1rem; }
+  .b-subj { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 1.1rem; }
   .b-subj a { display: grid; gap: .45rem; color: var(--ink); text-decoration: none; font: 400 1.02rem/1.3 var(--r-serif); }
   .b-subj img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 2px; display: block; opacity: .92; background: #0b0c12; }
+  .b-subj-all a { align-content: center; justify-items: start; min-height: 100%; padding: 1rem 1.1rem; border: 1px solid var(--rule); color: var(--accent); }
+  .b-subj-all a span::after { content: ' →'; }
   .b-subj a:hover, .b-subj a:focus-visible { color: var(--accent); }
   .b-subj a:hover img, .b-subj a:focus-visible img { opacity: 1; }
   @media (max-width: 600px) { .b-subj { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem .8rem; } .b-subj img { aspect-ratio: 4 / 3; } }
