@@ -146,7 +146,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   local.add(new THREE.AmbientLight(0x8890a0, 0.015));
 
   // ---- the other planets, as plain lit globes until each gets its own ground
-  const TEX: Record<string, string> = { mercury: '2k_mercury.jpg', venus: '2k_venus_atmosphere.jpg', earth: '2k_earth_daymap.jpg', mars: '2k_mars.jpg', jupiter: '2k_jupiter.jpg', saturn: '2k_saturn.jpg', uranus: '2k_uranus.jpg', neptune: '2k_neptune.jpg' };
+  const TEX: Record<string, string> = { mercury: '2k_mercury.webp', venus: '2k_venus_atmosphere.jpg', earth: '2k_earth_day.webp', mars: '2k_mars.webp', jupiter: '2k_jupiter.webp', saturn: '2k_saturn.webp', uranus: '2k_uranus.jpg', neptune: '2k_neptune.jpg' };
   const globeGeo = new THREE.SphereGeometry(1, 96, 48);
   const loader = new THREE.TextureLoader();
   const globes = new Map<string, THREE.Group>();
