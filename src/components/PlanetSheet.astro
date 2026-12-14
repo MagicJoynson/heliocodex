@@ -7,7 +7,7 @@ import '../styles/record.css';
 interface Props { world: string; name: string }
 const { world, name } = Astro.props;
 ---
-<section class="psheet" id="sheet" aria-labelledby="sheet-h">
+<section class="psheet" id="sheet" data-world={world} aria-labelledby="sheet-h">
   <div class="psheet-in">
     <h2 id="sheet-h">{name} in numbers</h2>
     <Fragment set:html={sheet(planetCells(world))} />
@@ -15,8 +15,8 @@ const { world, name } = Astro.props;
   </div>
 </section>
 <style>
-  .psheet { position: relative; z-index: 5; background: #0b0b0c; color: #ece7dc; border-top: 1px solid rgba(236,231,220,.12); border-bottom: 1px solid rgba(236,231,220,.12);
-    --r-serif: 'Spectral', Georgia, serif; --r-mono: 'IBM Plex Mono', ui-monospace, monospace; --ink: #ece7dc; --ink-soft: #d8d2c5; --ink-faint: #a8a296; --rule: rgba(236,231,220,.14); --accent: #e9c48a; }
+  .psheet { position: relative; z-index: 5; background: var(--night, #0b0b0c); color: var(--ink, #ece7dc); border-top: 1px solid color-mix(in srgb, var(--ink, #ece7dc) 12%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--ink, #ece7dc) 12%, transparent);
+    --r-serif: 'Spectral', Georgia, serif; --r-mono: 'IBM Plex Mono', ui-monospace, monospace; --rule: color-mix(in srgb, var(--ink, #ece7dc) 16%, transparent) }
   /* the first scene after the sheet starts close under it, not after a screen of empty sky */
   :global(.psheet + .beat) { min-height: 100svh; padding-top: clamp(40px, 8vh, 90px); align-content: start; }
   .psheet-in { max-width: 72rem; margin: 0 auto; padding: clamp(36px, 6vw, 72px) var(--pad, 24px); }
@@ -28,6 +28,34 @@ const { world, name } = Astro.props;
   .psheet :global(.rec-sheet .rc:last-child:nth-child(odd)) { grid-column: auto; }
   .psheet-src { font: 400 .92rem/1.5 var(--r-serif); color: var(--ink-soft); margin: 1.1rem 0 0; }
   .psheet-src a { color: var(--accent); margin-left: .6rem; }
+
+  /* each world sets the sheet in its own face and arrangement; the cells and figures are the same for all */
+  .psheet h2 { font-family: var(--display, var(--r-serif)); }
+  .psheet-src a { color: var(--accent); }
+  /* Mercury: caps, ruled like an instrument table */
+  .psheet[data-world='mercury'] h2 { text-transform: uppercase; font-stretch: 125%; letter-spacing: .04em; font-size: clamp(1.3rem, 2.2vw, 1.8rem); }
+  .psheet[data-world='mercury'] :global(.rec-sheet .rc) { border-top: 1px solid var(--rule); padding-top: .7rem; }
+  /* Venus: set on the right, like its opening copy */
+  .psheet[data-world='venus'] h2, .psheet[data-world='venus'] .psheet-src { text-align: right; }
+  .psheet[data-world='venus'] h2 { font-style: italic; }
+  /* Earth: centred, wide */
+  .psheet[data-world='earth'] h2, .psheet[data-world='earth'] .psheet-src { text-align: center; }
+  /* Mars: a rust rule on top of every cell */
+  .psheet[data-world='mars'] :global(.rec-sheet .rc) { border-top: 2px solid color-mix(in srgb, var(--accent) 70%, transparent); padding-top: .7rem; }
+  /* Jupiter: faint horizontal bands, like its cloud belts */
+  .psheet[data-world='jupiter'] :global(.rec-sheet .rc:nth-child(-n+4)) { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+  .psheet[data-world='jupiter'] :global(.rec-sheet .rc) { padding-top: .6rem; padding-bottom: .6rem; }
+  /* Saturn: centred between two thin rings */
+  .psheet[data-world='saturn'] h2, .psheet[data-world='saturn'] .psheet-src { text-align: center; }
+  .psheet[data-world='saturn'] h2 { letter-spacing: .06em; }
+  .psheet[data-world='saturn'] .psheet-in { border-block: 1px solid var(--rule); outline: 1px solid var(--rule); outline-offset: 6px; margin-block: 14px; }
+  /* Uranus: right-aligned, pale cyan */
+  .psheet[data-world='uranus'] h2, .psheet[data-world='uranus'] .psheet-src { text-align: right; }
+  /* Neptune: caps, a bright blue rule on top of each cell */
+  .psheet[data-world='neptune'] h2 { text-transform: uppercase; font-weight: 700; letter-spacing: .03em; font-size: clamp(1.8rem, 3vw, 2.6rem); }
+  .psheet[data-world='neptune'] :global(.rec-sheet .rc) { border-top: 2px solid var(--accent); padding-top: .7rem; }
+  /* the Sun: an amber glow rule under the heading */
+  .psheet[data-world='sun'] h2 { padding-bottom: .6rem; border-bottom: 1px solid var(--accent); box-shadow: 0 10px 22px -14px var(--accent); }
   @media (max-width: 980px) {
     .psheet :global(.rec-sheet) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .psheet :global(.rec-sheet .rc:nth-child(4n+1)) { padding-left: 1.2rem; border-left: 1px solid var(--rule); }
