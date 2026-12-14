@@ -22,7 +22,7 @@ const groups = [['Galaxies', galaxies], ['Nebulae and their remains', nebulae], 
             <a href={`/deep-sky/${d.id}`}>
               <img src={d.photo.src} alt="" width={d.photo.width} height={d.photo.height} loading="lazy" />
               <span class="ds-name">{d.name}</span>
-              <span class="ds-meta">{d.kind}, {d.constellation}, {dist(d)}</span>
+              <span class="ds-meta">{[d.kind, d.constellation, dist(d)].filter(Boolean).join(', ')}</span>
             </a>
           </li>
         ))}
@@ -34,9 +34,10 @@ const groups = [['Galaxies', galaxies], ['Nebulae and their remains', nebulae], 
             {list.filter((d) => /^Messier \d/.test(d.name)).map((d) => (
               <li>
                 <a href={`/deep-sky/${d.id}`}>
-                  <img src={d.photo.src} alt="" width="64" height="64" loading="lazy" />
+                  <img src={`/img/thumbs/ds/${d.id}.jpg`} alt="" width="64" height="64" loading="lazy" />
                   <span class="ds-cn">{d.name}</span>
-                  <span class="ds-cm">{d.kind}, {d.constellation}, {dist(d)}</span>
+                  <span class="ds-cm">{d.kind}</span>
+                  <span class="ds-cm">{[d.constellation, dist(d)].filter(Boolean).join(' · ')}</span>
                 </a>
               </li>
             ))}
@@ -60,11 +61,26 @@ const groups = [['Galaxies', galaxies], ['Nebulae and their remains', nebulae], 
   .ds-meta { font: 300 .95rem/1.45 var(--r-serif); color: var(--ink-soft); }
   .ds-more { font: 300 1.15rem/1.3 var(--r-serif); color: var(--ink-soft); margin: clamp(28px, 4vw, 44px) 0 .8rem; padding-top: .9rem; border-top: 1px solid var(--rule); }
   .ds-compact { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 0 clamp(16px, 2.4vw, 32px); }
-  .ds-compact a { display: grid; grid-template-columns: 64px minmax(0, 1fr); grid-template-areas: "i n" "i m"; column-gap: .9rem; align-items: center; padding: .6rem 0; border-bottom: 1px solid rgba(236,231,220,.08); text-decoration: none; color: inherit; }
+  .ds-compact a { display: grid; grid-template-columns: 64px minmax(0, 1fr); grid-template-areas: "i n" "i m" "i m2"; column-gap: .9rem; align-items: center; padding: .6rem 0; border-bottom: 1px solid rgba(236,231,220,.08); text-decoration: none; color: inherit; }
   .ds-compact img { grid-area: i; width: 64px; height: 64px; object-fit: cover; border-radius: 50%; display: block; background: #0b0c12; }
   .ds-cn { grid-area: n; font: 400 1.1rem/1.25 var(--r-serif); align-self: end; }
+  .ds-compact a { grid-template-rows: auto auto auto; }
   .ds-cm { grid-area: m; font: 300 .9rem/1.4 var(--r-serif); color: var(--ink-soft); align-self: start; }
+  .ds-cm + .ds-cm { grid-area: m2; }
   .ds-compact a:hover .ds-cn, .ds-compact a:focus-visible .ds-cn { color: var(--accent); }
+  /* on wide screens the named objects sit in a mosaic of unequal tiles, not a row of equal ones */
+  @media (min-width: 900px) {
+    .ds-list { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .ds-list li { grid-column: span 4; }
+    .ds-list li:nth-child(6n + 1) { grid-column: span 8; }
+    .ds-list li:nth-child(6n + 2) { grid-column: span 4; }
+    .ds-list li:nth-child(6n + 3) { grid-column: span 4; }
+    .ds-list li:nth-child(6n + 4) { grid-column: span 8; }
+    .ds-list li:nth-child(6n + 5) { grid-column: span 5; }
+    .ds-list li:nth-child(6n) { grid-column: span 7; }
+    .ds-list img { height: 15rem; }
+    .ds-list li:nth-child(6n + 1) .ds-name, .ds-list li:nth-child(6n + 4) .ds-name { font-size: 1.9rem; }
+  }
   @media (max-width: 600px) {
     .ds-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
     .ds-list img { height: 6.5rem; }
