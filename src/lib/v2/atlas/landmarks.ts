@@ -85,7 +85,7 @@ export const landmarks: Landmark[] = [
   { id: 'oort-outer', name: 'The Oort cloud ends', value: 'perhaps 100,000 au', metres: 1e5 * AU, side: 'distance', known: 'theory',
     note: 'The outer edge is put at anywhere from 10,000 to 100,000 au. Out here the Sun’s hold is so weak that a passing star can knock a comet loose.',
     source: { label: 'NASA, Oort cloud facts', url: 'https://science.nasa.gov/solar-system/oort-cloud/facts/' } },
-  { id: 'proxima', name: 'Proxima Centauri', value: '4.2 light years', metres: 4.2465 * LY, side: 'distance',
+  { id: 'proxima', name: 'Proxima Centauri', value: '4.25 light years', metres: 4.2465 * LY, side: 'distance',
     note: 'The nearest star to the Sun, a small red dwarf with at least one planet.',
     source: { label: 'European Southern Observatory, 24 August 2016: a planet found round the nearest star', url: 'https://www.eso.org/public/news/eso1629/' } },
   { id: 'trappist-1', name: 'TRAPPIST-1', value: 'about 40 light years', metres: 40.7 * LY, side: 'distance',

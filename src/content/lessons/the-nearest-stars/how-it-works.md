@@ -16,7 +16,7 @@ The space round the Sun is the one part of the galaxy where we can count nearly 
 
 | Star | Distance | Visible light, Sun = 1 |
 |---|---|---|
-| Proxima Centauri | 4.2 light years | About 1/17,000 |
+| Proxima Centauri | 4.25 light years | About 1/17,000 |
 | Alpha Centauri A (Rigil Kentaurus) | 4.4 | 1.5 |
 | Alpha Centauri B (Toliman) | 4.4 | 0.4 |
 | Barnard's Star | 5.9 | About 1/2,300 |
