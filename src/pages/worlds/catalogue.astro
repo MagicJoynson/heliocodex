@@ -167,19 +167,19 @@ const orbitOptions = orbitIds.map((id) => [id, id === 'sun' ? 'The Sun' : tidy(n
   .cat-head { max-width: 52rem; margin-bottom: clamp(20px, 3vw, 32px); }
   .cat-head h1 { font: 300 clamp(1.8rem, 3.2vw, 2.6rem)/1.1 var(--r-serif); margin: 0 0 .9rem; text-wrap: balance; }
   .cat-head .lead { font: 300 clamp(1.08rem, 1rem + .3vw, 1.25rem)/1.55 var(--r-serif); color: var(--ink-soft); margin: 0; }
-  .cat-fold > summary { font: 400 .8125rem/1 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); cursor: pointer; padding: 14px 0; min-height: 44px; list-style: none; border-top: 1px solid var(--rule); }
+  .cat-fold > summary { font: 400 1rem/1 var(--r-serif); letter-spacing: 0; text-transform: none; color: var(--accent); cursor: pointer; padding: 14px 0; min-height: 44px; list-style: none; border-top: 1px solid var(--rule); }
   .cat-fold > summary::-webkit-details-marker { display: none; }
   .cat-fold > summary::after { content: ' +'; }
   .cat-fold[open] > summary::after { content: ' −'; }
   .cat-fold[hidden] { display: none; }
   .cat-controls { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: end; padding: 4px 0 18px; border-bottom: 1px solid var(--rule); }
-  .f { display: grid; gap: 5px; font: 400 .8125rem/1 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+  .f { display: grid; gap: 5px; font: 400 1rem/1.2 var(--r-serif); letter-spacing: 0; text-transform: none; color: var(--ink-faint); }
   .f input, .f select { font: 400 1rem/1.2 var(--r-serif); color: var(--ink); background: transparent; border: 1px solid var(--rule); border-radius: 3px; padding: 9px 10px; min-height: 44px; letter-spacing: 0; text-transform: none; }
   .f select option { background: #0e1018; color: var(--ink); }
   .f-q input { min-width: 12rem; }
   .c { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font: 400 1rem/1.2 var(--r-serif); color: var(--ink-soft); }
   .c input { width: 20px; height: 20px; accent-color: var(--accent); }
-  .reset { font: 400 .8125rem/1 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); background: none; border: 0; border-bottom: 1px solid rgba(255,179,71,.5); padding: 12px 0 6px; cursor: pointer; min-height: 44px; }
+  .reset { font: 400 1rem/1 var(--r-serif); letter-spacing: 0; text-transform: none; color: var(--accent); background: none; border: 0; border-bottom: 1px solid rgba(255,179,71,.5); padding: 12px 0 6px; cursor: pointer; min-height: 44px; }
   .cat-count { font: 400 .8125rem/1.4 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); margin: 14px 0 6px; }
   .cat-wrap { overflow-x: auto; }
   .cat { width: 100%; border-collapse: collapse; font: 400 1rem/1.35 var(--r-serif); }
@@ -194,7 +194,7 @@ const orbitOptions = orbitIds.map((id) => [id, id === 'sun' ? 'The Sun' : tidy(n
   .cat tbody th a:hover, .cat tbody th a:focus-visible { color: var(--accent); border-bottom-color: var(--accent); }
   .cat td { color: var(--ink-soft); }
   .cat .go { white-space: nowrap; }
-  .cat .go a { font: 400 .8125rem/1.2 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(255,179,71,.5); padding-bottom: 2px; }
+  .cat .go a { font: 400 1rem/1.2 var(--r-serif); letter-spacing: 0; text-transform: none; color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(255,179,71,.5); padding-bottom: 2px; }
   .cat tr[hidden] { display: none; }
   .cat-none { font: 300 1.1rem/1.5 var(--r-serif); color: var(--ink-soft); margin: 1.2rem 0; }
   .cat-none[hidden] { display: none; }
