@@ -7,7 +7,7 @@ sources:
   - { label: "Kruijer et al., Age of Jupiter inferred from the distinct genetics and formation times of meteorites (PNAS, 2017)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5495263" }
   - { label: "Canup, Forming a Moon with an Earth-like Composition via a Giant Impact (Science, 2012)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6476314" }
   - { label: "Tsiganis et al., Origin of the orbital architecture of the giant planets of the Solar System (Nature, 2005)", url: "https://pubmed.ncbi.nlm.nih.gov/15917800/" }
-  - { label: "Wikipedia, Formation and evolution of the Solar System", url: "https://en.wikipedia.org/wiki/Formation_and_evolution_of_the_Solar_System" }
+  - { label: "Kant, Natural History and Theory of the Heavens (1755), in W. Hastie's translation, Kant's Cosmogony (1900)", url: "https://archive.org/details/kantscosmogonyas00kantuoft" }
   - { label: "ESO, First confirmed image of a newborn planet caught in the dust around young star", url: "https://www.eso.org/public/news/eso1821/" }
   - { label: "Keppler et al., Discovery of a planetary-mass companion within the gap of the transition disk around PDS 70 (A&A, 2018)", url: "https://arxiv.org/abs/1806.11568" }
   - { label: "Benisty et al., A Circumplanetary Disk Around PDS70c (ApJL, 2021)", url: "https://arxiv.org/abs/2108.07123" }

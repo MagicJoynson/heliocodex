@@ -9,7 +9,6 @@ sources:
   - { label: "OpenStax, Astronomy 2e, 21.4 Planets beyond the Solar System: Search and Discovery", url: "https://openstax.org/books/astronomy-2e/pages/21-4-planets-beyond-the-solar-system-search-and-discovery" }
   - { label: "OpenStax, Astronomy 2e, 18.2 Measuring Stellar Masses", url: "https://openstax.org/books/astronomy-2e/pages/18-2-measuring-stellar-masses" }
   - { label: "OpenStax, Astronomy 2e, 26.3 Properties of Galaxies", url: "https://openstax.org/books/astronomy-2e/pages/26-3-properties-of-galaxies" }
-  - { label: "Wikipedia, Doppler effect", url: "https://en.wikipedia.org/wiki/Doppler_effect" }
   - { label: "Physics Today, The fall and rise of the Doppler effect", url: "https://physicstoday.aip.org/features/the-fall-and-rise-of-the-doppler-effect" }
   - { label: "Way, Origins of the Expanding Universe: V. M. Slipher and the discovery of the expansion (arXiv:1212.5499)", url: "https://arxiv.org/abs/1212.5499" }
   - { label: "Hubble, A relation between distance and radial velocity among extra-galactic nebulae (PNAS 15, 1929; archive.org copy)", url: "https://archive.org/stream/hubble736874/A%20relation%20between%20distance%20and%20radial%20velocity%20among%20extra-galactic%20nebulae%20by%20Edwin%20Hubble_djvu.txt" }
@@ -21,7 +20,7 @@ sources:
   - { label: "Planck Collaboration, Planck 2018 results VI: cosmological parameters (arXiv:1807.06209)", url: "https://arxiv.org/abs/1807.06209" }
   - { label: "Will, The confrontation between general relativity and experiment (Living Reviews in Relativity, arXiv:gr-qc/0103036)", url: "https://arxiv.org/abs/gr-qc/0103036" }
   - { label: "Okun, Selivanov and Telegdi, On the interpretation of the redshift in a static gravitational field (Am. J. Phys. 68, 115; arXiv:physics/9907017)", url: "https://arxiv.org/abs/physics/9907017" }
-  - { label: "Wikipedia, Pound-Rebka experiment", url: "https://en.wikipedia.org/wiki/Pound%E2%80%93Rebka_experiment" }
+  - { label: "Pound and Rebka, Apparent weight of photons (Physical Review Letters 4, 337, 1960)", url: "https://doi.org/10.1103/PhysRevLett.4.337" }
 lastChecked: 2026-11-12
 ---
 **Trumpets on a train.** Doppler was a mathematician working in Prague, and he had no proof. It came from the Netherlands in 1845, from a young scientist called Christophorus Buys Ballot. He put trumpeters on an open railway wagon on the line out of Utrecht and had them hold one steady note while the engine pulled them past listeners standing by the track. A first try in February was ruined by hail and snow. In June it worked: the note was heard about half a tone higher as the train came on and about half a tone lower as it went away, according to an account in *Physics Today*.
@@ -42,7 +41,7 @@ lastChecked: 2026-11-12
 
 The oldest light of all was given off by glowing gas at about 3,000 degrees, when the universe was about 380,000 years old. It has been stretched so far that it now arrives as microwaves, as if from something only 2.7 degrees above the coldest possible temperature.
 
-**Three kinds of redshift.** The first is the Doppler kind, from movement through space. The second is the stretching of space, which is the one that matters for far galaxies. It is not really a speed at all, and it is a mistake to read a large z as "faster than light". The third comes from gravity: light climbing away from a heavy object loses a little energy and is reddened. In 1960 Robert Pound and Glen Rebka measured this at Harvard University by sending gamma rays 22.5 metres up a tower. The shift was 2.5 parts in a thousand million million, as Einstein's theory said it should be.
+**Three kinds of redshift.** The first is the Doppler kind, from movement through space. The second is the stretching of space, which is the one that matters for far galaxies. It is not really a speed at all, and it is a mistake to read a large z as "faster than light". The third comes from gravity: light climbing away from a heavy object loses a little energy and is reddened. In 1960 Robert Pound and Glen Rebka measured this at Harvard University by sending gamma rays up and down a tower. The shift was a few parts in a thousand million million, as Einstein's theory said it should be, and later runs of the experiment confirmed it to one per cent.
 
 **Slipher's work.** Slipher worked at the Lowell Observatory in Flagstaff, Arizona, from 1901 to 1954. He reported the speed of Andromeda on 17 September 1912. Nobody then knew what the "spiral nebulae" were. That they were other galaxies was shown by Hubble in the 1920s, and Hubble's rule of 1929 rested on Slipher's shifts and on new ones measured by Milton Humason. Andromeda is one of the few exceptions to the rule. It is close enough for the pull between it and the Milky Way to beat the growth of space.
 

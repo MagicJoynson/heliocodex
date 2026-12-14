@@ -4,7 +4,6 @@ sources:
   - { label: "NASA, The History of Hubble", url: "https://science.nasa.gov/mission/hubble/overview/the-history-of-hubble/" }
   - { label: "NASA, Astronaut Missions to Hubble", url: "https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/" }
   - { label: "NASA, Why Have a Telescope in Space?", url: "https://science.nasa.gov/mission/hubble/overview/why-a-space-telescope-in-space/" }
-  - { label: "Wikipedia, Hubble Space Telescope", url: "https://en.wikipedia.org/wiki/Hubble_Space_Telescope" }
   - { label: "NASA, Hubble's Mirror Flaw", url: "https://science.nasa.gov/mission/hubble/overview/hubbles-mirror-flaw" }
   - { label: "NASA, STS-61 (Hubble Servicing Mission 1)", url: "https://www.nasa.gov/mission_pages/shuttle/shuttlemissions/archives/sts-61.html" }
   - { label: "NASA, James Webb Space Telescope", url: "https://science.nasa.gov/mission/webb/" }
@@ -25,7 +24,7 @@ Why would anyone put a telescope in space, where nobody can reach it to mend it?
 
 The best known is the Hubble Space Telescope. It was carried up by a space shuttle on 24 April 1990 and is still working. It is the size of a bus, 13 metres long, with a mirror 2.4 metres across. It circles the Earth a little under 500 km up, at about 27,000 km an hour, and goes round once every 95 minutes.
 
-Hubble began with a disaster. Its first pictures were blurred. The mirror had been ground to the wrong shape: too flat at the edge by 2.2 thousandths of a millimetre, about a fiftieth of the width of a hair. Hubble had been built to be visited, and in December 1993 seven astronauts flew up and fitted it with what were, in effect, glasses. The pictures have been sharp ever since. There were five visits in all, and each one replaced worn parts and fitted new instruments, which is a large part of why Hubble has lasted so long. By NASA's count it has made more than 1.7 million observations. It sees from the ultraviolet through the light we can see and into the near infrared.
+Hubble began with a disaster. Its first pictures were blurred. The mirror had been ground to the wrong shape: too flat away from its centre, by an error ten times larger than the design allowed. Hubble had been built to be visited, and in December 1993 seven astronauts flew up and fitted it with what were, in effect, glasses. The pictures have been sharp ever since. There were five visits in all, and each one replaced worn parts and fitted new instruments, which is a large part of why Hubble has lasted so long. By NASA's count it has made more than 1.7 million observations. It sees from the ultraviolet through the light we can see and into the near infrared.
 
 Hubble's successor is the James Webb Space Telescope, launched on 25 December 2021. Its mirror is 6.5 metres across, too wide for any rocket, so it is made of 18 six-sided pieces that were folded for launch and opened out in space. Each piece is coated in a film of real gold, because gold is very good at reflecting infrared light, the kind Webb is built to see.
 

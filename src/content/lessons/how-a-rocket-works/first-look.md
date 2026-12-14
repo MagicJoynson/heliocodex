@@ -7,7 +7,8 @@ sources:
   - { label: "NASA, What was the Saturn V?", url: "https://www.nasa.gov/learning-resources/for-kids-and-students/what-was-the-saturn-v-grades-5-8/" }
   - { label: "NASA et al., Saturn V News Reference (December 1968)", url: "https://archive.org/details/saturn-v-news-reference" }
   - { label: "NASA Marshall Space Flight Center, Saturn V Flight Manual SA-503", url: "https://ntrs.nasa.gov/citations/19750063889" }
-  - { label: "Wikipedia, Falcon 9 (landings, as of 7 November 2026)", url: "https://en.wikipedia.org/wiki/Falcon_9" }
+  - { label: "US Space Force, 45th Space Wing launches ORBCOMM and lands a first-stage booster for the first time (21 December 2015)", url: "https://www.patrick.spaceforce.mil/News/Article-Display/Article/732882/45th-space-wing-successfully-launches-orbcomm-historically-lands-first-stage-bo/" }
+  - { label: "SpacePolicyOnline, SpaceX breaks own record for Falcon 9 launches (October 2024: 335 landings, 310 reflights)", url: "https://spacepolicyonline.com/news/spacex-breaks-own-record-for-falcon-9-launches/" }
   - { label: "NASA image library, Falcon 9 landing after the Crew-13 launch", url: "https://images.nasa.gov/details/NHQ20261001_admin_0012" }
 ---
 Blow up a balloon and let it go. Air rushes out of the neck one way, and the balloon shoots off the other way. A rocket does the same thing with far more force. It burns fuel to make very hot gas, and throws that gas out of its back as fast as it can. Throwing the gas backward pushes the rocket forward. That is the whole idea. It is one of Isaac Newton's laws of motion: every push comes with an equal push back.
@@ -22,4 +23,4 @@ An empty tank is dead weight. So a big rocket is really several rockets stacked 
 
 This is the Saturn V leaving for the Moon on 16 July 1969 with three men on top. It stood 111 metres high, about as tall as a 36-storey building. In its first stage, five engines burned nearly 14 tonnes of fuel and oxygen every second. Together they pushed upward with a force about a fifth greater than the weight of the whole rocket. That small margin is why it seemed to rise so slowly at first.
 
-For most of the space age, the big first stage of a rocket was thrown away after one flight. That has changed. This is the first stage of a Falcon 9 rocket on 1 October 2026, landing upright on its own flame after sending four people on their way to the International Space Station. The first landing like this was on 21 December 2015. By November 2026 there had been more than 650, and one booster had flown 37 times.
+For most of the space age, the big first stage of a rocket was thrown away after one flight. That has changed. This is the first stage of a Falcon 9 rocket on 1 October 2026, landing upright on its own flame after sending four people on their way to the International Space Station. The first landing like this was on 21 December 2015. Since then boosters have landed hundreds of times, and many have flown again.

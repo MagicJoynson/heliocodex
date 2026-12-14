@@ -5,7 +5,6 @@ sources:
   - { label: "NASA, Astronaut Missions to Hubble", url: "https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/" }
   - { label: "NASA, Hubble Science Highlights", url: "https://science.nasa.gov/mission/hubble/science/science-highlights/" }
   - { label: "NASA, Hubble vs. Webb", url: "https://science.nasa.gov/mission/hubble/observatory/hubble-vs-webb/" }
-  - { label: "Wikipedia, Hubble Space Telescope", url: "https://en.wikipedia.org/wiki/Hubble_Space_Telescope" }
   - { label: "NASA, Hubble's Mirror Flaw", url: "https://science.nasa.gov/mission/hubble/overview/hubbles-mirror-flaw" }
   - { label: "NASA, STS-61 (Hubble Servicing Mission 1)", url: "https://www.nasa.gov/mission_pages/shuttle/shuttlemissions/archives/sts-61.html" }
   - { label: "NASA, James Webb Space Telescope", url: "https://science.nasa.gov/mission/webb/" }
@@ -16,7 +15,15 @@ sources:
   - { label: "ESA, Europe's role in JWST", url: "https://sci.esa.int/web/jwst/-/45728-europe-s-role" }
   - { label: "NASA, Webb Telescope Overview", url: "https://science.nasa.gov/mission/webb/science-overview/science-explainers/telescope-overview/" }
   - { label: "NASA, NASA Completes Webb Telescope Review, Commits to Launch in Early 2021", url: "https://www.nasa.gov/news-release/nasa-completes-webb-telescope-review-commits-to-launch-in-early-2021/" }
-  - { label: "Wikipedia, Space telescope", url: "https://en.wikipedia.org/wiki/Space_telescope" }
+  - { label: "NASA, Compton Gamma Ray Observatory (HEASARC): launched 5 April 1991, re-entered 4 June 2000", url: "https://heasarc.gsfc.nasa.gov/docs/cgro/" }
+  - { label: "NASA, Chandra X-ray Observatory: launched 23 July 1999", url: "https://science.nasa.gov/mission/chandra/" }
+  - { label: "NASA, Spitzer Space Telescope ends its mission (30 January 2020)", url: "https://science.nasa.gov/missions/spitzer/nasas-spitzer-space-telescope-ends-mission-of-astronomical-discovery" }
+  - { label: "NASA, Fermi: launched 11 June 2008", url: "https://science.nasa.gov/mission/fermi/" }
+  - { label: "NASA, NASA retires Kepler Space Telescope (30 October 2018)", url: "https://www.nasa.gov/news-release/nasa-retires-kepler-space-telescope-passes-planet-hunting-torch" }
+  - { label: "ESA, Last command sent to ESA's Planck space telescope (October 2013)", url: "https://www.esa.int/Science_Exploration/Space_Science/Planck/Last_command_sent_to_ESA_s_Planck_space_telescope" }
+  - { label: "ESA, Gaia end of observations (15 January 2025)", url: "https://www.cosmos.esa.int/web/gaia/end-of-observations" }
+  - { label: "NASA, Observatories (TESS, launched 18 April 2018)", url: "https://science.nasa.gov/universe/observatories/" }
+  - { label: "ESA, Euclid (launched 1 July 2023)", url: "https://www.esa.int/missions/about-us/directorates/science/euclid" }
   - { label: "NASA, Introduction to the Electromagnetic Spectrum", url: "https://science.nasa.gov/ems/01_intro" }
   - { label: "NASA Goddard SVS, 50th Anniversary of NASA's OAO 2 Mission", url: "https://svs.gsfc.nasa.gov/12916" }
   - { label: "ESO, Extremely Large Telescope facts", url: "https://elt.eso.org/about/facts" }
@@ -30,7 +37,7 @@ lastChecked: 2026-11-12
 
 **The idea.** In 1946, eleven years before anything had been put into orbit, the American astronomer Lyman Spitzer wrote a paper setting out what a large telescope in space could do. He spent much of the next thirty years persuading people to build one. The first space telescope to work was an American satellite called OAO-2 in 1968, which looked at the sky in ultraviolet. Hubble was approved in the 1970s and named after Edwin Hubble, who showed that there are other galaxies and that they are moving apart.
 
-**The flaw, and the repair.** Hubble's mirror is one of the most exactly made objects there is. It was made exactly wrong. A measuring device used to check its shape had been put together with one lens 1.3 mm out of place, so the mirror was polished with great care to the wrong curve. The error at the edge, 2.2 thousandths of a millimetre, is about a fiftieth of the width of a hair, taking a hair as a tenth of a millimetre. Worked out here. Because the error was known so exactly, it could be cancelled. In December 1993 the shuttle *Endeavour* carried up a new camera with the opposite error built in, and a set of small mirrors on arms to correct the light for the other instruments. Astronauts visited Hubble five times in all, the last time in May 2009, replacing cameras, batteries and the spinning wheels that keep it pointed. It can hold its aim to within 0.007 of a second of arc. That is the width of a human hair seen from about 3 km away. Worked out here, taking a hair as a tenth of a millimetre.
+**The flaw, and the repair.** Hubble's mirror is one of the most exactly made objects there is. It was made exactly wrong. A measuring device used to check its shape had been put together with one lens 1.3 mm out of place, so the mirror was polished with great care to the wrong curve. NASA puts the error at ten times the tolerance the design needed. Because the error was known so exactly, it could be cancelled. In December 1993 the shuttle *Endeavour* carried up a new camera with the opposite error built in, and a set of small mirrors on arms to correct the light for the other instruments. Astronauts visited Hubble five times in all, the last time in May 2009, replacing cameras, batteries and the spinning wheels that keep it pointed. It can hold its aim to within 0.007 of a second of arc. That is the width of a human hair seen from about 3 km away. Worked out here, taking a hair as a tenth of a millimetre.
 
 **What Hubble has done.** By March 2024 Hubble had made more than 1.7 million observations, and astronomers had written more than 23,000 papers from them, according to NASA. It made the first precise measurement of the rate at which the universe is expanding, helped to show that the expansion is speeding up, showed that nearly every large galaxy has a giant black hole in the middle, and took the long "deep field" pictures that showed thousands of galaxies in patches of sky that had looked empty.
 

@@ -7,7 +7,8 @@ sources:
   - { label: "NASA, What was the Saturn V?", url: "https://www.nasa.gov/learning-resources/for-kids-and-students/what-was-the-saturn-v-grades-5-8/" }
   - { label: "NASA et al., Saturn V News Reference (December 1968)", url: "https://archive.org/details/saturn-v-news-reference" }
   - { label: "NASA Marshall Space Flight Center, Saturn V Flight Manual SA-503", url: "https://ntrs.nasa.gov/citations/19750063889" }
-  - { label: "Wikipedia, Falcon 9 (landings, as of 7 November 2026)", url: "https://en.wikipedia.org/wiki/Falcon_9" }
+  - { label: "US Space Force, 45th Space Wing launches ORBCOMM and lands a first-stage booster for the first time (21 December 2015)", url: "https://www.patrick.spaceforce.mil/News/Article-Display/Article/732882/45th-space-wing-successfully-launches-orbcomm-historically-lands-first-stage-bo/" }
+  - { label: "SpacePolicyOnline, SpaceX breaks own record for Falcon 9 launches (October 2024: 335 landings, 310 reflights)", url: "https://spacepolicyonline.com/news/spacex-breaks-own-record-for-falcon-9-launches/" }
   - { label: "NASA image library, Falcon 9 landing after the Crew-13 launch", url: "https://images.nasa.gov/details/NHQ20261001_admin_0012" }
 lastChecked: 2026-11-11
 ---
@@ -31,7 +32,7 @@ Add the fuel and oxygen in the three stages and you get about 2,600 tonnes, out 
 
 **Goddard's rocket.** It burned petrol and liquid oxygen, climbed 41 feet, which is 12.5 metres, and landed 184 feet, or 56 metres, away. Six years earlier Goddard had written that a rocket might one day reach the Moon, and newspapers had laughed at him. In the 1930s his rockets reached heights of about 2,400 metres.
 
-**Landing a booster.** After a Falcon 9's first stage has done its work it turns, steers itself down through the air with four grid-shaped fins, relights its engines to slow down and lands on four legs that fold out. By 7 November 2026 the Falcon 9 had been launched 701 times, and its boosters had landed 659 times in 670 attempts.
+**Landing a booster.** After a Falcon 9's first stage has done its work it turns, steers itself down through the air with four grid-shaped fins, relights its engines to slow down and lands on four legs that fold out. By October 2024, less than nine years after the first landing, its boosters had landed 335 times and been flown again 310 times.
 
 <figure class="photo">
   <img src="/img/learn/artemis-ii-booster-separation.jpg" alt="Two slim white rockets with orange flames tumble away to left and right against a dark blue sky. Below them is a small cluster of four bright white lights." width="912" height="1300" loading="lazy" />
