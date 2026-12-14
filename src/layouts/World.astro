@@ -270,10 +270,7 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
       .wnav a { color: var(--ink-soft); }
       /* the opening words sit over the brightest view of the planet: a soft shade behind them keeps them readable */
       main > .beat:first-of-type { position: relative; isolation: isolate; }
-      main > .beat:first-of-type::before { content: ''; position: absolute; z-index: -1; inset: -10vh -6vw -6vh -6vw; pointer-events: none;
-        background: radial-gradient(ellipse 60% 70% at 18% 55%, rgba(0,0,0,.62), rgba(0,0,0,.35) 45%, transparent 75%); }
       main > .beat:first-of-type :is(h1, p) { text-shadow: 0 1px 3px rgba(0,0,0,.55), 0 2px 24px rgba(0,0,0,.55); }
-      @media (max-width: 760px) { main > .beat:first-of-type::before { background: linear-gradient(to top, rgba(0,0,0,.72), rgba(0,0,0,.4) 55%, transparent 90%); } }
       .wgroup { display: flex; gap: clamp(12px, 1.6vw, 22px); }
       .wgroup + .wgroup { padding-left: clamp(12px, 1.6vw, 22px); border-left: 1px solid rgba(255,255,255,.22); }
       .wgroup[data-group='explore'] a { color: var(--ink); }
@@ -368,10 +365,13 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
       .beat:first-child { min-height: 100svh; align-content: end; padding-bottom: 12svh; }
       .beat.last { min-height: 100svh; align-content: end; padding-bottom: 12svh; padding-top: 22svh; }
       .copy { max-width: 31rem; position: relative; }
-      /* a soft pool of shade behind every block of copy, so it reads over bright sky, cloud or sea (the text only, never a card) */
-      .beat:not(:first-of-type) .copy::before { content: ''; position: absolute; inset: -14% -20%; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgba(3,6,12,.76) 0%, rgba(3,6,12,.6) 64%, transparent), radial-gradient(closest-side, var(--scrim, rgba(0,0,0,.3)), transparent); }
-      .ground .copy::before { background: radial-gradient(closest-side, rgba(3,6,12,.84) 0%, rgba(3,6,12,.68) 66%, transparent), radial-gradient(closest-side, var(--scrim, rgba(0,0,0,.3)), transparent) !important; }
-      .beat:not(:first-of-type) .copy { isolation: isolate; }
+      /* a soft dark backing behind every block of copy (text only, no card edge): feathered at the sides, so it reads as shade, not a box.
+         At .64 it keeps 4.5:1 over the brightest scene pixels (white clouds, the sun's glint, a pale planet limb). */
+      .copy { isolation: isolate; }
+      .copy::before { content: ''; position: absolute; inset: -3.2rem -5rem; z-index: -1; pointer-events: none; background: rgba(4,7,12,.64);
+        -webkit-mask-image: linear-gradient(to right, transparent, #000 4.8rem, #000 calc(100% - 4.8rem), transparent), linear-gradient(to bottom, transparent, #000 3.1rem, #000 calc(100% - 3.1rem), transparent); -webkit-mask-composite: source-in;
+        mask-image: linear-gradient(to right, transparent, #000 4.8rem, #000 calc(100% - 4.8rem), transparent), linear-gradient(to bottom, transparent, #000 3.1rem, #000 calc(100% - 3.1rem), transparent); mask-composite: intersect; }
+      @media (max-width: 760px) { .copy::before { inset: -2rem -1.2rem; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 1.6rem, #000 calc(100% - 1.6rem), transparent); mask-image: linear-gradient(to bottom, transparent, #000 1.6rem, #000 calc(100% - 1.6rem), transparent); } }
       .beat.wide .copy { max-width: 36rem; }
       h1, h2 { font-family: var(--display); font-weight: 400; margin: 0 0 .5em; line-height: 1.04; text-wrap: balance; }
       .copy p { margin: 0 0 1em; color: var(--ink); text-shadow: var(--tshadow); text-wrap: pretty; }

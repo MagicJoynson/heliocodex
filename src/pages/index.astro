@@ -35,7 +35,7 @@ const earth = portraits.find((p) => p.slug === 'earth')!;
 const jupiter = portraits.find((p) => p.slug === 'jupiter')!;
 const neptune = portraits.find((p) => p.slug === 'neptune')!;
 const reach: { name: string; size: string; go: string; page?: string; pageLabel?: string; src: string; alt: string; credit: string; pos?: string }[] = [
-  { name: 'The Earth', size: '12,742 km across', go: 'earth', page: '/earth', pageLabel: 'The Earth page', src: earth.src, alt: earth.alt, credit: `Apollo 17 crew, ${plainCredit(earth.credit)}`, pos: '50% 50%' },
+  { name: 'The Earth', size: '12,742 km across', go: 'earth', page: '/earth', pageLabel: 'Earth page', src: earth.src, alt: earth.alt, credit: `Apollo 17 crew, ${plainCredit(earth.credit)}`, pos: '50% 50%' },
   { name: 'The Solar System', size: 'Neptune is 4.5 billion km from the Sun', go: 'solar-system', page: '/worlds', pageLabel: 'Every world', src: neptune.src, alt: neptune.alt, credit: `Neptune, ${plainCredit(neptune.credit)}`, pos: '50% 50%' },
   { name: 'The nearest stars', size: 'Proxima Centauri is 4.25 light years away', go: 'neighbourhood', page: '/stars', pageLabel: 'The stars', src: '/img/learn/proxima-centauri-hubble.jpg', alt: 'A single bright star with four thin spikes of light, among a few faint stars.', credit: 'ESA/Hubble and NASA, CC BY 4.0', pos: '50% 50%' },
   { name: 'The Milky Way', size: 'About 100,000 light years across', go: 'milky-way', page: '/atlas/galaxies', pageLabel: 'Galaxies', src: '/img/learn/milky-way-panorama-eso.jpg', alt: 'The whole sky pieced together, with the Milky Way as a bright band across the middle.', credit: 'ESO/S. Brunier, CC BY 4.0', pos: '50% 50%' },
@@ -71,7 +71,7 @@ const ways: { name: string; text: string; href: string }[] = [
       <ol class="reach-row">
         {reach.map((r) => (
           <li>
-            <a class="rp" href={`/explore?go=${r.go}`} aria-label={`Fly there: ${r.name}, in 3D`}>
+            <a class="rp" href={`/explore?go=${r.go}`} aria-label={`${r.size} ${r.name}. Fly there in 3D`}>
               <img src={r.src} alt={r.alt} loading="lazy" decoding="async" style={`object-position:${r.pos ?? '50% 50%'}`} />
               <span class="rp-t"><span class="rp-fig">{r.size}</span><b>{r.name}</b></span>
             </a>
@@ -211,7 +211,7 @@ const ways: { name: string; text: string; href: string }[] = [
   .rp b { font: 350 1.25rem/1.15 'Fraunces Variable', Georgia, serif; }
   .rp:hover img, .rp:focus-visible img { transform: scale(1.03); }
   .rp:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
-  .rp-more { position: absolute; z-index: 3; top: 10px; right: 10px; padding: 6px 11px; font: 400 .8125rem/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #ffd9a0; background: rgba(7,8,13,.7); border: 1px solid rgba(255,179,71,.5); border-radius: 999px; text-decoration: none; }
+  .rp-more { white-space: nowrap; position: absolute; z-index: 3; top: 10px; right: 10px; padding: 6px 11px; font: 400 .8125rem/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #ffd9a0; background: rgba(7,8,13,.7); border: 1px solid rgba(255,179,71,.5); border-radius: 999px; text-decoration: none; }
   .rp-more:hover, .rp-more:focus-visible { background: rgba(255,179,71,.2); }
   @media (max-width: 860px) {
     .reach-row { overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .5rem; }
