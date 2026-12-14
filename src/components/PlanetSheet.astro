@@ -76,6 +76,7 @@ const { world, name } = Astro.props;
     .psheet :global(.rec-sheet .rc:nth-child(4n+1)) { padding-left: 1.2rem; border-left: 1px solid var(--rule); }
     .psheet :global(.rec-sheet .rc:nth-child(odd)) { padding-left: 0; border-left: 0; }
   }
-  @media (max-width: 700px) { .psheet[data-world='jupiter'] :global(.rec-sheet .rc) { grid-template-columns: minmax(0, 1fr); } .psheet[data-world='jupiter'] :global(.rec-sheet .rc > *) { grid-column: 1 !important; grid-row: auto !important; } }
+  @media (max-width: 700px) { .psheet[data-world='jupiter'] :global(.rec-sheet .rc) { grid-template-columns: minmax(0, 1fr); margin-inline: -1rem; }
+    .psheet[data-world='jupiter'] :global(.rec-sheet .rc:nth-child(n)) { padding-inline: 1rem; border-left: 0; } .psheet[data-world='jupiter'] :global(.rec-sheet .rc > *) { grid-column: 1 !important; grid-row: auto !important; } }
   @media (max-width: 560px) { .psheet :global(.rec-sheet .rc) { padding-right: .6rem; } .psheet :global(.rec-sheet .rc:nth-child(even)) { padding-left: .8rem; } }
 </style>
