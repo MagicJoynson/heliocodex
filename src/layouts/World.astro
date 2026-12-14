@@ -285,6 +285,13 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
       .more-in { max-width: 1180px; margin: 0 auto; padding: clamp(48px, 7vw, 88px) clamp(16px, 4vw, 48px); }
       .more h2::before, .more h2::after { display: none !important; }
       .more h2 { font: 300 clamp(1.8rem, 3vw, 2.6rem)/1.1 'Spectral', Georgia, serif; letter-spacing: -.015em; margin: 0 0 1.4rem; color: var(--ink, #ece7dc); }
+      /* page-level h2 rules (Saturn's spacing, Mercury's and Neptune's capitals) must not reach this panel */
+      .more h2 { display: block; padding: 0; text-transform: none; letter-spacing: -.015em; }
+      /* the scene fades into the panel instead of meeting it at a line */
+      .more { border-top: 0; }
+      .more::before { content: ''; position: absolute; left: 0; right: 0; top: -90px; height: 90px; pointer-events: none; background: linear-gradient(to bottom, transparent, var(--night, #0b0b0c)); }
+      /* the footer lines up with the panel above it and takes the same colour, so there is no step between them */
+      .site-footer { background: var(--night, #08080a) !important; padding-inline: max(clamp(16px, 4vw, 48px), calc((100% - 1180px) / 2 + clamp(16px, 4vw, 48px))) !important; }
       .more-go { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; font: 400 .76rem/1 'IBM Plex Mono', monospace; letter-spacing: .1em; text-transform: uppercase; }
       .more-btn { padding: 15px 22px; border-radius: 999px; background: var(--accent, #e9c48a); color: #160f05 !important; text-decoration: none; }
       .more-btn:hover { background: color-mix(in srgb, var(--accent, #e9c48a) 78%, #fff); }
