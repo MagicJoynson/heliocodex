@@ -103,7 +103,7 @@ const ways: { name: string; text: string; href: string }[] = [
 
   <section class="ways" aria-labelledby="ways-h">
     <div class="wrap">
-      <h2 id="ways-h">What you can do here.</h2>
+      <h2 id="ways-h">Fly through it, read a lesson, check tonight’s sky or compare two stars.</h2>
       <ul class="ways-list">
         {ways.map((w) => <li><a href={w.href}><b>{w.name}</b><span>{w.text}</span><i aria-hidden="true">→</i></a></li>)}
       </ul>
@@ -245,6 +245,7 @@ const ways: { name: string; text: string; href: string }[] = [
   }
 
   /* four ways in: plain rows, no cards */
+  .ways h2 { max-width: 30ch; }
   .ways-list { list-style: none; margin: 2rem 0 0; padding: 0; border-top: 1px solid rgba(236,231,220,.14); }
   .ways-list a { display: grid; grid-template-columns: 13rem minmax(0, 1fr) auto; gap: 1.5rem; align-items: baseline; padding: 1.15rem 0; border-bottom: 1px solid rgba(236,231,220,.14); color: var(--ink); text-decoration: none; }
   .ways-list b { font: 350 1.7rem/1.1 'Fraunces Variable', Georgia, serif; }
