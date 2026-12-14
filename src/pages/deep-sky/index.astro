@@ -35,11 +35,17 @@ const groups = [['Galaxies', galaxies], ['Nebulae and their remains', nebulae], 
   .ds-head h1 { font: 300 clamp(2.4rem, 5.5vw, 4rem)/1.05 var(--r-serif); margin: 0 0 1rem; }
   .ds-head .lead { max-width: 42rem; font: 300 1.2rem/1.55 var(--r-serif); color: var(--ink-soft); }
   .ds-group { margin-top: clamp(32px, 5vw, 56px); }
-  .ds-group h2 { font: 400 .8125rem/1 var(--r-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-faint); margin: 0 0 1rem; }
+  .ds-group h2 { font: 300 clamp(1.5rem, 3vw, 2rem)/1.2 var(--r-serif); color: var(--ink); margin: 0 0 1rem; }
   .ds-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: clamp(16px, 2.4vw, 32px); }
   .ds-list a { display: grid; gap: .5rem; text-decoration: none; color: inherit; border-top: 1px solid var(--rule); padding-top: .9rem; }
   .ds-list img { width: 100%; height: 11rem; object-fit: cover; border-radius: 2px; display: block; }
   .ds-name { font: 300 1.5rem/1.2 var(--r-serif); }
   .ds-list a:hover .ds-name, .ds-list a:focus-visible .ds-name { color: var(--accent); }
   .ds-meta { font: 300 .95rem/1.45 var(--r-serif); color: var(--ink-soft); }
+  @media (max-width: 600px) {
+    .ds-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
+    .ds-list img { height: 6.5rem; }
+    .ds-name { font-size: 1.1rem; }
+    .ds-meta { font-size: .875rem; }
+  }
 </style>

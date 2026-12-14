@@ -69,6 +69,10 @@ import { groups } from '../lib/nav';
     <main id="main" tabindex="-1">
     <canvas id="space" tabindex="-1" aria-label="The Solar System at its true size and distance (at the doorway the planets are drawn larger so they show). The whole journey is also available as a list at Travel the universe in a list, and the controls work from the keyboard."></canvas>
 
+    <div class="loadmark" id="loadmark" aria-hidden="true">
+      <svg viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="27" fill="#ffb347"/><circle class="lm-world" cx="19" cy="27.5" r="4.4" fill="#07080d"/></svg>
+    </div>
+
     <section class="threshold" id="threshold">
       <div class="th-top">
       <h1 class="name">Fly the universe</h1>
@@ -595,6 +599,7 @@ import { groups } from '../lib/nav';
         world.drift(reducedNow() ? 0 : 0.12);
         placeGlow();
         let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = window.setTimeout(placeGlow, 250); });
+        document.getElementById('loadmark')?.remove();
         world.setQuality(prefs.quality ?? 'auto');
         $('status').textContent = params.has('debug') ? `Ready · ${world.backend} · ${world.depthMode}` : matchMedia('(pointer: coarse)').matches ? 'Tap the ring to go in' : 'Click the ring, or press Enter';
         // every moon, where it really is; loaded after the engine is running
@@ -612,6 +617,7 @@ import { groups } from '../lib/nav';
         // ?t=2027-01-01 sets the date (the Sky events links use it, with ?go=<planet>)
         if (params.get('t')) world.setTime(params.get('t'));
       } catch (e) {
+        document.getElementById('loadmark')?.remove();
         $('status').hidden = true;
         $('enter').hidden = true;
         $('nope').hidden = false;
@@ -1420,6 +1426,13 @@ import { groups } from '../lib/nav';
       .view-sheet .look-f input[type='range'] { position: static; appearance: auto; -webkit-appearance: auto; width: 100%; height: 44px; min-height: 44px; margin: 0; accent-color: #f1c98e; color-scheme: dark; }
       .look-f output { font: 400 .8125rem/1 var(--mono); letter-spacing: .06em; color: var(--soft); min-width: 3.2rem; text-align: right; }
       /* no second Enter for someone coming in from the site, or who has been in before */
+      /* while the engine starts, the Transit mark: a small dark world crossing the Sun's disc */
+      .loadmark { display: none; position: fixed; inset: 0; z-index: 4; place-items: center; pointer-events: none; }
+      html.quick .loadmark { display: grid; }
+      .loadmark svg { overflow: visible; }
+      .lm-world { animation: lm-cross 2.4s ease-in-out infinite alternate; }
+      @keyframes lm-cross { from { transform: translate(0, 0); } to { transform: translate(26px, 7px); } }
+      @media (prefers-reduced-motion: reduce) { .lm-world { animation: none; } }
       html.quick .threshold { opacity: 0; visibility: hidden; pointer-events: none; transition: none; }
       .eta { position: fixed; z-index: 18; left: var(--gut); bottom: var(--bot); width: min(25rem, calc(100vw - 2 * var(--gut))); margin: 0 -14px -12px; padding: 14px 16px 14px; border-radius: 14px; background: rgba(9,9,11,.92); backdrop-filter: blur(6px); display: grid; gap: 0; transition: opacity .5s ease; }
       .eta[hidden] { display: none; }
