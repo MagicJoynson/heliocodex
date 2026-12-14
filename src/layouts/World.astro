@@ -365,13 +365,11 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
       .beat:first-child { min-height: 100svh; align-content: end; padding-bottom: 12svh; }
       .beat.last { min-height: 100svh; align-content: end; padding-bottom: 12svh; padding-top: 22svh; }
       .copy { max-width: 31rem; position: relative; }
-      /* a soft dark backing behind every block of copy (text only, no card edge): feathered at the sides, so it reads as shade, not a box.
-         At .64 it keeps 4.5:1 over the brightest scene pixels (white clouds, the sun's glint, a pale planet limb). */
+      /* a soft dark cloud behind every block of copy: a blurred shadow, so there is no edge to see anywhere, only shade that thins out.
+         Under the text it holds .68, which keeps 4.5:1 over the brightest scene pixels (white clouds, the sun's glint, a pale planet limb). */
       .copy { isolation: isolate; }
-      .copy::before { content: ''; position: absolute; inset: -3.2rem -5rem; z-index: -1; pointer-events: none; background: rgba(4,7,12,.64);
-        -webkit-mask-image: linear-gradient(to right, transparent, #000 4.8rem, #000 calc(100% - 4.8rem), transparent), linear-gradient(to bottom, transparent, #000 3.1rem, #000 calc(100% - 3.1rem), transparent); -webkit-mask-composite: source-in;
-        mask-image: linear-gradient(to right, transparent, #000 4.8rem, #000 calc(100% - 4.8rem), transparent), linear-gradient(to bottom, transparent, #000 3.1rem, #000 calc(100% - 3.1rem), transparent); mask-composite: intersect; }
-      @media (max-width: 760px) { .copy::before { inset: -2rem -1.2rem; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 1.6rem, #000 calc(100% - 1.6rem), transparent); mask-image: linear-gradient(to bottom, transparent, #000 1.6rem, #000 calc(100% - 1.6rem), transparent); } }
+      .copy::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: 4rem; background: rgba(4,7,12,.68); box-shadow: 0 0 8rem 5.5rem rgba(4,7,12,.74); }
+      @media (max-width: 760px) { .copy::before { box-shadow: 0 0 5rem 3.4rem rgba(4,7,12,.74); } }
       .beat.wide .copy { max-width: 36rem; }
       h1, h2 { font-family: var(--display); font-weight: 400; margin: 0 0 .5em; line-height: 1.04; text-wrap: balance; }
       .copy p { margin: 0 0 1em; color: var(--ink); text-shadow: var(--tshadow); text-wrap: pretty; }
