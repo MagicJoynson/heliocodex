@@ -11,7 +11,7 @@ import { existsSync } from 'node:fs';
 const changed = new Map();
 // Cloudflare Pages builds from a shallow clone (one commit), where every page would get that one commit's date.
 // Fetch the rest of the history first; if that cannot be done, say nothing rather than give every page the deploy date.
-const git = (...args) => execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+const git = (...args) => execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], timeout: 60_000 }).trim(); // a hung network cannot hold the build for more than a minute
 const isShallow = () => { try { return git('rev-parse', '--is-shallow-repository') === 'true'; } catch { return false; } };
 if (isShallow()) { try { git('fetch', '--quiet', '--unshallow'); } catch { /* no network or no remote: lastmod is left out below */ } }
 const noHistory = isShallow();
