@@ -12,7 +12,7 @@ const comparable = new Set(compareEntries.map((e) => e.href));
 const CLASS_NAME: Record<string, string> = { O: 'O, blue', B: 'B, blue-white', A: 'A, white', F: 'F, yellow-white', G: 'G, yellow', K: 'K, orange', M: 'M, red', D: 'White dwarf' };
 const stars = pageStars().filter((s) => !s.companionOf).map((s) => ({ s, k: classOf(s.spect, s.bv, s.distPc), ly: s.distPc * LY_PER_PC })).sort((a, b) => a.s.appMag - b.s.appMag);
 const cons = [...new Set(stars.map((r) => r.s.constellation).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'en-GB'));
-const ly = (n: number) => (n < 10 ? n.toFixed(1) : n < 1000 ? String(Math.round(n)) : Math.round(n).toLocaleString('en-GB'));
+const ly = (n: number) => (n < 10 ? n.toFixed(2) : n < 1000 ? String(Math.round(n)) : Math.round(n).toLocaleString('en-GB'));
 const mag = (m: number) => { const t = Math.abs(m).toFixed(1); return m < 0 && t !== "0.0" ? "−" + t : t; };
 const lum = (l: number) => (l >= 100 ? Math.round(l).toLocaleString('en-GB') : l >= 1 ? l.toFixed(1).replace(/\.0$/, '') : l >= 0.01 ? l.toFixed(2) : l.toExponential(0).replace('e-', ' × 10⁻').replace('e+', ' × 10'));
 ---
