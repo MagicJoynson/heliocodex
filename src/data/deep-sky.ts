@@ -68,14 +68,9 @@ export const DEEP_SKY: DeepSky[] = [
       },
     ],
     photo: {
-      src: '/img/learn/andromeda-wide-field.jpg', width: 1600, height: 1200,
-      alt: 'A large, tilted spiral galaxy seen at a slant against a field of stars: a bright cream centre, dark dust lanes along its arms and a pale blue haze at its outer edge. Two small, fuzzy companion galaxies lie near it.',
-      caption: '<b>A photograph.</b> The whole galaxy in a wide-field view built from ground-based survey images, cropped. The two small, fuzzy patches beside it are its companions, M32 and M110. Credit: ESA/Hubble &amp; Digitized Sky Survey 2. Acknowledgment: Davide De Martin (ESA/Hubble), CC BY 4.0.',
-    },
-    photo2: {
       src: '/img/learn/andromeda-hubble-mosaic.jpg', width: 1280, height: 299,
       alt: 'A long, narrow picture of a tilted spiral galaxy: a bright yellow centre, lanes of dark dust and a blue outer rim crowded with stars.',
-      caption: '<b>A photograph.</b> Part of the Hubble mosaic of Andromeda, cut down in size. The ragged edges are where Hubble’s survey stopped. Credit: NASA, ESA, B. Williams (University of Washington), CC BY 4.0.',
+      caption: '<b>A photograph.</b> Part of the Hubble mosaic of Andromeda, cut down in size. Credit: NASA, ESA, B. Williams (University of Washington), CC BY 4.0.',
     },
     go: 'local-group',
     atlas: '/atlas#mark-andromeda',
