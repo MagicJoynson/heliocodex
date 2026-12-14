@@ -20,8 +20,7 @@ const startPack = PACKS.find((p) => p.id === 'start-here')!;
 const picks = ['how-stars-live-and-die', 'what-a-black-hole-is', 'the-expanding-universe', 'when-galaxies-collide', 'how-galaxies-form-and-change', 'the-cosmic-web'].map((id) => lessons.find((l) => l.id === id)).filter((l) => l && cover(l)).slice(0, 3).map((l) => ({ id: l!.id, title: l!.data.title, summary: l!.data.summary, pic: cover(l!) }));
 const plainCredit = (c: string) => c.replace(/<[^>]+>/g, '').replace(/^[\s\S]*?Credit:\s*/, '').replace(/\.$/, '').trim();
 // every subject with the picture of the first lesson in it that has one, so the subjects can be browsed by eye
-const strandCards = strands.map((g) => { const withPic = lessons.filter((l) => l.data.strand === g.strand).sort((a, b) => a.data.order - b.data.order).find((l) => cover(l)); return { ...g, pic: withPic ? cover(withPic) : undefined, from: withPic?.data.title }; });
-const pictureCredits = [`Earthrise, ${plainCredit(startPack.photo.caption)}`, ...picks.filter((p) => p.pic).map((p) => `${p.title}, ${plainCredit(p.pic!.caption)}`), ...strandCards.filter((g) => g.pic && !picks.some((p) => p.pic && p.pic.src === g.pic!.src)).map((g) => `${g.name}, ${plainCredit(g.pic!.caption)}`)].join('; ') + '.';
+const strandCards = strands.map((g) => { const withPic = lessons.filter((l) => l.data.strand === g.strand).sort((a, b) => a.data.order - b.data.order).find((l) => cover(l)); return { ...g, pic: withPic ? cover(withPic) : undefined, from: withPic?.data.title }; }).map((g) => ({ ...g, credit: g.pic ? plainCredit(g.pic.caption) : '' }));
 const jupiterKm = portraits.find((p) => p.slug === 'jupiter')!.km;
 // every picture is sized so that its disc is (diameter ÷ Jupiter's) × --j across
 const strip = portraits.map((p) => ({ ...p, h: (p.km / jupiterKm) / p.disc, w: (p.km / jupiterKm) / p.disc * (p.width / p.height) }));
@@ -143,19 +142,19 @@ const ways: { name: string; text: string; href: string }[] = [
             <span class="b-lead-k">Start here</span>
             <b>{startPack.name}</b>
             <span class="b-lead-t">{startPack.blurb}</span>
+            <small class="b-cr b-cr-lead">Earthrise: {plainCredit(startPack.photo.caption)}</small>
           </a>
           <ul class="b-picks">
             {picks.map((l) => (
-              <li><a href={`/learn/${l.id}`}>{l.pic && <img src={l.pic.src} alt="" width="160" height="160" loading="lazy" decoding="async" />}<span><b>{l.title}</b><span>{l.summary}</span></span></a></li>
+              <li><a href={`/learn/${l.id}`}>{l.pic && <img src={l.pic.src} alt="" width="160" height="160" loading="lazy" decoding="async" />}<span><b>{l.title}</b><span>{l.summary}</span>{l.pic && <small class="b-cr">{plainCredit(l.pic.caption)}</small>}</span></a></li>
             ))}
           </ul>
         </div>
         <p class="b-k">Or choose a subject</p>
         <ul class="b-subj">
-          {strandCards.map((g) => <li><a href={`/learn/subject/${g.strand}`}>{g.pic && <img src={g.pic.src} alt="" width="320" height="180" loading="lazy" decoding="async" />}<span>{g.name}</span></a></li>)}
+          {strandCards.map((g) => <li><a href={`/learn/subject/${g.strand}`}>{g.pic && <img src={g.pic.src} alt="" width="320" height="180" loading="lazy" decoding="async" />}<span>{g.name}</span></a>{g.credit && <small class="b-cr">{g.credit}</small>}</li>)}
         </ul>
         <p class="b-more-lessons"><a class="b-all" href="/learn">All {lessons.length} lessons</a></p>
-        <details class="b-credit"><summary>Picture credits</summary><p>{pictureCredits}</p></details>
       </div>
     </section>
 
@@ -361,9 +360,9 @@ const ways: { name: string; text: string; href: string }[] = [
   .b-picks a:hover b, .b-picks a:focus-visible b { color: var(--accent); text-decoration-color: currentColor; }
   .b-subjects { line-height: 1.75; }
   .b-subjects a { white-space: normal; text-decoration-color: rgba(236,231,220,.4); }
-  .b-credit { margin: 1.2rem 0 0; font: 300 .875rem/1.5 var(--r-serif); color: var(--ink-faint); }
-  .b-credit summary { cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; }
-  .b-credit p { margin: .4rem 0 0; }
+  .b-cr-lead { padding: 0 1.5rem 1.2rem; margin-top: -.6rem; }
+  .b-picks a > span > .b-cr { margin-top: .35rem; }
+  .b-cr { display: block; margin-top: .3rem; font: 400 .8125rem/1.35 var(--r-mono); letter-spacing: .01em; color: var(--ink-soft); }
   .b-subj { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 1rem 1.1rem; }
   .b-subj a { display: grid; gap: .45rem; color: var(--ink); text-decoration: none; font: 400 1.02rem/1.3 var(--r-serif); }
   .b-subj img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 2px; display: block; opacity: .92; background: #0b0c12; }
