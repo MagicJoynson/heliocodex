@@ -793,7 +793,7 @@
  },
  "/stars/sirius": {
   "src": "/img/share/stars/sirius.jpg",
-  "alt": "Sirius, drawn as a glow in its own colour, 8.6 light years away",
+  "alt": "Sirius, drawn as a glow in its own colour, 8.60 light years away",
   "from": "drawn",
   "mode": "drawn"
  },
@@ -811,7 +811,7 @@
  },
  "/stars/rigil-kentaurus": {
   "src": "/img/share/stars/rigil-kentaurus.jpg",
-  "alt": "Rigil Kentaurus, drawn as a glow in its own colour, 4.3 light years away",
+  "alt": "Rigil Kentaurus, drawn as a glow in its own colour, 4.37 light years away",
   "from": "drawn",
   "mode": "drawn"
  },
@@ -913,7 +913,7 @@
  },
  "/stars/toliman": {
   "src": "/img/share/stars/toliman.jpg",
-  "alt": "Toliman, drawn as a glow in its own colour, 4.3 light years away",
+  "alt": "Toliman, drawn as a glow in its own colour, 4.37 light years away",
   "from": "drawn",
   "mode": "drawn"
  },
@@ -3517,7 +3517,7 @@
  },
  "/stars/lalande-21185": {
   "src": "/img/share/stars/lalande-21185.jpg",
-  "alt": "Lalande 21185, drawn as a glow in its own colour, 8.3 light years away",
+  "alt": "Lalande 21185, drawn as a glow in its own colour, 8.31 light years away",
   "from": "drawn",
   "mode": "drawn"
  },
@@ -3859,7 +3859,7 @@
  },
  "/stars/barnard-s-star": {
   "src": "/img/share/stars/barnard-s-star.jpg",
-  "alt": "Barnard's Star, drawn as a glow in its own colour, 5.9 light years away",
+  "alt": "Barnard's Star, drawn as a glow in its own colour, 5.95 light years away",
   "from": "drawn",
   "mode": "drawn"
  },
@@ -3931,7 +3931,7 @@
  },
  "/stars/ross-154": {
   "src": "/img/share/stars/ross-154.jpg",
-  "alt": "Ross 154, drawn as a glow in its own colour, 9.7 light years away",
+  "alt": "Ross 154, drawn as a glow in its own colour, 9.69 light years away",
   "from": "drawn",
   "mode": "drawn"
  },
@@ -4015,7 +4015,7 @@
  },
  "/stars/wolf-359": {
   "src": "/img/share/stars/wolf-359.jpg",
-  "alt": "Wolf 359, drawn as a glow in its own colour, 7.8 light years away",
+  "alt": "Wolf 359, drawn as a glow in its own colour, 7.80 light years away",
   "from": "drawn",
   "mode": "drawn"
  },
