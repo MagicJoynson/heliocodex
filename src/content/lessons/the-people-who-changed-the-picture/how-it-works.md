@@ -21,7 +21,6 @@ sources:
   - { label: "NASA NSSDC planetary fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" }
   - { label: "Planck Collaboration, Planck 2018 results VI: cosmological parameters", url: "https://arxiv.org/abs/1807.06209" }
   - { label: "Vera C. Rubin Observatory, First Look (23 June 2025)", url: "https://rubinobservatory.org/news/rubin-first-look" }
-  - { label: "Wikipedia, Henrietta Swan Leavitt", url: "https://en.wikipedia.org/wiki/Henrietta_Swan_Leavitt" }
 ---
 **Leavitt's law, 1912.** Leavitt had already listed 1,777 stars that change in brightness in the two Magellanic Clouds, in a paper of 1908. For 25 of those in the Small Cloud she worked out the period, the time each takes to brighten, fade and brighten again. The shortest took just over a day and the longest 127 days. When she set each star's brightness against its period, the points fell along a line.
 
@@ -32,7 +31,7 @@ sources:
 
 Why it works: all the stars in the Small Cloud are at about the same distance, so if one looks brighter than another, it really is brighter. The rule therefore says how bright a star of each period truly is. Light spreads out as it travels, so a star twice as far away looks four times fainter, and ten times as far away looks a hundred times fainter. Knowing how bright a star truly is and measuring how bright it looks gives its distance.
 
-One step was missing: how far away the Small Cloud itself is, which sets the scale. In 1913 Ejnar Hertzsprung used nearby stars of the same kind to fix it roughly. In 1923 Edwin Hubble found one of these stars in the Andromeda "nebula", with a period of 31.4 days, and showed it was far outside the Milky Way. Andromeda was a galaxy of its own. The paper of 1912 was signed by the observatory's director, Edward Pickering, with a line saying that Miss Leavitt had prepared it.
+One step was missing: how far away the Small Cloud itself is, which sets the scale. It was fixed in the years after, by measuring nearby stars of the same kind. In 1923 Edwin Hubble found one of these stars in the Andromeda "nebula", with a period of 31.4 days, and showed it was far outside the Milky Way. Andromeda was a galaxy of its own. The paper of 1912 was signed by the observatory's director, Edward Pickering, with a line saying that Miss Leavitt had prepared it.
 
 **Payne's hydrogen, 1925.** The dark lines in starlight had been sorted into classes, O, B, A, F, G, K and M, by Annie Jump Cannon and others at Harvard. Most astronomers read a strong line as meaning a lot of that element. Payne used a new idea from the Indian physicist Meghnad Saha, published in 1920: how hot a gas is decides how many of its atoms are in a state to make a given line. A cool star can show strong iron lines with little iron. A hot star can hide its hydrogen.
 

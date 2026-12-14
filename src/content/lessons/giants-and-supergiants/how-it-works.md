@@ -21,12 +21,12 @@ lastChecked: 2026-11-12
 
 **The Sun's turn.** The Sun will stay a red giant for about a billion years. Near the end its centre will reach about 100 million degrees, hot enough for helium to burn into carbon and oxygen. In a star of the Sun's mass this starts in a sudden burst called the helium flash, hidden deep inside. By then the Sun will have blown about a third of its mass away into space, and nearly half by the end. At last the outer layers drift off, and the bare centre is left as a white dwarf. For a star as light as the Sun the shell is small and faint, and some calculations say it will not make a proper planetary nebula.
 
-**How big, compared with the planets?** The Sun is 1.39 million km wide. These widths are from Wikipedia, and the last column was worked out here from them.
+**How big, compared with the planets?** The Sun is 1.39 million km wide. These widths are rounded from the papers cited below, and the last column was worked out here from them.
 
 | Star | Kind | Width, Sun = 1 | In the Sun's place it would reach |
 | --- | --- | --- | --- |
 | Arcturus | Red giant | 26 | A third of the way to Mercury |
-| Aldebaran | Red giant | 46 | Half way to Mercury |
+| Aldebaran | Red giant | 45 | Half way to Mercury |
 | Rigel | Blue supergiant | 74 | Nearly to Mercury |
 | The Sun in 5 billion years | Red giant | more than 200 | About as far as the Earth |
 | Antares | Red supergiant | about 680 | More than twice as far as Mars |
@@ -46,7 +46,7 @@ lastChecked: 2026-11-12
 
 **The dimming of Betelgeuse.** It began in October 2019. By the middle of February 2020 the star had dropped out of the ten brightest in the sky, to about the twentieth. By April 2023 it was brighter than usual. Betelgeuse always varies, with one beat of about 400 days and a slower one of about 2,100.
 
-**The record.** Sizes this large are hard to pin down, because the distances are uncertain and the stars have no sharp edge. Stars once quoted at over 1,700 times the Sun's width have been revised down. WOH G64 is put at 1,540, give or take 77, in Wikipedia's list of the largest stars, which calls it possibly the largest known. The European Southern Observatory's announcement gave roughly 2,000. The star has also changed. A study published in Nature Astronomy in 2026 (Muñoz-Sánchez and others, first posted as arXiv 2411.19329 in 2024) found a sudden change in its light and spectrum, and concluded that WOH G64 is a symbiotic binary, a red supergiant with a companion, whose red supergiant has become a yellow hypergiant. The sizes quoted above are for it as a red supergiant, so treat them as the size of a star before a change. Theory suggests that a red supergiant cannot be much bigger than about 1,500 to 1,700 times the Sun without blowing its own outer layers away.
+**The record.** Sizes this large are hard to pin down, because the distances are uncertain and the stars have no sharp edge. Stars once quoted at over 1,700 times the Sun's width have been revised down. WOH G64 is put at 1,540, give or take 77, by Levesque and colleagues, who asked in 2009 whether it was the largest star known. The European Southern Observatory's announcement gave roughly 2,000. The star has also changed. A study published in Nature Astronomy in 2026 (Muñoz-Sánchez and others, first posted as arXiv 2411.19329 in 2024) found a sudden change in its light and spectrum, and concluded that WOH G64 is a symbiotic binary, a red supergiant with a companion, whose red supergiant has become a yellow hypergiant. The sizes quoted above are for it as a red supergiant, so treat them as the size of a star before a change. Theory suggests that a red supergiant cannot be much bigger than about 1,500 to 1,700 times the Sun without blowing its own outer layers away.
 
 <figure class="photo">
   <img src="/img/learn/antares-surface-vlti.jpg" alt="A blurred orange disc with lighter and darker patches, on black." width="1100" height="1100" loading="lazy" />

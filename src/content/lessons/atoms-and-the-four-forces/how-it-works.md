@@ -3,7 +3,7 @@ sources:
   - { label: "Rutherford, The scattering of alpha and beta particles by matter and the structure of the atom (Philosophical Magazine 21, 1911), transcription at ChemTeam", url: "https://chemteam.info/Chem-History/Rutherford-1911/Rutherford-1911.html" }
   - { label: "American Institute of Physics, Alpha particles and the atom (Rutherford, Geiger and Marsden)", url: "https://history.aip.org/exhibits/rutherford/sections/alpha-particles-atom.html" }
   - { label: "HyperPhysics (Georgia State University), Coupling constants for the fundamental forces", url: "https://hyperphysics.gsu.edu/hbase/Forces/couple.html" }
-  - { label: "Wikipedia, Atom", url: "https://en.wikipedia.org/wiki/Atom" }
+  - { label: "OpenStax, Organic Chemistry, 1.1 Atomic Structure: The Nucleus (typical atom about 200 pm across)", url: "https://openstax.org/books/organic-chemistry/pages/1-1-atomic-structure-the-nucleus" }
   - { label: "OpenStax, Chemistry 2e, 2.1 Early Ideas in Atomic Theory", url: "https://openstax.org/books/chemistry-2e/pages/2-1-early-ideas-in-atomic-theory" }
   - { label: "OpenStax, Chemistry 2e, 2.2 Evolution of Atomic Theory", url: "https://openstax.org/books/chemistry-2e/pages/2-2-evolution-of-atomic-theory" }
   - { label: "OpenStax, University Physics Volume 3, 10.1 Properties of Nuclei", url: "https://openstax.org/books/university-physics-volume-3/pages/10-1-properties-of-nuclei" }
@@ -29,11 +29,11 @@ lastChecked: 2026-11-12
 
 An atom has as many electrons as protons, so its charges balance and it has none overall. The ratio of 1,836 is worked out here from the two measured masses.
 
-**How small.** A typical atom is about 100 picometres across. A picometre is a millionth of a millionth of a metre. The nucleus is a few femtometres across, and a femtometre is a thousand times smaller again.
+**How small.** A typical atom is a hundred to a few hundred picometres across. A picometre is a millionth of a millionth of a metre. The nucleus is a few femtometres across, and a femtometre is a thousand times smaller again.
 
 **How it was found out.** The word comes from the Greek "atomos", which means "uncuttable". Leucippus and his pupil Democritus used it in the fifth century BC, but theirs was a philosopher's guess, not a measurement. The pieces were found much later. J. J. Thomson discovered the electron in 1897. Between 1908 and 1913 Ernest Rutherford and two colleagues, Hans Geiger and Ernest Marsden, fired fast particles at thin sheets of metal. Most went straight through, but a few bounced almost straight back, as if they had hit something small and very heavy. That was the nucleus. James Chadwick found the neutron in 1932.
 
-**Same element, different weights.** Atoms of one element always have the same number of protons, but the number of neutrons can differ. These versions are called isotopes. Some are stable and some break up in time, giving out radiation. Of about 339 kinds of nucleus found in nature, 251 are stable. The heaviest element known, oganesson, has 118 protons and lasts only a moment.
+**Same element, different weights.** Atoms of one element always have the same number of protons, but the number of neutrons can differ. These versions are called isotopes. Some are stable and some break up in time, giving out radiation. The heaviest element known, oganesson, has 118 protons and lasts only a moment.
 
 **The four forces.**
 

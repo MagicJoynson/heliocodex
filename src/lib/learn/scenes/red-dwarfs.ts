@@ -18,7 +18,7 @@ function glow(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, co
 
 // ---- 1. the 60 nearest stars
 const census: Scene = {
-  caption: 'A chart, not a map. Each dot is one of the 60 stars nearest to the Sun. The 50 red ones are red dwarfs. The 10 pale ones are every other kind of star put together. The count is the one given by Wikipedia’s article on red dwarfs.',
+  caption: 'A chart, not a map. Each dot is one of the 60 stars nearest to the Sun. The 50 red ones are red dwarfs. The 10 pale ones are every other kind of star put together. The split is approximate, because it depends on which stars are counted, but red dwarfs are most of the nearest stars (see the RECONS census listed below).',
   stillAt: 4,
   draw({ ctx, w, h, t, say }) {
     const wide = w > 560, cols = wide ? 15 : 12, rows = Math.ceil(60 / cols), x0 = w * 0.1, x1 = w * 0.9, top = h * 0.1, gap = Math.min((x1 - x0) / (cols - 1), (h * 0.52) / (rows - 1)), ox = w / 2 - (gap * (cols - 1)) / 2;
