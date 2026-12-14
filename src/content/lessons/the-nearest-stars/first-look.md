@@ -39,4 +39,4 @@ The nearest star that you can see with the naked eye is not Proxima. It is Alpha
 
 A few red dwarfs can be found with a backyard telescope. Lalande 21185 in Ursa Major is one in the north, and Lacaille 8760 in Microscopium is one in the south. Fainter still are the brown dwarfs, which are not true stars. They have between 13 and 80 times the mass of Jupiter, too little for the steady fusion that powers a star, and they give out almost no visible light. One of them, LSR J1835+3259, lies 20 light years away in Lyra. Astronomers have seen a few brown dwarfs in infrared light, but none can be seen with the eye or a backyard telescope.
 
-Proxima has a planet, too. Proxima b is the closest planet known outside the Solar System, about 4.2 light years away.
+Proxima has a planet, too. Proxima b is the closest planet known outside the Solar System, about 4.25 light years away.

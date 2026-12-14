@@ -109,6 +109,9 @@ export function round2(n: number): string {
   return nf(r, r < 10 ? (r < 1 ? 2 : 1) : 0);
 }
 
+/** A distance in light years: two decimals under 10, so the nearest stars agree everywhere, otherwise two significant digits. */
+export const fmtLy = (n: number) => (n < 10 ? n.toFixed(2) : round2(n));
+
 /** How far to trust a distance measured by Hipparcos, which grows worse with distance. */
 export function distanceNote(pc: number): string {
   if (pc < 60) return '';
@@ -188,7 +191,7 @@ export function surfaceTemperature(star: Star) {
 export function starPage(star: PageStar): { html: string; title: string; description: string; rgb: string; byEye: boolean } {
   const ly = star.distPc * LY_PER_PC;
   // the nearest star is given to the hundredth, the figure the lesson and the 3D view use
-  const lyText = star.slug === 'proxima-centauri' ? ly.toFixed(2) : round2(ly);
+  const lyText = fmtLy(ly);
   const hasColour = star.bv !== null && star.bv !== undefined && !Number.isNaN(star.bv);
   const { kelvin, byType, typeK, reddened, fromColour } = surfaceTemperature(star), rgb = (hasColour ? tint(star.bv) : [236, 231, 220]).join(',');
   const { colour, stage, type: spect } = reading(star.spect, star.bv, star.distPc), modern = MODERN[star.slug];

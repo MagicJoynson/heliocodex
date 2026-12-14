@@ -5,8 +5,8 @@ import { moonPlace } from './moon';
 import { moment, toSky, planetFromEarth, sunFromEarth, moonSky, type Vec } from './place';
 import { centuriesSinceJ2000 } from '../orbit';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
-import { pageStars } from './starlist';
-import { MODERN, LY_PER_PC } from './star';
+import { pageStars, properStars } from './starlist';
+import { MODERN, LY_PER_PC, fmtLy } from './star';
 
 const failed: string[] = [];
 function test(name: string, fn: () => void) {
@@ -175,6 +175,18 @@ test('Glance: Sydney just after astronomical dawn on the full Moon still gives o
     const hours = (g.morning.getTime() - g.evening.getTime()) / 3600000;
     if (hours > 9 || g.evening.getTime() < from.getTime() - 1000 || g.tier === 'dark') throw new Error(`${t} ${hours.toFixed(1)} h, ${g.tier}`);
   }
+});
+// every named star's link-preview card says the same distance as its page: the card's alt text is written beside the
+// drawn card by scripts/build-star-share-images.py from the same formatter the page uses, so a stale alt means a stale card
+test('star share cards give the same distance as the star pages', () => {
+  const manifest = JSON.parse(readFileSync('src/data/share-images.json', 'utf8')) as Record<string, { src: string; alt: string }>;
+  const bad: string[] = [];
+  for (const s of properStars()) {
+    const m = manifest['/stars/' + s.slug], want = `${fmtLy(s.distPc * LY_PER_PC)} light years away`;
+    if (!m) bad.push(`${s.slug}: no card`);
+    else if (!m.alt.endsWith(', ' + want)) bad.push(`${s.slug}: card says "${m.alt.replace(/^.*, (?=[\d.,]+ light)/, '')}", page says "${want}"`);
+  }
+  if (bad.length) throw new Error(`${bad.length} cards differ, rerun python3 -I scripts/build-star-share-images.py and keep the changed ones:\n      ${bad.slice(0, 12).join('\n      ')}`);
 });
 console.log(failed.length ? `\n${failed.length} failed` : '\nall passed');
 if (failed.length) throw new Error(`${failed.length} sky tests failed`);

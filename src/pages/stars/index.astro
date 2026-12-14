@@ -2,7 +2,7 @@
 // Meet a star: the star whose light is as old as you are, then every star that has a name.
 import Reading from '../../layouts/Reading.astro';
 import { properStars, allStars, pageStars } from '../../lib/sky/starlist';
-import { LY_PER_PC, tint, round2, slugOf, starHref } from '../../lib/sky/star';
+import { LY_PER_PC, tint, fmtLy, slugOf, starHref } from '../../lib/sky/star';
 import { declination } from '../../lib/sky/starlist';
 
 const stars = properStars(), every = allStars(), withPage = pageStars();
@@ -112,7 +112,7 @@ import { PLANNED_LESSONS } from '../../data/plan';
     <div class="hang"><h2>The brightest</h2><p class="note">The twenty brightest stars in the night sky, as seen from the Earth.</p></div>
     <ol class="plain-list star-list">
       {brightest.map((s) => (
-        <li><i style={dot(s.bv)}></i><a href={`/stars/${s.slug}`}>{s.name}</a><span>{s.constellation}{s.constellation && ', '}{round2(s.distPc * LY_PER_PC)} light years</span></li>
+        <li><i style={dot(s.bv)}></i><a href={`/stars/${s.slug}`}>{s.name}</a><span>{s.constellation}{s.constellation && ', '}{fmtLy(s.distPc * LY_PER_PC)} light years</span></li>
       ))}
     </ol>
   </section>
@@ -121,7 +121,7 @@ import { PLANNED_LESSONS } from '../../data/plan';
     <div class="hang"><h2>The nearest</h2><p class="note">The closest stars that have names. Most are too faint to see without a telescope.</p></div>
     <ol class="plain-list star-list">
       {nearest.map((s) => (
-        <li><i style={dot(s.bv)}></i><a href={`/stars/${s.slug}`}>{s.name}</a><span>{round2(s.distPc * LY_PER_PC)} light years</span></li>
+        <li><i style={dot(s.bv)}></i><a href={`/stars/${s.slug}`}>{s.name}</a><span>{fmtLy(s.distPc * LY_PER_PC)} light years</span></li>
       ))}
     </ol>
   </section>
@@ -204,7 +204,7 @@ import { PLANNED_LESSONS } from '../../data/plan';
     const age = Math.round(Number((document.getElementById('age') as HTMLInputElement).value));
     if (!(age >= 1 && age <= 120)) return;
     if (age < 4) {
-      out.replaceChildren(p(`No star is that close. The nearest one to the Sun, <a href="/stars/proxima-centauri">Proxima Centauri</a>, is 4.2 light years away, so the light arriving from it tonight set off before you were born. Come back when you are four.`));
+      out.replaceChildren(p(`No star is that close. The nearest one to the Sun, <a href="/stars/proxima-centauri">Proxima Centauri</a>, is 4.25 light years away, so the light arriving from it tonight set off before you were born. Come back when you are four.`));
       return;
     }
     // light that left during the year you were born has travelled between age and age + 1 years
