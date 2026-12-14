@@ -18,10 +18,8 @@ const moonCards = Object.entries(WORLD_PAGES).filter(([, pg]) => !!(pg.globe ?? 
 const startPack = PACKS.find((p) => p.id === 'start-here')!;
 // three lessons from across the range, each with a picture of its own: the first three of these that have one
 const picks = ['how-stars-live-and-die', 'what-a-black-hole-is', 'the-expanding-universe', 'when-galaxies-collide', 'how-galaxies-form-and-change', 'the-cosmic-web'].map((id) => lessons.find((l) => l.id === id)).filter((l) => l && cover(l)).slice(0, 3).map((l) => ({ id: l!.id, title: l!.data.title, summary: l!.data.summary, pic: cover(l!) }));
-const plainCredit = (c: string) => c.replace(/<[^>]+>/g, '').replace(/^[\s\S]*?Credit:\s*/, '').replace(/\.$/, '').trim();
+import { plainCredit, oneLineCredit as oneLine } from '../lib/learn/credit';
 // every subject with the picture of the first lesson in it that has one, so the subjects can be browsed by eye
-// a credit that fits on one line: where a caption has no "Credit:" marker, its last sentence is the credit
-const oneLine = (c: string) => { const t = plainCredit(c); if (/Credit:/.test(c)) return t.length > 120 ? t.split(/\.\s+(?=[A-Z])/)[0] : t; const parts = t.split(/(?<=\.)\s+/).filter(Boolean); return (parts[parts.length - 1] ?? t).replace(/\.$/, ''); };
 const usedPics = new Set<string>(picks.filter((p) => p.pic).map((p) => p.pic!.src));
 const strandCards = strands.map((g) => { const withPic = lessons.filter((l) => l.data.strand === g.strand).sort((a, b) => a.data.order - b.data.order).find((l) => { const c = cover(l); return c && !usedPics.has(c.src); }); const pic = withPic ? cover(withPic) : undefined; if (pic) usedPics.add(pic.src); return { ...g, pic: pic ?? undefined, credit: pic ? oneLine(pic.caption) : '' }; });
 const jupiterKm = portraits.find((p) => p.slug === 'jupiter')!.km;
