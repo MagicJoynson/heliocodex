@@ -7,7 +7,7 @@ import { type Scene, SOFT, ACCENT, clamp, ease, label, stars } from '../stage';
 import { TAU, photoScene, sun, dot, line } from '../kit';
 
 const backdrop = stars(90, 1838);
-const M31 = 'A real photograph: the Andromeda galaxy, pieced together from more than 600 pictures taken by the Hubble Space Telescope over ten years. The jagged edge is where the separate pictures stop. Credit: NASA, ESA, B. Williams (University of Washington), CC BY 4.0.';
+const M31 = 'A real photograph: the Andromeda galaxy, pieced together from more than 600 pictures taken by the Hubble Space Telescope over ten years. Credit: NASA, ESA, B. Williams (University of Washington), CC BY 4.0.';
 const VENUS = 'A real picture from NASA’s Solar Dynamics Observatory: Venus, the black disc, at the edge of the Sun on 6 June 2012. The small dark marks are sunspots. The orange colour was chosen. Credit: NASA/SDO, HMI.';
 
 export const lens = photoScene({ src: '/img/learn/venus-transit-2012-sdo.jpg', caption: VENUS, say: ['', ''], hero: true, cover: true, zoom: [1, 1.1], focus: [0.75, 0.45] });
@@ -58,7 +58,7 @@ const leavitt = photoScene({
   say: ['Henrietta Leavitt, 1912', 'The slower a star beats, the brighter it truly is'], zoom: [0.98, 1.1], focus: [0.5, 0.35],
 });
 
-const andromeda = photoScene({ src: '/img/learn/andromeda-hubble-mosaic.jpg', caption: M31, say: ['1923: Andromeda is another galaxy', '2.5 million light years away'], cover: true, zoom: [1, 1.12], focus: [0.42, 0.5] });
+const andromeda = photoScene({ src: '/img/learn/andromeda-hubble-mosaic.jpg', caption: M31, say: ['1923: Andromeda is another galaxy', '2.5 million light years away'], zoom: [1, 1.04], focus: [0.5, 0.5] });
 
 // ---- 6. each step, and how much bigger it made things
 const STEPS: [string, number, string][] = [['The Moon', 384399, ''], ['The Sun', 149.6e6, '390 times further'], ['The first star', 1.0785e14, '700,000 times further'], ['The first galaxy', 2.365e19, '200,000 times further'], ['The furthest we can see', 4.4e23, '19,000 times further']];

@@ -7,7 +7,7 @@ import { TAU, photoScene, dot, line } from '../kit';
 
 const backdrop = stars(80, 1842);
 const HUDF = 'A real photograph: the Hubble Ultra Deep Field, with nearly 10,000 galaxies. The smallest, reddest ones are the most distant, and their light has been stretched the most. Credit: NASA, ESA, S. Beckwith (STScI) and the HUDF Team, CC BY 4.0.';
-const M31 = 'A real photograph: the Andromeda galaxy, pieced together from more than 600 pictures taken by the Hubble Space Telescope over ten years. The jagged edge is where the separate pictures stop. Credit: NASA, ESA, B. Williams (University of Washington), CC BY 4.0.';
+const M31 = 'A real photograph: the Andromeda galaxy, pieced together from more than 600 pictures taken by the Hubble Space Telescope over ten years. Credit: NASA, ESA, B. Williams (University of Washington), CC BY 4.0.';
 
 export const lens = photoScene({ src: '/img/learn/hubble-ultra-deep-field.jpg', caption: HUDF, say: ['', ''], hero: true, cover: true, zoom: [1.3, 1.5], focus: [0.4, 0.6] });
 
@@ -59,7 +59,7 @@ const lines: Scene = {
   },
 };
 
-const andromeda = photoScene({ src: '/img/learn/andromeda-hubble-mosaic.jpg', caption: M31, say: ['Andromeda, measured in 1912', 'Coming towards us at about 300 km every second'], cover: true, zoom: [1, 1.14], focus: [0.4, 0.5] });
+const andromeda = photoScene({ src: '/img/learn/andromeda-hubble-mosaic.jpg', caption: M31, say: ['Andromeda, measured in 1912', 'Coming towards us at about 300 km every second'], zoom: [1, 1.04], focus: [0.5, 0.5] });
 
 // ---- 4. light stretched as space grows
 const stretch: Scene = {
