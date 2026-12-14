@@ -35,7 +35,8 @@ const { world, name } = Astro.props;
   .psheet-src a { color: var(--accent); }
   /* long values (a temperature range, "About 5,500 degrees") wrap inside their cell instead of running into the next */
   .psheet :global(.rec-sheet dd) { font-size: clamp(1.3rem, 1.05rem + .55vw, 1.55rem); overflow-wrap: anywhere; }
-  .psheet :global(.rec-sheet dd > span) { white-space: nowrap; }
+  .psheet :global(.rec-sheet dd > span) { white-space: nowrap; font-size: max(13px, .62em); }
+  .psheet :global(.rec-sheet dd sup) { font-size: max(13px, .6em); }
   .psheet :global(.rec-sheet dd b) { white-space: normal; }
   /* two columns, set to one side, for the two worlds whose opening copy sits to the right */
   .psheet[data-world='venus'] :global(.rec-sheet), .psheet[data-world='uranus'] :global(.rec-sheet) { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 46rem; margin-left: auto; }
