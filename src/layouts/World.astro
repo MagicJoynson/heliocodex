@@ -368,8 +368,8 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
       /* a soft dark cloud behind every block of copy: a blurred shadow, so there is no edge to see anywhere, only shade that thins out.
          Under the text it holds .68, which keeps 4.5:1 over the brightest scene pixels (white clouds, the sun's glint, a pale planet limb). */
       .copy { isolation: isolate; }
-      .copy::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: 4rem; background: rgba(4,7,12,var(--back, .68)); box-shadow: 0 0 8rem 5.5rem rgba(4,7,12,var(--back-edge, .74)); }
-      @media (max-width: 760px) { .copy::before { box-shadow: 0 0 5rem 3.4rem rgba(4,7,12,var(--back-edge, .74)); } }
+      .copy::before { content: ''; position: absolute; inset: -8rem; z-index: -1; pointer-events: none; background: rgba(4,7,12,var(--back, .68)); --f: 8rem; -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent), linear-gradient(to bottom, transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent); mask-image: linear-gradient(to right, transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent), linear-gradient(to bottom, transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
+      @media (max-width: 760px) { .copy::before { inset: -4.8rem; --f: 4.8rem; } }
       .beat.wide .copy { max-width: 36rem; }
       h1, h2 { font-family: var(--display); font-weight: 400; margin: 0 0 .5em; line-height: 1.04; text-wrap: balance; }
       .copy p { margin: 0 0 1em; color: var(--ink); text-shadow: var(--tshadow); text-wrap: pretty; }
