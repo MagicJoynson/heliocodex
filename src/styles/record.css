@@ -39,6 +39,9 @@
 .rec .closeup { margin: 0 0 1.6rem; max-width: 68ch; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.4rem; align-items: end; }
 .rec .closeup img { display: block; max-width: 100%; max-height: 28rem; width: auto; height: auto; border-radius: 2px; }
 .rec .closeup figcaption { font: 300 .95rem/1.5 var(--r-serif); color: var(--ink-soft); margin: 0; }
+/* a long, narrow picture goes the full width of the text, with its credit under it */
+.rec .closeup.long { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+.rec .closeup.long img { width: 100%; max-height: none; }
 @media (max-width: 560px) { .rec .closeup { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 1100px) { .rec-top.no-pic .rec-sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rec-top.no-pic .rec-sheet .rc:nth-child(4n+1) { padding-left: 1.2rem; border-left: 1px solid var(--rule); } .rec-top.no-pic .rec-sheet .rc:nth-child(odd) { padding-left: 0; border-left: 0; } .rec-top.no-pic .rec-sheet .rc:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 @media (max-width: 760px) {

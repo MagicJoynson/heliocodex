@@ -25,7 +25,7 @@ const wide = d.photo.width / d.photo.height > 2;
     <section class:list={['rec-top', { 'no-pic': wide }]}>
       {!wide && (
         <figure class="rec-pic">
-          <img class:list={{ feather: d.id === 'andromeda-galaxy' }} src={d.photo.src} alt={d.photo.alt} width={d.photo.width} height={d.photo.height} />
+          <img src={d.photo.src} alt={d.photo.alt} width={d.photo.width} height={d.photo.height} />
           <figcaption set:html={d.photo.caption} />
         </figure>
       )}
@@ -41,7 +41,7 @@ const wide = d.photo.width / d.photo.height > 2;
     {wide && (
       <section class="row wide">
         <figure class="rec-pic">
-          <img class:list={{ feather: d.id === 'andromeda-galaxy' }} src={d.photo.src} alt={d.photo.alt} width={d.photo.width} height={d.photo.height} />
+          <img src={d.photo.src} alt={d.photo.alt} width={d.photo.width} height={d.photo.height} />
           <figcaption set:html={d.photo.caption} />
         </figure>
       </section>
@@ -51,7 +51,7 @@ const wide = d.photo.width / d.photo.height > 2;
         <div class="hang"><h2>{c.title}</h2></div>
         <div class="prose">
           {i === 0 && d.photo2 && (
-            <figure class="closeup">
+            <figure class:list={['closeup', { long: d.photo2.width / d.photo2.height > 2 }]}>
               <img src={d.photo2.src} alt={d.photo2.alt} width={d.photo2.width} height={d.photo2.height} loading="lazy" />
               <figcaption set:html={d.photo2.caption} />
             </figure>
