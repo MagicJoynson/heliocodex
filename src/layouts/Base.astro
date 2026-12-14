@@ -63,6 +63,9 @@ const full = title === 'Heliocodex' || `${title} · Heliocodex`.length > 60 ? ti
         btn.addEventListener('click', () => set(Boolean(menu.hidden)));
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); } });
         document.addEventListener('click', (e) => { if (!menu.hidden && !menu.contains(e.target as Node) && e.target !== btn) set(false); });
+        // Replace inline handlers (the page policy no longer allows them): filter forms never reload the page, print buttons print.
+        document.addEventListener('submit', (e) => { if ((e.target as Element).closest('[data-no-submit]')) e.preventDefault(); });
+        document.addEventListener('click', (e) => { if ((e.target as Element).closest('[data-print]')) window.print(); });
       </script>
     </header>
     <main id="main" tabindex="-1"><PrintFrom path={path} /><slot /></main>

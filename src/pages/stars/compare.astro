@@ -14,7 +14,7 @@ import { compareEntries as all } from '../../lib/sky/compare';
     <p class="lead">Choose two. Each is drawn to the same scale, so the width you see is the width it has. When one dwarfs the other, switch to the log scale to see both at once.</p>
   </header>
 
-  <form class="cmp-pick" data-form onsubmit="return false" aria-label="Choose two stars">
+  <form class="cmp-pick" data-form data-no-submit aria-label="Choose two stars">
     <label class="f"><span>First star</span><select name="a">{all.map((e) => <option value={e.id}>{e.name}</option>)}</select></label>
     <button type="button" class="swap" data-swap aria-label="Swap the two stars">Swap</button>
     <label class="f"><span>Second star</span><select name="b">{all.map((e) => <option value={e.id}>{e.name}</option>)}</select></label>

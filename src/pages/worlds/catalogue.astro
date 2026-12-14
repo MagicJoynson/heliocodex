@@ -60,7 +60,7 @@ const orbitOptions = orbitIds.map((id) => [id, id === 'sun' ? 'The Sun' : tidy(n
   </header>
 
   <details class="cat-fold" data-fold open><summary>Filters and order</summary>
-  <form class="cat-controls" data-controls role="search" aria-label="Filter the worlds" onsubmit="return false">
+  <form class="cat-controls" data-controls role="search" aria-label="Filter the worlds" data-no-submit>
     <label class="f f-q"><span>Name</span><input type="search" name="q" autocomplete="off" spellcheck="false" /></label>
     <label class="f"><span>Kind</span>
       <select name="kind"><option value="">All kinds</option>{clsOptions.map(([k, n]) => <option value={k}>{n}</option>)}</select></label>

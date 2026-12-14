@@ -13,7 +13,7 @@ const groups = letters.map((letter) => ({ letter, terms: terms.filter((t) => t.t
   <header class="reading-head g-head">
     <h1>Glossary</h1>
   </header>
-  <form class="g-find" role="search" onsubmit="return false">
+  <form class="g-find" role="search" data-no-submit>
     <label for="gfind">Find a word</label>
     <input id="gfind" type="search" autocomplete="off" spellcheck="false" />
     <span id="gcount" aria-live="polite"></span>

@@ -18,8 +18,13 @@ A local server sent the exact header, once as Report-Only and once enforced, and
 - Real GPUs (WebGPU on a physical card), real mobile browsers, or a visit with Do Not Track on (the site's own count opt-out is separate).
 - Anything added after this date: a new third-party host, font, embed or script needs adding to the policy in the same pull request. Symptoms are a blocked item and a "Content Security Policy" message in the browser console.
 
+## Scripts: hashes, not 'unsafe-inline' (14 December 2026)
+`script-src` no longer allows `'unsafe-inline'`. `public/_headers` carries the token `{{SCRIPT_HASHES}}`; after every build `scripts/csp-hashes.mjs` hashes each inline script in `dist` (25 distinct ones on the day it was added, JSON-LD data blocks excluded because they do not run) and writes the SHA-256 list into `dist/_headers`. The build fails if a page has an inline event handler (`onclick=` and the like), or if the header line passes 1,950 characters (Cloudflare allows 2,000 per line). Filter forms and print buttons use `data-no-submit` and `data-print`, handled once in `Base.astro`.
+- Checked with the built `dist` served with its own `_headers`: 24 page types at 1440 and 390 wide, including `/explore`, with no `securitypolicyviolation` events or console refusals; a script injected into the page was blocked (`script-src-elem`); the menu, the glossary filter form (Enter does not reload) and the print button still work.
+- If a new inline script is added it is hashed automatically. If the number of distinct inline scripts grows so the line is too long, make some of them external files (Astro does this for larger scripts) rather than loosening the policy.
+
 ## Known weakness
-`script-src` and `style-src` allow `'unsafe-inline'`, because Astro writes small inline scripts and styles into each page. The policy still stops scripts and frames from any other host, and blocks objects, other form targets and framing. Removing `'unsafe-inline'` means moving to hashes or nonces, which is a larger change.
+`style-src` still allows `'unsafe-inline'`, because pages use `style="..."` attributes and Astro writes small inline styles. Hashes cannot cover style attributes without `'unsafe-hashes'` and a hash for every value, so styles stay as they are. A style cannot run code, so this is the lesser risk.
 
 ## To switch it off quickly
 Rename `Content-Security-Policy` to `Content-Security-Policy-Report-Only` in `public/_headers` and deploy. The browser then only reports and blocks nothing.
