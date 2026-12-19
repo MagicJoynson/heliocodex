@@ -112,6 +112,31 @@ export const DEEP_SKY: DeepSky[] = [
           'At its heart is a neutron star, the collapsed core of that star, turning about 30 times every second. It sends out beams of radiation that sweep past us like a lighthouse, so it seems to pulse about 30 times a second. Its radiation lights the gas around it, which is why the Crab shines.',
         ],
       },
+      {
+        title: 'What you are looking at',
+        paras: [
+          'The picture is a mosaic of 24 separate Hubble exposures, taken over three months. The colours were chosen, so they are not what an eye at the telescope would see.',
+          'The long orange threads are the gas thrown off by the explosion. NASA calls them mysterious and very complex. They hold less mass than astronomers expect the star to have shed, and they are moving faster than a free explosion would leave them.',
+          'Inside the cloud, wisps of glowing material move outward from the pulsar at half the speed of light, and they form an expanding ring.',
+        ],
+      },
+      {
+        title: 'How it was found',
+        paras: [
+          'In 1054 Chinese astronomers recorded a “guest star” that could be seen in the daytime sky for nearly a month. The English astronomer John Bevis found the faint cloud it left behind in 1731.',
+          'Charles Messier looked at it later and took it for Halley’s Comet. NASA says that mistake is what led him to start his catalogue of things that are not comets, and the Crab is its first entry, M1.',
+        ],
+      },
+      {
+        title: 'How to see it',
+        paras: [
+          'Its apparent magnitude is 8.4, which is too faint for the eye alone. NASA says a small telescope shows it, and that January is the best month.',
+        ],
+      },
+    ],
+    unknown: [
+      'The threads of gas are still not understood. NASA describes them as mysterious: they carry less mass than expected and move faster than a free explosion would explain.',
+      'The size and the distance are not fixed. ESA/Hubble gives 6,500 light years for the distance. For the width, NASA’s Hubble page says about 10 light years and its Messier 1 page says six, depending on where the edge is drawn.',
     ],
     photo: {
       src: '/img/learn/crab-nebula-hubble.jpg', width: 1100, height: 1100,
