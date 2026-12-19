@@ -2,7 +2,7 @@
 title: "Terms of use"
 description: "The rules for using Heliocodex: what you may do with the site and its content, what we promise and don't, and which law applies."
 lead: "Heliocodex is free to use and free to learn from. These terms say how the site may be used, what we are and aren't responsible for, and what to do if something goes wrong."
-updated: 2026-11-11
+updated: 2026-12-19
 ---
 
 <div class="short-version">
@@ -12,7 +12,7 @@ updated: 2026-11-11
 - Heliocodex is free. You don't need an account and you aren't buying anything, so no contract of sale is made when you use it.
 - Use it to look, learn and teach. Share a link as often as you like. Please don't copy the whole site, overload it or pass our work off as yours.
 - We work hard to get the science right and say where every figure comes from, but we can't promise that everything is complete, current or error-free. The 3D scenes and the sky map are for learning, not for navigation or for planning anything that matters.
-- Never look at the Sun through binoculars or a telescope, or with the naked eye for more than a moment. Nothing on this site tells you it is safe to.
+- Never look at the Sun without proper solar filters, even briefly. Never point binoculars, a telescope or a camera at it without a certified solar filter fitted to the front. Nothing on this site tells you it is safe to.
 - Pictures and data from NASA and others stay theirs and keep their own terms. See [licences and credits](/licences).
 - English law applies. Your legal rights as a consumer are not affected by anything here.
 
@@ -98,7 +98,7 @@ If you tell us about a mistake we will look at it quickly, and where you are rig
 
 **Positions and times are approximate.** The positions of the planets in the 3D view come from a published approximation that is good to a fraction of a degree between 1800 and 2050. The sky map is worked out from the place and time on your device, which may be wrong or set to a guess. Use it to learn the sky. Don't rely on it to time or point an instrument, to navigate, to plan a launch, a journey or an expedition, or for anything where a wrong answer could cause harm. Use a dedicated almanac or professional software for that.
 
-**Look after your eyes.** Looking at the Sun, with the naked eye for more than a moment or at any time through binoculars, a telescope or a camera without a proper solar filter, can cause permanent blindness. The sky map and the Sun pages show you where the Sun is. They don't tell you it is safe to look.
+**Look after your eyes.** Never look at the Sun without proper solar filters, even briefly. Never point binoculars, a telescope or a camera at it without a certified solar filter fitted to the front. Doing either can cause permanent blindness. The sky map and the Sun pages show you where the Sun is. They don't tell you it is safe to look.
 
 **It is not advice.** Nothing on the site is professional, educational or any other kind of advice for your particular situation.
 
@@ -171,6 +171,7 @@ These terms, and any dispute or claim that comes out of them or the use of the s
 We may change these terms from time to time, for example to reflect changes to the site or to the law. When we do, we'll update this page and change the date at the top. The terms on this page at the time you use the site are the ones that apply. Please check this page from time to time.
 
 - **11 November 2026.** First version, written for the launch of the new Heliocodex.
+- **19 December 2026.** The warning about looking at the Sun, in the short version and in section 9, now says never to look at it without proper solar filters, even briefly.
 
 ## 22. Contact us
 
