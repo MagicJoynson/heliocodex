@@ -276,7 +276,7 @@ const ways: { name: string; text: string; href: string }[] = [
   .worlds span { font: 400 .75rem/1 'IBM Plex Mono', monospace; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; position: absolute; top: calc(50% + var(--j) * .62); }
   .worlds li { position: relative; display: grid; justify-items: center; min-width: 4.6rem; }
   .worlds a:hover span, .worlds a:focus-visible span { color: var(--accent); }
-  .family figcaption { position: relative; z-index: 2; font: italic 300 .95rem/1.5 'Spectral', Georgia, serif; color: var(--ink-soft); max-width: none; padding: 1rem var(--edge) 0; margin-left: 0; }
+  .family figcaption { position: relative; z-index: 2; font: italic 300 .95rem/1.5 'Spectral', Georgia, serif; color: var(--ink-soft); max-width: calc(30em + var(--edge)); padding: 1rem var(--edge) 0; margin-left: 0; }
   .family figcaption > * , .family figcaption { text-wrap: pretty; }
   .swipe { display: none; }
   @media (max-width: 760px) { .swipe { display: block; margin-bottom: .4rem; font: 400 .8125rem/1.4 var(--mono); letter-spacing: .04em; font-style: normal; color: var(--accent); } }
@@ -292,6 +292,8 @@ const ways: { name: string; text: string; href: string }[] = [
     .family { overflow-x: auto; overscroll-behavior-x: contain; }
     .strip { min-width: 33rem; height: calc(var(--j) * 2.4); }
     .worlds li { min-width: 3.9rem; }
+    /* the small worlds are only a few pixels across, so each link is held to a 44 px square */
+    .worlds a { min-width: 44px; min-height: 44px; align-content: center; }
     .worlds span { font-size: .8125rem; letter-spacing: .04em; top: calc(50% + var(--j) * .62); }
     .worlds li:nth-child(even) span { top: auto; bottom: calc(50% + var(--j) * .62); }
     .family figcaption { position: sticky; left: 0; max-width: 100vw; }

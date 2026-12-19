@@ -80,7 +80,7 @@ const groups = letters.map((letter) => ({ letter, terms: terms.filter((t) => t.t
   dt { font: 400 1.22rem/1.25 var(--r-serif); color: var(--ink); }
   .also { font: 400 .8125rem/1.4 var(--r-mono); letter-spacing: .04em; color: var(--ink-faint); margin-left: .9em; white-space: nowrap; }
   dd { margin: .3rem 0 0; }
-  dd p { font: 300 1.04rem/1.55 var(--r-serif); color: var(--ink-soft); margin: 0 0 .35rem; }
+  dd p { font: 300 var(--fs-text)/1.55 var(--r-serif); color: var(--ink-soft); margin: 0 0 .35rem; }
   .none { font: 300 1.15rem/1.5 var(--r-serif); color: var(--ink-soft); border-top: 1px solid var(--rule); padding-top: 2rem; }
   [hidden] { display: none !important; }
   @media (max-width: 760px) {
@@ -88,8 +88,9 @@ const groups = letters.map((letter) => ({ letter, terms: terms.filter((t) => t.t
     .g-find label { grid-column: 1 / -1; }
     .letter .hang h2 { font-size: 2.2rem; }
     .letter { grid-template-columns: minmax(0, 1fr); }
-    .letters { justify-content: flex-start; }
-    .letters a { min-width: 1.75rem; padding: .5rem .2rem; }
+    /* the alphabet is one row you swipe along, each letter a 44 px target */
+    .letters { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .letters a { flex: none; min-width: 44px; min-height: 44px; display: grid; place-items: center; padding: 0; }
     .also { white-space: normal; }
   }
 </style>

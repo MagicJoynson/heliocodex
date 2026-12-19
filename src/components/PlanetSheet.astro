@@ -38,6 +38,9 @@ const { world, name } = Astro.props;
   .psheet :global(.rec-sheet dd > span) { white-space: nowrap; font-size: max(13px, .62em); }
   .psheet :global(.rec-sheet dd sup) { font-size: max(13px, .6em); }
   .psheet :global(.rec-sheet dd b) { white-space: normal; }
+  /* the open source panel reads as plain labelled lines, whatever the world's own sheet style */
+  .psheet :global(.rec-sheet .rc-prov dd) { font-size: var(--fs-cap); line-height: 1.5; }
+  .psheet :global(.rec-sheet .rc-prov dl) { text-align: left; }
   /* two columns, set to one side, for the two worlds whose opening copy sits to the right */
   .psheet[data-world='venus'] :global(.rec-sheet), .psheet[data-world='uranus'] :global(.rec-sheet) { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 46rem; margin-left: auto; }
   .psheet[data-world='venus'] :global(.rec-sheet .rc), .psheet[data-world='uranus'] :global(.rec-sheet .rc) { padding-left: 1.2rem; border-left: 1px solid var(--rule); }
@@ -59,7 +62,11 @@ const { world, name } = Astro.props;
   .psheet[data-world='jupiter'] :global(.rec-sheet .rc > dt) { grid-column: 1; grid-row: 1; }
   .psheet[data-world='jupiter'] :global(.rec-sheet .rc > dd) { grid-column: 2; grid-row: 1; margin: 0; }
   .psheet[data-world='jupiter'] :global(.rec-sheet .rc > p) { grid-column: 3; grid-row: 1; margin: 0; }
-  .psheet[data-world='jupiter'] :global(.rec-sheet .rc > .rc-prov) { grid-column: 2 / -1; grid-row: 2; }
+  /* an open source panel sits in the value column, which then takes the rest of the row (the note drops under it), so its words are not broken */
+  @media (min-width: 701px) {
+    .psheet[data-world='jupiter'] :global(.rec-sheet .rc:has(.rc-prov[open])) { grid-template-columns: minmax(8rem, .6fr) minmax(0, 3fr); }
+    .psheet[data-world='jupiter'] :global(.rec-sheet .rc:has(.rc-prov[open]) > p) { grid-column: 2; grid-row: 2; }
+  }
   /* Saturn: centred, the heading set between two thin ring lines, cells centred */
   .psheet[data-world='saturn'] h2 { display: flex; align-items: center; gap: 1.2rem; justify-content: center; letter-spacing: .06em; }
   .psheet[data-world='saturn'] h2::before, .psheet[data-world='saturn'] h2::after { content: '' !important; display: block !important; flex: 1; height: 5px; border-block: 1px solid var(--rule); transform: none; position: static; background: none; width: auto; }

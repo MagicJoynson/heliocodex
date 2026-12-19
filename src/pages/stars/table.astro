@@ -86,7 +86,7 @@ const lum = (l: number) => (l >= 100 ? Math.round(l).toLocaleString('en-GB') : l
       if (r.dataset.cmp) { const c = document.createElement('a'); c.href = `/stars/compare?a=sun&b=${r.dataset.cmp}`; c.className = 'cmp'; c.innerHTML = `Compare<span class="vh"> ${r.cells[0].textContent} with the Sun</span>`; td.append(' ', c); }
       r.append(td);
     };
-    const PAGE = 250, STEP = 500;
+    const PAGE = matchMedia('(max-width: 760px)').matches ? 50 : 250, STEP = PAGE === 50 ? 100 : 500;
     let limit = PAGE;
     const more = document.querySelector<HTMLButtonElement>('[data-more]')!;
     const ORDER: Record<string, (a: HTMLElement, b: HTMLElement) => number> = {
@@ -120,7 +120,7 @@ const lum = (l: number) => (l >= 100 ? Math.round(l).toLocaleString('en-GB') : l
         if (vis && r.cells.length < 7) addGo(r);
       }
       const showing = Math.min(shown, limit);
-      count.textContent = shown === rows.length && shown <= limit ? `${nf.format(rows.length)} stars` : shown === 0 ? 'No stars match' : shown > limit ? `${nf.format(shown)} ${shown === rows.length ? '' : `of ${nf.format(rows.length)} `}stars, showing the first ${nf.format(showing)}` : `${nf.format(shown)} of ${nf.format(rows.length)} stars`;
+      count.textContent = shown === rows.length && shown <= limit ? `${nf.format(rows.length)} stars` : shown === 0 ? 'No stars match' : shown > limit ? `${nf.format(shown)} ${shown === rows.length ? '' : `of ${nf.format(rows.length)} `}stars, showing ${nf.format(showing)}` : `${nf.format(shown)} of ${nf.format(rows.length)} stars`;
       more.hidden = shown <= limit;
       if (shown > limit) more.textContent = `Show ${nf.format(Math.min(STEP, shown - limit))} more`;
       none.hidden = shown > 0;
@@ -199,19 +199,20 @@ const lum = (l: number) => (l >= 100 ? Math.round(l).toLocaleString('en-GB') : l
   @media (max-width: 760px) {
     .cat thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
     .cat, .cat tbody, .cat tr, .cat tbody th, .cat td { display: block; }
-    .cat tr { padding: 10px 0; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 10px; }
+    /* a phone row is two lines, about 70 px: the name and the distance, then constellation, kind and brightness. The 3D and compare links are on the star's own page. */
+    .cat tr { padding: 10px 0 11px; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; gap: 0 12px; align-items: baseline; }
     .cat tr[hidden] { display: none; }
     .cat th, .cat td { border: 0; padding: 0; }
-    .cat tbody th { grid-column: 1 / -1; font-size: 1.2rem; padding-bottom: 2px; }
-    .cat td { grid-column: span 2; }
-    .cat td:nth-of-type(1) { grid-column: span 3; }
-    .cat td:nth-of-type(2) { grid-column: span 3; }
-    .cat td::before { content: var(--l); display: block; font: 400 .8125rem/1.4 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); }
-    .cat .n { text-align: left; white-space: normal; }
-    .cat td:nth-of-type(1) { --l: 'Constellation'; } .cat td:nth-of-type(2) { --l: 'Kind'; } .cat td:nth-of-type(3) { --l: 'Distance'; } .cat td:nth-of-type(4) { --l: 'Looks like'; } .cat td:nth-of-type(5) { --l: 'Gives out'; } .cat :global(td.go)::before { content: none; }
-    .cat td { padding-bottom: 4px; }
-    .cat :global(.go) { grid-column: 1 / -1; padding-top: 0; }
-    .cat :global(.go a) { display: inline-flex; align-items: center; min-height: 44px; padding: 0; }
+    .cat tbody th { grid-column: 1 / 4; grid-row: 1; font-size: 1.2rem; }
+    .cat td { font-size: var(--fs-cap); line-height: 1.4; }
+    .cat td:nth-of-type(1) { grid-column: 1; grid-row: 2; }
+    .cat td:nth-of-type(2) { grid-column: 2; grid-row: 2; }
+    .cat td:nth-of-type(3) { grid-column: 4; grid-row: 1; text-align: right; color: var(--ink); }
+    .cat td:nth-of-type(4) { grid-column: 3; grid-row: 2; text-align: left; }
+    .cat td:nth-of-type(5) { display: none; }
+    .cat :global(td.go) { grid-column: 1 / -1; grid-row: 3; display: flex; gap: 1.4rem; padding-top: 2px; }
+    .cat :global(td.go a) { position: relative; min-height: 0; font-size: .8125rem; }
+    .cat :global(td.go a::after) { content: ''; position: absolute; left: -6px; right: -6px; top: 50%; height: 44px; transform: translateY(-50%); }
     .f, .f input, .f select { width: 100%; }
     .f { flex: 1 1 calc(50% - 10px); min-width: 0; }
     .f-q { flex-basis: 100%; }

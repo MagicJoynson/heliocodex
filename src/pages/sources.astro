@@ -28,6 +28,13 @@ import { HYG, MCCONNACHIE, SDSS, WMAP, places, D3_CELESTIAL } from '../lib/v2/at
       <p class="ledger-lead">Every number, map and photograph here, and who made it. The words are written for this site. Where something is drawn by the computer rather than measured or photographed, it says so below. If you find a mistake, it is ours, not theirs.</p>
     </header>
 
+    <nav class="src-jump" aria-label="Sections of this page" data-jump hidden></nav>
+    <form class="src-find" role="search" data-no-submit hidden>
+      <label for="sfind">Find a source</label>
+      <input id="sfind" type="search" autocomplete="off" spellcheck="false" placeholder="A world, a catalogue, a photographer" />
+      <span id="scount" aria-live="polite"></span>
+    </form>
+
     <section class="entry">
       <h2>Numbers</h2>
       <div class="entry-body">
@@ -220,6 +227,29 @@ import { HYG, MCCONNACHIE, SDSS, WMAP, places, D3_CELESTIAL } from '../lib/v2/at
   </article>
 </Base>
 
+<script>
+  // a jump bar and a find box, added with script: without it the page is the same ledger, top to bottom
+  const sections = [...document.querySelectorAll<HTMLElement>('.ledger > section')];
+  const jump = document.querySelector<HTMLElement>('[data-jump]')!;
+  const form = document.querySelector<HTMLFormElement>('.src-find')!;
+  const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  for (const sec of sections) {
+    const h = sec.querySelector('h2')!;
+    if (!sec.id) sec.id = h.id && h.id !== 'plates-h' ? h.id : `s-${slug(h.textContent ?? '')}`;
+    sec.style.scrollMargin = 'calc(var(--header-h) + 4rem)';
+    const a = document.createElement('a'); a.href = `#${sec.id}`; a.textContent = (h.textContent ?? '').replace('What is drawn, not photographed', 'Drawn, not photographed').replace('Photographs in the lessons', 'Lesson photographs'); jump.append(a);
+  }
+  jump.hidden = false; form.hidden = false;
+  const input = document.getElementById('sfind') as HTMLInputElement, count = document.getElementById('scount')!;
+  const text = new Map(sections.map((s) => [s, (s.textContent ?? '').toLowerCase()]));
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase(); let n = 0;
+    for (const sec of sections) { const on = !q || text.get(sec)!.includes(q); sec.hidden = !on; if (on) n++; }
+    count.textContent = q ? (n ? `${n} of ${sections.length} sections` : 'Nothing found. Try a shorter word.') : '';
+  });
+</script>
+
+
 <style is:global>
   :root {
     --ink: #ece7dc; --ink-soft: #d8d2c5; --ink-faint: #a8a296; --accent: #e9c48a;
@@ -257,11 +287,22 @@ import { HYG, MCCONNACHIE, SDSS, WMAP, places, D3_CELESTIAL } from '../lib/v2/at
   .plate-cap { font: 300 .95rem/1.5 var(--s-serif); color: var(--ink-soft); margin: 0; }
 
   .entry.small .entry-body p { font-size: 1rem; }
+  .ledger section[hidden] { display: none; }
+  /* the jump bar stays under the header; on a phone it is one row you swipe along, each link a 44 px target */
+  .src-jump { position: sticky; top: var(--header-h); z-index: 4; display: flex; gap: .2rem 1.4rem; overflow-x: auto; scrollbar-width: none; margin: 0 0 1.4rem; background: rgba(11,11,12,.94); border-block: 1px solid var(--rule); }
+  .src-jump[hidden], .src-find[hidden] { display: none; }
+  .src-jump a { flex: none; display: flex; align-items: center; min-height: 44px; font: 400 var(--fs-cap)/1.2 var(--s-serif); text-decoration: none; color: var(--ink-soft); white-space: nowrap; }
+  .src-find { display: grid; grid-template-columns: auto minmax(0, 24rem) auto; gap: .4rem 1rem; align-items: baseline; margin: 0 0 2rem; }
+  .src-find label { font: 400 .8125rem/1.4 var(--s-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+  .src-find input { min-height: 44px; font: 300 1.2rem/1.4 var(--s-serif); color: var(--ink); background: none; border: 0; border-bottom: 1px solid var(--ink-faint); border-radius: 0; padding: .2rem 0 .3rem; width: 100%; }
+  .src-find input:focus { outline: none; border-color: var(--accent); }
+  .src-find #scount { font: 400 var(--fs-cap)/1.4 var(--s-serif); color: var(--ink-faint); }
 
   @media (max-width: 760px) {
     .entry { grid-template-columns: 1fr; gap: .9rem; padding: 1.8rem 0 2rem; }
     .drawn-list li { grid-template-columns: 1fr; gap: .2rem; }
     .plates { grid-template-columns: 1fr 1fr; gap: 1.8rem 1rem; }
     .plate-cap { font-size: .86rem; }
+    .src-find { grid-template-columns: minmax(0, 1fr); }
   }
 </style>

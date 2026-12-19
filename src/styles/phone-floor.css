@@ -24,13 +24,13 @@
   .profile svg text { font-size: 21px !important; }
 }
 
-/* Tap floor: small links in dense lists and charts get a hit area of at least 24 px high without moving anything. */
+/* Tap floor: a stand-alone link or button gets a hit area 44 px high on a phone without moving anything. Links inside a sentence are left alone. */
 @media (max-width: 760px) {
   .wm-vl li > a, .wm-v li > a, .vl-moons a, .wp-moons a, .atlas-toc a, .go3d, .moons .go a,
   .more-link, .onward a, .start-link, .family figcaption a, .ledger th a, .ledger-go a, .moon-charts li a, .reach-list li a, .ruler .more a, .landmarks dd a { position: relative; }
   .wm-vl li > a::after, .wm-v li > a::after, .vl-moons a::after, .wp-moons a::after, .atlas-toc a::after, .go3d::after, .moons .go a::after,
   .more-link::after, .onward a::after, .start-link::after, .family figcaption a::after, .ledger th a::after, .ledger-go a::after, .moon-charts li a::after, .reach-list li a::after, .ruler .more a::after, .landmarks dd a::after {
-    content: ''; position: absolute; left: -4px; right: -4px; top: 50%; height: 24px; transform: translateY(-50%);
+    content: ''; position: absolute; left: -4px; right: -4px; top: 50%; height: 44px; transform: translateY(-50%);
   }
 }
 
@@ -57,4 +57,33 @@
   .katex .mord, .katex .mbin, .katex .mrel, .katex .mpunct { font-size: max(1em, 13px) !important; }
   /* the hidden copy that screen readers read is held at the floor as well, so no text on the page measures under it */
   .katex-mathml, .katex-mathml * { font-size: 13px !important; }
+}
+
+/* more stand-alone links and chips found in the 19 Dec review (touch screens and phones): same hit area, nothing moves */
+@media (max-width: 760px), (pointer: coarse) {
+  .wordmark, .foot-mark, .foot-mail, .tn-go, .tn-change, .b-all, .l-begin, .rec-crumbs a, .rec-go a, .wg-go a, .letters a, .label a, .keep-going a, .all a,
+  .glance-go a, .tn-next a, a.tn, th > a, .depths-nav a, .credits a, .site-menu-btn, .wmenu-btn, .sheets a, .depths-nav a, .pager a, .on-this-page a, .toc a { position: relative; }
+  .wordmark::after, .foot-mark::after, .foot-mail::after, .tn-go::after, .tn-change::after, .b-all::after, .l-begin::after, .rec-crumbs a::after, .rec-go a::after, .wg-go a::after,
+  .letters a::after, a.tn::after, th > a::after, .label a::after, .keep-going a::after, .all a::after, .glance-go a::after, .tn-next a::after, .credits a::after, .sheets a::after, .depths-nav a::after, .pager a::after, .on-this-page a::after, .toc a::after {
+    content: ''; position: absolute; left: -4px; right: -4px; top: 50%; height: 44px; transform: translateY(-50%);
+  }
+  .wordmark::after { left: -8px; right: -8px; }
+  .site-menu-btn, .wmenu-btn { min-height: 44px; }
+  .tn-go { padding-block: .8rem .5rem; display: inline-block; }
+  .rp-more { display: inline-flex !important; align-items: center; min-height: 44px; }
+  .top .mark { position: relative; }
+  .top .mark::after { content: ''; position: absolute; inset: -8px -8px; }
+  /* the footer's list of links is dense, so its rows are made 44 px tall instead */
+  .foot-links a, .foot-col > a { display: flex; align-items: center; min-height: 44px; }
+  .foot-links { gap: 0 2rem; }
+  .foot-col { gap: 0; }
+}
+
+/* the rest of the stand-alone links found by QA on #314: lists of links get real padding (neighbours would overlap a hidden hit area), single links and headings get the hidden one */
+@media (max-width: 760px), (pointer: coarse) {
+  .sheets a, .deeper li a, .plain-list.sources li a, .words dt a, .plain-list > li > a, .see3d a, .go-see a { display: inline-block !important; padding-block: .95rem !important; }
+  .label a { display: inline-block; padding-block: .6rem; }
+  .sheets { gap: 0 1.3rem; }
+  .band h2 a, .subject h3 a { position: relative; }
+  .band h2 a::after, .subject h3 a::after { content: ''; position: absolute; left: -4px; right: -4px; top: 50%; height: 44px; transform: translateY(-50%); }
 }

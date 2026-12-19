@@ -135,10 +135,26 @@ const built = start.toISOString();
   // a month with no event left goes, whatever the Moon is doing
   document.querySelectorAll('.ev-month').forEach((m) => { if (!m.querySelector('.evi:not([hidden])')) m.hidden = true; });
   if (gone) { const g = document.getElementById('ev-gone'); g.textContent = 'This list was worked out when the site was last built, and what has already passed is hidden.'; g.hidden = false; }
+  // on a phone the next three months stay open and the rest fold: one button on each month's heading opens it
+  (function () {
+    if (!matchMedia('(max-width: 760px)').matches) return;
+    var months = [].slice.call(document.querySelectorAll('.ev-month:not([hidden])')).filter(function (m) { return m.querySelector('.evs'); });
+    months.forEach(function (m, i) {
+      if (i < 3) return;
+      var list = m.querySelector('.evs'), n = list.querySelectorAll('.evi:not([hidden])').length, id = 'evs-' + i;
+      list.id = id; list.hidden = true;
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'ev-fold';
+      b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', id);
+      b.textContent = 'Show ' + n + (n === 1 ? ' event' : ' events');
+      b.addEventListener('click', function () { var open = list.hidden; list.hidden = !open; b.setAttribute('aria-expanded', String(open)); b.textContent = open ? 'Hide the events' : 'Show ' + n + (n === 1 ? ' event' : ' events'); });
+      m.querySelector('.hang').appendChild(b);
+    });
+  })();
 </script>
 
 <style is:global>
-  .ev-how { font: 300 1rem/1.55 var(--r-serif); color: var(--ink-soft); max-width: 44rem; margin: 1.2rem 0 0; }
+  .reading .evi .what p, .reading .ev-how, .reading .ev-next-why { max-width: 34em; }
+  .ev-how { font: 300 1rem/1.55 var(--r-serif); color: var(--ink-soft); max-width: 34em; margin: 1.2rem 0 0; }
   .ev-how a, .ev-gone a { color: var(--ink); text-decoration-color: rgba(233,196,138,.5); text-underline-offset: .18em; }
   .ev-gone { font: 400 .8125rem/1.5 var(--r-mono); letter-spacing: .04em; color: var(--ink-faint); margin: 0 0 1.6rem; }
   .ev-next { margin: 2.2rem 0 2.6rem; padding: 1.6rem 0 0; border-top: 1px solid var(--rule); max-width: 46rem; }
@@ -148,7 +164,7 @@ const built = start.toISOString();
   .ev-next-when b { font-weight: 400; color: var(--accent); margin-right: .9rem; }
   .ev-next-when span { display: inline-block; margin-right: .8rem; }
   .ev-next-when .ut { display: inline-block; text-transform: none; letter-spacing: .03em; opacity: .75; }
-  .ev-next-why { font: 300 1.2rem/1.6 var(--r-serif); color: var(--ink-soft); margin: .9rem 0 0; max-width: 38rem; }
+  .ev-next-why { font: 300 1.2rem/1.6 var(--r-serif); color: var(--ink-soft); margin: .9rem 0 0; max-width: 34em; }
   .ev-next .fig { font: 400 .875rem/1.5 var(--r-mono); letter-spacing: .04em; color: var(--accent); margin: .6rem 0 0; }
   .see3d[hidden] { display: none; }
   .evi p.see3d, .ev-next .see3d { font: 400 .8125rem/1.5 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; margin: .7rem 0 0; }
@@ -157,6 +173,8 @@ const built = start.toISOString();
   .ev-tz { font: 400 .8125rem/1.5 var(--r-mono); letter-spacing: .03em; color: var(--ink-faint); margin: 1.1rem 0 0; }
   .evi-eclipse h3::before { background: #ece7dc; }
   .ev-month[hidden] { display: none !important; }
+  .ev-fold { justify-self: start; font: 400 .8125rem/1 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); background: none; border: 0; border-bottom: 1px solid rgba(233,196,138,.5); padding: 14px 0 12px; min-height: 44px; cursor: pointer; }
+  .evs[hidden] { display: none; }
   .ev-month h2 span { color: var(--ink-faint); font-weight: 300; }
   .mn:not([hidden]) ~ .mn:not([hidden])::before, .mn:not([hidden]) + .mn:not([hidden])::before { content: ' · '; }
   .mn[hidden] { display: none; }

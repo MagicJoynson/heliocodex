@@ -263,6 +263,8 @@ const START_PIC = { src: '/img/learn/earth-blue-marble-apollo-17.jpg', width: 11
     .mini { width: 4.5rem; }
   }
   @media (prefers-reduced-motion: reduce) { .c-pic img { transition: none; } }
+  :global(.all-subjects) { display: block; margin: 1.4rem 0 0; font: 400 .8125rem/1 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); background: none; border: 0; border-bottom: 1px solid rgba(233,196,138,.5); padding: 14px 0 12px; min-height: 44px; cursor: pointer; }
+  :global(.subject[hidden]) { display: none; }
 </style>
 
 <script>
@@ -273,4 +275,19 @@ const START_PIC = { src: '/img/learn/earth-blue-marble-apollo-17.jpg', width: 11
     document.querySelectorAll<HTMLElement>('li[data-lesson]').forEach((li) => li.classList.toggle('is-read', read.has(li.dataset.lesson!)));
   };
   mark(); onChange(mark);
+
+  // on a phone the first four subjects are shown and the rest wait behind one button; a link to a subject opens it
+  if (matchMedia('(max-width: 760px)').matches) {
+    const grid = document.querySelector<HTMLElement>('.grid');
+    const subs = grid ? [...grid.querySelectorAll<HTMLElement>('.subject')] : [];
+    if (grid && subs.length > 4) {
+      const rest = subs.slice(4), b = document.createElement('button');
+      const show = () => { rest.forEach((x) => { x.hidden = false; }); b.remove(); };
+      rest.forEach((x) => { x.hidden = true; });
+      b.type = 'button'; b.className = 'all-subjects'; b.textContent = `All ${subs.length} subjects`;
+      b.addEventListener('click', () => { show(); rest[0].querySelector('a')?.focus(); });
+      grid.after(b);
+      if (location.hash && rest.some((x) => `#${x.id}` === location.hash)) { show(); document.getElementById(location.hash.slice(1))?.scrollIntoView(); }
+    }
+  }
 </script>

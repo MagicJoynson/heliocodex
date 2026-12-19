@@ -17,11 +17,19 @@
   --mono: 'IBM Plex Mono', ui-monospace, monospace;
   --gutter: clamp(16px, 4vw, 48px);
   --header-h: 56px;
+  /* The type scale. Running text is --fs-body in a column no wider than --measure (about 65 characters). Use these names, not new sizes. */
+  --fs-label: .8125rem; /* 13: labels, table heads */
+  --fs-cap: .9375rem;   /* 15: captions, credits, notes */
+  --fs-body: 1.125rem;  /* 18 on a phone, 20 from 761 px */
+  --fs-lead: 1.3125rem; /* 21 on a phone, 23 from 761 px */
+  --fs-text: 1.125rem;  /* 18: running text set in narrow columns, such as definitions */
+  --measure: 42rem;
   /* one container for the whole site: content sits in a column 1,180 px wide, never closer to the screen edge than the gutter.
      --edge is that column's side margin, for full-width bands whose content must still line up with everything else. */
   --page: 1180px;
   --edge: max(var(--gutter), calc((100% - var(--page)) / 2 + var(--gutter)));
 }
+@media (min-width: 761px) { :root { --fs-body: 1.25rem; --fs-lead: 1.4375rem; } }
 /* Four breakpoints are used across the site: 560, 760, 980 and 1100 px. */
 
 /* Headings follow the wordmark: Fraunces. Body text stays Spectral. The world pages (World layout) keep their own display faces. */
@@ -151,8 +159,8 @@ p { margin: 0 0 1em; max-width: 66ch; }
 @media (min-width: 981px) { .cols { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 72px; } }
 .prose h2 { margin: 40px 0 14px; }
 .prose h2:first-child { margin-top: 0; }
-.prose p { color: var(--ink-soft); font-size: 1.04rem; }
-.prose .lede p { color: var(--ink); font-size: 1.15rem; }
+.prose p { color: var(--ink-soft); font-size: var(--fs-body); }
+.prose .lede p { color: var(--ink); font-size: var(--fs-lead); }
 .side h3 { font: 400 0.78rem/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); margin: 36px 0 12px; }
 .side h3:first-child { margin-top: 0; }
 .facts-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
@@ -187,3 +195,22 @@ p { margin: 0 0 1em; max-width: 66ch; }
 /* a section that is laid out but still being written: a small dashed ring after its name in every menu */
 a[data-outline]::after { content: ''; display: inline-block; width: 6px; height: 6px; margin-left: 6px; vertical-align: .15em; border: 1px dashed currentColor; border-radius: 50%; opacity: .8; }
 
+
+/* A jump bar: links to the parts of a long page. It stays under the header; on a phone it is one row you swipe along, each link a 44 px target. */
+.jump-bar { position: sticky; top: var(--header-h); z-index: 4; display: flex; gap: .2rem 1.4rem; overflow-x: auto; scrollbar-width: none; margin: 0 0 1.4rem; background: rgba(11,11,12,.94); border-block: 1px solid var(--rule, rgba(236,231,220,.14)); }
+.jump-bar a { flex: none; display: flex; align-items: center; min-height: 44px; font: 400 var(--fs-cap)/1.2 var(--r-serif, var(--serif)); text-decoration: none; color: var(--ink-soft); white-space: nowrap; }
+.jump-bar a:hover, .jump-bar a:focus-visible { color: var(--accent); }
+
+/* Reading measure. Running text sits in a column of at most --measure (about 65 characters a line) on every page; notes, credits and the
+   footer statement are --fs-cap. Wide bands keep their width, the text inside them does not. */
+.reading .lede { max-width: var(--measure); font-size: var(--fs-lead); }
+.reading > p, .reading > ul, .reading > ol { max-width: var(--measure); }
+.reading .fine, .reading .u-credit, .reading .cat-note, .reading .ms-note, .reading .rt-note, .reading .cat-head .lead { max-width: var(--measure); }
+.reading .fine, .reading .u-credit, .reading .cat-note, .reading .ms-note, .reading .rt-note, .rt-note { font-size: var(--fs-cap) !important; line-height: 1.55; max-width: 30em !important; }
+.reading .prose > p, .reading .prose > ul, .reading .prose > ol, .reading .row.wide > .prose { max-width: var(--measure); }
+.reading figcaption, .reading .hang .note { max-width: 30em !important; }
+.sec-head p { max-width: 34em !important; }
+.reading .facts p:first-child { max-width: 30em; }
+.u-part > :not(img) { max-width: var(--measure); }
+@media (min-width: 981px) { .foot-small { column-count: 2; column-gap: 3rem; } }
+.foot-small { font-size: var(--fs-cap) !important; line-height: 1.55; }

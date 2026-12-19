@@ -16,8 +16,8 @@ const when = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-GB
   .wn { border-top: 1px solid rgba(236,231,220,.12); padding: clamp(28px, 4vw, 44px) 0 0; }
   .wn-wrap { max-width: var(--page); margin: 0 auto; padding: 0 var(--gutter); display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: .8rem 2rem; align-items: start; }
   .wn h2 { font: 350 1.5rem/1.2 'Fraunces Variable', Georgia, serif; margin: 0; }
-  .wn ul { list-style: none; margin: 0; padding: 0; display: grid; }
-  .wn li { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1rem; padding: .7rem 0; border-top: 1px solid rgba(236,231,220,.1); align-items: baseline; }
+  .wn ul { max-width: calc(12rem + var(--measure)); list-style: none; margin: 0; padding: 0; display: grid; }
+  .wn li { display: grid; grid-template-columns: 11rem minmax(0, 34em); gap: 1rem; padding: .7rem 0; border-top: 1px solid rgba(236,231,220,.1); align-items: baseline; }
   .wn li:first-child { border-top: 0; padding-top: 0; }
   .wn time { font: 400 .8125rem/1.4 var(--mono); letter-spacing: .04em; color: var(--ink-soft); }
   .wn a { font: 400 1.05rem/1.5 var(--serif); color: var(--ink); text-decoration-color: rgba(236,231,220,.35); text-underline-offset: .2em; }
