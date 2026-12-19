@@ -212,5 +212,4 @@ a[data-outline]::after { content: ''; display: inline-block; width: 6px; height:
 .sec-head p { max-width: 34em !important; }
 .reading .facts p:first-child { max-width: 30em; }
 .u-part > :not(img) { max-width: var(--measure); }
-@media (min-width: 981px) { .foot-small { column-count: 2; column-gap: 3rem; } }
 .foot-small { font-size: var(--fs-cap) !important; line-height: 1.55; }
