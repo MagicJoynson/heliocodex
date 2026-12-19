@@ -1,4 +1,5 @@
 ---
+import Crumbs from '../../components/Crumbs.astro';
 // The chart of the stars: the ones within 20 light years, and every star you can see by eye,
 // each at its measured place. The same stars the 3D view draws, from the same file.
 import Reading from '../../layouts/Reading.astro';
@@ -51,7 +52,7 @@ const two = (v: number) => v.toFixed(2);
 ---
 <Reading title="The stars · Atlas" path="/atlas/stars" description={`A chart of the ${nearStars.length} stars within ${limits.nearLy} light years of the Sun, and of every star you can see by eye, each at its measured distance.`}>
   <header class="reading-head">
-    <p class="label">Atlas · Stars</p>
+    <Crumbs trail={[['The Atlas', '/atlas'], ['Stars', null]]} />
     <h1>The stars round the Sun</h1>
     <p class="lead">First the Sun’s nearest neighbours, then every star bright enough to see without a telescope. Each one is at its measured distance. Nothing on this page is a model.</p>
   </header>

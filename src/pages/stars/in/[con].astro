@@ -36,7 +36,7 @@ const sight = (m: number) => (m <= 1.5 ? 'One of the brightest in the sky' : m <
 ---
 <Reading jsonld={recordLd({ path: `/stars/in/${slugOf(name)}`, name, description: `All ${byEye} stars in the constellation ${name} that the eye can see, brightest first.`, kind: 'A constellation', trail: [['Stars', '/stars'], ['Constellations', '/stars#constellations']] })} title={`The stars of ${name}`} path={`/stars/in/${slugOf(name)}`} description={`All ${byEye} stars in the constellation ${name} that the eye can see, brightest first, each with a page of its own.`}>
   <header class="reading-head">
-    <Crumbs trail={[['Stars', '/stars'], ['Constellations', null]]} />
+    <Crumbs trail={[['Stars', '/stars'], ['Constellations', '/stars#constellations'], [name, null]]} />
     <h1>{name}</h1>
     <p class="lead">{byEye} stars in {name} can be seen by eye from a dark place. {own === 0 ? 'None of them has a name of its own.' : own === 1 ? 'One has a name of its own.' : `${own} have names of their own.`} The rest go by a Greek letter, a number, or their place in a catalogue. Here is every one, brightest first.</p>
   </header>

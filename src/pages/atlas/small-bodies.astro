@@ -1,4 +1,5 @@
 ---
+import Crumbs from '../../components/Crumbs.astro';
 // The chart of small bodies: 28 asteroids and comets on their real paths round the Sun, and a
 // count of where every known asteroid orbits. Built like the Solar System chart.
 import Reading from '../../layouts/Reading.astro';
@@ -61,7 +62,7 @@ const two = (v: number) => v.toFixed(2);
 ---
 <Reading title="Asteroids and comets · Atlas" path="/atlas/small-bodies" description="A chart of 28 asteroids and comets on their real orbits round the Sun, drawn to scale from above, and a count of where every known asteroid orbits.">
   <header class="reading-head">
-    <p class="label">Atlas · Small bodies</p>
+    <Crumbs trail={[['The Atlas', '/atlas'], ['Asteroids and comets', null]]} />
     <h1>{spec.title}</h1>
     <p class="lead">{spec.lead}</p>
   </header>

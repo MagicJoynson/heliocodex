@@ -1,4 +1,5 @@
 ---
+import Crumbs from '../../components/Crumbs.astro';
 import Reading from '../../layouts/Reading.astro';
 import { places } from '../../lib/v2/atlas/places';
 const LY = 9.4607304725808e15;
@@ -20,6 +21,7 @@ const bodies = [['sun', 'The Sun'], ['mercury', 'Mercury'], ['venus', 'Venus'], 
   title="Travel the universe, without the 3D view"
   description="Every stop on the way from the Sun out to the oldest light, as a plain list with the same facts, distances and links as the 3D explorer."
   path="/explore/list">
+  <Crumbs trail={[['Explore in 3D', '/explore'], ['In a list', null]]} />
   <h1>Travel the universe, in a list</h1>
   <p class="lede">The 3D explorer takes you from the Sun out to the oldest light there is. This page is the same journey as plain text: every stop, how far it is, what is real and what is a model, and where to read more. It works with a keyboard, a screen reader or no graphics at all. <a href="/explore">Open the 3D explorer</a>.</p>
 
