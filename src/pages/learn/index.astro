@@ -167,6 +167,22 @@ const START_PIC = { src: '/img/learn/earth-blue-marble-apollo-17.jpg', width: 11
   </section>
 </Reading>
 
+<script is:inline>
+  // on a phone the first four subjects are shown and the rest wait behind one button; a link to a subject opens it
+  (function () {
+    if (!matchMedia('(max-width: 760px)').matches) return;
+    var grid = document.querySelector('.grid'); if (!grid) return;
+    var subs = [].slice.call(grid.querySelectorAll('.subject')); if (subs.length <= 4) return;
+    var rest = subs.slice(4), b = document.createElement('button');
+    var show = function () { rest.forEach(function (x) { x.hidden = false; }); b.remove(); };
+    rest.forEach(function (x) { x.hidden = true; });
+    b.type = 'button'; b.className = 'all-subjects'; b.textContent = 'All ' + subs.length + ' subjects';
+    b.addEventListener('click', function () { show(); rest[0].querySelector('a').focus(); });
+    grid.after(b);
+    if (location.hash && rest.some(function (x) { return '#' + x.id === location.hash; })) { show(); document.getElementById(location.hash.slice(1)).scrollIntoView(); }
+  })();
+</script>
+
 <style>
   h2 { font: 400 clamp(1.6rem, 2.6vw, 2.1rem)/1.12 var(--r-serif); letter-spacing: -.01em; margin: 0; }
   .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -263,6 +279,8 @@ const START_PIC = { src: '/img/learn/earth-blue-marble-apollo-17.jpg', width: 11
     .mini { width: 4.5rem; }
   }
   @media (prefers-reduced-motion: reduce) { .c-pic img { transition: none; } }
+  .all-subjects { display: block; margin: 1.4rem 0 0; font: 400 .8125rem/1 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); background: none; border: 0; border-bottom: 1px solid rgba(233,196,138,.5); padding: 14px 0 12px; min-height: 44px; cursor: pointer; }
+  .subject[hidden] { display: none; }
 </style>
 
 <script>

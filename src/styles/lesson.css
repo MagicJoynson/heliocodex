@@ -24,7 +24,7 @@ body:has(.lesson) { background: #0b0b0c; }
 .l-hero > .cap { position: absolute; z-index: 1; right: var(--edge); bottom: 1.1rem; max-width: 22rem; text-align: right; font-size: .78rem; }
 
 /* ---- the story: words on the left, the picture held still on the right */
-.story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); grid-template-areas: 'hang stage' 'steps stage'; column-gap: clamp(24px, 4vw, 72px); padding: 0 var(--edge); border-top: 1px solid var(--rule); scroll-margin-top: var(--header-h); }
+.story { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-areas: 'hang stage' 'steps stage'; column-gap: clamp(24px, 4vw, 72px); padding: 0 var(--edge); border-top: 1px solid var(--rule); scroll-margin-top: var(--header-h); }
 .story > .hang { grid-area: hang; padding-top: 2.4rem; }
 .story > .hang h2 { font: italic 300 clamp(1.45rem, 2.3vw, 1.85rem)/1.15 var(--r-serif); margin: 0; }
 .story > .hang .note { font: 300 .98rem/1.45 var(--r-serif); color: var(--ink-faint); margin: .5rem 0 0; }
@@ -37,7 +37,7 @@ body:has(.lesson) { background: #0b0b0c; }
 .story-steps { grid-area: steps; list-style: none; margin: 0; padding: 0 0 18svh; }
 .story-steps li { min-height: 84svh; display: grid; align-content: center; }
 .story-steps li:first-child { min-height: 62svh; }
-.story-steps .prose { font: 300 clamp(1.3rem, 1.05rem + .9vw, 1.72rem)/1.5 var(--r-serif); color: var(--ink); max-width: 30rem; }
+.story-steps .prose { font: 300 clamp(1.25rem, 1.1rem + .35vw, 1.3rem)/1.55 var(--r-serif); color: var(--ink); max-width: 35rem; }
 .story-steps .prose p { margin: 0; max-width: none; font: inherit; color: inherit; }
 /* the step in view is full white; the others stay easy to read (well above 4.5 to 1), only a shade softer */
 .is-live .story-steps li { color: var(--ink-faint); transition: color .5s ease; }
@@ -50,14 +50,14 @@ body:has(.lesson) { background: #0b0b0c; }
   .l-hero-words { padding-bottom: 1.6rem; }
   .story { display: block; padding: 0; }
   .story > .hang { padding: 1.8rem var(--gutter) 1.2rem; }
-  .story-stage { height: 50svh; background: var(--night); border-bottom: 1px solid var(--rule); z-index: 2; padding: 0 var(--gutter); }
+  .story-stage { height: 38svh; background: var(--night); border-bottom: 1px solid var(--rule); z-index: 2; padding: 0 var(--gutter); }
   .story-stage figcaption { padding-bottom: .8rem; gap: .4rem; }
   .story-stage .cap { font-size: .74rem; line-height: 1.35; }
   .say { min-height: 3.1rem; font-size: 1.05rem; }
   .story-steps { padding: 0 var(--gutter) 8svh; }
   .story-steps li, .story-steps li:first-child { min-height: 18svh; align-content: start; padding-top: 1.6rem; }
   .story-steps li:last-child { min-height: 30svh; }
-  .story-steps .prose { font-size: 1.24rem; font-weight: 400; }
+  .story-steps .prose { font-size: var(--fs-body); font-weight: 400; }
   /* the paragraph being read: brighter than the others (17.6 to 1 against 7.3 to 1) and marked by a thin gold rule */
   .is-live .story-steps li { color: #a39d90; }
   .is-live .story-steps li[data-on] { color: #f7f2e8; }
@@ -65,7 +65,7 @@ body:has(.lesson) { background: #0b0b0c; }
   .is-live .story-steps li[data-on] .prose { border-left-color: var(--accent); }
 }
 /* a tall phone gets no taller picture than the 844 px one the scenes were laid out for, and the words get the rest */
-@media (max-width: 760px) and (min-height: 860px) { .story-stage { height: 422px; } }
+@media (max-width: 760px) and (min-height: 860px) { .story-stage { height: 330px; } }
 @media (prefers-reduced-motion: reduce) { .is-live .story-steps li, .is-live .story-steps li .prose { transition: none; } }
 
 /* ---- what follows the story */

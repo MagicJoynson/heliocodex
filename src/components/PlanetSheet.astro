@@ -38,6 +38,9 @@ const { world, name } = Astro.props;
   .psheet :global(.rec-sheet dd > span) { white-space: nowrap; font-size: max(13px, .62em); }
   .psheet :global(.rec-sheet dd sup) { font-size: max(13px, .6em); }
   .psheet :global(.rec-sheet dd b) { white-space: normal; }
+  /* the open source panel reads as plain labelled lines, whatever the world's own sheet style */
+  .psheet :global(.rec-sheet .rc-prov dd) { font-size: var(--fs-cap); line-height: 1.5; }
+  .psheet :global(.rec-sheet .rc-prov dl) { text-align: left; }
   /* two columns, set to one side, for the two worlds whose opening copy sits to the right */
   .psheet[data-world='venus'] :global(.rec-sheet), .psheet[data-world='uranus'] :global(.rec-sheet) { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 46rem; margin-left: auto; }
   .psheet[data-world='venus'] :global(.rec-sheet .rc), .psheet[data-world='uranus'] :global(.rec-sheet .rc) { padding-left: 1.2rem; border-left: 1px solid var(--rule); }
