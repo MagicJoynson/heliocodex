@@ -101,7 +101,7 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
     <canvas id="journey" aria-hidden="true"></canvas>
     {face && (
       <aside class="nogl" aria-label="Photograph shown in place of the 3D view" hidden>
-        <div class="nogl-pic"><img src={face.src} alt={face.alt} width={face.width} height={face.height} loading="lazy" decoding="async" /></div>
+        <div class="nogl-pic"><img class:list={[{ wide: face.width / face.height > 1.8 }]} src={face.src} alt={face.alt} width={face.width} height={face.height} loading="lazy" decoding="async" /></div>
         <p class="nogl-note">3D could not start on this device, so here is a photograph. {face.credit}</p>
       </aside>
     )}
@@ -291,10 +291,13 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
       .nogl[hidden] { display: none; }
       .nogl-pic { position: fixed; inset: 0; z-index: 0; background: #000; }
       .nogl-pic img { position: absolute; right: 4vw; top: 50%; translate: 0 -50%; width: min(62vw, 78svh); height: auto; max-height: 86svh; object-fit: contain; }
-      .nogl-note { position: fixed; z-index: 4; right: 16px; bottom: 10px; margin: 0; max-width: min(34rem, calc(100vw - 32px)); font: 400 .8125rem/1.4 var(--text); color: var(--ink); text-align: right; text-shadow: 0 0 3px #000, 0 1px 8px #000; transition: opacity .3s; }
+      .nogl-note { position: fixed; z-index: 4; right: 16px; bottom: 10px; margin: 0; max-width: min(24rem, calc(100vw - 32px)); font: 400 .8125rem/1.4 var(--text); color: var(--ink); text-align: right; text-shadow: 0 0 3px #000, 0 1px 8px #000; transition: opacity .3s; }
       body.no-gl #journey, body.no-gl .altitude { display: none; }
       @media (max-width: 760px) {
-        .nogl-pic img { right: 50%; translate: 50% -50%; top: 34%; width: 92vw; }
+        /* on a phone the picture sits under the note and above the words; a wide one (Saturn and its rings) runs a little past the edges so the globe is not tiny */
+        .nogl-pic { overflow: hidden; }
+        .nogl-pic img { right: auto; left: 50%; translate: -50% 0; top: 132px; width: auto; max-width: 92vw; max-height: 42svh; }
+        .nogl-pic img.wide { max-width: 140vw; }
         .nogl-note { top: 56px; bottom: auto; left: 0; right: 0; max-width: none; padding: 8px 16px 10px; text-align: left; text-shadow: none; background: rgba(7,8,13,.9); border-bottom: 1px solid rgba(236,231,220,.14); }
         body.no-gl-on .nogl-note { opacity: 0; }
       }
