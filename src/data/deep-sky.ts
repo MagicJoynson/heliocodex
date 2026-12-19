@@ -23,6 +23,8 @@ export interface DeepSky {
   chapters: { title: string; paras: string[] }[];
   /** Parts of the record that are not written yet. Each is listed on the page with a dashed ring. */
   pending?: string[];
+  /** What is not settled, drawn only from what this record already says. Shown as the standard "What is still unknown" section. */
+  unknown?: string[];
   photo: { src: string; width: number; height: number; alt: string; caption: string };
   /** a second picture, shown in the first chapter */
   photo2?: { src: string; width: number; height: number; alt: string; caption: string };
@@ -76,6 +78,7 @@ export const DEEP_SKY: DeepSky[] = [
     },
     go: 'local-group',
     atlas: '/atlas#mark-andromeda',
+    unknown: ['Whether Andromeda and the Milky Way will merge is not settled. Hubble measurements in 2012 were read as a head-on meeting in about 4 billion years. A 2025 study using Hubble and Gaia measurements found only a roughly even chance of a merger within the next 10 billion years.'],
     lessons: ['how-it-all-ends', 'how-galaxies-form-and-change', 'kinds-of-galaxy'],
     sources: [
       { label: 'NASA Science, Andromeda Galaxy', url: 'https://science.nasa.gov/universe/galaxies/andromeda/' },
@@ -4266,6 +4269,7 @@ export const DEEP_SKY: DeepSky[] = [
       alt: 'A small, tight group of bright blue-white stars in a rich field, with a bright pair of stars at upper right.',
       caption: '<b>A photograph.</b> Messier 103, from a ground-based telescope, reduced in size. Credit: Hillary Mathis, N.A.Sharp/NOIRLab/NSF/AURA. CC BY 4.0.',
     },
+    unknown: ['Its age is disputed. The record says it may be more than 20 million years old, but astronomers disagree.'],
     lessons: ['star-clusters'],
     sources: [
       { label: 'NOIRLab, image noao-m103: M103', url: 'https://noirlab.edu/public/images/noao-m103/' },
@@ -4506,6 +4510,7 @@ export const DEEP_SKY: DeepSky[] = [
       alt: 'A tight group of bright blue-white stars at the centre of a dense, dusty, golden Milky Way star field with dark lanes of dust.',
       caption: '<b>A photograph.</b> Messier 7, from a ground-based telescope, reduced in size. Credit: N.A.Sharp, REU program/NOIRLab/NSF/AURA. CC BY 4.0.',
     },
+    unknown: ['Its distance is uncertain. The usual figure is 800 light years and recent work suggests 1,000, which would change the cluster’s width from about 20 to about 25 light years. The age is the same either way.'],
     lessons: ['star-clusters'],
     sources: [
       { label: 'NOIRLab, image noao-m7: M7', url: 'https://noirlab.edu/public/images/noao-m7/' },
@@ -4550,6 +4555,7 @@ export const DEEP_SKY: DeepSky[] = [
       alt: 'A compact knot of white and blue-white stars in the middle of a rich field of fainter stars.',
       caption: '<b>A photograph.</b> Messier 21, from a ground-based telescope, reduced in size. Credit: REU program/NOIRLab/NSF/AURA. CC BY 4.0.',
     },
+    unknown: ['Its distance is uncertain. The record says it is most likely only a few million years old, and that is a best estimate.'],
     lessons: ['star-clusters'],
     sources: [
       { label: 'NOIRLab, image noao-m21: M21', url: 'https://noirlab.edu/public/images/noao-m21/' },
@@ -4764,6 +4770,7 @@ export const DEEP_SKY: DeepSky[] = [
       alt: 'A glowing pale blue-green nebula shaped like a pinched rectangle, with pink edges and faint wisps, among bright stars.',
       caption: '<b>A photograph.</b> Messier 76, from a ground-based telescope, reduced in size. Credit: N.A.Sharp/NOIRLab/NSF/AURA. CC BY 4.0.',
     },
+    unknown: ['Both its distance and its size are very uncertain. The record gives about 2,500 light years away and about 0.7 light years across, and neither figure is firm.'],
     lessons: ['nebulae-and-star-birth', 'how-stars-live-and-die'],
     sources: [
       { label: 'NOIRLab, image noao-m76-kpno-0-9-meter: M76', url: 'https://noirlab.edu/public/images/noao-m76-kpno-0-9-meter/' },

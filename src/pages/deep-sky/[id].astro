@@ -20,7 +20,7 @@ const headHtml = head({ crumbs, name: d.name, kind: `${d.kind} in ${d.constellat
 const wide = d.photo.width / d.photo.height > 2;
 const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 // a record with several parts lists them beside its data sheet; a part still being written gets a dashed ring
-const contents = [...d.chapters.map((c) => ({ title: c.title, id: slug(c.title), done: true })), ...(d.pending ?? []).map((t) => ({ title: t, id: slug(t), done: false }))];
+const contents = [...d.chapters.map((c) => ({ title: c.title, id: slug(c.title), done: true })), ...(d.unknown?.length && !d.chapters.some((c) => c.title === 'What is still unknown') ? [{ title: 'What is still unknown', id: 'what-is-still-unknown', done: true }] : []), ...(d.pending ?? []).map((t) => ({ title: t, id: slug(t), done: false }))];
 const showContents = d.chapters.length >= 3 || (d.pending ?? []).length > 0;
 ---
 <Reading jsonld={recordLd({ path: `/deep-sky/${d.id}`, name: d.name, description: d.summary, kind: d.kind, trail: crumbs })} title={`${d.name}: ${d.kind.toLowerCase()}`} path={`/deep-sky/${d.id}`} description={d.summary}>
@@ -73,6 +73,12 @@ const showContents = d.chapters.length >= 3 || (d.pending ?? []).length > 0;
         </div>
       </section>
     ))}
+    {d.unknown && d.unknown.length > 0 && !d.chapters.some((c) => c.title === 'What is still unknown') && (
+      <section class="row" id="what-is-still-unknown">
+        <div class="hang"><h2>What is still unknown</h2></div>
+        <div class="prose">{d.unknown.map((t) => <p>{t}</p>)}</div>
+      </section>
+    )}
     {(d.pending ?? []).map((t) => (
       <section class="row pending-part" id={slug(t)}>
         <div class="hang"><h2><span class="ring" aria-hidden="true"></span>{t}</h2></div>

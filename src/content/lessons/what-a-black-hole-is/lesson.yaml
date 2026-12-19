@@ -4,6 +4,16 @@ order: 3
 summary: "A black hole is what is left when gravity wins completely. We cannot see one, but we can see what it does to everything near it."
 scene: "A star shrinking while its mass stays the same, with the speed needed to escape from its surface climbing until it reaches the speed of light."
 view: { target: milky-way }
+wrong:
+  idea: "A black hole sucks in everything around it, like a cosmic vacuum cleaner."
+  why: "Far enough away, a black hole pulls just as anything else of the same mass would. Swap the Sun for a black hole of the same mass and the Earth would go cold and dark, but it would carry on round its orbit exactly as before."
+questions:
+  - q: "If the Sun were swapped for a black hole of the same mass, what would happen to the Earth’s orbit?"
+    a: "Nothing. It would carry on exactly as before, though the Earth would go cold and dark."
+  - q: "Can a black hole give a shortcut to another place?"
+    a: "No. Black holes are not wormholes, and they do not give shortcuts to other places or other universes."
+  - q: "Can we see a black hole?"
+    a: "Not directly. We see what it does to everything near it."
 terms: [black-hole, escape-velocity, neutron-star, supernova, accretion-disc, gravitational-wave, event-horizon]
 needs: [what-gravity-is, how-stars-live-and-die]
 next: [the-event-horizon]
