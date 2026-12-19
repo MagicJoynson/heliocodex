@@ -206,7 +206,9 @@ a[data-outline]::after { content: ''; display: inline-block; width: 6px; height:
 .reading .lede { max-width: var(--measure); font-size: var(--fs-lead); }
 .reading > p, .reading > ul, .reading > ol { max-width: var(--measure); }
 .reading .fine, .reading .u-credit, .reading .cat-note, .reading .ms-note, .reading .rt-note, .reading .cat-head .lead { max-width: var(--measure); }
-.reading .fine, .reading .u-credit, .reading .cat-note, .reading .ms-note, .reading .rt-note { font-size: var(--fs-cap); line-height: 1.55; }
+.reading .fine, .reading .u-credit, .reading .cat-note, .reading .ms-note, .reading .rt-note, .rt-note { font-size: var(--fs-cap) !important; line-height: 1.55; max-width: 34em !important; }
+.reading .prose > p, .reading .prose > ul, .reading .prose > ol, .reading .row.wide > .prose { max-width: var(--measure); }
+.reading figcaption { max-width: 34em; }
 .u-part > :not(img) { max-width: var(--measure); }
 @media (min-width: 981px) { .foot-small { column-count: 2; column-gap: 3rem; } }
 .foot-small { font-size: var(--fs-cap) !important; line-height: 1.55; }
