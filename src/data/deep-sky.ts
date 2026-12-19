@@ -4943,6 +4943,78 @@ export const DEEP_SKY: DeepSky[] = [
       { label: 'ESA/Hubble, heic0815f: Lord of the stars', url: 'https://esahubble.org/images/heic0815f/' },
     ],
   },
+  {
+    id: 'sagittarius-a-star',
+    name: 'Sagittarius A*',
+    kind: 'Supermassive black hole',
+    summary: 'Sagittarius A* is the black hole at the centre of the Milky Way, about 27,000 light years away and about four million times the mass of the Sun, in the direction of the constellation Sagittarius.',
+    lead: 'The black hole at the middle of our own galaxy, seen as a dark shadow inside a ring of glowing gas.',
+    constellation: 'Sagittarius',
+    also: 'Sgr A* Sgr A star Sagittarius A star Milky Way black hole galactic centre supermassive black hole Event Horizon Telescope S2 GRAVITY',
+    cells: [
+      { key: 'distance', value: 'About 27,000', unit: 'light years',
+        note: 'GRAVITY’s fit to the orbit of the star S2 gives 8,277 parsecs, which is 26,990 light years. An ESO release from 2018 rounded it down to 26,000, and its 2022 release says 27,000.',
+        prov: { measure: 'Distance to Sagittarius A*', kind: 'Measured from the orbit of a star', also: 'ESO, eso1825 (2018): 26,000 light years. ESO, eso2208 (2022): 27,000 light years.', unc: '± 9 parsecs from the fit; the paper says the systematic error is about 30 parsecs', source: 'GRAVITY Collaboration 2022, Astronomy & Astrophysics 657, L12', url: 'https://arxiv.org/abs/2112.07478', updated: '2021', checked: '19 December 2026' } },
+      { key: 'mass', value: 'About 4.3 million', unit: 'times the mass of the Sun',
+        note: 'From the orbits of four stars. The Event Horizon Telescope’s own estimate, from the size of the ring, is 4.0 million, with a range from 3.4 to 5.1 million. NASA’s Chandra page says 4.5 million, an older figure.',
+        prov: { measure: 'Mass of the black hole', kind: 'Measured from stellar orbits', also: 'EHT Collaboration 2022: 4.0 (+1.1, −0.6) million, from the ring size and a separate distance', unc: '± 0.012 million, statistical, in the GRAVITY fit; statistical only', source: 'GRAVITY Collaboration 2022, Astronomy & Astrophysics 657, L12', url: 'https://arxiv.org/abs/2112.07478', updated: '2021', checked: '19 December 2026' } },
+      { key: 'size', label: 'Ring', value: '51.8', unit: 'microarcseconds',
+        note: 'The width of the bright ring in the Event Horizon Telescope’s picture, a microarcsecond being a millionth of an arcsecond. ± 2.3 at 68 per cent confidence.' },
+      { key: 'type', value: 'Supermassive black hole', note: 'It gives off almost no light of its own. What is seen is gas heated as it falls towards it.' },
+    ],
+    chapters: [
+      {
+        title: 'What it is',
+        paras: [
+          'Sagittarius A* (said “A star”) is the black hole at the centre of the Milky Way. It lies in the direction of the constellation Sagittarius, about 27,000 light years from us, and its mass is about 4.3 million times that of the Sun.',
+          'Dust hides the centre of the galaxy from ordinary light, so nothing here can be seen with the eye. The evidence for the black hole came from watching stars move and, later, from a radio picture of its edge.',
+        ],
+      },
+      {
+        title: 'How its mass is measured',
+        paras: [
+          'Stars close to the centre move fast, and their paths give the mass of whatever they orbit. The GRAVITY instrument on the European Southern Observatory’s Very Large Telescope has followed several of them. A 2022 paper from the GRAVITY team combined four stars, S2, S29, S38 and S55, and found a single central mass of 4.30 million Suns, with a precision of about 0.25 per cent in the fit. It says the stars’ paths agree with general relativity around one central point mass.',
+          'S2 is the best known. It goes round once in about 16 years, says ESO. In May 2018 it passed within 20 billion kilometres of the black hole, about 120 times the distance from the Earth to the Sun, at more than 25 million kilometres an hour, almost three per cent of the speed of light. ESO says light from S2 was stretched to longer wavelengths by the black hole’s gravity by the amount general relativity predicts.',
+          'In 2020 the GRAVITY team reported the first detection of Schwarzschild precession in S2’s orbit. The orbit turns by about 12 arcminutes each time round. They found 1.10 ± 0.19 on a scale where 0 is Newton’s gravity and 1 is general relativity.',
+        ],
+      },
+      {
+        title: 'The picture',
+        paras: [
+          'On 12 May 2022 the Event Horizon Telescope Collaboration published a picture of Sagittarius A*. It was made from observations in 2017 at a wavelength of 1.3 millimetres, using a global array of eight radio telescopes working as one. ESO’s ALMA and APEX in Chile were part of it.',
+          'The picture shows a dark middle surrounded by a bright ring of glowing gas. The dark part is a shadow: light that passes close is bent by the gravity of the black hole. The ring measures 51.8 millionths of an arcsecond across, give or take 2.3. The team used that size to estimate the mass. ESO says the size of the ring agrees with the predictions of general relativity.',
+          'ESO says Sagittarius A* is more than a thousand times smaller and less massive than the black hole in Messier 87, and that gas circles it in minutes rather than days or weeks. The picture changed while it was being taken, which made it much harder to produce than the picture of Messier 87.',
+        ],
+      },
+      {
+        title: 'Flares',
+        paras: [
+          'Sagittarius A* is faint in X-rays, but it flares. NASA’s Chandra X-ray Observatory saw a flare on 14 September 2013 that was about 400 times brighter than its usual X-ray output. A second, about 200 times brighter, came in October 2014. NASA says two explanations are offered: gravity tearing apart an asteroid, or magnetic field lines near the black hole reconnecting.',
+        ],
+      },
+      {
+        title: 'What is still unknown',
+        paras: [
+          'ESO’s own releases round the distance to 26,000 and to 27,000 light years, and the GRAVITY paper says a systematic error of about 30 parsecs remains. What causes the flares is not settled either.',
+        ],
+      },
+    ],
+    pending: ['Its place in your sky tonight'],
+    photo: {
+      src: '/img/learn/sagittarius-a-star-eht.jpg', width: 1200, height: 1200,
+      alt: 'A fuzzy orange-yellow ring of glowing gas on a black background, with a dark centre.',
+      caption: '<b>A radio image, not a photograph of light.</b> The first picture of Sagittarius A*, from the Event Horizon Telescope, reduced in size. The orange is a colour chosen for the radio signal. Credit: EHT Collaboration, by way of ESO. CC BY 4.0.',
+    },
+    lessons: ['what-a-black-hole-is', 'the-centre-of-the-galaxy', 'the-event-horizon'],
+    sources: [
+      { label: 'GRAVITY Collaboration 2022, Astronomy & Astrophysics 657, L12: the distance and mass from four stars', url: 'https://arxiv.org/abs/2112.07478' },
+      { label: 'GRAVITY Collaboration 2020, Astronomy & Astrophysics 636, L5: Schwarzschild precession of S2', url: 'https://arxiv.org/abs/2004.07187' },
+      { label: 'EHT Collaboration 2022, Astrophysical Journal Letters 930, L12: the ring and the mass', url: 'https://arxiv.org/abs/2311.08680' },
+      { label: 'ESO, Astronomers reveal first image of the black hole at the heart of our galaxy (2022)', url: 'https://www.eso.org/public/news/eso2208/' },
+      { label: 'ESO, First successful test of Einstein’s general relativity near a supermassive black hole (2018)', url: 'https://www.eso.org/public/news/eso1825/' },
+      { label: 'NASA’s Chandra X-ray Observatory, Sagittarius A*: record-breaking outburst (2015)', url: 'https://chandra.harvard.edu/photo/2015/sgra/' },
+    ],
+  },
 ];
 
 export const deepSky = (id: string) => DEEP_SKY.find((d) => d.id === id);
