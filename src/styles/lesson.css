@@ -201,3 +201,10 @@ body:has(.lesson) { background: #0b0b0c; }
 .calc-fields select { font: 400 1rem/1.2 var(--r-mono); color: var(--ink); background: transparent; border: 1px solid var(--ink-faint); border-radius: 3px; padding: .55rem .6rem; min-height: 44px; }
 .calc-fields select option { background: #0b0b0c; color: var(--ink); }
 .calc-fields select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* the guess options and the skip button: a 44 px target on a phone, and the radio itself at a size a finger can hit */
+@media (max-width: 760px), (pointer: coarse) {
+  .opt { min-height: 44px; }
+  .opt input[type="radio"] { width: 24px; height: 24px; margin: 0; }
+  .skip { min-height: 44px; padding: .6rem .4rem; }
+}
