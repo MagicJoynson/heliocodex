@@ -1,6 +1,6 @@
 // Run with: npm run test:search
 import assert from 'node:assert/strict';
-import { rank, slips, type Entry } from './search';
+import { rank, slips, extras, type Entry } from './search';
 import { readFileSync } from 'node:fs';
 
 const failed: string[] = [];
@@ -43,6 +43,15 @@ test('tycho finds the astronomer first and the Moon\'s crater in the first three
 test('a name a lesson tells about finds the lesson', () => { for (const [q, want] of [['neil armstrong', 'The first journeys: Sputnik, Gagarin and the Moon'], ['ptolemy', 'From a still Earth to a moving one'], ['binoculars', 'Looking up for yourself']]) assert.ok(top(q, 3).includes(want), `${q}: got ${top(q, 3).join(', ')}`); });
 test('a name only the summaries say still finds them, after the person', () => { const t = top('einstein', 4); assert.equal(t[0], 'Albert Einstein'); assert.ok(t.includes('General relativity'), `got ${t.join(', ')}`); });
 test('Kepler the mission comes before the laws', () => assert.equal(top('kepler', 1)[0], 'Kepler'));
+test('"andromeda" puts the galaxy first, then the constellation, then the glossary term', () => {
+  const t = rank(all, 'andromeda', 8).map((e) => `${e[0]}|${e[1]}`);
+  assert.equal(t[0], 'Andromeda Galaxy|Galaxy');
+  assert.ok(t.indexOf('Andromeda|Constellation') > 0 && t.indexOf('Andromeda|Constellation') < t.indexOf('Andromeda Galaxy|Glossary'), t.join(', '));
+});
+test('the 3D link of a glossary term is named for the place it flies to', () => {
+  const g = all.find((e) => e[1] === 'Glossary' && e[0] === 'Andromeda Galaxy' && e[5]);
+  if (g) assert.equal(extras(all, g).goName, 'Andromeda Galaxy');
+});
 test('short words are not guessed at', () => assert.equal(rank(all, 'xyq').length, 0));
 test('catalogue numbers are matched as typed only', () => assert.ok(rank(all, 'HD 99999999').length === 0));
 test('empty query gives nothing', () => assert.equal(rank(all, '   ').length, 0));

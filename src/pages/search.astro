@@ -12,6 +12,8 @@ import '../styles/reading.css';
 <style>
   .search-page h1 { font: 300 clamp(2rem, 4vw, 3rem)/1.1 var(--r-serif); margin: 0 0 1.6rem; }
   .search-results { min-height: 80svh; align-content: start; list-style: none; margin: 0; padding: 0; display: grid; gap: .2rem; max-width: 44rem; }
+  .search-results :global(.group h2) { font: 400 .8125rem/1.3 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); margin: 1.6rem 0 .2rem; }
+  .search-results :global(.group ol) { list-style: none; margin: 0; padding: 0; }
   .search-results :global(a.main) { display: flex; justify-content: space-between; gap: 1rem; padding: .8rem 0; border-bottom: 1px solid var(--rule); text-decoration: none; font: 400 1.15rem/1.3 var(--r-serif); }
   .search-results :global(.hit) { border-bottom: 1px solid var(--rule); }
   .search-results :global(.hit a.main) { border-bottom: 0; padding-bottom: .3rem; }
@@ -29,11 +31,23 @@ import '../styles/reading.css';
   document.querySelector('.search-page h1')!.textContent = q ? `Search: ${q}` : 'Search';
   loadIndex().then((all) => {
     const hits = rank(all, q, 60);
-    if (hits.length || !q) { ol.innerHTML = hits.map((h) => {
+    if (hits.length || !q) {
+      // Results sit under headings: the thing itself, then its constellation, pages, lessons and glossary terms. Order within each group is the ranking.
+      const GROUPS: [string, (k: string) => boolean][] = [
+        ['Records', (k) => !['Lesson', 'Glossary', 'Constellation', 'Page'].includes(k)],
+        ['Constellations', (k) => k === 'Constellation'],
+        ['Pages', (k) => k === 'Page'],
+        ['Lessons', (k) => k === 'Lesson'],
+        ['Glossary', (k) => k === 'Glossary'],
+      ];
+      const item = (h: (typeof hits)[number]) => {
         const x = extras(all, h);
-        const more = [x.go ? `<a href="${esc(x.go)}">Fly there in 3D</a>` : '', ...x.lessons.map((l) => `<a href="${esc(l.href)}">Lesson: ${esc(l.title)}</a>`)].join('');
+        const more = [x.go ? `<a href="${esc(x.go)}">Fly to ${esc(x.goName ?? h[0])} in 3D</a>` : '', ...x.lessons.map((l) => `<a href="${esc(l.href)}">Lesson: ${esc(l.title)}</a>`)].join('');
         return `<li class="hit"><a class="main" href="${esc(h[2])}">${esc(h[0])}<span>${esc(h[1])}</span></a>${more ? `<p class="also">${more}</p>` : ''}</li>`;
-      }).join(''); return; }
+      };
+      ol.innerHTML = GROUPS.map(([name, has]) => { const g = hits.filter((h) => has(h[1])); return g.length ? `<li class="group"><h2>${name}</h2><ol>${g.map(item).join('')}</ol></li>` : ''; }).join('');
+      return;
+    }
     // Nothing matched: say so, then point at the places people most often want to start.
     const start: [string, string, string][] = [
       ['What the Sun is', 'Lesson', '/learn/what-the-sun-is'],
