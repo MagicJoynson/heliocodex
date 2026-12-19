@@ -23,12 +23,12 @@ const count = (re: RegExp, t: string) => (t.match(re) ?? []).length;
 
 /**
  * The lesson that teaches each world best, picked by an editor and shown first whatever the scoring says. A world is left out
- * where no lesson truly covers it (Mercury, Titan, Triton): showing none is better than a wrong one.
+ * where no lesson truly covers it (Mercury, Triton): showing none is better than a wrong one.
  */
 export const LEAD_LESSON: Record<string, string> = {
   sun: 'what-the-sun-is', venus: 'air-and-the-greenhouse', earth: 'the-earth-as-a-planet', mars: 'air-and-the-greenhouse',
   jupiter: 'three-kinds-of-planet', saturn: 'rings', uranus: 'three-kinds-of-planet', neptune: 'finding-neptune',
-  moon: 'the-moon', io: 'moons-in-step', europa: 'ocean-moons', ganymede: 'moons-in-step', enceladus: 'ocean-moons',
+  moon: 'the-moon', io: 'moons-in-step', titan: 'looking-for-life-in-the-solar-system', europa: 'ocean-moons', ganymede: 'moons-in-step', enceladus: 'ocean-moons',
 };
 
 /** Lessons that name a world often but are not about it, taken out by an editor. */

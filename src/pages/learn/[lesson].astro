@@ -4,6 +4,8 @@ import Reading from '../../layouts/Reading.astro';
 import LessonStory from '../../components/learn/LessonStory.astro';
 import PackLinks from '../../components/learn/PackLinks.astro';
 import WrongIdea from '../../components/learn/WrongIdea.astro';
+import RecordsNamed from '../../components/learn/RecordsNamed.astro';
+import { recordsForLesson } from '../../lib/record-links';
 import EndQuestions from '../../components/learn/EndQuestions.astro';
 import { STORY_LESSONS } from '../../lib/learn/stories';
 import { thumb, cover } from '../../lib/learn/map';
@@ -28,6 +30,7 @@ const htmlOf = (l: { entry: { rendered?: { html: string } } }) => (l.entry.rende
 const hasEquations = levels.some((l) => l.entry.rendered?.html.includes('class="katex'));
 const words = lesson.data.terms.map((id) => terms.find((t) => t.id === id)!);
 const worthKnowing = facts.filter((f) => f.about.includes(lesson.id)).slice(0, 5);
+const named = recordsForLesson({ id: lesson.id, title: lesson.data.title, summary: lesson.data.summary, text: levels.map((l) => l.entry.body ?? '').join(' ') });
 const title = (id: string) => lessons.find((l) => l.id === id)!.data.title;
 
 // every source named by any level, once each
@@ -134,6 +137,12 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
             </li>
           ))}
         </ul>
+      </section>
+    )}
+    {named.length > 0 && (
+      <section>
+        <h2>Places named here</h2>
+        <RecordsNamed links={named} />
       </section>
     )}
     <section>

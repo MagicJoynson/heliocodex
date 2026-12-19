@@ -9,6 +9,8 @@ import PackLinks from './PackLinks.astro';
 import Predict from './Predict.astro';
 import WrongIdea from './WrongIdea.astro';
 import EndQuestions from './EndQuestions.astro';
+import RecordsNamed from './RecordsNamed.astro';
+import { recordsForLesson } from '../../lib/record-links';
 import Evidence from './Evidence.astro';
 import VideoEmbeds from '../VideoEmbeds.astro';
 import '../../styles/reading.css';
@@ -25,6 +27,7 @@ const steps = (first.rendered?.html ?? '').split(/(?<=<\/p>|<\/ul>|<\/ol>|<\/tab
 const minutes = (entry: (typeof deeper)[number]) => Math.max(2, Math.round((entry.body ?? '').split(/\s+/).length / 200));
 const predict = lesson.data.predict;
 const words = lesson.data.terms.map((id) => terms.find((t) => t.id === id)!);
+const named = recordsForLesson({ id: lesson.id, title: lesson.data.title, summary: lesson.data.summary, text: lesson.levels.map((l) => l.body ?? '').join(' ') });
 const worthKnowing = facts.filter((f) => f.about.includes(lesson.id)).slice(0, 5);
 const title = (id: string) => lessons.find((l) => l.id === id)!.data.title;
 const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', theory: 'From a model, not a direct measurement' } as const;
@@ -92,6 +95,13 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
           ))}
         </dl>
       </section>
+
+      {named.length > 0 && (
+        <section class="row">
+          <div class="hang"><h2>Places named here</h2></div>
+          <RecordsNamed links={named} />
+        </section>
+      )}
 
       {worthKnowing.length > 0 && (
         <section class="row">
