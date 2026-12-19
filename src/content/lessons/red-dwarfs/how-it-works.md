@@ -4,7 +4,7 @@ sources:
   - { label: "RECONS (Georgia State University), Census of objects nearer than 10 parsecs", url: "http://www.recons.org/census.posted.htm" }
   - { label: "Mamajek (University of Rochester), A modern mean dwarf stellar colour and effective temperature sequence", url: "http://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt" }
   - { label: "Dieterich et al. 2014, The Solar Neighborhood XXXII: The hydrogen burning limit (arXiv)", url: "https://arxiv.org/abs/1312.1736" }
-  - { label: "Adams, Laughlin and Graves 2004, Red dwarfs and the end of the main sequence (Revista Mexicana de Astronomia y Astrofisica)", url: "http://www.astroscu.unam.mx/rmaa/RMxAC..22/PDF/RMxAC..22_adams.pdf" }
+  - { label: "Adams, Laughlin and Graves 2004, Red dwarfs and the end of the main sequence (Revista Mexicana de Astronomia y Astrofisica, abstract on the Astrophysics Data System)", url: "https://ui.adsabs.harvard.edu/abs/2004RMxAC..22...46A/abstract" }
   - { label: "ESO, Planet Found in Habitable Zone Around Nearest Star (eso1629)", url: "https://www.eso.org/public/news/eso1629/" }
   - { label: "Anglada-Escude et al. 2016, A terrestrial planet candidate in a temperate orbit around Proxima Centauri (Nature, arXiv)", url: "https://arxiv.org/abs/1609.03449" }
   - { label: "Faria et al. 2022, A candidate short-period sub-Earth orbiting Proxima Centauri (arXiv)", url: "https://arxiv.org/abs/2202.05188" }
