@@ -7,6 +7,8 @@ import Base from '../../layouts/Base.astro';
 import Stage from './Stage.astro';
 import PackLinks from './PackLinks.astro';
 import Predict from './Predict.astro';
+import WrongIdea from './WrongIdea.astro';
+import EndQuestions from './EndQuestions.astro';
 import Evidence from './Evidence.astro';
 import VideoEmbeds from '../VideoEmbeds.astro';
 import '../../styles/reading.css';
@@ -35,6 +37,7 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
         <p class="label"><a href="/learn">Learn</a> / <a href={`/learn/subject/${lesson.data.strand}`}>{STRAND_NAMES[lesson.data.strand]}</a></p>
         <h1>{lesson.data.title}</h1>
         <p class="lead">{lesson.data.summary}</p>
+        {lesson.data.wrong && <WrongIdea idea={lesson.data.wrong.idea} why={lesson.data.wrong.why} />}
         <a class="l-begin" href={predict ? '#predict' : '#first-look'}>Begin</a>
       </div>
       <p class="cap" data-caption></p>
@@ -57,6 +60,8 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
 
     <div class="reading l-rest">
       {predict && <Evidence data={predict} />}
+
+      {lesson.data.questions && <EndQuestions questions={lesson.data.questions} />}
 
       {deeper.length > 0 && (
         <section class="deeper" aria-labelledby="deeper-h">

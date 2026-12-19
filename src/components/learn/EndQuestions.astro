@@ -1,0 +1,42 @@
+---
+// Three questions to try after the first look. Each is answered from the lesson's own text, and the answer
+// opens only when asked for. Nothing the reader chooses is stored or sent.
+interface Props { questions: { q: string; a: string }[] }
+const { questions } = Astro.props;
+---
+<section class="endq" aria-labelledby="endq-h">
+  <div class="endq-words">
+    <p class="endq-k">Before you go</p>
+    <h2 id="endq-h">Three questions to try</h2>
+    <p>Answer in your head first, then check. Recalling an idea fixes it far better than reading it twice.</p>
+  </div>
+  <ol class="endq-list">
+    {questions.map((x) => (
+      <li>
+        <details>
+          <summary><span class="q">{x.q}</span><span class="show"><span class="when-closed">Show answer</span><span class="when-open">Hide answer</span></span></summary>
+          <p class="a">{x.a}</p>
+        </details>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .endq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 1.2rem clamp(24px, 5vw, 72px); padding: clamp(28px, 4vw, 56px) 0; margin: clamp(28px, 4vw, 56px) 0; border-top: 1px solid var(--rule, rgba(236,231,220,.18)); }
+  .endq-k { margin: 0 0 .6rem; font: 400 .8125rem/1.4 var(--mono, ui-monospace, monospace); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint, #a59f92); }
+  .endq h2 { margin: 0 0 .8rem; font: 400 clamp(1.8rem, 3.2vw, 2.6rem)/1.15 var(--display, 'Fraunces Variable', Georgia, serif); }
+  .endq-words p:not(.endq-k) { margin: 0; max-width: 24rem; font: 300 1.06rem/1.5 var(--serif, Georgia, serif); color: var(--ink-soft, #cfc9bc); }
+  .endq-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule, rgba(236,231,220,.18)); }
+  .endq-list li { border-bottom: 1px solid var(--rule, rgba(236,231,220,.18)); }
+  summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: baseline; gap: 1.2rem; padding: 1.1rem 0; min-height: 44px; }
+  summary::-webkit-details-marker { display: none; }
+  .q { font: 400 1.25rem/1.35 var(--serif, Georgia, serif); color: var(--ink, #ebe6db); }
+  .show { flex: none; font: 400 .8125rem/1.3 var(--mono, ui-monospace, monospace); letter-spacing: .08em; text-transform: uppercase; color: var(--accent, #ffb347); }
+  .when-open, details[open] .when-closed { display: none; }
+  details[open] .when-open { display: inline; }
+  summary:focus-visible { outline: 2px solid var(--accent, #ffb347); outline-offset: 2px; }
+  .a { margin: 0 0 1.2rem; max-width: 34rem; font: 300 1.1rem/1.55 var(--serif, Georgia, serif); color: var(--ink-soft, #cfc9bc); }
+  @media (max-width: 760px) { .endq { grid-template-columns: minmax(0, 1fr); } summary { flex-direction: column; gap: .4rem; } }
+  @media print { details:not([open]) > .a { display: block; } }
+</style>

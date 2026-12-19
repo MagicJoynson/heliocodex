@@ -1,43 +1,52 @@
 ---
-// The ruler, drawn as plain positioned text so it reads, links and prints like the rest of the page.
-// Every height is a number of decades times one CSS length (--dec), set in atlas.css.
-import { RULES, TOP, type Layout } from '../../lib/v2/atlas/ruler';
+// One stretch of the ruler, drawn as plain positioned text so it reads, links and prints like the rest of the page.
+// Every height is a number of decades times one CSS length (--dec), set in atlas.css. A step with nothing
+// marked in it is folded to a short band, so no screen is mostly black.
+import { RULES, FOLD, type Layout, type Stretch } from '../../lib/v2/atlas/ruler';
 
-interface Props { layout: Layout; variant: 'wide' | 'narrow' }
-const { layout, variant } = Astro.props;
+interface Props { layout: Layout; variant: 'wide' | 'narrow'; stretch: Stretch; empty: Set<number> }
+const { layout, variant, stretch, empty } = Astro.props;
 const two = layout.columns === 2;
-// leaders are drawn in a strip 100 units wide: the spine down the middle (or down the left edge
-// on a phone), and a line from each true place to where its label is written
+const { from, to } = stretch;
+const inside = (at: number) => at >= from - 1e-9 && at < to - 1e-9;
+// the folded steps in this stretch, as [start, end) in decades
+const folds = RULES.flatMap((r, k) => (empty.has(k) && inside(r.at) ? [[r.at, k + 1 < RULES.length ? RULES[k + 1].at : to] as const] : []));
+// a decade position on this stretch, in decades from its top, with the folded steps squeezed
+const pos = (d: number) => d - from - folds.reduce((sum, [a, b]) => sum + (1 - FOLD) * Math.max(0, Math.min(d, b) - a) / (b - a), 0);
+const height = pos(to);
 const spineX = two ? 50 : 8;
 const endX = (column: number) => (two ? (column === 0 ? 0 : 100) : 100);
-const y = (decades: number) => (decades * 100).toFixed(1);
+const y = (decades: number) => (pos(decades) * 100).toFixed(1);
+const rules = RULES.map((r, k) => ({ ...r, k })).filter((r) => inside(r.at));
+const placed = layout.placed.filter((p) => inside(p.y));
+const more = layout.more.filter((m) => inside(m.at));
 const items = [
-  ...RULES.map((r) => ({ kind: 'rule' as const, at: r.at, r })),
-  ...layout.placed.map((p) => ({ kind: 'mark' as const, at: p.at, p })),
-  ...layout.more.map((m) => ({ kind: 'more' as const, at: m.at, m })),
+  ...rules.map((r) => ({ kind: 'rule' as const, at: r.at, r })),
+  ...placed.map((p) => ({ kind: 'mark' as const, at: p.at, p })),
+  ...more.map((m) => ({ kind: 'more' as const, at: m.at, m })),
 ].sort((a, b) => a.at - b.at);
 const TAG = { theory: 'never seen', derived: 'worked out' } as const;
 ---
-<div class:list={['ruler', variant]} style={`--top:${TOP}`}>
-  <svg class="leaders" viewBox={`0 0 100 ${TOP * 100}`} preserveAspectRatio="none" aria-hidden="true">
-    <path class="spine" d={`M${spineX} 0V${TOP * 100}`} />
-    {layout.placed.map((p) => {
+<div class:list={['ruler', variant]} style={`--top:${height.toFixed(4)}`}>
+  <svg class="leaders" viewBox={`0 0 100 ${(height * 100).toFixed(1)}`} preserveAspectRatio="none" aria-hidden="true">
+    <path class="spine" d={`M${spineX} 0V${(height * 100).toFixed(1)}`} />
+    {placed.map((p) => {
       const stub = spineX + (endX(p.column) > spineX ? 1 : -1) * (two ? 14 : 22);
       return <path class:list={[{ theory: p.known === 'theory' }]} d={`M${spineX} ${y(p.y)}H${stub}L${endX(p.column)} ${y(p.at)}`} />;
     })}
   </svg>
   <ol>
     {items.map((it) => it.kind === 'rule' ? (
-      <li class="rule" style={`--y:${it.at.toFixed(4)}`}><span class="unit">{it.r.unit}</span><span class="plain">{it.r.name}</span></li>
+      <li class:list={['rule', { folded: empty.has(it.r.k) }]} style={`--y:${pos(it.at).toFixed(4)}`}><span class="unit">{it.r.unit}</span><span class="plain">{it.r.name}</span>{empty.has(it.r.k) && <span class="nothing">Nothing is marked in this step.</span>}</li>
     ) : it.kind === 'mark' ? (
-      <li class:list={['mark', `c${it.p.column}`, it.p.side, { landmark: it.p.rank === 0, one: it.p.lines === 1 }]} style={`--y:${it.p.at.toFixed(4)}`}>
+      <li class:list={['mark', `c${it.p.column}`, it.p.side, { landmark: it.p.rank === 0, one: it.p.lines === 1 }]} style={`--y:${pos(it.p.at).toFixed(4)}`}>
         <a href={it.p.href}>
           <span class="nm">{it.p.name}</span>
           <span class="val">{it.p.value}{it.p.known && <span class="tag"> · {TAG[it.p.known]}</span>}</span>
         </a>
       </li>
     ) : (
-      <li class:list={['more', `c${it.m.column}`]} style={`--y:${it.m.at.toFixed(4)}`}><a href={it.m.href}>{it.m.text}</a></li>
+      <li class:list={['more', `c${it.m.column}`]} style={`--y:${pos(it.m.at).toFixed(4)}`}><a href={it.m.href}>{it.m.text}</a></li>
     ))}
   </ol>
 </div>

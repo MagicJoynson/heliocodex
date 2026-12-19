@@ -3,6 +3,8 @@ import { render } from 'astro:content';
 import Reading from '../../layouts/Reading.astro';
 import LessonStory from '../../components/learn/LessonStory.astro';
 import PackLinks from '../../components/learn/PackLinks.astro';
+import WrongIdea from '../../components/learn/WrongIdea.astro';
+import EndQuestions from '../../components/learn/EndQuestions.astro';
 import { STORY_LESSONS } from '../../lib/learn/stories';
 import { thumb, cover } from '../../lib/learn/map';
 import { allLessons, allTerms, allFacts, STRAND_NAMES, LEVEL_NAMES, levelOf, type Lesson } from '../../lib/v2/margin/content';
@@ -52,6 +54,7 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
       <p class="label"><a href="/learn">Learn</a> / <a href={`/learn/subject/${lesson.data.strand}`}>{STRAND_NAMES[lesson.data.strand]}</a></p>
       <h1>{lesson.data.title}</h1>
       <p class="lead">{lesson.data.summary}</p>
+      {lesson.data.wrong && <WrongIdea idea={lesson.data.wrong.idea} why={lesson.data.wrong.why} />}
       {worldPage && <p class="go-see"><a href={`/${worldPage}`}>Visit {worldName}</a><a href={`/explore?go=${worldPage}`}>See {worldName} in 3D</a></p>}
       <ol class="depth" aria-label="Levels of this lesson, each one deeper">
         {levels.map((l, i) => (
@@ -75,6 +78,7 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
   </header>
 
   {levels.map((l) => (
+    <>
     <section class="row" id={l.id}>
       <div class="hang sticks">
         <h2>{LEVEL_NAMES[l.id].name}</h2>
@@ -82,6 +86,8 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
       </div>
       <div class="prose" set:html={htmlOf(l)}></div>
     </section>
+    {l.id === 'first-look' && lesson.data.questions && <div class="row"><EndQuestions questions={lesson.data.questions} /></div>}
+    </>
   ))}
 
   {lesson.data.scene && (

@@ -5,7 +5,7 @@ import Ruler from '../../components/atlas/Ruler.astro';
 import { allBodies } from '../../data/bodies/index';
 import { plates } from '../../lib/v2/atlas/plates';
 import { landmarks } from '../../lib/v2/atlas/landmarks';
-import { bodyMarks, landmarkMarks, layout, RULES } from '../../lib/v2/atlas/ruler';
+import { bodyMarks, landmarkMarks, layout, RULES, STRETCHES, emptySteps, writtenPerStep } from '../../lib/v2/atlas/ruler';
 import { places } from '../../lib/v2/atlas/places';
 import { julianDate } from '../../lib/v2/atlas/kepler';
 import '../../styles/atlas.css';
@@ -15,6 +15,13 @@ const marks = [...landmarkMarks(), ...bodyMarks(allBodies, julianDate(new Date()
 // slot, tall and under are the heights of a label and of a rule's words, as fractions of --dec in atlas.css
 const wide = layout(marks, RULES, { columns: 2, slot: 1.65 / 16, tall: 2.6 / 16, under: 1.8 / 16, maxShift: 0.3 });
 const narrow = layout(marks, RULES, { columns: 1, slot: 1.65 / 24, tall: 2.6 / 24, under: 2.9 / 24, maxShift: 0.3 });
+
+const empty = emptySteps(marks);
+const written = writtenPerStep(wide);
+const tallest = Math.max(...written);
+const stepsIn = (from: number, to: number) => RULES.map((r, k) => ({ r, k })).filter(({ r }) => r.at >= from - 1e-9 && r.at < to - 1e-9);
+const landmarksIn = (from: number, to: number) => wide.placed.filter((p) => p.rank === 0 && p.y >= from && p.y < to).sort((a, b) => a.y - b.y);
+const FIRST = 'worlds';
 
 const count = (id: string) => allBodies.filter((b) => b.parent === id).length;
 const charts = [
@@ -92,17 +99,58 @@ const KNOWN = { theory: 'Never seen. This comes from theory.', derived: 'Worked 
 
   <p class="row atlas-more"><a href="/worlds" data-outline>The map of worlds</a> sets every moon, dwarf planet, asteroid and comet in the Atlas by its distance from the Sun. Most of their pages are outlines for now, and are being written.</p>
 
-  <section class="row figure-row ruler-row" id="ruler">
-    <div class="hang sticks">
-      <h2>The ruler</h2>
-      <p class="note">Each line across is ten times the one above it. There are 27 of them between a metre and the edge of the visible universe.</p>
-      <p class="note wide-only">Sizes are on the left and distances on the right.</p>
-      <p class="note">Where names crowd, a thin line joins each one to its true place.</p>
-      <p class="note">Names in italics are landmarks, explained <a href="#marks">underneath</a>. The others are worlds, and lead to their chart.</p>
-    </div>
-    <div class="ruler-holder">
-      <Ruler layout={wide} variant="wide" />
-      <Ruler layout={narrow} variant="narrow" />
+  <section class="row wide ruler-sec" id="ruler">
+    <header class="ruler-head">
+      <p class="label">The ruler</p>
+      <h2>From your own height to the edge of what can be seen</h2>
+      <p class="lead">One ruler, {RULES.length} steps, each ten times the last. It folds where space is empty and opens where it is busy, so every screen holds something to read.</p>
+    </header>
+
+    <nav class="strip" aria-label="The whole ruler, in six stretches">
+      <p class="strip-note"><span>Taller bars hold more names. Pick a stretch to open it.</span> <span class="here" aria-live="polite">You are reading: <b data-here>{STRETCHES.find((x) => x.id === FIRST)!.name}</b></span></p>
+      <ol class="strip-row">
+        {STRETCHES.map((st) => {
+          const steps = stepsIn(st.from, st.to);
+          return (
+            <li style={`flex: ${steps.length} 1 0`} class:list={{ current: st.id === FIRST, quiet: st.id === 'quiet' }}>
+              <a href={`#stretch-${st.id}`} data-stretch={st.id} aria-current={st.id === FIRST ? 'true' : undefined}>
+                <span class="bars" aria-hidden="true">
+                  {steps.map(({ k }) => <i class:list={{ none: written[k] === 0 }} style={`--h:${written[k] / tallest}`} />)}
+                </span>
+                <span class="nm">{st.name}</span>
+                <span class="un">{st.unit}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ol>
+      <p class="strip-hop"><a href={`#stretch-human`} data-hop="-1">Human scale</a><a href={`#stretch-solar-system`} data-hop="1">The Solar System</a></p>
+      <p class="strip-key">Names in italics are landmarks, explained <a href="#marks">underneath</a>. The others are worlds, and lead to their chart. Where names crowd, a thin line joins each one to its true place.</p>
+    </nav>
+
+    <div class="stretches">
+      {STRETCHES.map((st, i) => {
+        const here = landmarksIn(st.from, st.to);
+        return (
+          <details class="stretch" id={`stretch-${st.id}`} name="stretch" open={st.id === FIRST} data-n={i + 1}>
+            <summary>
+              <span class="s-head"><h3>{st.name}</h3><span class="s-unit">{st.unit}</span></span>
+              <span class="s-blurb">{st.blurb}</span>
+              {here.length > 0 && st.id !== 'quiet' && <span class="s-on">On it: {here.slice(0, 5).map((l) => l.name).join(', ')}.</span>}
+              {st.id === 'quiet' && (
+                <span class="s-line" role="img" aria-label={`Three marks along this stretch: ${landmarksIn(st.from, st.to).map((l) => `${l.name}, ${l.value}`).join('; ')}.`}>
+                  {landmarksIn(st.from, st.to).map((l, k) => <span class:list={['dot', k % 2 ? 'low' : 'high']} style={`--x:${((l.y - st.from) / (st.to - st.from) * 100).toFixed(1)}`}><b>{l.name}</b><em>{l.value}</em></span>)}
+                </span>
+              )}
+              <span class="s-open"><span class="when-closed">Open this stretch</span><span class="when-open">Close this stretch</span></span>
+            </summary>
+            <div class="stretch-body">
+              <Ruler layout={wide} variant="wide" stretch={st} empty={empty} />
+              <Ruler layout={narrow} variant="narrow" stretch={st} empty={empty} />
+            </div>
+          </details>
+        );
+      })}
     </div>
   </section>
 
@@ -127,6 +175,50 @@ const KNOWN = { theory: 'Never seen. This comes from theory.', derived: 'Worked 
     </div>
   </section>
 </Reading>
+
+<script>
+  // The strip opens the stretch it names, and says which one you are reading. Without script, every
+  // stretch still opens by hand, and a printed page opens them all.
+  document.documentElement.classList.add('strip-js');
+  const all = [...document.querySelectorAll<HTMLDetailsElement>('details.stretch')];
+  const segs = [...document.querySelectorAll<HTMLAnchorElement>('.strip-row a')];
+  const here = document.querySelector('[data-here]');
+  const hops = [...document.querySelectorAll<HTMLAnchorElement>('.strip-hop a')];
+  const names = all.map((d) => d.querySelector('h3')!.textContent!);
+  const sync = () => {
+    const i = all.findIndex((d) => d.open);
+    segs.forEach((a, k) => { a.closest('li')!.classList.toggle('current', k === i); if (k === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    if (here) here.textContent = i < 0 ? 'nothing open' : names[i];
+    const prev = all[i - 1], next = all[i + 1];
+    hops[0].hidden = !prev; hops[1].hidden = !next;
+    if (prev) { hops[0].textContent = names[i - 1]; hops[0].href = '#' + prev.id; }
+    if (next) { hops[1].textContent = names[i + 1]; hops[1].href = '#' + next.id; }
+    document.querySelector('.strip-hop')?.setAttribute('data-n', String(i + 1) + ' of ' + all.length);
+  };
+  const show = (d: HTMLDetailsElement, scroll = true) => {
+    all.forEach((o) => { if (o !== d) o.open = false; });
+    d.open = true; sync();
+    if (scroll) d.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    history.replaceState(null, '', '#' + d.id);
+  };
+  document.querySelectorAll<HTMLAnchorElement>('.strip a').forEach((a) => {
+    const id = a.getAttribute('href') ?? '';
+    if (!id.startsWith('#stretch-')) return;
+    a.addEventListener('click', (e) => { e.preventDefault(); const d = document.querySelector<HTMLDetailsElement>(id); if (d) show(d, true); });
+  });
+  hops.forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); const d = document.querySelector<HTMLDetailsElement>(a.getAttribute('href')!); if (d) show(d, true); }));
+  all.forEach((d) => d.addEventListener('toggle', sync));
+  const fromHash = () => {
+    const h = decodeURIComponent(location.hash.slice(1));
+    const t = h ? document.getElementById(h) : null;
+    const d = t?.closest<HTMLDetailsElement>('details.stretch');
+    if (d && !d.open) { show(d, false); t!.scrollIntoView(); }
+  };
+  addEventListener('hashchange', fromHash); fromHash(); sync();
+  let was: boolean[] = [];
+  addEventListener('beforeprint', () => { was = all.map((d) => d.open); all.forEach((d) => (d.open = true)); });
+  addEventListener('afterprint', () => all.forEach((d, i) => (d.open = was[i])));
+</script>
 
 <style>
   .atlas-toc { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; align-items: baseline; padding: .9rem 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin-bottom: clamp(18px, 3vw, 32px); }

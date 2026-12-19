@@ -3,9 +3,9 @@
  * a figure that has no source is left out, and a figure that sources disagree on says so.
  * Each page uses the record layout (src/lib/record.ts), so the data sheet reads the same as for a world or a star.
  */
-import type { CellKey } from '../lib/record';
+import type { CellKey, Prov } from '../lib/record';
 
-export interface DeepSkyCell { key: CellKey; label?: string; value: string; unit?: string; note?: string }
+export interface DeepSkyCell { key: CellKey; label?: string; value: string; unit?: string; note?: string; prov?: Prov }
 export interface DeepSky {
   id: string;
   name: string;
@@ -21,6 +21,8 @@ export interface DeepSky {
   ly?: number;
   cells: DeepSkyCell[];
   chapters: { title: string; paras: string[] }[];
+  /** Parts of the record that are not written yet. Each is listed on the page with a dashed ring. */
+  pending?: string[];
   photo: { src: string; width: number; height: number; alt: string; caption: string };
   /** a second picture, shown in the first chapter */
   photo2?: { src: string; width: number; height: number; alt: string; caption: string };
@@ -248,8 +250,14 @@ export const DEEP_SKY: DeepSky[] = [
     ly: 25000000,
     also: 'M51 Messier 51 NGC 5194 NGC 5195 spiral',
     cells: [
-      { key: 'distance', value: 'About 25', unit: 'million light years', note: 'ESA/Hubble’s figure. Published measurements differ by a few million light years depending on the method.' },
-      { key: 'type', value: 'Spiral', note: 'A classic spiral, seen face on. A smaller galaxy, NGC 5195, sits at the end of one arm.' },
+      {
+        key: 'distance', value: 'About 25', unit: 'million light years',
+        note: 'ESA/Hubble’s figure. NASA’s page for the same galaxy gives 31 million, so the two sources differ.',
+        prov: { measure: 'Distance to the galaxy', kind: 'Measured, and the sources disagree', also: 'NASA, Hubble Messier catalog, Messier 51: 31 million light years', unc: 'Neither page states an uncertainty', source: 'ESA/Hubble, heic0506a', url: 'https://esahubble.org/images/heic0506a/', updated: '25 April 2005', checked: '19 December 2026' },
+      },
+      { key: 'type', value: 'Spiral', note: 'A grand-design spiral seen face on, with two clear arms. A smaller galaxy, NGC 5195, sits at the end of one arm.' },
+      { key: 'seen', value: 'Small telescope', note: 'Its apparent magnitude is 8.4, which is fainter than the stars you can see by eye. NASA says a small telescope shows it most easily during May.' },
+      { key: 'found', label: 'Found', value: '1773', note: 'By the French astronomer Charles Messier, NASA says. It became the 51st object in his catalogue.' },
     ],
     chapters: [
       {
@@ -259,7 +267,49 @@ export const DEEP_SKY: DeepSky[] = [
           'Its arms are lined with pink clouds of glowing gas, where stars are forming, and blue clusters of young stars. A smaller yellow galaxy, NGC 5195, lies at the end of one arm.',
         ],
       },
+      {
+        title: 'How far, and how we know',
+        paras: [
+          'ESA/Hubble gives the distance as about 25 million light years. NASA’s page for the same galaxy gives 31 million. Both are published as measured distances, and they do not agree, so this page shows the ESA/Hubble figure, the one that goes with the photograph, and says so.',
+          'Either way, the light in the picture set out millions of years before it reached the telescope.',
+        ],
+      },
+      {
+        title: 'What the picture shows',
+        paras: [
+          'The photograph was taken in January 2005 with the Advanced Camera for Surveys on the Hubble Space Telescope. When it was released, in April 2005, ESA/Hubble described it as the “sharpest-ever image” of the galaxy.',
+          'The Whirlpool has two long curving arms. Astronomers call that a grand design. Many spirals have numerous, loosely shaped arms instead, which makes their spiral structure less pronounced.',
+          'ESA/Hubble describes the arms as star-formation factories. Across an arm the picture reads like an assembly line. Dark clouds of gas lie along the inner edge, bright pink star-forming regions come next, and brilliant blue star clusters stand along the outer edge. The yellowish core at the centre is home to older stars.',
+        ],
+      },
+      {
+        title: 'The companion',
+        paras: [
+          'At first glance the small yellowish galaxy, NGC 5195, seems to be tugging on the end of one arm. Hubble’s view shows that it is passing behind the Whirlpool, and ESA/Hubble says it has been gliding past for hundreds of millions of years.',
+          'Some astronomers believe its pull sends waves through the Whirlpool’s flat disc, like ripples in a pond. The waves squeeze the gas along the inner edge of each arm, and the dense clouds that result collapse into new stars. This is one explanation for why the arms stand out so clearly. It is not settled.',
+        ],
+      },
+      {
+        title: 'How it was found',
+        paras: [
+          'Charles Messier found the Whirlpool in 1773, according to NASA, and it became the 51st entry in his catalogue. Its apparent magnitude is 8.4, and NASA says a small telescope shows it most easily during May.',
+        ],
+      },
+      {
+        title: 'What is still unknown',
+        paras: [
+          'Two things on this page are not settled. The first is the distance: ESA/Hubble says 25 million light years and NASA says 31 million.',
+          'The second is why the arms are so prominent. Both agencies say only that some astronomers think the close encounter with NGC 5195 is the reason.',
+        ],
+      },
+      {
+        title: 'Where it is in the sky',
+        paras: [
+          'The Whirlpool is in Canes Venatici. The centre of the Hubble picture is at right ascension 13h 29m 52.3s and declination +47° 12′ 47″, according to ESA/Hubble’s data for the image. The picture covers a patch of sky 9.6 by 6.6 arcminutes.',
+        ],
+      },
     ],
+    pending: ['Its place in your sky tonight'],
     photo: {
       src: '/img/learn/whirlpool-m51-hubble.jpg', width: 1100, height: 763,
       alt: 'A spiral galaxy seen face on, with two long arms lined with pink and blue, and a smaller yellow galaxy at the end of one arm.',
@@ -268,6 +318,7 @@ export const DEEP_SKY: DeepSky[] = [
     lessons: ['kinds-of-galaxy', 'how-galaxies-form-and-change'],
     sources: [
       { label: 'ESA/Hubble, heic0506a', url: 'https://esahubble.org/images/heic0506a/' },
+      { label: 'NASA, Hubble Messier catalog, Messier 51', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-51/' },
     ],
   },
   {
