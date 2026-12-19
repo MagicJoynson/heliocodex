@@ -207,3 +207,36 @@ export function readLength(text: string): number | null {
   const unit = m[3].startsWith('light') ? LIGHT_YEAR_M : m[3] === 'km' ? 1000 : m[3] === 'au' ? 1.495978707e11 : 1;
   return n * big * unit;
 }
+
+/**
+ * The ruler is read one stretch at a time. Each stretch runs from one rule to another, so a stretch
+ * never cuts a step in two. `from` and `to` are in decades, like everything else here.
+ */
+export interface Stretch { id: string; name: string; from: number; to: number; unit: string; blurb: string }
+export const STRETCHES: Stretch[] = [
+  { id: 'human', name: 'Human scale', from: RULES[0].at, to: RULES[6].at, unit: '1 m to 1,000 km', blurb: 'From one long stride to about the length of Great Britain.' },
+  { id: 'worlds', name: 'Worlds', from: RULES[6].at, to: RULES[9].at, unit: 'to 1 million km', blurb: 'Every planet fits across this stretch, and so do the orbits of the Moon, Io and Europa. Sizes are on the left and distances on the right, at the same scale.' },
+  { id: 'solar-system', name: 'The Solar System', from: RULES[9].at, to: RULES[14].at, unit: 'to 100 billion km', blurb: 'The Sun, the orbits of the planets, Voyager 1 and the edge of the Sun’s wind.' },
+  { id: 'quiet', name: 'The quiet stretch', from: RULES[14].at, to: RULES[17].at, unit: 'to 10 light years', blurb: 'Three steps of the ruler with almost nothing marked in them: where the Oort cloud begins and ends, and Proxima Centauri.' },
+  { id: 'stars', name: 'The stars', from: RULES[17].at, to: RULES[22].at, unit: 'to 1 million light years', blurb: 'Kilometres stop meaning much here, so the ruler changes to light years: the distance light covers in a year, 9.46 trillion km.' },
+  { id: 'galaxies', name: 'Galaxies and beyond', from: RULES[22].at, to: TOP, unit: 'to the edge of what can be seen', blurb: 'The Andromeda galaxy, the galaxy M87, the Laniakea supercluster and the edge of what can be seen.' },
+];
+
+/** How tall a step with nothing marked in it is kept, as a part of a full step. */
+export const FOLD = 0.3;
+/** The steps (the index of the rule they start at) that have no mark in them. */
+export function emptySteps(marks: Mark[]): Set<number> {
+  const out = new Set<number>();
+  RULES.forEach((r, k) => {
+    const hi = k + 1 < RULES.length ? RULES[k + 1].at : TOP;
+    if (!marks.some((m) => { const y = Math.log10(m.metres); return y >= r.at && y < hi; })) out.add(k);
+  });
+  return out;
+}
+/** The names written in each step, counted from a layout, for the strip across the top. */
+export function writtenPerStep(l: Layout): number[] {
+  return RULES.map((r, k) => {
+    const hi = k + 1 < RULES.length ? RULES[k + 1].at : TOP;
+    return l.placed.filter((p) => p.y >= r.at && p.y < hi).length;
+  });
+}

@@ -95,6 +95,15 @@ for f in sorted(glob.glob(path('src', 'content', 'lessons', '*', '*.md'))):
         due.append((by, os.path.relpath(f, ROOT), head.get('lastChecked'), r['what']))
 for by, f, last, what in due:
     print(f'{"DUE  " if by <= datetime.date.today() else "     "}re-check by {by}: {f} (last checked {last}): {what}')
+# every deep-sky record names at least one lesson, and each of those lessons exists, so a record never stands without its explanation
+ds = open(path('src/data/deep-sky.ts'), encoding='utf-8').read()
+for rec in re.split(r"\n  \{\n    id: ", ds)[1:]:
+    rid = re.match(r"'([^']+)'", rec).group(1)
+    m = re.search(r"\n    lessons: \[([^\]]*)\]", rec)
+    ids = re.findall(r"'([^']+)'", m.group(1)) if m else []
+    if not ids: bad.append(f'deep-sky/{rid}: no lesson listed')
+    for i in ids:
+        if i not in lessons: bad.append(f'deep-sky/{rid}: lesson "{i}" does not exist')
 for b in bad: print(b)
 print(f'{len(lessons)} lessons, {len(terms)} glossary terms, {len(facts)} facts, {len(targets)} places to point at: ' + (f'{len(bad)} broken links' if bad else 'all links hold'))
 sys.exit(1 if bad else 0)

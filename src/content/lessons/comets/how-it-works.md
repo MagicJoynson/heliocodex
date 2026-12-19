@@ -1,7 +1,7 @@
 ---
 sources:
   - { label: "NASA, Comets", url: "https://science.nasa.gov/solar-system/comets/" }
-  - { label: "ESA, Rosetta", url: "https://www.esa.int/Science_Exploration/Space_Science/Rosetta" }
+  - { label: "ESA, Rosetta factsheet", url: "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/Rosetta_factsheet" }
   - { label: "NASA, Oort Cloud", url: "https://science.nasa.gov/solar-system/oort-cloud/" }
   - { label: "NASA, Halley's Comet", url: "https://science.nasa.gov/solar-system/comets/1p-halley/" }
   - { label: "ESA, Rosetta fuels debate on origin of Earth's oceans", url: "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/Rosetta_fuels_debate_on_origin_of_Earth_s_oceans" }

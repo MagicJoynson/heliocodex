@@ -7,6 +7,10 @@ import Base from '../../layouts/Base.astro';
 import Stage from './Stage.astro';
 import PackLinks from './PackLinks.astro';
 import Predict from './Predict.astro';
+import WrongIdea from './WrongIdea.astro';
+import EndQuestions from './EndQuestions.astro';
+import RecordsNamed from './RecordsNamed.astro';
+import { recordsForLesson } from '../../lib/record-links';
 import Evidence from './Evidence.astro';
 import VideoEmbeds from '../VideoEmbeds.astro';
 import '../../styles/reading.css';
@@ -23,6 +27,7 @@ const steps = (first.rendered?.html ?? '').split(/(?<=<\/p>|<\/ul>|<\/ol>|<\/tab
 const minutes = (entry: (typeof deeper)[number]) => Math.max(2, Math.round((entry.body ?? '').split(/\s+/).length / 200));
 const predict = lesson.data.predict;
 const words = lesson.data.terms.map((id) => terms.find((t) => t.id === id)!);
+const named = recordsForLesson({ id: lesson.id, title: lesson.data.title, summary: lesson.data.summary, text: lesson.levels.map((l) => l.body ?? '').join(' ') });
 const worthKnowing = facts.filter((f) => f.about.includes(lesson.id)).slice(0, 5);
 const title = (id: string) => lessons.find((l) => l.id === id)!.data.title;
 const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', theory: 'From a model, not a direct measurement' } as const;
@@ -35,6 +40,7 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
         <p class="label"><a href="/learn">Learn</a> / <a href={`/learn/subject/${lesson.data.strand}`}>{STRAND_NAMES[lesson.data.strand]}</a></p>
         <h1>{lesson.data.title}</h1>
         <p class="lead">{lesson.data.summary}</p>
+        {lesson.data.wrong && <WrongIdea idea={lesson.data.wrong.idea} why={lesson.data.wrong.why} />}
         <a class="l-begin" href={predict ? '#predict' : '#first-look'}>Begin</a>
       </div>
       <p class="cap" data-caption></p>
@@ -57,6 +63,8 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
 
     <div class="reading l-rest">
       {predict && <Evidence data={predict} />}
+
+      {lesson.data.questions && <EndQuestions questions={lesson.data.questions} />}
 
       {deeper.length > 0 && (
         <section class="deeper" aria-labelledby="deeper-h">
@@ -87,6 +95,13 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
           ))}
         </dl>
       </section>
+
+      {named.length > 0 && (
+        <section class="row">
+          <div class="hang"><h2>Places named here</h2></div>
+          <RecordsNamed links={named} />
+        </section>
+      )}
 
       {worthKnowing.length > 0 && (
         <section class="row">

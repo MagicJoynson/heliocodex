@@ -4,6 +4,16 @@ order: 1
 summary: "The true spacing of the Solar System and the stars, on a scale you can walk."
 scene: "The flight in from deep space replayed with a ruler alongside, naming each step of ten."
 view: { target: solar-system }
+wrong:
+  idea: "The planets are crowded close together, as they are in the pictures in books."
+  why: "Shrink the Sun to a football and Neptune is a pea 710 metres away. Everything in between is empty."
+questions:
+  - q: "On the football scale, how far away is the Earth?"
+    a: "About 23.6 metres, a short walk from the centre spot. The Earth is a peppercorn 2 millimetres wide."
+  - q: "Voyager 1 has been flying for nearly fifty years. On the football scale, how far out is it?"
+    a: "About 4 kilometres, which is less than a thousandth of the way to the nearest star."
+  - q: "Is a light year a time or a distance?"
+    a: "A distance. Light covers about 9.46 million million km in a year. Proxima Centauri’s light takes four and a quarter years to arrive, so the star is 4.25 light years away."
 terms: [power-of-ten, astronomical-unit, light-year, oort-cloud, heliosphere]
 next: [measuring-distance]
 predict:

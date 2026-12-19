@@ -118,6 +118,7 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
     </header>
     <nav class="wmenu" id="wmenu" aria-label="Main" hidden>
       <a href="/">Home</a>
+      <a href="/saved">Saved and read</a>
       {groups.map((g) => <><p class="wmenu-h">{g.name}</p>{g.sections.map((x) => <a href={x.href} data-outline={x.outline ? "" : undefined}>{x.label}</a>)}</>)}
     </nav>
 

@@ -62,6 +62,10 @@ const lessons = defineCollection({
     scene: z.string().optional(),
     /** Opens the lesson with a question to guess at. */
     predict: predict.optional(),
+    /** The idea most people start with, and the line that undoes it. Shown above the lesson. */
+    wrong: z.object({ idea: z.string(), why: z.string() }).optional(),
+    /** Three questions after the first look, each answered from the lesson's own text. */
+    questions: z.array(z.object({ q: z.string(), a: z.string() })).length(3).optional(),
     /** Glossary ids used in the text. */
     terms: z.array(z.string()).min(3).max(8),
     /** Questions a visitor might type to find this lesson. Searched, never shown. */

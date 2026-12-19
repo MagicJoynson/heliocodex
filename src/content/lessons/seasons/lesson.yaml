@@ -4,6 +4,16 @@ order: 3
 summary: "Why it is the tilt of the Earth, and not its distance from the Sun, that makes summer and winter."
 scene: "The Earth's tilted axis holding the same direction all the way round its orbit, with the day side lit."
 view: { target: earth, facing: sun, distanceKm: 60000, timeIso: "2027-06-21T12:00:00Z" }
+wrong:
+  idea: "Summer comes when the Earth is nearer the Sun."
+  why: "It is nearest in early January, in the depth of the British winter."
+questions:
+  - q: "In which month is the Earth nearest the Sun?"
+    a: "January. The Earth is nearest the Sun in early January, in the depth of the British winter, so distance cannot be what makes summer."
+  - q: "In December, which way does the Earth’s axis point compared with June?"
+    a: "The same way, towards the same stars. The Earth has moved to the other side of the Sun, so the same lean now tips the north away."
+  - q: "It is midwinter in Melbourne. What season is it in Manchester?"
+    a: "Midsummer, on the same day and at the same distance from the Sun. Only a lean can do that."
 terms: [axial-tilt, solstice, equinox, perihelion, aphelion]
 next: [phases-and-eclipses]
 asks: ["why do we have seasons", "why is it hot in summer", "why is it cold in winter", "what is the equinox", "what is the solstice"]

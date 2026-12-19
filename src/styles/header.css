@@ -21,6 +21,8 @@
 .find-q { width: clamp(10rem, 14vw, 15rem); height: 44px; padding: 0 12px 0 34px; font: 400 .92rem/1 var(--hd-sans); color: var(--hd-ink); background: rgba(236,231,220,.06) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='8.5' cy='8.5' r='6' fill='none' stroke='%23b5b0a4' stroke-width='1.6'/%3E%3Cpath d='M13 13l5 5' stroke='%23b5b0a4' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 11px 50% / 15px; border: 1px solid var(--hd-line); border-radius: 999px; }
 .find-q::placeholder { color: var(--hd-faint); }
 .find-q:focus { outline: none; border-color: var(--hd-accent); background-color: rgba(236,231,220,.09); }
+.find-saved { margin-left: clamp(8px, 1vw, 16px); padding: 0 .3rem; min-height: 44px; display: inline-flex; align-items: center; font: 400 .92rem/1 var(--hd-sans); color: var(--hd-soft); text-decoration: none; }
+.find-saved:hover, .find-saved:focus-visible { color: var(--hd-accent); }
 .find-list { position: absolute; top: calc(100% + 8px); right: 0; width: min(26rem, calc(100vw - 2 * var(--hd-gutter))); margin: 0; padding: 6px 0; list-style: none; background: var(--hd-raised); border: 1px solid var(--hd-line); box-shadow: 0 18px 40px rgba(0,0,0,.55); z-index: 45; }
 .find-list[hidden] { display: none; }
 .find-list li[role='option'] { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 9px 16px; cursor: pointer; }
@@ -32,7 +34,7 @@
 .nav-panel a[data-outline]::after { display: none; }
 .nav-panel a[data-outline] b::after { content: ''; display: inline-block; width: 6px; height: 6px; margin-left: 7px; vertical-align: .15em; border: 1px dashed currentColor; border-radius: 50%; opacity: .8; }
 @media (max-width: 980px) {
-  .site-nav { display: none; } .find-btn { display: inline-flex; }
+  .site-nav { display: none; } .find-btn { display: inline-flex; } .find-saved { display: none; }
   .find { display: none; position: absolute; left: 0; right: 0; top: var(--hd-h); margin: 0; padding: 10px var(--hd-gutter); background: var(--hd-raised); border-bottom: 1px solid var(--hd-line); }
   body.finding .find { display: block; }
   .find-q { width: 100%; height: 44px; font-size: 1rem; }

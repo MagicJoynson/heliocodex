@@ -60,6 +60,7 @@ import { groups } from '../lib/nav';
     </header>
     <nav class="menu" id="menu" aria-label="Main, small screens" hidden>
       <a href="/"><b>Home</b><span>Where to start</span></a>
+      <a href="/saved"><b>Saved and read</b><span>Pages you keep and lessons you have read, on this device</span></a>
       {groups.map((g) => {
         const rows = g.sections.filter((x) => x.href !== '/explore');
         return rows.length ? <><p class="menu-h">{g.name}</p>{rows.map((x) => <a href={x.href} data-outline={x.outline ? '' : undefined}><b>{x.label}</b><span>{x.about}</span></a>)}</> : null;

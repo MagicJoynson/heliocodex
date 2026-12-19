@@ -141,19 +141,36 @@ export function rank(all: Entry[], query: string, max = 8): Entry[] {
     }
     scored.push(...some);
   }
-  const out = scored.sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+  scored.sort((a, b) => a[0] - b[0]);
+  // When a name is shared by a deep-sky record, its constellation, lessons and a glossary term ("andromeda"), the record that the
+  // name is for comes first, then the constellation, then lessons, then the glossary. Other queries keep the order above.
+  const OBJECT = new Set(['Galaxy', 'Nebula', 'Cluster', 'Star cluster', 'Open cluster', 'Globular cluster']);
+  const TIER: Record<string, number> = { Constellation: 1, Lesson: 2, Glossary: 3 };
+  const head = scored.filter((x) => x[0] < 40);
+  // A record named exactly as typed ('sun') is the thing asked for, so this only applies when no such record exists.
+  const named = head.some((x) => !(x[1][1] in TIER) && !OBJECT.has(x[1][1]) && norm(x[1][0]) === q);
+  if (!named && head.some((x) => OBJECT.has(x[1][1]) && norm(x[1][0]).startsWith(q)) && head.some((x) => x[1][1] in TIER)) {
+    const tier = (e: Entry) => (OBJECT.has(e[1]) ? (norm(e[0]).startsWith(q) ? 0 : 1.5) : TIER[e[1]] ?? 3.5);
+    const rest = scored.slice(head.length);
+    scored.length = 0;
+    scored.push(...head.sort((a, b) => tier(a[1]) - tier(b[1]) || a[0] - b[0]), ...rest);
+  }
+  const out = scored.map((x) => x[1]);
   // As-typed matches always come first. Near misses are offered only when the query found no name or word it begins.
   if (bestAsTyped > 25 && out.length < max) out.push(...near.sort((a, b) => a[0] - b[0]).map((x) => x[1]).slice(0, max - out.length));
   return out.slice(0, max);
 }
 
 /** What else can be done with a result: fly to it in 3D, and read the lessons about it. Lesson titles come from the lesson entries in the same index. */
-export function extras(all: Entry[], e: Entry): { go: string | null; lessons: { title: string; href: string }[] } {
+export function extras(all: Entry[], e: Entry): { go: string | null; goName: string | null; lessons: { title: string; href: string }[] } {
   const ids = e[6] ? e[6].split(' ') : [];
   const byUrl = new Map<string, Entry>();
   if (ids.length) for (const x of all) if (x[1] === 'Lesson') byUrl.set(x[2], x);
   const lessons = ids.flatMap((id) => { const l = byUrl.get(`/learn/${id}`); return l ? [{ title: l[0], href: l[2] }] : []; });
-  return { go: e[5] ? `/explore?go=${encodeURIComponent(e[5])}` : null, lessons };
+  // the 3D link is named for the place it really flies to, which for a glossary term is the record of the same thing
+  const VIEWS: Record<string, string> = { 'local-group': 'the Local Group' }; // some places have no 3D spot of their own, so the nearest view is named
+  const target = e[5] && VIEWS[e[5]] ? VIEWS[e[5]] : e[5] ? (all.find((x) => x[5] === e[5] && x[1] !== 'Glossary' && x[1] !== 'Star (catalogue)') ?? e)[0] : null;
+  return { go: e[5] ? `/explore?go=${encodeURIComponent(e[5])}` : null, goName: target, lessons };
 }
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);

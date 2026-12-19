@@ -3,6 +3,10 @@ import { render } from 'astro:content';
 import Reading from '../../layouts/Reading.astro';
 import LessonStory from '../../components/learn/LessonStory.astro';
 import PackLinks from '../../components/learn/PackLinks.astro';
+import WrongIdea from '../../components/learn/WrongIdea.astro';
+import RecordsNamed from '../../components/learn/RecordsNamed.astro';
+import { recordsForLesson } from '../../lib/record-links';
+import EndQuestions from '../../components/learn/EndQuestions.astro';
 import { STORY_LESSONS } from '../../lib/learn/stories';
 import { thumb, cover } from '../../lib/learn/map';
 import { allLessons, allTerms, allFacts, STRAND_NAMES, LEVEL_NAMES, levelOf, type Lesson } from '../../lib/v2/margin/content';
@@ -26,6 +30,7 @@ const htmlOf = (l: { entry: { rendered?: { html: string } } }) => (l.entry.rende
 const hasEquations = levels.some((l) => l.entry.rendered?.html.includes('class="katex'));
 const words = lesson.data.terms.map((id) => terms.find((t) => t.id === id)!);
 const worthKnowing = facts.filter((f) => f.about.includes(lesson.id)).slice(0, 5);
+const named = recordsForLesson({ id: lesson.id, title: lesson.data.title, summary: lesson.data.summary, text: levels.map((l) => l.entry.body ?? '').join(' ') });
 const title = (id: string) => lessons.find((l) => l.id === id)!.data.title;
 
 // every source named by any level, once each
@@ -52,6 +57,7 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
       <p class="label"><a href="/learn">Learn</a> / <a href={`/learn/subject/${lesson.data.strand}`}>{STRAND_NAMES[lesson.data.strand]}</a></p>
       <h1>{lesson.data.title}</h1>
       <p class="lead">{lesson.data.summary}</p>
+      {lesson.data.wrong && <WrongIdea idea={lesson.data.wrong.idea} why={lesson.data.wrong.why} />}
       {worldPage && <p class="go-see"><a href={`/${worldPage}`}>Visit {worldName}</a><a href={`/explore?go=${worldPage}`}>See {worldName} in 3D</a></p>}
       <ol class="depth" aria-label="Levels of this lesson, each one deeper">
         {levels.map((l, i) => (
@@ -75,6 +81,7 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
   </header>
 
   {levels.map((l) => (
+    <>
     <section class="row" id={l.id}>
       <div class="hang sticks">
         <h2>{LEVEL_NAMES[l.id].name}</h2>
@@ -82,6 +89,8 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
       </div>
       <div class="prose" set:html={htmlOf(l)}></div>
     </section>
+    {l.id === 'first-look' && lesson.data.questions && <EndQuestions questions={lesson.data.questions} />}
+    </>
   ))}
 
   {lesson.data.scene && (
@@ -128,6 +137,12 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
             </li>
           ))}
         </ul>
+      </section>
+    )}
+    {named.length > 0 && (
+      <section>
+        <h2>Places named here</h2>
+        <RecordsNamed links={named} />
       </section>
     )}
     <section>
@@ -205,6 +220,14 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
   .opener h1 { font: 300 clamp(2.3rem, 5vw, 4rem)/1.04 var(--r-serif); letter-spacing: -.02em; margin: 0 0 1.1rem; text-wrap: balance; }
   .opener .lead { font: 300 clamp(1.1rem, 1rem + .4vw, 1.3rem)/1.55 var(--r-serif); color: var(--ink-soft); margin: 0; }
   .op-pic { margin: 0; }
+  /* with a common mistake and no opening picture, the mistake sits beside the title, as on the board */
+  @media (min-width: 900px) {
+    .opener .op-words:has(.wrong) { max-width: none !important; }
+    .opener .op-words:has(.wrong) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(40px, 6vw, 88px); align-items: start; }
+    .opener .op-words:has(.wrong) > .label, .opener .op-words:has(.wrong) > .go-see, .opener .op-words:has(.wrong) > .depth { grid-column: 1 / -1; }
+    .opener .op-words:has(.wrong) > h1, .opener .op-words:has(.wrong) > .lead { grid-column: 1; }
+    .opener .op-words:has(.wrong) > :global(.wrong) { grid-column: 2; grid-row: 2 / span 2; margin: .4rem 0 0; align-self: start; }
+  }
   .read-progress { position: fixed; top: var(--header-h); left: 0; right: 0; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; z-index: 40; pointer-events: none; }
   @media (min-width: 761px) {
     .opener:not(.no-pic) { grid-template-columns: minmax(0, 1fr); gap: 2.2rem; }

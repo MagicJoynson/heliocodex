@@ -18,6 +18,10 @@ const cells: Cell[] = d.cells.map((c) => ({ ...c, label: c.label ?? '' }));
 const crumbs: [string, string][] = [['Galaxies and nebulae', '/deep-sky']];
 const headHtml = head({ crumbs, name: d.name, kind: `${d.kind} in ${d.constellation}`, lead: d.lead });
 const wide = d.photo.width / d.photo.height > 2;
+const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+// a record with several parts lists them beside its data sheet; a part still being written gets a dashed ring
+const contents = [...d.chapters.map((c) => ({ title: c.title, id: slug(c.title), done: true })), ...(d.pending ?? []).map((t) => ({ title: t, id: slug(t), done: false }))];
+const showContents = d.chapters.length >= 3 || (d.pending ?? []).length > 0;
 ---
 <Reading jsonld={recordLd({ path: `/deep-sky/${d.id}`, name: d.name, description: d.summary, kind: d.kind, trail: crumbs })} title={`${d.name}: ${d.kind.toLowerCase()}`} path={`/deep-sky/${d.id}`} description={d.summary}>
   <article class="rec deep-record">
@@ -36,6 +40,15 @@ const wide = d.photo.width / d.photo.height > 2;
           {d.atlas && <a href={d.atlas}>On the charts</a>}
           {lessons.map((l) => <a href={`/learn/${l.id}`}>Lesson: {l.data.title}</a>)}
         </p>
+        {showContents && (
+          <nav class="rec-contents" aria-label="On this page">
+            <p class="rec-contents-k">On this page</p>
+            <ol>
+              {contents.map((c) => <li class:list={{ pending: !c.done }}>{c.done ? <a href={`#${c.id}`}>{c.title}</a> : <span>{c.title}</span>}</li>)}
+            </ol>
+            {contents.some((c) => !c.done) && <p class="rec-contents-note">A dashed ring marks a part that is being written.</p>}
+          </nav>
+        )}
       </div>
     </section>
     {wide && (
@@ -47,7 +60,7 @@ const wide = d.photo.width / d.photo.height > 2;
       </section>
     )}
     {d.chapters.map((c, i) => (
-      <section class="row">
+      <section class="row" id={slug(c.title)}>
         <div class="hang"><h2>{c.title}</h2></div>
         <div class="prose">
           {i === 0 && d.photo2 && (
@@ -58,6 +71,12 @@ const wide = d.photo.width / d.photo.height > 2;
           )}
           {c.paras.map((t) => <p>{t}</p>)}
         </div>
+      </section>
+    ))}
+    {(d.pending ?? []).map((t) => (
+      <section class="row pending-part" id={slug(t)}>
+        <div class="hang"><h2><span class="ring" aria-hidden="true"></span>{t}</h2></div>
+        <div class="prose"><p>Being written.</p></div>
       </section>
     ))}
     <section class="row small">
