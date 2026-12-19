@@ -70,6 +70,7 @@
   .wordmark::after { left: -8px; right: -8px; }
   .site-menu-btn, .wmenu-btn { min-height: 44px; }
   .tn-go { padding-block: .8rem .5rem; display: inline-block; }
+  .rp-more { display: inline-flex !important; align-items: center; min-height: 44px; }
   .top .mark { position: relative; }
   .top .mark::after { content: ''; position: absolute; inset: -8px -8px; }
   /* the footer's list of links is dense, so its rows are made 44 px tall instead */
