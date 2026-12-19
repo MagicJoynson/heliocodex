@@ -135,9 +135,6 @@ const built = start.toISOString();
   // a month with no event left goes, whatever the Moon is doing
   document.querySelectorAll('.ev-month').forEach((m) => { if (!m.querySelector('.evi:not([hidden])')) m.hidden = true; });
   if (gone) { const g = document.getElementById('ev-gone'); g.textContent = 'This list was worked out when the site was last built, and what has already passed is hidden.'; g.hidden = false; }
-</script>
-
-<script is:inline>
   // on a phone the next three months stay open and the rest fold: one button on each month's heading opens it
   (function () {
     if (!matchMedia('(max-width: 760px)').matches) return;
