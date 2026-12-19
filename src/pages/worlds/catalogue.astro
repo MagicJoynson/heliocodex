@@ -215,7 +215,11 @@ const orbitOptions = orbitIds.map((id) => [id, id === 'sun' ? 'The Sun' : tidy(n
     .cat td:nth-of-type(2)::before { content: 'goes round '; color: var(--ink-faint); }
     .cat td:nth-of-type(3) { grid-column: 3; grid-row: 2; text-align: right; }
     .cat td:nth-of-type(4) { grid-column: 3; grid-row: 1; text-align: right; color: var(--ink); }
-    .cat td:nth-of-type(5), .cat td.go { display: none; }
+    .cat td:nth-of-type(5) { display: none; }
+    .cat td.go { grid-column: 1 / -1; grid-row: 3; padding-top: 2px; }
+    .cat td.go:empty { display: none; }
+    .cat td.go a { position: relative; display: inline-block; padding: 0; font-size: .8125rem; }
+    .cat td.go a::after { content: ''; position: absolute; left: -6px; right: -6px; top: 50%; height: 44px; transform: translateY(-50%); }
     .f, .f input, .f select { width: 100%; }
     .f { flex: 1 1 calc(50% - 10px); min-width: 0; }
     .f-q { flex-basis: 100%; }

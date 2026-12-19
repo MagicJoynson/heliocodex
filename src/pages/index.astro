@@ -292,6 +292,8 @@ const ways: { name: string; text: string; href: string }[] = [
     .family { overflow-x: auto; overscroll-behavior-x: contain; }
     .strip { min-width: 33rem; height: calc(var(--j) * 2.4); }
     .worlds li { min-width: 3.9rem; }
+    /* the small worlds are only a few pixels across, so each link is held to a 44 px square */
+    .worlds a { min-width: 44px; min-height: 44px; align-content: center; }
     .worlds span { font-size: .8125rem; letter-spacing: .04em; top: calc(50% + var(--j) * .62); }
     .worlds li:nth-child(even) span { top: auto; bottom: calc(50% + var(--j) * .62); }
     .family figcaption { position: sticky; left: 0; max-width: 100vw; }

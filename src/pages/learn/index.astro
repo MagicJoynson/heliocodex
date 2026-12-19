@@ -279,8 +279,8 @@ const START_PIC = { src: '/img/learn/earth-blue-marble-apollo-17.jpg', width: 11
     .mini { width: 4.5rem; }
   }
   @media (prefers-reduced-motion: reduce) { .c-pic img { transition: none; } }
-  .all-subjects { display: block; margin: 1.4rem 0 0; font: 400 .8125rem/1 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); background: none; border: 0; border-bottom: 1px solid rgba(233,196,138,.5); padding: 14px 0 12px; min-height: 44px; cursor: pointer; }
-  .subject[hidden] { display: none; }
+  :global(.all-subjects) { display: block; margin: 1.4rem 0 0; font: 400 .8125rem/1 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); background: none; border: 0; border-bottom: 1px solid rgba(233,196,138,.5); padding: 14px 0 12px; min-height: 44px; cursor: pointer; }
+  :global(.subject[hidden]) { display: none; }
 </style>
 
 <script>
