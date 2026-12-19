@@ -14,7 +14,7 @@ So in June the northern half of the world leans towards the Sun. The Sun climbs 
 </figure>
 
 <figure class="photo">
-  <img src="/img/learn/earth-epic-june-december-2025.jpg" alt="Two photographs of the whole sunlit Earth, side by side, both centred on Africa. In the left one Europe and the Arctic are in view and Antarctica is out of sight. In the right one the white of Antarctica is in view at the bottom and Europe has slipped over the top edge." width="1100" height="560" loading="lazy" />
+  <img src="/img/learn/earth-epic-june-december-2025.jpg" alt="Two photographs of the whole sunlit Earth, side by side, both centred on Africa. In the left one Europe and the Arctic are in view and Antarctica is out of sight. In the right one the white of Antarctica is in view at the bottom and Europe has slipped over the top edge." width="1100" height="620" loading="lazy" />
   <figcaption><b>Two photographs, six months apart.</b> The Earth on 21 June 2025 (left) and 21 December 2025 (right), both taken close to midday in Britain by a camera on a spacecraft about 1.5 million km away, between the Earth and the Sun. It sees nearly what the Sun sees. In June the north is tipped towards it, and Europe and the Arctic are in sunshine. In December the south is, and all of Antarctica is lit. Credit: NASA EPIC Team, from the DSCOVR spacecraft.</figcaption>
 </figure>
 
