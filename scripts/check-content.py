@@ -95,6 +95,19 @@ for f in sorted(glob.glob(path('src', 'content', 'lessons', '*', '*.md'))):
         due.append((by, os.path.relpath(f, ROOT), head.get('lastChecked'), r['what']))
 for by, f, last, what in due:
     print(f'{"DUE  " if by <= datetime.date.today() else "     "}re-check by {by}: {f} (last checked {last}): {what}')
+# dates that sit beside a changing figure: a spacecraft or telescope's `asOf`, and a record figure's `checked`. A warning, not a failure, once one is over 90 days old
+MONTHS = {m: i + 1 for i, m in enumerate('January February March April May June July August September October November December'.split())}
+def parse_day(t):
+    m = re.match(r'(\d{1,2}) ([A-Z][a-z]+) (\d{4})$', t.strip())
+    return datetime.date(int(m.group(3)), MONTHS[m.group(2)], int(m.group(1))) if m and m.group(2) in MONTHS else None
+stale = []
+for f, key in (('src/data/spacecraft.ts', 'asOf'), ('src/data/telescopes.ts', 'asOf'), ('src/data/deep-sky.ts', 'checked')):
+    text = open(path(f), encoding='utf-8').read()
+    for m in re.finditer(r"\b" + key + r": '([^']+)'", text):
+        d = parse_day(m.group(1))
+        if d and (datetime.date.today() - d).days > 90: stale.append((d, f, m.group(1)))
+for d, f, t in sorted(set(stale)):
+    print(f'STALE {f}: a figure was checked on {t}, more than 90 days ago')
 # every deep-sky record names at least one lesson, and each of those lessons exists, so a record never stands without its explanation
 ds = open(path('src/data/deep-sky.ts'), encoding='utf-8').read()
 for rec in re.split(r"\n  \{\n    id: ", ds)[1:]:

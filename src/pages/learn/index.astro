@@ -73,6 +73,7 @@ const START_PIC = { src: '/img/learn/earth-blue-marble-apollo-17.jpg', width: 11
           <span class="dp-bars" aria-hidden="true">{LEVEL_ORDER.map((_, j) => <i class:list={{ on: j <= i }} />)}</span>
           <span class="dp-name">{LEVEL_NAMES[k].name}</span>
           <span class="dp-about">{LEVEL_NAMES[k].reader}</span>
+          <span class="dp-count">{hasLevel(k) === n ? `All ${n} lessons` : `${hasLevel(k)} ${hasLevel(k) === 1 ? 'lesson' : 'lessons'}`}</span>
         </li>
       ))}
     </ol>
@@ -181,6 +182,7 @@ const START_PIC = { src: '/img/learn/earth-blue-marble-apollo-17.jpg', width: 11
   .dp-bars i:nth-child(2) { height: 8px; } .dp-bars i:nth-child(3) { height: 11px; } .dp-bars i:nth-child(4) { height: 14px; }
   .dp-bars i.on { background: var(--accent); }
   .dp-name { font: 400 1.22rem/1.2 var(--r-serif); margin-top: .3rem; }
+  .dp-count { display: block; margin-top: .35rem; font: 400 .8125rem/1.3 var(--r-mono); letter-spacing: .06em; color: var(--ink-faint); }
   .dp-about { font: 300 1rem/1.4 var(--r-serif); color: var(--ink-soft); }
 
   .start { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: 2rem 3.5rem; align-items: center; padding: 2.2rem 0 2.4rem; border-top: 1px solid var(--rule); }
