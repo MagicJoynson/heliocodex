@@ -1,5 +1,5 @@
 ---
-// Every world the site knows, set out by distance from the Sun, one region at a time. Each region has its own
+import Onward from '../../components/Onward.astro';// Every world the site knows, set out by distance from the Sun, one region at a time. Each region has its own
 // scale, so no two labels share a space; every figure is measured (JPL orbits and radii, the JPL satellite
 // list) or worked out from those (light travel time, length of the year). Worlds with a full page are solid dots;
 // the rest have outline pages built from the same measured data.
@@ -174,6 +174,7 @@ const kuiperMarks = [{ t: 'Plutinos', au: res(NEP, 2, 3), hi: 0 }, { t: 'Twotino
   ))}
 
   <p class="w-more">Round pictures are cut from the photograph on each world’s own page, where it is credited in full; Saturn’s is cut from NASA’s <a href="https://photojournal.jpl.nasa.gov/catalog/PIA21345">So Far from Home</a> (NASA/JPL-Caltech/Space Science Institute), also listed on <a href="/sources">Sources</a>. Orbit sizes and radii: NASA/JPL Solar System Dynamics and the JPL Small-Body Database. Moon counts: JPL’s list of planetary satellites, read on {MOONS_AS_OF_TEXT}. Light time and year length are worked out from the distance. Each line runs from a world’s nearest point to the Sun to its farthest, with the dot at its average distance; a line that runs off the edge of its chart carries on. Stars have their own pages under <a href="/stars">Stars</a>.</p>
+  <Onward links={[['Every world in one table', '/worlds/catalogue', 'Filter by kind, size, orbit and year found'], ['The Atlas', '/atlas', 'The same worlds drawn to scale among everything else'], ['Fly to one in 3D', '/explore', 'The planets and moons at their true size and distance']]} />
 </Reading>
 
 <style>

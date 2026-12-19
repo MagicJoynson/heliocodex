@@ -1,5 +1,5 @@
 ---
-// The spacecraft that explored the Solar System, one page each, newest launch last. Every page is written from the
+import Onward from '../../components/Onward.astro';// The spacecraft that explored the Solar System, one page each, newest launch last. Every page is written from the
 // mission's own NASA pages.
 import Reading from '../../layouts/Reading.astro';
 import { CRAFT } from '../../data/spacecraft';
@@ -27,6 +27,7 @@ const when = (iso: string) => new Date(iso + 'T12:00:00Z').toLocaleDateString('e
       <p class="cl-note">For the whole story of how we sent them, see the lesson on <a href="/learn/robot-explorers">robot explorers</a>, and for the dates of the others, <a href="/discovery">Discovery</a>.</p>
     </div>
   </section>
+  <Onward links={[['Telescopes', '/telescopes', 'What they saw from near the Earth'], ['History of astronomy', '/history', 'How we came to know what they found'], ['The Solar System', '/worlds', 'The worlds they visited']]} />
 </Reading>
 
 <style>

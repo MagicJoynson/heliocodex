@@ -1,5 +1,5 @@
 ---
-// The galaxies and nebulae that have a page of their own, by kind.
+import Onward from '../../components/Onward.astro';// The galaxies and nebulae that have a page of their own, by kind.
 import Reading from '../../layouts/Reading.astro';
 import { DEEP_SKY } from '../../data/deep-sky';
 const dist = (d: (typeof DEEP_SKY)[number]) => { const c = d.cells.find((x) => x.key === 'distance'); return c ? `${c.value} ${c.unit}` : ''; };
@@ -46,6 +46,7 @@ const groups = [['Galaxies', galaxies], ['Nebulae and their remains', nebulae], 
       )}
     </section>
   ))}
+  <Onward links={[['The Messier catalogue', '/deep-sky/messier', 'Every object with a Messier number, in one sortable table'], ['Galaxies in the Atlas', '/atlas/galaxies', 'Where they sit, drawn to scale'], ['Kinds of galaxy', '/learn/kinds-of-galaxy', 'Spirals, ellipticals, irregulars and how they gather']]} />
 </Reading>
 
 <style>

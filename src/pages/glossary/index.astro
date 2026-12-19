@@ -1,5 +1,5 @@
 ---
-import Reading from '../../layouts/Reading.astro';
+import Onward from '../../components/Onward.astro';import Reading from '../../layouts/Reading.astro';
 import { allTerms } from '../../lib/v2/margin/content';
 import { supText as sup } from '../../lib/record';
 
@@ -37,6 +37,7 @@ const groups = letters.map((letter) => ({ letter, terms: terms.filter((t) => t.t
       </dl>
     </section>
   ))}
+  <Onward links={[['The lessons', '/learn', 'The words are used in context there'], ['Facts', '/learn/facts', 'Short, sourced facts to read one at a time'], ['The Atlas', '/atlas', 'See the sizes and distances the words describe']]} />
 </Reading>
 
 <script>
