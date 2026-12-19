@@ -54,6 +54,7 @@ const full = title === 'Heliocodex' || `${title} · Heliocodex`.length > 60 ? ti
       <button type="button" class="site-menu-btn" aria-expanded="false" aria-controls="site-menu">Menu</button>
       <nav class="site-menu" id="site-menu" aria-label="Main" hidden>
         <a href="/"><b>Home</b><span>Where to start</span></a>
+        <a href="/saved" aria-current={path.startsWith("/saved") ? "page" : undefined}><b>Saved and read</b><span>Pages you keep and lessons you have read, on this device</span></a>
         {groups.map((g) => <><p class="menu-h">{g.name}</p>{g.sections.map((x) => <a href={x.href} data-outline={x.outline ? "" : undefined} aria-current={x.match(path) ? "page" : undefined}><b>{x.label}</b><span>{x.about}</span></a>)}</>)}
       </nav>
       <script>
