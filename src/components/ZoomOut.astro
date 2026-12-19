@@ -24,6 +24,10 @@ const plates = [
 const orbitR = Object.entries(facts.planets as unknown as Record<string, { elements: { a_au: number } }>).map(([k, p]) => ({ k, r: (p.elements.a_au / maxA) * 44 }));
 ---
 <section class="zoom" aria-labelledby="zoom-h" data-plates={JSON.stringify(plates.map((p) => ({ id: p.id, name: p.name, label: p.label, note: (p as { note?: string }).note ?? '', credit: p.credit })))}>
+  <script is:inline>
+    /* before first paint, so the page below does not jump when the zoom takes its full height */
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.currentScript.parentElement.classList.add('live');
+  </script>
   <div class="zoom-stage">
     <div class="zoom-plates" aria-hidden="false">
       {plates.map((p, i) => (
