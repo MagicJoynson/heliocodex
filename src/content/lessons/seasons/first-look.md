@@ -2,6 +2,7 @@
 sources:
   - { label: "NASA Space Place, what causes the seasons", url: "https://spaceplace.nasa.gov/seasons/en/" }
   - { label: "NASA NSSDC Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
+  - { label: "NASA EPIC, daily pictures of the whole Earth from DSCOVR", url: "https://epic.gsfc.nasa.gov/" }
 ---
 The real cause is that the Earth leans. Its axis is tipped over by 23.4°, and it keeps pointing the same way in space all year, towards the same stars.
 
@@ -13,8 +14,8 @@ So in June the northern half of the world leans towards the Sun. The Sun climbs 
 </figure>
 
 <figure class="photo">
-  <img src="/img/learn/earth-seasons-meteosat.jpg" alt="Four black and white views of the Earth, each half lit. The line between day and night leans one way in the first, is upright in the second, leans the other way in the third and is upright again in the fourth." width="720" height="720" loading="lazy" />
-  <figcaption><b>Four satellite pictures.</b> The Earth seen from the same satellite at the same time of the morning on four days: 21 December 2010, 20 March, 21 June and 20 September 2011. The dates are part of the published picture. In December the edge of daylight leans away from the North Pole, which stays dark. In June it leans the other way. In March and September it runs from pole to pole. Credit: NASA Earth Observatory, with data from EUMETSAT.</figcaption>
+  <img src="/img/learn/earth-epic-june-december-2025.jpg" alt="Two photographs of the whole sunlit Earth, side by side, both centred on Africa. In the left one Europe and the Arctic are in view and Antarctica is out of sight. In the right one the white of Antarctica is in view at the bottom and Europe has slipped over the top edge." width="1100" height="620" loading="lazy" />
+  <figcaption><b>Two photographs, six months apart.</b> The Earth on 21 June 2025 (left) and 21 December 2025 (right), both taken close to midday in Britain by a camera on a spacecraft about 1.5 million km away, between the Earth and the Sun. It sees nearly what the Sun sees. In June the north is tipped towards it, and Europe and the Arctic are in sunshine. In December the south is, and all of Antarctica is lit. Credit: NASA EPIC Team, from the DSCOVR spacecraft.</figcaption>
 </figure>
 
 The southern half of the world gets the opposite. Christmas in Australia is in midsummer.
