@@ -147,7 +147,9 @@ export function rank(all: Entry[], query: string, max = 8): Entry[] {
   const OBJECT = new Set(['Galaxy', 'Nebula', 'Cluster', 'Star cluster', 'Open cluster', 'Globular cluster']);
   const TIER: Record<string, number> = { Constellation: 1, Lesson: 2, Glossary: 3 };
   const head = scored.filter((x) => x[0] < 40);
-  if (head.some((x) => OBJECT.has(x[1][1]) && norm(x[1][0]).startsWith(q)) && head.some((x) => x[1][1] in TIER)) {
+  // A record named exactly as typed ('sun') is the thing asked for, so this only applies when no such record exists.
+  const named = head.some((x) => !(x[1][1] in TIER) && !OBJECT.has(x[1][1]) && norm(x[1][0]) === q);
+  if (!named && head.some((x) => OBJECT.has(x[1][1]) && norm(x[1][0]).startsWith(q)) && head.some((x) => x[1][1] in TIER)) {
     const tier = (e: Entry) => (OBJECT.has(e[1]) ? (norm(e[0]).startsWith(q) ? 0 : 1.5) : TIER[e[1]] ?? 3.5);
     const rest = scored.slice(head.length);
     scored.length = 0;
@@ -166,7 +168,8 @@ export function extras(all: Entry[], e: Entry): { go: string | null; goName: str
   if (ids.length) for (const x of all) if (x[1] === 'Lesson') byUrl.set(x[2], x);
   const lessons = ids.flatMap((id) => { const l = byUrl.get(`/learn/${id}`); return l ? [{ title: l[0], href: l[2] }] : []; });
   // the 3D link is named for the place it really flies to, which for a glossary term is the record of the same thing
-  const target = e[5] ? (all.find((x) => x[5] === e[5] && x[1] !== 'Glossary' && x[1] !== 'Star (catalogue)') ?? e)[0] : null;
+  const VIEWS: Record<string, string> = { 'local-group': 'the Local Group' }; // some places have no 3D spot of their own, so the nearest view is named
+  const target = e[5] && VIEWS[e[5]] ? VIEWS[e[5]] : e[5] ? (all.find((x) => x[5] === e[5] && x[1] !== 'Glossary' && x[1] !== 'Star (catalogue)') ?? e)[0] : null;
   return { go: e[5] ? `/explore?go=${encodeURIComponent(e[5])}` : null, goName: target, lessons };
 }
 

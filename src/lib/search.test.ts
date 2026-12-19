@@ -48,9 +48,10 @@ test('"andromeda" puts the galaxy first, then the constellation, then the glossa
   assert.equal(t[0], 'Andromeda Galaxy|Galaxy');
   assert.ok(t.indexOf('Andromeda|Constellation') > 0 && t.indexOf('Andromeda|Constellation') < t.indexOf('Andromeda Galaxy|Glossary'), t.join(', '));
 });
+test('"sun" puts the Sun first, not a galaxy whose name starts with it', () => assert.equal(top('sun', 1)[0], 'Sun'));
 test('the 3D link of a glossary term is named for the place it flies to', () => {
   const g = all.find((e) => e[1] === 'Glossary' && e[0] === 'Andromeda Galaxy' && e[5]);
-  if (g) assert.equal(extras(all, g).goName, 'Andromeda Galaxy');
+  if (g) assert.equal(extras(all, g).goName, 'the Local Group');
 });
 test('short words are not guessed at', () => assert.equal(rank(all, 'xyq').length, 0));
 test('catalogue numbers are matched as typed only', () => assert.ok(rank(all, 'HD 99999999').length === 0));

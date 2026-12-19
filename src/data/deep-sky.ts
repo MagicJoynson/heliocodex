@@ -264,29 +264,29 @@ export const DEEP_SKY: DeepSky[] = [
         title: 'What it is',
         paras: [
           'The Whirlpool is a spiral galaxy in Canes Venatici, the Hunting Dogs. We look straight down on its disc, and it is close enough that astronomers can study how a typical spiral is built and how it makes stars.',
-          'Its arms are lined with pink clouds of glowing gas, where stars are forming, and blue clusters of young stars. A smaller yellow galaxy, NGC 5195, lies at the end of one arm.',
+          'Pink clouds of lit-up gas, where stars are being born, run along its arms, with blue clusters of young stars beside them. A smaller yellow galaxy, NGC 5195, sits at the end of one arm.',
         ],
       },
       {
         title: 'How far, and how we know',
         paras: [
-          'ESA/Hubble gives the distance as about 25 million light years. NASA’s page for the same galaxy gives 31 million. Both are published as measured distances, and they do not agree, so this page shows the ESA/Hubble figure, the one that goes with the photograph, and says so.',
+          'ESA/Hubble puts the Whirlpool about 25 million light years away. NASA’s page on the same galaxy says 31 million. Each is given as a measured distance and they differ, so this page uses ESA/Hubble’s figure, which comes with the photograph, and says that it does.',
           'Either way, the light in the picture set out millions of years before it reached the telescope.',
         ],
       },
       {
         title: 'What the picture shows',
         paras: [
-          'The photograph was taken in January 2005 with the Advanced Camera for Surveys on the Hubble Space Telescope. When it was released, in April 2005, ESA/Hubble described it as the “sharpest-ever image” of the galaxy.',
-          'The Whirlpool has two long curving arms. Astronomers call that a grand design. Many spirals have numerous, loosely shaped arms instead, which makes their spiral structure less pronounced.',
-          'ESA/Hubble describes the arms as star-formation factories. Across an arm the picture reads like an assembly line. Dark clouds of gas lie along the inner edge, bright pink star-forming regions come next, and brilliant blue star clusters stand along the outer edge. The yellowish core at the centre is home to older stars.',
+          'Hubble took the photograph in January 2005, using its Advanced Camera for Surveys. ESA/Hubble released it in April 2005.',
+          'The Whirlpool has two long, clean arms, a pattern astronomers call grand design. Plenty of spirals have several short, ragged arms instead.',
+          'Walk outwards across one arm in the picture and the colours change in order. Dark lanes of gas and dust lie on the inner edge. Next come pink patches, where new stars are lighting up the gas around them. Bright blue clusters of young stars sit on the outer edge. The yellowish middle of the galaxy holds older stars.',
         ],
       },
       {
         title: 'The companion',
         paras: [
-          'At first glance the small yellowish galaxy, NGC 5195, seems to be tugging on the end of one arm. Hubble’s view shows that it is passing behind the Whirlpool, and ESA/Hubble says it has been gliding past for hundreds of millions of years.',
-          'Some astronomers believe its pull sends waves through the Whirlpool’s flat disc, like ripples in a pond. The waves squeeze the gas along the inner edge of each arm, and the dense clouds that result collapse into new stars. This is one explanation for why the arms stand out so clearly. It is not settled.',
+          'The small yellowish galaxy NGC 5195 looks as if it is pulling on the end of one arm. Hubble’s view shows it is actually moving past behind the Whirlpool, and ESA/Hubble says that this pass has lasted for hundreds of millions of years.',
+          'Some astronomers think its gravity sets up waves that travel through the Whirlpool’s disc. Where a wave crowds the gas together, the denser clouds can fall in on themselves and form stars, which could be why the arms stand out so strongly. That idea is not settled.',
         ],
       },
       {
@@ -4954,10 +4954,10 @@ export const DEEP_SKY: DeepSky[] = [
     cells: [
       { key: 'distance', value: 'About 27,000', unit: 'light years',
         note: 'GRAVITY’s fit to the orbit of the star S2 gives 8,277 parsecs, which is 26,990 light years. An ESO release from 2018 rounded it down to 26,000, and its 2022 release says 27,000.',
-        prov: { measure: 'Distance to Sagittarius A*', kind: 'Measured from the orbit of a star', also: 'ESO, eso1825 (2018): 26,000 light years. ESO, eso2208 (2022): 27,000 light years.', unc: '± 9 parsecs from the fit; the paper says the systematic error is about 30 parsecs', source: 'GRAVITY Collaboration 2022, Astronomy & Astrophysics 657, L12', url: 'https://arxiv.org/abs/2112.07478', updated: '2021', checked: '19 December 2026' } },
+        prov: { measure: 'Distance to Sagittarius A*', kind: 'Measured from the orbit of a star', also: 'ESO, eso1825 (2018): 26,000 light years. ESO, eso2208 (2022): 27,000 light years.', unc: '± 9 parsecs from the fit; the paper says the systematic error is about 30 parsecs', source: 'GRAVITY Collaboration 2022, Astronomy & Astrophysics 657, L12', url: 'https://arxiv.org/abs/2112.07478', updated: '2022', checked: '19 December 2026' } },
       { key: 'mass', value: 'About 4.3 million', unit: 'times the mass of the Sun',
         note: 'From the orbits of four stars. The Event Horizon Telescope’s own estimate, from the size of the ring, is 4.0 million, with a range from 3.4 to 5.1 million. NASA’s Chandra page says 4.5 million, an older figure.',
-        prov: { measure: 'Mass of the black hole', kind: 'Measured from stellar orbits', also: 'EHT Collaboration 2022: 4.0 (+1.1, −0.6) million, from the ring size and a separate distance', unc: '± 0.012 million, statistical, in the GRAVITY fit; statistical only', source: 'GRAVITY Collaboration 2022, Astronomy & Astrophysics 657, L12', url: 'https://arxiv.org/abs/2112.07478', updated: '2021', checked: '19 December 2026' } },
+        prov: { measure: 'Mass of the black hole', kind: 'Measured from stellar orbits', also: 'EHT Collaboration 2022: 4.0 (+1.1, −0.6) million, from the ring size and a separate distance', unc: '± 0.012 million, statistical, in the GRAVITY fit; statistical only', source: 'GRAVITY Collaboration 2022, Astronomy & Astrophysics 657, L12', url: 'https://arxiv.org/abs/2112.07478', updated: '2022', checked: '19 December 2026' } },
       { key: 'size', label: 'Ring', value: '51.8', unit: 'microarcseconds',
         note: 'The width of the bright ring in the Event Horizon Telescope’s picture, a microarcsecond being a millionth of an arcsecond. ± 2.3 at 68 per cent confidence.' },
       { key: 'type', value: 'Supermassive black hole', note: 'It gives off almost no light of its own. What is seen is gas heated as it falls towards it.' },

@@ -89,7 +89,7 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
       </div>
       <div class="prose" set:html={htmlOf(l)}></div>
     </section>
-    {l.id === 'first-look' && lesson.data.questions && <div class="row"><EndQuestions questions={lesson.data.questions} /></div>}
+    {l.id === 'first-look' && lesson.data.questions && <EndQuestions questions={lesson.data.questions} />}
     </>
   ))}
 
@@ -220,6 +220,14 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
   .opener h1 { font: 300 clamp(2.3rem, 5vw, 4rem)/1.04 var(--r-serif); letter-spacing: -.02em; margin: 0 0 1.1rem; text-wrap: balance; }
   .opener .lead { font: 300 clamp(1.1rem, 1rem + .4vw, 1.3rem)/1.55 var(--r-serif); color: var(--ink-soft); margin: 0; }
   .op-pic { margin: 0; }
+  /* with a common mistake and no opening picture, the mistake sits beside the title, as on the board */
+  @media (min-width: 900px) {
+    .opener .op-words:has(.wrong) { max-width: none !important; }
+    .opener .op-words:has(.wrong) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(40px, 6vw, 88px); align-items: start; }
+    .opener .op-words:has(.wrong) > .label, .opener .op-words:has(.wrong) > .go-see, .opener .op-words:has(.wrong) > .depth { grid-column: 1 / -1; }
+    .opener .op-words:has(.wrong) > h1, .opener .op-words:has(.wrong) > .lead { grid-column: 1; }
+    .opener .op-words:has(.wrong) > :global(.wrong) { grid-column: 2; grid-row: 2 / span 2; margin: .4rem 0 0; align-self: start; }
+  }
   .read-progress { position: fixed; top: var(--header-h); left: 0; right: 0; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; z-index: 40; pointer-events: none; }
   @media (min-width: 761px) {
     .opener:not(.no-pic) { grid-template-columns: minmax(0, 1fr); gap: 2.2rem; }
