@@ -1,5 +1,5 @@
 ---
-// Every world that has a page on the site, as one table that can be narrowed and re-ordered: by kind, by what it
+import Crumbs from '../../components/Crumbs.astro';// Every world that has a page on the site, as one table that can be narrowed and re-ordered: by kind, by what it
 // orbits, by size, distance from the Sun or the year it was found. Figures are the same measured ones the world pages
 // use (JPL radii and orbits, discovery years). The page works without script as a full list in size order; script
 // adds the controls, which only hide and re-order rows and store nothing.
@@ -55,6 +55,7 @@ const orbitOptions = orbitIds.map((id) => [id, id === 'sun' ? 'The Sun' : tidy(n
 ---
 <Reading title="Every world, by the numbers" path="/worlds/catalogue" description="Every planet, moon, dwarf planet, asteroid and comet with a page on Heliocodex in one table: filter by kind, by what it orbits, and sort by size, distance or year of discovery.">
   <header class="cat-head">
+    <Crumbs trail={[['Solar System', '/worlds'], ['Catalogue of worlds', null]]} />
     <h1>Every world, by the numbers</h1>
     <p class="lead">All the planets, moons, dwarf planets, asteroids and comets that have a page here, in one list. Narrow it by kind or by what it goes round, and order it by size, distance from the Sun or the year it was found. <a href="/worlds">The Solar System by distance</a> shows the same worlds laid out in space.</p>
   </header>

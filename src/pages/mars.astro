@@ -1,5 +1,5 @@
 ---
-import PlanetSheet from '../components/PlanetSheet.astro';
+import Crumbs from '../components/Crumbs.astro';import PlanetSheet from '../components/PlanetSheet.astro';
 import WorldGlance from '../components/WorldGlance.astro';
 import { moonCount } from '../data/moon-counts';
 import '@fontsource/young-serif';
@@ -25,7 +25,8 @@ const rows: [string, string][] = [
 <World world="mars" title="Mars" description="Fall from orbit to the surface of Mars. Real NASA data and photographs.">
       <section class="beat" data-p="0">
         <div class="copy">
-          <p class="kicker">Fourth planet · 1.52 au from the Sun</p>
+          <Crumbs trail={[['Solar System', '/worlds'], ['Mars', null]]} />
+      <p class="kicker">Fourth planet · 1.52 au from the Sun</p>
           <h1>Mars</h1>
           <p class="lead">Half the width of Earth, cold, dry and very quiet. Keep scrolling and you will fall all the way to the ground.</p>
       <WorldGlance world="mars" />

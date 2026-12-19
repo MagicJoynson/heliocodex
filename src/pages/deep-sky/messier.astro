@@ -1,5 +1,5 @@
 ---
-// The objects that carry a Messier number, in one table. Rows come from the same data as the object pages.
+import Crumbs from '../../components/Crumbs.astro';// The objects that carry a Messier number, in one table. Rows come from the same data as the object pages.
 import Reading from '../../layouts/Reading.astro';
 import { DEEP_SKY } from '../../data/deep-sky';
 const rows = DEEP_SKY.filter((d) => d.m && d.ly)
@@ -11,6 +11,7 @@ const rows = DEEP_SKY.filter((d) => d.m && d.ly)
 ---
 <Reading title="The Messier catalogue" path="/deep-sky/messier" description="The galaxies, nebulae and star clusters on Heliocodex that carry a Messier number, in one sortable table: number, name, kind, constellation and distance.">
   <header class="ms-head">
+    <Crumbs trail={[['Galaxies and nebulae', '/deep-sky'], ['Messier catalogue', null]]} />
     <h1>The Messier catalogue</h1>
     <p class="lead">Every object here that carries a Messier number, in one table. Press a heading to sort by it. Each name opens its page, with the sources for its figures. More are added as their pages are written.</p>
   </header>

@@ -1,4 +1,5 @@
 ---
+import Crumbs from '../../components/Crumbs.astro';
 // The chart of the galaxies: the Milky Way as a model, the small galaxies that go round it, the
 // Local Group, and the cosmic web. The same data the 3D view draws, from the same files.
 import Reading from '../../layouts/Reading.astro';
@@ -67,7 +68,7 @@ const listed = groupGalaxies.filter((g) => g.name === 'Andromeda' || (g.absMag ?
 ---
 <Reading title="The galaxies · Atlas" path="/atlas/galaxies" description="Charts of the Milky Way, the small galaxies round it, the Local Group and the cosmic web, with what is measured and what is a model kept apart.">
   <header class="reading-head">
-    <p class="label">Atlas · Galaxies</p>
+    <Crumbs trail={[['The Atlas', '/atlas'], ['Galaxies', null]]} />
     <h1>Our galaxy and the others</h1>
     <p class="lead">Four steps outward: the Milky Way, the small galaxies that keep it company, the Local Group, and the web of galaxies beyond. The first drawing is a model, because nobody has seen our galaxy from outside. The other three are measured.</p>
   </header>

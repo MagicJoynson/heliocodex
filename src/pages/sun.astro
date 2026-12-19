@@ -1,5 +1,5 @@
 ---
-import PlanetSheet from '../components/PlanetSheet.astro';
+import Crumbs from '../components/Crumbs.astro';import PlanetSheet from '../components/PlanetSheet.astro';
 import WorldGlance from '../components/WorldGlance.astro';
 import '@fontsource-variable/fraunces/full';
 import '@fontsource-variable/fraunces/full-italic';
@@ -21,6 +21,7 @@ const rows: [string, string][] = [
 <World world="sun" title="The Sun" description="Fall from space towards the Sun and drift a few thousand kilometres above its boiling surface, towards a sunspot. Real NASA data and images." readout="Altitude">
   <section class="beat" data-p="0">
     <div class="copy">
+      <Crumbs trail={[['Solar System', '/worlds'], ['The Sun', null]]} />
       <p class="kicker">Our star · 1 au away</p>
       <h1>The Sun</h1>
       <WorldGlance world="sun" />

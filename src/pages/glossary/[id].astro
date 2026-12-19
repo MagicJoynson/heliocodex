@@ -1,5 +1,5 @@
 ---
-// One page for each glossary word, so each can be found by its own name: /glossary/accretion-disc
+import Crumbs from '../../components/Crumbs.astro';// One page for each glossary word, so each can be found by its own name: /glossary/accretion-disc
 import Reading from '../../layouts/Reading.astro';
 import { allTerms, allLessons } from '../../lib/v2/margin/content';
 import { supText as sup } from '../../lib/record';
@@ -20,7 +20,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'DefinedTerm', name: t.t
 ---
 <Reading title={`${t.term}: what it means`} path={path} description={description} jsonld={ld}>
   <header class="reading-head gt-head">
-    <p class="gt-back"><a href="/glossary">Glossary</a></p>
+    <Crumbs trail={[['Glossary', '/glossary'], [t.term, null]]} />
     <h1>{t.term}</h1>
     {t.also.length > 0 && <p class="gt-also">Also: {t.also.join(', ')}</p>}
   </header>
@@ -36,8 +36,6 @@ const ld = { '@context': 'https://schema.org', '@type': 'DefinedTerm', name: t.t
 
 <style>
   .gt-head h1 { font: 350 clamp(2.2rem, 5vw, 3.6rem)/1.08 'Fraunces Variable', Georgia, serif; margin: 0; letter-spacing: -.015em; }
-  .gt-back { margin: 0 0 .8rem; font: 400 .9375rem/1.4 var(--r-serif); }
-  .gt-back a { color: var(--ink-soft); }
   .gt-also { margin: .6rem 0 0; font: 400 .875rem/1.4 var(--r-mono); letter-spacing: .03em; color: var(--ink-soft); }
   .gt-body { max-width: 38rem; margin-top: 1.6rem; }
   .gt-short { font: 400 1.4rem/1.5 var(--r-serif); color: var(--ink); margin: 0 0 1rem; }

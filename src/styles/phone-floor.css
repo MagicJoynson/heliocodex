@@ -8,7 +8,7 @@
   .w-ends span, .w-track b, .later h2 span, .c-first, .c-levels, .a-map, .l-begin, .cap, .plain-list a, .plain-list span,
   /* Worlds, world pages, records */
   .lane-h, .wp-au, .wr-name small, .wm-ticks b, .wm-zone span, .wm-v small, .wm-v a, .wm-vl small, .wm-vl a, .vl-moons, .vl-moons a, .w,
-  .rec-crumbs a, .rec-crumbs span, .rec-go a, .rc dt, .rec-sheet dt,
+  .rec-go a, .rc dt, .rec-sheet dt,
   /* planet pages */
   .alt-label, .kicker, .more-btn, .more-link, .more-h3, .ml-strand, .wglance dt, .wg-go a, .profile figcaption, .plates figcaption,
   /* Sky, Atlas, Stars, Discovery */
@@ -36,7 +36,7 @@
 
 /* Desktop floor: the same 13 px for the small mono labels that sat under it at every width. Only labels measured under 13 px on a desktop are listed
    here, because a rule like this must never make a bigger label smaller. */
-.site-menu .menu-h, .wmenu-h, .rec-crumbs, .rec-crumbs a, .rec-crumbs span, .rec-go a, .rc dt, .rec-sheet dt, .label, .go-see, .go-see a, .d-time,
+.site-menu .menu-h, .wmenu-h, .rec-go a, .rc dt, .rec-sheet dt, .label, .go-see, .go-see a, .d-time,
 .opener figcaption b, .prose figure.photo figcaption b, .prose table th, .alt-label, .wglance dt, .wg-go a, .names dt, .also, .sky-hint, .bar-row button,
 .bar-look button, .bar-look .label, .pop summary .label, .pop summary span, .pop-body button, .more-h3, .ml-strand, .back h2, .plain-list a, .kicker, .profile figcaption, .plates figcaption, .more-btn, .more-link, .plate-world, .worlds li span, .ledger thead th, .ledger .kind, .ledger-kicker, .sheets a, .drawn-list span { font-size: .8125rem !important; }
 /* more labels found by the audit at 960 and 1440 */
@@ -61,9 +61,9 @@
 
 /* more stand-alone links and chips found in the 19 Dec review (touch screens and phones): same hit area, nothing moves */
 @media (max-width: 760px), (pointer: coarse) {
-  .wordmark, .foot-mark, .foot-mail, .tn-go, .tn-change, .b-all, .l-begin, .rec-crumbs a, .rec-go a, .wg-go a, .letters a, .label a, .keep-going a, .all a,
+  .wordmark, .foot-mark, .foot-mail, .tn-go, .tn-change, .b-all, .l-begin, .rec-go a, .wg-go a, .letters a, .label a, .keep-going a, .all a,
   .glance-go a, .tn-next a, a.tn, th > a, .depths-nav a, .credits a, .site-menu-btn, .wmenu-btn, .sheets a, .depths-nav a, .pager a, .on-this-page a, .toc a { position: relative; }
-  .wordmark::after, .foot-mark::after, .foot-mail::after, .tn-go::after, .tn-change::after, .b-all::after, .l-begin::after, .rec-crumbs a::after, .rec-go a::after, .wg-go a::after,
+  .wordmark::after, .foot-mark::after, .foot-mail::after, .tn-go::after, .tn-change::after, .b-all::after, .l-begin::after, .rec-go a::after, .wg-go a::after,
   .letters a::after, a.tn::after, th > a::after, .label a::after, .keep-going a::after, .all a::after, .glance-go a::after, .tn-next a::after, .credits a::after, .sheets a::after, .depths-nav a::after, .pager a::after, .on-this-page a::after, .toc a::after {
     content: ''; position: absolute; left: -4px; right: -4px; top: 50%; height: 44px; transform: translateY(-50%);
   }

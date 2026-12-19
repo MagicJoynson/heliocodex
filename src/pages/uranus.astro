@@ -1,5 +1,5 @@
 ---
-import PlanetSheet from '../components/PlanetSheet.astro';
+import Crumbs from '../components/Crumbs.astro';import PlanetSheet from '../components/PlanetSheet.astro';
 import WorldGlance from '../components/WorldGlance.astro';
 import { MOONS_AS_OF_TEXT, moonCount } from '../data/moon-counts';
 import '@fontsource/instrument-serif/400.css';
@@ -27,6 +27,7 @@ const rows: [string, string][] = [
 <World world="uranus" title="Uranus" description="Drop into the blue-green haze of Uranus, the planet that rolls round the Sun on its side. Real NASA data and Voyager 2 images." readout="Pressure">
   <section class="beat" data-p="0">
     <div class="copy">
+      <Crumbs trail={[['Solar System', '/worlds'], ['Uranus', null]]} />
       <p class="kicker">Seventh planet · 19.2 au from the Sun</p>
       <h1>Uranus</h1>
       <p class="lead">The planet that goes round the Sun lying on its side. It was the first one ever found with a telescope, and only one spacecraft has been to see it. Keep going and you will sink into the haze at 45° north, where at the moment the Sun never sets.</p>

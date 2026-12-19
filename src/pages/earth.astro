@@ -1,5 +1,5 @@
 ---
-import PlanetSheet from '../components/PlanetSheet.astro';
+import Crumbs from '../components/Crumbs.astro';import PlanetSheet from '../components/PlanetSheet.astro';
 import WorldGlance from '../components/WorldGlance.astro';
 import { moonCount } from '../data/moon-counts';
 import '@fontsource/libre-caslon-display';
@@ -24,6 +24,7 @@ const rows: [string, string][] = [
 <World world="earth" title="Earth" description="Come in from the Moon's distance to the sea. Real NASA data and the Apollo 17 photograph of Earth." readout="Altitude">
   <section class="beat" data-p="0">
     <div class="copy">
+      <Crumbs trail={[['Solar System', '/worlds'], ['The Earth', null]]} />
       <p class="kicker">Third planet · 1 au from the Sun</p>
       <h1>Earth</h1>
       <p class="lead">You already know this place. Here it is from the outside, with everything you can’t see from the ground.</p>
