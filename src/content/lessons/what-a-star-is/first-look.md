@@ -4,7 +4,7 @@ sources:
   - { label: "NASA, Sun facts", url: "https://science.nasa.gov/sun/facts/" }
   - { label: "NASA, Types of stars", url: "https://science.nasa.gov/universe/stars/types/" }
   - { label: "NASA NSSDC Sun fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
-  - { label: "ESA, Gaia", url: "https://www.esa.int/Science_Exploration/Space_Science/Gaia" }
+  - { label: "ESA, Gaia factsheet", url: "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Gaia_factsheet" }
 ---
 Every star in the night sky is a sun. Ours looks different only because it is close.
 

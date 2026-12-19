@@ -53,7 +53,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     ],
     sources: [
       { label: 'NASA, Titan', url: 'https://science.nasa.gov/saturn/moons/titan/' },
-      { label: 'ESA, Huygens', url: 'https://www.esa.int/Science_Exploration/Space_Science/Cassini-Huygens' },
+      { label: 'ESA, Cassini-Huygens factsheet', url: 'https://www.esa.int/Science_Exploration/Space_Science/Cassini-Huygens/Cassini-Huygens_factsheet' },
       { label: 'NASA, Dragonfly', url: 'https://science.nasa.gov/mission/dragonfly/' },
     ],
   },
@@ -930,7 +930,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     sources: [
       { label: 'NASA, DART', url: 'https://science.nasa.gov/mission/dart/' },
       { label: 'NASA, DART confirms asteroid moon’s orbit changed (2022)', url: 'https://www.nasa.gov/news-release/nasa-confirms-dart-mission-impact-changed-asteroids-motion-in-space/' },
-      { label: 'ESA, Hera', url: 'https://www.esa.int/Space_Safety/Hera' },
+      { label: 'ESA, Hera mission overview', url: 'https://www.esa.int/Space_Safety/Hera/Hera_mission_overview' },
     ],
   },
 
@@ -1219,7 +1219,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
       ] },
     ],
     sources: [
-      { label: 'ESA, Rosetta', url: 'https://www.esa.int/Science_Exploration/Space_Science/Rosetta' },
+      { label: 'ESA, Rosetta factsheet', url: 'https://www.esa.int/Science_Exploration/Space_Science/Rosetta/Rosetta_factsheet' },
       { label: 'ESA, Comet on 20 August 2014, NavCam', url: 'https://www.esa.int/ESA_Multimedia/Images/2014/08/Comet_on_20_August_2014_-_NavCam' },
     ],
   },

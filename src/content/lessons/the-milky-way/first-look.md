@@ -1,7 +1,7 @@
 ---
 sources:
   - { label: "NASA, Galaxies", url: "https://science.nasa.gov/universe/galaxies/" }
-  - { label: "ESA, Gaia", url: "https://www.esa.int/Science_Exploration/Space_Science/Gaia" }
+  - { label: "ESA, Gaia factsheet", url: "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Gaia_factsheet" }
   - { label: "Nobel Prize in Physics 2020: black holes and the centre of our galaxy", url: "https://www.nobelprize.org/prizes/physics/2020/summary/" }
   - { label: "NASA, the Andromeda Galaxy", url: "https://science.nasa.gov/universe/galaxies/andromeda/" }
   - { label: "Event Horizon Telescope, Sagittarius A*", url: "https://eventhorizontelescope.org/" }

@@ -1,7 +1,7 @@
 ---
 sources:
   - { label: "NASA, Comets", url: "https://science.nasa.gov/solar-system/comets/" }
-  - { label: "ESA, Rosetta", url: "https://www.esa.int/Science_Exploration/Space_Science/Rosetta" }
+  - { label: "ESA, Rosetta factsheet", url: "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/Rosetta_factsheet" }
   - { label: "NASA, Halley's Comet", url: "https://science.nasa.gov/solar-system/comets/1p-halley/" }
   - { label: "ESA, Ulysses feels the brush of a comet's tail", url: "https://www.esa.int/Newsroom/Press_Releases/Ulysses_feels_the_brush_of_a_comet_s_tail" }
   - { label: "ESA Giotto, About comets", url: "https://sci.esa.int/web/giotto/-/2396-about-comets" }

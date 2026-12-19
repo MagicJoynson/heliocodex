@@ -84,7 +84,9 @@ const orbitR = Object.entries(facts.planets as unknown as Record<string, { eleme
       q('zs-lede').textContent = meta[n].t;
       q('zg-credit').textContent = meta[n].credit;
       (q('zs-go') as HTMLAnchorElement).href = `/explore?go=${meta[n].go}`;
-      if (focus) tabs[n].focus();
+      const row = tabs[n].parentElement!;
+      row.scrollTo({ left: Math.max(0, tabs[n].offsetLeft - 16), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      if (focus) tabs[n].focus({ preventScroll: true });
     };
     tabs.forEach((b, i) => {
       b.addEventListener('click', () => set(i));
@@ -137,12 +139,13 @@ const orbitR = Object.entries(facts.planets as unknown as Record<string, { eleme
     .zd { width: min(52vw, 26svh); }
     .zp-orbits svg { width: 52vw; height: 52vw; }
     .zoom-shade { background: linear-gradient(0deg, rgba(7,8,13,.95) 0%, rgba(7,8,13,.78) 45%, rgba(7,8,13,0) 70%); }
-    .zoom-text { top: auto; bottom: 74px; translate: none; }
+    .zoom-text { top: auto; bottom: 84px; translate: none; }
     .zoom h1 { font-size: 1.95rem; max-width: none; }
     .zoom-lede { font-size: 1rem; margin-top: .7rem; }
     .zoom-cta { margin-top: 1rem; }
     .zoom-credit { display: none; }
-    .zoom-steps button { padding: 0; min-height: 52px; }
-    .zoom-steps button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .zoom-steps { display: flex; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; margin: 0 calc(var(--edge) * -1); padding: 0 var(--edge); }
+    .zoom-steps::-webkit-scrollbar { display: none; }
+    .zoom-steps button { flex: none; white-space: nowrap; padding: .9rem 1.1rem 1rem 0; min-height: 52px; font-size: 1rem; scroll-snap-align: start; }
   }
 </style>
