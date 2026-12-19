@@ -1,4 +1,5 @@
 ---
+import Crumbs from '../../components/Crumbs.astro';
 // Two stars side by side: how wide, how hot, how much light, how far. The figures are the ones the star pages use:
 // width from the JMMC angular-diameter catalogues with the star's distance, temperature from its spectral type or
 // colour, light and distance from the HYG star file (Hipparcos) and the corrected distances this site uses for the
@@ -9,7 +10,7 @@ import { compareEntries as all } from '../../lib/sky/compare';
 ---
 <Reading title="Compare two stars" path="/stars/compare" description={`Put any two of ${all.length} named stars side by side: how wide each is, how hot, how much light it gives out and how far away it is, drawn to scale.`}>
   <header class="cmp-head">
-    <p class="label"><a href="/stars">Meet a star</a> · Compare two stars</p>
+    <Crumbs trail={[['Stars', '/stars'], ['Compare stars', null]]} />
     <h1>Compare two stars</h1>
     <p class="lead">Choose two. Each is drawn to the same scale, so the width you see is the width it has. When one dwarfs the other, switch to the log scale to see both at once.</p>
   </header>

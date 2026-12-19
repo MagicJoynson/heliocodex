@@ -1,5 +1,5 @@
 ---
-import PlanetSheet from '../components/PlanetSheet.astro';
+import Crumbs from '../components/Crumbs.astro';import PlanetSheet from '../components/PlanetSheet.astro';
 import WorldGlance from '../components/WorldGlance.astro';
 import { moonCount } from '../data/moon-counts';
 import '@fontsource-variable/archivo/wdth.css';
@@ -25,6 +25,7 @@ const rows: [string, string][] = [
 <World world="mercury" title="Mercury" description="Fall from orbit to the rim of a crater near Mercury's north pole. Real NASA data and MESSENGER images." readout="Altitude">
   <section class="beat" data-p="0">
     <div class="copy">
+      <Crumbs trail={[['Solar System', '/worlds'], ['Mercury', null]]} />
       <p class="kicker">First planet · 0.39 au from the Sun</p>
       <h1>Mercury</h1>
       <p class="lead">The smallest planet, and the one nearest the Sun. It has almost no air, so nothing softens the light. Keep scrolling and you will land near its north pole, where the Sun barely gets off the horizon.</p>

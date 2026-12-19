@@ -1,4 +1,5 @@
 ---
+import Crumbs from '../../../components/Crumbs.astro';
 import Reading from '../../../layouts/Reading.astro';
 import { allFacts, allLessons } from '../../../lib/v2/margin/content';
 import { linksFor, PLAIN, LEAD } from '../../../lib/fact-links';
@@ -17,7 +18,7 @@ const first = pool.find((f) => f.lead) ?? pool[0];
 ---
 <Reading title="A fact at a time" path="/learn/facts/random" description="One fact about space, with its source. Press the button for another.">
   <header class="reading-head">
-    <p class="label"><a href="/learn">Learn</a> / <a href="/learn/facts">Facts</a> / One at a time</p>
+    <Crumbs trail={[['Learn', '/learn'], ['Facts', '/learn/facts'], ['A fact at a time', null]]} />
     <h1>A fact at a time</h1>
     <p class="lead">Each one names its source and says whether it was measured, worked out from measurements, or comes from a model. Press the button for another.</p>
   </header>

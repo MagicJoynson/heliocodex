@@ -1,5 +1,5 @@
 ---
-// Every world that has a page on the site, as one table that can be narrowed and re-ordered: by kind, by what it
+import Crumbs from '../../components/Crumbs.astro';// Every world that has a page on the site, as one table that can be narrowed and re-ordered: by kind, by what it
 // orbits, by size, distance from the Sun or the year it was found. Figures are the same measured ones the world pages
 // use (JPL radii and orbits, discovery years). The page works without script as a full list in size order; script
 // adds the controls, which only hide and re-order rows and store nothing.
@@ -55,6 +55,7 @@ const orbitOptions = orbitIds.map((id) => [id, id === 'sun' ? 'The Sun' : tidy(n
 ---
 <Reading title="Every world, by the numbers" path="/worlds/catalogue" description="Every planet, moon, dwarf planet, asteroid and comet with a page on Heliocodex in one table: filter by kind, by what it orbits, and sort by size, distance or year of discovery.">
   <header class="cat-head">
+    <Crumbs trail={[['Solar System', '/worlds'], ['Catalogue of worlds', null]]} />
     <h1>Every world, by the numbers</h1>
     <p class="lead">All the planets, moons, dwarf planets, asteroids and comets that have a page here, in one list. Narrow it by kind or by what it goes round, and order it by size, distance from the Sun or the year it was found. <a href="/worlds">The Solar System by distance</a> shows the same worlds laid out in space.</p>
   </header>
@@ -181,7 +182,7 @@ const orbitOptions = orbitIds.map((id) => [id, id === 'sun' ? 'The Sun' : tidy(n
   .c input { width: 20px; height: 20px; accent-color: var(--accent); }
   .reset { font: 400 1rem/1 var(--r-serif); letter-spacing: 0; text-transform: none; color: var(--accent); background: none; border: 0; border-bottom: 1px solid rgba(255,179,71,.5); padding: 12px 0 6px; cursor: pointer; min-height: 44px; }
   .cat-count { font: 400 .8125rem/1.4 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); margin: 14px 0 6px; }
-  .cat-wrap { overflow-x: auto; }
+  .cat-wrap { overflow-x: auto; position: relative; }
   .cat { width: 100%; border-collapse: collapse; font: 400 1rem/1.35 var(--r-serif); }
   .cat th, .cat td { text-align: left; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
   .cat thead th { font: 400 .8125rem/1.3 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }

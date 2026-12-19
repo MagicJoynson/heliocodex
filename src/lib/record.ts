@@ -27,7 +27,7 @@ export function sheet(cells: Cell[]): string {
 
 /** The top of a record: where it sits, its name and kind on one line, and one sentence. */
 export function head(o: { crumbs: [string, string][]; name: string; kind: string; lead?: string; badge?: string }): string {
-  return `<header class="rec-head"><p class="rec-crumbs">${o.crumbs.map(([t, h]) => `<a href="${h}">${esc(t)}</a>`).join(' <span aria-hidden="true">/</span> ')}</p>
+  return `<header class="rec-head"><nav class="crumbs" aria-label="Breadcrumb"><ol>${[...o.crumbs.map(([t, h]) => `<li><a href="${h}">${esc(t)}</a><span class="sep" aria-hidden="true">/</span></li>`), `<li><span aria-current="page">${esc(o.name)}</span></li>`].join('')}</ol></nav>
   <div class="rec-title"><h1>${esc(o.name)}</h1><p class="rec-kind">${esc(o.kind)}</p>${o.badge ? `<p class="rec-badge">${o.badge}</p>` : ''}</div>
   ${o.lead ? `<p class="rec-lead">${o.lead}</p>` : ''}</header>`;
 }

@@ -1,5 +1,5 @@
 ---
-import PlanetSheet from '../components/PlanetSheet.astro';
+import Crumbs from '../components/Crumbs.astro';import PlanetSheet from '../components/PlanetSheet.astro';
 import WorldGlance from '../components/WorldGlance.astro';
 import { moonCount } from '../data/moon-counts';
 import '@fontsource/bodoni-moda/400.css';
@@ -27,6 +27,7 @@ const rows: [string, string][] = [
 <World world="venus" title="Venus" description="Fall through the acid clouds of Venus to its surface. Real NASA data and Magellan radar imagery." readout="Altitude">
   <section class="beat" data-p="0">
     <div class="copy">
+      <Crumbs trail={[['Solar System', '/worlds'], ['Venus', null]]} />
       <p class="kicker">Second planet · 0.72 au from the Sun</p>
       <h1>Venus</h1>
       <p class="lead">Nearly the same size as Earth, and the hottest planet there is. Almost everything we know about the ground comes from machines that lasted a couple of hours.</p>

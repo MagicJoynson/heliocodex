@@ -266,7 +266,7 @@ export function starPage(star: PageStar): { html: string; title: string; descrip
     { key: 'seen', label: 'Seen from the Earth', value: star.appMag.toFixed(2).replace('-', '−'), unit: 'magnitude', note: sight },
     ...(spect ? [{ key: 'type', label: 'Spectral type', value: esc(spect), note: colour ? `${colour.charAt(0).toUpperCase()}${colour.slice(1)}.` : undefined } as Cell] : []),
   ];
-  const crumbs: [string, string][] = [['Sky', '/sky'], ['Stars', '/stars'], ...(star.constellation ? [[star.constellation, `/stars/in/${slugOf(star.constellation)}`] as [string, string]] : [])];
+  const crumbs: [string, string][] = [['Tonight’s sky', '/sky'], ['Stars', '/stars'], ...(star.constellation ? [[star.constellation, `/stars/in/${slugOf(star.constellation)}`] as [string, string]] : [])];
   const html = [
     head({ crumbs, name: star.name, kind: colour ? `${colour.charAt(0).toUpperCase()}${colour.slice(1)}` : 'A star', lead: `${stage}${mate ? ` It is listed as a companion of ${mate}, right beside it in the sky.` : ''}`.trim() || undefined }),
     byEye ? '<p class="rec-now" data-now-top></p>' : '',

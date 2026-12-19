@@ -1,4 +1,5 @@
 ---
+import Crumbs from '../../components/Crumbs.astro';
 // Sky events: the planet events worth planning for over the next two years, month by month. Worked out when the
 // site is built, from the same sums as the sky map and Sky this week (src/lib/sky/calendar.ts); nothing is fetched
 // and nothing is stored. The page hides what has already passed when it loads.
@@ -28,7 +29,7 @@ const built = start.toISOString();
 ---
 <Reading title="Sky events" path="/sky/events" description="Planet oppositions, greatest elongations, close pairings, eclipses and the Moon's nearest and farthest points over the next two years, worked out from real orbits and checked against NASA/JPL Horizons.">
   <header class="reading-head">
-    <p class="label"><a href="/sky">The sky tonight</a> · <a href="/sky/week">This week</a> · Two years ahead</p>
+    <Crumbs trail={[['Tonight’s sky', '/sky'], ['This week', '/sky/week'], ['Two years ahead', null]]} />
     <h1>Sky events</h1>
     <p class="lead">The moments worth planning a night around over the next two years: planets at their best, pairs that pass close, eclipses, and the Moon at its nearest and farthest.</p>
     <p class="ev-how">Whether you can see an event depends on where you stand: <a href="/sky">the sky map</a> and <a href="/sky/week">Sky this week</a> show your own sky.</p>

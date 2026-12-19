@@ -1,4 +1,5 @@
 ---
+import Crumbs from '../../components/Crumbs.astro';
 // Sky this week: what happens in the sky over the next seven days, for the visitor's place. Worked out in the
 // page from the same sums as the sky map (src/lib/sky/week.ts), so nothing is fetched and nothing is stored beyond
 // the place the visitor already chose on the sky map. The tables of meteor showers and eclipses are written here, with their sources.
@@ -16,7 +17,7 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
 ---
 <Reading title="Sky this week" path="/sky/week" description="What to look for in the sky over the next seven days from where you are: Moon phases, planets, close pairings, meteor showers and the times the Sun and Moon rise and set. Worked out from real orbits.">
   <header class="reading-head">
-    <p class="label"><a href="/sky">The sky tonight</a> · Seven days ahead</p>
+    <Crumbs trail={[['Tonight’s sky', '/sky'], ['Seven days ahead', null]]} />
     <h1>Sky this week</h1>
     <p class="lead" id="wk-lead">The Moon, the planets and anything else worth stepping outside for, worked out for your place and for the seven days from now.</p>
     <p class="more-events">Looking further ahead? <a href="/sky/events">Sky events</a> lists the next two years: oppositions, close pairings and the Moon's nearest and farthest.</p>

@@ -1,5 +1,5 @@
 ---
-import PlanetSheet from '../components/PlanetSheet.astro';
+import Crumbs from '../components/Crumbs.astro';import PlanetSheet from '../components/PlanetSheet.astro';
 import WorldGlance from '../components/WorldGlance.astro';
 import { MOONS_AS_OF_TEXT, moonCount } from '../data/moon-counts';
 import '@fontsource/bevan';
@@ -24,6 +24,7 @@ const rows: [string, string][] = [
 <World world="jupiter" title="Jupiter" description="Fall into the clouds of Jupiter. Real NASA data and Juno photographs." readout="Pressure">
   <section class="beat" data-p="0">
     <div class="copy">
+      <Crumbs trail={[['Solar System', '/worlds'], ['Jupiter', null]]} />
       <p class="kicker">Fifth planet · 5.2 au from the Sun</p>
       <h1>Jupiter</h1>
       <p class="lead">More than twice as heavy as everything else that orbits the Sun, put together. There is no ground to land on, so this time you will fall into the sky.</p>

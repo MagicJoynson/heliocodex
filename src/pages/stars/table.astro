@@ -1,4 +1,5 @@
 ---
+import Crumbs from '../../components/Crumbs.astro';
 // Every star that has a page on the site, as one table that can be narrowed and re-ordered: by constellation, by kind
 // of star, by distance and by how bright it looks. The figures come from the same star file (HYG, from Hipparcos) and
 // the same readings the star pages use. Script adds the controls, which only hide and re-order rows and store nothing;
@@ -18,7 +19,7 @@ const lum = (l: number) => (l >= 100 ? Math.round(l).toLocaleString('en-GB') : l
 ---
 <Reading title="Every star, by the numbers" path="/stars/table" description={`${stars.length.toLocaleString('en-GB')} stars with a page on Heliocodex in one table: filter by constellation, kind of star, distance and brightness, and sort by how bright, how near or how luminous.`}>
   <header class="cat-head">
-    <p class="label"><a href="/stars">Meet a star</a> · Every star in a table</p>
+    <Crumbs trail={[['Stars', '/stars'], ['Star table', null]]} />
     <h1>Every star, by the numbers</h1>
     <p class="lead">All {stars.length.toLocaleString('en-GB')} stars that have a page here, in one list. Narrow it by constellation, kind of star, distance or brightness, and order it by how bright it looks, how near it is or how much visible light it gives out.</p>
   </header>

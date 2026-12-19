@@ -1,9 +1,7 @@
 /* The record layout: one for every object. Head, then picture beside the data sheet, then the story. */
+@import './crumbs.css';
 .rec { --rec-col: 1fr; }
 .rec-head { margin: 0 0 clamp(18px, 2.6vw, 28px); }
-.rec-crumbs { font: 400 .8rem/1.4 var(--r-mono, monospace); letter-spacing: .06em; color: var(--ink-soft); margin: 0 0 .5rem; }
-.rec-crumbs a { color: var(--ink-soft); }
-.rec-crumbs span { margin: 0 .35rem; color: var(--ink-faint); }
 .rec-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem 1.1rem; }
 .rec-title h1 { font: 300 clamp(2.2rem, 4.6vw, 3.6rem)/1.05 var(--r-serif); margin: 0; letter-spacing: -.01em; }
 .rec-kind { font: 400 clamp(1.05rem, 1rem + .3vw, 1.25rem)/1.3 var(--r-serif); color: var(--accent); margin: 0; }

@@ -1,5 +1,5 @@
 ---
-import PlanetSheet from '../components/PlanetSheet.astro';
+import Crumbs from '../components/Crumbs.astro';import PlanetSheet from '../components/PlanetSheet.astro';
 import WorldGlance from '../components/WorldGlance.astro';
 import { MOONS_AS_OF_TEXT, moonCount } from '../data/moon-counts';
 import '@fontsource/italiana';
@@ -25,6 +25,7 @@ const rows: [string, string][] = [
 <World world="saturn" title="Saturn" description="Fall into the haze of Saturn and look up at the rings. Real NASA data and Cassini images." readout="Pressure">
   <section class="beat" data-p="0">
     <div class="copy">
+      <Crumbs trail={[['Solar System', '/worlds'], ['Saturn', null]]} />
       <p class="kicker">Sixth planet · 9.5 au from the Sun</p>
       <h1>Saturn</h1>
       <p class="lead">Nine times as wide as Earth and so light for its size that it would float, given a big enough bath. Fall towards it and the rings stop being a picture and become a roof.</p>

@@ -1,4 +1,5 @@
 ---
+import Crumbs from '../../components/Crumbs.astro';
 // The Solar System plates: the planets and dwarf planets on their real paths round the Sun, seen
 // from above the plane of the planets. Three drawings, because no one scale holds them all.
 import Reading from '../../layouts/Reading.astro';
@@ -40,7 +41,7 @@ const data = {
 ---
 <Reading title="The Solar System from above · Atlas" path="/atlas/solar-system" description="A chart of the eight planets and nine dwarf planets on their real orbits round the Sun, drawn to scale from above, with where each one is today.">
   <header class="reading-head">
-    <p class="label">Atlas · The Solar System</p>
+    <Crumbs trail={[['The Atlas', '/atlas'], ['The Solar System', null]]} />
     <h1>{spec.title}</h1>
     <p class="lead">{spec.lead}</p>
   </header>

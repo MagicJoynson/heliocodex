@@ -1,4 +1,5 @@
 ---
+import Onward from '../../components/Onward.astro';import Crumbs from '../../components/Crumbs.astro';
 import Reading from '../../layouts/Reading.astro';
 import { allFacts } from '../../lib/v2/margin/content';
 
@@ -13,7 +14,7 @@ const basisNote = { measured: '', 'worked-out': 'Worked out', theory: 'From a mo
 ---
 <Reading title="Facts" path="/learn/facts" description={`${facts.length} short facts about the Sun, planets, moons and beyond, each with its source.`}>
   <header class="reading-head">
-    <p class="label"><a href="/learn">Learn</a> / Facts</p>
+    <Crumbs trail={[['Learn', '/learn'], ['Facts', null]]} />
     <h1>Small facts</h1>
     <p class="lead">{facts.length} things worth knowing, each with a link to where it comes from. Most were measured. Where a figure was worked out by arithmetic, or comes from a model that nobody can check directly, it says so. Or <a href="/learn/facts/random">take them one at a time</a>.</p>
   </header>
@@ -33,6 +34,7 @@ const basisNote = { measured: '', 'worked-out': 'Worked out', theory: 'From a mo
       </ul>
     </section>
   ))}
+  <Onward links={[['The lessons', '/learn', 'Each fact belongs to a lesson that explains it'], ['The glossary', '/glossary', 'Plain meanings for the words used in them'], ['The sky this week', '/sky/week', 'Go and look at something']]} />
 </Reading>
 
 <style>

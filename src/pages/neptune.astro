@@ -1,5 +1,5 @@
 ---
-import PlanetSheet from '../components/PlanetSheet.astro';
+import Crumbs from '../components/Crumbs.astro';import PlanetSheet from '../components/PlanetSheet.astro';
 import WorldGlance from '../components/WorldGlance.astro';
 import { MOONS_AS_OF_TEXT, moonCount } from '../data/moon-counts';
 import '@fontsource-variable/big-shoulders-display/wght';
@@ -26,6 +26,7 @@ const rows: [string, string][] = [
 <World world="neptune" title="Neptune" description="Fall into the deep blue of Neptune and come out above streaks of high cloud. Real NASA data and Voyager 2 images." readout="Pressure">
   <section class="beat" data-p="0">
     <div class="copy">
+      <Crumbs trail={[['Solar System', '/worlds'], ['Neptune', null]]} />
       <p class="kicker">Eighth planet · 30 au from the Sun</p>
       <h1>Neptune</h1>
       <p class="lead">The farthest planet, thirty times as far from the Sun as we are, and the windiest. Fall in and you will come out above the clouds at 29° north, the same latitude where Voyager 2 photographed long white streaks throwing shadows on the cloud below.</p>

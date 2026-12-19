@@ -1,4 +1,5 @@
 ---
+import Crumbs from '../../../components/Crumbs.astro';
 import Reading from '../../../layouts/Reading.astro';
 import { allLessons } from '../../../lib/v2/margin/content';
 import { STORY_LESSONS } from '../../../lib/learn/stories';
@@ -24,7 +25,7 @@ const others = PACKS.filter((p) => p.id !== pack.id);
 <Reading title={pack.name} path={`/learn/packs/${pack.id}`} description={pack.blurb}>
   <header class="reading-head pack-head">
     <div>
-      <p class="label"><a href="/learn">Learn</a> / Lesson packs</p>
+      <Crumbs trail={[['Learn', '/learn'], ['Lesson packs', '/learn#routes-h'], [pack.name, null]]} />
       <h1>{pack.name}</h1>
       <p class="lead">{pack.blurb}</p>
       <p class="count">{ids.length} lessons in {stages.length} parts. {deeper === ids.length ? 'Every one' : `${deeper} of them`} can be read again at a deeper level.</p>

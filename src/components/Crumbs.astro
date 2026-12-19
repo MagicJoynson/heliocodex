@@ -1,0 +1,14 @@
+---
+// The one trail for every page below the top level: where this page sits, in the same place and style everywhere.
+// Ancestors are links; the last item is the page itself and is not a link. src/lib/record.ts builds the same markup for records.
+import '../styles/crumbs.css';
+interface Props { trail: [string, string | null][]; }
+const { trail } = Astro.props;
+---
+<nav class="crumbs" aria-label="Breadcrumb">
+  <ol>
+    {trail.map(([name, href], i) => (
+      <li>{href ? <a href={href}>{name}</a> : i === trail.length - 1 ? <span aria-current="page">{name}</span> : <span>{name}</span>}{i < trail.length - 1 && <span class="sep" aria-hidden="true">/</span>}</li>
+    ))}
+  </ol>
+</nav>
