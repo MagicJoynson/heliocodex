@@ -314,7 +314,7 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
       lines.push(`It is ${nf(k.au! * 149.5978707, k.au! < 1 ? 1 : 0)} million km from the Earth at this moment, and its light takes ${nf(k.au! * 8.3168, k.au! < 3 ? 1 : 0)} minutes to arrive.`);
       if (k.id === 'uranus' || k.id === 'neptune') lines.push('It is too faint to see without binoculars or a telescope.');
     } else if (k.kind === 'moon') {
-      lines.push(`${nf(k.lit! * 100)} per cent of its face is lit. It is ${nf(Math.round(k.km! / 100) * 100)} km from you.`);
+      lines.push(`${nf(k.lit! * 100)} per cent of its face is lit at this moment. It is ${nf(Math.round(k.km! / 100) * 100)} km from you.`);
     } else lines.push('Never look straight at the Sun.');
     for (const l of lines) parts.push(el('p', l, 'sky-card-text'));
     const go = document.createElement('p'); go.className = 'sky-card-links';
@@ -335,7 +335,7 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
     if (sun.altDeg > 0) out.push(`The Sun is up, ${whereabouts(sun)}, so the stars are hidden by daylight. The picture shows what is behind the blue. Choose "Tonight" to see the sky after dark.`);
     const eye = PLANETS.filter((id) => id !== 'uranus' && id !== 'neptune').map((id) => ({ id, ...toSky(planetFromEarth(id, m.T).dir, m) })).filter((k) => k.altDeg > 3);
     out.push(eye.length ? `Planets you can see by eye: ${eye.map((k) => `${PLANET_NAMES[k.id]}, ${whereabouts(k)}`).join('; ')}.` : 'No planet bright enough to see by eye is above the horizon at this moment.');
-    out.push(moon.altDeg > 0 ? `The Moon is up, ${whereabouts(moon)}, with ${nf(moon.lit * 100)} per cent of its face lit.` : 'The Moon is below the horizon.');
+    out.push(moon.altDeg > 0 ? `The Moon is up, ${whereabouts(moon)}, with ${nf(moon.lit * 100)} per cent of its face lit at this moment.` : 'The Moon is below the horizon.');
     out.push('Turn the picture, or choose "Whole sky", and touch anything bright to find out what it is.');
     list.replaceChildren(...out.map((t) => el('p', t)));
     ring(m, sun, moon);

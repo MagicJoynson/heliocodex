@@ -42,7 +42,7 @@ const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) =
     const pct = Math.round(t.moon.lit * 100);
     text('tn-moon', t.moon.name);
     const sky = t.moon.up ? `${t.now ? 'up now' : 'up at dusk'}${t.moon.sets ? `, sets ${at(t.moon.sets)}` : ''}` : t.moon.rises ? `rises ${at(t.moon.rises)}` : 'below the horizon';
-    text('tn-moon-sub', `${pct} per cent lit, ${sky}`);
+    text('tn-moon-sub', `${pct} per cent lit ${t.now ? 'now' : 'at dusk'}, ${sky}`);
     if (t.noDark) { text('tn-planets', 'It does not get fully dark here tonight'); text('tn-planets-sub', 'The Sun stays too close to the horizon'); }
     else if (t.planets.length) {
       text('tn-planets', `${list(t.planets.map((k) => k.name))} ${t.planets.length > 1 ? 'are' : 'is'} up ${t.now ? 'now' : `from about ${at(t.at)}`}`);
