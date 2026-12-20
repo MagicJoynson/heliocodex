@@ -78,6 +78,9 @@ const orbitR = Object.entries(facts.planets as unknown as Record<string, { eleme
     const plates = Array.from(root.querySelectorAll<HTMLElement>('.zp'));
     const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role=tab]'));
     const q = (id: string) => document.getElementById(id)!;
+    const fit = () => root.style.setProperty('--room', `${(root.querySelector('.zoom-text') as HTMLElement).offsetTop}px`);
+    fit();
+    new ResizeObserver(fit).observe(root.querySelector('.zoom-text')!);
     const panel = q('zoom-panel');
     const set = (n: number, focus = false) => {
       plates.forEach((el, i) => { el.dataset.state = i === n ? 'now' : i < n ? 'past' : 'next'; });
@@ -149,12 +152,14 @@ const orbitR = Object.entries(facts.planets as unknown as Record<string, { eleme
   @media (min-width: 761px) and (max-width: 1180px) { .zp { --cx: 79%; } .zp-orbits { --cx: 79%; } .zd { width: min(36vw, 56svh); } .zp-orbits svg { width: min(50vw, 60svh); height: min(50vw, 60svh); } .zoom-lede { max-width: 24rem; } }
   @media (prefers-reduced-motion: reduce) { .zp, .zp[data-state=now] { transition: none; } }
   @media (max-width: 760px) {
-    .zoom { height: max(560px, calc(100svh - var(--header-h, 56px) - 120px)); }
-    .zp { --cy: 21%; }
-    .zd { width: min(50vw, 24svh); }
-    .zp-orbits svg { width: 52vw; height: 52vw; }
+    /* the text sits at the bottom in the flow and the picture takes whatever room is left above it (--room is set from the text's top edge), so the two cannot overlap at any phone size */
+    .zoom { height: auto; min-height: max(560px, calc(100svh - var(--header-h, 56px) - 120px)); padding-top: 120px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; }
+    .zp { --cy: calc(var(--room, 200px) / 2); }
+    .zd { width: min(50vw, 200px, calc(var(--room, 200px) - 28px)); }
+    .zp-orbits svg { width: min(52vw, 200px, calc(var(--room, 200px) - 28px)); height: min(52vw, 200px, calc(var(--room, 200px) - 28px)); }
     .zoom-shade { background: linear-gradient(0deg, rgba(7,8,13,.95) 0%, rgba(7,8,13,.78) 45%, rgba(7,8,13,0) 70%); }
-    .zoom-text { top: auto; bottom: 84px; translate: none; }
+    .zoom-text { position: relative; top: auto; left: auto; right: auto; translate: none; padding: 0 var(--edge) 1rem; }
+    .zoom-foot { position: relative; }
     .zoom h1 { font-size: 1.95rem; max-width: none; }
     .zoom-lede { font-size: 1rem; margin-top: .7rem; }
     .zoom-cta { margin-top: 1rem; }
