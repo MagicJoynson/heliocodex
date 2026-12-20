@@ -4780,7 +4780,7 @@ export const DEEP_SKY: DeepSky[] = [
         paras: [
           'The middle of the nebula is a rectangle with sharp edges. Around it run faint, wispy extensions that look like two overlapping ovals centred on the rectangle’s short axis.',
           'The star that made it is still there, at photographic magnitude 16.5. Estimates of its mass run from 0.6 to 0.9 times the Sun’s, and of its temperature from below 100,000 to above 170,000 kelvin.',
-          'Nobody can yet say how that star threw off its gas in this shape. The two best ideas are two rings sharing one axis, or a distorted pair of such rings on the surface of a cone. Both have some trouble matching the brightness and the velocities, and the cone idea does slightly better.',
+          'How the star blew off its gas into this shape is not yet known. Two explanations are on the table: a pair of rings that share an axis, or a lopsided version of those rings lying on a cone. Neither fits the measured brightness and gas speeds perfectly, though the cone fits a little better.',
         ],
       },
       {
@@ -4796,7 +4796,7 @@ export const DEEP_SKY: DeepSky[] = [
       caption: '<b>A photograph.</b> Messier 76, from a ground-based telescope, reduced in size. Credit: N.A.Sharp/NOIRLab/NSF/AURA. CC BY 4.0.',
     },
     unknown: ['Both its distance and its size are very uncertain: about 2,500 light years away and about 0.7 light years across, and neither figure is firm.',
-      'Nobody can yet say how the central star threw off its gas in this shape. Two ideas are in play: two rings sharing one axis, or a distorted pair of rings on the surface of a cone. Both have some trouble matching the brightness and the velocities, and the cone idea does slightly better.'],
+      'It is still unclear how the central star shaped the gas it shed. The candidates are a pair of rings sharing an axis, or a warped pair of rings on a cone. Neither matches the measured brightness and speeds exactly, and the cone matches slightly better.'],
     lessons: ['nebulae-and-star-birth', 'how-stars-live-and-die'],
     sources: [
       { label: 'NOIRLab, image noao-m76-kpno-0-9-meter: M76', url: 'https://noirlab.edu/public/images/noao-m76-kpno-0-9-meter/' },
