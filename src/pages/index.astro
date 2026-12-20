@@ -232,12 +232,13 @@ const ways: { name: string; text: string; href: string }[] = [
   .lkf .lk { flex: 1; min-height: clamp(210px, 20vw, 290px); }
   .lk img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
   .lk::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(7,8,13,.94) 0%, rgba(7,8,13,.35) 40%, rgba(7,8,13,0) 62%); }
-  .lk-t { position: absolute; z-index: 2; left: 18px; right: 14px; bottom: 14px; display: grid; gap: .25rem; }
+  .lk-t { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 34px 14px 16px 18px; display: grid; gap: .25rem; background: linear-gradient(0deg, rgba(7,8,13,.94) 0%, rgba(7,8,13,.88) 62%, rgba(7,8,13,0) 100%); }
   .lk-k { font: 400 .8125rem/1.35 var(--mono); letter-spacing: .04em; color: #ffd9a0; }
   .lk b { font: 350 1.6rem/1.12 'Fraunces Variable', Georgia, serif; }
   .lk-l { font: 400 .98rem/1.45 var(--serif); color: #e6e0d4; max-width: 32rem; }
   .lk:hover img, .lk:focus-visible img { transform: scale(1.03); }
   .lk:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+  @media (min-width: 761px) and (max-width: 1100px) { .lkf .lk { min-height: 340px; } }
   @media (max-width: 760px) {
     .look-grid { grid-template-columns: minmax(0, 1fr); }
     .lkf:first-child { grid-row: auto; }

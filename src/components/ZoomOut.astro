@@ -113,6 +113,8 @@ const orbitR = Object.entries(facts.planets as unknown as Record<string, { eleme
   .zp-photo img { width: 100%; height: 100%; object-fit: cover; }
   .zp-orbits svg { position: absolute; left: var(--cx); top: var(--cy); translate: -50% -50%; width: min(58vw, 64svh); height: min(58vw, 64svh); }
   @media (min-width: 761px) { .zp { --cx: 72%; } .zp-photo { --cx: 50%; } .zp-orbits { --cx: 74%; } }
+  /* between a phone and a wide laptop the headline column and the picture share the width, so the picture is smaller and further right */
+  @media (min-width: 761px) and (max-width: 1180px) { .zp { --cx: 79%; } .zp-orbits { --cx: 79%; } .zd { width: min(36vw, 56svh); } .zp-orbits svg { width: min(50vw, 60svh); height: min(50vw, 60svh); } .zoom-lede { max-width: 24rem; } }
   .zoom-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(7,8,13,.88) 0%, rgba(7,8,13,.62) 38%, rgba(7,8,13,0) 66%), linear-gradient(0deg, rgba(7,8,13,.9) 0%, rgba(7,8,13,0) 30%); }
   .zoom-text { position: absolute; z-index: 2; left: 0; right: 0; top: 50%; translate: 0 -54%; padding: 0 var(--edge); }
   .zoom-step { margin: 0 0 1rem; font: 400 .8125rem/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
