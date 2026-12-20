@@ -64,7 +64,7 @@ const orbitR = Object.entries(facts.planets as unknown as Record<string, { eleme
       {plates.map((p, i) => <button type="button" role="tab" id={`zoom-tab-${i}`} aria-controls="zoom-panel" aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-i={i}><span>{p.name}</span></button>)}
     </div>
     <div class="zoom-pager" aria-label="Step through the pictures">
-      <button type="button" class="zp-prev" id="zp-prev" aria-label="Previous step" disabled><span aria-hidden="true">‹</span> Back</button>
+      <button type="button" class="zp-prev" id="zp-prev" aria-label="Back to the previous step" disabled><span aria-hidden="true">‹</span> Back</button>
       <span class="zp-bars" aria-hidden="true">{plates.map((_, i) => <i data-on={i === 0 ? 'true' : 'false'}></i>)}</span>
       <button type="button" class="zp-next" id="zp-next" aria-label="Next step">Next <span aria-hidden="true">›</span></button>
     </div>
