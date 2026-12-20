@@ -264,7 +264,7 @@ We don't make any decisions about you by automated means alone, and we don't use
 
 ## 16. Children
 
-Heliocodex is an educational site, and many of the people who use it will be children. It is built to need nothing from them. There are no accounts, no ads, no tracking across other sites, no profiling and no way to talk to other visitors, and nothing a child types into the sky map or the birthday-star finder leaves their device. We have kept the ICO's Age-Appropriate Design Code (the "Children's code") in mind in building it: we collect as little as we can, we don't profile anyone and we don't use nudges to keep people on the site.
+Heliocodex is an educational site, and many of the people who use it will be children. It is built to need nothing from them. There are no accounts, no adverts of our own (a YouTube video may show its own, and plays only if a visitor presses Play), no tracking across other sites, no profiling and no way to talk to other visitors, and nothing a child types into the sky map or the birthday-star finder leaves their device. We have kept the ICO's Age-Appropriate Design Code (the "Children's code") in mind in building it: we collect as little as we can, we don't profile anyone and we don't use nudges to keep people on the site.
 
 If you are under 13, please ask a parent or carer before you email us. If you're a parent or carer and believe a child has sent us personal data, email us and we'll delete it. We never knowingly ask children for personal data.
 
