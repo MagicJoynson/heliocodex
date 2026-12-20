@@ -132,6 +132,8 @@ const orbitR = Object.entries(facts.planets as unknown as Record<string, { eleme
   .zoom-steps button:hover { color: #fff; }
   .zoom-steps button[aria-selected=true] { color: #f4efe4; border-top-color: var(--accent); }
   .zoom-steps button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+  /* between a phone and a wide laptop the headline column and the picture share the width, so the picture is smaller and further right */
+  @media (min-width: 761px) and (max-width: 1180px) { .zp { --cx: 79%; } .zp-orbits { --cx: 79%; } .zd { width: min(36vw, 56svh); } .zp-orbits svg { width: min(50vw, 60svh); height: min(50vw, 60svh); } .zoom-lede { max-width: 24rem; } }
   @media (prefers-reduced-motion: reduce) { .zp, .zp[data-state=now] { transition: none; } }
   @media (max-width: 760px) {
     .zoom { height: max(560px, calc(100svh - var(--header-h, 56px) - 120px)); }

@@ -284,7 +284,7 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
       /* the first screen: words that cross a bright planet keep a soft dark edge so they stay readable */
       .beat[data-p="0"] .copy .lead { text-shadow: 0 0 14px rgba(0,0,0,.85), 0 1px 3px rgba(0,0,0,.9); }
       .beat[data-p="0"] .copy .kicker { display: inline-block; width: max-content; padding: .35em .6em; margin-left: -.6em; border-radius: 3px; background: rgba(5,6,9,.66); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-      :root { --pad: max(clamp(16px, 4vw, 88px), calc((100vw - 1180px) / 2 + clamp(16px, 4vw, 48px))); }
+      :root { --page: clamp(1180px, 80vw, 1760px); --pad: max(clamp(16px, 4vw, 88px), calc((100vw - var(--page)) / 2 + clamp(16px, 4vw, 48px))); }
       * { box-sizing: border-box; }
       html { background: var(--night); }
       body { margin: 0; color: var(--ink); font: 400 clamp(1.02rem, 0.96rem + 0.3vw, 1.2rem)/1.62 var(--text); -webkit-font-smoothing: antialiased; }
@@ -306,7 +306,7 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
       #shade { position: fixed; inset: 0; z-index: 2; pointer-events: none; background: var(--shade); }
       #topfade { position: fixed; z-index: 9; left: 0; right: 0; top: 0; height: 96px; pointer-events: none; background: linear-gradient(to bottom, var(--night-a), transparent); }
       #arrive { position: fixed; inset: 0; z-index: 50; background: #000; opacity: 0; pointer-events: none; transition: opacity 1.4s ease; }
-      .top { position: fixed; z-index: 10; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 16px; height: 56px; padding: 0 max(clamp(16px, 4vw, 48px), calc((100% - 1180px) / 2 + clamp(16px, 4vw, 48px))); background: rgba(7,8,13,.9); backdrop-filter: blur(6px); border-bottom: 1px solid rgba(236,231,220,.14); }
+      .top { position: fixed; z-index: 10; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 16px; height: 56px; padding: 0 max(clamp(16px, 4vw, 48px), calc((100% - var(--page)) / 2 + clamp(16px, 4vw, 48px))); background: rgba(7,8,13,.9); backdrop-filter: blur(6px); border-bottom: 1px solid rgba(236,231,220,.14); }
             .top .find { --hd-h: 56px; }
       .top a { color: var(--ink); text-decoration: none; }
       .wnav { display: flex; gap: clamp(12px, 1.6vw, 22px); }
@@ -325,7 +325,7 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
       .wmenu[hidden] { display: none; }
       .top .mark img { display: block; height: 28px; width: auto; }
       .more { position: relative; z-index: 5; background: var(--night, #0b0b0c); color: var(--ink, #ece7dc); font-family: 'Spectral', Georgia, serif; border-top: 1px solid color-mix(in srgb, var(--ink, #ece7dc) 12%, transparent); }
-      .more-in { max-width: 1180px; margin: 0 auto; padding: clamp(48px, 7vw, 88px) clamp(16px, 4vw, 48px); }
+      .more-in { max-width: var(--page); margin: 0 auto; padding: clamp(48px, 7vw, 88px) clamp(16px, 4vw, 48px); }
       .more h2::before, .more h2::after { display: none !important; }
       .more h2 { font: 300 clamp(1.8rem, 3vw, 2.6rem)/1.1 'Spectral', Georgia, serif; letter-spacing: -.015em; margin: 0 0 1.4rem; color: var(--ink, #ece7dc); }
       /* page-level h2 rules (Saturn's spacing, Mercury's and Neptune's capitals) must not reach this panel */
@@ -334,7 +334,7 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
       .more { border-top: 0; }
       .more::before { content: ''; position: absolute; left: 0; right: 0; top: -90px; height: 90px; pointer-events: none; background: linear-gradient(to bottom, transparent, var(--night, #0b0b0c)); }
       /* the footer lines up with the panel above it and takes the same colour, so there is no step between them */
-      .site-footer { background: var(--night, #08080a) !important; padding-inline: max(clamp(16px, 4vw, 48px), calc((100% - 1180px) / 2 + clamp(16px, 4vw, 48px))) !important; }
+      .site-footer { background: var(--night, #08080a) !important; padding-inline: max(clamp(16px, 4vw, 48px), calc((100% - var(--page)) / 2 + clamp(16px, 4vw, 48px))) !important; }
       .more-go { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; font: 400 1.05rem/1.2 'Spectral', Georgia, serif; letter-spacing: 0; text-transform: none; }
       .more-btn { padding: 13px 22px; font-weight: 500; border-radius: 999px; background: var(--accent, #e9c48a); color: #160f05 !important; text-decoration: none; }
       .more-btn:hover { background: color-mix(in srgb, var(--accent, #e9c48a) 78%, #fff); }
