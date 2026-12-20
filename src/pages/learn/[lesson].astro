@@ -28,6 +28,11 @@ const levels = await Promise.all(lesson.levels.map(async (entry) => ({ id: level
 // a two-column table of facts has an empty header row: give each header a name that only a screen reader hears
 let hdr = false;
 const htmlOf = (l: { entry: { rendered?: { html: string } } }) => (l.entry.rendered?.html ?? '').replace(/<th><\/th>/g, () => `<th><span class="vh">${(hdr = !hdr) ? 'Item' : 'Detail'}</span></th>`);
+// the bold lead-ins of the first look ("Try it with a torch.") become the lesson's signposts
+const parts: { id: string; name: string }[] = [];
+const signed = (html: string) => html.replace(/<p><strong>([^<]{3,70}?)\.?<\/strong>/g, (m, name) => { const id = `part-${parts.length + 1}`; parts.push({ id, name: name.trim() }); return `<p id="${id}"><strong>${name}</strong>`; });
+const firstLevel = levels.find((l) => l.id === 'first-look');
+const firstHtml = firstLevel ? signed(htmlOf(firstLevel)) : '';
 const hasEquations = levels.some((l) => l.entry.rendered?.html.includes('class="katex'));
 const words = lesson.data.terms.map((id) => terms.find((t) => t.id === id)!);
 const worthKnowing = facts.filter((f) => f.about.includes(lesson.id)).slice(0, 5);
@@ -71,6 +76,12 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
           </li>
         ))}
       </ol>
+      {parts.length >= 3 && (
+        <details class="signposts">
+          <summary>In this first look</summary>
+          <ol>{parts.map((x) => <li><a href={`#${x.id}`}>{x.name}</a></li>)}</ol>
+        </details>
+      )}
     </div>
     {pic && (
       <figure class="op-pic">
@@ -88,7 +99,7 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
         <h2>{LEVEL_NAMES[l.id].name}</h2>
         <p class="note">{LEVEL_NAMES[l.id].reader}</p>
       </div>
-      <div class="prose" set:html={htmlOf(l)}></div>
+      <div class="prose" set:html={l.id === 'first-look' ? firstHtml : htmlOf(l)}></div>
     </section>
     {l.id === 'first-look' && lesson.data.questions && <EndQuestions questions={lesson.data.questions} />}
     </>
@@ -221,6 +232,11 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
   .opener h1 { font: 300 clamp(2.3rem, 5vw, 4rem)/1.04 var(--r-serif); letter-spacing: -.02em; margin: 0 0 1.1rem; text-wrap: balance; }
   .opener .lead { font: 300 clamp(1.1rem, 1rem + .4vw, 1.3rem)/1.55 var(--r-serif); color: var(--ink-soft); margin: 0; }
   .op-pic { margin: 0; }
+  .signposts { margin: 1.2rem 0 0; max-width: 34rem; }
+  .signposts summary { cursor: pointer; display: inline-flex; align-items: center; min-height: 44px; font: 400 .8125rem/1.3 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .signposts ol { margin: .4rem 0 0; padding: 0 0 0 1.2rem; font: 400 1.05rem/1.5 var(--r-serif); }
+  .signposts a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-soft); text-underline-offset: .2em; }
+  .prose p[id^='part-'] { scroll-margin-top: calc(var(--header-h) + 1rem); }
   /* with a common mistake and no opening picture, the mistake sits beside the title, as on the board */
   @media (min-width: 900px) {
     .opener .op-words:has(.wrong) { max-width: none !important; }
