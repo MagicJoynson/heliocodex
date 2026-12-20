@@ -103,9 +103,12 @@ def parse_day(t):
 stale = []
 for f, key in (('src/data/spacecraft.ts', 'asOf'), ('src/data/telescopes.ts', 'asOf'), ('src/data/deep-sky.ts', 'checked')):
     text = open(path(f), encoding='utf-8').read()
-    for m in re.finditer(r"\b" + key + r": '([^']+)'", text):
-        d = parse_day(m.group(1))
-        if d and (datetime.date.today() - d).days > 90: stale.append((d, f, m.group(1)))
+    # a mission that has ended has no changing figure to keep fresh, so its date is not flagged
+    for block in re.split(r"\n  \{\n", text):
+        if re.search(r"\bstatus: 'ended'", block): continue
+        for m in re.finditer(r"\b" + key + r": '([^']+)'", block):
+            d = parse_day(m.group(1))
+            if d and (datetime.date.today() - d).days > 90: stale.append((d, f, m.group(1)))
 for d, f, t in sorted(set(stale)):
     print(f'STALE {f}: a figure was checked on {t}, more than 90 days ago')
 # every deep-sky record names at least one lesson, and each of those lessons exists, so a record never stands without its explanation

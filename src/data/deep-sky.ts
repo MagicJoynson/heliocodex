@@ -115,15 +115,15 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'What you are looking at',
         paras: [
-          'The picture is a mosaic of 24 separate Hubble exposures, taken over three months. The colours were chosen, so they are not what an eye at the telescope would see.',
+          'The picture is built from 24 separate Hubble frames taken across a quarter of a year. The colours were chosen, so they are not what an eye at the telescope would see.',
           'The long orange threads are the gas thrown off by the explosion. NASA calls them mysterious and very complex. They hold less mass than astronomers expect the star to have shed, and they are moving faster than a free explosion would leave them.',
-          'Inside the cloud, wisps of glowing material move outward from the pulsar at half the speed of light, and they form an expanding ring.',
+          'Close to the pulsar, glowing wisps stream outward in a widening ring, at about half the speed of light.',
         ],
       },
       {
         title: 'How it was found',
         paras: [
-          'In 1054 Chinese astronomers recorded a “guest star” that could be seen in the daytime sky for nearly a month. The English astronomer John Bevis found the faint cloud it left behind in 1731.',
+          'In 1054 Chinese astronomers noted a “guest star” so bright that it showed in daylight, and it stayed visible like that for almost a month. The English astronomer John Bevis found the faint cloud it left behind in 1731.',
           'Charles Messier looked at it later and took it for Halley’s Comet. NASA says that mistake is what led him to start his catalogue of things that are not comets, and the Crab is its first entry, M1.',
         ],
       },
@@ -135,7 +135,7 @@ export const DEEP_SKY: DeepSky[] = [
       },
     ],
     unknown: [
-      'The threads of gas are still not understood. NASA describes them as mysterious: they carry less mass than expected and move faster than a free explosion would explain.',
+      'What the gas threads are and how they came to be as they are is still an open question; the section above says what is odd about them.',
       'The size and the distance are not fixed. ESA/Hubble gives 6,500 light years for the distance. For the width, NASA’s Hubble page says about 10 light years and its Messier 1 page says six, depending on where the edge is drawn.',
     ],
     photo: {
@@ -4294,7 +4294,7 @@ export const DEEP_SKY: DeepSky[] = [
       alt: 'A small, tight group of bright blue-white stars in a rich field, with a bright pair of stars at upper right.',
       caption: '<b>A photograph.</b> Messier 103, from a ground-based telescope, reduced in size. Credit: Hillary Mathis, N.A.Sharp/NOIRLab/NSF/AURA. CC BY 4.0.',
     },
-    unknown: ['Its age is disputed. The record says it may be more than 20 million years old, but astronomers disagree.'],
+    unknown: ['Its age is disputed. It may be more than 20 million years old, but astronomers disagree.'],
     lessons: ['star-clusters'],
     sources: [
       { label: 'NOIRLab, image noao-m103: M103', url: 'https://noirlab.edu/public/images/noao-m103/' },
@@ -4580,7 +4580,7 @@ export const DEEP_SKY: DeepSky[] = [
       alt: 'A compact knot of white and blue-white stars in the middle of a rich field of fainter stars.',
       caption: '<b>A photograph.</b> Messier 21, from a ground-based telescope, reduced in size. Credit: REU program/NOIRLab/NSF/AURA. CC BY 4.0.',
     },
-    unknown: ['Its distance is uncertain. The record says it is most likely only a few million years old, and that is a best estimate.'],
+    unknown: ['Its age is not settled. It is most likely only a few million years old, which counts as young for a cluster. Its distance is uncertain too.'],
     lessons: ['star-clusters'],
     sources: [
       { label: 'NOIRLab, image noao-m21: M21', url: 'https://noirlab.edu/public/images/noao-m21/' },
@@ -4795,7 +4795,8 @@ export const DEEP_SKY: DeepSky[] = [
       alt: 'A glowing pale blue-green nebula shaped like a pinched rectangle, with pink edges and faint wisps, among bright stars.',
       caption: '<b>A photograph.</b> Messier 76, from a ground-based telescope, reduced in size. Credit: N.A.Sharp/NOIRLab/NSF/AURA. CC BY 4.0.',
     },
-    unknown: ['Both its distance and its size are very uncertain. The record gives about 2,500 light years away and about 0.7 light years across, and neither figure is firm.'],
+    unknown: ['Both its distance and its size are very uncertain: about 2,500 light years away and about 0.7 light years across, and neither figure is firm.',
+      'Nobody can yet say how the central star threw off its gas in this shape. Two ideas are in play: two rings sharing one axis, or a distorted pair of rings on the surface of a cone. Both have some trouble matching the brightness and the velocities, and the cone idea does slightly better.'],
     lessons: ['nebulae-and-star-birth', 'how-stars-live-and-die'],
     sources: [
       { label: 'NOIRLab, image noao-m76-kpno-0-9-meter: M76', url: 'https://noirlab.edu/public/images/noao-m76-kpno-0-9-meter/' },

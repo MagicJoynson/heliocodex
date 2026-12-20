@@ -1,6 +1,6 @@
 # Heliocodex
 
-A reference to the Solar System, the stars and the wider universe, at heliocodex.com. It has records for worlds, stars, galaxies and nebulae, spacecraft and telescopes; lessons written at up to four depths; a map of everything by size and distance (the Atlas); a sky for tonight; a glossary and a set of sourced facts; and a 3D explorer. It is built on open data and every figure is sourced on its page. It is run by FALLINGHIPPO LIMITED.
+A reference to the Solar System, the stars and the wider universe, at heliocodex.com. It has records for worlds, stars, galaxies and nebulae, spacecraft and telescopes; lessons written at up to four depths; a map of everything by size and distance (the Atlas); a sky for tonight; a glossary and a set of sourced facts; and a 3D explorer. It is built on open data and every figure is sourced on its page. It is run by FallingHippo Limited.
 
 ## Stack
 
@@ -17,7 +17,7 @@ npm run build    # static site in dist/, then the image, CSP and page-weight che
 npm run preview  # serve dist/
 ```
 
-If you change a content schema (`src/content.config.ts`), stop the dev server, delete `.astro/data-store.json` and start it again.
+If you change a content schema (`src/content.config.ts`), stop the dev server, delete `node_modules/.astro/data-store.json` and start it again.
 
 ## Where things live
 
