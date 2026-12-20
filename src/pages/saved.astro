@@ -65,7 +65,10 @@ const lessons = (await allLessons()).map((l) => ({ id: l.id, title: l.data.title
   .sv-help { color: var(--ink-soft); max-width: 40rem; }
   .sv-wipe { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin-top: 1.2rem; }
   .sv-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .8rem; }
-  .sv-confirm[hidden], .sv-btn[hidden], .sv-help[hidden] { display: none; }
+  .sv-confirm[hidden], .sv-btn[hidden] { display: none; }
+  /* the two "nothing yet" lines keep their space until the list has been read, so the page does not jump */
+  .sv-help[hidden] { display: none; }
+  html:not([data-sv]) .sv-help[hidden] { display: block; visibility: hidden; }
   .sv-btn { font: 400 .8125rem/1 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); background: none; border: 1px solid rgba(236,231,220,.34); border-radius: 2px; padding: 0 1rem; min-height: 44px; cursor: pointer; }
   .sv-btn:hover, .sv-btn:focus-visible { border-color: var(--accent); color: var(--accent); }
   .sv-danger { border-color: rgba(233,196,138,.7); }
@@ -96,6 +99,7 @@ const lessons = (await allLessons()).map((l) => ({ id: l.id, title: l.data.title
     $('sv-fill').style.width = `${lessons.length ? Math.round((known.length / lessons.length) * 100) : 0}%`;
     const readList = $('sv-read'); readList.replaceChildren(...known.map((id) => row(`/learn/${id}`, titleOf.get(id)!, () => { write(toggleRead(load(), id)); announce(); draw(); $('sv-count').focus(); }, 'lesson')));
     const savedList = $('sv-saved'); savedList.replaceChildren(...k.saved.map((s) => row(s.path, s.title, () => { write(toggleSaved(load(), s.path, s.title)); announce(); draw(); $('sv-count').focus(); }, 'page')));
+    document.documentElement.dataset.sv = '';
     $('sv-read-empty').hidden = !usable || known.length > 0;
     $('sv-saved-empty').hidden = !usable || k.saved.length > 0;
     $('sv-blocked').hidden = usable;

@@ -316,8 +316,8 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
   .ring .sky { fill: #0b0d14; }
   .ring .grid { stroke: rgba(236, 231, 220, .1); stroke-width: 1; }
   .ring .horizon { stroke: rgba(236, 231, 220, .45); stroke-width: 2; }
-  .ring text { font: 400 40px 'Spectral', Georgia, serif; fill: #ece7dc; }
-  .ring text.ax { font: 400 38px 'IBM Plex Mono', monospace; fill: #a8a296; }
+  .ring text { font: 400 40px 'Spectral', 'Spectral Fallback', Georgia, serif; fill: #ece7dc; }
+  .ring text.ax { font: 400 38px 'IBM Plex Mono', 'Plex Fallback', monospace; fill: #a8a296; }
   .ring .planet circle { fill: #ffb347; }
   .ring .moon circle { fill: #ece7dc; }
   .pl { padding: .9rem 0 1rem; border-top: 1px solid var(--rule); }

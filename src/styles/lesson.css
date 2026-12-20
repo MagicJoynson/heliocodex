@@ -2,7 +2,7 @@
    with room for a picture that stays in view while the words go past. */
 .lesson {
   --ink: #ece7dc; --ink-soft: #d8d2c5; --ink-faint: #a8a296; --accent: #e9c48a;
-  --r-serif: 'Spectral', Georgia, serif; --r-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --r-serif: 'Spectral', 'Spectral Fallback', Georgia, serif; --r-mono: 'IBM Plex Mono', 'Plex Fallback', ui-monospace, monospace;
   --rule: rgba(236, 231, 220, .14); --night: #0b0b0c;
   font-family: var(--r-serif); color: var(--ink); background: var(--night);
 }

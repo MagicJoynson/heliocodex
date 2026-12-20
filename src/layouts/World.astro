@@ -17,7 +17,7 @@ import { moonCount, MOONS_AS_OF_TEXT } from '../data/moon-counts';
 import { plates } from '../lib/v2/atlas/plates/index';
 import { fmt, daysToYear, hoursToDay } from '../lib/format';
 import { lessonsAbout } from '../lib/objects';
-import { thumb as lessonThumb } from '../lib/learn/map';
+import { worldThumb } from '../lib/learn/map';
 import { shareFor } from '../lib/share';
 import { recordLd } from '../lib/site';
 import { craftTo } from '../lib/endings';
@@ -34,7 +34,7 @@ const ld = recordLd({ path: `/${world}`, name: title, description, kind: world =
 const all = await allLessons();
 // the same lessons the search results offer: ranked by what they are about, not by where their 3D camera points
 const about = lessonsAbout(all, world, title, 3, await allFacts());
-const leadPic = about[0] ? lessonThumb(about[0]) : null;
+const leadPic = about[0] ? worldThumb(about[0], world) : null;
 const who = world === 'sun' ? 'the Sun' : world === 'earth' ? 'the Earth' : title;
 const face = portraits.find((p) => p.slug === world);
 // the short "Credit: …" part of a portrait's own credit line
@@ -320,14 +320,14 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
       .wmenu-h { font: 400 .64rem/1 var(--mono); letter-spacing: .14em; color: var(--ink-faint, #a8a296); margin: 12px 16px 2px; }
       .wnav a[aria-current] { color: var(--ink); }
       .wmenu-btn { display: none; font: 400 .74rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink); background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.25); border-radius: 999px; padding: 9px 14px; cursor: pointer; }
-      .wmenu { position: fixed; z-index: 11; top: 54px; right: clamp(16px, 4vw, 48px); display: grid; width: min(22rem, calc(100vw - 32px)); background: rgba(8,8,10,.96); border: 1px solid rgba(255,255,255,.16); padding: 6px 0; font: 400 1.02rem/1 var(--serif, 'Spectral', Georgia, serif); }
+      .wmenu { position: fixed; z-index: 11; top: 54px; right: clamp(16px, 4vw, 48px); display: grid; width: min(22rem, calc(100vw - 32px)); background: rgba(8,8,10,.96); border: 1px solid rgba(255,255,255,.16); padding: 6px 0; font: 400 1.02rem/1 var(--serif, 'Spectral', 'Spectral Fallback', Georgia, serif); }
       .wmenu-h { text-transform: uppercase; }
       .wmenu[hidden] { display: none; }
       .top .mark img { display: block; height: 28px; width: auto; }
-      .more { position: relative; z-index: 5; background: var(--night, #0b0b0c); color: var(--ink, #ece7dc); font-family: 'Spectral', Georgia, serif; border-top: 1px solid color-mix(in srgb, var(--ink, #ece7dc) 12%, transparent); }
+      .more { position: relative; z-index: 5; background: var(--night, #0b0b0c); color: var(--ink, #ece7dc); font-family: 'Spectral', 'Spectral Fallback', Georgia, serif; border-top: 1px solid color-mix(in srgb, var(--ink, #ece7dc) 12%, transparent); }
       .more-in { max-width: var(--page); margin: 0 auto; padding: clamp(48px, 7vw, 88px) clamp(16px, 4vw, 48px); }
       .more h2::before, .more h2::after { display: none !important; }
-      .more h2 { font: 300 clamp(1.8rem, 3vw, 2.6rem)/1.1 'Spectral', Georgia, serif; letter-spacing: -.015em; margin: 0 0 1.4rem; color: var(--ink, #ece7dc); }
+      .more h2 { font: 300 clamp(1.8rem, 3vw, 2.6rem)/1.1 'Spectral', 'Spectral Fallback', Georgia, serif; letter-spacing: -.015em; margin: 0 0 1.4rem; color: var(--ink, #ece7dc); }
       /* page-level h2 rules (Saturn's spacing, Mercury's and Neptune's capitals) must not reach this panel */
       .more h2 { display: block; padding: 0; text-transform: none; letter-spacing: -.015em; }
       /* the scene fades into the panel instead of meeting it at a line */
@@ -335,15 +335,15 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
       .more::before { content: ''; position: absolute; left: 0; right: 0; top: -90px; height: 90px; pointer-events: none; background: linear-gradient(to bottom, transparent, var(--night, #0b0b0c)); }
       /* the footer lines up with the panel above it and takes the same colour, so there is no step between them */
       .site-footer { background: var(--night, #08080a) !important; padding-inline: max(clamp(16px, 4vw, 48px), calc((100% - var(--page)) / 2 + clamp(16px, 4vw, 48px))) !important; }
-      .more-go { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; font: 400 1.05rem/1.2 'Spectral', Georgia, serif; letter-spacing: 0; text-transform: none; }
+      .more-go { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; font: 400 1.05rem/1.2 'Spectral', 'Spectral Fallback', Georgia, serif; letter-spacing: 0; text-transform: none; }
       .more-btn { padding: 13px 22px; font-weight: 500; border-radius: 999px; background: var(--accent, #e9c48a); color: #160f05 !important; text-decoration: none; }
       .more-btn:hover { background: color-mix(in srgb, var(--accent, #e9c48a) 78%, #fff); }
       .more-link { color: var(--ink, #ece7dc); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--accent, #e9c48a) 50%, transparent); padding-bottom: 3px; }
       .more-link:hover { color: var(--accent, #e9c48a); }
-      .more-h3 { font: 400 1.35rem/1.3 'Spectral', Georgia, serif; letter-spacing: -.005em; text-transform: none; color: var(--ink-soft, #a8a296); margin: 3rem 0 1.2rem; }
+      .more-h3 { font: 400 1.35rem/1.3 'Spectral', 'Spectral Fallback', Georgia, serif; letter-spacing: -.005em; text-transform: none; color: var(--ink-soft, #a8a296); margin: 3rem 0 1.2rem; }
       .glance { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr) minmax(0, 1.2fr); gap: 2rem 3rem; align-items: end; margin: 3rem 0 0; padding: 2.2rem 0 0; border-top: 1px solid color-mix(in srgb, var(--ink, #ece7dc) 12%, transparent); }
       .glance figure { margin: 0; }
-      .glance figcaption { font: 300 .92rem/1.45 'Spectral', Georgia, serif; color: var(--ink-soft, #a8a296); margin-top: .9rem; }
+      .glance figcaption { font: 300 .92rem/1.45 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink-soft, #a8a296); margin-top: .9rem; }
       .g-discs { display: flex; min-width: 0; align-items: flex-end; gap: 14px; min-height: 150px; }
       .g-me { width: calc(var(--px) * var(--ar, 1)); height: var(--px); max-width: min(100%, calc(var(--px) * var(--ar, 1))); object-fit: contain; mix-blend-mode: lighten; }
       .g-earth { display: block; width: var(--px); height: auto; aspect-ratio: 1; border-radius: 50%; overflow: hidden; flex: 0 1 auto; min-width: 0; }
@@ -354,8 +354,8 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
       .g-track i.me { width: 13px; height: 13px; margin-left: -6.5px; bottom: -7px; background: var(--accent, #e9c48a); box-shadow: 0 0 12px color-mix(in srgb, var(--accent, #e9c48a) 60%, transparent); }
       .g-facts { margin: 0; display: grid; gap: 0; }
       .g-facts div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1rem; padding: .5rem 0; border-top: 1px solid color-mix(in srgb, var(--ink, #ece7dc) 8%, transparent); }
-      .g-facts dt { font: 400 .7rem/1.6 'IBM Plex Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft, #a8a296); }
-      .g-facts dd { margin: 0; font: 300 1rem/1.45 'Spectral', Georgia, serif; color: var(--ink, #ece7dc); }
+      .g-facts dt { font: 400 .7rem/1.6 'IBM Plex Mono', 'Plex Fallback', monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft, #a8a296); }
+      .g-facts dd { margin: 0; font: 300 1rem/1.45 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink, #ece7dc); }
       .more-go2 { margin: 2rem 0 0; }
       /* lessons: the one that looks at this world, large, the rest of its own beside it */
       .ml-about { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 0 3rem; align-items: start; }
@@ -364,18 +364,18 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
       .ml-lead .ml-pic { aspect-ratio: 16 / 10; }
       .ml-about:not(:has(.ml-rest)) .ml-lead { grid-column: 1 / -1; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 3rem; align-items: center; }
       @media (max-width: 760px) { .ml-about:not(:has(.ml-rest)) .ml-lead { grid-template-columns: minmax(0, 1fr); gap: 1rem; } }
-      .ml-lead .name { font: 400 1.6rem/1.2 'Spectral', Georgia, serif; }
+      .ml-lead .name { font: 400 1.6rem/1.2 'Spectral', 'Spectral Fallback', Georgia, serif; }
       .ml-words { display: grid; gap: .4rem; }
-      .ml-lead .line, .ml-rest .line { font: 300 1rem/1.5 'Spectral', Georgia, serif; color: var(--ink-soft, #a9a396); }
-      .ml-strand { font: 400 .9rem/1.4 'Spectral', Georgia, serif; font-style: italic; letter-spacing: 0; text-transform: none; color: var(--ink-soft, #a8a296); }
+      .ml-lead .line, .ml-rest .line { font: 300 1rem/1.5 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink-soft, #a9a396); }
+      .ml-strand { font: 400 .9rem/1.4 'Spectral', 'Spectral Fallback', Georgia, serif; font-style: italic; letter-spacing: 0; text-transform: none; color: var(--ink-soft, #a8a296); }
       .ml-rest { list-style: none; margin: 0; padding: 0; }
       .ml-rest a { display: grid; gap: .3rem; padding: 1rem 0 1.1rem; border-bottom: 1px solid color-mix(in srgb, var(--ink, #ece7dc) 10%, transparent); text-decoration: none; color: var(--ink, #ece7dc); }
       .ml-rest li:first-child a { padding-top: 0; }
-      .ml-rest .name { font: 400 1.2rem/1.25 'Spectral', Georgia, serif; }
+      .ml-rest .name { font: 400 1.2rem/1.25 'Spectral', 'Spectral Fallback', Georgia, serif; }
       .ml-lead:hover .name, .ml-rest a:hover .name, .ml-mentions a:hover .name { color: var(--accent, #e9c48a); }
       .ml-mentions { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .9rem 2.4rem; }
       .ml-mentions a { display: grid; gap: .15rem; text-decoration: none; color: var(--ink, #ece7dc); }
-      .ml-mentions .name { font: 400 1.1rem/1.3 'Spectral', Georgia, serif; }
+      .ml-mentions .name { font: 400 1.1rem/1.3 'Spectral', 'Spectral Fallback', Georgia, serif; }
       .ml-pic { position: relative; display: block; overflow: hidden; border-radius: 3px; background: #000; }
       .ml-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
       .ml-pic img.face { object-fit: contain; transform: scale(.85); }
@@ -393,9 +393,9 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
       .more-cards .pic { display: block; position: relative; aspect-ratio: 16 / 9; background: radial-gradient(circle at 30% 30%, #2a2217, #0b0b0c 70%); overflow: hidden; border-radius: 3px; }
       .more-cards img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
       .more-cards img.face { object-fit: contain; padding: 3% 0; background: #000; }
-      .more-cards .name { font: 400 1.2rem/1.25 'Spectral', Georgia, serif; }
+      .more-cards .name { font: 400 1.2rem/1.25 'Spectral', 'Spectral Fallback', Georgia, serif; }
       .more-cards a:hover .name { color: var(--accent, #e9c48a); }
-      .more-cards .line { font: 300 .95rem/1.5 'Spectral', Georgia, serif; color: var(--ink-soft, #a8a296); }
+      .more-cards .line { font: 300 .95rem/1.5 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink-soft, #a8a296); }
       .wfoot { position: relative; z-index: 5; display: flex; flex-wrap: wrap; gap: 10px 22px; padding: 28px var(--pad) 36px; background: rgba(0,0,0,.7); font: 400 .72rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
       .wfoot a { color: var(--ink-soft); text-decoration: none; }
       .wfoot a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }

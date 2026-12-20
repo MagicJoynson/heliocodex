@@ -4,6 +4,15 @@
 @import '@fontsource/spectral/400.css';
 @import '@fontsource/ibm-plex-mono/400.css';
 
+/* Stand-in faces with the web fonts' metrics, so text does not reflow when a web font arrives (review E1, layout shift).
+   Numbers: average letter width and vertical metrics of each web font against Times New Roman / Courier New. */
+@font-face { font-family: 'Spectral Fallback'; font-weight: 300; src: local('Times New Roman'), local('Liberation Serif'), local('Tinos'), local('Times'); size-adjust: 108.4%; ascent-override: 97.7%; descent-override: 42.7%; line-gap-override: 0%; }
+@font-face { font-family: 'Spectral Fallback'; font-weight: 400 900; src: local('Times New Roman'), local('Liberation Serif'), local('Tinos'), local('Times'); size-adjust: 110.5%; ascent-override: 95.9%; descent-override: 41.9%; line-gap-override: 0%; }
+@font-face { font-family: 'Fraunces Fallback'; font-weight: 100 324; src: local('Times New Roman'), local('Liberation Serif'), local('Tinos'), local('Times'); size-adjust: 111.9%; ascent-override: 87.4%; descent-override: 22.8%; line-gap-override: 0%; }
+@font-face { font-family: 'Fraunces Fallback'; font-weight: 325 374; src: local('Times New Roman'), local('Liberation Serif'), local('Tinos'), local('Times'); size-adjust: 113.8%; ascent-override: 85.9%; descent-override: 22.4%; line-gap-override: 0%; }
+@font-face { font-family: 'Fraunces Fallback'; font-weight: 375 900; src: local('Times New Roman'), local('Liberation Serif'), local('Tinos'), local('Times'); size-adjust: 115.7%; ascent-override: 84.5%; descent-override: 22%; line-gap-override: 0%; }
+@font-face { font-family: 'Plex Fallback'; src: local('Courier New'), local('Liberation Mono'), local('Cousine'), local('Courier'); size-adjust: 100%; ascent-override: 102.5%; descent-override: 27.5%; line-gap-override: 0%; }
+
 :root {
   --bg: #07080d;
   --bg-raised: #0e1018;
@@ -12,9 +21,9 @@
   --ink-soft: #cdc7bb;
   --ink-faint: #a29d92;
   --accent: #ffb347;
-  --serif: 'Spectral', Georgia, serif;
-  --sans: 'Spectral', Georgia, serif;
-  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --serif: 'Spectral', 'Spectral Fallback', Georgia, serif;
+  --sans: 'Spectral', 'Spectral Fallback', Georgia, serif;
+  --mono: 'IBM Plex Mono', 'Plex Fallback', ui-monospace, monospace;
   --gutter: clamp(16px, 4vw, 48px);
   --header-h: 56px;
   /* The type scale. Running text is --fs-body in a column no wider than --measure (about 65 characters). Use these names, not new sizes. */
@@ -33,7 +42,7 @@
 /* Four breakpoints are used across the site: 560, 760, 980 and 1100 px. */
 
 /* Headings follow the wordmark: Fraunces. Body text stays Spectral. The world pages (World layout) keep their own display faces. */
-h1, h2, h3 { font-family: 'Fraunces Variable', Georgia, serif !important; }
+h1, h2, h3 { font-family: 'Fraunces Variable', 'Fraunces Fallback', Georgia, serif !important; }
 /* ...except the small mono labels that happen to be headings. */
 .tn-where h2, .margin h3, .side h3, .wo-todo h2, .back h2, .letter h3 { font-family: var(--r-mono, var(--mono)) !important; }
 

@@ -37,14 +37,14 @@ const { title = '', path = '' } = Astro.props;
 <script is:inline src="/back-to-top.js" defer></script>
 
 <style>
-.site-footer { border-top: 1px solid rgba(236,231,220,.12); padding: 40px var(--edge) 32px; color: #a8a296; background: #08080a; font: 300 1rem/1.55 'Spectral', Georgia, serif; }
+.site-footer { border-top: 1px solid rgba(236,231,220,.12); padding: 40px var(--edge) 32px; color: #a8a296; background: #08080a; font: 300 1rem/1.55 'Spectral', 'Spectral Fallback', Georgia, serif; }
 .foot-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 1.6rem 4rem; }
 .foot-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem 2rem; }
-.foot-mark { font: 400 1.5rem/1 'Spectral', Georgia, serif; color: #ece7dc; text-decoration: none; }
+.foot-mark { font: 400 1.5rem/1 'Spectral', 'Spectral Fallback', Georgia, serif; color: #ece7dc; text-decoration: none; }
 .foot-brand p { margin: .8rem 0 0; max-width: 24rem; }
 .foot-brand .foot-mail { display: inline-block; margin-top: .8rem; color: #d8d2c5; }
 .foot-col { display: grid; gap: .45rem; align-content: start; }
-.foot-h { font: 400 .8125rem/1.4 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 .3rem; color: #a8a296; }
+.foot-h { font: 400 .8125rem/1.4 'IBM Plex Mono', 'Plex Fallback', ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 .3rem; color: #a8a296; }
 .foot-col a { color: #d8d2c5; text-decoration: none; }
 .foot-col a:hover { color: #e9c48a; }
 .foot-top { margin: 1.4rem 0 0; }
