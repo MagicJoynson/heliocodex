@@ -61,7 +61,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.15; mar
 h1 { font-size: clamp(2.6rem, 7vw, 5rem); font-weight: 300; }
 h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
 h3 { font-size: 1.15rem; }
-p { margin: 0 0 1em; max-width: 66ch; }
+p { margin: 0 0 1em; max-width: 33em; } /* 33em, not 66ch: the same width in Spectral (its zero is half an em) but it does not change when the web font replaces the stand-in */
 .mono { font-family: var(--mono); font-feature-settings: 'zero'; }
 .eyebrow { font: 400 0.78rem/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
@@ -159,7 +159,7 @@ p { margin: 0 0 1em; max-width: 66ch; }
   .hero-viewer { height: min(78svh, 680px); }
   .hero-text { padding: 56px var(--gutter) 56px 56px; margin: 0; align-self: center; }
 }
-.hero-text .tagline { font: 400 1.25rem/1.4 var(--serif); color: var(--ink-soft); margin: 16px 0 24px; max-width: 30ch; }
+.hero-text .tagline { font: 400 1.25rem/1.4 var(--serif); color: var(--ink-soft); margin: 16px 0 24px; max-width: 15em; }
 .facts-strip { display: grid; grid-template-columns: repeat(2, auto); gap: 14px 32px; justify-content: start; margin-top: 8px; }
 .facts-strip div span { display: block; font: 400 0.7rem/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); }
 .facts-strip div b { font: 400 1.35rem var(--serif); }
