@@ -45,7 +45,7 @@ body:has(.lesson) { background: #0b0b0c; }
 .is-live .story-steps li .prose { color: inherit; }
 
 @media (max-width: 760px) {
-  .l-hero > .cap { position: relative; right: auto; bottom: auto; text-align: left; padding: 0 var(--gutter) 1.2rem; max-width: none; }
+  .l-hero > .cap { position: relative; right: auto; bottom: auto; text-align: left; padding: 0 var(--gutter) 1.2rem; max-width: none; min-height: 3.6rem; /* the caption is written by script: three lines are held open so the words above do not rise as it arrives */ }
   .l-hero { align-content: end; }
   .l-hero-words { padding-bottom: 1.6rem; }
   .story { display: block; padding: 0; }

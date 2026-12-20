@@ -5,12 +5,12 @@
 @import '@fontsource/ibm-plex-mono/400.css';
 
 /* Stand-in faces with the web fonts' metrics, so text does not reflow when a web font arrives (review E1, layout shift).
-   Numbers: average letter width and vertical metrics of each web font against Times New Roman / Courier New. */
-@font-face { font-family: 'Spectral Fallback'; font-weight: 300; src: local('Times New Roman'), local('Liberation Serif'), local('Tinos'), local('Times'); size-adjust: 108.4%; ascent-override: 97.7%; descent-override: 42.7%; line-gap-override: 0%; }
-@font-face { font-family: 'Spectral Fallback'; font-weight: 400 900; src: local('Times New Roman'), local('Liberation Serif'), local('Tinos'), local('Times'); size-adjust: 110.5%; ascent-override: 95.9%; descent-override: 41.9%; line-gap-override: 0%; }
-@font-face { font-family: 'Fraunces Fallback'; font-weight: 100 324; src: local('Times New Roman'), local('Liberation Serif'), local('Tinos'), local('Times'); size-adjust: 111.9%; ascent-override: 87.4%; descent-override: 22.8%; line-gap-override: 0%; }
-@font-face { font-family: 'Fraunces Fallback'; font-weight: 325 374; src: local('Times New Roman'), local('Liberation Serif'), local('Tinos'), local('Times'); size-adjust: 113.8%; ascent-override: 85.9%; descent-override: 22.4%; line-gap-override: 0%; }
-@font-face { font-family: 'Fraunces Fallback'; font-weight: 375 900; src: local('Times New Roman'), local('Liberation Serif'), local('Tinos'), local('Times'); size-adjust: 115.7%; ascent-override: 84.5%; descent-override: 22%; line-gap-override: 0%; }
+   Numbers: width of 6,000 characters of the site's own text in each web font (weight by weight) against Times New Roman / Courier New, measured in a browser; vertical metrics from the font files. */
+@font-face { font-family: 'Spectral Fallback'; font-weight: 300; src: local('Times New Roman'), local('Liberation Serif'), local('Tinos'), local('Times'); size-adjust: 107.07%; ascent-override: 98.9%; descent-override: 43.2%; line-gap-override: 0%; }
+@font-face { font-family: 'Spectral Fallback'; font-weight: 400 900; src: local('Times New Roman'), local('Liberation Serif'), local('Tinos'), local('Times'); size-adjust: 108.93%; ascent-override: 97.3%; descent-override: 42.5%; line-gap-override: 0%; }
+@font-face { font-family: 'Fraunces Fallback'; font-weight: 100 324; src: local('Times New Roman'), local('Liberation Serif'), local('Tinos'), local('Times'); size-adjust: 110.54%; ascent-override: 88.5%; descent-override: 23%; line-gap-override: 0%; }
+@font-face { font-family: 'Fraunces Fallback'; font-weight: 325 374; src: local('Times New Roman'), local('Liberation Serif'), local('Tinos'), local('Times'); size-adjust: 112.35%; ascent-override: 87%; descent-override: 22.7%; line-gap-override: 0%; }
+@font-face { font-family: 'Fraunces Fallback'; font-weight: 375 900; src: local('Times New Roman'), local('Liberation Serif'), local('Tinos'), local('Times'); size-adjust: 114.15%; ascent-override: 85.7%; descent-override: 22.3%; line-gap-override: 0%; }
 @font-face { font-family: 'Plex Fallback'; src: local('Courier New'), local('Liberation Mono'), local('Cousine'), local('Courier'); size-adjust: 100%; ascent-override: 102.5%; descent-override: 27.5%; line-gap-override: 0%; }
 
 :root {

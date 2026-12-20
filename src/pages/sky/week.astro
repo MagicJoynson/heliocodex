@@ -289,6 +289,8 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
   .more-events { font: 300 1.02rem/1.5 var(--r-serif); color: var(--ink-soft); margin: 1rem 0 0; }
   .more-events a { color: var(--ink); text-decoration-color: rgba(233,196,138,.5); text-underline-offset: .18em; }
   .wk-where, .wk-nojs { font: 300 .98rem/1.45 var(--r-serif); color: var(--ink-faint); margin: 0; }
+  /* the line under the place box is filled in by script: it has its own row, held open, so the page below does not drop */
+  .wk-where { flex: 1 1 100%; min-height: 1.45em; }
 
   .events { list-style: none; margin: 0; padding: 0; max-width: 52rem; }
   .events .wait { color: var(--ink-faint); font: 300 1.1rem/1.5 var(--r-serif); }
@@ -307,6 +309,9 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
   .ev-meteors h3::before { background: transparent; border: 1.5px solid var(--accent); }
   .ev-sun h3::before { background: transparent; border: 1.5px solid #ece7dc; }
 
+  /* the first list is written by script: reserve enough room that the sections under it start below the fold and do not jump into view */
+  section[aria-labelledby='h-events'] { min-height: 640px; }
+  @media (max-width: 760px) { section[aria-labelledby='h-events'] { min-height: 520px; } }
   .dusk { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 2rem 3rem; align-items: start; }
   .rings { display: grid; gap: 1.4rem; }
   .ring { margin: 0; }

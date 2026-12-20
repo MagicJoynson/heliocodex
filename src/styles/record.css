@@ -15,7 +15,8 @@
 .rec-top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(20px, 3.4vw, 48px); align-items: start; padding: clamp(18px, 2.4vw, 28px) 0 clamp(24px, 3vw, 36px); border-top: 1px solid var(--rule); }
 .rec-pic { margin: 0; }
 .rec-pic img { display: block; width: 100%; height: auto; border-radius: 2px; }
-.rec-pic.tall img { max-height: 34rem; width: auto; max-width: 100%; }
+/* a tall picture's box is worked out from its own width and height (--w, --h), so it holds its space before it loads */
+.rec-pic.tall img { aspect-ratio: var(--w) / var(--h); width: min(100%, calc(34rem * var(--w) / var(--h))); max-height: 34rem; }
 .rec-pic figcaption { font: 300 .9rem/1.5 var(--r-serif); color: var(--ink-soft); margin-top: .6rem; }
 .rec-sheet { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; border-top: 1px solid var(--rule); }
 .rec-sheet .rc { padding: .9rem 1.2rem .95rem 0; border-bottom: 1px solid var(--rule); }
@@ -46,7 +47,7 @@
   /* but a world page opens with its picture: the numbers alone are a long wall before it */
   .world-record .rec-top > .rec-pic { order: 0; }
   .rec-pic img { width: 100%; height: auto; max-height: 20rem; object-fit: contain; object-position: center; }
-  .rec-pic.tall img { width: auto; }
+  .rec-pic.tall img { width: min(100%, calc(20rem * var(--w) / var(--h))); }
 }
 @media (max-width: 560px) {
   .rec-sheet .rc { padding-right: .7rem; } .rec-sheet .rc:nth-child(even) { padding-left: .8rem; }

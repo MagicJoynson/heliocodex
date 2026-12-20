@@ -211,6 +211,8 @@ const lum = (l: number) => (l >= 100 ? Math.round(l).toLocaleString('en-GB') : l
     .cat td:nth-of-type(3) { grid-column: 4; grid-row: 1; text-align: right; color: var(--ink); }
     .cat td:nth-of-type(4) { grid-column: 3; grid-row: 2; text-align: left; }
     .cat td:nth-of-type(5) { display: none; }
+    /* the 3D link is added by script when a row is first shown: its row of the grid is held open until then, so the rows do not grow */
+    .cat :global(tbody tr:not(:has(> td.go))::after) { content: ''; grid-column: 1 / -1; grid-row: 3; height: 22px; }
     .cat :global(td.go) { grid-column: 1 / -1; grid-row: 3; display: flex; gap: 1.4rem; padding-top: 2px; }
     .cat :global(td.go a) { position: relative; min-height: 0; font-size: .8125rem; }
     .cat :global(td.go a::after) { content: ''; position: absolute; left: -6px; right: -6px; top: 50%; height: 44px; transform: translateY(-50%); }
