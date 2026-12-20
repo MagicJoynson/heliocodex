@@ -1,0 +1,33 @@
+{
+ "name": "atlas-hub",
+ "path": "/atlas",
+ "width": 1440,
+ "height": 900,
+ "base": "https://heliocodex.com",
+ "status": 200,
+ "clsLoad": 0,
+ "doc": {
+  "scrollHeight": 8894,
+  "scrollWidth": 1440,
+  "elements": 2126
+ },
+ "pageScreens": 9.88,
+ "sidewaysScroll": false,
+ "text": {
+  "lt13": 0,
+  "lt14": 3308,
+  "lt15": 3571,
+  "total": 12852
+ },
+ "targets": {
+  "total": 164,
+  "small": 65
+ },
+ "axe": [],
+ "screens": 10,
+ "capped": false,
+ "clsAfterScroll": 0,
+ "errors": [
+  "console: TypeError: o.href.indexOf is not a function\n    at c (https://heliocodex.com/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js:1:576)\n    at i (https://heliocodex.com/cdn-cgi/scripts/5c5d"
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "name": "telescopes-hub",
+ "path": "/telescopes",
+ "width": 1920,
+ "height": 1080,
+ "base": "https://heliocodex.com",
+ "status": 200,
+ "clsLoad": 0.0005716543315369406,
+ "doc": {
+  "scrollHeight": 2393,
+  "scrollWidth": 1920,
+  "elements": 294
+ },
+ "pageScreens": 2.22,
+ "sidewaysScroll": false,
+ "text": {
+  "lt13": 0,
+  "lt14": 456,
+  "lt15": 480,
+  "total": 2492
+ },
+ "targets": {
+  "total": 55,
+  "small": 1
+ },
+ "axe": [],
+ "screens": 3,
+ "capped": false,
+ "clsAfterScroll": 0.0005716543315369406,
+ "errors": []
+}

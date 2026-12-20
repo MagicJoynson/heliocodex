@@ -1,0 +1,31 @@
+{
+ "name": "history-record",
+ "path": "/history/galileo-1610",
+ "width": 390,
+ "height": 844,
+ "base": "https://heliocodex.com",
+ "status": 200,
+ "clsLoad": 0,
+ "doc": {
+  "scrollHeight": 3745,
+  "scrollWidth": 390,
+  "elements": 309
+ },
+ "pageScreens": 4.44,
+ "sidewaysScroll": false,
+ "text": {
+  "lt13": 0,
+  "lt14": 127,
+  "lt15": 597,
+  "total": 2639
+ },
+ "targets": {
+  "total": 25,
+  "small": 2
+ },
+ "axe": [],
+ "screens": 5,
+ "capped": false,
+ "clsAfterScroll": 0,
+ "errors": []
+}

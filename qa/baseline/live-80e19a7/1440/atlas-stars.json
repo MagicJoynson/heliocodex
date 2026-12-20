@@ -1,0 +1,31 @@
+{
+ "name": "atlas-stars",
+ "path": "/atlas/stars",
+ "width": 1440,
+ "height": 900,
+ "base": "https://heliocodex.com",
+ "status": 200,
+ "clsLoad": 0.03192287621099108,
+ "doc": {
+  "scrollHeight": 6478,
+  "scrollWidth": 1440,
+  "elements": 774
+ },
+ "pageScreens": 7.2,
+ "sidewaysScroll": false,
+ "text": {
+  "lt13": 0,
+  "lt14": 2362,
+  "lt15": 2386,
+  "total": 8324
+ },
+ "targets": {
+  "total": 53,
+  "small": 1
+ },
+ "axe": [],
+ "screens": 8,
+ "capped": false,
+ "clsAfterScroll": 0.03192287621099108,
+ "errors": []
+}

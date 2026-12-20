@@ -1,0 +1,31 @@
+{
+ "name": "explore-list",
+ "path": "/explore/list",
+ "width": 1920,
+ "height": 1080,
+ "base": "https://heliocodex.com",
+ "status": 200,
+ "clsLoad": 0.09461445985016999,
+ "doc": {
+  "scrollHeight": 5129,
+  "scrollWidth": 1920,
+  "elements": 398
+ },
+ "pageScreens": 4.75,
+ "sidewaysScroll": false,
+ "text": {
+  "lt13": 0,
+  "lt14": 361,
+  "lt15": 385,
+  "total": 5598
+ },
+ "targets": {
+  "total": 93,
+  "small": 9
+ },
+ "axe": [],
+ "screens": 5,
+ "capped": false,
+ "clsAfterScroll": 0.09461445985016999,
+ "errors": []
+}

@@ -1,0 +1,31 @@
+{
+ "name": "atlas-small-bodies",
+ "path": "/atlas/small-bodies",
+ "width": 390,
+ "height": 844,
+ "base": "https://heliocodex.com",
+ "status": 200,
+ "clsLoad": 0,
+ "doc": {
+  "scrollHeight": 19778,
+  "scrollWidth": 390,
+  "elements": 1915
+ },
+ "pageScreens": 23.43,
+ "sidewaysScroll": false,
+ "text": {
+  "lt13": 0,
+  "lt14": 5582,
+  "lt15": 5601,
+  "total": 12451
+ },
+ "targets": {
+  "total": 58,
+  "small": 2
+ },
+ "axe": [],
+ "screens": 24,
+ "capped": false,
+ "clsAfterScroll": 0,
+ "errors": []
+}

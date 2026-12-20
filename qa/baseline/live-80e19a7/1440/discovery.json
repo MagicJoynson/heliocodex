@@ -1,0 +1,31 @@
+{
+ "name": "discovery",
+ "path": "/discovery",
+ "width": 1440,
+ "height": 900,
+ "base": "https://heliocodex.com",
+ "status": 200,
+ "clsLoad": 0.043512441978925544,
+ "doc": {
+  "scrollHeight": 3428,
+  "scrollWidth": 1440,
+  "elements": 547
+ },
+ "pageScreens": 3.81,
+ "sidewaysScroll": false,
+ "text": {
+  "lt13": 0,
+  "lt14": 938,
+  "lt15": 1064,
+  "total": 3075
+ },
+ "targets": {
+  "total": 59,
+  "small": 2
+ },
+ "axe": [],
+ "screens": 4,
+ "capped": false,
+ "clsAfterScroll": 0.043512441978925544,
+ "errors": []
+}

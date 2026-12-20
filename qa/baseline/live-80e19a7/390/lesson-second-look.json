@@ -1,0 +1,31 @@
+{
+ "name": "lesson-second-look",
+ "path": "/learn/the-moon/how-it-works",
+ "width": 390,
+ "height": 844,
+ "base": "https://heliocodex.com",
+ "status": 200,
+ "clsLoad": 0,
+ "doc": {
+  "scrollHeight": 6733,
+  "scrollWidth": 390,
+  "elements": 399
+ },
+ "pageScreens": 7.98,
+ "sidewaysScroll": false,
+ "text": {
+  "lt13": 0,
+  "lt14": 605,
+  "lt15": 1113,
+  "total": 5035
+ },
+ "targets": {
+  "total": 40,
+  "small": 3
+ },
+ "axe": [],
+ "screens": 8,
+ "capped": false,
+ "clsAfterScroll": 0,
+ "errors": []
+}

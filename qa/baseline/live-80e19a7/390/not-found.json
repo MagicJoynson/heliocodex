@@ -1,0 +1,33 @@
+{
+ "name": "not-found",
+ "path": "/no-such-page-hc",
+ "width": 390,
+ "height": 844,
+ "base": "https://heliocodex.com",
+ "status": 404,
+ "clsLoad": 0,
+ "doc": {
+  "scrollHeight": 1359,
+  "scrollWidth": 390,
+  "elements": 243
+ },
+ "pageScreens": 1.61,
+ "sidewaysScroll": false,
+ "text": {
+  "lt13": 0,
+  "lt14": 9,
+  "lt15": 28,
+  "total": 811
+ },
+ "targets": {
+  "total": 17,
+  "small": 2
+ },
+ "axe": [],
+ "screens": 2,
+ "capped": false,
+ "clsAfterScroll": 0,
+ "errors": [
+  "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ]
+}

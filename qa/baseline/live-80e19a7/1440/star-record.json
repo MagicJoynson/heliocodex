@@ -1,0 +1,31 @@
+{
+ "name": "star-record",
+ "path": "/stars/acrab-b",
+ "width": 1440,
+ "height": 900,
+ "base": "https://heliocodex.com",
+ "status": 200,
+ "clsLoad": 0.008485207204727153,
+ "doc": {
+  "scrollHeight": 2894,
+  "scrollWidth": 1440,
+  "elements": 377
+ },
+ "pageScreens": 3.22,
+ "sidewaysScroll": false,
+ "text": {
+  "lt13": 0,
+  "lt14": 344,
+  "lt15": 694,
+  "total": 3052
+ },
+ "targets": {
+  "total": 65,
+  "small": 8
+ },
+ "axe": [],
+ "screens": 4,
+ "capped": false,
+ "clsAfterScroll": 0.008485207204727153,
+ "errors": []
+}

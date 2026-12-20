@@ -1,0 +1,31 @@
+{
+ "name": "planet-jupiter",
+ "path": "/jupiter",
+ "width": 1440,
+ "height": 900,
+ "base": "https://heliocodex.com",
+ "status": 200,
+ "clsLoad": 0.001875717309603802,
+ "doc": {
+  "scrollHeight": 9371,
+  "scrollWidth": 1440,
+  "elements": 593
+ },
+ "pageScreens": 10.41,
+ "sidewaysScroll": false,
+ "text": {
+  "lt13": 0,
+  "lt14": 691,
+  "lt15": 1571,
+  "total": 5017
+ },
+ "targets": {
+  "total": 77,
+  "small": 13
+ },
+ "axe": [],
+ "screens": 11,
+ "capped": false,
+ "clsAfterScroll": 0.006640195124957133,
+ "errors": []
+}

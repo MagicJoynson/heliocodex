@@ -1,0 +1,31 @@
+{
+ "name": "history-hub",
+ "path": "/history",
+ "width": 390,
+ "height": 844,
+ "base": "https://heliocodex.com",
+ "status": 200,
+ "clsLoad": 0,
+ "doc": {
+  "scrollHeight": 2767,
+  "scrollWidth": 390,
+  "elements": 294
+ },
+ "pageScreens": 3.28,
+ "sidewaysScroll": false,
+ "text": {
+  "lt13": 0,
+  "lt14": 169,
+  "lt15": 188,
+  "total": 2084
+ },
+ "targets": {
+  "total": 27,
+  "small": 2
+ },
+ "axe": [],
+ "screens": 4,
+ "capped": false,
+ "clsAfterScroll": 0,
+ "errors": []
+}

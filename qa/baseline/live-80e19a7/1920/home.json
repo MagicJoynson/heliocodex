@@ -1,0 +1,31 @@
+{
+ "name": "home",
+ "path": "/",
+ "width": 1920,
+ "height": 1080,
+ "base": "https://heliocodex.com",
+ "status": 200,
+ "clsLoad": 0.015054565308025344,
+ "doc": {
+  "scrollHeight": 6095,
+  "scrollWidth": 1920,
+  "elements": 637
+ },
+ "pageScreens": 5.64,
+ "sidewaysScroll": false,
+ "text": {
+  "lt13": 0,
+  "lt14": 2115,
+  "lt15": 2190,
+  "total": 5558
+ },
+ "targets": {
+  "total": 122,
+  "small": 13
+ },
+ "axe": [],
+ "screens": 6,
+ "capped": false,
+ "clsAfterScroll": 0.015054565308025344,
+ "errors": []
+}

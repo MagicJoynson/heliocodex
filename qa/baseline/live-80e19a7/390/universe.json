@@ -1,0 +1,31 @@
+{
+ "name": "universe",
+ "path": "/universe",
+ "width": 390,
+ "height": 844,
+ "base": "https://heliocodex.com",
+ "status": 200,
+ "clsLoad": 0,
+ "doc": {
+  "scrollHeight": 3296,
+  "scrollWidth": 390,
+  "elements": 288
+ },
+ "pageScreens": 3.91,
+ "sidewaysScroll": false,
+ "text": {
+  "lt13": 0,
+  "lt14": 151,
+  "lt15": 194,
+  "total": 1917
+ },
+ "targets": {
+  "total": 29,
+  "small": 2
+ },
+ "axe": [],
+ "screens": 4,
+ "capped": false,
+ "clsAfterScroll": 0,
+ "errors": []
+}

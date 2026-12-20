@@ -1,0 +1,31 @@
+{
+ "name": "learn-pack",
+ "path": "/learn/packs/gravity",
+ "width": 390,
+ "height": 844,
+ "base": "https://heliocodex.com",
+ "status": 200,
+ "clsLoad": 0,
+ "doc": {
+  "scrollHeight": 5034,
+  "scrollWidth": 390,
+  "elements": 386
+ },
+ "pageScreens": 5.96,
+ "sidewaysScroll": false,
+ "text": {
+  "lt13": 0,
+  "lt14": 883,
+  "lt15": 995,
+  "total": 3770
+ },
+ "targets": {
+  "total": 43,
+  "small": 14
+ },
+ "axe": [],
+ "screens": 6,
+ "capped": false,
+ "clsAfterScroll": 0,
+ "errors": []
+}
