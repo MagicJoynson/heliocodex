@@ -3,7 +3,7 @@
  * station is to scale.
  */
 import { type Scene, SOFT, ACCENT, clamp, label, stars } from '../stage';
-import { type Step, hold } from '../steps';
+import { type Step, NONE } from '../steps';
 import { photoScene, line } from '../kit';
 
 const backdrop = stars(70, 2000);
@@ -62,6 +62,6 @@ const cupola = photoScene({
 
 const free = photoScene({ src: '/img/learn/mccandless-untethered-1984.jpg', caption: FREE, say: ['7 February 1984: flying free', 'A spacesuit is a spacecraft shaped like a person'], zoom: [1, 1.2], focus: [0.52, 0.3] });
 
-export const steps: Step[] = [station, floating, treadmill, day, cupola, free, hold('continues the picture above')];
+export const steps: Step[] = [station, floating, treadmill, day, cupola, free, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
 export const scenes = steps;

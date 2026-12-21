@@ -95,6 +95,6 @@ const quiet: Scene = {
 };
 
 // one picture to each step of the first look (six steps; a photograph shares the step of the paragraph after it)
-export const steps: Step[] = [lens, disc, quasar, jets, quiet, hold('continues the picture above'), hold('continues the picture above'), NONE];
+export const steps: Step[] = [lens, disc, quasar, hold('this step is about 3C 273, the first quasar found, and the picture is of a quasar'), NONE, jets, quiet, hold('the photograph of Sagittarius A* shows the quiet black hole drawn above')];
 /** Old name, kept until the lesson layout reads `steps`. */
 export const scenes = steps;

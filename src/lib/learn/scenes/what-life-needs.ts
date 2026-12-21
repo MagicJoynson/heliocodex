@@ -3,7 +3,7 @@
  * a diagram, and the thermometer is drawn to scale.
  */
 import { type Scene, SOFT, ACCENT, clamp, ease, label, stars } from '../stage';
-import { type Step, hold } from '../steps';
+import { type Step, NONE } from '../steps';
 import { TAU, photoScene, dot, line } from '../kit';
 
 const backdrop = stars(60, 515);
@@ -75,6 +75,6 @@ const heat: Scene = {
   },
 };
 
-export const steps: Step[] = [home, needs, vent, spring, bear, heat, hold('continues the picture above'), hold('continues the picture above')];
+export const steps: Step[] = [home, needs, vent, spring, bear, NONE, heat, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
 export const scenes = steps;

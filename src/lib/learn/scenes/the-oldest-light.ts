@@ -4,7 +4,7 @@
  * universe is made of are drawings; the bar is to scale from WMAP's nine-year figures.
  */
 import { type Scene, SOFT, ACCENT, clamp, ease, mix, label, stars, rng } from '../stage';
-import { type Step, NONE, hold } from '../steps';
+import { type Step, NONE } from '../steps';
 import { TAU, photoScene, dot, line } from '../kit';
 
 const backdrop = stars(100, 349);
@@ -98,6 +98,6 @@ const tells: Scene = {
   },
 };
 
-export const steps: Step[] = [horn, fog, stretch, map, shell, tells, hold('continues the picture above'), hold('continues the picture above'), NONE, NONE];
+export const steps: Step[] = [horn, fog, stretch, map, shell, tells, NONE, NONE, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
 export const scenes = steps;

@@ -4,7 +4,7 @@
  * drawings of the rule, not measurements. The bar of elements is to scale.
  */
 import { type Scene, SOFT, ACCENT, clamp, ease, label, stars, rng } from '../stage';
-import { type Step, NONE, hold } from '../steps';
+import { type Step, NONE } from '../steps';
 import { photoScene, dot, line } from '../kit';
 
 const backdrop = stars(90, 449);
@@ -88,6 +88,6 @@ const four: Scene = {
   },
 };
 
-export const steps: Step[] = [rewind, hubble, glow, mix, deep, four, hold('continues the picture above'), hold('continues the picture above'), NONE, NONE];
+export const steps: Step[] = [rewind, hubble, glow, mix, deep, four, NONE, NONE, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
 export const scenes = steps;

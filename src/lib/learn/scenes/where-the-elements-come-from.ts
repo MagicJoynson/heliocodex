@@ -5,7 +5,7 @@
  * an element with two colours has two main sources. The other drawings show an idea and are not to scale.
  */
 import { type Scene, INK, SOFT, FAINT, ACCENT, clamp, ease, mix, label, stars, rng } from '../stage';
-import { type Step, NONE, hold } from '../steps';
+import { type Step, NONE } from '../steps';
 import { TAU, photoScene, dot, line, sun } from '../kit';
 
 const backdrop = stars(120, 41);
@@ -186,6 +186,6 @@ const chartScene: Scene = {
   },
 };
 
-export const steps: Step[] = [kindsScene, firstScene, forgeScene, ringScene, casA, kilonova, chartScene, hold('continues the picture above'), hold('continues the picture above'), NONE, NONE];
+export const steps: Step[] = [kindsScene, firstScene, forgeScene, ringScene, casA, kilonova, NONE, chartScene, forgeScene, chartScene, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
 export const scenes = steps;

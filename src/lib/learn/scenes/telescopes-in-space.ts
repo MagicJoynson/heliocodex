@@ -3,7 +3,7 @@
  * photographs or real telescope pictures, two of them pairs set side by side.
  */
 import { type Scene, SOFT, ACCENT, clamp, ease, label, stars } from '../stage';
-import { type Step, hold } from '../steps';
+import { type Step, NONE } from '../steps';
 import { photoScene, line } from '../kit';
 
 const backdrop = stars(70, 1990);
@@ -67,6 +67,6 @@ const deep = photoScene({
   say: ['Webb’s first deep picture, July 2022', 'A grain of sand’s worth of sky, thousands of galaxies'], cover: true, zoom: [1, 1.18], focus: [0.5, 0.5],
 });
 
-export const steps: Step[] = [air, hubble, repair, mirror, pillars, deep, hold('continues the picture above')];
+export const steps: Step[] = [air, hubble, repair, mirror, pillars, deep, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
 export const scenes = steps;

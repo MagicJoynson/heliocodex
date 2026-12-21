@@ -126,6 +126,6 @@ export const micro: Scene = {
   },
 };
 
-export const steps: Step[] = [cluster, bend, ringScene, cross, gather, micro, hold('continues the picture above')];
+export const steps: Step[] = [cluster, bend, ringScene, cross, hold('the time delays are between the four copies of the far galaxy that the picture shows'), gather, micro];
 /** Old name, kept until the lesson layout reads `steps`. */
 export const scenes = steps;

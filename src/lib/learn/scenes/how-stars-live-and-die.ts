@@ -85,6 +85,6 @@ const endsScene: Scene = {
   },
 };
 
-export const steps: Step[] = [nursery, birthScene, steadyScene, endsScene, hold('continues the picture above'), hold('continues the picture above'), NONE, NONE, NONE, NONE, NONE, NONE, NONE];
+export const steps: Step[] = [nursery, birthScene, steadyScene, endsScene, NONE, nursery, steadyScene, hold('the swelling comes at the end of the Sun\'s long steady life that the bar shows'), endsScene, hold('the second photograph, the Crab Nebula, is what a violent ending leaves behind'), NONE, endsScene, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
 export const scenes = steps;

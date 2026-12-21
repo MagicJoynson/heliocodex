@@ -132,6 +132,6 @@ const limitScene: Scene = {
   },
 };
 
-export const steps: Step[] = [collapseScene, denseScene, lighthouseScene, crabHeart, limitScene, hold('continues the picture above'), hold('continues the picture above'), NONE, NONE, NONE, NONE, NONE];
+export const steps: Step[] = [collapseScene, denseScene, lighthouseScene, crabHeart, limitScene, collapseScene, denseScene, lighthouseScene, hold('the first pulsar found was the regular flashing that the picture traces'), crabHeart, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
 export const scenes = steps;

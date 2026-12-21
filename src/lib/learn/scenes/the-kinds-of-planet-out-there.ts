@@ -131,6 +131,6 @@ export const lens = photoScene({
   say: ['', ''], hero: true, zoom: [1, 1.1], focus: [0.5, 0.5],
 });
 
-export const steps: Step[] = [allScene, oursScene, seenScene, hotScene, betweenScene, lavaScene, born, hold('continues the picture above'), hold('continues the picture above'), NONE, NONE];
+export const steps: Step[] = [allScene, oursScene, seenScene, hotScene, betweenScene, hold('the gap lies inside the band of in-between sizes that the chart lights up'), hotScene, lavaScene, born, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
 export const scenes = steps;

@@ -169,6 +169,6 @@ const time: Scene = {
 // paragraph after it): the cloud; the turning cloud; the dust photograph with sticking grains; the planet
 // photograph with why the planets go the same way; where the cloud came from; why a disc; the Sun took nearly
 // everything; rock and giants; the leftovers; how anyone knows when; how long; the common mistakes and their list.
-export const steps: Step[] = [lens, flatten, grow, orbits, lens, flatten, share, frost, orbits, clock, time, orbits, hold('continues the picture above')];
+export const steps: Step[] = [lens, flatten, grow, orbits, lens, flatten, share, frost, orbits, clock, time, orbits, hold('the text answers the capture idea with the picture: the planets all go round the same way, in one flat plane')];
 /** Old name, kept until the lesson layout reads `steps`. */
 export const scenes = steps;

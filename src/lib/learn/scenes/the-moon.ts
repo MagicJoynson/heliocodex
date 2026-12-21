@@ -4,7 +4,7 @@
  * The collision and the turning Moon are drawings of the idea and are not to scale.
  */
 import { type Scene, SOFT, ACCENT, clamp, ease, mix, label, stars, rng } from '../stage';
-import { type Step, NONE, hold } from '../steps';
+import { type Step, NONE } from '../steps';
 import { TAU, photoScene, globe, sun, dot, line, ring } from '../kit';
 
 const backdrop = stars(140, 12);
@@ -104,6 +104,6 @@ const aldrin = photoScene({
   zoom: [1, 1.12], focus: [0.5, 0.3],
 });
 
-export const steps: Step[] = [near, gapScene, hitScene, faceScene, far, aldrin, hold('continues the picture above'), hold('continues the picture above'), NONE, NONE, NONE, NONE];
+export const steps: Step[] = [near, gapScene, hitScene, faceScene, far, aldrin, NONE, NONE, NONE, NONE, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
 export const scenes = steps;

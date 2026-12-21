@@ -154,6 +154,6 @@ const orbitScene: Scene = {
   },
 };
 
-export const steps: Step[] = [crater, yucatan, ladderScene, burstScene, watchScene, target, orbitScene, hold('continues the picture above')];
+export const steps: Step[] = [crater, yucatan, ladderScene, hold('Tunguska is one more size and frequency on the ladder the picture shows'), burstScene, watchScene, target, orbitScene];
 /** Old name, kept until the lesson layout reads `steps`. */
 export const scenes = steps;

@@ -4,7 +4,7 @@
  * distance is Newton's rule: four times weaker at twice the distance from the centre.
  */
 import { type Scene, INK, SOFT, FAINT, ACCENT, clamp, ease, label, stars, nf } from '../stage';
-import { type Step, NONE, hold } from '../steps';
+import { type Step, NONE } from '../steps';
 import { TAU, photoScene, globe, dot, ring, line } from '../kit';
 
 const backdrop = stars(120, 17);
@@ -140,6 +140,6 @@ const floating = photoScene({
   cover: true, zoom: [1, 1.08], focus: [0.5, 0.48],
 });
 
-export const steps: Step[] = [dropScene, pullScene, jumpScene, farScene, floating, hold('continues the picture above'), hold('continues the picture above'), NONE, NONE, NONE, NONE];
+export const steps: Step[] = [dropScene, pullScene, jumpScene, farScene, floating, NONE, NONE, NONE, NONE, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
 export const scenes = steps;

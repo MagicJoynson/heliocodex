@@ -6,7 +6,7 @@
  * the lesson gives. The look of the Sun and the spots is a drawing of the idea.
  */
 import { type Scene, SOFT, ACCENT, FAINT, clamp, ease, label, stars, rng } from '../stage';
-import { type Step, hold } from '../steps';
+import { type Step, NONE, hold } from '../steps';
 import { TAU, dot, line, ring } from '../kit';
 import { SUN_WIDTH_KM } from '../../sun';
 
@@ -96,6 +96,6 @@ const race: Scene = {
 };
 
 // one picture to each step of the first look: its paragraphs and photographs, in order
-export const steps: Step[] = [lens, hold('continues the picture above'), timeline, race, timeline, lens, spotTemp, race, timeline, hold('continues the picture above'), hold('continues the picture above')];
+export const steps: Step[] = [lens, hold('the text compares the sunspots with the Earth, as the picture does'), timeline, race, timeline, lens, spotTemp, race, timeline, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
 export const scenes = steps;

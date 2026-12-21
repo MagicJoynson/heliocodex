@@ -5,7 +5,7 @@
  * clouds run together and make new stars, and in the end the two can settle into one bigger galaxy.
  */
 import { type Scene, ACCENT, clamp, ease, label, stars, rng } from '../stage';
-import { type Step, NONE, hold } from '../steps';
+import { type Step, NONE } from '../steps';
 import { TAU, dot } from '../kit';
 
 const backdrop = stars(90, 3301);
@@ -102,6 +102,6 @@ const flyby: Scene = {
 };
 
 // one picture to each step of the first look (five steps; a photograph shares the step of the paragraph after it)
-export const steps: Step[] = [lens, through, gas, merge, flyby, hold('continues the picture above'), hold('continues the picture above'), NONE];
+export const steps: Step[] = [lens, through, gas, merge, flyby, NONE, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
 export const scenes = steps;
