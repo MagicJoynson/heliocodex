@@ -14,9 +14,9 @@ const strict = process.argv.includes('--strict'), list = process.argv.includes('
 const only = process.argv.find((a) => a.startsWith('--only='))?.slice(7).split(',');
 const TEMPLATES = {
   home: '/', learn: '/learn', lesson: '/learn/what-a-black-hole-is', 'lesson-how': '/learn/what-a-black-hole-is/how-it-works',
-  'world-earth': '/worlds/earth', worlds: '/worlds', stars: '/stars', 'star-record': '/stars/sirius', sky: '/sky', 'sky-week': '/sky/week',
+  'world-earth': '/earth', worlds: '/worlds', stars: '/stars', 'star-record': '/stars/sirius', sky: '/sky', 'sky-week': '/sky/week',
   'deep-sky': '/deep-sky', glossary: '/glossary', 'glossary-term': '/glossary/accretion', sources: '/sources', history: '/history',
-  'constellation': '/stars/in/orion', 'spacecraft': '/spacecraft', facts: '/facts', 'start-here': '/learn/packs/start-here',
+  'constellation': '/stars/in/orion', 'spacecraft': '/spacecraft', 'start-here': '/learn/packs/start-here',
 };
 const MONO_PAGES = ['home', 'learn', 'lesson', 'world-earth', 'sky'];
 const DATA = /\d|\b(km|kg|AU|ly|pc|K|°|%|Mpc|Gyr|Myr)\b/;
