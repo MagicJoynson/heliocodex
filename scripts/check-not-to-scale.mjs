@@ -54,8 +54,11 @@ function crosses(l, b) { // does the segment l run through the box b (shrunk by 
   return true;
 }
 
-for (const [w, h] of [[390, 844], [1440, 900]]) {
+// SIZES=320x640,390x844 overrides the viewports; CANVAS_H=140 forces every lesson picture to that height, as when a phone caps the figure.
+const SIZES = process.env.SIZES ? process.env.SIZES.split(',').map((x) => x.split('x').map(Number)) : [[390, 844], [1440, 900]];
+for (const [w, h] of SIZES) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
+  if (process.env.CANVAS_H) await ctx.addInitScript((H) => { addEventListener('DOMContentLoaded', () => { const st = document.createElement('style'); st.textContent = `[data-stage] canvas, .story-stage canvas { height: ${H}px !important; }`; document.head.append(st); }); }, process.env.CANVAS_H);
   await ctx.addInitScript(() => {
     window.__moves = new Map(); window.__labelMoves = { push(o) { if (Math.abs(o.dx) > 10 || Math.abs(o.dy) > 10) { const ix = [...document.querySelectorAll('canvas')].indexOf(o.canvas); window.__moves.set(ix + '|' + o.text, `${Math.round(o.dx)},${Math.round(o.dy)}`); } } };
     window.__skew = 0; const now = performance.now.bind(performance); performance.now = () => now() + window.__skew;
