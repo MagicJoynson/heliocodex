@@ -5,6 +5,7 @@
  * real one from Einstein's formula.
  */
 import { type Scene, SOFT, ACCENT, clamp, label, stars, nf } from '../stage';
+import { type Step } from '../steps';
 import { TAU, photoScene, globe, sun, dot, line, ring } from '../kit';
 
 const backdrop = stars(120, 73);
@@ -117,4 +118,6 @@ const massScene: Scene = {
   },
 };
 
-export const scenes: Scene[] = [clerk, addScene, clockScene, gpsScene, limitScene, massScene];
+export const steps: Step[] = [clerk, addScene, clockScene, gpsScene, limitScene, massScene];
+/** Old name, kept until the lesson layout reads `steps`. */
+export const scenes = steps;

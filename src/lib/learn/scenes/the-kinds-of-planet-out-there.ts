@@ -5,6 +5,7 @@
  * The picture of PDS 70b is a real one.
  */
 import { type Scene, type Frame, SOFT, clamp, ease, label, stars } from '../stage';
+import { type Step, NONE, hold } from '../steps';
 import { TAU, photoScene, sun, dot, ring } from '../kit';
 import { planets, PLOTTED } from '../data/exoplanets';
 
@@ -130,4 +131,6 @@ export const lens = photoScene({
   say: ['', ''], hero: true, zoom: [1, 1.1], focus: [0.5, 0.5],
 });
 
-export const scenes: Scene[] = [allScene, oursScene, seenScene, hotScene, betweenScene, lavaScene, born];
+export const steps: Step[] = [allScene, oursScene, seenScene, hotScene, betweenScene, lavaScene, born, hold('continues the picture above'), hold('continues the picture above'), NONE, NONE];
+/** Old name, kept until the lesson layout reads `steps`. */
+export const scenes = steps;

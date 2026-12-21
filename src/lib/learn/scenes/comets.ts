@@ -5,6 +5,7 @@
  * 27,700 days. The planets' rings are their mean distances. The tails are a drawing of the idea.
  */
 import { type Scene, SOFT, ACCENT, FAINT, clamp, ease, label, stars } from '../stage';
+import { type Step, NONE, hold } from '../steps';
 import { TAU, dot, line, ring } from '../kit';
 
 const backdrop = stars(110, 503);
@@ -97,4 +98,6 @@ const tails: Scene = {
 };
 
 // one picture to each step of the first look: its paragraphs and photographs, in order
-export const scenes: Scene[] = [lens, distance, tails, tails, tails, tails, distance, lens, tails, tails, tails];
+export const steps: Step[] = [lens, distance, tails, hold('continues the picture above'), hold('continues the picture above'), NONE, distance, lens, tails, hold('continues the picture above'), hold('continues the picture above')];
+/** Old name, kept until the lesson layout reads `steps`. */
+export const scenes = steps;

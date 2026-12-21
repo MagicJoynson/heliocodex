@@ -4,6 +4,7 @@
  * calculation describes, and none of them is to scale.
  */
 import { type Scene, SOFT, ACCENT, clamp, ease, mix, label, stars } from '../stage';
+import { type Step, hold } from '../steps';
 import { TAU, photoScene, dot, line } from '../kit';
 
 const backdrop = stars(110, 733);
@@ -108,4 +109,6 @@ const flyby: Scene = {
   },
 };
 
-export const scenes: Scene[] = [ours, approach, fall, clocks, stretch, flyby];
+export const steps: Step[] = [ours, approach, fall, clocks, stretch, flyby, hold('continues the picture above')];
+/** Old name, kept until the lesson layout reads `steps`. */
+export const scenes = steps;

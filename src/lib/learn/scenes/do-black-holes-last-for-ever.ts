@@ -4,6 +4,7 @@
  * never been observed, and say so.
  */
 import { type Scene, SOFT, ACCENT, clamp, ease, label, stars } from '../stage';
+import { type Step } from '../steps';
 import { TAU, photoScene, dot, line } from '../kit';
 
 const backdrop = stars(90, 1974);
@@ -85,4 +86,6 @@ const fermi = photoScene({
   say: ['Watching for the flash', 'The whole sky in gamma rays: none seen so far'], zoom: [1, 1.08], focus: [0.5, 0.5], tag: 'Gamma-ray map',
 });
 
-export const scenes: Scene[] = [shadow, hawking, cold, runaway, times, fermi];
+export const steps: Step[] = [shadow, hawking, cold, runaway, times, fermi];
+/** Old name, kept until the lesson layout reads `steps`. */
+export const scenes = steps;

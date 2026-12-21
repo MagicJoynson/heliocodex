@@ -3,7 +3,6 @@
  * This file sizes the canvas, runs the clock only while the picture is on screen, and holds a
  * still frame for readers who have asked their device for less motion.
  */
-import type { Resolved } from './steps';
 
 export interface Frame {
   ctx: CanvasRenderingContext2D;
@@ -217,10 +216,10 @@ export function mount(host: HTMLElement, first: Scene): Mounted {
  * paragraph nearest the middle of the window declares (`list[i]`, by the step's data-i): its own, or the last one held.
  * A run with no picture only marks the step being read.
  */
-export function story(root: HTMLElement, list: Resolved[]): void {
+export function story(root: HTMLElement, list: { state: 'own' | 'hold' | 'none'; scene: Scene | null }[]): void {
   const stage = root.querySelector<HTMLElement>('[data-stage]');
   const steps = [...root.querySelectorAll<HTMLElement>('[data-step]')];
-  const first = steps.map((s) => list[Number(s.dataset.i)]?.scene).find(Boolean);
+  const first = steps.map((s) => list[Number(s.dataset.i)]).find((r) => r?.state === 'own')?.scene;
   const mounted = stage && first ? mount(stage, first) : null;
   let current = -1, queued = false;
   function pick(): void {
@@ -236,8 +235,8 @@ export function story(root: HTMLElement, list: Resolved[]): void {
     if (best === current) return;
     current = best;
     steps.forEach((s, i) => s.toggleAttribute('data-on', i === best));
-    const scene = list[Number(steps[best].dataset.i)]?.scene;
-    if (scene && mounted) mounted.set(scene); // a held step has no scene of its own: the picture stays
+    const at = list[Number(steps[best].dataset.i)];
+    if (at?.state === 'own' && at.scene && mounted) mounted.set(at.scene); // a held step leaves the picture as it is
   }
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(pick); } };
   addEventListener('scroll', ask, { passive: true });

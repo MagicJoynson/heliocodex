@@ -4,6 +4,7 @@
  * after the peak is to scale, its rise is a sketch, and the caption says so.
  */
 import { type Scene, SOFT, ACCENT, clamp, ease, mix, label, stars, rng } from '../stage';
+import { type Step, NONE, hold } from '../steps';
 import { TAU, photoScene, dot, line } from '../kit';
 
 const backdrop = stars(90, 877);
@@ -82,4 +83,6 @@ const home = photoScene({
   say: ['Our own galaxy was built this way', 'About 10 billion years ago it swallowed another'], cover: true, zoom: [1, 1.15], focus: [0.5, 0.5],
 });
 
-export const scenes: Scene[] = [early, first, build, curve, shapes, home];
+export const steps: Step[] = [early, first, build, curve, shapes, home, hold('continues the picture above'), hold('continues the picture above'), NONE];
+/** Old name, kept until the lesson layout reads `steps`. */
+export const scenes = steps;

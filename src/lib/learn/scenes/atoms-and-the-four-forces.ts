@@ -4,6 +4,7 @@
  * uses published figures on an uneven scale. The other two drawings are diagrams.
  */
 import { type Scene, SOFT, ACCENT, clamp, ease, label, stars, rng } from '../stage';
+import { type Step, hold } from '../steps';
 import { TAU, photoScene, dot, line } from '../kit';
 
 const backdrop = stars(60, 118);
@@ -91,4 +92,6 @@ const galaxy = photoScene({
   say: ['Why the weakest force rules the sky', 'Gravity never cancels, and reaches for ever'], cover: true, zoom: [1, 1.12], focus: [0.5, 0.5],
 });
 
-export const scenes: Scene[] = [gold, inside, kinds, forces, sunPhoto, galaxy];
+export const steps: Step[] = [gold, inside, kinds, forces, sunPhoto, galaxy, hold('continues the picture above')];
+/** Old name, kept until the lesson layout reads `steps`. */
+export const scenes = steps;

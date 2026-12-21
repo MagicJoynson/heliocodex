@@ -3,6 +3,7 @@
  * look, and each deeper level on a page of its own. Lessons not listed here keep the plain page.
  */
 import type { Scene } from './stage';
+import type { Step } from './steps';
 
 export const STORY_LESSONS: readonly string[] = Object.keys(import.meta.glob('./scenes/*.ts')).map((f) => f.slice(9, -3));
 
@@ -16,5 +17,5 @@ export const LEVEL_FIGURES: Record<string, string> = {
 };
 
 /** The pictures for a lesson, fetched only when its page is open. One file in ./scenes for each lesson, named after it. */
-const files = import.meta.glob<{ lens: Scene; scenes: Scene[]; steps?: unknown[] }>('./scenes/*.ts');
-export const loadScenes: Record<string, () => Promise<{ lens: Scene; scenes: Scene[]; steps?: unknown[] }>> = Object.fromEntries(Object.entries(files).map(([f, load]) => [f.slice(9, -3), load]));
+const files = import.meta.glob<{ lens: Scene; scenes: Step[] }>('./scenes/*.ts');
+export const loadScenes: Record<string, () => Promise<{ lens: Scene; scenes: Step[] }>> = Object.fromEntries(Object.entries(files).map(([f, load]) => [f.slice(9, -3), load]));

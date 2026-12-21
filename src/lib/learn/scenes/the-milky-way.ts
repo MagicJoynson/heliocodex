@@ -5,6 +5,7 @@
  * dotted about, are drawings of the idea and not a map.
  */
 import { type Scene, SOFT, ACCENT, FAINT, clamp, label, stars, rng } from '../stage';
+import { type Step, NONE, hold } from '../steps';
 import { TAU, dot, line, ring } from '../kit';
 
 const backdrop = stars(110, 607);
@@ -59,4 +60,6 @@ const lap: Scene = {
 };
 
 // one picture to each step of the first look: its paragraphs and photographs, in order
-export const scenes: Scene[] = [lens, lens, lens, lap, lens, lap];
+export const steps: Step[] = [lens, hold('continues the picture above'), hold('continues the picture above'), lap, lens, lap, hold('continues the picture above'), hold('continues the picture above'), NONE, NONE, NONE];
+/** Old name, kept until the lesson layout reads `steps`. */
+export const scenes = steps;

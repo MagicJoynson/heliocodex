@@ -29,8 +29,10 @@ const deeper = lesson.levels.filter((l) => levelOf(l) !== 'first-look');
 // one step of the story for each paragraph of the first look
 const steps = (first.rendered?.html ?? '').split(/(?<=<\/p>|<\/ul>|<\/ol>|<\/table>)\s*(?=<)/).filter((s) => s.trim());
 // each step declares what sits beside it; the steps with a picture are grouped so one picture stays put for the whole group
-const kinds = resolveSteps(await loadScenes[lesson.id]?.(), steps.length);
-const runs = runsOf(steps.map((html, i) => ({ html, i, kind: kinds[i].kind })));
+const declared = (await loadScenes[lesson.id]?.())?.scenes ?? [];
+const states = resolveSteps(declared);
+if (states.length !== steps.length) throw new Error(`${lesson.id}: ${states.length} declared steps but ${steps.length} on the page`);
+const runs = runsOf(steps.map((html, i) => ({ html, i, state: states[i].state })));
 const minutes = (entry: (typeof deeper)[number]) => Math.max(2, Math.round((entry.body ?? '').split(/\s+/).length / 200));
 const predict = lesson.data.predict;
 const words = lesson.data.terms.map((id) => terms.find((t) => t.id === id)!);
@@ -64,7 +66,7 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
         <div class:list={['run', run.pic ? 'run-pic' : 'run-text']} data-run>
           {run.pic && <Stage class="story-stage" />}
           <ol class="story-steps">
-            {run.items.map((it) => <li data-step data-i={it.i} data-pic={it.kind}><div class="prose" set:html={it.html} /></li>)}
+            {run.items.map((it) => <li data-step data-i={it.i} data-pic={it.state}><div class="prose" set:html={it.html} /></li>)}
           </ol>
         </div>
       ))}
@@ -197,12 +199,12 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
   if (ask) wirePredict(ask);
   const load = page && loadScenes[page.dataset.lesson!];
   if (page && load) {
-    load().then((mod) => {
-      const list = resolveSteps(mod, page.querySelectorAll('[data-step]').length);
-      mount(page.querySelector<HTMLElement>('.l-hero')!, mod.lens);
+    load().then(({ lens, scenes: declared }) => {
+      const list = resolveSteps(declared);
+      mount(page.querySelector<HTMLElement>('.l-hero')!, lens);
       page.querySelectorAll<HTMLElement>('[data-run]').forEach((run) => story(run, list));
       page.classList.add('is-live');
-      printPhotos(page, list.flatMap((r) => (r.kind === 'own' && r.scene ? [r.scene] : [])));
+      printPhotos(page, list.flatMap((r) => (r.state === 'own' && r.scene ? [r.scene] : [])));
     });
   }
 </script>

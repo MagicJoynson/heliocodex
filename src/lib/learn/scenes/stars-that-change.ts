@@ -5,6 +5,7 @@
  * The stars themselves are drawings of the idea and are not to scale.
  */
 import { type Scene, INK, SOFT, FAINT, ACCENT, clamp, mix, label, stars, nf } from '../stage';
+import { type Step, NONE, hold } from '../steps';
 import { TAU, photoScene, sun, dot, line } from '../kit';
 
 const backdrop = stars(130, 88);
@@ -113,4 +114,6 @@ const steadyScene: Scene = {
   },
 };
 
-export const scenes: Scene[] = [rsPuppis, pulseScene, miraScene, algolScene, betelgeuse, steadyScene];
+export const steps: Step[] = [rsPuppis, pulseScene, miraScene, algolScene, betelgeuse, steadyScene, hold('continues the picture above'), hold('continues the picture above'), NONE];
+/** Old name, kept until the lesson layout reads `steps`. */
+export const scenes = steps;

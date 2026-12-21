@@ -4,6 +4,7 @@
  * scales are drawings of the idea, with the effects made far larger than life.
  */
 import { type Scene, SOFT, ACCENT, clamp, ease, label, stars, nf } from '../stage';
+import { type Step } from '../steps';
 import { TAU, photoScene, pairScene, sun, dot, line } from '../kit';
 import { micro } from './gravity-as-a-lens';
 
@@ -97,4 +98,6 @@ const both: Scene = {
   },
 };
 
-export const scenes: Scene[] = [count, wobble, transit, picture, micro, both];
+export const steps: Step[] = [count, wobble, transit, picture, micro, both];
+/** Old name, kept until the lesson layout reads `steps`. */
+export const scenes = steps;

@@ -3,6 +3,7 @@
  * Proxima Centauri about a seventh (ESO), and the red supergiant Antares about 680 times (Ohnaka and others, 2013).
  */
 import { type Scene, INK, SOFT, ACCENT, clamp, ease, mix, label, stars, rng } from '../stage';
+import { type Step, NONE, hold } from '../steps';
 import { TAU, photoScene, globe, sun, dot, ring } from '../kit';
 
 const backdrop = stars(260, 77);
@@ -110,4 +111,6 @@ const antares = photoScene({
   zoom: [0.92, 1.02],
 });
 
-export const scenes: Scene[] = [sunsScene, squeezeScene, borrowScene, sizesScene, antares];
+export const steps: Step[] = [sunsScene, squeezeScene, borrowScene, sizesScene, antares, hold('continues the picture above'), hold('continues the picture above'), NONE, NONE, NONE, NONE, NONE];
+/** Old name, kept until the lesson layout reads `steps`. */
+export const scenes = steps;

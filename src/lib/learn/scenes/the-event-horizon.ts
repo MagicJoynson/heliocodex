@@ -5,6 +5,7 @@
  * light sent straight out makes headway at the speed of light less that flow.
  */
 import { type Scene, INK, SOFT, ACCENT, clamp, label, stars, rng, nf } from '../stage';
+import { type Step, NONE, hold } from '../steps';
 import { TAU, photoScene, dot, ring, line } from '../kit';
 
 const backdrop = stars(120, 31);
@@ -159,4 +160,6 @@ const photoOfM87 = photoScene({
   ],
 });
 
-export const scenes: Scene[] = [edgeScene, riverScene, spaceScene, photoOfM87];
+export const steps: Step[] = [edgeScene, riverScene, spaceScene, photoOfM87, hold('continues the picture above'), hold('continues the picture above'), NONE, NONE, NONE, NONE, NONE];
+/** Old name, kept until the lesson layout reads `steps`. */
+export const scenes = steps;

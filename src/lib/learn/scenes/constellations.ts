@@ -5,6 +5,7 @@
  * years for the Plough to bend out of shape.
  */
 import { type Scene, SOFT, ACCENT, clamp, ease, label, stars, rng } from '../stage';
+import { type Step } from '../steps';
 import { TAU, dot, line, ring } from '../kit';
 
 const backdrop = stars(100, 8801);
@@ -153,4 +154,6 @@ const drift: Scene = {
 // one picture to each of the twelve steps of the first look: the shapes; not really together; the 88 (Orion photograph);
 // which you can see; the 3D view (Southern Cross photograph); different peoples; where the 88 came from; biggest and
 // smallest; finding north; the patterns will not last; the common mistakes and their list
-export const scenes: Scene[] = [lens, depth, map, seasons, depth, names, map, size, north, drift, lens, depth];
+export const steps: Step[] = [lens, depth, map, seasons, depth, names, map, size, north, drift, lens, depth];
+/** Old name, kept until the lesson layout reads `steps`. */
+export const scenes = steps;

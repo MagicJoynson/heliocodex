@@ -1,39 +1,39 @@
 /**
- * What each step of a first look shows beside it: its own picture, the previous picture held on purpose, or no picture.
- * Scene modules export `steps` (one entry per step): a Scene, `hold('why')` or `NONE`. Until a lesson's module does, its
- * old `scenes` list stands in: step n gets scene n while there are scenes, the next two steps hold the last one, and the rest have none.
- * Pure functions, so the page can use them at build time and in the browser.
+ * What each step of a lesson's first look shows. A scene file ends with one entry for every step, in order,
+ * and every entry says which of three things the step does:
+ *   - a Scene: the step has a picture of its own;
+ *   - hold('why'): the picture before is kept on purpose, with a reason (add `named: true` when the text of the
+ *     step names that picture, which is the only way to hold it for more than two steps in a row);
+ *   - NONE: the step has no picture, and the figure is let go so the text can run at reading width.
+ * scripts/check-lesson-steps.ts fails the build when the entries and the steps on the page do not match.
  */
 import type { Scene } from './stage';
 
-export type PicKind = 'own' | 'hold' | 'none';
-export interface Resolved { kind: PicKind; scene?: Scene; why?: string }
-interface Mod { steps?: unknown[]; scenes?: Scene[] }
+export interface Hold { readonly hold: string; readonly named: boolean }
+export interface None { readonly none: true }
+export type Step = Scene | Hold | None;
 
-const isHold = (s: unknown): s is { hold: string; named?: boolean } => typeof s === 'object' && s !== null && 'hold' in s;
-const isNone = (s: unknown): boolean => typeof s === 'object' && s !== null && 'none' in s;
+export const NONE: None = { none: true };
+export const hold = (why: string, opts: { named?: boolean } = {}): Hold => ({ hold: why, named: !!opts.named });
 
-/** One entry per step. `n` is the number of steps in the first look. */
-export function resolveSteps(mod: Mod | undefined, n: number): Resolved[] {
-  const out: Resolved[] = [];
-  if (mod?.steps) {
-    if (mod.steps.length !== n) throw new Error(`steps has ${mod.steps.length} entries but the first look has ${n} steps`);
-    for (const s of mod.steps) {
-      if (isHold(s) && (out.length === 0 || out[out.length - 1].kind === 'none')) throw new Error('a held picture needs a picture before it');
-      out.push(isNone(s) ? { kind: 'none' } : isHold(s) ? { kind: 'hold', why: s.hold } : { kind: 'own', scene: s as Scene });
-    }
-    return out;
-  }
-  const scenes = mod?.scenes ?? [];
-  for (let i = 0; i < n; i++) out.push(i < scenes.length ? { kind: 'own', scene: scenes[i] } : i < scenes.length + 2 ? { kind: 'hold', why: 'the last picture, held' } : { kind: 'none' });
-  return out;
+export type PicState = 'own' | 'hold' | 'none';
+export const stateOf = (s: Step): PicState => ('hold' in s ? 'hold' : 'none' in s ? 'none' : 'own');
+
+/** For each step, its state and the picture to draw (the held one for a hold, null for none). */
+export function resolveSteps(steps: readonly Step[]): { state: PicState; scene: Scene | null }[] {
+  let last: Scene | null = null;
+  return steps.map((s) => {
+    const state = stateOf(s);
+    if (state === 'own') last = s as Scene;
+    return { state, scene: state === 'none' ? null : last };
+  });
 }
 
-/** Group consecutive steps into runs that share one pinned picture, and runs that have none. */
-export function runsOf<T extends { kind: PicKind }>(items: T[]): { pic: boolean; items: T[] }[] {
+/** Group consecutive steps into runs that share one pinned picture (own or held) and runs that have none. */
+export function runsOf<T extends { state: PicState }>(items: T[]): { pic: boolean; items: T[] }[] {
   const runs: { pic: boolean; items: T[] }[] = [];
   for (const it of items) {
-    const pic = it.kind !== 'none', last = runs[runs.length - 1];
+    const pic = it.state !== 'none', last = runs[runs.length - 1];
     if (last && last.pic === pic) last.items.push(it);
     else runs.push({ pic, items: [it] });
   }

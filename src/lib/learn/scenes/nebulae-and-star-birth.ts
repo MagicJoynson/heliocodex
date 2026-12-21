@@ -6,6 +6,7 @@
  * puffs its outer layers away, leaving a small hot core.
  */
 import { type Scene, SOFT, ACCENT, clamp, ease, label, stars, rng } from '../stage';
+import { type Step, NONE, hold } from '../steps';
 import { TAU, dot, line, ring } from '../kit';
 
 const backdrop = stars(110, 1013);
@@ -97,4 +98,6 @@ const cycle: Scene = {
 };
 
 // one picture to each step of the first look: its paragraphs and photographs, in order
-export const scenes: Scene[] = [lens, collapse, orion, shell, cycle];
+export const steps: Step[] = [lens, collapse, orion, shell, cycle, hold('continues the picture above'), hold('continues the picture above'), NONE, NONE];
+/** Old name, kept until the lesson layout reads `steps`. */
+export const scenes = steps;

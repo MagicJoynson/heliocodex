@@ -3,6 +3,7 @@
  * out from measurements. The sizes and the distances are drawn to scale. The rest are diagrams.
  */
 import { type Scene, SOFT, ACCENT, clamp, ease, mix, label, stars } from '../stage';
+import { type Step } from '../steps';
 import { TAU, photoScene, sun, dot, line } from '../kit';
 
 const backdrop = stars(80, 1995);
@@ -107,4 +108,6 @@ const near: Scene = {
   },
 };
 
-export const scenes: Scene[] = [ladder, sizes, found, cooling, weather, near];
+export const steps: Step[] = [ladder, sizes, found, cooling, weather, near];
+/** Old name, kept until the lesson layout reads `steps`. */
+export const scenes = steps;
