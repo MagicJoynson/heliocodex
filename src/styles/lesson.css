@@ -33,7 +33,7 @@ body:has(.lesson) { background: #0b0b0c; }
 .story > .hang .note { font: 300 1.0625rem/1.45 var(--r-serif); color: var(--ink-faint); margin: .5rem 0 0; }
 .run { --gap: clamp(2rem, 15svh, 8rem); }
 .run + .run { margin-top: var(--gap); }
-.run-pic { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-areas: 'steps stage'; column-gap: clamp(24px, 4vw, 72px); min-height: calc(100svh - var(--header-h)); align-items: start; }
+.run-pic { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); grid-template-areas: 'steps stage'; column-gap: clamp(24px, 4vw, 72px); min-height: calc(100svh - var(--header-h)); align-items: start; }
 .run-text .story-steps { max-width: 40rem; }
 .story-stage { grid-area: stage; position: sticky; top: var(--header-h); height: calc(100svh - var(--header-h)); margin: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
 .story-stage canvas { min-height: 0; }
@@ -45,7 +45,7 @@ body:has(.lesson) { background: #0b0b0c; }
 .story-steps { grid-area: steps; list-style: none; margin: 0; padding: 0; }
 .story-steps li { padding: 0; }
 .story-steps li + li { margin-top: var(--gap); }
-.story-steps .prose { font: 300 clamp(1.25rem, 1.1rem + .35vw, 1.3rem)/1.55 var(--r-serif); color: var(--ink); max-width: 35rem; }
+.story-steps .prose { font: 300 clamp(1.4rem, 1rem + 1vw, 2rem)/1.5 var(--r-serif); color: var(--ink); max-width: 40rem; }
 .run-text .story-steps .prose { max-width: 40rem; }
 .story-steps .prose p { margin: 0; max-width: none; font: inherit; color: inherit; }
 /* the step in view is full white; the others stay easy to read (well above 4.5 to 1), only a shade softer */
@@ -55,7 +55,8 @@ body:has(.lesson) { background: #0b0b0c; }
 
 @media (max-width: 760px) {
   .l-hero > .cap { position: relative; right: auto; bottom: auto; text-align: left; padding: 0 var(--gutter) 1.2rem; max-width: none; min-height: 3.6rem; /* the caption is written by script: three lines are held open so the words above do not rise as it arrives */ }
-  .l-hero { align-content: end; }
+  /* the hero grows to hold its words (tools row included), so the title is never pushed up under the header on a short screen */
+  .l-hero { align-content: end; height: auto; min-height: calc(100svh - var(--header-h)); padding-top: 1.4rem; }
   /* the words sit over the picture: keep a dark wash under all of them, so a bright photograph (the Sun) never covers the opening line */
   .l-hero::after { inset: 0; background: linear-gradient(rgba(11, 11, 12, .3), rgba(11, 11, 12, .86) 30%, rgba(11, 11, 12, .94) 60%, #0b0b0c); }
   .l-hero-words { padding-bottom: 1.6rem; }

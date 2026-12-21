@@ -146,3 +146,9 @@ body:has(.reading-head.with-pic) { overflow-x: clip; }
 .fold .fold-min { font: 400 .9375rem/1 var(--r-serif); color: var(--ink-faint); }
 .fold[open] > summary { margin-bottom: 1.6rem; }
 .fold > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+/* a lesson page: a wider column and larger running text on a desktop, so a screen holds more of the lesson */
+@media (min-width: 1000px) {
+  .reading:has(> .opener) { --margin-col: 12rem; --text-col: 46rem; }
+  .reading:has(> .opener) .row .prose { font-size: 1.375rem; }
+}
