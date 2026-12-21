@@ -5,7 +5,7 @@
 .rec-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem 1.1rem; }
 .rec-title h1 { font: 300 clamp(2.2rem, 4.6vw, 3.6rem)/1.05 var(--r-serif); margin: 0; letter-spacing: -.01em; }
 .rec-kind { font: 400 clamp(1.05rem, 1rem + .3vw, 1.25rem)/1.3 var(--r-serif); color: var(--accent); margin: 0; }
-.rec-badge { font: 400 .78rem/1.3 var(--r-mono, monospace); color: var(--ink-soft); border: 1px dashed rgba(233,196,138,.5); border-radius: 999px; padding: .3rem .7rem; margin: 0; }
+.rec-badge { font: 400 .875rem/1.3 var(--r-mono, monospace); color: var(--ink-soft); border: 1px dashed rgba(233,196,138,.5); border-radius: 999px; padding: .3rem .7rem; margin: 0; }
 .rec-lead { font: 300 clamp(1.08rem, 1rem + .3vw, 1.25rem)/1.55 var(--r-serif); color: var(--ink-soft); margin: .7rem 0 0; max-width: 46rem; }
 .rec-top.no-pic { grid-template-columns: minmax(0, 1fr); }
 .rec-top.no-pic .rec-sheet { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -21,7 +21,7 @@
 .rec-sheet { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; border-top: 1px solid var(--rule); }
 .rec-sheet .rc { padding: .9rem 1.2rem .95rem 0; border-bottom: 1px solid var(--rule); }
 .rec-sheet .rc:nth-child(even) { padding-left: 1.2rem; border-left: 1px solid var(--rule); }
-.rec-sheet dt { font: 400 .76rem/1.3 var(--r-mono, monospace); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+.rec-sheet dt { font: 400 .875rem/1.3 var(--r-mono, monospace); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
 .rec-sheet dd { margin: .35rem 0 0; font: 400 clamp(1.5rem, 1.2rem + 1vw, 2.1rem)/1.1 var(--r-serif); color: var(--ink); }
 .rec-sheet dd b { font-weight: 400; white-space: nowrap; }
 .rec-sheet dd sup { font-size: .58em; line-height: 0; vertical-align: .75em; margin-left: .04em; }
@@ -32,7 +32,7 @@
 .rec-sheet .rc p { font: 400 .92rem/1.45 var(--r-serif); color: var(--ink-soft); margin: .35rem 0 0; }
 .rec-sheet .rc:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .rec-go { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; margin: 1.1rem 0 0; }
-.rec-go a { font: 400 .8rem/1 var(--r-mono, monospace); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(233,196,138,.5); padding-bottom: 3px; }
+.rec-go a { font: 400 .875rem/1 var(--r-mono, monospace); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(233,196,138,.5); padding-bottom: 3px; }
 /* the story: a comfortable measure and a size that reads easily */
 .rec .row .prose p { font-size: var(--fs-body); line-height: 1.65; max-width: var(--measure); }
 .rec .closeup { margin: 0 0 1.6rem; max-width: 34em; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.4rem; align-items: end; }
@@ -55,14 +55,14 @@
 }
 /* where a figure comes from: closed until asked for, so the sheet stays quiet */
 .rc-prov { margin: .55rem 0 0; font-size: 1rem; }
-.rc-prov summary { display: inline-flex; align-items: center; min-height: 44px; margin: -.35rem 0; padding: 0 .1rem; cursor: pointer; list-style: none; font: 400 .8125rem/1.2 var(--r-mono, monospace); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); border-bottom: 1px solid rgba(233,196,138,.45); }
+.rc-prov summary { display: inline-flex; align-items: center; min-height: 44px; margin: -.35rem 0; padding: 0 .1rem; cursor: pointer; list-style: none; font: 400 .875rem/1.2 var(--r-mono, monospace); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); border-bottom: 1px solid rgba(233,196,138,.45); }
 .rc-prov summary::-webkit-details-marker { display: none; }
 .rc-prov summary::after { content: '+'; margin-left: .5rem; }
 .rc-prov[open] summary::after { content: '\2212'; }
 .rc-prov summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .rc-prov dl { margin: .8rem 0 .3rem; padding: 1rem 1.2rem 1.1rem; background: var(--bg-raised, #0e1018); border: 1px solid var(--rule); border-radius: 6px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem 2rem; }
 .rc-prov dl > div { display: block; padding: 0; border: 0; }
-.rec-sheet .rc-prov dt { font: 400 .8125rem/1.3 var(--r-mono, monospace); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint, #a8a296); }
+.rec-sheet .rc-prov dt { font: 400 .875rem/1.3 var(--r-mono, monospace); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint, #a8a296); }
 .rec-sheet .rc-prov dd { margin: .2rem 0 0; font: 400 var(--fs-cap)/1.5 var(--r-serif); color: var(--ink); }
 /* an open panel takes the whole row of the sheet, so its lines are long enough to read; the cell that holds it is set across the sheet */
 .rec-sheet { grid-auto-flow: row dense; }
@@ -72,7 +72,7 @@
 
 /* the parts of a record, listed beside its data sheet; a dashed ring marks a part that is still being written */
 .rec-contents { margin: 1.6rem 0 0; padding-top: 1rem; border-top: 1px solid var(--rule); }
-.rec-contents-k { margin: 0 0 .5rem; font: 400 .8125rem/1.4 var(--r-mono, monospace); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); }
+.rec-contents-k { margin: 0 0 .5rem; font: 400 .875rem/1.4 var(--r-mono, monospace); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); }
 .rec-contents ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0 1.6rem; }
 .rec-contents li { display: flex; align-items: center; gap: .7rem; padding: .55rem 0; border-bottom: 1px solid var(--rule); font: 400 1.05rem/1.3 var(--r-serif, serif); }
 .rec-contents li::before, .pending-part .ring { content: ''; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
