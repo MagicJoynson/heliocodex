@@ -22,10 +22,12 @@ const problems = new Set(), warnings = new Set(); let looked = 0, marked = 0;
 const known = new Set(existsSync(new URL('./not-to-scale-known.txt', import.meta.url)) ? readFileSync(new URL('./not-to-scale-known.txt', import.meta.url), 'utf8').split('\n').map((x) => x.trim()).filter((x) => x && !x.startsWith('#')) : []);
 const seenKnown = new Set(), found = new Set();
 
-function check(where, t, W, H, top) {
+function check(where, t, W, H, top, story) {
   for (const q of t) {
     if (q.text === 'NOT TO SCALE') continue;
     const a = q.raw;
+    // on a phone the "What this shows" button covers the bottom right corner of the picture
+    if (story && W < 560 && a.x1 > W - 134 && a.y1 > H - 38) problems.add(`${where}: "${q.text}" sits under the What this shows button`);
     if (a.x0 < -0.5 || a.x1 > W + 0.5 || a.y0 < top - 0.5 || a.y1 > H + 0.5) problems.add(`${where}: "${q.text}" crosses the edge`);
   }
   const tag = t.find((q) => q.text === 'NOT TO SCALE'), same = (a, b) => a.text === b.text && Math.abs(a.x0 - b.x0) < 1.5 && Math.abs(a.y0 - b.y0) < 1.5;
@@ -54,11 +56,12 @@ function crosses(l, b) { // does the segment l run through the box b (shrunk by 
   return true;
 }
 
-// SIZES=320x640,390x844 overrides the viewports; CANVAS_H=140 forces every lesson picture to that height, as when a phone caps the figure.
+// SIZES=320x640,390x844 overrides the viewports; CANVAS_H=140 forces every lesson picture to that height, as when a phone caps the figure;
+// CANVAS_H=cap forces the height the phone layout gives it: 30% of the screen less a pixel: 169, 191, 221 and 252 px at 568, 640, 740 and 844 high, which are the heights of the phone layout.
 const SIZES = process.env.SIZES ? process.env.SIZES.split(',').map((x) => x.split('x').map(Number)) : [[390, 844], [1440, 900]];
 for (const [w, h] of SIZES) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
-  if (process.env.CANVAS_H) await ctx.addInitScript((H) => { addEventListener('DOMContentLoaded', () => { const st = document.createElement('style'); st.textContent = `[data-stage] canvas, .story-stage canvas { height: ${H}px !important; }`; document.head.append(st); }); }, process.env.CANVAS_H);
+  if (process.env.CANVAS_H) await ctx.addInitScript((H) => { addEventListener('DOMContentLoaded', () => { const st = document.createElement('style'); st.textContent = `[data-stage] canvas, .story-stage canvas { height: ${H}px !important; }`; document.head.append(st); }); }, process.env.CANVAS_H === 'cap' ? Math.round(0.3 * h) - 1 : process.env.CANVAS_H);
   await ctx.addInitScript(() => {
     window.__moves = new Map(); window.__labelMoves = { push(o) { if (Math.abs(o.dx) > 10 || Math.abs(o.dy) > 10) { const ix = [...document.querySelectorAll('canvas')].indexOf(o.canvas); window.__moves.set(ix + '|' + o.text, `${Math.round(o.dx)},${Math.round(o.dy)}`); } } };
     window.__skew = 0; const now = performance.now.bind(performance); performance.now = () => now() + window.__skew;
@@ -106,7 +109,7 @@ for (const [w, h] of SIZES) {
       looked++;
       const isMarked = CAP.test(r.cap), where = `${id} ${label} @${w}`;
       if (isMarked) { if (!r.t.some((q) => q.text === 'NOT TO SCALE')) { problems.add(`${where}: caption says not to scale but there is no mark`); continue; } marked++; }
-      check(where, r.t, r.W, r.H, isMarked ? 30 : 0);
+      check(where, r.t, r.W, r.H, isMarked ? 30 : 0, story);
       for (const m of r.moves) warnings.add(`${where}: label ${m} was moved more than 10 px from where the scene put it`);
       for (const q of r.t) {
         if (q.text === 'NOT TO SCALE') continue;
