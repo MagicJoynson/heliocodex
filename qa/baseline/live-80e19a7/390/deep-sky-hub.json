@@ -1,0 +1,31 @@
+{
+ "name": "deep-sky-hub",
+ "path": "/deep-sky",
+ "width": 390,
+ "height": 844,
+ "base": "https://heliocodex.com",
+ "status": 200,
+ "clsLoad": 0,
+ "doc": {
+  "scrollHeight": 12578,
+  "scrollWidth": 390,
+  "elements": 925
+ },
+ "pageScreens": 14.9,
+ "sidewaysScroll": false,
+ "text": {
+  "lt13": 0,
+  "lt14": 22,
+  "lt15": 5532,
+  "total": 8163
+ },
+ "targets": {
+  "total": 133,
+  "small": 2
+ },
+ "axe": [],
+ "screens": 15,
+ "capped": false,
+ "clsAfterScroll": 0,
+ "errors": []
+}

@@ -1,0 +1,31 @@
+{
+ "name": "explore-3d",
+ "path": "/explore",
+ "width": 390,
+ "height": 844,
+ "base": "https://heliocodex.com",
+ "status": 200,
+ "clsLoad": 0,
+ "doc": {
+  "scrollHeight": 844,
+  "scrollWidth": 390,
+  "elements": 768
+ },
+ "pageScreens": 1,
+ "sidewaysScroll": false,
+ "text": {
+  "lt13": 0,
+  "lt14": 212,
+  "lt15": 212,
+  "total": 387
+ },
+ "targets": {
+  "total": 26,
+  "small": 0
+ },
+ "axe": [],
+ "screens": 1,
+ "capped": false,
+ "clsAfterScroll": 0,
+ "errors": []
+}

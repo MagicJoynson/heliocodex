@@ -1,0 +1,31 @@
+{
+ "name": "search",
+ "path": "/search?q=mars",
+ "width": 390,
+ "height": 844,
+ "base": "https://heliocodex.com",
+ "status": 200,
+ "clsLoad": 0,
+ "doc": {
+  "scrollHeight": 1777,
+  "scrollWidth": 390,
+  "elements": 285
+ },
+ "pageScreens": 2.11,
+ "sidewaysScroll": false,
+ "text": {
+  "lt13": 0,
+  "lt14": 227,
+  "lt15": 246,
+  "total": 1091
+ },
+ "targets": {
+  "total": 29,
+  "small": 2
+ },
+ "axe": [],
+ "screens": 3,
+ "capped": false,
+ "clsAfterScroll": 0,
+ "errors": []
+}

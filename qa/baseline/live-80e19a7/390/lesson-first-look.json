@@ -1,0 +1,31 @@
+{
+ "name": "lesson-first-look",
+ "path": "/learn/how-big-is-space",
+ "width": 390,
+ "height": 844,
+ "base": "https://heliocodex.com",
+ "status": 200,
+ "clsLoad": 0,
+ "doc": {
+  "scrollHeight": 11454,
+  "scrollWidth": 390,
+  "elements": 563
+ },
+ "pageScreens": 13.57,
+ "sidewaysScroll": false,
+ "text": {
+  "lt13": 0,
+  "lt14": 1484,
+  "lt15": 1503,
+  "total": 9165
+ },
+ "targets": {
+  "total": 61,
+  "small": 3
+ },
+ "axe": [],
+ "screens": 14,
+ "capped": false,
+ "clsAfterScroll": 0.018658446200518167,
+ "errors": []
+}

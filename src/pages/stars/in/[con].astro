@@ -43,7 +43,8 @@ const sight = (m: number) => (m <= 1.5 ? 'One of the brightest in the sky' : m <
   <section class="row">
     <div class="hang"><h2>Finding it</h2></div>
     <div class="prose">
-      <p data-finding={JSON.stringify(shape)}><span data-finding-text>{londonText}</span> <span data-finding-how>This is worked out from the positions of its stars, for London.</span> Times are by the Sun: where clocks go forward for summer, add an hour.</p>
+      <p data-finding={JSON.stringify(shape)}><span data-finding-text>{londonText}</span> <span data-finding-how>This is worked out from the positions of its stars, for London<span data-guess>, a guess from your device's clock</span>. <a href="/sky#where">Change place</a>.</span> Times are by the Sun: where clocks go forward for summer, add an hour.</p>
+      <noscript><style>[data-guess] { display: none; }</style></noscript>
       <p>Its brightest star is <a href={starHref(stars[0])}>{stars[0].name}</a>, {fmtLy(stars[0].distPc * LY_PER_PC)} light years away. <a href="/sky">The sky map</a> shows what is up tonight.</p>
     </div>
   </section>

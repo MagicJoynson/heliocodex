@@ -1,0 +1,33 @@
+{
+ "name": "stars-hub",
+ "path": "/stars",
+ "width": 1920,
+ "height": 1080,
+ "base": "https://heliocodex.com",
+ "status": 200,
+ "clsLoad": 0.03369876321549278,
+ "doc": {
+  "scrollHeight": 4492,
+  "scrollWidth": 1920,
+  "elements": 4069
+ },
+ "pageScreens": 4.16,
+ "sidewaysScroll": false,
+ "text": {
+  "lt13": 0,
+  "lt14": 741,
+  "lt15": 1130,
+  "total": 4095
+ },
+ "targets": {
+  "total": 624,
+  "small": 52
+ },
+ "axe": [],
+ "screens": 5,
+ "capped": false,
+ "clsAfterScroll": 0.03369876321549278,
+ "errors": [
+  "console: TypeError: o.href.indexOf is not a function\n    at c (https://heliocodex.com/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js:1:576)\n    at i (https://heliocodex.com/cdn-cgi/scripts/5c5d"
+ ]
+}

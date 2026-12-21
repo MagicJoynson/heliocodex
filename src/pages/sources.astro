@@ -28,6 +28,7 @@ import { HYG, MCCONNACHIE, SDSS, WMAP, places, D3_CELESTIAL } from '../lib/v2/at
       <p class="ledger-lead">Every number, map and photograph here, and who made it. The words are written for this site. Where something is drawn by the computer rather than measured or photographed, it says so below. If you find a mistake, it is ours, not theirs.</p>
     </header>
 
+    <noscript><style>.src-jump[hidden], .src-find[hidden] { display: none !important; }</style></noscript>
     <nav class="src-jump" aria-label="Sections of this page" data-jump hidden></nav>
     <form class="src-find" role="search" data-no-submit hidden>
       <label for="sfind">Find a source</label>
@@ -253,7 +254,7 @@ import { HYG, MCCONNACHIE, SDSS, WMAP, places, D3_CELESTIAL } from '../lib/v2/at
 <style is:global>
   :root {
     --ink: #ece7dc; --ink-soft: #d8d2c5; --ink-faint: #a8a296; --accent: #e9c48a;
-    --s-serif: 'Spectral', Georgia, serif; --s-mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --s-serif: 'Spectral', 'Spectral Fallback', Georgia, serif; --s-mono: 'IBM Plex Mono', 'Plex Fallback', ui-monospace, monospace;
     --rule: rgba(236,231,220,.14);
   }
   body { background: #0b0b0c; }
@@ -290,7 +291,9 @@ import { HYG, MCCONNACHIE, SDSS, WMAP, places, D3_CELESTIAL } from '../lib/v2/at
   .ledger section[hidden] { display: none; }
   /* the jump bar stays under the header; on a phone it is one row you swipe along, each link a 44 px target */
   .src-jump { position: sticky; top: var(--header-h); z-index: 4; display: flex; gap: .2rem 1.4rem; overflow-x: auto; scrollbar-width: none; margin: 0 0 1.4rem; background: rgba(11,11,12,.94); border-block: 1px solid var(--rule); }
-  .src-jump[hidden], .src-find[hidden] { display: none; }
+  /* until the script has built them, the bar and the find box keep their space (visibility, not display), so the ledger does not jump; without script they collapse (see the noscript style) */
+  .src-jump[hidden] { display: flex; visibility: hidden; min-height: 44px; }
+  .src-find[hidden] { display: grid; visibility: hidden; }
   .src-jump a { flex: none; display: flex; align-items: center; min-height: 44px; font: 400 var(--fs-cap)/1.2 var(--s-serif); text-decoration: none; color: var(--ink-soft); white-space: nowrap; }
   .src-find { display: grid; grid-template-columns: auto minmax(0, 24rem) auto; gap: .4rem 1rem; align-items: baseline; margin: 0 0 2rem; }
   .src-find label { font: 400 .8125rem/1.4 var(--s-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }

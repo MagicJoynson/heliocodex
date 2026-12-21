@@ -1,0 +1,31 @@
+{
+ "name": "deep-sky-record",
+ "path": "/deep-sky/crab-nebula",
+ "width": 1920,
+ "height": 1080,
+ "base": "https://heliocodex.com",
+ "status": 200,
+ "clsLoad": 0.0026921316547158323,
+ "doc": {
+  "scrollHeight": 3131,
+  "scrollWidth": 1920,
+  "elements": 343
+ },
+ "pageScreens": 2.9,
+ "sidewaysScroll": false,
+ "text": {
+  "lt13": 0,
+  "lt14": 122,
+  "lt15": 904,
+  "total": 4042
+ },
+ "targets": {
+  "total": 57,
+  "small": 9
+ },
+ "axe": [],
+ "screens": 3,
+ "capped": false,
+ "clsAfterScroll": 0.0026921316547158323,
+ "errors": []
+}

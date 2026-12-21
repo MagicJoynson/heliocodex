@@ -1,0 +1,31 @@
+{
+ "name": "telescope-record",
+ "path": "/telescopes/webb",
+ "width": 1920,
+ "height": 1080,
+ "base": "https://heliocodex.com",
+ "status": 200,
+ "clsLoad": 0.0034665758344862192,
+ "doc": {
+  "scrollHeight": 2528,
+  "scrollWidth": 1920,
+  "elements": 323
+ },
+ "pageScreens": 2.34,
+ "sidewaysScroll": false,
+ "text": {
+  "lt13": 0,
+  "lt14": 94,
+  "lt15": 978,
+  "total": 3391
+ },
+ "targets": {
+  "total": 54,
+  "small": 1
+ },
+ "axe": [],
+ "screens": 3,
+ "capped": false,
+ "clsAfterScroll": 0.0034665758344862192,
+ "errors": []
+}

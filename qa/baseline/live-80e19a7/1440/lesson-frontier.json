@@ -1,0 +1,31 @@
+{
+ "name": "lesson-frontier",
+ "path": "/learn/are-we-alone/the-frontier",
+ "width": 1440,
+ "height": 900,
+ "base": "https://heliocodex.com",
+ "status": 200,
+ "clsLoad": 0.013342663189086076,
+ "doc": {
+  "scrollHeight": 6891,
+  "scrollWidth": 1440,
+  "elements": 869
+ },
+ "pageScreens": 7.66,
+ "sidewaysScroll": false,
+ "text": {
+  "lt13": 12,
+  "lt14": 1376,
+  "lt15": 1400,
+  "total": 10500
+ },
+ "targets": {
+  "total": 76,
+  "small": 14
+ },
+ "axe": [],
+ "screens": 8,
+ "capped": false,
+ "clsAfterScroll": 0.013342663189086076,
+ "errors": []
+}

@@ -4,6 +4,15 @@
 @import '@fontsource/spectral/400.css';
 @import '@fontsource/ibm-plex-mono/400.css';
 
+/* Stand-in faces with the web fonts' metrics, so text does not reflow when a web font arrives (review E1, layout shift).
+   Numbers: width of 6,000 characters of the site's own text in each web font (weight by weight) against Times New Roman / Courier New, measured in a browser; vertical metrics from the font files. */
+@font-face { font-family: 'Spectral Fallback'; font-weight: 300; src: local('Times New Roman'), local('Liberation Serif'), local('Tinos'), local('Times'); size-adjust: 107.07%; ascent-override: 98.9%; descent-override: 43.2%; line-gap-override: 0%; }
+@font-face { font-family: 'Spectral Fallback'; font-weight: 400 900; src: local('Times New Roman'), local('Liberation Serif'), local('Tinos'), local('Times'); size-adjust: 108.93%; ascent-override: 97.3%; descent-override: 42.5%; line-gap-override: 0%; }
+@font-face { font-family: 'Fraunces Fallback'; font-weight: 100 324; src: local('Times New Roman'), local('Liberation Serif'), local('Tinos'), local('Times'); size-adjust: 110.54%; ascent-override: 88.5%; descent-override: 23%; line-gap-override: 0%; }
+@font-face { font-family: 'Fraunces Fallback'; font-weight: 325 374; src: local('Times New Roman'), local('Liberation Serif'), local('Tinos'), local('Times'); size-adjust: 112.35%; ascent-override: 87%; descent-override: 22.7%; line-gap-override: 0%; }
+@font-face { font-family: 'Fraunces Fallback'; font-weight: 375 900; src: local('Times New Roman'), local('Liberation Serif'), local('Tinos'), local('Times'); size-adjust: 114.15%; ascent-override: 85.7%; descent-override: 22.3%; line-gap-override: 0%; }
+@font-face { font-family: 'Plex Fallback'; src: local('Courier New'), local('Liberation Mono'), local('Cousine'), local('Courier'); size-adjust: 100%; ascent-override: 102.5%; descent-override: 27.5%; line-gap-override: 0%; }
+
 :root {
   --bg: #07080d;
   --bg-raised: #0e1018;
@@ -12,9 +21,9 @@
   --ink-soft: #cdc7bb;
   --ink-faint: #a29d92;
   --accent: #ffb347;
-  --serif: 'Spectral', Georgia, serif;
-  --sans: 'Spectral', Georgia, serif;
-  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --serif: 'Spectral', 'Spectral Fallback', Georgia, serif;
+  --sans: 'Spectral', 'Spectral Fallback', Georgia, serif;
+  --mono: 'IBM Plex Mono', 'Plex Fallback', ui-monospace, monospace;
   --gutter: clamp(16px, 4vw, 48px);
   --header-h: 56px;
   /* The type scale. Running text is --fs-body in a column no wider than --measure (about 65 characters). Use these names, not new sizes. */
@@ -33,7 +42,7 @@
 /* Four breakpoints are used across the site: 560, 760, 980 and 1100 px. */
 
 /* Headings follow the wordmark: Fraunces. Body text stays Spectral. The world pages (World layout) keep their own display faces. */
-h1, h2, h3 { font-family: 'Fraunces Variable', Georgia, serif !important; }
+h1, h2, h3 { font-family: 'Fraunces Variable', 'Fraunces Fallback', Georgia, serif !important; }
 /* ...except the small mono labels that happen to be headings. */
 .tn-where h2, .margin h3, .side h3, .wo-todo h2, .back h2, .letter h3 { font-family: var(--r-mono, var(--mono)) !important; }
 
@@ -52,7 +61,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.15; mar
 h1 { font-size: clamp(2.6rem, 7vw, 5rem); font-weight: 300; }
 h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
 h3 { font-size: 1.15rem; }
-p { margin: 0 0 1em; max-width: 66ch; }
+p { margin: 0 0 1em; max-width: 33em; } /* 33em, not 66ch: the same width in Spectral (its zero is half an em) but it does not change when the web font replaces the stand-in */
 .mono { font-family: var(--mono); font-feature-settings: 'zero'; }
 .eyebrow { font: 400 0.78rem/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
@@ -150,7 +159,7 @@ p { margin: 0 0 1em; max-width: 66ch; }
   .hero-viewer { height: min(78svh, 680px); }
   .hero-text { padding: 56px var(--gutter) 56px 56px; margin: 0; align-self: center; }
 }
-.hero-text .tagline { font: 400 1.25rem/1.4 var(--serif); color: var(--ink-soft); margin: 16px 0 24px; max-width: 30ch; }
+.hero-text .tagline { font: 400 1.25rem/1.4 var(--serif); color: var(--ink-soft); margin: 16px 0 24px; max-width: 15em; }
 .facts-strip { display: grid; grid-template-columns: repeat(2, auto); gap: 14px 32px; justify-content: start; margin-top: 8px; }
 .facts-strip div span { display: block; font: 400 0.7rem/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); }
 .facts-strip div b { font: 400 1.35rem var(--serif); }

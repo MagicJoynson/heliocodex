@@ -1,0 +1,31 @@
+{
+ "name": "sky-events",
+ "path": "/sky/events",
+ "width": 1440,
+ "height": 900,
+ "base": "https://heliocodex.com",
+ "status": 200,
+ "clsLoad": 0.04808984980328093,
+ "doc": {
+  "scrollHeight": 17421,
+  "scrollWidth": 1440,
+  "elements": 1085
+ },
+ "pageScreens": 19.36,
+ "sidewaysScroll": false,
+ "text": {
+  "lt13": 0,
+  "lt14": 3574,
+  "lt15": 3614,
+  "total": 16606
+ },
+ "targets": {
+  "total": 108,
+  "small": 1
+ },
+ "axe": [],
+ "screens": 20,
+ "capped": false,
+ "clsAfterScroll": 0.04808984980328093,
+ "errors": []
+}

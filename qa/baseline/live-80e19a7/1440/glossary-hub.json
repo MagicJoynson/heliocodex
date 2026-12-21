@@ -1,0 +1,31 @@
+{
+ "name": "glossary-hub",
+ "path": "/glossary",
+ "width": 1440,
+ "height": 900,
+ "base": "https://heliocodex.com",
+ "status": 200,
+ "clsLoad": 0.001030106658307613,
+ "doc": {
+  "scrollHeight": 16517,
+  "scrollWidth": 1440,
+  "elements": 1576
+ },
+ "pageScreens": 18.35,
+ "sidewaysScroll": false,
+ "text": {
+  "lt13": 0,
+  "lt14": 1142,
+  "lt15": 1166,
+  "total": 24424
+ },
+ "targets": {
+  "total": 297,
+  "small": 2
+ },
+ "axe": [],
+ "screens": 19,
+ "capped": false,
+ "clsAfterScroll": 0.001030106658307613,
+ "errors": []
+}

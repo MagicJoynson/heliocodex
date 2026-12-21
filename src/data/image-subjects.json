@@ -1,0 +1,91 @@
+{
+ "/img/learn/aurora-from-iss.jpg": [
+  "earth"
+ ],
+ "/img/learn/earth-at-night-black-marble.jpg": [
+  "earth"
+ ],
+ "/img/learn/earth-blue-marble-apollo-17.jpg": [
+  "earth"
+ ],
+ "/img/learn/earth-crescent-over-moon-artemis-ii.jpg": [
+  "earth"
+ ],
+ "/img/learn/earth-epic-june-december-2025.jpg": [
+  "earth"
+ ],
+ "/img/learn/earth-moon-dscovr-2015.jpg": [
+  "earth"
+ ],
+ "/img/learn/earth-thin-air-sunrise-iss.jpg": [
+  "earth"
+ ],
+ "/img/learn/earthrise-apollo-8.jpg": [
+  "earth"
+ ],
+ "/img/learn/earthset-artemis-ii.jpg": [
+  "earth"
+ ],
+ "/img/learn/galilean-moons-galileo.jpg": [
+  "jupiter"
+ ],
+ "/img/learn/iss-over-earth.jpg": [
+  "earth"
+ ],
+ "/img/learn/jupiter-aurora-hubble.jpg": [
+  "jupiter"
+ ],
+ "/img/learn/jupiter-juno-2019.jpg": [
+  "jupiter"
+ ],
+ "/img/learn/mars-cheyava-falls-perseverance.jpg": [
+  "mars"
+ ],
+ "/img/learn/mars-hubble-2018.jpg": [
+  "mars"
+ ],
+ "/img/learn/mars-viking-global.jpg": [
+  "mars"
+ ],
+ "/img/learn/mercury-transit-2016-sdo.jpg": [
+  "sun",
+  "mercury"
+ ],
+ "/img/learn/neptune-voyager-2.jpg": [
+  "neptune"
+ ],
+ "/img/learn/saturn-backlit-cassini-2013.jpg": [
+  "saturn"
+ ],
+ "/img/learn/saturn-cassini-portrait-2004.jpg": [
+  "saturn"
+ ],
+ "/img/learn/saturn-ring-wave-cassini.jpg": [
+  "saturn"
+ ],
+ "/img/learn/solar-flare-sdo-2014.jpg": [
+  "sun"
+ ],
+ "/img/learn/solar-spectrum-kitt-peak.jpg": [
+  "sun"
+ ],
+ "/img/learn/sun-filament-sdo.jpg": [
+  "sun"
+ ],
+ "/img/learn/sun-sunspots-sdo.jpg": [
+  "sun"
+ ],
+ "/img/learn/total-solar-eclipse-2017.jpg": [
+  "sun"
+ ],
+ "/img/learn/uranus-rings-webb.jpg": [
+  "uranus"
+ ],
+ "/img/learn/venus-mariner-10.jpg": [
+  "venus"
+ ],
+ "/img/learn/venus-transit-2012-sdo.jpg": [
+  "sun",
+  "venus"
+ ]
+}

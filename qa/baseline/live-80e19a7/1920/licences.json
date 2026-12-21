@@ -1,0 +1,31 @@
+{
+ "name": "licences",
+ "path": "/licences",
+ "width": 1920,
+ "height": 1080,
+ "base": "https://heliocodex.com",
+ "status": 200,
+ "clsLoad": 0.007547485791116094,
+ "doc": {
+  "scrollHeight": 12648,
+  "scrollWidth": 1920,
+  "elements": 514
+ },
+ "pageScreens": 11.71,
+ "sidewaysScroll": false,
+ "text": {
+  "lt13": 0,
+  "lt14": 367,
+  "lt15": 391,
+  "total": 18637
+ },
+ "targets": {
+  "total": 109,
+  "small": 14
+ },
+ "axe": [],
+ "screens": 12,
+ "capped": false,
+ "clsAfterScroll": 0.007547485791116094,
+ "errors": []
+}

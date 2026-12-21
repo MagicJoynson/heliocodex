@@ -1,0 +1,272 @@
+{
+ "about": {
+  "screens": 2,
+  "median": 0.164,
+  "under_quarter": 1.0
+ },
+ "accessibility": {
+  "screens": 7,
+  "median": 0.183,
+  "under_quarter": 1.0
+ },
+ "atlas-galaxies": {
+  "screens": 6,
+  "median": 0.195,
+  "under_quarter": 1.0
+ },
+ "atlas-hub": {
+  "screens": 9,
+  "median": 0.157,
+  "under_quarter": 1.0
+ },
+ "atlas-plate": {
+  "screens": 3,
+  "median": 0.146,
+  "under_quarter": 1.0
+ },
+ "atlas-small-bodies": {
+  "screens": 10,
+  "median": 0.164,
+  "under_quarter": 1.0
+ },
+ "atlas-stars": {
+  "screens": 6,
+  "median": 0.181,
+  "under_quarter": 1.0
+ },
+ "constellation": {
+  "screens": 6,
+  "median": 0.165,
+  "under_quarter": 1.0
+ },
+ "cookies": {
+  "screens": 11,
+  "median": 0.19,
+  "under_quarter": 0.909
+ },
+ "corrections": {
+  "screens": 3,
+  "median": 0.149,
+  "under_quarter": 1.0
+ },
+ "deep-sky-hub": {
+  "screens": 9,
+  "median": 0.272,
+  "under_quarter": 0.444
+ },
+ "deep-sky-messier-table": {
+  "screens": 5,
+  "median": 0.172,
+  "under_quarter": 1.0
+ },
+ "deep-sky-record": {
+  "screens": 3,
+  "median": 0.179,
+  "under_quarter": 0.667
+ },
+ "discovery": {
+  "screens": 4,
+  "median": 0.138,
+  "under_quarter": 1.0
+ },
+ "explore-3d": {
+  "screens": 1,
+  "median": 0.296,
+  "under_quarter": 0.0
+ },
+ "explore-list": {
+  "screens": 5,
+  "median": 0.145,
+  "under_quarter": 1.0
+ },
+ "glossary-hub": {
+  "screens": 14,
+  "median": 0.202,
+  "under_quarter": 1.0
+ },
+ "glossary-term": {
+  "screens": 1,
+  "median": 0.098,
+  "under_quarter": 1.0
+ },
+ "help": {
+  "screens": 2,
+  "median": 0.103,
+  "under_quarter": 1.0
+ },
+ "history-hub": {
+  "screens": 3,
+  "median": 0.127,
+  "under_quarter": 1.0
+ },
+ "history-record": {
+  "screens": 3,
+  "median": 0.15,
+  "under_quarter": 1.0
+ },
+ "home": {
+  "screens": 6,
+  "median": 0.266,
+  "under_quarter": 0.5
+ },
+ "learn-facts": {
+  "screens": 22,
+  "median": 0.185,
+  "under_quarter": 1.0
+ },
+ "learn-hub": {
+  "screens": 6,
+  "median": 0.19,
+  "under_quarter": 1.0
+ },
+ "learn-pack": {
+  "screens": 3,
+  "median": 0.169,
+  "under_quarter": 1.0
+ },
+ "learn-subject": {
+  "screens": 3,
+  "median": 0.144,
+  "under_quarter": 1.0
+ },
+ "lesson-first-look": {
+  "screens": 16,
+  "median": 0.099,
+  "under_quarter": 1.0
+ },
+ "lesson-frontier": {
+  "screens": 7,
+  "median": 0.175,
+  "under_quarter": 1.0
+ },
+ "lesson-physics": {
+  "screens": 6,
+  "median": 0.134,
+  "under_quarter": 1.0
+ },
+ "lesson-second-look": {
+  "screens": 5,
+  "median": 0.191,
+  "under_quarter": 1.0
+ },
+ "licences": {
+  "screens": 12,
+  "median": 0.186,
+  "under_quarter": 0.833
+ },
+ "not-found": {
+  "screens": 2,
+  "median": 0.118,
+  "under_quarter": 1.0
+ },
+ "planet-earth": {
+  "screens": 10,
+  "median": 0.313,
+  "under_quarter": 0.3
+ },
+ "planet-jupiter": {
+  "screens": 10,
+  "median": 0.154,
+  "under_quarter": 1.0
+ },
+ "privacy": {
+  "screens": 21,
+  "median": 0.223,
+  "under_quarter": 0.762
+ },
+ "saved": {
+  "screens": 2,
+  "median": 0.155,
+  "under_quarter": 1.0
+ },
+ "search": {
+  "screens": 2,
+  "median": 0.071,
+  "under_quarter": 1.0
+ },
+ "sky": {
+  "screens": 4,
+  "median": 0.226,
+  "under_quarter": 0.75
+ },
+ "sky-events": {
+  "screens": 17,
+  "median": 0.118,
+  "under_quarter": 1.0
+ },
+ "sky-week": {
+  "screens": 7,
+  "median": 0.145,
+  "under_quarter": 1.0
+ },
+ "sources": {
+  "screens": 23,
+  "median": 0.238,
+  "under_quarter": 0.696
+ },
+ "spacecraft-hub": {
+  "screens": 3,
+  "median": 0.122,
+  "under_quarter": 1.0
+ },
+ "spacecraft-record": {
+  "screens": 3,
+  "median": 0.17,
+  "under_quarter": 1.0
+ },
+ "star-record": {
+  "screens": 3,
+  "median": 0.142,
+  "under_quarter": 1.0
+ },
+ "stars-catalogue": {
+  "screens": 3,
+  "median": 0.147,
+  "under_quarter": 1.0
+ },
+ "stars-hub": {
+  "screens": 5,
+  "median": 0.145,
+  "under_quarter": 1.0
+ },
+ "sun": {
+  "screens": 11,
+  "median": 0.2,
+  "under_quarter": 0.727
+ },
+ "telescope-record": {
+  "screens": 3,
+  "median": 0.167,
+  "under_quarter": 1.0
+ },
+ "telescopes-hub": {
+  "screens": 3,
+  "median": 0.116,
+  "under_quarter": 1.0
+ },
+ "terms": {
+  "screens": 13,
+  "median": 0.21,
+  "under_quarter": 0.923
+ },
+ "universe": {
+  "screens": 3,
+  "median": 0.173,
+  "under_quarter": 1.0
+ },
+ "world-record": {
+  "screens": 5,
+  "median": 0.178,
+  "under_quarter": 1.0
+ },
+ "worlds-catalogue": {
+  "screens": 5,
+  "median": 0.147,
+  "under_quarter": 1.0
+ },
+ "worlds-hub": {
+  "screens": 9,
+  "median": 0.15,
+  "under_quarter": 1.0
+ }
+}

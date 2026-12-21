@@ -1,0 +1,31 @@
+{
+ "name": "help",
+ "path": "/help",
+ "width": 1920,
+ "height": 1080,
+ "base": "https://heliocodex.com",
+ "status": 200,
+ "clsLoad": 0.02334908846474479,
+ "doc": {
+  "scrollHeight": 1626,
+  "scrollWidth": 1920,
+  "elements": 291
+ },
+ "pageScreens": 1.51,
+ "sidewaysScroll": false,
+ "text": {
+  "lt13": 0,
+  "lt14": 9,
+  "lt15": 33,
+  "total": 1284
+ },
+ "targets": {
+  "total": 54,
+  "small": 1
+ },
+ "axe": [],
+ "screens": 2,
+ "capped": false,
+ "clsAfterScroll": 0.02334908846474479,
+ "errors": []
+}

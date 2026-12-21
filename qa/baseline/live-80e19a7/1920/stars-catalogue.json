@@ -1,0 +1,31 @@
+{
+ "name": "stars-catalogue",
+ "path": "/stars/catalogue",
+ "width": 1920,
+ "height": 1080,
+ "base": "https://heliocodex.com",
+ "status": 200,
+ "clsLoad": 0.42001646672943493,
+ "doc": {
+  "scrollHeight": 2668,
+  "scrollWidth": 1920,
+  "elements": 349
+ },
+ "pageScreens": 2.47,
+ "sidewaysScroll": false,
+ "text": {
+  "lt13": 0,
+  "lt14": 220,
+  "lt15": 552,
+  "total": 2974
+ },
+ "targets": {
+  "total": 56,
+  "small": 3
+ },
+ "axe": [],
+ "screens": 3,
+ "capped": false,
+ "clsAfterScroll": 0.42001646672943493,
+ "errors": []
+}

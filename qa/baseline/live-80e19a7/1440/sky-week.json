@@ -1,0 +1,31 @@
+{
+ "name": "sky-week",
+ "path": "/sky/week",
+ "width": 1440,
+ "height": 900,
+ "base": "https://heliocodex.com",
+ "status": 200,
+ "clsLoad": 0.07820143202374828,
+ "doc": {
+  "scrollHeight": 6524,
+  "scrollWidth": 1440,
+  "elements": 774
+ },
+ "pageScreens": 7.25,
+ "sidewaysScroll": false,
+ "text": {
+  "lt13": 0,
+  "lt14": 428,
+  "lt15": 522,
+  "total": 7942
+ },
+ "targets": {
+  "total": 55,
+  "small": 2
+ },
+ "axe": [],
+ "screens": 8,
+ "capped": false,
+ "clsAfterScroll": 0.07820143202374828,
+ "errors": []
+}

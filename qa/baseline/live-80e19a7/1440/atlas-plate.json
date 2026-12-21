@@ -1,0 +1,31 @@
+{
+ "name": "atlas-plate",
+ "path": "/atlas/mars",
+ "width": 1440,
+ "height": 900,
+ "base": "https://heliocodex.com",
+ "status": 200,
+ "clsLoad": 0.0017919122138631688,
+ "doc": {
+  "scrollHeight": 2949,
+  "scrollWidth": 1440,
+  "elements": 402
+ },
+ "pageScreens": 3.28,
+ "sidewaysScroll": false,
+ "text": {
+  "lt13": 0,
+  "lt14": 207,
+  "lt15": 231,
+  "total": 2719
+ },
+ "targets": {
+  "total": 52,
+  "small": 3
+ },
+ "axe": [],
+ "screens": 4,
+ "capped": false,
+ "clsAfterScroll": 0.0017919122138631688,
+ "errors": []
+}

@@ -4,6 +4,7 @@
  * subjects that are ideas run through all of those places, so they stand apart.
  */
 import tones from '../../data/image-tones.json';
+import subjects from '../../data/image-subjects.json';
 import { portraits } from '../portraits';
 import { PACKS, packLessons } from './packs';
 import type { Lesson } from '../v2/margin/content';
@@ -76,4 +77,20 @@ export function cover(l: Lesson): { src: string; caption: string } | null {
     }
   }
   return null;
+}
+
+const tagged = subjects as Record<string, string[]>;
+/**
+ * The small picture on a world page's "Lessons about ..." card. It must show that world: a photograph in the lesson that is tagged
+ * with the world in src/data/image-subjects.json, else the world's own portrait. A picture with no tag for this world never gets through.
+ * Throws if the chosen picture is neither, so a mismatched card (a Mars photograph on the Jupiter page) fails the build.
+ */
+export function worldThumb(l: Lesson, world: string): { src: string; face: boolean } | null {
+  const found: string[] = [];
+  for (const lv of l.levels) for (const m of (lv.body ?? '').matchAll(/src="(\/img\/learn\/[^"]+\.(?:jpg|png|webp))"/g)) found.push(m[1]);
+  const own = found.find((s) => (lit[s] ?? 1) >= 0.08 && tagged[s]?.includes(world));
+  const portrait = portraits.find((p) => p.slug === world);
+  const pick = own ? { src: own, face: false } : portrait ? { src: portrait.src, face: true } : null;
+  if (pick && !pick.face && !tagged[pick.src]?.includes(world)) throw new Error(`worldThumb: ${pick.src} is not tagged with ${world}`);
+  return pick;
 }

@@ -1,0 +1,31 @@
+{
+ "name": "atlas-galaxies",
+ "path": "/atlas/galaxies",
+ "width": 390,
+ "height": 844,
+ "base": "https://heliocodex.com",
+ "status": 200,
+ "clsLoad": 0,
+ "doc": {
+  "scrollHeight": 10929,
+  "scrollWidth": 390,
+  "elements": 573
+ },
+ "pageScreens": 12.95,
+ "sidewaysScroll": false,
+ "text": {
+  "lt13": 0,
+  "lt14": 891,
+  "lt15": 1172,
+  "total": 7179
+ },
+ "targets": {
+  "total": 30,
+  "small": 2
+ },
+ "axe": [],
+ "screens": 13,
+ "capped": false,
+ "clsAfterScroll": 0,
+ "errors": []
+}

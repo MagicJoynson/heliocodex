@@ -1,0 +1,31 @@
+{
+ "name": "worlds-catalogue",
+ "path": "/worlds/catalogue",
+ "width": 1920,
+ "height": 1080,
+ "base": "https://heliocodex.com",
+ "status": 200,
+ "clsLoad": 0.37050974447148327,
+ "doc": {
+  "scrollHeight": 5398,
+  "scrollWidth": 1920,
+  "elements": 1312
+ },
+ "pageScreens": 5,
+ "sidewaysScroll": false,
+ "text": {
+  "lt13": 0,
+  "lt14": 134,
+  "lt15": 158,
+  "total": 7377
+ },
+ "targets": {
+  "total": 238,
+  "small": 6
+ },
+ "axe": [],
+ "screens": 5,
+ "capped": false,
+ "clsAfterScroll": 0.37050974447148327,
+ "errors": []
+}

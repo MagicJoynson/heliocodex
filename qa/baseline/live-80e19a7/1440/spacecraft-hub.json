@@ -1,0 +1,31 @@
+{
+ "name": "spacecraft-hub",
+ "path": "/spacecraft",
+ "width": 1440,
+ "height": 900,
+ "base": "https://heliocodex.com",
+ "status": 200,
+ "clsLoad": 0.003669718123070988,
+ "doc": {
+  "scrollHeight": 2725,
+  "scrollWidth": 1440,
+  "elements": 303
+ },
+ "pageScreens": 3.03,
+ "sidewaysScroll": false,
+ "text": {
+  "lt13": 0,
+  "lt14": 618,
+  "lt15": 642,
+  "total": 2762
+ },
+ "targets": {
+  "total": 56,
+  "small": 1
+ },
+ "axe": [],
+ "screens": 4,
+ "capped": false,
+ "clsAfterScroll": 0.003669718123070988,
+ "errors": []
+}

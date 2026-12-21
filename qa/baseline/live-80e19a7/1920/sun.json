@@ -1,0 +1,31 @@
+{
+ "name": "sun",
+ "path": "/sun",
+ "width": 1920,
+ "height": 1080,
+ "base": "https://heliocodex.com",
+ "status": 200,
+ "clsLoad": 0.0009784871560555917,
+ "doc": {
+  "scrollHeight": 11136,
+  "scrollWidth": 1920,
+  "elements": 514
+ },
+ "pageScreens": 10.31,
+ "sidewaysScroll": false,
+ "text": {
+  "lt13": 0,
+  "lt14": 762,
+  "lt15": 1281,
+  "total": 5797
+ },
+ "targets": {
+  "total": 71,
+  "small": 10
+ },
+ "axe": [],
+ "screens": 11,
+ "capped": false,
+ "clsAfterScroll": 0.0035953805907763567,
+ "errors": []
+}

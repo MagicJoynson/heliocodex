@@ -1,0 +1,31 @@
+{
+ "name": "planet-earth",
+ "path": "/earth",
+ "width": 1920,
+ "height": 1080,
+ "base": "https://heliocodex.com",
+ "status": 200,
+ "clsLoad": 0.0013730114948602371,
+ "doc": {
+  "scrollHeight": 9843,
+  "scrollWidth": 1920,
+  "elements": 584
+ },
+ "pageScreens": 9.11,
+ "sidewaysScroll": false,
+ "text": {
+  "lt13": 0,
+  "lt14": 588,
+  "lt15": 1224,
+  "total": 4755
+ },
+ "targets": {
+  "total": 74,
+  "small": 11
+ },
+ "axe": [],
+ "screens": 10,
+ "capped": false,
+ "clsAfterScroll": 0.002114331539766288,
+ "errors": []
+}

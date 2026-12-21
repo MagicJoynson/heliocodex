@@ -1,0 +1,31 @@
+{
+ "name": "glossary-term",
+ "path": "/glossary/accretion",
+ "width": 1920,
+ "height": 1080,
+ "base": "https://heliocodex.com",
+ "status": 200,
+ "clsLoad": 0.04425168542116267,
+ "doc": {
+  "scrollHeight": 1080,
+  "scrollWidth": 1920,
+  "elements": 260
+ },
+ "pageScreens": 1,
+ "sidewaysScroll": false,
+ "text": {
+  "lt13": 0,
+  "lt14": 5,
+  "lt15": 29,
+  "total": 914
+ },
+ "targets": {
+  "total": 47,
+  "small": 1
+ },
+ "axe": [],
+ "screens": 1,
+ "capped": false,
+ "clsAfterScroll": 0.04425168542116267,
+ "errors": []
+}

@@ -23,10 +23,10 @@ const plates = [
 ];
 // the words for each step: the headline, one sentence under it, and where "Explore in 3D" goes
 const words = [
-  { h: 'The nearest star beyond the Sun is about 40 trillion kilometres away.', t: 'That is Proxima Centauri, 4.25 light years from here. Start on the Earth, 12,742 km across, and step out to the edge of what can be seen.', go: 'earth' },
+  { h: 'The Earth is 12,742 km across.', t: 'Every ocean, mountain and city we know is on this one world. Start here and step out, one picture at a time, to the edge of what can be seen.', go: 'earth' },
   { h: 'The Sun is 109 Earths across.', t: 'It is 1.39 million km from edge to edge, and every planet in the Solar System goes round it.', go: 'solar-system' },
   { h: `Neptune’s orbit alone is ${nep} billion kilometres across.`, t: 'The eight planets, each on its own path round the Sun, drawn to one scale.', go: 'solar-system' },
-  { h: 'The stars nearest the Sun are all within about 9 light years.', t: 'This is Proxima Centauri, the nearest of them, as the Hubble telescope sees it. Its light takes 4.25 years to reach us.', go: 'neighbourhood' },
+  { h: 'The nearest star beyond the Sun is about 40 trillion kilometres away.', t: 'That is Proxima Centauri, as the Hubble telescope sees it. Its light takes 4.25 years to reach us, and the stars nearest the Sun all lie within about 9 light years.', go: 'neighbourhood' },
   { h: 'Every star you can see by eye belongs to this one galaxy.', t: 'It is about 100,000 light years across. Heliocodex is a codex of all of it, and of what lies beyond.', go: 'milky-way' },
   { h: 'Everything we can see is about 93 billion light years across.', t: 'Edge to edge, as the distance is today: 46 billion light years each way. That is not the age of the light.', go: 'cosmic-web' },
 ];
@@ -63,6 +63,11 @@ const orbitR = Object.entries(facts.planets as unknown as Record<string, { eleme
     <div class="zoom-steps" role="tablist" aria-label="How far out to look">
       {plates.map((p, i) => <button type="button" role="tab" id={`zoom-tab-${i}`} aria-controls="zoom-panel" aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-i={i}><span>{p.name}</span></button>)}
     </div>
+    <div class="zoom-pager" aria-label="Step through the pictures">
+      <button type="button" class="zp-prev" id="zp-prev" aria-label="Back to the previous step" disabled><span aria-hidden="true">‹</span> Back</button>
+      <span class="zp-bars" aria-hidden="true">{plates.map((_, i) => <i data-on={i === 0 ? 'true' : 'false'}></i>)}</span>
+      <button type="button" class="zp-next" id="zp-next" aria-label="Next step">Next <span aria-hidden="true">›</span></button>
+    </div>
   </div>
 </section>
 
@@ -73,6 +78,9 @@ const orbitR = Object.entries(facts.planets as unknown as Record<string, { eleme
     const plates = Array.from(root.querySelectorAll<HTMLElement>('.zp'));
     const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role=tab]'));
     const q = (id: string) => document.getElementById(id)!;
+    const fit = () => root.style.setProperty('--room', `${(root.querySelector('.zoom-text') as HTMLElement).offsetTop}px`);
+    fit();
+    new ResizeObserver(fit).observe(root.querySelector('.zoom-text')!);
     const panel = q('zoom-panel');
     const set = (n: number, focus = false) => {
       plates.forEach((el, i) => { el.dataset.state = i === n ? 'now' : i < n ? 'past' : 'next'; });
@@ -87,7 +95,14 @@ const orbitR = Object.entries(facts.planets as unknown as Record<string, { eleme
       const row = tabs[n].parentElement!;
       row.scrollTo({ left: Math.max(0, tabs[n].offsetLeft - 16), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       if (focus) tabs[n].focus({ preventScroll: true });
+      cur = n;
+      (q('zp-prev') as HTMLButtonElement).disabled = n === 0;
+      (q('zp-next') as HTMLButtonElement).disabled = n === meta.length - 1;
+      root.querySelectorAll<HTMLElement>('.zp-bars i').forEach((el, i) => { el.dataset.on = String(i <= n); });
     };
+    let cur = 0;
+    q('zp-prev').addEventListener('click', () => set(Math.max(0, cur - 1)));
+    q('zp-next').addEventListener('click', () => set(Math.min(meta.length - 1, cur + 1)));
     tabs.forEach((b, i) => {
       b.addEventListener('click', () => set(i));
       b.addEventListener('keydown', (e) => {
@@ -116,7 +131,7 @@ const orbitR = Object.entries(facts.planets as unknown as Record<string, { eleme
   .zoom-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(7,8,13,.88) 0%, rgba(7,8,13,.62) 38%, rgba(7,8,13,0) 66%), linear-gradient(0deg, rgba(7,8,13,.9) 0%, rgba(7,8,13,0) 30%); }
   .zoom-text { position: absolute; z-index: 2; left: 0; right: 0; top: 50%; translate: 0 -54%; padding: 0 var(--edge); }
   .zoom-step { margin: 0 0 1rem; font: 400 .8125rem/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
-  .zoom h1 { font: 350 clamp(2.2rem, 4.4vw, 3.9rem)/1.06 'Fraunces Variable', Georgia, serif; letter-spacing: -.02em; margin: 0; max-width: 15ch; text-wrap: balance; color: #f4efe4; }
+  .zoom h1 { font: 350 clamp(2.2rem, 4.4vw, 3.9rem)/1.06 'Fraunces Variable', 'Fraunces Fallback', Georgia, serif; letter-spacing: -.02em; margin: 0; max-width: 15ch; text-wrap: balance; color: #f4efe4; }
   .zoom-lede { margin: 1.1rem 0 0; max-width: 31rem; font: 300 clamp(1.05rem, 1rem + .35vw, 1.25rem)/1.5 var(--serif); color: #e6e0d4; text-shadow: 0 0 12px rgba(7,8,13,.9); }
   .zoom-cta { margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: .7rem; }
   .zoom-enter, .zoom-browse { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.5rem; border-radius: 999px; font: 400 1.1rem/1 var(--serif); text-decoration: none; }
@@ -132,22 +147,32 @@ const orbitR = Object.entries(facts.planets as unknown as Record<string, { eleme
   .zoom-steps button:hover { color: #fff; }
   .zoom-steps button[aria-selected=true] { color: #f4efe4; border-top-color: var(--accent); }
   .zoom-steps button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+  .zoom-pager { display: none; }
   /* between a phone and a wide laptop the headline column and the picture share the width, so the picture is smaller and further right */
   @media (min-width: 761px) and (max-width: 1180px) { .zp { --cx: 79%; } .zp-orbits { --cx: 79%; } .zd { width: min(36vw, 56svh); } .zp-orbits svg { width: min(50vw, 60svh); height: min(50vw, 60svh); } .zoom-lede { max-width: 24rem; } }
   @media (prefers-reduced-motion: reduce) { .zp, .zp[data-state=now] { transition: none; } }
   @media (max-width: 760px) {
-    .zoom { height: max(560px, calc(100svh - var(--header-h, 56px) - 120px)); }
-    .zp { --cy: 21%; }
-    .zd { width: min(50vw, 24svh); }
-    .zp-orbits svg { width: 52vw; height: 52vw; }
+    /* the text sits at the bottom in the flow and the picture takes whatever room is left above it (--room is set from the text's top edge), so the two cannot overlap at any phone size */
+    .zoom { height: auto; min-height: max(560px, calc(100svh - var(--header-h, 56px) - 120px)); padding-top: 120px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; }
+    .zp { --cy: calc(var(--room, 200px) / 2); }
+    .zd { width: min(50vw, 200px, calc(var(--room, 200px) - 28px)); }
+    .zp-orbits svg { width: min(52vw, 200px, calc(var(--room, 200px) - 28px)); height: min(52vw, 200px, calc(var(--room, 200px) - 28px)); }
     .zoom-shade { background: linear-gradient(0deg, rgba(7,8,13,.95) 0%, rgba(7,8,13,.78) 45%, rgba(7,8,13,0) 70%); }
-    .zoom-text { top: auto; bottom: 84px; translate: none; }
+    .zoom-text { position: relative; top: auto; left: auto; right: auto; translate: none; padding: 0 var(--edge) 1rem; }
+    .zoom-foot { position: relative; }
     .zoom h1 { font-size: 1.95rem; max-width: none; }
     .zoom-lede { font-size: 1rem; margin-top: .7rem; }
     .zoom-cta { margin-top: 1rem; }
     .zoom-credit { display: none; }
-    .zoom-steps { display: flex; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; margin: 0 calc(var(--edge) * -1); padding: 0 var(--edge); }
-    .zoom-steps::-webkit-scrollbar { display: none; }
-    .zoom-steps button { flex: none; white-space: nowrap; padding: .9rem 1.1rem 1rem 0; min-height: 52px; font-size: 1rem; scroll-snap-align: start; }
+    /* on a phone six names do not fit, so the tab row gives way to Back, six marks and Next */
+    .zoom-steps { display: none; }
+    .zoom-pager { display: flex; align-items: center; gap: .9rem; border-top: 1px solid rgba(236,231,220,.35); padding: .35rem 0 .5rem; }
+    .zoom-pager button { appearance: none; background: none; border: 0; min-width: 72px; min-height: 48px; padding: 0 .2rem; font: 400 1.0625rem/1 var(--serif); color: #f4efe4; cursor: pointer; }
+    .zoom-pager .zp-next { text-align: right; color: var(--accent); }
+    .zoom-pager button:disabled { color: #8d887d; cursor: default; }
+    .zoom-pager button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+    .zp-bars { flex: 1; display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+    .zp-bars i { height: 3px; border-radius: 2px; background: rgba(236,231,220,.3); }
+    .zp-bars i[data-on=true] { background: var(--accent); }
   }
 </style>

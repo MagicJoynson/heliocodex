@@ -19,6 +19,11 @@ import '../../styles/record.css';
   </article>
 </Base>
 
+<style is:global>
+  /* the star's page is written by script: keep the footer below the fold until it arrives */
+  #cat-star { min-height: 100vh; }
+</style>
+
 <script>
   import { starPage, nameOf, type PageStar } from '../../lib/sky/star';
   import { enliven } from '../../lib/sky/starpage';

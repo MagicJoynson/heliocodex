@@ -10,6 +10,10 @@ import PrintFrom from '../components/PrintFrom.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import ThreeDReturn from '../components/ThreeDReturn.astro';
 import { shareFor } from '../lib/share';
+// The three faces nearly every page uses, fetched with the page instead of after its styles, so text rarely changes face (and reflows) as it is read.
+import spectral300 from '@fontsource/spectral/files/spectral-latin-300-normal.woff2?url';
+import spectral400 from '@fontsource/spectral/files/spectral-latin-400-normal.woff2?url';
+import fraunces from '@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2?url';
 interface Props { title: string; description?: string; path?: string; accent?: string; noindex?: boolean; jsonld?: Record<string, unknown> | Record<string, unknown>[] }
 const { title, description = 'An interactive, data-driven atlas of the Sun and the planets, built on open NASA and JPL data.', path = '/', accent, noindex, jsonld } = Astro.props;
 const url = new URL(path, Astro.site).toString();
@@ -22,6 +26,7 @@ const full = title === 'Heliocodex' || `${title} · Heliocodex`.length > 60 ? ti
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {[spectral300, spectral400, fraunces].map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
     <title>{full}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}

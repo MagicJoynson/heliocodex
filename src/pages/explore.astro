@@ -1206,7 +1206,7 @@ import { groups } from '../lib/nav';
     </script>
 
     <style is:global>
-      :root { color-scheme: dark; scrollbar-width: thin; scrollbar-color: rgba(236,231,220,.35) rgba(9,9,11,.6); --ink: #ece7dc; --soft: #b9b2a5; --faint: #8a847a; --warm: #f1c98e; --line: rgba(236,231,220,.22); --glass: rgba(9,9,11,.82); --serif: 'Spectral', Georgia, serif; --mono: 'IBM Plex Mono', ui-monospace, monospace; --gut: clamp(16px, 3vw, 32px); --top: max(clamp(12px, 2.4vh, 22px), env(safe-area-inset-top)); --bot: max(clamp(14px, 3vh, 28px), env(safe-area-inset-bottom)); }
+      :root { color-scheme: dark; scrollbar-width: thin; scrollbar-color: rgba(236,231,220,.35) rgba(9,9,11,.6); --ink: #ece7dc; --soft: #b9b2a5; --faint: #8a847a; --warm: #f1c98e; --line: rgba(236,231,220,.22); --glass: rgba(9,9,11,.82); --serif: 'Spectral', 'Spectral Fallback', Georgia, serif; --mono: 'IBM Plex Mono', 'Plex Fallback', ui-monospace, monospace; --gut: clamp(16px, 3vw, 32px); --top: max(clamp(12px, 2.4vh, 22px), env(safe-area-inset-top)); --bot: max(clamp(14px, 3vh, 28px), env(safe-area-inset-bottom)); }
       * { box-sizing: border-box; }
       html, body { margin: 0; height: 100%; background: #000; color: var(--ink); overflow: hidden; }
       body { font-family: var(--serif); -webkit-font-smoothing: antialiased; }
