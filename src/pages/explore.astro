@@ -248,6 +248,8 @@ import { groups } from '../lib/nav';
         <li><button type="button" data-go="cosmic-web">Universe</button></li>
       </ol>
     </nav>
+    <div class="scrim scrim-t" aria-hidden="true"></div>
+    <div class="scrim scrim-b" aria-hidden="true"></div>
     <div class="vignette" id="vignette" aria-hidden="true"></div>
     <canvas class="streaks" id="streaks" aria-hidden="true"></canvas>
     <!-- a trip in progress: where to, how far, how fast, and the two ways to cut it short. It sits in the readout's corner, clear of what you are flying to -->
@@ -318,6 +320,35 @@ import { groups } from '../lib/nav';
       try { prefs = JSON.parse(localStorage.getItem(KEY) ?? '{}') ?? {}; } catch {}
       const save = () => { try { localStorage.setItem(KEY, JSON.stringify(prefs)); } catch {} };
       const systemReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // a phone-width screen: the layout below 601 px
+      const narrow = matchMedia('(max-width: 600px)');
+      /**
+       * The passing hint sits low in the middle of the view. If anything is already there (the readout, the speed pill,
+       * the pad, the dock or the pills, the date line) it rises to sit just above the highest of them, so it never lands on another panel.
+       */
+      const placeHint = () => {
+        const h = $('hint');
+        h.style.bottom = '';
+        const hr = h.getBoundingClientRect();
+        const boxes = ['.readout', '#gears', '#pad', '#controls', '#clock', '#eta', '#coach', '#tour']
+          .map((q) => document.querySelector(q) as HTMLElement | null)
+          .filter((e): e is HTMLElement => !!e && !e.hidden)
+          .map((e) => e.getBoundingClientRect())
+          .filter((b) => b.width > 0 && b.height > 0 && b.left < hr.right && hr.left < b.right);
+        let top = hr.top;
+        for (let moved = true, n = 0; moved && n < 8; n++) {
+          moved = false;
+          for (const b of boxes) if (b.bottom > top - 12 && b.top < top + hr.height + 12) { top = b.top - 12 - hr.height; moved = true; }
+        }
+        if (top < hr.top) h.style.bottom = `${Math.round(innerHeight - top - hr.height)}px`;
+      };
+      let hintT = 0;
+      const showHint = (ms: number) => {
+        const h = $('hint');
+        placeHint(); h.classList.add('show');
+        clearTimeout(hintT); hintT = window.setTimeout(() => h.classList.remove('show'), ms);
+      };
+      addEventListener('resize', () => { if ($('hint').classList.contains('show')) placeHint(); });
       const reducedNow = () => prefs.reduced ?? systemReduced;
 
       const AU = 149_597_870_700;
@@ -482,12 +513,15 @@ import { groups } from '../lib/nav';
             }
             $('tech').textContent = r.tech;
             {
-              const dl = drawnLine(r), gen = $('gen'), d = dl && (r.far || r.note === undefined) ? dl : null;
-              const sig = d ? d.head + '|' + d.full : r.note ?? '';
+              const dl = drawnLine(r), gen = $('gen'), note = r.note ?? '';
+              // on a phone a long note shows its first sentence, and the rest is a tap away, so it does not fill the sky
+              const cut = narrow.matches ? note.indexOf('. ') : -1;
+              const d = dl && (r.far || r.note === undefined) ? dl : cut > 0 ? { head: note.slice(0, cut + 1), full: note.slice(cut + 2), more: true } : null;
+              const sig = d ? d.head + '|' + d.full : note;
               if (gen.dataset.sig !== sig) {
                 gen.dataset.sig = sig; gen.replaceChildren();
                 if (d) {
-                  const b = document.createElement('button'); b.type = 'button'; b.className = 'dr'; b.setAttribute('aria-expanded', 'false'); b.textContent = d.head;
+                  const b = document.createElement('button'); b.type = 'button'; b.className = 'more' in d ? 'dr more' : 'dr'; b.setAttribute('aria-expanded', 'false'); b.textContent = d.head;
                   const f = document.createElement('span'); f.className = 'dr-full'; f.hidden = true; f.textContent = d.full;
                   b.addEventListener('click', () => { f.hidden = !f.hidden; b.setAttribute('aria-expanded', String(!f.hidden)); });
                   gen.append(b, f);
@@ -564,7 +598,7 @@ import { groups } from '../lib/nav';
             $('threshold').setAttribute('inert', '');
             $('said').textContent = `The 3D view is ready, at ${world.focus.name}. The controls are at the end of the page. Press M for the guide.`;
             if (!prefs.coached) { $('coach').hidden = false; body.classList.add('coaching'); }
-            else { $('hint').classList.add('show'); setTimeout(() => $('hint').classList.remove('show'), 9000); }
+            else { showHint(9000); }
             // ?go=<id>&d=<km>: carry on to a place once the way in has arrived (the atlas links here)
             const go = params.get('go');
             // a star waits for the catalogue to load, for up to 15 seconds
@@ -958,9 +992,8 @@ import { groups } from '../lib/nav';
         const h = $('hint');
         h.querySelector('.fine-only')!.textContent = 'W A S D to move · drag to look · E and Q up and down · scroll or . and , for speed · X brakes · Esc stops you, then circles a world (not near the ground), F flies free again';
         h.querySelector('.coarse-only')!.textContent = 'Drag to look · press the pad for ahead or astern · slide the throttle for speed';
-        h.classList.add('show'); clearTimeout(flyHintT); flyHintT = window.setTimeout(() => h.classList.remove('show'), 8000);
+        showHint(8000);
       };
-      let flyHintT = 0;
       const toggleFly = () => { const on = world.mode !== 'free'; world.setFree(on); if (on) flyHint(); else $('hint').classList.remove('show'); };
       world.onPadFree(() => { if (body.classList.contains('arrived')) toggleFly(); });
       world.onGear((g) => { $('said').textContent = `Speed: ${gearName(g)}.`; if (!$('gears').hidden && !gearPanel().contains(document.activeElement)) openGear(); });
@@ -1629,6 +1662,78 @@ import { groups } from '../lib/nav';
       .gen:has(.dr-full:not([hidden])) { background: rgba(8, 8, 10, .8); padding: 0 .7rem; }
       .gen .dr-full { font: 400 .9375rem/1.45 var(--serif); text-transform: none; letter-spacing: 0; color: var(--ink); }
       body:not(.in) .gen, body.margin-open .gen { visibility: hidden; }
+
+      /* ---- a long note on a phone: its first sentence, with a sign that there is more */
+      .gen .dr.more::after { content: '+'; margin-left: .45em; color: var(--warm); }
+      .gen .dr.more[aria-expanded='true']::after { content: '\2212'; }
+
+      /* ---- the speed pill always sits over the readout, never beside it, so the bottom row has room for the date line and the pills */
+      .hud-l { flex-direction: column-reverse; align-items: flex-start; gap: 8px; }
+      .gears { margin-bottom: 12px; }
+
+      /*
+       * ---- a phone: two quiet bands, with the sky open between them. The top band is the ribbon, one line for where you
+       * are (with Back at its right-hand end) and the note; the bottom band is the readout and the pad, just above the dock.
+       * No boxes behind text: a soft fade from the edge of the screen keeps it readable instead.
+       */
+      .scrim { position: fixed; z-index: 3; left: 0; right: 0; pointer-events: none; opacity: 0; transition: opacity 1s ease .4s; display: none; }
+      @media (max-width: 600px) {
+        .scrim { display: block; }
+        body.arrived .scrim { opacity: 1; }
+        body.ui-hidden .scrim, body.margin-open .scrim { opacity: 0; }
+        .scrim-t { top: 0; height: calc(var(--top) + 210px); background: linear-gradient(to bottom, rgba(7,8,13,.92) 0, rgba(7,8,13,.78) 45%, rgba(7,8,13,0) 100%); }
+        .scrim-b { bottom: 0; height: calc(var(--dock) + 190px); background: linear-gradient(to top, rgba(7,8,13,.94) 0, rgba(7,8,13,.8) 40%, rgba(7,8,13,0) 100%); }
+        body.tripping .scrim-b { height: calc(var(--dock) + 230px); }
+
+        /* the ribbon loses its box: the fade behind it is enough */
+        .scale { background: none; padding-top: 0; }
+        /* where you are, and Back, on one line under the ribbon */
+        .crumbs { top: calc(var(--top) + 108px); }
+        body:has(.back-chip:not(:disabled)) .crumbs { max-width: calc(100vw - 2 * var(--gut) - min(40vw, 11rem) - 10px); }
+        .back-chip { top: calc(var(--top) + 108px); left: auto; right: var(--gut); max-width: min(40vw, 11rem); padding: 0 14px; }
+        /* the note under that line, clear of the Codex tab */
+        .gen, body:has(.back-chip:not(:disabled)) .gen { top: calc(var(--top) + 156px); left: var(--gut); max-width: calc(100vw - 2 * var(--gut) - 52px); background: none; padding: .1rem 0 .1rem .7rem; }
+        .gen:has(.dr) { padding-left: .7rem; border-left: 2px solid rgba(241, 201, 142, .6); }
+        .gen:has(.dr-full:not([hidden])) { background: rgba(8, 8, 10, .8); }
+        .gen .dr { min-height: 44px; }
+        /* the Codex tab: shorter, and lower, so it sits beside the sky rather than beside the note */
+        body .margin-tab { top: 42%; padding: .8rem .5rem; }
+
+        /* the readout without a box, smaller, on one line where it can be */
+        .readout { background: none; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 0; margin: 0; border-radius: 0; }
+        .readout .v { font-size: 1.625rem; line-height: 1.1; }
+        .hud { padding-bottom: calc(var(--dock) + 14px); }
+        .gears { margin-bottom: 4px; }
+        .gear-pill { min-height: 44px; padding: 0 14px; }
+        /* the pad: narrower and shorter, level with the readout */
+        .pad { width: 60px; height: 124px; padding: 16px 0; border-radius: 30px; bottom: calc(var(--dock) + 14px); }
+        @media (pointer: coarse) { body.free .hud-l { max-width: calc(100vw - 2 * var(--gut) - 72px); } }
+        /* the first-visit card stands alone: the readout and the pad wait until it is gone */
+        body.coaching .hud, body.coaching .pad { opacity: 0; visibility: hidden; }
+        body.coaching .hud { padding-bottom: calc(var(--dock) + 14px); }
+        /* the passing hint: full width between the margins, above the bottom band (placeHint lifts it clear) */
+        .hint { left: var(--gut); right: calc(var(--gut) + 40px); width: auto; max-width: none; transform: none; bottom: calc(var(--dock) + 14px); padding: 9px 14px; font-size: .9375rem; }
+      }
+      /* the narrowest phones: the ribbon's names stay on one line, and the readout keeps to its column beside the pad */
+      @media (max-width: 360px) {
+        .scale button { white-space: nowrap; padding-left: 2px; padding-right: 2px; }
+        .readout .v { font-size: 1.375rem; }
+        .readout .k, .readout .k2 { letter-spacing: .02em; }
+        .pad { width: 56px; }
+        @media (pointer: coarse) { body.free .hud-l { max-width: calc(100vw - 2 * var(--gut) - 66px); } }
+      }
+      /* the place line on a phone runs out before Back: names in it shorten rather than run under */
+      @media (max-width: 600px) {
+        .crumbs ol { overflow: hidden; }
+        .crumbs li:not(:last-child) > * { display: block; line-height: 44px; }
+        /* with Back on the same line, the place line keeps its last two steps; the ribbon above already says how far out you are */
+        body:has(.back-chip:not(:disabled)) .crumbs li:not(:nth-last-child(-n+2)) { display: none; }
+        body:has(.back-chip:not(:disabled)) .crumbs li:nth-last-child(2)::before { content: none; }
+        /* if even two will not fit, the step above gives way first, then the place itself, each ending in … */
+        body:has(.back-chip:not(:disabled)) .crumbs li:nth-last-child(2) { flex: 0 100 auto; min-width: 4.5em; }
+        body:has(.back-chip:not(:disabled)) .crumbs li:last-child { flex: 0 1 auto; min-width: 0; }
+        body:has(.back-chip:not(:disabled)) .crumbs li:last-child > span { display: block; line-height: 44px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      }
 
       @media (prefers-reduced-motion: reduce) {
         .ticks { animation: none; }
