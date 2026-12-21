@@ -19,6 +19,8 @@ import '../../styles/lesson.css';
 import { loadScenes } from '../../lib/learn/stories';
 import { resolveSteps, runsOf } from '../../lib/learn/steps';
 import ReaderTools from '../ReaderTools.astro';
+import { packsOf } from '../../lib/learn/packs';
+import { mistakeLink } from '../../lib/reader';
 import { allLessons, allTerms, allFacts, STRAND_NAMES, LEVEL_NAMES, levelOf, type Lesson } from '../../lib/v2/margin/content';
 
 interface Props { lesson: Lesson }
@@ -38,6 +40,8 @@ const predict = lesson.data.predict;
 const words = lesson.data.terms.map((id) => terms.find((t) => t.id === id)!);
 const named = recordsForLesson({ id: lesson.id, title: lesson.data.title, summary: lesson.data.summary, text: lesson.levels.map((l) => l.body ?? '').join(' ') });
 const worthKnowing = facts.filter((f) => f.about.includes(lesson.id)).slice(0, 5);
+const nextId = packsOf(lesson.id)[0]?.after ?? lesson.data.next[0];
+const nextLesson = nextId ? lessons.find((l) => l.id === nextId) : undefined;
 const title = (id: string) => lessons.find((l) => l.id === id)!.data.title;
 const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', theory: 'From a model, not a direct measurement' } as const;
 ---
@@ -51,6 +55,7 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
         <p class="lead">{lesson.data.summary}</p>
         {lesson.data.wrong && <WrongIdea idea={lesson.data.wrong.idea} why={lesson.data.wrong.why} />}
         <a class="l-begin" href={predict ? '#predict' : '#first-look'}>Begin</a>
+        <ReaderTools title={lesson.data.title} path={`/learn/${lesson.id}`} variant="top" />
       </div>
       <p class="cap" data-caption></p>
     </header>
@@ -79,6 +84,10 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
 
       {lesson.data.questions && <EndQuestions questions={lesson.data.questions} />}
 
+      {nextLesson && (
+        <p class="l-next"><a class="btn" href={`/learn/${nextLesson.id}`}>Next lesson: {nextLesson.data.title}</a></p>
+      )}
+
       {deeper.length > 0 && (
         <section class="deeper" aria-labelledby="deeper-h">
           <h2 id="deeper-h">Go deeper</h2>
@@ -97,6 +106,9 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
         </section>
       )}
 
+      <details class="about-lesson">
+        <summary>About this lesson</summary>
+        <div class="about-in">
       <section class="row">
         <div class="hang"><h2>Words used here</h2></div>
         <dl class="words">
@@ -142,15 +154,17 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
 
       <PackLinks lesson={lesson.id} titles={Object.fromEntries(lessons.map((l) => [l.id, l.data.title]))} />
 
-      {(lesson.data.needs.length > 0 || lesson.data.next.length > 0) && (
+      {lesson.data.needs.length > 0 && (
         <nav class="row onward" aria-label="Other lessons">
           <div class="hang"><h2>Keep going</h2></div>
           <ul class="plain-list">
             {lesson.data.needs.map((id) => <li><span class="label">Helps to read first</span><a href={`/learn/${id}`}>{title(id)}</a></li>)}
-            {lesson.data.next.map((id) => <li><span class="label">Next</span><a href={`/learn/${id}`}>{title(id)}</a></li>)}
           </ul>
         </nav>
       )}
+          <p class="aside small-note">Spotted something wrong? <a href={mistakeLink(lesson.data.title, `https://heliocodex.com/learn/${lesson.id}`)}>Report a mistake</a>. The link opens an email to support@fallinghippo.com with this page filled in. Please leave out names, ages and schools.</p>
+        </div>
+      </details>
     </div>
   </article>
   <VideoEmbeds />

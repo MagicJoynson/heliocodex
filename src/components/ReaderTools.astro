@@ -3,26 +3,26 @@
 // Loads nothing from anyone else. It stores only what the reader asks it to: "Save this page" and, on a lesson, "Mark as read" keep a note in this browser (src/lib/keep.ts). Sharing uses the browser's own share menu, or copies the address.
 import { mistakeLink } from '../lib/reader';
 import { lessonOf } from '../lib/keep';
-interface Props { title: string; path: string }
-const { title, path } = Astro.props;
+interface Props { title: string; path: string; variant?: 'foot' | 'top' }
+const { title, path, variant = 'foot' } = Astro.props;
 const url = new URL(path, Astro.site).toString();
 const lesson = lessonOf(path);
 ---
-<section class="reader-tools" aria-label="This page" data-title={title} data-url={url} data-path={path.replace(/(.)\/$/, '$1')} data-lesson={lesson ?? undefined}>
+<section class:list={['reader-tools', variant === 'top' && 'rt-top']} aria-label="This page" data-title={title} data-url={url} data-path={path.replace(/(.)\/$/, '$1')} data-lesson={lesson ?? undefined}>
   <div class="rt-row">
     <div class="rt-group" aria-label="Keep">
-      <button type="button" class="rt-btn" data-save hidden>Save this page</button>
-      {lesson && <button type="button" class="rt-btn" data-read hidden>Mark this lesson as read</button>}
+      <button type="button" class="rt-btn" data-save hidden>{variant === 'top' ? 'Save' : 'Save this page'}</button>
+      {lesson && <button type="button" class="rt-btn" data-read hidden>{variant === 'top' ? 'Mark as read' : 'Mark this lesson as read'}</button>}
     </div>
     <div class="rt-group" aria-label="Share and report">
-      <button type="button" class="rt-btn" data-share hidden>Share this page</button>
-      <button type="button" class="rt-btn" data-print hidden>Print or save as PDF</button>
+      <button type="button" class="rt-btn" data-share hidden>{variant === 'top' ? 'Share' : 'Share this page'}</button>
+      <button type="button" class="rt-btn" data-print hidden>{variant === 'top' ? 'Print' : 'Print or save as PDF'}</button>
       <a class="rt-btn" href={mistakeLink(title, url)}>Report a mistake</a>
     </div>
   </div>
   <p class="rt-say" role="status" aria-live="polite" data-rt-say></p>
   <p class="rt-note rt-keep" data-rt-keep hidden>Saved pages and read lessons are kept in this browser only, never sent to us. See <a href="/saved">Saved and read</a>.</p>
-  <p class="rt-note">Spotted something wrong? The link opens an email to <a href="mailto:support@fallinghippo.com">support@fallinghippo.com</a> with this page filled in. Please leave out names, ages and schools.</p>
+  {variant === 'foot' && <p class="rt-note">Spotted something wrong? The link opens an email to <a href="mailto:support@fallinghippo.com">support@fallinghippo.com</a> with this page filled in. Please leave out names, ages and schools.</p>}
 </section>
 
 <style>
@@ -39,6 +39,10 @@ const lesson = lessonOf(path);
 .rt-keep { margin-top: .6rem; }
 .rt-keep[hidden] { display: none; }
 .rt-btn[aria-pressed="true"] { border-color: #e9c48a; color: #e9c48a; }
+/* at the top of a lesson: one quiet row under the opening, no box of its own */
+.rt-top { background: none; padding: 0; border: 0; margin-top: 1.5rem; pointer-events: auto; }
+.rt-top .rt-row, .rt-top .rt-group { gap: .5rem .6rem; }
+.rt-top .rt-btn { padding: .6rem .85rem; }
 </style>
 
 <script>
@@ -48,6 +52,7 @@ const lesson = lessonOf(path);
     const title = box.dataset.title || document.title, url = box.dataset.url || location.href;
     const say = box.querySelector<HTMLElement>('[data-rt-say]')!;
     const note = (t: string) => { say.textContent = t; setTimeout(() => { if (say.textContent === t) say.textContent = ''; }, 3500); };
+    const top = box.classList.contains('rt-top');
     const share = box.querySelector<HTMLButtonElement>('[data-share]')!;
     if (typeof navigator.share === 'function' || navigator.clipboard) share.hidden = false;
     share.addEventListener('click', async () => {
@@ -66,8 +71,8 @@ const lesson = lessonOf(path);
     const show = () => {
       const k = load();
       const saved = isSaved(k, path);
-      save.textContent = saved ? 'Saved: remove' : 'Save this page'; save.setAttribute('aria-pressed', String(saved));
-      if (read && lesson) { const r = isRead(k, lesson); read.textContent = r ? 'Marked as read: undo' : 'Mark this lesson as read'; read.setAttribute('aria-pressed', String(r)); }
+      save.textContent = top ? (saved ? 'Saved: remove' : 'Save') : (saved ? 'Saved: remove' : 'Save this page'); save.setAttribute('aria-pressed', String(saved));
+      if (read && lesson) { const r = isRead(k, lesson); read.textContent = r ? 'Marked as read: undo' : top ? 'Mark as read' : 'Mark this lesson as read'; read.setAttribute('aria-pressed', String(r)); }
       keep.hidden = !(saved || (lesson && isRead(k, lesson)));
     };
     try { localStorage.getItem('heliocodex-saved'); save.hidden = false; if (read) read.hidden = false; show(); } catch (e) { /* storage refused: the buttons stay hidden */ }

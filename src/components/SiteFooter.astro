@@ -5,10 +5,14 @@ import '@fontsource/spectral/400.css';
 import '@fontsource/ibm-plex-mono/400.css';
 import { hasReaderTools } from '../lib/reader';
 import ReaderTools from './ReaderTools.astro';
+import { STORY_LESSONS } from '../lib/learn/stories';
 interface Props { title?: string; path?: string }
 const { title = '', path = '' } = Astro.props;
+// a first look in the visual style carries its own row of tools under its opening
+const parts = path.replace(/\/$/, '').split('/');
+const toolsAbove = parts[1] === 'learn' && parts.length === 3 && STORY_LESSONS.includes(parts[2]);
 ---
-{title && path && hasReaderTools(path) && <ReaderTools title={title} path={path} />}
+{title && path && hasReaderTools(path) && !toolsAbove && <ReaderTools title={title} path={path} />}
 <footer class="site-footer">
   <div class="foot-grid">
     <div class="foot-brand">
