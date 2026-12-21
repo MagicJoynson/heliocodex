@@ -1,16 +1,16 @@
 ---
 title: "Cookies and storage"
 description: "Exactly what Heliocodex keeps in your browser, why, for how long and how to remove it. There are no cookies."
-lead: "Heliocodex sets no cookies and loads nothing from advertisers. This page lists the only things it ever keeps on your device, how its visit counting works, how to switch that off, and what the site reads from your device."
-updated: 2026-12-06
+lead: "Heliocodex sets no cookies, shows no adverts of its own and loads nothing from advertisers. The one outside service you can choose to load, a YouTube video, may show its own adverts. This page lists the only things it ever keeps on your device, how its visit counting works, how to switch that off, and what the site reads from your device."
+updated: 2026-12-20
 ---
 
 <div class="short-version">
 
 **The short version**
 
-- No cookies of our own. No adverts. No social media buttons.
-- A few lessons have a NASA video. It loads from YouTube only if you press its Play button, and the line beside the button says what that does (see section 7).
+- No cookies of our own. No adverts of our own. No social media buttons.
+- A few lessons have a NASA video. It loads from YouTube only if you press its Play button, and the line beside the button says what that does (see section 7). YouTube may show its own adverts in a video.
 - One thing is kept for good: the place you chose on the sky map. **Forget my place** on that page removes it.
 - One thing is kept until you close the tab: a one-word note, used only if the 3D view's graphics fail and the page has to start again.
 - One more is kept only if you use the switch below: a note that you don't want to be counted.
@@ -90,7 +90,7 @@ If you say yes, the page receives your position, works out your sky with it and 
 
 Apart from the visit-counting script and a video you choose to play, nothing on heliocodex.com loads from another company's servers: not fonts, not maps, not pictures. The counting script comes from Cloudflare (static.cloudflareinsights.com) and reports to Cloudflare. Cloudflare says that it sets no cookies, and it only loads if you haven't opted out.
 
-**Videos from YouTube.** Some lessons carry a NASA video hosted on YouTube. Until you press its Play button, the page shows a still picture kept on our own server and makes no request to YouTube or Google. When you press play, your browser loads YouTube's player from youtube-nocookie.com, YouTube's privacy-enhanced mode. From then on Google receives your IP address and details of your browser and device, and may store or read information on your device to run the player and count the view, under Google's own privacy policy. Google says that in this mode, views of embedded videos are not used to personalise your YouTube experience or the adverts it shows you outside the embed. We receive nothing from Google and cannot see who has played a video.
+**Videos from YouTube.** Some lessons carry a NASA video hosted on YouTube. Until you press its Play button, the page shows a still picture kept on our own server and makes no request to YouTube or Google. When you press play, your browser loads YouTube's player from youtube-nocookie.com, YouTube's privacy-enhanced mode. From then on Google receives your IP address and details of your browser and device, and may store or read information on your device to run the player and count the view, under Google's own privacy policy. Google says that in this mode, views of embedded videos are not used to personalise your YouTube experience or the adverts it shows you outside the embed. That mode limits personalised adverts; it does not stop YouTube showing adverts, so a video may start with one. We do not place, choose or earn anything from those adverts. We receive nothing from Google and cannot see who has played a video.
 
 Our web host, Cloudflare, may in some situations set a security cookie, usually to tell people from automated attacks. That would be strictly necessary for keeping the site safe, and wouldn't need consent. At the time of writing we have checked and none is set. If that changes, we will list it here.
 

@@ -2,7 +2,7 @@
 title: "Privacy policy"
 description: "What personal data Heliocodex handles, why, who sees it, how long it is kept and what your rights are. In short, almost none."
 lead: "Heliocodex is built so that it does not need to know who you are. This page says exactly what does reach us, what stays on your own device, and what you can do about either."
-updated: 2026-12-06
+updated: 2026-12-20
 ---
 
 <div class="short-version">
@@ -10,7 +10,7 @@ updated: 2026-12-06
 **The short version**
 
 - You don't need an account, and nothing on this site asks for your name, email address or any other detail about you.
-- This site sets no cookies and shows no adverts. It counts visits with Cloudflare Web Analytics, which uses no cookies and doesn't follow you from one visit to the next. You can switch even that off, and it respects your browser's Do Not Track and Global Privacy Control settings. Nothing you do here is profiled.
+- This site sets no cookies and shows no adverts of its own (a YouTube video you choose to play may show its own). It counts visits with Cloudflare Web Analytics, which uses no cookies and doesn't follow you from one visit to the next. You can switch even that off, and it respects your browser's Do Not Track and Global Privacy Control settings. Nothing you do here is profiled.
 - Our web host, Cloudflare, sees your IP address and basic technical details when your browser asks for a page. That is how every website works. We don't download, keep or look at those logs.
 - The sky map can use your position, but only if you tap "Use where I am" and your browser says yes. The position is worked out in your browser and is never sent to us. It is remembered on your device so that other pages can use it, and you can remove it with "Forget my place".
 - You can save pages and mark lessons as read. Those choices are kept in your own browser only, never sent to us, and you can remove them on the Saved and read page.
@@ -79,7 +79,7 @@ We don't use these figures for adverts, to build a profile of anyone or to work 
 
 ### Videos from YouTube
 
-Some lessons carry a video that is hosted on YouTube, which is run by Google. A video loads only when you press its Play button. Until then your browser makes no request to YouTube or Google: the still picture on the poster is kept on our own server, and a line beside the button says what pressing play does. When you press play, your browser loads YouTube's player from youtube-nocookie.com, which is YouTube's privacy-enhanced mode. Google then receives your IP address and details of your browser and device, and it may store or read information on your device to run the player. Google says that in this mode, views of embedded videos are not used to personalise your YouTube experience or the adverts it shows you outside the embed.
+Some lessons carry a video that is hosted on YouTube, which is run by Google. A video loads only when you press its Play button. Until then your browser makes no request to YouTube or Google: the still picture on the poster is kept on our own server, and a line beside the button says what pressing play does. When you press play, your browser loads YouTube's player from youtube-nocookie.com, which is YouTube's privacy-enhanced mode. Google then receives your IP address and details of your browser and device, and it may store or read information on your device to run the player. Google says that in this mode, views of embedded videos are not used to personalise your YouTube experience or the adverts it shows you outside the embed. That mode limits personalised adverts; it does not stop YouTube showing adverts in a video, which we do not place or choose.
 
 For what happens at that point Google is its own controller, under Google's privacy policy, not ours. We receive nothing from it and we cannot see who has played a video. Pressing play is how you consent, and if you don't want that, don't press play. Every video carries its credit and licence beside it (see [licences and credits](/licences)).
 
@@ -264,7 +264,7 @@ We don't make any decisions about you by automated means alone, and we don't use
 
 ## 16. Children
 
-Heliocodex is an educational site, and many of the people who use it will be children. It is built to need nothing from them. There are no accounts, no ads, no tracking across other sites, no profiling and no way to talk to other visitors, and nothing a child types into the sky map or the birthday-star finder leaves their device. We have kept the ICO's Age-Appropriate Design Code (the "Children's code") in mind in building it: we collect as little as we can, we don't profile anyone and we don't use nudges to keep people on the site.
+Heliocodex is an educational site, and many of the people who use it will be children. It is built to need nothing from them. There are no accounts, no adverts of our own (a YouTube video may show its own, and plays only if a visitor presses Play), no tracking across other sites, no profiling and no way to talk to other visitors, and nothing a child types into the sky map or the birthday-star finder leaves their device. We have kept the ICO's Age-Appropriate Design Code (the "Children's code") in mind in building it: we collect as little as we can, we don't profile anyone and we don't use nudges to keep people on the site.
 
 If you are under 13, please ask a parent or carer before you email us. If you're a parent or carer and believe a child has sent us personal data, email us and we'll delete it. We never knowingly ask children for personal data.
 
