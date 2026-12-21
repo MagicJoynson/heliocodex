@@ -345,7 +345,7 @@ import { groups } from '../lib/nav';
       let hintT = 0;
       const showHint = (ms: number) => {
         const h = $('hint');
-        placeHint(); h.classList.add('show');
+        placeHint(); h.classList.add('show'); dispatchEvent(new Event('hc-panels'));
         clearTimeout(hintT); hintT = window.setTimeout(() => h.classList.remove('show'), ms);
       };
       addEventListener('resize', () => { if ($('hint').classList.contains('show')) placeHint(); });

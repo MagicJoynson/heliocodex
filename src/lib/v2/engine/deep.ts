@@ -611,6 +611,9 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
   // the places on screen where text of the page's own sits, so a name is never drawn under it
   let avoid: { left: number; right: number; top: number; bottom: number }[] = [];
   let avoidAt = 0;
+  // the page says when a panel comes or goes (the passing hint), so names move off it at once rather than at the next check
+  const panelsChanged = () => { avoidAt = 0; };
+  addEventListener('hc-panels', panelsChanged);
   /** where a direction from the camera falls on the screen, in CSS pixels; null behind the camera or well off screen */
   function project(dir: V3, view: DeepView): [number, number] | null {
     v.set(dir[0], dir[1], dir[2]).applyQuaternion(invQ);
@@ -775,9 +778,12 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     // ---- names
     if (performance.now() - avoidAt > 400) {
       avoidAt = performance.now();
-      avoid = ['.gen', '.where', '.readout', '.gear-pill', '.back-chip', '.centre', '.eta', '.scale', '#margin-tab', '.crumbs ol', '#hint.show', '#pad', '.coach:not([hidden])', '.tour:not([hidden])', '.controls', '.clock'].map((q) => document.querySelector(q)).filter((e): e is Element => !!e).map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0 && r.height > 0)
-        // a little room round each, so a name never sits hard against a panel
-        .map((r) => ({ left: r.left - 6, right: r.right + 6, top: r.top - 6, bottom: r.bottom + 6 }));
+      avoid = ['.gen', '.where', '.readout', '.gear-pill', '.back-chip', '.centre', '.eta', '.scale', '#margin-tab', '.crumbs ol', '#hint', '#pad', '.coach:not([hidden])', '.tour:not([hidden])', '.controls', '.clock', '.minimap.on'].map((q) => document.querySelector(q)).filter((e): e is Element => !!e)
+        // the passing hint counts for as long as any of it shows, fading in or out
+        .filter((e) => e.id !== 'hint' || e.classList.contains('show') || parseFloat(getComputedStyle(e).opacity) > 0.01)
+        // a little room round each panel, so a name never sits hard against one (the faint centre ring keeps its own size)
+        .map((e) => { const r = e.getBoundingClientRect(), m = e.classList.contains('centre') ? 0 : 6; return { left: r.left - m, right: r.right + m, top: r.top - m, bottom: r.bottom + m, w: r.width, h: r.height }; })
+        .filter((r) => r.w > 0 && r.h > 0);
     }
     shown = 0;
     ledN = 0;
@@ -843,7 +849,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
 
   if (new URLSearchParams(location.search).has('debug')) (globalThis as unknown as { __deep: unknown }).__deep = { gated, root, gains: { galGain, lgGain, webGain, cmbGain } };
 
-  function dispose() { root.removeFromParent(); labels.remove(); }
+  function dispose() { root.removeFromParent(); labels.remove(); removeEventListener('hc-panels', panelsChanged); }
 
   const settled = Promise.allSettled(ready).then((r) => { for (const x of r) if (x.status === 'rejected') console.error('part of the sky beyond the Solar System could not be drawn', x.reason); return r; });
   /** Where star n of stars.bin is, in parsecs from the Sun (engine frame), once the catalogue has loaded. */
