@@ -16,6 +16,9 @@ import Evidence from './Evidence.astro';
 import VideoEmbeds from '../VideoEmbeds.astro';
 import '../../styles/reading.css';
 import '../../styles/lesson.css';
+import { loadScenes } from '../../lib/learn/stories';
+import { resolveSteps, runsOf } from '../../lib/learn/steps';
+import ReaderTools from '../ReaderTools.astro';
 import { allLessons, allTerms, allFacts, STRAND_NAMES, LEVEL_NAMES, levelOf, type Lesson } from '../../lib/v2/margin/content';
 
 interface Props { lesson: Lesson }
@@ -25,6 +28,9 @@ const first = lesson.levels.find((l) => levelOf(l) === 'first-look')!;
 const deeper = lesson.levels.filter((l) => levelOf(l) !== 'first-look');
 // one step of the story for each paragraph of the first look
 const steps = (first.rendered?.html ?? '').split(/(?<=<\/p>|<\/ul>|<\/ol>|<\/table>)\s*(?=<)/).filter((s) => s.trim());
+// each step declares what sits beside it; the steps with a picture are grouped so one picture stays put for the whole group
+const kinds = resolveSteps(await loadScenes[lesson.id]?.(), steps.length);
+const runs = runsOf(steps.map((html, i) => ({ html, i, kind: kinds[i].kind })));
 const minutes = (entry: (typeof deeper)[number]) => Math.max(2, Math.round((entry.body ?? '').split(/\s+/).length / 200));
 const predict = lesson.data.predict;
 const words = lesson.data.terms.map((id) => terms.find((t) => t.id === id)!);
@@ -54,10 +60,14 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
         <h2>{LEVEL_NAMES['first-look'].name}</h2>
         <p class="note">{LEVEL_NAMES['first-look'].reader}</p>
       </div>
-      <Stage class="story-stage" />
-      <ol class="story-steps">
-        {steps.map((html) => <li data-step><div class="prose" set:html={html} /></li>)}
-      </ol>
+      {runs.map((run) => (
+        <div class:list={['run', run.pic ? 'run-pic' : 'run-text']} data-run>
+          {run.pic && <Stage class="story-stage" />}
+          <ol class="story-steps">
+            {run.items.map((it) => <li data-step data-i={it.i} data-pic={it.kind}><div class="prose" set:html={it.html} /></li>)}
+          </ol>
+        </div>
+      ))}
     </section>
 
     <div class="print-figs" data-print-figs hidden></div>
@@ -147,6 +157,7 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
 
 <script>
   import { mount, story, type Scene } from '../../lib/learn/stage';
+  import { resolveSteps } from '../../lib/learn/steps';
   import { loadScenes } from '../../lib/learn/stories';
   import { wirePredict } from '../../lib/learn/predict';
 
@@ -172,16 +183,26 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
     }
   }
 
+  // on a phone the long note under a picture is behind "What this shows", so the picture can stay small
+  document.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest<HTMLButtonElement>('[data-note-btn]');
+    if (!b) return;
+    const open = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', String(open));
+    b.closest('[data-stage]')?.toggleAttribute('data-note-open', open);
+  });
+
   const page = document.querySelector<HTMLElement>('.lesson[data-lesson]');
   const ask = page?.querySelector<HTMLElement>('[data-predict]');
   if (ask) wirePredict(ask);
   const load = page && loadScenes[page.dataset.lesson!];
   if (page && load) {
-    load().then(({ lens, scenes }) => {
-      mount(page.querySelector<HTMLElement>('.l-hero')!, lens);
-      story(page.querySelector<HTMLElement>('[data-story]')!, scenes);
+    load().then((mod) => {
+      const list = resolveSteps(mod, page.querySelectorAll('[data-step]').length);
+      mount(page.querySelector<HTMLElement>('.l-hero')!, mod.lens);
+      page.querySelectorAll<HTMLElement>('[data-run]').forEach((run) => story(run, list));
       page.classList.add('is-live');
-      printPhotos(page, scenes);
+      printPhotos(page, list.flatMap((r) => (r.kind === 'own' && r.scene ? [r.scene] : [])));
     });
   }
 </script>

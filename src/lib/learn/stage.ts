@@ -3,6 +3,8 @@
  * This file sizes the canvas, runs the clock only while the picture is on screen, and holds a
  * still frame for readers who have asked their device for less motion.
  */
+import type { Resolved } from './steps';
+
 export interface Frame {
   ctx: CanvasRenderingContext2D;
   /** Size in CSS pixels. */
@@ -211,19 +213,21 @@ export function mount(host: HTMLElement, first: Scene): Mounted {
 }
 
 /**
- * A story: one picture that stays put while the paragraphs scroll past it. The scene changes
- * to match whichever paragraph is nearest the middle of the window.
+ * A run of steps. If the run has a picture it stays put while the paragraphs go past, and changes to the picture the
+ * paragraph nearest the middle of the window declares (`list[i]`, by the step's data-i): its own, or the last one held.
+ * A run with no picture only marks the step being read.
  */
-export function story(root: HTMLElement, scenes: Scene[]): void {
-  const stage = root.querySelector<HTMLElement>('[data-stage]')!;
+export function story(root: HTMLElement, list: Resolved[]): void {
+  const stage = root.querySelector<HTMLElement>('[data-stage]');
   const steps = [...root.querySelectorAll<HTMLElement>('[data-step]')];
-  const mounted = mount(stage, scenes[0]);
+  const first = steps.map((s) => list[Number(s.dataset.i)]?.scene).find(Boolean);
+  const mounted = stage && first ? mount(stage, first) : null;
   let current = -1, queued = false;
   function pick(): void {
     queued = false;
     // on a phone the picture is pinned to the top, so the words are read in the space under it
-    const under = stage.getBoundingClientRect().bottom;
-    const mid = innerWidth <= 860 ? (Math.min(under, innerHeight * 0.7) + innerHeight) / 2 : innerHeight * 0.5;
+    const under = stage ? stage.getBoundingClientRect().bottom : 0;
+    const mid = innerWidth <= 860 ? (Math.min(Math.max(under, 0), innerHeight * 0.7) + innerHeight) / 2 : innerHeight * 0.5;
     let best = 0, gap = Infinity;
     steps.forEach((s, i) => {
       const b = (s.firstElementChild ?? s).getBoundingClientRect(), d = Math.abs((b.top + b.bottom) / 2 - mid);
@@ -232,7 +236,8 @@ export function story(root: HTMLElement, scenes: Scene[]): void {
     if (best === current) return;
     current = best;
     steps.forEach((s, i) => s.toggleAttribute('data-on', i === best));
-    mounted.set(scenes[Math.min(best, scenes.length - 1)]);
+    const scene = list[Number(steps[best].dataset.i)]?.scene;
+    if (scene && mounted) mounted.set(scene); // a held step has no scene of its own: the picture stays
   }
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(pick); } };
   addEventListener('scroll', ask, { passive: true });
