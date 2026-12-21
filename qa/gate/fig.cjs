@@ -1,0 +1,4 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();
+for(const [w,base] of [[390,'https://heliocodex.com'],[390,'https://claude-wave0-combined.heliocodex.pages.dev'],[320,'https://claude-wave0-combined.heliocodex.pages.dev'],[1440,'https://claude-wave0-combined.heliocodex.pages.dev']]){const c=await b.newContext({viewport:{width:w,height:844}});const p=await c.newPage();await p.goto(base+'/history/galileo-1610');await p.waitForTimeout(1500);
+console.log(w,base.slice(8,20),JSON.stringify(await p.evaluate(()=>[...document.querySelectorAll('main img, article img, figure img')].map(i=>({src:i.getAttribute('src').slice(-30),w:i.getAttribute('width'),h:i.getAttribute('height'),rw:Math.round(i.getBoundingClientRect().width),rh:Math.round(i.getBoundingClientRect().height),cw:Math.round(i.parentElement.getBoundingClientRect().width)})))));await c.close()}
+await b.close()})()

@@ -1,0 +1,3 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();
+for(const base of ['https://heliocodex.com','https://claude-project-thread-q6hpzj.heliocodex.pages.dev'])for(const u of ['/learn/facts','/discovery']){const r=[];for(let i=0;i<4;i++){const c=await b.newContext({viewport:{width:390,height:844}});const p=await c.newPage();await p.addInitScript(()=>{window.__c=0;new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput)window.__c+=e.value}).observe({type:'layout-shift',buffered:true})});await p.goto(base+u);await p.waitForTimeout(2500);r.push(+(await p.evaluate(()=>window.__c)).toFixed(3));await c.close()}console.log(base.slice(8,20),u,r.join(' '))}
+await b.close()})()
