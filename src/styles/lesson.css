@@ -63,14 +63,18 @@ body:has(.lesson) { background: #0b0b0c; }
   .run-pic { display: block; min-height: 0; }
   /* the pinned picture, its two lines of figures and its button are 30% of the screen at most; the long note opens over the words, not inside the 30% */
   .story-stage { height: 30svh; background: var(--night); border-bottom: 1px solid var(--rule); z-index: 2; padding: 0 var(--gutter); }
-  .story-stage figcaption { padding-bottom: .3rem; gap: .1rem; grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
-  .story-stage .say { grid-column: 1 / -1; min-height: 2.9rem; font-size: 1rem; }
-  .note-btn { display: inline-flex; align-items: center; min-height: 32px; padding: 0 0 .1rem; font: 400 .9375rem/1.2 var(--r-serif); color: var(--accent); background: none; border: 0; border-bottom: 1px solid var(--accent); cursor: pointer; justify-self: start; }
+  .story-stage { grid-template-rows: minmax(0, 1fr); }
+  .story-stage figcaption { position: absolute; right: var(--gutter); bottom: 0; padding: 0; gap: 0; display: block; }
+  .story-stage .say { display: none; }
+  .note-btn { display: inline-flex; align-items: center; min-height: 32px; padding: 0 .5rem .1rem; font: 400 .9375rem/1.2 var(--r-serif); color: var(--accent); background: rgba(7,8,13,.78); border: 0; border-bottom: 1px solid var(--accent); cursor: pointer; justify-self: start; }
   .note-btn::after { content: '+'; margin-left: .4em; }
   .note-btn[aria-expanded='true']::after { content: '\2212'; }
   .note-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .story-stage .cap { display: none; }
-  .story-stage[data-note-open] .cap { display: block; position: absolute; left: 0; right: 0; top: 100%; z-index: 3; margin: 0; max-width: none; padding: .8rem var(--gutter) 1rem; background: #141415; border-bottom: 1px solid var(--rule); font-size: .9375rem; line-height: 1.45; }
+  .story-stage[data-note-open] figcaption { left: 0; right: 0; top: 100%; bottom: auto; z-index: 3; padding: .8rem var(--gutter) .6rem; background: #141415; border-bottom: 1px solid var(--rule); display: grid; gap: .5rem; }
+  .story-stage[data-note-open] .say { display: grid; min-height: 0; font-size: 1rem; }
+  .story-stage[data-note-open] .cap { display: block; margin: 0; max-width: none; font-size: .9375rem; line-height: 1.45; }
+  .story-stage[data-note-open] .note-btn { justify-self: start; background: none; padding-left: 0; }
   .story-steps { padding: 1.4rem var(--gutter) 0; }
   .story-steps .prose { font-size: var(--fs-body); font-weight: 400; }
   .run-pic + .run-text, .run-text + .run-pic { margin-top: var(--gap); }
