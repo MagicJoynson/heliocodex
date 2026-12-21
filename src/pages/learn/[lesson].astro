@@ -3,6 +3,8 @@ import Crumbs from '../../components/Crumbs.astro';
 import { render } from 'astro:content';
 import Reading from '../../layouts/Reading.astro';
 import LessonStory from '../../components/learn/LessonStory.astro';
+import ReaderTools from '../../components/ReaderTools.astro';
+import { mistakeLink } from '../../lib/reader';
 import PackLinks from '../../components/learn/PackLinks.astro';
 import WrongIdea from '../../components/learn/WrongIdea.astro';
 import RecordsNamed from '../../components/learn/RecordsNamed.astro';
@@ -64,6 +66,7 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
       <h1>{lesson.data.title}</h1>
       <p class="lead">{lesson.data.summary}</p>
       {lesson.data.wrong && <WrongIdea idea={lesson.data.wrong.idea} why={lesson.data.wrong.why} />}
+      <ReaderTools title={lesson.data.title} path={`/learn/${lesson.id}`} variant="top" />
       {worldPage && <p class="go-see"><a href={`/${worldPage}`}>Visit {worldName}</a><a href={`/explore?go=${worldPage}`}>See {worldName} in 3D</a></p>}
       <ol class="depth" aria-label="Levels of this lesson, each one deeper">
         {levels.map((l, i) => (
@@ -126,6 +129,9 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
     </a>
   )}
 
+  <details class="about-lesson">
+  <summary>About this lesson</summary>
+  <div class="about-in">
   <div class="back">
     <section>
       <h2>Words used here</h2>
@@ -177,11 +183,16 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
       </ul>
     </nav>
   )}
+  <p class="small-note">Spotted something wrong? <a href={mistakeLink(lesson.data.title, `https://heliocodex.com/learn/${lesson.id}`)}>Report a mistake</a>. The link opens an email to support@fallinghippo.com with this page filled in. Please leave out names, ages and schools.</p>
+  </div>
+  </details>
 </Reading>
 )}
 
 <script>
   // Wide tables scroll sideways on a phone and leave the page still.
+  // a wide equation scrolls on its own on a narrow screen, so a keyboard needs to be able to reach it
+  document.querySelectorAll<HTMLElement>('.prose .katex-display').forEach((eq) => { if (eq.scrollWidth > eq.clientWidth + 1) { eq.tabIndex = 0; eq.setAttribute('role', 'region'); eq.setAttribute('aria-label', 'Equation, scrolls sideways'); } });
   document.querySelectorAll('.prose table').forEach((table) => {
     const wrap = document.createElement('div');
     wrap.className = 'table-scroll';
@@ -276,7 +287,7 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
   .n-line { font: 300 1.04rem/1.5 var(--r-serif); color: var(--ink-soft); }
 
   /* the back of the lesson: three short columns, like the end matter of a book */
-  .back { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 3.5rem; margin-top: 3.4rem; padding-top: 2.4rem; border-top: 1px solid var(--rule); }
+  .back { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 3.5rem; margin-top: 1rem; padding-top: 1.4rem; }
   .back h2 { font: 400 .875rem/1.4 var(--r-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint); margin: 0 0 1.2rem; }
   .back .sources { font-size: .9375rem; }
   @media (max-width: 980px) { .back { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
