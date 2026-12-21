@@ -4,7 +4,7 @@
  * the centre going round once in about 230 million years. The shape of the bulge, and the stars
  * dotted about, are drawings of the idea and not a map.
  */
-import { type Scene, SOFT, ACCENT, FAINT, clamp, label, stars, rng } from '../stage';
+import { type Scene, SOFT, ACCENT, FAINT, clamp, label, stars, rng, phone } from '../stage';
 import { type Step, NONE, hold } from '../steps';
 import { TAU, dot, line, ring } from '../kit';
 
@@ -45,7 +45,7 @@ const lap: Scene = {
   stillAt: 5,
   draw({ ctx, w, h, t, say }) {
     backdrop(ctx, w, h, 0.3);
-    const cx = w / 2, cy = h * 0.46, R = Math.min(w * 0.44, h * 0.4), sunR = R * 0.54, w0 = TAU / 14;
+    const tight = phone(w, h), R = tight ? Math.min(w * 0.44, (h - 34) / 2) : Math.min(w * 0.44, h * 0.4), cx = w / 2, cy = tight ? 28 + R : h * 0.46, sunR = R * 0.54, w0 = TAU / 14;
     ring(ctx, cx, cy, R, 'rgba(236,231,220,.25)', 1, [4, 6]);
     // the same speed at every distance, so the turn in a given time is smaller the farther out the star is
     for (const s of FIELD) { const a = s.a + (w0 * sunR / (s.d * R)) * t; dot(ctx, cx + Math.cos(a) * s.d * R, cy + Math.sin(a) * s.d * R, 0.7 + s.b * 1.1, `rgba(240,225,190,${0.3 + s.b * 0.5})`); }
@@ -54,7 +54,10 @@ const lap: Scene = {
     label(ctx, 'The Sun', cx + Math.cos(sa) * sunR, cy + Math.sin(sa) * sunR - 14, { align: 'center', colour: ACCENT, size: 10 });
     dot(ctx, cx, cy, 3, 'rgba(255,235,195,.9)');
     label(ctx, 'Centre', cx, cy + 16, { align: 'center', colour: FAINT, size: 10, nudge: true });
-    label(ctx, `${Math.floor(((t * w0) % TAU) / TAU * 230)} million years into the Sun’s 230 million year lap`, cx, cy + R + 22, { align: 'center', colour: SOFT, size: 10 });
+    const done = Math.floor(((t * w0) % TAU) / TAU * 230);
+    // on a phone the count sits above the disc on one line, clear of the stars and of the button corner
+    if (tight) label(ctx, `${done} of 230 million years`, cx, 12, { align: 'center', colour: SOFT, size: 10, nudge: false });
+    else label(ctx, `${done} million years into the Sun’s 230 million year lap`, cx, cy + R + 22, { align: 'center', colour: SOFT, size: 10 });
     say('Everything goes round the centre', 'Stars nearer in finish a lap sooner');
   },
 };
