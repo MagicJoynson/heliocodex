@@ -3,7 +3,7 @@
  * picture are real. The size comparison is to scale. The bars of seen and unseen mass and the
  * groups falling together are drawings of the idea.
  */
-import { type Scene, SOFT, ACCENT, clamp, ease, label, stars, rng } from '../stage';
+import { type Scene, SOFT, ACCENT, clamp, ease, label, stars, rng, phone } from '../stage';
 import { type Step, NONE } from '../steps';
 import { TAU, photoScene, dot, line } from '../kit';
 
@@ -70,12 +70,12 @@ const grow: Scene = {
   stillAt: 7,
   draw({ ctx, w, h, t, say }) {
     backdrop(ctx, w, h, 0.4);
-    const cx = w / 2, cy = h * 0.4, R = Math.min(w * 0.42, h * 0.36), k = ease(clamp(((t % 14) - 1) / 8, 0, 1));
+    const tight = phone(w, h), cx = w / 2, cy = h * (tight ? 0.58 : 0.4), R = Math.min(w * 0.42, h * (tight ? 0.28 : 0.36)), k = ease(clamp(((t % 14) - 1) / 8, 0, 1));
     for (const g of G) {
       const d = g.d * R * (1 - k * 0.86), a = g.a + k * 1.2, gx = cx + Math.cos(a) * d, gy = cy + Math.sin(a) * d * 0.9, spread = R * (0.1 + k * 0.16);
       for (const [pa, pr, b] of g.n) dot(ctx, gx + Math.cos(pa + t * 0.2) * pr * spread, gy + Math.sin(pa + t * 0.2) * pr * spread, 1 + b * 1.2, `rgba(240,215,160,${0.45 + b * 0.5})`);
     }
-    label(ctx, k < 0.5 ? 'Groups of a few dozen galaxies' : 'One cluster', cx, cy + R + 16, { align: 'center', colour: ACCENT });
+    label(ctx, k < 0.5 ? 'Groups of a few dozen galaxies' : 'One cluster', cx, tight ? 12 : cy + R + 16, { align: 'center', colour: ACCENT, nudge: !tight });
     say('Clusters are built from smaller groups', 'They are still growing today');
   },
 };

@@ -4,7 +4,7 @@
  * stars of Algol hiding each other. The periods and the sizes of the changes are the published ones.
  * The stars themselves are drawings of the idea and are not to scale.
  */
-import { type Scene, INK, SOFT, FAINT, ACCENT, clamp, mix, label, stars, nf } from '../stage';
+import { type Scene, INK, SOFT, FAINT, ACCENT, clamp, mix, label, stars, nf, phone } from '../stage';
 import { type Step, NONE } from '../steps';
 import { TAU, photoScene, sun, dot, line } from '../kit';
 
@@ -12,9 +12,9 @@ const backdrop = stars(130, 88);
 
 /** A graph of light against time, with a marker at the present moment. `f` gives height, 0 to 1, for a phase. */
 function graph(ctx: CanvasRenderingContext2D, w: number, h: number, f: (p: number) => number, phase: number, cycles: number, top: string, bottom: string): void {
-  const x0 = w * 0.1, x1 = w * 0.92, y0 = h * 0.9, y1 = h * 0.64, now = x0 + (x1 - x0) * 0.68;
+  const x0 = w * 0.1, x1 = w * 0.92, y0 = h * (phone(w, h) ? 0.8 : 0.9), y1 = h * 0.64, now = x0 + (x1 - x0) * 0.68;
   line(ctx, [x0, y0, x1, y0], 'rgba(236,231,220,.22)'); line(ctx, [x0, y0, x0, y1 - 6], 'rgba(236,231,220,.22)');
-  label(ctx, top, x0, y1 - 16, { colour: FAINT }); label(ctx, bottom, x0, y0 + 13, { colour: FAINT });
+  label(ctx, top, x0, y1 - 16, { colour: FAINT, nudge: false }); label(ctx, bottom, x0, y0 + 13, { colour: FAINT, nudge: false });
   ctx.beginPath();
   for (let x = x0; x <= now; x += 2) { const p = phase - ((now - x) / (x1 - x0)) * cycles, y = mix(y0, y1, f(((p % 1) + 1) % 1)); if (x === x0) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
   ctx.strokeStyle = ACCENT; ctx.lineWidth = 1.6; ctx.stroke();
@@ -61,9 +61,9 @@ const miraScene: Scene = {
     const P = 332, days = t * 30, p = (days / P) % 1, k = mira(p), mag = mix(10, 3, k), seen = mag <= 6, s = Math.min(w, h);
     // brightness the eye would see, pressed into a range a screen can show
     sun(ctx, w / 2, h * 0.3, s * mix(0.012, 0.075, k * k), mix(0.25, 1, k), '255,170,120');
-    if (!seen) label(ctx, 'Too faint to see without a telescope', w / 2, h * 0.3 + s * 0.09, { align: 'center', colour: SOFT });
+    if (!seen) label(ctx, phone(w, h) ? 'Too faint to see' : 'Too faint to see without a telescope', w / 2, h * 0.3 + s * 0.09, { align: 'center', colour: SOFT });
     graph(ctx, w, h, mira, days / P, 2.2, 'Magnitude 3', 'Magnitude 10');
-    const x0 = w * 0.1, x1 = w * 0.92, y6 = mix(h * 0.9, h * 0.64, (10 - 6) / 7);
+    const x0 = w * 0.1, x1 = w * 0.92, y6 = mix(h * (phone(w, h) ? 0.8 : 0.9), h * 0.64, (10 - 6) / 7);
     line(ctx, [x0, y6, x1, y6], 'rgba(236,231,220,.4)', 1, [3, 4]); label(ctx, 'Eye’s limit', x1, y6 - 8, { align: 'right', colour: FAINT });
     say(`Day ${nf(Math.floor(days % P))} of 332: magnitude ${nf(mag, 1)}`, seen ? 'You can see it with your own eyes' : 'It has gone from the sky as the eye sees it');
   },
@@ -103,13 +103,14 @@ const steadyScene: Scene = {
     const rows: [string, number, string][] = [['The Sun', 0.999, 'Changes by 0.1 per cent'], ['Delta Cephei', 0.5, 'Falls to a half'], ['Betelgeuse, early 2020', 0.36, 'Fell to about a third'], ['Algol', 0.3, 'Falls to about a third'], ['Mira', 1 / 600, 'Falls to about one part in 600']];
     const x0 = w * 0.08, x1 = w * 0.92, k = clamp(t / 2.5), i = Math.floor(t / 3) % rows.length;
     rows.forEach(([name, low, _note], j) => {
-      const y = h * (0.14 + j * 0.16), full = x1 - x0, lowX = x0 + full * mix(1, low, k);
+      const y = phone(w, h) ? 38 + j * 23 : h * (0.14 + j * 0.16), full = x1 - x0, lowX = x0 + full * mix(1, low, k);
       label(ctx, name, x0, y - 12, { colour: j === i ? INK : SOFT });
       line(ctx, [x0, y, x1, y], 'rgba(236,231,220,.14)', 7);
       line(ctx, [x0, y, Math.max(lowX, x0 + 1.5), y], j === 0 ? '#ffd68c' : ACCENT, 7);
       line(ctx, [x1, y - 7, x1, y + 7], 'rgba(236,231,220,.5)');
     });
-    label(ctx, 'Filled: the light left at its faintest', x0, h * 0.94, { colour: FAINT });
+    if (phone(w, h)) label(ctx, 'Filled: light left at the faintest', 6, 10, { colour: FAINT, nudge: false });
+    else label(ctx, 'Filled: the light left at its faintest', x0, h * 0.94, { colour: FAINT });
     say(rows[i][0], rows[i][2]);
   },
 };

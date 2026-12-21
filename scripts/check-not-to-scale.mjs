@@ -118,8 +118,8 @@ for (const [w, h] of SIZES) {
         if (q.text === 'NOT TO SCALE') continue;
         if (r.pl.some((b) => b.x0 <= q.x0 + 0.5 && b.x1 >= q.x1 - 0.5 && b.y0 <= q.y0 + 0.5 && b.y1 >= q.y1 - 0.5)) continue; // a label on its own dark patch is not struck through
         const hit = (msg) => { const key = `${id} ${label} @${w}: ${msg}`; found.add(key); if (known.has(key)) seenKnown.add(key); else problems.add(key); };
-        if (r.l.some((l) => crosses(l, q))) hit(`a line crosses "${q.text}"`);
-        if (r.d.some((d) => d.r <= 12 && nearDot(d, q))) hit(`a dot touches "${q.text}"`);
+        if (r.l.some((l) => crosses(l, q))) { if (process.env.DEBUG) console.error('DEBUG line', where, q.text, JSON.stringify(r.l.find((l) => crosses(l, q)).map(Math.round)), JSON.stringify([q.x0, q.y0, q.x1, q.y1].map(Math.round))); hit(`a line crosses "${q.text}"`); }
+        if (r.d.some((d) => d.r <= 12 && nearDot(d, q))) { if (process.env.DEBUG) console.error('DEBUG dot', where, q.text, JSON.stringify(Object.values(r.d.find((d) => d.r <= 12 && nearDot(d, q))).map(Math.round)), JSON.stringify([q.x0, q.y0, q.x1, q.y1].map(Math.round))); hit(`a dot touches "${q.text}"`); }
       }
     }
     await p.evaluate(() => { window.__skew = 0; });

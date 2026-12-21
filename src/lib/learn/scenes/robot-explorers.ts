@@ -19,7 +19,7 @@ const reach: Scene = {
   stillAt: 9,
   draw({ ctx, w, h, t, say }) {
     backdrop(ctx, w, h, 0.4);
-    const x0 = w * 0.08, x1 = w * 0.92, y = h * 0.4, go = ease(clamp((t - 0.6) / 6, 0, 1)), X = (d: number) => x0 + (d / FAR) * (x1 - x0);
+    const x0 = w * 0.08, x1 = w * 0.92, y = phone(w, h) ? Math.min(h * 0.34, 44) : h * 0.4, go = ease(clamp((t - 0.6) / 6, 0, 1)), X = (d: number) => x0 + (d / FAR) * (x1 - x0);
     line(ctx, [x0, y, x1, y], 'rgba(236,231,220,.22)');
     line(ctx, [x0, y, X(FAR * go), y], ACCENT, 1.6);
     dot(ctx, x0, y, 3.5, '#ffd98a');
@@ -32,10 +32,16 @@ const reach: Scene = {
     dot(ctx, X(FAR * go), y, 3, '#fff');
     if (go >= 1) { label(ctx, 'Voyager 1', x1, y - 28, { align: 'right', colour: ACCENT }); label(ctx, '25.9 billion km', x1, y - 12, { align: 'right', colour: SOFT }); }
     // on a phone this pair of lines is lifted so that it clears the corner of the picture
-    const by = phone(w, h) ? Math.min(y + h * 0.26, h - 64) : y + h * 0.26;
+    if (phone(w, h)) {
+      // on a phone the two notes stand under the line, short enough to clear the button corner, with no leader
+      label(ctx, 'Sun and Earth', 6, h - 32, { align: 'left', colour: '#fff', nudge: false });
+      label(ctx, 'People: not drawn', 6, h - 16, { align: 'left', colour: SOFT, nudge: false });
+    } else {
+    const by = y + h * 0.26;
     label(ctx, 'The Sun and the Earth', x0, by, { align: 'left', colour: '#fff' });
     label(ctx, 'People: too short a trip to draw', x0, by + 16, { align: 'left', colour: SOFT });
     line(ctx, [x0, y + 6, x0, by - 10], 'rgba(236,231,220,.3)');
+    }
     say('How far the machines have gone', 'About 64,000 times further than any person');
   },
 };

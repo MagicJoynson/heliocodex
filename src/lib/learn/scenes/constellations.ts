@@ -108,12 +108,13 @@ const size: Scene = {
   stillAt: 5,
   draw({ ctx, w, h, t, say }) {
     backdrop(ctx, w, h, 0.1);
-    const cx = w / 2, cy = h * 0.3, R = Math.min(w * 0.3, h * 0.26), k = ease(clamp(t / 3, 0, 1));
+    const tight = phone(w, h), cx = w / 2, cy = tight ? Math.min(h * 0.26, 40) : h * 0.3, R = tight ? Math.min(w * 0.22, 24) : Math.min(w * 0.3, h * 0.26), k = ease(clamp(t / 3, 0, 1));
     ring(ctx, cx, cy, R, 'rgba(236,231,220,.25)');
     ctx.strokeStyle = '#e9c48a'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(cx, cy, R, -Math.PI * 0.1, -Math.PI * 0.1 + TAU * 0.28 * k); ctx.stroke(); ctx.lineWidth = 1;
     const a = Math.PI * 0.75; dot(ctx, cx + Math.cos(a) * R, cy + Math.sin(a) * R, 4, '#e6eeff');
-    label(ctx, 'Hydra: more than a quarter of the way round', cx, cy + R + 28, { align: 'center', colour: ACCENT, size: 10 });
-    label(ctx, 'Crux, the smallest (the dot)', cx, cy + R + 48, { align: 'center', colour: SOFT, size: 10 });
+    if (tight) { label(ctx, 'Hydra: more than a quarter of the way round', 6, cy + R + 26, { align: 'left', colour: ACCENT, size: 10, nudge: false }); label(ctx, 'Crux: the dot', 6, cy + R + 62, { align: 'left', colour: SOFT, size: 10, nudge: false }); }
+    else { label(ctx, 'Hydra: more than a quarter of the way round', cx, cy + R + 28, { align: 'center', colour: ACCENT, size: 10 });
+    label(ctx, 'Crux, the smallest (the dot)', cx, cy + R + 48, { align: 'center', colour: SOFT, size: 10 }); }
     say('The biggest and the smallest', 'Hydra winds a quarter of the way round the sky');
   },
 };

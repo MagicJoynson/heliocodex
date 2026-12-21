@@ -7,7 +7,7 @@
  * to go round. Kepler-16b goes round its two stars every 229 days while they circle each other every
  * 41 days. The scenes follow the paragraphs of the lesson's first look, one to a step.
  */
-import { type Scene, SOFT, ACCENT, FAINT, clamp, ease, label, stars } from '../stage';
+import { type Scene, SOFT, ACCENT, FAINT, clamp, ease, label, stars, phone } from '../stage';
 import { type Step, NONE } from '../steps';
 import { TAU, dot, line, ring } from '../kit';
 
@@ -20,7 +20,7 @@ export const lens: Scene = {
   stillAt: 3,
   draw({ ctx, w, h, t, say }) {
     backdrop(ctx, w, h, 0.35);
-    const roomX = w > 760 ? w * 0.34 : 0, roomW = w - roomX, cx = roomX + roomW / 2, cy = h * (roomX ? 0.46 : 0.3), R = Math.min(roomW * 0.3, h * (roomX ? 0.3 : 0.17)), total = MA + MB;
+    const tight = phone(w, h), roomX = w > 760 ? w * 0.34 : 0, roomW = w - roomX, cx = tight ? w * 0.7 : roomX + roomW / 2, cy = tight ? h * 0.5 : h * (roomX ? 0.46 : 0.3), R = tight ? Math.min(h * 0.2, w * 0.12) : Math.min(roomW * 0.3, h * (roomX ? 0.3 : 0.17)), total = MA + MB;
     const rA = (MB / total) * R * 2, rB = (MA / total) * R * 2, a = (t / 10) * TAU;
     ring(ctx, cx, cy, rA, 'rgba(233,196,138,.3)', 1, [3, 5]); ring(ctx, cx, cy, rB, 'rgba(159,192,230,.3)', 1, [3, 5]);
     const ax = cx + Math.cos(a) * rA, ay = cy + Math.sin(a) * rA, bx = cx - Math.cos(a) * rB, by = cy - Math.sin(a) * rB;
@@ -28,9 +28,9 @@ export const lens: Scene = {
     dot(ctx, cx, cy, 2.4, 'rgba(236,231,220,.8)');
     dot(ctx, ax, ay, 8, '#fff6e0'); dot(ctx, bx, by, 5, '#9fc0e6');
     // the names stand still in a key under the picture, each with its own dot, so nothing a star or the balance point does can run into them
-    const lx = Math.max(14, cx - 80);
+    const lx = tight ? 14 : Math.max(14, cx - 80);
     [['#fff6e0', 8, 'Sirius A, 2.06 Suns', SOFT], ['#9fc0e6', 5, 'Sirius B, 1.02 Suns', SOFT], ['rgba(236,231,220,.8)', 2.4, 'Balance point', FAINT]].forEach(([colour, r, name, ink], k) => {
-      const ky = h - 46 + k * 15; dot(ctx, lx, ky, Math.min(r as number, 5), colour as string); label(ctx, name as string, lx + 14, ky, { colour: ink as string, size: 10 });
+      const ky = tight ? 22 + k * 18 : h - 46 + k * 15; dot(ctx, lx, ky, Math.min(r as number, 5), colour as string); label(ctx, tight ? (name as string).replace('Sirius ', '').replace(', ', ': ') : name as string, lx + 14, ky, { colour: ink as string, size: 10 });
     });
     say('Neither star stands still', `They go round a point between them every ${PERIOD} years`);
   },
@@ -62,12 +62,13 @@ const centauri: Scene = {
   stillAt: 4,
   draw({ ctx, w, h, t, say }) {
     backdrop(ctx, w, h, 0.3);
-    const cx = w / 2, cy = h * 0.45, s = Math.min(w * 0.44, h * 0.38) / 30.07, MA2 = 1.13, MB2 = 0.97, sep = 24;
+    const tight = phone(w, h), cx = w / 2, cy = tight ? Math.min(w * 0.3, (h - 40) / 2) + 36 : h * 0.45, s = (tight ? Math.min(w * 0.3, (h - 40) / 2) : Math.min(w * 0.44, h * 0.38)) / 30.07, MA2 = 1.13, MB2 = 0.97, sep = 24;
     for (const [name, au] of [['Uranus', 19.19], ['Neptune', 30.07]] as [string, number][]) { ring(ctx, cx, cy, au * s, 'rgba(236,231,220,.2)'); label(ctx, `${name}’s orbit`, cx, cy - au * s - 9, { align: 'center', colour: FAINT, size: 9 }); }
     const rA = (MB2 / (MA2 + MB2)) * sep * s, rB = (MA2 / (MA2 + MB2)) * sep * s, a = (t / 12) * TAU;
     dot(ctx, cx + Math.cos(a) * rA, cy + Math.sin(a) * rA, 6, '#fff3d0'); dot(ctx, cx - Math.cos(a) * rB, cy - Math.sin(a) * rB, 5, '#ffcf8a');
     label(ctx, 'A', cx + Math.cos(a) * rA, cy + Math.sin(a) * rA - 13, { align: 'center', colour: SOFT, size: 10 }); label(ctx, 'B', cx - Math.cos(a) * rB, cy - Math.sin(a) * rB + 15, { align: 'center', colour: SOFT, size: 10 });
-    label(ctx, 'One orbit: 79.91 years', cx, cy + 30.07 * s + 22, { align: 'center', colour: ACCENT, size: 10 });
+    if (tight) label(ctx, 'One orbit: 79.91 years', 6, 10, { align: 'left', colour: ACCENT, size: 10, nudge: false });
+    else label(ctx, 'One orbit: 79.91 years', cx, cy + 30.07 * s + 22, { align: 'center', colour: ACCENT, size: 10 });
     say('Two stars about as far apart as Uranus is from the Sun', 'A third, Proxima, circles them far beyond the picture');
   },
 };

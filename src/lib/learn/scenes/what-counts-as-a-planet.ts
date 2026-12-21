@@ -36,7 +36,7 @@ const lineUp: Scene = {
     // the Earth, part of it, on the left
     const re = 6371 * km, ex = narrow ? w * 0.5 : w * 0.02 + re, ey = narrow ? base - re : base - re; globe(ctx, ex, ey, re);
     label(ctx, 'The Earth', ex, narrow ? ey - re - 10 : base + 16, { align: 'center' });
-    const rest = SIZES.slice(1), gap = narrow ? w * 0.03 : w * 0.035; let x = narrow ? w * 0.05 : w * 0.04 + re * 2 + gap; const y = narrow ? h * 0.78 : base;
+    const rest = SIZES.slice(1), gap = narrow ? w * 0.03 : w * 0.035; let x = narrow ? w * 0.05 : w * 0.04 + re * 2 + gap; const y = narrow ? h * (phone(w, h) ? 0.56 : 0.78) : base;
     rest.forEach(([name, wide, colour], j) => {
       const r = (wide / 2) * km; x += r;
       if (name === 'Haumea') { const ry = 513 * km; ctx.fillStyle = colour; ctx.beginPath(); ctx.ellipse(x, y - ry, r, ry, 0, 0, TAU); ctx.fill(); if (j + 1 === i) { ctx.strokeStyle = ACCENT; ctx.lineWidth = 1; ctx.beginPath(); ctx.ellipse(x, y - ry, r + 4, ry + 4, 0, 0, TAU); ctx.stroke(); } }

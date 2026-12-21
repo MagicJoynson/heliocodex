@@ -3,7 +3,7 @@
  * star can blow up, as the lesson tells them: a heavy star's iron core falling in and bouncing, and a
  * white dwarf fed by a partner until it nears 1.4 Suns. They are drawings of the idea and not to scale.
  */
-import { type Scene, INK, SOFT, FAINT, ACCENT, clamp, ease, mix, label, stars, rng, nf } from '../stage';
+import { type Scene, INK, SOFT, FAINT, ACCENT, clamp, ease, mix, label, stars, rng, nf, phone } from '../stage';
 import { type Step, NONE } from '../steps';
 import { TAU, photoScene, globe, sun, dot, ring, line } from '../kit';
 
@@ -58,30 +58,30 @@ const feedScene: Scene = {
   draw({ ctx, w, h, t, say }) {
     backdrop(ctx, w, h, 0.5);
     const s = Math.min(w, h), loop = 15, x = t % loop, grow = clamp((x - 0.8) / 8), mass = mix(1, 1.4, grow), bang = clamp((x - 8.8) / 5);
-    const bx = w * 0.3, by = h * 0.38, br = s * 0.18, wx = w * 0.7, wy = h * 0.44, wr = s * 0.022;
+    const tight = phone(w, h), bx = w * 0.3, by = tight ? h * 0.26 : h * 0.38, br = s * (tight ? 0.1 : 0.18), wx = w * 0.7, wy = tight ? h * 0.34 : h * 0.44, wr = s * 0.022;
     // the partner, and the stream it loses
     const g = ctx.createRadialGradient(bx, by, br * 0.1, bx, by, br * 1.25); g.addColorStop(0, 'rgba(255,190,120,1)'); g.addColorStop(0.75, 'rgba(230,120,60,.95)'); g.addColorStop(1, 'rgba(230,120,60,0)');
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(bx, by, br * 1.25, 0, TAU); ctx.fill();
-    label(ctx, 'The partner star', bx, by + br * 1.25 + 16, { align: 'center' });
+    label(ctx, 'The partner star', bx, tight ? by - br * 1.25 - 14 : by + br * 1.25 + 16, { align: 'center' });
     if (bang <= 0) {
       for (const gr of grains) {
         const p = (gr.p + t * 0.16) % 1, e = p * p, px = mix(bx + br, wx, e), py = mix(by, wy, e) - Math.sin(p * Math.PI) * s * (0.1 + gr.o);
         dot(ctx, px, py, gr.s, `rgba(255,205,150,${0.75 * Math.sin(p * Math.PI)})`);
       }
       sun(ctx, wx, wy, wr * (1 + grow * 0.25), 1, '225,235,255');
-      label(ctx, 'White dwarf', wx, wy + wr + 26, { align: 'center', colour: SOFT });
+      label(ctx, 'White dwarf', wx, tight ? wy - wr - 20 : wy + wr + 26, { align: 'center', colour: SOFT });
     } else {
       // the whole star goes at once: a flash, then pieces flying off, and nothing left in the middle
       const flash = 1 - clamp(bang * 4);
       if (flash > 0) sun(ctx, wx, wy, s * 0.12 * (1 - flash * 0.5), flash, '255,245,225');
-      for (const d of debris) { const r = bang * s * 0.55 * d.v; dot(ctx, wx + Math.cos(d.a) * r, wy + Math.sin(d.a) * r, d.s, `rgba(255,${Math.round(230 - 90 * d.v)},${Math.round(190 - 110 * d.v)},${0.9 * (1 - bang)})`); }
-      if (bang > 0.45) label(ctx, 'Nothing is left behind', wx, wy + 26, { align: 'center', colour: ACCENT, plate: true });
+      for (const d of debris) { const r = bang * s * 0.55 * d.v; dot(ctx, wx + Math.cos(d.a) * r, tight ? Math.min(wy + Math.sin(d.a) * r, Math.min(98, h - 62) - 30) : wy + Math.sin(d.a) * r, d.s, `rgba(255,${Math.round(230 - 90 * d.v)},${Math.round(190 - 110 * d.v)},${0.9 * (1 - bang)})`); }
+      if (bang > 0.45) label(ctx, 'Nothing is left behind', wx, tight ? wy - 30 : wy + 26, { align: 'center', colour: ACCENT, plate: true });
     }
     // the scales
-    const x0 = w * 0.12, x1 = w * 0.88, y = h * 0.9, X = (m: number) => x0 + ((m - 0.9) / 0.6) * (x1 - x0);
+    const x0 = w * 0.12, x1 = w * 0.88, y = tight ? Math.min(98, h - 62) : h * 0.9, X = (m: number) => x0 + ((m - 0.9) / 0.6) * (x1 - x0);
     line(ctx, [x0, y, x1, y], 'rgba(236,231,220,.25)');
-    for (const m of [1, 1.1, 1.2, 1.3, 1.4]) { line(ctx, [X(m), y - 4, X(m), y + 4], 'rgba(236,231,220,.4)'); label(ctx, nf(m, 1), X(m), y + 15, { align: 'center', colour: m === 1.4 ? ACCENT : FAINT }); }
-    line(ctx, [X(1.4), y - 22, X(1.4), y + 4], 'rgba(233,196,138,.7)', 1, [2, 3]); label(ctx, 'The limit', X(1.4), y - 30, { align: 'center', colour: ACCENT, plate: true });
+    for (const m of [1, 1.1, 1.2, 1.3, 1.4]) { line(ctx, [X(m), y - 4, X(m), y + 4], 'rgba(236,231,220,.4)'); label(ctx, nf(m, 1), X(m), y + 15, { align: 'center', colour: m === 1.4 ? ACCENT : FAINT, nudge: false }); }
+    line(ctx, [X(1.4), y - 22, X(1.4), y + 4], 'rgba(233,196,138,.7)', 1, [2, 3]); label(ctx, 'The limit', tight ? X(1.4) + 10 : X(1.4), tight ? y - 16 : y - 30, { align: tight ? 'right' : 'center', colour: ACCENT, plate: true });
     label(ctx, 'Mass, in Suns', x0, y - 14);
     if (bang <= 0) dot(ctx, X(mass), y, 4, INK);
     say(bang > 0 ? 'The whole star burns at once' : `The white dwarf now weighs ${nf(mass, 2)} Suns`, bang > 0 ? 'These explosions are all nearly the same brightness' : 'No white dwarf can be heavier than 1.4');

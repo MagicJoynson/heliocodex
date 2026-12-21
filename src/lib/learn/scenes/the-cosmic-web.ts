@@ -4,7 +4,7 @@
  * Group has more than 50 galaxies, clusters hold hundreds or thousands, and the web is clusters joined by
  * threads of galaxies round enormous voids.
  */
-import { type Scene, SOFT, ACCENT, FAINT, clamp, ease, label, stars, rng } from '../stage';
+import { type Scene, SOFT, ACCENT, FAINT, clamp, ease, label, stars, rng, phone } from '../stage';
 import { type Step, NONE } from '../steps';
 import { TAU, dot, line } from '../kit';
 
@@ -64,11 +64,11 @@ const web: Scene = {
   stillAt: 5,
   draw({ ctx, w, h, t, say }) {
     backdrop(ctx, w, h, 0.08);
-    const x0 = w * 0.08, W = w * 0.84, y0 = h * 0.06, H = h * 0.5, k = ease(clamp(t / 3, 0, 1));
+    const tight = phone(w, h), x0 = w * 0.08, W = w * 0.84, y0 = tight ? 36 : h * 0.06, H = tight ? h - 46 : h * 0.5, k = ease(clamp(t / 3, 0, 1));
     for (const [i, j] of LINKS) line(ctx, [x0 + NODES[i][0] * W, y0 + NODES[i][1] * H, x0 + NODES[j][0] * W, y0 + NODES[j][1] * H], `rgba(150,180,230,${0.2 * k})`);
     for (const g of FIELD) dot(ctx, x0 + g.x * W, y0 + g.y * H, 0.8 + g.b, `rgba(215,225,255,${0.35 + g.b * 0.5})`);
-    label(ctx, 'Void', x0 + W * 0.27, y0 + H * 0.3, { align: 'center', colour: FAINT, size: 9 }); label(ctx, 'Void', x0 + W * 0.73, y0 + H * 0.32, { align: 'center', colour: FAINT, size: 9 });
-    label(ctx, 'Clusters joined by threads, round empty voids', x0 + W / 2, y0 + H + 26, { align: 'center', colour: ACCENT, size: 10 });
+    label(ctx, 'Void', x0 + W * 0.27, y0 + H * 0.3, { align: 'center', colour: FAINT, size: 9, nudge: tight ? false : undefined }); label(ctx, 'Void', x0 + W * 0.73, y0 + H * 0.32, { align: 'center', colour: FAINT, size: 9, nudge: tight ? false : undefined });
+    label(ctx, 'Clusters joined by threads, round empty voids', x0 + W / 2, tight ? 16 : y0 + H + 26, { align: 'center', colour: ACCENT, size: 10, nudge: !tight });
     say('Step back and a pattern appears', 'Clusters, threads and voids: the cosmic web');
   },
 };

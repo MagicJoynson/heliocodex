@@ -3,7 +3,7 @@
  * second a frame from a NASA computer simulation. The rest are diagrams of what NASA's 2024
  * calculation describes, and none of them is to scale.
  */
-import { type Scene, SOFT, ACCENT, clamp, ease, mix, label, stars } from '../stage';
+import { type Scene, SOFT, ACCENT, clamp, ease, mix, label, stars, phone } from '../stage';
 import { type Step, NONE } from '../steps';
 import { TAU, photoScene, dot, line } from '../kit';
 
@@ -37,7 +37,7 @@ const fall: Scene = {
   stillAt: 9,
   draw({ ctx, w, h, t, say }) {
     backdrop(ctx, w, h, 0.4);
-    const cx = w / 2, cy = h * 0.43, R = Math.min(w * 0.4, h * 0.36), rh = R * 0.16, k = clamp(t / 8, 0, 1);
+    const tight = phone(w, h), cx = w / 2, cy = h * (tight ? 0.58 : 0.43), R = Math.min(w * 0.4, h * (tight ? 0.3 : 0.36)), rh = R * 0.16, k = clamp(t / 8, 0, 1);
     hole(ctx, cx, cy, rh);
     const at = (u: number): [number, number] => { const r = mix(R, rh * 0.5, u ** 1.6), a = -0.6 + u * TAU * 2.1; return [cx + Math.cos(a) * r, cy + Math.sin(a) * r * 0.8]; };
     ctx.strokeStyle = 'rgba(236,231,220,.55)'; ctx.lineWidth = 1.2; ctx.beginPath();
@@ -45,8 +45,9 @@ const fall: Scene = {
     ctx.stroke();
     const [px, py] = at(k), inside = Math.hypot(px - cx, py - cy) < rh;
     if (!inside) dot(ctx, px, py, 4, '#fff');
-    label(ctx, 'The edge is the bright circle', cx, cy + R * 0.8 + 22, { align: 'center', colour: ACCENT });
-    label(ctx, 'Start: 640 million km out', cx + R, cy - R * 0.8 - 10, { align: 'right', colour: SOFT });
+    if (tight) { label(ctx, 'The edge is the bright circle', 6, 10, { align: 'left', colour: ACCENT, nudge: false }); label(ctx, 'Start: 640 million km out', 6, 27, { align: 'left', colour: SOFT, nudge: false }); }
+    else { label(ctx, 'The edge is the bright circle', cx, cy + R * 0.8 + 22, { align: 'center', colour: ACCENT });
+    label(ctx, 'Start: 640 million km out', cx + R, cy - R * 0.8 - 10, { align: 'right', colour: SOFT }); }
     say(inside ? 'Across, with no sign of it' : 'About three hours to the edge', 'From there every direction leads inward');
   },
 };

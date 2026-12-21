@@ -5,7 +5,7 @@
  * reach us, a typical cloud about two days and the cloud of 1859 17.6 hours. The dates are the ones
  * the lesson gives. The look of the Sun and the spots is a drawing of the idea.
  */
-import { type Scene, SOFT, ACCENT, FAINT, clamp, ease, label, stars, rng } from '../stage';
+import { type Scene, SOFT, ACCENT, FAINT, clamp, ease, label, stars, rng, phone } from '../stage';
 import { type Step, NONE, hold } from '../steps';
 import { TAU, dot, line, ring } from '../kit';
 import { SUN_WIDTH_KM } from '../../sun';
@@ -38,15 +38,16 @@ const spotTemp: Scene = {
   stillAt: 4,
   draw({ ctx, w, h, t, say }) {
     backdrop(ctx, w, h, 0.25);
-    const x0 = w * 0.08, x1 = w * 0.64, y0 = h * 0.26, k = ease(clamp(t / 2.5, 0, 1)), top = 6000;
-    line(ctx, [x0, y0 - 24, x0, y0 + 130], 'rgba(236,231,220,.4)');
+    const tight = phone(w, h), x0 = w * 0.08, x1 = w * (tight ? 0.5 : 0.64), y0 = tight ? h * 0.3 : h * 0.26, gap = tight ? 56 : 70, k = ease(clamp(t / 2.5, 0, 1)), top = 6000;
+    line(ctx, [x0, y0 - 24, x0, y0 + (tight ? gap + 18 : 130)], 'rgba(236,231,220,.4)');
     ([['Surface around a spot', 5500, '#f5a742'], ['Middle of a sunspot', 3900, '#a35a24']] as [string, number, string][]).forEach(([name, v, col], i) => {
-      const y = y0 + i * 70, len = (v / top) * (x1 - x0) * k;
+      const y = y0 + i * gap, len = (v / top) * (x1 - x0) * k;
       label(ctx, name, x0 + 8, y - 24, { align: 'left', colour: SOFT, size: 10 });
       ctx.fillStyle = col; ctx.fillRect(x0, y - 14, len, 28);
       if (k > 0.95) label(ctx, `About ${v.toLocaleString('en-GB')} °C`, x0 + len + 10, y, { align: 'left', colour: SOFT, size: 11 });
     });
-    label(ctx, 'Temperature, from zero', x0, y0 + 150, { colour: FAINT, size: 9 });
+    if (tight) label(ctx, 'Temperature, from zero', x0 + 8, 10, { colour: FAINT, size: 9, nudge: false });
+    else label(ctx, 'Temperature, from zero', x0, y0 + 150, { colour: FAINT, size: 9 });
     say('Cooler, not cold', 'It only looks dark beside the brighter surface');
   },
 };
@@ -60,9 +61,25 @@ const timeline: Scene = {
     backdrop(ctx, w, h, 0.25);
     const x0 = w * 0.07, x1 = w * 0.93, y = h * 0.5, X = (yr: number) => x0 + ((yr - 1600) / 430) * (x1 - x0), k = ease(clamp(t / 3, 0, 1));
     ctx.fillStyle = 'rgba(159,192,230,.22)'; ctx.fillRect(X(1645), y - 18, (X(1715) - X(1645)) * k, 36);
-    label(ctx, 'Maunder Minimum', (X(1645) + X(1715)) / 2, y - 30, { align: 'center', colour: SOFT, size: 9 });
+    if (phone(w, h)) label(ctx, 'Maunder Minimum', (X(1645) + X(1715)) / 2, y + 56, { align: 'center', colour: SOFT, size: 9, nudge: false });
+    else label(ctx, 'Maunder Minimum', (X(1645) + X(1715)) / 2, y - 30, { align: 'center', colour: SOFT, size: 9 });
     line(ctx, [x0, y, x0 + (x1 - x0) * k, y], 'rgba(236,231,220,.5)', 1.4);
     for (let yr = 1600; yr <= 2000; yr += 100) { line(ctx, [X(yr), y - 5, X(yr), y + 5], 'rgba(236,231,220,.5)'); }
+    if (phone(w, h)) {
+      // on a phone each event has its own height and side, set so that no event's stem runs through another's words
+      const PLACE: [number, number, CanvasTextAlign][] = [[-1, 1, 'left'], [0, 0, 'left'], [1, 1, 'right'], [0, 0, 'left'], [-1, 1, 'right'], [-1, 2, 'right']];
+      const ty = h * 0.5;
+      EVENTS.forEach(([yr, name], i) => {
+        if (X(yr) > x0 + (x1 - x0) * k) return;
+        if (!PLACE[i][0]) return; // the two smallest events are left to the text on a phone
+        const [dir, lvl, al] = PLACE[i], ly = dir < 0 ? ty - 4 - lvl * 22 : ty + 12 + lvl * 22;
+        line(ctx, [X(yr), ty, X(yr), ly - dir * 9], 'rgba(233,196,138,.5)'); dot(ctx, X(yr), ty, 3.2, ACCENT);
+        label(ctx, `${yr} ${name === 'Carrington storm' ? 'Carrington' : name}`, X(yr), ly, { align: al, colour: ACCENT, size: 10, nudge: false });
+      });
+      for (let yr = 1600; yr <= 2000; yr += 100) label(ctx, String(yr), X(yr), ty + 18, { align: 'center', colour: FAINT, size: 9, plate: true });
+      say('We have watched the Sun for four hundred years', 'And the eleven-year beat is only an average');
+      return;
+    }
     EVENTS.forEach(([yr, name], i) => {
       if (X(yr) > x0 + (x1 - x0) * k) return;
       const up = i % 2 === 0, level = i < 2 ? 0 : i < 4 ? 1 : 0, ly = up ? y - 58 - level * 0 : y + 50 + (i === 3 ? 22 : 0), edge = X(yr) < x0 + 50 ? 'left' : X(yr) > x1 - 50 ? 'right' : 'center';
@@ -81,16 +98,18 @@ const race: Scene = {
   stillAt: 8,
   draw({ ctx, w, h, t, say }) {
     backdrop(ctx, w, h, 0.25);
-    const x0 = w * 0.1, x1 = w * 0.9, y0 = h * 0.3, step = h * 0.15, hours = Math.min(48, t * 4);
+    const tight = phone(w, h), x0 = w * 0.1, x1 = w * 0.9, y0 = tight ? 40 : h * 0.3, step = tight ? 38 : h * 0.15, hours = Math.min(48, t * 4);
     line(ctx, [x0, y0 - 30, x0, y0 + step * 2 + 16], 'rgba(255,207,106,.35)', 1, [3, 5]); line(ctx, [x1, y0 - 30, x1, y0 + step * 2 + 16], 'rgba(127,178,229,.35)', 1, [3, 5]);
-    label(ctx, 'Sun', x0, y0 - 44, { align: 'center', colour: ACCENT, size: 10 }); label(ctx, 'Earth', x1, y0 - 44, { align: 'center', colour: '#7fb2e5', size: 10 });
+    label(ctx, 'Sun', x0, y0 - (tight ? 30 : 44), { align: 'center', colour: ACCENT, size: 10 }); label(ctx, 'Earth', x1, y0 - (tight ? 30 : 44), { align: 'center', colour: '#7fb2e5', size: 10 });
     ([['Light from a flare', 8 / 60, '#fff6e0', '8 minutes'], ['The cloud of 1859', 17.6, '#d0584a', '17.6 hours'], ['A typical cloud', 48, '#9fc0e6', 'about 2 days']] as [string, number, string, string][]).forEach(([name, hr, col, when], i) => {
       const y = y0 + i * step, f = clamp(hours / hr, 0, 1), x = x0 + (x1 - x0) * f;
       line(ctx, [x0, y, x1, y], 'rgba(236,231,220,.12)');
-      dot(ctx, x, y, 5, col); label(ctx, name, x0 + 8, y - 16, { align: 'left', colour: SOFT, size: 10 });
-      if (f >= 1) label(ctx, `Arrives: ${when}`, x1 - 8, y - 16, { align: 'right', colour: ACCENT, size: 10, nudge: true });
+      dot(ctx, x, y, 5, col); label(ctx, tight && f >= 1 ? `${['Flare light', '1859 cloud', 'Typical cloud'][i]}: ${when}` : name, x0 + 8, y - 16, { align: 'left', colour: SOFT, size: 10, nudge: tight ? false : undefined });
+      if (f >= 1 && !tight) label(ctx, `Arrives: ${when}`, x1 - 8, y - 16, { align: 'right', colour: ACCENT, size: 10, nudge: true });
     });
-    label(ctx, hours < 1 ? `${Math.round(hours * 60)} minutes gone` : `${hours.toFixed(1)} hours gone`, w / 2, y0 + step * 2 + 48, { align: 'center', colour: SOFT, size: 11 });
+    const gone = hours < 1 ? `${Math.round(hours * 60)} minutes gone` : `${hours.toFixed(1)} hours gone`;
+    if (tight) label(ctx, gone, 6, h - 12, { align: 'left', colour: SOFT, size: 11, nudge: false });
+    else label(ctx, gone, w / 2, y0 + step * 2 + 48, { align: 'center', colour: SOFT, size: 11 });
     say('Light comes first, the storm cloud later', 'A warning of hours to days');
   },
 };

@@ -5,7 +5,7 @@
  * stars. The Pleiades is about 445 light years away and M13 about 25,000. The stars, clouds and their
  * motion are drawings of the idea, with the stars placed at random.
  */
-import { type Scene, SOFT, ACCENT, FAINT, clamp, ease, label, stars, rng } from '../stage';
+import { type Scene, SOFT, ACCENT, FAINT, clamp, ease, label, stars, rng, phone } from '../stage';
 import { type Step, NONE } from '../steps';
 import { TAU, dot, line } from '../kit';
 
@@ -35,9 +35,9 @@ const eye: Scene = {
   stillAt: 8,
   draw({ ctx, w, h, t, say }) {
     backdrop(ctx, w, h, 0.2);
-    const cx = w / 2, cy = h * 0.42, R = Math.min(w * 0.34, h * 0.3), f = ease(clamp(((t % 12) - 3) / 3, 0, 1));
+    const tight = phone(w, h), cx = w / 2, cy = h * (tight ? 0.58 : 0.42), R = Math.min(w * 0.34, h * (tight ? 0.3 : 0.3)), f = ease(clamp(((t % 12) - 3) / 3, 0, 1));
     PLEIADES.forEach((s, i) => { const bright = i < 7; dot(ctx, cx + Math.cos(s.a) * s.d * R * (bright ? 0.7 : 1), cy + Math.sin(s.a) * s.d * R * (bright ? 0.7 : 1), bright ? 3.4 : 0.6 + s.b * 0.8, bright ? 'rgba(210,225,255,.95)' : `rgba(190,210,255,${(0.2 + s.b * 0.6) * f})`); });
-    label(ctx, f < 0.5 ? 'What the eye picks out: a handful' : 'What is really there: over a thousand', cx, cy + R + 28, { align: 'center', colour: ACCENT, size: 10 });
+    label(ctx, f < 0.5 ? 'What the eye picks out: a handful' : 'What is really there: over a thousand', cx, tight ? 12 : cy + R + 28, { align: 'center', colour: ACCENT, size: 10, nudge: !tight }); 
     say('You can see a handful of stars', 'There are really more than a thousand');
   },
 };

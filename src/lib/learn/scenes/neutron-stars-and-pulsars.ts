@@ -3,7 +3,7 @@
  * 20 km across holding more than the Sun's mass, a sugar cube of it weighing about a billion
  * tonnes, and the Crab pulsar turning 30 times a second.
  */
-import { type Scene, INK, SOFT, FAINT, ACCENT, clamp, ease, mix, label, stars, rng, nf } from '../stage';
+import { type Scene, INK, SOFT, FAINT, ACCENT, clamp, ease, mix, label, stars, rng, nf, phone } from '../stage';
 import { type Step, NONE, hold } from '../steps';
 import { TAU, photoScene, pairScene, sun, dot, ring, line } from '../kit';
 
@@ -117,17 +117,18 @@ const limitScene: Scene = {
   stillAt: 9,
   draw({ ctx, w, h, t, say }) {
     backdrop(ctx, w, h, 0.5);
-    const x0 = w * 0.1, x1 = w * 0.9, y = h * 0.8, loop = 15, m = 0.6 + ease(((t % loop) - 1) / 10) * 3.6, X = (v: number) => x0 + ((v - 0.5) / 4) * (x1 - x0), s = Math.min(w, h), cx = w / 2, cy = h * 0.4;
+    const tight = phone(w, h), x0 = w * 0.1, x1 = w * 0.9, y = tight ? Math.min(h * 0.8, h - 63) : h * 0.8, loop = 15, m = 0.6 + ease(((t % loop) - 1) / 10) * 3.6, X = (v: number) => x0 + ((v - 0.5) / 4) * (x1 - x0), s = Math.min(w, h), cx = w / 2, cy = h * (tight ? 0.45 : 0.4);
     line(ctx, [x0, y, x1, y], 'rgba(236,231,220,.25)');
     for (let v = 1; v <= 4; v++) { line(ctx, [X(v), y, X(v), y + 6], 'rgba(236,231,220,.35)'); label(ctx, `${v}`, X(v), y + 18, { align: 'center' }); }
-    label(ctx, 'Mass of the crushed core, in Suns', x1, y + 38, { align: 'right' });
+    if (tight) label(ctx, 'Mass of the crushed core, in Suns', 6, 10, { align: 'left', nudge: false });
+    else label(ctx, 'Mass of the crushed core, in Suns', x1, y + 38, { align: 'right' });
     line(ctx, [X(1.4), y - 12, X(1.4), y], 'rgba(233,196,138,.6)'); line(ctx, [X(3), y - 12, X(3), y], 'rgba(233,196,138,.6)');
     dot(ctx, X(m), y, 4.5, ACCENT);
     const kind = m < 1.4 ? 0 : m < 3 ? 1 : 2;
     if (kind === 0) { sun(ctx, cx, cy, s * 0.07, 1, '225,235,255'); }
     else if (kind === 1) pulsar(ctx, cx, cy, 5, s * 0.5, t * 2, 9);
     else { dot(ctx, cx, cy, s * 0.03, '#000'); ring(ctx, cx, cy, s * 0.03, ACCENT); ring(ctx, cx, cy, s * 0.06, 'rgba(233,196,138,.25)'); }
-    label(ctx, ['White dwarf: the size of the Earth', 'Neutron star: the size of a city', 'Black hole: nothing can hold it up'][kind], cx, cy + s * 0.2, { align: 'center', colour: kind === 2 ? ACCENT : INK });
+    label(ctx, ['White dwarf: the size of the Earth', 'Neutron star: the size of a city', 'Black hole: nothing can hold it up'][kind], cx, tight ? cy - s * 0.2 : cy + s * 0.2, { align: 'center', colour: kind === 2 ? ACCENT : INK, nudge: !tight });
     say(`A core of ${nf(m, 1)} Suns`, ['becomes a white dwarf', 'becomes a neutron star', 'becomes a black hole'][kind]);
   },
 };

@@ -3,7 +3,7 @@
  * scene are drawn to their true sizes and true distance, and the flash of light crosses in real time.
  * The collision and the turning Moon are drawings of the idea and are not to scale.
  */
-import { type Scene, SOFT, ACCENT, clamp, ease, mix, label, stars, rng } from '../stage';
+import { type Scene, SOFT, ACCENT, clamp, ease, mix, label, stars, rng, phone } from '../stage';
 import { type Step, NONE } from '../steps';
 import { TAU, photoScene, globe, sun, dot, line, ring } from '../kit';
 
@@ -78,7 +78,7 @@ const faceScene: Scene = {
   stillAt: 2,
   draw({ ctx, w, h, t, say }) {
     backdrop(ctx, w, h, 0.5);
-    const s = Math.min(w, h), cx = w / 2, cy = h * 0.46, Ro = Math.min(w * 0.36, h * 0.36), a = -t * 0.42, mx = cx + Math.cos(a) * Ro, my = cy + Math.sin(a) * Ro, r = s * 0.045;
+    const s = Math.min(w, h), cx = w / 2, cy = h * 0.46, Ro = phone(w, h) ? Math.min(w * 0.4, h * 0.44) : Math.min(w * 0.36, h * 0.36), a = -t * 0.42, mx = cx + Math.cos(a) * Ro, my = cy + Math.sin(a) * Ro, r = s * 0.045;
     ring(ctx, cx, cy, Ro, 'rgba(236,231,220,.16)', 1, [2, 5]); globe(ctx, cx, cy, s * 0.07); label(ctx, 'The Earth', cx, cy + s * 0.07 + 16, { align: 'center' });
     dot(ctx, mx, my, r, '#b9b6ae');
     // the near side: a dark patch that always points at the Earth
