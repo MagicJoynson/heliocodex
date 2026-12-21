@@ -150,5 +150,5 @@ body:has(.reading-head.with-pic) { overflow-x: clip; }
 /* a lesson page: a wider column and larger running text on a desktop, so a screen holds more of the lesson */
 @media (min-width: 1000px) {
   .reading:has(> .opener) { --margin-col: 12rem; --text-col: 46rem; }
-  .reading:has(> .opener) .row .prose { font-size: 1.375rem; }
+  .reading:has(> .opener) .row .prose { font-size: 1.375rem; line-height: 1.5; }
 }

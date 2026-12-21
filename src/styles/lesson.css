@@ -31,7 +31,7 @@ body:has(.lesson) { background: #0b0b0c; }
 .story > .hang { padding: 2.4rem 0 clamp(1.5rem, 6svh, 3.5rem); }
 .story > .hang h2 { font: italic 300 clamp(1.45rem, 2.3vw, 1.85rem)/1.15 var(--r-serif); margin: 0; }
 .story > .hang .note { font: 300 1.0625rem/1.45 var(--r-serif); color: var(--ink-faint); margin: .5rem 0 0; }
-.run { --gap: clamp(2rem, 15svh, 8rem); }
+.run { --gap: clamp(1.25rem, 7svh, 4.5rem); }
 .run + .run { margin-top: var(--gap); }
 .run-pic { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); grid-template-areas: 'steps stage'; column-gap: clamp(24px, 4vw, 72px); min-height: calc(100svh - var(--header-h)); align-items: start; }
 .run-text .story-steps { max-width: 40rem; }
@@ -45,7 +45,7 @@ body:has(.lesson) { background: #0b0b0c; }
 .story-steps { grid-area: steps; list-style: none; margin: 0; padding: 0; }
 .story-steps li { padding: 0; }
 .story-steps li + li { margin-top: var(--gap); }
-.story-steps .prose { font: 300 clamp(1.4rem, 1rem + 1vw, 2rem)/1.5 var(--r-serif); color: var(--ink); max-width: 40rem; }
+.story-steps .prose { font: 300 clamp(1.3rem, 1rem + .6vw, 1.55rem)/1.42 var(--r-serif); color: var(--ink); max-width: 38rem; }
 .run-text .story-steps .prose { max-width: 40rem; }
 .story-steps .prose p { margin: 0; max-width: none; font: inherit; color: inherit; }
 /* the step in view is full white; the others stay easy to read (well above 4.5 to 1), only a shade softer */
