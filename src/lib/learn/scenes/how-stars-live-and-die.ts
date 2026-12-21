@@ -4,7 +4,7 @@
  * ten times as heavy lasts a few tens of millions of years.
  */
 import { type Scene, SOFT, ACCENT, clamp, ease, mix, label, stars, rng } from '../stage';
-import { type Step, NONE } from '../steps';
+import { type Step, NONE, hold } from '../steps';
 import { TAU, photoScene, sun, dot, line } from '../kit';
 
 const backdrop = stars(150, 63);
@@ -85,6 +85,6 @@ const endsScene: Scene = {
   },
 };
 
-export const steps: Step[] = [nursery, birthScene, NONE, NONE, NONE, NONE, steadyScene, NONE, NONE, NONE, NONE, NONE, endsScene];
+export const steps: Step[] = [nursery, birthScene, steadyScene, endsScene, NONE, nursery, steadyScene, hold('the swelling comes at the end of the Sun\'s long steady life that the bar shows'), endsScene, hold('the second photograph, the Crab Nebula, is what a violent ending leaves behind'), NONE, endsScene, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
 export const scenes = steps;

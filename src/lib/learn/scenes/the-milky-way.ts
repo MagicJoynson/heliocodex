@@ -60,6 +60,6 @@ const lap: Scene = {
 };
 
 // one picture to each step of the first look: its paragraphs and photographs, in order
-export const steps: Step[] = [lens, hold('text shares words with the picture: milky, inside, through'), hold('the text still uses the picture: live, hundred, disc'), lap, lens, lap, NONE, NONE, NONE, NONE, NONE];
+export const steps: Step[] = [lens, hold('the text says the band is our own galaxy, which the picture draws edge on'), hold('the text calls the galaxy a flat disc, as the edge-on picture shows'), lap, hold('the text explains that every view of the whole galaxy is a drawing, like this one'), lens, hold('the text explains why we see a band from inside the flat disc the picture shows'), NONE, NONE, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
 export const scenes = steps;
