@@ -104,7 +104,7 @@ for (const [w, h] of SIZES) {
       const r = await p.evaluate(([ix, st]) => {
         const cv = document.querySelectorAll('canvas')[ix]; if (!cv) return null;
         const box = cv.getBoundingClientRect();
-        const cap = (st ? document.querySelector('.story-stage [data-caption]') : cv.closest('figure, .stage-fig, section')?.querySelector('[data-caption], figcaption'))?.textContent || '';
+        const cap = (st ? cv.closest('.story-stage')?.querySelector('[data-caption]') : cv.closest('figure, .stage-fig, section')?.querySelector('[data-caption], figcaption'))?.textContent || '';
         const moves = [...window.__moves].filter(([k]) => k.startsWith(ix + '|')).map(([k, v]) => `${k.split('|')[1]} (${v})`); window.__moves.clear();
         return { cap, t: (cv.__t || []).map((q) => ({ ...q })), l: cv.__l || [], d: cv.__d || [], pl: cv.__pl || [], moves, W: box.width, H: box.height };
       }, [index, story]);
@@ -128,25 +128,30 @@ for (const [w, h] of SIZES) {
     const before = looked;
     await p.goto(`${base}/learn/${id}`, { waitUntil: 'networkidle' }).catch(() => {});
     const n = await p.locator('.story-steps > *').count();
-    const storyIndex = await p.evaluate(() => [...document.querySelectorAll('canvas')].indexOf(document.querySelector('.story-stage canvas')));
+    // every run of steps has its own stage and canvas: a step is sampled against the canvas of its own run, and a run with no picture has none
+    const storyIdx = await p.evaluate(() => [...document.querySelectorAll('[data-step]')].map((s) => { const c = s.closest('[data-run]')?.querySelector('.story-stage canvas'); return c ? [...document.querySelectorAll('canvas')].indexOf(c) : -1; }));
+    const storyCanvases = new Set(await p.evaluate(() => [...document.querySelectorAll('.story-stage canvas')].map((c) => [...document.querySelectorAll('canvas')].indexOf(c))));
     for (let i = 0; i < n; i++) {
       // scroll so that step i sits where the page looks for the active step, and confirm it is the active one
       let on = false;
       for (let tries = 0; tries < 6 && !on; tries++) {
         await p.evaluate((k) => {
-          const steps = [...document.querySelectorAll('[data-step]')], stage = document.querySelector('.story-stage').getBoundingClientRect();
-          const mid = innerWidth <= 860 ? (Math.min(stage.bottom, innerHeight * 0.7) + innerHeight) / 2 : innerHeight * 0.5;
+          const steps = [...document.querySelectorAll('[data-step]')], stageEl = steps[k].closest('[data-run]')?.querySelector('.story-stage'), under = stageEl ? stageEl.getBoundingClientRect().bottom : 0;
+          const mid = innerWidth <= 860 ? (Math.min(Math.max(under, 0), innerHeight * 0.7) + innerHeight) / 2 : innerHeight * 0.5;
           const b = (steps[k].firstElementChild ?? steps[k]).getBoundingClientRect(); scrollBy(0, (b.top + b.bottom) / 2 - mid);
         }, i);
         await p.waitForTimeout(250);
         on = await p.evaluate((k) => document.querySelectorAll('[data-step]')[k]?.hasAttribute('data-on'), i);
       }
       if (!on) { problems.add(`${id} step ${i + 1} @${w}: could not make this the active step`); continue; }
-      await sample(id, `step ${i + 1}`, storyIndex, true);
+      if (storyIdx[i] >= 0) await sample(id, `step ${i + 1}`, storyIdx[i], true);
     }
     const count = await p.locator('canvas').count();
     for (let k = 0; k < count; k++) {
-      if (k === storyIndex) continue;
+      if (storyCanvases.has(k)) {
+        // a story canvas is sampled with its steps; one that no step reached still gets looked at once
+        continue;
+      }
       await p.locator('canvas').nth(k).scrollIntoViewIfNeeded().catch(() => {});
       await sample(id, `canvas ${k + 1}`, k, false);
     }
