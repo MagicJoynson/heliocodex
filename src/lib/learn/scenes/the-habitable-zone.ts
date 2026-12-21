@@ -4,6 +4,7 @@
  * the distances given in the TRAPPIST-1 lesson. Suns and planets are drawn far too large to be seen.
  */
 import { type Scene, SOFT, ACCENT, label, stars } from '../stage';
+import { type Step, NONE, hold } from '../steps';
 import { TAU, photoScene, sun, dot } from '../kit';
 
 const backdrop = stars(110, 211);
@@ -78,4 +79,6 @@ const enceladus = photoScene({
   say: ['Enceladus, far outside the zone', 'Liquid water all the same, under the ice'], zoom: [0.95, 1.1], focus: [0.6, 0.6],
 });
 
-export const scenes: Scene[] = [zone, venus, mars, earth, dwarf, enceladus];
+export const steps: Step[] = [zone, venus, mars, earth, dwarf, enceladus, hold('continues the picture above'), hold('continues the picture above'), NONE];
+/** Old name, kept until the lesson layout reads `steps`. */
+export const scenes = steps;

@@ -5,6 +5,7 @@
  * average sizes, but the small bodies are made up and every body is drawn far too large.
  */
 import { type Scene, INK, SOFT, FAINT, ACCENT, clamp, label, stars, rng, nf } from '../stage';
+import { type Step, NONE, hold } from '../steps';
 import { TAU, photoScene, globe, sun, dot, line, ring } from '../kit';
 
 const backdrop = stars(140, 58);
@@ -104,4 +105,6 @@ const charon = photoScene({
   zoom: [0.96, 1.04],
 });
 
-export const scenes: Scene[] = [pluto, lineUp, beltScene, testScene, ceres, charon];
+export const steps: Step[] = [pluto, lineUp, beltScene, testScene, ceres, charon, hold('continues the picture above'), hold('continues the picture above'), NONE, NONE, NONE];
+/** Old name, kept until the lesson layout reads `steps`. */
+export const scenes = steps;

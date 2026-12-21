@@ -5,6 +5,7 @@
  * that have it or had it.
  */
 import { type Scene, SOFT, ACCENT, FAINT, clamp, ease, label, stars, rng } from '../stage';
+import { type Step, NONE, hold } from '../steps';
 import { TAU, dot, line } from '../kit';
 
 const backdrop = stars(120, 8801);
@@ -75,4 +76,6 @@ const ships: Scene = {
 };
 
 // one picture to each step of the first look (five steps: the opening paragraph, the one-world paragraph, the search, the water, the spacecraft; two photographs in a row share the step of the paragraph after them)
-export const scenes: Scene[] = [lens, lens, search, places, ships];
+export const steps: Step[] = [lens, hold('continues the picture above'), search, places, ships, hold('continues the picture above'), hold('continues the picture above'), NONE, NONE];
+/** Old name, kept until the lesson layout reads `steps`. */
+export const scenes = steps;

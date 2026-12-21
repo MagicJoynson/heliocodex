@@ -3,6 +3,7 @@
  * other four are diagrams, none of them to scale.
  */
 import { type Scene, SOFT, ACCENT, clamp, ease, label, stars } from '../stage';
+import { type Step, hold } from '../steps';
 import { TAU, photoScene, dot, line } from '../kit';
 
 const backdrop = stars(80, 1842);
@@ -110,4 +111,6 @@ const wobble: Scene = {
   },
 };
 
-export const scenes: Scene[] = [siren, lines, andromeda, stretch, jades, wobble];
+export const steps: Step[] = [siren, lines, andromeda, stretch, jades, wobble, hold('continues the picture above'), hold('continues the picture above')];
+/** Old name, kept until the lesson layout reads `steps`. */
+export const scenes = steps;

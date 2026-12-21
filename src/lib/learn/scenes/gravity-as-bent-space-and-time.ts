@@ -4,6 +4,7 @@
  * each exaggerates the effect enormously so that it can be seen at all.
  */
 import { type Scene, SOFT, ACCENT, label, stars } from '../stage';
+import { type Step } from '../steps';
 import { TAU, photoScene, sun, dot, line } from '../kit';
 
 const backdrop = stars(130, 83);
@@ -112,4 +113,6 @@ const hole = photoScene({
   zoom: [0.8, 1.05], tag: 'Radio picture',
 });
 
-export const scenes: Scene[] = [sheet, liftScene, mercuryScene, eclipse, clocksScene, hole];
+export const steps: Step[] = [sheet, liftScene, mercuryScene, eclipse, clocksScene, hole];
+/** Old name, kept until the lesson layout reads `steps`. */
+export const scenes = steps;

@@ -4,6 +4,7 @@
  * are not to scale: real bending is far too slight to draw.
  */
 import { type Scene, SOFT, ACCENT, clamp, ease, label, stars } from '../stage';
+import { type Step, hold } from '../steps';
 import { TAU, photoScene, dot, line } from '../kit';
 
 const backdrop = stars(120, 97);
@@ -125,4 +126,6 @@ export const micro: Scene = {
   },
 };
 
-export const scenes: Scene[] = [cluster, bend, ringScene, cross, gather, micro];
+export const steps: Step[] = [cluster, bend, ringScene, cross, gather, micro, hold('continues the picture above')];
+/** Old name, kept until the lesson layout reads `steps`. */
+export const scenes = steps;

@@ -6,6 +6,7 @@
  * million years old.
  */
 import { type Scene, SOFT, ACCENT, FAINT, clamp, ease, label, stars, rng } from '../stage';
+import { type Step, hold } from '../steps';
 import { TAU, dot, line, ring } from '../kit';
 
 const backdrop = stars(110, 4601);
@@ -168,4 +169,6 @@ const time: Scene = {
 // paragraph after it): the cloud; the turning cloud; the dust photograph with sticking grains; the planet
 // photograph with why the planets go the same way; where the cloud came from; why a disc; the Sun took nearly
 // everything; rock and giants; the leftovers; how anyone knows when; how long; the common mistakes and their list.
-export const scenes: Scene[] = [lens, flatten, grow, orbits, lens, flatten, share, frost, orbits, clock, time, orbits, orbits];
+export const steps: Step[] = [lens, flatten, grow, orbits, lens, flatten, share, frost, orbits, clock, time, orbits, hold('continues the picture above')];
+/** Old name, kept until the lesson layout reads `steps`. */
+export const scenes = steps;

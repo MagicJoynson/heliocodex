@@ -4,6 +4,7 @@
  * ten times as heavy lasts a few tens of millions of years.
  */
 import { type Scene, SOFT, ACCENT, clamp, ease, mix, label, stars, rng } from '../stage';
+import { type Step, NONE, hold } from '../steps';
 import { TAU, photoScene, sun, dot, line } from '../kit';
 
 const backdrop = stars(150, 63);
@@ -84,4 +85,6 @@ const endsScene: Scene = {
   },
 };
 
-export const scenes: Scene[] = [nursery, birthScene, steadyScene, endsScene];
+export const steps: Step[] = [nursery, birthScene, steadyScene, endsScene, hold('continues the picture above'), hold('continues the picture above'), NONE, NONE, NONE, NONE, NONE, NONE, NONE];
+/** Old name, kept until the lesson layout reads `steps`. */
+export const scenes = steps;

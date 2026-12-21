@@ -4,6 +4,7 @@
  * as the eyes get used to the dark. Its stars are made up and their number is not a count.
  */
 import { type Scene, FAINT, ACCENT, clamp, label, rng, nf } from '../stage';
+import { type Step, hold } from '../steps';
 import { photoScene, dot, line } from '../kit';
 
 export const lens = photoScene({
@@ -63,5 +64,6 @@ const clouds = photoScene({
   cover: true, zoom: [1, 1.12],
 });
 
-export const scenes: Scene[] = [eyesScene, lights, milkyWay, moon, clouds];
-
+export const steps: Step[] = [eyesScene, lights, milkyWay, moon, clouds, hold('continues the picture above')];
+/** Old name, kept until the lesson layout reads `steps`. */
+export const scenes = steps;

@@ -3,6 +3,7 @@
  * of the stars and the two orbits are drawn to scale. The rest are charts and diagrams.
  */
 import { type Scene, SOFT, ACCENT, clamp, ease, label, stars } from '../stage';
+import { type Step } from '../steps';
 import { TAU, photoScene, dot, line } from '../kit';
 
 const backdrop = stars(80, 1915);
@@ -117,5 +118,6 @@ const orbit: Scene = {
   },
 };
 
-export const scenes: Scene[] = [census, proxima, sizes, lives, flare, orbit];
-
+export const steps: Step[] = [census, proxima, sizes, lives, flare, orbit];
+/** Old name, kept until the lesson layout reads `steps`. */
+export const scenes = steps;

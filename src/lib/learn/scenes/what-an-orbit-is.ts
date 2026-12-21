@@ -4,6 +4,7 @@
  * that height a ball needs 7.73 km/s (27,800 km/h) to go all the way round, and a lap takes 90 minutes.
  */
 import { type Scene, INK, SOFT, ACCENT, label, stars, nf } from '../stage';
+import { type Step, NONE, hold } from '../steps';
 import { TAU, photoScene, globe, sun, dot, ring, line } from '../kit';
 
 const backdrop = stars(130, 23);
@@ -139,4 +140,6 @@ const moonScene: Scene = {
   },
 };
 
-export const scenes: Scene[] = [throwScene, cannonScene, orbitScene, station, moonScene];
+export const steps: Step[] = [throwScene, cannonScene, orbitScene, station, moonScene, hold('continues the picture above'), hold('continues the picture above'), NONE, NONE, NONE, NONE, NONE];
+/** Old name, kept until the lesson layout reads `steps`. */
+export const scenes = steps;

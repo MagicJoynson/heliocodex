@@ -214,10 +214,12 @@ export function mount(host: HTMLElement, first: Scene): Mounted {
  * A story: one picture that stays put while the paragraphs scroll past it. The scene changes
  * to match whichever paragraph is nearest the middle of the window.
  */
-export function story(root: HTMLElement, scenes: Scene[]): void {
+export function story(root: HTMLElement, scenes: { state: 'own' | 'hold' | 'none'; scene: Scene | null }[]): void {
   const stage = root.querySelector<HTMLElement>('[data-stage]')!;
   const steps = [...root.querySelectorAll<HTMLElement>('[data-step]')];
-  const mounted = mount(stage, scenes[0]);
+  const mounted = mount(stage, scenes[0].scene!);
+  // each step says what it shows; the layout reads this to hold or let go of the figure
+  steps.forEach((s, i) => s.dataset.pic = scenes[Math.min(i, scenes.length - 1)].state);
   let current = -1, queued = false;
   function pick(): void {
     queued = false;
@@ -232,7 +234,9 @@ export function story(root: HTMLElement, scenes: Scene[]): void {
     if (best === current) return;
     current = best;
     steps.forEach((s, i) => s.toggleAttribute('data-on', i === best));
-    mounted.set(scenes[Math.min(best, scenes.length - 1)]);
+    // for now a step with no picture keeps the last one on screen; the lesson layout lets it go
+    const at = scenes[Math.min(best, scenes.length - 1)];
+    if (at.scene) mounted.set(at.scene);
   }
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(pick); } };
   addEventListener('scroll', ask, { passive: true });

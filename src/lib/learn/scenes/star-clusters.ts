@@ -6,6 +6,7 @@
  * motion are drawings of the idea, with the stars placed at random.
  */
 import { type Scene, SOFT, ACCENT, FAINT, clamp, ease, label, stars, rng } from '../stage';
+import { type Step, NONE, hold } from '../steps';
 import { TAU, dot, line } from '../kit';
 
 const backdrop = stars(100, 913);
@@ -92,4 +93,6 @@ const far: Scene = {
 };
 
 // one picture to each step of the first look: its paragraphs and photographs, in order
-export const scenes: Scene[] = [lens, eye, loose, ball, far];
+export const steps: Step[] = [lens, eye, loose, ball, far, hold('continues the picture above'), hold('continues the picture above'), NONE, NONE, NONE, NONE];
+/** Old name, kept until the lesson layout reads `steps`. */
+export const scenes = steps;

@@ -4,6 +4,7 @@
  * tonnes, and the Crab pulsar turning 30 times a second.
  */
 import { type Scene, INK, SOFT, FAINT, ACCENT, clamp, ease, mix, label, stars, rng, nf } from '../stage';
+import { type Step, NONE, hold } from '../steps';
 import { TAU, photoScene, pairScene, sun, dot, ring, line } from '../kit';
 
 const backdrop = stars(150, 97);
@@ -131,4 +132,6 @@ const limitScene: Scene = {
   },
 };
 
-export const scenes: Scene[] = [collapseScene, denseScene, lighthouseScene, crabHeart, limitScene];
+export const steps: Step[] = [collapseScene, denseScene, lighthouseScene, crabHeart, limitScene, hold('continues the picture above'), hold('continues the picture above'), NONE, NONE, NONE, NONE, NONE];
+/** Old name, kept until the lesson layout reads `steps`. */
+export const scenes = steps;

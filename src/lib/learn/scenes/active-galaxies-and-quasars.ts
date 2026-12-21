@@ -5,6 +5,7 @@
  * giant black hole is quiet at present.
  */
 import { type Scene, SOFT, ACCENT, label, stars, rng } from '../stage';
+import { type Step, NONE, hold } from '../steps';
 import { TAU, dot, line } from '../kit';
 
 const backdrop = stars(80, 7301);
@@ -94,4 +95,6 @@ const quiet: Scene = {
 };
 
 // one picture to each step of the first look (six steps; a photograph shares the step of the paragraph after it)
-export const scenes: Scene[] = [lens, disc, quasar, jets, quiet, quiet];
+export const steps: Step[] = [lens, disc, quasar, jets, quiet, hold('continues the picture above'), hold('continues the picture above'), NONE];
+/** Old name, kept until the lesson layout reads `steps`. */
+export const scenes = steps;

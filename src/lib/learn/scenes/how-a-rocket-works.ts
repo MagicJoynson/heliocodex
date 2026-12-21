@@ -3,6 +3,7 @@
  * Saturn V was made of is to scale. The other two drawings are diagrams.
  */
 import { type Scene, SOFT, ACCENT, clamp, ease, label, stars, rng } from '../stage';
+import { type Step, hold } from '../steps';
 import { photoScene, line } from '../kit';
 
 const backdrop = stars(70, 1926);
@@ -121,4 +122,6 @@ const landing = photoScene({
   say: ['A rocket that comes back', 'More than 650 landings by November 2026'], cover: true, zoom: [1, 1.14], focus: [0.5, 0.35],
 });
 
-export const scenes: Scene[] = [push, goddard, made, staging, saturn, landing];
+export const steps: Step[] = [push, goddard, made, staging, saturn, landing, hold('continues the picture above')];
+/** Old name, kept until the lesson layout reads `steps`. */
+export const scenes = steps;

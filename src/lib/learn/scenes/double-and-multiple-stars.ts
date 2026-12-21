@@ -8,6 +8,7 @@
  * 41 days. The scenes follow the paragraphs of the lesson's first look, one to a step.
  */
 import { type Scene, SOFT, ACCENT, FAINT, clamp, ease, label, stars } from '../stage';
+import { type Step, NONE, hold } from '../steps';
 import { TAU, dot, line, ring } from '../kit';
 
 const backdrop = stars(110, 709);
@@ -93,4 +94,6 @@ const kepler: Scene = {
   },
 };
 
-export const scenes: Scene[] = [lens, share, centauri, lens, kepler];
+export const steps: Step[] = [lens, share, centauri, lens, kepler, hold('continues the picture above'), hold('continues the picture above'), NONE, NONE, NONE, NONE, NONE];
+/** Old name, kept until the lesson layout reads `steps`. */
+export const scenes = steps;

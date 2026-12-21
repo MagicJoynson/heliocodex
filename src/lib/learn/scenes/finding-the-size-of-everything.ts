@@ -4,6 +4,7 @@
  * shift is a diagram.
  */
 import { type Scene, SOFT, ACCENT, clamp, ease, label, stars } from '../stage';
+import { type Step } from '../steps';
 import { TAU, photoScene, sun, dot, line } from '../kit';
 
 const backdrop = stars(90, 1838);
@@ -62,7 +63,7 @@ const andromeda = photoScene({ src: '/img/learn/andromeda-hubble-mosaic.jpg', ca
 
 // ---- 6. each step, and how much bigger it made things
 const STEPS: [string, number, string][] = [['The Moon', 384399, ''], ['The Sun', 149.6e6, '390 times further'], ['The first star', 1.0785e14, '700,000 times further'], ['The first galaxy', 2.365e19, '200,000 times further'], ['The furthest we can see', 4.4e23, '19,000 times further']];
-const steps: Scene = {
+const stepsScene: Scene = {
   caption: 'A chart of the five distances in the lesson. The scale is not an even one: each faint upright line is a thousand times further than the one before, or every bar but the last would be too short to see. The distances are the modern ones, and the multiples are worked out here.',
   stillAt: 7,
   draw({ ctx, w, h, t, say }) {
@@ -78,4 +79,6 @@ const steps: Scene = {
   },
 };
 
-export const scenes: Scene[] = [moon, venus, shift, leavitt, andromeda, steps];
+export const steps: Step[] = [moon, venus, shift, leavitt, andromeda, stepsScene];
+/** Old name, kept until the lesson layout reads `steps`. */
+export const scenes = steps;

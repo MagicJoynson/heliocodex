@@ -148,6 +148,7 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
 <script>
   import { mount, story, type Scene } from '../../lib/learn/stage';
   import { loadScenes } from '../../lib/learn/stories';
+  import { resolveSteps, stateOf } from '../../lib/learn/steps';
   import { wirePredict } from '../../lib/learn/predict';
 
   // The moving picture is drawn on a canvas, which paper cannot show. So each photograph scene is drawn once, still, into a picture
@@ -177,11 +178,12 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
   if (ask) wirePredict(ask);
   const load = page && loadScenes[page.dataset.lesson!];
   if (page && load) {
-    load().then(({ lens, scenes }) => {
+    load().then(({ lens, scenes: declared }) => {
       mount(page.querySelector<HTMLElement>('.l-hero')!, lens);
-      story(page.querySelector<HTMLElement>('[data-story]')!, scenes);
+      const steps = resolveSteps(declared);
+      story(page.querySelector<HTMLElement>('[data-story]')!, steps);
       page.classList.add('is-live');
-      printPhotos(page, scenes);
+      printPhotos(page, steps.filter((s, i) => s.state === 'own' && stateOf(declared[i]) === 'own').map((s) => s.scene!));
     });
   }
 </script>

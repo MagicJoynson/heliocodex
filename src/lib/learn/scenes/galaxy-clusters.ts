@@ -4,6 +4,7 @@
  * groups falling together are drawings of the idea.
  */
 import { type Scene, SOFT, ACCENT, clamp, ease, label, stars, rng } from '../stage';
+import { type Step, NONE, hold } from '../steps';
 import { TAU, photoScene, dot, line } from '../kit';
 
 const backdrop = stars(100, 401);
@@ -79,4 +80,6 @@ const grow: Scene = {
   },
 };
 
-export const scenes: Scene[] = [coma, size, gas, missing, weigh, grow];
+export const steps: Step[] = [coma, size, gas, missing, weigh, grow, hold('continues the picture above'), hold('continues the picture above'), NONE, NONE];
+/** Old name, kept until the lesson layout reads `steps`. */
+export const scenes = steps;

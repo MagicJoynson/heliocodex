@@ -4,6 +4,7 @@
  * mass; the core is the inner quarter of the radius and the radiative zone reaches 70% of it.
  */
 import { type Scene, INK, SOFT, ACCENT, clamp, ease, label, stars, rng, nf } from '../stage';
+import { type Step, NONE, hold } from '../steps';
 import { TAU, photoScene, sun, dot, ring, line } from '../kit';
 
 const backdrop = stars(170, 41);
@@ -112,4 +113,6 @@ const insideScene: Scene = {
   },
 };
 
-export const scenes: Scene[] = [closeScene, surface, bigScene, insideScene];
+export const steps: Step[] = [closeScene, surface, bigScene, insideScene, hold('continues the picture above'), hold('continues the picture above'), NONE, NONE, NONE, NONE, NONE, NONE];
+/** Old name, kept until the lesson layout reads `steps`. */
+export const scenes = steps;

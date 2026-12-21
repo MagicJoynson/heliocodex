@@ -5,6 +5,7 @@
  * four minutes sooner than the Sun. They are drawings of the idea, and the last is far from to scale.
  */
 import { type Scene, INK, SOFT, FAINT, ACCENT, clamp, ease, mix, label, stars, rng, nf } from '../stage';
+import { type Step, NONE, hold } from '../steps';
 import { TAU, photoScene, globe, sun, dot, line, ring } from '../kit';
 
 const backdrop = stars(150, 23);
@@ -138,4 +139,6 @@ const south = photoScene({
   pointers: [{ at: [0.17, 0.2], to: [0.36, 0.25], text: 'A neighbouring galaxy' }],
 });
 
-export const scenes: Scene[] = [trails, turnScene, south, poleScene, domeScene, fourScene];
+export const steps: Step[] = [trails, turnScene, south, poleScene, domeScene, fourScene, hold('continues the picture above'), hold('continues the picture above'), NONE, NONE, NONE];
+/** Old name, kept until the lesson layout reads `steps`. */
+export const scenes = steps;
