@@ -6,7 +6,7 @@ const fs = require('fs'), path = require('path');
 const [base, vp, out, ...only] = process.argv.slice(2);
 const [W, H] = vp.split('x').map(Number);
 const axeSrc = fs.readFileSync(path.join(__dirname, 'node_modules/axe-core/axe.min.js'), 'utf8');
-let tpl = JSON.parse(fs.readFileSync(path.join(__dirname, 'templates.json'), 'utf8'));
+let tpl = JSON.parse(fs.readFileSync(process.env.TPL || path.join(__dirname, 'templates.json'), 'utf8'));
 if (only.length) tpl = tpl.filter(t => only.includes(t[0]));
 const MAXSCREENS = 40;
 const dir = path.join(out, String(W)); fs.mkdirSync(dir, { recursive: true });
