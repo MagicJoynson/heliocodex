@@ -1,0 +1,31 @@
+{
+ "name": "constellation",
+ "path": "/stars/in/andromeda",
+ "width": 1440,
+ "height": 900,
+ "base": "https://heliocodex.com",
+ "status": 200,
+ "clsLoad": 0.12925724151569465,
+ "doc": {
+  "scrollHeight": 6109,
+  "scrollWidth": 1440,
+  "elements": 915
+ },
+ "pageScreens": 6.79,
+ "sidewaysScroll": false,
+ "text": {
+  "lt13": 0,
+  "lt14": 1570,
+  "lt15": 8487,
+  "total": 10391
+ },
+ "targets": {
+  "total": 211,
+  "small": 159
+ },
+ "axe": [],
+ "screens": 7,
+ "capped": false,
+ "clsAfterScroll": 0.12925724151569465,
+ "errors": []
+}

@@ -1,0 +1,31 @@
+{
+ "name": "deep-sky-messier-table",
+ "path": "/deep-sky/messier",
+ "width": 1920,
+ "height": 1080,
+ "base": "https://heliocodex.com",
+ "status": 200,
+ "clsLoad": 0.011340484250229571,
+ "doc": {
+  "scrollHeight": 5285,
+  "scrollWidth": 1920,
+  "elements": 974
+ },
+ "pageScreens": 4.89,
+ "sidewaysScroll": false,
+ "text": {
+  "lt13": 0,
+  "lt14": 52,
+  "lt15": 76,
+  "total": 7357
+ },
+ "targets": {
+  "total": 151,
+  "small": 1
+ },
+ "axe": [],
+ "screens": 5,
+ "capped": false,
+ "clsAfterScroll": 0.011340484250229571,
+ "errors": []
+}

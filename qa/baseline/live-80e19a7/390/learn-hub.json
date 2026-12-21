@@ -1,0 +1,31 @@
+{
+ "name": "learn-hub",
+ "path": "/learn",
+ "width": 390,
+ "height": 844,
+ "base": "https://heliocodex.com",
+ "status": 200,
+ "clsLoad": 0,
+ "doc": {
+  "scrollHeight": 7376,
+  "scrollWidth": 390,
+  "elements": 1149
+ },
+ "pageScreens": 8.74,
+ "sidewaysScroll": false,
+ "text": {
+  "lt13": 0,
+  "lt14": 886,
+  "lt15": 905,
+  "total": 3913
+ },
+ "targets": {
+  "total": 75,
+  "small": 2
+ },
+ "axe": [],
+ "screens": 9,
+ "capped": false,
+ "clsAfterScroll": 0,
+ "errors": []
+}

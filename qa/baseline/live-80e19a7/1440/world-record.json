@@ -1,0 +1,31 @@
+{
+ "name": "world-record",
+ "path": "/worlds/io",
+ "width": 1440,
+ "height": 900,
+ "base": "https://heliocodex.com",
+ "status": 200,
+ "clsLoad": 0.0028810672461741255,
+ "doc": {
+  "scrollHeight": 4331,
+  "scrollWidth": 1440,
+  "elements": 425
+ },
+ "pageScreens": 4.81,
+ "sidewaysScroll": false,
+ "text": {
+  "lt13": 0,
+  "lt14": 293,
+  "lt15": 1183,
+  "total": 5411
+ },
+ "targets": {
+  "total": 69,
+  "small": 14
+ },
+ "axe": [],
+ "screens": 5,
+ "capped": false,
+ "clsAfterScroll": 0.0028810672461741255,
+ "errors": []
+}

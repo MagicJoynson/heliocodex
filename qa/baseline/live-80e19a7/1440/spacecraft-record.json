@@ -1,0 +1,31 @@
+{
+ "name": "spacecraft-record",
+ "path": "/spacecraft/voyager-1",
+ "width": 1440,
+ "height": 900,
+ "base": "https://heliocodex.com",
+ "status": 200,
+ "clsLoad": 0.021931020460926782,
+ "doc": {
+  "scrollHeight": 2731,
+  "scrollWidth": 1440,
+  "elements": 324
+ },
+ "pageScreens": 3.03,
+ "sidewaysScroll": false,
+ "text": {
+  "lt13": 0,
+  "lt14": 84,
+  "lt15": 852,
+  "total": 3775
+ },
+ "targets": {
+  "total": 55,
+  "small": 1
+ },
+ "axe": [],
+ "screens": 4,
+ "capped": false,
+ "clsAfterScroll": 0.021931020460926782,
+ "errors": []
+}

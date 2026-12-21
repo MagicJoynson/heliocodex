@@ -1,0 +1,31 @@
+{
+ "name": "lesson-physics",
+ "path": "/learn/gravity-as-a-lens/the-physics",
+ "width": 390,
+ "height": 844,
+ "base": "https://heliocodex.com",
+ "status": 200,
+ "clsLoad": 0,
+ "doc": {
+  "scrollHeight": 8137,
+  "scrollWidth": 390,
+  "elements": 1329
+ },
+ "pageScreens": 9.64,
+ "sidewaysScroll": false,
+ "text": {
+  "lt13": 20,
+  "lt14": 967,
+  "lt15": 1347,
+  "total": 7360
+ },
+ "targets": {
+  "total": 39,
+  "small": 3
+ },
+ "axe": [],
+ "screens": 10,
+ "capped": false,
+ "clsAfterScroll": 0,
+ "errors": []
+}

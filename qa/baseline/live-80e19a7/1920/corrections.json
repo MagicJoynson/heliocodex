@@ -1,0 +1,31 @@
+{
+ "name": "corrections",
+ "path": "/corrections",
+ "width": 1920,
+ "height": 1080,
+ "base": "https://heliocodex.com",
+ "status": 200,
+ "clsLoad": 0.09786718159742315,
+ "doc": {
+  "scrollHeight": 3006,
+  "scrollWidth": 1920,
+  "elements": 300
+ },
+ "pageScreens": 2.78,
+ "sidewaysScroll": false,
+ "text": {
+  "lt13": 0,
+  "lt14": 91,
+  "lt15": 115,
+  "total": 3552
+ },
+ "targets": {
+  "total": 54,
+  "small": 1
+ },
+ "axe": [],
+ "screens": 3,
+ "capped": false,
+ "clsAfterScroll": 0.09786718159742315,
+ "errors": []
+}

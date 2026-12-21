@@ -1,0 +1,31 @@
+{
+ "name": "learn-facts",
+ "path": "/learn/facts",
+ "width": 1440,
+ "height": 900,
+ "base": "https://heliocodex.com",
+ "status": 200,
+ "clsLoad": 0.09920797383710027,
+ "doc": {
+  "scrollHeight": 22746,
+  "scrollWidth": 1440,
+  "elements": 940
+ },
+ "pageScreens": 25.27,
+ "sidewaysScroll": false,
+ "text": {
+  "lt13": 0,
+  "lt14": 5093,
+  "lt15": 5117,
+  "total": 29616
+ },
+ "targets": {
+  "total": 206,
+  "small": 145
+ },
+ "axe": [],
+ "screens": 26,
+ "capped": false,
+ "clsAfterScroll": 0.09920797383710027,
+ "errors": []
+}

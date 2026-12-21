@@ -1,0 +1,31 @@
+{
+ "name": "privacy",
+ "path": "/privacy",
+ "width": 1920,
+ "height": 1080,
+ "base": "https://heliocodex.com",
+ "status": 200,
+ "clsLoad": 0.004456142849392362,
+ "doc": {
+  "scrollHeight": 22192,
+  "scrollWidth": 1920,
+  "elements": 647
+ },
+ "pageScreens": 20.55,
+ "sidewaysScroll": false,
+ "text": {
+  "lt13": 0,
+  "lt14": 684,
+  "lt15": 708,
+  "total": 33205
+ },
+ "targets": {
+  "total": 89,
+  "small": 22
+ },
+ "axe": [],
+ "screens": 21,
+ "capped": false,
+ "clsAfterScroll": 0.004456142849392362,
+ "errors": []
+}

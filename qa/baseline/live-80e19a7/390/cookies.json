@@ -1,0 +1,31 @@
+{
+ "name": "cookies",
+ "path": "/cookies",
+ "width": 390,
+ "height": 844,
+ "base": "https://heliocodex.com",
+ "status": 200,
+ "clsLoad": 0,
+ "doc": {
+  "scrollHeight": 14719,
+  "scrollWidth": 390,
+  "elements": 449
+ },
+ "pageScreens": 17.44,
+ "sidewaysScroll": false,
+ "text": {
+  "lt13": 0,
+  "lt14": 183,
+  "lt15": 202,
+  "total": 15104
+ },
+ "targets": {
+  "total": 28,
+  "small": 2
+ },
+ "axe": [],
+ "screens": 18,
+ "capped": false,
+ "clsAfterScroll": 0,
+ "errors": []
+}

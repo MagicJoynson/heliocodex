@@ -1,0 +1,31 @@
+{
+ "name": "learn-subject",
+ "path": "/learn/subject/exploring-space",
+ "width": 1440,
+ "height": 900,
+ "base": "https://heliocodex.com",
+ "status": 200,
+ "clsLoad": 0.002596846609024027,
+ "doc": {
+  "scrollHeight": 2223,
+  "scrollWidth": 1440,
+  "elements": 327
+ },
+ "pageScreens": 2.47,
+ "sidewaysScroll": false,
+ "text": {
+  "lt13": 0,
+  "lt14": 205,
+  "lt15": 229,
+  "total": 2199
+ },
+ "targets": {
+  "total": 54,
+  "small": 2
+ },
+ "axe": [],
+ "screens": 3,
+ "capped": false,
+ "clsAfterScroll": 0.002596846609024027,
+ "errors": []
+}
