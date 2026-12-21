@@ -126,4 +126,3 @@ const fall: Scene = {
 
 export const steps: Step[] = [shadow, wheels, overtake, jupiter, ellipse, fall];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

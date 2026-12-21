@@ -115,4 +115,3 @@ const hole = photoScene({
 
 export const steps: Step[] = [sheet, liftScene, mercuryScene, eclipse, clocksScene, hole];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

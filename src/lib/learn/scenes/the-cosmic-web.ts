@@ -110,4 +110,3 @@ const wedge: Scene = {
 // one picture to each step of the first look (five steps; a photograph shares the step of the paragraph after it)
 export const steps: Step[] = [lens, company, web, gravity, wedge, NONE, NONE, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

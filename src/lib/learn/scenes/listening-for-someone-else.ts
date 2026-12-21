@@ -90,4 +90,3 @@ const dotHome = photoScene({
 
 export const steps: Step[] = [note, wow, target, record, reach, dotHome];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

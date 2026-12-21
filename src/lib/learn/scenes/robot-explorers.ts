@@ -68,4 +68,3 @@ const bennu = photoScene({
 
 export const steps: Step[] = [reach, neptune, landing, selfie, saturn, bennu, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

@@ -124,4 +124,3 @@ const web: Scene = {
 // one picture to each step of the first look (eight steps; a photograph shares the step of the paragraph after it)
 export const steps: Step[] = [lens, many, shapes, spirals, ellipticals, irregulars, web, spirals, ellipticals, NONE, irregulars, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

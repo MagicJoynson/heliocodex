@@ -92,4 +92,3 @@ const clue = photoScene({
 
 export const steps: Step[] = [sun, andromeda, fade, ages, three, clue];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

@@ -106,4 +106,3 @@ const aldrin = photoScene({
 
 export const steps: Step[] = [near, gapScene, hitScene, faceScene, far, aldrin, NONE, NONE, NONE, NONE, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

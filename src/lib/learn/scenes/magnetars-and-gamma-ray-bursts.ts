@@ -89,4 +89,3 @@ const kilonova = photoScene({
 
 export const steps: Step[] = [magnets, ring, quake, jets, boat, kilonova];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

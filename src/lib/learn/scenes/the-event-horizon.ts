@@ -162,4 +162,3 @@ const photoOfM87 = photoScene({
 
 export const steps: Step[] = [edgeScene, riverScene, spaceScene, photoOfM87, NONE, NONE, NONE, NONE, NONE, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

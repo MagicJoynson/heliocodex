@@ -17,5 +17,5 @@ export const LEVEL_FIGURES: Record<string, string> = {
 };
 
 /** The pictures for a lesson, fetched only when its page is open. One file in ./scenes for each lesson, named after it. */
-const files = import.meta.glob<{ lens: Scene; scenes: Step[] }>('./scenes/*.ts');
-export const loadScenes: Record<string, () => Promise<{ lens: Scene; scenes: Step[] }>> = Object.fromEntries(Object.entries(files).map(([f, load]) => [f.slice(9, -3), load]));
+const files = import.meta.glob<{ lens: Scene; steps: Step[] }>('./scenes/*.ts');
+export const loadScenes: Record<string, () => Promise<{ lens: Scene; steps: Step[] }>> = Object.fromEntries(Object.entries(files).map(([f, load]) => [f.slice(9, -3), load]));

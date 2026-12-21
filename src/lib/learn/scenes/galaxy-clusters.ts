@@ -82,4 +82,3 @@ const grow: Scene = {
 
 export const steps: Step[] = [coma, size, gas, missing, weigh, grow, NONE, NONE, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

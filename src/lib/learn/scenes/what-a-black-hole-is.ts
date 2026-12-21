@@ -299,4 +299,3 @@ const swapScene: Scene = {
 
 export const steps: Step[] = [throwScene, squeezeScene, lightScene, s2Scene, photoScene, swapScene, NONE, NONE, NONE, NONE, NONE, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

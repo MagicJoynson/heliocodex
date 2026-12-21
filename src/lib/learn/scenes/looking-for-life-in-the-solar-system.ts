@@ -65,4 +65,3 @@ const where: Scene = {
 
 export const steps: Step[] = [mars, rock, europa, enceladus, titan, where];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

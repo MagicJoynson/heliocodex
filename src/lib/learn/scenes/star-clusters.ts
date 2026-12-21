@@ -95,4 +95,3 @@ const far: Scene = {
 // one picture to each step of the first look: its paragraphs and photographs, in order
 export const steps: Step[] = [lens, eye, loose, ball, far, NONE, NONE, NONE, NONE, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

@@ -129,4 +129,3 @@ const landing = photoScene({
 
 export const steps: Step[] = [push, goddard, NONE, made, staging, saturn, landing];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

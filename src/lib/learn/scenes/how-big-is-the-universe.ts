@@ -91,4 +91,3 @@ const beyond: Scene = {
 
 export const steps: Step[] = [ball, wall, stretch, deep, NONE, other, beyond];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

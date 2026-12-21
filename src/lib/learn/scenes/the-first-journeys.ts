@@ -67,4 +67,3 @@ const earthset = photoScene({ src: '/img/learn/earthset-artemis-ii.jpg', caption
 
 export const steps: Step[] = [sputnik, once, earthrise, aldrin, sites, earthset];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

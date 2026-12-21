@@ -31,7 +31,7 @@ const deeper = lesson.levels.filter((l) => levelOf(l) !== 'first-look');
 // one step of the story for each paragraph of the first look
 const steps = (first.rendered?.html ?? '').split(/(?<=<\/p>|<\/ul>|<\/ol>|<\/table>)\s*(?=<)/).filter((s) => s.trim());
 // each step declares what sits beside it; the steps with a picture are grouped so one picture stays put for the whole group
-const declared = (await loadScenes[lesson.id]?.())?.scenes ?? [];
+const declared = (await loadScenes[lesson.id]?.())?.steps ?? [];
 const states = resolveSteps(declared);
 if (states.length !== steps.length) throw new Error(`${lesson.id}: ${states.length} declared steps but ${steps.length} on the page`);
 const runs = runsOf(steps.map((html, i) => ({ html, i, state: states[i].state })));
@@ -213,7 +213,7 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
   if (ask) wirePredict(ask);
   const load = page && loadScenes[page.dataset.lesson!];
   if (page && load) {
-    load().then(({ lens, scenes: declared }) => {
+    load().then(({ lens, steps: declared }) => {
       const list = resolveSteps(declared);
       mount(page.querySelector<HTMLElement>('.l-hero')!, lens);
       page.querySelectorAll<HTMLElement>('[data-run]').forEach((run) => story(run, list));

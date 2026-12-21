@@ -72,4 +72,3 @@ const like = photoScene({
 
 export const steps: Step[] = [whirlpool, winding, jam, detail, bar, like, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

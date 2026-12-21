@@ -74,4 +74,3 @@ const crab = photoScene({
 
 export const steps: Step[] = [swell, parade, antares, dimming, woh, crab, NONE, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

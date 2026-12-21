@@ -129,4 +129,3 @@ const giftScene: Scene = {
 
 export const steps: Step[] = [outshine, collapseScene, feedScene, sn1987a, crab, giftScene, NONE, NONE, NONE, NONE, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

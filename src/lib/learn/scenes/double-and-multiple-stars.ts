@@ -96,4 +96,3 @@ const kepler: Scene = {
 
 export const steps: Step[] = [lens, share, centauri, lens, kepler, NONE, NONE, NONE, NONE, NONE, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

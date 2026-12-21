@@ -85,4 +85,3 @@ const home = photoScene({
 
 export const steps: Step[] = [early, first, build, curve, shapes, home, NONE, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

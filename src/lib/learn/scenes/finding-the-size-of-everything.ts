@@ -82,4 +82,3 @@ const stepsScene: Scene = {
 
 export const steps: Step[] = [moon, venus, shift, leavitt, andromeda, stepsScene];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

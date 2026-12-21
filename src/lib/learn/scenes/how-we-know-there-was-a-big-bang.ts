@@ -90,4 +90,3 @@ const four: Scene = {
 
 export const steps: Step[] = [rewind, hubble, glow, mix, deep, four, NONE, NONE, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

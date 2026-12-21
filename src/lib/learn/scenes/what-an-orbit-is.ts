@@ -142,4 +142,3 @@ const moonScene: Scene = {
 
 export const steps: Step[] = [throwScene, cannonScene, orbitScene, station, NONE, station, moonScene, hold('the picture shows the Earth falling round the Sun at the speed the text gives'), NONE, NONE, NONE, moonScene];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

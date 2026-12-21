@@ -116,4 +116,3 @@ const steadyScene: Scene = {
 
 export const steps: Step[] = [rsPuppis, pulseScene, miraScene, algolScene, betelgeuse, steadyScene, NONE, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

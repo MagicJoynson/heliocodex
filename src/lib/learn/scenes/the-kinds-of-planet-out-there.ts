@@ -133,4 +133,3 @@ export const lens = photoScene({
 
 export const steps: Step[] = [allScene, oursScene, seenScene, hotScene, betweenScene, hold('the gap lies inside the band of in-between sizes that the chart lights up'), hotScene, lavaScene, born, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

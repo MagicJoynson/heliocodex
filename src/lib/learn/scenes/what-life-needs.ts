@@ -77,4 +77,3 @@ const heat: Scene = {
 
 export const steps: Step[] = [home, needs, vent, spring, bear, NONE, heat, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

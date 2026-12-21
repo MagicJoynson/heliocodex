@@ -94,4 +94,3 @@ const galaxy = photoScene({
 
 export const steps: Step[] = [gold, NONE, inside, kinds, forces, sunPhoto, galaxy];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

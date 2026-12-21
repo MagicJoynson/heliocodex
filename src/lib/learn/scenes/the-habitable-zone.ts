@@ -81,4 +81,3 @@ const enceladus = photoScene({
 
 export const steps: Step[] = [zone, venus, mars, earth, dwarf, enceladus, NONE, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

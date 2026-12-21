@@ -98,4 +98,3 @@ const race: Scene = {
 // one picture to each step of the first look: its paragraphs and photographs, in order
 export const steps: Step[] = [lens, hold('the text compares the sunspots with the Earth, as the picture does'), timeline, race, timeline, lens, spotTemp, race, timeline, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

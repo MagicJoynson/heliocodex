@@ -100,4 +100,3 @@ const both: Scene = {
 
 export const steps: Step[] = [count, wobble, transit, picture, micro, both];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

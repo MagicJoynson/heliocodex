@@ -241,4 +241,3 @@ const oldestLight = photoScene({
 /** One picture for each paragraph of the first look, in order. A picture that carries on over two paragraphs is not restarted between them. */
 export const steps: Step[] = [ballScene, planetsScene, emptyScene, moonScene, emptyScene, nextScene, centauri, paleBlueDot, milkyWay, andromeda, oldestLight, nextScene];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

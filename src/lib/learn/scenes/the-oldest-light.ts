@@ -100,4 +100,3 @@ const tells: Scene = {
 
 export const steps: Step[] = [horn, fog, stretch, map, shell, tells, NONE, NONE, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

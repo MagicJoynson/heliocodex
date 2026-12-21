@@ -113,4 +113,3 @@ const antares = photoScene({
 
 export const steps: Step[] = [sunsScene, squeezeScene, borrowScene, sizesScene, antares, NONE, NONE, NONE, NONE, NONE, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

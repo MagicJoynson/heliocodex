@@ -66,4 +66,3 @@ const clouds = photoScene({
 
 export const steps: Step[] = [eyesScene, lights, milkyWay, moon, clouds, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

@@ -157,4 +157,3 @@ const drift: Scene = {
 // smallest; finding north; the patterns will not last; the common mistakes and their list
 export const steps: Step[] = [lens, depth, map, seasons, depth, names, map, size, north, drift, lens, depth];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

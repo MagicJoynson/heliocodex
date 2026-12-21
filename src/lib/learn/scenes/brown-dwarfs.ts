@@ -110,4 +110,3 @@ const near: Scene = {
 
 export const steps: Step[] = [ladder, sizes, found, cooling, weather, near];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

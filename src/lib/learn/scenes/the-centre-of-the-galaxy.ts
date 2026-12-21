@@ -73,4 +73,3 @@ const hole = photoScene({
 
 export const steps: Step[] = [visible, infrared, crowd, orbitScene, hole, NONE, NONE, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

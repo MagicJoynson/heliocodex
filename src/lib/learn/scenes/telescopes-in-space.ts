@@ -69,4 +69,3 @@ const deep = photoScene({
 
 export const steps: Step[] = [air, hubble, repair, mirror, pillars, deep, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

@@ -194,4 +194,3 @@ const chartScene: Scene = {
 
 export const steps: Step[] = [kindsScene, firstScene, forgeScene, ringScene, casA, kilonova, NONE, chartScene, forgeScene, chartScene, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

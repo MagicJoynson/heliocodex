@@ -88,4 +88,3 @@ const fermi = photoScene({
 
 export const steps: Step[] = [shadow, hawking, cold, runaway, times, fermi];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

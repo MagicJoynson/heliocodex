@@ -142,4 +142,3 @@ const floating = photoScene({
 
 export const steps: Step[] = [dropScene, pullScene, jumpScene, farScene, floating, NONE, NONE, NONE, NONE, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

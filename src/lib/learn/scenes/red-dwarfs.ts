@@ -124,4 +124,3 @@ const orbit: Scene = {
 
 export const steps: Step[] = [census, proxima, sizes, lives, flare, orbit];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

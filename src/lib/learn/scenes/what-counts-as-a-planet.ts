@@ -108,4 +108,3 @@ const charon = photoScene({
 
 export const steps: Step[] = [pluto, lineUp, beltScene, testScene, ceres, charon, NONE, NONE, NONE, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

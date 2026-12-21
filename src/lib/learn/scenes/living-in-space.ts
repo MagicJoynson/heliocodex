@@ -64,4 +64,3 @@ const free = photoScene({ src: '/img/learn/mccandless-untethered-1984.jpg', capt
 
 export const steps: Step[] = [station, floating, treadmill, day, cupola, free, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

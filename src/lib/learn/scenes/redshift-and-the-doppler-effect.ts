@@ -113,4 +113,3 @@ const wobble: Scene = {
 
 export const steps: Step[] = [siren, lines, andromeda, stretch, jades, wobble, NONE, wobble];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

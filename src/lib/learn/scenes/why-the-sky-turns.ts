@@ -141,4 +141,3 @@ const south = photoScene({
 
 export const steps: Step[] = [trails, turnScene, south, poleScene, domeScene, fourScene, NONE, domeScene, trails, poleScene, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

@@ -78,4 +78,3 @@ const ships: Scene = {
 // one picture to each step of the first look (five steps: the opening paragraph, the one-world paragraph, the search, the water, the spacecraft; two photographs in a row share the step of the paragraph after them)
 export const steps: Step[] = [NONE, lens, search, places, ships, NONE, NONE, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

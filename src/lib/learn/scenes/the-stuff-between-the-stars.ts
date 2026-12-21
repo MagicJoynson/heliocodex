@@ -86,4 +86,3 @@ const pillars = photoScene({
 
 export const steps: Step[] = [lanes, empty, b68, b68ir, flip, pillars, NONE, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

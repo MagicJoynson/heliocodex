@@ -92,4 +92,3 @@ const wobble: Scene = {
 
 export const steps: Step[] = [nightScene(false), nightScene(true), zodiacScene, glow, wobble, NONE, NONE, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

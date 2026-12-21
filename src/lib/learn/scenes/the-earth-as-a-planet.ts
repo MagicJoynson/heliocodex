@@ -143,4 +143,3 @@ const life = photoScene({
 
 export const steps: Step[] = [marble, insideScene, seaScene, airScene, lights, life, NONE, NONE, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

@@ -124,4 +124,3 @@ const mars = photoScene({
 
 export const steps: Step[] = [hole, waves, layers, shield, jupiter, mars, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;

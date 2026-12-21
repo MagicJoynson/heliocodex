@@ -120,4 +120,3 @@ const massScene: Scene = {
 
 export const steps: Step[] = [clerk, addScene, clockScene, gpsScene, limitScene, massScene];
 /** Old name, kept until the lesson layout reads `steps`. */
-export const scenes = steps;
