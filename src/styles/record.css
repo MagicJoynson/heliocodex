@@ -47,7 +47,8 @@
   /* but a world page opens with its picture: the numbers alone are a long wall before it */
   .world-record .rec-top > .rec-pic { order: 0; }
   .rec-pic img { width: 100%; height: auto; max-height: 20rem; object-fit: contain; object-position: center; }
-  .rec-pic.tall img { width: min(100%, calc(20rem * var(--w) / var(--h))); }
+  /* a tall picture keeps the box set above (full width up to 34rem tall): the 20rem cap on .rec-pic img must not narrow it */
+  .rec-pic.tall img { max-height: 34rem; }
 }
 @media (max-width: 560px) {
   .rec-sheet .rc { padding-right: .7rem; } .rec-sheet .rc:nth-child(even) { padding-left: .8rem; }
