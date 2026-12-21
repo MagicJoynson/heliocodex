@@ -33,7 +33,7 @@ body:has(.lesson) { background: #0b0b0c; }
 .story > .hang .note { font: 300 1.0625rem/1.45 var(--r-serif); color: var(--ink-faint); margin: .5rem 0 0; }
 .run { --gap: clamp(1.25rem, 7svh, 4.5rem); }
 .run + .run { margin-top: var(--gap); }
-.run-pic { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); grid-template-areas: 'steps stage'; column-gap: clamp(24px, 4vw, 72px); min-height: calc(100svh - var(--header-h)); align-items: start; }
+.run-pic { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-areas: 'steps stage'; column-gap: clamp(24px, 4vw, 72px); min-height: calc(100svh - var(--header-h)); align-items: start; }
 .run-text .story-steps { max-width: 40rem; }
 .story-stage { grid-area: stage; position: sticky; top: var(--header-h); height: calc(100svh - var(--header-h)); margin: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
 .story-stage canvas { min-height: 0; }
