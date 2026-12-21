@@ -96,6 +96,6 @@ const race: Scene = {
 };
 
 // one picture to each step of the first look: its paragraphs and photographs, in order
-export const steps: Step[] = [lens, hold('continues the picture above'), timeline, race, timeline, lens, spotTemp, race, timeline, hold('continues the picture above'), hold('continues the picture above')];
+export const steps: Step[] = [lens, hold('text shares words with the picture: spots, bigger, earth'), timeline, race, timeline, lens, spotTemp, race, timeline, hold('the text still uses the picture: eleven, year, years'), hold('the text still uses the picture: eleven, year, sun')];
 /** Old name, kept until the lesson layout reads `steps`. */
 export const scenes = steps;

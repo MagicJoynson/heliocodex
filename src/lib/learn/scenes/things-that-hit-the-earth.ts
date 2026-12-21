@@ -4,7 +4,7 @@
  * the swarm of near-Earth objects and the changed orbit are drawings of the idea, not to scale.
  */
 import { type Scene, SOFT, ACCENT, clamp, ease, mix, label, stars, rng } from '../stage';
-import { type Step, hold } from '../steps';
+import { type Step, NONE } from '../steps';
 import { TAU, photoScene, globe, sun, dot, ring } from '../kit';
 
 const backdrop = stars(130, 47);
@@ -154,6 +154,6 @@ const orbitScene: Scene = {
   },
 };
 
-export const steps: Step[] = [crater, yucatan, ladderScene, burstScene, watchScene, target, orbitScene, hold('continues the picture above')];
+export const steps: Step[] = [crater, yucatan, ladderScene, NONE, burstScene, watchScene, target, orbitScene];
 /** Old name, kept until the lesson layout reads `steps`. */
 export const scenes = steps;

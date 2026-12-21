@@ -98,6 +98,6 @@ const cycle: Scene = {
 };
 
 // one picture to each step of the first look: its paragraphs and photographs, in order
-export const steps: Step[] = [lens, collapse, orion, shell, cycle, hold('continues the picture above'), hold('continues the picture above'), NONE, NONE];
+export const steps: Step[] = [lens, collapse, orion, shell, cycle, hold('text shares words with the picture: dying, new, made'), NONE, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
 export const scenes = steps;

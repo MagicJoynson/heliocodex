@@ -140,6 +140,6 @@ const moonScene: Scene = {
   },
 };
 
-export const steps: Step[] = [throwScene, cannonScene, orbitScene, station, moonScene, hold('continues the picture above'), hold('continues the picture above'), NONE, NONE, NONE, NONE, NONE];
+export const steps: Step[] = [throwScene, cannonScene, orbitScene, station, moonScene, hold('text shares words with the picture: really, while, falls'), hold('the text still uses the picture: falling, moon, round'), NONE, NONE, NONE, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
 export const scenes = steps;

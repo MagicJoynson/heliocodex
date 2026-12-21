@@ -3,7 +3,7 @@
  * cubes and the hydrogen atom are drawings of the idea: nothing so small can be drawn to scale.
  */
 import { type Scene, SOFT, ACCENT, clamp, ease, label, stars, rng } from '../stage';
-import { type Step, NONE, hold } from '../steps';
+import { type Step, NONE } from '../steps';
 import { TAU, photoScene, dot, line } from '../kit';
 
 const backdrop = stars(110, 257);
@@ -84,6 +84,6 @@ const pillars = photoScene({
   say: ['Where the gas is thickest, stars form', 'When they die, they give much of it back'], cover: true, zoom: [1, 1.1], focus: [0.5, 0.45], tag: 'Infrared picture',
 });
 
-export const steps: Step[] = [lanes, empty, b68, b68ir, flip, pillars, hold('continues the picture above'), hold('continues the picture above'), NONE];
+export const steps: Step[] = [lanes, empty, b68, b68ir, flip, pillars, NONE, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
 export const scenes = steps;

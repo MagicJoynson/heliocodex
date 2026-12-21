@@ -4,7 +4,7 @@
  * shape of the path is only roughly right and the black hole is drawn far too big to be seen at all.
  */
 import { type Scene, ACCENT, label, stars } from '../stage';
-import { type Step, NONE, hold } from '../steps';
+import { type Step, NONE } from '../steps';
 import { TAU, photoScene, sun, dot } from '../kit';
 
 const backdrop = stars(160, 23);
@@ -71,6 +71,6 @@ const hole = photoScene({
   zoom: [0.8, 1.05], tag: 'Radio picture',
 });
 
-export const steps: Step[] = [visible, infrared, crowd, orbitScene, hole, hold('continues the picture above'), hold('continues the picture above'), NONE, NONE];
+export const steps: Step[] = [visible, infrared, crowd, orbitScene, hole, NONE, NONE, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
 export const scenes = steps;

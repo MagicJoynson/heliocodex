@@ -3,7 +3,7 @@
  * to scale, apart from the smallest dots, which would otherwise be too small to see.
  */
 import { type Scene, SOFT, ACCENT, clamp, ease, mix, label, stars } from '../stage';
-import { type Step, NONE, hold } from '../steps';
+import { type Step, NONE } from '../steps';
 import { TAU, photoScene, dot } from '../kit';
 
 const backdrop = stars(80, 1920);
@@ -72,6 +72,6 @@ const crab = photoScene({
   say: ['How a supergiant ends', 'The wreck of one that blew up in 1054'], cover: true, zoom: [1, 1.12], focus: [0.5, 0.5],
 });
 
-export const steps: Step[] = [swell, parade, antares, dimming, woh, crab, hold('continues the picture above'), hold('continues the picture above'), NONE];
+export const steps: Step[] = [swell, parade, antares, dimming, woh, crab, NONE, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
 export const scenes = steps;

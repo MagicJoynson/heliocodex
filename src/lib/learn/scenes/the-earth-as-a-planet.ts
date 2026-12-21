@@ -4,7 +4,7 @@
  * The hundred dots of air are a count, not a picture of anything.
  */
 import { type Scene, SOFT, ACCENT, clamp, ease, label, stars } from '../stage';
-import { type Step, NONE, hold } from '../steps';
+import { type Step, NONE } from '../steps';
 import { TAU, photoScene, globe, dot, line } from '../kit';
 
 const backdrop = stars(120, 31);
@@ -137,6 +137,6 @@ const life = photoScene({
   cover: true, zoom: [1.5, 1.75], focus: [0.44, 0.34],
 });
 
-export const steps: Step[] = [marble, insideScene, seaScene, airScene, lights, life, hold('continues the picture above'), hold('continues the picture above'), NONE, NONE];
+export const steps: Step[] = [marble, insideScene, seaScene, airScene, lights, life, NONE, NONE, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
 export const scenes = steps;

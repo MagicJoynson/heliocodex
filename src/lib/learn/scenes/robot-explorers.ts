@@ -3,7 +3,7 @@
  * what one brought back. The line of distances is to scale.
  */
 import { type Scene, SOFT, ACCENT, clamp, ease, label, stars } from '../stage';
-import { type Step, hold } from '../steps';
+import { type Step, NONE } from '../steps';
 import { photoScene, dot, line } from '../kit';
 
 const backdrop = stars(110, 1977);
@@ -64,6 +64,6 @@ const bennu = photoScene({
   say: ['A piece of an asteroid, brought home', '121.6 grams, collected in a few seconds'], zoom: [0.98, 1.12], focus: [0.5, 0.45],
 });
 
-export const steps: Step[] = [reach, neptune, landing, selfie, saturn, bennu, hold('continues the picture above')];
+export const steps: Step[] = [reach, neptune, landing, selfie, saturn, bennu, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
 export const scenes = steps;

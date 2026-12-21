@@ -139,6 +139,6 @@ const south = photoScene({
   pointers: [{ at: [0.17, 0.2], to: [0.36, 0.25], text: 'A neighbouring galaxy' }],
 });
 
-export const steps: Step[] = [trails, turnScene, south, poleScene, domeScene, fourScene, hold('continues the picture above'), hold('continues the picture above'), NONE, NONE, NONE];
+export const steps: Step[] = [trails, turnScene, south, poleScene, domeScene, fourScene, hold('text shares words with the picture: move, real, earth'), NONE, NONE, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
 export const scenes = steps;

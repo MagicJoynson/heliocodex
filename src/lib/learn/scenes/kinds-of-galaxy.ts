@@ -122,6 +122,6 @@ const web: Scene = {
 };
 
 // one picture to each step of the first look (eight steps; a photograph shares the step of the paragraph after it)
-export const steps: Step[] = [lens, many, shapes, spirals, ellipticals, irregulars, web, hold('continues the picture above'), hold('continues the picture above'), NONE, NONE, NONE];
+export const steps: Step[] = [lens, many, shapes, spirals, ellipticals, irregulars, web, hold('text shares words with the picture: clusters, galaxies, like'), NONE, NONE, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
 export const scenes = steps;

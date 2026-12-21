@@ -132,6 +132,6 @@ const limitScene: Scene = {
   },
 };
 
-export const steps: Step[] = [collapseScene, denseScene, lighthouseScene, crabHeart, limitScene, hold('continues the picture above'), hold('continues the picture above'), NONE, NONE, NONE, NONE, NONE];
+export const steps: Step[] = [collapseScene, denseScene, lighthouseScene, crabHeart, limitScene, hold('text shares words with the picture: neutron, core, mass'), NONE, NONE, NONE, NONE, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
 export const scenes = steps;

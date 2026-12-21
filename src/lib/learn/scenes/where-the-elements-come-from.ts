@@ -186,6 +186,6 @@ const chartScene: Scene = {
   },
 };
 
-export const steps: Step[] = [kindsScene, firstScene, forgeScene, ringScene, casA, kilonova, chartScene, hold('continues the picture above'), hold('continues the picture above'), NONE, NONE];
+export const steps: Step[] = [kindsScene, firstScene, forgeScene, ringScene, casA, kilonova, NONE, chartScene, hold('text shares words with the picture: elements, helium, hydrogen'), hold('the text still uses the picture: elements, helium, rest'), NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
 export const scenes = steps;

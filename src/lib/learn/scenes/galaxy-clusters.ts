@@ -80,6 +80,6 @@ const grow: Scene = {
   },
 };
 
-export const steps: Step[] = [coma, size, gas, missing, weigh, grow, hold('continues the picture above'), hold('continues the picture above'), NONE, NONE];
+export const steps: Step[] = [coma, size, gas, missing, weigh, grow, hold('text shares words with the picture: clusters, cluster, takes'), NONE, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
 export const scenes = steps;

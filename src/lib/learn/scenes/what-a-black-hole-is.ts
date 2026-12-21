@@ -5,7 +5,7 @@
  * Figures match the lesson's text: 11.2 km/s, 8.87 mm, 4.3 million Suns, 16 years, 7,650 km/s.
  */
 import { type Scene, type Frame, INK, SOFT, FAINT, ACCENT, clamp, ease, mix, label, stars, rng, nf } from '../stage';
-import { type Step, NONE, hold } from '../steps';
+import { type Step, NONE } from '../steps';
 
 const TAU = Math.PI * 2;
 const backdrop = stars(140, 7);
@@ -297,6 +297,6 @@ const swapScene: Scene = {
   },
 };
 
-export const steps: Step[] = [throwScene, squeezeScene, lightScene, s2Scene, photoScene, swapScene, hold('continues the picture above'), hold('continues the picture above'), NONE, NONE, NONE, NONE, NONE];
+export const steps: Step[] = [throwScene, squeezeScene, lightScene, s2Scene, photoScene, swapScene, NONE, NONE, NONE, NONE, NONE, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
 export const scenes = steps;

@@ -111,6 +111,6 @@ const wobble: Scene = {
   },
 };
 
-export const steps: Step[] = [siren, lines, andromeda, stretch, jades, wobble, hold('continues the picture above'), hold('continues the picture above')];
+export const steps: Step[] = [siren, lines, andromeda, stretch, jades, wobble, hold('text shares words with the picture: shift, point, between'), hold('the text still uses the picture: fro, shift, planet')];
 /** Old name, kept until the lesson layout reads `steps`. */
 export const scenes = steps;

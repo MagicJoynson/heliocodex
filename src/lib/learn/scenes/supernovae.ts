@@ -4,7 +4,7 @@
  * white dwarf fed by a partner until it nears 1.4 Suns. They are drawings of the idea and not to scale.
  */
 import { type Scene, INK, SOFT, FAINT, ACCENT, clamp, ease, mix, label, stars, rng, nf } from '../stage';
-import { type Step, NONE, hold } from '../steps';
+import { type Step, NONE } from '../steps';
 import { TAU, photoScene, globe, sun, dot, ring, line } from '../kit';
 
 const backdrop = stars(140, 67);
@@ -127,6 +127,6 @@ const giftScene: Scene = {
   },
 };
 
-export const steps: Step[] = [outshine, collapseScene, feedScene, sn1987a, crab, giftScene, hold('continues the picture above'), hold('continues the picture above'), NONE, NONE, NONE, NONE];
+export const steps: Step[] = [outshine, collapseScene, feedScene, sn1987a, crab, giftScene, NONE, NONE, NONE, NONE, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
 export const scenes = steps;

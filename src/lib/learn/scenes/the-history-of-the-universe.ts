@@ -78,6 +78,6 @@ const clock: Scene = {
   },
 };
 
-export const steps: Step[] = [timeline, first, january, september, autumn, clock, hold('continues the picture above'), hold('continues the picture above'), NONE, NONE];
+export const steps: Step[] = [timeline, first, january, september, autumn, clock, hold('text shares words with the picture: calendar, minutes, here'), NONE, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
 export const scenes = steps;

@@ -113,6 +113,6 @@ const insideScene: Scene = {
   },
 };
 
-export const steps: Step[] = [closeScene, surface, bigScene, insideScene, hold('continues the picture above'), hold('continues the picture above'), NONE, NONE, NONE, NONE, NONE, NONE];
+export const steps: Step[] = [closeScene, surface, bigScene, insideScene, hold('text shares words with the picture: seconds, minutes, takes'), hold('the text still uses the picture: core, turns, middle'), NONE, NONE, NONE, NONE, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
 export const scenes = steps;

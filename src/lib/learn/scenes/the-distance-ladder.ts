@@ -4,7 +4,7 @@
  * about once a month (the photographs show 31.4 days).
  */
 import { type Scene, SOFT, ACCENT, FAINT, clamp, label, stars, rng } from '../stage';
-import { type Step, NONE, hold } from '../steps';
+import { type Step, NONE } from '../steps';
 import { TAU, dot, line } from '../kit';
 
 const backdrop = stars(90, 1923);
@@ -98,6 +98,6 @@ const curve: Scene = {
 };
 
 // one picture to each step of the first look (five steps; a photograph shares the step of the paragraph after it)
-export const steps: Step[] = [lens, beatScene, lighthouse, far, curve, hold('continues the picture above'), hold('continues the picture above'), NONE];
+export const steps: Step[] = [lens, beatScene, lighthouse, far, curve, NONE, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
 export const scenes = steps;
