@@ -3,7 +3,7 @@
  * Yucatán is real measurements shown in made-up colours. The ladder of sizes, the burst over a town,
  * the swarm of near-Earth objects and the changed orbit are drawings of the idea, not to scale.
  */
-import { type Scene, SOFT, ACCENT, clamp, ease, mix, label, stars, rng } from '../stage';
+import { type Scene, SOFT, ACCENT, clamp, ease, mix, label, stars, rng, phone } from '../stage';
 import { type Step, hold } from '../steps';
 import { TAU, photoScene, globe, sun, dot, ring } from '../kit';
 
@@ -47,13 +47,14 @@ const ladderScene: Scene = {
   stillAt: 9,
   draw({ ctx, w, h, t, say }) {
     backdrop(ctx, w, h, 0.4);
-    const wide = w > 560, shown = clamp(t / 6) * LADDER.length, x0 = wide ? w * 0.22 : w * 0.12, y0 = h * 0.08, step = (h * (wide ? 0.68 : 0.72)) / LADDER.length;
+    const wide = w > 560, shown = clamp(t / 6) * LADDER.length, tight = phone(w, h), x0 = wide ? w * 0.22 : tight ? 14 : w * 0.12, y0 = tight ? 4 : h * 0.08, step = (h * (wide ? 0.68 : tight ? 0.78 : 0.72)) / LADDER.length;
     LADDER.forEach(([size, r, often, what], i) => {
       const k = clamp(shown - i); if (k <= 0) return;
       ctx.globalAlpha = k;
       const y = y0 + step * (i + 0.5), rr = Math.min(r * (wide ? 1.5 : 0.7), step * 0.44);
       dot(ctx, x0, y, rr, i === 4 ? '#c98a5a' : '#9a958b'); ring(ctx, x0, y, rr, 'rgba(236,231,220,.35)');
-      const tx = x0 + (wide ? 60 : 30);
+      const tx = x0 + (wide ? 60 : tight ? 22 : 30);
+      if (tight) { label(ctx, size, tx, y, { align: 'left', colour: ACCENT }); label(ctx, often.replace('once in ', 'every '), tx + 50, y, { align: 'left' }); ctx.globalAlpha = 1; return; }
       if (wide) { label(ctx, size, tx, y - 9, { align: 'left', colour: ACCENT, size: 14 }); label(ctx, often, tx + 80, y - 9, { align: 'left', size: 14 }); label(ctx, what, tx, y + 11, { align: 'left', colour: SOFT, size: 12 }); }
       else { label(ctx, size, tx, y, { align: 'left', colour: ACCENT }); label(ctx, often, tx + 52, y, { align: 'left' }); }
       ctx.globalAlpha = 1;

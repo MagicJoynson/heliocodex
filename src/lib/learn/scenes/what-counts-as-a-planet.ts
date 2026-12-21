@@ -4,7 +4,7 @@
  * belt beyond Neptune is a drawing of the idea: the orbits of Neptune, Pluto and Eris are at their real
  * average sizes, but the small bodies are made up and every body is drawn far too large.
  */
-import { type Scene, INK, SOFT, FAINT, ACCENT, clamp, label, stars, rng, nf } from '../stage';
+import { type Scene, INK, SOFT, FAINT, ACCENT, clamp, label, stars, rng, nf, phone } from '../stage';
 import { type Step, NONE } from '../steps';
 import { TAU, photoScene, globe, sun, dot, line, ring } from '../kit';
 
@@ -75,7 +75,8 @@ const testScene: Scene = {
   stillAt: 30,
   draw({ ctx, w, h, t, say }) {
     const narrow = w < 520, x0 = w * 0.06, c0 = w * (narrow ? 0.4 : 0.34), cw = (w * 0.94 - c0) / 3, y0 = h * 0.2, rh = Math.min(h * 0.13, 44), n = Math.floor(clamp(t / 1.1, 0, 12)), row = Math.min(3, Math.floor(n / 3));
-    TESTS.forEach((name, j) => { label(ctx, `${j + 1}`, c0 + cw * (j + 0.5), y0 - rh * 0.9, { align: 'center', colour: ACCENT }); label(ctx, `${j + 1}  ${name}`, x0, y0 + rh * 3.75 + j * 14, { colour: SOFT }); });
+    const tightT = phone(w, h), HEAD = ['Orbit', 'Round', 'Clear'];
+    TESTS.forEach((name, j) => { label(ctx, tightT ? HEAD[j] : `${j + 1}`, c0 + cw * (j + 0.5), y0 - rh * 0.9, { align: 'center', colour: ACCENT }); if (!tightT) label(ctx, `${j + 1}  ${name}`, x0, y0 + rh * 3.75 + j * 14, { colour: SOFT }); });
     BODIES.forEach(([name, marks, verdict], i) => {
       const y = y0 + i * rh; line(ctx, [x0, y - rh / 2, w * 0.94, y - rh / 2], 'rgba(236,231,220,.12)');
       label(ctx, name, x0, y - 4, { colour: i === row ? INK : SOFT });

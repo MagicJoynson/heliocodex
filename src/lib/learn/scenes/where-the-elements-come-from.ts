@@ -4,7 +4,7 @@
  * Jennifer Johnson of Ohio State University): each element is coloured by where most of it was made, and
  * an element with two colours has two main sources. The other drawings show an idea and are not to scale.
  */
-import { type Scene, INK, SOFT, FAINT, ACCENT, clamp, ease, mix, label, stars, rng } from '../stage';
+import { type Scene, phone, INK, SOFT, FAINT, ACCENT, clamp, ease, mix, label, stars, rng } from '../stage';
 import { type Step, NONE } from '../steps';
 import { TAU, photoScene, dot, line, sun } from '../kit';
 
@@ -174,6 +174,12 @@ const chartScene: Scene = {
   draw({ ctx, w, h, t, say }) {
     backdrop(ctx, w, h, 0.3);
     const per = 2.8, loop = ORDER.length * per + 5, x = t % loop, i = Math.floor(x / per), all = i >= ORDER.length, key = ORDER[Math.min(i, ORDER.length - 1)];
+    // on a phone there is no room for the key under the chart, so it takes the height; the line under the picture names the origin being lit
+    if (phone(w, h)) {
+      chart(ctx, w, 4, h - 48, (_z, keys) => (all ? 1 : keys.includes(key) ? 1 : 0.12));
+      say(all ? 'Every element, by where most of it was made' : ORIGIN[key].name, all ? 'Hydrogen and helium from the start, nearly all the rest from stars' : ORIGIN[key].such);
+      return;
+    }
     const bottom = chart(ctx, w, h * 0.04, h * (w > 620 ? 0.66 : 0.68), (_z, keys) => (all ? 1 : keys.includes(key) ? 1 : 0.12));
     // the key
     const wide = w > 620, rows = ORDER.length / 2, ky = bottom + 12, step = clamp((h * 0.99 - ky) / rows, wide ? 12 : 14, 15), kx = wide ? w * 0.1 : w * 0.06;

@@ -4,7 +4,7 @@
  * width and the length of its year. The lava world is a drawing of something nobody has seen.
  * The picture of PDS 70b is a real one.
  */
-import { type Scene, type Frame, SOFT, clamp, ease, label, stars } from '../stage';
+import { type Scene, type Frame, phone, SOFT, clamp, ease, label, stars } from '../stage';
 import { type Step, NONE, hold } from '../steps';
 import { TAU, photoScene, sun, dot, ring } from '../kit';
 import { planets, PLOTTED } from '../data/exoplanets';
@@ -23,16 +23,16 @@ type Pick = (logYear: number, logWidth: number) => boolean;
 /** Draw the chart. `pick` chooses the dots to light up; the rest are dimmed. */
 function chart(f: Frame, o: { reveal?: number; pick?: Pick; ours?: number } = {}) {
   const { ctx, w, h } = f; all ??= planets();
-  const wide = w > 560, x0 = wide ? w * 0.13 : 60, x1 = w * (wide ? 0.95 : 0.97), y0 = h * 0.06, y1 = h * (wide ? 0.8 : 0.78);
+  const wide = w > 560, x0 = wide ? w * 0.13 : 60, x1 = w * (wide ? 0.95 : 0.97), tight = phone(w, h), y0 = tight ? 40 : h * 0.06, y1 = tight ? h - 6 : h * (wide ? 0.8 : 0.78);
   const X = (lp: number) => x0 + ((lp + 0.8) / 6.2) * (x1 - x0), Y = (lr: number) => y1 - ((lr + 0.55) / 2.05) * (y1 - y0);
   ctx.strokeStyle = 'rgba(236,231,220,.1)'; ctx.lineWidth = 1;
   for (const [text, lp] of (wide ? [['1 day', 0], ['10 days', 1], ['100 days', 2], ['1,000 days', 3], ['10,000 days', 4], ['100,000 days', 5]] : [['1', 0], ['10', 1], ['100', 2], ['1,000', 3], ['10,000', 4]]) as [string, number][]) {
-    ctx.beginPath(); ctx.moveTo(X(lp), y0); ctx.lineTo(X(lp), y1); ctx.stroke(); label(ctx, text, X(lp), y1 + 12, { align: 'center', colour: SOFT, size: 10 });
+    ctx.beginPath(); ctx.moveTo(X(lp), y0); ctx.lineTo(X(lp), y1); ctx.stroke(); label(ctx, text, X(lp), tight ? y0 - 10 : y1 + 12, { align: 'center', colour: SOFT, size: 10 });
   }
   for (const [text, r] of [['Earth', 1], ['Neptune', 3.88], ['Jupiter', 11.21]] as [string, number][]) {
     const y = Y(Math.log10(r)); ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke(); label(ctx, text, x0 - 6, y, { align: 'right', colour: SOFT, size: 10 });
   }
-  label(ctx, wide ? 'Length of its year' : 'Length of its year, in days', (x0 + x1) / 2, y1 + 28, { align: 'center', colour: SOFT, size: 10 });
+  label(ctx, wide ? 'Length of its year' : 'Length of its year, in days', (x0 + x1) / 2, tight ? 10 : y1 + 28, { align: 'center', colour: SOFT, size: 10 });
   label(ctx, 'Width', x0 - 6, y0 + 4, { align: 'right', colour: SOFT, size: 10 });
   const n = Math.floor(clamp(o.reveal ?? 1) * all.length), s = wide ? 2 : 1.5;
   for (let pass = 0; pass < 2; pass++) {

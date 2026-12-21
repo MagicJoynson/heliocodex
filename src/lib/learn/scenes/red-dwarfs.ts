@@ -2,7 +2,7 @@
  * Pictures for the lesson "Red dwarfs, the commonest stars". One is a real photograph. The sizes
  * of the stars and the two orbits are drawn to scale. The rest are charts and diagrams.
  */
-import { type Scene, SOFT, ACCENT, clamp, ease, label, stars } from '../stage';
+import { type Scene, phone, SOFT, ACCENT, clamp, ease, label, stars } from '../stage';
 import { type Step } from '../steps';
 import { TAU, photoScene, dot, line } from '../kit';
 
@@ -64,16 +64,20 @@ const lives: Scene = {
   caption: 'A chart with an even scale that zooms out as you watch. It starts wide enough for 20 billion years and ends wide enough for 10 trillion. The bars for the age of the universe and for the life of the Sun shrink almost to nothing. The lifetimes are from theory: nobody has watched a star for this long.',
   stillAt: 9,
   draw({ ctx, w, h, t, say }) {
-    const wide = w > 560, x0 = w * 0.07, x1 = w * 0.93, top = h * 0.06, rowH = (h * 0.66) / BARS.length, k = ease(clamp((t - 1.5) / 6, 0, 1)), span = 20 * Math.pow(500, k);
+    const wide = w > 560, tight = phone(w, h), x0 = w * 0.07, x1 = w * 0.93, top = tight ? 4 : h * 0.06, rowH = tight ? (h - 70) / BARS.length : (h * 0.66) / BARS.length, k = ease(clamp((t - 1.5) / 6, 0, 1)), span = 20 * Math.pow(500, k);
     BARS.forEach(([name, gyr, colour], i) => {
       const y = top + i * rowH, len = Math.min(1, gyr / span) * (x1 - x0), over = gyr > span;
-      ctx.fillStyle = colour; ctx.fillRect(x0, y + rowH * 0.52, Math.max(1.5, len), Math.max(4, rowH * 0.26));
+      ctx.fillStyle = colour; ctx.fillRect(x0, y + rowH * (tight ? 0.74 : 0.52), Math.max(1.5, len), Math.max(4, rowH * (tight ? 0.16 : 0.26)));
       if (over) { ctx.fillStyle = colour; ctx.beginPath(); ctx.moveTo(x1, y + rowH * 0.52 - 3); ctx.lineTo(x1 + 8, y + rowH * 0.65); ctx.lineTo(x1, y + rowH * 0.78 + 3); ctx.fill(); }
+      const span2 = gyr >= 1000 ? `${gyr / 1000} trillion years` : `${gyr} billion years`;
+      // on a phone each bar has one label, name and length together, and the bar sits under it
+      if (tight) { label(ctx, `${name.replace('The smallest red dwarfs', 'Tiniest red dwarf')}: ${span2.replace(' years', '')}`, x0, y + rowH * 0.3, { align: 'left', colour: '#fff', size: 11 }); return; }
       label(ctx, name, x0, y + rowH * 0.32, { align: 'left', colour: '#fff', size: wide ? 12 : 11 });
       label(ctx, gyr >= 1000 ? `${gyr / 1000} trillion years` : `${gyr} billion years`, x1, y + rowH * (wide ? 0.32 : 0.9), { align: 'right', colour: SOFT, size: wide ? 12 : 10 });
     });
     const s = span >= 1000 ? `${(span / 1000).toFixed(span >= 9990 ? 0 : 1)} trillion years` : `${Math.round(span)} billion years`;
-    label(ctx, `The chart is ${s} wide`, w / 2, top + BARS.length * rowH + 16, { align: 'center', colour: ACCENT, size: 11 });
+    if (tight) label(ctx, `Chart width: ${s}`, x0, top + BARS.length * rowH + 16, { align: 'left', colour: ACCENT, size: 11 });
+    else label(ctx, `The chart is ${s} wide`, w / 2, top + BARS.length * rowH + 16, { align: 'center', colour: ACCENT, size: 11 });
     say('How long they last', 'A small red dwarf outlives the Sun a thousand times over');
   },
 };

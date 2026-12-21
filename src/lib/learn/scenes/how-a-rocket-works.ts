@@ -2,7 +2,7 @@
  * Pictures for the lesson "How a rocket works". The three photographs are real. The bar of what a
  * Saturn V was made of is to scale. The other two drawings are diagrams.
  */
-import { type Scene, SOFT, ACCENT, clamp, ease, label, stars, rng } from '../stage';
+import { type Scene, phone, SOFT, ACCENT, clamp, ease, label, stars, rng } from '../stage';
 import { type Step, NONE } from '../steps';
 import { photoScene, line } from '../kit';
 
@@ -91,7 +91,7 @@ const staging: Scene = {
   stillAt: 4.2,
   draw({ ctx, w, h, t, say }) {
     backdrop(ctx, w, h, 0.3);
-    const tt = t % 14, wide = w > 560, x = wide ? w * 0.36 : w * 0.24, wd = Math.min(w * 0.1, h * 0.12), full = h * 0.6, top = h * 0.08;
+    const tight = phone(w, h), tt = t % 14, wide = w > 560, x = wide ? w * 0.36 : w * 0.24, wd = Math.min(w * 0.1, h * 0.12), full = h * 0.6, top = h * 0.08;
     const drop = [ease(clamp((tt - 3) / 3, 0, 1)), ease(clamp((tt - 6.5) / 3, 0, 1))];
     const lit = tt < 3 ? 0 : tt < 6.5 ? 1 : 2;
     let y = top + full;
@@ -104,12 +104,17 @@ const staging: Scene = {
       }
       if (i === lit) flame(ctx, x, y, wd * 0.7, wd * 1.8, t);
       const ly = y - hh / 2, lx = x + wd * 1.1;
-      if (d < 0.5) { line(ctx, [x + wd * 0.55, ly, lx - 4, ly], 'rgba(236,231,220,.4)'); label(ctx, s.name, lx, ly - 2, { align: 'left', colour: i === lit ? ACCENT : SOFT }); label(ctx, s.note, lx, ly + 14, { align: 'left', colour: SOFT, size: wide ? 12 : 11 }); }
+      if (d < 0.5 && !tight) { line(ctx, [x + wd * 0.55, ly, lx - 4, ly], 'rgba(236,231,220,.4)'); label(ctx, s.name, lx, ly - 2, { align: 'left', colour: i === lit ? ACCENT : SOFT }); label(ctx, s.note, lx, ly + 14, { align: 'left', colour: SOFT, size: wide ? 12 : 11 }); }
       y -= hh;
     });
     // the spacecraft on top
     const sw = wd * 0.5; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(x - sw / 2, y); ctx.lineTo(x, y - sw * 1.5); ctx.lineTo(x + sw / 2, y); ctx.closePath(); ctx.fill();
-    label(ctx, 'The spacecraft', x + wd * 1.1, y - sw * 0.6, { align: 'left', colour: '#fff' });
+    if (tight) {
+      // on a phone the names go in a column beside the rocket, in the order of the stack from the top, and not beside each stage
+      const cx = x + wd * 1.5;
+      label(ctx, 'The spacecraft', cx, 8, { align: 'left', colour: '#fff' });
+      [2, 1, 0].forEach((i, r) => { if (i === 2 || drop[i] < 0.5) label(ctx, `${STAGES[i].name}: ${STAGES[i].note.replace('burns for about ', '')}`, cx, 34 + r * 30, { align: 'left', colour: i === lit ? ACCENT : SOFT, size: 11 }); });
+    } else label(ctx, 'The spacecraft', x + wd * 1.1, y - sw * 0.6, { align: 'left', colour: '#fff' });
     say('Drop what you no longer need', 'Each stage falls away when it is empty');
   },
 };

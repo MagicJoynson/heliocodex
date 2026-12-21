@@ -4,7 +4,7 @@
  * lesson's: Betelgeuse about 550 light years away, Rigel about 860, 88 official constellations, and 50,000
  * years for the Plough to bend out of shape.
  */
-import { type Scene, SOFT, ACCENT, clamp, ease, label, stars, rng } from '../stage';
+import { type Scene, phone, SOFT, ACCENT, clamp, ease, label, stars, rng } from '../stage';
 import { type Step } from '../steps';
 import { TAU, dot, line, ring } from '../kit';
 
@@ -42,12 +42,13 @@ const depth: Scene = {
   stillAt: 5,
   draw({ ctx, w, h, t, say }) {
     backdrop(ctx, w, h, 0.15);
-    const xe = w * 0.1, y = h * 0.42, xb = xe + (w * 0.8) * (550 / 860), xr = xe + w * 0.8, k = ease(clamp(t / 2.5, 0, 1));
+    const tight = phone(w, h), xe = w * 0.1, y = h * (tight ? 0.4 : 0.42), xb = xe + (w * 0.8) * (550 / 860), xr = xe + w * 0.8, k = ease(clamp(t / 2.5, 0, 1));
     dot(ctx, xe, y, 4, '#9fc0e6'); label(ctx, 'Earth', xe, y + 26, { align: 'center', colour: SOFT, size: 10 });
     line(ctx, [xe, y, xe + (xr - xe) * k, y - 18 * k], 'rgba(236,231,220,.25)'); line(ctx, [xe, y, xe + (xb - xe) * k, y - 18 * k * (xb - xe) / (xr - xe) * 0.7], 'rgba(236,231,220,.25)');
     dot(ctx, xb, y - 12 * 0.7, 5, '#e8896b'); label(ctx, 'Betelgeuse', xb, y + 34, { align: 'center', colour: ACCENT, size: 10 }); label(ctx, 'about 550 light years', xb, y + 50, { align: 'center', colour: SOFT, size: 9 });
     dot(ctx, xr, y - 18, 5, '#bcd4ff'); label(ctx, 'Rigel', xr, y - 48, { align: 'right', colour: ACCENT, size: 10 }); label(ctx, 'about 860', xr, y - 34, { align: 'right', colour: SOFT, size: 9 });
-    label(ctx, 'Nearly the same direction, very different distances', w / 2, y + 90, { align: 'center', colour: SOFT, size: 10 });
+    // on a phone this sentence goes: the line under the picture says it, and the two distances are on the picture
+    if (!tight) label(ctx, 'Nearly the same direction, very different distances', w / 2, y + 90, { align: 'center', colour: SOFT, size: 10 });
     say('The stars in a picture are not really together', 'They only lie in nearly the same direction');
   },
 };
