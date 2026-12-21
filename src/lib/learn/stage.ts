@@ -49,6 +49,9 @@ export function rng(seed: number): () => number {
 /** The room a scene has to draw in; set by `mount` before each frame so labels can keep inside it. */
 const room = new WeakMap<CanvasRenderingContext2D, { w: number; h: number; boxes: { x0: number; x1: number; y0: number; y1: number }[] }>();
 
+/** True on a short, narrow drawing: a phone, where the picture is capped at 30% of the screen. Scenes use a compact layout there. */
+export const phone = (w: number, h: number) => w < 560 && h < 290;
+
 /** On a phone the "What this shows" button sits over the bottom right corner of the picture, so labels are kept off it. */
 const keepClear = (w: number, h: number) => (w < 560 ? [{ x0: w - 134, x1: w, y0: h - 38, y1: h }] : []);
 
@@ -61,49 +64,58 @@ export function label(ctx: CanvasRenderingContext2D, text: string, x: number, y:
   ctx.textBaseline = 'middle';
   ctx.fillStyle = opts.colour ?? FAINT;
   if (!r) { ctx.fillText(up, x, y); return; }
-  // keep every label inside the drawing: a long one goes on two lines, and each line is moved in from the edges
-  const margin = 4, fit = r.w - margin * 2;
-  let lines = [up];
-  if (ctx.measureText(up).width > fit) {
+  const margin = 4, fit = r.w - margin * 2, lh = size + 3, half = size / 2 + 1, GAP = 3;
+  const measure = (t: string) => ctx.measureText(t).width;
+  // keep every label inside the drawing: a long one goes on two lines (evenly split), or on more lines when it has to be narrow
+  const wrapEven = (): string[] => {
+    if (measure(up) <= fit) return [up];
     const words = up.split(' ');
     let best = 1, gap = Infinity;
     for (let i = 1; i < words.length; i++) {
-      const g = Math.abs(ctx.measureText(words.slice(0, i).join(' ')).width - ctx.measureText(words.slice(i).join(' ')).width);
+      const g = Math.abs(measure(words.slice(0, i).join(' ')) - measure(words.slice(i).join(' ')));
       if (g < gap) { gap = g; best = i; }
     }
-    lines = [words.slice(0, best).join(' '), words.slice(best).join(' ')];
-  }
-  const lh = size + 3, half = size / 2 + 1, GAP = 3;
-  const widths = lines.map((line) => ctx.measureText(line).width);
-  const placed = (dx = 0) => lines.map((_, i) => {
-    const left = (align === 'right' ? x - widths[i] : align === 'center' ? x - widths[i] / 2 : x) + dx;
-    const nl = Math.min(Math.max(left, margin), Math.max(margin, r.w - margin - widths[i]));
-    return { x: nl, y: 0, i, box: { x0: nl, x1: nl + widths[i], y0: 0, y1: 0 } };
-  });
-  const top = half + 2, bottom = r.h - half - (lines.length - 1) * lh - 2;
-  const base = Math.min(Math.max(y - (lines.length - 1) * lh / 2, top), bottom);
-  // off by default, because a label belongs to the thing it names and only the scene knows which: with `nudge`, a label that would
-  // touch one already drawn is moved up or down, a line at a time, to the nearest free place
-  let chosen = base, chosenDx = 0, found = false;
-  // on a short, narrow drawing (a phone) every label may move to clear another, a line or two up or down and then sideways,
-  // because there is no room to keep them all where the scene put them
+    return [words.slice(0, best).join(' '), words.slice(best).join(' ')];
+  };
+  const wrapTo = (max: number): string[] => {
+    const out: string[] = []; let cur = '';
+    for (const wd of up.split(' ')) { const tryLine = cur ? `${cur} ${wd}` : wd; if (cur && measure(tryLine) > max) { out.push(cur); cur = wd; } else cur = tryLine; }
+    if (cur) out.push(cur);
+    return out;
+  };
+  // on a short, narrow drawing (a phone) every label may move to clear another, a line or two up or down and then sideways, and if it
+  // still has no room it is set in a narrower column, because there is no space to keep everything where the scene put it
   const crowded = r.h < 290 && r.w < 560;
-  const dys = opts.nudge ?? crowded ? [0, lh, -lh, 2 * lh, -2 * lh, 3 * lh, -3 * lh, 4 * lh, -4 * lh] : [0];
+  const layouts: string[][] = [wrapEven()];
+  if (crowded && opts.nudge !== false) for (const m of [fit * 0.62, 150, 118]) { const l = wrapTo(m); if (l.length <= 4 && !layouts.some((o) => o.join('|') === l.join('|'))) layouts.push(l); }
+  let lines = layouts[0], chosen = 0, chosenDx = 0, found = false, widths: number[] = [], base = 0;
+  const placedFor = (ls: string[], ws: number[], dx = 0) => ls.map((_, i) => {
+    const left = (align === 'right' ? x - ws[i] : align === 'center' ? x - ws[i] / 2 : x) + dx;
+    const nl = Math.min(Math.max(left, margin), Math.max(margin, r.w - margin - ws[i]));
+    return { x: nl, i, box: { x0: nl, x1: nl + ws[i], y0: 0, y1: 0 } };
+  });
+  const dys = (opts.nudge ?? crowded) ? [0, lh, -lh, 2 * lh, -2 * lh, 3 * lh, -3 * lh, 4 * lh, -4 * lh] : [0];
   const dxs = crowded && opts.nudge !== false ? [0, -36, 36, -72, 72, -120, 120] : [0];
-  const tries = dys.flatMap((dy) => dxs.map((dx) => ({ dx, dy }))).sort((a, b) => Math.abs(a.dx) * 0.7 + Math.abs(a.dy) - (Math.abs(b.dx) * 0.7 + Math.abs(b.dy)));
-  for (const { dx, dy } of tries) {
-    const yy = base + dy;
-    if (dy && (yy < top || yy > bottom)) continue;
-    const clash = placed(dx).some((q) => {
-      const b = { x0: q.box.x0 - GAP, x1: q.box.x1 + GAP, y0: yy + q.i * lh - half + 1 - GAP, y1: yy + q.i * lh + half - 1 + GAP };
-      return r.boxes.some((o) => b.x1 > o.x0 && o.x1 > b.x0 && b.y1 > o.y0 && o.y1 > b.y0);
-    });
-    if (!clash) { chosen = yy; chosenDx = dx; found = true; break; }
+  const tries = dys.flatMap((dy) => dxs.map((dx) => ({ dx, dy }))).sort((a2, b2) => Math.abs(a2.dx) * 0.7 + Math.abs(a2.dy) - (Math.abs(b2.dx) * 0.7 + Math.abs(b2.dy)));
+  for (const [li, ls] of layouts.entries()) {
+    const ws = ls.map(measure);
+    const top = half + 2, bottom = r.h - half - (ls.length - 1) * lh - 2;
+    const b0 = Math.min(Math.max(y - (ls.length - 1) * lh / 2, top), bottom);
+    if (li === 0) { lines = ls; widths = ws; base = b0; chosen = b0; }
+    for (const { dx, dy } of tries) {
+      const yy = b0 + dy;
+      if (dy && (yy < top || yy > bottom)) continue;
+      const clash = placedFor(ls, ws, dx).some((q) => {
+        const bx = { x0: q.box.x0 - GAP, x1: q.box.x1 + GAP, y0: yy + q.i * lh - half + 1 - GAP, y1: yy + q.i * lh + half - 1 + GAP };
+        return r.boxes.some((o) => bx.x1 > o.x0 && o.x1 > bx.x0 && bx.y1 > o.y0 && o.y1 > bx.y0);
+      });
+      if (!clash) { lines = ls; widths = ws; base = b0; chosen = yy; chosenDx = dx; found = true; break; }
+    }
+    if (found) break;
   }
-  if (!found) chosen = base;
   ctx.textAlign = 'left';
   const log = (globalThis as { __labelMoves?: unknown[] }).__labelMoves; // only set by scripts/check-not-to-scale.mjs
-  placed(chosenDx).forEach((q) => {
+  placedFor(lines, widths, chosenDx).forEach((q) => {
     if (log) log.push({ canvas: ctx.canvas, text: lines[q.i], dx: q.x - (align === 'right' ? x - widths[q.i] : align === 'center' ? x - widths[q.i] / 2 : x), dy: chosen + q.i * lh - (y + (q.i - (lines.length - 1) / 2) * lh) });
     const yy = chosen + q.i * lh;
     r.boxes.push({ x0: q.box.x0, x1: q.box.x1, y0: yy - half + 1, y1: yy + half - 1 });
@@ -115,8 +127,11 @@ export function label(ctx: CanvasRenderingContext2D, text: string, x: number, y:
       ctx.fillRect(q.box.x0 - 3, yy - half, widths[q.i] + 6, half * 2);
       ctx.shadowColor = sc; ctx.shadowBlur = sb; ctx.fillStyle = opts.colour ?? FAINT;
     }
+    // a dark halo, so that a line or dot passing behind the words cannot make them hard to read
+    if (!opts.plate) { const lw = ctx.lineWidth, lj = ctx.lineJoin, ss = ctx.strokeStyle; ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(11,11,12,.85)'; ctx.strokeText(lines[q.i], q.x, yy); ctx.lineWidth = lw; ctx.lineJoin = lj; ctx.strokeStyle = ss; }
     ctx.fillText(lines[q.i], q.x, yy);
   });
+  void base;
 }
 
 /** A quiet scatter of background stars. */
@@ -226,7 +241,8 @@ export function mount(host: HTMLElement, first: Scene): Mounted {
 export function story(root: HTMLElement, scenes: { state: 'own' | 'hold' | 'none'; scene: Scene | null }[]): void {
   const stage = root.querySelector<HTMLElement>('[data-stage]')!;
   const steps = [...root.querySelectorAll<HTMLElement>('[data-step]')];
-  const mounted = mount(stage, scenes[0].scene!);
+  // a lesson may open on a step with no picture of its own: the stage then starts on the first picture that exists
+  const mounted = mount(stage, (scenes.find((x) => x.scene) ?? scenes[0]).scene!);
   // each step says what it shows; the layout reads this to hold or let go of the figure
   steps.forEach((s, i) => s.dataset.pic = scenes[Math.min(i, scenes.length - 1)].state);
   let current = -1, queued = false;

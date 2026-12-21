@@ -88,6 +88,9 @@ for (const [w, h] of SIZES) {
       const b = { text, raw, ...raw }, c = self.canvas.__clip;
       // text cut off by a clip never shows, so it cannot overlap anything
       if (c) { b.x0 = Math.max(b.x0, c.x0); b.x1 = Math.min(b.x1, c.x1); b.y0 = Math.max(b.y0, c.y0); b.y1 = Math.min(b.y1, c.y1); }
+      // a halo is the same words drawn again as an outline: count them once
+      const prev = (self.canvas.__t || []).at(-1);
+      if (prev && prev.text === text && Math.abs(prev.raw.x0 - raw.x0) < 0.5 && Math.abs(prev.raw.y0 - raw.y0) < 0.5) return;
       if (!c || (b.x1 > b.x0 && b.y1 > b.y0)) (self.canvas.__t ||= []).push(b);
     };
     P.fillText = function (text, x, y, ...r) { note(this, text, x, y); return fill.call(this, text, x, y, ...r); };

@@ -3,7 +3,7 @@
  * is drawn to scale from NASA's rounded thicknesses, and so is the magnified slice through the sea.
  * The hundred dots of air are a count, not a picture of anything.
  */
-import { type Scene, SOFT, ACCENT, clamp, ease, label, stars } from '../stage';
+import { type Scene, phone, SOFT, ACCENT, clamp, ease, label, stars } from '../stage';
 import { type Step, NONE } from '../steps';
 import { TAU, photoScene, globe, dot, line } from '../kit';
 
@@ -42,7 +42,7 @@ const insideScene: Scene = {
   stillAt: 9,
   draw({ ctx, w, h, t, say }) {
     backdrop(ctx, w, h, 0.45);
-    const wide = w > 560, cx = wide ? w * 0.34 : w / 2, cy = wide ? h * 0.47 : h * 0.31, R = wide ? Math.min(w * 0.24, h * 0.36) : Math.min(w * 0.36, h * 0.25);
+    const wide = w > 560, tight = phone(w, h), cx = wide ? w * 0.34 : tight ? w * 0.19 : w / 2, cy = wide ? h * 0.47 : tight ? h * 0.5 : h * 0.31, R = wide ? Math.min(w * 0.24, h * 0.36) : tight ? Math.min(w * 0.17, h * 0.4) : Math.min(w * 0.36, h * 0.25);
     const open = ease(t / 2.5), shown = clamp((t - 2) / 5) * LAYERS.length;
     globe(ctx, cx, cy, R);
     // the cut: a wedge opening from the top round to the right
@@ -58,6 +58,10 @@ const insideScene: Scene = {
         const a = -TAU / 8 + (i - 1.5) * 0.3, px = cx + Math.cos(a) * mid, py = cy + Math.sin(a) * mid, lx = w * 0.64, ly = h * (0.72 - i * 0.16);
         line(ctx, [px, py, lx - 8, ly], 'rgba(236,231,220,.45)'); dot(ctx, px, py, 2, '#0b0b0c');
         label(ctx, l.name, lx, ly - 7, { align: 'left', colour: i === 3 ? ACCENT : undefined, plate: true }); label(ctx, l.note, lx, ly + 9, { align: 'left', colour: SOFT, size: 11, plate: true });
+      } else if (tight) {
+        // on a phone the globe is on the left and the layers are listed beside it, from the middle out, name and note together
+        const ly = 12 + i * Math.min(30, (h - 44) / 3);
+        dot(ctx, w * 0.4, ly, 5, l.colour); label(ctx, `${l.name}: ${l.note}`, w * 0.4 + 12, ly, { align: 'left', colour: i === 3 ? ACCENT : undefined, plate: true });
       } else {
         const ly = h * 0.62 + i * h * 0.075;
         dot(ctx, w * 0.1, ly, 5, l.colour); label(ctx, l.name, w * 0.1 + 14, ly, { align: 'left', plate: true }); label(ctx, l.note, w * 0.42, ly, { align: 'left', colour: SOFT, size: 11, plate: true });

@@ -3,7 +3,7 @@
  * is shown. Figures match the lesson: the Sun is 4.6 billion years into about 10 billion, and a star
  * ten times as heavy lasts a few tens of millions of years.
  */
-import { type Scene, SOFT, ACCENT, clamp, ease, mix, label, stars, rng } from '../stage';
+import { type Scene, phone, SOFT, ACCENT, clamp, ease, mix, label, stars, rng } from '../stage';
 import { type Step, NONE, hold } from '../steps';
 import { TAU, photoScene, sun, dot, line } from '../kit';
 
@@ -49,18 +49,19 @@ const steadyScene: Scene = {
   stillAt: 9,
   draw({ ctx, w, h, t, say }) {
     backdrop(ctx, w, h, 0.4);
-    const x0 = w * 0.08, x1 = w * 0.92, y = h * 0.62, loop = 14, k = ease(((t % loop) - 0.6) / 6), now = 0.46 * k, s = Math.min(w, h);
-    sun(ctx, w / 2, h * 0.3, s * 0.085, 1);
+    const x0 = w * 0.08, x1 = w * 0.92, tight = phone(w, h), y = h * (tight ? 0.44 : 0.62), loop = 14, k = ease(((t % loop) - 0.6) / 6), now = 0.46 * k, s = Math.min(w, h);
+    sun(ctx, w / 2, h * (tight ? 0.2 : 0.3), s * 0.085, 1);
     line(ctx, [x0, y, x1, y], 'rgba(236,231,220,.22)', 5);
     line(ctx, [x0, y, x0 + (x1 - x0) * now, y], '#ffd08a', 5);
     for (let b = 0; b <= 10; b += 2) { const x = x0 + ((x1 - x0) * b) / 10; line(ctx, [x, y + 8, x, y + 14], 'rgba(236,231,220,.3)'); label(ctx, b === 0 ? 'Born' : `${b}`, x, y + 26, { align: 'center' }); }
-    label(ctx, 'Billions of years', x1, y + 44, { align: 'right' });
+    if (tight) label(ctx, 'Billions of years', x1, y - 16, { align: 'right' });
+    else label(ctx, 'Billions of years', x1, y + 44, { align: 'right' });
     if (k >= 1) { const x = x0 + (x1 - x0) * 0.46; line(ctx, [x, y - 26, x, y - 6], ACCENT); label(ctx, 'Now', x, y - 36, { align: 'center', colour: ACCENT }); }
     label(ctx, 'The Sun', x0, y - 16, { colour: SOFT });
     // a heavy star's whole life, to the same scale
-    const y2 = h * 0.84, heavy = (x1 - x0) * 0.003;
+    const y2 = h * (tight ? 0.68 : 0.84), heavy = (x1 - x0) * 0.003;
     line(ctx, [x0, y2, x0 + Math.max(heavy, 1.5), y2], '#bcd6ff', 5);
-    label(ctx, 'A star ten times as heavy: its whole life', x0 + 12, y2, { colour: SOFT });
+    label(ctx, tight ? 'Ten times heavier: whole life' : 'A star ten times as heavy: its whole life', x0 + 12, y2, { colour: SOFT });
     say(k < 1 ? 'The Sun has shone steadily for 4.6 billion years' : 'About half way through', 'Heavier stars burn far faster and die far sooner');
   },
 };

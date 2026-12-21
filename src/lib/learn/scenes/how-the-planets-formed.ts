@@ -98,7 +98,8 @@ const share: Scene = {
     for (let i = 0; i < 100; i++) { const on = i / 100 < k; ctx.fillStyle = on ? 'rgba(255,214,130,.8)' : 'rgba(236,231,220,.08)'; ctx.fillRect(x0 + (i % 10) * c + 1, y0 + Math.floor(i / 10) * c + 1, c - 2, c - 2); }
     ctx.fillStyle = 'rgba(160,190,230,.95)'; ctx.fillRect(x0 + S + 8, y0 + S - 4, 4, 4);
     label(ctx, 'More than 99 parts in 100: the Sun', w / 2, y0 + S + 24, { align: 'center', colour: ACCENT, size: 10 });
-    label(ctx, 'The rest (blue, drawn larger than it is): planets, moons, asteroids, comets', w / 2, y0 + S + 44, { align: 'center', colour: SOFT, size: 10 });
+    if (w < 560) { label(ctx, 'The rest, drawn larger than it is (blue):', w / 2, y0 + S + 42, { align: 'center', colour: SOFT, size: 10 }); label(ctx, 'planets, moons, asteroids, comets', w / 2, y0 + S + 58, { align: 'center', colour: SOFT, size: 10 }); }
+    else label(ctx, 'The rest (blue, drawn larger than it is): planets, moons, asteroids, comets', w / 2, y0 + S + 44, { align: 'center', colour: SOFT, size: 10 });
     say('The Sun took nearly everything', 'More than 99 parts in every 100');
   },
 };

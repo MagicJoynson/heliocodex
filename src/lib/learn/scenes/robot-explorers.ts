@@ -2,7 +2,7 @@
  * Pictures for the lesson "Robot explorers". Five are real photographs taken by spacecraft or of
  * what one brought back. The line of distances is to scale.
  */
-import { type Scene, SOFT, ACCENT, clamp, ease, label, stars } from '../stage';
+import { type Scene, phone, SOFT, ACCENT, clamp, ease, label, stars } from '../stage';
 import { type Step, NONE } from '../steps';
 import { photoScene, dot, line } from '../kit';
 
@@ -31,9 +31,11 @@ const reach: Scene = {
     }
     dot(ctx, X(FAR * go), y, 3, '#fff');
     if (go >= 1) { label(ctx, 'Voyager 1', x1, y - 28, { align: 'right', colour: ACCENT }); label(ctx, '25.9 billion km', x1, y - 12, { align: 'right', colour: SOFT }); }
-    label(ctx, 'The Sun and the Earth', x0, y + h * 0.26, { align: 'left', colour: '#fff' });
-    label(ctx, 'People: too short a trip to draw', x0, y + h * 0.26 + 16, { align: 'left', colour: SOFT });
-    line(ctx, [x0, y + 6, x0, y + h * 0.26 - 10], 'rgba(236,231,220,.3)');
+    // on a phone this pair of lines is lifted so that it clears the corner of the picture
+    const by = phone(w, h) ? Math.min(y + h * 0.26, h - 64) : y + h * 0.26;
+    label(ctx, 'The Sun and the Earth', x0, by, { align: 'left', colour: '#fff' });
+    label(ctx, 'People: too short a trip to draw', x0, by + 16, { align: 'left', colour: SOFT });
+    line(ctx, [x0, y + 6, x0, by - 10], 'rgba(236,231,220,.3)');
     say('How far the machines have gone', 'About 64,000 times further than any person');
   },
 };
