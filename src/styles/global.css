@@ -63,7 +63,7 @@ h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
 h3 { font-size: 1.15rem; }
 p { margin: 0 0 1em; max-width: 33em; } /* 33em, not 66ch: the same width in Spectral (its zero is half an em) but it does not change when the web font replaces the stand-in */
 .mono { font-family: var(--mono); font-feature-settings: 'zero'; }
-.eyebrow { font: 400 .875rem/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); }
+.eyebrow { font: 400 .9375rem/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 /* header */
@@ -78,8 +78,8 @@ p { margin: 0 0 1em; max-width: 33em; } /* 33em, not 66ch: the same width in Spe
 }
 .wordmark { display: block; line-height: 0; text-decoration: none; }
 .wordmark img { display: block; height: 28px; width: auto; }
-.site-menu .menu-h { font: 400 .875rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-faint); margin: 14px 18px 4px; }
-.site-menu-btn { display: none; font: 400 .875rem/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px; cursor: pointer; }
+.site-menu .menu-h { font: 400 .9375rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-faint); margin: 14px 18px 4px; }
+.site-menu-btn { display: none; font: 400 .9375rem/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px; cursor: pointer; }
 .site-menu { position: absolute; top: calc(var(--header-h) - 4px); right: var(--gutter); width: min(22rem, calc(100vw - 2 * var(--gutter))); background: color-mix(in srgb, var(--bg-raised) 97%, transparent); border: 1px solid var(--line); padding: 6px 0; z-index: 30; max-height: calc(100dvh - var(--header-h) - 16px); overflow-y: auto; }
 .site-menu[hidden] { display: none; }
 .site-menu a { display: grid; gap: 3px; padding: 12px 18px; text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }
@@ -98,7 +98,7 @@ p { margin: 0 0 1em; max-width: 33em; } /* 33em, not 66ch: the same width in Spe
 .scene-label {
   position: absolute; left: 0; top: 0;
   background: none; border: 0; padding: 2px 6px; cursor: pointer;
-  font: 400 .875rem/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase;
+  font: 400 .9375rem/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase;
   color: var(--ink-soft); text-shadow: 0 0 6px #000, 0 0 2px #000; white-space: nowrap;
 }
 .scene-label:hover, .scene-label.is-selected { color: var(--accent); }
@@ -140,7 +140,7 @@ p { margin: 0 0 1em; max-width: 33em; } /* 33em, not 66ch: the same width in Spe
 .wrap { padding: 0 var(--gutter); max-width: var(--page); margin: 0 auto; }
 .section-pad { padding-top: 72px; padding-bottom: 72px; }
 .body-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
-.body-table th { text-align: left; font: 400 .875rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); padding: 0 12px 12px 0; border-bottom: 1px solid var(--line); }
+.body-table th { text-align: left; font: 400 .9375rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); padding: 0 12px 12px 0; border-bottom: 1px solid var(--line); }
 .body-table td { padding: 14px 12px 14px 0; border-bottom: 1px solid var(--line); vertical-align: baseline; }
 .body-table td.num, .body-table th.num { text-align: right; font-family: var(--mono); }
 .body-table a { font: 400 1.25rem var(--serif); text-decoration: none; }
@@ -161,7 +161,7 @@ p { margin: 0 0 1em; max-width: 33em; } /* 33em, not 66ch: the same width in Spe
 }
 .hero-text .tagline { font: 400 1.25rem/1.4 var(--serif); color: var(--ink-soft); margin: 16px 0 24px; max-width: 15em; }
 .facts-strip { display: grid; grid-template-columns: repeat(2, auto); gap: 14px 32px; justify-content: start; margin-top: 8px; }
-.facts-strip div span { display: block; font: 400 .875rem/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); }
+.facts-strip div span { display: block; font: 400 .9375rem/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); }
 .facts-strip div b { font: 400 1.35rem var(--serif); }
 
 .cols { display: grid; gap: 48px; padding: 64px var(--gutter); max-width: var(--page); margin: 0 auto; }
@@ -170,13 +170,13 @@ p { margin: 0 0 1em; max-width: 33em; } /* 33em, not 66ch: the same width in Spe
 .prose h2:first-child { margin-top: 0; }
 .prose p { color: var(--ink-soft); font-size: var(--fs-body); }
 .prose .lede p { color: var(--ink); font-size: var(--fs-lead); }
-.side h3 { font: 400 .875rem/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); margin: 36px 0 12px; }
+.side h3 { font: 400 .9375rem/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); margin: 36px 0 12px; }
 .side h3:first-child { margin-top: 0; }
-.facts-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.facts-table { width: 100%; border-collapse: collapse; font-size: .9375rem; }
 .facts-table th { text-align: left; font-weight: 400; color: var(--ink-soft); padding: 7px 12px 7px 0; border-bottom: 1px solid var(--line); }
 .facts-table td { text-align: right; font-family: var(--mono); padding: 7px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .facts-table td.vs { color: var(--ink-faint); padding-left: 14px; }
-.facts-table thead th { font: 400 .875rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); }
+.facts-table thead th { font: 400 .9375rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); }
 .facts-table thead th:not(:first-child) { text-align: right; }
 .bars { display: grid; gap: 10px; }
 .bar-row { display: grid; grid-template-columns: 9rem 1fr auto; gap: 10px; align-items: center; font-size: 0.88rem; }

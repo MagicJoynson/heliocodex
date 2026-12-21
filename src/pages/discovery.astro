@@ -132,7 +132,7 @@ const NESTS = [{ cls: 'wide', W: 720, LX: 400, ...nest(340, 40) }, { cls: 'narro
   .m-line:not([data-packed]) .m-item { visibility: hidden; }
   .m-line { position: relative; height: calc(var(--lanes, 11) * 3.4rem + 2.4rem); border-top: 1px solid var(--rule); }
   .m-line i, .p-chart i { position: absolute; left: calc(var(--x) * 1%); top: 0; bottom: 0; width: 1px; background: rgba(236,231,220,.06); font-style: normal; }
-  .m-line i b, .p-chart i b { position: absolute; top: -1.3rem; transform: translateX(-50%); font: 400 .875rem/1 var(--r-mono); color: var(--ink-faint); font-weight: 400; }
+  .m-line i b, .p-chart i b { position: absolute; top: -1.3rem; transform: translateX(-50%); font: 400 .9375rem/1 var(--r-mono); color: var(--ink-faint); font-weight: 400; }
   .m-item, .p-row { scroll-margin-top: 6rem; }
   .m-item { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--l) * 3.4rem + .8rem); display: grid; gap: .15rem; padding-left: .6rem; border-left: 1px dashed rgba(233,196,138,.6); white-space: nowrap; }
   .m-item.flip { transform: translateX(-100%); padding: 0 .6rem 0 0; border-left: 0; border-right: 1px dashed rgba(233,196,138,.6); text-align: right; }
@@ -142,12 +142,12 @@ const NESTS = [{ cls: 'wide', W: 720, LX: 400, ...nest(340, 40) }, { cls: 'narro
   .m-more { font: 300 .95rem/1.55 var(--r-serif); color: var(--ink-faint); margin: 1rem 0 0; max-width: 40rem; }
   .m-more a { color: var(--ink-soft); }
   .m-item em { font: 400 .98rem/1.1 var(--r-serif); font-style: normal; color: var(--ink-soft); }
-  .m-item small { font: 400 .875rem/1.2 var(--r-mono); color: var(--ink-faint); letter-spacing: .04em; }
+  .m-item small { font: 400 .9375rem/1.2 var(--r-mono); color: var(--ink-faint); letter-spacing: .04em; }
   .p-chart { position: relative; border-top: 1px solid var(--rule); padding-top: .8rem; display: grid; gap: .35rem; }
   .p-row { position: relative; height: 1.5rem; }
   .p-bar { position: absolute; left: calc(var(--a) * 1%); width: calc((var(--b) - var(--a)) * 1%); top: .2rem; height: 1.1rem; border: 1px dashed rgba(233,196,138,.55); border-radius: 2px; background: rgba(233,196,138,.06); }
   .p-name { position: absolute; left: calc(var(--b) * 1% + .6rem); top: .1rem; font: 400 .98rem/1.2 var(--r-serif); color: var(--ink-soft); white-space: nowrap; }
-  .p-name small { margin-left: .6rem; font: 400 .875rem/1 var(--r-mono); color: var(--ink-faint); }
+  .p-name small { margin-left: .6rem; font: 400 .9375rem/1 var(--r-mono); color: var(--ink-faint); }
   .p-row.flip .p-name { left: auto; right: calc(100% - var(--a) * 1% + .6rem); }
   .t-nest { display: block; max-width: 100%; height: auto; overflow: visible; }
   .t-nest.narrow { display: none; }
@@ -156,10 +156,10 @@ const NESTS = [{ cls: 'wide', W: 720, LX: 400, ...nest(340, 40) }, { cls: 'narro
   .t-c.space { fill: rgba(142,174,255,.08); stroke: rgba(142,174,255,.85); }
   .t-lead { fill: none; stroke: rgba(236,231,220,.2); }
   .t-name { font: 400 17px var(--r-serif); fill: var(--ink-soft); }
-  .t-sub { font: 400 14px var(--r-mono); fill: var(--ink-faint); }
-  .narrow .t-name { font-size: 14px; }
+  .t-sub { font: 400 .9375rem var(--r-mono); fill: var(--ink-faint); }
+  .narrow .t-name { font-size: .9375rem; }
   @media (max-width: 760px) { .t-nest.wide { display: none; } .t-nest.narrow { display: block; } }
-  .t-note { font: 300 .9rem/1.5 var(--r-serif); color: var(--ink-faint); margin-top: 1.4rem; }
+  .t-note { font: 300 .9375rem/1.5 var(--r-serif); color: var(--ink-faint); margin-top: 1.4rem; }
   @media (max-width: 760px) {
     .m-line { height: auto; border-top: 0; display: grid; gap: .8rem; }
     .m-line i { display: none; }

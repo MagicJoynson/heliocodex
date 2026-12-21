@@ -8,7 +8,7 @@
 }
 body:has(.lesson) { background: #0b0b0c; }
 .lesson canvas { display: block; width: 100%; height: 100%; }
-.lesson .cap { font: italic 300 .875rem/1.45 var(--r-serif); color: var(--ink-faint); margin: 0; max-width: 34rem; }
+.lesson .cap { font: italic 300 .9375rem/1.45 var(--r-serif); color: var(--ink-faint); margin: 0; max-width: 34rem; }
 
 /* ---- the opening */
 .l-hero { position: relative; height: calc(100svh - var(--header-h)); min-height: 540px; overflow: hidden; display: grid; align-items: end; }
@@ -20,9 +20,9 @@ body:has(.lesson) { background: #0b0b0c; }
 .l-hero .reader-tools { position: relative; z-index: 1; }
 .l-hero h1 { font: 300 clamp(3rem, 9.5vw, 8rem)/.94 var(--r-serif); letter-spacing: -.03em; margin: 0 0 1.6rem; text-wrap: balance; }
 .l-hero .lead { font: 300 clamp(1.15rem, 1rem + .6vw, 1.5rem)/1.5 var(--r-serif); color: var(--ink-soft); margin: 0 0 2rem; max-width: 38rem; }
-.l-begin { display: inline-block; font: 400 .875rem/1 var(--r-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); text-decoration: none; padding: .2rem 0 .7rem; border-bottom: 1px solid var(--accent); }
+.l-begin { display: inline-block; font: 400 .9375rem/1 var(--r-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); text-decoration: none; padding: .2rem 0 .7rem; border-bottom: 1px solid var(--accent); }
 .l-begin:hover { color: var(--accent); }
-.l-hero > .cap { position: absolute; z-index: 1; right: var(--edge); bottom: 1.1rem; max-width: 22rem; text-align: right; font-size: .875rem; }
+.l-hero > .cap { position: absolute; z-index: 1; right: var(--edge); bottom: 1.1rem; max-width: 22rem; text-align: right; font-size: .9375rem; }
 
 /* ---- the story: words on the left, the picture held still on the right.
    Each step is as tall as its own words plus a gap of about a third of the window, so two steps are in view at once.
@@ -56,6 +56,8 @@ body:has(.lesson) { background: #0b0b0c; }
 @media (max-width: 760px) {
   .l-hero > .cap { position: relative; right: auto; bottom: auto; text-align: left; padding: 0 var(--gutter) 1.2rem; max-width: none; min-height: 3.6rem; /* the caption is written by script: three lines are held open so the words above do not rise as it arrives */ }
   .l-hero { align-content: end; }
+  /* the words sit over the picture: keep a dark wash under all of them, so a bright photograph (the Sun) never covers the opening line */
+  .l-hero::after { inset: 0; background: linear-gradient(rgba(11, 11, 12, .3), rgba(11, 11, 12, .86) 30%, rgba(11, 11, 12, .94) 60%, #0b0b0c); }
   .l-hero-words { padding-bottom: 1.6rem; }
   .story { padding: 0; }
   .story > .hang { padding: 1.8rem var(--gutter) 1.2rem; }
@@ -108,7 +110,7 @@ body:has(.lesson) { background: #0b0b0c; }
 .lesson .words dd { margin: .15rem 0 0; font: 300 1.04rem/1.5 var(--r-serif); color: var(--ink-soft); }
 .lesson .facts { display: grid; gap: 1.5rem; }
 .lesson .facts p:first-child { font: 300 1.12rem/1.55 var(--r-serif); color: var(--ink); margin: 0 0 .4rem; }
-.lesson .sources, .level .sources { display: grid; gap: .45rem; font: 400 .875rem/1.6 var(--r-mono); letter-spacing: .02em; }
+.lesson .sources, .level .sources { display: grid; gap: .45rem; font: 400 .9375rem/1.6 var(--r-mono); letter-spacing: .02em; }
 .lesson .small-note, .level .small-note { font-size: .98rem; color: var(--ink-faint); margin: 1.1rem 0 0; }
 .lesson .onward ul, .level .onward ul { display: grid; gap: 1.1rem; }
 .lesson .onward li, .level .onward li { display: grid; gap: .2rem; }
@@ -119,7 +121,7 @@ body:has(.lesson) { background: #0b0b0c; }
 .level .reading-head h1 { font-style: italic; }
 .level .of { font: 300 clamp(1.12rem, 1rem + .45vw, 1.34rem)/1.4 var(--r-serif); color: var(--ink-soft); margin: 0 0 .9rem; }
 .level .of a { text-decoration: none; }
-.depths-nav { display: flex; flex-wrap: wrap; gap: .4rem 1.8rem; margin: 0 0 clamp(28px, 4vw, 48px); padding: 0; list-style: none; font: 400 .875rem/1.4 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; }
+.depths-nav { display: flex; flex-wrap: wrap; gap: .4rem 1.8rem; margin: 0 0 clamp(28px, 4vw, 48px); padding: 0; list-style: none; font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; }
 .depths-nav a, .depths-nav span { display: block; padding: .45rem 0; border-bottom: 1px solid var(--rule); text-decoration: none; color: var(--ink-soft); }
 .depths-nav a:hover { color: var(--accent); border-color: var(--accent); }
 .depths-nav [aria-current] { color: var(--ink); border-color: var(--accent); }
@@ -132,19 +134,19 @@ body:has(.lesson) { background: #0b0b0c; }
 .works figure { margin: 0; }
 .works canvas { display: block; width: 100%; height: clamp(260px, 44vw, 420px); }
 .works .say { margin-top: .6rem; }
-.works .cap { font: italic 300 .875rem/1.45 var(--r-serif); color: var(--ink-faint); margin: .8rem 0 0; max-width: 40rem; }
+.works .cap { font: italic 300 .9375rem/1.45 var(--r-serif); color: var(--ink-faint); margin: .8rem 0 0; max-width: 40rem; }
 .works-controls { margin-top: 1.1rem; display: grid; gap: .9rem; }
 .works-controls input[type='range'] { width: 100%; accent-color: #e9c48a; height: 28px; margin: 0; }
 .works-presets { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; }
-.works-presets button { font: 400 .875rem/1 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); background: none; border: 0; border-bottom: 1px solid var(--rule); padding: .7rem 0 .55rem; cursor: pointer; }
+.works-presets button { font: 400 .9375rem/1 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); background: none; border: 0; border-bottom: 1px solid var(--rule); padding: .7rem 0 .55rem; cursor: pointer; }
 .works-presets button:hover, .works-presets button[aria-pressed='true'] { color: var(--accent); border-color: var(--accent); }
 @media (max-width: 760px) { .works { grid-template-columns: minmax(0, 1fr); } }
 
 /* a real photograph set into the text, with its credit */
 .prose figure.photo { margin: 2.2rem 0 2.4rem; }
 .prose figure.photo img { display: block; width: 100%; max-width: 34rem; height: auto; background: #000; }
-.prose figure.photo figcaption { font: italic 300 .9rem/1.5 var(--r-serif); color: var(--ink-faint); margin-top: .8rem; max-width: 34rem; }
-.prose figure.photo figcaption b { font: 400 .875rem/1 var(--r-mono); font-style: normal; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-right: .5rem; }
+.prose figure.photo figcaption { font: italic 300 .9375rem/1.5 var(--r-serif); color: var(--ink-faint); margin-top: .8rem; max-width: 34rem; }
+.prose figure.photo figcaption b { font: 400 .9375rem/1 var(--r-mono); font-style: normal; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-right: .5rem; }
 
 /* old prints and paper scans: set smaller, in a warm grey mount and a little dimmed, so white paper does not glare on the dark page */
 .prose figure.photo.print { max-width: 30rem; background: #26221d; border: 1px solid rgba(233, 196, 138, .12); border-radius: 3px; padding: 1.25rem 1.25rem 1rem; }
@@ -165,13 +167,13 @@ body:has(.lesson) { background: #0b0b0c; }
 .opt:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
 .opt input { accent-color: var(--accent); width: 1.15rem; height: 1.15rem; margin: 0; }
 .opt-l { font: 400 1.15rem/1.3 var(--r-serif); }
-.opt-d { font: 400 .875rem/1.3 var(--r-mono); color: var(--ink-faint); text-align: right; }
+.opt-d { font: 400 .9375rem/1.3 var(--r-mono); color: var(--ink-faint); text-align: right; }
 .predict-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.6rem; margin: 1.6rem 0 0; }
-.lesson .btn, .lesson a.btn { display: inline-flex; align-items: center; min-height: 44px; font: 400 .875rem/1 var(--r-mono); letter-spacing: .12em; text-transform: uppercase; color: #160f05; background: var(--accent); border: 0; border-radius: 999px; padding: .95rem 1.6rem; text-decoration: none; cursor: pointer; }
+.lesson .btn, .lesson a.btn { display: inline-flex; align-items: center; min-height: 44px; font: 400 .9375rem/1 var(--r-mono); letter-spacing: .12em; text-transform: uppercase; color: #160f05; background: var(--accent); border: 0; border-radius: 999px; padding: .95rem 1.6rem; text-decoration: none; cursor: pointer; }
 .lesson .btn:hover:not(:disabled) { background: #f3d4a2; }
 .lesson .btn:disabled { opacity: .7; cursor: not-allowed; }
 .lesson .btn:focus-visible, .lesson .skip:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.skip { font: 400 .875rem/1.2 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); padding: .6rem 0; }
+.skip { font: 400 .9375rem/1.2 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); padding: .6rem 0; }
 .predict-hint { font: italic 300 .95rem/1.4 var(--r-serif); color: var(--ink-faint); margin: .8rem 0 0; }
 .predict-q-plain { font: 300 clamp(1.4rem, 1.1rem + 1.2vw, 2rem)/1.35 var(--r-serif); margin: 0 0 1.2rem; }
 .predict-plain { font: 300 1.25rem/1.5 var(--r-serif); margin: 0; }
@@ -203,7 +205,7 @@ body:has(.lesson) { background: #0b0b0c; }
 .evidence .beat h3 { font: 400 1.2rem/1.35 var(--r-serif); margin: 0 0 .4rem; color: var(--ink); }
 .evidence .beat p { margin: 0; }
 .working { margin: 2rem 0 0; border-top: 1px solid var(--rule); padding-top: 1rem; }
-.working summary { font: 400 .875rem/1.4 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); cursor: pointer; padding: .4rem 0; }
+.working summary { font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); cursor: pointer; padding: .4rem 0; }
 .working summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .working ul { margin: .8rem 0 0; padding-left: 1.2rem; }
 .working li { margin: 0 0 .6rem; }
@@ -211,7 +213,7 @@ body:has(.lesson) { background: #0b0b0c; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .calc-body { display: grid; gap: 1.1rem; min-width: 0; }
 .calc-fields { display: flex; flex-wrap: wrap; gap: .8rem 1.8rem; }
-.calc-fields label { font: 400 .875rem/1.2 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); display: flex; align-items: center; gap: .6rem; }
+.calc-fields label { font: 400 .9375rem/1.2 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); display: flex; align-items: center; gap: .6rem; }
 .calc-fields input { font: 400 1rem/1.2 var(--r-mono); color: var(--ink); background: transparent; border: 1px solid var(--ink-faint); border-radius: 3px; padding: .55rem .6rem; width: 9.5rem; min-height: 44px; }
 .calc-fields input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .calc-out { margin: 0; display: grid; gap: 0; max-width: 40rem; }

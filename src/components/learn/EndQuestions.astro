@@ -24,7 +24,7 @@ const { questions } = Astro.props;
 
 <style>
   .endq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 1.2rem clamp(24px, 5vw, 72px); padding: clamp(28px, 4vw, 56px) 0; margin: clamp(28px, 4vw, 56px) 0; border-top: 1px solid var(--rule, rgba(236,231,220,.18)); }
-  .endq-k { margin: 0 0 .6rem; font: 400 .875rem/1.4 var(--mono, ui-monospace, monospace); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint, #a59f92); }
+  .endq-k { margin: 0 0 .6rem; font: 400 .9375rem/1.4 var(--mono, ui-monospace, monospace); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint, #a59f92); }
   .endq h2 { margin: 0 0 .8rem; font: 400 clamp(1.8rem, 3.2vw, 2.6rem)/1.15 var(--display, 'Fraunces Variable', 'Fraunces Fallback', Georgia, serif); }
   .endq-words p:not(.endq-k) { margin: 0; max-width: 24rem; font: 300 1.06rem/1.5 var(--serif, Georgia, serif); color: var(--ink-soft, #cfc9bc); }
   .endq-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule, rgba(236,231,220,.18)); }
@@ -32,7 +32,7 @@ const { questions } = Astro.props;
   summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: baseline; gap: 1.2rem; padding: 1.1rem 0; min-height: 44px; }
   summary::-webkit-details-marker { display: none; }
   .q { font: 400 1.25rem/1.35 var(--serif, Georgia, serif); color: var(--ink, #ebe6db); }
-  .show { flex: none; font: 400 .875rem/1.3 var(--mono, ui-monospace, monospace); letter-spacing: .08em; text-transform: uppercase; color: var(--accent, #ffb347); }
+  .show { flex: none; font: 400 .9375rem/1.3 var(--mono, ui-monospace, monospace); letter-spacing: .08em; text-transform: uppercase; color: var(--accent, #ffb347); }
   .when-open, details[open] .when-closed { display: none; }
   details[open] .when-open { display: inline; }
   summary:focus-visible { outline: 2px solid var(--accent, #ffb347); outline-offset: 2px; }

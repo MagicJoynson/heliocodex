@@ -18,7 +18,7 @@
   .go-see, .go-see a, .d-time, .depths-nav a, .depths-nav .absent, figcaption b, .prose table th, .facts-table thead th, .count-switch button,
   .ledger-kicker, .sheets a, .drawn-list span, .plate-world, .plate figcaption, .wo-badge span, .wo-facts dt, .plate-holder::after { font-size: .9375rem !important; }
   /* words inside drawings that are drawn at roughly one pixel to the unit */
-  .wm-vs text, .up-ring .r-alt, .up-ring .r-dir, .narrow .t-sub { font-size: 14px !important; }
+  .wm-vs text, .up-ring .r-alt, .up-ring .r-dir, .narrow .t-sub { font-size: .9375rem !important; }
   /* drawings shown at about 0.6 of their own size (600-unit viewBox in a 358 px column) */
   .wo-size .s-t { font-size: 22px !important; }
   .profile svg text { font-size: 21px !important; }
@@ -54,9 +54,9 @@
 @media (max-width: 760px) {
   .katex { font-size: max(1.21em, 18.6px) !important; }
   /* and the smallest figures (a raised figure on a lowered one) are held at the floor too */
-  .katex .mord, .katex .mbin, .katex .mrel, .katex .mpunct { font-size: max(1em, 14px) !important; }
+  .katex .mord, .katex .mbin, .katex .mrel, .katex .mpunct { font-size: max(1em, .9375rem) !important; }
   /* the hidden copy that screen readers read is held at the floor as well, so no text on the page measures under it */
-  .katex-mathml, .katex-mathml * { font-size: 14px !important; }
+  .katex-mathml, .katex-mathml * { font-size: .9375rem !important; }
 }
 
 /* more stand-alone links and chips found in the 19 Dec review (touch screens and phones): same hit area, nothing moves */

@@ -19,7 +19,7 @@ const when = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-GB
   .wn ul { max-width: calc(12rem + var(--measure)); list-style: none; margin: 0; padding: 0; display: grid; }
   .wn li { display: grid; grid-template-columns: 11rem minmax(0, 34em); gap: 1rem; padding: .7rem 0; border-top: 1px solid rgba(236,231,220,.1); align-items: baseline; }
   .wn li:first-child { border-top: 0; padding-top: 0; }
-  .wn time { font: 400 .875rem/1.4 var(--mono); letter-spacing: .04em; color: var(--ink-soft); }
+  .wn time { font: 400 .9375rem/1.4 var(--mono); letter-spacing: .04em; color: var(--ink-soft); }
   .wn a { font: 400 1.05rem/1.5 var(--serif); color: var(--ink); text-decoration-color: rgba(236,231,220,.35); text-underline-offset: .2em; }
   .wn a:hover, .wn a:focus-visible { color: var(--accent); }
   @media (min-width: 1500px) { .wn ul { max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; } .wn li { grid-template-columns: 8.5rem minmax(0, 1fr); } .wn li:nth-child(2) { border-top: 0; padding-top: 0; } }
