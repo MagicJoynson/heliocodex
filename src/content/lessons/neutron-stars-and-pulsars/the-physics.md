@@ -25,7 +25,7 @@ This level works from real measurements. The ATNF Pulsar Catalogue, kept by Aust
 
 **The two numbers.** The first is the period $P$, the time the star takes to turn once. The second is $\dot P$, said "P dot", the rate at which the period grows. It has no units, since it is seconds gained per second.
 
-| Pulsar | $P$ (seconds) | $\dot P$ |
+| Pulsar | $P$ (seconds) | Slowing, $\dot P$ |
 | --- | --- | --- |
 | The Crab | 0.033392 | ${4.21 \times 10^{-13}}$ |
 | The first pulsar, PSR B1919+21 | 1.3373 | ${1.35 \times 10^{-15}}$ |

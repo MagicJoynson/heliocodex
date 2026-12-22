@@ -101,6 +101,9 @@ body:has(.reading) { background: #0b0b0c; }
 /* A long equation scrolls sideways inside its own line and leaves the page still. */
 .prose .katex-display { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; margin: 1.4em 0; padding: .3em 0; }
 .prose .katex-display > .katex { white-space: nowrap; }
+/* an equation too wide for its sentence on a phone (ChartFit.astro marks it) */
+.prose .long-eq { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: .2em 0; }
+.prose .long-eq, .prose .long-eq .katex, .prose .long-eq .katex-html { white-space: normal !important; }
 /* a heading set in capitals must not turn a small g in an equation into a capital G */
 .katex { text-transform: none; letter-spacing: normal; }
 

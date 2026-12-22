@@ -88,4 +88,35 @@
     sync();
     new ResizeObserver(sync).observe(frame);
   }
+
+  // An equation inside a sentence cannot break across lines, so a long one would push a phone's page sideways.
+  // One wider than its line is given lines of its own and may break after an equals sign or an operator, as in
+  // print; a part that still does not fit scrolls by itself. (Its type is not shrunk: phone-floor.css holds it.)
+  const equations = new Map<HTMLElement, HTMLElement[]>();
+  for (const k of document.querySelectorAll<HTMLElement>('.prose .katex')) {
+    if (k.closest('.katex-display, table')) continue;
+    const line = k.closest<HTMLElement>('p, li, dd, blockquote, figcaption');
+    if (!line) continue;
+    // the wrapper that keeps a following full stop with its equation moves with it
+    const whole = k.parentElement!.style.whiteSpace === 'nowrap' ? k.parentElement! : k;
+    equations.set(line, [...(equations.get(line) ?? []), whole]);
+  }
+  const widths = new WeakMap<Element, number>();
+  const lines = new ResizeObserver((seen) => {
+    for (const { target } of seen) {
+      const line = target as HTMLElement, width = line.clientWidth;
+      if (!width || widths.get(line) === width) continue;
+      widths.set(line, width);
+      for (const eq of equations.get(line)!) {
+        eq.classList.remove('long-eq');
+        eq.removeAttribute('tabindex');
+        const needs = eq.getBoundingClientRect().width;
+        if (needs <= width) continue;
+        eq.classList.add('long-eq');
+        if (eq.scrollWidth > eq.clientWidth + 1) eq.tabIndex = 0;
+      }
+    }
+  });
+  // the web fonts change the widths, so wait for them
+  document.fonts.ready.then(() => { for (const line of equations.keys()) lines.observe(line); });
 </script>
