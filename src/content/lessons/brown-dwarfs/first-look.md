@@ -24,6 +24,7 @@ sources:
   - { label: "Luhman, Discovery of a ~250 K Brown Dwarf at 2 pc from the Sun", url: "https://arxiv.org/abs/1404.6501" }
   - { label: "Luhman et al., JWST/NIRSpec Observations of the Coldest Known Brown Dwarf", url: "https://arxiv.org/abs/2311.17316" }
   - { label: "Rebolo et al., Brown Dwarfs in the Pleiades Cluster Confirmed by the Lithium Test", url: "https://arxiv.org/abs/astro-ph/9607002" }
+  - { label: "UC Berkeley Astronomy, Jill Tarter’s own account", url: "https://astro.berkeley.edu/node/201" }
 questions:
   - kind: recall
     q: "How heavy must an object be to shine as a star, in Jupiters?"
