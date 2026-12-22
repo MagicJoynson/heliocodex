@@ -4,6 +4,19 @@ sources:
   - { label: "NASA, Enceladus", url: "https://science.nasa.gov/saturn/moons/enceladus/" }
   - { label: "NASA, Europa facts", url: "https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts/" }
   - { label: "NASA, Europa Clipper", url: "https://science.nasa.gov/mission/europa-clipper/" }
+questions:
+  - kind: recall
+    q: "What did Cassini find in the jets of Enceladus that hot springs on a sea floor would also make?"
+    a: "Hydrogen gas."
+    why: "It also found water, salt, grains of rock and simple carbon chemicals."
+  - kind: apply
+    q: "Life on the Earth lives round deep sea hot springs in total darkness. What does that suggest for a moon’s hidden ocean?"
+    a: "Life might not need sunlight, so a dark ocean is still worth asking about."
+    why: "Those communities live on chemical energy from the springs, and were found only in 1977."
+  - kind: mistake
+    q: "Has life been found in the oceans of these moons?"
+    a: "No. What has been found is a place where the question is worth asking."
+    why: "An ocean there has no light and no air above it, and nobody has detected life in any of them."
 ---
 Far from the Sun everything should be frozen solid. Yet some moons out there have oceans.
 

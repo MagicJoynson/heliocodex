@@ -7,6 +7,19 @@ sources:
   - { label: "NASA Photojournal, Nearside spectacular (PIA14011)", url: "https://science.nasa.gov/photojournal/nearside-spectacular" }
   - { label: "NASA Photojournal, Farside! And all the way around (PIA14021)", url: "https://photojournal.jpl.nasa.gov/catalog/PIA14021" }
 lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "How far is the Moon from the Earth on average?"
+    a: "384,400 km, about 30 Earths side by side."
+    why: "It ranges from 363,300 km at the nearest to 405,500 km at the furthest."
+  - kind: apply
+    q: "The near side has far more dark seas than the far side. What does that tell you about the two halves?"
+    a: "The crust is thicker on the far side and the near side had far more volcanoes."
+    why: "The seas are impact hollows flooded with lava, and lava reached the surface more easily on the near side."
+  - kind: mistake
+    q: "Is the time from one full Moon to the next the same as one orbit measured against the stars?"
+    a: "No. It is 29.5 days, against 27.3 days for the orbit."
+    why: "While the Moon goes round the Earth the Earth also moves round the Sun, so the Moon needs about two more days to catch up to the same phase."
 ---
 | | The Moon | Compared with the Earth |
 |---|---|---|

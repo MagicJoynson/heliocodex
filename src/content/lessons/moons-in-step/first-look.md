@@ -2,6 +2,19 @@
 sources:
   - { label: "NASA, Io", url: "https://science.nasa.gov/jupiter/jupiter-moons/io/" }
   - { label: "NASA/JPL Horizons (the orbital periods)", url: "https://ssd.jpl.nasa.gov/horizons/" }
+questions:
+  - kind: recall
+    q: "In the time Ganymede goes round Jupiter once, how many times do Europa and Io go round?"
+    a: "Europa twice and Io four times."
+    why: "The three moons keep this simple rhythm, which is called a resonance."
+  - kind: apply
+    q: "Without its neighbours, what would have happened to Io’s orbit and heat?"
+    a: "It would have settled into a circle, cooled and frozen solid."
+    why: "Squeezing alone tries to make the orbit circular, and the rhythm with Europa and Ganymede keeps undoing that."
+  - kind: mistake
+    q: "If the moons keep step, are the three of them lined up on one side of Jupiter?"
+    a: "No. When two pass each other, the third is always somewhere else."
+    why: "Being in step keeps them apart, and they never line up on the same side together."
 ---
 Push a child on a swing at just the right moment each time and a small push goes a long way. Push at random and not much happens.
 

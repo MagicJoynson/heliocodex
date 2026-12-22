@@ -4,6 +4,19 @@ sources:
   - { label: "NASA, How the Moon formed", url: "https://science.nasa.gov/moon/formation/" }
   - { label: "NASA, Moon fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
   - { label: "NASA, Moonwalkers", url: "https://science.nasa.gov/moon/moon-walkers/" }
+questions:
+  - kind: recall
+    q: "About how long does the Moon take to turn once, and why does that show only one face?"
+    a: "About 27 days, the same as one orbit of the Earth."
+    why: "Its turn matches its trip round us, so the same face is always turned our way."
+  - kind: apply
+    q: "At new moon, which side of the Moon is fully lit by the Sun?"
+    a: "The far side."
+    why: "The Moon is always lit half at once, and at new moon that half faces away from us."
+  - kind: mistake
+    q: "Is the far side of the Moon permanently dark?"
+    a: "No. It gets as much sunlight as the side we see."
+    why: "It is unseen from the Earth, not unlit, and the first photograph of it in 1959 showed hardly any dark seas."
 ---
 The Moon is the only world whose face you can study with your own eyes. The dark patches are plains of old lava. People once took them for water, and they are still called seas. The bright parts are older ground, covered in craters.
 

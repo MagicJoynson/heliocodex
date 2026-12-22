@@ -8,6 +8,19 @@ sources:
   - { label: "NASA, Europa Clipper", url: "https://science.nasa.gov/mission/europa-clipper/" }
   - { label: "NASA, Cassini at Saturn", url: "https://science.nasa.gov/mission/cassini/" }
 lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "Where does the heat that keeps these oceans liquid come from?"
+    a: "From tides, which flex the moon on every lap of its planet."
+    why: "Sunlight is far too weak, 27 times weaker at Jupiter than at the Earth."
+  - kind: apply
+    q: "Which moon has a sea you could see on the surface, and of what?"
+    a: "Titan, with seas of liquid methane and ethane."
+    why: "It is the only place besides the Earth known to have liquid on its surface, and its water ocean lies far below the ice."
+  - kind: mistake
+    q: "Has anyone seen one of these oceans directly?"
+    a: "No. The evidence is indirect, and differs from moon to moon."
+    why: "It comes from cracked young surfaces, magnetic signals, wobbles, jets and the way a shape flexes."
 ---
 **Where the heat comes from.** Sunlight is no help: at Jupiter it is 27 times weaker than at Earth, and at Saturn about 90 times weaker. The warmth comes from inside, and most of it comes from tides.
 

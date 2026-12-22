@@ -7,6 +7,19 @@ sources:
   - { label: "NASA, how the Moon formed", url: "https://science.nasa.gov/moon/formation/" }
   - { label: "NASA NSSDC planetary fact sheets", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" }
 lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "What are the two families of a giant planet’s moons?"
+    a: "Regular moons close in, and irregular moons far out."
+    why: "Irregular moons make up more than four in every five of the moons known."
+  - kind: apply
+    q: "A moon orbits backwards, against its planet’s spin. Could it have formed in the disc round the planet?"
+    a: "No. It must have been caught."
+    why: "Moons that form in a disc go round the same way as the planet spins, so Triton was probably captured."
+  - kind: mistake
+    q: "Did the Moon grow from a disc round the young Earth, the way Jupiter’s big moons did?"
+    a: "No. A body about the size of Mars struck the young Earth, and the Moon gathered from the wreckage."
+    why: "The Moon is far too big for the Earth to have grown it from a disc."
 ---
 **Two families.** Look at where a giant planet's moons are and they fall into two groups that could hardly be more different.
 

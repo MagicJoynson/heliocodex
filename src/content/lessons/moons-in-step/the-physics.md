@@ -9,6 +9,19 @@ sources:
   - { label: "Anderson and others, Gravitational constraints on the internal structure of Ganymede (Nature, 1996): Ganymede's moment of inertia", url: "https://doi.org/10.1038/384541a0" }
   - { label: "Anderson and others, Shape, mean radius, gravity field and interior structure of Callisto (Icarus, 2001): Callisto's moment of inertia", url: "https://doi.org/10.1006/icar.2001.6664" }
 lastChecked: 2026-11-14
+questions:
+  - kind: recall
+    q: "What does Laplace’s rule say about the three moons’ degrees a day?"
+    a: "Io’s figure minus three times Europa’s plus twice Ganymede’s comes to zero."
+    why: "From JPL’s numbers the left side comes to less than 0.00001 degrees a day."
+  - kind: apply
+    q: "Europa and Ganymede are on the same line from Jupiter. Where is Io?"
+    a: "On the far side of Jupiter."
+    why: "The angle φ is held at 180°, and with Europa and Ganymede equal that leaves Io opposite."
+  - kind: mistake
+    q: "Does the resonance by itself heat Io?"
+    a: "No. The heat comes from what it does to the shape of Io’s orbit."
+    why: "The repeated tugs keep its eccentricity at about 0.004 so Jupiter’s tide on Io rises and falls every lap."
 ---
 This level checks Laplace's rule for Jupiter's three inner moons against JPL's record of where the moons have actually been, works out what the rule allows and what it forbids, and then asks how long it took the moons to stop spinning freely and turn one face to Jupiter. The fits and sums are done here.
 

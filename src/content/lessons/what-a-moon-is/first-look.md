@@ -5,6 +5,19 @@ sources:
   - { label: "NASA, asteroid 243 Ida and its moon Dactyl", url: "https://science.nasa.gov/solar-system/asteroids/243-ida/" }
   - { label: "NASA NSSDC Moon fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
 lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "Which two moons are bigger than the planet Mercury?"
+    a: "Ganymede and Titan."
+    why: "Ganymede is 5,262 km across, wider than Mercury."
+  - kind: apply
+    q: "You walk round a chair, always facing it. Have you turned round?"
+    a: "Yes, once, to face every wall of the room."
+    why: "The Moon does the same: it spins exactly once for each trip round the Earth."
+  - kind: mistake
+    q: "Does the Moon not spin, because we always see the same face?"
+    a: "It does spin: exactly once for each trip round the Earth."
+    why: "Always facing the same way towards us means turning once each orbit, not standing still."
 ---
 A moon is a natural object that orbits a planet. The planet orbits the Sun, and the moon goes along with it, circling as they travel.
 

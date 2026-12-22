@@ -7,13 +7,7 @@ view: { target: moon }
 wrong:
   idea: "There is a dark side of the Moon that never sees the Sun."
   why: "The far side gets as much sunlight as the side we see. At new moon it is the far side that is fully lit and our side is in its night."
-questions:
-  - q: "Which side of the Moon does the Sun light at new moon?"
-    a: "The far side, which has full sunlight. The side facing us is in its night."
-  - q: "Why do we always see the same face of the Moon?"
-    a: "The Earth’s gravity slowed the Moon’s spin long ago, until one turn matched one orbit."
-  - q: "When was the far side first photographed?"
-    a: "In 1959, by a Soviet spacecraft. It has hardly any dark seas, only craters upon craters."
+  source: { label: "Percy, Common misconceptions about the universe (University of Toronto), citing Comins, Heavenly Errors (Columbia University Press, 2001)", url: "https://www.astro.utoronto.ca/~percy/miscons2019.pdf" }
 terms: [moon, tidal-locking, impact-crater, regolith, phase, tide]
 needs: [what-a-moon-is]
 next: [phases-and-eclipses, tides]

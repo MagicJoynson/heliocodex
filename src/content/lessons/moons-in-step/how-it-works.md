@@ -9,6 +9,19 @@ sources:
   - { label: "Minton and Malhotra, A record of planet migration in the main asteroid belt (Nature, 2009; arXiv copy)", url: "https://arxiv.org/abs/0906.4574" }
   - { label: "Luque and others, A resonant sextuplet of sub-Neptunes transiting the bright star HD 110067 (Nature, 2023; arXiv copy)", url: "https://arxiv.org/abs/2311.17775" }
 lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "Which two moons, one of Saturn’s and one of its neighbours, keep a 2 to 1 rhythm and warm one of them?"
+    a: "Enceladus goes round twice for each orbit of Dione."
+    why: "The pairing keeps Enceladus’s orbit slightly oval, and the tides that follow do the heating."
+  - kind: apply
+    q: "Pluto goes round the Sun twice while Neptune goes round three times. Why do they never meet, though their paths cross?"
+    a: "The rhythm keeps them apart, so Pluto is never near Neptune when it crosses."
+    why: "Three laps of Neptune take 494 years and two laps of Pluto take 496, near enough the same."
+  - kind: mistake
+    q: "Do Io, Europa and Ganymede have periods in exactly 1, 2 and 4 to 1?"
+    a: "No. They are a shade off."
+    why: "The exactness is in Laplace’s combination of the three, not in each ratio."
 ---
 **Whole numbers.** Two moons are in resonance when their periods are in a simple ratio, such as 2 to 1. Then they meet at the same point of their orbits every time, and each meeting pulls the same way as the last. Small pulls that would otherwise cancel out add up instead.
 
