@@ -128,7 +128,7 @@ body:has(.reading-head.with-pic) { overflow-x: clip; }
 }
 
 /* drawn charts, put into the page at build time (src/lib/charts.mjs) so they are set in the site's own type */
-.prose svg.chart { display: block; width: 100%; height: auto; font-family: var(--r-serif); font-weight: 400; }
+.prose svg.chart { display: block; width: 100%; height: auto; font-family: 'Spectral', 'Spectral Fallback', 'Spectral Fallback Noto', 'Spectral Fallback DejaVu', Georgia, serif; font-weight: 400; }
 .prose svg.chart > rect:first-child { fill: transparent; }
 .prose figure:has(svg.chart) { background: #0e0e10; border: 1px solid var(--rule); border-radius: 4px; padding: 1rem 1rem .9rem; }
 /* a drawing never grows wider than the column the other drawings sit in: its lettering stays the same size, so a huge one reads as empty */
