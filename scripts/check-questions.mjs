@@ -13,7 +13,7 @@ const LEVELS = ['first-look', 'how-it-works', 'the-physics', 'the-frontier'], OR
 const front = (file) => { const m = /^---\n([\s\S]*?)\n---/.exec(readFileSync(file, 'utf8')); return m ? parse(m[1]) ?? {} : {}; };
 // a sentence break is a full stop, question mark or exclamation mark, then a space, then a capital letter or a quote
 const sentences = (t) => t.split(/(?<=[.?!])\s+(?=[A-Z“"‘'])/).filter(Boolean).length;
-const MADE_UP = /most people|many people (think|say|believe)|everyone (thinks|knows)|people usually/i;
+const MADE_UP = /(most|many|some) people (say|think|guess|believe|answer|get|expect|assume)|everyone (thinks|knows)|people usually|most (readers|visitors)/i;
 
 const problems = [], notes = [];
 let levels = 0, withQuestions = 0, guesses = 0, legacy = 0;

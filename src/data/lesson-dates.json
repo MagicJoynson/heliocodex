@@ -43,9 +43,9 @@
  "balance-points": {
   "published": "2026-11-10",
   "modified": {
-   "first-look": "2026-12-05",
-   "how-it-works": "2026-12-05",
-   "lesson": "2026-11-15"
+   "first-look": "2026-12-22",
+   "how-it-works": "2026-12-22",
+   "lesson": "2026-12-22"
   }
  },
  "brown-dwarfs": {
@@ -76,9 +76,9 @@
  "constellations": {
   "published": "2026-11-10",
   "modified": {
-   "first-look": "2026-12-06",
-   "how-it-works": "2026-12-05",
-   "lesson": "2026-11-15"
+   "first-look": "2026-12-22",
+   "how-it-works": "2026-12-22",
+   "lesson": "2026-12-22"
   }
  },
  "dark-matter-and-dark-energy": {
@@ -166,26 +166,26 @@
  "gravitational-waves": {
   "published": "2026-11-10",
   "modified": {
-   "first-look": "2026-11-29",
-   "how-it-works": "2026-11-14",
-   "lesson": "2026-11-24",
-   "the-physics": "2026-11-14"
+   "first-look": "2026-12-22",
+   "how-it-works": "2026-12-22",
+   "lesson": "2026-12-22",
+   "the-physics": "2026-12-22"
   }
  },
  "gravity-as-a-lens": {
   "published": "2026-11-11",
   "modified": {
-   "first-look": "2026-12-05",
-   "how-it-works": "2026-11-11",
-   "lesson": "2026-11-11",
-   "the-physics": "2026-12-05"
+   "first-look": "2026-12-22",
+   "how-it-works": "2026-12-22",
+   "lesson": "2026-12-22",
+   "the-physics": "2026-12-22"
   }
  },
  "gravity-as-bent-space-and-time": {
   "published": "2026-11-11",
   "modified": {
-   "first-look": "2026-12-05",
-   "how-it-works": "2026-11-12",
+   "first-look": "2026-12-22",
+   "how-it-works": "2026-12-22",
    "lesson": "2026-11-24"
   }
  },
@@ -201,9 +201,9 @@
  "how-big-is-space": {
   "published": "2026-11-10",
   "modified": {
-   "first-look": "2026-12-04",
-   "how-it-works": "2026-12-05",
-   "lesson": "2026-12-19"
+   "first-look": "2026-12-22",
+   "how-it-works": "2026-12-22",
+   "lesson": "2026-12-22"
   }
  },
  "how-big-is-the-universe": {
@@ -259,10 +259,10 @@
  "how-the-sun-shines": {
   "published": "2026-11-10",
   "modified": {
-   "first-look": "2026-11-12",
-   "how-it-works": "2026-12-05",
-   "lesson": "2026-11-10",
-   "the-physics": "2026-11-14"
+   "first-look": "2026-12-22",
+   "how-it-works": "2026-12-22",
+   "lesson": "2026-12-22",
+   "the-physics": "2026-12-22"
   }
  },
  "how-we-know-there-was-a-big-bang": {
@@ -284,10 +284,10 @@
  "keplers-laws": {
   "published": "2026-11-10",
   "modified": {
-   "first-look": "2026-11-29",
-   "how-it-works": "2026-11-10",
+   "first-look": "2026-12-22",
+   "how-it-works": "2026-12-22",
    "lesson": "2026-11-10",
-   "the-physics": "2026-11-14"
+   "the-physics": "2026-12-22"
   }
  },
  "kinds-of-galaxy": {
@@ -301,18 +301,18 @@
  "leaving-and-arriving": {
   "published": "2026-11-10",
   "modified": {
-   "first-look": "2026-11-12",
-   "how-it-works": "2026-12-05",
-   "lesson": "2026-11-10",
-   "the-physics": "2026-11-14"
+   "first-look": "2026-12-22",
+   "how-it-works": "2026-12-22",
+   "lesson": "2026-12-22",
+   "the-physics": "2026-12-22"
   }
  },
  "light-the-only-messenger": {
   "published": "2026-11-10",
   "modified": {
-   "first-look": "2026-12-14",
-   "how-it-works": "2026-12-05",
-   "lesson": "2026-12-03"
+   "first-look": "2026-12-22",
+   "how-it-works": "2026-12-22",
+   "lesson": "2026-12-22"
   }
  },
  "listening-for-someone-else": {
@@ -342,9 +342,9 @@
  "looking-up-for-yourself": {
   "published": "2026-11-11",
   "modified": {
-   "first-look": "2026-11-30",
-   "how-it-works": "2026-12-05",
-   "lesson": "2026-11-11"
+   "first-look": "2026-12-22",
+   "how-it-works": "2026-12-22",
+   "lesson": "2026-12-22"
   }
  },
  "magnetars-and-gamma-ray-bursts": {
@@ -358,17 +358,17 @@
  "measuring-distance": {
   "published": "2026-11-10",
   "modified": {
-   "first-look": "2026-12-05",
-   "how-it-works": "2026-12-05",
-   "lesson": "2026-11-10",
-   "the-physics": "2026-11-14"
+   "first-look": "2026-12-22",
+   "how-it-works": "2026-12-22",
+   "lesson": "2026-12-22",
+   "the-physics": "2026-12-22"
   }
  },
  "messengers-other-than-light": {
   "published": "2026-11-11",
   "modified": {
-   "first-look": "2026-12-05",
-   "how-it-works": "2026-11-11",
+   "first-look": "2026-12-22",
+   "how-it-works": "2026-12-22",
    "lesson": "2026-11-11"
   }
  },
@@ -409,10 +409,10 @@
  "phases-and-eclipses": {
   "published": "2026-11-10",
   "modified": {
-   "first-look": "2026-12-05",
-   "how-it-works": "2026-12-05",
-   "lesson": "2026-12-19",
-   "the-physics": "2026-11-14"
+   "first-look": "2026-12-22",
+   "how-it-works": "2026-12-22",
+   "lesson": "2026-12-22",
+   "the-physics": "2026-12-22"
   }
  },
  "planets-round-other-stars": {
@@ -426,9 +426,9 @@
  "reading-starlight": {
   "published": "2026-11-10",
   "modified": {
-   "first-look": "2026-12-05",
-   "how-it-works": "2026-12-05",
-   "lesson": "2026-11-12"
+   "first-look": "2026-12-22",
+   "how-it-works": "2026-12-22",
+   "lesson": "2026-12-22"
   }
  },
  "red-dwarfs": {
@@ -442,10 +442,10 @@
  "redshift-and-the-doppler-effect": {
   "published": "2026-11-12",
   "modified": {
-   "first-look": "2026-12-14",
-   "how-it-works": "2026-12-14",
-   "lesson": "2026-11-24",
-   "the-physics": "2026-11-14"
+   "first-look": "2026-12-22",
+   "how-it-works": "2026-12-22",
+   "lesson": "2026-12-22",
+   "the-physics": "2026-12-22"
   }
  },
  "rings": {
@@ -476,17 +476,17 @@
  "seasons": {
   "published": "2026-11-10",
   "modified": {
-   "first-look": "2026-12-19",
-   "how-it-works": "2026-11-12",
-   "lesson": "2026-12-19",
-   "the-physics": "2026-11-14"
+   "first-look": "2026-12-22",
+   "how-it-works": "2026-12-22",
+   "lesson": "2026-12-22",
+   "the-physics": "2026-12-22"
   }
  },
  "space-and-time-are-not-fixed": {
   "published": "2026-11-11",
   "modified": {
-   "first-look": "2026-12-05",
-   "how-it-works": "2026-11-12",
+   "first-look": "2026-12-22",
+   "how-it-works": "2026-12-22",
    "lesson": "2026-11-11"
   }
  },
@@ -525,25 +525,25 @@
  "telescopes": {
   "published": "2026-11-10",
   "modified": {
-   "first-look": "2026-12-05",
-   "how-it-works": "2026-12-05",
-   "lesson": "2026-11-12"
+   "first-look": "2026-12-22",
+   "how-it-works": "2026-12-22",
+   "lesson": "2026-12-22"
   }
  },
  "telescopes-in-space": {
   "published": "2026-11-12",
   "modified": {
-   "first-look": "2026-12-14",
-   "how-it-works": "2026-12-14",
+   "first-look": "2026-12-22",
+   "how-it-works": "2026-12-22",
    "lesson": "2026-11-24"
   }
  },
  "the-active-sun": {
   "published": "2026-11-10",
   "modified": {
-   "first-look": "2026-11-13",
-   "how-it-works": "2026-12-05",
-   "lesson": "2026-11-15"
+   "first-look": "2026-12-22",
+   "how-it-works": "2026-12-22",
+   "lesson": "2026-12-22"
   }
  },
  "the-centre-of-the-galaxy": {
@@ -690,8 +690,8 @@
  "the-sky-through-the-year": {
   "published": "2026-11-11",
   "modified": {
-   "first-look": "2026-11-30",
-   "how-it-works": "2026-11-11",
+   "first-look": "2026-12-22",
+   "how-it-works": "2026-12-22",
    "lesson": "2026-11-11"
   }
  },
@@ -714,17 +714,17 @@
  "the-suns-reach": {
   "published": "2026-11-10",
   "modified": {
-   "first-look": "2026-12-05",
-   "how-it-works": "2026-12-05",
-   "lesson": "2026-11-10"
+   "first-look": "2026-12-22",
+   "how-it-works": "2026-12-22",
+   "lesson": "2026-12-22"
   }
  },
  "the-whole-spectrum": {
   "published": "2026-11-10",
   "modified": {
-   "first-look": "2026-11-12",
-   "how-it-works": "2026-12-05",
-   "lesson": "2026-11-10"
+   "first-look": "2026-12-22",
+   "how-it-works": "2026-12-22",
+   "lesson": "2026-12-22"
   }
  },
  "things-that-hit-the-earth": {
@@ -746,10 +746,10 @@
  "tides": {
   "published": "2026-11-10",
   "modified": {
-   "first-look": "2026-11-12",
-   "how-it-works": "2026-12-05",
-   "lesson": "2026-11-10",
-   "the-physics": "2026-12-05"
+   "first-look": "2026-12-22",
+   "how-it-works": "2026-12-22",
+   "lesson": "2026-12-22",
+   "the-physics": "2026-12-22"
   }
  },
  "trappist-1": {
@@ -788,9 +788,9 @@
  "what-an-orbit-is": {
   "published": "2026-11-10",
   "modified": {
-   "first-look": "2026-11-30",
-   "how-it-works": "2026-12-05",
-   "lesson": "2026-11-10"
+   "first-look": "2026-12-22",
+   "how-it-works": "2026-12-22",
+   "lesson": "2026-12-22"
   }
  },
  "what-counts-as-a-planet": {
@@ -804,10 +804,10 @@
  "what-gravity-is": {
   "published": "2026-11-10",
   "modified": {
-   "first-look": "2026-12-04",
-   "how-it-works": "2026-11-11",
-   "lesson": "2026-12-20",
-   "the-physics": "2026-11-14"
+   "first-look": "2026-12-22",
+   "how-it-works": "2026-12-22",
+   "lesson": "2026-12-22",
+   "the-physics": "2026-12-22"
   }
  },
  "what-life-needs": {
@@ -821,9 +821,9 @@
  "what-the-sun-is": {
   "published": "2026-11-10",
   "modified": {
-   "first-look": "2026-12-05",
-   "how-it-works": "2026-12-04",
-   "lesson": "2026-11-17"
+   "first-look": "2026-12-22",
+   "how-it-works": "2026-12-22",
+   "lesson": "2026-12-22"
   }
  },
  "when-galaxies-collide": {
@@ -854,8 +854,8 @@
  "why-the-sky-turns": {
   "published": "2026-11-11",
   "modified": {
-   "first-look": "2026-11-30",
-   "how-it-works": "2026-11-11",
+   "first-look": "2026-12-22",
+   "how-it-works": "2026-12-22",
    "lesson": "2026-11-24"
   }
  }
