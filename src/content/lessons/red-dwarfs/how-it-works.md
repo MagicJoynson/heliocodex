@@ -3,7 +3,7 @@ lastChecked: 2026-12-22
 sources:
   - { label: "Adams and Laughlin, A dying universe (Reviews of Modern Physics, 1997): main-sequence lifetime of a star of 0.1 solar masses", url: "https://arxiv.org/abs/astro-ph/9701131" }
   - { label: "RECONS (Georgia State University), Census of objects nearer than 10 parsecs", url: "http://www.recons.org/census.posted.htm" }
-  - { label: "Cifuentes et al. 2020, CARMENES input catalogue of M dwarfs V: luminosities and temperatures by spectral type (arXiv)", url: "https://arxiv.org/abs/2007.15077" }
+  - { label: "Cifuentes et al. 2020, CARMENES input catalogue of M dwarfs V. Luminosities, colours, and spectral energy distributions: table 6 (arXiv)", url: "https://arxiv.org/abs/2007.15077" }
   - { label: "Dieterich et al. 2014, The Solar Neighborhood XXXII: The hydrogen burning limit (arXiv)", url: "https://arxiv.org/abs/1312.1736" }
   - { label: "Adams, Laughlin and Graves 2004, Red dwarfs and the end of the main sequence (Revista Mexicana de Astronomia y Astrofisica, abstract on the Astrophysics Data System)", url: "https://ui.adsabs.harvard.edu/abs/2004RMxAC..22...46A/abstract" }
   - { label: "ESO, Planet Found in Habitable Zone Around Nearest Star (eso1629)", url: "https://www.eso.org/public/news/eso1629/" }

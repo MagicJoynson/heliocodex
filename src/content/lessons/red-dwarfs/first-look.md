@@ -4,7 +4,7 @@ sources:
   - { label: "Laughlin, Bodenheimer and Adams 1997, The end of the main sequence (Astrophysical Journal 482, 420): a 0.1 solar mass star burns hydrogen for somewhat more than 6 trillion years", url: "https://doi.org/10.1086/304125" }
   - { label: "Adams and Laughlin, A dying universe (Reviews of Modern Physics, 1997): main-sequence lifetime of a star of 0.1 solar masses", url: "https://arxiv.org/abs/astro-ph/9701131" }
   - { label: "RECONS (Georgia State University), Census of objects nearer than 10 parsecs", url: "http://www.recons.org/census.posted.htm" }
-  - { label: "Cifuentes et al. 2020, CARMENES input catalogue of M dwarfs V: luminosities and temperatures by spectral type (arXiv)", url: "https://arxiv.org/abs/2007.15077" }
+  - { label: "Cifuentes et al. 2020, CARMENES input catalogue of M dwarfs V. Luminosities, colours, and spectral energy distributions: table 6 (arXiv)", url: "https://arxiv.org/abs/2007.15077" }
   - { label: "Innes 1915, A faint star of large proper motion (Union Observatory Circular 30)", url: "https://articles.adsabs.harvard.edu/pdf/1915CiUO...30..235I" }
   - { label: "Kervella, Thevenin and Lovis 2017, Proxima's orbit around Alpha Centauri (arXiv)", url: "https://arxiv.org/abs/1611.03495" }
   - { label: "Howard et al. 2018, The first naked-eye superflare detected from Proxima Centauri (arXiv)", url: "https://arxiv.org/abs/1804.02001" }
