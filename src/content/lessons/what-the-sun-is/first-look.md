@@ -51,4 +51,4 @@ It shines because of what goes on in the middle. There the gas is so hot and so 
 
 **Going to touch it.** In December 2024 NASA's Parker Solar Probe flew to within about 6.1 million km of the Sun's surface, travelling at about 690,000 km/h, the closest and the fastest that any spacecraft has been. It flies through the corona itself.
 
-The Sun is a common kind of star, in middle age. It is heavier than most stars, though far from the heaviest. Almost every other light in the night sky is a star, in many sizes and colours, a long way off. Study this one closely and you learn a great deal about the others.
+The Sun is an ordinary star, of middling size and middle age. Almost every other light in the night sky is a star, in many sizes and colours, a long way off. Study this one closely and you learn a great deal about the others.
