@@ -30,7 +30,9 @@ export interface Readout {
   arriving: number; // 0..1 through the cruise
   secsLeft: number; // seconds of the cruise still to go
   target: string;
-  dist: number; // to the target's surface, metres
+  dist: number; // height above the surface of what you are circling, or would circle, metres
+  of?: string; // flying yourself: the name of that
+  solid?: boolean; // it has a surface
   tech: string; // renderer, depth mode, tiles
   /** what on screen is generated rather than measured, when anything is */
   note?: string;
@@ -409,6 +411,13 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   };
   const aimOf = (id: string) => ({ id, name: id === 'sun' ? 'The Sun' : PLANET_NAMES[id] ?? system.body(id)?.name ?? id, metres: Math.max(0, len(sub(posOf(id), flight.pos)) - radOf(id)) });
   flight.dragFrom(deep.labels);
+  flight.wheelFrom(deep.labels);
+  flight.onAim((x, y) => {
+    const id = pickAt(x, y);
+    if (!id) return null;
+    const to = sub(posOf(id), flight.pos), d = len(to);
+    return d > radOf(id) ? { way: scale(to, 1 / d), far: d - radOf(id) } : null;
+  });
   // ---- which words on the page have a world behind them, so the page can darken the picture there and nowhere else.
   // Worked out from where each world is, not read back from the picture, so it costs next to nothing and can follow every frame
   let words: { boxes: DOMRect[]; tell: (cover: number[], wall: number, glare: number) => void } | null = null;
@@ -464,17 +473,13 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     if (o.onSelect) { o.onSelect(best ? aimOf(best) : null); return; }
     if (best) engine.flyTo({ target: best }).catch(() => {});
   });
-  // zoom to the cursor: scrolling in while pointing at some other body takes you to it (the orbit view always
-  // looks at its focus, so this is its way of zooming towards a point)
-  let wheelAcc = 0, wheelAt = 0;
-  flight.onWheelIn((x, y, amount) => {
-    const now = performance.now();
-    wheelAcc = now - wheelAt > 600 ? amount : wheelAcc + amount;
-    wheelAt = now;
-    if (wheelAcc < 360) return;
-    const id = pickAt(x, y);
-    if (id) { wheelAcc = 0; engine.flyTo({ target: id }).catch(() => {}); }
-  });
+  /** the world beside you; out where there is none, the place you were last circling. The Sun is so big that 200 of its
+   * radii take in the inner planets, so it only takes over from the world you left when you have gone right up to it */
+  const circleTarget = (): { id: string; name: string; focus: Focus } => {
+    const near = nearNow, beside = len(sub(posOf(near), flight.pos)) < (near === 'sun' && focusKey !== 'sun' ? 20 : 200) * radOf(near);
+    if (!beside && focusKey) return { id: focusKey, name: focusName, focus: flight.focus };
+    return { id: near, name: near === 'sun' ? 'the Sun' : system.body(near)?.name ?? PLANET_NAMES[near] ?? near, focus: focusOf(near) };
+  };
 
   // ---- the way in: the whole Solar System from 30 au, looking down at it from about 30° above the
   // planets' plane. Entering slides and zooms straight in to Mars from the same side: nothing turns.
@@ -567,6 +572,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     post?.fit();
     camera.aspect = w / h;
     camera.fov = THREE.MathUtils.clamp(55 / Math.min(1, camera.aspect * 1.3), 55, 78);
+    flight.setFov(camera.fov);
     camera.updateProjectionMatrix();
     for (const l of layers) sizeLayer(l);
   }
@@ -934,11 +940,15 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     const farNow = f.mode === 'cruise' && f.endFromSun !== undefined ? placeAt(f.endFromSun, 'sun') : placeAt(len(cam), nearId);
     const illustrative = onTerrain && !terrain.source.resolution && f.alt < terrain.radius * 0.5;
     readoutAt = now;
+    // the readout speaks of one thing: what you are circling, or flying yourself, what the Circle button would circle
+    const around = f.mode === 'free' ? circleTarget() : null, held = around?.focus ?? flight.target;
+    const above = Math.max(0, len(sub(held.centre(), cam)) - held.radius - (held.radius > 0 ? held.ground?.(norm(sub(cam, held.centre()))) ?? 0 : 0));
     o.onReadout?.({
       alt: f.alt, speed: f.speed, coasting: f.coasting, gear: flight.gear, mode: f.mode, arriving: f.arriving, secsLeft: f.secsLeft,
       turning: f.turning, toGo: f.toGo, gone: f.gone, endFromSun: f.endFromSun,
       target: farNow ? PLACE_NAMES[farNow.id] : system.body(nearId)?.name ?? nearId,
-      dist: f.mode !== 'free' ? Math.max(0, len(sub(flight.target.centre(), cam)) - flight.target.radius) : f.alt,
+      // measured to the surface that is drawn (hills, or a flattened globe), so it reads the same circling as flying
+      dist: above, of: around?.name, solid: held.radius > 0,
       far: f.mode === 'cruise' ? !!placeAt(len(cam), nearId) : !!farNow,
       illustrative,
       note: (illustrative ? 'Illustrative terrain. The hills and craters here are generated to make the view feel real; they are not the measured surface of Mars' : undefined) ?? (farNow && f.mode !== 'cruise' ? PLACE_NOTES[farNow.id] : undefined) ?? (() => { const y = new Date(system.timeMs).getUTCFullYear(); return y < 1800 || y > 2050 ? `Planet and moon positions are approximate in ${y}` : y < 2000 || y > 2040 ? `Moon positions are approximate in ${y}` : undefined; })() ?? (onTerrain && terrain.source.resolution ? `Detail finer than ${fmtRes(terrain.source.resolution)} is generated, not measured` : onTerrain && !terrain.source.resolution && dBody - terrain.radius <= GENERATED_FROM ? 'This ground is generated, not measured' : undefined),
@@ -1190,6 +1200,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     setLookSens(v: number) { flight.setLookSens(v); },
     /** words of the page's own that a finger of a drag or a pinch may land on */
     dragFrom: flight.dragFrom,
+    wheelFrom: flight.wheelFrom,
     /** the page's words that lie straight on the picture: told after every frame how much of a world is behind each (0 to 1), and how much of the view is the Sun's glare. Call it again when they move */
     watchWords(boxes: DOMRect[], tell: (cover: number[], wall: number, glare: number) => void) { words = boxes.length ? { boxes, tell } : null; },
     /** brake at once, mid-trip: you stay where you are, flying free, and the place named is the one nearest */
@@ -1201,10 +1212,16 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       flight.stop();
     },
     /** fly yourself (true) or go back to circling what is nearest (false) */
-    setFree(v: boolean) {
+    setFree(v: boolean, force = false) {
       if (v) flight.setFree();
-      else if (flight.mode === 'free') { const id = nearNow; focusKey = id; focusName = id === 'sun' ? 'the Sun' : system.body(id)?.name ?? id; flight.calmTo(focusOf(id)); o.onFocus?.(focusKey, focusName); }
+      else if (flight.mode === 'free') {
+        const t = circleTarget();
+        focusKey = t.id; focusName = t.name; flight.calmTo(t.focus, force);
+        o.onFocus?.(focusKey, focusName);
+      }
     },
+    /** what "circle" would circle from here */
+    get circleName() { return circleTarget().name; },
     get mode() { return flight.mode; },
     get focus() { return { id: focusKey, name: focusName }; },
     /** the planet a moon goes round, or undefined for anything else */

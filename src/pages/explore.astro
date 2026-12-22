@@ -119,11 +119,13 @@ import { groups } from '../lib/nav';
         </div>
         <!-- speed: a small pill beside the readout; the full throttle opens only while you change gear -->
         <div class="gears" id="gears" hidden>
-          <button type="button" class="gear-pill" id="gear-pill" aria-expanded="false" aria-controls="gear-panel"><span class="gp-k">Speed</span><span class="gp-v" id="gear-name">Local</span></button>
+          <!-- circling or looking round: the button says what it changes to, and the line under the distance says which you are in -->
+          <button type="button" class="gear-pill mode-pill" id="mode-btn">Look around</button>
+          <button type="button" class="gear-pill" id="gear-pill" hidden aria-expanded="false" aria-controls="gear-panel"><span class="gp-k">Speed</span><span class="gp-v" id="gear-name">Local</span></button>
           <div class="gear-panel throttle" id="gear-panel" role="group" aria-label="Throttle" hidden>
             <div class="tl" aria-hidden="true"><span>Local</span><span id="gear-name-big"></span><span>Warp 5</span></div>
             <input type="range" id="throttle" min="0" max="8" step="1" value="0" aria-label="Throttle" />
-            <p class="th" aria-hidden="true"><span class="fine-only">Scroll one notch, one gear · hold W to go · speed eases off near a world</span><span class="coarse-only">Slide to go faster · it eases off near a world</span></p>
+            <p class="th" aria-hidden="true"><span class="fine-only">Hold W to go · . and , change gear · speed eases off near a world</span><span class="coarse-only">Slide to go faster · it eases off near a world</span></p>
           </div>
         </div>
       </div>
@@ -197,16 +199,17 @@ import { groups } from '../lib/nav';
       <div class="help-in">
         <button type="button" class="help-x" id="help-x">Close <span class="kbd">Esc</span></button>
         <h2 id="help-h"><span class="fine-only">Keys and help</span><span class="coarse-only">Help</span></h2>
-        <p class="help-lead fine-only">You steer like a small ship. Drag to look, W A S D to move, scroll to change gear.</p>
-        <p class="help-lead coarse-only">You steer like a small ship. Drag to look, hold the pad to move, and set your speed with the slider.</p>
+        <p class="help-lead fine-only">You arrive circling: drag to go round, scroll to go closer or back. Look around, or W A S D, lets you fly.</p>
+        <p class="help-lead coarse-only">You arrive circling: drag to go round, spread two fingers to go closer. Look around lets you fly.</p>
         <!-- a touch screen: what your fingers do comes first, and the keys follow under a quieter heading -->
         <div class="help-grid help-touch">
           <section>
             <h3>Look and move</h3>
             <dl>
-              <div><dt>Look round</dt><dd>drag with one finger</dd></div>
+              <div><dt>Go round</dt><dd>drag with one finger</dd></div>
+              <div><dt>Look around</dt><dd>tap Look around, then drag to turn the sky. Circle takes you back to going round</dd></div>
               <div><dt>Closer or further</dt><dd>spread two fingers to close in on what is in the middle of the view, or pinch them together to back away</dd></div>
-              <div><dt>Move</dt><dd>hold Ahead or Astern on the pad. Let go to stop</dd></div>
+              <div><dt>Move</dt><dd>in Look around, hold Ahead or Astern on the pad. Let go to stop</dd></div>
               <div><dt>Speed</dt><dd>tap Speed, then slide from Local up to Warp 5. The warp speeds glide on for a moment when you let go, and any speed eases off near a world</dd></div>
             </dl>
           </section>
@@ -234,7 +237,9 @@ import { groups } from '../lib/nav';
           <section>
             <h3>Look and move</h3>
             <dl>
-              <div><dt>Look round</dt><dd><span class="fine-only">drag, or </span>the left and right arrow keys</dd></div>
+              <div class="fine-only"><dt>Go round</dt><dd>drag, or the arrow keys</dd></div>
+              <div class="fine-only"><dt>Closer or further</dt><dd>scroll, or + and −</dd></div>
+              <div><dt>Look around</dt><dd><span class="fine-only">the Look around button, a right-drag or F. Then drag to turn the sky, and scrolling in heads for whatever is under the pointer. </span>The left and right arrow keys turn you</dd></div>
               <div><dt>Move</dt><dd>W or the up arrow ahead, S or the down arrow astern, A and D sideways, E up, Q down</dd></div>
               <div><dt>Brake</dt><dd>X stops you at once. Speed always eases off near a world</dd></div>
             </dl>
@@ -242,7 +247,7 @@ import { groups } from '../lib/nav';
           <section>
             <h3>Speed</h3>
             <dl>
-              <div><dt>Change gear</dt><dd><span class="fine-only">scroll (one gear a notch), the throttle, or </span>. faster and , slower</dd></div>
+              <div><dt>Change gear</dt><dd><span class="fine-only">the throttle, or </span>. faster and , slower</dd></div>
               <div><dt>Quicker</dt><dd>hold Shift</dd></div>
               <div><dt>Gears</dt><dd>Local, Quick, Fast, Faster, then Warp 1 to 5. Warp gears coast when you let go</dd></div>
             </dl>
@@ -251,7 +256,7 @@ import { groups } from '../lib/nav';
             <h3>Places</h3>
             <dl>
               <div><dt><span class="fine-only">Go to a world</span><span class="coarse-only">Next planet</span></dt><dd><span class="fine-only">click or tap it or its name, or </span><span class="fine-only">[ and ] for the next planet</span><span class="coarse-only">] for the next one out, [ for the one before</span></dd></div>
-              <div><dt>Circle a world</dt><dd>Esc eases a trip to a stop. In free flight it stops you, and unless you are close to the ground it then circles the nearest world. F sets you flying free again</dd></div>
+              <div><dt>Circle a world</dt><dd>Esc eases a trip to a stop. In free flight it stops you, and unless you are close to the ground it then circles the nearest world. F switches between circling and looking around</dd></div>
               <div><dt>Back</dt><dd>B goes back to the last place</dd></div>
             </dl>
           </section>
@@ -296,13 +301,13 @@ import { groups } from '../lib/nav';
       <div class="eta-b"><button type="button" id="eta-stop">Stop here</button><button type="button" id="skip">Skip ahead</button></div>
     </div>
     <div class="coach" id="coach" hidden role="note">
-      <p><b>1</b><span class="fine-only">Drag to look around</span><span class="coarse-only">Drag to look around</span></p>
+      <p><b>1</b><span class="fine-only">Drag to go round it</span><span class="coarse-only">Drag to go round it</span></p>
       <p><b>2</b><span class="fine-only">Click a world to fly there</span><span class="coarse-only">Tap a world, then Fly here</span></p>
-      <p><b>3</b><span class="fine-only">Scroll: one notch, one gear. Or hold W</span><span class="coarse-only">Set your speed with the slider</span></p>
+      <p><b>3</b><span class="fine-only">Scroll to go closer or back. W A S D to fly</span><span class="coarse-only">Look around lets you fly</span></p>
       <button type="button" id="coach-ok">Got it</button>
     </div>
     <div class="aim" id="aim" hidden aria-hidden="true"><b id="aim-n"></b><span id="aim-d"></span><i>Click to fly there</i><button type="button" class="aim-go" id="aim-go">Fly here</button></div>
-    <p class="hint" id="hint" aria-hidden="true"><span class="fine-only">Drag to look round · Scroll one notch, one gear · Click a world to go there</span><span class="coarse-only">Drag to look round · Spread two fingers to go closer · Tap a world, then Fly here</span><span class="brief-only">Drag to look · Spread to zoom</span></p>
+    <p class="hint" id="hint" aria-hidden="true"><span class="fine-only">Drag to go round · Scroll to go closer · Click a world to go there · W A S D to fly</span><span class="coarse-only">Drag to go round · Spread two fingers to go closer · Tap a world, then Fly here</span><span class="brief-only">Drag to go round · Spread to zoom</span></p>
     <section class="tour" id="tour" aria-label="Guided tour" hidden>
       <p class="tour-k" id="tour-k">Stop 1 of 10</p>
       <h2 class="tour-h" id="tour-h">Home</h2>
@@ -429,7 +434,7 @@ import { groups } from '../lib/nav';
         const id = focusId || world?.focus.id || '';
         const star = id.startsWith('star:');
         // a star is always "far" from the Sun, so it counts as near when you are within 50 light years of it
-        if (!id || r.mode !== 'free' || (star ? (r.alt ?? Infinity) > 50 * LY : r.far)) return null;
+        if (!id || (r.mode !== 'free' && r.mode !== 'orbit') || (star ? (r.alt ?? Infinity) > 50 * LY : r.far)) return null;
         const d = star ? DRAWN_STAR : DRAWN[id] ?? (noSize.has(id) ? DRAWN_POINT : kinds[id] && /^(Moon of|Dwarf|Asteroid|Comet|Small)/.test(kinds[id]) ? DRAWN_PLAIN : undefined);
         return d ? { head: `${KIND_LABEL[d.kind]} · ${d.short}`, full: `${KIND_LABEL[d.kind]}: ${d.line.charAt(0).toLowerCase()}${d.line.slice(1)}.` } : null;
       };
@@ -534,6 +539,8 @@ import { groups } from '../lib/nav';
       // on a touch screen a tap on a world selects it and a card offers Fly here; with a mouse a click flies at once
       const coarse = matchMedia('(pointer: coarse)').matches;
       let picked = '';
+      // a name in the middle of a line: "the Sun", "the Moon"
+      const midLine = (n: string) => n === 'Moon' ? 'the Moon' : n.replace(/^The /, 'the ');
       const lightText = (m: number) => { const sec = m / 299_792_458; return sec < 1 ? '' : sec < 90 ? `Light takes ${Math.round(sec)} s` : sec < 5400 ? `Light takes ${Math.round(sec / 60)} min` : sec < 172800 ? `Light takes ${(sec / 3600).toFixed(1)} h` : ''; };
       const startedAt = performance.now();
       try {
@@ -550,15 +557,16 @@ import { groups } from '../lib/nav';
           forceWebGL: params.has('gl') || (() => { try { return sessionStorage.getItem('hc-gl') === '1'; } catch { return false; } })(),
           onReadout(r) {
             if (r.mode === 'cruise') {
-              $('r-k').textContent = `On the way to ${world?.focus.name ?? r.target}`;
+              $('r-k').textContent = `On the way to ${midLine(world?.focus.name ?? r.target)}`;
               $('r-v').textContent = fmt(r.dist);
               $('r-k2').textContent = '';
             } else {
-              const name = world?.focus.name ?? r.target;
-              // circling: how far from what you are looking at; flying yourself: how high above the ground
-              $('r-k').textContent = r.far ? 'Your distance from the Sun' : r.mode === 'free' ? `Height above ${r.target}` : name === 'the Sun' ? 'Distance to the Sun\u2019s surface' : `Distance to ${name}`;
-              $('r-v').textContent = fmt(r.mode === 'free' || r.far ? (r.far ? shown(r.alt) : r.alt) : r.dist);
-              $('r-k2').textContent = r.mode === 'free' ? (r.coasting ? `${fmtSpeed(r.speed)}${accel(r.speed)} · coasting${coarse ? '' : ', X to stop'}` : `${fmtSpeed(r.speed)}${accel(r.speed)}`) : football && r.far ? `Sun as a football: ${fmt(shown(r.alt) * (0.22 / (SUN_WIDTH_KM * 1000)))}` : '';
+              const name = midLine(r.of ?? world?.focus.name ?? r.target);
+              // the same words circling and flying: how high above the surface (a place with no surface is a distance)
+              $('r-k').textContent = r.far ? 'Your distance from the Sun' : r.solid ? `Height above ${name}` : `Distance to ${name}`;
+              $('r-v').textContent = fmt(r.far ? shown(r.alt) : r.dist);
+              $('r-k2').textContent = r.mode === 'free' ? (r.coasting ? `${fmtSpeed(r.speed)}${accel(r.speed)} · coasting${coarse ? '' : ', X to stop'}` : `${fmtSpeed(r.speed)}${accel(r.speed)}`) : football && r.far ? `Sun as a football: ${fmt(shown(r.alt) * (0.22 / (SUN_WIDTH_KM * 1000)))}` : r.mode === 'orbit' ? 'Circling' : '';
+              if (r.mode === 'free') $('r-k2').textContent = `${r.speed > 0.5 ? 'Flying' : 'Looking around'} · ${$('r-k2').textContent}`;
             }
             $('tech').textContent = r.tech;
             {
@@ -584,7 +592,14 @@ import { groups } from '../lib/nav';
             $('gen').classList.toggle('illus', !!r.illustrative);
             body.classList.toggle('far', !!r.far);
             body.classList.toggle('free', r.mode === 'free');
-            { const gh = r.mode !== 'free'; if (($('gears') as HTMLElement).hidden !== gh) { ($('gears') as HTMLElement).hidden = gh; if (gh) shutGear(); } }
+            {
+              const free = r.mode === 'free', group = $('gears') as HTMLElement, pill = gearPill() as HTMLElement;
+              group.hidden = !body.classList.contains('arrived') || (!free && r.mode !== 'orbit');
+              if (pill.hidden === free) { pill.hidden = !free; if (!free) shutGear(); }
+              const b = $('mode-btn'), name = free && world ? midLine(world.circleName) : '';
+              const label = !free ? 'Look around' : narrow.matches || !name ? 'Circle' : `Circle ${name}`;
+              if (b.textContent !== label) { b.textContent = label; b.setAttribute('aria-label', !free ? 'Look around: fly free from here' : `Circle ${name}`); }
+            }
             $('gear-name').textContent = gearName(r.gear);
             $('gear-name-big').textContent = r.gear > 0 && r.gear < 8 ? gearName(r.gear) : '';
             body.classList.toggle('warp', r.gear >= 4);
@@ -629,13 +644,11 @@ import { groups } from '../lib/nav';
             else if (trail.at(-1)?.[0] !== id) { trail.push([id, name]); if (trail.length > 40) trail.shift(); }
             refreshBack();
             if (stoppedHere) { stoppedHere = false; $('said').textContent = `Stopped, flying free. Nearest: ${name}.`; }
-            else if (!body.classList.contains('touring')) $('said').textContent = `Now at ${name}.`;
+            else if (!body.classList.contains('touring')) $('said').textContent = `Now at ${midLine(name)}.`;
             // remember where you are, in the address (so a reload or a shared link comes back here) and for this tab
             try { sessionStorage.setItem('hc-at', id); } catch {}
             const u = new URL(location.href); u.searchParams.set('go', id); u.searchParams.delete('d'); history.replaceState(history.state, '', u);
           },
-          // flying is the way you move: when a trip ends (by arriving, by a jump under reduced motion, or by Stop) you are free to fly on
-          onTripEnd() { if (!body.classList.contains('touring') && world) world.setFree(true); },
           onJump() {
             // reduced motion: the view has jumped; let it come up out of black instead
             const v = $('veil');
@@ -643,13 +656,11 @@ import { groups } from '../lib/nav';
           },
           onArrive() {
             body.classList.add('in', 'arrived');
-            // the way in with nowhere named leaves you circling the Sun with the whole Solar System in view; going anywhere else puts you at the controls
-            if (!body.classList.contains('touring') && wentDirect) world.setFree(true);
             $('controls').removeAttribute('inert');
             $('step-back').removeAttribute('inert'); refreshBack();
             $('scale').removeAttribute('inert'); $('crumbs').removeAttribute('inert');
             $('threshold').setAttribute('inert', '');
-            $('said').textContent = `The 3D view is ready, at ${world.focus.name}. The controls are at the end of the page. Press M for the guide.`;
+            $('said').textContent = `The 3D view is ready, at ${midLine(world.focus.name)}. The controls are at the end of the page. Press M for the guide.`;
             if (!prefs.coached) { $('coach').hidden = false; body.classList.add('coaching'); }
             else { showHint(9000); }
             // ?go=<id>&d=<km>: carry on to a place once the way in has arrived (the atlas links here)
@@ -1044,12 +1055,20 @@ import { groups } from '../lib/nav';
       }
       const flyHint = () => {
         const h = $('hint');
-        h.querySelector('.fine-only')!.textContent = 'W A S D to move · drag to look · E and Q up and down · scroll or . and , for speed · X brakes · Esc stops you, then circles a world (not near the ground), F flies free again';
-        h.querySelector('.coarse-only')!.textContent = 'Drag to look · spread two fingers to go closer · hold the pad to fly';
-        h.querySelector('.brief-only')!.textContent = 'Drag to look · hold the pad to fly';
+        h.querySelector('.fine-only')!.textContent = 'Drag to look around · Scroll to zoom · W A S D to fly · F to circle again';
+        h.querySelector('.coarse-only')!.textContent = 'Drag to look · Spread two fingers to go closer · Hold the pad to fly';
+        h.querySelector('.brief-only')!.textContent = 'Drag to look · Spread to zoom';
         showHint(8000);
       };
-      const toggleFly = () => { const on = world.mode !== 'free'; world.setFree(on); if (on) flyHint(); else $('hint').classList.remove('show'); };
+      const circleHint = () => {
+        const h = $('hint');
+        h.querySelector('.fine-only')!.textContent = 'Drag to go round · Scroll to go closer · Click a world to go there · W A S D to fly';
+        h.querySelector('.coarse-only')!.textContent = 'Drag to go round · Spread two fingers to go closer · Tap a world, then Fly here';
+        h.querySelector('.brief-only')!.textContent = 'Drag to go round · Spread to zoom';
+        showHint(6000);
+      };
+      const toggleFly = () => { const on = world.mode !== 'free'; world.setFree(on, true); if (on) flyHint(); else circleHint(); $('said').textContent = on ? 'Looking around.' : `Circling ${midLine(world.focus.name)}.`; };
+      $('mode-btn').addEventListener('click', toggleFly);
       world.onPadFree(() => { if (body.classList.contains('arrived')) toggleFly(); });
       world.onGear((g) => { $('said').textContent = `Speed: ${gearName(g)}.`; if (!$('gears').hidden && !gearPanel().contains(document.activeElement)) openGear(); });
       gearPill().addEventListener('click', () => { if (gearPanel().hidden) { openGear(true); ($('throttle') as HTMLElement).focus({ preventScroll: true }); } else { shutGear(); } });
@@ -1080,7 +1099,9 @@ import { groups } from '../lib/nav';
           card.style.transform = `translate(${Math.min(e.clientX + 18, innerWidth - 260)}px, ${Math.min(e.clientY + 14, innerHeight - 120)}px)`;
         });
         cv.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { card.hidden = true; on = ''; } });
-        cv.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') { card.hidden = true; on = ''; } });
+        cv.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') { card.hidden = true; on = ''; cv.style.cursor = ''; } });
+        // the wheel moves you, so the card's distance would be out of date: it comes back when the pointer next moves
+        cv.addEventListener('wheel', () => { card.hidden = true; on = ''; cv.style.cursor = ''; }, { passive: true });
       }
 
       // ---- on a phone the place line, the note and the distance lie straight on the picture. When a world comes behind them the soft
@@ -1126,7 +1147,7 @@ import { groups } from '../lib/nav';
         });
       };
       // a finger of a pinch or a drag may land on the place line or the note: it counts there too, and a tap is still the button's own
-      for (const el of [$('crumbs'), $('gen')]) world.dragFrom(el, () => el.id !== 'gen' || !el.querySelector('.dr-full:not([hidden])'));
+      for (const el of [$('crumbs'), $('gen')]) { const shut = () => el.id !== 'gen' || !el.querySelector('.dr-full:not([hidden])'); world.dragFrom(el, shut); world.wheelFrom(el, shut); }
       setInterval(wordsMoved, 400);
       new MutationObserver(() => requestAnimationFrame(wordsMoved)).observe(body, { attributes: true, attributeFilter: ['class'] });
       addEventListener('resize', wordsMoved);
@@ -1185,7 +1206,7 @@ import { groups } from '../lib/nav';
         if (e.code === 'KeyB' && !e.shiftKey) goBack();
         else if (e.key === 'Escape' && world.mode === 'cruise') { stoppedHere = true; world.stop(); }
         else if (e.key === 'Escape' && world.mode === 'free') world.setFree(false);
-        else if (e.code === 'KeyF' && world.mode === 'orbit') { world.setFree(true); flyHint(); }
+        else if (e.code === 'KeyF' && !e.repeat && world.mode !== 'cruise') toggleFly();
         else if (e.key === '[' || e.key === ']') {
           const i = ORDER.indexOf(world.focus.id);
           const n = i < 0 ? (e.key === ']' ? 0 : ORDER.length - 1) : (i + (e.key === ']' ? 1 : ORDER.length - 1)) % ORDER.length;
@@ -1349,6 +1370,9 @@ import { groups } from '../lib/nav';
       button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
       :focus-visible { outline: 2px solid var(--warm); outline-offset: 3px; }
       #space { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; }
+      /* an open hand that closes: a drag takes hold of the view */
+      body.arrived #space { cursor: grab; }
+      body.arrived #space:active { cursor: grabbing; }
       .skiplink { position: fixed; z-index: 60; left: 12px; top: -60px; padding: 10px 14px; background: #000; color: var(--ink); border: 1px solid var(--warm); font: 400 .9375rem/1 var(--mono); }
       .skiplink:focus { top: 12px; }
       .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -1438,7 +1462,10 @@ import { groups } from '../lib/nav';
       /* ---- the readout and the speed pill, side by side. The full throttle opens above the pill only while you change gear */
       .hud-l { display: flex; align-items: flex-end; gap: 14px; min-width: 0; pointer-events: none; }
       .gears { position: relative; flex: none; pointer-events: auto; }
-      .gears[hidden] { display: none; }
+      .gears[hidden], .gear-pill[hidden] { display: none; }
+      .gears:not([hidden]) { display: flex; gap: 8px; }
+      /* a drag of the view must not paint the words it passes over as selected text */
+      body:has(#space:active), body:has(.deep-labels :active) { user-select: none; -webkit-user-select: none; }
       .gear-pill { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 18px; background: var(--glass); border: 1px solid var(--line); border-radius: 999px; font: 400 .9375rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
       .gear-pill .gp-k { color: var(--faint); }
       .gear-pill .gp-v { color: var(--ink); min-width: 4.4em; text-align: left; }
@@ -1486,6 +1513,7 @@ import { groups } from '../lib/nav';
       .help-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 8px clamp(24px, 5vw, 64px); }
       .help h3 { margin: 18px 0 8px; font: 400 .9375rem/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
       .help dl { margin: 0; }
+      @media (pointer: coarse) { .help dl div.fine-only { display: none; } }
       .help dl div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(236,231,220,.1); }
       .help dt { font: 400 .9375rem/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
       .help dd { margin: 0; font: 300 1.0625rem/1.45 var(--serif); color: var(--soft); }
@@ -2048,6 +2076,14 @@ import { groups } from '../lib/nav';
         .ticks { animation: none; }
         .aperture, .ring, .aperture::after { transition-duration: .01s !important; }
         body.in .aperture { transform: none; }
+      }
+      /* and the place line keeps the last two places whole, not three cut short */
+      @media (max-width: 359px) { .crumbs li:nth-last-child(n+3) { display: none; } .crumbs li:nth-last-child(2)::before { content: none; } }
+      /* the narrowest phones: the two buttons and the pad share one row, so the speed pill shows the gear alone */
+      @media (max-width: 359px) {
+        .gears .gear-pill { padding: 0 12px; }
+        #gear-pill .gp-k { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+        #gear-pill .gp-v { min-width: 0; }
       }
     </style>
   </body>
