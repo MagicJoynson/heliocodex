@@ -225,7 +225,7 @@ a[data-outline]::after { content: ''; display: inline-block; width: 6px; height:
 
 /* The line under a lesson or record title: who is behind the words, and a date where one is known (src/lib/byline.ts). */
 .byline { margin: .8rem 0 0; font: 400 .9375rem/1.5 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink-faint, #a59f92); }
-.byline a { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
+.byline a { white-space: nowrap; color: inherit; text-decoration: underline; text-underline-offset: .15em; }
 .byline a:hover { color: var(--accent, #ffb347); }
 .byline .by-date { white-space: nowrap; }
 .byline .by-date::before { content: '\00b7'; margin: 0 .5em 0 .1em; }

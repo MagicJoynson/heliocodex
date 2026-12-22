@@ -4,8 +4,7 @@
  * A date is shown only when one is known: "Last checked" only for a check that really happened, else "Added" with the day the page first went in.
  */
 export const BYLINE = {
-  who: 'Written by the Heliocodex team',
-  publisher: 'FALLINGHIPPO LIMITED',
+  who: 'Written by the Heliocodex team at FallingHippo Limited.',
   /** Where "how facts are checked" is explained. */
   policy: '/editorial',
   policyText: 'How we check facts',
@@ -30,5 +29,5 @@ export function levelDate(checked: Date | undefined, added: string | undefined):
 export function bylineHtml(date?: BylineDate, dateOnly = false): string {
   const when = date ? `<span class="by-date"><time datetime="${date.iso}">${date.label} ${longDay(date.iso)}</time></span>` : '';
   if (dateOnly) return when ? `<p class="byline byline-date">${when}</p>` : '';
-  return `<p class="byline"><span class="by-who">${BYLINE.who}, published by ${BYLINE.publisher}.</span> <a href="${BYLINE.policy}">${BYLINE.policyText}</a>${when ? ` ${when}` : ''}</p>`;
+  return `<p class="byline"><span class="by-who">${BYLINE.who}</span> <a href="${BYLINE.policy}">${BYLINE.policyText}</a>${when ? ` ${when}` : ''}</p>`;
 }

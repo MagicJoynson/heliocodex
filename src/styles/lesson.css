@@ -19,7 +19,8 @@ body:has(.lesson) { background: #0b0b0c; }
 .l-hero .label { margin-bottom: 1.3rem; }
 .l-hero .reader-tools { position: relative; z-index: 1; }
 .l-hero h1 { font: 300 clamp(3rem, 9.5vw, 8rem)/.94 var(--r-serif); letter-spacing: -.03em; margin: 0 0 1.6rem; text-wrap: balance; }
-.l-hero .lead { font: 300 clamp(1.15rem, 1rem + .6vw, 1.5rem)/1.5 var(--r-serif); color: var(--ink-soft); margin: 0 0 2rem; max-width: 38rem; }
+.l-hero .lead { font: 300 clamp(1.15rem, 1rem + .6vw, 1.5rem)/1.5 var(--r-serif); color: var(--ink-soft); margin: 0; max-width: 38rem; }
+.l-hero .byline { margin: .8rem 0 2rem; }
 .l-begin { display: inline-block; font: 400 .9375rem/1 var(--r-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); text-decoration: none; padding: .2rem 0 .7rem; border-bottom: 1px solid var(--accent); }
 .l-begin:hover { color: var(--accent); }
 .l-hero > .cap { position: absolute; z-index: 1; right: var(--edge); bottom: 1.1rem; max-width: 22rem; text-align: right; font-size: .9375rem; }
