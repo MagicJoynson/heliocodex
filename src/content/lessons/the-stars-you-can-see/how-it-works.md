@@ -1,12 +1,14 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "HYG star database v4.4, David Nash", url: "https://codeberg.org/astronexus/hyg" }
   - { label: "Yale Bright Star Catalogue, via NASA HEASARC", url: "https://heasarc.gsfc.nasa.gov/w3browse/star-catalog/bsc5p.html" }
   - { label: "NASA Space Place, What are constellations?", url: "https://spaceplace.nasa.gov/constellations/en/" }
+  - { label: "Schiller and Przybilla, Quantitative spectroscopy of Deneb (Proceedings of Science, NIC IX): 761 ± 63 parsecs", url: "https://pos.sissa.it/028/174/pdf" }
 questions:
   - kind: recall
     q: "How many of the 4,940 stars to magnitude 6 lie within 100 light years?"
-    a: "466, fewer than one in ten."
+    a: "467, fewer than one in ten."
     why: "Most stars the eye can see are far further off, because powerful stars show up from a long way away."
   - kind: apply
     q: "Canopus looks only a little fainter than Sirius from more than thirty times further off. What does that say about Canopus?"
@@ -25,7 +27,7 @@ What the eye can see is a sample of the galaxy, but a very unfair one. This leve
 
 | Of the 4,940 stars to magnitude 6 | How many, or how far |
 |---|---|
-| Within 100 light years | 466, fewer than one in ten |
+| Within 100 light years | 467, fewer than one in ten |
 | Half lie within | About 350 light years |
 | Within 1,000 light years | 4,463, nine in ten |
 | The furthest | About 3,000 light years |
@@ -54,7 +56,7 @@ Canopus looks only a little fainter than Sirius from more than thirty times furt
 | Pattern | Distances of its stars |
 |---|---|
 | Orion's Belt | Mintaka about 690 light years, Alnitak about 740, Alnilam given as nearly 2,000 |
-| The Plough | Five stars between 80 and 86 light years, with Dubhe at 124 and Alkaid at 104 |
+| The Plough | Five stars between 80 and 86 light years, with Dubhe at 123 and Alkaid at 104 |
 
 The Plough is the exception that shows what a real group looks like: its five middle stars are at nearly the same distance. Orion's Belt is the usual case.
 

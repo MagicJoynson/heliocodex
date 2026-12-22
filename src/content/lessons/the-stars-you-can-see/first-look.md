@@ -1,12 +1,15 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "HYG star database v4.4, David Nash", url: "https://codeberg.org/astronexus/hyg" }
   - { label: "NASA Space Place, What are constellations?", url: "https://spaceplace.nasa.gov/constellations/en/" }
+  - { label: "Schiller and Przybilla, Quantitative spectroscopy of Deneb (Proceedings of Science, NIC IX): 761 ± 63 parsecs", url: "https://pos.sissa.it/028/174/pdf" }
+  - { label: "NASA, Messier 45, the Pleiades (about 445 light years)", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-45/" }
 questions:
   - kind: recall
     q: "How far away is Sirius, the brightest star in the night sky?"
     a: "Under 9 light years."
-    why: "Sirius looks brightest because it is one of the nearest stars, with a light output about 25 times the Sun’s, not because it is the most powerful."
+    why: "Sirius looks brightest because it is one of the nearest stars, with a light output about 23 times the Sun’s visible light, not because it is the most powerful."
   - kind: apply
     q: "Orion’s Belt looks like a neat row of three stars. If you could move across the galaxy, what would happen to the row?"
     a: "It would fall apart."
