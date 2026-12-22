@@ -57,6 +57,8 @@
   /* but a world, a galaxy or a nebula opens with its picture: the numbers alone are a long wall before it */
   .world-record .rec-top > .rec-pic, .deep-record .rec-top > .rec-pic { order: 0; }
   .rec-pic img { width: 100%; height: auto; max-height: 20rem; object-fit: contain; object-position: center; }
+  /* a galaxy or nebula picture runs the full width, edge to edge with the title and the rules: a capped height left a square one inset */
+  .deep-record .rec-pic img { max-height: none; }
   /* a tall picture keeps the box set above (full width up to 34rem tall): the 20rem cap on .rec-pic img must not narrow it */
   .rec-pic.tall img { max-height: 34rem; }
 }
