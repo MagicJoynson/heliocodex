@@ -6,6 +6,10 @@ sources:
   - { label: "NASA, the Andromeda Galaxy", url: "https://science.nasa.gov/universe/galaxies/andromeda/" }
   - { label: "Event Horizon Telescope, Sagittarius A*", url: "https://eventhorizontelescope.org/" }
   - { label: "Reid and others 2019, Astrophysical Journal 885, 131", url: "https://arxiv.org/abs/1910.03357" }
+  - { label: "GRAVITY Collaboration, a geometric distance measurement to the Galactic Centre black hole (Astronomy and Astrophysics, 2019)", url: "https://arxiv.org/abs/1904.05721" }
+  - { label: "ESA, Gaia Data Release 3", url: "https://www.cosmos.esa.int/web/gaia/dr3" }
+  - { label: "NASA, Sun facts", url: "https://science.nasa.gov/sun/facts/" }
+  - { label: "NASA, How big is our galaxy, the Milky Way?", url: "https://science.nasa.gov/universe/stories/quick-reads/how-big-is-our-galaxy-the-milky-way/" }
 questions:
   - kind: recall
     q: "Why do we see the Milky Way as a band across the sky?"

@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "LIGO Scientific Collaboration and Virgo Collaboration, Observation of gravitational waves from a binary black hole merger (Physical Review Letters, 2016)", url: "https://arxiv.org/abs/1602.03837" }
   - { label: "LIGO Scientific Collaboration and Virgo Collaboration, The basic physics of the binary black hole merger GW150914 (Annalen der Physik, 2017)", url: "https://arxiv.org/abs/1608.01940" }

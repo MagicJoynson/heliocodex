@@ -2,6 +2,7 @@
 // Three questions to try at the end of a level. Each is answered from the lesson's own text, and the answer
 // and the reason open only when asked for. Works without a script; nothing the reader does is stored or sent.
 // `id` is the level's place (lesson/level), so the same question can be found again by a measure or a video end screen.
+import { supText } from '../../lib/record';
 interface Props { questions: { kind?: string; q: string; a: string; why?: string }[]; id: string }
 const { questions, id } = Astro.props;
 ---
@@ -15,8 +16,8 @@ const { questions, id } = Astro.props;
     {questions.map((x, n) => (
       <li data-q={`${id}/${n + 1}`}>
         <details>
-          <summary><span class="q">{x.q}</span><span class="show"><span class="when-closed">Show answer</span><span class="when-open">Hide answer</span></span></summary>
-          <div class="a"><p class="ans">{x.a}</p>{x.why && <p class="why">{x.why}</p>}</div>
+          <summary><span class="q" set:html={supText(x.q)} /><span class="show"><span class="when-closed">Show answer</span><span class="when-open">Hide answer</span></span></summary>
+          <div class="a"><p class="ans" set:html={supText(x.a)} />{x.why && <p class="why" set:html={supText(x.why)} />}</div>
         </details>
       </li>
     ))}

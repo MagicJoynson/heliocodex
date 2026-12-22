@@ -6,6 +6,15 @@ sources:
   - { label: "Nobel Prize in Physics 2020: black holes and the centre of our galaxy", url: "https://www.nobelprize.org/prizes/physics/2020/summary/" }
   - { label: "NASA, Swift provides the best-ever UV view of the nearest galaxies (3 June 2013)", url: "https://svs.gsfc.nasa.gov/11293" }
   - { label: "NASA, the Andromeda Galaxy", url: "https://science.nasa.gov/universe/galaxies/andromeda/" }
+  - { label: "GRAVITY Collaboration, a geometric distance measurement to the Galactic Centre black hole (Astronomy and Astrophysics, 2019)", url: "https://arxiv.org/abs/1904.05721" }
+  - { label: "ESA, Gaia Data Release 3", url: "https://www.cosmos.esa.int/web/gaia/dr3" }
+  - { label: "Bland-Hawthorn and Gerhard, The Galaxy in context (Annual Review of Astronomy and Astrophysics, 2016)", url: "https://arxiv.org/abs/1602.07702" }
+  - { label: "NASA, Sun facts", url: "https://science.nasa.gov/sun/facts/" }
+  - { label: "NASA, How big is our galaxy, the Milky Way?", url: "https://science.nasa.gov/universe/stories/quick-reads/how-big-is-our-galaxy-the-milky-way/" }
+  - { label: "Harris, catalogue of parameters for Milky Way globular clusters (2010 revision)", url: "https://physics.mcmaster.ca/~harris/mwgc.dat" }
+  - { label: "Durham University research on the Milky Way's satellite galaxies (ScienceDaily, 2025)", url: "https://www.sciencedaily.com/releases/2025/07/250713031445.htm" }
+  - { label: "van der Marel and others, The M31 velocity vector II (Astrophysical Journal, 2012)", url: "https://arxiv.org/abs/1205.6864" }
+  - { label: "Sawala and others, on whether the Milky Way and Andromeda will collide (2024)", url: "https://arxiv.org/abs/2408.00064" }
 questions:
   - kind: recall
     q: "About how long does the Sun take to go once round the centre of the galaxy?"

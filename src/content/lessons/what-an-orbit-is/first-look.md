@@ -7,6 +7,7 @@ sources:
   - { label: "NASA, Sputnik 1", url: "https://www.nasa.gov/image-article/sputnik-1/" }
   - { label: "NASA, Orbits and Kepler's laws", url: "https://science.nasa.gov/resource/orbits-and-keplers-laws/" }
   - { label: "NASA, 1P/Halley", url: "https://science.nasa.gov/solar-system/comets/1p-halley/" }
+  - { label: "Stanford Encyclopedia of Philosophy, Johannes Kepler", url: "https://plato.stanford.edu/entries/kepler/" }
 questions:
   - kind: recall
     q: "About how fast must a cannonball travel to orbit the Earth just above the ground?"

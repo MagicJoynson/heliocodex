@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, Visible light", url: "https://science.nasa.gov/ems/09_visiblelight/" }
   - { label: "Royal Society, Lockyer, Notice of an Observation of the Spectrum of a Solar Prominence (1868)", url: "https://archive.org/details/paper-doi-10_1098_rspl_1868_0011" }

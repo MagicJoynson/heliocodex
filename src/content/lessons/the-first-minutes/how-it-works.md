@@ -7,6 +7,7 @@ sources:
   - { label: "Nobel Prize in Physics 1978, press release", url: "https://www.nobelprize.org/prizes/physics/1978/press-release/" }
   - { label: "Nobel Prize in Physics 2006, press release", url: "https://www.nobelprize.org/prizes/physics/2006/press-release/" }
   - { label: "ESA, Planck reveals an almost perfect universe", url: "https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_reveals_an_almost_perfect_Universe" }
+  - { label: "Peebles, Discovery of the hot Big Bang: what happened in 1948 (2013)", url: "https://arxiv.org/abs/1310.2146" }
 questions:
   - kind: recall
     q: "Why did the fusion of the first elements stop after about five minutes?"

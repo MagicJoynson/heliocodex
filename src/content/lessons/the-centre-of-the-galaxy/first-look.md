@@ -5,6 +5,7 @@ sources:
   - { label: "ESO, The centre of the Milky Way (NACO image)", url: "https://www.eso.org/public/images/eso0846a/" }
   - { label: "ESO, VISTA gigapixel mosaic of the central parts of the Milky Way", url: "https://www.eso.org/public/images/eso1242a/" }
   - { label: "ESO, A 340-million pixel starscape from Paranal", url: "https://www.eso.org/public/images/eso0934a/" }
+  - { label: "Nobel Prize in Physics 2020, popular science background", url: "https://www.nobelprize.org/prizes/physics/2020/popular-information/" }
 questions:
   - kind: recall
     q: "How long does the star S2 take to go round the centre of the galaxy?"

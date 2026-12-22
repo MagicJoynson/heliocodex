@@ -87,7 +87,7 @@ Here $h$ is $H_0$ divided by 100, so ordinary matter, the stuff of stars and peo
 | --- | --- | --- |
 | Planck, 2018 | Oldest light, standard model | 67.4 ± 0.5 |
 | SH0ES, 2022 | Cepheid stars, then supernovae | 73.04 ± 1.04 |
-| CCHP, 2025 | Red giant stars, then supernovae | 70.4 ± 2.0 |
+| CCHP, 2025 | Red giant stars, then supernovae | 70.4 ± 1.9 |
 | Distance Network, 2026 | Many ladders combined | 73.50 ± 0.81 |
 
 The CCHP uncertainty here is its three stated parts added together in the usual way. The SH0ES team and the Distance Network, a combination agreed by many groups and published in 2026, find the ladder well above Planck, by five times the uncertainty or more, and argue that something is missing from the standard model. The CCHP team, using the Webb telescope, find a value between the two and consistent with the standard model, and argue that the gap comes from how the nearby stars are measured. As of November 2026 the question is open.

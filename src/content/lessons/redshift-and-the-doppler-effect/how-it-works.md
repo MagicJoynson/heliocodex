@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA LAMBDA, Cosmic Microwave Background (CMB)", url: "https://lambda.gsfc.nasa.gov/education/graphic_history/microwaves.html" }
   - { label: "Physics Today, Half of Nobel Prize in Physics honors exoplanet trailblazers", url: "https://physicstoday.aip.org/news/half-of-nobel-prize-in-physics-honors-exoplanet-trailblazers" }
@@ -21,6 +22,7 @@ sources:
   - { label: "Will, The confrontation between general relativity and experiment (Living Reviews in Relativity, arXiv:gr-qc/0103036)", url: "https://arxiv.org/abs/gr-qc/0103036" }
   - { label: "Okun, Selivanov and Telegdi, On the interpretation of the redshift in a static gravitational field (Am. J. Phys. 68, 115; arXiv:physics/9907017)", url: "https://arxiv.org/abs/physics/9907017" }
   - { label: "Pound and Rebka, Apparent weight of photons (Physical Review Letters 4, 337, 1960)", url: "https://doi.org/10.1103/PhysRevLett.4.337" }
+  - { label: "Encyclopedia.com (Complete Dictionary of Scientific Biography), Slipher, Vesto Melvin", url: "https://www.encyclopedia.com/people/science-and-technology/astronomy-biographies/vesto-melvin-slipher" }
 questions:
   - kind: recall
     q: "What was Doppler’s mistake about star colours?"
@@ -55,7 +57,7 @@ The oldest light of all was given off by glowing gas at about 3,000 degrees, whe
 
 **Three kinds of redshift.** The first is the Doppler kind, from movement through space. The second is the stretching of space, which is the one that matters for far galaxies. It is not really a speed at all, and it is a mistake to read a large z as "faster than light". The third comes from gravity: light climbing away from a heavy object loses a little energy and is reddened. In 1960 Robert Pound and Glen Rebka measured this at Harvard University by sending gamma rays up and down a tower. The shift was a few parts in a thousand million million, as Einstein's theory said it should be, and later runs of the experiment confirmed it to one per cent.
 
-**Slipher's work.** Slipher worked at the Lowell Observatory in Flagstaff, Arizona, from 1901 to 1954. He reported the speed of Andromeda on 17 September 1912. Nobody then knew what the "spiral nebulae" were. That they were other galaxies was shown by Hubble in the 1920s, and Hubble's rule of 1929 rested on Slipher's shifts and on new ones measured by Milton Humason. Andromeda is one of the few exceptions to the rule. It is close enough for the pull between it and the Milky Way to beat the growth of space.
+**Slipher's work.** Slipher worked at the Lowell Observatory in Flagstaff, Arizona, from 1901 to 1954. His first good spectrum of Andromeda was taken in September 1912, and he published its speed in 1913. Nobody then knew what the "spiral nebulae" were. That they were other galaxies was shown by Hubble in the 1920s, and Hubble's rule of 1929 rested on Slipher's shifts and on new ones measured by Milton Humason. Andromeda is one of the few exceptions to the rule. It is close enough for the pull between it and the Milky Way to beat the growth of space.
 
 **The same trick on the Earth.** A police speed gun sends out radio waves and measures the shift in the echo from a car. For a car at 108 km an hour the echo is shifted by about one part in five million. Hospitals use the echo of sound waves in the same way to measure how fast blood is flowing. The planet found in 1995 goes round a star called 51 Pegasi, and swings it to and fro at about 56 metres a second. That is a shift of about one part in five million as well. The sums of the two fractions were worked out here.
 

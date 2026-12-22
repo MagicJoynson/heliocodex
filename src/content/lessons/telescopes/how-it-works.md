@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, Hubble Space Telescope", url: "https://science.nasa.gov/mission/hubble/" }
   - { label: "NASA, James Webb Space Telescope", url: "https://science.nasa.gov/mission/webb/" }
@@ -9,6 +10,9 @@ sources:
   - { label: "ESO, Facts about the ELT", url: "https://elt.eso.org/about/facts/" }
   - { label: "ESO, Astronomers Capture First Image of a Black Hole (eso1907)", url: "https://www.eso.org/public/news/eso1907/" }
   - { label: "Event Horizon Telescope Collaboration, First M87 Event Horizon Telescope Results. I. The Shadow of the Supermassive Black Hole", url: "https://arxiv.org/abs/1906.11238" }
+  - { label: "Gran Telescopio Canarias, the telescope", url: "https://www.gtc.iac.es/gtc/gtc.php" }
+  - { label: "Nan and others, The five-hundred-meter aperture spherical radio telescope (FAST) project (arXiv, 2011)", url: "https://arxiv.org/abs/1105.3794" }
+  - { label: "Space.com, Yerkes Observatory: home of the largest refracting telescope", url: "https://www.space.com/26858-yerkes-observatory.html" }
 questions:
   - kind: recall
     q: "Why has every large telescope since 1668 used a mirror, not a lens?"
@@ -67,7 +71,7 @@ Infrared brings one more problem. Anything warm glows in infrared, including a t
 
 **From the eye to the chip.** Until the 1800s the only detector was the eye, which keeps no record and cannot add up light. Photographic plates could, but they caught only a few per cent of the light that fell on them. The electronic chips used since the 1980s catch most of it. Swapping plates for chips did as much for old telescopes as doubling their width would have done.
 
-**A telescope the size of the Earth.** The picture of the black hole's shadow was made at a wavelength of 1.3 mm, with dishes up to about 10,700 km apart. The same sum gives a finest detail of about 25 millionths of a second of arc. That is enough to make out something 5 cm across on the Moon (a sum).
+**A telescope the size of the Earth.** The picture of the black hole's shadow was made at a wavelength of 1.3 mm, with dishes up to about 10,700 km apart. Dividing the wavelength by that distance gives a finest detail of about 25 millionths of a second of arc. That is enough to make out something 5 cm across on the Moon (a sum).
 
 **Common mistakes.**
 

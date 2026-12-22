@@ -5,6 +5,7 @@ sources:
   - { label: "NASA, Mars facts", url: "https://science.nasa.gov/mars/facts/" }
   - { label: "NASA, Moon facts", url: "https://science.nasa.gov/moon/facts/" }
   - { label: "NOAA Global Monitoring Laboratory, trends in atmospheric carbon dioxide", url: "https://gml.noaa.gov/ccgg/trends/" }
+  - { label: "NOAA Climate.gov, Atmospheric carbon dioxide", url: "https://www.climate.gov/news-features/understanding-climate/climate-change-atmospheric-carbon-dioxide" }
 questions:
   - kind: recall
     q: "By about how many degrees does the greenhouse effect warm the Earth?"

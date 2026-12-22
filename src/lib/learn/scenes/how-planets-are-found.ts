@@ -14,19 +14,19 @@ const PIC = 'A real picture, in infrared: the brown dwarf 2M1207 and, in red, it
 export const lens = photoScene({ src: '/img/learn/2m1207-planet-vlt.jpg', caption: PIC, say: ['', ''], hero: true, zoom: [0.9, 1], focus: [0.5, 0.5], tag: 'Infrared picture' });
 
 // ---- 1. the count
-const COUNT: [string, number][] = [['Dimming', 4797], ['Wobble', 1205], ['Bent light', 292], ['A picture', 98], ['Other ways', 72]];
+const COUNT: [string, number][] = [['Dimming', 4803], ['Wobble', 1207], ['Bent light', 296], ['A picture', 99], ['Other ways', 83]];
 const count: Scene = {
-  caption: 'Every planet known round another star, sorted by how it was found. Counted in NASA’s Exoplanet Archive on 11 November 2026: 6,464 in all. The bars are to scale.',
+  caption: 'Every planet known round another star, sorted by how it was found. Counted in NASA’s Exoplanet Archive on 22 December 2026: 6,488 in all. The bars are to scale.',
   stillAt: 4,
   draw({ ctx, w, h, t, say }) {
     const x0 = w > 560 ? w * 0.26 : 96, x1 = w - 64, top = h * 0.08, row = (h * 0.62) / COUNT.length, k = ease(clamp(t / 2.5, 0, 1));
     COUNT.forEach(([name, n], i) => {
-      const y = top + i * row, len = ((x1 - x0) * n * k) / 4797;
+      const y = top + i * row, len = ((x1 - x0) * n * k) / 4803;
       ctx.fillStyle = i === 0 ? ACCENT : 'rgba(236,231,220,.55)'; ctx.fillRect(x0, y + row * 0.2, Math.max(1.5, len), row * 0.5);
       label(ctx, name, x0 - 10, y + row * 0.52, { align: 'right' });
       label(ctx, nf(Math.round(n * k)), x0 + Math.max(1.5, len) + 8, y + row * 0.52, { align: 'left', colour: i === 0 ? ACCENT : SOFT });
     });
-    say('6,464 planets, and almost none of them seen', 'Three in every four were found by a star dimming');
+    say('6,488 planets, and almost none of them seen', 'Three in every four were found by a star dimming');
   },
 };
 

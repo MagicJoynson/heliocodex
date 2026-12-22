@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "IceCube Neutrino Observatory, The detector", url: "https://icecube.wisc.edu/science/icecube/" }
   - { label: "IceCube, Neutrinos point to long-sought cosmic ray accelerator (2018)", url: "https://icecube.wisc.edu/news/press-releases/2018/07/icecube-neutrinos-point-to-long-sought-cosmic-ray-accelerator/" }
@@ -7,6 +8,7 @@ sources:
   - { label: "Bird and others 1995, Detection of a cosmic ray with measured energy well beyond the expected cutoff", url: "https://arxiv.org/abs/astro-ph/9410067" }
   - { label: "University of Utah, Solving the mystery of the OMG particle (2023)", url: "https://www.physics.utah.edu/news/solving-the-mystery-of-the-omg-particle/" }
   - { label: "Abbott et al. 2017, The Astrophysical Journal Letters 848, L12", url: "https://doi.org/10.3847/2041-8213/aa91c9" }
+  - { label: "Pierre Auger Collaboration, The Pierre Auger Cosmic Ray Observatory (arXiv, 2015)", url: "https://arxiv.org/abs/1502.01323" }
 questions:
   - kind: recall
     q: "Why does IceCube look down through the Earth as well as up?"
@@ -34,7 +36,7 @@ questions:
 
 **What cosmic rays are.** About 90 in every 100 are the centres of hydrogen atoms, about 9 are helium, and the last 1 is everything heavier. Most are thought to be flung out by the blast waves of exploded stars. Because they carry an electric charge, the magnetic fields of the galaxy, the Sun and the Earth bend their paths and scramble where they seem to come from.
 
-**The 1991 particle.** On the night of 15 October 1991 a detector in Utah called the Fly's Eye recorded the shower from a single particle carrying 51 joules. That is the energy of a tennis ball of 58 grams moving at about 150 km an hour (worked out here), packed into one centre of an atom. It is still the most energetic cosmic ray ever recorded, and nobody knows what threw it. The largest detector built to look for more is in Argentina: about 1,600 tanks of water spread over 3,000 square kilometres.
+**The 1991 particle.** On the night of 15 October 1991 a detector in Utah called the Fly's Eye recorded the shower from a single particle carrying 51 joules. That is the energy of a tennis ball of 58 grams moving at about 150 km an hour (worked out here), packed into one centre of an atom. It is still the most energetic cosmic ray ever recorded, and nobody knows what threw it. The largest detector built to look for more is in Argentina: 1,660 tanks of water spread over 3,000 square kilometres.
 
 **More than one at once.** The best cases are the ones caught two ways. Neutrinos and light from the 1987 supernova showed that the core of a dying star really does collapse. Ripples and light from the 2017 neutron stars showed where some of the heaviest elements are made. See [Gravitational waves](/learn/gravitational-waves) and [Where the elements come from](/learn/where-the-elements-come-from).
 

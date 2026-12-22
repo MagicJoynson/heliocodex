@@ -1,10 +1,12 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, types of galaxies: active galaxies, Seyferts, quasars and blazars", url: "https://science.nasa.gov/universe/galaxies/types/" }
   - { label: "NASA Imagine the Universe, active galaxies", url: "https://imagine.gsfc.nasa.gov/science/objects/active_galaxies1.html" }
   - { label: "NASA 2024, Hubble takes the closest-ever look at a quasar", url: "https://science.nasa.gov/missions/hubble/nasas-hubble-takes-the-closest-ever-look-at-a-quasar/" }
   - { label: "NASA Imagine the Universe, active galaxies as X-ray and gamma-ray sources", url: "https://imagine.gsfc.nasa.gov/science/objects/active_galaxies2.html" }
   - { label: "US National Science Foundation 2019, astronomers capture first image of a black hole", url: "https://www.nsf.gov/news/astronomers-capture-first-image-black-hole" }
+  - { label: "Urry and Padovani 1995, unified schemes for active galaxies with jets (15 to 20 in 100)", url: "https://arxiv.org/abs/astro-ph/9506063" }
 questions:
   - kind: recall
     q: "What is the torus in an active galaxy?"
@@ -28,7 +30,7 @@ questions:
 | Black hole | Hundreds of thousands to billions of times the mass of the Sun. It gives out no light itself |
 | Accretion disc | Gas and dust spiralling inwards. The black hole's gravity squeezes and heats it until it glows, from infrared through to X-rays |
 | Torus | A clumpy ring of cooler dust round the disc, shaped like a doughnut, which hides the centre from some directions |
-| Jets | In about one active galaxy in ten, a small part of the gas is driven out in two narrow beams at right angles to the disc, at nearly the speed of light |
+| Jets | In some 15 to 20 active galaxies in every hundred, a small part of the gas is driven out in two narrow beams at right angles to the disc, at nearly the speed of light |
 
 <figure class="photo">
   <img src="/img/learn/charts/active-galaxy-engine.svg" alt="A side view of the engine of an active galaxy. A black hole at the centre inside a thin, bright accretion disc, with a wide ring of dust called the torus round it and two narrow jets going straight up and down from the hole." width="800" height="600" loading="lazy" />

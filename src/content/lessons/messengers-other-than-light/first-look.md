@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "IceCube Neutrino Observatory, The detector", url: "https://icecube.wisc.edu/science/icecube/" }
   - { label: "USGS, The IceCube lab in the South Pole (photograph, public domain)", url: "https://www.usgs.gov/media/images/icecube-lab-south-pole" }
@@ -8,6 +9,7 @@ sources:
   - { label: "NASA Imagine the Universe, Cosmic rays", url: "https://imagine.gsfc.nasa.gov/science/toolbox/cosmic_rays1.html" }
   - { label: "Bird and others 1995, Detection of a cosmic ray with measured energy well beyond the expected cutoff", url: "https://arxiv.org/abs/astro-ph/9410067" }
   - { label: "Abbott et al. 2017, The Astrophysical Journal Letters 848, L12", url: "https://doi.org/10.3847/2041-8213/aa91c9" }
+  - { label: "Bahcall, Serenelli and Basu 2005, New solar opacities, abundances, helioseismology, and neutrino fluxes (arXiv)", url: "https://arxiv.org/abs/astro-ph/0412440" }
 questions:
   - kind: recall
     q: "What are the three other messengers besides light?"

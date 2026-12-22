@@ -10,6 +10,15 @@ sources:
   - { label: "Shemmer and others, Near-infrared spectroscopy of high-redshift active galactic nuclei I (ApJ 614, 2004): TON 618 black hole mass", url: "https://arxiv.org/abs/astro-ph/0406559" }
   - { label: "Nobel Prize in Physics 2020: black holes and the centre of our galaxy", url: "https://www.nobelprize.org/prizes/physics/2020/summary/" }
   - { label: "Nobel Prize in Physics 2017: the detection of gravitational waves", url: "https://www.nobelprize.org/prizes/physics/2017/summary/" }
+  - { label: "Event Horizon Telescope Collaboration 2019, the M87 ring is 42 millionths of an arcsecond across", url: "https://arxiv.org/abs/1906.11238" }
+  - { label: "Miller-Jones and others 2021, Cygnus X-1 contains a 21 solar mass black hole (Science 371)", url: "https://arxiv.org/abs/2102.09091" }
+  - { label: "Pounds 2014, the X-ray discovery of Cygnus X-1", url: "https://arxiv.org/abs/1307.6136" }
+  - { label: "El-Badry and others 2023, Gaia BH1, the nearest known black hole", url: "https://arxiv.org/abs/2209.06833" }
+  - { label: "NASA Goddard, Neutron stars", url: "https://imagine.gsfc.nasa.gov/science/objects/neutron_stars1.html" }
+  - { label: "GRAVITY Collaboration 2022, the mass at the centre of the galaxy", url: "https://arxiv.org/abs/2112.07478" }
+  - { label: "Mehrgan and others 2019, the black hole in Holm 15A", url: "https://arxiv.org/abs/1907.10608" }
+  - { label: "LIGO and Virgo 2016, gravitational waves from two merging black holes", url: "https://arxiv.org/abs/1602.03837" }
+  - { label: "LIGO, news: the signals detected to date", url: "https://ligo.caltech.edu/news" }
 questions:
   - kind: recall
     q: "How wide would the Earth be if it were crushed into a black hole?"
@@ -78,7 +87,7 @@ A black hole this heavy changes its whole galaxy. Not everything that comes clos
 
 *By its pull on a neighbour.* Stars near the centre of our galaxy have been tracked for almost thirty years. One, called S2, goes round an empty-looking point every 16 years, reaching 7,650 km/s at its closest. Kepler's laws give the mass of what it orbits: 4.3 million Suns, in a space smaller than our Solar System. Only a black hole fits.
 
-*By the glow of gas falling in.* Gas pulled from a neighbouring star cannot fall straight in. It spirals inwards in a flat accretion disc, and friction heats it to millions of °C, hot enough to shine in X-rays. The first black hole found this way, in the 1960s and 70s, was Cygnus X-1: an unseen object of about 21 Suns circling a blue giant star every 5.6 days.
+*By the glow of gas falling in.* Gas pulled from a neighbouring star cannot fall straight in. It spirals inwards in a flat accretion disc, and friction heats it to millions of °C, hot enough to shine in X-rays. The first black hole found this way, in the 1960s and 70s, was Cygnus X-1: an unseen object of about 21 Suns circling a blue supergiant star every 5.6 days.
 
 *By the ripples when two collide.* On 14 September 2015 two detectors in the United States, 3,000 km apart, each felt their 4 km arms change length by far less than the width of a proton. The cause was a gravitational wave from two black holes, of about 36 and 29 Suns, that had merged 1.3 billion light years away. The single hole they made had about 62 Suns of mass. The missing 3 Suns' worth had been turned into energy and carried off as ripples in space, in a fifth of a second. Hundreds of mergers have been recorded since.
 

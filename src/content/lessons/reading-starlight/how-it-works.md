@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, Visible light", url: "https://science.nasa.gov/ems/09_visiblelight/" }
   - { label: "Nobel Prize in Physics 2019 (a planet round a Sun-like star)", url: "https://www.nobelprize.org/prizes/physics/2019/summary/" }
@@ -7,6 +8,13 @@ sources:
   - { label: "Astronomical Society of the Pacific, Bowen, The Origin of the Chief Nebular Lines (1927)", url: "https://articles.adsabs.harvard.edu/pdf/1927PASP...39..295B" }
   - { label: "Annalen der Physik, Kirchhoff, Ueber die Fraunhofer'schen Linien (1860)", url: "https://zenodo.org/record/1423666" }
   - { label: "Bavarian Academy of Sciences, Fraunhofer, Bestimmung des Brechungs- und Farbenzerstreuungs-Vermögens (Ostwald's Klassiker ed.)", url: "https://archive.org/details/bub_gb_FNgEAAAAYAAJ" }
+  - { label: "Butler and others, Catalog of nearby exoplanets (2006): 51 Pegasi (arXiv)", url: "https://arxiv.org/abs/astro-ph/0607493" }
+  - { label: "NASA Exoplanet Archive, planets found by radial velocity (counted 22 December 2026)", url: "https://exoplanetarchive.ipac.caltech.edu/" }
+  - { label: "American Institute of Physics, Comte's bad prediction", url: "https://history.aip.org/exhibits/cosmology/tools/tools-comte.htm" }
+  - { label: "DeVorkin, C.H. Payne, H.N. Russell and standards of evidence in early stellar spectroscopy (J. Astronomical History and Heritage, 2010)", url: "https://adsabs.harvard.edu/pdf/2010JAHH...13..139D" }
+  - { label: "Asplund and others, The chemical composition of the Sun (2009)", url: "https://arxiv.org/abs/0909.0948" }
+  - { label: "Nobel Prize, Niels Bohr: facts", url: "https://www.nobelprize.org/prizes/physics/1922/bohr/facts/" }
+  - { label: "NASA, Webb detects carbon dioxide in an exoplanet atmosphere (2022)", url: "https://science.nasa.gov/missions/webb/nasas-webb-detects-carbon-dioxide-in-exoplanet-atmosphere/" }
 questions:
   - kind: recall
     q: "What did Cecilia Payne work out in 1925?"
@@ -42,7 +50,7 @@ In 1925 Cecilia Payne worked out from the strengths of the lines that stars are 
 
 **Motion.** When a source of waves moves towards you the waves are squeezed, and when it moves away they are stretched. You hear this as a siren drops in pitch on passing. With light, the whole pattern of lines shifts towards the blue end for something approaching and towards the red end for something receding. The size of the shift gives the speed.
 
-This is how the first planet round a Sun-like star was found, in 1995. Michel Mayor and Didier Queloz saw the lines of the star 51 Pegasi slide to and fro every 4.2 days, as an unseen planet tugged it back and forth at about 50 m a second. More than a thousand planets have been found the same way since. The method is delicate: the Earth moves the Sun by only 9 cm a second.
+This is how the first planet round a Sun-like star was found, in 1995. Michel Mayor and Didier Queloz saw the lines of the star 51 Pegasi slide to and fro every 4.2 days, as an unseen planet tugged it back and forth at about 56 m a second. More than a thousand planets have been found the same way since. The method is delicate: the Earth moves the Sun by only 9 cm a second.
 
 On the largest scale, the light of nearly every galaxy is shifted towards the red, and more so the further away the galaxy is. That discovery, in the 1920s, was the first sign that the universe is expanding.
 
@@ -57,7 +65,7 @@ On the largest scale, the light of nearly every galaxy is shifted towards the re
 
 A hot, dense body gives a smooth band. A thin, hot gas gives bright lines. A cooler gas in front of a hot body gives dark lines. Which of the three a telescope sees says at once what kind of thing it is looking at. On 29 August 1864 the English astronomer William Huggins turned a spectroscope on a small, glowing cloud called the Cat's Eye Nebula. He saw a few bright lines and nothing else. The cloud was glowing gas. Until then nobody had known whether such clouds were gas or distant swarms of stars.
 
-**A worked example.** The size of a shift, as a fraction of the wavelength, is the speed divided by the speed of light, which is 299,792 km a second. Hydrogen's red line is at 656.28 nanometres. For a star moving away at 30 km a second, the line moves by 656.28 × 30 ÷ 299,792, which is 0.066 of a nanometre: one part in ten thousand, easy to measure. The 50 metres a second of 51 Pegasi is a shift of one part in six million. The 9 centimetres a second that the Earth gives the Sun is three parts in ten billion (all three are sums). That is why finding an Earth round a star like the Sun this way is still beyond the best instruments.
+**A worked example.** The size of a shift, as a fraction of the wavelength, is the speed divided by the speed of light, which is 299,792 km a second. Hydrogen's red line is at 656.28 nanometres. For a star moving away at 30 km a second, the line moves by 656.28 × 30 ÷ 299,792, which is 0.066 of a nanometre: one part in ten thousand, easy to measure. The 56 metres a second of 51 Pegasi is a shift of one part in five million. The 9 centimetres a second that the Earth gives the Sun is three parts in ten billion (all three are sums). That is why finding an Earth round a star like the Sun this way is still beyond the best instruments.
 
 **Lines that fooled everyone.** Huggins's nebula had bright green lines that matched no element known on the Earth. For sixty years they were put down to a new element, named nebulium. In 1927 the American physicist Ira Bowen showed that they come from oxygen that has lost two electrons, in gas so thin that its atoms can sit undisturbed for long enough to give out light that they never get the chance to give out in a laboratory. Helium was a new element and nebulium was not. An unknown line is a question, and sometimes the answer is a known atom in an unfamiliar state.
 

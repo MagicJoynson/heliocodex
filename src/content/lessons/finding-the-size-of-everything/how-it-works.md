@@ -21,6 +21,7 @@ sources:
   - { label: "Hubble, Cepheids in Spiral Nebulae, The Observatory 48 (1925)", url: "https://articles.adsabs.harvard.edu/pdf/1925Obs....48..139H" }
   - { label: "NASA Science, NASA's Hubble Traces Hidden History of Andromeda Galaxy", url: "https://science.nasa.gov/missions/hubble/nasas-hubble-traces-hidden-history-of-andromeda-galaxy/" }
   - { label: "NASA Science, Hubble views the star that changed the universe (V1 in Andromeda)", url: "https://science.nasa.gov/missions/hubble/hubble-views-the-star-that-changed-the-universe/" }
+  - { label: "Elizalde, on how Hubble’s result was announced, arXiv", url: "https://arxiv.org/abs/1801.09550" }
 questions:
   - kind: recall
     q: "What did Bessel measure for 61 Cygni?"
@@ -39,7 +40,7 @@ questions:
 
 **Why Venus?** Edmond Halley proposed the method in 1691 and worked it out fully in 1716. Seen from two places far apart on the Earth, Venus crosses the Sun along slightly different lines and takes a slightly different time over it. From that difference and the distance between the two places, the distance of the Sun follows. Halley knew he would not live to see it tried. Venus crosses the Sun twice, eight years apart, and then not again for more than a century.
 
-**The expeditions.** In 1761 observers went to Siberia, Newfoundland, Madagascar and the Cape of Good Hope. In 1769 Cook watched from Tahiti, at a place still called Point Venus. A French party travelled to Baja California in Mexico, and of its 28 members only 9 came home alive. Joseph Lalande combined the results in 1771 to get 153 million km, give or take a million. The true average distance is 149.6 million km. The timings were spoiled a little by an effect that makes the black edge of Venus seem to cling to the edge of the Sun.
+**The expeditions.** In 1761 observers went to Siberia, Newfoundland, Madagascar and the Cape of Good Hope. In 1769 Cook watched from Tahiti, at a place still called Point Venus. A French party travelled to Baja California in Mexico, where an epidemic killed most of them, their leader included. Joseph Lalande combined the results in 1771 to get 153 million km, give or take a million. The true average distance is 149.6 million km. The timings were spoiled a little by an effect that makes the black edge of Venus seem to cling to the edge of the Sun.
 
 **The shift of a star.** Bessel chose a star called 61 Cygni. It was known to drift across the sky faster than almost any other, which suggested it was close. The shift he measured was 0.31 of a second of arc. That is the width of a penny seen from 13 km away. Worked out here. Modern measurements from space put the star 11.4 light years away, so Bessel was within a tenth. Two other astronomers measured the shifts of the stars Vega and Alpha Centauri in the same year.
 
@@ -47,7 +48,7 @@ questions:
 
 **The argument of 1920.** On 26 April 1920 two astronomers put the two sides in Washington. Harlow Shapley held that the Milky Way was vast, about 300,000 light years across, and was everything there is. Heber Curtis held that it was ten times smaller and that the spirals were other "island universes". Each was partly right. Curtis was right about the spirals. Shapley was right that the Sun is far from the middle of the Milky Way, whose true size lies between their two figures.
 
-**Hubble's star.** Hubble used the telescope on Mount Wilson in California, whose mirror was 100 inches, or 2.5 metres, across, then the largest in the world. His result was reported in the New York Times on 23 November 1924 and read to a meeting of astronomers on 1 January 1925. His distances were too small, some by as much as seven times, mainly because there turned out to be two kinds of beating star with different rules. The correction made the universe bigger again.
+**Hubble's star.** Hubble used the telescope on Mount Wilson in California, whose mirror was 100 inches, or 2.5 metres, across, then the largest in the world. His result was reported in the New York Times on 23 November 1924 and read to a meeting of astronomers on 1 January 1925. His distance for Andromeda was about 900,000 light years, well under half the true figure, mainly because there turned out to be two kinds of beating star with different rules. The correction made the universe bigger again.
 
 <figure class="photo">
   <img src="/img/learn/henrietta-leavitt-1898.jpg" alt="An old black and white portrait of a woman with dark hair pinned up, wearing a dark dress with a wide lace collar." width="900" height="1195" loading="lazy" />

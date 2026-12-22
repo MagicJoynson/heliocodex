@@ -5,6 +5,7 @@ sources:
   - { label: "Sky & Telescope, Why we can see in the dark", url: "https://skyandtelescope.org/astronomy-blogs/why-we-can-see-in-the-dark/" }
   - { label: "ESO, The Milky Way panorama", url: "https://www.eso.org/public/images/eso0932a/" }
   - { label: "NASA, Black Marble: Africa, Europe and the Middle East at night", url: "https://images.nasa.gov/details/GSFC_20171208_Archive_e001591" }
+  - { label: "BBC Sky at Night Magazine, the Bortle scale", url: "https://www.skyatnightmagazine.com/advice/bortle-scale" }
 questions:
   - kind: recall
     q: "Why does a red torch spoil your night vision less than a white one?"

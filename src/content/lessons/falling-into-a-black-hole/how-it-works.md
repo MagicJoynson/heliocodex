@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, New NASA black hole visualization takes viewers beyond the brink (6 May 2024)", url: "https://science.nasa.gov/supermassive-black-holes/new-nasa-black-hole-visualization-takes-viewers-beyond-the-brink/" }
   - { label: "NASA Scientific Visualization Studio, Black hole accretion disk visualization (2019)", url: "https://svs.gsfc.nasa.gov/13326" }

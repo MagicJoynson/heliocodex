@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, Hubble views the star that changed the universe", url: "https://science.nasa.gov/missions/hubble/hubble-views-the-star-that-changed-the-universe/" }
   - { label: "NASA Imagine the Universe, how distances in the galaxy are worked out", url: "https://imagine.gsfc.nasa.gov/features/cosmic/milkyway_info.html" }

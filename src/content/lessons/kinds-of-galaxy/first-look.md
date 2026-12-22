@@ -1,7 +1,11 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, Galaxies", url: "https://science.nasa.gov/universe/galaxies/" }
   - { label: "NASA, Types of galaxy", url: "https://science.nasa.gov/universe/galaxies/types/" }
+  - { label: "Lauer and others 2021, New Horizons measures the light of all galaxies", url: "https://arxiv.org/abs/2011.03052" }
+  - { label: "Conselice and others 2016, the number of galaxies", url: "https://arxiv.org/abs/1607.03909" }
+  - { label: "NASA Imagine the Universe, the Local Group", url: "https://imagine.gsfc.nasa.gov/features/cosmic/local_group_info.html" }
 questions:
   - kind: recall
     q: "What are the three main shapes of galaxy?"

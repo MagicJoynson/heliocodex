@@ -7,6 +7,11 @@ sources:
   - { label: "NASA, Voyager 1", url: "https://science.nasa.gov/mission/voyager/voyager-1/" }
   - { label: "NASA, Mars Reconnaissance Orbiter", url: "https://science.nasa.gov/mission/mars-reconnaissance-orbiter/" }
   - { label: "NASA, Mars Climate Orbiter Mishap Investigation Board Phase I Report", url: "https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf" }
+  - { label: "Orloff, Apollo by the Numbers: Saturn V weights (NASA SP-4029)", url: "https://www.nasa.gov/wp-content/uploads/2023/04/sp-4029.pdf" }
+  - { label: "ESA, Konstantin Tsiolkovsky", url: "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Exploration/Konstantin_Tsiolkovsky" }
+  - { label: "East Tennessee State University, ideas of space flight from the early 20th century", url: "https://faculty.etsu.edu/gardnerr/sputnik/engineers.htm" }
+  - { label: "NASA, Voyager fact sheet", url: "https://science.nasa.gov/mission/voyager/fact-sheet/" }
+  - { label: "NASA JPL, Perseverance entry, descent and landing (PIA24285)", url: "https://photojournal.jpl.nasa.gov/catalog/PIA24285" }
 questions:
   - kind: recall
     q: "How does the speed needed to escape a world compare with the speed needed to orbit it?"

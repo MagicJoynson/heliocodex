@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, Black holes", url: "https://science.nasa.gov/universe/black-holes/" }
   - { label: "NASA, Anatomy of a black hole", url: "https://science.nasa.gov/universe/black-holes/anatomy/" }

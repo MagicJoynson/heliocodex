@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "Hurley and others, An exceptionally bright flare from SGR 1806-20 (Nature, 2005): spike energy at 15 kpc", url: "https://arxiv.org/abs/astro-ph/0502329" }
   - { label: "Duncan and Thompson, Formation of very strongly magnetized neutron stars: implications for gamma-ray bursts (ApJ Letters 392, 1992)", url: "https://adsabs.harvard.edu/pdf/1992ApJ...392L...9D" }
@@ -25,6 +26,13 @@ sources:
   - { label: "Blanchard and others, JWST observations of the extraordinary GRB 221009A reveal an ordinary supernova", url: "https://arxiv.org/abs/2308.14197" }
   - { label: "NASA Scientific Visualization Studio, NASA missions detect record-breaking burst", url: "https://svs.gsfc.nasa.gov/14227" }
   - { label: "CHIME/FRB Collaboration, A bright millisecond-duration radio burst from a Galactic magnetar", url: "https://arxiv.org/abs/2005.10324" }
+  - { label: "NASA Science, Gamma rays", url: "https://science.nasa.gov/ems/12_gammarays/" }
+  - { label: "Kouveliotou, Duncan and Thompson, Magnetars (Scientific American, 2003)", url: "https://solomon.as.utexas.edu/sciam.pdf" }
+  - { label: "Lorimer and others 2007, the first fast radio burst", url: "https://arxiv.org/abs/0709.4301" }
+  - { label: "Lesage and others 2023, Fermi GBM observations of GRB 221009A", url: "https://arxiv.org/abs/2303.14172" }
+  - { label: "Voshchepynets and others 2023, GRB 221009A recorded across the Solar System, at Mars too", url: "https://arxiv.org/abs/2309.05856" }
+  - { label: "Reichart 1997, the redshift of GRB 970508", url: "https://arxiv.org/abs/astro-ph/9712100" }
+  - { label: "Finke and Razzaque 2024, is GRB 221009A really a once in 10,000 year event?", url: "https://arxiv.org/abs/2407.15940" }
 questions:
   - kind: recall
     q: "What is a starquake on a magnetar?"
@@ -47,6 +55,6 @@ A field that strong puts the star's hard crust under enormous strain. Now and th
 
 There are bigger flashes yet. In 1967 American satellites built to watch for secret nuclear bomb tests picked up bursts of gamma rays coming from space. NASA's Fermi satellite alone catches about 240 a year. Each comes from a far galaxy and, for a few seconds, can outshine everything else in the sky in gamma rays. Most are the death of a very heavy star whose centre falls in to make a black hole. Two thin jets punch out through the star at nearly the speed of light, and a burst is seen only if one jet points at us.
 
-The brightest ever recorded reached the Earth on 9 October 2022. Astronomers call it the BOAT, for brightest of all time. It came from 2.4 billion light years away and still disturbed the top of the Earth's air about as much as a small flare on the Sun. Its X-rays lit up sheets of dust in our own galaxy as rings. A burst that bright and that close may come only once in ten thousand years.
+The brightest ever recorded reached the Earth on 9 October 2022. Astronomers call it the BOAT, for brightest of all time. It came from about 2 billion light years away and still disturbed the top of the Earth's air about as much as a small flare on the Sun. Its X-rays lit up sheets of dust in our own galaxy as rings. A burst that bright and that close may come only once in ten thousand years.
 
 Some bursts last under two seconds and have a different cause: two neutron stars spiralling together and colliding. In August 2017 one of these was caught twice, first as a ripple in space itself and 1.7 seconds later as a flash of gamma rays. The glow that followed showed newly made heavy elements, gold among them. No burst has ever been seen to go off in our own galaxy. A magnetar in our galaxy, SGR 1935+2154, sent out a pair of bright radio bursts on 28 April 2020. Astronomers think this may link magnetars to fast radio bursts, brief flashes from far galaxies whose cause is still being worked out.

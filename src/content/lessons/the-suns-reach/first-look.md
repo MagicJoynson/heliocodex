@@ -6,6 +6,11 @@ sources:
   - { label: "NASA Goddard, Heliosphere (history of the solar wind: Biermann, Parker, Mariner 2)", url: "https://science.gsfc.nasa.gov/attic/sunearthday.nasa.gov/2006/locations/heliosphere.php" }
   - { label: "NASA JPL, Mariner 2", url: "https://www.jpl.nasa.gov/missions/mariner-2/" }
   - { label: "NASA, NASA's Voyager 1 Makes History, Reaching One Light-Day From Earth", url: "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/" }
+  - { label: "NASA Genesis, the solar wind", url: "https://solarsystem.nasa.gov/genesismission/gm2/science/solarmax_modules/solarwind.htm" }
+  - { label: "NASA image PIA21736, Voyager 2 on 23 March 1977", url: "https://images.nasa.gov/details/PIA21736" }
+  - { label: "NASA image iss073e0247726, aurora over the Indian Ocean", url: "https://images.nasa.gov/details/iss073e0247726" }
+  - { label: "ESO, Comet Hale-Bopp on 14 March 1997", url: "https://www.eso.org/public/images/phot-mar14-hbs-2/" }
+  - { label: "NASA, Voyager spacecraft", url: "https://science.nasa.gov/mission/voyager/spacecraft/" }
 questions:
   - kind: recall
     q: "What makes a comet’s gas tail point straight away from the Sun?"

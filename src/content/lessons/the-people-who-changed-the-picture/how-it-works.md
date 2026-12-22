@@ -21,6 +21,8 @@ sources:
   - { label: "NASA NSSDC planetary fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" }
   - { label: "Planck Collaboration, Planck 2018 results VI: cosmological parameters", url: "https://arxiv.org/abs/1807.06209" }
   - { label: "Vera C. Rubin Observatory, First Look (23 June 2025)", url: "https://rubinobservatory.org/news/rubin-first-look" }
+  - { label: "SLAC, first imagery from the Vera C. Rubin Observatory", url: "https://www6.slac.stanford.edu/news/2025-06-23-ever-changing-universe-revealed-first-imagery-nsf-doe-vera-c-rubin-observatory" }
+  - { label: "Rubin and Ford, Rotation of the Andromeda Nebula, 1970", url: "https://articles.adsabs.harvard.edu/pdf/1970ApJ...159..379R" }
 questions:
   - kind: recall
     q: "What did the shape of the speeds in Rubin and Ford’s galaxy measurements show?"

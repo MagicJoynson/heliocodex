@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, Tour of the electromagnetic spectrum", url: "https://science.nasa.gov/ems/" }
   - { label: "NASA, Introduction to the electromagnetic spectrum", url: "https://science.nasa.gov/ems/01_intro/" }
@@ -11,6 +12,12 @@ sources:
   - { label: "Giacconi, The Dawn of X-ray Astronomy (Nobel Lecture, 2002)", url: "https://www.nobelprize.org/uploads/2018/06/giacconi-lecture.pdf" }
   - { label: "NASA, A Brief History of the Discovery of Cosmic Gamma-Ray Bursts", url: "https://science.nasa.gov/apod/a-brief-history-of-the-discovery-of-cosmic-gamma-ray-bursts" }
   - { label: "NASA, Gamma-ray Bursts: Harvesting Knowledge From the Universe's Most Powerful Explosions", url: "https://science.nasa.gov/universe/gamma-ray-bursts-harvesting-knowledge-from-the-universes-most-powerful-explosions/" }
+  - { label: "NASA, Infrared waves", url: "https://science.nasa.gov/ems/07_infraredwaves/" }
+  - { label: "NASA, Ultraviolet waves", url: "https://science.nasa.gov/ems/10_ultravioletwaves/" }
+  - { label: "NASA, Radio waves", url: "https://science.nasa.gov/ems/05_radiowaves/" }
+  - { label: "NASA, X-rays", url: "https://science.nasa.gov/ems/11_xrays/" }
+  - { label: "NASA, Anatomy of an electromagnetic wave", url: "https://science.nasa.gov/ems/02_anatomy/" }
+  - { label: "NOAA Science On a Sphere, Climatebits: solar radiation", url: "https://sos.noaa.gov/catalog/datasets/climatebits-solar-radiation/" }
 questions:
   - kind: recall
     q: "What did Herschel find in 1800 by putting thermometers across a spread-out sunbeam?"
@@ -40,7 +47,7 @@ The part of the radio range with the shortest waves is often given its own name,
 
 **How they were found.** In 1800 William Herschel spread sunlight into its colours with a prism and laid thermometers across them. The one he had put just beyond the red, where there seemed to be no light at all, warmed up the most. He had found infrared. Ultraviolet was found the next year. In the 1860s James Clerk Maxwell worked out that light is an electric and magnetic wave and that waves of other lengths ought to exist. Radio waves were made in a laboratory in the 1880s and X-rays were discovered in 1895.
 
-**Hot things glow.** Anything warm gives out light, and the hotter it is the shorter the waves it mostly gives out. Your body, at 37 °C, glows in infrared. The Sun, at about 5,500 °C at its surface, shines mostly in visible light, and it is no accident that our eyes work in exactly that range. Gas at a million °C glows in X-rays. So choosing a kind of light is a way of choosing what temperature of thing to look for.
+**Hot things glow.** Anything warm gives out light, and the hotter it is the shorter the waves it mostly gives out. Your body, at 37 °C, glows in infrared. The Sun, at about 5,500 °C at its surface, shines most strongly in visible light, and it is no accident that our eyes work in exactly that range. Gas at a million °C glows in X-rays. So choosing a kind of light is a way of choosing what temperature of thing to look for.
 
 **Why telescopes go to space.** The Earth's air blocks most of the spectrum. That is good for us: it stops the X-rays and most of the ultraviolet that would harm living things. Only visible light, a little of the infrared and much of the radio range get through to the ground. For everything else a telescope has to be above the air.
 
@@ -71,7 +78,7 @@ The dial on a radio is marked in the number of waves a second, counted in millio
 - *X-rays.* In 1962 a small rocket carried a detector above the air for a few minutes. It was meant to look for X-rays from the Moon. It found a source in the constellation Scorpius far brighter in X-rays than anything expected: gas falling onto a neutron star.
 - *Gamma rays.* On 2 July 1967 American satellites built to watch for secret nuclear tests recorded a flash of gamma rays that came from deep space. Such bursts turned out to be the most powerful explosions known. The finding was not published until 1973.
 
-**Light can change its kind on the way.** As the universe expands, light crossing it is stretched. Light from the first galaxies set out as ultraviolet and visible light and has been stretched about fifteen times since. Ultraviolet that left at 0.00012 mm arrives at 0.0018 mm, well into the infrared (a sum). That is the main reason the Webb telescope was built to see infrared. The glow of the early universe has been stretched over a thousand times, from visible light to microwaves.
+**Light can change its kind on the way.** As the universe expands, light crossing it is stretched. Light from the first galaxies set out as ultraviolet and visible light and has been stretched about fifteen times since. Ultraviolet that left at 0.00012 mm arrives at 0.0018 mm, well into the infrared (a sum). That is the main reason the Webb telescope was built to see infrared. The glow of the early universe has been stretched over a thousand times, from visible and infrared light to microwaves.
 
 **Common mistakes.**
 

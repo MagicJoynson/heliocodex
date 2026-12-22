@@ -2,6 +2,8 @@
 sources:
   - { label: "NASA, Basics of Space Flight: trajectories", url: "https://science.nasa.gov/learn/basics-of-space-flight/chapter4-1/" }
   - { label: "NASA, Voyager", url: "https://science.nasa.gov/mission/voyager/" }
+  - { label: "NASA, Earth's atmosphere: a multi-layered cake", url: "https://science.nasa.gov/earth/earth-atmosphere/earths-atmosphere-a-multi-layered-cake/" }
+  - { label: "NASA, New Horizons", url: "https://science.nasa.gov/mission/new-horizons/" }
 questions:
   - kind: recall
     q: "About how fast must a spacecraft travel to keep circling the Earth?"

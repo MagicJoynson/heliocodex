@@ -1,7 +1,9 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "The Nobel Prize in Physics 2017, press release", url: "https://www.nobelprize.org/prizes/physics/2017/press-release/" }
   - { label: "The Nobel Prize in Physics 2017, popular science background", url: "https://www.nobelprize.org/uploads/2018/06/popular-physicsprize2017.pdf" }
+  - { label: "Nobel Prize in Physics 1993, press release: the binary pulsar", url: "https://www.nobelprize.org/prizes/physics/1993/press-release/" }
 questions:
   - kind: recall
     q: "What made the first gravitational wave ever caught, on 14 September 2015?"
@@ -41,7 +43,7 @@ Gravitational waves are always created when a mass accelerates. A pair of black 
 
 Catching them took one of the largest experiments ever built. LIGO, the Laser Interferometer Gravitational-Wave Observatory, is a collaboration of over a thousand researchers from more than twenty countries. It uses a pair of gigantic laser instruments to measure a change thousands of times smaller than an atomic nucleus as the wave passes the Earth. In the mid-1970s Rainer Weiss had already analysed what would disturb such measurements, and had designed a laser detector that could overcome the noise. Together with Kip Thorne, who was just as sure that the waves could be found, and Barry Barish, who brought the project to completion, he shared the 2017 Nobel Prize in Physics. The idea was almost fifty years old, and the main effort took four decades.
 
-Einstein was not alone in doubting it. His contemporary Arthur Eddington said the waves appeared to propagate at the speed of thought. Calculations in the late 1950s showed that the waves should carry energy, and indirect evidence came in the 1970s, when Joseph Taylor and Russell Hulse observed a double pulsar: two extremely dense stars that circle each other faster and faster, losing just the amount of energy that the theory of waves predicts. They shared the 1993 Nobel Prize in Physics. Direct detection is much harder. The Nobel committee compares it to measuring the distance to a star ten light years away to a precision equal to the width of a hair.
+Einstein was not alone in doubting it. His contemporary Arthur Eddington said the waves appeared to propagate at the speed of thought. Calculations in the late 1950s showed that the waves should carry energy, and indirect evidence came in the 1970s, when Joseph Taylor and Russell Hulse observed a pulsar and another extremely dense star that circle each other faster and faster, losing just the amount of energy that the theory of waves predicts. They shared the 1993 Nobel Prize in Physics. Direct detection is much harder. The Nobel committee compares it to measuring the distance to a star ten light years away to a precision equal to the width of a hair.
 
 The first wave had more to teach. Its source was the first sign that black holes of 30 to 60 times the mass of the Sun exist, and that they can merge. For a moment the gravitational radiation from the pair was many times stronger than the combined light of all the stars in the visible universe. The wave's frequency, the committee adds, is the same as sounds we can hear, though it is not a sound.
 

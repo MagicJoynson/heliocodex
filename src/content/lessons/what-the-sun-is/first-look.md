@@ -1,6 +1,7 @@
 ---
 lastChecked: 2026-12-22
 sources:
+  - { label: "NASA Science, types of stars: red dwarfs are about three quarters of the Milky Way's stars, each a fraction of the Sun's size and mass", url: "https://science.nasa.gov/universe/stars/types/" }
   - { label: "NASA, Sun facts", url: "https://science.nasa.gov/sun/facts/" }
   - { label: "NASA NSSDC Sun fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
   - { label: "NASA, Parker Solar Probe", url: "https://science.nasa.gov/mission/parker-solar-probe/" }
@@ -51,4 +52,4 @@ It shines because of what goes on in the middle. There the gas is so hot and so 
 
 **Going to touch it.** In December 2024 NASA's Parker Solar Probe flew to within about 6.1 million km of the Sun's surface, travelling at about 690,000 km/h, the closest and the fastest that any spacecraft has been. It flies through the corona itself.
 
-The Sun is an ordinary star, of middling size and middle age. Almost every other light in the night sky is a star, in many sizes and colours, a long way off. Study this one closely and you learn a great deal about the others.
+The Sun is a middle-aged star, and heavier than most. About three quarters of the stars in the Milky Way are red dwarfs, each with only a fraction of the Sun’s size and mass. Almost every other light in the night sky is a star, in many sizes and colours, a long way off. Study this one closely and you learn a great deal about the others.

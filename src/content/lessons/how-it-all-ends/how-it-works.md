@@ -6,6 +6,8 @@ sources:
   - { label: "Adams and Laughlin, A dying universe: the long-term fate and evolution of astrophysical objects (1997)", url: "https://arxiv.org/abs/astro-ph/9701131" }
   - { label: "Caldwell, Kamionkowski and Weinberg, Phantom energy and cosmic doomsday (2003)", url: "https://arxiv.org/abs/astro-ph/0302506" }
   - { label: "University of California, Santa Cruz, on the DESI results of 19 March 2025", url: "https://news.ucsc.edu/2025/03/desi-dark-energy-evolve/" }
+  - { label: "Sawala and others, on whether the Milky Way and Andromeda will collide (2024)", url: "https://arxiv.org/abs/2408.00064" }
+  - { label: "NASA, Apocalypse when? Hubble casts doubt on certainty of galactic collision (2025)", url: "https://science.nasa.gov/missions/hubble/apocalypse-when-hubble-casts-doubt-on-certainty-of-galactic-collision/" }
 questions:
   - kind: recall
     q: "About how long can the longest-lived stars keep shining?"

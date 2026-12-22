@@ -1,11 +1,14 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "ESA/Hubble, Seeing double: the Twin Quasar (2014)", url: "https://esahubble.org/images/potw1403a/" }
   - { label: "Kundić and others 1997, A robust determination of the time delay in 0957+561A,B", url: "https://arxiv.org/abs/astro-ph/9610162" }
   - { label: "ESA/Hubble, Hubble captures a “lucky” galaxy alignment (2011)", url: "https://esahubble.org/images/potw1151a/" }
   - { label: "ESA/Hubble, Hubble finds the most distant star ever seen (2022)", url: "https://esahubble.org/news/heic2203/" }
   - { label: "NASA, Roman Space Telescope: microlensing", url: "https://science.nasa.gov/mission/roman-space-telescope/microlensing/" }
-  - { label: "NASA Exoplanet Archive, planets by discovery method (counted 11 November 2026)", url: "https://exoplanetarchive.ipac.caltech.edu/" }
+  - { label: "NASA Exoplanet Archive, planets by discovery method (counted 22 December 2026)", url: "https://exoplanetarchive.ipac.caltech.edu/" }
+  - { label: "Pascale and others, Is Earendel a star cluster? (Astrophysical Journal, 2025)", url: "https://arxiv.org/abs/2507.05483" }
+  - { label: "Belokurov and others, The Cosmic Horseshoe: discovery of an Einstein ring (2007)", url: "https://arxiv.org/abs/0706.2326" }
 questions:
   - kind: recall
     q: "Why does a galaxy never give a sharp picture, as a glass lens does?"
@@ -35,7 +38,7 @@ questions:
 
 **Weighing what cannot be seen.** How far the light is bent depends on how much mass is in the way, and on nothing else. It makes no difference whether the mass shines. So the arcs round a cluster can be used to work out how much matter the cluster holds and where it sits. The answer always comes out far greater than the stars and gas that can be seen. This is one of the main reasons for thinking most matter is dark. See [Dark matter and dark energy](/learn/dark-matter-and-dark-energy).
 
-**A free telescope.** Earendel's light set out when the universe was 7 per cent of its present age. The star has at least 50 times the mass of the Sun. The record before it, also set by Hubble with the help of a lens, was a star seen when the universe was about 30 per cent of its present age.
+**A free telescope.** Earendel's light set out when the universe was 7 per cent of its present age. If it is one star, it has at least 50 times the mass of the Sun. A 2025 study of Webb's data argues it may be a cluster of stars instead. The record before it, also set by Hubble with the help of a lens, was a star seen when the universe was about 30 per cent of its present age.
 
 **Planets by flicker.** Most ways of finding planets work best for planets close to their stars. Microlensing is best at finding planets further out, from the distance where water could be liquid and beyond. It can even pick up planets drifting through space with no star at all.
 
