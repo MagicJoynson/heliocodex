@@ -560,7 +560,7 @@ import { groups } from '../lib/nav';
                 // the card clears the view for the last moment of the trip, so you arrive looking at the place and nothing else
                 body.classList.toggle('trip-end', secs < 1.2);
                 $('eta-k').textContent = r.turning ? 'Turning to face' : 'On the way to';
-                $('eta-d').textContent = `${fmt(togo)} to go · ${secs < 1 ? 'arriving' : `${Math.round(secs)} s`}`;
+                $('eta-d').textContent = `${fmt(togo)} to go · ${secs < 1 ? 'arriving' : `${Math.round(secs)}\u00a0s`}`;
                 $('eta-s').textContent = r.turning ? 'Not moving yet' : r.speed > 0 ? `${fmtSpeed(r.speed)}${accel(r.speed)}` : '';
                 ($('eta-f') as HTMLElement).style.width = `${Math.max(0, Math.min(100, r.arriving * 100)).toFixed(1)}%`;
                 tripEnd = r.endFromSun ?? -1;
@@ -1688,7 +1688,6 @@ import { groups } from '../lib/nav';
         body.ui-hidden .scrim, body.margin-open .scrim { opacity: 0; }
         .scrim-t { top: 0; height: calc(var(--top) + 210px); background: linear-gradient(to bottom, rgba(7,8,13,.92) 0, rgba(7,8,13,.78) 45%, rgba(7,8,13,0) 100%); }
         .scrim-b { bottom: 0; height: calc(var(--dock) + 190px); background: linear-gradient(to top, rgba(7,8,13,.94) 0, rgba(7,8,13,.8) 40%, rgba(7,8,13,0) 100%); }
-        body.tripping .scrim-b { height: calc(var(--dock) + 230px); }
 
         /* the ribbon loses its box: the fade behind it is enough */
         .scale { background: none; padding-top: 0; }
@@ -1713,10 +1712,15 @@ import { groups } from '../lib/nav';
         /* the pad: narrower and shorter, level with the readout */
         .pad { width: 60px; height: 124px; padding: 16px 0; border-radius: 30px; bottom: calc(var(--dock) + 14px); }
         @media (pointer: coarse) { body.free .hud-l { max-width: calc(100vw - 2 * var(--gut) - 72px); } }
+        .pad span { font-size: .8125rem; letter-spacing: 0; }
         /* the first-visit card stands alone: the readout and the pad wait until it is gone */
         body.coaching .hud, body.coaching .pad { opacity: 0; visibility: hidden; }
         body.coaching .hud { padding-bottom: calc(var(--dock) + 14px); }
         /* the passing hint: full width between the margins, above the bottom band (placeHint lifts it clear) */
+        /* the trip card, like the rest of the band: open text on the fade, and clear of the Codex tab at the right-hand edge */
+        .eta { right: calc(var(--gut) + 44px); padding: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 0; text-shadow: 0 1px 10px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.9); }
+        .eta button { background: rgba(9,9,11,.6); }
+        body.tripping .scrim-b { height: calc(var(--dock) + 330px); background: linear-gradient(to top, rgba(7,8,13,.94) 0, rgba(7,8,13,.86) 74%, rgba(7,8,13,0) 100%); }
         .hint { left: var(--gut); right: calc(var(--gut) + 40px); width: auto; max-width: none; transform: none; bottom: calc(var(--dock) + 14px); padding: 9px 14px; font-size: .9375rem; }
       }
       /* the narrowest phones: the ribbon's names stay on one line, and the readout keeps to its column beside the pad */
@@ -1725,6 +1729,11 @@ import { groups } from '../lib/nav';
         .readout .v { font-size: 1.375rem; }
         .readout .k, .readout .k2 { letter-spacing: 0; font-size: .8125rem; }
         .pad { width: 56px; }
+        .eta button { padding: 0 8px; letter-spacing: .04em; }
+        .eta-d { font-size: .9375rem; }
+        /* the hint reaches the middle of so short a screen, so the ring there waits until it has gone */
+        body:has(.hint.show:not(.no-room)) .centre { opacity: 0; }
+        .eta-s { font-size: .8125rem; letter-spacing: 0; }
         @media (pointer: coarse) { body.free .hud-l { max-width: calc(100vw - 2 * var(--gut) - 66px); } }
       }
       /* the place line on a phone runs out before Back: names in it shorten rather than run under */
