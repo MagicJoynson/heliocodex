@@ -780,7 +780,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
       avoidAt = performance.now();
       avoid = ['.gen', '.where', '.readout', '.gear-pill', '.back-chip', '.centre', '.eta', '.scale', '#margin-tab', '.crumbs ol', '#hint', '#pad', '.coach:not([hidden])', '.tour:not([hidden])', '.controls', '.clock', '.minimap.on'].map((q) => document.querySelector(q)).filter((e): e is Element => !!e)
         // the passing hint counts for as long as any of it shows, fading in or out
-        .filter((e) => e.id !== 'hint' || e.classList.contains('show') || parseFloat(getComputedStyle(e).opacity) > 0.01)
+        .filter((e) => e.id !== 'hint' || (e.classList.contains('show') && !e.classList.contains('no-room')) || parseFloat(getComputedStyle(e).opacity) > 0.01)
         // a little room round each panel, so a name never sits hard against one (the faint centre ring keeps its own size)
         .map((e) => { const r = e.getBoundingClientRect(), m = e.classList.contains('centre') ? 0 : 6; return { left: r.left - m, right: r.right + m, top: r.top - m, bottom: r.bottom + m, w: r.width, h: r.height }; })
         .filter((r) => r.w > 0 && r.h > 0);
