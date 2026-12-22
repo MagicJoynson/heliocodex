@@ -2,7 +2,7 @@
 sources:
   - { label: "Eilers and others, The circular velocity curve of the Milky Way from 5 to 25 kpc (Astrophysical Journal, 2019), Table 1 and abstract", url: "https://arxiv.org/abs/1810.09466" }
   - { label: "Bland-Hawthorn and Gerhard, The Galaxy in context: structural, kinematic and integrated properties (Annual Review of Astronomy and Astrophysics, 2016): mass of stars and cold gas", url: "https://arxiv.org/abs/1602.07702" }
-  - { label: "Jiao and others, Detection of the Keplerian decline in the Milky Way rotation curve (Astronomy and Astrophysics, 2023)", url: "https://arxiv.org/abs/2306.06675" }
+  - { label: "Jiao and others, Detection of the Keplerian decline in the Milky Way rotation curve (Astronomy and Astrophysics, 2023)", url: "https://arxiv.org/abs/2309.00048" }
   - { label: "Planck Collaboration, Planck 2018 results VI: cosmological parameters (Astronomy and Astrophysics, 2020), Table 2", url: "https://arxiv.org/abs/1807.06209" }
   - { label: "DESI Collaboration, DESI DR2 results II: measurements of baryon acoustic oscillations and cosmological constraints (Physical Review D, 2025)", url: "https://arxiv.org/abs/2503.14738" }
   - { label: "NIST, fundamental physical constants", url: "https://physics.nist.gov/cuu/Constants/" }
