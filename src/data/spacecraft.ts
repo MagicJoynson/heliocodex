@@ -37,7 +37,7 @@ export const CRAFT: Craft[] = [
     cells: [
       { key: 'found', label: 'Launched', value: '5 September 1977', note: 'From Cape Canaveral, on a Titan IIIE-Centaur rocket.' },
       { key: 'mass', label: 'Mass', value: '722', unit: 'kg', note: 'At launch.' },
-      { key: 'seen', label: 'Status', value: 'Engineering data only', note: 'It stopped sending science and engineering data on 14 November 2026. On 8 December it began sending engineering data again, after engineers reset an onboard computer. It is not yet sending science data, and NASA says the cause is still being looked into (NASA, 10 December 2026).' },
+      { key: 'seen', label: 'Status', value: 'Engineering data only', note: 'It stopped sending science and engineering data on 14 November 2026. On 8 December it began sending engineering data again, after engineers reset an onboard computer. It is not yet sending science data, and NASA says the cause is still being looked into (NASA, 10 December 2026). NASA’s instruments page, updated on 17 April 2026, listed two instruments still switched on: the magnetometer and the plasma wave instrument.' },
       { key: 'distance', label: 'A milestone', value: '1 light-day', note: 'On 18 November 2026 it became the first human-made object to be one light-day from the Earth. A radio message now takes a whole day to reach it.' },
       { key: 'type', label: 'Kind', value: 'Flyby probe', note: 'It never orbited anything. It flew past each planet once.' },
     ],
@@ -63,6 +63,7 @@ export const CRAFT: Craft[] = [
     more: [['Voyager 2', '/spacecraft/voyager-2'], ['Jupiter', '/jupiter'], ['Saturn', '/saturn'], ['Robot explorers (lesson)', '/learn/robot-explorers']],
     sources: [
       { label: 'NASA, Voyager mission pages', url: 'https://science.nasa.gov/mission/voyager/' },
+      { label: 'NASA, Voyager instruments', url: 'https://science.nasa.gov/mission/voyager/instruments/' },
       { label: 'NASA, Voyager 1', url: 'https://science.nasa.gov/mission/voyager/voyager-1/' },
       { label: 'NASA, Voyager mission overview', url: 'https://science.nasa.gov/mission/voyager/mission-overview/' },
       { label: 'NASA Voyager blog, 18 November 2026', url: 'https://science.nasa.gov/blogs/voyager/2026/11/18/voyager-1-engineers-analyze-data-issue-ready-to-confirm-light-day/' },
@@ -77,12 +78,12 @@ export const CRAFT: Craft[] = [
     launched: '1977-08-20',
     to: 'Jupiter, Saturn, Uranus, Neptune, then interstellar space',
     status: 'active',
-    asOf: '19 November 2026',
+    asOf: '22 December 2026',
     lead: 'The only spacecraft to have visited Uranus and Neptune, and the second to reach interstellar space.',
     cells: [
       { key: 'found', label: 'Launched', value: '20 August 1977', note: 'From Cape Canaveral, a little before its twin.' },
       { key: 'mass', label: 'Mass', value: '722', unit: 'kg', note: 'At launch, the same as Voyager 1.' },
-      { key: 'seen', label: 'Status', value: 'Extended mission', note: 'NASA said on 19 November 2026 that the latest energy-saving effort should keep its science instruments running until at least the 50th anniversary of its launch, in 2027.' },
+      { key: 'seen', label: 'Status', value: 'Extended mission', note: 'NASA’s instruments page, updated on 17 April 2026, listed three instruments still switched on: the cosmic ray instrument, the magnetometer and the plasma wave instrument. NASA said on 19 November 2026 that the latest energy-saving effort should keep its science instruments running until at least the 50th anniversary of its launch, in 2027.' },
       { key: 'distance', label: 'Planets visited', value: '4', note: 'Jupiter, Saturn, Uranus and Neptune. It is the only craft to have studied all four close up.' },
       { key: 'type', label: 'Kind', value: 'Flyby probe', note: 'Each planet was one pass, and gravity bent its path on to the next.' },
     ],
@@ -105,6 +106,7 @@ export const CRAFT: Craft[] = [
     ],
     more: [['Voyager 1', '/spacecraft/voyager-1'], ['Jupiter', '/jupiter'], ['Saturn', '/saturn'], ['Uranus', '/uranus'], ['Neptune', '/neptune'], ['Fly to Neptune in 3D', '/explore?go=neptune']],
     sources: [
+      { label: 'NASA, Voyager instruments', url: 'https://science.nasa.gov/mission/voyager/instruments/' },
       { label: 'NASA, Voyager 2', url: 'https://science.nasa.gov/mission/voyager/voyager-2/' },
       { label: 'NASA, Voyager mission overview', url: 'https://science.nasa.gov/mission/voyager/mission-overview/' },
       { label: 'NASA news release, 10 December 2018', url: 'https://www.nasa.gov/news-release/nasas-voyager-2-probe-enters-interstellar-space/' },

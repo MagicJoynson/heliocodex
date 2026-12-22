@@ -17,13 +17,13 @@ export const SCOPES: Scope[] = [
     launched: '1990-04-24',
     to: 'Orbit round the Earth',
     status: 'active',
-    asOf: '25 November 2024',
+    asOf: '22 December 2026',
     lead: 'A telescope that has circled the Earth for more than thirty years, seeing from above the air that blurs every telescope on the ground.',
     cells: [
       { key: 'found', label: 'Launched', value: '24 April 1990', note: 'Aboard the space shuttle Discovery, on mission STS-31.' },
       { key: 'size', label: 'Main mirror', value: '2.4', unit: 'm across', note: 'About 7.8 feet, as NASA’s Hubble figures give it. NASA says both mirrors are made of a high-silicon, ultra-low expansion glass developed by Corning Glass Works.' },
       { key: 'distance', label: 'Height', value: '483', unit: 'km', note: 'About 300 miles above the Earth’s surface, going round once every 95 minutes. NASA’s Webb pages give 560 km and 600 km, and we have not found a NASA page that explains the difference; we use the figure from the Hubble pages.' },
-      { key: 'seen', label: 'Status', value: 'One gyroscope', note: 'NASA’s Hubble design page of 25 November 2024 says that Hubble has three working gyroscopes but uses one. NASA’s observatory page, updated 15 June 2026, says Hubble has more than doubled its original lifespan.' },
+      { key: 'seen', label: 'Status', value: 'One gyroscope', note: 'NASA’s Hubble design page of 25 November 2024 says that Hubble has three working gyroscopes but uses one. NASA’s observatory page, updated 15 June 2026, says Hubble has more than doubled its original lifespan. NASA’s Hubble page, updated 21 December 2026, lists it as an active mission.' },
       { key: 'type', label: 'Sees', value: 'Ultraviolet to near infrared', note: 'Light from just beyond violet to just beyond red.' },
     ],
     picture: {
@@ -106,7 +106,7 @@ export const SCOPES: Scope[] = [
     launched: '1999-07-23',
     to: 'A long orbit round the Earth',
     status: 'active',
-    asOf: '14 April 2026',
+    asOf: '22 December 2026',
     lead: 'NASA’s X-ray telescope, which sees the hottest gas in the Universe, from exploded stars to the space between galaxies.',
     cells: [
       { key: 'found', label: 'Launched', value: '23 July 1999', note: 'By the space shuttle Columbia, on mission STS-93.' },
@@ -129,11 +129,12 @@ export const SCOPES: Scope[] = [
         'The Chandra team says it has looked at the region round the supermassive black hole at the centre of our Galaxy and found black holes across the Universe. It has traced the separation of dark matter from ordinary matter in the collision of galaxies in a cluster, and imaged the glowing remains of exploded stars.',
       ] },
       { title: 'Where it is now', paras: [
-        'NASA’s Chandra page, last updated on 14 April 2026, lists it as an active mission, with new image stories from 2026. We have not found a dated NASA statement about its funding or how long it will go on.',
+        'NASA’s Chandra page, last updated on 14 April 2026, lists it as an active mission. The Chandra team told its users’ committee on 6 May 2026 that the observatory was working normally apart from one of its detectors, HRC-S. It said the United States budget for 2026 set aside at least $63 million for Chandra, enough for a reduced programme that it expected to move to during 2027.',
       ] },
     ],
     more: [['The whole spectrum (lesson)', '/learn/the-whole-spectrum'], ['Telescopes in space (lesson)', '/learn/telescopes-in-space']],
     sources: [
+      { label: 'Chandra Users’ Committee report, 6 May 2026', url: 'https://cxc.harvard.edu/cdo/cuc/cuc_file26/may6/CUC_260506.pdf' },
       { label: 'NASA, Chandra', url: 'https://science.nasa.gov/mission/chandra/' },
       { label: 'Chandra X-ray Center, about Chandra', url: 'https://chandra.harvard.edu/about/' },
       { label: 'Chandra X-ray Center, specifications', url: 'https://chandra.harvard.edu/about/specs.html' },
@@ -186,13 +187,13 @@ export const SCOPES: Scope[] = [
     began: 'First pictures',
     to: 'Cerro Pachón, Chile',
     status: 'active',
-    asOf: '30 June 2026',
+    asOf: '22 December 2026',
     lead: 'A telescope in Chile with the largest digital camera ever built, which will photograph the whole southern sky every few nights for ten years.',
     cells: [
       { key: 'found', label: 'First look', value: '23 June 2025', note: 'The date the observatory released its first pictures.' },
       { key: 'size', label: 'Mirror', value: '8.4', unit: 'm across', note: 'The Simonyi Survey Telescope’s combined primary and tertiary mirror.' },
       { key: 'distance', label: 'Camera', value: '3,200', unit: 'megapixels', note: 'The observatory calls it the largest digital camera ever built, about the size of an SUV and weighing around 2,800 kg. Its field of view is 3.5 degrees across, about 10 square degrees.' },
-      { key: 'seen', label: 'Status', value: 'Survey under way', note: 'The observatory announced on 30 June 2026 that its 10-year Legacy Survey of Space and Time had officially started. Its own pages give June and July 2026 as the start, so we give only the announcement date.' },
+      { key: 'seen', label: 'Status', value: 'Survey under way', note: 'The observatory announced on 30 June 2026 that its 10-year Legacy Survey of Space and Time had officially started. Its page about the survey, read on 22 December 2026, says it began in June 2026 and is taking images every night.' },
       { key: 'type', label: 'Kind', value: 'Ground telescope', note: 'On the mountain Cerro Pachón in Chile, run by NSF NOIRLab and SLAC for the US National Science Foundation and Department of Energy.' },
     ],
     chapters: [
@@ -210,6 +211,7 @@ export const SCOPES: Scope[] = [
     ],
     more: [['Vera Rubin, in the Discovery timeline', '/discovery'], ['Telescopes in space (lesson)', '/learn/telescopes-in-space']],
     sources: [
+      { label: 'Rubin Observatory, the Legacy Survey of Space and Time', url: 'https://rubinobservatory.org/explore/how-rubin-works/lsst' },
       { label: 'Rubin Observatory, about', url: 'https://rubinobservatory.org/about' },
       { label: 'Rubin Observatory, how Rubin works', url: 'https://rubinobservatory.org/explore/how-rubin-works/technology' },
       { label: 'Rubin Observatory, First Look', url: 'https://rubinobservatory.org/gallery/image-releases/rubin-first-look' },
