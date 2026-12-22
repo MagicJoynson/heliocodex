@@ -21,9 +21,9 @@ questions:
     a: "Voyager 1 in 2012 and Voyager 2 in 2018."
     why: "Voyager 1 crossed in August 2012 at 121 times the Earth’s distance from the Sun, and Voyager 2 in November 2018 at 119 times."
   - kind: apply
-    q: "The Sun loses about 1.5 million tonnes a second to the wind and about 4 million tonnes a second to its light. What is the total?"
-    a: "About 5.5 million tonnes a second."
-    why: "The two losses are added: 1.5 million plus 4 million."
+    q: "Mars has almost no magnetic field. What should the solar wind do to its atmosphere over billions of years?"
+    a: "Strip gas from the top of it."
+    why: "The Earth’s field turns the wind aside, but with none the wind can carry air away, as NASA’s MAVEN spacecraft measures today."
   - kind: mistake
     q: "Is there nothing at all beyond the heliopause?"
     a: "No. There is the thin gas between the stars."

@@ -8,11 +8,10 @@ guess:
   question: "Roughly how many Earths would fit inside the Sun?"
   options:
     - { label: "About a thousand" }
-    - { label: "About 100,000" }
     - { label: "About 1.3 million" }
     - { label: "About a billion" }
-  answer: 2
-  reveal: "About 1.3 million. The Sun is 109 Earths wide, and a ball that wide holds that many Earths."
+  answer: 1
+  reveal: "About 1.3 million. The Sun is 109 Earths wide, and volume grows as width times width times width: 109 × 109 × 109 is about 1.3 million."
 terms: [star, plasma, nuclear-fusion, solar-core, radiative-zone, convective-zone, photosphere, rayleigh-scattering]
 next: [how-the-sun-shines, the-active-sun]
 asks: ["why is the sky blue", "what colour is the sun", "why is the sun yellow", "what is the sun made of", "how hot is the sun"]

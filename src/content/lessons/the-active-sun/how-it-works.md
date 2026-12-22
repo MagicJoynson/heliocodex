@@ -10,20 +10,21 @@ sources:
   - { label: "Beckman and Mahoney, The Maunder Minimum and climate change (STScI LISA III meeting)", url: "http://www.stsci.edu/stsci/meetings/lisa3/beckmanj.html" }
   - { label: "Hayakawa et al., Low-latitude aurorae during the extreme space weather events in 1859 (Astrophysical Journal, 2019)", url: "https://arxiv.org/abs/1811.02786" }
   - { label: "Green and Boardsen, Duration and extent of the great auroral storm of 1859 (Advances in Space Research, 2006)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5215858" }
+  - { label: "Max Planck Institute for Solar System Research, Wilson depression in sunspots", url: "https://www.mps.mpg.de/5742487/wilson-depression" }
 lastChecked: 2026-11-10
 questions:
   - kind: recall
-    q: "A flare and a cloud of gas leave the Sun together. Which reaches the Earth first?"
-    a: "The flare’s light, in 8 minutes."
-    why: "The cloud is matter and takes one to three days, so the X-rays of a flare have long arrived by the time anyone sees it."
+    q: "Who first noticed the sunspot cycle, and what was he looking for?"
+    a: "Heinrich Schwabe, who was hoping to catch a planet crossing the Sun."
+    why: "He checked the Sun on every clear day from 1826, found no planet, and saw in 17 years of notes that the spots rose and fell on a regular beat."
   - kind: apply
-    q: "A cloud leaves the Sun at 1,000 km a second. About how long does it take to cross the 150 million km to the Earth?"
-    a: "About 42 hours."
-    why: "Distance divided by speed gives 150,000 seconds, which is about 42 hours."
+    q: "A warning says a storm cloud’s magnetic field points opposite to the Earth’s. Is that good news or bad?"
+    a: "Bad news."
+    why: "A cloud does most damage when its field is opposite to the Earth’s, so that is the case grid operators most want to know about."
   - kind: mistake
     q: "Are sunspots holes in the Sun?"
-    a: "No. They are shallow, cooler patches of the surface."
-    why: "A spot is only a few hundred kilometres deep on a ball 1.4 million km across, and it still shines brightly beside its surroundings."
+    a: "No. They are cooler patches of the bright surface."
+    why: "Strong magnetism holds the heat back there, and the patch still shines brilliantly: it looks dark only beside the hotter gas around it."
 ---
 **It is all magnetism.** The Sun is made of plasma, gas so hot that it carries electric currents, and moving currents make magnetic fields. The Sun does not turn as a solid ball. Its equator goes round in about 25 days and the regions near its poles take about 36. That difference drags the magnetic field round and round, winding it up like elastic until it is tangled and strained.
 
@@ -56,7 +57,7 @@ questions:
 
 **Common mistakes.**
 
-- *Sunspots are holes in the Sun.* They are shallow dips in the bright surface, a few hundred kilometres deep on a ball 1.4 million km across.
+- *Sunspots are holes in the Sun.* They are cooler patches of the bright surface. The visible surface dips by only about 500 to 700 km there, on a ball 1.4 million km across, though the magnetic field that makes a spot reaches deeper.
 - *A flare and an eruption are the same thing.* They often happen together, but a flare is a flash of light and an eruption is a cloud of matter. The table above shows how differently they behave.
 - *Solar storms are getting worse.* They follow the cycle. What has changed is how much we rely on satellites and long power lines.
 - *The corona is hot, so it would feel hot.* It is far too thin. A spacecraft inside it is heated mainly by sunlight, not by the gas, which is how the Parker Solar Probe survives.

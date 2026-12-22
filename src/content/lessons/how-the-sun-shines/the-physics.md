@@ -11,9 +11,9 @@ questions:
     a: "About 31 million years."
     why: "The energy released by pulling the Sun together, about 3.8 × 10^41 joules, divided by its power gives roughly 31 million years."
   - kind: apply
-    q: "Each helium nucleus made releases 26.7 MeV and two neutrinos. A star makes 1,000 helium nuclei. How much energy is that, and how many neutrinos?"
-    a: "26,700 MeV and 2,000 neutrinos."
-    why: "Each helium releases 26.7 MeV and makes two neutrinos, so both figures are multiplied by 1,000."
+    q: "Suppose a star’s centre were 10,000 million K. Would its protons still need to tunnel to fuse?"
+    a: "No. A typical proton would have enough energy to climb the barrier."
+    why: "At that temperature a typical proton carries about 0.86 MeV, which is the energy needed to push two protons together."
   - kind: mistake
     q: "At the Sun’s centre, does a typical proton have enough energy to climb the 0.86 MeV barrier between two protons?"
     a: "No. It has about 1.35 keV, more than 600 times too little."

@@ -4,10 +4,6 @@ order: 2
 summary: "The Sun turns matter into light in its core. The light then takes many thousands of years to find its way out."
 scene: "A cut through the Sun, following one burst of energy from the core as it staggers outward, while a neutrino made at the same moment leaves in two seconds."
 view: { target: sun, distanceKm: 2500000 }
-wrong:
-  idea: "The Sun is a ball of fire."
-  why: "Fire is a chemical change that needs oxygen. The Sun shines by fusion inside the cores of atoms, which gives out millions of times more energy from the same amount of stuff."
-  source: { label: "Percy, Common misconceptions about the universe (University of Toronto), citing Comins, Heavenly Errors (Columbia University Press, 2001)", url: "https://www.astro.utoronto.ca/~percy/miscons2019.pdf" }
 guess:
   question: "Every second the Sun turns about four million tonnes of itself into light. Over 4.6 billion years, how much of its mass has gone that way?"
   options:
@@ -16,6 +12,10 @@ guess:
     - { label: "About 3 in 10,000" }
   answer: 2
   reveal: "About 3 parts in 10,000: roughly a hundred Earths’ worth of matter, worked out from the Sun’s measured output. The Sun is so big that it has hardly noticed."
+wrong:
+  idea: "The Sun is a ball of fire."
+  why: "Fire is a chemical change that needs oxygen. The Sun shines by fusion inside the cores of atoms, which gives out millions of times more energy from the same amount of stuff."
+  source: { label: "Percy, Common misconceptions about the universe (University of Toronto), citing Comins, Heavenly Errors (Columbia University Press, 2001)", url: "https://www.astro.utoronto.ca/~percy/miscons2019.pdf" }
 terms: [nuclear-fusion, solar-core, hydrogen, helium, neutrino, radiative-zone, convective-zone, photosphere]
 needs: [what-the-sun-is]
 next: [the-active-sun]

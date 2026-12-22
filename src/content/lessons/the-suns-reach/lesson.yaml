@@ -5,13 +5,13 @@ summary: "The Sun blows a thin wind past every planet. Far beyond Neptune the wi
 scene: "The Solar System shrinking to a dot inside the great bubble the solar wind blows, with the two Voyagers crossing its edge."
 view: { target: sun, distanceKm: 45000000000, highlight: [heliosphere, voyager-1, voyager-2] }
 guess:
-  question: "The Sun’s light reaches the Earth in 8 minutes. At about 400 km a second, how long does the solar wind take?"
+  question: "Far beyond the planets the solar wind finally stops. About how many times the Earth’s distance from the Sun is that edge?"
   options:
-    - { label: "About 8 minutes too" }
-    - { label: "About four days" }
-    - { label: "About four months" }
-  answer: 1
-  reveal: "About four days. The wind is matter, not light, so it is far slower."
+    - { label: "About 5 times (Jupiter)" }
+    - { label: "About 30 times (Neptune)" }
+    - { label: "About 120 times" }
+  answer: 2
+  reveal: "About 120 times the Earth’s distance from the Sun. Sunlight takes nearly 17 hours to get there, and the wind needs more than a year."
 terms: [solar-wind, corona, heliosphere, heliopause, magnetosphere, comet-tail, astronomical-unit, oort-cloud]
 needs: [the-active-sun]
 next: []

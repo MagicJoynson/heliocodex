@@ -15,9 +15,9 @@ questions:
     a: "The core."
     why: "Only there is the gas hot and dense enough, at about 15.7 million K and 150 times the density of water."
   - kind: apply
-    q: "Raymond Davis found a third of the neutrinos expected, because his tank caught only one of their three kinds. If it had caught all three, how many would it have found?"
-    a: "All of them: the full number the theory predicts."
-    why: "Neutrinos change from one kind to another on the way here, and detectors that catch all three kinds found the full number in 2001."
+    q: "Another star’s surface rises and falls in patches about every five minutes. What could astronomers learn from that?"
+    a: "What lies inside it: its temperature and the stuff it is made of."
+    why: "As on the Sun, the pattern of the waves depends on the temperature and material they pass through, so the surface shows what lies underneath."
   - kind: mistake
     q: "Seen from space, what colour is the Sun?"
     a: "White."

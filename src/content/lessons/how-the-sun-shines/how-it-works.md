@@ -14,9 +14,9 @@ questions:
     a: "About 0.7 per cent."
     why: "The helium has 0.7 per cent less mass than the four protons that went in, and that difference is the Sun’s entire output."
   - kind: apply
-    q: "A star’s core turns 1,000 tonnes of hydrogen into helium each second. About how much mass leaves as energy?"
-    a: "About 7 tonnes."
-    why: "The same 0.7 per cent applies, and 0.7 per cent of 1,000 tonnes is 7 tonnes."
+    q: "A compost heap gives off about as much heat in each cubic metre as the Sun’s core does. Why is a compost heap not as bright as the Sun?"
+    a: "It is tiny. The Sun is huge, and its heat takes thousands of years to get out."
+    why: "The Sun’s core is a feeble furnace volume for volume, and it is bright because there is so much of it and the heat is held in for so long."
   - kind: mistake
     q: "Is the sunlight falling on your hand only eight minutes old?"
     a: "No. The last stretch took 8 minutes, but the energy was made in the core many thousands of years ago."
