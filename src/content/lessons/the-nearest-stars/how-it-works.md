@@ -4,7 +4,7 @@ sources:
   - { label: "ESA Gaia Data Release 3", url: "https://www.cosmos.esa.int/web/gaia/dr3" }
   - { label: "HYG star database v4.4, David Nash", url: "https://codeberg.org/astronexus/hyg" }
   - { label: "Kervella et al. 2016, Astronomy & Astrophysics 594, A107", url: "https://doi.org/10.1051/0004-6361/201629201" }
-  - { label: "Kervella et al. 2017, Astronomy & Astrophysics 598, L7", url: "https://doi.org/10.1051/0004-6361/201629930" }
+  - { label: "Kervella et al. 2017, Astronomy & Astrophysics 598, L7", url: "https://arxiv.org/abs/1611.03495" }
   - { label: "Faria et al. 2022, Astronomy & Astrophysics 658, A115", url: "https://doi.org/10.1051/0004-6361/202142337" }
   - { label: "NASA, Types of stars", url: "https://science.nasa.gov/universe/stars/types/" }
   - { label: "NASA, where the Voyagers are now", url: "https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/" }

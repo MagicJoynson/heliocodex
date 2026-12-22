@@ -4,7 +4,7 @@ sources:
   - { label: "NASA, Multiple star systems", url: "https://science.nasa.gov/universe/stars/multiple-star-systems/" }
   - { label: "Raghavan et al. 2010, The Astrophysical Journal Supplement 190, 1", url: "https://doi.org/10.1088/0067-0049/190/1/1" }
   - { label: "Pourbaix & Boffin 2016, Astronomy & Astrophysics 586, A90", url: "https://doi.org/10.1051/0004-6361/201527859" }
-  - { label: "Kervella et al. 2017, Astronomy & Astrophysics 598, L7", url: "https://doi.org/10.1051/0004-6361/201629930" }
+  - { label: "Kervella et al. 2017, Astronomy & Astrophysics 598, L7", url: "https://arxiv.org/abs/1611.03495" }
   - { label: "Bond et al. 2017, The Astrophysical Journal 840, 70", url: "https://doi.org/10.3847/1538-4357/aa6af8" }
   - { label: "Doyle et al. 2011, Science 333, 1602", url: "https://doi.org/10.1126/science.1210923" }
 questions:
