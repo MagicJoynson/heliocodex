@@ -25,6 +25,19 @@ sources:
   - { label: "Blanchard and others, JWST observations of the extraordinary GRB 221009A reveal an ordinary supernova", url: "https://arxiv.org/abs/2308.14197" }
   - { label: "NASA Scientific Visualization Studio, NASA missions detect record-breaking burst", url: "https://svs.gsfc.nasa.gov/14227" }
   - { label: "CHIME/FRB Collaboration, A bright millisecond-duration radio burst from a Galactic magnetar", url: "https://arxiv.org/abs/2005.10324" }
+questions:
+  - kind: recall
+    q: "What is a starquake on a magnetar?"
+    a: "The star’s crust cracks under the strain of its field and lets out a flash of gamma rays."
+    why: "The field is so strong that it puts the hard crust under enormous strain."
+  - kind: apply
+    q: "Short gamma-ray bursts last under two seconds. What is the likely cause?"
+    a: "Two neutron stars spiralling together and colliding."
+    why: "In August 2017 one was caught twice, as a ripple in space and 1.7 seconds later as a flash of gamma rays."
+  - kind: mistake
+    q: "Is a magnetar a different kind of object from a neutron star?"
+    a: "No. It is a neutron star with an exceptionally strong magnetic field."
+    why: "Every neutron star is strongly magnetic, and a magnetar’s field can be up to a thousand times stronger than a typical one."
 ---
 What is the strongest magnet there is? A dead star. When a heavy star blows up, its centre can be crushed into a neutron star: a ball about 20 km across that weighs more than the Sun. Every neutron star is strongly magnetic. At least one in ten is thought to be born far stronger still, and is called a magnetar. A strong magnet you can hold has a strength of about 1 on the scale that scientists use. A magnetar can reach 100 billion.
 

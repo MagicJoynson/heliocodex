@@ -7,6 +7,19 @@ sources:
   - { label: "NASA, Hubble's nebulae", url: "https://science.nasa.gov/mission/hubble/science/universe-uncovered/hubble-nebulae/" }
   - { label: "The Nobel Prize in Physics 1983", url: "https://www.nobelprize.org/prizes/physics/1983/summary/" }
 lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "What holds a white dwarf up against gravity?"
+    a: "The jammed electrons, which obey a quantum rule that no two can be in the same state."
+    why: "There is no fusion, so heat does not push outwards."
+  - kind: apply
+    q: "You add mass to a white dwarf. Does it grow or shrink?"
+    a: "It shrinks."
+    why: "The electrons have to be squeezed tighter to carry the extra weight."
+  - kind: mistake
+    q: "Can a white dwarf heavier than 1.4 Suns exist?"
+    a: "No. Above that limit the electrons cannot hold the weight."
+    why: "Chandrasekhar worked out the limit, and a fed white dwarf near it can blow up as a supernova."
 ---
 A white dwarf is what a star with less than about 8 times the Sun's mass leaves behind. The Sun is one of them.
 

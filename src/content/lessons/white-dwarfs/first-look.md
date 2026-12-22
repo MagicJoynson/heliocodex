@@ -2,6 +2,19 @@
 sources:
   - { label: "NASA Imagine the Universe, White dwarfs", url: "https://imagine.gsfc.nasa.gov/science/objects/dwarfs1.html" }
   - { label: "NASA Imagine the Universe, White dwarf stars", url: "https://imagine.gsfc.nasa.gov/science/objects/dwarfs2.html" }
+questions:
+  - kind: recall
+    q: "What is a white dwarf, and about how big is it?"
+    a: "The bare core of a dead star, about the size of the Earth."
+    why: "A typical one holds about half the Sun’s mass, so it is squeezed very tight."
+  - kind: apply
+    q: "A star of 5 Suns reaches the end of its fuel. What does it leave behind?"
+    a: "A white dwarf."
+    why: "Any star lighter than about eight Suns ends this way."
+  - kind: mistake
+    q: "Does a white dwarf keep burning fuel to stay hot?"
+    a: "No. It has no fuel left and only cools, like a coal taken from a fire."
+    why: "It starts out hotter than 100,000 kelvin and fades over billions of years."
 ---
 In about 5 billion years the Sun will run out of fuel. It will swell into a red giant, then blow its outer layers away into space. What is left in the middle will be a white dwarf.
 

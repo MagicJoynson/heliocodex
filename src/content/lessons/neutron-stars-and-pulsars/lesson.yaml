@@ -4,6 +4,14 @@ order: 2
 summary: "When a massive star dies, its core can be crushed into a ball the size of a city with more mass than the Sun. Some sweep beams past us like lighthouses."
 scene: "A star's core falling in on itself until a sphere 20 km across is left, spinning many times a second, with two beams sweeping round like a lighthouse."
 view: { target: milky-way }
+guess:
+  question: "How fast does the pulsar in the Crab Nebula turn?"
+  options:
+    - { label: "Once a day" }
+    - { label: "30 times a second" }
+    - { label: "Once a year" }
+  answer: 1
+  reveal: "30 times a second. A point on its equator moves at nearly 1,900 km a second, though the star is only 20 km across."
 terms: [neutron-star, supernova, density, magnetic-field, black-hole, white-dwarf, gravitational-wave]
 needs: [how-stars-live-and-die]
 next: [what-a-black-hole-is]

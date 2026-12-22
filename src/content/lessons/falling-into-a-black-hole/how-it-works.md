@@ -6,6 +6,19 @@ sources:
   - { label: "NASA, Black holes", url: "https://science.nasa.gov/universe/black-holes/" }
   - { label: "ESO, Astronomers reveal first image of the black hole at the heart of our galaxy (12 May 2022)", url: "https://www.eso.org/public/news/eso2208-eht-mw/" }
 lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "In NASA’s fly-by, how much younger was the traveller on coming home?"
+    a: "36 minutes younger than those who waited."
+    why: "Her clock ran slow close to the edge, and a fast-spinning black hole would have made it many years."
+  - kind: apply
+    q: "You must fall into either a black hole of 10 Suns or one of millions of Suns. Which is gentler?"
+    a: "The giant one."
+    why: "At a big black hole the edge is so wide that the pull hardly changes across a person’s length, so there is far less stretching."
+  - kind: mistake
+    q: "Has any instrument been near a black hole and watched an object fall in?"
+    a: "No. The fall rests on general relativity, which has passed every test so far."
+    why: "Nothing here has been watched happening, and the singularity inside is probably a sign the equations stop working."
 ---
 **NASA's two journeys.** Both were worked out by Jeremy Schnittman and Brian Powell at NASA's Goddard Space Flight Center and published on 6 May 2024. The black hole does not spin and has 4.3 million times the mass of the Sun, much like the one at the centre of the Milky Way.
 

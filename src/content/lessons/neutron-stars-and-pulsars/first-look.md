@@ -6,6 +6,19 @@ sources:
   - { label: "Hurley and others, An exceptionally bright flare from SGR 1806-20 (Nature, 2005)", url: "https://arxiv.org/abs/astro-ph/0502329" }
   - { label: "ESA/Hubble, Most detailed image of the Crab Nebula", url: "https://esahubble.org/images/heic0515a/" }
   - { label: "NASA, Messier 1 (the Crab Nebula)", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-1/" }
+questions:
+  - kind: recall
+    q: "About how big across is a neutron star, and how much does a sugar cube of it weigh?"
+    a: "About 20 km across, and a sugar cube would weigh about a billion tonnes."
+    why: "It packs more than the Sun’s mass into a ball the size of a city."
+  - kind: apply
+    q: "A radio telescope picks up pulses 1.3 seconds apart, very regular. What kind of object could be making them?"
+    a: "A spinning neutron star whose beam sweeps past the Earth."
+    why: "That was Jocelyn Bell’s discovery in 1967, once nothing else could keep such steady time."
+  - kind: mistake
+    q: "Does a pulsar switch its beams on and off?"
+    a: "No. The beams shine steadily, and the pulses come as the star spins and the beam sweeps past."
+    why: "Like a lighthouse, it flashes on each turn if the beam crosses the Earth."
 ---
 When a very big star runs out of fuel, its middle caves in. A core heavier than the Sun is squeezed into a ball about 20 km across, the size of a city. The rest of the star is blown away in a huge explosion called a supernova.
 

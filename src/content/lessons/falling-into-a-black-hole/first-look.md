@@ -5,6 +5,19 @@ sources:
   - { label: "NASA, Anatomy of a black hole", url: "https://science.nasa.gov/universe/black-holes/anatomy/" }
   - { label: "NASA, Black holes", url: "https://science.nasa.gov/universe/black-holes/" }
   - { label: "ESO, Astronomers reveal first image of the black hole at the heart of our galaxy (12 May 2022)", url: "https://www.eso.org/public/news/eso2208-eht-mw/" }
+questions:
+  - kind: recall
+    q: "What does spaghettification mean?"
+    a: "A falling body is stretched lengthways and squeezed sideways into a thread."
+    why: "Gravity pulls harder on the part of you nearer the centre."
+  - kind: apply
+    q: "A friend watches you fall towards a black hole from a safe distance. What do they see happen to your clock and your image?"
+    a: "Your clock seems to run slower and slower, and you never seem to cross the edge."
+    why: "To their eyes your last wave takes for ever, while you feel nothing odd as you fall."
+  - kind: mistake
+    q: "Was NASA’s fall into the black hole filmed by a camera?"
+    a: "No. It was worked out on a supercomputer."
+    why: "The sums produced about 10 terabytes of data and took about five days."
 ---
 This is the black hole at the centre of our own galaxy, in a real picture made from radio waves. It weighs as much as 4.3 million Suns. Nobody can go there, and nothing that fell in could send word back. But Einstein's equations of gravity say what a fall would be like, and in 2024 scientists at NASA ran them on a supercomputer for a black hole of this size. What follows is what the sums say.
 
