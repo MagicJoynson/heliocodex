@@ -38,8 +38,6 @@ export interface Readout {
   illustrative?: boolean;
   /** out beyond the planets, where the distance that matters is from the Sun */
   far?: boolean;
-  /** which far place you are at, if you are at one: its id, such as 'cmb' */
-  farId?: string;
   /** free flight speed: 0 is local (about your height a second), 1 and up are fixed speeds */
   gear: number;
   /** on a trip: still turning on the spot to face the way, so not yet moving */
@@ -410,6 +408,25 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     return best;
   };
   const aimOf = (id: string) => ({ id, name: id === 'sun' ? 'The Sun' : PLANET_NAMES[id] ?? system.body(id)?.name ?? id, metres: Math.max(0, len(sub(posOf(id), flight.pos)) - radOf(id)) });
+  flight.dragFrom(deep.labels);
+  // ---- how bright the picture is behind some words, so they get a dark ground only where they need one.
+  // Asked for by the page about once a second, and read straight after a frame is drawn, while the canvas still holds it
+  let lightAsk: { boxes: DOMRect[]; done: (l: number[][]) => void } | null = null;
+  let lightView: number[] = [], lightKey = '';
+  const probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  /** the relative luminance (0 to 1, as WCAG counts it) of each patch of about 8 by 8 pixels under a box on the screen */
+  const lightUnder = (b: DOMRect): number[] => {
+    const k = o.canvas.width / o.canvas.clientWidth, w = Math.max(1, Math.round(b.width / 8)), h = Math.max(1, Math.round(b.height / 8));
+    if (!probe || !(k > 0) || b.width < 1) return [];
+    probe.canvas.width = w; probe.canvas.height = h;
+    try {
+      probe.drawImage(o.canvas, b.left * k, b.top * k, b.width * k, b.height * k, 0, 0, w, h);
+      const d = probe.getImageData(0, 0, w, h).data, out: number[] = [];
+      const lin = (v: number) => (v <= 10 ? v / 3294.6 : ((v / 255 + 0.055) / 1.055) ** 2.4);
+      for (let i = 0; i < d.length; i += 4) out.push(0.2126 * lin(d[i]) + 0.7152 * lin(d[i + 1]) + 0.0722 * lin(d[i + 2]));
+      return out;
+    } catch { return []; }
+  };
   flight.onTap((x, y) => {
     if (flight.mode === 'cruise') return;
     const best = pickAt(x, y);
@@ -855,6 +872,14 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       renderer.setRenderTarget(null);
       post = null;
     }
+    if (lightAsk) {
+      // reading the picture back makes the graphics card wait, so it is done only once the view has come to rest, and once for each view
+      const v = [...flight.q.toArray(), Math.log(Math.max(f.alt, 1))] as number[];
+      const still = v.every((x, i) => Math.abs(x - (lightView[i] ?? 9)) < 2e-4);
+      lightView = v;
+      const key = [nearId, ...v.map((x) => x.toFixed(2)), ...lightAsk.boxes.flatMap((b) => [b.left, b.top, b.width, b.height].map(Math.round))].join();
+      if (still) { const a = lightAsk; lightAsk = null; if (key !== lightKey) { lightKey = key; a.done(a.boxes.map(lightUnder)); } }
+    }
 
     // tell the margin where we are, when that changes (and the distance at most once a second)
     if (contextCbs.size) {
@@ -891,7 +916,6 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       target: farNow ? PLACE_NAMES[farNow.id] : system.body(nearId)?.name ?? nearId,
       dist: f.mode !== 'free' ? Math.max(0, len(sub(flight.target.centre(), cam)) - flight.target.radius) : f.alt,
       far: f.mode === 'cruise' ? !!placeAt(len(cam), nearId) : !!farNow,
-      farId: f.mode === 'cruise' ? undefined : farNow?.id,
       illustrative,
       note: (illustrative ? 'Illustrative terrain. The hills and craters here are generated to make the view feel real; they are not the measured surface of Mars' : undefined) ?? (farNow && f.mode !== 'cruise' ? PLACE_NOTES[farNow.id] : undefined) ?? (() => { const y = new Date(system.timeMs).getUTCFullYear(); return y < 1800 || y > 2050 ? `Planet and moon positions are approximate in ${y}` : y < 2000 || y > 2040 ? `Moon positions are approximate in ${y}` : undefined; })() ?? (onTerrain && terrain.source.resolution ? `Detail finer than ${fmtRes(terrain.source.resolution)} is generated, not measured` : onTerrain && !terrain.source.resolution && dBody - terrain.radius <= GENERATED_FROM ? 'This ground is generated, not measured' : undefined),
       tech: `${backend} · ${depthMode} · ${stats.tiles} tiles (${stats.live} kept, ${stats.queued} coming, ${stats.built} built, ${stats.inflight} out) · level ${stats.deepest} · ${fpsShown} fps · ${ratio.toFixed(2)}x`,
@@ -1140,6 +1164,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     drift(v: number) { flight.setDrift(v); },
     /** the look slider, 0.25 to 3 (1 is about 0.08 degrees a pixel) */
     setLookSens(v: number) { flight.setLookSens(v); },
+    /** how bright the next frame is under these boxes: for each, the luminance of its patches */
+    lightBehind(boxes: DOMRect[], done: (l: number[][]) => void) { lightAsk = { boxes, done }; },
     /** brake at once, mid-trip: you stay where you are, flying free, and the place named is the one nearest */
     stop() {
       if (flight.mode !== 'cruise') return;

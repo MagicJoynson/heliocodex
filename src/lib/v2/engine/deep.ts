@@ -647,7 +647,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
   const labels = document.createElement('div');
   labels.className = 'deep-labels';
   labels.setAttribute('aria-hidden', 'true');
-  Object.assign(labels.style, { position: 'fixed', inset: '0', pointerEvents: 'none', overflow: 'hidden', zIndex: '0' });
+  Object.assign(labels.style, { position: 'fixed', inset: '0', pointerEvents: 'none', overflow: 'hidden', zIndex: '0', touchAction: 'none' });
   // just above the 3D view and below everything else on the page
   o.labelsAfter.after(labels);
   // a name that stands for somewhere you can fly to is a button: click or tap it to go there
@@ -656,7 +656,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
   labels.addEventListener('pointerout', (e) => { const t = e.target as HTMLElement; if (t?.dataset?.go) t.style.color = ''; });
   const pool: HTMLSpanElement[] = [];
   const CH = 9.6; // one letter of a name: 14 px Plex Mono (0.6 em) and its spacing (0.08 em)
-  const tagStyle = 'position:absolute;left:0;top:0;white-space:nowrap;font:400 .875rem/1 var(--mono, monospace);letter-spacing:.08em;color:rgba(236,231,220,.72);padding-left:12px;will-change:transform;text-shadow:0 0 3px #000,0 0 6px #000;background:radial-gradient(circle at 4px 50%,transparent 2.4px,rgba(236,231,220,.55) 2.9px,transparent 3.6px) no-repeat;';
+  const tagStyle = 'touch-action:none;position:absolute;left:0;top:0;white-space:nowrap;font:400 .875rem/1 var(--mono, monospace);letter-spacing:.08em;color:rgba(236,231,220,.72);padding-left:12px;will-change:transform;text-shadow:0 0 3px #000,0 0 6px #000;background:radial-gradient(circle at 4px 50%,transparent 2.4px,rgba(236,231,220,.55) 2.9px,transparent 3.6px) no-repeat;';
 
   const ringBg = 'radial-gradient(circle at 4px 50%,transparent 2.4px,rgba(236,231,220,.55) 2.9px,transparent 3.6px)';
   const ringBgR = 'radial-gradient(circle at calc(100% - 4px) 50%,transparent 2.4px,rgba(236,231,220,.55) 2.9px,transparent 3.6px)';
@@ -953,7 +953,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
   };
   /** a Local Group galaxy by name: where it is (parsecs from the Sun) and how far out to stand to see it */
   const galaxyAt = (name: string): { p: V3; stand: number; label: string } | null => { const g = lg.find((x) => x.name === name); return g ? { p: g.p, stand: name === 'LMC' || name === 'SMC' ? 25_000 : 90_000, label: name === 'LMC' ? 'the Large Magellanic Cloud' : name === 'SMC' ? 'the Small Magellanic Cloud' : name } : null; };
-  return { update, ready: settled, galaxyAt, dispose, lgCentre: lgMid, starAt, starName: (i: number) => starNames.find((s) => s.i === i)?.name, load: () => open() };
+  return { labels, update, ready: settled, galaxyAt, dispose, lgCentre: lgMid, starAt, starName: (i: number) => starNames.find((s) => s.i === i)?.name, load: () => open() };
 }
 
 function smooth(a: number, b: number, x: number) {
