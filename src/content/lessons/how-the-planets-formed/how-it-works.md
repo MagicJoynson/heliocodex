@@ -51,8 +51,8 @@ A flat, spinning disc explains all four.
 | Dust sticks | Grains collide gently and cling, growing to pebbles | Not well timed |
 | Planetesimals | Swarms of pebbles clump under their own gravity into bodies kilometres across | Not well understood |
 | Runaway | The biggest bodies pull in the most, and grow fastest | Within about a million years for the first large bodies |
-| The gas goes | The young Sun's light and wind clear the gas away. Giant planets must be finished by now | A few million years, about 5 at most here |
-| Final collisions | In the inner system, perhaps two dozen bodies between the size of the Moon and of Mars collide and merge into four planets | Tens of millions of years, about 100 for the Earth |
+| The gas goes | The young Sun's light and wind clear the gas away. Giant planets must be finished by now | About 5 million years here, and a few million round other young stars |
+| Final collisions | In the inner system, perhaps two dozen bodies between the size of the Moon and of Mars collide and merge into four planets | Tens of millions of years, and about 100 million for the Earth |
 
 The step from pebbles to planetesimals is the hard one. Pebbles tend to bounce or shatter, not stick, and they should spiral into the Sun before they grow. Current thinking is that they gather in dense swarms that collapse all at once.
 

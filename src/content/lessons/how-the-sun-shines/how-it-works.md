@@ -42,7 +42,7 @@ Step by step, four protons become one helium nucleus. The helium has 0.7 per cen
 | Turns into energy | About 4 million tonnes of it |
 | Shines with | 380 million million million million watts |
 
-**The slow way out.** The energy starts as gamma rays, and it does not get far. The inside of the Sun is so crowded that a ray of light travels a tiny distance before it is absorbed and sent off again in a new direction. It staggers outwards like someone lost in a crowd. Estimates of how long the journey takes have ranged from tens of thousands of years to a million. NASA’s Sun facts page gives about 170,000 years to the top of this zone.
+**The slow way out.** The energy starts as gamma rays, and it does not get far. The inside of the Sun is so crowded that a ray of light travels a tiny distance before it is absorbed and sent off again in a new direction. It staggers outwards like someone lost in a crowd. Estimates of how long the journey takes have ranged from tens of thousands of years to a million. NASA’s Sun facts page gives about 170,000 years to reach the layer where the gas starts to churn.
 
 For the last third of the way the gas itself carries the heat, rising and sinking like water in a pan. At the visible surface the light finally gets clear, and reaches the Earth 8 minutes and 19 seconds later. The sunlight on your hand today is energy that was made before there were cities.
 
