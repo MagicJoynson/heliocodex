@@ -539,6 +539,8 @@ import { groups } from '../lib/nav';
       // on a touch screen a tap on a world selects it and a card offers Fly here; with a mouse a click flies at once
       const coarse = matchMedia('(pointer: coarse)').matches;
       let picked = '';
+      // a name in the middle of a line: "the Sun", "the Moon"
+      const midLine = (n: string) => n === 'Moon' ? 'the Moon' : n.replace(/^The /, 'the ');
       const lightText = (m: number) => { const sec = m / 299_792_458; return sec < 1 ? '' : sec < 90 ? `Light takes ${Math.round(sec)} s` : sec < 5400 ? `Light takes ${Math.round(sec / 60)} min` : sec < 172800 ? `Light takes ${(sec / 3600).toFixed(1)} h` : ''; };
       const startedAt = performance.now();
       try {
@@ -555,14 +557,14 @@ import { groups } from '../lib/nav';
           forceWebGL: params.has('gl') || (() => { try { return sessionStorage.getItem('hc-gl') === '1'; } catch { return false; } })(),
           onReadout(r) {
             if (r.mode === 'cruise') {
-              $('r-k').textContent = `On the way to ${world?.focus.name ?? r.target}`;
+              $('r-k').textContent = `On the way to ${midLine(world?.focus.name ?? r.target)}`;
               $('r-v').textContent = fmt(r.dist);
               $('r-k2').textContent = '';
             } else {
-              const name = world?.focus.name ?? r.target;
-              // circling: how far from what you are looking at; flying yourself: how high above the ground
-              $('r-k').textContent = r.far ? 'Your distance from the Sun' : r.mode === 'free' ? `Height above ${r.target}` : name === 'the Sun' ? 'Distance to the Sun\u2019s surface' : `Distance to ${name}`;
-              $('r-v').textContent = fmt(r.mode === 'free' || r.far ? (r.far ? shown(r.alt) : r.alt) : r.dist);
+              const name = midLine(r.of ?? world?.focus.name ?? r.target);
+              // the same words circling and flying: how high above the surface (a place with no surface is a distance)
+              $('r-k').textContent = r.far ? 'Your distance from the Sun' : r.solid ? `Height above ${name}` : `Distance to ${name}`;
+              $('r-v').textContent = fmt(r.far ? shown(r.alt) : r.dist);
               $('r-k2').textContent = r.mode === 'free' ? (r.coasting ? `${fmtSpeed(r.speed)}${accel(r.speed)} · coasting${coarse ? '' : ', X to stop'}` : `${fmtSpeed(r.speed)}${accel(r.speed)}`) : football && r.far ? `Sun as a football: ${fmt(shown(r.alt) * (0.22 / (SUN_WIDTH_KM * 1000)))}` : r.mode === 'orbit' ? 'Circling' : '';
               if (r.mode === 'free') $('r-k2').textContent = `${r.speed > 0.5 ? 'Flying' : 'Looking around'} · ${$('r-k2').textContent}`;
             }
@@ -594,7 +596,7 @@ import { groups } from '../lib/nav';
               const free = r.mode === 'free', group = $('gears') as HTMLElement, pill = gearPill() as HTMLElement;
               group.hidden = !body.classList.contains('arrived') || (!free && r.mode !== 'orbit');
               if (pill.hidden === free) { pill.hidden = !free; if (!free) shutGear(); }
-              const b = $('mode-btn'), name = free && world ? world.circleName : '';
+              const b = $('mode-btn'), name = free && world ? midLine(world.circleName) : '';
               const label = !free ? 'Look around' : narrow.matches || !name ? 'Circle' : `Circle ${name}`;
               if (b.textContent !== label) { b.textContent = label; b.setAttribute('aria-label', !free ? 'Look around: fly free from here' : `Circle ${name}`); }
             }
@@ -642,7 +644,7 @@ import { groups } from '../lib/nav';
             else if (trail.at(-1)?.[0] !== id) { trail.push([id, name]); if (trail.length > 40) trail.shift(); }
             refreshBack();
             if (stoppedHere) { stoppedHere = false; $('said').textContent = `Stopped, flying free. Nearest: ${name}.`; }
-            else if (!body.classList.contains('touring')) $('said').textContent = `Now at ${name}.`;
+            else if (!body.classList.contains('touring')) $('said').textContent = `Now at ${midLine(name)}.`;
             // remember where you are, in the address (so a reload or a shared link comes back here) and for this tab
             try { sessionStorage.setItem('hc-at', id); } catch {}
             const u = new URL(location.href); u.searchParams.set('go', id); u.searchParams.delete('d'); history.replaceState(history.state, '', u);
@@ -658,7 +660,7 @@ import { groups } from '../lib/nav';
             $('step-back').removeAttribute('inert'); refreshBack();
             $('scale').removeAttribute('inert'); $('crumbs').removeAttribute('inert');
             $('threshold').setAttribute('inert', '');
-            $('said').textContent = `The 3D view is ready, at ${world.focus.name}. The controls are at the end of the page. Press M for the guide.`;
+            $('said').textContent = `The 3D view is ready, at ${midLine(world.focus.name)}. The controls are at the end of the page. Press M for the guide.`;
             if (!prefs.coached) { $('coach').hidden = false; body.classList.add('coaching'); }
             else { showHint(9000); }
             // ?go=<id>&d=<km>: carry on to a place once the way in has arrived (the atlas links here)
@@ -1053,9 +1055,9 @@ import { groups } from '../lib/nav';
       }
       const flyHint = () => {
         const h = $('hint');
-        h.querySelector('.fine-only')!.textContent = 'Drag to look around · scroll to zoom · W A S D to move · E and Q up and down · . and , for speed · X brakes · Esc stops you, then circles a world (not near the ground)';
+        h.querySelector('.fine-only')!.textContent = 'Drag to look around · Scroll to zoom · W A S D to fly · F to circle again';
         h.querySelector('.coarse-only')!.textContent = 'Drag to look · spread two fingers to go closer · hold the pad to fly';
-        h.querySelector('.brief-only')!.textContent = 'Drag to look · hold the pad to fly';
+        h.querySelector('.brief-only')!.textContent = 'Drag to look · Spread to zoom';
         showHint(8000);
       };
       const circleHint = () => {
@@ -1065,8 +1067,8 @@ import { groups } from '../lib/nav';
         h.querySelector('.brief-only')!.textContent = 'Drag to go round · Spread to zoom';
         showHint(6000);
       };
-      const toggleFly = () => { const on = world.mode !== 'free'; world.setFree(on, true); if (on) flyHint(); else circleHint(); };
-      $('mode-btn').addEventListener('click', () => { toggleFly(); $('said').textContent = world.mode === 'free' ? 'Looking around.' : `Circling ${world.circleName}.`; });
+      const toggleFly = () => { const on = world.mode !== 'free'; world.setFree(on, true); if (on) flyHint(); else circleHint(); $('said').textContent = on ? 'Looking around.' : `Circling ${midLine(world.focus.name)}.`; };
+      $('mode-btn').addEventListener('click', toggleFly);
       world.onPadFree(() => { if (body.classList.contains('arrived')) toggleFly(); });
       world.onGear((g) => { $('said').textContent = `Speed: ${gearName(g)}.`; if (!$('gears').hidden && !gearPanel().contains(document.activeElement)) openGear(); });
       gearPill().addEventListener('click', () => { if (gearPanel().hidden) { openGear(true); ($('throttle') as HTMLElement).focus({ preventScroll: true }); } else { shutGear(); } });
@@ -1204,7 +1206,7 @@ import { groups } from '../lib/nav';
         if (e.code === 'KeyB' && !e.shiftKey) goBack();
         else if (e.key === 'Escape' && world.mode === 'cruise') { stoppedHere = true; world.stop(); }
         else if (e.key === 'Escape' && world.mode === 'free') world.setFree(false);
-        else if (e.code === 'KeyF' && !e.repeat && world.mode !== 'cruise') { toggleFly(); $('said').textContent = world.mode === 'free' ? 'Looking around.' : `Circling ${world.circleName}.`; }
+        else if (e.code === 'KeyF' && !e.repeat && world.mode !== 'cruise') toggleFly();
         else if (e.key === '[' || e.key === ']') {
           const i = ORDER.indexOf(world.focus.id);
           const n = i < 0 ? (e.key === ']' ? 0 : ORDER.length - 1) : (i + (e.key === ']' ? 1 : ORDER.length - 1)) % ORDER.length;

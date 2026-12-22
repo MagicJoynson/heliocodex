@@ -91,7 +91,7 @@ export function createFlight(canvas: HTMLElement) {
   const pixelAngle = () => (2 * Math.tan(THREE.MathUtils.degToRad(fovDeg / 2))) / Math.max(1, canvas.clientHeight);
   const setGear = (g: number) => { const n = clamp(Math.round(g), 0, GEARS.length); if (n !== gear) { gear = n; onGear?.(gear); } };
   let lastFloor = 0, lastR = 0, floorOff = 0;
-  let wheelRun = 0, wheelAt = 0, wheelSign = 0;
+  let wheelRun = 0, wheelAt = 0, wheelSign = 0, wheelNotched = true;
   let reduced = false; // reduced motion: no drift after a drag, faster settling
   let lookSens = 1; // the look slider: 1 is about 0.08 degrees of turn for each pixel dragged
   let lastLookAt = -1e9; // when you last turned the view yourself (levelling waits for a moment of calm)
@@ -215,10 +215,13 @@ export function createFlight(canvas: HTMLElement) {
     // one notch (100 pixels) is about a fifth of the distance. A wheel kept spinning builds up to four times that, because
     // the way from a world to the edge of the view is 45 powers of e: a few seconds of spinning rather than a minute
     const notches = clamp(px / 100, -2.4, 2.4), now = performance.now();
-    if (now - wheelAt > 250 || Math.sign(notches) !== wheelSign) wheelRun = 0;
+    if (now - wheelAt > 250 || Math.sign(notches) !== wheelSign) { wheelRun = 0; wheelNotched = true; }
     wheelAt = now; wheelSign = Math.sign(notches); wheelRun += Math.abs(notches);
     // only a notched wheel builds up: a trackpad sends a stream of small steps and already has its own momentum
-    const by = notches * 0.18 * (Math.abs(px) >= 50 ? 1 + clamp((wheelRun - 4) / 4, 0, 3) : 1);
+    // (a wheel's own count goes in whole notches of 120; a hard swipe has big steps too, so size alone cannot tell them apart)
+    const own = (e as WheelEvent & { wheelDeltaY?: number }).wheelDeltaY;
+    wheelNotched &&= !e.ctrlKey && (e.deltaMode === 1 || (!!own && own % 120 === 0));
+    const by = notches * 0.18 * (wheelNotched ? 1 + clamp((wheelRun - 4) / 4, 0, 3) : 1);
     if (mode === 'free') {
       pinchLeft = clamp(pinchLeft + by, -3, 3);
       zoomAt = by < 0 ? { x: e.clientX, y: e.clientY } : null;
@@ -459,9 +462,11 @@ export function createFlight(canvas: HTMLElement) {
         // the drag takes hold of the view, so the camera turns against the hand; a stick turns it the way it is pushed
         const kk = pixelAngle() * lookSens;
         rotate(norm(add(scale(upv(), 1 - ground), scale(upLocal, ground))), look.dx * kk - stick.dx);
-        const before = q.clone();
+        const before = q.clone(), was = Math.abs(dot(fwd(), upLocal));
         rotate(right(), look.dy * kk - stick.dy);
-        if (ground > 0.5 && Math.abs(dot(fwd(), upLocal)) > Math.sin(THREE.MathUtils.degToRad(88))) q.copy(before);
+        // not past straight down, but always back from it: zooming in leaves you facing the ground, and a slow drag has to get you out
+        const now = Math.abs(dot(fwd(), upLocal));
+        if (ground > 0.5 && now > was && now > Math.sin(THREE.MathUtils.degToRad(88))) q.copy(before);
         look = { dx: 0, dy: 0 };
       }
       // the arrows turn you, gently
@@ -610,6 +615,8 @@ export function createFlight(canvas: HTMLElement) {
     loCap = len(r) < lim ? len(r) : Infinity; loVel = 0;
     dist = distGoal = len(r);
     dir = clampEl(norm(r));
+    // face it now, so the blend knows how far round the view has to come and takes the time that needs
+    lookAlong(scale(dir, -1), UP);
     mode = 'orbit';
   }
 
