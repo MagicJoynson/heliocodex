@@ -1,10 +1,13 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "Laughlin, Bodenheimer and Adams 1997, The end of the main sequence (Astrophysical Journal 482, 420): a 0.1 solar mass star burns hydrogen for somewhat more than 6 trillion years", url: "https://doi.org/10.1086/304125" }
   - { label: "ESA Gaia Data Release 3", url: "https://www.cosmos.esa.int/web/gaia/dr3" }
   - { label: "NASA, Types of stars", url: "https://science.nasa.gov/universe/stars/types/" }
   - { label: "NASA, Exoplanets (Proxima Centauri b)", url: "https://science.nasa.gov/exoplanets/" }
   - { label: "HYG star database v4.4, David Nash", url: "https://codeberg.org/astronexus/hyg" }
+  - { label: "RECONS (Georgia State University), Census of objects nearer than 10 parsecs", url: "http://www.recons.org/census.posted.htm" }
+  - { label: "Kirkpatrick and others, The field substellar mass function: 525 L, T and Y dwarfs within 20 parsecs (arXiv 2011.11616)", url: "https://arxiv.org/abs/2011.11616" }
 questions:
   - kind: recall
     q: "How long does the light of Proxima Centauri take to reach us?"
@@ -50,6 +53,6 @@ Red dwarfs are the smallest main sequence stars, a fraction of the Sun's size an
 
 The nearest star that you can see with the naked eye is not Proxima. It is Alpha Centauri, also called Rigil Kentaurus, in the southern constellation Centaurus, and it is the closest main sequence star you can see unaided. It is a close pair of stars, with Proxima going round the two of them, and Proxima is the part that cannot be seen without a telescope.
 
-A few red dwarfs can be found with a backyard telescope. Lalande 21185 in Ursa Major is one in the north, and Lacaille 8760 in Microscopium is one in the south. Fainter still are the brown dwarfs, which are not true stars. They have between 13 and 80 times the mass of Jupiter, too little for the steady fusion that powers a star, and they give out almost no visible light. One of them, LSR J1835+3259, lies 20 light years away in Lyra. Astronomers have seen a few brown dwarfs in infrared light, but none can be seen with the eye or a backyard telescope.
+A few red dwarfs can be found with a backyard telescope. Lalande 21185 in Ursa Major is one in the north, and Lacaille 8760 in Microscopium is one in the south. Fainter still are the brown dwarfs, which are not true stars. They have between 13 and 80 times the mass of Jupiter, too little for the steady fusion that powers a star, and they give out almost no visible light. One of them, LSR J1835+3259, lies 20 light years away in Lyra. Astronomers have found hundreds of them within about 65 light years, mostly in infrared light, but none can be seen with the eye or a backyard telescope.
 
 Proxima has a planet, too. Proxima b is the closest planet known outside the Solar System, about 4.25 light years away.
