@@ -13,6 +13,19 @@ sources:
   - { label: "NASA NSSDC Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
   - { label: "NIST, the Newtonian constant of gravitation", url: "https://physics.nist.gov/cgi-bin/cuu/Value?bg" }
 lastChecked: 2026-11-13
+questions:
+  - kind: recall
+    q: "What does the rocket equation say the speed gained is?"
+    a: "The exhaust speed times the natural logarithm of full mass divided by empty mass."
+    why: "It comes from momentum never being lost."
+  - kind: apply
+    q: "A rocket’s full mass is ten times its empty mass, and its exhaust speed is 3.5 km/s. About what speed does it gain?"
+    a: "About 8 km/s."
+    why: "Ln of 10 is 2.30, and 3.5 times 2.30 is 8.06."
+  - kind: mistake
+    q: "Is a kilogram of fuel burned at the start worth as much speed as one burned at the end?"
+    a: "No. The late kilogram adds far more, because the rocket is lighter by then."
+    why: "Each small loss of mass adds speed in proportion to its share of the rocket."
 ---
 This level derives the rocket equation from the fact that momentum is never lost, and shows where the logarithm in it comes from. That logarithm is the reason most of a rocket is fuel, the reason rockets come in stages, and the reason a spacecraft with a feeble engine can outrun one with a mighty one. The sums are done here unless a source is named.
 

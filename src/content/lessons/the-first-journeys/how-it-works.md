@@ -26,6 +26,19 @@ sources:
   - { label: "NASA image library, Earthset from Artemis II (art002e021278)", url: "https://images.nasa.gov/details/art002e021278" }
   - { label: "NASA image library, Harrison Schmitt beside a boulder (AS17-140-21496)", url: "https://images.nasa.gov/details/as17-140-21496" }
 lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "Which robots reached the Moon before any person?"
+    a: "The Soviet Luna probes, Luna 2 in 1959 and Luna 3, which photographed the far side."
+    why: "Luna 2 was the first thing made by people to touch another world."
+  - kind: apply
+    q: "Apollo 11 landed at 20:17 Greenwich time on 20 July 1969. Armstrong was outside for 2 hours 31 minutes. Were both astronauts on the Moon the whole 21 hours?"
+    a: "No. They were on the Moon more than 21 hours but outside for only 2 hours 31 minutes."
+    why: "The rest of the time they were inside the lander."
+  - kind: mistake
+    q: "Did Artemis II land on the Moon?"
+    a: "No. The crew swung round the far side and came home without landing or entering orbit."
+    why: "The flight lasted 9 days and 1 hour."
 ---
 **Sputnik.** The ball itself held little more than batteries and a radio. Four aerials trailed behind it, each in two parts 2.4 and 2.9 metres long. Its path took it from about 228 km above the ground at the lowest to about 947 km at the highest. The batteries ran out on 26 October 1957. The thin air at that height slowly dragged it down, and it burned up on 4 January 1958 after 1,440 trips round the Earth. Sputnik is simply the Russian word for a satellite.
 

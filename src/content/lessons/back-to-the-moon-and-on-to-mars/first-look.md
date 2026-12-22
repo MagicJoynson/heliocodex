@@ -11,6 +11,19 @@ sources:
   - { label: "NASA/JPL, Mars 2020 Perseverance quick facts (launch 30 July 2020, landing 18 February 2021)", url: "https://www.jpl.nasa.gov/news/press_kits/mars_2020/landing/quick_facts" }
 lastChecked: 2026-11-13
 recheck: { what: "The Artemis, Moon base and Chinese landing plans and dates, and whether Starship has been refuelled in orbit", by: 2027-02-13 }
+questions:
+  - kind: recall
+    q: "Why do the new Moon plans aim for the poles?"
+    a: "Ice lies in craters that the Sun never reaches, and it could give water, air and fuel."
+    why: "Apollo landed near the equator, where it is easier to reach and well lit."
+  - kind: apply
+    q: "A crew on the Moon splits ice by electricity. What two things do they get, and what are they good for together?"
+    a: "Oxygen to breathe and hydrogen, which together are rocket fuel."
+    why: "Melted, the ice is also water to drink."
+  - kind: mistake
+    q: "Is going back to the Moon a repeat of Apollo?"
+    a: "No. The plans are to stay, not visit, and to land at the poles where the ice is."
+    why: "Apollo stayed a few days at most."
 ---
 Twelve people walked on the Moon between July 1969 and December 1972. Then nobody went back. For more than fifty years every person who left the ground stayed within a few hundred kilometres of it, going round and round the Earth.
 

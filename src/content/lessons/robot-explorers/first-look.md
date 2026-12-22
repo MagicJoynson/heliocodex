@@ -19,6 +19,19 @@ sources:
   - { label: "NASA, Ingenuity Mars helicopter", url: "https://science.nasa.gov/mission/mars-2020-perseverance/ingenuity-mars-helicopter/" }
   - { label: "NASA, Parker Solar Probe makes history with closest pass to Sun", url: "https://science.nasa.gov/science-research/heliophysics/nasas-parker-solar-probe-makes-history-with-closest-pass-to-sun/" }
   - { label: "NASA, Artemis II crew eclipses record for farthest human spaceflight", url: "https://www.nasa.gov/news-release/nasas-artemis-ii-crew-eclipses-record-for-farthest-human-spaceflight" }
+questions:
+  - kind: recall
+    q: "Which spacecraft has visited all four giant planets?"
+    a: "Voyager 2."
+    why: "The Voyagers used the pull of each planet to fling them on to the next."
+  - kind: apply
+    q: "A probe is to study how a planet’s seasons change over several years. Should it fly past or orbit?"
+    a: "Orbit, since a fly-past gives only a few hours close up."
+    why: "Cassini stayed in orbit at Saturn for 13 years."
+  - kind: mistake
+    q: "Is flying past a world harder than landing on it?"
+    a: "No. Flying past is the easy part, and landing is much harder."
+    why: "Perseverance had to be lowered on ropes from a hovering frame."
 ---
 No person has ever been further from home than the Moon. Everything else that has been seen from close up, every planet, every moon, every comet and asteroid, was seen by a machine sent in our place. A machine needs no air, food or way home, and it can spend years on the journey. This line shows how far they have gone. The furthest, Voyager 1, is about 64,000 times further away than any person has been. On this line the whole of human travel is far too short to see.
 

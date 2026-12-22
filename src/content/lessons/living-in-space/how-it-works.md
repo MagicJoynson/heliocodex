@@ -9,6 +9,19 @@ sources:
   - { label: "NASA, Mir Mission Chronicle (NASA/TP-98-207890), Mir 17", url: "https://www.nasa.gov/wp-content/uploads/static/history/SP-4225/documentation/mmc/mirmc-mir17.pdf" }
   - { label: "NASA, President Trump Welcomes Home Record-breaking NASA Astronaut Peggy Whitson", url: "https://www.nasa.gov/news-release/president-trump-welcomes-home-record-breaking-nasa-astronaut-peggy-whitson/" }
 lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "How much water per person does the station’s recovery system save?"
+    a: "It cuts the need by 65 per cent, to about a third of a gallon a day."
+    why: "Without recycling each person would need about a gallon."
+  - kind: apply
+    q: "The station takes 90 minutes for one lap. How many laps in a day?"
+    a: "16."
+    why: "There are 1,440 minutes in a day, and 1,440 divided by 90 is 16."
+  - kind: mistake
+    q: "Is the station floating because it is too far from the Earth to feel gravity?"
+    a: "No. At about 6,771 km from the Earth’s centre it is only 6 per cent further than the ground, and gravity is still strong."
+    why: "It floats because it is falling."
 ---
 **The station in numbers.** These are NASA's own figures.
 

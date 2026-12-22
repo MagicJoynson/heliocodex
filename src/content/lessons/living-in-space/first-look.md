@@ -8,6 +8,19 @@ sources:
   - { label: "NASA History, Mir Space Station (SP-4225)", url: "https://www.nasa.gov/history/SP-4225/mir/mir.htm" }
   - { label: "NASA, Mir Mission Chronicle (NASA/TP-98-207890), Mir 17", url: "https://www.nasa.gov/wp-content/uploads/static/history/SP-4225/documentation/mmc/mirmc-mir17.pdf" }
   - { label: "NASA, President Trump Welcomes Home Record-breaking NASA Astronaut Peggy Whitson", url: "https://www.nasa.gov/news-release/president-trump-welcomes-home-record-breaking-nasa-astronaut-peggy-whitson/" }
+questions:
+  - kind: recall
+    q: "About how often does the space station go round the Earth?"
+    a: "Once every 90 minutes."
+    why: "So the Sun rises and sets 16 times in every 24 hours."
+  - kind: apply
+    q: "An astronaut floats beside the station. Is gravity absent there?"
+    a: "No. It is still about nine tenths as strong as on the ground, and the station and the astronaut are falling together."
+    why: "They float because they are falling round the Earth."
+  - kind: mistake
+    q: "Is living with no weight good for the body?"
+    a: "No. Bones lose 1 to 1.5 per cent of their mineral each month and muscles shrink, so astronauts exercise every day."
+    why: "The body was built for the ground."
 ---
 About 400 km above your head there is a house. It is 109 metres from end to end, about the length of a football pitch, and it weighs about 420 tonnes. It was carried up in pieces and bolted together in orbit. Seven people usually live in it. Since November 2000 there has not been one moment when it was empty, so for more than 25 years some of the human race has always been off the planet. It is the International Space Station.
 

@@ -23,6 +23,19 @@ sources:
   - { label: "NASA, Apollo landing site coordinates", url: "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html" }
   - { label: "NASA image library, Earthset from Artemis II (art002e021278)", url: "https://images.nasa.gov/details/art002e021278" }
   - { label: "NASA image library, Harrison Schmitt beside a boulder (AS17-140-21496)", url: "https://images.nasa.gov/details/as17-140-21496" }
+questions:
+  - kind: recall
+    q: "What was launched on 4 October 1957?"
+    a: "Sputnik, the first artificial satellite."
+    why: "It was a polished metal ball 58 cm across."
+  - kind: apply
+    q: "Twelve people walked on the Moon in six landings. How many landings were there and how many people on each?"
+    a: "Six landings, with two people walking on each."
+    why: "Twelve divided by six is two."
+  - kind: mistake
+    q: "Is it true that astronauts went to the Moon again after 1972 before Artemis II?"
+    a: "No. For more than fifty years nobody went further than a few hundred kilometres from the ground."
+    why: "Artemis II flew round the Moon in April 2026."
 ---
 The space age began with a beep. On 4 October 1957 the Soviet Union launched a polished metal ball called Sputnik. It was 58 cm across, about the size of a beach ball, and weighed 83.6 kg, about as much as a grown man. It circled the Earth every 96 minutes, and for 22 days its radio sent out a steady beep that anyone with a receiver could hear. This photograph shows a replica of it. A month later a second Sputnik carried a dog called Laika.
 
