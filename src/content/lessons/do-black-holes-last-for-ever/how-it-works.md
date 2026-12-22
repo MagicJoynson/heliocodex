@@ -9,7 +9,6 @@ sources:
   - { label: "S. W. Hawking, Black hole explosions?, Nature 248 (1974)", url: "https://www.nature.com/articles/248030a0" }
   - { label: "NASA image library, Stephen Hawking at NASA's 50th anniversary lecture", url: "https://images.nasa.gov/details/200804210009HQ" }
   - { label: "NASA image library, Fermi sees the gamma-ray sky", url: "https://images.nasa.gov/details/GSFC_20171208_Archive_e002215" }
-lastChecked: 2026-11-12
 questions:
   - kind: recall
     q: "How does the temperature of a black hole change as its mass goes up?"

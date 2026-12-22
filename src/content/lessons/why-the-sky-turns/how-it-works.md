@@ -5,7 +5,6 @@ sources:
   - { label: "Sky & Telescope, Meet Kochab, a guardian of the pole", url: "https://skyandtelescope.org/astronomy-news/meet-kochab-guardian-pole/" }
   - { label: "Polaris: the mathematics of navigation and the shape of the Earth (arXiv 2206.07491)", url: "https://arxiv.org/abs/2206.07491" }
   - { label: "NASA, Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
-lastChecked: 2026-11-11
 questions:
   - kind: recall
     q: "How fast does the Earth’s spin carry someone standing on the equator?"

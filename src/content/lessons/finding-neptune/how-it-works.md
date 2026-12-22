@@ -13,7 +13,6 @@ sources:
   - { label: "IAU Commission 4, Historical Reflections on the Work of IAU Commission 4 (Ephemerides) (arXiv)", url: "https://arxiv.org/abs/1511.01546" }
   - { label: "Batygin and Brown, Evidence for a distant giant planet in the Solar System (Astronomical Journal, 2016)", url: "https://arxiv.org/abs/1601.05438" }
   - { label: "Live Science, Planet Nine: is the search for this elusive world nearly over?", url: "https://www.livescience.com/space/planets/planet-nine-is-the-search-for-this-elusive-world-nearly-over" }
-lastChecked: 2026-11-13
 recheck: { what: "Whether Planet Nine, or any other large planet beyond Neptune, has been found", by: 2027-05-13 }
 questions:
   - kind: recall

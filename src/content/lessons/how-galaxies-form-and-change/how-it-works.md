@@ -7,7 +7,6 @@ sources:
   - { label: "ESA, Galactic ghosts: Gaia uncovers major event in the formation of the Milky Way (31 October 2018)", url: "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Galactic_ghosts_Gaia_uncovers_major_event_in_the_formation_of_the_Milky_Way" }
   - { label: "Sawala et al., No certainty of a Milky Way-Andromeda collision (Nature Astronomy, 2025; arXiv copy)", url: "https://arxiv.org/abs/2408.00064" }
   - { label: "NASA, NASA's Hubble Shows Milky Way is Destined for Head-On Collision (31 May 2012)", url: "https://science.nasa.gov/missions/hubble/nasas-hubble-shows-milky-way-is-destined-for-head-on-collision" }
-lastChecked: 2026-11-11
 questions:
   - kind: recall
     q: "Which gathered first, dark matter or ordinary gas?"

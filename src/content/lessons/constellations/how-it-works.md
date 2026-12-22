@@ -7,7 +7,6 @@ sources:
   - { label: "University of Rochester, Precession of the equinoxes", url: "https://www.pas.rochester.edu/~blackman/ast104/precession.html" }
   - { label: "Ian Ridpath, Star Tales: Lacaille's southern survey", url: "http://www.ianridpath.com/startales/startales1d.html" }
   - { label: "Ian Ridpath, Star Tales: Bayer's Uranometria and Bayer letters", url: "http://www.ianridpath.com/startales/bayer.html" }
-lastChecked: 2026-11-10
 questions:
   - kind: recall
     q: "Why does each star rise about four minutes earlier every night?"

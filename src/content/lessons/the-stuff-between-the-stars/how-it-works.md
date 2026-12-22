@@ -6,7 +6,6 @@ sources:
   - { label: "Hartmann, Investigations on the spectrum and orbit of delta Orionis, Astrophysical Journal 19, 268 (1904; scan in Internet Archive)", url: "https://archive.org/details/sim_astrophysical-journal_1904-05_19_4" }
   - { label: "Harvard CfA, A 1,000-light-year-wide bubble surrounds Earth (Local Bubble, 2022)", url: "https://www.cfa.harvard.edu/news/1000-light-year-wide-bubble-surrounding-earth-source-all-nearby-young-stars" }
   - { label: "Zucker et al., The Local Bubble's origin in star formation and supernovae (Nature 2022, arXiv)", url: "https://arxiv.org/abs/2201.05124" }
-lastChecked: 2026-11-11
 questions:
   - kind: recall
     q: "Why does dust make a star look redder?"

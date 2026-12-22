@@ -11,7 +11,6 @@ sources:
   - { label: "Asphaug and Benz, Size, density, and structure of Comet Shoemaker-Levy 9 inferred from the physics of tidal breakup (Icarus, 1996)", url: "https://experts.arizona.edu/en/publications/size-density-and-structure-of-comet-shoemaker-levy-9-inferred-fro/" }
   - { label: "NASA, Moon facts (moving away 3.8 cm a year)", url: "https://science.nasa.gov/moon/facts/" }
   - { label: "NIST, the Newtonian constant of gravitation", url: "https://physics.nist.gov/cgi-bin/cuu/Value?bg" }
-lastChecked: 2026-11-13
 questions:
   - kind: recall
     q: "Why does the tide fall with the cube of the distance, when the pull itself falls with the square?"

@@ -14,7 +14,6 @@ sources:
   - { label: "SETI Institute, the Drake equation", url: "https://www.seti.org/research/seti-101/drake-equation/" }
   - { label: "Price and others 2020, the Breakthrough Listen search of 1,327 nearby stars", url: "https://arxiv.org/abs/1906.07750" }
   - { label: "Sheikh and others 2021, analysis of the Breakthrough Listen signal blc1", url: "https://arxiv.org/abs/2111.06350" }
-lastChecked: 2026-11-10
 questions:
   - kind: recall
     q: "What are the three piles that everything written about life elsewhere falls into?"

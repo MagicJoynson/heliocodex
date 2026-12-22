@@ -7,7 +7,6 @@ sources:
   - { label: "Bird and others 1995, Detection of a cosmic ray with measured energy well beyond the expected cutoff", url: "https://arxiv.org/abs/astro-ph/9410067" }
   - { label: "University of Utah, Solving the mystery of the OMG particle (2023)", url: "https://www.physics.utah.edu/news/solving-the-mystery-of-the-omg-particle/" }
   - { label: "Abbott et al. 2017, The Astrophysical Journal Letters 848, L12", url: "https://doi.org/10.3847/2041-8213/aa91c9" }
-lastChecked: 2026-11-11
 questions:
   - kind: recall
     q: "Why does IceCube look down through the Earth as well as up?"

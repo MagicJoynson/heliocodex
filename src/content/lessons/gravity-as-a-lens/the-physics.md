@@ -5,7 +5,6 @@ sources:
   - { label: "Sauer and Schütz, Exploring Gravitational Lensing (arXiv, 2019)", url: "https://arxiv.org/abs/1905.07174" }
   - { label: "NASA JPL, astrodynamic parameters (the Sun's gravity)", url: "https://ssd.jpl.nasa.gov/astro_par.html" }
   - { label: "IAU 2015 Resolution B3, the Sun's nominal radius", url: "https://arxiv.org/abs/1510.07674" }
-lastChecked: 2026-11-13
 questions:
   - kind: recall
     q: "How closely did the 2005 radio measurement with the Very Long Baseline Array agree with Einstein?"

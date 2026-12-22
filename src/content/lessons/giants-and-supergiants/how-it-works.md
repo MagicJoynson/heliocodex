@@ -15,7 +15,6 @@ sources:
   - { label: "ESO, Vigorous atmospheric motions in the red supergiant Antares (eso1726)", url: "https://www.eso.org/public/news/eso1726/" }
   - { label: "Ohnaka and others, High spectral resolution imaging of the dynamical atmosphere of Antares (A&A, 2013)", url: "https://arxiv.org/abs/1304.4800" }
   - { label: "ESO, First close-up picture of a star outside our galaxy", url: "https://www.eso.org/public/news/eso2417/" }
-lastChecked: 2026-11-12
 questions:
   - kind: recall
     q: "How long will the Sun stay a red giant?"

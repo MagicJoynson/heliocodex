@@ -5,7 +5,6 @@ sources:
   - { label: "NIST, Pair of aluminium atomic clocks reveal Einstein’s relativity at a personal scale (2010)", url: "https://www.nist.gov/news-events/news/2010/09/nist-pair-aluminum-atomic-clocks-reveal-einsteins-relativity-personal-scale" }
   - { label: "Richard Pogge, Ohio State University, Real-world relativity: the GPS navigation system", url: "https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps.html" }
   - { label: "ESO, First image of a black hole (2019). Picture: EHT Collaboration, CC BY 4.0", url: "https://www.eso.org/public/news/eso1907/" }
-lastChecked: 2026-11-11
 questions:
   - kind: recall
     q: "In 1919, how did the shift in starlight near the Sun compare with what Newton’s gravity gives?"

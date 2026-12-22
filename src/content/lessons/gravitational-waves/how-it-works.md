@@ -7,7 +7,6 @@ sources:
   - { label: "Abbott et al. 2017, The Astrophysical Journal Letters 848, L12", url: "https://doi.org/10.3847/2041-8213/aa91c9" }
   - { label: "NIST, CODATA 2022: the proton charge radius", url: "https://physics.nist.gov/cgi-bin/cuu/Value?rp" }
   - { label: "NASA, Multiple star systems", url: "https://science.nasa.gov/universe/stars/multiple-star-systems/" }
-lastChecked: 2026-11-10
 questions:
   - kind: recall
     q: "Why is the 2015 signal called a chirp?"

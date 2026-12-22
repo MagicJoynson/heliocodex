@@ -6,7 +6,6 @@ sources:
   - { label: "Adams and Laughlin, A dying universe: the long-term fate and evolution of astrophysical objects (1997)", url: "https://arxiv.org/abs/astro-ph/9701131" }
   - { label: "Caldwell, Kamionkowski and Weinberg, Phantom energy and cosmic doomsday (2003)", url: "https://arxiv.org/abs/astro-ph/0302506" }
   - { label: "University of California, Santa Cruz, on the DESI results of 19 March 2025", url: "https://news.ucsc.edu/2025/03/desi-dark-energy-evolve/" }
-lastChecked: 2026-11-11
 questions:
   - kind: recall
     q: "About how long can the longest-lived stars keep shining?"

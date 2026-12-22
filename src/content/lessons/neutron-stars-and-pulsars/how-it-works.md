@@ -13,7 +13,6 @@ sources:
   - { label: "LIGO Scientific Collaboration and Virgo Collaboration, GW170817: Observation of Gravitational Waves from a Binary Neutron Star Inspiral (Physical Review Letters, 2017)", url: "https://arxiv.org/abs/1710.05832" }
   - { label: "LIGO Scientific Collaboration, Virgo Collaboration and others, Multi-messenger Observations of a Binary Neutron Star Merger (Astrophysical Journal Letters, 2017)", url: "https://arxiv.org/abs/1710.05833" }
   - { label: "Pian and others, Spectroscopic identification of r-process nucleosynthesis in a double neutron star merger (Nature, 2017)", url: "https://arxiv.org/abs/1710.05858" }
-lastChecked: 2026-11-10
 questions:
   - kind: recall
     q: "Why do neutron stars spin so fast?"

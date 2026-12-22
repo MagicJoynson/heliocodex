@@ -6,7 +6,6 @@ sources:
   - { label: "Kervella et al. 2017, Astronomy & Astrophysics 598, L7", url: "https://doi.org/10.1051/0004-6361/201629930" }
   - { label: "Bond et al. 2017, The Astrophysical Journal 840, 70", url: "https://doi.org/10.3847/1538-4357/aa6af8" }
   - { label: "Doyle et al. 2011, Science 333, 1602", url: "https://doi.org/10.1126/science.1210923" }
-lastChecked: 2026-11-10
 questions:
   - kind: recall
     q: "What are the three ways to find a pair of stars?"

@@ -6,7 +6,6 @@ sources:
   - { label: "NASA NSSDC Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
   - { label: "NASA, Hubble's nebulae", url: "https://science.nasa.gov/mission/hubble/science/universe-uncovered/hubble-nebulae/" }
   - { label: "The Nobel Prize in Physics 1983", url: "https://www.nobelprize.org/prizes/physics/1983/summary/" }
-lastChecked: 2026-11-10
 questions:
   - kind: recall
     q: "What holds a white dwarf up against gravity?"

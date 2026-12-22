@@ -9,7 +9,6 @@ sources:
   - { label: "Joyce and others, Standing on the shoulders of giants: new mass and distance estimates for Betelgeuse (2020)", url: "https://arxiv.org/abs/2006.09837" }
   - { label: "University of St Andrews, MacTutor, Annie Jump Cannon", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Cannon/" }
   - { label: "Science History Institute, Cecilia Payne-Gaposchkin", url: "https://www.sciencehistory.org/education/scientific-biographies/cecilia-payne-gaposchkin/" }
-lastChecked: 2026-11-10
 questions:
   - kind: recall
     q: "Why is the Sun’s light white, not green, when it peaks in the green?"

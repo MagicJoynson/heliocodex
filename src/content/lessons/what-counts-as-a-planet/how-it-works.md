@@ -8,7 +8,6 @@ sources:
   - { label: "International Astronomical Union, result of the 2006 General Assembly votes", url: "https://iauarchive.eso.org/news/pressreleases/detail/iau0603/" }
   - { label: "NASA, The rich colour variations of Pluto (PIA19952)", url: "https://images.nasa.gov/details/PIA19952" }
   - { label: "NASA, High resolution Ceres view (PIA21906)", url: "https://images.nasa.gov/details/PIA21906" }
-lastChecked: 2026-11-11
 questions:
   - kind: recall
     q: "Why is Earth’s Moon not a planet, although several moons are bigger than Pluto?"

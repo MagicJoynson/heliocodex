@@ -8,7 +8,6 @@ sources:
   - { label: "MacTutor, Karl Schwarzschild", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Schwarzschild/" }
   - { label: "Scientific American, Pioneering Physicist John Wheeler Dies at 96", url: "https://www.scientificamerican.com/article/pioneering-physicist-john-wheeler-dies/" }
   - { label: "Nobel Committee for Physics, Scientific Background on the Nobel Prize in Physics 2020: Theoretical foundation for black holes", url: "https://www.nobelprize.org/uploads/2020/10/advanced-physicsprize2020.pdf" }
-lastChecked: 2026-11-10
 questions:
   - kind: recall
     q: "How far out from a non-spinning horizon can light travel in a circle?"

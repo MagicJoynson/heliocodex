@@ -8,7 +8,6 @@ sources:
   - { label: "NASA NSSDC Mercury fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html" }
   - { label: "Minton and Malhotra, A record of planet migration in the main asteroid belt (Nature, 2009; arXiv copy)", url: "https://arxiv.org/abs/0906.4574" }
   - { label: "Luque and others, A resonant sextuplet of sub-Neptunes transiting the bright star HD 110067 (Nature, 2023; arXiv copy)", url: "https://arxiv.org/abs/2311.17775" }
-lastChecked: 2026-11-10
 questions:
   - kind: recall
     q: "Which of Saturn’s moons keeps a 2 to 1 rhythm with Dione, and what does the rhythm do for it?"

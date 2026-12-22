@@ -5,7 +5,6 @@ sources:
   - { label: "NASA, APOD: Peculiar galaxies of Arp 273 (over 300 million light-years)", url: "https://science.nasa.gov/image-article/apod-2025-january-9-peculiar-galaxies-of-arp-273/" }
   - { label: "NASA Hubble, Caldwell 60 and 61, the Antennae galaxies", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-60-61/" }
   - { label: "ESA, Gaia uncovers a major event in the formation of the Milky Way", url: "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Galactic_ghosts_Gaia_uncovers_major_event_in_the_formation_of_the_Milky_Way" }
-lastChecked: 2026-11-10
 questions:
   - kind: recall
     q: "What happens to the gas clouds when two galaxies collide?"

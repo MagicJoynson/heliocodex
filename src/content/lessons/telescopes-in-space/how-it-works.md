@@ -31,7 +31,6 @@ sources:
   - { label: "NASA, Primary Mirror for NASA's Roman Space Telescope Completed", url: "https://www.nasa.gov/missions/roman-space-telescope/primary-mirror-for-nasas-roman-space-telescope-completed" }
   - { label: "ESA/Hubble, M100 before and after the first servicing mission", url: "https://esahubble.org/images/opo9401a/" }
   - { label: "ESA/Webb, Webb's first deep field", url: "https://esawebb.org/images/weic2209a/" }
-lastChecked: 2026-11-12
 questions:
   - kind: recall
     q: "What went wrong with Hubble’s mirror?"

@@ -6,7 +6,6 @@ sources:
   - { label: "NASA, Enceladus", url: "https://science.nasa.gov/saturn/moons/enceladus/" }
   - { label: "NASA, Dragonfly", url: "https://science.nasa.gov/mission/dragonfly/" }
   - { label: "SETI Institute, SETI 101", url: "https://www.seti.org/research/seti-101/" }
-lastChecked: 2026-11-10
 questions:
   - kind: recall
     q: "What three things guide the search for life?"

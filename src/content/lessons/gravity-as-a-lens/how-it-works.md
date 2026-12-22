@@ -6,7 +6,6 @@ sources:
   - { label: "ESA/Hubble, Hubble finds the most distant star ever seen (2022)", url: "https://esahubble.org/news/heic2203/" }
   - { label: "NASA, Roman Space Telescope: microlensing", url: "https://science.nasa.gov/mission/roman-space-telescope/microlensing/" }
   - { label: "NASA Exoplanet Archive, planets by discovery method (counted 11 November 2026)", url: "https://exoplanetarchive.ipac.caltech.edu/" }
-lastChecked: 2026-11-11
 questions:
   - kind: recall
     q: "Why does a galaxy never give a sharp picture, as a glass lens does?"

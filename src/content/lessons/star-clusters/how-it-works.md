@@ -4,7 +4,6 @@ sources:
   - { label: "NASA, Messier 45 (the Pleiades)", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-45/" }
   - { label: "NASA, Messier 13", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-13/" }
   - { label: "NASA Imagine the Universe, White dwarfs", url: "https://imagine.gsfc.nasa.gov/science/objects/dwarfs1.html" }
-lastChecked: 2026-11-10
 questions:
   - kind: recall
     q: "Why does a globular cluster look redder than an open one?"

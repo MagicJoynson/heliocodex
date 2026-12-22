@@ -2,7 +2,6 @@
 sources:
   - { label: "NASA, Oort Cloud facts", url: "https://science.nasa.gov/solar-system/oort-cloud/facts/" }
   - { label: "NASA, Oort Cloud", url: "https://science.nasa.gov/solar-system/oort-cloud/" }
-lastChecked: 2026-11-10
 questions:
   - kind: recall
     q: "How did the Oort cloud’s bodies get there, on the leading idea?"

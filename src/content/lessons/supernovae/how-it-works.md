@@ -8,7 +8,6 @@ sources:
   - { label: "Panagia 2004, SN 1987A: the unusual explosion of a normal Type II supernova", url: "https://arxiv.org/abs/astro-ph/0410275" }
   - { label: "NASA, Webb's new look at the exploded star Cassiopeia A", url: "https://science.nasa.gov/missions/webb/nasas-webb-stuns-with-new-high-definition-look-at-exploded-star/" }
   - { label: "ESA/Hubble, Cassiopeia A", url: "https://esahubble.org/images/heic0609a/" }
-lastChecked: 2026-11-11
 questions:
   - kind: recall
     q: "What was surprising about the star that blew up in 1987?"

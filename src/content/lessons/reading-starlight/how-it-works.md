@@ -7,7 +7,6 @@ sources:
   - { label: "Astronomical Society of the Pacific, Bowen, The Origin of the Chief Nebular Lines (1927)", url: "https://articles.adsabs.harvard.edu/pdf/1927PASP...39..295B" }
   - { label: "Annalen der Physik, Kirchhoff, Ueber die Fraunhofer'schen Linien (1860)", url: "https://zenodo.org/record/1423666" }
   - { label: "Bavarian Academy of Sciences, Fraunhofer, Bestimmung des Brechungs- und Farbenzerstreuungs-Vermögens (Ostwald's Klassiker ed.)", url: "https://archive.org/details/bub_gb_FNgEAAAAYAAJ" }
-lastChecked: 2026-11-10
 questions:
   - kind: recall
     q: "What did Cecilia Payne work out in 1925?"

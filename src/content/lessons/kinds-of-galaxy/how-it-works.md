@@ -4,7 +4,6 @@ sources:
   - { label: "NASA, Large-scale structures", url: "https://science.nasa.gov/universe/galaxies/large-scale-structures/" }
   - { label: "NASA, Hubble views the star that changed the universe", url: "https://science.nasa.gov/missions/hubble/hubble-views-the-star-that-changed-the-universe/" }
   - { label: "NASA, the Andromeda Galaxy", url: "https://science.nasa.gov/universe/galaxies/andromeda/" }
-lastChecked: 2026-11-10
 questions:
   - kind: recall
     q: "How did astronomers learn that spiral smudges were other galaxies?"

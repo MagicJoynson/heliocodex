@@ -4,7 +4,6 @@ sources:
   - { label: "Sloan Digital Sky Survey, Data Release 18", url: "https://www.sdss.org/" }
   - { label: "Tully et al. 2014, Nature 513, 71", url: "https://doi.org/10.1038/nature13674" }
   - { label: "Mei et al. 2007, Astrophysical Journal 655, 144", url: "https://doi.org/10.1086/509598" }
-lastChecked: 2026-11-10
 questions:
   - kind: recall
     q: "What does the 3D map use as its ruler for distance?"

@@ -6,7 +6,6 @@ sources:
   - { label: "NASA, moons of Mars", url: "https://science.nasa.gov/mars/moons/" }
   - { label: "NASA, how the Moon formed", url: "https://science.nasa.gov/moon/formation/" }
   - { label: "NASA NSSDC planetary fact sheets", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" }
-lastChecked: 2026-11-10
 questions:
   - kind: recall
     q: "What are the two families of a giant planet’s moons?"

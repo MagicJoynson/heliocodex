@@ -3,7 +3,6 @@ sources:
   - { label: "NASA, TRAPPIST-1", url: "https://science.nasa.gov/exoplanets/trappist1/" }
   - { label: "NASA, How we find and characterise exoplanets", url: "https://science.nasa.gov/exoplanets/how-we-find-and-characterize/" }
   - { label: "NASA, the James Webb Space Telescope", url: "https://science.nasa.gov/mission/webb/" }
-lastChecked: 2026-11-10
 questions:
   - kind: recall
     q: "What do the in-step years of the planets show?"

@@ -6,7 +6,6 @@ sources:
   - { label: "Menten et al. 2007, Astronomy & Astrophysics 474, 515", url: "https://doi.org/10.1051/0004-6361:20078247" }
   - { label: "NASA Space Place, What is a nebula?", url: "https://spaceplace.nasa.gov/nebula/en/" }
   - { label: "NIST, CODATA 2022: the Loschmidt constant", url: "https://physics.nist.gov/cgi-bin/cuu/Value?n0std" }
-lastChecked: 2026-11-10
 questions:
   - kind: recall
     q: "What are the five kinds of nebula?"

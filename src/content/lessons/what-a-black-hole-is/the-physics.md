@@ -6,7 +6,6 @@ sources:
   - { label: "GRAVITY Collaboration 2022, the mass at the centre of the galaxy", url: "https://arxiv.org/abs/2112.07478" }
   - { label: "LIGO and Virgo 2016, gravitational waves from two merging black holes", url: "https://arxiv.org/abs/1602.03837" }
   - { label: "Abramowicz and Fragile 2013, the theory of accretion discs round black holes", url: "https://arxiv.org/abs/1104.5499" }
-lastChecked: 2026-11-10
 questions:
   - kind: recall
     q: "What is the formula for the horizon radius of a black hole that does not spin?"

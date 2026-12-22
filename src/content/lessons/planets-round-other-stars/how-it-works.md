@@ -4,7 +4,6 @@ sources:
   - { label: "NASA, How we find and characterise exoplanets", url: "https://science.nasa.gov/exoplanets/how-we-find-and-characterize/" }
   - { label: "NASA, Types of exoplanet", url: "https://science.nasa.gov/exoplanets/planet-types/" }
   - { label: "Nobel Prize in Physics 2019: an exoplanet orbiting a solar-type star", url: "https://www.nobelprize.org/prizes/physics/2019/summary/" }
-lastChecked: 2026-11-10
 questions:
   - kind: recall
     q: "What does a transit tell you about a planet?"

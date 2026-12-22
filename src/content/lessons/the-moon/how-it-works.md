@@ -6,7 +6,6 @@ sources:
   - { label: "NASA, Moonwalkers", url: "https://science.nasa.gov/moon/moon-walkers/" }
   - { label: "NASA Photojournal, Nearside spectacular (PIA14011)", url: "https://science.nasa.gov/photojournal/nearside-spectacular" }
   - { label: "NASA Photojournal, Farside! And all the way around (PIA14021)", url: "https://photojournal.jpl.nasa.gov/catalog/PIA14021" }
-lastChecked: 2026-11-11
 questions:
   - kind: recall
     q: "How far is the Moon from the Earth on average?"

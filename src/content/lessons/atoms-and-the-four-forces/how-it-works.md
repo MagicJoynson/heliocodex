@@ -17,7 +17,6 @@ sources:
   - { label: "CERN, The Standard Model", url: "https://home.cern/science/physics/standard-model" }
   - { label: "CERN, Dark matter", url: "https://home.cern/science/physics/dark-matter" }
   - { label: "Wikimedia Commons, Atomic resolution Au(100), by Erwin Rossen", url: "https://commons.wikimedia.org/wiki/File:Atomic_resolution_Au100.JPG" }
-lastChecked: 2026-11-12
 questions:
   - kind: recall
     q: "Which force is the strongest, and what does it do?"

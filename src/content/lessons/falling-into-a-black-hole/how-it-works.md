@@ -5,7 +5,6 @@ sources:
   - { label: "NASA, Anatomy of a black hole", url: "https://science.nasa.gov/universe/black-holes/anatomy/" }
   - { label: "NASA, Black holes", url: "https://science.nasa.gov/universe/black-holes/" }
   - { label: "ESO, Astronomers reveal first image of the black hole at the heart of our galaxy (12 May 2022)", url: "https://www.eso.org/public/news/eso2208-eht-mw/" }
-lastChecked: 2026-11-11
 questions:
   - kind: recall
     q: "In NASA’s fly-by, how much younger was the traveller on coming home?"

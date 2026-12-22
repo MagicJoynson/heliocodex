@@ -10,7 +10,6 @@ sources:
   - { label: "US Space Force, 45th Space Wing launches ORBCOMM and lands a first-stage booster for the first time (21 December 2015)", url: "https://www.patrick.spaceforce.mil/News/Article-Display/Article/732882/45th-space-wing-successfully-launches-orbcomm-historically-lands-first-stage-bo/" }
   - { label: "SpacePolicyOnline, SpaceX breaks own record for Falcon 9 launches (October 2024: 335 landings, 310 reflights)", url: "https://spacepolicyonline.com/news/spacex-breaks-own-record-for-falcon-9-launches/" }
   - { label: "NASA image library, Falcon 9 landing after the Crew-13 launch", url: "https://images.nasa.gov/details/NHQ20261001_admin_0012" }
-lastChecked: 2026-11-11
 questions:
   - kind: recall
     q: "What two things set a rocket engine’s thrust?"

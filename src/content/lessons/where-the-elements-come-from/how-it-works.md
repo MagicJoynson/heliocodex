@@ -5,7 +5,6 @@ sources:
   - { label: "Particle Data Group, review of Big Bang nucleosynthesis (2024)", url: "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-bbang-nucleosynthesis.pdf" }
   - { label: "ESO, Telescopes observe first light from a gravitational wave source", url: "https://www.eso.org/public/news/eso1733/" }
   - { label: "ESA/Hubble, Hubble observes first kilonova", url: "https://esahubble.org/images/heic1717a/" }
-lastChecked: 2026-11-11
 questions:
   - kind: recall
     q: "What single number fixes an element?"

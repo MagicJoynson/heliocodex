@@ -9,7 +9,6 @@ sources:
   - { label: "ESA, Hera spacecraft in 'rectangular orbit' around target asteroids (11 November 2026)", url: "https://www.esa.int/articles/hera-spacecraft-in-rectangular-orbit-around-target-asteroids" }
   - { label: "ESA, Hera", url: "https://www.esa.int/Space_Safety/Hera/Hera_mission_overview" }
   - { label: "NASA/JPL, Small-Body Database (counts on 11 November 2026)", url: "https://ssd.jpl.nasa.gov/tools/sbdb_query.html" }
-lastChecked: 2026-11-11
 questions:
   - kind: recall
     q: "About how often does a 140-metre object arrive, on NASA’s rough figures?"

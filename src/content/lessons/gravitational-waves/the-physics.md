@@ -5,7 +5,6 @@ sources:
   - { label: "Weisberg and Huang, Relativistic measurements from timing the binary pulsar PSR B1913+16 (Astrophysical Journal, 2016)", url: "https://arxiv.org/abs/1606.02744" }
   - { label: "NIST, fundamental physical constants", url: "https://physics.nist.gov/cuu/Constants/" }
   - { label: "NASA JPL, astrodynamic parameters (the Sun's gravity)", url: "https://ssd.jpl.nasa.gov/astro_par.html" }
-lastChecked: 2026-11-13
 questions:
   - kind: recall
     q: "How many times do the waves vibrate for each orbit of two bodies in a circle?"

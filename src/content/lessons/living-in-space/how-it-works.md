@@ -8,7 +8,6 @@ sources:
   - { label: "NASA History, Mir Space Station (SP-4225)", url: "https://www.nasa.gov/history/SP-4225/mir/mir.htm" }
   - { label: "NASA, Mir Mission Chronicle (NASA/TP-98-207890), Mir 17", url: "https://www.nasa.gov/wp-content/uploads/static/history/SP-4225/documentation/mmc/mirmc-mir17.pdf" }
   - { label: "NASA, President Trump Welcomes Home Record-breaking NASA Astronaut Peggy Whitson", url: "https://www.nasa.gov/news-release/president-trump-welcomes-home-record-breaking-nasa-astronaut-peggy-whitson/" }
-lastChecked: 2026-11-11
 questions:
   - kind: recall
     q: "How much water per person does the station’s recovery system save?"

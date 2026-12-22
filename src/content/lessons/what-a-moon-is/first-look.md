@@ -4,7 +4,6 @@ sources:
   - { label: "NASA/JPL, planetary satellite orbits (the count)", url: "https://ssd.jpl.nasa.gov/sats/elem/" }
   - { label: "NASA, asteroid 243 Ida and its moon Dactyl", url: "https://science.nasa.gov/solar-system/asteroids/243-ida/" }
   - { label: "NASA NSSDC Moon fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
-lastChecked: 2026-11-10
 questions:
   - kind: recall
     q: "Which two moons are bigger than the planet Mercury?"

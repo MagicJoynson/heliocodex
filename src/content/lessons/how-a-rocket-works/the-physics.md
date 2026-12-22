@@ -12,7 +12,6 @@ sources:
   - { label: "NASA/JPL, Dawn mission, Ion Propulsion (archived 2013; specific impulse 3100 s, thrust 90 mN)", url: "https://webarchive.library.unt.edu/web/20130218172313id_/http://dawn.jpl.nasa.gov/mission/ion_prop.asp" }
   - { label: "NASA NSSDC Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
   - { label: "NIST, the Newtonian constant of gravitation", url: "https://physics.nist.gov/cgi-bin/cuu/Value?bg" }
-lastChecked: 2026-11-13
 questions:
   - kind: recall
     q: "What does the rocket equation say the speed gained is?"

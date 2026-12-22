@@ -8,7 +8,6 @@ sources:
   - { label: "Mei and others, The ACS Virgo Cluster Survey XIII: SBF distance catalog and the 3D structure of the Virgo Cluster (2007)", url: "https://arxiv.org/abs/astro-ph/0702510" }
   - { label: "Binggeli, The Virgo Cluster (NASA/IPAC Extragalactic Database essay)", url: "https://ned.ipac.caltech.edu/level5/ESSAYS/Binggeli/binggeli.html" }
   - { label: "Chandra X-ray Observatory, Perseus Cluster sound waves (2003)", url: "https://chandra.harvard.edu/press/03_releases/press_090903.html" }
-lastChecked: 2026-11-11
 questions:
   - kind: recall
     q: "What did Fritz Zwicky find about the Coma Cluster in 1933?"

@@ -8,7 +8,6 @@ sources:
   - { label: "Anderson and others, Europa's differentiated internal structure (Science, 1998): Europa's moment of inertia", url: "https://doi.org/10.1126/science.281.5385.2019" }
   - { label: "Anderson and others, Gravitational constraints on the internal structure of Ganymede (Nature, 1996): Ganymede's moment of inertia", url: "https://doi.org/10.1038/384541a0" }
   - { label: "Anderson and others, Shape, mean radius, gravity field and interior structure of Callisto (Icarus, 2001): Callisto's moment of inertia", url: "https://doi.org/10.1006/icar.2001.6664" }
-lastChecked: 2026-11-14
 questions:
   - kind: recall
     q: "What does Laplace’s rule say about the three moons’ degrees a day?"

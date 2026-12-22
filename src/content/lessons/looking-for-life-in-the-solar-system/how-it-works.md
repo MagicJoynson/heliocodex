@@ -6,7 +6,6 @@ sources:
   - { label: "NASA, Enceladus", url: "https://science.nasa.gov/saturn/moons/enceladus/" }
   - { label: "NASA, Titan facts", url: "https://science.nasa.gov/saturn/moons/titan/facts/" }
   - { label: "NASA, Dragonfly", url: "https://science.nasa.gov/mission/dragonfly/" }
-lastChecked: 2026-11-11
 questions:
   - kind: recall
     q: "Which spacecraft is to make 49 close passes of Europa?"

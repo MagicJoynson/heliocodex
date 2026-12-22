@@ -25,7 +25,6 @@ sources:
   - { label: "NASA, Apollo landing site coordinates", url: "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html" }
   - { label: "NASA image library, Earthset from Artemis II (art002e021278)", url: "https://images.nasa.gov/details/art002e021278" }
   - { label: "NASA image library, Harrison Schmitt beside a boulder (AS17-140-21496)", url: "https://images.nasa.gov/details/as17-140-21496" }
-lastChecked: 2026-11-11
 questions:
   - kind: recall
     q: "Which robots reached the Moon before any person?"

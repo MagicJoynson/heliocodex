@@ -10,7 +10,6 @@ sources:
   - { label: "DESI Collaboration 2024, results from baryon acoustic oscillations", url: "https://arxiv.org/abs/2404.03002" }
   - { label: "Di Valentino and others 2021, a review of solutions to the Hubble tension", url: "https://arxiv.org/abs/2103.01183" }
   - { label: "Poulin and others 2019, early dark energy", url: "https://arxiv.org/abs/1811.04083" }
-lastChecked: 2026-11-10
 questions:
   - kind: recall
     q: "How big is the gap between the SH0ES value and Planck’s?"

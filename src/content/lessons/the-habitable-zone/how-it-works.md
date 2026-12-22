@@ -10,7 +10,6 @@ sources:
   - { label: "Feulner, The faint young Sun problem (Reviews of Geophysics, 2012)", url: "https://arxiv.org/abs/1204.4449" }
   - { label: "Anglada-Escudé and others, A terrestrial planet candidate in a temperate orbit around Proxima Centauri (Nature, 2016)", url: "https://arxiv.org/abs/1609.03449" }
   - { label: "NASA, About half of Sun-like stars could host rocky, potentially habitable planets (2020)", url: "https://www.nasa.gov/missions/kepler/about-half-of-sun-like-stars-could-host-rocky-potentially-habitable-planets/" }
-lastChecked: 2026-11-11
 questions:
   - kind: recall
     q: "How are the edges of the habitable zone found?"

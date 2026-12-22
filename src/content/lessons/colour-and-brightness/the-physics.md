@@ -5,7 +5,6 @@ sources:
   - { label: "IAU 2015 Resolution B3, nominal values for the Sun (radius, power, surface temperature)", url: "https://arxiv.org/abs/1510.07674" }
   - { label: "NASA NSSDC Earth fact sheet (sunlight at the Earth's distance)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
   - { label: "Bond and others, The Sirius system and its astrophysical puzzles (Astrophysical Journal, 2017): Sirius A's radius and power", url: "https://arxiv.org/abs/1703.10625" }
-lastChecked: 2026-11-13
 questions:
   - kind: recall
     q: "If a star’s temperature doubles, how much more power does each square metre give out?"

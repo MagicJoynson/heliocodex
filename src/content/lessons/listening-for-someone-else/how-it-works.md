@@ -11,7 +11,6 @@ sources:
   - { label: "NASA, Mementos of Earth (PIA17035)", url: "https://science.nasa.gov/photojournal/mementos-of-earth" }
   - { label: "Los Alamos National Laboratory (E. M. Jones), Where is everybody? An account of Fermi's question (LA-10311-MS)", url: "https://www.osti.gov/biblio/5746675" }
   - { label: "ESA/Hubble, Hubble image of globular cluster M13 (opo0840a)", url: "https://esahubble.org/images/opo0840a/" }
-lastChecked: 2026-11-11
 questions:
   - kind: recall
     q: "How many dots made up the Arecibo message, and how was it laid out?"

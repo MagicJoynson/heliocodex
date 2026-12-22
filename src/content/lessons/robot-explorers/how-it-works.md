@@ -18,7 +18,6 @@ sources:
   - { label: "NASA, Parker Solar Probe", url: "https://science.nasa.gov/mission/parker-solar-probe/" }
   - { label: "NASA, Parker Solar Probe makes history with closest pass to Sun", url: "https://science.nasa.gov/science-research/heliophysics/nasas-parker-solar-probe-makes-history-with-closest-pass-to-sun/" }
   - { label: "NASA, Artemis II crew eclipses record for farthest human spaceflight", url: "https://www.nasa.gov/news-release/nasas-artemis-ii-crew-eclipses-record-for-farthest-human-spaceflight" }
-lastChecked: 2026-11-11
 questions:
   - kind: recall
     q: "How long does a radio signal take to reach Voyager 1 in November 2026?"

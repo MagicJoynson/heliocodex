@@ -7,7 +7,6 @@ sources:
   - { label: "NASA Marshall Space Flight Center, Solar Physics: the interior", url: "https://solarscience.msfc.nasa.gov/interior.shtml" }
   - { label: "ABC Science, Dr Karl: Lazy Sun is less energetic than compost", url: "http://www.abc.net.au/science/articles/2012/04/17/3478276.htm" }
   - { label: "Feulner, The faint young Sun problem (Reviews of Geophysics, 2012)", url: "https://arxiv.org/abs/1204.4449" }
-lastChecked: 2026-11-10
 questions:
   - kind: recall
     q: "When four hydrogen nuclei become one helium nucleus, what share of their mass disappears?"

@@ -4,7 +4,6 @@ sources:
   - { label: "NASA, Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
   - { label: "NASA, View of the Earth seen by the Apollo 17 crew (AS17-148-22727)", url: "https://images.nasa.gov/details/as17-148-22727" }
   - { label: "NASA, The aurora australis arcs above the Indian Ocean (iss073e0247726)", url: "https://images.nasa.gov/details/iss073e0247726" }
-lastChecked: 2026-11-11
 questions:
   - kind: recall
     q: "Where does the Earth’s magnetic field come from?"

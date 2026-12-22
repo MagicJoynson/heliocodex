@@ -6,7 +6,6 @@ sources:
   - { label: "Planck Collaboration, Planck 2018 results VI: cosmological parameters (Astronomy and Astrophysics, 2020), Table 2", url: "https://arxiv.org/abs/1807.06209" }
   - { label: "DESI Collaboration, DESI DR2 results II: measurements of baryon acoustic oscillations and cosmological constraints (Physical Review D, 2025)", url: "https://arxiv.org/abs/2503.14738" }
   - { label: "NIST, fundamental physical constants", url: "https://physics.nist.gov/cuu/Constants/" }
-lastChecked: 2026-11-13
 recheck: { what: "Whether the Milky Way's rotation curve falls steeply beyond 19 kpc, and whether dark energy is changing over time", by: 2027-11-13 }
 questions:
   - kind: recall

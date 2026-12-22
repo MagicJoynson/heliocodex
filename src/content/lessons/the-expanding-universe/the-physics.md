@@ -5,7 +5,6 @@ sources:
   - { label: "Freedman and others (CCHP), Status report on the Chicago-Carnegie Hubble Program: measurement of the Hubble constant using the Hubble and James Webb space telescopes (Astrophysical Journal, 2025)", url: "https://arxiv.org/abs/2408.06153" }
   - { label: "H0 Distance Network, The Local Distance Network: a community consensus report on the measurement of the Hubble constant at 1% precision (Astronomy and Astrophysics, 2026)", url: "https://doi.org/10.1051/0004-6361/202557993" }
   - { label: "NIST, fundamental physical constants (G, the proton's mass)", url: "https://physics.nist.gov/cuu/Constants/" }
-lastChecked: 2026-11-13
 recheck: { what: "Whether the gap between the Hubble constant from the oldest light and from the distance ladder has closed or been explained", by: 2027-11-13 }
 questions:
   - kind: recall

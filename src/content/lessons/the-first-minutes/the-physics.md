@@ -4,7 +4,6 @@ sources:
   - { label: "NIST, electron volt and kelvin", url: "https://physics.nist.gov/cgi-bin/cuu/Value?evk" }
   - { label: "NIST, Wien displacement constant", url: "https://physics.nist.gov/cgi-bin/cuu/Value?bwien" }
   - { label: "ESA, Planck and the cosmic microwave background", url: "https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_and_the_cosmic_microwave_background" }
-lastChecked: 2026-11-10
 questions:
   - kind: recall
     q: "What does the neutron to proton ratio freeze out at?"

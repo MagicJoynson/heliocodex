@@ -5,7 +5,6 @@ sources:
   - { label: "CERN, The Large Hadron Collider: facts and figures", url: "https://home.cern/science/accelerators/large-hadron-collider" }
   - { label: "NASA, Sun facts", url: "https://science.nasa.gov/sun/facts/" }
   - { label: "Clifford Will, Special relativity: a centenary perspective (2005): the muon measurements", url: "https://arxiv.org/abs/gr-qc/0504085" }
-lastChecked: 2026-11-11
 questions:
   - kind: recall
     q: "A clock moves at half the speed of light. For every second it ticks, how long does your clock tick?"

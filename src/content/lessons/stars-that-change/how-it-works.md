@@ -12,7 +12,6 @@ sources:
   - { label: "NASA, Blobs in space: the legacy of a nova", url: "https://science.nasa.gov/missions/hubble/blobs-in-space-the-legacy-of-a-nova/" }
   - { label: "NASA Astronomy Picture of the Day, Explosions from white dwarf star RS Oph", url: "https://apod.nasa.gov/apod/ap210822.html" }
   - { label: "NASA, TSIS-1 (the Sun’s total output and how it varies)", url: "https://science.nasa.gov/mission/tsis-1/" }
-lastChecked: 2026-11-11
 questions:
   - kind: recall
     q: "What are the two reasons a star’s light can change?"

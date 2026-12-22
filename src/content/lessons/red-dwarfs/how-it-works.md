@@ -20,7 +20,6 @@ sources:
   - { label: "France et al. 2020, The high-energy radiation environment around a 10 Gyr M dwarf (arXiv)", url: "https://arxiv.org/abs/2009.01259" }
   - { label: "Bobylev 2010, Searching for stars closely encountering with the Solar System (arXiv)", url: "https://arxiv.org/abs/1003.2160" }
   - { label: "ESA/Hubble, Hubble's view of Proxima Centauri", url: "https://esahubble.org/images/potw1343a/" }
-lastChecked: 2026-11-12
 questions:
   - kind: recall
     q: "How fast does Barnard’s Star move across the sky?"

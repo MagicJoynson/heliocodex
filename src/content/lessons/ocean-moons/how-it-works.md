@@ -7,7 +7,6 @@ sources:
   - { label: "NASA, Europa facts", url: "https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts/" }
   - { label: "NASA, Europa Clipper", url: "https://science.nasa.gov/mission/europa-clipper/" }
   - { label: "NASA, Cassini at Saturn", url: "https://science.nasa.gov/mission/cassini/" }
-lastChecked: 2026-11-10
 questions:
   - kind: recall
     q: "Where does the heat that keeps these oceans liquid come from?"

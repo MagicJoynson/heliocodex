@@ -7,7 +7,6 @@ sources:
   - { label: "Davis and Lineweaver, Expanding confusion (2003)", url: "https://arxiv.org/abs/astro-ph/0310808" }
   - { label: "ESA/Hubble, Hubble's deepest view ever of the Universe (heic0406)", url: "https://esahubble.org/news/heic0406/" }
   - { label: "NASA, New Horizons measurements of the darkness of space (2021)", url: "https://www.nasa.gov/missions/hubble/new-horizons-spacecraft-answers-question-how-dark-is-space/" }
-lastChecked: 2026-11-11
 questions:
   - kind: recall
     q: "How far off is the source of the oldest light now?"

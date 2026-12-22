@@ -6,7 +6,6 @@ sources:
   - { label: "NASA NSSDC Jupiter fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html" }
   - { label: "NASA NSSDC Jovian satellite fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html" }
   - { label: "NASA NSSDC comet fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/cometfact.html" }
-lastChecked: 2026-11-10
 questions:
   - kind: recall
     q: "Which quantity does the second law say stays constant as a planet goes round?"

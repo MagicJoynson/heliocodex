@@ -10,7 +10,6 @@ sources:
   - { label: "Shemmer and others, Near-infrared spectroscopy of high-redshift active galactic nuclei I (ApJ 614, 2004): TON 618 black hole mass", url: "https://arxiv.org/abs/astro-ph/0406559" }
   - { label: "Nobel Prize in Physics 2020: black holes and the centre of our galaxy", url: "https://www.nobelprize.org/prizes/physics/2020/summary/" }
   - { label: "Nobel Prize in Physics 2017: the detection of gravitational waves", url: "https://www.nobelprize.org/prizes/physics/2017/summary/" }
-lastChecked: 2026-11-11
 questions:
   - kind: recall
     q: "How wide would the Sun be if crushed into a black hole?"

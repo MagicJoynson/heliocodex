@@ -4,7 +4,6 @@ sources:
   - { label: "NASA Imagine the Universe, active galaxies", url: "https://imagine.gsfc.nasa.gov/science/objects/active_galaxies1.html" }
   - { label: "NASA 2024, Hubble takes the closest-ever look at a quasar", url: "https://science.nasa.gov/missions/hubble/nasas-hubble-takes-the-closest-ever-look-at-a-quasar/" }
   - { label: "ESA/Hubble, Best image of bright quasar 3C 273 (2013)", url: "https://esahubble.org/images/potw1346a/" }
-lastChecked: 2026-11-10
 questions:
   - kind: recall
     q: "Where does the light of an active galaxy come from?"

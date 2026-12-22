@@ -5,7 +5,6 @@ sources:
   - { label: "NASA NSSDC Moon fact sheet (the Moon's radius and its orbit against the stars)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
   - { label: "NASA NSSDC Sun fact sheet (the Sun's radius)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
   - { label: "Astronomy magazine, picture of the day: Taula eclipse, by Josh Dury (totality at Talatí de Dalt, about 73 seconds)", url: "https://www.astronomy.com/picture-of-the-day/photo/taula-eclipse/" }
-lastChecked: 2026-11-14
 questions:
   - kind: recall
     q: "How long is the month of the phases, from new Moon to new Moon?"

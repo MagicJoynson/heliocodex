@@ -16,7 +16,6 @@ sources:
   - { label: "NASA Office of the Chief Health and Medical Officer, Radiation protection technical brief", url: "https://www.nasa.gov/wp-content/uploads/2023/03/radiation-protection-technical-brief-ochmo.pdf" }
   - { label: "NASA/JPL, Mars 2020 Perseverance quick facts", url: "https://www.jpl.nasa.gov/news/press_kits/mars_2020/landing/quick_facts" }
   - { label: "NASA image library, Crescent Earth over the lunar horizon, Artemis II (art002e015231)", url: "https://images.nasa.gov/details/art002e015231" }
-lastChecked: 2026-11-13
 recheck: { what: "The Artemis, Moon base and Chinese landing plans and dates, and whether Starship has been refuelled in orbit", by: 2027-02-13 }
 questions:
   - kind: recall

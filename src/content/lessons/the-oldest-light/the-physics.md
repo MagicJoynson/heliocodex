@@ -7,7 +7,6 @@ sources:
   - { label: "Noterdaeme and others, The evolution of the cosmic microwave background temperature (Astronomy and Astrophysics, 2011)", url: "https://arxiv.org/abs/1012.3164" }
   - { label: "Hu, Lecture notes on CMB theory: from nucleosynthesis to recombination (2008): the Saha equation, and Peebles's calculation of how recombination lags", url: "https://arxiv.org/abs/0802.3688" }
   - { label: "NIST, fundamental physical constants", url: "https://physics.nist.gov/cuu/Constants/" }
-lastChecked: 2026-11-13
 questions:
   - kind: recall
     q: "What temperature gives the best fit to COBE’s measurement?"

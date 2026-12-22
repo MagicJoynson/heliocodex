@@ -14,7 +14,6 @@ sources:
   - { label: "NASA JPL, Voyager 2 Proves Solar System Is Squashed", url: "https://www.jpl.nasa.gov/news/voyager-2-proves-solar-system-is-squashed/" }
   - { label: "NASA, Voyager Interstellar Mission", url: "https://science.nasa.gov/mission/voyager/interstellar-mission" }
   - { label: "NASA, NASA Renames Solar Probe Mission to Honor Pioneering Physicist Eugene Parker", url: "https://www.nasa.gov/feature/goddard/2017/nasa-renames-solar-probe-mission-to-honor-pioneering-physicist-eugene-parker" }
-lastChecked: 2026-11-10
 questions:
   - kind: recall
     q: "Which two spacecraft have crossed the heliopause, and in which years?"

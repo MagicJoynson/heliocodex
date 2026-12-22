@@ -4,7 +4,6 @@ sources:
   - { label: "NASA, From Stargazers to Starships: precession", url: "https://pwg.gsfc.nasa.gov/stargaze/Sprecess.htm" }
   - { label: "NASA Space Place, Constellations and the night sky through the year", url: "https://spaceplace.nasa.gov/starfinder2/en/" }
   - { label: "ESO, Zodiacal light over La Silla", url: "https://www.eso.org/public/images/zodiacal_beletsky_potw/" }
-lastChecked: 2026-11-11
 questions:
   - kind: recall
     q: "About how many minutes earlier does a star rise each night?"

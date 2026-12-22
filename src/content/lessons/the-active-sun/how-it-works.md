@@ -11,7 +11,6 @@ sources:
   - { label: "Hayakawa et al., Low-latitude aurorae during the extreme space weather events in 1859 (Astrophysical Journal, 2019)", url: "https://arxiv.org/abs/1811.02786" }
   - { label: "Green and Boardsen, Duration and extent of the great auroral storm of 1859 (Advances in Space Research, 2006)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5215858" }
   - { label: "Max Planck Institute for Solar System Research, Wilson depression in sunspots", url: "https://www.mps.mpg.de/5742487/wilson-depression" }
-lastChecked: 2026-11-10
 questions:
   - kind: recall
     q: "Who first noticed the sunspot cycle, and what was he looking for?"

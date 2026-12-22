@@ -22,7 +22,6 @@ sources:
   - { label: "ESO, Surface map of Luhman 16B", url: "https://www.eso.org/public/images/eso1404b/" }
   - { label: "Luhman, Discovery of a ~250 K Brown Dwarf at 2 pc from the Sun", url: "https://arxiv.org/abs/1404.6501" }
   - { label: "Luhman et al., JWST/NIRSpec Observations of the Coldest Known Brown Dwarf", url: "https://arxiv.org/abs/2311.17316" }
-lastChecked: 2026-11-12
 questions:
   - kind: recall
     q: "How did the 1995 discovery of Teide 1 prove it was a brown dwarf?"

@@ -7,7 +7,6 @@ sources:
   - { label: "DESI Collaboration 2024, results from baryon acoustic oscillations", url: "https://arxiv.org/abs/2404.03002" }
   - { label: "DESI Collaboration 2025, second data release results", url: "https://arxiv.org/abs/2503.14738" }
   - { label: "Carroll 2001, the cosmological constant (review)", url: "https://arxiv.org/abs/astro-ph/0004075" }
-lastChecked: 2026-11-10
 questions:
   - kind: recall
     q: "Roughly how many parts of dark matter are there to one of ordinary matter?"

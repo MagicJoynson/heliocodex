@@ -5,7 +5,6 @@ sources:
   - { label: "Margon, Observations of SS 433 (Annual Review of Astronomy and Astrophysics, 1984)", url: "https://doi.org/10.1146/annurev.aa.22.090184.002451" }
   - { label: "Planck Collaboration, Planck 2018 results VI: cosmological parameters (Astronomy and Astrophysics, 2020): the expansion rate and matter density used for the distances", url: "https://arxiv.org/abs/1807.06209" }
   - { label: "NIST Atomic Spectra Database (the wavelength of the calcium line)", url: "https://physics.nist.gov/PhysRefData/ASD/lines_form.html" }
-lastChecked: 2026-11-14
 questions:
   - kind: recall
     q: "By what fraction of the speed of light do the jets of SS 433 move?"

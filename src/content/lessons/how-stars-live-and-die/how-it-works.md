@@ -10,7 +10,6 @@ sources:
   - { label: "Smartt, Progenitors of core-collapse supernovae (Annual Review of Astronomy and Astrophysics, 2009; arXiv:0908.0700)", url: "https://arxiv.org/abs/0908.0700" }
   - { label: "NASA Imagine the Universe, White dwarfs", url: "https://imagine.gsfc.nasa.gov/science/objects/dwarfs2.html" }
   - { label: "Chandra X-ray Observatory, Chandra Fact Sheet - the Man Behind the Name", url: "https://chandra.harvard.edu/press/fact5-2.html" }
-lastChecked: 2026-11-10
 questions:
   - kind: recall
     q: "What is a star’s core made of when it collapses in a violent ending?"

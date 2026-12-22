@@ -4,7 +4,6 @@ sources:
   - { label: "ESA, Planck and the cosmic microwave background", url: "https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_and_the_cosmic_microwave_background" }
   - { label: "Smithsonian National Museum of Natural History, Homo sapiens", url: "https://humanorigins.si.edu/evidence/human-fossils/species/homo-sapiens" }
   - { label: "Renne and others 2013, Time scales of critical events around the Cretaceous-Paleogene boundary", url: "https://doi.org/10.1126/science.1230492" }
-lastChecked: 2026-11-11
 questions:
   - kind: recall
     q: "How many years of real time is one day on the calendar?"

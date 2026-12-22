@@ -7,7 +7,6 @@ sources:
   - { label: "NASA, Asteroid fast facts (how often things arrive)", url: "https://www.nasa.gov/solar-system/asteroids/asteroid-fast-facts/" }
   - { label: "NASA, Apophis", url: "https://science.nasa.gov/solar-system/asteroids/apophis/" }
   - { label: "NASA, Perseids", url: "https://science.nasa.gov/solar-system/meteors-meteorites/perseids/" }
-lastChecked: 2026-11-10
 questions:
   - kind: recall
     q: "How much material is estimated to fall on the Earth every day?"

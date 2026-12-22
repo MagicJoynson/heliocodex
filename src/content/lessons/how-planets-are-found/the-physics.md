@@ -11,7 +11,6 @@ sources:
   - { label: "NASA NSSDC Sun fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
   - { label: "NASA NSSDC Jupiter fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html" }
   - { label: "NIST, the Newtonian constant of gravitation", url: "https://physics.nist.gov/cgi-bin/cuu/Value?bg" }
-lastChecked: 2026-11-13
 recheck: { what: "Whether the tilt and true mass of 51 Pegasi b have been settled", by: 2027-11-13 }
 questions:
   - kind: recall

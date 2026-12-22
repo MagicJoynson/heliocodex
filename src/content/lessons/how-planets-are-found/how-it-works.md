@@ -5,7 +5,6 @@ sources:
   - { label: "NASA Exoplanet Catalog, 51 Pegasi b", url: "https://science.nasa.gov/exoplanet-catalog/51-pegasi-b/" }
   - { label: "ESO, The brown dwarf 2M1207 and its planetary companion (2005)", url: "https://www.eso.org/public/images/eso0515a/" }
   - { label: "NASA, Roman Space Telescope: microlensing", url: "https://science.nasa.gov/mission/roman-space-telescope/microlensing/" }
-lastChecked: 2026-11-11
 questions:
   - kind: recall
     q: "Why do transits find mostly close-in planets?"

@@ -11,7 +11,6 @@ sources:
   - { label: "Giacconi, The Dawn of X-ray Astronomy (Nobel Lecture, 2002)", url: "https://www.nobelprize.org/uploads/2018/06/giacconi-lecture.pdf" }
   - { label: "NASA, A Brief History of the Discovery of Cosmic Gamma-Ray Bursts", url: "https://science.nasa.gov/apod/a-brief-history-of-the-discovery-of-cosmic-gamma-ray-bursts" }
   - { label: "NASA, Gamma-ray Bursts: Harvesting Knowledge From the Universe's Most Powerful Explosions", url: "https://science.nasa.gov/universe/gamma-ray-bursts-harvesting-knowledge-from-the-universes-most-powerful-explosions/" }
-lastChecked: 2026-11-10
 questions:
   - kind: recall
     q: "What did Herschel find in 1800 by putting thermometers across a spread-out sunbeam?"

@@ -7,7 +7,6 @@ sources:
   - { label: "NASA, Voyager 1", url: "https://science.nasa.gov/mission/voyager/voyager-1/" }
   - { label: "NASA, Mars Reconnaissance Orbiter", url: "https://science.nasa.gov/mission/mars-reconnaissance-orbiter/" }
   - { label: "NASA, Mars Climate Orbiter Mishap Investigation Board Phase I Report", url: "https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf" }
-lastChecked: 2026-11-10
 questions:
   - kind: recall
     q: "How does the speed needed to escape a world compare with the speed needed to orbit it?"

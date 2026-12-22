@@ -21,7 +21,6 @@ sources:
   - { label: "Will, The confrontation between general relativity and experiment (Living Reviews in Relativity, arXiv:gr-qc/0103036)", url: "https://arxiv.org/abs/gr-qc/0103036" }
   - { label: "Okun, Selivanov and Telegdi, On the interpretation of the redshift in a static gravitational field (Am. J. Phys. 68, 115; arXiv:physics/9907017)", url: "https://arxiv.org/abs/physics/9907017" }
   - { label: "Pound and Rebka, Apparent weight of photons (Physical Review Letters 4, 337, 1960)", url: "https://doi.org/10.1103/PhysRevLett.4.337" }
-lastChecked: 2026-11-12
 questions:
   - kind: recall
     q: "What was Doppler’s mistake about star colours?"

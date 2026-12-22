@@ -8,7 +8,6 @@ sources:
   - { label: "Greene and others, Thermal emission from the Earth-sized exoplanet TRAPPIST-1 b using JWST (Nature, 2023)", url: "https://arxiv.org/abs/2303.14849" }
   - { label: "Zieba and others, No thick carbon dioxide atmosphere on the rocky exoplanet TRAPPIST-1 c (Nature, 2023)", url: "https://arxiv.org/abs/2306.10150" }
   - { label: "Kopparapu and others, Habitable zones around main-sequence stars (Astrophysical Journal, 2013)", url: "https://arxiv.org/abs/1301.6674" }
-lastChecked: 2026-11-13
 questions:
   - kind: recall
     q: "How is the temperature of a planet with no air found?"

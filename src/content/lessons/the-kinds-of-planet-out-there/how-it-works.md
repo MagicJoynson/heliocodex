@@ -5,7 +5,6 @@ sources:
   - { label: "NASA, Gas giants and hot Jupiters", url: "https://science.nasa.gov/exoplanets/gas-giant/" }
   - { label: "NASA, Super-Earths", url: "https://science.nasa.gov/exoplanets/super-earth/" }
   - { label: "ESO, First confirmed image of a newborn planet caught with the VLT (2018)", url: "https://www.eso.org/public/news/eso1821/" }
-lastChecked: 2026-11-11
 questions:
   - kind: recall
     q: "What does NASA mean by a super-Earth?"

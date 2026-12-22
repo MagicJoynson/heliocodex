@@ -6,7 +6,6 @@ sources:
   - { label: "ESO, VISTA gigapixel mosaic of the central parts of the Milky Way", url: "https://www.eso.org/public/images/eso1242a/" }
   - { label: "ESO, A 340-million pixel starscape from Paranal", url: "https://www.eso.org/public/images/eso0934a/" }
   - { label: "Nobel Prize in Physics 2020", url: "https://www.nobelprize.org/prizes/physics/2020/summary/" }
-lastChecked: 2026-11-11
 questions:
   - kind: recall
     q: "How do astronomers weigh the black hole at the centre?"

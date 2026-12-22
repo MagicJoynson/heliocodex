@@ -8,7 +8,6 @@ sources:
   - { label: "NASA NSSDC Jupiter fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html" }
   - { label: "NASA NSSDC Mercury fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html" }
   - { label: "Will 2014, the confrontation between general relativity and experiment", url: "https://arxiv.org/abs/1403.7377" }
-lastChecked: 2026-11-10
 questions:
   - kind: recall
     q: "How far from the Earth’s centre is the balance point of the Earth and the Moon?"

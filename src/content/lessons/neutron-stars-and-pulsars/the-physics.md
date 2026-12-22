@@ -7,7 +7,6 @@ sources:
   - { label: "British Geological Survey, The Earth's magnetic field", url: "https://geomag.bgs.ac.uk/education/earthmag.html" }
   - { label: "Mamajek and others, IAU 2015 Resolution B3 on Recommended Nominal Conversion Constants for Selected Solar and Planetary Properties", url: "https://arxiv.org/abs/1510.07674" }
   - { label: "NIST, the Newtonian constant of gravitation", url: "https://physics.nist.gov/cgi-bin/cuu/Value?bg" }
-lastChecked: 2026-11-13
 questions:
   - kind: recall
     q: "What are the two numbers the catalogue gives for most pulsars?"

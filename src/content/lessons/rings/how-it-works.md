@@ -10,7 +10,6 @@ sources:
   - { label: "Elliot, Dunham and Mink, The rings of Uranus, Nature 267 (1977)", url: "https://www.osti.gov/etdeweb/biblio/5351488" }
   - { label: "Morgado et al., A dense ring of the trans-Neptunian object Quaoar outside its Roche limit, Nature 614 (2023)", url: "https://www.research.ed.ac.uk/en/publications/a-dense-ring-of-the-trans-neptunian-object-quaoar-outside-its-roc/" }
   - { label: "NASA NSSDC Saturn fact sheet (density, radius)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html" }
-lastChecked: 2026-11-10
 questions:
   - kind: recall
     q: "Why can Saturn’s rings not be a solid sheet?"

@@ -4,7 +4,6 @@ sources:
   - { label: "NIST, fundamental physical constants (G, c, the electron charge, Boltzmann's constant, the proton's radius)", url: "https://physics.nist.gov/cuu/Constants/" }
   - { label: "NIST, atomic weights and isotopic compositions (masses of hydrogen-1 and helium-4)", url: "https://www.nist.gov/pml/atomic-weights-and-isotopic-compositions-relative-atomic-masses" }
   - { label: "Borexino Collaboration, Neutrinos from the primary proton-proton fusion process in the Sun (Nature, 2014)", url: "https://www.nature.com/articles/nature13702" }
-lastChecked: 2026-11-13
 questions:
   - kind: recall
     q: "At today’s power, how long could the Sun shine by shrinking under its own gravity?"

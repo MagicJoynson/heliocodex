@@ -9,7 +9,6 @@ sources:
   - { label: "NASA, Psyche", url: "https://science.nasa.gov/mission/psyche/" }
   - { label: "NASA, Ceres", url: "https://science.nasa.gov/dwarf-planets/ceres/facts/" }
   - { label: "NASA, OSIRIS-REx", url: "https://science.nasa.gov/mission/osiris-rex/" }
-lastChecked: 2026-11-10
 questions:
   - kind: recall
     q: "Why did no planet form in the asteroid belt?"

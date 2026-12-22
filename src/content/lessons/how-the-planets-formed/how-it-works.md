@@ -13,7 +13,6 @@ sources:
   - { label: "Benisty et al., A Circumplanetary Disk Around PDS70c (ApJL, 2021)", url: "https://arxiv.org/abs/2108.07123" }
   - { label: "Raymond and Morbidelli, Planet formation: key mechanisms and global models", url: "https://arxiv.org/abs/2002.05756" }
   - { label: "NIST, How Do You Know the Age of Fossils and Other Old Things?", url: "https://www.nist.gov/node/1875781" }
-lastChecked: 2026-11-10
 questions:
   - kind: recall
     q: "Why are the inner planets small and rocky?"

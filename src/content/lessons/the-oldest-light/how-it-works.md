@@ -10,7 +10,6 @@ sources:
   - { label: "Planck Collaboration, Planck 2018 results. I. Overview and the cosmological legacy of Planck (arXiv:1807.06205)", url: "https://arxiv.org/abs/1807.06205" }
   - { label: "Planck Collaboration, Planck 2018 results. VI. Cosmological parameters (arXiv:1807.06209)", url: "https://arxiv.org/abs/1807.06209" }
   - { label: "Nobel Prize in Physics 2006 (COBE)", url: "https://www.nobelprize.org/prizes/physics/2006/summary/" }
-lastChecked: 2026-11-11
 questions:
   - kind: recall
     q: "What happened in 1964 at Bell Laboratories?"

@@ -3,7 +3,6 @@ sources:
   - { label: "NASA/JPL Horizons: the Sun's position seen from London (sunrise, noon and sunset at both 2026 solstices), the Sun's daily declination, and the Earth's distance from the Sun through 2026", url: "https://ssd.jpl.nasa.gov/horizons/" }
   - { label: "Kopp and Lean, A new, lower value of total solar irradiance (Geophysical Research Letters, 2011): sunlight at the Earth's average distance", url: "https://doi.org/10.1029/2010GL045777" }
   - { label: "NASA NSSDC Earth fact sheet (the tilt of the axis)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
-lastChecked: 2026-11-14
 questions:
   - kind: recall
     q: "Which two effects of the tilt make London’s daily sunlight more than six times stronger in June than in December?"

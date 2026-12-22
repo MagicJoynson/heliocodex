@@ -5,7 +5,6 @@ sources:
   - { label: "Sandquist and others, The K2 M67 study: precise mass for a turnoff star in the old open cluster M67 (2021)", url: "https://arxiv.org/abs/2011.08365" }
   - { label: "Reyes and others, Isochrone fitting to the open cluster M67 in the era of Gaia and improved model physics (2024)", url: "https://arxiv.org/abs/2407.03526" }
   - { label: "NIST, fundamental physical constants", url: "https://physics.nist.gov/cuu/Constants/" }
-lastChecked: 2026-11-14
 questions:
   - kind: recall
     q: "What does hydrostatic balance say about each layer of a star?"

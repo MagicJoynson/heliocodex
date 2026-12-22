@@ -5,7 +5,6 @@ sources:
   - { label: "NASA 2024, Hubble takes the closest-ever look at a quasar", url: "https://science.nasa.gov/missions/hubble/nasas-hubble-takes-the-closest-ever-look-at-a-quasar/" }
   - { label: "NASA Imagine the Universe, active galaxies as X-ray and gamma-ray sources", url: "https://imagine.gsfc.nasa.gov/science/objects/active_galaxies2.html" }
   - { label: "US National Science Foundation 2019, astronomers capture first image of a black hole", url: "https://www.nsf.gov/news/astronomers-capture-first-image-black-hole" }
-lastChecked: 2026-11-10
 questions:
   - kind: recall
     q: "What is the torus in an active galaxy?"

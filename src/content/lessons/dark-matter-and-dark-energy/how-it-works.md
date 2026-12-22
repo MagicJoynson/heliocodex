@@ -5,7 +5,6 @@ sources:
   - { label: "Chandra X-ray Observatory, the Bullet Cluster", url: "https://chandra.harvard.edu/photo/2006/1e0657/" }
   - { label: "Nobel Prize in Physics 2011: the accelerating expansion of the universe", url: "https://www.nobelprize.org/prizes/physics/2011/summary/" }
   - { label: "ESA, Euclid", url: "https://www.esa.int/Science_Exploration/Space_Science/Euclid" }
-lastChecked: 2026-11-10
 questions:
   - kind: recall
     q: "What did Fritz Zwicky find about the Coma Cluster in 1933?"

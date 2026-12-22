@@ -13,7 +13,6 @@ sources:
   - { label: "Riess and others, a measurement of the local value of the Hubble constant from the SH0ES team (Astrophysical Journal Letters, 2022)", url: "https://arxiv.org/abs/2112.04510" }
   - { label: "Planck Collaboration, Planck 2018 results VI: cosmological parameters (Astronomy and Astrophysics, 2020)", url: "https://arxiv.org/abs/1807.06209" }
   - { label: "Freedman and others, status report on the Chicago-Carnegie Hubble Program (2024)", url: "https://arxiv.org/abs/2408.06153" }
-lastChecked: 2026-11-14
 recheck: { what: "Whether the gap between the Hubble constant from nearby distances and from the oldest light has closed", by: 2027-11-14 }
 questions:
   - kind: recall

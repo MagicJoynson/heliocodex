@@ -9,7 +9,6 @@ sources:
   - { label: "ESO, Facts about the ELT", url: "https://elt.eso.org/about/facts/" }
   - { label: "ESO, Astronomers Capture First Image of a Black Hole (eso1907)", url: "https://www.eso.org/public/news/eso1907/" }
   - { label: "Event Horizon Telescope Collaboration, First M87 Event Horizon Telescope Results. I. The Shadow of the Supermassive Black Hole", url: "https://arxiv.org/abs/1906.11238" }
-lastChecked: 2026-11-10
 questions:
   - kind: recall
     q: "Why has every large telescope since 1668 used a mirror, not a lens?"

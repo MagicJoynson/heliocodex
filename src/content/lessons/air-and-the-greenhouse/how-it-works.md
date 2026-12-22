@@ -8,7 +8,6 @@ sources:
   - { label: "NASA NSSDC Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
   - { label: "Royal Institution, Who discovered the greenhouse effect?", url: "https://www.rigb.org/blog/2019/may/who-discovered-the-greenhouse-effect" }
   - { label: "John Tyndall, Contributions to Molecular Physics in the Domain of Radiant Heat (1872), Internet Archive", url: "https://archive.org/stream/contributionsto01tyndgoog/contributionsto01tyndgoog_djvu.txt" }
-lastChecked: 2026-11-10
 questions:
   - kind: recall
     q: "Why is Venus at about 464 °C day and night, from pole to equator?"

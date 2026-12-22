@@ -7,7 +7,6 @@ sources:
   - { label: "NASA, Swift provides the best-ever UV view of the nearest galaxies (3 June 2013)", url: "https://svs.gsfc.nasa.gov/11293" }
   - { label: "NASA, the Andromeda Galaxy", url: "https://science.nasa.gov/universe/galaxies/andromeda/" }
   - { label: "Reid and others 2019, Astrophysical Journal 885, 131", url: "https://arxiv.org/abs/1910.03357" }
-lastChecked: 2026-11-24
 questions:
   - kind: recall
     q: "About how long does the Sun take to go once round the centre of the galaxy?"

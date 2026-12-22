@@ -7,7 +7,6 @@ sources:
   - { label: "Kragh, Big Bang: the etymology of a name (Astronomy & Geophysics, 2013)", url: "https://academic.oup.com/astrogeo/article/54/2/2.28/221107" }
   - { label: "The Nobel Prize in Physics 1978", url: "https://www.nobelprize.org/prizes/physics/1978/summary/" }
   - { label: "NASA, COBE", url: "https://science.nasa.gov/mission/cobe/" }
-lastChecked: 2026-11-11
 questions:
   - kind: recall
     q: "Who found the oldest light, and how?"

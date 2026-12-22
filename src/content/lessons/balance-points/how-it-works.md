@@ -13,7 +13,6 @@ sources:
   - { label: "arXiv:1111.1127, An optimal Earth Trojan asteroid search strategy (abstract)", url: "https://arxiv.org/abs/1111.1127" }
   - { label: "Observation of two new L4 Neptune Trojans in the Dark Energy Survey supernova fields (arXiv:1507.05177)", url: "https://arxiv.org/abs/1507.05177" }
   - { label: "NASA NSSDC Jupiter fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html" }
-lastChecked: 2026-11-10
 questions:
   - kind: recall
     q: "Which two of the five Sun and Earth points are steady?"

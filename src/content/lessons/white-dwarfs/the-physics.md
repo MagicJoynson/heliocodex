@@ -7,7 +7,6 @@ sources:
   - { label: "Chandra X-ray Observatory, White dwarfs", url: "https://chandra.harvard.edu/xray_sources/white_dwarfs.html" }
   - { label: "NIST, fundamental physical constants", url: "https://physics.nist.gov/cuu/Constants/" }
   - { label: "The Nobel Prize in Physics 1983", url: "https://www.nobelprize.org/prizes/physics/1983/summary/" }
-lastChecked: 2026-11-13
 questions:
   - kind: recall
     q: "How is Sirius B’s mass found?"

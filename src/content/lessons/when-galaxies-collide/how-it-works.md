@@ -5,7 +5,6 @@ sources:
   - { label: "ESA, Gaia uncovers a major event in the formation of the Milky Way", url: "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Galactic_ghosts_Gaia_uncovers_major_event_in_the_formation_of_the_Milky_Way" }
   - { label: "NASA 2012, Hubble shows the Milky Way is destined for a head-on collision", url: "https://science.nasa.gov/missions/hubble/nasas-hubble-shows-milky-way-is-destined-for-head-on-collision/" }
   - { label: "NASA 2025, Hubble casts doubt on the certainty of a galactic collision", url: "https://science.nasa.gov/missions/hubble/apocalypse-when-hubble-casts-doubt-on-certainty-of-galactic-collision/" }
-lastChecked: 2026-11-10
 questions:
   - kind: recall
     q: "What is a galaxy that is making stars furiously after a collision called?"

@@ -5,7 +5,6 @@ sources:
   - { label: "ESA/Hubble, Out of this whirl: the Whirlpool Galaxy (M51) and companion galaxy (2005)", url: "https://esahubble.org/images/heic0506a/" }
   - { label: "ESO, A postcard from extragalactic space? NGC 6744 (2011)", url: "https://www.eso.org/public/news/eso1118/" }
   - { label: "Reid and others 2019, Astrophysical Journal 885, 131", url: "https://arxiv.org/abs/1910.03357" }
-lastChecked: 2026-11-11
 questions:
   - kind: recall
     q: "What is the winding problem?"

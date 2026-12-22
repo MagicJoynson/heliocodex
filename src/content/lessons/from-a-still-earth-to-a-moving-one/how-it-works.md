@@ -19,7 +19,6 @@ sources:
   - { label: "Kelly, Galileo’s Three Repudiations of Copernicanism, The Historical Journal (2026)", url: "https://doi.org/10.1017/S0018246X26101411" }
   - { label: "Bessel's first stellar parallaxes, The First Stellar Parallaxes Revisited (arXiv)", url: "https://arxiv.org/pdf/2009.11913" }
   - { label: "NASA image library, lunar eclipse of 14 March 2025", url: "https://images.nasa.gov/details/MAF_20250314_LunarEclipse_composite" }
-lastChecked: 2026-11-12
 questions:
   - kind: recall
     q: "How did Eratosthenes measure the Earth?"

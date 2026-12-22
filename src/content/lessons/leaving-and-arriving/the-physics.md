@@ -6,7 +6,6 @@ sources:
   - { label: "NASA NSSDC Mars fact sheet (Mars's distance from the Sun)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html" }
   - { label: "NASA, Mars 2020 Perseverance rover: launch and landing dates", url: "https://science.nasa.gov/mission/mars-2020-perseverance/" }
   - { label: "NASA, Voyager 2", url: "https://science.nasa.gov/mission/voyager/voyager-2/" }
-lastChecked: 2026-11-13
 questions:
   - kind: recall
     q: "What does the vis-viva equation give for the speed at distance r on an orbit of size a?"

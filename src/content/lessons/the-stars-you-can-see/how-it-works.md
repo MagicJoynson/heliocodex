@@ -3,7 +3,6 @@ sources:
   - { label: "HYG star database v4.4, David Nash", url: "https://codeberg.org/astronexus/hyg" }
   - { label: "Yale Bright Star Catalogue, via NASA HEASARC", url: "https://heasarc.gsfc.nasa.gov/w3browse/star-catalog/bsc5p.html" }
   - { label: "NASA Space Place, What are constellations?", url: "https://spaceplace.nasa.gov/constellations/en/" }
-lastChecked: 2026-11-10
 questions:
   - kind: recall
     q: "How many of the 4,940 stars to magnitude 6 lie within 1,000 light years?"
