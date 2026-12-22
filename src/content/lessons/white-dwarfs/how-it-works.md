@@ -9,7 +9,7 @@ sources:
   - { label: "NASA NSSDC Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
   - { label: "NASA, Hubble's nebulae", url: "https://science.nasa.gov/mission/hubble/science/universe-uncovered/hubble-nebulae/" }
   - { label: "The Nobel Prize in Physics 1983", url: "https://www.nobelprize.org/prizes/physics/1983/summary/" }
-  - { label: "Holberg, How degenerate stars came to be known as white dwarfs (AAS meeting, 2005)", url: "https://aasarchives.blob.core.windows.net/archives/BAAS/v37n4/aas207/513.htm" }
+  - { label: "Holberg, How degenerate stars came to be known as white dwarfs (AAS meeting, January 2006)", url: "https://aasarchives.blob.core.windows.net/archives/BAAS/v37n4/aas207/513.htm" }
   - { label: "Bond and others, The Sirius system and its astrophysical puzzles (arXiv, 2017): Sirius B first seen in 1862", url: "https://arxiv.org/abs/1703.10625" }
 questions:
   - kind: recall

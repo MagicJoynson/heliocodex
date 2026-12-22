@@ -45,7 +45,7 @@ Two of the eight outshine the Sun. Five are red dwarfs, hundreds or thousands of
 
 **How the distances are known.** As the Earth goes round the Sun, a nearby star seems to shift a little against the distant ones. The size of the shift gives the distance directly, with no guesswork about the star itself. This is parallax. Proxima's shift is 0.768 arcseconds, the largest of any star, and even that is tiny. The Gaia spacecraft has measured such shifts for well over a billion stars.
 
-**The nearest system is three stars.** Alpha Centauri A and B are a close pair, and A gives out about one and a half times the Sun's visible light. Proxima goes round the two of them a long way out, about once in 550,000 years. A single star like the Sun is common all the same. Of the 317 star systems counted within about 33 light years, 85 hold more than one star or brown dwarf, about one in four. Among stars like the Sun it is more, about four in ten.
+**The nearest system is three stars.** Alpha Centauri A and B are a close pair, and A gives out about one and a half times the Sun's visible light. Proxima goes round the two of them a long way out, about once in 550,000 years. A single star like the Sun is common all the same. Of the 317 star systems counted within about 33 light years by April 2018, 85 hold more than one star or brown dwarf, about one in four. Among systems with a star like the Sun it is more, about 44 in 100.
 
 **A planet next door.** Proxima has a planet of about the mass of the Earth. It goes round every 11.2 days, at a distance where water could be liquid. Whether it has air or water is not known.
 

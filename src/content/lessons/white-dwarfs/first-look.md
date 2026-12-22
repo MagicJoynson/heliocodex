@@ -3,7 +3,8 @@ lastChecked: 2026-12-22
 sources:
   - { label: "NASA Imagine the Universe, White dwarfs", url: "https://imagine.gsfc.nasa.gov/science/objects/dwarfs1.html" }
   - { label: "NASA Imagine the Universe, White dwarf stars", url: "https://imagine.gsfc.nasa.gov/science/objects/dwarfs2.html" }
-  - { label: "Holberg, How degenerate stars came to be known as white dwarfs (AAS meeting, 2005)", url: "https://aasarchives.blob.core.windows.net/archives/BAAS/v37n4/aas207/513.htm" }
+  - { label: "Holberg, How degenerate stars came to be known as white dwarfs (AAS meeting, January 2006)", url: "https://aasarchives.blob.core.windows.net/archives/BAAS/v37n4/aas207/513.htm" }
+  - { label: "Blouin, White dwarf fundamentals (arXiv, 2024): 40 Eridani B seen in 1783", url: "https://arxiv.org/abs/2409.03941" }
   - { label: "Bond and others, The Sirius system and its astrophysical puzzles (Astrophysical Journal, 2017)", url: "https://arxiv.org/abs/1703.10625" }
 questions:
   - kind: recall

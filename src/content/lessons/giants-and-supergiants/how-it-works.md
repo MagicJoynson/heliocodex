@@ -20,7 +20,7 @@ sources:
   - { label: "Sackmann, Boothroyd and Kraemer, Our Sun III: present and future (ApJ, 1993)", url: "https://doi.org/10.1086/173407" }
   - { label: "Levesque and others, The effective temperature scale of Galactic red supergiants (ApJ, 2005)", url: "https://arxiv.org/abs/astro-ph/0504337" }
   - { label: "Sigismondi and others, Monitoring Betelgeuse at its brightest (Astronomer’s Telegram 16001, 2023)", url: "https://www.astronomerstelegram.org/?read=16001" }
-  - { label: "Guinan and others, The fainting of the nearby red supergiant Betelgeuse (Astronomer’s Telegram 13512, 2020)", url: "https://www.astronomerstelegram.org/?read=13512" }
+  - { label: "Guinan and others, The fall and rise in brightness of Betelgeuse (Astronomer’s Telegram 13512, 2020)", url: "https://www.astronomerstelegram.org/?read=13512" }
 questions:
   - kind: recall
     q: "How long will the Sun stay a red giant?"
