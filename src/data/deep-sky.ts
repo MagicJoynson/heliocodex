@@ -27,7 +27,7 @@ export interface DeepSky {
   unknown?: string[];
   photo: { src: string; width: number; height: number; alt: string; caption: string };
   /** a second picture, shown in the first chapter */
-  photo2?: { src: string; width: number; height: number; alt: string; caption: string };
+  photo2?: { src: string; width: number; height: number; alt: string; caption: string; beside?: string };
   /** the id /explore?go= takes, where the 3D view can place it */
   go?: string;
   /** the Atlas entry, where there is one */
@@ -198,6 +198,11 @@ export const DEEP_SKY: DeepSky[] = [
       src: '/img/learn/orion-nebula-hubble.jpg', width: 1100, height: 1100,
       alt: 'A great glowing cloud of pink, orange and grey gas with a bright hollow near the middle.',
       caption: '<b>A photograph.</b> The Orion Nebula by the Hubble Space Telescope. Credit: NASA, ESA, M. Robberto (STScI/ESA) and the Hubble Space Telescope Orion Treasury Project Team, CC BY 4.0.',
+    },
+    photo2: {
+      src: '/img/learn/orion-disc-hubble.jpg', width: 1100, height: 545, beside: 'What the Trapezium is doing',
+      alt: 'Two close views of the same dark, flat disc. In the second, a small bright patch sits just above its middle.',
+      caption: '<b>Two photographs.</b> A disc of dust round a young star in the Orion Nebula, seen edge on. In the second view, taken through a filter that shuts out the brightest light of the gas, light from the hidden star shows above the disc. Credit: Mark McCaughrean (Max-Planck-Institute for Astronomy), C. Robert O’Dell (Rice University) and NASA/ESA, Hubble image opo9545c, CC BY 4.0, cropped.',
     },
     go: 'orion-nebula',
     lessons: ['nebulae-and-star-birth', 'how-stars-live-and-die'],
