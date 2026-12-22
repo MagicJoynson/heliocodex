@@ -4,6 +4,7 @@
  * star, Proxima Centauri at 4.25 light years, is about 6,350 km away.
  */
 import { type Scene, INK, SOFT, FAINT, ACCENT, clamp, ease, label as stageLabel, stars, nf } from '../stage';
+import { type Step } from '../steps';
 import { photoScene, sun, dot, ring, line } from '../kit';
 import { SUN_WIDTH_KM } from '../../sun';
 
@@ -238,4 +239,5 @@ const oldestLight = photoScene({
 });
 
 /** One picture for each paragraph of the first look, in order. A picture that carries on over two paragraphs is not restarted between them. */
-export const scenes: Scene[] = [ballScene, planetsScene, emptyScene, moonScene, emptyScene, nextScene, centauri, paleBlueDot, milkyWay, andromeda, oldestLight, nextScene];
+export const steps: Step[] = [ballScene, planetsScene, emptyScene, moonScene, emptyScene, nextScene, centauri, paleBlueDot, milkyWay, andromeda, oldestLight, nextScene];
+/** Old name, kept until the lesson layout reads `steps`. */

@@ -4,6 +4,7 @@
  * the last is to scale.
  */
 import { type Scene, SOFT, ACCENT, clamp, ease, label, stars, rng } from '../stage';
+import { type Step } from '../steps';
 import { TAU, photoScene, dot, line } from '../kit';
 
 const backdrop = stars(80, 1977);
@@ -87,4 +88,5 @@ const dotHome = photoScene({
   say: ['Where is everybody?', 'The only place known to be listening'], zoom: [1, 1.15], focus: [0.6, 0.45],
 });
 
-export const scenes: Scene[] = [note, wow, target, record, reach, dotHome];
+export const steps: Step[] = [note, wow, target, record, reach, dotHome];
+/** Old name, kept until the lesson layout reads `steps`. */

@@ -4,6 +4,7 @@
  * the estimate of Kopparapu and others (2013), as in the lesson on the habitable zone.
  */
 import { type Scene, SOFT, ACCENT, clamp, ease, label, stars } from '../stage';
+import { type Step } from '../steps';
 import { photoScene, dot, line, sun } from '../kit';
 
 const backdrop = stars(70, 921);
@@ -62,4 +63,5 @@ const where: Scene = {
   },
 };
 
-export const scenes: Scene[] = [mars, rock, europa, enceladus, titan, where];
+export const steps: Step[] = [mars, rock, europa, enceladus, titan, where];
+/** Old name, kept until the lesson layout reads `steps`. */

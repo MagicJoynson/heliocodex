@@ -4,7 +4,8 @@
  * squeezed Earth, and Einstein's light paths (Schwarzschild's solution) for the lamp.
  * Figures match the lesson's text: 11.2 km/s, 8.87 mm, 4.3 million Suns, 16 years, 7,650 km/s.
  */
-import { type Scene, type Frame, INK, SOFT, FAINT, ACCENT, clamp, ease, mix, label, stars, rng, nf } from '../stage';
+import { type Scene, type Frame, INK, SOFT, FAINT, ACCENT, clamp, ease, mix, label, stars, rng, nf, phone } from '../stage';
+import { type Step, NONE } from '../steps';
 
 const TAU = Math.PI * 2;
 const backdrop = stars(140, 7);
@@ -227,9 +228,15 @@ const s2Scene: Scene = {
     ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(fx, fy, 1.6, 0, TAU); ctx.fill();
     ctx.strokeStyle = ACCENT; ctx.beginPath(); ctx.arc(fx, fy, 1.6, 0, TAU); ctx.stroke();
     const ly = fy - s * 0.2;
+    if (phone(w, h)) {
+      // on a phone the two names stand in the top corner and need no leader line
+      label(ctx, 'The black hole, unseen', 6, 10, { align: 'left', colour: ACCENT, nudge: false, plate: true });
+      label(ctx, 'Ring round it: Neptune\'s orbit', 6, 27, { align: 'left', nudge: false, plate: true });
+    } else {
     ctx.strokeStyle = 'rgba(138,132,120,.5)'; ctx.beginPath(); ctx.moveTo(fx, fy - 8); ctx.lineTo(fx, ly + 26); ctx.stroke();
     label(ctx, 'The black hole, unseen', fx + 6, ly, { align: 'right', colour: ACCENT });
     label(ctx, 'Ring round it: Neptune\'s orbit, for size', fx + 6, ly + 16, { align: 'right' });
+    }
     const r = S2.a * (1 - S2.e * Math.cos(E)), rp = S2.a * (1 - S2.e);
     const v = S2.fastest * Math.sqrt((2 / r - 1 / S2.a) / (2 / rp - 1 / S2.a));
     say(`Speed ${nf(Math.round(v / 10) * 10)} km/s`, `Year ${Math.min(Math.floor(phase * S2.years) + 1, S2.years)} of ${S2.years}`);
@@ -296,4 +303,5 @@ const swapScene: Scene = {
   },
 };
 
-export const scenes: Scene[] = [throwScene, squeezeScene, lightScene, s2Scene, photoScene, swapScene];
+export const steps: Step[] = [throwScene, squeezeScene, lightScene, s2Scene, photoScene, swapScene, NONE, NONE, NONE, NONE, NONE, NONE, NONE];
+/** Old name, kept until the lesson layout reads `steps`. */

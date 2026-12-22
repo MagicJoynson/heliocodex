@@ -600,7 +600,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
   labels.addEventListener('pointerover', (e) => { const t = e.target as HTMLElement; if (t?.dataset?.go) t.style.color = '#f1c98e'; });
   labels.addEventListener('pointerout', (e) => { const t = e.target as HTMLElement; if (t?.dataset?.go) t.style.color = ''; });
   const pool: HTMLSpanElement[] = [];
-  const tagStyle = 'position:absolute;left:0;top:0;white-space:nowrap;font:400 .8125rem/1 var(--mono, monospace);letter-spacing:.08em;color:rgba(236,231,220,.72);padding-left:12px;will-change:transform;text-shadow:0 0 3px #000,0 0 6px #000;background:radial-gradient(circle at 4px 50%,transparent 2.4px,rgba(236,231,220,.55) 2.9px,transparent 3.6px) no-repeat;';
+  const tagStyle = 'position:absolute;left:0;top:0;white-space:nowrap;font:400 .875rem/1 var(--mono, monospace);letter-spacing:.08em;color:rgba(236,231,220,.72);padding-left:12px;will-change:transform;text-shadow:0 0 3px #000,0 0 6px #000;background:radial-gradient(circle at 4px 50%,transparent 2.4px,rgba(236,231,220,.55) 2.9px,transparent 3.6px) no-repeat;';
 
   const ringBg = 'radial-gradient(circle at 4px 50%,transparent 2.4px,rgba(236,231,220,.55) 2.9px,transparent 3.6px)';
   const ringBgR = 'radial-gradient(circle at calc(100% - 4px) 50%,transparent 2.4px,rgba(236,231,220,.55) 2.9px,transparent 3.6px)';

@@ -4,6 +4,7 @@
  * (a limit to sight, stretching space, another observer, the unknown beyond), not measured places.
  */
 import { type Scene, SOFT, ACCENT, clamp, ease, mix, label, rng } from '../stage';
+import { type Step, NONE } from '../steps';
 import { TAU, photoScene, dot, line } from '../kit';
 
 const CMB = 'A real map of the whole sky in microwaves, from nine years of measurements by NASA’s WMAP spacecraft. Microwaves have no colour: red was chosen for slightly warmer patches and blue for slightly cooler, and the glow of our own galaxy has been taken out. Credit: NASA/WMAP Science Team.';
@@ -88,4 +89,5 @@ const beyond: Scene = {
   },
 };
 
-export const scenes: Scene[] = [ball, wall, stretch, deep, other, beyond];
+export const steps: Step[] = [ball, wall, stretch, deep, NONE, other, beyond];
+/** Old name, kept until the lesson layout reads `steps`. */

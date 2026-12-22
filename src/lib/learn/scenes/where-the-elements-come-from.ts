@@ -4,7 +4,8 @@
  * Jennifer Johnson of Ohio State University): each element is coloured by where most of it was made, and
  * an element with two colours has two main sources. The other drawings show an idea and are not to scale.
  */
-import { type Scene, INK, SOFT, FAINT, ACCENT, clamp, ease, mix, label, stars, rng } from '../stage';
+import { type Scene, phone, INK, SOFT, FAINT, ACCENT, clamp, ease, mix, label, stars, rng } from '../stage';
+import { type Step, NONE } from '../steps';
 import { TAU, photoScene, dot, line, sun } from '../kit';
 
 const backdrop = stars(120, 41);
@@ -121,7 +122,7 @@ const forgeScene: Scene = {
   stillAt: 6,
   draw({ ctx, w, h, t, say }) {
     const per = 4.4, i = Math.floor(t / per) % STEPS.length, x = t % per, step = STEPS[i], k = ease((x - 0.8) / 1.8), done = x > 2.6;
-    const s = Math.min(w, h), cx = w / 2, cy = h * 0.42, u = Math.max(2.4, s * (i === 4 ? 0.011 : 0.016)), heat = i / 4;
+    const s = Math.min(w, h), cx = w / 2, tight = phone(w, h), cy = h * (tight ? 0.34 : 0.42), u = Math.max(2.4, s * (i === 4 ? 0.011 : 0.016)), heat = i / 4;
     // the core, hotter at every step
     const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, s * 0.5); g.addColorStop(0, `rgba(${Math.round(mix(120, 235, heat))},${Math.round(mix(50, 215, heat))},${Math.round(mix(30, 255, heat))},.34)`); g.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
@@ -132,12 +133,12 @@ const forgeScene: Scene = {
       const flash = 1 - clamp((x - 2.6) / 0.7); if (flash > 0) sun(ctx, cx, cy, s * 0.16, flash * 0.8, '255,245,225');
       const r = nucleus(ctx, cx, cy, step.to, u);
       if (step.spare) nucleus(ctx, cx + r + s * 0.05 + (x - 2.6) * s * 0.06, cy - (x - 2.6) * s * 0.03, step.spare, u);
-      label(ctx, step.name, cx, cy + r + 16, { align: 'center', colour: ACCENT });
+      if (!tight) label(ctx, step.name, cx, cy + r + 16, { align: 'center', colour: ACCENT });
     }
     // the ladder along the bottom
-    const names = ['Hydrogen', ...STEPS.map((st) => st.name)], y = h * 0.9, x0 = w * 0.08, x1 = w * 0.92;
+    const names = ['Hydrogen', ...STEPS.map((st) => st.name)], y = h * (tight ? 0.72 : 0.9), x0 = w * 0.08, x1 = w * 0.92;
     line(ctx, [x0, y, x1, y], 'rgba(236,231,220,.22)');
-    names.forEach((name, j) => { const px = mix(x0, x1, j / (names.length - 1)), at = j === i + 1 && done, was = j <= i; dot(ctx, px, y, at ? 4.5 : 3, at ? ACCENT : was ? INK : 'rgba(236,231,220,.3)'); if (w > 520 || at) label(ctx, name, px, y + 15, { align: j === 0 ? 'left' : j === names.length - 1 ? 'right' : 'center', colour: at ? ACCENT : FAINT }); });
+    names.forEach((name, j) => { const px = mix(x0, x1, j / (names.length - 1)), at = j === i + 1 && done, was = j <= i; dot(ctx, px, y, at ? 4.5 : 3, at ? ACCENT : was ? INK : 'rgba(236,231,220,.3)'); if (w > 520 || at) label(ctx, name, px, tight ? y - 16 : y + 15, { align: j === 0 ? 'left' : j === names.length - 1 ? 'right' : 'center', colour: at ? ACCENT : FAINT, nudge: tight ? false : undefined }); });
     say(step.say, `The core is at about ${step.temp} kelvins`);
   },
 };
@@ -173,6 +174,12 @@ const chartScene: Scene = {
   draw({ ctx, w, h, t, say }) {
     backdrop(ctx, w, h, 0.3);
     const per = 2.8, loop = ORDER.length * per + 5, x = t % loop, i = Math.floor(x / per), all = i >= ORDER.length, key = ORDER[Math.min(i, ORDER.length - 1)];
+    // on a phone there is no room for the key under the chart, so it takes the height; the line under the picture names the origin being lit
+    if (phone(w, h)) {
+      chart(ctx, w, 4, h - 48, (_z, keys) => (all ? 1 : keys.includes(key) ? 1 : 0.12));
+      say(all ? 'Every element, by where most of it was made' : ORIGIN[key].name, all ? 'Hydrogen and helium from the start, nearly all the rest from stars' : ORIGIN[key].such);
+      return;
+    }
     const bottom = chart(ctx, w, h * 0.04, h * (w > 620 ? 0.66 : 0.68), (_z, keys) => (all ? 1 : keys.includes(key) ? 1 : 0.12));
     // the key
     const wide = w > 620, rows = ORDER.length / 2, ky = bottom + 12, step = clamp((h * 0.99 - ky) / rows, wide ? 12 : 14, 15), kx = wide ? w * 0.1 : w * 0.06;
@@ -185,4 +192,5 @@ const chartScene: Scene = {
   },
 };
 
-export const scenes: Scene[] = [kindsScene, firstScene, forgeScene, ringScene, casA, kilonova, chartScene];
+export const steps: Step[] = [kindsScene, firstScene, forgeScene, ringScene, casA, kilonova, NONE, chartScene, forgeScene, chartScene, NONE];
+/** Old name, kept until the lesson layout reads `steps`. */

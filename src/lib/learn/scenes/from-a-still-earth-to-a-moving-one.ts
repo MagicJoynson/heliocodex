@@ -4,6 +4,7 @@
  * and two that are to scale.
  */
 import { type Scene, SOFT, ACCENT, clamp, ease, label, stars } from '../stage';
+import { type Step } from '../steps';
 import { TAU, photoScene, sun, dot, line } from '../kit';
 
 const backdrop = stars(90, 1543);
@@ -123,4 +124,5 @@ const fall: Scene = {
   },
 };
 
-export const scenes: Scene[] = [shadow, wheels, overtake, jupiter, ellipse, fall];
+export const steps: Step[] = [shadow, wheels, overtake, jupiter, ellipse, fall];
+/** Old name, kept until the lesson layout reads `steps`. */

@@ -3,6 +3,7 @@
  * replica. The drawing of the first flight round the Earth is to scale.
  */
 import { type Scene, SOFT, ACCENT, clamp, label, stars } from '../stage';
+import { type Step } from '../steps';
 import { TAU, photoScene, dot, line } from '../kit';
 
 const backdrop = stars(90, 1961);
@@ -64,4 +65,5 @@ const sites = photoScene({
 
 const earthset = photoScene({ src: '/img/learn/earthset-artemis-ii.jpg', caption: EARTHSET, say: ['April 2026: people go back', '406,771 km from home, further than anyone before'], cover: true, zoom: [1, 1.14], focus: [0.58, 0.5] });
 
-export const scenes: Scene[] = [sputnik, once, earthrise, aldrin, sites, earthset];
+export const steps: Step[] = [sputnik, once, earthrise, aldrin, sites, earthset];
+/** Old name, kept until the lesson layout reads `steps`. */

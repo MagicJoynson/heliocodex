@@ -3,7 +3,8 @@
  * Hubble Ultra Deep Field are real. The rewinding dots and the line of receding galaxies are
  * drawings of the rule, not measurements. The bar of elements is to scale.
  */
-import { type Scene, SOFT, ACCENT, clamp, ease, label, stars, rng } from '../stage';
+import { type Scene, SOFT, ACCENT, clamp, ease, label, stars, rng, phone } from '../stage';
+import { type Step, NONE } from '../steps';
 import { photoScene, dot, line } from '../kit';
 
 const backdrop = stars(90, 449);
@@ -17,10 +18,10 @@ const rewind: Scene = {
   caption: 'Galaxies spreading apart as space stretches, and then the same film run backwards. A drawing of the idea. There is no centre: the view from any one of the dots would look the same.',
   stillAt: 3,
   draw({ ctx, w, h, t, say }) {
-    const c = t % 12, s = c < 6 ? 0.25 + 0.75 * ease(clamp(c / 4, 0, 1)) : 1 - 0.93 * ease(clamp((c - 6.5) / 4.5, 0, 1)), cx = w / 2, cy = h * 0.4, R = Math.min(w * 0.46, h * 0.36);
+    const c = t % 12, s = c < 6 ? 0.25 + 0.75 * ease(clamp(c / 4, 0, 1)) : 1 - 0.93 * ease(clamp((c - 6.5) / 4.5, 0, 1)), cx = w / 2, tight = phone(w, h), cy = h * (tight ? 0.58 : 0.4), R = Math.min(w * 0.46, h * (tight ? 0.28 : 0.36));
     const heat = clamp((0.3 - s) / 0.25, 0, 1); ctx.fillStyle = `rgba(255,150,70,${heat * 0.35})`; ctx.fillRect(0, 0, w, h * 0.8);
     for (const [x, y, b] of DOTS) dot(ctx, cx + x * R * s, cy + y * R * s * 0.9, 1 + b * 1.4, `rgba(236,225,200,${0.45 + b * 0.5})`);
-    label(ctx, c < 6 ? 'Now: spreading apart' : 'Run backwards: closer, denser, hotter', cx, h * 0.78, { align: 'center', colour: ACCENT });
+    label(ctx, c < 6 ? 'Now: spreading apart' : 'Run backwards: closer, denser, hotter', cx, tight ? 12 : h * 0.78, { align: 'center', colour: ACCENT, nudge: !tight });
     say('Everything is moving apart', 'So once it was all together');
   },
 };
@@ -87,4 +88,5 @@ const four: Scene = {
   },
 };
 
-export const scenes: Scene[] = [rewind, hubble, glow, mix, deep, four];
+export const steps: Step[] = [rewind, hubble, glow, mix, deep, four, NONE, NONE, NONE, NONE];
+/** Old name, kept until the lesson layout reads `steps`. */

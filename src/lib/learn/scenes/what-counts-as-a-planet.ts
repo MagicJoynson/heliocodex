@@ -4,7 +4,8 @@
  * belt beyond Neptune is a drawing of the idea: the orbits of Neptune, Pluto and Eris are at their real
  * average sizes, but the small bodies are made up and every body is drawn far too large.
  */
-import { type Scene, INK, SOFT, FAINT, ACCENT, clamp, label, stars, rng, nf } from '../stage';
+import { type Scene, INK, SOFT, FAINT, ACCENT, clamp, label, stars, rng, nf, phone } from '../stage';
+import { type Step, NONE } from '../steps';
 import { TAU, photoScene, globe, sun, dot, line, ring } from '../kit';
 
 const backdrop = stars(140, 58);
@@ -35,7 +36,7 @@ const lineUp: Scene = {
     // the Earth, part of it, on the left
     const re = 6371 * km, ex = narrow ? w * 0.5 : w * 0.02 + re, ey = narrow ? base - re : base - re; globe(ctx, ex, ey, re);
     label(ctx, 'The Earth', ex, narrow ? ey - re - 10 : base + 16, { align: 'center' });
-    const rest = SIZES.slice(1), gap = narrow ? w * 0.03 : w * 0.035; let x = narrow ? w * 0.05 : w * 0.04 + re * 2 + gap; const y = narrow ? h * 0.78 : base;
+    const rest = SIZES.slice(1), gap = narrow ? w * 0.03 : w * 0.035; let x = narrow ? w * 0.05 : w * 0.04 + re * 2 + gap; const y = narrow ? h * (phone(w, h) ? 0.56 : 0.78) : base;
     rest.forEach(([name, wide, colour], j) => {
       const r = (wide / 2) * km; x += r;
       if (name === 'Haumea') { const ry = 513 * km; ctx.fillStyle = colour; ctx.beginPath(); ctx.ellipse(x, y - ry, r, ry, 0, 0, TAU); ctx.fill(); if (j + 1 === i) { ctx.strokeStyle = ACCENT; ctx.lineWidth = 1; ctx.beginPath(); ctx.ellipse(x, y - ry, r + 4, ry + 4, 0, 0, TAU); ctx.stroke(); } }
@@ -74,7 +75,8 @@ const testScene: Scene = {
   stillAt: 30,
   draw({ ctx, w, h, t, say }) {
     const narrow = w < 520, x0 = w * 0.06, c0 = w * (narrow ? 0.4 : 0.34), cw = (w * 0.94 - c0) / 3, y0 = h * 0.2, rh = Math.min(h * 0.13, 44), n = Math.floor(clamp(t / 1.1, 0, 12)), row = Math.min(3, Math.floor(n / 3));
-    TESTS.forEach((name, j) => { label(ctx, `${j + 1}`, c0 + cw * (j + 0.5), y0 - rh * 0.9, { align: 'center', colour: ACCENT }); label(ctx, `${j + 1}  ${name}`, x0, y0 + rh * 3.75 + j * 14, { colour: SOFT }); });
+    const tightT = phone(w, h), HEAD = ['Orbit', 'Round', 'Clear'];
+    TESTS.forEach((name, j) => { label(ctx, tightT ? HEAD[j] : `${j + 1}`, c0 + cw * (j + 0.5), y0 - rh * 0.9, { align: 'center', colour: ACCENT }); if (!tightT) label(ctx, `${j + 1}  ${name}`, x0, y0 + rh * 3.75 + j * 14, { colour: SOFT }); });
     BODIES.forEach(([name, marks, verdict], i) => {
       const y = y0 + i * rh; line(ctx, [x0, y - rh / 2, w * 0.94, y - rh / 2], 'rgba(236,231,220,.12)');
       label(ctx, name, x0, y - 4, { colour: i === row ? INK : SOFT });
@@ -104,4 +106,5 @@ const charon = photoScene({
   zoom: [0.96, 1.04],
 });
 
-export const scenes: Scene[] = [pluto, lineUp, beltScene, testScene, ceres, charon];
+export const steps: Step[] = [pluto, lineUp, beltScene, testScene, ceres, charon, NONE, NONE, NONE, NONE, NONE];
+/** Old name, kept until the lesson layout reads `steps`. */

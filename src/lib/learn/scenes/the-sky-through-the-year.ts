@@ -6,6 +6,7 @@
  * its 26,000 year circle, with Polaris and Thuban at their catalogued places.
  */
 import { type Scene, INK, SOFT, FAINT, ACCENT, label, stars, nf } from '../stage';
+import { type Step, NONE } from '../steps';
 import { photoScene, globe, sun, dot, line, ring } from '../kit';
 
 const backdrop = stars(120, 31);
@@ -89,4 +90,5 @@ const wobble: Scene = {
   },
 };
 
-export const scenes: Scene[] = [nightScene(false), nightScene(true), zodiacScene, glow, wobble];
+export const steps: Step[] = [nightScene(false), nightScene(true), zodiacScene, glow, wobble, NONE, NONE, NONE, NONE];
+/** Old name, kept until the lesson layout reads `steps`. */

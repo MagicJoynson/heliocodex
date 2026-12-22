@@ -60,7 +60,7 @@ const lessons = (await allLessons()).map((l) => ({ id: l.id, title: l.data.title
   .sv-list li::before { content: none; }
   .sv-list li { display: flex; align-items: center; justify-content: space-between; gap: .8rem; border-bottom: 1px solid var(--rule); }
   .sv-list a { display: flex; align-items: center; min-height: 44px; flex: 1; color: var(--ink); text-decoration-color: rgba(233,196,138,.5); text-underline-offset: .2em; }
-  .sv-x { font: 400 .8125rem/1 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; min-height: 44px; min-width: 44px; padding: 0 .8rem; color: var(--ink-soft); background: none; border: 0; cursor: pointer; }
+  .sv-x { font: 400 .9375rem/1 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; min-height: 44px; min-width: 44px; padding: 0 .8rem; color: var(--ink-soft); background: none; border: 0; cursor: pointer; }
   .sv-x:hover, .sv-x:focus-visible { color: var(--accent); }
   .sv-help { color: var(--ink-soft); max-width: 40rem; }
   .sv-wipe { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin-top: 1.2rem; }
@@ -69,7 +69,7 @@ const lessons = (await allLessons()).map((l) => ({ id: l.id, title: l.data.title
   /* the two "nothing yet" lines keep their space until the list has been read, so the page does not jump */
   .sv-help[hidden] { display: none; }
   html:not([data-sv]) .sv-help[hidden] { display: block; visibility: hidden; }
-  .sv-btn { font: 400 .8125rem/1 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); background: none; border: 1px solid rgba(236,231,220,.34); border-radius: 2px; padding: 0 1rem; min-height: 44px; cursor: pointer; }
+  .sv-btn { font: 400 .9375rem/1 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); background: none; border: 1px solid rgba(236,231,220,.34); border-radius: 2px; padding: 0 1rem; min-height: 44px; cursor: pointer; }
   .sv-btn:hover, .sv-btn:focus-visible { border-color: var(--accent); color: var(--accent); }
   .sv-danger { border-color: rgba(233,196,138,.7); }
   .sv-say { margin: 0; color: var(--accent); min-height: 1.3em; width: 100%; }

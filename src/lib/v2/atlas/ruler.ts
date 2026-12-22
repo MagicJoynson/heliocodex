@@ -120,6 +120,8 @@ export interface LayoutOptions {
   tall: number;
   /** Room to keep clear below each rule, for its own words, in decades. */
   under: number;
+  /** how tall the line that says how many more is, where it wraps to two lines; defaults to a slot */
+  moreH?: number;
   /** The furthest a label may be nudged from its true place, in decades. */
   maxShift: number;
 }
@@ -180,7 +182,7 @@ export function layout(marks: Mark[], rules: Rule[], opt: LayoutOptions): Layout
       };
       let r = fill(b);
       // if anything is left out, the last slot before the next rule goes to the line that says so
-      if (r.left.length > 0) r = fill(b - opt.slot);
+      if (r.left.length > 0) r = fill(b - (opt.moreH ?? opt.slot));
       r.kept.forEach((x, i) => placed.push({ ...x.m, y: x.y, at: r.at[i], column }));
       if (r.left.length > 0) {
         const groups = new Map<string, { n: number; href: string }>();
@@ -189,7 +191,7 @@ export function layout(marks: Mark[], rules: Rule[], opt: LayoutOptions): Layout
         const n = r.left.length;
         const one = groups.size === 1, most = big.n > n / 2;
         more.push({
-          at: b - opt.slot / 2, column, count: n, href: one || most ? big.href : '/atlas#charts',
+          at: b - (opt.moreH ?? opt.slot) / 2, column, count: n, href: one || most ? big.href : '/atlas#charts',
           text: one ? `and ${n} more ${n === 1 ? name.replace(/^moons/, 'moon').replace(/^worlds/, 'world') : name}` : most ? `and ${n} more, mostly ${name}` : `and ${n} more worlds, on the charts`,
         });
       }

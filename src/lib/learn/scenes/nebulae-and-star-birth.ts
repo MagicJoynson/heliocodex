@@ -5,7 +5,8 @@
  * below the three stars of Orion's belt for people in the northern half of the world, and a dying star
  * puffs its outer layers away, leaving a small hot core.
  */
-import { type Scene, SOFT, ACCENT, clamp, ease, label, stars, rng } from '../stage';
+import { type Scene, SOFT, ACCENT, clamp, ease, label, stars, rng, phone } from '../stage';
+import { type Step, NONE } from '../steps';
 import { TAU, dot, line, ring } from '../kit';
 
 const backdrop = stars(110, 1013);
@@ -36,11 +37,11 @@ const collapse: Scene = {
   stillAt: 9,
   draw({ ctx, w, h, t, say }) {
     backdrop(ctx, w, h, 0.25);
-    const cx = w / 2, cy = h * 0.42, R = Math.min(w * 0.38, h * 0.32), u = ((t % 14) / 14), fall = ease(clamp(u / 0.8, 0, 1)), heat = ease(clamp((u - 0.55) / 0.35, 0, 1));
+    const tight = phone(w, h), cx = w / 2, cy = h * (tight ? 0.58 : 0.42), R = Math.min(w * 0.38, h * (tight ? 0.28 : 0.32)), u = ((t % 14) / 14), fall = ease(clamp(u / 0.8, 0, 1)), heat = ease(clamp((u - 0.55) / 0.35, 0, 1));
     for (const p of CLUMP) { const d = p.d * (1 - fall * 0.88), a = p.a + fall * 1.5 * (1 - p.d); dot(ctx, cx + Math.cos(a) * d * R, cy + Math.sin(a) * d * R, 0.8 + p.b * 1.2, `rgba(${200 + heat * 55},${190 - heat * 40},${180 - heat * 100},${0.35 + p.b * 0.5})`); }
     const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 0.35); g.addColorStop(0, `rgba(255,230,170,${heat * 0.9})`); g.addColorStop(1, 'rgba(255,200,120,0)');
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R * 0.35, 0, TAU); ctx.fill();
-    label(ctx, heat > 0.5 ? 'The middle is squeezed and heats up' : 'Gravity pulls the gas together', cx, cy + R + 24, { align: 'center', colour: ACCENT, size: 10 });
+    label(ctx, heat > 0.5 ? 'The middle is squeezed and heats up' : 'Gravity pulls the gas together', cx, tight ? 12 : cy + R + 24, { align: 'center', colour: ACCENT, size: 10, nudge: !tight });
     say('Gravity pulls the thin gas into clumps', 'In the end a clump falls in on itself and a star begins');
   },
 };
@@ -97,4 +98,5 @@ const cycle: Scene = {
 };
 
 // one picture to each step of the first look: its paragraphs and photographs, in order
-export const scenes: Scene[] = [lens, collapse, orion, shell, cycle];
+export const steps: Step[] = [lens, collapse, orion, shell, cycle, lens, orion, NONE, NONE];
+/** Old name, kept until the lesson layout reads `steps`. */

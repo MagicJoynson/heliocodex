@@ -182,7 +182,7 @@ const START_PIC = { src: '/img/learn/earth-blue-marble-apollo-17.jpg', width: 11
   .dp-bars i:nth-child(2) { height: 8px; } .dp-bars i:nth-child(3) { height: 11px; } .dp-bars i:nth-child(4) { height: 14px; }
   .dp-bars i.on { background: var(--accent); }
   .dp-name { font: 400 1.22rem/1.2 var(--r-serif); margin-top: .3rem; }
-  .dp-count { display: block; margin-top: .35rem; font: 400 .8125rem/1.3 var(--r-mono); letter-spacing: .06em; color: var(--ink-faint); }
+  .dp-count { display: block; margin-top: .35rem; font: 400 .9375rem/1.3 var(--r-mono); letter-spacing: .06em; color: var(--ink-faint); }
   .dp-about { font: 300 1rem/1.4 var(--r-serif); color: var(--ink-soft); }
 
   .start { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: 2rem 3.5rem; align-items: center; padding: 2.2rem 0 2.4rem; border-top: 1px solid var(--rule); }
@@ -202,7 +202,7 @@ const START_PIC = { src: '/img/learn/earth-blue-marble-apollo-17.jpg', width: 11
   .r-disc { grid-area: disc; width: 3.6rem; height: 3.6rem; border-radius: 50%; overflow: hidden; background: #000; box-shadow: 0 0 0 1px var(--rule); }
   .r-disc img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .r-name { grid-area: name; font: 400 1.25rem/1.25 var(--r-serif); align-self: end; }
-  .r-meta { grid-area: meta; font: 400 .82rem/1.5 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); align-self: start; }
+  .r-meta { grid-area: meta; font: 400 .9375rem/1.5 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); align-self: start; }
   .routes a:hover .r-name { color: var(--accent); }
   .routes a:hover .r-disc { box-shadow: 0 0 0 1px var(--accent), 0 0 20px rgba(233,196,138,.25); }
 
@@ -214,7 +214,7 @@ const START_PIC = { src: '/img/learn/earth-blue-marble-apollo-17.jpg', width: 11
   .subject h3 { font: 400 clamp(1.55rem, 2.2vw, 1.9rem)/1.15 var(--r-serif); letter-spacing: -.01em; margin: 0; }
   .subject h3 a { text-decoration: none; }
   .subject h3 a:hover { color: var(--accent); }
-  .reach { display: flex; align-items: center; gap: .8rem; font: 400 .82rem/1.4 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); margin: 0; }
+  .reach { display: flex; align-items: center; gap: .8rem; font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); margin: 0; }
   .mini { position: relative; width: 6.5rem; height: 12px; flex: none; }
   .mini::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--rule); }
   .mini-bar { position: absolute; top: 50%; left: calc(var(--a) * 100%); width: max(calc((var(--b) - var(--a)) * 100%), 8px); height: 5px; margin-top: -2.5px; border-radius: 3px; background: var(--tint); box-shadow: 0 0 10px color-mix(in srgb, var(--tint) 45%, transparent); }
@@ -230,11 +230,11 @@ const START_PIC = { src: '/img/learn/earth-blue-marble-apollo-17.jpg', width: 11
   .rows a:hover .c-pic img:not(.face) { transform: scale(1.04); }
   .c-words { display: grid; gap: .35rem; }
   .c-title { font: 400 1.25rem/1.2 var(--r-serif); }
-  li.is-read .c-title::after { content: ' · Read'; font: 400 .8125rem/1 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
+  li.is-read .c-title::after { content: ' · Read'; font: 400 .9375rem/1 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
   .c-first { font: 400 1rem/1 var(--r-serif); letter-spacing: 0; text-transform: none; color: var(--accent); }
   .rows a:hover .c-title { color: var(--accent); }
   .c-line { font: 300 1rem/1.45 var(--r-serif); color: var(--ink-soft); }
-  .c-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .6rem; font: 400 .82rem/1.6 var(--r-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-faint); }
+  .c-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .6rem; font: 400 .9375rem/1.6 var(--r-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-faint); }
   .c-meta .dp-bars { margin-right: .3rem; }
   .all { margin: .4rem 0 0; padding-top: .6rem; border-top: 1px solid var(--rule); font: 400 1rem/1.3 var(--r-serif); letter-spacing: 0; text-transform: none; }
   .all a { text-decoration: none; border-bottom: 1px solid rgba(233,196,138,.5); padding: 10px 0 3px; }
@@ -265,7 +265,7 @@ const START_PIC = { src: '/img/learn/earth-blue-marble-apollo-17.jpg', width: 11
     .mini { width: 4.5rem; }
   }
   @media (prefers-reduced-motion: reduce) { .c-pic img { transition: none; } }
-  :global(.all-subjects) { display: block; margin: 1.4rem 0 0; font: 400 .8125rem/1 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); background: none; border: 0; border-bottom: 1px solid rgba(233,196,138,.5); padding: 14px 0 12px; min-height: 44px; cursor: pointer; }
+  :global(.all-subjects) { display: block; margin: 1.4rem 0 0; font: 400 .9375rem/1 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); background: none; border: 0; border-bottom: 1px solid rgba(233,196,138,.5); padding: 14px 0 12px; min-height: 44px; cursor: pointer; }
   :global(.subject[hidden]) { display: none; }
 </style>
 

@@ -4,7 +4,8 @@
  * lesson's: Betelgeuse about 550 light years away, Rigel about 860, 88 official constellations, and 50,000
  * years for the Plough to bend out of shape.
  */
-import { type Scene, SOFT, ACCENT, clamp, ease, label, stars, rng } from '../stage';
+import { type Scene, phone, SOFT, ACCENT, clamp, ease, label, stars, rng } from '../stage';
+import { type Step } from '../steps';
 import { TAU, dot, line, ring } from '../kit';
 
 const backdrop = stars(100, 8801);
@@ -41,12 +42,13 @@ const depth: Scene = {
   stillAt: 5,
   draw({ ctx, w, h, t, say }) {
     backdrop(ctx, w, h, 0.15);
-    const xe = w * 0.1, y = h * 0.42, xb = xe + (w * 0.8) * (550 / 860), xr = xe + w * 0.8, k = ease(clamp(t / 2.5, 0, 1));
+    const tight = phone(w, h), xe = w * 0.1, y = h * (tight ? 0.4 : 0.42), xb = xe + (w * 0.8) * (550 / 860), xr = xe + w * 0.8, k = ease(clamp(t / 2.5, 0, 1));
     dot(ctx, xe, y, 4, '#9fc0e6'); label(ctx, 'Earth', xe, y + 26, { align: 'center', colour: SOFT, size: 10 });
     line(ctx, [xe, y, xe + (xr - xe) * k, y - 18 * k], 'rgba(236,231,220,.25)'); line(ctx, [xe, y, xe + (xb - xe) * k, y - 18 * k * (xb - xe) / (xr - xe) * 0.7], 'rgba(236,231,220,.25)');
     dot(ctx, xb, y - 12 * 0.7, 5, '#e8896b'); label(ctx, 'Betelgeuse', xb, y + 34, { align: 'center', colour: ACCENT, size: 10 }); label(ctx, 'about 550 light years', xb, y + 50, { align: 'center', colour: SOFT, size: 9 });
     dot(ctx, xr, y - 18, 5, '#bcd4ff'); label(ctx, 'Rigel', xr, y - 48, { align: 'right', colour: ACCENT, size: 10 }); label(ctx, 'about 860', xr, y - 34, { align: 'right', colour: SOFT, size: 9 });
-    label(ctx, 'Nearly the same direction, very different distances', w / 2, y + 90, { align: 'center', colour: SOFT, size: 10 });
+    // on a phone this sentence goes: the line under the picture says it, and the two distances are on the picture
+    if (!tight) label(ctx, 'Nearly the same direction, very different distances', w / 2, y + 90, { align: 'center', colour: SOFT, size: 10 });
     say('The stars in a picture are not really together', 'They only lie in nearly the same direction');
   },
 };
@@ -106,12 +108,13 @@ const size: Scene = {
   stillAt: 5,
   draw({ ctx, w, h, t, say }) {
     backdrop(ctx, w, h, 0.1);
-    const cx = w / 2, cy = h * 0.3, R = Math.min(w * 0.3, h * 0.26), k = ease(clamp(t / 3, 0, 1));
+    const tight = phone(w, h), cx = w / 2, cy = tight ? Math.min(h * 0.26, 40) : h * 0.3, R = tight ? Math.min(w * 0.22, 24) : Math.min(w * 0.3, h * 0.26), k = ease(clamp(t / 3, 0, 1));
     ring(ctx, cx, cy, R, 'rgba(236,231,220,.25)');
     ctx.strokeStyle = '#e9c48a'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(cx, cy, R, -Math.PI * 0.1, -Math.PI * 0.1 + TAU * 0.28 * k); ctx.stroke(); ctx.lineWidth = 1;
     const a = Math.PI * 0.75; dot(ctx, cx + Math.cos(a) * R, cy + Math.sin(a) * R, 4, '#e6eeff');
-    label(ctx, 'Hydra: more than a quarter of the way round', cx, cy + R + 28, { align: 'center', colour: ACCENT, size: 10 });
-    label(ctx, 'Crux, the smallest (the dot)', cx, cy + R + 48, { align: 'center', colour: SOFT, size: 10 });
+    if (tight) { label(ctx, 'Hydra: more than a quarter of the way round', 6, cy + R + 26, { align: 'left', colour: ACCENT, size: 10, nudge: false }); label(ctx, 'Crux: the dot', 6, cy + R + 62, { align: 'left', colour: SOFT, size: 10, nudge: false }); }
+    else { label(ctx, 'Hydra: more than a quarter of the way round', cx, cy + R + 28, { align: 'center', colour: ACCENT, size: 10 });
+    label(ctx, 'Crux, the smallest (the dot)', cx, cy + R + 48, { align: 'center', colour: SOFT, size: 10 }); }
     say('The biggest and the smallest', 'Hydra winds a quarter of the way round the sky');
   },
 };
@@ -153,4 +156,5 @@ const drift: Scene = {
 // one picture to each of the twelve steps of the first look: the shapes; not really together; the 88 (Orion photograph);
 // which you can see; the 3D view (Southern Cross photograph); different peoples; where the 88 came from; biggest and
 // smallest; finding north; the patterns will not last; the common mistakes and their list
-export const scenes: Scene[] = [lens, depth, map, seasons, depth, names, map, size, north, drift, lens, depth];
+export const steps: Step[] = [lens, depth, map, seasons, depth, names, map, size, north, drift, lens, depth];
+/** Old name, kept until the lesson layout reads `steps`. */

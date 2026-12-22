@@ -3,6 +3,7 @@
  * drawn to scale from NASA's figures. The earthquake waves and the shield are diagrams, and say so.
  */
 import { type Scene, SOFT, ACCENT, clamp, ease, label, stars } from '../stage';
+import { type Step, NONE } from '../steps';
 import { TAU, photoScene, dot, line } from '../kit';
 
 const backdrop = stars(80, 611);
@@ -121,4 +122,5 @@ const mars = photoScene({
   say: ['Mars: no shield', 'Most of the air it ever had has been lost to space'], zoom: [0.8, 0.95], focus: [0.5, 0.5], tag: 'Photo mosaic',
 });
 
-export const scenes: Scene[] = [hole, waves, layers, shield, jupiter, mars];
+export const steps: Step[] = [hole, waves, layers, shield, jupiter, mars, NONE];
+/** Old name, kept until the lesson layout reads `steps`. */

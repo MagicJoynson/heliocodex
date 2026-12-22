@@ -22,10 +22,12 @@ const problems = new Set(), warnings = new Set(); let looked = 0, marked = 0;
 const known = new Set(existsSync(new URL('./not-to-scale-known.txt', import.meta.url)) ? readFileSync(new URL('./not-to-scale-known.txt', import.meta.url), 'utf8').split('\n').map((x) => x.trim()).filter((x) => x && !x.startsWith('#')) : []);
 const seenKnown = new Set(), found = new Set();
 
-function check(where, t, W, H, top) {
+function check(where, t, W, H, top, story) {
   for (const q of t) {
     if (q.text === 'NOT TO SCALE') continue;
     const a = q.raw;
+    // on a phone the "What this shows" button covers the bottom right corner of the picture
+    if (story && W < 560 && a.x1 > W - 134 && a.y1 > H - 38) problems.add(`${where}: "${q.text}" sits under the What this shows button`);
     if (a.x0 < -0.5 || a.x1 > W + 0.5 || a.y0 < top - 0.5 || a.y1 > H + 0.5) problems.add(`${where}: "${q.text}" crosses the edge`);
   }
   const tag = t.find((q) => q.text === 'NOT TO SCALE'), same = (a, b) => a.text === b.text && Math.abs(a.x0 - b.x0) < 1.5 && Math.abs(a.y0 - b.y0) < 1.5;
@@ -54,8 +56,12 @@ function crosses(l, b) { // does the segment l run through the box b (shrunk by 
   return true;
 }
 
-for (const [w, h] of [[390, 844], [1440, 900]]) {
+// SIZES=320x640,390x844 overrides the viewports; CANVAS_H=140 forces every lesson picture to that height, as when a phone caps the figure;
+// CANVAS_H=cap forces the height the phone layout gives it: 30% of the screen less a pixel: 169, 191, 221 and 252 px at 568, 640, 740 and 844 high, which are the heights of the phone layout.
+const SIZES = process.env.SIZES ? process.env.SIZES.split(',').map((x) => x.split('x').map(Number)) : [[390, 844], [1440, 900]];
+for (const [w, h] of SIZES) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
+  if (process.env.CANVAS_H) await ctx.addInitScript((H) => { addEventListener('DOMContentLoaded', () => { const st = document.createElement('style'); st.textContent = `[data-stage] canvas, .story-stage canvas { height: ${H}px !important; }`; document.head.append(st); }); }, process.env.CANVAS_H === 'cap' ? Math.round(0.3 * h) - 1 : process.env.CANVAS_H);
   await ctx.addInitScript(() => {
     window.__moves = new Map(); window.__labelMoves = { push(o) { if (Math.abs(o.dx) > 10 || Math.abs(o.dy) > 10) { const ix = [...document.querySelectorAll('canvas')].indexOf(o.canvas); window.__moves.set(ix + '|' + o.text, `${Math.round(o.dx)},${Math.round(o.dy)}`); } } };
     window.__skew = 0; const now = performance.now.bind(performance); performance.now = () => now() + window.__skew;
@@ -82,6 +88,9 @@ for (const [w, h] of [[390, 844], [1440, 900]]) {
       const b = { text, raw, ...raw }, c = self.canvas.__clip;
       // text cut off by a clip never shows, so it cannot overlap anything
       if (c) { b.x0 = Math.max(b.x0, c.x0); b.x1 = Math.min(b.x1, c.x1); b.y0 = Math.max(b.y0, c.y0); b.y1 = Math.min(b.y1, c.y1); }
+      // a halo is the same words drawn again as an outline: count them once
+      const prev = (self.canvas.__t || []).at(-1);
+      if (prev && prev.text === text && Math.abs(prev.raw.x0 - raw.x0) < 0.5 && Math.abs(prev.raw.y0 - raw.y0) < 0.5) return;
       if (!c || (b.x1 > b.x0 && b.y1 > b.y0)) (self.canvas.__t ||= []).push(b);
     };
     P.fillText = function (text, x, y, ...r) { note(this, text, x, y); return fill.call(this, text, x, y, ...r); };
@@ -95,7 +104,7 @@ for (const [w, h] of [[390, 844], [1440, 900]]) {
       const r = await p.evaluate(([ix, st]) => {
         const cv = document.querySelectorAll('canvas')[ix]; if (!cv) return null;
         const box = cv.getBoundingClientRect();
-        const cap = (st ? document.querySelector('.story-stage [data-caption]') : cv.closest('figure, .stage-fig, section')?.querySelector('[data-caption], figcaption'))?.textContent || '';
+        const cap = (st ? cv.closest('.story-stage')?.querySelector('[data-caption]') : cv.closest('figure, .stage-fig, section')?.querySelector('[data-caption], figcaption'))?.textContent || '';
         const moves = [...window.__moves].filter(([k]) => k.startsWith(ix + '|')).map(([k, v]) => `${k.split('|')[1]} (${v})`); window.__moves.clear();
         return { cap, t: (cv.__t || []).map((q) => ({ ...q })), l: cv.__l || [], d: cv.__d || [], pl: cv.__pl || [], moves, W: box.width, H: box.height };
       }, [index, story]);
@@ -103,14 +112,14 @@ for (const [w, h] of [[390, 844], [1440, 900]]) {
       looked++;
       const isMarked = CAP.test(r.cap), where = `${id} ${label} @${w}`;
       if (isMarked) { if (!r.t.some((q) => q.text === 'NOT TO SCALE')) { problems.add(`${where}: caption says not to scale but there is no mark`); continue; } marked++; }
-      check(where, r.t, r.W, r.H, isMarked ? 30 : 0);
+      check(where, r.t, r.W, r.H, isMarked ? 30 : 0, story);
       for (const m of r.moves) warnings.add(`${where}: label ${m} was moved more than 10 px from where the scene put it`);
       for (const q of r.t) {
         if (q.text === 'NOT TO SCALE') continue;
         if (r.pl.some((b) => b.x0 <= q.x0 + 0.5 && b.x1 >= q.x1 - 0.5 && b.y0 <= q.y0 + 0.5 && b.y1 >= q.y1 - 0.5)) continue; // a label on its own dark patch is not struck through
         const hit = (msg) => { const key = `${id} ${label} @${w}: ${msg}`; found.add(key); if (known.has(key)) seenKnown.add(key); else problems.add(key); };
-        if (r.l.some((l) => crosses(l, q))) hit(`a line crosses "${q.text}"`);
-        if (r.d.some((d) => d.r <= 12 && nearDot(d, q))) hit(`a dot touches "${q.text}"`);
+        if (r.l.some((l) => crosses(l, q))) { if (process.env.DEBUG) console.error('DEBUG line', where, q.text, JSON.stringify(r.l.find((l) => crosses(l, q)).map(Math.round)), JSON.stringify([q.x0, q.y0, q.x1, q.y1].map(Math.round))); hit(`a line crosses "${q.text}"`); }
+        if (r.d.some((d) => d.r <= 12 && nearDot(d, q))) { if (process.env.DEBUG) console.error('DEBUG dot', where, q.text, JSON.stringify(Object.values(r.d.find((d) => d.r <= 12 && nearDot(d, q))).map(Math.round)), JSON.stringify([q.x0, q.y0, q.x1, q.y1].map(Math.round))); hit(`a dot touches "${q.text}"`); }
       }
     }
     await p.evaluate(() => { window.__skew = 0; });
@@ -119,25 +128,30 @@ for (const [w, h] of [[390, 844], [1440, 900]]) {
     const before = looked;
     await p.goto(`${base}/learn/${id}`, { waitUntil: 'networkidle' }).catch(() => {});
     const n = await p.locator('.story-steps > *').count();
-    const storyIndex = await p.evaluate(() => [...document.querySelectorAll('canvas')].indexOf(document.querySelector('.story-stage canvas')));
+    // every run of steps has its own stage and canvas: a step is sampled against the canvas of its own run, and a run with no picture has none
+    const storyIdx = await p.evaluate(() => [...document.querySelectorAll('[data-step]')].map((s) => { const c = s.closest('[data-run]')?.querySelector('.story-stage canvas'); return c ? [...document.querySelectorAll('canvas')].indexOf(c) : -1; }));
+    const storyCanvases = new Set(await p.evaluate(() => [...document.querySelectorAll('.story-stage canvas')].map((c) => [...document.querySelectorAll('canvas')].indexOf(c))));
     for (let i = 0; i < n; i++) {
       // scroll so that step i sits where the page looks for the active step, and confirm it is the active one
       let on = false;
       for (let tries = 0; tries < 6 && !on; tries++) {
         await p.evaluate((k) => {
-          const steps = [...document.querySelectorAll('[data-step]')], stage = document.querySelector('.story-stage').getBoundingClientRect();
-          const mid = innerWidth <= 860 ? (Math.min(stage.bottom, innerHeight * 0.7) + innerHeight) / 2 : innerHeight * 0.5;
+          const steps = [...document.querySelectorAll('[data-step]')], stageEl = steps[k].closest('[data-run]')?.querySelector('.story-stage'), under = stageEl ? stageEl.getBoundingClientRect().bottom : 0;
+          const mid = innerWidth <= 860 ? (Math.min(Math.max(under, 0), innerHeight * 0.7) + innerHeight) / 2 : innerHeight * 0.5;
           const b = (steps[k].firstElementChild ?? steps[k]).getBoundingClientRect(); scrollBy(0, (b.top + b.bottom) / 2 - mid);
         }, i);
         await p.waitForTimeout(250);
         on = await p.evaluate((k) => document.querySelectorAll('[data-step]')[k]?.hasAttribute('data-on'), i);
       }
       if (!on) { problems.add(`${id} step ${i + 1} @${w}: could not make this the active step`); continue; }
-      await sample(id, `step ${i + 1}`, storyIndex, true);
+      if (storyIdx[i] >= 0) await sample(id, `step ${i + 1}`, storyIdx[i], true);
     }
     const count = await p.locator('canvas').count();
     for (let k = 0; k < count; k++) {
-      if (k === storyIndex) continue;
+      if (storyCanvases.has(k)) {
+        // a story canvas is sampled with its steps; one that no step reached still gets looked at once
+        continue;
+      }
       await p.locator('canvas').nth(k).scrollIntoViewIfNeeded().catch(() => {});
       await sample(id, `canvas ${k + 1}`, k, false);
     }

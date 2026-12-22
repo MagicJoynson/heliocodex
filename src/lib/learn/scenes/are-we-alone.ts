@@ -4,7 +4,8 @@
  * started to search, all known life needs liquid water, and spacecraft are on their way to some of the places
  * that have it or had it.
  */
-import { type Scene, SOFT, ACCENT, FAINT, clamp, ease, label, stars, rng } from '../stage';
+import { type Scene, SOFT, ACCENT, FAINT, clamp, ease, label, stars, rng, phone } from '../stage';
+import { type Step, NONE } from '../steps';
 import { TAU, dot, line } from '../kit';
 
 const backdrop = stars(120, 8801);
@@ -32,12 +33,17 @@ const search: Scene = {
   stillAt: 4,
   draw({ ctx, w, h, t, say }) {
     backdrop(ctx, w, h, 0.15);
-    const cx = w / 2, y = h * 0.32, R = Math.min(w * 0.36, h * 0.3), k = ease(clamp(t / 2.5, 0, 1));
+    const tight = phone(w, h), cx = tight ? w * 0.74 : w / 2, y = h * (tight ? 0.45 : 0.32), R = tight ? Math.min(w * 0.2, h * 0.3) : Math.min(w * 0.36, h * 0.3), k = ease(clamp(t / 2.5, 0, 1));
     ctx.fillStyle = 'rgba(111,168,230,.28)'; ctx.beginPath(); ctx.arc(cx, y, R * k, 0, TAU); ctx.fill(); ctx.strokeStyle = 'rgba(111,168,230,.6)'; ctx.stroke();
     ctx.fillStyle = 'rgba(255,225,170,.95)'; ctx.fillRect(cx - 3, y - 2, 6, 4);
+    if (tight) {
+      // on a phone the words stand in a narrow column on the left, clear of the button corner, and the circle is on the right
+      [['The oceans:', 30, SOFT], ['space to search', 46, SOFT], ['A bathtub:', 78, ACCENT], ['searched so far', 94, ACCENT]].forEach(([tx, ty, tc]) => label(ctx, tx as string, 6, ty as number, { align: 'left', colour: tc as string, size: 10, nudge: false }));
+    }
+    else {
     line(ctx, [cx, y + 4, cx + R * 0.0, y + R + 38], 'rgba(255,225,170,.35)');
     label(ctx, 'All the Earth’s oceans: the space we could search', cx, y + R + 26, { align: 'center', colour: SOFT, size: 10 });
-    label(ctx, 'A bathtub: what we have searched so far', cx, y + R + 46, { align: 'center', colour: ACCENT, size: 10 });
+    label(ctx, 'A bathtub: what we have searched so far', cx, y + R + 46, { align: 'center', colour: ACCENT, size: 10 }); }
     say('We have barely started', 'The space to search is like the oceans, and we have searched a bathtub');
   },
 };
@@ -75,4 +81,5 @@ const ships: Scene = {
 };
 
 // one picture to each step of the first look (five steps: the opening paragraph, the one-world paragraph, the search, the water, the spacecraft; two photographs in a row share the step of the paragraph after them)
-export const scenes: Scene[] = [lens, lens, search, places, ships];
+export const steps: Step[] = [NONE, lens, search, places, ships, NONE, NONE, NONE, NONE];
+/** Old name, kept until the lesson layout reads `steps`. */

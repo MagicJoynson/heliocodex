@@ -3,7 +3,8 @@
  * photograph and a gamma-ray map. The two charts and the moving drawing show theory that has
  * never been observed, and say so.
  */
-import { type Scene, SOFT, ACCENT, clamp, ease, label, stars } from '../stage';
+import { type Scene, SOFT, ACCENT, clamp, ease, label, stars, phone } from '../stage';
+import { type Step } from '../steps';
 import { TAU, photoScene, dot, line } from '../kit';
 
 const backdrop = stars(90, 1974);
@@ -25,14 +26,15 @@ const cold: Scene = {
   caption: 'A chart of temperature from theory, in kelvin, which counts up from the coldest possible. The scale is not an even one: each faint upright line is a thousand times colder than the one to its right. The bigger the black hole, the colder it is, and all of them are far colder than space. The black hole figures were worked out here from Hawking’s formula.',
   stillAt: 6,
   draw({ ctx, w, h, t, say }) {
-    const wide = w > 560, x0 = w * 0.07, x1 = w * 0.93, top = h * 0.06, rowH = (h * 0.66) / TEMPS.length, lo = -19, hi = 1, X = (v: number) => x0 + ((Math.log10(v) - lo) / (hi - lo)) * (x1 - x0);
+    const wide = w > 560, tight = phone(w, h), x0 = w * 0.07, x1 = w * 0.93, top = tight ? 30 : h * 0.06, rowH = (tight ? h - 40 : h * 0.66) / TEMPS.length, lo = -19, hi = 1, X = (v: number) => x0 + ((Math.log10(v) - lo) / (hi - lo)) * (x1 - x0);
     for (let e = -18; e <= 0; e += 3) line(ctx, [X(10 ** e), top, X(10 ** e), top + rowH * TEMPS.length], 'rgba(236,231,220,.1)');
     TEMPS.forEach(([name, val, v, colour], i) => {
       const k = ease(clamp((t - 0.3 - i * 1) / 1, 0, 1)), y = top + i * rowH, short = ['Space today', 'Black hole, 1 Sun', 'Our galaxy’s', 'The one in M87'][i];
       ctx.fillStyle = colour; ctx.fillRect(x0, y + rowH * 0.55, (X(v) - x0) * k, Math.max(4, rowH * 0.26));
-      if (k > 0.05) { label(ctx, wide ? name : short, x0, y + rowH * 0.32, { align: 'left', colour: '#fff', size: wide ? 12 : 11 }); label(ctx, i < 2 ? val : wide ? `0.${val}` : 'far colder', x1, y + rowH * 0.32, { align: 'right', colour: SOFT, size: wide ? 12 : 10 }); }
+      if (k > 0.05) { label(ctx, wide ? name : short, x0, y + rowH * 0.32, { align: 'left', colour: '#fff', size: wide ? 12 : 11, nudge: wide, plate: !wide }); if (!(tight && i >= 2)) label(ctx, i < 2 ? val : wide ? `0.${val}` : 'far colder', x1, y + rowH * 0.32, { align: 'right', colour: SOFT, size: wide ? 12 : 10, nudge: wide, plate: !wide }); }
     });
-    label(ctx, 'Colder', x0, top + rowH * TEMPS.length + 15, { align: 'left', colour: SOFT, size: 10 }); label(ctx, 'Warmer', x1, top + rowH * TEMPS.length + 15, { align: 'right', colour: SOFT, size: 10 });
+    const ay = tight ? 12 : top + rowH * TEMPS.length + 15;
+    label(ctx, 'Colder', x0, ay, { align: 'left', colour: SOFT, size: 10, nudge: tight ? false : undefined }); label(ctx, 'Warmer', x1, ay, { align: 'right', colour: SOFT, size: 10, nudge: tight ? false : undefined });
     say('Colder than space', 'The bigger the black hole, the colder it is');
   },
 };
@@ -71,9 +73,9 @@ const times: Scene = {
     const wide = w > 560, x0 = w * 0.07, x1 = w * 0.93, top = h * 0.06, rowH = (h * 0.66) / TIMES.length, X = (e: number) => x0 + (e / 104) * (x1 - x0);
     for (let e = 10; e <= 100; e += 10) line(ctx, [X(e), top, X(e), top + rowH * TIMES.length], 'rgba(236,231,220,.1)');
     TIMES.forEach(([name, val, e], i) => {
-      const k = ease(clamp((t - 0.3 - i * 1) / 1, 0, 1)), y = top + i * rowH, short = ['The universe so far', 'Black hole, 1 Sun', 'Our galaxy’s', 'The heaviest measured'][i];
+      const k = ease(clamp((t - 0.3 - i * 1) / 1, 0, 1)), y = top + i * rowH, short = ['The universe so far', 'Black hole, 1 Sun', 'Our galaxy’s', 'Heaviest known'][i];
       ctx.fillStyle = i === 0 ? '#ffd76a' : '#b9a7ff'; ctx.fillRect(x0, y + rowH * 0.55, (X(e) - x0) * k, Math.max(4, rowH * 0.26));
-      if (k > 0.05) { label(ctx, wide ? name : short, x0, y + rowH * 0.32, { align: 'left', colour: '#fff', size: wide ? 12 : 11 }); label(ctx, wide ? val : val.replace('followed by', '+').replace(' billion years', ' billion'), x1, y + rowH * 0.32, { align: 'right', colour: SOFT, size: wide ? 12 : 10 }); }
+      if (k > 0.05) { label(ctx, wide ? name : short, x0, y + rowH * 0.32, { align: 'left', colour: '#fff', size: wide ? 12 : 11, nudge: wide, plate: !wide }); label(ctx, wide ? val : val.replace('followed by', '+').replace(' billion years', ' billion'), x1, y + rowH * 0.32, { align: 'right', colour: SOFT, size: wide ? 12 : 10, nudge: wide, plate: !wide }); }
     });
     say('How long it would take', 'Black holes would be the last things left');
   },
@@ -85,4 +87,5 @@ const fermi = photoScene({
   say: ['Watching for the flash', 'The whole sky in gamma rays: none seen so far'], zoom: [1, 1.08], focus: [0.5, 0.5], tag: 'Gamma-ray map',
 });
 
-export const scenes: Scene[] = [shadow, hawking, cold, runaway, times, fermi];
+export const steps: Step[] = [shadow, hawking, cold, runaway, times, fermi];
+/** Old name, kept until the lesson layout reads `steps`. */

@@ -3,7 +3,8 @@
  * drawing of the Earth and the Moon and the chart of steps are to scale. The drawing of a star's
  * shift is a diagram.
  */
-import { type Scene, SOFT, ACCENT, clamp, ease, label, stars } from '../stage';
+import { type Scene, phone, SOFT, ACCENT, clamp, ease, label, stars } from '../stage';
+import { type Step } from '../steps';
 import { TAU, photoScene, sun, dot, line } from '../kit';
 
 const backdrop = stars(90, 1838);
@@ -62,20 +63,22 @@ const andromeda = photoScene({ src: '/img/learn/andromeda-hubble-mosaic.jpg', ca
 
 // ---- 6. each step, and how much bigger it made things
 const STEPS: [string, number, string][] = [['The Moon', 384399, ''], ['The Sun', 149.6e6, '390 times further'], ['The first star', 1.0785e14, '700,000 times further'], ['The first galaxy', 2.365e19, '200,000 times further'], ['The furthest we can see', 4.4e23, '19,000 times further']];
-const steps: Scene = {
+const stepsScene: Scene = {
   caption: 'A chart of the five distances in the lesson. The scale is not an even one: each faint upright line is a thousand times further than the one before, or every bar but the last would be too short to see. The distances are the modern ones, and the multiples are worked out here.',
   stillAt: 7,
   draw({ ctx, w, h, t, say }) {
     backdrop(ctx, w, h, 0.25);
-    const wide = w > 560, x0 = w * 0.07, x1 = w * 0.93, top = h * 0.08, rowH = (h * 0.62) / STEPS.length, lo = 5, hi = 24, X = (km: number) => x0 + ((Math.log10(km) - lo) / (hi - lo)) * (x1 - x0);
+    const wide = w > 560, tight = phone(w, h), x0 = w * 0.07, x1 = w * 0.93, top = tight ? 4 : h * 0.08, rowH = tight ? (h - 49) / (STEPS.length - 0.7) : (h * 0.62) / STEPS.length, lo = 5, hi = 24, X = (km: number) => x0 + ((Math.log10(km) - lo) / (hi - lo)) * (x1 - x0);
     for (let e = 6; e <= 24; e += 3) line(ctx, [X(10 ** e), top - 4, X(10 ** e), top + rowH * STEPS.length], 'rgba(236,231,220,.1)');
     STEPS.forEach(([name, km, mult], i) => {
       const k = ease(clamp((t - 0.4 - i * 1.1) / 1, 0, 1)), y = top + i * rowH, bh = Math.max(4, rowH * (wide ? 0.28 : 0.18)), ny = wide ? 0.3 : 0.2;
-      ctx.fillStyle = i === STEPS.length - 1 ? ACCENT : 'rgba(233,196,138,.6)'; ctx.fillRect(x0, y + rowH * (wide ? 0.55 : 0.74), (X(km) - x0) * k, bh);
+      ctx.fillStyle = i === STEPS.length - 1 ? ACCENT : 'rgba(233,196,138,.6)'; ctx.fillRect(x0, y + rowH * (wide ? 0.55 : tight ? 0.7 : 0.74), (X(km) - x0) * k, bh);
+      if (tight) { if (k > 0.05) label(ctx, mult && k >= 1 ? `${name}: ${mult.replace(' times further', '×')}` : name, x0, y + rowH * 0.3, { align: 'left', colour: '#fff', size: 11 }); return; }
       if (k > 0.05) { label(ctx, name, x0, y + rowH * ny, { align: 'left', colour: '#fff', size: wide ? 12 : 11 }); if (mult && k >= 1) label(ctx, mult, x1, y + rowH * ny + (wide ? 0 : 16), { align: 'right', colour: SOFT, size: wide ? 12 : 11 }); }
     });
     say('Five steps, each resting on the last', 'Every one made the universe far bigger');
   },
 };
 
-export const scenes: Scene[] = [moon, venus, shift, leavitt, andromeda, steps];
+export const steps: Step[] = [moon, venus, shift, leavitt, andromeda, stepsScene];
+/** Old name, kept until the lesson layout reads `steps`. */

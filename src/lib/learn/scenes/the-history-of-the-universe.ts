@@ -4,6 +4,7 @@
  * here by dividing 13.8 billion years into 365 days.
  */
 import { type Scene, SOFT, ACCENT, clamp, ease, label, stars } from '../stage';
+import { type Step, NONE } from '../steps';
 import { TAU, photoScene, dot, line } from '../kit';
 
 const backdrop = stars(90, 503);
@@ -77,4 +78,5 @@ const clock: Scene = {
   },
 };
 
-export const scenes: Scene[] = [timeline, first, january, september, autumn, clock];
+export const steps: Step[] = [timeline, first, january, september, autumn, clock, NONE, NONE, NONE, NONE];
+/** Old name, kept until the lesson layout reads `steps`. */

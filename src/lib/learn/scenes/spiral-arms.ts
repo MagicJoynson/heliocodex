@@ -4,6 +4,7 @@
  * every star keeps the same speed, and in the second every star follows a slightly oval path.
  */
 import { type Scene, ACCENT, label, stars, rng } from '../stage';
+import { type Step, NONE } from '../steps';
 import { TAU, photoScene, dot } from '../kit';
 
 const backdrop = stars(90, 307);
@@ -69,4 +70,5 @@ const like = photoScene({
   say: ['Nobody has seen our galaxy from outside', 'It is thought to look much like this one'], zoom: [0.95, 1.08], focus: [0.5, 0.5],
 });
 
-export const scenes: Scene[] = [whirlpool, winding, jam, detail, bar, like];
+export const steps: Step[] = [whirlpool, winding, jam, detail, bar, like, NONE, NONE];
+/** Old name, kept until the lesson layout reads `steps`. */

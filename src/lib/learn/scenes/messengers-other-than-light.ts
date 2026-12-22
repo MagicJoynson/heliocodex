@@ -4,6 +4,7 @@
  * The detector under the ice is drawn to scale from IceCube's own figures.
  */
 import { type Scene, SOFT, ACCENT, clamp, label, stars, rng } from '../stage';
+import { type Step, NONE } from '../steps';
 import { TAU, photoScene, sun, dot, line } from '../kit';
 
 const backdrop = stars(110, 131);
@@ -120,4 +121,5 @@ const kilonova = photoScene({
   zoom: [1, 1.08], focus: [0.5, 0.5],
 });
 
-export const scenes: Scene[] = [lab, through, detector, sn, shower, kilonova];
+export const steps: Step[] = [lab, through, detector, sn, shower, kilonova, NONE, NONE, NONE];
+/** Old name, kept until the lesson layout reads `steps`. */

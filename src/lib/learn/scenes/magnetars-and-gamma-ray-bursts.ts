@@ -3,6 +3,7 @@
  * The chart and the two moving drawings are diagrams and are not to scale.
  */
 import { type Scene, SOFT, ACCENT, clamp, ease, label, stars } from '../stage';
+import { type Step } from '../steps';
 import { TAU, photoScene, dot, line } from '../kit';
 
 const backdrop = stars(90, 1967);
@@ -86,4 +87,5 @@ const kilonova = photoScene({
   say: ['Two neutron stars collided here', 'A short burst, and a glow rich in new gold'], zoom: [1, 1.1], focus: [0.5, 0.45],
 });
 
-export const scenes: Scene[] = [magnets, ring, quake, jets, boat, kilonova];
+export const steps: Step[] = [magnets, ring, quake, jets, boat, kilonova];
+/** Old name, kept until the lesson layout reads `steps`. */

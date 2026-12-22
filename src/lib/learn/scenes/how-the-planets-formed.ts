@@ -5,7 +5,8 @@
  * few million years, the Earth took some tens of millions, and the oldest meteorite grains are 4,567
  * million years old.
  */
-import { type Scene, SOFT, ACCENT, FAINT, clamp, ease, label, stars, rng } from '../stage';
+import { type Scene, SOFT, ACCENT, FAINT, clamp, ease, label, stars, rng, phone } from '../stage';
+import { type Step, hold } from '../steps';
 import { TAU, dot, line, ring } from '../kit';
 
 const backdrop = stars(110, 4601);
@@ -76,6 +77,18 @@ const orbits: Scene = {
   stillAt: 4,
   draw({ ctx, w, h, t, say }) {
     backdrop(ctx, w, h, 0.2);
+    if (phone(w, h)) {
+      // on a phone the two views stand side by side, each with a short name under it, so nothing is crowded into one column
+      const cy = h * 0.32, R = Math.min(w * 0.2, h * 0.22), cx = w * 0.26, ex = w * 0.72;
+      dot(ctx, cx, cy, 5, '#ffe7a8');
+      PL.forEach(([d, c], i) => { ring(ctx, cx, cy, d * R, 'rgba(236,231,220,.16)'); const a = t * 0.5 * Math.pow(d, -1.5) * 0.4 + i * 1.3; dot(ctx, cx + Math.cos(a) * d * R, cy + Math.sin(a) * d * R, 3, c); });
+      label(ctx, 'From above', cx, cy + R + 16, { align: 'center', colour: ACCENT, size: 10, nudge: false });
+      line(ctx, [ex - R, cy, ex + R, cy], 'rgba(236,231,220,.18)'); dot(ctx, ex, cy, 4, '#ffe7a8');
+      PL.forEach(([d, c], i) => dot(ctx, ex + (i % 2 ? 1 : -1) * d * R, cy + Math.sin(i * 2.1) * 2, 2.6, c));
+      label(ctx, 'Edge on', ex, cy + R + 16, { align: 'center', colour: SOFT, size: 10, nudge: false });
+      say('The planets all go round the same way', 'Nearly in one flat plane: they are what is left of the disc');
+      return;
+    }
     const cx = w / 2, cy = h * 0.32, R = Math.min(w * 0.36, h * 0.26);
     dot(ctx, cx, cy, 6, '#ffe7a8');
     PL.forEach(([d, c], i) => { ring(ctx, cx, cy, d * R, 'rgba(236,231,220,.16)'); const a = t * 0.5 * Math.pow(d, -1.5) * 0.4 + i * 1.3; dot(ctx, cx + Math.cos(a) * d * R, cy + Math.sin(a) * d * R, 3.2, c); });
@@ -97,7 +110,8 @@ const share: Scene = {
     for (let i = 0; i < 100; i++) { const on = i / 100 < k; ctx.fillStyle = on ? 'rgba(255,214,130,.8)' : 'rgba(236,231,220,.08)'; ctx.fillRect(x0 + (i % 10) * c + 1, y0 + Math.floor(i / 10) * c + 1, c - 2, c - 2); }
     ctx.fillStyle = 'rgba(160,190,230,.95)'; ctx.fillRect(x0 + S + 8, y0 + S - 4, 4, 4);
     label(ctx, 'More than 99 parts in 100: the Sun', w / 2, y0 + S + 24, { align: 'center', colour: ACCENT, size: 10 });
-    label(ctx, 'The rest (blue, drawn larger than it is): planets, moons, asteroids, comets', w / 2, y0 + S + 44, { align: 'center', colour: SOFT, size: 10 });
+    if (w < 560) { label(ctx, 'The rest, drawn larger than it is (blue):', w / 2, y0 + S + 42, { align: 'center', colour: SOFT, size: 10 }); label(ctx, 'planets, moons, asteroids, comets', w / 2, y0 + S + 58, { align: 'center', colour: SOFT, size: 10 }); }
+    else label(ctx, 'The rest (blue, drawn larger than it is): planets, moons, asteroids, comets', w / 2, y0 + S + 44, { align: 'center', colour: SOFT, size: 10 });
     say('The Sun took nearly everything', 'More than 99 parts in every 100');
   },
 };
@@ -140,6 +154,19 @@ const clock: Scene = {
   stillAt: 8,
   draw({ ctx, w, h, t, say }) {
     backdrop(ctx, w, h, 0.2);
+    if (phone(w, h)) {
+      // on a phone the dial is on the left, the atoms on the right and the words under both, clear of the button corner
+      const cx = w * 0.2, cy = 40, R = Math.min(w * 0.15, 34), k = 0.51 * ease(clamp((t % 14) / 10, 0, 1)), ax = w * 0.46, step = (w - 12 - ax) / 7;
+      ring(ctx, cx, cy, R, 'rgba(236,231,220,.4)', 1.5);
+      for (let i = 0; i < 12; i++) { const a = (i / 12) * TAU - Math.PI / 2; line(ctx, [cx + Math.cos(a) * R * 0.88, cy + Math.sin(a) * R * 0.88, cx + Math.cos(a) * R, cy + Math.sin(a) * R], 'rgba(236,231,220,.4)'); }
+      const a = -Math.PI / 2 + k * TAU; line(ctx, [cx, cy, cx + Math.cos(a) * R * 0.8, cy + Math.sin(a) * R * 0.8], '#e9c48a', 2);
+      for (let i = 0; i < 24; i++) { const left = i / 24 > k; dot(ctx, ax + (i % 8) * step, cy - 14 + Math.floor(i / 8) * 14, 3.2, left ? '#e9c48a' : 'rgba(159,192,216,.7)'); }
+      label(ctx, 'Gold: uranium left', ax - 4, cy + 28, { align: 'left', colour: SOFT, size: 10, nudge: false });
+      label(ctx, 'Blue: lead', ax - 4, cy + 44, { align: 'left', colour: SOFT, size: 10, nudge: false });
+      if (k > 0.5) label(ctx, '4,567 million years: 49 in 100 left', 6, cy + R + 36, { align: 'left', colour: ACCENT, size: 11, nudge: false });
+      say('Radioactive atoms work like a clock', 'The oldest meteorite grains come out at 4,567 million years');
+      return;
+    }
     const cx = w / 2, cy = h * 0.34, R = Math.min(w * 0.22, h * 0.2), k = 0.51 * ease(clamp((t % 14) / 10, 0, 1));
     ring(ctx, cx, cy, R, 'rgba(236,231,220,.4)', 1.5);
     for (let i = 0; i < 12; i++) { const a = (i / 12) * TAU - Math.PI / 2; line(ctx, [cx + Math.cos(a) * R * 0.88, cy + Math.sin(a) * R * 0.88, cx + Math.cos(a) * R, cy + Math.sin(a) * R], 'rgba(236,231,220,.4)'); }
@@ -168,4 +195,5 @@ const time: Scene = {
 // paragraph after it): the cloud; the turning cloud; the dust photograph with sticking grains; the planet
 // photograph with why the planets go the same way; where the cloud came from; why a disc; the Sun took nearly
 // everything; rock and giants; the leftovers; how anyone knows when; how long; the common mistakes and their list.
-export const scenes: Scene[] = [lens, flatten, grow, orbits, lens, flatten, share, frost, orbits, clock, time, orbits, orbits];
+export const steps: Step[] = [lens, flatten, grow, orbits, lens, flatten, share, frost, orbits, clock, time, orbits, hold('the text answers the capture idea with the picture: the planets all go round the same way, in one flat plane')];
+/** Old name, kept until the lesson layout reads `steps`. */

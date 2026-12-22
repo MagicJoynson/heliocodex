@@ -4,6 +4,7 @@
  * times longer than the one before, from Adams and Laughlin (1997).
  */
 import { type Scene, SOFT, ACCENT, clamp, ease, mix, label, rng } from '../stage';
+import { type Step } from '../steps';
 import { TAU, photoScene, dot, line } from '../kit';
 
 const M31 = 'A real photograph: the Andromeda galaxy, pieced together from more than 600 pictures taken by the Hubble Space Telescope over ten years. Credit: NASA, ESA, B. Williams (University of Washington), CC BY 4.0.';
@@ -89,4 +90,5 @@ const clue = photoScene({
   say: ['How the push was found', 'Exploding stars like this one showed the expansion is speeding up'], zoom: [1, 1.12], focus: [0.5, 0.5],
 });
 
-export const scenes: Scene[] = [sun, andromeda, fade, ages, three, clue];
+export const steps: Step[] = [sun, andromeda, fade, ages, three, clue];
+/** Old name, kept until the lesson layout reads `steps`. */

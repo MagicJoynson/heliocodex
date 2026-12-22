@@ -5,6 +5,7 @@
  * in groups and clusters that join into threads round huge empty spaces.
  */
 import { type Scene, SOFT, ACCENT, FAINT, clamp, ease, label, stars, rng } from '../stage';
+import { type Step, NONE } from '../steps';
 import { TAU, dot, line } from '../kit';
 
 const backdrop = stars(90, 2207);
@@ -121,4 +122,5 @@ const web: Scene = {
 };
 
 // one picture to each step of the first look (eight steps; a photograph shares the step of the paragraph after it)
-export const scenes: Scene[] = [lens, many, shapes, spirals, ellipticals, irregulars, web, web];
+export const steps: Step[] = [lens, many, shapes, spirals, ellipticals, irregulars, web, spirals, ellipticals, NONE, irregulars, NONE];
+/** Old name, kept until the lesson layout reads `steps`. */

@@ -3,6 +3,8 @@ import Crumbs from '../../components/Crumbs.astro';
 import { render } from 'astro:content';
 import Reading from '../../layouts/Reading.astro';
 import LessonStory from '../../components/learn/LessonStory.astro';
+import ReaderTools from '../../components/ReaderTools.astro';
+import { mistakeLink } from '../../lib/reader';
 import PackLinks from '../../components/learn/PackLinks.astro';
 import WrongIdea from '../../components/learn/WrongIdea.astro';
 import RecordsNamed from '../../components/learn/RecordsNamed.astro';
@@ -64,6 +66,7 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
       <h1>{lesson.data.title}</h1>
       <p class="lead">{lesson.data.summary}</p>
       {lesson.data.wrong && <WrongIdea idea={lesson.data.wrong.idea} why={lesson.data.wrong.why} />}
+      <ReaderTools title={lesson.data.title} path={`/learn/${lesson.id}`} variant="top" />
       {worldPage && <p class="go-see"><a href={`/${worldPage}`}>Visit {worldName}</a><a href={`/explore?go=${worldPage}`}>See {worldName} in 3D</a></p>}
       <ol class="depth" aria-label="Levels of this lesson, each one deeper">
         {levels.map((l, i) => (
@@ -99,7 +102,14 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
         <h2>{LEVEL_NAMES[l.id].name}</h2>
         <p class="note">{LEVEL_NAMES[l.id].reader}</p>
       </div>
-      <div class="prose" set:html={l.id === 'first-look' ? firstHtml : htmlOf(l)}></div>
+      {l.id === 'first-look'
+        ? <div class="prose" set:html={firstHtml}></div>
+        : (
+          <details class="fold">
+            <summary>Read {LEVEL_NAMES[l.id].name.toLowerCase()} <span class="fold-min">{minutes(l)} min</span></summary>
+            <div class="prose" set:html={htmlOf(l)}></div>
+          </details>
+        )}
     </section>
     {l.id === 'first-look' && lesson.data.questions && <EndQuestions questions={lesson.data.questions} />}
     </>
@@ -126,6 +136,9 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
     </a>
   )}
 
+  <details class="about-lesson">
+  <summary>About this lesson</summary>
+  <div class="about-in">
   <div class="back">
     <section>
       <h2>Words used here</h2>
@@ -177,11 +190,21 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
       </ul>
     </nav>
   )}
+  <p class="small-note">Spotted something wrong? <a href={mistakeLink(lesson.data.title, `https://heliocodex.com/learn/${lesson.id}`)}>Report a mistake</a>. The link opens an email to support@fallinghippo.com with this page filled in. Please leave out names, ages and schools.</p>
+  </div>
+  </details>
 </Reading>
 )}
 
 <script>
+  // the deeper levels sit in closed folds: a link to one, or to a place inside it, opens it; printing opens them all
+  const folds = [...document.querySelectorAll<HTMLDetailsElement>('details.fold')];
+  const openFor = () => { const t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); const f = t && t.closest('details.fold') || (t && t.querySelector('details.fold')); if (f) { (f as HTMLDetailsElement).open = true; t.scrollIntoView(); } };
+  openFor(); addEventListener('hashchange', openFor);
+  addEventListener('beforeprint', () => folds.forEach((f) => { f.open = true; }));
   // Wide tables scroll sideways on a phone and leave the page still.
+  // a wide equation scrolls on its own on a narrow screen, so a keyboard needs to be able to reach it
+  const focusEq = () => { document.querySelectorAll<HTMLElement>('.prose .katex-display').forEach((eq) => { if (eq.scrollWidth > eq.clientWidth + 1) { eq.tabIndex = 0; eq.setAttribute('role', 'region'); eq.setAttribute('aria-label', 'Equation, scrolls sideways'); } }); }; focusEq(); folds.forEach((f) => f.addEventListener('toggle', focusEq));
   document.querySelectorAll('.prose table').forEach((table) => {
     const wrap = document.createElement('div');
     wrap.className = 'table-scroll';
@@ -233,7 +256,7 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
   .opener .lead { font: 300 clamp(1.1rem, 1rem + .4vw, 1.3rem)/1.55 var(--r-serif); color: var(--ink-soft); margin: 0; }
   .op-pic { margin: 0; }
   .signposts { margin: 1.2rem 0 0; max-width: 34rem; }
-  .signposts summary { cursor: pointer; display: inline-flex; align-items: center; min-height: 44px; font: 400 .8125rem/1.3 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .signposts summary { cursor: pointer; display: inline-flex; align-items: center; min-height: 44px; font: 400 .9375rem/1.3 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
   .signposts ol { margin: .4rem 0 0; padding: 0 0 0 1.2rem; font: 400 1.05rem/1.5 var(--r-serif); }
   .signposts a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-soft); text-underline-offset: .2em; }
   .prose p[id^='part-'] { scroll-margin-top: calc(var(--header-h) + 1rem); }
@@ -253,16 +276,16 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
   }
   .op-frame { display: block; aspect-ratio: 4 / 3; border-radius: 4px; overflow: hidden; background: #000; }
   .op-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .op-pic figcaption { font: italic 300 .86rem/1.45 var(--r-serif); color: var(--ink-faint); margin-top: .7rem; }
-  .op-pic figcaption :global(b) { font: 400 .66rem/1.4 var(--r-mono); font-style: normal; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-right: .4em; }
-  .go-see { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; margin: 1.4rem 0 0; font: 400 .72rem/1 var(--r-mono); letter-spacing: .12em; text-transform: uppercase; }
+  .op-pic figcaption { font: italic 300 .9375rem/1.45 var(--r-serif); color: var(--ink-faint); margin-top: .7rem; }
+  .op-pic figcaption :global(b) { font: 400 .9375rem/1.4 var(--r-mono); font-style: normal; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-right: .4em; }
+  .go-see { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; margin: 1.4rem 0 0; font: 400 .9375rem/1 var(--r-mono); letter-spacing: .12em; text-transform: uppercase; }
   .go-see a { text-decoration: none; border-bottom: 1px solid rgba(233,196,138,.5); padding-bottom: 3px; }
   .depth { list-style: none; margin: 2rem 0 0; padding: 0; border-left: 1px solid var(--rule); }
   .depth a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .1rem 1rem; padding: .55rem 0 .55rem calc(1.1rem + var(--i) * .9rem); text-decoration: none; position: relative; }
   .depth a::before { content: ''; position: absolute; left: 0; top: 1.05rem; width: calc(.7rem + var(--i) * .9rem); height: 1px; background: var(--accent); opacity: calc(.9 - var(--i) * .2); }
   .d-name { font: 400 1.08rem/1.3 var(--r-serif); color: var(--ink); }
-  .d-reader { grid-column: 1; font: 300 .92rem/1.35 var(--r-serif); color: var(--ink-faint); }
-  .d-time { grid-column: 2; grid-row: 1; font: 400 .68rem/1.9 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+  .d-reader { grid-column: 1; font: 300 .9375rem/1.35 var(--r-serif); color: var(--ink-faint); }
+  .d-time { grid-column: 2; grid-row: 1; font: 400 .9375rem/1.9 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
   .depth a:hover .d-name { color: var(--accent); }
 
   .next-up { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: 2rem; align-items: center; margin: 1rem 0 0; padding: 1.6rem; border: 1px solid var(--rule); border-radius: 6px; text-decoration: none; color: var(--ink); transition: border-color .3s ease; }
@@ -276,9 +299,9 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
   .n-line { font: 300 1.04rem/1.5 var(--r-serif); color: var(--ink-soft); }
 
   /* the back of the lesson: three short columns, like the end matter of a book */
-  .back { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 3.5rem; margin-top: 3.4rem; padding-top: 2.4rem; border-top: 1px solid var(--rule); }
-  .back h2 { font: 400 .74rem/1.4 var(--r-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint); margin: 0 0 1.2rem; }
-  .back .sources { font-size: .72rem; }
+  .back { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 3.5rem; margin-top: 1rem; padding-top: 1.4rem; }
+  .back h2 { font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint); margin: 0 0 1.2rem; }
+  .back .sources { font-size: .9375rem; }
   @media (max-width: 980px) { .back { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 760px) {
     .opener { grid-template-columns: minmax(0, 1fr); }
@@ -288,7 +311,7 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
     .next-up { grid-template-columns: minmax(0, 1fr); padding: 1.1rem; }
     .back { grid-template-columns: minmax(0, 1fr); }
   }
-  .depths { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; margin-top: 1.8rem; font: 400 .76rem/1.4 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; }
+  .depths { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; margin-top: 1.8rem; font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; }
   .depths a { color: var(--ink-soft); text-decoration: none; padding: .35rem 0; border-bottom: 1px solid var(--rule); }
   .depths a:hover { color: var(--accent); border-color: var(--accent); }
   .row[id] { scroll-margin-top: calc(var(--header-h) + .5rem); }
@@ -299,7 +322,7 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
   .words dd { margin: .15rem 0 0; font: 300 1.04rem/1.5 var(--r-serif); color: var(--ink-soft); }
   .facts { display: grid; gap: 1.5rem; }
   .facts p:first-child { font: 300 1.12rem/1.55 var(--r-serif); color: var(--ink); margin: 0 0 .4rem; }
-  .sources { display: grid; gap: .45rem; font: 400 .8rem/1.6 var(--r-mono); letter-spacing: .02em; }
+  .sources { display: grid; gap: .45rem; font: 400 .9375rem/1.6 var(--r-mono); letter-spacing: .02em; }
   .small-note { font: 300 .95rem/1.5 var(--r-serif); color: var(--ink-faint); margin: 1.1rem 0 0; }
   .onward ul { display: grid; gap: 1.1rem; }
   .onward li { display: grid; gap: .2rem; }
