@@ -231,4 +231,5 @@ a[data-outline]::after { content: ''; display: inline-block; width: 6px; height:
 .byline .by-date::before { content: '\00b7'; margin: 0 .5em 0 .1em; }
 .byline-date { margin: 0 0 1rem; }
 .byline-date .by-date::before { content: none; }
+@media (max-width: 600px) { .byline .by-date { display: block; } .byline .by-date::before { content: none; } }
 @media print { .byline a { text-decoration: none; } }
