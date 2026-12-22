@@ -24,7 +24,7 @@ That uneven pull stretches the Earth slightly along the line towards the Moon. T
 
 <figure class="photo">
   <img src="/img/learn/charts/the-two-tidal-bulges.svg" alt="A drawing of the Earth with a layer of sea stretched into an oval, longest along the line towards the Moon on the right. Arrows show the Moon's pull: longest on the near side, shorter at the centre, shortest on the far side." width="1100" height="560" loading="lazy" />
-  <figcaption><b>A drawing.</b> Why there are two high tides and not one. The Moon pulls the near side of the Earth hardest, the centre less and the far side least. Seen from the Earth's centre, the near water is pulled away towards the Moon and the far water is left behind, so the sea is stretched both ways. The bulges are drawn thousands of times too tall: in open ocean they are well under a metre high.</figcaption>
+  <figcaption><b>A drawing.</b> Why there are two high tides and not one. The Moon pulls the near side of the Earth hardest, the centre less and the far side least. Seen from the Earth's centre, the near water is pulled away towards the Moon and the far water is left behind, so the sea is stretched both ways. The bulges are drawn millions of times too tall: in open ocean they are well under a metre high.</figcaption>
 </figure>
 
 <figure class="photo">
