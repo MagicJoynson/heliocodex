@@ -31,6 +31,8 @@
 /* A double star’s spectral type is a sentence, not a figure: it may wrap. */
 .rec-sheet .rc[data-k="type"] dd b { white-space: normal; }
 .deep-record .rec-sheet dd > span { white-space: nowrap; }
+/* On the narrowest phones a long unit, such as “the Moon’s width on the sky”, may wrap. */
+@media (max-width: 359px) { .deep-record .rec-sheet dd > span { white-space: normal; } }
 .rec-sheet .rc p { font: 400 .9375rem/1.45 var(--r-serif); color: var(--ink-soft); margin: .35rem 0 0; }
 .rec-sheet .rc:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .rec-go { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; margin: 1.1rem 0 0; }

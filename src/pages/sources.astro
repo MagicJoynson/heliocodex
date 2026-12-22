@@ -270,7 +270,7 @@ import { HYG, MCCONNACHIE, SDSS, WMAP, places, D3_CELESTIAL } from '../lib/v2/at
 
   .entry { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 40rem); gap: 1rem 4rem; padding: 2.2rem 0 2.4rem; border-top: 1px solid var(--rule); }
   .entry h2 { font: italic 300 clamp(1.5rem, 2.4vw, 1.9rem)/1.15 var(--s-serif); margin: 0; color: var(--ink); }
-  .entry-body p { font: 300 1.1rem/1.65 var(--s-serif); color: var(--ink-soft); margin: 0 0 1em; }
+  .entry-body p { font: 300 1.1rem/1.65 var(--s-serif); color: var(--ink-soft); margin: 0 0 1em; overflow-wrap: break-word; }
   .entry-body p:last-child { margin-bottom: 0; }
   .sheets { list-style: none; margin: .2rem 0 1.2rem; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.3rem; font: 400 .9375rem/1.6 var(--s-mono); letter-spacing: .02em; }
   .drawn h2 { color: var(--accent); }
@@ -303,7 +303,7 @@ import { HYG, MCCONNACHIE, SDSS, WMAP, places, D3_CELESTIAL } from '../lib/v2/at
   .src-find #scount { font: 400 var(--fs-cap)/1.4 var(--s-serif); color: var(--ink-faint); }
 
   @media (max-width: 760px) {
-    .entry { grid-template-columns: 1fr; gap: .9rem; padding: 1.8rem 0 2rem; }
+    .entry { grid-template-columns: minmax(0, 1fr); gap: .9rem; padding: 1.8rem 0 2rem; }
     .drawn-list li { grid-template-columns: 1fr; gap: .2rem; }
     .plates { grid-template-columns: 1fr 1fr; gap: 1.8rem 1rem; }
     .plate-cap { font-size: .875rem; }
