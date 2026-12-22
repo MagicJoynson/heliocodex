@@ -647,7 +647,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
   const labels = document.createElement('div');
   labels.className = 'deep-labels';
   labels.setAttribute('aria-hidden', 'true');
-  Object.assign(labels.style, { position: 'fixed', inset: '0', pointerEvents: 'none', overflow: 'hidden', zIndex: '0' });
+  Object.assign(labels.style, { position: 'fixed', inset: '0', pointerEvents: 'none', overflow: 'hidden', zIndex: '0', touchAction: 'none' });
   // just above the 3D view and below everything else on the page
   o.labelsAfter.after(labels);
   // a name that stands for somewhere you can fly to is a button: click or tap it to go there
@@ -656,7 +656,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
   labels.addEventListener('pointerout', (e) => { const t = e.target as HTMLElement; if (t?.dataset?.go) t.style.color = ''; });
   const pool: HTMLSpanElement[] = [];
   const CH = 9.6; // one letter of a name: 14 px Plex Mono (0.6 em) and its spacing (0.08 em)
-  const tagStyle = 'position:absolute;left:0;top:0;white-space:nowrap;font:400 .875rem/1 var(--mono, monospace);letter-spacing:.08em;color:rgba(236,231,220,.72);padding-left:12px;will-change:transform;text-shadow:0 0 3px #000,0 0 6px #000;background:radial-gradient(circle at 4px 50%,transparent 2.4px,rgba(236,231,220,.55) 2.9px,transparent 3.6px) no-repeat;';
+  const tagStyle = 'touch-action:none;position:absolute;left:0;top:0;white-space:nowrap;font:400 .875rem/1 var(--mono, monospace);letter-spacing:.08em;color:rgba(236,231,220,.72);padding-left:12px;will-change:transform;text-shadow:0 0 3px #000,0 0 6px #000;background:radial-gradient(circle at 4px 50%,transparent 2.4px,rgba(236,231,220,.55) 2.9px,transparent 3.6px) no-repeat;';
 
   const ringBg = 'radial-gradient(circle at 4px 50%,transparent 2.4px,rgba(236,231,220,.55) 2.9px,transparent 3.6px)';
   const ringBgR = 'radial-gradient(circle at calc(100% - 4px) 50%,transparent 2.4px,rgba(236,231,220,.55) 2.9px,transparent 3.6px)';
@@ -668,6 +668,9 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
   // the places on screen where text of the page's own sits, so a name is never drawn under it
   let avoid: { left: number; right: number; top: number; bottom: number; ring: boolean }[] = [];
   let avoidAt = 0;
+  // on a phone held sideways the notch takes a strip off one end of the screen, and no name goes there
+  labels.style.paddingLeft = 'env(safe-area-inset-left, 0px)'; labels.style.paddingRight = 'env(safe-area-inset-right, 0px)';
+  let notchL = 0, notchR = 0;
   // the page says when a panel comes or goes (the passing hint), so names move off it at once rather than at the next check
   const panelsChanged = () => { avoidAt = 0; };
   addEventListener('hc-panels', panelsChanged);
@@ -725,7 +728,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     // how wide the name is drawn (a mono face, CH a letter), so two names never touch and none runs off the edge
     const fig = kind === 'constellation';
     const w = text.length * (fig ? 10.7 : CH) + (fig ? 0 : 14);
-    const limit = view.widthPx - 56; // the Codex tab covers the right edge
+    const limit = view.widthPx - 56 - notchR; // the Codex tab covers the right edge
     if (fig) x -= w / 2;
     // a name that would run past the right edge sits to the left of its dot instead; one that cannot fit either way is left out
     const flip = !fig && !fixed && (set ? off![0] < 0 : x + w > limit);
@@ -733,7 +736,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     const nudge = flip && !set && x + 8 > limit ? x + 8 - limit : 0;
     x -= nudge;
     const bx = flip ? x - w + 8 : x;
-    if (bx < 6 || ((fig || set) && bx + w > limit)) return false;
+    if (bx < notchL + 6 || ((fig || set) && bx + w > limit)) return false;
     if (y < (set ? 70 : 128) || (set && y > view.heightPx - 20)) return false; // nothing is named under the header or the scale strip
     // the earlier (more important) one wins, and all keep clear of the panels and captions drawn over the view
     if (!free(bx, y, w, kind === 'cluster' ? 28 : 17)) return false;
@@ -813,7 +816,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
       const right = x > view.widthPx / 2;
       const text = right ? `${e.text} ›` : `‹ ${e.text}`;
       const w = text.length * CH + 14;
-      for (const dy of [0, 22, -22, 44, -44, 66, -66, 88, -88, 110, -110, 132, -132, 154, -154].filter((d) => y + d >= 160)) if (tag(text, e.dir, e.alpha * 0.85, view, 'body', e.go, false, undefined, [right ? view.widthPx - 56 - w - 2 : 8, y + dy])) break;
+      for (const dy of [0, 22, -22, 44, -44, 66, -66, 88, -88, 110, -110, 132, -132, 154, -154].filter((d) => y + d >= 160)) if (tag(text, e.dir, e.alpha * 0.85, view, 'body', e.go, false, undefined, [right ? view.widthPx - 56 - notchR - w - 2 : notchL + 8, y + dy])) break;
     }
   }
 
@@ -862,6 +865,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     // ---- names
     if (performance.now() - avoidAt > 400) {
       avoidAt = performance.now();
+      { const c = getComputedStyle(labels); notchL = parseFloat(c.paddingLeft) || 0; notchR = parseFloat(c.paddingRight) || 0; }
       avoid = ['.gen', '.where', '.readout', '.gear-pill', '.back-chip', '.centre', '.eta', '.scale', '#margin-tab', '.crumbs ol', '#hint', '#pad', '.coach:not([hidden])', '.tour:not([hidden])', '.controls', '.clock', '.minimap.on'].map((q) => document.querySelector(q)).filter((e): e is Element => !!e)
         // the ring in the middle counts only when it is drawn, and the passing hint for as long as any of it shows, fading in or out
         .filter((e) => !e.classList.contains('centre') || parseFloat(getComputedStyle(e).opacity) > 0.01)
@@ -949,7 +953,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
   };
   /** a Local Group galaxy by name: where it is (parsecs from the Sun) and how far out to stand to see it */
   const galaxyAt = (name: string): { p: V3; stand: number; label: string } | null => { const g = lg.find((x) => x.name === name); return g ? { p: g.p, stand: name === 'LMC' || name === 'SMC' ? 25_000 : 90_000, label: name === 'LMC' ? 'the Large Magellanic Cloud' : name === 'SMC' ? 'the Small Magellanic Cloud' : name } : null; };
-  return { update, ready: settled, galaxyAt, dispose, lgCentre: lgMid, starAt, starName: (i: number) => starNames.find((s) => s.i === i)?.name, load: () => open() };
+  return { labels, update, ready: settled, galaxyAt, dispose, lgCentre: lgMid, starAt, starName: (i: number) => starNames.find((s) => s.i === i)?.name, load: () => open() };
 }
 
 function smooth(a: number, b: number, x: number) {

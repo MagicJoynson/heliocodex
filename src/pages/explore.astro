@@ -184,7 +184,7 @@ import { groups } from '../lib/nav';
             <legend>On screen</legend>
             <label><input type="checkbox" id="centre-mark" checked /> Centre mark <small>a faint ring in the middle of the view while you fly, to keep your bearings</small></label>
             <button type="button" class="free-btn" id="hide-ui-btn">Hide the controls <span class="kbd">H</span></button>
-            <button type="button" class="free-btn" id="help-open-2">Keys and help <span class="kbd">?</span></button>
+            <button type="button" class="free-btn" id="help-open-2"><span><span class="fine-only">Keys and help</span><span class="coarse-only">Help</span></span> <span class="kbd">?</span></button>
           </fieldset>
         </div>
       </div>
@@ -195,14 +195,45 @@ import { groups } from '../lib/nav';
     <div class="help" id="help" role="dialog" aria-modal="true" aria-labelledby="help-h" hidden>
       <div class="help-in">
         <button type="button" class="help-x" id="help-x">Close <span class="kbd">Esc</span></button>
-        <h2 id="help-h">Keys and help</h2>
+        <h2 id="help-h"><span class="fine-only">Keys and help</span><span class="coarse-only">Help</span></h2>
         <p class="help-lead fine-only">You steer like a small ship. Drag to look, W A S D to move, scroll to change gear.</p>
-        <p class="help-lead coarse-only">You steer like a small ship. Drag to look, press the pad to move, slide the throttle for speed.</p>
-        <div class="help-grid">
+        <p class="help-lead coarse-only">You steer like a small ship. Drag to look, hold the pad to move, and set your speed with the slider.</p>
+        <!-- a touch screen: what your fingers do comes first, and the keys follow under a quieter heading -->
+        <div class="help-grid help-touch">
           <section>
             <h3>Look and move</h3>
             <dl>
-              <div><dt>Look round</dt><dd>drag, or the left and right arrow keys</dd></div>
+              <div><dt>Look round</dt><dd>drag with one finger</dd></div>
+              <div><dt>Closer or further</dt><dd>spread two fingers to close in on what is in the middle of the view, or pinch them together to back away</dd></div>
+              <div><dt>Move</dt><dd>hold Ahead or Astern on the pad. Let go to stop</dd></div>
+              <div><dt>Speed</dt><dd>tap Speed, then slide from Local up to Warp 5. The warp speeds glide on for a moment when you let go, and any speed eases off near a world</dd></div>
+            </dl>
+          </section>
+          <section>
+            <h3>Places</h3>
+            <dl>
+              <div><dt>Go to a world</dt><dd>tap it, then Fly here. Tap its name and you leave at once</dd></div>
+              <div><dt>Go further</dt><dd>tap The Sun, Planets, Stars, Galaxy or Universe along the top, or search for a place with Go to</dd></div>
+              <div><dt>On the way</dt><dd>Stop here ends the trip where you are. Skip ahead takes you to the end of it</dd></div>
+              <div><dt>Back</dt><dd>the Back button returns you to the last place</dd></div>
+            </dl>
+          </section>
+          <section>
+            <h3>The screen</h3>
+            <dl>
+              <div><dt>The Codex</dt><dd>tap the tab on the right for notes on where you are</dd></div>
+              <div><dt>Time</dt><dd>set the date, and how fast the clock runs</dd></div>
+              <div><dt>Tour</dt><dd>a guided trip, one stop at a time</dd></div>
+              <div><dt>Hide the controls</dt><dd>tap the button with the two sliders, then Hide the controls. Show controls brings them back</dd></div>
+            </dl>
+          </section>
+        </div>
+        <h3 class="help-kh">With a keyboard or a game controller</h3>
+        <div class="help-grid help-keys">
+          <section>
+            <h3>Look and move</h3>
+            <dl>
+              <div><dt>Look round</dt><dd><span class="fine-only">drag, or </span>the left and right arrow keys</dd></div>
               <div><dt>Move</dt><dd>W or the up arrow ahead, S or the down arrow astern, A and D sideways, E up, Q down</dd></div>
               <div><dt>Brake</dt><dd>X stops you at once. Speed always eases off near a world</dd></div>
             </dl>
@@ -210,7 +241,7 @@ import { groups } from '../lib/nav';
           <section>
             <h3>Speed</h3>
             <dl>
-              <div><dt>Change gear</dt><dd>scroll (one gear a notch), the throttle, or . faster and , slower</dd></div>
+              <div><dt>Change gear</dt><dd><span class="fine-only">scroll (one gear a notch), the throttle, or </span>. faster and , slower</dd></div>
               <div><dt>Quicker</dt><dd>hold Shift</dd></div>
               <div><dt>Gears</dt><dd>Local, Quick, Fast, Faster, then Warp 1 to 5. Warp gears coast when you let go</dd></div>
             </dl>
@@ -218,7 +249,7 @@ import { groups } from '../lib/nav';
           <section>
             <h3>Places</h3>
             <dl>
-              <div><dt>Go to a world</dt><dd>click or tap it or its name, or [ and ] for the next planet</dd></div>
+              <div><dt><span class="fine-only">Go to a world</span><span class="coarse-only">Next planet</span></dt><dd><span class="fine-only">click or tap it or its name, or </span><span class="fine-only">[ and ] for the next planet</span><span class="coarse-only">] for the next one out, [ for the one before</span></dd></div>
               <div><dt>Circle a world</dt><dd>Esc eases a trip to a stop. In free flight it stops you, and unless you are close to the ground it then circles the nearest world. F sets you flying free again</dd></div>
               <div><dt>Back</dt><dd>B goes back to the last place</dd></div>
             </dl>
@@ -248,8 +279,9 @@ import { groups } from '../lib/nav';
         <li><button type="button" data-go="cosmic-web">Universe</button></li>
       </ol>
     </nav>
-    <div class="scrim scrim-t" aria-hidden="true"></div>
-    <div class="scrim scrim-b" aria-hidden="true"></div>
+    <i class="deep warm" aria-hidden="true"></i><i class="deep warm warm-t" aria-hidden="true"></i><i class="deep warm warm-b" aria-hidden="true"></i>
+    <div class="scrim scrim-t" aria-hidden="true"><i class="deep"></i><i class="deep"></i></div>
+    <div class="scrim scrim-b" aria-hidden="true"><i class="deep"></i></div>
     <div class="vignette" id="vignette" aria-hidden="true"></div>
     <canvas class="streaks" id="streaks" aria-hidden="true"></canvas>
     <!-- a trip in progress: where to, how far, how fast, and the two ways to cut it short. It sits in the readout's corner, clear of what you are flying to -->
@@ -264,12 +296,12 @@ import { groups } from '../lib/nav';
     </div>
     <div class="coach" id="coach" hidden role="note">
       <p><b>1</b><span class="fine-only">Drag to look around</span><span class="coarse-only">Drag to look around</span></p>
-      <p><b>2</b><span class="fine-only">Click a world to fly there</span><span class="coarse-only">Tap a world to fly there</span></p>
-      <p><b>3</b><span class="fine-only">Scroll: one notch, one gear. Or hold W</span><span class="coarse-only">Slide the throttle for speed</span></p>
+      <p><b>2</b><span class="fine-only">Click a world to fly there</span><span class="coarse-only">Tap a world, then Fly here</span></p>
+      <p><b>3</b><span class="fine-only">Scroll: one notch, one gear. Or hold W</span><span class="coarse-only">Set your speed with the slider</span></p>
       <button type="button" id="coach-ok">Got it</button>
     </div>
     <div class="aim" id="aim" hidden aria-hidden="true"><b id="aim-n"></b><span id="aim-d"></span><i>Click to fly there</i><button type="button" class="aim-go" id="aim-go">Fly here</button></div>
-    <p class="hint" id="hint" aria-hidden="true"><span class="fine-only">Drag to look round · Scroll one notch, one gear · Click a world to go there</span><span class="coarse-only">Drag to look round · Slide the throttle for speed · Tap a world to go there</span></p>
+    <p class="hint" id="hint" aria-hidden="true"><span class="fine-only">Drag to look round · Scroll one notch, one gear · Click a world to go there</span><span class="coarse-only">Drag to look round · Spread two fingers to go closer · Tap a world, then Fly here</span></p>
     <section class="tour" id="tour" aria-label="Guided tour" hidden>
       <p class="tour-k" id="tour-k">Stop 1 of 10</p>
       <h2 class="tour-h" id="tour-h">Home</h2>
@@ -321,7 +353,7 @@ import { groups } from '../lib/nav';
       const save = () => { try { localStorage.setItem(KEY, JSON.stringify(prefs)); } catch {} };
       const systemReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
       // a phone-width screen: the layout below 601 px
-      const narrow = matchMedia('(max-width: 600px)');
+      const narrow = matchMedia('(max-width: 600px), (max-width: 1000px) and (max-height: 500px)'); // a phone, either way up
       /**
        * The passing hint sits low in the middle of the view. If anything is already there (the readout, the speed pill,
        * the pad, the dock or the pills, the date line) it rises to sit just above the highest of them, so it never lands on another panel.
@@ -342,7 +374,8 @@ import { groups } from '../lib/nav';
         }
         if (top < hr.top) h.style.bottom = `${Math.round(innerHeight - top - hr.height)}px`;
         // with no room in the lower half (a short phone with the trip card up), the hint waits rather than climbing onto the note
-        h.classList.toggle('no-room', top < innerHeight * 0.45);
+        const note = $('gen').getBoundingClientRect(), onNote = note.height > 0 && note.bottom + 8 > top && note.left < hr.right && hr.left < note.right;
+        h.classList.toggle('no-room', top < innerHeight * 0.45 || onNote);
       };
       let hintT = 0;
       const showHint = (ms: number) => {
@@ -513,11 +546,13 @@ import { groups } from '../lib/nav';
               // circling: how far from what you are looking at; flying yourself: how high above the ground
               $('r-k').textContent = r.far ? 'Your distance from the Sun' : r.mode === 'free' ? `Height above ${r.target}` : name === 'the Sun' ? 'Distance to the Sun\u2019s surface' : `Distance to ${name}`;
               $('r-v').textContent = fmt(r.mode === 'free' || r.far ? (r.far ? shown(r.alt) : r.alt) : r.dist);
-              $('r-k2').textContent = r.mode === 'free' ? (r.coasting ? `${fmtSpeed(r.speed)}${accel(r.speed)} · coasting, X to stop` : `${fmtSpeed(r.speed)}${accel(r.speed)}`) : football && r.far ? `Sun as a football: ${fmt(shown(r.alt) * (0.22 / (SUN_WIDTH_KM * 1000)))}` : '';
+              $('r-k2').textContent = r.mode === 'free' ? (r.coasting ? `${fmtSpeed(r.speed)}${accel(r.speed)} · coasting${coarse ? '' : ', X to stop'}` : `${fmtSpeed(r.speed)}${accel(r.speed)}`) : football && r.far ? `Sun as a football: ${fmt(shown(r.alt) * (0.22 / (SUN_WIDTH_KM * 1000)))}` : '';
             }
             $('tech').textContent = r.tech;
             {
-              const dl = drawnLine(r), gen = $('gen'), note = r.note ?? '';
+              const dl = drawnLine(r), gen = $('gen'), raw = r.note ?? '';
+              // a note of one sentence reads as a caption, with no full stop; a longer one ends with one
+              const note = raw.includes('. ') && !/[.!?]$/.test(raw) ? `${raw}.` : raw;
               // on a phone a long note shows its first sentence, and the rest is a tap away, so it does not fill the sky
               const cut = narrow.matches ? note.indexOf('. ') : -1;
               const d = dl && (r.far || r.note === undefined) ? dl : cut > 0 ? { head: note.slice(0, cut + 1), full: note.slice(cut + 2), more: true } : null;
@@ -529,7 +564,9 @@ import { groups } from '../lib/nav';
                   const f = document.createElement('span'); f.className = 'dr-full'; f.hidden = true; f.textContent = d.full;
                   b.addEventListener('click', () => { f.hidden = !f.hidden; b.setAttribute('aria-expanded', String(!f.hidden)); });
                   gen.append(b, f);
-                } else gen.textContent = r.note ?? '';
+                } else gen.textContent = note;
+                if ($('hint').classList.contains('show')) placeHint(); // a longer note can reach down to it
+                setTimeout(() => wordsMoved(), 60);
               }
             }
             $('gen').classList.toggle('illus', !!r.illustrative);
@@ -698,7 +735,7 @@ import { groups } from '../lib/nav';
       for (const p of pops) p.btn.addEventListener('click', () => {
         const open = p.sheet.hidden;
         shutPops(p.sheet);
-        if (open && matchMedia('(max-width: 600px)').matches) tourStop(); // on a phone the tour card and a sheet would share the same spot
+        if (open && narrow.matches) tourStop(); // on a phone the tour card and a sheet would share the same spot
         p.sheet.hidden = !open; p.btn.setAttribute('aria-expanded', String(open));
         if (open) (p.sheet.querySelector('button, input') as HTMLElement | null)?.focus();
       });
@@ -907,6 +944,7 @@ import { groups } from '../lib/nav';
       }
       function tourStart() {
         if (!body.classList.contains('in')) return;
+        $('aim').hidden = true; picked = ''; body.classList.remove('picking'); // a Fly here card left open would sit on top of the tour
         tourEl.hidden = false; body.classList.add('touring'); tourBtn.setAttribute('aria-expanded', 'true');
         tourShow(0); ($('tour-next') as HTMLElement).focus({ preventScroll: true });
       }
@@ -995,7 +1033,7 @@ import { groups } from '../lib/nav';
       const flyHint = () => {
         const h = $('hint');
         h.querySelector('.fine-only')!.textContent = 'W A S D to move · drag to look · E and Q up and down · scroll or . and , for speed · X brakes · Esc stops you, then circles a world (not near the ground), F flies free again';
-        h.querySelector('.coarse-only')!.textContent = 'Drag to look · press the pad for ahead or astern · slide the throttle for speed';
+        h.querySelector('.coarse-only')!.textContent = 'Drag to look · spread two fingers to go closer · hold the pad to fly';
         showHint(8000);
       };
       const toggleFly = () => { const on = world.mode !== 'free'; world.setFree(on); if (on) flyHint(); else $('hint').classList.remove('show'); };
@@ -1032,6 +1070,50 @@ import { groups } from '../lib/nav';
         cv.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') { card.hidden = true; on = ''; } });
       }
 
+      // ---- on a phone the place line, the note and the distance lie straight on the picture. When a world comes behind them the soft
+      // fades at the top and the foot of the view deepen, just as far as the words reach, and lighten again when it has gone
+      const deeps = [...document.querySelectorAll('.scrim .deep, .warm')] as HTMLElement[]; // three warm ones for the Sun (the whole view, the top, the foot), then one each for the place line, the note and the distance
+      const shade = [0, 0, 0, 0, 0, 0]; let fill = 0; // how deep each is now, and whether one world fills the view from side to side
+      const sideways = matchMedia('(min-width: 480px) and (max-width: 1000px) and (max-height: 500px)');
+      const ease = (was: number, want: number, wall: number) => { const at = was + (want - was) * (1 - Math.exp(-wall * 7)); return Math.abs(want - at) < 0.004 ? want : at; };
+      const wordsMoved = () => {
+        if (!world || document.hidden) return;
+        const gen = $('gen'), els = [$('crumbs'), gen, document.querySelector('.readout') as HTMLElement];
+        // a note of several lines has a ground of its own (see .gen.long), so no fade reaches down behind it
+        gen.classList.toggle('long', gen.querySelector('.dr-full[hidden]') !== null && (gen.querySelector('.dr')?.textContent ?? '').length > 90);
+        if (!narrow.matches || !body.classList.contains('arrived')) { world.watchWords([], () => {}); return; }
+        const seen = els.map((e) => {
+          if (!e.textContent || getComputedStyle(e).visibility === 'hidden') return new DOMRect();
+          const words = document.createRange(); words.selectNodeContents(e); // the words themselves: their box can be wider
+          return words.getBoundingClientRect();
+        });
+        // held sideways, the place line and the note share one fade, so it makes one soft shape and not a step
+        const one = sideways.matches, own = gen.classList.contains('long') || !!gen.querySelector('.dr-full:not([hidden])');
+        const both = one && !own && seen[1].width > 0;
+        seen.forEach((b, i) => {
+          if (!b.width) return;
+          for (const deep of [deeps[i + 3], i === 0 ? deeps[1] : i === 2 ? deeps[2] : null]) {
+            deep?.style.setProperty('--x', `${Math.round(i === 0 && both ? Math.max(b.right, seen[1].right) : b.right)}px`);
+            deep?.style.setProperty('--y', `${Math.round(i === 2 ? innerHeight - b.top : i === 0 && both ? seen[1].bottom : b.bottom)}px`);
+          }
+        });
+        const edge = new DOMRect(innerWidth - 24, innerHeight * 0.45, 24, innerHeight * 0.1); // the far side of the view
+        world.watchWords([...seen, edge], (cover, wall, glare) => {
+          const warm = one ? glare : 0; // sideways, the Sun's glare turns gold as it grows, deepest behind the words, instead of grey
+          const full = ease(fill, one ? Math.min(cover[0], cover[3]) * (1 - warm) : 0, wall);
+          if (full !== fill) { fill = full; for (const deep of deeps) deep.style.setProperty('--fill', full.toFixed(3)); }
+          const top = both ? Math.max(cover[0], cover[1]) : cover[0];
+          const want = [warm, top * warm, cover[2] * warm, top * (1 - warm), one || own ? 0 : cover[1], cover[2] * (1 - warm)];
+          deeps.forEach((deep, i) => {
+            const at = ease(shade[i], want[i], wall);
+            if (at !== shade[i]) deep.style.opacity = (shade[i] = at).toFixed(3);
+          });
+          if (own) gen.style.setProperty('--ground', cover[1].toFixed(3));
+        });
+      };
+      setInterval(wordsMoved, 400);
+      new MutationObserver(() => requestAnimationFrame(wordsMoved)).observe(body, { attributes: true, attributeFilter: ['class'] });
+      addEventListener('resize', wordsMoved);
       // ---- keys and help: a full page of its own, opened by ? or the Help button
       const helpEl = $('help'), helpBtn = $('help-btn');
       let helpFrom: HTMLElement | null = null;
@@ -1177,6 +1259,7 @@ import { groups } from '../lib/nav';
           list.forEach(([label, go], i) => {
             const li = document.createElement('li');
             if (i === 0 && list.length > 3) li.className = 'far';
+            if (i < list.length - 2) li.classList.add('up');
             if (go && i < list.length - 1) { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.addEventListener('click', () => { goTo(go); ($('space') as HTMLElement).focus({ preventScroll: true }); }); li.append(b); }
             else { const sp = document.createElement('span'); sp.textContent = label; if (i === list.length - 1) sp.setAttribute('aria-current', 'location'); li.append(sp); }
             ol.append(li);
@@ -1376,7 +1459,7 @@ import { groups } from '../lib/nav';
       .goto-hit:focus-visible { outline: 2px solid var(--warm); outline-offset: -2px; }
       .goto-none { margin: 8px 0 14px; font: 300 1rem/1.4 var(--serif); color: var(--soft); }
       /* keys and help: a page of its own */
-      .help { position: fixed; z-index: 70; inset: 0; overflow-y: auto; overscroll-behavior: contain; padding: calc(var(--top) + 36px) var(--gut) 48px; background: rgba(5,6,10,.97); }
+      .help { position: fixed; z-index: 70; inset: 0; overflow-y: auto; overscroll-behavior: contain; padding: calc(var(--top) + 36px) var(--gut) 48px; background: #05060a; }
       .help[hidden] { display: none; }
       .help-in { max-width: 62rem; margin: 0 auto; }
       .help-x { position: fixed; z-index: 71; top: var(--top); right: var(--gut); display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; background: var(--glass); border: 1px solid var(--line); border-radius: 999px; font: 400 .9375rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
@@ -1417,7 +1500,14 @@ import { groups } from '../lib/nav';
       .crumbs button, .crumbs span { display: inline-flex; align-items: center; min-height: 44px; padding: 0; font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--soft); background: none; border: 0; text-shadow: 0 1px 8px #000; }
       .crumbs span[aria-current] { color: var(--ink); }
       .crumbs li:last-child { flex: none; } .crumbs li:not(:last-child) { min-width: 0; } .crumbs li:not(:last-child) > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      @media (max-width: 600px) { .crumbs ol { flex-wrap: nowrap; letter-spacing: .06em; } .crumbs li.far { display: none; } .crumbs li.far + li::before { content: none; } }
+      @media (max-width: 479px), (max-width: 600px) and (min-height: 501px) { .crumbs ol { flex-wrap: nowrap; letter-spacing: .06em; } .crumbs li.far { display: none; } .crumbs li.far + li::before { content: none; } }
+      /* held sideways the words give way to the world: the last three steps of the path, or two on a small phone */
+      @media (min-width: 480px) and (max-width: 1000px) and (max-height: 500px) { .crumbs li.far { display: none; } .crumbs li.far + li::before { content: none; } }
+      @media (min-width: 480px) and (max-width: 700px) and (max-height: 500px) { .crumbs li.up { display: none; } .crumbs li.up + li::before { content: none; } }
+      @media (min-width: 480px) and (max-width: 1000px) and (max-height: 500px) { body:has(.back-chip:not(:disabled)) .crumbs li.up { display: none; } body:has(.back-chip:not(:disabled)) .crumbs li.up + li::before { content: none; } } /* Back takes the room of the others */
+      @media (min-width: 480px) and (max-width: 700px) and (max-height: 500px) { body:has(.back-chip:not(:disabled)) .crumbs li:not(:last-child) { display: none; } body:has(.back-chip:not(:disabled)) .crumbs li:last-child::before { content: none; } }
+      /* and a short note there takes two short lines, beside the world and not across it */
+      @media (min-width: 480px) and (max-width: 700px) and (max-height: 500px) { .gen:not(.long):not(:has(.dr-full:not([hidden]))) { max-width: 13.5rem !important; text-wrap: balance; } }
       .crumbs button { cursor: pointer; border-bottom: 1px solid transparent; }
       .crumbs button:hover, .crumbs button:focus-visible { color: var(--warm); }
       .crumbs button:focus-visible { outline: 2px solid var(--warm); outline-offset: 3px; }
@@ -1494,7 +1584,7 @@ import { groups } from '../lib/nav';
       .coach p { margin: 0; display: flex; align-items: center; gap: 9px; font: 300 1.0625rem/1.3 var(--serif); color: var(--ink); }
       .coach b { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--warm); color: #111; font: 600 .9375rem/24px var(--mono); text-align: center; }
       .coach button { flex: none; background: none; border: 0; color: var(--warm); font: 400 .9375rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; padding: 14px 6px; min-height: 44px; cursor: pointer; }
-      @media (max-width: 600px) { .coach { flex-direction: column; align-items: flex-start; gap: 8px; bottom: calc(var(--dock) + 112px); padding: 14px 18px; } .coach button { align-self: flex-end; padding: 4px 6px; } }
+      @media (max-width: 479px), (max-width: 600px) and (min-height: 501px) { .coach { flex-direction: column; align-items: flex-start; gap: 8px; bottom: calc(var(--dock) + 112px); padding: 14px 18px; } .coach button { align-self: flex-end; padding: 4px 6px; } }
       .deep-labels { clip-path: inset(calc(var(--top) + 100px) 52px 0 0); }
       .aim .aim-go { display: none; }
       @media (pointer: coarse) { .aim { z-index: 30; background: rgba(9,9,11,.94); left: 0; right: 0; bottom: calc(var(--dock, 0px) + 8px); top: auto; width: auto; margin: 0 var(--gut); pointer-events: auto; transform: none !important; padding: 16px 18px; } .aim i { display: none; } .aim .aim-go { display: block; margin-top: 12px; padding: 16px; min-height: 52px; border: 0; border-radius: 999px; background: var(--warm); color: #111; font: 600 .9375rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; } }
@@ -1518,7 +1608,7 @@ import { groups } from '../lib/nav';
       .readout .v { font: 200 clamp(1.8rem, 4.4vw, 3rem)/1 var(--serif); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
 
       /* ---- controls */
-      @media (max-width: 600px) { .hud { padding-bottom: calc(var(--bot) + 112px); } .readout { max-width: none; padding-bottom: 2px; margin-bottom: 0; } .readout .k, .readout .k2 { letter-spacing: .04em; } .controls { gap: 6px; } .controls .pill { padding: 15px 11px; letter-spacing: .08em; font-size: .9375rem; } .zoom button { width: 44px; } }
+      @media (max-width: 479px), (max-width: 600px) and (min-height: 501px) { .hud { padding-bottom: calc(var(--bot) + 112px); } .readout { max-width: none; padding-bottom: 2px; margin-bottom: 0; } .readout .k, .readout .k2 { letter-spacing: .04em; } .controls { gap: 6px; } .controls .pill { padding: 15px 11px; letter-spacing: .08em; font-size: .9375rem; } .zoom button { width: 44px; } }
       .controls { position: fixed; z-index: 31; right: var(--gut); bottom: var(--bot); display: flex; align-items: flex-end; gap: 10px; opacity: 0; pointer-events: none; transition: opacity .8s ease .4s; }
       body.arrived .controls { opacity: 1; pointer-events: auto; }
       .pop { position: relative; }
@@ -1526,7 +1616,7 @@ import { groups } from '../lib/nav';
       .pill:hover, .pill:focus-visible, .pill[aria-expanded="true"] { color: var(--warm); border-color: rgba(241,201,142,.6); outline: none; }
       .sheet { position: absolute; right: 0; bottom: calc(100% + 62px); width: min(22rem, calc(100vw - 2 * var(--gut))); max-height: min(66vh, 36rem); overflow-y: auto; padding: 16px 18px 8px; background: rgba(9,9,11,.96); border: 1px solid var(--line); }
       .sheet[hidden] { display: none; }
-      @media (max-width: 600px) { .sheet { position: fixed; left: var(--gut); right: var(--gut); width: auto; bottom: calc(var(--bot) + 66px); max-height: 60vh; } }
+      @media (max-width: 479px), (max-width: 600px) and (min-height: 501px) { .sheet { position: fixed; left: var(--gut); right: var(--gut); width: auto; bottom: calc(var(--bot) + 66px); max-height: 60vh; } }
       .goto-find { width: 100%; min-height: 44px; margin: 0 0 10px; padding: 10px 12px; font: 400 1rem/1.2 var(--serif); color: var(--ink); background: rgba(236,231,220,.06); border: 1px solid var(--line); border-radius: 8px; }
       .goto-find::placeholder { color: var(--faint); }
       .goto-results[hidden], .goto-list [hidden] { display: none; }
@@ -1576,9 +1666,19 @@ import { groups } from '../lib/nav';
       .tour-b .tour-go { border-color: rgba(241,201,142,.6); color: var(--warm); }
       .tour-b button:hover, .tour-b button:focus-visible { color: var(--warm); border-color: rgba(241,201,142,.6); outline: none; }
       .tour-b button:disabled { opacity: .4; }
-      @media (max-width: 600px) { .tour { bottom: calc(var(--bot) + 112px); padding: 12px 14px; } .tour-h { font-size: 1.2rem; } .tour-p { font-size: .9375rem; } .tour-b { flex-wrap: nowrap; } .tour-b button { flex: 1 1 auto; padding: 14px 8px; letter-spacing: .06em; } }
+      @media (max-width: 479px), (max-width: 600px) and (min-height: 501px) { .tour { bottom: calc(var(--bot) + 112px); padding: 12px 14px; } .tour-h { font-size: 1.2rem; } .tour-p { font-size: .9375rem; } .tour-b { flex-wrap: nowrap; } .tour-b button { flex: 1 1 auto; padding: 14px 8px; letter-spacing: .06em; } }
       .coarse-only { display: none; }
       @media (pointer: coarse) { .coarse-only { display: inline; } .fine-only { display: none; } }
+      .help-touch, .help-kh { display: none; }
+      @media (pointer: coarse) {
+        .help-touch { display: grid; }
+        .help .help-kh { display: block; margin: 40px 0 6px; padding-top: 18px; border-top: 1px solid var(--line); }
+        /* the keys, quieter: one plain list, without its own headings */
+        .help-keys { row-gap: 0; }
+        .help-keys h3 { display: none; }
+        .help-keys dt, .help-keys dd { font-size: .9375rem; color: var(--soft); }
+        .help-keys dl div { padding: 6px 0; }
+      }
 
       /* the touch pad, only while flying yourself */
       .pad { position: fixed; z-index: 12; right: var(--gut); bottom: calc(var(--bot) + 150px); width: 72px; height: 150px; border: 1px solid var(--line); border-radius: 36px; background: rgba(9,9,11,.86); display: none; flex-direction: column; align-items: center; justify-content: space-between; padding: 20px 0; touch-action: none; user-select: none; -webkit-user-select: none; }
@@ -1588,7 +1688,7 @@ import { groups } from '../lib/nav';
       @media (pointer: coarse) { body.arrived.free .pad { display: flex; } }
 
       /* ---- phone dock: four big slots along the bottom, in place of the floating pills */
-      @media (max-width: 600px) {
+      @media (max-width: 479px), (max-width: 600px) and (min-height: 501px) {
         :root { --dock: calc(56px + env(safe-area-inset-bottom, 0px)); }
         .controls { box-sizing: border-box; left: 0; right: 0; bottom: 0; gap: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: stretch; height: var(--dock); padding-bottom: env(safe-area-inset-bottom, 0px); background: rgba(7,8,13,.92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-top: 1px solid var(--line); }
         .controls .pop { display: block; min-width: 0; }
@@ -1632,7 +1732,7 @@ import { groups } from '../lib/nav';
       /* the Codex tab sits at the right edge, so on a mid-sized touch screen the pad stands clear of it */
       @media (min-width: 761px) and (max-width: 1180px) { .pad { right: calc(var(--gut) + 44px); } }
       @media (max-height: 520px) { .pad { right: calc(var(--gut) + 44px); bottom: calc(var(--bot) + 66px); height: 116px; padding: 16px 0; } }
-      @media (max-width: 600px) {
+      @media (max-width: 479px), (max-width: 600px) and (min-height: 501px) {
         .gen { top: calc(var(--top) + 210px); }
         .eta { left: var(--gut); right: var(--gut); width: auto; margin: 0; bottom: calc(var(--dock) + 10px); }
         .eta-w { min-height: 2.6em; }
@@ -1657,7 +1757,7 @@ import { groups } from '../lib/nav';
       /* what is drawn from a model, and what was measured, for wherever you are: always shown, beside the map */
       .gen .dr { display: inline-flex; align-items: center; min-height: 44px; padding: 0; background: none; border: 0; color: var(--soft); font: 400 .9375rem/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; text-align: left; cursor: pointer; pointer-events: auto; text-shadow: 0 1px 8px #000; }
       .gen .dr:hover, .gen .dr:focus-visible { color: var(--warm); }
-      @media (max-width: 600px) { .gen .dr { font: 400 .9375rem/1.2 var(--serif); letter-spacing: .01em; text-transform: none; } }
+      @media (max-width: 479px), (max-width: 600px) and (min-height: 501px) { .gen .dr { font: 400 .9375rem/1.2 var(--serif); letter-spacing: .01em; text-transform: none; } }
       .gen .dr-full { display: block; padding-bottom: 6px; pointer-events: none; }
       .gen .dr-full[hidden] { display: none; }
       .gen { position: fixed; z-index: 5; top: calc(var(--top) + 158px); left: var(--gut); right: var(--gut); max-width: min(26rem, calc(100vw - 2 * var(--gut) - 48px)); margin: 0; font: 400 .9375rem/1.45 var(--serif); font-style: normal; color: var(--ink); background: rgba(8, 8, 10, .62); border-left: 2px solid rgba(241, 201, 142, .6); padding: .4rem .7rem; text-shadow: 0 1px 8px #000; pointer-events: none; }
@@ -1682,7 +1782,7 @@ import { groups } from '../lib/nav';
        * No boxes behind text: a soft fade from the edge of the screen keeps it readable instead.
        */
       .scrim { position: fixed; z-index: 3; left: 0; right: 0; pointer-events: none; opacity: 0; transition: opacity 1s ease .4s; display: none; }
-      @media (max-width: 600px) {
+      @media (max-width: 479px), (max-width: 600px) and (min-height: 501px) {
         .scrim { display: block; }
         body.arrived .scrim { opacity: 1; }
         body.ui-hidden .scrim, body.margin-open .scrim { opacity: 0; }
@@ -1699,7 +1799,7 @@ import { groups } from '../lib/nav';
         .gen, body:has(.back-chip:not(:disabled)) .gen { top: calc(var(--top) + 156px); left: var(--gut); max-width: calc(100vw - 2 * var(--gut) - 52px); background: none; padding: .1rem 0 .1rem .7rem; }
         .gen:has(.dr) { padding-left: .7rem; border-left: 2px solid rgba(241, 201, 142, .6); }
         /* opened, a long note lies over what is below it, down to the bar at the foot, and scrolls if it is longer still; on a short screen the speed control and the readout step aside while it is open */
-        .gen:has(.dr-full:not([hidden])), body:has(.back-chip:not(:disabled)) .gen:has(.dr-full:not([hidden])) { z-index: 13; background: rgba(8, 8, 10, .96); max-height: calc(100dvh - var(--top) - 156px - 72px); overflow-y: auto; overscroll-behavior: contain; pointer-events: auto; }
+        .gen:has(.dr-full:not([hidden])), body:has(.back-chip:not(:disabled)) .gen:has(.dr-full:not([hidden])) { z-index: 13; max-width: calc(100vw - 2 * var(--gut) - 64px); background: rgba(8, 8, 10, .96); max-height: calc(100dvh - var(--top) - 156px - 72px); overflow-y: auto; overscroll-behavior: contain; pointer-events: auto; }
         body:has(.gen .dr-full:not([hidden])) .hint { visibility: hidden; }
         @media (max-height: 640px) { body:has(.gen .dr-full:not([hidden])) :is(.readout, #gears) { visibility: hidden; } }
         /* with no box behind it, the note can have bright galaxies there instead */
@@ -1729,6 +1829,7 @@ import { groups } from '../lib/nav';
       }
       /* the narrowest phones: the ribbon's names stay on one line, and the readout keeps to its column beside the pad */
       @media (max-width: 360px) {
+        .top { gap: 8px; }
         .scale button { white-space: nowrap; padding-left: 1px; padding-right: 1px; letter-spacing: 0; }
         .readout .v { font-size: 1.375rem; }
         .readout .k, .readout .k2 { letter-spacing: 0; font-size: .8125rem; }
@@ -1741,7 +1842,7 @@ import { groups } from '../lib/nav';
         @media (pointer: coarse) { body.free .hud-l { max-width: calc(100vw - 2 * var(--gut) - 66px); } }
       }
       /* the place line on a phone runs out before Back: names in it shorten rather than run under */
-      @media (max-width: 600px) {
+      @media (max-width: 479px), (max-width: 600px) and (min-height: 501px) {
         .crumbs ol { overflow: hidden; }
         .crumbs li:not(:last-child) > * { display: block; line-height: 44px; }
         /* with Back on the same line, the place line keeps its last two steps; the ribbon above already says how far out you are */
@@ -1751,6 +1852,165 @@ import { groups } from '../lib/nav';
         body:has(.back-chip:not(:disabled)) .crumbs li:nth-last-child(2) { flex: 0 100 auto; min-width: 4.5em; }
         body:has(.back-chip:not(:disabled)) .crumbs li:last-child { flex: 0 1 auto; min-width: 0; }
         body:has(.back-chip:not(:disabled)) .crumbs li:last-child > span { display: block; line-height: 44px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      }
+
+      /*
+       * ---- a phone held sideways: wide but very short. The top holds the ribbon, then one line for Back and where you are, with
+       * the note under it on the left. The foot holds the readout (or the trip card) on the left and the pills on the right, with
+       * the speed and the pad above the pills, by the right thumb. The middle stays open. Everything keeps clear of the
+       * notch, which can be at either end, and of the home bar. (The upright layout above stops where this one starts.)
+       */
+      @media (min-width: 480px) and (max-width: 1000px) and (max-height: 500px) {
+        :root {
+          --gl: max(16px, env(safe-area-inset-left, 0px)); --gr: max(16px, env(safe-area-inset-right, 0px));
+          --bot: max(12px, env(safe-area-inset-bottom, 0px)); --bar: 48px; /* the header */
+          --row: calc(var(--bar) + 54px); /* the line under the ribbon */
+          --tab: calc(max(0px, env(safe-area-inset-right, 0px)) + 52px); /* the Codex tab, and a gap */
+          --pills: 326px; --above: calc(var(--bot) + 52px); /* just above the pills */
+        }
+        .top { height: var(--bar); --hd-h: var(--bar); padding: 0 var(--gr) 0 var(--gl); }
+        .menu { top: calc(var(--bar) - 2px); right: var(--gr); max-height: calc(100dvh - var(--bar) - 8px); }
+        .minimap, .hint { display: none; }
+
+        .scrim { display: block; }
+        body.arrived .scrim { opacity: 1; }
+        body.ui-hidden .scrim, body.margin-open .scrim { opacity: 0; }
+        .scrim-t { top: 0; height: calc(var(--row) + 32px); background: linear-gradient(to bottom, rgba(7,8,13,.9) 0, rgba(7,8,13,.69) calc(var(--row) - 10px), rgba(7,8,13,.38) calc(var(--row) + 6px), rgba(7,8,13,.12) calc(var(--row) + 21px), rgba(7,8,13,0) 100%); } /* even behind the names of the scale strip, then quickly gone */
+        /* and a little more on the left, where the words are, so a bright star behind them does not get in the way */
+        .scrim::before { content: ''; position: absolute; left: 0; width: 46vw; }
+        .scrim-t::before { top: 0; height: calc(var(--row) + 100px); background: radial-gradient(ellipse farthest-side at 0 50%, rgba(7,8,13,.5) 45%, rgba(7,8,13,0) 100%); }
+        .scrim-b::before { bottom: 0; height: calc(var(--bot) + 110px); background: radial-gradient(ellipse farthest-side at 0 70%, rgba(7,8,13,.66) 50%, rgba(7,8,13,0) 100%); }
+        .scrim-b { bottom: 0; height: calc(var(--bot) + 80px); background: linear-gradient(to top, rgba(7,8,13,.7) 0, rgba(7,8,13,.4) 45%, rgba(7,8,13,0) 100%); }
+
+        .scale { top: calc(var(--bar) + 1px); left: var(--gl); right: var(--gr); width: auto; max-width: 620px; margin: 0 auto; transform: none; background: none; padding: 0; }
+        .scale button { padding-top: 10px; padding-bottom: 12px; }
+        .crumbs, body:has(.back-chip:not(:disabled)) .crumbs { top: var(--row); left: var(--gl); max-width: calc(100vw - var(--gl) - var(--tab) - 8px); }
+        body:has(.back-chip:not(:disabled)) .crumbs { left: calc(var(--gl) + 104px); max-width: calc(100vw - var(--gl) - 104px - var(--tab) - 8px); }
+        .crumbs ol { flex-wrap: nowrap; overflow: hidden; letter-spacing: .06em; }
+        .back-chip { top: var(--row); left: var(--gl); width: 94px; padding: 0 10px; letter-spacing: .06em; }
+
+        .gen, body:has(.back-chip:not(:disabled)) .gen { top: calc(var(--row) + 46px); left: var(--gl); right: auto; max-width: min(25rem, calc(50vw - var(--gl))); background: none; padding: .1rem 0 .1rem .7rem; line-height: 1.35; }
+        .gen:has(.dr) { max-width: min(25rem, calc(50vw - var(--gl))); padding-left: .7rem; border-left: 2px solid rgba(241, 201, 142, .6); }
+        .gen .dr { min-height: 44px; font: 400 .9375rem/1.3 var(--serif); letter-spacing: .01em; text-transform: none; color: var(--ink); text-shadow: 0 0 2px #000, 0 0 4px #000, 0 0 7px #000, 0 0 12px #000, 0 0 12px #000; }
+        /* opened, the note runs across to the Codex tab and down to the pills, and scrolls if it is longer still; the speed and the pad wait */
+        .gen:has(.dr-full:not([hidden])), body:has(.back-chip:not(:disabled)) .gen:has(.dr-full:not([hidden])) { z-index: 13; max-width: min(30rem, calc(100vw - var(--gl) - var(--tab) - 8px)); padding-right: .7rem; background: rgba(8, 8, 10, .96); max-height: calc(100dvh - var(--row) - 46px - var(--above)); overflow-y: auto; overscroll-behavior: contain; pointer-events: auto; }
+        body:has(.gen .dr-full:not([hidden])) :is(.readout, .gears, .pad) { visibility: hidden; }
+        /* on the shortest screens it takes the place line's room as well */
+        @media (max-height: 360px) {
+          .gen:has(.dr), body:has(.back-chip:not(:disabled)) .gen:has(.dr:not([aria-expanded='true'])) { max-width: calc(100vw - var(--gl) - var(--tab) - 72px); }
+          .gen .dr:not([aria-expanded='true']) { font-size: .875rem; line-height: 1.25; }
+          .gen:has(.dr-full:not([hidden])), body:has(.back-chip:not(:disabled)) .gen:has(.dr-full:not([hidden])) { top: var(--row); max-width: calc(100vw - var(--gl) - var(--tab) - 8px); max-height: calc(100dvh - var(--row) - var(--above)); }
+          body:has(.gen .dr-full:not([hidden])) :is(.crumbs, .back-chip) { visibility: hidden; }
+        }
+
+        .hud { padding: 0 var(--gr) var(--bot) var(--gl); }
+        body.free .hud-l, .hud-l { max-width: calc(100vw - var(--gl) - var(--gr) - var(--pills) - 10px); }
+        .readout { max-width: none; gap: .15rem; padding: 0; margin: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 0; }
+        .readout .k, .readout .k2 { font-size: .8125rem; line-height: 1.25; letter-spacing: 0; }
+        .readout .v { font-size: 1.375rem; line-height: 1.1; }
+        body .margin-tab { top: calc(var(--row) + 2px); padding: .7rem .5rem; padding-right: calc(.5rem + env(safe-area-inset-right, 0px)); }
+        /* the Codex: a drawer from the right, the full height under the header, at every sideways size */
+        html:root { --m-w: calc(min(26rem, 100vw - 8.5rem) + env(safe-area-inset-right, 0px)); }
+        body .margin { left: auto; right: 0; top: var(--bar); bottom: 0; width: var(--m-w); height: auto; box-sizing: border-box; padding-right: env(safe-area-inset-right, 0px); border-top: 0; border-left: 1px solid rgba(236, 231, 220, .2); transform: translateX(100%); }
+        body.margin-open .margin { transform: none; }
+        body.margin-open .margin-tab { transform: translateX(calc(-1 * var(--m-w))); opacity: 1; pointer-events: auto; padding-right: .5rem; }
+        body .margin-tabs { gap: 1rem; }
+        body.margin-open :is(.controls, .pad, .gears, .crumbs, .back-chip, .scale) { visibility: hidden; }
+
+        .controls { right: var(--gr); bottom: var(--bot); gap: 6px; }
+        .controls .pill { min-height: 44px; padding: 0 12px; letter-spacing: .06em; }
+        .gears { position: fixed; right: calc(var(--tab) + 68px); bottom: var(--above); margin: 0; }
+        .gear-pill { min-height: 44px; padding: 0 14px; }
+        .gear-panel { position: fixed; left: auto; right: calc(var(--tab) + 68px); bottom: calc(var(--above) + 50px); width: 17rem; padding-top: 10px; gap: 2px; }
+        .throttle .th { display: none; }
+        .throttle input:focus-visible { outline-offset: -8px; border-radius: 8px; }
+        /* a panel that is open has the place line and the note step back, so no words run under it */
+        body:has(.gear-panel:not([hidden])) .gen, body:has(.controls .sheet:not([hidden])) :is(.gen, .crumbs, .back-chip) { visibility: hidden; }
+        @media (max-height: 360px) { body:has(.gear-panel:not([hidden])) :is(.crumbs, .back-chip) { visibility: hidden; } }
+        .help { padding-left: var(--gl); padding-right: var(--gr); }
+        .help-x { right: var(--gr); }
+        body .pad { right: var(--tab); bottom: var(--above); width: 60px; height: 100px; padding: 14px 0; border-radius: 30px; }
+        .pad span { font-size: .8125rem; letter-spacing: 0; }
+
+        /* on a trip: the place line and the note give way to the card, which sits where the readout was */
+        body.tripping .crumbs, body.tripping .back-chip, body.tripping .gen { visibility: hidden; }
+        .eta { left: var(--gl); bottom: var(--bot); width: min(23rem, calc(100vw - var(--gl) - var(--gr) - var(--pills) - 12px)); margin: 0; padding: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 0; text-shadow: 0 1px 10px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.9); }
+        .eta-k { display: none; }
+        .eta b { font-size: 1.375rem; }
+        .eta-d { margin-top: 2px; font-size: .9375rem; }
+        .eta-bar { margin-top: 7px; }
+        .eta-s, .eta-w { margin-top: 5px; min-height: 0; font-size: .8125rem; line-height: 1.25; letter-spacing: 0; }
+        .eta-w { margin-top: 1px; font-size: .875rem; }
+        .eta-b { gap: 8px; margin-top: 8px; }
+        .eta button { min-height: 44px; padding: 0 6px; font-size: .8125rem; letter-spacing: .04em; background: rgba(9,9,11,.6); }
+        body.tripping .scrim-b { height: calc(var(--bot) + 190px); }
+
+        .sheet { position: fixed; left: auto; right: var(--gr); bottom: var(--above); width: min(24rem, calc(100vw - var(--gl) - var(--gr))); max-height: calc(100dvh - var(--bar) - var(--above) - 8px); }
+        /* a world you tapped: its name and Fly here on one line, in the room the readout, the speed and the pad leave while it is up */
+        .aim { bottom: var(--above); margin: 0 var(--tab) 0 var(--gl); display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 16px; padding: 10px 12px 10px 16px; }
+        .aim[hidden] { display: none; }
+        .aim .aim-go { grid-column: 2; grid-row: 1 / span 2; width: auto; min-height: 44px; margin: 0; padding: 0 26px; }
+        body.picking :is(.readout, .gears, .pad, .gen) { visibility: hidden; }
+        /* the first-visit card: its three lines in a row, and nothing else down there until it is gone */
+        .coach { left: var(--gl); right: var(--tab); bottom: var(--above); width: auto; max-width: none; transform: none; flex-flow: row wrap; gap: 6px 16px; padding: 10px 14px; }
+        .coach p { font-size: .9375rem; }
+        .coach button { min-height: 44px; margin-left: auto; padding: 0 6px; }
+        @media (min-width: 800px) { .coach { flex-wrap: nowrap; gap: 12px; padding: 8px 12px; } .coach p { gap: 7px; } .coach button { letter-spacing: .06em; white-space: nowrap; } }
+        body.coaching .hud, body.coaching .pad { opacity: 0; visibility: hidden; }
+        /* the tour: its words need the height, so the ribbon, the place line and the note wait */
+        body.touring .scale, body.touring .crumbs, body.touring .back-chip, body.touring .gen { visibility: hidden; }
+        .tour { left: var(--gl); bottom: var(--above); transform: none; width: min(30rem, calc(100vw - var(--gl) - var(--tab) - 8px)); max-height: calc(100dvh - var(--bar) - var(--above) - 8px); overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box; padding: 10px 14px; }
+        .tour-h { margin: 0 0 4px; font-size: 1.2rem; }
+        .tour-p { margin-bottom: 8px; font-size: .9375rem; line-height: 1.4; }
+        .tour-b { flex-wrap: nowrap; }
+        .tour-b button { min-height: 44px; padding: 0 12px; letter-spacing: .06em; }
+      }
+      @media (min-width: 480px) and (max-width: 640px) and (max-height: 500px) {
+        :root { --pills: 298px; }
+        .controls { gap: 4px; }
+        .controls .pill { padding: 0 9px; letter-spacing: .03em; }
+        .readout .v { font-size: 1.25rem; }
+      }
+
+      /* the deeper fades behind words with a world behind them (wordsMoved): even as far as the words reach (--x, --y), then away to nothing
+         along a smooth curve, so there is no edge to see. Upright they run the full width, like the fades they deepen;
+         sideways, where the world stands beside the words, they reach only a little way over it */
+      .warm { display: none; }
+      .deep { --out: 120px; position: absolute; left: 0; width: 100%; height: calc(var(--y, 0px) + var(--out)); opacity: 0; background: rgba(7,8,13,.66); }
+      .scrim-t .deep, .warm-t { top: 0; -webkit-mask-image: linear-gradient(to right, #000 calc(var(--x, 0px) + var(--out-x, var(--out)) * 0), rgba(0,0,0,0.92) calc(var(--x, 0px) + var(--out-x, var(--out)) * 0.12), rgba(0,0,0,0.74) calc(var(--x, 0px) + var(--out-x, var(--out)) * 0.28), rgba(0,0,0,0.5) calc(var(--x, 0px) + var(--out-x, var(--out)) * 0.45), rgba(0,0,0,0.26) calc(var(--x, 0px) + var(--out-x, var(--out)) * 0.62), rgba(0,0,0,0.08) calc(var(--x, 0px) + var(--out-x, var(--out)) * 0.82), rgba(0,0,0,0) calc(var(--x, 0px) + var(--out-x, var(--out)) * 1)), linear-gradient(to bottom, rgba(0,0,0,1) calc(var(--y, 0px) + var(--out) * 0), rgba(0,0,0,0.92) calc(var(--y, 0px) + var(--out) * 0.12), rgba(0,0,0,0.74) calc(var(--y, 0px) + var(--out) * 0.28), rgba(0,0,0,0.5) calc(var(--y, 0px) + var(--out) * 0.45), rgba(0,0,0,0.26) calc(var(--y, 0px) + var(--out) * 0.62), rgba(0,0,0,0.08) calc(var(--y, 0px) + var(--out) * 0.82), rgba(0,0,0,0) calc(var(--y, 0px) + var(--out) * 1)); mask-image: linear-gradient(to right, #000 calc(var(--x, 0px) + var(--out-x, var(--out)) * 0), rgba(0,0,0,0.92) calc(var(--x, 0px) + var(--out-x, var(--out)) * 0.12), rgba(0,0,0,0.74) calc(var(--x, 0px) + var(--out-x, var(--out)) * 0.28), rgba(0,0,0,0.5) calc(var(--x, 0px) + var(--out-x, var(--out)) * 0.45), rgba(0,0,0,0.26) calc(var(--x, 0px) + var(--out-x, var(--out)) * 0.62), rgba(0,0,0,0.08) calc(var(--x, 0px) + var(--out-x, var(--out)) * 0.82), rgba(0,0,0,0) calc(var(--x, 0px) + var(--out-x, var(--out)) * 1)), linear-gradient(to bottom, rgba(0,0,0,1) calc(var(--y, 0px) + var(--out) * 0), rgba(0,0,0,0.92) calc(var(--y, 0px) + var(--out) * 0.12), rgba(0,0,0,0.74) calc(var(--y, 0px) + var(--out) * 0.28), rgba(0,0,0,0.5) calc(var(--y, 0px) + var(--out) * 0.45), rgba(0,0,0,0.26) calc(var(--y, 0px) + var(--out) * 0.62), rgba(0,0,0,0.08) calc(var(--y, 0px) + var(--out) * 0.82), rgba(0,0,0,0) calc(var(--y, 0px) + var(--out) * 1)); -webkit-mask-composite: source-in; mask-composite: intersect; }
+      .scrim-b .deep, .warm-b { bottom: 0; -webkit-mask-image: linear-gradient(to right, #000 calc(var(--x, 0px) + var(--out-x, var(--out)) * 0), rgba(0,0,0,0.92) calc(var(--x, 0px) + var(--out-x, var(--out)) * 0.12), rgba(0,0,0,0.74) calc(var(--x, 0px) + var(--out-x, var(--out)) * 0.28), rgba(0,0,0,0.5) calc(var(--x, 0px) + var(--out-x, var(--out)) * 0.45), rgba(0,0,0,0.26) calc(var(--x, 0px) + var(--out-x, var(--out)) * 0.62), rgba(0,0,0,0.08) calc(var(--x, 0px) + var(--out-x, var(--out)) * 0.82), rgba(0,0,0,0) calc(var(--x, 0px) + var(--out-x, var(--out)) * 1)), linear-gradient(to top, rgba(0,0,0,1) calc(var(--y, 0px) + var(--out) * 0), rgba(0,0,0,0.92) calc(var(--y, 0px) + var(--out) * 0.12), rgba(0,0,0,0.74) calc(var(--y, 0px) + var(--out) * 0.28), rgba(0,0,0,0.5) calc(var(--y, 0px) + var(--out) * 0.45), rgba(0,0,0,0.26) calc(var(--y, 0px) + var(--out) * 0.62), rgba(0,0,0,0.08) calc(var(--y, 0px) + var(--out) * 0.82), rgba(0,0,0,0) calc(var(--y, 0px) + var(--out) * 1)); mask-image: linear-gradient(to right, #000 calc(var(--x, 0px) + var(--out-x, var(--out)) * 0), rgba(0,0,0,0.92) calc(var(--x, 0px) + var(--out-x, var(--out)) * 0.12), rgba(0,0,0,0.74) calc(var(--x, 0px) + var(--out-x, var(--out)) * 0.28), rgba(0,0,0,0.5) calc(var(--x, 0px) + var(--out-x, var(--out)) * 0.45), rgba(0,0,0,0.26) calc(var(--x, 0px) + var(--out-x, var(--out)) * 0.62), rgba(0,0,0,0.08) calc(var(--x, 0px) + var(--out-x, var(--out)) * 0.82), rgba(0,0,0,0) calc(var(--x, 0px) + var(--out-x, var(--out)) * 1)), linear-gradient(to top, rgba(0,0,0,1) calc(var(--y, 0px) + var(--out) * 0), rgba(0,0,0,0.92) calc(var(--y, 0px) + var(--out) * 0.12), rgba(0,0,0,0.74) calc(var(--y, 0px) + var(--out) * 0.28), rgba(0,0,0,0.5) calc(var(--y, 0px) + var(--out) * 0.45), rgba(0,0,0,0.26) calc(var(--y, 0px) + var(--out) * 0.62), rgba(0,0,0,0.08) calc(var(--y, 0px) + var(--out) * 0.82), rgba(0,0,0,0) calc(var(--y, 0px) + var(--out) * 1)); -webkit-mask-composite: source-in; mask-composite: intersect; }
+      @media (max-width: 479px), (max-width: 600px) and (min-height: 501px) { .deep { --x: 100vw !important; } }
+      @media (min-width: 480px) and (max-width: 1000px) and (max-height: 500px) {
+        /* the dark is over before the middle of the view; over a world that fills it (--fill) it thins out much more slowly, or its corner would show */
+        .deep { --near: clamp(80px, calc(54vw - var(--x, 0px)), 200px); --out: calc(var(--near) + var(--fill, 0) * 50px); --out-x: calc(var(--near) + var(--fill, 0) * max(0px, 88vw - var(--x, 0px) - var(--near))); background: rgba(7,8,13,.54); }
+        /* where the Sun is large these multiply the picture instead: its glare turns gold all over and amber behind the words, and black sky stays black */
+        .deep-labels { z-index: 1 !important; } /* the names stay out of the tint */
+        .deep.warm { display: block; position: fixed; z-index: 0; pointer-events: none; mix-blend-mode: multiply; background: rgb(150, 112, 85); }
+        .deep.warm:not(.warm-t):not(.warm-b) { inset: 0; height: auto; background: rgb(255, 208, 132); }
+        .deep.warm-t { height: 100%; -webkit-mask-image: none; mask-image: none; background: radial-gradient(ellipse 104vw 105vh at 0 calc(var(--y, 0px) * .8), rgb(156, 110, 66) calc(var(--x, 0px) - 2vw), rgb(214, 164, 104) calc(var(--x, 0px) + 10vw), rgb(255, 232, 190) calc(var(--x, 0px) + 25vw), #fff 100%); }
+        body:not(.arrived) .warm, body.ui-hidden .warm, body.margin-open .warm { visibility: hidden; }
+      }
+      /* a closed note of several lines keeps a solid ground, as the opened one has: it comes and goes with the world behind it */
+      @media (max-width: 479px), (max-width: 600px) and (min-height: 501px), (min-width: 480px) and (max-width: 1000px) and (max-height: 500px) {
+        .gen.long, body:has(.back-chip:not(:disabled)) .gen.long { background: rgba(8, 8, 10, calc(.9 * var(--ground, 0))); box-shadow: 0 0 0 3px rgba(8, 8, 10, calc(.9 * var(--ground, 0))); padding-right: .7rem; }
+      }
+      /* sideways that ground has no edges: it melts into the picture */
+      @media (min-width: 480px) and (max-width: 1000px) and (max-height: 500px) {
+        .gen.long, body:has(.back-chip:not(:disabled)) .gen.long { background: none; box-shadow: none; border-left-color: transparent; }
+        .gen.long::before { content: ''; position: absolute; z-index: -1; inset: -12px -14px -12px -40px; background: rgba(8, 8, 10, calc(.86 * var(--ground, 0))); filter: blur(12px); pointer-events: none; }
+        .gen.long::after { content: ''; position: absolute; left: -2px; top: 0; bottom: 0; width: 2px; background: rgba(241, 201, 142, .6); }
+      }
+      /* and where there is the height for it, it is narrow enough to stay beside what you came to see */
+      @media (min-width: 480px) and (max-width: 1000px) and (min-height: 361px) and (max-height: 500px) { .gen.long, body:has(.back-chip:not(:disabled)) .gen.long { max-width: max(15rem, calc(43vw - var(--gl))); } }
+      /* Help, where the page is too narrow to have Close beside the text: the title stays at the top with it, on its own ground, and the text scrolls away under that */
+      @media (max-width: 1240px) {
+        .help { --hl: var(--gut); --hr: var(--gut); padding-top: 0; }
+        .help h2 { position: sticky; top: 0; z-index: 1; margin: 0 calc(-1 * var(--hr)) 8px calc(-1 * var(--hl)); padding: var(--top) calc(var(--hr) + 124px) 8px var(--hl); font-size: clamp(1.5rem, 5vw, 2rem); line-height: 48px; white-space: nowrap; background: #05060a; border-bottom: 1px solid var(--line); }
+      }
+      @media (min-width: 480px) and (max-width: 1000px) and (max-height: 500px) {
+        .help { --hl: var(--gl); --hr: var(--gr); }
+        .help h2 { padding-top: 6px; padding-bottom: 6px; line-height: 44px; }
+        .help-x { top: 6px; min-height: 44px; }
       }
 
       @media (prefers-reduced-motion: reduce) {

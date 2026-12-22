@@ -10,6 +10,9 @@ import { add, clamp, cross, dot, len, norm, scale, slerp, smooth, sub, type V3 }
  * - cruise: going from one focus to another. The view slides and zooms like a map (out a little, across,
  *   back in), keeping the direction it looks in, so almost nothing turns. Short: two to five seconds.
  * - free: flying yourself, for skimming the ground. W A S D, E and Q. Esc goes back to orbit.
+ *   A pinch works here too, as on a map: spread your fingers to halve the distance to what you are looking at,
+ *   close them to double it. A share of the distance, never a speed, so it is gentle near the ground and
+ *   can never reach the surface. During a trip a pinch does nothing: the trip has the camera.
  *
  * Anything that would turn the view suddenly (leaving free flight, say) is blended over half a second.
  *
@@ -110,7 +113,7 @@ export function createFlight(canvas: HTMLElement) {
   const typing = (e: Event) => !!(e.target as HTMLElement)?.closest?.('input, textarea, select, [contenteditable]');
   // a key that is still "held" when its keyup never came would fly you on for ever, so every way a keyup can go missing lets go of all keys:
   // the window losing focus or being hidden, a right-click menu, a shortcut chord (macOS sends no keyup for any key while Cmd is down), and the page being put away
-  const letGo = () => { keys.clear(); pointers.clear(); pinch0 = 0; pad = 0; };
+  const letGo = () => { keys.clear(); pointers.clear(); pinch0 = 0; resting = null; pad = 0; };
   const modifier = (c: string) => c === 'MetaLeft' || c === 'MetaRight' || c === 'OSLeft' || c === 'OSRight' || c === 'ControlLeft' || c === 'ControlRight' || c === 'AltLeft' || c === 'AltRight';
   addEventListener('keydown', (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey || modifier(e.code)) { letGo(); return; }
@@ -128,36 +131,61 @@ export function createFlight(canvas: HTMLElement) {
 
   let look = { dx: 0, dy: 0 };
   let zoomBy = 1; // multiplied into the goal distance on the next step
-  const pointers = new Map<number, { x: number; y: number; x0: number; y0: number; t0: number }>();
+  const pointers = new Map<number, { x: number; y: number; x0: number; y0: number; t0: number; /** has been part of a pinch: lifting it is not a tap */ pinched?: boolean; /** began on a name, which has its own tap */ onName?: boolean }>();
   let pinch0 = 0;
+  /** the finger left down after a pinch turns nothing until it has clearly set off on a drag of its own */
+  let resting: { x: number; y: number } | null = null;
+  /** what is left to do of a pinch in free flight, as the logarithm of how many times nearer (below 0) or further */
+  let pinchLeft = 0;
   let onTap: ((x: number, y: number) => void) | null = null;
-  canvas.addEventListener('pointerdown', (e) => {
-    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t0: performance.now() });
-    canvas.setPointerCapture(e.pointerId);
+  const down = (e: PointerEvent, onName = false) => {
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t0: performance.now(), onName });
+    // a finger on a name stays the name's until it moves, so a tap there still flies you to it
+    if (!onName) canvas.setPointerCapture(e.pointerId);
     spin = { az: 0, el: 0 };
-    if (pointers.size === 2) { const [a, b] = [...pointers.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); }
-  });
-  canvas.addEventListener('pointermove', (e) => {
+    if (pointers.size >= 2) {
+      const [a, b] = [...pointers.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); resting = null;
+      for (const [id, p] of pointers) { p.pinched = true; if (p.onName) hold(id); }
+    }
+  };
+  const hold = (id: number) => { try { canvas.setPointerCapture(id); } catch { /* it has just been lifted */ } };
+  const move = (e: PointerEvent) => {
     const p = pointers.get(e.pointerId);
     if (!p) return;
-    if (pointers.size === 1) { look.dx += e.clientX - p.x; look.dy += e.clientY - p.y; }
+    if (p.onName && !canvas.hasPointerCapture(e.pointerId)) {
+      if (Math.hypot(e.clientX - p.x0, e.clientY - p.y0) < 6) return;
+      hold(e.pointerId); p.x = e.clientX; p.y = e.clientY;
+    }
+    if (pointers.size === 1) {
+      if (resting) { if (Math.hypot(e.clientX - resting.x, e.clientY - resting.y) > 12) resting = null; }
+      else { look.dx += e.clientX - p.x; look.dy += e.clientY - p.y; }
+    }
     p.x = e.clientX; p.y = e.clientY;
-    if (pointers.size === 2) {
+    if (pointers.size >= 2) {
       const [a, b] = [...pointers.values()];
       const d = Math.hypot(a.x - b.x, a.y - b.y);
-      if (pinch0 > 0 && d > 0) zoomBy *= pinch0 / d;
+      if (pinch0 > 0 && d > 0) {
+        // two fingertips almost touching: a pixel there would be a leap, so the gap counts as at least 40 pixels
+        const by = Math.max(40, pinch0) / Math.max(40, d);
+        if (mode === 'orbit') zoomBy *= by;
+        else if (mode === 'free') pinchLeft = clamp(pinchLeft + Math.log(by), -3, 3);
+      }
       pinch0 = d;
     }
-  });
+  };
   const end = (e: PointerEvent) => {
     const p = pointers.get(e.pointerId);
     if (!p) return;
     const was = pointers.size;
     pointers.delete(e.pointerId);
     // a tap: barely moved, quickly, with one finger
-    if (was === 1 && e.type === 'pointerup' && Math.hypot(e.clientX - p.x0, e.clientY - p.y0) < 6 && performance.now() - p.t0 < 450) onTap?.(e.clientX, e.clientY);
-    pinch0 = 0;
+    if (was === 1 && !p.pinched && !p.onName && e.type === 'pointerup' && Math.hypot(e.clientX - p.x0, e.clientY - p.y0) < 6 && performance.now() - p.t0 < 450) onTap?.(e.clientX, e.clientY);
+    const [a, b] = [...pointers.values()];
+    pinch0 = b ? Math.hypot(a.x - b.x, a.y - b.y) : 0;
+    resting = p.pinched && a && !b ? { x: a.x, y: a.y } : null;
   };
+  canvas.addEventListener('pointerdown', (e) => down(e));
+  canvas.addEventListener('pointermove', move);
   canvas.addEventListener('pointerup', end);
   canvas.addEventListener('pointercancel', end);
   canvas.addEventListener('lostpointercapture', end); // a finger or button released where no pointerup reaches us
@@ -224,6 +252,24 @@ export function createFlight(canvas: HTMLElement) {
   const MAX_DIST = 1e28;
 
   const ease = (u: number) => (u < 0.5 ? 4 * u ** 3 : 1 - Math.pow(-2 * u + 2, 3) / 2);
+
+  /** as far out as a pinch takes you, metres from the Sun: a little past the view of the whole sphere of the oldest light */
+  const PINCH_OUT = 2e27;
+  const low = (alt: number, radius: number) => alt < radius * 0.05;
+  /** what a pinch in free flight closes in on, and how far off it is: the surface in the middle of the view; failing that, the place you came to, if it is still near the middle; failing that, straight ahead, by your height */
+  function pinchTo(ahead: ((d: V3) => number) | undefined, radius: number, alt: number, up: V3): { way: V3; far: number } {
+    const f = fwd(), high = Math.max(alt, 2);
+    // over the ground: down the line of sight to it, but where that runs off towards the horizon, no more than a few times your height at once
+    if (low(alt, radius)) return { way: f, far: high / Math.max(-dot(f, up), 1 / 6) };
+    const hit = ahead ? ahead(f) : Infinity;
+    if (hit > 0 && hit < Infinity) return { way: f, far: hit };
+    const to = sub(focus.centre(), pos), d = len(to);
+    if (d > focus.radius && d > 0) {
+      const wide = Math.max(THREE.MathUtils.degToRad(15), 1.4 * Math.asin(Math.min(1, focus.radius / d)));
+      if (dot(f, to) / d > Math.cos(Math.min(wide, 1.2))) return { way: scale(to, 1 / d), far: d - focus.radius };
+    }
+    return { way: f, far: high };
+  }
 
   /** where the camera is during a cruise */
   function cruiseAt(u: number): { c: V3; d: number; dir: V3 } {
@@ -418,6 +464,22 @@ export function createFlight(canvas: HTMLElement) {
       if (!pushing && !calming && len(vel) < Math.max(0.05, 1e-4 * h)) { vel[0] = vel[1] = vel[2] = 0; }
       pos[0] += vel[0] * dt; pos[1] += vel[1] * dt; pos[2] += vel[2] * dt;
 
+      // a pinch: a share of the way to what you are looking at, eased like the zoom in orbit
+      if (pinchLeft && !calming) {
+        const go = Math.abs(pinchLeft) < 1e-3 ? pinchLeft : pinchLeft * (1 - Math.exp(-wall * (reduced ? 14 : 9)));
+        pinchLeft -= go;
+        const { way, far } = pinchTo(near.ahead, near.radius, alt, upLocal);
+        let by = far * (1 - Math.exp(go)); // metres towards it, or away if below 0
+        const d = by < 0 ? scale(way, -1) : way;
+        // never into whatever is in the way, in front or behind, and never more than most of the way down to the ground
+        // (low down the ground itself is the guard: `ahead` knows only the smooth body, and its hills and plains lie above and below that)
+        by = Math.min(Math.abs(by), low(alt, near.radius) || !roomAhead ? Infinity : 0.9 * roomAhead(d));
+        const sink = -dot(d, norm(sub(pos, near.centre)));
+        if (sink > 0) by = Math.min(by, 0.9 * Math.max(0, alt - floorGap) / sink);
+        const to = add(pos, scale(d, by));
+        if (len(to) < PINCH_OUT || len(to) < len(pos)) { pos[0] = to[0]; pos[1] = to[1]; pos[2] = to[2]; } else pinchLeft = 0;
+      }
+
       // never below the ground
       const rel2 = sub(pos, near.centre);
       const up2 = norm(rel2);
@@ -454,12 +516,14 @@ export function createFlight(canvas: HTMLElement) {
           const ang = Math.atan2(dot(cross(r, wr), fw), dot(r, wr));
           const calmFor = clamp((performance.now() - lastLookAt - 500) / 600, 0, 1); // eases in over 0.6 s
           const maxStep = THREE.MathUtils.degToRad(8) * calmFor * calmFor * dt;
-          rotate(fw, clamp(ang, -maxStep, maxStep) * ground);
+          rotate(fw, clamp(ang, -maxStep, maxStep) * ground * smooth(0.15, 0.6, len(want2))); // looking down there is no horizon to level, and turning the map under you would only confuse
         }
       }
     } else {
       vel[0] = vel[1] = vel[2] = 0;
       coasting = false;
+      pinchLeft = 0;
+      if (mode === 'cruise') zoomBy = 1; // nothing pinched or scrolled on the way is saved up for the arrival
     }
 
     // soften any jump of view left by a change of mode
@@ -510,6 +574,11 @@ export function createFlight(canvas: HTMLElement) {
     setGear,
     onGear(cb: (g: number) => void) { onGear = cb; },
     onPadFree(cb: () => void) { onPadFree = cb; },
+    /** the names lie over the view: a drag or a pinch that begins on one works as it does beside it */
+    dragFrom(el: HTMLElement) {
+      el.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') down(e, true); });
+      el.addEventListener('pointermove', move); el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+    },
     onWheelIn(cb: (x: number, y: number, amount: number) => void) { onWheelIn = cb; },
     get focus() { return focus; },
     /** where a trip in progress is going, or the focus */
