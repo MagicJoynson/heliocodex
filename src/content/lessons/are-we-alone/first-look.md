@@ -4,6 +4,19 @@ sources:
   - { label: "NASA, Enceladus", url: "https://science.nasa.gov/saturn/moons/enceladus/" }
   - { label: "NASA, Ceres facts", url: "https://science.nasa.gov/dwarf-planets/ceres/facts/" }
   - { label: "NASA, Mars facts", url: "https://science.nasa.gov/mars/facts/" }
+questions:
+  - kind: recall
+    q: "On how many worlds is life known?"
+    a: "Exactly one, the Earth."
+    why: "No sign of life has been confirmed anywhere else."
+  - kind: apply
+    q: "A probe is sent to a moon with a hidden ocean that sprays water into space. Why is that a good target?"
+    a: "The spray can be sampled by a spacecraft flying through it, so the ocean can be tested without landing."
+    why: "Cassini did this at Enceladus and found water vapour and ice."
+  - kind: mistake
+    q: "Has the search shown that we are alone?"
+    a: "No. We have barely started: what we have searched is like a bathtub of water against all the Earth’s oceans."
+    why: "The honest answer today is that nobody knows."
 ---
 Is there life anywhere else? It is one of the oldest questions people have asked, and the honest answer today is that nobody knows.
 

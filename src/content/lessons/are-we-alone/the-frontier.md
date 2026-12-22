@@ -15,6 +15,19 @@ sources:
   - { label: "Price and others 2020, the Breakthrough Listen search of 1,327 nearby stars", url: "https://arxiv.org/abs/1906.07750" }
   - { label: "Sheikh and others 2021, analysis of the Breakthrough Listen signal blc1", url: "https://arxiv.org/abs/2111.06350" }
 lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "What are the three piles that everything written about life elsewhere falls into?"
+    a: "Things measured, claims made and then disputed, and guesses."
+    why: "No life has been found anywhere but the Earth."
+  - kind: apply
+    q: "Webb finds methane and carbon dioxide in the air of K2-18 b. Does that show life?"
+    a: "No. Neither gas needs life to exist."
+    why: "The detections were methane at 5 sigma and carbon dioxide at 3 sigma."
+  - kind: mistake
+    q: "Does Kepler’s count of habitable-zone planets tell us how many have water or air?"
+    a: "No. Those planets get the right starlight, but water, air or life has not been measured for any of them."
+    why: "The errors are large because few such planets were found."
 ---
 **Three piles.** No life has been found anywhere but the Earth. Everything written on the subject falls into one of three piles: things that have been measured, claims that were made and then disputed, and guesses. This level keeps the three apart, and each heading says which pile it is.
 

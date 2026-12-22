@@ -6,6 +6,19 @@ sources:
   - { label: "NASA, Enceladus", url: "https://science.nasa.gov/saturn/moons/enceladus/" }
   - { label: "NASA, Titan facts", url: "https://science.nasa.gov/saturn/moons/titan/facts/" }
   - { label: "NASA, Dragonfly", url: "https://science.nasa.gov/mission/dragonfly/" }
+questions:
+  - kind: recall
+    q: "Which of the four places lies in the band where sunshine could keep water liquid?"
+    a: "Only Mars."
+    why: "The others are far out in the cold, and their water is kept liquid by heat from inside."
+  - kind: apply
+    q: "A moon far from the Sun is found to have a liquid ocean. Where is its heat likely to come from?"
+    a: "From inside the moon, not from sunshine."
+    why: "The oceans of Europa, Enceladus and Titan are kept liquid by internal heat."
+  - kind: mistake
+    q: "Is Enceladus the only moon thought to hide an ocean?"
+    a: "No. A handful of worlds are thought to hide oceans, but Enceladus throws its ocean out where a spacecraft can sample it."
+    why: "Jets of ice and vapour spray into space."
 ---
 The search began on Mars. In 1976 two American spacecraft called Viking landed there, each carrying three experiments built to find living microbes in the soil. The soil did something odd and unexpected when it was fed and watered, but it was chemistry. Neither lander found a clear sign of life. For years afterwards the search turned to an easier question: was Mars ever a place where life could have lived?
 

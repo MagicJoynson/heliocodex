@@ -6,6 +6,19 @@ sources:
   - { label: "ESA, Tiny animals survive exposure to space", url: "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Research/Tiny_animals_survive_exposure_to_space" }
   - { label: "Takai and others, Cell proliferation at 122°C and isotopically heavy CH4 production by a hyperthermophilic methanogen under high-pressure cultivation (PNAS, 2008)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2490668" }
   - { label: "NASA, Can we find life?", url: "https://science.nasa.gov/exoplanets/can-we-find-life/" }
+questions:
+  - kind: recall
+    q: "What are the three things life on Earth needs?"
+    a: "Liquid water, the right ingredients, and a supply of energy."
+    why: "The ingredients are six common elements, carbon, hydrogen, nitrogen, oxygen, phosphorus and sulphur."
+  - kind: apply
+    q: "A moon has a sunless sea under ice and warm cracks on its floor. Could that suit life?"
+    a: "Yes, it might, since vent communities on Earth live on chemical energy with no sunlight."
+    why: "The Galápagos vents were found in 1977."
+  - kind: mistake
+    q: "Can water bears survive in space with no water at all?"
+    a: "They survive dried out, but they cannot grow until water returns."
+    why: "None of these creatures can do without liquid water."
 ---
 Everything known about life comes from one place. This is it. Nobody has yet found a living thing, or the trace of one, anywhere else. So to guess where else life might be, the only thing to do is to ask what life here cannot do without, and then go looking for worlds that have it.
 

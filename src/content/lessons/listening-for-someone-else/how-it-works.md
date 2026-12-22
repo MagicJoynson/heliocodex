@@ -12,6 +12,19 @@ sources:
   - { label: "Los Alamos National Laboratory (E. M. Jones), Where is everybody? An account of Fermi's question (LA-10311-MS)", url: "https://www.osti.gov/biblio/5746675" }
   - { label: "ESA/Hubble, Hubble image of globular cluster M13 (opo0840a)", url: "https://esahubble.org/images/opo0840a/" }
 lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "How many dots made up the Arecibo message, and how was it laid out?"
+    a: "1,679, set out in 73 rows of 23."
+    why: "1,679 is 23 times 73, and only one of the two ways of setting it out makes sense."
+  - kind: apply
+    q: "The Big Ear telescope could not turn. How long would a steady source stay in its view?"
+    a: "Only as long as the Earth’s rotation carried the source across it, about 72 seconds."
+    why: "It watched whatever the rotation carried past."
+  - kind: mistake
+    q: "Is the “6EQUJ5” printout a message in letters?"
+    a: "No. Each character is a signal strength, from 1 to 9 and then A for 10, B for 11 and so on."
+    why: "The six characters rise and fall as a steady source drifts across the view."
 ---
 **The first search.** Drake's search was called Project Ozma. It used the 85-foot (26 metre) dish at Green Bank in West Virginia, from April to July 1960. The two stars were Tau Ceti and Epsilon Eridani, each about 11 light years away. He tuned to 1,420 megahertz, the natural radio note of hydrogen, on the reasoning that any astronomer anywhere would know it. Apart from one false alarm, probably from an aircraft's radar, there was only static.
 

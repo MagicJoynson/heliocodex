@@ -11,6 +11,19 @@ sources:
   - { label: "NASA, Mementos of Earth (PIA17035)", url: "https://science.nasa.gov/photojournal/mementos-of-earth" }
   - { label: "Los Alamos National Laboratory (E. M. Jones), Where is everybody? An account of Fermi's question (LA-10311-MS)", url: "https://www.osti.gov/biblio/5746675" }
   - { label: "ESA/Hubble, Hubble image of globular cluster M13 (opo0840a)", url: "https://esahubble.org/images/opo0840a/" }
+questions:
+  - kind: recall
+    q: "Why did Cocconi and Morrison suggest listening at 1420 megahertz?"
+    a: "It is the pitch hydrogen gives off naturally, so anyone trying to be heard might use it."
+    why: "Hydrogen is the commonest gas in the universe."
+  - kind: apply
+    q: "A signal rose and fell over 72 seconds as the Earth turned. What does that shape show?"
+    a: "It is just what a steady source in the sky would give as the telescope swept past it."
+    why: "The signal of 15 August 1977 had that shape, but it was never heard again."
+  - kind: mistake
+    q: "Does silence so far show that nobody is out there?"
+    a: "No. Strong radio signals have left the Earth for only about a hundred years, so they have reached only stars within about a hundred light years."
+    why: "The galaxy is a thousand times wider."
 ---
 Where to listen was worked out first. In 1959 two physicists at Cornell, Philip Morrison and Giuseppe Cocconi, suggested that anyone trying to be heard might use the pitch that hydrogen gives off naturally, 1420 megahertz, since hydrogen is the commonest element in the universe and any clever species would know it. Then in the spring of 1960 a young astronomer called Frank Drake pointed a radio dish 26 metres wide at two nearby stars, Tau Ceti and Epsilon Eridani, each about 11 light years away, and listened. The search was named Project Ozma, after the land of Oz, a place very far away and populated by strange beings. He was not listening for words. He was looking for one thing nature does not make: a radio signal squeezed into a single sharp note. Stars and gas clouds hiss across a wide band. A transmitter sings on one pitch. For six hours a day, for three months, Drake heard only hiss.
 

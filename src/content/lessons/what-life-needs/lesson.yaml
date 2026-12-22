@@ -4,6 +4,14 @@ order: 2
 summary: "Life on Earth needs liquid water, a few common elements and a supply of energy. Given those, it turns up in boiling springs and on the dark sea floor."
 scene: "Real photographs of the Earth, of a hot vent on the sea floor, of a spring coloured by heat-loving microbes and of a water bear under a microscope, with drawings of the three things life needs and of how hot it can live."
 view: { target: earth }
+guess:
+  question: "Which of these does every known living thing on Earth need?"
+  options:
+    - { label: "Sunlight" }
+    - { label: "Liquid water" }
+    - { label: "Oxygen to breathe" }
+  answer: 1
+  reveal: "Liquid water. Vent microbes live without sunlight, and many microbes live without oxygen."
 terms: [habitable-zone, biosignature, subsurface-ocean, atmosphere, kelvin]
 needs: [are-we-alone]
 next: [the-habitable-zone, ocean-moons]

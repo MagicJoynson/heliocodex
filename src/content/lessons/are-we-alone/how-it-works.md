@@ -7,6 +7,19 @@ sources:
   - { label: "NASA, Dragonfly", url: "https://science.nasa.gov/mission/dragonfly/" }
   - { label: "SETI Institute, SETI 101", url: "https://www.seti.org/research/seti-101/" }
 lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "What three things guide the search for life?"
+    a: "Liquid water, a supply of energy and the right chemical ingredients, carbon above all."
+    why: "Where all three are found together, a place is called habitable."
+  - kind: apply
+    q: "A probe finds a moon with water, energy and carbon compounds. Has it found life?"
+    a: "No. It has found a place that could support life, which is all those missions are designed to show."
+    why: "None of the missions is designed to find life outright."
+  - kind: mistake
+    q: "Is a gas such as phosphine on Venus proof of life?"
+    a: "No. The claim of 2020 was disputed, and a claim needs a real measurement that others repeat and no non-living cause."
+    why: "A claim of life elsewhere has to pass several tests."
 ---
 This lesson has more open questions than any other on the site. It sets out what is known, what is being done, and how to judge the claims that appear in the news.
 

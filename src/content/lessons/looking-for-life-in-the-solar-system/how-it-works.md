@@ -7,6 +7,19 @@ sources:
   - { label: "NASA, Titan facts", url: "https://science.nasa.gov/saturn/moons/titan/facts/" }
   - { label: "NASA, Dragonfly", url: "https://science.nasa.gov/mission/dragonfly/" }
 lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "What did Viking’s soil experiment give off when fed a liquid food?"
+    a: "Gas, as microbes would, but the other instrument found no carbon compounds."
+    why: "NASA’s summary is that the results did not show life."
+  - kind: apply
+    q: "Grains of silica of a tiny size are found in the jets of Enceladus. What do they show?"
+    a: "Liquid water touched rock hotter than about 90 °C, so its sea floor must have hot vents."
+    why: "Grains of that size form only where liquid water touches hot rock."
+  - kind: mistake
+    q: "Would one measurement of a gas be enough to prove life on another world?"
+    a: "No. A convincing discovery would need several independent signs that agree, with every lifeless explanation ruled out."
+    why: "No single measurement will settle it."
 ---
 **The four places.**
 
