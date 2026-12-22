@@ -22,6 +22,19 @@ sources:
   - { label: "Okun, Selivanov and Telegdi, On the interpretation of the redshift in a static gravitational field (Am. J. Phys. 68, 115; arXiv:physics/9907017)", url: "https://arxiv.org/abs/physics/9907017" }
   - { label: "Pound and Rebka, Apparent weight of photons (Physical Review Letters 4, 337, 1960)", url: "https://doi.org/10.1103/PhysRevLett.4.337" }
 lastChecked: 2026-11-12
+questions:
+  - kind: recall
+    q: "What was Doppler’s mistake about star colours?"
+    a: "He thought stars looked red or blue because of how they were moving."
+    why: "Stars move far too slowly for that, and their colours come from their temperatures."
+  - kind: apply
+    q: "A catalogue lists a galaxy at z = 14 with a speed of 14 times the speed of light. Is it really moving that fast through space?"
+    a: "No. Redshift at that size measures the stretching of space, not a speed through it."
+    why: "Reading a large z as faster than light is a mistake, because the waves were stretched as space grew."
+  - kind: mistake
+    q: "Is a z of 1 a stretch of one times, so the waves are the same length?"
+    a: "No. A z of 1 means every wave is twice as long."
+    why: "Add 1 to z and you have the stretch."
 ---
 **Trumpets on a train.** Doppler was a mathematician working in Prague, and he had no proof. It came from the Netherlands in 1845, from a young scientist called Christophorus Buys Ballot. He put trumpeters on an open railway wagon on the line out of Utrecht and had them hold one steady note while the engine pulled them past listeners standing by the track. A first try in February was ruined by hail and snow. In June it worked: the note was heard about half a tone higher as the train came on and about half a tone lower as it went away, according to an account in *Physics Today*.
 

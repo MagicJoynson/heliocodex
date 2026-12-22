@@ -12,6 +12,19 @@ sources:
   - { label: "NASA, A Brief History of the Discovery of Cosmic Gamma-Ray Bursts", url: "https://science.nasa.gov/apod/a-brief-history-of-the-discovery-of-cosmic-gamma-ray-bursts" }
   - { label: "NASA, Gamma-ray Bursts: Harvesting Knowledge From the Universe's Most Powerful Explosions", url: "https://science.nasa.gov/universe/gamma-ray-bursts-harvesting-knowledge-from-the-universes-most-powerful-explosions/" }
 lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "What did Herschel find in 1800 by putting thermometers across a spread-out sunbeam?"
+    a: "The one beyond the red warmed up most, which showed that infrared exists."
+    why: "He had put it where there seemed to be no light at all."
+  - kind: apply
+    q: "A gas cloud is at about 10 million degrees. Which kind of telescope would show it?"
+    a: "An X-ray telescope."
+    why: "The hotter a thing is, the shorter the waves it mostly gives out, and gas at millions of degrees glows in X-rays."
+  - kind: mistake
+    q: "Is infrared the same thing as heat?"
+    a: "No. Infrared is light, and anything that takes it in warms up."
+    why: "So does anything that takes in visible light, and heat can also travel in ways that have nothing to do with light."
 ---
 **One thing, many sizes.** Light is a wave, a ripple in electric and magnetic fields, and it travels through empty space at 299,792 km a second. What differs from one kind of light to another is the wavelength, the distance from one crest to the next. Shorter waves carry more energy.
 

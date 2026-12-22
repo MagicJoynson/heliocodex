@@ -1,6 +1,19 @@
 ---
 sources:
   - { label: "NASA, Tour of the electromagnetic spectrum", url: "https://science.nasa.gov/ems/" }
+questions:
+  - kind: recall
+    q: "What is the only difference between radio waves, visible light and X-rays?"
+    a: "The size of the wave."
+    why: "They are all light and travel at the same speed, from waves as long as a football pitch to waves as small as atoms."
+  - kind: apply
+    q: "A cloud of dust hides the young stars inside it from ordinary telescopes. What kind of light might reveal them?"
+    a: "Infrared."
+    why: "Infrared passes through dust, as the Webb picture of the same clouds shows."
+  - kind: mistake
+    q: "Are the colours in a picture taken in X-rays the true colours?"
+    a: "No. Those kinds of light have no colour, so someone chooses colours to stand for them."
+    why: "A careful caption says that the colours were chosen."
 ---
 A rainbow shows every colour your eyes can see, from red on one side to violet on the other.
 

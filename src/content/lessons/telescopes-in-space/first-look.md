@@ -19,6 +19,19 @@ sources:
   - { label: "NASA, Primary Mirror for NASA's Roman Space Telescope Completed", url: "https://www.nasa.gov/missions/roman-space-telescope/primary-mirror-for-nasas-roman-space-telescope-completed" }
   - { label: "ESA/Hubble, M100 before and after the first servicing mission", url: "https://esahubble.org/images/opo9401a/" }
   - { label: "ESA/Webb, Webb's first deep field", url: "https://esawebb.org/images/weic2209a/" }
+questions:
+  - kind: recall
+    q: "Why is Webb’s mirror made of 18 six-sided pieces?"
+    a: "It is 6.5 metres across, too wide for any rocket, so the pieces were folded for launch and opened in space."
+    why: "Each piece is coated in a film of real gold, which reflects infrared light well."
+  - kind: apply
+    q: "You want to study X-rays from a distant black hole. Why not use the biggest telescope on a mountain top?"
+    a: "The air stops X-rays before they reach the ground, so the telescope has to be in space."
+    why: "The air blocks gamma rays, X-rays, most ultraviolet and most infrared."
+  - kind: mistake
+    q: "Is Hubble far out in space, close to the stars?"
+    a: "No. It is a little under 500 km up, going round the Earth once every 95 minutes."
+    why: "It is in orbit to be above the air, not to be nearer to anything."
 ---
 Why would anyone put a telescope in space, where nobody can reach it to mend it? Because of the air. The air that keeps you alive is a poor window. It stops most kinds of light from ever reaching the ground: gamma rays, X-rays, most ultraviolet and most infrared. What does get through is shaken about on the way down, which is why stars twinkle. A telescope above the air sees every kind of light, and sees it steady.
 

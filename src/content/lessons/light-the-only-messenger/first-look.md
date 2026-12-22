@@ -3,6 +3,19 @@ sources:
   - { label: "NASA, tour of the electromagnetic spectrum", url: "https://science.nasa.gov/ems/" }
   - { label: "NASA, the Andromeda Galaxy", url: "https://science.nasa.gov/universe/galaxies/andromeda-galaxy/" }
   - { label: "NASA NSSDC Jupiter fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html" }
+questions:
+  - kind: recall
+    q: "About how old is the light of the Andromeda Galaxy that you see on a dark night?"
+    a: "About 2.5 million years old."
+    why: "Light takes about 2.5 million years to cross the gap, so it set out before there were any people."
+  - kind: apply
+    q: "A telescope shows Jupiter on a night when it is at its furthest from the Earth. Is the picture a few seconds old, or closer to an hour?"
+    a: "Closer to an hour, about 54 minutes."
+    why: "Jupiter’s light takes between 33 and 54 minutes to arrive, depending on where it and the Earth are in their orbits."
+  - kind: mistake
+    q: "Are the stars you can see without a telescope probably dead already?"
+    a: "No. Almost certainly every one is still shining."
+    why: "Nearly all are within a few thousand light years, and a delay of a few thousand years is a tiny part of a star’s life of millions or billions of years."
 ---
 Nobody has touched a star. Apart from a few rocks and some dust brought back from very nearby, everything we know about space came to us as light, and had to be read from it.
 

@@ -32,6 +32,19 @@ sources:
   - { label: "ESA/Hubble, M100 before and after the first servicing mission", url: "https://esahubble.org/images/opo9401a/" }
   - { label: "ESA/Webb, Webb's first deep field", url: "https://esawebb.org/images/weic2209a/" }
 lastChecked: 2026-11-12
+questions:
+  - kind: recall
+    q: "What went wrong with Hubble’s mirror?"
+    a: "It was polished with great care to the wrong curve, ten times the allowed error."
+    why: "A measuring device had one lens 1.3 mm out of place."
+  - kind: apply
+    q: "A telescope is to look through dust at young stars. Which kind of light should it use?"
+    a: "Infrared."
+    why: "Infrared passes through dust, which is why Webb is built to see it."
+  - kind: mistake
+    q: "Is the ground finished now that telescopes can fly in space?"
+    a: "No. Ground mirrors can be far bigger and cheaper, and the two kinds work together."
+    why: "The largest now being built has a mirror 39 metres across, and space is needed only for the light that never reaches the ground."
 ---
 **What the air does.** The air treats each kind of light differently. Ozone high up absorbs most ultraviolet, which is why sunburn is not far worse. Water vapour and carbon dioxide absorb most infrared. Gamma rays and X-rays are stopped by the upper air itself, long before they reach the ground. Only two clear "windows" are left: one for visible light, with a little ultraviolet and infrared on either side, and one for radio waves. Astronomy was done through the first window alone until the 1930s. Even there, pockets of warm and cool air bend the light this way and that many times a second, and smear a star into a small dancing blob.
 

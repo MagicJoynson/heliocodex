@@ -4,6 +4,14 @@ order: 2
 summary: "The colours we see are a thin slice of light. Radio waves, infrared, ultraviolet, X-rays and gamma rays are the same thing at other wavelengths."
 scene: "One patch of sky, the centre of the Milky Way, shown in radio, infrared, visible light and X-rays in turn: four quite different pictures of the same place."
 view: { target: milky-way, highlight: [galactic-centre] }
+guess:
+  question: "Which of these is the same kind of thing as the light you see?"
+  options:
+    - { label: "Only the colours of the rainbow" }
+    - { label: "Radio waves and X-rays too" }
+    - { label: "Sound waves from a radio" }
+  answer: 1
+  reveal: "Radio waves and X-rays too. All are light and travel at the same speed, and only the size of the wave differs."
 terms: [electromagnetic-spectrum, wavelength, frequency, photon, radio-waves, infrared, ultraviolet, x-rays]
 needs: [light-the-only-messenger]
 next: [reading-starlight, telescopes]

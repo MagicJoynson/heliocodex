@@ -18,6 +18,19 @@ sources:
   - { label: "Will, The confrontation between general relativity and experiment (Living Reviews in Relativity, arXiv:gr-qc/0103036)", url: "https://arxiv.org/abs/gr-qc/0103036" }
   - { label: "Okun, Selivanov and Telegdi, On the interpretation of the redshift in a static gravitational field (Am. J. Phys. 68, 115; arXiv:physics/9907017)", url: "https://arxiv.org/abs/physics/9907017" }
   - { label: "Pound and Rebka, Apparent weight of photons (Physical Review Letters 4, 337, 1960)", url: "https://doi.org/10.1103/PhysRevLett.4.337" }
+questions:
+  - kind: recall
+    q: "Of the 25 galaxies Slipher had measured by 1917, how many were moving away?"
+    a: "22 of them."
+    why: "That surprise led to Hubble’s rule of 1929, that the further away a galaxy is, the redder its light."
+  - kind: apply
+    q: "A police radar sends out radio waves and measures the echo from a car. What is it using?"
+    a: "The Doppler shift of the echo."
+    why: "Waves bounced back from something moving towards or away from you are squeezed or stretched, just as a siren’s are."
+  - kind: mistake
+    q: "Are far galaxies reddened because they are flying through space like ambulances?"
+    a: "No. Space itself is growing and stretches the light crossing it."
+    why: "The longer the light has been travelling, the more it has been stretched."
 ---
 Stand by a road as an ambulance goes past and listen to the siren. The note is high as it comes towards you and drops the moment it passes. The siren itself has not changed. Sound is a train of waves, and a moving siren chases its own waves, so the ones in front are squeezed together and the ones behind are stretched apart. Squeezed waves sound higher and stretched waves sound lower. This is the Doppler effect, named after Christian Doppler, who described it in 1842.
 

@@ -4,6 +4,19 @@ sources:
   - { label: "NASA, James Webb Space Telescope", url: "https://science.nasa.gov/mission/webb/" }
   - { label: "NASA/STScI, Hubble's Deepest View of the Universe Unveils Bewildering Galaxies Across Billions of Years", url: "https://science.nasa.gov/missions/hubble/hubbles-deepest-view-of-the-universe-unveils-bewildering-galaxies-across-billions-of-years" }
   - { label: "Ferguson, Dickinson & Williams, The Hubble Deep Fields (Annual Review of Astronomy and Astrophysics, 2000)", url: "https://arxiv.org/abs/astro-ph/0004319" }
+questions:
+  - kind: recall
+    q: "What is a telescope’s main job?"
+    a: "To catch more light, not to make things bigger."
+    why: "A wide mirror gathers far more light than the few millimetres of an eye and squeezes it all into yours."
+  - kind: apply
+    q: "You double the width of a telescope’s mirror. How much more light does it catch?"
+    a: "Four times as much."
+    why: "The light gathered goes with the area of the opening, and doubling the width makes the area four times as big."
+  - kind: mistake
+    q: "Is the best telescope the one that magnifies most?"
+    a: "No. Width matters most."
+    why: "A wide telescope shows faint things and fine detail, and magnifying a narrow one just gives a bigger blur."
 ---
 Most people think a telescope is for making things look bigger. Its main job is something else: to catch more light.
 

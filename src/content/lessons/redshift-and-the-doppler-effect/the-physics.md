@@ -6,6 +6,19 @@ sources:
   - { label: "Planck Collaboration, Planck 2018 results VI: cosmological parameters (Astronomy and Astrophysics, 2020): the expansion rate and matter density used for the distances", url: "https://arxiv.org/abs/1807.06209" }
   - { label: "NIST Atomic Spectra Database (the wavelength of the calcium line)", url: "https://physics.nist.gov/PhysRefData/ASD/lines_form.html" }
 lastChecked: 2026-11-14
+questions:
+  - kind: recall
+    q: "By what fraction of the speed of light do the jets of SS 433 move?"
+    a: "About 0.26."
+    why: "Cherepashchuk and colleagues found 0.2591 by fitting 45 years of spectra."
+  - kind: apply
+    q: "Two jets move at the same speed in opposite directions, and their average shift is not zero. What causes the extra redshift?"
+    a: "The slowing of moving clocks."
+    why: "Einstein’s rule stretches both jets’ light by the factor γ, so the average is γ minus 1."
+  - kind: mistake
+    q: "Does a redshift of 1,089 mean the oldest light came from something moving at more than the speed of light?"
+    a: "No. It gives the size of the universe then compared with now, and no speed."
+    why: "The redshift of far galaxies is the stretching of space, with 1 + z equal to the scale now divided by the scale then."
 ---
 This level derives the Doppler shift for light twice, first as a sound wave would have it and then with Einstein's correction for time, and finds where the two part company. It checks both against a slow star and a fast jet. Then it explains why the redshift of distant galaxies is a different thing, and what the "speed" quoted for them actually means. The sums are done here.
 
