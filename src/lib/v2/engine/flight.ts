@@ -535,7 +535,10 @@ export function createFlight(canvas: HTMLElement) {
     },
     /** go to a new focus: slide and zoom, keeping the view's direction unless told otherwise */
     startCruise(c: Cruise) {
-      if (mode === 'free') startBlend();
+      // a jump (reduced motion) is hidden by the page's fade, so the view must not be left easing round: free flight, which
+      // takes over on arrival, would keep it wherever it had got to, looking away from the place you went to
+      if (c.secs === 0) blendFrom = null;
+      else if (mode === 'free') startBlend();
       loCap = Infinity; calm = null;
       const from = focus;
       // where the view is centred now: the focus in orbit, or straight ahead in free flight

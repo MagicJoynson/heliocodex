@@ -57,15 +57,19 @@ export function radecToEngine(ra: number, dec: number): V3 {
   return [x, -y * Math.sin(EPS) + z * Math.cos(EPS), -(y * Math.cos(EPS) + z * Math.sin(EPS))];
 }
 
-/** Galaxy clusters to name in the cosmic web. Positions from NED; distances from redshift, as the SDSS galaxies. */
-const CLUSTERS: { name: string; ra: number; dec: number; cz: number }[] = [
+/**
+ * Galaxy clusters to name in the cosmic web. Positions from NED; distances from redshift, as the SDSS galaxies.
+ * `seen`: the survey caught enough of its galaxies for the cluster itself to show. The rest are measured places with few or
+ * none of their own galaxies here, so their names are quieter.
+ */
+const CLUSTERS: { name: string; ra: number; dec: number; cz: number; seen?: boolean }[] = [
   { name: 'Virgo Cluster', ra: 187.7, dec: 12.39, cz: 1100 },
   { name: 'Fornax Cluster', ra: 54.62, dec: -35.45, cz: 1379 },
   { name: 'Centaurus Cluster', ra: 192.2, dec: -41.31, cz: 3418 },
   { name: 'Hydra Cluster', ra: 159.17, dec: -27.53, cz: 3777 },
   { name: 'Norma Cluster, in the Great Attractor', ra: 243.59, dec: -60.91, cz: 4871 },
   { name: 'Perseus Cluster', ra: 49.95, dec: 41.51, cz: 5366 },
-  { name: 'Coma Cluster', ra: 194.95, dec: 27.98, cz: 6925 },
+  { name: 'Coma Cluster', ra: 194.95, dec: 27.98, cz: 6925, seen: true },
   { name: 'Shapley Supercluster', ra: 201.98, dec: -31.5, cz: 14500 },
 ];
 
@@ -528,10 +532,14 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
   // ---- the Sloan Digital Sky Survey (DR18): forty thousand galaxies in the part of the sky it mapped, each a point of light
   const webGain = u1(0);
   // with each comes how crowded its neighbourhood is, worked out from the same positions (scripts/data/build-sdss-crowd.py)
-  ready.push(Promise.all(['/data/deep/sdss.bin', '/data/deep/sdss-crowd.bin'].map((u) => later(u).then((r) => { if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.arrayBuffer(); }))).then(([buf, near]) => {
+  const bytes = (u: string) => later(u).then((r) => { if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.arrayBuffer(); });
+  // without it the galaxies are still drawn, all alike, a little brighter than average so they show on a phone, and none with a glow
+  const crowding = bytes('/data/deep/sdss-crowd.bin').catch((e) => { console.warn('the galaxies are drawn without their crowding', e); return null; });
+  ready.push(Promise.all([bytes('/data/deep/sdss.bin'), crowding]).then(([buf, near]) => {
     const f = new Float32Array(buf);
     const n = f.length / 4;
-    const crowd = Float32Array.from(new Uint8Array(near), (v) => v / 32); // 1 is the average for that far from us
+    const known = near?.byteLength === n;
+    const crowd = known ? Float32Array.from(new Uint8Array(near!), (v) => v / 32) : new Float32Array(n).fill(2); // 1 is the average for that far from us
     const material = () => new THREE.PointsNodeMaterial({ transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: false });
     {
       const mat = material();
@@ -554,7 +562,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
       mat.colorNode = vec4(vec3(1, 0.88, 0.76).mul(a).mul(fall), 1);
       points(n, mat, -12, webGain);
     }
-    {
+    if (known) {
       // a faint glow round the galaxies in crowded places, about five million parsecs across at its real size, so that
       // where many lie together their glows add up and the clusters and threads stand out. It is a way of drawing them, not something seen
       // (fewer of them on a phone, whose graphics chip feels each one)
@@ -822,7 +830,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     const AUpc = 1 / 206_264.806;
     // the Sun becomes a star between 1,000 and 3,000 au
     sunGain.value = smooth(1000 * AUpc, 3000 * AUpc, dS);
-    kuiperGain.value = smooth(6 / 206_264.806, 25 / 206_264.806, dS) * (1 - smooth(1500 / 206_264.806, 6000 / 206_264.806, dS));
+    kuiperGain.value = smooth(6 / 206_264.806, 25 / 206_264.806, dS) * (1 - smooth(600 / 206_264.806, 1800 / 206_264.806, dS)); // gone before it closes up into a grey ring round the Sun
     oortGain.value = smooth(300 / 206_264.806, 3000 / 206_264.806, dS) * (1 - smooth(1.5, 6, dS));
     // the model of our galaxy, and the Local Group, take over from the painted Milky Way between 300 pc and 3 kpc out
     const out = smooth(300, 3000, dS);
@@ -917,7 +925,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     if (webOn > 0.01) for (const k of CLUSTERS) {
       const to = rel(scale(radecToEngine(k.ra, k.dec), (k.cz / 70) * 1e6));
       // beside its own place, or a little above or below on a thin line when another name is too near
-      for (const off of [undefined, [18, -22], [18, 22], [-18, -22], [-18, 22]] as ([number, number] | undefined)[]) if (tag(k.name, to, webOn, view, 'cluster', 'cosmic-web', false, off)) break;
+      for (const off of [undefined, [18, -22], [18, 22], [-18, -22], [-18, 22]] as ([number, number] | undefined)[]) if (tag(k.name, to, webOn * (k.seen ? 1 : 0.8), view, 'cluster', 'cosmic-web', false, off)) break;
     }
     // named at the sphere's top edge as you see it
     const up = new THREE.Vector3(0, 1, 0).applyQuaternion(view.quaternion);

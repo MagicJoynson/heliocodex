@@ -1698,7 +1698,10 @@ import { groups } from '../lib/nav';
         /* the note under that line, clear of the Codex tab */
         .gen, body:has(.back-chip:not(:disabled)) .gen { top: calc(var(--top) + 156px); left: var(--gut); max-width: calc(100vw - 2 * var(--gut) - 52px); background: none; padding: .1rem 0 .1rem .7rem; }
         .gen:has(.dr) { padding-left: .7rem; border-left: 2px solid rgba(241, 201, 142, .6); }
-        .gen:has(.dr-full:not([hidden])) { background: rgba(8, 8, 10, .8); }
+        /* opened, a long note lies over what is below it, down to the bar at the foot, and scrolls if it is longer still; on a short screen the speed control and the readout step aside while it is open */
+        .gen:has(.dr-full:not([hidden])), body:has(.back-chip:not(:disabled)) .gen:has(.dr-full:not([hidden])) { z-index: 13; background: rgba(8, 8, 10, .96); max-height: calc(100dvh - var(--top) - 156px - 72px); overflow-y: auto; overscroll-behavior: contain; pointer-events: auto; }
+        body:has(.gen .dr-full:not([hidden])) .hint { visibility: hidden; }
+        @media (max-height: 640px) { body:has(.gen .dr-full:not([hidden])) :is(.readout, #gears) { visibility: hidden; } }
         /* with no box behind it, the note can have bright galaxies there instead */
         .gen .dr { min-height: 44px; color: var(--ink); text-shadow: 0 0 2px #000, 0 0 4px #000, 0 0 7px #000, 0 0 12px #000, 0 0 12px #000; }
         /* the Codex tab: shorter, and lower, so it sits beside the sky rather than beside the note */
