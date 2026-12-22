@@ -4,6 +4,19 @@ sources:
   - { label: "Dodd et al. 2017, Evidence for early life in Earth's oldest hydrothermal vent precipitates (Nature 543, 60)", url: "https://www.nature.com/articles/nature21377" }
   - { label: "NASA, Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
   - { label: "NASA, View of the Earth seen by the Apollo 17 crew (AS17-148-22727)", url: "https://images.nasa.gov/details/as17-148-22727" }
+questions:
+  - kind: recall
+    q: "What share of the Earth’s surface is covered by sea?"
+    a: "71 per cent."
+    why: "No other planet in the Solar System has liquid water lying on its surface."
+  - kind: apply
+    q: "Imagine the Earth shrunk to the size of a football. How would the oceans look?"
+    a: "Like a film of damp on the surface."
+    why: "The sea averages 3.6 km deep on a planet more than 12,000 km across."
+  - kind: mistake
+    q: "If the Earth is a ball of rock, is the ground we live on most of it?"
+    a: "No. The ground is a thin skin on a mostly hidden interior."
+    why: "Under the crust lies a thick mantle, then molten metal, then a solid core."
 ---
 On 7 December 1972 the crew of Apollo 17, on their way to the Moon, turned a camera back towards home and took this photograph. It shows the whole Earth, lit from edge to edge. For once you can look at our world as an astronomer looks at any other planet.
 

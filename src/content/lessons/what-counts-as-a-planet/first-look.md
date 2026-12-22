@@ -4,6 +4,19 @@ sources:
   - { label: "NASA, Pluto facts", url: "https://science.nasa.gov/dwarf-planets/pluto/facts/" }
   - { label: "NASA, Ceres facts", url: "https://science.nasa.gov/dwarf-planets/ceres/facts/" }
   - { label: "International Astronomical Union, result of the 2006 General Assembly votes", url: "https://iauarchive.eso.org/news/pressreleases/detail/iau0603/" }
+questions:
+  - kind: recall
+    q: "Which new discovery in January 2005 forced astronomers to decide what a planet is?"
+    a: "Eris, a body very nearly Pluto’s size."
+    why: "If Pluto was a planet then so was Eris, and so, before long, would dozens more."
+  - kind: apply
+    q: "A round body orbits the Sun but shares its orbit with many similar bodies. Planet or dwarf planet?"
+    a: "A dwarf planet."
+    why: "It passes the first two tests, going round the Sun and being round, but fails the third, clearing its path."
+  - kind: mistake
+    q: "Did Pluto change in 2006, which is why it stopped being a planet?"
+    a: "No. What changed was the meaning of the word."
+    why: "Pluto had not changed at all, and astronomers took a vote on what a planet is."
 ---
 For 76 years the Solar System had nine planets. The ninth was Pluto, found in 1930. Then in 2006 astronomers took a vote, and there were eight. Pluto had not changed at all. What changed was the meaning of a word.
 

@@ -8,6 +8,19 @@ sources:
   - { label: "NASA, InSight science highlights", url: "https://science.nasa.gov/mission/insight/science-highlights/" }
   - { label: "University of Colorado, MAVEN findings reveal how Mars' atmosphere was lost to space (2017)", url: "https://www.colorado.edu/today/2017/03/30/maven-findings-reveal-how-mars-atmosphere-was-lost-space" }
   - { label: "Lobanov, Chicherov and Sharov, The 50th Anniversary of the Start of Drilling the Kola Superdeep Well (Arktika i Sever, 2021)", url: "https://arcticandnorth.ru/upload/iblock/df4/267_284.pdf" }
+questions:
+  - kind: recall
+    q: "How does anyone know the Earth has a liquid layer inside?"
+    a: "One kind of earthquake wave never arrives on the far side of the planet."
+    why: "Only one kind of wave can pass through liquid, so something liquid must be in the way."
+  - kind: apply
+    q: "A planet has a solid iron core and no moving liquid metal. Would you expect it to have a magnetic shield like the Earth’s?"
+    a: "No, not one made the way the Earth’s is."
+    why: "The Earth’s magnetism comes from molten metal that is always moving."
+  - kind: mistake
+    q: "Did the deepest drill hole get anywhere near the Earth’s centre?"
+    a: "No. It went less than a five-hundredth of the way."
+    why: "It reached 12,262 metres while the centre is 6,371 kilometres down, and the rock grew too hot to go on."
 ---
 The deepest hole ever drilled is in the far north of Russia. Work on it began in 1970, and by 1990 it had reached 12,262 metres. At the bottom it is about 21 centimetres wide. The centre of the Earth is 6,371 kilometres down, so after twenty years the drill had gone less than a five-hundredth of the way. The rock grew hot, about 180 degrees at 10 kilometres down and over 200 at the bottom, but it was money that ended the work, in 1992. Nobody has seen the inside of a planet. It has had to be worked out.
 

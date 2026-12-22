@@ -14,6 +14,19 @@ sources:
   - { label: "Raymond and Morbidelli, Planet formation: key mechanisms and global models", url: "https://arxiv.org/abs/2002.05756" }
   - { label: "NIST, How Do You Know the Age of Fossils and Other Old Things?", url: "https://www.nist.gov/node/1875781" }
 lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "Why are the inner planets small and rocky?"
+    a: "Near the Sun only rock and metal were solid, and there is not much of either."
+    why: "Beyond the frost line water froze too, so the outer planets had several times more solid stuff to build with."
+  - kind: apply
+    q: "A telescope finds a young star with a ringed disc and dark gaps. What might be making the gaps?"
+    a: "Forming planets sweeping their lanes clear."
+    why: "The HL Tauri disc shows the same rings and gaps, and a planet has been photographed inside the gap of PDS 70."
+  - kind: mistake
+    q: "Was the disc that made the planets mostly dust?"
+    a: "No. It was about 99 per cent gas."
+    why: "The dust was the small part that could stick together to build the planets."
 ---
 Nobody saw it happen. The account below is pieced together from three kinds of evidence: the pattern of the Solar System today, the ages and make-up of meteorites, and discs that telescopes can see around young stars now. The outline is well supported. Several of the steps are still being worked out, and the lesson says where.
 

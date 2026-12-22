@@ -5,6 +5,19 @@ sources:
   - { label: "NASA, Mars facts", url: "https://science.nasa.gov/mars/facts/" }
   - { label: "NASA, Moon facts", url: "https://science.nasa.gov/moon/facts/" }
   - { label: "NOAA Global Monitoring Laboratory, trends in atmospheric carbon dioxide", url: "https://gml.noaa.gov/ccgg/trends/" }
+questions:
+  - kind: recall
+    q: "By about how many degrees does the greenhouse effect warm the Earth?"
+    a: "About 33 degrees."
+    why: "Without it the Earth would average about −18 °C, and with it the average is about 15 °C."
+  - kind: apply
+    q: "A planet’s air is almost all nitrogen and oxygen. Would that air trap much heat?"
+    a: "No. Neither gas traps heat."
+    why: "The work is done by gases that make up a tiny part of the air, such as carbon dioxide and water vapour."
+  - kind: mistake
+    q: "Is the greenhouse effect linked to the hole in the ozone layer?"
+    a: "No. They are separate matters with separate causes."
+    why: "Ozone high in the air blocks ultraviolet light from the Sun, while the greenhouse effect is about trapped heat."
 ---
 Venus, Earth and Mars are neighbours, and all three are made of rock. But you could only live on one of them.
 

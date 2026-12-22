@@ -5,6 +5,19 @@ sources:
   - { label: "NASA, the planets", url: "https://science.nasa.gov/solar-system/planets/" }
   - { label: "NASA NSSDC Jovian satellite fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html" }
   - { label: "NASA, Voyager 2", url: "https://science.nasa.gov/mission/voyager/voyager-2/" }
+questions:
+  - kind: recall
+    q: "How is it known what the planets are made of, when nobody has drilled into one?"
+    a: "Mostly from density, which is mass divided by volume."
+    why: "Rock is about 3 times as dense as water and iron about 8, and each planet’s density falls into a different range."
+  - kind: apply
+    q: "A planet is less dense than water. What can it be made mostly of?"
+    a: "Hydrogen and helium."
+    why: "Saturn, at 0.69 of water’s density, is too light for rock, and only the lightest gases fit."
+  - kind: mistake
+    q: "Is a gas giant gas all the way down?"
+    a: "No. Only the outer part is gas."
+    why: "Most of Jupiter’s hydrogen is squeezed into a liquid, and deep down into a form that behaves like a metal."
 ---
 Nobody has drilled into another planet, so how is it known what they are made of? Mostly from one number: density, which is mass divided by volume. The mass comes from timing a planet's moons or passing spacecraft, and the volume from its size.
 

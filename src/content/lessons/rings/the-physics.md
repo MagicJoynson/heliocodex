@@ -9,6 +9,19 @@ sources:
   - { label: "Spitale and Porco, Free unstable modes and massive bodies in Saturn's outer B ring (Astronomical Journal, 2010)", url: "https://arxiv.org/abs/0912.3489" }
   - { label: "Rappaport and others, The Roche limit for close-orbiting planets (2013): the fluid-body coefficient 2.44, after Roche", url: "https://arxiv.org/abs/1307.4080" }
 lastChecked: 2026-11-13
+questions:
+  - kind: recall
+    q: "Which pieces of the rings go round faster, those near the inner edge or the outer edge?"
+    a: "Those near the inner edge."
+    why: "Speed is the square root of GM over r, so closer pieces move faster and finish a lap sooner."
+  - kind: apply
+    q: "Two small moons are made of the same ice, but one is twice as big. Does the Roche limit differ?"
+    a: "No. The moon’s size drops out of the sum."
+    why: "Only the two densities matter."
+  - kind: mistake
+    q: "Does the Roche limit for a loose pile of ice at Saturn lie inside the main rings or just beyond them?"
+    a: "About at their edge, at 133,400 km against the rings’ end at 136,780 km."
+    why: "Inside the loose-pile limit there are rings and outside there are moons, within a few per cent of the sum."
 ---
 This level works out where a planet's rings must end and its moons can begin, and why the main gap in Saturn's rings is where it is. It checks both against the positions measured by spacecraft, and then weighs the rings, using the mass Cassini measured in its last months. The sums are done here unless a source is named.
 

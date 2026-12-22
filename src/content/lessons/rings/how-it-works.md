@@ -11,6 +11,19 @@ sources:
   - { label: "Morgado et al., A dense ring of the trans-Neptunian object Quaoar outside its Roche limit, Nature 614 (2023)", url: "https://www.research.ed.ac.uk/en/publications/a-dense-ring-of-the-trans-neptunian-object-quaoar-outside-its-roc/" }
   - { label: "NASA NSSDC Saturn fact sheet (density, radius)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html" }
 lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "Why can Saturn’s rings not be a solid sheet?"
+    a: "The inner edge would have to go round faster than the outer edge, and a solid ring would be torn apart."
+    why: "Maxwell proved this in 1859, and in 1895 Keeler’s spectrum showed the inner edge really did move faster."
+  - kind: apply
+    q: "A ring is found far outside its planet’s Roche limit. Would you expect it to gather into a moon?"
+    a: "Yes, which makes Quaoar’s ring a puzzle."
+    why: "Quaoar’s ring lies at more than seven times its radius, and why it has not gathered is not yet clear."
+  - kind: mistake
+    q: "Are the gaps in the rings empty?"
+    a: "No. Most have some material in them."
+    why: "The Cassini Division only looks dark next to the bright rings either side."
 ---
 **Why they are not solid.** In 1859 James Clerk Maxwell proved on paper that a solid ring round a planet would be torn apart: its inner edge would need to go round faster than its outer edge. A ring has to be a crowd of separate bodies, each on its own orbit, the inner ones lapping the outer ones. Spacecraft later showed he was right.
 

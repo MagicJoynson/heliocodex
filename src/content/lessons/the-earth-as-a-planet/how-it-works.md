@@ -5,6 +5,19 @@ sources:
   - { label: "NASA, View of the Earth seen by the Apollo 17 crew (AS17-148-22727)", url: "https://images.nasa.gov/details/as17-148-22727" }
   - { label: "NASA, The aurora australis arcs above the Indian Ocean (iss073e0247726)", url: "https://images.nasa.gov/details/iss073e0247726" }
 lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "Where does the Earth’s magnetic field come from?"
+    a: "The liquid metal of the outer core, kept stirring by the planet’s heat and spin."
+    why: "It is not fixed, and north and south swap over every 300,000 years or so on average."
+  - kind: apply
+    q: "Why did the heavy metals end up at the Earth’s centre?"
+    a: "The young Earth was molten, so heavy metals sank and lighter rock floated to the top."
+    why: "The planet sorted itself into layers."
+  - kind: mistake
+    q: "Is Venus, almost the Earth’s twin in size, also like it in having seas and moving plates?"
+    a: "No. Neither Venus nor Mars has seas or moving plates."
+    why: "Why the Earth turned out so different from its neighbours is one of the big questions about planets."
 ---
 | | The Earth |
 |---|---|

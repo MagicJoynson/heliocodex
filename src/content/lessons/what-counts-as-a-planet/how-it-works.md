@@ -9,6 +9,19 @@ sources:
   - { label: "NASA, The rich colour variations of Pluto (PIA19952)", url: "https://images.nasa.gov/details/PIA19952" }
   - { label: "NASA, High resolution Ceres view (PIA21906)", url: "https://images.nasa.gov/details/PIA21906" }
 lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "Why is Earth’s Moon not a planet, although several moons are bigger than Pluto?"
+    a: "A moon fails the first test, because it goes round a planet."
+    why: "The test is that the body goes round the Sun."
+  - kind: apply
+    q: "A small asteroid goes round the Sun but is not round. What is it called?"
+    a: "A small body."
+    why: "It passes only the first test, since its own gravity has not pulled it into a ball."
+  - kind: mistake
+    q: "Is the Union’s definition the only view among scientists who study planets?"
+    a: "No. Some would call anything round enough a planet."
+    why: "That would bring in Pluto, Ceres and the large moons too, so the third test is the one people quarrel with."
 ---
 The word planet comes from the Greek for wanderer, and for most of history it needed no definition. A planet was one of the lights that moved against the stars. The trouble began when telescopes started finding more and more things going round the Sun.
 

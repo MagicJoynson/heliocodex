@@ -4,6 +4,19 @@ sources:
   - { label: "NASA NSSDC planetary fact sheets", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" }
   - { label: "NASA, Galileo's probe into Jupiter", url: "https://science.nasa.gov/mission/galileo-jupiter-atmospheric-probe/" }
   - { label: "IAU, 2006 General Assembly: Result of the IAU Resolution votes", url: "https://www.iau.org/IAU/Iau/News/PR2006/iau-2006-general-assembly-resolution-votes.aspx" }
+questions:
+  - kind: recall
+    q: "Which planets make up the “ice” group, and what are they mostly made of?"
+    a: "Uranus and Neptune, made mostly of water, ammonia and methane."
+    why: "Under a deep atmosphere these are crushed into a hot, dense fluid."
+  - kind: apply
+    q: "You send a probe into Jupiter. What does it meet where the ground would be?"
+    a: "No ground. The gas just gets thicker and hotter."
+    why: "Galileo’s probe sank for 58 minutes and went silent about 180 km down without reaching anything to land on."
+  - kind: mistake
+    q: "Could a spacecraft fly through a gas giant and come out the other side?"
+    a: "No. A few hundred kilometres down the gas is as thick as a liquid."
+    why: "Most of Jupiter is closer to a hot ocean of hydrogen than to air."
 ---
 The eight planets fall into three groups.
 

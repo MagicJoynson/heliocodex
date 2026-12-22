@@ -9,6 +9,19 @@ sources:
   - { label: "Royal Institution, Who discovered the greenhouse effect?", url: "https://www.rigb.org/blog/2019/may/who-discovered-the-greenhouse-effect" }
   - { label: "John Tyndall, Contributions to Molecular Physics in the Domain of Radiant Heat (1872), Internet Archive", url: "https://archive.org/stream/contributionsto01tyndgoog/contributionsto01tyndgoog_djvu.txt" }
 lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "Why is Venus at about 464 °C day and night, from pole to equator?"
+    a: "Its crushing carbon dioxide air holds the heat in."
+    why: "Its air presses 92 times as hard as the Earth’s, and the blanket is worth about 500 degrees."
+  - kind: apply
+    q: "Which has the hotter ground, Mercury, which is nearer the Sun, or Venus?"
+    a: "Venus."
+    why: "Venus is hot because of its air, while Mercury has almost none to hold heat in."
+  - kind: mistake
+    q: "Is Venus hot because it is close to the Sun?"
+    a: "No. Mercury is closer, and its night side is far below freezing."
+    why: "By the sums Venus keeps less sunlight than the Earth, because its bright clouds throw three quarters of it away."
 ---
 **How the blanket works.** Sunlight arrives mostly as visible light, and air is transparent to that. The ground soaks it up, warms, and gives the energy back out as infrared, which is heat you cannot see. Some gases, carbon dioxide and water vapour above all, absorb infrared. They catch the heat on its way out and send part of it back down. The ground ends up warmer than it would be with no air.
 
