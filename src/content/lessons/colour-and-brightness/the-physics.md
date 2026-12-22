@@ -1,10 +1,13 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "Coddington and others, The TSIS-1 Hybrid Solar Reference Spectrum (Geophysical Research Letters, 2021); data from the LASP Interactive Solar Irradiance Datacenter, downloaded 13 November 2026", url: "https://lasp.colorado.edu/lisird/data/tsis1_hsrs_p1nm" }
   - { label: "NIST, fundamental physical constants (Planck's constant, Boltzmann's constant, the speed of light, the Stefan-Boltzmann constant, the Wien constant)", url: "https://physics.nist.gov/cuu/Constants/" }
   - { label: "IAU 2015 Resolution B3, nominal values for the Sun (radius, power, surface temperature)", url: "https://arxiv.org/abs/1510.07674" }
   - { label: "NASA NSSDC Earth fact sheet (sunlight at the Earth's distance)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
   - { label: "Bond and others, The Sirius system and its astrophysical puzzles (Astrophysical Journal, 2017): Sirius A's radius and power", url: "https://arxiv.org/abs/1703.10625" }
+  - { label: "University of St Andrews, MacTutor, Josef Stefan", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Stefan_Josef/" }
+  - { label: "University of St Andrews, MacTutor, Max Planck", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Planck/" }
 questions:
   - kind: recall
     q: "If a star’s temperature doubles, how much more power does each square metre give out?"
@@ -78,7 +81,7 @@ The $T^4$ is the Stefan-Boltzmann law: double the temperature and the power goes
 **Real data: the measured spectrum.** The TSIS-1 reference spectrum, released in 2021, is built from measurements by the TSIS-1 instrument on the International Space Station, with fine detail added from other high-resolution records. It gives sunlight above the air, colour by colour. It runs from 202 to 2,730 nm, and the chart shows most of it.
 
 - Added up over that range, the measured sunlight comes to 1,326 watts on a square metre. Planck's formula at 5,772 K, over the same range, gives 1,322. They agree to 0.3 per cent, with no adjustment.
-- Of the total, 39 per cent falls between 400 and 700 nm, the light the eye sees. Most of the rest is infrared.
+- Of the Sun's full 1,361 watts, 39 per cent falls between 400 and 700 nm, the light the eye sees. Most of the rest is infrared.
 - Below about 400 nm the measured light falls short of the formula. Atoms in the Sun's outer layers absorb ultraviolet in thousands of dark lines, which is also why the measured peak is ragged.
 
 **Where the peak really is.** Averaged over each 20 nm, the measured peak is at about 470 nm, in the blue, not at the formula's 502. The difference is the Sun's dark lines and its layers of different temperature: the Sun is close to a perfect glowing body, but not exactly one.
