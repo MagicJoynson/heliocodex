@@ -1,7 +1,10 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA Imagine the Universe, White dwarfs", url: "https://imagine.gsfc.nasa.gov/science/objects/dwarfs1.html" }
   - { label: "NASA Imagine the Universe, White dwarf stars", url: "https://imagine.gsfc.nasa.gov/science/objects/dwarfs2.html" }
+  - { label: "Holberg, How degenerate stars came to be known as white dwarfs (AAS meeting, 2005)", url: "https://aasarchives.blob.core.windows.net/archives/BAAS/v37n4/aas207/513.htm" }
+  - { label: "Bond and others, The Sirius system and its astrophysical puzzles (Astrophysical Journal, 2017)", url: "https://arxiv.org/abs/1703.10625" }
 questions:
   - kind: recall
     q: "What is a white dwarf?"
@@ -34,7 +37,7 @@ A white dwarf has no fuel left to burn. It starts out white hot, and from then o
 
 Any star lighter than about eight Suns ends this way. Only the heavier ones do something else.
 
-The first white dwarf ever found goes round Sirius, the brightest star in the night sky.
+One of the first two white dwarfs ever found goes round Sirius, the brightest star in the night sky.
 
 <figure class="photo">
   <img src="/img/learn/sirius-a-b-hubble.jpg" alt="A brilliant star with long spikes of light, and a tiny faint dot beside it at lower left." width="1007" height="1100" loading="lazy" />
