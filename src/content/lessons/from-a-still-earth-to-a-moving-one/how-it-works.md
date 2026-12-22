@@ -20,6 +20,19 @@ sources:
   - { label: "Bessel's first stellar parallaxes, The First Stellar Parallaxes Revisited (arXiv)", url: "https://arxiv.org/pdf/2009.11913" }
   - { label: "NASA image library, lunar eclipse of 14 March 2025", url: "https://images.nasa.gov/details/MAF_20250314_LunarEclipse_composite" }
 lastChecked: 2026-11-12
+questions:
+  - kind: recall
+    q: "How did Eratosthenes measure the Earth?"
+    a: "By comparing the Sun’s height at noon at two places a known distance apart, using a shadow."
+    why: "At Syene the Sun stood straight overhead at noon on midsummer’s day."
+  - kind: apply
+    q: "The Moon is about 60 times as far from the Earth’s centre as an apple is. How much weaker should the pull be there if it falls with the square of the distance?"
+    a: "3,600 times weaker."
+    why: "Sixty times sixty is 3,600."
+  - kind: mistake
+    q: "Was Aristarchus’s idea that the Earth moves turned down for no reason?"
+    a: "No. If the Earth moved, the stars should seem to shift, and nobody could see a shift."
+    why: "The shift was too small to measure until Bessel found it in 1838."
 ---
 **Measuring the Earth with a shadow.** Eratosthenes lived from about 276 to about 195 BC and worked in Alexandria in Egypt. At noon on midsummer's day the Sun stood straight overhead at Syene, the modern Aswan, and upright posts there cast no shadow. At Alexandria, to the north, a post did cast one, and the angle was a fiftieth of a full circle. So the distance between the two towns, which surveyors gave as 5,000 stadia, had to be a fiftieth of the way round the world: 250,000 stadia. How good that is depends on the length of his stadion, which is still argued over. The Earth is 40,008 km round through the poles, and most estimates put his answer within about a sixth of that.
 

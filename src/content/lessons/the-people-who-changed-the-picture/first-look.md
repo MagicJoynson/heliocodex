@@ -13,6 +13,19 @@ sources:
   - { label: "Wikimedia Commons, Henrietta Swan Leavitt (about 1898, public domain)", url: "https://commons.wikimedia.org/wiki/File:Henrietta_Swan_Leavitt.jpg" }
   - { label: "Wikimedia Commons, Cecilia Payne-Gaposchkin, Smithsonian Institution/Science Service (public domain)", url: "https://commons.wikimedia.org/wiki/File:Cecilia_Helena_Payne-Gaposchkin_(1900-1979)_-_Science_Service.jpg" }
   - { label: "NOIRLab, Vera Rubin measuring spectra, 1974 (CC BY 4.0)", url: "https://noirlab.edu/public/images/VeraRubin-6-enlarged-CC/" }
+questions:
+  - kind: recall
+    q: "What did Henrietta Leavitt find about the stars in the Small Cloud?"
+    a: "The ones that took longer to brighten and fade were really brighter."
+    why: "All the stars there are at about the same distance."
+  - kind: apply
+    q: "Cecilia Payne found strong iron lines in a cool star but weak hydrogen lines in a hot one. What did she conclude?"
+    a: "The line strength depends on temperature, so the stars are mostly hydrogen and helium."
+    why: "A hot star can hide its hydrogen."
+  - kind: mistake
+    q: "Did Jocelyn Bell at once announce signals from little green men?"
+    a: "No. The team half joked about it, then she found a second one elsewhere, and they were pulsars."
+    why: "They named the first one LGM-1 for fun."
 ---
 Most of what is known about the sky was not found in one flash by one genius. It was found by people sitting with photographs, charts and numbers for months, noticing something small that did not fit. Here are four of them. All four worked in the 20th century, and each one changed how the whole universe is pictured.
 

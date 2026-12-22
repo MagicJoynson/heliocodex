@@ -18,6 +18,19 @@ sources:
   - { label: "CERN, Dark matter", url: "https://home.cern/science/physics/dark-matter" }
   - { label: "Wikimedia Commons, Atomic resolution Au(100), by Erwin Rossen", url: "https://commons.wikimedia.org/wiki/File:Atomic_resolution_Au100.JPG" }
 lastChecked: 2026-11-12
+questions:
+  - kind: recall
+    q: "Which force is the strongest, and what does it do?"
+    a: "The strong force, which holds protons and neutrons together in the nucleus."
+    why: "It reaches only about the width of a nucleus."
+  - kind: apply
+    q: "Two atoms of one element have different numbers of neutrons. What are they called?"
+    a: "Isotopes of that element."
+    why: "The number of protons is the same, so it is still the same element."
+  - kind: mistake
+    q: "Is gravity strong because it rules the sky?"
+    a: "No. It is the weakest of the four, but it never cancels and reaches without limit."
+    why: "Electric charges come in two kinds that balance in a big lump of matter."
 ---
 **The three pieces.**
 

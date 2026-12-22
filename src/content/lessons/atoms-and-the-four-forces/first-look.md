@@ -13,6 +13,19 @@ sources:
   - { label: "CERN, The Standard Model", url: "https://home.cern/science/physics/standard-model" }
   - { label: "NASA, Sun Facts", url: "https://science.nasa.gov/sun/facts/" }
   - { label: "Wikimedia Commons, Atomic resolution Au(100), by Erwin Rossen", url: "https://commons.wikimedia.org/wiki/File:Atomic_resolution_Au100.JPG" }
+questions:
+  - kind: recall
+    q: "What decides which kind of atom it is?"
+    a: "The number of protons in its nucleus."
+    why: "One proton is hydrogen, two is helium, six is carbon."
+  - kind: apply
+    q: "An atom has 26 protons. Which element is it?"
+    a: "Iron."
+    why: "The proton count names the element, and 26 is iron."
+  - kind: mistake
+    q: "Is an atom solid all the way through?"
+    a: "No. Almost all its mass is in a tiny nucleus, and the electrons are far out round it."
+    why: "The electrons are much lighter than the nucleus."
 ---
 Everything you can touch is made of atoms: your hand, the air, the sea, the Moon. They are far too small to see. A typical atom is about a ten-millionth of a millimetre across, and a single hair is about a million atoms wide. But they are real, and this is a picture of some. It shows the surface of a piece of gold, and each small bump is one atom. No light could show this. The picture was made by a microscope that feels its way across a surface with a needle one atom wide at the tip.
 

@@ -15,6 +15,19 @@ sources:
   - { label: "Live Science, Planet Nine: is the search for this elusive world nearly over?", url: "https://www.livescience.com/space/planets/planet-nine-is-the-search-for-this-elusive-world-nearly-over" }
 lastChecked: 2026-11-13
 recheck: { what: "Whether Planet Nine, or any other large planet beyond Neptune, has been found", by: 2027-05-13 }
+questions:
+  - kind: recall
+    q: "When did Uranus overtake Neptune?"
+    a: "About 1822."
+    why: "Uranus takes 84 years round the Sun and Neptune about 165."
+  - kind: apply
+    q: "Neptune pulls Uranus along as Uranus catches up from behind. After Uranus passes, what does Neptune’s pull do?"
+    a: "It holds Uranus back, so Uranus falls behind its tables."
+    why: "That is why Uranus first ran ahead and then fell behind."
+  - kind: mistake
+    q: "Does explaining a planet’s odd orbit by an unseen planet always work?"
+    a: "No. Mercury’s extra turning was not explained by another planet, and it needed Einstein’s theory."
+    why: "Astronomers looked for a planet called Vulcan without success."
 ---
 **The timeline.**
 

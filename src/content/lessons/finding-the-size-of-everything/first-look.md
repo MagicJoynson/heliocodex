@@ -21,6 +21,19 @@ sources:
   - { label: "Hubble, Cepheids in Spiral Nebulae, The Observatory 48 (1925)", url: "https://articles.adsabs.harvard.edu/pdf/1925Obs....48..139H" }
   - { label: "NASA Science, NASA's Hubble Traces Hidden History of Andromeda Galaxy", url: "https://science.nasa.gov/missions/hubble/nasas-hubble-traces-hidden-history-of-andromeda-galaxy/" }
   - { label: "NASA Science, Hubble views the star that changed the universe (V1 in Andromeda)", url: "https://science.nasa.gov/missions/hubble/hubble-views-the-star-that-changed-the-universe/" }
+questions:
+  - kind: recall
+    q: "What rule did Henrietta Leavitt find?"
+    a: "A kind of star that brightens and dims has a steady beat that tells how bright it really is."
+    why: "Her rule opened the way to measuring distances to other galaxies."
+  - kind: apply
+    q: "Each step in the ladder used the one before. Why could the first galaxy distance not be measured by the shift of a star?"
+    a: "The shift is too small for anything beyond the nearest stars."
+    why: "That method works only for stars close by."
+  - kind: mistake
+    q: "Was it settled in 1920 that the Milky Way is the whole universe?"
+    a: "No. Shapley and Curtis argued it in the Great Debate, and Hubble’s Cepheid in Andromeda later settled it."
+    why: "Curtis held that spiral smudges were other galaxies."
 ---
 How far away is the Moon? You cannot pace it out. The Greeks did it with geometry. Around 129 BC an astronomer called Hipparchus compared how an eclipse of the Sun looked from two towns a known distance apart, and worked out that the Moon is between 62 and 73 times as far away as the Earth's centre is from its surface. The true figure is 60. This drawing is to scale. You could fit thirty Earths in a row into the gap, and light takes one and a quarter seconds to cross it.
 

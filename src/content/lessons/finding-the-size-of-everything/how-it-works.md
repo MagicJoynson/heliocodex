@@ -22,6 +22,19 @@ sources:
   - { label: "NASA Science, NASA's Hubble Traces Hidden History of Andromeda Galaxy", url: "https://science.nasa.gov/missions/hubble/nasas-hubble-traces-hidden-history-of-andromeda-galaxy/" }
   - { label: "NASA Science, Hubble views the star that changed the universe (V1 in Andromeda)", url: "https://science.nasa.gov/missions/hubble/hubble-views-the-star-that-changed-the-universe/" }
 lastChecked: 2026-11-12
+questions:
+  - kind: recall
+    q: "What did Bessel measure for 61 Cygni?"
+    a: "A shift of 0.31 of a second of arc, the first measured distance to a star."
+    why: "It is the width of a penny seen from 13 km away."
+  - kind: apply
+    q: "Why did astronomers send expeditions to places far apart to watch Venus cross the Sun?"
+    a: "The path and timing differ slightly between places, and the difference gives the distance to the Sun."
+    why: "Halley proposed the method in 1691."
+  - kind: mistake
+    q: "Could Leavitt use the telescopes at Harvard to measure her stars?"
+    a: "No. She was not allowed to use them and worked from glass photographs."
+    why: "She was paid from 1902 to measure the brightness of stars on photographs."
 ---
 **The Moon.** The average distance of the Moon is 384,400 km, which is 60.3 times the radius of the Earth. Hipparchus's range of 62 to 73 was a remarkable result for a man with no telescope and no clock. Today the distance is measured by timing flashes of laser light bounced off mirrors that the Apollo crews and Soviet rovers left on the surface. It is known to within a few tenths of a metre, and the Moon is found to be moving away by 3.8 cm a year.
 

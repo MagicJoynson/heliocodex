@@ -21,6 +21,19 @@ sources:
   - { label: "NASA NSSDC planetary fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" }
   - { label: "Planck Collaboration, Planck 2018 results VI: cosmological parameters", url: "https://arxiv.org/abs/1807.06209" }
   - { label: "Vera C. Rubin Observatory, First Look (23 June 2025)", url: "https://rubinobservatory.org/news/rubin-first-look" }
+questions:
+  - kind: recall
+    q: "What did the shape of the speeds in Rubin and Ford’s galaxy measurements show?"
+    a: "The speeds stayed high far out instead of falling, so unseen mass must be there."
+    why: "Speeds stayed at about 200 to 250 km/s."
+  - kind: apply
+    q: "Pulses repeat every 1.34 seconds. Why can the source not be as big as an ordinary star?"
+    a: "Light crosses only 400,000 km in 1.3 seconds, less than a third of the Sun’s width, so the source must be small."
+    why: "Nothing bigger could flash that fast."
+  - kind: mistake
+    q: "Does a result that overturns what is known deserve to be believed at once?"
+    a: "No. It should be checked hard, and these four were checked and held."
+    why: "Not being believed at first does not mean the others were foolish."
 ---
 **Leavitt's law, 1912.** Leavitt had already listed 1,777 stars that change in brightness in the two Magellanic Clouds, in a paper of 1908. For 25 of those in the Small Cloud she worked out the period, the time each takes to brighten, fade and brighten again. The shortest took just over a day and the longest 127 days. When she set each star's brightness against its period, the points fell along a line.
 
