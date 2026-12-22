@@ -1,6 +1,19 @@
 ---
 sources:
   - { label: "NASA, Sun facts", url: "https://science.nasa.gov/sun/facts/" }
+questions:
+  - kind: recall
+    q: "About how long would a Sun made of burning coal have lasted?"
+    a: "About 5,000 years."
+    why: "A ball of coal with the Sun’s mass, burned fast enough to give out as much heat as the Sun does, would be used up in about 5,000 years."
+  - kind: apply
+    q: "A star has the same fuel as the Sun but uses it twice as fast. Does the fuel last longer or less long?"
+    a: "Less long: half as long."
+    why: "A fuel store divided by the rate of use gives the lifetime, so doubling the rate halves it."
+  - kind: mistake
+    q: "Is the Sun a giant ball of fire?"
+    a: "No. Nothing in it is burning."
+    why: "Fire is a chemical change that needs oxygen, but the Sun’s light comes from changes inside the cores of atoms, which give out millions of times more energy from the same amount of stuff."
 ---
 The Sun is not on fire. A fire needs air, and there is none in space. A Sun made of burning coal would have gone out long ago.
 

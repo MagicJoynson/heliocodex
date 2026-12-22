@@ -5,6 +5,19 @@ sources:
   - { label: "NASA, Parker Solar Probe", url: "https://science.nasa.gov/mission/parker-solar-probe/" }
   - { label: "NOAA Space Weather Prediction Center, Sunspots and the solar cycle", url: "https://www.swpc.noaa.gov/phenomena/sunspotssolar-cycle" }
   - { label: "NASA NSSDC Moon fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
+questions:
+  - kind: recall
+    q: "How long does sunlight take to reach the Earth?"
+    a: "8 minutes 19 seconds."
+    why: "The Sun is about 150 million km away, and light covers that distance in 8 minutes 19 seconds."
+  - kind: apply
+    q: "A group of sunspots is ten Earths across. About how many such groups would fit side by side across the Sun?"
+    a: "About 11."
+    why: "The Sun is 109 Earths wide, and 109 divided by 10 is just under 11."
+  - kind: mistake
+    q: "Could a ship with a perfect heat shield land on the Sun’s surface?"
+    a: "No. There is no solid surface to land on."
+    why: "The Sun is gas all the way through, and the sharp edge we see is only the depth at which the gas becomes too thick to see through."
 ---
 The Sun is a star. It looks different from the others only because it is so close: the next nearest is about 270,000 times further away.
 

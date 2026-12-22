@@ -9,6 +9,19 @@ sources:
   - { label: "Christensen-Dalsgaard, Helioseismology (Reviews of Modern Physics, 2002)", url: "https://arxiv.org/abs/astro-ph/0207403" }
   - { label: "NASA NSSDC Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
   - { label: "NASA Space Place, Why is the sky blue?", url: "https://spaceplace.nasa.gov/blue-sky/en/" }
+questions:
+  - kind: recall
+    q: "Which layer of the Sun is the only place where fusion happens?"
+    a: "The core."
+    why: "Only there is the gas hot and dense enough, at about 15.7 million K and 150 times the density of water."
+  - kind: apply
+    q: "Raymond Davis found a third of the neutrinos expected, because his tank caught only one of their three kinds. If it had caught all three, how many would it have found?"
+    a: "All of them: the full number the theory predicts."
+    why: "Neutrinos change from one kind to another on the way here, and detectors that catch all three kinds found the full number in 2001."
+  - kind: mistake
+    q: "Seen from space, what colour is the Sun?"
+    a: "White."
+    why: "Sunlight is a mix of every colour and the eye reads the mix as white; from the ground, the air scatters some of the blue out of the beam, so the Sun looks yellowish."
 ---
 By mass the Sun is about 73% hydrogen and 25% helium, with every other element making up under 2%. All of it is plasma: gas hot enough for its atoms to have lost electrons, so that it carries electric current and is pushed about by magnetism.
 

@@ -15,6 +15,19 @@ sources:
   - { label: "NASA, Voyager Interstellar Mission", url: "https://science.nasa.gov/mission/voyager/interstellar-mission" }
   - { label: "NASA, NASA Renames Solar Probe Mission to Honor Pioneering Physicist Eugene Parker", url: "https://www.nasa.gov/feature/goddard/2017/nasa-renames-solar-probe-mission-to-honor-pioneering-physicist-eugene-parker" }
 lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "Which two spacecraft have crossed the heliopause, and in which years?"
+    a: "Voyager 1 in 2012 and Voyager 2 in 2018."
+    why: "Voyager 1 crossed in August 2012 at 121 times the Earth’s distance from the Sun, and Voyager 2 in November 2018 at 119 times."
+  - kind: apply
+    q: "The Sun loses about 1.5 million tonnes a second to the wind and about 4 million tonnes a second to its light. What is the total?"
+    a: "About 5.5 million tonnes a second."
+    why: "The two losses are added: 1.5 million plus 4 million."
+  - kind: mistake
+    q: "Is there nothing at all beyond the heliopause?"
+    a: "No. There is the thin gas between the stars."
+    why: "Voyager 1 found that gas to be denser and colder than the solar wind it had left."
 ---
 **Why there is a wind.** The Sun's outer atmosphere, the corona, is so hot that the Sun's gravity cannot hold on to it. It boils away into space all the time. This is the solar wind: mostly protons and electrons, carrying some of the Sun's magnetic field along with them.
 

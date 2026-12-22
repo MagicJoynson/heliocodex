@@ -5,6 +5,19 @@ sources:
   - { label: "NASA Goddard, Heliosphere (history of the solar wind: Biermann, Parker, Mariner 2)", url: "https://science.gsfc.nasa.gov/attic/sunearthday.nasa.gov/2006/locations/heliosphere.php" }
   - { label: "NASA JPL, Mariner 2", url: "https://www.jpl.nasa.gov/missions/mariner-2/" }
   - { label: "NASA, NASA's Voyager 1 Makes History, Reaching One Light-Day From Earth", url: "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/" }
+questions:
+  - kind: recall
+    q: "What makes a comet’s gas tail point straight away from the Sun?"
+    a: "The solar wind."
+    why: "A stream of tiny electric particles leaves the Sun in every direction and blows the gas back, whichever way the comet is travelling."
+  - kind: apply
+    q: "Sunlight reaches the Earth in 8 minutes. Does the solar wind, at 400 km a second, arrive sooner or later?"
+    a: "Later: after about four days."
+    why: "The wind is matter, not light, and at 400 km a second it needs about four days to cover the distance to the Earth."
+  - kind: mistake
+    q: "Have the two Voyager spacecraft left the Solar System?"
+    a: "No. They have left the Sun’s bubble of wind."
+    why: "The Sun’s gravity reaches very much further than the bubble, and the most distant comets are far beyond the Voyagers."
 ---
 The Sun gives out more than light. It also blows a wind.
 

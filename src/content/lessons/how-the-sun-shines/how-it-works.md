@@ -8,6 +8,19 @@ sources:
   - { label: "ABC Science, Dr Karl: Lazy Sun is less energetic than compost", url: "http://www.abc.net.au/science/articles/2012/04/17/3478276.htm" }
   - { label: "Feulner, The faint young Sun problem (Reviews of Geophysics, 2012)", url: "https://arxiv.org/abs/1204.4449" }
 lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "When four hydrogen nuclei become one helium nucleus, what share of their mass disappears?"
+    a: "About 0.7 per cent."
+    why: "The helium has 0.7 per cent less mass than the four protons that went in, and that difference is the Sun’s entire output."
+  - kind: apply
+    q: "A star’s core turns 1,000 tonnes of hydrogen into helium each second. About how much mass leaves as energy?"
+    a: "About 7 tonnes."
+    why: "The same 0.7 per cent applies, and 0.7 per cent of 1,000 tonnes is 7 tonnes."
+  - kind: mistake
+    q: "Is the sunlight falling on your hand only eight minutes old?"
+    a: "No. The last stretch took 8 minutes, but the energy was made in the core many thousands of years ago."
+    why: "The trip from the surface takes 8 minutes, but the energy was released in the core and staggered outwards for many thousands of years first."
 ---
 **An old puzzle.** In the 1800s nobody knew what kept the Sun hot. The best idea was that it was slowly shrinking, and that the squeeze warmed it. That would keep it going for a few tens of millions of years. Geologists and biologists, though, were finding that the Earth was far older than that. Something was missing.
 
