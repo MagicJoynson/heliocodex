@@ -107,6 +107,10 @@ body:has(.reading-head.with-pic) { overflow-x: clip; }
 .prose figure:has(svg.chart) { background: #0e0e10; border: 1px solid var(--rule); border-radius: 4px; padding: 1rem 1rem .9rem; }
 /* numbered keys: a drawing's words become numbers on a phone, with the words in a list under it */
 .prose svg.chart .km { display: none; }
+/* a drawing can carry a second layout for a phone: sv-wd is drawn on wide screens, sv-ph under 560px wide (the script in ChartFit.astro sets .phone) */
+.prose svg.chart .sv-ph { display: none; }
+.prose svg.chart.phone .sv-ph { display: inline; }
+.prose svg.chart.phone .sv-wd { display: none; }
 .prose .chart-key { display: none; }
 /* "narrow" is set by the script in Reading.astro when a drawing is shown under 560px wide, on a phone or in a narrow column */
 .prose figure.narrow {

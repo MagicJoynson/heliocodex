@@ -10,6 +10,8 @@
       const vb = svg.viewBox.baseVal, w = svg.getBoundingClientRect().width;
       if (!vb || !vb.width || !w) continue;
       svg.closest('figure')?.classList.toggle('narrow', w < 560 && svg.classList.contains('keyed'));
+      // a drawing shown under 560px wide takes its phone layout: groups marked sv-ph show, groups marked sv-wd hide (see reading.css)
+      svg.classList.toggle('phone', w < 560);
       const scale = w / vb.width, texts = [...svg.querySelectorAll<SVGTextElement>('text')].filter((t) => !t.closest('.km'));
       const extra = [...svg.querySelectorAll<SVGElement>('.km text, tspan')];
       for (const t of [...texts, ...extra] as unknown as HTMLElement[]) if (!t.dataset.fs) t.dataset.fs = String(parseFloat(getComputedStyle(t).fontSize) || 16);
