@@ -82,6 +82,12 @@ body:has(.reading) { background: #0b0b0c; }
   .table-scroll td { font-size: .97em; }
   .table-scroll th:first-child, .table-scroll td:first-child { padding-inline-start: 0; }
 }
+/* a table of numbers with short headings (the rest of each heading is there for screen readers) stays a
+   table on a phone, so its headings are set narrower */
+@media (max-width: 560px) {
+  .prose .table-scroll th:has(.vh), .prose .table-scroll thead:has(.vh) th { font-family: inherit; text-transform: none; letter-spacing: 0; padding-inline: .25rem; }
+  .prose .table-scroll thead:has(.vh) th:first-child { padding-inline-start: 0; }
+}
 /* A table that still does not fit a phone is set as one block a row, each figure under its column's name
    (the script in ChartFit.astro adds .stack only when it measures that the table would scroll). */
 .prose .table-scroll.stack { overflow: visible; background: none; }
