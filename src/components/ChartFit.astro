@@ -101,12 +101,12 @@
     const whole = k.parentElement!.style.whiteSpace === 'nowrap' ? k.parentElement! : k;
     equations.set(line, [...(equations.get(line) ?? []), whole]);
   }
-  const widths = new WeakMap<Element, number>();
+  const lineWidths = new WeakMap<Element, number>();
   const lines = new ResizeObserver((seen) => {
     for (const { target } of seen) {
       const line = target as HTMLElement, width = line.clientWidth;
-      if (!width || widths.get(line) === width) continue;
-      widths.set(line, width);
+      if (!width || lineWidths.get(line) === width) continue;
+      lineWidths.set(line, width);
       for (const eq of equations.get(line)!) {
         eq.classList.remove('long-eq');
         eq.removeAttribute('tabindex');

@@ -222,7 +222,7 @@ export const CRAFT: Craft[] = [
         'On 1 January 2019 it flew past a second target, a small Kuiper belt object called Arrokoth, the most distant world explored up close. On the way it had also photographed Jupiter’s moons Io, Europa and Ganymede.',
       ] },
       { title: 'Where it is now', paras: [
-        'On 1 October 2024 New Horizons reached 60 times the Earth’s distance from the Sun, nearly twice as far out as Pluto was on the day of the flyby. On 23 June 2026 it woke in good health from 321 days of hibernation, and is still heading out through the Kuiper belt.',
+        'On 1 October 2024 New Horizons reached 60 times the Earth’s distance from the Sun, nearly twice as far out as Pluto was on the day of the flyby. On 23 June 2026 it woke in good health from 321 days of hibernation. NASA put it about 9.5 billion km from the Earth then, still heading out through the Kuiper belt.',
       ] },
     ],
     more: [['Pluto', '/worlds/pluto'], ['Charon', '/worlds/charon'], ['Arrokoth', '/worlds/arrokoth']],
@@ -239,12 +239,12 @@ export const CRAFT: Craft[] = [
     launched: '2011-08-05',
     to: 'Jupiter',
     status: 'active',
-    asOf: '22 November 2026',
+    asOf: '22 December 2026',
     lead: 'A solar-powered spacecraft that has been circling Jupiter since 2016, looking at what lies beneath the clouds: the core, the magnetic field and the storms.',
     cells: [
       { key: 'found', label: 'Launched', value: '5 August 2011', note: 'From Cape Canaveral, on an Atlas V rocket.' },
       { key: 'mass', label: 'Solar arrays', value: '3', note: 'Each reaches about 9 metres from the craft. Juno is the first solar-powered spacecraft NASA designed to work so far from the Sun.' },
-      { key: 'seen', label: 'Status', value: 'Still in orbit', note: 'NASA’s picture of the day for 22 November 2026 says Juno is still in its long orbit, passing close to Jupiter every 33 days. Its mission page still gives September 2025 as the planned end of the extended mission, and says nothing newer about the end.' },
+      { key: 'seen', label: 'Status', value: 'Still in orbit', note: 'NASA’s live Deep Space Network page showed Juno sending data to a dish at Canberra on 22 December 2026. Its mission page still gives September 2025 as the planned end of the extended mission, and says nothing newer about the end.' },
       { key: 'distance', label: 'Arrived', value: '4 July 2016', note: 'It slowed with a 35-minute engine burn. Its orbit began at 53 days long and had been shortened to 33 days by February 2024.' },
       { key: 'type', label: 'Kind', value: 'Orbiter', note: 'It stays in orbit round Jupiter, swinging in to about 3,500 km above the cloud tops and out again.' },
     ],
@@ -264,7 +264,7 @@ export const CRAFT: Craft[] = [
         'Juno has also been a visitor to the moons. It flew by Ganymede on 7 June 2021 and Europa on 29 September 2022, and by Io in December 2023 and February 2024, where it showed fresh lava fields.',
       ] },
       { title: 'Where it is now', paras: [
-        'The first, main mission ended in July 2021. NASA then extended it with 42 more orbits. NASA’s own page still gives September 2025 as the planned end of that extension, and says the spacecraft’s orbit would then decay on its own. Later NASA pages show it carried on: it passed the moon Thebe on 1 May 2026, and on 22 November 2026 NASA wrote that it is still in orbit.',
+        'The first, main mission ended in July 2021. NASA then extended it with 42 more orbits. NASA’s own page still gives September 2025 as the planned end of that extension, and says the spacecraft’s orbit would then decay on its own. It has carried on past that date: it passed the moon Thebe on 1 May 2026, and on 22 December 2026 NASA’s Deep Space Network was receiving data from it.',
       ] },
     ],
     more: [['Jupiter', '/jupiter'], ['Europa', '/worlds/europa'], ['Io', '/worlds/io'], ['Ganymede', '/worlds/ganymede'], ['Fly to Jupiter in 3D', '/explore?go=jupiter']],
@@ -272,7 +272,8 @@ export const CRAFT: Craft[] = [
       { label: 'NASA, Juno', url: 'https://science.nasa.gov/mission/juno/' },
       { label: 'NASA, Juno orbits', url: 'https://science.nasa.gov/mission/juno/juno-orbits/' },
       { label: 'NASA, Juno stories', url: 'https://science.nasa.gov/mission/juno/stories/' },
-      { label: 'NASA, picture of the day, 22 November 2026', url: 'https://science.nasa.gov/image-article/apod-2026-november-22-swirls-and-colors-on-jupiter-from-juno/' },
+      { label: 'NASA, Deep Space Network Now, a live page, seen 22 December 2026', url: 'https://eyes.nasa.gov/apps/dsn-now/dsn.html' },
+      { label: 'NASA, Juno and the moon Thebe, May 2026', url: 'https://science.nasa.gov/photojournal/nasas-juno-misson-captures-jupiter-moon-thebe/' },
     ],
   },
   {
