@@ -4,6 +4,19 @@ sources:
   - { label: "NASA, Messier 42 (the Orion Nebula)", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-42/" }
   - { label: "Kounkel et al. 2017, The Gould's Belt Distances Survey (GOBELINS), Orion Nebula Cluster distance", url: "https://arxiv.org/abs/1609.04041" }
   - { label: "NASA, Stars", url: "https://science.nasa.gov/universe/stars/" }
+questions:
+  - kind: recall
+    q: "What does “nebula” mean, and what happens inside one?"
+    a: "It is Latin for cloud. Gravity clumps the gas until a clump falls in on itself and a star switches on."
+    why: "The middle is squeezed and heats until hydrogen fuses."
+  - kind: apply
+    q: "You see a nebula with a bright dot in the middle and a ring of glowing gas round it. Is it a star nursery?"
+    a: "No. It marks the end of a star, a star like the Sun that has puffed its outer layers off."
+    why: "The dot is the ember left behind, as in the Ring Nebula."
+  - kind: mistake
+    q: "Is the Orion Nebula visible only through a telescope?"
+    a: "No. On a dark night it shows as a faint fuzzy patch below Orion’s belt."
+    why: "It is about 1,300 light years away and bright enough to see by eye."
 ---
 The space between the stars is not quite empty. Here and there it holds huge clouds of gas and dust. A cloud like this is called a nebula, which is the Latin word for cloud.
 

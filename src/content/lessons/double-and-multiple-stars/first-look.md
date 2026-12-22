@@ -4,6 +4,19 @@ sources:
   - { label: "Bond et al. 2017, The Astrophysical Journal 840, 70", url: "https://doi.org/10.3847/1538-4357/aa6af8" }
   - { label: "Raghavan et al. 2010, The Astrophysical Journal Supplement 190, 1", url: "https://doi.org/10.1088/0067-0049/190/1/1" }
   - { label: "Doyle et al. 2011, Science 333, 1602", url: "https://doi.org/10.1126/science.1210923" }
+questions:
+  - kind: recall
+    q: "What kind of star is Sirius’s partner, Sirius B?"
+    a: "A white dwarf, the small dense leftover of a star that has died."
+    why: "The two go round each other once every 50 years."
+  - kind: apply
+    q: "A planet orbits both stars of a close pair. What would you see in its sky?"
+    a: "Two suns."
+    why: "Kepler-16b is a real planet like this, found because its two stars pass in front of each other."
+  - kind: mistake
+    q: "Is a star like the Sun usually alone?"
+    a: "No. About two in every three stars like the Sun have a partner."
+    why: "A survey of 454 Sun-like stars found 56 in 100 systems were single, but the other systems hold more than one star each."
 ---
 The Sun is a star on its own. A great many stars are not. They come in pairs, each one going round the other, held together by gravity. A pair like this is called a double star, or a binary.
 

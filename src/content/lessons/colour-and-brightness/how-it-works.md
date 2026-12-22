@@ -10,6 +10,19 @@ sources:
   - { label: "University of St Andrews, MacTutor, Annie Jump Cannon", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Cannon/" }
   - { label: "Science History Institute, Cecilia Payne-Gaposchkin", url: "https://www.sciencehistory.org/education/scientific-biographies/cecilia-payne-gaposchkin/" }
 lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "Why is the Sun’s light white, not green, when it peaks in the green?"
+    a: "The peak is broad, so the star also gives out plenty of red and blue."
+    why: "The eye reads the whole mixture as white."
+  - kind: apply
+    q: "A star is moved to twice the distance. How much fainter does it look?"
+    a: "Four times fainter."
+    why: "Light thins out with the square of the distance."
+  - kind: mistake
+    q: "Do letters O, B, A, F, G, K, M run in alphabetical order of temperature?"
+    a: "No. The order is an accident of history."
+    why: "The classes were first lettered by the strength of one set of lines, then shuffled into order of temperature."
 ---
 **Colour is temperature.** Anything hot and dense glows, and the hotter it is the bluer its light. So the colour of a star gives the temperature of its surface, with no need to go there. Temperatures here are in kelvin: the same size of degree as Celsius, counted from absolute zero.
 

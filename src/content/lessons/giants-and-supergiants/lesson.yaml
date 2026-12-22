@@ -4,6 +4,14 @@ order: 14
 summary: "A star near the end of its life can swell beyond belief. The biggest would swallow the inner planets whole, yet are thinner than the air you breathe."
 scene: "A moving drawing to scale of the Sun swelling into a red giant, a drawing to scale of the Sun beside five giant stars, real pictures of the faces of two supergiants and of the first star seen close up in another galaxy, and a real photograph of what a supergiant leaves behind."
 view: { target: neighbourhood }
+guess:
+  question: "How wide will the Sun swell as a red giant, as a multiple of its present width?"
+  options:
+    - { label: "About twice as wide" }
+    - { label: "About 10 times as wide" }
+    - { label: "More than 200 times as wide" }
+  answer: 2
+  reveal: "More than 200 times. It will swallow Mercury and Venus, and one careful calculation says the Earth too."
 terms: [red-giant, main-sequence, luminosity, nuclear-fusion, variable-star, supernova, planetary-nebula, white-dwarf]
 needs: [how-stars-live-and-die]
 next: [supernovae, stars-that-change, white-dwarfs]

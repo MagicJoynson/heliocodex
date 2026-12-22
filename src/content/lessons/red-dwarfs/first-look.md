@@ -17,6 +17,19 @@ sources:
   - { label: "ESA/Hubble, Hubble's view of Proxima Centauri", url: "https://esahubble.org/images/potw1343a/" }
   - { label: "NASA, TRAPPIST-1 system", url: "https://science.nasa.gov/exoplanets/trappist1/" }
   - { label: "Gillon et al. 2017, Seven temperate terrestrial planets around the nearby ultracool dwarf star TRAPPIST-1 (Nature, arXiv)", url: "https://arxiv.org/abs/1703.01424" }
+questions:
+  - kind: recall
+    q: "About what share of all stars in our galaxy are thought to be red dwarfs?"
+    a: "About three quarters."
+    why: "They are the commonest kind of star, though none can be seen without a telescope."
+  - kind: apply
+    q: "A red dwarf with a tenth of the Sun’s mass and the Sun, both just born. Which will still shine in 100 billion years?"
+    a: "The red dwarf."
+    why: "It will shine for more than 6 trillion years, while the Sun lasts about 10 billion."
+  - kind: mistake
+    q: "Is a quiet-looking red dwarf a calm place?"
+    a: "No. Many throw off sudden flares of light and X-rays."
+    why: "In March 2016 Proxima brightened 68 times over in a flare that lasted about an hour."
 ---
 What is the commonest kind of star? Not one like the Sun, and not any star you have ever seen. It is the red dwarf: a small, cool, dim star, glowing a dull orange-red. About three-quarters of all the stars in our galaxy are thought to be red dwarfs. Of the 60 or so stars nearest to the Sun, most are. And not one red dwarf anywhere in the sky is bright enough to see without a telescope.
 

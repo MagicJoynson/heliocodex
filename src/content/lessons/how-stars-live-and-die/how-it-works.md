@@ -11,6 +11,19 @@ sources:
   - { label: "NASA Imagine the Universe, White dwarfs", url: "https://imagine.gsfc.nasa.gov/science/objects/dwarfs2.html" }
   - { label: "Chandra X-ray Observatory, Chandra Fact Sheet - the Man Behind the Name", url: "https://chandra.harvard.edu/press/fact5-2.html" }
 lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "What is a star’s core made of when it collapses in a violent ending?"
+    a: "Iron."
+    why: "Fusing iron gives no energy back, so nothing holds the core up."
+  - kind: apply
+    q: "A cluster’s heavy blue stars have already left the main sequence. Is it young or old?"
+    a: "Old, or at least old enough for the heavy stars to have burnt out."
+    why: "All stars in a cluster are the same age, and the heavier ones leave the main sequence first."
+  - kind: mistake
+    q: "Do bigger stars last longer because they have more fuel?"
+    a: "No. They waste it, and the biggest last the shortest time."
+    why: "Doubling the mass gives about eleven times as much light, so the fuel runs out far faster."
 ---
 Nobody has watched a star live out its life. A human lifetime is far too short. What we have instead is millions of stars at every age, like a photograph of a crowd, and the physics to put them in order. Most of this lesson is that reasoning, tested against what telescopes see.
 

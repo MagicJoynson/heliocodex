@@ -23,6 +23,19 @@ sources:
   - { label: "Luhman, Discovery of a ~250 K Brown Dwarf at 2 pc from the Sun", url: "https://arxiv.org/abs/1404.6501" }
   - { label: "Luhman et al., JWST/NIRSpec Observations of the Coldest Known Brown Dwarf", url: "https://arxiv.org/abs/2311.17316" }
   - { label: "Rebolo et al., Brown Dwarfs in the Pleiades Cluster Confirmed by the Lithium Test", url: "https://arxiv.org/abs/astro-ph/9607002" }
+questions:
+  - kind: recall
+    q: "How heavy must an object be to shine as a star, in Jupiters?"
+    a: "At least 80 times the mass of Jupiter."
+    why: "Only then are its centre hot and squeezed enough to burn hydrogen."
+  - kind: apply
+    q: "A brown dwarf is made 80 times as heavy as Jupiter. Would you expect it to be far bigger?"
+    a: "No. It would be about as wide as Jupiter."
+    why: "Extra weight squeezes the inside tighter, so the object hardly grows."
+  - kind: mistake
+    q: "Do brown dwarfs have no heat at all because they never lit as stars?"
+    a: "No. They glow with heat left over from their making."
+    why: "A young one can be around 2,500 degrees, and they spend their lives cooling and fading."
 ---
 What do you call something too big to be a planet and too small to be a star? A brown dwarf. A star shines because its centre is hot and squeezed enough to burn hydrogen. That takes at least 80 times the mass of Jupiter. Anything lighter never lights properly. Brown dwarfs are the ones that fell short: balls of gas between about 13 and 80 times the mass of Jupiter, made the way stars are made, but without a star's fire. Even the 13 has a meaning: above it, a brown dwarf can burn a rarer, heavier form of hydrogen called deuterium for a while, and glows brighter for it.
 

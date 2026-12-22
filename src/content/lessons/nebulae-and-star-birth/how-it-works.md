@@ -7,6 +7,19 @@ sources:
   - { label: "NASA Space Place, What is a nebula?", url: "https://spaceplace.nasa.gov/nebula/en/" }
   - { label: "NIST, CODATA 2022: the Loschmidt constant", url: "https://physics.nist.gov/cgi-bin/cuu/Value?n0std" }
 lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "What are the five kinds of nebula?"
+    a: "Emission, reflection, dark, planetary and supernova remnant."
+    why: "They are sorted by how they are seen, and the last two are clouds thrown out by dying stars."
+  - kind: apply
+    q: "A patch of the sky looks like a hole with no stars in it. What might it be?"
+    a: "A dark nebula, where dust blocks the light of what lies behind."
+    why: "William Herschel called such a patch a hole in the sky."
+  - kind: mistake
+    q: "Is a planetary nebula a cloud in which planets form?"
+    a: "No. The name is an accident, and it is a shell blown off by a dying star."
+    why: "The bare core, a white dwarf, lights the drifting gas with ultraviolet."
 ---
 A nebula is a cloud of gas, mostly hydrogen and helium, mixed with fine dust. The word covers two very different things: clouds where stars are forming, and clouds thrown out by stars that are dying.
 

@@ -7,6 +7,19 @@ sources:
   - { label: "Bond et al. 2017, The Astrophysical Journal 840, 70", url: "https://doi.org/10.3847/1538-4357/aa6af8" }
   - { label: "Doyle et al. 2011, Science 333, 1602", url: "https://doi.org/10.1126/science.1210923" }
 lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "What are the three ways to find a pair of stars?"
+    a: "See both, watch the light dip, or watch the colour shift."
+    why: "The first needs a wide pair, the second an edge-on orbit, and the third a star whose light rocks to and fro."
+  - kind: apply
+    q: "Two stars take 80 years to orbit each other and are about 24 times the Earth’s distance apart. Why does that weigh them?"
+    a: "A wider orbit and shorter lap mean a stronger pull, so more mass."
+    why: "Orbits like this are the direct way to weigh a star."
+  - kind: mistake
+    q: "Are there fewer stars in single systems than in systems with more than one?"
+    a: "No. Single systems are the largest share, though stars in groups are more numerous in total."
+    why: "Out of 100 systems, the 56 single ones hold 56 stars and the other 44 hold at least 102."
 ---
 A binary star is two stars in orbit round each other. Neither one stands still in the middle. Both go round the balance point between them, the barycentre, and the heavier star makes the smaller circle.
 

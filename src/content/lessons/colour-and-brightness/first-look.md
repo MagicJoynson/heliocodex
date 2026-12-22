@@ -6,6 +6,19 @@ sources:
   - { label: "de Almeida and others, Distances of the blue supergiants P Cygni and Rigel (MNRAS, 2022)", url: "https://arxiv.org/abs/2204.00372" }
   - { label: "Moravveji and others, Asteroseismology of the nearby SN-II progenitor Rigel (Astrophysical Journal, 2012)", url: "https://arxiv.org/abs/1201.0843" }
   - { label: "ESA, The 150 stars in the Hipparcos Catalogue with highest apparent magnitude", url: "https://www.cosmos.esa.int/documents/532822/553347/table365-new.pdf/71c27a1d-5893-438a-8999-187dc1d5ce84" }
+questions:
+  - kind: recall
+    q: "Which is hotter, Betelgeuse or Rigel?"
+    a: "Rigel, which is blue-white."
+    why: "Red stars are the coolest and blue the hottest, and the Sun is in between."
+  - kind: apply
+    q: "A star looks faint in the sky. Does that mean it gives out little light?"
+    a: "Not necessarily. It may be far away."
+    why: "Brightness depends on both how powerful a star is and how near."
+  - kind: mistake
+    q: "Is the North Star the brightest star in the sky?"
+    a: "No. It is not in the top forty."
+    why: "It is famous because it hardly moves as the sky turns."
 ---
 Look closely on a clear night and you will see that the stars are not all white. Betelgeuse, in the shoulder of Orion, is orange. Rigel, at Orion's foot, is blue-white.
 

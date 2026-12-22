@@ -16,6 +16,19 @@ sources:
   - { label: "Ohnaka and others, High spectral resolution imaging of the dynamical atmosphere of Antares (A&A, 2013)", url: "https://arxiv.org/abs/1304.4800" }
   - { label: "ESO, First close-up picture of a star outside our galaxy", url: "https://www.eso.org/public/news/eso2417/" }
 lastChecked: 2026-11-12
+questions:
+  - kind: recall
+    q: "How long will the Sun stay a red giant?"
+    a: "About a billion years."
+    why: "Near the end its centre reaches about 100 million degrees and helium starts to burn."
+  - kind: apply
+    q: "Rigel is a blue supergiant with a surface about twice as hot as the Sun. Is it small and dim like a blue dwarf?"
+    a: "No. It is 74 times as wide and gives out about 120,000 times the Sun’s light."
+    why: "A star’s colour says its temperature, and its width shows how much surface it has to shine with."
+  - kind: mistake
+    q: "Are all supergiants red?"
+    a: "No. Rigel is a blue-white supergiant."
+    why: "Heavy stars can swing between blue and red more than once before the end."
 ---
 **Why swell?** It seems backwards that a star running out of fuel should grow. The key is the centre. When the hydrogen there is gone, nothing holds the centre up, so it shrinks under its own weight and heats. Hydrogen just outside it begins to burn in a thin shell, faster than the centre ever burned. All that extra heat pushes the outer layers out, and as they spread they cool, from white-yellow to orange-red. So a red giant is two things at once: a small, dense, very hot centre, and a vast, thin, cool wrapping.
 
