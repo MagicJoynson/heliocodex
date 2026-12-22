@@ -6,9 +6,9 @@ sources:
   - { label: "Ferguson, Dickinson & Williams, The Hubble Deep Fields (Annual Review of Astronomy and Astrophysics, 2000)", url: "https://arxiv.org/abs/astro-ph/0004319" }
 questions:
   - kind: recall
-    q: "What is a telescope’s main job?"
-    a: "To catch more light, not to make things bigger."
-    why: "Faint things send very little light, so the telescope has to collect what it can and bring it to one point."
+    q: "Why do so many big telescopes stand on mountain tops, far from cities?"
+    a: "The air there is thin and steady, and there are no city lights."
+    why: "Thin steady air blurs the starlight less, and glare from city lamps would drown the faint light being collected."
   - kind: apply
     q: "Hubble is only about 500 km up. Why put a telescope in space at all?"
     a: "To get above the air, which makes stars twinkle and blurs the view."

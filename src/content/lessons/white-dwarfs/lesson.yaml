@@ -11,7 +11,7 @@ guess:
     - { label: "About as big as Jupiter" }
     - { label: "About as big as the Sun" }
   answer: 0
-  reveal: "Smaller than the Earth, about 5,630 km in radius. It is a dead core crushed tight."
+  reveal: "Smaller than the Earth, about 5,630 km in radius."
 terms: [white-dwarf, red-giant, planetary-nebula, density, chandrasekhar-limit, binary-star, supernova, nuclear-fusion]
 needs: [how-stars-live-and-die]
 next: [neutron-stars-and-pulsars, what-a-black-hole-is]
