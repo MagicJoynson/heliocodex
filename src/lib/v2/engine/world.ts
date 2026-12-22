@@ -551,7 +551,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     'night-sky': 'Real stars at their measured distances, seen from outside the sky. The Pleiades and the Orion Nebula are each placed by one measured distance',
     'milky-way': 'The galaxy’s shape is reconstructed from measurements made from inside it, because no one has seen it from outside. It is a model, and its points of light stand in for stars: they are not real ones',
     'local-group': 'Andromeda, Triangulum and the Magellanic Clouds are models, placed and tilted as measured',
-    'cosmic-web': 'Real SDSS galaxies. Distances are approximate, worked out from redshift at 70 km/s per megaparsec. Blank sky was not surveyed',
+    'cosmic-web': 'Real SDSS galaxies. Distances are approximate, worked out from redshift at 70 km/s per megaparsec. Blank sky was not surveyed. Galaxies in crowded places are drawn brighter, with a glow',
     cmb: 'The sphere is 46 billion light years in radius: the comoving distance to where the oldest light started, in today’s stretched-out space, though the universe is only 13.8 billion years old. That light was released about 380,000 years after the Big Bang. Nothing is really this far away, and its tiny differences are shown far stronger than they are',
   };
   function placeAt(fromSun: number, nearId: string): { id: string; band: Context['band'] } | null {
@@ -877,7 +877,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
 
     const now = performance.now();
     if (now - readoutAt < 120 && f.mode !== 'cruise') return;
-    // on a trip the note is the destination's, from start to finish: it does not change as you pass through other places on the way
+    // on a trip the place is the destination from start to finish: it does not change as you pass through others on the way. Its note waits until you are there
     const farNow = f.mode === 'cruise' && f.endFromSun !== undefined ? placeAt(f.endFromSun, 'sun') : placeAt(len(cam), nearId);
     const illustrative = onTerrain && !terrain.source.resolution && f.alt < terrain.radius * 0.5;
     readoutAt = now;
@@ -888,7 +888,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       dist: f.mode !== 'free' ? Math.max(0, len(sub(flight.target.centre(), cam)) - flight.target.radius) : f.alt,
       far: f.mode === 'cruise' ? !!placeAt(len(cam), nearId) : !!farNow,
       illustrative,
-      note: (illustrative ? 'Illustrative terrain. The hills and craters here are generated to make the view feel real; they are not the measured surface of Mars' : undefined) ?? (farNow ? PLACE_NOTES[farNow.id] : undefined) ?? (() => { const y = new Date(system.timeMs).getUTCFullYear(); return y < 1800 || y > 2050 ? `Planet and moon positions are approximate in ${y}` : y < 2000 || y > 2040 ? `Moon positions are approximate in ${y}` : undefined; })() ?? (onTerrain && terrain.source.resolution ? `Detail finer than ${fmtRes(terrain.source.resolution)} is generated, not measured` : onTerrain && !terrain.source.resolution && dBody - terrain.radius <= GENERATED_FROM ? 'This ground is generated, not measured' : undefined),
+      note: (illustrative ? 'Illustrative terrain. The hills and craters here are generated to make the view feel real; they are not the measured surface of Mars' : undefined) ?? (farNow && f.mode !== 'cruise' ? PLACE_NOTES[farNow.id] : undefined) ?? (() => { const y = new Date(system.timeMs).getUTCFullYear(); return y < 1800 || y > 2050 ? `Planet and moon positions are approximate in ${y}` : y < 2000 || y > 2040 ? `Moon positions are approximate in ${y}` : undefined; })() ?? (onTerrain && terrain.source.resolution ? `Detail finer than ${fmtRes(terrain.source.resolution)} is generated, not measured` : onTerrain && !terrain.source.resolution && dBody - terrain.radius <= GENERATED_FROM ? 'This ground is generated, not measured' : undefined),
       tech: `${backend} · ${depthMode} · ${stats.tiles} tiles (${stats.live} kept, ${stats.queued} coming, ${stats.built} built, ${stats.inflight} out) · level ${stats.deepest} · ${fpsShown} fps · ${ratio.toFixed(2)}x`,
     });
   }
@@ -906,7 +906,9 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     return norm(add(scale(az, Math.cos(t)), [0, Math.sin(t), 0]));
   };
   const galNorth = (): V3 => norm(add(scale(GAL_Z, 0.85), scale(GAL_X, -0.5)));
-  const PLACES: Record<string, { centre: () => V3; dist: number; dir: () => V3 }> = {
+  const WEB_MID: V3 = scale([-104, 70, 22], 1e6 * PC);
+  const WEB_FROM: V3 = scale(norm([64, -139, 3]), ly(500e6));
+  const PLACES: Record<string, { centre: () => V3; dist: number; dir: () => V3; /** the way there is a plain pull back */ back?: boolean }> = {
     'solar-system': { centre: () => sunPos, dist: 60 * AU, dir: () => fromAbove(35) },
     'oort-cloud': { centre: () => sunPos, dist: 100_000 * AU, dir: () => fromAbove(35) },
     neighbourhood: { centre: () => sunPos, dist: ly(30), dir: galNorth },
@@ -920,7 +922,9 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     // two famous places inside the Milky Way. Each is one measured distance (see the sources page); the stars are the catalogue's own
     pleiades: { centre: () => add(sunPos, scale(radecToEngine(56.75, 24.12), 136.2 * PC)), dist: ly(60), dir: () => norm(add(scale(radecToEngine(56.75, 24.12), -1), [0, 0.15, 0])) },
     'orion-nebula': { centre: () => add(sunPos, scale(radecToEngine(83.82, -5.39), 388 * PC)), dist: ly(30), dir: () => norm(add(scale(radecToEngine(83.82, -5.39), -1), [0, 0.15, 0])) },
-    'cosmic-web': { centre: () => sunPos, dist: ly(500e6), dir: () => SUPERGAL_POLE },
+    // 500 million light years from the Sun, looking past it into the middle of the northern part of the survey. Looking straight at the Sun
+    // from above the supergalactic plane, as this did, most of the picture was sky the survey never covered
+    'cosmic-web': { centre: () => WEB_MID, dist: len(sub(WEB_FROM, WEB_MID)), dir: () => norm(sub(WEB_FROM, WEB_MID)), back: true },
     // far enough out to see the whole sphere the oldest light comes from, 46 billion light years in radius
     cmb: { centre: () => sunPos, dist: ly(110e9), dir: () => norm(add(SUPERGAL_POLE, [0, 0.4, 0])) },
   };
@@ -953,7 +957,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
         focusId = ''; focusHold = 0;
         focusKey = id; focusName = PLACE_NAMES[id] ?? ga?.label ?? (sp ? (deep.starName(starAim) ?? 'the star') : id);
         const c = P.centre();
-        flight.startCruise({ to: len(c) < 1 ? sunFocus : { centre: () => c, radius: 0 }, endDist: view.distanceKm ? view.distanceKm * 1000 : P.dist, endDir: P.dir(), secs });
+        flight.startCruise({ to: len(c) < 1 ? sunFocus : { centre: () => c, radius: 0 }, endDist: view.distanceKm ? view.distanceKm * 1000 : P.dist, endDir: P.dir(), secs, back: P.back });
       } else {
         const target = (): V3 => posOf(id);
         const measured = id === 'sun' || id === bodySlug || radiusOf(id) > 0;

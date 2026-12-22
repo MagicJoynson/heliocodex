@@ -29,6 +29,7 @@ type N3 = ReturnType<typeof vec3>;
 type N1 = ReturnType<typeof float>;
 const attr4 = (a: Float32Array) => instancedBufferAttribute(new THREE.InstancedBufferAttribute(a, 4)) as unknown as N4;
 const attr3 = (a: Float32Array) => instancedBufferAttribute(new THREE.InstancedBufferAttribute(a, 3)) as unknown as N3;
+const attr1 = (a: Float32Array) => instancedBufferAttribute(new THREE.InstancedBufferAttribute(a, 1)) as unknown as N1;
 const vary = (n: unknown) => varying(n as never) as unknown as N1;
 const u1 = (v: number) => uniform(v) as unknown as N1 & { value: number };
 const LY = 9.4607304725808e15;
@@ -526,20 +527,49 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
 
   // ---- the Sloan Digital Sky Survey (DR18): forty thousand galaxies in the part of the sky it mapped, each a point of light
   const webGain = u1(0);
-  ready.push(later('/data/deep/sdss.bin').then((r) => r.arrayBuffer()).then((buf) => {
+  // with each comes how crowded its neighbourhood is, worked out from the same positions (scripts/data/build-sdss-crowd.py)
+  ready.push(Promise.all(['/data/deep/sdss.bin', '/data/deep/sdss-crowd.bin'].map((u) => later(u).then((r) => { if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.arrayBuffer(); }))).then(([buf, near]) => {
     const f = new Float32Array(buf);
     const n = f.length / 4;
-    const mat = new THREE.PointsNodeMaterial({ transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: false });
-    const P = attr4(f);
-    const rel = P.xyz.sub(camPc);
-    const d = max(length(rel), float(1));
-    mat.positionNode = rel.div(d).mul(FAR);
-    // brighter galaxies a little brighter, but every one visible, so the web shows; dimmer far off
-    const L = clamp(exp2(P.w.add(21).mul(-0.4 * 3.321928)).pow(0.3), 0.35, 1.6);
-    const a = vary(L.mul(clamp(float(4e8).div(d), 0.3, 1)).mul(0.3).mul(webGain));
-    mat.sizeNode = float(2.3).mul(pxr);
-    mat.colorNode = vec4(vec3(1, 0.86, 0.72).mul(a).mul(fall), 1);
-    points(n, mat, -12, webGain);
+    const crowd = Float32Array.from(new Uint8Array(near), (v) => v / 32); // 1 is the average for that far from us
+    const material = () => new THREE.PointsNodeMaterial({ transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: false });
+    {
+      const mat = material();
+      const P = attr4(f), K = attr1(crowd);
+      const rel = P.xyz.sub(camPc);
+      const d = max(length(rel), float(1));
+      mat.positionNode = rel.div(d).mul(FAR);
+      // brighter galaxies a little brighter, and those in clusters and threads brighter than those on their own, but every one
+      // visible, so the web shows; dimmer far off
+      const L = clamp(exp2(P.w.add(21).mul(-0.4 * 3.321928)).pow(0.3), 0.35, 1.6);
+      const near = clamp(float(1.7e8).div(d), 0.22, 1.5);
+      const a = vary(L.mul(near).mul(float(0.16).add(min(K, float(5)).pow(0.85).mul(0.62))).mul(webGain));
+      // in the page's own pixels, not the screen's: on a phone, with two or three to the page's one, a point
+      // measured in the screen's was half as wide and all but vanished
+      mat.sizeNode = float(2.2).add(near.mul(0.7));
+      mat.colorNode = vec4(vec3(1, 0.88, 0.76).mul(a).mul(fall), 1);
+      points(n, mat, -12, webGain);
+    }
+    {
+      // a faint glow round the galaxies in crowded places, about five million parsecs across at its real size, so that
+      // where many lie together their glows add up and the clusters and threads stand out. It is a way of drawing them, not something seen
+      const close = [...crowd.keys()].filter((i) => crowd[i] > 1.2);
+      const g = new Float32Array(close.length * 4);
+      close.forEach((i, k) => { g[k * 4] = f[i * 4]; g[k * 4 + 1] = f[i * 4 + 1]; g[k * 4 + 2] = f[i * 4 + 2]; g[k * 4 + 3] = crowd[i]; });
+      const mat = material();
+      const P = attr4(g);
+      const rel = P.xyz.sub(camPc);
+      const d = max(length(rel), float(1));
+      mat.positionNode = rel.div(d).mul(FAR);
+      const px = float(5e6).div(d).mul(pxPerRad);
+      const s = clamp(px, 6, 18);
+      // shares its light out once it is as small as it gets, and fades before the camera is inside it
+      const k = min(px.div(s), float(1));
+      const a = vary(min(P.w, float(4)).mul(0.021).mul(k.mul(k)).mul(smoothstep(6e6, 2.5e7, d)).mul(webGain));
+      mat.sizeNode = s;
+      mat.colorNode = vec4(vec3(1, 0.8, 0.62).mul(a).mul(softFall), 1);
+      points(close.length, mat, -12, webGain);
+    }
   }));
 
   // ---- the oldest light: a sphere round the Sun, 46 billion light years out (scaled to fit the layer)
@@ -697,19 +727,23 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     el.style.cursor = go ? 'pointer' : '';
     el.style.padding = fig ? (go ? '7px 8px' : '0') : flip ? (go ? '7px 12px 7px 8px' : '0 12px 0 0') : (go ? '7px 8px 7px 12px' : '0 0 0 12px');
     el.style.display = '';
+    const ink = fig ? 'rgba(160,185,215,.7)' : kind === 'cluster' || kind === 'group' ? 'rgba(244,240,231,.96)' : 'rgba(236,231,220,.72)';
     const sig = `${kind}|${flip ? 1 : 0}|${set || nudge ? 1 : 0}`;
     if (el.dataset.sig !== sig) {
       // a constellation is an area, not a point: no ring, and a cooler, spaced-out name
       el.style.backgroundImage = fig ? 'none' : flip ? ringBgR : ringBg;
       el.style.backgroundSize = set || nudge ? '0 0' : '';
-      el.style.color = fig ? 'rgba(160,185,215,.7)' : 'rgba(236,231,220,.72)';
+      // names among the survey's galaxies lie over bright threads: fuller ink and a darker edge, so they still read
+      const web = kind === 'cluster' || kind === 'group';
+      el.style.color = ink;
+      el.style.textShadow = web ? '0 0 2px #000,0 0 3px #000,0 0 5px #000,0 0 8px #000,0 0 12px #000,0 0 12px #000' : '0 0 3px #000,0 0 6px #000';
       el.style.letterSpacing = fig ? '.22em' : '.08em';
       el.style.textTransform = fig ? 'uppercase' : 'none';
       el.dataset.sig = sig;
     }
     // the one being flown to is amber, the single accent
     if (hot) { el.style.color = '#f1c98e'; el.dataset.hot = '1'; }
-    else if (el.dataset.hot) { el.style.color = fig ? 'rgba(160,185,215,.7)' : 'rgba(236,231,220,.72)'; delete el.dataset.hot; }
+    else if (el.dataset.hot) { el.style.color = ink; delete el.dataset.hot; }
     shown++;
     return true;
   }

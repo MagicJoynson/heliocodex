@@ -33,6 +33,8 @@ export interface Cruise {
   /** which side to arrive on (unit, from the centre); left out, the side you are looking from now */
   endDir?: V3;
   secs: number;
+  /** a trip that only pulls back: go straight there, without flying out to the point looked at first */
+  back?: boolean;
 }
 
 const UP: V3 = [0, 1, 0];
@@ -86,7 +88,7 @@ export function createFlight(canvas: HTMLElement) {
 
   // ---- cruise state
   // a trip first turns on the spot to face where it is going (turn seconds, 0 if already facing it), then travels (secs)
-  let cr: null | { from: Focus; to: Focus; c0: V3; d0: number; d1: number; dir0: V3; dir1: V3; hump: number; secs: number; turn: number; total: number; p0: V3; q0: THREE.Quaternion | null; q1: THREE.Quaternion | null; t: number } = null;
+  let cr: null | { back: boolean; from: Focus; to: Focus; c0: V3; d0: number; d1: number; dir0: V3; dir1: V3; hump: number; secs: number; turn: number; total: number; p0: V3; q0: THREE.Quaternion | null; q1: THREE.Quaternion | null; t: number } = null;
 
   // ---- blending the view after a jump of mode
   let blendFrom: THREE.Quaternion | null = null, blendT = 0;
@@ -229,6 +231,9 @@ export function createFlight(canvas: HTMLElement) {
     // only on the way in, and only when the trip ends closer to its destination than the slide is long: leaving, and trips
     // that end far out (to the galaxy view, say), are as they were
     if (span > 0 && u > 0.35 && c.d1 < span) { const lim = 0.3 * Math.exp(ld) / span / smooth(0.35, 0.65, u); keep = Math.pow(Math.pow(keep, -4) + Math.pow(lim, -4), -0.25); }
+    // a trip that only pulls back: the point looked at slides out in step with the distance, so the way there is as good as a straight line.
+    // With the even slide the camera went right out to that point first and then backed off again, more than twice as far as it had to go
+    if (c.back && c.hump === 0 && c.d1 > c.d0 * 4) keep = 1 - (Math.exp(ld) - c.d0) / (c.d1 - c.d0);
     const ctr = add(scale(c.c0, keep), scale(to, 1 - keep));
     const dd = clampEl(norm(slerp(c.dir0, c.dir1, smooth(0.2, 0.8, u))));
     return { c: ctr, d: Math.exp(ld), dir: dd };
@@ -539,7 +544,7 @@ export function createFlight(canvas: HTMLElement) {
         if (swing > maxSwing) { const k2 = maxSwing / swing; dirEnd = clampEl(norm(add(scale(ds, 1 - k2), scale(dir1, k2)))); }
         else dirEnd = dir1;
       }
-      cr = { from, to: c.to, c0: cs, d0, d1, dir0: ds, dir1: dirEnd, hump, secs, turn, total: turn + secs, p0: [pos[0], pos[1], pos[2]], q0, q1, t: 0 };
+      cr = { back: !!c.back, from, to: c.to, c0: cs, d0, d1, dir0: ds, dir1: dirEnd, hump, secs, turn, total: turn + secs, p0: [pos[0], pos[1], pos[2]], q0, q1, t: 0 };
       mode = 'cruise';
     },
     skipCruise() { if (mode === 'cruise' && cr) cr.t = Math.max(cr.t, cr.total - 0.6); },

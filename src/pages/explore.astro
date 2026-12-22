@@ -1699,7 +1699,8 @@ import { groups } from '../lib/nav';
         .gen, body:has(.back-chip:not(:disabled)) .gen { top: calc(var(--top) + 156px); left: var(--gut); max-width: calc(100vw - 2 * var(--gut) - 52px); background: none; padding: .1rem 0 .1rem .7rem; }
         .gen:has(.dr) { padding-left: .7rem; border-left: 2px solid rgba(241, 201, 142, .6); }
         .gen:has(.dr-full:not([hidden])) { background: rgba(8, 8, 10, .8); }
-        .gen .dr { min-height: 44px; }
+        /* with no box behind it, the note can have bright galaxies there instead */
+        .gen .dr { min-height: 44px; color: var(--ink); text-shadow: 0 0 2px #000, 0 0 4px #000, 0 0 7px #000, 0 0 12px #000, 0 0 12px #000; }
         /* the Codex tab: shorter, and lower, so it sits beside the sky rather than beside the note */
         body .margin-tab { top: 42%; padding: .8rem .5rem; }
 
