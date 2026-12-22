@@ -12,9 +12,9 @@ sources:
   - { label: "Nobel Prize in Physics 2017: the detection of gravitational waves", url: "https://www.nobelprize.org/prizes/physics/2017/summary/" }
 questions:
   - kind: recall
-    q: "How wide would the Sun be if crushed into a black hole?"
-    a: "About 6 km."
-    why: "The width grows in step with the mass, at about 6 km for each mass of the Sun."
+    q: "How wide would the Earth be if it were crushed into a black hole?"
+    a: "About 18 millimetres, a small coin."
+    why: "The width grows in step with the mass, so the Earth’s small mass makes a very small black hole."
   - kind: apply
     q: "You see a star going round an empty-looking point every 16 years at 7,650 km/s. What can you say about what it orbits?"
     a: "It is a very heavy, dark object, about 4 million Suns."

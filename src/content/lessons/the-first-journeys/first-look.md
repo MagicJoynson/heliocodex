@@ -35,7 +35,7 @@ questions:
   - kind: mistake
     q: "Is it true that astronauts went to the Moon again after 1972 before Artemis II?"
     a: "No. For more than fifty years nobody went further than a few hundred kilometres from the ground."
-    why: "Artemis II flew round the Moon in April 2026."
+    why: "The first people to go further since Apollo flew round the Moon in April 2026."
 ---
 The space age began with a beep. On 4 October 1957 the Soviet Union launched a polished metal ball called Sputnik. It was 58 cm across, about the size of a beach ball, and weighed 83.6 kg, about as much as a grown man. It circled the Earth every 96 minutes, and for 22 days its radio sent out a steady beep that anyone with a receiver could hear. This photograph shows a replica of it. A month later a second Sputnik carried a dog called Laika.
 

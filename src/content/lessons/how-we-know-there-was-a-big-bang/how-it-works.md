@@ -11,7 +11,7 @@ questions:
   - kind: recall
     q: "Who found the oldest light, and how?"
     a: "Arno Penzias and Robert Wilson, by accident, in 1964."
-    why: "It had been predicted in the late 1940s."
+    why: "They were testing a radio antenna and could not get rid of the hiss, and only later was it understood as the glow of the early universe."
   - kind: apply
     q: "If the universe had no beginning, were infinite and full of stars, what would the night sky look like?"
     a: "Bright everywhere, since every line of sight would end on a star."

@@ -20,7 +20,7 @@ questions:
   - kind: mistake
     q: "Is living with no weight good for the body?"
     a: "No. Bones lose 1 to 1.5 per cent of their mineral each month and muscles shrink, so astronauts exercise every day."
-    why: "The body was built for the ground."
+    why: "With no gravity to work against, bones and muscles are hardly used, so they weaken."
 ---
 About 400 km above your head there is a house. It is 109 metres from end to end, about the length of a football pitch, and it weighs about 420 tonnes. It was carried up in pieces and bolted together in orbit. Seven people usually live in it. Since November 2000 there has not been one moment when it was empty, so for more than 25 years some of the human race has always been off the planet. It is the International Space Station.
 

@@ -5,9 +5,9 @@ sources:
   - { label: "NASA Space Place, What are constellations?", url: "https://spaceplace.nasa.gov/constellations/en/" }
 questions:
   - kind: recall
-    q: "How many of the 4,940 stars to magnitude 6 lie within 1,000 light years?"
-    a: "4,463, nine in ten."
-    why: "Half of them lie within about 350 light years."
+    q: "How many of the 4,940 stars to magnitude 6 lie within 100 light years?"
+    a: "466, fewer than one in ten."
+    why: "Most stars the eye can see are far further off, because powerful stars show up from a long way away."
   - kind: apply
     q: "Canopus looks only a little fainter than Sirius from more than thirty times further off. What does that say about Canopus?"
     a: "It gives out hundreds of times more light."

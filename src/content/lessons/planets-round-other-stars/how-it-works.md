@@ -12,7 +12,7 @@ questions:
   - kind: apply
     q: "A planet’s size comes from a transit and its mass from a wobble. How do you find what it is made of?"
     a: "Divide mass by volume to get its density, which says whether it is rock, water or gas."
-    why: "A mass and a size together give a density."
+    why: "Density is mass divided by volume, and rock, water and gas each have a different density."
   - kind: mistake
     q: "Does the list of known planets show what is commonest in the galaxy?"
     a: "No. Surveys find most easily what is large and close to its star, so the list is not a fair sample."

@@ -25,7 +25,7 @@ questions:
 
 The answer came in the 1920s and 1930s. Arthur Eddington pointed out that four hydrogen atoms weigh slightly more than one helium atom, and that if the Sun could turn one into the other, the missing weight would appear as energy. Hans Bethe and others then worked out how it could happen.
 
-**The furnace.** In the Sun's core the temperature is about 15 million degrees and the gas is 150 times denser than water. Hydrogen nuclei, which are single protons, fly about at great speed. They all carry the same electric charge, so they push each other away, and even at this heat they should hardly ever touch. They manage it only because, on the very small scale, particles do not have sharp edges, and now and then two get close enough to merge. For any one proton that takes billions of years. The Sun has so many that it happens constantly.
+**The furnace.** In the Sun's core the temperature is about 15 million degrees and the gas is 160 times denser than water. Hydrogen nuclei, which are single protons, fly about at great speed. They all carry the same electric charge, so they push each other away, and even at this heat they should hardly ever touch. They manage it only because, on the very small scale, particles do not have sharp edges, and now and then two get close enough to merge. For any one proton that takes billions of years. The Sun has so many that it happens constantly.
 
 Step by step, four protons become one helium nucleus. The helium has 0.7 per cent less mass than the protons that went in. That difference is the Sun's entire output.
 
@@ -54,7 +54,7 @@ Burning: coal gives about 30 million joules a kilogram, and the Sun has a mass o
 
 Mass into energy: Einstein's rule says that energy is mass times the speed of light squared. Divide the Sun's output by the speed of light squared and the answer is 4.3 million tonnes a second.
 
-Lifetime: only the innermost tenth of the Sun's hydrogen ever gets hot enough to fuse, and fusion turns 0.7 per cent of it into energy. That store, divided by the output, lasts about 10 billion years. The Sun is 4.6 billion years old, so it is about half-way.
+Lifetime: only the innermost tenth of the Sun's mass ever gets hot enough to fuse. If all of that were hydrogen, fusion would turn 0.7 per cent of it into energy, and that store, divided by the output, would last about 10 billion years. The real core holds some helium, so this is a rough, round figure. The Sun is 4.6 billion years old, so it is about half-way.
 
 **A surprisingly feeble furnace.** The Sun's core is not a raging explosion. At the very centre, each cubic metre makes about 276 watts. Volume for volume, that is about what a warm compost heap gives off. The Sun is bright because it is huge and because the heat takes so long to get out, not because any one part of it is working hard.
 

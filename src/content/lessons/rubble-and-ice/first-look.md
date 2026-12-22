@@ -10,7 +10,7 @@ sources:
 questions:
   - kind: recall
     q: "Which body is the biggest thing in the asteroid belt?"
-    a: "Ceres, 940 km across."
+    a: "Ceres, about 950 km across."
     why: "Only a few hundred asteroids are more than 100 km wide, and most are the size of a hill or a house."
   - kind: apply
     q: "Two leftovers formed in the young Solar System, one close to the Sun and one far out. What are they likely made of?"
@@ -46,7 +46,7 @@ Now and then one of the icy ones falls in towards the Sun, warms up and grows a 
   <figcaption><b>A chart.</b> Even the biggest leftovers are small. Pluto, and Ceres and Vesta from the asteroid belt, drawn to scale beside our Moon.</figcaption>
 </figure>
 
-**How many, and how big?** More than 1.4 million asteroids have been found, and more turn up every night. Almost all are small. The biggest thing in the asteroid belt, Ceres, is 940 km across, and only a few hundred are more than 100 km wide. Most are the size of a hill or a house.
+**How many, and how big?** More than 1.4 million asteroids have been found, and more turn up every night. Almost all are small. The biggest thing in the asteroid belt, Ceres, is about 950 km across, and only a few hundred are more than 100 km wide. Most are the size of a hill or a house.
 
 **Not a crowd.** Films show spacecraft dodging through tumbling rocks. The real belt is nearly empty. The asteroids are spread through a ring of space so huge that each one is, on average, about a million kilometres from its nearest neighbour. Standing on one, you would not see another.
 

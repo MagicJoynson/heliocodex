@@ -5,9 +5,9 @@ sources:
   - { label: "NASA Exoplanet Archive, TRAPPIST-1 system overview", url: "https://exoplanetarchive.ipac.caltech.edu/overview/TRAPPIST-1" }
 questions:
   - kind: recall
-    q: "How many planets go round TRAPPIST-1?"
-    a: "Seven."
-    why: "All seven are about the size of the Earth and probably rock."
+    q: "How long does the nearest planet of TRAPPIST-1 take to go round its star?"
+    a: "About a day and a half."
+    why: "The planets are packed so close that even the furthest takes under 19 days."
   - kind: apply
     q: "The seven planets circle very close to their star. Why are they not roasted?"
     a: "Their star is very faint, so they receive little light for the distance."

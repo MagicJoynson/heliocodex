@@ -14,7 +14,7 @@ questions:
   - kind: apply
     q: "A moon has a sunless sea under ice and warm cracks on its floor. Could that suit life?"
     a: "Yes, it might, since vent communities on Earth live on chemical energy with no sunlight."
-    why: "The Galápagos vents were found in 1977."
+    why: "The vent communities get their energy from chemicals in the hot water, not from sunlight, and they were found in 1977."
   - kind: mistake
     q: "Can water bears survive in space with no water at all?"
     a: "They survive dried out, but they cannot grow until water returns."

@@ -1,5 +1,6 @@
 ---
 sources:
+  - { label: "Murphey and others, Historical Naked-Eye Milky-Way Supernovae (MNRAS, 2021)", url: "https://arxiv.org/abs/2012.06552" }
   - { label: "NASA, Swift provides the best-ever UV view of the nearest galaxies (3 June 2013)", url: "https://svs.gsfc.nasa.gov/11293" }
   - { label: "NASA Imagine the Universe, Supernovae", url: "https://imagine.gsfc.nasa.gov/science/objects/supernovae2.html" }
   - { label: "NASA, Stars", url: "https://science.nasa.gov/universe/stars/" }
@@ -55,7 +56,7 @@ The star that blew up was already in the catalogues. It was a blue supergiant ab
 
 The day before anyone saw the light, three detectors deep underground, in Japan, the United States and what was then the Soviet Union, had each recorded a burst of neutrinos within a few seconds of one another: 12, 8 and 5 of them, 25 in all by the usual count. Neutrinos are particles that pass through almost anything, so they came straight out of the collapsing core. Theory had said that a collapsing core should give off a flood of them. Those 25 were the proof.
 
-**How often.** In a galaxy like ours a supernova goes off about once a century. The last ones seen in our own galaxy were in 1572, studied by Tycho Brahe, and in 1604, studied by Johannes Kepler. Every one studied since has been in another galaxy.
+**How often.** In a galaxy like ours a supernova goes off a few times a century. The latest estimate is one every 8 to 50 years. The last ones seen in our own galaxy were in 1572, studied by Tycho Brahe, and in 1604, studied by Johannes Kepler. Every one studied since has been in another galaxy.
 
 <figure class="photo">
   <img src="/img/learn/cassiopeia-a-webb.jpg" alt="A round shell of pink and orange threads of gas, like shattered glass, wrapped in pale smoke, among blue-white stars." width="960" height="1100" loading="lazy" />

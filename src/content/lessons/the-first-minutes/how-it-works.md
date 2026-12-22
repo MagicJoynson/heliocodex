@@ -11,7 +11,7 @@ questions:
   - kind: recall
     q: "Why did the fusion of the first elements stop after about five minutes?"
     a: "The universe had thinned and cooled too much for nuclei to go on joining."
-    why: "Only helium and traces of other light elements formed."
+    why: "Fusing nuclei needs heat and crowding, and the expanding universe soon had too little of both."
   - kind: apply
     q: "Suppose there were one neutron for every three protons. Take 16 particles: four neutrons and twelve protons. What share becomes helium?"
     a: "Half, 50 per cent."
@@ -19,7 +19,7 @@ questions:
   - kind: mistake
     q: "Is the glow of the oldest light still 3,000 K?"
     a: "No. The expansion stretched its waves to about a millimetre, so it is now 2.7 K."
-    why: "Its waves are microwaves today."
+    why: "Waves stretch as space expands, so the glow that began with short waves now has waves about a millimetre long."
 ---
 **The order of events.** These are the stages of the early universe as cosmologists now understand them. The times are counted from the start of the expansion.
 

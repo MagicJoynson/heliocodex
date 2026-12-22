@@ -8,7 +8,7 @@ questions:
   - kind: recall
     q: "Why is the gas between a cluster’s galaxies seen in X-rays and not in ordinary light?"
     a: "It is at 30 to 100 million degrees, far too hot to give out ordinary light."
-    why: "Gas that hot shines in X-rays."
+    why: "At such temperatures the gas gives out X-rays, which an X-ray telescope can see and the eye cannot."
   - kind: apply
     q: "A cluster’s galaxies and gas add up to far too little mass to hold it together, yet it does not fly apart. What does that suggest?"
     a: "There is about six times more mass that gives out no light of any kind."

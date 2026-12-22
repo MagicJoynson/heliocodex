@@ -7,7 +7,7 @@ sources:
 questions:
   - kind: recall
     q: "About how long does the Moon take to turn once, and why does that show only one face?"
-    a: "About 27 days, the same as one orbit of the Earth."
+    a: "About 27 days, the same time it takes to go once round the Earth."
     why: "Its turn matches its trip round us, so the same face is always turned our way."
   - kind: apply
     q: "At new moon, which side of the Moon is fully lit by the Sun?"

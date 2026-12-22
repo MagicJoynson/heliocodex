@@ -17,7 +17,7 @@ questions:
   - kind: mistake
     q: "Is most of the iron in your blood made in heavy stars that explode?"
     a: "No. Much of it was made by white dwarfs that blew up."
-    why: "White dwarfs that blow up make much of the iron."
+    why: "Iron is made when white dwarfs explode as well as in heavy stars, and the white dwarfs account for much of it."
 ---
 Everything you can touch is made of atoms, and there are ninety or so kinds of atom in nature. Each kind is called an element. Oxygen is one, iron is another, gold is another. Nearly all of them were made in space, long before the Earth existed.
 

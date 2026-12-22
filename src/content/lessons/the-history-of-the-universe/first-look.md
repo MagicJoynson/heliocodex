@@ -12,7 +12,7 @@ questions:
   - kind: recall
     q: "On the calendar, when does the oldest light set out?"
     a: "About 14 minutes past midnight on 1 January."
-    why: "That is 380,000 years after the start."
+    why: "On a calendar where one second is 438 years, 380,000 years comes to about 14 minutes."
   - kind: apply
     q: "On the calendar one second is 438 years. Roughly how many seconds is the span of all written history, about 5,000 years?"
     a: "About a dozen seconds."
@@ -20,7 +20,7 @@ questions:
   - kind: mistake
     q: "Is the calendar the pace at which the universe really changed, a little each day?"
     a: "No. A calendar gives every day the same weight, but far more happened in the first second than in any billion years since."
-    why: "The universe did not change at an even pace."
+    why: "The early universe changed in moments and the later one over billions of years, which a calendar of equal days cannot show."
 ---
 The universe is 13.8 billion years old. Nobody can picture a number like that, so here is a trick. Squeeze the whole of it into one calendar year, with the beginning at midnight as 1 January starts and this moment at midnight as 31 December ends. On that scale one day is about 38 million years, and one second is more than four centuries.
 

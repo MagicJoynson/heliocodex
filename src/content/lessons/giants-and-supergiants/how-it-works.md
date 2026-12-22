@@ -38,7 +38,7 @@ questions:
 | Star | Kind | Width, Sun = 1 | In the Sun's place it would reach |
 | --- | --- | --- | --- |
 | Arcturus | Red giant | 26 | A third of the way to Mercury |
-| Aldebaran | Red giant | 45 | Half way to Mercury |
+| Aldebaran | Red giant | 46 | Half way to Mercury |
 | Rigel | Blue supergiant | 74 | Nearly to Mercury |
 | The Sun in 5 billion years | Red giant | more than 200 | About as far as the Earth |
 | Antares | Red supergiant | about 680 | More than twice as far as Mars |
@@ -52,7 +52,7 @@ questions:
 
 **Not all supergiants are red.** Rigel, the blue-white foot of Orion, is a supergiant too. It is 74 times as wide as the Sun, but its surface is at about 12,100 kelvin, twice as hot as the Sun's, and it gives out about 120,000 times the Sun's light, counting every kind, most of it ultraviolet the eye cannot see. In visible light alone it is about 52,000 Suns. It is about 8 million years old. Heavy stars can swing between blue and red more than once before the end.
 
-**How empty?** Betelgeuse has perhaps 14 times the mass of the Sun, spread through a space that would hold about 440 million Suns. On average that makes it about 27,000 times thinner than the air at sea level. Worked out here, taking it as 760 times the Sun's width. A supergiant has been called a red-hot vacuum, and the edge of one is not a surface at all but a slow fading out.
+**How empty?** Betelgeuse has perhaps 16.5 to 19 times the mass of the Sun (Joyce and others, 2020), spread through a space that would hold about 440 million Suns. On average that makes it about 20,000 to 23,000 times thinner than the air at sea level. Worked out here, taking it as 760 times the Sun's width. A supergiant has been called a red-hot vacuum, and the edge of one is not a surface at all but a slow fading out.
 
 **Measuring a star's face.** Every star but the Sun looks like a point, even in most telescopes. On 13 December 1920 Albert Michelson and Francis Pease measured the width of Betelgeuse at Mount Wilson in California, by combining light from two mirrors set about 3 metres apart on the front of the telescope. The modern pictures are made the same way, with whole telescopes tens of metres apart.
 

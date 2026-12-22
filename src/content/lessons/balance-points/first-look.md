@@ -11,9 +11,9 @@ questions:
     a: "The Sun’s and Earth’s pulls together give just the pull a one-year orbit needs."
     why: "Closer to the Sun than the Earth would normally orbit faster, and the Earth’s pull at L1 slows it to match."
   - kind: apply
-    q: "A telescope must hide from the Sun, Earth and Moon behind one sunshade. Which point should it sit at?"
-    a: "L2, on the far side of the Earth from the Sun."
-    why: "From there the Sun, Earth and Moon are all in the same part of its sky."
+    q: "A spacecraft sits at a balance point near the Earth. How fast is it moving round the Sun?"
+    a: "About 30 km a second, in step with the Earth."
+    why: "It only seems to stand still because it keeps pace with us exactly, like two runners side by side."
   - kind: mistake
     q: "Does gravity cancel out at a balance point?"
     a: "No. The pulls of the Sun and Earth combine to give the pull a one-year orbit needs."

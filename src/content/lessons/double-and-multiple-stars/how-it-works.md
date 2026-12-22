@@ -14,7 +14,7 @@ questions:
   - kind: apply
     q: "Two stars take 80 years to orbit each other and are about 24 times the Earth’s distance apart. Why does that weigh them?"
     a: "A wider orbit and shorter lap mean a stronger pull, so more mass."
-    why: "Orbits like this are the direct way to weigh a star."
+    why: "A tight, quick orbit needs a strong pull to hold it, and the pull comes from the mass, so size and period give the mass."
   - kind: mistake
     q: "In a pair, does the lighter star circle a heavier star that stands still?"
     a: "No. Both go round the balance point between them, and the heavier makes the smaller circle."

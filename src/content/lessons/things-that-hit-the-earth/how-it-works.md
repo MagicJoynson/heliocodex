@@ -17,7 +17,7 @@ questions:
   - kind: apply
     q: "A rock about 20 metres across bursts over a city, as at Chelyabinsk. Would you expect a crater?"
     a: "No. It burst in the air, and the damage came from the blast."
-    why: "The Chelyabinsk rock burst roughly 30 km up and broke windows across the city, and about 1,600 people were hurt, mostly by flying glass."
+    why: "The Chelyabinsk rock burst about 23 km up and broke windows across the city, and about 1,600 people were hurt, mostly by flying glass."
   - kind: mistake
     q: "Can you see the Chicxulub crater as a big bowl on the ground?"
     a: "No. It is buried, and shows only as a shallow curved trough 3 to 5 metres deep."
@@ -45,7 +45,7 @@ questions:
 | About 66 million years ago, Mexico | The Chicxulub crater, about 180 km wide. Linked to the loss of more than 70 per cent of species |
 | About 50,000 years ago, Arizona | Meteor Crater, 1.2 km wide and 180 m deep, from an object 30 to 50 m across |
 | 1908, Tunguska, Siberia | An object less than 100 metres across probably burst in the air. Trees were knocked flat over hundreds of square miles |
-| 15 February 2013, Chelyabinsk, Russia | A house-sized asteroid burst in the air with the force of about 440,000 tonnes of TNT. Hundreds were hurt, mostly by broken glass |
+| 15 February 2013, Chelyabinsk, Russia | A house-sized asteroid burst in the air with the force of about 440,000 tonnes of TNT. About 1,600 people were hurt, mostly by broken glass |
 
 **Why Chicxulub is hard to see.** The crater is buried under later limestone, and its centre is just off the coast. What shows on the map in this lesson is a shallow curved trough only 3 to 5 metres deep and about 5 km wide, where the ground has sunk along the crater's buried edge. Somebody walking across it would probably not notice. It was picked out by radar from the Space Shuttle Endeavour in February 2000.
 

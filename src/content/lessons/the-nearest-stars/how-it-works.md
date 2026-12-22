@@ -31,7 +31,7 @@ The space round the Sun is the one part of the galaxy where we can count nearly 
 | Proxima Centauri | 4.25 light years | About 1/17,000 |
 | Alpha Centauri A (Rigil Kentaurus) | 4.4 | 1.5 |
 | Alpha Centauri B (Toliman) | 4.4 | 0.4 |
-| Barnard's Star | 5.9 | About 1/2,300 |
+| Barnard's Star | 6.0 | About 1/2,300 |
 | Wolf 359 | 7.8 | About 1/50,000 |
 | Lalande 21185 | 8.3 | About 1/180 |
 | Sirius | 8.6 | 23 |

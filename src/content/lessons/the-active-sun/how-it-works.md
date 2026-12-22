@@ -1,5 +1,6 @@
 ---
 sources:
+  - { label: "National Solar Observatory, Sunspots", url: "https://www.nso.edu/solar-physics/sunspots/" }
   - { label: "NASA, Sunspots", url: "https://science.nasa.gov/sun/sunspots/" }
   - { label: "NASA, Solar storms and flares", url: "https://science.nasa.gov/sun/solar-storms-and-flares/" }
   - { label: "NOAA Space Weather Prediction Center, Sunspots and the solar cycle", url: "https://www.swpc.noaa.gov/phenomena/sunspotssolar-cycle" }
@@ -27,7 +28,7 @@ questions:
 ---
 **It is all magnetism.** The Sun is made of plasma, gas so hot that it carries electric currents, and moving currents make magnetic fields. The Sun does not turn as a solid ball. Its equator goes round in about 25 days and the regions near its poles take about 36. That difference drags the magnetic field round and round, winding it up like elastic until it is tangled and strained.
 
-**Sunspots** are where bundles of that field break through the surface. The strong field holds back the hot gas rising from below, so the middle of the patch cools to about 3,900 °C while the surface around it is at about 5,500 °C. It is still very bright. It only looks dark beside its surroundings.
+**Sunspots** are where bundles of that field break through the surface. The strong field holds back the hot gas rising from below, so the middle of the patch cools to somewhere between about 2,700 and 3,700 °C, depending on the spot, while the surface around it is at about 5,500 °C. (NASA gives about 3,300 °C, and the National Solar Observatory gives 3,000 to 4,000 K.) It is still very bright. It only looks dark beside its surroundings.
 
 **The cycle.** Over about eleven years the tangle builds up, the spots multiply, and then the whole field collapses and re-forms the other way up, with north and south swapped. Then it starts again. People have counted sunspots since the early 1600s, and the cycles are numbered. The current one, the 25th, began in December 2019 and reached its busiest stretch around 2024.
 

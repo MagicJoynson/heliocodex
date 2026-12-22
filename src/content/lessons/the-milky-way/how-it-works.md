@@ -11,7 +11,7 @@ questions:
   - kind: recall
     q: "About how long does the Sun take to go once round the centre of the galaxy?"
     a: "About 230 million years."
-    why: "It moves at about 230 km/s."
+    why: "At about 230 km/s the Sun takes about 230 million years to cover the huge circuit of the galaxy."
   - kind: apply
     q: "A star is twice as far from the centre as the Sun and moves at about the same speed. Roughly how long is its lap?"
     a: "About twice as long, near 460 million years."
@@ -36,7 +36,7 @@ Working out the shape of the Milky Way is like mapping a forest from one spot in
 The disc is a hundred times wider than it is thick, the same proportions as a CD.
 
 <figure class="photo">
-  <img src="/img/learn/charts/milky-way-from-above.svg" alt="A drawing of the Milky Way seen from above, as a round disc with a short bar across its middle. Six curved spiral arms are drawn in the lower left of the disc, named Norma, Scutum-Centaurus, Sagittarius-Carina, Local, Perseus and Outer. The Sun sits at the bottom, 27,000 light years from the centre. Labels give the bar as about 30,000 light years long and the disc as about 100,000 light years across." width="800" height="700" loading="lazy" />
+  <img src="/img/learn/charts/milky-way-from-above.svg" alt="A drawing of the Milky Way seen from above, as a round disc with a short bar across its middle. Six curved spiral arms are drawn in the lower left of the disc, named Norma, Scutum-Centaurus, Sagittarius-Carina, Local, Perseus and Outer. The Sun sits at the bottom, 27,000 light years from the centre. Labels give the bar as about 30,000 light years long and the disc as about 100,000 light years across." width="800" height="750" loading="lazy" />
   <figcaption><b>A drawing, not a photograph.</b> Nothing we have made has left the galaxy, so nobody has seen it from above. The arms are drawn from the curves that Reid and others fitted in 2019 to the measured distances of young massive stars, and are shown only where those stars have been measured, which is the part of the disc near the Sun. The rest of the disc is not mapped this way. The distances are to scale. The angle of the bar is only for the picture.</figcaption>
 </figure>
 

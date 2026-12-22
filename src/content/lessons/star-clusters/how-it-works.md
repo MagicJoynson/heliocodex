@@ -8,7 +8,7 @@ questions:
   - kind: recall
     q: "Why does a globular cluster look redder than an open one?"
     a: "Its stars are old, and the hot blue ones have burnt out long ago."
-    why: "Old stars are mostly reddish."
+    why: "Hot blue stars burn out fast, so in an old cluster only the longer-lived, redder stars are left."
   - kind: apply
     q: "You look for a cluster whose stars are still hidden in their birth cloud. What kind of light must you use?"
     a: "Infrared."
@@ -40,7 +40,7 @@ The Pleiades are the best known. The cluster is roughly 445 light years away, th
 **Globular clusters.** A globular cluster is a different thing: far more stars, far closer together, pulled into a ball by their combined gravity. That strong grip is why globular clusters do not break up. M13, in the constellation Hercules, is one that binoculars will show. It is 25,000 light years away and holds over 100,000 stars. Near its middle the stars are about a hundred times more crowded than they are round the Sun, close enough that two can sometimes collide and make a new star.
 
 <figure class="photo">
-  <img src="/img/learn/charts/cluster-sizes.svg" alt="Two bars on a scale where each step is ten times the last. An open cluster holds from a few dozen to a few thousand stars, and the Pleiades has over 1,000. A globular cluster holds from several thousand to millions, and M13 has over 100,000." width="800" height="560" loading="lazy" />
+  <img src="/img/learn/charts/cluster-sizes.svg" alt="Two bars on a scale where each step is ten times the last. An open cluster holds from a few dozen to a few thousand stars, and the Pleiades has over 1,000. A globular cluster holds from several thousand to millions, and M13 has over 100,000." width="800" height="646" loading="lazy" />
   <figcaption><b>A chart.</b> How many stars the two kinds hold. The bars show the ranges in the table above, drawn roughly. The dots are the Pleiades and M13, each with more than the number shown. Each step along the bottom is ten times the one before.</figcaption>
 </figure>
 
@@ -50,4 +50,4 @@ Old stars are mostly reddish, the hot blue ones having burnt out long ago, so a 
 
 **Still being worked out.** For a long time every star in a cluster was taken to be the same age. Hubble found clusters that hold several generations of stars. How a cluster comes to make stars more than once is still being studied.
 
-**What the 3D view shows.** Among the stars of the night sky, the bright stars of the Pleiades are drawn at their measured places in the direction of Taurus. The catalogue used here puts them between about 380 and 405 light years out, nearer than NASA's 445, which shows how unsettled that distance has been. Move the view round and the constellations change shape, but the Pleiades stay bunched, because they really are close together in space. The fainter members are below what the catalogue here holds. Globular clusters are too far away to appear in this view.
+**What the 3D view shows.** Among the stars of the night sky, the bright stars of the Pleiades are drawn at their measured places in the direction of Taurus. The catalogue used here puts them between about 370 and 410 light years out, nearer than NASA's 445, which shows how unsettled that distance has been. Move the view round and the constellations change shape, but the Pleiades stay bunched, because they really are close together in space. The fainter members are below what the catalogue here holds. Globular clusters are too far away to appear in this view.

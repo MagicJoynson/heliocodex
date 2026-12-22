@@ -10,7 +10,7 @@ questions:
   - kind: recall
     q: "Why do we see the Milky Way as a band across the sky?"
     a: "We are inside a flat disc, so far more stars lie along it than in any other direction."
-    why: "The stars blend into a glow."
+    why: "Looking along the disc you see a huge number of stars blurred together, and looking out of it you see far fewer."
   - kind: apply
     q: "A traveller looks at the Milky Way from far above its disc. Would they see a band across their sky?"
     a: "No. They would see a flat disc, not a band."

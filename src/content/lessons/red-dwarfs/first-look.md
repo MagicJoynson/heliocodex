@@ -19,9 +19,9 @@ sources:
   - { label: "Gillon et al. 2017, Seven temperate terrestrial planets around the nearby ultracool dwarf star TRAPPIST-1 (Nature, arXiv)", url: "https://arxiv.org/abs/1703.01424" }
 questions:
   - kind: recall
-    q: "About what share of all stars in our galaxy are thought to be red dwarfs?"
-    a: "About three quarters."
-    why: "They are the commonest kind of star, though none can be seen without a telescope."
+    q: "What colour does a red dwarf glow?"
+    a: "A dull orange-red."
+    why: "It is a small, cool star, so it glows a dull orange-red and not white or yellow."
   - kind: apply
     q: "A red dwarf with a tenth of the Sun’s mass and the Sun, both just born. Which will still shine in 100 billion years?"
     a: "The red dwarf."

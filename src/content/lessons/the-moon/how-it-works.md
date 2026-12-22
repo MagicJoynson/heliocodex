@@ -22,7 +22,7 @@ questions:
 ---
 | | The Moon | Compared with the Earth |
 |---|---|---|
-| Width | 3,476 km | A little over a quarter |
+| Width | 3,475 km | A little over a quarter |
 | Mass | | About one eighty-first |
 | Pull of gravity at the surface | 1.62 metres per second, each second | One sixth |
 | Distance from the Earth | 384,400 km on average | About 30 Earths side by side |
@@ -31,7 +31,7 @@ questions:
 | From one full Moon to the next | 29.5 days | |
 | In sunlight, and in the dark | About 127 °C, and about −173 °C | |
 
-The width is twice the radius NASA gives, and the fraction for the mass is one divided by NASA's 0.0123. Both were worked out here.
+The width is twice the mean radius in NASA’s fact sheet, and the fraction for the mass is one divided by NASA's 0.0123. Both were worked out here.
 
 <figure class="photo">
   <img src="/img/learn/moon-near-side-lro.jpg" alt="The whole face of the Moon in grey, with large dark smooth patches across the upper half and bright, heavily cratered ground in the lower half." width="1100" height="1100" loading="lazy" />

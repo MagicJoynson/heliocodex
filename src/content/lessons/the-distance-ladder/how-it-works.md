@@ -1,5 +1,7 @@
 ---
 sources:
+  - { label: "Riess and others, A comprehensive measurement of the local value of the Hubble constant (2022): Cepheids in the hosts of 42 supernovae at redshifts below 0.01", url: "https://arxiv.org/abs/2112.04510" }
+  - { label: "Heliocodex star record for Polaris (HYG database, version 4)", url: "https://heliocodex.com/stars/polaris" }
   - { label: "NASA Imagine the Universe, how distances in the galaxy are worked out", url: "https://imagine.gsfc.nasa.gov/features/cosmic/milkyway_info.html" }
   - { label: "CSIRO Australia Telescope National Facility, pulsating variable stars", url: "https://www.atnf.csiro.au/resources/education/senior-astrophysics/binary-variable/variable-pulsating/" }
   - { label: "CSIRO Australia Telescope National Facility, Cepheids and distance", url: "https://www.atnf.csiro.au/resources/education/senior-astrophysics/binary-variable/variable-cepheids/" }

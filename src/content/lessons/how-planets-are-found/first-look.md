@@ -18,7 +18,7 @@ questions:
   - kind: apply
     q: "A star’s light is squeezed to blue and stretched to red in a steady rhythm. What does that suggest?"
     a: "A planet is tugging the star round a small circle, so the star moves towards and away from us."
-    why: "This is the wobble method."
+    why: "A planet’s pull makes the star circle slightly, and that motion shows up as a steady shift in its colour."
   - kind: mistake
     q: "Have most of the known planets been photographed?"
     a: "No. Hardly any have been seen, because a star outshines its planet’s reflected light by about a billion times."

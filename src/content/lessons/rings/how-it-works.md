@@ -26,7 +26,7 @@ questions:
 ---
 **Why they are not solid.** In 1859 James Clerk Maxwell proved on paper that a solid ring round a planet would be torn apart: its inner edge would need to go round faster than its outer edge. A ring has to be a crowd of separate bodies, each on its own orbit, the inner ones lapping the outer ones. Spacecraft later showed he was right.
 
-**Why they are flat.** A piece on a tilted orbit crosses the ring twice each lap and collides with others as it does. Every collision takes away some of the up and down motion. After enough of them everything has settled into one thin sheet over the planet's equator. Saturn's main rings are about 280,000 km across and mostly about 10 m thick.
+**Why they are flat.** A piece on a tilted orbit crosses the ring twice each lap and collides with others as it does. Every collision takes away some of the up and down motion. After enough of them everything has settled into one thin sheet over the planet's equator. Saturn's main rings are about 270,000 km across and mostly about 10 m thick.
 
 **Why they do not gather into a moon.** Close to a planet, tides are strong: the planet pulls harder on the near side of anything than on its far side. Inside a certain distance, called the Roche limit, that stretching beats the gravity that would hold a loose pile of rubble together. For Saturn the limit lies between two and two and a half times the planet's radius from its centre, depending on what the rubble is made of. Rings live inside it, and large moons outside.
 

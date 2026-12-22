@@ -15,7 +15,7 @@ questions:
   - kind: apply
     q: "A new experiment finds no signal for a 40 GeV particle at a limit ten times tighter than LZ’s. What has it shown?"
     a: "That such a particle, if it exists, interacts even more feebly, but not that dark matter has no particle."
-    why: "The searches have not shown that there is no particle."
+    why: "A tighter limit rules out a stronger signal, and a particle that interacts more weakly could still be there."
   - kind: mistake
     q: "If dark energy is a constant, did the speeding up begin when matter and dark energy were equal in density?"
     a: "No. It began earlier, when matter had fallen to twice the density of dark energy."

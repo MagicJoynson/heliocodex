@@ -14,9 +14,9 @@ questions:
     a: "Io’s figure minus three times Europa’s plus twice Ganymede’s comes to zero."
     why: "From JPL’s numbers the left side comes to less than 0.00001 degrees a day."
   - kind: apply
-    q: "Europa and Ganymede are on the same line from Jupiter. Where is Io?"
-    a: "On the far side of Jupiter."
-    why: "The angle φ is held at 180°, and with Europa and Ganymede equal that leaves Io opposite."
+    q: "Io and Europa are on the same line from Jupiter. Where is Ganymede?"
+    a: "A quarter of the way round, 90 degrees from them."
+    why: "The rule needs the combined angle to stay at 180 degrees, which puts Ganymede 90 degrees from the pair."
   - kind: mistake
     q: "Does the resonance by itself heat Io?"
     a: "No. The heat comes from what it does to the shape of Io’s orbit."

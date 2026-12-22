@@ -25,7 +25,7 @@ questions:
   - kind: recall
     q: "What did the shape of the speeds in Rubin and Ford’s galaxy measurements show?"
     a: "The speeds stayed high far out instead of falling, so unseen mass must be there."
-    why: "Speeds stayed at about 200 to 250 km/s."
+    why: "If the visible stars held all the mass the speeds would fall far out, so speeds that stay at 200 to 250 km/s need extra mass."
   - kind: apply
     q: "Pulses repeat every 1.34 seconds. Why can the source not be as big as an ordinary star?"
     a: "Light crosses only 400,000 km in 1.3 seconds, less than a third of the Sun’s width, so the source must be small."

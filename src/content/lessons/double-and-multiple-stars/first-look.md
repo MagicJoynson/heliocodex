@@ -8,7 +8,7 @@ questions:
   - kind: recall
     q: "What kind of star is Sirius’s partner, Sirius B?"
     a: "A white dwarf, the small dense leftover of a star that has died."
-    why: "The two go round each other once every 50 years."
+    why: "Sirius B is far fainter than its partner because a white dwarf gives out little light, though the pair circle each other every 50 years."
   - kind: apply
     q: "Two stars are seen to pass in front of each other every few days. What can astronomers work out from the light dips?"
     a: "Their masses, sizes and exact orbits."

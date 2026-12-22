@@ -18,11 +18,11 @@ questions:
   - kind: apply
     q: "You look at a faint star shining through Saturn’s rings. What does that show?"
     a: "The rings are not a solid disc, and there are gaps between the pieces."
-    why: "Stars can be seen shining through them."
+    why: "If the rings were a solid disc no starlight could get through, so the light must pass through gaps between the pieces."
   - kind: mistake
-    q: "Could a spacecraft not get through the gap between the rings and Saturn?"
+    q: "Could a spacecraft fly through the gap between the rings and Saturn?"
     a: "It could. Cassini did it 22 times in 2017 and came to no harm."
-    why: "The gap is clear enough for a spacecraft to cross."
+    why: "The gap between the rings and the planet holds almost no material, so little can hit a craft crossing it."
 ---
 Saturn's rings look solid, like a hat brim. They are not.
 

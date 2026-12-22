@@ -1,5 +1,4 @@
 ---
-lastChecked: 2026-12-22
 sources:
   - { label: "NASA NSSDC Sun fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
   - { label: "NASA, Sun facts", url: "https://science.nasa.gov/sun/facts/" }
@@ -14,7 +13,7 @@ questions:
   - kind: recall
     q: "Which layer of the Sun is the only place where fusion happens?"
     a: "The core."
-    why: "Only there is the gas hot and dense enough, at about 15.7 million K and 150 times the density of water."
+    why: "Only there is the gas hot and dense enough, at about 15.7 million K and 160 times the density of water."
   - kind: apply
     q: "Another star’s surface rises and falls in patches about every five minutes. What could astronomers learn from that?"
     a: "What lies inside it: its temperature and the stuff it is made of."
@@ -28,7 +27,7 @@ By mass the Sun is about 73% hydrogen and 25% helium, with every other element m
 
 Working outward from the centre:
 
-**The core** fills the inner quarter of the radius. At its centre the temperature is about 15.7 million K and the gas is squeezed to about 150 times the density of water. This is the only place where fusion happens. Every second about 600 million tonnes of hydrogen become helium, and about 4 million tonnes of mass leave as energy.
+**The core** fills the inner quarter of the radius. At its centre the temperature is about 15.7 million K and the gas is squeezed to about 160 times the density of water. This is the only place where fusion happens. Every second about 600 million tonnes of hydrogen become helium, and about 4 million tonnes of mass leave as energy.
 
 **The radiative zone** reaches out to about 70% of the radius. Energy crosses it as light, but the gas is so dense that the light is absorbed and sent off in a new direction almost at once, again and again. The trip takes many thousands of years.
 
@@ -39,7 +38,7 @@ Working outward from the centre:
   <figcaption><b>A photograph.</b> The Sun in ordinary light in October 2014, by NASA's Solar Dynamics Observatory. The dark group of sunspots was the largest for 24 years, about 130,000 km across, which is ten Earths side by side. Credit: NASA/SDO.</figcaption>
 </figure>
 
-**The photosphere** is the layer we see. It is a few hundred kilometres deep and its temperature is 5,772 K. Sunspots are patches of it held about 1,700 degrees cooler by strong magnetism.
+**The photosphere** is the layer we see. It is a few hundred kilometres deep and its temperature is 5,772 K. Sunspots are patches of it held one to two thousand degrees cooler by strong magnetism.
 
 **The chromosphere and corona** lie above. The corona is extremely thin but has a temperature of more than a million kelvin, far hotter than the surface below it. Its outer edge has no end. It streams away past the planets as the solar wind.
 

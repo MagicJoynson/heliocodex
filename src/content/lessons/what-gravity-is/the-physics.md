@@ -19,7 +19,7 @@ questions:
     why: "The point lies a distance d times m₂ over (m₁ + m₂) from the first body’s centre, which is d over 2 when the masses are equal."
   - kind: mistake
     q: "At the height of the Space Station, 400 km up, does the pull of gravity drop to almost nothing?"
-    a: "No. It is weaker only by a factor of 0.885."
+    a: "No. It is still about 88 per cent of its strength on the ground."
     why: "The pull falls as the square of the distance from the centre, and 6,771 km against 6,371 km makes only a small difference."
 ---
 This level puts numbers to the rules in the level before. Masses and sizes are from NASA's fact sheets and JPL's table of constants, and every result is worked out here and set beside a listed value where there is one.

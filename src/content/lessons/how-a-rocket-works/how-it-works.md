@@ -18,7 +18,7 @@ questions:
   - kind: apply
     q: "A rocket must gain twice the speed with the same engine. Does it need twice the mass ratio?"
     a: "No. It needs the ratio multiplied by itself, so a ratio of 10 becomes 100."
-    why: "The speed gain depends on the logarithm of the mass ratio."
+    why: "The gain in speed follows the logarithm of the mass ratio, so doubling the gain means squaring the ratio."
   - kind: mistake
     q: "Does a rocket lift off as soon as its engines start?"
     a: "No. It rises only when thrust is greater than weight, and the Saturn V’s thrust was 34.5 million newtons against about 28 million of weight."

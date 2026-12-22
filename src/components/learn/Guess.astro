@@ -1,11 +1,12 @@
 ---
-// A guess before the lesson: the reader taps what they think, and sees the true answer. It needs no script:
-// each result is shown by CSS when its option is ticked. Nothing the reader picks is stored or sent.
+// A guess before the lesson: the reader taps what they think, then opens "Check my guess" to see the true answer.
+// It needs no script: the answer sits in a native details element, so it opens only on a deliberate action (click, tap, Enter or Space),
+// never by arrowing between the options. Which result shows is chosen by CSS from the ticked option. Nothing the reader picks is stored or sent.
 interface Props { guess: { question: string; options: { label: string; note?: string }[]; answer: number; reveal: string }; id: string }
 const { guess, id } = Astro.props;
 const right = guess.options[guess.answer];
 ---
-<section class="guess" aria-labelledby={`guess-q-${id}`} data-guess={id} aria-live="polite">
+<section class="guess" aria-labelledby={`guess-q-${id}`} data-guess={id}>
   <div class="guess-words">
     <p class="guess-k">Guess first</p>
     <p class="guess-q" id={`guess-q-${id}`}>{guess.question}</p>
@@ -16,20 +17,22 @@ const right = guess.options[guess.answer];
       {guess.options.map((o, i) => (
         <label class="g-opt"><input type="radio" name={`guess-${id}`} value={i} /><span class="g-l">{o.label}</span>{o.note && <span class="g-n">{o.note}</span>}</label>
       ))}
-      <label class="g-opt g-skip"><input type="radio" name={`guess-${id}`} value="skip" /><span class="g-l">Just show me the answer</span></label>
     </div>
   </fieldset>
-  <p class="guess-hint">Pick one. Nothing you choose is saved or sent anywhere.</p>
-  {guess.options.map((o, i) => (
-    <div class="g-res" data-for={i} role="group" aria-label="The answer">
-      <p class="g-verdict">{i === guess.answer ? <>You chose <b>“{o.label}”</b>, and that is right.</> : <>You chose <b>“{o.label}”</b>. The answer is <b>“{right.label}”</b>.</>}</p>
+  <p class="guess-hint">Pick one, then check it. Or just open the answer. Nothing you choose is saved or sent anywhere.</p>
+  <details class="g-check">
+    <summary><span class="g-s-pick">Check my guess</span><span class="g-s-none">Show me the answer</span></summary>
+    <div class="g-res" data-for="skip" role="group" aria-label="The answer">
+      <p class="g-verdict">The answer is <b>“{right.label}”</b>.</p>
       <p class="g-reveal">{guess.reveal}</p>
     </div>
-  ))}
-  <div class="g-res" data-for="skip" role="group" aria-label="The answer">
-    <p class="g-verdict">The answer is <b>“{right.label}”</b>.</p>
-    <p class="g-reveal">{guess.reveal}</p>
-  </div>
+    {guess.options.map((o, i) => (
+      <div class="g-res" data-for={i} role="group" aria-label="The answer">
+        <p class="g-verdict">{i === guess.answer ? <>You chose <b>“{o.label}”</b>, and that is right.</> : <>You chose <b>“{o.label}”</b>. The answer is <b>“{right.label}”</b>.</>}</p>
+        <p class="g-reveal">{guess.reveal}</p>
+      </div>
+    ))}
+  </details>
   </div>
 </section>
 
@@ -46,13 +49,19 @@ const right = guess.options[guess.answer];
   .g-opt:has(input:checked) { border-color: var(--accent, #ffb347); color: var(--ink, #ebe6db); }
   .g-opt:has(input:focus-visible) { outline: 2px solid var(--accent, #ffb347); outline-offset: 2px; }
   .g-n { margin-left: auto; font: 400 .9375rem/1.3 var(--serif, Georgia, serif); font-variant-numeric: tabular-nums; color: var(--ink-faint, #a59f92); }
-  .g-skip { border-style: dashed; font-size: 1rem; }
   .guess-hint { margin: .7rem 0 0; font: 300 1rem/1.4 var(--serif, Georgia, serif); color: var(--ink-faint, #a59f92); }
-  .guess:has(input:checked) .guess-hint { display: none; }
+  .g-check { margin-top: 1rem; }
+  .g-check > summary { display: inline-flex; align-items: center; min-height: 44px; padding: .5rem 1.1rem; border: 1px solid var(--accent, #ffb347); border-radius: 4px; cursor: pointer; list-style: none; font: 400 1.0625rem/1.3 var(--serif, Georgia, serif); color: var(--ink, #ebe6db); }
+  .g-check > summary::-webkit-details-marker { display: none; }
+  .g-check > summary:hover { background: rgba(255,179,71,.1); }
+  .g-check > summary:focus-visible { outline: 2px solid var(--accent, #ffb347); outline-offset: 2px; }
+  .g-s-none { display: inline; }
+  .g-s-pick { display: none; }
+  .guess:has(input:checked) .g-s-none { display: none; }
+  .guess:has(input:checked) .g-s-pick { display: inline; }
   .g-res { display: none; margin-top: 1rem; padding-left: .9rem; border-left: 2px solid var(--accent, #ffb347); }
-  .guess:has(input[value="0"]:checked) .g-res[data-for="0"], .guess:has(input[value="1"]:checked) .g-res[data-for="1"], .guess:has(input[value="2"]:checked) .g-res[data-for="2"], .guess:has(input[value="3"]:checked) .g-res[data-for="3"], .guess:has(input[value="skip"]:checked) .g-res[data-for="skip"] { display: block; }
+  .guess:not(:has(input:checked)) .g-res[data-for="skip"], .guess:has(input[value="0"]:checked) .g-res[data-for="0"], .guess:has(input[value="1"]:checked) .g-res[data-for="1"], .guess:has(input[value="2"]:checked) .g-res[data-for="2"], .guess:has(input[value="3"]:checked) .g-res[data-for="3"] { display: block; }
   .g-res p { margin: 0; }
   .g-verdict { font: 400 1.2rem/1.4 var(--serif, Georgia, serif); color: var(--ink, #ebe6db); }
   .g-reveal { margin-top: .35rem; font: 300 1.1rem/1.55 var(--serif, Georgia, serif); color: var(--ink-soft, #cfc9bc); }
-  @media print { .g-res[data-for="skip"] { display: block; } }
 </style>

@@ -16,6 +16,7 @@
     "check:type": "node scripts/check-type.mjs",
     "check:steps": "node scripts/check-lesson-steps.mjs",
     "check:questions": "node scripts/check-questions.mjs",
+    "check:charts": "node scripts/check-charts.mjs",
     "check:lesson-ld": "node scripts/check-lesson-ld.mjs",
     "check:dates": "node scripts/build-lesson-dates.mjs --check",
     "check:atlas-labels": "node scripts/check-atlas-labels.mjs",

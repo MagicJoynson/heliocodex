@@ -35,7 +35,7 @@ You might expect the nearest star to be a bright one. It is not. Proxima is a re
   <figcaption><b>A photograph.</b> Proxima Centauri, by the Hubble Space Telescope. It takes a telescope like this to make it look bright. The spikes are made inside the telescope. Credit: ESA/Hubble and NASA, CC BY 4.0.</figcaption>
 </figure>
 
-Most of the Sun's neighbours are like that. In the list of stars this site draws, there are 108 within 20 light years, and 85 of them are far too faint to see by eye. Only six give out more light than the Sun.
+Most of the Sun's neighbours are like that. In the list of stars this site draws, there are 108 within 20 light years, and 85 of them give out less than a thirtieth of the Sun’s visible light, far too little to see by eye. Only six give out more light than the Sun.
 
 <figure class="photo">
   <img src="/img/learn/charts/stars-within-20-light-years.svg" alt="A grid of 108 dots: 23 large pale ones and 85 small dim red ones." width="800" height="420" loading="lazy" />

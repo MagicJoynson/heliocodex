@@ -21,7 +21,7 @@ questions:
   - kind: apply
     q: "Cecilia Payne found strong iron lines in a cool star but weak hydrogen lines in a hot one. What did she conclude?"
     a: "The line strength depends on temperature, so the stars are mostly hydrogen and helium."
-    why: "A hot star can hide its hydrogen."
+    why: "Hydrogen can give weak lines in a hot star and still be plentiful, so line strength depends on temperature as well as amount."
   - kind: mistake
     q: "Did Jocelyn Bell at once announce signals from little green men?"
     a: "No. The team half joked about it, then she found a second one elsewhere, and they were pulsars."

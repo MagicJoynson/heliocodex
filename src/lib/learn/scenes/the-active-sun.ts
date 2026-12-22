@@ -1,7 +1,7 @@
 /**
  * Pictures for the lesson "The active Sun", all from the lesson's own figures. A big group of sunspots
  * is about ten Earths wide; the Sun is 1,391,400 km across and the Earth 12,742 km. Sunspot centres
- * are about 3,900 °C and the surface round them about 5,500 °C. A flare's light takes 8 minutes to
+ * are about 3,300 °C, in a range of 2,700 to 3,700, and the surface round them about 5,500 °C. A flare's light takes 8 minutes to
  * reach us, a typical cloud about two days and the cloud of 1859 17.6 hours. The dates are the ones
  * the lesson gives. The look of the Sun and the spots is a drawing of the idea.
  */
@@ -34,13 +34,13 @@ export const lens: Scene = {
 
 // ---- 2. why a spot looks dark
 const spotTemp: Scene = {
-  caption: 'The temperature of the middle of a sunspot beside that of the surface around it, from the lesson: about 3,900 °C and about 5,500 °C. A spot is cooler, but it is still very bright. It only looks dark beside its surroundings.',
+  caption: 'The temperature of the middle of a sunspot beside that of the surface around it, from the lesson: about 3,300 °C, in a range of 2,700 to 3,700 °C, and about 5,500 °C. A spot is cooler, but it is still very bright. It only looks dark beside its surroundings.',
   stillAt: 4,
   draw({ ctx, w, h, t, say }) {
     backdrop(ctx, w, h, 0.25);
     const tight = phone(w, h), x0 = w * 0.08, x1 = w * (tight ? 0.5 : 0.64), y0 = tight ? h * 0.3 : h * 0.26, gap = tight ? 56 : 70, k = ease(clamp(t / 2.5, 0, 1)), top = 6000;
     line(ctx, [x0, y0 - 24, x0, y0 + (tight ? gap + 18 : 130)], 'rgba(236,231,220,.4)');
-    ([['Surface around a spot', 5500, '#f5a742'], ['Middle of a sunspot', 3900, '#a35a24']] as [string, number, string][]).forEach(([name, v, col], i) => {
+    ([['Surface around a spot', 5500, '#f5a742'], ['Middle of a sunspot', 3300, '#a35a24']] as [string, number, string][]).forEach(([name, v, col], i) => {
       const y = y0 + i * gap, len = (v / top) * (x1 - x0) * k;
       label(ctx, name, x0 + 8, y - 24, { align: 'left', colour: SOFT, size: 10 });
       ctx.fillStyle = col; ctx.fillRect(x0, y - 14, len, 28);

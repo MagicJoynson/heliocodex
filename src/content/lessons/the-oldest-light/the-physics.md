@@ -19,7 +19,7 @@ questions:
   - kind: mistake
     q: "Would a single largest deviation of two and a half times its uncertainty show the sky is not a glowing body?"
     a: "No. Among 43 points that is about what chance alone gives somewhere."
-    why: "The brightest point is at 163 GHz."
+    why: "With 43 points, one will often stand out by chance, so a single bright point proves nothing."
 ---
 This level takes the most precise measurement of the oldest light, made by the COBE spacecraft, and tests it against Planck's formula for a glowing body. It then counts the particles of light in every cubic centimetre, works out why the fog of the young universe lasted until it had cooled to a few thousand degrees, and checks that the glow cools exactly as space stretches. The sums are done here unless a source is named.
 

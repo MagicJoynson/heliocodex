@@ -30,7 +30,7 @@ questions:
 *The orbits are scrambled.* The neat circling of a spiral's disc is stirred into orbits pointing every way. When two large spirals merge, what settles out in the end is expected to be a smooth elliptical.
 
 <figure class="photo">
-  <img src="/img/learn/charts/two-galaxies-meet.svg" alt="Three stages left to right. Approach: two tilted discs close together. Pass through: the two discs overlap, with curved tails of stars pulled out and blue dots for new stars where the gas is squeezed. Merge: one smooth, rounded galaxy." width="800" height="500" loading="lazy" />
+  <img src="/img/learn/charts/two-galaxies-meet.svg" alt="Three stages left to right. Approach: two tilted discs close together. Pass through: the two discs overlap, with curved tails of stars pulled out and blue dots for new stars where the gas is squeezed. Merge: one smooth, rounded galaxy." width="800" height="436" loading="lazy" />
   <figcaption><b>A diagram.</b> The stages of a collision between two large spirals, as the text above describes them. It is a sketch of the order of events and not a simulation of any one pair.</figcaption>
 </figure>
 

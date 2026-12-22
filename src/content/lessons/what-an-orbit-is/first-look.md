@@ -19,7 +19,7 @@ questions:
   - kind: mistake
     q: "Is the Moon held up by something?"
     a: "No. It is falling round the Earth."
-    why: "The Moon is falling round the Earth, and the Earth is falling round the Sun."
+    why: "Its sideways speed keeps it missing the Earth as it falls, so it never gets closer."
 ---
 Throw a ball and it curves down to the ground. Throw it harder and it lands further away. Isaac Newton asked what would happen if you kept going.
 

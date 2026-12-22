@@ -25,7 +25,7 @@ questions:
   - kind: mistake
     q: "Is an atom solid all the way through?"
     a: "No. Almost all its mass is in a tiny nucleus, and the electrons are far out round it."
-    why: "The electrons are much lighter than the nucleus."
+    why: "The nucleus is tiny but holds nearly all the mass, so the rest of the atom is mostly empty space."
 ---
 Everything you can touch is made of atoms: your hand, the air, the sea, the Moon. They are far too small to see. A typical atom is about a ten-millionth of a millimetre across, and a single hair is about a million atoms wide. But they are real, and this is a picture of some. It shows the surface of a piece of gold, and each small bump is one atom. No light could show this. The picture was made by a microscope that feels its way across a surface with a needle one atom wide at the tip.
 

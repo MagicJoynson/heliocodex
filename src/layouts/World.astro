@@ -21,6 +21,11 @@ import { worldThumb } from '../lib/learn/map';
 import { shareFor } from '../lib/share';
 import { recordLd } from '../lib/site';
 import { craftTo } from '../lib/endings';
+// The faces the first screen of a world page is set in, fetched with the page so the nav, the altitude ruler and the heading do not change face (and width) a moment after they are drawn.
+import spectral300 from '@fontsource/spectral/files/spectral-latin-300-normal.woff2?url';
+import spectral400 from '@fontsource/spectral/files/spectral-latin-400-normal.woff2?url';
+import plexMono400 from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url';
+import caslon from '@fontsource/libre-caslon-display/files/libre-caslon-display-latin-400-normal.woff2?url';
 /**
  * Shared bones of a "world" page: the fixed 3D canvas, the haze, the altitude ruler and the scroll
  * driver. Everything you see (type, colour, layout, copy) belongs to the page that uses it.
@@ -74,6 +79,7 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
 <html lang="en-GB">
   <head>
     <meta charset="utf-8" />
+    {[spectral300, spectral400, plexMono400, caslon].map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{`${title} · Heliocodex`.length > 60 ? title : `${title} · Heliocodex`}</title>
     <meta name="description" content={description} />

@@ -22,7 +22,7 @@ questions:
   - kind: recall
     q: "How long does a radio signal take to reach Voyager 1 in November 2026?"
     a: "About 24 hours one way."
-    why: "It is 25.9 billion km away."
+    why: "At the speed of light, a trip of 25.9 billion km takes about a day."
   - kind: apply
     q: "A question is sent to Voyager 1 and answered at once. When does the reply arrive?"
     a: "About two days after the question was sent, a day each way."
@@ -30,7 +30,7 @@ questions:
   - kind: mistake
     q: "Can New Horizons send all its Pluto pictures home in a few hours?"
     a: "No. The data is sent slowly from so far, and the last arrived fifteen months after the fly-past."
-    why: "It arrived on 25 October 2016."
+    why: "From so far away the radio signal is weak and carries only a trickle of data, so sending it all took more than a year."
 ---
 **Four ways to visit a world.** Each is harder than the one before, and each tells you more.
 

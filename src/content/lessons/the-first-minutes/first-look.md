@@ -10,11 +10,11 @@ questions:
   - kind: apply
     q: "Gas that has hardly been touched by stars is analysed for its makeup. What mix should it show if it dates from the first minutes?"
     a: "About three quarters hydrogen and a quarter helium by mass."
-    why: "That is what the first few minutes made."
+    why: "Stars have added little to gas they have hardly touched, so it still holds the mix the first minutes made."
   - kind: mistake
     q: "Was the oldest light first picked up by someone looking for it?"
     a: "No. Penzias and Wilson found it by accident as a faint hiss they could not get rid of."
-    why: "It had been predicted in the 1940s."
+    why: "They were testing a radio antenna and the hiss would not go away, so the discovery was an accident."
 ---
 The universe began hot. One second after the start, everything was a soup of light and tiny particles at ten billion degrees.
 

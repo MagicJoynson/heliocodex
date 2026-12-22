@@ -15,9 +15,9 @@ questions:
     a: "To measure the distance to that galaxy."
     why: "The breathing kind keep such good time that they work as markers of distance."
   - kind: mistake
-    q: "Does Algol change brightness because it swells and shrinks, like Delta Cephei?"
-    a: "No. It is two stars, and the fainter one passes in front of the brighter."
-    why: "Algol only seems to change, while Delta Cephei really does swell and shrink every 5.366 days."
+    q: "Is the Sun’s light perfectly steady?"
+    a: "No. It changes by about one part in a thousand."
+    why: "That is a tiny change, so the Sun is far steadier than a variable star."
 ---
 The stars look as if they never change. Most of them hardly do. But some grow brighter and fainter, and a few do it so plainly that you can follow it with nothing but your eyes. Astronomers call them variable stars.
 
@@ -33,6 +33,6 @@ These stars are useful as well as strange. The breathing kind keep such good tim
 
 The breathing stars come in families, and the best known are the Cepheids. One of them, RS Puppis, which Hubble has photographed, varies in brightness by almost a factor of five every 40 or so days. It is about 6,500 light years away and is wrapped in thick, dark clouds of dust, which let the picture show a phenomenon known as a light echo with unusual clarity. ESA says that, as variable stars go, Cepheids have comparatively long periods.
 
-Mira's breathing took decades to pin down. It was not until 1638 that Jan Holwarda realised the star came and went on a regular cycle, and by 1639 he had worked out a period of about 11 months. Johannes Hevelius gave it the name Mira in 1662. It lies about 350 light years away, and at its peak it can shine with about 700 times the Sun's light, whereas at its faintest it gives out about as much as the Sun does or even less. It also has a companion, probably a white dwarf, which orbits it in about 400 years, so the companion has gone round only about once since Fabricius first saw Mira.
+Mira's breathing took decades to pin down. It was not until 1638 that Jan Holwarda realised the star came and went on a regular cycle, and by 1639 he had worked out a period of about 11 months. Johannes Hevelius gave it the name Mira in 1662. It lies about 300 to 400 light years away, depending on who measures it, and at its peak it can shine with about 700 times the Sun's light, whereas at its faintest it gives out about as much as the Sun does or even less. It also has a companion, probably a white dwarf, which orbits it in about 400 years, so the companion has gone round only about once since Fabricius first saw Mira.
 
 Betelgeuse gave astronomers a rare chance to watch the surface of a star change as it happened. ESO's Very Large Telescope took a picture of the star in January 2019, and another in December 2019 after the fading began, and the later one showed a surface that was darker, especially in the south. As Miguel Montargès put it, the team had "directly witnessed the formation of so-called stardust". The astronomers concluded that the Great Dimming was not an early sign of the star's end.

@@ -1,5 +1,4 @@
 ---
-lastChecked: 2026-12-22
 sources:
   - { label: "NASA NSSDC planetary fact sheets", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" }
   - { label: "NASA, the Juno mission", url: "https://science.nasa.gov/mission/juno/" }
@@ -12,9 +11,9 @@ questions:
     a: "Mostly from density, which is mass divided by volume."
     why: "Rock is about 3 times as dense as water and iron about 8, and each planet’s density falls into a different range."
   - kind: apply
-    q: "A planet is less dense than water. What can it be made mostly of?"
-    a: "Hydrogen and helium."
-    why: "Saturn, at 0.69 of water’s density, is too light for rock, and only the lightest gases fit."
+    q: "A planet is about 5 times as dense as water. Is it more likely rock and iron, or hydrogen and helium?"
+    a: "Rock and iron."
+    why: "Rock is about 3 times as dense as water and iron about 8, while hydrogen and helium are far lighter than water."
   - kind: mistake
     q: "Is a gas giant gas all the way down?"
     a: "No. Only the outer part is gas."

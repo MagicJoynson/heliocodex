@@ -3,6 +3,8 @@ sources:
   - { label: "NASA Imagine the Universe, White dwarfs", url: "https://imagine.gsfc.nasa.gov/science/objects/dwarfs1.html" }
   - { label: "NASA Imagine the Universe, White dwarf stars", url: "https://imagine.gsfc.nasa.gov/science/objects/dwarfs2.html" }
   - { label: "Bond et al. 2017, The Astrophysical Journal 840, 70", url: "https://doi.org/10.3847/1538-4357/aa6af8" }
+  - { label: "Dinda and Banerjee, Model independent bounds on Type Ia supernova absolute peak magnitude (2022): M_B = -19.384 ± 0.052", url: "https://arxiv.org/abs/2208.14740" }
+  - { label: "NASA NSSDC Sun fact sheet (absolute magnitude +4.83)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
   - { label: "NASA NSSDC Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
   - { label: "NASA, Hubble's nebulae", url: "https://science.nasa.gov/mission/hubble/science/universe-uncovered/hubble-nebulae/" }
   - { label: "The Nobel Prize in Physics 1983", url: "https://www.nobelprize.org/prizes/physics/1983/summary/" }
@@ -40,7 +42,7 @@ That is nearly 200,000 times as dense as the Earth. Only neutron stars and black
 
 **The limit.** This cannot go on for ever. Subrahmanyan Chandrasekhar worked out that no white dwarf can be heavier than 1.4 times the Sun. Above that, the electrons cannot hold the weight. He shared the Nobel Prize in Physics in 1983 for his work on the structure of stars. A dead core heavier than the limit cannot be a white dwarf. It collapses further, into a neutron star or a black hole.
 
-**When a white dwarf is fed.** A white dwarf on its own is finished. One with a close partner star is not. Its gravity can pull gas across from the partner, and a white dwarf that gains mass this way can blow up as a supernova as bright as 10 billion Suns.
+**When a white dwarf is fed.** A white dwarf on its own is finished. One with a close partner star is not. Its gravity can pull gas across from the partner, and a white dwarf that gains mass this way can blow up as a supernova as bright as several billion Suns.
 
 **The surface.** Gravity at the surface is 100,000 times the Earth's. The heavy atoms sink and the light ones float, so many white dwarfs show almost pure hydrogen or helium on top. The whole atmosphere is pulled down into a layer so thin that on the Earth it would not reach the tops of skyscrapers. Below it, scientists think, is a crust about 50 km thick, and under that carbon and oxygen locked into a crystal. Diamond is crystal carbon, which is where the idea of a star turning into a diamond comes from. The crust and the crystal are a model. Nobody has measured them directly.
 

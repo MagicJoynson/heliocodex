@@ -1,5 +1,7 @@
 ---
 sources:
+  - { label: "NASA Earth Observatory, A cosmic explosion over Siberia (Tunguska, 50 to 100 metres)", url: "https://science.nasa.gov/earth/earth-observatory/a-cosmic-explosion-over-siberia-154488" }
+  - { label: "NASA/JPL CNEOS, Additional details on the large fireball event over Russia on Feb. 15, 2013", url: "https://cneos.jpl.nasa.gov/news/fireball_130301.html" }
   - { label: "NASA, Meteors and meteorites: facts", url: "https://science.nasa.gov/solar-system/meteors-meteorites/facts/" }
   - { label: "NASA, DART mission", url: "https://science.nasa.gov/mission/dart/" }
   - { label: "NASA, OSIRIS-REx mission", url: "https://science.nasa.gov/mission/osiris-rex/" }
@@ -23,7 +25,7 @@ questions:
 ---
 **Speed is the reason.** Anything arriving from space meets the Earth at between 11 and 72 km a second, tens of times faster than a rifle bullet. At that speed the air cannot get out of the way. It is squashed in front of the object and heated to thousands of degrees, and the object's surface boils off. Most meteors shine between about 100 and 70 km up and never get lower.
 
-About 44 tonnes of this material is estimated to fall on the Earth every day, nearly all of it as dust.
+NASA estimates that about 44 tonnes of this material falls on the Earth every day, nearly all of it as dust. Another NASA page says more than 100 US tons (about 90 tonnes) a day of dust and sand-sized grains. The estimates differ, and neither is exact.
 
 **Showers.** A comet sheds dust all along its orbit. If the Earth's orbit crosses that trail, we run through it on the same date every year. The grains are travelling side by side, so their streaks all seem to spread out from one point in the sky, the way straight railway lines seem to meet in the distance. A shower is named after the constellation that point lies in.
 
@@ -39,9 +41,9 @@ About 44 tonnes of this material is estimated to fall on the Earth every day, ne
 
 | When | What happened |
 |---|---|
-| 2013, Chelyabinsk, Russia | A rock about 20 m across burst roughly 30 km up. The blast broke windows across the city and about 1,600 people were hurt, mostly by flying glass. |
-| 1908, Tunguska, Siberia | An object perhaps 50 m across burst in the air and flattened about 2,000 square kilometres of forest. |
-| About 50,000 years ago, Arizona | An iron meteorite about 50 m across dug Meteor Crater, 1.2 km wide. |
+| 2013, Chelyabinsk, Russia | A rock about 20 m across burst about 23 km up. The blast broke windows across the city and about 1,600 people were hurt, mostly by flying glass. |
+| 1908, Tunguska, Siberia | An object perhaps 50 to 100 m across burst in the air and flattened about 2,000 square kilometres of forest. |
+| About 50,000 years ago, Arizona | An iron meteorite 30 to 50 m across dug Meteor Crater, 1.2 km wide. |
 | 66 million years ago, Mexico | An asteroid about 10 km across made the Chicxulub crater, some 180 km wide. It is the main reason the dinosaurs died out. |
 
 The Earth has been hit at least as often as the Moon, for its size. It shows fewer scars because rain, ice and moving continents wear craters away, while the Moon keeps every one.
@@ -58,7 +60,7 @@ The same rule explains Chelyabinsk. That rock is estimated to have released as m
 
 | Size | About how often |
 |---|---|
-| Dust and sand | All the time: more than 100 tonnes a day |
+| Dust and sand | All the time: about 44 to about 90 tonnes a day, depending on the estimate |
 | A car | About once a year. It burns up as a fireball |
 | A football pitch | About every 2,000 years. It does serious damage to the region where it falls |
 | Big enough to threaten civilisation | Once every few million years |
@@ -72,5 +74,5 @@ The figures are NASA's, and they are averages. Nothing in them says when the nex
 **Common mistakes.**
 
 - *Meteors glow because of friction.* Rubbing plays a small part. Most of the heat comes from the air in front being squashed, in the way that a bicycle pump warms up.
-- *A crater is the size of the thing that made it.* It is far wider, often by twenty times or so. Meteor Crater is 1.2 km across and was dug by an object of about 50 m.
+- *A crater is the size of the thing that made it.* It is far wider, often by twenty times or so. Meteor Crater is 1.2 km across and was dug by an object of 30 to 50 m.
 - *A meteor shower is dangerous.* Shower grains are specks from comets and none has ever been known to reach the ground. The rocks that land are pieces of asteroids, and they do not arrive in showers.

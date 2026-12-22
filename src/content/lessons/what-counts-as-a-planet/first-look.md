@@ -36,6 +36,6 @@ The IAU has so far recognised five dwarf planets. In order of distance from the 
 
 Pluto is only about 2,380 kilometres wide, roughly half the width of the United States, and it is orbited by five known moons. The largest, Charon, is about half Pluto's size, the largest moon in the Solar System compared with the planet it orbits, so that the two are sometimes called a double planet. Pluto was named by an 11-year-old girl, Venetia Burney of Oxford, in 1930.
 
-Ceres, the only dwarf planet in the inner Solar System, is the largest object in the asteroid belt and holds a quarter of the belt's mass. Pluto is still 14 times more massive. Ceres was the first dwarf planet visited by a spacecraft, NASA's Dawn, which arrived in 2015.
+Ceres, the only dwarf planet in the inner Solar System, is the largest object in the asteroid belt and holds about a third of the belt’s mass. Pluto is still 14 times more massive. Ceres was the first dwarf planet visited by a spacecraft, NASA's Dawn, which arrived in 2015.
 
-Haumea gives a sense of how strange these worlds can be. It lies in the Kuiper belt, about 1,740 kilometres across at its equator, roughly a seventh of the width of the Earth. Two teams claim the credit for finding it, citing observations made in 2003 and 2004.
+Haumea gives a sense of how strange these worlds can be. It lies in the Kuiper belt, about 2,300 kilometres long at its longest, roughly a fifth of the width of the Earth. Two teams claim the credit for finding it, citing observations made in 2003 and 2004.

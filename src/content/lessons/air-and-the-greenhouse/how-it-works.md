@@ -32,7 +32,7 @@ questions:
 | Air pressure at the ground (Earth = 1) | 92 | 1 | 0.006 |
 | The air is mostly | Carbon dioxide, 96% | Nitrogen 78%, oxygen 21% | Carbon dioxide, 95% |
 | Average temperature at the ground | About 464 °C | About 15 °C | About −59 °C |
-| Warming from the greenhouse effect | About 500 degrees | About 33 degrees | About 5 degrees |
+| Warming from the greenhouse effect | About 500 degrees | About 33 degrees | About 4 degrees |
 
 **Venus** is the extreme. Its clouds are so bright that it soaks up less sunlight than the Earth does, even though it is closer to the Sun. With no greenhouse effect it would be colder than we are. Instead its crushing carbon dioxide air holds the surface at about 464 °C, day and night, pole to equator. That is hotter than Mercury, which is much nearer the Sun.
 

@@ -10,9 +10,9 @@ questions:
     a: "To catch more light, not to make things bigger."
     why: "A wide mirror gathers far more light than the few millimetres of an eye and squeezes it all into yours."
   - kind: apply
-    q: "You double the width of a telescope’s mirror. How much more light does it catch?"
-    a: "Four times as much."
-    why: "The light gathered goes with the area of the opening, and doubling the width makes the area four times as big."
+    q: "Hubble is only about 500 km up. Why put a telescope in space at all?"
+    a: "To get above the air, which makes stars twinkle and blurs the view."
+    why: "At that height it is no nearer the stars, so the gain is a clear view and not a shorter distance."
   - kind: mistake
     q: "Is the best telescope the one that magnifies most?"
     a: "No. Width matters most."

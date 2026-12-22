@@ -14,7 +14,7 @@ questions:
   - kind: recall
     q: "How big is the gap between the SH0ES value and Planck’s?"
     a: "5.6 km/s/Mpc, about 8 per cent, and about five times the combined uncertainty."
-    why: "SH0ES gives 73.04 and Planck gives 67.4."
+    why: "73.04 minus 67.4 is 5.6, which is about 8 per cent of 67.4."
   - kind: apply
     q: "A method that relies on the sound horizon gives 68.5. Which camp is it nearer?"
     a: "The oldest-light camp near 67.4, not the ladder near 73."

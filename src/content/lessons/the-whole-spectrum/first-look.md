@@ -3,9 +3,9 @@ sources:
   - { label: "NASA, Tour of the electromagnetic spectrum", url: "https://science.nasa.gov/ems/" }
 questions:
   - kind: recall
-    q: "What is the only difference between radio waves, visible light and X-rays?"
-    a: "The size of the wave."
-    why: "They are all light and travel at the same speed, from waves as long as a football pitch to waves as small as atoms."
+    q: "Which kind of light has the shortest waves of all?"
+    a: "Gamma rays."
+    why: "Gamma rays are the shortest waves in the family of light, and radio waves are the longest."
   - kind: apply
     q: "A cloud of dust hides the young stars inside it from ordinary telescopes. What kind of light might reveal them?"
     a: "Infrared."

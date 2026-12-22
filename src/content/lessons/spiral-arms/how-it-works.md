@@ -13,7 +13,7 @@ questions:
   - kind: apply
     q: "A galaxy has two long, sweeping arms and a small companion passing close by. Which cause fits?"
     a: "The companion’s gravity stirring the disc, as for the Whirlpool."
-    why: "A passing companion tends to make two long arms."
+    why: "A close passer-by pulls on the disc and stirs up two long arms, as the companion does to the Whirlpool."
   - kind: mistake
     q: "Is it settled how spiral arms begin and last?"
     a: "No. Astronomers are still arguing, and models suggest arms are often short-lived and recurrent."

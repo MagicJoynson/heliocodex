@@ -13,9 +13,9 @@ sources:
   - { label: "NIST, the Newtonian constant of gravitation", url: "https://physics.nist.gov/cgi-bin/cuu/Value?bg" }
 questions:
   - kind: recall
-    q: "Why does the tide fall with the cube of the distance, when the pull itself falls with the square?"
-    a: "The tide is the change in pull across the Earth, which falls one power faster."
-    why: "A change across a fixed width falls off one power of distance faster than the pull itself."
+    q: "What range do the Sun and Moon give together at spring tides?"
+    a: "About 0.78 m, more than two and a half times the range at neap tides."
+    why: "At springs the Sun’s 0.25 m adds to the Moon’s 0.54 m, while at neaps the two partly cancel and leave 0.29 m."
   - kind: apply
     q: "Comet Shoemaker-Levy 9 passed about 95,000 km from Jupiter’s centre, inside its 125,000 km limit for a rigid ball. What happened?"
     a: "It broke into more than 20 pieces."

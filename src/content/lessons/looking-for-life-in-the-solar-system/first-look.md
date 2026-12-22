@@ -18,7 +18,7 @@ questions:
   - kind: mistake
     q: "Did the Viking landers of 1976 find life on Mars?"
     a: "No. The soil did something odd when fed, but the results did not show life."
-    why: "NASA’s summary is that the experiments did not show life."
+    why: "A reaction in the soil is not the same as a living thing, and NASA’s summary is that the experiments did not show life."
 ---
 The search began on Mars. In 1976 two American spacecraft called Viking landed there, each carrying three experiments built to find living microbes in the soil. The soil did something odd and unexpected when it was fed and watered, but it was chemistry. Neither lander found a clear sign of life. For years afterwards the search turned to an easier question: was Mars ever a place where life could have lived?
 

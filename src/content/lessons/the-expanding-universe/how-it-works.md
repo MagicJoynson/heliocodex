@@ -9,7 +9,7 @@ questions:
   - kind: recall
     q: "How fast does a galaxy 100 million light years away recede?"
     a: "About 2,100 km/s."
-    why: "The rate is about 21 km/s for every million light years."
+    why: "The rate is about 21 km/s for every million light years, and 100 times that is 2,100."
   - kind: apply
     q: "Is the Solar System getting wider as space expands?"
     a: "No. Bound things such as atoms, planets and galaxies do not expand."

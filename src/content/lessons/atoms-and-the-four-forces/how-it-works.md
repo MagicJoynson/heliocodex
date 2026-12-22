@@ -27,9 +27,9 @@ questions:
     a: "A proton."
     why: "A neutron has no charge and an electron has minus one."
   - kind: mistake
-    q: "Is gravity strong because it rules the sky?"
-    a: "No. It is the weakest of the four, but it never cancels and reaches without limit."
-    why: "Electric charges come in two kinds that balance in a big lump of matter."
+    q: "Is everything in the universe made of atoms?"
+    a: "No. Atoms are only about 5 per cent of what the universe holds. The rest is dark matter and dark energy."
+    why: "All the atoms in the stars, planets and gas clouds add up to a small share, and what the rest is made of is unknown."
 ---
 **The three pieces.**
 

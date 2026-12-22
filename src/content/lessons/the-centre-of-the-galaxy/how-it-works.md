@@ -18,7 +18,7 @@ questions:
   - kind: mistake
     q: "Does the 2022 picture show the black hole itself?"
     a: "No. It shows the dark shadow inside a bright ring of glowing gas."
-    why: "The black hole is completely dark."
+    why: "Light cannot escape a black hole, so what we see is the glowing gas around it and the dark patch where light is missing."
 ---
 | | The centre of the Milky Way |
 |---|---|
@@ -42,7 +42,7 @@ questions:
   <figcaption><b>A real picture, in infrared.</b> Stars circling very close to the black hole, which is at the centre of the picture and does not show. It was made at the end of July 2021 by joining the light of the four big telescopes of the Very Large Telescope in Chile. Pictures taken a few months apart show the dots in different places. The colour was chosen. Credit: ESO/GRAVITY collaboration, CC BY 4.0.</figcaption>
 </figure>
 
-**S2's close pass.** In May 2018 S2 came within 20 billion kilometres of the black hole. That is about 130 times the distance from the Earth to the Sun (worked out here), so it would be well outside the orbit of Neptune if the black hole sat where the Sun is. The team at the European Southern Observatory watched its light as it went by. The light was stretched to slightly longer waves by the black hole's gravity, by the amount Einstein's theory says it should be and not the amount Newton's would give. It was the first time that had been checked so close to a black hole of this size.
+**S2's close pass.** In May 2018 S2 came within 20 billion kilometres of the black hole. ESO gives that as 120 times the distance from the Earth to the Sun, so it would be well outside the orbit of Neptune if the black hole sat where the Sun is. The team at the European Southern Observatory watched its light as it went by. The light was stretched to slightly longer waves by the black hole's gravity, by the amount Einstein's theory says it should be and not the amount Newton's would give. It was the first time that had been checked so close to a black hole of this size.
 
 **Why the picture took so long.** The black hole in the galaxy M87 was pictured in 2019, three years before our own, though it is far further away. Ours is more than a thousand times smaller. Gas takes days or weeks to circle M87's black hole but only minutes to circle ours, so the view kept changing while the telescopes were looking. The picture in this lesson is an average of many, from several nights in April 2017.
 

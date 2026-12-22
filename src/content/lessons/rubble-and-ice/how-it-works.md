@@ -27,11 +27,11 @@ questions:
 
 **The asteroid belt.** Most known asteroids go round the Sun between Mars and Jupiter, from about 2 to 3.3 times the Earth's distance. More than 1.4 million have been found. Jupiter's pull kept stirring this region and stopped the pieces from ever gathering into a planet.
 
-The belt is nothing like the crowded rock fields of films. Put all of it together and it would have only about 3 per cent of the mass of the Moon, and more than a third of that is in one body, the dwarf planet Ceres, 940 km across. The asteroids are typically hundreds of thousands of kilometres apart or more. Every spacecraft sent through the belt has crossed it without trouble.
+The belt is nothing like the crowded rock fields of films. Put all of it together and it would have only about 3 per cent of the mass of the Moon, and about about a third of that is in one body, the dwarf planet Ceres, about 950 km across. The asteroids are typically hundreds of thousands of kilometres apart or more. Every spacecraft sent through the belt has crossed it without trouble.
 
 **Trojans.** Two swarms of asteroids share Jupiter's own orbit, one a sixth of a lap ahead of the planet and one a sixth of a lap behind. The pulls of Jupiter and the Sun combine to hold them there. NASA's Lucy spacecraft, launched in 2021, is due to reach the first of them in 2027.
 
-**Near-Earth asteroids.** Some asteroids have been nudged onto paths that come close to ours. More than 35,000 are known and they are watched carefully. The lesson on falling rocks says more.
+**Near-Earth asteroids.** Some asteroids have been nudged onto paths that come close to ours. More than 43,000 are known and they are watched carefully. The lesson on falling rocks says more.
 
 **Gaps made by Jupiter.** The asteroids are not spread evenly through the belt. At certain distances there are almost none. Daniel Kirkwood noticed the gaps in 1866 and saw the reason. An asteroid at one of those distances would go round the Sun in a simple fraction of Jupiter's time, and so would meet Jupiter at the same point again and again and be tugged the same way each time, until its orbit was pulled out of shape and it left. The sum for the biggest gap goes like this. Jupiter takes 11.86 years to go round. A third of that is 3.95 years. By Kepler's rule an orbit of 3.95 years lies 2.50 times the Earth's distance from the Sun, and that is where the gap is.
 
