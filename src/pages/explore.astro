@@ -1716,9 +1716,9 @@ import { groups } from '../lib/nav';
       }
       /* the narrowest phones: the ribbon's names stay on one line, and the readout keeps to its column beside the pad */
       @media (max-width: 360px) {
-        .scale button { white-space: nowrap; padding-left: 2px; padding-right: 2px; }
+        .scale button { white-space: nowrap; padding-left: 1px; padding-right: 1px; letter-spacing: 0; }
         .readout .v { font-size: 1.375rem; }
-        .readout .k, .readout .k2 { letter-spacing: .02em; }
+        .readout .k, .readout .k2 { letter-spacing: 0; }
         .pad { width: 56px; }
         @media (pointer: coarse) { body.free .hud-l { max-width: calc(100vw - 2 * var(--gut) - 66px); } }
       }
