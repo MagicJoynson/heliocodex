@@ -6,6 +6,19 @@ sources:
   - { label: "NASA JPL, astrodynamic parameters (the Sun's gravity)", url: "https://ssd.jpl.nasa.gov/astro_par.html" }
   - { label: "IAU 2015 Resolution B3, the Sun's nominal radius", url: "https://arxiv.org/abs/1510.07674" }
 lastChecked: 2026-11-13
+questions:
+  - kind: recall
+    q: "How does Einstein’s bending of light grazing the Sun compare with Newton’s?"
+    a: "Twice as much: 1.75 seconds of arc, against 0.88."
+    why: "In general relativity the bending of space adds exactly as much again to what Newton’s pull gives."
+  - kind: apply
+    q: "Is a total eclipse needed to measure how the Sun bends starlight today?"
+    a: "No. Radio telescopes can track quasars as the Sun passes in front of them."
+    why: "The Sun is quiet enough in radio, and in 2005 the Very Long Baseline Array measured 0.9999 of Einstein’s value."
+  - kind: mistake
+    q: "If a far source lies exactly behind the lens, do we see two copies?"
+    a: "No. We see a ring."
+    why: "Every direction at the Einstein radius works, so the image is spread into a ring."
 ---
 This level works out how far gravity bends light, first as Newton's laws would have it and then as Einstein's do, and follows the test of the difference from the eclipse of 1919 to radio telescopes today. It then turns the bending into the lens equation, which says where the copies of a lensed object appear and how much brighter they are. The sums are done here unless a source is named.
 

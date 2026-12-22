@@ -6,6 +6,19 @@ sources:
   - { label: "Richard Pogge, Ohio State University, Real-world relativity: the GPS navigation system", url: "https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps.html" }
   - { label: "ESO, First image of a black hole (2019). Picture: EHT Collaboration, CC BY 4.0", url: "https://www.eso.org/public/news/eso1907/" }
 lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "In 1919, how did the shift in starlight near the Sun compare with what Newton’s gravity gives?"
+    a: "About twice as much."
+    why: "The stars near the Sun’s edge were shifted by roughly the amount Einstein predicted."
+  - kind: apply
+    q: "Is Newton’s law still used to fly spacecraft?"
+    a: "Yes."
+    why: "For slow things and weak gravity, general relativity gives almost exactly the same answers as Newton."
+  - kind: mistake
+    q: "Does the rubber sheet with a dip in it show gravity completely?"
+    a: "No. It shows bent space but leaves out bent time."
+    why: "It also needs gravity underneath the sheet to make the ball roll, so it is only a sketch."
 ---
 **Two theories.** Special relativity, of 1905, is about things moving at steady speeds, and leaves gravity out. General relativity, finished in 1915, brings gravity in. For slow things and weak gravity it gives almost exactly the same answers as Newton, which is why Newton's law is still used to fly spacecraft. The two differ where gravity is strong, where speeds are very high, or where the measuring is very fine.
 

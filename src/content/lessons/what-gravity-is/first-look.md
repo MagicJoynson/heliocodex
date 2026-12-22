@@ -8,6 +8,19 @@ sources:
   - { label: "NASA NSSDC Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
   - { label: "NASA, Tides", url: "https://science.nasa.gov/moon/tides/" }
   - { label: "NASA NSSDC Moon fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
+questions:
+  - kind: recall
+    q: "If you go twice as far from the middle of the Earth, what happens to the pull of gravity?"
+    a: "It falls to a quarter."
+    why: "Three times as far and it falls to a ninth, though the pull never reaches zero."
+  - kind: apply
+    q: "On the Moon, a bowling ball and a tennis ball are dropped together. Which lands first?"
+    a: "They land together."
+    why: "The heavier ball is pulled harder but is also harder to get moving, and the two effects cancel out exactly."
+  - kind: mistake
+    q: "Is there no gravity at the Space Station?"
+    a: "Gravity there is still nearly nine tenths of its value on the ground."
+    why: "The astronauts float because they and the station are falling together all the way round the Earth, so nothing presses on anything else."
 ---
 Drop a ball and it falls. The same thing that pulls the ball down holds the Moon near the Earth and the Earth near the Sun. It is called gravity.
 

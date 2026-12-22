@@ -8,6 +8,19 @@ sources:
   - { label: "NIST, CODATA 2022: the proton charge radius", url: "https://physics.nist.gov/cgi-bin/cuu/Value?rp" }
   - { label: "NASA, Multiple star systems", url: "https://science.nasa.gov/universe/stars/multiple-star-systems/" }
 lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "Why is the 2015 signal called a chirp?"
+    a: "It rose from 35 to 250 vibrations a second, a note the ear can hear."
+    why: "The vibrations happen to fall in the range of hearing, so played through a speaker the signal is a short rising note."
+  - kind: apply
+    q: "In 2017 gamma rays arrived 1.7 seconds after the waves from two neutron stars 130 million light years away. What does that show?"
+    a: "The waves travel at very nearly the speed of light."
+    why: "Both set off together and crossed 130 million years of space, arriving less than two seconds apart."
+  - kind: mistake
+    q: "A lorry on a distant road shakes a mirror in one LIGO detector. Could that pass for a gravitational wave?"
+    a: "No. A real wave shows up in both detectors, about 3,000 km apart."
+    why: "The 2015 signal reached Livingston first and Hanford 7 thousandths of a second later, nearly the same in each."
 ---
 In Einstein's theory, gravity is the bending of space and time by mass. If the mass moves, the bending has to change, and the change cannot reach everywhere at once. It spreads outwards at the speed of light as a wave. As the wave passes, it stretches space a little in one direction and squeezes it in the direction across, then the other way about, over and over.
 

@@ -6,6 +6,19 @@ sources:
   - { label: "NASA, Sun facts", url: "https://science.nasa.gov/sun/facts/" }
   - { label: "Clifford Will, Special relativity: a centenary perspective (2005): the muon measurements", url: "https://arxiv.org/abs/gr-qc/0504085" }
 lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "A clock moves at half the speed of light. For every second it ticks, how long does your clock tick?"
+    a: "1.15 seconds."
+    why: "The amount comes from one divided by the square root of one minus the speed squared, with the speed given as a share of the speed of light."
+  - kind: apply
+    q: "Someone riding with a very fast clock looks at yours. Which clock runs slow, to them?"
+    a: "Yours."
+    why: "Neither view is the wrong one: how much time passes between two events depends on how you are moving."
+  - kind: mistake
+    q: "Do navigation satellite clocks run slow because of their speed?"
+    a: "Speed slows them, but being higher up speeds them more, so they run fast."
+    why: "They lose about 7 millionths of a second a day to speed and gain about 45 from weaker gravity, a net of 38."
 ---
 **How much slower.** The amount depends only on how fast the clock is moving compared with you. These figures were worked out here from Einstein's formula, which is one divided by the square root of (1 minus the speed squared, with the speed given as a fraction of the speed of light).
 

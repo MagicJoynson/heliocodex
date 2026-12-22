@@ -7,6 +7,19 @@ sources:
   - { label: "NASA, Sputnik 1", url: "https://www.nasa.gov/image-article/sputnik-1/" }
   - { label: "NASA, Orbits and Kepler's laws", url: "https://science.nasa.gov/resource/orbits-and-keplers-laws/" }
   - { label: "NASA, 1P/Halley", url: "https://science.nasa.gov/solar-system/comets/1p-halley/" }
+questions:
+  - kind: recall
+    q: "About how fast must a cannonball travel to orbit the Earth just above the ground?"
+    a: "About 28,000 km/h, which is 8 km every second."
+    why: "At that speed the ground curves away beneath the ball exactly as fast as the ball drops towards it."
+  - kind: apply
+    q: "Would a satellite 35,786 km up go round the Earth faster or slower than the Space Station?"
+    a: "Slower: one lap takes 23 hours 56 minutes, not about 90 minutes."
+    why: "Gravity is weaker further out, so a higher orbit needs less speed, and it is a longer way round."
+  - kind: mistake
+    q: "Is the Moon held up by something?"
+    a: "No. It is falling round the Earth."
+    why: "The Moon is falling round the Earth, and the Earth is falling round the Sun."
 ---
 Throw a ball and it curves down to the ground. Throw it harder and it lands further away. Isaac Newton asked what would happen if you kept going.
 

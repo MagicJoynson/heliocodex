@@ -8,6 +8,19 @@ sources:
   - { label: "Dyson, Eddington and Davidson, A determination of the deflection of light by the Sun’s gravitational field (Phil. Trans. R. Soc. A, 1920)", url: "https://zenodo.org/record/1432106" }
   - { label: "NASA, Apollo Lunar Surface Journal: Apollo 15, The Hammer and the Feather", url: "https://apollojournals.org/alsj/a15/a15.clsout3.html" }
   - { label: "Walter Isaacson, How Einstein reinvented reality (Scientific American): the 1907 thought in the patent office", url: "https://www.scientificamerican.com/article/how-einstein-reinvented-reality/" }
+questions:
+  - kind: recall
+    q: "How much of the turning of Mercury’s orbit could Newton’s sums not explain?"
+    a: "43 seconds of arc a century."
+    why: "Measured turning is 5,600 seconds of arc a century and Newton’s sums give 5,557, and Einstein’s theory gave exactly the missing amount."
+  - kind: apply
+    q: "A clock on a navigation satellite is high above the Earth. Does it run fast or slow compared with one on the ground?"
+    a: "Fast, by about 38 millionths of a second a day."
+    why: "Gravity is weaker up there, which speeds the clock by 45 millionths, and its speed slows it by 7."
+  - kind: mistake
+    q: "Does a person falling freely feel their own weight?"
+    a: "No."
+    why: "Let go of an apple in a falling lift and it hangs in the air beside you, because everything is falling together."
 ---
 Newton's law of gravity says how strongly two things pull on each other, and it works beautifully. It never said how the pull gets across empty space. In 1915 Einstein gave an answer that did away with the pull altogether. A heavy thing like the Sun bends the space and time round it. A planet is not being tugged. It is going as straight as it can through space that is curved.
 

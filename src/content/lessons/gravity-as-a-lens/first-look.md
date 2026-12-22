@@ -12,6 +12,19 @@ sources:
   - { label: "Walsh, Carswell and Weymann, 0957+561 A, B: twin quasistellar objects or gravitational lens? (Nature, 1979)", url: "https://www.osti.gov/etdeweb/biblio/5911385" }
   - { label: "Kundić and others 1997, A robust determination of the time delay in 0957+561A,B", url: "https://arxiv.org/abs/astro-ph/9610162" }
   - { label: "Kennefick, Not only because of theory: Dyson, Eddington and the competing myths of the 1919 eclipse expedition (2007)", url: "https://arxiv.org/abs/0709.0685" }
+questions:
+  - kind: recall
+    q: "What can the bending of light by a cluster of galaxies be used to measure?"
+    a: "The mass in the way, whether it shines or not."
+    why: "How much the light bends depends on the mass in the way, so a lens works as a pair of scales."
+  - kind: apply
+    q: "When one star drifts in front of another, the far one brightens and fades. What might a short extra flicker mean?"
+    a: "A planet going round the nearer star."
+    why: "That flicker is how 292 planets had been found by 11 November 2026, by the count in NASA’s Exoplanet Archive."
+  - kind: mistake
+    q: "Is Einstein the only one whose physics says gravity bends light?"
+    a: "No. Newton’s does too, but only half as much."
+    why: "In 1919 expeditions measured stars near the Sun’s edge and found their light bent by the amount Einstein gave."
 ---
 This is a real photograph of a crowd of galaxies called Abell 370, billions of light years away. The yellowish blobs belong to the crowd. The thin blue streaks and arcs do not. They are galaxies much further off, lying behind it, and the gravity of the whole crowd has bent their light on its way to us and smeared them out of shape. How much the light bends depends on the mass in the way, seen or not, so a lens works as a pair of scales. Clusters weigh several times more than their stars and gas can account for, which is one of the main reasons for thinking dark matter is there.
 

@@ -5,6 +5,19 @@ sources:
   - { label: "NASA, SOHO", url: "https://science.nasa.gov/mission/soho/" }
   - { label: "NASA, How were the Trojan asteroids discovered and named?", url: "https://www.nasa.gov/missions/how-were-the-trojan-asteroids-discovered-and-named/" }
   - { label: "arXiv:2204.10316, Trojan populations and large collisions with Earth (abstract)", url: "https://arxiv.org/abs/2204.10316" }
+questions:
+  - kind: recall
+    q: "What are the five special places near the Sun and the Earth called?"
+    a: "Lagrange points."
+    why: "Joseph-Louis Lagrange worked them out in 1772 with nothing but mathematics."
+  - kind: apply
+    q: "A telescope must hide from the Sun, Earth and Moon behind one sunshade. Which point should it sit at?"
+    a: "L2, on the far side of the Earth from the Sun."
+    why: "From there the Sun, Earth and Moon are all in the same part of its sky."
+  - kind: mistake
+    q: "Does gravity cancel out at a balance point?"
+    a: "No. The pulls of the Sun and Earth combine to give the pull a one-year orbit needs."
+    why: "A spacecraft there goes round the Sun in exactly one year, in step with the Earth."
 ---
 Things in space do not usually stay put. But there are a few special places where they nearly can.
 

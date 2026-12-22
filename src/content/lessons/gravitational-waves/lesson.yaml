@@ -4,6 +4,14 @@ order: 7
 summary: "When very heavy things swing round each other, space itself ripples. Since 2015 we can catch those ripples, a way to study the universe with no light."
 scene: "Out among the galaxies, far beyond the Milky Way. Somewhere in a view like this two black holes met, and the ripple they made crossed all of it to reach the Earth."
 view: { target: cosmic-web }
+guess:
+  question: "In the first gravitational wave, two black holes of 36 and 29 Suns made one. How much mass did the black hole left behind lose to the waves?"
+  options:
+    - { label: "About a grain of dust" }
+    - { label: "About 3 Suns’ worth" }
+    - { label: "About a whole planet" }
+  answer: 1
+  reveal: "About 3 Suns’ worth: 36 and 29 make 65, and the black hole left has 62. That mass became waves in a few tenths of a second."
 terms: [gravitational-wave, gravity, black-hole, neutron-star, interferometer, speed-of-light, binary-star, gamma-rays]
 needs: [what-gravity-is, what-a-black-hole-is]
 next: [neutron-stars-and-pulsars, the-cosmic-web]

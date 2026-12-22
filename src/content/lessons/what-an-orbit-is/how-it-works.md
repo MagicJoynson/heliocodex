@@ -7,6 +7,19 @@ sources:
   - { label: "NASA, Gemini 4 Extravehicular Activity, NASA Technical Reports Server", url: "https://ntrs.nasa.gov/api/citations/19650019648/downloads/19650019648.pdf" }
   - { label: "ESA, ATV5: putting the brakes on the ISS", url: "https://blogs.esa.int/orion/?p=10284" }
   - { label: "NASA StarChild, How fast does the Sun orbit the galaxy (Question of the Month)", url: "https://starchild.gsfc.nasa.gov/docs/StarChild/questions/question18.html" }
+questions:
+  - kind: recall
+    q: "If an orbit is made four times as wide, how much longer does each lap take?"
+    a: "Eight times as long."
+    why: "Kepler found that the square of the time for a lap goes up in step with the cube of the size of the orbit."
+  - kind: apply
+    q: "An astronaut chasing a rocket stage ahead of her in orbit fires her thrusters forwards. Does she catch it?"
+    a: "No. She falls further behind."
+    why: "Thrusting forwards raises her orbit, and a higher orbit is a slower one."
+  - kind: mistake
+    q: "Does a satellite need its engine running to stay up?"
+    a: "No. Above the air nothing slows it."
+    why: "The Moon has circled for about 4.5 billion years with no engine at all."
 ---
 The speed for Newton's cannon can be worked out from two facts.
 

@@ -7,6 +7,19 @@ sources:
   - { label: "NASA, Mars 2020 Perseverance rover: launch and landing dates", url: "https://science.nasa.gov/mission/mars-2020-perseverance/" }
   - { label: "NASA, Voyager 2", url: "https://science.nasa.gov/mission/voyager/voyager-2/" }
 lastChecked: 2026-11-13
+questions:
+  - kind: recall
+    q: "What does the vis-viva equation give for the speed at distance r on an orbit of size a?"
+    a: "v² = GM(2/r − 1/a)."
+    why: "The energy of an orbit depends only on its size, not its shape, and is the same everywhere along it."
+  - kind: apply
+    q: "To leave the Earth with excess speed, is it cheaper to burn once from a low orbit, or to reach escape first and then add the extra speed?"
+    a: "Once, from the low orbit."
+    why: "Burning deep in the Earth’s well, while moving fast, is far more effective: 3.61 km a second there, against 6.17 done separately."
+  - kind: mistake
+    q: "Does a gravity assist change a craft’s speed as seen from the planet?"
+    a: "No. It turns the direction, and only from the Sun does the speed change."
+    why: "Voyager 2’s speed from Jupiter went from 8.54 to 8.56 km a second, while from the Sun it doubled."
 ---
 This level derives the one equation that every route between the planets is built from, and then checks it against the real paths of two spacecraft, worked out by NASA's Jet Propulsion Laboratory from radio tracking and published in its Horizons system. The first is the Perseverance rover on its way to Mars. The second is Voyager 2 swinging past Jupiter. The sums are done here, from those positions and speeds, unless a source is named.
 

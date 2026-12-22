@@ -2,6 +2,19 @@
 sources:
   - { label: "The Nobel Prize in Physics 2017, press release", url: "https://www.nobelprize.org/prizes/physics/2017/press-release/" }
   - { label: "The Nobel Prize in Physics 2017, popular science background", url: "https://www.nobelprize.org/uploads/2018/06/popular-physicsprize2017.pdf" }
+questions:
+  - kind: recall
+    q: "What made the first gravitational wave ever caught, on 14 September 2015?"
+    a: "Two black holes joining into one, 1.3 billion light years away."
+    why: "The ripple had been travelling for 1.3 billion years by the time it reached the two machines in the United States."
+  - kind: apply
+    q: "An ice-skater pirouettes. Does she make gravitational waves, and could LIGO catch them?"
+    a: "She makes them, but they are far too weak to notice."
+    why: "Waves are made whenever a mass accelerates, and only the most violent events in space make waves we can hope to catch."
+  - kind: mistake
+    q: "Is a gravitational wave a kind of light or a particle?"
+    a: "No. It is a ripple of space itself."
+    why: "Until 2015 every messenger from space was light or a particle, while a gravitational wave is a disturbance of spacetime itself."
 ---
 Throw a pebble into a pond and ripples spread across the water. Something like that happens to space itself.
 

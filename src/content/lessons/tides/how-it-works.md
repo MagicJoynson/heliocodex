@@ -7,6 +7,19 @@ sources:
   - { label: "Tethys (PNNL), La Rance tidal barrage, Annex IV metadata: opened 1966, 24 turbines, 240 MW", url: "https://tethys.pnnl.gov/sites/default/files/sites/Annex_IV_Metadata_-_La_Rance.pdf" }
   - { label: "NASA, Comet Shoemaker-Levy 9", url: "https://science.nasa.gov/solar-system/comets/p-shoemaker-levy-9/" }
   - { label: "NASA NSSDC Sun fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
+questions:
+  - kind: recall
+    q: "What are spring tides?"
+    a: "The biggest tides, at new and full Moon."
+    why: "The Sun and Moon pull along the same line and their tides add up, while at half Moon they pull at right angles and give the weaker neap tides."
+  - kind: apply
+    q: "Io’s orbit is kept slightly oval. Why does that keep its inside hot?"
+    a: "Its tidal bulge keeps rising and falling, and the rubbing makes heat."
+    why: "Io’s distance from Jupiter keeps changing, so the tide in its solid rock rises and falls by as much as 100 metres."
+  - kind: mistake
+    q: "Does high tide always come when the Moon is overhead?"
+    a: "No. Only on some coasts."
+    why: "Water cannot keep up with the Moon and the continents are in the way, so each ocean basin sloshes at its own time."
 ---
 **It is the difference that counts.** A tide comes from the difference in pull between the near and far sides of a body, and that difference falls away with the cube of the distance, much faster than gravity itself. This is why the Moon beats the Sun. The Sun pulls on the Earth about 180 times harder than the Moon does, but it is 390 times further away, and its tide is a little under half as strong.
 

@@ -6,6 +6,19 @@ sources:
   - { label: "NIST, fundamental physical constants", url: "https://physics.nist.gov/cuu/Constants/" }
   - { label: "NASA JPL, astrodynamic parameters (the Sun's gravity)", url: "https://ssd.jpl.nasa.gov/astro_par.html" }
 lastChecked: 2026-11-13
+questions:
+  - kind: recall
+    q: "How many times do the waves vibrate for each orbit of two bodies in a circle?"
+    a: "Twice."
+    why: "Two bodies in a circular orbit make the same shape every half turn."
+  - kind: apply
+    q: "From a signal’s frequency and how fast it is rising, which quantity can be found without knowing the distance?"
+    a: "The chirp mass."
+    why: "The rate of rise depends on the masses only through that one combination, so f and its rate of change give it directly."
+  - kind: mistake
+    q: "Could the two bodies of 2015 have been ordinary stars or neutron stars?"
+    a: "No. Only black holes fit about 35 Suns into 350 km."
+    why: "Neutron stars are not known above two or three Suns, and ordinary stars are millions of kilometres across."
 ---
 This level reads the first gravitational wave ever caught, on 14 September 2015, the way the LIGO team did in a paper written to be followed with school physics and Einstein's formula for the power of the waves. From two numbers that can be read off the signal, how fast it vibrated and how fast that was rising, it gets the masses, shows the two bodies must have been black holes, and checks the result against the full analysis. The sums are done here unless a source is named.
 

@@ -7,6 +7,19 @@ sources:
   - { label: "NASA NSSDC Jovian satellite fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html" }
   - { label: "NASA NSSDC comet fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/cometfact.html" }
 lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "Which quantity does the second law say stays constant as a planet goes round?"
+    a: "Its angular momentum, so r times the sideways speed stays the same."
+    why: "The Sun’s pull acts along the line to the planet, so it cannot twist the planet round the Sun."
+  - kind: apply
+    q: "A body in a circular orbit is suddenly given √2 times its speed. What happens to it?"
+    a: "It escapes and never returns."
+    why: "The escape speed at any distance is √2 times the speed of a circular orbit there."
+  - kind: mistake
+    q: "Is the Sun at the centre of a planet’s elliptical orbit?"
+    a: "No. It is at one focus, a distance ae from the centre."
+    why: "The other focus is empty, and the two distances from the foci to any point on the ellipse always add up to 2a."
 ---
 Kepler found his laws by fitting curves to observations. Newton later showed that all three follow from one force that weakens with the square of the distance. This level writes each law as an equation and checks it against real numbers. The orbital figures are from NASA's fact sheets, the constants are from JPL, and every result is worked out here.
 

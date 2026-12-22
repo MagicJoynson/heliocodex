@@ -7,6 +7,19 @@ sources:
   - { label: "NASA, Roman Space Telescope: microlensing", url: "https://science.nasa.gov/mission/roman-space-telescope/microlensing/" }
   - { label: "NASA Exoplanet Archive, planets by discovery method (counted 11 November 2026)", url: "https://exoplanetarchive.ipac.caltech.edu/" }
 lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "Why does a galaxy never give a sharp picture, as a glass lens does?"
+    a: "Gravity bends light most close to the mass and less further out."
+    why: "So a galaxy gives arcs, rings and copies instead of bringing the light to one point."
+  - kind: apply
+    q: "Each flicker of the Twin Quasar shows in one copy and then, 417 days later, in the other. Why?"
+    a: "The light takes a longer road to one copy."
+    why: "The two roads round the galaxy differ in length, so the copies show the same thing at two different times."
+  - kind: mistake
+    q: "If the mass in the way is dark, does it still bend light?"
+    a: "Yes. Bending depends only on how much mass there is, not whether it shines."
+    why: "The arcs round clusters always show far more matter than the stars and gas that can be seen."
 ---
 **Not a good lens.** A glass lens bends light most at its edge and brings it to one sharp point. Gravity does the opposite: it bends light most close to the mass and less further out. So a galaxy never gives a sharp picture. It gives arcs, rings and copies, like a candle seen through the foot of a wine glass.
 
