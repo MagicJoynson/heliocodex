@@ -1072,7 +1072,8 @@ import { groups } from '../lib/nav';
       // ---- on a phone the place line, the note and the distance lie straight on the picture. When a world comes behind them the soft
       // fades at the top and the foot of the view deepen, just as far as the words reach, and lighten again when it has gone
       const deeps = [...document.querySelectorAll('.deep')] as HTMLElement[]; // one each for the place line, the note and the distance
-      const shade = [0, 0, 0], wide = [0, 0, 0]; // how deep each is now, and how far across the screen it runs
+      const shade = [0, 0, 0]; let fill = 0; // how deep each is now, and whether one world fills the view from side to side
+      const sideways = matchMedia('(min-width: 480px) and (max-width: 1000px) and (max-height: 500px)');
       const ease = (was: number, want: number, wall: number) => { const at = was + (want - was) * (1 - Math.exp(-wall * 7)); return Math.abs(want - at) < 0.004 ? want : at; };
       const wordsMoved = () => {
         if (!world || document.hidden) return;
@@ -1085,16 +1086,25 @@ import { groups } from '../lib/nav';
           const words = document.createRange(); words.selectNodeContents(e); // the words themselves: their box can be wider
           return words.getBoundingClientRect();
         });
-        // the place line and the note share one right-hand end, so the two fades make one soft shape and not a step
-        seen.forEach((b, i) => { if (b.width > 0) { deeps[i].style.setProperty('--x', `${Math.round(i === 2 ? b.right : Math.max(seen[0].right, seen[1].right))}px`); deeps[i].style.setProperty('--y', `${Math.round(i === 2 ? innerHeight - b.top : b.bottom)}px`); } });
-        // the far side of the screen, level with each: a world that fills the view sideways gets a fade right across, not a dark corner
-        const far = seen.map((b) => (b.width > 0 ? new DOMRect(innerWidth - 40, b.top, 40, b.height) : new DOMRect()));
-        world.watchWords([...seen, ...far], (cover, wall) => {
-          const own = gen.classList.contains('long') || !!gen.querySelector('.dr-full:not([hidden])');
+        // held sideways, the place line and the note share one fade, so it makes one soft shape and not a step
+        const one = sideways.matches, own = gen.classList.contains('long') || !!gen.querySelector('.dr-full:not([hidden])');
+        const both = one && !own && seen[1].width > 0;
+        seen.forEach((b, i) => {
+          if (!b.width) return;
+          deeps[i].style.setProperty('--x', `${Math.round(i === 0 && both ? Math.max(b.right, seen[1].right) : b.right)}px`);
+          deeps[i].style.setProperty('--y', `${Math.round(i === 2 ? innerHeight - b.top : i === 0 && both ? seen[1].bottom : b.bottom)}px`);
+        });
+        // the far side of the view; for the Sun, an even glare on which any corner shows, a point nearer the middle, and only part of the way
+        const sun = focusId === 'sun' || focusId === '';
+        const edge = new DOMRect(sun ? innerWidth * 0.63 : innerWidth - 24, innerHeight * 0.45, 24, innerHeight * 0.1);
+        for (const deep of deeps) deep.style.setProperty('--deepest', sun ? '.56' : '.54');
+        world.watchWords([...seen, edge], (cover, wall) => {
+          const full = ease(fill, one ? Math.min(cover[0], cover[3]) * (sun ? 0.35 : 1) : 0, wall);
+          if (full !== fill) { fill = full; for (const deep of deeps) deep.style.setProperty('--fill', full.toFixed(3)); }
+          const want = [both ? Math.max(cover[0], cover[1]) : cover[0], one || own ? 0 : cover[1], cover[2]];
           deeps.forEach((deep, i) => {
-            const depth = ease(shade[i], i === 1 && own ? 0 : cover[i], wall), across = ease(wide[i], cover[i + 3], wall);
-            if (depth !== shade[i]) deep.style.opacity = (shade[i] = depth).toFixed(3);
-            if (across !== wide[i]) deep.style.setProperty('--wide', (wide[i] = across).toFixed(3));
+            const at = ease(shade[i], want[i], wall);
+            if (at !== shade[i]) deep.style.opacity = (shade[i] = at).toFixed(3);
           });
           if (own) gen.style.setProperty('--ground', cover[1].toFixed(3));
         });
@@ -1247,6 +1257,7 @@ import { groups } from '../lib/nav';
           list.forEach(([label, go], i) => {
             const li = document.createElement('li');
             if (i === 0 && list.length > 3) li.className = 'far';
+            if (i < list.length - 2) li.classList.add('up');
             if (go && i < list.length - 1) { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.addEventListener('click', () => { goTo(go); ($('space') as HTMLElement).focus({ preventScroll: true }); }); li.append(b); }
             else { const sp = document.createElement('span'); sp.textContent = label; if (i === list.length - 1) sp.setAttribute('aria-current', 'location'); li.append(sp); }
             ol.append(li);
@@ -1488,6 +1499,11 @@ import { groups } from '../lib/nav';
       .crumbs span[aria-current] { color: var(--ink); }
       .crumbs li:last-child { flex: none; } .crumbs li:not(:last-child) { min-width: 0; } .crumbs li:not(:last-child) > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       @media (max-width: 479px), (max-width: 600px) and (min-height: 501px) { .crumbs ol { flex-wrap: nowrap; letter-spacing: .06em; } .crumbs li.far { display: none; } .crumbs li.far + li::before { content: none; } }
+      /* held sideways the words give way to the world: the last three steps of the path, or two on a small phone */
+      @media (min-width: 480px) and (max-width: 1000px) and (max-height: 500px) { .crumbs li.far { display: none; } .crumbs li.far + li::before { content: none; } }
+      @media (min-width: 480px) and (max-width: 700px) and (max-height: 500px) { .crumbs li.up { display: none; } .crumbs li.up + li::before { content: none; } }
+      /* and a short note there takes two short lines, beside the world and not across it */
+      @media (min-width: 480px) and (max-width: 700px) and (max-height: 500px) { .gen:not(.long):not(:has(.dr-full:not([hidden]))) { max-width: 13.5rem !important; text-wrap: balance; } }
       .crumbs button { cursor: pointer; border-bottom: 1px solid transparent; }
       .crumbs button:hover, .crumbs button:focus-visible { color: var(--warm); }
       .crumbs button:focus-visible { outline: 2px solid var(--warm); outline-offset: 3px; }
@@ -1855,8 +1871,12 @@ import { groups } from '../lib/nav';
         .scrim { display: block; }
         body.arrived .scrim { opacity: 1; }
         body.ui-hidden .scrim, body.margin-open .scrim { opacity: 0; }
-        .scrim-t { top: 0; height: calc(var(--row) + 60px); background: linear-gradient(to bottom, rgba(7,8,13,.92) 0, rgba(7,8,13,.7) 55%, rgba(7,8,13,0) 100%); }
-        .scrim-b { bottom: 0; height: calc(var(--bot) + 110px); background: linear-gradient(to top, rgba(7,8,13,.9) 0, rgba(7,8,13,.7) 45%, rgba(7,8,13,0) 100%); }
+        .scrim-t { top: 0; height: calc(var(--row) + 24px); background: linear-gradient(to bottom, rgba(7,8,13,.9) 0, rgba(7,8,13,.62) 62%, rgba(7,8,13,0) 100%); }
+        /* and a little more on the left, where the words are, so a bright star behind them does not get in the way */
+        .scrim::before { content: ''; position: absolute; left: 0; width: 46vw; }
+        .scrim-t::before { top: 0; height: calc(var(--row) + 100px); background: radial-gradient(ellipse farthest-side at 0 50%, rgba(7,8,13,.5) 45%, rgba(7,8,13,0) 100%); }
+        .scrim-b::before { bottom: 0; height: calc(var(--bot) + 110px); background: radial-gradient(ellipse farthest-side at 0 70%, rgba(7,8,13,.66) 50%, rgba(7,8,13,0) 100%); }
+        .scrim-b { bottom: 0; height: calc(var(--bot) + 80px); background: linear-gradient(to top, rgba(7,8,13,.7) 0, rgba(7,8,13,.4) 45%, rgba(7,8,13,0) 100%); }
 
         .scale { top: calc(var(--bar) + 1px); left: var(--gl); right: var(--gr); width: auto; max-width: 620px; margin: 0 auto; transform: none; background: none; padding: 0; }
         .scale button { padding-top: 10px; padding-bottom: 12px; }
@@ -1950,12 +1970,15 @@ import { groups } from '../lib/nav';
 
       /* the deeper fades behind words with a world behind them (wordsMoved): even as far as the words reach (--x, --y), then away to nothing
          along a smooth curve, so there is no edge to see. Upright they run the full width, like the fades they deepen;
-         sideways, where the world stands beside the words, they reach only a little way over it, unless it fills the view (--wide) */
+         sideways, where the world stands beside the words, they reach only a little way over it */
       .deep { --out: 120px; position: absolute; left: 0; width: 100%; height: calc(var(--y, 0px) + var(--out)); opacity: 0; background: rgba(7,8,13,.66); }
-      .scrim-t .deep { top: 0; -webkit-mask-image: linear-gradient(to right, #000 calc(var(--x, 0px) + var(--out) * 0), rgba(0,0,0,calc(0.92 + 0.08 * var(--wide, 0))) calc(var(--x, 0px) + var(--out) * 0.12), rgba(0,0,0,calc(0.74 + 0.26 * var(--wide, 0))) calc(var(--x, 0px) + var(--out) * 0.28), rgba(0,0,0,calc(0.5 + 0.5 * var(--wide, 0))) calc(var(--x, 0px) + var(--out) * 0.45), rgba(0,0,0,calc(0.26 + 0.74 * var(--wide, 0))) calc(var(--x, 0px) + var(--out) * 0.62), rgba(0,0,0,calc(0.08 + 0.92 * var(--wide, 0))) calc(var(--x, 0px) + var(--out) * 0.82), rgba(0,0,0,calc(0 + 1 * var(--wide, 0))) calc(var(--x, 0px) + var(--out) * 1)), linear-gradient(to bottom, rgba(0,0,0,1) calc(var(--y, 0px) + var(--out) * 0), rgba(0,0,0,0.92) calc(var(--y, 0px) + var(--out) * 0.12), rgba(0,0,0,0.74) calc(var(--y, 0px) + var(--out) * 0.28), rgba(0,0,0,0.5) calc(var(--y, 0px) + var(--out) * 0.45), rgba(0,0,0,0.26) calc(var(--y, 0px) + var(--out) * 0.62), rgba(0,0,0,0.08) calc(var(--y, 0px) + var(--out) * 0.82), rgba(0,0,0,0) calc(var(--y, 0px) + var(--out) * 1)); mask-image: linear-gradient(to right, #000 calc(var(--x, 0px) + var(--out) * 0), rgba(0,0,0,calc(0.92 + 0.08 * var(--wide, 0))) calc(var(--x, 0px) + var(--out) * 0.12), rgba(0,0,0,calc(0.74 + 0.26 * var(--wide, 0))) calc(var(--x, 0px) + var(--out) * 0.28), rgba(0,0,0,calc(0.5 + 0.5 * var(--wide, 0))) calc(var(--x, 0px) + var(--out) * 0.45), rgba(0,0,0,calc(0.26 + 0.74 * var(--wide, 0))) calc(var(--x, 0px) + var(--out) * 0.62), rgba(0,0,0,calc(0.08 + 0.92 * var(--wide, 0))) calc(var(--x, 0px) + var(--out) * 0.82), rgba(0,0,0,calc(0 + 1 * var(--wide, 0))) calc(var(--x, 0px) + var(--out) * 1)), linear-gradient(to bottom, rgba(0,0,0,1) calc(var(--y, 0px) + var(--out) * 0), rgba(0,0,0,0.92) calc(var(--y, 0px) + var(--out) * 0.12), rgba(0,0,0,0.74) calc(var(--y, 0px) + var(--out) * 0.28), rgba(0,0,0,0.5) calc(var(--y, 0px) + var(--out) * 0.45), rgba(0,0,0,0.26) calc(var(--y, 0px) + var(--out) * 0.62), rgba(0,0,0,0.08) calc(var(--y, 0px) + var(--out) * 0.82), rgba(0,0,0,0) calc(var(--y, 0px) + var(--out) * 1)); -webkit-mask-composite: source-in; mask-composite: intersect; }
-      .scrim-b .deep { bottom: 0; -webkit-mask-image: linear-gradient(to right, #000 calc(var(--x, 0px) + var(--out) * 0), rgba(0,0,0,calc(0.92 + 0.08 * var(--wide, 0))) calc(var(--x, 0px) + var(--out) * 0.12), rgba(0,0,0,calc(0.74 + 0.26 * var(--wide, 0))) calc(var(--x, 0px) + var(--out) * 0.28), rgba(0,0,0,calc(0.5 + 0.5 * var(--wide, 0))) calc(var(--x, 0px) + var(--out) * 0.45), rgba(0,0,0,calc(0.26 + 0.74 * var(--wide, 0))) calc(var(--x, 0px) + var(--out) * 0.62), rgba(0,0,0,calc(0.08 + 0.92 * var(--wide, 0))) calc(var(--x, 0px) + var(--out) * 0.82), rgba(0,0,0,calc(0 + 1 * var(--wide, 0))) calc(var(--x, 0px) + var(--out) * 1)), linear-gradient(to top, rgba(0,0,0,1) calc(var(--y, 0px) + var(--out) * 0), rgba(0,0,0,0.92) calc(var(--y, 0px) + var(--out) * 0.12), rgba(0,0,0,0.74) calc(var(--y, 0px) + var(--out) * 0.28), rgba(0,0,0,0.5) calc(var(--y, 0px) + var(--out) * 0.45), rgba(0,0,0,0.26) calc(var(--y, 0px) + var(--out) * 0.62), rgba(0,0,0,0.08) calc(var(--y, 0px) + var(--out) * 0.82), rgba(0,0,0,0) calc(var(--y, 0px) + var(--out) * 1)); mask-image: linear-gradient(to right, #000 calc(var(--x, 0px) + var(--out) * 0), rgba(0,0,0,calc(0.92 + 0.08 * var(--wide, 0))) calc(var(--x, 0px) + var(--out) * 0.12), rgba(0,0,0,calc(0.74 + 0.26 * var(--wide, 0))) calc(var(--x, 0px) + var(--out) * 0.28), rgba(0,0,0,calc(0.5 + 0.5 * var(--wide, 0))) calc(var(--x, 0px) + var(--out) * 0.45), rgba(0,0,0,calc(0.26 + 0.74 * var(--wide, 0))) calc(var(--x, 0px) + var(--out) * 0.62), rgba(0,0,0,calc(0.08 + 0.92 * var(--wide, 0))) calc(var(--x, 0px) + var(--out) * 0.82), rgba(0,0,0,calc(0 + 1 * var(--wide, 0))) calc(var(--x, 0px) + var(--out) * 1)), linear-gradient(to top, rgba(0,0,0,1) calc(var(--y, 0px) + var(--out) * 0), rgba(0,0,0,0.92) calc(var(--y, 0px) + var(--out) * 0.12), rgba(0,0,0,0.74) calc(var(--y, 0px) + var(--out) * 0.28), rgba(0,0,0,0.5) calc(var(--y, 0px) + var(--out) * 0.45), rgba(0,0,0,0.26) calc(var(--y, 0px) + var(--out) * 0.62), rgba(0,0,0,0.08) calc(var(--y, 0px) + var(--out) * 0.82), rgba(0,0,0,0) calc(var(--y, 0px) + var(--out) * 1)); -webkit-mask-composite: source-in; mask-composite: intersect; }
+      .scrim-t .deep { top: 0; -webkit-mask-image: linear-gradient(to right, #000 calc(var(--x, 0px) + var(--out-x, var(--out)) * 0), rgba(0,0,0,0.92) calc(var(--x, 0px) + var(--out-x, var(--out)) * 0.12), rgba(0,0,0,0.74) calc(var(--x, 0px) + var(--out-x, var(--out)) * 0.28), rgba(0,0,0,0.5) calc(var(--x, 0px) + var(--out-x, var(--out)) * 0.45), rgba(0,0,0,0.26) calc(var(--x, 0px) + var(--out-x, var(--out)) * 0.62), rgba(0,0,0,0.08) calc(var(--x, 0px) + var(--out-x, var(--out)) * 0.82), rgba(0,0,0,0) calc(var(--x, 0px) + var(--out-x, var(--out)) * 1)), linear-gradient(to bottom, rgba(0,0,0,1) calc(var(--y, 0px) + var(--out) * 0), rgba(0,0,0,0.92) calc(var(--y, 0px) + var(--out) * 0.12), rgba(0,0,0,0.74) calc(var(--y, 0px) + var(--out) * 0.28), rgba(0,0,0,0.5) calc(var(--y, 0px) + var(--out) * 0.45), rgba(0,0,0,0.26) calc(var(--y, 0px) + var(--out) * 0.62), rgba(0,0,0,0.08) calc(var(--y, 0px) + var(--out) * 0.82), rgba(0,0,0,0) calc(var(--y, 0px) + var(--out) * 1)); mask-image: linear-gradient(to right, #000 calc(var(--x, 0px) + var(--out-x, var(--out)) * 0), rgba(0,0,0,0.92) calc(var(--x, 0px) + var(--out-x, var(--out)) * 0.12), rgba(0,0,0,0.74) calc(var(--x, 0px) + var(--out-x, var(--out)) * 0.28), rgba(0,0,0,0.5) calc(var(--x, 0px) + var(--out-x, var(--out)) * 0.45), rgba(0,0,0,0.26) calc(var(--x, 0px) + var(--out-x, var(--out)) * 0.62), rgba(0,0,0,0.08) calc(var(--x, 0px) + var(--out-x, var(--out)) * 0.82), rgba(0,0,0,0) calc(var(--x, 0px) + var(--out-x, var(--out)) * 1)), linear-gradient(to bottom, rgba(0,0,0,1) calc(var(--y, 0px) + var(--out) * 0), rgba(0,0,0,0.92) calc(var(--y, 0px) + var(--out) * 0.12), rgba(0,0,0,0.74) calc(var(--y, 0px) + var(--out) * 0.28), rgba(0,0,0,0.5) calc(var(--y, 0px) + var(--out) * 0.45), rgba(0,0,0,0.26) calc(var(--y, 0px) + var(--out) * 0.62), rgba(0,0,0,0.08) calc(var(--y, 0px) + var(--out) * 0.82), rgba(0,0,0,0) calc(var(--y, 0px) + var(--out) * 1)); -webkit-mask-composite: source-in; mask-composite: intersect; }
+      .scrim-b .deep { bottom: 0; -webkit-mask-image: linear-gradient(to right, #000 calc(var(--x, 0px) + var(--out-x, var(--out)) * 0), rgba(0,0,0,0.92) calc(var(--x, 0px) + var(--out-x, var(--out)) * 0.12), rgba(0,0,0,0.74) calc(var(--x, 0px) + var(--out-x, var(--out)) * 0.28), rgba(0,0,0,0.5) calc(var(--x, 0px) + var(--out-x, var(--out)) * 0.45), rgba(0,0,0,0.26) calc(var(--x, 0px) + var(--out-x, var(--out)) * 0.62), rgba(0,0,0,0.08) calc(var(--x, 0px) + var(--out-x, var(--out)) * 0.82), rgba(0,0,0,0) calc(var(--x, 0px) + var(--out-x, var(--out)) * 1)), linear-gradient(to top, rgba(0,0,0,1) calc(var(--y, 0px) + var(--out) * 0), rgba(0,0,0,0.92) calc(var(--y, 0px) + var(--out) * 0.12), rgba(0,0,0,0.74) calc(var(--y, 0px) + var(--out) * 0.28), rgba(0,0,0,0.5) calc(var(--y, 0px) + var(--out) * 0.45), rgba(0,0,0,0.26) calc(var(--y, 0px) + var(--out) * 0.62), rgba(0,0,0,0.08) calc(var(--y, 0px) + var(--out) * 0.82), rgba(0,0,0,0) calc(var(--y, 0px) + var(--out) * 1)); mask-image: linear-gradient(to right, #000 calc(var(--x, 0px) + var(--out-x, var(--out)) * 0), rgba(0,0,0,0.92) calc(var(--x, 0px) + var(--out-x, var(--out)) * 0.12), rgba(0,0,0,0.74) calc(var(--x, 0px) + var(--out-x, var(--out)) * 0.28), rgba(0,0,0,0.5) calc(var(--x, 0px) + var(--out-x, var(--out)) * 0.45), rgba(0,0,0,0.26) calc(var(--x, 0px) + var(--out-x, var(--out)) * 0.62), rgba(0,0,0,0.08) calc(var(--x, 0px) + var(--out-x, var(--out)) * 0.82), rgba(0,0,0,0) calc(var(--x, 0px) + var(--out-x, var(--out)) * 1)), linear-gradient(to top, rgba(0,0,0,1) calc(var(--y, 0px) + var(--out) * 0), rgba(0,0,0,0.92) calc(var(--y, 0px) + var(--out) * 0.12), rgba(0,0,0,0.74) calc(var(--y, 0px) + var(--out) * 0.28), rgba(0,0,0,0.5) calc(var(--y, 0px) + var(--out) * 0.45), rgba(0,0,0,0.26) calc(var(--y, 0px) + var(--out) * 0.62), rgba(0,0,0,0.08) calc(var(--y, 0px) + var(--out) * 0.82), rgba(0,0,0,0) calc(var(--y, 0px) + var(--out) * 1)); -webkit-mask-composite: source-in; mask-composite: intersect; }
       @media (max-width: 479px), (max-width: 600px) and (min-height: 501px) { .deep { --x: 100vw !important; } }
-      @media (min-width: 480px) and (max-width: 1000px) and (max-height: 500px) { .deep { --out: 84px; background: rgba(7,8,13,.52); } }
+      @media (min-width: 480px) and (max-width: 1000px) and (max-height: 500px) {
+        /* the dark is over before the middle of the view; over a world that fills it (--fill) it thins out much more slowly, or its corner would show */
+        .deep { --near: clamp(80px, calc(54vw - var(--x, 0px)), 200px); --out: calc(var(--near) + var(--fill, 0) * 50px); --out-x: calc(var(--near) + var(--fill, 0) * max(0px, 88vw - var(--x, 0px) - var(--near))); background: rgba(7,8,13,var(--deepest, .54)); }
+      }
       /* a closed note of several lines keeps a solid ground, as the opened one has: it comes and goes with the world behind it */
       @media (max-width: 479px), (max-width: 600px) and (min-height: 501px), (min-width: 480px) and (max-width: 1000px) and (max-height: 500px) {
         .gen.long, body:has(.back-chip:not(:disabled)) .gen.long { background: rgba(8, 8, 10, calc(.9 * var(--ground, 0))); box-shadow: 0 0 0 3px rgba(8, 8, 10, calc(.9 * var(--ground, 0))); padding-right: .7rem; }
