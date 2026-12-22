@@ -609,7 +609,7 @@ export function createFlight(canvas: HTMLElement) {
     },
     onWheelIn(cb: (x: number, y: number, amount: number) => void) { onWheelIn = cb; },
     /** names over the view take the wheel as the view does */
-    wheelFrom(el: HTMLElement) { el.addEventListener('wheel', wheel, { passive: false }); },
+    wheelFrom(el: HTMLElement, when: () => boolean = () => true) { el.addEventListener('wheel', (e) => { if (when()) wheel(e); }, { passive: false }); },
     onAim(cb: (x: number, y: number) => { way: V3; far: number } | null) { onAim = cb; },
     setFov(deg: number) { fovDeg = deg; },
     get focus() { return focus; },

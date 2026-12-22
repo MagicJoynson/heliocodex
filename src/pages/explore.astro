@@ -1129,7 +1129,7 @@ import { groups } from '../lib/nav';
         });
       };
       // a finger of a pinch or a drag may land on the place line or the note: it counts there too, and a tap is still the button's own
-      for (const el of [$('crumbs'), $('gen')]) world.dragFrom(el, () => el.id !== 'gen' || !el.querySelector('.dr-full:not([hidden])'));
+      for (const el of [$('crumbs'), $('gen')]) { const shut = () => el.id !== 'gen' || !el.querySelector('.dr-full:not([hidden])'); world.dragFrom(el, shut); world.wheelFrom(el, shut); }
       setInterval(wordsMoved, 400);
       new MutationObserver(() => requestAnimationFrame(wordsMoved)).observe(body, { attributes: true, attributeFilter: ['class'] });
       addEventListener('resize', wordsMoved);

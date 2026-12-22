@@ -1199,6 +1199,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     setLookSens(v: number) { flight.setLookSens(v); },
     /** words of the page's own that a finger of a drag or a pinch may land on */
     dragFrom: flight.dragFrom,
+    wheelFrom: flight.wheelFrom,
     /** the page's words that lie straight on the picture: told after every frame how much of a world is behind each (0 to 1), and how much of the view is the Sun's glare. Call it again when they move */
     watchWords(boxes: DOMRect[], tell: (cover: number[], wall: number, glare: number) => void) { words = boxes.length ? { boxes, tell } : null; },
     /** brake at once, mid-trip: you stay where you are, flying free, and the place named is the one nearest */
