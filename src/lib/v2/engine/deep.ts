@@ -600,6 +600,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
   labels.addEventListener('pointerover', (e) => { const t = e.target as HTMLElement; if (t?.dataset?.go) t.style.color = '#f1c98e'; });
   labels.addEventListener('pointerout', (e) => { const t = e.target as HTMLElement; if (t?.dataset?.go) t.style.color = ''; });
   const pool: HTMLSpanElement[] = [];
+  const CH = 9.6; // one letter of a name: 14 px Plex Mono (0.6 em) and its spacing (0.08 em)
   const tagStyle = 'position:absolute;left:0;top:0;white-space:nowrap;font:400 .875rem/1 var(--mono, monospace);letter-spacing:.08em;color:rgba(236,231,220,.72);padding-left:12px;will-change:transform;text-shadow:0 0 3px #000,0 0 6px #000;background:radial-gradient(circle at 4px 50%,transparent 2.4px,rgba(236,231,220,.55) 2.9px,transparent 3.6px) no-repeat;';
 
   const ringBg = 'radial-gradient(circle at 4px 50%,transparent 2.4px,rgba(236,231,220,.55) 2.9px,transparent 3.6px)';
@@ -608,9 +609,13 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
   const invQ = new THREE.Quaternion();
   let shown = 0;
   const placed: [number, number, number][] = [];
+  const lines: [number, number, number, number][] = [];
   // the places on screen where text of the page's own sits, so a name is never drawn under it
-  let avoid: { left: number; right: number; top: number; bottom: number }[] = [];
+  let avoid: { left: number; right: number; top: number; bottom: number; ring: boolean }[] = [];
   let avoidAt = 0;
+  // the page says when a panel comes or goes (the passing hint), so names move off it at once rather than at the next check
+  const panelsChanged = () => { avoidAt = 0; };
+  addEventListener('hc-panels', panelsChanged);
   /** where a direction from the camera falls on the screen, in CSS pixels; null behind the camera or well off screen */
   function project(dir: V3, view: DeepView): [number, number] | null {
     v.set(dir[0], dir[1], dir[2]).applyQuaternion(invQ);
@@ -621,9 +626,21 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     if (x < -50 || x > view.widthPx + 10 || y < -10 || y > view.heightPx + 10) return null;
     return [x, y];
   }
-  /** is this strip of the screen free of the names already placed and of the page's own panels? */
+  /** does the thin line from (x0, y0) to (x1, y1) pass through this name's strip? Checked at a few points along it */
+  const crosses = (l: [number, number, number, number], bx: number, y: number, w: number) => {
+    for (let i = 1; i < 12; i++) { const t = i / 12, px = l[0] + (l[2] - l[0]) * t, py = l[1] + (l[3] - l[1]) * t; if (px > bx - 2 && px < bx + w + 2 && Math.abs(py - y) < 9) return true; }
+    return false;
+  };
+  /** ... or over one of the page's own panels? (The faint ring in the middle is not one: lines may cross it) */
+  const overPanel = (l: [number, number, number, number]) => {
+    for (let i = 0; i <= 12; i++) { const t = i / 12, px = l[0] + (l[2] - l[0]) * t, py = l[1] + (l[3] - l[1]) * t; if (avoid.some((r) => !r.ring && px > r.left && px < r.right && py > r.top && py < r.bottom)) return true; }
+    return false;
+  };
+  /** is this strip of the screen free of the names already placed, the lines to them, and the page's own panels? */
   const free = (bx: number, y: number, w: number) => {
     for (const r of placed) if (bx < r[0] + r[2] + 4 && bx + w + 4 > r[0] && Math.abs(y - r[1]) < 17) return false;
+    // nor across a line already drawn from a world to its name
+    for (const l of lines) if (crosses(l, bx, y, w)) return false;
     for (const r of avoid) if (bx < r.right && bx + w > r.left && y + 8 > r.top && y - 8 < r.bottom) return false;
     return true;
   };
@@ -650,9 +667,9 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     const y = at[1] + (off ? off[1] : 0);
     const set = !!fixed || (!!off && (off[0] !== 0 || off[1] !== 0));
     if (set && off) x += off[0];
-    // how wide the name is drawn (a mono face: 13 px letters plus spacing), so two names never touch and none runs off the edge
+    // how wide the name is drawn (a mono face, CH a letter), so two names never touch and none runs off the edge
     const fig = kind === 'constellation';
-    const w = text.length * (fig ? 10.7 : 8.9) + (fig ? 0 : 14);
+    const w = text.length * (fig ? 10.7 : CH) + (fig ? 0 : 14);
     const limit = view.widthPx - 56; // the Codex tab covers the right edge
     if (fig) x -= w / 2;
     // a name that would run past the right edge sits to the left of its dot instead; one that cannot fit either way is left out
@@ -665,8 +682,11 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     if (y < (set ? 70 : 128) || (set && y > view.heightPx - 20)) return false; // nothing is named under the header or the scale strip
     // the earlier (more important) one wins, and all keep clear of the panels and captions drawn over the view
     if (!free(bx, y, w)) return false;
+    // a line from a world to its name must not run through a name already placed
+    const line: [number, number, number, number] | null = set && !fixed ? [at[0], at[1], flip ? x + 2 : x + 6, y] : null;
+    if (line && (placed.some((r) => crosses(line, r[0], r[1], r[2])) || overPanel(line))) return false;
     placed.push([bx, y, w]);
-    if (set && !fixed) leader(at[0], at[1], flip ? x + 2 : x + 6, y, alpha * 0.9);
+    if (line) { lines.push(line); leader(line[0], line[1], line[2], line[3], alpha * 0.9); }
     let el = pool[shown];
     if (!el) { el = document.createElement('span'); el.style.cssText = tagStyle; labels.appendChild(el); pool.push(el); }
     if (el.textContent !== text) el.textContent = text;
@@ -704,19 +724,23 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
   const slotOf = new Map<string, number>();
   function bodyNames(view: DeepView) {
     const list = (view.extra ?? []).filter((e) => e.alpha > 0.02).map((e) => ({ e, p: project(e.dir, view) })).filter((x): x is { e: NonNullable<DeepView['extra']>[number]; p: [number, number] } => !!x.p);
-    for (const it of list) {
+    const put = (it: (typeof list)[number], slots: number[]) => {
       const { e, p } = it;
-      const last = slotOf.get(e.text);
-      const order = last === undefined ? SLOTS.map((_, i) => i) : [last, ...SLOTS.map((_, i) => i).filter((i) => i !== last)];
-      let done = false;
-      for (const si of order) {
+      for (const si of slots) {
         const off = SLOTS[si];
         // a name must not lie across another world's dot
-        const w = e.text.length * 8.9 + 14, x0 = off[0] < 0 ? p[0] + off[0] - w + 8 : p[0] + off[0], y0 = p[1] + off[1];
+        const w = e.text.length * CH + 14, x0 = off[0] < 0 ? p[0] + off[0] - w + 8 : p[0] + off[0], y0 = p[1] + off[1];
         if (list.some((o) => o !== it && o.p[0] > x0 - 5 && o.p[0] < x0 + w + 5 && Math.abs(o.p[1] - y0) < 11)) continue;
-        if (tag(e.text, e.dir, e.alpha, view, 'body', e.go ?? '', !!e.hot, off)) { slotOf.set(e.text, si); done = true; break; }
+        if (tag(e.text, e.dir, e.alpha, view, 'body', e.go ?? '', !!e.hot, off)) { slotOf.set(e.text, si); return true; }
       }
-      if (!done) slotOf.delete(e.text);
+      return false;
+    };
+    // first the names that fit right beside their worlds, then the ones that have to be set to one side: on a small
+    // screen a name set aside could otherwise take the only place another world has
+    const rest = list.filter((it) => (slotOf.get(it.e.text) ?? 0) !== 0 || !put(it, [0]));
+    for (const it of rest) {
+      const last = slotOf.get(it.e.text), all = SLOTS.map((_, i) => i);
+      if (!put(it, last === undefined ? all : [last, ...all.filter((i) => i !== last)])) slotOf.delete(it.e.text);
     }
     // on a narrow screen the outer planets can lie off to one side of the overview. When most of the family is in view, a world
     // that is out of it gets its name at that edge with an arrow, so all eight can be found (and chosen) without turning the view
@@ -729,7 +753,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
       const y = Math.min(view.heightPx - 150, Math.max(168, (1 - v.y / -v.z / t) / 2 * view.heightPx));
       const right = x > view.widthPx / 2;
       const text = right ? `${e.text} ›` : `‹ ${e.text}`;
-      const w = text.length * 8.9 + 14;
+      const w = text.length * CH + 14;
       for (const dy of [0, 22, -22, 44, -44, 66, -66, 88, -88, 110, -110, 132, -132, 154, -154].filter((d) => y + d >= 160)) if (tag(text, e.dir, e.alpha * 0.85, view, 'body', e.go, false, undefined, [right ? view.widthPx - 56 - w - 2 : 8, y + dy])) break;
     }
   }
@@ -775,11 +799,18 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     // ---- names
     if (performance.now() - avoidAt > 400) {
       avoidAt = performance.now();
-      avoid = ['.gen', '.where', '.readout', '.gear-pill', '.back-chip', '.centre', '.eta', '.scale', '#margin-tab'].map((q) => document.querySelector(q)).filter((e): e is Element => !!e).map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0 && r.height > 0);
+      avoid = ['.gen', '.where', '.readout', '.gear-pill', '.back-chip', '.centre', '.eta', '.scale', '#margin-tab', '.crumbs ol', '#hint', '#pad', '.coach:not([hidden])', '.tour:not([hidden])', '.controls', '.clock', '.minimap.on'].map((q) => document.querySelector(q)).filter((e): e is Element => !!e)
+        // the ring in the middle counts only when it is drawn, and the passing hint for as long as any of it shows, fading in or out
+        .filter((e) => !e.classList.contains('centre') || parseFloat(getComputedStyle(e).opacity) > 0.01)
+        .filter((e) => e.id !== 'hint' || (e.classList.contains('show') && !e.classList.contains('no-room')) || parseFloat(getComputedStyle(e).opacity) > 0.01)
+        // a little room round each panel, so a name never sits hard against one (the faint centre ring keeps its own size)
+        .map((e) => { const r = e.getBoundingClientRect(), m = e.classList.contains('centre') ? 0 : 6; return { left: r.left - m, right: r.right + m, top: r.top - m, bottom: r.bottom + m, ring: m === 0, w: r.width, h: r.height }; })
+        .filter((r) => r.w > 0 && r.h > 0);
     }
     shown = 0;
     ledN = 0;
     placed.length = 0;
+    lines.length = 0;
     invQ.copy(view.quaternion).invert();
     const rel = (p: V3): V3 => [p[0] - c[0], p[1] - c[1], p[2] - c[2]];
     // the Sun, once it is a star
@@ -841,7 +872,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
 
   if (new URLSearchParams(location.search).has('debug')) (globalThis as unknown as { __deep: unknown }).__deep = { gated, root, gains: { galGain, lgGain, webGain, cmbGain } };
 
-  function dispose() { root.removeFromParent(); labels.remove(); }
+  function dispose() { root.removeFromParent(); labels.remove(); removeEventListener('hc-panels', panelsChanged); }
 
   const settled = Promise.allSettled(ready).then((r) => { for (const x of r) if (x.status === 'rejected') console.error('part of the sky beyond the Solar System could not be drawn', x.reason); return r; });
   /** Where star n of stars.bin is, in parsecs from the Sun (engine frame), once the catalogue has loaded. */
