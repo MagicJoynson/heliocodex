@@ -1,7 +1,7 @@
 import * as THREE from 'three/webgpu';
 import { uniform, positionLocal, positionWorld, normalWorld, normalView, positionViewDirection, pow, texture, uv, min, mix, vec2, vec3, vec4, float, dot, length, smoothstep, select } from 'three/tsl';
 import { createSky, GLINT, FAR as SKY_FAR } from './sky';
-import { createDeep, PC, radecToEngine, GAL_CENTRE, GAL_X, GAL_Z, SUPERGAL_POLE, pcFromLy } from './deep';
+import { createDeep, PC, radecToEngine, GAL_CENTRE, GAL_X, GAL_Z, SUPERGAL_POLE, pcFromLy, CMB_PC } from './deep';
 import { createTerrain } from './terrain';
 import { loadDemSpec } from './dem';
 import type { SourceSpec } from './tilebuild';
@@ -409,23 +409,42 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   };
   const aimOf = (id: string) => ({ id, name: id === 'sun' ? 'The Sun' : PLANET_NAMES[id] ?? system.body(id)?.name ?? id, metres: Math.max(0, len(sub(posOf(id), flight.pos)) - radOf(id)) });
   flight.dragFrom(deep.labels);
-  // ---- how bright the picture is behind some words, so they get a dark ground only where they need one.
-  // Asked for by the page about once a second, and read straight after a frame is drawn, while the canvas still holds it
-  let lightAsk: { boxes: DOMRect[]; done: (l: number[][]) => void } | null = null;
-  let lightView: number[] = [], lightKey = '';
-  const probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
-  /** the relative luminance (0 to 1, as WCAG counts it) of each patch of about 8 by 8 pixels under a box on the screen */
-  const lightUnder = (b: DOMRect): number[] => {
-    const k = o.canvas.width / o.canvas.clientWidth, w = Math.max(1, Math.round(b.width / 8)), h = Math.max(1, Math.round(b.height / 8));
-    if (!probe || !(k > 0) || b.width < 1) return [];
-    probe.canvas.width = w; probe.canvas.height = h;
-    try {
-      probe.drawImage(o.canvas, b.left * k, b.top * k, b.width * k, b.height * k, 0, 0, w, h);
-      const d = probe.getImageData(0, 0, w, h).data, out: number[] = [];
-      const lin = (v: number) => (v <= 10 ? v / 3294.6 : ((v / 255 + 0.055) / 1.055) ** 2.4);
-      for (let i = 0; i < d.length; i += 4) out.push(0.2126 * lin(d[i]) + 0.7152 * lin(d[i + 1]) + 0.0722 * lin(d[i + 2]));
-      return out;
-    } catch { return []; }
+  // ---- which words on the page have a world behind them, so the page can darken the picture there and nowhere else.
+  // Worked out from where each world is, not read back from the picture, so it costs next to nothing and can follow every frame
+  let words: { boxes: DOMRect[]; tell: (cover: number[], wall: number) => void } | null = null;
+  /** how many pixels short of a word the darkening begins; it is complete by the time the world's edge reaches it */
+  const COVER_FROM = 48;
+  /** for each box: 0 with nothing behind it, 1 when a world touches any part of it */
+  const coverOf = (boxes: DOMRect[]): number[] => {
+    const F = o.canvas.clientHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))), cx = o.canvas.clientWidth / 2, cy = o.canvas.clientHeight / 2;
+    const ax = (x: number, y: number, z: number): V3 => { const v = new THREE.Vector3(x, y, z).applyQuaternion(flight.q); return [v.x, v.y, v.z]; };
+    const right = ax(1, 0, 0), up = ax(0, 1, 0), fw = ax(0, 0, -1);
+    const balls: { to: V3; size: number }[] = []; // which way each one is, and half the angle it fills
+    const ball = (c: V3, R: number) => {
+      const to = sub(c, flight.pos), d = len(to);
+      if (R > 0 && d > 0 && (R / d) * F > 5) balls.push({ to: scale(to, 1 / d), size: Math.asin(Math.min(1, R / d)) });
+    };
+    for (const id of SPHERES) if (system.pos(id) || id === 'sun') ball(posOf(id), radOf(id) * sizeBoost(id, len(sub(posOf(id), flight.pos))));
+    if (focusKey && !SPHERES.includes(focusKey) && flight.focus.radius > 0) ball(flight.focus.centre(), flight.focus.radius);
+    // the map of the oldest light, once you are outside it
+    if (len(sub(sunPos, flight.pos)) > CMB_PC * PC * 0.95) ball(sunPos, CMB_PC * PC);
+    // Saturn's rings, as a flat disc with a hole in it
+    const rings = saturnShadows?.holder.visible ? { to: sub(posOf('saturn'), flight.pos), pole: (() => { const v = new THREE.Vector3(0, 1, 0).applyQuaternion(saturnShadows.holder.getWorldQuaternion(new THREE.Quaternion())); return [v.x, v.y, v.z] as V3; })() } : null;
+    return boxes.map((b) => {
+      if (b.width < 1 || b.height < 1) return 0;
+      let most = 0;
+      const nx = Math.max(2, Math.ceil(b.width / 24)), ny = Math.max(2, Math.ceil(b.height / 16));
+      for (let i = 0; i <= nx && most < 1; i++) for (let j = 0; j <= ny && most < 1; j++) {
+        const x = (b.left + (b.width * i) / nx - cx) / F, y = (cy - b.top - (b.height * j) / ny) / F;
+        const ray = norm(add(fw, add(scale(right, x), scale(up, y))));
+        for (const w of balls) most = Math.max(most, smooth(-COVER_FROM, 0, (w.size - Math.acos(Math.max(-1, Math.min(1, vdot(ray, w.to))))) * F));
+        if (rings && most < 1) {
+          const t = vdot(rings.to, rings.pole) / (vdot(ray, rings.pole) || 1e-9);
+          if (t > 0) { const at = len(sub(scale(ray, t), rings.to)) / 1e6; most = Math.max(most, smooth(155, 142, at) * smooth(60, 74, at)); }
+        }
+      }
+      return most;
+    });
   };
   flight.onTap((x, y) => {
     if (flight.mode === 'cruise') return;
@@ -872,14 +891,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       renderer.setRenderTarget(null);
       post = null;
     }
-    if (lightAsk) {
-      // reading the picture back makes the graphics card wait, so it is done only once the view has come to rest, and once for each view
-      const v = [...flight.q.toArray(), Math.log(Math.max(f.alt, 1))] as number[];
-      const still = v.every((x, i) => Math.abs(x - (lightView[i] ?? 9)) < 2e-4);
-      lightView = v;
-      const key = [nearId, ...v.map((x) => x.toFixed(2)), ...lightAsk.boxes.flatMap((b) => [b.left, b.top, b.width, b.height].map(Math.round))].join();
-      if (still) { const a = lightAsk; lightAsk = null; if (key !== lightKey) { lightKey = key; a.done(a.boxes.map(lightUnder)); } }
-    }
+    if (words) words.tell(flight.mode === 'cruise' ? words.boxes.map(() => 0) : coverOf(words.boxes), wall);
 
     // tell the margin where we are, when that changes (and the distance at most once a second)
     if (contextCbs.size) {
@@ -1164,8 +1176,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     drift(v: number) { flight.setDrift(v); },
     /** the look slider, 0.25 to 3 (1 is about 0.08 degrees a pixel) */
     setLookSens(v: number) { flight.setLookSens(v); },
-    /** how bright the next frame is under these boxes: for each, the luminance of its patches */
-    lightBehind(boxes: DOMRect[], done: (l: number[][]) => void) { lightAsk = { boxes, done }; },
+    /** the page's words that lie straight on the picture: told after every frame how much of a world is behind each (0 to 1). Call it again when they move */
+    watchWords(boxes: DOMRect[], tell: (cover: number[], wall: number) => void) { words = boxes.length ? { boxes, tell } : null; },
     /** brake at once, mid-trip: you stay where you are, flying free, and the place named is the one nearest */
     stop() {
       if (flight.mode !== 'cruise') return;
