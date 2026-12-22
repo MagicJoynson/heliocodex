@@ -10,7 +10,7 @@ questions:
   - kind: recall
     q: "What are the two families of a giant planet’s moons?"
     a: "Regular moons close in, and irregular moons far out."
-    why: "Irregular moons make up more than four in every five of the moons known."
+    why: "Regular moons formed in a disc round the planet and orbit close in, while irregular moons were captured later and orbit far out on tilted paths."
   - kind: apply
     q: "A moon orbits backwards, against its planet’s spin. Could it have formed in the disc round the planet?"
     a: "No. It must have been caught."

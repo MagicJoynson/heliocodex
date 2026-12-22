@@ -20,7 +20,7 @@ questions:
   - kind: recall
     q: "What made Meteor Crater, 1.2 km wide, when the rock was only 30 to 50 metres across?"
     a: "The rock’s speed."
-    why: "It was made in a few seconds about 50,000 years ago by a lump of rock and metal."
+    why: "Energy of motion grows with the square of the speed, so a rock moving at many kilometres a second hits with far more energy than its size suggests."
   - kind: apply
     q: "An asteroid is found whose path will bring it close in 30 years. Why does finding it early matter for moving it?"
     a: "A tiny push now can grow into a miss by the time it arrives."

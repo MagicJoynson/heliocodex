@@ -22,7 +22,7 @@ questions:
   - kind: mistake
     q: "Is the Hubble tension just crowding of Cepheids in distant galaxies?"
     a: "No. Webb measured more than 1,000 Cepheids, found no significant difference, and the gap remains."
-    why: "Crowding was the most often suggested fault."
+    why: "Webb sees Cepheids sharply enough to separate them from crowding stars, and over 1,000 gave no significant difference from Hubble’s, so crowding cannot explain the gap."
 ---
 **The Hubble tension.** The expansion rate today can be reached by two routes that share almost nothing, and they give different answers. This level sets out what each route measures, how far apart they are, and what has been tried.
 

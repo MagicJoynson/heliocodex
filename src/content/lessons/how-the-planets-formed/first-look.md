@@ -15,7 +15,7 @@ questions:
   - kind: mistake
     q: "Were the planets thrown out of the Sun?"
     a: "No. They formed beside it from the same cloud at the same time."
-    why: "More than 99 parts in 100 of the cloud became the Sun, and the planets were built from the small share of dust."
+    why: "The planets were made from the leftover dust in the disc round the young Sun, not from the Sun itself, which kept nearly all the material."
 ---
 The Sun and its planets were all made together, about 4.6 billion years ago, from one cloud of gas and dust.
 

@@ -10,7 +10,7 @@ questions:
   - kind: recall
     q: "On the football scale, how far away is the Earth?"
     a: "About 24 metres."
-    why: "The Earth is a peppercorn 2 millimetres wide, about 23.6 metres from the football, a short walk from the centre spot."
+    why: "Scaling the Sun down to a football shrinks every distance by the same factor, which turns 150 million km into about 24 metres."
   - kind: apply
     q: "You build a model of the Solar System to fit across a school hall. Where does the nearest star go in the same model?"
     a: "Far outside: in another town or further."

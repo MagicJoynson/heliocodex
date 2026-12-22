@@ -9,7 +9,7 @@ questions:
   - kind: apply
     q: "A new comet drops in from far above the plane of the planets and will not return for 700,000 years. Where did it likely start?"
     a: "In the Oort cloud."
-    why: "Long-period comets with orbits tilted at any angle are the evidence for the cloud."
+    why: "Comets from a flat ring would come along the plane of the planets, so one falling from far above it must come from a shell all round the Solar System."
   - kind: mistake
     q: "Has anyone seen the Oort cloud?"
     a: "No. It is known only from the comets that fall out of it."

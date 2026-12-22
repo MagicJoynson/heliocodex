@@ -6,7 +6,7 @@ questions:
   - kind: recall
     q: "What name is given to the huge empty spaces between the threads of galaxies?"
     a: "Voids."
-    why: "The clusters are joined by long threads of galaxies, and the whole thing looks like a sponge."
+    why: "The galaxies lie along threads and in clusters, so the spaces between them hold almost no galaxies and are called voids."
   - kind: apply
     q: "A map of galaxies shows fewer dots far from us. Does that mean the universe is emptier far away?"
     a: "No. Faint galaxies are missed far away, so the dots thin out only because the survey runs out."

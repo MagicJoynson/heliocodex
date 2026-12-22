@@ -6,15 +6,15 @@ questions:
   - kind: recall
     q: "In the time Ganymede goes round Jupiter once, how many times do Europa and Io go round?"
     a: "Europa twice and Io four times."
-    why: "The three moons keep this simple rhythm, which is called a resonance."
+    why: "Io, Europa and Ganymede pull on each other at the same points on each lap, so their periods settle into a 1 to 2 to 4 pattern, which is called a resonance."
   - kind: apply
     q: "Without its neighbours, what would have happened to Io’s orbit and heat?"
     a: "It would have settled into a circle, cooled and frozen solid."
     why: "Squeezing alone tries to make the orbit circular, and the rhythm with Europa and Ganymede keeps undoing that."
   - kind: mistake
-    q: "If the moons keep step, are the three of them lined up on one side of Jupiter?"
-    a: "No. When two pass each other, the third is always somewhere else."
-    why: "Being in step keeps them apart, and they never line up on the same side together."
+    q: "Is Io’s volcanic heat borrowed from the Sun?"
+    a: "No. Jupiter flexes Io as its orbit stays slightly oval, and that flexing makes the heat."
+    why: "Sunlight at Jupiter is weak, but the flexing rubs Io’s rock and turns motion into heat, and the rhythm with Europa and Ganymede keeps the orbit oval."
 ---
 Push a child on a swing at just the right moment each time and a small push goes a long way. Push at random and not much happens.
 

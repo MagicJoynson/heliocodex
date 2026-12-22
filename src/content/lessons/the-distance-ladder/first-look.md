@@ -7,7 +7,7 @@ questions:
   - kind: recall
     q: "What rule did Henrietta Leavitt find about Cepheids?"
     a: "The slower a Cepheid beats, the brighter it really is."
-    why: "She found it in 1908 by studying Cepheids in the Magellanic Clouds."
+    why: "The Cepheids in the Magellanic Clouds are all at nearly the same distance, so a brighter look meant truly brighter, and she saw that the slower beaters were brighter."
   - kind: apply
     q: "Two Cepheids beat at the same rate, but one looks a hundred times fainter. How do their distances compare?"
     a: "The fainter one is ten times further away."

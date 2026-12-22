@@ -10,7 +10,7 @@ questions:
   - kind: recall
     q: "By how much does the Earth’s distance from the Sun change through the year?"
     a: "Only about 3 per cent."
-    why: "It goes from 147.1 million km in early January to 152.1 million km in early July, because the orbit is very nearly a circle."
+    why: "The orbit is very nearly a circle, so the nearest point, 147.1 million km, and the furthest, 152.1 million km, differ by only 5 million km out of about 150 million."
   - kind: apply
     q: "Venus is almost upright. Would you expect it to have strong seasons?"
     a: "No. Almost none."

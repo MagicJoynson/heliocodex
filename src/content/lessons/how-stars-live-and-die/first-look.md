@@ -12,7 +12,7 @@ questions:
   - kind: recall
     q: "How far through its life is the Sun?"
     a: "Roughly half way, about 4.6 billion years in."
-    why: "It will shine steadily for billions more years before the hydrogen at its centre runs low."
+    why: "A star like the Sun fuses hydrogen for about 10 billion years, and 4.6 billion have passed, so it is about half way."
   - kind: apply
     q: "Two stars are born together, one of 10 Suns and one of 1 Sun. Which dies first, and why?"
     a: "The heavier one, because it burns its fuel much faster."

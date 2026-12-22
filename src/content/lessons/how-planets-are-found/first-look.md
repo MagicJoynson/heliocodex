@@ -14,7 +14,7 @@ questions:
   - kind: recall
     q: "Which method has found the most planets round other stars?"
     a: "Watching for the dimming when a planet crosses its star, the transit method."
-    why: "Kepler stared at 150,000 stars for four years."
+    why: "A transit lets a telescope watch many stars at once and each planet’s dip repeats, so a survey like Kepler’s finds planets by the thousand."
   - kind: apply
     q: "A star’s light is squeezed to blue and stretched to red in a steady rhythm. What does that suggest?"
     a: "A planet is tugging the star round a small circle, so the star moves towards and away from us."
@@ -22,7 +22,7 @@ questions:
   - kind: mistake
     q: "Have most of the known planets been photographed?"
     a: "No. Hardly any have been seen, because a star outshines its planet’s reflected light by about a billion times."
-    why: "Nearly all were found by watching the star for signs of a planet."
+    why: "A planet reflects only a tiny part of its star’s light and sits close to it in the sky, so the glare hides it and it is found by its effect on the star."
 ---
 On 11 November 2026 NASA's Exoplanet Archive listed 6,464 planets round other stars. Hardly any of them has ever been seen. Nearly all were found by watching a star very closely and catching it doing something that only a planet could cause. Four methods account for all but a handful. The first planets found round another star were announced in 1992 by a different route: Aleksander Wolszczan and Dale Frail noticed that the pulses of a pulsar, the spinning core of a dead star, arrived slightly off time. Two planets, each only a few times the mass of the Earth, were pulling it about.
 

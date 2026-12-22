@@ -14,7 +14,7 @@ questions:
     why: "At that speed the ground curves away beneath the ball exactly as fast as the ball drops towards it."
   - kind: apply
     q: "Would a satellite 35,786 km up go round the Earth faster or slower than the Space Station?"
-    a: "Slower: one lap takes 23 hours 56 minutes, not about 90 minutes."
+    a: "Slower: one lap takes 23 hours 56 minutes, a whole day, so it seems to hang still."
     why: "Gravity is weaker further out, so a higher orbit needs less speed, and it is a longer way round."
   - kind: mistake
     q: "Is the Moon held up by something?"

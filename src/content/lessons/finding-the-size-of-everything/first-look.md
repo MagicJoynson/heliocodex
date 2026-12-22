@@ -25,7 +25,7 @@ questions:
   - kind: recall
     q: "What rule did Henrietta Leavitt find?"
     a: "A kind of star that brightens and dims has a steady beat that tells how bright it really is."
-    why: "Her rule opened the way to measuring distances to other galaxies."
+    why: "A Cepheid with a longer beat is truly brighter, so timing the beat gives its real brightness, and comparing that with how faint it looks gives the distance."
   - kind: apply
     q: "A Cepheid in a far galaxy beats slowly but looks faint. What can you say about it?"
     a: "It is truly bright, so its faintness means it is very far away."
@@ -33,7 +33,7 @@ questions:
   - kind: mistake
     q: "Was it settled in 1920 that the Milky Way is the whole universe?"
     a: "No. Shapley and Curtis argued it in the Great Debate, and Hubble’s Cepheid in Andromeda later settled it."
-    why: "Curtis held that spiral smudges were other galaxies."
+    why: "The argument turned on whether the spiral smudges lay inside the Milky Way, and Hubble’s Cepheid in Andromeda was too faint to be that close."
 ---
 How far away is the Moon? You cannot pace it out. The Greeks did it with geometry. Around 129 BC an astronomer called Hipparchus compared how an eclipse of the Sun looked from two towns a known distance apart, and worked out that the Moon is between 62 and 73 times as far away as the Earth's centre is from its surface. The true figure is 60. This drawing is to scale. You could fit thirty Earths in a row into the gap, and light takes one and a quarter seconds to cross it.
 

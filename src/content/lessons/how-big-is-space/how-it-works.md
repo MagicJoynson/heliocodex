@@ -25,7 +25,7 @@ questions:
   - kind: mistake
     q: "Is the asteroid belt a crowded field of rocks that spacecraft must dodge?"
     a: "No. Neighbouring asteroids are about a million km apart."
-    why: "That is more than twice the distance from the Earth to the Moon, and spacecraft have crossed the belt many times without trouble."
+    why: "A million km is more than twice the Earth–Moon gap, so the belt is mostly empty space and spacecraft pass through without trouble."
 ---
 No single ruler works for space. Each step outward is so much bigger than the last that the only sensible way to count is in powers of ten, with a new unit every few steps.
 

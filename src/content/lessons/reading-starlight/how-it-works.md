@@ -15,7 +15,7 @@ questions:
   - kind: apply
     q: "A planet passes in front of its star. How could its air be studied?"
     a: "Some starlight shines through the planet’s air, and the gases there leave faint lines in it."
-    why: "In 2022 the Webb telescope used this to detect carbon dioxide in the air of a planet round another star."
+    why: "Gases in the planet’s air absorb certain colours from the starlight passing through, leaving dark lines that show which gases are there."
   - kind: mistake
     q: "Does a missing line mean the element is missing from the star?"
     a: "No. The star may be too hot or too cool to make that line."

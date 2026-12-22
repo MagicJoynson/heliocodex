@@ -8,7 +8,7 @@ questions:
   - kind: recall
     q: "About how long do your eyes need in the dark to become as sharp as they will get?"
     a: "About thirty minutes."
-    why: "After a quarter of an hour you see many more stars, and by about thirty minutes your eyes are at their best."
+    why: "The light-sensing chemical in the night cells is used up in bright light and builds back slowly in the dark, which takes about half an hour."
   - kind: apply
     q: "You want to see a very faint star. Where should you look?"
     a: "A little to one side of it."

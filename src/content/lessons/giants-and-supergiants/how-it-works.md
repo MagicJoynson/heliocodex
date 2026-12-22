@@ -42,7 +42,7 @@ questions:
 | Rigel | Blue supergiant | 74 | Nearly to Mercury |
 | The Sun in 5 billion years | Red giant | more than 200 | About as far as the Earth |
 | Antares | Red supergiant | about 680 | More than twice as far as Mars |
-| Betelgeuse | Red supergiant | about 760 | Into the belt of asteroids beyond Mars |
+| Betelgeuse | Red supergiant | about 760 | Out past the middle of the asteroid belt, two-thirds of the way to Jupiter |
 | WOH G64 | Red supergiant, changing (see below) | 1,540 to about 2,000 | Past Jupiter, three-quarters of the way to Saturn |
 
 <figure class="photo">

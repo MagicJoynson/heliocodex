@@ -17,7 +17,7 @@ questions:
   - kind: mistake
     q: "Was NASA’s fall into the black hole filmed by a camera?"
     a: "No. It was worked out on a supercomputer."
-    why: "The sums produced about 10 terabytes of data and took about five days."
+    why: "A black hole has never been visited, so the fall was computed from the equations of general relativity, which took a supercomputer instead of a camera."
 ---
 This is the black hole at the centre of our own galaxy, in a real picture made from radio waves. It weighs as much as 4.3 million Suns. Nobody can go there, and nothing that fell in could send word back. But Einstein's equations of gravity say what a fall would be like, and in 2024 scientists at NASA ran them on a supercomputer for a black hole of this size. What follows is what the sums say.
 

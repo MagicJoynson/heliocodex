@@ -18,7 +18,7 @@ questions:
   - kind: mistake
     q: "Does Newton’s version of the Friedmann equation tell us what k means for the shape of space?"
     a: "No. It gets the equation right but cannot tell what k means, which needs Einstein’s theory."
-    why: "Friedmann found the same equation in 1922."
+    why: "The Newton version treats galaxies as moving through space under gravity and has no way to say what k means for the shape of space itself, which needs Einstein’s space-time."
 ---
 This level derives the equation that governs the expansion of the whole universe, using nothing more than Newton's gravity and a ball of galaxies. It then puts in the measurements of the Planck spacecraft, and ends with the question cosmology has not yet settled: how fast the universe is expanding now. The sums are done here unless a source is named.
 

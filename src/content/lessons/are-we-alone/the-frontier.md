@@ -18,15 +18,15 @@ questions:
   - kind: recall
     q: "What are the three piles that everything written about life elsewhere falls into?"
     a: "Things measured, claims made and then disputed, and guesses."
-    why: "No life has been found anywhere but the Earth."
+    why: "Measured facts, disputed claims and guesses have different amounts of evidence behind them, so each deserves a different level of trust."
   - kind: apply
     q: "Webb finds methane and carbon dioxide in the air of K2-18 b. Does that show life?"
     a: "No. Neither gas needs life to exist."
-    why: "The detections were methane at 5 sigma and carbon dioxide at 3 sigma."
+    why: "Both gases can be made by ordinary chemistry, so finding them shows the air holds carbon, not that anything alive made it."
   - kind: mistake
     q: "Does Kepler’s count of habitable-zone planets tell us how many have water or air?"
     a: "No. Those planets get the right starlight, but water, air or life has not been measured for any of them."
-    why: "The errors are large because few such planets were found."
+    why: "The count rests on how much starlight a planet gets, and water or air can only be found by measuring the planet itself."
 ---
 **Three piles.** No life has been found anywhere but the Earth. Everything written on the subject falls into one of three piles: things that have been measured, claims that were made and then disputed, and guesses. This level keeps the three apart, and each heading says which pile it is.
 

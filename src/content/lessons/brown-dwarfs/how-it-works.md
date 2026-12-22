@@ -34,7 +34,7 @@ questions:
   - kind: mistake
     q: "Does a brown dwarf stay in one class for its whole life?"
     a: "No. As it cools it slides down the table."
-    why: "The heavier ones slide more slowly."
+    why: "It keeps losing heat with nothing left to burn, so its temperature keeps falling and it moves on to the cooler classes."
 ---
 **The two limits.** The upper limit is where ordinary hydrogen starts to burn steadily: about 80 times the mass of Jupiter, or about 0.08 of the mass of the Sun. Above it is a red dwarf. The lower limit is set by a rare, heavy kind of hydrogen called deuterium, which burns more easily. Anything above about 13 Jupiter masses can burn its deuterium for a while when young, and that is the usual line between a brown dwarf and a giant planet. It is a rule of thumb and not a sharp edge. Many astronomers would rather go by how a thing formed: a brown dwarf from a collapsing cloud, like a star, and a planet in the disc round a star.
 

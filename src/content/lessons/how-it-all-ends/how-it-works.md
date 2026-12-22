@@ -10,7 +10,7 @@ questions:
   - kind: recall
     q: "About how long can the longest-lived stars keep shining?"
     a: "Up to about 14 trillion years."
-    why: "That is about a thousand times the present age of the universe."
+    why: "The longest-lived stars are the smallest red dwarfs, which burn their hydrogen so slowly that it lasts about a thousand times the present age of the universe."
   - kind: apply
     q: "The Sun becomes a red giant at 10 to 11 billion years old and is now 4.57 billion. How long from now?"
     a: "About 5.4 to 6.4 billion years."
@@ -18,7 +18,7 @@ questions:
   - kind: mistake
     q: "Has anyone seen a black hole leak away or a proton break down?"
     a: "No. Both are predictions, and the far future sketch grows less certain the further it reaches."
-    why: "Adams and Laughlin said so themselves in 1997."
+    why: "Both are predictions from theory that are far too slow or faint to test, so the further the sketch reaches the less sure it is."
 ---
 **Why "powers of ten" are needed.** The times in this lesson are too long for ordinary words. Each step in the table is ten times longer than a line that reads one power lower, so the gap between two rows is far greater than everything above them put together.
 

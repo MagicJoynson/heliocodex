@@ -5,7 +5,7 @@ questions:
   - kind: recall
     q: "Which kind of light has the shortest waves of all?"
     a: "Gamma rays."
-    why: "Gamma rays are the shortest waves in the family of light, and radio waves are the longest."
+    why: "Light’s waves run from radio at the long end to gamma rays at the short end, and the shorter the wave the more energy each packet carries."
   - kind: apply
     q: "A cloud of dust hides the young stars inside it from ordinary telescopes. What kind of light might reveal them?"
     a: "Infrared."
@@ -13,7 +13,7 @@ questions:
   - kind: mistake
     q: "Are the colours in a picture taken in X-rays the true colours?"
     a: "No. Those kinds of light have no colour, so someone chooses colours to stand for them."
-    why: "A careful caption says that the colours were chosen."
+    why: "X-rays lie far beyond what the eye can see, so they have no true colour, and the makers assign colours to show different energies."
 ---
 A rainbow shows every colour your eyes can see, from red on one side to violet on the other.
 

@@ -29,7 +29,7 @@ questions:
   - kind: mistake
     q: "Is the Moon’s ice a frozen lake that can be scooped up?"
     a: "No. It is mixed into the soil, a few per cent by weight, and getting it out means digging, heating and cleaning."
-    why: "Where it has been measured it is not a lake."
+    why: "Ice mixed through the soil is spread thin, a few per cent by weight, so the soil has to be dug and heated to free the water."
 ---
 **The plan, as it stood on 13 November 2026.** Every date after today is a target, not a promise.
 

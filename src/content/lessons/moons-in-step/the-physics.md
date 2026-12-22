@@ -12,7 +12,7 @@ questions:
   - kind: recall
     q: "What does Laplace’s rule say about the three moons’ degrees a day?"
     a: "Io’s figure minus three times Europa’s plus twice Ganymede’s comes to zero."
-    why: "From JPL’s numbers the left side comes to less than 0.00001 degrees a day."
+    why: "The three motions are tied so that Io’s figure minus three times Europa’s plus twice Ganymede’s cancels, which JPL’s numbers confirm to less than 0.00001 degrees a day."
   - kind: apply
     q: "Io and Europa are on the same line from Jupiter. Where is Ganymede?"
     a: "A quarter of the way round, 90 degrees from them."

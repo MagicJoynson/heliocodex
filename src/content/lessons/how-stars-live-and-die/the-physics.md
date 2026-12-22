@@ -9,7 +9,7 @@ questions:
   - kind: recall
     q: "What does hydrostatic balance say about each layer of a star?"
     a: "The pressure below must exceed the pressure above by just enough to carry the layer’s weight."
-    why: "Its equation is dP/dr = −Gmρ/r², the same rule the Earth’s atmosphere obeys."
+    why: "Each layer must be held up by extra pressure from below, or the star’s own weight would crush it, and dP/dr = −Gmρ/r² says how much."
   - kind: apply
     q: "The rough sum puts the Sun’s central pressure at 1.1 × 10¹⁵ Pa, against the model’s 2.5 × 10¹⁶. Is the estimate too high or too low?"
     a: "Too low, by a factor of 22."

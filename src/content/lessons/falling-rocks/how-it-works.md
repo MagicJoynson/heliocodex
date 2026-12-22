@@ -21,7 +21,7 @@ questions:
   - kind: mistake
     q: "Are meteors and comets the same thing?"
     a: "No. A meteor is over in a second, and a comet hangs in the sky for weeks."
-    why: "A comet is far away and hardly seems to move, while a meteor is a grain of dust about 100 km up."
+    why: "A comet is far away and hardly seems to move, while a meteor is a grain of dust burning up in our own air."
 ---
 **Speed is the reason.** Anything arriving from space meets the Earth at between 11 and 72 km a second, tens of times faster than a rifle bullet. At that speed the air cannot get out of the way. It is squashed in front of the object and heated to thousands of degrees, and the object's surface boils off. Most meteors shine between about 100 and 70 km up and never get lower.
 

@@ -24,7 +24,7 @@ questions:
   - kind: recall
     q: "How fast does Barnard’s Star move across the sky?"
     a: "10.3 seconds of arc a year, faster than any other star."
-    why: "That is the width of the full Moon in about 175 years."
+    why: "At 10.3 seconds of arc a year the star takes about 175 years to move the Moon’s width, which is about 1,800 seconds of arc."
   - kind: apply
     q: "A red dwarf below about a third of the Sun’s mass is stirred from top to bottom. What does that do to its fuel?"
     a: "It lets the star use nearly all its hydrogen, not only what is at the centre."

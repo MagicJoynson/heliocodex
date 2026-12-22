@@ -12,7 +12,7 @@ questions:
   - kind: recall
     q: "If you go twice as far from the middle of the Earth, what happens to the pull of gravity?"
     a: "It falls to a quarter."
-    why: "Three times as far and it falls to a ninth, though the pull never reaches zero."
+    why: "Gravity spreads out over an area that grows as the square of the distance, so twice as far means a quarter of the pull."
   - kind: apply
     q: "On the Moon, a bowling ball and a tennis ball are dropped together. Which lands first?"
     a: "They land together."

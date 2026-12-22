@@ -17,7 +17,7 @@ questions:
   - kind: mistake
     q: "Does gravity cancel out at a balance point?"
     a: "No. The pulls of the Sun and Earth combine to give the pull a one-year orbit needs."
-    why: "A spacecraft there goes round the Sun in exactly one year, in step with the Earth."
+    why: "If gravity cancelled, a spacecraft there would drift off in a straight line, but the leftover pull is exactly what keeps it in a one-year orbit."
 ---
 Things in space do not usually stay put. But there are a few special places where they nearly can.
 

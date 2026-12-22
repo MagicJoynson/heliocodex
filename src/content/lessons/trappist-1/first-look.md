@@ -7,7 +7,7 @@ questions:
   - kind: recall
     q: "How long does the nearest planet of TRAPPIST-1 take to go round its star?"
     a: "About a day and a half."
-    why: "The planets are packed so close that even the furthest takes under 19 days."
+    why: "A planet that close to a faint star is on a small, fast orbit, and Kepler’s third law makes a close orbit short, so the nearest laps in about a day and a half."
   - kind: apply
     q: "The seven planets circle very close to their star. Why are they not roasted?"
     a: "Their star is very faint, so they receive little light for the distance."

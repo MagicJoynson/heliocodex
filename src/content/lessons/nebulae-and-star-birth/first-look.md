@@ -12,11 +12,11 @@ questions:
   - kind: apply
     q: "You see a nebula with a bright dot in the middle and a ring of glowing gas round it. Is it a star nursery?"
     a: "No. It marks the end of a star, a star like the Sun that has puffed its outer layers off."
-    why: "The dot is the ember left behind, as in the Ring Nebula."
+    why: "A star like the Sun ends by puffing off its outer layers, and the bare hot core inside lights the shell, so the dot marks an ending and not a birth."
   - kind: mistake
     q: "Is the Orion Nebula visible only through a telescope?"
     a: "No. On a dark night it shows as a faint fuzzy patch below Orion’s belt."
-    why: "It is about 1,300 light years away and bright enough to see by eye."
+    why: "Its glowing gas is bright enough to reach the eye even from 1,300 light years away, so no telescope is needed to see it as a smudge."
 ---
 The space between the stars is not quite empty. Here and there it holds huge clouds of gas and dust. A cloud like this is called a nebula, which is the Latin word for cloud.
 

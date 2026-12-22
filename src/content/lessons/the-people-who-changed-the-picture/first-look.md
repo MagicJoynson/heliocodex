@@ -25,7 +25,7 @@ questions:
   - kind: mistake
     q: "Did Jocelyn Bell at once announce signals from little green men?"
     a: "No. The team half joked about it, then she found a second one elsewhere, and they were pulsars."
-    why: "They named the first one LGM-1 for fun."
+    why: "Two steady pulsing signals from different places in the sky made a single alien beacon unlikely, so the team looked for a natural source."
 ---
 Most of what is known about the sky was not found in one flash by one genius. It was found by people sitting with photographs, charts and numbers for months, noticing something small that did not fit. Here are four of them. All four worked in the 20th century, and each one changed how the whole universe is pictured.
 

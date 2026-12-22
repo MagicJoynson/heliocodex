@@ -10,7 +10,7 @@ questions:
   - kind: recall
     q: "What holds a star in shape for billions of years?"
     a: "A balance between gravity pulling in and the heat of the gas pushing out."
-    why: "Where the two are equal the star keeps its shape."
+    why: "If gravity won, the star would shrink and heat up until the push rose to match it, and if the push won it would swell and cool, so it settles where the two are equal."
   - kind: apply
     q: "A ball of gas has 5 per cent of the Sun’s mass. Will it become a star?"
     a: "No. It never gets hot enough to keep hydrogen burning."

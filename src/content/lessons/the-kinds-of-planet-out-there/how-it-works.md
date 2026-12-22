@@ -9,7 +9,7 @@ questions:
   - kind: recall
     q: "What does NASA mean by a super-Earth?"
     a: "A planet bigger than the Earth and smaller than Neptune, up to about 10 Earth masses."
-    why: "The name is about size only."
+    why: "The term came from sorting planets by size, since a transit gives the width and a wobble the mass, but neither says what a planet is made of."
   - kind: apply
     q: "A planet found is twice Earth’s width. Can you say it has a surface like the Earth’s?"
     a: "No. A super-Earth can be gas, rock or a mixture of the two."

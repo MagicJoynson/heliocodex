@@ -15,7 +15,7 @@ questions:
   - kind: apply
     q: "Light climbs out of Sirius B’s gravity. What does it do to the wavelength?"
     a: "It stretches it, as if the star were receding at about 80 km a second."
-    why: "Hubble measured 80.4 km a second, give or take 4.8, matching the prediction of 80.0."
+    why: "Light loses energy climbing out of gravity, which shows as longer waves, and the stretch matches a recession speed of about 80 km a second."
   - kind: mistake
     q: "Does the simple sum for the limit give Chandrasekhar’s exact number?"
     a: "No. It gives about 0.46 Suns, which only shows the limit is about a Sun’s mass."

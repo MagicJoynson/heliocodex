@@ -21,7 +21,7 @@ questions:
   - kind: apply
     q: "A pulsar that turns 716 times a second has a companion. How did it get so fast?"
     a: "It was spun up by gas from a companion."
-    why: "Pulsars that fast were not born that way."
+    why: "A newborn pulsar spins much more slowly than that, and gas falling in from a companion carries spin to it and speeds it up."
   - kind: mistake
     q: "Is a neutron star a small black hole?"
     a: "No. It has a solid surface, light leaves it, and things can land on it."

@@ -37,7 +37,7 @@ questions:
   - kind: mistake
     q: "Do all gamma-ray bursts have the same cause?"
     a: "No. Those over two seconds are collapsing stars, and shorter ones are colliding neutron stars."
-    why: "The two kinds were told apart by their length."
+    why: "The longer bursts come with supernovae in star-forming galaxies and the short ones with merging neutron stars, so the two lengths match two different causes."
 ---
 **How strong?** Magnetic strength is measured in tesla. The neutron-star figures are rounded from the field strengths in the papers cited below, converted from gauss (one tesla is 10,000 gauss). The Earth's field is NOAA's figure, and the magnet is a typical strong neodymium magnet.
 

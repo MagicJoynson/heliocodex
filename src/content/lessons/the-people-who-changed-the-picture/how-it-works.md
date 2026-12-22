@@ -33,7 +33,7 @@ questions:
   - kind: mistake
     q: "Does a result that overturns what is known deserve to be believed at once?"
     a: "No. It should be checked hard, and these four were checked and held."
-    why: "Not being believed at first does not mean the others were foolish."
+    why: "A surprising result has to survive repeated checks by other people, and the work of these four did, which is what made it believable."
 ---
 **Leavitt's law, 1912.** Leavitt had already listed 1,777 stars that change in brightness in the two Magellanic Clouds, in a paper of 1908. For 25 of those in the Small Cloud she worked out the period, the time each takes to brighten, fade and brighten again. The shortest took just over a day and the longest 127 days. When she set each star's brightness against its period, the points fell along a line.
 

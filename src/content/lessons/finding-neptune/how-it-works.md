@@ -22,11 +22,11 @@ questions:
   - kind: apply
     q: "Neptune pulls Uranus along as Uranus catches up from behind. After Uranus passes, what does Neptune’s pull do?"
     a: "It holds Uranus back, so Uranus falls behind its tables."
-    why: "That is why Uranus first ran ahead and then fell behind."
+    why: "Before the pass Neptune lies ahead of Uranus and pulls it forward, and after the pass Neptune lies behind and pulls it back."
   - kind: mistake
     q: "Does explaining a planet’s odd orbit by an unseen planet always work?"
     a: "No. Mercury’s extra turning was not explained by another planet, and it needed Einstein’s theory."
-    why: "Astronomers looked for a planet called Vulcan without success."
+    why: "The extra turning of Mercury’s orbit came from the way gravity bends space, so the hunted planet inside its orbit was never there to be found."
 ---
 **The timeline.**
 

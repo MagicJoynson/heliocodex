@@ -13,7 +13,7 @@ questions:
   - kind: recall
     q: "What was surprising about the star that blew up in 1987?"
     a: "It was a blue supergiant, where theory had expected a red supergiant."
-    why: "It was about 20 times as heavy as the Sun and already in the catalogues."
+    why: "Astronomers could look the star up in older catalogues, so they knew its colour before it exploded and could see that it did not fit the theory."
   - kind: apply
     q: "A Type Ia supernova looks faint. What does that tell you about it?"
     a: "It is far away."

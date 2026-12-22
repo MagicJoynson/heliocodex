@@ -8,9 +8,9 @@ sources:
   - { label: "NASA, Dragonfly", url: "https://science.nasa.gov/mission/dragonfly/" }
 questions:
   - kind: recall
-    q: "Which spacecraft is to make 49 close passes of Europa?"
-    a: "Europa Clipper, arriving in April 2030."
-    why: "It left on 14 October 2024 and takes about five and a half years to reach Jupiter."
+    q: "Europa Clipper left in October 2024 and arrives in April 2030. About how long is the trip?"
+    a: "About five and a half years."
+    why: "Counting from October 2024 to April 2030 gives five years and six months of travel before the first of its 49 close passes."
   - kind: apply
     q: "Grains of silica of a tiny size are found in the jets of Enceladus. What do they show?"
     a: "Liquid water touched rock hotter than about 90 °C, so its sea floor must have hot vents."

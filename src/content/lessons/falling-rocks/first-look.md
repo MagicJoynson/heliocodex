@@ -6,7 +6,7 @@ questions:
   - kind: recall
     q: "What is the difference between a meteoroid, a meteor and a meteorite?"
     a: "The piece in space, the streak of light, and the piece that lands."
-    why: "The three words are easy to mix up but name the rock, the glow and the find."
+    why: "A rock is a meteoroid in space, a meteor while it burns in the air and a meteorite once it has landed, so each name goes with a stage."
   - kind: apply
     q: "You want to see the most meteors on a shower night. When should you look?"
     a: "After midnight."

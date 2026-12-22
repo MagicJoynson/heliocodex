@@ -19,7 +19,7 @@ questions:
   - kind: mistake
     q: "Has anyone seen the glow from a black hole?"
     a: "No. From any real black hole it is far too faint to measure."
-    why: "The idea is a theory from a calculation, tested so far only in a laboratory analogue."
+    why: "A Sun-mass black hole would glow at under a millionth of a degree above zero, far colder than the 2.7 degree sky behind it, so the glow is lost."
 ---
 A black hole is the one thing nothing escapes from. Whatever crosses its edge is gone for good, light included. So a black hole can only ever grow, and should last for ever. That was the settled view until 1974. It is probably wrong.
 

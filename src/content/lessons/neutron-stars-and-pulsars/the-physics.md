@@ -11,7 +11,7 @@ questions:
   - kind: recall
     q: "What are the two numbers the catalogue gives for most pulsars?"
     a: "The period P, and Ṗ, the rate at which the period grows."
-    why: "Almost everything in the level is worked out from those two."
+    why: "The period shows how fast a pulsar spins and Ṗ shows how fast it is slowing, and from those two numbers its magnetic field and age can be estimated."
   - kind: apply
     q: "A pulsar’s period is 0.0014 seconds. What can you say about its density from the spin alone?"
     a: "It must be at least about 7 × 10¹⁶ kg in every cubic metre."

@@ -10,15 +10,15 @@ questions:
   - kind: recall
     q: "What three things guide the search for life?"
     a: "Liquid water, a supply of energy and the right chemical ingredients, carbon above all."
-    why: "Where all three are found together, a place is called habitable."
+    why: "Life as we know it needs water to carry its chemicals, energy to drive its reactions and carbon to build its molecules."
   - kind: apply
     q: "A probe finds a moon with water, energy and carbon compounds. Has it found life?"
     a: "No. It has found a place that could support life, which is all those missions are designed to show."
-    why: "None of the missions is designed to find life outright."
+    why: "Water, energy and carbon compounds are conditions that life needs, not signs that it is there, and they exist in places where nothing lives."
   - kind: mistake
     q: "Is a gas such as phosphine on Venus proof of life?"
     a: "No. The claim of 2020 was disputed, and a claim needs a real measurement that others repeat and no non-living cause."
-    why: "A claim of life elsewhere has to pass several tests."
+    why: "One detection that others cannot repeat leaves open that the signal was noise or a chemical made without life."
 ---
 This lesson has more open questions than any other on the site. It sets out what is known, what is being done, and how to judge the claims that appear in the news.
 

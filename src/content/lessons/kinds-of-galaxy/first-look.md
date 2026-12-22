@@ -6,15 +6,15 @@ questions:
   - kind: recall
     q: "What are the three main shapes of galaxy?"
     a: "Spirals, ellipticals and irregulars."
-    why: "A fourth, in-between kind, the lenticular, has a bulge and disc but no arms."
+    why: "A galaxy’s shape tracks how its stars move and how old they are, so sorting by shape also sorts by history."
   - kind: apply
     q: "A smooth, egg-shaped galaxy has almost no gas or dust. What can you say about its stars?"
     a: "They are mostly old, since there is little left to make new ones."
-    why: "Ellipticals are mostly old, yellow and red stars."
+    why: "New stars form from gas and dust, so a galaxy with almost none left has stopped making them, and its stars grow older and redder."
   - kind: mistake
     q: "Are galaxies spread evenly through space, like dust in a sunbeam?"
     a: "No. They gather in groups and clusters, joined into threads round huge empty spaces."
-    why: "From far enough away the clusters join up like the inside of a sponge."
+    why: "Gravity pulls galaxies towards each other, so they gather into groups and threads and leave huge voids between them."
 ---
 A galaxy is an island of stars. Ours, the Milky Way, has a few hundred billion. Between galaxies there is almost nothing at all.
 

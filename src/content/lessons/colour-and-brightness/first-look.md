@@ -12,13 +12,13 @@ questions:
     a: "Rigel, which is blue-white."
     why: "Red stars are the coolest and blue the hottest, and the Sun is in between."
   - kind: apply
-    q: "A star looks faint in the sky. Does that mean it gives out little light?"
-    a: "Not necessarily. It may be far away."
-    why: "Brightness depends on both how powerful a star is and how near."
+    q: "Which tells you more about a star’s temperature, its colour or how bright it looks?"
+    a: "Its colour."
+    why: "Hotter stars shine bluer and cooler ones redder, whereas how bright a star looks also depends on its size and its distance."
   - kind: mistake
     q: "Is the North Star the brightest star in the sky?"
     a: "No. It is not in the top forty."
-    why: "It is famous because it hardly moves as the sky turns."
+    why: "Polaris shines at only about second magnitude, well down the list, and is used for finding north because it barely moves as the sky turns."
 ---
 Look closely on a clear night and you will see that the stars are not all white. Betelgeuse, in the shoulder of Orion, is orange. Rigel, at Orion's foot, is blue-white.
 

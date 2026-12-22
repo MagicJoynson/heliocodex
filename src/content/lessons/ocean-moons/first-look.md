@@ -8,7 +8,7 @@ questions:
   - kind: recall
     q: "What did Cassini find in the jets of Enceladus that hot springs on a sea floor would also make?"
     a: "Hydrogen gas."
-    why: "It also found water, salt, grains of rock and simple carbon chemicals."
+    why: "On Earth, hot water reacting with rock makes hydrogen, so hydrogen in the jets suggests water meeting hot rock on the sea floor."
   - kind: apply
     q: "Life on the Earth lives round deep sea hot springs in total darkness. What does that suggest for a moon’s hidden ocean?"
     a: "Life might not need sunlight, so a dark ocean is still worth asking about."

@@ -13,7 +13,7 @@ questions:
   - kind: recall
     q: "How does the temperature of a black hole change as its mass goes up?"
     a: "It goes down. Double the mass and the temperature halves."
-    why: "This is Hawking’s formula, which is why the heaviest black holes are the coldest."
+    why: "In Hawking’s formula the temperature goes inversely with the mass, so doubling the mass halves the temperature."
   - kind: apply
     q: "A black hole has ten times the mass of another. How much longer does it take to vanish?"
     a: "A thousand times as long."

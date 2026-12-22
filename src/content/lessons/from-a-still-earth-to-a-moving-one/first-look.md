@@ -27,11 +27,11 @@ questions:
   - kind: apply
     q: "Mars seems to slow, go backwards for weeks and then go forwards again. What does Copernicus’s idea say causes that?"
     a: "The Earth overtaking Mars as both go round the Sun, so the loops need no small circles."
-    why: "He put the Sun in the middle and let the Earth be a planet."
+    why: "The Earth moves faster on its inner track and overtakes Mars, so against the stars Mars seems to slip backwards for a while."
   - kind: mistake
     q: "Did Kepler fit Mars with circles round the Sun?"
     a: "No. Circles did not quite fit, and in 1609 he found its path is an ellipse."
-    why: "He used the best measurements ever made by eye."
+    why: "Tycho’s measurements were accurate enough to show that a circle missed Mars’s position by a small but real amount, so Kepler had to try another shape."
 ---
 Stand outside and it seems obvious. The ground is still. The Sun, the Moon and the stars wheel overhead. For most of history almost everyone believed just that: the Earth sits still in the middle, and the sky turns round it. They were not fools. They did know the Earth was a ball. One reason is in this photograph. When the Earth's shadow crosses the Moon in an eclipse, its edge is always curved. Around 240 BC a Greek called Eratosthenes even measured how big the ball is, using shadows, and came close. His answer was about 250,000 stadia, a Greek unit whose exact length is uncertain. If it was about 160 metres, as some scholars think, he was within 1 per cent of the true distance of roughly 40,000 km.
 

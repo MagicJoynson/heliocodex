@@ -10,7 +10,7 @@ questions:
   - kind: recall
     q: "Why does a galaxy never give a sharp picture, as a glass lens does?"
     a: "Gravity bends light most close to the mass and less further out."
-    why: "So a galaxy gives arcs, rings and copies instead of bringing the light to one point."
+    why: "A glass lens bends all rays to one focus, but a galaxy’s mass is spread out, so rays at different distances bend by different amounts and never meet at one point."
   - kind: apply
     q: "Each flicker of the Twin Quasar shows in one copy and then, 417 days later, in the other. Why?"
     a: "The light takes a longer road to one copy."

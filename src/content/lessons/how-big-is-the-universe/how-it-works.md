@@ -19,7 +19,7 @@ questions:
   - kind: mistake
     q: "Is the universe expanding into something outside it?"
     a: "No. Nothing outside is needed, because distances inside it grow."
-    why: "Everyone, anywhere, sees themselves at the centre of their own visible ball."
+    why: "Space has no edge or centre for it to grow into, and every observer sees the other galaxies move away in the same way, so it is the distances that grow."
 ---
 **Three different distances.** When something is very far away, "how far?" has more than one answer.
 

@@ -14,7 +14,7 @@ questions:
   - kind: recall
     q: "How are the edges of the habitable zone found?"
     a: "Nobody has measured them. They are worked out with a model of a planet’s air."
-    why: "Other estimates put the edges in slightly different places."
+    why: "Nobody can measure where water would freeze or boil on an unseen planet, so the edges depend on assumptions about its air and clouds, and different models place them differently."
   - kind: apply
     q: "A star gives out four times the light of the Sun. How does its zone compare?"
     a: "Twice as far out, since the distance goes as the square root of the star’s output."

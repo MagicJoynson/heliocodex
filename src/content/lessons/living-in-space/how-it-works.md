@@ -20,7 +20,7 @@ questions:
   - kind: mistake
     q: "Is the station floating because it is too far from the Earth to feel gravity?"
     a: "No. At about 6,771 km from the Earth’s centre it is only 6 per cent further than the ground, and gravity is still strong."
-    why: "It floats because it is falling."
+    why: "Gravity there is still about 89 per cent as strong as on the ground, and the station feels weightless because it and everything in it fall round the Earth together."
 ---
 **The station in numbers.** These are NASA's own figures.
 

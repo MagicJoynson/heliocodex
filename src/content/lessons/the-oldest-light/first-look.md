@@ -8,7 +8,7 @@ questions:
   - kind: recall
     q: "How much were the waves of the oldest light stretched on their way?"
     a: "About 1,100 times, into microwaves."
-    why: "What set out just beyond red now arrives about a millimetre long."
+    why: "Space stretched by about 1,100 times while the light crossed it, so waves of about a millionth of a metre have become about a millimetre long, which are microwaves."
   - kind: apply
     q: "A map of the oldest light shows red and blue patches. Do the colours show that some spots are hot and others cold by a large amount?"
     a: "No. The patches differ by only about 1 part in 100,000, and the colours were chosen to make them visible."

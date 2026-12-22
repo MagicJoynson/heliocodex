@@ -9,7 +9,7 @@ questions:
   - kind: recall
     q: "In 1919, how did the shift in starlight near the Sun compare with what Newton’s gravity gives?"
     a: "About twice as much."
-    why: "The stars near the Sun’s edge were shifted by roughly the amount Einstein predicted."
+    why: "Newton’s gravity gives half the bend and Einstein’s gives twice that, and the stars in 1919 were shifted by about the larger amount."
   - kind: apply
     q: "Engineers plan a probe to Mars using Newton’s law of gravity. Will it arrive on target?"
     a: "Yes. For slow things and weak gravity the answers are almost exactly Einstein’s."

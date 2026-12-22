@@ -16,7 +16,7 @@ questions:
   - kind: mistake
     q: "Is every star in a cluster the same age?"
     a: "Not always. Hubble found clusters that hold several generations of stars."
-    why: "How a cluster comes to make stars more than once is still being studied."
+    why: "Hubble sees some clusters with stars of different ages, which means a cluster can make stars more than once, so not every star in it need be the same age."
 ---
 A star cluster is a group of stars that formed from the same cloud and are held together by their own gravity. A cluster can have as few as ten stars or as many as millions.
 

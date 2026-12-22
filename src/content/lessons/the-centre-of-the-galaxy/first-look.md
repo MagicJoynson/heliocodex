@@ -9,7 +9,7 @@ questions:
   - kind: recall
     q: "How long does the star S2 take to go round the centre of the galaxy?"
     a: "About 16 years."
-    why: "Its orbit shows the thing at the centre weighs about four million Suns."
+    why: "ESO needed a campaign of 26 years, longer than one lap, to follow S2 all the way round and time its orbit."
   - kind: apply
     q: "A star is seen swinging round an empty-looking point at great speed. What does that tell you about the point?"
     a: "It holds a very heavy, dark object, since only a huge mass could swing a star round so fast."

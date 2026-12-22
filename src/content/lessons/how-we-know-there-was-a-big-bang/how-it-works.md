@@ -15,7 +15,7 @@ questions:
   - kind: apply
     q: "If the universe had no beginning, were infinite and full of stars, what would the night sky look like?"
     a: "Bright everywhere, since every line of sight would end on a star."
-    why: "The sky is dark at night, which is a fifth clue."
+    why: "In an endless universe of stars every line of sight would end on a star’s surface and the whole sky would shine, so a dark night sky rules that universe out."
   - kind: mistake
     q: "Did the Big Bang happen at one place, like an explosion in empty space?"
     a: "No. It happened everywhere, because there was no space outside it."

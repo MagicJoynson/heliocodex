@@ -19,7 +19,7 @@ questions:
   - kind: apply
     q: "The Big Ear telescope could not turn. How long would a steady source stay in its view?"
     a: "Only as long as the Earth’s rotation carried the source across it, about 72 seconds."
-    why: "It watched whatever the rotation carried past."
+    why: "With the dish fixed, only the Earth’s turning moved the sky past it, and a source takes about 72 seconds to cross its narrow beam."
   - kind: mistake
     q: "Is the “6EQUJ5” printout a message in letters?"
     a: "No. Each character is a signal strength, from 1 to 9 and then A for 10, B for 11 and so on."

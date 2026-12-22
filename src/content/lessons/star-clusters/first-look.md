@@ -15,7 +15,7 @@ questions:
   - kind: mistake
     q: "Will the Pleiades stay together for ever?"
     a: "No. Loose clusters lose their stars, which wander off and mix in with others."
-    why: "The Sun may have started in a cluster like this and left it long ago."
+    why: "The stars of an open cluster are held only loosely by each other’s gravity, so passing stars and clouds tug them away one by one until the cluster thins out."
 ---
 Stars are not usually born one at a time. A single cloud of gas makes many stars together, and for a while gravity holds them in a group. A group like this is called a star cluster.
 

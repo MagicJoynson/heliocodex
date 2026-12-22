@@ -8,7 +8,7 @@ questions:
   - kind: recall
     q: "How did astronomers learn that spiral smudges were other galaxies?"
     a: "In 1923 Edwin Hubble found a star in Andromeda that showed it lay far outside the Milky Way."
-    why: "Until the 1920s many thought they were gas clouds inside the Milky Way."
+    why: "Hubble could pick out a single Cepheid in Andromeda, and its beat gave a distance far beyond the size of the Milky Way, which put the smudge outside our galaxy."
   - kind: apply
     q: "Two large galaxies collide and their stars are flung about. Which kind of galaxy is the likely result?"
     a: "An elliptical."
@@ -16,7 +16,7 @@ questions:
   - kind: mistake
     q: "Does Hubble’s tuning-fork diagram show how a galaxy ages from one kind into the next?"
     a: "No. He did not mean it as a life story, and galaxies do not turn along it from one kind to the next."
-    why: "The handle holds ellipticals and the prongs hold spirals, as a way to sort them."
+    why: "The diagram arranges galaxies by how smooth or open they look, which is a sorting scheme, and no observation shows a galaxy changing along it."
 ---
 **How we know there are other galaxies.** Until the 1920s, many astronomers thought the faint spiral smudges seen through telescopes were clouds of gas inside the Milky Way. In 1923 Edwin Hubble found a star in the Andromeda smudge of a kind whose true brightness is known from the way it pulses. It looked far too faint to belong to our galaxy. Andromeda had to be a separate galaxy at an enormous distance, now measured as 2.5 million light years. The known universe grew many thousands of times larger in one result.
 

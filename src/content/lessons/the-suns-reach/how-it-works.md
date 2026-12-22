@@ -16,9 +16,9 @@ sources:
   - { label: "NASA, NASA Renames Solar Probe Mission to Honor Pioneering Physicist Eugene Parker", url: "https://www.nasa.gov/feature/goddard/2017/nasa-renames-solar-probe-mission-to-honor-pioneering-physicist-eugene-parker" }
 questions:
   - kind: recall
-    q: "Which two spacecraft have crossed the heliopause, and in which years?"
-    a: "Voyager 1 in 2012 and Voyager 2 in 2018."
-    why: "Voyager 1 crossed in August 2012 at 121 times the Earth’s distance from the Sun, and Voyager 2 in November 2018 at 119 times."
+    q: "What does it mean that Voyager 1 crossed the heliopause in 2012?"
+    a: "It left the Sun’s bubble of wind and entered the gas between the stars."
+    why: "Its instruments found the plasma round it had changed from the solar wind to the denser, colder gas between the stars, which marks the edge of the bubble."
   - kind: apply
     q: "Mars has almost no magnetic field. What should the solar wind do to its atmosphere over billions of years?"
     a: "Strip gas from the top of it."

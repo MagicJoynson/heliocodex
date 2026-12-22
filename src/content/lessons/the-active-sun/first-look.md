@@ -9,7 +9,7 @@ questions:
   - kind: recall
     q: "About how long is the sunspot cycle?"
     a: "About eleven years."
-    why: "The number of spots rises and falls, with many at the peak and almost none in between, over about eleven years."
+    why: "Spots follow the Sun’s magnetic cycle, so their number climbs to a peak with many spots and then falls to almost none, over about eleven years."
   - kind: apply
     q: "A solar storm is heading for the Earth. Would people on the ground in Manchester be hurt by it?"
     a: "No, but satellites and power grids could be."

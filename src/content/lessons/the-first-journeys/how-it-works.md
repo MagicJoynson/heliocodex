@@ -29,7 +29,7 @@ questions:
   - kind: recall
     q: "Which robots reached the Moon before any person?"
     a: "The Soviet Luna probes, Luna 2 in 1959 and Luna 3, which photographed the far side."
-    why: "Luna 2 was the first thing made by people to touch another world."
+    why: "Luna 2 crashed onto the Moon in 1959 and Luna 3 flew round it that year, so robots made the first contact and the first look at the far side, years before any person."
   - kind: apply
     q: "Luna 3 photographed the far side of the Moon in 1959. Why could nobody on Earth have seen it before?"
     a: "The Moon keeps one face to the Earth, so only a probe could see the far side."
@@ -37,7 +37,7 @@ questions:
   - kind: mistake
     q: "Did Artemis II land on the Moon?"
     a: "No. The crew swung round the far side and came home without landing or entering orbit."
-    why: "The flight lasted 9 days and 1 hour."
+    why: "Artemis II was a test flight that swung out round the far side and back, and it carried no lander to put anyone on the surface."
 ---
 **Sputnik.** The ball itself held little more than batteries and a radio. Four aerials trailed behind it, each in two parts 2.4 and 2.9 metres long. Its path took it from about 228 km above the ground at the lowest to about 947 km at the highest. The batteries ran out on 26 October 1957. The thin air at that height slowly dragged it down, and it burned up on 4 January 1958 after 1,440 trips round the Earth. Sputnik is simply the Russian word for a satellite.
 

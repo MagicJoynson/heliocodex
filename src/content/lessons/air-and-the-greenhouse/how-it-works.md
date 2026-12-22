@@ -20,7 +20,7 @@ questions:
   - kind: mistake
     q: "Is Venus hot because it is close to the Sun?"
     a: "No. Mercury is closer, and its night side is far below freezing."
-    why: "By the sums Venus keeps less sunlight than the Earth, because its bright clouds throw three quarters of it away."
+    why: "Mercury is closer yet has almost no air, so what makes Venus the hottest is its thick carbon dioxide blanket and not its distance."
 ---
 **How the blanket works.** Sunlight arrives mostly as visible light, and air is transparent to that. The ground soaks it up, warms, and gives the energy back out as infrared, which is heat you cannot see. Some gases, carbon dioxide and water vapour above all, absorb infrared. They catch the heat on its way out and send part of it back down. The ground ends up warmer than it would be with no air.
 

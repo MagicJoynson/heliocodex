@@ -9,15 +9,15 @@ questions:
   - kind: recall
     q: "What is the torus in an active galaxy?"
     a: "A clumpy ring of cooler dust round the disc, shaped like a doughnut."
-    why: "It hides the centre from some directions."
+    why: "The dust in the ring soaks up light and heat from the middle, so seen edge-on it hides the centre."
   - kind: apply
     q: "An active galaxy looks much brighter and flickers more than others of its kind. What might be going on?"
     a: "Its jet points almost straight at us, so it is a blazar."
-    why: "Much of the difference between kinds is thought to be the angle we look from."
+    why: "A jet pointed almost at us has its light beamed and boosted towards us, so the source looks brighter and varies faster."
   - kind: mistake
     q: "Does a quasar show a new kind of object, unlike a Seyfert galaxy?"
     a: "Not necessarily. They may be the same kind of engine seen from different sides or at different power."
-    why: "Astronomers named several kinds before they understood them, and much of the difference is now thought to be the angle."
+    why: "The same disc, jets and dusty ring look different from different angles, so several names can describe one kind of engine."
 ---
 **What makes a galaxy active.** In an ordinary galaxy, the light is the sum of its stars. Around 10 per cent of known galaxies give out far more than that, from a small core whose brightness changes with time. The centre of an active galaxy is more than 100 times brighter than all its stars together, and much of the extra comes out as infrared, radio waves, ultraviolet and X-rays. Spirals, ellipticals and irregulars can all be active.
 

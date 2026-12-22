@@ -14,11 +14,11 @@ questions:
   - kind: recall
     q: "Why can Saturn’s rings not be a solid sheet?"
     a: "The inner edge would have to go round faster than the outer edge, and a solid ring would be torn apart."
-    why: "Maxwell proved this in 1859, and in 1895 Keeler’s spectrum showed the inner edge really did move faster."
+    why: "Gravity makes nearer pieces move faster, which no rigid sheet can do, and Keeler’s spectrum in 1895 showed the inner edge moving faster, as separate pieces would."
   - kind: apply
     q: "A ring is found far outside its planet’s Roche limit. Would you expect it to gather into a moon?"
     a: "Yes, which makes Quaoar’s ring a puzzle."
-    why: "Quaoar’s ring lies at more than seven times its radius, and why it has not gathered is not yet clear."
+    why: "Inside the Roche limit tides pull a clump apart, so a ring far outside it should gather into a moon, which makes Quaoar’s ring at more than seven radii a puzzle."
   - kind: mistake
     q: "Are the gaps in the rings empty?"
     a: "No. Most have some material in them."

@@ -14,7 +14,7 @@ questions:
   - kind: mistake
     q: "If the cloud holds hundreds of billions of bodies, is it crowded?"
     a: "No. They are still very far apart."
-    why: "Spread through so much space, the bodies are very far from one another."
+    why: "The shell is so wide that even hundreds of billions of bodies leave millions of kilometres between neighbours."
 ---
 The Oort cloud is an idea that fits the evidence, not a place anyone has photographed. Everything below is worked out from the comets that arrive from it and from calculations of how the young Solar System behaved. The figures are wide ranges because that is honestly how well they are known.
 

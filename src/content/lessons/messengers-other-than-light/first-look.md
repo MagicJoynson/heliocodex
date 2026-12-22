@@ -12,7 +12,7 @@ questions:
   - kind: recall
     q: "What are the three other messengers besides light?"
     a: "Neutrinos, cosmic rays and ripples in space."
-    why: "The first two are particles and the third is a stretching of space itself set off by very heavy collisions."
+    why: "Neutrinos and cosmic rays are particles that arrive from space and gravitational waves are ripples in spacetime, so none of the three is light."
   - kind: apply
     q: "A neutrino and a cosmic ray are both made in the same distant place. Which is more likely to point back to it?"
     a: "The neutrino."

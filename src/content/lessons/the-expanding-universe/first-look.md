@@ -10,7 +10,7 @@ questions:
   - kind: recall
     q: "What do astronomers find about the speed of distant galaxies?"
     a: "The further away a galaxy is, the faster it moves away from us."
-    why: "Twice as far means twice as fast."
+    why: "Hubble read speeds from the redshift and distances from Cepheids, and the two lined up so that twice as far meant twice as fast."
   - kind: apply
     q: "From a galaxy far away, an astronomer looks at the other galaxies. What do they see?"
     a: "The same thing we do: all the others receding, with the further ones faster."

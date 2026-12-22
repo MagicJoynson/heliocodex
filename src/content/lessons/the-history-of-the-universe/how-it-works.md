@@ -16,7 +16,7 @@ questions:
   - kind: mistake
     q: "Are the early dates on the calendar exact?"
     a: "No. About 200 million years for the first stars could be out by tens of millions, which is a day or more."
-    why: "The early dates are known only roughly."
+    why: "Dates that far back come from models and a few measurements, so the first stars at about 200 million years could be out by tens of millions."
 ---
 **The scale.** All the calendar dates in this lesson were worked out here, by dividing 13.8 billion years into 365 days.
 

@@ -20,11 +20,11 @@ questions:
   - kind: apply
     q: "When one star drifts in front of another, the far one brightens and fades. What might a short extra flicker mean?"
     a: "A planet going round the nearer star."
-    why: "That flicker is how 292 planets had been found by 11 November 2026, by the count in NASA’s Exoplanet Archive."
+    why: "A planet round the nearer star adds its own small pull to the lens, which shows as a short extra bump on the light curve."
   - kind: mistake
     q: "Is Einstein the only one whose physics says gravity bends light?"
     a: "No. Newton’s does too, but only half as much."
-    why: "In 1919 expeditions measured stars near the Sun’s edge and found their light bent by the amount Einstein gave."
+    why: "Newton’s gravity pulls on light as on anything that moves and gives half the bend, so the 1919 measurement of the full amount decided between the two."
 ---
 This is a real photograph of a crowd of galaxies called Abell 370, billions of light years away. The yellowish blobs belong to the crowd. The thin blue streaks and arcs do not. They are galaxies much further off, lying behind it, and the gravity of the whole crowd has bent their light on its way to us and smeared them out of shape. How much the light bends depends on the mass in the way, seen or not, so a lens works as a pair of scales. Clusters weigh several times more than their stars and gas can account for, which is one of the main reasons for thinking dark matter is there.
 

@@ -23,7 +23,7 @@ questions:
   - kind: recall
     q: "Why is Webb’s mirror made of 18 six-sided pieces?"
     a: "It is 6.5 metres across, too wide for any rocket, so the pieces were folded for launch and opened in space."
-    why: "Each piece is coated in a film of real gold, which reflects infrared light well."
+    why: "A single mirror that wide could not fit inside the rocket’s nose, whereas pieces can be folded for launch and spread out once in space."
   - kind: apply
     q: "You want to study X-rays from a distant black hole. Why not use the biggest telescope on a mountain top?"
     a: "The air stops X-rays before they reach the ground, so the telescope has to be in space."

@@ -12,7 +12,7 @@ questions:
   - kind: apply
     q: "A galaxy’s centre brightens and fades within days. What does that say about the size of the source?"
     a: "It must be small."
-    why: "Something very large cannot brighten and fade all at once."
+    why: "A source cannot change brightness as a whole faster than light can cross it, so a change in days means the source is only light-days across."
   - kind: mistake
     q: "Is a quasar a star, since it looks like one?"
     a: "No. It is the centre of a galaxy, 2.5 billion light years away in the case of 3C 273."

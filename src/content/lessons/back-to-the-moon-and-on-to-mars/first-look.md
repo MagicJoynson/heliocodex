@@ -14,7 +14,7 @@ questions:
   - kind: recall
     q: "Why do the new Moon plans aim for the poles?"
     a: "Ice lies in craters that the Sun never reaches, and it could give water, air and fuel."
-    why: "Apollo landed near the equator, where it is easier to reach and well lit."
+    why: "Near the poles the Sun skims the horizon, so the floors of some craters never see sunlight and stay cold enough to keep ice."
   - kind: apply
     q: "A lander touches down on a crater rim near the Moon’s south pole. Where would the Sun be in its sky?"
     a: "Very low, skimming the horizon."
@@ -22,7 +22,7 @@ questions:
   - kind: mistake
     q: "Is going back to the Moon a repeat of Apollo?"
     a: "No. The plans are to stay, not visit, and to land at the poles where the ice is."
-    why: "Apollo stayed a few days at most."
+    why: "Staying needs water, air and fuel made on the spot, which polar ice could supply, whereas Apollo carried all it needed for a few days."
 ---
 Twelve people walked on the Moon between July 1969 and December 1972. Then nobody went back. For more than fifty years every person who left the ground stayed within a few hundred kilometres of it, going round and round the Earth.
 

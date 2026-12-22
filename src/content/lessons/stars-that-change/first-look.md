@@ -9,7 +9,7 @@ questions:
   - kind: recall
     q: "How long does Delta Cephei take over each breath?"
     a: "5.366 days."
-    why: "Its swelling and shrinking make it grow brighter and fainter."
+    why: "Delta Cephei swells and shrinks in a steady cycle, and the time from one peak of brightness to the next is its period, 5.366 days."
   - kind: apply
     q: "A breathing star in a faraway galaxy keeps very good time. What can astronomers use it for?"
     a: "To measure the distance to that galaxy."
@@ -17,7 +17,7 @@ questions:
   - kind: mistake
     q: "Is the Sun’s light perfectly steady?"
     a: "No. It changes by about one part in a thousand."
-    why: "That is a tiny change, so the Sun is far steadier than a variable star."
+    why: "Sunspots darken parts of the surface and bright areas round them brighten it, so the Sun’s total output rises and falls by about a thousandth over the solar cycle."
 ---
 The stars look as if they never change. Most of them hardly do. But some grow brighter and fainter, and a few do it so plainly that you can follow it with nothing but your eyes. Astronomers call them variable stars.
 

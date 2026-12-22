@@ -8,7 +8,7 @@ questions:
   - kind: recall
     q: "What does a transit tell you about a planet?"
     a: "Its size and the length of its year."
-    why: "The star dims as the planet crosses in front."
+    why: "How much the star dims shows how large the planet is, and the time between dips shows how long its year is."
   - kind: apply
     q: "A planet’s size comes from a transit and its mass from a wobble. How do you find what it is made of?"
     a: "Divide mass by volume to get its density, which says whether it is rock, water or gas."

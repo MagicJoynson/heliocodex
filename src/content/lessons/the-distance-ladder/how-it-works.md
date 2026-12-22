@@ -25,7 +25,7 @@ questions:
   - kind: mistake
     q: "Do the ladder and the oldest light give the same Hubble constant?"
     a: "No. The ladder gives 73 and the oldest light predicts 67.4."
-    why: "The two do not agree, and that is still being worked out."
+    why: "The ladder measures the expansion locally while the oldest light predicts it from a model of the early universe, and the two results differ by more than their errors allow."
 ---
 **Stars that change.** A variable star is one whose brightness changes. There are several reasons it can happen. Some stars are really two, and one passes in front of the other. Others truly change, because the star itself swells and shrinks. Mira, a red giant, takes 331 days over each cycle and at its faintest is more than a hundred times dimmer to the eye than at its brightest.
 

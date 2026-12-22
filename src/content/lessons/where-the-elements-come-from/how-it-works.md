@@ -9,7 +9,7 @@ questions:
   - kind: recall
     q: "What single number fixes an element?"
     a: "The number of protons in the middle of its atoms."
-    why: "Hydrogen has 1, helium 2, carbon 6, oxygen 8, iron 26 and gold 79."
+    why: "The charge of the nucleus sets how an atom behaves in chemistry, so the proton count is the element’s name tag: 1 for hydrogen, 6 for carbon, 26 for iron."
   - kind: apply
     q: "Which elements need neutron stars crashing together to make them?"
     a: "The heaviest, such as gold, platinum and uranium."

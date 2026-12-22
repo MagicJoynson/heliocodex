@@ -12,7 +12,7 @@ questions:
   - kind: apply
     q: "Two stars are seen to pass in front of each other every few days. What can astronomers work out from the light dips?"
     a: "Their masses, sizes and exact orbits."
-    why: "Watching how the light changes as one star crosses the other reveals these things, which a single star never gives."
+    why: "The depth of a dip shows how much light the eclipsed star hides, its length shows how big the stars are, and the time between dips gives the orbit."
   - kind: mistake
     q: "In a survey, 56 in every 100 Sun-like systems are single stars. Does that mean most Sun-like stars are single?"
     a: "No. Counting stars, about two in three have a partner."

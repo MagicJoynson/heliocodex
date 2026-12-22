@@ -14,7 +14,7 @@ questions:
   - kind: mistake
     q: "Does a rocket push against the air to move?"
     a: "No. It pushes against the gas it throws out of the back."
-    why: "That is why a rocket works better in empty space than in air."
+    why: "A rocket’s push comes from the gas it throws backwards, and air in front only adds drag, so it needs no air to push on and does better without it."
 ---
 Space is not far away. It starts about 100 km above your head, closer than many towns are to each other.
 

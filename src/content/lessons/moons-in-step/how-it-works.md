@@ -14,8 +14,8 @@ questions:
     a: "Enceladus. The rhythm keeps its orbit slightly oval, and the tides that follow help power its jets."
     why: "Going round twice for each orbit of Dione stops its orbit settling into a circle."
   - kind: apply
-    q: "Pluto goes round the Sun twice while Neptune goes round three times. Why do they never meet, though their paths cross?"
-    a: "The rhythm keeps them apart, so Pluto is never near Neptune when it crosses."
+    q: "Pluto goes round the Sun twice for every three laps of Neptune, yet their paths cross. Why is there no collision?"
+    a: "Their laps are locked in a two-to-three pattern, so Neptune is far from the crossing whenever Pluto arrives."
     why: "Three laps of Neptune take 494 years and two laps of Pluto take 496, near enough the same."
   - kind: mistake
     q: "Do Io, Europa and Ganymede have periods in exactly 1, 2 and 4 to 1?"

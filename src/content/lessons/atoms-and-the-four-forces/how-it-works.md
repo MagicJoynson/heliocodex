@@ -21,7 +21,7 @@ questions:
   - kind: recall
     q: "Which force is the strongest, and what does it do?"
     a: "The strong force, which holds protons and neutrons together in the nucleus."
-    why: "It reaches only about the width of a nucleus."
+    why: "It overcomes the electric push between protons, but only within about the width of a nucleus, so it does not act over larger distances."
   - kind: apply
     q: "A particle has charge plus one and a mass 1,836 times an electron’s. Which of the three pieces is it?"
     a: "A proton."

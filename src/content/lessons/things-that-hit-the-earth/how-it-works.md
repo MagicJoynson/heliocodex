@@ -13,7 +13,7 @@ questions:
   - kind: recall
     q: "About how often does a 140-metre object arrive, on NASA’s rough figures?"
     a: "About once every 20,000 years."
-    why: "It digs a crater 1 to 2 km wide."
+    why: "Larger objects are far rarer than small ones, so one 140 metres wide comes only about once in 20,000 years, and it digs a crater 1 to 2 km wide."
   - kind: apply
     q: "A rock about 20 metres across bursts over a city, as at Chelyabinsk. Would you expect a crater?"
     a: "No. It burst in the air, and the damage came from the blast."

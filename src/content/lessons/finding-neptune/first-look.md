@@ -12,11 +12,11 @@ questions:
   - kind: recall
     q: "How was Neptune found?"
     a: "By sums, from the way Uranus strayed from its predicted path, which showed where to point a telescope."
-    why: "Le Verrier wrote to Galle at Berlin, who found it on the first night."
+    why: "Uranus did not follow the sums for the known planets, so Le Verrier worked out where an unseen planet must be, and Galle found it there on the first night."
   - kind: apply
     q: "Today a star wobbles in a way no known planet explains. Which idea from Neptune’s story would an astronomer try?"
     a: "Work out where an unseen body would have to be to cause it, then look there."
-    why: "Neptune was found from the way Uranus strayed, by sums, before anyone saw it."
+    why: "A wobble means something unseen is pulling, and the size and direction of the pull show where to look, as Uranus’s stray showed where Neptune was."
   - kind: mistake
     q: "Was Neptune found by luck, by pointing a telescope at random?"
     a: "No. A random search would have little hope of picking out one faint dot among thousands of stars."

@@ -14,7 +14,7 @@ questions:
   - kind: apply
     q: "A patch of the sky looks like a hole with no stars in it. What might it be?"
     a: "A dark nebula, where dust blocks the light of what lies behind."
-    why: "William Herschel called such a patch a hole in the sky."
+    why: "Dust grains block the light of the stars behind them, so where a dense dark cloud lies the sky looks empty."
   - kind: mistake
     q: "Is a planetary nebula a cloud in which planets form?"
     a: "No. The name is an accident, and it is a shell blown off by a dying star."

@@ -12,7 +12,7 @@ questions:
   - kind: apply
     q: "A probe is sent to a moon with a hidden ocean that sprays water into space. Why is that a good target?"
     a: "The spray can be sampled by a spacecraft flying through it, so the ocean can be tested without landing."
-    why: "Cassini did this at Enceladus and found water vapour and ice."
+    why: "Gas and grains thrown out by the ocean can be gathered and tested in flight, with no need to land or drill through ice."
   - kind: mistake
     q: "Has the search shown that we are alone?"
     a: "No. We have barely started: what we have searched is like a bathtub of water against all the Earth’s oceans."

@@ -16,7 +16,7 @@ questions:
   - kind: recall
     q: "What does the depth of a transit dip equal?"
     a: "The square of the ratio of the planet’s radius to the star’s."
-    why: "For Jupiter crossing the Sun that is 1 per cent."
+    why: "The dip is the fraction of the star’s disc that the planet covers, and area goes as the square of the radius."
   - kind: apply
     q: "A planet of half Jupiter’s width crosses a star the size of the Sun. About how deep is the dip?"
     a: "About a quarter of 1 per cent."

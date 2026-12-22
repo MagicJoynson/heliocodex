@@ -13,7 +13,7 @@ questions:
   - kind: recall
     q: "Why did no planet form in the asteroid belt?"
     a: "Jupiter’s pull kept stirring the pieces up so that they smashed when they met."
-    why: "Close to the heaviest planet by far, pieces could not stick together."
+    why: "Jupiter’s pull stirred the pieces to such speeds that they smashed apart when they met instead of sticking together."
   - kind: apply
     q: "You find a dark, rocky body with a tail, on a comet-like orbit. Could it be an old comet?"
     a: "Yes. Some asteroids on comet-like orbits are probably comets that have run out of ice."

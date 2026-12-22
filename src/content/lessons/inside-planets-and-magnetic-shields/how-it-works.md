@@ -15,11 +15,11 @@ questions:
   - kind: apply
     q: "Argon cannot be locked away in rock. If much of a planet’s argon is missing, where did it go?"
     a: "It was knocked into space by the solar wind."
-    why: "MAVEN found that about 65 per cent of all the argon Mars ever had has gone."
+    why: "Argon stays a gas, so it can only leave from the top of the air, where the solar wind strips it away, as MAVEN found at Mars, where about 65 per cent has gone."
   - kind: mistake
     q: "Is the Earth’s magnetism fixed, with north always where it is now?"
     a: "No. North and south have swapped places many times."
-    why: "The record is frozen into old rocks, though NASA says another flip is very unlikely for at least a thousand years."
+    why: "The field comes from moving liquid metal, which changes over time, and iron grains in old rocks lock in the field’s direction as they cool, so they record the swaps."
 ---
 **The layers of the Earth.**
 

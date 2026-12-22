@@ -10,7 +10,7 @@ questions:
   - kind: recall
     q: "What are the three things life on Earth needs?"
     a: "Liquid water, the right ingredients, and a supply of energy."
-    why: "The ingredients are six common elements, carbon, hydrogen, nitrogen, oxygen, phosphorus and sulphur."
+    why: "Water carries chemicals about, the six common elements build the molecules and energy drives the reactions, so life on the Earth stops if any is missing."
   - kind: apply
     q: "A moon has a sunless sea under ice and warm cracks on its floor. Could that suit life?"
     a: "Yes, it might, since vent communities on Earth live on chemical energy with no sunlight."
@@ -18,7 +18,7 @@ questions:
   - kind: mistake
     q: "Can water bears survive in space with no water at all?"
     a: "They survive dried out, but they cannot grow until water returns."
-    why: "None of these creatures can do without liquid water."
+    why: "Water bears dry out and shut down, and come back to life and grow only when water returns, so they survive space but do not live there."
 ---
 Everything known about life comes from one place. This is it. Nobody has yet found a living thing, or the trace of one, anywhere else. So to guess where else life might be, the only thing to do is to ask what life here cannot do without, and then go looking for worlds that have it.
 

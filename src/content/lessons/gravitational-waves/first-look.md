@@ -6,7 +6,7 @@ questions:
   - kind: recall
     q: "What made the first gravitational wave ever caught, on 14 September 2015?"
     a: "Two black holes joining into one, 1.3 billion light years away."
-    why: "The ripple had been travelling for 1.3 billion years by the time it reached the two machines in the United States."
+    why: "Two black holes spiralling together make the strongest ripples we can catch, and the signal’s rising pitch fitted two heavy objects merging."
   - kind: apply
     q: "An ice-skater pirouettes. Does she make gravitational waves, and could LIGO catch them?"
     a: "She makes them, but they are far too weak to notice."

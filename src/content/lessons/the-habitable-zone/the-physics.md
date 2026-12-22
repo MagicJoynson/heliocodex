@@ -16,11 +16,11 @@ questions:
   - kind: apply
     q: "The Earth with no air would average about −18 °C, and it averages about 15 °C. What accounts for the difference?"
     a: "The warming done by its air, the greenhouse effect."
-    why: "The difference from the measured temperature is the warming done by each planet’s air."
+    why: "Gases such as carbon dioxide let sunlight in but hold back the heat the ground sends out, so the surface settles 33 degrees warmer than the no-air sum says."
   - kind: mistake
     q: "Is the temperature with no air the real temperature of a planet?"
     a: "No. It ignores the air, which can warm a planet a great deal, as on Venus."
-    why: "Venus has a surface at about 464 °C."
+    why: "A no-air sum ignores that gases trap heat, and Venus, whose thick carbon dioxide air holds the heat in, ends up far hotter than its sunlight alone would give."
 ---
 This level derives the temperature a planet would have with no air, from a balance of the energy coming in against the energy going out. It then tests the result on three real planets, where the difference from the measured temperature is the warming done by each planet's air, and on two planets of TRAPPIST-1 whose heat the Webb telescope has measured. The sums are done here unless a source is named.
 

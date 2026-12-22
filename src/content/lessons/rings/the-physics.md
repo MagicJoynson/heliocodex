@@ -16,7 +16,7 @@ questions:
   - kind: apply
     q: "Two small moons are made of the same ice, but one is twice as big. Does the Roche limit differ?"
     a: "No. The moon’s size drops out of the sum."
-    why: "Only the two densities matter."
+    why: "The limit depends on the ratio of the densities of the planet and the moon, and in that ratio the moon’s own size cancels out."
   - kind: mistake
     q: "Is the Roche limit the same for a moon that keeps one face to Saturn as for a loose pile of ice?"
     a: "No. It is 1.31 Saturn radii for the solid moon and 2.21 for the loose pile."

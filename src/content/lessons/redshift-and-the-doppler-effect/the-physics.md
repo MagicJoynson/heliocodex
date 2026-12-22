@@ -9,7 +9,7 @@ questions:
   - kind: recall
     q: "By what fraction of the speed of light do the jets of SS 433 move?"
     a: "About 0.26."
-    why: "Cherepashchuk and colleagues found 0.2591 by fitting 45 years of spectra."
+    why: "The jets’ speed comes from the Doppler shift of lines in both jets, and fitting 45 years of spectra gave Cherepashchuk and colleagues 0.2591 of the speed of light."
   - kind: apply
     q: "Two jets move at the same speed in opposite directions, and their average shift is not zero. What causes the extra redshift?"
     a: "The slowing of moving clocks."

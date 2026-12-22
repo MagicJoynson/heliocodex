@@ -12,7 +12,7 @@ questions:
   - kind: apply
     q: "A cloud of gas shrinks under its own gravity. What decides how hot its centre gets?"
     a: "Gravity itself: the more it squeezes, the hotter the centre."
-    why: "Gravity sets the temperature, which is why every star like the Sun has a centre of millions of degrees."
+    why: "Squeezing gas heats it, as a pump heats the air it compresses, so the harder gravity squeezes the centre the hotter it gets."
   - kind: mistake
     q: "At the Sun’s centre, does a typical proton have enough energy to climb the 0.86 MeV barrier between two protons?"
     a: "No. It has about 1.35 keV, more than 600 times too little."

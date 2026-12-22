@@ -9,7 +9,7 @@ questions:
   - kind: recall
     q: "What did Fritz Zwicky find about the Coma Cluster in 1933?"
     a: "Its galaxies moved so fast that the cluster should have scattered unless it held far more mass than could be seen."
-    why: "That extra mass is what we now call dark matter."
+    why: "The visible galaxies pulled too weakly to hold such fast-moving galaxies together, so unseen mass had to be adding to the pull."
   - kind: apply
     q: "A galaxy’s outer stars orbit as fast as its inner stars, though almost no light comes from the edge. What does that point to?"
     a: "Mass that gives out no light, spread through a halo round the galaxy."

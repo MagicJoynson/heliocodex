@@ -6,9 +6,9 @@ sources:
   - { label: "ESA/Hubble, Hubble sees galaxies galore: the Ultra Deep Field (2004)", url: "https://esahubble.org/images/heic0406a/" }
 questions:
   - kind: recall
-    q: "Name one of the four clues for the Big Bang."
-    a: "Galaxies moving away, the oldest light, the mix of hydrogen and helium, or a past that looks different."
-    why: "No other idea has been found that explains all four at once."
+    q: "Why do astronomers need four separate clues for the Big Bang, not just one?"
+    a: "Each clue alone could have another explanation, but no other idea fits all four at once."
+    why: "One clue can often be explained several ways, but an idea that explains four unrelated clues with no extra assumptions is far harder to beat."
   - kind: apply
     q: "A telescope shows distant galaxies that are small and ragged, nearer ones that are large and tidy. What does that fit?"
     a: "A universe that has changed over time, since far-off light is old."

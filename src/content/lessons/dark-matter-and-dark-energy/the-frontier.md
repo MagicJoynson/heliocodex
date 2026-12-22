@@ -19,7 +19,7 @@ questions:
   - kind: mistake
     q: "If dark energy is a constant, did the speeding up begin when matter and dark energy were equal in density?"
     a: "No. It began earlier, when matter had fallen to twice the density of dark energy."
-    why: "That was about 6.1 billion years ago, against about 3.5 for equal density."
+    why: "Dark energy’s push outweighs matter’s pull once matter’s density falls to twice dark energy’s, which was about 6.1 billion years ago."
 ---
 **Two unknowns, measured well.** The amounts of dark matter and dark energy are known to a per cent or two. What either of them is has not been settled by any experiment. This level sets out the numbers, the searches that have come back empty, and the one measurement that may be showing something new.
 

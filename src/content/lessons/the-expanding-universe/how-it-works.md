@@ -17,7 +17,7 @@ questions:
   - kind: mistake
     q: "Does a galaxy receding faster than light break the speed limit?"
     a: "No. Nothing moves through space faster than light, but the rule puts no limit on how fast space can grow."
-    why: "Very distant galaxies recede faster than light in this way."
+    why: "The stretching adds a little distance every second between any two points, so far enough apart the gap grows faster than light even though nothing moves through space that fast."
 ---
 **The observation.** The light of a galaxy, spread into a spectrum, carries dark lines at known wavelengths. In nearly every galaxy beyond our near neighbours, the lines sit at longer, redder wavelengths than they should. This is redshift. In the 1920s Georges Lemaître and Edwin Hubble showed that the redshift grows in step with distance: a galaxy twice as far away is receding twice as fast.
 

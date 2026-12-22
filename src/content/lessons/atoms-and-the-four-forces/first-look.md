@@ -17,7 +17,7 @@ questions:
   - kind: recall
     q: "What decides which kind of atom it is?"
     a: "The number of protons in its nucleus."
-    why: "One proton is hydrogen, two is helium, six is carbon."
+    why: "Chemistry follows the electric charge of the nucleus, and the number of protons sets that charge, so each number of protons is a different element."
   - kind: apply
     q: "An atom loses an electron but keeps all its protons. Is it still the same element?"
     a: "Yes. The number of protons decides the kind, not the number of electrons."

@@ -10,7 +10,7 @@ questions:
   - kind: recall
     q: "How far is the Moon from the Earth on average?"
     a: "384,400 km, about 30 Earths side by side."
-    why: "It ranges from 363,300 km at the nearest to 405,500 km at the furthest."
+    why: "The Moon’s orbit is a slight oval, so its distance runs from 363,300 km at the nearest to 405,500 km at the furthest, and 384,400 km is the average."
   - kind: apply
     q: "The near side of the Moon has far more dark seas than the far side. What does that suggest about the two halves?"
     a: "They differ inside: the far side has a thicker crust, and the near side had far more volcanoes."

@@ -21,7 +21,7 @@ questions:
   - kind: apply
     q: "Pluto outweighs its moon Charon only about 8 to 1. Could Charon have steady Trojan points?"
     a: "No. The heavier body must be at least 25 times heavier."
-    why: "The Earth and Moon, at 81 to 1, pass that test, and the Sun and any planet pass easily."
+    why: "The test needs the heavier body to be at least 25 times heavier, and 8 to 1 falls short, while the Earth and Moon at 81 to 1 pass."
   - kind: mistake
     q: "Is the Webb telescope in the Earth’s shadow at L2?"
     a: "No. It loops round L2 in sunlight, which it needs for its solar panels."

@@ -15,7 +15,7 @@ questions:
   - kind: recall
     q: "What did Herschel find in 1800 by putting thermometers across a spread-out sunbeam?"
     a: "The one beyond the red warmed up most, which showed that infrared exists."
-    why: "He had put it where there seemed to be no light at all."
+    why: "The thermometer beyond the red warmed more than those in the colours, so something unseen was carrying heat there, and it was infrared light."
   - kind: apply
     q: "A gas cloud is at about 10 million degrees. Which kind of telescope would show it?"
     a: "An X-ray telescope."

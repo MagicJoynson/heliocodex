@@ -14,7 +14,7 @@ questions:
   - kind: apply
     q: "A radio telescope picks up pulses 1.3 seconds apart, very regular. What kind of object could be making them?"
     a: "A spinning neutron star whose beam sweeps past the Earth."
-    why: "That was Jocelyn Bell’s discovery in 1967, once nothing else could keep such steady time."
+    why: "A spinning neutron star is the one known object compact enough to turn that fast and that steadily, and its beam sweeps past us once a turn."
   - kind: mistake
     q: "Does a pulsar switch its beams on and off?"
     a: "No. The beams shine steadily, and the pulses come as the star spins and the beam sweeps past."

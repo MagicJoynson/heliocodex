@@ -10,7 +10,7 @@ questions:
   - kind: recall
     q: "What is the formula for the horizon radius of a black hole that does not spin?"
     a: "r = 2GM over c squared."
-    why: "It is the Schwarzschild radius, which is 2.953 km for the Sun."
+    why: "Schwarzschild found it as the radius of the horizon in Einstein’s equations, and for the Sun it comes to 2.953 km."
   - kind: apply
     q: "A black hole of 136 million Suns has a mean density of what, compared with water?"
     a: "About the same as water, 1,000 kg/m³."

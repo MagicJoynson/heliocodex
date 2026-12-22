@@ -17,7 +17,7 @@ questions:
   - kind: mistake
     q: "Does every planet cross its star as seen from here?"
     a: "No. Only those whose orbits are tilted almost exactly edge-on do."
-    why: "For each planet found by its dip, many more have paths that miss."
+    why: "The planet’s path must line up with our line of sight, so only a small fraction of tilts work and most planets pass above or below the star as we see it."
 ---
 The count, from NASA's Exoplanet Archive on 11 November 2026:
 

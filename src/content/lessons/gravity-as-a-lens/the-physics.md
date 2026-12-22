@@ -7,9 +7,9 @@ sources:
   - { label: "IAU 2015 Resolution B3, the Sun's nominal radius", url: "https://arxiv.org/abs/1510.07674" }
 questions:
   - kind: recall
-    q: "How closely did the 2005 radio measurement with the Very Long Baseline Array agree with Einstein?"
-    a: "To within 0.0002: it found 0.9999 of Einstein’s value."
-    why: "Radio waves from quasars can be tracked as the Sun passes in front of them with no eclipse, and the result rules out Newton’s half completely."
+    q: "Why could the 2005 measurement use radio waves from quasars instead of waiting for an eclipse?"
+    a: "The Sun’s glare does not drown radio waves, so quasars could be tracked as the Sun passed in front of them."
+    why: "Starlight is lost in the Sun’s glare except in an eclipse, but a quasar’s radio waves can be picked out all year, so the bending could be measured to 0.0002."
   - kind: apply
     q: "A far quasar lies a little to one side of a galaxy’s centre line from us. How many images does a single lens give?"
     a: "Two, one on each side of the lens."

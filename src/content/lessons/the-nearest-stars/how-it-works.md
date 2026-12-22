@@ -20,7 +20,7 @@ questions:
   - kind: mistake
     q: "Does the column of visible light give the whole power of a red dwarf?"
     a: "No. Cool stars also give out infrared, which the column leaves out."
-    why: "The column counts visible light only."
+    why: "A cool star gives out much of its energy as infrared, which the column of visible light does not count, so its true power is higher than the column shows."
 ---
 The space round the Sun is the one part of the galaxy where we can count nearly every star, including the faint ones. That makes it the fairest sample we have of what stars are really like.
 
