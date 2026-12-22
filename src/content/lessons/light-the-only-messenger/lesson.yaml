@@ -7,10 +7,10 @@ view: { target: local-group, highlight: [andromeda] }
 guess:
   question: "If the Sun vanished this second, how long would the Earth’s sky stay as it is?"
   options:
-    - { label: "Right away, it would go dark" }
     - { label: "About 8 minutes" }
+    - { label: "Right away, it would go dark" }
     - { label: "About a day" }
-  answer: 1
+  answer: 0
   reveal: "About 8 minutes. The light already on its way keeps arriving, and nothing can carry the news any faster than light."
 terms: [speed-of-light, look-back-time, electromagnetic-spectrum, wavelength, spectrum, spectral-line]
 needs: [measuring-distance]

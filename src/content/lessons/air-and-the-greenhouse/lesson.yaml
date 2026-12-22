@@ -7,10 +7,10 @@ view: { target: venus, distanceKm: 40000, highlight: [venus, earth, mars] }
 guess:
   question: "Venus is closer to the Sun than the Earth is. Does it take in more sunlight than the Earth?"
   options:
-    - { label: "Yes, a lot more" }
     - { label: "No, less, because its clouds are so bright" }
+    - { label: "Yes, a lot more" }
     - { label: "The same amount" }
-  answer: 1
+  answer: 0
   reveal: "Less. Its bright clouds throw about 77 per cent of the sunlight back to space, and its heat comes from its thick air."
 terms: [atmosphere, greenhouse-effect, albedo, infrared, escape-velocity, magnetic-field, habitable-zone]
 needs: [three-kinds-of-planet]

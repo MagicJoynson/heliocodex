@@ -7,10 +7,10 @@ view: { target: neighbourhood }
 guess:
   question: "Algol drops to about a third of its brightness every 2 days and 21 hours. Why?"
   options:
-    - { label: "It swells and shrinks" }
     - { label: "A fainter partner star passes in front of it" }
+    - { label: "It swells and shrinks" }
     - { label: "Dust clouds come and go" }
-  answer: 1
+  answer: 0
   reveal: "A fainter partner crosses in front of the brighter star and blocks most of its light. Algol looks like one star but is two."
 terms: [variable-star, cepheid, binary-star, red-giant, apparent-magnitude, luminosity, standard-candle]
 needs: [colour-and-brightness]

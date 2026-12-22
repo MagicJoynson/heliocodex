@@ -8,9 +8,9 @@ guess:
   question: "Where was most of the gold on the Earth probably made?"
   options:
     - { label: "In the Sun" }
-    - { label: "Where neutron stars crashed together" }
     - { label: "In a supernova of a heavy star" }
-  answer: 1
+    - { label: "Where neutron stars crashed together" }
+  answer: 2
   reveal: "Where neutron stars crashed together. The 2017 crash showed signs of freshly made heavy atoms, and the fast route is the only way to make the heaviest elements."
 terms: [nuclear-fusion, hydrogen, helium, big-bang-nucleosynthesis, planetary-nebula, supernova, neutron-star, gravitational-wave]
 needs: [how-stars-live-and-die]

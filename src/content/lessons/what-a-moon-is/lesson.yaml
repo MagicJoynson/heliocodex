@@ -7,10 +7,10 @@ view: { target: saturn, distanceKm: 40000000, highlight: [moons] }
 guess:
   question: "Which planet has the most known moons, as of November 2026?"
   options:
-    - { label: "Jupiter, with 115" }
     - { label: "Saturn, with 292" }
+    - { label: "Jupiter, with 115" }
     - { label: "Neptune, with 16" }
-  answer: 1
+  answer: 0
   reveal: "Saturn, with 292. Most are small, dark irregular moons far from the planet, found only in the last few years."
 terms: [moon, regular-moon, irregular-moon, retrograde, hill-sphere, tidal-locking]
 needs: [what-an-orbit-is]

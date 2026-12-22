@@ -8,9 +8,9 @@ guess:
   question: "Which lives longer, a star ten times heavier than the Sun or one a tenth of its mass?"
   options:
     - { label: "The heavy star, it has more fuel" }
-    - { label: "The light star, by a huge factor" }
     - { label: "They live the same time" }
-  answer: 1
+    - { label: "The light star, by a huge factor" }
+  answer: 2
   reveal: "The light star. Heavy stars burn through their fuel in tens of millions of years, while a star of a tenth of a Sun can last trillions of years."
 wrong:
   idea: "The Sun will end as a supernova or a black hole."

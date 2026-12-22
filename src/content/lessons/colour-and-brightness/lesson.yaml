@@ -8,9 +8,9 @@ guess:
   question: "Rigel looks a little fainter than Sirius. Which star gives out more light?"
   options:
     - { label: "Sirius, about 23 times the Sun" }
-    - { label: "Rigel, by a very large factor" }
     - { label: "They give out the same" }
-  answer: 1
+    - { label: "Rigel, by a very large factor" }
+  answer: 2
   reveal: "Rigel, by far. It is about a hundred times further away than Sirius yet looks almost as bright."
 wrong:
   idea: "The North Star is the brightest star in the sky."
