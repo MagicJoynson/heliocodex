@@ -321,7 +321,7 @@ import { groups } from '../lib/nav';
       const save = () => { try { localStorage.setItem(KEY, JSON.stringify(prefs)); } catch {} };
       const systemReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
       // a phone-width screen: the layout below 601 px
-      const narrow = matchMedia('(max-width: 600px)');
+      const narrow = matchMedia('(max-width: 600px), (max-width: 1000px) and (max-height: 500px)'); // a phone, either way up
       /**
        * The passing hint sits low in the middle of the view. If anything is already there (the readout, the speed pill,
        * the pad, the dock or the pills, the date line) it rises to sit just above the highest of them, so it never lands on another panel.
@@ -698,7 +698,7 @@ import { groups } from '../lib/nav';
       for (const p of pops) p.btn.addEventListener('click', () => {
         const open = p.sheet.hidden;
         shutPops(p.sheet);
-        if (open && matchMedia('(max-width: 600px)').matches) tourStop(); // on a phone the tour card and a sheet would share the same spot
+        if (open && narrow.matches) tourStop(); // on a phone the tour card and a sheet would share the same spot
         p.sheet.hidden = !open; p.btn.setAttribute('aria-expanded', String(open));
         if (open) (p.sheet.querySelector('button, input') as HTMLElement | null)?.focus();
       });
@@ -1417,7 +1417,7 @@ import { groups } from '../lib/nav';
       .crumbs button, .crumbs span { display: inline-flex; align-items: center; min-height: 44px; padding: 0; font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--soft); background: none; border: 0; text-shadow: 0 1px 8px #000; }
       .crumbs span[aria-current] { color: var(--ink); }
       .crumbs li:last-child { flex: none; } .crumbs li:not(:last-child) { min-width: 0; } .crumbs li:not(:last-child) > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      @media (max-width: 600px) { .crumbs ol { flex-wrap: nowrap; letter-spacing: .06em; } .crumbs li.far { display: none; } .crumbs li.far + li::before { content: none; } }
+      @media (max-width: 479px), (max-width: 600px) and (min-height: 501px) { .crumbs ol { flex-wrap: nowrap; letter-spacing: .06em; } .crumbs li.far { display: none; } .crumbs li.far + li::before { content: none; } }
       .crumbs button { cursor: pointer; border-bottom: 1px solid transparent; }
       .crumbs button:hover, .crumbs button:focus-visible { color: var(--warm); }
       .crumbs button:focus-visible { outline: 2px solid var(--warm); outline-offset: 3px; }
@@ -1494,7 +1494,7 @@ import { groups } from '../lib/nav';
       .coach p { margin: 0; display: flex; align-items: center; gap: 9px; font: 300 1.0625rem/1.3 var(--serif); color: var(--ink); }
       .coach b { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--warm); color: #111; font: 600 .9375rem/24px var(--mono); text-align: center; }
       .coach button { flex: none; background: none; border: 0; color: var(--warm); font: 400 .9375rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; padding: 14px 6px; min-height: 44px; cursor: pointer; }
-      @media (max-width: 600px) { .coach { flex-direction: column; align-items: flex-start; gap: 8px; bottom: calc(var(--dock) + 112px); padding: 14px 18px; } .coach button { align-self: flex-end; padding: 4px 6px; } }
+      @media (max-width: 479px), (max-width: 600px) and (min-height: 501px) { .coach { flex-direction: column; align-items: flex-start; gap: 8px; bottom: calc(var(--dock) + 112px); padding: 14px 18px; } .coach button { align-self: flex-end; padding: 4px 6px; } }
       .deep-labels { clip-path: inset(calc(var(--top) + 100px) 52px 0 0); }
       .aim .aim-go { display: none; }
       @media (pointer: coarse) { .aim { z-index: 30; background: rgba(9,9,11,.94); left: 0; right: 0; bottom: calc(var(--dock, 0px) + 8px); top: auto; width: auto; margin: 0 var(--gut); pointer-events: auto; transform: none !important; padding: 16px 18px; } .aim i { display: none; } .aim .aim-go { display: block; margin-top: 12px; padding: 16px; min-height: 52px; border: 0; border-radius: 999px; background: var(--warm); color: #111; font: 600 .9375rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; } }
@@ -1518,7 +1518,7 @@ import { groups } from '../lib/nav';
       .readout .v { font: 200 clamp(1.8rem, 4.4vw, 3rem)/1 var(--serif); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
 
       /* ---- controls */
-      @media (max-width: 600px) { .hud { padding-bottom: calc(var(--bot) + 112px); } .readout { max-width: none; padding-bottom: 2px; margin-bottom: 0; } .readout .k, .readout .k2 { letter-spacing: .04em; } .controls { gap: 6px; } .controls .pill { padding: 15px 11px; letter-spacing: .08em; font-size: .9375rem; } .zoom button { width: 44px; } }
+      @media (max-width: 479px), (max-width: 600px) and (min-height: 501px) { .hud { padding-bottom: calc(var(--bot) + 112px); } .readout { max-width: none; padding-bottom: 2px; margin-bottom: 0; } .readout .k, .readout .k2 { letter-spacing: .04em; } .controls { gap: 6px; } .controls .pill { padding: 15px 11px; letter-spacing: .08em; font-size: .9375rem; } .zoom button { width: 44px; } }
       .controls { position: fixed; z-index: 31; right: var(--gut); bottom: var(--bot); display: flex; align-items: flex-end; gap: 10px; opacity: 0; pointer-events: none; transition: opacity .8s ease .4s; }
       body.arrived .controls { opacity: 1; pointer-events: auto; }
       .pop { position: relative; }
@@ -1526,7 +1526,7 @@ import { groups } from '../lib/nav';
       .pill:hover, .pill:focus-visible, .pill[aria-expanded="true"] { color: var(--warm); border-color: rgba(241,201,142,.6); outline: none; }
       .sheet { position: absolute; right: 0; bottom: calc(100% + 62px); width: min(22rem, calc(100vw - 2 * var(--gut))); max-height: min(66vh, 36rem); overflow-y: auto; padding: 16px 18px 8px; background: rgba(9,9,11,.96); border: 1px solid var(--line); }
       .sheet[hidden] { display: none; }
-      @media (max-width: 600px) { .sheet { position: fixed; left: var(--gut); right: var(--gut); width: auto; bottom: calc(var(--bot) + 66px); max-height: 60vh; } }
+      @media (max-width: 479px), (max-width: 600px) and (min-height: 501px) { .sheet { position: fixed; left: var(--gut); right: var(--gut); width: auto; bottom: calc(var(--bot) + 66px); max-height: 60vh; } }
       .goto-find { width: 100%; min-height: 44px; margin: 0 0 10px; padding: 10px 12px; font: 400 1rem/1.2 var(--serif); color: var(--ink); background: rgba(236,231,220,.06); border: 1px solid var(--line); border-radius: 8px; }
       .goto-find::placeholder { color: var(--faint); }
       .goto-results[hidden], .goto-list [hidden] { display: none; }
@@ -1576,7 +1576,7 @@ import { groups } from '../lib/nav';
       .tour-b .tour-go { border-color: rgba(241,201,142,.6); color: var(--warm); }
       .tour-b button:hover, .tour-b button:focus-visible { color: var(--warm); border-color: rgba(241,201,142,.6); outline: none; }
       .tour-b button:disabled { opacity: .4; }
-      @media (max-width: 600px) { .tour { bottom: calc(var(--bot) + 112px); padding: 12px 14px; } .tour-h { font-size: 1.2rem; } .tour-p { font-size: .9375rem; } .tour-b { flex-wrap: nowrap; } .tour-b button { flex: 1 1 auto; padding: 14px 8px; letter-spacing: .06em; } }
+      @media (max-width: 479px), (max-width: 600px) and (min-height: 501px) { .tour { bottom: calc(var(--bot) + 112px); padding: 12px 14px; } .tour-h { font-size: 1.2rem; } .tour-p { font-size: .9375rem; } .tour-b { flex-wrap: nowrap; } .tour-b button { flex: 1 1 auto; padding: 14px 8px; letter-spacing: .06em; } }
       .coarse-only { display: none; }
       @media (pointer: coarse) { .coarse-only { display: inline; } .fine-only { display: none; } }
 
@@ -1588,7 +1588,7 @@ import { groups } from '../lib/nav';
       @media (pointer: coarse) { body.arrived.free .pad { display: flex; } }
 
       /* ---- phone dock: four big slots along the bottom, in place of the floating pills */
-      @media (max-width: 600px) {
+      @media (max-width: 479px), (max-width: 600px) and (min-height: 501px) {
         :root { --dock: calc(56px + env(safe-area-inset-bottom, 0px)); }
         .controls { box-sizing: border-box; left: 0; right: 0; bottom: 0; gap: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: stretch; height: var(--dock); padding-bottom: env(safe-area-inset-bottom, 0px); background: rgba(7,8,13,.92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-top: 1px solid var(--line); }
         .controls .pop { display: block; min-width: 0; }
@@ -1632,7 +1632,7 @@ import { groups } from '../lib/nav';
       /* the Codex tab sits at the right edge, so on a mid-sized touch screen the pad stands clear of it */
       @media (min-width: 761px) and (max-width: 1180px) { .pad { right: calc(var(--gut) + 44px); } }
       @media (max-height: 520px) { .pad { right: calc(var(--gut) + 44px); bottom: calc(var(--bot) + 66px); height: 116px; padding: 16px 0; } }
-      @media (max-width: 600px) {
+      @media (max-width: 479px), (max-width: 600px) and (min-height: 501px) {
         .gen { top: calc(var(--top) + 210px); }
         .eta { left: var(--gut); right: var(--gut); width: auto; margin: 0; bottom: calc(var(--dock) + 10px); }
         .eta-w { min-height: 2.6em; }
@@ -1657,7 +1657,7 @@ import { groups } from '../lib/nav';
       /* what is drawn from a model, and what was measured, for wherever you are: always shown, beside the map */
       .gen .dr { display: inline-flex; align-items: center; min-height: 44px; padding: 0; background: none; border: 0; color: var(--soft); font: 400 .9375rem/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; text-align: left; cursor: pointer; pointer-events: auto; text-shadow: 0 1px 8px #000; }
       .gen .dr:hover, .gen .dr:focus-visible { color: var(--warm); }
-      @media (max-width: 600px) { .gen .dr { font: 400 .9375rem/1.2 var(--serif); letter-spacing: .01em; text-transform: none; } }
+      @media (max-width: 479px), (max-width: 600px) and (min-height: 501px) { .gen .dr { font: 400 .9375rem/1.2 var(--serif); letter-spacing: .01em; text-transform: none; } }
       .gen .dr-full { display: block; padding-bottom: 6px; pointer-events: none; }
       .gen .dr-full[hidden] { display: none; }
       .gen { position: fixed; z-index: 5; top: calc(var(--top) + 158px); left: var(--gut); right: var(--gut); max-width: min(26rem, calc(100vw - 2 * var(--gut) - 48px)); margin: 0; font: 400 .9375rem/1.45 var(--serif); font-style: normal; color: var(--ink); background: rgba(8, 8, 10, .62); border-left: 2px solid rgba(241, 201, 142, .6); padding: .4rem .7rem; text-shadow: 0 1px 8px #000; pointer-events: none; }
@@ -1682,7 +1682,7 @@ import { groups } from '../lib/nav';
        * No boxes behind text: a soft fade from the edge of the screen keeps it readable instead.
        */
       .scrim { position: fixed; z-index: 3; left: 0; right: 0; pointer-events: none; opacity: 0; transition: opacity 1s ease .4s; display: none; }
-      @media (max-width: 600px) {
+      @media (max-width: 479px), (max-width: 600px) and (min-height: 501px) {
         .scrim { display: block; }
         body.arrived .scrim { opacity: 1; }
         body.ui-hidden .scrim, body.margin-open .scrim { opacity: 0; }
@@ -1741,7 +1741,7 @@ import { groups } from '../lib/nav';
         @media (pointer: coarse) { body.free .hud-l { max-width: calc(100vw - 2 * var(--gut) - 66px); } }
       }
       /* the place line on a phone runs out before Back: names in it shorten rather than run under */
-      @media (max-width: 600px) {
+      @media (max-width: 479px), (max-width: 600px) and (min-height: 501px) {
         .crumbs ol { overflow: hidden; }
         .crumbs li:not(:last-child) > * { display: block; line-height: 44px; }
         /* with Back on the same line, the place line keeps its last two steps; the ribbon above already says how far out you are */
@@ -1751,6 +1751,104 @@ import { groups } from '../lib/nav';
         body:has(.back-chip:not(:disabled)) .crumbs li:nth-last-child(2) { flex: 0 100 auto; min-width: 4.5em; }
         body:has(.back-chip:not(:disabled)) .crumbs li:last-child { flex: 0 1 auto; min-width: 0; }
         body:has(.back-chip:not(:disabled)) .crumbs li:last-child > span { display: block; line-height: 44px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      }
+
+      /*
+       * ---- a phone held sideways: wide but very short. The top holds the ribbon, then one line for Back and where you are, with
+       * the note under it on the left. The foot holds the readout (or the trip card) on the left and the pills on the right, with
+       * the speed and the pad above the pills, by the right thumb. The middle stays open. Everything keeps clear of the
+       * notch, which can be at either end, and of the home bar. (The upright layout above stops where this one starts.)
+       */
+      @media (min-width: 480px) and (max-width: 1000px) and (max-height: 500px) {
+        :root {
+          --gl: max(16px, env(safe-area-inset-left, 0px)); --gr: max(16px, env(safe-area-inset-right, 0px));
+          --bot: max(12px, env(safe-area-inset-bottom, 0px)); --bar: 48px; /* the header */
+          --row: calc(var(--bar) + 54px); /* the line under the ribbon */
+          --tab: calc(max(0px, env(safe-area-inset-right, 0px)) + 52px); /* the Codex tab, and a gap */
+          --pills: 326px; --above: calc(var(--bot) + 52px); /* just above the pills */
+        }
+        .top { height: var(--bar); --hd-h: var(--bar); padding: 0 var(--gr) 0 var(--gl); }
+        .menu { top: calc(var(--bar) - 2px); right: var(--gr); max-height: calc(100dvh - var(--bar) - 8px); }
+        .minimap, .hint { display: none; }
+
+        .scrim { display: block; }
+        body.arrived .scrim { opacity: 1; }
+        body.ui-hidden .scrim, body.margin-open .scrim { opacity: 0; }
+        .scrim-t { top: 0; height: calc(var(--row) + 60px); background: linear-gradient(to bottom, rgba(7,8,13,.92) 0, rgba(7,8,13,.7) 55%, rgba(7,8,13,0) 100%); }
+        .scrim-b { bottom: 0; height: calc(var(--bot) + 110px); background: linear-gradient(to top, rgba(7,8,13,.9) 0, rgba(7,8,13,.7) 45%, rgba(7,8,13,0) 100%); }
+
+        .scale { top: calc(var(--bar) + 1px); left: var(--gl); right: var(--gr); width: auto; max-width: 620px; margin: 0 auto; transform: none; background: none; padding: 0; }
+        .scale button { padding-top: 10px; padding-bottom: 12px; }
+        .crumbs, body:has(.back-chip:not(:disabled)) .crumbs { top: var(--row); left: var(--gl); max-width: calc(100vw - var(--gl) - var(--tab) - 8px); }
+        body:has(.back-chip:not(:disabled)) .crumbs { left: calc(var(--gl) + 104px); max-width: calc(100vw - var(--gl) - 104px - var(--tab) - 8px); }
+        .crumbs ol { flex-wrap: nowrap; overflow: hidden; letter-spacing: .06em; }
+        .back-chip { top: var(--row); left: var(--gl); width: 94px; padding: 0 10px; letter-spacing: .06em; }
+
+        .gen, body:has(.back-chip:not(:disabled)) .gen { top: calc(var(--row) + 46px); left: var(--gl); right: auto; max-width: min(25rem, calc(50vw - var(--gl))); background: none; padding: .1rem 0 .1rem .7rem; line-height: 1.35; }
+        .gen:has(.dr) { max-width: min(25rem, calc(50vw - var(--gl))); padding-left: .7rem; border-left: 2px solid rgba(241, 201, 142, .6); }
+        .gen .dr { min-height: 44px; font: 400 .9375rem/1.3 var(--serif); letter-spacing: .01em; text-transform: none; color: var(--ink); text-shadow: 0 0 2px #000, 0 0 4px #000, 0 0 7px #000, 0 0 12px #000, 0 0 12px #000; }
+        /* opened, the note runs across to the Codex tab and down to the pills, and scrolls if it is longer still; the speed and the pad wait */
+        .gen:has(.dr-full:not([hidden])), body:has(.back-chip:not(:disabled)) .gen:has(.dr-full:not([hidden])) { z-index: 13; max-width: min(30rem, calc(100vw - var(--gl) - var(--tab) - 8px)); padding-right: .7rem; background: rgba(8, 8, 10, .96); max-height: calc(100dvh - var(--row) - 46px - var(--above)); overflow-y: auto; overscroll-behavior: contain; pointer-events: auto; }
+        body:has(.gen .dr-full:not([hidden])) :is(.readout, .gears, .pad) { visibility: hidden; }
+        /* on the shortest screens it takes the place line's room as well */
+        @media (max-height: 360px) {
+          .gen:has(.dr), body:has(.back-chip:not(:disabled)) .gen:has(.dr:not([aria-expanded='true'])) { max-width: calc(100vw - var(--gl) - var(--tab) - 72px); }
+          .gen .dr:not([aria-expanded='true']) { font-size: .875rem; line-height: 1.25; }
+          .gen:has(.dr-full:not([hidden])), body:has(.back-chip:not(:disabled)) .gen:has(.dr-full:not([hidden])) { top: var(--row); max-width: calc(100vw - var(--gl) - var(--tab) - 8px); max-height: calc(100dvh - var(--row) - var(--above)); }
+          body:has(.gen .dr-full:not([hidden])) :is(.crumbs, .back-chip) { visibility: hidden; }
+        }
+
+        .hud { padding: 0 var(--gr) var(--bot) var(--gl); }
+        body.free .hud-l, .hud-l { max-width: calc(100vw - var(--gl) - var(--gr) - var(--pills) - 10px); }
+        .readout { max-width: none; gap: .15rem; padding: 0; margin: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 0; }
+        .readout .k, .readout .k2 { font-size: .8125rem; line-height: 1.25; letter-spacing: 0; }
+        .readout .v { font-size: 1.375rem; line-height: 1.1; }
+        body .margin-tab { top: calc(var(--row) + 2px); padding: .7rem .5rem; padding-right: calc(.5rem + env(safe-area-inset-right, 0px)); }
+        body .margin { top: var(--bar); bottom: 0; padding-right: env(safe-area-inset-right, 0px); }
+        body.margin-open .controls, body.margin-open .pad, body.margin-open .gears { visibility: hidden; }
+
+        .controls { right: var(--gr); bottom: var(--bot); gap: 6px; }
+        .controls .pill { min-height: 44px; padding: 0 12px; letter-spacing: .06em; }
+        .gears { position: fixed; right: calc(var(--tab) + 68px); bottom: var(--above); margin: 0; }
+        .gear-pill { min-height: 44px; padding: 0 14px; }
+        .gear-panel { position: fixed; left: auto; right: calc(var(--tab) + 68px); bottom: calc(var(--above) + 50px); width: 17rem; padding-top: 10px; gap: 2px; }
+        .throttle .th { display: none; }
+        body .pad { right: var(--tab); bottom: var(--above); width: 60px; height: 100px; padding: 14px 0; border-radius: 30px; }
+        .pad span { font-size: .8125rem; letter-spacing: 0; }
+
+        /* on a trip: the place line and the note give way to the card, which sits where the readout was */
+        body.tripping .crumbs, body.tripping .back-chip, body.tripping .gen { visibility: hidden; }
+        .eta { left: var(--gl); bottom: var(--bot); width: min(23rem, calc(100vw - var(--gl) - var(--gr) - var(--pills) - 12px)); margin: 0; padding: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 0; text-shadow: 0 1px 10px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.9); }
+        .eta-k { display: none; }
+        .eta b { font-size: 1.375rem; }
+        .eta-d { margin-top: 2px; font-size: .9375rem; }
+        .eta-bar { margin-top: 7px; }
+        .eta-s, .eta-w { margin-top: 5px; min-height: 0; font-size: .8125rem; line-height: 1.25; letter-spacing: 0; }
+        .eta-w { margin-top: 1px; font-size: .875rem; }
+        .eta-b { gap: 8px; margin-top: 8px; }
+        .eta button { min-height: 44px; padding: 0 6px; font-size: .8125rem; letter-spacing: .04em; background: rgba(9,9,11,.6); }
+        body.tripping .scrim-b { height: calc(var(--bot) + 190px); }
+
+        .sheet { position: fixed; left: auto; right: var(--gr); bottom: var(--above); width: min(24rem, calc(100vw - var(--gl) - var(--gr))); max-height: calc(100dvh - var(--bar) - var(--above) - 8px); }
+        .aim { bottom: var(--above); margin: 0 var(--tab) 0 var(--gl); }
+        /* the first-visit card: its three lines in a row, and nothing else down there until it is gone */
+        .coach { left: var(--gl); right: var(--tab); bottom: var(--above); width: auto; max-width: none; transform: none; flex-flow: row wrap; gap: 6px 16px; padding: 10px 14px; }
+        .coach p { font-size: .9375rem; }
+        .coach button { min-height: 44px; margin-left: auto; padding: 0 6px; }
+        body.coaching .hud, body.coaching .pad { opacity: 0; visibility: hidden; }
+        /* the tour: its words need the height, so the ribbon, the place line and the note wait */
+        body.touring .scale, body.touring .crumbs, body.touring .back-chip, body.touring .gen { visibility: hidden; }
+        .tour { left: var(--gl); bottom: var(--above); transform: none; width: min(30rem, calc(100vw - var(--gl) - var(--tab) - 8px)); max-height: calc(100dvh - var(--bar) - var(--above) - 8px); overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box; padding: 10px 14px; }
+        .tour-h { margin: 0 0 4px; font-size: 1.2rem; }
+        .tour-p { margin-bottom: 8px; font-size: .9375rem; line-height: 1.4; }
+        .tour-b { flex-wrap: nowrap; }
+        .tour-b button { min-height: 44px; padding: 0 12px; letter-spacing: .06em; }
+      }
+      @media (min-width: 480px) and (max-width: 640px) and (max-height: 500px) {
+        :root { --pills: 298px; }
+        .controls { gap: 4px; }
+        .controls .pill { padding: 0 9px; letter-spacing: .03em; }
+        .readout .v { font-size: 1.25rem; }
       }
 
       @media (prefers-reduced-motion: reduce) {
