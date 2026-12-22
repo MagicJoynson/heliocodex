@@ -13,7 +13,7 @@ import Questions from '../../components/learn/Questions.astro';
 import Guess from '../../components/learn/Guess.astro';
 import { questionsFor } from '../../lib/learn/questions';
 import { STORY_LESSONS } from '../../lib/learn/stories';
-import { thumb, cover } from '../../lib/learn/map';
+import { cover } from '../../lib/learn/map';
 import { allLessons, allTerms, allFacts, STRAND_NAMES, LEVEL_NAMES, levelOf, type Lesson } from '../../lib/v2/margin/content';
 import { lessonPageLd } from '../../lib/learn/lesson-ld';
 import equationStyles from 'katex/dist/katex.min.css?url';
@@ -55,7 +55,6 @@ const worldPage = target && PLANET_PAGES.includes(target) ? target : null;
 const worldName = worldPage ? (worldPage === 'sun' ? 'the Sun' : worldPage === 'earth' ? 'the Earth' : worldPage[0].toUpperCase() + worldPage.slice(1)) : '';
 const nextId = lesson.data.next[0];
 const nextLesson = nextId ? lessons.find((l) => l.id === nextId) : undefined;
-const nextPic = nextLesson ? thumb(nextLesson) : null;
 const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', theory: 'From a model, not a direct measurement' } as const;
 ---
 {visual ? <LessonStory lesson={lesson} /> : (
@@ -97,45 +96,39 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
     {pic && <style is:inline set:html={`.prose figure:has(img[src="${pic.src}"]) { display: none; }`} />}
   </header>
 
-  {levels.map((l) => (
-    <>
+  {levels.filter((l) => l.id === 'first-look').map((l) => (
     <section class="row" id={l.id}>
       <div class="hang sticks">
         <h2>{LEVEL_NAMES[l.id].name}</h2>
         <p class="note">{LEVEL_NAMES[l.id].reader}</p>
       </div>
-      {l.id === 'first-look'
-        ? <div>{lesson.data.guess && <Guess guess={lesson.data.guess} id={lesson.id} />}<div class="prose" set:html={firstHtml}></div>{questionsFor(lesson, l.entry) && <Questions questions={questionsFor(lesson, l.entry)!} id={`${lesson.id}/first-look`} />}</div>
-        : (
-          <details class="fold">
-            <summary>Read {LEVEL_NAMES[l.id].name.toLowerCase()} <span class="fold-min">{minutes(l)} min</span></summary>
-            <div class="prose" set:html={htmlOf(l)}></div>
-            {questionsFor(lesson, l.entry) && <Questions questions={questionsFor(lesson, l.entry)!} id={`${lesson.id}/${l.id}`} />}
-          </details>
-        )}
-    </section>
-    </>
-  ))}
-
-  {lesson.data.scene && (
-    <section class="row">
-      <div class="hang"><h2>In the 3D view</h2></div>
       <div>
-        <p class="aside">{lesson.data.scene}</p>
-        <p class="label not-yet">Not built yet. This lesson will be able to fly you there.</p>
+        {lesson.data.guess && <Guess guess={lesson.data.guess} id={lesson.id} />}
+        <div class="prose" set:html={firstHtml}></div>
       </div>
     </section>
-  )}
+  ))}
 
-  {nextLesson && (
-    <a class="next-up" href={`/learn/${nextLesson.id}`}>
-      {nextPic && <span class:list={['n-pic', { face: nextPic.face }]}><img src={nextPic.src} alt="" loading="lazy" /></span>}
-      <span class="n-words">
-        <span class="label">Next lesson</span>
-        <span class="n-title">{nextLesson.data.title}</span>
-        <span class="n-line">{nextLesson.data.summary}</span>
-      </span>
-    </a>
+  {levels.filter((l) => l.id === 'first-look').map((l) => questionsFor(lesson, l.entry) && <Questions questions={questionsFor(lesson, l.entry)!} id={`${lesson.id}/first-look`} />)}
+
+  {nextLesson && <p class="l-next"><a class="btn" href={`/learn/${nextLesson.id}`}>Next lesson: {nextLesson.data.title}</a></p>}
+
+  {levels.some((l) => l.id !== 'first-look') && (
+    <section class="deeper" aria-labelledby="deeper-h">
+      <h2 id="deeper-h">Go deeper</h2>
+      <p class="aside">That was the idea. The same subject is written again below for readers who want more.</p>
+      {levels.filter((l) => l.id !== 'first-look').map((l) => (
+        <details class="fold deeper-fold" id={l.id}>
+          <summary>
+            <span class="deeper-name">{LEVEL_NAMES[l.id].name}</span>
+            <span class="deeper-for">{LEVEL_NAMES[l.id].reader}</span>
+            <span class="label">About {minutes(l)} minutes</span>
+          </summary>
+          <div class="prose" set:html={htmlOf(l)}></div>
+          {questionsFor(lesson, l.entry) && <Questions questions={questionsFor(lesson, l.entry)!} id={`${lesson.id}/${l.id}`} />}
+        </details>
+      ))}
+    </section>
   )}
 
   <details class="about-lesson">
@@ -290,15 +283,22 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
   .d-time { grid-column: 2; grid-row: 1; font: 400 .9375rem/1.9 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
   .depth a:hover .d-name { color: var(--accent); }
 
-  .next-up { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: 2rem; align-items: center; margin: 1rem 0 0; padding: 1.6rem; border: 1px solid var(--rule); border-radius: 6px; text-decoration: none; color: var(--ink); transition: border-color .3s ease; }
-  .next-up:hover { border-color: rgba(233,196,138,.6); }
-  .n-pic { display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 3px; background: #000; }
-  .n-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .n-pic.face img { object-fit: contain; transform: scale(.8); }
-  .n-words { display: grid; gap: .45rem; }
-  .n-title { font: 400 clamp(1.4rem, 2.4vw, 1.9rem)/1.15 var(--r-serif); }
-  .next-up:hover .n-title { color: var(--accent); }
-  .n-line { font: 300 1.04rem/1.5 var(--r-serif); color: var(--ink-soft); }
+  .l-next { margin: 0 0 clamp(32px, 5vw, 56px); }
+  .l-next .btn { display: inline-flex; align-items: center; min-height: 44px; text-align: left; line-height: 1.35; color: #160f05; background: var(--accent); border: 0; border-radius: 999px; padding: .95rem 1.6rem; text-decoration: none; }
+  .l-next .btn:hover { background: #f3d4a2; }
+  .l-next .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .deeper { padding: 0 0 clamp(28px, 4vw, 56px); }
+  .deeper h2 { font: 300 clamp(1.9rem, 4vw, 2.8rem)/1.1 var(--r-serif, Georgia, serif); letter-spacing: -.02em; margin: 0 0 .6rem; }
+  .deeper .aside { max-width: 36rem; margin: 0 0 1rem; }
+  .deeper-fold { border-top: 1px solid var(--rule, rgba(236,231,220,.18)); scroll-margin-top: calc(var(--header-h) + .5rem); }
+  .deeper-fold:last-of-type { border-bottom: 1px solid var(--rule, rgba(236,231,220,.18)); }
+  .deeper-fold > summary { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) auto auto; gap: .3rem 2rem; align-items: baseline; padding: 1.1rem 0; min-height: 44px; cursor: pointer; list-style: none; color: inherit; border-bottom: 0; }
+  .deeper-fold > summary::-webkit-details-marker { display: none; }
+  .deeper-fold > summary::after { content: '+'; grid-column: 4; grid-row: 1; justify-self: end; color: var(--accent, #ffb347); }
+  .deeper-fold[open] > summary::after { content: '\2212'; }
+  .deeper-name { font: italic 300 clamp(1.4rem, 2.6vw, 1.9rem)/1.1 var(--r-serif, Georgia, serif); color: var(--ink); }
+  .deeper-for { font: 300 1.05rem/1.4 var(--r-serif, Georgia, serif); color: var(--ink-soft); }
+  @media (max-width: 760px) { .deeper-fold > summary { grid-template-columns: minmax(0, 1fr) auto; padding: .8rem 0; } .deeper-for { grid-column: 1; } .deeper-fold > summary .label { display: none; } .deeper-fold > summary::after { grid-column: 2; grid-row: 1; } }
 
   /* the back of the lesson: three short columns, like the end matter of a book */
   .back { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 3.5rem; margin-top: 1rem; padding-top: 1.4rem; }
@@ -310,7 +310,6 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
     .op-pic { order: -1; margin: calc(-1 * clamp(48px, 8vw, 104px) + 8px) calc(-1 * var(--gutter)) 0; }
     .op-frame { aspect-ratio: 16 / 9; border-radius: 0; }
     .op-pic figcaption { padding: 0 var(--gutter); }
-    .next-up { grid-template-columns: minmax(0, 1fr); padding: 1.1rem; }
     .back { grid-template-columns: minmax(0, 1fr); }
   }
   .depths { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; margin-top: 1.8rem; font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; }
