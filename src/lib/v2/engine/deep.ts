@@ -29,6 +29,7 @@ type N3 = ReturnType<typeof vec3>;
 type N1 = ReturnType<typeof float>;
 const attr4 = (a: Float32Array) => instancedBufferAttribute(new THREE.InstancedBufferAttribute(a, 4)) as unknown as N4;
 const attr3 = (a: Float32Array) => instancedBufferAttribute(new THREE.InstancedBufferAttribute(a, 3)) as unknown as N3;
+const attr1 = (a: Float32Array) => instancedBufferAttribute(new THREE.InstancedBufferAttribute(a, 1)) as unknown as N1;
 const vary = (n: unknown) => varying(n as never) as unknown as N1;
 const u1 = (v: number) => uniform(v) as unknown as N1 & { value: number };
 const LY = 9.4607304725808e15;
@@ -56,15 +57,19 @@ export function radecToEngine(ra: number, dec: number): V3 {
   return [x, -y * Math.sin(EPS) + z * Math.cos(EPS), -(y * Math.cos(EPS) + z * Math.sin(EPS))];
 }
 
-/** Galaxy clusters to name in the cosmic web. Positions from NED; distances from redshift, as the SDSS galaxies. */
-const CLUSTERS: { name: string; ra: number; dec: number; cz: number }[] = [
+/**
+ * Galaxy clusters to name in the cosmic web. Positions from NED; distances from redshift, as the SDSS galaxies.
+ * `seen`: the survey caught enough of its galaxies for the cluster itself to show. The rest are measured places with few or
+ * none of their own galaxies here, so their names are quieter.
+ */
+const CLUSTERS: { name: string; ra: number; dec: number; cz: number; seen?: boolean }[] = [
   { name: 'Virgo Cluster', ra: 187.7, dec: 12.39, cz: 1100 },
   { name: 'Fornax Cluster', ra: 54.62, dec: -35.45, cz: 1379 },
   { name: 'Centaurus Cluster', ra: 192.2, dec: -41.31, cz: 3418 },
   { name: 'Hydra Cluster', ra: 159.17, dec: -27.53, cz: 3777 },
   { name: 'Norma Cluster, in the Great Attractor', ra: 243.59, dec: -60.91, cz: 4871 },
   { name: 'Perseus Cluster', ra: 49.95, dec: 41.51, cz: 5366 },
-  { name: 'Coma Cluster', ra: 194.95, dec: 27.98, cz: 6925 },
+  { name: 'Coma Cluster', ra: 194.95, dec: 27.98, cz: 6925, seen: true },
   { name: 'Shapley Supercluster', ra: 201.98, dec: -31.5, cz: 14500 },
 ];
 
@@ -526,21 +531,71 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
 
   // ---- the Sloan Digital Sky Survey (DR18): forty thousand galaxies in the part of the sky it mapped, each a point of light
   const webGain = u1(0);
-  ready.push(later('/data/deep/sdss.bin').then((r) => r.arrayBuffer()).then((buf) => {
+  // with each comes how crowded its neighbourhood is, worked out from the same positions (scripts/data/build-sdss-crowd.py)
+  const bytes = (u: string) => later(u).then((r) => { if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.arrayBuffer(); });
+  // without it the galaxies are still drawn, all alike, a little brighter than average so they show on a phone, and none with a glow
+  const crowding = bytes('/data/deep/sdss-crowd.bin').catch((e) => { console.warn('the galaxies are drawn without their crowding', e); return null; });
+  ready.push(Promise.all([bytes('/data/deep/sdss.bin'), crowding]).then(([buf, near]) => {
     const f = new Float32Array(buf);
     const n = f.length / 4;
-    const mat = new THREE.PointsNodeMaterial({ transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: false });
-    const P = attr4(f);
-    const rel = P.xyz.sub(camPc);
-    const d = max(length(rel), float(1));
-    mat.positionNode = rel.div(d).mul(FAR);
-    // brighter galaxies a little brighter, but every one visible, so the web shows; dimmer far off
-    const L = clamp(exp2(P.w.add(21).mul(-0.4 * 3.321928)).pow(0.3), 0.35, 1.6);
-    const a = vary(L.mul(clamp(float(4e8).div(d), 0.3, 1)).mul(0.3).mul(webGain));
-    mat.sizeNode = float(2.3).mul(pxr);
-    mat.colorNode = vec4(vec3(1, 0.86, 0.72).mul(a).mul(fall), 1);
-    points(n, mat, -12, webGain);
+    const known = near?.byteLength === n;
+    const crowd = known ? Float32Array.from(new Uint8Array(near!), (v) => v / 32) : new Float32Array(n).fill(2); // 1 is the average for that far from us
+    const material = () => new THREE.PointsNodeMaterial({ transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: false });
+    {
+      const mat = material();
+      const P = attr4(f), K = attr1(crowd);
+      const rel = P.xyz.sub(camPc);
+      const d = max(length(rel), float(1));
+      mat.positionNode = rel.div(d).mul(FAR);
+      // brighter galaxies a little brighter, and those in clusters and threads brighter than those on their own, but every one
+      // visible, so the web shows; dimmer far off
+      const L = clamp(exp2(P.w.add(21).mul(-0.4 * 3.321928)).pow(0.3), 0.35, 1.6);
+      const near = clamp(float(1.7e8).div(d), 0.22, 1.5);
+      // how finely the view is drawn: 1 on a desktop window, about a half on a phone, where the same galaxies share a quarter of the room.
+      // There the ones on their own are drawn smaller and dimmer still, or they close up into an even grain and hide the threads
+      const fine = clamp(pxPerRad.sub(450).div(400), 0, 1);
+      const alone = float(1).sub(smoothstep(0.4, 2, K)).mul(float(1).sub(fine));
+      const a = vary(L.mul(near).mul(float(0.16).add(min(K, float(5)).pow(0.85).mul(0.62))).mul(float(1).sub(alone.mul(0.72))).mul(webGain));
+      // in the page's own pixels, not the screen's: on a phone, with two or three to the page's one, a point
+      // measured in the screen's was half as wide and all but vanished
+      mat.sizeNode = float(2.2).add(near.mul(0.7)).mul(float(1).sub(alone.mul(0.45)));
+      mat.colorNode = vec4(vec3(1, 0.88, 0.76).mul(a).mul(fall), 1);
+      points(n, mat, -12, webGain);
+    }
+    if (known) {
+      // a faint glow round the galaxies in crowded places, about five million parsecs across at its real size, so that
+      // where many lie together their glows add up and the clusters and threads stand out. It is a way of drawing them, not something seen
+      // (fewer of them on a phone, whose graphics chip feels each one)
+      const small = o.particles <= 70_000;
+      const close = [...crowd.keys()].filter((i) => crowd[i] > (small ? 2 : 1.4));
+      const g = new Float32Array(close.length * 4);
+      close.forEach((i, k) => { g[k * 4] = f[i * 4]; g[k * 4 + 1] = f[i * 4 + 1]; g[k * 4 + 2] = f[i * 4 + 2]; g[k * 4 + 3] = crowd[i]; });
+      const mat = material();
+      const P = attr4(g);
+      const rel = P.xyz.sub(camPc);
+      const d = max(length(rel), float(1));
+      mat.positionNode = rel.div(d).mul(FAR);
+      const px = float(5e6).div(d).mul(pxPerRad);
+      const s = clamp(px, 6, 18);
+      // shares its light out once it is as small as it gets, and fades before the camera is inside it
+      const k = min(px.div(s), float(1));
+      const a = vary(min(P.w, float(4)).mul(0.021).mul(k.mul(k)).mul(smoothstep(6e6, 2.5e7, d)).mul(webGain));
+      mat.sizeNode = s;
+      mat.colorNode = vec4(vec3(1, 0.8, 0.62).mul(a).mul(softFall), 1);
+      points(close.length, mat, -12, webGain);
+    }
   }));
+
+  // ---- home, from so far off that our galaxy and its neighbours are one speck together
+  const homeGain = u1(0);
+  {
+    const mat = new THREE.PointsNodeMaterial({ transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: false });
+    const rel = attr4(new Float32Array([0, 0, 0, 1])).xyz.sub(camPc);
+    mat.positionNode = rel.div(max(length(rel), float(1))).mul(FAR);
+    mat.sizeNode = float(9);
+    mat.colorNode = vec4(vec3(0.86, 0.92, 1).mul(homeGain).mul(fall), 1);
+    points(1, mat, -11, homeGain);
+  }
 
   // ---- the oldest light: a sphere round the Sun, 46 billion light years out (scaled to fit the layer)
   const cmbGain = u1(0);
@@ -637,8 +692,8 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     return false;
   };
   /** is this strip of the screen free of the names already placed, the lines to them, and the page's own panels? */
-  const free = (bx: number, y: number, w: number) => {
-    for (const r of placed) if (bx < r[0] + r[2] + 4 && bx + w + 4 > r[0] && Math.abs(y - r[1]) < 17) return false;
+  const free = (bx: number, y: number, w: number, gap = 17) => {
+    for (const r of placed) if (bx < r[0] + r[2] + 4 && bx + w + 4 > r[0] && Math.abs(y - r[1]) < gap) return false;
     // nor across a line already drawn from a world to its name
     for (const l of lines) if (crosses(l, bx, y, w)) return false;
     for (const r of avoid) if (bx < r.right && bx + w > r.left && y + 8 > r.top && y - 8 < r.bottom) return false;
@@ -681,7 +736,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     if (bx < 6 || ((fig || set) && bx + w > limit)) return false;
     if (y < (set ? 70 : 128) || (set && y > view.heightPx - 20)) return false; // nothing is named under the header or the scale strip
     // the earlier (more important) one wins, and all keep clear of the panels and captions drawn over the view
-    if (!free(bx, y, w)) return false;
+    if (!free(bx, y, w, kind === 'cluster' ? 28 : 17)) return false;
     // a line from a world to its name must not run through a name already placed
     const line: [number, number, number, number] | null = set && !fixed ? [at[0], at[1], flip ? x + 2 : x + 6, y] : null;
     if (line && (placed.some((r) => crosses(line, r[0], r[1], r[2])) || overPanel(line))) return false;
@@ -697,19 +752,23 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     el.style.cursor = go ? 'pointer' : '';
     el.style.padding = fig ? (go ? '7px 8px' : '0') : flip ? (go ? '7px 12px 7px 8px' : '0 12px 0 0') : (go ? '7px 8px 7px 12px' : '0 0 0 12px');
     el.style.display = '';
+    const ink = fig ? 'rgba(160,185,215,.7)' : kind === 'cluster' || kind === 'group' ? 'rgba(244,240,231,.96)' : 'rgba(236,231,220,.72)';
     const sig = `${kind}|${flip ? 1 : 0}|${set || nudge ? 1 : 0}`;
     if (el.dataset.sig !== sig) {
       // a constellation is an area, not a point: no ring, and a cooler, spaced-out name
       el.style.backgroundImage = fig ? 'none' : flip ? ringBgR : ringBg;
       el.style.backgroundSize = set || nudge ? '0 0' : '';
-      el.style.color = fig ? 'rgba(160,185,215,.7)' : 'rgba(236,231,220,.72)';
+      // names among the survey's galaxies lie over bright threads: fuller ink and a darker edge, so they still read
+      const web = kind === 'cluster' || kind === 'group';
+      el.style.color = ink;
+      el.style.textShadow = web ? '0 0 2px #000,0 0 3px #000,0 0 5px #000,0 0 8px #000,0 0 12px #000,0 0 12px #000' : '0 0 3px #000,0 0 6px #000';
       el.style.letterSpacing = fig ? '.22em' : '.08em';
       el.style.textTransform = fig ? 'uppercase' : 'none';
       el.dataset.sig = sig;
     }
     // the one being flown to is amber, the single accent
     if (hot) { el.style.color = '#f1c98e'; el.dataset.hot = '1'; }
-    else if (el.dataset.hot) { el.style.color = fig ? 'rgba(160,185,215,.7)' : 'rgba(236,231,220,.72)'; delete el.dataset.hot; }
+    else if (el.dataset.hot) { el.style.color = ink; delete el.dataset.hot; }
     shown++;
     return true;
   }
@@ -771,12 +830,16 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     const AUpc = 1 / 206_264.806;
     // the Sun becomes a star between 1,000 and 3,000 au
     sunGain.value = smooth(1000 * AUpc, 3000 * AUpc, dS);
-    kuiperGain.value = smooth(6 / 206_264.806, 25 / 206_264.806, dS) * (1 - smooth(1500 / 206_264.806, 6000 / 206_264.806, dS));
+    kuiperGain.value = smooth(6 / 206_264.806, 25 / 206_264.806, dS) * (1 - smooth(600 / 206_264.806, 1800 / 206_264.806, dS)); // gone before it closes up into a grey ring round the Sun
     oortGain.value = smooth(300 / 206_264.806, 3000 / 206_264.806, dS) * (1 - smooth(1.5, 6, dS));
     // the model of our galaxy, and the Local Group, take over from the painted Milky Way between 300 pc and 3 kpc out
     const out = smooth(300, 3000, dS);
-    galGain.value = out;
-    lgGain.value = out;
+    // and are put away again where the whole Local Group is no more than a pixel or two: a hundred thousand points were being worked out
+    // each frame for one speck. A single point stands for it from there
+    const speck = smooth(4e7, 1e8, dS);
+    galGain.value = out * (1 - speck);
+    lgGain.value = out * (1 - speck);
+    homeGain.value = speck * (1 - smooth(3e9, 8e9, dS));
     // the galaxy survey comes in once the Local Group is behind you
     webGain.value = smooth(1.5e6, 6e6, dS);
     // the oldest light shows only from far outside everything else
@@ -859,7 +922,11 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
       if (mid) tag('The Local Group', rel(mid), smooth(6e6, 1.5e7, dS) * (1 - smooth(4e8, 1.5e9, dS)), view, 'group', 'local-group');
     }
     const webOn = smooth(8e6, 3e7, dS) * (1 - smooth(3e9, 8e9, dS));
-    if (webOn > 0.01) for (const k of CLUSTERS) tag(k.name, rel(scale(radecToEngine(k.ra, k.dec), (k.cz / 70) * 1e6)), webOn, view, 'cluster', 'cosmic-web');
+    if (webOn > 0.01) for (const k of CLUSTERS) {
+      const to = rel(scale(radecToEngine(k.ra, k.dec), (k.cz / 70) * 1e6));
+      // beside its own place, or a little above or below on a thin line when another name is too near
+      for (const off of [undefined, [18, -22], [18, 22], [-18, -22], [-18, 22]] as ([number, number] | undefined)[]) if (tag(k.name, to, webOn * (k.seen ? 1 : 0.8), view, 'cluster', 'cosmic-web', false, off)) break;
+    }
     // named at the sphere's top edge as you see it
     const up = new THREE.Vector3(0, 1, 0).applyQuaternion(view.quaternion);
     const toSun = norm(scale(c, -1));
