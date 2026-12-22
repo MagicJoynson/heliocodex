@@ -5,6 +5,19 @@ sources:
   - { label: "NASA, The dawn of a new era for Supernova 1987A", url: "https://science.nasa.gov/missions/hubble/the-dawn-of-a-new-era-for-supernova-1987a/" }
   - { label: "ESA/Hubble, Hubble revisits an old friend (SN 1987A)", url: "https://esahubble.org/images/potw1142a/" }
   - { label: "Panagia 2004, SN 1987A: the unusual explosion of a normal Type II supernova", url: "https://arxiv.org/abs/astro-ph/0410275" }
+questions:
+  - kind: recall
+    q: "What are the two ways to make a supernova?"
+    a: "A heavy star’s core falls in, or a white dwarf with a partner gets too heavy."
+    why: "The first needs a star of more than about eight Suns, and the second a white dwarf nearing 1.4 Suns."
+  - kind: apply
+    q: "A white dwarf is taking gas from a close partner. What happens when it nears 1.4 Suns?"
+    a: "The whole star catches light at once and is blown apart."
+    why: "No white dwarf can be heavier than 1.4 Suns."
+  - kind: mistake
+    q: "Does a supernova scatter nothing useful?"
+    a: "No. It throws out the oxygen, silicon and iron the star made, which go into new stars and planets."
+    why: "The iron in your blood was made inside a star and scattered by such an explosion."
 ---
 Most stars fade out quietly. A few end in the biggest explosion there is. It is called a supernova, and for a few weeks that one star can outshine the whole galaxy it lives in.
 

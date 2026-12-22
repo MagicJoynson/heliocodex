@@ -9,6 +9,19 @@ sources:
   - { label: "NASA, where the Voyagers are now", url: "https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/" }
   - { label: "NASA, Multiple star systems", url: "https://science.nasa.gov/universe/stars/multiple-star-systems/" }
 lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "How are the distances to nearby stars known?"
+    a: "By parallax, the small shift against the distant stars as the Earth goes round the Sun."
+    why: "The shift gives the distance directly, with no guesswork about the star itself."
+  - kind: apply
+    q: "Sirius is the brightest star in the night sky. Is that mostly because it is powerful or because it is near?"
+    a: "Mostly because it is near."
+    why: "It is 8.6 light years away and gives out about 23 times the Sun’s visible light, while Rigel gives out far more but is much further."
+  - kind: mistake
+    q: "Does the column of visible light give the whole power of a red dwarf?"
+    a: "No. Cool stars also give out infrared, which the column leaves out."
+    why: "The column counts visible light only."
 ---
 The space round the Sun is the one part of the galaxy where we can count nearly every star, including the faint ones. That makes it the fairest sample we have of what stars are really like.
 

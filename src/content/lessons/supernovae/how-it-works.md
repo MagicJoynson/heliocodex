@@ -9,6 +9,19 @@ sources:
   - { label: "NASA, Webb's new look at the exploded star Cassiopeia A", url: "https://science.nasa.gov/missions/webb/nasas-webb-stuns-with-new-high-definition-look-at-exploded-star/" }
   - { label: "ESA/Hubble, Cassiopeia A", url: "https://esahubble.org/images/heic0609a/" }
 lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "What was surprising about the star that blew up in 1987?"
+    a: "It was a blue supergiant, where theory had expected a red supergiant."
+    why: "It was about 20 times as heavy as the Sun and already in the catalogues."
+  - kind: apply
+    q: "A Type Ia supernova looks faint. What does that tell you about it?"
+    a: "It is far away."
+    why: "Such white dwarfs blow up at nearly the same mass and brightness, so how faint tells how far."
+  - kind: mistake
+    q: "Are the two types named for what causes them?"
+    a: "No. They were told apart by looking at the light, for hydrogen lines, not by cause."
+    why: "Type Ia spectra show no hydrogen lines and Type II spectra do, and that usually matches the causes."
 ---
 A supernova is not one thing. Two quite different stars can end this way, and astronomers tell them apart by spreading the light into a spectrum and looking for hydrogen.
 

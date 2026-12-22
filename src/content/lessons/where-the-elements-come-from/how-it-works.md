@@ -6,6 +6,19 @@ sources:
   - { label: "ESO, Telescopes observe first light from a gravitational wave source", url: "https://www.eso.org/public/news/eso1733/" }
   - { label: "ESA/Hubble, Hubble observes first kilonova", url: "https://esahubble.org/images/heic1717a/" }
 lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "What single number fixes an element?"
+    a: "The number of protons in the middle of its atoms."
+    why: "Hydrogen has 1, helium 2, carbon 6, oxygen 8, iron 26 and gold 79."
+  - kind: apply
+    q: "Which elements need neutron stars crashing together to make them?"
+    a: "The heaviest, such as gold, platinum and uranium."
+    why: "There are so many loose neutrons in such a crash that a nucleus can soak up a great many in seconds."
+  - kind: mistake
+    q: "Does a heavy star carry on fusing past iron to get more energy?"
+    a: "No. Fusing iron gives nothing back."
+    why: "Iron has the most tightly bound nucleus of all, so the core has no fuel left and collapses."
 ---
 An element is fixed by one number: how many protons are in the middle of its atoms. Hydrogen has 1, helium 2, carbon 6, oxygen 8, iron 26, gold 79. To make a new element you have to change that number, and that takes the heat and pressure of a star, or something more violent.
 

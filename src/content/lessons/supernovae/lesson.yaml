@@ -4,6 +4,14 @@ order: 9
 summary: "A supernova is a star blowing up. There are two ways it can happen, and for a few weeks one can outshine a whole galaxy."
 scene: "A heavy star's core falling in and the blast that follows, a white dwarf fed by its partner until it explodes, and real photographs of what is left."
 view: { target: milky-way }
+guess:
+  question: "Roughly how often does a supernova go off in a galaxy like ours?"
+  options:
+    - { label: "About once a century" }
+    - { label: "About once a year" }
+    - { label: "About once a million years" }
+  answer: 0
+  reveal: "About once a century. The last two seen in our own galaxy were in 1572 and 1604."
 terms: [supernova, white-dwarf, chandrasekhar-limit, neutron-star, neutrino, nebula, black-hole]
 needs: [how-stars-live-and-die]
 next: [neutron-stars-and-pulsars, the-distance-ladder]

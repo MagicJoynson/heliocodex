@@ -5,6 +5,19 @@ sources:
   - { label: "NASA, Messier 13", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-13/" }
   - { label: "NASA Imagine the Universe, White dwarfs", url: "https://imagine.gsfc.nasa.gov/science/objects/dwarfs1.html" }
 lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "Why does a globular cluster look redder than an open one?"
+    a: "Its stars are old, and the hot blue ones have burnt out long ago."
+    why: "Old stars are mostly reddish."
+  - kind: apply
+    q: "You look for a cluster whose stars are still hidden in their birth cloud. What kind of light must you use?"
+    a: "Infrared."
+    why: "Dust hides embedded clusters from ordinary telescopes, but infrared passes through it."
+  - kind: mistake
+    q: "Is every star in a cluster the same age?"
+    a: "Not always. Hubble found clusters that hold several generations of stars."
+    why: "How a cluster comes to make stars more than once is still being studied."
 ---
 A star cluster is a group of stars that formed from the same cloud and are held together by their own gravity. A cluster can have as few as ten stars or as many as millions.
 

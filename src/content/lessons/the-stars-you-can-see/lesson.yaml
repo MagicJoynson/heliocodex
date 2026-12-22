@@ -4,6 +4,14 @@ order: 5
 summary: "A few thousand stars are bright enough to see by eye. All are in our galaxy, most lie within 1,000 light years, and their patterns are only patterns."
 scene: "The view pulls back from the Sun until the stars of the night sky hang round it as a small cloud, the familiar patterns coming apart as the angle changes."
 view: { target: night-sky }
+guess:
+  question: "Roughly how many of the stars you can see by eye lie within 1,000 light years?"
+  options:
+    - { label: "About one in ten" }
+    - { label: "About half" }
+    - { label: "About nine in ten" }
+  answer: 2
+  reveal: "About nine in ten. Every star you can see by eye is in our own part of the Milky Way, a galaxy 100,000 light years across."
 terms: [star, constellation, apparent-magnitude, absolute-magnitude, luminosity, light-year, milky-way]
 needs: [what-a-star-is, the-nearest-stars]
 next: [double-and-multiple-stars, the-milky-way]

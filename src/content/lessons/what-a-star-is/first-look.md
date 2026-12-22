@@ -5,6 +5,19 @@ sources:
   - { label: "NASA, Types of stars", url: "https://science.nasa.gov/universe/stars/types/" }
   - { label: "NASA NSSDC Sun fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
   - { label: "ESA, Gaia factsheet", url: "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Gaia_factsheet" }
+questions:
+  - kind: recall
+    q: "What is the one difference between a star and a planet?"
+    a: "A star makes its own light by fusion, and a planet shines by borrowed light."
+    why: "The middle of a star is squeezed to millions of degrees, where atoms join."
+  - kind: apply
+    q: "Two stars begin with different amounts of gas, one ten times the Sun’s mass. Which burns out sooner?"
+    a: "The heavier one, in about 30 million years."
+    why: "A heavy star is hotter, much brighter and shorter lived than a light one."
+  - kind: mistake
+    q: "Is the Sun an oddity because it is on its own?"
+    a: "No. About half of the stars like the Sun have a partner, but many are single."
+    why: "The Sun being alone is not unusual enough to call it an oddity."
 ---
 Every star in the night sky is a sun. Ours looks different only because it is close.
 

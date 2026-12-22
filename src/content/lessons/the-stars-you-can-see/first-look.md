@@ -2,6 +2,19 @@
 sources:
   - { label: "HYG star database v4.4, David Nash", url: "https://codeberg.org/astronexus/hyg" }
   - { label: "NASA Space Place, What are constellations?", url: "https://spaceplace.nasa.gov/constellations/en/" }
+questions:
+  - kind: recall
+    q: "How far away is Sirius, the brightest star in the night sky?"
+    a: "Under 9 light years."
+    why: "Deneb, another bright star, is at least 1,400 light years away, so the stars you see are at very different distances."
+  - kind: apply
+    q: "Orion’s Belt looks like a neat row of three stars. If you could move across the galaxy, what would happen to the row?"
+    a: "It would fall apart."
+    why: "The middle star is given as nearly three times further away than the other two."
+  - kind: mistake
+    q: "Are the stars in a constellation usually a real group?"
+    a: "No. The patterns are mostly chance lines of sight."
+    why: "Now and then a group is real, as with the Pleiades, which were born together and travel together."
 ---
 On a dark night the sky looks like a dome with the stars painted on it, all the same distance away. They are not. Some are close and some are hundreds of times further off.
 

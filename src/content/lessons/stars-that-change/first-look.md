@@ -5,6 +5,19 @@ sources:
   - { label: "Society for Popular Astronomy, Guide to Algol (Beta Persei)", url: "https://www.popastro.com/variablestar/reference/guides/guide-to-algol-beta-persei/" }
   - { label: "ESO, Telescope sees surface of dim Betelgeuse", url: "https://www.eso.org/public/news/eso2003/" }
   - { label: "ESO, Mystery of Betelgeuse’s dip in brightness solved", url: "https://www.eso.org/public/news/eso2109/" }
+questions:
+  - kind: recall
+    q: "How long does Delta Cephei take over each breath?"
+    a: "5.366 days."
+    why: "Its swelling and shrinking make it grow brighter and fainter."
+  - kind: apply
+    q: "A breathing star in a faraway galaxy keeps very good time. What can astronomers use it for?"
+    a: "To measure the distance to that galaxy."
+    why: "The breathing kind keep such good time that they work as markers of distance."
+  - kind: mistake
+    q: "Does the Sun’s light change as much as these stars’?"
+    a: "No. It changes by only about one part in a thousand."
+    why: "We are lucky that the Sun is so steady."
 ---
 The stars look as if they never change. Most of them hardly do. But some grow brighter and fainter, and a few do it so plainly that you can follow it with nothing but your eyes. Astronomers call them variable stars.
 

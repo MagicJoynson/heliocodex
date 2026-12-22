@@ -4,6 +4,14 @@ order: 10
 summary: "The first minutes of the universe made hydrogen and helium. Almost every other kind of atom, in the Earth and in you, was made by a star."
 scene: "The first minutes leaving only hydrogen and helium, nuclei joining inside a star, real photographs of the ways stars hand their atoms back, and a chart of where each element was made."
 view: { target: milky-way }
+guess:
+  question: "Where was most of the gold on the Earth probably made?"
+  options:
+    - { label: "In the Sun" }
+    - { label: "Where neutron stars crashed together" }
+    - { label: "In a supernova of a heavy star" }
+  answer: 1
+  reveal: "Where neutron stars crashed together. The 2017 crash showed signs of freshly made heavy atoms, and the fast route is the only way to make the heaviest elements."
 terms: [nuclear-fusion, hydrogen, helium, big-bang-nucleosynthesis, planetary-nebula, supernova, neutron-star, gravitational-wave]
 needs: [how-stars-live-and-die]
 next: [supernovae, the-first-minutes]

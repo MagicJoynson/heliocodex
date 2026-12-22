@@ -4,6 +4,19 @@ sources:
   - { label: "Yale Bright Star Catalogue, via NASA HEASARC", url: "https://heasarc.gsfc.nasa.gov/w3browse/star-catalog/bsc5p.html" }
   - { label: "NASA Space Place, What are constellations?", url: "https://spaceplace.nasa.gov/constellations/en/" }
 lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "How many of the 4,940 stars to magnitude 6 lie within 1,000 light years?"
+    a: "4,463, nine in ten."
+    why: "Half of them lie within about 350 light years."
+  - kind: apply
+    q: "Canopus looks only a little fainter than Sirius from more than thirty times further off. What does that say about Canopus?"
+    a: "It gives out hundreds of times more light."
+    why: "Light spreads out with the square of the distance, so a far star that looks as bright must be far more powerful."
+  - kind: mistake
+    q: "Is the sample of stars you can see typical of stars in general?"
+    a: "No. The night sky picks out the powerful stars and misses the small dim ones."
+    why: "The typical star is a small red dwarf, too dim to see even from next door."
 ---
 What the eye can see is a sample of the galaxy, but a very unfair one. This level looks at how many stars there are to see, how far away they are, and why the sample is so lopsided.
 
