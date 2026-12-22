@@ -23,7 +23,9 @@ It is named after the small Belgian telescope in Chile that found its first plan
 
 **The planets.** All seven transit the star, so their sizes are measured from how much light each blocks. They are lettered b to h, outwards.
 
-| Planet | Year (Earth days) | Distance from star (million km) | Width (Earth = 1) | Starlight received (Earth = 1) |
+Years are in Earth days. Width and starlight received are compared with Earth’s (Earth = 1).
+
+| Planet | Year, days | Distance<span class="vh"> from the star</span>, million km | Width<span class="vh">, Earth = 1</span> | Starlight<span class="vh"> received, Earth = 1</span> |
 |---|---|---|---|---|
 | b | 1.5 | 1.7 | 1.12 | 4.2 |
 | c | 2.4 | 2.4 | 1.10 | 2.2 |

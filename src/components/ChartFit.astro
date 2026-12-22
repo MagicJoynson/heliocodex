@@ -33,6 +33,43 @@
   const ro = new ResizeObserver(() => { cancelAnimationFrame(pending); pending = requestAnimationFrame(fit); });
   for (const svg of document.querySelectorAll('svg.chart')) ro.observe(svg);
 
+  // Lesson tables: on a phone, one that would still scroll sideways is stacked instead (see reading.css),
+  // so no column is out of sight. Measured unstacked each time the width changes.
+  const stack = (box: HTMLElement) => {
+    const table = box.querySelector('table');
+    if (!table || !box.clientWidth) return;
+    box.classList.remove('stack');
+    box.tabIndex = 0;
+    if (innerWidth > 560 || box.scrollWidth <= box.clientWidth + 1) return;
+    const heads = [...table.querySelectorAll('thead th')].map((th) => th.textContent!.trim());
+    if (!heads.length) return;
+    // the roles keep it a table to a screen reader once the cells are laid out as blocks
+    table.setAttribute('role', 'table');
+    for (const g of table.querySelectorAll('thead, tbody')) g.setAttribute('role', 'rowgroup');
+    for (const h of table.querySelectorAll('thead th')) h.setAttribute('role', 'columnheader');
+    for (const tr of table.querySelectorAll('tr')) tr.setAttribute('role', 'row');
+    for (const tr of table.querySelectorAll('tbody tr')) [...tr.children].forEach((c, i) => {
+      c.setAttribute('role', c.tagName === 'TH' ? 'rowheader' : 'cell');
+      // the first cell heads its block; a name as short as "b" keeps its column name too
+      if (heads[i] && (i || c.textContent!.trim().length < 3)) c.setAttribute('data-label', heads[i]);
+    });
+    box.classList.add('stack');
+    box.removeAttribute('tabindex'); // nothing left to scroll
+  };
+  const widths = new WeakMap<Element, number>();
+  const boxes = new ResizeObserver((entries) => {
+    for (const e of entries) {
+      const w = Math.round(e.contentRect.width);
+      if (widths.get(e.target) !== w) { widths.set(e.target, w); requestAnimationFrame(() => stack(e.target as HTMLElement)); }
+    }
+  });
+  // the lesson pages wrap their tables in a script of their own, so look once every script has run
+  // (the legal pages keep their own tables)
+  addEventListener('DOMContentLoaded', () => { for (const box of document.querySelectorAll<HTMLElement>('.prose .table-scroll')) if (!box.closest('.legal')) boxes.observe(box);
+    // the web fonts are wider than the stand-ins, so measure again once they are in
+    document.fonts.ready.then(() => { for (const box of document.querySelectorAll<HTMLElement>('.prose .table-scroll')) if (!box.closest('.legal')) stack(box); });
+  });
+
   // Atlas plates are drawn on a 1000-unit sheet, so on a phone their words would come out under 6px.
   // The stylesheet keeps each plate at a readable width inside a frame that scrolls sideways; here the
   // frame is made reachable from the keyboard and starts with the middle of the drawing in view.

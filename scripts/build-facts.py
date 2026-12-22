@@ -2,6 +2,9 @@
 """Build src/data/facts.json from the NASA NSSDC planetary fact sheets and
 the JPL approximate Keplerian elements (SSD).
 
+Moon counts are not taken from the fact sheets, which are behind: they are counted from
+src/data/bodies/moons.json, the list every page uses (see src/data/moon-counts.ts).
+
 Usage: python3 scripts/build-facts.py
 Sources are fetched live; output is committed so the site build needs no network.
 """
@@ -118,6 +121,10 @@ def main():
     for p in PLANETS:
         facts[p] = parse_fact(p)
         print(p, len(facts[p]), "fields", file=sys.stderr)
+    with open("src/data/bodies/moons.json") as f:
+        moons = json.load(f)["moons"]
+    for p in PLANETS:
+        facts[p]["moons"] = float(sum(1 for m in moons if m["parent"] == p))
     elements = parse_elements()
     data = {
         "_sources": {

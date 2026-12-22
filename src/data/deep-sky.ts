@@ -162,7 +162,7 @@ export const DEEP_SKY: DeepSky[] = [
     also: 'M42 Messier 42 NGC 1976 great nebula Trapezium',
     cells: [
       { key: 'distance', value: 'About 1,300', unit: 'light years', note: 'The Orion Nebula Cluster is 388 ± 5 parsecs away, about 1,265 light years (Kounkel and others 2017, from radio positions measured over about two years). Older sources, including the 2006 Hubble release, say 1,500.' },
-      { key: 'size', value: 'About 11', unit: 'light years in the Hubble picture', note: 'The mosaic covers 30 arcminutes of sky, which is about 11 light years at this distance. The cloud itself reaches further.' },
+      { key: 'size', value: 'About 11', unit: 'light years', note: 'Across the Hubble picture. The mosaic covers 30 arcminutes of sky, which is about 11 light years at this distance. The cloud itself reaches further.' },
       { key: 'type', value: 'Emission nebula', note: 'Gas lit up by the ultraviolet light of young, hot stars inside it.' },
       { key: 'seen', value: 'Unaided eye', note: 'As a fuzzy patch in Orion’s sword, below the three stars of the belt. Binoculars show it clearly.' },
     ],
@@ -172,6 +172,25 @@ export const DEEP_SKY: DeepSky[] = [
         paras: [
           'The Orion Nebula is a stellar nursery: a cloud of gas and dust in which stars are forming now. More than 3,000 stars of different sizes show in the Hubble mosaic, most of them newly made.',
           'The brightest region at its centre is home to four heavy stars called the Trapezium, after the shape they make. Their light makes the surrounding gas glow. Near them are young stars still ringed by discs of material, the discs planets may form in, which are too small to see in the picture.',
+        ],
+      },
+      {
+        title: 'What you are looking at',
+        paras: [
+          'The Hubble mosaic is put together from 520 exposures and holds over a billion pixels. In the colours chosen for it, orange is hydrogen, green is oxygen, and red is sulphur together with infrared light.',
+        ],
+      },
+      {
+        title: 'What the Trapezium is doing',
+        paras: [
+          'Ultraviolet light from the four Trapezium stars is carving a hollow out of the nebula. NASA says it is also holding back the growth of hundreds of smaller stars nearby.',
+          'NASA says the stars of the Trapezium were all born together. In one of Hubble’s close-ups a dark disc of material is seen edge on and hides the young star inside it, though light escaping above and below the disc shows the star is there. Our own Solar System probably formed from a disc like this one, about 4.6 billion years ago.',
+        ],
+      },
+      {
+        title: 'How to see it',
+        paras: [
+          'Its apparent magnitude is 4.0, so it can be seen without a telescope from a dark site. NASA says January is the best month to look for it.',
         ],
       },
     ],

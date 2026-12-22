@@ -5,7 +5,7 @@
  */
 export interface StarStory { paras: string[]; sources: [label: string, url: string][] }
 
-const IAU: [string, string] = ['IAU Working Group on Star Names: official star names', 'https://www.pas.rochester.edu/~emamajek/WGSN/IAU-CSN.txt'];
+const IAU: [string, string] = ['IAU Working Group on Star Names: official star names', 'https://exopla.net/star-names/modern-iau-star-names/'];
 
 export const STAR_STORIES: Record<string, StarStory> = {
   sirius: {
