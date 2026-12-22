@@ -83,8 +83,6 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
     <div class="print-figs" data-print-figs hidden></div>
 
     <div class="reading l-rest">
-      {predict && <Evidence data={predict} />}
-
       {questionsFor(lesson, first) && <Questions questions={questionsFor(lesson, first)!} id={`${lesson.id}/first-look`} />}
 
       {nextLesson && (
@@ -112,6 +110,7 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
       <details class="about-lesson">
         <summary>About this lesson</summary>
         <div class="about-in">
+      {predict && <Evidence data={predict} />}
       <section class="row">
         <div class="hang"><h2>Words used here</h2></div>
         <dl class="words">
