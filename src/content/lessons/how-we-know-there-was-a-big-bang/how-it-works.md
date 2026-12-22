@@ -8,6 +8,19 @@ sources:
   - { label: "The Nobel Prize in Physics 1978", url: "https://www.nobelprize.org/prizes/physics/1978/summary/" }
   - { label: "NASA, COBE", url: "https://science.nasa.gov/mission/cobe/" }
 lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "Who found the oldest light, and how?"
+    a: "Arno Penzias and Robert Wilson, by accident, in 1964."
+    why: "It had been predicted in the late 1940s."
+  - kind: apply
+    q: "If the universe had no beginning, were infinite and full of stars, what would the night sky look like?"
+    a: "Bright everywhere, since every line of sight would end on a star."
+    why: "The sky is dark at night, which is a fifth clue."
+  - kind: mistake
+    q: "Did the Big Bang happen at one place, like an explosion in empty space?"
+    a: "No. It happened everywhere, because there was no space outside it."
+    why: "Every point in today’s universe was part of it."
 ---
 | The evidence | What was predicted | What was found |
 |---|---|---|

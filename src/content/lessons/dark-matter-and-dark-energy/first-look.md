@@ -2,6 +2,19 @@
 sources:
   - { label: "NASA, Dark matter and dark energy", url: "https://science.nasa.gov/universe/dark-matter-dark-energy/" }
   - { label: "NASA, Dark energy", url: "https://science.nasa.gov/dark-energy/" }
+questions:
+  - kind: recall
+    q: "About how much of the universe is ordinary matter made of atoms?"
+    a: "About a twentieth."
+    why: "Dark matter is about a quarter, and dark energy is more than two thirds."
+  - kind: apply
+    q: "Arcs of distorted galaxies appear round a distant cluster, bent more than the cluster’s visible stars can explain. What does that suggest?"
+    a: "The cluster holds much more mass than we can see, which is dark matter."
+    why: "Mass bends light, so the amount of bending shows the total mass."
+  - kind: mistake
+    q: "Do the names dark matter and dark energy tell us what they are?"
+    a: "No. “Dark” here means unknown, and nobody yet knows what either of them is."
+    why: "The names are labels, not explanations."
 ---
 Here is one of the strangest things science has found. Almost all of the universe is missing.
 

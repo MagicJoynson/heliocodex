@@ -11,6 +11,19 @@ sources:
   - { label: "Di Valentino and others 2021, a review of solutions to the Hubble tension", url: "https://arxiv.org/abs/2103.01183" }
   - { label: "Poulin and others 2019, early dark energy", url: "https://arxiv.org/abs/1811.04083" }
 lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "How big is the gap between the SH0ES value and Planck’s?"
+    a: "5.6 km/s/Mpc, about 8 per cent, and about five times the combined uncertainty."
+    why: "SH0ES gives 73.04 and Planck gives 67.4."
+  - kind: apply
+    q: "A method that relies on the sound horizon gives 68.5. Which camp is it nearer?"
+    a: "The oldest-light camp near 67.4, not the ladder near 73."
+    why: "Methods that lean on the sound horizon give 67 to 69."
+  - kind: mistake
+    q: "Is the Hubble tension just crowding of Cepheids in distant galaxies?"
+    a: "No. Webb measured more than 1,000 Cepheids, found no significant difference, and the gap remains."
+    why: "Crowding was the most often suggested fault."
 ---
 **The Hubble tension.** The expansion rate today can be reached by two routes that share almost nothing, and they give different answers. This level sets out what each route measures, how far apart they are, and what has been tried.
 

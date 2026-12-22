@@ -4,6 +4,14 @@ order: 1
 summary: "Distant galaxies are all moving away from us, and from each other. Run the film backwards and you arrive at a hot, dense beginning 13.8 billion years ago."
 scene: "The map of real galaxies slowly spreading apart, viewed from our galaxy and then from another, with the same result both times."
 view: { target: cmb }
+guess:
+  question: "A galaxy is 100 million light years away. About how fast is it moving away?"
+  options:
+    - { label: "About 21 km/s" }
+    - { label: "About 2,100 km/s" }
+    - { label: "About 210,000 km/s" }
+  answer: 1
+  reveal: "About 2,100 km/s, at the measured rate of about 21 km/s for every million light years."
 terms: [redshift, hubble-constant, big-bang, cosmic-microwave-background, look-back-time, galaxy, light-year]
 needs: [kinds-of-galaxy, reading-starlight]
 next: [the-first-minutes, dark-matter-and-dark-energy]

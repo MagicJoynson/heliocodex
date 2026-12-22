@@ -8,6 +8,19 @@ sources:
   - { label: "Hu, Lecture notes on CMB theory: from nucleosynthesis to recombination (2008): the Saha equation, and Peebles's calculation of how recombination lags", url: "https://arxiv.org/abs/0802.3688" }
   - { label: "NIST, fundamental physical constants", url: "https://physics.nist.gov/cuu/Constants/" }
 lastChecked: 2026-11-13
+questions:
+  - kind: recall
+    q: "What temperature gives the best fit to COBE’s measurement?"
+    a: "2.725 K."
+    why: "Once the temperature is fixed, the height and shape of the whole curve are fixed too."
+  - kind: apply
+    q: "Add up the squared differences of 43 points from the curve and get 45. What does that say about the fit?"
+    a: "It is a good fit, since about 43 is expected from the measuring errors alone."
+    why: "The sky matches a glowing body within its uncertainties."
+  - kind: mistake
+    q: "Would a single largest deviation of two and a half times its uncertainty show the sky is not a glowing body?"
+    a: "No. Among 43 points that is about what chance alone gives somewhere."
+    why: "The brightest point is at 163 GHz."
 ---
 This level takes the most precise measurement of the oldest light, made by the COBE spacecraft, and tests it against Planck's formula for a glowing body. It then counts the particles of light in every cubic centimetre, works out why the fog of the young universe lasted until it had cooled to a few thousand degrees, and checks that the glow cools exactly as space stretches. The sums are done here unless a source is named.
 

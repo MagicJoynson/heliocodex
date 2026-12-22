@@ -10,6 +10,19 @@ sources:
   - { label: "Goodwin, Gribbin and Hendry, The Milky Way is just an average spiral (1997)", url: "https://arxiv.org/abs/astro-ph/9704216" }
   - { label: "NASA Imagine the Universe, The Milky Way (about 100 billion stars)", url: "https://imagine.gsfc.nasa.gov/science/objects/milkyway1.html" }
   - { label: "ESA, Planck and the cosmic microwave background (formed about 380,000 years after the Big Bang)", url: "https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_and_the_cosmic_microwave_background" }
+questions:
+  - kind: recall
+    q: "About how wide is the observable universe?"
+    a: "About 93 billion light years across."
+    why: "The edge is the oldest light, whose source has been carried far off by the stretching of space."
+  - kind: apply
+    q: "Someone in a galaxy far from us works out their own observable universe. How does it compare with ours?"
+    a: "It is the same size but centred on them, so part of it lies outside ours."
+    why: "The Earth is at the centre only because this is where we look from."
+  - kind: mistake
+    q: "Is the observable universe 13.8 billion light years in radius, since that is its age in years?"
+    a: "No. Space stretched while the light travelled, so the edge is now about 46 billion light years away."
+    why: "The place the light set out from was carried further off."
 ---
 Nobody can see the whole universe. Light travels fast, but not infinitely fast, and the universe is 13.8 billion years old. So the only light that has reached us is light that has had time to. Round the Earth there is a great ball of space from which light has arrived. Anything beyond it is out of sight, however good the telescope. That ball is called the observable universe. The limit is set by the speed of light and not by our telescopes. Light from the Sun takes about eight minutes to reach us, light from the Andromeda Galaxy about 2.5 million years, and light from the edge about 13.8 billion.
 

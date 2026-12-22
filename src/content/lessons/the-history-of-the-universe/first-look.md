@@ -8,6 +8,19 @@ sources:
   - { label: "NASA, Sun facts (the Sun formed about 4.6 billion years ago)", url: "https://science.nasa.gov/sun/facts/" }
   - { label: "Dodd and others 2017, Evidence for early life in Earth's oldest hydrothermal vent precipitates", url: "https://www.nature.com/articles/nature21377" }
   - { label: "Renne and others 2013, Time scales of critical events around the Cretaceous-Paleogene boundary", url: "https://doi.org/10.1126/science.1230492" }
+questions:
+  - kind: recall
+    q: "On the one-year calendar of the universe, when does the Sun form?"
+    a: "On 1 September."
+    why: "Two thirds of the year have gone by before there is a Sun."
+  - kind: apply
+    q: "On the calendar one second is 438 years. Roughly how many seconds is the span of all written history, about 5,000 years?"
+    a: "About a dozen seconds."
+    why: "5,000 divided by 438 is a little over eleven, which is why everything in history books fits in the last dozen seconds."
+  - kind: mistake
+    q: "Is the calendar the pace at which the universe really changed, a little each day?"
+    a: "No. A calendar gives every day the same weight, but far more happened in the first second than in any billion years since."
+    why: "The universe did not change at an even pace."
 ---
 The universe is 13.8 billion years old. Nobody can picture a number like that, so here is a trick. Squeeze the whole of it into one calendar year, with the beginning at midnight as 1 January starts and this moment at midnight as 31 December ends. On that scale one day is about 38 million years, and one second is more than four centuries.
 

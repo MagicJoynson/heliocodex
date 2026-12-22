@@ -7,6 +7,19 @@ sources:
   - { label: "NIST, fundamental physical constants (G, the proton's mass)", url: "https://physics.nist.gov/cuu/Constants/" }
 lastChecked: 2026-11-13
 recheck: { what: "Whether the gap between the Hubble constant from the oldest light and from the distance ladder has closed or been explained", by: 2027-11-13 }
+questions:
+  - kind: recall
+    q: "What does the Hubble time 1/H0 give for H0 = 67.4?"
+    a: "About 14.5 billion years."
+    why: "It is the time the galaxies would have taken to reach their present places at their present speeds."
+  - kind: apply
+    q: "A flat universe holds only matter and H0 is 67.4. How old is it?"
+    a: "About 9.7 billion years, two thirds of the Hubble time."
+    why: "That is far less than 13.8 billion because dark energy has sped up the expansion."
+  - kind: mistake
+    q: "Does Newton’s version of the Friedmann equation tell us what k means for the shape of space?"
+    a: "No. It gets the equation right but cannot tell what k means, which needs Einstein’s theory."
+    why: "Friedmann found the same equation in 1922."
 ---
 This level derives the equation that governs the expansion of the whole universe, using nothing more than Newton's gravity and a ball of galaxies. It then puts in the measurements of the Planck spacecraft, and ends with the question cosmology has not yet settled: how fast the universe is expanding now. The sums are done here unless a source is named.
 

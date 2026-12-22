@@ -4,6 +4,14 @@ order: 5
 summary: "Nobody watched the universe begin. Four separate lines of evidence, found in different ways by different people, all point to the same hot, dense start."
 scene: "A drawing of the expansion run backwards, the rule that further galaxies recede faster, the real map of the oldest light, the mix of the first elements, and a real photograph of galaxies seen as they were when the universe was young."
 view: { target: cmb }
+guess:
+  question: "If the universe began hot and dense, what should we still find arriving from every direction?"
+  options:
+    - { label: "A faint microwave glow" }
+    - { label: "Beams of visible light from a single point" }
+    - { label: "Nothing, since the heat is long gone" }
+  answer: 0
+  reveal: "A faint microwave glow. It was predicted in 1948 and found by accident in 1964."
 terms: [big-bang, redshift, hubble-constant, cosmic-microwave-background, big-bang-nucleosynthesis, helium, hydrogen, look-back-time]
 needs: [the-expanding-universe, the-first-minutes]
 next: [the-oldest-light, dark-matter-and-dark-energy]

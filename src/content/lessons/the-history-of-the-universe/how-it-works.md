@@ -5,6 +5,19 @@ sources:
   - { label: "Smithsonian National Museum of Natural History, Homo sapiens", url: "https://humanorigins.si.edu/evidence/human-fossils/species/homo-sapiens" }
   - { label: "Renne and others 2013, Time scales of critical events around the Cretaceous-Paleogene boundary", url: "https://doi.org/10.1126/science.1230492" }
 lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "How many years of real time is one day on the calendar?"
+    a: "About 37.8 million years."
+    why: "One year holds 13.8 billion years."
+  - kind: apply
+    q: "Our species appeared about 300,000 years ago. Roughly how long before midnight on the calendar is that?"
+    a: "About 11 minutes."
+    why: "One minute is 26,000 years, so 300,000 years is about 11 or 12 minutes."
+  - kind: mistake
+    q: "Are the early dates on the calendar exact?"
+    a: "No. About 200 million years for the first stars could be out by tens of millions, which is a day or more."
+    why: "The early dates are known only roughly."
 ---
 **The scale.** All the calendar dates in this lesson were worked out here, by dividing 13.8 billion years into 365 days.
 

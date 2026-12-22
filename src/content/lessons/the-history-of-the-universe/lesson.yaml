@@ -4,6 +4,14 @@ order: 6
 summary: "13.8 billion years, from the first light to this evening, squeezed into a single calendar year so that the gaps between events can be felt."
 scene: "A timeline of the whole history of the universe drawn to scale, real pictures of the oldest light, the first galaxies, the Sun and the Earth, each with its date in a one-year calendar, and the last day of that year hour by hour."
 view: { target: cmb }
+guess:
+  question: "On a one-year calendar of the whole universe, when does the Sun form?"
+  options:
+    - { label: "1 September" }
+    - { label: "In January" }
+    - { label: "On 31 December" }
+  answer: 0
+  reveal: "On 1 September. Two thirds of the year have gone by before there is a Sun."
 terms: [big-bang, cosmic-microwave-background, cosmic-dark-ages, galaxy, star, look-back-time, power-of-ten]
 needs: [the-first-minutes, how-we-know-there-was-a-big-bang]
 next: [the-oldest-light, how-the-planets-formed]

@@ -2,6 +2,19 @@
 sources:
   - { label: "NASA, cosmic history", url: "https://science.nasa.gov/universe/overview/" }
   - { label: "ESA, Planck and the cosmic microwave background", url: "https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_and_the_cosmic_microwave_background" }
+questions:
+  - kind: recall
+    q: "About how long after the start was the universe a glowing fog that light could not cross?"
+    a: "For about 380,000 years."
+    why: "Light kept bumping into loose particles until the first whole atoms formed."
+  - kind: apply
+    q: "Gas that has hardly been touched by stars is analysed for its makeup. What mix should it show if it dates from the first minutes?"
+    a: "About three quarters hydrogen and a quarter helium by mass."
+    why: "That is what the first few minutes made."
+  - kind: mistake
+    q: "Was the oldest light first picked up by someone looking for it?"
+    a: "No. Penzias and Wilson found it by accident as a faint hiss they could not get rid of."
+    why: "It had been predicted in the 1940s."
 ---
 The universe began hot. One second after the start, everything was a soup of light and tiny particles at ten billion degrees.
 

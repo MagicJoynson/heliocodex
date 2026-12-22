@@ -6,6 +6,19 @@ sources:
   - { label: "Nobel Prize in Physics 1978: discovery of the cosmic microwave background", url: "https://www.nobelprize.org/prizes/physics/1978/summary/" }
   - { label: "NASA, the James Webb Space Telescope", url: "https://science.nasa.gov/mission/webb/" }
 lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "How fast does a galaxy 100 million light years away recede?"
+    a: "About 2,100 km/s."
+    why: "The rate is about 21 km/s for every million light years."
+  - kind: apply
+    q: "Is the Solar System getting wider as space expands?"
+    a: "No. Bound things such as atoms, planets and galaxies do not expand."
+    why: "Their forces are far stronger than the stretching."
+  - kind: mistake
+    q: "Does a galaxy receding faster than light break the speed limit?"
+    a: "No. Nothing moves through space faster than light, but the rule puts no limit on how fast space can grow."
+    why: "Very distant galaxies recede faster than light in this way."
 ---
 **The observation.** The light of a galaxy, spread into a spectrum, carries dark lines at known wavelengths. In nearly every galaxy beyond our near neighbours, the lines sit at longer, redder wavelengths than they should. This is redshift. In the 1920s Georges Lemaître and Edwin Hubble showed that the redshift grows in step with distance: a galaxy twice as far away is receding twice as fast.
 
