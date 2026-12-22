@@ -9,7 +9,7 @@ const { questions, id } = Astro.props;
   <div class="endq-words">
     <p class="endq-k">Before you go</p>
     <h2 id={`endq-${id.replace("/", "-")}`}>Three questions to try</h2>
-    <p>Answer in your head first, then check. Recalling an idea fixes it far better than reading it twice.</p>
+    <p>Answer in your head first, then check.<span class="endq-why"> Recalling an idea fixes it far better than reading it twice.</span></p>
   </div>
   <ol class="endq-list">
     {questions.map((x, n) => (
