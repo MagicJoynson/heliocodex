@@ -2,7 +2,7 @@
 lastChecked: 2026-12-22
 sources:
   - { label: "NASA/JPL Horizons: the Sun's position seen from London (sunrise, noon and sunset at both 2026 solstices), the Sun's daily declination, and the Earth's distance from the Sun through 2026", url: "https://ssd.jpl.nasa.gov/horizons/" }
-  - { label: "Prša and others, Nominal values for selected solar and planetary quantities, IAU 2015 Resolution B3 (nominal sunlight at the Earth's average distance, 1,361 W/m²)", url: "https://arxiv.org/abs/1510.07674" }
+  - { label: "Mamajek and others, IAU 2015 Resolution B3 on Recommended Nominal Conversion Constants for Selected Solar and Planetary Properties (nominal sunlight at the Earth's average distance, 1,361 W/m²)", url: "https://arxiv.org/abs/1510.07674" }
   - { label: "NASA NSSDC Earth fact sheet (the tilt of the axis)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
 questions:
   - kind: recall

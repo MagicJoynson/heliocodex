@@ -76,7 +76,7 @@ body:has(.reading) { background: #0b0b0c; }
 @media (max-width: 560px) {
   .prose .table-scroll > table:not(.nofit) { min-width: 0; width: 100%; }
   /* a table too wide even then shows a soft edge on the side where more waits */
-  .prose .table-scroll { background: linear-gradient(to right, var(--bg, #07080d) 30%, transparent) left / 2rem 100% no-repeat local, linear-gradient(to left, var(--bg, #07080d) 30%, transparent) right / 2rem 100% no-repeat local, radial-gradient(farthest-side at 0 50%, rgba(235,230,219,.22), transparent) left / .7rem 100% no-repeat scroll, radial-gradient(farthest-side at 100% 50%, rgba(235,230,219,.22), transparent) right / .7rem 100% no-repeat scroll; }
+  .prose .table-scroll { background: linear-gradient(to right, #0b0b0c 30%, transparent) left / 2rem 100% no-repeat local, linear-gradient(to left, #0b0b0c 30%, transparent) right / 2rem 100% no-repeat local, radial-gradient(farthest-side at 0 50%, rgba(235,230,219,.22), transparent) left / .7rem 100% no-repeat scroll, radial-gradient(farthest-side at 100% 50%, rgba(235,230,219,.22), transparent) right / .7rem 100% no-repeat scroll; }
   .table-scroll th, .table-scroll td { padding-inline: .4rem; overflow-wrap: break-word; }
   .table-scroll th { font-size: .8125rem; letter-spacing: .03em; }
   .table-scroll td { font-size: .97em; }

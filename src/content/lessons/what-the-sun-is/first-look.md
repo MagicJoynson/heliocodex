@@ -6,7 +6,7 @@ sources:
   - { label: "NASA, Parker Solar Probe", url: "https://science.nasa.gov/mission/parker-solar-probe/" }
   - { label: "NOAA Space Weather Prediction Center, Sunspots and the solar cycle", url: "https://www.swpc.noaa.gov/phenomena/sunspotssolar-cycle" }
   - { label: "NASA NSSDC Moon fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
-  - { label: "NASA SVS, Parker Solar Probe, first close approach, 24 December 2024", url: "https://svs.gsfc.nasa.gov/5534" }
+  - { label: "NASA SVS, Parker Solar Probe, close approach of 24 December 2024", url: "https://svs.gsfc.nasa.gov/5534" }
   - { label: "NASA, Largest Sunspot of Solar Cycle (SDO, 23 October 2014)", url: "https://www.nasa.gov/image-article/largest-sunspot-of-solar-cycle/" }
   - { label: "NASA Goddard, The Sun’s energy and the photon’s trip (archived outreach page)", url: "https://pwg.gsfc.nasa.gov/istp/outreach/workshop/bt/7.html" }
   - { label: "NIST, atomic weights and isotopic compositions (hydrogen-1 and helium-4)", url: "https://www.nist.gov/pml/atomic-weights-and-isotopic-compositions-relative-atomic-masses" }
@@ -41,7 +41,7 @@ It shines because of what goes on in the middle. There the gas is so hot and so 
 
 **Why it does not blow up or fall in.** Every part of the Sun is pulled towards the middle by the weight of all the rest. The heat of the gas pushes back. The two are balanced, and have been for about 4.6 billion years. Every second about 4 million tonnes of the core’s mass leaves as energy (NASA gives 4.26 million). Turning hydrogen into helium loses 0.71 per cent of the mass, so that means about 600 million tonnes of hydrogen made into helium each second, a sum from those two figures. The Sun is turning four million tonnes of itself into light every second, and will hardly notice for billions of years yet.
 
-**A slow way out.** The light made in the core does not leave at once. The gas is so thick that each packet of light is taken in and sent on in a new direction, again and again, so it zigzags outwards for about 170,000 years just to reach the outer layer where the gas churns. Once it reaches the surface, it crosses the gap to the Earth in about eight minutes.
+**A slow way out.** The light made in the core does not leave at once. The gas is so thick that each packet of light is taken in and sent on in a new direction, again and again, so it zigzags outwards for about 170,000 years before it gets to just under the surface. Once it reaches the surface, it crosses the gap to the Earth in about eight minutes.
 
 **Not as plain as it looks.** The Sun is not a smooth, even disc. Its surface is covered in bubbling cells of hot gas, and dotted with sunspots, dark patches a little cooler than their surroundings where strong magnetism holds the heat back. The number of spots rises and falls in a cycle of about eleven years, and when there are many the Sun is more likely to throw out great bursts of gas and radiation. Above the surface lies the corona, a thin outer atmosphere that is hotter than a million degrees, far hotter than the surface below it. Why that is so is still being studied. The Sun does not turn like a solid ball, either: its equator goes round in about 25 days and the regions near the poles take about 36.
 

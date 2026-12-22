@@ -11,8 +11,9 @@
 <path d="M-10,-8 L4,0 L-10,8" fill="none" stroke="#e9c48a" stroke-width="2.5" transform="translate(350,390) rotate(-90)"/>
 <text class="lab" x="632.0" y="104.0" font-size="23" fill="#ece7dc" text-anchor="start">A very tall mountain</text><g class="km" data-key="A very tall mountain, above the air"><circle cx="669.2" cy="96.0" r="37.2" fill="#e9c48a"/><text x="669.2" y="113.3" font-size="50" fill="#0b0b0c" text-anchor="middle">1</text></g>
 <text class="lab" x="910.0" y="240.0" font-size="23" fill="#a9a396" text-anchor="start">Faster and faster:</text><g class="km" data-key="Dashed: faster and faster shots, each landing further round"><circle cx="947.2" cy="231.9" r="37.2" fill="#e9c48a"/><text x="947.2" y="249.3" font-size="50" fill="#0b0b0c" text-anchor="middle">2</text></g>
-<text class="lab" x="910.0" y="266.0" font-size="23" fill="#a9a396" text-anchor="start">each lands further round</text>
-<text class="lab" x="330.0" y="560.0" font-size="23" fill="#e9c48a" text-anchor="end">Fast enough, and the ground</text><g class="km" data-key="Gold: fast enough that the ground curves away as fast as it falls, an orbit"><circle cx="292.8" cy="552.0" r="37.2" fill="#e9c48a"/><text x="292.8" y="569.3" font-size="50" fill="#0b0b0c" text-anchor="middle">3</text></g>
-<text class="lab" x="330.0" y="586.0" font-size="23" fill="#e9c48a" text-anchor="end">curves away as fast as it falls:</text>
-<text class="lab" x="330.0" y="612.0" font-size="23" fill="#e9c48a" text-anchor="end">an orbit</text>
+<text class="lab" x="910.0" y="268.0" font-size="23" fill="#a9a396" text-anchor="start">each lands further round</text>
+<text class="lab" x="330.0" y="560.0" font-size="23" fill="#e9c48a" text-anchor="end">Fast enough, and the</text><g class="km" data-key="Gold: fast enough that the ground curves away as fast as it falls, an orbit"><circle cx="292.8" cy="552.0" r="37.2" fill="#e9c48a"/><text x="292.8" y="569.3" font-size="50" fill="#0b0b0c" text-anchor="middle">3</text></g>
+<text class="lab" x="330.0" y="588.0" font-size="23" fill="#e9c48a" text-anchor="end">ground curves away</text>
+<text class="lab" x="330.0" y="616.0" font-size="23" fill="#e9c48a" text-anchor="end">as fast as it falls:</text>
+<text class="lab" x="330.0" y="644.0" font-size="23" fill="#e9c48a" text-anchor="end">an orbit</text>
 </svg>

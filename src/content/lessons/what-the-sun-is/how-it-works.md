@@ -35,7 +35,7 @@ Working outward from the centre:
 
 **The core** fills roughly the inner fifth to quarter of the radius (NASA gives 138,000 km, a fifth). At its centre the temperature is about 15.7 million K and the gas is squeezed to about 160 times the density of water. This is the only place where fusion happens. Every second about 4 million tonnes of mass leave as energy, which means about 600 million tonnes of hydrogen become helium.
 
-**The radiative zone** reaches out to about 70% of the radius. Energy crosses it as light, but the gas is so dense that the light is absorbed and sent off in a new direction almost at once, again and again. NASA gives about 170,000 years for the trip to the top of this zone.
+**The radiative zone** reaches out to about 70% of the radius. Energy crosses it as light, but the gas is so dense that the light is absorbed and sent off in a new direction almost at once, again and again. NASA gives about 170,000 years for energy to get from the core to the top of the next layer out, the convection zone, just under the surface.
 
 **The convective zone** is the outer 30%. Here the gas carries the heat itself, rising hot, cooling at the top and sinking again, like a pan on the boil. The tops of the rising columns are the granules that pattern the surface, each about the size of France.
 

@@ -9,7 +9,7 @@ sources:
   - { label: "NASA, Io: orbit and discovery", url: "https://solarsystem.nasa.gov/moons/jupiter-moons/io/in-depth.amp" }
   - { label: "NASA JPL Solar System Dynamics, planetary satellite mean elements (Io 421,800 km)", url: "https://ssd.jpl.nasa.gov/sats/elem/" }
   - { label: "NASA JPL Horizons (Io period 1.769 days, mean distance about 421,800 km)", url: "https://ssd.jpl.nasa.gov/horizons/" }
-  - { label: "OpenStax Astronomy 2e, chapter 11 summary (cores about 10 Earth masses; internal heat)", url: "https://openstax.org/books/astronomy/pages/11-summary" }
+  - { label: "OpenStax, Astronomy, chapter 11 summary (cores about 10 Earth masses; internal heat)", url: "https://openstax.org/books/astronomy/pages/11-summary" }
   - { label: "Morf and Helled 2025, Astronomy and Astrophysics (thin-shell dynamo models, Stanley and Bloxham)", url: "https://arxiv.org/abs/2510.00175" }
   - { label: "NASA, Uranus gets warmer: Irwin et al. 2025 re-analysis", url: "https://science.nasa.gov/missions/hubble/nasa-oxford-discover-warmer-uranus-than-once-thought/" }
   - { label: "NASA Science, Mercury facts (core 85% of radius)", url: "https://science.nasa.gov/mercury/facts/" }
