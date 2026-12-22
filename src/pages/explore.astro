@@ -1699,7 +1699,7 @@ import { groups } from '../lib/nav';
         .gen, body:has(.back-chip:not(:disabled)) .gen { top: calc(var(--top) + 156px); left: var(--gut); max-width: calc(100vw - 2 * var(--gut) - 52px); background: none; padding: .1rem 0 .1rem .7rem; }
         .gen:has(.dr) { padding-left: .7rem; border-left: 2px solid rgba(241, 201, 142, .6); }
         /* opened, a long note lies over what is below it, down to the bar at the foot, and scrolls if it is longer still; on a short screen the speed control and the readout step aside while it is open */
-        .gen:has(.dr-full:not([hidden])), body:has(.back-chip:not(:disabled)) .gen:has(.dr-full:not([hidden])) { z-index: 13; background: rgba(8, 8, 10, .96); max-height: calc(100dvh - var(--top) - 156px - 72px); overflow-y: auto; overscroll-behavior: contain; pointer-events: auto; }
+        .gen:has(.dr-full:not([hidden])), body:has(.back-chip:not(:disabled)) .gen:has(.dr-full:not([hidden])) { z-index: 13; max-width: calc(100vw - 2 * var(--gut) - 64px); background: rgba(8, 8, 10, .96); max-height: calc(100dvh - var(--top) - 156px - 72px); overflow-y: auto; overscroll-behavior: contain; pointer-events: auto; }
         body:has(.gen .dr-full:not([hidden])) .hint { visibility: hidden; }
         @media (max-height: 640px) { body:has(.gen .dr-full:not([hidden])) :is(.readout, #gears) { visibility: hidden; } }
         /* with no box behind it, the note can have bright galaxies there instead */
@@ -1804,8 +1804,13 @@ import { groups } from '../lib/nav';
         .readout .k, .readout .k2 { font-size: .8125rem; line-height: 1.25; letter-spacing: 0; }
         .readout .v { font-size: 1.375rem; line-height: 1.1; }
         body .margin-tab { top: calc(var(--row) + 2px); padding: .7rem .5rem; padding-right: calc(.5rem + env(safe-area-inset-right, 0px)); }
-        body .margin { top: var(--bar); bottom: 0; padding-right: env(safe-area-inset-right, 0px); }
-        body.margin-open .controls, body.margin-open .pad, body.margin-open .gears { visibility: hidden; }
+        /* the Codex: a drawer from the right, the full height under the header, at every sideways size */
+        html:root { --m-w: calc(min(26rem, 100vw - 8.5rem) + env(safe-area-inset-right, 0px)); }
+        body .margin { left: auto; right: 0; top: var(--bar); bottom: 0; width: var(--m-w); height: auto; box-sizing: border-box; padding-right: env(safe-area-inset-right, 0px); border-top: 0; border-left: 1px solid rgba(236, 231, 220, .2); transform: translateX(100%); }
+        body.margin-open .margin { transform: none; }
+        body.margin-open .margin-tab { transform: translateX(calc(-1 * var(--m-w))); opacity: 1; pointer-events: auto; padding-right: .5rem; }
+        body .margin-tabs { gap: 1rem; }
+        body.margin-open :is(.controls, .pad, .gears, .crumbs, .back-chip, .scale) { visibility: hidden; }
 
         .controls { right: var(--gr); bottom: var(--bot); gap: 6px; }
         .controls .pill { min-height: 44px; padding: 0 12px; letter-spacing: .06em; }
@@ -1813,6 +1818,12 @@ import { groups } from '../lib/nav';
         .gear-pill { min-height: 44px; padding: 0 14px; }
         .gear-panel { position: fixed; left: auto; right: calc(var(--tab) + 68px); bottom: calc(var(--above) + 50px); width: 17rem; padding-top: 10px; gap: 2px; }
         .throttle .th { display: none; }
+        .throttle input:focus-visible { outline-offset: -8px; border-radius: 8px; }
+        /* a panel that is open has the place line and the note step back, so no words run under it */
+        body:has(.gear-panel:not([hidden])) .gen, body:has(.controls .sheet:not([hidden])) :is(.gen, .crumbs, .back-chip) { visibility: hidden; }
+        @media (max-height: 360px) { body:has(.gear-panel:not([hidden])) :is(.crumbs, .back-chip) { visibility: hidden; } }
+        .help { padding-left: var(--gl); padding-right: var(--gr); }
+        .help-x { right: var(--gr); }
         body .pad { right: var(--tab); bottom: var(--above); width: 60px; height: 100px; padding: 14px 0; border-radius: 30px; }
         .pad span { font-size: .8125rem; letter-spacing: 0; }
 
