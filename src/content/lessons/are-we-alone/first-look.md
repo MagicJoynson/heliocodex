@@ -1,5 +1,10 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "NASA, Habitable Worlds Observatory", url: "https://science.nasa.gov/astrophysics/programs/habitable-worlds-observatory/" }
+  - { label: "NASA photojournal PIA11688, the geyser basin of Enceladus", url: "https://photojournal.jpl.nasa.gov/catalog/PIA11688" }
+  - { label: "NASA image PIA26368, Cheyava Falls", url: "https://images.nasa.gov/details/PIA26368" }
+  - { label: "NASA, Voyager 1’s Pale Blue Dot", url: "https://science.nasa.gov/mission/voyager/voyager-1s-pale-blue-dot/" }
   - { label: "NASA, Astrobiology", url: "https://science.nasa.gov/astrobiology/" }
   - { label: "NASA, Enceladus", url: "https://science.nasa.gov/saturn/moons/enceladus/" }
   - { label: "NASA, Ceres facts", url: "https://science.nasa.gov/dwarf-planets/ceres/facts/" }

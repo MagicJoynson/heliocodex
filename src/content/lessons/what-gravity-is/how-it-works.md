@@ -1,5 +1,11 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "NASA image library, Chamitoff in the Destiny laboratory (iss017e019007)", url: "https://images.nasa.gov/details/iss017e019007" }
+  - { label: "Nobel Prize in Physics 2017, press release", url: "https://www.nobelprize.org/prizes/physics/2017/press-release/" }
+  - { label: "Kennefick, Not only because of theory: Dyson, Eddington and the 1919 eclipse", url: "https://arxiv.org/abs/0709.0685" }
+  - { label: "NSSDC, Apollo 15 (hammer and feather)", url: "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_15_feather_drop.html" }
+  - { label: "Newton, Principia (1687), book three, the Newton Project", url: "https://www.newtonproject.ox.ac.uk/view/texts/normalized/NATP00301" }
   - { label: "NASA, Basics of Space Flight: gravity and mechanics", url: "https://science.nasa.gov/learn/basics-of-space-flight/chapter3-1/" }
   - { label: "NASA, Moon facts", url: "https://science.nasa.gov/moon/facts/" }
   - { label: "Nobel Prize in Physics 2017 (gravitational waves observed)", url: "https://www.nobelprize.org/prizes/physics/2017/summary/" }

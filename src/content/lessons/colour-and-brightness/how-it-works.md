@@ -1,5 +1,7 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "OpenStax Astronomy 2e: the spectra of stars", url: "https://openstax.org/books/astronomy-2e/pages/17-3-the-spectra-of-stars-and-brown-dwarfs" }
   - { label: "NASA, Types of stars", url: "https://science.nasa.gov/universe/stars/types/" }
   - { label: "ESA, Gaia's Hertzsprung-Russell diagram", url: "https://www.esa.int/ESA_Multimedia/Images/2018/04/Gaia_s_Hertzsprung-Russell_diagram" }
   - { label: "ESA Gaia Data Release 3", url: "https://www.cosmos.esa.int/web/gaia/dr3" }
@@ -64,7 +66,7 @@ The Sun's light peaks in the green, and yet there are no green stars. The peak i
 
 **The backwards scale.** Astronomers measure how bright a star looks in magnitudes, on a scale that comes down from the Greek astronomer Hipparchus more than 2,100 years ago. He called the brightest stars "first magnitude" and the faintest he could see "sixth". So a smaller number means a brighter star, and the very brightest have gone below zero. Today the scale is fixed so that 5 magnitudes is a factor of exactly 100 in brightness. Sirius is magnitude −1.44, Rigel is 0.18, and the faintest stars the eye can see from a dark place are about 6.
 
-**A worked example.** Rigel is 1.62 magnitudes fainter than Sirius, which means Sirius looks about 4.4 times brighter. But Rigel is about 860 light-years away and Sirius is 8.6, so Rigel is about 100 times further off, and distance alone has dimmed it 100 × 100 = 10,000 times. Rigel must therefore be giving out about 10,000 ÷ 4.4, or roughly 2,200 times as much visible light as Sirius.
+**A worked example.** Rigel is 1.62 magnitudes fainter than Sirius, which means Sirius looks about 4.4 times brighter. But Rigel is about 860 light-years away and Sirius is 8.6, so Rigel is about 100 times further off, and distance alone has dimmed it 100 × 100 = 10,000 times. Rigel must therefore be giving out about 10,000 ÷ 4.4, or roughly 2,300 times as much visible light as Sirius.
 
 **Size from colour and brightness.** Each square metre of a hot surface gives out far more light than the same area of a cool one: double the temperature and it gives out 16 times as much. So once the temperature and the total output of a star are known, the size of its surface follows, and no telescope needs to see the star as a disc.
 

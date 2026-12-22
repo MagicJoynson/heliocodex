@@ -1,5 +1,12 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "NASA, 95 years ago: Goddard’s first liquid-fueled rocket", url: "https://www.nasa.gov/history/95-years-ago-goddards-first-liquid-fueled-rocket/" }
+  - { label: "NASA, DART mission will launch on a SpaceX Falcon 9 rocket (grid fins)", url: "https://science.nasa.gov/blogs/dart/2021/11/23/nasas-dart-mission-will-launch-on-a-spacex-falcon-9-rocket/" }
+  - { label: "US Federal Aviation Administration, finding of no significant impact for Falcon 9 landings (2015)", url: "https://www.faa.gov/sites/faa.gov/files/space/environmental/nepa_docs/20151201_FAA_FONSI_for_F9_RTLS_at_LC-1.pdf" }
+  - { label: "SpacePolicyOnline, SpaceX Falcon 9 returns to duty, delivers satellites, lands safely (21 December 2015)", url: "https://spacepolicyonline.com/news/spacex-falcon-9-returns-to-duty-delivers-satellites-lands-safely/" }
+  - { label: "NASA, Saturn V Flight Evaluation Trend Report AS-501 through AS-508, Internet Archive/ibiblio copy", url: "https://www.ibiblio.org/apollo/Documents/Saturn_V_Flight_Evaluation_Trend_Report_AS-501_thru_508.pdf" }
+  - { label: "Orloff, Apollo by the Numbers (NASA SP-2000-4029), ground ignition weights", url: "https://history.nasa.gov/SP-4029/Apollo_18-19_Ground_Ignition_Weights.htm" }
   - { label: "NASA Glenn Research Center, Rocket thrust", url: "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/rocket-thrust/" }
   - { label: "NASA Glenn Research Center, Ideal rocket equation", url: "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ideal-rocket-equation/" }
   - { label: "NASA, Dr Robert H. Goddard, American rocketry pioneer", url: "https://www.nasa.gov/dr-robert-h-goddard-american-rocketry-pioneer/" }
@@ -24,7 +31,7 @@ questions:
     a: "No. It rises only when thrust is greater than weight, and the Saturn V’s thrust was 34.5 million newtons against about 28 million of weight."
     why: "While thrust is below weight the net force still points down, so the pad holds the rocket until the engines push harder than gravity pulls."
 ---
-**Action and reaction.** The push a rocket engine gives, called thrust, depends on two things: how much gas it throws out each second, and how fast that gas is going. The first stage of the Saturn V shows the size of both. It held about 2,077 tonnes of kerosene and liquid oxygen and emptied itself in about 150 seconds, which is nearly 14 tonnes a second. NASA gives its thrust as 34.5 million newtons. Dividing one by the other gives the speed of the exhaust: about 2.5 km a second. Worked out here.
+**Action and reaction.** The push a rocket engine gives, called thrust, depends on two things: how much gas it throws out each second, and how fast that gas is going. The first stage of the Saturn V shows the size of both. It held about 2,077 tonnes of kerosene and liquid oxygen and emptied itself in about 160 seconds, which is about 13 tonnes a second. NASA gives its thrust as 34.5 million newtons. Dividing one by the other gives the speed of the exhaust: about 2.7 km a second. Worked out here.
 
 **Why it lifts off at all.** A rocket rises only if its thrust is greater than its weight. On the pad the Saturn V weighed between 27.7 and 29.1 million newtons, depending on the flight, against a thrust of 34.5 million. Worked out here from the launch masses. As the tanks emptied the rocket grew lighter while the thrust stayed much the same, so it climbed faster and faster.
 
@@ -38,7 +45,7 @@ questions:
 | Burned | Kerosene and liquid oxygen | Liquid hydrogen and liquid oxygen | Liquid hydrogen and liquid oxygen |
 | Mass full, tonnes | 2,214 | 470 | 120.5 |
 | Mass empty, tonnes | 137 | about 40 | 15.2 |
-| Burn time, seconds | about 150 | 395 | 165, then 312 more |
+| Burn time, seconds | about 160 | 395 | 165, then 312 more |
 
 Add the fuel and oxygen in the three stages and you get about 2,600 tonnes, out of a launch mass that ran from 2,822 to 2,965 tonnes from one flight to another. Worked out here from the table. The third stage burned twice: once to reach orbit round the Earth, and again to set off for the Moon. NASA gives the load it could send to the Moon as 43,500 kg.
 

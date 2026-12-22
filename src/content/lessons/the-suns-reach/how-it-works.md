@@ -1,5 +1,12 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "JPL Horizons", url: "https://ssd.jpl.nasa.gov/horizons/" }
+  - { label: "E. C. Stone and others, Cosmic ray measurements from Voyager 2 as it crossed into interstellar space (Nature Astronomy, 2019)", url: "https://www.nature.com/articles/s41550-019-0928-3" }
+  - { label: "N. Tomassetti and others, Evidence for a time lag in solar modulation of galactic cosmic rays (2017)", url: "https://arxiv.org/abs/1707.06916" }
+  - { label: "I. G. Usoskin and others, Heliospheric modulation of cosmic rays during the neutron monitor era (2017)", url: "https://arxiv.org/abs/1705.07197" }
+  - { label: "CERN: Vacuum", url: "https://home.cern/science/engineering/vacuum-empty-interstellar-space" }
+  - { label: "D. Verscharen and others, The multi-scale nature of the solar wind (2019)", url: "https://arxiv.org/abs/1902.03448" }
   - { label: "NASA, The heliosphere", url: "https://science.nasa.gov/heliophysics/focus-areas/heliosphere/" }
   - { label: "NASA, Voyager", url: "https://science.nasa.gov/mission/voyager/" }
   - { label: "NASA, IMAP mission", url: "https://science.nasa.gov/mission/imap/" }
@@ -55,7 +62,7 @@ Two spacecraft have crossed it.
 | Voyager 1 | August 2012 | 121 |
 | Voyager 2 | November 2018 | 119 |
 
-Both found the same things on the far side: the Sun's particles fell away, and the gas became denser and colder. Voyager 1 is now about 170 times as far from the Sun as the Earth is, and its radio signals take nearly a day to arrive.
+Both found the same things on the far side: the Sun's particles fell away, and the gas became denser and colder. Voyager 1 is now about 170 times as far from the Sun as the Earth is, and its radio signals take just over a day to arrive.
 
 **What the bubble does for us.** The galaxy is full of cosmic rays, fast and damaging particles from exploded stars. The heliosphere turns a large share of them away before they reach the planets.
 

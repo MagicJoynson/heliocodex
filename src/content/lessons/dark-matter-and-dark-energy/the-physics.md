@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "Eilers and others, The circular velocity curve of the Milky Way from 5 to 25 kpc (Astrophysical Journal, 2019), Table 1 and abstract", url: "https://arxiv.org/abs/1810.09466" }
   - { label: "Bland-Hawthorn and Gerhard, The Galaxy in context: structural, kinematic and integrated properties (Annual Review of Astronomy and Astrophysics, 2016): mass of stars and cold gas", url: "https://arxiv.org/abs/1602.07702" }

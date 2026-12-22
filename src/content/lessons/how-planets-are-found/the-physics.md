@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA Exoplanet Archive, Planetary Systems table (default values), queried 13 November 2026", url: "https://exoplanetarchive.ipac.caltech.edu/" }
   - { label: "Mayor and Queloz, A Jupiter-mass companion to a solar-type star (Nature, 1995)", url: "https://doi.org/10.1038/378355a0" }

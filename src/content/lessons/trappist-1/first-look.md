@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, TRAPPIST-1", url: "https://science.nasa.gov/exoplanets/trappist1/" }
   - { label: "ESO, Three potentially habitable worlds found around nearby ultracool dwarf star (2016)", url: "https://www.eso.org/public/news/eso1615/" }

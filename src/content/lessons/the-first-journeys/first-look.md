@@ -1,5 +1,11 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "Our World in Data, world population", url: "https://ourworldindata.org/world-population-growth" }
+  - { label: "NASA NSSDC, the Apollo 8 Christmas Eve broadcast", url: "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo8_xmas.html" }
+  - { label: "NASA NSSDC Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
+  - { label: "Russian Space Web, Vostok 1 landing", url: "https://www.russianspaceweb.com/vostok1_landing.html" }
+  - { label: "Russian Space Web, Vostok 1 in orbit", url: "https://www.russianspaceweb.com/vostok1_orbit.html" }
   - { label: "NASA History, Korolev, Sputnik, and the International Geophysical Year", url: "https://www.nasa.gov/history/sputnik/siddiqi.html" }
   - { label: "NASA History, Sputnik and the Dawn of the Space Age", url: "https://www.nasa.gov/history/sputnik/index.html" }
   - { label: "Russian Space Web, Sputnik's mission", url: "http://www.russianspaceweb.com/sputnik_mission.html" }

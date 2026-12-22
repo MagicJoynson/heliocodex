@@ -1,5 +1,8 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "Borexino Collaboration, The main results of the Borexino experiment (2016)", url: "https://arxiv.org/abs/1605.06795" }
+  - { label: "J. N. Bahcall, How the Sun Shines (Nobel Prize site)", url: "https://www.nobelprize.org/prizes/themes/how-the-sun-shines/" }
   - { label: "NASA NSSDC Sun fact sheet (mass, radius, power, central temperature)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
   - { label: "NIST, fundamental physical constants (G, c, the electron charge, Boltzmann's constant, the proton's radius)", url: "https://physics.nist.gov/cuu/Constants/" }
   - { label: "NIST, atomic weights and isotopic compositions (masses of hydrogen-1 and helium-4)", url: "https://www.nist.gov/pml/atomic-weights-and-isotopic-compositions-relative-atomic-masses" }

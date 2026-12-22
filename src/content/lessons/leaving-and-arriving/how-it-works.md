@@ -1,5 +1,10 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "Karabeyoglu, Launch trajectories, Stanford AA284a lecture 7", url: "https://web.stanford.edu/~cantwell/AA284A_Course_Material/Karabeyoglu%20AA%20284A%20Lectures/AA284a_Lecture7.pdf" }
+  - { label: "NASA, Voyager planetary voyage", url: "https://science.nasa.gov/mission/voyager/planetary-voyage/" }
+  - { label: "Jue, Space Shuttle Main Engine: thirty years of innovation (NTRS 20020046693)", url: "https://ntrs.nasa.gov/api/citations/20020046693/downloads/20020046693.pdf" }
+  - { label: "Cole, An exploration perspective of beamed energy propulsion (NASA Marshall, NTRS 20080013338)", url: "https://ntrs.nasa.gov/api/citations/20080013338/downloads/20080013338.pdf" }
   - { label: "NASA, Basics of Space Flight: trajectories", url: "https://science.nasa.gov/learn/basics-of-space-flight/chapter4-1/" }
   - { label: "NASA, Voyager", url: "https://science.nasa.gov/mission/voyager/" }
   - { label: "NASA, Parker Solar Probe", url: "https://science.nasa.gov/mission/parker-solar-probe/" }
@@ -62,7 +67,7 @@ In that time Mars moves 136 degrees round its own orbit. So the craft has to lea
 
 **The rocket sum.** In 1903 the Russian teacher Konstantin Tsiolkovsky worked out the rule that every rocket obeys. What matters is how fast the exhaust leaves the engine. Each time a rocket gains that much speed, it has had to burn enough fuel to shrink to about a third of the weight it had before (the exact factor is 2.72).
 
-Reaching orbit takes about 9.4 km a second in all, counting what is lost to gravity and air on the way up. The best ordinary fuel, hydrogen burned with oxygen, leaves at about 4.4 km a second. The sum then says a rocket must be 88 per cent fuel at lift-off. With kerosene, which leaves at about 3 km a second, it must be 96 per cent, which leaves almost nothing for tanks, engines and cargo. This is why rockets are built in stages. Dropping an empty stage means the fuel that is left has less to push.
+Reaching orbit takes about 9.4 km a second in all, counting what is lost to gravity and air on the way up. That is a middling figure: estimates run from about 9 to 10, depending on the rocket and the path it takes. The best ordinary fuel, hydrogen burned with oxygen, leaves at about 4.4 km a second. The sum then says a rocket must be 88 per cent fuel at lift-off. With kerosene, which leaves at about 3 km a second, it must be 96 per cent, which leaves almost nothing for tanks, engines and cargo. This is why rockets are built in stages. Dropping an empty stage means the fuel that is left has less to push.
 
 **Why the Sun is the hardest place to reach.** The Earth goes round the Sun at 29.8 km a second, and anything launched from it starts with that sideways speed. To fall into the Sun a spacecraft would have to cancel nearly all of it. To leave the Solar System from here it needs to reach 42.1 km a second, which is only another 12.3 (a sum: escape speed is 1.414 times orbital speed). Dropping to the Sun takes more than twice the change of speed that leaving it behind does. Hence the Parker Solar Probe's seven passes of Venus. At its closest to the Sun it travels at about 700,000 km an hour, close to 200 km a second, faster than anything else ever built.
 

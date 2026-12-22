@@ -1,5 +1,7 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "NASA, Voyager 1 returns science data to Earth again (22 December 2026)", url: "https://science.nasa.gov/blogs/voyager/2026/12/22/nasas-voyager-1-returns-science-data-to-earth-again/" }
   - { label: "NASA, NASA's Voyager 1 Sending Data to Earth Again (10 December 2026)", url: "https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/" }
   - { label: "NASA, The heliosphere", url: "https://science.nasa.gov/heliophysics/focus-areas/heliosphere/" }
   - { label: "NASA, Voyager", url: "https://science.nasa.gov/mission/voyager/" }
@@ -48,7 +50,7 @@ Far beyond the last planet, the wind finally runs out of push. That is where the
   <figcaption><b>A chart.</b> Distances from the Sun, counting the distance from the Sun to the Earth as 1. The edge is where the two Voyagers crossed it, in 2012 and 2018. Their distances are for 12 November 2026, from NASA's JPL Horizons service.</figcaption>
 </figure>
 
-Two spacecraft, Voyager 1 and Voyager 2, have flown all the way out of the bubble. They were launched in 1977 and they are still travelling, though Voyager 1 stopped sending science and engineering data on 14 November 2026, and began sending engineering data again on 8 December. It is not yet sending science data.
+Two spacecraft, Voyager 1 and Voyager 2, have flown all the way out of the bubble. They were launched in 1977 and they are still travelling, though Voyager 1 sent no science data for five weeks from 14 November 2026. NASA began receiving it again on 19 December.
 
 
 <figure class="photo">
@@ -62,7 +64,7 @@ Two spacecraft, Voyager 1 and Voyager 2, have flown all the way out of the bubbl
 
 **How big the bubble is.** The edge is about 120 times as far from the Sun as the Earth is. Sunlight, which reaches us in 8 minutes, takes nearly 17 hours to get there (a sum). The wind itself, even at 400 km a second, needs more than a year.
 
-**Where Voyager 1 is now.** It is the most distant thing people have ever made. On 18 November 2026 it reached a distance of one light-day from the Earth, NASA said. A radio message to it, and the answer, now take two whole days. Four days earlier it had stopped sending science and engineering data. Engineers reset one of its onboard computers, and on 8 December it began sending engineering data again. It is not yet sending science data.
+**Where Voyager 1 is now.** It is the most distant thing people have ever made. On 18 November 2026 it reached a distance of one light-day from the Earth, NASA said. A radio message to it, and the answer, now take two whole days. Four days earlier it had stopped sending science and engineering data. Engineers reset one of its onboard computers, and on 8 December it began sending engineering data again. Its science data began to arrive again on 19 December.
 
 **What the bubble does.** Space between the stars is full of fast, harmful particles from exploded stars. The Sun's bubble turns a good share of them away. The whole Solar System lives inside a kind of shelter that the Sun blows for itself.
 

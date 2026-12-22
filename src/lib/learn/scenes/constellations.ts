@@ -89,7 +89,7 @@ const seasons: Scene = {
 };
 
 // ---- 5. different peoples, different pictures
-const NAMES = ['The Plough, in Britain', 'The Big Dipper, in North America', 'A saucepan, in France', 'A wagon, in much of northern Europe', 'A Great Bear’s tail and back, for the Greeks'];
+const NAMES = ['The Plough, in Britain', 'The Big Dipper, in North America', 'The Great Chariot, in France', 'King David’s Chariot, in old Irish stories', 'A Great Bear’s tail and back, for the Greeks'];
 const names: Scene = {
   caption: 'The same seven bright stars, a drawing of the idea. Different peoples saw different pictures in them.',
   stillAt: 3,
@@ -98,7 +98,7 @@ const names: Scene = {
     const W = Math.min(w * 0.5, 240), H = W * 0.7, ox = w / 2 - W / 2, oy = h * 0.1;
     figure(ctx, PLOUGH, PLOUGH_LINES, ox, oy, W, H);
     label(ctx, NAMES[Math.floor(t / 2.6) % NAMES.length], w / 2, oy + H + 34, { align: 'center', colour: ACCENT, size: 10 });
-    say('The same seven stars, many pictures', 'Britain, North America, France, northern Europe, ancient Greece');
+    say('The same seven stars, many pictures', 'Britain, North America, France, Ireland, ancient Greece');
   },
 };
 

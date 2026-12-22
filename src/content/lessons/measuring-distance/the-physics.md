@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "Reylé and others, The 10 parsec sample in the Gaia era (Astronomy and Astrophysics, 2021): the Gaia parallax of Proxima Centauri, credited ESA/Gaia/DPAC", url: "https://doi.org/10.1051/0004-6361/202140985" }
   - { label: "González Hernández and others, A sub-Earth-mass planet orbiting Barnard's star (Astronomy and Astrophysics, 2024): the Gaia DR3 parallax of Barnard's Star, credited ESA/Gaia/DPAC", url: "https://doi.org/10.1051/0004-6361/202451311" }

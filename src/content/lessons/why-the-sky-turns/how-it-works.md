@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, From Stargazers to Starships: the celestial sphere", url: "https://pwg.gsfc.nasa.gov/stargaze/Scelsph.htm" }
   - { label: "ESO, Stars circle over the Residencia at Cerro Paranal", url: "https://www.eso.org/public/images/potw1313a/" }

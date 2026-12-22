@@ -1,5 +1,8 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "IMO 2026 meteor shower calendar", url: "https://www.imo.net/files/meteor-shower/cal2026.pdf" }
+  - { label: "NASA: Messier 45", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-45/" }
   - { label: "NASA Night Sky Network, Stargazing for beginners", url: "https://science.nasa.gov/solar-system/skywatching/night-sky-network/may2024-night-sky-notes/" }
   - { label: "Royal Museums Greenwich, Astronomy without a telescope", url: "https://www.rmg.co.uk/stories/space-astronomy/astronomy-naked-eye" }
   - { label: "Sky & Telescope, Why we can see in the dark", url: "https://skyandtelescope.org/astronomy-blogs/why-we-can-see-in-the-dark/" }

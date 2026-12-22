@@ -1,5 +1,8 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "NASA image library, the space station from Atlantis, 23 May 2010 (s132e012320)", url: "https://images.nasa.gov/details/s132e012320" }
+  - { label: "NASA, Artemis II", url: "https://www.nasa.gov/mission/artemis-ii/" }
   - { label: "NASA, Basics of Space Flight: trajectories", url: "https://science.nasa.gov/learn/basics-of-space-flight/chapter4-1/" }
   - { label: "NASA, Voyager", url: "https://science.nasa.gov/mission/voyager/" }
   - { label: "NASA, Earth's atmosphere: a multi-layered cake", url: "https://science.nasa.gov/earth/earth-atmosphere/earths-atmosphere-a-multi-layered-cake/" }

@@ -1,5 +1,9 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "NASA, Continent-sized radio telescope takes close-ups of Fermi active galaxies (the VLBA)", url: "https://www.nasa.gov/universe/continent-sized-radio-telescope-takes-close-ups-of-fermi-active-galaxies/" }
+  - { label: "The first attempts to measure light deflection by the Sun (arXiv 2004.11681)", url: "https://arxiv.org/abs/2004.11681" }
+  - { label: "Gilmore and Tausch-Pebody, The 1919 eclipse results that verified general relativity (2020)", url: "https://arxiv.org/abs/2010.13744" }
   - { label: "Kennefick, Not only because of theory: Dyson, Eddington and the competing myths of the 1919 eclipse expedition (2007), quoting the 1920 report and Harvey's 1979 re-measurement", url: "https://arxiv.org/abs/0709.0685" }
   - { label: "Fomalont and others, Progress in measurements of the gravitational bending of radio waves using the VLBA (Astrophysical Journal, 2009)", url: "https://arxiv.org/abs/0904.3992" }
   - { label: "Sauer and Schütz, Exploring Gravitational Lensing (arXiv, 2019)", url: "https://arxiv.org/abs/1905.07174" }

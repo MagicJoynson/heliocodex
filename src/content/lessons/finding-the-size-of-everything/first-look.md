@@ -1,5 +1,9 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "Davis and Lineweaver, Expanding Confusion (arXiv)", url: "https://arxiv.org/abs/astro-ph/0310808" }
+  - { label: "NASA APOD, The 1920 Great Debate (Curtis and Shapley)", url: "https://apod.nasa.gov/debate/1920/cs_real.html" }
+  - { label: "ESA Science, Stellar distances", url: "https://sci.esa.int/web/education/-/35616-stellar-distances" }
   - { label: "NASA Goddard NSSDC, Moon Fact Sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
   - { label: "NASA Goddard, How distant is the Moon? (Hipparchus)", url: "https://pwg.gsfc.nasa.gov/stargaze/Shipparc.htm" }
   - { label: "Folkner et al., The Planetary and Lunar Ephemerides DE430 and DE431 (NASA ILRS)", url: "https://ilrs.gsfc.nasa.gov/docs/2014/196C.pdf" }

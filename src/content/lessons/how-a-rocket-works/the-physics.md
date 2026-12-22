@@ -1,5 +1,7 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "Betts, Waking a Giant: Bringing the Saturn F-1 Engine Back to Life (NASA Marshall, NTRS 20140011656)", url: "https://ntrs.nasa.gov/api/citations/20140011656/downloads/20140011656.pdf" }
   - { label: "NASA Glenn Research Center, Ideal rocket equation", url: "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ideal-rocket-equation/" }
   - { label: "NASA Glenn Research Center, Specific impulse", url: "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/specific-impulse/" }
   - { label: "NASA et al., Saturn V News Reference (December 1968)", url: "https://archive.org/details/saturn-v-news-reference" }
@@ -36,7 +38,7 @@ $$
 
 Engines also gain a little from the pressure of the gas at the nozzle's mouth, which this level leaves out.
 
-Here is a check with real numbers. Each F-1 engine on the Saturn V's first stage burned 1,789 kg of liquid oxygen and 788 kg of kerosene every second, 2,577 kg in all, and gave 6,770 kN of thrust at sea level. Divide one by the other and $v_e$ comes out at 2.63 km a second. The level before found about 2.5 km a second from the whole stage's numbers.
+Here is a check with real numbers. Each F-1 engine on the Saturn V's first stage burned 1,789 kg of liquid oxygen and 788 kg of kerosene every second, 2,577 kg in all, and gave 6,770 kN of thrust at sea level. Divide one by the other and $v_e$ comes out at 2.63 km a second. The level before found about 2.7 km a second from the whole stage's numbers.
 
 **Specific impulse.** Engineers quote an engine's exhaust speed in an odd unit, seconds. The specific impulse $I_{sp}$ is the exhaust speed divided by ${g_0 = 9.80665}$ m/s², the standard pull of gravity at the Earth's surface:
 
@@ -44,7 +46,7 @@ $$
 v_e = I_{sp}\, g_0
 $$
 
-The F-1's specific impulse at sea level is 263 seconds, which gives 2.58 km a second. In the near-vacuum high up, where the exhaust spreads more freely, it rose to 304 seconds.
+The F-1's specific impulse at sea level was about 263 to 266 seconds, depending on the engine and the flight, which gives about 2.6 km a second. In the near-vacuum high up, where the exhaust spreads more freely, it rose to 304 seconds.
 
 **The rocket equation.** Take a rocket of mass $m$ moving at speed $v$. In a short time it throws out a small mass $dm$ of exhaust backwards at $v_e$ relative to itself, and its own speed goes up by $dv$. With no outside force, momentum before and after must match. To first order in the small quantities that gives
 

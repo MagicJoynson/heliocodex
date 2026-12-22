@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, Dark matter", url: "https://science.nasa.gov/dark-matter/" }
   - { label: "NASA, Dark energy", url: "https://science.nasa.gov/dark-energy/" }

@@ -1,5 +1,10 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "Cambridge Centre for Theoretical Cosmology: Professor Stephen Hawking, 1942-2018", url: "https://www.ctc.cam.ac.uk/news/180314_newsitem.php" }
+  - { label: "National Museum of Nuclear Science and History: Tsar Bomba", url: "https://ahf.nuclearmuseum.org/ahf/history/tsar-bomba/" }
+  - { label: "Hebrew University of Jerusalem: Jacob David Bekenstein", url: "https://phys.huji.ac.il/node/3061729" }
+  - { label: "B. J. Carr and others, New cosmological constraints on primordial black holes, Physical Review D 81 (2010)", url: "https://arxiv.org/abs/0912.5297" }
   - { label: "S. W. Hawking, Information loss in black holes, Physical Review D 72 (2005)", url: "https://arxiv.org/abs/hep-th/0507171" }
   - { label: "D. N. Page, Hawking radiation and black hole thermodynamics, New J. Phys. 7 (2005)", url: "https://arxiv.org/abs/hep-th/0409024" }
   - { label: "Mehrgan and others, A 40 billion solar mass black hole in the extreme core of Holm 15A (ApJ 887, 2019)", url: "https://arxiv.org/abs/1907.10608" }

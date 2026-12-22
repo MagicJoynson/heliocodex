@@ -1,5 +1,9 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "LibreTexts, the spectrum of the CMB", url: "https://phys.libretexts.org/Courses/University_of_California_Davis/Physics_156%3A_A_Cosmology_Workbook/01%3A_Workbook/1.26%3A_The_Spectrum_of_the_CMB" }
+  - { label: "BICEP2 Collaboration (arXiv 1403.3985)", url: "https://arxiv.org/abs/1403.3985" }
+  - { label: "Princeton Alumni Weekly, cosmic consciousness", url: "https://paw.princeton.edu/article/rally-round-cannon-cosmic-consciousness" }
   - { label: "ESA, Planck and the cosmic microwave background", url: "https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_and_the_cosmic_microwave_background" }
   - { label: "NASA, WMAP overview", url: "https://science.nasa.gov/mission/wmap/wmap-overview/" }
   - { label: "Nobel Prize in Physics 1978: discovery of the cosmic microwave background", url: "https://www.nobelprize.org/prizes/physics/1978/summary/" }
@@ -11,7 +15,6 @@ sources:
   - { label: "Planck Collaboration, Planck 2018 results. VI. Cosmological parameters (arXiv:1807.06209)", url: "https://arxiv.org/abs/1807.06209" }
   - { label: "Nobel Prize in Physics 2006 (COBE)", url: "https://www.nobelprize.org/prizes/physics/2006/summary/" }
   - { label: "Peebles, Discovery of the hot Big Bang: what happened in 1948 (2013)", url: "https://arxiv.org/abs/1310.2146" }
-  - { label: "Princeton Alumni Weekly, cosmic consciousness", url: "https://paw.princeton.edu/article/rally-round-cannon-cosmic-consciousness" }
 questions:
   - kind: recall
     q: "What happened in 1964 at Bell Laboratories?"

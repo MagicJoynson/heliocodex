@@ -1,5 +1,13 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "NOAA GML, monthly Mauna Loa carbon dioxide data", url: "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.txt" }
+  - { label: "NOAA Climate.gov, Atmospheric carbon dioxide", url: "https://www.climate.gov/news-features/understanding-climate/climate-change-atmospheric-carbon-dioxide" }
+  - { label: "ScienceDaily, MIT study of the Earth’s stabilising feedback (2022)", url: "https://www.sciencedaily.com/releases/2022/11/221116150633.htm" }
+  - { label: "Is the faint young Sun problem for Earth solved?, arXiv 2006.06265", url: "https://arxiv.org/abs/2006.06265" }
+  - { label: "Space.com, Venera 7", url: "https://www.space.com/30276-venera-7-venus-lander-launch-45th-anniversary.html" }
+  - { label: "Mariner 2 and its Legacy, arXiv 1302.3675", url: "https://arxiv.org/abs/1302.3675" }
+  - { label: "NASA image PIA23791, Venus from Mariner 10", url: "https://images.nasa.gov/details/PIA23791" }
   - { label: "NASA, Venus facts", url: "https://science.nasa.gov/venus/venus-facts/" }
   - { label: "NASA, Earth facts", url: "https://science.nasa.gov/earth/facts/" }
   - { label: "NASA, Mars facts", url: "https://science.nasa.gov/mars/facts/" }

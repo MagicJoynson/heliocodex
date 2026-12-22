@@ -1,5 +1,11 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "NASA, Perseverance rover components", url: "https://science.nasa.gov/mission/mars-2020-perseverance/rover-components/" }
+  - { label: "NASA, Partners accelerate lander development for 2028 Moon missions", url: "https://www.nasa.gov/missions/artemis/nasa-partners-accelerate-lander-development-for-2028-moon-missions/" }
+  - { label: "Global Times, Lanyue lander completes landing and takeoff test (August 2025)", url: "https://www.globaltimes.cn/page/202508/1340327.shtml" }
+  - { label: "NASA, Lunar Reconnaissance Orbiter lithograph: shadowed regions", url: "https://science.nasa.gov/wp-content/uploads/2024/01/lro-litho5-shadowed.pdf" }
+  - { label: "Colaprete and others, Detection of water in the LCROSS ejecta plume (2010), abstract", url: "https://pubmed.ncbi.nlm.nih.gov/20966242/" }
   - { label: "NASA, NASA Adds Mission to Artemis Lunar Program, Updates Architecture (27 February 2026)", url: "https://www.nasa.gov/news-release/nasa-adds-mission-to-artemis-lunar-program-updates-architecture/" }
   - { label: "NASA, Artemis I", url: "https://www.nasa.gov/mission/artemis-i/" }
   - { label: "NASA, Artemis II", url: "https://www.nasa.gov/mission/artemis-ii/" }

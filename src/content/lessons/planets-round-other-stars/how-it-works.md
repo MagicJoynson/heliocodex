@@ -1,5 +1,7 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "Wright and others, the frequency of hot Jupiters (arXiv 1205.2273)", url: "https://arxiv.org/abs/1205.2273" }
   - { label: "NASA, Exoplanets", url: "https://science.nasa.gov/exoplanets/" }
   - { label: "NASA, How we find and characterise exoplanets", url: "https://science.nasa.gov/exoplanets/how-we-find-and-characterize/" }
   - { label: "NASA, Types of exoplanet", url: "https://science.nasa.gov/exoplanets/planet-types/" }

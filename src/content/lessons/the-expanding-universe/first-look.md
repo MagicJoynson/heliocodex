@@ -1,5 +1,9 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "Kragh, the history and meanings of the term Big Bang (arXiv 1301.0219)", url: "https://arxiv.org/abs/1301.0219" }
+  - { label: "Leavitt law re-analysis (arXiv 2502.17438)", url: "https://arxiv.org/abs/2502.17438" }
+  - { label: "NASA, JADES-GS-z14-0", url: "https://science.nasa.gov/asset/webb/jades-gs-z14-0-pullout-nircam/" }
   - { label: "NASA, The Big Bang", url: "https://science.nasa.gov/universe/the-big-bang/" }
   - { label: "NASA, Overview of the universe", url: "https://science.nasa.gov/universe/overview/" }
   - { label: "Hubble, A relation between distance and radial velocity among extra-galactic nebulae (PNAS, 1929)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC522427/" }

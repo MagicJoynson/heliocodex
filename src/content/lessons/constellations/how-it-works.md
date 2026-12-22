@@ -1,5 +1,8 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "NASA Stargaze: precession", url: "https://pwg.gsfc.nasa.gov/stargaze/Sprecess.htm" }
+  - { label: "ESA: Gaia, proper motion", url: "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Proper_motion" }
   - { label: "NASA Space Place, What are constellations?", url: "https://spaceplace.nasa.gov/constellations/en/" }
   - { label: "HYG star database v4.4, David Nash", url: "https://codeberg.org/astronexus/hyg" }
   - { label: "IAU, The Constellations (1922, Delporte, 1930)", url: "https://www.iau.org/IAU/IAU/Astronomy-FAQs/Constellations.aspx" }
@@ -70,6 +73,6 @@ The nearest is about 250 light years away and the furthest several times that. C
 
 **What the 3D view shows.** The view draws each figure as lines joining its stars, and each end of a line sits at that star's real place in space, not on a painted dome. Close to the Sun, out as far as the Oort cloud, the figures look just as they do from the Earth, with their names beside them. A few light years further out they begin to change. A star that is close to us shifts a long way against the rest, and a distant one hardly moves, so every figure is pulled out of shape in its own way. Further off still the lines are faded out, because by then they are only a tangle pointing back at the Sun.
 
-A few lines are missing. Nine stars the figures use have no usable distance in the catalogue, so they have no place in space to draw to, and the lines that end on them are left out. Camelopardalis, Cepheus and Sagittarius are the figures that lose most.
+A few lines are missing. A few stars the figures use have no usable distance in the catalogue, so they have no place in space to draw to, and the lines that end on them are left out. Camelopardalis, Cepheus and Sagittarius are the figures that lose most.
 
 The lines themselves are a convention, taken from one modern set of figures that is credited on the [sources page](/sources#beyond). The official constellations are areas of sky, not line drawings.

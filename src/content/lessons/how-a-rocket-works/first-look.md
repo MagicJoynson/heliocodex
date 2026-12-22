@@ -1,5 +1,10 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "NASA, 95 years ago: Goddard’s first liquid-fueled rocket", url: "https://www.nasa.gov/history/95-years-ago-goddards-first-liquid-fueled-rocket/" }
+  - { label: "SpacePolicyOnline, SpaceX Falcon 9 returns to duty, delivers satellites, lands safely (21 December 2015)", url: "https://spacepolicyonline.com/news/spacex-falcon-9-returns-to-duty-delivers-satellites-lands-safely/" }
+  - { label: "NASA, Saturn V Flight Evaluation Trend Report AS-501 through AS-508, Internet Archive/ibiblio copy", url: "https://www.ibiblio.org/apollo/Documents/Saturn_V_Flight_Evaluation_Trend_Report_AS-501_thru_508.pdf" }
+  - { label: "Orloff, Apollo by the Numbers (NASA SP-2000-4029), ground ignition weights", url: "https://history.nasa.gov/SP-4029/Apollo_18-19_Ground_Ignition_Weights.htm" }
   - { label: "NASA Glenn Research Center, Rocket thrust", url: "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/rocket-thrust/" }
   - { label: "NASA Glenn Research Center, Ideal rocket equation", url: "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ideal-rocket-equation/" }
   - { label: "NASA, Dr Robert H. Goddard, American rocketry pioneer", url: "https://www.nasa.gov/dr-robert-h-goddard-american-rocketry-pioneer/" }
@@ -32,8 +37,8 @@ How much a rocket can speed up is set by two things, and NASA's rocket equation 
 
 The hard part is speed. To stay in orbit round the Earth a spacecraft must travel at about 28,000 km an hour, which is 8 km every second. Reaching that speed takes an enormous amount of fuel, and the fuel has to lift itself as well. The Saturn V, the rocket that sent people to the Moon, weighed more than 2,800 tonnes on the launch pad. About nine tenths of that was fuel and the oxygen to burn it. The part that went on to the Moon was about one and a half per cent.
 
-An empty tank is dead weight. So a big rocket is really several rockets stacked one on top of another, called stages. The bottom stage fires first. When its tanks are empty it drops away, and the next one lights, pushing a much lighter rocket than before. The Saturn V had three stages. The first burned for about two and a half minutes, lifted the rocket 68 km, and then fell into the ocean.
+An empty tank is dead weight. So a big rocket is really several rockets stacked one on top of another, called stages. The bottom stage fires first. When its tanks are empty it drops away, and the next one lights, pushing a much lighter rocket than before. The Saturn V had three stages. The first burned for a little over two and a half minutes, lifted the rocket 68 km, and then fell into the ocean.
 
-This is the Saturn V leaving for the Moon on 16 July 1969 with three men on top. It stood 111 metres high, about as tall as a 36-storey building. In its first stage, five engines burned nearly 14 tonnes of fuel and oxygen every second. Together they pushed upward with a force about a fifth greater than the weight of the whole rocket. That small margin is why it seemed to rise so slowly at first.
+This is the Saturn V leaving for the Moon on 16 July 1969 with three men on top. It stood 111 metres high, about as tall as a 36-storey building. In its first stage, five engines burned about 13 tonnes of fuel and oxygen every second. Together they pushed upward with a force about a fifth greater than the weight of the whole rocket. That small margin is why it seemed to rise so slowly at first.
 
 For most of the space age, the big first stage of a rocket was thrown away after one flight. That has changed. This is the first stage of a Falcon 9 rocket on 1 October 2026, landing upright on its own flame after sending four people on their way to the International Space Station. The first landing like this was on 21 December 2015. Since then boosters have landed hundreds of times, and many have flown again.

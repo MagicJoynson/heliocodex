@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "Planck Collaboration, Planck 2018 results. VI. Cosmological parameters", url: "https://arxiv.org/abs/1807.06209" }
   - { label: "Conselice et al., The evolution of galaxy number density at z < 8 and its implications (2016)", url: "https://arxiv.org/abs/1607.03909" }

@@ -1,5 +1,10 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "Gaia archive (DR3 parallaxes)", url: "https://gea.esac.esa.int/archive/" }
+  - { label: "GRAVITY Collaboration (2019): the distance to the Galactic centre", url: "https://arxiv.org/abs/1904.05721" }
+  - { label: "Yaemsiri and others (2010): growth rate of nails", url: "https://pubmed.ncbi.nlm.nih.gov/19744178/" }
+  - { label: "NASA Earth Observatory: Cook’s view of the transit of Venus", url: "https://science.nasa.gov/earth/earth-observatory/cooks-view-of-the-transit-of-venus-78158/" }
   - { label: "NASA/JPL astrodynamic parameters", url: "https://ssd.jpl.nasa.gov/astro_par.html" }
   - { label: "ESA Gaia Data Release 3", url: "https://www.cosmos.esa.int/web/gaia/dr3" }
   - { label: "NASA, where the Voyagers are now", url: "https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/" }

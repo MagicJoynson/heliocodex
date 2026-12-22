@@ -1,5 +1,11 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "NASA, Perseverance rover waypoints (map data)", url: "https://mars.nasa.gov/mmgis-maps/M20/Layers/json/M20_waypoints.json" }
+  - { label: "NASA Science, Curiosity Looks Back After Reaching Elevation Milestone", url: "https://science.nasa.gov/photojournal/nasas-curiosity-looks-back-after-reaching-elevation-milestone/" }
+  - { label: "NASA Technical Reports Server, Assessment of M2020 Terrain Relative Landing Accuracy", url: "https://ntrs.nasa.gov/citations/20230007014" }
+  - { label: "NASA, Perseverance Deploys its Parachute", url: "https://www.nasa.gov/image-article/perseverance-deploys-parachute/" }
+  - { label: "NASA, Mars 2020 Perseverance Landing Press Kit", url: "https://mars.nasa.gov/system/downloadable_items/45585_mars_2020_landing_press_kit.pdf" }
   - { label: "NASA, Voyager mission overview", url: "https://science.nasa.gov/mission/voyager/mission-overview/" }
   - { label: "NASA, Where are Voyager 1 and Voyager 2 now?", url: "https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/" }
   - { label: "NASA Photojournal, Neptune full disk (PIA01492)", url: "https://photojournal.jpl.nasa.gov/catalog/PIA01492" }

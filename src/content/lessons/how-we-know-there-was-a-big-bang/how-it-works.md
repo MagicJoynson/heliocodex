@@ -1,5 +1,12 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "Fields, the primordial lithium problem (arXiv 1203.3551)", url: "https://arxiv.org/abs/1203.3551" }
+  - { label: "Chaboyer and others, a younger age for the universe (arXiv astro-ph/9706128)", url: "https://arxiv.org/abs/astro-ph/9706128" }
+  - { label: "American Institute of Physics, Big Bang or steady state", url: "https://history.aip.org/exhibits/cosmology/ideas/bigbang.htm" }
+  - { label: "Bondi and Gold, the steady-state theory (1948)", url: "https://articles.adsabs.harvard.edu/pdf/1948MNRAS.108..252B" }
+  - { label: "Kragh, the history and meanings of the term Big Bang (arXiv 1301.0219)", url: "https://arxiv.org/abs/1301.0219" }
+  - { label: "NASA, Hubble digs deeply toward the Big Bang", url: "https://science.nasa.gov/missions/hubble/nasa-hubble-digs-deeply-toward-big-bang/" }
   - { label: "NASA, The Big Bang", url: "https://science.nasa.gov/universe/the-big-bang/" }
   - { label: "ESA, Planck and the cosmic microwave background", url: "https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_and_the_cosmic_microwave_background" }
   - { label: "Particle Data Group, review of Big Bang nucleosynthesis (2024)", url: "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-bbang-nucleosynthesis.pdf" }

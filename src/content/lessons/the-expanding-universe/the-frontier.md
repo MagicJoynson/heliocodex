@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "Riess and others 2022, the Hubble constant from Cepheids and supernovae", url: "https://arxiv.org/abs/2112.04510" }
   - { label: "Planck Collaboration 2020, cosmological parameters", url: "https://arxiv.org/abs/1807.06209" }

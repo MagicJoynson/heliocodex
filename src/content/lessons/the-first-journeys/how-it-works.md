@@ -1,5 +1,11 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "NASA, Beyond Earth: a chronicle of deep space exploration", url: "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf" }
+  - { label: "Russian Space Web, Vostok 1 in orbit", url: "https://www.russianspaceweb.com/vostok1_orbit.html" }
+  - { label: "Russian Space Web, Vostok 1 landing", url: "https://www.russianspaceweb.com/vostok1_landing.html" }
+  - { label: "Smithsonian National Air and Space Museum, Gagarin and Shepard", url: "https://airandspace.si.edu/explore/stories/gagarin-vs-shepard" }
+  - { label: "NASA, the moonwalkers", url: "https://science.nasa.gov/moon/moon-walkers/" }
   - { label: "NASA History, Korolev, Sputnik, and the International Geophysical Year", url: "https://www.nasa.gov/history/sputnik/siddiqi.html" }
   - { label: "NASA History, Sputnik and the Dawn of the Space Age", url: "https://www.nasa.gov/history/sputnik/index.html" }
   - { label: "Russian Space Web, Sputnik's mission", url: "http://www.russianspaceweb.com/sputnik_mission.html" }

@@ -1,5 +1,8 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "NASA image library, Hubble released from Atlantis, 19 May 2009 (s125e011921)", url: "https://images.nasa.gov/details/s125e011921" }
+  - { label: "Newton, A Treatise of the System of the World (1728), Internet Archive", url: "https://archive.org/details/1728-newton-a-treatise-of-the-system-of-the-world" }
   - { label: "NASA, Basics of Space Flight, chapter 3", url: "https://science.nasa.gov/learn/basics-of-space-flight/chapter3-1/" }
   - { label: "NASA NSSDC Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
   - { label: "NASA NSSDC Moon fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }

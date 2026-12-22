@@ -1,5 +1,8 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "Iess and others (2019): abstract at PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/30655447/" }
+  - { label: "Keeler (1895): a spectroscopic proof of the meteoric constitution of Saturn’s rings", url: "https://doi.org/10.1086/140074" }
   - { label: "NASA NSSDC, Saturnian rings fact sheet (edges of the rings, surface densities)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/satringfact.html" }
   - { label: "NASA NSSDC, Saturn fact sheet (radius, density, GM and the flattening of its gravity, J2)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html" }
   - { label: "NASA JPL, mean orbital elements of Saturn's moons (distances, Mimas's period)", url: "https://ssd.jpl.nasa.gov/sats/elem/" }
