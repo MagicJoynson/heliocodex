@@ -11,6 +11,19 @@ sources:
   - { label: "NASA, Hubble and Gaia team up", url: "https://science.nasa.gov/missions/hubble/hubble-and-gaia-team-up-to-fuel-cosmic-conundrum/" }
   - { label: "NASA, a new milestone in the mystery of the universe's expansion rate", url: "https://science.nasa.gov/missions/hubble/hubble-reaches-new-milestone-in-mystery-of-universes-expansion-rate/" }
   - { label: "McConnachie 2012, distances of the Local Group galaxies", url: "https://doi.org/10.1088/0004-6256/144/1/4" }
+questions:
+  - kind: recall
+    q: "Which rung of the ladder uses the tiny shift of a star as the Earth goes round the Sun?"
+    a: "Parallax."
+    why: "It reaches stars in our own galaxy, and Gaia measured the parallax of Cepheids to set their brightness."
+  - kind: apply
+    q: "Why does an error in the Cepheid rung spoil the distances to far galaxies?"
+    a: "Each rung is set by the one below, so the error is carried up."
+    why: "A mistake on a low rung is carried up to every rung above, which is why so much work goes into the bottom."
+  - kind: mistake
+    q: "Do the ladder and the oldest light give the same Hubble constant?"
+    a: "No. The ladder gives 73 and the oldest light predicts 67.4."
+    why: "The two do not agree, and that is still being worked out."
 ---
 **Stars that change.** A variable star is one whose brightness changes. There are several reasons it can happen. Some stars are really two, and one passes in front of the other. Others truly change, because the star itself swells and shrinks. Mira, a red giant, takes 331 days over each cycle and at its faintest is more than a hundred times dimmer to the eye than at its brightest.
 

@@ -8,6 +8,19 @@ sources:
   - { label: "Sawala et al., No certainty of a Milky Way-Andromeda collision (Nature Astronomy, 2025; arXiv copy)", url: "https://arxiv.org/abs/2408.00064" }
   - { label: "NASA, NASA's Hubble Shows Milky Way is Destined for Head-On Collision (31 May 2012)", url: "https://science.nasa.gov/missions/hubble/nasas-hubble-shows-milky-way-is-destined-for-head-on-collision" }
 lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "Which gathered first, dark matter or ordinary gas?"
+    a: "Dark matter. Gas then fell into its clumps and cooled to make stars."
+    why: "Most of the matter in the universe is dark matter, which pulls with gravity but gives off no light."
+  - kind: apply
+    q: "Two large spiral galaxies merge. What kind of galaxy is usually left?"
+    a: "A round, featureless one whose gas has been used up."
+    why: "Gravity scrambles the orderly orbits of the stars, and gas clouds collide and make stars furiously for a few hundred million years."
+  - kind: mistake
+    q: "When two galaxies collide, do their stars smash into each other?"
+    a: "Almost none do. The gaps between stars are too wide."
+    why: "The nearest star is about 29 million times further away than the Sun is wide."
 ---
 **What comes first.** Most of the matter in the universe is dark matter, which pulls with gravity but gives off no light. It gathered into clumps first, and ordinary gas fell into the clumps and cooled there until it could make stars. That is why galaxies sit where the cosmic web is thickest: both were shaped by the same pull.
 

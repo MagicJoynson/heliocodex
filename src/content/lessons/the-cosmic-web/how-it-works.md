@@ -5,6 +5,19 @@ sources:
   - { label: "Tully et al. 2014, Nature 513, 71", url: "https://doi.org/10.1038/nature13674" }
   - { label: "Mei et al. 2007, Astrophysical Journal 655, 144", url: "https://doi.org/10.1086/509598" }
 lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "What does the 3D map use as its ruler for distance?"
+    a: "The expansion of the universe: speed equals the Hubble constant times distance."
+    why: "The speed is read from the redshift of each galaxy’s light."
+  - kind: apply
+    q: "A galaxy’s light shows it moving away at 7,000 km/s. Taking 70 km/s per megaparsec, how far away is it?"
+    a: "About 100 megaparsecs."
+    why: "Distance is speed divided by the Hubble constant, and it can be several per cent out because the constant is only roughly known."
+  - kind: mistake
+    q: "Is a nearby galaxy’s speed all due to the expansion of space?"
+    a: "No. Galaxies also fall towards each other, and for nearby ones that matters."
+    why: "Virgo comes out at about 50 million light years from its speed, but a direct measurement is a good deal different."
 ---
 The cosmic web is the largest pattern there is. This level goes up through its parts in order of size, then looks at how a map of it is made and how far that map can be trusted.
 

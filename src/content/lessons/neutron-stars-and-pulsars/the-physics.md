@@ -8,6 +8,19 @@ sources:
   - { label: "Mamajek and others, IAU 2015 Resolution B3 on Recommended Nominal Conversion Constants for Selected Solar and Planetary Properties", url: "https://arxiv.org/abs/1510.07674" }
   - { label: "NIST, the Newtonian constant of gravitation", url: "https://physics.nist.gov/cgi-bin/cuu/Value?bg" }
 lastChecked: 2026-11-13
+questions:
+  - kind: recall
+    q: "What are the two numbers the catalogue gives for most pulsars?"
+    a: "The period P, and Ṗ, the rate at which the period grows."
+    why: "Almost everything in the level is worked out from those two."
+  - kind: apply
+    q: "A pulsar’s period is 0.0014 seconds. What can you say about its density from the spin alone?"
+    a: "It must be at least about 7 × 10¹⁶ kg in every cubic metre."
+    why: "Any less dense and gravity at the equator could not hold the surface on, so the star would fly apart."
+  - kind: mistake
+    q: "Is a pulsar’s age simply its period divided by Ṗ?"
+    a: "No. The characteristic age is P over 2Ṗ, and only if the star was born spinning much faster."
+    why: "The braking index of 3 for a spinning magnet in empty space gives P/(n − 1)Ṗ, and the bracket is close to 1 only for a fast birth."
 ---
 This level works from real measurements. The ATNF Pulsar Catalogue, kept by Australia's national science agency, lists 4,503 pulsars in its version 2.9.0. For most of them it gives two numbers, and almost everything below is worked out from those two. The sums are done here, from the catalogue's values, unless a source is named.
 

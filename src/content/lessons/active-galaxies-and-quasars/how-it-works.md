@@ -6,6 +6,19 @@ sources:
   - { label: "NASA Imagine the Universe, active galaxies as X-ray and gamma-ray sources", url: "https://imagine.gsfc.nasa.gov/science/objects/active_galaxies2.html" }
   - { label: "US National Science Foundation 2019, astronomers capture first image of a black hole", url: "https://www.nsf.gov/news/astronomers-capture-first-image-black-hole" }
 lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "What is the torus in an active galaxy?"
+    a: "A clumpy ring of cooler dust round the disc, shaped like a doughnut."
+    why: "It hides the centre from some directions."
+  - kind: apply
+    q: "An active galaxy looks much brighter and flickers more than others of its kind. What might be going on?"
+    a: "Its jet points almost straight at us, so it is a blazar."
+    why: "Much of the difference between kinds is thought to be the angle we look from."
+  - kind: mistake
+    q: "Does a quasar show a new kind of object, unlike a Seyfert galaxy?"
+    a: "Not necessarily. They may be the same kind of engine seen from different sides or at different power."
+    why: "Astronomers named several kinds before they understood them, and much of the difference is now thought to be the angle."
 ---
 **What makes a galaxy active.** In an ordinary galaxy, the light is the sum of its stars. Around 10 per cent of known galaxies give out far more than that, from a small core whose brightness changes with time. The centre of an active galaxy is more than 100 times brighter than all its stars together, and much of the extra comes out as infrared, radio waves, ultraviolet and X-rays. Spirals, ellipticals and irregulars can all be active.
 

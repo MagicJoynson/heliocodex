@@ -6,6 +6,19 @@ sources:
   - { label: "NASA Hubble, Caldwell 60 and 61, the Antennae galaxies", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-60-61/" }
   - { label: "ESA, Gaia uncovers a major event in the formation of the Milky Way", url: "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Galactic_ghosts_Gaia_uncovers_major_event_in_the_formation_of_the_Milky_Way" }
 lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "What happens to the gas clouds when two galaxies collide?"
+    a: "They run into each other, and the squeezing makes huge numbers of new stars."
+    why: "Gas clouds are big enough to collide, unlike the stars."
+  - kind: apply
+    q: "Two galaxies are seen part way through joining, with bright blue clumps and glowing pink gas. What are the blue clumps?"
+    a: "Huge numbers of newly made stars."
+    why: "Squeezed gas clouds make stars, as in the Antennae."
+  - kind: mistake
+    q: "When two galaxies meet, do their stars crash into each other like cars?"
+    a: "No. The stars are so far apart that hardly any touch."
+    why: "A galaxy is mostly empty space."
 ---
 Galaxies do not stay apart for ever. Their gravity pulls them towards their neighbours, and sometimes two of them meet.
 

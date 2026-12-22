@@ -6,6 +6,19 @@ sources:
   - { label: "ESO, A postcard from extragalactic space? NGC 6744 (2011)", url: "https://www.eso.org/public/news/eso1118/" }
   - { label: "Reid and others 2019, Astrophysical Journal 885, 131", url: "https://arxiv.org/abs/1910.03357" }
 lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "What is the winding problem?"
+    a: "Inner stars lap outer ones, so arms made of fixed stars would wind up tight within a few turns."
+    why: "Yet real arms stay open."
+  - kind: apply
+    q: "A galaxy has two long, sweeping arms and a small companion passing close by. Which cause fits?"
+    a: "The companion’s gravity stirring the disc, as for the Whirlpool."
+    why: "A passing companion tends to make two long arms."
+  - kind: mistake
+    q: "Is it settled how spiral arms begin and last?"
+    a: "No. Astronomers are still arguing, and models suggest arms are often short-lived and recurrent."
+    why: "A 2014 review concluded something less tidy than one long-lived wave."
 ---
 **The winding problem.** The Sun takes about 230 million years to go once round the centre of the galaxy. A star half as far out takes about half as long, because stars across most of the disc move at much the same speed and the inner ones have a shorter road. After a single turn of the outer star, the inner one is a whole lap ahead. The galaxy is about 13 billion years old, time enough for the Sun's part of it to have gone round more than fifty times (worked out here from those two figures). Arms made of fixed stars would have been wound into a smooth blur long ago.
 

@@ -5,6 +5,19 @@ sources:
   - { label: "Madau and Dickinson, Cosmic star formation history (2014)", url: "https://arxiv.org/abs/1403.0007" }
   - { label: "ESA/Hubble, Hubble explores the origins of modern galaxies (heic1315)", url: "https://esahubble.org/news/heic1315/" }
   - { label: "ESA, Galactic ghosts: Gaia uncovers major event in the formation of the Milky Way (31 October 2018)", url: "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Galactic_ghosts_Gaia_uncovers_major_event_in_the_formation_of_the_Milky_Way" }
+questions:
+  - kind: recall
+    q: "When did star making in the universe reach its peak?"
+    a: "About 3.5 billion years after the beginning."
+    why: "It has been falling away ever since."
+  - kind: apply
+    q: "A deep photograph shows a blue, untidy galaxy and a smooth red one, both seen as they were 11 billion years ago. What does that show?"
+    a: "Galaxies had already settled into two families early on."
+    why: "Hubble’s survey found that galaxies of every size already fit the familiar classes."
+  - kind: mistake
+    q: "Did galaxies form whole, as they look now?"
+    a: "No. Small clumps formed first, then fell together into bigger galaxies."
+    why: "Small galaxies joined into middling ones, and middling ones into big ones."
 ---
 Light takes time to cross space, so a telescope that looks far away looks back in time. This real photograph looks further back than almost any other. It holds nearly 10,000 galaxies, and the faintest are seen as they were when the universe was 800 million years old. They are not grand spirals. They are small and ragged, a zoo of odd shapes. Some look like toothpicks and some like links on a bracelet.
 

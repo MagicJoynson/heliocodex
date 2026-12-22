@@ -3,6 +3,19 @@ sources:
   - { label: "OpenStax Astronomy 2e, 20.1 The interstellar medium", url: "https://openstax.org/books/astronomy-2e/pages/20-1-the-interstellar-medium" }
   - { label: "OpenStax Astronomy 2e, 20.2 Interstellar gas", url: "https://openstax.org/books/astronomy-2e/pages/20-2-interstellar-gas" }
   - { label: "ESO, How to become a star: the dark cloud Barnard 68 (2001)", url: "https://www.eso.org/public/news/eso0102/" }
+questions:
+  - kind: recall
+    q: "What is most of the stuff between the stars?"
+    a: "Hydrogen gas."
+    why: "About 99 per cent of the material is gas and about 1 per cent is dust."
+  - kind: apply
+    q: "A patch of the Milky Way looks like a hole with no stars. What is the likely cause?"
+    a: "A dark cloud of dust and gas in front of the stars, like Barnard 68."
+    why: "Infrared shows the stars behind it, so they are there but hidden."
+  - kind: mistake
+    q: "Are the dark rifts in the Milky Way gaps with no stars?"
+    a: "No. They are clouds of dust lying in front and blocking the light behind."
+    why: "Infrared light slips past the dust and shows the stars."
 ---
 Look at the Milky Way on a dark night and you see a band of light with dark rifts running along it. The rifts are not gaps in the stars. They are clouds of dust lying in front, blocking the light of everything behind. The space between the stars is not empty. It holds gas, and mixed into the gas a little dust.
 

@@ -9,6 +9,19 @@ sources:
   - { label: "Binggeli, The Virgo Cluster (NASA/IPAC Extragalactic Database essay)", url: "https://ned.ipac.caltech.edu/level5/ESSAYS/Binggeli/binggeli.html" }
   - { label: "Chandra X-ray Observatory, Perseus Cluster sound waves (2003)", url: "https://chandra.harvard.edu/press/03_releases/press_090903.html" }
 lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "What did Fritz Zwicky find about the Coma Cluster in 1933?"
+    a: "Its galaxies were moving far too fast for the visible mass to hold them."
+    why: "This was the first sign of dark matter."
+  - kind: apply
+    q: "Why are the galaxies in the middle of a cluster mostly yellow ovals?"
+    a: "They are ellipticals with old stars and little gas left to make new ones."
+    why: "Spirals like ours are commoner further out."
+  - kind: mistake
+    q: "Are the galaxies in a cluster flying apart with the expansion of the universe?"
+    a: "No. Inside a cluster gravity has won, so it holds together and does not expand."
+    why: "Superclusters are the looser gatherings that the expansion can pull apart."
 ---
 | What is in a cluster | How it is seen | How much |
 |---|---|---|

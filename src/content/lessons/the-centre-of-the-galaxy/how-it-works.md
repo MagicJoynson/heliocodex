@@ -7,6 +7,19 @@ sources:
   - { label: "ESO, A 340-million pixel starscape from Paranal", url: "https://www.eso.org/public/images/eso0934a/" }
   - { label: "Nobel Prize in Physics 2020", url: "https://www.nobelprize.org/prizes/physics/2020/summary/" }
 lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "How do astronomers weigh the black hole at the centre?"
+    a: "By measuring the size and period of the orbits of stars around it."
+    why: "The speed of an orbit depends on the mass at its middle."
+  - kind: apply
+    q: "A second star has an orbit twice as long as S2’s at the same size. What does that say about the mass at the middle?"
+    a: "It would be a different mass, since a longer period at the same size means weaker pull."
+    why: "Orbit size and period together fix the mass, so a longer period at the same size means less mass."
+  - kind: mistake
+    q: "Does the 2022 picture show the black hole itself?"
+    a: "No. It shows the dark shadow inside a bright ring of glowing gas."
+    why: "The black hole is completely dark."
 ---
 | | The centre of the Milky Way |
 |---|---|

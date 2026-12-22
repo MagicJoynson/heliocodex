@@ -6,6 +6,19 @@ sources:
   - { label: "NASA 2012, Hubble shows the Milky Way is destined for a head-on collision", url: "https://science.nasa.gov/missions/hubble/nasas-hubble-shows-milky-way-is-destined-for-head-on-collision/" }
   - { label: "NASA 2025, Hubble casts doubt on the certainty of a galactic collision", url: "https://science.nasa.gov/missions/hubble/apocalypse-when-hubble-casts-doubt-on-certainty-of-galactic-collision/" }
 lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "What is a galaxy that is making stars furiously after a collision called?"
+    a: "A starburst galaxy."
+    why: "Squeezed gas makes stars, and clouds of gas and dust are big enough to hit each other."
+  - kind: apply
+    q: "Gaia finds about 30,000 stars moving on long stretched paths the opposite way to the rest. What does that suggest?"
+    a: "They came from a smaller galaxy that the Milky Way swallowed long ago."
+    why: "Stars keep a memory of where they came from in the way they move."
+  - kind: mistake
+    q: "Is it certain that Andromeda will collide with the Milky Way?"
+    a: "No. The 2025 work gives about an even chance in the next 10 billion years."
+    why: "The 2012 result said a direct collision in about 4 billion years, but later measurements carried every uncertainty through."
 ---
 **Why galaxies meet at all.** Space as a whole is expanding, and distant galaxies are carried away from us. Inside a group or a cluster, though, gravity is stronger than the expansion, and the members fall towards one another. Over billions of years that makes meetings common, and signs of them are seen all across the universe. If two galaxies meet too slowly to carry on past each other, they join into one larger galaxy. This is one of the ways galaxies grow.
 

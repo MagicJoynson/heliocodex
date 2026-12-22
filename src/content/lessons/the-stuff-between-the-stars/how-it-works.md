@@ -7,6 +7,19 @@ sources:
   - { label: "Harvard CfA, A 1,000-light-year-wide bubble surrounds Earth (Local Bubble, 2022)", url: "https://www.cfa.harvard.edu/news/1000-light-year-wide-bubble-surrounding-earth-source-all-nearby-young-stars" }
   - { label: "Zucker et al., The Local Bubble's origin in star formation and supernovae (Nature 2022, arXiv)", url: "https://arxiv.org/abs/2201.05124" }
 lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "Why does dust make a star look redder?"
+    a: "The grains scatter blue light more than red."
+    why: "The grains are about the size of the waves of visible light."
+  - kind: apply
+    q: "A star seen through a dusty cloud looks both fainter and redder than a twin outside it. What explains both?"
+    a: "The dust scatters blue light away and so dims and reddens the star."
+    why: "Longer infrared waves are bigger than the grains and pass through."
+  - kind: mistake
+    q: "Is the 21 centimetre signal made by hot gas?"
+    a: "No. It comes from cold hydrogen when the electron’s spin flips to the lower-energy direction."
+    why: "Cold hydrogen gives out no ordinary light, only this faint radio signal."
 ---
 **How much is there.** Of the material between the stars, about 99 parts in 100 are gas and about 1 is dust. All of it together comes to roughly 15 per cent of the mass of the galaxy's stars, about 10 billion times the mass of the Sun.
 

@@ -2,6 +2,19 @@
 sources:
   - { label: "NASA, Galaxies", url: "https://science.nasa.gov/universe/galaxies/" }
   - { label: "NASA, Types of galaxy", url: "https://science.nasa.gov/universe/galaxies/types/" }
+questions:
+  - kind: recall
+    q: "What are the three main shapes of galaxy?"
+    a: "Spirals, ellipticals and irregulars."
+    why: "A fourth, in-between kind, the lenticular, has a bulge and disc but no arms."
+  - kind: apply
+    q: "A smooth, egg-shaped galaxy has almost no gas or dust. What can you say about its stars?"
+    a: "They are mostly old, since there is little left to make new ones."
+    why: "Ellipticals are mostly old, yellow and red stars."
+  - kind: mistake
+    q: "Are galaxies spread evenly through space, like dust in a sunbeam?"
+    a: "No. They gather in groups and clusters, joined into threads round huge empty spaces."
+    why: "From far enough away the clusters join up like the inside of a sponge."
 ---
 A galaxy is an island of stars. Ours, the Milky Way, has a few hundred billion. Between galaxies there is almost nothing at all.
 

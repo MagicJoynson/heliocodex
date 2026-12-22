@@ -7,6 +7,19 @@ sources:
   - { label: "NASA, the Andromeda Galaxy", url: "https://science.nasa.gov/universe/galaxies/andromeda/" }
   - { label: "Reid and others 2019, Astrophysical Journal 885, 131", url: "https://arxiv.org/abs/1910.03357" }
 lastChecked: 2026-11-24
+questions:
+  - kind: recall
+    q: "About how long does the Sun take to go once round the centre of the galaxy?"
+    a: "About 230 million years."
+    why: "It moves at about 230 km/s."
+  - kind: apply
+    q: "A star is twice as far from the centre as the Sun and moves at about the same speed. Roughly how long is its lap?"
+    a: "About twice as long, near 460 million years."
+    why: "The path is twice as long at the same speed, so the lap takes twice the time."
+  - kind: mistake
+    q: "Are the spiral arms fixed lanes made of the same stars?"
+    a: "No. They are better thought of as traffic jams that stars move in and out of."
+    why: "Stars nearer the centre complete their orbits sooner, so fixed arms would wind up tight."
 ---
 Working out the shape of the Milky Way is like mapping a forest from one spot inside it. Nearby trees hide the distant ones, and you cannot step outside for a look. Dust between the stars blocks ordinary light across most of the disc, so much of the map comes from infrared light and radio waves, which pass through dust.
 

@@ -4,6 +4,19 @@ sources:
   - { label: "Chandra X-ray Observatory, Groups and clusters of galaxies", url: "https://chandra.harvard.edu/xray_sources/galaxy_clusters.html" }
   - { label: "Chandra X-ray Observatory, 1E 0657-56: the Bullet Cluster (2006)", url: "https://chandra.harvard.edu/photo/2006/1e0657/" }
   - { label: "ESA/Hubble, The last of the Frontier Fields: Abell 370 (2017)", url: "https://esahubble.org/images/heic1711a/" }
+questions:
+  - kind: recall
+    q: "Why is the gas between a cluster’s galaxies seen in X-rays and not in ordinary light?"
+    a: "It is at 30 to 100 million degrees, far too hot to give out ordinary light."
+    why: "Gas that hot shines in X-rays."
+  - kind: apply
+    q: "A cluster’s galaxies and gas add up to far too little mass to hold it together, yet it does not fly apart. What does that suggest?"
+    a: "There is about six times more mass that gives out no light of any kind."
+    why: "Something unseen must supply the gravity, and lensing arcs weigh it independently."
+  - kind: mistake
+    q: "Does the cluster in the Hydra A picture have no weather because space is empty?"
+    a: "No. Chandra sees weather systems millions of light years across in its hot gas."
+    why: "The gas is thin but vast, and its clouds of different temperature move about."
 ---
 Nearly every smudge in this photograph is a whole galaxy. They belong to the Coma Cluster, about 300 million light years away, which holds more than a thousand of them. Most are smooth yellow ovals full of old stars. Gravity holds them all together, and they swarm round one another like bees.
 

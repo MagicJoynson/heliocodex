@@ -4,6 +4,14 @@ order: 3
 summary: "Some stars brighten and fade on a steady beat, and the beat gives away how bright they truly are. That is how other galaxies' distances were first found."
 scene: "Drawings that follow the first look: a variable star and its changing brightness, two Cepheids with slow and quick beats, a torch against a lighthouse, Hubble’s Cepheid in Andromeda, and one whole beat as a graph."
 view: { target: local-group, highlight: [andromeda] }
+guess:
+  question: "A lamp is moved ten times further away. How much fainter does it look?"
+  options:
+    - { label: "10 times fainter" }
+    - { label: "100 times fainter" }
+    - { label: "1,000 times fainter" }
+  answer: 1
+  reveal: "100 times fainter, because light thins out with the square of the distance. That is how Cepheids give distances."
 terms: [variable-star, cepheid, standard-candle, distance-ladder, parallax, inverse-square-law, supernova, hubble-constant]
 needs: [measuring-distance, kinds-of-galaxy]
 next: [the-expanding-universe]
