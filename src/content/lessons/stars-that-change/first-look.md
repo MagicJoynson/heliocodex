@@ -1,10 +1,13 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "ESA/Hubble, Hubble image of variable star RS Puppis", url: "https://esahubble.org/images/heic1323a/" }
   - { label: "SEDS, Mira (Omicron Ceti)", url: "https://spider.seds.org/spider/Vars/mira.html" }
   - { label: "Society for Popular Astronomy, Guide to Algol (Beta Persei)", url: "https://www.popastro.com/variablestar/reference/guides/guide-to-algol-beta-persei/" }
   - { label: "ESO, Telescope sees surface of dim Betelgeuse", url: "https://www.eso.org/public/news/eso2003/" }
   - { label: "ESO, Mystery of Betelgeuse’s dip in brightness solved", url: "https://www.eso.org/public/news/eso2109/" }
+  - { label: "Astronomy magazine, the original Cepheid variable", url: "https://www.astronomy.com/science/track-down-the-original-cepheid-variable/" }
+  - { label: "NASA, TSIS-1 (the Sun’s total output and how it varies)", url: "https://science.nasa.gov/mission/tsis-1/" }
 questions:
   - kind: recall
     q: "How long does Delta Cephei take over each breath?"
