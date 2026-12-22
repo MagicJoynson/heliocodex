@@ -411,9 +411,16 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   flight.dragFrom(deep.labels);
   // ---- which words on the page have a world behind them, so the page can darken the picture there and nowhere else.
   // Worked out from where each world is, not read back from the picture, so it costs next to nothing and can follow every frame
-  let words: { boxes: DOMRect[]; tell: (cover: number[], wall: number) => void } | null = null;
+  let words: { boxes: DOMRect[]; tell: (cover: number[], wall: number, glare: number) => void } | null = null;
   /** how many pixels short of a word the darkening begins; it is complete by the time the world's edge reaches it */
   const COVER_FROM = 48;
+  /** how much of the view the Sun's glare takes: 0 while it is a small disc or out of sight, 1 from the size it has when you arrive there */
+  const glareOf = () => {
+    const to = sub(sunPos, flight.pos), d = len(to), size = Math.asin(Math.min(1, radOf('sun') / Math.max(d, 1)));
+    const fw = new THREE.Vector3(0, 0, -1).applyQuaternion(flight.q), off = Math.acos(Math.max(-1, Math.min(1, vdot(scale(to, 1 / Math.max(d, 1)), [fw.x, fw.y, fw.z])))) - size;
+    const px = (size * o.canvas.clientHeight) / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
+    return smooth(12, 28, px) * (1 - smooth(0.8, 1, off));
+  };
   /** for each box: 0 with nothing behind it, 1 when a world touches any part of it */
   const coverOf = (boxes: DOMRect[]): number[] => {
     const F = o.canvas.clientHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))), cx = o.canvas.clientWidth / 2, cy = o.canvas.clientHeight / 2;
@@ -893,7 +900,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       renderer.setRenderTarget(null);
       post = null;
     }
-    if (words) words.tell(flight.mode === 'cruise' ? words.boxes.map(() => 0) : coverOf(words.boxes), wall);
+    if (words) words.tell(flight.mode === 'cruise' ? words.boxes.map(() => 0) : coverOf(words.boxes), wall, glareOf());
 
     // tell the margin where we are, when that changes (and the distance at most once a second)
     if (contextCbs.size) {
@@ -1178,8 +1185,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     drift(v: number) { flight.setDrift(v); },
     /** the look slider, 0.25 to 3 (1 is about 0.08 degrees a pixel) */
     setLookSens(v: number) { flight.setLookSens(v); },
-    /** the page's words that lie straight on the picture: told after every frame how much of a world is behind each (0 to 1). Call it again when they move */
-    watchWords(boxes: DOMRect[], tell: (cover: number[], wall: number) => void) { words = boxes.length ? { boxes, tell } : null; },
+    /** the page's words that lie straight on the picture: told after every frame how much of a world is behind each (0 to 1), and how much of the view is the Sun's glare. Call it again when they move */
+    watchWords(boxes: DOMRect[], tell: (cover: number[], wall: number, glare: number) => void) { words = boxes.length ? { boxes, tell } : null; },
     /** brake at once, mid-trip: you stay where you are, flying free, and the place named is the one nearest */
     stop() {
       if (flight.mode !== 'cruise') return;
