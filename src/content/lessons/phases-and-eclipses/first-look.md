@@ -4,6 +4,19 @@ sources:
   - { label: "NASA, eclipses", url: "https://science.nasa.gov/eclipses/" }
   - { label: "NASA Goddard, Catalog of Solar Eclipses 1901 to 2000", url: "https://eclipse.gsfc.nasa.gov/SEcat5/SE1901-2000.html" }
   - { label: "Jones et al., The Frequency of Solar Eclipses for a Given Place: A New Approach to a Classic Question", url: "https://arxiv.org/abs/2602.04797" }
+questions:
+  - kind: recall
+    q: "Why is there not an eclipse of the Moon every month?"
+    a: "The Moon’s path is slightly tilted."
+    why: "In most months the Moon passes just above or below the Earth’s shadow."
+  - kind: apply
+    q: "At new Moon, which half of the Moon is lit by the Sun?"
+    a: "The half that faces away from us."
+    why: "Half of the Moon is always lit, and at new Moon the lit half is turned away from the Earth, so we see nothing."
+  - kind: mistake
+    q: "Is the dark part of the Moon the Earth’s shadow?"
+    a: "No. It is the Moon’s own night side."
+    why: "Half of the Moon is always lit by the Sun, and what changes is how much of that lit half is turned towards us."
 ---
 Half of the Moon is always lit by the Sun, just as half of the Earth is always in daylight. What changes is how much of that lit half is turned towards us.
 

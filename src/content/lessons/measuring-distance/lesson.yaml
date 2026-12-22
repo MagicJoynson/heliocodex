@@ -4,6 +4,10 @@ order: 2
 summary: "Why astronomers keep four different rulers, and when each one is used."
 scene: "One gap shown in each unit in turn, with a pulse of light crossing it in real time."
 view: { target: earth, facing: sun, distanceKm: 2000000 }
+wrong:
+  idea: "A light year is a length of time."
+  why: "It is a length of road: the distance light covers in a year, about 9.5 million million km."
+  source: { label: "Percy, Common misconceptions about the universe (University of Toronto), citing Comins, Heavenly Errors (Columbia University Press, 2001)", url: "https://www.astro.utoronto.ca/~percy/miscons2019.pdf" }
 terms: [astronomical-unit, light-year, parsec, parallax, arcsecond, light-time]
 needs: [how-big-is-space]
 next: [light-the-only-messenger, the-distance-ladder]

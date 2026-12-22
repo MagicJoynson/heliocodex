@@ -6,6 +6,19 @@ sources:
   - { label: "NASA, Voyager 1", url: "https://science.nasa.gov/mission/voyager/voyager-1/" }
   - { label: "UC San Diego (APOLLO project), The Basics of Lunar Ranging", url: "https://tmurphy.physics.ucsd.edu/apollo/basics.html" }
   - { label: "NIST, To the Moon and Back in 2.5 Seconds", url: "https://www.nist.gov/nist-time-capsule/any-object-any-need-call-nist/moon-and-back-25-seconds" }
+questions:
+  - kind: recall
+    q: "How far away is the nearest star beyond the Sun, in light years?"
+    a: "4.25 light years."
+    why: "Its light takes four and a quarter years to arrive, and a light year is how far light goes in a year, about 9.5 million million km."
+  - kind: apply
+    q: "A rover on Mars is 400 million km away. Why can its drivers not steer it with a joystick?"
+    a: "Each radio signal takes up to 22 minutes each way."
+    why: "Radio travels at the speed of light, so the drivers send a list of moves for the whole day and find out later how it went."
+  - kind: mistake
+    q: "Is a light year a length of time?"
+    a: "No. It is a distance."
+    why: "It is the distance light covers in a year, a length of road named after how long something takes to cover it."
 ---
 You would not give the distance from Manchester to Sydney in millimetres. Space has the same problem, only worse, so astronomers keep a few rulers of different lengths.
 

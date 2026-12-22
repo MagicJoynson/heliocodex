@@ -4,6 +4,19 @@ sources:
   - { label: "Royal Museums Greenwich, Astronomy without a telescope", url: "https://www.rmg.co.uk/stories/space-astronomy/astronomy-naked-eye" }
   - { label: "Sky & Telescope, Why we can see in the dark", url: "https://skyandtelescope.org/astronomy-blogs/why-we-can-see-in-the-dark/" }
   - { label: "ESO, The Milky Way panorama", url: "https://www.eso.org/public/images/eso0932a/" }
+questions:
+  - kind: recall
+    q: "About how long do your eyes need in the dark to become as sharp as they will get?"
+    a: "About thirty minutes."
+    why: "After a quarter of an hour you see many more stars, and by about thirty minutes your eyes are at their best."
+  - kind: apply
+    q: "You want to see a very faint star. Where should you look?"
+    a: "A little to one side of it."
+    why: "The rod cells that work in dim light lie round the edges of the eye’s centre, which is why looking slightly aside, called averted vision, helps."
+  - kind: mistake
+    q: "Is a night with a bright full Moon a good one for seeing faint things?"
+    a: "No. Around the new Moon is best."
+    why: "The Moon lights the sky, and a bright one drowns the fainter stars."
 ---
 Everything on this site began with someone going outside and looking up. You can do the same tonight, and you need nothing but your eyes. The first thing to give them is time. Step out of a lit room and you see a handful of stars. Wait a quarter of an hour and there are many more. After about thirty minutes your eyes are as sharp as they will get. One glance at a phone screen undoes it. If you need a light, use a red one, which does far less harm. There is a trick for faint things, too. The middle of your eye is packed with cone cells, which see colour and fine detail in bright light. The rod cells, which work far better in dim light, lie round the edges. So a faint star is often easier to see if you look a little to one side of it and keep your attention on it. Astronomers call this averted vision.
 

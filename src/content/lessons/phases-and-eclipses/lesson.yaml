@@ -4,16 +4,18 @@ order: 4
 summary: "Why the Moon changes shape every month, and why eclipses are much rarer than that."
 scene: "The Earth, Moon and Sun seen from above the orbit, then the same moment seen from the ground."
 view: { target: moon, facing: earth, distanceKm: 30000 }
+guess:
+  question: "What is the longest the Sun can be fully covered by the Moon, seen from one place?"
+  options:
+    - { label: "About 7½ seconds" }
+    - { label: "About 7½ minutes" }
+    - { label: "About 7½ hours" }
+  answer: 1
+  reveal: "Never more than about seven and a half minutes. The Moon is only just big enough to cover the Sun, even at its best."
 wrong:
   idea: "The Moon changes shape because the Earth’s shadow falls on it."
   why: "The dark part is the Moon’s own night side. Half of the Moon is always lit by the Sun."
-questions:
-  - q: "At new Moon, which half of the Moon is lit by the Sun?"
-    a: "The half that faces away from us. Half of the Moon is always lit, and at new Moon the lit half is turned away from the Earth, so we see nothing."
-  - q: "Why is there not an eclipse of the Moon every month?"
-    a: "The Moon’s path is slightly tilted, so in most months the Moon passes just above or below the Earth’s shadow."
-  - q: "Is the far side of the Moon always dark?"
-    a: "No. It gets exactly as much sunshine as the near side, and at new Moon it is in full daylight."
+  source: { label: "Bailey and Slater, A review of astronomy education research, Astronomy Education Review 2(2), 2003", url: "https://doi.org/10.3847/aer2003015" }
 terms: [phase, synodic-period, node, solar-eclipse, lunar-eclipse, umbra, penumbra]
 needs: [seasons]
 asks: ["why does the moon change shape", "what causes an eclipse", "when is the next eclipse", "what is a new moon", "what is a full moon", "solar eclipse", "lunar eclipse", "supermoon"]

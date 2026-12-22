@@ -11,6 +11,19 @@ sources:
   - { label: "Richard Hinckley Allen, Star Names: Their Lore and Meaning, Ursa Major (LacusCurtius transcription)", url: "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Topics/astronomy/_Texts/secondary/ALLSTA/Ursa_Major*.html" }
   - { label: "Space.com, Doorstep Astronomy: See the Big Dipper", url: "https://www.space.com/5323-doorstep-astronomy-big-dipper.html" }
   - { label: "EarthSky, Big and Little Dippers highlight northern sky", url: "https://earthsky.org/tonightpost/favorite-star-patterns/big-and-little-dippers-highlight-northern-sky" }
+questions:
+  - kind: recall
+    q: "What are the 88 official constellations, as a kind of map?"
+    a: "Areas of sky, like countries on a map."
+    why: "Every star belongs to exactly one of them, which makes it easy to say where something is."
+  - kind: apply
+    q: "In 50,000 years, will the Plough look the same as it does now?"
+    a: "No. It will have bent out of shape."
+    why: "The stars are all moving, and those at its two ends are travelling a different way from the five in the middle."
+  - kind: mistake
+    q: "Is the Plough a constellation?"
+    a: "No. It is a pattern inside one, the Great Bear."
+    why: "The official constellation is Ursa Major, which is much bigger; the Plough is only its seven bright stars."
 ---
 Look at the stars for long enough and you start to see shapes: a hunter, a plough, a cross. People everywhere have done this, and different peoples saw different pictures in the same stars. These join-the-dots pictures are constellations.
 

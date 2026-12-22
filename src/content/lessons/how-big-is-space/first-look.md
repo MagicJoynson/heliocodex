@@ -6,6 +6,19 @@ sources:
   - { label: "NASA/JPL Horizons, the position of Voyager 1 on 10 November 2026", url: "https://ssd.jpl.nasa.gov/horizons/" }
   - { label: "NASA, the Andromeda Galaxy", url: "https://science.nasa.gov/universe/galaxies/andromeda-galaxy/" }
   - { label: "ESA, Planck and the cosmic microwave background", url: "https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_and_the_cosmic_microwave_background" }
+questions:
+  - kind: recall
+    q: "On the football scale, how far away is the Earth?"
+    a: "About 24 metres."
+    why: "The Earth is a peppercorn 2 millimetres wide, about 23.6 metres from the football, a short walk from the centre spot."
+  - kind: apply
+    q: "You build a model of the Solar System to fit across a school hall. Where does the nearest star go in the same model?"
+    a: "Far outside: in another town or further."
+    why: "The nearest star is about 9,000 times further from the Sun than Neptune is, so shrinking the model does not bring it nearer in proportion."
+  - kind: mistake
+    q: "A book draws the planets as fat balls close together. Are they really that crowded?"
+    a: "No. The picture squeezes the gaps to fit the page."
+    why: "No picture can show both sizes and distances truly, and on the football scale Neptune is a pea 710 metres from the Sun."
 ---
 Shrink the Sun to the size of a football, 22 centimetres across, and put it on the centre spot of a football pitch.
 

@@ -4,6 +4,19 @@ sources:
   - { label: "NASA, From Stargazers to Starships: precession", url: "https://pwg.gsfc.nasa.gov/stargaze/Sprecess.htm" }
   - { label: "NASA Space Place, Constellations and the night sky through the year", url: "https://spaceplace.nasa.gov/starfinder2/en/" }
   - { label: "ESO, Zodiacal light over La Silla", url: "https://www.eso.org/public/images/zodiacal_beletsky_potw/" }
+questions:
+  - kind: recall
+    q: "Why can you not see Orion in June?"
+    a: "He is up in the daytime, lost in the Sun’s glare."
+    why: "At night we face away from the Sun, and in June that outward view points the opposite way from Orion."
+  - kind: apply
+    q: "A new planet is found going round the Sun in the same flat plane as the others. Where in the sky would you look for it?"
+    a: "Close to the ecliptic, along the Sun’s path."
+    why: "The Solar System is nearly flat, so from inside it everything appears along one line across the sky."
+  - kind: mistake
+    q: "Is the star sign in a horoscope the constellation the Sun is in today?"
+    a: "No. It is about one constellation behind."
+    why: "The Earth’s axis wobbles once in about 26,000 years, so the Sun’s place on a given date has slid on since the signs were fixed."
 ---
 The stars of a winter evening are not the stars of a summer one. In December Orion stands high in the south after dark. By June he has gone, and you could search all night without finding him. He has not moved. We have.
 

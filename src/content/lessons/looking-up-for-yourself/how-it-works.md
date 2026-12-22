@@ -6,6 +6,19 @@ sources:
   - { label: "ESO, The Milky Way panorama", url: "https://www.eso.org/public/images/eso0932a/" }
   - { label: "NASA, Black Marble: Africa, Europe and the Middle East at night", url: "https://images.nasa.gov/details/GSFC_20171208_Archive_e001591" }
 lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "Why does a red torch spoil your night vision less than a white one?"
+    a: "The night cells in your eye are nearly blind to deep red light."
+    why: "Those cells gain their sensitivity over about half an hour, and red light does not undo what they have gained."
+  - kind: apply
+    q: "A bright light in the sky is twinkling hard. Is it more likely a planet or a star?"
+    a: "A star."
+    why: "Planets twinkle less than stars because each is a tiny disc and not a point."
+  - kind: mistake
+    q: "Is the Pleiades cluster only six or seven stars?"
+    a: "No. It holds more than a thousand; the eye shows six or seven."
+    why: "Most of the cluster is too faint to see without help."
 ---
 **Before you go out.**
 

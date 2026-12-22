@@ -11,6 +11,19 @@ sources:
   - { label: "UNLV Physics, Solar eclipse geometry", url: "https://www.physics.unlv.edu/~jeffery/astro/eclipse/solar_eclipse_geometry.html" }
   - { label: "NASA Goddard, Total Solar Eclipse of 2008 August 1 (NASA/TP-2007-214149), Section 1", url: "https://eclipse.gsfc.nasa.gov/SEpubs/20080801/section1.html" }
   - { label: "Royal Astronomical Society, How to see best solar eclipse visible from UK since 1999", url: "https://ras.ac.uk/news-and-press/news/how-see-best-solar-eclipse-visible-uk-1999" }
+questions:
+  - kind: recall
+    q: "Why do the phases take 29.53 days to repeat when the Moon goes round the Earth in 27.32?"
+    a: "The Earth has moved on round the Sun."
+    why: "In that time the Earth has moved about a twelfth of the way round the Sun, and the Moon has to travel a bit further to get back in line."
+  - kind: apply
+    q: "A thin crescent Moon hangs low in the evening sky just after sunset. Is it a young Moon or an old one?"
+    a: "A young Moon, following the Sun down."
+    why: "The lit edge of the Moon always faces the Sun, so an evening crescent lies just behind the Sun and sets after it."
+  - kind: mistake
+    q: "Can anyone on the daylight side of the Earth see the Sun fully covered in a total eclipse?"
+    a: "No. Only people on a narrow track, never wider than about 270 km."
+    why: "The dark core of the Moon’s shadow is narrow by the time it reaches us, and it sweeps over the ground at more than 1,700 km/h."
 ---
 **Two kinds of month.** Measured against the stars, the Moon goes round the Earth in 27.32 days. The phases take longer to repeat, 29.53 days, because in that time the Earth has moved about a twelfth of the way round the Sun and the Moon has to travel a bit further to get back in line.
 

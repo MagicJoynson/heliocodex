@@ -8,6 +8,19 @@ sources:
   - { label: "Ian Ridpath, Star Tales: Lacaille's southern survey", url: "http://www.ianridpath.com/startales/startales1d.html" }
   - { label: "Ian Ridpath, Star Tales: Bayer's Uranometria and Bayer letters", url: "http://www.ianridpath.com/startales/bayer.html" }
 lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "Why does each star rise about four minutes earlier every night?"
+    a: "The Earth moves along its orbit as it turns."
+    why: "The Earth turns once against the stars in 23 hours 56 minutes, and the extra four minutes of a day are the time it takes to face the Sun again."
+  - kind: apply
+    q: "A star lies 30 degrees from the sky’s north pole. Seen from Britain, at 52 degrees north, does it ever set?"
+    a: "No. It circles the pole all night, all year."
+    why: "From 52 degrees north every star within 52 degrees of the sky’s north pole stays up, and 30 is well inside that."
+  - kind: mistake
+    q: "Is the North Star the brightest star in the sky?"
+    a: "No. It is not even in the top forty."
+    why: "Polaris is special because of where it is, nearly above the Earth’s north pole, and not because of its brightness."
 ---
 The word constellation is used in two ways. To most people it is a figure made by joining bright stars. To astronomers it is one of 88 areas that together cover the whole sky, so that every star, galaxy and passing comet is in exactly one of them. The figures are old and came first. The areas are the modern, official version.
 

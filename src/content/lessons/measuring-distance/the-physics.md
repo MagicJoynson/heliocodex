@@ -15,6 +15,19 @@ sources:
   - { label: "Freedman and others, status report on the Chicago-Carnegie Hubble Program (2024)", url: "https://arxiv.org/abs/2408.06153" }
 lastChecked: 2026-11-14
 recheck: { what: "Whether the gap between the Hubble constant from nearby distances and from the oldest light has closed", by: 2027-11-14 }
+questions:
+  - kind: recall
+    q: "In the rule d = 1/ϖ, which units must the distance and the parallax be in?"
+    a: "Parsecs and seconds of arc."
+    why: "A star with a parallax of one second of arc is 206,264.8 au away, and that distance is the parsec."
+  - kind: apply
+    q: "A star’s parallax is 0.3 milliarcseconds with an error of 0.2. Can 1/parallax be trusted as its distance?"
+    a: "No. The error is more than a fifth of the parallax."
+    why: "Past that point 1/ϖ is a poor guess, so astronomers turn such a parallax into a range of possible distances instead."
+  - kind: mistake
+    q: "Does averaging more and more Gaia measurements remove the offset in its parallaxes?"
+    a: "No. Every measurement shares it."
+    why: "The random error falls as measurements are averaged, but the zero-point offset is the same in each one, so it does not average away."
 ---
 This level derives the parallax rule, applies it to five stars measured by the Gaia spacecraft, and works out how sure each distance is. It then follows the error up the next rung of the ladder, to the Cepheid stars, and to a disagreement that is not yet settled. The parallaxes are from Gaia's third data release, credited ESA/Gaia/DPAC, and the sums are done here.
 
