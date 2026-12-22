@@ -1,4 +1,6 @@
 ---
+import { getCollection } from 'astro:content';
+import { supText } from '../lib/record';
 import Reading from '../layouts/Reading.astro';
 
 // A dated list of changes made because something was wrong or overstated. Add a line whenever a fact is corrected;
@@ -32,6 +34,33 @@ const log: { date: string; iso: string; what: string; why: string; where: { labe
   { date: '3 December 2026', iso: '2026-12-03', what: 'The day-length note for the four giant planets now says they have no ground and so no sunrise as such. Jupiter’s adds that the cloud tops at the equator turn about five minutes faster than the interior (9 h 50 min against 9 h 55 min).', why: 'The 9.93 hours is the length of day NASA gives, so the number stands, but “sunrise to sunrise” suits a planet with a surface.', where: [{ label: 'Jupiter', href: '/jupiter' }, { label: 'Saturn', href: '/saturn' }, { label: 'Uranus', href: '/uranus' }, { label: 'Neptune', href: '/neptune' }] },
   { date: '3 December 2026', iso: '2026-12-03', what: 'The lesson “Light is the only messenger” is now “Light is the main messenger”, and the line “The only messenger we have” in its pack blurb now says “The main messenger”.', why: 'Gravitational waves, neutrinos and cosmic rays also carry news from space, and the lesson itself said so.', where: [{ label: 'The lesson', href: '/learn/light-the-only-messenger' }] },
 ];
+
+// Each date is split by subject, so a long day can be read a part at a time. The subject comes from the first page
+// an entry names, so a new entry needs nothing but its usual fields.
+const subjects = [
+  { id: 'sun', name: 'The Sun' },
+  { id: 'solar-system', name: 'The Solar System' },
+  { id: 'stars', name: 'Stars and their planets' },
+  { id: 'galaxies', name: 'Galaxies and the universe' },
+];
+const strands = new Map((await getCollection('lessons')).map((l) => [l.id, l.data.strand as string]));
+const subjectOf = (href: string) => {
+  const lesson = /^\/learn\/([\w-]+)/.exec(href)?.[1];
+  if (!lesson) return href === '/sun' ? 'sun' : href.startsWith('/stars') ? 'stars' : href.startsWith('/deep-sky') ? 'galaxies' : 'solar-system';
+  const strand = strands.get(lesson) ?? '';
+  if (strand === 'the-sun') return 'sun';
+  if (['galaxies', 'the-galaxy', 'the-universe'].includes(strand) || lesson === 'redshift-and-the-doppler-effect') return 'galaxies';
+  if (['stars', 'stellar-remnants', 'other-worlds', 'life', 'light', 'what-everything-is-made-of'].includes(strand)) return 'stars';
+  return 'solar-system';
+};
+const days = [...new Set(log.map((c) => c.iso))].map((iso) => {
+  const entries = log.filter((c) => c.iso === iso);
+  return {
+    iso,
+    date: entries[0].date,
+    groups: subjects.map((s) => ({ ...s, anchor: `${iso}-${s.id}`, entries: entries.filter((c) => subjectOf(c.where[0].href) === s.id) })).filter((g) => g.entries.length),
+  };
+});
 ---
 <Reading title="Corrections" path="/corrections" description="How to tell Heliocodex about a mistake, what happens next, and a dated list of the facts that have been corrected.">
   <header class="reading-head">
@@ -52,27 +81,49 @@ const log: { date: string; iso: string; what: string; why: string; where: { labe
     <div class="hang"><h2>What has been corrected</h2></div>
     <div class="prose">
       <p>Only changes to a fact, a figure or the strength of a claim are listed. Typing mistakes and rewording are not. Newest first.</p>
-      <ol class="log" aria-label="Corrections, newest first">
-        {log.map((c) => (
-          <li>
-            <p class="log-when"><time datetime={c.iso}>{c.date}</time></p>
-            <p class="log-what">{c.what}</p>
-            <p class="log-why">{c.why}</p>
-            <p class="log-where">{c.where.map((w) => <a href={w.href}>{w.label}</a>)}</p>
-          </li>
+      <nav class="log-jump" aria-label="Corrections by date and subject">
+        {days.map((d) => (
+          <p>
+            <a href={`#${d.iso}`}>{d.date}</a>
+            {d.groups.map((g) => <a class="log-subject" href={`#${g.anchor}`} aria-label={`${g.name}, ${d.date}`}>{g.name}</a>)}
+          </p>
         ))}
-      </ol>
+      </nav>
+      {days.map((d) => (
+        <>
+          <h3 class="log-day" id={d.iso}><time datetime={d.iso}>{d.date}</time></h3>
+          {d.groups.map((g) => (
+            <>
+              <h4 class="log-group" id={g.anchor}>{g.name}</h4>
+              <ol class="log" aria-label={`Corrections, ${g.name}, ${d.date}`}>
+                {g.entries.map((c) => (
+                  <li>
+                    <p class="log-what" set:html={supText(c.what)} />
+                    <p class="log-why" set:html={supText(c.why)} />
+                    <p class="log-where">{c.where.map((w) => <a href={w.href}>{w.label}</a>)}</p>
+                  </li>
+                ))}
+              </ol>
+            </>
+          ))}
+        </>
+      ))}
     </div>
   </section>
 </Reading>
 
 <style>
-  .log { list-style: none; margin: 1.6rem 0 0; padding: 0; }
+  .log { list-style: none; margin: .8rem 0 0; padding: 0; }
+  .log-jump { margin: 1.4rem 0 0; }
+  .log-jump p { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.1rem; margin: 0 0 .6rem; }
+  .log-jump a { display: inline-flex; align-items: center; min-height: 44px; }
+  .log-jump a:first-child { flex-basis: 100%; font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; }
+  .log-day { font: 400 1.5rem/1.3 var(--r-serif); color: var(--ink); margin: 2.4rem 0 0; scroll-margin-top: 5rem; }
+  .log-group { font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); margin: 1.6rem 0 0; scroll-margin-top: 5rem; }
   .log li::before { content: none; }
   .log li { border-top: 1px solid var(--rule); padding: 1rem 0 1.1rem; }
   .log li:last-child { border-bottom: 1px solid var(--rule); }
   .log p { margin: 0 0 .4rem; max-width: 40rem; }
-  .log .log-when { font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); }
   .log .log-what { font: 400 1.15rem/1.5 var(--r-serif); color: var(--ink); }
   .log .log-why { color: var(--ink-soft); }
   .log .log-where { font: 300 .95rem/1.5 var(--r-serif); color: var(--ink-faint); display: flex; flex-wrap: wrap; gap: 0 1.1rem; }
