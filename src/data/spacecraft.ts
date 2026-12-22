@@ -83,7 +83,7 @@ export const CRAFT: Craft[] = [
     cells: [
       { key: 'found', label: 'Launched', value: '20 August 1977', note: 'From Cape Canaveral, a little before its twin.' },
       { key: 'mass', label: 'Mass', value: '722', unit: 'kg', note: 'At launch, the same as Voyager 1.' },
-      { key: 'seen', label: 'Status', value: 'Extended mission', note: 'NASA’s instruments page, updated on 17 April 2026, listed three instruments still switched on: the cosmic ray instrument, the magnetometer and the plasma wave instrument. NASA said on 19 November 2026 that the latest energy-saving effort should keep its science instruments running until at least the 50th anniversary of its launch, in 2027.' },
+      { key: 'seen', label: 'Status', value: 'Extended mission', note: 'NASA’s instruments page, updated on 17 April 2026, listed three instruments still switched on: the cosmic ray instrument, the magnetometer and the plasma wave instrument. It said the cosmic ray instrument was due to be switched off during 2026 to save power. NASA said on 19 November 2026 that the latest energy-saving effort should keep its science instruments running until at least the 50th anniversary of its launch, in 2027.' },
       { key: 'distance', label: 'Planets visited', value: '4', note: 'Jupiter, Saturn, Uranus and Neptune. It is the only craft to have studied all four close up.' },
       { key: 'type', label: 'Kind', value: 'Flyby probe', note: 'Each planet was one pass, and gravity bent its path on to the next.' },
     ],
