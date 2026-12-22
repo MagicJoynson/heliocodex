@@ -72,6 +72,16 @@ body:has(.reading) { background: #0b0b0c; }
 /* three columns fit a phone if they may wrap a little; a two-column table fits as it is */
 .table-scroll table:not(:has(th:nth-child(4))) { min-width: 20rem; }
 .table-scroll table:not(:has(th:nth-child(3))) { min-width: 0; }
+/* on a phone every table fits the column: cells wrap and sit closer, so no figure is hidden off to the right */
+@media (max-width: 560px) {
+  .prose .table-scroll > table:not(.nofit) { min-width: 0; width: 100%; }
+  /* a table too wide even then shows a soft edge on the side where more waits */
+  .prose .table-scroll { background: linear-gradient(to right, var(--bg, #07080d) 30%, transparent) left / 2rem 100% no-repeat local, linear-gradient(to left, var(--bg, #07080d) 30%, transparent) right / 2rem 100% no-repeat local, radial-gradient(farthest-side at 0 50%, rgba(235,230,219,.22), transparent) left / .7rem 100% no-repeat scroll, radial-gradient(farthest-side at 100% 50%, rgba(235,230,219,.22), transparent) right / .7rem 100% no-repeat scroll; }
+  .table-scroll th, .table-scroll td { padding-inline: .4rem; overflow-wrap: break-word; }
+  .table-scroll th { font-size: .8125rem; letter-spacing: .03em; }
+  .table-scroll td { font-size: .97em; }
+  .table-scroll th:first-child, .table-scroll td:first-child { padding-inline-start: 0; }
+}
 /* A long equation scrolls sideways inside its own line and leaves the page still. */
 .prose .katex-display { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; margin: 1.4em 0; padding: .3em 0; }
 .prose .katex-display > .katex { white-space: nowrap; }
