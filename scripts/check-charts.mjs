@@ -1,4 +1,5 @@
-// Chart lettering check (HR-019): on a phone, no word in a drawing may be cut off by the drawing's edge, and no two words may run into each other.
+// Chart lettering check (HR-019): on a phone, no word in a drawing may be cut off by the drawing's edge, no two words may run into each other,
+// and every word must keep a contrast of 3:1 with whatever is behind it all along its length (a word that runs off the end of the bar it sits on fails).
 // It also reports any drawing whose smallest lettering comes out under 13 px.
 //
 // Which drawings: every page in DIST (default "dist") that holds an inline chart (<svg class="chart">) or shows an SVG file as a picture (<img src="….svg">).
@@ -77,6 +78,41 @@ for (const W of WIDTHS) {
             const w = Math.min(a.r, c.r) - Math.max(a.l, c.l);
             const h = Math.min(a.bot - ah * 0.2, c.bot - ch * 0.2) - Math.max(a.top + ah * 0.2, c.top + ch * 0.2);
             if (w > 2 && h > 1) problems.push({ kind: 'run together', chart: label, text: `${a.t} / ${c.t}` });
+          }
+          // dark words running past the end of the bar they sit on, or light words half over a light shape: where the colour behind a word
+          // changes along it, the contrast with the word must hold everywhere (3:1 at least). Words with an outline of their own are left out.
+          const chan = (c) => { const v = c / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+          const lum = (c) => 0.2126 * chan(c[0]) + 0.7152 * chan(c[1]) + 0.0722 * chan(c[2]);
+          const rgba = (v) => { const m = (v || '').match(/[\d.]+/g) || []; return [+(m[0] ?? 0), +(m[1] ?? 0), +(m[2] ?? 0), m.length > 3 ? +m[3] : 1]; };
+          const mix = (top, under, a) => [0, 1, 2].map((i) => top[i] * a + under[i] * (1 - a));
+          const fig = svg.closest('figure');
+          const page = rgba(getComputedStyle(fig || document.body).backgroundColor);
+          const ground = page[3] > 0.5 ? page : [7, 8, 12, 1];
+          const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+          for (const t of els) {
+            const cs = getComputedStyle(t);
+            if (cs.stroke && cs.stroke !== 'none' && parseFloat(cs.strokeWidth) > 0) continue;
+            const fillc = rgba(cs.fill), word = mix(fillc, ground, (fillc[3] ?? 1) * (parseFloat(cs.fillOpacity) || 1));
+            const r = t.getBoundingClientRect();
+            let worst = 99, at = '';
+            for (const fy of [0.42, 0.62]) for (let i = 0; i < 9; i++) {
+              const x = r.left + ((i + 0.5) / 9) * r.width, y = r.top + fy * r.height;
+              if (x < frame.left || x > frame.right || y < frame.top || y > frame.bottom) continue;
+              let under = ground;
+              for (const e of document.elementsFromPoint(x, y)) {
+                if (!svg.contains(e) || e === svg || /^(text|tspan)$/i.test(e.tagName)) continue;
+                const ec = getComputedStyle(e);
+                if (!ec.fill || ec.fill === 'none') continue;
+                const b = e.getBoundingClientRect();
+                if (b.width * b.height < 60 || (b.width > frame.width * 0.98 && b.height > frame.height * 0.98)) continue;
+                const f = rgba(ec.fill);
+                under = mix(f, ground, (f[3] ?? 1) * (parseFloat(ec.fillOpacity) || 1) * (parseFloat(ec.opacity) || 1));
+                break;
+              }
+              const q = ratio(word, under);
+              if (q < worst) { worst = q; at = `${Math.round(((x - r.left) / r.width) * 100)}% along`; }
+            }
+            if (worst < 3) problems.push({ kind: 'low contrast', chart: label, text: `${t.textContent.trim().replace(/\s+/g, ' ').slice(0, 40)} (${worst.toFixed(1)}:1, ${at})` });
           }
         };
         for (const svg of document.querySelectorAll('svg.chart')) {
