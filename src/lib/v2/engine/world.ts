@@ -435,8 +435,11 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     if (focusKey && !SPHERES.includes(focusKey) && flight.focus.radius > 0) ball(flight.focus.centre(), flight.focus.radius);
     // the map of the oldest light, once you are outside it
     if (len(sub(sunPos, flight.pos)) > CMB_PC * PC * 0.95) ball(sunPos, CMB_PC * PC);
-    // the bright middle of the Milky Way, seen from outside it
-    if (len(sub(GAL_CENTRE, flight.pos)) > 16000 * PC) ball(GAL_CENTRE, 6000 * PC);
+    // the bright middle of the Milky Way, once you have left the Sun's part of it: from there in it only grows
+    if (len(sub(sunPos, flight.pos)) > 3000 * PC) {
+      ball(GAL_CENTRE, 6000 * PC);
+      if (len(sub(GAL_CENTRE, flight.pos)) < 9000 * PC) balls.push({ to: [0, 0, 1], size: Math.PI }); // in among its stars, they are on every side
+    }
     // Saturn's rings, as a flat disc with a hole in it
     const rings = saturnShadows?.holder.visible ? { to: sub(posOf('saturn'), flight.pos), pole: (() => { const v = new THREE.Vector3(0, 1, 0).applyQuaternion(saturnShadows.holder.getWorldQuaternion(new THREE.Quaternion())); return [v.x, v.y, v.z] as V3; })() } : null;
     return boxes.map((b) => {
@@ -1185,6 +1188,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     drift(v: number) { flight.setDrift(v); },
     /** the look slider, 0.25 to 3 (1 is about 0.08 degrees a pixel) */
     setLookSens(v: number) { flight.setLookSens(v); },
+    /** words of the page's own that a finger of a drag or a pinch may land on */
+    dragFrom: flight.dragFrom,
     /** the page's words that lie straight on the picture: told after every frame how much of a world is behind each (0 to 1), and how much of the view is the Sun's glare. Call it again when they move */
     watchWords(boxes: DOMRect[], tell: (cover: number[], wall: number, glare: number) => void) { words = boxes.length ? { boxes, tell } : null; },
     /** brake at once, mid-trip: you stay where you are, flying free, and the place named is the one nearest */
