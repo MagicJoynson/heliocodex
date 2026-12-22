@@ -9,6 +9,19 @@ sources:
   - { label: "Zieba and others, No thick carbon dioxide atmosphere on the rocky exoplanet TRAPPIST-1 c (Nature, 2023)", url: "https://arxiv.org/abs/2306.10150" }
   - { label: "Kopparapu and others, Habitable zones around main-sequence stars (Astrophysical Journal, 2013)", url: "https://arxiv.org/abs/1301.6674" }
 lastChecked: 2026-11-13
+questions:
+  - kind: recall
+    q: "How is the temperature of a planet with no air found?"
+    a: "By balancing the energy coming in from the star against the energy going out."
+    why: "The star’s light spreads over a sphere, so the energy received falls with the square of the distance."
+  - kind: apply
+    q: "The Earth with no air would average about −18 °C, and it averages about 15 °C. What accounts for the difference?"
+    a: "The warming done by its air, the greenhouse effect."
+    why: "The difference from the measured temperature is the warming done by each planet’s air."
+  - kind: mistake
+    q: "Is the temperature with no air the real temperature of a planet?"
+    a: "No. It ignores the air, which can warm a planet a great deal, as on Venus."
+    why: "Venus has a surface at about 464 °C."
 ---
 This level derives the temperature a planet would have with no air, from a balance of the energy coming in against the energy going out. It then tests the result on three real planets, where the difference from the measured temperature is the warming done by each planet's air, and on two planets of TRAPPIST-1 whose heat the Webb telescope has measured. The sums are done here unless a source is named.
 

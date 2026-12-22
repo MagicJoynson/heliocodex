@@ -5,6 +5,19 @@ sources:
   - { label: "NASA, Types of exoplanet", url: "https://science.nasa.gov/exoplanets/planet-types/" }
   - { label: "Nobel Prize in Physics 2019: an exoplanet orbiting a solar-type star", url: "https://www.nobelprize.org/prizes/physics/2019/summary/" }
 lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "What does a transit tell you about a planet?"
+    a: "Its size and the length of its year."
+    why: "The star dims as the planet crosses in front."
+  - kind: apply
+    q: "A planet’s size comes from a transit and its mass from a wobble. How do you find what it is made of?"
+    a: "Divide mass by volume to get its density, which says whether it is rock, water or gas."
+    why: "A mass and a size together give a density."
+  - kind: mistake
+    q: "Does the list of known planets show what is commonest in the galaxy?"
+    a: "No. Surveys find most easily what is large and close to its star, so the list is not a fair sample."
+    why: "Hot Jupiters are found round only about 1 Sun-like star in 100 but are easy to detect."
 ---
 A planet round another star is called an exoplanet. The first round a star like the Sun was found in 1995 by Michel Mayor and Didier Queloz, who shared a Nobel Prize for it in 2019. It orbits the star 51 Pegasi, about 50 light years away. By late 2025 the count of confirmed planets had passed 6,000, and it grows every month.
 

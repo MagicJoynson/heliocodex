@@ -7,6 +7,19 @@ sources:
   - { label: "NASA, Mars facts", url: "https://science.nasa.gov/mars/facts/" }
   - { label: "NASA, Earth facts", url: "https://science.nasa.gov/earth/facts/" }
   - { label: "NASA, Enceladus", url: "https://science.nasa.gov/saturn/moons/enceladus/" }
+questions:
+  - kind: recall
+    q: "What is the habitable zone?"
+    a: "The band round a star where a planet with the right air could keep liquid water on its surface."
+    why: "Too near and the water boils away, too far and it freezes."
+  - kind: apply
+    q: "A planet orbits a small, dim red star. Where would its habitable zone lie compared with ours?"
+    a: "Much closer in, since a dim star gives little heat."
+    why: "The three TRAPPIST-1 planets in the zone are all more than eight times closer to their star than Mercury is to the Sun."
+  - kind: mistake
+    q: "Is a planet in the habitable zone sure to hold liquid water?"
+    a: "No. Mars is inside the zone, and it is a frozen desert because it has almost no air."
+    why: "The zone only says a planet could hold water if it had enough air to keep warm."
 ---
 Life as we know it needs liquid water. Too near a star, water boils away. Too far, it freezes. In between is a band where a planet with the right sort of air could keep seas on its surface. That band is the habitable zone. By one widely used estimate the Sun's runs from 0.99 to 1.70 times the Earth's distance.
 

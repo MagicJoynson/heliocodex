@@ -1,6 +1,19 @@
 ---
 sources:
   - { label: "NASA, Exoplanets", url: "https://science.nasa.gov/exoplanets/" }
+questions:
+  - kind: recall
+    q: "Until when did nobody know whether other stars have planets?"
+    a: "Until the 1990s."
+    why: "The first planet round a Sun-like star was found in 1995."
+  - kind: apply
+    q: "A star dims by a tiny amount for a few hours, and the dimming repeats at the same interval. What is the likeliest cause?"
+    a: "A planet crossing in front of it each time it goes round."
+    why: "If the dimming comes back again and again, always the same, there is a planet going round."
+  - kind: mistake
+    q: "Is a planet found round another star usually like those in our own Solar System?"
+    a: "No. Many are nothing like ours, such as giants so close to their star that a year lasts three days."
+    why: "The planets found range from rocky ones to gas-rich ones."
 ---
 The Sun is a star, and it has planets. For centuries people wondered whether other stars have planets too. Until the 1990s nobody knew.
 

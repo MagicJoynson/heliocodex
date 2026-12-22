@@ -4,6 +4,19 @@ sources:
   - { label: "NASA, How we find and characterise exoplanets", url: "https://science.nasa.gov/exoplanets/how-we-find-and-characterize/" }
   - { label: "NASA, the James Webb Space Telescope", url: "https://science.nasa.gov/mission/webb/" }
 lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "What do the in-step years of the planets show?"
+    a: "They are locked in a chain of resonances, each tugging its neighbours at regular moments."
+    why: "When planet h goes round twice, g goes round 3 times."
+  - kind: apply
+    q: "Webb finds planet b’s day side at about 230 °C, as expected for bare rock. What does that suggest?"
+    a: "That planet b has little or no air to carry heat round to the night side."
+    why: "Air would spread the heat and lower the day side temperature."
+  - kind: mistake
+    q: "Is a planet in the habitable zone therefore like the Earth?"
+    a: "No. These planets are probably tidally locked, the star flares strongly and the planets may have lost their air."
+    why: "The zone is a statement about starlight and distance, no more."
 ---
 TRAPPIST-1 is a red dwarf star in the constellation Aquarius, about 40 light years away. It is far too faint to see without a large telescope. It has 9 per cent of the Sun's mass, a surface at about 2,300 °C against the Sun's 5,500 °C, and gives out less than a thousandth of the Sun's light.
 

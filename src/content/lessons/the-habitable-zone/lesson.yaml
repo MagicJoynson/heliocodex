@@ -4,6 +4,14 @@ order: 5
 summary: "The band round a star where a planet could keep liquid water on its surface. A useful first guide, though our Solar System shows how much it leaves out."
 scene: "The Sun's habitable zone drawn to scale with the orbits of Venus, the Earth and Mars, real photographs of all three, the far smaller zone of a red dwarf, and a moon with liquid water well outside any zone."
 view: { target: sun }
+guess:
+  question: "Mars lies inside the Sun’s habitable zone. What is its surface like?"
+  options:
+    - { label: "A warm ocean world" }
+    - { label: "A frozen desert" }
+    - { label: "An airless furnace" }
+  answer: 1
+  reveal: "A frozen desert, averaging about −59 °C, because it has almost no air to keep warm."
 terms: [habitable-zone, greenhouse-effect, atmosphere, astronomical-unit, red-dwarf, tidal-heating, subsurface-ocean, exoplanet]
 needs: [air-and-the-greenhouse, planets-round-other-stars]
 next: [trappist-1, ocean-moons, are-we-alone]

@@ -3,6 +3,19 @@ sources:
   - { label: "NASA, TRAPPIST-1", url: "https://science.nasa.gov/exoplanets/trappist1/" }
   - { label: "ESO, Three potentially habitable worlds found around nearby ultracool dwarf star (2016)", url: "https://www.eso.org/public/news/eso1615/" }
   - { label: "NASA Exoplanet Archive, TRAPPIST-1 system overview", url: "https://exoplanetarchive.ipac.caltech.edu/overview/TRAPPIST-1" }
+questions:
+  - kind: recall
+    q: "How many planets go round TRAPPIST-1?"
+    a: "Seven."
+    why: "All seven are about the size of the Earth and probably rock."
+  - kind: apply
+    q: "All seven orbits fit inside the orbit of Mercury. Why are the planets not roasted?"
+    a: "Their star is very faint, so they receive little light for the distance."
+    why: "The star gives out less than a thousandth of the Sun’s light."
+  - kind: mistake
+    q: "Do we know whether the three planets in the habitable zone have air?"
+    a: "No. Nobody knows yet, and telescopes are trying to find out."
+    why: "The zone says only that liquid water could survive if there is air."
 ---
 About 40 light years from here there is a small, dim, red star called TRAPPIST-1. It is only a little wider than Jupiter.
 

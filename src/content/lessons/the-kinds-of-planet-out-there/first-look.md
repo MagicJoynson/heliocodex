@@ -6,6 +6,19 @@ sources:
   - { label: "NASA, Gas giants and hot Jupiters", url: "https://science.nasa.gov/exoplanets/gas-giant/" }
   - { label: "NASA, Super-Earths", url: "https://science.nasa.gov/exoplanets/super-earth/" }
   - { label: "ESO, First confirmed image of a newborn planet caught with the VLT (2018)", url: "https://www.eso.org/public/news/eso1821/" }
+questions:
+  - kind: recall
+    q: "What kind of planet is the commonest found so far, and what is odd about it?"
+    a: "Planets between Earth and Neptune in size, and the Solar System has none."
+    why: "More than half of the planets on the chart are in that band."
+  - kind: apply
+    q: "A survey finds a planet by catching the star’s dimming. Why is it far likelier to find a big planet close to its star than a small one far out?"
+    a: "The big, close planet blocks more light and comes round again every few days."
+    why: "Planets like ours are small and slow, so they are harder to catch."
+  - kind: mistake
+    q: "Does the chart show that planets like ours are rare?"
+    a: "No. Most of the planets found are close in partly because those are the easiest to catch."
+    why: "Part of the lopsidedness is the way we look."
 ---
 Every dot here is a real planet going round another star. There are more than 6,000 of them, as NASA's list stood on 11 November 2026. Each is placed by two things that have been measured: how wide it is, and how long it takes to go once round its star. Small planets are at the bottom and giants at the top. Short years are on the left and long ones on the right.
 
