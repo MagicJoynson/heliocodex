@@ -1,0 +1,7 @@
+---
+// Who is behind the words, and a date where one is known. The wording lives in src/lib/byline.ts so it changes in one place.
+import { bylineHtml, type BylineDate } from '../lib/byline';
+interface Props { date?: BylineDate; dateOnly?: boolean }
+const { date, dateOnly = false } = Astro.props;
+---
+<Fragment set:html={bylineHtml(date, dateOnly)} />

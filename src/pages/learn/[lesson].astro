@@ -15,6 +15,8 @@ import { questionsFor } from '../../lib/learn/questions';
 import { STORY_LESSONS } from '../../lib/learn/stories';
 import { cover } from '../../lib/learn/map';
 import { allLessons, allTerms, allFacts, STRAND_NAMES, LEVEL_NAMES, levelOf, type Lesson } from '../../lib/v2/margin/content';
+import Byline from '../../components/Byline.astro';
+import { dateOfLevel } from '../../lib/learn/level-date';
 import { lessonPageLd } from '../../lib/learn/lesson-ld';
 import equationStyles from 'katex/dist/katex.min.css?url';
 
@@ -66,6 +68,7 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
       <Crumbs trail={[['Learn', '/learn'], [STRAND_NAMES[lesson.data.strand], `/learn/subject/${lesson.data.strand}`], [lesson.data.title, null]]} />
       <h1>{lesson.data.title}</h1>
       <p class="lead">{lesson.data.summary}</p>
+      <Byline date={dateOfLevel(lesson, 'first-look')} />
       {lesson.data.wrong && <WrongIdea idea={lesson.data.wrong.idea} why={lesson.data.wrong.why} />}
       <ReaderTools title={lesson.data.title} path={`/learn/${lesson.id}`} variant="top" />
       {worldPage && <p class="go-see"><a href={`/${worldPage}`}>Visit {worldName}</a><a href={`/explore?go=${worldPage}`}>See {worldName} in 3D</a></p>}
@@ -124,6 +127,7 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
             <span class="deeper-for">{LEVEL_NAMES[l.id].reader}</span>
             <span class="label">About {minutes(l)} minutes</span>
           </summary>
+          <Byline date={dateOfLevel(lesson, l.id)} dateOnly />
           <div class="prose" set:html={htmlOf(l)}></div>
           {questionsFor(lesson, l.entry) && <Questions questions={questionsFor(lesson, l.entry)!} id={`${lesson.id}/${l.id}`} />}
         </details>

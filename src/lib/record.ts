@@ -5,6 +5,7 @@
  * A quantity that is not known is left out, never drawn as an empty cell.
  * Builds HTML strings so both Astro pages and the star pages (which are built as strings) can use it.
  */
+import { bylineHtml, type BylineDate } from './byline';
 export type CellKey = 'distance' | 'size' | 'temperature' | 'mass' | 'light' | 'orbit' | 'day' | 'seen' | 'density' | 'moons' | 'type' | 'found';
 /** Where one figure comes from, shown under it on request. Only what the source states: nothing is filled in to look complete. */
 export interface Prov { measure: string; kind: string; frame?: string; also?: string; unc: string; source: string; url: string; updated: string; checked: string }
@@ -26,10 +27,10 @@ export function sheet(cells: Cell[]): string {
 }
 
 /** The top of a record: where it sits, its name and kind on one line, and one sentence. */
-export function head(o: { crumbs: [string, string][]; name: string; kind: string; lead?: string; badge?: string }): string {
+export function head(o: { crumbs: [string, string][]; name: string; kind: string; lead?: string; badge?: string; date?: BylineDate }): string {
   return `<header class="rec-head"><nav class="crumbs" aria-label="Breadcrumb"><ol>${[...o.crumbs.map(([t, h]) => `<li><a href="${h}">${esc(t)}</a><span class="sep" aria-hidden="true">/</span></li>`), `<li><span aria-current="page">${esc(o.name)}</span></li>`].join('')}</ol></nav>
   <div class="rec-title"><h1>${esc(o.name)}</h1><p class="rec-kind">${esc(o.kind)}</p>${o.badge ? `<p class="rec-badge">${o.badge}</p>` : ''}</div>
-  ${o.lead ? `<p class="rec-lead">${o.lead}</p>` : ''}</header>`;
+  ${o.lead ? `<p class="rec-lead">${o.lead}</p>` : ''}${bylineHtml(o.date)}</header>`;
 }
 
 /** A number with a few significant figures, written the British way. */

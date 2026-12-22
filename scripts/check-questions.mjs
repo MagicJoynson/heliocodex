@@ -53,7 +53,7 @@ for (const id of readdirSync(base).sort()) {
       const w = `${where} question ${i + 1}`;
       if (q.kind !== ORDER[i]) problems.push(`${w}: kind is ${q.kind}, expected ${ORDER[i]} (the order is ${ORDER.join(', ')})`);
       text(w, 'q', q.q, {}); text(w, 'a', q.a, {}); text(w, 'why', q.why, { sentencesMax: 1 });
-      if (typeof q.q === 'string' && !/\?\s*$/.test(q.q)) problems.push(`${w}: q does not end with a question mark`);
+      if (typeof q.q === 'string' && !/[?.]\s*$/.test(q.q)) problems.push(`${w}: q does not end with a question mark or a full stop ("Name one ..." is allowed)`);
     });
   }
 }
