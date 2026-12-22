@@ -15,9 +15,9 @@ questions:
     a: "It cuts the need by 65 per cent, to about a third of a gallon a day."
     why: "Without recycling each person would need about a gallon."
   - kind: apply
-    q: "The station takes 90 minutes for one lap. How many laps in a day?"
-    a: "16."
-    why: "There are 1,440 minutes in a day, and 1,440 divided by 90 is 16."
+    q: "A crew member sees a sunrise from the station. About how long until the next one?"
+    a: "About 90 minutes."
+    why: "The station goes round the Earth once in about 90 minutes, and each lap brings one sunrise and one sunset."
   - kind: mistake
     q: "Is the station floating because it is too far from the Earth to feel gravity?"
     a: "No. At about 6,771 km from the Earth’s centre it is only 6 per cent further than the ground, and gravity is still strong."

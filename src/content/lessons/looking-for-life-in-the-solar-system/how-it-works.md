@@ -9,9 +9,9 @@ sources:
 lastChecked: 2026-11-11
 questions:
   - kind: recall
-    q: "What did Viking’s soil experiment give off when fed a liquid food?"
-    a: "Gas, as microbes would, but the other instrument found no carbon compounds."
-    why: "NASA’s summary is that the results did not show life."
+    q: "Which spacecraft is to make 49 close passes of Europa?"
+    a: "Europa Clipper, arriving in April 2030."
+    why: "It was launched on 14 October 2024."
   - kind: apply
     q: "Grains of silica of a tiny size are found in the jets of Enceladus. What do they show?"
     a: "Liquid water touched rock hotter than about 90 °C, so its sea floor must have hot vents."

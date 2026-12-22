@@ -17,9 +17,9 @@ questions:
     a: "Ice lies in craters that the Sun never reaches, and it could give water, air and fuel."
     why: "Apollo landed near the equator, where it is easier to reach and well lit."
   - kind: apply
-    q: "A crew on the Moon splits ice by electricity. What two things do they get, and what are they good for together?"
-    a: "Oxygen to breathe and hydrogen, which together are rocket fuel."
-    why: "Melted, the ice is also water to drink."
+    q: "A lander touches down on a crater rim near the Moon’s south pole. Where would the Sun be in its sky?"
+    a: "Very low, skimming the horizon."
+    why: "The Moon’s axis is hardly tilted, so near the poles the Sun never climbs far above the horizon."
   - kind: mistake
     q: "Is going back to the Moon a repeat of Apollo?"
     a: "No. The plans are to stay, not visit, and to land at the poles where the ice is."

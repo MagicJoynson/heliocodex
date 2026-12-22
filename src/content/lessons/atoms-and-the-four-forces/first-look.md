@@ -19,9 +19,9 @@ questions:
     a: "The number of protons in its nucleus."
     why: "One proton is hydrogen, two is helium, six is carbon."
   - kind: apply
-    q: "An atom has 26 protons. Which element is it?"
-    a: "Iron."
-    why: "The proton count names the element, and 26 is iron."
+    q: "An atom loses an electron but keeps all its protons. Is it still the same element?"
+    a: "Yes. The number of protons decides the kind, not the number of electrons."
+    why: "The protons in the nucleus name the element, and the electrons are far out and much lighter."
   - kind: mistake
     q: "Is an atom solid all the way through?"
     a: "No. Almost all its mass is in a tiny nucleus, and the electrons are far out round it."

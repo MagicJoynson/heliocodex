@@ -17,9 +17,9 @@ questions:
     a: "Parallax."
     why: "It reaches stars in our own galaxy, and Gaia measured the parallax of Cepheids to set their brightness."
   - kind: apply
-    q: "Why does an error in the Cepheid rung spoil the distances to far galaxies?"
-    a: "Each rung is set by the one below, so the error is carried up."
-    why: "A mistake on a low rung is carried up to every rung above, which is why so much work goes into the bottom."
+    q: "Cepheid distances are found to be 10 per cent too small. What happens to the distances from supernovae and redshift?"
+    a: "They carry the error up and are wrong too."
+    why: "Each rung is set by the one below, so a low error is carried to every rung above."
   - kind: mistake
     q: "Do the ladder and the oldest light give the same Hubble constant?"
     a: "No. The ladder gives 73 and the oldest light predicts 67.4."

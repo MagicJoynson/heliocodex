@@ -27,9 +27,9 @@ questions:
     a: "A kind of star that brightens and dims has a steady beat that tells how bright it really is."
     why: "Her rule opened the way to measuring distances to other galaxies."
   - kind: apply
-    q: "Each step in the ladder used the one before. Why could the first galaxy distance not be measured by the shift of a star?"
-    a: "The shift is too small for anything beyond the nearest stars."
-    why: "That method works only for stars close by."
+    q: "A Cepheid in a far galaxy beats slowly but looks faint. What can you say about it?"
+    a: "It is truly bright, so its faintness means it is very far away."
+    why: "The slower the beat, the brighter the star really is, so a faint look must come from distance."
   - kind: mistake
     q: "Was it settled in 1920 that the Milky Way is the whole universe?"
     a: "No. Shapley and Curtis argued it in the Great Debate, and Hubble’s Cepheid in Andromeda later settled it."

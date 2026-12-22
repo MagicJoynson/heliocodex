@@ -5,13 +5,13 @@ summary: "Henrietta Leavitt, Cecilia Payne, Jocelyn Bell and Vera Rubin each saw
 scene: "Real photographs of Henrietta Leavitt, Cecilia Payne and Vera Rubin at work, Leavitt's own graphs from 1912, the pulsar at the heart of the Crab Nebula, and a drawing of how fast stars go round a galaxy."
 view: { target: local-group, highlight: [andromeda] }
 guess:
-  question: "Which of these found that the stars are made almost entirely of hydrogen and helium?"
+  question: "How much was Henrietta Leavitt paid for each hour of measuring stars at Harvard?"
   options:
-    - { label: "Cecilia Payne" }
-    - { label: "Jocelyn Bell" }
-    - { label: "Vera Rubin" }
+    - { label: "30 cents" }
+    - { label: "3 dollars" }
+    - { label: "30 dollars" }
   answer: 0
-  reveal: "Cecilia Payne, in 1925. A senior astronomer made her call it almost certainly not real, and he later reached the same result."
+  reveal: "30 cents an hour, to measure stars on glass photographs as one of the observatory’s “computers”."
 terms: [cepheid, variable-star, spectral-line, hydrogen, neutron-star, dark-matter, radio-waves]
 needs: [reading-starlight, the-distance-ladder]
 next: [the-distance-ladder, dark-matter-and-dark-energy, neutron-stars-and-pulsars]

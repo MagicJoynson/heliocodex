@@ -13,9 +13,9 @@ questions:
     a: "The universe had thinned and cooled too much for nuclei to go on joining."
     why: "Only helium and traces of other light elements formed."
   - kind: apply
-    q: "Take 16 particles with two neutrons and fourteen protons. What share of the mass becomes helium?"
-    a: "A quarter, 25 per cent."
-    why: "Two neutrons and two protons make one helium of 4 shares out of 16."
+    q: "Suppose there were one neutron for every three protons. Take 16 particles: four neutrons and twelve protons. What share becomes helium?"
+    a: "Half, 50 per cent."
+    why: "Four neutrons make two helium nuclei with four protons, which is eight of the sixteen shares."
   - kind: mistake
     q: "Is the glow of the oldest light still 3,000 K?"
     a: "No. The expansion stretched its waves to about a millimetre, so it is now 2.7 K."

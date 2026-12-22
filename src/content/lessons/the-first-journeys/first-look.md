@@ -29,9 +29,9 @@ questions:
     a: "Sputnik, the first artificial satellite."
     why: "It was a polished metal ball 58 cm across."
   - kind: apply
-    q: "Twelve people walked on the Moon in six landings. How many landings were there and how many people on each?"
-    a: "Six landings, with two people walking on each."
-    why: "Twelve divided by six is two."
+    q: "You visit the Moon in 2026 and look for human footprints. Which years do they date from?"
+    a: "From 1969 to 1972, since nobody has landed since Apollo 17."
+    why: "Twelve people walked there in six landings between July 1969 and December 1972."
   - kind: mistake
     q: "Is it true that astronauts went to the Moon again after 1972 before Artemis II?"
     a: "No. For more than fifty years nobody went further than a few hundred kilometres from the ground."

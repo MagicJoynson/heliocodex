@@ -5,13 +5,13 @@ summary: "Seven planets the size of the Earth circle one small red star, all of 
 scene: "The seven planets on their real orbits round the red star, with Mercury's orbit drawn to the same scale for comparison. How the planets look is a guess."
 view: { target: neighbourhood }
 guess:
-  question: "How many planets about the size of the Earth go round the star TRAPPIST-1?"
+  question: "All seven planets of TRAPPIST-1 would fit inside the orbit of which planet of ours?"
   options:
-    - { label: "Three" }
-    - { label: "Seven" }
-    - { label: "Seventeen" }
-  answer: 1
-  reveal: "Seven. The first were found in 2016 and the count reached seven in 2017."
+    - { label: "Mercury" }
+    - { label: "Earth" }
+    - { label: "Jupiter" }
+  answer: 0
+  reveal: "Mercury. The outermost is 9 million km from its star, and Mercury is 58 million km from the Sun."
 terms: [exoplanet, red-dwarf, transit, resonance, habitable-zone, tidal-locking, atmosphere]
 needs: [planets-round-other-stars]
 next: [the-kinds-of-planet-out-there]

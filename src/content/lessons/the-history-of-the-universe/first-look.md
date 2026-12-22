@@ -10,9 +10,9 @@ sources:
   - { label: "Renne and others 2013, Time scales of critical events around the Cretaceous-Paleogene boundary", url: "https://doi.org/10.1126/science.1230492" }
 questions:
   - kind: recall
-    q: "On the one-year calendar of the universe, when does the Sun form?"
-    a: "On 1 September."
-    why: "Two thirds of the year have gone by before there is a Sun."
+    q: "On the calendar, when does the oldest light set out?"
+    a: "About 14 minutes past midnight on 1 January."
+    why: "That is 380,000 years after the start."
   - kind: apply
     q: "On the calendar one second is 438 years. Roughly how many seconds is the span of all written history, about 5,000 years?"
     a: "About a dozen seconds."

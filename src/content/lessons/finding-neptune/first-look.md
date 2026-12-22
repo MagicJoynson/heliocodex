@@ -14,9 +14,9 @@ questions:
     a: "By sums, from the way Uranus strayed from its predicted path, which showed where to point a telescope."
     why: "Le Verrier wrote to Galle at Berlin, who found it on the first night."
   - kind: apply
-    q: "A planet is slowly drifting away from its predicted orbit. What two explanations did astronomers weigh for Uranus?"
-    a: "Newton’s law might fail far from the Sun, or an unseen planet was pulling on it."
-    why: "Uranus ran ahead and then behind its tables."
+    q: "Today a star wobbles in a way no known planet explains. Which idea from Neptune’s story would an astronomer try?"
+    a: "Work out where an unseen body would have to be to cause it, then look there."
+    why: "Neptune was found from the way Uranus strayed, by sums, before anyone saw it."
   - kind: mistake
     q: "Was Neptune found by luck, by pointing a telescope at random?"
     a: "No. A random search would have little hope of picking out one faint dot among thousands of stars."

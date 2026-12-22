@@ -5,13 +5,13 @@ summary: "Life on Earth needs liquid water, a few common elements and a supply o
 scene: "Real photographs of the Earth, of a hot vent on the sea floor, of a spring coloured by heat-loving microbes and of a water bear under a microscope, with drawings of the three things life needs and of how hot it can live."
 view: { target: earth }
 guess:
-  question: "Which of these does every known living thing on Earth need?"
+  question: "About how hot is the water gushing from a deep sea vent?"
   options:
-    - { label: "Sunlight" }
-    - { label: "Liquid water" }
-    - { label: "Oxygen to breathe" }
+    - { label: "About 37 °C" }
+    - { label: "About 370 °C" }
+    - { label: "About 3,700 °C" }
   answer: 1
-  reveal: "Liquid water. Vent microbes live without sunlight, and many microbes live without oxygen."
+  reveal: "About 370 °C, over 700 degrees Fahrenheit. It does not boil because of the pressure of the deep sea."
 terms: [habitable-zone, biosignature, subsurface-ocean, atmosphere, kelvin]
 needs: [are-we-alone]
 next: [the-habitable-zone, ocean-moons]

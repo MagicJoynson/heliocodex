@@ -11,9 +11,9 @@ questions:
     a: "About 37.8 million years."
     why: "One year holds 13.8 billion years."
   - kind: apply
-    q: "Our species appeared about 300,000 years ago. Roughly how long before midnight on the calendar is that?"
-    a: "About 11 minutes."
-    why: "One minute is 26,000 years, so 300,000 years is about 11 or 12 minutes."
+    q: "A fossil is 1 billion years old. About how long before the end of the calendar year does that fall?"
+    a: "About 26 days before the end."
+    why: "One day stands for 37.8 million years, and 1 billion divided by 37.8 million is about 26."
   - kind: mistake
     q: "Are the early dates on the calendar exact?"
     a: "No. About 200 million years for the first stars could be out by tens of millions, which is a day or more."

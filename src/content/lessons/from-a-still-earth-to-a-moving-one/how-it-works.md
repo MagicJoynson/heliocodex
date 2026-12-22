@@ -26,9 +26,9 @@ questions:
     a: "By comparing the Sun’s height at noon at two places a known distance apart, using a shadow."
     why: "At Syene the Sun stood straight overhead at noon on midsummer’s day."
   - kind: apply
-    q: "The Moon is about 60 times as far from the Earth’s centre as an apple is. How much weaker should the pull be there if it falls with the square of the distance?"
-    a: "3,600 times weaker."
-    why: "Sixty times sixty is 3,600."
+    q: "A planet is twice as far from the Sun as another. How much weaker is the Sun’s pull on it?"
+    a: "Four times weaker."
+    why: "The pull weakens as the square of the distance, so twice as far gives a quarter."
   - kind: mistake
     q: "Was Aristarchus’s idea that the Earth moves turned down for no reason?"
     a: "No. If the Earth moved, the stars should seem to shift, and nobody could see a shift."

@@ -11,9 +11,9 @@ questions:
     a: "The expansion of the universe: speed equals the Hubble constant times distance."
     why: "The speed is read from the redshift of each galaxy’s light."
   - kind: apply
-    q: "A galaxy’s light shows it moving away at 7,000 km/s. Taking 70 km/s per megaparsec, how far away is it?"
-    a: "About 100 megaparsecs."
-    why: "Distance is speed divided by the Hubble constant, and it can be several per cent out because the constant is only roughly known."
+    q: "A galaxy’s light shows it moving away at 14,000 km/s. Taking 70 km/s per megaparsec, how far away is it?"
+    a: "About 200 megaparsecs."
+    why: "Distance is speed divided by the Hubble constant, and 14,000 divided by 70 is 200."
   - kind: mistake
     q: "Is a nearby galaxy’s speed all due to the expansion of space?"
     a: "No. Galaxies also fall towards each other, and for nearby ones that matters."

@@ -5,13 +5,13 @@ summary: "Some stars brighten and fade on a steady beat, and the beat gives away
 scene: "Drawings that follow the first look: a variable star and its changing brightness, two Cepheids with slow and quick beats, a torch against a lighthouse, Hubble’s Cepheid in Andromeda, and one whole beat as a graph."
 view: { target: local-group, highlight: [andromeda] }
 guess:
-  question: "A lamp is moved ten times further away. How much fainter does it look?"
+  question: "In 1923 Hubble found a Cepheid in Andromeda. About how long was its beat?"
   options:
-    - { label: "10 times fainter" }
-    - { label: "100 times fainter" }
-    - { label: "1,000 times fainter" }
+    - { label: "A few hours" }
+    - { label: "About a month" }
+    - { label: "A few years" }
   answer: 1
-  reveal: "100 times fainter, because light thins out with the square of the distance. That is how Cepheids give distances."
+  reveal: "About a month. It had to be a very bright star, and yet it looked very faint, so it was far outside our own galaxy."
 terms: [variable-star, cepheid, standard-candle, distance-ladder, parallax, inverse-square-law, supernova, hubble-constant]
 needs: [measuring-distance, kinds-of-galaxy]
 next: [the-expanding-universe]

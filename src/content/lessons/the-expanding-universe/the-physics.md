@@ -13,9 +13,9 @@ questions:
     a: "About 14.5 billion years."
     why: "It is the time the galaxies would have taken to reach their present places at their present speeds."
   - kind: apply
-    q: "A flat universe holds only matter and H0 is 67.4. How old is it?"
-    a: "About 9.7 billion years, two thirds of the Hubble time."
-    why: "That is far less than 13.8 billion because dark energy has sped up the expansion."
+    q: "A flat universe holds only matter and has a Hubble time of 14 billion years. How old is it?"
+    a: "About 9.3 billion years, two thirds of the Hubble time."
+    why: "That is less than the real age because dark energy has sped up the expansion."
   - kind: mistake
     q: "Does Newton’s version of the Friedmann equation tell us what k means for the shape of space?"
     a: "No. It gets the equation right but cannot tell what k means, which needs Einstein’s theory."

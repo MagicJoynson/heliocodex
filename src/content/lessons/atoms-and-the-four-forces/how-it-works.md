@@ -24,9 +24,9 @@ questions:
     a: "The strong force, which holds protons and neutrons together in the nucleus."
     why: "It reaches only about the width of a nucleus."
   - kind: apply
-    q: "Two atoms of one element have different numbers of neutrons. What are they called?"
-    a: "Isotopes of that element."
-    why: "The number of protons is the same, so it is still the same element."
+    q: "A particle has charge plus one and a mass 1,836 times an electron’s. Which of the three pieces is it?"
+    a: "A proton."
+    why: "A neutron has no charge and an electron has minus one."
   - kind: mistake
     q: "Is gravity strong because it rules the sky?"
     a: "No. It is the weakest of the four, but it never cancels and reaches without limit."

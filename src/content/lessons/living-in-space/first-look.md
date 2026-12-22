@@ -14,9 +14,9 @@ questions:
     a: "Once every 90 minutes."
     why: "So the Sun rises and sets 16 times in every 24 hours."
   - kind: apply
-    q: "An astronaut floats beside the station. Is gravity absent there?"
-    a: "No. It is still about nine tenths as strong as on the ground, and the station and the astronaut are falling together."
-    why: "They float because they are falling round the Earth."
+    q: "An astronaut drops a pencil inside the station. What happens to it?"
+    a: "It floats beside them, since the pencil and the station fall together."
+    why: "Everything inside falls at the same rate round the Earth, so nothing presses on the floor."
   - kind: mistake
     q: "Is living with no weight good for the body?"
     a: "No. Bones lose 1 to 1.5 per cent of their mineral each month and muscles shrink, so astronauts exercise every day."

@@ -18,7 +18,7 @@ questions:
   - kind: mistake
     q: "Does a galaxy turn like a solid wheel?"
     a: "No. Stars near the middle get round much sooner than stars further out."
-    why: "If it turned like a wheel, arms would not wind up, but they would."
+    why: "Because inner stars lap outer ones, a fixed arm would wind up tight within a few turns."
 ---
 This is the Whirlpool Galaxy, 25 million light years away, seen from straight above. Two bright arms wind out from its middle. Many galaxies have arms like these, and so does our own. They look like the most solid thing about a galaxy. They are the least.
 

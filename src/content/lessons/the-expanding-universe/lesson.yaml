@@ -5,13 +5,13 @@ summary: "Distant galaxies are all moving away from us, and from each other. Run
 scene: "The map of real galaxies slowly spreading apart, viewed from our galaxy and then from another, with the same result both times."
 view: { target: cmb }
 guess:
-  question: "A galaxy is 100 million light years away. About how fast is it moving away?"
+  question: "About how old is the universe, worked out from the pattern in the oldest light?"
   options:
-    - { label: "About 21 km/s" }
-    - { label: "About 2,100 km/s" }
-    - { label: "About 210,000 km/s" }
+    - { label: "About 1.4 billion years" }
+    - { label: "About 13.8 billion years" }
+    - { label: "About 138 billion years" }
   answer: 1
-  reveal: "About 2,100 km/s, at the measured rate of about 21 km/s for every million light years."
+  reveal: "About 13.8 billion years, to within about 1 per cent, from the warm and cool patches mapped by the Planck spacecraft."
 terms: [redshift, hubble-constant, big-bang, cosmic-microwave-background, look-back-time, galaxy, light-year]
 needs: [kinds-of-galaxy, reading-starlight]
 next: [the-first-minutes, dark-matter-and-dark-energy]

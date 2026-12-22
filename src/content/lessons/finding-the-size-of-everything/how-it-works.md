@@ -28,13 +28,13 @@ questions:
     a: "A shift of 0.31 of a second of arc, the first measured distance to a star."
     why: "It is the width of a penny seen from 13 km away."
   - kind: apply
-    q: "Why did astronomers send expeditions to places far apart to watch Venus cross the Sun?"
-    a: "The path and timing differ slightly between places, and the difference gives the distance to the Sun."
-    why: "Halley proposed the method in 1691."
+    q: "Bessel found a shift of 0.31 of a second of arc. Would a nearer star show a bigger or smaller shift?"
+    a: "A bigger shift."
+    why: "The shift is tiny because the stars are so far away, so a nearer star would show more."
   - kind: mistake
-    q: "Could Leavitt use the telescopes at Harvard to measure her stars?"
-    a: "No. She was not allowed to use them and worked from glass photographs."
-    why: "She was paid from 1902 to measure the brightness of stars on photographs."
+    q: "Is 0.31 of a second of arc a large angle to measure?"
+    a: "No. It is the width of a penny seen from 13 km away."
+    why: "That is why the shift of a star went unmeasured until 1838."
 ---
 **The Moon.** The average distance of the Moon is 384,400 km, which is 60.3 times the radius of the Earth. Hipparchus's range of 62 to 73 was a remarkable result for a man with no telescope and no clock. Today the distance is measured by timing flashes of laser light bounced off mirrors that the Apollo crews and Soviet rovers left on the surface. It is known to within a few tenths of a metre, and the Moon is found to be moving away by 3.8 cm a year.
 

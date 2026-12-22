@@ -12,9 +12,9 @@ questions:
     a: "We are inside a flat disc, so far more stars lie along it than in any other direction."
     why: "The stars blend into a glow."
   - kind: apply
-    q: "You are in a flat pancake-shaped room and look along the floor rather than up. What does the Milky Way band show about our view of the galaxy?"
-    a: "The same thing: looking along the disc shows many more stars than looking out of it."
-    why: "The Sun lies inside the disc, so the band is the disc seen edge-on from within."
+    q: "A traveller looks at the Milky Way from far above its disc. Would they see a band across their sky?"
+    a: "No. They would see a flat disc, not a band."
+    why: "The band is only how the disc looks from inside it, with the most stars along its length."
   - kind: mistake
     q: "Has anyone taken a photograph of the whole Milky Way from outside?"
     a: "No. Nothing we have made has left it, so every picture of the whole galaxy is a drawing made from measurements."

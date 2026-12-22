@@ -14,15 +14,15 @@ questions:
   - kind: recall
     q: "What does a rocket push against?"
     a: "Its own exhaust, which is why it works in empty space."
-    why: "It carries its own oxygen, so it needs no air to burn fuel."
+    why: "Throwing exhaust backwards pushes the rocket forwards."
   - kind: apply
     q: "A rocket in empty space throws a heavy mass of gas backwards. What happens to the rocket?"
     a: "It moves forwards, as a balloon does when the air rushes out of its neck."
     why: "The push comes from throwing mass away, not from pushing on anything."
   - kind: mistake
-    q: "Do rockets need air to push against?"
-    a: "No. They push against their own exhaust, and they work in a vacuum."
-    why: "There is nothing to push on in empty space except the exhaust."
+    q: "Does a rocket burn its fuel in the air, like a fire?"
+    a: "No. Fire needs oxygen and space has none, so a rocket carries its own oxygen."
+    why: "The oxygen is carried in tanks beside the fuel."
 ---
 Blow up a balloon and let it go. Air rushes out of the neck one way, and the balloon shoots off the other way. A rocket does the same thing with far more force. It burns fuel to make very hot gas, and throws that gas out of its back as fast as it can. Throwing the gas backward pushes the rocket forward. That is the whole idea. It is one of Isaac Newton's laws of motion: every push comes with an equal push back.
 

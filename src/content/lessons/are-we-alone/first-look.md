@@ -6,9 +6,9 @@ sources:
   - { label: "NASA, Mars facts", url: "https://science.nasa.gov/mars/facts/" }
 questions:
   - kind: recall
-    q: "On how many worlds is life known?"
-    a: "Exactly one, the Earth."
-    why: "No sign of life has been confirmed anywhere else."
+    q: "What are the white bands on the Mars rock Cheyava Falls?"
+    a: "Veins of a mineral left by water long ago."
+    why: "Perseverance photographed the rock on 18 July 2024."
   - kind: apply
     q: "A probe is sent to a moon with a hidden ocean that sprays water into space. Why is that a good target?"
     a: "The spray can be sampled by a spacecraft flying through it, so the ocean can be tested without landing."

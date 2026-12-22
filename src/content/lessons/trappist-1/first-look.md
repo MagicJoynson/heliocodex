@@ -9,7 +9,7 @@ questions:
     a: "Seven."
     why: "All seven are about the size of the Earth and probably rock."
   - kind: apply
-    q: "All seven orbits fit inside the orbit of Mercury. Why are the planets not roasted?"
+    q: "The seven planets circle very close to their star. Why are they not roasted?"
     a: "Their star is very faint, so they receive little light for the distance."
     why: "The star gives out less than a thousandth of the Sun’s light."
   - kind: mistake

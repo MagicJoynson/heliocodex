@@ -23,7 +23,7 @@ questions:
   - kind: mistake
     q: "Does a rocket lift off as soon as its engines start?"
     a: "No. It rises only when thrust is greater than weight, and the Saturn V’s thrust was 34.5 million newtons against about 28 million of weight."
-    why: "The rocket grew lighter as the tanks emptied."
+    why: "On the pad the thrust has to beat the weight before anything moves."
 ---
 **Action and reaction.** The push a rocket engine gives, called thrust, depends on two things: how much gas it throws out each second, and how fast that gas is going. The first stage of the Saturn V shows the size of both. It held about 2,077 tonnes of kerosene and liquid oxygen and emptied itself in about 150 seconds, which is nearly 14 tonnes a second. NASA gives its thrust as 34.5 million newtons. Dividing one by the other gives the speed of the exhaust: about 2.5 km a second. Worked out here.
 

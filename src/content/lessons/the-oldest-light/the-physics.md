@@ -14,9 +14,9 @@ questions:
     a: "2.725 K."
     why: "Once the temperature is fixed, the height and shape of the whole curve are fixed too."
   - kind: apply
-    q: "Add up the squared differences of 43 points from the curve and get 45. What does that say about the fit?"
-    a: "It is a good fit, since about 43 is expected from the measuring errors alone."
-    why: "The sky matches a glowing body within its uncertainties."
+    q: "The same 43 points give a total of 200 instead of 45. What would that show?"
+    a: "A poor fit: the sky would differ from the curve by far more than the errors allow."
+    why: "A good fit gives about 43, the number of points, from the measuring errors alone."
   - kind: mistake
     q: "Would a single largest deviation of two and a half times its uncertainty show the sky is not a glowing body?"
     a: "No. Among 43 points that is about what chance alone gives somewhere."

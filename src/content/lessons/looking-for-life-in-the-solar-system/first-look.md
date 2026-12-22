@@ -16,9 +16,9 @@ questions:
     a: "From inside the moon, not from sunshine."
     why: "The oceans of Europa, Enceladus and Titan are kept liquid by internal heat."
   - kind: mistake
-    q: "Is Enceladus the only moon thought to hide an ocean?"
-    a: "No. A handful of worlds are thought to hide oceans, but Enceladus throws its ocean out where a spacecraft can sample it."
-    why: "Jets of ice and vapour spray into space."
+    q: "Did the Viking landers of 1976 find life on Mars?"
+    a: "No. The soil did something odd when fed, but the results did not show life."
+    why: "NASA’s summary is that the experiments did not show life."
 ---
 The search began on Mars. In 1976 two American spacecraft called Viking landed there, each carrying three experiments built to find living microbes in the soil. The soil did something odd and unexpected when it was fed and watered, but it was chemistry. Neither lander found a clear sign of life. For years afterwards the search turned to an easier question: was Mars ever a place where life could have lived?
 

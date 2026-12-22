@@ -32,9 +32,9 @@ questions:
     a: "The Soviet Luna probes, Luna 2 in 1959 and Luna 3, which photographed the far side."
     why: "Luna 2 was the first thing made by people to touch another world."
   - kind: apply
-    q: "Apollo 11 landed at 20:17 Greenwich time on 20 July 1969. Armstrong was outside for 2 hours 31 minutes. Were both astronauts on the Moon the whole 21 hours?"
-    a: "No. They were on the Moon more than 21 hours but outside for only 2 hours 31 minutes."
-    why: "The rest of the time they were inside the lander."
+    q: "Luna 3 photographed the far side of the Moon in 1959. Why could nobody on Earth have seen it before?"
+    a: "The Moon keeps one face to the Earth, so only a probe could see the far side."
+    why: "Only a probe that went round the Moon could look at the side that never faces us."
   - kind: mistake
     q: "Did Artemis II land on the Moon?"
     a: "No. The crew swung round the far side and came home without landing or entering orbit."

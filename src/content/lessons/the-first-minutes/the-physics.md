@@ -11,9 +11,9 @@ questions:
     a: "About 1 to 6."
     why: "That happens at about 1 MeV, when the reactions can no longer keep up."
   - kind: apply
-    q: "If the ratio of neutrons to protons were 1 in 3 instead of 1 in 7, what would happen to the helium fraction?"
-    a: "It would rise, since the helium fraction depends on the ratio."
-    why: "Y = 2(n/p) divided by (1 + n/p), and a bigger n/p gives a bigger answer."
+    q: "Suppose deuterium had survived sooner after freeze-out. Would the helium fraction be higher or lower?"
+    a: "Higher, since fewer neutrons would have decayed."
+    why: "After freeze-out the only change in the ratio is neutron decay, so less waiting keeps more neutrons."
   - kind: mistake
     q: "Did deuterium form as soon as the temperature fell below its 2.23 MeV binding energy?"
     a: "No. There were over a billion light particles for every proton or neutron, so they kept breaking it apart."

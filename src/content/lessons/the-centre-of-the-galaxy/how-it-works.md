@@ -13,9 +13,9 @@ questions:
     a: "By measuring the size and period of the orbits of stars around it."
     why: "The speed of an orbit depends on the mass at its middle."
   - kind: apply
-    q: "A second star has an orbit twice as long as S2’s at the same size. What does that say about the mass at the middle?"
-    a: "It would be a different mass, since a longer period at the same size means weaker pull."
-    why: "Orbit size and period together fix the mass, so a longer period at the same size means less mass."
+    q: "A second star circles the centre at the same size of orbit as S2 but takes twice as long. What does that say about the mass at the middle?"
+    a: "It is smaller, since a longer lap at the same size means a weaker pull."
+    why: "The speed of an orbit depends on the mass at the middle, so a slower lap at the same size means less mass."
   - kind: mistake
     q: "Does the 2022 picture show the black hole itself?"
     a: "No. It shows the dark shadow inside a bright ring of glowing gas."
