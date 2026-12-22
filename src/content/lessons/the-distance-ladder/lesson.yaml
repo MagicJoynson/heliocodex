@@ -4,6 +4,14 @@ order: 3
 summary: "Some stars brighten and fade on a steady beat, and the beat gives away how bright they truly are. That is how other galaxies' distances were first found."
 scene: "Drawings that follow the first look: a variable star and its changing brightness, two Cepheids with slow and quick beats, a torch against a lighthouse, Hubble’s Cepheid in Andromeda, and one whole beat as a graph."
 view: { target: local-group, highlight: [andromeda] }
+guess:
+  question: "In 1923 Hubble found a Cepheid in Andromeda. About how long was its beat?"
+  options:
+    - { label: "A few hours" }
+    - { label: "About a month" }
+    - { label: "A few years" }
+  answer: 1
+  reveal: "About a month. It had to be a very bright star, and yet it looked very faint, so it was far outside our own galaxy."
 terms: [variable-star, cepheid, standard-candle, distance-ladder, parallax, inverse-square-law, supernova, hubble-constant]
 needs: [measuring-distance, kinds-of-galaxy]
 next: [the-expanding-universe]

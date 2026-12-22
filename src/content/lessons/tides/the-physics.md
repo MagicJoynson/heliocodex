@@ -11,7 +11,19 @@ sources:
   - { label: "Asphaug and Benz, Size, density, and structure of Comet Shoemaker-Levy 9 inferred from the physics of tidal breakup (Icarus, 1996)", url: "https://experts.arizona.edu/en/publications/size-density-and-structure-of-comet-shoemaker-levy-9-inferred-fro/" }
   - { label: "NASA, Moon facts (moving away 3.8 cm a year)", url: "https://science.nasa.gov/moon/facts/" }
   - { label: "NIST, the Newtonian constant of gravitation", url: "https://physics.nist.gov/cgi-bin/cuu/Value?bg" }
-lastChecked: 2026-11-13
+questions:
+  - kind: recall
+    q: "What range do the Sun and Moon give together at spring tides?"
+    a: "About 0.78 m, more than two and a half times the range at neap tides."
+    why: "At springs the Sun’s 0.25 m adds to the Moon’s 0.54 m, while at neaps the two partly cancel and leave 0.29 m."
+  - kind: apply
+    q: "Comet Shoemaker-Levy 9 passed about 95,000 km from Jupiter’s centre, inside its 125,000 km limit for a rigid ball. What happened?"
+    a: "It broke into more than 20 pieces."
+    why: "Inside the Roche limit the tide across a body beats its own gravity and pulls it apart."
+  - kind: mistake
+    q: "Does the 0.54 m equilibrium tide predict the real tide at a port?"
+    a: "No. Oceans and coasts shape the real tide."
+    why: "The water cannot keep up with the Moon, so the formula only sets the scale of the tide."
 ---
 This level derives the tide from Newton's law of gravity, step by step, and then uses the result three ways: for the height of the ocean tide, for the distance at which a moon is torn apart, and for how fast the day is getting longer. Masses, sizes and distances are from NASA's fact sheets. The sums are done here unless a source is named.
 

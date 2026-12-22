@@ -2,7 +2,19 @@
 sources:
   - { label: "NASA, Oort Cloud facts", url: "https://science.nasa.gov/solar-system/oort-cloud/facts/" }
   - { label: "NASA, Oort Cloud", url: "https://science.nasa.gov/solar-system/oort-cloud/" }
-lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "How did the Oort cloud’s bodies get there, on the leading idea?"
+    a: "Planets, Jupiter most of all, scattered leftover lumps in every direction."
+    why: "They did not form where they are now but were flung out about 4.6 billion years ago."
+  - kind: apply
+    q: "Light from the Sun takes about 8 minutes to reach the Earth. Would it reach the inner edge of the cloud in minutes, days or years?"
+    a: "Days, 10 to 28 days."
+    why: "The inner edge is 2,000 to 5,000 times the Earth’s distance from the Sun."
+  - kind: mistake
+    q: "If the cloud holds hundreds of billions of bodies, is it crowded?"
+    a: "No. They are still very far apart."
+    why: "The shell is so wide that even hundreds of billions of bodies leave millions of kilometres between neighbours."
 ---
 The Oort cloud is an idea that fits the evidence, not a place anyone has photographed. Everything below is worked out from the comets that arrive from it and from calculations of how the young Solar System behaved. The figures are wide ranges because that is honestly how well they are known.
 
@@ -16,7 +28,7 @@ The Oort cloud is an idea that fits the evidence, not a place anyone has photogr
 | Inner edge of the Oort cloud | 2,000 to 5,000 au | 10 to 28 days |
 | Outer edge of the Oort cloud | 10,000 to 100,000 au | Perhaps a year and a half |
 
-If the outer edge is at 100,000 au, that is about 1.6 light years, more than a third of the way to the nearest star. Voyager 1, the most distant spacecraft, covers about a million miles (1.6 million km) a day. NASA's figures are that, at that speed, it will not reach the inner edge for about 300 years. That is NASA's figure; measured to the 2,000 au used here, it would be about 500 years more, and may need 30,000 years to come out of the far side.
+If the outer edge is at 100,000 au, that is about 1.6 light years, more than a third of the way to the nearest star. Voyager 1, the most distant spacecraft, covers about a million miles (1.6 million km) a day. NASA's figures are that, at that speed, it will not reach the inner edge for about 300 years. That is NASA's figure; the 2,000 au used here is about 500 years away by our own sum (Voyager 1 is about 170 au out and gains about 3.6 au a year). It may need 30,000 years to come out of the far side.
 
 **Why a cloud and not a belt.** The planets, the asteroid belt and most of the Kuiper belt go round the Sun the same way in roughly the same flat plane. Oort cloud objects are not thought to. Their orbits can be tilted at any angle, passing over, under and around the Sun, so together they fill a thick round shell.
 

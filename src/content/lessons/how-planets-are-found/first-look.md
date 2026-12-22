@@ -10,6 +10,19 @@ sources:
   - { label: "Winn, Transits and Occultations (in Exoplanets, ed. Seager, 2010)", url: "https://arxiv.org/abs/1001.2010" }
   - { label: "ESO, 2019 Nobel Prize in Physics awarded for discovery of exoplanet orbiting a solar-type star", url: "https://www.eso.org/public/announcements/ann19049/" }
   - { label: "Wolszczan and Frail, A planetary system around the millisecond pulsar PSR1257 + 12 (Nature, 1992)", url: "https://www.nature.com/articles/355145a0" }
+questions:
+  - kind: recall
+    q: "Which method has found the most planets round other stars?"
+    a: "Watching for the dimming when a planet crosses its star, the transit method."
+    why: "A transit lets a telescope watch many stars at once and each planet’s dip repeats, so a survey like Kepler’s finds planets by the thousand."
+  - kind: apply
+    q: "A star’s light is squeezed to blue and stretched to red in a steady rhythm. What does that suggest?"
+    a: "A planet is tugging the star round a small circle, so the star moves towards and away from us."
+    why: "A planet’s pull makes the star circle slightly, and that motion shows up as a steady shift in its colour."
+  - kind: mistake
+    q: "Have most of the known planets been photographed?"
+    a: "No. Hardly any have been seen, because a star outshines its planet’s reflected light by about a billion times."
+    why: "A planet reflects only a tiny part of its star’s light and sits close to it in the sky, so the glare hides it and it is found by its effect on the star."
 ---
 On 11 November 2026 NASA's Exoplanet Archive listed 6,464 planets round other stars. Hardly any of them has ever been seen. Nearly all were found by watching a star very closely and catching it doing something that only a planet could cause. Four methods account for all but a handful. The first planets found round another star were announced in 1992 by a different route: Aleksander Wolszczan and Dale Frail noticed that the pulses of a pulsar, the spinning core of a dead star, arrived slightly off time. Two planets, each only a few times the mass of the Earth, were pulling it about.
 

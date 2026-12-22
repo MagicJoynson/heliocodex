@@ -20,7 +20,19 @@ sources:
   - { label: "France et al. 2020, The high-energy radiation environment around a 10 Gyr M dwarf (arXiv)", url: "https://arxiv.org/abs/2009.01259" }
   - { label: "Bobylev 2010, Searching for stars closely encountering with the Solar System (arXiv)", url: "https://arxiv.org/abs/1003.2160" }
   - { label: "ESA/Hubble, Hubble's view of Proxima Centauri", url: "https://esahubble.org/images/potw1343a/" }
-lastChecked: 2026-11-12
+questions:
+  - kind: recall
+    q: "How fast does Barnard’s Star move across the sky?"
+    a: "10.3 seconds of arc a year, faster than any other star."
+    why: "At 10.3 seconds of arc a year the star takes about 175 years to move the Moon’s width, which is about 1,800 seconds of arc."
+  - kind: apply
+    q: "A red dwarf below about a third of the Sun’s mass is stirred from top to bottom. What does that do to its fuel?"
+    a: "It lets the star use nearly all its hydrogen, not only what is at the centre."
+    why: "In the Sun the fuel at the centre runs out while most of the hydrogen further out is never used."
+  - kind: mistake
+    q: "Is the figure of three quarters a count of all stars in the galaxy?"
+    a: "No. It is an estimate from counting stars near the Sun and assuming the rest is similar."
+    why: "Red dwarfs are too faint to see far away, so only the nearby ones can be counted and the rest of the galaxy is assumed to match."
 ---
 **The numbers.** Red dwarfs run from about 0.08 to about 0.6 of the Sun's mass. Their surfaces are at roughly 2,400 to 3,900 degrees on the kelvin scale, against 5,800 for the Sun. They give out between about a 14th and about a 3,000th of the Sun's power, and most of it is infrared, which the eye cannot see. Below 0.08 of the Sun's mass the centre never gets hot enough to burn ordinary hydrogen steadily, and the object is a brown dwarf, not a star.
 

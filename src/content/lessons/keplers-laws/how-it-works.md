@@ -3,6 +3,19 @@ sources:
   - { label: "NASA, orbits and Kepler's laws", url: "https://science.nasa.gov/solar-system/orbits-and-keplers-laws/" }
   - { label: "NASA NSSDC planetary fact sheets", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" }
   - { label: "NASA NSSDC comet fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/cometfact.html" }
+questions:
+  - kind: recall
+    q: "What does Kepler’s third law say, with the period in years and the distance in au?"
+    a: "The period squared equals the average distance cubed."
+    why: "Gravity weakens with the square of the distance and a wider orbit is longer, and together these make the year grow as the distance to the power 1.5."
+  - kind: apply
+    q: "Astronomers time a moon as it goes round a planet. What can they work out?"
+    a: "The planet’s mass."
+    why: "The same law holds for moons, with a constant that depends only on the mass of the body in the middle."
+  - kind: mistake
+    q: "Is the Earth’s orbit visibly lopsided?"
+    a: "No. Its eccentricity is 0.017, too small to tell from a circle by eye."
+    why: "Mars, at 0.094, is lopsided enough for Kepler to catch, which is why it gave the game away."
 ---
 **First law: orbits are ellipses, with the Sun at one focus.** How stretched an ellipse is gets measured by its eccentricity, from 0 for a circle up towards 1 for a long thin loop. The planets' orbits are close to circles. The Earth's eccentricity is 0.017 and you could not tell its orbit from a circle by eye. Mars is more lopsided at 0.094: it swings between 206.7 and 249.3 million km from the Sun. That difference was just big enough for Kepler to catch, which is why Mars gave the game away.
 

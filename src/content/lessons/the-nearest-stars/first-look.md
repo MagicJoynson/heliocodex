@@ -5,6 +5,19 @@ sources:
   - { label: "NASA, Types of stars", url: "https://science.nasa.gov/universe/stars/types/" }
   - { label: "NASA, Exoplanets (Proxima Centauri b)", url: "https://science.nasa.gov/exoplanets/" }
   - { label: "HYG star database v4.4, David Nash", url: "https://codeberg.org/astronexus/hyg" }
+questions:
+  - kind: recall
+    q: "How long does the light of Proxima Centauri take to reach us?"
+    a: "Four and a quarter years."
+    why: "Proxima is 4.25 light years away, while sunlight reaches the Earth in about eight minutes."
+  - kind: apply
+    q: "A small red dwarf lies only 8 light years away. Could you see it without a telescope?"
+    a: "Almost certainly not."
+    why: "Most of the Sun’s near neighbours are red dwarfs, far too faint to see by eye."
+  - kind: mistake
+    q: "Is the nearest star one of the brightest in the sky?"
+    a: "No. Proxima is a red dwarf so dim that you need a telescope."
+    why: "The stars you can see are the rare, powerful ones that show up from far off."
 ---
 The Sun is a star, and the other stars are suns. They look like tiny points only because they are so far away.
 
@@ -22,7 +35,7 @@ You might expect the nearest star to be a bright one. It is not. Proxima is a re
   <figcaption><b>A photograph.</b> Proxima Centauri, by the Hubble Space Telescope. It takes a telescope like this to make it look bright. The spikes are made inside the telescope. Credit: ESA/Hubble and NASA, CC BY 4.0.</figcaption>
 </figure>
 
-Most of the Sun's neighbours are like that. In the list of stars this site draws, there are 108 within 20 light years, and 85 of them are far too faint to see by eye. Only six give out more light than the Sun.
+Most of the Sun's neighbours are like that. In the list of stars this site draws, there are 108 within 20 light years, and 85 of them give out less than a thirtieth of the Sun’s visible light, far too little to see by eye. Only six give out more light than the Sun.
 
 <figure class="photo">
   <img src="/img/learn/charts/stars-within-20-light-years.svg" alt="A grid of 108 dots: 23 large pale ones and 85 small dim red ones." width="800" height="420" loading="lazy" />

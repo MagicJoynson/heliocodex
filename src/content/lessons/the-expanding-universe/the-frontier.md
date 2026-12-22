@@ -10,7 +10,19 @@ sources:
   - { label: "DESI Collaboration 2024, results from baryon acoustic oscillations", url: "https://arxiv.org/abs/2404.03002" }
   - { label: "Di Valentino and others 2021, a review of solutions to the Hubble tension", url: "https://arxiv.org/abs/2103.01183" }
   - { label: "Poulin and others 2019, early dark energy", url: "https://arxiv.org/abs/1811.04083" }
-lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "How big is the gap between the SH0ES value and Planck’s?"
+    a: "5.6 km/s/Mpc, about 8 per cent, and about five times the combined uncertainty."
+    why: "73.04 minus 67.4 is 5.6, which is about 8 per cent of 67.4."
+  - kind: apply
+    q: "A method that relies on the sound horizon gives 68.5. Which camp is it nearer?"
+    a: "The oldest-light camp near 67.4, not the ladder near 73."
+    why: "The sound horizon is a ruler set in the early universe, so methods that use it are tied to the oldest-light picture and give its low value."
+  - kind: mistake
+    q: "Is the Hubble tension just crowding of Cepheids in distant galaxies?"
+    a: "No. Webb measured more than 1,000 Cepheids, found no significant difference, and the gap remains."
+    why: "Webb sees Cepheids sharply enough to separate them from crowding stars, and over 1,000 gave no significant difference from Hubble’s, so crowding cannot explain the gap."
 ---
 **The Hubble tension.** The expansion rate today can be reached by two routes that share almost nothing, and they give different answers. This level sets out what each route measures, how far apart they are, and what has been tried.
 

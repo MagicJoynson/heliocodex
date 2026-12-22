@@ -4,7 +4,19 @@ sources:
   - { label: "Sloan Digital Sky Survey, Data Release 18", url: "https://www.sdss.org/" }
   - { label: "Tully et al. 2014, Nature 513, 71", url: "https://doi.org/10.1038/nature13674" }
   - { label: "Mei et al. 2007, Astrophysical Journal 655, 144", url: "https://doi.org/10.1086/509598" }
-lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "What does the 3D map use as its ruler for distance?"
+    a: "The expansion of the universe: speed equals the Hubble constant times distance."
+    why: "The speed is read from the redshift of each galaxy’s light."
+  - kind: apply
+    q: "A galaxy’s light shows it moving away at 14,000 km/s. Taking 70 km/s per megaparsec, how far away is it?"
+    a: "About 200 megaparsecs."
+    why: "Distance is speed divided by the Hubble constant, and 14,000 divided by 70 is 200."
+  - kind: mistake
+    q: "Is a nearby galaxy’s speed all due to the expansion of space?"
+    a: "No. Galaxies also fall towards each other, and for nearby ones that matters."
+    why: "Virgo comes out at about 50 million light years from its speed, but a direct measurement is a good deal different."
 ---
 The cosmic web is the largest pattern there is. This level goes up through its parts in order of size, then looks at how a map of it is made and how far that map can be trusted.
 
@@ -19,6 +31,11 @@ The cosmic web is the largest pattern there is. This level goes up through its p
 | Void | The nearly empty space the rest is wrapped round | |
 
 A cluster is more than its galaxies. It also holds a great deal of gas at tens of millions of degrees, and a large amount of dark matter.
+
+<figure class="photo">
+  <img src="/img/learn/charts/cosmic-web-sizes.svg" alt="Four dots on a scale where each mark is ten times the last. The Coma Cluster, about 20 million light years. A wall, about 20 million deep. The Coma Wall, about 500 million long. Laniakea, about 520 million across." width="800" height="594" loading="lazy" />
+  <figcaption><b>A chart.</b> How big the parts are, one dot for each, in millions of light years, from the table above. Each step along the bottom is ten times the one before. The Coma Cluster is more than 20 million light years across; the other figures are about.</figcaption>
+</figure>
 
 **How the web formed.** Gravity pulls matter towards wherever there is already more of it. Over time that draws larger and larger things together, leaving voids between, with clusters and walls where the concentrations cross. The oldest light in the universe shows how even things were to start with: the warm and cool patches differ by about one part in 100,000. Everything in the web grew from those faint differences.
 

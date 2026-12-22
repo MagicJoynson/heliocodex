@@ -5,7 +5,19 @@ sources:
   - { label: "NASA Exoplanet Catalog, 51 Pegasi b", url: "https://science.nasa.gov/exoplanet-catalog/51-pegasi-b/" }
   - { label: "ESO, The brown dwarf 2M1207 and its planetary companion (2005)", url: "https://www.eso.org/public/images/eso0515a/" }
   - { label: "NASA, Roman Space Telescope: microlensing", url: "https://science.nasa.gov/mission/roman-space-telescope/microlensing/" }
-lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "Why do transits find mostly close-in planets?"
+    a: "A planet near its star crosses it often, so the dips come round quickly and can be checked."
+    why: "A close-in planet has a short orbit, so it crosses the star often, and its orbit is also more likely to line up with our view."
+  - kind: apply
+    q: "A planet is found by dimming and by wobble. What can you work out from putting the two together?"
+    a: "Its density, which says whether it is rock or gas."
+    why: "A dip gives how wide it is, and a wobble gives how heavy it is."
+  - kind: mistake
+    q: "Does every planet cross its star as seen from here?"
+    a: "No. Only those whose orbits are tilted almost exactly edge-on do."
+    why: "The planet’s path must line up with our line of sight, so only a small fraction of tilts work and most planets pass above or below the star as we see it."
 ---
 The count, from NASA's Exoplanet Archive on 11 November 2026:
 

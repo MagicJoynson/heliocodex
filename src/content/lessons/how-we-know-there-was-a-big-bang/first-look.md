@@ -4,6 +4,19 @@ sources:
   - { label: "ESA, Planck and the cosmic microwave background", url: "https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_and_the_cosmic_microwave_background" }
   - { label: "Particle Data Group, review of Big Bang nucleosynthesis (2024)", url: "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-bbang-nucleosynthesis.pdf" }
   - { label: "ESA/Hubble, Hubble sees galaxies galore: the Ultra Deep Field (2004)", url: "https://esahubble.org/images/heic0406a/" }
+questions:
+  - kind: recall
+    q: "Why do astronomers need four separate clues for the Big Bang, not just one?"
+    a: "Each clue alone could have another explanation, but no other idea fits all four at once."
+    why: "One clue can often be explained several ways, but an idea that explains four unrelated clues with no extra assumptions is far harder to beat."
+  - kind: apply
+    q: "A telescope shows distant galaxies that are small and ragged, nearer ones that are large and tidy. What does that fit?"
+    a: "A universe that has changed over time, since far-off light is old."
+    why: "Looking far is looking back in time."
+  - kind: mistake
+    q: "Has anyone watched the Big Bang happen?"
+    a: "No. It is well established because four separate kinds of evidence point the same way."
+    why: "It happened 13.8 billion years ago, so what we have are traces that the model predicted, and four separate kinds of trace agree."
 ---
 The Big Bang theory says that 13.8 billion years ago everything we can see was packed together, very hot and very dense, and has been spreading out and cooling ever since. Nobody was there to watch. So why do astronomers believe it? Because it made four predictions that could have turned out wrong, and none did.
 

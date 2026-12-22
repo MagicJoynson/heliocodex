@@ -4,6 +4,14 @@ order: 10
 summary: "A galaxy's gravity bends the light passing it, so it can stretch, copy and brighten whatever lies behind. Astronomers use it as a telescope."
 scene: "Real Hubble photographs of far galaxies stretched into arcs, a ring and four copies of one quasar, with drawings of how the light is bent and how a passing star gives away its planet."
 view: { target: milky-way }
+guess:
+  question: "A cluster of galaxies in front of the far star Earendel bends its light towards us. How much brighter does that make it look?"
+  options:
+    - { label: "Twice as bright" }
+    - { label: "About 10 times as bright" }
+    - { label: "A thousand times as bright or more" }
+  answer: 2
+  reveal: "A thousand times as bright or more. Without the lens no telescope could have seen a star whose light set out 12.9 billion years ago."
 terms: [gravitational-lensing, galaxy-cluster, quasar, dark-matter, look-back-time, arcsecond, exoplanet]
 needs: [gravity-as-bent-space-and-time]
 next: [dark-matter-and-dark-energy, planets-round-other-stars]

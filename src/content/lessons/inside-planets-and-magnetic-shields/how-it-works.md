@@ -7,7 +7,19 @@ sources:
   - { label: "NASA, InSight science highlights", url: "https://science.nasa.gov/mission/insight/science-highlights/" }
   - { label: "University of Colorado, MAVEN findings reveal how Mars' atmosphere was lost to space (2017)", url: "https://www.colorado.edu/today/2017/03/30/maven-findings-reveal-how-mars-atmosphere-was-lost-space" }
   - { label: "ESA/Hubble, Hubble captures vivid auroras in Jupiter's atmosphere (heic1613)", url: "https://esahubble.org/images/heic1613a/" }
-lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "Why is the Earth’s inner core solid when it is the hottest part?"
+    a: "The weight of everything above presses the metal too hard for it to melt."
+    why: "It is as hot as 5,400 °C but the pressure keeps it solid."
+  - kind: apply
+    q: "Argon cannot be locked away in rock. If much of a planet’s argon is missing, where did it go?"
+    a: "It was knocked into space by the solar wind."
+    why: "Argon stays a gas, so it can only leave from the top of the air, where the solar wind strips it away, as MAVEN found at Mars, where about 65 per cent has gone."
+  - kind: mistake
+    q: "Is the Earth’s magnetism fixed, with north always where it is now?"
+    a: "No. North and south have swapped places many times."
+    why: "The field comes from moving liquid metal, which changes over time, and iron grains in old rocks lock in the field’s direction as they cool, so they record the swaps."
 ---
 **The layers of the Earth.**
 

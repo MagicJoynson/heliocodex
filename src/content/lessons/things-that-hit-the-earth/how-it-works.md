@@ -9,7 +9,19 @@ sources:
   - { label: "ESA, Hera spacecraft in 'rectangular orbit' around target asteroids (11 November 2026)", url: "https://www.esa.int/articles/hera-spacecraft-in-rectangular-orbit-around-target-asteroids" }
   - { label: "ESA, Hera", url: "https://www.esa.int/Space_Safety/Hera/Hera_mission_overview" }
   - { label: "NASA/JPL, Small-Body Database (counts on 11 November 2026)", url: "https://ssd.jpl.nasa.gov/tools/sbdb_query.html" }
-lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "About how often does a 140-metre object arrive, on NASA’s rough figures?"
+    a: "About once every 20,000 years."
+    why: "Larger objects are far rarer than small ones, so one 140 metres wide comes only about once in 20,000 years, and it digs a crater 1 to 2 km wide."
+  - kind: apply
+    q: "A rock about 20 metres across bursts over a city, as at Chelyabinsk. Would you expect a crater?"
+    a: "No. It burst in the air, and the damage came from the blast."
+    why: "The Chelyabinsk rock burst about 23 km up and broke windows across the city, and about 1,600 people were hurt, mostly by flying glass."
+  - kind: mistake
+    q: "Can you see the Chicxulub crater as a big bowl on the ground?"
+    a: "No. It is buried, and shows only as a shallow curved trough 3 to 5 metres deep."
+    why: "The crater is about 180 km wide, buried under later limestone, and its centre is just off the coast."
 ---
 **How often, and how bad.** These are NASA's rough figures. They are averages over a very long time, not a timetable.
 
@@ -33,7 +45,7 @@ lastChecked: 2026-11-11
 | About 66 million years ago, Mexico | The Chicxulub crater, about 180 km wide. Linked to the loss of more than 70 per cent of species |
 | About 50,000 years ago, Arizona | Meteor Crater, 1.2 km wide and 180 m deep, from an object 30 to 50 m across |
 | 1908, Tunguska, Siberia | An object less than 100 metres across probably burst in the air. Trees were knocked flat over hundreds of square miles |
-| 15 February 2013, Chelyabinsk, Russia | A house-sized asteroid burst in the air with the force of about 440,000 tonnes of TNT. Hundreds were hurt, mostly by broken glass |
+| 15 February 2013, Chelyabinsk, Russia | A house-sized asteroid burst in the air with the force of about 440,000 tonnes of TNT. About 1,600 people were hurt, mostly by broken glass |
 
 **Why Chicxulub is hard to see.** The crater is buried under later limestone, and its centre is just off the coast. What shows on the map in this lesson is a shallow curved trough only 3 to 5 metres deep and about 5 km wide, where the ground has sunk along the crater's buried edge. Somebody walking across it would probably not notice. It was picked out by radar from the Space Shuttle Endeavour in February 2000.
 

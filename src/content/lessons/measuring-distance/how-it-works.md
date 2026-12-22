@@ -9,6 +9,19 @@ sources:
   - { label: "ESA, Hipparcos overview", url: "https://www.esa.int/Science_Exploration/Space_Science/Hipparcos_overview" }
   - { label: "UC San Diego (APOLLO project), The Basics of Lunar Ranging", url: "https://tmurphy.physics.ucsd.edu/apollo/basics.html" }
   - { label: "NIST, To the Moon and Back in 2.5 Seconds", url: "https://www.nist.gov/nist-time-capsule/any-object-any-need-call-nist/moon-and-back-25-seconds" }
+questions:
+  - kind: recall
+    q: "What is the rule that turns a star’s parallax into its distance in parsecs?"
+    a: "Distance in parsecs equals 1 divided by the parallax in arcseconds."
+    why: "A star whose parallax is one arcsecond is, by definition, one parsec away."
+  - kind: apply
+    q: "Star A shows twice the parallax of star B. How do their distances compare?"
+    a: "Star A is half as far away as star B."
+    why: "Distance is 1 divided by the parallax, so doubling the shift against the far stars halves the distance."
+  - kind: mistake
+    q: "Are the distances to famous bright stars such as Betelgeuse known as exactly as those to the nearest stars?"
+    a: "No. Different measurements still disagree by hundreds of light years."
+    why: "For near stars the distances are good to a small fraction of one per cent, but the uncertainty grows with distance."
 ---
 Each unit is tied to something that can be measured.
 

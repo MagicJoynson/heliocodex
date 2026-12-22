@@ -8,7 +8,19 @@ sources:
   - { label: "MacTutor, Karl Schwarzschild", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Schwarzschild/" }
   - { label: "Scientific American, Pioneering Physicist John Wheeler Dies at 96", url: "https://www.scientificamerican.com/article/pioneering-physicist-john-wheeler-dies/" }
   - { label: "Nobel Committee for Physics, Scientific Background on the Nobel Prize in Physics 2020: Theoretical foundation for black holes", url: "https://www.nobelprize.org/uploads/2020/10/advanced-physicsprize2020.pdf" }
-lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "How far out from a non-spinning horizon can light travel in a circle?"
+    a: "At one and a half times the horizon’s radius."
+    why: "Gravity there bends light so strongly it can go round."
+  - kind: apply
+    q: "One black hole has ten times the mass of another. How do the radii of their horizons compare?"
+    a: "Ten times as large."
+    why: "A horizon is where the escape speed reaches the speed of light, and the radius for that grows in direct proportion to the mass, so ten times the mass gives ten times the radius."
+  - kind: mistake
+    q: "Does time stop at the horizon?"
+    a: "No. It only seems to, for someone far away. For the one falling, time carries on as usual."
+    why: "Light from the probe is stretched and delayed more and more as it nears the edge."
 ---
 Nobody has been near a black hole, and no probe could report back from inside one. What follows comes from Einstein's theory of gravity, general relativity. That theory has passed every test made of it so far, including the tests made close to black holes. Where it is known to run out, this lesson says so.
 

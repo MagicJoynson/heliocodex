@@ -25,7 +25,19 @@ sources:
   - { label: "Tiengo and others, The power of the rings: the GRB 221009A soft X-ray emission from its dust-scattering halo", url: "https://arxiv.org/abs/2302.11518" }
   - { label: "Blanchard and others, JWST observations of the extraordinary GRB 221009A reveal an ordinary supernova", url: "https://arxiv.org/abs/2308.14197" }
   - { label: "NASA Scientific Visualization Studio, NASA missions detect record-breaking burst", url: "https://svs.gsfc.nasa.gov/14227" }
-lastChecked: 2026-11-12
+questions:
+  - kind: recall
+    q: "How long does a magnetar’s field last before it fades?"
+    a: "About 10,000 years."
+    why: "After that the flaring stops, so for every magnetar seen a great many must have gone quiet."
+  - kind: apply
+    q: "A burst’s fading glow is caught in X-rays quickly enough for telescopes to look. What can they then measure?"
+    a: "Its distance, which for the first burst measured came to 6 billion light years."
+    why: "Knowing where the glow is lets telescopes find the galaxy, which settled that bursts come from far across the universe."
+  - kind: mistake
+    q: "Do all gamma-ray bursts have the same cause?"
+    a: "No. Those over two seconds are collapsing stars, and shorter ones are colliding neutron stars."
+    why: "The longer bursts come with supernovae in star-forming galaxies and the short ones with merging neutron stars, so the two lengths match two different causes."
 ---
 **How strong?** Magnetic strength is measured in tesla. The neutron-star figures are rounded from the field strengths in the papers cited below, converted from gauss (one tesla is 10,000 gauss). The Earth's field is NOAA's figure, and the magnet is a typical strong neodymium magnet.
 

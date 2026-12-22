@@ -4,6 +4,10 @@ order: 2
 summary: "A comet is a small dark lump of ice and dust. Near the Sun it boils off a cloud bigger than a planet and tails millions of kilometres long."
 scene: "Drawings from real orbit figures: the orbit of Halley's Comet to scale beside the planets, a chart of how far it is from the Sun over one trip, and a drawing of how a tail always points away from the Sun."
 view: { target: sun, distanceKm: 800000000, highlight: [comets] }
+wrong:
+  idea: "A comet streaks across the sky in a flash, like a shooting star."
+  why: "A thing that flashes past in a second is a meteor, a grain of dust burning up in the air. A comet is millions of kilometres away and seems to hang still, moving a little from night to night, sometimes for weeks."
+  source: { label: "Percy, Common misconceptions about the universe (University of Toronto), citing Comins, Heavenly Errors (Columbia University Press, 2001)", url: "https://www.astro.utoronto.ca/~percy/miscons2019.pdf" }
 terms: [comet, coma, comet-tail, solar-wind, kuiper-belt, oort-cloud, eccentricity, perihelion]
 needs: [rubble-and-ice]
 next: [falling-rocks, the-oort-cloud]

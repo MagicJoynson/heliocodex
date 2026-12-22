@@ -5,7 +5,19 @@ sources:
   - { label: "Sky & Telescope, Meet Kochab, a guardian of the pole", url: "https://skyandtelescope.org/astronomy-news/meet-kochab-guardian-pole/" }
   - { label: "Polaris: the mathematics of navigation and the shape of the Earth (arXiv 2206.07491)", url: "https://arxiv.org/abs/2206.07491" }
   - { label: "NASA, Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
-lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "How fast does the Earth’s spin carry someone standing on the equator?"
+    a: "About 1,670 kilometres an hour."
+    why: "The Earth is 40,075 kilometres round at the equator and turns once in just under 24 hours."
+  - kind: apply
+    q: "Where on the Earth would every star circle level with the horizon, none rising and none setting?"
+    a: "At the North Pole."
+    why: "There the pole of the sky is straight overhead, so the stars all circle round it."
+  - kind: mistake
+    q: "Does the Earth turn once against the stars in exactly 24 hours?"
+    a: "No. It takes 23 hours 56 minutes 4 seconds."
+    why: "In that time the Earth has moved on about one degree round its orbit, so it must turn nearly four minutes more to face the Sun again."
 ---
 Astronomers still talk about the sky as the ancients saw it: a great hollow ball with the stars fixed to the inside, turning round us once a day. Nobody believes in the ball any more, but it is a very handy way of saying where things are. It is called the celestial sphere.
 

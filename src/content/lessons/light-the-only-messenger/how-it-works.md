@@ -7,6 +7,19 @@ sources:
   - { label: "Scholberg, Supernova Neutrino Detection (Annual Review of Nuclear and Particle Science)", url: "https://arxiv.org/abs/1205.6003" }
   - { label: "Vissani, Costantini, Fulgione et al., What is the Issue with SN1987A Neutrinos? (arXiv)", url: "https://arxiv.org/abs/1008.4726" }
   - { label: "NASA, Lunar rocks and soils from Apollo missions", url: "https://curator.jsc.nasa.gov/lunar/" }
+questions:
+  - kind: recall
+    q: "What four things can be read from a spectrum?"
+    a: "How hot a thing is, what it is made of, how it is moving, and how far away or powerful it is."
+    why: "Spreading light by wavelength shows which colours are strong or missing, because each atom takes and gives only its own colours and motion or heat changes them."
+  - kind: apply
+    q: "Two stars are known to be equally powerful, and one looks 100 times fainter. How much further away is it?"
+    a: "Ten times further."
+    why: "Light spreads over an area that grows with the square of the distance, so 100 times fainter means 10 times further."
+  - kind: mistake
+    q: "Is space dark because there is no light in it?"
+    a: "No. Space is full of light, but a beam is invisible from the side."
+    why: "A beam shows only where something scatters it towards your eye, and space has almost nothing in it to do that."
 ---
 Light crosses empty space at 299,792 km every second, and nothing that carries news goes faster. Because that speed is fixed, a distance and a delay are the same thing: the Sun is 8.3 light minutes away, and what we see of it is 8.3 minutes old.
 

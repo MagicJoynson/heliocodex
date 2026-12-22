@@ -7,7 +7,19 @@ sources:
   - { label: "ESA, Galactic ghosts: Gaia uncovers major event in the formation of the Milky Way (31 October 2018)", url: "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Galactic_ghosts_Gaia_uncovers_major_event_in_the_formation_of_the_Milky_Way" }
   - { label: "Sawala et al., No certainty of a Milky Way-Andromeda collision (Nature Astronomy, 2025; arXiv copy)", url: "https://arxiv.org/abs/2408.00064" }
   - { label: "NASA, NASA's Hubble Shows Milky Way is Destined for Head-On Collision (31 May 2012)", url: "https://science.nasa.gov/missions/hubble/nasas-hubble-shows-milky-way-is-destined-for-head-on-collision" }
-lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "Which gathered first, dark matter or ordinary gas?"
+    a: "Dark matter. Gas then fell into its clumps and cooled to make stars."
+    why: "Dark matter outweighs the gas about five to one and is not held up by light or pressure, so it clumped first and its pull then drew the gas in."
+  - kind: apply
+    q: "Two large spiral galaxies merge. What kind of galaxy is usually left?"
+    a: "A round, featureless one whose gas has been used up."
+    why: "Gravity scrambles the orderly orbits of the stars, and gas clouds collide and make stars furiously for a few hundred million years."
+  - kind: mistake
+    q: "When two galaxies collide, do their stars smash into each other?"
+    a: "Almost none do. The gaps between stars are too wide."
+    why: "The nearest star is about 29 million times further away than the Sun is wide."
 ---
 **What comes first.** Most of the matter in the universe is dark matter, which pulls with gravity but gives off no light. It gathered into clumps first, and ordinary gas fell into the clumps and cooled there until it could make stars. That is why galaxies sit where the cosmic web is thickest: both were shaped by the same pull.
 
@@ -16,12 +28,12 @@ lastChecked: 2026-11-11
 | | |
 |---|---|
 | Peak of star making | About 3.5 billion years after the beginning |
-| How it has fallen since | It drops to about a third in every 3.9 billion years |
+| How it has fallen since | Over the last 8 billion years or so it has dropped steadily, to about a third every 3.9 billion years |
 | Stars formed before the peak | About a quarter of all stars today |
 | Half of all stars formed by | About 5 billion years after the beginning (the review gives redshift 1.3, turned into years by a sum) |
 | Stars formed in the first billion years | Fewer than 1 in 100 |
 
-Carried forward to today, that fall leaves the rate at about one fourteenth of its peak (a sum from the two figures above).
+The review states the result directly: at its peak, star making ran about nine times faster than it does today. So today's rate is about a ninth of the peak.
 
 **Why some galaxies stop.** A galaxy makes stars only while it has cold gas. The big red galaxies have used theirs up, lost it, or had it heated until it cannot gather into stars. The same review found that the growth of the giant black holes in the middles of galaxies rose and fell in step with the making of stars, which is a sign that the two are linked. How is still being worked out.
 

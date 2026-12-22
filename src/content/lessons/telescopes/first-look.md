@@ -4,6 +4,19 @@ sources:
   - { label: "NASA, James Webb Space Telescope", url: "https://science.nasa.gov/mission/webb/" }
   - { label: "NASA/STScI, Hubble's Deepest View of the Universe Unveils Bewildering Galaxies Across Billions of Years", url: "https://science.nasa.gov/missions/hubble/hubbles-deepest-view-of-the-universe-unveils-bewildering-galaxies-across-billions-of-years" }
   - { label: "Ferguson, Dickinson & Williams, The Hubble Deep Fields (Annual Review of Astronomy and Astrophysics, 2000)", url: "https://arxiv.org/abs/astro-ph/0004319" }
+questions:
+  - kind: recall
+    q: "Why do so many big telescopes stand on mountain tops, far from cities?"
+    a: "The air there is thin and steady, and there are no city lights."
+    why: "Thin steady air blurs the starlight less, and glare from city lamps would drown the faint light being collected."
+  - kind: apply
+    q: "Hubble is only about 500 km up. Why put a telescope in space at all?"
+    a: "To get above the air, which makes stars twinkle and blurs the view."
+    why: "At that height it is no nearer the stars, so the gain is a clear view and not a shorter distance."
+  - kind: mistake
+    q: "Is the best telescope the one that magnifies most?"
+    a: "No. Width matters most."
+    why: "A wide telescope shows faint things and fine detail, and magnifying a narrow one just gives a bigger blur."
 ---
 Most people think a telescope is for making things look bigger. Its main job is something else: to catch more light.
 

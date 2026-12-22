@@ -22,7 +22,19 @@ sources:
   - { label: "ESO, Surface map of Luhman 16B", url: "https://www.eso.org/public/images/eso1404b/" }
   - { label: "Luhman, Discovery of a ~250 K Brown Dwarf at 2 pc from the Sun", url: "https://arxiv.org/abs/1404.6501" }
   - { label: "Luhman et al., JWST/NIRSpec Observations of the Coldest Known Brown Dwarf", url: "https://arxiv.org/abs/2311.17316" }
-lastChecked: 2026-11-12
+questions:
+  - kind: recall
+    q: "How did the 1995 discovery of Teide 1 prove it was a brown dwarf?"
+    a: "It still had its lithium, which a star destroys early on."
+    why: "So its centre had never been hot enough to be a star’s."
+  - kind: apply
+    q: "Two brown dwarfs formed together, one lighter and one heavier. After ten billion years, which is likely to be in the cooler class?"
+    a: "The lighter one."
+    why: "Every brown dwarf slides down the classes as it cools, and the heavier ones slide more slowly."
+  - kind: mistake
+    q: "Does a brown dwarf stay in one class for its whole life?"
+    a: "No. As it cools it slides down the table."
+    why: "It keeps losing heat with nothing left to burn, so its temperature keeps falling and it moves on to the cooler classes."
 ---
 **The two limits.** The upper limit is where ordinary hydrogen starts to burn steadily: about 80 times the mass of Jupiter, or about 0.08 of the mass of the Sun. Above it is a red dwarf. The lower limit is set by a rare, heavy kind of hydrogen called deuterium, which burns more easily. Anything above about 13 Jupiter masses can burn its deuterium for a while when young, and that is the usual line between a brown dwarf and a giant planet. It is a rule of thumb and not a sharp edge. Many astronomers would rather go by how a thing formed: a brown dwarf from a collapsing cloud, like a star, and a planet in the disc round a star.
 

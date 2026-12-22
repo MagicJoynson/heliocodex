@@ -7,7 +7,19 @@ sources:
   - { label: "Chandra X-ray Observatory, White dwarfs", url: "https://chandra.harvard.edu/xray_sources/white_dwarfs.html" }
   - { label: "NIST, fundamental physical constants", url: "https://physics.nist.gov/cuu/Constants/" }
   - { label: "The Nobel Prize in Physics 1983", url: "https://www.nobelprize.org/prizes/physics/1983/summary/" }
-lastChecked: 2026-11-13
+questions:
+  - kind: recall
+    q: "How is Sirius B’s mass found?"
+    a: "From its orbit with Sirius, using Kepler’s third law and sharing the total by the orbits."
+    why: "The total comes out at 3.081 Suns, of which Sirius B has 1.018."
+  - kind: apply
+    q: "Light climbs out of Sirius B’s gravity. What does it do to the wavelength?"
+    a: "It stretches it, as if the star were receding at about 80 km a second."
+    why: "Light loses energy climbing out of gravity, which shows as longer waves, and the stretch matches a recession speed of about 80 km a second."
+  - kind: mistake
+    q: "Does the simple sum for the limit give Chandrasekhar’s exact number?"
+    a: "No. It gives about 0.46 Suns, which only shows the limit is about a Sun’s mass."
+    why: "The sum drops every number in front of the formula, so it is an order-of-magnitude argument."
 ---
 This level works with the measurements of one star, Sirius B, the nearest white dwarf to the Sun. From the orbit it shares with Sirius it gets the mass. From its colour and brightness it gets the size. Then it uses Einstein's gravity to predict a shift in its light, and checks the prediction against Hubble. It ends with the sum behind Chandrasekhar's limit. The measurements are from Bond and colleagues' 2017 study unless another source is named, and the sums are done here.
 

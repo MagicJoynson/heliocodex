@@ -6,7 +6,19 @@ sources:
   - { label: "GRAVITY Collaboration 2022, the mass at the centre of the galaxy", url: "https://arxiv.org/abs/2112.07478" }
   - { label: "LIGO and Virgo 2016, gravitational waves from two merging black holes", url: "https://arxiv.org/abs/1602.03837" }
   - { label: "Abramowicz and Fragile 2013, the theory of accretion discs round black holes", url: "https://arxiv.org/abs/1104.5499" }
-lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "What is the formula for the horizon radius of a black hole that does not spin?"
+    a: "r = 2GM over c squared."
+    why: "Schwarzschild found it as the radius of the horizon in Einstein’s equations, and for the Sun it comes to 2.953 km."
+  - kind: apply
+    q: "A black hole of 136 million Suns has a mean density of what, compared with water?"
+    a: "About the same as water, 1,000 kg/m³."
+    why: "Mean density falls with the square of the mass."
+  - kind: mistake
+    q: "Is Newton’s escape speed the real source of the Schwarzschild formula?"
+    a: "No. It gives the same radius by luck, but it is not where the formula comes from."
+    why: "Newton’s sum treats light as an ordinary thing escaping a pull, while Schwarzschild’s answer comes from Einstein’s equations, where gravity is curved space and time, and the two agree by luck."
 ---
 This level gives the formulas behind the sizes and energies in the level before. The constants are from JPL, and the results are worked out here unless a source is named.
 

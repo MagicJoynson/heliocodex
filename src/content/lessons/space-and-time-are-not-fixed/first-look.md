@@ -7,6 +7,19 @@ sources:
   - { label: "Wikimedia Commons, Einstein at the patent office (photograph by Lucien Chavan, public domain)", url: "https://commons.wikimedia.org/wiki/File:Einstein_patentoffice.jpg" }
   - { label: "Clifford Will, Special relativity: a centenary perspective (2005): the muon measurements", url: "https://arxiv.org/abs/gr-qc/0504085" }
   - { label: "NIST, Meter", url: "https://www.nist.gov/si-redefinition/meter" }
+questions:
+  - kind: recall
+    q: "What is odd about the speed of light, compared with a ball thrown from a moving train?"
+    a: "Everyone who measures it gets the same answer, 299,792 km a second."
+    why: "The speeds of a ball and a train add up, but light from a torch on a ship gives the same speed however fast the ship moves."
+  - kind: apply
+    q: "Muons from cosmic rays last only about 2.2 millionths of a second at rest, yet many reach the ground. Why?"
+    a: "They move so fast that their clocks run slow, so they last longer as seen from the ground."
+    why: "At 98 per cent of the speed of light a muon’s life is about five times longer."
+  - kind: mistake
+    q: "With enough energy, can a proton be pushed up to the speed of light?"
+    a: "No. It creeps towards it and never arrives."
+    why: "The closer anything gets to the speed of light the harder it becomes to push faster, and nothing that has mass can reach it."
 ---
 In 1905 this man, aged 26, was a clerk in the patent office in Bern, in Switzerland. In his spare time he was thinking about light. That year Albert Einstein published a paper, "On the Electrodynamics of Moving Bodies", with an idea that changed what people mean by space and by time. It is called special relativity, and it begins with one odd fact.
 

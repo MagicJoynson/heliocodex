@@ -6,7 +6,19 @@ sources:
   - { label: "NASA, Enceladus", url: "https://science.nasa.gov/saturn/moons/enceladus/" }
   - { label: "NASA, Titan facts", url: "https://science.nasa.gov/saturn/moons/titan/facts/" }
   - { label: "NASA, Dragonfly", url: "https://science.nasa.gov/mission/dragonfly/" }
-lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "Europa Clipper left in October 2024 and arrives in April 2030. About how long is the trip?"
+    a: "About five and a half years."
+    why: "Counting from October 2024 to April 2030 gives five years and six months of travel before the first of its 49 close passes."
+  - kind: apply
+    q: "Grains of silica of a tiny size are found in the jets of Enceladus. What do they show?"
+    a: "Liquid water touched rock hotter than about 90 °C, so its sea floor must have hot vents."
+    why: "Grains of that size form only where liquid water touches hot rock."
+  - kind: mistake
+    q: "Would one measurement of a gas be enough to prove life on another world?"
+    a: "No. A convincing discovery would need several independent signs that agree, with every lifeless explanation ruled out."
+    why: "Lifeless processes can make some gases too, so one reading could mislead, and only several signs together are hard to explain without life."
 ---
 **The four places.**
 

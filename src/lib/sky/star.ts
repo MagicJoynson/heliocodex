@@ -1,5 +1,5 @@
 import { sheet, head, type Cell } from '../record';
-import { SUN_WIDTH_KM } from '../sun';
+import { SUN_WIDTH_KM, SUN_RADIUS_KM } from '../sun';
 import SIZES from '../../data/star-sizes.json';
 import DISTANCES from '../../data/star-distances.json';
 import TEMPERATURES from '../../data/star-temperatures.json';
@@ -99,6 +99,18 @@ export function reading(spect: string | null, bv: number | null, distPc: number)
 export function classOf(spect: string | null, bv: number | null, distPc: number): string {
   const c = reading(spect, bv, distPc).colour;
   return c === 'a white dwarf' ? 'D' : Object.keys(CLASSES).find((k) => CLASSES[k] === c) ?? '';
+}
+
+/** How many Sun-widths across a star is: the angle it fills in our sky (milliarcseconds) times its distance (parsecs). */
+export function sunsAcross(angularMas: number, distPc: number): number {
+  return (angularMas / 1000 / 206264.806) * distPc * 3.0857e13 / SUN_WIDTH_KM;
+}
+const AU_KM = 149597870.7;
+/** A star's radius in astronomical units. It is N Suns across, so its radius is N Sun radii (not half of that). */
+export const starRadiusAu = (suns: number) => suns * SUN_RADIUS_KM / AU_KM;
+/** Where a surface at this distance from the Sun's place would reach, in words. */
+export function reach(au: number): string {
+  return au > 5.2 ? 'beyond Jupiter' : au > 1.52 ? 'beyond Mars' : au > 1 ? 'beyond the Earth' : au > 0.72 ? 'beyond Venus' : au > 0.39 ? 'beyond Mercury' : `${Math.round((au / 0.387) * 100)} per cent of the way to Mercury`;
 }
 
 export const nf = (n: number, digits = 0) => n.toLocaleString('en-GB', { maximumFractionDigits: digits, minimumFractionDigits: digits });
@@ -228,10 +240,9 @@ export function starPage(star: PageStar): { html: string; title: string; descrip
       : null;
   // its true size: the angle it fills in our sky, measured or estimated, times its distance (Sun = 1,391,400 km across)
   const ang = star.proper && star.hd ? SIZE[String(star.hd)] : undefined;
-  const suns = ang ? (ang[0] / 1000 / 206264.806) * star.distPc * 3.0857e13 / SUN_WIDTH_KM : 0;
-  const reach = (au: number) => au > 5.2 ? 'beyond Jupiter' : au > 1.52 ? 'beyond Mars' : au > 1 ? 'beyond the Earth' : au > 0.72 ? 'beyond Venus' : au > 0.39 ? 'beyond Mercury' : `${Math.round((au / 0.387) * 100)} per cent of the way to Mercury`;
+  const suns = ang ? sunsAcross(ang[0], star.distPc) : 0;
   const sizeWord = (x: number) => x >= 100 ? nf(Math.round(x / 10) * 10) : x >= 10 ? nf(Math.round(x)) : x.toFixed(1);
-  const sizeCell: Cell | null = ang ? { key: 'size', label: 'Size', value: sizeWord(suns), unit: (suns >= 0.95 && suns < 1.05 ? 'Sun across' : 'Suns across') + (ang[1] === 'e' ? ', roughly' : ''), note: `${ang[1] === 'm' ? 'From its measured' : 'From its estimated'} size in our sky and its distance.${suns >= 100 ? ` Put in place of the Sun, its surface would reach ${reach(suns / 2 * 0.00465)}.` : ''}` } : null;
+  const sizeCell: Cell | null = ang ? { key: 'size', label: 'Size', value: sizeWord(suns), unit: (suns >= 0.95 && suns < 1.05 ? 'Sun across' : 'Suns across') + (ang[1] === 'e' ? ', roughly' : ''), note: `${ang[1] === 'm' ? 'From its measured' : 'From its estimated'} size in our sky and its distance.${suns >= 100 ? ` Put in place of the Sun, its surface would reach ${reach(starRadiusAu(suns))}.` : ''}` } : null;
   // beside the Sun, to one scale, when the star's size is known; otherwise the plain glow (drawn on a canvas by starpage.ts)
   const sizeFace = (): string => {
     if (!(suns > 0) || !hasColour) return '';

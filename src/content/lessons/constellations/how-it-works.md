@@ -7,7 +7,19 @@ sources:
   - { label: "University of Rochester, Precession of the equinoxes", url: "https://www.pas.rochester.edu/~blackman/ast104/precession.html" }
   - { label: "Ian Ridpath, Star Tales: Lacaille's southern survey", url: "http://www.ianridpath.com/startales/startales1d.html" }
   - { label: "Ian Ridpath, Star Tales: Bayer's Uranometria and Bayer letters", url: "http://www.ianridpath.com/startales/bayer.html" }
-lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "Why does each star rise about four minutes earlier every night?"
+    a: "The Earth moves along its orbit as it turns."
+    why: "The Earth turns once against the stars in 23 hours 56 minutes, and the extra four minutes of a day are the time it takes to face the Sun again."
+  - kind: apply
+    q: "A star lies 30 degrees from the sky’s north pole. Seen from Britain, at 52 degrees north, does it ever set?"
+    a: "No. It circles the pole all night, all year."
+    why: "From 52 degrees north every star within 52 degrees of the sky’s north pole stays up, and 30 is well inside that."
+  - kind: mistake
+    q: "Is the North Star the brightest star in the sky?"
+    a: "No. It is not even in the top forty."
+    why: "Polaris is special because of where it is, nearly above the Earth’s north pole, and not because of its brightness."
 ---
 The word constellation is used in two ways. To most people it is a figure made by joining bright stars. To astronomers it is one of 88 areas that together cover the whole sky, so that every star, galaxy and passing comet is in exactly one of them. The figures are old and came first. The areas are the modern, official version.
 
@@ -24,6 +36,11 @@ The word constellation is used in two ways. To most people it is a figure made b
 | Alnilam | Belt, the middle star | Given as nearly 2,000 |
 
 The nearest is about 250 light years away and the furthest several times that. Catalogue distances beyond a thousand light years are uncertain, so Alnilam's may be well out, but the point stands: seen from the side, Orion is a long, thin scatter of stars, not a figure.
+
+<figure class="photo">
+  <img src="/img/learn/charts/orion-in-depth.svg" alt="A bar chart of distances in light years for seven stars of Orion: Bellatrix 250, Betelgeuse 550, Saiph 650, Mintaka 690, Alnitak 740, Rigel 860, and Alnilam nearly 2,000, with its bar drawn paler because the figure is uncertain." width="800" height="608" loading="lazy" />
+  <figcaption><b>A chart.</b> The seven bright stars of Orion by their distance from us, from the table above. Alnilam’s bar is drawn paler because catalogue distances beyond a thousand light years are uncertain.</figcaption>
+</figure>
 
 **Why the sky changes with the seasons.** The stars are there all the time, but you can only see them at night, and night is the side of the Earth facing away from the Sun. As the Earth goes round the Sun, that side looks out on a different part of space. Each night the stars are a little further west than at the same time the night before, and after a year they are back where they started. A constellation that lies in the direction of the Sun is up only in the daytime and cannot be seen at all.
 

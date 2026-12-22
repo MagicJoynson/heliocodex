@@ -13,8 +13,20 @@ sources:
   - { label: "IAU Commission 4, Historical Reflections on the Work of IAU Commission 4 (Ephemerides) (arXiv)", url: "https://arxiv.org/abs/1511.01546" }
   - { label: "Batygin and Brown, Evidence for a distant giant planet in the Solar System (Astronomical Journal, 2016)", url: "https://arxiv.org/abs/1601.05438" }
   - { label: "Live Science, Planet Nine: is the search for this elusive world nearly over?", url: "https://www.livescience.com/space/planets/planet-nine-is-the-search-for-this-elusive-world-nearly-over" }
-lastChecked: 2026-11-13
 recheck: { what: "Whether Planet Nine, or any other large planet beyond Neptune, has been found", by: 2027-05-13 }
+questions:
+  - kind: recall
+    q: "When did Uranus overtake Neptune?"
+    a: "About 1822."
+    why: "Uranus takes 84 years round the Sun and Neptune about 165."
+  - kind: apply
+    q: "Neptune pulls Uranus along as Uranus catches up from behind. After Uranus passes, what does Neptune’s pull do?"
+    a: "It holds Uranus back, so Uranus falls behind its tables."
+    why: "Before the pass Neptune lies ahead of Uranus and pulls it forward, and after the pass Neptune lies behind and pulls it back."
+  - kind: mistake
+    q: "Does explaining a planet’s odd orbit by an unseen planet always work?"
+    a: "No. Mercury’s extra turning was not explained by another planet, and it needed Einstein’s theory."
+    why: "The extra turning of Mercury’s orbit came from the way gravity bends space, so the hunted planet inside its orbit was never there to be found."
 ---
 **The timeline.**
 

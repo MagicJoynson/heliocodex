@@ -13,7 +13,19 @@ sources:
   - { label: "arXiv:1111.1127, An optimal Earth Trojan asteroid search strategy (abstract)", url: "https://arxiv.org/abs/1111.1127" }
   - { label: "Observation of two new L4 Neptune Trojans in the Dark Energy Survey supernova fields (arXiv:1507.05177)", url: "https://arxiv.org/abs/1507.05177" }
   - { label: "NASA NSSDC Jupiter fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html" }
-lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "Which two of the five Sun and Earth points are steady?"
+    a: "L4 and L5."
+    why: "An object nudged away from either is steered back and ends up circling it slowly."
+  - kind: apply
+    q: "Pluto outweighs its moon Charon only about 8 to 1. Could Charon have steady Trojan points?"
+    a: "No. The heavier body must be at least 25 times heavier."
+    why: "The test needs the heavier body to be at least 25 times heavier, and 8 to 1 falls short, while the Earth and Moon at 81 to 1 pass."
+  - kind: mistake
+    q: "Is the Webb telescope in the Earth’s shadow at L2?"
+    a: "No. It loops round L2 in sunlight, which it needs for its solar panels."
+    why: "Its circuit is hundreds of thousands of kilometres wide, so it never enters the shadow."
 ---
 **The puzzle they solve.** Kepler's third law says that the closer something is to the Sun, the faster it goes round. A spacecraft a little nearer the Sun than the Earth should pull ahead of us, and one a little further out should fall behind. So how can anything keep station?
 

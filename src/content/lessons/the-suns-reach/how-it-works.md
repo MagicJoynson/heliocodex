@@ -14,7 +14,19 @@ sources:
   - { label: "NASA JPL, Voyager 2 Proves Solar System Is Squashed", url: "https://www.jpl.nasa.gov/news/voyager-2-proves-solar-system-is-squashed/" }
   - { label: "NASA, Voyager Interstellar Mission", url: "https://science.nasa.gov/mission/voyager/interstellar-mission" }
   - { label: "NASA, NASA Renames Solar Probe Mission to Honor Pioneering Physicist Eugene Parker", url: "https://www.nasa.gov/feature/goddard/2017/nasa-renames-solar-probe-mission-to-honor-pioneering-physicist-eugene-parker" }
-lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "What does it mean that Voyager 1 crossed the heliopause in 2012?"
+    a: "It left the Sun’s bubble of wind and entered the gas between the stars."
+    why: "Its instruments found the plasma round it had changed from the solar wind to the denser, colder gas between the stars, which marks the edge of the bubble."
+  - kind: apply
+    q: "Mars has almost no magnetic field. What should the solar wind do to its atmosphere over billions of years?"
+    a: "Strip gas from the top of it."
+    why: "The Earth’s field turns the wind aside, but with none the wind can carry air away, as NASA’s MAVEN spacecraft measures today."
+  - kind: mistake
+    q: "Is there nothing at all beyond the heliopause?"
+    a: "No. There is the thin gas between the stars."
+    why: "Voyager 1 found that gas to be denser and colder than the solar wind it had left."
 ---
 **Why there is a wind.** The Sun's outer atmosphere, the corona, is so hot that the Sun's gravity cannot hold on to it. It boils away into space all the time. This is the solar wind: mostly protons and electrons, carrying some of the Sun's magnetic field along with them.
 

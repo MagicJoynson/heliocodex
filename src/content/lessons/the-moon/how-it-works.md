@@ -6,11 +6,23 @@ sources:
   - { label: "NASA, Moonwalkers", url: "https://science.nasa.gov/moon/moon-walkers/" }
   - { label: "NASA Photojournal, Nearside spectacular (PIA14011)", url: "https://science.nasa.gov/photojournal/nearside-spectacular" }
   - { label: "NASA Photojournal, Farside! And all the way around (PIA14021)", url: "https://photojournal.jpl.nasa.gov/catalog/PIA14021" }
-lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "How far is the Moon from the Earth on average?"
+    a: "384,400 km, about 30 Earths side by side."
+    why: "The Moon’s orbit is a slight oval, so its distance runs from 363,300 km at the nearest to 405,500 km at the furthest, and 384,400 km is the average."
+  - kind: apply
+    q: "The near side of the Moon has far more dark seas than the far side. What does that suggest about the two halves?"
+    a: "They differ inside: the far side has a thicker crust, and the near side had far more volcanoes."
+    why: "The seas are impact hollows flooded with lava, and why the halves differ is still being worked out."
+  - kind: mistake
+    q: "Is the time from one full Moon to the next the same as one orbit measured against the stars?"
+    a: "No. It is 29.5 days, against 27.3 days for the orbit."
+    why: "While the Moon goes round the Earth the Earth also moves round the Sun, so the Moon needs about two more days to catch up to the same phase."
 ---
 | | The Moon | Compared with the Earth |
 |---|---|---|
-| Width | 3,476 km | A little over a quarter |
+| Width | 3,475 km | A little over a quarter |
 | Mass | | About one eighty-first |
 | Pull of gravity at the surface | 1.62 metres per second, each second | One sixth |
 | Distance from the Earth | 384,400 km on average | About 30 Earths side by side |
@@ -19,7 +31,7 @@ lastChecked: 2026-11-11
 | From one full Moon to the next | 29.5 days | |
 | In sunlight, and in the dark | About 127 °C, and about −173 °C | |
 
-The width is twice the radius NASA gives, and the fraction for the mass is one divided by NASA's 0.0123. Both were worked out here.
+The width is twice the mean radius in NASA’s fact sheet, and the fraction for the mass is one divided by NASA's 0.0123. Both were worked out here.
 
 <figure class="photo">
   <img src="/img/learn/moon-near-side-lro.jpg" alt="The whole face of the Moon in grey, with large dark smooth patches across the upper half and bright, heavily cratered ground in the lower half." width="1100" height="1100" loading="lazy" />

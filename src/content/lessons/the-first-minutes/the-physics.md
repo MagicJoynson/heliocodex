@@ -4,7 +4,19 @@ sources:
   - { label: "NIST, electron volt and kelvin", url: "https://physics.nist.gov/cgi-bin/cuu/Value?evk" }
   - { label: "NIST, Wien displacement constant", url: "https://physics.nist.gov/cgi-bin/cuu/Value?bwien" }
   - { label: "ESA, Planck and the cosmic microwave background", url: "https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_and_the_cosmic_microwave_background" }
-lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "What does the neutron to proton ratio freeze out at?"
+    a: "About 1 to 6."
+    why: "Neutrons are slightly heavier than protons, so cooling favoured protons, and when the reactions could no longer keep up the ratio was left at about 1 to 6."
+  - kind: apply
+    q: "Suppose deuterium had survived sooner after freeze-out. Would the helium fraction be higher or lower?"
+    a: "Higher, since fewer neutrons would have decayed."
+    why: "After freeze-out the only change in the ratio is neutron decay, so less waiting keeps more neutrons."
+  - kind: mistake
+    q: "Did deuterium form as soon as the temperature fell below its 2.23 MeV binding energy?"
+    a: "No. There were over a billion light particles for every proton or neutron, so they kept breaking it apart."
+    why: "Even when the typical one was too feeble, enough in the high-energy tail remained."
 ---
 **Temperature as energy.** Particle physicists give the temperature of the early universe as an energy, the typical energy of one particle. One electron volt corresponds to 11,605 K, so a temperature of 1 MeV, a million electron volts, is 11.6 billion kelvin. The universe was at about 1 MeV when it was about one second old.
 

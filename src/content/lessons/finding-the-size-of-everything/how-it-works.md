@@ -21,7 +21,19 @@ sources:
   - { label: "Hubble, Cepheids in Spiral Nebulae, The Observatory 48 (1925)", url: "https://articles.adsabs.harvard.edu/pdf/1925Obs....48..139H" }
   - { label: "NASA Science, NASA's Hubble Traces Hidden History of Andromeda Galaxy", url: "https://science.nasa.gov/missions/hubble/nasas-hubble-traces-hidden-history-of-andromeda-galaxy/" }
   - { label: "NASA Science, Hubble views the star that changed the universe (V1 in Andromeda)", url: "https://science.nasa.gov/missions/hubble/hubble-views-the-star-that-changed-the-universe/" }
-lastChecked: 2026-11-12
+questions:
+  - kind: recall
+    q: "What did Bessel measure for 61 Cygni?"
+    a: "A shift of 0.31 of a second of arc, the first measured distance to a star."
+    why: "The angle is so small that it is like a penny’s width seen from 13 km away, which is why no one managed to measure it before 1838."
+  - kind: apply
+    q: "Bessel found a shift of 0.31 of a second of arc. Would a nearer star show a bigger or smaller shift?"
+    a: "A bigger shift."
+    why: "The shift is tiny because the stars are so far away, so a nearer star would show more."
+  - kind: mistake
+    q: "Is 0.31 of a second of arc a large angle to measure?"
+    a: "No. It is the width of a penny seen from 13 km away."
+    why: "Even the nearest stars are so far away that their shift is a sliver of an angle, and only a very precise instrument can measure it."
 ---
 **The Moon.** The average distance of the Moon is 384,400 km, which is 60.3 times the radius of the Earth. Hipparchus's range of 62 to 73 was a remarkable result for a man with no telescope and no clock. Today the distance is measured by timing flashes of laser light bounced off mirrors that the Apollo crews and Soviet rovers left on the surface. It is known to within a few tenths of a metre, and the Moon is found to be moving away by 3.8 cm a year.
 

@@ -2,6 +2,19 @@
 sources:
   - { label: "NASA, Large scale structures", url: "https://science.nasa.gov/universe/galaxies/large-scale-structures/" }
   - { label: "Sloan Digital Sky Survey, Data Release 18", url: "https://www.sdss.org/" }
+questions:
+  - kind: recall
+    q: "What name is given to the huge empty spaces between the threads of galaxies?"
+    a: "Voids."
+    why: "Gravity pulls matter into threads and clumps, which empties the gaps between, so the regions left nearly empty are voids."
+  - kind: apply
+    q: "A map of galaxies shows fewer dots far from us. Does that mean the universe is emptier far away?"
+    a: "No. Faint galaxies are missed far away, so the dots thin out only because the survey runs out."
+    why: "The survey records only galaxies above a set brightness."
+  - kind: mistake
+    q: "Is the web just a picture of where galaxies happen to be?"
+    a: "No. Gravity built it, drawing matter into the knots and draining the voids."
+    why: "Where there was slightly more matter to begin with, more was pulled in over billions of years."
 ---
 A galaxy is a whole island of stars, and there are more galaxies than anyone could count. You might expect them to be sprinkled evenly through space, like dust in a sunbeam. They are not.
 

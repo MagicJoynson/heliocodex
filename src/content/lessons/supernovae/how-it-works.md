@@ -1,5 +1,6 @@
 ---
 sources:
+  - { label: "Murphey and others, Historical Naked-Eye Milky-Way Supernovae (MNRAS, 2021)", url: "https://arxiv.org/abs/2012.06552" }
   - { label: "NASA, Swift provides the best-ever UV view of the nearest galaxies (3 June 2013)", url: "https://svs.gsfc.nasa.gov/11293" }
   - { label: "NASA Imagine the Universe, Supernovae", url: "https://imagine.gsfc.nasa.gov/science/objects/supernovae2.html" }
   - { label: "NASA, Stars", url: "https://science.nasa.gov/universe/stars/" }
@@ -8,7 +9,19 @@ sources:
   - { label: "Panagia 2004, SN 1987A: the unusual explosion of a normal Type II supernova", url: "https://arxiv.org/abs/astro-ph/0410275" }
   - { label: "NASA, Webb's new look at the exploded star Cassiopeia A", url: "https://science.nasa.gov/missions/webb/nasas-webb-stuns-with-new-high-definition-look-at-exploded-star/" }
   - { label: "ESA/Hubble, Cassiopeia A", url: "https://esahubble.org/images/heic0609a/" }
-lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "What was surprising about the star that blew up in 1987?"
+    a: "It was a blue supergiant, where theory had expected a red supergiant."
+    why: "Astronomers could look the star up in older catalogues, so they knew its colour before it exploded and could see that it did not fit the theory."
+  - kind: apply
+    q: "A Type Ia supernova looks faint. What does that tell you about it?"
+    a: "It is far away."
+    why: "Such white dwarfs blow up at nearly the same mass and brightness, so how faint tells how far."
+  - kind: mistake
+    q: "Are the two types named for what causes them?"
+    a: "No. They were told apart by looking at the light, for hydrogen lines, not by cause."
+    why: "Type Ia spectra show no hydrogen lines and Type II spectra do, and that usually matches the causes."
 ---
 A supernova is not one thing. Two quite different stars can end this way, and astronomers tell them apart by spreading the light into a spectrum and looking for hydrogen.
 
@@ -43,7 +56,7 @@ The star that blew up was already in the catalogues. It was a blue supergiant ab
 
 The day before anyone saw the light, three detectors deep underground, in Japan, the United States and what was then the Soviet Union, had each recorded a burst of neutrinos within a few seconds of one another: 12, 8 and 5 of them, 25 in all by the usual count. Neutrinos are particles that pass through almost anything, so they came straight out of the collapsing core. Theory had said that a collapsing core should give off a flood of them. Those 25 were the proof.
 
-**How often.** In a galaxy like ours a supernova goes off about once a century. The last ones seen in our own galaxy were in 1572, studied by Tycho Brahe, and in 1604, studied by Johannes Kepler. Every one studied since has been in another galaxy.
+**How often.** In a galaxy like ours a supernova goes off a few times a century. The latest estimate is one every 8 to 50 years. The last ones seen in our own galaxy were in 1572, studied by Tycho Brahe, and in 1604, studied by Johannes Kepler. Every one studied since has been in another galaxy.
 
 <figure class="photo">
   <img src="/img/learn/cassiopeia-a-webb.jpg" alt="A round shell of pink and orange threads of gas, like shattered glass, wrapped in pale smoke, among blue-white stars." width="960" height="1100" loading="lazy" />

@@ -6,9 +6,26 @@ sources:
   - { label: "Kervella et al. 2017, Astronomy & Astrophysics 598, L7", url: "https://doi.org/10.1051/0004-6361/201629930" }
   - { label: "Bond et al. 2017, The Astrophysical Journal 840, 70", url: "https://doi.org/10.3847/1538-4357/aa6af8" }
   - { label: "Doyle et al. 2011, Science 333, 1602", url: "https://doi.org/10.1126/science.1210923" }
-lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "What are the three ways to find a pair of stars?"
+    a: "See both, watch the light dip, or watch the colour shift."
+    why: "The first needs a wide pair, the second an edge-on orbit, and the third a star whose light rocks to and fro."
+  - kind: apply
+    q: "Two stars take 80 years to orbit each other and are about 24 times the Earth’s distance apart. Why does that weigh them?"
+    a: "A wider orbit and shorter lap mean a stronger pull, so more mass."
+    why: "A tight, quick orbit needs a strong pull to hold it, and the pull comes from the mass, so size and period give the mass."
+  - kind: mistake
+    q: "In a pair, does the lighter star circle a heavier star that stands still?"
+    a: "No. Both go round the balance point between them, and the heavier makes the smaller circle."
+    why: "The balance point, the barycentre, lies between the two stars and nearer the heavier one."
 ---
 A binary star is two stars in orbit round each other. Neither one stands still in the middle. Both go round the balance point between them, the barycentre, and the heavier star makes the smaller circle.
+
+<figure class="photo">
+  <img src="/img/learn/charts/binary-balance-point.svg" alt="Two dashed circles around a small white dot, the balance point. A large amber star travels on the small circle close to the dot. A small blue star travels on the large circle far from it." width="800" height="580" loading="lazy" />
+  <figcaption><b>A diagram.</b> Two stars going round their balance point. The heavier star makes the smaller circle and the lighter one the larger. The sizes and orbits are only for the picture.</figcaption>
+</figure>
 
 **How common they are.** A careful survey of 454 stars like the Sun, all close enough to study well, found these shares:
 

@@ -3,6 +3,19 @@ sources:
   - { label: "NASA Space Place, what causes the seasons", url: "https://spaceplace.nasa.gov/seasons/en/" }
   - { label: "NASA NSSDC Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
   - { label: "NASA EPIC, daily pictures of the whole Earth from DSCOVR", url: "https://epic.gsfc.nasa.gov/" }
+questions:
+  - kind: recall
+    q: "In December, which way does the Earth’s axis point compared with June?"
+    a: "The same way, towards the same stars."
+    why: "The axis keeps pointing the same way in space all year, so the lean that tips the north towards the Sun in June tips it away in December."
+  - kind: apply
+    q: "A metre stick throws a shadow 53 cm long at noon in midsummer in London. Is its midwinter noon shadow longer or shorter?"
+    a: "Longer: about 3.7 metres."
+    why: "The Sun has not moved away; it is only lower in the sky in winter, so the shadow stretches."
+  - kind: mistake
+    q: "If being nearer the Sun made summer, what would be true of the whole world?"
+    a: "Everywhere would have summer at the same time."
+    why: "It does not: when it is midsummer in Manchester it is midwinter in Melbourne, at the same distance from the Sun."
 ---
 The real cause is that the Earth leans. Its axis is tipped over by 23.4°, and it keeps pointing the same way in space all year, towards the same stars.
 

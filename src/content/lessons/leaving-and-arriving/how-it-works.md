@@ -7,7 +7,19 @@ sources:
   - { label: "NASA, Voyager 1", url: "https://science.nasa.gov/mission/voyager/voyager-1/" }
   - { label: "NASA, Mars Reconnaissance Orbiter", url: "https://science.nasa.gov/mission/mars-reconnaissance-orbiter/" }
   - { label: "NASA, Mars Climate Orbiter Mishap Investigation Board Phase I Report", url: "https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf" }
-lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "How does the speed needed to escape a world compare with the speed needed to orbit it?"
+    a: "About 1.4 times as much."
+    why: "The factor is the square root of two."
+  - kind: apply
+    q: "Why could the Apollo crews leave the Moon in a craft the size of a van?"
+    a: "The Moon’s escape speed is only 2.4 km a second, against 11.2 for the Earth."
+    why: "The speed needed to leave a world grows with its pull, so the small Moon asked far less fuel than the Earth did."
+  - kind: mistake
+    q: "Is a gravity assist energy from nowhere?"
+    a: "No. The planet pays for it, slowing by an amount too small to measure."
+    why: "The craft gains speed as measured from the Sun, and the planet gives it up in exchange."
 ---
 **Two speeds.** Two numbers govern leaving any world.
 

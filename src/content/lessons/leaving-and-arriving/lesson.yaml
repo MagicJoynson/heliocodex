@@ -4,6 +4,14 @@ order: 5
 summary: "Getting into space is about speed, not height. After that a spacecraft mostly coasts, and borrows speed from planets on the way."
 scene: "A spacecraft leaving the Earth on a long curved path to Mars, arriving just as Mars does, then one swinging past Jupiter and leaving faster than it came."
 view: { target: sun, distanceKm: 700000000, highlight: [earth, mars] }
+guess:
+  question: "About how high above the ground does space begin?"
+  options:
+    - { label: "About 100 km" }
+    - { label: "About 1,000 km" }
+    - { label: "About 10,000 km" }
+  answer: 0
+  reveal: "About 100 km, closer than many towns are to each other. The hard part is not getting up there but going fast enough to stay."
 terms: [escape-velocity, orbital-velocity, transfer-orbit, gravity-assist, ellipse, perihelion, aphelion, orbital-period]
 needs: [what-an-orbit-is, keplers-laws]
 next: [balance-points]

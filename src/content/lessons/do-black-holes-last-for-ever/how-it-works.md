@@ -9,7 +9,19 @@ sources:
   - { label: "S. W. Hawking, Black hole explosions?, Nature 248 (1974)", url: "https://www.nature.com/articles/248030a0" }
   - { label: "NASA image library, Stephen Hawking at NASA's 50th anniversary lecture", url: "https://images.nasa.gov/details/200804210009HQ" }
   - { label: "NASA image library, Fermi sees the gamma-ray sky", url: "https://images.nasa.gov/details/GSFC_20171208_Archive_e002215" }
-lastChecked: 2026-11-12
+questions:
+  - kind: recall
+    q: "How does the temperature of a black hole change as its mass goes up?"
+    a: "It goes down. Double the mass and the temperature halves."
+    why: "In Hawking’s formula the temperature goes inversely with the mass, so doubling the mass halves the temperature."
+  - kind: apply
+    q: "A black hole has ten times the mass of another. How much longer does it take to vanish?"
+    a: "A thousand times as long."
+    why: "The time goes as the mass multiplied by itself twice."
+  - kind: mistake
+    q: "If a black hole glows, does something come out from inside it?"
+    a: "No. Nothing does come out from inside."
+    why: "The glow arises at the edge, from particle pairs, in the usual short explanation, and it carries no record of what fell in."
 ---
 **Where the idea came from.** In 1972 Jacob Bekenstein, a student at Princeton, argued that a black hole must have something like a temperature, or it would break one of the firmest laws of physics. Hawking thought this was wrong, since a thing with a temperature must glow and a black hole cannot. In 1973 he visited Moscow, where Yakov Zel'dovich and Alexei Starobinsky showed him why a spinning black hole ought to give off particles. He set out to do the sum properly and found that every black hole should glow, spinning or not. His paper came out in the journal *Nature* in 1974 under the title "Black hole explosions?". The glow is called Hawking radiation.
 

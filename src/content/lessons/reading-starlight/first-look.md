@@ -4,6 +4,19 @@ sources:
   - { label: "Royal Society, Lockyer, Notice of an Observation of the Spectrum of a Solar Prominence (1868)", url: "https://archive.org/details/paper-doi-10_1098_rspl_1868_0011" }
   - { label: "Royal Society, Ramsay, On a Gas showing the Spectrum of Helium (1895)", url: "https://archive.org/details/paper-doi-10_1098_rspl_1895_0006" }
   - { label: "Science History Institute, The High-Flying, Death-Defying Discovery of Helium", url: "https://sciencehistory.org/stories/magazine/the-high-flying-death-defying-discovery-of-helium/" }
+questions:
+  - kind: recall
+    q: "What did people find in sunlight in 1868 that was not yet known on the Earth?"
+    a: "A new element, helium."
+    why: "A bright yellow line from the Sun’s edge matched no known element, and helium was found on the Earth in 1895."
+  - kind: apply
+    q: "You look at a neon sign through a CD and see a few separate coloured stripes, not a smooth band. What does that tell you?"
+    a: "It is a thin glowing gas, and the stripes identify which gas."
+    why: "A thin, glowing gas gives out only its own colours as bright lines, unlike the smooth band of an ordinary bulb."
+  - kind: mistake
+    q: "Do we know what stars are made of because a spacecraft has visited one?"
+    a: "No. It is all read from their light."
+    why: "Nothing has been sent to another star, and the atoms there leave the same fingerprints that they do in a laboratory."
 ---
 Nobody has ever been to a star. Nobody has even sent a machine to one, apart from our own Sun. Yet we know what stars are made of.
 

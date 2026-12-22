@@ -5,7 +5,19 @@ sources:
   - { label: "Sandquist and others, The K2 M67 study: precise mass for a turnoff star in the old open cluster M67 (2021)", url: "https://arxiv.org/abs/2011.08365" }
   - { label: "Reyes and others, Isochrone fitting to the open cluster M67 in the era of Gaia and improved model physics (2024)", url: "https://arxiv.org/abs/2407.03526" }
   - { label: "NIST, fundamental physical constants", url: "https://physics.nist.gov/cuu/Constants/" }
-lastChecked: 2026-11-14
+questions:
+  - kind: recall
+    q: "What does hydrostatic balance say about each layer of a star?"
+    a: "The pressure below must exceed the pressure above by just enough to carry the layer’s weight."
+    why: "Each layer must be held up by extra pressure from below, or the star’s own weight would crush it, and dP/dr = −Gmρ/r² says how much."
+  - kind: apply
+    q: "The rough sum puts the Sun’s central pressure at 1.1 × 10¹⁵ Pa, against the model’s 2.5 × 10¹⁶. Is the estimate too high or too low?"
+    a: "Too low, by a factor of 22."
+    why: "The sum treats the Sun as uniform in density, but at the centre it is 115 times the mean."
+  - kind: mistake
+    q: "Does the virial rule give the temperature at the centre of the Sun?"
+    a: "No. It gives the temperature averaged over the mass, so it falls short."
+    why: "Most of the Sun’s mass is outside the core, where it is cooler, and the centre is hotter than the average."
 ---
 This level estimates the conditions at the centre of the Sun from nothing but its mass and size, and is open about how far the estimates miss and why. It then works out how long a star can shine, and how that depends on its mass, and checks the answer against a star in an old cluster that is running out of fuel now. The sums are done here.
 

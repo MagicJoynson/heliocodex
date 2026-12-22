@@ -6,6 +6,19 @@ sources:
   - { label: "NASA, Milankovitch cycles and their role in Earth's climate", url: "https://science.nasa.gov/science-research/earth-science/milankovitch-orbital-cycles-and-their-role-in-earths-climate/" }
   - { label: "NASA NSSDC Mars fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html" }
   - { label: "English Heritage, Stonehenge: understanding the solstices", url: "https://www.english-heritage.org.uk/visit/places/stonehenge/things-to-do/solstice/" }
+questions:
+  - kind: recall
+    q: "By how much does the Earth’s distance from the Sun change through the year?"
+    a: "Only about 3 per cent."
+    why: "The orbit is very nearly a circle, so the nearest point, 147.1 million km, and the furthest, 152.1 million km, differ by only 5 million km out of about 150 million."
+  - kind: apply
+    q: "Venus is almost upright. Would you expect it to have strong seasons?"
+    a: "No. Almost none."
+    why: "Seasons come from the lean of a planet’s axis, and Venus has hardly any."
+  - kind: mistake
+    q: "In British midsummer, is the Sun ever straight overhead at noon?"
+    a: "No. It never is in Britain; in London it gets no higher than 62°."
+    why: "The Sun can stand straight overhead only between the two tropics."
 ---
 The tilt does two things at once, and they add together.
 

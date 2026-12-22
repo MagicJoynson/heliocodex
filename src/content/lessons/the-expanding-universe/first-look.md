@@ -6,6 +6,19 @@ sources:
   - { label: "Lemaître, A homogeneous universe of constant mass and increasing radius (1927; English republication, General Relativity and Gravitation, 2013)", url: "https://doi.org/10.1007/s10714-013-1548-3" }
   - { label: "ESA, Planck and the cosmic microwave background", url: "https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_and_the_cosmic_microwave_background" }
   - { label: "Nobel Prize in Physics 1978: Penzias and Wilson", url: "https://www.nobelprize.org/prizes/physics/1978/summary/" }
+questions:
+  - kind: recall
+    q: "What do astronomers find about the speed of distant galaxies?"
+    a: "The further away a galaxy is, the faster it moves away from us."
+    why: "Hubble read speeds from the redshift and distances from Cepheids, and the two lined up so that twice as far meant twice as fast."
+  - kind: apply
+    q: "From a galaxy far away, an astronomer looks at the other galaxies. What do they see?"
+    a: "The same thing we do: all the others receding, with the further ones faster."
+    why: "There is no centre to the expansion, like raisins in rising dough."
+  - kind: mistake
+    q: "Is the Big Bang like a bomb going off at a point in empty space?"
+    a: "No. There was no empty space outside it, and space itself stretched everywhere at once."
+    why: "Every place stretched at once, so there was no centre and no outside for an explosion to start from."
 ---
 About a hundred years ago, astronomers measuring distant galaxies found something nobody expected. Nearly all of them are moving away from us. And the further away a galaxy is, the faster it is going.
 

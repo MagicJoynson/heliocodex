@@ -10,7 +10,19 @@ sources:
   - { label: "Planck Collaboration, Planck 2018 results. I. Overview and the cosmological legacy of Planck (arXiv:1807.06205)", url: "https://arxiv.org/abs/1807.06205" }
   - { label: "Planck Collaboration, Planck 2018 results. VI. Cosmological parameters (arXiv:1807.06209)", url: "https://arxiv.org/abs/1807.06209" }
   - { label: "Nobel Prize in Physics 2006 (COBE)", url: "https://www.nobelprize.org/prizes/physics/2006/summary/" }
-lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "What happened in 1964 at Bell Laboratories?"
+    a: "Penzias and Wilson found a faint hiss in their antenna that they could not remove, and it was the oldest light."
+    why: "The hiss was the same in every direction, day and night, so it could not come from the equipment or from any one object."
+  - kind: apply
+    q: "The sky glow is very slightly warmer on one side by about 0.003 of a degree. Does that show the early universe was lopsided?"
+    a: "No. It is a Doppler shift, because the Sun moves at about 370 km/s relative to the glow."
+    why: "The light ahead is squeezed a little and the light behind is stretched."
+  - kind: mistake
+    q: "Is the oldest light the light of the Big Bang itself?"
+    a: "No. It was released about 380,000 years afterwards, and nothing earlier can be seen in light."
+    why: "The fog was opaque before then."
 ---
 **Predicted, then forgotten.** In the late 1940s George Gamow, Ralph Alpher and Robert Herman worked out that if the universe began hot, a glow should be left over, and they put its temperature today at no more than 5 degrees above absolute zero. Nobody went looking. Penzias and Wilson found it by accident, and shared the Nobel Prize in 1978.
 

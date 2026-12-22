@@ -4,6 +4,14 @@ order: 1
 summary: "Nearly everything known about space arrived as light, and light always brings old news."
 scene: "Looking at the Andromeda Galaxy while a counter shows how long ago its light set out."
 view: { target: local-group, highlight: [andromeda] }
+guess:
+  question: "If the Sun vanished this second, how long would the Earth’s sky stay as it is?"
+  options:
+    - { label: "About 8 minutes" }
+    - { label: "Right away, it would go dark" }
+    - { label: "About a day" }
+  answer: 0
+  reveal: "About 8 minutes. The light already on its way keeps arriving, and nothing can carry the news any faster than light."
 terms: [speed-of-light, look-back-time, electromagnetic-spectrum, wavelength, spectrum, spectral-line]
 needs: [measuring-distance]
 next: [the-whole-spectrum, reading-starlight]

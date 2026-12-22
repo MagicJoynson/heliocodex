@@ -3,7 +3,19 @@ sources:
   - { label: "NASA/JPL Horizons: the Sun's position seen from London (sunrise, noon and sunset at both 2026 solstices), the Sun's daily declination, and the Earth's distance from the Sun through 2026", url: "https://ssd.jpl.nasa.gov/horizons/" }
   - { label: "Kopp and Lean, A new, lower value of total solar irradiance (Geophysical Research Letters, 2011): sunlight at the Earth's average distance", url: "https://doi.org/10.1029/2010GL045777" }
   - { label: "NASA NSSDC Earth fact sheet (the tilt of the axis)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
-lastChecked: 2026-11-14
+questions:
+  - kind: recall
+    q: "Which two effects of the tilt make London’s daily sunlight more than six times stronger in June than in December?"
+    a: "The Sun is higher, and it is up for longer."
+    why: "Both effects of the tilt work together: the beam is less spread out, and it falls for more hours."
+  - kind: apply
+    q: "On the June solstice, which gets more sunlight over the whole day: the equator or the North Pole?"
+    a: "The North Pole."
+    why: "The Sun circles 23.4° above the pole’s horizon all day, and the sum gives 524 W/m² there against 385 at the equator."
+  - kind: mistake
+    q: "The simple formula makes London’s June day 14 minutes shorter than JPL’s tables. Why?"
+    a: "It treats the Sun as a point and ignores the air bending its light."
+    why: "Sunrise is counted from the Sun’s top edge, and the air lifts the light, so the Sun is seen when its centre is about 0.83° below the horizon."
 ---
 This level builds the seasons out of two pieces of geometry, how steeply sunlight strikes the ground and how long the Sun is up, and checks the second against JPL's sunrise and sunset times for London. Then it uses the Earth's distance from the Sun to show what distance does and does not do. The sums are done here; times are in UT, which is GMT.
 

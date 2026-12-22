@@ -8,7 +8,19 @@ sources:
   - { label: "NASA NSSDC Jupiter fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html" }
   - { label: "NASA NSSDC Mercury fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html" }
   - { label: "Will 2014, the confrontation between general relativity and experiment", url: "https://arxiv.org/abs/1403.7377" }
-lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "How far from the Earth’s centre is the balance point of the Earth and the Moon?"
+    a: "About 4,671 km, roughly 1,700 km below the surface."
+    why: "The Earth has 81.30 times the Moon’s mass, so the point lies 384,400 km divided by 82.30 from its centre."
+  - kind: apply
+    q: "Two bodies of equal mass go round each other. Where is their balance point?"
+    a: "Half way between them."
+    why: "The point lies a distance d times m₂ over (m₁ + m₂) from the first body’s centre, which is d over 2 when the masses are equal."
+  - kind: mistake
+    q: "At the height of the Space Station, 400 km up, does the pull of gravity drop to almost nothing?"
+    a: "No. It is still about 88 per cent of its strength on the ground."
+    why: "The pull falls as the square of the distance from the centre, and 6,771 km against 6,371 km makes only a small difference."
 ---
 This level puts numbers to the rules in the level before. Masses and sizes are from NASA's fact sheets and JPL's table of constants, and every result is worked out here and set beside a listed value where there is one.
 

@@ -4,6 +4,19 @@ sources:
   - { label: "NASA, WMAP overview", url: "https://science.nasa.gov/mission/wmap/wmap-overview/" }
   - { label: "Nobel Prize in Physics 1978: discovery of the cosmic microwave background", url: "https://www.nobelprize.org/prizes/physics/1978/summary/" }
   - { label: "NASA photograph GPN-2003-00013, the horn antenna at Holmdel (1962)", url: "https://commons.wikimedia.org/wiki/File:Horn_Antenna-in_Holmdel,_New_Jersey.jpeg" }
+questions:
+  - kind: recall
+    q: "How much were the waves of the oldest light stretched on their way?"
+    a: "About 1,100 times, into microwaves."
+    why: "Space stretched by about 1,100 times while the light crossed it, so waves of about a millionth of a metre have become about a millimetre long, which are microwaves."
+  - kind: apply
+    q: "A map of the oldest light shows red and blue patches. Do the colours show that some spots are hot and others cold by a large amount?"
+    a: "No. The patches differ by only about 1 part in 100,000, and the colours were chosen to make them visible."
+    why: "A map needs shades to show anything, so differences of 1 part in 100,000 from the average are drawn as colours on a scale stretched to make them visible."
+  - kind: mistake
+    q: "Does the oldest light come from the place where the Big Bang happened?"
+    a: "No. It comes equally from every direction, because the hot gas filled all of space."
+    why: "Looking in any direction, you look back to the time the fog cleared."
 ---
 In 1964 two radio astronomers in New Jersey, Arno Penzias and Robert Wilson, were using this antenna, built for talking to early satellites. It picked up a faint steady hiss that they could not get rid of. It was the same by day and by night, and the same wherever in the sky they pointed. They had found the oldest light there is.
 

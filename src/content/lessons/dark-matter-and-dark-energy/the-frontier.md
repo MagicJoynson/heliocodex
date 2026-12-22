@@ -7,7 +7,19 @@ sources:
   - { label: "DESI Collaboration 2024, results from baryon acoustic oscillations", url: "https://arxiv.org/abs/2404.03002" }
   - { label: "DESI Collaboration 2025, second data release results", url: "https://arxiv.org/abs/2503.14738" }
   - { label: "Carroll 2001, the cosmological constant (review)", url: "https://arxiv.org/abs/astro-ph/0004075" }
-lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "Roughly how many parts of dark matter are there to one of ordinary matter?"
+    a: "About 5.4 to one."
+    why: "That is Planck’s 0.120 divided by 0.0224."
+  - kind: apply
+    q: "A new experiment finds no signal for a 40 GeV particle at a limit ten times tighter than LZ’s. What has it shown?"
+    a: "That such a particle, if it exists, interacts even more feebly, but not that dark matter has no particle."
+    why: "A tighter limit rules out a stronger signal, and a particle that interacts more weakly could still be there."
+  - kind: mistake
+    q: "If dark energy is a constant, did the speeding up begin when matter and dark energy were equal in density?"
+    a: "No. It began earlier, when matter had fallen to twice the density of dark energy."
+    why: "Dark energy’s push outweighs matter’s pull once matter’s density falls to twice dark energy’s, which was about 6.1 billion years ago."
 ---
 **Two unknowns, measured well.** The amounts of dark matter and dark energy are known to a per cent or two. What either of them is has not been settled by any experiment. This level sets out the numbers, the searches that have come back empty, and the one measurement that may be showing something new.
 

@@ -4,6 +4,14 @@ order: 2
 summary: "Life on Earth needs liquid water, a few common elements and a supply of energy. Given those, it turns up in boiling springs and on the dark sea floor."
 scene: "Real photographs of the Earth, of a hot vent on the sea floor, of a spring coloured by heat-loving microbes and of a water bear under a microscope, with drawings of the three things life needs and of how hot it can live."
 view: { target: earth }
+guess:
+  question: "About how hot is the water gushing from a deep sea vent?"
+  options:
+    - { label: "About 37 °C" }
+    - { label: "About 370 °C" }
+    - { label: "About 3,700 °C" }
+  answer: 1
+  reveal: "About 370 °C, over 700 degrees Fahrenheit. It does not boil because of the pressure of the deep sea."
 terms: [habitable-zone, biosignature, subsurface-ocean, atmosphere, kelvin]
 needs: [are-we-alone]
 next: [the-habitable-zone, ocean-moons]

@@ -4,6 +4,14 @@ order: 1
 summary: "Distant galaxies are all moving away from us, and from each other. Run the film backwards and you arrive at a hot, dense beginning 13.8 billion years ago."
 scene: "The map of real galaxies slowly spreading apart, viewed from our galaxy and then from another, with the same result both times."
 view: { target: cmb }
+guess:
+  question: "About how old is the universe, worked out from the pattern in the oldest light?"
+  options:
+    - { label: "About 1.4 billion years" }
+    - { label: "About 13.8 billion years" }
+    - { label: "About 138 billion years" }
+  answer: 1
+  reveal: "About 13.8 billion years, to within about 1 per cent, from the warm and cool patches mapped by the Planck spacecraft."
 terms: [redshift, hubble-constant, big-bang, cosmic-microwave-background, look-back-time, galaxy, light-year]
 needs: [kinds-of-galaxy, reading-starlight]
 next: [the-first-minutes, dark-matter-and-dark-energy]

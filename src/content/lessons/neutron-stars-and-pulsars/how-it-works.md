@@ -13,7 +13,19 @@ sources:
   - { label: "LIGO Scientific Collaboration and Virgo Collaboration, GW170817: Observation of Gravitational Waves from a Binary Neutron Star Inspiral (Physical Review Letters, 2017)", url: "https://arxiv.org/abs/1710.05832" }
   - { label: "LIGO Scientific Collaboration, Virgo Collaboration and others, Multi-messenger Observations of a Binary Neutron Star Merger (Astrophysical Journal Letters, 2017)", url: "https://arxiv.org/abs/1710.05833" }
   - { label: "Pian and others, Spectroscopic identification of r-process nucleosynthesis in a double neutron star merger (Nature, 2017)", url: "https://arxiv.org/abs/1710.05858" }
-lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "Why do neutron stars spin so fast?"
+    a: "The core keeps its spin as it collapses, like a skater who pulls in her arms."
+    why: "A core thousands of kilometres across turning once in minutes or hours ends up turning many times a second at 20 km."
+  - kind: apply
+    q: "A pulsar that turns 716 times a second has a companion. How did it get so fast?"
+    a: "It was spun up by gas from a companion."
+    why: "A newborn pulsar spins much more slowly than that, and gas falling in from a companion carries spin to it and speeds it up."
+  - kind: mistake
+    q: "Is a neutron star a small black hole?"
+    a: "No. It has a solid surface, light leaves it, and things can land on it."
+    why: "A black hole has no surface at all and its core is heavier than a neutron star’s limit."
 ---
 A neutron star is one of the three things a star can leave behind when it dies. Which one depends on how heavy the crushed core is.
 

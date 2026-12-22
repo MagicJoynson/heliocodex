@@ -6,7 +6,19 @@ sources:
   - { label: "DeVorkin, C.H. Payne, H.N. Russell and standards of evidence in early stellar spectroscopy (J. Astronomical History and Heritage, 2010)", url: "https://adsabs.harvard.edu/pdf/2010JAHH...13..139D" }
   - { label: "Russell, On the Composition of the Sun's Atmosphere, Astrophysical Journal 70 (1929)", url: "https://adsabs.harvard.edu/pdf/1929ApJ....70...11R" }
   - { label: "NASA, Tour of the electromagnetic spectrum", url: "https://science.nasa.gov/ems/" }
-lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "What holds a star in shape for billions of years?"
+    a: "A balance between gravity pulling in and the heat of the gas pushing out."
+    why: "If gravity won, the star would shrink and heat up until the push rose to match it, and if the push won it would swell and cool, so it settles where the two are equal."
+  - kind: apply
+    q: "A ball of gas has 5 per cent of the Sun’s mass. Will it become a star?"
+    a: "No. It never gets hot enough to keep hydrogen burning."
+    why: "The lower limit is about 8 per cent of the Sun’s mass, or roughly 80 times the mass of Jupiter."
+  - kind: mistake
+    q: "Do stars twinkle?"
+    a: "No. They shine steadily, and the twinkling is made by moving air bending their light."
+    why: "From space no star twinkles, which is one reason telescopes are sent there."
 ---
 **A balance.** A star is a contest between two things. Gravity pulls all of its gas towards the middle. The heat of the gas pushes back out. Where the two are equal the star holds its shape, and it can stay that way for billions of years.
 

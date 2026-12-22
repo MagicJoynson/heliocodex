@@ -4,6 +4,14 @@ order: 1
 summary: "Everything you can touch is built from three kinds of particle, and everything that ever happens to it is the work of just four forces."
 scene: "A real microscope picture of single gold atoms, drawings of what is inside an atom and of how the count of protons makes each element, a chart of the strengths of the four forces, and real photographs of the Sun and of a galaxy."
 view: { target: sun }
+guess:
+  question: "Which of the four forces is the weakest?"
+  options:
+    - { label: "Gravity" }
+    - { label: "The weak force" }
+    - { label: "The electric and magnetic force" }
+  answer: 0
+  reveal: "Gravity, by a great margin. It rules the sky because it never cancels out."
 terms: [hydrogen, helium, nuclear-fusion, gravity, mass, plasma, photon]
 needs: []
 next: [how-the-sun-shines, where-the-elements-come-from, the-first-minutes]

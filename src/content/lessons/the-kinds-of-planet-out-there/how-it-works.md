@@ -5,7 +5,19 @@ sources:
   - { label: "NASA, Gas giants and hot Jupiters", url: "https://science.nasa.gov/exoplanets/gas-giant/" }
   - { label: "NASA, Super-Earths", url: "https://science.nasa.gov/exoplanets/super-earth/" }
   - { label: "ESO, First confirmed image of a newborn planet caught with the VLT (2018)", url: "https://www.eso.org/public/news/eso1821/" }
-lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "What does NASA mean by a super-Earth?"
+    a: "A planet bigger than the Earth and smaller than Neptune, up to about 10 Earth masses."
+    why: "The term came from sorting planets by size, since a transit gives the width and a wobble the mass, but neither says what a planet is made of."
+  - kind: apply
+    q: "A planet found is twice Earth’s width. Can you say it has a surface like the Earth’s?"
+    a: "No. A super-Earth can be gas, rock or a mixture of the two."
+    why: "Width alone cannot tell rock from gas, since a big rocky world and a small core wrapped in thick gas can be the same width, and the mass is needed too."
+  - kind: mistake
+    q: "Should the chart’s groups add up to the total of 6,063 planets?"
+    a: "No. The groups overlap, so they do not add up to the total."
+    why: "A planet can be in more than one group, such as a gas giant with a short year."
 ---
 **What the chart is.** It is drawn from NASA's Exoplanet Archive as it stood on 11 November 2026. The archive listed 6,464 confirmed planets that day. The chart shows the 6,063 that have both a width and a length of year. Some of the widths were not measured directly: where only a planet's mass is known, the archive works out a likely width from it.
 

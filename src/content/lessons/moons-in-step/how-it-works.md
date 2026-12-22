@@ -8,7 +8,19 @@ sources:
   - { label: "NASA NSSDC Mercury fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html" }
   - { label: "Minton and Malhotra, A record of planet migration in the main asteroid belt (Nature, 2009; arXiv copy)", url: "https://arxiv.org/abs/0906.4574" }
   - { label: "Luque and others, A resonant sextuplet of sub-Neptunes transiting the bright star HD 110067 (Nature, 2023; arXiv copy)", url: "https://arxiv.org/abs/2311.17775" }
-lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "Which of Saturn’s moons keeps a 2 to 1 rhythm with Dione, and what does the rhythm do for it?"
+    a: "Enceladus. The rhythm keeps its orbit slightly oval, and the tides that follow help power its jets."
+    why: "The tug from Dione repeats every second orbit, so it keeps pulling the orbit out of shape rather than letting it settle."
+  - kind: apply
+    q: "Pluto goes round the Sun twice for every three laps of Neptune, yet their paths cross. Why is there no collision?"
+    a: "Their laps are locked in a two-to-three pattern, so Neptune is far from the crossing whenever Pluto arrives."
+    why: "Three laps of Neptune take 494 years and two laps of Pluto take 496, near enough the same."
+  - kind: mistake
+    q: "Do Io, Europa and Ganymede have periods in exactly 1, 2 and 4 to 1?"
+    a: "No. They are a shade off."
+    why: "The exactness is in Laplace’s combination of the three, not in each ratio."
 ---
 **Whole numbers.** Two moons are in resonance when their periods are in a simple ratio, such as 2 to 1. Then they meet at the same point of their orbits every time, and each meeting pulls the same way as the last. Small pulls that would otherwise cancel out add up instead.
 

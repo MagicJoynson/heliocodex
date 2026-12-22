@@ -399,7 +399,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
         'Its surprises are the bright spots. The brightest are in Occator crater, which is about 92 km wide. Dawn found that they are mostly sodium carbonate, a salt related to washing soda, left when salty water from below reached the surface and the water evaporated. Ahuna Mons, a mountain about 4 km high with steep sides, is thought to be a volcano that erupted slush and brine, and not molten rock.',
       ] },
       { title: 'What it is made of', paras: [
-        'Ceres is about 940 km across and round, which is what puts it among the dwarf planets. It holds about a quarter to a third of all the mass in the asteroid belt. It is a mix of rock and ice, with clay-like minerals that need water to form, and it has ice just under the surface and in craters at the poles that never see the Sun.',
+        'Ceres is about 950 km across and round, which is what puts it among the dwarf planets. It holds about a third of all the mass in the asteroid belt. It is a mix of rock and ice, with clay-like minerals that need water to form, and it has ice just under the surface and in craters at the poles that never see the Sun.',
         'It takes 4.6 years to go round the Sun, in a path only slightly stretched, in the middle of the belt.',
       ] },
       { title: 'How it was found and named', paras: [

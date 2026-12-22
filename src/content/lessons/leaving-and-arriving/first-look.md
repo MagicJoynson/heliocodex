@@ -2,6 +2,19 @@
 sources:
   - { label: "NASA, Basics of Space Flight: trajectories", url: "https://science.nasa.gov/learn/basics-of-space-flight/chapter4-1/" }
   - { label: "NASA, Voyager", url: "https://science.nasa.gov/mission/voyager/" }
+questions:
+  - kind: recall
+    q: "About how fast must a spacecraft travel to keep circling the Earth?"
+    a: "About 28,000 km an hour."
+    why: "At that speed the ground curves away as fast as the craft falls, so it never lands."
+  - kind: apply
+    q: "Why does Europe launch its rockets from French Guiana?"
+    a: "It is close to the equator, where the spinning Earth gives a free push east."
+    why: "At the equator the ground moves at about 1,670 km an hour, and a rocket launched eastwards starts with that speed for nothing."
+  - kind: mistake
+    q: "Does a rocket push against the air to move?"
+    a: "No. It pushes against the gas it throws out of the back."
+    why: "A rocket’s push comes from the gas it throws backwards, and air in front only adds drag, so it needs no air to push on and does better without it."
 ---
 Space is not far away. It starts about 100 km above your head, closer than many towns are to each other.
 

@@ -10,6 +10,19 @@ sources:
   - { label: "NASA, Mimas (mean diameter about 394 km)", url: "https://science.nasa.gov/saturn/moons/mimas/" }
   - { label: "Iess et al., Measurement and implications of Saturn’s gravity field and ring mass, Science 364 (2019)", url: "https://doi.org/10.1126/science.aat2965" }
   - { label: "NASA, Enceladus (about 500 km across)", url: "https://science.nasa.gov/saturn/moons/enceladus/" }
+questions:
+  - kind: recall
+    q: "What are Saturn’s rings made of?"
+    a: "Billions of separate pieces of ice, from dust grains to house-sized lumps."
+    why: "Every piece goes round Saturn on its own, like a tiny moon."
+  - kind: apply
+    q: "You look at a faint star shining through Saturn’s rings. What does that show?"
+    a: "The rings are not a solid disc, and there are gaps between the pieces."
+    why: "If the rings were a solid disc no starlight could get through, so the light must pass through gaps between the pieces."
+  - kind: mistake
+    q: "Could a spacecraft fly through the gap between the rings and Saturn?"
+    a: "It could. Cassini did it 22 times in 2017 and came to no harm."
+    why: "The gap between the rings and the planet holds almost no material, so little can hit a craft crossing it."
 ---
 Saturn's rings look solid, like a hat brim. They are not.
 

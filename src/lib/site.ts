@@ -7,9 +7,29 @@ export const SHOW_OUTLINES = true;
 /** The publisher and site, as structured data for search engines. Kept in one place so every page names the same company. */
 export const PUBLISHER = { '@type': 'Organization', name: 'FALLINGHIPPO LIMITED', alternateName: 'FallingHippo', url: 'https://fallinghippo.com' } as const;
 export const siteLd = { '@type': 'WebSite', name: 'Heliocodex', url: 'https://heliocodex.com/', inLanguage: 'en-GB', publisher: PUBLISHER } as const;
-export const lessonLd = (id: string, title: string, summary: string) => ({
-  '@context': 'https://schema.org', '@type': 'Article', headline: title, description: summary, inLanguage: 'en-GB',
-  mainEntityOfPage: `https://heliocodex.com/learn/${id}`, isPartOf: { '@type': 'WebSite', name: 'Heliocodex', url: 'https://heliocodex.com/' }, publisher: PUBLISHER,
+/** What a lesson page says about itself to a search engine. The dates, author, picture and reading time are real; nothing is made up to fill a field. */
+export interface LessonLdInput {
+  path: string; title: string; summary: string;
+  /** Day the lesson was first added, `YYYY-MM-DD`. */
+  published: string;
+  /** Day the words on the page last really changed. Falls back to `published`. */
+  modified?: string;
+  /** The author's name as the lesson shows it. When there is none yet the company is named, because it is who publishes the words. */
+  author?: string;
+  image: string;
+  minutes: number;
+  /** `first-look`, `how-it-works`, `the-physics` or `the-frontier`. */
+  level: string;
+}
+const TIER: Record<string, string> = { 'first-look': 'Beginner', 'how-it-works': 'Intermediate', 'the-physics': 'Advanced', 'the-frontier': 'Advanced' };
+export const lessonLd = (o: LessonLdInput) => ({
+  '@context': 'https://schema.org', '@type': ['Article', 'LearningResource'], headline: o.title, description: o.summary, inLanguage: 'en-GB',
+  mainEntityOfPage: `https://heliocodex.com/learn/${o.path}`, isPartOf: { '@type': 'WebSite', name: 'Heliocodex', url: 'https://heliocodex.com/' }, publisher: PUBLISHER,
+  author: o.author ? { '@type': 'Person', name: o.author } : PUBLISHER,
+  datePublished: o.published, dateModified: o.modified && o.modified > o.published ? o.modified : o.published,
+  image: [o.image],
+  isAccessibleForFree: true,
+  learningResourceType: 'lesson', educationalLevel: TIER[o.level] ?? 'Beginner', teaches: o.summary, timeRequired: `PT${Math.max(1, Math.round(o.minutes))}M`,
 });
 
 /**

@@ -222,3 +222,14 @@ a[data-outline]::after { content: ''; display: inline-block; width: 6px; height:
 .reading .facts p:first-child { max-width: 30em; }
 .u-part > :not(img) { max-width: var(--measure); }
 .foot-small { font-size: var(--fs-cap) !important; line-height: 1.55; }
+
+/* The line under a lesson or record title: who is behind the words, and a date where one is known (src/lib/byline.ts). */
+.byline { margin: .8rem 0 0; font: 400 .9375rem/1.5 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink-faint, #a59f92); }
+.byline a { white-space: nowrap; color: inherit; text-decoration: underline; text-underline-offset: .15em; }
+.byline a:hover { color: var(--accent, #ffb347); }
+.byline .by-date { white-space: nowrap; }
+.byline .by-date::before { content: '\00b7'; margin: 0 .5em 0 .1em; }
+.byline-date { margin: 0 0 1rem; }
+.byline-date .by-date::before { content: none; }
+@media (max-width: 600px) { .byline .by-date { display: block; } .byline .by-date::before { content: none; } }
+@media print { .byline a { text-decoration: none; } }

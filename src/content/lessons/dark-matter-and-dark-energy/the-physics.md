@@ -6,8 +6,20 @@ sources:
   - { label: "Planck Collaboration, Planck 2018 results VI: cosmological parameters (Astronomy and Astrophysics, 2020), Table 2", url: "https://arxiv.org/abs/1807.06209" }
   - { label: "DESI Collaboration, DESI DR2 results II: measurements of baryon acoustic oscillations and cosmological constraints (Physical Review D, 2025)", url: "https://arxiv.org/abs/2503.14738" }
   - { label: "NIST, fundamental physical constants", url: "https://physics.nist.gov/cuu/Constants/" }
-lastChecked: 2026-11-13
 recheck: { what: "Whether the Milky Way's rotation curve falls steeply beyond 19 kpc, and whether dark energy is changing over time", by: 2027-11-13 }
+questions:
+  - kind: recall
+    q: "What does the formula M = v²r/G give you?"
+    a: "The mass inside a star’s circular orbit, from its speed and radius."
+    why: "It sets the pull needed to hold the orbit equal to the pull of gravity."
+  - kind: apply
+    q: "Two stars have the same speed but one orbits twice as far out. How does the mass inside its orbit compare?"
+    a: "It is twice as great."
+    why: "The mass is v²r/G, so at the same speed it grows in step with the radius."
+  - kind: mistake
+    q: "Can dark energy be an ordinary gas with no pressure?"
+    a: "No. It would only slow the expansion, and speeding up needs a pressure below minus a third of its energy density."
+    why: "For galaxies the pressure is nothing, so the right side of the equation is negative."
 ---
 This level weighs the Milky Way from the speeds of its stars, using the most precise measurement of how fast it turns, and finds far more mass than can be seen. It then shows, from the equation of the level on the expanding universe, what kind of thing could make the expansion speed up, and when the speeding up began. Two questions here are still open, and both sides are given. The sums are done here unless a source is named.
 

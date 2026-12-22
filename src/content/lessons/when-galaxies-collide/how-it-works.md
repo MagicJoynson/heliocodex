@@ -5,7 +5,19 @@ sources:
   - { label: "ESA, Gaia uncovers a major event in the formation of the Milky Way", url: "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Galactic_ghosts_Gaia_uncovers_major_event_in_the_formation_of_the_Milky_Way" }
   - { label: "NASA 2012, Hubble shows the Milky Way is destined for a head-on collision", url: "https://science.nasa.gov/missions/hubble/nasas-hubble-shows-milky-way-is-destined-for-head-on-collision/" }
   - { label: "NASA 2025, Hubble casts doubt on the certainty of a galactic collision", url: "https://science.nasa.gov/missions/hubble/apocalypse-when-hubble-casts-doubt-on-certainty-of-galactic-collision/" }
-lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "What is a galaxy that is making stars furiously after a collision called?"
+    a: "A starburst galaxy."
+    why: "The collision compresses gas clouds, which collapse into stars far faster than in a calm galaxy, and that burst of star making gives the name."
+  - kind: apply
+    q: "Gaia finds about 30,000 stars moving on long stretched paths the opposite way to the rest. What does that suggest?"
+    a: "They came from a smaller galaxy that the Milky Way swallowed long ago."
+    why: "Stars keep a memory of where they came from in the way they move."
+  - kind: mistake
+    q: "Is it certain that Andromeda will collide with the Milky Way?"
+    a: "No. The 2025 work gives about an even chance in the next 10 billion years."
+    why: "The 2012 result said a direct collision in about 4 billion years, but later measurements carried every uncertainty through."
 ---
 **Why galaxies meet at all.** Space as a whole is expanding, and distant galaxies are carried away from us. Inside a group or a cluster, though, gravity is stronger than the expansion, and the members fall towards one another. Over billions of years that makes meetings common, and signs of them are seen all across the universe. If two galaxies meet too slowly to carry on past each other, they join into one larger galaxy. This is one of the ways galaxies grow.
 
@@ -16,6 +28,11 @@ lastChecked: 2026-11-10
 *Gas clouds collide.* Unlike stars, the clouds of gas and dust are big enough to hit each other. They are squeezed, and squeezed gas makes stars. A galaxy going through this is called a starburst.
 
 *The orbits are scrambled.* The neat circling of a spiral's disc is stirred into orbits pointing every way. When two large spirals merge, what settles out in the end is expected to be a smooth elliptical.
+
+<figure class="photo">
+  <img src="/img/learn/charts/two-galaxies-meet.svg" alt="Three stages left to right. Approach: two tilted discs close together. Pass through: the two discs overlap, with curved tails of stars pulled out and blue dots for new stars where the gas is squeezed. Merge: one smooth, rounded galaxy." width="800" height="436" loading="lazy" />
+  <figcaption><b>A diagram.</b> The stages of a collision between two large spirals, as the text above describes them. It is a sketch of the order of events and not a simulation of any one pair.</figcaption>
+</figure>
 
 Material can also pour towards the middle, where most large galaxies keep a giant black hole. When the galaxies merge, their two black holes are expected to end up together and in time become one.
 

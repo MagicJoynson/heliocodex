@@ -3,7 +3,19 @@ sources:
   - { label: "NASA, Basics of Space Flight: gravity and mechanics", url: "https://science.nasa.gov/learn/basics-of-space-flight/chapter3-1/" }
   - { label: "NASA, Moon facts", url: "https://science.nasa.gov/moon/facts/" }
   - { label: "Nobel Prize in Physics 2017 (gravitational waves observed)", url: "https://www.nobelprize.org/prizes/physics/2017/summary/" }
-lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "About what fraction of your weight on the Earth would you have on the Moon?"
+    a: "About a sixth."
+    why: "Weight is how hard gravity pulls on your mass where you stand, and the Moon’s pull is much weaker than the Earth’s."
+  - kind: apply
+    q: "Astronomers see a star wobble slightly to and fro. What could be pulling on it?"
+    a: "A planet going round the same balance point."
+    why: "The star and the planet both orbit a point between them, the heavier star making the smaller circle, and that wobble is one way planets are found."
+  - kind: mistake
+    q: "Is your mass the same as your weight?"
+    a: "No. Mass is how much matter you are made of; weight is how hard gravity pulls on it."
+    why: "Mass is the same everywhere, while your weight on the Moon is about a sixth of what it is on the Earth."
 ---
 **Newton's rule.** In 1687 Isaac Newton published one rule that covered falling apples and orbiting moons alike. Every pair of objects pulls on each other with a force that depends on two things.
 

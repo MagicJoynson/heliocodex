@@ -8,6 +8,19 @@ sources:
   - { label: "NASA Science, Neptune", url: "https://science.nasa.gov/neptune/" }
   - { label: "NASA NSSDC Neptune fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html" }
   - { label: "Wikimedia Commons, Urbain Le Verrier, lithograph (public domain)", url: "https://commons.wikimedia.org/wiki/File:Urbain_Le_Verrier.jpg" }
+questions:
+  - kind: recall
+    q: "How was Neptune found?"
+    a: "By sums, from the way Uranus strayed from its predicted path, which showed where to point a telescope."
+    why: "Uranus did not follow the sums for the known planets, so Le Verrier worked out where an unseen planet must be, and Galle found it there on the first night."
+  - kind: apply
+    q: "Today a star wobbles in a way no known planet explains. Which idea from Neptune’s story would an astronomer try?"
+    a: "Work out where an unseen body would have to be to cause it, then look there."
+    why: "A wobble means something unseen is pulling, and the size and direction of the pull show where to look, as Uranus’s stray showed where Neptune was."
+  - kind: mistake
+    q: "Was Neptune found by luck, by pointing a telescope at random?"
+    a: "No. A random search would have little hope of picking out one faint dot among thousands of stars."
+    why: "Galle had a position worked out in advance."
 ---
 Most planets were found by looking. Neptune was found by doing sums. Two mathematicians, working from nothing but the path of another planet, said where in the sky to point a telescope. On the first night someone looked, it was there. This happened in the 19th century, in 1846.
 

@@ -10,6 +10,19 @@ sources:
   - { label: "US Space Force, 45th Space Wing launches ORBCOMM and lands a first-stage booster for the first time (21 December 2015)", url: "https://www.patrick.spaceforce.mil/News/Article-Display/Article/732882/45th-space-wing-successfully-launches-orbcomm-historically-lands-first-stage-bo/" }
   - { label: "SpacePolicyOnline, SpaceX breaks own record for Falcon 9 launches (October 2024: 335 landings, 310 reflights)", url: "https://spacepolicyonline.com/news/spacex-breaks-own-record-for-falcon-9-launches/" }
   - { label: "NASA image library, Falcon 9 landing after the Crew-13 launch", url: "https://images.nasa.gov/details/NHQ20261001_admin_0012" }
+questions:
+  - kind: recall
+    q: "What does a rocket push against?"
+    a: "Its own exhaust, which is why it works in empty space."
+    why: "Every force has an equal and opposite reaction, so the push that throws the exhaust back is matched by a push on the rocket, with no air needed."
+  - kind: apply
+    q: "A rocket in empty space throws a heavy mass of gas backwards. What happens to the rocket?"
+    a: "It moves forwards, as a balloon does when the air rushes out of its neck."
+    why: "The push comes from throwing mass away, not from pushing on anything."
+  - kind: mistake
+    q: "Does a rocket burn its fuel in the air, like a fire?"
+    a: "No. Fire needs oxygen and space has none, so a rocket carries its own oxygen."
+    why: "Burning needs oxygen, which space lacks, so liquid oxygen is carried in tanks beside the fuel and fed to the engine."
 ---
 Blow up a balloon and let it go. Air rushes out of the neck one way, and the balloon shoots off the other way. A rocket does the same thing with far more force. It burns fuel to make very hot gas, and throws that gas out of its back as fast as it can. Throwing the gas backward pushes the rocket forward. That is the whole idea. It is one of Isaac Newton's laws of motion: every push comes with an equal push back.
 

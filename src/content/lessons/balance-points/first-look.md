@@ -5,6 +5,19 @@ sources:
   - { label: "NASA, SOHO", url: "https://science.nasa.gov/mission/soho/" }
   - { label: "NASA, How were the Trojan asteroids discovered and named?", url: "https://www.nasa.gov/missions/how-were-the-trojan-asteroids-discovered-and-named/" }
   - { label: "arXiv:2204.10316, Trojan populations and large collisions with Earth (abstract)", url: "https://arxiv.org/abs/2204.10316" }
+questions:
+  - kind: recall
+    q: "Why can a spacecraft at the Sun–Earth L1 or L2 point go round the Sun in exactly one year?"
+    a: "The Sun’s and Earth’s pulls together give just the pull a one-year orbit needs."
+    why: "Closer to the Sun than the Earth would normally orbit faster, and the Earth’s pull at L1 slows it to match."
+  - kind: apply
+    q: "A spacecraft sits at a balance point near the Earth. How fast is it moving round the Sun?"
+    a: "About 30 km a second, in step with the Earth."
+    why: "It only seems to stand still because it keeps pace with us exactly, like two runners side by side."
+  - kind: mistake
+    q: "Does gravity cancel out at a balance point?"
+    a: "No. The pulls of the Sun and Earth combine to give the pull a one-year orbit needs."
+    why: "If gravity cancelled, a spacecraft there would drift off in a straight line, but the leftover pull is exactly what keeps it in a one-year orbit."
 ---
 Things in space do not usually stay put. But there are a few special places where they nearly can.
 

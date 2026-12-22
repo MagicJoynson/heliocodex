@@ -4,7 +4,19 @@ sources:
   - { label: "NASA, From Stargazers to Starships: precession", url: "https://pwg.gsfc.nasa.gov/stargaze/Sprecess.htm" }
   - { label: "NASA Space Place, Constellations and the night sky through the year", url: "https://spaceplace.nasa.gov/starfinder2/en/" }
   - { label: "ESO, Zodiacal light over La Silla", url: "https://www.eso.org/public/images/zodiacal_beletsky_potw/" }
-lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "About how many minutes earlier does a star rise each night?"
+    a: "About four."
+    why: "The Earth turns once against the stars in 23 hours 56 minutes, four minutes less than the day on the clock."
+  - kind: apply
+    q: "Orion is a winter evening constellation. In which season is it hidden behind the Sun?"
+    a: "Summer."
+    why: "In summer the Sun lies in the direction of Orion, Taurus and Gemini, so they are up only by day."
+  - kind: mistake
+    q: "Does the pole star mark the same point in the sky for ever?"
+    a: "No. The axis wobbles once in about 26,000 years."
+    why: "The Earth’s spin axis slowly turns round in a circle, like a wobbling top, so the point it aims at moves among the stars."
 ---
 **Four minutes a night.** The Earth turns once against the stars in 23 hours and 56 minutes, four minutes less than the day on the clock. So each star rises four minutes earlier every night. That is two hours earlier each month, and after twelve months the stars are back where they started. A constellation that rises at midnight in October rises at ten in the evening in November and at eight in December.
 

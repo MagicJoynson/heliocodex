@@ -1,5 +1,6 @@
 ---
 sources:
+  - { label: "NASA, NASA's Voyager 1 Sending Data to Earth Again (10 December 2026)", url: "https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/" }
   - { label: "NASA, Voyager mission overview", url: "https://science.nasa.gov/mission/voyager/mission-overview/" }
   - { label: "NASA, Where are Voyager 1 and Voyager 2 now?", url: "https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/" }
   - { label: "NASA Photojournal, Neptune full disk (PIA01492)", url: "https://photojournal.jpl.nasa.gov/catalog/PIA01492" }
@@ -19,10 +20,23 @@ sources:
   - { label: "NASA, Ingenuity Mars helicopter", url: "https://science.nasa.gov/mission/mars-2020-perseverance/ingenuity-mars-helicopter/" }
   - { label: "NASA, Parker Solar Probe makes history with closest pass to Sun", url: "https://science.nasa.gov/science-research/heliophysics/nasas-parker-solar-probe-makes-history-with-closest-pass-to-sun/" }
   - { label: "NASA, Artemis II crew eclipses record for farthest human spaceflight", url: "https://www.nasa.gov/news-release/nasas-artemis-ii-crew-eclipses-record-for-farthest-human-spaceflight" }
+questions:
+  - kind: recall
+    q: "Which spacecraft has visited all four giant planets?"
+    a: "Voyager 2."
+    why: "Voyager 2 flew past Jupiter, Saturn, Uranus and Neptune in turn, each planet’s pull flinging it on to the next."
+  - kind: apply
+    q: "A probe is to study how a planet’s seasons change over several years. Should it fly past or orbit?"
+    a: "Orbit, since a fly-past gives only a few hours close up."
+    why: "An orbiter keeps watching for years, while a fly-past sees the planet for only a few hours."
+  - kind: mistake
+    q: "Is flying past a world harder than landing on it?"
+    a: "No. Flying past is the easy part, and landing is much harder."
+    why: "A landing must slow a craft to a stop and set it down safely, which a fly-past never has to do."
 ---
 No person has ever been further from home than the Moon. Everything else that has been seen from close up, every planet, every moon, every comet and asteroid, was seen by a machine sent in our place. A machine needs no air, food or way home, and it can spend years on the journey. This line shows how far they have gone. The furthest, Voyager 1, is about 64,000 times further away than any person has been. On this line the whole of human travel is far too short to see.
 
-The two Voyager spacecraft left the Earth in 1977. Between them they flew past all four giant planets, using the pull of each one to fling them on to the next. Voyager 2 is still the only spacecraft to have visited Uranus and Neptune. It took this photograph of Neptune in August 1989, after a journey of twelve years. Both Voyagers have now left the Sun's bubble of wind behind. Voyager 2 is still working, NASA said in November 2026. Voyager 1 stopped sending science and engineering data on 14 November 2026 and now sends only a plain radio signal, while engineers look for the cause.
+The two Voyager spacecraft left the Earth in 1977. Between them they flew past all four giant planets, using the pull of each one to fling them on to the next. Voyager 2 is still the only spacecraft to have visited Uranus and Neptune. It took this photograph of Neptune in August 1989, after a journey of twelve years. Both Voyagers have now left the Sun's bubble of wind behind. Voyager 2 is still working, NASA said in November 2026. Voyager 1 stopped sending science and engineering data on 14 November 2026. On 8 December it began sending engineering data again, after engineers reset one of its onboard computers, but it is not yet sending science data.
 
 The same trick of flying past was used on the edge of the Solar System. New Horizons passed Pluto on 14 July 2015 at a distance of 12,500 km, and went on to fly by a small icy body called Arrokoth, 3,500 km away, on 1 January 2019. And not every machine goes out. Parker Solar Probe, launched in 2018, has used flybys of Venus to bend its path in towards the Sun. In December 2024 it came within about 6.9 million km of the centre of the Sun, at 690,000 km an hour, the fastest object ever built on Earth.
 

@@ -7,6 +7,19 @@ sources:
   - { label: "NASA/JPL, Ceres: keeping well-guarded secrets for 215 years", url: "https://www.jpl.nasa.gov/news/ceres-keeping-well-guarded-secrets-for-215-years/" }
   - { label: "NASA/JPL, Small-Body Database Query API (asteroid counts)", url: "https://ssd-api.jpl.nasa.gov/sbdb_query.api?fields=spkid&sb-kind=a&limit=1" }
   - { label: "NASA, OSIRIS-REx", url: "https://science.nasa.gov/mission/osiris-rex/" }
+questions:
+  - kind: recall
+    q: "Which body is the biggest thing in the asteroid belt?"
+    a: "Ceres, about 950 km across."
+    why: "Only a few hundred asteroids are more than 100 km wide, and Ceres, at about 950 km, is by far the largest, big enough for its own gravity to pull it round."
+  - kind: apply
+    q: "Two leftovers formed in the young Solar System, one close to the Sun and one far out. What are they likely made of?"
+    a: "The near one of rock and metal, the far one mostly of ice."
+    why: "Close to the Sun it was too hot for ice, and far out there was ice as well."
+  - kind: mistake
+    q: "Is the asteroid belt crowded, as it looks in films?"
+    a: "No. It is a ring of space so huge that it is nearly empty."
+    why: "The belt’s rocks are spread through a ring so wide that neighbours lie hundreds of thousands of kilometres apart, so an asteroid has no other in sight."
 ---
 The Sun has eight planets. It also has millions of smaller things going round it.
 
@@ -33,7 +46,7 @@ Now and then one of the icy ones falls in towards the Sun, warms up and grows a 
   <figcaption><b>A chart.</b> Even the biggest leftovers are small. Pluto, and Ceres and Vesta from the asteroid belt, drawn to scale beside our Moon.</figcaption>
 </figure>
 
-**How many, and how big?** More than 1.4 million asteroids have been found, and more turn up every night. Almost all are small. The biggest thing in the asteroid belt, Ceres, is 940 km across, and only a few hundred are more than 100 km wide. Most are the size of a hill or a house.
+**How many, and how big?** More than 1.4 million asteroids have been found, and more turn up every night. Almost all are small. The biggest thing in the asteroid belt, Ceres, is about 950 km across, and only a few hundred are more than 100 km wide. Most are the size of a hill or a house.
 
 **Not a crowd.** Films show spacecraft dodging through tumbling rocks. The real belt is nearly empty. The asteroids are spread through a ring of space so huge that each one is, on average, about a million kilometres from its nearest neighbour. Standing on one, you would not see another.
 

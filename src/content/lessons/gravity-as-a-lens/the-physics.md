@@ -5,7 +5,19 @@ sources:
   - { label: "Sauer and Schütz, Exploring Gravitational Lensing (arXiv, 2019)", url: "https://arxiv.org/abs/1905.07174" }
   - { label: "NASA JPL, astrodynamic parameters (the Sun's gravity)", url: "https://ssd.jpl.nasa.gov/astro_par.html" }
   - { label: "IAU 2015 Resolution B3, the Sun's nominal radius", url: "https://arxiv.org/abs/1510.07674" }
-lastChecked: 2026-11-13
+questions:
+  - kind: recall
+    q: "Why could the 2005 measurement use radio waves from quasars instead of waiting for an eclipse?"
+    a: "The Sun’s glare does not drown radio waves, so quasars could be tracked as the Sun passed in front of them."
+    why: "Starlight is lost in the Sun’s glare except in an eclipse, but a quasar’s radio waves can be picked out all year, so the bending could be measured to 0.0002."
+  - kind: apply
+    q: "A far quasar lies a little to one side of a galaxy’s centre line from us. How many images does a single lens give?"
+    a: "Two, one on each side of the lens."
+    why: "With the source off the line the lens equation is a quadratic with two answers, and only a source exactly behind the lens gives a ring."
+  - kind: mistake
+    q: "If a far source lies exactly behind the lens, do we see two copies?"
+    a: "No. We see a ring."
+    why: "Every direction at the Einstein radius works, so the image is spread into a ring."
 ---
 This level works out how far gravity bends light, first as Newton's laws would have it and then as Einstein's do, and follows the test of the difference from the eclipse of 1919 to radio telescopes today. It then turns the bending into the lens equation, which says where the copies of a lensed object appear and how much brighter they are. The sums are done here unless a source is named.
 

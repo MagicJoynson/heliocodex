@@ -12,7 +12,19 @@ sources:
   - { label: "NASA, Blobs in space: the legacy of a nova", url: "https://science.nasa.gov/missions/hubble/blobs-in-space-the-legacy-of-a-nova/" }
   - { label: "NASA Astronomy Picture of the Day, Explosions from white dwarf star RS Oph", url: "https://apod.nasa.gov/apod/ap210822.html" }
   - { label: "NASA, TSIS-1 (the Sun’s total output and how it varies)", url: "https://science.nasa.gov/mission/tsis-1/" }
-lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "What are the two reasons a star’s light can change?"
+    a: "The star itself changes, or something gets in the way."
+    why: "Light changes either because the star’s own output changes, or because something passes in front and blocks part of it, and these make different shapes of curve."
+  - kind: apply
+    q: "A star’s light goes up and down smoothly with no sharp dips. Is it more likely to be a pulsating star or an eclipsing pair?"
+    a: "A pulsating star."
+    why: "A swelling and shrinking star changes its glow gradually, while a passing partner hides the light suddenly, so a smooth change points to pulsation."
+  - kind: mistake
+    q: "Do all variable stars keep clockwork time?"
+    a: "No. The pattern ranges from clockwork to quite unpredictable."
+    why: "Pulsating Cepheids keep very good time, but Betelgeuse’s fading in 2019 was not expected."
 ---
 There are two quite different reasons why a star's light can change. Either the star itself is changing, or something is getting in the way.
 

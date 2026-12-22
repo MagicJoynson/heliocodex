@@ -11,8 +11,20 @@ sources:
   - { label: "NASA NSSDC Sun fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
   - { label: "NASA NSSDC Jupiter fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html" }
   - { label: "NIST, the Newtonian constant of gravitation", url: "https://physics.nist.gov/cgi-bin/cuu/Value?bg" }
-lastChecked: 2026-11-13
 recheck: { what: "Whether the tilt and true mass of 51 Pegasi b have been settled", by: 2027-11-13 }
+questions:
+  - kind: recall
+    q: "What does the depth of a transit dip equal?"
+    a: "The square of the ratio of the planet’s radius to the star’s."
+    why: "The dip is the fraction of the star’s disc that the planet covers, and area goes as the square of the radius."
+  - kind: apply
+    q: "A planet of half Jupiter’s width crosses a star the size of the Sun. About how deep is the dip?"
+    a: "About a quarter of 1 per cent."
+    why: "The depth goes as the square of the ratio, and half squared is a quarter."
+  - kind: mistake
+    q: "Does the wobble method give the planet’s true mass in every case?"
+    a: "No. It gives m sin i, which is the true mass only if the orbit is seen edge-on."
+    why: "Only the part of the star’s motion along our line of sight shifts its light."
 ---
 This level derives the two formulas behind most planets found round other stars, and then uses them on real measurements from NASA's Exoplanet Archive. One formula turns a star's wobble into a planet's mass. The other turns a dip in starlight into a planet's size. Put the two together and you can weigh a world nobody has seen and say what it is made of. The sums are done here unless a source is named.
 

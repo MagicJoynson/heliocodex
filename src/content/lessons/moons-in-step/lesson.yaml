@@ -4,5 +4,13 @@ order: 3
 summary: "Some moons keep time with each other, lapping their neighbours in exact whole numbers. That rhythm heats Io and makes two moons swap places."
 scene: "Jupiter from above with Io, Europa and Ganymede going round, and a mark each time two of them line up. The marks always fall in the same places."
 view: { target: jupiter, distanceKm: 4000000, highlight: [io, europa, ganymede] }
+guess:
+  question: "Can Io, Europa and Ganymede ever all line up on the same side of Jupiter?"
+  options:
+    - { label: "Yes, every few years" }
+    - { label: "Only once in a century" }
+    - { label: "No, never" }
+  answer: 2
+  reveal: "Never. Their rhythm holds them apart, so when two meet the third is somewhere else."
 terms: [resonance, orbital-period, tidal-heating, shepherd-moon, eccentricity]
 needs: [what-a-moon-is, keplers-laws]

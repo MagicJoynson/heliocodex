@@ -2,6 +2,19 @@
 sources:
   - { label: "NASA, orbits and Kepler's laws", url: "https://science.nasa.gov/solar-system/orbits-and-keplers-laws/" }
   - { label: "NASA NSSDC planetary fact sheets", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" }
+questions:
+  - kind: recall
+    q: "How long does Mercury take to go round the Sun, and how long does Neptune take?"
+    a: "88 days, and 165 years."
+    why: "The further a planet is from the Sun, the longer its year, and not only because it has further to go: it also moves more slowly."
+  - kind: apply
+    q: "A comet swings close to the Sun and then far out. Where does it move fastest?"
+    a: "At perihelion, nearest the Sun."
+    why: "A line from the Sun to a body sweeps out equal areas in equal times, so the body must speed up when the line is short."
+  - kind: mistake
+    q: "Does a planet go round the Sun in a circle, with the Sun in the middle?"
+    a: "No. Its path is a slightly squashed circle with the Sun a little to one side."
+    why: "The Sun sits at one focus of the ellipse, not at the centre."
 ---
 Four hundred years ago Johannes Kepler spent years working through careful measurements of where Mars had been seen in the sky. He found three rules that every planet obeys.
 

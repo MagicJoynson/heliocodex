@@ -5,6 +5,19 @@ sources:
   - { label: "Society for Popular Astronomy, Guide to Algol (Beta Persei)", url: "https://www.popastro.com/variablestar/reference/guides/guide-to-algol-beta-persei/" }
   - { label: "ESO, Telescope sees surface of dim Betelgeuse", url: "https://www.eso.org/public/news/eso2003/" }
   - { label: "ESO, Mystery of Betelgeuse’s dip in brightness solved", url: "https://www.eso.org/public/news/eso2109/" }
+questions:
+  - kind: recall
+    q: "How long does Delta Cephei take over each breath?"
+    a: "5.366 days."
+    why: "Delta Cephei swells and shrinks as its outer gas traps and then lets out heat in a steady cycle, which sets the 5.366 days."
+  - kind: apply
+    q: "A breathing star in a faraway galaxy keeps very good time. What can astronomers use it for?"
+    a: "To measure the distance to that galaxy."
+    why: "These stars brighten and fade with a period tied to their true brightness, so the period gives the real brightness, and comparing it with the look gives the distance."
+  - kind: mistake
+    q: "Is the Sun’s light perfectly steady?"
+    a: "No. It changes by about one part in a thousand."
+    why: "Sunspots darken parts of the surface and bright areas round them brighten it, so the Sun’s total output rises and falls by about a thousandth over the solar cycle."
 ---
 The stars look as if they never change. Most of them hardly do. But some grow brighter and fainter, and a few do it so plainly that you can follow it with nothing but your eyes. Astronomers call them variable stars.
 
@@ -20,6 +33,6 @@ These stars are useful as well as strange. The breathing kind keep such good tim
 
 The breathing stars come in families, and the best known are the Cepheids. One of them, RS Puppis, which Hubble has photographed, varies in brightness by almost a factor of five every 40 or so days. It is about 6,500 light years away and is wrapped in thick, dark clouds of dust, which let the picture show a phenomenon known as a light echo with unusual clarity. ESA says that, as variable stars go, Cepheids have comparatively long periods.
 
-Mira's breathing took decades to pin down. It was not until 1638 that Jan Holwarda realised the star came and went on a regular cycle, and by 1639 he had worked out a period of about 11 months. Johannes Hevelius gave it the name Mira in 1662. It lies about 350 light years away, and at its peak it can shine with about 700 times the Sun's light, whereas at its faintest it gives out about as much as the Sun does or even less. It also has a companion, probably a white dwarf, which orbits it in about 400 years, so the companion has gone round only about once since Fabricius first saw Mira.
+Mira's breathing took decades to pin down. It was not until 1638 that Jan Holwarda realised the star came and went on a regular cycle, and by 1639 he had worked out a period of about 11 months. Johannes Hevelius gave it the name Mira in 1662. It lies about 300 to 400 light years away, depending on who measures it, and at its peak it can shine with about 700 times the Sun's light, whereas at its faintest it gives out about as much as the Sun does or even less. It also has a companion, probably a white dwarf, which orbits it in about 400 years, so the companion has gone round only about once since Fabricius first saw Mira.
 
 Betelgeuse gave astronomers a rare chance to watch the surface of a star change as it happened. ESO's Very Large Telescope took a picture of the star in January 2019, and another in December 2019 after the fading began, and the later one showed a surface that was darker, especially in the south. As Miguel Montargès put it, the team had "directly witnessed the formation of so-called stardust". The astronomers concluded that the Great Dimming was not an early sign of the star's end.

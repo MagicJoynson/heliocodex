@@ -5,7 +5,19 @@ sources:
   - { label: "Chandra X-ray Observatory, the Bullet Cluster", url: "https://chandra.harvard.edu/photo/2006/1e0657/" }
   - { label: "Nobel Prize in Physics 2011: the accelerating expansion of the universe", url: "https://www.nobelprize.org/prizes/physics/2011/summary/" }
   - { label: "ESA, Euclid", url: "https://www.esa.int/Science_Exploration/Space_Science/Euclid" }
-lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "What did Fritz Zwicky find about the Coma Cluster in 1933?"
+    a: "Its galaxies moved so fast that the cluster should have scattered unless it held far more mass than could be seen."
+    why: "The visible galaxies pulled too weakly to hold such fast-moving galaxies together, so unseen mass had to be adding to the pull."
+  - kind: apply
+    q: "A galaxy’s outer stars orbit as fast as its inner stars, though almost no light comes from the edge. What does that point to?"
+    a: "Mass that gives out no light, spread through a halo round the galaxy."
+    why: "If the visible matter were all the mass, outer stars would move slowly."
+  - kind: mistake
+    q: "Is a changing dark energy proved?"
+    a: "No. The DESI result is not yet a discovery, and DESI’s own data alone are well described by a constant."
+    why: "The preference runs from 2.8 to 4.2 sigma, below the 5 that physicists usually ask for."
 ---
 The two have little in common except the word "dark" and the fact that neither is understood. The evidence for each is strong. What they are is unknown.
 

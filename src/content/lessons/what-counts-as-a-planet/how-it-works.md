@@ -8,7 +8,19 @@ sources:
   - { label: "International Astronomical Union, result of the 2006 General Assembly votes", url: "https://iauarchive.eso.org/news/pressreleases/detail/iau0603/" }
   - { label: "NASA, The rich colour variations of Pluto (PIA19952)", url: "https://images.nasa.gov/details/PIA19952" }
   - { label: "NASA, High resolution Ceres view (PIA21906)", url: "https://images.nasa.gov/details/PIA21906" }
-lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "Why is Earth’s Moon not a planet, although several moons are bigger than Pluto?"
+    a: "A moon fails the first test, because it goes round a planet."
+    why: "A planet is defined by going round the Sun on its own, and a moon’s main orbit is round a planet, however big it is."
+  - kind: apply
+    q: "A small asteroid goes round the Sun but is not round. What is it called?"
+    a: "A small body."
+    why: "It passes only the first test, since its own gravity has not pulled it into a ball."
+  - kind: mistake
+    q: "Is the Union’s definition the only view among scientists who study planets?"
+    a: "No. Some would call anything round enough a planet."
+    why: "That would bring in Pluto, Ceres and the large moons too, so the third test is the one people quarrel with."
 ---
 The word planet comes from the Greek for wanderer, and for most of history it needed no definition. A planet was one of the lights that moved against the stars. The trouble began when telescopes started finding more and more things going round the Sun.
 
@@ -28,7 +40,7 @@ A moon fails the first test, because it goes round a planet. That is why our Moo
   <figcaption><b>A photograph.</b> Pluto on 14 July 2015, by NASA's New Horizons spacecraft. The colours have been strengthened to bring out the differences across the surface, so this is not quite what the eye would see. Credit: NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute.</figcaption>
 </figure>
 
-**What "cleared its path" means.** Each of the eight planets is by far the biggest thing anywhere near its own orbit. Over billions of years it has swept up the smaller bodies there, flung them away, or caught them as moons. Pluto has not. Its orbit runs from 30 to 49 times the Earth's distance from the Sun, through a belt full of other icy bodies that it is much too small to shift. Ceres is in the same position in the asteroid belt, where it makes up about a quarter of all the mass.
+**What "cleared its path" means.** Each of the eight planets is by far the biggest thing anywhere near its own orbit. Over billions of years it has swept up the smaller bodies there, flung them away, or caught them as moons. Pluto has not. Its orbit runs from 30 to 49 times the Earth's distance from the Sun, through a belt full of other icy bodies that it is much too small to shift. Ceres is in the same position in the asteroid belt, where it makes up about a third of all the mass.
 
 **The five dwarf planets.** These are the ones the Union has named so far. It expects there to be many more, perhaps more than a hundred, still to be found or confirmed.
 
@@ -40,7 +52,7 @@ A moon fails the first test, because it goes round a planet. That is why our Moo
 | Makemake | Beyond Neptune | About 1,430 km | 2005 |
 | Eris | Beyond Neptune, further out than Pluto | 2,326 km | 2005 |
 
-For comparison, the Moon is 3,476 km wide and the Earth 12,742 km. The width of Ceres is twice the radius NASA gives, worked out here. The size of Eris was measured in 2010 by timing how long it hid a star, and Haumea's in 2017 in the same way.
+For comparison, the Moon is 3,475 km wide and the Earth 12,742 km. The width of Ceres is twice the radius NASA gives, worked out here. The size of Eris was measured in 2010 by timing how long it hid a star, and Haumea's in 2017 in the same way.
 
 **Eris.** Eris was found on 5 January 2005 by Mike Brown, Chad Trujillo and David Rabinowitz, on pictures taken at Palomar Observatory in 2003. It is very nearly the size of Pluto, about 50 km narrower, and lies much further from the Sun. Its discovery is what forced the question.
 

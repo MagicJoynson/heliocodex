@@ -1,10 +1,24 @@
 ---
 sources:
+  - { label: "NASA, NASA's Voyager 1 Sending Data to Earth Again (10 December 2026)", url: "https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/" }
   - { label: "NASA, The heliosphere", url: "https://science.nasa.gov/heliophysics/focus-areas/heliosphere/" }
   - { label: "NASA, Voyager", url: "https://science.nasa.gov/mission/voyager/" }
   - { label: "NASA Goddard, Heliosphere (history of the solar wind: Biermann, Parker, Mariner 2)", url: "https://science.gsfc.nasa.gov/attic/sunearthday.nasa.gov/2006/locations/heliosphere.php" }
   - { label: "NASA JPL, Mariner 2", url: "https://www.jpl.nasa.gov/missions/mariner-2/" }
   - { label: "NASA, NASA's Voyager 1 Makes History, Reaching One Light-Day From Earth", url: "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/" }
+questions:
+  - kind: recall
+    q: "What makes a comet’s gas tail point straight away from the Sun?"
+    a: "The solar wind."
+    why: "A stream of tiny electric particles leaves the Sun in every direction and blows the gas back, whichever way the comet is travelling."
+  - kind: apply
+    q: "Sunlight reaches the Earth in 8 minutes. Does the solar wind, at 400 km a second, arrive sooner or later?"
+    a: "Later: after about four days."
+    why: "The wind is matter, not light, and at 400 km a second it needs about four days to cover the distance to the Earth."
+  - kind: mistake
+    q: "Have the two Voyager spacecraft left the Solar System?"
+    a: "No. They have left the Sun’s bubble of wind."
+    why: "The Sun’s gravity reaches very much further than the bubble, and the most distant comets are far beyond the Voyagers."
 ---
 The Sun gives out more than light. It also blows a wind.
 
@@ -29,7 +43,7 @@ Far beyond the last planet, the wind finally runs out of push. That is where the
   <figcaption><b>A chart.</b> Distances from the Sun, counting the distance from the Sun to the Earth as 1. The edge is where the two Voyagers crossed it, in 2012 and 2018. Their distances are for 12 November 2026, from NASA's JPL Horizons service.</figcaption>
 </figure>
 
-Two spacecraft, Voyager 1 and Voyager 2, have flown all the way out of the bubble. They were launched in 1977 and they are still travelling, though Voyager 1 stopped sending science and engineering data on 14 November 2026.
+Two spacecraft, Voyager 1 and Voyager 2, have flown all the way out of the bubble. They were launched in 1977 and they are still travelling, though Voyager 1 stopped sending science and engineering data on 14 November 2026, and began sending engineering data again on 8 December. It is not yet sending science data.
 
 
 <figure class="photo">
@@ -43,7 +57,7 @@ Two spacecraft, Voyager 1 and Voyager 2, have flown all the way out of the bubbl
 
 **How big the bubble is.** The edge is about 120 times as far from the Sun as the Earth is. Sunlight, which reaches us in 8 minutes, takes nearly 17 hours to get there (a sum). The wind itself, even at 400 km a second, needs more than a year.
 
-**Where Voyager 1 is now.** It is the most distant thing people have ever made. On 18 November 2026 it reached a distance of one light-day from the Earth, NASA said. A radio message to it, and the answer, now take two whole days. Four days earlier it had stopped sending science and engineering data, and only a plain radio signal arrives while engineers look for the cause.
+**Where Voyager 1 is now.** It is the most distant thing people have ever made. On 18 November 2026 it reached a distance of one light-day from the Earth, NASA said. A radio message to it, and the answer, now take two whole days. Four days earlier it had stopped sending science and engineering data. Engineers reset one of its onboard computers, and on 8 December it began sending engineering data again. It is not yet sending science data.
 
 **What the bubble does.** Space between the stars is full of fast, harmful particles from exploded stars. The Sun's bubble turns a good share of them away. The whole Solar System lives inside a kind of shelter that the Sun blows for itself.
 

@@ -4,6 +4,14 @@ order: 5
 summary: "A constellation is a pattern of stars as seen from the Earth, and one of 88 areas the sky is divided into. Its stars are rarely together in space."
 scene: "Drawings that follow the first look: join-the-dots figures, stars at different distances, the 88 official constellations, the changing night sky, the same stars with different names, the biggest and smallest, finding north, and the Plough bending out of shape."
 view: { target: neighbourhood }
+guess:
+  question: "Orion’s red shoulder star, Betelgeuse, is about 550 light years away. How far is his foot, Rigel?"
+  options:
+    - { label: "About the same distance" }
+    - { label: "About 860 light years" }
+    - { label: "About 5,500 light years" }
+  answer: 1
+  reveal: "About 860 light years. The stars of a figure only lie in nearly the same direction, so seen from the side Orion is a long, thin scatter of stars."
 terms: [constellation, zodiac, ecliptic, celestial-sphere, star, light-year]
 needs: [how-big-is-space]
 next: [the-stars-you-can-see]

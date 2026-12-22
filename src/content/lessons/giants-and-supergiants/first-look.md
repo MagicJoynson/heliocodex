@@ -14,6 +14,19 @@ sources:
   - { label: "Muñoz-Sánchez and others, The dramatic transition of the extreme red supergiant WOH G64 to a yellow hypergiant (Nature Astronomy, 2026; first posted on arXiv, 2024)", url: "https://arxiv.org/abs/2411.19329" }
   - { label: "NASA, Swift provides the best-ever UV view of the nearest galaxies (3 June 2013)", url: "https://svs.gsfc.nasa.gov/11293" }
   - { label: "JMMC catalogues of stellar angular diameters, used with the HYG distances", url: "https://www.jmmc.fr/" }
+questions:
+  - kind: recall
+    q: "Why does a star that runs out of hydrogen in its centre swell?"
+    a: "The centre shrinks and heats, burning moves outward in a shell, and the outer layers puff out."
+    why: "Gravity wins in the core while fusion in the shell pushes the rest of the star outward."
+  - kind: apply
+    q: "Two stars, one of 1 Sun’s mass and one of 15 Suns’, both run out of hydrogen. Which becomes a supergiant?"
+    a: "The 15-Sun star."
+    why: "A star born with more than about eight times the Sun’s mass becomes a supergiant, and a lighter one becomes a red giant."
+  - kind: mistake
+    q: "If a supergiant is hundreds of times as wide as the Sun, is it dense?"
+    a: "No. Its outer parts are thousands of times thinner than air."
+    why: "A supergiant’s mass is spread through a volume millions of times that of the Sun, so its average density is far below even that of air."
 ---
 What will happen to the Sun when it runs low on fuel? You might expect it to shrink and go dim. It will do the opposite. In about 5 billion years the hydrogen at its centre will be used up. The centre will shrink and grow hotter, the burning will move outward into a shell round it, and the rest of the Sun will swell to more than 200 times its present width. It will be a red giant: huge, cool at the surface, and thousands of times brighter than it is now. Mercury and Venus will be swallowed. One careful calculation finds that the Earth will not escape being swallowed, even though the Sun will be losing mass as it swells.
 

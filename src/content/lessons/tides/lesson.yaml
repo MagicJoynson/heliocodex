@@ -4,6 +4,14 @@ order: 4
 summary: "Why there are two high tides a day, why the Moon keeps one face to us, and what keeps Io erupting."
 scene: "The Earth's two bulges with the planet turning beneath them, then Io flexing as it rounds Jupiter."
 view: { target: io, facing: jupiter, distanceKm: 12000 }
+guess:
+  question: "The Sun pulls on the Earth about 180 times harder than the Moon does. Which raises the bigger tide?"
+  options:
+    - { label: "The Sun, by far" }
+    - { label: "The Moon, by more than twice" }
+    - { label: "They are about equal" }
+  answer: 1
+  reveal: "The Moon. A tide comes from the difference in pull across the Earth, which falls with the cube of the distance, so the Sun’s tide is a little under half the Moon’s."
 terms: [tide, tidal-locking, tidal-heating, resonance, roche-limit]
 needs: [what-an-orbit-is]
 asks: ["what causes tides", "why are there two tides a day", "why does the moon face us", "spring tide", "neap tide"]

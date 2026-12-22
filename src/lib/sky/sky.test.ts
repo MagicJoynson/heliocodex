@@ -6,7 +6,8 @@ import { moment, toSky, planetFromEarth, sunFromEarth, moonSky, type Vec } from 
 import { centuriesSinceJ2000 } from '../orbit';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { pageStars, properStars } from './starlist';
-import { MODERN, LY_PER_PC, fmtLy } from './star';
+import { MODERN, LY_PER_PC, fmtLy, sunsAcross, starRadiusAu, reach } from './star';
+import SIZES from '../../data/star-sizes.json';
 
 const failed: string[] = [];
 function test(name: string, fn: () => void) {
@@ -187,6 +188,22 @@ test('star share cards give the same distance as the star pages', () => {
     else if (!m.alt.endsWith(', ' + want)) bad.push(`${s.slug}: card says "${m.alt.replace(/^.*, (?=[\d.,]+ light)/, '')}", page says "${want}"`);
   }
   if (bad.length) throw new Error(`${bad.length} cards differ, rerun python3 -I scripts/build-star-share-images.py and keep the changed ones:\n      ${bad.slice(0, 12).join('\n      ')}`);
+});
+
+// A star N Suns across has a radius of N Sun radii, N x 0.00465 au. The note "its surface would reach ..." once used half of that.
+test('a star N Suns across reaches N x 0.00465 au, not half', () => {
+  const sizes = SIZES as unknown as Record<string, [number, string, string]>;
+  const au = (name: string) => {
+    const s = properStars().find((x) => x.proper === name);
+    if (!s || !s.hd || !sizes[String(s.hd)]) throw new Error(`${name}: no size on record`);
+    return starRadiusAu(sunsAcross(sizes[String(s.hd)][0], s.distPc));
+  };
+  if (Math.abs(starRadiusAu(1) - 0.00465) > 0.00001) throw new Error(`one Sun across should be 0.00465 au, got ${starRadiusAu(1)}`);
+  if (Math.abs(starRadiusAu(760) - 3.53) > 0.02) throw new Error(`760 Suns across should reach about 3.5 au, got ${starRadiusAu(760)}`);
+  const bet = au('Betelgeuse'), ant = au('Antares');
+  if (!(bet > 3 && bet < 4)) throw new Error(`Betelgeuse should reach 3 to 4 au, got ${bet.toFixed(2)}`);
+  if (!(ant > 2.5 && ant < 4)) throw new Error(`Antares should reach 2.5 to 4 au, got ${ant.toFixed(2)}`);
+  if (reach(bet) !== 'beyond Mars' || reach(ant) !== 'beyond Mars') throw new Error(`both lie beyond Mars and short of Jupiter: ${reach(bet)}, ${reach(ant)}`);
 });
 console.log(failed.length ? `\n${failed.length} failed` : '\nall passed');
 if (failed.length) throw new Error(`${failed.length} sky tests failed`);

@@ -7,7 +7,19 @@ sources:
   - { label: "Astronomical Society of the Pacific, Bowen, The Origin of the Chief Nebular Lines (1927)", url: "https://articles.adsabs.harvard.edu/pdf/1927PASP...39..295B" }
   - { label: "Annalen der Physik, Kirchhoff, Ueber die Fraunhofer'schen Linien (1860)", url: "https://zenodo.org/record/1423666" }
   - { label: "Bavarian Academy of Sciences, Fraunhofer, Bestimmung des Brechungs- und Farbenzerstreuungs-Vermögens (Ostwald's Klassiker ed.)", url: "https://archive.org/details/bub_gb_FNgEAAAAYAAJ" }
-lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "What did Cecilia Payne work out in 1925?"
+    a: "That stars are made overwhelmingly of hydrogen and helium."
+    why: "She used the new sums for how heat changes the lines, and once each star’s heat was allowed for, the weak lines pointed to far more hydrogen than anything else."
+  - kind: apply
+    q: "A planet passes in front of its star. How could its air be studied?"
+    a: "Some starlight shines through the planet’s air, and the gases there leave faint lines in it."
+    why: "Gases in the planet’s air absorb certain colours from the starlight passing through, leaving dark lines that show which gases are there."
+  - kind: mistake
+    q: "Does a missing line mean the element is missing from the star?"
+    a: "No. The star may be too hot or too cool to make that line."
+    why: "Hydrogen’s lines are weak in the Sun’s light, yet the Sun is nearly three quarters hydrogen."
 ---
 In 1835 the philosopher Auguste Comte chose the make-up of the stars as his example of something people could never know. He was wrong within thirty years.
 

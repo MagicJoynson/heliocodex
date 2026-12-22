@@ -3,6 +3,19 @@ sources:
   - { label: "NASA, Hubble's star clusters", url: "https://science.nasa.gov/mission/hubble/science/universe-uncovered/hubble-star-clusters/" }
   - { label: "NASA, Messier 45 (the Pleiades)", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-45/" }
   - { label: "NASA, Messier 13", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-13/" }
+questions:
+  - kind: recall
+    q: "What is the difference between an open cluster and a globular cluster?"
+    a: "Open clusters have a few dozen to a few thousand loose stars, and globular clusters have thousands to millions packed in a ball."
+    why: "Globular clusters hold together and contain some of the oldest stars there are."
+  - kind: apply
+    q: "Two stars in a cluster look different in brightness. Why can you trust that one really is brighter?"
+    a: "All the stars in a cluster are at nearly the same distance, so a difference in brightness is real."
+    why: "They were born together from one cloud, so mass is mostly what sets them apart."
+  - kind: mistake
+    q: "Will the Pleiades stay together for ever?"
+    a: "No. Loose clusters lose their stars, which wander off and mix in with others."
+    why: "The stars of an open cluster are held only loosely by each other’s gravity, so passing stars and clouds tug them away one by one until the cluster thins out."
 ---
 Stars are not usually born one at a time. A single cloud of gas makes many stars together, and for a while gravity holds them in a group. A group like this is called a star cluster.
 

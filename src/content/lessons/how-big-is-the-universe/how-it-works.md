@@ -7,7 +7,19 @@ sources:
   - { label: "Davis and Lineweaver, Expanding confusion (2003)", url: "https://arxiv.org/abs/astro-ph/0310808" }
   - { label: "ESA/Hubble, Hubble's deepest view ever of the Universe (heic0406)", url: "https://esahubble.org/news/heic0406/" }
   - { label: "NASA, New Horizons measurements of the darkness of space (2021)", url: "https://www.nasa.gov/missions/hubble/new-horizons-spacecraft-answers-question-how-dark-is-space/" }
-lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "How far off is the source of the oldest light now?"
+    a: "About 46 billion light years."
+    why: "The light was on its way for 13.8 billion years, and its source was about 42 million light years away when it left."
+  - kind: apply
+    q: "A galaxy far away is receding faster than light because of the stretching of space. Does that break the speed limit?"
+    a: "No. Nothing moves through space faster than light, but the space between can stretch faster."
+    why: "The gap grows faster the more space lies between two galaxies."
+  - kind: mistake
+    q: "Is the universe expanding into something outside it?"
+    a: "No. Nothing outside is needed, because distances inside it grow."
+    why: "Space has no edge or centre for it to grow into, and every observer sees the other galaxies move away in the same way, so it is the distances that grow."
 ---
 **Three different distances.** When something is very far away, "how far?" has more than one answer.
 

@@ -5,7 +5,19 @@ sources:
   - { label: "NASA, APOD: Peculiar galaxies of Arp 273 (over 300 million light-years)", url: "https://science.nasa.gov/image-article/apod-2025-january-9-peculiar-galaxies-of-arp-273/" }
   - { label: "NASA Hubble, Caldwell 60 and 61, the Antennae galaxies", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-60-61/" }
   - { label: "ESA, Gaia uncovers a major event in the formation of the Milky Way", url: "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Galactic_ghosts_Gaia_uncovers_major_event_in_the_formation_of_the_Milky_Way" }
-lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "What happens to the gas clouds when two galaxies collide?"
+    a: "They run into each other, and the squeezing makes huge numbers of new stars."
+    why: "Gas clouds are spread wide enough to hit one another, so when galaxies meet they collide and are squeezed, while stars are so small and far apart that they pass by."
+  - kind: apply
+    q: "Two galaxies are seen part way through joining, with bright blue clumps and glowing pink gas. What are the blue clumps?"
+    a: "Huge numbers of newly made stars."
+    why: "The collision squeezes the gas until clumps collapse into stars, and the biggest new stars are hot and shine blue."
+  - kind: mistake
+    q: "When two galaxies meet, do their stars crash into each other like cars?"
+    a: "No. The stars are so far apart that hardly any touch."
+    why: "A star is tiny compared with the gaps between stars, so as the galaxies pass through each other nearly every star misses the rest."
 ---
 Galaxies do not stay apart for ever. Their gravity pulls them towards their neighbours, and sometimes two of them meet.
 

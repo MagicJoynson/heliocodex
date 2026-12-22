@@ -7,7 +7,19 @@ sources:
   - { label: "Kragh, Big Bang: the etymology of a name (Astronomy & Geophysics, 2013)", url: "https://academic.oup.com/astrogeo/article/54/2/2.28/221107" }
   - { label: "The Nobel Prize in Physics 1978", url: "https://www.nobelprize.org/prizes/physics/1978/summary/" }
   - { label: "NASA, COBE", url: "https://science.nasa.gov/mission/cobe/" }
-lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "Who found the oldest light, and how?"
+    a: "Arno Penzias and Robert Wilson, by accident, in 1964."
+    why: "They were testing a radio antenna and could not get rid of the hiss, and only later was it understood as the glow of the early universe."
+  - kind: apply
+    q: "If the universe had no beginning, were infinite and full of stars, what would the night sky look like?"
+    a: "Bright everywhere, since every line of sight would end on a star."
+    why: "In an endless universe of stars every line of sight would end on a star’s surface and the whole sky would shine, so a dark night sky rules that universe out."
+  - kind: mistake
+    q: "Did the Big Bang happen at one place, like an explosion in empty space?"
+    a: "No. It happened everywhere, because there was no space outside it."
+    why: "Every point in today’s universe was part of it."
 ---
 | The evidence | What was predicted | What was found |
 |---|---|---|

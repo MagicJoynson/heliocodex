@@ -6,7 +6,19 @@ sources:
   - { label: "ESO, VISTA gigapixel mosaic of the central parts of the Milky Way", url: "https://www.eso.org/public/images/eso1242a/" }
   - { label: "ESO, A 340-million pixel starscape from Paranal", url: "https://www.eso.org/public/images/eso0934a/" }
   - { label: "Nobel Prize in Physics 2020", url: "https://www.nobelprize.org/prizes/physics/2020/summary/" }
-lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "How do astronomers weigh the black hole at the centre?"
+    a: "By measuring the size and period of the orbits of stars around it."
+    why: "The speed of an orbit depends on the mass at its middle."
+  - kind: apply
+    q: "A second star circles the centre at the same size of orbit as S2 but takes twice as long. What does that say about the mass at the middle?"
+    a: "It is smaller, since a longer lap at the same size means a weaker pull."
+    why: "The speed of an orbit depends on the mass at the middle, so a slower lap at the same size means less mass."
+  - kind: mistake
+    q: "Does the 2022 picture show the black hole itself?"
+    a: "No. It shows the dark shadow inside a bright ring of glowing gas."
+    why: "Light cannot escape a black hole, so what we see is the glowing gas around it and the dark patch where light is missing."
 ---
 | | The centre of the Milky Way |
 |---|---|
@@ -30,7 +42,7 @@ lastChecked: 2026-11-11
   <figcaption><b>A real picture, in infrared.</b> Stars circling very close to the black hole, which is at the centre of the picture and does not show. It was made at the end of July 2021 by joining the light of the four big telescopes of the Very Large Telescope in Chile. Pictures taken a few months apart show the dots in different places. The colour was chosen. Credit: ESO/GRAVITY collaboration, CC BY 4.0.</figcaption>
 </figure>
 
-**S2's close pass.** In May 2018 S2 came within 20 billion kilometres of the black hole. That is about 130 times the distance from the Earth to the Sun (worked out here), so it would be well outside the orbit of Neptune if the black hole sat where the Sun is. The team at the European Southern Observatory watched its light as it went by. The light was stretched to slightly longer waves by the black hole's gravity, by the amount Einstein's theory says it should be and not the amount Newton's would give. It was the first time that had been checked so close to a black hole of this size.
+**S2's close pass.** In May 2018 S2 came within 20 billion kilometres of the black hole. ESO gives that as 120 times the distance from the Earth to the Sun, so it would be well outside the orbit of Neptune if the black hole sat where the Sun is. The team at the European Southern Observatory watched its light as it went by. The light was stretched to slightly longer waves by the black hole's gravity, by the amount Einstein's theory says it should be and not the amount Newton's would give. It was the first time that had been checked so close to a black hole of this size.
 
 **Why the picture took so long.** The black hole in the galaxy M87 was pictured in 2019, three years before our own, though it is far further away. Ours is more than a thousand times smaller. Gas takes days or weeks to circle M87's black hole but only minutes to circle ours, so the view kept changing while the telescopes were looking. The picture in this lesson is an average of many, from several nights in April 2017.
 

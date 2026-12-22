@@ -14,7 +14,19 @@ sources:
   - { label: "Madhusudhan and others, New constraints on DMS and DMDS in the atmosphere of K2-18 b from JWST MIRI (arXiv, 2025)", url: "https://arxiv.org/abs/2504.12267" }
   - { label: "Taylor, Are there spectral features in the MIRI/LRS transmission spectrum of K2-18b? (arXiv, 2025)", url: "https://arxiv.org/abs/2504.15916" }
   - { label: "Stevenson and others, K2-18b does not meet the standards of evidence for life (arXiv, 2025)", url: "https://arxiv.org/abs/2508.05961" }
-lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "Why is carbon the backbone of life rather than silicon?"
+    a: "Silicon chains fall apart in water, and silicon joined to oxygen makes solid rock."
+    why: "Carbon makes four strong bonds that stay firm in water, so it can build chains and rings of any shape."
+  - kind: apply
+    q: "A vent is 2,500 metres down. About how much more pressure does it feel than at the surface?"
+    a: "About 250 times the air pressure."
+    why: "Each 10 metres of sea water adds about one air’s pressure, and 2,500 divided by 10 is 250."
+  - kind: mistake
+    q: "Did Miller’s 1952 flask make life?"
+    a: "No. It made amino acids, the parts, but the step from parts to a living cell is still unexplained."
+    why: "Amino acids form from simple gases and sparks, which shows that the parts are easy to make, but a cell also needs them joined, copying themselves and working together."
 ---
 **Why water.** Water dissolves the things a cell feeds on and lets the chemistry inside a cell go on. NASA's list of what to look for on another world starts with it for that reason.
 

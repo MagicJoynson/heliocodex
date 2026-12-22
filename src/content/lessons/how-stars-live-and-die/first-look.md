@@ -8,6 +8,19 @@ sources:
   - { label: "NASA, Hubble Messier catalog: M42, the Orion Nebula", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-42/" }
   - { label: "NASA, Hubble Messier catalog: M57, the Ring Nebula", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-57/" }
   - { label: "NASA Imagine the Universe, Neutron stars", url: "https://imagine.gsfc.nasa.gov/science/objects/neutron_stars1.html" }
+questions:
+  - kind: recall
+    q: "How far through its life is the Sun?"
+    a: "Roughly half way, about 4.6 billion years in."
+    why: "A star like the Sun fuses hydrogen for about 10 billion years, and 4.6 billion have passed, so it is about half way."
+  - kind: apply
+    q: "Two stars are born together, one of 10 Suns and one of 1 Sun. Which dies first, and why?"
+    a: "The heavier one, because it burns its fuel much faster."
+    why: "A star ten times as heavy as the Sun has more fuel but uses it far more quickly."
+  - kind: mistake
+    q: "Will the Sun end its life as a supernova?"
+    a: "No. It is too light, and will swell into a red giant and then become a white dwarf."
+    why: "Only stars of more than about eight Suns end with an explosion."
 ---
 Stars are not for ever. They are born, they shine for a very long time, and they die.
 

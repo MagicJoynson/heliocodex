@@ -4,6 +4,19 @@ sources:
   - { label: "NASA, Enceladus", url: "https://science.nasa.gov/saturn/moons/enceladus/" }
   - { label: "NASA, Ceres facts", url: "https://science.nasa.gov/dwarf-planets/ceres/facts/" }
   - { label: "NASA, Mars facts", url: "https://science.nasa.gov/mars/facts/" }
+questions:
+  - kind: recall
+    q: "What are the white bands on the Mars rock Cheyava Falls?"
+    a: "Veins of a mineral left by water long ago."
+    why: "Minerals are laid down in cracks by flowing water, so such veins show that water once ran through the rock."
+  - kind: apply
+    q: "A probe is sent to a moon with a hidden ocean that sprays water into space. Why is that a good target?"
+    a: "The spray can be sampled by a spacecraft flying through it, so the ocean can be tested without landing."
+    why: "Gas and grains thrown out by the ocean can be gathered and tested in flight, with no need to land or drill through ice."
+  - kind: mistake
+    q: "Has the search shown that we are alone?"
+    a: "No. We have barely started: what we have searched is like a bathtub of water against all the Earth’s oceans."
+    why: "Finding nothing yet is not the same as showing that nothing is there."
 ---
 Is there life anywhere else? It is one of the oldest questions people have asked, and the honest answer today is that nobody knows.
 

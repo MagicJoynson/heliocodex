@@ -17,7 +17,19 @@ sources:
   - { label: "CERN, The Standard Model", url: "https://home.cern/science/physics/standard-model" }
   - { label: "CERN, Dark matter", url: "https://home.cern/science/physics/dark-matter" }
   - { label: "Wikimedia Commons, Atomic resolution Au(100), by Erwin Rossen", url: "https://commons.wikimedia.org/wiki/File:Atomic_resolution_Au100.JPG" }
-lastChecked: 2026-11-12
+questions:
+  - kind: recall
+    q: "Which force is the strongest, and what does it do?"
+    a: "The strong force, which holds protons and neutrons together in the nucleus."
+    why: "It overcomes the electric push between protons, but only within about the width of a nucleus, so it does not act over larger distances."
+  - kind: apply
+    q: "A particle has charge plus one and a mass 1,836 times an electron’s. Which of the three pieces is it?"
+    a: "A proton."
+    why: "A neutron has no charge and an electron has minus one."
+  - kind: mistake
+    q: "Is everything in the universe made of atoms?"
+    a: "No. Atoms are only about 5 per cent of what the universe holds. The rest is dark matter and dark energy."
+    why: "All the atoms in the stars, planets and gas clouds add up to a small share, and what the rest is made of is unknown."
 ---
 **The three pieces.**
 

@@ -6,7 +6,19 @@ sources:
   - { label: "NASA, Enceladus", url: "https://science.nasa.gov/saturn/moons/enceladus/" }
   - { label: "NASA, Dragonfly", url: "https://science.nasa.gov/mission/dragonfly/" }
   - { label: "SETI Institute, SETI 101", url: "https://www.seti.org/research/seti-101/" }
-lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "What three things guide the search for life?"
+    a: "Liquid water, a supply of energy and the right chemical ingredients, carbon above all."
+    why: "Life as we know it needs water to carry its chemicals, energy to drive its reactions and carbon to build its molecules."
+  - kind: apply
+    q: "A probe finds a moon with water, energy and carbon compounds. Has it found life?"
+    a: "No. It has found a place that could support life, which is all those missions are designed to show."
+    why: "Water, energy and carbon compounds are conditions that life needs, not signs that it is there, and they exist in places where nothing lives."
+  - kind: mistake
+    q: "Is a gas such as phosphine on Venus proof of life?"
+    a: "No. The claim of 2020 was disputed, and a claim needs a real measurement that others repeat and no non-living cause."
+    why: "One detection that others cannot repeat leaves open that the signal was noise or a chemical made without life."
 ---
 This lesson has more open questions than any other on the site. It sets out what is known, what is being done, and how to judge the claims that appear in the news.
 
@@ -26,6 +38,11 @@ Two lessons are usually drawn. Life may start readily where conditions allow, th
 | Titan (moon of Saturn) | Thick air, lakes of liquid methane, and rich carbon chemistry | Dragonfly, a flying lander, is due to launch in 2028 and arrive in 2034 |
 
 None of these missions is designed to find life outright. They are designed to find out whether each place could support it.
+
+<figure class="photo">
+  <img src="/img/learn/charts/missions-to-find-life.svg" alt="A time line from 2020 to 2036 with a marker for today and a bar for each place. Mars: Perseverance, travelling from launch in July 2020 to landing in February 2021, then at work to today. Europa: Clipper, from launch in October 2024 to arrival in April 2030. Enceladus: no mission on its way yet. Titan: Dragonfly, from a launch planned for 2028 to arrival in late 2034." width="800" height="656" loading="lazy" />
+  <figcaption><b>A chart.</b> Blue bars run from launch to arrival. The amber bar shows a mission at work, up to today. The outlined bar is a plan, and its dates can slip. Dates are from NASA’s mission pages.</figcaption>
+</figure>
 
 **Round other stars.** No spacecraft can reach another star's planets in any useful time, so the search is done with light. A biosignature is something measurable from far away that would be hard to explain without life. The best example is in our own air. Oxygen and methane destroy one another, so finding both together means something keeps supplying them. On Earth that something is life.
 

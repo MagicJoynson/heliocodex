@@ -8,7 +8,19 @@ sources:
   - { label: "NASA NSSDC Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
   - { label: "Royal Institution, Who discovered the greenhouse effect?", url: "https://www.rigb.org/blog/2019/may/who-discovered-the-greenhouse-effect" }
   - { label: "John Tyndall, Contributions to Molecular Physics in the Domain of Radiant Heat (1872), Internet Archive", url: "https://archive.org/stream/contributionsto01tyndgoog/contributionsto01tyndgoog_djvu.txt" }
-lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "Why is Venus at about 464 °C day and night, from pole to equator?"
+    a: "Its crushing carbon dioxide air holds the heat in."
+    why: "Its air presses 92 times as hard as the Earth’s, and the blanket is worth about 500 degrees."
+  - kind: apply
+    q: "Which has the hotter ground, Mercury, which is nearer the Sun, or Venus?"
+    a: "Venus."
+    why: "Venus is hot because of its air, while Mercury has almost none to hold heat in."
+  - kind: mistake
+    q: "Is Venus hot because it is close to the Sun?"
+    a: "No. Mercury is closer, and its night side is far below freezing."
+    why: "Mercury is closer yet has almost no air, so what makes Venus the hottest is its thick carbon dioxide blanket and not its distance."
 ---
 **How the blanket works.** Sunlight arrives mostly as visible light, and air is transparent to that. The ground soaks it up, warms, and gives the energy back out as infrared, which is heat you cannot see. Some gases, carbon dioxide and water vapour above all, absorb infrared. They catch the heat on its way out and send part of it back down. The ground ends up warmer than it would be with no air.
 
@@ -20,7 +32,7 @@ lastChecked: 2026-11-10
 | Air pressure at the ground (Earth = 1) | 92 | 1 | 0.006 |
 | The air is mostly | Carbon dioxide, 96% | Nitrogen 78%, oxygen 21% | Carbon dioxide, 95% |
 | Average temperature at the ground | About 464 °C | About 15 °C | About −59 °C |
-| Warming from the greenhouse effect | About 500 degrees | About 33 degrees | About 5 degrees |
+| Warming from the greenhouse effect | About 500 degrees | About 33 degrees | About 4 degrees |
 
 **Venus** is the extreme. Its clouds are so bright that it soaks up less sunlight than the Earth does, even though it is closer to the Sun. With no greenhouse effect it would be colder than we are. Instead its crushing carbon dioxide air holds the surface at about 464 °C, day and night, pole to equator. That is hotter than Mercury, which is much nearer the Sun.
 

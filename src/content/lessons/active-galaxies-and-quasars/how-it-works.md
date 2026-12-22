@@ -5,7 +5,19 @@ sources:
   - { label: "NASA 2024, Hubble takes the closest-ever look at a quasar", url: "https://science.nasa.gov/missions/hubble/nasas-hubble-takes-the-closest-ever-look-at-a-quasar/" }
   - { label: "NASA Imagine the Universe, active galaxies as X-ray and gamma-ray sources", url: "https://imagine.gsfc.nasa.gov/science/objects/active_galaxies2.html" }
   - { label: "US National Science Foundation 2019, astronomers capture first image of a black hole", url: "https://www.nsf.gov/news/astronomers-capture-first-image-black-hole" }
-lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "What is the torus in an active galaxy?"
+    a: "A clumpy ring of cooler dust round the disc, shaped like a doughnut."
+    why: "The dust in the ring soaks up light and heat from the middle, so seen edge-on it hides the centre."
+  - kind: apply
+    q: "An active galaxy looks much brighter and flickers more than others of its kind. What might be going on?"
+    a: "Its jet points almost straight at us, so it is a blazar."
+    why: "A jet pointed almost at us has its light beamed and boosted towards us, so the source looks brighter and varies faster."
+  - kind: mistake
+    q: "Does a quasar show a new kind of object, unlike a Seyfert galaxy?"
+    a: "Not necessarily. They may be the same kind of engine seen from different sides or at different power."
+    why: "The same disc, jets and dusty ring look different from different angles, so several names can describe one kind of engine."
 ---
 **What makes a galaxy active.** In an ordinary galaxy, the light is the sum of its stars. Around 10 per cent of known galaxies give out far more than that, from a small core whose brightness changes with time. The centre of an active galaxy is more than 100 times brighter than all its stars together, and much of the extra comes out as infrared, radio waves, ultraviolet and X-rays. Spirals, ellipticals and irregulars can all be active.
 
@@ -17,6 +29,11 @@ lastChecked: 2026-11-10
 | Accretion disc | Gas and dust spiralling inwards. The black hole's gravity squeezes and heats it until it glows, from infrared through to X-rays |
 | Torus | A clumpy ring of cooler dust round the disc, shaped like a doughnut, which hides the centre from some directions |
 | Jets | In about one active galaxy in ten, a small part of the gas is driven out in two narrow beams at right angles to the disc, at nearly the speed of light |
+
+<figure class="photo">
+  <img src="/img/learn/charts/active-galaxy-engine.svg" alt="A side view of the engine of an active galaxy. A black hole at the centre inside a thin, bright accretion disc, with a wide ring of dust called the torus round it and two narrow jets going straight up and down from the hole." width="800" height="600" loading="lazy" />
+  <figcaption><b>A diagram.</b> The parts in the table above, seen from the side. It is a sketch and is not to scale: the jets can reach far beyond the galaxy.</figcaption>
+</figure>
 
 **How anyone knew it was a black hole.** The first clue was how quickly the brightness changes. Quick changes point to a small source, because something very large cannot brighten and fade all at once. Great power, quick changes and a small volume together pointed to gas falling onto a black hole, one of the only things that can give out so much energy from so little room.
 

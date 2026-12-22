@@ -10,7 +10,19 @@ sources:
   - { label: "US Space Force, 45th Space Wing launches ORBCOMM and lands a first-stage booster for the first time (21 December 2015)", url: "https://www.patrick.spaceforce.mil/News/Article-Display/Article/732882/45th-space-wing-successfully-launches-orbcomm-historically-lands-first-stage-bo/" }
   - { label: "SpacePolicyOnline, SpaceX breaks own record for Falcon 9 launches (October 2024: 335 landings, 310 reflights)", url: "https://spacepolicyonline.com/news/spacex-breaks-own-record-for-falcon-9-launches/" }
   - { label: "NASA image library, Falcon 9 landing after the Crew-13 launch", url: "https://images.nasa.gov/details/NHQ20261001_admin_0012" }
-lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "What two things set a rocket engine’s thrust?"
+    a: "How much gas it throws out each second, and how fast the gas goes."
+    why: "Thrust is the momentum given to the gas each second, which is the mass thrown out per second times the speed of the gas."
+  - kind: apply
+    q: "A rocket must gain twice the speed with the same engine. Does it need twice the mass ratio?"
+    a: "No. It needs the ratio multiplied by itself, so a ratio of 10 becomes 100."
+    why: "The gain in speed follows the logarithm of the mass ratio, so doubling the gain means squaring the ratio."
+  - kind: mistake
+    q: "Does a rocket lift off as soon as its engines start?"
+    a: "No. It rises only when thrust is greater than weight, and the Saturn V’s thrust was 34.5 million newtons against about 28 million of weight."
+    why: "While thrust is below weight the net force still points down, so the pad holds the rocket until the engines push harder than gravity pulls."
 ---
 **Action and reaction.** The push a rocket engine gives, called thrust, depends on two things: how much gas it throws out each second, and how fast that gas is going. The first stage of the Saturn V shows the size of both. It held about 2,077 tonnes of kerosene and liquid oxygen and emptied itself in about 150 seconds, which is nearly 14 tonnes a second. NASA gives its thrust as 34.5 million newtons. Dividing one by the other gives the speed of the exhaust: about 2.5 km a second. Worked out here.
 

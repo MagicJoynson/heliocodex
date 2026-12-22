@@ -4,7 +4,19 @@ sources:
   - { label: "NIST, fundamental physical constants (G, c, the electron charge, Boltzmann's constant, the proton's radius)", url: "https://physics.nist.gov/cuu/Constants/" }
   - { label: "NIST, atomic weights and isotopic compositions (masses of hydrogen-1 and helium-4)", url: "https://www.nist.gov/pml/atomic-weights-and-isotopic-compositions-relative-atomic-masses" }
   - { label: "Borexino Collaboration, Neutrinos from the primary proton-proton fusion process in the Sun (Nature, 2014)", url: "https://www.nature.com/articles/nature13702" }
-lastChecked: 2026-11-13
+questions:
+  - kind: recall
+    q: "At today’s power, how long could the Sun shine by shrinking under its own gravity?"
+    a: "About 31 million years."
+    why: "The energy released by pulling the Sun together, about 3.8 × 10^41 joules, divided by its power gives roughly 31 million years."
+  - kind: apply
+    q: "A cloud of gas shrinks under its own gravity. What decides how hot its centre gets?"
+    a: "Gravity itself: the more it squeezes, the hotter the centre."
+    why: "Squeezing gas heats it, as a pump heats the air it compresses, so the harder gravity squeezes the centre the hotter it gets."
+  - kind: mistake
+    q: "At the Sun’s centre, does a typical proton have enough energy to climb the 0.86 MeV barrier between two protons?"
+    a: "No. It has about 1.35 keV, more than 600 times too little."
+    why: "Fusion happens only because protons can tunnel through the barrier now and then, which is why the first step is so slow."
 ---
 This level works through four sums. Two show that nothing but fusion could have kept the Sun shining this long. One shows why fusion should be impossible at the Sun's temperature, and how it happens anyway. The last predicts how many neutrinos from the core should reach the Earth, and checks the answer against a detector. The Sun's numbers are from NASA, the constants from NIST, and the sums are done here unless a source is named.
 

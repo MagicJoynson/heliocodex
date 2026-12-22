@@ -7,7 +7,19 @@ sources:
   - { label: "Bird and others 1995, Detection of a cosmic ray with measured energy well beyond the expected cutoff", url: "https://arxiv.org/abs/astro-ph/9410067" }
   - { label: "University of Utah, Solving the mystery of the OMG particle (2023)", url: "https://www.physics.utah.edu/news/solving-the-mystery-of-the-omg-particle/" }
   - { label: "Abbott et al. 2017, The Astrophysical Journal Letters 848, L12", url: "https://doi.org/10.3847/2041-8213/aa91c9" }
-lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "Why does IceCube look down through the Earth as well as up?"
+    a: "The Earth works as a shield, so anything arriving from below must have been a neutrino."
+    why: "Only a neutrino can come through the whole planet."
+  - kind: apply
+    q: "A burst of neutrinos and a flash of light come from the same exploding star. Which should arrive first?"
+    a: "The neutrinos."
+    why: "Neutrinos come straight out of the collapsing core, while light has to wait for the blast to reach the star’s surface."
+  - kind: mistake
+    q: "Do cosmic rays arrive from the direction where they were made?"
+    a: "No. Magnetic fields bend their paths so they no longer point back to the source."
+    why: "Cosmic rays carry an electric charge, and the magnetism of the galaxy, the Sun and the Earth scrambles where they seem to come from."
 ---
 | Messenger | What it is | Why it is useful | Why it is hard |
 |---|---|---|---|

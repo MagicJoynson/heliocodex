@@ -10,7 +10,19 @@ sources:
   - { label: "Feulner, The faint young Sun problem (Reviews of Geophysics, 2012)", url: "https://arxiv.org/abs/1204.4449" }
   - { label: "Anglada-Escudé and others, A terrestrial planet candidate in a temperate orbit around Proxima Centauri (Nature, 2016)", url: "https://arxiv.org/abs/1609.03449" }
   - { label: "NASA, About half of Sun-like stars could host rocky, potentially habitable planets (2020)", url: "https://www.nasa.gov/missions/kepler/about-half-of-sun-like-stars-could-host-rocky-potentially-habitable-planets/" }
-lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "How are the edges of the habitable zone found?"
+    a: "Nobody has measured them. They are worked out with a model of a planet’s air."
+    why: "Nobody can measure where water would freeze or boil on an unseen planet, so the edges depend on assumptions about its air and clouds, and different models place them differently."
+  - kind: apply
+    q: "A star gives out four times the light of the Sun. How does its zone compare?"
+    a: "Twice as far out, since the distance goes as the square root of the star’s output."
+    why: "A planet’s warmth depends on the light it receives, which thins with the square of the distance, so four times the light puts the same warmth twice as far out."
+  - kind: mistake
+    q: "Does a planet outside the zone have no chance of liquid water?"
+    a: "No. Moons such as Europa and Enceladus have seas under ice, kept liquid by heat from being squeezed by their giant planets."
+    why: "Tidal squeezing, not starlight, can warm an ocean, so seas under ice can exist far outside a zone that counts only starlight."
 ---
 **Where the edges come from.** Nobody has measured a habitable zone. The edges are worked out with a model of a planet's air. At the inner edge, so much water evaporates that it climbs to the top of the air, where sunlight breaks it up and the hydrogen leaks away to space. Over time the planet loses its seas. At the outer edge, even the thickest blanket of carbon dioxide can no longer keep the ground above freezing. The estimate used in this lesson was published in 2013 and puts those two edges at 0.99 and 1.70 times the Earth's distance for the Sun.
 

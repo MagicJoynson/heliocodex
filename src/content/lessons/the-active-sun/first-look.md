@@ -1,9 +1,23 @@
 ---
 sources:
+  - { label: "National Solar Observatory, Sunspots", url: "https://www.nso.edu/solar-physics/sunspots/" }
   - { label: "NASA, Sunspots", url: "https://science.nasa.gov/sun/sunspots/" }
   - { label: "NOAA Space Weather Prediction Center, Aurora", url: "https://www.swpc.noaa.gov/phenomena/aurora" }
   - { label: "NASA NSSDC Sun fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
   - { label: "NASA, Sun facts", url: "https://science.nasa.gov/sun/facts/" }
+questions:
+  - kind: recall
+    q: "About how long is the sunspot cycle?"
+    a: "About eleven years."
+    why: "Spots follow the Sun’s magnetic cycle, so their number climbs to a peak with many spots and then falls to almost none, over about eleven years."
+  - kind: apply
+    q: "A solar storm is heading for the Earth. Would people on the ground in Manchester be hurt by it?"
+    a: "No, but satellites and power grids could be."
+    why: "The Earth’s magnetism turns most of the Sun’s particles aside and its air stops the rest, yet in March 1989 a storm cut the power to Quebec for nine hours."
+  - kind: mistake
+    q: "Are the northern lights sunlight bouncing off ice or cloud?"
+    a: "No. The air itself glows."
+    why: "Particles from the Sun strike the air about 100 km up and make it glow, in the same way that the gas in a neon sign glows."
 ---
 Never look straight at the Sun. It will damage your eyes. But with a safe filter, astronomers can see that its face is not blank.
 
@@ -22,7 +36,7 @@ When there are many spots the Sun is stormy. Sometimes it hurls a great cloud of
 
 **How big is a spot?** A middling sunspot is about as wide as the Earth. A big group can be ten times that, and can be seen without a telescope through eclipse glasses. They look small only because the Sun is so large: 109 Earths would fit across it.
 
-**Why are they dark?** A sunspot is a place where strong magnetism has broken through the surface and is holding back the heat coming up from below. The spot is 1,500 degrees or more cooler than the gas round it. It is still hotter than molten iron, and on its own it would shine brilliantly. It looks black only because everything round it is brighter still.
+**Why are they dark?** A sunspot is a place where strong magnetism has broken through the surface and is holding back the heat coming up from below. The spot is one to two thousand degrees cooler than the gas round it. It is still hotter than molten iron, and on its own it would shine brilliantly. It looks black only because everything round it is brighter still.
 
 **The Sun has weather.** Apart from the spots there are sudden flashes called flares, and vast loops and clouds of glowing gas that rise off the surface and sometimes break free. A thin stream of particles, the solar wind, blows out from the Sun all the time and fills the space between the planets. When the Sun is stormy the wind is gusty.
 

@@ -7,7 +7,19 @@ sources:
   - { label: "Noterdaeme and others, The evolution of the cosmic microwave background temperature (Astronomy and Astrophysics, 2011)", url: "https://arxiv.org/abs/1012.3164" }
   - { label: "Hu, Lecture notes on CMB theory: from nucleosynthesis to recombination (2008): the Saha equation, and Peebles's calculation of how recombination lags", url: "https://arxiv.org/abs/0802.3688" }
   - { label: "NIST, fundamental physical constants", url: "https://physics.nist.gov/cuu/Constants/" }
-lastChecked: 2026-11-13
+questions:
+  - kind: recall
+    q: "What temperature gives the best fit to COBE’s measurement?"
+    a: "2.725 K."
+    why: "Once the temperature is fixed, the height and shape of the whole curve are fixed too."
+  - kind: apply
+    q: "The same 43 points give a total of 200 instead of 45. What would that show?"
+    a: "A poor fit: the sky would differ from the curve by far more than the errors allow."
+    why: "A good fit gives about 43, the number of points, from the measuring errors alone."
+  - kind: mistake
+    q: "Would a single largest deviation of two and a half times its uncertainty show the sky is not a glowing body?"
+    a: "No. Among 43 points that is about what chance alone gives somewhere."
+    why: "With 43 points, one will often stand out by chance, so a single bright point proves nothing."
 ---
 This level takes the most precise measurement of the oldest light, made by the COBE spacecraft, and tests it against Planck's formula for a glowing body. It then counts the particles of light in every cubic centimetre, works out why the fog of the young universe lasted until it had cooled to a few thousand degrees, and checks that the glow cools exactly as space stretches. The sums are done here unless a source is named.
 

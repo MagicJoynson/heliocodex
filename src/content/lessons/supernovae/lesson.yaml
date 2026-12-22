@@ -4,6 +4,14 @@ order: 9
 summary: "A supernova is a star blowing up. There are two ways it can happen, and for a few weeks one can outshine a whole galaxy."
 scene: "A heavy star's core falling in and the blast that follows, a white dwarf fed by its partner until it explodes, and real photographs of what is left."
 view: { target: milky-way }
+guess:
+  question: "In the past thousand years, how many supernovae in our own galaxy have been seen with the naked eye and confidently recorded?"
+  options:
+    - { label: "About five" }
+    - { label: "About fifty" }
+    - { label: "Hundreds" }
+  answer: 0
+  reveal: "About five, including those of 1572 and 1604. The galaxy makes a few a century, but dust in its plane hides most of them from us."
 terms: [supernova, white-dwarf, chandrasekhar-limit, neutron-star, neutrino, nebula, black-hole]
 needs: [how-stars-live-and-die]
 next: [neutron-stars-and-pulsars, the-distance-ladder]

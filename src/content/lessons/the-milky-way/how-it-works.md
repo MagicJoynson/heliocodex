@@ -1,12 +1,25 @@
 ---
 sources:
+  - { label: "Reid and others, Trigonometric parallaxes of high-mass star forming regions: our view of the Milky Way (The Astrophysical Journal, 2019), Table 2", url: "https://arxiv.org/abs/1910.03357" }
   - { label: "NASA, Galaxies", url: "https://science.nasa.gov/universe/galaxies/" }
   - { label: "ESA, Gaia factsheet", url: "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Gaia_factsheet" }
   - { label: "Nobel Prize in Physics 2020: black holes and the centre of our galaxy", url: "https://www.nobelprize.org/prizes/physics/2020/summary/" }
   - { label: "NASA, Swift provides the best-ever UV view of the nearest galaxies (3 June 2013)", url: "https://svs.gsfc.nasa.gov/11293" }
   - { label: "NASA, the Andromeda Galaxy", url: "https://science.nasa.gov/universe/galaxies/andromeda/" }
   - { label: "Reid and others 2019, Astrophysical Journal 885, 131", url: "https://arxiv.org/abs/1910.03357" }
-lastChecked: 2026-11-24
+questions:
+  - kind: recall
+    q: "About how long does the Sun take to go once round the centre of the galaxy?"
+    a: "About 230 million years."
+    why: "At about 230 km/s the Sun takes about 230 million years to cover the huge circuit of the galaxy."
+  - kind: apply
+    q: "A star is twice as far from the centre as the Sun and moves at about the same speed. Roughly how long is its lap?"
+    a: "About twice as long, near 460 million years."
+    why: "The path is twice as long at the same speed, so the lap takes twice the time."
+  - kind: mistake
+    q: "Are the spiral arms fixed lanes made of the same stars?"
+    a: "No. They are better thought of as traffic jams that stars move in and out of."
+    why: "Stars nearer the centre complete their orbits sooner, so fixed arms would wind up tight."
 ---
 Working out the shape of the Milky Way is like mapping a forest from one spot inside it. Nearby trees hide the distant ones, and you cannot step outside for a look. Dust between the stars blocks ordinary light across most of the disc, so much of the map comes from infrared light and radio waves, which pass through dust.
 
@@ -21,6 +34,11 @@ Working out the shape of the Milky Way is like mapping a forest from one spot in
 | Dark matter | Unseen matter known only by its pull. Most of the galaxy's mass | Reaches further than the stars do |
 
 The disc is a hundred times wider than it is thick, the same proportions as a CD.
+
+<figure class="photo">
+  <img src="/img/learn/charts/milky-way-from-above.svg" alt="A drawing of the Milky Way seen from above, as a round disc with a short bar across its middle. Six curved spiral arms are drawn in the lower left of the disc, named Norma, Scutum-Centaurus, Sagittarius-Carina, Local, Perseus and Outer. The Sun sits at the bottom, 27,000 light years from the centre. Labels give the bar as about 30,000 light years long and the disc as about 100,000 light years across." width="800" height="750" loading="lazy" />
+  <figcaption><b>A drawing, not a photograph.</b> Nothing we have made has left the galaxy, so nobody has seen it from above. The arms are drawn from the curves that Reid and others fitted in 2019 to the measured distances of young massive stars, and are shown only where those stars have been measured, which is the part of the disc near the Sun. The rest of the disc is not mapped this way. The distances are to scale. The angle of the bar is only for the picture.</figcaption>
+</figure>
 
 **How many stars.** Stars cannot be counted one by one, so the number comes from the galaxy's mass and the mix of stars seen nearby. Estimates run from 100 billion to 400 billion. The whole galaxy, dark matter included, has a mass of roughly a trillion Suns. That figure is uncertain by a factor of two.
 

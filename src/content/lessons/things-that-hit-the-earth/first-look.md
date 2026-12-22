@@ -16,6 +16,19 @@ sources:
   - { label: "JAXA, Hera mission summary", url: "https://hera.isas.jaxa.jp/wp-hera/en/mission/" }
   - { label: "Schulte and others, The Chicxulub asteroid impact and mass extinction at the Cretaceous-Paleogene boundary (Science, 2010)", url: "https://www3.nd.edu/~cneal/CRN_Papers/Schulte10_Sci_Chicxulub.pdf" }
   - { label: "UC Berkeley, Renne and others: the Chicxulub impact dated to 66,038,000 years ago", url: "https://vcresearch.berkeley.edu/node/19488" }
+questions:
+  - kind: recall
+    q: "What made Meteor Crater, 1.2 km wide, when the rock was only 30 to 50 metres across?"
+    a: "The rock’s speed."
+    why: "Energy of motion grows with the square of the speed, so a rock moving at many kilometres a second hits with far more energy than its size suggests."
+  - kind: apply
+    q: "An asteroid is found whose path will bring it close in 30 years. Why does finding it early matter for moving it?"
+    a: "A tiny push now can grow into a miss by the time it arrives."
+    why: "DART shortened Dimorphos’s lap by 32 minutes, and a small change in speed has years to grow."
+  - kind: mistake
+    q: "If a rock 10 metres across arrives about once in ten years, is the next one due ten years after the last?"
+    a: "No. The wait is an average over a very long time, not a timetable."
+    why: "NASA’s figures say how often on average, and give no date on which one is due."
 ---
 This hole in the Arizona desert is 1.2 kilometres wide and 180 metres deep. It was made about 50,000 years ago, in a few seconds, by a lump of rock and metal from space. The lump was only 30 to 50 metres across. What did the damage was its speed. It is called Meteor Crater. In the early 1900s a mining engineer, Daniel Barringer, was sure a mass of iron lay buried under the floor and spent 26 years drilling for it. He never found it.
 

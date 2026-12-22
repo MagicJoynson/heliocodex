@@ -5,6 +5,19 @@ sources:
   - { label: "NASA Imagine the Universe, The life cycles of large stars", url: "https://imagine.gsfc.nasa.gov/educators/elements/imagine/05.html" }
   - { label: "Particle Data Group, review of Big Bang nucleosynthesis (2024)", url: "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-bbang-nucleosynthesis.pdf" }
   - { label: "ESO, Telescopes observe first light from a gravitational wave source", url: "https://www.eso.org/public/news/eso1733/" }
+questions:
+  - kind: recall
+    q: "Which two elements did the first minutes of the universe make?"
+    a: "Hydrogen and helium, about three quarters and one quarter by weight."
+    why: "The first few minutes were hot enough to make only the two lightest elements."
+  - kind: apply
+    q: "The carbon in your body: where did it come from?"
+    a: "From old small stars that puffed their outer layers into space."
+    why: "A star like the Sun stops early and dies gently, and a good deal of carbon and nitrogen goes with its outer layers."
+  - kind: mistake
+    q: "Is most of the iron in your blood made in heavy stars that explode?"
+    a: "No. Much of it was made by white dwarfs that blew up."
+    why: "Iron is made when white dwarfs explode as well as in heavy stars, and the white dwarfs account for much of it."
 ---
 Everything you can touch is made of atoms, and there are ninety or so kinds of atom in nature. Each kind is called an element. Oxygen is one, iron is another, gold is another. Nearly all of them were made in space, long before the Earth existed.
 

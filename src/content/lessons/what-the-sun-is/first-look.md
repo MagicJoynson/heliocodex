@@ -5,6 +5,19 @@ sources:
   - { label: "NASA, Parker Solar Probe", url: "https://science.nasa.gov/mission/parker-solar-probe/" }
   - { label: "NOAA Space Weather Prediction Center, Sunspots and the solar cycle", url: "https://www.swpc.noaa.gov/phenomena/sunspotssolar-cycle" }
   - { label: "NASA NSSDC Moon fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
+questions:
+  - kind: recall
+    q: "How long does sunlight take to reach the Earth?"
+    a: "8 minutes 19 seconds."
+    why: "Light travels about 300,000 km each second, so crossing the 150 million km gap takes about 500 seconds."
+  - kind: apply
+    q: "Seen from the nearest other star, how would our Sun look?"
+    a: "A faint point of light, like any other star."
+    why: "The Sun looks different only because it is close, and the nearest star is about 270,000 times further from the Sun than we are."
+  - kind: mistake
+    q: "Could a ship with a perfect heat shield land on the Sun’s surface?"
+    a: "No. There is no solid surface to land on."
+    why: "The Sun is gas all the way through, and the sharp edge we see is only the depth at which the gas becomes too thick to see through."
 ---
 The Sun is a star. It looks different from the others only because it is so close: the next nearest is about 270,000 times further away.
 

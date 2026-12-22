@@ -4,6 +4,19 @@ sources:
   - { label: "Bond et al. 2017, The Astrophysical Journal 840, 70", url: "https://doi.org/10.3847/1538-4357/aa6af8" }
   - { label: "Raghavan et al. 2010, The Astrophysical Journal Supplement 190, 1", url: "https://doi.org/10.1088/0067-0049/190/1/1" }
   - { label: "Doyle et al. 2011, Science 333, 1602", url: "https://doi.org/10.1126/science.1210923" }
+questions:
+  - kind: recall
+    q: "What kind of star is Sirius’s partner, Sirius B?"
+    a: "A white dwarf, the small dense leftover of a star that has died."
+    why: "Sirius B is far fainter than its partner because a white dwarf gives out little light, though the pair circle each other every 50 years."
+  - kind: apply
+    q: "Two stars are seen to pass in front of each other every few days. What can astronomers work out from the light dips?"
+    a: "Their masses, sizes and exact orbits."
+    why: "The depth of a dip shows how much light the eclipsed star hides, its length shows how big the stars are, and the time between dips gives the orbit."
+  - kind: mistake
+    q: "In a survey, 56 in every 100 Sun-like systems are single stars. Does that mean most Sun-like stars are single?"
+    a: "No. Counting stars, about two in three have a partner."
+    why: "The 44 systems with more than one star hold at least 102 stars, against only 56 single ones."
 ---
 The Sun is a star on its own. A great many stars are not. They come in pairs, each one going round the other, held together by gravity. A pair like this is called a double star, or a binary.
 

@@ -6,6 +6,19 @@ sources:
   - { label: "NASA, the Andromeda Galaxy", url: "https://science.nasa.gov/universe/galaxies/andromeda/" }
   - { label: "Event Horizon Telescope, Sagittarius A*", url: "https://eventhorizontelescope.org/" }
   - { label: "Reid and others 2019, Astrophysical Journal 885, 131", url: "https://arxiv.org/abs/1910.03357" }
+questions:
+  - kind: recall
+    q: "Why do we see the Milky Way as a band across the sky?"
+    a: "We are inside a flat disc, so far more stars lie along it than in any other direction."
+    why: "Looking along the disc you see a huge number of stars blurred together, and looking out of it you see far fewer."
+  - kind: apply
+    q: "A traveller looks at the Milky Way from far above its disc. Would they see a band across their sky?"
+    a: "No. They would see a flat disc, not a band."
+    why: "The band is only how the disc looks from inside it, with the most stars along its length."
+  - kind: mistake
+    q: "Has anyone taken a photograph of the whole Milky Way from outside?"
+    a: "No. Nothing we have made has left it, so every picture of the whole galaxy is a drawing made from measurements."
+    why: "The picture of NGC 6744 is a different galaxy that is probably a fair likeness."
 ---
 On a clear, dark night far from street lights, you can see a pale, cloudy band stretching across the sky. People long ago called it the Milky Way.
 

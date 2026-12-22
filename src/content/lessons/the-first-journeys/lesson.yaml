@@ -4,6 +4,14 @@ order: 2
 summary: "From a beeping metal ball in 1957 to twelve people on the Moon took fifteen years. Then nobody left Earth orbit for more than half a century, until 2026."
 scene: "Real photographs of a replica of Sputnik, of the Earth rising over the Moon, of Buzz Aldrin on the Moon, of the six landing sites and of the Earth setting behind the Moon in 2026, with a drawing to scale of the first flight round the Earth."
 view: { target: moon }
+guess:
+  question: "Who was the first person to fly in space, in April 1961?"
+  options:
+    - { label: "Yuri Gagarin" }
+    - { label: "Neil Armstrong" }
+    - { label: "Buzz Aldrin" }
+  answer: 0
+  reveal: "Yuri Gagarin, on 12 April 1961. He flew once round the Earth and was back about 106 minutes after leaving the ground."
 terms: [orbit, orbital-period, moon, regolith, free-fall]
 needs: [how-a-rocket-works, what-an-orbit-is]
 next: [robot-explorers, the-moon]

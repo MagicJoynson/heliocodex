@@ -6,6 +6,19 @@ sources:
   - { label: "ESA/Hubble, The barred spiral galaxy NGC 1300 (2005)", url: "https://esahubble.org/images/opo0501a/" }
   - { label: "NASA, Galaxy types", url: "https://science.nasa.gov/universe/galaxies/types/" }
   - { label: "ESO, A postcard from extragalactic space? NGC 6744 (2011)", url: "https://www.eso.org/public/news/eso1118/" }
+questions:
+  - kind: recall
+    q: "What is a spiral arm, if it is not a fixed string of stars?"
+    a: "A pattern, a place where stars and gas are crowded closer together for a while."
+    why: "It works like a jam on a motorway, which stays put while the cars in it keep changing."
+  - kind: apply
+    q: "A galaxy’s arms are bright with pink patches and blue clumps. What is going on there?"
+    a: "Gas squeezed as it enters an arm is falling together and making new stars."
+    why: "The pink patches are clouds where stars are forming, and the blue is clusters of young stars."
+  - kind: mistake
+    q: "Does a galaxy turn like a solid wheel?"
+    a: "No. Stars near the middle get round much sooner than stars further out."
+    why: "Because inner stars lap outer ones, a fixed arm would wind up tight within a few turns."
 ---
 This is the Whirlpool Galaxy, 25 million light years away, seen from straight above. Two bright arms wind out from its middle. Many galaxies have arms like these, and so does our own. They look like the most solid thing about a galaxy. They are the least.
 

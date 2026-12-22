@@ -4,6 +4,14 @@ order: 2
 summary: "The planets grew from a disc of gas and dust around the young Sun, from specks to boulders to worlds, in a few tens of millions of years."
 scene: "Drawings that follow the first look: a flat disc round the young Sun, the turning cloud flattening, dust sticking into planets, the planets going round one way, the Sun taking nearly everything, rock near the Sun and giants far out, a radioactive clock, and how long it all took."
 view: { target: sun, distanceKm: 9000000000 }
+guess:
+  question: "How much of the cloud that made the Solar System ended up in the Sun?"
+  options:
+    - { label: "About half" }
+    - { label: "More than 99 parts in 100" }
+    - { label: "About a tenth" }
+  answer: 1
+  reveal: "More than 99 parts in 100. All the planets, moons, asteroids and comets together are the scraps."
 terms: [protoplanetary-disc, accretion, planetesimal, frost-line, terrestrial-planet, gas-giant, asteroid-belt, exoplanet]
 needs: [three-kinds-of-planet]
 next: [air-and-the-greenhouse]

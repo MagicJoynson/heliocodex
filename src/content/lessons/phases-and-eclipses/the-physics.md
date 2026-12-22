@@ -5,7 +5,19 @@ sources:
   - { label: "NASA NSSDC Moon fact sheet (the Moon's radius and its orbit against the stars)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
   - { label: "NASA NSSDC Sun fact sheet (the Sun's radius)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
   - { label: "Astronomy magazine, picture of the day: Taula eclipse, by Josh Dury (totality at Talatí de Dalt, about 73 seconds)", url: "https://www.astronomy.com/picture-of-the-day/photo/taula-eclipse/" }
-lastChecked: 2026-11-14
+questions:
+  - kind: recall
+    q: "How long is the month of the phases, from new Moon to new Moon?"
+    a: "About 29.53 days."
+    why: "The Moon must gain a whole lap on the Sun to return to the same phase, so the two rates subtract and give 29.5306 days."
+  - kind: apply
+    q: "The Moon’s shadow cone is 379,500 km long, and a site is 366,900 km from the Moon. Is the eclipse there total or a ring?"
+    a: "Total."
+    why: "Anyone closer to the Moon than the tip of the cone is inside it and sees the Sun fully covered."
+  - kind: mistake
+    q: "Can an eclipse happen at any new Moon or full Moon?"
+    a: "No. Only when the Sun is near one of the Moon’s two nodes."
+    why: "The chances come round every 173.3 days, about every six months, because the Moon’s orbit is tilted by 5.1°."
 ---
 This level works out why the phases take longer than an orbit, how long the Moon's shadow is, why eclipses come in seasons and why they repeat after 18 years. Then it makes a prediction for one place during the total eclipse of 12 August 2026 and checks it against what was seen there. The sums are done here.
 

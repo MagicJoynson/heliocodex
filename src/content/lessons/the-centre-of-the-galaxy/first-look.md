@@ -5,6 +5,19 @@ sources:
   - { label: "ESO, The centre of the Milky Way (NACO image)", url: "https://www.eso.org/public/images/eso0846a/" }
   - { label: "ESO, VISTA gigapixel mosaic of the central parts of the Milky Way", url: "https://www.eso.org/public/images/eso1242a/" }
   - { label: "ESO, A 340-million pixel starscape from Paranal", url: "https://www.eso.org/public/images/eso0934a/" }
+questions:
+  - kind: recall
+    q: "How long does the star S2 take to go round the centre of the galaxy?"
+    a: "About 16 years."
+    why: "ESO needed a campaign of 26 years, longer than one lap, to follow S2 all the way round and time its orbit."
+  - kind: apply
+    q: "A star is seen swinging round an empty-looking point at great speed. What does that tell you about the point?"
+    a: "It holds a very heavy, dark object, since only a huge mass could swing a star round so fast."
+    why: "S2’s orbit gave about four million Suns for something that gives off almost no light."
+  - kind: mistake
+    q: "Why can we not see the centre of the galaxy with ordinary light?"
+    a: "Dust between the stars blocks it, though infrared gets through."
+    why: "The dark lanes mostly vanish in an infrared photograph."
 ---
 On a dark night, look towards the constellation Sagittarius and you are looking at the middle of our galaxy. This is a real photograph of that part of the sky. The glow is the light of millions of far-off stars. The black lanes across it are clouds of dust lying in the way, and they hide the centre completely.
 

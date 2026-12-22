@@ -3,6 +3,19 @@ sources:
   - { label: "NASA, Hubble views the star that changed the universe", url: "https://science.nasa.gov/missions/hubble/hubble-views-the-star-that-changed-the-universe/" }
   - { label: "NASA Imagine the Universe, how distances in the galaxy are worked out", url: "https://imagine.gsfc.nasa.gov/features/cosmic/milkyway_info.html" }
   - { label: "CSIRO Australia Telescope National Facility, pulsating variable stars", url: "https://www.atnf.csiro.au/resources/education/senior-astrophysics/binary-variable/variable-pulsating/" }
+questions:
+  - kind: recall
+    q: "What rule did Henrietta Leavitt find about Cepheids?"
+    a: "The slower a Cepheid beats, the brighter it really is."
+    why: "The Cepheids in the Magellanic Clouds are all at nearly the same distance, so a brighter look meant truly brighter, and she saw that the slower beaters were brighter."
+  - kind: apply
+    q: "Two Cepheids beat at the same rate, but one looks a hundred times fainter. How do their distances compare?"
+    a: "The fainter one is ten times further away."
+    why: "Same beat means the same true brightness, and light thins with the square of the distance."
+  - kind: mistake
+    q: "Does Leavitt’s rule alone give a Cepheid’s distance in light years?"
+    a: "No. It only compares one Cepheid with another, so the distance to a few must be measured another way."
+    why: "Leavitt’s rule gives only how bright one Cepheid really is compared with another, so some distances must be measured directly, for example by parallax."
 ---
 Most stars look the same night after night. Some do not. They grow brighter, fade, and brighten again, over and over. These are called variable stars.
 

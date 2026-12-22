@@ -4,6 +4,14 @@ order: 2
 summary: "Seven planets the size of the Earth circle one small red star, all of them closer in than Mercury is to the Sun."
 scene: "The seven planets on their real orbits round the red star, with Mercury's orbit drawn to the same scale for comparison. How the planets look is a guess."
 view: { target: neighbourhood }
+guess:
+  question: "All seven planets of TRAPPIST-1 would fit inside the orbit of which planet of ours?"
+  options:
+    - { label: "Mercury" }
+    - { label: "Earth" }
+    - { label: "Jupiter" }
+  answer: 0
+  reveal: "Mercury. The outermost is 9 million km from its star, and Mercury is 58 million km from the Sun."
 terms: [exoplanet, red-dwarf, transit, resonance, habitable-zone, tidal-locking, atmosphere]
 needs: [planets-round-other-stars]
 next: [the-kinds-of-planet-out-there]

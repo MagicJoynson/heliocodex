@@ -6,6 +6,19 @@ sources:
   - { label: "Adams and Laughlin, A dying universe: the long-term fate and evolution of astrophysical objects (1997)", url: "https://arxiv.org/abs/astro-ph/9701131" }
   - { label: "Caldwell, Kamionkowski and Weinberg, Phantom energy and cosmic doomsday (2003)", url: "https://arxiv.org/abs/astro-ph/0302506" }
   - { label: "University of California, Santa Cruz, on the DESI results of 19 March 2025", url: "https://news.ucsc.edu/2025/03/desi-dark-energy-evolve/" }
+questions:
+  - kind: recall
+    q: "What is the ending that the measurements so far point to called?"
+    a: "The Big Freeze."
+    why: "Dark energy keeps stretching space, so galaxies move out of reach and stars burn out with none to replace them, leaving a cold, dark, ever emptier universe."
+  - kind: apply
+    q: "A new measurement shows dark energy getting weaker with time. Which ending does that move away from?"
+    a: "The Big Rip, which needs dark energy that grows stronger as space expands."
+    why: "The Big Rip needs dark energy to keep growing until it tears everything apart, so a push that weakens moves away from that ending."
+  - kind: mistake
+    q: "Is the Milky Way certain to collide with Andromeda?"
+    a: "No. The 2025 sums ran the future many times, and the chance is about even over the next 10 billion years."
+    why: "Running the sums many times with the measurement errors included gave different futures, and only about half of them end in a collision."
 ---
 Start with the Sun. It is about 4.6 billion years old and in the middle of its life. When it is 10 or 11 billion years old it will swell into a red giant, then puff its outer layers away and leave a small, dim ember called a white dwarf. This real photograph shows a star like the Sun that has already done it. That is the end of our Solar System's daylight, more than 5 billion years from now. Before then the Sun gets hotter. Work with data from the Gaia spacecraft suggests that it will reach its highest temperature at about 8 billion years of age, and only after that will it cool and grow.
 

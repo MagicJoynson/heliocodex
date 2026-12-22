@@ -8,7 +8,19 @@ sources:
   - { label: "Mei and others, The ACS Virgo Cluster Survey XIII: SBF distance catalog and the 3D structure of the Virgo Cluster (2007)", url: "https://arxiv.org/abs/astro-ph/0702510" }
   - { label: "Binggeli, The Virgo Cluster (NASA/IPAC Extragalactic Database essay)", url: "https://ned.ipac.caltech.edu/level5/ESSAYS/Binggeli/binggeli.html" }
   - { label: "Chandra X-ray Observatory, Perseus Cluster sound waves (2003)", url: "https://chandra.harvard.edu/press/03_releases/press_090903.html" }
-lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "What did Fritz Zwicky find about the Coma Cluster in 1933?"
+    a: "Its galaxies were moving far too fast for the visible mass to hold them."
+    why: "The galaxies moved faster than the gravity of their stars and gas could hold, so either the cluster would scatter or it held far more mass than could be seen."
+  - kind: apply
+    q: "Why are the galaxies in the middle of a cluster mostly yellow ovals?"
+    a: "They are ellipticals with old stars and little gas left to make new ones."
+    why: "Without gas to make new stars, a galaxy’s bright blue stars die off and only the long-lived yellow and red ones are left."
+  - kind: mistake
+    q: "Are the galaxies in a cluster flying apart with the expansion of the universe?"
+    a: "No. Inside a cluster gravity has won, so it holds together and does not expand."
+    why: "Gravity inside a cluster is strong enough to bind its galaxies, while the expansion only stretches the space between clusters, where the pull is too weak to hold anything."
 ---
 | What is in a cluster | How it is seen | How much |
 |---|---|---|

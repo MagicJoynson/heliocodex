@@ -2,6 +2,19 @@
 sources:
   - { label: "NASA, Dark matter and dark energy", url: "https://science.nasa.gov/universe/dark-matter-dark-energy/" }
   - { label: "NASA, Dark energy", url: "https://science.nasa.gov/dark-energy/" }
+questions:
+  - kind: recall
+    q: "What did far-off exploding stars show in 1998?"
+    a: "They were fainter than expected, a sign that the universe is spreading faster and faster."
+    why: "Explosions of this kind reach nearly the same brightness, so a dim one is a far one."
+  - kind: apply
+    q: "Arcs of distorted galaxies appear round a distant cluster, bent more than the cluster’s visible stars can explain. What does that suggest?"
+    a: "The cluster holds much more mass than we can see, which is dark matter."
+    why: "Mass bends light, so the amount of bending shows the total mass."
+  - kind: mistake
+    q: "Do the names dark matter and dark energy tell us what they are?"
+    a: "No. “Dark” here means unknown, and nobody yet knows what either of them is."
+    why: "“Dark” only means we cannot see it, and a label for something unknown tells us nothing about what it is."
 ---
 Here is one of the strangest things science has found. Almost all of the universe is missing.
 

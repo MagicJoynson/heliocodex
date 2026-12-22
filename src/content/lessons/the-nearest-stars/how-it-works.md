@@ -8,7 +8,19 @@ sources:
   - { label: "NASA, Types of stars", url: "https://science.nasa.gov/universe/stars/types/" }
   - { label: "NASA, where the Voyagers are now", url: "https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/" }
   - { label: "NASA, Multiple star systems", url: "https://science.nasa.gov/universe/stars/multiple-star-systems/" }
-lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "How are the distances to nearby stars known?"
+    a: "By parallax, the small shift against the distant stars as the Earth goes round the Sun."
+    why: "The shift gives the distance directly, with no guesswork about the star itself."
+  - kind: apply
+    q: "Sirius is the brightest star in the night sky. Is that mostly because it is powerful or because it is near?"
+    a: "Mostly because it is near."
+    why: "It is 8.6 light years away and gives out about 23 times the Sun’s visible light, while Rigel gives out far more but is much further."
+  - kind: mistake
+    q: "Does the column of visible light give the whole power of a red dwarf?"
+    a: "No. Cool stars also give out infrared, which the column leaves out."
+    why: "A cool star gives out much of its energy as infrared, which the column of visible light does not count, so its true power is higher than the column shows."
 ---
 The space round the Sun is the one part of the galaxy where we can count nearly every star, including the faint ones. That makes it the fairest sample we have of what stars are really like.
 
@@ -19,7 +31,7 @@ The space round the Sun is the one part of the galaxy where we can count nearly 
 | Proxima Centauri | 4.25 light years | About 1/17,000 |
 | Alpha Centauri A (Rigil Kentaurus) | 4.4 | 1.5 |
 | Alpha Centauri B (Toliman) | 4.4 | 0.4 |
-| Barnard's Star | 5.9 | About 1/2,300 |
+| Barnard's Star | 6.0 | About 1/2,300 |
 | Wolf 359 | 7.8 | About 1/50,000 |
 | Lalande 21185 | 8.3 | About 1/180 |
 | Sirius | 8.6 | 23 |

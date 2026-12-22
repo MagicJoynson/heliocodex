@@ -15,7 +15,19 @@ sources:
   - { label: "ESO, Vigorous atmospheric motions in the red supergiant Antares (eso1726)", url: "https://www.eso.org/public/news/eso1726/" }
   - { label: "Ohnaka and others, High spectral resolution imaging of the dynamical atmosphere of Antares (A&A, 2013)", url: "https://arxiv.org/abs/1304.4800" }
   - { label: "ESO, First close-up picture of a star outside our galaxy", url: "https://www.eso.org/public/news/eso2417/" }
-lastChecked: 2026-11-12
+questions:
+  - kind: recall
+    q: "How long will the Sun stay a red giant?"
+    a: "About a billion years."
+    why: "While hydrogen burns in a shell round it, the core shrinks and heats, and the giant stage ends when the core reaches about 100 million degrees and helium ignites."
+  - kind: apply
+    q: "Rigel is a blue supergiant with a surface about twice as hot as the Sun. Is it small and dim like a blue dwarf?"
+    a: "No. It is 74 times as wide and gives out about 120,000 times the Sun’s light."
+    why: "A star’s colour says its temperature, and its width shows how much surface it has to shine with."
+  - kind: mistake
+    q: "Are all supergiants red?"
+    a: "No. Rigel is a blue-white supergiant."
+    why: "Heavy stars can swing between blue and red more than once before the end."
 ---
 **Why swell?** It seems backwards that a star running out of fuel should grow. The key is the centre. When the hydrogen there is gone, nothing holds the centre up, so it shrinks under its own weight and heats. Hydrogen just outside it begins to burn in a thin shell, faster than the centre ever burned. All that extra heat pushes the outer layers out, and as they spread they cool, from white-yellow to orange-red. So a red giant is two things at once: a small, dense, very hot centre, and a vast, thin, cool wrapping.
 
@@ -26,11 +38,11 @@ lastChecked: 2026-11-12
 | Star | Kind | Width, Sun = 1 | In the Sun's place it would reach |
 | --- | --- | --- | --- |
 | Arcturus | Red giant | 26 | A third of the way to Mercury |
-| Aldebaran | Red giant | 45 | Half way to Mercury |
+| Aldebaran | Red giant | 46 | Half way to Mercury |
 | Rigel | Blue supergiant | 74 | Nearly to Mercury |
 | The Sun in 5 billion years | Red giant | more than 200 | About as far as the Earth |
 | Antares | Red supergiant | about 680 | More than twice as far as Mars |
-| Betelgeuse | Red supergiant | about 760 | Into the belt of asteroids beyond Mars |
+| Betelgeuse | Red supergiant | about 760 | Out past the middle of the asteroid belt, two-thirds of the way to Jupiter |
 | WOH G64 | Red supergiant, changing (see below) | 1,540 to about 2,000 | Past Jupiter, three-quarters of the way to Saturn |
 
 <figure class="photo">
@@ -40,7 +52,7 @@ lastChecked: 2026-11-12
 
 **Not all supergiants are red.** Rigel, the blue-white foot of Orion, is a supergiant too. It is 74 times as wide as the Sun, but its surface is at about 12,100 kelvin, twice as hot as the Sun's, and it gives out about 120,000 times the Sun's light, counting every kind, most of it ultraviolet the eye cannot see. In visible light alone it is about 52,000 Suns. It is about 8 million years old. Heavy stars can swing between blue and red more than once before the end.
 
-**How empty?** Betelgeuse has perhaps 14 times the mass of the Sun, spread through a space that would hold about 440 million Suns. On average that makes it about 27,000 times thinner than the air at sea level. Worked out here, taking it as 760 times the Sun's width. A supergiant has been called a red-hot vacuum, and the edge of one is not a surface at all but a slow fading out.
+**How empty?** Betelgeuse has perhaps 16.5 to 19 times the mass of the Sun (Joyce and others, 2020), spread through a space that would hold about 440 million Suns. On average that makes it about 20,000 to 23,000 times thinner than the air at sea level. Worked out here, taking it as 760 times the Sun's width. A supergiant has been called a red-hot vacuum, and the edge of one is not a surface at all but a slow fading out.
 
 **Measuring a star's face.** Every star but the Sun looks like a point, even in most telescopes. On 13 December 1920 Albert Michelson and Francis Pease measured the width of Betelgeuse at Mount Wilson in California, by combining light from two mirrors set about 3 metres apart on the front of the telescope. The modern pictures are made the same way, with whole telescopes tens of metres apart.
 

@@ -13,6 +13,19 @@ sources:
   - { label: "NASA, Pioneer 10", url: "https://science.nasa.gov/mission/pioneer-10/" }
   - { label: "NASA, Pioneer 10 crosses the asteroid belt", url: "https://www.nasa.gov/image-article/pioneer-10-crosses-the-asteroid-belt/" }
   - { label: "Astronomy magazine, How do spacecraft avoid collisions in the asteroid belt? (average gap about 965,600 km, quoting a university planetarium)", url: "https://www.astronomy.com/science/how-do-spacecraft-avoid-collisions-in-the-asteroid-belt/" }
+questions:
+  - kind: recall
+    q: "About how many times further away is the nearest star than Neptune?"
+    a: "Nearly nine thousand times."
+    why: "Neptune is about 30 au from the Sun and the nearest star is about 269,000 au away."
+  - kind: apply
+    q: "Which are more likely to collide: two stars, or two galaxies the size of the Milky Way and Andromeda?"
+    a: "The galaxies."
+    why: "Galaxies are packed far closer for their size than stars are, so they run into each other often, while stars almost never collide."
+  - kind: mistake
+    q: "Is the asteroid belt a crowded field of rocks that spacecraft must dodge?"
+    a: "No. Neighbouring asteroids are about a million km apart."
+    why: "A million km is more than twice the Earth–Moon gap, so the belt is mostly empty space and spacecraft pass through without trouble."
 ---
 No single ruler works for space. Each step outward is so much bigger than the last that the only sensible way to count is in powers of ten, with a new unit every few steps.
 

@@ -16,8 +16,20 @@ sources:
   - { label: "NASA Office of the Chief Health and Medical Officer, Radiation protection technical brief", url: "https://www.nasa.gov/wp-content/uploads/2023/03/radiation-protection-technical-brief-ochmo.pdf" }
   - { label: "NASA/JPL, Mars 2020 Perseverance quick facts", url: "https://www.jpl.nasa.gov/news/press_kits/mars_2020/landing/quick_facts" }
   - { label: "NASA image library, Crescent Earth over the lunar horizon, Artemis II (art002e015231)", url: "https://images.nasa.gov/details/art002e015231" }
-lastChecked: 2026-11-13
 recheck: { what: "The Artemis, Moon base and Chinese landing plans and dates, and whether Starship has been refuelled in orbit", by: 2027-02-13 }
+questions:
+  - kind: recall
+    q: "Which Artemis flight is planned as the first landing since 1972?"
+    a: "Artemis IV."
+    why: "Artemis III was changed to a test in orbit round the Earth."
+  - kind: apply
+    q: "A rocket stage must reach the escape velocity of the Moon, 2.38 km/s, against 11.2 for the Earth. Why does that make Moon-made fuel valuable?"
+    a: "Leaving the Moon needs far less energy, so fuel made there takes a ship much further."
+    why: "The energy needed grows with the square of the speed."
+  - kind: mistake
+    q: "Is the Moon’s ice a frozen lake that can be scooped up?"
+    a: "No. It is mixed into the soil, a few per cent by weight, and getting it out means digging, heating and cleaning."
+    why: "Ice mixed through the soil is spread thin, a few per cent by weight, so the soil has to be dug and heated to free the water."
 ---
 **The plan, as it stood on 13 November 2026.** Every date after today is a target, not a promise.
 

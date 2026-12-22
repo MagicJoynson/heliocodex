@@ -8,6 +8,19 @@ sources:
   - { label: "NASA Imagine the Universe, Cosmic rays", url: "https://imagine.gsfc.nasa.gov/science/toolbox/cosmic_rays1.html" }
   - { label: "Bird and others 1995, Detection of a cosmic ray with measured energy well beyond the expected cutoff", url: "https://arxiv.org/abs/astro-ph/9410067" }
   - { label: "Abbott et al. 2017, The Astrophysical Journal Letters 848, L12", url: "https://doi.org/10.3847/2041-8213/aa91c9" }
+questions:
+  - kind: recall
+    q: "What are the three other messengers besides light?"
+    a: "Neutrinos, cosmic rays and ripples in space."
+    why: "Light is blocked or bent by matter, while neutrinos pass through almost everything and gravitational waves shake space itself, so these tell of events light hides."
+  - kind: apply
+    q: "A neutrino and a cosmic ray are both made in the same distant place. Which is more likely to point back to it?"
+    a: "The neutrino."
+    why: "Neutrinos have no electric charge so magnetic fields do not bend them, while cosmic rays are charged and get bent until they can no longer be traced."
+  - kind: mistake
+    q: "If neutrinos go through rock as if it were not there, do they stop passing through you at night?"
+    a: "No. They keep passing through you, coming up through the ground."
+    why: "Tens of billions pass through every square centimetre each second, by night as well as by day."
 ---
 This building stands on the ice at the South Pole, and the telescope it belongs to is underneath it. It does not collect light from the sky. It waits for particles called neutrinos that have come up through the whole Earth. Light is still how nearly everything about space is learnt, but three other messengers now arrive as well.
 

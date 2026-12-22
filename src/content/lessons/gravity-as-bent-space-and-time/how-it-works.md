@@ -5,7 +5,19 @@ sources:
   - { label: "NIST, Pair of aluminium atomic clocks reveal Einstein’s relativity at a personal scale (2010)", url: "https://www.nist.gov/news-events/news/2010/09/nist-pair-aluminum-atomic-clocks-reveal-einsteins-relativity-personal-scale" }
   - { label: "Richard Pogge, Ohio State University, Real-world relativity: the GPS navigation system", url: "https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps.html" }
   - { label: "ESO, First image of a black hole (2019). Picture: EHT Collaboration, CC BY 4.0", url: "https://www.eso.org/public/news/eso1907/" }
-lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "In 1919, how did the shift in starlight near the Sun compare with what Newton’s gravity gives?"
+    a: "About twice as much."
+    why: "Newton’s gravity gives half the bend and Einstein’s gives twice that, and the stars in 1919 were shifted by about the larger amount."
+  - kind: apply
+    q: "Engineers plan a probe to Mars using Newton’s law of gravity. Will it arrive on target?"
+    a: "Yes. For slow things and weak gravity the answers are almost exactly Einstein’s."
+    why: "The corrections matter only where gravity is strong or the precision extreme, as with Mercury’s orbit and satellite clocks."
+  - kind: mistake
+    q: "Does the rubber sheet with a dip in it show gravity completely?"
+    a: "No. It shows bent space but leaves out bent time."
+    why: "It also needs gravity underneath the sheet to make the ball roll, so it is only a sketch."
 ---
 **Two theories.** Special relativity, of 1905, is about things moving at steady speeds, and leaves gravity out. General relativity, finished in 1915, brings gravity in. For slow things and weak gravity it gives almost exactly the same answers as Newton, which is why Newton's law is still used to fly spacecraft. The two differ where gravity is strong, where speeds are very high, or where the measuring is very fine.
 

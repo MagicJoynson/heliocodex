@@ -3,6 +3,19 @@ sources:
   - { label: "NASA, Solar System facts", url: "https://science.nasa.gov/solar-system/solar-system-facts/" }
   - { label: "ESO, ALMA image of the disc around HL Tauri", url: "https://www.eso.org/public/news/eso1436/" }
   - { label: "Connelly et al., The Absolute Chronology and Thermal Processing of Solids in the Solar Protoplanetary Disk (Science, 2012)", url: "https://pubmed.ncbi.nlm.nih.gov/23118187/" }
+questions:
+  - kind: recall
+    q: "Why do all the planets go round the Sun the same way, in nearly the same flat plane?"
+    a: "They are what is left of the flat disc that formed round the young Sun."
+    why: "The cloud was slowly turning, so what could not fall straight in spread into a disc."
+  - kind: apply
+    q: "Another star has a planet going round it the opposite way to the rest. Does the disc story say that is likely?"
+    a: "No. Planets made in one disc should go the same way, so it would need another explanation."
+    why: "A body captured in passing would go in any direction, while bodies made in the disc share its spin."
+  - kind: mistake
+    q: "Were the planets thrown out of the Sun?"
+    a: "No. They formed beside it from the same cloud at the same time."
+    why: "The planets were made from the leftover dust in the disc round the young Sun, not from the Sun itself, which kept nearly all the material."
 ---
 The Sun and its planets were all made together, about 4.6 billion years ago, from one cloud of gas and dust.
 

@@ -4,6 +4,19 @@ sources:
   - { label: "NASA, Pluto facts", url: "https://science.nasa.gov/dwarf-planets/pluto/facts/" }
   - { label: "NASA, Ceres facts", url: "https://science.nasa.gov/dwarf-planets/ceres/facts/" }
   - { label: "International Astronomical Union, result of the 2006 General Assembly votes", url: "https://iauarchive.eso.org/news/pressreleases/detail/iau0603/" }
+questions:
+  - kind: recall
+    q: "Which new discovery in January 2005 forced astronomers to decide what a planet is?"
+    a: "Eris, a body very nearly Pluto’s size."
+    why: "If Pluto was a planet then so was Eris, and so, before long, would dozens more."
+  - kind: apply
+    q: "A round body orbits the Sun but shares its orbit with many similar bodies. Planet or dwarf planet?"
+    a: "A dwarf planet."
+    why: "It passes the first two tests, going round the Sun and being round, but fails the third, clearing its path."
+  - kind: mistake
+    q: "Did Pluto change in 2006, which is why it stopped being a planet?"
+    a: "No. What changed was the meaning of the word."
+    why: "Pluto had not changed at all, and astronomers took a vote on what a planet is."
 ---
 For 76 years the Solar System had nine planets. The ninth was Pluto, found in 1930. Then in 2006 astronomers took a vote, and there were eight. Pluto had not changed at all. What changed was the meaning of a word.
 
@@ -23,6 +36,6 @@ The IAU has so far recognised five dwarf planets. In order of distance from the 
 
 Pluto is only about 2,380 kilometres wide, roughly half the width of the United States, and it is orbited by five known moons. The largest, Charon, is about half Pluto's size, the largest moon in the Solar System compared with the planet it orbits, so that the two are sometimes called a double planet. Pluto was named by an 11-year-old girl, Venetia Burney of Oxford, in 1930.
 
-Ceres, the only dwarf planet in the inner Solar System, is the largest object in the asteroid belt and holds a quarter of the belt's mass. Pluto is still 14 times more massive. Ceres was the first dwarf planet visited by a spacecraft, NASA's Dawn, which arrived in 2015.
+Ceres, the only dwarf planet in the inner Solar System, is the largest object in the asteroid belt and holds about a third of the belt’s mass. Pluto is still 14 times more massive. Ceres was the first dwarf planet visited by a spacecraft, NASA's Dawn, which arrived in 2015.
 
-Haumea gives a sense of how strange these worlds can be. It lies in the Kuiper belt, about 1,740 kilometres across at its equator, roughly a seventh of the width of the Earth. Two teams claim the credit for finding it, citing observations made in 2003 and 2004.
+Haumea gives a sense of how strange these worlds can be. It lies in the Kuiper belt, about 2,300 kilometres long at its longest, roughly a fifth of the width of the Earth. Two teams claim the credit for finding it, citing observations made in 2003 and 2004.

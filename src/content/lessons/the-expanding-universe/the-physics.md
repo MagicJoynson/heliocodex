@@ -5,8 +5,20 @@ sources:
   - { label: "Freedman and others (CCHP), Status report on the Chicago-Carnegie Hubble Program: measurement of the Hubble constant using the Hubble and James Webb space telescopes (Astrophysical Journal, 2025)", url: "https://arxiv.org/abs/2408.06153" }
   - { label: "H0 Distance Network, The Local Distance Network: a community consensus report on the measurement of the Hubble constant at 1% precision (Astronomy and Astrophysics, 2026)", url: "https://doi.org/10.1051/0004-6361/202557993" }
   - { label: "NIST, fundamental physical constants (G, the proton's mass)", url: "https://physics.nist.gov/cuu/Constants/" }
-lastChecked: 2026-11-13
 recheck: { what: "Whether the gap between the Hubble constant from the oldest light and from the distance ladder has closed or been explained", by: 2027-11-13 }
+questions:
+  - kind: recall
+    q: "What does the Hubble time 1/H0 give for H0 = 67.4?"
+    a: "About 14.5 billion years."
+    why: "It is the time the galaxies would have taken to reach their present places at their present speeds."
+  - kind: apply
+    q: "A flat universe holds only matter and has a Hubble time of 14 billion years. How old is it?"
+    a: "About 9.3 billion years, two thirds of the Hubble time."
+    why: "That is less than the real age because dark energy has sped up the expansion."
+  - kind: mistake
+    q: "Does Newton’s version of the Friedmann equation tell us what k means for the shape of space?"
+    a: "No. It gets the equation right but cannot tell what k means, which needs Einstein’s theory."
+    why: "The Newton version treats galaxies as moving through space under gravity and has no way to say what k means for the shape of space itself, which needs Einstein’s space-time."
 ---
 This level derives the equation that governs the expansion of the whole universe, using nothing more than Newton's gravity and a ball of galaxies. It then puts in the measurements of the Planck spacecraft, and ends with the question cosmology has not yet settled: how fast the universe is expanding now. The sums are done here unless a source is named.
 

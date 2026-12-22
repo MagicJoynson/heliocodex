@@ -13,7 +13,19 @@ sources:
   - { label: "Benisty et al., A Circumplanetary Disk Around PDS70c (ApJL, 2021)", url: "https://arxiv.org/abs/2108.07123" }
   - { label: "Raymond and Morbidelli, Planet formation: key mechanisms and global models", url: "https://arxiv.org/abs/2002.05756" }
   - { label: "NIST, How Do You Know the Age of Fossils and Other Old Things?", url: "https://www.nist.gov/node/1875781" }
-lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "Why are the inner planets small and rocky?"
+    a: "Near the Sun only rock and metal were solid, and there is not much of either."
+    why: "Beyond the frost line water froze too, so the outer planets had several times more solid stuff to build with."
+  - kind: apply
+    q: "A telescope finds a young star with a ringed disc and dark gaps. What might be making the gaps?"
+    a: "Forming planets sweeping their lanes clear."
+    why: "The HL Tauri disc shows the same rings and gaps, and a planet has been photographed inside the gap of PDS 70."
+  - kind: mistake
+    q: "Was the disc that made the planets mostly dust?"
+    a: "No. It was about 99 per cent gas."
+    why: "The dust was the small part that could stick together to build the planets."
 ---
 Nobody saw it happen. The account below is pieced together from three kinds of evidence: the pattern of the Solar System today, the ages and make-up of meteorites, and discs that telescopes can see around young stars now. The outline is well supported. Several of the steps are still being worked out, and the lesson says where.
 
@@ -40,6 +52,11 @@ A flat, spinning disc explains all four.
 The step from pebbles to planetesimals is the hard one. Pebbles tend to bounce or shatter, not stick, and they should spiral into the Sun before they grow. Current thinking is that they gather in dense swarms that collapse all at once.
 
 **Why two kinds.** Near the Sun the disc was hot, and only rock and metal were solid. Those make up a small share of the material, so the inner planets stayed small. Beyond the frost line, between where Mars and Jupiter are now, water froze as well, and there was several times more solid stuff to build with. Out there, cores grew to about ten times the mass of the Earth while the gas was still around. A core that heavy pulls in hydrogen and helium without limit. Jupiter and Saturn are the result. Uranus and Neptune grew more slowly and caught less gas before it was gone.
+
+<figure class="photo">
+  <img src="/img/learn/charts/frost-line.svg" alt="A flat disc seen edge on, with the young Sun at the left and a vertical dashed line labelled frost line. Left of the line, four small dots for small rocky planets. Right of the line, four larger dots for giant planets." width="800" height="500" loading="lazy" />
+  <figcaption><b>A diagram.</b> The young disc seen edge on. Inside the frost line only rock and metal were solid. Beyond it water froze as well, so there was more to build with. Not to scale.</figcaption>
+</figure>
 
 **The last big collision.** The Earth's final major impact, with a body at least as big as Mars, is thought to have thrown off the material that became the Moon, about 4.5 billion years ago.
 

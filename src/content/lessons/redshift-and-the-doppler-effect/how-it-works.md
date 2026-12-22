@@ -10,7 +10,7 @@ sources:
   - { label: "OpenStax, Astronomy 2e, 18.2 Measuring Stellar Masses", url: "https://openstax.org/books/astronomy-2e/pages/18-2-measuring-stellar-masses" }
   - { label: "OpenStax, Astronomy 2e, 26.3 Properties of Galaxies", url: "https://openstax.org/books/astronomy-2e/pages/26-3-properties-of-galaxies" }
   - { label: "Physics Today, The fall and rise of the Doppler effect", url: "https://physicstoday.aip.org/features/the-fall-and-rise-of-the-doppler-effect" }
-  - { label: "Way, Origins of the Expanding Universe: V. M. Slipher and the discovery of the expansion (arXiv:1212.5499)", url: "https://arxiv.org/abs/1212.5499" }
+  - { label: "O’Raifeartaigh, The contribution of VM Slipher to the discovery of the expanding universe (arXiv:1212.5499)", url: "https://arxiv.org/abs/1212.5499" }
   - { label: "Hubble, A relation between distance and radial velocity among extra-galactic nebulae (PNAS 15, 1929; archive.org copy)", url: "https://archive.org/stream/hubble736874/A%20relation%20between%20distance%20and%20radial%20velocity%20among%20extra-galactic%20nebulae%20by%20Edwin%20Hubble_djvu.txt" }
   - { label: "National Academy of Sciences, Biographical Memoir of Vesto Melvin Slipher", url: "https://www.nasonline.org/wp-content/uploads/2024/10/Slipher-Vesto.pdf" }
   - { label: "Carniani et al., Spectroscopic confirmation of two luminous galaxies at z~14 (arXiv:2405.18485)", url: "https://arxiv.org/abs/2405.18485" }
@@ -21,7 +21,19 @@ sources:
   - { label: "Will, The confrontation between general relativity and experiment (Living Reviews in Relativity, arXiv:gr-qc/0103036)", url: "https://arxiv.org/abs/gr-qc/0103036" }
   - { label: "Okun, Selivanov and Telegdi, On the interpretation of the redshift in a static gravitational field (Am. J. Phys. 68, 115; arXiv:physics/9907017)", url: "https://arxiv.org/abs/physics/9907017" }
   - { label: "Pound and Rebka, Apparent weight of photons (Physical Review Letters 4, 337, 1960)", url: "https://doi.org/10.1103/PhysRevLett.4.337" }
-lastChecked: 2026-11-12
+questions:
+  - kind: recall
+    q: "What was Doppler’s mistake about star colours?"
+    a: "He thought stars looked red or blue because of how they were moving."
+    why: "Stars move far too slowly for that, and their colours come from their temperatures."
+  - kind: apply
+    q: "A catalogue lists a galaxy at z = 14 with a speed of 14 times the speed of light. Is it really moving that fast through space?"
+    a: "No. Redshift at that size measures the stretching of space, not a speed through it."
+    why: "Light from a very distant galaxy is stretched by the growth of the space it crosses, and a stretch can be very large without anything moving through space that fast."
+  - kind: mistake
+    q: "Is a z of 2 a stretch of two times, so the waves are twice as long?"
+    a: "No. The stretch is 1 plus z, so a z of 2 means every wave is three times as long."
+    why: "The z is the extra stretch beyond the original length, so the full stretch is 1 plus z."
 ---
 **Trumpets on a train.** Doppler was a mathematician working in Prague, and he had no proof. It came from the Netherlands in 1845, from a young scientist called Christophorus Buys Ballot. He put trumpeters on an open railway wagon on the line out of Utrecht and had them hold one steady note while the engine pulled them past listeners standing by the track. A first try in February was ruined by hail and snow. In June it worked: the note was heard about half a tone higher as the train came on and about half a tone lower as it went away, according to an account in *Physics Today*.
 

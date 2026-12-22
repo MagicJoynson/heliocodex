@@ -5,7 +5,19 @@ sources:
   - { label: "IAU 2015 Resolution B3, nominal values for the Sun (radius, power, surface temperature)", url: "https://arxiv.org/abs/1510.07674" }
   - { label: "NASA NSSDC Earth fact sheet (sunlight at the Earth's distance)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
   - { label: "Bond and others, The Sirius system and its astrophysical puzzles (Astrophysical Journal, 2017): Sirius A's radius and power", url: "https://arxiv.org/abs/1703.10625" }
-lastChecked: 2026-11-13
+questions:
+  - kind: recall
+    q: "If a star’s temperature doubles, how much more power does each square metre give out?"
+    a: "16 times as much."
+    why: "This is the Stefan-Boltzmann law, power going as the fourth power of the temperature."
+  - kind: apply
+    q: "A star’s light peaks at 1,000 nm. About what is its surface temperature?"
+    a: "About 2,900 K, as cool as a red dwarf."
+    why: "The peak wavelength is 2.898 million nm kelvins divided by the temperature, so the temperature is that divided by 1,000."
+  - kind: mistake
+    q: "Does the peak condition x = 5(1 − e⁻ˣ) have a neat closed answer?"
+    a: "No. It is solved by trying a number and repeating, and it settles at 4.965."
+    why: "Start at 5 and put the result back into the right side, and it converges in a few steps."
 ---
 The level before used two rules: the peak of a star's light moves with temperature, and each square metre of a hot surface gives out power that rises steeply with temperature. This level gets both rules, with their numbers, from one formula, and then tests the formula against the most accurate measurement of sunlight yet made. The sums are done here unless a source is named.
 

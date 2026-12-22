@@ -4,6 +4,14 @@ order: 1
 summary: "An orbit is a fall that never reaches the ground. Newton's cannonball shows how."
 scene: "A cannon on a mountain firing faster each time, until the ball comes all the way round."
 view: { target: earth, distanceKm: 20000 }
+guess:
+  question: "How long does the International Space Station take to go once round the Earth?"
+  options:
+    - { label: "About 9 minutes" }
+    - { label: "About 9 hours" }
+    - { label: "About 90 minutes" }
+  answer: 2
+  reveal: "About 90 minutes. Its crew see the Sun rise and set about sixteen times in every day."
 terms: [orbit, gravity, free-fall, orbital-velocity, escape-velocity]
 next: [keplers-laws]
 asks: ["what is an orbit", "why do planets orbit the sun", "why does the moon not fall"]

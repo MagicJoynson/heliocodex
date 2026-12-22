@@ -4,6 +4,19 @@ sources:
   - { label: "ESO, Stars circle over the Residencia at Cerro Paranal", url: "https://www.eso.org/public/images/potw1313a/" }
   - { label: "Sky & Telescope, Meet Kochab, a guardian of the pole", url: "https://skyandtelescope.org/astronomy-news/meet-kochab-guardian-pole/" }
   - { label: "Polaris: the mathematics of navigation and the shape of the Earth (arXiv 2206.07491)", url: "https://arxiv.org/abs/2206.07491" }
+questions:
+  - kind: recall
+    q: "In which direction does the Earth spin?"
+    a: "From west to east."
+    why: "It carries us with it, so the Sun, Moon and stars seem to go the other way, rising in the east and setting in the west."
+  - kind: apply
+    q: "A sailor measures the pole star 40 degrees above the horizon. What is the ship’s latitude?"
+    a: "About 40 degrees north."
+    why: "The pole star’s height in degrees is the same as your latitude, which is how sailors found their way by it for centuries."
+  - kind: mistake
+    q: "Are the stars fixed to a real hollow sphere around the Earth?"
+    a: "No. The Earth turns, and the stars are too far off for us to see them move."
+    why: "The stars are all so far off that they seem equally distant, so they look as if on a sphere, and a sphere is still a handy way to say where to look."
 ---
 Go out on a clear night, pick a star near a rooftop or a tree, and look again an hour later. It will have moved. All the stars will have moved together, keeping their patterns. The whole sky turns, slowly, all night long.
 

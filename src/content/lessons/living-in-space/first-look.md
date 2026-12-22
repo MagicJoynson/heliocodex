@@ -8,6 +8,19 @@ sources:
   - { label: "NASA History, Mir Space Station (SP-4225)", url: "https://www.nasa.gov/history/SP-4225/mir/mir.htm" }
   - { label: "NASA, Mir Mission Chronicle (NASA/TP-98-207890), Mir 17", url: "https://www.nasa.gov/wp-content/uploads/static/history/SP-4225/documentation/mmc/mirmc-mir17.pdf" }
   - { label: "NASA, President Trump Welcomes Home Record-breaking NASA Astronaut Peggy Whitson", url: "https://www.nasa.gov/news-release/president-trump-welcomes-home-record-breaking-nasa-astronaut-peggy-whitson/" }
+questions:
+  - kind: recall
+    q: "About how often does the space station go round the Earth?"
+    a: "Once every 90 minutes."
+    why: "To stay up, the station must travel about 28,000 km/h, which takes it round the Earth once in about 90 minutes and gives 16 sunrises a day."
+  - kind: apply
+    q: "An astronaut drops a pencil inside the station. What happens to it?"
+    a: "It floats beside them, since the pencil and the station fall together."
+    why: "Everything inside falls at the same rate round the Earth, so nothing presses on the floor."
+  - kind: mistake
+    q: "Is living with no weight good for the body?"
+    a: "No. Bones lose 1 to 1.5 per cent of their mineral each month and muscles shrink, so astronauts exercise every day."
+    why: "With no gravity to work against, bones and muscles are hardly used, so they weaken."
 ---
 About 400 km above your head there is a house. It is 109 metres from end to end, about the length of a football pitch, and it weighs about 420 tonnes. It was carried up in pieces and bolted together in orbit. Seven people usually live in it. Since November 2000 there has not been one moment when it was empty, so for more than 25 years some of the human race has always been off the planet. It is the International Space Station.
 

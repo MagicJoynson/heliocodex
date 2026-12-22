@@ -9,7 +9,19 @@ sources:
   - { label: "ESO, Facts about the ELT", url: "https://elt.eso.org/about/facts/" }
   - { label: "ESO, Astronomers Capture First Image of a Black Hole (eso1907)", url: "https://www.eso.org/public/news/eso1907/" }
   - { label: "Event Horizon Telescope Collaboration, First M87 Event Horizon Telescope Results. I. The Shadow of the Supermassive Black Hole", url: "https://arxiv.org/abs/1906.11238" }
-lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "Why has every large telescope since 1668 used a mirror, not a lens?"
+    a: "A mirror can be supported from behind, so it can be made far bigger."
+    why: "A lens can only be held round its edge and sags under its own weight."
+  - kind: apply
+    q: "A radio telescope is to see as much detail as an optical one. Does it need to be smaller or wider?"
+    a: "Far wider."
+    why: "Radio waves are much longer than light waves, so the same detail needs a vastly wider dish."
+  - kind: mistake
+    q: "Are space telescopes always better than ground ones?"
+    a: "No. For faint light and for spectra, the giant ground telescopes are ahead."
+    why: "A space telescope must be small enough to launch, while one on the ground can have a far bigger mirror."
 ---
 **Two jobs.** A telescope does two things, and both depend on the width of its main lens or mirror, called its aperture.
 

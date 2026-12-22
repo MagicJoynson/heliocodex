@@ -4,6 +4,14 @@ order: 3
 summary: "The Sun has weather: dark spots, sudden flares and vast eruptions that follow an eleven-year rhythm and can reach the Earth."
 scene: "Drawings from the lesson's own figures: a big sunspot group beside the Earth to scale, how much cooler a spot is than its surroundings, the dates of the lesson on one line from 1600, and a race from the Sun to the Earth for a flare's light and two storm clouds."
 view: { target: sun, distanceKm: 4000000, highlight: [sunspots, magnetic-field] }
+guess:
+  question: "A flare and a storm cloud of gas leave the Sun at the same moment. Which reaches the Earth first?"
+  options:
+    - { label: "The cloud of gas" }
+    - { label: "The flash of light" }
+    - { label: "They arrive together" }
+  answer: 1
+  reveal: "The flash of light, in 8 minutes. The cloud of gas is slower and takes one to three days."
 terms: [sunspot, solar-cycle, magnetic-field, solar-flare, coronal-mass-ejection, corona, aurora, magnetosphere]
 needs: [what-the-sun-is]
 next: [the-suns-reach]

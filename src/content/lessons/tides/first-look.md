@@ -4,6 +4,19 @@ sources:
   - { label: "NASA, Io", url: "https://science.nasa.gov/jupiter/jupiter-moons/io/" }
   - { label: "NOAA, Do the Great Lakes have tides?", url: "https://oceanservice.noaa.gov/facts/gltides.html" }
   - { label: "NASA NSSDC Moon fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
+questions:
+  - kind: recall
+    q: "Why are there two high tides a day and not one?"
+    a: "The Earth spins under two bulges of water, one facing the Moon and one on the far side."
+    why: "The Moon pulls the near water hardest and the far water least, so the sea is stretched both ways."
+  - kind: apply
+    q: "Would a large pond have noticeable tides?"
+    a: "No. A tide needs an ocean thousands of kilometres across."
+    why: "A tide needs the Moon’s pull to differ from one side of the water to the other, and even the Great Lakes have a tide under 5 cm."
+  - kind: mistake
+    q: "Does the Moon lift the sea straight up?"
+    a: "No. It draws water sideways towards the two bulges."
+    why: "Its stretching pull is feeble, about a nine-millionth of a person’s weight, but across a whole ocean it can move the water."
 ---
 The Moon's gravity pulls on the whole Earth, but not evenly. The side of the Earth facing the Moon is nearer to it and is pulled a little harder. The far side is further off and is pulled a little less.
 

@@ -9,7 +9,19 @@ sources:
   - { label: "Joyce and others, Standing on the shoulders of giants: new mass and distance estimates for Betelgeuse (2020)", url: "https://arxiv.org/abs/2006.09837" }
   - { label: "University of St Andrews, MacTutor, Annie Jump Cannon", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Cannon/" }
   - { label: "Science History Institute, Cecilia Payne-Gaposchkin", url: "https://www.sciencehistory.org/education/scientific-biographies/cecilia-payne-gaposchkin/" }
-lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "Why is the Sun’s light white, not green, when it peaks in the green?"
+    a: "The peak is broad, so the star also gives out plenty of red and blue."
+    why: "The eye reads the whole mixture as white."
+  - kind: apply
+    q: "Two stars look equally bright, but one is three times further away. Which gives out more light, and by how much?"
+    a: "The further one, nine times as much."
+    why: "Light thins out with the square of the distance, so three times further means 3 × 3 times the output to look the same."
+  - kind: mistake
+    q: "Do letters O, B, A, F, G, K, M run in alphabetical order of temperature?"
+    a: "No. The order is an accident of history."
+    why: "The classes were first lettered by the strength of one set of lines, then shuffled into order of temperature."
 ---
 **Colour is temperature.** Anything hot and dense glows, and the hotter it is the bluer its light. So the colour of a star gives the temperature of its surface, with no need to go there. Temperatures here are in kelvin: the same size of degree as Celsius, counted from absolute zero.
 

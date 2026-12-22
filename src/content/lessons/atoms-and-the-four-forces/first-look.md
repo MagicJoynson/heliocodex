@@ -13,6 +13,19 @@ sources:
   - { label: "CERN, The Standard Model", url: "https://home.cern/science/physics/standard-model" }
   - { label: "NASA, Sun Facts", url: "https://science.nasa.gov/sun/facts/" }
   - { label: "Wikimedia Commons, Atomic resolution Au(100), by Erwin Rossen", url: "https://commons.wikimedia.org/wiki/File:Atomic_resolution_Au100.JPG" }
+questions:
+  - kind: recall
+    q: "What decides which kind of atom it is?"
+    a: "The number of protons in its nucleus."
+    why: "Chemistry follows the electric charge of the nucleus, and the number of protons sets that charge, so each number of protons is a different element."
+  - kind: apply
+    q: "An atom loses an electron but keeps all its protons. Is it still the same element?"
+    a: "Yes. The number of protons decides the kind, not the number of electrons."
+    why: "The protons in the nucleus name the element, and the electrons are far out and much lighter."
+  - kind: mistake
+    q: "Is an atom solid all the way through?"
+    a: "No. Almost all its mass is in a tiny nucleus, and the electrons are far out round it."
+    why: "The nucleus is tiny but holds nearly all the mass, so the rest of the atom is mostly empty space."
 ---
 Everything you can touch is made of atoms: your hand, the air, the sea, the Moon. They are far too small to see. A typical atom is about a ten-millionth of a millimetre across, and a single hair is about a million atoms wide. But they are real, and this is a picture of some. It shows the surface of a piece of gold, and each small bump is one atom. No light could show this. The picture was made by a microscope that feels its way across a surface with a needle one atom wide at the tip.
 

@@ -4,7 +4,19 @@ sources:
   - { label: "ESA, Planck and the cosmic microwave background", url: "https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_and_the_cosmic_microwave_background" }
   - { label: "Smithsonian National Museum of Natural History, Homo sapiens", url: "https://humanorigins.si.edu/evidence/human-fossils/species/homo-sapiens" }
   - { label: "Renne and others 2013, Time scales of critical events around the Cretaceous-Paleogene boundary", url: "https://doi.org/10.1126/science.1230492" }
-lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "How many years of real time is one day on the calendar?"
+    a: "About 37.8 million years."
+    why: "One year holds 13.8 billion years."
+  - kind: apply
+    q: "A fossil is 1 billion years old. About how long before the end of the calendar year does that fall?"
+    a: "About 26 days before the end."
+    why: "One day stands for 37.8 million years, and 1 billion divided by 37.8 million is about 26."
+  - kind: mistake
+    q: "Are the early dates on the calendar exact?"
+    a: "No. About 200 million years for the first stars could be out by tens of millions, which is a day or more."
+    why: "Dates that far back come from models and a few measurements, so the first stars at about 200 million years could be out by tens of millions."
 ---
 **The scale.** All the calendar dates in this lesson were worked out here, by dividing 13.8 billion years into 365 days.
 

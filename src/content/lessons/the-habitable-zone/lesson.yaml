@@ -4,6 +4,14 @@ order: 5
 summary: "The band round a star where a planet could keep liquid water on its surface. A useful first guide, though our Solar System shows how much it leaves out."
 scene: "The Sun's habitable zone drawn to scale with the orbits of Venus, the Earth and Mars, real photographs of all three, the far smaller zone of a red dwarf, and a moon with liquid water well outside any zone."
 view: { target: sun }
+guess:
+  question: "Venus lies well inside the inner edge of the Sun’s habitable zone. About how hot is its surface?"
+  options:
+    - { label: "About 15 °C" }
+    - { label: "About −59 °C" }
+    - { label: "About 464 °C" }
+  answer: 2
+  reveal: "About 464 °C, hot enough to melt lead, under very thick air."
 terms: [habitable-zone, greenhouse-effect, atmosphere, astronomical-unit, red-dwarf, tidal-heating, subsurface-ocean, exoplanet]
 needs: [air-and-the-greenhouse, planets-round-other-stars]
 next: [trappist-1, ocean-moons, are-we-alone]

@@ -8,7 +8,19 @@ sources:
   - { label: "NASA History, Mir Space Station (SP-4225)", url: "https://www.nasa.gov/history/SP-4225/mir/mir.htm" }
   - { label: "NASA, Mir Mission Chronicle (NASA/TP-98-207890), Mir 17", url: "https://www.nasa.gov/wp-content/uploads/static/history/SP-4225/documentation/mmc/mirmc-mir17.pdf" }
   - { label: "NASA, President Trump Welcomes Home Record-breaking NASA Astronaut Peggy Whitson", url: "https://www.nasa.gov/news-release/president-trump-welcomes-home-record-breaking-nasa-astronaut-peggy-whitson/" }
-lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "How much water per person does the station’s recovery system save?"
+    a: "It cuts the need by 65 per cent, to about a third of a gallon a day."
+    why: "The system catches water from sweat, breath and urine and cleans it for drinking, so much less has to be sent up from the Earth."
+  - kind: apply
+    q: "A crew member sees a sunrise from the station. About how long until the next one?"
+    a: "About 90 minutes."
+    why: "The station crosses from night to day once on every lap of about 90 minutes, so a sunrise comes round that often."
+  - kind: mistake
+    q: "Is the station floating because it is too far from the Earth to feel gravity?"
+    a: "No. At about 6,771 km from the Earth’s centre it is only 6 per cent further than the ground, and gravity is still strong."
+    why: "Gravity there is still about 89 per cent as strong as on the ground, and the station feels weightless because it and everything in it fall round the Earth together."
 ---
 **The station in numbers.** These are NASA's own figures.
 

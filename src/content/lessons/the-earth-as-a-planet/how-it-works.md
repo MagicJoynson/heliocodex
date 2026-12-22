@@ -4,7 +4,19 @@ sources:
   - { label: "NASA, Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
   - { label: "NASA, View of the Earth seen by the Apollo 17 crew (AS17-148-22727)", url: "https://images.nasa.gov/details/as17-148-22727" }
   - { label: "NASA, The aurora australis arcs above the Indian Ocean (iss073e0247726)", url: "https://images.nasa.gov/details/iss073e0247726" }
-lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "Where does the Earth’s magnetic field come from?"
+    a: "The liquid metal of the outer core, kept stirring by the planet’s heat and spin."
+    why: "Moving liquid metal carries electric currents and currents make a magnetic field, which the planet’s heat and spin keep stirring."
+  - kind: apply
+    q: "Why did the heavy metals end up at the Earth’s centre?"
+    a: "The young Earth was molten, so heavy metals sank and lighter rock floated to the top."
+    why: "In a molten planet the densest material sinks and the lightest floats, so the iron sank to the centre and the lightest rock rose to the top."
+  - kind: mistake
+    q: "Is Venus, almost the Earth’s twin in size, also like it in having seas and moving plates?"
+    a: "No. Neither Venus nor Mars has seas or moving plates."
+    why: "Venus is too hot for liquid water and Mars is too cold and thin-aired, so seas cannot lie on either, however alike Venus is in size."
 ---
 | | The Earth |
 |---|---|

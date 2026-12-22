@@ -2,6 +2,19 @@
 sources:
   - { label: "NASA, Galaxies", url: "https://science.nasa.gov/universe/galaxies/" }
   - { label: "NASA, Types of galaxy", url: "https://science.nasa.gov/universe/galaxies/types/" }
+questions:
+  - kind: recall
+    q: "What are the three main shapes of galaxy?"
+    a: "Spirals, ellipticals and irregulars."
+    why: "A galaxy’s shape tracks how its stars move and how old they are, so sorting by shape also sorts by history."
+  - kind: apply
+    q: "A smooth, egg-shaped galaxy has almost no gas or dust. What can you say about its stars?"
+    a: "They are mostly old, since there is little left to make new ones."
+    why: "New stars form from gas and dust, so a galaxy with almost none left has stopped making them, and its stars grow older and redder."
+  - kind: mistake
+    q: "Are galaxies spread evenly through space, like dust in a sunbeam?"
+    a: "No. They gather in groups and clusters, joined into threads round huge empty spaces."
+    why: "Gravity pulls galaxies towards each other, so they gather into groups and threads and leave huge voids between them."
 ---
 A galaxy is an island of stars. Ours, the Milky Way, has a few hundred billion. Between galaxies there is almost nothing at all.
 

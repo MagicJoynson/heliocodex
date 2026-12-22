@@ -4,7 +4,19 @@ sources:
   - { label: "NASA Imagine the Universe, active galaxies", url: "https://imagine.gsfc.nasa.gov/science/objects/active_galaxies1.html" }
   - { label: "NASA 2024, Hubble takes the closest-ever look at a quasar", url: "https://science.nasa.gov/missions/hubble/nasas-hubble-takes-the-closest-ever-look-at-a-quasar/" }
   - { label: "ESA/Hubble, Best image of bright quasar 3C 273 (2013)", url: "https://esahubble.org/images/potw1346a/" }
-lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "Where does the light of an active galaxy come from?"
+    a: "From gas swirling and heating as it falls towards the black hole at the centre."
+    why: "The black hole gives out no light itself."
+  - kind: apply
+    q: "A galaxy’s centre brightens and fades within days. What does that say about the size of the source?"
+    a: "It must be small."
+    why: "A source cannot change brightness as a whole faster than light can cross it, so a change in days means the source is only light-days across."
+  - kind: mistake
+    q: "Is a quasar a star, since it looks like one?"
+    a: "No. It is the centre of a galaxy, 2.5 billion light years away in the case of 3C 273."
+    why: "From so far a quasar is a single point of light, and Maarten Schmidt showed in 1963 it was far too distant to be a star."
 ---
 Most galaxies shine with the light of their stars and nothing else. About one in ten is different. Right at its centre is a tiny point that gives out more light than all the rest of the galaxy. These are called active galaxies.
 
