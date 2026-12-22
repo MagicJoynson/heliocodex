@@ -19,9 +19,9 @@ questions:
     a: "No. The moon’s size drops out of the sum."
     why: "Only the two densities matter."
   - kind: mistake
-    q: "Does the Roche limit for a loose pile of ice at Saturn lie inside the main rings or just beyond them?"
-    a: "About at their edge, at 133,400 km against the rings’ end at 136,780 km."
-    why: "Inside the loose-pile limit there are rings and outside there are moons, within a few per cent of the sum."
+    q: "Is the Roche limit the same for a moon that keeps one face to Saturn as for a loose pile of ice?"
+    a: "No. It is 1.31 Saturn radii for the solid moon and 2.21 for the loose pile."
+    why: "A spinning moon and a pile that stretches out of shape each change the number in front of the formula."
 ---
 This level works out where a planet's rings must end and its moons can begin, and why the main gap in Saturn's rings is where it is. It checks both against the positions measured by spacecraft, and then weighs the rings, using the mass Cassini measured in its last months. The sums are done here unless a source is named.
 

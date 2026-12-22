@@ -15,9 +15,9 @@ questions:
     a: "Distance in parsecs equals 1 divided by the parallax in arcseconds."
     why: "A star whose parallax is one arcsecond is, by definition, one parsec away."
   - kind: apply
-    q: "Two stars are measured, and one shows a bigger parallax than the other. Which is nearer?"
-    a: "The one with the bigger parallax."
-    why: "Distance is 1 divided by parallax, so a bigger shift against the far stars means a shorter distance."
+    q: "Star A shows twice the parallax of star B. How do their distances compare?"
+    a: "Star A is half as far away as star B."
+    why: "Distance is 1 divided by the parallax, so doubling the shift against the far stars halves the distance."
   - kind: mistake
     q: "Are the distances to famous bright stars such as Betelgeuse known as exactly as those to the nearest stars?"
     a: "No. Different measurements still disagree by hundreds of light years."

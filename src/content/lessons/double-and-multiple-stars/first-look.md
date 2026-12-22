@@ -10,13 +10,13 @@ questions:
     a: "A white dwarf, the small dense leftover of a star that has died."
     why: "The two go round each other once every 50 years."
   - kind: apply
-    q: "A planet orbits both stars of a close pair. What would you see in its sky?"
-    a: "Two suns."
-    why: "Kepler-16b is a real planet like this, found because its two stars pass in front of each other."
+    q: "Two stars are seen to pass in front of each other every few days. What can astronomers work out from the light dips?"
+    a: "Their masses, sizes and exact orbits."
+    why: "Watching how the light changes as one star crosses the other reveals these things, which a single star never gives."
   - kind: mistake
-    q: "Is a star like the Sun usually alone?"
-    a: "No. About two in every three stars like the Sun have a partner."
-    why: "A survey of 454 Sun-like stars found 56 in 100 systems were single, but the other systems hold more than one star each."
+    q: "In a survey, 56 in every 100 Sun-like systems are single stars. Does that mean most Sun-like stars are single?"
+    a: "No. Counting stars, about two in three have a partner."
+    why: "The 44 systems with more than one star hold at least 102 stars, against only 56 single ones."
 ---
 The Sun is a star on its own. A great many stars are not. They come in pairs, each one going round the other, held together by gravity. A pair like this is called a double star, or a binary.
 

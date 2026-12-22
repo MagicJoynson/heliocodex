@@ -14,9 +14,9 @@ questions:
     a: "Like a film of damp on the surface."
     why: "The sea averages 3.6 km deep on a planet more than 12,000 km across."
   - kind: mistake
-    q: "If the Earth is a ball of rock, is the ground we live on most of it?"
-    a: "No. The ground is a thin skin on a mostly hidden interior."
-    why: "Under the crust lies a thick mantle, then molten metal, then a solid core."
+    q: "Is the Earth’s outer shell one solid piece?"
+    a: "No. The crust and upper mantle are divided into huge plates that move."
+    why: "The North American plate moves west over the Pacific basin at about the rate a fingernail grows."
 ---
 On 7 December 1972 the crew of Apollo 17, on their way to the Moon, turned a camera back towards home and took this photograph. It shows the whole Earth, lit from edge to edge. For once you can look at our world as an astronomer looks at any other planet.
 

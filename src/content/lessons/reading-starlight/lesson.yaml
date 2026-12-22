@@ -9,7 +9,7 @@ guess:
   options:
     - { label: "Dark lines, each atom taking out its own colours" }
     - { label: "Nothing, just a smooth rainbow" }
-    - { label: "Bright lines, one for each planet" }
+    - { label: "Bright lines only, as in a neon sign" }
   answer: 0
   reveal: "Dark lines. Atoms in the star’s outer gas take out their own colours, so each element leaves a fingerprint."
 terms: [spectrum, spectral-line, doppler-shift, redshift, wavelength, hydrogen, helium, exoplanet]

@@ -8,8 +8,8 @@ guess:
   question: "Saturn is less dense than water. If you had a bath big enough, what would happen?"
   options:
     - { label: "It would float" }
-    - { label: "It would sink slowly" }
-    - { label: "It would dissolve" }
+    - { label: "It would sink, as a planet is heavy" }
+    - { label: "It would sink, but only slowly" }
   answer: 0
   reveal: "It would float. Saturn’s average density is 0.69 of water’s, because it is made mostly of hydrogen and helium."
 terms: [terrestrial-planet, gas-giant, ice-giant, frost-line, protoplanetary-disc, differentiation, planet]

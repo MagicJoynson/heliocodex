@@ -9,7 +9,7 @@ guess:
   options:
     - { label: "About 7½ seconds" }
     - { label: "About 7½ minutes" }
-    - { label: "About 7½ hours" }
+    - { label: "About 40 minutes" }
   answer: 1
   reveal: "Never more than about seven and a half minutes. The Moon is only just big enough to cover the Sun, even at its best."
 wrong:

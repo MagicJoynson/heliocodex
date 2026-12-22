@@ -11,9 +11,9 @@ questions:
     a: "About 33 degrees."
     why: "Without it the Earth would average about −18 °C, and with it the average is about 15 °C."
   - kind: apply
-    q: "A planet’s air is almost all nitrogen and oxygen. Would that air trap much heat?"
-    a: "No. Neither gas traps heat."
-    why: "The work is done by gases that make up a tiny part of the air, such as carbon dioxide and water vapour."
+    q: "Mars’s air is almost all carbon dioxide, yet Mars is cold. What does that tell you?"
+    a: "What matters is how much gas there is, and Mars has very little."
+    why: "Its air presses only 0.006 as hard as the Earth’s at the ground, so it holds little heat in."
   - kind: mistake
     q: "Is the greenhouse effect linked to the hole in the ozone layer?"
     a: "No. They are separate matters with separate causes."

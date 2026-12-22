@@ -11,6 +11,19 @@ sources:
   - { label: "Nobel Prize in Physics 2020: black holes and the centre of our galaxy", url: "https://www.nobelprize.org/prizes/physics/2020/summary/" }
   - { label: "Nobel Prize in Physics 2017: the detection of gravitational waves", url: "https://www.nobelprize.org/prizes/physics/2017/summary/" }
 lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "How wide would the Sun be if crushed into a black hole?"
+    a: "About 6 km."
+    why: "The width grows in step with the mass, at about 6 km for each mass of the Sun."
+  - kind: apply
+    q: "You see a star going round an empty-looking point every 16 years at 7,650 km/s. What can you say about what it orbits?"
+    a: "It is a very heavy, dark object, about 4 million Suns."
+    why: "Kepler’s laws turn the orbit into a mass, and S2 is how Sagittarius A* was weighed."
+  - kind: mistake
+    q: "Is a heavier black hole denser on average than a lighter one?"
+    a: "No. The heavier it is, the more thinly its mass is spread."
+    why: "Doubling the mass doubles the width, so the space inside grows eight times."
 ---
 A black hole is not a thing made of some special material. It is a region of space where gravity has become so strong that every path leads inwards. All it takes is enough mass in a small enough space.
 

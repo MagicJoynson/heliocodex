@@ -8,13 +8,13 @@ sources:
 lastChecked: 2026-11-13
 questions:
   - kind: recall
-    q: "How does Einstein’s bending of light grazing the Sun compare with Newton’s?"
-    a: "Twice as much: 1.75 seconds of arc, against 0.88."
-    why: "In general relativity the bending of space adds exactly as much again to what Newton’s pull gives."
+    q: "How closely did the 2005 radio measurement with the Very Long Baseline Array agree with Einstein?"
+    a: "To within 0.0002: it found 0.9999 of Einstein’s value."
+    why: "Radio waves from quasars can be tracked as the Sun passes in front of them with no eclipse, and the result rules out Newton’s half completely."
   - kind: apply
-    q: "Is a total eclipse needed to measure how the Sun bends starlight today?"
-    a: "No. Radio telescopes can track quasars as the Sun passes in front of them."
-    why: "The Sun is quiet enough in radio, and in 2005 the Very Long Baseline Array measured 0.9999 of Einstein’s value."
+    q: "A far quasar lies a little to one side of a galaxy’s centre line from us. How many images does a single lens give?"
+    a: "Two, one on each side of the lens."
+    why: "With the source off the line the lens equation is a quadratic with two answers, and only a source exactly behind the lens gives a ring."
   - kind: mistake
     q: "If a far source lies exactly behind the lens, do we see two copies?"
     a: "No. We see a ring."

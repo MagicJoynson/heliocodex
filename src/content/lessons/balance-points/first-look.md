@@ -7,9 +7,9 @@ sources:
   - { label: "arXiv:2204.10316, Trojan populations and large collisions with Earth (abstract)", url: "https://arxiv.org/abs/2204.10316" }
 questions:
   - kind: recall
-    q: "What are the five special places near the Sun and the Earth called?"
-    a: "Lagrange points."
-    why: "Joseph-Louis Lagrange worked them out in 1772 with nothing but mathematics."
+    q: "Why can a spacecraft at the Sun–Earth L1 or L2 point go round the Sun in exactly one year?"
+    a: "The Sun’s and Earth’s pulls together give just the pull a one-year orbit needs."
+    why: "Closer to the Sun than the Earth would normally orbit faster, and the Earth’s pull at L1 slows it to match."
   - kind: apply
     q: "A telescope must hide from the Sun, Earth and Moon behind one sunshade. Which point should it sit at?"
     a: "L2, on the far side of the Earth from the Sun."

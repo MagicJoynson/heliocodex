@@ -11,9 +11,9 @@ sources:
 lastChecked: 2026-11-10
 questions:
   - kind: recall
-    q: "Which two moons, one of Saturn’s and one of its neighbours, keep a 2 to 1 rhythm and warm one of them?"
-    a: "Enceladus goes round twice for each orbit of Dione."
-    why: "The pairing keeps Enceladus’s orbit slightly oval, and the tides that follow do the heating."
+    q: "Which of Saturn’s moons keeps a 2 to 1 rhythm with Dione, and what does the rhythm do for it?"
+    a: "Enceladus. The rhythm keeps its orbit slightly oval, and the tides that follow help power its jets."
+    why: "Going round twice for each orbit of Dione stops its orbit settling into a circle."
   - kind: apply
     q: "Pluto goes round the Sun twice while Neptune goes round three times. Why do they never meet, though their paths cross?"
     a: "The rhythm keeps them apart, so Pluto is never near Neptune when it crosses."

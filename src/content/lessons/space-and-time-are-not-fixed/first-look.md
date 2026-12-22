@@ -13,9 +13,9 @@ questions:
     a: "Everyone who measures it gets the same answer, 299,792 km a second."
     why: "The speeds of a ball and a train add up, but light from a torch on a ship gives the same speed however fast the ship moves."
   - kind: apply
-    q: "A clock is moving very fast. Does it run fast or slow compared with yours?"
-    a: "Slow."
-    why: "The flash of light in a light clock must take a longer, slanting path between ticks, and since it cannot speed up, each tick takes longer."
+    q: "Muons from cosmic rays last only about 2.2 millionths of a second at rest, yet many reach the ground. Why?"
+    a: "They move so fast that their clocks run slow, so they last longer as seen from the ground."
+    why: "At 98 per cent of the speed of light a muon’s life is about five times longer."
   - kind: mistake
     q: "With enough energy, can a proton be pushed up to the speed of light?"
     a: "No. It creeps towards it and never arrives."

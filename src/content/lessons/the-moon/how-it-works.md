@@ -13,9 +13,9 @@ questions:
     a: "384,400 km, about 30 Earths side by side."
     why: "It ranges from 363,300 km at the nearest to 405,500 km at the furthest."
   - kind: apply
-    q: "The near side has far more dark seas than the far side. What does that tell you about the two halves?"
-    a: "The crust is thicker on the far side and the near side had far more volcanoes."
-    why: "The seas are impact hollows flooded with lava, and lava reached the surface more easily on the near side."
+    q: "The near side of the Moon has far more dark seas than the far side. What does that suggest about the two halves?"
+    a: "They differ inside: the far side has a thicker crust, and the near side had far more volcanoes."
+    why: "The seas are impact hollows flooded with lava, and why the halves differ is still being worked out."
   - kind: mistake
     q: "Is the time from one full Moon to the next the same as one orbit measured against the stars?"
     a: "No. It is 29.5 days, against 27.3 days for the orbit."

@@ -11,9 +11,9 @@ questions:
     a: "About 31 million years."
     why: "The energy released by pulling the Sun together, about 3.8 × 10^41 joules, divided by its power gives roughly 31 million years."
   - kind: apply
-    q: "Suppose a star’s centre were 10,000 million K. Would its protons still need to tunnel to fuse?"
-    a: "No. A typical proton would have enough energy to climb the barrier."
-    why: "At that temperature a typical proton carries about 0.86 MeV, which is the energy needed to push two protons together."
+    q: "A cloud of gas shrinks under its own gravity. What decides how hot its centre gets?"
+    a: "Gravity itself: the more it squeezes, the hotter the centre."
+    why: "Gravity sets the temperature, which is why every star like the Sun has a centre of millions of degrees."
   - kind: mistake
     q: "At the Sun’s centre, does a typical proton have enough energy to climb the 0.86 MeV barrier between two protons?"
     a: "No. It has about 1.35 keV, more than 600 times too little."

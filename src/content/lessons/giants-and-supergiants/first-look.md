@@ -20,9 +20,9 @@ questions:
     a: "The centre shrinks and heats, burning moves outward in a shell, and the outer layers puff out."
     why: "Gravity wins in the core while fusion in the shell pushes the rest of the star outward."
   - kind: apply
-    q: "Arcturus has about the same mass as the Sun and is 26 times as wide. What does it show?"
-    a: "What the Sun will become."
-    why: "It is a red giant that has already done what the Sun will do in about 5 billion years."
+    q: "Two stars, one of 1 Sun’s mass and one of 15 Suns’, both run out of hydrogen. Which becomes a supergiant?"
+    a: "The 15-Sun star."
+    why: "A star born with more than about eight times the Sun’s mass becomes a supergiant, and a lighter one becomes a red giant."
   - kind: mistake
     q: "If a supergiant is hundreds of times as wide as the Sun, is it dense?"
     a: "No. Its outer parts are thousands of times thinner than air."

@@ -9,6 +9,19 @@ sources:
   - { label: "Scientific American, Pioneering Physicist John Wheeler Dies at 96", url: "https://www.scientificamerican.com/article/pioneering-physicist-john-wheeler-dies/" }
   - { label: "Nobel Committee for Physics, Scientific Background on the Nobel Prize in Physics 2020: Theoretical foundation for black holes", url: "https://www.nobelprize.org/uploads/2020/10/advanced-physicsprize2020.pdf" }
 lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "How far out from a non-spinning horizon can light travel in a circle?"
+    a: "At one and a half times the horizon’s radius."
+    why: "Gravity there bends light so strongly it can go round."
+  - kind: apply
+    q: "From far away, a falling probe’s flashes come slower and slower. Does its own clock stop?"
+    a: "No. For the probe, nothing slows down."
+    why: "Both accounts are correct and do not contradict each other, because no message can get out to compare them."
+  - kind: mistake
+    q: "Does time stop at the horizon?"
+    a: "It only seems to, for someone far away. For the one falling, time carries on as usual."
+    why: "Light from the probe is stretched and delayed more and more as it nears the edge."
 ---
 Nobody has been near a black hole, and no probe could report back from inside one. What follows comes from Einstein's theory of gravity, general relativity. That theory has passed every test made of it so far, including the tests made close to black holes. Where it is known to run out, this lesson says so.
 

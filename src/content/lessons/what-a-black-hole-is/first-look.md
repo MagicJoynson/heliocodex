@@ -3,6 +3,19 @@ sources:
   - { label: "NASA, Black holes", url: "https://science.nasa.gov/universe/black-holes/" }
   - { label: "NASA, Types of black holes", url: "https://science.nasa.gov/universe/black-holes/types/" }
   - { label: "ESO, First image of a black hole (2019). Photograph: EHT Collaboration, CC BY 4.0", url: "https://www.eso.org/public/news/eso1907/" }
+questions:
+  - kind: recall
+    q: "About how many times the Sun’s mass is the black hole at the centre of our galaxy?"
+    a: "About 4 million."
+    why: "It sits at the centre of the Milky Way and is called Sagittarius A*."
+  - kind: apply
+    q: "The Sun is swapped for a black hole of the same mass. What happens to the Earth’s orbit?"
+    a: "Nothing. It carries on exactly as before, though the Earth goes cold and dark."
+    why: "Far away, a black hole pulls just as anything else of that mass would."
+  - kind: mistake
+    q: "Can a black hole be a shortcut to another place?"
+    a: "No. Black holes are not wormholes."
+    why: "They give no shortcuts to other places or other universes."
 ---
 Throw a ball up and it falls back. Throw it faster and it goes higher. Throw it at 11 km every second and it never comes back at all: it has escaped the Earth.
 

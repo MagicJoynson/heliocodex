@@ -9,7 +9,7 @@ guess:
   options:
     - { label: "About 80 to 100 km" }
     - { label: "About 1 km" }
-    - { label: "About 10,000 km" }
+    - { label: "About 500 km" }
   answer: 0
   reveal: "About 80 to 100 km. It looks close only because it is so bright."
 terms: [meteoroid, meteor, meteorite, meteor-shower, impact-crater, near-earth-object, asteroid, comet]

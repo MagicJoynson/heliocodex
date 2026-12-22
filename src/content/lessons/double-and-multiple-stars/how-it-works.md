@@ -17,9 +17,9 @@ questions:
     a: "A wider orbit and shorter lap mean a stronger pull, so more mass."
     why: "Orbits like this are the direct way to weigh a star."
   - kind: mistake
-    q: "Are there fewer stars in single systems than in systems with more than one?"
-    a: "No. Single systems are the largest share, though stars in groups are more numerous in total."
-    why: "Out of 100 systems, the 56 single ones hold 56 stars and the other 44 hold at least 102."
+    q: "In a pair, does the lighter star circle a heavier star that stands still?"
+    a: "No. Both go round the balance point between them, and the heavier makes the smaller circle."
+    why: "The balance point, the barycentre, lies between the two stars and nearer the heavier one."
 ---
 A binary star is two stars in orbit round each other. Neither one stands still in the middle. Both go round the balance point between them, the barycentre, and the heavier star makes the smaller circle.
 

@@ -12,9 +12,9 @@ questions:
     a: "16 times as much."
     why: "This is the Stefan-Boltzmann law, power going as the fourth power of the temperature."
   - kind: apply
-    q: "A star has a surface temperature of 5,772 K. At what wavelength does its light peak?"
-    a: "About 502 nm, in the green."
-    why: "The peak wavelength is 2.898 million nm kelvins divided by the temperature."
+    q: "A star’s light peaks at 1,000 nm. About what is its surface temperature?"
+    a: "About 2,900 K, as cool as a red dwarf."
+    why: "The peak wavelength is 2.898 million nm kelvins divided by the temperature, so the temperature is that divided by 1,000."
   - kind: mistake
     q: "Does the peak condition x = 5(1 − e⁻ˣ) have a neat closed answer?"
     a: "No. It is solved by trying a number and repeating, and it settles at 4.965."

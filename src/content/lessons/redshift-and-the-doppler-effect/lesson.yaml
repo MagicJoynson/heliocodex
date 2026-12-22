@@ -8,8 +8,8 @@ guess:
   question: "A galaxy’s light has z of 1. How much longer are its waves than when they set out?"
   options:
     - { label: "Twice as long" }
-    - { label: "Ten per cent longer" }
-    - { label: "A million times longer" }
+    - { label: "Half as long" }
+    - { label: "Only a tenth longer" }
   answer: 0
   reveal: "Twice as long. Astronomers add 1 to z to get the stretch, and the number is easy to read from the shifted lines."
 terms: [redshift, doppler-shift, spectral-line, spectrum, wavelength, frequency, hubble-constant, look-back-time]

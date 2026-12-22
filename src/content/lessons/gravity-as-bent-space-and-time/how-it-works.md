@@ -12,9 +12,9 @@ questions:
     a: "About twice as much."
     why: "The stars near the Sun’s edge were shifted by roughly the amount Einstein predicted."
   - kind: apply
-    q: "Is Newton’s law still used to fly spacecraft?"
-    a: "Yes."
-    why: "For slow things and weak gravity, general relativity gives almost exactly the same answers as Newton."
+    q: "Engineers plan a probe to Mars using Newton’s law of gravity. Will it arrive on target?"
+    a: "Yes. For slow things and weak gravity the answers are almost exactly Einstein’s."
+    why: "The corrections matter only where gravity is strong or the precision extreme, as with Mercury’s orbit and satellite clocks."
   - kind: mistake
     q: "Does the rubber sheet with a dip in it show gravity completely?"
     a: "No. It shows bent space but leaves out bent time."

@@ -4,6 +4,19 @@ sources:
   - { label: "NASA, Anatomy of a black hole", url: "https://science.nasa.gov/universe/black-holes/anatomy/" }
   - { label: "NASA, Types of black holes", url: "https://science.nasa.gov/universe/black-holes/types/" }
   - { label: "ESO, First image of a black hole (2019). Photograph: EHT Collaboration, CC BY 4.0", url: "https://www.eso.org/public/news/eso1907/" }
+questions:
+  - kind: recall
+    q: "What is the event horizon?"
+    a: "The line beyond which there is no way back, not a solid surface."
+    why: "There is nothing there to touch, and getting back would need a speed beyond that of light."
+  - kind: apply
+    q: "You are falling feet first into a very large black hole. What do you feel as you cross the horizon?"
+    a: "Nothing special: no wall and no flash."
+    why: "The line only matters because beyond it every path leads inward."
+  - kind: mistake
+    q: "Is the singularity at the centre known to be a real thing?"
+    a: "No. NASA is careful: it is not known whether it is a real physical thing."
+    why: "General relativity predicts a point of infinite density, but the theory may simply break down there."
 ---
 A black hole has an edge, called the event horizon. It is not a solid surface. There is nothing there to touch. It is simply the line beyond which there is no way back.
 

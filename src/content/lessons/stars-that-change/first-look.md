@@ -15,9 +15,9 @@ questions:
     a: "To measure the distance to that galaxy."
     why: "The breathing kind keep such good time that they work as markers of distance."
   - kind: mistake
-    q: "Does the Sun’s light change as much as these stars’?"
-    a: "No. It changes by only about one part in a thousand."
-    why: "We are lucky that the Sun is so steady."
+    q: "Does Algol change brightness because it swells and shrinks, like Delta Cephei?"
+    a: "No. It is two stars, and the fainter one passes in front of the brighter."
+    why: "Algol only seems to change, while Delta Cephei really does swell and shrink every 5.366 days."
 ---
 The stars look as if they never change. Most of them hardly do. But some grow brighter and fainter, and a few do it so plainly that you can follow it with nothing but your eyes. Astronomers call them variable stars.
 

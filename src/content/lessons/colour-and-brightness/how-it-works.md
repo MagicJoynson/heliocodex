@@ -16,9 +16,9 @@ questions:
     a: "The peak is broad, so the star also gives out plenty of red and blue."
     why: "The eye reads the whole mixture as white."
   - kind: apply
-    q: "A star is moved to twice the distance. How much fainter does it look?"
-    a: "Four times fainter."
-    why: "Light thins out with the square of the distance."
+    q: "Two stars look equally bright, but one is three times further away. Which gives out more light, and by how much?"
+    a: "The further one, nine times as much."
+    why: "Light thins out with the square of the distance, so three times further means 3 × 3 times the output to look the same."
   - kind: mistake
     q: "Do letters O, B, A, F, G, K, M run in alphabetical order of temperature?"
     a: "No. The order is an accident of history."

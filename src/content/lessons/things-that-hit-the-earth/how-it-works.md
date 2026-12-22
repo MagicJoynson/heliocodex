@@ -16,9 +16,9 @@ questions:
     a: "About once every 20,000 years."
     why: "It digs a crater 1 to 2 km wide."
   - kind: apply
-    q: "A 1-kilometre object hits. About how wide a crater does it dig?"
-    a: "About 10 km wide."
-    why: "That is the table’s figure, and such an object arrives about once in 700,000 years."
+    q: "A rock about 20 metres across bursts over a city, as at Chelyabinsk. Would you expect a crater?"
+    a: "No. It burst in the air, and the damage came from the blast."
+    why: "The Chelyabinsk rock burst roughly 30 km up and broke windows across the city, and about 1,600 people were hurt, mostly by flying glass."
   - kind: mistake
     q: "Can you see the Chicxulub crater as a big bowl on the ground?"
     a: "No. It is buried, and shows only as a shallow curved trough 3 to 5 metres deep."

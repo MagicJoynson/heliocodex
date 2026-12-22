@@ -15,9 +15,9 @@ questions:
     a: "The whole star catches light at once and is blown apart."
     why: "No white dwarf can be heavier than 1.4 Suns."
   - kind: mistake
-    q: "Does a supernova scatter nothing useful?"
-    a: "No. It throws out the oxygen, silicon and iron the star made, which go into new stars and planets."
-    why: "The iron in your blood was made inside a star and scattered by such an explosion."
+    q: "Does every supernova leave a neutron star or a black hole behind?"
+    a: "No. A white dwarf that blows up leaves only a spreading cloud."
+    why: "The core of a heavy star leaves a neutron star or a black hole, but the whole white dwarf is used up."
 ---
 Most stars fade out quietly. A few end in the biggest explosion there is. It is called a supernova, and for a few weeks that one star can outshine the whole galaxy it lives in.
 

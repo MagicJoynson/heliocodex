@@ -26,9 +26,9 @@ questions:
     a: "A tiny push now can grow into a miss by the time it arrives."
     why: "DART shortened Dimorphos’s lap by 32 minutes, and a small change in speed has years to grow."
   - kind: mistake
-    q: "Is the next big impact due at a set time, if one 10 metres wide comes about once in ten years?"
+    q: "If a rock 10 metres across arrives about once in ten years, is the next one due ten years after the last?"
     a: "No. The wait is an average over a very long time, not a timetable."
-    why: "A rock of that size may come twice in a year or not for twenty."
+    why: "NASA’s figures say how often on average, and give no date on which one is due."
 ---
 This hole in the Arizona desert is 1.2 kilometres wide and 180 metres deep. It was made about 50,000 years ago, in a few seconds, by a lump of rock and metal from space. The lump was only 30 to 50 metres across. What did the damage was its speed. It is called Meteor Crater. In the early 1900s a mining engineer, Daniel Barringer, was sure a mass of iron lay buried under the floor and spent 26 years drilling for it. He never found it.
 

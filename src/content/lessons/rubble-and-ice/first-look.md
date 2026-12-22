@@ -13,9 +13,9 @@ questions:
     a: "Ceres, 940 km across."
     why: "Only a few hundred asteroids are more than 100 km wide, and most are the size of a hill or a house."
   - kind: apply
-    q: "A spacecraft is sent through the asteroid belt. Does it need to dodge tumbling rocks?"
-    a: "No. It is very unlikely to come near any."
-    why: "The belt is nearly empty, with each asteroid on average about a million kilometres from its nearest neighbour."
+    q: "Two leftovers formed in the young Solar System, one close to the Sun and one far out. What are they likely made of?"
+    a: "The near one of rock and metal, the far one mostly of ice."
+    why: "Close to the Sun it was too hot for ice, and far out there was ice as well."
   - kind: mistake
     q: "Is the asteroid belt crowded, as it looks in films?"
     a: "No. It is a ring of space so huge that it is nearly empty."

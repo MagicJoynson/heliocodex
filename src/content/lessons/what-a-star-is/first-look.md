@@ -15,9 +15,9 @@ questions:
     a: "The heavier one, in about 30 million years."
     why: "A heavy star is hotter, much brighter and shorter lived than a light one."
   - kind: mistake
-    q: "Is the Sun an oddity because it is on its own?"
-    a: "No. About half of the stars like the Sun have a partner, but many are single."
-    why: "The Sun being alone is not unusual enough to call it an oddity."
+    q: "Does a star burn like a fire?"
+    a: "No. It shines by fusion, in which nuclei in its squeezed middle join together."
+    why: "Each joining turns a tiny amount of mass into energy, which is far more than any fire gives."
 ---
 Every star in the night sky is a sun. Ours looks different only because it is close.
 

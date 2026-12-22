@@ -29,9 +29,9 @@ questions:
     a: "It still had its lithium, which a star destroys early on."
     why: "So its centre had never been hot enough to be a star’s."
   - kind: apply
-    q: "You are classing a brown dwarf of 400 kelvin. Which class is it?"
-    a: "Class Y."
-    why: "Class Y covers temperatures below 600 kelvin, and a brown dwarf slides down the classes as it cools."
+    q: "Two brown dwarfs formed together, one lighter and one heavier. After ten billion years, which is likely to be in the cooler class?"
+    a: "The lighter one."
+    why: "Every brown dwarf slides down the classes as it cools, and the heavier ones slide more slowly."
   - kind: mistake
     q: "Does a brown dwarf stay in one class for its whole life?"
     a: "No. As it cools it slides down the table."
