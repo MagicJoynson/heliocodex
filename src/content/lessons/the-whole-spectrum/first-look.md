@@ -1,6 +1,12 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, Tour of the electromagnetic spectrum", url: "https://science.nasa.gov/ems/" }
+  - { label: "NASA, Infrared waves", url: "https://science.nasa.gov/ems/07_infraredwaves/" }
+  - { label: "NASA, Ultraviolet waves", url: "https://science.nasa.gov/ems/10_ultravioletwaves/" }
+  - { label: "NASA, Radio waves", url: "https://science.nasa.gov/ems/05_radiowaves/" }
+  - { label: "Gracheva and others, Molecular basis of infrared detection by snakes (Nature, 2010)", url: "https://doi.org/10.1038/nature08943" }
+  - { label: "NOAA Science On a Sphere, Climatebits: solar radiation", url: "https://sos.noaa.gov/catalog/datasets/climatebits-solar-radiation/" }
 questions:
   - kind: recall
     q: "Which kind of light has the shortest waves of all?"
@@ -50,9 +56,9 @@ These are all light. Stars and galaxies shine in every kind. Astronomers build s
 
 **See some invisible light.** Point a television remote control at the camera of a mobile phone and press a button. On many phones the end of the remote shows up as a flickering spot of pale light on the screen. The remote sends its signals in infrared. Your eye cannot see it, but the camera's chip can.
 
-**Other eyes.** What counts as "visible" depends on whose eyes they are. Bees see ultraviolet, and many flowers have markings that only show in it. Some snakes sense the infrared glow of warm animals and can strike a mouse in complete darkness.
+**Other eyes.** What counts as "visible" depends on whose eyes they are. Bees see ultraviolet, and many flowers have markings that only show in it. Some snakes, such as pit vipers, sense the infrared glow of warm animals and find their prey by it.
 
-**Why we see the colours we do.** The Sun gives out more of its light in the visible range than in any other, and that light passes easily through the air. Eyes developed to use the light that was there. If the Sun were a cooler star, creatures here would probably see what we call infrared.
+**Why we see the colours we do.** The Sun's light is at its strongest in the visible range, and that light passes easily through the air. Eyes developed to use the light that was there. If the Sun were a cooler star, creatures here would probably see what we call infrared.
 
 **A thermometer for the universe.** Cold things give out long waves and hot things give out short ones. The cold gas between the stars shows up in radio. Planets and dust, which are merely cool, show up in infrared. Ordinary stars shine in visible light. Gas at millions of degrees gives out X-rays. So each kind of telescope picks out things at a different temperature.
 

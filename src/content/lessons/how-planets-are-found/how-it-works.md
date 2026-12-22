@@ -1,6 +1,6 @@
 ---
 sources:
-  - { label: "NASA Exoplanet Archive, planets by discovery method (counted 11 November 2026)", url: "https://exoplanetarchive.ipac.caltech.edu/" }
+  - { label: "NASA Exoplanet Archive, planets by discovery method (counted 22 December 2026)", url: "https://exoplanetarchive.ipac.caltech.edu/" }
   - { label: "NASA, How we find and characterize exoplanets", url: "https://science.nasa.gov/exoplanets/how-we-find-and-characterize/" }
   - { label: "NASA Exoplanet Catalog, 51 Pegasi b", url: "https://science.nasa.gov/exoplanet-catalog/51-pegasi-b/" }
   - { label: "ESO, The brown dwarf 2M1207 and its planetary companion (2005)", url: "https://www.eso.org/public/images/eso0515a/" }
@@ -19,15 +19,15 @@ questions:
     a: "No. Only those whose orbits are tilted almost exactly edge-on do."
     why: "The planet’s path must line up with our line of sight, so only a small fraction of tilts work and most planets pass above or below the star as we see it."
 ---
-The count, from NASA's Exoplanet Archive on 11 November 2026:
+The count, from NASA's Exoplanet Archive on 22 December 2026:
 
 | How it was found | Planets | What it gives | What it finds most easily |
 |---|---|---|---|
-| Dimming (transit) | 4,797 | Width, and the length of the year | Planets close to their star, whose paths happen to cross it |
-| Wobble (radial velocity) | 1,205 | Mass, and the length of the year | Heavy planets close to their star |
-| Bent light (microlensing) | 292 | Mass, and distance from the star | Planets further out, and planets with no star |
-| A direct picture | 98 | Brightness, and with luck what the air is made of | Young, hot giants far from their star |
-| Everything else | 72 | | |
+| Dimming (transit) | 4,803 | Width, and the length of the year | Planets close to their star, whose paths happen to cross it |
+| Wobble (radial velocity) | 1,207 | Mass, and the length of the year | Heavy planets close to their star |
+| Bent light (microlensing) | 296 | Mass, and distance from the star | Planets further out, and planets with no star |
+| A direct picture | 99 | Brightness, and with luck what the air is made of | Young, hot giants far from their star |
+| Everything else | 83 | | |
 
 "Everything else" is seven rarer methods, most of them forms of timing: a planet that arrives early or late at its own transit because another planet is pulling on it, or a dead star whose regular pulses drift.
 

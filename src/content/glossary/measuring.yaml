@@ -135,7 +135,7 @@ terms:
   - id: absolute-magnitude
     term: Absolute magnitude
     short: "How bright a star would look if it were moved to a standard distance of 10 parsecs."
-    more: "It lets stars be compared fairly. The Sun's is 4.83: from 10 parsecs it would be a faint, ordinary star."
+    more: "It lets stars be compared fairly. The Sun's is 4.83: from 10 parsecs it would be only a faint star."
     see: [apparent-magnitude, luminosity, parsec]
   - id: standard-candle
     term: Standard candle

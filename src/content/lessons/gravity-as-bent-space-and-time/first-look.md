@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "ESO, Highest resolution image of the 1919 solar eclipse", url: "https://www.eso.org/public/images/potw1926a/" }
   - { label: "Lawrence Berkeley National Laboratory, Precession of the perihelion of Mercury", url: "https://aether.lbl.gov/www/classes/p10/gr/PrecessionperihelionMercury.htm" }
@@ -8,6 +9,8 @@ sources:
   - { label: "Dyson, Eddington and Davidson, A determination of the deflection of light by the Sun’s gravitational field (Phil. Trans. R. Soc. A, 1920)", url: "https://zenodo.org/record/1432106" }
   - { label: "NASA, Apollo Lunar Surface Journal: Apollo 15, The Hammer and the Feather", url: "https://apollojournals.org/alsj/a15/a15.clsout3.html" }
   - { label: "Walter Isaacson, How Einstein reinvented reality (Scientific American): the 1907 thought in the patent office", url: "https://www.scientificamerican.com/article/how-einstein-reinvented-reality/" }
+  - { label: "Kennefick, Not only because of theory: Dyson, Eddington and the competing myths of the 1919 eclipse expedition (2007)", url: "https://arxiv.org/abs/0709.0685" }
+  - { label: "Abbott and others, Observation of gravitational waves from a binary black hole merger (2016)", url: "https://arxiv.org/abs/1602.03837" }
 questions:
   - kind: recall
     q: "How much of the turning of Mercury’s orbit could Newton’s sums not explain?"

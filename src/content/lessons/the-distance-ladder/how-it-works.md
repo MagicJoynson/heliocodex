@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "Riess and others, A comprehensive measurement of the local value of the Hubble constant (2022): Cepheids in the hosts of 42 supernovae at redshifts below 0.01", url: "https://arxiv.org/abs/2112.04510" }
   - { label: "Heliocodex star record for Polaris (HYG database, version 4)", url: "https://heliocodex.com/stars/polaris" }
@@ -27,7 +28,7 @@ questions:
     a: "No. The ladder gives 73 and the oldest light predicts 67.4."
     why: "The ladder measures the expansion locally while the oldest light predicts it from a model of the early universe, and the two results differ by more than their errors allow."
 ---
-**Stars that change.** A variable star is one whose brightness changes. There are several reasons it can happen. Some stars are really two, and one passes in front of the other. Others truly change, because the star itself swells and shrinks. Mira, a red giant, takes 331 days over each cycle and at its faintest is more than a hundred times dimmer to the eye than at its brightest.
+**Stars that change.** A variable star is one whose brightness changes. There are several reasons it can happen. Some stars are really two, and one passes in front of the other. Others truly change, because the star itself swells and shrinks. Mira, a red giant, takes about 332 days over each cycle and at its faintest is more than a hundred times dimmer to the eye than at its brightest.
 
 **Cepheids.** The most useful pulsing stars are the Cepheids, named after Delta Cephei, a star you can see without a telescope. In 1784 John Goodricke noticed that it brightens and fades every 5.366 days. At its brightest it gives about twice the light it does at its faintest. A Cepheid is a supergiant, far more luminous than the Sun. Its core burns steadily. The pulse comes from its outer layers, which swell past the point of balance, fall back under gravity, and bounce out again. Cepheids have periods from about 1 day to 70 days. The nearest one is Polaris, the Pole Star, 430 light years away.
 

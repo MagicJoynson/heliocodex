@@ -15,6 +15,10 @@ sources:
   - { label: "NASA, Voyager Interstellar Mission", url: "https://science.nasa.gov/mission/voyager/interstellar-mission" }
   - { label: "NASA, NASA Renames Solar Probe Mission to Honor Pioneering Physicist Eugene Parker", url: "https://www.nasa.gov/feature/goddard/2017/nasa-renames-solar-probe-mission-to-honor-pioneering-physicist-eugene-parker" }
   - { label: "NOAA Space Weather Prediction Center, Solar wind", url: "https://www.swpc.noaa.gov/phenomena/solar-wind" }
+  - { label: "NASA, NASA rockets study why tech goes haywire near the poles (solar wind mass loss)", url: "https://www.nasa.gov/science-research/heliophysics/nasa-rockets-study-why-tech-goes-haywire-near-poles/" }
+  - { label: "NASA Genesis, the solar wind", url: "https://solarsystem.nasa.gov/genesismission/gm2/science/solarmax_modules/solarwind.htm" }
+  - { label: "NASA, Solar probe renamed for Eugene Parker", url: "https://www.nasa.gov/centers-and-facilities/goddard/nasa-renames-solar-probe-mission-to-honor-pioneering-physicist-eugene-parker/" }
+  - { label: "University of Chicago, Eugene Parker obituary", url: "https://news.uchicago.edu/story/eugene-parker-legendary-figure-solar-science-and-namesake-parker-solar-probe-1927-2022" }
 questions:
   - kind: recall
     q: "What does it mean that Voyager 1 crossed the heliopause in 2012?"

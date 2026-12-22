@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "Hurley and others, An exceptionally bright flare from SGR 1806-20 (Nature, 2005): spike energy at 15 kpc", url: "https://arxiv.org/abs/astro-ph/0502329" }
   - { label: "Duncan and Thompson, Formation of very strongly magnetized neutron stars: implications for gamma-ray bursts (ApJ Letters 392, 1992)", url: "https://adsabs.harvard.edu/pdf/1992ApJ...392L...9D" }
@@ -25,6 +26,13 @@ sources:
   - { label: "Tiengo and others, The power of the rings: the GRB 221009A soft X-ray emission from its dust-scattering halo", url: "https://arxiv.org/abs/2302.11518" }
   - { label: "Blanchard and others, JWST observations of the extraordinary GRB 221009A reveal an ordinary supernova", url: "https://arxiv.org/abs/2308.14197" }
   - { label: "NASA Scientific Visualization Studio, NASA missions detect record-breaking burst", url: "https://svs.gsfc.nasa.gov/14227" }
+  - { label: "NASA Science, Gamma rays", url: "https://science.nasa.gov/ems/12_gammarays/" }
+  - { label: "Kouveliotou, Duncan and Thompson, Magnetars (Scientific American, 2003)", url: "https://solomon.as.utexas.edu/sciam.pdf" }
+  - { label: "Lorimer and others 2007, the first fast radio burst", url: "https://arxiv.org/abs/0709.4301" }
+  - { label: "Lesage and others 2023, Fermi GBM observations of GRB 221009A", url: "https://arxiv.org/abs/2303.14172" }
+  - { label: "Voshchepynets and others 2023, GRB 221009A recorded across the Solar System, at Mars too", url: "https://arxiv.org/abs/2309.05856" }
+  - { label: "Reichart 1997, the redshift of GRB 970508", url: "https://arxiv.org/abs/astro-ph/9712100" }
+  - { label: "Finke and Razzaque 2024, is GRB 221009A really a once in 10,000 year event?", url: "https://arxiv.org/abs/2407.15940" }
 questions:
   - kind: recall
     q: "How long does a magnetar’s field last before it fades?"
@@ -32,7 +40,7 @@ questions:
     why: "After that the flaring stops, so for every magnetar seen a great many must have gone quiet."
   - kind: apply
     q: "A burst’s fading glow is caught in X-rays quickly enough for telescopes to look. What can they then measure?"
-    a: "Its distance, which for the first burst measured came to 6 billion light years."
+    a: "Its distance, which for the first burst measured came to at least 7 billion light years."
     why: "Knowing where the glow is lets telescopes find the galaxy, which settled that bursts come from far across the universe."
   - kind: mistake
     q: "Do all gamma-ray bursts have the same cause?"
@@ -53,23 +61,23 @@ questions:
   <figcaption><b>A chart.</b> The four fields in the table, in tesla. The scale is not even: each line to the right is 100 times stronger than the one before, so the real gaps are far larger than they look. The paler part of the magnetar's bar is the range from 1 billion to 100 billion.</figcaption>
 </figure>
 
-The strongest magnetar field is about two thousand million million times the Earth's. Worked out here. A spoonful of a neutron star would weigh more than 100 million tonnes, and a magnetar turns slowly for a neutron star, once in 2 to 10 seconds.
+The strongest magnetar field is about two thousand million million times the Earth's. Worked out here. A spoonful of a neutron star would weigh more than 100 million tonnes, and a magnetar turns slowly for a neutron star, once in about 1 to 12 seconds.
 
-**Where the idea came from.** In the 1970s and 1980s satellites kept picking up flashes of gamma rays that came again and again from the same few places. On 5 March 1979 one flash was more than 100 times as strong as anything seen from beyond the Solar System before. It swamped the detectors on two Soviet Venus spacecraft, and 11 seconds later reached a third spacecraft elsewhere. In 1992 Robert Duncan and Christopher Thompson proposed that the sources were neutron stars with fields a thousand times stronger than usual. By 2021 astronomers had confirmed 31 magnetars among roughly 3,000 known neutron stars.
+**Where the idea came from.** In the 1970s and 1980s satellites kept picking up flashes of gamma rays that came again and again from the same few places. On 5 March 1979 one flash was more than 100 times as strong as anything seen from beyond the Solar System before. It swamped the detectors on two Soviet Venus spacecraft, and 11 seconds later reached a third spacecraft elsewhere. In 1992 Robert Duncan and Christopher Thompson proposed that the sources were neutron stars with fields a thousand times stronger than usual. By 2021 astronomers knew of 31 magnetars among roughly 3,000 known neutron stars.
 
 **A short life.** A magnetar's field fades in about 10,000 years, and the flaring stops. So for every one seen, a great many must have gone quiet.
 
-**The flare of 2004.** The magnetar is called SGR 1806−20. It is about 20 km across and turns once in 7.5 seconds. Its distance is uncertain: catalogues give about 28,000 light years, while Hurley's team used 12 to 15 kiloparsecs, which is 39,000 to 49,000. The opening spike lasted about a fifth of a second. Hurley and colleagues measured its energy as nearly 4 followed by 39 noughts in joules, assuming the star is 15 kiloparsecs (49,000 light years) away and shone equally in every direction. At the closer distance above it would be about a quarter less. Its gamma rays made the top of the Earth's air swell for a moment. An earlier flare, on 27 August 1998, came from the magnetar inside the ring of dust, about 23,000 light years away. It kept the night-time upper air almost as electrified as it is by day.
+**The flare of 2004.** The magnetar is called SGR 1806−20. It is about 20 km across and turns once in 7.5 seconds. Its distance is uncertain: catalogues give about 28,000 light years, while Hurley's team used 12 to 15 kiloparsecs, which is 39,000 to 49,000. The opening spike lasted about a fifth of a second. Hurley and colleagues measured its energy as nearly 4 followed by 39 noughts in joules, assuming the star is 15 kiloparsecs (49,000 light years) away and shone equally in every direction. At 39,000 light years it would be about a third less, and at 28,000 about two thirds less. Its gamma rays made the top of the Earth's air swell for a moment. An earlier flare, on 27 August 1998, came from the magnetar inside the ring of dust. Its distance is uncertain too, with estimates from about 20,000 to 40,000 light years. It kept the night-time upper air almost as electrified as it is by day.
 
 **Radio flashes.** Since 2007 radio telescopes have caught bright flashes lasting a thousandth of a second from far galaxies, and nobody knew what made them. On 28 April 2020 a magnetar in our own galaxy gave off just such a flash. At least some of them, then, come from magnetars.
 
 **Two kinds of burst.** Most gamma-ray bursts last longer than two seconds. These are the collapsing stars. The rest are shorter than two seconds, and are the colliding neutron stars. A bright burst can give out in a few seconds as much energy as the Sun will in its 10 billion years. The jets are narrow, so most bursts in the universe point somewhere else and are never seen from here.
 
-**Working out how far.** For thirty years nobody knew whether the bursts came from the edge of the Solar System or the edge of the universe. In February 1997 the Italian and Dutch satellite BeppoSAX caught a burst and then found its fading glow in X-rays, quickly enough for telescopes on the ground to look. A burst that May was the first to have its distance measured: 6 billion light years. On 19 March 2008 the glow of a burst 7.5 billion light years away was, for about half a minute, just bright enough to have been seen by eye.
+**Working out how far.** For thirty years nobody knew whether the bursts came from the edge of the Solar System or the edge of the universe. In February 1997 the Italian and Dutch satellite BeppoSAX caught a burst and then found its fading glow in X-rays, quickly enough for telescopes on the ground to look. A burst that May was the first to have its distance measured: at least 7 billion light years. On 19 March 2008 the glow of a burst 7.5 billion light years away was, for about half a minute, just bright enough to have been seen by eye.
 
 **The BOAT.** Its catalogue name is GRB 221009A. The main burst lasted about ten minutes. It was picked up by Voyager 1, far beyond the planets, and by spacecraft circling Mars. A detector in China recorded particles of light from it each carrying at least 4 million million times the energy of a particle of visible light. Worked out here from the more than 10 million million electron volts reported. Twenty separate dust rings were counted. The James Webb Space Telescope later found the exploding star that caused it. The figure of once in ten thousand years has been questioned.
 
-**Are we in danger?** A burst a few thousand light years away, with its jet pointed straight at the Earth, could strip much of the ozone layer that keeps out the Sun's ultraviolet. Some scientists have suggested that this happened about 450 million years ago and helped to cause a great dying in the seas. It is only a suggestion. Bursts are rare in a galaxy like ours, and no known star is both close enough and aimed at us.
+**Are we in danger?** A burst a few thousand light years away, with its jet pointed straight at the Earth, could strip much of the ozone layer that keeps out the Sun's ultraviolet. Some scientists have suggested that this happened about 440 million years ago and helped to cause a great dying in the seas. It is only a suggestion. Bursts are rare in a galaxy like ours, and no known star is both close enough and aimed at us.
 
 <figure class="photo">
   <img src="/img/learn/kilonova-ngc4993-hubble.jpg" alt="A fuzzy yellow galaxy on black, with a small box marking a dot near it, and three small panels showing the dot fading." width="1100" height="1175" loading="lazy" />

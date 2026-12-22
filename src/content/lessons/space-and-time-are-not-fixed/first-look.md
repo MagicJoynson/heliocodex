@@ -7,6 +7,9 @@ sources:
   - { label: "Wikimedia Commons, Einstein at the patent office (photograph by Lucien Chavan, public domain)", url: "https://commons.wikimedia.org/wiki/File:Einstein_patentoffice.jpg" }
   - { label: "Clifford Will, Special relativity: a centenary perspective (2005): the muon measurements", url: "https://arxiv.org/abs/gr-qc/0504085" }
   - { label: "NIST, Meter", url: "https://www.nist.gov/si-redefinition/meter" }
+  - { label: "CERN, facts and figures about the LHC", url: "https://home.cern/resources/faqs/facts-and-figures-about-lhc" }
+  - { label: "University of Maryland, the Rossi and Hall muon experiment (lecture notes)", url: "https://pages.astro.umd.edu/~rmushotz/ASTRO340/class08_RM.pdf" }
+  - { label: "IAU 2015 Resolution B3, the Sun's nominal luminosity", url: "https://arxiv.org/abs/1510.07674" }
 questions:
   - kind: recall
     q: "What is odd about the speed of light, compared with a ball thrown from a moving train?"

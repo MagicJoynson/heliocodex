@@ -9,6 +9,7 @@ sources:
   - { label: "NASA image library, Engineers lower MOXIE into Perseverance (PIA24176)", url: "https://images.nasa.gov/details/PIA24176" }
   - { label: "NASA, Apollo 11 mission overview (launch 16 July 1969; lunar orbit at 75 hours 50 minutes)", url: "https://www.nasa.gov/history/apollo-11-mission-overview/" }
   - { label: "NASA/JPL, Mars 2020 Perseverance quick facts (launch 30 July 2020, landing 18 February 2021)", url: "https://www.jpl.nasa.gov/news/press_kits/mars_2020/landing/quick_facts" }
+  - { label: "NASA, Weather on the Moon", url: "https://science.nasa.gov/moon/weather-on-the-moon/" }
 recheck: { what: "The Artemis, Moon base and Chinese landing plans and dates, and whether Starship has been refuelled in orbit", by: 2027-02-13 }
 questions:
   - kind: recall

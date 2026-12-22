@@ -69,7 +69,7 @@ $$
 F = \sigma T^4, \qquad \sigma = \frac{2 \pi^5 k^4}{15 c^2 h^3}
 $$
 
-The $T^4$ is the Stefan-Boltzmann law: double the temperature and the power goes up 16 times. Put in NIST's values of $k$, $c$ and $h$ and $\sigma$ comes out at ${5.670\,374 \times 10^{-8}}$ W m⁻² K⁻⁴, NIST's own value to every figure given. Josef Stefan found the $T^4$ by experiment in 1879. Planck's formula explains it, and gives the constant from three of the basic numbers of physics.
+The $T^4$ is the Stefan-Boltzmann law: double the temperature and the power goes up 16 times. Put in NIST's values of $k$, $c$ and $h$ and $\sigma$ comes out at ${5.670\,374 \times 10^{-8}}$ W m<sup>−2</sup> K<sup>−4</sup>, NIST's own value to every figure given. Josef Stefan found the $T^4$ by experiment in 1879. Planck's formula explains it, and gives the constant from three of the basic numbers of physics.
 
 **The Sun's temperature from its sunlight.** Above the air, the Earth gets 1,361 watts on each square metre facing the Sun. That light left the Sun's surface, of radius 695,700 km, and has spread out over a sphere the size of the Earth's orbit. So each square metre of the Sun's surface gives out 1,361 times $(1 \ \text{au}/R_\odot)^2$, which is 46,000 times as much, ${6.29 \times 10^7}$ watts. Set that equal to $\sigma T^4$ and ${T = 5{,}772}$ K. That is the Sun's surface temperature, as the International Astronomical Union defines it.
 

@@ -14,6 +14,8 @@ sources:
   - { label: "Madhusudhan and others, New constraints on DMS and DMDS in the atmosphere of K2-18 b from JWST MIRI (arXiv, 2025)", url: "https://arxiv.org/abs/2504.12267" }
   - { label: "Taylor, Are there spectral features in the MIRI/LRS transmission spectrum of K2-18b? (arXiv, 2025)", url: "https://arxiv.org/abs/2504.15916" }
   - { label: "Stevenson and others, K2-18b does not meet the standards of evidence for life (arXiv, 2025)", url: "https://arxiv.org/abs/2508.05961" }
+  - { label: "CORDIS, Water bears survive the space environment, 2008", url: "https://cordis.europa.eu/article/id/29839-water-bears-survive-space-environment-study-shows" }
+  - { label: "USGS, Age of the Earth", url: "https://pubs.usgs.gov/gip/geotime/age.html" }
 questions:
   - kind: recall
     q: "Why is carbon the backbone of life rather than silicon?"

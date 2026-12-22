@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, Basics of Space Flight: gravity and mechanics", url: "https://science.nasa.gov/learn/basics-of-space-flight/chapter3-1/" }
   - { label: "NASA, Moon facts", url: "https://science.nasa.gov/moon/facts/" }
@@ -8,6 +9,7 @@ sources:
   - { label: "NASA NSSDC Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
   - { label: "NASA, Tides", url: "https://science.nasa.gov/moon/tides/" }
   - { label: "NASA NSSDC Moon fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
+  - { label: "NASA NSSDC, Apollo 15: the dates on the Moon", url: "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1971-063C" }
 questions:
   - kind: recall
     q: "If you go twice as far from the middle of the Earth, what happens to the pull of gravity?"

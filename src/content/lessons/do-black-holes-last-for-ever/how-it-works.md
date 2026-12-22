@@ -9,6 +9,7 @@ sources:
   - { label: "S. W. Hawking, Black hole explosions?, Nature 248 (1974)", url: "https://www.nature.com/articles/248030a0" }
   - { label: "NASA image library, Stephen Hawking at NASA's 50th anniversary lecture", url: "https://images.nasa.gov/details/200804210009HQ" }
   - { label: "NASA image library, Fermi sees the gamma-ray sky", url: "https://images.nasa.gov/details/GSFC_20171208_Archive_e002215" }
+  - { label: "LHAASO Collaboration 2025, a search of the whole sky for the last flashes of small black holes", url: "https://arxiv.org/abs/2505.24586" }
 questions:
   - kind: recall
     q: "How does the temperature of a black hole change as its mass goes up?"
@@ -42,7 +43,7 @@ The last one would be about a tenth of a millimetre across. Nothing is known tha
 
 **The last second.** With one second to go, a black hole has a mass of about 230 tonnes, the mass of a large aeroplane, packed into a space far smaller than an atom. All of it becomes energy: about 20 thousand million million million joules, or about 5 million megatonnes of TNT. That is about 100,000 times the largest bomb ever exploded. Worked out here from the formula, taking that bomb as 50 megatonnes. What happens at the very end nobody knows, because the sum stops working when the black hole is small enough.
 
-**The small ones.** A black hole made at the birth of the universe with less than about 500 billion kilograms, the mass of a small mountain, would have gone by now. One with just that mass would be flashing out today. It would be about the size of a single proton. NASA's Fermi telescope has been watching for such flashes in gamma rays since 2008 and by 2024 had found none.
+**The small ones.** A black hole made at the birth of the universe with less than about 500 billion kilograms, the mass of a small mountain, would have gone by now. One with just that mass would be flashing out today. It would be about the size of a single proton. Searches for such flashes with NASA's Fermi telescope, and with the LHAASO detector in China up to 2024, have found none.
 
 **Tests in the laboratory.** In 2016 Jeff Steinhauer in Israel reported a matching effect in a cold fluid made to flow faster than sound moves through it, so that sound cannot escape from part of it. A faint hiss came from the edge, as Hawking's sums said it should. This shows the mathematics works. It does not show that real black holes do the same.
 

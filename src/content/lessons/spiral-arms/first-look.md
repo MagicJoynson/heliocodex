@@ -6,6 +6,9 @@ sources:
   - { label: "ESA/Hubble, The barred spiral galaxy NGC 1300 (2005)", url: "https://esahubble.org/images/opo0501a/" }
   - { label: "NASA, Galaxy types", url: "https://science.nasa.gov/universe/galaxies/types/" }
   - { label: "ESO, A postcard from extragalactic space? NGC 6744 (2011)", url: "https://www.eso.org/public/news/eso1118/" }
+  - { label: "NASA, Messier 51", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-51/" }
+  - { label: "NASA, Out of this whirl: the Whirlpool Galaxy", url: "https://science.nasa.gov/asset/hubble/out-of-this-whirl-the-whirlpool-galaxy-m51-and-companion-galaxy/" }
+  - { label: "OpenStax Astronomy 2e, 26.2 Types of galaxies", url: "https://openstax.org/books/astronomy-2e/pages/26-2-types-of-galaxies" }
 questions:
   - kind: recall
     q: "What is a spiral arm, if it is not a fixed string of stars?"

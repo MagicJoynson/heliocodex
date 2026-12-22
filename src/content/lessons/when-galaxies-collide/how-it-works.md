@@ -1,10 +1,13 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, galaxy evolution", url: "https://science.nasa.gov/universe/galaxies/evolution/" }
   - { label: "NASA Hubble, Caldwell 60 and 61, the Antennae galaxies", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-60-61/" }
   - { label: "ESA, Gaia uncovers a major event in the formation of the Milky Way", url: "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Galactic_ghosts_Gaia_uncovers_major_event_in_the_formation_of_the_Milky_Way" }
   - { label: "NASA 2012, Hubble shows the Milky Way is destined for a head-on collision", url: "https://science.nasa.gov/missions/hubble/nasas-hubble-shows-milky-way-is-destined-for-head-on-collision/" }
   - { label: "NASA 2025, Hubble casts doubt on the certainty of a galactic collision", url: "https://science.nasa.gov/missions/hubble/apocalypse-when-hubble-casts-doubt-on-certainty-of-galactic-collision/" }
+  - { label: "Sawala and others 2025, the Milky Way and Andromeda over the next 10 billion years", url: "https://arxiv.org/abs/2408.00064" }
+  - { label: "van der Marel and others 2012, the motion of Andromeda towards us", url: "https://arxiv.org/abs/1205.6864" }
 questions:
   - kind: recall
     q: "What is a galaxy that is making stars furiously after a collision called?"

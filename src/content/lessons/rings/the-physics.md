@@ -8,6 +8,7 @@ sources:
   - { label: "Buratti and others, Close Cassini flybys of Saturn's ring moons Pan, Daphnis, Atlas, Pandora, and Epimetheus (Science, 2019)", url: "https://doi.org/10.1126/science.aat2349" }
   - { label: "Spitale and Porco, Free unstable modes and massive bodies in Saturn's outer B ring (Astronomical Journal, 2010)", url: "https://arxiv.org/abs/0912.3489" }
   - { label: "Rappaport and others, The Roche limit for close-orbiting planets (2013): the fluid-body coefficient 2.44, after Roche", url: "https://arxiv.org/abs/1307.4080" }
+  - { label: "NASA, Cassini finds Saturn's rings coat tiny moons", url: "https://science.nasa.gov/missions/cassini/cassini-finds-saturns-rings-coat-tiny-moons/" }
 questions:
   - kind: recall
     q: "Which pieces of the rings go round faster, those near the inner edge or the outer edge?"

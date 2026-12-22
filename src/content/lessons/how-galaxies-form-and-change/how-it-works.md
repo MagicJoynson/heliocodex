@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "ESA/Hubble, Hubble Ultra Deep Field (heic0406a)", url: "https://esahubble.org/images/heic0406a/" }
   - { label: "ESA/Webb, JADES-GS-z14-0 (30 May 2024)", url: "https://esawebb.org/images/jades4/" }
@@ -7,6 +8,7 @@ sources:
   - { label: "ESA, Galactic ghosts: Gaia uncovers major event in the formation of the Milky Way (31 October 2018)", url: "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Galactic_ghosts_Gaia_uncovers_major_event_in_the_formation_of_the_Milky_Way" }
   - { label: "Sawala et al., No certainty of a Milky Way-Andromeda collision (Nature Astronomy, 2025; arXiv copy)", url: "https://arxiv.org/abs/2408.00064" }
   - { label: "NASA, NASA's Hubble Shows Milky Way is Destined for Head-On Collision (31 May 2012)", url: "https://science.nasa.gov/missions/hubble/nasas-hubble-shows-milky-way-is-destined-for-head-on-collision" }
+  - { label: "Kormendy and Ho 2013, how black holes and their galaxies grew", url: "https://arxiv.org/abs/1304.7762" }
 questions:
   - kind: recall
     q: "Which gathered first, dark matter or ordinary gas?"
@@ -49,7 +51,7 @@ The gas is another matter. Clouds of gas are huge and they do collide. They are 
 
 **The Milky Way's future, revised.** The Andromeda galaxy, 2.5 million light years away, is coming towards us at about 110 km a second. If it kept to that speed and came straight on, it would arrive in about 7 billion years (a sum). Gravity will speed it up, and for years the standard forecast was a collision in about 4 billion years. In 2025 a new study allowed for the pulls of two smaller neighbours and for the uncertainty in Andromeda's sideways motion, which is very hard to measure. It found only about an even chance that the two will merge within the next 10 billion years. It is a good example of a confident figure that newer measurements have loosened.
 
-**Black holes and their galaxies.** Nearly every large galaxy has a giant black hole in the middle, and the mass of the black hole is tied to the mass of the ball of stars round it: about a thousandth, give or take. That is strange, because the black hole's gravity matters only in the very centre. The likely link runs the other way. When gas pours into the black hole, the region round it blazes and drives fierce winds through the galaxy, which heat the gas or blow it out and so shut down the making of stars. The black hole and the galaxy seem to limit each other's growth.
+**Black holes and their galaxies.** Nearly every large galaxy has a giant black hole in the middle, and the mass of the black hole is tied to the mass of the ball of stars round it: a few thousandths, give or take. That is strange, because the black hole's gravity matters only in the very centre. The likely link runs the other way. When gas pours into the black hole, the region round it blazes and drives fierce winds through the galaxy, which heat the gas or blow it out and so shut down the making of stars. The black hole and the galaxy seem to limit each other's growth.
 
 **Where a galaxy lives matters.** A spiral that falls into a cluster of galaxies ploughs through the hot gas there at a thousand kilometres a second or more. The headwind strips its own gas out behind it in long streamers. With no gas it can make no more stars, and it fades to red. That is one reason the middles of clusters are full of red galaxies.
 

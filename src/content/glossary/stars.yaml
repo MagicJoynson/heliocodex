@@ -144,7 +144,7 @@ terms:
     term: Variable star
     also: [variable stars]
     short: "A star whose brightness changes, either because it swells and shrinks or because something passes in front of it."
-    more: "Mira, a red giant, takes 331 days over each cycle. Delta Cephei takes 5.366 days."
+    more: "Mira, a red giant, takes about 332 days over each cycle. Delta Cephei takes 5.366 days."
     see: [cepheid, binary-star, red-giant]
     lesson: the-distance-ladder
   - id: cepheid

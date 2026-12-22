@@ -79,6 +79,7 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
 <html lang="en-GB">
   <head>
     <meta charset="utf-8" />
+    <script is:inline src="/css-retry.js"></script>
     {[spectral300, spectral400, plexMono400, caslon].map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{`${title} · Heliocodex`.length > 60 ? title : `${title} · Heliocodex`}</title>

@@ -13,6 +13,7 @@ sources:
   - { label: "NASA, Pioneer 10", url: "https://science.nasa.gov/mission/pioneer-10/" }
   - { label: "NASA, Pioneer 10 crosses the asteroid belt", url: "https://www.nasa.gov/image-article/pioneer-10-crosses-the-asteroid-belt/" }
   - { label: "Astronomy magazine, How do spacecraft avoid collisions in the asteroid belt? (average gap about 965,600 km, quoting a university planetarium)", url: "https://www.astronomy.com/science/how-do-spacecraft-avoid-collisions-in-the-asteroid-belt/" }
+  - { label: "Mudgway, Uplink-Downlink: a history of the Deep Space Network (NASA SP-4227), radar returns from Venus in 1961", url: "https://www.nasa.gov/wp-content/uploads/2023/04/sp-4227.pdf" }
 questions:
   - kind: recall
     q: "About how many times further away is the nearest star than Neptune?"

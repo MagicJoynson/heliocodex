@@ -1,10 +1,12 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, What is a Lagrange point?", url: "https://science.nasa.gov/resource/what-is-a-lagrange-point/" }
   - { label: "NASA, James Webb Space Telescope", url: "https://science.nasa.gov/mission/webb/" }
   - { label: "NASA, SOHO", url: "https://science.nasa.gov/mission/soho/" }
   - { label: "NASA, How were the Trojan asteroids discovered and named?", url: "https://www.nasa.gov/missions/how-were-the-trojan-asteroids-discovered-and-named/" }
   - { label: "arXiv:2204.10316, Trojan populations and large collisions with Earth (abstract)", url: "https://arxiv.org/abs/2204.10316" }
+  - { label: "ESA, SOHO spacecraft observations interrupted (June 1998)", url: "https://www.esa.int/Newsroom/Press_Releases/SOHO_spacecraft_observations_interrupted" }
 questions:
   - kind: recall
     q: "Why can a spacecraft at the Sun–Earth L1 or L2 point go round the Sun in exactly one year?"
@@ -48,7 +50,7 @@ Nature uses them too. Thousands of asteroids are gathered at two of Jupiter's ba
 
 **Still moving.** A spacecraft at a balance point is not standing still. It is going round the Sun at 30 km a second, just as the Earth is. It only seems to stay put because it keeps pace with us exactly, like two runners side by side on a track.
 
-**The view from the sunward point.** A spacecraft at the point between the Earth and the Sun never has its view of the Sun blocked, day or night. One of them, called SOHO, has watched the Sun without a break since 1995. Along the way it has found more than 5,000 comets, most of them on their way to fall into the Sun.
+**The view from the sunward point.** A spacecraft at the point between the Earth and the Sun never has its view of the Sun blocked, day or night. One of them, called SOHO, has watched the Sun since 1996, apart from a few months in 1998 when contact with it was lost. Along the way it has found more than 5,000 comets, most of them on their way to fall into the Sun.
 
 **The view from the far point.** The point on the other side of the Earth, away from the Sun, is where Webb lives. The Sun, the Earth and the Moon are all behind it in the same direction, so one sunshade keeps the heat and glare of all three off its mirror.
 

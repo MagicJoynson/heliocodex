@@ -1,10 +1,12 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, galaxy evolution", url: "https://science.nasa.gov/universe/galaxies/evolution/" }
   - { label: "NASA, The Mice (NGC 4676): colliding galaxies, 300 million light-years away", url: "https://science.nasa.gov/asset/hubble/the-mice-ngc-4676-colliding-galaxies-with-tails-of-stars-and-gas" }
   - { label: "NASA, APOD: Peculiar galaxies of Arp 273 (over 300 million light-years)", url: "https://science.nasa.gov/image-article/apod-2025-january-9-peculiar-galaxies-of-arp-273/" }
   - { label: "NASA Hubble, Caldwell 60 and 61, the Antennae galaxies", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-60-61/" }
   - { label: "ESA, Gaia uncovers a major event in the formation of the Milky Way", url: "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Galactic_ghosts_Gaia_uncovers_major_event_in_the_formation_of_the_Milky_Way" }
+  - { label: "NASA 2022, galaxy collision creates a space triangle (NGC 2444 and 2445)", url: "https://science.nasa.gov/missions/hubble/galaxy-collision-creates-space-triangle-in-new-hubble-image" }
 questions:
   - kind: recall
     q: "What happens to the gas clouds when two galaxies collide?"

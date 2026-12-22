@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "ESA/Hubble, The last of the Frontier Fields: Abell 370 (2017)", url: "https://esahubble.org/images/heic1711a/" }
   - { label: "ESA/Hubble, Hubble captures a “lucky” galaxy alignment (2011)", url: "https://esahubble.org/images/potw1151a/" }
@@ -6,12 +7,13 @@ sources:
   - { label: "Huchra and others, 2237+0305: a new and unusual gravitational lens (1985). Redshifts 0.039 and 1.695", url: "https://ui.adsabs.harvard.edu/abs/1985AJ.....90..691H" }
   - { label: "ESA/Hubble, Hubble finds the most distant star ever seen (2022)", url: "https://esahubble.org/news/heic2203/" }
   - { label: "NASA, Roman Space Telescope: microlensing", url: "https://science.nasa.gov/mission/roman-space-telescope/microlensing/" }
-  - { label: "NASA Exoplanet Archive, planets by discovery method (counted 11 November 2026)", url: "https://exoplanetarchive.ipac.caltech.edu/" }
-  - { label: "Renn and Sauer, Eclipses of the Stars: Mandl, Einstein, and the Early History of Gravitational Lensing (Max Planck Institute for the History of Science, 2000)", url: "https://www.mpiwg-berlin.mpg.de/Preprints/P160.PDF" }
+  - { label: "NASA Exoplanet Archive, planets by discovery method (counted 22 December 2026)", url: "https://exoplanetarchive.ipac.caltech.edu/" }
+  - { label: "Valls-Gabaud, The conceptual origins of gravitational lensing (2012)", url: "https://arxiv.org/abs/1206.1165" }
   - { label: "Sauer and Schütz, Exploring Gravitational Lensing (arXiv, 2019)", url: "https://arxiv.org/abs/1905.07174" }
   - { label: "Walsh, Carswell and Weymann, 0957+561 A, B: twin quasistellar objects or gravitational lens? (Nature, 1979)", url: "https://www.osti.gov/etdeweb/biblio/5911385" }
   - { label: "Kundić and others 1997, A robust determination of the time delay in 0957+561A,B", url: "https://arxiv.org/abs/astro-ph/9610162" }
   - { label: "Kennefick, Not only because of theory: Dyson, Eddington and the competing myths of the 1919 eclipse expedition (2007)", url: "https://arxiv.org/abs/0709.0685" }
+  - { label: "Pascale and others, Is Earendel a star cluster? (Astrophysical Journal, 2025)", url: "https://arxiv.org/abs/2507.05483" }
 questions:
   - kind: recall
     q: "What can the bending of light by a cluster of galaxies be used to measure?"
@@ -36,6 +38,6 @@ When the line-up is a little off, the ring breaks into separate copies. The four
 
 The paths are not the same length, so the four pictures arrive at different times, and astronomers use the delays to measure how fast the universe is expanding. In 1937 Fritz Zwicky suggested that galaxies could act as lenses. The first example was found in 1979, when two close quasars turned out to be a single one seen twice.
 
-Bending the light also gathers it. Light that was heading wide of the Earth is turned towards us, so the thing behind looks brighter than it has any right to. In 2022 Hubble picked out a single star, nicknamed Earendel, whose light set out 12.9 billion years ago. A cluster of galaxies in front of it makes it look a thousand times brighter or more. Without that, no telescope could have seen it.
+Bending the light also gathers it. Light that was heading wide of the Earth is turned towards us, so the thing behind looks brighter than it has any right to. In 2022 astronomers using Hubble reported what looked like a single star, nicknamed Earendel, whose light set out 12.9 billion years ago. A study in 2025 argues that it may instead be a small, tight cluster of stars. A cluster of galaxies in front of it makes it look a thousand times brighter or more. Without that, no telescope could have seen it.
 
-A single star can do the same on a small scale. When one star drifts in front of another, the one behind brightens and fades again. If the nearer star has a planet, the planet adds a short flicker of its own. That flicker is how 292 planets had been found by 11 November 2026, by the count in NASA's Exoplanet Archive.
+A single star can do the same on a small scale. When one star drifts in front of another, the one behind brightens and fades again. If the nearer star has a planet, the planet adds a short flicker of its own. That flicker is how 296 planets had been found by 22 December 2026, by the count in NASA's Exoplanet Archive.

@@ -23,6 +23,7 @@ sources:
   - { label: "NASA, Apollo landing site coordinates", url: "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html" }
   - { label: "NASA image library, Earthset from Artemis II (art002e021278)", url: "https://images.nasa.gov/details/art002e021278" }
   - { label: "NASA image library, Harrison Schmitt beside a boulder (AS17-140-21496)", url: "https://images.nasa.gov/details/as17-140-21496" }
+  - { label: "NASA, Artemis II crew eclipses record for farthest human spaceflight", url: "https://www.nasa.gov/news-release/nasas-artemis-ii-crew-eclipses-record-for-farthest-human-spaceflight/" }
 questions:
   - kind: recall
     q: "Sputnik was a 58 cm metal ball with no engine. Why did it stay up for weeks?"

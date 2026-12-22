@@ -4,7 +4,6 @@ sources:
   - { label: "HYG star database v4.4, David Nash", url: "https://codeberg.org/astronexus/hyg" }
   - { label: "IAU, The Constellations (1922, Delporte, 1930)", url: "https://www.iau.org/IAU/IAU/Astronomy-FAQs/Constellations.aspx" }
   - { label: "Western Washington University, Spanel Planetarium, Precession", url: "https://astro101.wwu.edu/a101_precession.html" }
-  - { label: "University of Rochester, Precession of the equinoxes", url: "https://www.pas.rochester.edu/~blackman/ast104/precession.html" }
   - { label: "Ian Ridpath, Star Tales: Lacaille's southern survey", url: "http://www.ianridpath.com/startales/startales1d.html" }
   - { label: "Ian Ridpath, Star Tales: Bayer's Uranometria and Bayer letters", url: "http://www.ianridpath.com/startales/bayer.html" }
 questions:

@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, From Stargazers to Starships: the path of the Sun, the ecliptic", url: "https://pwg.gsfc.nasa.gov/stargaze/Secliptc.htm" }
   - { label: "NASA, From Stargazers to Starships: precession", url: "https://pwg.gsfc.nasa.gov/stargaze/Sprecess.htm" }

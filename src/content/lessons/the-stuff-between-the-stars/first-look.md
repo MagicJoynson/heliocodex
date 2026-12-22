@@ -3,6 +3,7 @@ sources:
   - { label: "OpenStax Astronomy 2e, 20.1 The interstellar medium", url: "https://openstax.org/books/astronomy-2e/pages/20-1-the-interstellar-medium" }
   - { label: "OpenStax Astronomy 2e, 20.2 Interstellar gas", url: "https://openstax.org/books/astronomy-2e/pages/20-2-interstellar-gas" }
   - { label: "ESO, How to become a star: the dark cloud Barnard 68 (2001)", url: "https://www.eso.org/public/news/eso0102/" }
+  - { label: "OpenStax Astronomy 2e, 20.3 Cosmic dust", url: "https://openstax.org/books/astronomy-2e/pages/20-3-cosmic-dust" }
 questions:
   - kind: recall
     q: "What is most of the stuff between the stars?"

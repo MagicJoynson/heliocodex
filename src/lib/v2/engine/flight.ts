@@ -574,9 +574,9 @@ export function createFlight(canvas: HTMLElement) {
     setGear,
     onGear(cb: (g: number) => void) { onGear = cb; },
     onPadFree(cb: () => void) { onPadFree = cb; },
-    /** the names lie over the view: a drag or a pinch that begins on one works as it does beside it */
-    dragFrom(el: HTMLElement) {
-      el.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') down(e, true); });
+    /** names and lines of text lie over the view: a drag or a pinch that begins on one works as it does beside it */
+    dragFrom(el: HTMLElement, when: () => boolean = () => true) {
+      el.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch' && when()) down(e, true); });
       el.addEventListener('pointermove', move); el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
     },
     onWheelIn(cb: (x: number, y: number, amount: number) => void) { onWheelIn = cb; },

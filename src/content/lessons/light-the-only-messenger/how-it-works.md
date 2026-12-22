@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, tour of the electromagnetic spectrum", url: "https://science.nasa.gov/ems/" }
   - { label: "NASA NSSDC Sun fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
@@ -7,6 +8,8 @@ sources:
   - { label: "Scholberg, Supernova Neutrino Detection (Annual Review of Nuclear and Particle Science)", url: "https://arxiv.org/abs/1205.6003" }
   - { label: "Vissani, Costantini, Fulgione et al., What is the Issue with SN1987A Neutrinos? (arXiv)", url: "https://arxiv.org/abs/1008.4726" }
   - { label: "NASA, Lunar rocks and soils from Apollo missions", url: "https://curator.jsc.nasa.gov/lunar/" }
+  - { label: "ESA, Hubble's panoramic view of the Andromeda Galaxy (2025)", url: "https://www.esa.int/ESA_Multimedia/Images/2025/01/Hubble_s_panoramic_view_of_the_Andromeda_Galaxy" }
+  - { label: "NIST, the metre", url: "https://physics.nist.gov/cuu/Units/meter.html" }
 questions:
   - kind: recall
     q: "What four things can be read from a spectrum?"

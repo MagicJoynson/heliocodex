@@ -5,6 +5,9 @@ sources:
   - { label: "Chandra X-ray Observatory, the Bullet Cluster", url: "https://chandra.harvard.edu/photo/2006/1e0657/" }
   - { label: "Nobel Prize in Physics 2011: the accelerating expansion of the universe", url: "https://www.nobelprize.org/prizes/physics/2011/summary/" }
   - { label: "ESA, Euclid", url: "https://www.esa.int/Science_Exploration/Space_Science/Euclid" }
+  - { label: "Chandra, Astronomers take the measure of dark matter in the universe (2001)", url: "https://chandra.harvard.edu/press/01_releases/press_090601clusters.html" }
+  - { label: "Center for Astrophysics, Galaxy clusters", url: "https://www.cfa.harvard.edu/index.php/research/topic/galaxy-clusters" }
+  - { label: "Nobel Prize in Physics 2011, popular science background", url: "https://www.nobelprize.org/prizes/physics/2011/popular-information/" }
 questions:
   - kind: recall
     q: "What did Fritz Zwicky find about the Coma Cluster in 1933?"

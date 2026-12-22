@@ -1,9 +1,15 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, Types of galaxy", url: "https://science.nasa.gov/universe/galaxies/types/" }
   - { label: "NASA, Large-scale structures", url: "https://science.nasa.gov/universe/galaxies/large-scale-structures/" }
   - { label: "NASA, Hubble views the star that changed the universe", url: "https://science.nasa.gov/missions/hubble/hubble-views-the-star-that-changed-the-universe/" }
   - { label: "NASA, the Andromeda Galaxy", url: "https://science.nasa.gov/universe/galaxies/andromeda/" }
+  - { label: "Lauer and others 2021, New Horizons measures the light of all galaxies", url: "https://arxiv.org/abs/2011.03052" }
+  - { label: "Conselice and others 2016, the number of galaxies", url: "https://arxiv.org/abs/1607.03909" }
+  - { label: "NASA, Galaxies", url: "https://science.nasa.gov/universe/galaxies/" }
+  - { label: "NASA Hubble, Messier 87", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-87/" }
+  - { label: "NASA Imagine the Universe, the Local Group", url: "https://imagine.gsfc.nasa.gov/features/cosmic/local_group_info.html" }
 questions:
   - kind: recall
     q: "How did astronomers learn that spiral smudges were other galaxies?"
@@ -47,7 +53,7 @@ Nearly every large galaxy has a very massive black hole at its centre. When gas 
 | Level | What it is | Size |
 |---|---|---|
 | Group | A few dozen galaxies. Ours, the Local Group, has more than 50 known members, most of them dwarfs | About 10 million light years |
-| Cluster | Hundreds to thousands of galaxies bound by gravity. The nearest large one is in Virgo, about 54 million light years away | 10 to 30 million light years |
+| Cluster | Hundreds to thousands of galaxies bound by gravity. The nearest large one is in Virgo, about 54 million light years away | Over 20 million light years for a big one such as Coma |
 | Supercluster | A loose gathering of groups and clusters | Hundreds of millions of light years |
 | The cosmic web | Threads and sheets of galaxies round nearly empty spaces called voids | Fills the universe |
 

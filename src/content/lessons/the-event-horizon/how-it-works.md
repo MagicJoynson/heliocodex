@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, Black holes", url: "https://science.nasa.gov/universe/black-holes/" }
   - { label: "ESO, first image of the black hole at the heart of our galaxy (2022)", url: "https://www.eso.org/public/news/eso2208-eht-mw/" }
@@ -8,6 +9,9 @@ sources:
   - { label: "MacTutor, Karl Schwarzschild", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Schwarzschild/" }
   - { label: "Scientific American, Pioneering Physicist John Wheeler Dies at 96", url: "https://www.scientificamerican.com/article/pioneering-physicist-john-wheeler-dies/" }
   - { label: "Nobel Committee for Physics, Scientific Background on the Nobel Prize in Physics 2020: Theoretical foundation for black holes", url: "https://www.nobelprize.org/uploads/2020/10/advanced-physicsprize2020.pdf" }
+  - { label: "LIGO and Virgo 2016, tests of general relativity with GW150914", url: "https://arxiv.org/abs/1602.03841" }
+  - { label: "Narayan and Heyl 2002, no X-ray bursts from black hole binaries", url: "https://arxiv.org/abs/astro-ph/0203089" }
+  - { label: "Abramowicz and Fragile 2013, the theory of accretion discs round black holes", url: "https://arxiv.org/abs/1104.5499" }
 questions:
   - kind: recall
     q: "How far out from a non-spinning horizon can light travel in a circle?"

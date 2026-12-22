@@ -77,5 +77,5 @@ Betelgeuse is the opposite case. At 3,600 K each square metre gives out about a 
 **Common mistakes.**
 
 - *A class tells you the size.* It tells you the temperature only. Betelgeuse and Proxima Centauri are both class M. One is among the largest stars known and the other is about a seventh as wide as the Sun.
-- *The Sun is an average star.* It is in the middle of the range of temperature, but because small red stars are so common, it outshines about nine stars in ten.
+- *The Sun is an average star.* It is in the middle of the range of temperature, but it is heavier than most stars, and because small red stars are so common, it outshines about nine stars in ten.
 - *The brightest-looking stars are the nearest.* Some are, like Sirius. Many are far away and very powerful, like Rigel.

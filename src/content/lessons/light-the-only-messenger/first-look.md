@@ -1,8 +1,11 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, tour of the electromagnetic spectrum", url: "https://science.nasa.gov/ems/" }
   - { label: "NASA, the Andromeda Galaxy", url: "https://science.nasa.gov/universe/galaxies/andromeda-galaxy/" }
   - { label: "NASA NSSDC Jupiter fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html" }
+  - { label: "ESA, Hubble's panoramic view of the Andromeda Galaxy (2025)", url: "https://www.esa.int/ESA_Multimedia/Images/2025/01/Hubble_s_panoramic_view_of_the_Andromeda_Galaxy" }
+  - { label: "NASA, OSIRIS-REx", url: "https://science.nasa.gov/mission/osiris-rex/" }
 questions:
   - kind: recall
     q: "About how old is the light of the Andromeda Galaxy that you see on a dark night?"

@@ -2,7 +2,7 @@
 title: "Cookies and storage"
 description: "Exactly what Heliocodex keeps in your browser, why, for how long and how to remove it. There are no cookies."
 lead: "Heliocodex sets no cookies, shows no adverts of its own and loads nothing from advertisers. The one outside service you can choose to load, a YouTube video, may show its own adverts. This page lists the only things it ever keeps on your device, how its visit counting works, how to switch that off, and what the site reads from your device."
-updated: 2026-12-20
+updated: 2026-12-22
 ---
 
 <div class="short-version">
@@ -31,7 +31,7 @@ We count visits with Cloudflare Web Analytics, so that we can see which pages ar
 </div>
 <noscript><p>The switch needs JavaScript. Without JavaScript, the counting script doesn't run either, so you are not being counted.</p></noscript>
 
-If your browser sends a Do Not Track or Global Privacy Control signal, the script isn't loaded at all, whatever the switch says. Clearing this site's data in your browser, or blocking cloudflareinsights.com with a content blocker, also stops it.
+If your browser sends a Do Not Track or Global Privacy Control signal, the script isn't loaded at all, whatever the switch says. Blocking cloudflareinsights.com with a content blocker also stops it. Clearing this site's data in your browser does not: it removes the note that you switched counting off, so press the switch again afterwards.
 
 ## 2. What this page covers
 
@@ -100,7 +100,7 @@ If you follow a link from a Heliocodex page to NASA, a journal or any other site
 
 - **The sky map place.** Tap **Forget my place** on the sky map. It removes the item at once.
 - **Saved pages and read lessons.** Use the Remove buttons or **Forget everything on this page** on the [Saved and read](/saved) page, or press the same button again on a page to undo it. Each removes the items at once.
-- **Everything the site keeps.** In your browser's settings, clear this site's data. The wording differs between browsers, but it is usually under Privacy, then Site settings or Cookies and site data, then heliocodex.com. Closing a private or incognito window also clears it.
+- **Everything the site keeps.** In your browser's settings, clear this site's data. The wording differs between browsers, but it is usually under Privacy, then Site settings or Cookies and site data, then heliocodex.com. Closing a private or incognito window also clears it. This also removes the note that you switched visit counting off.
 - **Visit counting.** Use the switch in section 1, send a Do Not Track or Global Privacy Control signal, or block cloudflareinsights.com.
 - **The note about graphics.** Closing the tab clears it.
 - **Your position.** Change the location permission for heliocodex.com in your browser's site settings.
@@ -110,6 +110,7 @@ If you follow a link from a Heliocodex page to NASA, a journal or any other site
 
 If we add anything that stores or reads information on your device, we will update this page first, change the date at the top, and ask for your consent where the law requires it.
 
+- **22 December 2026.** Corrected section 1: clearing this site's data does not stop visit counting.
 - **11 November 2026.** Added visit counting with Cloudflare Web Analytics, the opt-out switch and the notes about them.
 - **11 November 2026.** First version.
 

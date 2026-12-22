@@ -30,8 +30,8 @@ const magnets: Scene = {
 
 const ring = photoScene({
   src: '/img/learn/magnetar-sgr-1900-ring-spitzer.jpg',
-  caption: 'A real picture in infrared light from NASA’s Spitzer Space Telescope: a ring of warm dust about seven light years across round the magnetar SGR 1900+14, 20,000 light years away. The magnetar itself is in the middle of the ring and does not show in infrared. The bright spots are ordinary stars. Infrared has no colour, so the colours were chosen. Credit: NASA/JPL-Caltech.',
-  say: ['A ring round a magnetar', 'The magnetar is unseen in the middle, 20,000 light years away'], tag: 'Infrared picture', zoom: [1, 1.12], focus: [0.5, 0.5],
+  caption: 'A real picture in infrared light from NASA’s Spitzer Space Telescope: a ring of warm dust about seven light years across round the magnetar SGR 1900+14, at least 20,000 light years away. The magnetar itself is in the middle of the ring and does not show in infrared. The bright spots are ordinary stars. Infrared has no colour, so the colours were chosen. Credit: NASA/JPL-Caltech.',
+  say: ['A ring round a magnetar', 'The magnetar is unseen in the middle, at least 20,000 light years away'], tag: 'Infrared picture', zoom: [1, 1.12], focus: [0.5, 0.5],
 });
 
 // ---- 3. a starquake
@@ -79,7 +79,7 @@ const jets: Scene = {
   },
 };
 
-const boat = photoScene({ src: '/img/learn/grb-221009a-swift-rings.jpg', caption: RINGS, say: ['The brightest burst ever recorded', '9 October 2022, from 2.4 billion light years away'], tag: 'X-ray picture', zoom: [1, 1.1], focus: [0.5, 0.5] });
+const boat = photoScene({ src: '/img/learn/grb-221009a-swift-rings.jpg', caption: RINGS, say: ['The brightest burst ever recorded', '9 October 2022, from about 2 billion light years away'], tag: 'X-ray picture', zoom: [1, 1.1], focus: [0.5, 0.5] });
 
 const kilonova = photoScene({
   src: '/img/learn/kilonova-ngc4993-hubble.jpg',

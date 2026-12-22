@@ -36,7 +36,7 @@ let hdr = false;
 const htmlOf = (l: { entry: { rendered?: { html: string } } }) => (l.entry.rendered?.html ?? '').replace(/<th><\/th>/g, () => `<th><span class="vh">${(hdr = !hdr) ? 'Item' : 'Detail'}</span></th>`);
 // the bold lead-ins of the first look ("Try it with a torch.") become the lesson's signposts
 const parts: { id: string; name: string }[] = [];
-const signed = (html: string) => html.replace(/<p><strong>([^<]{3,70}?)\.?<\/strong>/g, (m, name) => { const id = `part-${parts.length + 1}`; parts.push({ id, name: name.trim() }); return `<p id="${id}"><strong>${name}</strong>`; });
+const signed = (html: string) => html.replace(/<p><strong>([^<]{3,70}?)\.?<\/strong>/g, (m, name) => { const id = `part-${parts.length + 1}`; parts.push({ id, name: name.trim() }); return `<p id="${id}">${m.slice(3)}`; });
 const firstLevel = levels.find((l) => l.id === 'first-look');
 const firstHtml = firstLevel ? signed(htmlOf(firstLevel)) : '';
 const hasEquations = levels.some((l) => l.entry.rendered?.html.includes('class="katex'));

@@ -10,6 +10,7 @@ sources:
   - { label: "Goodwin, Gribbin and Hendry, The Milky Way is just an average spiral (1997)", url: "https://arxiv.org/abs/astro-ph/9704216" }
   - { label: "NASA Imagine the Universe, The Milky Way (about 100 billion stars)", url: "https://imagine.gsfc.nasa.gov/science/objects/milkyway1.html" }
   - { label: "ESA, Planck and the cosmic microwave background (formed about 380,000 years after the Big Bang)", url: "https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_and_the_cosmic_microwave_background" }
+  - { label: "NPR, Which is greater, the number of sand grains on Earth or stars in the sky? (2012)", url: "https://www.npr.org/sections/krulwich/2012/09/17/161096233/which-is-greater-the-number-of-sand-grains-on-earth-or-stars-in-the-sky" }
 questions:
   - kind: recall
     q: "About how wide is the observable universe?"

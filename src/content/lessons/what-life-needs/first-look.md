@@ -6,6 +6,9 @@ sources:
   - { label: "ESA, Tiny animals survive exposure to space", url: "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Research/Tiny_animals_survive_exposure_to_space" }
   - { label: "Takai and others, Cell proliferation at 122°C and isotopically heavy CH4 production by a hyperthermophilic methanogen under high-pressure cultivation (PNAS, 2008)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2490668" }
   - { label: "NASA, Can we find life?", url: "https://science.nasa.gov/exoplanets/can-we-find-life/" }
+  - { label: "CORDIS, Water bears survive the space environment, 2008", url: "https://cordis.europa.eu/article/id/29839-water-bears-survive-space-environment-study-shows" }
+  - { label: "WHOI, the discovery of hydrothermal vents, 1979", url: "https://www.whoi.edu/feature/history-hydrothermal-vents/discovery/1979-2.html" }
+  - { label: "USGS, Grand Prismatic Spring", url: "https://www.usgs.gov/observatories/yvo/news/yellowstones-spectacular-spring-story-grand-prismatic-and-little-dipper" }
 questions:
   - kind: recall
     q: "What are the three things life on Earth needs?"

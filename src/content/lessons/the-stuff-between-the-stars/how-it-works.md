@@ -6,6 +6,10 @@ sources:
   - { label: "Hartmann, Investigations on the spectrum and orbit of delta Orionis, Astrophysical Journal 19, 268 (1904; scan in Internet Archive)", url: "https://archive.org/details/sim_astrophysical-journal_1904-05_19_4" }
   - { label: "Harvard CfA, A 1,000-light-year-wide bubble surrounds Earth (Local Bubble, 2022)", url: "https://www.cfa.harvard.edu/news/1000-light-year-wide-bubble-surrounding-earth-source-all-nearby-young-stars" }
   - { label: "Zucker et al., The Local Bubble's origin in star formation and supernovae (Nature 2022, arXiv)", url: "https://arxiv.org/abs/2201.05124" }
+  - { label: "OpenStax Astronomy 2e, 20.3 Cosmic dust", url: "https://openstax.org/books/astronomy-2e/pages/20-3-cosmic-dust" }
+  - { label: "OpenStax Astronomy 2e, 25.4 The centre of the galaxy", url: "https://openstax.org/books/astronomy-2e/pages/25-4-the-center-of-the-galaxy" }
+  - { label: "Schödel and others, Peering through the veil: near-infrared photometry and extinction for the Galactic nuclear star cluster (2010)", url: "https://arxiv.org/abs/0912.1273" }
+  - { label: "Trumpler, Absorption of light in the galactic system (Publications of the Astronomical Society of the Pacific, 1930)", url: "https://astronomia-estelar-unlp.github.io/web/pbworks-export/files/125441288_1930PASP...42..214T.pdf" }
 questions:
   - kind: recall
     q: "Why does dust make a star look redder?"
@@ -46,7 +50,7 @@ questions:
   <figcaption><b>A chart.</b> How many atoms there are in a cubic centimetre. The bars are drawn by powers of ten: the bar for air would otherwise be longer than the Solar System is wide.</figcaption>
 </figure>
 
-**A worked example: how empty.** Spread evenly, the gas of the Galaxy would come to about one atom in each cubic centimetre. The air you are breathing has about 50 million million million (a sum from its density). Most of the space between the stars is a better vacuum than any pump on the Earth can make.
+**A worked example: how empty.** Spread evenly, the gas of the Galaxy would come to about one atom in each cubic centimetre. The air you are breathing has about 50 million million million atoms in the same space (a sum from its density). Most of the space between the stars is a better vacuum than any pump on the Earth can make.
 
 Yet the volumes are so vast that it adds up. A ball of average space two light years across holds about three times the mass of Jupiter in gas (a sum). Near the Sun the gas is thinner than average, about a tenth of an atom in each cubic centimetre, and a ball reaching from here to the nearest star holds about a fiftieth of the mass of the Sun (a sum). To make a star, gravity has to gather gas from a region many light years across.
 

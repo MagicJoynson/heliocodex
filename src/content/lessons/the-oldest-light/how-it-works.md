@@ -10,6 +10,8 @@ sources:
   - { label: "Planck Collaboration, Planck 2018 results. I. Overview and the cosmological legacy of Planck (arXiv:1807.06205)", url: "https://arxiv.org/abs/1807.06205" }
   - { label: "Planck Collaboration, Planck 2018 results. VI. Cosmological parameters (arXiv:1807.06209)", url: "https://arxiv.org/abs/1807.06209" }
   - { label: "Nobel Prize in Physics 2006 (COBE)", url: "https://www.nobelprize.org/prizes/physics/2006/summary/" }
+  - { label: "Peebles, Discovery of the hot Big Bang: what happened in 1948 (2013)", url: "https://arxiv.org/abs/1310.2146" }
+  - { label: "Princeton Alumni Weekly, cosmic consciousness", url: "https://paw.princeton.edu/article/rally-round-cannon-cosmic-consciousness" }
 questions:
   - kind: recall
     q: "What happened in 1964 at Bell Laboratories?"
@@ -51,7 +53,7 @@ The later Planck spacecraft, with a sharper map, gave 13.8 billion years, which 
 
 **The map's colours.** The map shows microwaves, which have no colour. Red was chosen for the slightly warmer patches and blue for the slightly cooler. The glow of our own galaxy, which lies across the middle of the sky, has been taken out.
 
-**How the glow was found.** In 1964 Arno Penzias and Robert Wilson were testing a radio antenna at wavelengths of about 7 centimetres and could not get rid of a faint hiss. It came from every direction, day and night, in every season. They checked the wiring. They cleared out a pair of pigeons that were nesting in the horn and cleaned up after them. The hiss stayed. Meanwhile, 60 km away at Princeton, a group led by Robert Dicke was building an instrument to look for exactly this glow. A telephone call between the two groups settled what the hiss was. Penzias and Wilson put its temperature at 3.5 degrees above absolute zero, and their published note reports the excess signal and, rather than explaining it themselves, points to the explanation offered by Dicke's group in a companion paper.
+**How the glow was found.** In 1964 Arno Penzias and Robert Wilson were testing a radio antenna at wavelengths of about 7 centimetres and could not get rid of a faint hiss. It came from every direction, day and night, in every season. They checked the wiring. They cleared out a pair of pigeons that were nesting in the horn and cleaned up after them. The hiss stayed. Meanwhile, 40 km away at Princeton, a group led by Robert Dicke was building an instrument to look for exactly this glow. A telephone call between the two groups settled what the hiss was. Penzias and Wilson put its temperature at 3.5 degrees above absolute zero, and their published note reports the excess signal and, rather than explaining it themselves, points to the explanation offered by Dicke's group in a companion paper.
 
 **The numbers.** The fog cleared about 380,000 years after the start, when the gas had cooled to about 3,000 degrees above absolute zero, and it then glowed orange-white, much as the surface of a cool star does. Today the glow is at 2.725 degrees. The ratio of the two, about 1,100, is how much the universe has stretched since, and the light has been stretched with it: its peak has moved from about one thousandth of a millimetre, just beyond red, to about one millimetre, a microwave (sums from the two temperatures).
 

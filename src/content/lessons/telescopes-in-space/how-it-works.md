@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, Hubble Space Telescope: about and mission facts", url: "https://science.nasa.gov/mission/hubble/overview/about-hubble/" }
   - { label: "NASA, The History of Hubble", url: "https://science.nasa.gov/mission/hubble/overview/the-history-of-hubble/" }
@@ -31,6 +32,8 @@ sources:
   - { label: "NASA, Primary Mirror for NASA's Roman Space Telescope Completed", url: "https://www.nasa.gov/missions/roman-space-telescope/primary-mirror-for-nasas-roman-space-telescope-completed" }
   - { label: "ESA/Hubble, M100 before and after the first servicing mission", url: "https://esahubble.org/images/opo9401a/" }
   - { label: "ESA/Webb, Webb's first deep field", url: "https://esawebb.org/images/weic2209a/" }
+  - { label: "NASA/JPL, NASA releases first images from Nancy Grace Roman Space Telescope (7 December 2026)", url: "https://www.jpl.nasa.gov/news/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/" }
+  - { label: "NASA, Roman completes orbital insertion burn, arrives at L2 (11 December 2026)", url: "https://science.nasa.gov/blogs/roman/2026/12/11/nasas-roman-completes-orbital-insertion-burn-arrives-at-l2/" }
 questions:
   - kind: recall
     q: "What went wrong with Hubble’s mirror?"
@@ -74,7 +77,7 @@ questions:
   <figcaption><b>A chart.</b> When each telescope in the table worked. The ones still working are in gold and stop at today. The Webb telescope and the newest, Roman, are not in the table and are left out.</figcaption>
 </figure>
 
-**The newest.** NASA's Nancy Grace Roman Space Telescope was launched on 30 August 2026 and is on its way to the same balance point as Webb. Its mirror is the same size as Hubble's, but each picture takes in about 100 times as much sky. It is named after the NASA astronomer who did most to get Hubble built. Its first science pictures are expected early in 2027.
+**The newest.** NASA's Nancy Grace Roman Space Telescope was launched on 30 August 2026 and reached the same balance point as Webb on 8 December. Its mirror is the same size as Hubble's, but each picture takes in about 100 times as much sky. It is named after the NASA astronomer who did most to get Hubble built. NASA released its first pictures from it on 7 December 2026.
 
 **Is the ground finished, then?** No. A mirror on the ground can be far bigger and far cheaper, and can be mended on a Tuesday afternoon. Modern telescopes on mountains measure the shaking of the air and bend a small mirror hundreds of times a second to undo it. The largest now being built has a mirror 39 metres across. The two kinds work together: the ground for size, and space for the kinds of light that never arrive.
 

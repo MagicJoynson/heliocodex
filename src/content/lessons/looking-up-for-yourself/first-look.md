@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA Night Sky Network, Stargazing for beginners", url: "https://science.nasa.gov/solar-system/skywatching/night-sky-network/may2024-night-sky-notes/" }
   - { label: "Royal Museums Greenwich, Astronomy without a telescope", url: "https://www.rmg.co.uk/stories/space-astronomy/astronomy-naked-eye" }
