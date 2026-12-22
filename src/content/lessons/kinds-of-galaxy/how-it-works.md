@@ -32,6 +32,11 @@ questions:
 
 Hubble arranged these in a diagram shaped like a tuning fork, with ellipticals on the handle and spirals on the two prongs. He did not mean it as a life story, and it is not one. Galaxies do not turn from one kind into the next along the fork.
 
+<figure class="photo">
+  <img src="/img/learn/charts/four-kinds-of-galaxy.svg" alt="Four panels, each with a simple drawing. Spiral: a disc with a bulge and arms, plenty of new stars. Elliptical: a smooth ball with no disc and very little gas. Lenticular: a disc and bulge with no arms, little gas. Irregular: a few uneven clumps with no regular shape, often plenty of gas." width="800" height="680" loading="lazy" />
+  <figcaption><b>A diagram.</b> The four kinds from the table above, drawn as simple shapes with what each holds. The shapes are schematic, not pictures of real galaxies.</figcaption>
+</figure>
+
 **Sizes.** The range is enormous. The smallest dwarf galaxies have a few thousand stars and are fainter than some single stars. Dwarfs are by far the commonest galaxies, though the hardest to see. The largest ellipticals hold more than a trillion stars. The Milky Way is on the large side.
 
 **Why the shapes differ.** Much of the answer is collisions. A cloud of gas that settles gently keeps its spin and flattens into a disc, which is how spirals form. When two large galaxies collide, their stars almost never hit one another, because the gaps between stars are so wide. But their gravity scrambles the neat orbits into random ones, and the gas is used up or thrown out in a burst of star making. What is left is a smooth elliptical with little gas. This is why the giant ellipticals are found in the middle of crowded clusters, where collisions are most frequent. In the early universe, seen by looking far away, galaxies are smaller, clumpier and more often colliding.

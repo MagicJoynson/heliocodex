@@ -40,6 +40,11 @@ The Pleiades are the best known. The cluster is roughly 445 light years away, th
 
 **Globular clusters.** A globular cluster is a different thing: far more stars, far closer together, pulled into a ball by their combined gravity. That strong grip is why globular clusters do not break up. M13, in the constellation Hercules, is one that binoculars will show. It is 25,000 light years away and holds over 100,000 stars. Near its middle the stars are about a hundred times more crowded than they are round the Sun, close enough that two can sometimes collide and make a new star.
 
+<figure class="photo">
+  <img src="/img/learn/charts/cluster-sizes.svg" alt="Two bars on a scale where each step is ten times the last. An open cluster holds from a few dozen to a few thousand stars, and the Pleiades has over 1,000. A globular cluster holds from several thousand to millions, and M13 has over 100,000." width="800" height="560" loading="lazy" />
+  <figcaption><b>A chart.</b> How many stars the two kinds hold. The bars show the ranges in the table above, drawn roughly. The dots are the Pleiades and M13, each with more than the number shown. Each step along the bottom is ten times the one before.</figcaption>
+</figure>
+
 Old stars are mostly reddish, the hot blue ones having burnt out long ago, so a globular cluster looks redder than an open one. Our neighbour galaxy Andromeda has over 400 of them.
 
 **Why clusters are useful.** The stars of a cluster were born together from one cloud, and they are all at very nearly the same distance from us. So when one star in a cluster looks brighter than another, it really is brighter, and not just nearer. That makes a cluster a fair test of how stars of different masses live. It is how the faint white dwarfs in the cluster M4 could be picked out and compared in 1995, more than 75 of them in one picture.

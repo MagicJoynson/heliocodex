@@ -35,6 +35,11 @@ Working out the shape of the Milky Way is like mapping a forest from one spot in
 
 The disc is a hundred times wider than it is thick, the same proportions as a CD.
 
+<figure class="photo">
+  <img src="/img/learn/charts/milky-way-from-above.svg" alt="A round disc seen from above with a short bar across its middle. The Sun sits a little below and left of the centre. Labels give the bar as about 30,000 light years long, the Sun 27,000 light years from the centre, and the disc about 100,000 light years across." width="800" height="740" loading="lazy" />
+  <figcaption><b>A diagram, drawn to scale.</b> The Milky Way from above, as astronomers piece it together from measurements. It is not a photograph, because nothing we have made has left the galaxy. Only the distances are drawn to scale: the bar’s length is uncertain, and the directions are only for the picture.</figcaption>
+</figure>
+
 **How many stars.** Stars cannot be counted one by one, so the number comes from the galaxy's mass and the mix of stars seen nearby. Estimates run from 100 billion to 400 billion. The whole galaxy, dark matter included, has a mass of roughly a trillion Suns. That figure is uncertain by a factor of two.
 
 **Where we are.** The Sun is about 27,000 light years from the centre, close to the middle plane of the disc, on the inner edge of a minor arm. It moves at about 230 km/s round the centre and takes about 230 million years to go round once. Since the Sun formed it has been round about 20 times. The last time it was at this point in its orbit, the first dinosaurs were just appearing.

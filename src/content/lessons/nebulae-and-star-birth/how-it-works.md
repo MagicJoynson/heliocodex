@@ -53,4 +53,9 @@ A heavy star ends in a supernova, which throws its material out at 15,000 to 40,
 
 **Round again.** The gas thrown out by dying stars mixes back into the clouds between the stars, carrying the new elements those stars made. Later stars form from it.
 
+<figure class="photo">
+  <img src="/img/learn/charts/star-birth-cycle.svg" alt="Four steps in a row joined by arrows: a cold cloud of gas and dust, a protostar heated as it falls in, a star held up by fusion, and a dying star blowing its gas out. A long arrow runs back underneath from the last step to the first, labelled: the gas mixes into new clouds." width="800" height="510" loading="lazy" />
+  <figcaption><b>A diagram.</b> The round trip described above, from a cold cloud to a star and back into a cloud.</figcaption>
+</figure>
+
 **What the 3D view shows.** The view of the night sky draws stars, not clouds, so the Orion Nebula itself is not there. What you can find is where it lies: in Orion, among the stars that hang below the three of the belt.

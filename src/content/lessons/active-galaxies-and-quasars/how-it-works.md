@@ -31,6 +31,11 @@ questions:
 | Torus | A clumpy ring of cooler dust round the disc, shaped like a doughnut, which hides the centre from some directions |
 | Jets | In about one active galaxy in ten, a small part of the gas is driven out in two narrow beams at right angles to the disc, at nearly the speed of light |
 
+<figure class="photo">
+  <img src="/img/learn/charts/active-galaxy-engine.svg" alt="A side view of the engine of an active galaxy. A black hole at the centre inside a thin, bright accretion disc, with a wide ring of dust called the torus round it and two narrow jets going straight up and down from the hole." width="800" height="600" loading="lazy" />
+  <figcaption><b>A diagram.</b> The parts in the table above, seen from the side. It is a sketch and is not to scale: the jets can reach far beyond the galaxy.</figcaption>
+</figure>
+
 **How anyone knew it was a black hole.** The first clue was how quickly the brightness changes. Quick changes point to a small source, because something very large cannot brighten and fade all at once. Great power, quick changes and a small volume together pointed to gas falling onto a black hole, one of the only things that can give out so much energy from so little room.
 
 In 2019 the engine of one active galaxy was photographed. M87 is a massive elliptical galaxy in the Virgo cluster. A network of eight radio telescopes working as one showed the shadow of its black hole, which is about 55 million light years away and has the mass of 6.5 billion Suns.

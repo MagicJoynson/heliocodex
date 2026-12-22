@@ -40,6 +40,11 @@ Two lessons are usually drawn. Life may start readily where conditions allow, th
 
 None of these missions is designed to find life outright. They are designed to find out whether each place could support it.
 
+<figure class="photo">
+  <img src="/img/learn/charts/missions-to-find-life.svg" alt="A time line from 2020 to 2035 with a bar for each place. Mars: Perseverance at work from 2021 and still going. Europa: Clipper, from launch in October 2024 to arrival in April 2030. Enceladus: no mission on its way yet. Titan: Dragonfly, from a launch planned for 2028 to arrival in late 2034." width="800" height="456" loading="lazy" />
+  <figcaption><b>A chart.</b> When each mission is at work, from the table above. Dates after today are plans and can slip.</figcaption>
+</figure>
+
 **Round other stars.** No spacecraft can reach another star's planets in any useful time, so the search is done with light. A biosignature is something measurable from far away that would be hard to explain without life. The best example is in our own air. Oxygen and methane destroy one another, so finding both together means something keeps supplying them. On Earth that something is life.
 
 Reading the air of a small rocky planet is at the edge of what the Webb telescope can do, and no biosignature has been confirmed. There have been claims: a gas called phosphine on Venus in 2020, and a sulphur compound on the planet K2-18 b in 2025. Other teams looking at the same or newer data did not agree, and neither claim is accepted.

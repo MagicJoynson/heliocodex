@@ -36,6 +36,11 @@ questions:
 
 **Two tails.** Sunlight itself gives a very slight push, enough to drive the dust outwards into a wide, curving tail. The gas is treated differently. Ultraviolet light strips electrons from it, and the solar wind, the stream of charged particles flowing out from the Sun, catches hold of the charged gas and carries it straight back. So a bright comet has two tails that fan apart. Both point away from the Sun. After a comet has passed the Sun and is heading out again, it travels tail first.
 
+<figure class="photo">
+  <img src="/img/learn/charts/comet-two-tails.svg" alt="A comet with the Sun to its left. A bright dot, the nucleus, inside a round glow, the coma. Two tails stream away from the Sun to the right: a narrow straight one for the gas, and a broader curved one for the dust." width="800" height="490" loading="lazy" />
+  <figcaption><b>A diagram.</b> A comet with the two tails described above. Both point away from the Sun, whichever way the comet is moving. Not to scale: the tails are far longer than the nucleus.</figcaption>
+</figure>
+
 **Where they come from.** Comets come in two families, and each points back to a different store of icy bodies.
 
 Short-period comets go round in less than 200 years, mostly close to the plane of the planets. They come from the region of the Kuiper Belt, just beyond Neptune. Halley's Comet is the famous one: it returns about every 76 years, was last near the Sun in 1986, and is due back in 2061.
