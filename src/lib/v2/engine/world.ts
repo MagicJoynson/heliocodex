@@ -409,6 +409,13 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   };
   const aimOf = (id: string) => ({ id, name: id === 'sun' ? 'The Sun' : PLANET_NAMES[id] ?? system.body(id)?.name ?? id, metres: Math.max(0, len(sub(posOf(id), flight.pos)) - radOf(id)) });
   flight.dragFrom(deep.labels);
+  flight.wheelFrom(deep.labels);
+  flight.onAim((x, y) => {
+    const id = pickAt(x, y);
+    if (!id) return null;
+    const to = sub(posOf(id), flight.pos), d = len(to);
+    return d > radOf(id) ? { way: scale(to, 1 / d), far: d - radOf(id) } : null;
+  });
   // ---- which words on the page have a world behind them, so the page can darken the picture there and nowhere else.
   // Worked out from where each world is, not read back from the picture, so it costs next to nothing and can follow every frame
   let words: { boxes: DOMRect[]; tell: (cover: number[], wall: number, glare: number) => void } | null = null;
@@ -473,7 +480,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     wheelAt = now;
     if (wheelAcc < 360) return;
     const id = pickAt(x, y);
-    if (id) { wheelAcc = 0; engine.flyTo({ target: id }).catch(() => {}); }
+    // not the one you are already circling: flying to it again would put you back at the distance you arrived at
+    if (id && len(sub(posOf(id), flight.focus.centre())) > radOf(id)) { wheelAcc = 0; engine.flyTo({ target: id }).catch(() => {}); }
   });
 
   // ---- the way in: the whole Solar System from 30 au, looking down at it from about 30° above the
@@ -567,6 +575,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     post?.fit();
     camera.aspect = w / h;
     camera.fov = THREE.MathUtils.clamp(55 / Math.min(1, camera.aspect * 1.3), 55, 78);
+    flight.setFov(camera.fov);
     camera.updateProjectionMatrix();
     for (const l of layers) sizeLayer(l);
   }

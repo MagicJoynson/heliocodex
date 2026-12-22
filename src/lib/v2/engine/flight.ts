@@ -10,14 +10,15 @@ import { add, clamp, cross, dot, len, norm, scale, slerp, smooth, sub, type V3 }
  * - cruise: going from one focus to another. The view slides and zooms like a map (out a little, across,
  *   back in), keeping the direction it looks in, so almost nothing turns. Short: two to five seconds.
  * - free: flying yourself, for skimming the ground. W A S D, E and Q. Esc goes back to orbit.
- *   A pinch works here too, as on a map: spread your fingers to halve the distance to what you are looking at,
- *   close them to double it. A share of the distance, never a speed, so it is gentle near the ground and
- *   can never reach the surface. During a trip a pinch does nothing: the trip has the camera.
+ *   The wheel and a pinch zoom, as on a map: they take a share of the distance, never a speed, so they are
+ *   gentle near the ground and can never reach the surface. The wheel closes in on what is under the pointer and
+ *   backs straight out; a pinch works on what is mid-view. A drag takes hold of the view: what you grab goes
+ *   where your hand goes, as it does when you turn a world in orbit. During a trip neither zooms: the trip has the camera.
  *
  * Anything that would turn the view suddenly (leaving free flight, say) is blended over half a second.
  *
- * Comfort: a look turns the view by a small, steady amount for each pixel dragged (about 0.08 degrees at the
- * default), it stops within a quarter of a second of letting go, the horizon is never rolled by the camera on
+ * Comfort: a drag in free flight turns the view by the angle a pixel covers, so the sky stays under the pointer
+ * (about 0.06 degrees a pixel on a desktop screen at the default), it stops within a quarter of a second of letting go, the horizon is never rolled by the camera on
  * its own beyond a slow, constant-rate levelling, and a trip begins by turning to face where it is going.
  */
 
@@ -82,9 +83,14 @@ export function createFlight(canvas: HTMLElement) {
   let onGear: ((g: number) => void) | null = null;
   let onPadFree: (() => void) | null = null;
   let onWheelIn: ((x: number, y: number, amount: number) => void) | null = null;
+  /** asks the world what the pointer is on, when the line through it meets nothing: a world too small to hit */
+  let onAim: ((x: number, y: number) => { way: V3; far: number } | null) | null = null;
+  let fovDeg = 55;
+  /** the angle one pixel covers in the middle of the view, radians */
+  const pixelAngle = () => (2 * Math.tan(THREE.MathUtils.degToRad(fovDeg / 2))) / Math.max(1, canvas.clientHeight);
   const setGear = (g: number) => { const n = clamp(Math.round(g), 0, GEARS.length); if (n !== gear) { gear = n; onGear?.(gear); } };
   let lastFloor = 0, lastR = 0, floorOff = 0;
-  let wheelAcc = 0, wheelAt = 0;
+  let wheelRun = 0, wheelAt = 0, wheelSign = 0;
   let reduced = false; // reduced motion: no drift after a drag, faster settling
   let lookSens = 1; // the look slider: 1 is about 0.08 degrees of turn for each pixel dragged
   let lastLookAt = -1e9; // when you last turned the view yourself (levelling waits for a moment of calm)
@@ -135,8 +141,10 @@ export function createFlight(canvas: HTMLElement) {
   let pinch0 = 0;
   /** the finger left down after a pinch turns nothing until it has clearly set off on a drag of its own */
   let resting: { x: number; y: number } | null = null;
-  /** what is left to do of a pinch in free flight, as the logarithm of how many times nearer (below 0) or further */
+  /** what is left to do of a pinch or a turn of the wheel in free flight, as the logarithm of how many times nearer (below 0) or further */
   let pinchLeft = 0;
+  /** where the pointer was when the wheel last closed in; null for a pinch, and for backing out, which work from mid-view */
+  let zoomAt: { x: number; y: number } | null = null;
   let onTap: ((x: number, y: number) => void) | null = null;
   const down = (e: PointerEvent, onName = false) => {
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t0: performance.now(), onName });
@@ -168,7 +176,7 @@ export function createFlight(canvas: HTMLElement) {
         // two fingertips almost touching: a pixel there would be a leap, so the gap counts as at least 40 pixels
         const by = Math.max(40, pinch0) / Math.max(40, d);
         if (mode === 'orbit') zoomBy *= by;
-        else if (mode === 'free') pinchLeft = clamp(pinchLeft + Math.log(by), -3, 3);
+        else if (mode === 'free') { pinchLeft = clamp(pinchLeft + Math.log(by), -3, 3); zoomAt = null; }
       }
       pinch0 = d;
     }
@@ -189,19 +197,23 @@ export function createFlight(canvas: HTMLElement) {
   canvas.addEventListener('pointerup', end);
   canvas.addEventListener('pointercancel', end);
   canvas.addEventListener('lostpointercapture', end); // a finger or button released where no pointerup reaches us
-  canvas.addEventListener('wheel', (e) => {
+  const wheel = (e: WheelEvent) => {
     e.preventDefault();
     // Firefox reports lines, not pixels; a trackpad pinch arrives as a wheel with ctrlKey
     const px = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 600 : 1) * (e.ctrlKey ? 3 : 1);
+    if (!px) return;
+    // one notch (100 pixels) is about a fifth of the distance. A wheel kept spinning builds up to four times that, because
+    // the way from a world to the edge of the view is 45 powers of e: a few seconds of spinning rather than a minute
+    const notches = clamp(px / 100, -2.4, 2.4), now = performance.now();
+    if (now - wheelAt > 250 || Math.sign(notches) !== wheelSign) wheelRun = 0;
+    wheelAt = now; wheelSign = Math.sign(notches); wheelRun += Math.abs(notches);
+    const by = notches * 0.18 * (1 + clamp((wheelRun - 4) / 4, 0, 3));
     if (mode === 'free') {
-      // each notch of the wheel is one gear: up for faster, down for slower (a trackpad adds up small movements into one notch)
-      const now = performance.now();
-      if (now - wheelAt > 400) wheelAcc = 0;
-      wheelAt = now; wheelAcc += px;
-      if (Math.abs(wheelAcc) >= 60) { setGear(gear + (wheelAcc < 0 ? 1 : -1)); wheelAcc = 0; }
-    }
-    else { zoomBy *= Math.pow(1.0018, clamp(px, -240, 240)); if (px < 0 && mode === 'orbit') onWheelIn?.(e.clientX, e.clientY, -px); }
-  }, { passive: false });
+      pinchLeft = clamp(pinchLeft + by, -3, 3);
+      zoomAt = by < 0 ? { x: e.clientX, y: e.clientY } : null;
+    } else { zoomBy *= Math.exp(by); if (px < 0 && mode === 'orbit') onWheelIn?.(e.clientX, e.clientY, -px); }
+  };
+  canvas.addEventListener('wheel', wheel, { passive: false });
   /** touch pad: -1 back, 0 still, 1 forward (set by the page's on-screen control) */
   let pad = 0;
 
@@ -271,6 +283,17 @@ export function createFlight(canvas: HTMLElement) {
     return { way: f, far: high };
   }
 
+  /** as `pinchTo`, but towards the pointer: what you point at stays under it while you close in */
+  function pointerTo(at: { x: number; y: number }, mid: { way: V3; far: number }, ahead: ((d: V3) => number) | undefined, radius: number, alt: number, up: V3): { way: V3; far: number } {
+    const box = canvas.getBoundingClientRect(), a = pixelAngle();
+    const v = new THREE.Vector3((at.x - box.left - box.width / 2) * a, -(at.y - box.top - box.height / 2) * a, -1).normalize().applyQuaternion(q);
+    const ray: V3 = [v.x, v.y, v.z];
+    if (low(alt, radius)) return { way: ray, far: Math.max(alt, 2) / Math.max(-dot(ray, up), 1 / 6) };
+    const hit = ahead ? ahead(ray) : Infinity;
+    if (hit > 0 && hit < Infinity) return { way: ray, far: hit };
+    return onAim?.(at.x, at.y) ?? { way: ray, far: mid.far };
+  }
+
   /** where the camera is during a cruise */
   function cruiseAt(u: number): { c: V3; d: number; dir: V3 } {
     const c = cr!;
@@ -322,7 +345,8 @@ export function createFlight(canvas: HTMLElement) {
     const k = (c: string) => keys.has(c);
     const fast = k('ShiftLeft') || k('ShiftRight') ? 2.5 : 1;
     const gp = readPad();
-    if (gp && (gp.rx || gp.ry) && mode !== 'cruise') { look.dx += gp.rx * 900 * wall; look.dy += gp.ry * 900 * wall; }
+    // a stick is not a hand on the view: it says which way to turn, and keeps its own rate
+    const stick = gp && mode !== 'cruise' ? { dx: gp.rx * 900 * wall * 0.0014 * lookSens, dy: gp.ry * 900 * wall * 0.0014 * lookSens } : { dx: 0, dy: 0 };
 
     if (mode === 'cruise' && cr) {
       cr.t = Math.min(cr.total, cr.t + Math.min(wall, 0.1)); // a stall pauses the trip instead of jumping it; down to ten frames a second a trip still takes the time it says
@@ -354,9 +378,11 @@ export function createFlight(canvas: HTMLElement) {
       let az = (k('ArrowLeft') || k('KeyA') ? 1 : 0) - (k('ArrowRight') || k('KeyD') ? 1 : 0);
       let el = (k('ArrowUp') ? 1 : 0) - (k('ArrowDown') ? 1 : 0);
       az *= turnRate; el *= turnRate;
-      if (look.dx || look.dy) {
-        const kk = 0.0014 * lookSens;
-        const daz = -look.dx * kk, del = look.dy * kk;
+      if (look.dx || look.dy || stick.dx || stick.dy) {
+        // close to a world a small turn round it sweeps the ground a long way, so the turn is cut to keep the ground under the pointer
+        const near1 = focus.radius > 0 ? (pixelAngle() * Math.max(0, dist - focus.radius)) / focus.radius : Infinity;
+        const kk = Math.min(0.0014, near1) * lookSens;
+        const daz = -look.dx * kk - stick.dx, del = look.dy * kk + stick.dy;
         az += daz; el += del;
         // what is left over after letting go: a short, soft drift (none with reduced motion)
         if (!reduced && wall > 0) spin = { az: daz / wall * 0.3, el: del / wall * 0.3 };
@@ -411,12 +437,13 @@ export function createFlight(canvas: HTMLElement) {
       // looking round
       const height = dNear - near.radius;
       const ground = 1 - smooth(near.radius * 0.3, near.radius * 2, height);
-      if (look.dx || look.dy) {
+      if (look.dx || look.dy || stick.dx || stick.dy) {
         lastLookAt = performance.now();
-        const kk = 0.0014 * lookSens;
-        rotate(norm(add(scale(upv(), 1 - ground), scale(upLocal, ground))), -look.dx * kk);
+        // the drag takes hold of the view, so the camera turns against the hand; a stick turns it the way it is pushed
+        const kk = pixelAngle() * lookSens;
+        rotate(norm(add(scale(upv(), 1 - ground), scale(upLocal, ground))), look.dx * kk - stick.dx);
         const before = q.clone();
-        rotate(right(), -look.dy * kk);
+        rotate(right(), look.dy * kk - stick.dy);
         if (ground > 0.5 && Math.abs(dot(fwd(), upLocal)) > Math.sin(THREE.MathUtils.degToRad(88))) q.copy(before);
         look = { dx: 0, dy: 0 };
       }
@@ -468,7 +495,8 @@ export function createFlight(canvas: HTMLElement) {
       if (pinchLeft && !calming) {
         const go = Math.abs(pinchLeft) < 1e-3 ? pinchLeft : pinchLeft * (1 - Math.exp(-wall * (reduced ? 14 : 9)));
         pinchLeft -= go;
-        const { way, far } = pinchTo(near.ahead, near.radius, alt, upLocal);
+        const mid = pinchTo(near.ahead, near.radius, alt, upLocal);
+        const { way, far } = zoomAt && go < 0 ? pointerTo(zoomAt, mid, near.ahead, near.radius, alt, upLocal) : mid;
         let by = far * (1 - Math.exp(go)); // metres towards it, or away if below 0
         const d = by < 0 ? scale(way, -1) : way;
         // never into whatever is in the way, in front or behind, and never more than most of the way down to the ground
@@ -580,6 +608,10 @@ export function createFlight(canvas: HTMLElement) {
       el.addEventListener('pointermove', move); el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
     },
     onWheelIn(cb: (x: number, y: number, amount: number) => void) { onWheelIn = cb; },
+    /** names over the view take the wheel as the view does */
+    wheelFrom(el: HTMLElement) { el.addEventListener('wheel', wheel, { passive: false }); },
+    onAim(cb: (x: number, y: number) => { way: V3; far: number } | null) { onAim = cb; },
+    setFov(deg: number) { fovDeg = deg; },
     get focus() { return focus; },
     /** where a trip in progress is going, or the focus */
     get target() { return cr ? cr.to : focus; },

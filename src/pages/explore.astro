@@ -123,7 +123,7 @@ import { groups } from '../lib/nav';
           <div class="gear-panel throttle" id="gear-panel" role="group" aria-label="Throttle" hidden>
             <div class="tl" aria-hidden="true"><span>Local</span><span id="gear-name-big"></span><span>Warp 5</span></div>
             <input type="range" id="throttle" min="0" max="8" step="1" value="0" aria-label="Throttle" />
-            <p class="th" aria-hidden="true"><span class="fine-only">Scroll one notch, one gear · hold W to go · speed eases off near a world</span><span class="coarse-only">Slide to go faster · it eases off near a world</span></p>
+            <p class="th" aria-hidden="true"><span class="fine-only">Hold W to go · . and , change gear · speed eases off near a world</span><span class="coarse-only">Slide to go faster · it eases off near a world</span></p>
           </div>
         </div>
       </div>
@@ -197,7 +197,7 @@ import { groups } from '../lib/nav';
       <div class="help-in">
         <button type="button" class="help-x" id="help-x">Close <span class="kbd">Esc</span></button>
         <h2 id="help-h"><span class="fine-only">Keys and help</span><span class="coarse-only">Help</span></h2>
-        <p class="help-lead fine-only">You steer like a small ship. Drag to look, W A S D to move, scroll to change gear.</p>
+        <p class="help-lead fine-only">You steer like a small ship. Drag to look, scroll to go closer or back, W A S D to move.</p>
         <p class="help-lead coarse-only">You steer like a small ship. Drag to look, hold the pad to move, and set your speed with the slider.</p>
         <!-- a touch screen: what your fingers do comes first, and the keys follow under a quieter heading -->
         <div class="help-grid help-touch">
@@ -234,7 +234,8 @@ import { groups } from '../lib/nav';
           <section>
             <h3>Look and move</h3>
             <dl>
-              <div><dt>Look round</dt><dd><span class="fine-only">drag, or </span>the left and right arrow keys</dd></div>
+              <div><dt>Look round</dt><dd><span class="fine-only">drag the view, or </span>the left and right arrow keys</dd></div>
+              <div class="fine-only"><dt>Closer or further</dt><dd>scroll. Scrolling in heads for whatever is under the pointer, scrolling out backs straight away</dd></div>
               <div><dt>Move</dt><dd>W or the up arrow ahead, S or the down arrow astern, A and D sideways, E up, Q down</dd></div>
               <div><dt>Brake</dt><dd>X stops you at once. Speed always eases off near a world</dd></div>
             </dl>
@@ -242,7 +243,7 @@ import { groups } from '../lib/nav';
           <section>
             <h3>Speed</h3>
             <dl>
-              <div><dt>Change gear</dt><dd><span class="fine-only">scroll (one gear a notch), the throttle, or </span>. faster and , slower</dd></div>
+              <div><dt>Change gear</dt><dd><span class="fine-only">the throttle, or </span>. faster and , slower</dd></div>
               <div><dt>Quicker</dt><dd>hold Shift</dd></div>
               <div><dt>Gears</dt><dd>Local, Quick, Fast, Faster, then Warp 1 to 5. Warp gears coast when you let go</dd></div>
             </dl>
@@ -298,11 +299,11 @@ import { groups } from '../lib/nav';
     <div class="coach" id="coach" hidden role="note">
       <p><b>1</b><span class="fine-only">Drag to look around</span><span class="coarse-only">Drag to look around</span></p>
       <p><b>2</b><span class="fine-only">Click a world to fly there</span><span class="coarse-only">Tap a world, then Fly here</span></p>
-      <p><b>3</b><span class="fine-only">Scroll: one notch, one gear. Or hold W</span><span class="coarse-only">Set your speed with the slider</span></p>
+      <p><b>3</b><span class="fine-only">Scroll to go closer or back. W A S D to fly</span><span class="coarse-only">Set your speed with the slider</span></p>
       <button type="button" id="coach-ok">Got it</button>
     </div>
     <div class="aim" id="aim" hidden aria-hidden="true"><b id="aim-n"></b><span id="aim-d"></span><i>Click to fly there</i><button type="button" class="aim-go" id="aim-go">Fly here</button></div>
-    <p class="hint" id="hint" aria-hidden="true"><span class="fine-only">Drag to look round · Scroll one notch, one gear · Click a world to go there</span><span class="coarse-only">Drag to look round · Spread two fingers to go closer · Tap a world, then Fly here</span><span class="brief-only">Drag to look · Spread to zoom</span></p>
+    <p class="hint" id="hint" aria-hidden="true"><span class="fine-only">Drag to look round · Scroll to go closer · Click a world to go there</span><span class="coarse-only">Drag to look round · Spread two fingers to go closer · Tap a world, then Fly here</span><span class="brief-only">Drag to look · Spread to zoom</span></p>
     <section class="tour" id="tour" aria-label="Guided tour" hidden>
       <p class="tour-k" id="tour-k">Stop 1 of 10</p>
       <h2 class="tour-h" id="tour-h">Home</h2>
@@ -1044,7 +1045,7 @@ import { groups } from '../lib/nav';
       }
       const flyHint = () => {
         const h = $('hint');
-        h.querySelector('.fine-only')!.textContent = 'W A S D to move · drag to look · E and Q up and down · scroll or . and , for speed · X brakes · Esc stops you, then circles a world (not near the ground), F flies free again';
+        h.querySelector('.fine-only')!.textContent = 'Drag to look · scroll to zoom · W A S D to move · E and Q up and down · . and , for speed · X brakes · Esc stops you, then circles a world (not near the ground), F flies free again';
         h.querySelector('.coarse-only')!.textContent = 'Drag to look · spread two fingers to go closer · hold the pad to fly';
         h.querySelector('.brief-only')!.textContent = 'Drag to look · hold the pad to fly';
         showHint(8000);
@@ -1080,7 +1081,9 @@ import { groups } from '../lib/nav';
           card.style.transform = `translate(${Math.min(e.clientX + 18, innerWidth - 260)}px, ${Math.min(e.clientY + 14, innerHeight - 120)}px)`;
         });
         cv.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { card.hidden = true; on = ''; } });
-        cv.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') { card.hidden = true; on = ''; } });
+        cv.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') { card.hidden = true; on = ''; cv.style.cursor = ''; } });
+        // the wheel moves you, so the card's distance would be out of date: it comes back when the pointer next moves
+        cv.addEventListener('wheel', () => { card.hidden = true; on = ''; cv.style.cursor = ''; }, { passive: true });
       }
 
       // ---- on a phone the place line, the note and the distance lie straight on the picture. When a world comes behind them the soft
@@ -1349,6 +1352,9 @@ import { groups } from '../lib/nav';
       button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
       :focus-visible { outline: 2px solid var(--warm); outline-offset: 3px; }
       #space { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; }
+      /* an open hand that closes: a drag takes hold of the view */
+      body.arrived #space { cursor: grab; }
+      body.arrived #space:active { cursor: grabbing; }
       .skiplink { position: fixed; z-index: 60; left: 12px; top: -60px; padding: 10px 14px; background: #000; color: var(--ink); border: 1px solid var(--warm); font: 400 .9375rem/1 var(--mono); }
       .skiplink:focus { top: 12px; }
       .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -1486,6 +1492,7 @@ import { groups } from '../lib/nav';
       .help-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 8px clamp(24px, 5vw, 64px); }
       .help h3 { margin: 18px 0 8px; font: 400 .9375rem/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
       .help dl { margin: 0; }
+      @media (pointer: coarse) { .help dl div.fine-only { display: none; } }
       .help dl div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(236,231,220,.1); }
       .help dt { font: 400 .9375rem/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
       .help dd { margin: 0; font: 300 1.0625rem/1.45 var(--serif); color: var(--soft); }
