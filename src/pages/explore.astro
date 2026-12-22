@@ -256,7 +256,7 @@ import { groups } from '../lib/nav';
             <h3>Places</h3>
             <dl>
               <div><dt><span class="fine-only">Go to a world</span><span class="coarse-only">Next planet</span></dt><dd><span class="fine-only">click or tap it or its name, or </span><span class="fine-only">[ and ] for the next planet</span><span class="coarse-only">] for the next one out, [ for the one before</span></dd></div>
-              <div><dt>Circle a world</dt><dd>Esc eases a trip to a stop. In free flight it stops you, and unless you are close to the ground it then circles the nearest world. F sets you flying free again</dd></div>
+              <div><dt>Circle a world</dt><dd>Esc eases a trip to a stop. In free flight it stops you, and unless you are close to the ground it then circles the nearest world. F switches between circling and looking around</dd></div>
               <div><dt>Back</dt><dd>B goes back to the last place</dd></div>
             </dl>
           </section>
@@ -1204,7 +1204,7 @@ import { groups } from '../lib/nav';
         if (e.code === 'KeyB' && !e.shiftKey) goBack();
         else if (e.key === 'Escape' && world.mode === 'cruise') { stoppedHere = true; world.stop(); }
         else if (e.key === 'Escape' && world.mode === 'free') world.setFree(false);
-        else if (e.code === 'KeyF' && world.mode === 'orbit') { world.setFree(true); flyHint(); }
+        else if (e.code === 'KeyF' && !e.repeat && world.mode !== 'cruise') { toggleFly(); $('said').textContent = world.mode === 'free' ? 'Looking around.' : `Circling ${world.circleName}.`; }
         else if (e.key === '[' || e.key === ']') {
           const i = ORDER.indexOf(world.focus.id);
           const n = i < 0 ? (e.key === ']' ? 0 : ORDER.length - 1) : (i + (e.key === ']' ? 1 : ORDER.length - 1)) % ORDER.length;
@@ -2075,6 +2075,8 @@ import { groups } from '../lib/nav';
         .aperture, .ring, .aperture::after { transition-duration: .01s !important; }
         body.in .aperture { transform: none; }
       }
+      /* and the place line keeps the last two places whole, not three cut short */
+      @media (max-width: 359px) { .crumbs li:nth-last-child(n+3) { display: none; } .crumbs li:nth-last-child(2)::before { content: none; } }
       /* the narrowest phones: the two buttons and the pad share one row, so the speed pill shows the gear alone */
       @media (max-width: 359px) {
         .gears .gear-pill { padding: 0 12px; }
