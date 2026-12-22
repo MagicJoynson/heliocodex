@@ -342,7 +342,8 @@ import { groups } from '../lib/nav';
         }
         if (top < hr.top) h.style.bottom = `${Math.round(innerHeight - top - hr.height)}px`;
         // with no room in the lower half (a short phone with the trip card up), the hint waits rather than climbing onto the note
-        h.classList.toggle('no-room', top < innerHeight * 0.45);
+        const note = $('gen').getBoundingClientRect(), onNote = note.height > 0 && note.bottom + 8 > top && note.left < hr.right && hr.left < note.right;
+        h.classList.toggle('no-room', top < innerHeight * 0.45 || onNote);
       };
       let hintT = 0;
       const showHint = (ms: number) => {
@@ -530,9 +531,11 @@ import { groups } from '../lib/nav';
                   b.addEventListener('click', () => { f.hidden = !f.hidden; b.setAttribute('aria-expanded', String(!f.hidden)); });
                   gen.append(b, f);
                 } else gen.textContent = r.note ?? '';
+                if ($('hint').classList.contains('show')) placeHint(); // a longer note can reach down to it
               }
             }
             $('gen').classList.toggle('illus', !!r.illustrative);
+            $('gen').classList.toggle('on-bright', r.farId === 'cmb'); // the note lies over the bright map of the oldest light
             body.classList.toggle('far', !!r.far);
             body.classList.toggle('free', r.mode === 'free');
             { const gh = r.mode !== 'free'; if (($('gears') as HTMLElement).hidden !== gh) { ($('gears') as HTMLElement).hidden = gh; if (gh) shutGear(); } }
@@ -1860,6 +1863,24 @@ import { groups } from '../lib/nav';
         .controls { gap: 4px; }
         .controls .pill { padding: 0 9px; letter-spacing: .03em; }
         .readout .v { font-size: 1.25rem; }
+      }
+
+      /* phones, both ways up: over the bright map of the oldest light the closed note needs a dark ground too */
+      @media (max-width: 479px), (max-width: 600px) and (min-height: 501px), (min-width: 480px) and (max-width: 1000px) and (max-height: 500px) {
+        .gen.on-bright:has(.dr-full[hidden]), body:has(.back-chip:not(:disabled)) .gen.on-bright:has(.dr-full[hidden]) { background: rgba(8, 8, 10, .9); padding: .35rem .7rem .4rem; }
+      }
+      @media (min-width: 480px) and (max-width: 1000px) and (max-height: 360px) {
+        .gen.on-bright:has(.dr-full[hidden]), body:has(.back-chip:not(:disabled)) .gen.on-bright:has(.dr-full[hidden]) { padding-top: 0; padding-bottom: .1rem; }
+      }
+      /* Help, where the page is too narrow to have Close beside the text: the title stays at the top with it, on its own ground, and the text scrolls away under that */
+      @media (max-width: 1240px) {
+        .help { --hl: var(--gut); --hr: var(--gut); padding-top: 0; }
+        .help h2 { position: sticky; top: 0; z-index: 1; margin: 0 calc(-1 * var(--hr)) 8px calc(-1 * var(--hl)); padding: var(--top) calc(var(--hr) + 124px) 8px var(--hl); font-size: clamp(1.5rem, 5vw, 2rem); line-height: 48px; white-space: nowrap; background: #05060a; border-bottom: 1px solid var(--line); }
+      }
+      @media (min-width: 480px) and (max-width: 1000px) and (max-height: 500px) {
+        .help { --hl: var(--gl); --hr: var(--gr); }
+        .help h2 { padding-top: 6px; padding-bottom: 6px; line-height: 44px; }
+        .help-x { top: 6px; min-height: 44px; }
       }
 
       @media (prefers-reduced-motion: reduce) {

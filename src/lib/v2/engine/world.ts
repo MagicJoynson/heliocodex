@@ -38,6 +38,8 @@ export interface Readout {
   illustrative?: boolean;
   /** out beyond the planets, where the distance that matters is from the Sun */
   far?: boolean;
+  /** which far place you are at, if you are at one: its id, such as 'cmb' */
+  farId?: string;
   /** free flight speed: 0 is local (about your height a second), 1 and up are fixed speeds */
   gear: number;
   /** on a trip: still turning on the spot to face the way, so not yet moving */
@@ -889,6 +891,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       target: farNow ? PLACE_NAMES[farNow.id] : system.body(nearId)?.name ?? nearId,
       dist: f.mode !== 'free' ? Math.max(0, len(sub(flight.target.centre(), cam)) - flight.target.radius) : f.alt,
       far: f.mode === 'cruise' ? !!placeAt(len(cam), nearId) : !!farNow,
+      farId: f.mode === 'cruise' ? undefined : farNow?.id,
       illustrative,
       note: (illustrative ? 'Illustrative terrain. The hills and craters here are generated to make the view feel real; they are not the measured surface of Mars' : undefined) ?? (farNow && f.mode !== 'cruise' ? PLACE_NOTES[farNow.id] : undefined) ?? (() => { const y = new Date(system.timeMs).getUTCFullYear(); return y < 1800 || y > 2050 ? `Planet and moon positions are approximate in ${y}` : y < 2000 || y > 2040 ? `Moon positions are approximate in ${y}` : undefined; })() ?? (onTerrain && terrain.source.resolution ? `Detail finer than ${fmtRes(terrain.source.resolution)} is generated, not measured` : onTerrain && !terrain.source.resolution && dBody - terrain.radius <= GENERATED_FROM ? 'This ground is generated, not measured' : undefined),
       tech: `${backend} · ${depthMode} · ${stats.tiles} tiles (${stats.live} kept, ${stats.queued} coming, ${stats.built} built, ${stats.inflight} out) · level ${stats.deepest} · ${fpsShown} fps · ${ratio.toFixed(2)}x`,
