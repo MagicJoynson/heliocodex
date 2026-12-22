@@ -471,18 +471,12 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     if (o.onSelect) { o.onSelect(best ? aimOf(best) : null); return; }
     if (best) engine.flyTo({ target: best }).catch(() => {});
   });
-  // zoom to the cursor: scrolling in while pointing at some other body takes you to it (the orbit view always
-  // looks at its focus, so this is its way of zooming towards a point)
-  let wheelAcc = 0, wheelAt = 0;
-  flight.onWheelIn((x, y, amount) => {
-    const now = performance.now();
-    wheelAcc = now - wheelAt > 600 ? amount : wheelAcc + amount;
-    wheelAt = now;
-    if (wheelAcc < 360) return;
-    const id = pickAt(x, y);
-    // not the one you are already circling: flying to it again would put you back at the distance you arrived at
-    if (id && len(sub(posOf(id), flight.focus.centre())) > radOf(id)) { wheelAcc = 0; engine.flyTo({ target: id }).catch(() => {}); }
-  });
+  /** the world beside you; out where there is none, the place you were last circling */
+  const circleTarget = (): { id: string; name: string; focus: Focus } => {
+    const near = nearNow, beside = len(sub(posOf(near), flight.pos)) < 200 * radOf(near);
+    if (!beside && focusKey) return { id: focusKey, name: focusName, focus: flight.focus };
+    return { id: near, name: near === 'sun' ? 'the Sun' : system.body(near)?.name ?? PLANET_NAMES[near] ?? near, focus: focusOf(near) };
+  };
 
   // ---- the way in: the whole Solar System from 30 au, looking down at it from about 30° above the
   // planets' plane. Entering slides and zooms straight in to Mars from the same side: nothing turns.
@@ -947,7 +941,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       alt: f.alt, speed: f.speed, coasting: f.coasting, gear: flight.gear, mode: f.mode, arriving: f.arriving, secsLeft: f.secsLeft,
       turning: f.turning, toGo: f.toGo, gone: f.gone, endFromSun: f.endFromSun,
       target: farNow ? PLACE_NAMES[farNow.id] : system.body(nearId)?.name ?? nearId,
-      dist: f.mode !== 'free' ? Math.max(0, len(sub(flight.target.centre(), cam)) - flight.target.radius) : f.alt,
+      // circling, the distance is to the surface that is drawn (hills, or a flattened globe), so it reads the same as your height when you fly
+      dist: f.mode !== 'free' ? Math.max(0, len(sub(flight.target.centre(), cam)) - flight.target.radius - (flight.target.radius > 0 ? flight.target.ground?.(norm(sub(cam, flight.target.centre()))) ?? 0 : 0)) : f.alt,
       far: f.mode === 'cruise' ? !!placeAt(len(cam), nearId) : !!farNow,
       illustrative,
       note: (illustrative ? 'Illustrative terrain. The hills and craters here are generated to make the view feel real; they are not the measured surface of Mars' : undefined) ?? (farNow && f.mode !== 'cruise' ? PLACE_NOTES[farNow.id] : undefined) ?? (() => { const y = new Date(system.timeMs).getUTCFullYear(); return y < 1800 || y > 2050 ? `Planet and moon positions are approximate in ${y}` : y < 2000 || y > 2040 ? `Moon positions are approximate in ${y}` : undefined; })() ?? (onTerrain && terrain.source.resolution ? `Detail finer than ${fmtRes(terrain.source.resolution)} is generated, not measured` : onTerrain && !terrain.source.resolution && dBody - terrain.radius <= GENERATED_FROM ? 'This ground is generated, not measured' : undefined),
@@ -1211,10 +1206,16 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       flight.stop();
     },
     /** fly yourself (true) or go back to circling what is nearest (false) */
-    setFree(v: boolean) {
+    setFree(v: boolean, force = false) {
       if (v) flight.setFree();
-      else if (flight.mode === 'free') { const id = nearNow; focusKey = id; focusName = id === 'sun' ? 'the Sun' : system.body(id)?.name ?? id; flight.calmTo(focusOf(id)); o.onFocus?.(focusKey, focusName); }
+      else if (flight.mode === 'free') {
+        const t = circleTarget();
+        focusKey = t.id; focusName = t.name; flight.calmTo(t.focus, force);
+        o.onFocus?.(focusKey, focusName);
+      }
     },
+    /** what "circle" would circle from here */
+    get circleName() { return circleTarget().name; },
     get mode() { return flight.mode; },
     get focus() { return { id: focusKey, name: focusName }; },
     /** the planet a moon goes round, or undefined for anything else */
