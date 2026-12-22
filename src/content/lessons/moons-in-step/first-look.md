@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, Io", url: "https://science.nasa.gov/jupiter/jupiter-moons/io/" }
   - { label: "NASA/JPL Horizons (the orbital periods)", url: "https://ssd.jpl.nasa.gov/horizons/" }

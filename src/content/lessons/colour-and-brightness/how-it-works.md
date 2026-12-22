@@ -9,6 +9,9 @@ sources:
   - { label: "Joyce and others, Standing on the shoulders of giants: new mass and distance estimates for Betelgeuse (2020)", url: "https://arxiv.org/abs/2006.09837" }
   - { label: "University of St Andrews, MacTutor, Annie Jump Cannon", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Cannon/" }
   - { label: "Science History Institute, Cecilia Payne-Gaposchkin", url: "https://www.sciencehistory.org/education/scientific-biographies/cecilia-payne-gaposchkin/" }
+  - { label: "National Women's History Museum, Annie Jump Cannon", url: "https://www.womenshistory.org/education-resources/biographies/annie-jump-cannon" }
+  - { label: "RECONS (Georgia State University), Census of objects nearer than 10 parsecs", url: "http://www.recons.org/census.posted.htm" }
+  - { label: "Linda Hall Library, Scientist of the Day: Ejnar Hertzsprung", url: "https://www.lindahall.org/about/news/scientist-of-the-day/ejnar-hertzsprung/" }
 questions:
   - kind: recall
     q: "Why is the Sun’s light white, not green, when it peaks in the green?"
@@ -67,7 +70,7 @@ The Sun's light peaks in the green, and yet there are no green stars. The peak i
 
 Take Sirius B, the white dwarf that goes round Sirius. Its surface is at about 25,400 K, 4.4 times hotter than the Sun's, so each square metre of it gives out about 370 times as much light as a square metre of the Sun. Yet the whole star gives out only one fortieth of the Sun's light. Its surface must be about 15,000 times smaller in area than the Sun's, which makes it about 120 times smaller across: a radius of about 5,600 km, a little less than the Earth's. A star with the mass of the Sun is packed into a ball smaller than our planet.
 
-Betelgeuse is the opposite case. At 3,600 K each square metre gives out about a seventh of what the Sun's does, but the whole star gives out something like 65,000 to 87,000 times the Sun's light. Only a star roughly 700 times as wide as the Sun has enough surface to do that.
+Betelgeuse is the opposite case. At 3,600 K each square metre gives out about a seventh of what the Sun's does, but counting every colour the whole star gives out about 87,000 times the Sun's light (the study's range is about 76,000 to 110,000). Most of that the eye cannot see, so the star's own page gives about 16,000 times the Sun's visible light. Only a star about 760 times as wide as the Sun has enough surface to do all this. Measurements of its width differ, because its distance is hard to pin down.
 
 **How the classes were made.** The seven classes were put in their present order at Harvard College Observatory by Annie Jump Cannon. Working from photographs of spectra between 1896 and 1940, she classified about 350,000 stars by eye. In 1925 Cecilia Payne showed what the classes meant. The stars are nearly all made of the same things, mostly hydrogen and helium, and the lines differ from class to class because the temperatures differ.
 

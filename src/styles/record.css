@@ -28,7 +28,11 @@
 .rec-sheet dd > span { font-size: .55em; color: var(--ink-soft); }
 /* Deep-sky values are phrases ("About 11.6 million"), so the figure may wrap between words but a unit never splits from itself. */
 .deep-record .rec-sheet dd b { white-space: normal; overflow-wrap: anywhere; }
+/* A double star’s spectral type is a sentence, not a figure: it may wrap. */
+.rec-sheet .rc[data-k="type"] dd b { white-space: normal; }
 .deep-record .rec-sheet dd > span { white-space: nowrap; }
+/* On the narrowest phones a long unit, such as “the Moon’s width on the sky”, may wrap. */
+@media (max-width: 359px) { .deep-record .rec-sheet dd > span { white-space: normal; } }
 .rec-sheet .rc p { font: 400 .9375rem/1.45 var(--r-serif); color: var(--ink-soft); margin: .35rem 0 0; }
 .rec-sheet .rc:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .rec-go { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; margin: 1.1rem 0 0; }
@@ -38,21 +42,36 @@
 .rec .closeup { margin: 0 0 1.6rem; max-width: 34em; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.4rem; align-items: end; }
 .rec .closeup img { display: block; max-width: 100%; max-height: 28rem; width: auto; height: auto; border-radius: 2px; }
 .rec .closeup figcaption { font: 300 .95rem/1.5 var(--r-serif); color: var(--ink-soft); margin: 0; }
+/* a second picture set beside the part that describes it: under the text until there is room for a column of its own */
+.rec .side-pic { margin: 0; grid-column: 2; max-width: 34em; }
+.rec .side-pic img { display: block; width: 100%; height: auto; border-radius: 2px; }
+.rec .side-pic figcaption { font: 300 .95rem/1.5 var(--r-serif); color: var(--ink-soft); margin: .6rem 0 0; }
+@media (max-width: 760px) { .rec .side-pic { grid-column: 1; } }
+/* the column only opens where it is wide enough to hold the picture; the first two stay as in every other row, so the text does not move */
+@media (min-width: 1800px) {
+  .rec .row.with-side { grid-template-columns: minmax(0, var(--margin-col)) minmax(0, var(--text-col)) minmax(0, 1fr); }
+  .rec .row.with-side > .side-pic { grid-column: 3; max-width: 34rem; align-self: start; }
+}
 @media (max-width: 900px) { .rec .closeup { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 1100px) { .rec-top.no-pic .rec-sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rec-top.no-pic .rec-sheet .rc:nth-child(4n+1) { padding-left: 1.2rem; border-left: 1px solid var(--rule); } .rec-top.no-pic .rec-sheet .rc:nth-child(odd) { padding-left: 0; border-left: 0; } .rec-top.no-pic .rec-sheet .rc:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 @media (max-width: 760px) {
   .rec-top { grid-template-columns: minmax(0, 1fr); }
   /* on a phone the numbers come first, then the picture and its caption */
   .rec-top > .rec-pic { order: 2; }
-  /* but a world page opens with its picture: the numbers alone are a long wall before it */
-  .world-record .rec-top > .rec-pic { order: 0; }
+  /* but a world, a galaxy or a nebula opens with its picture: the numbers alone are a long wall before it */
+  .world-record .rec-top > .rec-pic, .deep-record .rec-top > .rec-pic { order: 0; }
   .rec-pic img { width: 100%; height: auto; max-height: 20rem; object-fit: contain; object-position: center; }
+  /* a galaxy or nebula picture runs the full width, edge to edge with the title and the rules: a capped height left a square one inset */
+  .deep-record .rec-pic img { max-height: none; }
   /* a tall picture keeps the box set above (full width up to 34rem tall): the 20rem cap on .rec-pic img must not narrow it */
   .rec-pic.tall img { max-height: 34rem; }
 }
 @media (max-width: 560px) {
   .rec-sheet .rc { padding-right: .7rem; } .rec-sheet .rc:nth-child(even) { padding-left: .8rem; }
 }
+/* a record's sources, one to a line: with punctuation between them a long link pushed the marks onto lines of their own */
+.rec-sources { list-style: none; margin: 0 0 .9rem; padding: 0; }
+.rec-sources li { margin: 0 0 .2rem; }
 /* where a figure comes from: closed until asked for, so the sheet stays quiet */
 .rc-prov { margin: .55rem 0 0; font-size: 1rem; }
 .rc-prov summary { display: inline-flex; align-items: center; min-height: 44px; margin: -.35rem 0; padding: 0 .1rem; cursor: pointer; list-style: none; font: 400 .9375rem/1.2 var(--r-mono, monospace); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); border-bottom: 1px solid rgba(233,196,138,.45); }

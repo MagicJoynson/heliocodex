@@ -1,10 +1,12 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA's Goddard Space Flight Center, Origins of the elements (chart, with data from Jennifer Johnson, Ohio State University)", url: "https://svs.gsfc.nasa.gov/13873" }
   - { label: "NASA Imagine the Universe, The life cycles of large stars", url: "https://imagine.gsfc.nasa.gov/educators/elements/imagine/05.html" }
   - { label: "Particle Data Group, review of Big Bang nucleosynthesis (2024)", url: "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-bbang-nucleosynthesis.pdf" }
   - { label: "ESO, Telescopes observe first light from a gravitational wave source", url: "https://www.eso.org/public/news/eso1733/" }
   - { label: "ESA/Hubble, Hubble observes first kilonova", url: "https://esahubble.org/images/heic1717a/" }
+  - { label: "LIGO, Virgo and partners, Multi-messenger observations of a binary neutron star merger (2017)", url: "https://arxiv.org/abs/1710.05833" }
 questions:
   - kind: recall
     q: "What single number fixes an element?"

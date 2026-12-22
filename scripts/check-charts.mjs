@@ -17,6 +17,16 @@ const DIST = process.env.DIST || 'dist';
 const arg = (n) => process.argv.find((a) => a.startsWith(`--${n}=`))?.slice(n.length + 3);
 const only = arg('only')?.split(',');
 const WIDTHS = (arg('widths') || '320,360,390').split(',').map(Number);
+// A second round, at the narrowest width, draws the words as a reader without Spectral would see them: in the
+// serif a device has of its own, set to the size global.css gives that stand-in.
+const STANDINS = [['Noto Serif', 'noto-serif', 'Spectral Fallback Noto'], ['DejaVu Serif', 'dejavu-serif', 'Spectral Fallback DejaVu']];
+const css = readFileSync(new URL('../src/styles/global.css', import.meta.url), 'utf8');
+const standin = ([name, pkg, family]) => {
+  const sizeAdjust = new RegExp(`'${family}';[^}]*size-adjust: ([\\d.]+%)`).exec(css)?.[1];
+  if (!sizeAdjust) throw new Error(`global.css has no size-adjust for ${family}`);
+  return { name, sizeAdjust, b64: readFileSync(require.resolve(`@fontsource/${pkg}/files/${pkg}-latin-400-normal.woff2`)).toString('base64') };
+};
+const ROUNDS = [...WIDTHS.map((W) => ({ W })), ...STANDINS.map((s) => ({ W: Math.min(...WIDTHS), face: standin(s) }))];
 const FLOOR = 13; // px on screen
 
 // 1. the pages that have a drawing
@@ -38,13 +48,20 @@ const pages = [];
 const browser = await chromium.launch();
 const failures = [];
 let charts = 0;
-for (const W of WIDTHS) {
+for (const { W, face } of ROUNDS) {
   const ctx = await browser.newContext({ viewport: { width: W, height: 800 }, isMobile: true, hasTouch: true });
+  const at = face ? `${W} in ${face.name}` : W;
+  if (face) await ctx.addInitScript(({ b64, sizeAdjust }) => {
+    document.fonts.add(new FontFace('Check Standin', Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)), { sizeAdjust }));
+    addEventListener('DOMContentLoaded', () => {
+      document.head.append(Object.assign(document.createElement('style'), { textContent: "svg.chart, svg.chart text { font-family: 'Check Standin', serif !important; }" }));
+    });
+  }, face);
   for (const url of pages) {
     const page = await ctx.newPage();
     try {
       const res = await page.goto(BASE + url, { waitUntil: 'load' });
-      if (!res || res.status() >= 400) { failures.push({ W, url, kind: 'page not found', chart: '', text: String(res?.status()) }); continue; }
+      if (!res || res.status() >= 400) { failures.push({ W: at, url, kind: 'page not found', chart: '', text: String(res?.status()) }); continue; }
       await page.waitForTimeout(500);
       // open every fold so each drawing has a size, then let the page's sizing script run
       await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
@@ -140,9 +157,9 @@ for (const W of WIDTHS) {
         return { problems, n };
       }, { floor: FLOOR });
       charts += found.n;
-      for (const p of found.problems) failures.push({ W, url, ...p });
+      for (const p of found.problems) failures.push({ W: at, url, ...p });
     } catch (e) {
-      failures.push({ W, url, kind: 'error', chart: '', text: String(e.message).split('\n')[0] });
+      failures.push({ W: at, url, kind: 'error', chart: '', text: String(e.message).split('\n')[0] });
     } finally { await page.close(); }
   }
   await ctx.close();
@@ -152,7 +169,7 @@ await browser.close();
 const key = (f) => `${f.url} | ${f.chart} | ${f.kind} | ${f.text}`;
 const merged = new Map();
 for (const f of failures) { const k = key(f); (merged.get(k) || merged.set(k, { ...f, widths: [] }).get(k)).widths.push(f.W); }
-console.log(`Chart lettering: ${pages.length} pages, ${charts} drawings measured at ${WIDTHS.join(', ')} px.`);
+console.log(`Chart lettering: ${pages.length} pages, ${charts} drawings measured at ${WIDTHS.join(', ')} px, and at ${Math.min(...WIDTHS)} px in ${STANDINS.map((f) => f[0]).join(' and ')}.`);
 if (!merged.size) { console.log('Every drawing passes: nothing cut off, nothing run together, nothing under 13 px.'); process.exit(0); }
 const byChart = new Map();
 for (const f of merged.values()) { const k = `${f.url}  ${f.chart}`; (byChart.get(k) || byChart.set(k, []).get(k)).push(f); }

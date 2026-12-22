@@ -1,6 +1,9 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, Oort Cloud facts", url: "https://science.nasa.gov/solar-system/oort-cloud/facts/" }
+  - { label: "Levison and others, Capture of the Sun's Oort cloud from stars in its birth cluster (Science, 2010)", url: "https://doi.org/10.1126/science.1187535" }
+  - { label: "NASA/JPL Horizons, Voyager 1 (172.7 au from the Sun on 22 December 2026, gaining about 3.6 au a year)", url: "https://ssd.jpl.nasa.gov/horizons/" }
 questions:
   - kind: recall
     q: "Why do astronomers think the Oort cloud is a round shell and not a flat ring?"

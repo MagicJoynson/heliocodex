@@ -7,6 +7,15 @@ sources:
   - { label: "Tethys (PNNL), La Rance tidal barrage, Annex IV metadata: opened 1966, 24 turbines, 240 MW", url: "https://tethys.pnnl.gov/sites/default/files/sites/Annex_IV_Metadata_-_La_Rance.pdf" }
   - { label: "NASA, Comet Shoemaker-Levy 9", url: "https://science.nasa.gov/solar-system/comets/p-shoemaker-levy-9/" }
   - { label: "NASA NSSDC Sun fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
+  - { label: "NOAA Tides & Currents, Our Restless Tides (the open-ocean crest is one to a few feet)", url: "https://tidesandcurrents.noaa.gov/restles5.html" }
+  - { label: "Canadian Hydrographic Service, the world's largest tidal ranges (16 m, Bay of Fundy)", url: "https://tides.gc.ca/en/about-tides-and-currents" }
+  - { label: "UK Department of Energy and Climate Change, Severn Tidal Power (14 m range)", url: "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/50064/1._Feasibility_Study_Conclusions_and_Summary_Report_-_15_Oct.pdf" }
+  - { label: "Stephenson, Morrison and Hohenkerk, Measurement of the Earth's rotation: 720 BC to AD 2015 (Proc. R. Soc. A, 2016)", url: "https://doi.org/10.1098/rspa.2016.0404" }
+  - { label: "NASA, lunar laser ranging: the Moon moves away by 3.8 cm a year", url: "https://science.nasa.gov/missions/lro/laser-instrument-on-nasas-lro-successfully-pings-indian-moon-lander/" }
+  - { label: "NASA, Charon (the same side of Charon always faces Pluto)", url: "https://science.nasa.gov/dwarf-planets/pluto/moons/charon/" }
+  - { label: "NASA, Moon: tidal locking", url: "https://science.nasa.gov/moon/tidal-locking/" }
+  - { label: "NOAA National Ocean Service, types of tidal cycle (Gulf of Mexico has one tide a day)", url: "https://oceanservice.noaa.gov/education/tutorial_tides/tides07_cycles.html" }
+  - { label: "AVISO, tides around the world (Mediterranean about 40 cm)", url: "https://www.aviso.altimetry.fr/en/applications/ocean/tides/tides-around-the-world.html" }
 questions:
   - kind: recall
     q: "What are spring tides?"

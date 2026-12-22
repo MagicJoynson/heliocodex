@@ -27,7 +27,7 @@ export interface DeepSky {
   unknown?: string[];
   photo: { src: string; width: number; height: number; alt: string; caption: string };
   /** a second picture, shown in the first chapter */
-  photo2?: { src: string; width: number; height: number; alt: string; caption: string };
+  photo2?: { src: string; width: number; height: number; alt: string; caption: string; beside?: string };
   /** the id /explore?go= takes, where the 3D view can place it */
   go?: string;
   /** the Atlas entry, where there is one */
@@ -143,6 +143,11 @@ export const DEEP_SKY: DeepSky[] = [
       alt: 'A ragged oval cloud laced with orange and green threads, glowing blue inside.',
       caption: '<b>A photograph.</b> The Crab Nebula by the Hubble Space Telescope, with the colours chosen. Credit: NASA, ESA and Allison Loll/Jeff Hester (Arizona State University), with acknowledgement to Davide De Martin (ESA/Hubble), CC BY 4.0.',
     },
+    photo2: {
+      src: '/img/learn/crab-pulsar-hubble.jpg', width: 1100, height: 1083, beside: 'What you are looking at',
+      alt: 'Red and orange gas, with brighter rippled arcs round two bright stars near the middle of the frame.',
+      caption: '<b>A photograph.</b> The heart of the Crab, with wisps of gas round the pulsar. The pulsar is the left-hand one of the two bright stars near the middle. Credit: Jeff Hester and Paul Scowen (Arizona State University), and NASA/ESA, CC BY 4.0.',
+    },
     lessons: ['supernovae', 'neutron-stars-and-pulsars', 'how-stars-live-and-die'],
     sources: [
       { label: 'ESA/Hubble, heic0515a', url: 'https://esahubble.org/images/heic0515a/' },
@@ -198,6 +203,11 @@ export const DEEP_SKY: DeepSky[] = [
       src: '/img/learn/orion-nebula-hubble.jpg', width: 1100, height: 1100,
       alt: 'A great glowing cloud of pink, orange and grey gas with a bright hollow near the middle.',
       caption: '<b>A photograph.</b> The Orion Nebula by the Hubble Space Telescope. Credit: NASA, ESA, M. Robberto (STScI/ESA) and the Hubble Space Telescope Orion Treasury Project Team, CC BY 4.0.',
+    },
+    photo2: {
+      src: '/img/learn/orion-disc-hubble.jpg', width: 875, height: 434, beside: 'What the Trapezium is doing',
+      alt: 'Two close views of the same dark, flat disc. In the second, a small bright patch sits just above its middle.',
+      caption: '<b>Two photographs.</b> A disc of dust round a young star in the Orion Nebula, seen edge on. In the second view, taken through a filter that shuts out the brightest light of the gas, the bright patch above the disc is light from the hidden star. NASA’s caption says light shows below the disc as well, though it is hard to make out here. Credit: Mark McCaughrean (Max-Planck-Institute for Astronomy), C. Robert O’Dell (Rice University) and NASA/ESA, CC BY 4.0, cropped.',
     },
     go: 'orion-nebula',
     lessons: ['nebulae-and-star-birth', 'how-stars-live-and-die'],
@@ -4989,6 +4999,11 @@ export const DEEP_SKY: DeepSky[] = [
       alt: 'A large, smooth, yellow-white glow of stars, brightest at the centre, scattered with tiny points of light, with a short blue jet pointing out from the core.',
       caption: '<b>A photograph.</b> Messier 87, from the Hubble Space Telescope, reduced in size. Credit: NASA, ESA, and the Hubble Heritage Team (STScI/AURA); Acknowledgment: P. Cote (Herzberg Institute of Astrophysics) and E. Baltz (Stanford University). CC BY 4.0.',
     },
+    photo2: {
+      src: '/img/learn/m87-jet-hubble.jpg', width: 1222, height: 1276, beside: 'What stands out',
+      alt: 'A narrow blue streak, broken into knots, running out from the bright yellow centre of a galaxy.',
+      caption: '<b>A photograph.</b> The centre of M87. The blue streak is the jet of particles thrown out from just outside the black hole. Credit: The Hubble Heritage Team (STScI/AURA) and NASA/ESA, CC BY 4.0.',
+    },
     lessons: ['kinds-of-galaxy', 'active-galaxies-and-quasars'],
     sources: [
       { label: 'NASA, Hubble Messier catalog: M87', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-87/' },
@@ -5056,6 +5071,11 @@ export const DEEP_SKY: DeepSky[] = [
       src: '/img/learn/sagittarius-a-star-eht.jpg', width: 1200, height: 1200,
       alt: 'A fuzzy orange-yellow ring of glowing gas on a black background, with a dark centre.',
       caption: '<b>A radio image, not a photograph of light.</b> The first picture of Sagittarius A*, from the Event Horizon Telescope, reduced in size. The orange is a colour chosen for the radio signal. Credit: EHT Collaboration, by way of ESO. CC BY 4.0.',
+    },
+    photo2: {
+      src: '/img/learn/stars-round-sagittarius-a-gravity-2021.jpg', width: 1280, height: 1280, beside: 'How its mass is measured',
+      alt: 'Five fuzzy orange dots on black, four of them close together. One of the four is at the centre of the picture.',
+      caption: '<b>A real picture, in infrared.</b> The dot in the middle is Sagittarius A* itself: not the black hole, which gives off no light, but the glow of hot gas close round it. The other bright dots are stars circling it. Made at the end of July 2021 by joining the light of the four big telescopes of the Very Large Telescope. The colour was chosen. Credit: ESO/GRAVITY collaboration, CC BY 4.0.',
     },
     lessons: ['what-a-black-hole-is', 'the-centre-of-the-galaxy', 'the-event-horizon'],
     sources: [

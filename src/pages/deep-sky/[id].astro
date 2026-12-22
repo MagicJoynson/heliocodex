@@ -60,10 +60,10 @@ const showContents = d.chapters.length >= 3 || (d.pending ?? []).length > 0;
       </section>
     )}
     {d.chapters.map((c, i) => (
-      <section class="row" id={slug(c.title)}>
+      <section class:list={['row', { 'with-side': d.photo2?.beside === c.title }]} id={slug(c.title)}>
         <div class="hang"><h2>{c.title}</h2></div>
         <div class="prose">
-          {i === 0 && d.photo2 && (
+          {i === 0 && d.photo2 && !d.photo2.beside && (
             <figure class="closeup">
               <img src={d.photo2.src} alt={d.photo2.alt} width={d.photo2.width} height={d.photo2.height} loading="lazy" />
               <figcaption set:html={d.photo2.caption} />
@@ -71,6 +71,12 @@ const showContents = d.chapters.length >= 3 || (d.pending ?? []).length > 0;
           )}
           {c.paras.map((t) => <p>{t}</p>)}
         </div>
+        {d.photo2 && d.photo2.beside === c.title && (
+          <figure class="side-pic">
+            <img src={d.photo2.src} alt={d.photo2.alt} width={d.photo2.width} height={d.photo2.height} loading="lazy" />
+            <figcaption set:html={d.photo2.caption} />
+          </figure>
+        )}
       </section>
     ))}
     {d.unknown && d.unknown.length > 0 && !d.chapters.some((c) => c.title === 'What is still unknown') && (
@@ -87,7 +93,10 @@ const showContents = d.chapters.length >= 3 || (d.pending ?? []).length > 0;
     ))}
     <section class="row small">
       <div class="hang"><h2>Where this comes from</h2></div>
-      <div class="prose"><p>{d.sources.map((s, i) => <>{i > 0 && '; '}<a href={s.url} rel="noopener">{s.label}</a></>)}. Picture credits are also on <a href="/sources">Sources</a>.</p></div>
+      <div class="prose">
+        <ul class="rec-sources">{d.sources.map((s) => <li><a href={s.url} rel="noopener">{s.label}</a></li>)}</ul>
+        <p>Picture credits are also on <a href="/sources">Sources</a>.</p>
+      </div>
     </section>
   </article>
 </Reading>

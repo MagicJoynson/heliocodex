@@ -1,9 +1,37 @@
 ---
+import { getCollection } from 'astro:content';
+import { supText } from '../lib/record';
 import Reading from '../layouts/Reading.astro';
 
 // A dated list of changes made because something was wrong or overstated. Add a line whenever a fact is corrected;
 // a typo or a wording polish does not belong here. Newest first.
 const log: { date: string; iso: string; what: string; why: string; where: { label: string; href: string }[] }[] = [
+  { date: '22 December 2026', iso: '2026-12-22', what: 'How big is space: on the football-pitch scale, the furthest light we can see starts about 7 light years away. We said about 7,000 light years.', why: 'Our sum was out by a factor of a thousand. 46 billion light years shrunk by the same amount as the Sun to a football is about 7 light years.', where: [{ label: 'How big is space', href: '/learn/how-big-is-space' }] },
+  { date: '22 December 2026', iso: '2026-12-22', what: 'The sky through the year: Polaris has not passed its closest point to the pole. It will be nearest around 2100, not in about 2017.', why: 'A NASA teaching page gave 2017. Working the star’s measured position forward shows it still closing until about 2100.', where: [{ label: 'The sky through the year', href: '/learn/the-sky-through-the-year' }] },
+  { date: '22 December 2026', iso: '2026-12-22', what: 'The caption to the July 2021 infrared picture in “The centre of the galaxy” no longer says the black hole at its centre does not show. The middle dot is Sagittarius A*: the glow of hot gas close round the black hole, which itself gives off no light.', why: 'ESO’s labelled version of the picture marks the middle dot as Sagittarius A*.', where: [{ label: 'The centre of the galaxy', href: '/learn/the-centre-of-the-galaxy' }] },
+  { date: '22 December 2026', iso: '2026-12-22', what: 'Dark matter, the physics: the source link for Jiao and others now goes to their paper. It went to an unrelated paper on robotics.', why: 'The reference number was wrong. The figures quoted are those of the right paper, checked against it.', where: [{ label: 'Dark matter and dark energy', href: '/learn/dark-matter-and-dark-energy#the-physics' }] },
+  { date: '22 December 2026', iso: '2026-12-22', what: 'Supernovae: Cassiopeia A is the youngest known wreck of an exploded heavy star in our galaxy, not of any supernova. And supernovae are not the only way to make elements heavier than iron.', why: 'A younger wreck, called G1.9+0.3, is known. Stars also build heavy elements slowly while they shine, as the lesson on where the elements come from explains.', where: [{ label: 'Supernovae', href: '/learn/supernovae/how-it-works' }] },
+  { date: '22 December 2026', iso: '2026-12-22', what: 'White dwarfs: Sirius B is one of the first two white dwarfs ever found, not simply the first.', why: 'The star 40 Eridani B was seen earlier, in 1783, and was recognised as unusual in 1910 (Blouin, 2024; Holberg, 2006).', where: [{ label: 'White dwarfs', href: '/learn/white-dwarfs' }] },
+  { date: '22 December 2026', iso: '2026-12-22', what: 'Brown dwarfs: the two pages gave different temperatures for the coldest one known, WISE 0855. Both now give the range, about \u221220 to 12 \u00b0C. Its distance is about 7.4 light years, not 7.3.', why: 'Luhman (2016) gives about 250 kelvin; a model fit to James Webb Space Telescope spectra (Luhman and others, 2023) gives 285 kelvin. Its measured parallax, 439 thousandths of an arcsecond (Kirkpatrick and others, 2020), puts it at 7.43 light years.', where: [{ label: 'Brown dwarfs', href: '/learn/brown-dwarfs' }] },
+  { date: '22 December 2026', iso: '2026-12-22', what: 'Giants and supergiants: at its faintest in February 2020 Betelgeuse had slipped to about the twenty-fifth brightest star, not the twentieth, and theory puts the largest red supergiants at about 1,500 times the Sun\u2019s width, not 1,500 to 1,700.', why: 'At magnitude 1.6 it ranked about twenty-fifth in the star list the site draws. Levesque and others (2005) give about 1,500.', where: [{ label: 'Giants and supergiants', href: '/learn/giants-and-supergiants' }] },
+  { date: '22 December 2026', iso: '2026-12-22', what: 'Stars that change: most novae are thought to need between 1,000 and 100,000 years to gather enough gas to go off again, not between 10,000 and 100,000.', why: 'A review of nova outbursts (Bode, 2011) gives the wider range.', where: [{ label: 'Stars that change', href: '/learn/stars-that-change/how-it-works' }] },
+  { date: '22 December 2026', iso: '2026-12-22', what: 'Colour and brightness: Betelgeuse gives out about 87,000 times the Sun\u2019s light, counting every colour (range about 76,000 to 110,000), and is about 760 times as wide, not 65,000 to 87,000 times and 700.', why: 'These are the figures of the study the lesson cites (Joyce and others, 2020), which puts its width at 764 Suns, the same as the star\u2019s record from its measured size and distance.', where: [{ label: 'Colour and brightness', href: '/learn/colour-and-brightness#how-it-works' }] },
+  { date: '22 December 2026', iso: '2026-12-22', what: 'The stars you can see: 467 of them lie within 100 light years, not 466, and Dubhe is 123 light years away, not 124. A question now gives Sirius as about 23 times the Sun\u2019s visible light, as elsewhere, not about 25 times.', why: 'The counts were worked out again from the star file the site draws. The other figure for Sirius counted light the eye cannot see.', where: [{ label: 'The stars you can see', href: '/learn/the-stars-you-can-see' }] },
+  { date: '22 December 2026', iso: '2026-12-22', what: 'The nearest stars: the deeper page no longer says more than half of all stars have a partner. Among the systems within about 33 light years it is about one in four, and among systems with a star like the Sun about 44 in 100.', why: 'Small red stars are the commonest and are usually single. The RECONS census counts 85 multiple systems out of 317, and Raghavan and others (2010) give about 44 in 100 for stars like the Sun.', where: [{ label: 'The nearest stars', href: '/learn/the-nearest-stars' }] },
+  { date: '22 December 2026', iso: '2026-12-22', what: 'The nearest stars: astronomers have found hundreds of brown dwarfs, not \u201ca few\u201d.', why: 'Kirkpatrick and others list 525 cool dwarfs, most of them brown dwarfs, within 20 parsecs of the Sun.', where: [{ label: 'The nearest stars', href: '/learn/the-nearest-stars' }] },
+  { date: '22 December 2026', iso: '2026-12-22', what: 'All four small planets of Barnard\u2019s Star are confirmed. The table said two of them were still candidates.', why: 'The 2025 study using two instruments confirmed all four.', where: [{ label: 'Red dwarfs, how it works', href: '/learn/red-dwarfs/how-it-works' }] },
+  { date: '22 December 2026', iso: '2026-12-22', what: 'Proxima Centauri turns once in about 83 days, not about 85.', why: 'Measured periods are close to 83 days.', where: [{ label: 'Red dwarfs, how it works', href: '/learn/red-dwarfs/how-it-works' }] },
+  { date: '22 December 2026', iso: '2026-12-22', what: 'Things that hit the Earth: the counts of near-Earth objects are now 43,702, of which 2,559 are potentially hazardous asteroids, as of 22 December 2026. They were 43,238 and 2,551, counted on 11 November.', why: 'These counts grow as more are found. We read them again from NASA/JPL’s Small-Body Database.', where: [{ label: 'Things that hit the Earth', href: '/learn/things-that-hit-the-earth' }] },
+  { date: '22 December 2026', iso: '2026-12-22', what: 'Ceres: the lessons and its page now say it holds nearly two fifths of the mass of the asteroid belt, not about a third.', why: 'Dawn measured the mass of Ceres as 9.38 × 10²⁰ kg. A 2018 estimate from the motion of the planets puts the whole belt at 2.39 × 10²¹ kg. The first is 39 per cent of the second. NASA’s own Ceres page says 25 per cent; estimates differ because the belt’s total mass is uncertain.', where: [{ label: 'Ceres', href: '/worlds/ceres' }, { label: 'Rubble and ice', href: '/learn/rubble-and-ice' }, { label: 'What counts as a planet', href: '/learn/what-counts-as-a-planet' }] },
+  { date: '22 December 2026', iso: '2026-12-22', what: 'Phases and eclipses: the first lesson now says a total eclipse of the Sun happens somewhere on Earth about every 18 months. It said an eclipse of the Sun, which was wrong.', why: 'Eclipses of the Sun of all kinds come more than twice a year: NASA’s catalogue lists 224 from 2001 to 2100. Of those, 68 are total, which is one about every 18 months.', where: [{ label: 'Phases and eclipses', href: '/learn/phases-and-eclipses' }] },
+  { date: '22 December 2026', iso: '2026-12-22', what: 'Moons: Saturn now has 293 known moons, not 292, and the total of known moons of the planets and Pluto is 460, not 459. The lesson, the fact cards, the chart and the world pages take the count from one dated list, now read on 22 December 2026.', why: 'NASA/JPL’s discovery list of planetary satellites gives 293 for Saturn on that date. The extra one, S/2009 S 1, was found by the Cassini imaging team in 2009 and has no orbit in JPL’s tables yet, so it is counted but not drawn. The counts for Jupiter (115), Uranus (29), Neptune (16), Pluto (5) and Mars (2) have not changed.', where: [{ label: 'What a moon is', href: '/learn/what-a-moon-is' }, { label: 'Saturn', href: '/saturn' }] },
+  { date: '22 December 2026', iso: '2026-12-22', what: 'Kepler’s laws: Saturn’s year is now given as 10,756 Earth days (NASA), not 10,759, and Halley’s Comet passes the Sun at about 55 km/s, not 54. The lesson no longer says Mars has the most elliptical orbit of the planets Tycho observed. It now says Mars’s orbit is clearly elliptical, which is what let Kepler see it.', why: 'NASA gives Saturn’s year as 10,756 Earth days. Mercury’s orbit is more elliptical than Mars’s (0.206 against 0.094), so the old claim was wrong as worded. For Halley’s Comet, with a mean distance of 17.94 au and a closest approach of 0.587 au, the speed at closest approach works out at 54.5 km/s, which rounds to 55.', where: [{ label: 'Kepler’s laws', href: '/learn/keplers-laws' }] },
+  { date: '22 December 2026', iso: '2026-12-22', what: 'Neptune: Galle and d’Arrest found the planet a little over one degree from the place Le Verrier gave, not within one degree as the lesson and the Neptune page said. The timeline now gives Galileo’s drawings of Neptune as December 1612 and January 1613.', why: 'Krajnović (2021), citing Gapaillard (2015), gives 1°03′ as the full distance across the sky on the night of 23 September 1846. The figure often quoted, about 55′, is close to the gap measured along the ecliptic only, and leaves out how far Neptune lay to the south of it. That last point is our own working, from Le Verrier’s orbit and JPL Horizons, not a quotation from Krajnović. Krajnović and Bernieri et al. (2022) give the Galileo drawings as December 1612 and January 1613.', where: [{ label: 'Finding Neptune', href: '/learn/finding-neptune' }, { label: 'Neptune', href: '/neptune' }] },
+  { date: '22 December 2026', iso: '2026-12-22', what: 'Rings: the lesson now says the rings are more than nine tenths water ice, not almost pure ice, that Saturn’s rings turn edge-on to us about every 15 years, not 14, and that Phobos will crash into Mars or break up into a ring in about 50 million years. The ring rain figure now gives both 300 million years and under 100 million once the material Cassini saw falling in at the equator is counted.', why: 'The 2025 review by Ohtsuki (arXiv 2508.11963) gives the ice fraction as above 90 per cent, and NASA’s Astronomy Picture of the Day for 29 April 2025 gives a 15-year cycle. NASA’s Phobos page gives 50 million years, and NASA’s 2018 release on ring rain gives 300 million years from rain alone and under 100 million with the equator inflow.', where: [{ label: 'Rings', href: '/learn/rings' }] },
+  { date: '22 December 2026', iso: '2026-12-22', what: 'Inside planets: the lesson no longer says Jupiter’s magnet is 16 to 54 times as strong as the Earth’s. It now gives the field at Jupiter’s cloud tops as about 2 to 22 gauss, against about 0.25 to 0.65 for the Earth’s surface. The Mars figures now say “over 1,300 seismic events”, which is NASA’s wording, not 1,300 marsquakes.', why: 'We could not trace the 16 to 54 figure to a source. Connerney and colleagues (2022), using Juno’s measurements, give the surface field as from just under 2 to almost 22 gauss and put the dynamo’s outer edge at about 0.81 of Jupiter’s radius. NOAA gives the Earth’s field as 25,000 to 65,000 nanotesla. NASA’s InSight page counts over 1,300 seismic events.', where: [{ label: 'Inside planets and magnetic shields', href: '/learn/inside-planets-and-magnetic-shields' }] },
+  { date: '22 December 2026', iso: '2026-12-22', what: 'What a moon is: the lesson now says the moon of the asteroid Ida, Dactyl, is about a kilometre and a half across and was found more than five months after the flyby, not “just over a kilometre” and “a few months”.', why: 'NASA’s Galileo page gives Dactyl as about 1.5 km across and NASA’s Ida page says it was found on 17 February 1994, after the flyby on 28 August 1993.', where: [{ label: 'What a moon is', href: '/learn/what-a-moon-is' }] },
+  { date: '22 December 2026', iso: '2026-12-22', what: 'Ocean moons: the lesson no longer says the trip to Jupiter or Saturn takes “six years or more” (Europa Clipper’s journey is five and a half), that Jupiter’s radiation wrecks electronics “in days”, or that Europa’s surface is at about −160 °C. It now gives about −143 °C at midday on Europa’s equator. The lesson says the deepest ice hole on Earth, at Vostok, reached a buried lake at 3.77 km in 2012 after decades of work, not that “each took years”, and says the signs of water under Callisto, Triton and Pluto are disputed.', why: 'NASA’s Europa Clipper FAQ gives a five and a half year journey and says Jupiter’s radiation belts can damage electronics, with no time given. NASA’s Galileo temperature map gives about 130 K, which is −143 °C, at midday on Europa’s equator. A 2018 press release gives −160 °C as the highest, which is lower than Galileo measured. We could not trace a dose in days. The Vostok figure is from the Ice Drilling Program’s history of the hole, and its final depth is from Lipenkov and others. A 2024 paper argues that Pluto has no ocean today.', where: [{ label: 'Ocean moons', href: '/learn/ocean-moons' }, { label: 'Europa', href: '/worlds/europa' }] },
+  { date: '22 December 2026', iso: '2026-12-22', what: 'Moons in step: the lesson says about twenty times as much heat leaks out of each square metre of Io as the Earth, not more than twenty. It no longer dates Laplace’s rule to the 1780s, and says the usual explanation, not the only one, is that the three moons were not born in step.', why: 'NASA’s technical report gives Io’s heat flow as about 2 watts per square metre, about 20 times the Earth’s. Peale and Lee (2002) credit Laplace with first understanding the stability of the relation, with no date, and argue that it may have formed with the moons.', where: [{ label: 'Moons in step', href: '/learn/moons-in-step' }] },
   { date: '22 December 2026', iso: '2026-12-22', what: 'The tides lesson said the sea bulges in its drawing are drawn thousands of times too tall. It now says millions of times.', why: 'In the drawing the near-side bulge stands about half the Earth’s radius above the surface, roughly 3,000 km. The real open-ocean tide is well under a metre, so the drawing exaggerates it by millions of times.', where: [{ label: 'Tides', href: '/learn/tides' }] },
   { date: '22 December 2026', iso: '2026-12-22', what: 'The lesson on the Earth as a planet now says the Earth’s axis leans 23.4 degrees from upright, not 23.4 degrees “from the plane of its orbit”. The lesson on the seasons now says the summer half of the year is about a week longer than the winter half, not that summer is a week longer than winter, and gives London’s noon Sun in December as 15.05°, not 15.06°.', why: 'The tilt is the angle between the axis and the line at right angles to the orbit, so the old wording gave the wrong angle. The two halves of the year between the equinoxes are 186 and 179 days; the seasons themselves differ by under five days (about 93.7 and 89.0). The noon height is 90 − 51.51 − 23.44 = 15.05°, and JPL Horizons without air gives 15.053°.', where: [{ label: 'The Earth as a planet', href: '/learn/the-earth-as-a-planet' }, { label: 'Seasons', href: '/learn/seasons' }] },
   { date: '22 December 2026', iso: '2026-12-22', what: 'Planets: the lesson on what counts as a planet now says Eris was found in January 2005 (the pictures that show it date from October 2003) and Haumea has the shape of a rugby ball, not a football. The lesson on the three kinds of planet now says Galileo’s probe sent data for 58 minutes and its transmitter failed about 180 km down. The lesson on how the planets formed now says the Earth took about 100 million years to finish, and that the Earth’s last great collision, which made the Moon, came about 100 million years after the first solids.', why: 'Caltech’s release says Eris’s discovery date was 8 January 2005 after a re-analysis of 2003 pictures, and sources give 5 and 8 January, so the day is dropped. NASA describes Haumea’s spin as making it look like a (US) football. NASA’s probe page gives 58 minutes of data and a failure at 61.4 minutes. Raymond and Morbidelli (2020) put the Earth’s last giant impact about 100 million years after the first solids.', where: [{ label: 'What counts as a planet', href: '/learn/what-counts-as-a-planet' }, { label: 'Three kinds of planet', href: '/learn/three-kinds-of-planet' }, { label: 'How the planets formed', href: '/learn/how-the-planets-formed' }] },
@@ -32,6 +60,33 @@ const log: { date: string; iso: string; what: string; why: string; where: { labe
   { date: '3 December 2026', iso: '2026-12-03', what: 'The day-length note for the four giant planets now says they have no ground and so no sunrise as such. Jupiter’s adds that the cloud tops at the equator turn about five minutes faster than the interior (9 h 50 min against 9 h 55 min).', why: 'The 9.93 hours is the length of day NASA gives, so the number stands, but “sunrise to sunrise” suits a planet with a surface.', where: [{ label: 'Jupiter', href: '/jupiter' }, { label: 'Saturn', href: '/saturn' }, { label: 'Uranus', href: '/uranus' }, { label: 'Neptune', href: '/neptune' }] },
   { date: '3 December 2026', iso: '2026-12-03', what: 'The lesson “Light is the only messenger” is now “Light is the main messenger”, and the line “The only messenger we have” in its pack blurb now says “The main messenger”.', why: 'Gravitational waves, neutrinos and cosmic rays also carry news from space, and the lesson itself said so.', where: [{ label: 'The lesson', href: '/learn/light-the-only-messenger' }] },
 ];
+
+// Each date is split by subject, so a long day can be read a part at a time. The subject comes from the first page
+// an entry names, so a new entry needs nothing but its usual fields.
+const subjects = [
+  { id: 'sun', name: 'The Sun' },
+  { id: 'solar-system', name: 'The Solar System' },
+  { id: 'stars', name: 'Stars and their planets' },
+  { id: 'galaxies', name: 'Galaxies and the universe' },
+];
+const strands = new Map((await getCollection('lessons')).map((l) => [l.id, l.data.strand as string]));
+const subjectOf = (href: string) => {
+  const lesson = /^\/learn\/([\w-]+)/.exec(href)?.[1];
+  if (!lesson) return href === '/sun' ? 'sun' : href.startsWith('/stars') ? 'stars' : href.startsWith('/deep-sky') ? 'galaxies' : 'solar-system';
+  const strand = strands.get(lesson) ?? '';
+  if (strand === 'the-sun') return 'sun';
+  if (['galaxies', 'the-galaxy', 'the-universe'].includes(strand) || lesson === 'redshift-and-the-doppler-effect') return 'galaxies';
+  if (['stars', 'stellar-remnants', 'other-worlds', 'life', 'light', 'what-everything-is-made-of'].includes(strand)) return 'stars';
+  return 'solar-system';
+};
+const days = [...new Set(log.map((c) => c.iso))].map((iso) => {
+  const entries = log.filter((c) => c.iso === iso);
+  return {
+    iso,
+    date: entries[0].date,
+    groups: subjects.map((s) => ({ ...s, anchor: `${iso}-${s.id}`, entries: entries.filter((c) => subjectOf(c.where[0].href) === s.id) })).filter((g) => g.entries.length),
+  };
+});
 ---
 <Reading title="Corrections" path="/corrections" description="How to tell Heliocodex about a mistake, what happens next, and a dated list of the facts that have been corrected.">
   <header class="reading-head">
@@ -48,33 +103,65 @@ const log: { date: string; iso: string; what: string; why: string; where: { labe
     </div>
   </section>
 
-  <section class="row">
+  <section class="row log-row">
     <div class="hang"><h2>What has been corrected</h2></div>
     <div class="prose">
       <p>Only changes to a fact, a figure or the strength of a claim are listed. Typing mistakes and rewording are not. Newest first.</p>
-      <ol class="log" aria-label="Corrections, newest first">
-        {log.map((c) => (
-          <li>
-            <p class="log-when"><time datetime={c.iso}>{c.date}</time></p>
-            <p class="log-what">{c.what}</p>
-            <p class="log-why">{c.why}</p>
-            <p class="log-where">{c.where.map((w) => <a href={w.href}>{w.label}</a>)}</p>
-          </li>
+      <nav class="log-jump" aria-label="Corrections by date and subject">
+        {days.map((d) => (
+          <p>
+            <a href={`#${d.iso}`}>{d.date}</a>
+            {d.groups.map((g) => <a class="log-subject" href={`#${g.anchor}`} aria-label={`${g.name}, ${d.date}`}>{g.name}</a>)}
+          </p>
         ))}
-      </ol>
+      </nav>
+      {days.map((d) => (
+        <>
+          <h3 class="log-day" id={d.iso}><time datetime={d.iso}>{d.date}</time></h3>
+          {d.groups.map((g) => (
+            <>
+              <h4 class="log-group" id={g.anchor}>{g.name}</h4>
+              <ol class="log" aria-label={`Corrections, ${g.name}, ${d.date}`}>
+                {g.entries.map((c) => (
+                  <li>
+                    <p class="log-what" set:html={supText(c.what)} />
+                    <p class="log-why" set:html={supText(c.why)} />
+                    <p class="log-where">{c.where.map((w) => <a href={w.href}>{w.label}</a>)}</p>
+                  </li>
+                ))}
+              </ol>
+            </>
+          ))}
+        </>
+      ))}
     </div>
   </section>
 </Reading>
 
 <style>
-  .log { list-style: none; margin: 1.6rem 0 0; padding: 0; }
+  .log { list-style: none; margin: .8rem 0 0; padding: 0; }
+  .log-jump { margin: 1.4rem 0 0; }
+  .log-jump p { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.1rem; margin: 0 0 .6rem; }
+  .log-jump a { display: inline-flex; align-items: center; min-height: 44px; }
+  .log-jump a:first-child { flex-basis: 100%; font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; }
+  .log-day { font: 400 1.5rem/1.3 var(--r-serif); color: var(--ink); margin: 2.4rem 0 0; scroll-margin-top: 5rem; }
+  .log-group { font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); margin: 1.6rem 0 0; scroll-margin-top: 5rem; }
   .log li::before { content: none; }
   .log li { border-top: 1px solid var(--rule); padding: 1rem 0 1.1rem; }
   .log li:last-child { border-bottom: 1px solid var(--rule); }
   .log p { margin: 0 0 .4rem; max-width: 40rem; }
-  .log .log-when { font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); }
   .log .log-what { font: 400 1.15rem/1.5 var(--r-serif); color: var(--ink); }
-  .log .log-why { color: var(--ink-soft); }
+  .log .log-why { font-size: 1.05rem; line-height: 1.6; color: var(--ink-soft); }
   .log .log-where { font: 300 .95rem/1.5 var(--r-serif); color: var(--ink-faint); display: flex; flex-wrap: wrap; gap: 0 1.1rem; }
   .log .log-where a { display: inline-flex; align-items: center; min-height: 44px; }
+  /* On a wide screen the explanation and its links sit beside the correction, so the page is half as long. */
+  @media (min-width: 1600px) {
+    .log-row { grid-template-columns: minmax(0, var(--margin-col)) minmax(0, 1fr); }
+    .log-row > .prose { max-width: none; }
+    .log-row > .prose > p { max-width: 40rem; }
+    .log-row .log { max-width: none; }
+    .log li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 3rem; align-items: start; }
+    .log .log-what { grid-row: 1 / span 2; }
+    .log .log-why, .log .log-where { grid-column: 2; }
+  }
 </style>

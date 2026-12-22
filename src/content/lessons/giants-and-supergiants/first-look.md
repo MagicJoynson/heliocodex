@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, Types of stars", url: "https://science.nasa.gov/universe/stars/types/" }
   - { label: "Schröder and Smith, Distant future of the Sun and Earth revisited (MNRAS, 2008)", url: "https://arxiv.org/abs/0801.4031" }
@@ -14,6 +15,7 @@ sources:
   - { label: "Muñoz-Sánchez and others, The dramatic transition of the extreme red supergiant WOH G64 to a yellow hypergiant (Nature Astronomy, 2026; first posted on arXiv, 2024)", url: "https://arxiv.org/abs/2411.19329" }
   - { label: "NASA, Swift provides the best-ever UV view of the nearest galaxies (3 June 2013)", url: "https://svs.gsfc.nasa.gov/11293" }
   - { label: "JMMC catalogues of stellar angular diameters, used with the HYG distances", url: "https://www.jmmc.fr/" }
+  - { label: "OpenStax, Astronomy 2e, 22.1: evolution from the main sequence to red giants", url: "https://openstax.org/books/astronomy-2e/pages/22-1-evolution-from-the-main-sequence-to-red-giants" }
 questions:
   - kind: recall
     q: "Why does a star that runs out of hydrogen in its centre swell?"
@@ -44,4 +46,4 @@ How big can a star get? The record holders are quoted at 1,500 to 2,000 times as
 
 **Seeing them for yourself.** NASA lists Arcturus, in Boötes, and Gamma Crucis, in the Southern Cross, as red giants you can see without a telescope.
 
-Supergiants do not last. The Sun will have shone for 10 billion years before it swells. Betelgeuse is about 10 million years old and already near its end. Some time in the next 100,000 years it will blow up as a supernova and shine in our sky as brightly as a half Moon for months. What is left is a spreading cloud and, at its centre, a neutron star or a black hole.
+Supergiants do not last. The Sun will have shone for 10 billion years before it swells. Betelgeuse is about 10 million years old and already near its end. Some time in the next 100,000 years it will blow up as a supernova and shine in our sky about as brightly as a half Moon for some three months. What is left is a spreading cloud and, at its centre, a neutron star or a black hole.

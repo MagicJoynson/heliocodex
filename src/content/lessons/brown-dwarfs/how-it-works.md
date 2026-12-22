@@ -22,6 +22,8 @@ sources:
   - { label: "ESO, Surface map of Luhman 16B", url: "https://www.eso.org/public/images/eso1404b/" }
   - { label: "Luhman, Discovery of a ~250 K Brown Dwarf at 2 pc from the Sun", url: "https://arxiv.org/abs/1404.6501" }
   - { label: "Luhman et al., JWST/NIRSpec Observations of the Coldest Known Brown Dwarf", url: "https://arxiv.org/abs/2311.17316" }
+  - { label: "Kirkpatrick and others, The field substellar mass function: 525 L, T and Y dwarfs within 20 parsecs (arXiv 2011.11616)", url: "https://arxiv.org/abs/2011.11616" }
+  - { label: "Marley and others, Atmospheric, evolutionary and spectral models of the brown dwarf Gliese 229 B (Science, 1996)", url: "https://arxiv.org/abs/astro-ph/9606036" }
 questions:
   - kind: recall
     q: "How did the 1995 discovery of Teide 1 prove it was a brown dwarf?"
@@ -56,7 +58,7 @@ A brown dwarf does not stay in one class. As it cools it slides down the table, 
 
 **The nearest.** Luhman 16 is a pair of brown dwarfs 6.5 light years away in the southern constellation Vela. Only the three stars of Alpha Centauri and Barnard's Star are nearer. Kevin Luhman found the pair in 2013 in pictures taken by NASA's WISE satellite, by looking for anything that had moved between one picture and the next. The two are about 35 and 29 times the mass of Jupiter, and circle each other every 27 years. The map was made by Ian Crossfield and others with the Very Large Telescope in Chile, by watching the brighter and darker patches turn into and out of view. The James Webb Space Telescope has since found water vapour, methane and clouds of fine rock grains at about 900 to 1,000 degrees Celsius.
 
-**The coldest.** WISE 0855−0714 is about 7.3 light years away, the fourth nearest system to the Sun, and was also found by Luhman, in 2014. Its temperature is about 250 kelvin, around −25 °C. It has perhaps 3 to 10 times the mass of Jupiter, so by the rule of thumb it is no heavier than a large planet, drifting between the stars alone. Whether to call it a brown dwarf or a planet without a sun is a matter of taste.
+**The coldest.** WISE 0855−0714 is about 7.4 light years away, the fourth nearest system to the Sun, and was also found by Luhman, in 2014. Its temperature is put at between about 250 and 285 kelvin, which is −23 to 12 °C, depending on how it is worked out. It has perhaps 3 to 10 times the mass of Jupiter, so by the rule of thumb it is no heavier than a large planet, drifting between the stars alone. Whether to call it a brown dwarf or a planet without a sun is a matter of taste.
 
 **The wind.** The speed quoted is for a brown dwarf with the catalogue name 2MASS J1047+21, measured in 2020 at about 650 metres a second, give or take 310. That is about 2,300 km an hour. Worked out here.
 

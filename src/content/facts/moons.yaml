@@ -1,10 +1,10 @@
 facts:
   - id: moons-count
-    text: "NASA's list holds 460 moons of the planets and Pluto. Saturn has 292, Jupiter 115, Uranus 29, Neptune 16, Pluto 5, Mars 2 and the Earth 1. Mercury and Venus have none."
+    text: "NASA's list holds 460 moons of the planets and Pluto, not counting the Earth's. Saturn has 293, Jupiter 115, Uranus 29, Neptune 16, Pluto 5 and Mars 2. The Earth has one, and Mercury and Venus have none."
     about: [solar-system, saturn, jupiter]
-    source: { label: "NASA/JPL, planetary satellites (list read November 2026)", url: "https://ssd.jpl.nasa.gov/sats/" }
+    source: { label: "NASA/JPL, planetary satellites (list read 22 December 2026)", url: "https://ssd.jpl.nasa.gov/sats/" }
   - id: moons-found-recently
-    text: "Of the 460 known moons, 391 have been found since the year 2000. Nearly all of those are a few kilometres across and were picked up as faint dots by large telescopes."
+    text: "Of the 460 known moons of the other planets and Pluto, 392 have been found since the year 2000. Nearly all of those are a few kilometres across and were picked up as faint dots by large telescopes."
     about: [solar-system]
     basis: worked-out
     source: { label: "NASA/JPL, satellite discovery circumstances", url: "https://ssd.jpl.nasa.gov/sats/discovery.html" }

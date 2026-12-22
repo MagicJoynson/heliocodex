@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, Asteroid facts (past impacts, how often each size arrives, near-Earth objects)", url: "https://science.nasa.gov/solar-system/asteroids/facts/" }
   - { label: "NASA, Shaded relief with height as colour, Yucatán Peninsula (PIA03379)", url: "https://science.nasa.gov/photojournal/shaded-relief-with-height-as-color-yucatan-peninsula-mexico" }
@@ -8,7 +9,10 @@ sources:
   - { label: "NASA, Hubble sees boulders escaping from asteroid Dimorphos", url: "https://science.nasa.gov/missions/hubble/hubble-sees-boulders-escaping-from-asteroid-dimorphos/" }
   - { label: "ESA, Hera spacecraft in 'rectangular orbit' around target asteroids (11 November 2026)", url: "https://www.esa.int/articles/hera-spacecraft-in-rectangular-orbit-around-target-asteroids" }
   - { label: "ESA, Hera", url: "https://www.esa.int/Space_Safety/Hera/Hera_mission_overview" }
-  - { label: "NASA/JPL, Small-Body Database (counts on 11 November 2026)", url: "https://ssd.jpl.nasa.gov/tools/sbdb_query.html" }
+  - { label: "NASA/JPL, Small-Body Database (counts on 22 December 2026)", url: "https://ssd.jpl.nasa.gov/tools/sbdb_query.html" }
+  - { label: "NASA, Five years after the Chelyabinsk meteor", url: "https://www.nasa.gov/solar-system/five-years-after-the-chelyabinsk-meteor-nasa-leads-efforts-in-planetary-defense/" }
+  - { label: "Scientific American, The Tunguska Mystery 100 Years Later", url: "https://www.scientificamerican.com/article/the-tunguska-mystery-100-years-later/" }
+  - { label: "NASA/JPL CNEOS, the fireball over Russia on 15 February 2013 (about 440 kilotons)", url: "https://cneos.jpl.nasa.gov/news/fireball_130301.html" }
 questions:
   - kind: recall
     q: "About how often does a 140-metre object arrive, on NASA’s rough figures?"
@@ -49,7 +53,7 @@ questions:
 
 **Why Chicxulub is hard to see.** The crater is buried under later limestone, and its centre is just off the coast. What shows on the map in this lesson is a shallow curved trough only 3 to 5 metres deep and about 5 km wide, where the ground has sunk along the crater's buried edge. Somebody walking across it would probably not notice. It was picked out by radar from the Space Shuttle Endeavour in February 2000.
 
-**The watch.** A near-Earth object is an asteroid or comet whose path brings it within about 1.3 times the Earth's distance from the Sun. On 11 November 2026 NASA's database listed 43,238 of them. An asteroid is called potentially hazardous if it is at least 140 metres across and its path comes within 7.5 million km of the Earth's, and 2,551 were on that list. The name is a label for the ones worth watching closely. It does not mean any of them is going to hit.
+**The watch.** A near-Earth object is an asteroid or comet whose path brings it within about 1.3 times the Earth's distance from the Sun. On 22 December 2026 NASA's database listed 43,702 of them. An asteroid is called potentially hazardous if it is at least 140 metres across and its path comes within 7.5 million km of the Earth's, and 2,559 were on that list. The name is a label for the ones worth watching closely. It does not mean any of them is going to hit.
 
 <figure class="photo">
   <img src="/img/learn/dimorphos-dart-2-seconds.jpg" alt="A grey surface completely covered in sharp-edged boulders and rubble, lit from one side, filling the whole picture." width="1100" height="1100" loading="lazy" />

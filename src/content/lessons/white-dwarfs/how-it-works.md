@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA Imagine the Universe, White dwarfs", url: "https://imagine.gsfc.nasa.gov/science/objects/dwarfs1.html" }
   - { label: "NASA Imagine the Universe, White dwarf stars", url: "https://imagine.gsfc.nasa.gov/science/objects/dwarfs2.html" }
@@ -8,6 +9,8 @@ sources:
   - { label: "NASA NSSDC Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
   - { label: "NASA, Hubble's nebulae", url: "https://science.nasa.gov/mission/hubble/science/universe-uncovered/hubble-nebulae/" }
   - { label: "The Nobel Prize in Physics 1983", url: "https://www.nobelprize.org/prizes/physics/1983/summary/" }
+  - { label: "Holberg, How degenerate stars came to be known as white dwarfs (AAS meeting, January 2006)", url: "https://aasarchives.blob.core.windows.net/archives/BAAS/v37n4/aas207/513.htm" }
+  - { label: "Bond and others, The Sirius system and its astrophysical puzzles (arXiv, 2017): Sirius B first seen in 1862", url: "https://arxiv.org/abs/1703.10625" }
 questions:
   - kind: recall
     q: "What holds a white dwarf up against gravity?"
@@ -48,6 +51,6 @@ That is nearly 200,000 times as dense as the Earth. Only neutron stars and black
 
 **The long cooling.** With no new energy, a white dwarf fades from white hot towards a cold, dark lump that would be called a black dwarf. That takes so many billions of years that the universe is thought to be too young to hold many black dwarfs yet, if it holds any.
 
-**How the first was found.** In 1844 Friedrich Bessel noticed that Sirius wobbles slightly as it moves across the sky, as if something unseen were swinging it about. In 1862 the telescope makers Alvan G. Clark and his father saw the culprit, a faint point beside the brilliant star. The two go round each other every 50 years. White dwarfs are small and faint, so a visible partner is still one of the best ways to find them. In 1995 the Hubble telescope picked out more than 75 in a single cluster of old stars, M4, about 7,000 light years away. The brightest of them shone no more strongly than a 100 watt light bulb seen from as far away as the Moon.
+**How Sirius B was found.** In 1844 Friedrich Bessel noticed that Sirius wobbles slightly as it moves across the sky, as if something unseen were swinging it about. In 1862 the telescope makers Alvan G. Clark and his father saw the culprit, a faint point beside the brilliant star. The two go round each other every 50 years. White dwarfs are small and faint, so a visible partner is still one of the best ways to find them. In 1995 the Hubble telescope picked out more than 75 in a single cluster of old stars, M4, about 7,000 light years away. The brightest of them shone no more strongly than a 100 watt light bulb seen from as far away as the Moon.
 
 **What the 3D view shows.** Sirius is among the Sun's neighbours, 8.6 light years away. Its white dwarf is not drawn as a separate point. On a view light years across, the two are far too close together to tell apart, and the bright star would drown it in any case.

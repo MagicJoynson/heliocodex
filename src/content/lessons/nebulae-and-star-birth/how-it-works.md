@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, Hubble's nebulae", url: "https://science.nasa.gov/mission/hubble/science/universe-uncovered/hubble-nebulae/" }
   - { label: "NASA, Stars", url: "https://science.nasa.gov/universe/stars/" }

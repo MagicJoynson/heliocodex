@@ -16,7 +16,7 @@ const CHART = 'Each dot is a real planet round another star, from NASA’s Exopl
 // our own planets: year in days, width in Earths
 const OURS: [string, number, number, number, number, CanvasTextAlign][] = [
   ['Mercury', 88, 0.383, -9, 0, 'right'], ['Venus', 224.7, 0.949, -9, -3, 'right'], ['Earth', 365.25, 1, 9, 0, 'left'], ['Mars', 687, 0.532, 9, 3, 'left'],
-  ['Jupiter', 4333, 11.21, 0, -13, 'center'], ['Saturn', 10759, 9.45, 9, 4, 'left'], ['Uranus', 30687, 4.01, -9, 0, 'right'], ['Neptune', 60190, 3.88, 0, 13, 'center'],
+  ['Jupiter', 4333, 11.21, 0, -13, 'center'], ['Saturn', 10756, 9.45, 9, 4, 'left'], ['Uranus', 30687, 4.01, -9, 0, 'right'], ['Neptune', 60190, 3.88, 0, 13, 'center'],
 ];
 
 type Pick = (logYear: number, logWidth: number) => boolean;

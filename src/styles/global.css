@@ -8,6 +8,10 @@
    Numbers: width of 6,000 characters of the site's own text in each web font (weight by weight) against Times New Roman / Courier New, measured in a browser; vertical metrics from the font files. */
 @font-face { font-family: 'Spectral Fallback'; font-weight: 300; src: local('Times New Roman'), local('Liberation Serif'), local('Tinos'), local('Times'); size-adjust: 107.07%; ascent-override: 98.9%; descent-override: 43.2%; line-gap-override: 0%; }
 @font-face { font-family: 'Spectral Fallback'; font-weight: 400 900; src: local('Times New Roman'), local('Liberation Serif'), local('Tinos'), local('Times'); size-adjust: 108.93%; ascent-override: 97.3%; descent-override: 42.5%; line-gap-override: 0%; }
+/* For a device with none of those (Android has no Times New Roman), so the words in drawn charts keep their room if Spectral does not arrive.
+   Widths measured the same way against Noto Serif and DejaVu Serif. */
+@font-face { font-family: 'Spectral Fallback Noto'; font-weight: 400 900; src: local('Noto Serif'), local('NotoSerif'); size-adjust: 92%; }
+@font-face { font-family: 'Spectral Fallback DejaVu'; font-weight: 400 900; src: local('DejaVu Serif'), local('DejaVuSerif'); size-adjust: 85%; }
 @font-face { font-family: 'Fraunces Fallback'; font-weight: 100 324; src: local('Times New Roman'), local('Liberation Serif'), local('Tinos'), local('Times'); size-adjust: 110.54%; ascent-override: 88.5%; descent-override: 23%; line-gap-override: 0%; }
 @font-face { font-family: 'Fraunces Fallback'; font-weight: 325 374; src: local('Times New Roman'), local('Liberation Serif'), local('Tinos'), local('Times'); size-adjust: 112.35%; ascent-override: 87%; descent-override: 22.7%; line-gap-override: 0%; }
 @font-face { font-family: 'Fraunces Fallback'; font-weight: 375 900; src: local('Times New Roman'), local('Liberation Serif'), local('Tinos'), local('Times'); size-adjust: 114.15%; ascent-override: 85.7%; descent-override: 22.3%; line-gap-override: 0%; }

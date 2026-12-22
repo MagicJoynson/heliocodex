@@ -1,10 +1,13 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA's Goddard Space Flight Center, Origins of the elements (chart, with data from Jennifer Johnson, Ohio State University)", url: "https://svs.gsfc.nasa.gov/13873" }
   - { label: "Käppeler, Gallino, Bisterzo and Aoki 2011, The s process: nuclear physics, stellar models, observations (Reviews of Modern Physics 83, 157)", url: "https://doi.org/10.1103/RevModPhys.83.157" }
   - { label: "NASA Imagine the Universe, The life cycles of large stars", url: "https://imagine.gsfc.nasa.gov/educators/elements/imagine/05.html" }
   - { label: "Particle Data Group, review of Big Bang nucleosynthesis (2024)", url: "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-bbang-nucleosynthesis.pdf" }
   - { label: "ESO, Telescopes observe first light from a gravitational wave source", url: "https://www.eso.org/public/news/eso1733/" }
+  - { label: "NASA, The universe: an overview (the 200 million years before the first stars)", url: "https://science.nasa.gov/universe/overview/" }
+  - { label: "ESO, Mystery of Betelgeuse’s dip in brightness solved", url: "https://www.eso.org/public/news/eso2109/" }
 questions:
   - kind: recall
     q: "Which two elements did the first minutes of the universe make?"

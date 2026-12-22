@@ -20,6 +20,9 @@ PHYS = "https://ssd.jpl.nasa.gov/sats/phys_par/"
 DISC = "https://ssd.jpl.nasa.gov/sats/discovery.html"
 SBDB = "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr={}&phys-par=1&full-prec=1"
 
+WITHOUT_ORBIT = [{"id": "s-2009-s-1", "name": "S/2009 S 1", "parent": "saturn",
+                  "discovered": {"year": 2009, "by": "Cassini Imaging Science Team"}, "reference": "IAUC 9091"}]
+
 # IAU dwarf planets first, then the strongest candidates. "recognised" is the IAU's
 # own list of five; the rest are widely treated as dwarf planets but not named so by the IAU.
 DWARFS = [
@@ -272,6 +275,9 @@ def main():
         return
     m = moons() + dwarf_moons()
     (OUT / "moons.json").write_text(json.dumps({
+        # Listed by JPL (discovery page) but with no orbit in its elements table, so they are counted and not drawn.
+        # Kept by hand: check the discovery page against the elements table whenever the list is read again.
+        "withoutOrbit": WITHOUT_ORBIT,
         "_sources": {"fetched": today, "elements": ELEM, "physical": PHYS, "discovery": DISC,
                      "note": "Mean orbital elements, good for drawing where a moon is, not for navigation. Radii and masses exist only for moons a spacecraft or a good telescope has measured."},
         "moons": m}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

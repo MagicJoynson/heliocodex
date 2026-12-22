@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, Moon facts", url: "https://science.nasa.gov/moon/facts/" }
   - { label: "NASA, How the Moon formed", url: "https://science.nasa.gov/moon/formation/" }
@@ -6,6 +7,7 @@ sources:
   - { label: "NASA, Moonwalkers", url: "https://science.nasa.gov/moon/moon-walkers/" }
   - { label: "NASA Photojournal, Nearside spectacular (PIA14011)", url: "https://science.nasa.gov/photojournal/nearside-spectacular" }
   - { label: "NASA Photojournal, Farside! And all the way around (PIA14021)", url: "https://photojournal.jpl.nasa.gov/catalog/PIA14021" }
+  - { label: "NASA, Moon composition (near-side crust about two thirds as thick as the far side)", url: "https://science.nasa.gov/moon/composition/" }
 questions:
   - kind: recall
     q: "How far is the Moon from the Earth on average?"
@@ -51,7 +53,7 @@ The width is twice the mean radius in NASA’s fact sheet, and the fraction for 
   <figcaption><b>A photograph.</b> The far side of the Moon, which can never be seen from the Earth, from pictures by NASA's Lunar Reconnaissance Orbiter. Credit: NASA/GSFC/Arizona State University.</figcaption>
 </figure>
 
-**Two different faces.** The crust is thicker on the far side than on the near side, and the near side has had far more volcanoes. That is why the seas are nearly all on the side that faces us. Why the two halves came to differ is still being worked out.
+**Two different faces.** The crust on the side facing the Earth is only about two thirds as thick as the crust on the far side, and lava has flooded far more of the near side. That is why the seas are mostly on the side that faces us. Why the two halves came to differ is still being worked out.
 
 **Slowly leaving.** The Moon raises the tides in our seas, and the tides push back. The effect is to move the Moon away from us by 3.8 centimetres a year.
 

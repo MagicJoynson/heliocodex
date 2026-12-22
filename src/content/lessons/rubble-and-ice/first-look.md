@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, Asteroids", url: "https://science.nasa.gov/solar-system/asteroids/" }
   - { label: "NASA, Kuiper Belt", url: "https://science.nasa.gov/solar-system/kuiper-belt/" }
@@ -7,6 +8,7 @@ sources:
   - { label: "NASA/JPL, Ceres: keeping well-guarded secrets for 215 years", url: "https://www.jpl.nasa.gov/news/ceres-keeping-well-guarded-secrets-for-215-years/" }
   - { label: "NASA/JPL, Small-Body Database Query API (asteroid counts)", url: "https://ssd-api.jpl.nasa.gov/sbdb_query.api?fields=spkid&sb-kind=a&limit=1" }
   - { label: "NASA, OSIRIS-REx", url: "https://science.nasa.gov/mission/osiris-rex/" }
+  - { label: "Pitjeva and Pitjev, Masses of the main asteroid belt and the Kuiper belt (arXiv 1811.05191)", url: "https://arxiv.org/abs/1811.05191" }
 questions:
   - kind: recall
     q: "Which body is the biggest thing in the asteroid belt?"

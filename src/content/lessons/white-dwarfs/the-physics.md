@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "Bond and others, The Sirius system and its astrophysical puzzles (Astrophysical Journal, 2017): orbit, parallax, masses, and Sirius B's temperature, radius and brightness", url: "https://arxiv.org/abs/1703.10625" }
   - { label: "Barstow and others, Hubble Space Telescope spectroscopy of the Balmer lines in Sirius B (Monthly Notices of the Royal Astronomical Society, 2005): the measured gravitational redshift", url: "https://arxiv.org/abs/astro-ph/0506600" }

@@ -1,6 +1,6 @@
 {
  "_sources": {
-  "fetched": "2026-11-10",
+  "fetched": "2026-12-22",
   "elements": "https://ssd.jpl.nasa.gov/sats/elem/",
   "physical": "https://ssd.jpl.nasa.gov/sats/phys_par/",
   "discovery": "https://ssd.jpl.nasa.gov/sats/discovery.html",
@@ -10,8 +10,21 @@
    "fetched": "2026-11-10",
    "positions": "https://ssd.jpl.nasa.gov/horizons/",
    "note": "Moons of the dwarf planets beyond Pluto are not in JPL's satellite tables. Five have orbit solutions in JPL Horizons; two are known only from the papers named on each."
-  }
+  },
+  "countNote": "JPL's discovery list read on 22 December 2026 gives Saturn 293. One of those, S/2009 S 1, has no orbit in JPL's elements table, so it is counted here but cannot be drawn."
  },
+ "withoutOrbit": [
+  {
+   "id": "s-2009-s-1",
+   "name": "S/2009 S 1",
+   "parent": "saturn",
+   "discovered": {
+    "year": 2009,
+    "by": "Cassini Imaging Science Team"
+   },
+   "reference": "IAUC 9091"
+  }
+ ],
  "moons": [
   {
    "id": "moon",
@@ -17431,7 +17444,7 @@
    "ephemeris": "PLU060",
    "meanRadiusKm": 606.0,
    "gmKm3S2": 106.1,
-   "densityGcm3": 1.70,
+   "densityGcm3": 1.7,
    "discovered": {
     "year": 1978,
     "by": "J.W. Christy"

@@ -242,7 +242,7 @@
     "albedo_geometric": 0.499,
     "irradiance_wm2": 14.82,
     "blackbody_k": 81.0,
-    "moons": 292.0,
+    "moons": 293.0,
     "rings": true,
     "semimajor_1e6km": 1432.041,
     "orbit_period_days": 10755.699,

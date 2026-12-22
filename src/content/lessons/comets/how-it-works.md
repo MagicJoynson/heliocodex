@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, Comets", url: "https://science.nasa.gov/solar-system/comets/" }
   - { label: "ESA, Rosetta factsheet", url: "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/Rosetta_factsheet" }
@@ -6,6 +7,12 @@ sources:
   - { label: "NASA, Halley's Comet", url: "https://science.nasa.gov/solar-system/comets/1p-halley/" }
   - { label: "ESA, Rosetta fuels debate on origin of Earth's oceans", url: "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/Rosetta_fuels_debate_on_origin_of_Earth_s_oceans" }
   - { label: "NASA, ESA and NASA solar observatory discovers its 5,000th comet", url: "https://science.nasa.gov/science-research/heliophysics/esa-nasa-solar-observatory-discovers-its-5000th-comet/" }
+  - { label: "ESA, Comet 67P/Churyumov-Gerasimenko (size and density)", url: "https://sci.esa.int/web/rosetta/-/14615-comet-67p" }
+  - { label: "ESA, Science on the surface of a comet (Philae, 12 November 2014)", url: "https://blogs.esa.int/rosetta/2015/07/30/science-on-the-surface-of-a-comet/" }
+  - { label: "ESA Giotto, About comets", url: "https://sci.esa.int/web/giotto/-/2396-about-comets" }
+  - { label: "NASA, Stardust (Comet Wild 2, 2 January 2004; samples home 2006)", url: "https://science.nasa.gov/mission/stardust/" }
+  - { label: "NASA and University of Maryland, Deep Impact post-encounter fact sheet (the copper impactor)", url: "https://deepimpact.astro.umd.edu/mission/factsheet/factsheet-postencounter.pdf" }
+  - { label: "NASA, Comet 3I/ATLAS (the third known object from outside the Solar System)", url: "https://science.nasa.gov/solar-system/comets/3i-atlas/" }
 questions:
   - kind: recall
     q: "Where do short-period comets come from?"

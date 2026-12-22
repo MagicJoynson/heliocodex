@@ -1,7 +1,9 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, Meteors and meteorites", url: "https://science.nasa.gov/solar-system/meteors-meteorites/" }
   - { label: "NASA, Perseids", url: "https://science.nasa.gov/solar-system/meteors-meteorites/perseids/" }
+  - { label: "NASA, Meteors and meteorites: facts", url: "https://science.nasa.gov/solar-system/meteors-meteorites/facts/" }
 questions:
   - kind: recall
     q: "What is the difference between a meteoroid, a meteor and a meteorite?"

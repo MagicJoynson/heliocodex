@@ -45,7 +45,7 @@ const data = {
   orbits: Object.fromEntries(moons.map((m) => { const { fit: _fit, ...o } = m.orbit; return [m.id, o]; })),
 };
 ---
-<Reading title={`${spec.title} · Atlas`} path={`/atlas/${spec.parent}`} description={spec.parent === 'earth' ? `A chart of the Moon’s path round the Earth, drawn to scale from above, with where the Moon is today.` : `A chart of ${moons.length === 1 ? 'the one known moon' : moons.length === 2 ? 'the two known moons' : `all ${moons.length} known moons`} of ${parentName}, drawn to scale from above, with where each one is today.`}>
+<Reading title={`${spec.title} · Atlas`} path={`/atlas/${spec.parent}`} description={spec.parent === 'earth' ? `A chart of the Moon’s path round the Earth, drawn to scale from above, with where the Moon is today.` : `A chart of ${moons.length === 1 ? 'the one known moon' : moons.length === 2 ? 'the two known moons' : `the ${moons.length} moons with known orbits`} of ${parentName}, drawn to scale from above, with where each one is today.`}>
   <header class="reading-head">
     <Crumbs trail={[['The Atlas', '/atlas'], [spec.parent === 'earth' ? spec.title : parentName, null]]} />
     <h1>{spec.title}</h1>

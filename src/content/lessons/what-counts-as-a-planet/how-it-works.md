@@ -15,8 +15,9 @@ sources:
   - { label: "Ortiz et al. 2017, Haumea occultation (arXiv 2006.03113)", url: "https://arxiv.org/abs/2006.03113" }
   - { label: "NASA Science, Makemake facts", url: "https://science.nasa.gov/dwarf-planets/makemake/" }
   - { label: "NASA Science, Haumea", url: "https://science.nasa.gov/dwarf-planets/haumea/" }
-  - { label: "NOAA Science On a Sphere, Ceres (about a third of the belt's mass)", url: "https://sos.noaa.gov/catalog/datasets/ceres-dwarf-planet/" }
   - { label: "NASA NSSDC, Pluto fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html" }
+  - { label: "Pitjeva and Pitjev, Masses of the main asteroid belt and the Kuiper belt (arXiv 1811.05191): belt mass", url: "https://arxiv.org/abs/1811.05191" }
+  - { label: "NASA/JPL Small-Body Database, Ceres (mass measured by Dawn)", url: "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=1&phys-par=1" }
 questions:
   - kind: recall
     q: "Why is Earth’s Moon not a planet, although several moons are bigger than Pluto?"
@@ -49,7 +50,7 @@ A moon fails the first test, because it goes round a planet. That is why our Moo
   <figcaption><b>A photograph.</b> Pluto on 14 July 2015, by NASA's New Horizons spacecraft. The colours have been strengthened to bring out the differences across the surface, so this is not quite what the eye would see. Credit: NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute.</figcaption>
 </figure>
 
-**What "cleared its path" means.** Each of the eight planets is by far the biggest thing anywhere near its own orbit. Over billions of years it has swept up the smaller bodies there, flung them away, or caught them as moons. Pluto has not. Its orbit runs from 30 to 49 times the Earth's distance from the Sun, through a belt full of other icy bodies that it is much too small to shift. Ceres is in the same position in the asteroid belt, where it makes up about a third of all the mass.
+**What "cleared its path" means.** Each of the eight planets is by far the biggest thing anywhere near its own orbit. Over billions of years it has swept up the smaller bodies there, flung them away, or caught them as moons. Pluto has not. Its orbit runs from 30 to 49 times the Earth's distance from the Sun, through a belt full of other icy bodies that it is much too small to shift. Ceres is in the same position in the asteroid belt, where it makes up nearly two fifths of all the mass.
 
 **The five dwarf planets.** These are the ones the Union has named so far. It expects there to be many more, perhaps more than a hundred, still to be found or confirmed.
 

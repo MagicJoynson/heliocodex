@@ -526,7 +526,7 @@ export const bodies: Body[] = [
     tiltDeg: 28.32,
     summary: [
       'Neptune is the eighth and most distant planet, 30 times farther from the Sun than Earth. Sunlight there is about a thousand times dimmer than at Earth.',
-      'Astronomers worked out that it must exist by studying small irregularities in the orbit of Uranus. Urbain Le Verrier calculated where to look, and Johann Galle found it within one degree of that spot.',
+      'Astronomers worked out that it must exist by studying small irregularities in the orbit of Uranus. Urbain Le Verrier calculated where to look, and Johann Galle found it a little over one degree from that spot.',
     ],
     sections: [
       {

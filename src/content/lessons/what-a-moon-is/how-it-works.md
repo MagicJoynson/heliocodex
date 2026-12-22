@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, moons of the Solar System", url: "https://science.nasa.gov/solar-system/moons/" }
   - { label: "NASA/JPL, planetary satellite orbits", url: "https://ssd.jpl.nasa.gov/sats/elem/" }
@@ -6,6 +7,11 @@ sources:
   - { label: "NASA, moons of Mars", url: "https://science.nasa.gov/mars/moons/" }
   - { label: "NASA, how the Moon formed", url: "https://science.nasa.gov/moon/formation/" }
   - { label: "NASA NSSDC planetary fact sheets", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" }
+  - { label: "Nature, Saturn has 128 new moons (11 March 2025 announcement)", url: "https://www.nature.com/articles/d41586-025-00783-z" }
+  - { label: "Agnor and Hamilton, Neptune's capture of its moon Triton in a binary-planet gravitational encounter (Nature, 2006)", url: "https://doi.org/10.1038/nature04792" }
+  - { label: "NASA NSSDC Jovian and Saturnian satellite fact sheets (radii, masses, densities)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html" }
+  - { label: "Lineweaver and Norman, The Potato Radius: a lower minimum size for dwarf planets (about 200 km for icy moons; arXiv 1004.1091)", url: "https://arxiv.org/abs/1004.1091" }
+  - { label: "USGS, Geologic map of the Hathor region of Ganymede: about half water ice and half rocky material", url: "https://astrogeology.usgs.gov/search/map/ganymede_geologic_map_of_the_hathor_region" }
 questions:
   - kind: recall
     q: "What are the two families of a giant planet’s moons?"
@@ -31,12 +37,12 @@ questions:
 | Earth | 1 | 0 |
 | Mars | 2 | 0 |
 | Jupiter | 115 | 107 |
-| Saturn | 292 | 267 |
+| Saturn | 293 | 267 |
 | Uranus | 29 | 10 |
 | Neptune | 16 | 8 |
 | Pluto | 5 | 0 |
 
-The counts are from NASA/JPL's list in November 2026. Triton is counted with the regular moons here because it is close in, but see below.
+The counts are from NASA/JPL's list on 22 December 2026. Triton is counted with the regular moons here because it is close in, but see below.
 
 **The odd ones out.** A few moons fit neither pattern, and each one records an accident.
 
@@ -61,7 +67,7 @@ Mars's two moons are tiny. Phobos is so close in that it creeps 1.8 metres neare
 
 The shares are sums from NASA's widths. A moon and its planet really circle a balance point between them. For the Earth and Moon that point is 4,670 km from the Earth's centre, which is still inside the Earth, so it is fair to say the Moon goes round us. For Pluto and Charon the balance point lies in open space between them. Each circles it, and some astronomers call the pair a double world.
 
-**Bigger than a planet, but lighter.** Ganymede is 5,262 km across and Titan 5,150 km. Mercury is only 4,879 km. Yet Mercury has more than twice the mass of Ganymede. Mercury is rock and iron, and the two big moons are about half ice.
+**Bigger than a planet, but lighter.** Ganymede is 5,262 km across and Titan 5,150 km. Mercury is only 4,879 km. Yet Mercury has more than twice the mass of Ganymede. Mercury is rock and iron and averages 5,429 kg per cubic metre. Ganymede averages 1,940 and Titan 1,880. Ganymede is about half water ice and half rock, and Titan, with much the same density, is thought to be similar.
 
 **How new moons are found.** The moons still being found are a few kilometres across and hundreds of millions of kilometres away, far too faint to show in one picture. Astronomers take dozens of long exposures of the sky round a planet over several hours. A computer then slides the pictures over one another at every speed and direction a moon might be moving, and adds them up. If a moon is there, its light piles up into a dot. The candidate has to be followed for a year or more before its orbit is certain and it is added to the list. In March 2025 a single announcement added 128 moons to Saturn's count.
 
@@ -76,7 +82,7 @@ The shares are sums from NASA's widths. A moon and its planet really circle a ba
 **Common mistakes.**
 
 - *A moon is always smaller than a planet.* Two moons are wider than Mercury, as the figures above show.
-- *Moons are round.* Only about twenty are. The rest are too small for their own gravity to pull them into a ball, and look like potatoes.
+- *Moons are round.* Only the biggest are. Icy bodies turn round at a radius of about 200 km, and about twenty moons of the planets and Pluto are bigger than that. Most are too small for their own gravity to pull them into a ball, and look like potatoes. The line is not sharp, so the exact number depends on where it is drawn.
 - *A moon could have a moon.* None is known. Close to a moon, the planet's pull would in time drag a small companion away. But spacecraft have been put in orbit round our Moon and stayed there for years.
 
 **One face inward.** Nearly every regular moon keeps the same face towards its planet, as ours does. The lesson on tides explains why.

@@ -12,6 +12,7 @@ sources:
   - { label: "NASA, Blobs in space: the legacy of a nova", url: "https://science.nasa.gov/missions/hubble/blobs-in-space-the-legacy-of-a-nova/" }
   - { label: "NASA Astronomy Picture of the Day, Explosions from white dwarf star RS Oph", url: "https://apod.nasa.gov/apod/ap210822.html" }
   - { label: "NASA, TSIS-1 (the Sun’s total output and how it varies)", url: "https://science.nasa.gov/mission/tsis-1/" }
+  - { label: "Bode, Classical and recurrent nova outbursts (arXiv, 2011)", url: "https://arxiv.org/abs/1111.4941" }
 questions:
   - kind: recall
     q: "What are the two reasons a star’s light can change?"
@@ -64,7 +65,7 @@ The figures for how much each changes are in light the eye can see. Those for Mi
 
 **The Great Dimming.** Betelgeuse always varies a little. What happened in the winter of 2019 to 2020 was far more than usual, and for a while there was talk that the star might be about to explode. The pictures above settled it. The team that took them found that the star had pushed out a large bubble of gas. Soon afterwards a patch of its surface cooled, and that let the gas turn into solid dust. The dust hid the southern part of the star from us. It was not an early sign of a supernova.
 
-**New stars that are not new.** Now and then a star flares up where none could be seen before. It used to be called a nova, the Latin for new, and the name has stuck. It is in fact an old pair of stars. One is a white dwarf, and it pulls hydrogen across from its partner. The gas piles up on its surface, growing hotter and denser, until it goes off like a bomb. Only the surface layer is blown away. The white dwarf survives, so the same thing can happen again. Most take between 10,000 and 100,000 years to gather enough gas. A few, such as RS Ophiuchi, manage it every 20 years or so.
+**New stars that are not new.** Now and then a star flares up where none could be seen before. It used to be called a nova, the Latin for new, and the name has stuck. It is in fact an old pair of stars. One is a white dwarf, and it pulls hydrogen across from its partner. The gas piles up on its surface, growing hotter and denser, until it goes off like a bomb. Only the surface layer is blown away. The white dwarf survives, so the same thing can happen again. Most are thought to need somewhere between 1,000 and 100,000 years to gather enough gas. A few, such as RS Ophiuchi, manage it every 20 years or so.
 
 **Why they matter.** For a Cepheid, the time taken over one pulse tells you how luminous the star really is. Compare that with how bright it looks and you have its distance. The lesson on the distance ladder shows how this gave the first distance to another galaxy.
 

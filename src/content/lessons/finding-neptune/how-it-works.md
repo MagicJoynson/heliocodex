@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "Krajnović, That Star Is Not on the Map: The German Side of the Discovery (in Neptune: From Grand Discovery to a World Revealed, arXiv)", url: "https://arxiv.org/abs/2108.06305" }
   - { label: "Smithsonian Institution, Gould, Report on the History of the Discovery of Neptune (1850)", url: "https://archive.org/details/reportonhistoryo00goul" }
@@ -32,7 +33,7 @@ questions:
 
 | When | What happened |
 |---|---|
-| 28 December 1612 | Galileo draws Neptune as a star beside Jupiter |
+| December 1612 and January 1613 | Galileo draws Neptune as a star beside Jupiter |
 | 13 March 1781 | William Herschel finds Uranus |
 | 1821 | Alexis Bouvard publishes tables of Uranus, and notes it is already straying from them |
 | about 1822 | Uranus overtakes Neptune |

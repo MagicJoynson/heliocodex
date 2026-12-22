@@ -1,9 +1,14 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, moons of the Solar System", url: "https://science.nasa.gov/solar-system/moons/" }
   - { label: "NASA/JPL, planetary satellite orbits (the count)", url: "https://ssd.jpl.nasa.gov/sats/elem/" }
   - { label: "NASA, asteroid 243 Ida and its moon Dactyl", url: "https://science.nasa.gov/solar-system/asteroids/243-ida/" }
   - { label: "NASA NSSDC Moon fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
+  - { label: "NASA Science, Galileo mission (Dactyl about 1.5 km across)", url: "https://science.nasa.gov/mission/galileo/" }
+  - { label: "NASA NSSDC Jovian satellite fact sheet (Io, Ganymede, Callisto radii)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html" }
+  - { label: "NASA NSSDC Saturnian satellite fact sheet (Titan radius 2,575 km)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html" }
+  - { label: "NASA NSSDC Mercury fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html" }
 questions:
   - kind: recall
     q: "What makes Ganymede and Titan moons even though each is wider than Mercury?"
@@ -27,11 +32,11 @@ Earth has one, and we call it the Moon. Mars has two small ones. Mercury and Ven
   <figcaption><b>A photograph.</b> Phobos, the larger of the two moons of Mars, from 6,800 km away on 23 March 2008. It is about 27 km long, too small to pull itself round. Credit: NASA/JPL-Caltech/University of Arizona.</figcaption>
 </figure>
 
-The giant planets have most of them. In November 2026 the count stood at 115 for Jupiter, 292 for Saturn, 29 for Uranus and 16 for Neptune. Even little Pluto has five. The numbers keep going up, because the ones still being found are small, dark and very far away.
+The giant planets have most of them. On 22 December 2026 the count stood at 115 for Jupiter, 293 for Saturn, 29 for Uranus and 16 for Neptune. Even little Pluto has five. The numbers keep going up, because the ones still being found are small, dark and very far away.
 
 <figure class="photo">
-  <img src="/img/learn/charts/moons-by-planet.svg" alt="A chart of seven bars: Earth 1, Mars 2, Jupiter 115, Saturn 292, Uranus 29, Neptune 16 and Pluto 5." width="800" height="678" loading="lazy" />
-  <figcaption><b>A chart.</b> The count of known moons in November 2026, from NASA's Jet Propulsion Laboratory.</figcaption>
+  <img src="/img/learn/charts/moons-by-planet.svg" alt="A chart of seven bars: Earth 1, Mars 2, Jupiter 115, Saturn 293, Uranus 29, Neptune 16 and Pluto 5." width="800" height="678" loading="lazy" />
+  <figcaption><b>A chart.</b> The count of known moons on 22 December 2026, from NASA's Jet Propulsion Laboratory.</figcaption>
 </figure>
 
 Moons are not all alike. Ganymede and Titan are bigger than the planet Mercury. Most of the others are lumps of rock and ice only a few kilometres across, too small for their own gravity to pull them round.
@@ -48,7 +53,7 @@ Moons are not all alike. Ganymede and Titan are bigger than the planet Mercury. 
 
 **Worlds of their own.** The big moons are as varied as the planets. Io is covered in volcanoes. Europa has an ocean under its ice. Titan has thick air, clouds and rain, though the rain is liquid methane. Enceladus sprays water into space. Until spacecraft went to look, nobody guessed that moons could be like this.
 
-**Not only planets have them.** Pluto is not a planet and has five moons. Even an asteroid can have one. In 1993 the Galileo spacecraft flew past an asteroid called Ida, and in its pictures, found a few months later, was a moon just over a kilometre across. It was named Dactyl.
+**Not only planets have them.** Pluto is not a planet and has five moons. Even an asteroid can have one. In 1993 the Galileo spacecraft flew past an asteroid called Ida, and in its pictures, found more than five months later, was a moon about a kilometre and a half across. It was named Dactyl.
 
 **How small can a moon be?** There is no rule. Nobody has agreed a smallest size. Saturn's rings are made of countless bits of ice, each going round the planet on its own path, and nobody counts those. The moons on the lists are simply the ones big enough to have been spotted and followed.
 

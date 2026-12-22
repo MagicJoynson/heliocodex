@@ -1,13 +1,17 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "ESA Gaia Data Release 3", url: "https://www.cosmos.esa.int/web/gaia/dr3" }
   - { label: "HYG star database v4.4, David Nash", url: "https://codeberg.org/astronexus/hyg" }
   - { label: "Kervella et al. 2016, Astronomy & Astrophysics 594, A107", url: "https://doi.org/10.1051/0004-6361/201629201" }
-  - { label: "Kervella et al. 2017, Astronomy & Astrophysics 598, L7", url: "https://doi.org/10.1051/0004-6361/201629930" }
+  - { label: "Kervella et al. 2017, Astronomy & Astrophysics 598, L7", url: "https://arxiv.org/abs/1611.03495" }
   - { label: "Faria et al. 2022, Astronomy & Astrophysics 658, A115", url: "https://doi.org/10.1051/0004-6361/202142337" }
   - { label: "NASA, Types of stars", url: "https://science.nasa.gov/universe/stars/types/" }
   - { label: "NASA, where the Voyagers are now", url: "https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/" }
   - { label: "NASA, Multiple star systems", url: "https://science.nasa.gov/universe/stars/multiple-star-systems/" }
+  - { label: "RECONS (Georgia State University), Census of objects nearer than 10 parsecs", url: "http://www.recons.org/census.posted.htm" }
+  - { label: "Raghavan and others, A Survey of Stellar Families: Multiplicity of Solar-Type Stars (2010)", url: "https://arxiv.org/abs/1007.0414" }
+  - { label: "Suarez Mascareno et al. 2025, Diving into the planetary system of Proxima with NIRPS (arXiv)", url: "https://arxiv.org/abs/2507.21751" }
 questions:
   - kind: recall
     q: "How are the distances to nearby stars known?"
@@ -41,7 +45,7 @@ Two of the eight outshine the Sun. Five are red dwarfs, hundreds or thousands of
 
 **How the distances are known.** As the Earth goes round the Sun, a nearby star seems to shift a little against the distant ones. The size of the shift gives the distance directly, with no guesswork about the star itself. This is parallax. Proxima's shift is 0.768 arcseconds, the largest of any star, and even that is tiny. The Gaia spacecraft has measured such shifts for well over a billion stars.
 
-**The nearest system is three stars.** Alpha Centauri A and B are a close pair, and A gives out about one and a half times the Sun's visible light. Proxima goes round the two of them a long way out, about once in 550,000 years. More than half of all stars have at least one partner, so a single star like the Sun is not the rule.
+**The nearest system is three stars.** Alpha Centauri A and B are a close pair, and A gives out about one and a half times the Sun's visible light. Proxima goes round the two of them a long way out, about once in 550,000 years. A single star like the Sun is common all the same. Of the 317 star systems counted within about 33 light years by April 2018, 85 hold more than one star or brown dwarf, about one in four. Among systems with a star like the Sun it is more, about 44 in 100.
 
 **A planet next door.** Proxima has a planet of about the mass of the Earth. It goes round every 11.2 days, at a distance where water could be liquid. Whether it has air or water is not known.
 
