@@ -1,5 +1,4 @@
 ---
-lastChecked: 2026-12-22
 sources:
   - { label: "Adams and Laughlin, A dying universe (Reviews of Modern Physics, 1997): main-sequence lifetime of a star of 0.1 solar masses", url: "https://arxiv.org/abs/astro-ph/9701131" }
   - { label: "RECONS (Georgia State University), Census of objects nearer than 10 parsecs", url: "http://www.recons.org/census.posted.htm" }

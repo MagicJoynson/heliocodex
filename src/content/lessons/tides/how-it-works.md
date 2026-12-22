@@ -1,5 +1,4 @@
 ---
-lastChecked: 2026-12-22
 sources:
   - { label: "NASA, tides", url: "https://science.nasa.gov/moon/tides/" }
   - { label: "NASA, Io", url: "https://science.nasa.gov/jupiter/jupiter-moons/io/" }

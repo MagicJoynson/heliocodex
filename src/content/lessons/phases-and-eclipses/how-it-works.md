@@ -1,5 +1,4 @@
 ---
-lastChecked: 2026-12-22
 sources:
   - { label: "NASA NSSDC Moon fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
   - { label: "NASA Goddard eclipse pages", url: "https://eclipse.gsfc.nasa.gov/eclipse.html" }

@@ -1,5 +1,4 @@
 ---
-lastChecked: 2026-12-22
 sources:
   - { label: "NASA Earth Observatory, A cosmic explosion over Siberia (Tunguska, 50 to 100 metres)", url: "https://science.nasa.gov/earth/earth-observatory/a-cosmic-explosion-over-siberia-154488" }
   - { label: "NASA/JPL CNEOS, Additional details on the large fireball event over Russia on Feb. 15, 2013", url: "https://cneos.jpl.nasa.gov/news/fireball_130301.html" }

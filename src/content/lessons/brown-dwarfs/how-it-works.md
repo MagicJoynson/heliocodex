@@ -1,5 +1,4 @@
 ---
-lastChecked: 2026-12-22
 sources:
   - { label: "Spiegel, Burrows and Milsom, The Deuterium-Burning Mass Limit for Brown Dwarfs and Giant Planets", url: "https://arxiv.org/abs/1008.5150" }
   - { label: "Burrows et al., The theory of brown dwarfs and extrasolar giant planets", url: "https://arxiv.org/abs/astro-ph/0103383" }

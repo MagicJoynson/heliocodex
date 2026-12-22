@@ -1,5 +1,4 @@
 ---
-lastChecked: 2026-12-22
 sources:
   - { label: "ESA/Hubble, Hubble image of variable star RS Puppis", url: "https://esahubble.org/images/heic1323a/" }
   - { label: "SEDS, Mira (Omicron Ceti)", url: "https://spider.seds.org/spider/Vars/mira.html" }
