@@ -1,9 +1,11 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, Moon phases", url: "https://science.nasa.gov/moon/moon-phases/" }
   - { label: "NASA, eclipses", url: "https://science.nasa.gov/eclipses/" }
   - { label: "NASA Goddard, Catalog of Solar Eclipses 1901 to 2000", url: "https://eclipse.gsfc.nasa.gov/SEcat5/SE1901-2000.html" }
   - { label: "Jones et al., The Frequency of Solar Eclipses for a Given Place: A New Approach to a Classic Question", url: "https://arxiv.org/abs/2602.04797" }
+  - { label: "NASA Goddard, Catalog of Solar Eclipses 2001 to 2100 (68 total eclipses)", url: "https://eclipse.gsfc.nasa.gov/SEcat5/SE2001-2100.html" }
 questions:
   - kind: recall
     q: "Why is there not an eclipse of the Moon every month?"
@@ -58,6 +60,6 @@ Now and then the Moon passes exactly between us and the Sun, and hides it. That 
 
 **Why an eclipsed Moon turns red.** During an eclipse of the Moon the Earth blocks the Sun's direct light, but the Earth's air bends a little sunlight round into the shadow. Air scatters blue light away and lets red through, which is why sunsets are red. The light that reaches the eclipsed Moon has skimmed through the air all round the edge of the Earth. It is the glow of every sunrise and sunset in the world at once.
 
-**How often?** There is an eclipse of the Sun somewhere on Earth about every 18 months, but each one can be seen as total only from a narrow strip. Any one town waits, on average, close to 400 years between them. An eclipse of the Moon is the other way round: everyone on the night side of the world sees it at once.
+**How often?** There is a total eclipse of the Sun somewhere on Earth about every 18 months, but each one can be seen as total only from a narrow strip. Any one town waits, on average, close to 400 years between them. An eclipse of the Moon is the other way round: everyone on the night side of the world sees it at once.
 
 **Two mistakes, and a warning.** The far side of the Moon is often called the dark side. It is not dark. It gets exactly as much sunshine as the near side, and at new Moon it is in full daylight. And the Moon does not make its own light at all: moonlight is sunlight, reflected. The warning is about the Sun. Never look at it directly, even when most of it is covered. Only during the few minutes when it is completely hidden is it safe, and an eclipse of the Moon is always safe to watch.

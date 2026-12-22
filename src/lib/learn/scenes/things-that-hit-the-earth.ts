@@ -100,7 +100,7 @@ const burstScene: Scene = {
 // ---- 5. the watch
 const swarm = (() => { const r = rng(91), out = []; while (out.length < 420) { const a = 0.75 + r() * 1.7, e = r() * 0.65; if (a * (1 - e) < 1.3) out.push({ a, e, w: r() * TAU, m: r() * TAU, at: r() }); } return out; })();
 const watchScene: Scene = {
-  caption: 'The Sun, the Earth’s orbit, and a few hundred dots standing for the 43,238 near-Earth objects known on 11 November 2026. A drawing: the paths are made up to look like real ones, and nothing is to scale.',
+  caption: 'The Sun, the Earth’s orbit, and a few hundred dots standing for the 43,702 near-Earth objects known on 22 December 2026. A drawing: the paths are made up to look like real ones, and nothing is to scale.',
   stillAt: 9,
   draw({ ctx, w, h, t, say }) {
     backdrop(ctx, w, h, 0.4);

@@ -1,7 +1,11 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, Oort Cloud facts", url: "https://science.nasa.gov/solar-system/oort-cloud/facts/" }
   - { label: "NASA, Oort Cloud", url: "https://science.nasa.gov/solar-system/oort-cloud/" }
+  - { label: "Levison and others, Capture of the Sun's Oort cloud from stars in its birth cluster (Science, 2010)", url: "https://doi.org/10.1126/science.1187535" }
+  - { label: "NASA/JPL Horizons, Voyager 1 (172.7 au from the Sun on 22 December 2026, gaining about 3.6 au a year)", url: "https://ssd.jpl.nasa.gov/horizons/" }
+  - { label: "NASA, C/2012 S1 (ISON)", url: "https://science.nasa.gov/solar-system/comets/c-2012-s1-ison/" }
 questions:
   - kind: recall
     q: "How did the Oort cloud’s bodies get there, on the leading idea?"

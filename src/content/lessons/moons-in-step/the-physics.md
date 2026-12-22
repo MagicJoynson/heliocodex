@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA/JPL Horizons: orbital elements of Io, Europa and Ganymede every six hours from 2016 to 2025, from which the mean motions here are fitted", url: "https://ssd.jpl.nasa.gov/horizons/" }
   - { label: "NASA NSSDC Jovian satellite fact sheet (sizes, masses and eccentricities)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html" }
@@ -8,6 +9,7 @@ sources:
   - { label: "Anderson and others, Europa's differentiated internal structure (Science, 1998): Europa's moment of inertia", url: "https://doi.org/10.1126/science.281.5385.2019" }
   - { label: "Anderson and others, Gravitational constraints on the internal structure of Ganymede (Nature, 1996): Ganymede's moment of inertia", url: "https://doi.org/10.1038/384541a0" }
   - { label: "Anderson and others, Shape, mean radius, gravity field and interior structure of Callisto (Icarus, 2001): Callisto's moment of inertia", url: "https://doi.org/10.1006/icar.2001.6664" }
+  - { label: "Baland, Yseboodt and Van Hoolst, Obliquity of the Galilean satellites (arXiv 1205.3628), Table 1: later moment-of-inertia values", url: "https://arxiv.org/abs/1205.3628" }
 questions:
   - kind: recall
     q: "What does Laplace’s rule say about the three moons’ degrees a day?"
@@ -111,4 +113,4 @@ The ranges are wide, a factor of 150 in each row, and a different starting spin 
 
 The answer: Ganymede is 90° round from them, and Io and Europa line up again 3.525 days later.
 
-**What this level leaves out.** Mean motions hide the way each orbit is slowly turning, which is what the 0.7395° a day really measures: the long axes of Io's and Europa's oval orbits swing round at that rate, and the meetings follow them. The locking formula is an order-of-magnitude estimate. It treats the moon as a uniform elastic ball and ignores that $Q$ itself changes as a moon heats up or cools.
+**What this level leaves out.** Mean motions hide the way each orbit is slowly turning, which is what the 0.7395° a day really measures: the long axes of Io's and Europa's oval orbits swing round at that rate, and the meetings follow them. The moment-of-inertia values are Anderson and colleagues' from Galileo gravity data. A later table (Baland and colleagues) gives 0.378, 0.346, 0.312 and 0.354, which changes the times by less than 1 per cent. The locking formula is an order-of-magnitude estimate. It treats the moon as a uniform elastic ball and ignores that $Q$ itself changes as a moon heats up or cools.

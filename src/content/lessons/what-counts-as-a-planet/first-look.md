@@ -8,8 +8,9 @@ sources:
   - { label: "NASA Science, Haumea (rugby ball shape; two teams claim credit, 2003 and 2004)", url: "https://science.nasa.gov/dwarf-planets/haumea/" }
   - { label: "Caltech, Eris named (discoverers; January 2005)", url: "https://www.pma.caltech.edu/news/dwarf-planet-formerly-known-xena-has-officially-been-named-eris-iau-announces-1187" }
   - { label: "Ortiz et al. 2017, Haumea occultation (longest axis at least 2,322 km)", url: "https://arxiv.org/abs/2006.03113" }
-  - { label: "NOAA Science On a Sphere, Ceres (about a third of the belt's mass)", url: "https://sos.noaa.gov/catalog/datasets/ceres-dwarf-planet/" }
   - { label: "NASA NSSDC, Pluto and Moon fact sheets", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html" }
+  - { label: "Pitjeva and Pitjev, Masses of the main asteroid belt and the Kuiper belt (arXiv 1811.05191): belt mass", url: "https://arxiv.org/abs/1811.05191" }
+  - { label: "NASA/JPL Small-Body Database, Ceres (mass measured by Dawn)", url: "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=1&phys-par=1" }
 questions:
   - kind: recall
     q: "Which new discovery in January 2005 forced astronomers to decide what a planet is?"
@@ -42,6 +43,6 @@ The IAU has so far recognised five dwarf planets. In order of distance from the 
 
 Pluto is only about 2,380 kilometres wide, roughly half the width of the United States, and it is orbited by five known moons. The largest, Charon, is about half Pluto's size, the largest moon in the Solar System compared with the planet it orbits, so that the two are sometimes called a double planet. Pluto was named by an 11-year-old girl, Venetia Burney of Oxford, in 1930.
 
-Ceres, the only dwarf planet in the inner Solar System, is the largest object in the asteroid belt and holds about a third of the belt’s mass. Pluto is still 14 times more massive. Ceres was the first dwarf planet visited by a spacecraft, NASA's Dawn, which arrived in 2015.
+Ceres, the only dwarf planet in the inner Solar System, is the largest object in the asteroid belt and holds nearly two fifths of the belt’s mass, though estimates differ because the belt’s total is uncertain. Pluto is still 14 times more massive. Ceres was the first dwarf planet visited by a spacecraft, NASA's Dawn, which arrived in 2015.
 
 Haumea gives a sense of how strange these worlds can be. It lies in the Kuiper belt, about 2,300 kilometres long at its longest, roughly a fifth of the width of the Earth. Two teams claim the credit for finding it, citing observations made in 2003 and 2004.

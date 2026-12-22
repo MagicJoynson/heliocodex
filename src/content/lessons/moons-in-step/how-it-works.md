@@ -1,6 +1,7 @@
 ---
+lastChecked: 2026-12-22
 sources:
-  - { label: "NASA/JPL Horizons (periods, and the swing of Mimas)", url: "https://ssd.jpl.nasa.gov/horizons/" }
+  - { label: "NASA/JPL Horizons (periods; the swing of Mimas is our own fit to its 1900 to 2100 osculating elements: about 48 degrees either side, period about 67 years)", url: "https://ssd.jpl.nasa.gov/horizons/" }
   - { label: "NASA, Io", url: "https://science.nasa.gov/jupiter/jupiter-moons/io/" }
   - { label: "NASA, Enceladus", url: "https://science.nasa.gov/saturn/moons/enceladus/" }
   - { label: "NASA, Janus", url: "https://science.nasa.gov/saturn/moons/janus/" }
@@ -8,6 +9,13 @@ sources:
   - { label: "NASA NSSDC Mercury fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html" }
   - { label: "Minton and Malhotra, A record of planet migration in the main asteroid belt (Nature, 2009; arXiv copy)", url: "https://arxiv.org/abs/0906.4574" }
   - { label: "Luque and others, A resonant sextuplet of sub-Neptunes transiting the bright star HD 110067 (Nature, 2023; arXiv copy)", url: "https://arxiv.org/abs/2311.17775" }
+  - { label: "NASA, Io facts (tides move the surface up to about 100 metres)", url: "https://science.nasa.gov/jupiter/jupiter-moons/io/facts/" }
+  - { label: "Peale and Lee, A primordial origin of the Laplace relation among the Galilean satellites (Science, 2002; arXiv copy), describing the Laplace relation and the tidal-migration account", url: "https://arxiv.org/abs/astro-ph/0210589" }
+  - { label: "Luger and others, A seven-planet resonant chain in TRAPPIST-1 (Nature Astronomy, 2017; arXiv copy)", url: "https://arxiv.org/abs/1703.04166" }
+  - { label: "NASA Ask an Astrophysicist, Pluto and Neptune (the resonance keeps them apart)", url: "https://imagine.gsfc.nasa.gov/ask_astro/solar_system.html" }
+  - { label: "NASA, Epimetheus (about four years, trade places, closest 15,000 km)", url: "https://science.nasa.gov/saturn/moons/epimetheus/" }
+  - { label: "Special mean motion resonance pairs: Mimas-Tethys and Titan-Hyperion (arXiv 1410.2648)", url: "https://arxiv.org/abs/1410.2648" }
+  - { label: "Williams and Benson, Resonance in the Neptune-Pluto system (Astronomical Journal, 1971): closest approaches 16.73 and 16.78 au over 4.5 million years", url: "https://articles.adsabs.harvard.edu/pdf/1971AJ.....76..167W" }
 questions:
   - kind: recall
     q: "Which of Saturn’s moons keeps a 2 to 1 rhythm with Dione, and what does the rhythm do for it?"
@@ -46,7 +54,7 @@ Saturn has the same arrangement on a smaller scale. Enceladus goes round twice f
 
 **Beyond moons.** The same thing happens between planets. Pluto goes round the Sun twice for every three orbits of Neptune, which is why the two never meet even though their paths cross.
 
-**The rule the three obey.** The French mathematician Pierre-Simon Laplace noticed in the 1780s that the three inner moons keep to a rule that is far more exact than "about 4, 2 and 1". Work out how many degrees each moon covers in a day. Then take Io's figure, subtract three times Europa's, and add twice Ganymede's.
+**The rule the three obey.** The French mathematician Pierre-Simon Laplace first understood why the three inner moons keep to a rule that is far more exact than "about 4, 2 and 1". Work out how many degrees each moon covers in a day. Then take Io's figure, subtract three times Europa's, and add twice Ganymede's.
 
 | Moon | Degrees round Jupiter each day |
 |---|---|
@@ -56,9 +64,9 @@ Saturn has the same arrangement on a smaller scale. Enceladus goes round twice f
 
 203.489 − 3 × 101.375 + 2 × 50.318 comes to zero, to three decimal places (a sum made from NASA's more exact periods of 1.769138, 3.551181 and 7.154553 days). The moons are not near a pattern. They are locked into one.
 
-**How moons get into step.** They are not born that way. Tides raised in Jupiter by its moons slowly push the moons outward, and the inner ones move faster than the outer ones. As Io's orbit widened it caught up with the 2 to 1 rhythm with Europa and was trapped in it. The pair then moved out together until they caught Ganymede in the same way. Callisto, the fourth big moon, is not part of the pattern. It takes 16.69 days, which is 2.33 times Ganymede's lap and matches nothing.
+**How moons get into step.** The usual explanation is that they were not born that way. Tides raised in Jupiter by its moons slowly push the moons outward, and the inner ones move faster than the outer ones. As Io's orbit widened it caught up with the 2 to 1 rhythm with Europa and was trapped in it. The pair then moved out together until they caught Ganymede in the same way. Callisto, the fourth big moon, is not part of the pattern. It takes 16.69 days, which is 2.33 times Ganymede's lap and matches nothing.
 
-**The price Io pays.** Io's tides lift its solid surface by as much as 100 metres. More than twenty times as much heat leaks out through each square metre of Io as through a square metre of the Earth. Io has turned itself inside out many times over.
+**The price Io pays.** Io's tides lift and lower its solid surface by as much as 100 metres. About twenty times as much heat leaks out through each square metre of Io as through a square metre of the Earth. Io has turned itself inside out many times over.
 
 **The same thing makes gaps.** Being in step can hold bodies in place or throw them out, and which one happens depends on the details. In the asteroid belt, an asteroid that would go round the Sun three times for each lap of Jupiter gets the same tug again and again and is pulled onto a stretched orbit that takes it away. The belt has clear gaps at those distances. It is the same clearing that Mimas does in Saturn's rings. So the rhythm that keeps Io where it is has emptied parts of the asteroid belt.
 

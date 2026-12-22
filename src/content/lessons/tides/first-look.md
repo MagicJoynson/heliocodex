@@ -1,9 +1,14 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, tides", url: "https://science.nasa.gov/moon/tides/" }
   - { label: "NASA, Io", url: "https://science.nasa.gov/jupiter/jupiter-moons/io/" }
+  - { label: "NASA, Io facts (tidal heating keeps much of the crust liquid)", url: "https://science.nasa.gov/jupiter/jupiter-moons/io/facts/" }
   - { label: "NOAA, Do the Great Lakes have tides?", url: "https://oceanservice.noaa.gov/facts/gltides.html" }
   - { label: "NASA NSSDC Moon fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
+  - { label: "NASA, Moon: tidal locking (the Moon’s spin slowed until it keeps one side to us)", url: "https://science.nasa.gov/moon/tidal-locking/" }
+  - { label: "NOAA National Ocean Service, the lunar day (24 hours 50 minutes)", url: "https://oceanservice.noaa.gov/education/tutorial_tides/tides05_lunarday.html" }
+  - { label: "Haritonova, Solid Earth Tides in the Territory of Latvia (Geomatics, 2012): up to 30 cm", url: "https://ortus.rtu.lv/science/lv/publications/13674/fulltext" }
 questions:
   - kind: recall
     q: "Why are there two high tides a day and not one?"

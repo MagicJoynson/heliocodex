@@ -3,6 +3,7 @@
 import Reading from '../../layouts/Reading.astro';
 import Ruler from '../../components/atlas/Ruler.astro';
 import { allBodies } from '../../data/bodies/index';
+import { moonCount } from '../../data/moon-counts';
 import { plates } from '../../lib/v2/atlas/plates';
 import { landmarks } from '../../lib/v2/atlas/landmarks';
 import { bodyMarks, landmarkMarks, layout, RULES, STRETCHES, emptySteps, writtenPerStep } from '../../lib/v2/atlas/ruler';
@@ -32,7 +33,7 @@ const charts = [
   { href: '/atlas/galaxies', name: 'Our galaxy and the others', what: 'The Milky Way as a model, the small galaxies round it, the Local Group and the cosmic web.' },
 ];
 // the moon charts are many and alike, so they sit together as one line of worlds and counts
-const moonCharts = Object.entries(plates).filter(([id]) => id !== 'earth').map(([id, spec]) => ({ href: `/atlas/${id}`, name: spec.title.replace(/^The moons? of /, ''), n: count(id) }));
+const moonCharts = Object.entries(plates).filter(([id]) => id !== 'earth').map(([id, spec]) => ({ href: `/atlas/${id}`, name: spec.title.replace(/^The moons? of /, ''), n: Math.max(count(id), moonCount(id)) }));
 const mainCharts = charts.filter((c) => !moonCharts.some((m) => m.href === c.href));
 // the rings: each chart or view at how far out it reaches, in metres, on a log scale
 const LY = 9.461e15, AU = 1.496e11;

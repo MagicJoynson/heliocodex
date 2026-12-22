@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, Europa", url: "https://science.nasa.gov/jupiter/jupiter-moons/europa/" }
   - { label: "NASA, Enceladus", url: "https://science.nasa.gov/saturn/moons/enceladus/" }
@@ -7,6 +8,19 @@ sources:
   - { label: "NASA, Europa facts", url: "https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts/" }
   - { label: "NASA, Europa Clipper", url: "https://science.nasa.gov/mission/europa-clipper/" }
   - { label: "NASA, Cassini at Saturn", url: "https://science.nasa.gov/mission/cassini/" }
+  - { label: "NASA, Hubble observations suggest an underground ocean on Ganymede (2015)", url: "https://science.nasa.gov/missions/hubble/nasas-hubble-observations-suggest-underground-ocean-on-jupiters-largest-moon/" }
+  - { label: "Iess and others, The tides of Titan (Science, 2012)", url: "https://doi.org/10.1126/science.1219631" }
+  - { label: "NASA, Callisto", url: "https://science.nasa.gov/jupiter/jupiter-moons/callisto/" }
+  - { label: "Nimmo and others, Reorientation of Sputnik Planitia implies a subsurface ocean on Pluto (Nature, 2016)", url: "https://www.nature.com/articles/nature20148" }
+  - { label: "NASA Goddard, Triton's subsurface ocean lasted longer than Pluto's (2024)", url: "https://science.gsfc.nasa.gov/600/public-nuggets/Triton-nugget20240401.pdf" }
+  - { label: "NASA, Europa Clipper mission FAQ (five and a half years; about 50 flybys)", url: "https://europa.nasa.gov/europa/faq" }
+  - { label: "NASA, Daytime temperatures on Europa (about -225 F at the equator at midday)", url: "https://science.nasa.gov/missions/europa-clipper/europa-clipper-resources/daytime-temperatures-on-europa/" }
+  - { label: "Ice Drilling Program, Twenty years of drilling the deepest hole in ice (Vostok, up to 2006)", url: "https://icedrill.org/library/twenty-years-drilling-deepest-hole-ice" }
+  - { label: "Lipenkov and others, Characterization of subglacial Lake Vostok (the hole reached the lake in February 2012, 3,769 m down)", url: "https://hal-insu.archives-ouvertes.fr/insu-01326276" }
+  - { label: "NOAA National Ocean Service, How much water is in the ocean? (1,335 million cubic km)", url: "https://oceanservice.noaa.gov/facts/oceanwater.html" }
+  - { label: "NASA, Galileo (orbited Jupiter December 1995 to September 2003)", url: "https://science.nasa.gov/mission/galileo/" }
+  - { label: "Spitale and Porco, Association of the jets of Enceladus with the warmest regions on its south-polar fractures (Nature, 2007): four tiger-stripe fractures", url: "https://www.nature.com/articles/nature06217" }
+  - { label: "NASA, Damascus Sulcus on Enceladus (caption names the four most prominent fractures)", url: "https://science.nasa.gov/resource/damascus-sulcus-on-enceladus/" }
 questions:
   - kind: recall
     q: "Where does the heat that keeps these oceans liquid come from?"
@@ -50,15 +64,15 @@ A moon on a slightly oval orbit is squeezed harder when it is near its planet an
 
 **The end of Cassini.** In September 2017, out of fuel, Cassini was steered into Saturn to burn up. One reason was Enceladus. A dead spacecraft left in orbit might one day have hit the moon, carrying microbes from the Earth into the very ocean people hope to search.
 
-**More of them.** There are weaker signs of buried water at Jupiter's moon Callisto, at Neptune's moon Triton and even inside Pluto. If those hold up, oceans under ice are not rare. There may be more liquid water in the outer Solar System than there is on the Earth.
+**More of them.** There are weaker, disputed signs of buried water at Jupiter's moon Callisto, at Neptune's moon Triton and even inside Pluto. If those hold up, oceans under ice are not rare. There may be more liquid water in the outer Solar System than there is on the Earth.
 
 **A wider idea of where to look.** Astronomers used to draw a band round each star where a planet would be warm enough for liquid water on its surface, and to look for life only there. The ocean moons lie far outside the Sun's band. Their warmth comes from tides, not sunshine, so a moon can have liquid water at almost any distance from its star. The search for places to live now has to include moons of giant planets round other stars.
 
 **Why nobody has simply gone and looked.** Three things stand in the way.
 
-- *Distance.* Jupiter is more than five times as far from the Sun as the Earth is, and Saturn nearly ten. The trip takes six years or more.
-- *Radiation.* Europa orbits inside Jupiter's radiation belts, which would wreck unprotected electronics in days. Europa Clipper will not orbit Europa. It will loop round Jupiter and dip in for about 50 short passes.
-- *Ice.* To reach Europa's water a probe would have to get through 15 km of ice or more. The deepest holes ever drilled in ice on the Earth are under 4 km, and each took years.
+- *Distance.* Jupiter is more than five times as far from the Sun as the Earth is, and Saturn nearly ten. The trip takes five years or more: Europa Clipper's journey is five and a half.
+- *Radiation.* Europa orbits inside Jupiter's radiation belts, which can damage electronics. Europa Clipper will not orbit Europa. It will loop round Jupiter and dip in for about 50 short passes.
+- *Ice.* To reach Europa's water a probe would have to get through 15 km of ice or more. The deepest hole ever drilled in ice on the Earth, at Vostok in Antarctica, reached a buried lake at 3.77 km in 2012, after decades of work.
 
 Enceladus is the easy case, because it throws its ocean into space where a passing spacecraft can catch it.
 
@@ -66,6 +80,6 @@ Enceladus is the easy case, because it throws its ocean into space where a passi
 
 - *These oceans have been seen.* None has. Every one is worked out from indirect signs, set out in the table above.
 - *Water means life.* Water is one of three things life needs, and nobody knows how often life starts even where all three are present. There is one known example: the Earth.
-- *The surface of Europa is a good place to look.* The surface is bathed in radiation and at about −160 °C. Anything alive would be far below.
+- *The surface of Europa is a good place to look.* The surface is blasted by radiation and is cold: about −143 °C at midday on the equator, and colder elsewhere. Anything alive would be far below.
 
 **Why it matters.** Life as we know it needs liquid water, a source of energy and some chemistry to work with. These moons appear to have all three. None of that means anything lives there. It means they are worth a close look, and two spacecraft are on their way to take one.

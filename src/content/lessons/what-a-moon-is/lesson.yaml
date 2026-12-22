@@ -5,13 +5,13 @@ summary: "Anything that orbits a planet is a moon. There are more than 400, from
 scene: "Saturn with all of its moons marked: the few large ones close in and level with the rings, and a wide, tilted swarm of small ones far outside."
 view: { target: saturn, distanceKm: 40000000, highlight: [moons] }
 guess:
-  question: "Which planet has the most known moons, as of November 2026?"
+  question: "Which planet has the most known moons, as of December 2026?"
   options:
-    - { label: "Saturn, with 292" }
+    - { label: "Saturn, with 293" }
     - { label: "Jupiter, with 115" }
     - { label: "Neptune, with 16" }
   answer: 0
-  reveal: "Saturn, with 292. Most are small, dark irregular moons far from the planet, found only in the last few years."
+  reveal: "Saturn, with 293. Most are small, dark irregular moons far from the planet, found only in the last few years."
 terms: [moon, regular-moon, irregular-moon, retrograde, hill-sphere, tidal-locking]
 needs: [what-an-orbit-is]
 next: [ocean-moons, moons-in-step]

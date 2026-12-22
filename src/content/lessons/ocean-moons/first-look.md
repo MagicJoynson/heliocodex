@@ -1,9 +1,13 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, Europa", url: "https://science.nasa.gov/jupiter/jupiter-moons/europa/" }
   - { label: "NASA, Enceladus", url: "https://science.nasa.gov/saturn/moons/enceladus/" }
   - { label: "NASA, Europa facts", url: "https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts/" }
   - { label: "NASA, Europa Clipper", url: "https://science.nasa.gov/mission/europa-clipper/" }
+  - { label: "Waite and others, Cassini finds molecular hydrogen in the Enceladus plume (Science, 2017)", url: "https://doi.org/10.1126/science.aai8703" }
+  - { label: "NOAA National Ocean Service, What is a hydrothermal vent? (first found in 1977)", url: "https://oceanservice.noaa.gov/facts/vents.html" }
+  - { label: "ESA, Juice factsheet", url: "https://www.esa.int/Science_Exploration/Space_Science/Juice/Juice_factsheet" }
 questions:
   - kind: recall
     q: "What did Cassini find in the jets of Enceladus that hot springs on a sea floor would also make?"

@@ -60,7 +60,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
 
   europa: {
     lead: 'An ice-covered moon of Jupiter with a salty ocean underneath, thought to hold about twice as much water as all the Earth’s oceans.',
-    temperature: { value: '−160 °C', note: 'The warmest it gets, at the equator. The poles are colder.' },
+    temperature: { value: '−143 °C', note: 'At midday on the equator, in a map by the Galileo spacecraft. The rest is colder.' },
     picture: {
       src: '/img/learn/europa-galileo.jpg', width: 1100, height: 1488,
       alt: 'Half of a pale blue-white globe criss-crossed by long rust-brown lines and blotches, fading into shadow on the right.',
@@ -93,6 +93,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     sources: [
       { label: 'NASA, Europa', url: 'https://science.nasa.gov/jupiter/jupiter-moons/europa/' },
       { label: 'NASA, Europa Clipper', url: 'https://science.nasa.gov/mission/europa-clipper/' },
+      { label: 'NASA, daytime temperatures on Europa', url: 'https://science.nasa.gov/missions/europa-clipper/europa-clipper-resources/daytime-temperatures-on-europa/' },
       { label: 'NASA, Webb finds carbon source on surface of Jupiter’s moon Europa (2023)', url: 'https://science.nasa.gov/missions/webb/nasas-webb-finds-carbon-source-on-surface-of-jupiters-moon-europa/' },
     ],
   },
@@ -399,7 +400,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
         'Its surprises are the bright spots. The brightest are in Occator crater, which is about 92 km wide. Dawn found that they are mostly sodium carbonate, a salt related to washing soda, left when salty water from below reached the surface and the water evaporated. Ahuna Mons, a mountain about 4 km high with steep sides, is thought to be a volcano that erupted slush and brine, and not molten rock.',
       ] },
       { title: 'What it is made of', paras: [
-        'Ceres is about 950 km across and round, which is what puts it among the dwarf planets. It holds about a third of all the mass in the asteroid belt. It is a mix of rock and ice, with clay-like minerals that need water to form, and it has ice just under the surface and in craters at the poles that never see the Sun.',
+        'Ceres is about 950 km across and round, which is what puts it among the dwarf planets. It holds nearly two fifths of all the mass in the asteroid belt, though estimates differ because the belt’s total is uncertain. It is a mix of rock and ice, with clay-like minerals that need water to form, and it has ice just under the surface and in craters at the poles that never see the Sun.',
         'It takes 4.6 years to go round the Sun, in a path only slightly stretched, in the middle of the belt.',
       ] },
       { title: 'How it was found and named', paras: [
@@ -415,6 +416,8 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     ],
     sources: [
       { label: 'NASA, Ceres', url: 'https://science.nasa.gov/dwarf-planets/ceres/' },
+      { label: 'Pitjeva and Pitjev, masses of the main asteroid belt and Kuiper belt (arXiv 1811.05191)', url: 'https://arxiv.org/abs/1811.05191' },
+      { label: 'NASA/JPL Small-Body Database, Ceres (mass measured by Dawn)', url: 'https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=1&phys-par=1' },
       { label: 'NASA, Dawn', url: 'https://science.nasa.gov/mission/dawn/' },
       { label: 'De Sanctis and others, Nature 536 (2016): bright carbonate deposits on Ceres', url: 'https://www.nature.com/articles/nature18290' },
     ],

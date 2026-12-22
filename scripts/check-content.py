@@ -78,6 +78,8 @@ for f in glob.glob(path('src', 'content', 'lessons', '*', '*.md')):
 moon_list = json.load(open(path('src', 'data', 'bodies', 'moons.json'), encoding='utf-8'))['moons']
 moon_n = {}
 for m in moon_list: moon_n[m['parent']] = moon_n.get(m['parent'], 0) + 1
+# moons JPL lists without an orbit are counted too (see src/data/moon-counts.ts)
+for m in json.load(open(path('src', 'data', 'bodies', 'moons.json'), encoding='utf-8')).get('withoutOrbit', []): moon_n[m['parent']] = moon_n.get(m['parent'], 0) + 1
 for f in glob.glob(path('src', 'content', '**', '*.md'), recursive=True) + glob.glob(path('src', 'content', '**', '*.yaml'), recursive=True):
     text = open(f, encoding='utf-8').read()
     for world in ('jupiter', 'saturn', 'uranus', 'neptune', 'pluto'):

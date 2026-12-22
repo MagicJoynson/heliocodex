@@ -1,10 +1,13 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, Comets", url: "https://science.nasa.gov/solar-system/comets/" }
   - { label: "ESA, Rosetta factsheet", url: "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/Rosetta_factsheet" }
   - { label: "NASA, Halley's Comet", url: "https://science.nasa.gov/solar-system/comets/1p-halley/" }
   - { label: "ESA, Ulysses feels the brush of a comet's tail", url: "https://www.esa.int/Newsroom/Press_Releases/Ulysses_feels_the_brush_of_a_comet_s_tail" }
   - { label: "ESA Giotto, About comets", url: "https://sci.esa.int/web/giotto/-/2396-about-comets" }
+  - { label: "Meyer-Vernet and others, Plasma diagnosis from thermal noise in comet Giacobini-Zinner (Science, 1986): at most 670 per cubic cm in the tail", url: "https://doi.org/10.1126/science.232.4748.370" }
+  - { label: "CERN, A vacuum as empty as interstellar space (below 10 to the minus 13 atmospheres)", url: "https://home.cern/science/engineering/vacuum-empty-interstellar-space" }
 questions:
   - kind: recall
     q: "Which way does a comet’s tail always point?"
@@ -45,7 +48,7 @@ A comet's tail does not trail behind it like smoke from a train. It always point
 
 **The most famous one.** Before 1705 everybody thought a comet came once and was gone. That year Edmond Halley noticed that the bright comets of 1531, 1607 and 1682 had followed almost the same path. He decided they were one comet coming back, and said it would return in 1758. It did, sixteen years after he died, and it has been called Halley's Comet ever since. It is in the Bayeux Tapestry, which shows people pointing up at it in 1066. It was last here in 1986 and is due again in 2061.
 
-**How big can a tail get?** In 1996 a spacecraft flew through the tail of Comet Hyakutake when it was more than 500 million km from the comet itself. That is more than three times the distance from the Earth to the Sun. Yet a tail has almost nothing in it. It is thinner than the best vacuum that can be made in a laboratory. The Earth has passed through comet tails and nobody noticed.
+**How big can a tail get?** In 1996 a spacecraft flew through the tail of Comet Hyakutake when it was more than 500 million km from the comet itself. That is more than three times the distance from the Earth to the Sun. Yet a tail has almost nothing in it. It is thousands of times thinner than the vacuum inside the pipes of the Large Hadron Collider. The Earth has passed through comet tails and nobody noticed.
 
 **Comets and us.** Comets carry water and the carbon-rich chemicals that living things are built from. Many astronomers think that comets and asteroids, crashing into the young Earth, brought some of the water now in the sea. How much is still argued about.
 

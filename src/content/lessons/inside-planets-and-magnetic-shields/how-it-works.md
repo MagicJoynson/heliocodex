@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, Earth facts", url: "https://science.nasa.gov/earth/facts/" }
   - { label: "USGS, The shadow zone", url: "https://www.usgs.gov/media/videos/shadow-zone" }
@@ -34,7 +35,7 @@ These rounded figures add up to a little more than the Earth's average radius of
 
 **The shadow.** The two kinds of earthquake wave are called P waves and S waves. A P wave squeezes and stretches the rock along its path, as sound does, and can cross a liquid. An S wave shakes the rock from side to side, and a liquid cannot carry it. The molten outer core stops S waves altogether and bends P waves, so a band of the Earth between 104 and 140 degrees round from an earthquake receives no direct P waves at all. The size of that shadow gives the size of the core.
 
-**The same trick on Mars.** NASA's InSight lander sat on Mars from November 2018 to December 2022 with a seismometer on the ground beside it. It recorded more than 1,300 marsquakes. From them, the core of Mars is molten and about 1,800 km in radius, and the crust under the lander is 25 to 40 km thick. Mars is so far the only other planet measured this way.
+**The same trick on Mars.** NASA's InSight lander sat on Mars from November 2018 to December 2022 with a seismometer on the ground beside it. It recorded over 1,300 seismic events, from marsquakes to meteoroid strikes. They show that the core of Mars is molten and about 1,800 km in radius, and the crust under the lander is 25 to 40 km thick. Mars is so far the only other planet measured this way.
 
 **Why Mars lost its air.** MAVEN measured two kinds of argon high in the Martian air. Argon joins with nothing, so it cannot be locked away in rock: the only way to lose it is to have it knocked into space by particles of the solar wind. The lighter kind is knocked away more easily, and from how much of it is missing the team worked out that about 65 per cent of all the argon Mars ever had is gone. The other gases have gone the same way and by other routes too.
 

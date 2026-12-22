@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, Saturn facts", url: "https://science.nasa.gov/saturn/facts/" }
   - { label: "Rice University, The Galileo Project, Saturn (1610 observation, 1612 disappearance)", url: "https://galileo.library.rice.edu/sci/observations/saturn.html" }
@@ -10,6 +11,12 @@ sources:
   - { label: "NASA, Mimas (mean diameter about 394 km)", url: "https://science.nasa.gov/saturn/moons/mimas/" }
   - { label: "Iess et al., Measurement and implications of Saturn’s gravity field and ring mass, Science 364 (2019)", url: "https://doi.org/10.1126/science.aat2965" }
   - { label: "NASA, Enceladus (about 500 km across)", url: "https://science.nasa.gov/saturn/moons/enceladus/" }
+  - { label: "Ohtsuki, Rings around giant planets and smaller bodies (arXiv 2508.11963)", url: "https://arxiv.org/abs/2508.11963" }
+  - { label: "Space.com, How to see Saturn and Jupiter with a telescope (50 mm refractor the minimum for the rings)", url: "https://www.space.com/stargazing/skywatching-kit/how-to-see-saturn-and-jupiter-with-a-telescope" }
+  - { label: "NASA, Saturn's rings appear to disappear (APOD, 2025)", url: "https://science.nasa.gov/image-article/apod-2025-april-29-saturns-rings-appear-to-disappear/" }
+  - { label: "NASA NSSDC, Saturnian rings fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/satringfact.html" }
+  - { label: "NASA, Cassini Grand Finale overview (22 orbits between Saturn and its rings)", url: "https://science.nasa.gov/mission/cassini/grand-finale/overview/" }
+  - { label: "Heißelmann, Blum and Wolling 2009, ice-particle collisions in Saturn's dense rings (arXiv 0904.4833)", url: "https://arxiv.org/abs/0904.4833" }
 questions:
   - kind: recall
     q: "What are Saturn’s rings made of?"
@@ -31,7 +38,7 @@ Saturn's rings look solid, like a hat brim. They are not.
   <figcaption><b>A photograph, stitched together from many.</b> Saturn in natural colour, made from 126 pictures taken by the Cassini spacecraft on 6 October 2004 from 6.3 million km away. Credit: NASA/JPL/Space Science Institute.</figcaption>
 </figure>
 
-They are made of billions of separate pieces of ice. Some are as small as grains of dust. Some are as big as a house. Every piece goes round Saturn on its own, like a tiny moon.
+They are made of billions of separate pieces, mostly of water ice. Some are as small as grains of dust. Some are as big as a house. Every piece goes round Saturn on its own, like a tiny moon.
 
 <figure class="photo">
   <img src="/img/learn/saturn-ring-wave-cassini.jpg" alt="Dozens of fine parallel bright and dark stripes running diagonally, close together at one side and wider apart at the other." width="900" height="900" loading="lazy" />
@@ -40,7 +47,7 @@ They are made of billions of separate pieces of ice. Some are as small as grains
 
 The rings are enormously wide. If you laid them between the Earth and the Moon they would fill most of the gap.
 
-But they are also amazingly thin: in most places only about ten metres from top to bottom. For their width, they are as thin as a sheet of paper three kilometres across.
+But they are also amazingly thin: in most places only about ten metres from top to bottom. For their width, they are as thin as a sheet of paper three kilometres across (a sum).
 
 Saturn is not the only planet with rings. Jupiter, Uranus and Neptune have them too. Theirs are dark and faint, and were only found in the last fifty years.
 
@@ -52,7 +59,7 @@ Saturn is not the only planet with rings. Jupiter, Uranus and Neptune have them 
 
 **Galileo's puzzle.** Galileo was the first to see the rings, in 1610, but his telescope was too weak to show what they were. He saw a blob on each side of Saturn and wrote that the planet had "ears". Two years later the ears vanished, and he did not know what to say. The rings had turned edge-on to the Earth, and they are far too thin to see that way. It was 1655 before a Dutch astronomer, Christiaan Huygens, with a better telescope, worked out that Saturn is surrounded by a thin, flat ring that touches it nowhere.
 
-**See them yourself.** Saturn's rings are one of the few wonders of the sky that a small telescope really shows. Magnifying 30 times is enough to see that the planet has a ring round it. Binoculars are not quite enough: through them Saturn looks slightly oval.
+**See them yourself.** Saturn's rings are one of the few wonders of the sky that a small telescope really shows. A telescope with a 50 mm lens is about the smallest that will do it.
 
 **How much is there?** Much less than it seems. Sweep up every piece of the rings and press them into one ball of ice, and the ball would be about 300 km across if the ice were packed solid (a sum from the mass that the Cassini spacecraft measured). That is smaller than Saturn's little moon Mimas. The rings look grand because the ice is spread so thinly over so wide an area.
 
@@ -63,12 +70,12 @@ Saturn is not the only planet with rings. Jupiter, Uranus and Neptune have them 
 
 **Round and round.** The pieces near the inner edge of the bright rings go round Saturn in about 8 hours. Those at the outer edge take about 14 (sums). So the inner pieces are always overtaking the outer ones. Neighbouring pieces are travelling at almost the same speed, though, so when they touch it is a gentle nudge, at about the pace of a snail.
 
-**Why they are so bright.** The pieces are almost pure water ice, and they shine in sunlight like fresh snow. The rings of the other three giant planets are made of dark, dusty stuff, more like soot, which is why nobody saw them for so long.
+**Why they are so bright.** More than nine tenths of the material is water ice, and they shine in sunlight like fresh snow. The rings of the other three giant planets are made of dark, dusty stuff, more like soot, which is why nobody saw them for so long.
 
 **Rings in unexpected places.** In 2013 astronomers found two thin rings round Chariklo, a lump of rock and ice only about 250 km across that orbits between Saturn and Uranus. Rings have since been found round the distant dwarf planets Haumea and Quaoar. A ring does not need a giant planet.
 
 **Common mistakes.**
 
-- *The rings are solid, like a disc.* They are countless separate pieces, with gaps between them. Stars can be seen shining through.
+- *The rings are solid, like a disc.* They are countless separate pieces, with gaps between them. Stars can be seen shining through the thinner parts.
 - *The rings are as thick as they are wide.* They are thinner, for their width, than anything you have ever handled.
 - *A spacecraft could not get through.* The Cassini spacecraft dived through the gap between the rings and the planet 22 times in 2017, and came to no harm.

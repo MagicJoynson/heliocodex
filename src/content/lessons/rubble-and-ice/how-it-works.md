@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, Asteroids: facts", url: "https://science.nasa.gov/solar-system/asteroids/facts/" }
   - { label: "NASA, Kuiper Belt", url: "https://science.nasa.gov/solar-system/kuiper-belt/" }
@@ -9,6 +10,13 @@ sources:
   - { label: "NASA, Psyche", url: "https://science.nasa.gov/mission/psyche/" }
   - { label: "NASA, Ceres", url: "https://science.nasa.gov/dwarf-planets/ceres/facts/" }
   - { label: "NASA, OSIRIS-REx", url: "https://science.nasa.gov/mission/osiris-rex/" }
+  - { label: "Pitjeva and Pitjev, Masses of the main asteroid belt and the Kuiper belt (arXiv 1811.05191)", url: "https://arxiv.org/abs/1811.05191" }
+  - { label: "NASA, Basics of Space Flight, the Solar System (shares of the asteroid types)", url: "https://science.nasa.gov/learn/basics-of-space-flight/chapter1-3/" }
+  - { label: "NASA, OSIRIS-REx tags the surface of asteroid Bennu (the arm sank almost half a metre)", url: "https://www.nasa.gov/solar-system/osiris-rex-tags-surface-of-asteroid-bennu/" }
+  - { label: "NASA, Dawn", url: "https://science.nasa.gov/mission/dawn/" }
+  - { label: "NASA, Kuiper Belt facts", url: "https://science.nasa.gov/solar-system/kuiper-belt/facts/" }
+  - { label: "NASA/JPL, Small-Body Database Query API (asteroid counts)", url: "https://ssd-api.jpl.nasa.gov/sbdb_query.api?fields=spkid&sb-kind=a&limit=1" }
+  - { label: "NASA/JPL Small-Body Database, Ceres (mass measured by Dawn)", url: "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=1&phys-par=1" }
 questions:
   - kind: recall
     q: "Why did no planet form in the asteroid belt?"
@@ -27,7 +35,7 @@ questions:
 
 **The asteroid belt.** Most known asteroids go round the Sun between Mars and Jupiter, from about 2 to 3.3 times the Earth's distance. More than 1.4 million have been found. Jupiter's pull kept stirring this region and stopped the pieces from ever gathering into a planet.
 
-The belt is nothing like the crowded rock fields of films. Put all of it together and it would have only about 3 per cent of the mass of the Moon, and about about a third of that is in one body, the dwarf planet Ceres, about 950 km across. The asteroids are typically hundreds of thousands of kilometres apart or more. Every spacecraft sent through the belt has crossed it without trouble.
+The belt is nothing like the crowded rock fields of films. Put all of it together and it would have only about 3 per cent of the mass of the Moon, and nearly two fifths of that is in one body, the dwarf planet Ceres, about 950 km across (a sum; estimates differ, because the belt’s total mass is uncertain). The asteroids are typically hundreds of thousands of kilometres apart or more. Every spacecraft sent through the belt has crossed it without trouble.
 
 **Trojans.** Two swarms of asteroids share Jupiter's own orbit, one a sixth of a lap ahead of the planet and one a sixth of a lap behind. The pulls of Jupiter and the Sun combine to hold them there. NASA's Lucy spacecraft, launched in 2021, is due to reach the first of them in 2027.
 

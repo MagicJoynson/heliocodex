@@ -1,9 +1,10 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "Laughlin, Bodenheimer and Adams 1997, The end of the main sequence (Astrophysical Journal 482, 420): a 0.1 solar mass star burns hydrogen for somewhat more than 6 trillion years", url: "https://doi.org/10.1086/304125" }
   - { label: "Adams and Laughlin, A dying universe (Reviews of Modern Physics, 1997): main-sequence lifetime of a star of 0.1 solar masses", url: "https://arxiv.org/abs/astro-ph/9701131" }
   - { label: "RECONS (Georgia State University), Census of objects nearer than 10 parsecs", url: "http://www.recons.org/census.posted.htm" }
-  - { label: "Mamajek (University of Rochester), A modern mean dwarf stellar colour and effective temperature sequence", url: "http://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt" }
+  - { label: "Cifuentes et al. 2020, CARMENES input catalogue of M dwarfs V: luminosities and temperatures by spectral type (arXiv)", url: "https://arxiv.org/abs/2007.15077" }
   - { label: "Innes 1915, A faint star of large proper motion (Union Observatory Circular 30)", url: "https://articles.adsabs.harvard.edu/pdf/1915CiUO...30..235I" }
   - { label: "Kervella, Thevenin and Lovis 2017, Proxima's orbit around Alpha Centauri (arXiv)", url: "https://arxiv.org/abs/1611.03495" }
   - { label: "Howard et al. 2018, The first naked-eye superflare detected from Proxima Centauri (arXiv)", url: "https://arxiv.org/abs/1804.02001" }
@@ -17,6 +18,8 @@ sources:
   - { label: "ESA/Hubble, Hubble's view of Proxima Centauri", url: "https://esahubble.org/images/potw1343a/" }
   - { label: "NASA, TRAPPIST-1 system", url: "https://science.nasa.gov/exoplanets/trappist1/" }
   - { label: "Gillon et al. 2017, Seven temperate terrestrial planets around the nearby ultracool dwarf star TRAPPIST-1 (Nature, arXiv)", url: "https://arxiv.org/abs/1703.01424" }
+  - { label: "Chabrier and Baraffe 1997, Structure and evolution of low-mass stars: fully convective below 0.35 of the Sun's mass (arXiv)", url: "https://arxiv.org/abs/astro-ph/9704118" }
+  - { label: "Chandra X-ray Observatory, Proxima Centauri", url: "https://chandra.harvard.edu/photo/2004/proxima/" }
 questions:
   - kind: recall
     q: "What colour does a red dwarf glow?"

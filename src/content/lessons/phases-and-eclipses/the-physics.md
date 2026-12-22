@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA/JPL Horizons: the Sun's and Moon's distances and sizes in the sky through 2026, and their positions seen from Talatí de Dalt, Menorca, on 12 August 2026", url: "https://ssd.jpl.nasa.gov/horizons/" }
   - { label: "NASA Goddard, Eclipses and the saros (the three months)", url: "https://eclipse.gsfc.nasa.gov/SEsaros/SEsaros.html" }

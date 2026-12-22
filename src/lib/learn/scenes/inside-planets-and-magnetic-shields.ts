@@ -111,7 +111,7 @@ const shield: Scene = {
 // ---- 5. Jupiter
 const jupiter = photoScene({
   src: '/img/learn/jupiter-aurora-hubble.jpg', caption: JUPITER, tag: 'Two pictures combined',
-  say: ['Jupiter’s shield', 'A magnet 16 to 54 times as strong as the Earth’s'], zoom: [0.92, 1.05], focus: [0.5, 0.45],
+  say: ['Jupiter’s shield', 'A magnet far stronger than the Earth’s'], zoom: [0.92, 1.05], focus: [0.5, 0.45],
   pointers: [{ at: [0.5, 0.1], to: [0.8, 0.06], text: 'Polar lights', align: 'left' }],
 });
 

@@ -1,8 +1,9 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "Adams and Laughlin, A dying universe (Reviews of Modern Physics, 1997): main-sequence lifetime of a star of 0.1 solar masses", url: "https://arxiv.org/abs/astro-ph/9701131" }
   - { label: "RECONS (Georgia State University), Census of objects nearer than 10 parsecs", url: "http://www.recons.org/census.posted.htm" }
-  - { label: "Mamajek (University of Rochester), A modern mean dwarf stellar colour and effective temperature sequence", url: "http://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt" }
+  - { label: "Cifuentes et al. 2020, CARMENES input catalogue of M dwarfs V: luminosities and temperatures by spectral type (arXiv)", url: "https://arxiv.org/abs/2007.15077" }
   - { label: "Dieterich et al. 2014, The Solar Neighborhood XXXII: The hydrogen burning limit (arXiv)", url: "https://arxiv.org/abs/1312.1736" }
   - { label: "Adams, Laughlin and Graves 2004, Red dwarfs and the end of the main sequence (Revista Mexicana de Astronomia y Astrofisica, abstract on the Astrophysics Data System)", url: "https://ui.adsabs.harvard.edu/abs/2004RMxAC..22...46A/abstract" }
   - { label: "ESO, Planet Found in Habitable Zone Around Nearest Star (eso1629)", url: "https://www.eso.org/public/news/eso1629/" }
@@ -20,6 +21,8 @@ sources:
   - { label: "France et al. 2020, The high-energy radiation environment around a 10 Gyr M dwarf (arXiv)", url: "https://arxiv.org/abs/2009.01259" }
   - { label: "Bobylev 2010, Searching for stars closely encountering with the Solar System (arXiv)", url: "https://arxiv.org/abs/1003.2160" }
   - { label: "ESA/Hubble, Hubble's view of Proxima Centauri", url: "https://esahubble.org/images/potw1343a/" }
+  - { label: "Laughlin, Bodenheimer and Adams 1997, The end of the main sequence (Astrophysical Journal 482, 420): lifetimes of the smallest stars, figure 2", url: "https://doi.org/10.1086/304125" }
+  - { label: "Chabrier and Baraffe 1997, Structure and evolution of low-mass stars: fully convective below 0.35 of the Sun's mass (arXiv)", url: "https://arxiv.org/abs/astro-ph/9704118" }
 questions:
   - kind: recall
     q: "How fast does Barnard’s Star move across the sky?"
@@ -41,10 +44,10 @@ questions:
 | Star | Distance | Mass, Sun = 1 | Notes |
 | --- | --- | --- | --- |
 | Proxima Centauri | 4.25 light years | 0.12 | The nearest star. It circles the pair of stars called Alpha Centauri about once in 547,000 years |
-| Barnard's Star | 5.96 light years | 0.16 | About 10 billion years old. Four small planets reported by 2025, two of them still candidates |
+| Barnard's Star | 5.96 light years | 0.16 | About 10 billion years old. Four small planets, all confirmed by 2025 |
 | TRAPPIST-1 | about 40 light years | 0.09 | Seven planets about the size of the Earth |
 
-**Proxima.** It was found in 1915 by Robert Innes at the Union Observatory in Johannesburg. Its surface is at about 2,900 kelvin and it turns once in about 85 days. Taking all its light and heat together it gives out about 0.16 per cent of the Sun's power, which is one part in about 640. In visible light alone it gives out far less, about one part in 18,000. Both fractions were worked out here from published figures for its luminosity. Full daylight cut by 18,000 times is about the light of late dusk.
+**Proxima.** It was found in 1915 by Robert Innes at the Union Observatory in Johannesburg. Its surface is at about 2,900 kelvin and it turns once in about 83 days. Taking all its light and heat together it gives out about 0.16 per cent of the Sun's power, which is one part in about 640. In visible light alone it gives out far less, about one part in 18,000. Both fractions were worked out here from published figures for its luminosity. Full daylight cut by 18,000 times is about the light of late dusk.
 
 **Barnard's Star.** The second nearest red dwarf moves across the sky faster than any other star, 10.3 seconds of arc a year. That is the width of the full Moon in about 175 years. Worked out here. The American astronomer Edward Barnard measured the movement in 1916. The star is coming closer, and in about 10,000 years it will pass 3.75 light years from the Sun.
 
@@ -52,7 +55,7 @@ questions:
 
 **What happens in the end?** Nobody has seen it, because it has not happened yet. The theory is that the smaller red dwarfs never swell into red giants as the Sun will. They slowly grow hotter and bluer for trillions of years and then fade into white dwarfs made of helium.
 
-**Flares and life.** The flare of March 2016 on Proxima is thought to be one of about five as large each year. On 1 May 2019 another was, for a moment, the brightest ever recorded from the star in ultraviolet light. A planet close in would need a thick atmosphere or a strong magnetic shield to keep its air. There is another side to it: red dwarfs calm down as they age, and they offer a steady home for a thousand times longer than the Sun can.
+**Flares and life.** The flare of March 2016 on Proxima is thought to be one of at least five very large flares it has each year. On 1 May 2019 another was, for a moment, the brightest ever recorded from the star in ultraviolet light. A planet close in would need a thick atmosphere or a strong magnetic shield to keep its air. There is another side to it: red dwarfs calm down as they age, and they offer a steady home for a thousand times longer than the Sun can.
 
 **Proxima's planets.** Proxima b was announced on 24 August 2016. It is at least 1.06 times as heavy as the Earth and lies 0.048 of the Earth's distance from its star, eight times closer than Mercury is to the Sun. Worked out here. A second, smaller planet, Proxima d, goes round in 5.1 days and was confirmed in 2025. A third has been claimed and is disputed.
 

@@ -38,7 +38,7 @@ facts:
     about: [saturn]
     source: { label: "NASA NSSDC Saturn fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html" }
   - id: saturn-most-moons
-    text: "Saturn has 292 known moons in NASA's list, more than all the other planets combined."
+    text: "Saturn has 293 known moons in NASA's list, more than all the other planets combined."
     about: [saturn]
     source: { label: "NASA/JPL, planetary satellites (list read November 2026)", url: "https://ssd.jpl.nasa.gov/sats/" }
   - id: all-giants-have-rings
@@ -67,7 +67,7 @@ facts:
     about: [neptune]
     source: { label: "NASA, Neptune facts", url: "https://science.nasa.gov/neptune/neptune-facts/" }
   - id: neptune-found-by-sums
-    text: "Neptune was found by arithmetic. Its position was worked out from its pull on Uranus, and in 1846 it was seen within a degree of where the sums said to look."
+    text: "Neptune was found by arithmetic. Its position was worked out from its pull on Uranus, and in 1846 it was seen a little over a degree from where the sums said to look."
     about: [neptune, keplers-laws]
     source: { label: "NASA, Neptune facts", url: "https://science.nasa.gov/neptune/neptune-facts/" }
   - id: neptune-first-orbit

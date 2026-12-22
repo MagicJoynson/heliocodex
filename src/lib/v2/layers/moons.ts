@@ -15,7 +15,7 @@ import { keplerPath, keplerPosition, eclToEngine } from '../atlas/kepler';
  * Two things here are aids, not sights, and the page must say so where it turns them on:
  *   - orbit lines, drawn for the planet you are near (only the moons with a measured size);
  *   - markers: with `setMarkers(true)` the moons of that planet too faint to see are given a
- *     small dim dot and a faint orbit line anyway, so all 292 of Saturn's can be found.
+ *     small dim dot and a faint orbit line anyway, so all 292 of Saturn's drawn moons can be found.
  *
  * Sizes that nobody has measured are assumed to be 2 km across for the brightness sum, and those
  * moons are never drawn as discs.

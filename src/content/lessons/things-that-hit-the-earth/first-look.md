@@ -1,10 +1,11 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, Asteroid facts (past impacts, how often each size arrives, near-Earth objects)", url: "https://science.nasa.gov/solar-system/asteroids/facts/" }
   - { label: "NASA, Shaded relief with height as colour, Yucatán Peninsula (PIA03379)", url: "https://science.nasa.gov/photojournal/shaded-relief-with-height-as-color-yucatan-peninsula-mexico" }
   - { label: "NASA, DART’s final images prior to impact", url: "https://www.nasa.gov/solar-system/darts-final-images-prior-to-impact/" }
   - { label: "NASA, DART mission impact changed asteroid’s motion in space", url: "https://www.nasa.gov/news-release/nasa-confirms-dart-mission-impact-changed-asteroids-motion-in-space/" }
-  - { label: "NASA/JPL, Small-Body Database (count of near-Earth objects on 11 November 2026)", url: "https://ssd.jpl.nasa.gov/tools/sbdb_query.html" }
+  - { label: "NASA/JPL, Small-Body Database (count of near-Earth objects on 22 December 2026)", url: "https://ssd.jpl.nasa.gov/tools/sbdb_query.html" }
   - { label: "NASA Earth Observatory, A cosmic explosion over Siberia", url: "https://science.nasa.gov/earth/earth-observatory/a-cosmic-explosion-over-siberia-154488" }
   - { label: "Scientific American, The Tunguska Mystery 100 Years Later", url: "https://www.scientificamerican.com/article/the-tunguska-mystery-100-years-later/" }
   - { label: "Meteor Crater (Barringer Crater Company), Home page (age about 50,000 years, impactor about 150 feet)", url: "https://meteorcrater.com/" }
@@ -16,6 +17,7 @@ sources:
   - { label: "JAXA, Hera mission summary", url: "https://hera.isas.jaxa.jp/wp-hera/en/mission/" }
   - { label: "Schulte and others, The Chicxulub asteroid impact and mass extinction at the Cretaceous-Paleogene boundary (Science, 2010)", url: "https://www3.nd.edu/~cneal/CRN_Papers/Schulte10_Sci_Chicxulub.pdf" }
   - { label: "UC Berkeley, Renne and others: the Chicxulub impact dated to 66,038,000 years ago", url: "https://vcresearch.berkeley.edu/node/19488" }
+  - { label: "NASA, Five years after the Chelyabinsk meteor (about 1,600 hurt, more than 7,200 buildings)", url: "https://www.nasa.gov/solar-system/five-years-after-the-chelyabinsk-meteor-nasa-leads-efforts-in-planetary-defense/" }
 questions:
   - kind: recall
     q: "What made Meteor Crater, 1.2 km wide, when the rock was only 30 to 50 metres across?"
@@ -40,7 +42,7 @@ Something in between came down over Siberia on 30 June 1908. It burst in the air
 
 The last one to hurt people came on 15 February 2013. A rock the size of a house came in over the city of Chelyabinsk in Russia and burst in the air with the force of about 440,000 tonnes of explosive. The blast broke windows over a wide area, and about 1,600 people were hurt, mostly by flying glass. More than 7,200 buildings were damaged.
 
-So astronomers keep watch. Telescopes sweep the sky every clear night for anything whose path comes near the Earth's, and by 11 November 2026 more than 43,000 such objects had been found. Once an orbit is known, it can be worked out many years ahead. NASA says it is highly unlikely that an asteroid big enough to cause widespread damage will hit the Earth in the next 100 years or more. An asteroid counts as potentially hazardous if it comes within 7.5 million kilometres of the Earth's orbit and is at least 140 metres across. One that size is expected about every 20,000 years, and would dig a crater one to two kilometres wide.
+So astronomers keep watch. Telescopes sweep the sky every clear night for anything whose path comes near the Earth's, and by 22 December 2026 more than 43,000 such objects had been found. Once an orbit is known, it can be worked out many years ahead. NASA says it is highly unlikely that an asteroid big enough to cause widespread damage will hit the Earth in the next 100 years or more. An asteroid counts as potentially hazardous if it comes within 7.5 million kilometres of the Earth's orbit and is at least 140 metres across. One that size is expected about every 20,000 years, and would dig a crater one to two kilometres wide.
 
 In 2022 came the next step: seeing whether one could be moved. NASA picked a small asteroid called Dimorphos, 160 metres long, which circles a larger one. It was no danger to anybody. On 26 September a spacecraft called DART was flown straight into it at about 22,500 kilometres an hour. This is one of the last pictures it sent, eleven seconds before it hit.
 

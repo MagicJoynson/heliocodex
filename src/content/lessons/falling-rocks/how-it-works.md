@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA Earth Observatory, A cosmic explosion over Siberia (Tunguska, 50 to 100 metres)", url: "https://science.nasa.gov/earth/earth-observatory/a-cosmic-explosion-over-siberia-154488" }
   - { label: "NASA/JPL CNEOS, Additional details on the large fireball event over Russia on Feb. 15, 2013", url: "https://cneos.jpl.nasa.gov/news/fireball_130301.html" }
@@ -9,6 +10,13 @@ sources:
   - { label: "NASA, Asteroid fast facts (how often things arrive)", url: "https://www.nasa.gov/solar-system/asteroids/asteroid-fast-facts/" }
   - { label: "NASA, Apophis", url: "https://science.nasa.gov/solar-system/asteroids/apophis/" }
   - { label: "NASA, Perseids", url: "https://science.nasa.gov/solar-system/meteors-meteorites/perseids/" }
+  - { label: "NASA, Geminids", url: "https://science.nasa.gov/solar-system/meteors-meteorites/geminids/" }
+  - { label: "NASA, Leonids", url: "https://science.nasa.gov/solar-system/meteors-meteorites/leonids/" }
+  - { label: "International Meteor Organization, 2026 Meteor Shower Calendar (Leonids 71 km a second)", url: "https://www.imo.net/files/meteor-shower/cal2026.pdf" }
+  - { label: "Connelly and others, The absolute chronology of solids in the solar disk (Science, 2012): 4,567 million years", url: "https://doi.org/10.1126/science.1226919" }
+  - { label: "Arizona State University, Stony meteorites (about 94 per cent of observed falls)", url: "https://meteorites.asu.edu/stonymeteorites" }
+  - { label: "Natural History Museum, Meteorites (chondrules, the pattern in irons)", url: "https://www.nhm.ac.uk/discover/meteorite-windows-into-solar-systems-beginnings.html" }
+  - { label: "ESA, Apophis", url: "https://www.esa.int/Space_Safety/Planetary_Defence/Apophis" }
 questions:
   - kind: recall
     q: "How much material is estimated to fall on the Earth every day?"

@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA NSSDC Moon fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
   - { label: "NASA NSSDC Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
@@ -8,7 +9,7 @@ sources:
   - { label: "NASA NSSDC Jupiter fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html" }
   - { label: "Rappaport and others, The Roche limit for close-orbiting planets (2013): the fluid-body coefficient 2.44, after Roche", url: "https://arxiv.org/abs/1307.4080" }
   - { label: "Movshovitz, Asphaug and Korycansky, Numerical modeling of the disruption of Comet D/1993 F2 Shoemaker-Levy 9 (2012): perijove 1.33 Jupiter radii, more than 20 fragments", url: "https://arxiv.org/abs/1207.3386" }
-  - { label: "Asphaug and Benz, Size, density, and structure of Comet Shoemaker-Levy 9 inferred from the physics of tidal breakup (Icarus, 1996)", url: "https://experts.arizona.edu/en/publications/size-density-and-structure-of-comet-shoemaker-levy-9-inferred-fro/" }
+  - { label: "Asphaug and Benz, Density of comet Shoemaker-Levy 9 deduced by modelling breakup of the parent rubble pile (Nature, 1994): 0.3 to 0.7 g per cubic cm, best fit 0.5", url: "https://www.nature.com/articles/370120a0" }
   - { label: "NASA, Moon facts (moving away 3.8 cm a year)", url: "https://science.nasa.gov/moon/facts/" }
   - { label: "NIST, the Newtonian constant of gravitation", url: "https://physics.nist.gov/cgi-bin/cuu/Value?bg" }
 questions:

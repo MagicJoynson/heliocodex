@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA NSSDC Moon fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
   - { label: "NASA Goddard eclipse pages", url: "https://eclipse.gsfc.nasa.gov/eclipse.html" }
@@ -11,6 +12,12 @@ sources:
   - { label: "UNLV Physics, Solar eclipse geometry", url: "https://www.physics.unlv.edu/~jeffery/astro/eclipse/solar_eclipse_geometry.html" }
   - { label: "NASA Goddard, Total Solar Eclipse of 2008 August 1 (NASA/TP-2007-214149), Section 1", url: "https://eclipse.gsfc.nasa.gov/SEpubs/20080801/section1.html" }
   - { label: "Royal Astronomical Society, How to see best solar eclipse visible from UK since 1999", url: "https://ras.ac.uk/news-and-press/news/how-see-best-solar-eclipse-visible-uk-1999" }
+  - { label: "NASA, is the maximum duration of eclipses changing over time? (at most 7 min 32 s)", url: "https://eclipse2017.nasa.gov/maximum-duration-eclipses-changing-over-time" }
+  - { label: "NASA, Stargazers: Aristotle and the round shadow (384 to 322 BC)", url: "https://pwg.gsfc.nasa.gov/stargaze/Scolumb.htm" }
+  - { label: "NASA, Stargazers: Aristarchus of Samos (about 310 to 230 BC)", url: "https://pwg.gsfc.nasa.gov/stargaze/Sarist.htm" }
+  - { label: "Royal Society of Chemistry, helium (found in the Sun in 1868)", url: "https://periodic-table.rsc.org/element/2/helium" }
+  - { label: "Royal Museums Greenwich, the 1919 solar eclipse", url: "https://www.rmg.co.uk/stories/space-astronomy/1919-solar-eclipse" }
+  - { label: "NASA, Perseverance rover captures video of Phobos crossing the Sun", url: "https://science.nasa.gov/resource/perseverance-rover-sees-solar-eclipse-on-mars/" }
 questions:
   - kind: recall
     q: "Why do the phases take 29.53 days to repeat when the Moon goes round the Earth in 27.32?"
