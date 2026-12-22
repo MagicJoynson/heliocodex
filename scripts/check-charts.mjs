@@ -54,6 +54,8 @@ for (const W of WIDTHS) {
         const problems = [];
         let n = 0;
         const check = (svg, label) => {
+          // the colour behind a word is read with elementsFromPoint, which only sees what is on screen
+          if (svg.closest('.chart-holder')) window.scrollTo(0, 0); else svg.scrollIntoView({ block: 'center' });
           const frame = svg.getBoundingClientRect();
           const vb = svg.viewBox.baseVal;
           const scale = vb && vb.width ? frame.width / vb.width : 1;
@@ -127,6 +129,7 @@ for (const W of WIDTHS) {
           if (w < 1) continue;
           const text = await (await fetch(src)).text();
           const holder = document.createElement('div');
+          holder.className = 'chart-holder';
           holder.style.cssText = `position:absolute;left:0;top:0;width:${w}px;visibility:hidden`;
           holder.innerHTML = text;
           document.body.appendChild(holder);
