@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "Murphey and others, Historical Naked-Eye Milky-Way Supernovae (MNRAS, 2021)", url: "https://arxiv.org/abs/2012.06552" }
   - { label: "NASA, Swift provides the best-ever UV view of the nearest galaxies (3 June 2013)", url: "https://svs.gsfc.nasa.gov/11293" }
@@ -9,6 +10,7 @@ sources:
   - { label: "Panagia 2004, SN 1987A: the unusual explosion of a normal Type II supernova", url: "https://arxiv.org/abs/astro-ph/0410275" }
   - { label: "NASA, Webb's new look at the exploded star Cassiopeia A", url: "https://science.nasa.gov/missions/webb/nasas-webb-stuns-with-new-high-definition-look-at-exploded-star/" }
   - { label: "ESA/Hubble, Cassiopeia A", url: "https://esahubble.org/images/heic0609a/" }
+  - { label: "Chandra X-ray Observatory, G1.9+0.3: the remains of a recent supernova", url: "https://chandra.harvard.edu/photo/2013/g19/" }
 questions:
   - kind: recall
     q: "What was surprising about the star that blew up in 1987?"
@@ -60,9 +62,9 @@ The day before anyone saw the light, three detectors deep underground, in Japan,
 
 <figure class="photo">
   <img src="/img/learn/cassiopeia-a-webb.jpg" alt="A round shell of pink and orange threads of gas, like shattered glass, wrapped in pale smoke, among blue-white stars." width="960" height="1100" loading="lazy" />
-  <figcaption><b>A photograph.</b> Cassiopeia A in infrared light, by the James Webb Space Telescope. It is the youngest known wreck of a supernova in our galaxy, and it is about 10 light years across. The pink and orange knots are sulphur, oxygen, argon and neon from inside the star. Credit: NASA, ESA, CSA, STScI, D. Milisavljevic (Purdue University), T. Temim (Princeton University), I. De Looze (University of Gent), CC BY 4.0.</figcaption>
+  <figcaption><b>A photograph.</b> Cassiopeia A in infrared light, by the James Webb Space Telescope. It is the youngest known wreck of an exploded heavy star in our galaxy, and it is about 10 light years across. The pink and orange knots are sulphur, oxygen, argon and neon from inside the star. Credit: NASA, ESA, CSA, STScI, D. Milisavljevic (Purdue University), T. Temim (Princeton University), I. De Looze (University of Gent), CC BY 4.0.</figcaption>
 </figure>
 
 **What is left.** The gas thrown out goes on spreading for thousands of years, ploughing into whatever lies round it and glowing as it goes. The Crab Nebula is the wreck of the supernova of 1054. Cassiopeia A, above, is younger still.
 
-**Why it matters to us.** The universe began with hydrogen, helium and very little else. Carbon, oxygen, silicon and iron were made later, inside stars. A supernova does two jobs. It scatters what the star has made, and in the heat of the blast it makes elements heavier than iron, which a star cannot make while it is shining steadily. All of it drifts into the clouds from which the next stars form. The Sun, the Earth and everything on it were made from gas that earlier stars had already enriched.
+**Why it matters to us.** The universe began with hydrogen, helium and very little else. Carbon, oxygen, silicon and iron were made later, inside stars. A supernova does two jobs. It scatters what the star has made, and in the heat of the blast it makes new elements, some of them heavier than iron. All of it drifts into the clouds from which the next stars form. The Sun, the Earth and everything on it were made from gas that earlier stars had already enriched.

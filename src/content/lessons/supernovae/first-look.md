@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA Imagine the Universe, Supernovae", url: "https://imagine.gsfc.nasa.gov/science/objects/supernovae2.html" }
   - { label: "NASA Imagine the Universe, Supernovae (how a star explodes)", url: "https://imagine.gsfc.nasa.gov/science/objects/supernovae1.html" }
