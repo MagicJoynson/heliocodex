@@ -14,7 +14,7 @@ const marks = [...landmarkMarks(), ...bodyMarks(allBodies, julianDate(new Date()
 // the same marks laid out twice: two columns for a wide screen, one for a phone.
 // slot, tall and under are the heights of a label and of a rule's words, as fractions of --dec in atlas.css
 const wide = layout(marks, RULES, { columns: 2, slot: 1.65 / 16, tall: 2.6 / 16, under: 1.8 / 16, maxShift: 0.3 });
-const narrow = layout(marks, RULES, { columns: 1, slot: 1.65 / 24, tall: 2.6 / 24, under: 2.9 / 24, maxShift: 0.3 });
+const narrow = layout(marks, RULES, { columns: 1, slot: 1.9 / 24, tall: 2.9 / 24, under: 3.2 / 24, moreH: 3.2 / 24, maxShift: 0.3 });
 
 const empty = emptySteps(marks);
 const written = writtenPerStep(wide);

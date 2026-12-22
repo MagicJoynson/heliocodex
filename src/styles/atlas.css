@@ -105,7 +105,7 @@ table.moons { width: 100%; border-collapse: collapse; font: 300 1rem/1.4 var(--r
 .landmarks > div:first-child { border-top: 0; padding-top: 0; }
 .landmarks > div:target { background: rgba(233, 196, 138, .07); }
 .landmarks dt .nm { font: italic 400 1.14rem/1.3 var(--r-serif); color: var(--ink); }
-.landmarks dt .val { font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .03em; color: var(--ink-faint); margin-left: .5rem; white-space: nowrap; }
+.landmarks dt .val { font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .03em; color: var(--ink-faint); margin-left: .5rem; white-space: normal; overflow-wrap: anywhere; }
 .landmarks dd { margin: .3rem 0 0; font: 300 1rem/1.5 var(--r-serif); color: var(--ink-soft); }
 .landmarks dd .src { display: block; margin-top: .25rem; font: 400 .9375rem/1.5 var(--r-mono); letter-spacing: .03em; }
 

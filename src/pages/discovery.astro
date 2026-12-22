@@ -161,13 +161,13 @@ const NESTS = [{ cls: 'wide', W: 720, LX: 400, ...nest(340, 40) }, { cls: 'narro
   @media (max-width: 760px) { .t-nest.wide { display: none; } .t-nest.narrow { display: block; } }
   .t-note { font: 300 .9375rem/1.5 var(--r-serif); color: var(--ink-faint); margin-top: 1.4rem; }
   @media (max-width: 760px) {
-    .m-line { height: auto; border-top: 0; display: grid; gap: .8rem; }
+    .m-line { height: auto; border-top: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; }
     .m-line i { display: none; }
-    .m-item, .m-item.flip { position: static; transform: none; text-align: left; border-right: 0; border-left: 1px dashed rgba(233,196,138,.6); padding: 0 0 0 .6rem; }
+    .m-item, .m-item.flip { position: static; transform: none; text-align: left; border-right: 0; border-left: 1px dashed rgba(233,196,138,.6); padding: 0 0 0 .6rem; white-space: normal; overflow-wrap: anywhere; min-width: 0; max-width: 100%; }
     .p-chart i { display: none; }
     .p-row { height: 3rem; }
     .p-bar { top: 1.7rem; height: .7rem; }
-    .p-name, .p-row.flip .p-name { left: 0; right: 0; top: 0; display: flex; justify-content: space-between; align-items: baseline; gap: .8rem; }
+    .p-name, .p-row.flip .p-name { left: 0; right: 0; top: 0; display: flex; justify-content: space-between; align-items: baseline; gap: 0 .8rem; flex-wrap: wrap; white-space: normal; }
     .p-name small { margin: 0; }
   }
   .t-more { max-width: 40rem; margin: 0 0 1rem; color: var(--ink-soft); }
