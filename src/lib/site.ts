@@ -12,7 +12,7 @@ export interface LessonLdInput {
   path: string; title: string; summary: string;
   /** Day the lesson was first added, `YYYY-MM-DD`. */
   published: string;
-  /** Day the lesson was last checked or changed. Falls back to `published`. */
+  /** Day the words on the page last really changed. Falls back to `published`. */
   modified?: string;
   /** The author's name as the lesson shows it. When there is none yet the company is named, because it is who publishes the words. */
   author?: string;

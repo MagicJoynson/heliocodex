@@ -105,7 +105,7 @@
    so they use the body face in sentence case, at 15 px. Added for HR-014 of the 20 Dec review. Applies at every width. */
 dt, .c-meta, .b-cr, .rc-prov summary, .rt-btn, .bar-look button, .foot-h, .rp-more, .reach, .wglance, .bar-row button, .sky-dock button,
 .tn-go, .tn-where h2, .summary .show, summary .show, .pop summary, .zoom-step, .site-menu-btn, .wmenu-btn, .label, .b-lead-k, .b-all,
-.wrong-k, .l-begin, .endq-k, .btn, .sky-hint, .sky-glance-link, .swipe, .sep, .pop-body button, .pop-body label, .plain-list.sources,
+.wrong-k, .l-begin, .endq-k, .guess-k, .btn, .sky-hint, .sky-glance-link, .swipe, .sep, .pop-body button, .pop-body label, .plain-list.sources,
 .opener figcaption b, .prose figure.photo figcaption b, .w-ends span, .tn-item span, .named li span, .worlds span, .altitude {
   font-family: 'Spectral', 'Spectral Fallback', Georgia, serif !important; text-transform: none !important; letter-spacing: 0 !important; font-weight: 400 !important;
 }
