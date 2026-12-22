@@ -16,7 +16,7 @@ questions:
   - kind: mistake
     q: "Has anyone watched the Big Bang happen?"
     a: "No. It is well established because four separate kinds of evidence point the same way."
-    why: "The Big Bang is known from evidence left behind, such as the oldest light, and not from anyone seeing it."
+    why: "It happened 13.8 billion years ago, so what we have are traces that the model predicted, and four separate kinds of trace agree."
 ---
 The Big Bang theory says that 13.8 billion years ago everything we can see was packed together, very hot and very dense, and has been spreading out and cooling ever since. Nobody was there to watch. So why do astronomers believe it? Because it made four predictions that could have turned out wrong, and none did.
 

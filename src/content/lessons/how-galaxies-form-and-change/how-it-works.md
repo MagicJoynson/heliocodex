@@ -11,7 +11,7 @@ questions:
   - kind: recall
     q: "Which gathered first, dark matter or ordinary gas?"
     a: "Dark matter. Gas then fell into its clumps and cooled to make stars."
-    why: "Most of the matter in the universe is dark matter, which pulls with gravity but gives off no light."
+    why: "Dark matter outweighs the gas about five to one and is not held up by light or pressure, so it clumped first and its pull then drew the gas in."
   - kind: apply
     q: "Two large spiral galaxies merge. What kind of galaxy is usually left?"
     a: "A round, featureless one whose gas has been used up."
@@ -28,12 +28,12 @@ questions:
 | | |
 |---|---|
 | Peak of star making | About 3.5 billion years after the beginning |
-| How it has fallen since | It drops to about a third in every 3.9 billion years |
+| How it has fallen since | Over the last 8 billion years or so it has dropped steadily, to about a third every 3.9 billion years |
 | Stars formed before the peak | About a quarter of all stars today |
 | Half of all stars formed by | About 5 billion years after the beginning (the review gives redshift 1.3, turned into years by a sum) |
 | Stars formed in the first billion years | Fewer than 1 in 100 |
 
-Carried forward to today, that fall leaves the rate at about one fourteenth of its peak (a sum from the two figures above).
+The review states the result directly: at its peak, star making ran about nine times faster than it does today. So today's rate is about a ninth of the peak.
 
 **Why some galaxies stop.** A galaxy makes stars only while it has cold gas. The big red galaxies have used theirs up, lost it, or had it heated until it cannot gather into stars. The same review found that the growth of the giant black holes in the middles of galaxies rose and fell in step with the making of stars, which is a sign that the two are linked. How is still being worked out.
 

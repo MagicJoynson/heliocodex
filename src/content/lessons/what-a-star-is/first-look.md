@@ -9,11 +9,11 @@ questions:
   - kind: recall
     q: "What is the one difference between a star and a planet?"
     a: "A star makes its own light by fusion, and a planet shines by borrowed light."
-    why: "The middle of a star is squeezed to millions of degrees, where atoms join."
+    why: "Only a star is massive enough to squeeze its centre to millions of degrees, hot enough for atoms to fuse and give out light, while a planet’s centre is far cooler."
   - kind: apply
     q: "Two stars begin with different amounts of gas, one ten times the Sun’s mass. Which burns out sooner?"
     a: "The heavier one, in about 30 million years."
-    why: "A heavy star is hotter, much brighter and shorter lived than a light one."
+    why: "A heavier star squeezes its centre harder and burns fuel at a far greater rate, and that more than makes up for having more fuel."
   - kind: mistake
     q: "Does a star burn like a fire?"
     a: "No. It shines by fusion, in which nuclei in its squeezed middle join together."

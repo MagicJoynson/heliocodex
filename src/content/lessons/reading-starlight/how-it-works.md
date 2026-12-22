@@ -11,7 +11,7 @@ questions:
   - kind: recall
     q: "What did Cecilia Payne work out in 1925?"
     a: "That stars are made overwhelmingly of hydrogen and helium."
-    why: "She read it from the strengths of the lines, and it was so unexpected that she was persuaded to call it probably not real."
+    why: "She used the new sums for how heat changes the lines, and once each star’s heat was allowed for, the weak lines pointed to far more hydrogen than anything else."
   - kind: apply
     q: "A planet passes in front of its star. How could its air be studied?"
     a: "Some starlight shines through the planet’s air, and the gases there leave faint lines in it."

@@ -9,7 +9,7 @@ questions:
   - kind: recall
     q: "What is a galaxy that is making stars furiously after a collision called?"
     a: "A starburst galaxy."
-    why: "Squeezed gas makes stars, and clouds of gas and dust are big enough to hit each other."
+    why: "The collision compresses gas clouds, which collapse into stars far faster than in a calm galaxy, and that burst of star making gives the name."
   - kind: apply
     q: "Gaia finds about 30,000 stars moving on long stretched paths the opposite way to the rest. What does that suggest?"
     a: "They came from a smaller galaxy that the Milky Way swallowed long ago."

@@ -14,7 +14,7 @@ questions:
   - kind: apply
     q: "A moon far from the Sun is found to have a liquid ocean. Where is its heat likely to come from?"
     a: "From inside the moon, not from sunshine."
-    why: "The oceans of Europa, Enceladus and Titan are kept liquid by internal heat."
+    why: "Far from the Sun there is too little sunlight to melt ice, so the heat has to come from within, such as tidal squeezing or the rock’s own warmth."
   - kind: mistake
     q: "Did the Viking landers of 1976 find life on Mars?"
     a: "No. The soil did something odd when fed, but the results did not show life."

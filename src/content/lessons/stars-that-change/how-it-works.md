@@ -16,11 +16,11 @@ questions:
   - kind: recall
     q: "What are the two reasons a star’s light can change?"
     a: "The star itself changes, or something gets in the way."
-    why: "Pulsating stars give a smooth rise and fall, and eclipses give sharp dips."
+    why: "Light changes either because the star’s own output changes, or because something passes in front and blocks part of it, and these make different shapes of curve."
   - kind: apply
     q: "A star’s light goes up and down smoothly with no sharp dips. Is it more likely to be a pulsating star or an eclipsing pair?"
     a: "A pulsating star."
-    why: "A smooth rise and fall means the star itself is swelling and shrinking."
+    why: "A swelling and shrinking star changes its glow gradually, while a passing partner hides the light suddenly, so a smooth change points to pulsation."
   - kind: mistake
     q: "Do all variable stars keep clockwork time?"
     a: "No. The pattern ranges from clockwork to quite unpredictable."

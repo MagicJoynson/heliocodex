@@ -9,11 +9,11 @@ questions:
   - kind: recall
     q: "How long does Delta Cephei take over each breath?"
     a: "5.366 days."
-    why: "Delta Cephei swells and shrinks in a steady cycle, and the time from one peak of brightness to the next is its period, 5.366 days."
+    why: "Delta Cephei swells and shrinks as its outer gas traps and then lets out heat in a steady cycle, which sets the 5.366 days."
   - kind: apply
     q: "A breathing star in a faraway galaxy keeps very good time. What can astronomers use it for?"
     a: "To measure the distance to that galaxy."
-    why: "The breathing kind keep such good time that they work as markers of distance."
+    why: "These stars brighten and fade with a period tied to their true brightness, so the period gives the real brightness, and comparing it with the look gives the distance."
   - kind: mistake
     q: "Is the Sun’s light perfectly steady?"
     a: "No. It changes by about one part in a thousand."

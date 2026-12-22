@@ -12,11 +12,11 @@ questions:
   - kind: recall
     q: "How much water per person does the station’s recovery system save?"
     a: "It cuts the need by 65 per cent, to about a third of a gallon a day."
-    why: "Without recycling each person would need about a gallon."
+    why: "The system catches water from sweat, breath and urine and cleans it for drinking, so much less has to be sent up from the Earth."
   - kind: apply
     q: "A crew member sees a sunrise from the station. About how long until the next one?"
     a: "About 90 minutes."
-    why: "The station goes round the Earth once in about 90 minutes, and each lap brings one sunrise and one sunset."
+    why: "The station crosses from night to day once on every lap of about 90 minutes, so a sunrise comes round that often."
   - kind: mistake
     q: "Is the station floating because it is too far from the Earth to feel gravity?"
     a: "No. At about 6,771 km from the Earth’s centre it is only 6 per cent further than the ground, and gravity is still strong."

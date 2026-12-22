@@ -12,9 +12,9 @@ questions:
     a: "Rigel, which is blue-white."
     why: "Red stars are the coolest and blue the hottest, and the Sun is in between."
   - kind: apply
-    q: "Which tells you more about a star’s temperature, its colour or how bright it looks?"
-    a: "Its colour."
-    why: "Hotter stars shine bluer and cooler ones redder, whereas how bright a star looks also depends on its size and its distance."
+    q: "A red star and a blue star look equally bright in the sky. Which is hotter?"
+    a: "The blue one."
+    why: "Colour follows temperature, with hotter stars bluer and cooler ones redder, so how bright they look does not change the answer."
   - kind: mistake
     q: "Is the North Star the brightest star in the sky?"
     a: "No. It is not in the top forty."

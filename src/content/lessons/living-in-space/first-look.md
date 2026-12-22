@@ -12,7 +12,7 @@ questions:
   - kind: recall
     q: "About how often does the space station go round the Earth?"
     a: "Once every 90 minutes."
-    why: "So the Sun rises and sets 16 times in every 24 hours."
+    why: "To stay up, the station must travel about 28,000 km/h, which takes it round the Earth once in about 90 minutes and gives 16 sunrises a day."
   - kind: apply
     q: "An astronaut drops a pencil inside the station. What happens to it?"
     a: "It floats beside them, since the pencil and the station fall together."

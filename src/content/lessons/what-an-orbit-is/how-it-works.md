@@ -19,7 +19,7 @@ questions:
   - kind: mistake
     q: "Does a satellite need its engine running to stay up?"
     a: "No. Above the air nothing slows it."
-    why: "The Moon has circled for about 4.5 billion years with no engine at all."
+    why: "In space nothing rubs against it, so it keeps its speed and goes on falling round the Earth, as the Moon has for 4.5 billion years."
 ---
 The speed for Newton's cannon can be worked out from two facts.
 

@@ -18,7 +18,7 @@ questions:
   - kind: mistake
     q: "Is the Big Bang like a bomb going off at a point in empty space?"
     a: "No. There was no empty space outside it, and space itself stretched everywhere at once."
-    why: "Space is stretching and carrying the galaxies apart."
+    why: "Every place stretched at once, so there was no centre and no outside for an explosion to start from."
 ---
 About a hundred years ago, astronomers measuring distant galaxies found something nobody expected. Nearly all of them are moving away from us. And the further away a galaxy is, the faster it is going.
 

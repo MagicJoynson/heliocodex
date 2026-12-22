@@ -8,7 +8,7 @@ questions:
   - kind: recall
     q: "What is a telescope’s main job?"
     a: "To catch more light, not to make things bigger."
-    why: "A wide mirror gathers far more light than the few millimetres of an eye and squeezes it all into yours."
+    why: "Faint things send very little light, so the telescope has to collect what it can and bring it to one point."
   - kind: apply
     q: "Hubble is only about 500 km up. Why put a telescope in space at all?"
     a: "To get above the air, which makes stars twinkle and blurs the view."

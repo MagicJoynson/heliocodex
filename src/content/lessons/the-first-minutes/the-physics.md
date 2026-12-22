@@ -8,7 +8,7 @@ questions:
   - kind: recall
     q: "What does the neutron to proton ratio freeze out at?"
     a: "About 1 to 6."
-    why: "That happens at about 1 MeV, when the reactions can no longer keep up."
+    why: "Neutrons are slightly heavier than protons, so cooling favoured protons, and when the reactions could no longer keep up the ratio was left at about 1 to 6."
   - kind: apply
     q: "Suppose deuterium had survived sooner after freeze-out. Would the helium fraction be higher or lower?"
     a: "Higher, since fewer neutrons would have decayed."

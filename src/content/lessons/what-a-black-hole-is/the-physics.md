@@ -18,7 +18,7 @@ questions:
   - kind: mistake
     q: "Is Newton’s escape speed the real source of the Schwarzschild formula?"
     a: "No. It gives the same radius by luck, but it is not where the formula comes from."
-    why: "The formula comes from Schwarzschild’s solution of Einstein’s equations."
+    why: "Newton’s sum treats light as an ordinary thing escaping a pull, while Schwarzschild’s answer comes from Einstein’s equations, where gravity is curved space and time, and the two agree by luck."
 ---
 This level gives the formulas behind the sizes and energies in the level before. The constants are from JPL, and the results are worked out here unless a source is named.
 

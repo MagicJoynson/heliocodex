@@ -16,7 +16,7 @@ questions:
   - kind: apply
     q: "One black hole has ten times the mass of another. How do the radii of their horizons compare?"
     a: "Ten times as large."
-    why: "The radius of the horizon grows in step with the mass."
+    why: "A horizon is where the escape speed reaches the speed of light, and the radius for that grows in direct proportion to the mass, so ten times the mass gives ten times the radius."
   - kind: mistake
     q: "Does time stop at the horizon?"
     a: "No. It only seems to, for someone far away. For the one falling, time carries on as usual."

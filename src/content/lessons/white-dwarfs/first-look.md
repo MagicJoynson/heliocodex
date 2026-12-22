@@ -4,13 +4,13 @@ sources:
   - { label: "NASA Imagine the Universe, White dwarf stars", url: "https://imagine.gsfc.nasa.gov/science/objects/dwarfs2.html" }
 questions:
   - kind: recall
-    q: "What is a white dwarf, and about how big is it?"
-    a: "The bare core of a dead star, about the size of the Earth."
-    why: "A typical one holds about half the Sun’s mass, so it is squeezed very tight."
+    q: "What is a white dwarf?"
+    a: "The bare core of a dead star, left to cool."
+    why: "A dying star puffs off its outer layers, and only the dense core stays behind with no fuel to burn."
   - kind: apply
     q: "A star of 5 Suns reaches the end of its fuel. What does it leave behind?"
     a: "A white dwarf."
-    why: "Any star lighter than about eight Suns ends this way."
+    why: "A star lighter than about eight Suns never gets hot enough in its core to fuse beyond carbon, so it leaves the bare core as a white dwarf."
   - kind: mistake
     q: "Does a white dwarf keep burning fuel to stay hot?"
     a: "No. It has no fuel left and only cools, like a coal taken from a fire."

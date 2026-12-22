@@ -7,7 +7,7 @@ questions:
   - kind: recall
     q: "What does Kepler’s third law say, with the period in years and the distance in au?"
     a: "The period squared equals the average distance cubed."
-    why: "The table agrees to about one part in a thousand, from Mercury out to Neptune."
+    why: "Gravity weakens with the square of the distance and a wider orbit is longer, and together these make the year grow as the distance to the power 1.5."
   - kind: apply
     q: "Astronomers time a moon as it goes round a planet. What can they work out?"
     a: "The planet’s mass."

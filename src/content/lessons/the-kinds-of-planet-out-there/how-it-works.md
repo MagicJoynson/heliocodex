@@ -13,7 +13,7 @@ questions:
   - kind: apply
     q: "A planet found is twice Earth’s width. Can you say it has a surface like the Earth’s?"
     a: "No. A super-Earth can be gas, rock or a mixture of the two."
-    why: "“Super-Earth” only says the planet is bigger than the Earth, and it says nothing about what the planet is made of."
+    why: "Width alone cannot tell rock from gas, since a big rocky world and a small core wrapped in thick gas can be the same width, and the mass is needed too."
   - kind: mistake
     q: "Should the chart’s groups add up to the total of 6,063 planets?"
     a: "No. The groups overlap, so they do not add up to the total."

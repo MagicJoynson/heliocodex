@@ -18,7 +18,7 @@ questions:
   - kind: mistake
     q: "Is a planetary nebula a cloud in which planets form?"
     a: "No. The name is an accident, and it is a shell blown off by a dying star."
-    why: "The bare core, a white dwarf, lights the drifting gas with ultraviolet."
+    why: "The gas was thrown off by a dying star, so it is leftover outer layers drifting away, while planets need the gas and dust disc of a young star."
 ---
 A nebula is a cloud of gas, mostly hydrogen and helium, mixed with fine dust. The word covers two very different things: clouds where stars are forming, and clouds thrown out by stars that are dying.
 

@@ -32,7 +32,7 @@ questions:
   - kind: mistake
     q: "Is the figure of three quarters a count of all stars in the galaxy?"
     a: "No. It is an estimate from counting stars near the Sun and assuming the rest is similar."
-    why: "Near the Sun even the faintest can be found."
+    why: "Red dwarfs are too faint to see far away, so only the nearby ones can be counted and the rest of the galaxy is assumed to match."
 ---
 **The numbers.** Red dwarfs run from about 0.08 to about 0.6 of the Sun's mass. Their surfaces are at roughly 2,400 to 3,900 degrees on the kelvin scale, against 5,800 for the Sun. They give out between about a 14th and about a 3,000th of the Sun's power, and most of it is infrared, which the eye cannot see. Below 0.08 of the Sun's mass the centre never gets hot enough to burn ordinary hydrogen steadily, and the object is a brown dwarf, not a star.
 

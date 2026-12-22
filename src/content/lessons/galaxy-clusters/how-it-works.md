@@ -20,7 +20,7 @@ questions:
   - kind: mistake
     q: "Are the galaxies in a cluster flying apart with the expansion of the universe?"
     a: "No. Inside a cluster gravity has won, so it holds together and does not expand."
-    why: "Superclusters are the looser gatherings that the expansion can pull apart."
+    why: "Gravity inside a cluster is strong enough to bind its galaxies, while the expansion only stretches the space between clusters, where the pull is too weak to hold anything."
 ---
 | What is in a cluster | How it is seen | How much |
 |---|---|---|

@@ -12,7 +12,7 @@ questions:
   - kind: recall
     q: "Why is Earth’s Moon not a planet, although several moons are bigger than Pluto?"
     a: "A moon fails the first test, because it goes round a planet."
-    why: "The test is that the body goes round the Sun."
+    why: "A planet is defined by going round the Sun on its own, and a moon’s main orbit is round a planet, however big it is."
   - kind: apply
     q: "A small asteroid goes round the Sun but is not round. What is it called?"
     a: "A small body."

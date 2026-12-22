@@ -6,13 +6,13 @@ sources:
   - { label: "NASA NSSDC Moon fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
 questions:
   - kind: recall
-    q: "Which two moons are bigger than the planet Mercury?"
-    a: "Ganymede and Titan."
-    why: "Ganymede is 5,262 km across, wider than Mercury."
+    q: "What makes Ganymede and Titan moons even though each is wider than Mercury?"
+    a: "They go round a planet, not the Sun."
+    why: "Ganymede is 5,262 km and Titan about 5,150 km across, but a planet must circle the Sun itself, and these circle Jupiter and Saturn."
   - kind: apply
     q: "You walk round a chair, always facing it. Have you turned round?"
     a: "Yes, once, to face every wall of the room."
-    why: "The Moon does the same: it spins exactly once for each trip round the Earth."
+    why: "Facing the chair all the way means your body must point to each wall in turn, so one full trip round gives one full turn."
   - kind: mistake
     q: "Does the Moon not spin, because we always see the same face?"
     a: "It does spin: exactly once for each trip round the Earth."

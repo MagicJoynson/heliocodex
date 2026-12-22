@@ -14,7 +14,7 @@ questions:
   - kind: apply
     q: "A new measurement shows dark energy getting weaker with time. Which ending does that move away from?"
     a: "The Big Rip, which needs dark energy that grows stronger as space expands."
-    why: "Measurements so far do not call for dark energy of that kind."
+    why: "The Big Rip needs dark energy to keep growing until it tears everything apart, so a push that weakens moves away from that ending."
   - kind: mistake
     q: "Is the Milky Way certain to collide with Andromeda?"
     a: "No. The 2025 sums ran the future many times, and the chance is about even over the next 10 billion years."

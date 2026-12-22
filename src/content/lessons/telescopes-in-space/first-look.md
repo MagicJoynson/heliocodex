@@ -27,7 +27,7 @@ questions:
   - kind: apply
     q: "You want to study X-rays from a distant black hole. Why not use the biggest telescope on a mountain top?"
     a: "The air stops X-rays before they reach the ground, so the telescope has to be in space."
-    why: "The air blocks gamma rays, X-rays, most ultraviolet and most infrared."
+    why: "X-rays are absorbed by atoms in the air high above the ground, so none reach even a mountain top."
   - kind: mistake
     q: "Is Hubble far out in space, close to the stars?"
     a: "No. It is a little under 500 km up, going round the Earth once every 95 minutes."

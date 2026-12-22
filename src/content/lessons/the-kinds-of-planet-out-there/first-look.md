@@ -18,7 +18,7 @@ questions:
   - kind: mistake
     q: "Does the chart show that planets like ours are rare?"
     a: "No. Most of the planets found are close in partly because those are the easiest to catch."
-    why: "Part of the lopsidedness is the way we look."
+    why: "Planets close in are more likely to line up with our view and tug their star harder, so they are found first and look commoner than they are."
 ---
 Every dot here is a real planet going round another star. There are more than 6,000 of them, as NASA's list stood on 11 November 2026. Each is placed by two things that have been measured: how wide it is, and how long it takes to go once round its star. Small planets are at the bottom and giants at the top. Short years are on the left and long ones on the right.
 

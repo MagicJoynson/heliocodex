@@ -11,7 +11,7 @@ questions:
   - kind: recall
     q: "What did Hawking find in 1974?"
     a: "That a black hole should glow very faintly and slowly lose mass."
-    why: "His sum joined gravity with the rules that govern atoms and smaller things."
+    why: "Near a black hole’s edge, quantum rules let pairs of particles appear, and when one escapes while the other falls in, a little energy is drained from the hole."
   - kind: apply
     q: "Space is at 2.7 degrees and a Sun-mass black hole is far colder. Does the black hole gain or lose mass today?"
     a: "It gains, because space is warmer than it."

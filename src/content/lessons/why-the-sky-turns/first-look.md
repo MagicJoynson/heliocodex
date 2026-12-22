@@ -16,7 +16,7 @@ questions:
   - kind: mistake
     q: "Are the stars fixed to a real hollow sphere around the Earth?"
     a: "No. The Earth turns, and the stars are too far off for us to see them move."
-    why: "The celestial sphere is still a handy picture, because the pictures it gives are the same either way."
+    why: "The stars are all so far off that they seem equally distant, so they look as if on a sphere, and a sphere is still a handy way to say where to look."
 ---
 Go out on a clear night, pick a star near a rooftop or a tree, and look again an hour later. It will have moved. All the stars will have moved together, keeping their patterns. The whole sky turns, slowly, all night long.
 

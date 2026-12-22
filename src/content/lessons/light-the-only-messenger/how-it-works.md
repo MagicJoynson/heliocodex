@@ -11,7 +11,7 @@ questions:
   - kind: recall
     q: "What four things can be read from a spectrum?"
     a: "How hot a thing is, what it is made of, how it is moving, and how far away or powerful it is."
-    why: "Spreading a beam of light out by wavelength shows the colour, the lines, the shift of the lines and the brightness separately."
+    why: "Spreading light by wavelength shows which colours are strong or missing, because each atom takes and gives only its own colours and motion or heat changes them."
   - kind: apply
     q: "Two stars are known to be equally powerful, and one looks 100 times fainter. How much further away is it?"
     a: "Ten times further."

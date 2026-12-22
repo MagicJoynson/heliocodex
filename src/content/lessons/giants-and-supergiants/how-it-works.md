@@ -19,7 +19,7 @@ questions:
   - kind: recall
     q: "How long will the Sun stay a red giant?"
     a: "About a billion years."
-    why: "Near the end its centre reaches about 100 million degrees and helium starts to burn."
+    why: "While hydrogen burns in a shell round it, the core shrinks and heats, and the giant stage ends when the core reaches about 100 million degrees and helium ignites."
   - kind: apply
     q: "Rigel is a blue supergiant with a surface about twice as hot as the Sun. Is it small and dim like a blue dwarf?"
     a: "No. It is 74 times as wide and gives out about 120,000 times the Sun’s light."

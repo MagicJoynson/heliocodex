@@ -12,7 +12,7 @@ questions:
   - kind: apply
     q: "A map of the oldest light shows red and blue patches. Do the colours show that some spots are hot and others cold by a large amount?"
     a: "No. The patches differ by only about 1 part in 100,000, and the colours were chosen to make them visible."
-    why: "Microwaves have no colour."
+    why: "A map needs shades to show anything, so differences of 1 part in 100,000 from the average are drawn as colours on a scale stretched to make them visible."
   - kind: mistake
     q: "Does the oldest light come from the place where the Big Bang happened?"
     a: "No. It comes equally from every direction, because the hot gas filled all of space."

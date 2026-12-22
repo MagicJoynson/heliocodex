@@ -15,7 +15,7 @@ questions:
   - kind: apply
     q: "A planet orbits a small, dim red star. Where would its habitable zone lie compared with ours?"
     a: "Much closer in, since a dim star gives little heat."
-    why: "The three TRAPPIST-1 planets in the zone are all more than eight times closer to their star than Mercury is to the Sun."
+    why: "A dim star gives out little heat, so a planet must sit close to it to receive enough warmth for liquid water."
   - kind: mistake
     q: "Is a planet in the habitable zone sure to hold liquid water?"
     a: "No. Mars is inside the zone, and it is a frozen desert because it has almost no air."

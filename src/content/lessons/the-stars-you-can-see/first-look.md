@@ -6,7 +6,7 @@ questions:
   - kind: recall
     q: "How far away is Sirius, the brightest star in the night sky?"
     a: "Under 9 light years."
-    why: "Deneb, another bright star, is at least 1,400 light years away, so the stars you see are at very different distances."
+    why: "Sirius looks brightest because it is one of the nearest stars, with a light output about 25 times the Sun’s, not because it is the most powerful."
   - kind: apply
     q: "Orion’s Belt looks like a neat row of three stars. If you could move across the galaxy, what would happen to the row?"
     a: "It would fall apart."

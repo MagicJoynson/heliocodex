@@ -9,7 +9,7 @@ questions:
   - kind: recall
     q: "Why do transits find mostly close-in planets?"
     a: "A planet near its star crosses it often, so the dips come round quickly and can be checked."
-    why: "Close-in planets also swing their star harder."
+    why: "A close-in planet has a short orbit, so it crosses the star often, and its orbit is also more likely to line up with our view."
   - kind: apply
     q: "A planet is found by dimming and by wobble. What can you work out from putting the two together?"
     a: "Its density, which says whether it is rock or gas."

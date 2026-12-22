@@ -16,7 +16,7 @@ questions:
   - kind: mistake
     q: "Does the pole star mark the same point in the sky for ever?"
     a: "No. The axis wobbles once in about 26,000 years."
-    why: "The ancient Egyptians had Thuban as their pole star, and Polaris has the job now."
+    why: "The Earth’s spin axis slowly turns round in a circle, like a wobbling top, so the point it aims at moves among the stars."
 ---
 **Four minutes a night.** The Earth turns once against the stars in 23 hours and 56 minutes, four minutes less than the day on the clock. So each star rises four minutes earlier every night. That is two hours earlier each month, and after twelve months the stars are back where they started. A constellation that rises at midnight in October rises at ten in the evening in November and at eight in December.
 

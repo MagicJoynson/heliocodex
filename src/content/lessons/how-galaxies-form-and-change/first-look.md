@@ -8,7 +8,7 @@ sources:
 questions:
   - kind: recall
     q: "Half of all stars today had formed by the time the universe was 5 billion years old. What does that say about star making now?"
-    a: "It is far slower than at its peak, about a fourteenth of the peak rate."
+    a: "It is far slower than at its peak, about a ninth of the peak rate."
     why: "If half the stars were made in the first 5 billion years of 13.8, the other half took the remaining 8.8 billion, so the rate must have fallen."
   - kind: apply
     q: "A deep photograph shows a blue, untidy galaxy and a smooth red one, both seen as they were 11 billion years ago. What does that show?"

@@ -18,7 +18,7 @@ questions:
   - kind: apply
     q: "A method that relies on the sound horizon gives 68.5. Which camp is it nearer?"
     a: "The oldest-light camp near 67.4, not the ladder near 73."
-    why: "Methods that lean on the sound horizon give 67 to 69."
+    why: "The sound horizon is a ruler set in the early universe, so methods that use it are tied to the oldest-light picture and give its low value."
   - kind: mistake
     q: "Is the Hubble tension just crowding of Cepheids in distant galaxies?"
     a: "No. Webb measured more than 1,000 Cepheids, found no significant difference, and the gap remains."

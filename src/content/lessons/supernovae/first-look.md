@@ -13,7 +13,7 @@ questions:
   - kind: apply
     q: "A white dwarf is taking gas from a close partner. What happens when it nears 1.4 Suns?"
     a: "The whole star catches light at once and is blown apart."
-    why: "A white dwarf cannot stay calm above that mass, so it ends in one blast."
+    why: "Packed electrons can hold up a white dwarf only to about 1.4 Suns, and beyond that its core heats until the carbon fuses almost at once."
   - kind: mistake
     q: "Does every supernova leave a neutron star or a black hole behind?"
     a: "No. A white dwarf that blows up leaves only a spreading cloud."

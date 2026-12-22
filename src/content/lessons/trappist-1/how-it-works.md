@@ -7,7 +7,7 @@ questions:
   - kind: recall
     q: "What do the in-step years of the planets show?"
     a: "They are locked in a chain of resonances, each tugging its neighbours at regular moments."
-    why: "When planet h goes round twice, g goes round 3 times."
+    why: "Each planet’s year is a simple fraction of its neighbour’s, so they come back to the same arrangement regularly and tug one another at the same points."
   - kind: apply
     q: "Webb finds planet b’s day side at about 230 °C, as expected for bare rock. What does that suggest?"
     a: "That planet b has little or no air to carry heat round to the night side."

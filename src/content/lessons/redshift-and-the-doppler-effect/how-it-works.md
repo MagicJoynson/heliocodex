@@ -29,7 +29,7 @@ questions:
   - kind: apply
     q: "A catalogue lists a galaxy at z = 14 with a speed of 14 times the speed of light. Is it really moving that fast through space?"
     a: "No. Redshift at that size measures the stretching of space, not a speed through it."
-    why: "Reading a large z as faster than light is a mistake, because the waves were stretched as space grew."
+    why: "Light from a very distant galaxy is stretched by the growth of the space it crosses, and a stretch can be very large without anything moving through space that fast."
   - kind: mistake
     q: "Is a z of 2 a stretch of two times, so the waves are twice as long?"
     a: "No. The stretch is 1 plus z, so a z of 2 means every wave is three times as long."

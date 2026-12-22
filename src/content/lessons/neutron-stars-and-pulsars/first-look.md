@@ -10,7 +10,7 @@ questions:
   - kind: recall
     q: "About how big across is a neutron star, and how much does a sugar cube of it weigh?"
     a: "About 20 km across, and a sugar cube would weigh about a billion tonnes."
-    why: "It packs more than the Sun’s mass into a ball the size of a city."
+    why: "Gravity crushes the core until the neutrons touch, packing more than the Sun’s mass into a ball the size of a city."
   - kind: apply
     q: "A radio telescope picks up pulses 1.3 seconds apart, very regular. What kind of object could be making them?"
     a: "A spinning neutron star whose beam sweeps past the Earth."

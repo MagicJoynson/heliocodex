@@ -9,7 +9,7 @@ questions:
   - kind: recall
     q: "How long does sunlight take to reach the Earth?"
     a: "8 minutes 19 seconds."
-    why: "The Sun is about 150 million km away, and light covers that distance in 8 minutes 19 seconds."
+    why: "Light travels about 300,000 km each second, so crossing the 150 million km gap takes about 500 seconds."
   - kind: apply
     q: "Seen from the nearest other star, how would our Sun look?"
     a: "A faint point of light, like any other star."

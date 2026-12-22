@@ -12,7 +12,7 @@ questions:
   - kind: recall
     q: "Which of Saturn’s moons keeps a 2 to 1 rhythm with Dione, and what does the rhythm do for it?"
     a: "Enceladus. The rhythm keeps its orbit slightly oval, and the tides that follow help power its jets."
-    why: "Going round twice for each orbit of Dione stops its orbit settling into a circle."
+    why: "The tug from Dione repeats every second orbit, so it keeps pulling the orbit out of shape rather than letting it settle."
   - kind: apply
     q: "Pluto goes round the Sun twice for every three laps of Neptune, yet their paths cross. Why is there no collision?"
     a: "Their laps are locked in a two-to-three pattern, so Neptune is far from the crossing whenever Pluto arrives."

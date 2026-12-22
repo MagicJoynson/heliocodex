@@ -29,7 +29,7 @@ questions:
   - kind: apply
     q: "Pulses repeat every 1.34 seconds. Why can the source not be as big as an ordinary star?"
     a: "Light crosses only 400,000 km in 1.3 seconds, less than a third of the Sun’s width, so the source must be small."
-    why: "Nothing bigger could flash that fast."
+    why: "Light needs time to cross a source, so a source that flashes in 1.3 seconds cannot be wider than light travels in that time, or its far side would blur the flashes."
   - kind: mistake
     q: "Does a result that overturns what is known deserve to be believed at once?"
     a: "No. It should be checked hard, and these four were checked and held."

@@ -15,7 +15,7 @@ questions:
   - kind: mistake
     q: "Does Leavitt’s rule alone give a Cepheid’s distance in light years?"
     a: "No. It only compares one Cepheid with another, so the distance to a few must be measured another way."
-    why: "Without that first step the rule has no scale."
+    why: "Leavitt’s rule gives only how bright one Cepheid really is compared with another, so some distances must be measured directly, for example by parallax."
 ---
 Most stars look the same night after night. Some do not. They grow brighter, fade, and brighten again, over and over. These are called variable stars.
 

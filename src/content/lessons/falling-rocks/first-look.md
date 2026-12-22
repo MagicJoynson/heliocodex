@@ -6,7 +6,7 @@ questions:
   - kind: recall
     q: "What is the difference between a meteoroid, a meteor and a meteorite?"
     a: "The piece in space, the streak of light, and the piece that lands."
-    why: "A rock is a meteoroid in space, a meteor while it burns in the air and a meteorite once it has landed, so each name goes with a stage."
+    why: "Air friction heats a fast rock until it glows, which makes the meteor streak, and only a piece that survives the burn lands as a meteorite."
   - kind: apply
     q: "You want to see the most meteors on a shower night. When should you look?"
     a: "After midnight."
