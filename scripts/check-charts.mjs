@@ -104,7 +104,7 @@ for (const W of WIDTHS) {
               for (const e of document.elementsFromPoint(x, y)) {
                 if (!svg.contains(e) || e === svg || /^(text|tspan)$/i.test(e.tagName)) continue;
                 const ec = getComputedStyle(e);
-                if (!ec.fill || ec.fill === 'none') continue;
+                if (!ec.fill || ec.fill === 'none' || ec.fill.startsWith('url(')) continue; // a glow or gradient is not a solid colour to compare with
                 const b = e.getBoundingClientRect();
                 if (b.width * b.height < 60 || (b.width > frame.width * 0.98 && b.height > frame.height * 0.98)) continue;
                 const f = rgba(ec.fill);
