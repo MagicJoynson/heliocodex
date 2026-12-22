@@ -32,11 +32,13 @@ questions:
 
 **The three stages of the Saturn V.**
 
-| Stage | Engines | Burned | Mass full | Mass empty | Burn time |
-|---|---|---|---|---|---|
-| First | 5 | Kerosene and liquid oxygen | 2,214 tonnes | 137 tonnes | about 150 seconds |
-| Second | 5 | Liquid hydrogen and liquid oxygen | 470 tonnes | about 40 tonnes | 395 seconds |
-| Third | 1 | Liquid hydrogen and liquid oxygen | 120.5 tonnes | 15.2 tonnes | 165 seconds, then 312 more |
+| Stage | First | Second | Third |
+|---|---|---|---|
+| Engines | 5 | 5 | 1 |
+| Burned | Kerosene and liquid oxygen | Liquid hydrogen and liquid oxygen | Liquid hydrogen and liquid oxygen |
+| Mass full, tonnes | 2,214 | 470 | 120.5 |
+| Mass empty, tonnes | 137 | about 40 | 15.2 |
+| Burn time, seconds | about 150 | 395 | 165, then 312 more |
 
 Add the fuel and oxygen in the three stages and you get about 2,600 tonnes, out of a launch mass that ran from 2,822 to 2,965 tonnes from one flight to another. Worked out here from the table. The third stage burned twice: once to reach orbit round the Earth, and again to set off for the Moon. NASA gives the load it could send to the Moon as 43,500 kg.
 
