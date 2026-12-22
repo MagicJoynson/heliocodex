@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "ATNF Pulsar Catalogue, version 2.9.0 (Manchester, Hobbs, Teoh and Hobbs, Astronomical Journal, 2005), downloaded 13 November 2026", url: "https://www.atnf.csiro.au/research/pulsar/psrcat/" }
   - { label: "Lyne and others, 45 years of rotation of the Crab pulsar (Monthly Notices of the Royal Astronomical Society, 2015)", url: "https://arxiv.org/abs/1410.0886" }
