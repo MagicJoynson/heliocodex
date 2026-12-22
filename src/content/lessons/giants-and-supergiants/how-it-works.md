@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "Schröder and Smith, Distant future of the Sun and Earth revisited (MNRAS, 2008)", url: "https://arxiv.org/abs/0801.4031" }
   - { label: "Ramírez and Allende Prieto, Fundamental parameters and chemical composition of Arcturus (ApJ, 2011)", url: "https://arxiv.org/abs/1109.4425" }
@@ -15,6 +16,11 @@ sources:
   - { label: "ESO, Vigorous atmospheric motions in the red supergiant Antares (eso1726)", url: "https://www.eso.org/public/news/eso1726/" }
   - { label: "Ohnaka and others, High spectral resolution imaging of the dynamical atmosphere of Antares (A&A, 2013)", url: "https://arxiv.org/abs/1304.4800" }
   - { label: "ESO, First close-up picture of a star outside our galaxy", url: "https://www.eso.org/public/news/eso2417/" }
+  - { label: "OpenStax, Astronomy 2e, 22.4: further evolution of stars", url: "https://openstax.org/books/astronomy-2e/pages/22-4-further-evolution-of-stars" }
+  - { label: "Sackmann, Boothroyd and Kraemer, Our Sun III: present and future (ApJ, 1993)", url: "https://doi.org/10.1086/173407" }
+  - { label: "Levesque and others, The effective temperature scale of Galactic red supergiants (ApJ, 2005)", url: "https://arxiv.org/abs/astro-ph/0504337" }
+  - { label: "Sigismondi and others, Monitoring Betelgeuse at its brightest (Astronomer’s Telegram 16001, 2023)", url: "https://www.astronomerstelegram.org/?read=16001" }
+  - { label: "Guinan and others, The fainting of the nearby red supergiant Betelgeuse (Astronomer’s Telegram 13512, 2020)", url: "https://www.astronomerstelegram.org/?read=13512" }
 questions:
   - kind: recall
     q: "How long will the Sun stay a red giant?"
@@ -56,9 +62,9 @@ questions:
 
 **Measuring a star's face.** Every star but the Sun looks like a point, even in most telescopes. On 13 December 1920 Albert Michelson and Francis Pease measured the width of Betelgeuse at Mount Wilson in California, by combining light from two mirrors set about 3 metres apart on the front of the telescope. The modern pictures are made the same way, with whole telescopes tens of metres apart.
 
-**The dimming of Betelgeuse.** It began in October 2019. By the middle of February 2020 the star had dropped out of the ten brightest in the sky, to about the twentieth. By April 2023 it was brighter than usual. Betelgeuse always varies, with one beat of about 400 days and a slower one of about 2,100.
+**The dimming of Betelgeuse.** It began in October 2019. By the middle of February 2020 the star had dropped out of the ten brightest stars in the night sky, to about the twenty-fifth. By April 2023 it was brighter than usual. Betelgeuse always varies, with one beat of about 400 days and a slower one of about 2,100.
 
-**The record.** Sizes this large are hard to pin down, because the distances are uncertain and the stars have no sharp edge. Stars once quoted at over 1,700 times the Sun's width have been revised down. WOH G64 is put at 1,540, give or take 77, by Levesque and colleagues, who asked in 2009 whether it was the largest star known. The European Southern Observatory's announcement gave roughly 2,000. The star has also changed. A study published in Nature Astronomy in 2026 (Muñoz-Sánchez and others, first posted as arXiv 2411.19329 in 2024) found a sudden change in its light and spectrum, and concluded that WOH G64 is a symbiotic binary, a red supergiant with a companion, whose red supergiant has become a yellow hypergiant. The sizes quoted above are for it as a red supergiant, so treat them as the size of a star before a change. Theory suggests that a red supergiant cannot be much bigger than about 1,500 to 1,700 times the Sun without blowing its own outer layers away.
+**The record.** Sizes this large are hard to pin down, because the distances are uncertain and the stars have no sharp edge. Stars once quoted at over 1,700 times the Sun's width have been revised down. WOH G64 is put at 1,540, give or take 77, by Levesque and colleagues, who asked in 2009 whether it was the largest star known. The European Southern Observatory's announcement gave roughly 2,000. The star has also changed. A study published in Nature Astronomy in 2026 (Muñoz-Sánchez and others, first posted as arXiv 2411.19329 in 2024) found a sudden change in its light and spectrum, and concluded that WOH G64 is a symbiotic binary, a red supergiant with a companion, whose red supergiant has become a yellow hypergiant. The sizes quoted above are for it as a red supergiant, so treat them as the size of a star before a change. Theory suggests that a red supergiant cannot be much bigger than about 1,500 times the Sun without blowing its own outer layers away.
 
 <figure class="photo">
   <img src="/img/learn/antares-surface-vlti.jpg" alt="A blurred orange disc with lighter and darker patches, on black." width="1100" height="1100" loading="lazy" />
