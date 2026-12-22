@@ -184,7 +184,7 @@ import { groups } from '../lib/nav';
             <legend>On screen</legend>
             <label><input type="checkbox" id="centre-mark" checked /> Centre mark <small>a faint ring in the middle of the view while you fly, to keep your bearings</small></label>
             <button type="button" class="free-btn" id="hide-ui-btn">Hide the controls <span class="kbd">H</span></button>
-            <button type="button" class="free-btn" id="help-open-2">Keys and help <span class="kbd">?</span></button>
+            <button type="button" class="free-btn" id="help-open-2"><span><span class="fine-only">Keys and help</span><span class="coarse-only">Help</span></span> <span class="kbd">?</span></button>
           </fieldset>
         </div>
       </div>
@@ -195,14 +195,44 @@ import { groups } from '../lib/nav';
     <div class="help" id="help" role="dialog" aria-modal="true" aria-labelledby="help-h" hidden>
       <div class="help-in">
         <button type="button" class="help-x" id="help-x">Close <span class="kbd">Esc</span></button>
-        <h2 id="help-h">Keys and help</h2>
+        <h2 id="help-h"><span class="fine-only">Keys and help</span><span class="coarse-only">Help</span></h2>
         <p class="help-lead fine-only">You steer like a small ship. Drag to look, W A S D to move, scroll to change gear.</p>
-        <p class="help-lead coarse-only">You steer like a small ship. Drag to look, press the pad to move, slide the throttle for speed.</p>
-        <div class="help-grid">
+        <p class="help-lead coarse-only">You steer like a small ship. Drag to look, hold the pad to move, and set your speed with the slider.</p>
+        <!-- a touch screen: what your fingers do comes first, and the keys follow under a quieter heading. Pinching does nothing while you fly, so it is not listed -->
+        <div class="help-grid help-touch">
           <section>
             <h3>Look and move</h3>
             <dl>
-              <div><dt>Look round</dt><dd>drag, or the left and right arrow keys</dd></div>
+              <div><dt>Look round</dt><dd>drag with one finger</dd></div>
+              <div><dt>Move</dt><dd>hold Ahead or Astern on the pad. Let go to stop</dd></div>
+              <div><dt>Speed</dt><dd>tap Speed, then slide from Local up to Warp 5. The warp speeds glide on for a moment when you let go, and any speed eases off near a world</dd></div>
+            </dl>
+          </section>
+          <section>
+            <h3>Places</h3>
+            <dl>
+              <div><dt>Go to a world</dt><dd>tap it, then Fly here. Tap its name and you leave at once</dd></div>
+              <div><dt>Go further</dt><dd>tap The Sun, Planets, Stars, Galaxy or Universe along the top, or search for a place with Go to</dd></div>
+              <div><dt>On the way</dt><dd>Stop here ends the trip where you are. Skip ahead takes you to the end of it</dd></div>
+              <div><dt>Back</dt><dd>the Back button returns you to the last place</dd></div>
+            </dl>
+          </section>
+          <section>
+            <h3>The screen</h3>
+            <dl>
+              <div><dt>The Codex</dt><dd>tap the tab on the right for notes on where you are</dd></div>
+              <div><dt>Time</dt><dd>set the date, and how fast the clock runs</dd></div>
+              <div><dt>Tour</dt><dd>a guided trip, one stop at a time</dd></div>
+              <div><dt>Hide the controls</dt><dd>tap the button with the two sliders, then Hide the controls. Show controls brings them back</dd></div>
+            </dl>
+          </section>
+        </div>
+        <h3 class="help-kh">With a keyboard or a game controller</h3>
+        <div class="help-grid help-keys">
+          <section>
+            <h3>Look and move</h3>
+            <dl>
+              <div><dt>Look round</dt><dd><span class="fine-only">drag, or </span>the left and right arrow keys</dd></div>
               <div><dt>Move</dt><dd>W or the up arrow ahead, S or the down arrow astern, A and D sideways, E up, Q down</dd></div>
               <div><dt>Brake</dt><dd>X stops you at once. Speed always eases off near a world</dd></div>
             </dl>
@@ -210,7 +240,7 @@ import { groups } from '../lib/nav';
           <section>
             <h3>Speed</h3>
             <dl>
-              <div><dt>Change gear</dt><dd>scroll (one gear a notch), the throttle, or . faster and , slower</dd></div>
+              <div><dt>Change gear</dt><dd><span class="fine-only">scroll (one gear a notch), the throttle, or </span>. faster and , slower</dd></div>
               <div><dt>Quicker</dt><dd>hold Shift</dd></div>
               <div><dt>Gears</dt><dd>Local, Quick, Fast, Faster, then Warp 1 to 5. Warp gears coast when you let go</dd></div>
             </dl>
@@ -218,7 +248,7 @@ import { groups } from '../lib/nav';
           <section>
             <h3>Places</h3>
             <dl>
-              <div><dt>Go to a world</dt><dd>click or tap it or its name, or [ and ] for the next planet</dd></div>
+              <div><dt><span class="fine-only">Go to a world</span><span class="coarse-only">Next planet</span></dt><dd><span class="fine-only">click or tap it or its name, or </span><span class="fine-only">[ and ] for the next planet</span><span class="coarse-only">] for the next one out, [ for the one before</span></dd></div>
               <div><dt>Circle a world</dt><dd>Esc eases a trip to a stop. In free flight it stops you, and unless you are close to the ground it then circles the nearest world. F sets you flying free again</dd></div>
               <div><dt>Back</dt><dd>B goes back to the last place</dd></div>
             </dl>
@@ -514,11 +544,13 @@ import { groups } from '../lib/nav';
               // circling: how far from what you are looking at; flying yourself: how high above the ground
               $('r-k').textContent = r.far ? 'Your distance from the Sun' : r.mode === 'free' ? `Height above ${r.target}` : name === 'the Sun' ? 'Distance to the Sun\u2019s surface' : `Distance to ${name}`;
               $('r-v').textContent = fmt(r.mode === 'free' || r.far ? (r.far ? shown(r.alt) : r.alt) : r.dist);
-              $('r-k2').textContent = r.mode === 'free' ? (r.coasting ? `${fmtSpeed(r.speed)}${accel(r.speed)} · coasting, X to stop` : `${fmtSpeed(r.speed)}${accel(r.speed)}`) : football && r.far ? `Sun as a football: ${fmt(shown(r.alt) * (0.22 / (SUN_WIDTH_KM * 1000)))}` : '';
+              $('r-k2').textContent = r.mode === 'free' ? (r.coasting ? `${fmtSpeed(r.speed)}${accel(r.speed)} · coasting${coarse ? '' : ', X to stop'}` : `${fmtSpeed(r.speed)}${accel(r.speed)}`) : football && r.far ? `Sun as a football: ${fmt(shown(r.alt) * (0.22 / (SUN_WIDTH_KM * 1000)))}` : '';
             }
             $('tech').textContent = r.tech;
             {
-              const dl = drawnLine(r), gen = $('gen'), note = r.note ?? '';
+              const dl = drawnLine(r), gen = $('gen'), raw = r.note ?? '';
+              // a note of one sentence reads as a caption, with no full stop; a longer one ends with one
+              const note = raw.includes('. ') && !/[.!?]$/.test(raw) ? `${raw}.` : raw;
               // on a phone a long note shows its first sentence, and the rest is a tap away, so it does not fill the sky
               const cut = narrow.matches ? note.indexOf('. ') : -1;
               const d = dl && (r.far || r.note === undefined) ? dl : cut > 0 ? { head: note.slice(0, cut + 1), full: note.slice(cut + 2), more: true } : null;
@@ -530,7 +562,7 @@ import { groups } from '../lib/nav';
                   const f = document.createElement('span'); f.className = 'dr-full'; f.hidden = true; f.textContent = d.full;
                   b.addEventListener('click', () => { f.hidden = !f.hidden; b.setAttribute('aria-expanded', String(!f.hidden)); });
                   gen.append(b, f);
-                } else gen.textContent = r.note ?? '';
+                } else gen.textContent = note;
                 if ($('hint').classList.contains('show')) placeHint(); // a longer note can reach down to it
               }
             }
@@ -910,6 +942,7 @@ import { groups } from '../lib/nav';
       }
       function tourStart() {
         if (!body.classList.contains('in')) return;
+        $('aim').hidden = true; picked = ''; body.classList.remove('picking'); // a Fly here card left open would sit on top of the tour
         tourEl.hidden = false; body.classList.add('touring'); tourBtn.setAttribute('aria-expanded', 'true');
         tourShow(0); ($('tour-next') as HTMLElement).focus({ preventScroll: true });
       }
@@ -1379,7 +1412,7 @@ import { groups } from '../lib/nav';
       .goto-hit:focus-visible { outline: 2px solid var(--warm); outline-offset: -2px; }
       .goto-none { margin: 8px 0 14px; font: 300 1rem/1.4 var(--serif); color: var(--soft); }
       /* keys and help: a page of its own */
-      .help { position: fixed; z-index: 70; inset: 0; overflow-y: auto; overscroll-behavior: contain; padding: calc(var(--top) + 36px) var(--gut) 48px; background: rgba(5,6,10,.97); }
+      .help { position: fixed; z-index: 70; inset: 0; overflow-y: auto; overscroll-behavior: contain; padding: calc(var(--top) + 36px) var(--gut) 48px; background: #05060a; }
       .help[hidden] { display: none; }
       .help-in { max-width: 62rem; margin: 0 auto; }
       .help-x { position: fixed; z-index: 71; top: var(--top); right: var(--gut); display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; background: var(--glass); border: 1px solid var(--line); border-radius: 999px; font: 400 .9375rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
@@ -1582,6 +1615,16 @@ import { groups } from '../lib/nav';
       @media (max-width: 479px), (max-width: 600px) and (min-height: 501px) { .tour { bottom: calc(var(--bot) + 112px); padding: 12px 14px; } .tour-h { font-size: 1.2rem; } .tour-p { font-size: .9375rem; } .tour-b { flex-wrap: nowrap; } .tour-b button { flex: 1 1 auto; padding: 14px 8px; letter-spacing: .06em; } }
       .coarse-only { display: none; }
       @media (pointer: coarse) { .coarse-only { display: inline; } .fine-only { display: none; } }
+      .help-touch, .help-kh { display: none; }
+      @media (pointer: coarse) {
+        .help-touch { display: grid; }
+        .help .help-kh { display: block; margin: 40px 0 6px; padding-top: 18px; border-top: 1px solid var(--line); }
+        /* the keys, quieter: one plain list, without its own headings */
+        .help-keys { row-gap: 0; }
+        .help-keys h3 { display: none; }
+        .help-keys dt, .help-keys dd { font-size: .9375rem; color: var(--soft); }
+        .help-keys dl div { padding: 6px 0; }
+      }
 
       /* the touch pad, only while flying yourself */
       .pad { position: fixed; z-index: 12; right: var(--gut); bottom: calc(var(--bot) + 150px); width: 72px; height: 150px; border: 1px solid var(--line); border-radius: 36px; background: rgba(9,9,11,.86); display: none; flex-direction: column; align-items: center; justify-content: space-between; padding: 20px 0; touch-action: none; user-select: none; -webkit-user-select: none; }
@@ -1844,11 +1887,16 @@ import { groups } from '../lib/nav';
         body.tripping .scrim-b { height: calc(var(--bot) + 190px); }
 
         .sheet { position: fixed; left: auto; right: var(--gr); bottom: var(--above); width: min(24rem, calc(100vw - var(--gl) - var(--gr))); max-height: calc(100dvh - var(--bar) - var(--above) - 8px); }
-        .aim { bottom: var(--above); margin: 0 var(--tab) 0 var(--gl); }
+        /* a world you tapped: its name and Fly here on one line, in the room the readout, the speed and the pad leave while it is up */
+        .aim { bottom: var(--above); margin: 0 var(--tab) 0 var(--gl); display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 16px; padding: 10px 12px 10px 16px; }
+        .aim[hidden] { display: none; }
+        .aim .aim-go { grid-column: 2; grid-row: 1 / span 2; width: auto; min-height: 44px; margin: 0; padding: 0 26px; }
+        body.picking :is(.readout, .gears, .pad, .gen) { visibility: hidden; }
         /* the first-visit card: its three lines in a row, and nothing else down there until it is gone */
         .coach { left: var(--gl); right: var(--tab); bottom: var(--above); width: auto; max-width: none; transform: none; flex-flow: row wrap; gap: 6px 16px; padding: 10px 14px; }
         .coach p { font-size: .9375rem; }
         .coach button { min-height: 44px; margin-left: auto; padding: 0 6px; }
+        @media (min-width: 800px) { .coach { flex-wrap: nowrap; gap: 12px; padding: 8px 12px; } .coach p { gap: 7px; } .coach button { letter-spacing: .06em; white-space: nowrap; } }
         body.coaching .hud, body.coaching .pad { opacity: 0; visibility: hidden; }
         /* the tour: its words need the height, so the ribbon, the place line and the note wait */
         body.touring .scale, body.touring .crumbs, body.touring .back-chip, body.touring .gen { visibility: hidden; }
