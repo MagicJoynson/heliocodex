@@ -115,6 +115,8 @@ body:has(.reading-head.with-pic) { overflow-x: clip; }
 .prose svg.chart { display: block; width: 100%; height: auto; font-family: var(--r-serif); font-weight: 400; }
 .prose svg.chart > rect:first-child { fill: transparent; }
 .prose figure:has(svg.chart) { background: #0e0e10; border: 1px solid var(--rule); border-radius: 4px; padding: 1rem 1rem .9rem; }
+/* a drawing never grows wider than the column the other drawings sit in: its lettering stays the same size, so a huge one reads as empty */
+.prose figure:has(svg.chart) { max-width: 46rem; }
 /* numbered keys: a drawing's words become numbers on a phone, with the words in a list under it */
 .prose svg.chart .km { display: none; }
 /* a drawing can carry a second layout for a phone: sv-wd is drawn on wide screens, sv-ph under 560px wide (the script in ChartFit.astro sets .phone) */
