@@ -12,6 +12,7 @@ sources:
   - { label: "NASA Imagine the Universe, White dwarfs", url: "https://imagine.gsfc.nasa.gov/science/objects/dwarfs2.html" }
   - { label: "Chandra X-ray Observatory, Chandra Fact Sheet - the Man Behind the Name", url: "https://chandra.harvard.edu/press/fact5-2.html" }
   - { label: "Valcin and others, Inferring the age of the Universe with globular clusters (2020): oldest clusters 13.3 billion years", url: "https://arxiv.org/abs/2007.06594" }
+  - { label: "OpenStax, Astronomy 2e, 21.2 The H–R diagram and the study of stellar evolution (fusion begins at about 12 million K)", url: "https://openstax.org/books/astronomy-2e/pages/21-2-the-h-r-diagram-and-the-study-of-stellar-evolution" }
   - { label: "OpenStax, Astronomy 2e, From the main sequence to red giants", url: "https://openstax.org/books/astronomy-2e/pages/22-1-evolution-from-the-main-sequence-to-red-giants" }
   - { label: "OpenStax, Astronomy 2e, Further evolution of stars (a Sun-mass red giant reaches 165 times the Sun's diameter)", url: "https://openstax.org/books/astronomy-2e/pages/22-4-further-evolution-of-stars" }
   - { label: "NASA, Supernova explosion animation", url: "https://science.nasa.gov/asset/hubble/supernova-explosion-animation/" }
