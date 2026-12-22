@@ -1871,7 +1871,7 @@ import { groups } from '../lib/nav';
         .scrim { display: block; }
         body.arrived .scrim { opacity: 1; }
         body.ui-hidden .scrim, body.margin-open .scrim { opacity: 0; }
-        .scrim-t { top: 0; height: calc(var(--row) + 24px); background: linear-gradient(to bottom, rgba(7,8,13,.9) 0, rgba(7,8,13,.62) 62%, rgba(7,8,13,0) 100%); }
+        .scrim-t { top: 0; height: calc(var(--row) + 32px); background: linear-gradient(to bottom, rgba(7,8,13,.9) 0, rgba(7,8,13,.69) calc(var(--row) - 10px), rgba(7,8,13,.38) calc(var(--row) + 6px), rgba(7,8,13,.12) calc(var(--row) + 21px), rgba(7,8,13,0) 100%); } /* even behind the names of the scale strip, then quickly gone */
         /* and a little more on the left, where the words are, so a bright star behind them does not get in the way */
         .scrim::before { content: ''; position: absolute; left: 0; width: 46vw; }
         .scrim-t::before { top: 0; height: calc(var(--row) + 100px); background: radial-gradient(ellipse farthest-side at 0 50%, rgba(7,8,13,.5) 45%, rgba(7,8,13,0) 100%); }
