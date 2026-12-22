@@ -1,5 +1,6 @@
 ---
 sources:
+  - { label: "Reid and others, Trigonometric parallaxes of high-mass star forming regions: our view of the Milky Way (The Astrophysical Journal, 2019), Table 2", url: "https://arxiv.org/abs/1910.03357" }
   - { label: "NASA, Galaxies", url: "https://science.nasa.gov/universe/galaxies/" }
   - { label: "ESA, Gaia factsheet", url: "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Gaia_factsheet" }
   - { label: "Nobel Prize in Physics 2020: black holes and the centre of our galaxy", url: "https://www.nobelprize.org/prizes/physics/2020/summary/" }
@@ -36,8 +37,8 @@ Working out the shape of the Milky Way is like mapping a forest from one spot in
 The disc is a hundred times wider than it is thick, the same proportions as a CD.
 
 <figure class="photo">
-  <img src="/img/learn/charts/milky-way-from-above.svg" alt="A round disc seen from above with a short bar across its middle. The Sun sits a little below and left of the centre. Labels give the bar as about 30,000 light years long, the Sun 27,000 light years from the centre, and the disc about 100,000 light years across." width="800" height="740" loading="lazy" />
-  <figcaption><b>A diagram, drawn to scale.</b> The Milky Way from above, as astronomers piece it together from measurements. It is not a photograph, because nothing we have made has left the galaxy. Only the distances are drawn to scale: the bar’s length is uncertain, and the directions are only for the picture.</figcaption>
+  <img src="/img/learn/charts/milky-way-from-above.svg" alt="A drawing of the Milky Way seen from above, as a round disc with a short bar across its middle. Six curved spiral arms are drawn in the lower left of the disc, named Norma, Scutum-Centaurus, Sagittarius-Carina, Local, Perseus and Outer. The Sun sits at the bottom, 27,000 light years from the centre. Labels give the bar as about 30,000 light years long and the disc as about 100,000 light years across." width="800" height="700" loading="lazy" />
+  <figcaption><b>A drawing, not a photograph.</b> Nothing we have made has left the galaxy, so nobody has seen it from above. The arms are drawn from the curves that Reid and others fitted in 2019 to the measured distances of young massive stars, and are shown only where those stars have been measured, which is the part of the disc near the Sun. The rest of the disc is not mapped this way. The distances are to scale. The angle of the bar is only for the picture.</figcaption>
 </figure>
 
 **How many stars.** Stars cannot be counted one by one, so the number comes from the galaxy's mass and the mix of stars seen nearby. Estimates run from 100 billion to 400 billion. The whole galaxy, dark matter included, has a mass of roughly a trillion Suns. That figure is uncertain by a factor of two.

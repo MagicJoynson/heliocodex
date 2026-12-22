@@ -34,8 +34,8 @@ The cosmic web is the largest pattern there is. This level goes up through its p
 A cluster is more than its galaxies. It also holds a great deal of gas at tens of millions of degrees, and a large amount of dark matter.
 
 <figure class="photo">
-  <img src="/img/learn/charts/cosmic-web-sizes.svg" alt="Four horizontal bars on a scale where each step is ten times the last. The Coma Cluster, about 20 million light years. A wall, about 20 million deep. The Coma Wall, about 500 million long. Laniakea, about 520 million across." width="800" height="554" loading="lazy" />
-  <figcaption><b>A chart.</b> How big the parts are, in millions of light years, from the table above. Each step along the bottom is ten times the one before. The Coma Cluster is more than 20 million light years across; the other figures are about.</figcaption>
+  <img src="/img/learn/charts/cosmic-web-sizes.svg" alt="Four dots on a scale where each mark is ten times the last. The Coma Cluster, about 20 million light years. A wall, about 20 million deep. The Coma Wall, about 500 million long. Laniakea, about 520 million across." width="800" height="594" loading="lazy" />
+  <figcaption><b>A chart.</b> How big the parts are, one dot for each, in millions of light years, from the table above. Each step along the bottom is ten times the one before. The Coma Cluster is more than 20 million light years across; the other figures are about.</figcaption>
 </figure>
 
 **How the web formed.** Gravity pulls matter towards wherever there is already more of it. Over time that draws larger and larger things together, leaving voids between, with clusters and walls where the concentrations cross. The oldest light in the universe shows how even things were to start with: the warm and cool patches differ by about one part in 100,000. Everything in the web grew from those faint differences.
