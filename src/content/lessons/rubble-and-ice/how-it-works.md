@@ -10,6 +10,19 @@ sources:
   - { label: "NASA, Ceres", url: "https://science.nasa.gov/dwarf-planets/ceres/facts/" }
   - { label: "NASA, OSIRIS-REx", url: "https://science.nasa.gov/mission/osiris-rex/" }
 lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "Why did no planet form in the asteroid belt?"
+    a: "Jupiter’s pull kept stirring the pieces up so that they smashed when they met."
+    why: "Close to the heaviest planet by far, pieces could not stick together."
+  - kind: apply
+    q: "You find a dark, rocky body with a tail, on a comet-like orbit. Could it be an old comet?"
+    a: "Yes. Some asteroids on comet-like orbits are probably comets that have run out of ice."
+    why: "The line between asteroids and comets is not sharp, and a few belt bodies have grown tails."
+  - kind: mistake
+    q: "Is the asteroid belt a planet that blew up?"
+    a: "No. There was never enough material."
+    why: "All of it together would make a body far smaller than the Moon."
 ---
 **Why there are two kinds.** The young Sun was surrounded by a disc of gas and dust. Close in it was too warm for water to freeze, so only rock and metal could clump together. Further out, beyond what is called the frost line, ice could form as well. That one difference still shows: rocky bodies inside, icy bodies outside.
 

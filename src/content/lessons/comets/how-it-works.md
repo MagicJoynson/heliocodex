@@ -7,6 +7,19 @@ sources:
   - { label: "ESA, Rosetta fuels debate on origin of Earth's oceans", url: "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/Rosetta_fuels_debate_on_origin_of_Earth_s_oceans" }
   - { label: "NASA, ESA and NASA solar observatory discovers its 5,000th comet", url: "https://science.nasa.gov/science-research/heliophysics/esa-nasa-solar-observatory-discovers-its-5000th-comet/" }
 lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "Where do short-period comets come from?"
+    a: "The region of the Kuiper Belt, beyond Neptune."
+    why: "They return in less than 200 years and lie mostly close to the plane of the planets."
+  - kind: apply
+    q: "A comet arrives from straight above the plane of the planets, with a period of millions of years. Which family is it?"
+    a: "A long-period comet, from the Oort Cloud."
+    why: "Long-period comets arrive from any direction, which is the main evidence for the cloud."
+  - kind: mistake
+    q: "Is a comet a kind of shooting star?"
+    a: "No. They are linked but not the same."
+    why: "Shooting stars are specks of dust, and a good deal of that dust was shed by comets."
 ---
 **The parts of a comet.**
 

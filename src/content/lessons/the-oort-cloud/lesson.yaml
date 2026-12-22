@@ -4,6 +4,14 @@ order: 4
 summary: "Far beyond the planets, a vast round shell of icy bodies is thought to surround the Sun. Nobody has seen it. Comets are the evidence."
 scene: "The view pulls back until the planets' orbits shrink to a dot, and a faint round shell appears all around them. The shell is a model: nothing in it has ever been seen."
 view: { target: oort-cloud }
+guess:
+  question: "How long does light from the Sun take to reach the outer edge of the Oort cloud, at most?"
+  options:
+    - { label: "About a day" }
+    - { label: "About a month" }
+    - { label: "Perhaps a year and a half" }
+  answer: 2
+  reveal: "Perhaps a year and a half. At 100,000 times the Earth’s distance, the edge is about 1.6 light years away."
 terms: [oort-cloud, comet, kuiper-belt, astronomical-unit, light-year, planetesimal, heliopause, orbit]
 needs: [comets]
 next: [how-big-is-space]

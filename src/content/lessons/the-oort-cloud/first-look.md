@@ -1,6 +1,19 @@
 ---
 sources:
   - { label: "NASA, Oort Cloud facts", url: "https://science.nasa.gov/solar-system/oort-cloud/facts/" }
+questions:
+  - kind: recall
+    q: "Why do astronomers think the Oort cloud is a round shell and not a flat ring?"
+    a: "Long-period comets arrive from every direction, above and below the planets as well as level with them."
+    why: "A flat ring could only send comets along the plane of the planets."
+  - kind: apply
+    q: "A new comet drops in from far above the plane of the planets and will not return for 700,000 years. Where did it likely start?"
+    a: "In the Oort cloud."
+    why: "Long-period comets with orbits tilted at any angle are the evidence for the cloud."
+  - kind: mistake
+    q: "Has anyone seen the Oort cloud?"
+    a: "No. It is known only from the comets that fall out of it."
+    why: "Each lump is small, dark and much too far away for any telescope, so the shell in pictures is a model."
 ---
 Every so often a comet turns up that nobody was expecting. It falls in from the dark, swings once round the Sun and heads back out, not to return for hundreds of thousands of years.
 

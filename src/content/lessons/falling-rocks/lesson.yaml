@@ -4,6 +4,14 @@ order: 3
 summary: "A shooting star is a grain of dust burning up. Bigger pieces reach the ground, and once in a long while one is big enough to change the world."
 scene: "The Earth crossing the trail of dust left along a comet's orbit, with the meteors of a shower all seeming to come from one point in the sky."
 view: { target: earth, distanceKm: 60000, highlight: [meteor-shower] }
+guess:
+  question: "How high up is a meteor that seems to come down just behind the next hill?"
+  options:
+    - { label: "About 1 km" }
+    - { label: "About 80 to 100 km" }
+    - { label: "About 10,000 km" }
+  answer: 1
+  reveal: "About 80 to 100 km. It looks close only because it is so bright."
 terms: [meteoroid, meteor, meteorite, meteor-shower, impact-crater, near-earth-object, asteroid, comet]
 needs: [rubble-and-ice]
 next: [things-that-hit-the-earth]

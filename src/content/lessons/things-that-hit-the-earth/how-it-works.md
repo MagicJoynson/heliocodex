@@ -10,6 +10,19 @@ sources:
   - { label: "ESA, Hera", url: "https://www.esa.int/Space_Safety/Hera/Hera_mission_overview" }
   - { label: "NASA/JPL, Small-Body Database (counts on 11 November 2026)", url: "https://ssd.jpl.nasa.gov/tools/sbdb_query.html" }
 lastChecked: 2026-11-11
+questions:
+  - kind: recall
+    q: "About how often does a 140-metre object arrive, on NASA’s rough figures?"
+    a: "About once every 20,000 years."
+    why: "It digs a crater 1 to 2 km wide."
+  - kind: apply
+    q: "A 1-kilometre object hits. About how wide a crater does it dig?"
+    a: "About 10 km wide."
+    why: "That is the table’s figure, and such an object arrives about once in 700,000 years."
+  - kind: mistake
+    q: "Can you see the Chicxulub crater as a big bowl on the ground?"
+    a: "No. It is buried, and shows only as a shallow curved trough 3 to 5 metres deep."
+    why: "The crater is about 180 km wide, buried under later limestone, and its centre is just off the coast."
 ---
 **How often, and how bad.** These are NASA's rough figures. They are averages over a very long time, not a timetable.
 

@@ -8,6 +8,19 @@ sources:
   - { label: "NASA, Apophis", url: "https://science.nasa.gov/solar-system/asteroids/apophis/" }
   - { label: "NASA, Perseids", url: "https://science.nasa.gov/solar-system/meteors-meteorites/perseids/" }
 lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "How much material is estimated to fall on the Earth every day?"
+    a: "About 44 tonnes, nearly all of it as dust."
+    why: "Most of it is far too small to reach the ground as a stone."
+  - kind: apply
+    q: "Why do the streaks of a shower all seem to spread out from one point in the sky?"
+    a: "The grains are travelling side by side."
+    why: "Straight railway lines seem to meet in the distance for the same reason."
+  - kind: mistake
+    q: "Are meteors and comets the same thing?"
+    a: "No. A meteor is over in a second, and a comet hangs in the sky for weeks."
+    why: "A comet is far away and hardly seems to move, while a meteor is a grain of dust about 100 km up."
 ---
 **Speed is the reason.** Anything arriving from space meets the Earth at between 11 and 72 km a second, tens of times faster than a rifle bullet. At that speed the air cannot get out of the way. It is squashed in front of the object and heated to thousands of degrees, and the object's surface boils off. Most meteors shine between about 100 and 70 km up and never get lower.
 

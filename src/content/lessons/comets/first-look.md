@@ -5,6 +5,19 @@ sources:
   - { label: "NASA, Halley's Comet", url: "https://science.nasa.gov/solar-system/comets/1p-halley/" }
   - { label: "ESA, Ulysses feels the brush of a comet's tail", url: "https://www.esa.int/Newsroom/Press_Releases/Ulysses_feels_the_brush_of_a_comet_s_tail" }
   - { label: "ESA Giotto, About comets", url: "https://sci.esa.int/web/giotto/-/2396-about-comets" }
+questions:
+  - kind: recall
+    q: "Which way does a comet’s tail always point?"
+    a: "Away from the Sun."
+    why: "Sunlight and the solar wind sweep the gas and dust back, whichever way the comet is going."
+  - kind: apply
+    q: "A comet is heading away from the Sun on its way home. Which way does its tail point?"
+    a: "Ahead of it, still away from the Sun."
+    why: "The tail shows where the Sun is, not where the comet is going."
+  - kind: mistake
+    q: "Does a comet streak across the sky in a second?"
+    a: "No. That is a meteor. A comet seems to hang still, moving a little from night to night."
+    why: "A meteor is a grain of dust burning up in the air, while a comet is millions of kilometres away."
 ---
 A comet is a dirty snowball a few kilometres across, about the size of a town.
 

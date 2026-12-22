@@ -2,6 +2,19 @@
 sources:
   - { label: "NASA, Meteors and meteorites", url: "https://science.nasa.gov/solar-system/meteors-meteorites/" }
   - { label: "NASA, Perseids", url: "https://science.nasa.gov/solar-system/meteors-meteorites/perseids/" }
+questions:
+  - kind: recall
+    q: "What is the difference between a meteoroid, a meteor and a meteorite?"
+    a: "The piece in space, the streak of light, and the piece that lands."
+    why: "The three words are easy to mix up but name the rock, the glow and the find."
+  - kind: apply
+    q: "You want to see the most meteors on a shower night. When should you look?"
+    a: "After midnight."
+    why: "After midnight your side of the Earth faces forwards into the dust, like the front windscreen of a car in rain."
+  - kind: mistake
+    q: "Do meteorites land red hot?"
+    a: "No. They are usually no more than warm."
+    why: "Only the outside melts, for a few seconds, and the stone then spends minutes falling through cold air."
 ---
 A shooting star is not a star. It is a tiny piece of rock or dust, often no bigger than a grain of sand, hitting the Earth's air at enormous speed.
 

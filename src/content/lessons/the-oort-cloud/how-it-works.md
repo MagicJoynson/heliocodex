@@ -3,6 +3,19 @@ sources:
   - { label: "NASA, Oort Cloud facts", url: "https://science.nasa.gov/solar-system/oort-cloud/facts/" }
   - { label: "NASA, Oort Cloud", url: "https://science.nasa.gov/solar-system/oort-cloud/" }
 lastChecked: 2026-11-10
+questions:
+  - kind: recall
+    q: "How did the Oort cloud’s bodies get there, on the leading idea?"
+    a: "Planets, Jupiter most of all, scattered leftover lumps in every direction."
+    why: "They did not form where they are now but were flung out about 4.6 billion years ago."
+  - kind: apply
+    q: "Light from the Sun takes about 8 minutes to reach the Earth. Would it reach the inner edge of the cloud in minutes, days or years?"
+    a: "Days, 10 to 28 days."
+    why: "The inner edge is 2,000 to 5,000 times the Earth’s distance from the Sun."
+  - kind: mistake
+    q: "If the cloud holds hundreds of billions of bodies, is it crowded?"
+    a: "No. They are still very far apart."
+    why: "Spread through so much space, the bodies are very far from one another."
 ---
 The Oort cloud is an idea that fits the evidence, not a place anyone has photographed. Everything below is worked out from the comets that arrive from it and from calculations of how the young Solar System behaved. The figures are wide ranges because that is honestly how well they are known.
 

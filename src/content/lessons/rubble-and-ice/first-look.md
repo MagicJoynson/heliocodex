@@ -7,6 +7,19 @@ sources:
   - { label: "NASA/JPL, Ceres: keeping well-guarded secrets for 215 years", url: "https://www.jpl.nasa.gov/news/ceres-keeping-well-guarded-secrets-for-215-years/" }
   - { label: "NASA/JPL, Small-Body Database Query API (asteroid counts)", url: "https://ssd-api.jpl.nasa.gov/sbdb_query.api?fields=spkid&sb-kind=a&limit=1" }
   - { label: "NASA, OSIRIS-REx", url: "https://science.nasa.gov/mission/osiris-rex/" }
+questions:
+  - kind: recall
+    q: "Which body is the biggest thing in the asteroid belt?"
+    a: "Ceres, 940 km across."
+    why: "Only a few hundred asteroids are more than 100 km wide, and most are the size of a hill or a house."
+  - kind: apply
+    q: "A spacecraft is sent through the asteroid belt. Does it need to dodge tumbling rocks?"
+    a: "No. It is very unlikely to come near any."
+    why: "The belt is nearly empty, with each asteroid on average about a million kilometres from its nearest neighbour."
+  - kind: mistake
+    q: "Is the asteroid belt crowded, as it looks in films?"
+    a: "No. It is a ring of space so huge that it is nearly empty."
+    why: "Standing on one asteroid you would not see another with your eyes."
 ---
 The Sun has eight planets. It also has millions of smaller things going round it.
 
