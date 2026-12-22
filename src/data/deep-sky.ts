@@ -177,14 +177,14 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'What you are looking at',
         paras: [
-          'The Hubble mosaic is put together from 520 exposures and holds over a billion pixels. In the colours chosen for it, orange is hydrogen, green is oxygen, and red is sulfur together with infrared light.',
+          'The Hubble mosaic is put together from 520 exposures and holds over a billion pixels. In the colours chosen for it, orange is hydrogen, green is oxygen, and red is sulphur together with infrared light.',
         ],
       },
       {
         title: 'What the Trapezium is doing',
         paras: [
           'Ultraviolet light from the four Trapezium stars is carving a hollow out of the nebula. NASA says it is also holding back the growth of hundreds of smaller stars nearby.',
-          'Hubble’s close-up of the cluster shows that its stars were all born together. In one place a dark disc of material is seen edge on and hides the young star inside it, though light escaping above and below the disc shows the star is there. NASA points out that our own Solar System probably formed from a disc like this one, 4.5 billion years ago.',
+          'NASA says the stars of the Trapezium were all born together. In one of Hubble’s close-ups a dark disc of material is seen edge on and hides the young star inside it, though light escaping above and below the disc shows the star is there. Our own Solar System probably formed from a disc like this one, about 4.6 billion years ago.',
         ],
       },
       {
@@ -193,9 +193,6 @@ export const DEEP_SKY: DeepSky[] = [
           'Its apparent magnitude is 4.0, so it can be seen without a telescope from a dark site. NASA says January is the best month to look for it.',
         ],
       },
-    ],
-    unknown: [
-      'Its distance is quoted two ways. The 2017 radio measurement gives about 1,265 light years, which is the basis for the figure at the top of this page. NASA’s Hubble page still says 1,500.',
     ],
     photo: {
       src: '/img/learn/orion-nebula-hubble.jpg', width: 1100, height: 1100,
