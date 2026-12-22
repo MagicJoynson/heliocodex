@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA Space Place, what causes the seasons", url: "https://spaceplace.nasa.gov/seasons/en/" }
   - { label: "NASA NSSDC Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }

@@ -1,6 +1,12 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, Sun facts", url: "https://science.nasa.gov/sun/facts/" }
+  - { label: "NASA NSSDC Sun fact sheet (power, mass loss)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
+  - { label: "NASA NSSDC Earth fact sheet (sunlight at the Earth, radius)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
+  - { label: "NASA image library, SDO Observes Largest Sunspot of the Solar Cycle (18 to 23 October 2014)", url: "https://images.nasa.gov/details/GSFC_20171208_Archive_e000923" }
+  - { label: "NASA image library, SDO Sees Giant Filament on the Sun (10 February 2015)", url: "https://images.nasa.gov/details/GSFC_20171208_Archive_e000790" }
+  - { label: "DieselNet, report on the Energy Institute Statistical Review of World Energy 2025 (wind 9.04 EJ = 1.5% of world energy, so about 600 EJ in 2024)", url: "https://dieselnet.com/news/2025/06energyreview.php" }
 questions:
   - kind: recall
     q: "About how long would a Sun made of burning coal have lasted?"
@@ -28,7 +34,7 @@ A little goes a long way. Every second the Sun gets about four million tonnes li
 
 <figure class="photo">
   <img src="/img/learn/sun-filament-sdo.jpg" alt="The Sun as a mottled red and orange ball with bright patches and a long dark line across its lower half." width="1100" height="973" loading="lazy" />
-  <figcaption><b>A photograph, with chosen colours.</b> The Sun on 10 February 2015 in extreme ultraviolet light, which the eye cannot see, so the red was chosen for it. Every bit of the energy that keeps this going was made in the centre. Credit: NASA/SDO.</figcaption>
+  <figcaption><b>A photograph, with chosen colours.</b> The Sun on 10 February 2015 in a wavelength the eye cannot see, so the red was chosen for it. Every bit of the energy that keeps this going was made in the centre. Credit: NASA/SDO.</figcaption>
 </figure>
 
 It has been doing this for 4.6 billion years. It is so big that it has hardly noticed.
@@ -47,7 +53,7 @@ It has been doing this for 4.6 billion years. It is so big that it has hardly no
 
 **How much reaches us.** The Sun shines in every direction, and the Earth is a small target a long way off. We catch less than one part in two thousand million of its light. Even so, the sunlight that falls on the Earth in a single hour is about as much energy as all the people in the world use in a year.
 
-**How long will it last?** The Sun has enough hydrogen in its centre for about another five billion years. It is roughly half-way through.
+**How long will it last?** NASA says the Sun will last another 5 billion years or so, and is a little less than halfway through its life.
 
 **Common mistakes.**
 

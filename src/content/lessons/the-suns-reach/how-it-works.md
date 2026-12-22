@@ -14,6 +14,7 @@ sources:
   - { label: "NASA JPL, Voyager 2 Proves Solar System Is Squashed", url: "https://www.jpl.nasa.gov/news/voyager-2-proves-solar-system-is-squashed/" }
   - { label: "NASA, Voyager Interstellar Mission", url: "https://science.nasa.gov/mission/voyager/interstellar-mission" }
   - { label: "NASA, NASA Renames Solar Probe Mission to Honor Pioneering Physicist Eugene Parker", url: "https://www.nasa.gov/feature/goddard/2017/nasa-renames-solar-probe-mission-to-honor-pioneering-physicist-eugene-parker" }
+  - { label: "NOAA Space Weather Prediction Center, Solar wind", url: "https://www.swpc.noaa.gov/phenomena/solar-wind" }
 questions:
   - kind: recall
     q: "What does it mean that Voyager 1 crossed the heliopause in 2012?"
@@ -32,7 +33,7 @@ questions:
 
 | The solar wind | |
 |---|---|
-| Speed | About 400 km a second, with faster streams of 700 or more |
+| Speed | About 400 km a second in the slow wind, and 500 to 800 in the fast streams |
 | Time to reach the Earth | Two to four days |
 | How thin | A few particles in each cubic centimetre by the time it gets here: far emptier than the best vacuum made in a laboratory |
 | What the Sun loses to it | More than a million tonnes every second |

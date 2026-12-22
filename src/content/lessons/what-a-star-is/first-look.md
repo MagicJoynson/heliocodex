@@ -1,10 +1,18 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, Stars", url: "https://science.nasa.gov/universe/stars/" }
   - { label: "NASA, Sun facts", url: "https://science.nasa.gov/sun/facts/" }
   - { label: "NASA, Types of stars", url: "https://science.nasa.gov/universe/stars/types/" }
   - { label: "NASA NSSDC Sun fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
+  - { label: "NASA, Multiple star systems", url: "https://science.nasa.gov/universe/stars/multiple-star-systems/" }
   - { label: "ESA, Gaia factsheet", url: "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Gaia_factsheet" }
+  - { label: "NOIRLab, Sharpest image ever of the most massive known star (R136a1, 170 to 230 Suns)", url: "https://www.noirlab.edu/public/news/noirlab2220/" }
+  - { label: "Brands and others, The R136 star cluster dissected with HST/STIS III (2022): initial mass of R136a1 at least 250 Suns", url: "https://arxiv.org/abs/2202.11080" }
+  - { label: "Raghavan and others, A Survey of Stellar Families: Multiplicity of Solar-Type Stars (2010): 44% have companions", url: "https://arxiv.org/abs/1007.0414" }
+  - { label: "OpenStax, Astronomy 2e, The H-R diagram (Ross 614B: a twelfth of the Sun's mass, a tenth of its diameter)", url: "https://openstax.org/books/astronomy-2e/pages/18-4-the-h-r-diagram" }
+  - { label: "Harvard Smithsonian, Yale Bright Star Catalog (9,110 stars)", url: "http://tdc-www.harvard.edu/catalogs/bsc5.html" }
+  - { label: "NASA HEASARC, Bright Star Catalogue (stars brighter than magnitude 6.5)", url: "https://heasarc.gsfc.nasa.gov/W3Browse/star-catalog/bsc5p.html" }
 questions:
   - kind: recall
     q: "What is the one difference between a star and a planet?"
@@ -38,12 +46,12 @@ The Sun is somewhere in the middle, and brighter than most of its neighbours.
 
 **What fusion means.** In the middle of a star, the gas is squeezed so hard that the cores of atoms, called nuclei, crash into each other and join. In the Sun, hydrogen nuclei join to make helium. Each time, a tiny amount of mass is lost and turned into energy, and the energy works its way out and leaves as light. The Sun does this to about 600 million tonnes of hydrogen every second.
 
-**Heavy or light.** Almost everything about a star depends on how much gas it began with. A heavy star is hotter, much brighter and shorter lived than a light one. A star ten times the mass of the Sun burns through its fuel in about 30 million years, while a small red star can shine for trillions of years. The lesson on [how stars live and die](/learn/how-stars-live-and-die) follows one through. The heaviest known stars are about 200 times the mass of the Sun. A ball of gas with less than about a twelfth of the Sun's mass never gets hot enough in the middle for fusion to keep going. It is called a brown dwarf, and is not quite a planet and not quite a star.
+**Heavy or light.** Almost everything about a star depends on how much gas it began with. A heavy star is hotter, much brighter and shorter lived than a light one. A star ten times the mass of the Sun burns through its fuel in about 30 million years, while a small red star can shine for trillions of years. The lesson on [how stars live and die](/learn/how-stars-live-and-die) follows one through. The heaviest known stars are about 200 times the mass of the Sun, give or take: estimates for the record holder, R136a1, run from about 170 to about 230 today. It was probably born heavier still. A ball of gas with less than about a twelfth of the Sun's mass never gets hot enough in the middle for fusion to keep going. It is called a brown dwarf, and is not quite a planet and not quite a star.
 
 **How far away they are.** The next nearest star after the Sun is Proxima Centauri, a dim red star 4.25 light years away. Its light takes four and a quarter years to reach us, and no star is nearer. Most of the stars you can see without a telescope are tens or hundreds of light years off. Most of the starlight you see tonight set out years or centuries ago.
 
-**Pairs and families.** Many stars come in pairs or small families, circling one another. About half of the stars like the Sun have a partner. So the Sun, on its own, is no oddity.
+**Pairs and families.** Many stars come in pairs or small families, circling one another. About four in ten stars like the Sun have at least one partner. So the Sun, on its own, is no oddity.
 
-**How many there are.** On a dark night you can see a couple of thousand stars with the naked eye. A telescope shows a vast number more. Our own galaxy, the Milky Way, holds a few hundred billion, and the European Space Agency's Gaia spacecraft has measured the positions of about 1.8 billion of them.
+**How many there are.** On a dark night you can see a few thousand stars with the naked eye, and about 9,000 over the whole sky in the course of a year. A telescope shows a vast number more. Our own galaxy, the Milky Way, holds a few hundred billion, and the European Space Agency's Gaia spacecraft has made measurements of about two billion stars and other objects.
 
 **Where the elements came from.** The first stars were made almost entirely of hydrogen and helium. Most of the other elements in your body, such as the carbon, oxygen and iron, were made inside stars and spread out when they died.

@@ -1,7 +1,8 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA/JPL Horizons: the Sun's position seen from London (sunrise, noon and sunset at both 2026 solstices), the Sun's daily declination, and the Earth's distance from the Sun through 2026", url: "https://ssd.jpl.nasa.gov/horizons/" }
-  - { label: "Kopp and Lean, A new, lower value of total solar irradiance (Geophysical Research Letters, 2011): sunlight at the Earth's average distance", url: "https://doi.org/10.1029/2010GL045777" }
+  - { label: "Prša and others, Nominal values for selected solar and planetary quantities, IAU 2015 Resolution B3 (nominal sunlight at the Earth's average distance, 1,361 W/m²)", url: "https://arxiv.org/abs/1510.07674" }
   - { label: "NASA NSSDC Earth fact sheet (the tilt of the axis)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
 questions:
   - kind: recall
@@ -29,7 +30,7 @@ This level builds the seasons out of two pieces of geometry, how steeply sunligh
 | Nearest the Sun, 2026 | 3 January, 147.10 million km |
 | Furthest from the Sun, 2026 | 6 July, 152.09 million km |
 
-The distances are from JPL's Horizons system. The sunlight figure is Kopp and Lean's, from satellites above the air.
+The distances are from JPL's Horizons system. The sunlight figure is the standard value that the International Astronomical Union set in 2015, close to what satellites above the air measure.
 
 **Step one: where the Sun is in the sky.** Because the axis is tilted, the Sun appears to move north and south of the celestial equator through the year. Its angle north of it is the declination $\delta$:
 
@@ -45,7 +46,7 @@ $$
 \text{altitude at noon} = 90^\circ - \phi + \delta
 $$
 
-For London that is 61.93° in June and 15.06° in December. JPL's figures for noon on 21 June and 21 December 2026 are 61.94° and 15.11°. The small extra in December is the air bending the light: at 15° above the horizon it lifts the Sun by about 0.06°.
+For London that is 61.93° in June and 15.05° in December. JPL's figures for noon on 21 June and 21 December 2026 are 61.94° and 15.11°. The small extra in December is the air bending the light: at 15° above the horizon it lifts the Sun by about 0.06°.
 
 **Step three: how much sunlight lands on each square metre.** A beam that arrives at a slant is spread over more ground. On flat ground, with the Sun at an angle $z$ from straight overhead, the power per square metre is
 

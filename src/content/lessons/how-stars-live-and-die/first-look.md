@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, Stars", url: "https://science.nasa.gov/universe/stars/" }
   - { label: "NASA, Sun facts", url: "https://science.nasa.gov/sun/facts/" }
@@ -8,6 +9,10 @@ sources:
   - { label: "NASA, Hubble Messier catalog: M42, the Orion Nebula", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-42/" }
   - { label: "NASA, Hubble Messier catalog: M57, the Ring Nebula", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-57/" }
   - { label: "NASA Imagine the Universe, Neutron stars", url: "https://imagine.gsfc.nasa.gov/science/objects/neutron_stars1.html" }
+  - { label: "NASA, Webb finds evidence for a neutron star in Supernova 1987A", url: "https://science.nasa.gov/missions/webb/webb-finds-evidence-for-neutron-star-at-heart-of-young-supernova-remnant/" }
+  - { label: "OpenStax, Astronomy 2e, From the main sequence to red giants (stars spend an average of 90% of their lives on the main sequence)", url: "https://openstax.org/books/astronomy-2e/pages/22-1-evolution-from-the-main-sequence-to-red-giants" }
+  - { label: "OpenStax, Astronomy 2e, Further evolution of stars (planetary nebula shells ejected within the past 5,000 years)", url: "https://openstax.org/books/astronomy-2e/pages/22-4-further-evolution-of-stars" }
+  - { label: "NASA, Supernova explosion animation (supernovae can briefly outshine an entire galaxy)", url: "https://science.nasa.gov/asset/hubble/supernova-explosion-animation/" }
 questions:
   - kind: recall
     q: "How far through its life is the Sun?"
@@ -49,7 +54,7 @@ When the fuel in the middle runs low, a star swells into a giant. What happens n
 
 **What is left.** Sometimes the collapsed middle becomes a neutron star: more than the mass of the Sun packed into a ball only about 20 km across. If the star was heavier still, nothing can stop the collapse, and it becomes a black hole.
 
-**Stars that have been seen to die.** In the year 1054 astronomers in China and elsewhere saw a new star, bright enough to see by day for weeks. It was a supernova, and its remains, the Crab Nebula, can be photographed today. In February 1987 a star exploded in the Large Magellanic Cloud, a small galaxy next to ours, and could be seen without a telescope. It was the nearest supernova since 1604.
+**Stars that have been seen to die.** In the year 1054 Chinese astronomers saw a new “guest star”, bright enough to see by day for nearly a month. It was a supernova, and its remains, the Crab Nebula, can be photographed today. In February 1987 light from a star that had exploded in the Large Magellanic Cloud, a small galaxy next to ours, reached the Earth, and it could be seen without a telescope. It was the first supernova to be seen with the naked eye since 1604.
 
 <figure class="photo">
   <img src="/img/learn/crab-nebula-hubble.jpg" alt="A ragged oval cloud laced with orange and green threads, glowing blue inside." width="1100" height="1100" loading="lazy" />

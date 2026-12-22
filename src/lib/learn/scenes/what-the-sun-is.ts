@@ -88,7 +88,7 @@ const walker = (() => {
   return pts;
 })();
 const insideScene: Scene = {
-  caption: 'The Sun cut open, with its layers to scale: the core is the inner quarter of the radius and the middle zone reaches 70% of it. The wandering line shows how light is knocked about on its way out. It is a sketch of the idea: the real path has vastly more turns and takes many thousands of years.',
+  caption: 'The Sun cut open, with its layers to scale: the core is the inner quarter of the radius and the middle zone reaches 70% of it. The wandering line shows how light is knocked about on its way out. It is a sketch of the idea: the real path has vastly more turns and takes about 170,000 years.',
   stillAt: 14,
   draw({ ctx, w, h, t, say }) {
     const s = Math.min(w, h), R = s * 0.42, cx = w * 0.5, cy = h * 0.48, loop = 20, x = t % loop;
@@ -109,7 +109,7 @@ const insideScene: Scene = {
     ctx.shadowColor = 'transparent';
     label(ctx, 'Core', cx, cy - R * 0.12, { align: 'center', colour: '#3a2408', plate: '#ffd98f' });
     tag('Light struggles out', 0.48, -Math.PI / 2); tag(w < 520 ? 'Boiling gas' : 'Gas boils up and sinks', 0.85, -Math.PI / 2);
-    say(x < 12.5 ? 'In the core: 15.7 million degrees' : 'Out at last: 8 minutes 19 seconds to the Earth', x < 12.5 ? 'Light made here takes many thousands of years to get out' : 'after many thousands of years inside the Sun');
+    say(x < 12.5 ? 'In the core: 15.7 million degrees' : 'Out at last: 8 minutes 19 seconds to the Earth', x < 12.5 ? 'Light made here takes about 170,000 years to get out' : 'after about 170,000 years inside the Sun');
   },
 };
 

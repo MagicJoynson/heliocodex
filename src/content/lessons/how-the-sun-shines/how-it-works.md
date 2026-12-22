@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, Sun facts", url: "https://science.nasa.gov/sun/facts/" }
   - { label: "Nobel Prize in Physics 2002 (solar neutrinos detected)", url: "https://www.nobelprize.org/prizes/physics/2002/summary/" }
@@ -7,6 +8,12 @@ sources:
   - { label: "NASA Marshall Space Flight Center, Solar Physics: the interior", url: "https://solarscience.msfc.nasa.gov/interior.shtml" }
   - { label: "ABC Science, Dr Karl: Lazy Sun is less energetic than compost", url: "http://www.abc.net.au/science/articles/2012/04/17/3478276.htm" }
   - { label: "Feulner, The faint young Sun problem (Reviews of Geophysics, 2012)", url: "https://arxiv.org/abs/1204.4449" }
+  - { label: "Bahcall, How the Sun shines (Nobel Prize site): Aston and Eddington in 1920, 0.7% of mass, helioseismology within 0.1%", url: "https://www.nobelprize.org/prizes/themes/how-the-sun-shines/" }
+  - { label: "Nobel Prize, Hans Bethe, facts (fusion in stars, 1938)", url: "https://www.nobelprize.org/prizes/physics/1967/bethe/facts/" }
+  - { label: "Nobel Prize, Raymond Davis Jr., Nobel lecture summary (the Homestake tank)", url: "https://www.nobelprize.org/prizes/physics/2002/davis/lecture/" }
+  - { label: "SNO Collaboration, Direct evidence for neutrino flavor transformation from neutral-current interactions (2002)", url: "https://arxiv.org/abs/nucl-ex/0204008" }
+  - { label: "OpenStax, Astronomy (a main-sequence star fuses about 10% of its hydrogen, only in the core)", url: "https://openstax.org/books/astronomy/pages/22-figuring-for-yourself" }
+  - { label: "NIST, atomic weights and isotopic compositions (hydrogen-1 and helium-4)", url: "https://www.nist.gov/pml/atomic-weights-and-isotopic-compositions-relative-atomic-masses" }
 questions:
   - kind: recall
     q: "When four hydrogen nuclei become one helium nucleus, what share of their mass disappears?"
@@ -14,12 +21,12 @@ questions:
     why: "The helium has 0.7 per cent less mass than the four protons that went in, and that difference is the Sun’s entire output."
   - kind: apply
     q: "A compost heap gives off about as much heat in each cubic metre as the Sun’s core does. Why is a compost heap not as bright as the Sun?"
-    a: "It is tiny. The Sun is huge, and its heat takes thousands of years to get out."
+    a: "It is tiny. The Sun is huge, and its heat takes about 170,000 years to get out of the deep interior."
     why: "The Sun’s core is a feeble furnace volume for volume, and it is bright because there is so much of it and the heat is held in for so long."
   - kind: mistake
     q: "Is the sunlight falling on your hand only eight minutes old?"
-    a: "No. The last stretch took 8 minutes, but the energy was made in the core many thousands of years ago."
-    why: "The trip from the surface takes 8 minutes, but the energy was released in the core and staggered outwards for many thousands of years first."
+    a: "No. The last stretch took 8 minutes, but the energy was made in the core about 170,000 years ago."
+    why: "The trip from the surface takes 8 minutes, but the energy was released in the core and staggered outwards for about 170,000 years first."
 ---
 **An old puzzle.** In the 1800s nobody knew what kept the Sun hot. The best idea was that it was slowly shrinking, and that the squeeze warmed it. That would keep it going for a few tens of millions of years. Geologists and biologists, though, were finding that the Earth was far older than that. Something was missing.
 
@@ -35,13 +42,13 @@ Step by step, four protons become one helium nucleus. The helium has 0.7 per cen
 | Turns into energy | About 4 million tonnes of it |
 | Shines with | 380 million million million million watts |
 
-**The slow way out.** The energy starts as gamma rays, and it does not get far. The inside of the Sun is so crowded that a ray of light travels a tiny distance before it is absorbed and sent off again in a new direction. It staggers outwards like someone lost in a crowd. Estimates of how long the journey takes run from about ten thousand years to more than a hundred thousand.
+**The slow way out.** The energy starts as gamma rays, and it does not get far. The inside of the Sun is so crowded that a ray of light travels a tiny distance before it is absorbed and sent off again in a new direction. It staggers outwards like someone lost in a crowd. Estimates of how long the journey takes have ranged from tens of thousands of years to a million. NASA’s Sun facts page gives about 170,000 years to the top of this zone.
 
 For the last third of the way the gas itself carries the heat, rising and sinking like water in a pan. At the visible surface the light finally gets clear, and reaches the Earth 8 minutes and 19 seconds later. The sunlight on your hand today is energy that was made before there were cities.
 
-**Proof.** How can anyone know what goes on in the middle of the Sun? Fusion also makes neutrinos, ghostly particles that pass through almost anything. They leave the core and cross the whole Sun in about two seconds. Tens of billions of them go through every square centimetre of you each second, day and night, since the Earth does not stop them either.
+**Proof.** How can anyone know what goes on in the middle of the Sun? Fusion also makes neutrinos, ghostly particles that pass through almost anything. They leave the core and cross the whole Sun in about two seconds. About 60 billion of them go through every square centimetre of you each second, day and night, since the Earth does not stop them either.
 
-In the 1960s Raymond Davis set out to catch a few, with a tank of cleaning fluid deep in a gold mine. He found them, which showed that fusion really is happening. But there were only about a third as many as predicted. For thirty years nobody knew whether the theory of the Sun was wrong or the theory of neutrinos. In 2001 an experiment in Canada settled it: the Sun was right. Neutrinos come in three types and change from one to another on the way here, and Davis's tank could see only one type.
+In the 1960s Raymond Davis set out to catch a few, with a tank of cleaning fluid deep in a gold mine. He found them, which showed that fusion really is happening. But there were only about a third as many as predicted. For thirty years nobody knew whether the theory of the Sun was wrong or the theory of neutrinos. In 2002 an experiment in Canada settled it: the Sun was right. Neutrinos come in three types and change from one to another on the way here, and Davis's tank could see only one type.
 
 <figure class="photo">
   <img src="/img/learn/charts/how-long-the-sun-could-shine.svg" alt="A chart of three bars: burning like coal, about 5,000 years; shrinking under its own weight, about 30 million years; fusing hydrogen, about 10 billion years." width="800" height="420" loading="lazy" />
@@ -54,7 +61,7 @@ Burning: coal gives about 30 million joules a kilogram, and the Sun has a mass o
 
 Mass into energy: Einstein's rule says that energy is mass times the speed of light squared. Divide the Sun's output by the speed of light squared and the answer is 4.3 million tonnes a second.
 
-Lifetime: only the innermost tenth of the Sun's mass ever gets hot enough to fuse. If all of that were hydrogen, fusion would turn 0.7 per cent of it into energy, and that store, divided by the output, would last about 10 billion years. The real core holds some helium, so this is a rough, round figure. The Sun is 4.6 billion years old, so it is about half-way.
+Lifetime: a star like the Sun fuses only about a tenth of its hydrogen, the part in its hot core. Fusion turns 0.7 per cent of that into energy, and that store, divided by the output, would last about 8 billion years. The sum is a rough estimate, and it comes out lower than the 10 billion years that real models give, and that this site uses elsewhere, because a tenth is only a round figure for how much hydrogen is used. The Sun is 4.6 billion years old, and NASA puts it a little less than halfway through its life.
 
 **A surprisingly feeble furnace.** The Sun's core is not a raging explosion. At the very centre, each cubic metre makes about 276 watts. Volume for volume, that is about what a warm compost heap gives off. The Sun is bright because it is huge and because the heat takes so long to get out, not because any one part of it is working hard.
 
@@ -67,5 +74,5 @@ Lifetime: only the innermost tenth of the Sun's mass ever gets hot enough to fus
 **Common mistakes.**
 
 - *The Sun is hot enough for protons to smash together.* By the old rules of physics it is not, by a wide margin. Fusion happens only because of the fuzziness of very small things, described above.
-- *Sunlight is 8 minutes old.* The trip from the surface takes 8 minutes. The energy itself was released in the core many thousands of years earlier.
-- *The Sun is running out of fuel.* It has used about half of the hydrogen in its core and will go on as it is for about another 5 billion years.
+- *Sunlight is 8 minutes old.* The trip from the surface takes 8 minutes. The energy itself was released in the core about 170,000 years earlier.
+- *The Sun is running out of fuel.* It is a little less than halfway through its life and will go on as it is for about another 5 billion years, NASA says.

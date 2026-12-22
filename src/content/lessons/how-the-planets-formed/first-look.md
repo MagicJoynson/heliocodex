@@ -1,8 +1,14 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, Solar System facts", url: "https://science.nasa.gov/solar-system/solar-system-facts/" }
   - { label: "ESO, ALMA image of the disc around HL Tauri", url: "https://www.eso.org/public/news/eso1436/" }
   - { label: "Connelly et al., The Absolute Chronology and Thermal Processing of Solids in the Solar Protoplanetary Disk (Science, 2012)", url: "https://pubmed.ncbi.nlm.nih.gov/23118187/" }
+  - { label: "NASA, the Sun (99.8% of the Solar System's mass)", url: "https://science.nasa.gov/sun/facts/" }
+  - { label: "Mamajek 2009, disc fraction decays with timescale about 2.5 million years (arXiv 0906.5011)", url: "https://arxiv.org/abs/0906.5011" }
+  - { label: "Raymond and Morbidelli, Planet formation: key mechanisms and global models (Earth about 100 million years after the first solids; gas disc a few million years)", url: "https://arxiv.org/abs/2002.05756" }
+  - { label: "NASA, super-Earths (planets with no analog in our Solar System)", url: "https://science.nasa.gov/exoplanets/super-earth/" }
+  - { label: "NASA, Exoplanets (more than 6,000 confirmed)", url: "https://science.nasa.gov/exoplanets/" }
 questions:
   - kind: recall
     q: "Why do all the planets go round the Sun the same way, in nearly the same flat plane?"
@@ -47,10 +53,10 @@ That is why the planets all go round the Sun the same way, and nearly in the sam
 
 **How anyone knows when.** Some meteorites have never been melted since they formed. Their oldest grains can be dated by the slow decay of radioactive atoms inside them, which works like a clock. They come out at 4,567 million years.
 
-**How long it took.** Very little time, for something so old. The disc of gas lasted only a few million years, and the giant planets had to be finished before it went. The Earth took longer, some tens of millions of years, and its last great collision made the Moon.
+**How long it took.** Very little time, for something so old. The disc of gas lasted only a few million years, and the giant planets had to be finished before it went. The Earth took far longer, about 100 million years by the rock evidence, and its last great collision made the Moon.
 
 **Common mistakes.**
 
 - *The planets were thrown out of the Sun.* They formed beside it, from the same cloud, at the same time.
 - *The Sun captured its planets as they drifted by.* Captured bodies would go round in all directions and at all angles. The planets all go the same way in the same flat plane.
-- *All planetary systems look like ours.* Thousands are now known, and most are arranged differently. The same process can end in many ways.
+- *All planetary systems look like ours.* Thousands are now known, and many are arranged differently. The same process can end in many ways.

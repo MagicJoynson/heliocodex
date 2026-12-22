@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA NSSDC Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
   - { label: "NASA NSSDC planetary fact sheets", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" }
@@ -6,6 +7,8 @@ sources:
   - { label: "NASA, Milankovitch cycles and their role in Earth's climate", url: "https://science.nasa.gov/science-research/earth-science/milankovitch-orbital-cycles-and-their-role-in-earths-climate/" }
   - { label: "NASA NSSDC Mars fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html" }
   - { label: "English Heritage, Stonehenge: understanding the solstices", url: "https://www.english-heritage.org.uk/visit/places/stonehenge/things-to-do/solstice/" }
+  - { label: "NASA Imagine the Universe, The Earth (Eratosthenes: 7.2 degrees, one fiftieth of a circle, 5,000 stadia)", url: "https://imagine.gsfc.nasa.gov/features/cosmic/earth_info.html" }
+  - { label: "NASA Science, Mars facts (southern summer lasts 154 sols, southern winter 178)", url: "https://science.nasa.gov/mars/facts/" }
 questions:
   - kind: recall
     q: "By how much does the Earth’s distance from the Sun change through the year?"
@@ -36,9 +39,9 @@ Other planets show what tilt alone can do. Mars leans by 25.2°, much like the E
 
 **Work out the noon Sun for anywhere.** The height of the Sun at noon on the solstices is easy to find: take your latitude away from 90, then add the tilt for midsummer or take it away for midwinter. For London, at 51.5° north, that is 90 − 51.5 + 23.4 = 62° in June and 90 − 51.5 − 23.4 = 15° in December. At the equinoxes it is just 90 minus the latitude, 38.5°. Put in a latitude of 23.4° and the midsummer answer is 90°, straight overhead, which is what makes that line the tropic. Put in 66.6° and the midwinter answer is zero: the Sun only touches the horizon at noon, which is what makes that line the polar circle.
 
-**The first use of the idea.** About 240 BC Eratosthenes, the librarian at Alexandria in Egypt, heard that at noon on midsummer day the Sun shone straight down a well at Syene, far to the south. In Alexandria at the same moment it stood about 7.2° away from overhead. That is a fiftieth of a full circle, so the distance between the two towns had to be a fiftieth of the way round the world. It was the first measurement of the size of the Earth, and it came out close to the truth.
+**The first use of the idea.** In the third century BC Eratosthenes, the librarian at Alexandria in Egypt, heard that at noon on midsummer day the Sun shone straight down a well at Syene, far to the south. In Alexandria at the same moment it stood about 7.2° away from overhead. That is a fiftieth of a full circle, so the distance between the two towns had to be a fiftieth of the way round the world. It was the first measurement of the size of the Earth, and it came out close to the truth.
 
-**Uneven halves.** The Earth moves fastest when it is nearest the Sun, in January. So it hurries through the northern winter half of its orbit and lingers over the summer half. From the March equinox to the September one is about 186 days. The way back takes about 179. Summer in the north is about a week longer than winter.
+**Uneven halves.** The Earth moves fastest when it is nearest the Sun, in January. So it hurries through the northern winter half of its orbit and lingers over the summer half. From the March equinox to the September one is about 186 days. The way back takes about 179. The summer half of the year is about a week longer than the winter half.
 
 **The tilt is not fixed.** Two slow changes are going on, both measured and both pulled along by the gravity of the Sun, Moon and planets.
 
