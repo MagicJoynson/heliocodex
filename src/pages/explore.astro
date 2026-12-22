@@ -1988,7 +1988,7 @@ import { groups } from '../lib/nav';
         .coach { left: var(--gl); right: var(--tab); bottom: var(--above); width: auto; max-width: none; transform: none; flex-flow: row wrap; gap: 6px 16px; padding: 10px 14px; }
         .coach p { font-size: .9375rem; }
         .coach button { min-height: 44px; margin-left: auto; padding: 0 6px; }
-        @media (min-width: 800px) { .coach { flex-wrap: nowrap; gap: 12px; padding: 8px 12px; } .coach p { gap: 7px; } .coach button { letter-spacing: .06em; white-space: nowrap; } }
+        @media (min-width: 800px) { .coach { right: auto; max-width: calc(100vw - var(--gl) - var(--tab)); flex-wrap: nowrap; gap: 12px; padding: 8px 12px; } .coach p { gap: 7px; } .coach button { letter-spacing: .06em; white-space: nowrap; } }
         body.coaching .hud, body.coaching .pad { opacity: 0; visibility: hidden; }
         /* the tour: its words need the height, so the ribbon, the place line and the note wait */
         body.touring .scale, body.touring .crumbs, body.touring .back-chip, body.touring .gen { visibility: hidden; }

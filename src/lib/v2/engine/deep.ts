@@ -871,7 +871,8 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
         .filter((e) => !e.classList.contains('centre') || parseFloat(getComputedStyle(e).opacity) > 0.01)
         .filter((e) => e.id !== 'hint' || (e.classList.contains('show') && !e.classList.contains('no-room')) || parseFloat(getComputedStyle(e).opacity) > 0.01)
         // a little room round each panel, so a name never sits hard against one (the faint centre ring keeps its own size)
-        .map((e) => { const r = e.getBoundingClientRect(), m = e.classList.contains('centre') ? 0 : 6; return { left: r.left - m, right: r.right + m, top: r.top - m, bottom: r.bottom + m, ring: m === 0, w: r.width, h: r.height }; })
+        // nor does one squeeze into the strip under the date line, at the foot of the view
+        .map((e) => { const r = e.getBoundingClientRect(), m = e.classList.contains('centre') ? 0 : 6; return { left: r.left - m, right: r.right + m, top: r.top - m, bottom: e.classList.contains('clock') ? innerHeight : r.bottom + m, ring: m === 0, w: r.width, h: r.height }; })
         .filter((r) => r.w > 0 && r.h > 0);
     }
     shown = 0;
