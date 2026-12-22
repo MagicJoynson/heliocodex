@@ -28,6 +28,8 @@
 .rec-sheet dd > span { font-size: .55em; color: var(--ink-soft); }
 /* Deep-sky values are phrases ("About 11.6 million"), so the figure may wrap between words but a unit never splits from itself. */
 .deep-record .rec-sheet dd b { white-space: normal; overflow-wrap: anywhere; }
+/* A double star’s spectral type is a sentence, not a figure: it may wrap. */
+.rec-sheet .rc[data-k="type"] dd b { white-space: normal; }
 .deep-record .rec-sheet dd > span { white-space: nowrap; }
 .rec-sheet .rc p { font: 400 .9375rem/1.45 var(--r-serif); color: var(--ink-soft); margin: .35rem 0 0; }
 .rec-sheet .rc:last-child:nth-child(odd) { grid-column: 1 / -1; }
