@@ -3,13 +3,15 @@ import Crumbs from '../Crumbs.astro';
 import ChartFit from '../ChartFit.astro';
 // A lesson in the visual style. This page is the first look: a picture that stays in view and
 // changes as each paragraph comes past. The deeper levels are pages of their own, linked below.
-import { lessonLd } from '../../lib/site';
+import { lessonPageLd } from '../../lib/learn/lesson-ld';
 import Base from '../../layouts/Base.astro';
 import Stage from './Stage.astro';
 import PackLinks from './PackLinks.astro';
 import Predict from './Predict.astro';
 import WrongIdea from './WrongIdea.astro';
-import EndQuestions from './EndQuestions.astro';
+import Questions from './Questions.astro';
+import Guess from './Guess.astro';
+import { questionsFor } from '../../lib/learn/questions';
 import RecordsNamed from './RecordsNamed.astro';
 import { recordsForLesson } from '../../lib/record-links';
 import Evidence from './Evidence.astro';
@@ -45,7 +47,7 @@ const nextLesson = nextId ? lessons.find((l) => l.id === nextId) : undefined;
 const title = (id: string) => lessons.find((l) => l.id === id)!.data.title;
 const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', theory: 'From a model, not a direct measurement' } as const;
 ---
-<Base title={lesson.data.title} path={`/learn/${lesson.id}`} description={lesson.data.summary} jsonld={lessonLd(lesson.id, lesson.data.title, lesson.data.summary)}>
+<Base title={lesson.data.title} path={`/learn/${lesson.id}`} description={lesson.data.summary} jsonld={lessonPageLd(lesson, 'first-look', lesson.data.title, lesson.data.summary, Astro.site)}>
   <article class="lesson" data-lesson={lesson.id}>
     <header class="l-hero" data-stage>
       <canvas aria-hidden="true"></canvas>
@@ -54,13 +56,14 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
         <h1>{lesson.data.title}</h1>
         <p class="lead">{lesson.data.summary}</p>
         {lesson.data.wrong && <WrongIdea idea={lesson.data.wrong.idea} why={lesson.data.wrong.why} />}
-        <a class="l-begin" href={predict ? '#predict' : '#first-look'}>Begin</a>
+        <a class="l-begin" href={predict ? '#predict' : lesson.data.guess ? `#guess-q-${lesson.id}` : '#first-look'}>Begin</a>
         <ReaderTools title={lesson.data.title} path={`/learn/${lesson.id}`} variant="top" />
       </div>
       <p class="cap" data-caption></p>
     </header>
 
     {predict && <Predict data={predict} />}
+    {lesson.data.guess && <div class="reading"><Guess guess={lesson.data.guess} id={lesson.id} /></div>}
 
     <section class="story" id="first-look" data-story>
       <div class="hang">
@@ -82,7 +85,7 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
     <div class="reading l-rest">
       {predict && <Evidence data={predict} />}
 
-      {lesson.data.questions && <EndQuestions questions={lesson.data.questions} />}
+      {questionsFor(lesson, first) && <Questions questions={questionsFor(lesson, first)!} id={`${lesson.id}/first-look`} />}
 
       {nextLesson && (
         <p class="l-next"><a class="btn" href={`/learn/${nextLesson.id}`}>Next lesson: {nextLesson.data.title}</a></p>

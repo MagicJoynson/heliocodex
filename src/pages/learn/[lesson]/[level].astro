@@ -6,9 +6,11 @@ import { render } from 'astro:content';
 import Reading from '../../../layouts/Reading.astro';
 import BlackHoleSizes from '../../../components/learn/BlackHoleSizes.astro';
 import Calculator from '../../../components/learn/Calculator.astro';
+import Questions from '../../../components/learn/Questions.astro';
+import { questionsFor } from '../../../lib/learn/questions';
 import '../../../styles/lesson.css';
 import { allLessons, STRAND_NAMES, LEVEL_NAMES, LEVEL_ORDER, levelOf, type Lesson } from '../../../lib/v2/margin/content';
-import { lessonLd } from '../../../lib/site';
+import { lessonPageLd } from '../../../lib/learn/lesson-ld';
 import { STORY_LESSONS, LEVEL_FIGURES } from '../../../lib/learn/stories';
 import equationStyles from 'katex/dist/katex.min.css?url';
 
@@ -33,7 +35,7 @@ const figure = LEVEL_FIGURES[`${lesson.id}/${level}`];
 const lessons = await allLessons();
 const title = (id: string) => lessons.find((l) => l.id === id)!.data.title;
 ---
-<Reading title={pageTitle} path={href(level)} description={pageDescription} jsonld={lessonLd(href(level).replace(/^\/learn\//, ''), pageTitle, pageDescription)}>
+<Reading title={pageTitle} path={href(level)} description={pageDescription} jsonld={lessonPageLd(lesson, level, pageTitle, pageDescription, Astro.site)}>
   {hasEquations && <link rel="stylesheet" href={equationStyles} data-equations />}
   <div class="level">
     <header class="reading-head">
@@ -66,6 +68,8 @@ const title = (id: string) => lessons.find((l) => l.id === id)!.data.title;
       </div>
       <div class="prose" set:html={lessonHtml}></div>
     </section>
+
+    {questionsFor(lesson, entry) && <Questions questions={questionsFor(lesson, entry)!} id={`${lesson.id}/${level}`} />}
 
     <section class="row small">
       <div class="hang"><h2>Where this comes from</h2></div>

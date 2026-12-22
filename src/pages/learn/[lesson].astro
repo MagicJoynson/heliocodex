@@ -9,11 +9,13 @@ import PackLinks from '../../components/learn/PackLinks.astro';
 import WrongIdea from '../../components/learn/WrongIdea.astro';
 import RecordsNamed from '../../components/learn/RecordsNamed.astro';
 import { recordsForLesson } from '../../lib/record-links';
-import EndQuestions from '../../components/learn/EndQuestions.astro';
+import Questions from '../../components/learn/Questions.astro';
+import Guess from '../../components/learn/Guess.astro';
+import { questionsFor } from '../../lib/learn/questions';
 import { STORY_LESSONS } from '../../lib/learn/stories';
 import { thumb, cover } from '../../lib/learn/map';
 import { allLessons, allTerms, allFacts, STRAND_NAMES, LEVEL_NAMES, levelOf, type Lesson } from '../../lib/v2/margin/content';
-import { lessonLd } from '../../lib/site';
+import { lessonPageLd } from '../../lib/learn/lesson-ld';
 import equationStyles from 'katex/dist/katex.min.css?url';
 
 export async function getStaticPaths() {
@@ -57,7 +59,7 @@ const nextPic = nextLesson ? thumb(nextLesson) : null;
 const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', theory: 'From a model, not a direct measurement' } as const;
 ---
 {visual ? <LessonStory lesson={lesson} /> : (
-<Reading title={lesson.data.title} path={`/learn/${lesson.id}`} description={lesson.data.summary} jsonld={lessonLd(lesson.id, lesson.data.title, lesson.data.summary)}>
+<Reading title={lesson.data.title} path={`/learn/${lesson.id}`} description={lesson.data.summary} jsonld={lessonPageLd(lesson, 'first-look', lesson.data.title, lesson.data.summary, Astro.site)}>
   {hasEquations && <link rel="stylesheet" href={equationStyles} data-equations />}
   <div class="read-progress" aria-hidden="true"></div>
   <header class:list={['opener', { 'no-pic': !pic }]}>
@@ -103,15 +105,15 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
         <p class="note">{LEVEL_NAMES[l.id].reader}</p>
       </div>
       {l.id === 'first-look'
-        ? <div class="prose" set:html={firstHtml}></div>
+        ? <div>{lesson.data.guess && <Guess guess={lesson.data.guess} id={lesson.id} />}<div class="prose" set:html={firstHtml}></div>{questionsFor(lesson, l.entry) && <Questions questions={questionsFor(lesson, l.entry)!} id={`${lesson.id}/first-look`} />}</div>
         : (
           <details class="fold">
             <summary>Read {LEVEL_NAMES[l.id].name.toLowerCase()} <span class="fold-min">{minutes(l)} min</span></summary>
             <div class="prose" set:html={htmlOf(l)}></div>
+            {questionsFor(lesson, l.entry) && <Questions questions={questionsFor(lesson, l.entry)!} id={`${lesson.id}/${l.id}`} />}
           </details>
         )}
     </section>
-    {l.id === 'first-look' && lesson.data.questions && <EndQuestions questions={lesson.data.questions} />}
     </>
   ))}
 

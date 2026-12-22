@@ -39,6 +39,28 @@ const predict = z.object({
   handoff: z.object({ go: z.string(), label: z.string(), line: z.string() }).optional(),
 });
 
+/**
+ * Three questions for one level of a lesson, written in the front matter of that level's file:
+ * one recall, one new case, one aimed at the common mistake. The reason is one sentence. See wave2/question-format.md.
+ */
+export const QUESTION_KINDS = ['recall', 'apply', 'mistake'] as const;
+const levelQuestion = z.object({
+  kind: z.enum(QUESTION_KINDS),
+  q: z.string().max(200),
+  a: z.string().max(160),
+  why: z.string().max(240),
+});
+
+/** A tappable guess before a lesson, for a topic with a surprising number or outcome. Nothing the reader picks is stored or sent. */
+const guess = z.object({
+  question: z.string().max(220),
+  options: z.array(z.object({ label: z.string().max(80), note: z.string().max(80).optional() })).min(2).max(4),
+  /** Position of the true option, counting from zero. */
+  answer: z.number().int().min(0),
+  /** One or two sentences: the true figure with its unit. It must match the lesson text. */
+  reveal: z.string().max(300),
+}).refine((g) => g.answer < g.options.length, { message: 'answer must be the position of one of the options' });
+
 export const STRANDS = [
   'finding-your-way', 'gravity-and-orbits', 'light', 'the-sun', 'planets', 'moons', 'small-bodies',
   'stars', 'stellar-remnants', 'other-worlds', 'the-galaxy', 'galaxies', 'the-universe', 'life', 'exploring-space', 'how-we-found-out', 'what-everything-is-made-of',
@@ -63,9 +85,13 @@ const lessons = defineCollection({
     /** Opens the lesson with a question to guess at. */
     predict: predict.optional(),
     /** The idea most people start with, and the line that undoes it. Shown above the lesson. */
-    wrong: z.object({ idea: z.string(), why: z.string() }).optional(),
-    /** Three questions after the first look, each answered from the lesson's own text. */
+    wrong: z.object({ idea: z.string(), why: z.string(), /** Where the wrong idea is documented. */ source: source.optional() }).optional(),
+    /** Who wrote the lesson, as it is to be shown. The name is the company's to give. */
+    author: z.string().max(80).optional(),
+    /** The first look's questions as first written, before each level carried its own. Moved into first-look.md as the build check allows. */
     questions: z.array(z.object({ q: z.string(), a: z.string() })).length(3).optional(),
+    /** A guess before the lesson. Not used together with `predict`. */
+    guess: guess.optional(),
     /** Glossary ids used in the text. */
     terms: z.array(z.string()).min(3).max(8),
     /** Questions a visitor might type to find this lesson. Searched, never shown. */
@@ -81,6 +107,8 @@ const lessonLevels = defineCollection({
   loader: glob({ pattern: '*/{first-look,how-it-works,the-physics,the-frontier}.md', base: './src/content/lessons', generateId: ({ entry }) => entry.replace(/\.md$/, '') }),
   schema: z.object({
     sources: z.array(source).min(1),
+    /** Three questions for this level: recall, apply, mistake. */
+    questions: z.array(levelQuestion).length(3).optional(),
     /** For levels that go out of date. */
     lastChecked: z.coerce.date().optional(),
     /** For a level built on plans or news that will change: what to re-check, and by when. `npm run test:content` lists them. */
