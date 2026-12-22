@@ -301,7 +301,7 @@ import { groups } from '../lib/nav';
       <button type="button" id="coach-ok">Got it</button>
     </div>
     <div class="aim" id="aim" hidden aria-hidden="true"><b id="aim-n"></b><span id="aim-d"></span><i>Click to fly there</i><button type="button" class="aim-go" id="aim-go">Fly here</button></div>
-    <p class="hint" id="hint" aria-hidden="true"><span class="fine-only">Drag to look round · Scroll one notch, one gear · Click a world to go there</span><span class="coarse-only">Drag to look round · Spread two fingers to go closer · Tap a world, then Fly here</span></p>
+    <p class="hint" id="hint" aria-hidden="true"><span class="fine-only">Drag to look round · Scroll one notch, one gear · Click a world to go there</span><span class="coarse-only">Drag to look round · Spread two fingers to go closer · Tap a world, then Fly here</span><span class="brief-only">Drag to look · Spread to zoom</span></p>
     <section class="tour" id="tour" aria-label="Guided tour" hidden>
       <p class="tour-k" id="tour-k">Stop 1 of 10</p>
       <h2 class="tour-h" id="tour-h">Home</h2>
@@ -360,6 +360,16 @@ import { groups } from '../lib/nav';
        */
       const placeHint = () => {
         const h = $('hint');
+        h.classList.remove('brief');
+        if (setHint() > 190 || !narrow.matches) return;
+        // on a small phone the note and the hint can close over the very place you came to see. The hint is then one short line, and
+        // if there is still too little sky between the two, it waits: Help says the same, and so does the card on a first visit
+        h.classList.add('brief');
+        if (setHint() < 100) h.classList.add('no-room');
+      };
+      /** puts the hint where there is room, and says how much sky is left between it and the words above it */
+      const setHint = () => {
+        const h = $('hint');
         h.style.bottom = '';
         const hr = h.getBoundingClientRect();
         const boxes = ['.readout', '#gears', '#pad', '#controls', '#clock', '#eta', '#coach', '#tour']
@@ -376,6 +386,7 @@ import { groups } from '../lib/nav';
         // with no room in the lower half (a short phone with the trip card up), the hint waits rather than climbing onto the note
         const note = $('gen').getBoundingClientRect(), onNote = note.height > 0 && note.bottom + 8 > top && note.left < hr.right && hr.left < note.right;
         h.classList.toggle('no-room', top < innerHeight * 0.45 || onNote);
+        return top - Math.max(note.bottom, $('crumbs').getBoundingClientRect().bottom);
       };
       let hintT = 0;
       const showHint = (ms: number) => {
@@ -1034,6 +1045,7 @@ import { groups } from '../lib/nav';
         const h = $('hint');
         h.querySelector('.fine-only')!.textContent = 'W A S D to move · drag to look · E and Q up and down · scroll or . and , for speed · X brakes · Esc stops you, then circles a world (not near the ground), F flies free again';
         h.querySelector('.coarse-only')!.textContent = 'Drag to look · spread two fingers to go closer · hold the pad to fly';
+        h.querySelector('.brief-only')!.textContent = 'Drag to look · hold the pad to fly';
         showHint(8000);
       };
       const toggleFly = () => { const on = world.mode !== 'free'; world.setFree(on); if (on) flyHint(); else $('hint').classList.remove('show'); };
@@ -1673,6 +1685,8 @@ import { groups } from '../lib/nav';
       @media (max-width: 479px), (max-width: 600px) and (min-height: 501px) { .tour { bottom: calc(var(--bot) + 112px); padding: 12px 14px; } .tour-h { font-size: 1.2rem; } .tour-p { font-size: .9375rem; } .tour-b { flex-wrap: nowrap; } .tour-b button { flex: 1 1 auto; padding: 14px 8px; letter-spacing: .06em; } }
       .coarse-only { display: none; }
       @media (pointer: coarse) { .coarse-only { display: inline; } .fine-only { display: none; } }
+      .hint .brief-only, .hint.brief :is(.fine-only, .coarse-only) { display: none; }
+      .hint.brief .brief-only { display: inline; white-space: nowrap; }
       .help-touch, .help-kh { display: none; }
       @media (pointer: coarse) {
         .help-touch { display: grid; }
