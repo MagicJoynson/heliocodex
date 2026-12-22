@@ -462,11 +462,12 @@ export function createFlight(canvas: HTMLElement) {
         // the drag takes hold of the view, so the camera turns against the hand; a stick turns it the way it is pushed
         const kk = pixelAngle() * lookSens;
         rotate(norm(add(scale(upv(), 1 - ground), scale(upLocal, ground))), look.dx * kk - stick.dx);
-        const before = q.clone(), was = Math.abs(dot(fwd(), upLocal));
+        const before = q.clone(), was = Math.abs(dot(fwd(), upLocal)), wasUp = dot(upv(), upLocal);
         rotate(right(), look.dy * kk - stick.dy);
-        // not past straight down, but always back from it: zooming in leaves you facing the ground, and a slow drag has to get you out
-        const now = Math.abs(dot(fwd(), upLocal));
-        if (ground > 0.5 && now > was && now > Math.sin(THREE.MathUtils.degToRad(88))) q.copy(before);
+        // not past straight down, but always back from it: zooming in leaves you facing the ground, and a slow drag has to get you out.
+        // From exactly straight down every step looks like a way back, so a step that tips you over onto your head is refused too
+        const now = Math.abs(dot(fwd(), upLocal)), nowUp = dot(upv(), upLocal);
+        if (ground > 0.5 && ((now > was && now > Math.sin(THREE.MathUtils.degToRad(88))) || (nowUp < -1e-9 && nowUp < wasUp))) q.copy(before);
         look = { dx: 0, dy: 0 };
       }
       // the arrows turn you, gently
