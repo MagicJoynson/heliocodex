@@ -72,6 +72,16 @@ body:has(.reading) { background: #0b0b0c; }
 /* three columns fit a phone if they may wrap a little; a two-column table fits as it is */
 .table-scroll table:not(:has(th:nth-child(4))) { min-width: 20rem; }
 .table-scroll table:not(:has(th:nth-child(3))) { min-width: 0; }
+/* on a phone every table fits the column: cells wrap and sit closer, so no figure is hidden off to the right */
+@media (max-width: 560px) {
+  .prose .table-scroll > table:not(.nofit) { min-width: 0; width: 100%; }
+  /* a table too wide even then shows a soft edge on the side where more waits */
+  .prose .table-scroll { background: linear-gradient(to right, #0b0b0c 30%, transparent) left / 2rem 100% no-repeat local, linear-gradient(to left, #0b0b0c 30%, transparent) right / 2rem 100% no-repeat local, radial-gradient(farthest-side at 0 50%, rgba(235,230,219,.22), transparent) left / .7rem 100% no-repeat scroll, radial-gradient(farthest-side at 100% 50%, rgba(235,230,219,.22), transparent) right / .7rem 100% no-repeat scroll; }
+  .table-scroll th, .table-scroll td { padding-inline: .4rem; overflow-wrap: break-word; }
+  .table-scroll th { font-size: .8125rem; letter-spacing: .03em; }
+  .table-scroll td { font-size: .97em; }
+  .table-scroll th:first-child, .table-scroll td:first-child { padding-inline-start: 0; }
+}
 /* A long equation scrolls sideways inside its own line and leaves the page still. */
 .prose .katex-display { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; margin: 1.4em 0; padding: .3em 0; }
 .prose .katex-display > .katex { white-space: nowrap; }
@@ -105,8 +115,14 @@ body:has(.reading-head.with-pic) { overflow-x: clip; }
 .prose svg.chart { display: block; width: 100%; height: auto; font-family: var(--r-serif); font-weight: 400; }
 .prose svg.chart > rect:first-child { fill: transparent; }
 .prose figure:has(svg.chart) { background: #0e0e10; border: 1px solid var(--rule); border-radius: 4px; padding: 1rem 1rem .9rem; }
+/* a drawing never grows wider than the column the other drawings sit in: its lettering stays the same size, so a huge one reads as empty */
+.prose figure:has(svg.chart) { max-width: 46rem; }
 /* numbered keys: a drawing's words become numbers on a phone, with the words in a list under it */
 .prose svg.chart .km { display: none; }
+/* a drawing can carry a second layout for a phone: sv-wd is drawn on wide screens, sv-ph under 560px wide (the script in ChartFit.astro sets .phone) */
+.prose svg.chart .sv-ph { display: none; }
+.prose svg.chart.phone .sv-ph { display: inline; }
+.prose svg.chart.phone .sv-wd { display: none; }
 .prose .chart-key { display: none; }
 /* "narrow" is set by the script in Reading.astro when a drawing is shown under 560px wide, on a phone or in a narrow column */
 .prose figure.narrow {

@@ -1,9 +1,12 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, Earth facts", url: "https://science.nasa.gov/earth/facts/" }
   - { label: "NASA, Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
   - { label: "NASA, View of the Earth seen by the Apollo 17 crew (AS17-148-22727)", url: "https://images.nasa.gov/details/as17-148-22727" }
   - { label: "NASA, The aurora australis arcs above the Indian Ocean (iss073e0247726)", url: "https://images.nasa.gov/details/iss073e0247726" }
+  - { label: "NASA Science, Venus facts (sometimes called Earth's twin)", url: "https://science.nasa.gov/venus/facts/" }
+  - { label: "NASA NSSDC Mars fact sheet (rotation 24.6 hours)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html" }
 questions:
   - kind: recall
     q: "Where does the Earth’s magnetic field come from?"
@@ -51,13 +54,13 @@ questions:
 
 The Earth sorted itself into these layers when it was young and molten. The heavy metals sank to the middle and the lighter rock floated to the top.
 
-**A surface that moves.** The crust and the top of the mantle are broken into large plates, and the plates move. They go about as fast as a fingernail grows. Where two pull apart, new rock wells up between them, and the longest mountain range on the Earth is one of these seams, running along the floor of the oceans. Where two push together, mountains rise and volcanoes form. This slow movement is why the Earth has so few old craters. The surface is always being remade.
+**A surface that moves.** The crust and the top of the mantle are broken into large plates, and the plates move. They go about as fast as a fingernail grows. Where two pull apart, new rock wells up between them, and the longest mountain range on the Earth is one of these seams, running along the floor of the oceans. Where two push together, mountains rise and volcanoes form. This slow movement, together with weather and erosion, is why the Earth has so few old craters. The surface is always being remade.
 
 **A football.** The opening of this lesson says that on an Earth the size of a football the oceans would be a film of damp. Here is the sum, worked out for this lesson. A football is about 22 centimetres across and the Earth is 12,756 kilometres. On that scale the sea, at 3.6 kilometres, would be about six hundredths of a millimetre deep, which is about the thickness of a hair.
 
 **The magnet.** The field comes from the liquid metal of the outer core, kept stirring by the planet's heat and its spin. It is not fixed. Every so often, on average about every 300,000 years but very unevenly, north and south swap over.
 
-**The odd one out.** Venus is almost the Earth's twin in size, and Mars has a day nearly the same length. Neither has seas, moving plates or, as far as anyone knows, life. Why the Earth turned out so differently from its neighbours is one of the big questions about planets, and it matters for judging the planets being found round other stars.
+**The odd one out.** Venus is almost the Earth's twin in size, and Mars has a day nearly the same length. Neither has seas or plates like the Earth's, or, as far as anyone knows, life. Why the Earth turned out so differently from its neighbours is one of the big questions about planets, and it matters for judging the planets being found round other stars.
 
 
 <figure class="photo">

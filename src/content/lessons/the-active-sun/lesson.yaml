@@ -11,7 +11,7 @@ guess:
     - { label: "The flash of light" }
     - { label: "They arrive together" }
   answer: 1
-  reveal: "The flash of light, in 8 minutes. The cloud of gas is slower and takes one to three days."
+  reveal: "The flash of light, in 8 minutes. The cloud of gas is slower and takes from about 15 hours to several days."
 terms: [sunspot, solar-cycle, magnetic-field, solar-flare, coronal-mass-ejection, corona, aurora, magnetosphere]
 needs: [what-the-sun-is]
 next: [the-suns-reach]

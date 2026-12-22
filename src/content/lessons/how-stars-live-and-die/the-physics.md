@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA NSSDC Sun fact sheet: mass, radius, brightness, and the standard model's central pressure, density and temperature", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
   - { label: "Eker and others, Interrelated main-sequence mass-luminosity, mass-radius and mass-effective temperature relations (Monthly Notices of the Royal Astronomical Society, 2018): six-piece mass-brightness rule from 509 stars in eclipsing binaries", url: "https://doi.org/10.1093/mnras/sty1834" }
@@ -76,7 +77,7 @@ $$
 t \propto \frac{M}{L} \propto M^{1 - \alpha}
 $$
 
-that is, as the mass to a power between about $-1.9$ and $-4.7$. In Sun units, ${t \approx 10.4 \times M^{1-\alpha}}$ billion years. With Eker's fits a star of 2 Suns lasts about a billion years, one of 10 Suns about 11 million, and one of 30 Suns under 1.5 million.
+that is, as the mass to a power between about $-1.9$ and $-4.7$. In Sun units, ${t \approx 10.4 \times M^{1-\alpha}}$ billion years. With Eker's fits a star of 2 Suns lasts about a billion years, one of 10 Suns about 11 million, and one of 30 Suns under 1.5 million. The 11 million years for 10 Suns is shorter than the 30 million in the lesson on what a star is, because this level uses Eker's fit to measured stars, in which a 10-Sun star gives out about 9,000 times the Sun's light, where the lesson's rough rule of mass to the power 3.5 gives about 3,000.
 
 <figure class="photo">
   <img src="/img/learn/charts/how-long-a-star-lasts-by-mass.svg" alt="A graph with logarithmic scales of how long a star lasts against its mass, from half the Sun's mass to thirty. A falling line with a shaded band round it runs from over a hundred billion years at the left to about a million years at the right. A dashed line marks the age of the universe. Points mark the Sun and the turnoff star in M67." width="800" height="700" loading="lazy" />

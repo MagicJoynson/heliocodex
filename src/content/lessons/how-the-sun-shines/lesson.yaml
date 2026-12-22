@@ -1,7 +1,7 @@
 title: How the Sun shines
 strand: the-sun
 order: 2
-summary: "The Sun turns matter into light in its core. The light then takes many thousands of years to find its way out."
+summary: "The Sun turns matter into light in its core. The light then takes about 170,000 years to find its way out of the deep interior."
 scene: "A cut through the Sun, following one burst of energy from the core as it staggers outward, while a neutrino made at the same moment leaves in two seconds."
 view: { target: sun, distanceKm: 2500000 }
 guess:

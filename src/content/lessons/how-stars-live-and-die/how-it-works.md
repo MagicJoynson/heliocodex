@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, Swift provides the best-ever UV view of the nearest galaxies (3 June 2013)", url: "https://svs.gsfc.nasa.gov/11293" }
   - { label: "NASA, Stars", url: "https://science.nasa.gov/universe/stars/" }
@@ -10,6 +11,10 @@ sources:
   - { label: "Smartt, Progenitors of core-collapse supernovae (Annual Review of Astronomy and Astrophysics, 2009; arXiv:0908.0700)", url: "https://arxiv.org/abs/0908.0700" }
   - { label: "NASA Imagine the Universe, White dwarfs", url: "https://imagine.gsfc.nasa.gov/science/objects/dwarfs2.html" }
   - { label: "Chandra X-ray Observatory, Chandra Fact Sheet - the Man Behind the Name", url: "https://chandra.harvard.edu/press/fact5-2.html" }
+  - { label: "Valcin and others, Inferring the age of the Universe with globular clusters (2020): oldest clusters 13.3 billion years", url: "https://arxiv.org/abs/2007.06594" }
+  - { label: "OpenStax, Astronomy 2e, From the main sequence to red giants", url: "https://openstax.org/books/astronomy-2e/pages/22-1-evolution-from-the-main-sequence-to-red-giants" }
+  - { label: "OpenStax, Astronomy 2e, Further evolution of stars (a Sun-mass red giant reaches 165 times the Sun's diameter)", url: "https://openstax.org/books/astronomy-2e/pages/22-4-further-evolution-of-stars" }
+  - { label: "NASA, Supernova explosion animation", url: "https://science.nasa.gov/asset/hubble/supernova-explosion-animation/" }
 questions:
   - kind: recall
     q: "What is a star’s core made of when it collapses in a violent ending?"
@@ -28,10 +33,10 @@ Nobody has watched a star live out its life. A human lifetime is far too short. 
 
 <figure class="photo">
   <img src="/img/learn/orion-nebula-hubble.jpg" alt="A great glowing cloud of pink, orange and grey gas with a bright hollow near the middle." width="1100" height="1100" loading="lazy" />
-  <figcaption><b>A photograph.</b> The Orion Nebula, the nearest big cloud where stars are being born, by the Hubble Space Telescope. More than 3,000 stars are in this picture. The brightest young ones have blown the hollow in the middle. Credit: NASA, ESA, M. Robberto (STScI/ESA) and the Hubble Space Telescope Orion Treasury Project Team, CC BY 4.0.</figcaption>
+  <figcaption><b>A photograph.</b> The Orion Nebula, the nearest big cloud where stars are being born, by the Hubble Space Telescope. About 3,000 stars are in this picture. The brightest young ones have blown the hollow in the middle. Credit: NASA, ESA, M. Robberto (STScI/ESA) and the Hubble Space Telescope Orion Treasury Project Team, CC BY 4.0.</figcaption>
 </figure>
 
-**Birth.** Stars form inside cold clouds of gas and dust called nebulae. Where a clump of the cloud is dense enough, its own gravity makes it fall inwards. The falling gas heats up and becomes a protostar, hidden in dust and glowing only with the heat of its collapse. Spare material settles into a spinning disc around it, where planets may form. After some tens of millions of years, for a star like the Sun, the core reaches about 10 million degrees and fusion begins. Stars are rarely born alone: one cloud makes hundreds or thousands together. The Orion Nebula, the closest large star-forming region to the Earth and just visible without a telescope, is a place where this is happening now.
+**Birth.** Stars form inside cold clouds of gas and dust called nebulae. Where a clump of the cloud is dense enough, its own gravity makes it fall inwards. The falling gas heats up and becomes a protostar, hidden in dust and glowing only with the heat of its collapse. Spare material settles into a spinning disc around it, where planets may form. After some tens of millions of years, for a star like the Sun, the core reaches about 12 million kelvin and fusion begins. Stars are rarely born alone: one cloud makes hundreds or thousands together. The Orion Nebula, the closest large star-forming region to the Earth and just visible without a telescope, is a place where this is happening now.
 
 **The long middle.** A star then spends about nine tenths of its life on the main sequence, turning hydrogen into helium in its core. The heavier the star, the shorter this lasts: about 10 billion years for the Sun, a few tens of millions for a star ten times heavier.
 
@@ -68,11 +73,11 @@ From here the road divides.
 
 Carry that rule up to ten Suns and the star lasts about 300 times less long than the Sun: 30 million years. A star of a tenth of the Sun's mass lasts about 300 times longer: some 3 million million years, which is more than 200 times the present age of the universe. So no small red star has ever died of old age. Every one that was ever made is still shining.
 
-**How anyone knows the order.** The best evidence comes from star clusters. All the stars in a cluster were born together from one cloud, so they are the same age and differ only in mass. In a young cluster even the heavy blue stars are still on the main sequence. In an older one the heaviest have gone and the top of the main sequence is missing. The older the cluster, the lower the point at which the main sequence stops. That is the theory's prediction, and it is what telescopes see in cluster after cluster. The oldest clusters come out at 12 to 13 billion years, a little less than the age of the universe, as they should.
+**How anyone knows the order.** The best evidence comes from star clusters. All the stars in a cluster were born together from one cloud, so they are the same age and differ only in mass. In a young cluster even the heavy blue stars are still on the main sequence. In an older one the heaviest have gone and the top of the main sequence is missing. The older the cluster, the lower the point at which the main sequence stops. That is the theory's prediction, and it is what telescopes see in cluster after cluster. The oldest globular clusters come out at about 13 billion years, a little less than the age of the universe, as they should.
 
-**A death that was watched.** On 23 February 1987 a star blew up in the Large Magellanic Cloud, a small galaxy about 163,000 light years away. It was the nearest supernova seen since 1604, before the telescope was invented. Two to three hours before the light arrived, detectors deep underground in Japan, the United States and the Soviet Union recorded a burst of neutrinos, 25 in all by the usual count. That is what the theory of a collapsing core had predicted: the neutrinos get out at once and the light has to wait for the blast to reach the surface. Old photographs showed which star had gone. It was a blue supergiant of about 20 Suns, and it is no longer there.
+**A death that was watched.** On 23 February 1987 a star blew up in the Large Magellanic Cloud, a small galaxy about 163,000 light years away. It was the first supernova to be seen with the naked eye since 1604, before the telescope was invented. About two and a half hours before the light was noticed, detectors deep underground in Japan, the United States and the Soviet Union recorded a burst of neutrinos, 24 in all by the usual count (11, 8 and 5). That is what the theory of a collapsing core had predicted: the neutrinos get out at once and the light has to wait for the blast to reach the surface. Old photographs showed which star had gone. It was a blue supergiant that began with roughly 14 to 20 Suns, and it is no longer there.
 
-**Stars that never start, and a limit at the end.** A ball of gas lighter than about a twelfth of the Sun never gets hot enough in the middle to fuse hydrogen. It glows dull red from the heat of its collapse and slowly fades. These are brown dwarfs. At the other end of life there is a limit too. A white dwarf cannot be heavier than about 1.4 Suns. Above that, the pressure that holds it up fails, and it collapses or explodes. Subrahmanyan Chandrasekhar's work on this limit won a Nobel Prize in 1983.
+**Stars that never start, and a limit at the end.** A ball of gas lighter than about a twelfth of the Sun never gets hot enough in the middle to fuse hydrogen. It glows dull red from the heat of its collapse and slowly fades. These are brown dwarfs. At the other end of life there is a limit too. A white dwarf cannot be heavier than about 1.4 Suns (the Chandrasekhar limit, 1.44). Above that, the pressure that holds it up fails, and it collapses or explodes. Subrahmanyan Chandrasekhar's work on this limit won a Nobel Prize in 1983.
 
 **Common mistakes.**
 

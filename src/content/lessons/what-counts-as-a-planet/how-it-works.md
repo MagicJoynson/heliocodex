@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, Dwarf planets", url: "https://science.nasa.gov/dwarf-planets/" }
   - { label: "NASA, Pluto facts", url: "https://science.nasa.gov/dwarf-planets/pluto/facts/" }
@@ -8,6 +9,14 @@ sources:
   - { label: "International Astronomical Union, result of the 2006 General Assembly votes", url: "https://iauarchive.eso.org/news/pressreleases/detail/iau0603/" }
   - { label: "NASA, The rich colour variations of Pluto (PIA19952)", url: "https://images.nasa.gov/details/PIA19952" }
   - { label: "NASA, High resolution Ceres view (PIA21906)", url: "https://images.nasa.gov/details/PIA21906" }
+  - { label: "Caltech, Eris named (discoverers; 2003 pictures; January 2005)", url: "https://www.pma.caltech.edu/news/dwarf-planet-formerly-known-xena-has-officially-been-named-eris-iau-announces-1187" }
+  - { label: "Sicardy et al. 2011, Eris occultation (radius 1,163 km)", url: "https://orbi.uliege.be/handle/2268/107656" }
+  - { label: "Ortiz et al. 2012, Makemake occultation (1,430 km)", url: "https://wrap.warwick.ac.uk/id/eprint/52553" }
+  - { label: "Ortiz et al. 2017, Haumea occultation (arXiv 2006.03113)", url: "https://arxiv.org/abs/2006.03113" }
+  - { label: "NASA Science, Makemake facts", url: "https://science.nasa.gov/dwarf-planets/makemake/" }
+  - { label: "NASA Science, Haumea", url: "https://science.nasa.gov/dwarf-planets/haumea/" }
+  - { label: "NOAA Science On a Sphere, Ceres (about a third of the belt's mass)", url: "https://sos.noaa.gov/catalog/datasets/ceres-dwarf-planet/" }
+  - { label: "NASA NSSDC, Pluto fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html" }
 questions:
   - kind: recall
     q: "Why is Earth’s Moon not a planet, although several moons are bigger than Pluto?"
@@ -54,7 +63,7 @@ A moon fails the first test, because it goes round a planet. That is why our Moo
 
 For comparison, the Moon is 3,475 km wide and the Earth 12,742 km. The width of Ceres is twice the radius NASA gives, worked out here. The size of Eris was measured in 2010 by timing how long it hid a star, and Haumea's in 2017 in the same way.
 
-**Eris.** Eris was found on 5 January 2005 by Mike Brown, Chad Trujillo and David Rabinowitz, on pictures taken at Palomar Observatory in 2003. It is very nearly the size of Pluto, about 50 km narrower, and lies much further from the Sun. Its discovery is what forced the question.
+**Eris.** Eris was found in January 2005 by Mike Brown, Chad Trujillo and David Rabinowitz. The pictures that show it were taken at Palomar Observatory in October 2003, but its slow movement was not noticed until they went through the data again. It is very nearly the size of Pluto, about 50 km narrower, and lies much further from the Sun. Its discovery is what forced the question.
 
 <figure class="photo">
   <img src="/img/learn/ceres-dawn.jpg" alt="A grey, round, heavily cratered world, with a small cluster of brilliant white spots inside one crater near the middle." width="1100" height="1100" loading="lazy" />

@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, Solar System facts", url: "https://science.nasa.gov/solar-system/solar-system-facts/" }
   - { label: "ESO, ALMA image of the disc around HL Tauri", url: "https://www.eso.org/public/news/eso1436/" }
@@ -13,6 +14,10 @@ sources:
   - { label: "Benisty et al., A Circumplanetary Disk Around PDS70c (ApJL, 2021)", url: "https://arxiv.org/abs/2108.07123" }
   - { label: "Raymond and Morbidelli, Planet formation: key mechanisms and global models", url: "https://arxiv.org/abs/2002.05756" }
   - { label: "NIST, How Do You Know the Age of Fossils and Other Old Things?", url: "https://www.nist.gov/node/1875781" }
+  - { label: "Woolfson, Planet formation and the evolution of the Solar System (arXiv 1709.07294)", url: "https://arxiv.org/abs/1709.07294" }
+  - { label: "NASA, How did the Moon form?", url: "https://science.nasa.gov/moon/formation/" }
+  - { label: "NASA Exoplanet Archive, confirmed planets", url: "https://exoplanetarchive.ipac.caltech.edu/" }
+  - { label: "Dunham et al., The Evolution of Protostars (arXiv 1401.1809): protostellar stage about 0.5 million years", url: "https://arxiv.org/abs/1401.1809" }
 questions:
   - kind: recall
     q: "Why are the inner planets small and rocky?"
@@ -42,12 +47,12 @@ A flat, spinning disc explains all four.
 
 | Stage | What happens | How long |
 |---|---|---|
-| A disc forms | The cloud collapses; what cannot fall in settles into a disc of gas with about one part in a hundred of dust | About 100,000 years |
-| Dust sticks | Grains collide gently and cling, growing to pebbles | Thousands to tens of thousands of years |
+| A disc forms | The cloud collapses; what cannot fall in settles into a disc of gas with about one part in a hundred of dust | About half a million years, for the whole stage in which the young star is still taking in gas |
+| Dust sticks | Grains collide gently and cling, growing to pebbles | Not well timed |
 | Planetesimals | Swarms of pebbles clump under their own gravity into bodies kilometres across | Not well understood |
-| Runaway | The biggest bodies pull in the most, and grow fastest | Up to a few million years |
-| The gas goes | The young Sun's light and wind clear the gas away. Giant planets must be finished by now | Within about 10 million years |
-| Final collisions | In the inner system, dozens of bodies the size of the Moon or Mars collide and merge into four planets | Tens of millions of years |
+| Runaway | The biggest bodies pull in the most, and grow fastest | Within about a million years for the first large bodies |
+| The gas goes | The young Sun's light and wind clear the gas away. Giant planets must be finished by now | About 5 million years here, and a few million round other young stars |
+| Final collisions | In the inner system, perhaps two dozen bodies between the size of the Moon and of Mars collide and merge into four planets | Tens of millions of years, and about 100 million for the Earth |
 
 The step from pebbles to planetesimals is the hard one. Pebbles tend to bounce or shatter, not stick, and they should spiral into the Sun before they grow. Current thinking is that they gather in dense swarms that collapse all at once.
 
@@ -62,15 +67,15 @@ The step from pebbles to planetesimals is the hard one. Pebbles tend to bounce o
 
 **Planets move.** The planets probably did not form exactly where they are. Computer models in which the giants shifted their orbits early on do a better job of explaining the thin asteroid belt, the tilted orbits in the Kuiper Belt and the small size of Mars. This is the least settled part of the story, and there are several competing versions.
 
-**Watching it elsewhere.** In 2014 the ALMA telescope in Chile made a sharp picture of the disc round HL Tauri, a star about 450 light years away and less than a million years old. It shows bright rings separated by dark gaps, of the kind forming planets would sweep clear. Many such discs have been pictured since. And more than 6,000 planets were known round other stars on NASA's list of 11 November 2026. Many of those systems look nothing like ours, with giant planets closer to their stars than Mercury is to the Sun, which is good evidence that planets migrate.
+**Watching it elsewhere.** In 2014 the ALMA telescope in Chile made a sharp picture of the disc round HL Tauri, a star about 450 light years away and less than a million years old. It shows bright rings separated by dark gaps, of the kind forming planets would sweep clear. Many such discs have been pictured since. And more than 6,000 planets were known round other stars on NASA's list of 11 November 2026. Many of those systems look nothing like ours, and some have giant planets closer to their stars than Mercury is to the Sun, which is good evidence that planets migrate.
 
-**An old idea.** The notion that the planets condensed from a spinning cloud is older than most of the evidence for it. The philosopher Immanuel Kant proposed it in 1755 and the mathematician Pierre-Simon Laplace worked it out more fully in 1796. It then fell out of favour for a long time, mainly because nobody could explain why the Sun turns so slowly: it has nearly all of the mass and yet almost none of the spin, which is mostly in the orbit of Jupiter. The idea came back for good in the 1980s, when telescopes began to find just such discs round young stars.
+**An old idea.** The notion that the planets condensed from a spinning cloud is older than most of the evidence for it. The philosopher Immanuel Kant proposed it in 1755 and the mathematician Pierre-Simon Laplace worked it out more fully in 1796. By the middle of the 19th century it had been given up, mainly because nobody could explain why the Sun turns so slowly: it has 99.87 per cent of the mass and yet only about 0.5 per cent of the spin, the rest being in the orbits of the planets. The modern version has ways to carry spin outwards through the disc, by forces inside it and by magnetic links, and telescopes have since found just such discs round young stars.
 
-**A worked example: the radioactive clock.** One kind of uranium turns into lead at a fixed pace. Half of any sample has gone after 4,468 million years. The oldest grains in meteorites are 4,567 million years old, which is a shade more than one such half-life, so 49 per cent of the uranium they started with is still there and 51 per cent has become lead (a sum). Measuring the ratio of the two in a grain gives its age. The same clock run on two different kinds of uranium at once gives the same answer, and that is why the figure can be quoted to within a million years or so.
+**A worked example: the radioactive clock.** One kind of uranium turns into lead at a fixed pace. Half of any sample has gone after about 4,468 million years. The oldest grains in meteorites are 4,567 million years old, which is a shade more than one such half-life, so 49 per cent of the uranium they started with is still there and 51 per cent has become lead (a sum). Measuring the ratio of the two in a grain gives its age. The same clock run on two different kinds of uranium at once gives the same answer, and that is why the figure can be quoted to within a million years or so.
 
-**How the Moon's origin is known.** The giant impact is not a guess from nowhere. The rocks brought back by the Apollo crews are a very close chemical match for the Earth's own outer rock, and unlike any meteorite. The Moon has only a small iron core, as it would if it were made from the outer layers of two bodies whose iron had already sunk to their centres. And its rocks are short of the substances that boil away easily, as if they had been strongly heated. Computer models of a glancing collision reproduce all three.
+**How the Moon's origin is known.** The giant impact is not a guess from nowhere. The rocks brought back by the Apollo crews are a very close chemical match for the Earth's own outer rock. The Moon has only a small iron core, as it would if it were made from the outer layers of two bodies whose iron had already sunk to their centres. And its rocks are short of the substances that boil away easily, as if they had been strongly heated. Computer models of an impact with a Mars-sized body can make a Moon like this. Details, such as why the oxygen matches so closely, are still being worked out.
 
-**Jupiter came first.** Meteorites fall into two families with slightly different mixtures of atoms, as if they came from two stores of material that were kept apart for a couple of million years. The simplest way to keep them apart is to have a large planet between them, opening a gap in the disc. On that evidence Jupiter's core had grown to many times the Earth's mass within about a million years of the start. It is probably the oldest planet.
+**Jupiter came first.** Meteorites fall into two families with slightly different mixtures of atoms, as if they came from two stores of material that were kept apart. The simplest way to keep them apart is to have a large planet between them, opening a gap in the disc. On that evidence Jupiter's core had grown to 10 to 20 times the Earth's mass within a million years or so of the first solids. It is probably the oldest planet.
 
 **A planet seen forming.** The young star PDS 70, about 370 light years away, has a disc with a wide gap in it, and two planets have been photographed inside the gap. They are several times the mass of Jupiter and are still pulling in gas. One of them has a small disc of its own, of the kind that Jupiter's four big moons are thought to have formed from.
 

@@ -256,6 +256,8 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
   .op-pic { margin: 0; }
   .signposts { margin: 1.2rem 0 0; max-width: 34rem; }
   .signposts summary { cursor: pointer; display: inline-flex; align-items: center; min-height: 44px; font: 400 .9375rem/1.3 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .signposts summary::after { content: '+'; margin-left: .7rem; font-size: 1.3em; line-height: 1; }
+  .signposts[open] summary::after { content: '\2212'; }
   .signposts ol { margin: .4rem 0 0; padding: 0 0 0 1.2rem; font: 400 1.05rem/1.5 var(--r-serif); }
   .signposts a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-soft); text-underline-offset: .2em; }
   .prose p[id^='part-'] { scroll-margin-top: calc(var(--header-h) + 1rem); }

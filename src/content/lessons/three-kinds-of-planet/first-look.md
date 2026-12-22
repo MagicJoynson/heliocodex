@@ -1,9 +1,15 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, the planets", url: "https://science.nasa.gov/solar-system/planets/" }
   - { label: "NASA NSSDC planetary fact sheets", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" }
   - { label: "NASA, Galileo's probe into Jupiter", url: "https://science.nasa.gov/mission/galileo-jupiter-atmospheric-probe/" }
   - { label: "IAU, 2006 General Assembly: Result of the IAU Resolution votes", url: "https://www.iau.org/IAU/Iau/News/PR2006/iau-2006-general-assembly-resolution-votes.aspx" }
+  - { label: "NASA Science, Uranus facts (hot dense fluid of icy materials; 4,982 °C near the core)", url: "https://science.nasa.gov/uranus/facts/" }
+  - { label: "NASA Science, Neptune facts (80% or more of the mass is a hot dense fluid of water, methane and ammonia)", url: "https://science.nasa.gov/neptune/facts/" }
+  - { label: "NASA Science, Pluto facts (reclassified in 2006; discovered 1930)", url: "https://science.nasa.gov/dwarf-planets/pluto/facts/" }
+  - { label: "NASA Science, Eris (about the same size as Pluto)", url: "https://science.nasa.gov/dwarf-planets/eris/" }
+  - { label: "NASA Science, Mars facts (two moons)", url: "https://science.nasa.gov/mars/facts/" }
 questions:
   - kind: recall
     q: "Which planets make up the “ice” group, and what are they mostly made of?"
@@ -12,7 +18,7 @@ questions:
   - kind: apply
     q: "You send a probe into Jupiter. What does it meet where the ground would be?"
     a: "No ground. The gas just gets thicker and hotter."
-    why: "Galileo’s probe sank for 58 minutes and went silent about 180 km down without reaching anything to land on."
+    why: "Galileo’s probe sent data for 58 minutes, and its transmitter failed about 180 km down, without reaching anything to land on."
   - kind: mistake
     q: "Could a spacecraft fly through a gas giant and come out the other side?"
     a: "No. A few hundred kilometres down the gas is as thick as a liquid."
@@ -50,7 +56,7 @@ The groups are in that order outward from the Sun, and that is no accident. Clos
 
 **How different in size?** Very. Jupiter is 11 times as wide as the Earth, and about 1,300 Earths would fit inside it. It has more than twice the mass of all the other planets put together. The Earth is the largest of the four rocky planets, and it is still small next to the smallest giant: Neptune is nearly four times as wide.
 
-**What happens if you fall into a gas giant?** One machine has tried. On 7 December 1995 a probe from NASA's Galileo spacecraft dropped into Jupiter on a parachute. It never reached anything to land on. It sent measurements for 58 minutes as it sank through the clouds, and went silent about 180 km down, where the pressure was already 23 times the air pressure on Earth and still climbing. Below that it melted, and then boiled away.
+**What happens if you fall into a gas giant?** One machine has tried. On 7 December 1995 a probe from NASA's Galileo spacecraft dropped into Jupiter on a parachute. It never reached anything to land on. It sent measurements for 58 minutes as it sank through the clouds. Its transmitter failed about 180 km down, where the pressure was already 23 times the air pressure on Earth and still climbing. Below that it melted, and then boiled away.
 
 **"Ice" does not mean cold.** The name of the third group misleads. Astronomers call water, ammonia and methane "ices" because they freeze easily out in the cold of space. Inside Uranus and Neptune the same stuff is at thousands of degrees and under enormous pressure. It is a hot, thick fluid, nothing like an ice cube.
 

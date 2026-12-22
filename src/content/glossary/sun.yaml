@@ -14,7 +14,7 @@ terms:
   - id: hydrogen
     term: Hydrogen
     short: "The lightest and commonest element, a single proton with a single electron."
-    more: "It makes up about 73% of the Sun by mass."
+    more: "It makes up about 74% of the Sun’s outer layers by mass."
     see: [helium, nuclear-fusion]
   - id: helium
     term: Helium
@@ -43,7 +43,7 @@ terms:
   - id: radiative-zone
     term: Radiative zone
     short: "The thick layer round the Sun's core where energy works its way outward as light, absorbed and given out again countless times."
-    more: "The gas is so dense that the journey takes many thousands of years."
+    more: "The gas is so dense that energy takes about 170,000 years to get from the core to just under the surface."
     see: [solar-core, convective-zone]
     lesson: what-the-sun-is
   - id: convective-zone
@@ -94,7 +94,7 @@ terms:
   - id: coronal-mass-ejection
     term: Coronal mass ejection
     also: [CME]
-    short: "A huge cloud of plasma thrown off the Sun, which can reach the Earth in one to three days."
+    short: "A huge cloud of plasma thrown off the Sun, which can reach the Earth in about 15 hours to several days."
     more: "When one arrives it can set off bright aurorae and disturb power grids and satellites."
     see: [solar-flare, aurora, solar-wind]
   - id: aurora

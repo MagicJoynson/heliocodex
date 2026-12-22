@@ -1,7 +1,6 @@
 ---
 sources:
-  - { label: "NASA JPL Horizons, state vectors of the Mars 2020 spacecraft, the Earth and Mars (Sun-centred, July 2020 to February 2021), queried 13 November 2026", url: "https://ssd.jpl.nasa.gov/horizons/" }
-  - { label: "NASA JPL Horizons, state vectors of Voyager 2 and Jupiter (Sun-centred, June to August 1979), queried 13 November 2026", url: "https://ssd.jpl.nasa.gov/horizons/" }
+  - { label: "NASA JPL Horizons, state vectors of the Mars 2020 spacecraft, the Earth and Mars (Sun-centred, July 2020 to February 2021) and of Voyager 2 and Jupiter (Sun-centred, June to August 1979), queried 13 November 2026", url: "https://ssd.jpl.nasa.gov/horizons/" }
   - { label: "NASA JPL, astrodynamic parameters (the gravity of the Sun, the Earth and Jupiter, and the astronomical unit)", url: "https://ssd.jpl.nasa.gov/astro_par.html" }
   - { label: "NASA NSSDC Mars fact sheet (Mars's distance from the Sun)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html" }
   - { label: "NASA, Mars 2020 Perseverance rover: launch and landing dates", url: "https://science.nasa.gov/mission/mars-2020-perseverance/" }

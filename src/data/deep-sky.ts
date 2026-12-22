@@ -1233,7 +1233,7 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'What stands out',
         paras: [
-          'Its arms look bright because of recently formed blue-white giant stars, and show more clearly in infrared. NASA says astronomers study flocculent spirals because what drives star formation in them is unclear. ESA describes the arms winding around a yellow core.',
+          'Its arms look bright because of recently formed hot blue-white stars, and show more clearly in infrared. NASA says astronomers study flocculent spirals because what drives star formation in them is unclear. ESA describes the arms winding around a yellow core.',
         ],
       },
       {
