@@ -86,12 +86,15 @@ import { PLANNED_LESSONS } from '../../data/plan';
     <div class="hang"><h2>Every named star, by colour and true brightness</h2><p class="note">How bright each star really is, not how bright it looks from here, against how hot it is. Most stars, the Sun among them, fall on one band; the giants and the dead stars sit apart. Touch or click a dot to meet that star.</p></div>
     <p class="hr-hint" id="hr-hint">Swipe sideways to see the whole chart →</p>
     <figure class="hr" aria-label="Hertzsprung-Russell chart of named stars. On a phone, scroll sideways.">
+      <div class="hr-view">
+      <div class="hr-scale" aria-hidden="true"><b>Suns</b>{lumTicks.map((t) => <span style={`top:${(t.y / H) * 100}%`}>{t.l.replace(/ Suns?$/, '')}</span>)}</div>
+      <div class="hr-scroll">
       <div class="hr-plot" id="hr-plot" role="application" tabindex="0" aria-label={`A chart of ${hr.length} named stars, by colour across and true brightness up the side. Arrow keys move from star to star; Enter opens the one you are on.`} data-w={W} data-h={H} data-dots={dots}>
       <canvas aria-hidden="true"></canvas>
       <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
         <defs><linearGradient id="hr-sky" x1="0" x2="1"><stop offset="0" stop-color="#9db4ff" stop-opacity=".07" /><stop offset=".5" stop-color="#fff4e8" stop-opacity=".03" /><stop offset="1" stop-color="#ff9b5a" stop-opacity=".07" /></linearGradient></defs>
         <rect x={PADL} y="10" width={W - PADL - 10} height={H - PADB - 10} fill="url(#hr-sky)" />
-        {lumTicks.map((t) => <g class="tick"><line x1={PADL} x2={W - 10} y1={t.y} y2={t.y} /><text x={PADL - 8} y={t.y + 4} text-anchor="end">{t.l}</text></g>)}
+        {lumTicks.map((t) => <g class="tick tick-y"><line x1={PADL} x2={W - 10} y1={t.y} y2={t.y} /><text x={PADL - 8} y={t.y + 4} text-anchor="end">{t.l}</text></g>)}
         {tempTicks.map((t) => <g class="tick"><line x1={t.x} x2={t.x} y1="10" y2={H - PADB} /><text x={t.x} y={H - PADB + 18} text-anchor="middle">{t.t.toLocaleString('en-GB')} K</text></g>)}
         <text class="axis" x={PADL} y={H - 6}>Hotter and bluer</text>
         <text class="axis" x={W - 10} y={H - 6} text-anchor="end">Cooler and redder</text>
@@ -99,13 +102,15 @@ import { PLANNED_LESSONS } from '../../data/plan';
         <text class="zone" x={hx(1.15)} y={hy(-2.2)}>Giants</text>
         <text class="zone" x={hx(0.95)} y={hy(9.5)} transform={`rotate(31 ${hx(0.95)} ${hy(9.5)})`}>The main band</text>
         <text class="zone" x={hx(-0.2)} y={hy(12.5)}>White dwarfs</text>
-        {[...placed].map(([, p]) => <text class="name" x={p.x.toFixed(1)} y={p.y.toFixed(1)} text-anchor={p.anchor}>{p.name}</text>)}
+        {[...placed].map(([slug, p]) => <text data-star={slug} class="name" x={p.x.toFixed(1)} y={p.y.toFixed(1)} text-anchor={p.anchor}>{p.name}</text>)}
         <circle cx={hx(0.65)} cy={hy(4.83)} r="7" class="sun" /><text class="name sun-name" x={hx(0.65) - 11} y={hy(4.83) + 18} text-anchor="end">The Sun</text>
-        <circle class="hr-ring" r="7" hidden /><text class="name hov"></text>
+        <circle class="hr-touch" hidden /><circle class="hr-ring" r="7" hidden /><text class="name hov"></text>
       </svg>
       <a class="hr-hot" tabindex="-1" aria-hidden="true" hidden></a>
-      <div class="hr-pick" hidden></div>
       </div>
+      </div>
+      </div>
+      <div class="hr-panel" hidden></div>
       <p class="vh" role="status" id="hr-said"></p>
       <noscript><p class="hr-noscript">The dots need JavaScript. Every star on the chart is in the lists of names below.</p></noscript>
       <figcaption>Colour from each star's measured B−V colour, turned into a surface temperature in kelvin (degrees above absolute zero) with Ballesteros's formula; true brightness from its distance and how bright it looks. The scale of brightness is in Suns, and each line is a hundred times the one below. Data: HYG database (CC BY-SA 4.0), with modern distances where they differ. With a keyboard, the arrow keys move from star to star and Enter opens one; the same stars are listed by name below.</figcaption>
@@ -189,13 +194,9 @@ import { PLANNED_LESSONS } from '../../data/plan';
 </style>
 
 <script>
-  // On a phone the H-R chart scrolls sideways; only then is it a stop for the keyboard.
-  const hrFrame = document.querySelector<HTMLElement>('figure.hr');
-  if (hrFrame) {
-    const syncHr = () => { if (hrFrame.scrollWidth > hrFrame.clientWidth + 1) hrFrame.tabIndex = 0; else hrFrame.removeAttribute('tabindex'); };
-    syncHr(); addEventListener('resize', syncHr);
-    hrFrame.addEventListener('scroll', () => { const h = document.getElementById('hr-hint'); if (h) h.hidden = true; }, { once: true, passive: true });
-  }
+  // On a phone the H-R chart scrolls sideways, under a brightness scale and above words that stay where they are.
+  const hrScroll = document.querySelector<HTMLElement>('.hr-scroll');
+  hrScroll?.addEventListener('scroll', () => { const h = document.getElementById('hr-hint'); if (h) h.hidden = true; }, { once: true, passive: true });
   import { chart } from '../../lib/sky/hrchart';
   const plot = document.getElementById('hr-plot');
   if (plot) chart(plot);
@@ -265,9 +266,12 @@ import { PLANNED_LESSONS } from '../../data/plan';
   .hr-hint { display: none; margin: 0 0 .6rem; font: 400 1rem/1.3 var(--r-serif); color: var(--accent); }
   @media (max-width: 760px) { .hr-hint:not([hidden]) { display: block; } }
   @media (max-width: 760px) {
-    .hr { overflow-x: auto; overscroll-behavior-x: contain; }
-    .hr-plot { margin-left: 84px; }
-    .hr:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .hr-view { display: grid; grid-template-columns: 4.4rem minmax(0, 1fr); }
+    .hr .hr-scale { display: block; }
+    .hr-scroll { overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+    /* the scale stands in its own column, so the empty strip the chart keeps for it is drawn off to the left */
+    .hr-plot { min-width: 640px; margin: 0 28px 0 -30px; }
+    .hr .tick-y text { display: none; }
     .hr .tick text, .hr .axis, .hr .name, .hr .hov { font-size: 21px !important; }
     .hr .zone { font-size: 21px !important; }
   }
@@ -276,22 +280,30 @@ import { PLANNED_LESSONS } from '../../data/plan';
   .hr-plot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .hr-plot canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   .hr-hot { position: absolute; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; }
-  .hr-hot[hidden], .hr-pick[hidden] { display: none; }
-  .hr-pick { position: absolute; z-index: 2; display: grid; gap: 4px; transform: translate(-50%, 14px); }
-  .hr-pick :global(a) { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 .9rem; border-radius: 999px; background: rgba(9,10,14,.96); border: 1px solid rgba(255,255,255,.28); color: var(--ink); font: 400 1rem/1 var(--r-serif); text-decoration: none; white-space: nowrap; }
-  .hr-ring { fill: none; stroke: #e9c48a; stroke-width: 1.5; }
-  .hr-ring[hidden] { display: none; }
-  .hr-pick.above { transform: translate(-50%, calc(-100% - 14px)); }
-  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .hr-hot[hidden], .hr-panel[hidden] { display: none; }
+  .hr-scroll { position: relative; min-width: 0; }
+  .hr-scale { display: none; position: relative; font: 400 .8125rem/1 var(--r-mono); color: var(--ink-faint); }
+  .hr-scale span { position: absolute; right: 8px; transform: translateY(-50%); }
+  .hr-scale b { position: absolute; right: 8px; top: -2px; font-weight: 400; }
+  .hr-panel { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+  .hr-panel :global(p) { flex-basis: 100%; margin: 0; font: 400 1rem/1.3 var(--r-serif); color: var(--ink-faint); }
+  .hr-panel :global(a) { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.28); color: var(--ink); font: 400 1rem/1 var(--r-serif); text-decoration: none; }
+  .hr-panel :global(a:first-of-type) { border-color: #e9c48a; }
+  .hr-ring, .hr-touch { fill: none; stroke: #e9c48a; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+  .hr-ring { stroke-width: 2.5; }
+  .hr .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .hr-touch { stroke-dasharray: 3 3; }
+  .hr-ring[hidden], .hr-touch[hidden] { display: none; }
   .hr .tick line { stroke: rgba(236,231,220,.08); }
   .hr .tick text, .hr .axis { font: 400 .9375rem var(--r-mono); fill: var(--ink-faint); letter-spacing: .04em; }
   .hr .zone { font: italic 300 17px var(--r-serif); fill: rgba(236,231,220,.42); }
   .hr .name { font: 400 .9375rem var(--r-serif); fill: var(--ink-soft); pointer-events: none; paint-order: stroke; stroke: #0d0d10; stroke-width: 3px; stroke-linejoin: round; }
   .hr .hov { fill: #ece7dc; }
+  /* the script places the star names once the dots are drawn, so they are not shown before */
+  .hr-plot:not([data-placed]) text[data-star] { display: none; }
   .hr .sun { fill: none; stroke: #e9c48a; stroke-width: 1.5; }
   .hr .sun-name { fill: #e9c48a; }
   .hr figcaption { font: 300 .9375rem/1.5 var(--r-serif); color: var(--ink-faint); margin-top: 1rem; max-width: 30em; }
-  @media (max-width: 760px) { .hr-plot { min-width: 640px; } .hr { overflow-x: auto; -webkit-overflow-scrolling: touch; } .hr figcaption { min-width: 0; } }
   .soon { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
   .soon li { border: 1px dashed rgba(233,196,138,.45); border-radius: 999px; padding: .45rem .9rem; display: flex; flex-direction: column; max-width: 22rem; }
   .soon b { font: 400 1rem/1.3 var(--r-serif); color: var(--ink-soft); }
