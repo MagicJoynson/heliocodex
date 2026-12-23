@@ -1714,7 +1714,7 @@ import { groups } from '../lib/nav';
       .eta button:hover, .eta button:focus-visible { color: var(--warm); border-color: rgba(241,201,142,.6); outline: none; }
       body.calm .eta { transition: none; }
       /* on a narrow screen the card sits above the row of controls */
-      @media (min-width: 601px) and (max-width: 940px) { .eta { bottom: calc(var(--bot) + 64px); } }
+      @media (min-width: 601px) and (max-width: 1023px) { .eta { bottom: calc(var(--bot) + 64px); } }
       body.touring .eta { opacity: 0; pointer-events: none; }
       .coach { position: fixed; z-index: 17; left: 50%; bottom: calc(var(--bot) + 132px); transform: translateX(-50%); display: flex; align-items: center; gap: 18px; padding: 14px 20px; max-width: calc(100vw - 32px); background: var(--glass); border: 1px solid var(--line); border-radius: 14px; }
       .coach[hidden] { display: none; }
