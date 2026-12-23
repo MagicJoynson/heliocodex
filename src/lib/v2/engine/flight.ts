@@ -32,6 +32,8 @@ export interface Focus {
   flat?: boolean;
   /** the lowest you circle it, metres above the surface */
   floor?: number;
+  /** the same, for a world whose map runs out before you reach it; unlike `floor` the view does not lean */
+  hold?: number;
   /** low over a world with rings, the view turns to face its equator: the world's north pole */
   pole?: () => V3;
 }
@@ -297,7 +299,7 @@ export function createFlight(canvas: HTMLElement) {
     if (len(side) > 0.01 && el) { const w = new THREE.Vector3(...o).applyAxisAngle(new THREE.Vector3(...side), -el); o = [w.x, w.y, w.z]; }
     return clampEl(norm(o));
   }
-  const minDistOf = (f: Focus, d: V3) => (f.radius > 0 ? f.radius + (f.flat ? f.ground?.(d) ?? 0 : Math.max(0, f.ground?.(d) ?? 0)) + (f.floor ?? Math.max(f.radius * 0.0012, 400)) : 1e3);
+  const minDistOf = (f: Focus, d: V3) => (f.radius > 0 ? f.radius + (f.flat ? f.ground?.(d) ?? 0 : Math.max(0, f.ground?.(d) ?? 0)) + (f.floor ?? f.hold ?? Math.max(f.radius * 0.0012, 400)) : 1e3);
   const MAX_DIST = 2e27;
 
   const ease = (u: number) => (u < 0.5 ? 4 * u ** 3 : 1 - Math.pow(-2 * u + 2, 3) / 2);
@@ -466,7 +468,7 @@ export function createFlight(canvas: HTMLElement) {
       let lo = minDistOf(focus, dir);
       // closer and further are a share of the height above the world, not of the distance to its centre, which near the ground
       // would turn one notch of the wheel into a fall
-      const base = focus.radius > 0 ? lo - (focus.floor ?? Math.max(focus.radius * 0.0012, 400)) : 0;
+      const base = focus.radius > 0 ? lo - (focus.floor ?? focus.hold ?? Math.max(focus.radius * 0.0012, 400)) : 0;
       const high = (d: number) => Math.log(Math.max(1, d - base));
       if (loCap < lo) {
         // the limit rises into place like a spring settling (starts from rest, no jump): about a second
