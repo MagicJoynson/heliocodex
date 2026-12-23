@@ -53,17 +53,20 @@ export function compare(km: number): string {
     return t === 5 ? `About half ${next.of}.` : `About ${tenths[t]} of ${next.of}.`;
   }
   const times = km / below.km;
+  if (below.of === 'a light year' && times >= 1.05) return `About ${n(times)} light years.`;
   return times < 1.05 ? `About the same as ${below.of}.` : `About ${n(times)} times ${below.of}.`;
 }
 
 // Where each name goes. Worked out at build time for the narrowest screen each layout serves, so that no name
-// touches another and no line runs through one; on anything wider there is only more room.
+// touches another and no line runs through one. Text keeps its size as the rule grows, so a name that sits clear of a line
+// on a phone can meet it on a tablet: each layout is tried at every width given, and the first is the narrowest.
 export interface Place { row: number; flip: boolean }
 const textWidth = (name: string, value: string) => Math.max(name.length * 7.4, value.length * 7.9) + 18;
 const span = (x: number, len: number, flip: boolean): [number, number] => (flip ? [x - len, x] : [x, x + len]);
 /** Rows 0 to 2 are above the line (2 nearest it), rows 3 to 5 below (3 nearest it). */
-export function place(km: number, name: string, shown: number[], width: number): { me: Place; marks: (Place | null)[]; cost: number } {
+export function place(km: number, name: string, shown: number[], widths: number[]): { me: Place; marks: (Place | null)[]; cost: number } {
   const { at } = rule(km);
+  const width = widths[0], grow = widths.map((w) => w / width);
   const items = shown.map((i) => ({ i, x: (at(LANDMARKS[i].km) / 100) * width, len: textWidth(LANDMARKS[i].name, LANDMARKS[i].value),
     rows: i === 7 ? [1, 0] : i === 6 ? [4, 3] : i % 2 ? [2, 1] : [3, 4] }));
   const mx = (at(km) / 100) * width, mlen = name.length * 9.1 + 12;
@@ -72,11 +75,13 @@ export function place(km: number, name: string, shown: number[], width: number):
   let best: { cost: number; me: Place; marks: Place[] } | null = null;
   const marks: Place[] = [];
   const cost = (a: Place, ax: number, alen: number, b: Place, bx: number, blen: number) => {
-    const [a0, a1] = span(ax, alen, a.flip), [b0, b1] = span(bx, blen, b.flip);
     let c = 0;
-    if (a.row === b.row && a0 < b1 && b0 < a1) c += 100;
-    if (ax > b0 + 2 && ax < b1 - 2 && between(a.row, b.row)) c += a.row === b.row ? 0 : 100;
-    if (bx > a0 + 2 && bx < a1 - 2 && between(b.row, a.row)) c += a.row === b.row ? 0 : 100;
+    for (const g of grow) {
+      const ap = ax * g, bp = bx * g, [a0, a1] = span(ap, alen, a.flip), [b0, b1] = span(bp, blen, b.flip);
+      if (a.row === b.row && a0 < b1 && b0 < a1) c += 100;
+      if (ap > b0 + 2 && ap < b1 - 2 && between(a.row, b.row)) c += a.row === b.row ? 0 : 100;
+      if (bp > a0 + 2 && bp < a1 - 2 && between(b.row, a.row)) c += a.row === b.row ? 0 : 100;
+    }
     return c;
   };
   const outside = (x: number, len: number, flip: boolean) => { const [a, b] = span(x, len, flip); return (a < -2 || b > width + 2 ? 1000 : 0); };

@@ -186,7 +186,7 @@ const moonR2 = MOON_KM * sk2;
               <text x={meCx} y={SH - 14} text-anchor="middle" class="s-t me">{b.name}</text>
               {cmp && <text x={moonCx} y={SH - 14} text-anchor="middle" class="s-t">Our Moon</text>}
             </svg>
-            <figcaption><b data-k="diagram">A diagram.</b> {b.name}, {cmp ? 'our Moon and ' : ''}{nameOf(b.parent)}, drawn to one scale from their measured sizes, as plain discs.{parR > 96 && <> At this scale {nameOf(b.parent)} is so large that only a gently curving stretch of its edge fits.</>}<span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
+            <figcaption><b data-k="diagram">A diagram.</b> {b.name}, {cmp ? 'our Moon and ' : ''}{nameOf(b.parent)}, drawn to one scale from their measured sizes, as plain discs.{parR > 96 && <> At this scale {nameOf(b.parent)} is so large that only part of it fits.</>}<span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
           </figure>
         )}
         {sized && (

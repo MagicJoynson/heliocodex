@@ -10,8 +10,8 @@ const above = LANDMARKS.findIndex((l) => l.km >= km);
 const near = above === -1 ? [6, 7] : above === 0 ? [0, 7] : [above - 1, above, 7];
 // a label near the right-hand end reads leftwards; the narrower the screen, the sooner
 // one arrangement for wide screens (every landmark) and one for narrow ones (only the neighbours and the far end)
-const wide = place(km, name, LANDMARKS.map((_, i) => i), 880);
-const slim = place(km, name, near, 286);
+const wide = place(km, name, LANDMARKS.map((_, i) => i), [880]);
+const slim = place(km, name, near, [286, 480, 720, 960]);
 // only the rows in use take up height
 const rows = (l: ReturnType<typeof place>) => {
   const used = [l.me.row, ...l.marks.flatMap((m) => (m ? [m.row] : []))];
@@ -56,7 +56,7 @@ const vars = (p: { row: number }, q?: { row: number }) => `--r:${p.row};--pr:${(
   .scale-me.up, .scale ol li.up { top: calc((var(--row) - var(--t0)) * var(--h)); height: calc((3 - var(--row)) * var(--h)); justify-content: flex-start; }
   .scale-me.down, .scale ol li.down { top: var(--line); height: calc((var(--row) - 2) * var(--h)); justify-content: flex-end; }
   .scale-me { transform: translateX(-1px); border-left: 2px solid var(--accent, #ffb347); z-index: 0; }
-  .scale-me span { width: max-content; padding: 0 0 0 .5rem; font: 400 .9375rem/1.2 'IBM Plex Mono', ui-monospace, monospace; color: var(--accent, #ffb347); background: #0b0b0c; }
+  .scale-me span { width: max-content; padding: 0 0 0 .5rem; font: 400 .9375rem/1.2 'IBM Plex Mono', ui-monospace, monospace; color: var(--accent, #ffb347); }
   .scale-me.flip { transform: translateX(calc(-100% + 1px)); border-left: 0; border-right: 2px solid var(--accent, #ffb347); align-items: flex-end; }
   .scale-me.flip span { padding: 0 .5rem 0 0; }
   .scale-line { position: absolute; left: 0; right: 0; top: var(--line); height: 1px; background: rgba(236,231,220,.45); }
@@ -69,7 +69,7 @@ const vars = (p: { row: number }, q?: { row: number }) => `--r:${p.row};--pr:${(
   .scale ol a span, .scale-all a span { text-decoration: underline; text-decoration-color: rgba(233, 196, 138, .5); text-underline-offset: .18em; text-decoration-thickness: 1px; }
   .scale ol a:hover span, .scale ol a:focus-visible span { color: var(--accent, #ffb347); text-decoration-color: var(--accent, #ffb347); }
   .scale ol a:focus-visible { outline: 2px solid var(--accent, #ffb347); outline-offset: 2px; }
-  .scale ol span, .scale ol small { display: block; width: max-content; padding: 0 .5rem; background: #0b0b0c; }
+  .scale ol span, .scale ol small { display: block; width: max-content; padding: 0 .5rem; }
   .scale ol small { font: 400 .8125rem/1.3 'IBM Plex Mono', ui-monospace, monospace; color: var(--ink-faint, #a59f92); }
   .scale-key { margin: 1.3rem 0 .8rem; font: 400 .8125rem/1.4 'IBM Plex Mono', ui-monospace, monospace; color: var(--ink-faint, #a59f92); }
   .scale-all { display: none; }
