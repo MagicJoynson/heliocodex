@@ -1,87 +1,58 @@
 ---
-import { PLANNED_LESSONS } from '../../data/plan';
+import Continue from '../../components/Continue.astro';
 import Reading from '../../layouts/Reading.astro';
-import tones from '../../data/image-tones.json';
 import { PACKS, packLessons } from '../../lib/learn/packs';
-import { PLACES, SUBJECT_ORDER, along, thumb } from '../../lib/learn/map';
-import { allLessons, allTerms, allFacts, STRAND_NAMES, LEVEL_NAMES, LEVEL_ORDER, levelOf, type Lesson } from '../../lib/v2/margin/content';
+import { SUBJECT_ORDER } from '../../lib/learn/map';
+import { allLessons, allTerms, allFacts, STRAND_NAMES, levelOf, type Lesson } from '../../lib/v2/margin/content';
 
 const [lessons, terms, facts] = await Promise.all([allLessons(), allTerms(), allFacts()]);
 const byId = new Map(lessons.map((l) => [l.id, l]));
-const inStrand = (id: string) => lessons.filter((l) => l.data.strand === id);
 const words = (s: string) => (s.match(/\S+/g) ?? []).length;
 const minutes = (l: Lesson, level: string) => {
   const lv = l.levels.find((x) => levelOf(x) === level);
   return lv ? Math.max(1, Math.round(words((lv.body ?? '').replace(/<[^>]+>/g, ' ')) / 200)) : 0;
 };
-const levelsOf = (l: Lesson) => LEVEL_ORDER.filter((k) => l.levels.some((x) => levelOf(x) === k));
-const hasLevel = (k: string) => lessons.filter((l) => levelsOf(l).includes(k)).length;
 const packMinutes = (ids: string[]) => ids.reduce((n, id) => { const l = byId.get(id); return n + (l ? minutes(l, 'first-look') : 0); }, 0);
 
-// each lesson gets a picture of its own where it has one: the first good photograph no other lesson on this page has taken
-const lit = tones as Record<string, number>;
-const taken = new Set<string>(['/img/learn/earth-blue-marble-apollo-17.jpg']);
-const pic = (l: Lesson) => {
-  const found: string[] = [];
-  for (const lv of l.levels) for (const m of (lv.body ?? '').matchAll(/src="(\/img\/learn\/(?!charts\/)[^"]+\.(?:jpg|png|webp))"/g)) found.push(m[1]);
-  const own = found.find((x) => (lit[x] ?? 1) >= 0.08 && !taken.has(x));
-  if (own) { taken.add(own); return { src: own, face: false }; }
-  const t = thumb(l);
-  if (t) taken.add(t.src);
-  return t;
+// a route's round picture is its own photograph, except where that one says little at this size or is already the page's opening picture
+const DISC: Record<string, string> = {
+  'the-night-sky': '/img/learn/star-trails-paranal-eso.jpg',
+  'galaxies-and-the-universe': '/img/learn/whirlpool-m51-hubble.jpg',
+  'other-worlds-and-life': '/img/learn/enceladus-jets-cassini.jpg',
 };
-
-const SHOWN = 2;
-const subjects = SUBJECT_ORDER.filter((id) => inStrand(id).length).map((id) => {
-  const place = PLACES.find((p) => p.strand === id);
-  const list = inStrand(id);
-  return { id, name: STRAND_NAMES[id], list, shown: list.slice(0, SHOWN).map((l) => ({ l, t: pic(l) })), place, more: (PLANNED_LESSONS[id]?.length ?? 0) > 0, a: place ? along(place.from) : 0, b: place ? along(place.to) : 0 };
-});
-// a route's round picture is its own photograph, unless a lesson on this page has already taken it: then the first other good photograph from its lessons
-const routePic = (p: (typeof PACKS)[number]) => {
-  if (!taken.has(p.photo.src)) { taken.add(p.photo.src); return p.photo.src; }
-  for (const id of packLessons(p)) {
-    const l = byId.get(id);
-    if (!l) continue;
-    for (const lv of l.levels) for (const m of (lv.body ?? '').matchAll(/src="(\/img\/learn\/(?!charts\/)[^"]+\.(?:jpg|png|webp))"/g)) {
-      if ((lit[m[1]] ?? 1) >= 0.08 && !taken.has(m[1])) { taken.add(m[1]); return m[1]; }
-    }
-  }
-  return p.photo.src;
-};
-const places = subjects.filter((s) => s.place);
-const ideas = subjects.filter((s) => !s.place);
-const tint = (t: number) => `color-mix(in oklab, #f0c27a, #8eaeff ${Math.round(t * 100)}%)`;
 const first = PACKS[0];
-const routes = PACKS.slice(1).map((p) => ({ p, src: routePic(p) }));
+// three or four lessons from each route, named so a reader can tell the routes apart (desktop only)
+const TOPICS: Record<string, string[]> = {
+  'the-night-sky': ['constellations', 'why-the-sky-turns', 'seasons', 'phases-and-eclipses'],
+  'the-solar-system': ['the-moon', 'rings', 'comets', 'what-counts-as-a-planet'],
+  'stars': ['the-nearest-stars', 'nebulae-and-star-birth', 'supernovae', 'white-dwarfs'],
+  'black-holes': ['the-event-horizon', 'supernovae', 'gravitational-waves'],
+  'gravity': ['what-an-orbit-is', 'tides', 'how-a-rocket-works', 'gravity-as-a-lens'],
+  'light': ['telescopes', 'reading-starlight', 'messengers-other-than-light'],
+  'galaxies-and-the-universe': ['the-milky-way', 'kinds-of-galaxy', 'the-cosmic-web', 'the-oldest-light'],
+  'other-worlds-and-life': ['how-planets-are-found', 'trappist-1', 'the-habitable-zone', 'are-we-alone'],
+  'exploring-space': ['how-a-rocket-works', 'the-moon', 'robot-explorers', 'living-in-space'],
+  'how-we-know': ['why-the-sky-turns', 'finding-neptune', 'how-big-is-the-universe'],
+};
+const topics = (p: (typeof PACKS)[number]) => (TOPICS[p.id] ?? []).map((id) => {
+  const l = byId.get(id);
+  if (!l || !packLessons(p).includes(id)) throw new Error(`/learn: ${id} is not a lesson in the route ${p.id}`);
+  return l.data.title;
+});
+const routes = PACKS.slice(1).map((p) => ({ p, src: DISC[p.id] ?? p.photo.src, about: topics(p) }));
 const n = lessons.length;
-const deeper = lessons.filter((l) => levelsOf(l).includes('the-physics') || levelsOf(l).includes('the-frontier'));
+const subjects = SUBJECT_ORDER.filter((id) => lessons.some((l) => l.data.strand === id));
 const START_PIC = { src: '/img/learn/earth-blue-marble-apollo-17.jpg', width: 1100, height: 1100 };
-import Continue from '../../components/Continue.astro';
 ---
-<Reading title="Lessons" path="/learn" description={`${n} lessons on ${subjects.length} subjects, from the ground under your feet to the oldest light, each written at up to four depths.`}>
+<Reading title="Lessons" path="/learn" description={`${n} astronomy lessons on ${subjects.length} subjects, gathered into routes that start from nothing and go on as far as the equations.`}>
   <script is:inline src="/continue.js" slot="head"></script>
   <header class="reading-head with-pic" style="--pic: url(/img/learn/orion-nebula-hubble.jpg)">
     <p class="label">Learn</p>
-    <h1>Every lesson, in one place</h1>
-    <p class="lead">{n} lessons on {subjects.length} subjects, from the ground under your feet to the oldest light. Each is written at more than one depth, so you can stop at the idea or go on to the numbers and the equations.</p>
+    <h1>Astronomy lessons</h1>
+    <p class="lead">Pick a route and read it in order. {n} lessons, each written at more than one depth.</p>
   </header>
 
   <Continue variant="row" />
-
-  <section class="depths" aria-labelledby="depth-h">
-    <h2 id="depth-h" class="vh">The four depths</h2>
-    <ol>
-      {LEVEL_ORDER.map((k, i) => (
-        <li>
-          <span class="dp-bars" aria-hidden="true">{LEVEL_ORDER.map((_, j) => <i class:list={{ on: j <= i }} />)}</span>
-          <span class="dp-name">{LEVEL_NAMES[k].name}</span>
-          <span class="dp-about">{LEVEL_NAMES[k].reader}</span>
-          <span class="dp-count">{hasLevel(k) === n ? `All ${n} lessons` : `${hasLevel(k)} ${hasLevel(k) === 1 ? 'lesson' : 'lessons'}`}</span>
-        </li>
-      ))}
-    </ol>
-  </section>
 
   <section class="start" aria-labelledby="start-h">
     <a class="start-pic" href={`/learn/packs/${first.id}`} tabindex="-1" aria-hidden="true"><img src={START_PIC.src} alt="" width={START_PIC.width} height={START_PIC.height} /></a>
@@ -102,14 +73,17 @@ import Continue from '../../components/Continue.astro';
       <p>One subject gathered from every part of the site, in the order that makes it easiest to follow.</p>
     </div>
     <ul>
-      {routes.map(({ p, src }) => {
+      {routes.map(({ p, src, about }) => {
         const ids = packLessons(p);
         return (
           <li>
             <a href={`/learn/packs/${p.id}`}>
-              <span class="r-disc"><img src={src} alt="" width="64" height="64" loading="lazy" decoding="async" /></span>
-              <span class="r-name">{p.name}</span>
-              <span class="r-meta">{ids.length} lessons · about {packMinutes(ids)} min</span>
+              <span class="r-disc"><img src={src} alt="" width="88" height="88" loading="lazy" decoding="async" /></span>
+              <span class="r-words">
+                <span class="r-name">{p.name}</span>
+                <span class="r-topics">{about.join(' · ')}</span>
+                <span class="r-meta">{ids.length} lessons · about {packMinutes(ids)} min</span>
+              </span>
             </a>
           </li>
         );
@@ -117,81 +91,25 @@ import Continue from '../../components/Continue.astro';
     </ul>
   </section>
 
-  <section class="catalogue" aria-labelledby="all-h">
+  <section class="choose" aria-labelledby="choose-h">
     <div class="sec-head">
-      <h2 id="all-h">By subject</h2>
-      <p>Near to far, by how long their light takes to reach you. Each shows where to begin; the link opens every lesson on it.</p>
+      <h2 id="choose-h">Or choose your own</h2>
+      <p>Every lesson is listed by subject, and can be filtered by how deep it goes.</p>
     </div>
-    <div class="grid">
-      {subjects.map((s, si) => (
-        <section class="subject" id={`s-${s.id}`} aria-labelledby={`h-${s.id}`}>
-          <header>
-            <h3 id={`h-${s.id}`}><a href={`/learn/subject/${s.id}`}>{s.name}</a>{s.more && <span class="outline-n" aria-hidden="true"></span>}</h3>
-            {s.place ? (
-              <p class="reach">
-                <span class="mini" aria-hidden="true"><span class:list={['mini-bar', { dot: s.b - s.a < 0.012 }]} style={`--a:${s.a};--b:${s.b};--tint:${tint((s.a + s.b) / 2)}`} /></span>
-                {s.place.reach}
-              </p>
-            ) : <p class="reach">Runs through every place</p>}
-          </header>
-          <ol class="rows">
-            {s.shown.map(({ l, t }, i) => (
-              <li class:list={{ extra: i >= 2, lead: i === 0 }} data-lesson={l.id}>
-                <a href={`/learn/${l.id}`}>
-                  <span class="c-pic">{i === 0 && t ? <img src={t.src} class:list={[{ face: t.face }]} alt="" width="160" height="100" loading="lazy" decoding="async" /> : null}</span>
-                  <span class="c-words">
-                    {i === 0 && l.data.title.toLowerCase() === s.name.toLowerCase() ? (
-                      <>
-                        <span class="c-title"><span class="c-first">Begin · </span><span class="vh">{l.data.title}. </span>{l.data.summary}</span>
-                      </>
-                    ) : (
-                      <>
-                        <span class="c-title">{i === 0 && <span class="c-first">Begin · </span>}{l.data.title}</span>
-                        <span class="c-line">{l.data.summary}</span>
-                      </>
-                    )}
-                    <span class="c-meta"><span class="dp-bars" aria-hidden="true">{LEVEL_ORDER.map((k) => <i class:list={{ on: levelsOf(l).includes(k) }} />)}</span><span>{levelsOf(l).length} depths</span><span class="sep" aria-hidden="true">·</span><span>{minutes(l, 'first-look')} min first look</span></span>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ol>
-          <p class="all"><a href={`/learn/subject/${s.id}`}>{s.list.length > SHOWN ? `All ${s.list.length} lessons` : `The ${s.list.length === 1 ? 'lesson' : `${s.list.length} lessons`} in order`}<span aria-hidden="true"> →</span></a></p>
-        </section>
-      ))}
-    </div>
-  </section>
-
-  <section class="deeper" aria-labelledby="deep-h">
-    <div class="sec-head">
-      <h2 id="deep-h">For the equations</h2>
-      <p>{deeper.length} lessons go on to a depth with the physics worked through, and a few to what is still argued over.</p>
-    </div>
-    <ul>{deeper.map((l) => <li><a href={`/learn/${l.id}`}>{l.data.title}</a></li>)}</ul>
+    <p class="choose-go"><a href="/learn/all">All {n} lessons</a></p>
+    <ul>{subjects.map((id) => <li><a href={`/learn/subject/${id}`}>{STRAND_NAMES[id]}</a></li>)}</ul>
     <p class="look"><a href="/glossary">Glossary</a>, {terms.length} words in one plain sentence each. <a href="/learn/facts">Facts</a>, {facts.length} short ones with a number and where it comes from.</p>
   </section>
 </Reading>
 
 <style>
   h2 { font: 400 clamp(1.6rem, 2.6vw, 2.1rem)/1.12 var(--r-serif); letter-spacing: -.01em; margin: 0; }
-  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .sec-head { display: grid; gap: .6rem; margin-bottom: 1.8rem; max-width: 44rem; }
+  .sec-head { display: grid; gap: .6rem; margin-bottom: 1.5rem; max-width: 44rem; }
   .sec-head p { font: 300 1.05rem/1.5 var(--r-serif); color: var(--ink-faint); margin: 0; }
 
-  /* the four depths, set out once as a key: more bars lit, more depth */
-  .depths ol { list-style: none; margin: 0 0 2.2rem; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 2rem; border-top: 1px solid var(--rule); }
-  .depths li { display: grid; gap: .3rem; padding: 1.2rem 0 .4rem; align-content: start; }
-  .dp-bars { display: inline-flex; gap: 3px; align-items: flex-end; height: 14px; }
-  .dp-bars i { display: block; width: 5px; height: 6px; background: rgba(236,231,220,.18); border-radius: 1px; }
-  .dp-bars i:nth-child(2) { height: 8px; } .dp-bars i:nth-child(3) { height: 11px; } .dp-bars i:nth-child(4) { height: 14px; }
-  .dp-bars i.on { background: var(--accent); }
-  .dp-name { font: 400 1.22rem/1.2 var(--r-serif); margin-top: .3rem; }
-  .dp-count { display: block; margin-top: .35rem; font: 400 .9375rem/1.3 var(--r-mono); letter-spacing: .06em; color: var(--ink-faint); }
-  .dp-about { font: 300 1rem/1.4 var(--r-serif); color: var(--ink-soft); }
-
-  .start { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: 2rem 3.5rem; align-items: center; padding: 2.2rem 0 2.4rem; border-top: 1px solid var(--rule); }
-  .start-pic { display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 4px; background: #000; }
-  .start-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .start { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: 2rem 3.5rem; align-items: center; padding: 1.3rem 0 1.4rem; border-top: 1px solid var(--rule); }
+  .start-pic { display: block; aspect-ratio: 16 / 9; overflow: hidden; }
+  .start-pic img { width: 100%; height: 100%; object-fit: contain; display: block; mix-blend-mode: lighten; }
   .start h2 { font: 300 clamp(2rem, 3.4vw, 2.8rem)/1.05 var(--r-serif); letter-spacing: -.015em; margin: .7rem 0 .9rem; }
   .start-line { font: 300 1.12rem/1.6 var(--r-serif); color: var(--ink-soft); margin: 0; }
   .start-go { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; margin: 1.6rem 0 0; font: 400 1rem/1.3 var(--r-serif); letter-spacing: 0; text-transform: none; }
@@ -200,100 +118,38 @@ import Continue from '../../components/Continue.astro';
   .start-link { text-decoration: none; border-bottom: 1px solid rgba(233,196,138,.5); padding: 10px 0 3px; }
 
   /* routes: a plain ruled list in two columns, a small round photograph leading each */
-  .routes { padding: 2.4rem 0 2.4rem; border-top: 1px solid var(--rule); }
+  .routes { padding: 1.9rem 0 1.8rem; border-top: 1px solid var(--rule); }
   .routes ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 3.5rem; }
-  .routes a { display: grid; grid-template-columns: 3.6rem minmax(0, 1fr); grid-template-areas: 'disc name' 'disc meta'; gap: .15rem 1.2rem; align-items: center; padding: 1rem 0; border-top: 1px solid var(--rule); text-decoration: none; color: var(--ink); }
-  .r-disc { grid-area: disc; width: 3.6rem; height: 3.6rem; border-radius: 50%; overflow: hidden; background: #000; box-shadow: 0 0 0 1px var(--rule); }
+  .routes a { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 1.4rem; align-items: center; padding: .65rem 0; border-top: 1px solid var(--rule); text-decoration: none; color: var(--ink); height: 100%; box-sizing: border-box; }
+  .routes li { max-width: none; }
+  .r-disc { width: 5.5rem; height: 5.5rem; border-radius: 50%; overflow: hidden; background: #000; box-shadow: 0 0 0 1px var(--rule); }
   .r-disc img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .r-name { grid-area: name; font: 400 1.25rem/1.25 var(--r-serif); align-self: end; }
-  .r-meta { grid-area: meta; font: 400 .9375rem/1.5 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); align-self: start; }
+  .r-words { display: grid; gap: .25rem; }
+  .r-name { font: 400 1.25rem/1.25 var(--r-serif); }
+  .r-topics { font: 300 1rem/1.4 var(--r-serif); color: var(--ink-soft); }
+  .r-meta { font: 400 .9375rem/1.5 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); }
   .routes a:hover .r-name { color: var(--accent); }
   .routes a:hover .r-disc { box-shadow: 0 0 0 1px var(--accent), 0 0 20px rgba(233,196,138,.25); }
 
-  /* by subject: two columns of ruled sections, each showing where to begin and a way into the rest */
-  .catalogue { padding: 2.8rem 0 1rem; border-top: 1px solid var(--rule); }
-  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 4rem; grid-auto-flow: row dense; }
-  .subject { padding: 1.3rem 0 1.8rem; border-top: 1px solid var(--rule); scroll-margin-top: 5rem; }
-  .subject header { display: grid; gap: .4rem; padding-bottom: .9rem; }
-  .subject h3 { font: 400 clamp(1.55rem, 2.2vw, 1.9rem)/1.15 var(--r-serif); letter-spacing: -.01em; margin: 0; }
-  .subject h3 a { text-decoration: none; }
-  .subject h3 a:hover { color: var(--accent); }
-  .reach { display: flex; align-items: center; gap: .8rem; font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); margin: 0; }
-  .mini { position: relative; width: 6.5rem; height: 12px; flex: none; }
-  .mini::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--rule); }
-  .mini-bar { position: absolute; top: 50%; left: calc(var(--a) * 100%); width: max(calc((var(--b) - var(--a)) * 100%), 8px); height: 5px; margin-top: -2.5px; border-radius: 3px; background: var(--tint); box-shadow: 0 0 10px color-mix(in srgb, var(--tint) 45%, transparent); }
-  .mini-bar.dot { width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; }
-  .rows { list-style: none; margin: 0; padding: 0; }
-  .rows li { border-top: 1px solid var(--rule); }
-  .rows a { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 1.2rem; align-items: center; padding: .8rem 0; color: var(--ink); text-decoration: none; }
-  .c-pic { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #000; border-radius: 3px; }
-  .c-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
-  .c-pic img.face { object-fit: contain; transform: scale(.82); }
-  .rows li:not(.lead) a { grid-template-columns: minmax(0, 1fr); padding: .6rem 0; }
-  .rows li:not(.lead) .c-pic, .rows li:not(.lead) .c-line { display: none; }
-  .rows a:hover .c-pic img:not(.face) { transform: scale(1.04); }
-  .c-words { display: grid; gap: .35rem; }
-  .c-title { font: 400 1.25rem/1.2 var(--r-serif); }
-  li.is-read .c-title::after { content: ' · Read'; font: 400 .9375rem/1 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
-  .c-first { font: 400 1rem/1 var(--r-serif); letter-spacing: 0; text-transform: none; color: var(--accent); }
-  .rows a:hover .c-title { color: var(--accent); }
-  .c-line { font: 300 1rem/1.45 var(--r-serif); color: var(--ink-soft); }
-  .c-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .6rem; font: 400 .9375rem/1.6 var(--r-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-faint); }
-  .c-meta .dp-bars { margin-right: .3rem; }
-  .all { margin: .4rem 0 0; padding-top: .6rem; border-top: 1px solid var(--rule); font: 400 1rem/1.3 var(--r-serif); letter-spacing: 0; text-transform: none; }
-  .all a { text-decoration: none; border-bottom: 1px solid rgba(233,196,138,.5); padding: 10px 0 3px; }
-  .all a:focus-visible, .rows a:focus-visible, .routes a:focus-visible, .deeper a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  /* the other way in: every lesson on one page, or one subject */
+  .choose { padding: 1.9rem 0 0; border-top: 1px solid var(--rule); }
+  .choose-go { margin: 0 0 1.4rem; }
+  .choose-go a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border: 1px solid rgba(233,196,138,.55); border-radius: 999px; font: 400 1rem/1.3 var(--r-serif); text-decoration: none; color: var(--ink); }
+  .choose-go a:hover { border-color: var(--accent); color: var(--accent); }
+  .choose ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 2rem; }
+  .choose li { max-width: none; border-top: 1px solid var(--rule); }
+  .choose li a { display: flex; align-items: center; min-height: 44px; height: 100%; box-sizing: border-box; padding: .35rem 0; font: 300 1.04rem/1.35 var(--r-serif); text-decoration: none; }
+  .choose li a:hover { color: var(--accent); }
+  .choose a:focus-visible, .routes a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .look { font: 300 1.02rem/1.6 var(--r-serif); color: var(--ink-faint); margin: 1.2rem 0 0; }
 
-  .deeper { padding: 2.8rem 0 1rem; border-top: 1px solid var(--rule); }
-  .deeper ul { list-style: none; margin: 0; padding: 0; columns: 3 18rem; column-gap: 3rem; }
-  .deeper li { break-inside: avoid; padding: .4rem 0; font: 300 1.04rem/1.35 var(--r-serif); }
-  .look { font: 300 1.02rem/1.6 var(--r-serif); color: var(--ink-faint); margin: 2rem 0 0; padding-top: 1.6rem; border-top: 1px solid var(--rule); }
-  /* lessons still being written are marked quietly: a dashed ring, never a count */
-  .outline-n { display: inline-block; width: 6px; height: 6px; margin-left: 9px; vertical-align: .15em; border: 1px dashed var(--accent); border-radius: 50%; opacity: .85; }
-
-  @media (max-width: 1000px) {
-    .depths ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .grid { grid-template-columns: minmax(0, 1fr); }
-  }
   @media (max-width: 760px) {
     .start { grid-template-columns: 1fr; }
     .start-pic { aspect-ratio: 2 / 1; }
     .routes ul { grid-template-columns: minmax(0, 1fr); }
-    .rows li.lead a { grid-template-columns: minmax(0, 1fr) 4.5rem; gap: .9rem; align-items: start; padding: .85rem 0; }
-    .lead .c-pic { grid-column: 2; grid-row: 1; aspect-ratio: 1; }
-    .lead .c-words { grid-column: 1; grid-row: 1; }
-    .c-title { font-size: 1.18rem; }
-    .c-line { font-size: .96rem; }
-    .rows li.extra { display: none; }
-    .sep { display: none; }
-    .mini { width: 4.5rem; }
+    .routes a { grid-template-columns: 3.6rem minmax(0, 1fr); gap: 1.2rem; padding: 1rem 0; }
+    .r-disc { width: 3.6rem; height: 3.6rem; }
+    .r-topics { display: none; }
+    .choose ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.2rem; }
   }
-  @media (prefers-reduced-motion: reduce) { .c-pic img { transition: none; } }
-  :global(.all-subjects) { display: block; margin: 1.4rem 0 0; font: 400 .9375rem/1 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); background: none; border: 0; border-bottom: 1px solid rgba(233,196,138,.5); padding: 14px 0 12px; min-height: 44px; cursor: pointer; }
-  :global(.subject[hidden]) { display: none; }
 </style>
-
-<script>
-  // A lesson the reader has marked as read says so. Read from this browser's own storage; nothing is sent anywhere.
-  import { load, onChange } from '../../lib/keep';
-  const mark = () => {
-    const read = new Set(load().read);
-    document.querySelectorAll<HTMLElement>('li[data-lesson]').forEach((li) => li.classList.toggle('is-read', read.has(li.dataset.lesson!)));
-  };
-  mark(); onChange(mark);
-
-  // on a phone the first four subjects are shown and the rest wait behind one button; a link to a subject opens it
-  if (matchMedia('(max-width: 760px)').matches) {
-    const grid = document.querySelector<HTMLElement>('.grid');
-    const subs = grid ? [...grid.querySelectorAll<HTMLElement>('.subject')] : [];
-    if (grid && subs.length > 4) {
-      const rest = subs.slice(4), b = document.createElement('button');
-      const show = () => { rest.forEach((x) => { x.hidden = false; }); b.remove(); };
-      rest.forEach((x) => { x.hidden = true; });
-      b.type = 'button'; b.className = 'all-subjects'; b.textContent = `All ${subs.length} subjects`;
-      b.addEventListener('click', () => { show(); rest[0].querySelector('a')?.focus(); });
-      grid.after(b);
-      if (location.hash && rest.some((x) => `#${x.id}` === location.hash)) { show(); document.getElementById(location.hash.slice(1))?.scrollIntoView(); }
-    }
-  }
-</script>

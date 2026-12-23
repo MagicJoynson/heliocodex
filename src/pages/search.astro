@@ -2,16 +2,59 @@
 // The search results page: where the header search goes without scripts, or when Enter has no single pick.
 import Base from '../layouts/Base.astro';
 import '../styles/reading.css';
+const BROWSE: [string, string, string, string][] = [
+  ['The Solar System', 'Every world, by its distance from the Sun', '/worlds', '/img/learn/saturn-cassini-portrait-2004.jpg'],
+  ['Stars', 'The sky tonight, and a page for each star', '/stars', '/img/learn/omega-centauri-hubble.jpg'],
+  ['Galaxies and nebulae', 'The famous sights beyond the stars near us', '/deep-sky', '/img/learn/whirlpool-m51-hubble.jpg'],
+  ['Lessons', 'Routes that start from nothing', '/learn', '/img/learn/earth-blue-marble-apollo-17.jpg'],
+  ['Glossary', 'Each word in one plain sentence', '/glossary', '/img/learn/orion-nebula-hubble.jpg'],
+  ['Tonight’s sky', 'What is above you, from where you are', '/sky', '/img/learn/star-trails-paranal-eso.jpg'],
+];
 ---
 <Base title="Search" path="/search" description="Search Heliocodex: planets, moons, stars, constellations, words and lessons." noindex>
   <div class="reading search-page">
     <h1>Search</h1>
-    <ol class="search-results" aria-live="polite"></ol>
+    <form class="search-box" action="/search" role="search">
+      <input id="search-q" type="search" name="q" aria-label="Search Heliocodex" placeholder="A world, a star, a word" autocomplete="off" />
+      <button type="submit">Search</button>
+    </form>
+    <div class="search-cols">
+      <ol class="search-results" aria-live="polite"></ol>
+      <aside class="search-browse" aria-labelledby="browse-h">
+        <h2 id="browse-h">Or look around</h2>
+        <ul>
+          {BROWSE.map(([name, line, href, src]) => (
+            <li><a href={href}><span class="sb-disc"><img src={src} alt="" width="72" height="72" loading="lazy" decoding="async" /></span><span><span class="sb-name">{name}</span><span class="sb-line">{line}</span></span></a></li>
+          ))}
+        </ul>
+      </aside>
+    </div>
   </div>
 </Base>
 <style>
   .search-page h1 { font: 300 clamp(2rem, 4vw, 3rem)/1.1 var(--r-serif); margin: 0 0 1.6rem; }
-  .search-results { min-height: 80svh; align-content: start; list-style: none; margin: 0; padding: 0; display: grid; gap: .2rem; max-width: 44rem; }
+  /* the height is held by the pair, so the footer does not jump when the results arrive */
+  .search-box { display: flex; gap: .7rem; max-width: 44rem; margin: 0 0 2rem; }
+  .search-box input { flex: 1; min-width: 0; min-height: 3rem; padding: .6rem 1rem; font: 400 1.15rem/1.3 var(--r-serif); color: var(--ink); background: transparent; border: 1px solid var(--rule); border-radius: 3px; }
+  .search-box button { min-height: 3rem; padding: 0 1.2rem; font: 400 1.05rem/1 var(--r-serif); color: var(--ink); background: transparent; border: 1px solid var(--rule); border-radius: 3px; cursor: pointer; }
+  .search-box :is(input, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .search-cols { min-height: 80svh; align-content: start; display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem 5rem; align-items: start; }
+  .search-results { align-content: start; list-style: none; margin: 0; padding: 0; display: grid; gap: .2rem; max-width: 44rem; }
+  .search-browse h2 { font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint); margin: 0 0 .8rem; }
+  .search-browse ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); gap: 0 3rem; }
+  .search-browse li { border-top: 1px solid var(--rule); max-width: none; }
+  .search-browse a { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 1.2rem; align-items: center; padding: .9rem 0; text-decoration: none; }
+  .sb-disc { width: 4.5rem; height: 4.5rem; border-radius: 50%; overflow: hidden; background: #000; }
+  .sb-disc img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .sb-name, .sb-line { display: block; }
+  .sb-name { font: 400 1.2rem/1.3 var(--r-serif); }
+  .sb-line { font: 300 1rem/1.45 var(--r-serif); color: var(--ink-soft); }
+  .search-browse a:hover .sb-name { color: var(--accent); }
+  @media (min-width: 1200px) { .search-cols { grid-template-columns: minmax(0, 44rem) minmax(0, 1fr); } }
+  /* shown once the results are in, so it never moves in front of the reader; with nothing asked it has the page */
+  @media (scripting: enabled) { .search-cols:not(.ready) .search-browse { visibility: hidden; } }
+  .search-cols.bare { grid-template-columns: minmax(0, 1fr); }
+  .bare .search-results { display: none; }
   .search-results :global(.group h2) { font: 400 .9375rem/1.3 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); margin: 1.6rem 0 .2rem; }
   .search-results :global(.group ol) { list-style: none; margin: 0; padding: 0; }
   .search-results :global(a.main) { display: flex; justify-content: space-between; gap: 1rem; padding: .8rem 0; border-bottom: 1px solid var(--rule); text-decoration: none; font: 400 1.15rem/1.3 var(--r-serif); }
@@ -29,7 +72,14 @@ import '../styles/reading.css';
   const ol = document.querySelector('.search-results')!;
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
   document.querySelector('.search-page h1')!.textContent = q ? `Search: ${q}` : 'Search';
-  loadIndex().then((all) => {
+  const cols = document.querySelector('.search-cols')!;
+  const box = document.querySelector<HTMLInputElement>('#search-q')!;
+  box.value = q;
+  // a keyboard is likely to be at hand: put the cursor in the box. On a phone this would open the keyboard unasked
+  if (!q && matchMedia('(pointer: fine)').matches) box.focus({ preventScroll: true });
+  if (!q) cols.classList.add('bare', 'ready');
+  loadIndex().catch((e) => { cols.classList.add('ready'); throw e; }).then((all) => {
+    queueMicrotask(() => cols.classList.add('ready'));
     const hits = rank(all, q, 60);
     if (hits.length || !q) {
       // Results sit under headings: the thing itself, then its constellation, pages, lessons and glossary terms. Order within each group is the ranking.

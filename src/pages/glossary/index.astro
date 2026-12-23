@@ -10,7 +10,7 @@ const groups = letters.map((letter) => ({ letter, terms: terms.filter((t) => t.t
 <Reading title="Glossary" path="/glossary" description={`${terms.length} words used in astronomy, each explained in one plain sentence, with a little more for anyone who wants it.`}>
   <header class="reading-head g-head">
     <h1>Glossary</h1>
-    <p class="g-lead">One plain sentence for each word. Select a word for a little more, the words that go with it and the lesson that explains it.</p>
+    <p class="g-lead">One plain sentence for each word. Select a word for its meaning, the words that go with it and the lesson that explains it.</p>
   </header>
   <form class="g-find" role="search" data-no-submit>
     <label for="gfind">Find a word</label>
@@ -53,6 +53,7 @@ const groups = letters.map((letter) => ({ letter, terms: terms.filter((t) => t.t
     terms.forEach((t) => { const on = !q || (t.dataset.find ?? '').includes(q); t.hidden = !on; if (on) n++; });
     letters.forEach((l) => { l.hidden = !l.querySelector('.term:not([hidden])'); });
     none.hidden = n > 0;
+    letters.forEach((l) => { l.classList.toggle('finding', !!q); });
     count.textContent = q ? `${n} found` : '';
   });
 </script>
@@ -88,10 +89,21 @@ const groups = letters.map((letter) => ({ letter, terms: terms.filter((t) => t.t
     .g-find { grid-template-columns: 1fr auto; }
     .g-find label { grid-column: 1 / -1; }
     .letter .hang h2 { font-size: 2.2rem; }
-    .letter { grid-template-columns: minmax(0, 1fr); }
+    .letter { grid-template-columns: minmax(0, 1fr); padding-block: 1.6rem 1.4rem; }
     /* the alphabet is one row you swipe along, each letter a 44 px target */
     .letters { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
     .letters a { flex: none; min-width: 44px; min-height: 44px; display: grid; place-items: center; padding: 0; }
-    .also { white-space: normal; }
+    .also { display: none; }
+    dl { columns: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.2rem; }
+    .term { padding: 0; border-top: 1px solid var(--rule); }
+    .tn { display: flex; align-items: center; min-height: 44px; padding: .15rem 0; }
+    dt { font-size: 1.08rem; overflow-wrap: anywhere; }
+    dd { display: none; }
+    /* a search, or a link to one word, shows the meaning in full */
+    .finding dl { grid-template-columns: minmax(0, 1fr); }
+    .finding dd, .term:target dd { display: block; }
+    .finding dd { padding-bottom: .6rem; }
+    .finding .also, .term:target .also { display: inline; }
+    .term:target { grid-column: 1 / -1; }
   }
 </style>

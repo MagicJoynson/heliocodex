@@ -9,6 +9,7 @@ terms:
   - id: mass
     term: Mass
     short: "How much matter a thing holds. It is the same wherever you take it."
+    lesson: what-gravity-is
     see: [weight, gravity, density]
   - id: weight
     term: Weight
@@ -19,6 +20,7 @@ terms:
     term: Density
     short: "Mass divided by volume: how tightly a thing is packed."
     more: "Water is 1,000 kg per cubic metre and the Earth averages 5,513. Saturn averages 687, less than water."
+    lesson: three-kinds-of-planet
     see: [mass]
   - id: orbit
     term: Orbit
@@ -42,6 +44,7 @@ terms:
     term: Escape velocity
     short: "The speed needed to leave a body for good without any further push."
     more: "It is 11.2 km/s from the surface of the Earth, 2.4 km/s from the Moon and about 618 km/s from the visible surface of the Sun."
+    lesson: leaving-and-arriving
     see: [orbital-velocity, gravity]
   - id: ellipse
     term: Ellipse
@@ -75,17 +78,20 @@ terms:
     lesson: keplers-laws
   - id: periapsis
     term: Periapsis
+    lesson: keplers-laws
     also: [perigee, perijove, pericentre]
     short: "The nearest point of an orbit to whatever is being orbited."
     more: "It takes a special name for some bodies: perihelion round the Sun, perigee round the Earth, perijove round Jupiter."
     see: [apoapsis, perihelion]
   - id: apoapsis
     term: Apoapsis
+    lesson: keplers-laws
     also: [apogee, apojove, apocentre]
     short: "The furthest point of an orbit from whatever is being orbited."
     see: [periapsis, aphelion]
   - id: orbital-period
     term: Orbital period
+    lesson: keplers-laws
     short: "The time taken to go once round an orbit."
     more: "For the Earth it is 365.256 days measured against the stars."
     see: [semi-major-axis, synodic-period, keplers-laws]
@@ -103,6 +109,7 @@ terms:
     lesson: keplers-laws
   - id: inclination
     term: Inclination
+    lesson: phases-and-eclipses
     short: "The tilt of an orbit against a chosen flat plane, usually the ecliptic or the equator of the planet being orbited."
     more: "The Moon's orbit is tilted by about 5.1° to the ecliptic, which is why there is not an eclipse every month."
     see: [node, ecliptic]
@@ -114,11 +121,13 @@ terms:
     lesson: phases-and-eclipses
   - id: prograde
     term: Prograde
+    lesson: how-the-planets-formed
     short: "Moving or spinning the same way as most things in the system."
     more: "In the Solar System that is anticlockwise seen from above the Sun's north pole."
     see: [retrograde]
   - id: retrograde
     term: Retrograde
+    lesson: what-a-moon-is
     short: "Moving or spinning the opposite way to most things in the system."
     more: "Venus spins backwards. Triton goes round Neptune backwards, the best sign that it was captured and did not form there."
     see: [prograde, irregular-moon]
@@ -171,7 +180,8 @@ terms:
     see: [tide, ring-system]
   - id: opposition
     term: Opposition
-    short: "When a planet is on the opposite side of the Earth from the Sun, so it rises at sunset and is at its nearest and brightest."
+    short: "When a planet beyond the Earth's orbit is opposite the Sun in our sky, rising around sunset and close to its nearest and brightest."
+    more: "The closest approach can fall on another day, because neither orbit is a circle. In 2016 Mars was at opposition on 22 May and nearest the Earth on 30 May, NASA says."
     see: [conjunction, synodic-period]
   - id: conjunction
     term: Conjunction
@@ -181,6 +191,7 @@ terms:
     term: Transit
     short: "When a small body crosses the face of a larger one as we see it."
     more: "Mercury and Venus can transit the Sun. Most known planets of other stars were found by the tiny dip in starlight as they crossed."
+    lesson: how-planets-are-found
     see: [occultation, exoplanet]
   - id: occultation
     term: Occultation

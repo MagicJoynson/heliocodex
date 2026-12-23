@@ -72,6 +72,7 @@ terms:
     term: Solar cycle
     short: "The rise and fall in the number of sunspots, flares and storms on the Sun, which takes about eleven years."
     more: "The Sun's magnetic poles swap over at each peak, so the full magnetic cycle is about 22 years."
+    lesson: the-active-sun
     see: [sunspot, solar-flare]
   - id: chromosphere
     term: Chromosphere
@@ -89,6 +90,7 @@ terms:
     see: [corona, heliosphere, aurora, magnetosphere]
   - id: solar-flare
     term: Solar flare
+    lesson: the-active-sun
     short: "A sudden burst of light, from radio waves to X-rays, when tangled magnetic field above a sunspot group snaps into a simpler shape."
     see: [sunspot, coronal-mass-ejection]
   - id: coronal-mass-ejection

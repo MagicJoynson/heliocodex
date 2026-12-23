@@ -3,7 +3,9 @@ import Crumbs from '../../../components/Crumbs.astro';
 import { PLANNED_LESSONS } from '../../../data/plan';
 import Reading from '../../../layouts/Reading.astro';
 import { PLACES, IDEAS, TICKS, SUBJECT_ORDER, along, thumb } from '../../../lib/learn/map';
-import { allLessons, STRAND_NAMES, LEVEL_NAMES, levelOf, type Lesson } from '../../../lib/v2/margin/content';
+import { PACKS, packLessons } from '../../../lib/learn/packs';
+import { supText as sup } from '../../../lib/record';
+import { allTerms, allLessons, STRAND_NAMES, LEVEL_NAMES, levelOf, type Lesson } from '../../../lib/v2/margin/content';
 
 export async function getStaticPaths() {
   const lessons = await allLessons();
@@ -21,13 +23,17 @@ const prev = order[at - 1], next = order[at + 1];
 const others = PLACES.filter((p) => p.strand !== strand && lessons.some((l) => l.data.strand === p.strand));
 const later = PLANNED_LESSONS[strand] ?? [];
 const levelsOf = (l: Lesson) => l.levels.map((lv) => LEVEL_NAMES[levelOf(lv)]?.name).filter(Boolean);
+// beside the list on a wide screen: the routes that pass through these lessons, and the words they explain
+const ids = new Set(mine.map((l) => l.id));
+const routes = PACKS.map((p) => ({ p, n: packLessons(p).filter((id) => ids.has(id)).length })).filter((r) => r.n > 0).sort((a, b) => b.n - a.n).slice(0, 4);
+const words = (await allTerms()).filter((t) => t.lesson && ids.has(t.lesson)).slice(0, 10);
 const intro = isIdea
   ? 'One of the ideas that runs through every place the lessons go.'
   : `On the scale of light: ${place!.reach.charAt(0).toLowerCase()}${place!.reach.slice(1)}.`;
 ---
 <Reading title={`${name}: all the lessons`} path={`/learn/subject/${strand}`} description={`${mine.length} short lessons on ${name.toLowerCase()}, in the order to read them.`}>
   <header class="subject-head">
-    <Crumbs trail={[['Learn', '/learn'], [isIdea ? 'Ideas that run through all of it' : 'Outward from here', '/learn#all-h'], [name, null]]} />
+    <Crumbs trail={[['Learn', '/learn'], [isIdea ? 'Ideas that run through all of it' : 'Outward from here', '/learn/all'], [name, null]]} />
     <h1>{name}</h1>
     <p class="lead">{intro} {mine.length} {mine.length === 1 ? 'lesson' : 'lessons'}, in the order to read them.</p>
     {place && (
@@ -42,6 +48,8 @@ const intro = isIdea
     )}
   </header>
 
+  <div class="sj-cols">
+  <div>
   <ol class="contents">
     {mine.map((l, i) => {
       const t = thumb(l);
@@ -67,6 +75,29 @@ const intro = isIdea
       <ol>{later.map((p) => <li><span class="c-stop" aria-hidden="true" /><span class="l-title">{p.title}</span><span class="l-holds">{p.holds}</span></li>)}</ol>
     </section>
   )}
+
+  </div>
+  <aside class="sj-side" aria-label="Also on this subject">
+    {routes.length > 0 && (
+      <section aria-labelledby="sj-routes">
+        <h2 id="sj-routes">Routes through these lessons</h2>
+        <ul>
+          {routes.map(({ p, n }) => (
+            <li><a href={`/learn/packs/${p.id}`}><span class="sj-disc"><img src={p.photo.src} alt="" width="56" height="56" loading="lazy" decoding="async" /></span><span><span class="sj-name">{p.name}</span><span class="sj-n">{n} of these {n === 1 ? 'lesson' : 'lessons'}</span></span></a></li>
+          ))}
+        </ul>
+      </section>
+    )}
+    {words.length > 0 && (
+      <section class="sj-words" aria-labelledby="sj-words">
+        <h2 id="sj-words">Words you will meet</h2>
+        <dl>
+          {words.map((t) => <div><dt><a href={`/glossary/${t.id}`}>{t.term}</a></dt><dd set:html={sup(t.short)} /></div>)}
+        </dl>
+      </section>
+    )}
+  </aside>
+  </div>
 
   <nav class="along" aria-label="Other subjects">
     {prev ? <a class="a-prev" href={`/learn/subject/${prev}`}><span class="label">{isIdea ? 'Previous' : 'Nearer'}</span>{STRAND_NAMES[prev]}</a> : <span />}
@@ -109,6 +140,29 @@ const intro = isIdea
   .contents a:hover .c-title { color: var(--accent); }
   .c-line { font: 300 1.04rem/1.5 var(--r-serif); color: var(--ink-soft); }
   .c-levels { font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); }
+
+  .sj-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.4rem 5rem; align-items: start; }
+  .sj-side { display: grid; gap: 2.6rem; margin-top: 2.6rem; }
+  .sj-side h2 { font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint); margin: 0 0 .8rem; }
+  .sj-side ul { list-style: none; margin: 0; padding: 0; }
+  .sj-side li { border-top: 1px solid var(--rule); max-width: none; }
+  .sj-side li a { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: 1.1rem; align-items: center; padding: .8rem 0; color: var(--ink); text-decoration: none; }
+  .sj-side li a:hover .sj-name { color: var(--accent); }
+  .sj-disc { width: 3.5rem; height: 3.5rem; border-radius: 50%; overflow: hidden; background: #000; box-shadow: 0 0 0 1px var(--rule); }
+  .sj-disc img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .sj-name, .sj-n { display: block; }
+  .sj-name { font: 400 1.15rem/1.3 var(--r-serif); }
+  .sj-n { font: 300 .9375rem/1.4 var(--r-serif); color: var(--ink-faint); }
+  .sj-words dl { margin: 0; }
+  .sj-words dl div { break-inside: avoid; padding: .6rem 0; border-top: 1px solid var(--rule); }
+  .sj-words dt { font: 400 1.1rem/1.3 var(--r-serif); }
+  .sj-words dd { margin: .2rem 0 0; font: 300 1rem/1.5 var(--r-serif); color: var(--ink-soft); }
+  @media (min-width: 1200px) {
+    .sj-cols { grid-template-columns: minmax(0, 58fr) minmax(0, 26fr); }
+    .sj-side { margin-top: 1.3rem; }
+  }
+  @media (min-width: 2200px) { .sj-words dl { columns: 2; column-gap: 2rem; } }
+  @media (max-width: 760px) { .sj-words { display: none; } }
 
   .along { display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.5rem; align-items: end; margin-top: 3rem; }
   .along a { text-decoration: none; display: grid; gap: .45rem; font: 400 1.2rem/1.25 var(--r-serif); }

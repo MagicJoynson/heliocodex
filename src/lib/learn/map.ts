@@ -68,12 +68,13 @@ export function thumb(l: Lesson): { src: string; face: boolean } | null {
 
 /** A lesson's opening picture: its first good photograph, lifted out of the text together with its caption
  *  and credit, so the page shows it once, at the top. Charts and mostly black photographs are passed over. */
-export function cover(l: Lesson): { src: string; caption: string } | null {
+export function cover(l: Lesson): { src: string; caption: string; width?: number; height?: number } | null {
   for (const lv of l.levels) {
     for (const m of (lv.body ?? '').matchAll(/<figure[^>]*>([\s\S]*?)<\/figure>/g)) {
       const src = /src="(\/img\/learn\/(?!charts\/)[^"]+\.(?:jpg|png|webp))"/.exec(m[1])?.[1];
       if (!src || (lit[src] ?? 1) < 0.08) continue;
-      return { src, caption: /<figcaption>([\s\S]*?)<\/figcaption>/.exec(m[1])?.[1].trim() ?? '' };
+      const size = (k: string) => Number(new RegExp(`\\s${k}="(\\d+)"`).exec(m[1])?.[1]) || undefined;
+      return { src, width: size('width'), height: size('height'), caption: /<figcaption>([\s\S]*?)<\/figcaption>/.exec(m[1])?.[1].trim() ?? '' };
     }
   }
   return null;

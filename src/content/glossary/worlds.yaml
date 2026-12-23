@@ -16,6 +16,7 @@ terms:
     also: [natural satellite, satellite]
     short: "A natural body that orbits a planet, a dwarf planet or an asteroid."
     more: "Written with a capital M it means the Earth's own."
+    lesson: what-a-moon-is
     see: [regular-moon, irregular-moon, tidal-locking]
   - id: terrestrial-planet
     term: Terrestrial planet
@@ -37,6 +38,7 @@ terms:
   - id: atmosphere
     term: Atmosphere
     short: "The layer of gas held round a planet or moon by its gravity."
+    lesson: air-and-the-greenhouse
     see: [greenhouse-effect, magnetosphere]
   - id: greenhouse-effect
     term: Greenhouse effect
@@ -50,6 +52,7 @@ terms:
     see: [magnetosphere, plasma]
   - id: magnetosphere
     term: Magnetosphere
+    lesson: inside-planets-and-magnetic-shields
     short: "The space round a planet ruled by its own magnetic field, which turns the solar wind aside."
     more: "Jupiter's is the largest structure in the Solar System after the heliosphere."
     see: [magnetic-field, solar-wind, aurora]
@@ -72,12 +75,14 @@ terms:
     see: [impact-crater]
   - id: cryovolcanism
     term: Cryovolcanism
+    lesson: ocean-moons
     also: [cryovolcano, ice volcano]
     short: "Eruptions of water, ammonia or methane in place of molten rock."
     more: "Enceladus sprays water from cracks near its south pole, found by the Cassini spacecraft in 2005."
     see: [subsurface-ocean, tidal-heating]
   - id: subsurface-ocean
     term: Subsurface ocean
+    lesson: ocean-moons
     short: "A layer of liquid water hidden under the icy crust of a moon or dwarf planet."
     more: "The evidence is strong for Europa, Ganymede, Callisto, Enceladus and Titan."
     see: [tidal-heating, cryovolcanism]
@@ -127,6 +132,7 @@ terms:
     term: Coma
     short: "The thin cloud of gas and dust around the solid heart of an active comet."
     more: "It can grow wider than a planet, round a nucleus only a few kilometres across."
+    lesson: comets
     see: [comet, comet-tail]
   - id: comet-tail
     term: Comet tail
@@ -140,6 +146,7 @@ terms:
     see: [trans-neptunian-object, dwarf-planet, oort-cloud]
   - id: trans-neptunian-object
     term: Trans-Neptunian object
+    lesson: rubble-and-ice
     also: [TNO]
     short: "Any small body whose orbit lies, on average, beyond Neptune's."
     see: [kuiper-belt, dwarf-planet]
@@ -151,6 +158,7 @@ terms:
   - id: meteoroid
     term: Meteoroid
     short: "A piece of rock or metal in space, smaller than an asteroid: anything from a grain of dust to a boulder."
+    lesson: falling-rocks
     see: [meteor, meteorite]
   - id: meteor
     term: Meteor
@@ -188,6 +196,7 @@ terms:
     term: Habitable zone
     short: "The range of distances from a star at which a planet with a suitable atmosphere could keep liquid water on its surface."
     more: "Being in it is no promise of anything. Venus sits near the inner edge of the Sun's."
+    lesson: the-habitable-zone
     see: [exoplanet, greenhouse-effect]
   - id: meteor-shower
     term: Meteor shower
@@ -236,6 +245,7 @@ terms:
     also: [jupiter storm, red spot]
     short: "A storm on Jupiter wider than the Earth that has been watched for well over a century."
     more: "It is an enormous whirl of cloud in the atmosphere of Jupiter, a gas giant with no solid surface to land on."
+    lesson: three-kinds-of-planet
     see: [gas-giant, atmosphere]
   - id: olympus-mons
     term: Olympus Mons

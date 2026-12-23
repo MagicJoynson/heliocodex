@@ -13,7 +13,9 @@ export function getStaticPaths() {
   return [...groups].map(([name, stars]) => ({ params: { con: slugOf(name) }, props: { name, stars: stars.sort((a, b) => a.appMag - b.appMag) } }));
 }
 const { name, stars } = Astro.props as { name: string; stars: PageStar[] };
-const byEye = stars.filter((s) => s.appMag <= 6.5).length, own = stars.filter((s) => s.proper).length;
+const byEye = stars.filter((s) => s.appMag <= 6.5).length, own = stars.filter((s) => s.proper && s.appMag <= 6.5).length;
+// the list also carries fainter stars that have names, so its count can be higher than the number seen by eye
+const faint = stars.length - byEye;
 // Finding it: worked out from the positions of its naked-eye stars (src/lib/sky/finding.ts). Written here for London,
 // and again in the browser for the visitor's own place, the same place every other page uses.
 const seen = stars.filter((s) => s.appMag <= 6.5);
@@ -30,6 +32,8 @@ const shape: Shape = {
   ra: ((Math.atan2(mean[1], mean[0]) * 12 / Math.PI) + 24) % 24,
   decs: pool.map((s) => { const d = toEq(s.dir); return Math.round(decOf(d[2] / Math.hypot(...d)) * 100) / 100; }).sort((a, b) => a - b),
 };
+// a long list is cut after the brightest; the rest open with one press and stay in the page for search
+const SHOWN = 40;
 const londonText = findingIt(shape, 51.5, 'London');
 const dot = (s: PageStar) => `background:rgb(${(s.bv === null ? [236, 231, 220] : tint(s.bv)).join(',')})`;
 const sight = (m: number) => (m <= 1.5 ? 'One of the brightest in the sky' : m <= 3.5 ? 'Easy to see' : m <= 5 ? 'Seen away from bright lights' : m <= 6.5 ? 'Just seen from a dark place' : 'Needs a telescope');
@@ -38,7 +42,7 @@ const sight = (m: number) => (m <= 1.5 ? 'One of the brightest in the sky' : m <
   <header class="reading-head">
     <Crumbs trail={[['Stars', '/stars'], ['Constellations', '/stars#constellations'], [name, null]]} />
     <h1>{name}</h1>
-    <p class="lead">{byEye} stars in {name} can be seen by eye from a dark place. {own === 0 ? 'None of them has a name of its own.' : own === 1 ? 'One has a name of its own.' : `${own} have names of their own.`} The rest go by a Greek letter, a number, or their place in a catalogue. Here is every one, brightest first.</p>
+    <p class="lead">{byEye} {byEye === 1 ? 'star' : 'stars'} in {name} can be seen by eye from a dark place. {own === 0 ? 'None of them has a name of its own.' : own === 1 ? 'One has a name of its own.' : `${own} have names of their own.`} The rest go by a Greek letter, a number, or their place in a catalogue. {faint === 0 ? 'All of them are listed below, brightest first.' : `The list below also has ${faint} fainter ${faint === 1 ? 'star that has a name' : 'stars that have names'}, so it holds ${stars.length}, brightest first.`}</p>
   </header>
   <section class="row">
     <div class="hang"><h2>Finding it</h2></div>
@@ -49,12 +53,24 @@ const sight = (m: number) => (m <= 1.5 ? 'One of the brightest in the sky' : m <
     </div>
   </section>
   <section class="row">
-    <div class="hang sticks"><h2>Its stars</h2><p class="note">{stars.length} in all. The dot shows each star's colour.</p></div>
-    <ol class="plain-list con-list">
-      {stars.map((s) => (
-        <li><i style={dot(s)}></i><a href={starHref(s)}>{s.name}</a><span>{sight(s.appMag)}, {fmtLy(s.distPc * LY_PER_PC)} light years</span></li>
-      ))}
-    </ol>
+    <div class="hang sticks"><h2>Its stars</h2><p class="note">{stars.length} in all{stars.length > SHOWN ? `, the ${SHOWN} brightest shown first` : ''}. The dot shows each star's colour.</p></div>
+    <div>
+      <ol class="plain-list con-list">
+        {stars.slice(0, SHOWN).map((s) => (
+          <li><i style={dot(s)}></i><a href={starHref(s)}>{s.name}</a><span>{sight(s.appMag)}, {fmtLy(s.distPc * LY_PER_PC)} light years</span></li>
+        ))}
+      </ol>
+      {stars.length > SHOWN && (
+        <details class="con-more">
+          <summary>Show the other {stars.length - SHOWN}, the fainter ones</summary>
+          <ol class="plain-list con-list" start={SHOWN + 1}>
+            {stars.slice(SHOWN).map((s) => (
+              <li><i style={dot(s)}></i><a href={starHref(s)}>{s.name}</a><span>{sight(s.appMag)}, {fmtLy(s.distPc * LY_PER_PC)} light years</span></li>
+            ))}
+          </ol>
+        </details>
+      )}
+    </div>
   </section>
   <section class="row small">
     <div class="hang"><h2>Where this comes from</h2></div>
@@ -80,6 +96,10 @@ const sight = (m: number) => (m <= 1.5 ? 'One of the brightest in the sky' : m <
 </script>
 
 <style>
+  .con-more summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font: 400 1.0625rem/1.4 var(--r-serif); color: var(--accent); border-top: 1px solid var(--rule); }
+  .con-more summary::after { content: '+' / ''; margin-left: .6rem; }
+  .con-more[open] summary::after { content: '−' / ''; }
+  .con-more summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .con-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 0 2.4rem; }
   .con-list li { display: grid; grid-template-columns: 1rem minmax(0, 1fr); column-gap: .8rem; align-items: baseline; padding: .6rem 0; border-top: 1px solid var(--rule); }
   .con-list i { width: .6rem; height: .6rem; border-radius: 50%; align-self: center; grid-row: 1; }
