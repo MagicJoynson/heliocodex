@@ -199,7 +199,7 @@ const moonR2 = MOON_KM * sk2;
                 : REF.up
                   ? <g class="s-bar"><line x1={bx} y1={scy - refPx / 2} x2={bx} y2={scy + refPx / 2} /><line x1={bx - 7} y1={scy - refPx / 2} x2={bx + 7} y2={scy - refPx / 2} /><line x1={bx - 7} y1={scy + refPx / 2} x2={bx + 7} y2={scy + refPx / 2} /></g>
                   : <g class="s-bar"><line x1={bx} y1={scy} x2={bx + refPx} y2={scy} /><line x1={bx} y1={scy - 7} x2={bx} y2={scy + 7} /><line x1={bx + refPx} y1={scy - 7} x2={bx + refPx} y2={scy + 7} /></g>}
-              <text x={c2} y={SH - 14} text-anchor="middle" class="s-t me">{b.name}</text>
+              <text x={Math.max(c2, b.name.length * 6.3 + 4)} y={SH - 14} text-anchor="middle" class="s-t me">{b.name}</text>
               {bigOne
                 ? <text x={bx + moonR2} y={SH - 14} text-anchor="middle" class="s-t">Our Moon</text>
                 : <text x={REF.up ? bx + 16 : bx} y={REF.up ? scy + 7 : scy + 34} text-anchor="start" class="s-t">{REF.name}</text>}
