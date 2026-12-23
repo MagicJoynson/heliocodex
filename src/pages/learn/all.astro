@@ -1,0 +1,181 @@
+---
+// Every lesson, by subject, with filters for subject and depth. The way in for a new reader is /learn (routes first).
+import Crumbs from '../../components/Crumbs.astro';
+import { PLANNED_LESSONS } from '../../data/plan';
+import Reading from '../../layouts/Reading.astro';
+import { PLACES, SUBJECT_ORDER, along, thumb } from '../../lib/learn/map';
+import { allLessons, STRAND_NAMES, LEVEL_NAMES, LEVEL_ORDER, levelOf, type Lesson } from '../../lib/v2/margin/content';
+
+const lessons = await allLessons();
+const levelsOf = (l: Lesson) => LEVEL_ORDER.filter((k) => l.levels.some((x) => levelOf(x) === k));
+const hasLevel = (k: string) => lessons.filter((l) => levelsOf(l).includes(k)).length;
+const n = lessons.length;
+const tint = (t: number) => `color-mix(in oklab, #f0c27a, #8eaeff ${Math.round(t * 100)}%)`;
+const subjects = SUBJECT_ORDER.map((id) => ({ id, name: STRAND_NAMES[id], list: lessons.filter((l) => l.data.strand === id) }))
+  .filter((s) => s.list.length)
+  .map((s) => {
+    const place = PLACES.find((p) => p.strand === s.id);
+    return { ...s, place, pic: s.list.map((l) => thumb(l)).find(Boolean), more: (PLANNED_LESSONS[s.id]?.length ?? 0) > 0, a: place ? along(place.from) : 0, b: place ? along(place.to) : 0 };
+  });
+---
+<Reading title="All lessons" path="/learn/all" description={`All ${n} lessons, listed by subject. Filter by subject or by how deep you want to go.`}>
+  <header class="all-head">
+    <Crumbs trail={[['Learn', '/learn'], ['All lessons', null]]} />
+    <h1>All the lessons, by subject</h1>
+    <p class="lead">Near to far, by how long their light takes to reach you. {n} lessons on {subjects.length} subjects.</p>
+  </header>
+
+  <form class="filters" data-filters hidden>
+    <fieldset>
+      <legend>How deep</legend>
+      <ol>
+        {LEVEL_ORDER.map((k, i) => (
+          <li>
+            <label>
+              <input type="radio" name="depth" value={k} checked={i === 0} />
+              <span class="dp-bars" aria-hidden="true">{LEVEL_ORDER.map((_, j) => <i class:list={{ on: j <= i }} />)}</span>
+              <span class="dp-name">{LEVEL_NAMES[k].name}</span>
+              <span class="dp-about">{LEVEL_NAMES[k].reader}</span>
+              <span class="dp-count">{hasLevel(k) === n ? `All ${n} lessons` : `${hasLevel(k)} lessons`}</span>
+            </label>
+          </li>
+        ))}
+      </ol>
+    </fieldset>
+    <p class="pick">
+      <label for="f-subject">Subject</label>
+      <select id="f-subject" name="subject">
+        <option value="">Every subject</option>
+        {subjects.map((s) => <option value={s.id}>{s.name}</option>)}
+      </select>
+    </p>
+    <p class="shown" role="status" data-shown></p>
+  </form>
+
+  <div class="grid">
+    {subjects.map((s) => (
+      <section class="subject" id={`s-${s.id}`} data-subject={s.id} aria-labelledby={`h-${s.id}`}>
+        <header>
+          {s.pic && <img src={s.pic.src} class:list={[{ face: s.pic.face }]} alt="" width="72" height="54" loading="lazy" decoding="async" />}
+          <h2 id={`h-${s.id}`}><a href={`/learn/subject/${s.id}`}>{s.name}</a>{s.more && <span class="outline-n" aria-hidden="true"></span>}</h2>
+          {s.place ? (
+            <p class="reach">
+              <span class="mini" aria-hidden="true"><span class:list={['mini-bar', { dot: s.b - s.a < 0.012 }]} style={`--a:${s.a};--b:${s.b};--tint:${tint((s.a + s.b) / 2)}`} /></span>
+              {s.place.reach}
+            </p>
+          ) : <p class="reach">Runs through every place</p>}
+        </header>
+        <ol>
+          {s.list.map((l) => (
+            <li data-lesson={l.id} data-depths={levelsOf(l).join(' ')}>
+              <a href={`/learn/${l.id}`}>
+                <span class="c-title">{l.data.title}</span>
+                <span class="dp-bars" role="img" aria-label={`${levelsOf(l).length} depths`}>{LEVEL_ORDER.map((k) => <i class:list={{ on: levelsOf(l).includes(k) }} />)}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+  </div>
+</Reading>
+
+<style>
+  .all-head h1 { font: 300 clamp(2.2rem, 5vw, 3.6rem)/1.08 var(--r-serif); letter-spacing: -.015em; margin: .8rem 0 .9rem; }
+  .all-head .lead { font: 300 1.15rem/1.55 var(--r-serif); color: var(--ink-soft); margin: 0 0 2rem; max-width: 44rem; }
+  .filters fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .filters legend, .pick label { font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint); padding: 0; }
+  .filters ol { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 2rem; }
+  .filters li { max-width: none; }
+  .filters li label { display: grid; gap: .3rem; align-content: start; height: 100%; box-sizing: border-box; padding: 1rem 0 .8rem; border-top: 2px solid var(--rule); cursor: pointer; }
+  .filters li label:has(input:checked) { border-top-color: var(--accent); }
+  .filters li label:has(input:checked) .dp-name { color: var(--accent); }
+  .filters li label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .filters input[type=radio] { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .dp-bars { display: inline-flex; gap: 3px; align-items: flex-end; height: 14px; flex: none; }
+  .dp-bars i { display: block; width: 5px; height: 6px; background: rgba(236,231,220,.18); border-radius: 1px; }
+  .dp-bars i:nth-child(2) { height: 8px; } .dp-bars i:nth-child(3) { height: 11px; } .dp-bars i:nth-child(4) { height: 14px; }
+  .dp-bars i.on { background: var(--accent); }
+  .dp-name { font: 400 1.22rem/1.2 var(--r-serif); margin-top: .3rem; }
+  .dp-about { font: 300 1rem/1.4 var(--r-serif); color: var(--ink-soft); }
+  .dp-count { font: 400 .9375rem/1.3 var(--r-mono); letter-spacing: .06em; color: var(--ink-faint); margin-top: .2rem; }
+  .pick { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; margin: 1.4rem 0 0; max-width: none; }
+  .pick select { min-height: 44px; min-width: 16rem; max-width: 100%; padding: 0 .8rem; background: #0d0e14; color: var(--ink); border: 1px solid var(--rule); border-radius: 2px; font: 400 1.0625rem var(--r-serif); }
+  .shown { font: 300 1rem/1.5 var(--r-serif); color: var(--ink-faint); margin: .8rem 0 0; min-height: 1.5em; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 4rem; align-items: start; margin-top: 1.4rem; }
+  .subject { padding: 1.3rem 0 1.4rem; border-top: 1px solid var(--rule); scroll-margin-top: 5rem; }
+  .subject[hidden], .subject li[hidden] { display: none; }
+  .subject header { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; column-gap: 1.1rem; row-gap: .3rem; padding-bottom: .7rem; }
+  .subject header img { grid-row: span 2; width: 4.5rem; height: 3.4rem; object-fit: cover; border-radius: 3px; background: #000; }
+  .subject header img.face { object-fit: contain; }
+  .subject h2 { font: 400 clamp(1.45rem, 2.2vw, 1.8rem)/1.15 var(--r-serif); letter-spacing: -.01em; margin: 0; align-self: end; }
+  .subject h2 a { text-decoration: none; color: var(--ink); }
+  .subject h2 a:hover { color: var(--accent); }
+  .reach { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .8rem; font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); margin: 0; }
+  .mini { position: relative; width: 4.5rem; height: 12px; flex: none; }
+  .mini::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--rule); }
+  .mini-bar { position: absolute; top: 50%; left: calc(var(--a) * 100%); width: max(calc((var(--b) - var(--a)) * 100%), 8px); height: 5px; margin-top: -2.5px; border-radius: 3px; background: var(--tint); }
+  .mini-bar.dot { width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; }
+  .subject ol { list-style: none; margin: 0; padding: 0; }
+  .subject li { border-top: 1px solid var(--rule); max-width: none; }
+  .subject li a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 44px; padding: .35rem 0; box-sizing: border-box; color: var(--ink); text-decoration: none; }
+  .c-title { font: 400 1.08rem/1.3 var(--r-serif); }
+  .subject li a:hover .c-title { color: var(--accent); }
+  li.is-read .c-title::after { content: ' · Read'; font: 400 .9375rem/1 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
+  .subject a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .outline-n { display: inline-block; width: 6px; height: 6px; margin-left: 9px; vertical-align: .15em; border: 1px dashed var(--accent); border-radius: 50%; opacity: .85; }
+  @media (max-width: 1000px) {
+    .filters ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .filters ol { gap: 0 1.2rem; }
+    .dp-about { display: none; }
+    .pick select { min-width: 0; flex: 1; }
+  }
+</style>
+
+<script>
+  // A lesson marked as read says so (read from this browser's own storage; nothing is sent). The two filters only hide
+  // rows on the page; the choice is kept in the address so it can be linked to.
+  import { load, onChange } from '../../lib/keep';
+  const mark = () => {
+    const read = new Set(load().read);
+    document.querySelectorAll<HTMLElement>('li[data-lesson]').forEach((li) => li.classList.toggle('is-read', read.has(li.dataset.lesson!)));
+  };
+  mark(); onChange(mark);
+
+  const form = document.querySelector<HTMLFormElement>('[data-filters]')!;
+  const select = form.querySelector<HTMLSelectElement>('select')!;
+  const radios = [...form.querySelectorAll<HTMLInputElement>('input[name=depth]')];
+  const subs = [...document.querySelectorAll<HTMLElement>('.subject')];
+  const apply = () => {
+    const depth = radios.find((r) => r.checked)!.value, subject = select.value;
+    let n = 0;
+    subs.forEach((s) => {
+      let here = 0;
+      s.querySelectorAll<HTMLElement>('li').forEach((li) => {
+        li.hidden = !li.dataset.depths!.split(' ').includes(depth);
+        if (!li.hidden) here++;
+        li.querySelector('a')!.setAttribute('href', `/learn/${li.dataset.lesson}${depth === radios[0].value ? '' : `/${depth}`}`);
+      });
+      s.hidden = !here || (!!subject && s.dataset.subject !== subject);
+      if (!s.hidden) n += here;
+    });
+    form.querySelector('[data-shown]')!.textContent = `${n} ${n === 1 ? 'lesson' : 'lessons'} shown`;
+  };
+  const read = () => {
+    const q = new URLSearchParams(location.search);
+    select.value = q.get('subject') ?? ''; if (select.selectedIndex < 0) select.value = '';
+    const r = radios.find((x) => x.value === q.get('depth')); if (r) r.checked = true;
+  };
+  form.addEventListener('change', () => {
+    const depth = radios.find((r) => r.checked)!.value, q = new URLSearchParams();
+    if (select.value) q.set('subject', select.value);
+    if (depth !== radios[0].value) q.set('depth', depth);
+    history.replaceState(history.state, '', `${location.pathname}${q.size ? `?${q}` : ''}`);
+    apply();
+  });
+  form.addEventListener('submit', (e) => e.preventDefault());
+  form.hidden = false; read(); apply();
+</script>
