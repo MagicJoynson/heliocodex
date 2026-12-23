@@ -10,6 +10,8 @@ import type { SourceSpec } from './tilebuild';
 import { createFlight, type Focus } from './flight';
 import { createPost, type Post } from './post';
 import { createSystem } from './system';
+import { moonFrame } from '../layers/moons';
+import type { KeplerOrbit } from '../atlas/types';
 import { POLES } from '../atlas/kepler';
 import { positionAU, centuriesSinceJ2000 } from '../../orbit';
 import { ellipsoidRadius, ellipsoidAhead, type Ellipsoid } from './ellipsoid';
@@ -156,7 +158,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   const globes = new Map<string, THREE.Group>();
   // POLES gives Uranus the end of its axis that its moons are measured from; its map and its turning are measured from the
   // other end, the one the IAU calls north
-  const GLOBE_POLES: typeof POLES = { ...POLES, uranus: { raDeg: 257.311, decDeg: -15.175 }, ceres: { raDeg: 291.418, decDeg: 66.764 }, vesta: { raDeg: 309.031, decDeg: 42.235 }, triton: { raDeg: 299.36, decDeg: 41.17 } };
+  const GLOBE_POLES: typeof POLES = { ...POLES, uranus: { raDeg: 257.311, decDeg: -15.175 }, ceres: { raDeg: 291.418, decDeg: 66.764 }, vesta: { raDeg: 309.031, decDeg: 42.235 } };
   /** the spin pole (IAU) in the engine frame, so each globe and its rings lean the right way */
   const poleOf = (id: string) => {
     const P = GLOBE_POLES[id];
@@ -316,6 +318,29 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     makeGlobe(id, radOf(id), map);
     setDim(id, MAP_DIM);
     lazyMaps.set(id, () => { loader.loadAsync(src).then((t) => { map.image = t.image; map.needsUpdate = true; if (reducedMotion || saveData) setDim(id, 1); else mapFades.push({ id, t0: performance.now() }); }).catch((e) => { setDim(id, 1); console.error(`the map of ${id} did not load`, e); }); });
+  }
+  /**
+   * The face each of these worlds is known for, as [latitude, longitude east]: Pluto's pale heart, Charon's side towards
+   * Pluto, Triton's southern cap on the side Voyager saw sharpest, Herschel on Mimas, Odysseus on Tethys, the edge of
+   * Iapetus's dark half, Stickney on Phobos and the bright spots in Occator on Ceres. You arrive over it where the Sun
+   * allows; the Sun and the clock stay where they are.
+   */
+  const FACE: Record<string, [number, number]> = { pluto: [24, 178], charon: [22, 0], triton: [-28, -8], mimas: [2, 248], tethys: [24, 231], iapetus: [8, 232], phobos: [4, 311], ceres: [20, 239] };
+  /** the way out from a world's centre through that face, now, or null for a world with none */
+  function faceOf(id: string): V3 | null {
+    const f = FACE[id];
+    if (!f) return null;
+    const lat = THREE.MathUtils.degToRad(f[0]), lon = THREE.MathUtils.degToRad(f[1]);
+    const v = new THREE.Vector3(Math.cos(lat) * Math.cos(lon), Math.sin(lat), -Math.cos(lat) * Math.sin(lon));
+    const b = system.body(id);
+    if (b?.kind === 'moon' && b.parent && b.orbit.type === 'kepler') v.applyQuaternion(moonFrame(id, b.orbit as KeplerOrbit, b.parent, system.jd(), new THREE.Quaternion()));
+    else {
+      const [w0, rate] = SPIN[id];
+      const Y = poleOf(id), X0 = nodeOf(id), X = X0.sub(Y.clone().multiplyScalar(X0.dot(Y))).normalize();
+      v.applyAxisAngle(new THREE.Vector3(0, 1, 0), THREE.MathUtils.degToRad((w0 + rate * (system.jd() - 2451545)) % 360));
+      v.applyMatrix4(new THREE.Matrix4().makeBasis(X, Y, new THREE.Vector3().crossVectors(X, Y)));
+    }
+    return [v.x, v.y, v.z];
   }
   // the four largest moons of each world, which are the ones whose shadows can be seen crossing it
   const casterLists = new Map<string, { id: string; r: number }[]>();
@@ -1160,20 +1185,6 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
           for (let i = 0; i < 20; i++) { const m = (lo + hi) / 2; if (vdot(norm(slerp(now, lit, m)), toS) < 0.3) lo = m; else hi = m; }
           endDir = norm(slerp(now, lit, hi));
         }
-        // Triton: no picture shows its north, so arrive looking a little up from the south, keeping the same angle off the Sun
-        if (id === 'triton' && len(toS) > 0) {
-          const north3 = poleOf('triton'), axis = new THREE.Vector3(...toS);
-          const e0 = new THREE.Vector3(...endDir);
-          let best = e0;
-          // the smallest turn round the Sun's line that gets 30 degrees south; failing that, as far south as a turn can get
-          for (let deg = 2; deg <= 180 && best.dot(north3) > -0.5; deg += 2) {
-            for (const sg of [1, -1]) {
-              const c = e0.clone().applyAxisAngle(axis, sg * deg * Math.PI / 180);
-              if (c.dot(north3) < best.dot(north3)) best = c;
-            }
-          }
-          endDir = norm([best.x, best.y, best.z] as V3);
-        }
         // Saturn: arrive on the face of the rings the Sun lights (it changes with the date), at least about ten degrees clear of their plane.
         // Turn round the Sun's line, the smallest turn that gets there, so the angle off the Sun stays as it was.
         if (id === 'saturn' && saturnShadows && len(toS) > 0) {
@@ -1193,7 +1204,17 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
             if (best) endDir = norm([best.x, best.y, best.z] as V3);
           }
         }
-        flight.startCruise({ to: id === bodySlug ? focusOf(id) : { centre: target, radius: measured ? r : 0, ...(measured && ellipsoidOf(id) ? { ground: (d: V3) => surfaceAlong(id, d, r) - r, flat: true } : {}), ...gasFocus(id) }, endDist, endDir, secs });
+        // a world with a face it is known for: arrive over it, turned towards the Sun as far as it takes for it to be lit,
+        // and never so square to the Sun that the ground loses its shape
+        const face = faceOf(id);
+        if (face && len(toS) > 0) {
+          const off = Math.acos(Math.max(-1, Math.min(1, vdot(face, toS))));
+          const goal = THREE.MathUtils.clamp(off, THREE.MathUtils.degToRad(28), THREE.MathUtils.degToRad(55));
+          let w = sub(face, scale(toS, vdot(face, toS)));
+          if (len(w) < 1e-3) w = cross(toS, north);
+          endDir = norm(add(scale(toS, Math.cos(goal)), scale(norm(w), Math.sin(goal))));
+        }
+        flight.startCruise({ ...(face ? { swing: 11 } : {}), to: id === bodySlug ? focusOf(id) : { centre: target, radius: measured ? r : 0, ...(measured && ellipsoidOf(id) ? { ground: (d: V3) => surfaceAlong(id, d, r) - r, flat: true } : {}), ...gasFocus(id) }, endDist, endDir, secs });
       }
       cruising = true;
       if (reduced) o.onJump?.();

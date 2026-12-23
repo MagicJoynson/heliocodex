@@ -42,6 +42,8 @@ export interface Cruise {
   /** which side to arrive on (unit, from the centre); left out, the side you are looking from now */
   endDir?: V3;
   secs: number;
+  /** how fast it may swing round the target on the way, degrees a second; left out, 4.4. More for a world whose known face is wanted */
+  swing?: number;
   /** a trip that only pulls back, out past everything near: see `Back` */
   back?: boolean;
 }
@@ -788,7 +790,7 @@ export function createFlight(canvas: HTMLElement) {
         // the whole trip, turn on the spot included, stays near ten seconds, so the swing gets the rest at a gentle 4.4 degrees a second;
         // a short hop turns less and arrives at a smaller angle rather than moving faster
         if (c.secs < 0) secs = clamp(secs, 2.4, Math.max(5, 10.2 - turn));
-        const maxSwing = THREE.MathUtils.degToRad(4.4) * secs;
+        const maxSwing = THREE.MathUtils.degToRad(c.swing ?? 4.4) * secs;
         if (swing > maxSwing) { const k2 = maxSwing / swing; dirEnd = clampEl(norm(add(scale(ds, 1 - k2), scale(dir1, k2)))); }
         else dirEnd = dir1;
       }

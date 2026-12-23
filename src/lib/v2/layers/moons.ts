@@ -44,6 +44,20 @@ const ALBEDO = 0.2; // a middling grey; individual albedos come with each moon's
 
 type V3 = [number, number, number];
 
+/**
+ * How a moon stands at a moment: x towards its planet (longitude 0 of its map), y its north pole, z to match.
+ * Every moon with a map here keeps one face to its planet.
+ */
+export function moonFrame(id: string, orbit: KeplerOrbit, parent: string, jd: number, out: THREE.Quaternion): THREE.Quaternion {
+  const now = keplerPosition(orbit, parent, jd, [0, 0, 0]), soon = keplerPosition(orbit, parent, jd + 0.02, [0, 0, 0]);
+  const at = eclToEngine(now[0], now[1], now[2], [0, 0, 0]), vel = eclToEngine(soon[0] - now[0], soon[1] - now[1], soon[2] - now[2], [0, 0, 0]);
+  const x = new THREE.Vector3(-at[0], -at[1], -at[2]).normalize();
+  const y = new THREE.Vector3(...(at as V3)).cross(new THREE.Vector3(...(vel as V3))).normalize();
+  if (BACKWARDS.has(id)) y.negate();
+  y.addScaledVector(x, -y.dot(x)).normalize();
+  return out.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, new THREE.Vector3().crossVectors(x, y)));
+}
+
 interface Entry {
   body: Body;
   orbit: KeplerOrbit;
@@ -199,8 +213,7 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
     }
   }
 
-  const ecl: V3 = [0, 0, 0], off: V3 = [0, 0, 0], ecl2: V3 = [0, 0, 0], vel: V3 = [0, 0, 0];
-  const bx = new THREE.Vector3(), by = new THREE.Vector3(), bz = new THREE.Vector3(), rot = new THREE.Matrix4();
+  const ecl: V3 = [0, 0, 0], off: V3 = [0, 0, 0];
 
   function update(rel: (id: string) => V3 | null, timeJd: number): boolean {
     const sun = rel('sun');
@@ -289,15 +302,7 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
           if (mapped.has(m.body.id)) {
             wantMap(m.body.id);
             // longitude 0 faces the planet, north is the orbit's pole
-            keplerPosition(m.orbit, m.parent, timeJd + 0.02, ecl2);
-            eclToEngine(ecl2[0] - ecl[0], ecl2[1] - ecl[1], ecl2[2] - ecl[2], vel);
-            const ox = off[0], oy = off[1], oz = off[2], ol = Math.hypot(ox, oy, oz) || 1;
-            bx.set(-ox / ol, -oy / ol, -oz / ol);
-            by.set(oy * vel[2] - oz * vel[1], oz * vel[0] - ox * vel[2], ox * vel[1] - oy * vel[0]).normalize();
-            if (BACKWARDS.has(m.body.id)) by.negate();
-            by.addScaledVector(bx, -by.dot(bx)).normalize();
-            bz.crossVectors(bx, by);
-            ball.quaternion.setFromRotationMatrix(rot.makeBasis(bx, by, bz));
+            moonFrame(m.body.id, m.orbit, m.parent, timeJd, ball.quaternion);
           }
         }
       }
