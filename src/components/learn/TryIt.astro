@@ -38,7 +38,8 @@ const longest = {
   lens: ['Well to one side: one copy sits near where the galaxy really is, and a very faint one hides close to the middle. Altogether 1.2 times as much light reaches you as with nothing in the way.', 'A little off: you see two copies, a brighter one on the same side as the galaxy behind, and a fainter one opposite. Altogether 2.7 times as much light reaches you as with nothing in the way.'],
   tides: 'At 1.30 times today’s distance the Moon’s stretching of the Earth is 46% of what it is now, less than the Sun’s. The Sun would now raise the bigger tide.',
   model: 'With the Sun as a ball as tall as a front door, the Earth is a bead 18\u00a0mm wide, 215\u00a0m away, and Neptune is 6.46\u00a0km off. The nearest star is 57,700\u00a0km away, further than any two places on Earth are apart.',
-  hole: 'Torn apart. The pull of this black hole changes so sharply that you break up 1,800\u00a0km from its centre, before you reach the edge.',
+  hole: ['You crossed the edge in one piece and felt nothing. Nothing that crosses it can get back out, not even light. The trouble comes later, inside.',
+    'Torn apart. You broke up 1,800\u00a0km from the centre, before you reached the edge: the pull of this black hole changes that sharply.'],
   startemp: 'At 12,100 K the star looks blue-white, and at the Sun’s size it would give out 0.058 times the Sun’s light.',
 }[kind];
 const months = 'JFMAMJJASOND'.split('');
@@ -237,8 +238,8 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
       </div>
     )}
     {kind === 'hole' && (
-      <div class="ti-view ti-hole" aria-hidden="true">
-        <svg viewBox="0 0 360 200">
+      <div class="ti-view ti-hole">
+        <svg viewBox="0 0 360 200" aria-hidden="true">
           <path class="ti-bgstars" d="M242.9 151.0h.01M298.2 188.5h.01M279.7 185.4h.01M349.3 129.4h.01M334.2 23.6h.01M193.5 41.5h.01M289.0 31.3h.01M299.4 27.6h.01M239.5 21.8h.01M89.0 8.0h.01M217.1 139.3h.01M262.7 195.1h.01M332.5 60.1h.01M154.0 16.4h.01M148.4 134.8h.01M154.0 46.0h.01M267.7 9.8h.01M283.7 169.8h.01M167.7 122.0h.01M82.7 189.0h.01M343.7 186.9h.01M158.7 58.2h.01M210.8 160.9h.01M25.7 185.0h.01M299.4 172.1h.01M236.6 187.4h.01M218.8 58.7h.01M137.7 14.2h.01M172.8 35.5h.01" />
           <path class="ti-bgarcs" d="M17.1 51.7A66 66 0 0 1 41.9 37.1M91.2 33.1A73 73 0 0 1 110.7 45.6M104.3 153.3A68 68 0 0 1 80.2 165.5M17.4 165.2A79 79 0 0 1 2.2 151.6M118.8 129.6A64 64 0 0 1 108.4 144.1M-2.8 129.1A71 71 0 0 1 -8.9 104.4" />
           <circle class="ti-glow" cx="62" cy="100" r="58" />
@@ -250,8 +251,9 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
             <path class="ti-thread" data-thread d="M0 0H92" />
           </g>
         </svg>
-        <p class="ti-ends"><span data-mark></span><span data-far></span></p>
-        <p class="ti-pulls-you">Your feet are pulled harder than your head by<b data-pull></b>times your own weight.</p>
+        <button type="button" class="ti-drop" data-drop>Fall in</button>
+        <p class="ti-ends" aria-hidden="true"><span data-mark></span><span data-far></span></p>
+        <p class="ti-pulls-you" aria-hidden="true">Your feet are pulled harder than your head by<b data-pull></b>times your own weight.<span data-feel></span></p>
       </div>
     )}
     {kind === 'startemp' && (
@@ -399,7 +401,6 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
         <label class="ti-slide">How far you have fallen
           <input type="range" min="0" max="1" step="0.005" value="0" data-fall />
         </label>
-        <p class="ti-reset ti-drop"><button type="button" data-drop>Fall in</button></p>
       </>
     )}
     <div class="ti-saybox">{[longest].flat().map((text) => <p class="ti-say" aria-hidden="true">{text}</p>)}<p class="ti-say" role="status" data-say></p></div>
@@ -790,9 +791,12 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
   .ti-hole .ti-ends { flex-direction: column; }
   .ti-visor { fill: #33415c; }
   .ti-thread { fill: none; stroke: #ece7dc; stroke-width: 1.2px; }
-  .ti-pulls-you { margin: .8rem 0 0; font: 300 1rem/1.5 var(--r-serif); color: var(--ink-soft); }
+  .ti-pulls-you { margin: .8rem 0 1.1rem; font: 300 1rem/1.5 var(--r-serif); color: var(--ink-soft); }
   .ti-pulls-you b { display: block; font: 400 2rem/1.3 var(--r-mono); color: var(--accent); white-space: nowrap; }
-  .ti-drop { margin: .2rem 0 .4rem; }
+  .ti-drop { display: block; width: 100%; min-height: 3rem; margin: .7rem 0 0; border: 0; border-radius: 4px; background: var(--accent); color: #07080d; font: 600 1rem/1 var(--r-mono); cursor: pointer; }
+  .ti-drop:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .ti-pulls-you span { display: block; margin-top: .3rem; color: var(--ink); }
+  @media (max-width: 26rem) { .ti-hole .ti-ends span:last-child { min-height: 3.2em; } }
   .ti-orbit, .ti-plane { fill: none; stroke: var(--rule); stroke-width: 1px; vector-effect: non-scaling-stroke; }
   .ti-plane { stroke-dasharray: 4 4; stroke: var(--ink-faint); }
   .ti-ray { fill: none; stroke: #e9c48a; stroke-width: 1px; vector-effect: non-scaling-stroke; }
