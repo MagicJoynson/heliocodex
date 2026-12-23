@@ -13,7 +13,7 @@ export function getStaticPaths() {
   return [...groups].map(([name, stars]) => ({ params: { con: slugOf(name) }, props: { name, stars: stars.sort((a, b) => a.appMag - b.appMag) } }));
 }
 const { name, stars } = Astro.props as { name: string; stars: PageStar[] };
-const byEye = stars.filter((s) => s.appMag <= 6.5).length, own = stars.filter((s) => s.proper).length;
+const byEye = stars.filter((s) => s.appMag <= 6.5).length, own = stars.filter((s) => s.proper && s.appMag <= 6.5).length;
 // the list also carries fainter stars that have names, so its count can be higher than the number seen by eye
 const faint = stars.length - byEye;
 // Finding it: worked out from the positions of its naked-eye stars (src/lib/sky/finding.ts). Written here for London,
@@ -97,6 +97,8 @@ const sight = (m: number) => (m <= 1.5 ? 'One of the brightest in the sky' : m <
 
 <style>
   .con-more summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font: 400 1.0625rem/1.4 var(--r-serif); color: var(--accent); border-top: 1px solid var(--rule); }
+  .con-more summary::after { content: '+' / ''; margin-left: .6rem; }
+  .con-more[open] summary::after { content: '−' / ''; }
   .con-more summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .con-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 0 2.4rem; }
   .con-list li { display: grid; grid-template-columns: 1rem minmax(0, 1fr); column-gap: .8rem; align-items: baseline; padding: .6rem 0; border-top: 1px solid var(--rule); }

@@ -89,14 +89,14 @@ const groups = letters.map((letter) => ({ letter, terms: terms.filter((t) => t.t
     .g-find { grid-template-columns: 1fr auto; }
     .g-find label { grid-column: 1 / -1; }
     .letter .hang h2 { font-size: 2.2rem; }
-    .letter { grid-template-columns: minmax(0, 1fr); }
+    .letter { grid-template-columns: minmax(0, 1fr); padding-block: 1.6rem 1.4rem; }
     /* the alphabet is one row you swipe along, each letter a 44 px target */
     .letters { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
     .letters a { flex: none; min-width: 44px; min-height: 44px; display: grid; place-items: center; padding: 0; }
     .also { display: none; }
     dl { columns: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.2rem; }
     .term { padding: 0; border-top: 1px solid var(--rule); }
-    .tn { display: flex; align-items: center; min-height: 44px; padding: .3rem 0; }
+    .tn { display: flex; align-items: center; min-height: 44px; padding: .15rem 0; }
     dt { font-size: 1.08rem; overflow-wrap: anywhere; }
     dd { display: none; }
     /* a search, or a link to one word, shows the meaning in full */
