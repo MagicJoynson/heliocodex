@@ -957,7 +957,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       if ((radOf(p) * k / d) * pxPerRad > 6) { const want = lazyMaps.get(p); if (want) { lazyMaps.delete(p); want(); } }
       // (not for the doorway's enlarged planets: only once you are on your way)
       if (p === 'earth' && entered && !doorway && (radOf(p) * k / d) * pxPerRad > EARTH_FROM_PX) earth?.load();
-      if (p === 'earth') earth?.near(d / (radOf(p) * k) - 1);
+      if (p === 'earth') earth?.step();
       // Mars has walkable ground of its own: its plain globe only stands in while it is drawn bigger than life
       // beyond 1,500 km the generated heights would only bend its outline out of round, so the smooth globe is shown until you come down
       if (p === bodySlug) { marsBoosted = k > 1.02 || dBody - terrain.radius > GENERATED_FROM; g.visible = marsBoosted && (radOf(p) * k / d) * pxPerRad > 1.5; }

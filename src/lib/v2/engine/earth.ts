@@ -24,10 +24,9 @@ export function createEarth(o: { day: THREE.Texture; big: boolean; geometry: THR
     return t;
   };
   const night = blank(true), water = blank(false), clouds = blank(false);
-  // nothing of a map is used until it has arrived
+  // nothing of a map is used until it has arrived; then it comes in over about half a second
   const hasNight = uniform(0), hasWater = uniform(0), hasClouds = uniform(0);
   const pole = uniform(o.pole.clone());
-  const thick = uniform(1);
   const L = o.sun;
   const N = normalWorld as any;
   const mu0 = dot(N, L) as any;
@@ -75,7 +74,7 @@ export function createEarth(o: { day: THREE.Texture; big: boolean; geometry: THR
     const V = normalize((positionWorld as any).negate()) as any;
     const mu = dot(N, V).abs() as any;
     const colour = mix(warm.mul(light).mul(0.92).add(0.003), vec3(0.3, 0.52, 0.95).mul(light), pow(float(1).sub(mu), 3).mul(0.6));
-    cmat.colorNode = vec4(colour, smoothstep(0.02, 0.95, cover(q)).mul(0.96).mul(thick));
+    cmat.colorNode = vec4(colour, smoothstep(0.02, 0.95, cover(q)).mul(0.96));
   }
   const shell = new THREE.Mesh(o.geometry, cmat);
   shell.scale.setScalar(1 + HIGH);
@@ -84,6 +83,7 @@ export function createEarth(o: { day: THREE.Texture; big: boolean; geometry: THR
   shell.visible = false;
 
   let wanted = false;
+  const arrived: { value: number }[] = [];
   /** fetch the extra maps (and, on computers, the sharper day map), once */
   function load() {
     if (wanted) return;
@@ -92,17 +92,16 @@ export function createEarth(o: { day: THREE.Texture; big: boolean; geometry: THR
     const into = (tex: THREE.Texture, name: string, done: () => void) =>
       o.loader.loadAsync(`/textures/${size}_earth_${name}.webp`).then((t) => { tex.dispose(); tex.image = t.image; tex.needsUpdate = true; done(); })
         .catch((e) => console.error(`the Earth's ${name} map did not load`, e));
-    into(night, 'night', () => { hasNight.value = 1; });
-    into(water, 'water', () => { hasWater.value = 1; });
-    into(clouds, 'clouds', () => { hasClouds.value = 1; shell.visible = true; });
+    into(night, 'night', () => { arrived.push(hasNight); });
+    into(water, 'water', () => { arrived.push(hasWater); });
+    into(clouds, 'clouds', () => { arrived.push(hasClouds); shell.visible = true; });
     if (o.big) into(o.day, 'day', () => {});
   }
 
-  /** `up` is your height as a share of the radius. Close in, the cloud picture is far coarser than the ground, so it thins */
-  function near(up: number) {
-    const t = Math.min(1, Math.max(0, (up - 0.04) / 0.5));
-    thick.value = 0.3 + 0.7 * t * t * (3 - 2 * t);
+  /** once a frame: brings in the maps that have arrived */
+  function step() {
+    for (const a of arrived) a.value = Math.min(1, a.value + 0.04);
   }
 
-  return { surface, shell, load, near };
+  return { surface, shell, load, step };
 }

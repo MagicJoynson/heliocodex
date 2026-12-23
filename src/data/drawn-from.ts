@@ -10,7 +10,7 @@ export interface Drawn { kind: DrawnKind; /** a few words for the quiet line */ 
 
 const SSS = 'as put together by Solar System Scope';
 export const DRAWN: Record<string, Drawn> = {
-  earth: { kind: 'measured', short: 'NASA pictures; clouds not today’s', line: `The ground, the night lights and the clouds are built from NASA satellite pictures, ${SSS}. The clouds are one still picture, not today’s weather, and their height and the Sun’s glint on the sea are drawn for effect` },
+  earth: { kind: 'measured', short: 'NASA pictures, not live', line: `The ground, the night lights and the clouds are built from NASA satellite pictures, ${SSS}. The clouds are one still picture, not today’s weather, and their height and the Sun’s glint on the sea are drawn for effect` },
   mercury: { kind: 'measured', short: 'MESSENGER pictures', line: `The surface is built from MESSENGER pictures, ${SSS}` },
   mars: { kind: 'measured', short: 'Viking and orbiter pictures', line: `The surface is built from Viking and later orbiter pictures, ${SSS}` },
   jupiter: { kind: 'measured', short: 'Cassini pictures', line: `The cloud tops are built from Cassini pictures, ${SSS}` },
