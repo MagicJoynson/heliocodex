@@ -35,30 +35,35 @@ const lit = (p, deg) => { const s = norm(scale(p, -1)), w = norm([-s[2], 0.3, s[
 let worst = { rate: 0, step: 0 }, trips = 0;
 const bad = [];
 const names = Object.keys(PLACES);
-for (const from of names) for (const to of names) {
+// and a star: a place with no surface, light years off (flown to, never from)
+const STAR = world(scale(norm([0.4, 0.2, 0.9]), 8.6 * 9.4607e15), 0);
+for (const from of names) for (const to of [...names, 'star']) {
   if (from === to) continue;
   // leaving from the sunny side, the dark side and off to one side
   for (const side of [20, 100, 170]) {
     const flight = createFlight(canvas);
-    const a = PLACES[from], b = PLACES[to], endDist = b.radius * 3, endDir = lit(b.centre(), 55);
+    const a = PLACES[from], b = to === 'star' ? STAR : PLACES[to], endDist = b.radius ? b.radius * 3 : 3e14, endDir = b.radius ? lit(b.centre(), 55) : norm(scale(b.centre(), -1));
     flight.orbitAt(a, a.radius * 3, lit(a.centre(), side));
     const near = { centre: a.centre(), radius: a.radius, ground: () => 0 };
     flight.step(1 / 60, 1 / 60, near);
     flight.startCruise({ to: b, endDist, endDir, secs: -1 });
-    let q = flight.q.clone(), rate = 0, frames = 0, peak = 0, jolt = 0;
+    let q = flight.q.clone(), rate = 0, frames = 0, peak = 0, jolt = 0, back = 0, off = len(sub(flight.pos, b.centre()));
     while (flight.mode === 'cruise' && frames < 60 * 30) {
       flight.step(1 / 60, 1 / 60, near); frames++;
       const r = (2 * Math.acos(Math.min(1, Math.abs(q.dot(flight.q)))) * 180) / Math.PI * 60;
       peak = Math.max(peak, r); jolt = Math.max(jolt, Math.abs(r - rate));
       rate = r; q = flight.q.clone();
+      // on the way to somewhere far off, the distance to it only falls
+      const now = len(sub(flight.pos, b.centre())); back = Math.max(back, now / off - 1); off = now;
     }
     trips++;
     const where = sub(flight.pos, b.centre()), far = len(where), side2 = (Math.acos(Math.min(1, dot(norm(where), norm(scale(b.centre(), -1))))) * 180) / Math.PI;
     worst = { rate: Math.max(worst.rate, peak), step: Math.max(worst.step, jolt) };
     const why = [];
     if (flight.mode !== 'orbit') why.push('did not arrive');
-    if (Math.abs(far / endDist - 1) > 0.02) why.push(`ended ${(far / b.radius).toFixed(1)} radii out, not 3`);
-    if (side2 > 80) why.push(`arrived ${side2.toFixed(0)} degrees off the Sun, on the night side`);
+    if (Math.abs(far / endDist - 1) > 0.02) why.push(`ended ${(far / endDist).toFixed(2)} times too far out`);
+    if (b.radius && side2 > 80) why.push(`arrived ${side2.toFixed(0)} degrees off the Sun, on the night side`);
+    if (back > 0.001 && len(sub(a.centre(), b.centre())) > b.radius * 1000) why.push(`went ${(back * 100).toFixed(1)}% further off in one frame`);
     if (frames > 60 * 14) why.push(`took ${(frames / 60).toFixed(1)} s`);
     if (peak > MAX_RATE) why.push(`turned at ${peak.toFixed(0)} degrees a second`);
     if (jolt > MAX_STEP) why.push(`the turning jumped by ${jolt.toFixed(1)} degrees a second in one frame`);

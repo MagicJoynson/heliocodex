@@ -69,7 +69,7 @@ const BACK_GAP = 3.9e14; // metres, about 2,600 au: far past the planets, where 
  * view also goes round the place between the two, out where nothing is near to sweep past. There is no coming round that far
  * on the way in without swinging the view fast.
  */
-interface Legs { mid: number; a: number; b: number; c: number; way: ((k: number) => V3) | null }
+interface Legs { mid: number; a: number; b: number; c: number; way: ((k: number) => V3) | null; /** how far off the place is as the trip sets out, and what is left over from facing it exactly */ far: number; off: V3 }
 
 const UP: V3 = [0, 1, 0];
 /**
@@ -346,11 +346,13 @@ export function createFlight(canvas: HTMLElement) {
 
   /** where the camera is during a cruise */
   function cruiseAt(u: number): { c: V3; d: number; dir: V3 } {
-    const c = cr!, d1 = c.legs ? c.legs.mid : c.d1;
-    // with a last approach to follow, the way there gets under way at once
-    const pan = c.legs ? smooth(0, 0.8, u) : smooth(0.12, 0.88, u);
+    const c = cr!, d1 = c.d1, l = c.legs;
+    // with a last approach to follow, the way there is a straight run at the place, held in the middle of the view, the
+    // distance falling by powers of ten: it gets under way at once and never goes past
+    if (l) return { c: add(c.to.centre(), scale(l.off, 1 - smooth(0, 0.6, u))), d: Math.exp(Math.log(l.far) + Math.log(l.mid / l.far) * smooth(0, 1, Math.pow(u, 0.8))), dir: c.dir0 };
+    const pan = smooth(0.12, 0.88, u);
     // distance: logarithmic from the start to the end, plus a rise in the middle wide enough to see both ends
-    const e = c.legs ? smooth(0, 1, Math.pow(u, 0.8)) : ease(u);
+    const e = ease(u);
     const ld = Math.log(c.d0) * (1 - e) + Math.log(d1) * e + c.hump * Math.sin(Math.PI * u);
     // the slide across is even in space but the closing in is even in scale, so on a trip that ends close to a world the view used
     // to finish zooming while the world was still millions of kilometres off to one side, and then it swept in as a dot and filled
@@ -366,7 +368,7 @@ export function createFlight(canvas: HTMLElement) {
     // With the even slide the camera went right out to that point first and then backed off again, more than twice as far as it had to go
     if (c.straight && c.hump === 0 && d1 > c.d0 * 4) keep = 1 - (Math.exp(ld) - c.d0) / (d1 - c.d0);
     const ctr = add(scale(c.c0, keep), scale(to, 1 - keep));
-    const dd = c.way(c.legs ? smooth(0, 0.8, u) : smooth(0.2, 0.8, u));
+    const dd = c.way(smooth(0.2, 0.8, u));
     return { c: ctr, d: Math.exp(ld), dir: dd };
   }
 
@@ -378,7 +380,7 @@ export function createFlight(canvas: HTMLElement) {
     // the last approach starts from rest, and spends most of its time slowing
     const z = clamp((t - (c.secs - l.c)) / l.c, 0, 1);
     const p = z * z * (6 - 8 * z + 3 * z * z);
-    return { c: at.c, d: z > 0 ? Math.exp(Math.log(l.mid) + Math.log(c.d1 / l.mid) * p) : at.d, dir: l.way ? l.way(smooth(l.a - 0.5 * l.b, l.a + l.b, t)) : at.dir };
+    return { c: at.c, d: z > 0 ? Math.exp(Math.log(l.mid) + Math.log(c.d1 / l.mid) * p) : at.d, dir: l.way ? l.way(smooth(l.a - 0.5 * l.b, l.a + l.b, t)) : c.way(smooth(0.1, 0.9, t / c.secs)) };
   }
 
   /** where the camera is and which way it looks on a trip that pulls back, `t` seconds in */
@@ -797,11 +799,14 @@ export function createFlight(canvas: HTMLElement) {
       let turn = 0, q0: THREE.Quaternion | null = null, q1: THREE.Quaternion | null = null;
       let cs = c0, ds = dir0;
       const toT = sub(c.to.centre(), pos);
+      // a journey to something far off has a last approach (see Legs), and begins facing it exactly
+      const mid = Math.max(d1 * 4, c.swingAt ?? d1 * 40);
+      const journey = c.secs < 0 && !reduced && !c.back && len(toT) > mid * 1.5;
       if (c.secs !== 0 && !reduced && len(toT) > 1) {
         const vT = norm(toT);
         const ang = Math.acos(clamp(dot(fwd(), vT), -1, 1));
-        if (ang > THREE.MathUtils.degToRad(12)) {
-          turn = clamp(ang / THREE.MathUtils.degToRad(45), 1, 3.5); // a second at least: a quicker turn starts and stops with a jolt // about 40 degrees a second on average, 60 at the peak
+        if (ang > THREE.MathUtils.degToRad(journey ? 0.6 : 12)) {
+          turn = clamp(ang / THREE.MathUtils.degToRad(45), ang > THREE.MathUtils.degToRad(12) ? 1 : 0.7, 3.5); // a second at least: a quicker turn starts and stops with a jolt // about 40 degrees a second on average, 60 at the peak
           q0 = q.clone();
           // the trip itself then runs from straight ahead, so the way in is a straight line to the target
           // (kept off the poles, so "up" still means something when the trip ends)
@@ -815,15 +820,16 @@ export function createFlight(canvas: HTMLElement) {
       let dirEnd = c.endDir ? dir1 : ds;
       // a journey to something far off: there, then a long last approach (see Legs)
       let legs: Legs | undefined;
-      const mid = Math.max(d1 * 4, c.swingAt ?? d1 * 40);
-      if (c.secs < 0 && !reduced && !c.back && len(sub(c.to.centre(), cs)) > mid * 1.5) {
+      if (journey) {
+        // where the run is measured from: the way we are now facing
+        if (turn === 0) ds = clampEl(norm(scale(toT, -1)));
         const way = c.endDir ? wayRound(ds, dir1) : null;
         const inStride = THREE.MathUtils.degToRad(c.swing ?? 4.4) * clamp(secs, 2.4, Math.max(5, 10.2 - turn));
         const round = !!way && way.long - inStride > THREE.MathUtils.degToRad(25);
-        const rise = Math.max(0, Math.log(sep * 0.9) - Math.max(Math.log(d0), Math.log(mid)));
-        const a = clamp(1.8 + 0.2 * (Math.abs(Math.log(mid / d0)) + 2 * rise) / Math.LN10, 2.2, 3.6);
+        const away = len(toT);
+        const a = clamp(1.8 + 0.25 * Math.log10(away / mid), 2.2, 3.6);
         const b = round ? clamp(THREE.MathUtils.radToDeg(way!.long) / 45, 1.4, 3.6) : 0;
-        legs = { mid, a, b, c: 3.6, way: round ? way!.at : null };
+        legs = { mid, a, b, c: 3.6, way: round ? way!.at : null, far: away, off: sub(sub(pos, scale(ds, away)), c.to.centre()) };
         secs = a + 0.6 * b + legs.c - 0.3;
       }
       if (legs?.way) dirEnd = dir1;
@@ -838,7 +844,7 @@ export function createFlight(canvas: HTMLElement) {
         if (swing > maxSwing) dirEnd = way.at(maxSwing / swing);
         else dirEnd = dir1;
       }
-      cr = { back: null, legs, straight: !!c.back, from, to: c.to, c0: cs, d0, d1, dir0: ds, dir1: dirEnd, way: legs?.way ? () => ds : wayRound(ds, dirEnd).at, hump: legs ? Math.max(0, Math.log(len(sub(c.to.centre(), cs)) * 0.9) - Math.max(Math.log(d0), Math.log(legs.mid))) : hump, secs, turn, total: turn + secs, p0: [pos[0], pos[1], pos[2]], q0, q1, t: 0 };
+      cr = { back: null, legs, straight: !!c.back, from, to: c.to, c0: cs, d0, d1, dir0: ds, dir1: dirEnd, way: wayRound(ds, dirEnd).at, hump, secs, turn, total: turn + secs, p0: [pos[0], pos[1], pos[2]], q0, q1, t: 0 };
       mode = 'cruise';
     },
     skipCruise() { if (mode === 'cruise' && cr) cr.t = Math.max(cr.t, cr.total - 0.6); },
