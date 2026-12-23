@@ -12,7 +12,8 @@ import { recordsForLesson } from '../../lib/record-links';
 import Questions from '../../components/learn/Questions.astro';
 import Guess from '../../components/learn/Guess.astro';
 import { questionsFor } from '../../lib/learn/questions';
-import { STORY_LESSONS } from '../../lib/learn/stories';
+import TryIt from '../../components/learn/TryIt.astro';
+import { STORY_LESSONS, TRY_IT } from '../../lib/learn/stories';
 import MovedAnchors from '../../components/learn/MovedAnchors.astro';
 import { cover } from '../../lib/learn/map';
 import { allLessons, allTerms, allFacts, STRAND_NAMES, LEVEL_NAMES, levelOf, type Lesson } from '../../lib/v2/margin/content';
@@ -114,6 +115,8 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
       </div>
     </section>
   ))}
+
+  {TRY_IT[lesson.id] && <TryIt kind={TRY_IT[lesson.id]} />}
 
   {levels.filter((l) => l.id === 'first-look').map((l) => questionsFor(lesson, l.entry) && <Questions questions={questionsFor(lesson, l.entry)!} id={`${lesson.id}/first-look`} />)}
 

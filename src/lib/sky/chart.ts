@@ -332,9 +332,16 @@ export function draw(ctx: CanvasRenderingContext2D, w: number, h: number, data: 
       // under the picture, clear of the dock; if the S of the compass is there, just above it
       const south = place(-Math.min(5, view.fovDeg / 26), 180, -0.3);
       // one continuous rule (the higher of the two), so it never jumps as the view opens
-      const capY = south ? Math.min(room.foot - 46, south[1] - 18) : room.foot - 46;
-      ctx.font = `400 ${w < 600 ? 11 : 11.5}px ${MONO}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = `rgba(${INK},${(0.55 * cap).toFixed(3)})`; ctx.fillText('Faint dots beyond the edge are below the horizon', w / 2, capY);
-      const cw = ctx.measureText('Faint dots beyond the edge are below the horizon').width; capBox = [w / 2 - cw / 2 - 6, capY - 9, w / 2 + cw / 2 + 6, capY + 9];
+      let capY = south ? Math.min(room.foot - 46, south[1] - 18) : room.foot - 46;
+      ctx.font = `400 ${w < 600 ? 11 : 11.5}px ${MONO}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = `rgba(${INK},${(0.55 * cap).toFixed(3)})`;
+      const cw = ctx.measureText('Faint dots beyond the edge are below the horizon').width;
+      // on a narrow screen the sentence is as wide as the ring, where SE and SW are written: go under them, or else over
+      const both = [135, 225].map((az) => place(-Math.min(5, view.fovDeg / 26), az, -0.3)).filter((p): p is NonNullable<typeof p> => !!p);
+      const corners = both.filter((p) => Math.abs(p[0] - w / 2) < cw / 2 + 14 && Math.abs(p[1] - capY) < 16);
+      if (corners.length) { const under = Math.max(...corners.map((p) => p[1])) + 18; capY = under <= room.foot - 8 ? under : Math.min(...corners.map((p) => p[1])) - 18; }
+      // where the sky is only a small picture (a short, narrow screen) the sentence would lie across it: leave it out
+      if (both.length === 2 && Math.abs(both[0][0] - both[1][0]) < cw * 0.55) capBox = null;
+      else { ctx.fillText('Faint dots beyond the edge are below the horizon', w / 2, capY); capBox = [w / 2 - cw / 2 - 6, capY - 9, w / 2 + cw / 2 + 6, capY + 9]; }
     }
   }
   // the eight ways, written on the ground under the horizon

@@ -1,0 +1,152 @@
+/**
+ * The sums behind the three "Try it" pictures in the lessons (src/components/learn/TryIt.astro).
+ * Plain arithmetic: nothing is stored or fetched.
+ */
+import { GM } from './calc';
+
+const RAD = Math.PI / 180;
+
+/** Hours from sunrise to sunset. `tilt` and `lat` in degrees, `season` is where the Earth is on its way
+ *  round in degrees: 0 the March equinox, 90 the June solstice, 270 the December one. The Sun's width and the
+ *  bending of its light by the air are allowed for (the usual -0.833°), as in the lesson's chart of London. */
+export function daylight(tilt: number, lat: number, season: number): number {
+  const dec = Math.asin(Math.sin(tilt * RAD) * Math.sin(season * RAD));
+  const c = (Math.sin(-0.833 * RAD) - Math.sin(lat * RAD) * Math.sin(dec)) / (Math.cos(lat * RAD) * Math.cos(dec));
+  return c >= 1 ? 0 : c <= -1 ? 24 : (2 * Math.acos(c)) / RAD / 15;
+}
+
+/** "16 h 38 min", "no daylight" or "all 24 hours". */
+export function hoursText(h: number): string {
+  if (h <= 0) return 'no daylight';
+  if (h >= 24) return 'all 24 hours';
+  const m = Math.round(h * 60);
+  return `${Math.floor(m / 60)}\u00a0h\u00a0${String(m % 60).padStart(2, '0')}\u00a0min`;
+}
+
+/** The cannon of the orbit lesson: 300 km up, firing level. */
+export const EARTH_R = 6371, CANNON_UP = 300;
+export const R0 = EARTH_R + CANNON_UP;
+export const CIRCLE = Math.sqrt(GM.earth / R0);              // 7.73 km/s
+export const ESCAPE = CIRCLE * Math.SQRT2;                   // 10.93 km/s
+
+export interface Shot {
+  kind: 'lands' | 'air' | 'low' | 'circle' | 'long' | 'away';
+  /** lands: how far round the ground it comes down, km */
+  round: number;
+  /** air, low: lowest height; long: greatest height, km */
+  height: number;
+  /** once round, seconds (infinite or meaningless when it does not go round) */
+  period: number;
+  /** the path from the cannon, km from the Earth's centre: x to the right, y up */
+  path: [number, number][];
+}
+
+/** Follow a ball fired at `v` km/s. The path is a conic with the Earth's centre at one focus. */
+export function fire(v: number): Shot {
+  const k = (v * v * R0) / GM.earth;                         // 1 is a circle, 2 is escape
+  const p = R0 * k;
+  const r = (nu: number) => p / (1 + (k - 1) * Math.cos(nu));
+  const path: [number, number][] = [];
+  const at = (nu: number) => path.push([r(nu) * Math.sin(nu), r(nu) * Math.cos(nu)]);
+  const other = k < 2 ? p / (2 - k) : Infinity;              // the far end of an oval, from the centre
+  const period = k < 2 ? 2 * Math.PI * Math.sqrt((R0 / (2 - k)) ** 3 / GM.earth) : Infinity;
+  if (k < 1 && other <= EARTH_R) {
+    const land = Math.acos(Math.max(-1, Math.min(1, (p / EARTH_R - 1) / (k - 1))));
+    for (let i = 0; i <= 120; i++) at((land * i) / 120);
+    return { kind: 'lands', round: EARTH_R * land, height: 0, period, path };
+  }
+  if (k >= 2 - 1e-6) {
+    // out as far as eight Earth radii, which is past the edge of the picture
+    const end = Math.acos(Math.max(-1, Math.min(1, (p / (8 * EARTH_R) - 1) / (k - 1))));
+    for (let i = 0; i <= 240; i++) at((end * i) / 240);
+    return { kind: 'away', round: 0, height: 0, period, path };
+  }
+  for (let i = 0; i <= 360; i++) at((Math.PI * 2 * i) / 360);
+  const height = other - EARTH_R;
+  const kind = Math.abs(v - CIRCLE) < 0.026 ? 'circle' : k > 1 ? 'long' : height < 100 ? 'air' : 'low';
+  return { kind, round: 0, height, period, path };
+}
+
+/** Surface temperatures marked on the lesson's diagram of six stars, kelvin. */
+export const SIX = [['Proxima', 2833], ['Betelgeuse', 3600], ['Arcturus', 4286], ['The Sun', 5772], ['Sirius', 9940], ['Rigel', 12100]] as const;
+export const SUN_K = 5772;
+
+/** The light a star the size of the Sun would give out at this temperature, in Suns (Stefan-Boltzmann). */
+export const sameSize = (kelvin: number) => (kelvin / SUN_K) ** 4;
+
+/** The colour index that goes with a temperature: Ballesteros's formula run backwards, so that the
+ *  colour drawn is the one the site's star charts draw for the same star. */
+export function colourIndex(kelvin: number): number {
+  const t = (bv: number) => 4600 * (1 / (0.92 * bv + 1.7) + 1 / (0.92 * bv + 0.62));
+  let lo = -0.35, hi = 2;
+  for (let i = 0; i < 40; i++) { const mid = (lo + hi) / 2; if (t(mid) > kelvin) lo = mid; else hi = mid; }
+  return (lo + hi) / 2;
+}
+
+/** The Moon on its way round, for the phases lesson. `angle` is its lead on the Sun in degrees: 0 new, 180 full.
+ *  Its orbit is tilted 5.1°; `season` says where the two crossing points are: along the Sun's line (an eclipse
+ *  season) or a quarter turn from it (most of the year, or the worst case). 'flat' has no tilt at all.
+ *  The Earth's shadow is about 1.4° wide at the Moon's distance and the Moon about 0.52° (the lesson's figures). */
+export type MoonCase = 'most' | 'season' | 'flat';
+export const MOON_TILT = 5.1, SHADOW_HALF = 0.7, MOON_HALF = 0.26;
+export function moon(angle: number, mode: MoonCase) {
+  const a = (((angle % 360) + 360) % 360);
+  const node = mode === 'season' ? 0 : 90;
+  const height = mode === 'flat' ? 0 : MOON_TILT * Math.sin((a - node) * RAD);
+  // how far, in degrees on the sky, the Moon is from a point on the Sun's line (the Sun itself, or opposite it)
+  const from = (at: number) => Math.acos(Math.min(1, Math.cos(height * RAD) * Math.cos((a - at) * RAD))) / RAD;
+  const eclipse: 'sun' | 'moon' | 'moon-part' | null = from(0) < 1 ? 'sun' : from(180) < SHADOW_HALF - MOON_HALF ? 'moon' : from(180) < SHADOW_HALF + MOON_HALF ? 'moon-part' : null;
+  const lit = (1 - Math.cos(a * RAD)) / 2;
+  const name = a < 3 || a > 357 ? 'new Moon' : a < 87 ? 'waxing crescent' : a <= 93 ? 'first quarter' : a < 177 ? 'waxing gibbous'
+    : a <= 183 ? 'full Moon' : a < 267 ? 'waning gibbous' : a <= 273 ? 'last quarter' : 'waning crescent';
+  return { angle: a, height, lit, name, day: (a / 360) * 29.53, eclipse };
+}
+
+/** Kepler's orbits. `e` is the eccentricity; `m` the share of one round gone by since closest approach (0 to 1).
+ *  Returns the place, with the Sun at (0, 0) and half the long width 1, and the speed against that of a circle. */
+export function kepler(e: number, m: number) {
+  const M = (((m % 1) + 1) % 1) * 2 * Math.PI;
+  let E = e > 0.8 ? Math.PI : M;
+  for (let i = 0; i < 40; i++) E -= (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E));
+  const x = Math.cos(E) - e, y = Math.sqrt(1 - e * e) * Math.sin(E);
+  return { E, x, y, speed: Math.sqrt(2 / Math.hypot(x, y) - 1) };
+}
+/** How many times faster at the near end than at the far end. */
+export const nearFar = (e: number) => (1 + e) / (1 - e);
+/** The share of each round spent on the half of the orbit away from the Sun. */
+export const farHalf = (e: number) => 0.5 + e / Math.PI;
+
+/** The share of the Sun's light a planet blocks as it crosses, its width given in Earths: the two areas compared,
+ *  with the Sun's darker edge left out. 6,371 km and 695,700 km are the Earth's and the Sun's radii. */
+export const EARTH_IN_SUN = 6371 / 695700;
+export const dip = (earths: number) => (earths * EARTH_IN_SUN) ** 2;
+
+/** How much of the dip is under way, 0 to 1, with a planet of radius r at (x, y) by a star of radius 1: the part of the
+ *  planet's disc that lies over the star's. */
+export function covered(x: number, y: number, r: number): number {
+  const d = Math.hypot(x, y);
+  if (d >= 1 + r) return 0;
+  if (d <= 1 - r) return 1;
+  const a = Math.acos((d * d + r * r - 1) / (2 * d * r)), b = Math.acos((d * d + 1 - r * r) / (2 * d));
+  return (r * r * a + b - 0.5 * Math.sqrt((-d + r + 1) * (d + r - 1) * (d - r + 1) * (d + r + 1))) / (Math.PI * r * r);
+}
+
+/** The habitable zone of Kopparapu and others (2013, ApJ 765, 131, Table 3): the light, against what the Earth gets,
+ *  at the inner edge (moist greenhouse) and the outer edge (maximum greenhouse) for a star of surface temperature
+ *  `teff` in kelvin, and the distances, in Earth distances, for a star giving `light` Suns. */
+export function zone(teff: number, light: number) {
+  const t = teff - 5780;
+  const at = (s: number, a: number, b: number, c: number, d: number) => s + a * t + b * t ** 2 + c * t ** 3 + d * t ** 4;
+  const hot = at(1.014, 8.1774e-5, 1.7063e-9, -4.3241e-12, -6.6462e-16);
+  const cold = at(0.3438, 5.8942e-5, 1.6558e-9, -3.0045e-12, -5.2983e-16);
+  return { hot, cold, inner: Math.sqrt(light / hot), outer: Math.sqrt(light / cold) };
+}
+
+/** A wavelength, in nanometres, from something moving at `v` kilometres a second: away is positive (the Doppler
+ *  effect for light, for a thing moving through space along the line of sight). */
+export function doppler(nm: number, v: number): number {
+  const b = v / 299792.458;
+  return nm * Math.sqrt((1 + b) / (1 - b));
+}
+/** Hydrogen's four lines in visible light, in nanometres, as measured in air. */
+export const HYDROGEN = [410.17, 434.05, 486.13, 656.28];

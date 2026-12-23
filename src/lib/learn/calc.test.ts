@@ -1,4 +1,5 @@
 import { surfaceGravity, horizon, show, GM, orbit, lightSeconds, timeText, AU_KM, LY_KM } from './calc';
+import { dip, covered, zone, doppler, moon as moonAt, kepler, nearFar, farHalf, daylight, hoursText, fire, CIRCLE, ESCAPE, sameSize, colourIndex } from './tryit';
 let bad = 0;
 const near = (name: string, got: number, want: number, tol: number) => { if (Math.abs(got - want) > tol * Math.abs(want)) { bad++; console.log(`FAIL ${name}: got ${got}, want ${want}`); } };
 // the table in "What gravity is", the physics level: Earth 9.82, Moon 1.62, Mars 3.73, Sun 274 (m/s²)
@@ -26,4 +27,21 @@ if (lightSeconds(-1) !== null || lightSeconds(NaN) !== null) { bad++; console.lo
 if (timeText(499) !== '8.32 minutes' || timeText(1.282) !== '1.28 seconds' || !timeText(4.25 * 365.25 * 86400).includes('years')) { bad++; console.log('FAIL timeText', timeText(499), timeText(1.282)); }
 if (show(1e23, 4) !== '1 × 10²³' || show(1.5e12, 4) !== '1.5 × 10¹²' || timeText(3.3e-9) !== '3.3 × 10⁻⁹ seconds') { bad++; console.log('FAIL show', show(1e23, 4), show(1.5e12, 4), timeText(3.3e-9)); }
 if (timeText(1) !== '1 second' || timeText(3599) !== '1 hour' || timeText(0.9999) !== '1 second' || show(999999) !== '1 × 10⁶') { bad++; console.log('FAIL edges', timeText(1), timeText(3599), timeText(0.9999), show(999999)); }
+// the lesson "Try it" pictures: daylight, the cannon and the same-size star
+near('London June', daylight(23.44, 51.5, 90), 16.64, 0.005); near('London December', daylight(23.44, 51.5, 270), 7.83, 0.01); near('no tilt', daylight(0, 51.5, 90), daylight(0, 51.5, 270), 1e-9);
+if (daylight(23.44, 70, 90) !== 24 || daylight(23.44, 70, 270) !== 0 || hoursText(16.64) !== '16\u00a0h\u00a038\u00a0min') { bad++; console.log('FAIL daylight ends'); }
+near('circle', CIRCLE, 7.73, 0.001); near('escape', ESCAPE, 10.93, 0.001); near('low orbit', fire(CIRCLE).period / 60, 90.4, 0.005);
+if (fire(4).kind !== 'lands' || fire(7.73).kind !== 'circle' || fire(9).kind !== 'long' || fire(11).kind !== 'away' || fire(7.68).kind !== 'low') { bad++; console.log('FAIL fire kinds'); }
+near('Sun-size', sameSize(11544), 16, 1e-9); near('Sun colour', colourIndex(5772), 0.65, 0.05);
+if (moonAt(0, 'most').eclipse !== null || moonAt(180, 'most').eclipse !== null || moonAt(0, 'season').eclipse !== 'sun' || moonAt(180, 'flat').eclipse !== 'moon' || moonAt(90, 'flat').name !== 'first quarter') { bad++; console.log('FAIL moon'); }
+near('Moon height at new', moonAt(0, 'most').height, -5.1, 1e-9);
+near('Mercury near/far', nearFar(0.2056), 1.518, 0.001); near('Halley near/far', nearFar(0.967), 59.6, 0.001);
+near('Halley perihelion', Math.hypot(kepler(0.967, 0).x, kepler(0.967, 0).y), 0.033, 1e-6);
+near('Halley aphelion', Math.hypot(kepler(0.967, 0.5).x, kepler(0.967, 0.5).y), 1.967, 1e-6);
+near('Halley far half', farHalf(0.967), 0.8078, 0.001);
+near('Jupiter dip', dip(10.97), 0.0101, 0.01); near('Earth dip', dip(1), 0.0000839, 0.01);
+near('transit full', covered(0, 0.3, 0.1), 1, 1e-9); near('transit half', covered(1, 0, 0.01), 0.5, 0.01);
+near('Sun inner edge', zone(5772, 1).inner, 0.99, 0.006); near('Sun outer edge', zone(5772, 1).outer, 1.70, 0.006);
+if (![0.02925, 0.03849, 0.04683].every((a) => a > zone(2566, 0.000553).inner && a < zone(2566, 0.000553).outer) || 0.02227 > zone(2566, 0.000553).inner || 0.06189 < zone(2566, 0.000553).outer) { bad++; console.log('FAIL TRAPPIST-1 zone'); }
+near('H-alpha towards', doppler(656.28, -300), 655.624, 1e-5);
 console.log(bad ? `${bad} failed` : 'calc: all pass'); process.exit(bad ? 1 : 0);

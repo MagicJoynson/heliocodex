@@ -45,7 +45,11 @@ function sourcesOf(url) {
 const woff2Only = {
   postcssPlugin: 'woff2-only',
   AtRule: {
-    'font-face': (rule) => { if (/files\/[a-z-]+-(cyrillic|vietnamese)(-ext)?-/.test(rule.toString())) rule.remove(); },
+    'font-face': (rule) => {
+      const face = rule.toString();
+      // the Venus display face's maths and symbol sets (its headings are plain words), and the maths faces no page uses (Fraktur, script, sans, typewriter); check-weight fails if a lesson starts to
+      if (/files\/[a-z-]+-(cyrillic|vietnamese)(-ext)?-|bodoni-moda-(math|symbols)-|KaTeX_(Fraktur|Script|SansSerif|Typewriter|Caligraphic-Bold)/.test(face)) rule.remove();
+    },
   },
   Declaration: {
     src: (d) => { d.value = d.value.replace(/,\s*url\([^)]*\.(?:woff|ttf)['"]?\)\s*format\((['"]?)(?:woff|truetype)\1\)/g, ''); },

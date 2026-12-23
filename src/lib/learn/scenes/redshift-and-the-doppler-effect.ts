@@ -41,25 +41,6 @@ const siren: Scene = {
   },
 };
 
-// ---- 2. the lines in a spectrum, shifted
-const LINES = [410.2, 434.0, 486.1, 656.3];
-const ROWS: [string, string, number][] = [['Coming towards us', 'Towards us', -1], ['Standing still', 'Still', 0], ['Moving away', 'Moving away', 1]];
-const lines: Scene = {
-  caption: 'A diagram. Each band is the rainbow of a star, crossed by the four dark lines that hydrogen makes in visible light. In the middle band they are where they are measured in a laboratory. The shifts drawn are those of a star moving at a twentieth of the speed of light, far faster than any real star, so that they can be seen.',
-  stillAt: 4,
-  draw({ ctx, w, h, t, say }) {
-    const wide = w > 560, x0 = w * 0.06, x1 = w * 0.94, top = h * 0.08, rowH = (h * 0.62) / 3, bandH = rowH * 0.46, X = (nm: number) => x0 + ((nm - 390) / 320) * (x1 - x0), k = ease(clamp((t - 0.6) / 2.2, 0, 1));
-    ROWS.forEach(([long, short, dir], i) => {
-      const y = top + i * rowH + rowH * 0.4;
-      for (let x = x0; x < x1; x += 2) { ctx.fillStyle = hue(390 + ((x - x0) / (x1 - x0)) * 320); ctx.fillRect(x, y, 2.5, bandH); }
-      for (const nm of LINES) { const x = X(nm * (1 + 0.05 * dir * k)); ctx.fillStyle = '#05060a'; ctx.fillRect(x - 1.5, y, 3, bandH); if (dir !== 0) { ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(X(nm) - 0.5, y - 3, 1, 3); } }
-      label(ctx, wide ? long : short, x0, y - 7, { align: 'left', colour: dir === 0 ? '#fff' : SOFT, size: wide ? 12 : 11 });
-      if (dir !== 0 && k >= 0.99) label(ctx, dir < 0 ? 'Lines shifted to the blue' : 'Lines shifted to the red', x1, y - 7, { align: 'right', colour: dir < 0 ? '#8fb4ff' : '#e2826b', size: wide ? 12 : 10 });
-    });
-    say('The dark lines give it away', 'Every line moves the same way, by the same fraction');
-  },
-};
-
 const andromeda = photoScene({ src: '/img/learn/andromeda-hubble-mosaic.jpg', caption: M31, say: ['Andromeda, measured in 1912', 'Coming towards us at about 300 km every second'], zoom: [1, 1.04], focus: [0.5, 0.5], edge: 0.3 });
 
 // ---- 4. light stretched as space grows
@@ -111,5 +92,5 @@ const wobble: Scene = {
   },
 };
 
-export const steps: Step[] = [siren, lines, andromeda, stretch, jades, wobble, NONE, wobble];
+export const steps: Step[] = [siren, NONE, andromeda, stretch, jades, wobble, NONE, wobble];
 /** Old name, kept until the lesson layout reads `steps`. */

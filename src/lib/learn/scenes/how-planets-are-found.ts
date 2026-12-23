@@ -1,10 +1,10 @@
 /**
  * Pictures for the lesson "How planets are found". The count is real, from NASA's Exoplanet Archive
- * on 11 November 2026. The picture of 2M1207 is real. The wobbling star, the dimming star and the
+ * on 11 November 2026. The picture of 2M1207 is real. The wobbling star and the
  * scales are drawings of the idea, with the effects made far larger than life.
  */
 import { type Scene, SOFT, ACCENT, clamp, ease, label, stars, nf } from '../stage';
-import { type Step } from '../steps';
+import { type Step, NONE } from '../steps';
 import { TAU, photoScene, pairScene, sun, dot, line } from '../kit';
 import { micro } from './gravity-as-a-lens';
 
@@ -51,25 +51,6 @@ const wobble: Scene = {
   },
 };
 
-// ---- 3. the dip
-const dipAt = (x: number) => { const d = Math.abs(x); return d < 0.1 ? 1 : d < 0.13 ? (0.13 - d) / 0.03 : 0; };
-const transit: Scene = {
-  caption: 'A planet crossing the face of its star, and below it the star’s brightness: a small dip each time the planet goes by. A drawing of the idea. A real dip is a hundredth of the star’s light at most, and usually far less.',
-  stillAt: 4.6,
-  draw({ ctx, w, h, t, say }) {
-    backdrop(ctx, w, h, 0.4);
-    const cx = w / 2, cy = h * 0.22, R = Math.min(w * 0.16, h * 0.17), p = (t / 8) % 1, x = -0.5 + p, x0 = w * 0.1, x1 = w * 0.9, base = h * 0.66, depth = h * 0.09;
-    sun(ctx, cx, cy, R, 1); dot(ctx, cx + (x / 0.115) * R, cy + R * 0.2, R * 0.16, '#0b0c0f');
-    line(ctx, [x0, base + depth + 10, x1, base + depth + 10], 'rgba(236,231,220,.3)');
-    ctx.strokeStyle = ACCENT; ctx.lineWidth = 1.8; ctx.beginPath();
-    for (let i = 0; i <= 200 * p; i++) { const u = i / 200, px = x0 + u * (x1 - x0), py = base + dipAt(u - 0.5) * depth; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
-    ctx.stroke();
-    label(ctx, 'Brightness of the star', x0, base - 14, { align: 'left', colour: SOFT }); label(ctx, 'Time', x1, base + depth + 26, { align: 'right', colour: SOFT });
-    if (p > 0.62) label(ctx, 'The planet in front', cx, base + depth + 26, { align: 'center' });
-    say('The star dims as the planet crosses', 'If the dip returns on time, it is a planet');
-  },
-};
-
 // ---- 4. a picture
 const PAIR = 'Two real pictures of planets. In the first, the brown dwarf 2M1207 and, in red, its planet, in infrared from the Very Large Telescope in Chile (the colours were chosen for the picture). In the second, Beta Pictoris b, 70 light years away: the star is hidden, the dust disc was recorded in 1996, and the two bright dots in the circle are the planet in 2003 and in 2009, on opposite sides of its star. The thin ring is ESO’s drawing of the orbit, with the tilt exaggerated. Credit, first picture: ESO. Credit, second picture: ESO/A.-M. Lagrange. Both CC BY 4.0.';
 const picture = pairScene({
@@ -98,5 +79,5 @@ const both: Scene = {
   },
 };
 
-export const steps: Step[] = [count, wobble, transit, picture, micro, both];
+export const steps: Step[] = [count, wobble, NONE, picture, micro, both];
 /** Old name, kept until the lesson layout reads `steps`. */

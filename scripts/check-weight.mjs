@@ -3,7 +3,7 @@
 // It cannot open a browser, so it adds up the files: for home and Deep sky, every picture a phone 390 px wide at
 // three pixels to one would choose by the end of the page; for the Earth page, the globe pictures a computer
 // fetches before the visitor scrolls. Limits are about a tenth above what they weighed when they were set.
-import { readFileSync, statSync } from 'node:fs';
+import { readFileSync, statSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -43,4 +43,9 @@ for (const [what, bytes, limit] of checks) {
   const line = `${what}: ${Math.round(bytes / KB)} KB, limit ${limit} KB`;
   if (bytes > limit * KB) { over++; console.error(`TOO HEAVY. ${line}`); } else console.log(`Page weight. ${line}`);
 }
+// The maths faces below are left out of the stylesheet (astro.config.mjs). A lesson that starts to use one would
+// show in the wrong letters, so the build stops and says so.
+const lessons = new URL('../src/content/', import.meta.url);
+const missing = readdirSync(lessons, { recursive: true }).filter((f) => f.endsWith('.md') && /\\(mathfrak|frak|mathscr|mathsf|textsf|mathtt|texttt)\b/.test(readFileSync(new URL(f.replaceAll('\\', '/'), lessons), 'utf8')));
+if (missing.length) { over++; console.error(`Maths face left out of the build is used in: ${missing.join(', ')}. See astro.config.mjs.`); }
 if (over) process.exit(1);
