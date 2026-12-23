@@ -68,6 +68,8 @@ export function mountMargin(engine: Engine): void {
 
   let open = false, current = 'here', ctx: Context | null = null, data: MarginData | null = null, loading: Promise<void> | null = null;
   let shownFor = '';
+  // the star with planets last asked about in the view, and how many it has
+  let asked: { name: string; planets: number; ly: number } | null = null;
   const built = new Set<string>();
 
   const load = () => (loading ??= fetch('/v2/margin.json').then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).then((d: MarginData) => { data = d; }).catch(() => { loading = null; throw new Error('load'); }));
@@ -110,7 +112,7 @@ export function mountMargin(engine: Engine): void {
     const standIn = /^This ground is generated/.test(document.getElementById('gen')?.textContent ?? '');
     // the catalogue star the view has flown to, and its page if it has one
     const meet = ctx.star === undefined ? undefined : data.stars?.[ctx.star];
-    const key = `${got.subject}|${ctx.band}|${ctx.near}|${standIn}|${meet?.[1] ?? ''}`;
+    const key = `${got.subject}|${ctx.band}|${ctx.near}|${standIn}|${meet?.[1] ?? ''}|${asked?.name ?? ''}`;
     if (key === shownFor) { const d = p.querySelector('.m-dist'); if (d) d.textContent = howFar(ctx, meet?.[2]); return; }
     shownFor = key;
     const b = who(got.subject), near = who(ctx.near);
@@ -119,6 +121,7 @@ export function mountMargin(engine: Engine): void {
       el('h2', null, nameOf(got.subject)),
       el('p', { class: 'm-dist' }, howFar(ctx, meet?.[2])),
     ];
+    if (asked) kids.splice(0, 0, el('p', { class: 'm-drawn' }, el('b', null, `${asked.name}. `), `${asked.planets === 1 ? 'One known planet' : `${asked.planets} known planets`}, ${Math.round(asked.ly).toLocaleString('en-GB')} light years from the Sun. From `, el('a', { href: 'https://exoplanet.eu', target: '_blank', rel: 'noopener' }, 'exoplanet.eu'), '.'));
     if (standIn) kids.push(el('p', { class: 'm-drawn' }, `The colours are ${theName(got.subject)}'s own, from orbiting cameras. The hills and valleys under you are generated for now, not measured, so they will not match the real map.`));
     if (b) {
       kids.push(el('p', { class: 'm-what' }, whatIs(b)));
@@ -338,6 +341,7 @@ export function mountMargin(engine: Engine): void {
     if ((e.key === 'm' || e.key === 'M') && !e.ctrlKey && !e.metaKey && !e.altKey && !typing(e.target) && !tab.hidden) setOpen(!open);
   });
 
+  addEventListener('hc-planet-system', (e) => { asked = (e as CustomEvent<typeof asked>).detail; if (open && current === 'here') renderHere(); });
   engine.onContext((c) => {
     ctx = c;
     if (!open) return;

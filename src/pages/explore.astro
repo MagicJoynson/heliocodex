@@ -187,6 +187,7 @@ import { groups } from '../lib/nav';
           </fieldset>
           <fieldset>
             <legend>On screen</legend>
+            <label><input type="checkbox" id="planet-glints" checked /> Planet glints <small>a gold mark on each star with known planets, out among the stars</small></label>
             <label><input type="checkbox" id="centre-mark" checked /> Centre mark <small>a faint ring in the middle of the view while you fly, to keep your bearings</small></label>
             <button type="button" class="free-btn" id="hide-ui-btn">Hide the controls <span class="kbd">H</span></button>
             <button type="button" class="free-btn" id="help-open-2"><span><span class="fine-only">Keys and help</span><span class="coarse-only">Help</span></span> <span class="kbd">?</span></button>
@@ -222,6 +223,7 @@ import { groups } from '../lib/nav';
               <div><dt>Go to a world</dt><dd>tap it, then Fly here. Tap its name and you leave at once</dd></div>
               <div><dt>Go further</dt><dd>tap The Sun, Planets, Stars, Galaxy or Universe along the top, or search for a place with Go to</dd></div>
               <div><dt>On the way</dt><dd>Stop here ends the trip where you are. Skip ahead takes you to the end of it</dd></div>
+              <div><dt>Stars with planets</dt><dd>out among the stars, tap a gold glint to see how many</dd></div>
               <div><dt>Back</dt><dd>the Back button returns you to the last place</dd></div>
             </dl>
           </section>
@@ -260,6 +262,7 @@ import { groups } from '../lib/nav';
             <dl>
               <div><dt><span class="fine-only">Go to a world</span><span class="coarse-only">Next planet</span></dt><dd><span class="fine-only">click or tap it or its name, or </span><span class="fine-only">[ and ] for the next planet</span><span class="coarse-only">] for the next one out, [ for the one before</span></dd></div>
               <div><dt>Circle a world</dt><dd>Esc eases a trip to a stop. In free flight it stops you, and unless you are close to the ground it then circles the nearest world. F switches between circling and looking around</dd></div>
+              <div><dt>Stars with planets</dt><dd>out among the stars, point at a gold glint, or press N to step through the ones in view</dd></div>
               <div><dt>Back</dt><dd>B goes back to the last place</dd></div>
             </dl>
           </section>
@@ -603,7 +606,7 @@ import { groups } from '../lib/nav';
               // a note of one sentence reads as a caption, with no full stop; a longer one ends with one
               const note = raw.includes('. ') && !/[.!?]$/.test(raw) ? `${raw}.` : raw;
               // on a phone a long note shows its first sentence, and the rest is a tap away, so it does not fill the sky
-              const cut = narrow.matches ? note.indexOf('. ') : -1;
+              const cut = narrow.matches || note.startsWith('Gold glints') ? note.indexOf('. ') : -1;
               const d = dl && (r.far || r.note === undefined) ? dl : cut > 0 ? { head: note.slice(0, cut + 1), full: note.slice(cut + 2), more: true } : null;
               const sig = d ? d.head + '|' + d.full : note;
               if (gen.dataset.sig !== sig) {
@@ -1051,6 +1054,7 @@ import { groups } from '../lib/nav';
         ls.addEventListener('input', () => { const v = Number(ls.value); show(v); world.setLookSens(v); });
         ls.addEventListener('change', () => { prefs.look = Number(ls.value); save(); });
         const sl = $('speed-lines') as HTMLInputElement; sl.checked = prefs.streaks !== false; sl.addEventListener('change', () => { prefs.streaks = sl.checked; save(); }); }
+      { const pg = $('planet-glints') as HTMLInputElement; pg.addEventListener('change', () => world.setPlanetGlints(pg.checked)); }
       { const mo = $('moon-orbits') as HTMLInputElement; mo.checked = !!prefs.moonOrbits; mo.addEventListener('change', () => { prefs.moonOrbits = mo.checked; moonLayer?.setOrbits(mo.checked); save(); }); }
       for (const i of document.querySelectorAll<HTMLInputElement>('input[name="quality"]')) {
         i.checked = i.value === (prefs.quality ?? 'auto');
@@ -1291,6 +1295,7 @@ import { groups } from '../lib/nav';
         else if (e.key === 'Escape' && world.mode === 'cruise') { stoppedHere = true; world.stop(); }
         else if (e.key === 'Escape' && world.mode === 'free') world.setFree(false);
         else if (e.code === 'KeyF' && !e.repeat && world.mode !== 'cruise') toggleFly();
+        else if (e.code === 'KeyN') world.stepPlanetSystem(e.shiftKey ? -1 : 1);
         else if (e.key === '[' || e.key === ']') {
           const i = ORDER.indexOf(world.focus.id);
           const n = i < 0 ? (e.key === ']' ? 0 : ORDER.length - 1) : (i + (e.key === ']' ? 1 : ORDER.length - 1)) % ORDER.length;
@@ -1928,6 +1933,8 @@ import { groups } from '../lib/nav';
       .gen .dr { display: inline-flex; align-items: center; min-height: 44px; padding: 0; background: none; border: 0; color: var(--soft); font: 400 .9375rem/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; text-align: left; cursor: pointer; pointer-events: auto; text-shadow: 0 1px 8px #000; }
       .gen .dr:hover, .gen .dr:focus-visible { color: var(--warm); }
       @media (max-width: 479px), (max-width: 600px) and (min-height: 501px) { .gen .dr { font: 400 .9375rem/1.2 var(--serif); letter-spacing: .01em; text-transform: none; } }
+      /* the glints lie behind their own note, so it has a ground of its own */
+      .gen:has(.dr.more) { background: rgba(8, 8, 10, .72); padding: .3rem .9rem; }
       .gen .dr-full { display: block; padding-bottom: 6px; pointer-events: none; }
       .gen .dr-full[hidden] { display: none; }
       .gen { position: fixed; z-index: 5; top: calc(var(--top) + 158px); left: var(--gut); right: var(--gut); max-width: min(26rem, calc(100vw - 2 * var(--gut) - 48px)); margin: 0; font: 400 .9375rem/1.45 var(--serif); font-style: normal; color: var(--ink); background: rgba(8, 8, 10, .62); border-left: 2px solid rgba(241, 201, 142, .6); padding: .4rem .7rem; text-shadow: 0 1px 8px #000; pointer-events: none; }
