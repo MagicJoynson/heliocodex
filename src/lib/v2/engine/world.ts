@@ -153,9 +153,12 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   const globeGeo = new THREE.SphereGeometry(1, 96, 48);
   const loader = new THREE.TextureLoader();
   const globes = new Map<string, THREE.Group>();
+  // POLES gives Uranus the end of its axis that its moons are measured from; its map and its turning are measured from the
+  // other end, the one the IAU calls north
+  const GLOBE_POLES: typeof POLES = { ...POLES, uranus: { raDeg: 257.311, decDeg: -15.175 } };
   /** the spin pole (IAU) in the engine frame, so each globe and its rings lean the right way */
   const poleOf = (id: string) => {
-    const P = POLES[id];
+    const P = GLOBE_POLES[id];
     if (!P) return new THREE.Vector3(0, 1, 0);
     const ra = THREE.MathUtils.degToRad(P.raDeg), dec = THREE.MathUtils.degToRad(P.decDeg), e = THREE.MathUtils.degToRad(23.4392911);
     const x = Math.cos(dec) * Math.cos(ra), y = Math.cos(dec) * Math.sin(ra), z = Math.sin(dec);
@@ -164,7 +167,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   };
   /** where the equator crosses the Earth's equator (the IAU node), in the engine frame: longitudes are counted from here */
   const nodeOf = (id: string) => {
-    const P = POLES[id];
+    const P = GLOBE_POLES[id];
     if (!P) return new THREE.Vector3(1, 0, 0);
     const ra = THREE.MathUtils.degToRad(P.raDeg), e = THREE.MathUtils.degToRad(23.4392911);
     const x = -Math.sin(ra), y = Math.cos(ra), z = 0;
@@ -223,7 +226,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       const mu = (normalView as any).dot(positionViewDirection as any).max(0);
       const tw = id === 'mars' ? 0.02 : AIRY.has(id) ? 0.045 : 0.004;
       // Venus's deep bright cloud scatters light on and on, so its day side stays bright much nearer to the night than bare ground does
-    const plain = mu0.add(tw).div(1 + tw).max(0), lambert = id === 'venus' ? pow(plain, 0.4) : plain;
+      const plain = mu0.add(tw).div(1 + tw).max(0), lambert = id === 'venus' ? pow(plain, 0.4) : plain;
       const m0 = mu0.max(0);
       const seeliger = m0.mul(2).div(m0.add(mu).add(0.001)).min(1.15);
       let lit: any = AIRY.has(id) ? lambert : mix(lambert, seeliger.mul(smoothstep(0, 0.02, mu0)), id === 'mars' ? 0.25 : 0.5);

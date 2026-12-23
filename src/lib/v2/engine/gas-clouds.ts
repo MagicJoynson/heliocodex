@@ -21,8 +21,9 @@ export const isGas = (id: string): id is Gas => Object.hasOwn(GAS, id);
 
 /** how far the simulated detail has come in, 0 to 1, at a height above the clouds: from about two radii up to an eighth of one */
 export function gasNear(id: Gas, height: number) {
-  const R = GAS[id].radius;
-  return 1 - THREE.MathUtils.smoothstep(Math.log(Math.max(height, 1)), Math.log(R * 0.125), Math.log(R * 2.4));
+  // (the three without rings begin only once you zoom in from where you arrive, so a phone does not pay for them at once)
+  const R = GAS[id].radius, from = id === 'saturn' || id === 'jupiter' ? 2.4 : 1.8;
+  return 1 - THREE.MathUtils.smoothstep(Math.log(Math.max(height, 1)), Math.log(R * 0.125), Math.log(R * from));
 }
 
 /** the haze that thickens towards the horizon: its colour, how sharply it gathers there and how much of it there is */
