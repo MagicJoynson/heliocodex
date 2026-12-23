@@ -226,8 +226,9 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       const mu0 = dot(normalWorld as any, sun);
       const mu = (normalView as any).dot(positionViewDirection as any).max(0);
       const tw = id === 'mars' ? 0.02 : AIRY.has(id) ? 0.045 : 0.004;
-      // Venus's deep bright cloud scatters light on and on, so its day side stays bright much nearer to the night than bare ground does
-      const plain = mu0.add(tw).div(1 + tw).max(0), lambert = id === 'venus' ? pow(plain, 0.4) : plain;
+      // Venus has a deep hazy cloud: in real pictures its day side fades into the night over a wide soft band, and darkens towards
+      // the edge
+      const plain = mu0.add(tw).div(1 + tw).max(0), lambert = id === 'venus' ? pow(plain, 0.85).mul(pow(mu, 0.5).mul(0.3).add(0.7)) : plain;
       const m0 = mu0.max(0);
       const seeliger = m0.mul(2).div(m0.add(mu).add(0.001)).min(1.15);
       let lit: any = AIRY.has(id) ? lambert : mix(lambert, seeliger.mul(smoothstep(0, 0.02, mu0)), id === 'mars' ? 0.25 : 0.5);
@@ -393,7 +394,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   for (const id of Object.keys(GAS)) {
     const ball = globes.get(id)?.children[0] as THREE.Mesh | undefined, L = lits.get(id);
     if (!ball || !L) continue;
-    const s = id === 'saturn' ? 1.006 : id === 'venus' ? 1.012 : id === 'jupiter' ? 1.004 : 1.008;
+    const s = id === 'saturn' ? 1.006 : id === 'venus' ? 1.006 : id === 'jupiter' ? 1.004 : 1.004;
     const ringless = id !== 'saturn' && id !== 'jupiter';
     const t = (normalView as any).dot(positionViewDirection as any).abs().div(Math.sqrt(1 - 1 / (s * s))).clamp(0, 1);
     // a little past the day's edge, as twilight is, so a thin lit rim shows someone on the night side which way day lies
@@ -403,8 +404,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     // over the paler three it starts at the very brightness the cloud tops have at the edge, so no line shows between them
     // (lit as the cloud top the line of sight skims past, not as the far wall of the shell it lands on)
     const P = (positionWorld as any).sub(L.centre), D = (positionWorld as any).sub(cameraPosition).normalize();
-    const plain = P.sub(D.mul(P.dot(D))).normalize().dot(L.sun).add(0.045).div(1.045).max(0), lambert = id === 'venus' ? pow(plain, 0.4) : plain;
-    const bright = ringless ? pow(t, 2).mul(lambert).mul(0.9) : pow(t, 2.2).mul(day).mul(0.7);
+    const plain = P.sub(D.mul(P.dot(D))).normalize().dot(L.sun).add(0.045).div(1.045).max(0), lambert = id === 'venus' ? pow(plain, 0.85).mul(0.75) : plain;
+    const bright = ringless ? pow(t, 3).mul(lambert).mul(0.9) : pow(t, 2.2).mul(day).mul(0.7);
     mat.colorNode = vec4(tone.mul(bright.mul(simNear)), 1);
     const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 512, 256), mat);
     mesh.scale.setScalar(s); mesh.frustumCulled = false; mesh.visible = false; mesh.renderOrder = 2;
