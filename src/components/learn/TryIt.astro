@@ -16,7 +16,7 @@ const places = [['Equator', 0, 20], ['Sydney', -33.9, 151.2], ['London', 51.5, 0
 // the longest sentence each control can say: room is kept for it, so the page below does not jump
 const longest = {
   tilt: 'At 70° north, the day on 21 June lasts 24 h 00 min and on 21 December no daylight. More tilt than now: longer days in one half of the year, shorter in the other.',
-  cannon: 'The ball gets all the way round, dipping to 100 km above the ground on the far side. It is in orbit, once round in 90 minutes.',
+  cannon: 'The path stretches into an oval that reaches 1,000,000\u00a0km above the ground, and comes back. Once round takes 100\u00a0days.',
   startemp: 'At 12,100 K the star looks blue-white, and at the Sun’s size it would give out 0.058 times the Sun’s light.',
 }[kind];
 const months = 'JFMAMJJASOND'.split('');
@@ -122,7 +122,7 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
           {SIX.map(([name, k]) => <button type="button" data-k={k} aria-pressed={k === 5772 ? 'true' : 'false'}>{name === 'The Sun' ? 'The Sun' : `As ${name}`}</button>)}
         </div>
         <label class="ti-slide">Surface temperature <output data-value></output>
-          <input type="range" min={-K_HI} max={-K_LO} step="0.001" value={-Math.log10(5772)} />
+          <input type="range" min={-K_HI} max={-K_LO} step="0.01" value={-Math.log10(5772)} />
         </label>
       </>
     )}
@@ -194,7 +194,7 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
       const still = matchMedia('(prefers-reduced-motion: reduce)');
       const earth = host.querySelector<SVGImageElement>('[data-earth]')!;
       near(host, () => loadMap().then((m) => earth.setAttribute('href', fromAbove(m)), () => {})); // the plain disc stays if it cannot load
-      let frame = 0, timer = 0;
+      let frame = 0;
       draw = () => {
         const v = Number(slider.value), shot = fire(v);
         const d = shot.path.map(([px, py], i) => `${i ? 'L' : 'M'}${(-px).toFixed(0)} ${(-py).toFixed(0)}`).join('');
@@ -216,13 +216,14 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
           : shot.kind === 'long' ? `The path stretches into an oval that reaches ${far} above the ground, and comes back. Once round takes ${lap}.`
           : `The ball is too fast to be pulled back. It leaves the Earth and never returns.`);
         press((b) => Math.abs(Number(b.dataset.v) - v) < 0.006);
-        // one ball runs along the path, a few seconds for the trip, unless the reader has asked for less movement
-        cancelAnimationFrame(frame); clearTimeout(timer);
+        // one ball runs along the path once, in about three seconds, and stops; it stands at the end of its path if the
+        // reader has asked for less movement
+        cancelAnimationFrame(frame);
         const length = path.getTotalLength();
         const put = (f: number) => { const p = path.getPointAtLength(f * length); ball.setAttribute('cx', String(p.x)); ball.setAttribute('cy', String(p.y)); };
         if (still.matches) return put(1);
         const from = performance.now();
-        const step = (t: number) => { const f = Math.min(1, (t - from) / 3200); put(f); if (f < 1) frame = requestAnimationFrame(step); else if (shot.kind !== 'lands' && shot.kind !== 'away' && shot.kind !== 'air') timer = window.setTimeout(draw, 900); };
+        const step = (t: number) => { const f = Math.min(1, (t - from) / 3200); put(f); if (f < 1) frame = requestAnimationFrame(step); };
         frame = requestAnimationFrame(step);
       };
       for (const b of buttons) b.addEventListener('click', () => { slider.value = b.dataset.v!; draw(); });
@@ -231,7 +232,9 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
       const K_LO = Math.log10(2500), K_HI = Math.log10(16000);
       let exact: number | null = 5772;
       draw = () => {
-        const k = exact ?? Math.round(10 ** -Number(slider.value) / 100) * 100;
+        // one press of an arrow key is a change of about 2 per cent, so it always shows; close to the Sun it is the Sun
+        const at = 10 ** -Number(slider.value), by = at < 5000 ? 50 : 100;
+        const k = exact ?? (Math.abs(at - 5772) < 50 ? 5772 : Math.round(at / by) * by);
         const [r, g, b] = tint(colourIndex(k)), light = sameSize(k);
         disc.style.setProperty('--c', `rgb(${r},${g},${b})`);
         // the glow grows with the light given out, on the same ten-times steps as the chart
@@ -243,7 +246,7 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
         value.textContent = `${k.toLocaleString('en-GB')} K`;
         const colour = k < 3200 ? 'orange-red' : k < 5200 ? 'orange' : k < 5700 ? 'yellow-white' : k < 10000 ? 'white' : 'blue-white';
         const times = show(light, 2);
-        told(Math.abs(k - 5772) < 30 ? 'This is the Sun: 5,772 K, and by definition it gives out one Sun of light.'
+        told(k === 5772 ? 'This is the Sun: 5,772 K, and by definition it gives out one Sun of light.'
           : `At ${k.toLocaleString('en-GB')} K the star looks ${colour}, and at the Sun’s size it would give out ${times} times the Sun’s light.`);
         press((o) => Number(o.dataset.k) === k);
       };
@@ -332,6 +335,7 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
     .ti-chart .ti-plot { height: 180px; }
     .ti-saybox > p { font-size: 1.0625rem; }
   }
-  @media (max-width: 520px) { .ti-star { grid-template-columns: minmax(0, 1fr); } .ti-disc { aspect-ratio: auto; height: 9rem; } .ti-disc i { width: auto; height: 6rem; } }
+  /* the cannon's speed always has a line to itself on a phone, or the page jumps when the figure gains a digit */
+  @media (max-width: 520px) { [data-try='cannon'] .ti-slide output { flex-basis: 100%; } .ti-star { grid-template-columns: minmax(0, 1fr); } .ti-disc { aspect-ratio: auto; height: 9rem; } .ti-disc i { width: auto; height: 6rem; } }
   @media print { .tryit { display: none; } }
 </style>
