@@ -82,7 +82,7 @@
 
 /* the rest of the stand-alone links found by QA on #314: lists of links get real padding (neighbours would overlap a hidden hit area), single links and headings get the hidden one */
 @media (max-width: 760px), (pointer: coarse) {
-  .sheets a, .deeper li a, .plain-list.sources li a, .words dt a, .plain-list > li > a, .see3d a, .go-see a { display: inline-block !important; padding-block: .95rem !important; }
+  .sheets a, .plain-list.sources li a, .words dt a, .plain-list > li > a, .see3d a, .go-see a { display: inline-block !important; padding-block: .95rem !important; }
   .label a { display: inline-block; padding-block: .6rem; }
   .sheets { gap: 0 1.3rem; }
   .band h2 a, .subject h3 a { position: relative; }

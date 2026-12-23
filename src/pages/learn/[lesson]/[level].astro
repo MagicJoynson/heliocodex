@@ -12,11 +12,11 @@ import { allLessons, STRAND_NAMES, LEVEL_NAMES, LEVEL_ORDER, levelOf, type Lesso
 import Byline from '../../../components/Byline.astro';
 import { dateOfLevel } from '../../../lib/learn/level-date';
 import { lessonPageLd } from '../../../lib/learn/lesson-ld';
-import { hasLevelPages, LEVEL_FIGURES } from '../../../lib/learn/stories';
+import { LEVEL_FIGURES } from '../../../lib/learn/stories';
 import equationStyles from 'katex/dist/katex.min.css?url';
 
 export async function getStaticPaths() {
-  const lessons = (await allLessons()).filter((l) => hasLevelPages(l.id));
+  const lessons = await allLessons();
   return lessons.flatMap((lesson) => lesson.levels.filter((e) => levelOf(e) !== 'first-look').map((entry) => ({ params: { lesson: lesson.id, level: levelOf(entry) }, props: { lesson, level: levelOf(entry) } })));
 }
 
@@ -37,27 +37,44 @@ const href = (id: string) => (id === 'first-look' ? `/learn/${lesson.id}` : `/le
 const figure = LEVEL_FIGURES[`${lesson.id}/${level}`];
 const lessons = await allLessons();
 const title = (id: string) => lessons.find((l) => l.id === id)!.data.title;
+const missing = LEVEL_ORDER.filter((id) => !have.includes(id)).map((id) => LEVEL_NAMES[id].name.toLowerCase());
+const missingLine = missing.length > 0 && `${missing.join(' and ').replace(/^t/, 'T')} ${missing.length > 1 ? 'are' : 'is'} still to be written.`;
+// a photograph from the lesson to open the page with: a different one on each level where there are enough, never one this level already shows
+const figures = lesson.levels.flatMap((e) => e.rendered?.html.match(/<figure class="photo[^"]*">[\s\S]*?<\/figure>/g) ?? []);
+const photos = figures.filter((f) => !f.includes('/img/learn/charts/') && !lessonHtml.includes(f.match(/src="([^"]+)"/)![1]));
+const picked = photos[(LEVEL_ORDER.indexOf(level) - 1) % photos.length];
+const lead = picked?.replace(' loading="lazy"', '');
+// a level with one picture of its own or none would leave the side of a very wide screen empty: show the lesson's others there, and only there
+let body = lessonHtml;
+const own = lessonHtml.split('<figure').length - 1;
+if (own < 2) {
+  const extras = [...new Set(figures)].filter((f) => f !== picked && !lessonHtml.includes(f)).slice(0, 2 - own).map((f) => f.replace('class="photo', 'class="side-only photo'));
+  const paras = lessonHtml.split(/(?=<p>)/);
+  extras.forEach((f, i) => { const at = Math.floor(paras.length * (i ? 0.55 : 0.05)); if (paras.length > 3) paras[at] = f + paras[at]; });
+  body = paras.join('');
+}
 ---
 <Reading title={pageTitle} path={href(level)} description={pageDescription} jsonld={lessonPageLd(lesson, level, pageTitle, pageDescription, Astro.site)}>
   {hasEquations && <link rel="stylesheet" href={equationStyles} data-equations />}
+  <div class="read-progress" aria-hidden="true"></div>
   <div class="level">
-    <header class="reading-head">
-      <Crumbs trail={[['Learn', '/learn'], [STRAND_NAMES[lesson.data.strand], `/learn/subject/${lesson.data.strand}`], [lesson.data.title, null]]} />
-      <p class="of"><a href={`/learn/${lesson.id}`}>{lesson.data.title}</a></p>
-      <h1>{LEVEL_NAMES[level].name}</h1>
-      <p class="lead">{LEVEL_NAMES[level].reader}.</p>
-      <Byline date={dateOfLevel(lesson, level)} />
-    </header>
+    <div class:list={['level-top', { 'with-pic': lead }]}>
+      <header class="reading-head">
+        <Crumbs trail={[['Learn', '/learn'], [STRAND_NAMES[lesson.data.strand], `/learn/subject/${lesson.data.strand}`], [lesson.data.title, null]]} />
+        <h1>{lesson.data.title}</h1>
+        <h2 class="level-name">{LEVEL_NAMES[level].name}</h2>
+        <p class="lead">{LEVEL_NAMES[level].reader}.</p>
+        <Byline date={dateOfLevel(lesson, level)} />
+      </header>
 
-    <ol class="depths-nav" aria-label="Levels of this lesson">
-      {LEVEL_ORDER.map((id) => (
-        <li>
-          {have.includes(id)
-            ? <a href={href(id)} aria-current={id === level ? 'page' : undefined}>{LEVEL_NAMES[id].name}</a>
-            : <span class="absent">{LEVEL_NAMES[id].name}, still to be written</span>}
-        </li>
-      ))}
-    </ol>
+      <ol class="depths-nav" aria-label="Levels of this lesson">
+        {LEVEL_ORDER.filter((id) => have.includes(id)).map((id) => (
+          <li><a href={href(id)} aria-current={id === level ? 'page' : undefined}>{LEVEL_NAMES[id].name}</a></li>
+        ))}
+      </ol>
+
+      {lead && <div class="lead-pic prose" set:html={lead} />}
+    </div>
 
     {figure === 'black-hole-sizes' && <BlackHoleSizes />}
     {figure === 'gravity-calculator' && <Calculator kind="gravity" />}
@@ -65,12 +82,8 @@ const title = (id: string) => lessons.find((l) => l.id === id)!.data.title;
     {figure === 'orbit-calculator' && <Calculator kind="orbit" />}
     {figure === 'light-calculator' && <Calculator kind="light" />}
 
-    <section class="row" id={level}>
-      <div class="hang sticks">
-        <h2>{LEVEL_NAMES[level].name}</h2>
-        <p class="note">{LEVEL_NAMES[level].reader}</p>
-      </div>
-      <div class="prose" set:html={lessonHtml}></div>
+    <section class="row level-text" id={level} aria-label={LEVEL_NAMES[level].name}>
+      <div class="prose" set:html={body}></div>
     </section>
 
     {questionsFor(lesson, entry) && <Questions questions={questionsFor(lesson, entry)!} id={`${lesson.id}/${level}`} />}
@@ -93,6 +106,7 @@ const title = (id: string) => lessons.find((l) => l.id === id)!.data.title;
         {lesson.data.next.map((id) => <li><span class="label">Next lesson</span><a href={`/learn/${id}`}>{title(id)}</a></li>)}
       </ul>
     </nav>
+    {missingLine && <p class="aside small-note">{missingLine}</p>}
   </div>
 </Reading>
 
@@ -107,4 +121,14 @@ const title = (id: string) => lessons.find((l) => l.id === id)!.data.title;
     table.replaceWith(wrap);
     wrap.append(table);
   });
+  // A thin line under the header shows how far down the page you are.
+  const bar = document.querySelector<HTMLElement>('.read-progress')!;
+  let pending = 0;
+  const update = () => {
+    pending = 0;
+    const h = document.documentElement, max = h.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0})`;
+  };
+  addEventListener('scroll', () => { if (!pending) pending = requestAnimationFrame(update); }, { passive: true });
+  update();
 </script>

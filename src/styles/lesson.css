@@ -119,10 +119,37 @@ body:has(.lesson) { background: #0b0b0c; }
 .lesson .onward a, .level .onward a { font: 400 1.25rem/1.25 var(--r-serif); }
 
 /* ---- a deeper level, on its own page */
-.level .reading-head { margin-bottom: clamp(28px, 4vw, 48px); }
-.level .reading-head h1 { font-style: italic; }
-.level .of { font: 300 clamp(1.12rem, 1rem + .45vw, 1.34rem)/1.4 var(--r-serif); color: var(--ink-soft); margin: 0 0 .9rem; }
-.level .of a { text-decoration: none; }
+.level .reading-head { margin: 0 0 clamp(20px, 2.5vw, 32px); }
+.level .reading-head h1 { margin-bottom: .5rem; }
+.level .level-name { font: italic 300 clamp(1.7rem, 1.3rem + 1.4vw, 2.6rem)/1.15 var(--r-serif); margin: 0 0 .5rem; color: var(--accent); }
+.read-progress { position: fixed; top: var(--header-h); left: 0; right: 0; height: 2px; background: var(--accent, #e9c48a); transform: scaleX(0); transform-origin: left; z-index: 40; pointer-events: none; }
+/* the opening: words and level tabs on the left, a real photograph from the lesson on the right; one column on a narrow screen */
+.level-top { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; }
+.level-top .depths-nav { align-self: start; }
+.level-top .lead-pic figure.photo { margin: 0 0 2rem; }
+.level-top .lead-pic img { width: auto; max-width: 100%; max-height: 32rem; }
+.level-top .lead-pic figcaption { max-width: 34rem; }
+@media (min-width: 1000px) {
+  .level { --measure: 46rem; }
+  .level-top.with-pic { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 4rem; }
+  .level-top.with-pic .lead-pic { grid-column: 2; grid-row: 1 / span 2; }
+  .level-top .lead-pic figure.photo { margin-bottom: 2.2rem; }
+  .level .level-text .prose { font-size: 1.375rem; line-height: 1.5; }
+}
+/* the text keeps a reading width; wide tables take what they need, and on a very wide screen drawings and pictures sit beside the words */
+.level .level-text { display: block; }
+.level .level-text .prose { display: flow-root; }
+.level .level-text .prose > * { max-width: var(--measure); }
+.level .level-text .prose > .table-scroll { max-width: none; }
+.level .level-text .prose > .table-scroll > table { width: auto; min-width: min(100%, var(--measure)); }
+/* (the double class outranks the general figure rules) */
+.level .level-text .prose > figure.side-only { display: none; }
+@media (min-width: 1700px) {
+  .level .level-text .prose > figure.side-only { display: block; }
+  .level .level-text .prose > figure { float: right; clear: right; width: calc(100% - var(--measure) - 4rem); max-width: none; margin: 0 0 2.2rem; }
+  .level .level-text .prose > figure.photo img { max-width: 100%; }
+  .level .level-text .prose > .table-scroll { clear: both; }
+}
 .depths-nav { display: flex; flex-wrap: wrap; gap: .4rem 1.8rem; margin: 0 0 clamp(28px, 4vw, 48px); padding: 0; list-style: none; font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; }
 .depths-nav a, .depths-nav span { display: block; padding: .45rem 0; border-bottom: 1px solid var(--rule); text-decoration: none; color: var(--ink-soft); }
 .depths-nav a:hover { color: var(--accent); border-color: var(--accent); }
