@@ -3,6 +3,7 @@
 // what it found and where it is now, and the NASA pages every statement comes from.
 import Reading from '../../layouts/Reading.astro';
 import { CRAFT } from '../../data/spacecraft';
+import { barHtml, chartFor } from '../../lib/object-home';
 import { sheet, head } from '../../lib/record';
 import '../../styles/record.css';
 
@@ -14,12 +15,15 @@ const c = CRAFT.find((x) => x.id === id)!;
 const crumbs: [string, string][] = [['Spacecraft', '/spacecraft']];
 const headHtml = head({ crumbs, name: c.name, kind: c.kind, lead: c.lead });
 const lead = c.picture;
+const lessons = c.more.filter(([, href]) => href.startsWith('/learn/')).map(([, href]) => ({ id: href.slice(7) }));
+const bar = barHtml({ story: '#story', data: '#data', chart: chartFor(c.id), lessons, lessonsAt: '#lessons' }, c.name);
 const desc = c.lead.slice(0, 158);
 ---
 <Reading title={c.name} path={`/spacecraft/${c.id}`} description={desc}>
   <article class="rec craft-record">
     <Fragment set:html={headHtml} />
-    <section class:list={['rec-top', { 'no-pic': !lead }]}>
+    <Fragment set:html={bar} />
+    <section class:list={['rec-top', { 'no-pic': !lead }]} id="data">
       {lead && (
         <figure class:list={['rec-pic', { tall: lead.height > lead.width * 1.25 }]}>
           <img src={lead.src} alt={lead.alt} width={lead.width} height={lead.height} style={`--w:${lead.width};--h:${lead.height}`} />
@@ -28,13 +32,13 @@ const desc = c.lead.slice(0, 158);
       )}
       <div>
         <Fragment set:html={sheet(c.cells)} />
-        <p class="rec-go">
+        <p class="rec-go" id="lessons">
           {c.more.map(([label, href]) => <a href={href}>{label}</a>)}
         </p>
       </div>
     </section>
-    {c.chapters.map((ch) => (
-      <section class="row">
+    {c.chapters.map((ch, i) => (
+      <section class="row" id={i === 0 ? 'story' : undefined}>
         <div class="hang"><h2>{ch.title}</h2></div>
         <div class="prose">{ch.paras.map((t) => <p>{t}</p>)}</div>
       </section>

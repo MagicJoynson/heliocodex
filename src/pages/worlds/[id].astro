@@ -4,12 +4,12 @@
 import Reading from '../../layouts/Reading.astro';
 import { outlineWorlds, kindName, CHAPTERS, nameOf, why, AU_KM, PLANET_PAGES } from '../../lib/worlds';
 import { body } from '../../data/bodies/index';
-import { plates } from '../../lib/v2/atlas/plates';
 import { fmt } from '../../lib/format';
 import type { Body } from '../../lib/v2/atlas/types';
 import { WORLD_PAGES } from '../../data/world-pages';
 import { allLessons, allFacts } from '../../lib/v2/margin/content';
 import { goFor, lessonsAbout } from '../../lib/objects';
+import { barHtml, chartFor } from '../../lib/object-home';
 import { sheet, head, ratio, sig, type Cell } from '../../lib/record';
 import { SHOW_OUTLINES, recordLd } from '../../lib/site';
 import { shareFor } from '../../lib/share';
@@ -35,7 +35,7 @@ const MOON_KM = 1737.4;
 const sizeSays = b.meanRadiusKm ? `${fmt(b.meanRadiusKm * 2)} km across${b.kind === 'moon' && b.id !== 'moon' ? `, ${fmt((b.meanRadiusKm / MOON_KM) * 100, 2)} per cent of our Moon’s width` : ''}` : 'Size not well measured';
 const kindLine = b.kind === 'moon' ? `Moon of ${nameOf(b.parent)}` : kindName(b);
 const parentHref = b.parent && PLANET_PAGES.includes(b.parent) ? `/${b.parent}` : b.parent && b.parent !== 'sun' ? `/worlds/${b.parent}` : null;
-const chart = b.kind === 'moon' && b.parent && (plates as Record<string, unknown>)[b.parent] ? `/atlas/${b.parent}` : b.kind === 'dwarf' && (plates as Record<string, unknown>)[b.id] ? `/atlas/${b.id}` : b.kind === 'asteroid' || b.kind === 'comet' ? '/atlas/small-bodies' : b.kind === 'dwarf' ? '/atlas/solar-system' : null;
+const chart = chartFor(b.id);
 const note = why(b.id);
 // the search snippet uses only measured figures from the record, trimmed to fit
 // the data files call Arrokoth an asteroid; it is a Kuiper belt object, so the search text says so
@@ -113,6 +113,7 @@ const go = goFor(b);
 const crafts = craftTo(`/worlds/${b.id}`);
 const siblings = b.parent ? outlineWorlds.filter((w) => w.parent === b.parent && w.id !== b.id).sort((m, n) => (o.aKm - (m.orbit as { aKm: number }).aKm) ** 2 - (o.aKm - (n.orbit as { aKm: number }).aKm) ** 2).slice(0, 5) : [];
 const related = lessonsAbout(await allLessons(), b.id, b.name.replace(/^The /, ''), 2, await allFacts());
+const bar = barHtml({ data: '#data', chart, go, sky: b.id === 'moon' ? '/sky?pick=moon' : null, lessons: related, lessonsAt: '#lessons' }, b.name);
 const lead = page ? (page.globe ?? page.picture ?? null) : null;
 const closeup = page?.globe ? (page.picture ?? null) : null;
 // a body that is not a moon is drawn beside our Moon when it is big enough to compare, and beside a named length when it is not
@@ -129,7 +130,8 @@ const moonR2 = MOON_KM * sk2;
 <Reading jsonld={recordLd({ path: `/worlds/${b.id}`, name: b.name, description: metaDesc, kind: metaKind, image: shareFor(`/worlds/${b.id}`, Astro.site).own ? shareFor(`/worlds/${b.id}`, Astro.site).src : undefined, trail: crumbs })} title={(b.kind === 'comet' && /comet/i.test(b.name) ? `${b.name}: orbit and facts` : `${b.name}: ${lowerKind}`).replace(/the Earth/g, 'Earth')} path={`/worlds/${b.id}`} description={metaDesc}>
   <article class="rec world-record">
     <Fragment set:html={headHtml} />
-    <section class:list={['rec-top', { 'no-pic': !lead }]}>
+    <Fragment set:html={bar} />
+    <section class:list={['rec-top', { 'no-pic': !lead }]} id="data">
       {lead && (
         <figure class:list={['rec-pic', { tall: lead.height > lead.width * 1.25 }]}>
           <img src={lead.src} alt={lead.alt} width={lead.width} height={lead.height} style={`--w:${lead.width};--h:${lead.height}`} />
@@ -138,12 +140,12 @@ const moonR2 = MOON_KM * sk2;
       )}
       <div>
         <Fragment set:html={sheet(cells)} />
-        <p class="rec-go">
-          {parentHref && <a href={parentHref}>{nameOf(b.parent).replace(/^the /, 'The ')}</a>}
-          {chart && <a href={chart}>On the charts</a>}
-          {go && <a href={`/explore?go=${go}`}>Fly to it in 3D</a>}
-          {related.map((l) => <a href={`/learn/${l.id}`}>Lesson: {l.data.title}</a>)}
-        </p>
+        {(parentHref || related.length > 1) && (
+          <p class="rec-go" id="lessons">
+            {parentHref && <a href={parentHref}>{nameOf(b.parent).replace(/^the /, 'The ')}</a>}
+            {related.length > 1 && related.map((l) => <a href={`/learn/${l.id}`}>Lesson: {l.data.title}</a>)}
+          </p>
+        )}
       </div>
     </section>
     <section class="row wide wo-draw">

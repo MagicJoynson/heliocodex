@@ -1,4 +1,5 @@
 ---
+import ObjectBar from '../components/ObjectBar.astro';
 import Byline from '../components/Byline.astro';
 import Crumbs from '../components/Crumbs.astro';import PlanetSheet from '../components/PlanetSheet.astro';
 import WorldGlance from '../components/WorldGlance.astro';
@@ -29,6 +30,7 @@ const rows: [string, string][] = [
       <Crumbs trail={[['Solar System', '/worlds'], ['Saturn', null]]} />
       <p class="kicker">Sixth planet · 9.5 au from the Sun</p>
       <h1>Saturn</h1>
+      <ObjectBar world="saturn" name="Saturn" />
       <p class="lead">Nine times as wide as Earth and so light for its size that it would float, given a big enough bath. Fall towards it and the rings stop being a picture and become a roof.</p>
       <Byline />
       <WorldGlance world="saturn" />

@@ -4,6 +4,7 @@
 import Reading from '../../layouts/Reading.astro';
 import { DEEP_SKY, deepSky } from '../../data/deep-sky';
 import { allLessons } from '../../lib/v2/margin/content';
+import { barHtml, chartFor } from '../../lib/object-home';
 import { sheet, head, type Cell } from '../../lib/record';
 import { recordLd } from '../../lib/site';
 import '../../styles/record.css';
@@ -21,12 +22,14 @@ const wide = d.photo.width / d.photo.height > 2;
 const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 // a record with several parts lists them beside its data sheet; a part still being written gets a dashed ring
 const contents = [...d.chapters.map((c) => ({ title: c.title, id: slug(c.title), done: true })), ...(d.unknown?.length && !d.chapters.some((c) => c.title === 'What is still unknown') ? [{ title: 'What is still unknown', id: 'what-is-still-unknown', done: true }] : []), ...(d.pending ?? []).map((t) => ({ title: t, id: slug(t), done: false }))];
+const bar = barHtml({ story: d.chapters.length ? `#${slug(d.chapters[0].title)}` : null, data: '#data', chart: d.atlas ?? chartFor(d.id), go: d.go, lessons, lessonsAt: '#lessons' }, d.name);
 const showContents = d.chapters.length >= 3 || (d.pending ?? []).length > 0;
 ---
 <Reading jsonld={recordLd({ path: `/deep-sky/${d.id}`, name: d.name, description: d.summary, kind: d.kind, trail: crumbs })} title={`${d.name}: ${d.kind.toLowerCase()}`} path={`/deep-sky/${d.id}`} description={d.summary}>
   <article class="rec deep-record">
     <Fragment set:html={headHtml} />
-    <section class:list={['rec-top', { 'no-pic': wide }]}>
+    <Fragment set:html={bar} />
+    <section class:list={['rec-top', { 'no-pic': wide }]} id="data">
       {!wide && (
         <figure class="rec-pic">
           <img class:list={{ feather: d.id === 'andromeda-galaxy' }} src={d.photo.src} alt={d.photo.alt} width={d.photo.width} height={d.photo.height} />
@@ -35,11 +38,11 @@ const showContents = d.chapters.length >= 3 || (d.pending ?? []).length > 0;
       )}
       <div>
         <Fragment set:html={sheet(cells)} />
-        <p class="rec-go">
-          {d.go && <a href={`/explore?go=${d.go}`}>{d.go === 'local-group' ? 'Fly to the Local Group in 3D' : 'Fly to it in 3D'}</a>}
-          {d.atlas && <a href={d.atlas}>On the charts</a>}
-          {lessons.map((l) => <a href={`/learn/${l.id}`}>Lesson: {l.data.title}</a>)}
-        </p>
+        {lessons.length > 1 && (
+          <p class="rec-go" id="lessons">
+            {lessons.map((l) => <a href={`/learn/${l.id}`}>Lesson: {l.data.title}</a>)}
+          </p>
+        )}
         {showContents && (
           <nav class="rec-contents" aria-label="On this page">
             <p class="rec-contents-k">On this page</p>

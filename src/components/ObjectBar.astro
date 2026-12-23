@@ -1,0 +1,12 @@
+---
+// The object bar for a planet's own page (the Sun and the eight planets); record pages build theirs from the same list.
+import '../styles/object-bar.css';
+import { barHtml, chartFor } from '../lib/object-home';
+import { allLessons, allFacts } from '../lib/v2/margin/content';
+import { lessonsAbout } from '../lib/objects';
+
+const { world, name } = Astro.props;
+const about = lessonsAbout(await allLessons(), world, name, 3, await allFacts());
+const html = barHtml({ here: 'Story', story: `/${world}`, data: '#sheet', chart: chartFor(world), go: world, sky: world === 'earth' ? null : `/sky?pick=${world}`, lessons: about, lessonsAt: '#lessons' }, name);
+---
+<Fragment set:html={html} />

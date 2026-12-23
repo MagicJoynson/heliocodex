@@ -171,7 +171,7 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
           {crafts.map((c) => <a class="more-link" href={`/spacecraft/${c.id}`}>Mission: {c.name}</a>)}
         </p>
         {about.length > 0 && (
-          <div class="ml-about">
+          <div class="ml-about" id="lessons">
             <p class="more-h3">Lessons about {who}</p>
             <a class="ml-lead" href={`/learn/${about[0].id}`}>
               <span class="ml-pic">{leadPic && <img src={leadPic.src} class:list={[{ face: leadPic.face }]} alt="" loading="lazy" decoding="async" />}</span>
