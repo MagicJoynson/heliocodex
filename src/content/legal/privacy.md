@@ -2,7 +2,7 @@
 title: "Privacy policy"
 description: "What personal data Heliocodex handles, why, who sees it, how long it is kept and what your rights are. In short, almost none."
 lead: "Heliocodex is built so that it does not need to know who you are. This page says exactly what does reach us, what stays on your own device, and what you can do about either."
-updated: 2026-12-20
+updated: 2026-12-23
 ---
 
 <div class="short-version">
@@ -145,10 +145,11 @@ You have the right to object to any use based on legitimate interests (see secti
 
 Cookies are small files a website saves on your device. Similar technologies include local storage, pixels and device fingerprinting. The Privacy and Electronic Communications Regulations 2003 (PECR) say a website must ask for your consent before storing or reading anything on your device, unless it's strictly necessary for a service you asked for or falls within another exception listed in the regulations. Since 5 February 2026 those exceptions include one for adapting how a website looks or works to your preferences, as long as you are told and can easily object.
 
-Heliocodex sets no cookies. It keeps up to seven small things in your browser, all described in full on the [cookies and storage page](/cookies):
+Heliocodex sets no cookies. It keeps up to eight small things in your browser, all described in full on the [cookies and storage page](/cookies):
 
 - the place you chose on the sky map, in local storage, so that the sky map, the star pages and the "Tonight" strip on the home page can show your sky;
-- your choices in the 3D view's Settings panel (planet sizes, motion, picture quality, moon orbit lines and the centre ring) and any places you save in the 3D view, in local storage, but only once you change one;
+- your choices in the 3D view's Settings panel (planet sizes, picture quality, moon orbit lines and the centre ring) and any places you save in the 3D view, in local storage, but only once you change one;
+- a one-word note in local storage that says whether you want motion reduced, which exists only once you use the "Reduce motion" switch or the motion setting in the 3D view;
 - a one-word note in session storage, kept only until you close the tab, if the 3D view's graphics fail on your device and the page has to restart on a different graphics method;
 - two notes in session storage, also kept only until you close the tab: the page you were reading when you stepped into the 3D view, with how far down it you were, so the 3D view can offer a way back, and the place you were last looking at in the 3D view, so that going back in the same tab carries on from there;
 - a short list in local storage of the pages you saved and the lessons you marked as read, which exists only once you press "Save this page" or "Mark this lesson as read"; and
@@ -286,6 +287,7 @@ You also have the right to complain to the Information Commission, which regulat
 
 We review this policy at least once a year and whenever we change how the site handles personal data. If we make a change, we'll update this page before the change takes effect and change the date at the top. If a change significantly affects how we use data we already hold about you, and we have your contact details, we'll tell you directly. Earlier versions are available on request.
 
+- **23 December 2026.** Added the "Reduce motion" switch, which keeps one word in your browser.
 - **11 November 2026.** Added visit counting with Cloudflare Web Analytics.
 - **11 November 2026.** First version, written for the launch of the new Heliocodex.
 

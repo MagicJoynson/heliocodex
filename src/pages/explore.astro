@@ -17,6 +17,7 @@ import { groups } from '../lib/nav';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <script is:inline src="/css-retry.js"></script>
+    <script is:inline src="/motion.js"></script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={new URL('/explore', site).toString()} />
@@ -192,6 +193,7 @@ import { groups } from '../lib/nav';
           </fieldset>
         </div>
       </div>
+      <button type="button" class="pill" id="motion-btn" aria-pressed="false">Reduce motion</button>
       <button type="button" class="pill icon" id="help-btn" aria-haspopup="dialog" aria-label="Keys and help" title="Keys and help (?)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" /><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.2c-.8.5-1.2 1-1.2 2" /><circle class="dot" cx="12" cy="16.9" r=".6" /></svg><span class="lbl">Help</span></button>
     </div>
 
@@ -405,7 +407,7 @@ import { groups } from '../lib/nav';
       addEventListener('resize', () => { if ($('hint').classList.contains('show')) placeHint(); });
       // what sits under the hint changes as a trip ends or the pad appears: place it again while it shows
       new MutationObserver(() => { if ($('hint').classList.contains('show')) requestAnimationFrame(placeHint); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
-      const reducedNow = () => prefs.reduced ?? systemReduced;
+      const reducedNow = () => (window as unknown as { hcMotion?: { reduced: () => boolean } }).hcMotion?.reduced() ?? systemReduced;
 
       const AU = 149_597_870_700;
       const LY = 9.4607304725808e15;
@@ -992,8 +994,23 @@ import { groups } from '../lib/nav';
       const sizeIn = document.querySelectorAll<HTMLInputElement>('input[name="size"]');
       const motionIn = document.querySelectorAll<HTMLInputElement>('input[name="motion"]');
       for (const i of sizeIn) { i.checked = (i.value === 'big') === !!prefs.big; i.addEventListener('change', () => { prefs.big = i.value === 'big'; world.setBigger(prefs.big); save(); }); }
-      for (const i of motionIn) { i.checked = (i.value === 'reduced') === reducedNow(); i.addEventListener('change', () => { prefs.reduced = i.value === 'reduced'; world.setReduced(prefs.reduced); if (prefs.reduced) world.drift(0); body.classList.toggle('calm', prefs.reduced); save(); }); }
-      body.classList.toggle('calm', reducedNow());
+      // one choice for the whole site (public/motion.js): the radios here and the pill in the toolbar both set it
+      const motionBtn = $('motion-btn');
+      const showMotion = () => {
+        const on = reducedNow();
+        for (const i of motionIn) i.checked = (i.value === 'reduced') === on;
+        motionBtn.setAttribute('aria-pressed', String(on));
+        body.classList.toggle('calm', on);
+      };
+      const chooseMotion = (on: boolean) => {
+        (window as unknown as { hcMotion?: { set: (v: boolean) => void } }).hcMotion?.set(on);
+        world.setReduced(on); if (on) world.drift(0);
+        showMotion();
+        if (prefs.reduced !== undefined) { delete prefs.reduced; save(); }
+      };
+      for (const i of motionIn) i.addEventListener('change', () => chooseMotion(i.value === 'reduced'));
+      motionBtn.addEventListener('click', () => chooseMotion(!reducedNow()));
+      showMotion();
       // look sensitivity and speed lines: kept with the other view choices
       { const ls = $('look-sens') as HTMLInputElement, lv = $('look-sens-v') as HTMLOutputElement;
         const show = (v: number) => { lv.textContent = `${v.toFixed(2).replace(/0$/, '').replace(/\.$/, '')}×`; ls.setAttribute('aria-valuetext', `${v.toFixed(2).replace(/0$/, '').replace(/\.$/, '')} times the usual`); };
@@ -1640,6 +1657,9 @@ import { groups } from '../lib/nav';
       .lm-world { animation: lm-cross 2.4s ease-in-out infinite alternate; }
       @keyframes lm-cross { from { transform: translate(0, 0); } to { transform: translate(26px, 7px); } }
       @media (prefers-reduced-motion: reduce) { .lm-world { animation: none; } }
+      /* a phone's toolbar is full: there the switch is the Motion choice in Settings */
+      @media (max-width: 600px), (max-height: 500px) { #motion-btn { display: none; } }
+      #motion-btn[aria-pressed="true"] { border-color: var(--accent, #ffb347); }
       html.quick .threshold { opacity: 0; visibility: hidden; pointer-events: none; transition: none; }
       .eta { position: fixed; z-index: 18; left: var(--gut); bottom: var(--bot); width: min(25rem, calc(100vw - 2 * var(--gut))); margin: 0 -14px -12px; padding: 14px 16px 14px; border-radius: 14px; background: rgba(9,9,11,.92); backdrop-filter: blur(6px); display: grid; gap: 0; transition: opacity .5s ease; }
       .eta[hidden] { display: none; }

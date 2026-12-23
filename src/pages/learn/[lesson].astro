@@ -280,6 +280,7 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
     .opener .op-words:has(.wrong) > h1, .opener .op-words:has(.wrong) > .lead { grid-column: 1; }
     .opener .op-words:has(.wrong) > :global(.wrong) { grid-column: 2; grid-row: 2 / span 2; margin: .4rem 0 0; align-self: start; }
   }
+  :global(:root[data-motion='reduce']) .read-progress { display: none; }
   .read-progress { position: fixed; top: var(--header-h); left: 0; right: 0; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; z-index: 40; pointer-events: none; }
   @media (min-width: 761px) {
     .opener:not(.no-pic) { grid-template-columns: minmax(0, 1fr); gap: 2.2rem; }
