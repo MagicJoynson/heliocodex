@@ -691,7 +691,9 @@ export function createFlight(canvas: HTMLElement) {
       else { const target = q.clone(); q.copy(blendFrom).slerp(target, smooth(0, 1, blendT)); }
     }
 
-    return { alt, mode, coasting, speed: mode === 'cruise' ? len(cruiseVel) : len(vel), arriving: cr ? cr.t / Math.max(cr.total, 1e-6) : 1, secsLeft: cr ? Math.max(0, cr.total - cr.t) : 0, /** on a trip, still turning on the spot to face the way: not yet moving */ turning: !!cr && cr.t < cr.turn,
+    return { alt, mode, coasting, speed: mode === 'cruise' ? len(cruiseVel) : len(vel),
+      /** metres a second along the way ahead: on a trip, towards where it is going (below zero while pulling back); swinging round counts for nothing */
+      closing: mode === 'cruise' && cr ? dot(cruiseVel, norm(sub(cr.to.centre(), pos))) : mode === 'free' ? dot(vel, fwd()) : 0, arriving: cr ? cr.t / Math.max(cr.total, 1e-6) : 1, secsLeft: cr ? Math.max(0, cr.total - cr.t) : 0, /** on a trip, still turning on the spot to face the way: not yet moving */ turning: !!cr && cr.t < cr.turn,
       /** on a trip: metres still to go to the point where it ends, metres come from where it began, and how far from the Sun (the origin) it ends */
       ...(cr ? (() => {
         // how far is left ALONG THE ROUTE, not in a straight line: a long trip pulls back and swings round before it closes in,
