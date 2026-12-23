@@ -320,7 +320,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     mat.sizeNode = wide.mul(pxr);
     const g = varying(bright), w = varying(wide);
     const r = length(sub(uv(), 0.5)).mul(w); // from the middle of the star, css pixels
-    const core = exp(r.div(float(0.85).add(g.mul(0.95))).pow(2).negate());
+    const core = exp(r.div(float(1.05).add(g.mul(0.8))).pow(2).negate()).mul(mix(float(1.45), float(1), g)); // a fine dot holds little light, so it is given more
     const glow = exp(r.div(w.mul(0.24)).pow(2).negate()).mul(g.mul(0.2));
     const shape = core.add(glow).mul(max(float(0), float(1).sub(r.mul(2).div(w).pow(2))));
     mat.colorNode = vec4(C.mul(a).mul(shape).mul(starGain).mul(gain), 1);
