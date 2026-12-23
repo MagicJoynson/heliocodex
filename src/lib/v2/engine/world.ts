@@ -319,7 +319,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     // until its map arrives the ball is plain grey; when it does, the colour comes up over about a second instead of popping in
     void globe;
     setDim(p, MAP_DIM);
-    lazyMaps.set(p, () => { loader.loadAsync(`/textures/${TEX[p]}`).then((t) => { map.image = t.image; map.needsUpdate = true; stillUntil = performance.now() + 1500; if (reducedMotion || saveData) setDim(p, 1); else mapFades.push({ id: p, t0: performance.now() }); }).catch((e) => { setDim(p, 1); console.error(`the map of ${p} did not load`, e); }); });
+    // (the Earth's sharper day picture, from earth.ts, may land first and is not put back to this one)
+    lazyMaps.set(p, () => { loader.loadAsync(`/textures/${TEX[p]}`).then((t) => { if (!((map.image as { width?: number } | null)?.width! > t.image.width)) { map.image = t.image; map.needsUpdate = true; } stillUntil = performance.now() + 1500; if (reducedMotion || saveData) setDim(p, 1); else mapFades.push({ id: p, t0: performance.now() }); }).catch((e) => { setDim(p, 1); console.error(`the map of ${p} did not load`, e); }); });
   }
   // the dwarf planets and asteroids that spacecraft have mapped, longitude 0 in the middle of each picture
   const WORLD_MAPS: Record<string, string> = { pluto: '/textures/worlds/pluto.webp', ceres: '/textures/worlds/ceres.webp', vesta: '/textures/worlds/vesta.webp' };
