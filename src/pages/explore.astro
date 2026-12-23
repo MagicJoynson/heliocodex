@@ -288,6 +288,7 @@ import { groups } from '../lib/nav';
     <i class="deep warm" aria-hidden="true"></i><i class="deep warm warm-t" aria-hidden="true"></i><i class="deep warm warm-b" aria-hidden="true"></i>
     <div class="scrim scrim-t" aria-hidden="true"><i class="deep"></i><i class="deep"></i></div>
     <div class="scrim scrim-b" aria-hidden="true"><i class="deep"></i></div>
+    <i class="ground" id="ground" aria-hidden="true"></i>
     <div class="vignette" id="vignette" aria-hidden="true"></div>
     <canvas class="streaks" id="streaks" aria-hidden="true"></canvas>
     <!-- a trip in progress: where to, how far, how fast, and the two ways to cut it short. It sits in the readout's corner, clear of what you are flying to -->
@@ -1116,7 +1117,9 @@ import { groups } from '../lib/nav';
         // a note of several lines has a ground of its own (see .gen.long), so no fade reaches down behind it
         gen.classList.toggle('long', gen.querySelector('.dr-full[hidden]') !== null && (gen.querySelector('.dr')?.textContent ?? '').length > 90);
         gen.classList.toggle('longer', (gen.querySelector('.dr')?.textContent ?? '').length > 130);
-        if (!narrow.matches || !body.classList.contains('arrived')) { world.watchWords([], () => {}); return; }
+        if (!body.classList.contains('arrived')) { world.watchWords([], () => {}); return; }
+        if (!narrow.matches) { groundWords(); return; }
+        for (const e of onComputer()) e.classList.remove('over'); ground.style.opacity = '0'; depth = 0;
         const seen = els.map((e) => {
           if (!e.textContent || getComputedStyle(e).visibility === 'hidden') return new DOMRect();
           const words = document.createRange(); words.selectNodeContents(e); // the words themselves: their box can be wider
@@ -1144,6 +1147,34 @@ import { groups } from '../lib/nav';
             if (at !== shade[i]) deep.style.opacity = (shade[i] = at).toFixed(3);
           });
           if (own) gen.style.setProperty('--ground', cover[1].toFixed(3));
+        });
+      };
+      // on a computer the wording lies on the picture too. Over a world the place line and the note share one dark panel, like the scale strip
+      // and the distance, just as wide as the words; the date gets one of its own, and the map turns into a dark dial. Over open sky all of it goes
+      const onComputer = () => [$('crumbs'), $('gen'), $('minimap'), $('clock'), $('hint')] as HTMLElement[];
+      const ground = $('ground') as HTMLElement;
+      let depth = 0;
+      const groundWords = () => {
+        const els = onComputer(), gen = els[1];
+        const boxes = els.map((e) => {
+          const s = getComputedStyle(e);
+          if (s.visibility === 'hidden' || s.display === 'none' || !e.textContent?.trim()) return new DOMRect();
+          if (e.id !== 'crumbs' && e.id !== 'gen') return e.getBoundingClientRect();
+          const words = document.createRange(); words.selectNodeContents(e); // the words themselves: their box is far wider
+          return words.getBoundingClientRect();
+        });
+        // a note with a ground of its own (a long one, or one opened to read) keeps it, and only the place line takes the panel
+        const own = !gen.querySelector('.dr') || !!gen.querySelector('.dr-full:not([hidden])');
+        const lines = [boxes[0], ...(own ? [] : [boxes[1]])].filter((b) => b.width);
+        if (lines.length) {
+          const left = Math.min(...lines.map((b) => b.left)), top = Math.min(...lines.map((b) => b.top));
+          Object.assign(ground.style, { left: `${Math.round(left - 14)}px`, top: `${Math.round(top + 5)}px`, width: `${Math.round(Math.max(...lines.map((b) => b.right)) - left + 28)}px`, height: `${Math.round(Math.max(...lines.map((b) => b.bottom)) - top - 10)}px` });
+        }
+        world.watchWords(boxes, (cover, wall) => {
+          const at = ease(depth, lines.length ? Math.max(cover[0], own ? 0 : cover[1]) : 0, wall);
+          if (at !== depth) ground.style.opacity = (depth = at).toFixed(3);
+          // the quieter inks come up a step over a bright world, or they would be lost in it. On and off at different depths, so a slow drag cannot make them blink
+          els.forEach((e, i) => { const c = i === 0 || (i === 1 && !own) ? at : cover[i]; e.classList.toggle('over', c > (e.classList.contains('over') ? 0.1 : 0.55)); });
         });
       };
       // a finger of a pinch or a drag may land on the place line or the note: it counts there too, and a tap is still the button's own
@@ -1797,6 +1828,21 @@ import { groups } from '../lib/nav';
       .pill:focus-visible, .back-chip:focus-visible, .eta button:focus-visible, .tour-b button:focus-visible, .goto-row button:focus-visible, .coach button:focus-visible, .free-btn:focus-visible, .save-place:focus-visible, .aim-go:focus-visible, .scale button:focus-visible, .pages a:focus-visible { outline: 2px solid var(--warm); outline-offset: 2px; }
       .scale button:focus-visible { outline-offset: -4px; border-radius: 8px; }
       .view-sheet input:focus-visible, .time-sheet input:focus-visible, .throttle input:focus-visible, .goto-find:focus-visible { outline: 2px solid var(--warm); outline-offset: 0; }
+
+      /* over a world the place line and the note on a computer share a panel, placed and faded in by groundWords */
+      .ground { position: fixed; z-index: 4; border-radius: 14px; background: rgba(9, 9, 11, .86); pointer-events: none; opacity: 0; }
+      body:not(.arrived) .ground, body.ui-hidden .ground { visibility: hidden; }
+      .crumbs.over, .clock.over, .minimap.over, .gen.over { --soft: #d8d2c5; --faint: #b9b2a5; }
+      .minimap.over { --faint: #d8d2c5; }
+      .minimap svg { border-radius: 50%; transition: background-color .6s ease, box-shadow .6s ease; }
+      .minimap.over svg { background-color: rgba(9, 9, 11, .9); box-shadow: 0 0 18px 8px rgba(9, 9, 11, .5); }
+      .minimap span { width: fit-content; margin: 8px auto 0; padding: 2px 10px; border-radius: 10px; transition: background-color .6s ease; }
+      .minimap.over span { background-color: rgba(9, 9, 11, .9); }
+      .clock::before { content: ''; position: absolute; z-index: -1; inset: -7px -16px; border-radius: 14px; background: rgba(9, 9, 11, .86); opacity: 0; transition: opacity .6s ease; }
+      .clock.over::before { opacity: 1; }
+      .gen:not(:has(.dr)), .gen:has(.dr-full:not([hidden])) { transition: background-color .6s ease; }
+      .gen.over:not(:has(.dr)), .gen.over:has(.dr-full:not([hidden])) { background-color: rgba(8, 8, 10, .88); }
+      .hint.over { background: rgba(9, 9, 11, .94); }
 
       /* testing only */
       .tech { display: none; } body.debug .tech { display: block; }

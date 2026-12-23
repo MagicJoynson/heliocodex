@@ -37,7 +37,7 @@ export const CRAFT: Craft[] = [
     cells: [
       { key: 'found', label: 'Launched', value: '5 September 1977', note: 'From Cape Canaveral, on a Titan IIIE-Centaur rocket.' },
       { key: 'mass', label: 'Mass', value: '722', unit: 'kg', note: 'At launch.' },
-      { key: 'seen', label: 'Status', value: 'Sending science data again', note: 'It stopped sending science and engineering data on 14 November 2026. Engineering data returned on 8 December, after engineers reset an onboard computer, and science data began to arrive again on 19 December (NASA, 22 December 2026). NASA’s instruments page, updated on 17 April 2026, listed two instruments still switched on: the magnetometer and the plasma wave instrument.' },
+      { key: 'seen', label: 'Status', value: 'Sending science data again', note: 'Science data began to arrive again on 19 December (NASA, 22 December 2026).' },
       { key: 'distance', label: 'A milestone', value: '1 light-day', note: 'On 18 November 2026 it became the first human-made object to be one light-day from the Earth. A radio message now takes a whole day to reach it.' },
       { key: 'type', label: 'Kind', value: 'Flyby probe', note: 'It never orbited anything. It flew past each planet once.' },
     ],
@@ -56,7 +56,7 @@ export const CRAFT: Craft[] = [
         'On 14 February 1990 it turned its camera back and photographed the Earth from 6 billion km away. The picture above is part of that portrait, known as the Pale Blue Dot.',
       ] },
       { title: 'Where it is now', paras: [
-        'Voyager 1 crossed the edge of the Sun’s bubble of wind and magnetic field, the heliopause, in August 2012, and was the first spacecraft to reach interstellar space. On 14 November 2026 the team found that it had stopped sending science and engineering data. For three weeks only a carrier signal, a plain radio tone, arrived. On 8 December engineering data returned, after engineers reset the onboard computer that packages the data and corrected settings in it that had become wrong. Its science data began to arrive again on 19 December.',
+        'Voyager 1 crossed the edge of the Sun’s bubble of wind and magnetic field, the heliopause, in August 2012, and was the first spacecraft to reach interstellar space. On 14 November 2026 the team found that it had stopped sending science and engineering data. For three weeks only a carrier signal, a plain radio tone, arrived. On 8 December engineering data returned, after engineers reset the onboard computer that packages the data and corrected settings in it that had become wrong. Its science data began to arrive again on 19 December. NASA’s instruments page, updated on 17 April 2026, listed two instruments still switched on: the magnetometer and the plasma wave instrument.',
         'It carries a Golden Record, a 12-inch gold-plated copper disc of sounds and pictures chosen to show the variety of life and culture on the Earth. The record is a greeting for anyone who finds it, and it will be a very long time before anyone could.',
       ] },
     ],
@@ -84,7 +84,7 @@ export const CRAFT: Craft[] = [
     cells: [
       { key: 'found', label: 'Launched', value: '20 August 1977', note: 'From Cape Canaveral, a little before its twin.' },
       { key: 'mass', label: 'Mass', value: '722', unit: 'kg', note: 'At launch, the same as Voyager 1.' },
-      { key: 'seen', label: 'Status', value: 'Extended mission', note: 'NASA’s instruments page, updated on 17 April 2026, listed three instruments still switched on: the cosmic ray instrument, the magnetometer and the plasma wave instrument. It said the cosmic ray instrument was due to be switched off during 2026 to save power. NASA said on 19 November 2026 that the latest energy-saving effort should keep its science instruments running until at least the 50th anniversary of its launch, in 2027.' },
+      { key: 'seen', label: 'Status', value: 'Extended mission', note: 'NASA said on 19 November 2026 that its science should run into at least 2027.' },
       { key: 'distance', label: 'Planets visited', value: '4', note: 'Jupiter, Saturn, Uranus and Neptune. It is the only craft to have studied all four close up.' },
       { key: 'type', label: 'Kind', value: 'Flyby probe', note: 'Each planet was one pass, and gravity bent its path on to the next.' },
     ],
@@ -102,7 +102,7 @@ export const CRAFT: Craft[] = [
         'At Uranus it found 10 new moons and two new rings. At Neptune it found new moons, four of its five rings and a huge dark storm, the Great Dark Spot. It also found Adrastea, one of Jupiter’s small inner moons.',
       ] },
       { title: 'Where it is now', paras: [
-        'Voyager 2 crossed the termination shock, where the solar wind slows down, in August 2007, and left the Sun’s bubble, the heliopause, on 5 November 2018. NASA announced the crossing in December that year. NASA said on 19 November 2026 that the latest energy-saving effort should keep its science instruments running until at least the 50th anniversary of its launch next year.',
+        'Voyager 2 crossed the termination shock, where the solar wind slows down, in August 2007, and left the Sun’s bubble, the heliopause, on 5 November 2018. NASA announced the crossing in December that year. NASA’s instruments page, updated on 17 April 2026, listed three instruments still switched on: the cosmic ray instrument, the magnetometer and the plasma wave instrument. It said the cosmic ray instrument was due to be switched off during 2026 to save power. NASA said on 19 November 2026 that the latest energy-saving effort should keep its science instruments running until at least the 50th anniversary of its launch next year.',
       ] },
     ],
     more: [['Voyager 1', '/spacecraft/voyager-1'], ['Jupiter', '/jupiter'], ['Saturn', '/saturn'], ['Uranus', '/uranus'], ['Neptune', '/neptune'], ['Fly to Neptune in 3D', '/explore?go=neptune']],
@@ -247,7 +247,7 @@ export const CRAFT: Craft[] = [
     cells: [
       { key: 'found', label: 'Launched', value: '5 August 2011', note: 'From Cape Canaveral, on an Atlas V rocket.' },
       { key: 'mass', label: 'Solar arrays', value: '3', note: 'Each reaches about 9 metres from the craft. Juno is the first solar-powered spacecraft NASA designed to work so far from the Sun.' },
-      { key: 'seen', label: 'Status', value: 'Still in orbit', note: 'NASA’s live Deep Space Network page showed Juno sending data to a dish at Canberra on 22 December 2026. Its mission page still gives September 2025 as the planned end of the extended mission, and says nothing newer about the end.' },
+      { key: 'seen', label: 'Status', value: 'Still in orbit', note: 'It was sending data on 22 December 2026 (NASA’s Deep Space Network).' },
       { key: 'distance', label: 'Arrived', value: '4 July 2016', note: 'It slowed with a 35-minute engine burn. Its orbit began at 53 days long and had been shortened to 33 days by February 2024.' },
       { key: 'type', label: 'Kind', value: 'Orbiter', note: 'It stays in orbit round Jupiter, swinging in to about 3,500 km above the cloud tops and out again.' },
     ],
