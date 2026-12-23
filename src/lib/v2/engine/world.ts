@@ -1234,8 +1234,13 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
         const measured = id === 'sun' || id === bodySlug || radiusOf(id) > 0;
         const r = radOf(id);
         focusId = PLANETS.includes(id) || id === 'sun' ? '' : id;
-        // the world you are flying to gets its picture as the flight starts, so it is there on arrival
-        { const want = lazyMaps.get(id); if (want) { lazyMaps.delete(id); want(); } if (id === 'mars' && marsMapLoader) { marsMapLoader(); marsMapLoader = null; } }
+        // every picture the arrival needs is asked for now, as the trip starts, so it is sharp when you get there: the world's own
+        // map, the planet that will fill the sky behind a moon, and the Earth's lamps, water and cloud
+        const host = system.body(id)?.kind === 'moon' ? system.body(id)?.parent ?? undefined : undefined;
+        for (const w of [id, host]) { const want = w ? lazyMaps.get(w) : undefined; if (want) { lazyMaps.delete(w!); want(); } }
+        if (id === 'mars' && marsMapLoader) { marsMapLoader(); marsMapLoader = null; }
+        if (id === 'earth') earth?.load();
+        layers.forEach((l) => l.want?.(id)); // the moons' own maps
         // a body with no measured size: stand off 200 km, since nobody knows how big it is
         const endDist = view.distanceKm ? view.distanceKm * 1000 : measured ? r * (id === 'sun' ? 8 : id === 'saturn' ? 4.6 : 3) : 200_000;
         focusHold = endDist * 4;
@@ -1297,7 +1302,6 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
           endDir = norm(add(scale(toS, Math.cos(goal)), scale(norm(w), Math.sin(goal))));
         }
         // a moon is swung round well inside its distance from its planet, so the planet is never flown through or past close
-        const host = system.body(id)?.kind === 'moon' ? system.body(id)?.parent : undefined;
         const swingAt = host ? Math.min(endDist * 60, len(sub(tg, posOf(host))) * 0.4) : undefined;
         flight.startCruise({ swingAt, ...(face ? { swing: 11 } : {}), to: id === bodySlug ? focusOf(id) : { centre: target, radius: measured ? r : 0, ...(measured && ellipsoidOf(id) ? { ground: (d: V3) => surfaceAlong(id, d, r) - r, flat: true } : {}), hold: mapFloor(id), ...gasFocus(id) }, endDist, endDir, secs });
       }

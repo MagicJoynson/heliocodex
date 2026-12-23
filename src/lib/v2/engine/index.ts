@@ -45,6 +45,8 @@ export interface Layer {
    */
   update?(rel: (id: string) => [number, number, number] | null, timeJd: number): boolean | void;
   detach?(): void;
+  /** Called as a trip starts, with where it is going: fetch what the arrival will need. */
+  want?(id: string): void;
   /** Called when the view changes size: its height in CSS pixels and vertical field of view. */
   resize?(heightPx: number, fovDeg: number): void;
 }
