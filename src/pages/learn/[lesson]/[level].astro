@@ -40,7 +40,7 @@ const title = (id: string) => lessons.find((l) => l.id === id)!.data.title;
 const missing = LEVEL_ORDER.filter((id) => !have.includes(id)).map((id) => LEVEL_NAMES[id].name.toLowerCase());
 const missingLine = missing.length > 0 && `${missing.join(' and ').replace(/^t/, 'T')} ${missing.length > 1 ? 'are' : 'is'} still to be written.`;
 // A photograph from the lesson to open the page with. Each level takes the one whose caption shares most words with its
-// text, so that two levels only show the same picture where the lesson has too few. Drawings stay where they were written.
+// text, and no two levels show the same one: a level with none that fits goes without. Drawings stay where they were written.
 const photos = [...new Set(lesson.levels.flatMap((e) => e.rendered?.html.match(/<figure class="photo[^"]*">[\s\S]*?<\/figure>/g) ?? []))].filter((f) => !f.includes('/img/learn/charts/'));
 const wordsOf = (html: string) => new Set(html.replace(/<[^>]+>/g, ' ').toLowerCase().match(/[a-z]{5,}/g) ?? []);
 const captions = photos.map((f) => wordsOf(`${f.match(/alt="([^"]*)"/)?.[1] ?? ''} ${f}`));
@@ -51,8 +51,7 @@ const deeper = LEVEL_ORDER.filter((id) => id !== 'first-look' && have.includes(i
 const fits = deeper.flatMap((l) => photos.map((f, i) => ({ level: l.id, i, own: l.html.includes(f.match(/src="([^"]+)"/)![1]), score: [...captions[i]].filter((w) => l.words.has(w)).length / Math.sqrt(captions[i].size) })))
   .filter((x) => !x.own).sort((x, y) => y.score - x.score);
 const chosen = new Map<string, number>();
-for (const x of fits) if (!chosen.has(x.level) && ![...chosen.values()].includes(x.i)) chosen.set(x.level, x.i);
-for (const x of fits) if (!chosen.has(x.level)) chosen.set(x.level, x.i);
+for (const x of fits) if (x.score > 0 && !chosen.has(x.level) && ![...chosen.values()].includes(x.i)) chosen.set(x.level, x.i);
 const lead = chosen.has(level) ? photos[chosen.get(level)!].replace(' loading="lazy"', '') : undefined;
 ---
 <Reading title={pageTitle} path={href(level)} description={pageDescription} jsonld={lessonPageLd(lesson, level, pageTitle, pageDescription, Astro.site)}>
