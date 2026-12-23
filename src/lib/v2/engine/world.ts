@@ -936,8 +936,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     // nor when close to any planet: from beside Saturn the other planets' paths are just lines across the view
     const nearestR = Math.min(...PLANETS.map((q) => len(sub(planetPos[q], cam)) / radOf(q)));
     // nor edge-on, when every path is a stripe straight across the screen
-    const above = Math.abs(sunRel[1]) / Math.max(1, len(sunRel));
-    orbitMat.opacity = 0.22 * wide * (1 - smooth(50, 160, biggestPx)) * smooth(300, 3000, nearestR) * smooth(0.03, 0.16, above);
+    const tipped = Math.abs(sunRel[1]) / Math.max(1, len(sunRel));
+    orbitMat.opacity = 0.22 * wide * (1 - smooth(50, 160, biggestPx)) * smooth(300, 3000, nearestR) * smooth(0.03, 0.16, tipped);
     orbits.visible = orbitMat.opacity > 0.001;
     orionPhoto(len(sub(ORION, cam)), cam);
     if (orbits.visible) orbits.position.set(-cam[0], -cam[1], -cam[2]);
