@@ -7,8 +7,8 @@ interface Props { title: string; description: string; path: string; jsonld?: Rec
 const { title, description, path, jsonld } = Astro.props;
 ---
 <Base title={title} description={description} path={path} jsonld={jsonld}>
+  <slot name="head" slot="head" />
   <article class="reading">
-    <slot name="head" slot="head" />
     <slot />
   </article>
   <VideoEmbeds />
