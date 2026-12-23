@@ -158,7 +158,7 @@ export function model({ host, slider, value, presets, press, told }: Parts): Con
     each('earth').textContent = `Earth, ${earth}`; each('neptune').textContent = `Neptune, ${neptune}`;
     each('line').textContent = neptune; each('star').textContent = star;
     for (const k of kinds) k.style.display = like && k.dataset.kind === like.dataset.kindOf ? '' : 'none';
-    told(`With the Sun ${like ? `as ${like.dataset.name}` : `${size} across`}, the Earth is a speck ${grain} wide, ${earth} away, and Neptune is ${neptune} off. The nearest star is ${star} away, ${likeOnEarth((sun * IN_SUNS.star) / 1000)}.`);
+    told(`With the Sun ${like ? `as ${like.dataset.name}` : `${size} across`}, the Earth is a ${sun * IN_SUNS.earthWidth < 0.005 ? 'speck' : 'bead'} ${grain} wide, ${earth} away, and Neptune is ${neptune} off. The nearest star is ${star} away, ${likeOnEarth((sun * IN_SUNS.star) / 1000)}.`);
     press((b) => b === like);
   };
   for (const b of presets) b.addEventListener('click', () => { slider.value = b.dataset.v!; draw(); });

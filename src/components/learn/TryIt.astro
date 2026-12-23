@@ -36,7 +36,7 @@ const longest = {
   // two of nearly the same length: which takes more lines depends on the width
   lens: ['Well to one side: one copy sits near where the galaxy really is, and a very faint one hides close to the middle. Altogether 1.2 times as much light reaches you as with nothing in the way.', 'A little off: you see two copies, a brighter one on the same side as the galaxy behind, and a fainter one opposite. Altogether 2.7 times as much light reaches you as with nothing in the way.'],
   tides: 'At 1.30 times today’s distance the Moon’s stretching of the Earth is 46% of what it is now, less than the Sun’s. The Sun would now raise the bigger tide.',
-  model: 'With the Sun as a ball as tall as a front door, the Earth is a speck 18\u00a0mm wide, 215\u00a0m away, and Neptune is 6.46\u00a0km off. The nearest star is 57,700\u00a0km away, further than any two places on Earth are apart.',
+  model: 'With the Sun as a ball as tall as a front door, the Earth is a bead 18\u00a0mm wide, 215\u00a0m away, and Neptune is 6.46\u00a0km off. The nearest star is 57,700\u00a0km away, further than any two places on Earth are apart.',
   startemp: 'At 12,100 K the star looks blue-white, and at the Sun’s size it would give out 0.058 times the Sun’s light.',
 }[kind];
 const months = 'JFMAMJJASOND'.split('');
@@ -219,7 +219,7 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
         <svg class="ti-pair" viewBox="0 0 360 204">
           <defs><radialGradient id="ti-glass" cx="36%" cy="32%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".85" /><stop offset=".28" stop-color="#fff" stop-opacity=".12" /><stop offset="1" stop-color="#5a2200" stop-opacity=".55" /></radialGradient></defs>
           <circle class="ti-bigsun" cx="94" cy="94" r="90" />
-          <g data-kind="football" class="ti-ball-football"><path d="M94 70l23 17-9 27h-28l-9-27zM72 6l22 15 22-15a90 90 0 0 0-44 0zM180 68l-24 9-3 27 27 13a90 90 0 0 0 0-49zM132 171l-6-26-27-8-13 46a90 90 0 0 0 46-12zM24 151l24-12 1-28-44-9a90 90 0 0 0 19 49zM14 49l23 18 26-11-6-43A90 90 0 0 0 14 49z" /><path class="ti-seam" d="M94 70V21M117 87l36-10M108 114l18 31M80 114l-31 25M71 87L37 67" /></g>
+          <g data-kind="football" class="ti-ball-football"><path d="M94.0 70.0L116.8 86.6L108.1 113.4L79.9 113.4L71.2 86.6zM94.0 38.0L73.5 27.1L67.7 7.9A90 90 0 0 1 120.3 7.9L114.5 27.1zM147.3 76.7L151.3 53.8L167.7 42.4A90 90 0 0 1 184.0 92.4L164.0 92.8zM126.9 139.3L149.9 136.1L165.9 148.2A90 90 0 0 1 123.3 179.1L116.8 160.2zM61.1 139.3L71.2 160.2L64.7 179.1A90 90 0 0 1 22.1 148.2L38.1 136.1zM40.7 76.7L24.0 92.8L4.0 92.4A90 90 0 0 1 20.3 42.4L36.7 53.8z" /><path class="ti-seam" d="M94.0 70.0L94.0 38.0M114.5 27.1L151.3 53.8M135.1 37.4L146.9 21.2M116.8 86.6L147.3 76.7M164.0 92.8L149.9 136.1M160.6 115.6L179.6 121.8M108.1 113.4L126.9 139.3M116.8 160.2L71.2 160.2M94.0 164.0L94.0 184.0M79.9 113.4L61.1 139.3M38.1 136.1L24.0 92.8M27.4 115.6L8.4 121.8M71.2 86.6L40.7 76.7M36.7 53.8L73.5 27.1M52.9 37.4L41.1 21.2" /></g>
           <g data-kind="tennis" class="ti-ball-tennis" style="display:none"><path d="M30 30C82 58 82 130 30 158M158 30C106 58 106 130 158 158" /></g>
           <g data-kind="marble" class="ti-ball-marble" style="display:none"><path class="ti-swirl" d="M22 128C70 140 72 70 100 58s56 6 68-22c-14 52-44 36-62 62s-22 62-84 30z" /><circle cx="94" cy="94" r="90" fill="url(#ti-glass)" /></g>
           <g data-kind="door" class="ti-ball-door" style="display:none"><path d="M208 184V4h78v180M220 18h54v66h-54zM220 100h54v68h-54zM272 93h6" /></g>
