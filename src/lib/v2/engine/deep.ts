@@ -864,7 +864,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     if (tripTo) {
       // on a trip the worlds bunch and part all the time, and names that hop about are worse than none
       const to = list.find((it) => it.e.go === tripTo);
-      const at = view.tripAt ? project(view.tripAt) : null;
+      const at = view.tripAt ? project(view.tripAt, view) : null;
       if (to) {
         // once the name has a side it stays on it
         const sides = SLOTS.map((_, i) => i).filter((i) => tripSlot < 0 || (SLOTS[i][0] < 0) === (SLOTS[tripSlot][0] < 0));
