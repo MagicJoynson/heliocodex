@@ -1,7 +1,4 @@
 /* /explore/list: the 3D journey as a page. One line of scale runs down it, a step for each power out. */
-@import '@fontsource/spectral/300.css';
-@import '@fontsource/spectral/400.css';
-@import '@fontsource/ibm-plex-mono/400.css';
 body:has(.journey) { background: #0b0b0c; }
 .journey { max-width: var(--page); margin: 0 auto; padding: clamp(32px, 5vw, 64px) var(--gutter); font-family: 'Spectral', 'Spectral Fallback', Georgia, serif; color: #ece7dc; }
 .journey a { color: #ece7dc; text-decoration-color: rgba(233,196,138,.55); text-underline-offset: .18em; }
