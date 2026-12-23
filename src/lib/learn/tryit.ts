@@ -207,3 +207,12 @@ export function likeOnEarth(km: number): string {
   const [city, d] = [...FROM_LONDON].reverse().find(([, d]) => km >= d * 0.92) ?? FROM_LONDON[0];
   return `${km < d * 0.92 ? 'not quite as far as' : km <= d * 1.08 ? 'about as far as' : 'further than'} London to ${city}`;
 }
+
+// ---- falling in: how hard the feet are pulled compared with the head, for a person 2 m long pointing at the hole
+const G_SI = 6.674_30e-11, C_SI = 299_792_458, SUN_KG = 1.988_4e30, WEIGHT = 9.806_65;
+/** The radius of the edge of a black hole of `suns` solar masses, in kilometres. */
+export const edgeKm = (suns: number): number => (2 * G_SI * suns * SUN_KG) / C_SI ** 2 / 1000;
+/** The difference in pull, in times the person's own weight, at `radii` edge radii from the centre: 2GM·L/r³. */
+export const stretchAt = (suns: number, radii = 1): number => (2 * G_SI * suns * SUN_KG * 2) / (edgeKm(suns) * 1000 * radii) ** 3 / WEIGHT;
+/** Where the difference reaches `limit`, in edge radii. */
+export const breaksAt = (suns: number, limit = 100): number => Math.cbrt(stretchAt(suns) / limit);

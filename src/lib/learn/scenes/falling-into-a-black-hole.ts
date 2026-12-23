@@ -110,5 +110,5 @@ const flyby: Scene = {
   },
 };
 
-export const steps: Step[] = [ours, approach, fall, clocks, stretch, flyby, NONE];
+export const steps: Step[] = [ours, approach, fall, clocks, NONE, flyby, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */

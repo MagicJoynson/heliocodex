@@ -1,6 +1,6 @@
 // Two more controls: a galaxy sliding behind a lens, and the Moon moved nearer or further to change the tides.
 import { type Parts, type Control, whileSeen } from './tryit-more';
-import { lensed, lensLight, tidePull, SUN_TIDE, MOON_KM, LENS_SOURCE, IN_SUNS, farText, likeOnEarth, NEPTUNES_TO_STAR } from './tryit';
+import { lensed, lensLight, tidePull, SUN_TIDE, MOON_KM, LENS_SOURCE, IN_SUNS, farText, likeOnEarth, NEPTUNES_TO_STAR, edgeKm, stretchAt, breaksAt } from './tryit';
 import { show } from './calc';
 
 const find = <T extends Element>(host: Element, what: string) => host.querySelector<T>(what)!;
@@ -164,3 +164,30 @@ export function model({ host, slider, value, presets, press, told }: Parts): Con
   for (const b of presets) b.addEventListener('click', () => { slider.value = b.dataset.v!; draw(); });
   return { draw };
 }
+
+export function hole({ host, slider, value, presets, press, told }: Parts): Control {
+  const body = find<SVGGElement>(host, '[data-faller]'), where = find<HTMLElement>(host, '[data-where]');
+  const draw = () => {
+    const like = presets.find((b) => Math.abs(Number(b.dataset.v) - Number(slider.value)) < 0.006);
+    const suns = like ? Number(like.dataset.m) : Number((10 ** Number(slider.value)).toPrecision(2));
+    const mass = suns >= 1e9 ? `${Number((suns / 1e9).toPrecision(2))}\u00a0billion Suns` : suns >= 1e6 ? `${Number((suns / 1e6).toPrecision(2))}\u00a0million Suns` : `${suns.toLocaleString('en-GB')}\u00a0Suns`;
+    value.textContent = mass;
+    const atEdge = stretchAt(suns), torn = atEdge >= 100, out = torn ? breaksAt(suns) : 1;
+    // the ruler runs from the edge to a thousand edge radii, ten times further at each step
+    const x = 96 + (Math.min(3, Math.log10(out)) / 3) * 244;
+    // the drawing stretches with the pull, on a gentle scale, so that both ends of the slider can be seen
+    const long = 1 + Math.max(0, Math.min(1.6, (Math.log10(atEdge) + 1) / 3));
+    body.setAttribute('transform', `translate(${x + 2} 80) scale(${torn ? 1 : long} ${torn ? 1 : 1 / Math.sqrt(long)})`);
+    body.classList.toggle('ti-torn', torn);
+    where.textContent = torn ? `Torn apart here, ${farKm(out * edgeKm(suns))} from the centre` : 'At the edge, in one piece';
+    const wide = farKm(2 * edgeKm(suns));
+    const times = atEdge >= 1 ? `${Number(atEdge.toPrecision(2)).toLocaleString('en-GB')} times your own weight` : atEdge >= 0.01 ? `${Number((atEdge * 100).toPrecision(2))}% of your own weight` : 'less than a hundredth of your own weight';
+    told(torn ? `The edge of this black hole is ${wide} across. You would be torn apart ${farKm(out * edgeKm(suns))} from its centre, before you reached it.`
+      : atEdge >= 1 ? `The edge is ${wide} across. You would reach it stretched hard: your feet pulled more than your head by ${times}.`
+      : `The edge is ${wide} across. As you cross it your feet are pulled more than your head by ${times}. You would pass in without feeling it.`);
+    press((b) => b === like);
+  };
+  for (const b of presets) b.addEventListener('click', () => { slider.value = b.dataset.v!; draw(); });
+  return { draw };
+}
+const farKm = (km: number) => (km >= 1e9 ? `${Number((km / 1e9).toPrecision(2))}\u00a0billion km` : km >= 1e6 ? `${Number((km / 1e6).toPrecision(2))}\u00a0million km` : `${Number(km.toPrecision(2)).toLocaleString('en-GB')}\u00a0km`);

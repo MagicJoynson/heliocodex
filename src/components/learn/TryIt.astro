@@ -5,7 +5,7 @@
 import { SIX, CIRCLE, EARTH_R, CANNON_UP, R0, HYDROGEN } from '../../lib/learn/tryit';
 import { NEPTUNES_TO_STAR, IN_SUNS } from '../../lib/learn/tryit';
 
-interface Props { kind: 'tilt' | 'cannon' | 'startemp' | 'phases' | 'kepler' | 'transit' | 'zone' | 'doppler' | 'lens' | 'tides' | 'model' }
+interface Props { kind: 'tilt' | 'cannon' | 'startemp' | 'phases' | 'kepler' | 'transit' | 'zone' | 'doppler' | 'lens' | 'tides' | 'model' | 'hole' }
 const { kind } = Astro.props;
 const head = {
   tilt: ['Tilt the Earth', 'Lean the Earth more or less, choose a place, and see what happens to the length of its days.'],
@@ -18,6 +18,7 @@ const head = {
   lens: ['Bend the light', 'Slide a far galaxy along behind a nearer one, and watch what the nearer one’s gravity makes of it.'],
   tides: ['Move the Moon nearer', 'Bring the Moon closer or take it further away, and watch the two bulges of the sea. It shows the Moon’s part only: the Sun raises tides too.'],
   model: ['Choose your Sun', 'Shrink the Sun to something you can picture, with everything else shrunk to match, and see how far away it all lands.'],
+  hole: ['Pick your black hole', 'Fall in feet first. Change the black hole’s mass and see whether you reach its edge in one piece.'],
   startemp: ['Heat a star', 'Keep a star the size of the Sun and change only how hot its surface is.'],
 }[kind];
 // name, latitude, and the longitude the globe turns to
@@ -37,6 +38,7 @@ const longest = {
   lens: ['Well to one side: one copy sits near where the galaxy really is, and a very faint one hides close to the middle. Altogether 1.2 times as much light reaches you as with nothing in the way.', 'A little off: you see two copies, a brighter one on the same side as the galaxy behind, and a fainter one opposite. Altogether 2.7 times as much light reaches you as with nothing in the way.'],
   tides: 'At 1.30 times today’s distance the Moon’s stretching of the Earth is 46% of what it is now, less than the Sun’s. The Sun would now raise the bigger tide.',
   model: 'With the Sun as a ball as tall as a front door, the Earth is a bead 18\u00a0mm wide, 215\u00a0m away, and Neptune is 6.46\u00a0km off. The nearest star is 57,700\u00a0km away, further than any two places on Earth are apart.',
+  hole: 'The edge is 59,000 million km across. As you cross it your feet are pulled more than your head by less than a hundredth of your own weight. You would pass in without feeling it.',
   startemp: 'At 12,100 K the star looks blue-white, and at the Sun’s size it would give out 0.058 times the Sun’s light.',
 }[kind];
 const months = 'JFMAMJJASOND'.split('');
@@ -234,6 +236,18 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
         <p class="ti-axis">The Sun is at the left end. This line is to scale.</p>
       </div>
     )}
+    {kind === 'hole' && (
+      <div class="ti-view ti-hole" aria-hidden="true">
+        <svg viewBox="0 0 360 160">
+          <circle class="ti-pit" cx="16" cy="80" r="78" />
+          <path class="ti-to" d="M96 80H340" />
+          <path class="ti-to" d="M96 72v16M177 76v8M259 76v8M340 76v8" />
+          <g data-faller class="ti-faller"><g class="ti-whole"><circle cx="30" cy="0" r="6" /><path d="M24 0H10M10 0L0 -5M10 0L0 5M20 0L14 -9M20 0L14 9" /></g><g class="ti-bits"><circle cx="36" cy="-6" r="6" /><path d="M24 4H15M8 -5L1 -9M10 6L2 8M24 -10l-5 -6" /></g></g>
+        </svg>
+        <p class="ti-ends"><span>The black hole</span><span data-where></span></p>
+        <p class="ti-axis">Along the line: distance from the centre, ten times further at each long step. The hole is drawn the same size for every mass.</p>
+      </div>
+    )}
     {kind === 'startemp' && (
       <>
         <div class="ti-view ti-star">
@@ -368,6 +382,16 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
         </label>
       </>
     )}
+    {kind === 'hole' && (
+      <>
+        <div class="works-presets" role="group" aria-label="Real and typical black holes">
+          {([[10, 'A dead star, 10 Suns'], [4.3e6, 'Our galaxy’s centre'], [6.5e9, 'M87']] as const).map(([m, label]) => <button type="button" data-v={Math.log10(m).toFixed(2)} data-m={m} aria-pressed={m === 10 ? 'true' : 'false'}>{label}</button>)}
+        </div>
+        <label class="ti-slide">Mass of the black hole <output data-value></output>
+          <input type="range" min="0.7" max="10" step="0.01" value="1" />
+        </label>
+      </>
+    )}
     <div class="ti-saybox">{[longest].flat().map((text) => <p class="ti-say" aria-hidden="true">{text}</p>)}<p class="ti-say" role="status" data-say></p></div>
     <p class="ti-reset"><button type="button" data-reset>Reset</button></p>
       </div>
@@ -390,6 +414,7 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
       {kind === 'lens' && 'Worked from Einstein’s bending of light for a lens whose mass sits at one point. The distance off the line is counted in the radius of the ring. Real galaxies and clusters spread their mass out, so they can make four copies, as in the Einstein Cross, or long arcs. The galaxies here are drawn.'}
       {kind === 'tides' && 'This shows the Moon’s part of the tide only. The stretching that raises it, the difference between the pull on one side of the Earth and the other, falls off as the cube of the distance. The bulges are drawn hugely too tall, and sizes and distances are not to scale. The Sun’s own tide and the Moon’s faster month when nearer are left out, and real coasts change the height and timing a great deal. Earth map: Solar System Scope, CC BY 4.0, from NASA imagery.'}
       {kind === 'model' && 'One scale for sizes and distances: the Sun 1.39 million km wide, the Earth 149.6 million km from it, Neptune 30 times further, and Proxima Centauri 4.25 light years away. Places are compared in a straight line from London, and rounded.'}
+      {kind === 'hole' && 'For a person two metres long falling feet first towards a black hole that does not spin. Torn apart here means a pull on the feet 100 times their own weight stronger than on the head: where a body gives way is not exactly known, so the point is rough. The drawing is not to scale.'}
       {kind === 'startemp' && 'A star of the Sun’s size gives out light as the fourth power of its surface temperature (the Stefan-Boltzmann law), all kinds of light counted, not only what the eye sees. Real stars are not all this size: Betelgeuse and Rigel are far bigger, Proxima far smaller.'}
     </p>
   </div>
@@ -401,7 +426,7 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
   import { moon, kepler, nearFar, farHalf, type MoonCase } from '../../lib/learn/tryit';
   import { show } from '../../lib/learn/calc';
   import { transit, habitable, shift, whileSeen } from '../../lib/learn/tryit-more';
-  import { lens, tides, model } from '../../lib/learn/tryit-space';
+  import { lens, tides, model, hole } from '../../lib/learn/tryit-space';
   import { tint } from '../../lib/sky/star';
 
   // the Earth map is asked for only when the control is nearly in view
@@ -593,8 +618,8 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
       addEventListener('resize', () => draw());
       // a preset starts the body on its way in to the Sun
       for (const b of buttons) b.addEventListener('click', () => { slider.value = b.dataset.e!; from = performance.now() / 1000 - 0.86 * (10 + 16 * Number(b.dataset.e)); draw(); });
-    } else if (kind === 'transit' || kind === 'zone' || kind === 'doppler' || kind === 'lens' || kind === 'tides' || kind === 'model') {
-      const make = { transit, zone: habitable, doppler: shift, lens, tides, model }[kind];
+    } else if (kind === 'transit' || kind === 'zone' || kind === 'doppler' || kind === 'lens' || kind === 'tides' || kind === 'model' || kind === 'hole') {
+      const make = { transit, zone: habitable, doppler: shift, lens, tides, model, hole }[kind];
       if (kind === 'tides') {
         const image = host.querySelector<SVGImageElement>('[data-earth]')!;
         near(host, () => loadMap().then((m) => image.setAttribute('href', fromAbove(m, 320)), () => {}));
@@ -740,6 +765,13 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
   .ti-first { color: #ffc46b; }
   .ti-last { color: #ff6a48; }
   .ti-first span, .ti-last span { color: inherit; }
+  .ti-hole svg { display: block; width: 100%; height: auto; overflow: hidden; }
+  .ti-pit { fill: #000; stroke: #ffb347; stroke-width: 2px; }
+  .ti-to { fill: none; stroke: var(--ink-faint); stroke-width: 1px; }
+  .ti-faller { stroke: #ece7dc; stroke-width: 3px; fill: #ece7dc; stroke-linecap: round; }
+  .ti-faller path { fill: none; }
+  .ti-faller .ti-bits, .ti-faller.ti-torn .ti-whole { display: none; }
+  .ti-faller.ti-torn .ti-bits { display: inline; }
   .ti-orbit, .ti-plane { fill: none; stroke: var(--rule); stroke-width: 1px; vector-effect: non-scaling-stroke; }
   .ti-plane { stroke-dasharray: 4 4; stroke: var(--ink-faint); }
   .ti-ray { fill: none; stroke: #e9c48a; stroke-width: 1px; vector-effect: non-scaling-stroke; }
