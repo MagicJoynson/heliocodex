@@ -846,17 +846,22 @@ import { groups } from '../lib/nav';
         for (const b of allBodies) if (!b.meanRadiusKm) noSize.add(b.id);
         for (const b of allBodies) kinds[b.id] = b.kind === 'moon' ? `Moon of ${nameOf.get(b.parent ?? '') ?? 'a planet'}` : b.kind === 'dwarf' ? 'Dwarf planet' : b.kind === 'asteroid' ? 'Asteroid' : b.kind === 'comet' ? 'Comet' : b.kind === 'planet' ? 'Planet' : b.kind === 'star' ? 'Star' : kinds[b.id] ?? 'Place';
       }).catch(() => {});
-      let catalogue: [string, string, string][] = []; // id, shown name, text searched
+      let catalogue: [string, string, string, string?][] = []; // id, shown name, text searched, catalogue name
       let catalogueAsked = false;
       const loadCatalogue = () => {
         if (catalogueAsked) return; catalogueAsked = true;
         fetch('/data/deep/stars-meta.json').then((r) => r.json()).then((j: { stars: [number, string, string, number, number, string][] }) => {
-          catalogue = j.stars.filter((r) => r[1] || r[2] || r[4]).map((r) => [`star:${r[0]}`, r[1] || r[2] || `HD ${r[4]}`, `${r[1] ?? ''} ${r[2] ?? ''} ${r[4] ? `hd ${r[4]} hd${r[4]}` : ''} ${r[3] ? `hip ${r[3]} hip${r[3]}` : ''}`] as [string, string, string]);
+          // the two bright stars of Alpha Centauri go by the name people type; a pair's Bayer name ("Alpha-1") is found without its number
+          const KNOWN: Record<string, string> = { 'Rigil Kentaurus': 'Alpha Centauri (Rigil Kentaurus)', Toliman: 'Alpha Centauri B (Toliman)' };
+          catalogue = j.stars.filter((r) => r[1] || r[2] || r[4]).map((r) => {
+            const known = r[1] ? KNOWN[r[1]] : undefined, bayer = r[2]?.replace(/-\d+(?= )/, '');
+            return [`star:${r[0]}`, known || r[1] || bayer || `HD ${r[4]}`, `${known ?? ''} ${r[1] ?? ''} ${bayer ?? ''} ${r[2] ?? ''} ${r[4] ? `hd ${r[4]} hd${r[4]}` : ''} ${r[3] ? `hip ${r[3]} hip${r[3]}` : ''}`, known ? undefined : bayer || undefined] as [string, string, string, string?];
+          });
         }).catch((e) => console.error('catalogue failed', e));
       };
-      const all = (): [string, string, string?][] => {
+      const all = (): [string, string, string?, string?][] => {
         const seen = new Set<string>();
-        const out: [string, string, string?][] = [];
+        const out: [string, string, string?, string?][] = [];
         for (const e of [...ALIASES, ...PLACES.flatMap(([, ps]) => ps), ...bodyList, ...(catalogue.length ? [] : stars.map(([i, n]) => [`star:${i}`, n] as [string, string]))]) if (!seen.has(e[0] + e[1]) && world.canFlyTo(e[0])) { seen.add(e[0] + e[1]); out.push(e); }
         return [...out, ...catalogue];
       };
@@ -882,7 +887,8 @@ import { groups } from '../lib/nav';
         list.classList.toggle('searching', !!q);
         results.hidden = !q;
         if (!q) { renderMarks(); return; }
-        const hits = all().filter(([, n, hay]) => norm(hay ?? n).includes(q)).sort((a, b) => Number(!norm(a[1]).startsWith(q)) - Number(!norm(b[1]).startsWith(q))).slice(0, 12);
+        // someone who typed the catalogue name sees it first, with the star's own name after it
+        const hits = all().filter(([, n, hay]) => norm(hay ?? n).includes(q)).map(([id, n, , cat]) => [id, cat && cat !== n && !norm(n).includes(q) && norm(cat).includes(q) ? `${cat} (${n})` : n] as [string, string]).sort((a, b) => Number(!norm(a[1]).startsWith(q)) - Number(!norm(b[1]).startsWith(q))).slice(0, 12);
         for (const [id, n] of hits) {
           const b = document.createElement('button'); b.type = 'button'; b.className = 'goto-hit'; b.setAttribute('role', 'listitem');
           const nm = document.createElement('span'); nm.className = 'rn'; nm.textContent = n;
