@@ -12,7 +12,7 @@ const HOW_FAR: Record<string, string> = {
   neighbourhood: 'a few dozen light years',
   'night-sky': 'a few thousand light years',
   'milky-way': 'about 100,000 light years across',
-  'local-group': 'about 3 million light years across',
+  'local-group': 'Andromeda is about 2.5 million light years away',
   'cosmic-web': 'a few hundred million light years',
   cmb: '46 billion light years, the edge of what we can see',
 };
@@ -25,7 +25,7 @@ const nep = ((Math.max(...au) * 2 * 149597870.7) / 1e9).toFixed(0);
 // Two clusters the 3D view can visit that are not on the list of places.
 const clusters = {
   pleiades: { name: 'The Pleiades', far: 'about 136 parsecs (444 light years), in Taurus', what: 'A young star cluster.', drawn: 'Distance from Melis et al. 2014, Science 345, 1029. The stars shown are the catalogue’s own.' },
-  'orion-nebula': { name: 'The Orion Nebula', far: 'about 388 parsecs (roughly 1,300 light years)', what: 'The nearest big star nursery.', drawn: 'Distance from Kounkel et al. 2017, the GOBELINS survey (arXiv 1609.04041). The stars shown are the catalogue’s own; the glowing gas is not drawn.' },
+  'orion-nebula': { name: 'The Orion Nebula', far: 'about 388 parsecs (roughly 1,300 light years)', what: 'The nearest big star nursery.', drawn: 'Distance from Kounkel et al. 2017, the GOBELINS survey (arXiv 1609.04041). The stars shown are the catalogue’s own; the glowing gas is a Hubble photograph laid flat at the nebula’s distance.' },
 };
 
 // two places share their step's name, so here they are named for what they show
@@ -47,10 +47,10 @@ const steps: Step[] = [
     text: 'Eight planets, each on its own path round the Sun, and far beyond them a shell of comets.',
     records: [['Mercury', '/mercury'], ['Venus', '/venus'], ['Earth', '/earth'], ['Mars', '/mars'], ['Jupiter', '/jupiter'], ['Saturn', '/saturn'], ['Uranus', '/uranus'], ['Neptune', '/neptune'], ['Moons, dwarf planets and small bodies', '/worlds']],
     places: ['solar-system', 'oort-cloud'] },
-  { id: 'nearest-stars', name: 'The nearest stars', width: 'Within about 9 light years', go: 'neighbourhood',
-    text: 'The nearest star beyond the Sun is Proxima Centauri. Its light takes 4.25 years to reach us.',
+  { id: 'nearest-stars', name: 'The nearest stars', width: 'Proxima Centauri is 4.25 light years away', go: 'neighbourhood',
+    text: 'The nearest star beyond the Sun is a small red one, too faint to see by eye.',
     records: [['Proxima Centauri', '/stars/proxima-centauri'], ['All the star records', '/stars']], places: ['neighbourhood'],
-    pic: { src: '/img/learn/proxima-centauri-hubble.jpg', w: 1100, h: 1100, alt: 'A single bright star with four thin spikes of light, among a few faint stars.', what: 'Proxima Centauri, by the Hubble Space Telescope.', credit: 'ESA/Hubble and NASA, CC BY 4.0' } },
+    pic: { src: '/img/learn/proxima-centauri-hubble.jpg', w: 1100, h: 1079, alt: 'A single bright star with four thin spikes of light, among a few faint stars.', what: 'Proxima Centauri, by the Hubble Space Telescope.', credit: 'ESA/Hubble and NASA, CC BY 4.0' } },
   { id: 'milky-way-step', name: 'The Milky Way', width: 'About 100,000 light years across', go: 'milky-way',
     text: 'Every star you can see by eye belongs to this one galaxy.',
     records: [['The Orion Nebula', '/deep-sky/orion-nebula'], ['Deep sky records', '/deep-sky']], places: ['night-sky', 'pleiades', 'orion-nebula', 'milky-way'],
