@@ -143,9 +143,8 @@ body:has(.lesson) { background: #0b0b0c; }
 .level-toc { display: none; }
 .level .prose p[id] { scroll-margin-top: calc(var(--header-h) + 1.5rem); }
 @media (min-width: 1700px) {
-  .level .level-text.with-toc { display: grid; grid-template-columns: var(--measure) minmax(0, 18rem); column-gap: 5rem; }
-  /* a level with its own drawings keeps them beside the words, so the list stands at the far edge */
-  .level .level-text.with-toc.has-figure { grid-template-columns: minmax(0, 1fr) 13rem; column-gap: 3rem; }
+  /* the list always stands at the far edge, so it does not move from one level to the next */
+  .level .level-text.with-toc { display: grid; grid-template-columns: minmax(0, 1fr) 13rem; column-gap: 3rem; }
   .level-toc { display: block; align-self: start; position: sticky; top: calc(var(--header-h) + 1.5rem); max-height: calc(100vh - var(--header-h) - 3rem); overflow-y: auto; }
   .level-toc .label { margin: 0 0 .8rem; }
   .level-toc ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
@@ -160,6 +159,9 @@ body:has(.lesson) { background: #0b0b0c; }
 @media (min-width: 1700px) {
   .level .level-text .prose > figure { float: right; clear: right; width: calc(100% - var(--measure) - 4rem); max-width: none; margin: 0 0 2.2rem; }
   .level .level-text .prose > figure.photo img { max-width: 100%; }
+}
+@media (min-width: 1700px) and (max-width: 1879px) {
+  .level .level-text.with-toc .prose > figure { float: none; width: auto; max-width: var(--measure); }
 }
 .depths-nav { display: flex; flex-wrap: wrap; gap: .4rem 1.8rem; margin: 0 0 clamp(28px, 4vw, 48px); padding: 0; list-style: none; font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; }
 .depths-nav a, .depths-nav span { display: block; padding: .45rem 0; border-bottom: 1px solid var(--rule); text-decoration: none; color: var(--ink-soft); }
