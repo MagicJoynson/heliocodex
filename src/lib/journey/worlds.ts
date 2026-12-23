@@ -276,12 +276,12 @@ export const worlds: Record<string, World> = {
 
   neptune: {
     slug: 'neptune',
-    hazeCss: 'radial-gradient(120% 90% at 50% 100%, #b9d0ff 0%, #4f74c8 45%, #0b1636 100%)',
+    hazeCss: 'radial-gradient(120% 90% at 50% 100%, #cfe6f1 0%, #7fafc6 45%, #142f3c 100%)',
     orbit: {
       look: {
         map: '2k_neptune.jpg', detail: 'bands', grain: 0.22, relief: 0, craters: 0, exposure: 1, saturation: 1.1, stretch: 5,
-        air: [0.42, 0.58, 0.95], airDensity: 0.16, airHeight: 0.006, rim: 0.5, dusk: [0.8, 0.85, 1],
-        skyZenith: [0.01, 0.03, 0.1], skyHorizon: [0.36, 0.55, 0.85], skyTop: 0.005, ambient: 0.02, limbDark: 0.55,
+        air: [0.56, 0.79, 0.92], airDensity: 0.16, airHeight: 0.006, rim: 0.5, dusk: [0.8, 0.85, 1],
+        skyZenith: [0.02, 0.08, 0.15], skyHorizon: [0.52, 0.75, 0.86], skyTop: 0.005, ambient: 0.02, limbDark: 0.55,
         flattening: 0.017,
       },
       radiusKm: 24764, startAltRadii: 3, handoverAlt: 0.002,
@@ -291,7 +291,7 @@ export const worlds: Record<string, World> = {
     },
     buildLower: () => createIceGiant({
       sunDir: sunLocal(29, 0, NEPTUNE_SUN), planetRadiusKm: 24764,
-      deckDark: [0.1, 0.2, 0.55], deckLight: [0.3, 0.46, 0.86], horizon: [0.36, 0.55, 0.85], zenith: [0.01, 0.03, 0.1],
+      deckDark: [0.15, 0.33, 0.45], deckLight: [0.42, 0.68, 0.8], horizon: [0.38, 0.6, 0.72], zenith: [0.02, 0.08, 0.15],
       haze: 1000, cirrus: 1, cirrusHeight: 14, banding: 0.7,
       sunSide: 0.38, pitch: -0.07, heights: [70, 30],
       exposure: 0.9,

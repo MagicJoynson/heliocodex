@@ -1,7 +1,7 @@
 import * as THREE from 'three/webgpu';
-import { uniform, positionLocal, positionWorld, normalWorld, normalView, positionViewDirection, pow, texture, uv, min, mix, vec2, vec3, vec4, float, dot, length, smoothstep, select } from 'three/tsl';
+import { uniform, positionLocal, positionWorld, normalWorld, normalView, positionViewDirection, pow, cameraPosition, texture, uv, min, mix, vec2, vec3, vec4, float, dot, length, smoothstep, select } from 'three/tsl';
 import { createSky, GLINT, FAR as SKY_FAR } from './sky';
-import { createGasClouds, isGas, GAS_FLOOR } from './gas-clouds';
+import { createGasClouds, isGas, trueColour, gasNear, GAS, HAZE, GAS_NOTE } from './gas-clouds';
 import { createDeep, PC, radecToEngine, GAL_CENTRE, GAL_X, GAL_Z, SUPERGAL_POLE, pcFromLy, CMB_PC } from './deep';
 import { createTerrain } from './terrain';
 import { loadDemSpec } from './dem';
@@ -153,9 +153,12 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   const globeGeo = new THREE.SphereGeometry(1, 96, 48);
   const loader = new THREE.TextureLoader();
   const globes = new Map<string, THREE.Group>();
+  // POLES gives Uranus the end of its axis that its moons are measured from; its map and its turning are measured from the
+  // other end, the one the IAU calls north
+  const GLOBE_POLES: typeof POLES = { ...POLES, uranus: { raDeg: 257.311, decDeg: -15.175 } };
   /** the spin pole (IAU) in the engine frame, so each globe and its rings lean the right way */
   const poleOf = (id: string) => {
-    const P = POLES[id];
+    const P = GLOBE_POLES[id];
     if (!P) return new THREE.Vector3(0, 1, 0);
     const ra = THREE.MathUtils.degToRad(P.raDeg), dec = THREE.MathUtils.degToRad(P.decDeg), e = THREE.MathUtils.degToRad(23.4392911);
     const x = Math.cos(dec) * Math.cos(ra), y = Math.cos(dec) * Math.sin(ra), z = Math.sin(dec);
@@ -164,7 +167,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   };
   /** where the equator crosses the Earth's equator (the IAU node), in the engine frame: longitudes are counted from here */
   const nodeOf = (id: string) => {
-    const P = POLES[id];
+    const P = GLOBE_POLES[id];
     if (!P) return new THREE.Vector3(1, 0, 0);
     const ra = THREE.MathUtils.degToRad(P.raDeg), e = THREE.MathUtils.degToRad(23.4392911);
     const x = -Math.sin(ra), y = Math.cos(ra), z = 0;
@@ -222,7 +225,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       const mu0 = dot(normalWorld as any, sun);
       const mu = (normalView as any).dot(positionViewDirection as any).max(0);
       const tw = id === 'mars' ? 0.02 : AIRY.has(id) ? 0.045 : 0.004;
-      const lambert = mu0.add(tw).div(1 + tw).max(0);
+      // Venus's deep bright cloud scatters light on and on, so its day side stays bright much nearer to the night than bare ground does
+      const plain = mu0.add(tw).div(1 + tw).max(0), lambert = id === 'venus' ? pow(plain, 0.4) : plain;
       const m0 = mu0.max(0);
       const seeliger = m0.mul(2).div(m0.add(mu).add(0.001)).min(1.15);
       let lit: any = AIRY.has(id) ? lambert : mix(lambert, seeliger.mul(smoothstep(0, 0.02, mu0)), id === 'mars' ? 0.25 : 0.5);
@@ -238,13 +242,13 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
         lit = lit.mul(select(along.greaterThan(0).and(c.w.greaterThan(0)), light, float(1)));
       }
       if (extra) lit = lit.mul(extra as any);
-      const base: any = map ? (texture(map) as any).rgb : vec3(0.54, 0.52, 0.5);
+      const base: any = map ? trueColour(id, (texture(map) as any).rgb) : vec3(0.54, 0.52, 0.5);
       mat.colorNode = vec4(base.mul(lit.mul(0.9).add(0.004)).mul(dim), 1);
       mat.needsUpdate = true;
       if (close && isGas(id)) {
-        // a haze that thickens towards the horizon: warm and deep over Saturn, thinner and paler over Jupiter
-        const haze = id === 'saturn' ? vec3(0.72, 0.58, 0.34) : vec3(0.46, 0.45, 0.45);
-        const thick = pow(float(1).sub(mu), id === 'saturn' ? 3 : 5).mul(id === 'saturn' ? 0.88 : 0.55);
+        const H = HAZE[id];
+        const haze = vec3(...H.tone);
+        const thick = pow(float(1).sub(mu), H.gather).mul(H.most);
         const col = mix(gasClouds(id, base, simNear), haze, thick.mul(simNear)).mul(lit.mul(0.9).add(0.004));
         close.colorNode = vec4(col.mul(dim), 1);
         close.needsUpdate = true;
@@ -358,12 +362,12 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   // the colours and depths are a look, not a measurement.
   // colour, depth of the glow as a share of the radius, and strength (the gas giants have no sharp edge to glow from)
   const ATMO: Record<string, [number, number, number, number, number]> = {
-    venus: [1.0, 0.82, 0.5, 0.03, 0.8], earth: [0.32, 0.58, 1.0, 0.04, 0.9], mars: [0.95, 0.62, 0.45, 0.03, 0.55],
+    venus: [1.0, 0.93, 0.76, 0.03, 0.8], earth: [0.32, 0.58, 1.0, 0.04, 0.9], mars: [0.95, 0.62, 0.45, 0.03, 0.55],
     // Jupiter and Saturn have none: they are flattened at the poles, so a round shell reads as a fringe, and the
     // honest haze at their edge is too thin to draw
-    uranus: [0.55, 0.88, 0.95, 0.03, 0.6], neptune: [0.38, 0.52, 1.0, 0.03, 0.6],
+    uranus: [0.55, 0.88, 0.95, 0.03, 0.6], neptune: [0.52, 0.8, 0.95, 0.03, 0.6],
   };
-  const shells = new Map<string, { mesh: THREE.Mesh; h: number; sun: { value: THREE.Vector3 } }>();
+  const shells = new Map<string, { mesh: THREE.Mesh; h: number; sun: { value: THREE.Vector3 }; show: { value: number } }>();
   for (const [id, [r, g, b, h, gain]] of Object.entries(ATMO)) {
     const s = 1 + h;
     const sunDirU = uniform(new THREE.Vector3(0, 1, 0)) as any;
@@ -374,25 +378,33 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     const lit = smoothstep(-0.28, 0.75, (positionLocal as any).normalize().dot(sunDirU));
     const k = pow(t, 1.8).mul(lit.mul(gain).add(0.002));
     const mat = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, side: THREE.BackSide, blending: THREE.AdditiveBlending });
-    mat.colorNode = vec4(vec3(r, g, b).mul(k), 1);
+    // (gives way, close in, to the haze that meets the cloud tops without a step)
+    const show = uniform(1) as any;
+    mat.colorNode = vec4(vec3(r, g, b).mul(k).mul(show), 1);
     const mesh = new THREE.Mesh(globeGeo, mat);
     mesh.frustumCulled = false; mesh.visible = false; mesh.renderOrder = 2;
     local.add(mesh);
-    shells.set(id, { mesh, h, sun: sunDirU });
+    shells.set(id, { mesh, h, sun: sunDirU, show });
   }
 
   // ---- close over a gas giant: a soft band of haze standing just above the edge, simulated like the clouds under it
   const hazes = new Map<string, THREE.Mesh>();
-  for (const id of ['saturn', 'jupiter']) {
+  for (const id of Object.keys(GAS)) {
     const ball = globes.get(id)?.children[0] as THREE.Mesh | undefined, L = lits.get(id);
     if (!ball || !L) continue;
-    const s = id === 'saturn' ? 1.006 : 1.004;
+    const s = id === 'saturn' ? 1.006 : id === 'venus' ? 1.012 : id === 'jupiter' ? 1.004 : 1.008;
+    const ringless = id !== 'saturn' && id !== 'jupiter';
     const t = (normalView as any).dot(positionViewDirection as any).abs().div(Math.sqrt(1 - 1 / (s * s))).clamp(0, 1);
     // a little past the day's edge, as twilight is, so a thin lit rim shows someone on the night side which way day lies
     const day = smoothstep(-0.22, 0.45, (positionWorld as any).sub(L.centre).normalize().dot(L.sun));
-    const tone = id === 'saturn' ? vec3(0.62, 0.5, 0.3) : vec3(0.42, 0.45, 0.52);
+    const tone = ringless ? vec3(...HAZE[id as keyof typeof HAZE].tone) : id === 'saturn' ? vec3(0.62, 0.5, 0.3) : vec3(0.42, 0.45, 0.52);
     const mat = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, side: THREE.BackSide, blending: THREE.AdditiveBlending });
-    mat.colorNode = vec4(tone.mul(pow(t, 2.2).mul(day).mul(simNear).mul(0.7)), 1);
+    // over the paler three it starts at the very brightness the cloud tops have at the edge, so no line shows between them
+    // (lit as the cloud top the line of sight skims past, not as the far wall of the shell it lands on)
+    const P = (positionWorld as any).sub(L.centre), D = (positionWorld as any).sub(cameraPosition).normalize();
+    const plain = P.sub(D.mul(P.dot(D))).normalize().dot(L.sun).add(0.045).div(1.045).max(0), lambert = id === 'venus' ? pow(plain, 0.4) : plain;
+    const bright = ringless ? pow(t, 2).mul(lambert).mul(0.9) : pow(t, 2.2).mul(day).mul(0.7);
+    mat.colorNode = vec4(tone.mul(bright.mul(simNear)), 1);
     const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 512, 256), mat);
     mesh.scale.setScalar(s); mesh.frustumCulled = false; mesh.visible = false; mesh.renderOrder = 2;
     ball.add(mesh);
@@ -519,11 +531,12 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   const toSun = norm(sub(sunPos, bodyPos));
   const side = norm(cross(toSun, north));
   const enterDir = norm(add(add(scale(toSun, 0.7), scale(side, 0.55)), scale(north, 0.62)));
-  /** a gas giant is circled no lower than 3,000 km; low over Saturn the view turns towards the equator, where the rings are */
+  /** a world of cloud is circled no lower than its floor; low over Saturn the view turns towards the equator, where the rings are */
   const gasFocus = (id: string): Partial<Focus> => {
     if (!isGas(id)) return {};
-    if (id !== 'saturn') return { floor: GAS_FLOOR };
-    return { floor: GAS_FLOOR, pole: () => { const v = new THREE.Vector3(0, 1, 0).applyQuaternion(globes.get('saturn')!.getWorldQuaternion(new THREE.Quaternion())); return [v.x, v.y, v.z]; } };
+    const { floor } = GAS[id];
+    if (id !== 'saturn') return { floor };
+    return { floor, pole: () => { const v = new THREE.Vector3(0, 1, 0).applyQuaternion(globes.get('saturn')!.getWorldQuaternion(new THREE.Quaternion())); return [v.x, v.y, v.z]; } };
   };
   const focusOf = (id: string): Focus => id === bodySlug
     ? { centre: () => bodyPos, radius: terrain.radius, ground: (d) => terrain.groundAt(d) }
@@ -775,7 +788,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     };
     const f = flight.step(dt, wall, onTerrain
       ? { centre: bodyPos, radius: terrain.radius, ground: (d) => terrain.groundAt(d), ahead }
-      : { centre: posOf(nearId), radius: radOf(nearId), ground: ellipsoidOf(nearId) ? (u) => surfaceAlong(nearId, u, radOf(nearId)) - radOf(nearId) : () => 0, ...(isGas(nearId) ? { floor: GAS_FLOOR } : {}), ahead });
+      : { centre: posOf(nearId), radius: radOf(nearId), ground: ellipsoidOf(nearId) ? (u) => surfaceAlong(nearId, u, radOf(nearId)) - radOf(nearId) : () => 0, ...(isGas(nearId) ? { floor: GAS[nearId].floor } : {}), ahead });
     lastSpeed = f.speed; lastCoasting = !!f.coasting;
     // a cruise has ended (even one so short it started and finished within this frame)
     nearest(flight.pos); // for next frame
@@ -874,12 +887,13 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
           L.centre.value.set(r[0], r[1], r[2]);
           L.sunTan.value = 695_700_000 / dS;
           if (isGas(p) && L.close) {
-            // detail starts to show 150,000 km up and is all there by 8,000 km
-            const h = len(sub(posOf(p), cam)) - radOf(p), v = 1 - THREE.MathUtils.smoothstep(Math.log(Math.max(h, 1)), Math.log(8e6), Math.log(1.5e8));
+            const v = gasNear(p, len(sub(posOf(p), cam)) - radOf(p));
             const ball = globes.get(p)?.children[0] as THREE.Mesh | undefined;
             if (ball) ball.material = v > 0 ? L.close : L.mat;
             const haze = hazes.get(p);
             if (haze) haze.visible = v > 0;
+            const glow = shells.get(p);
+            if (glow && p !== 'jupiter' && p !== 'saturn') glow.show.value = 1 - v;
             if (v > 0) { simNear.value = v; simOn = p; } else if (simOn === p) { simNear.value = 0; simOn = ''; }
           }
           const cs = shadowCasters(p), real = k < 1.02;
@@ -1002,7 +1016,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       dist: above, of: around?.name, solid: held.radius > 0,
       far: f.mode === 'cruise' ? !!placeAt(len(cam), nearId) : !!farNow,
       illustrative,
-      note: (simulated ? 'Simulated cloud detail and haze. Only the broad colours here come from real pictures' : undefined) ?? (illustrative ? 'Illustrative terrain. The hills and craters here are generated to make the view feel real; they are not the measured surface of Mars' : undefined) ?? (farNow && f.mode !== 'cruise' ? PLACE_NOTES[farNow.id] : undefined) ?? (() => { const y = new Date(system.timeMs).getUTCFullYear(); return y < 1800 || y > 2050 ? `Planet and moon positions are approximate in ${y}` : y < 2000 || y > 2040 ? `Moon positions are approximate in ${y}` : undefined; })() ?? (onTerrain && terrain.source.resolution ? `Detail finer than ${fmtRes(terrain.source.resolution)} is generated, not measured` : onTerrain && !terrain.source.resolution && dBody - terrain.radius <= GENERATED_FROM ? 'This ground is generated, not measured' : undefined),
+      note: (simulated && isGas(simOn) ? GAS_NOTE[simOn] : undefined) ?? (illustrative ? 'Illustrative terrain. The hills and craters here are generated to make the view feel real; they are not the measured surface of Mars' : undefined) ?? (farNow && f.mode !== 'cruise' ? PLACE_NOTES[farNow.id] : undefined) ?? (() => { const y = new Date(system.timeMs).getUTCFullYear(); return y < 1800 || y > 2050 ? `Planet and moon positions are approximate in ${y}` : y < 2000 || y > 2040 ? `Moon positions are approximate in ${y}` : undefined; })() ?? (onTerrain && terrain.source.resolution ? `Detail finer than ${fmtRes(terrain.source.resolution)} is generated, not measured` : onTerrain && !terrain.source.resolution && dBody - terrain.radius <= GENERATED_FROM ? 'This ground is generated, not measured' : undefined),
       tech: `${backend} · ${depthMode} · ${stats.tiles} tiles (${stats.live} kept, ${stats.queued} coming, ${stats.built} built, ${stats.inflight} out) · level ${stats.deepest} · ${fpsShown} fps · ${ratio.toFixed(2)}x`,
     });
   }

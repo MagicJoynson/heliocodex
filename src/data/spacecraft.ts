@@ -91,7 +91,7 @@ export const CRAFT: Craft[] = [
     picture: {
       src: '/img/learn/neptune-voyager-2.jpg', width: 1100, height: 1098,
       alt: 'The deep blue globe of Neptune with a dark oval storm and thin white clouds.',
-      caption: '<b>A photograph, in made-up colours.</b> Neptune from Voyager 2 in August 1989, the only spacecraft to have been there. NASA made the picture from images taken through green and orange filters, so the colours are not exactly what the eye would see. Credit: NASA/JPL.',
+      caption: '<b>A photograph, in made-up colours.</b> Neptune from Voyager 2 in August 1989, the only spacecraft to have been there. NASA made the picture from images taken through green and orange filters, and the blue is stronger than the eye would see. Credit: NASA/JPL.',
     },
     chapters: [
       { title: 'What it was built to do', paras: [

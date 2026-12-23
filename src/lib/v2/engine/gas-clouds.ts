@@ -5,13 +5,62 @@
  * to plain grey, so detail appears as you come closer and nothing pops in.
  */
 import * as THREE from 'three/webgpu';
-import { positionLocal, texture, vec2, vec3, float, mix, fract, floor, sin, cos, dot, length, atan, select, fwidth, smoothstep } from 'three/tsl';
+import { positionLocal, texture, vec2, vec3, float, mix, fract, floor, sin, cos, dot, length, atan, select, fwidth, smoothstep, pow } from 'three/tsl';
 
-export const GAS = { saturn: 58_232, jupiter: 69_911 } as const; // mean radius, thousands of metres
+/** mean radius and the lowest you circle it, metres above the drawn cloud tops */
+export const GAS = {
+  saturn: { radius: 58_232_000, floor: 3_000_000 },
+  jupiter: { radius: 69_911_000, floor: 3_000_000 },
+  uranus: { radius: 25_362_000, floor: 3_000_000 },
+  neptune: { radius: 24_622_000, floor: 3_000_000 },
+  // Venus is drawn at the size of the ground, under some 70 km of cloud, and is a small world: you come much lower
+  venus: { radius: 6_051_800, floor: 400_000 },
+} as const;
 export type Gas = keyof typeof GAS;
-export const isGas = (id: string): id is Gas => id === 'saturn' || id === 'jupiter';
-/** the lowest you circle a gas giant, metres above the cloud tops: about as close as Cassini and Juno came */
-export const GAS_FLOOR = 3_000_000;
+export const isGas = (id: string): id is Gas => Object.hasOwn(GAS, id);
+
+/** how far the simulated detail has come in, 0 to 1, at a height above the clouds: from about two radii up to an eighth of one */
+export function gasNear(id: Gas, height: number) {
+  // (the three without rings begin only once you zoom in from where you arrive, so a phone does not pay for them at once)
+  const R = GAS[id].radius, from = id === 'saturn' || id === 'jupiter' ? 2.4 : 1.8;
+  return 1 - THREE.MathUtils.smoothstep(Math.log(Math.max(height, 1)), Math.log(R * 0.125), Math.log(R * from));
+}
+
+/** the haze that thickens towards the horizon: its colour, how sharply it gathers there and how much of it there is */
+export const HAZE: Record<Gas, { tone: [number, number, number]; gather: number; most: number }> = {
+  // warm and deep over Saturn, thinner and paler over Jupiter
+  saturn: { tone: [0.72, 0.58, 0.34], gather: 3, most: 0.88 },
+  jupiter: { tone: [0.46, 0.45, 0.45], gather: 5, most: 0.55 },
+  uranus: { tone: [0.42, 0.68, 0.72], gather: 2, most: 0.85 },
+  neptune: { tone: [0.36, 0.6, 0.74], gather: 3, most: 0.75 },
+  venus: { tone: [0.92, 0.85, 0.68], gather: 2, most: 0.82 },
+};
+
+/**
+ * Venus's map is gold and the planet is a pale cream to the eye, so its light and shade are kept and the colour is set from
+ * measurement (brightness in blue, green and red light: Mallama, Krobusek and Pavlov, Icarus 282, 2017). Neptune's picture
+ * file has been recoloured the same way (from Voyager 2's deep blue to the pale greenish blue of Irwin and others, Monthly
+ * Notices of the Royal Astronomical Society 527, 2024), so that the drawings elsewhere on the site share it.
+ * [linear colour, the map's own mean brightness, how much of its light and shade to keep]
+ */
+const SEEN: Partial<Record<Gas, [number, number, number, number, number]>> = {
+  venus: [0.9, 0.82, 0.63, 0.56, 0.5],
+};
+export function trueColour(id: string, map: any): any {
+  const c = SEEN[id as Gas];
+  if (!c) return map;
+  const [r, g, b, mean, keep] = c;
+  return vec3(r, g, b).mul(pow(dot(map, vec3(0.3, 0.59, 0.11)).div(mean).max(0.0001), keep));
+}
+
+/** what the view says while any of this can be seen */
+export const GAS_NOTE: Record<Gas, string> = {
+  saturn: 'Simulated cloud detail and haze. Only the broad colours here come from real pictures',
+  jupiter: 'Simulated cloud detail and haze. Only the broad colours here come from real pictures',
+  uranus: 'Simulated haze and faint bands. Uranus shows almost no detail; only its colour comes from real pictures',
+  neptune: 'Simulated haze, bands and thin clouds. The colour as the eye would see it, paler than in Voyager 2’s pictures',
+  venus: 'Simulated haze and cloud shading. To the eye Venus is nearly plain, a pale cream',
+};
 
 function noisePicture(sharp: boolean) {
   const N = 512, data = new Uint8Array(N * N * 4);
@@ -49,15 +98,15 @@ export function createGasClouds(lite: boolean) {
   /** the colour of the cloud tops: `base` from the measured map, `near` 0 far off to 1 close in */
   return function colour(id: Gas, base: any, near: any): any {
     const tex = (pic ??= noisePicture(!lite));
-    const circ = (2 * Math.PI * GAS[id]) / 1000; // thousands of kilometres round
+    const circ = (2 * Math.PI * GAS[id].radius) / 1e6; // thousands of kilometres round
     const p = (positionLocal as any).normalize();
     // longitude as a share of a turn, taken whichever of two ways has no jump at this pixel
     const turn = atan(p.z, p.x).div(2 * Math.PI), a = fract(turn), b = fract(turn.add(0.5)).sub(0.5);
     const x = select(fwidth(a).lessThanEqual(fwidth(b).add(1e-6)), a, b).mul(circ);
-    const y = p.y.asin().mul(GAS[id] / 1000); // north, thousands of kilometres
+    const y = p.y.asin().mul(GAS[id].radius / 1e6); // north, thousands of kilometres
     // the picture read at `wide` by `tall` thousand kilometres a tile; a whole number of tiles goes round the world
     const n = (u: any, v: any, wide: number, tall: number, shift = 0) => texture(tex, vec2(u.div(circ / Math.max(1, Math.round(circ / wide))).add(shift), v.div(tall).add(shift * 0.7))) as any;
-    const c = id === 'saturn' ? saturn(n, x, y, base, lite) : jupiter(n, x, y, base, circ, lite);
+    const c = id === 'saturn' ? saturn(n, x, y, base, lite) : id === 'jupiter' ? jupiter(n, x, y, base, circ, lite) : id === 'uranus' ? uranus(n, x, y, base) : id === 'neptune' ? neptune(n, x, y, base) : venus(n, x, y, base);
     return mix(base, c, near);
   };
 }
@@ -143,4 +192,37 @@ function jupiter(n: Read, x: any, y: any, base: any, circ: number, lite: boolean
   col = mix(col, pale.mul(light.mul(0.3).add(1)), inside.mul(0.8));
   const collar = smoothstep(0.75, 1.0, d).mul(smoothstep(1.0, 1.4, d).oneMinus()).mul(has);
   return col.mul(collar.mul(torn.r).mul(-0.45).add(1));
+}
+
+/** nearly blank, as it is: wide, very faint bands and no more */
+function uranus(n: Read, x: any, y: any, base: any) {
+  const w = n(x, y, 70, 20).r.sub(0.5);
+  const v = y.add(w.mul(1.2));
+  const broad = n(x, v, 190, 17, 0.37), mid = n(x, v, 60, 5, 0.71);
+  const light = broad.r.sub(0.5).mul(0.13).add(mid.g.sub(0.5).mul(0.07));
+  // a shade greener in some bands than others
+  return base.mul(vec3(1, 1, 1).add(vec3(-0.05, 0.015, -0.015).mul(broad.g.sub(0.5)))).mul(light.add(1));
+}
+
+/** pale blue with soft bands, and here and there long thin white cloud standing above them */
+function neptune(n: Read, x: any, y: any, base: any) {
+  const w = n(x, y, 60, 18).rg.sub(0.5);
+  const v = y.add(w.x.mul(1.6));
+  const broad = n(x, v, 150, 13, 0.29), mid = n(x.add(w.y.mul(5)), v, 44, 4, 0.53);
+  const light = broad.r.sub(0.5).mul(0.3).add(mid.g.sub(0.5).mul(0.22));
+  const col = base.mul(light.add(1));
+  const where = smoothstep(0.56, 0.72, n(x, y, 75, 26, 0.17).r);
+  const streak = smoothstep(0.54, 0.74, n(x.add(w.x.mul(3)), v.add(mid.r.sub(0.5).mul(0.7)), 30, 2.1, 0.83).b);
+  return mix(col, vec3(0.74, 0.8, 0.84), streak.mul(where).mul(0.55));
+}
+
+/** an even, cream deck of cloud: in ordinary light only the gentlest shading shows */
+function venus(n: Read, x: any, y: any, base: any) {
+  const w = n(x, y, 16, 9).rg.sub(0.5);
+  const u = x.add(w.x.mul(2.4)), v = y.add(w.y.mul(1.2));
+  const broad = n(u, v, 34, 9, 0.41), mid = n(u, v, 9, 2.6, 0.67), fine = n(u, v, 2.6, 0.9, 0.23);
+  // and at the size you see from lowest down, a faint grain of small cells
+  const small = n(u.add(fine.r.sub(0.5).mul(0.8)), v.add(fine.g.sub(0.5).mul(0.4)), 0.7, 0.28, 0.57);
+  const light = broad.r.sub(0.5).mul(0.16).add(mid.g.sub(0.5).mul(0.13)).add(fine.b.sub(0.5).mul(0.1)).add(small.a.sub(0.5).mul(0.07));
+  return base.mul(vec3(1, 1, 1).add(vec3(0.03, 0, -0.08).mul(broad.g.sub(0.5)))).mul(light.add(1));
 }
