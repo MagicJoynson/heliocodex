@@ -33,7 +33,7 @@ const tileSizes = (p: { width: number; height: number }) => `(max-width: 760px) 
       {list.some((d) => /^Messier \d/.test(d.name)) && (
         <>
           <h3 class="ds-more">More from the Messier catalogue</h3>
-          <ul class="ds-compact">
+          <ul class="ds-compact" data-phone-fold="4" data-phone-fold-what="from the Messier catalogue">
             {list.filter((d) => /^Messier \d/.test(d.name)).map((d) => (
               <li>
                 <a href={`/deep-sky/${d.id}`}>
@@ -50,6 +50,7 @@ const tileSizes = (p: { width: number; height: number }) => `(max-width: 760px) 
     </section>
   ))}
   <Onward links={[['The Messier catalogue', '/deep-sky/messier', 'Every object with a Messier number, in one sortable table'], ['Galaxies in the Atlas', '/atlas/galaxies', 'Where they sit, drawn to scale'], ['Kinds of galaxy', '/learn/kinds-of-galaxy', 'Spirals, ellipticals, irregulars and how they gather']]} />
+  <script is:inline src="/folds.js"></script>
 </Reading>
 
 <style>

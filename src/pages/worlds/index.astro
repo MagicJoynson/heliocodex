@@ -136,14 +136,14 @@ const kuiperMarks = [{ t: 'Plutinos', au: res(NEP, 2, 3), hi: 0 }, { t: 'Twotino
           </div>
         )}
 
-        <ol class="zrows">
+        <ol class="zrows" data-phone-fold={z.rows.filter((w) => w.planet).length || 3} data-phone-fold-what="worlds in this region">
           {[...z.rows.filter((w) => w.planet), ...z.rows.filter((w) => !w.planet)].map((r, i, all) => {
             const x = (au: number) => pct(z, au).toFixed(2);
             const firstSmall = !r.planet && i > 0 && all[i - 1].planet;
             const cut = r.Q > z.max, cutl = r.q < z.min;
             return (
               <>
-              {firstSmall && <li class="zsub"><h3>Smaller worlds in this region</h3></li>}
+              {firstSmall && <li class="zsub" data-phone-fold-head><h3>Smaller worlds in this region</h3></li>}
               <li class:list={['zrow', 'wrow', { cut, cutl, pl: r.planet, np: !thumb(r.id) }]} style={`--q:${x(Math.max(r.q, z.min))};--Q:${cut ? 100 : x(r.Q)};--a:${x(r.a)};--d:${r.d}px`}>
                 <div class:list={['who', { pic: !!thumb(r.id) }]}>
                   {thumb(r.id) && <a class="th" href={r.href} tabindex="-1" aria-hidden="true"><img src={thumb(r.id)!} alt="" width={r.planet ? 112 : 88} height={r.planet ? 112 : 88} loading="lazy" decoding="async" /></a>}
@@ -175,6 +175,7 @@ const kuiperMarks = [{ t: 'Plutinos', au: res(NEP, 2, 3), hi: 0 }, { t: 'Twotino
 
   <p class="w-more">Round pictures are cut from the photograph on each world’s own page, where it is credited in full; Saturn’s is cut from NASA’s <a href="https://photojournal.jpl.nasa.gov/catalog/PIA21345">So Far from Home</a> (NASA/JPL-Caltech/Space Science Institute), also listed on <a href="/sources">Sources</a>. Orbit sizes and radii: NASA/JPL Solar System Dynamics and the JPL Small-Body Database. Moon counts: JPL’s list of planetary satellites, read on {MOONS_AS_OF_TEXT}. Light time and year length are worked out from the distance. Each line runs from a world’s nearest point to the Sun to its farthest, with the dot at its average distance; a line that runs off the edge of its chart carries on. Stars have their own pages under <a href="/stars">Stars</a>.</p>
   <Onward links={[['Every world in one table', '/worlds/catalogue', 'Filter by kind, size, orbit and year found'], ['The Atlas', '/atlas', 'The same worlds drawn to scale among everything else'], ['Fly to one in 3D', '/explore', 'The planets and moons at their true size and distance']]} />
+  <script is:inline src="/folds.js"></script>
 </Reading>
 
 <style>

@@ -160,7 +160,7 @@ const days = [...new Set(log.map((c) => c.iso))].map((iso) => {
           {d.groups.map((g) => (
             <>
               <h4 class="log-group" id={g.anchor}>{g.name}</h4>
-              <ol class="log" aria-label={`Corrections, ${g.name}, ${d.date}`}>
+              <ol class="log" data-phone-fold="2" data-phone-fold-what="corrections" aria-label={`Corrections, ${g.name}, ${d.date}`}>
                 {g.entries.map((c) => (
                   <li>
                     <p class="log-what" set:html={supText(c.what)} />
@@ -175,6 +175,7 @@ const days = [...new Set(log.map((c) => c.iso))].map((iso) => {
       ))}
     </div>
   </section>
+  <script is:inline src="/folds.js"></script>
 </Reading>
 
 <style>
