@@ -38,7 +38,7 @@ export function lens({ host, slider, value, presets, press, told }: Parts): Cont
   const draw = () => {
     const beta = Number(slider.value), off = Math.abs(beta);
     cancelAnimationFrame(queued); queued = requestAnimationFrame(paint);
-    value.textContent = off < 0.005 ? 'In line' : `${off.toFixed(2)} ${beta < 0 ? 'left' : 'right'}`;
+    value.textContent = off < 0.005 ? 'In line' : `${off.toFixed(2)} ring ${off.toFixed(2) === '1.00' ? 'radius' : 'radii'} ${beta < 0 ? 'left' : 'right'}`;
     const times = lensLight(beta);
     const light = times < 1.15 ? 'Hardly any more light reaches you than with nothing in the way.' : `Altogether ${times < 10 ? times.toFixed(1) : Math.round(times)} times as much light reaches you as with nothing in the way.`;
     told(`${off < 0.08 ? 'In line: the light comes round every side, and the galaxy behind is drawn out into a ring.'
@@ -70,17 +70,26 @@ export function tides({ host, slider, value, presets, press, told }: Parts): Con
     const L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, head = Math.min(5, L * 0.6);
     return `M${x} ${y}l${dx} ${dy}m${-head * (ux + uy * 0.7)} ${-head * (uy - ux * 0.7)}L${x + dx} ${y + dy}l${-head * (ux - uy * 0.7)} ${-head * (uy + ux * 0.7)}`;
   };
+  // the Moon's name stays 13 px on screen, however small the drawing is
+  const drawing = find<SVGSVGElement>(host, '.ti-sea'), label = find<SVGTextElement>(host, '.ti-sea text');
+  const name = () => {
+    const box = drawing.viewBox.baseVal, unit = Math.min(drawing.clientWidth / box.width, drawing.clientHeight / box.height);
+    if (unit) { label.style.fontSize = `${13 / unit}px`; label.setAttribute('y', String(12 + 14 / unit)); }
+  };
+  addEventListener('resize', name);
+  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); name(); } }).observe(drawing);
   const draw = () => {
     const d = 2 ** Number(slider.value);
     f = tidePull(d); rx = 56 + 3.5 * f; ry = 56 - 0.7 * f;
     sea.setAttribute('rx', String(rx)); sea.setAttribute('ry', String(ry));
     moon.setAttribute('transform', `translate(${70 + 100 * d} 0)`);
+    name();
     // the pull left over once the Earth's own fall is taken away: outwards at both ends, inwards at top and bottom
     pulls.setAttribute('d', [arrow(rx + 2, 0, 2 * f + 1.5, 0), arrow(-rx - 2, 0, -2 * f - 1.5, 0), arrow(0, -ry - 2 - (f + 1), 0, f + 1), arrow(0, ry + 2 + (f + 1), 0, -f - 1)].join(''));
     wave.setAttribute('d', `M${Array.from({ length: 101 }, (_, i) => `${i} ${(SPAN - f * Math.cos((4 * Math.PI * i) / 100)).toFixed(3)}`).join('L')}`);
     value.textContent = `${(Math.round((MOON_KM * d) / 1000) * 1000).toLocaleString('en-GB')} km`;
     const times = d.toFixed(2);
-    told(Math.abs(Number(slider.value)) < 0.005 ? 'This is the Moon as it is. The far side bulges as much as the near side, so a coast passes through two high tides a day.'
+    told(Math.abs(Number(slider.value)) < 0.005 ? 'This is the Moon as it is. The far side bulges almost as much as the near side, so a coast passes through two high tides a day.'
       : d < 1 ? `At ${times === '0.50' ? 'half' : `${times} of`} today’s distance the Moon stretches the Earth ${f < 2 ? `${Math.round((f - 1) * 100)}% harder than now` : `${show(f, 2)} times as hard as now`}. Both bulges grow, the far one too.`
       : `At ${times === '2.00' ? 'twice' : `${times} times`} today’s distance the Moon’s stretching of the Earth is ${Math.round(f * 100)}% of what it is now${f < SUN_TIDE ? ', less than the Sun’s. The Sun would now raise the bigger tide.' : '. Both bulges shrink.'}`);
     press((b) => Math.abs(Number(b.dataset.v) - Number(slider.value)) < 0.005);
