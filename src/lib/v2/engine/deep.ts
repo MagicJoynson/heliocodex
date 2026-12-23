@@ -1,5 +1,5 @@
 import * as THREE from 'three/webgpu';
-import { instancedBufferAttribute, uv, vec4, vec3, float, exp, exp2, log2, dot, sub, uniform, max, min, clamp, sqrt, smoothstep, length, varying, texture, positionGeometry } from 'three/tsl';
+import { instancedBufferAttribute, uv, vec4, vec3, float, exp, exp2, log2, dot, sub, uniform, max, min, clamp, sqrt, smoothstep, length, mix, varying, texture, positionGeometry } from 'three/tsl';
 import { add, cross, len, norm, scale, type V3 } from './vec';
 
 /**
@@ -314,8 +314,16 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     const b = exp2(float(0.5).sub(m).mul(0.4 * 3.321928));
     // bright stars by their light; the faint ones the eye can just see, as a dim floor that ends near magnitude 8
     const a = vary(min(float(1), b.mul(1.4)).add(float(0.045).mul(float(1).sub(smoothstep(6.0, 8.3, m)))));
-    mat.sizeNode = clamp(float(1.6).add(sqrt(b).mul(2.6)), 1.6, 7).mul(2.2).mul(pxr);
-    mat.colorNode = vec4(C.mul(a).mul(fall).mul(starGain).mul(gain), 1);
+    // points of light: a faint star is a fine, sharp dot; a bright one keeps a small hard core and gathers a soft glow round it
+    const bright = smoothstep(0.35, 1.9, sqrt(b));
+    const wide = mix(float(3.2), float(19), bright); // the sprite's width, css pixels
+    mat.sizeNode = wide.mul(pxr);
+    const g = varying(bright), w = varying(wide);
+    const r = length(sub(uv(), 0.5)).mul(w); // from the middle of the star, css pixels
+    const core = exp(r.div(float(0.85).add(g.mul(0.95))).pow(2).negate());
+    const glow = exp(r.div(w.mul(0.24)).pow(2).negate()).mul(g.mul(0.2));
+    const shape = core.add(glow).mul(max(float(0), float(1).sub(r.mul(2).div(w).pow(2))));
+    mat.colorNode = vec4(C.mul(a).mul(shape).mul(starGain).mul(gain), 1);
     return mat;
   }
 
