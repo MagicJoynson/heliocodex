@@ -1,0 +1,79 @@
+---
+// "Two from last time": two questions from lessons earlier in a route that this reader has marked as read.
+// It stays hidden, with nothing in its place, until there is one. It reads the list kept by lib/keep.ts and writes nothing.
+import { PACKS } from '../../lib/learn/packs';
+// `wrap` is for pages whose body is not already inside the reading column.
+interface Props { id: string; wrap?: boolean }
+const { id, wrap } = Astro.props;
+const earlier = [...new Set(PACKS.flatMap((p) => {
+  const order = p.stages.flatMap((s) => s.lessons);
+  const at = order.indexOf(id);
+  return at > 0 ? order.slice(0, at) : [];
+}))];
+---
+{earlier.length > 0 && (
+  <div class:list={['recall-wrap', { reading: wrap }]} hidden>
+  <section class="recall" data-recall={earlier.join(' ')} aria-labelledby="recall-h">
+    <div class="recall-head">
+      <h2 id="recall-h">Two from last time</h2>
+      <p>From lessons you have marked as read. Answer in your head, then check, or carry straight on.</p>
+    </div>
+    <ol></ol>
+  </section>
+  </div>
+)}
+
+<script>
+  import { load } from '../../lib/keep';
+  type Set = { title: string; questions: { q: string; a: string; why: string }[] };
+  const box = document.querySelector<HTMLElement>('[data-recall]');
+  if (box) {
+    const read = load().read;
+    const done = box.dataset.recall!.split(' ').filter((x) => read.includes(x));
+    // the two read most recently; if only one has been read, both questions come from it
+    const recent = done.sort((a, b) => read.indexOf(a) - read.indexOf(b)).slice(-2);
+    const day = Math.floor(Date.now() / 864e5);
+    const el = (tag: string, cls: string, html: string) => { const e = document.createElement(tag); e.className = cls; e.innerHTML = html; return e; };
+    Promise.all(recent.map((x) => fetch(`/recall/${x}.json`).then((r) => (r.ok ? r.json() as Promise<Set> : null)).catch(() => null))).then((sets) => {
+      const got = sets.filter((s): s is Set => !!s);
+      if (!got.length) return;
+      const picks = got.length > 1 ? got.map((s) => [s, s.questions[day % s.questions.length]] as const)
+        : [0, 1].map((n) => [got[0], got[0].questions[(day + n) % got[0].questions.length]] as const);
+      for (const [set, x] of picks) {
+        const li = document.createElement('li');
+        const from = el('p', 'recall-from', ''); from.textContent = set.title;
+        const d = document.createElement('details');
+        const s = document.createElement('summary');
+        s.append(el('span', 'recall-q', x.q), el('span', 'recall-show', 'Answer'));
+        const a = el('div', 'recall-a', `<p>${x.a}</p>${x.why ? `<p>${x.why}</p>` : ''}`);
+        d.append(s, a);
+        li.append(from, d);
+        box.querySelector('ol')!.append(li);
+      }
+      box.parentElement!.hidden = false;
+    });
+  }
+</script>
+
+<style is:global>
+  .recall { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: .8rem clamp(24px, 5vw, 72px); margin: clamp(20px, 3vw, 40px) auto; padding: clamp(18px, 2.4vw, 28px) 0; border-block: 1px solid var(--rule, rgba(236,231,220,.18)); }
+  .recall-wrap[hidden] { display: none; }
+  .recall h2 { margin: 0 0 .4rem; font: 400 1.45rem/1.2 var(--display, 'Fraunces Variable', 'Fraunces Fallback', Georgia, serif); }
+  .recall-head p { margin: 0; max-width: 22rem; font: 300 1rem/1.5 'Spectral', Georgia, serif; color: var(--ink-soft, #cfc9bc); }
+  .recall ol { list-style: none; margin: 0; padding: 0; }
+  .recall li { margin: 0; padding: 0; max-width: none; }
+  .recall li::before { content: none; }
+  .recall li + li { border-top: 1px solid var(--rule, rgba(236,231,220,.18)); margin-top: .5rem; padding-top: .7rem; }
+  .recall-from { margin: 0; font: 400 .9375rem/1.4 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .06em; color: var(--ink-faint, #a59f92); }
+  .recall summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 44px; padding: .3rem 0; }
+  .recall summary::-webkit-details-marker { display: none; }
+  .recall-q { font: 400 1.15rem/1.4 'Spectral', Georgia, serif; color: var(--ink, #ebe6db); }
+  .recall-show { flex: none; font: 400 .9375rem/1.3 'IBM Plex Mono', ui-monospace, monospace; color: var(--accent, #ffb347); }
+  .recall-show::after { content: '+' / ''; margin-left: .5rem; }
+  .recall details[open] .recall-show::after { content: '−' / ''; }
+  .recall summary:focus-visible { outline: 2px solid var(--accent, #ffb347); outline-offset: 2px; }
+  .recall-a { font: 300 1.05rem/1.55 'Spectral', Georgia, serif; color: var(--ink-soft, #cfc9bc); }
+  .recall-a p { margin: 0 0 .4rem; max-width: 34rem; }
+  @media (max-width: 760px) { .recall { grid-template-columns: minmax(0, 1fr); } .recall-head p { display: none; } }
+  @media print { .recall { display: none; } }
+</style>

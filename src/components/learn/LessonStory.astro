@@ -13,6 +13,7 @@ import Stage from './Stage.astro';
 import PackLinks from './PackLinks.astro';
 import Predict from './Predict.astro';
 import WrongIdea from './WrongIdea.astro';
+import Recall from './Recall.astro';
 import Questions from './Questions.astro';
 import Guess from './Guess.astro';
 import { questionsFor } from '../../lib/learn/questions';
@@ -72,6 +73,7 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
     </header>
 
     {predict && <Predict data={predict} />}
+    <Recall id={lesson.id} wrap />
     {lesson.data.guess && <div class="reading"><Guess guess={lesson.data.guess} id={lesson.id} /></div>}
 
     <section class="story" id="first-look" data-story>
