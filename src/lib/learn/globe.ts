@@ -25,7 +25,7 @@ export function loadMap(src = '/textures/2k_earth_day.webp'): Promise<Map> {
 
 // Fill a square canvas with the globe. axis: the north pole's direction; centre: the longitude facing the reader;
 // sun: null lights it evenly.
-function ball(canvas: HTMLCanvasElement, map: Map, axis: V, centre: number, sun: V | null, fill: number, airless = false) {
+function ball(canvas: HTMLCanvasElement, map: Map, axis: V, centre: number, sun: V | null, fill: number, airless = false, flat = false) {
   const S = canvas.width, R = (S / 2) * fill, g = canvas.getContext('2d')!;
   const out = g.createImageData(S, S), px = out.data;
   const toward: V = Math.abs(axis[2]) > 0.99 ? [0, -1, 0] : [0, 0, 1];
@@ -43,7 +43,7 @@ function ball(canvas: HTMLCanvasElement, map: Map, axis: V, centre: number, sun:
       const u = ((((lon + 180) % 360) + 360) % 360) / 360;
       const o = (Math.min(map.h - 1, ((0.5 - lat / Math.PI) * map.h) | 0) * map.w + Math.min(map.w - 1, (u * map.w) | 0)) * 4;
       const t = sun ? Math.min(1, Math.max(0, (dot(n, sun) + 0.08) / 0.22)) : 1;
-      const light = sun ? 0.16 + 0.95 * t : 0.62 + 0.45 * n[2];
+      const light = flat ? 1 : sun ? 0.16 + 0.95 * t : 0.62 + 0.45 * n[2];
       const air = airless ? 0 : (1 - n[2]) ** 3 * (sun ? t : 1); // a soft blue at the edge
       const k = (j * S + i) * 4;
       px[k] = map.data[o] * light * (1 - air) + 110 * air;
@@ -93,6 +93,14 @@ export function tilted(canvas: HTMLCanvasElement, map: Map, tilt: number, lat: n
 export function fromAbove(map: Map, size = 640, sunlit = false, airless = false): string {
   const c = document.createElement('canvas'); c.width = c.height = size;
   ball(c, map, [0, 0, 1], 10, sunlit ? [-1, 0, 0] : null, 1, airless);
+  return c.toDataURL('image/png');
+}
+
+/** The Sun's face, seen from over its equator and lit evenly to the rim: dimming the rim would turn the map's pale
+ *  patches grey. */
+export function sunFace(map: Map, size = 480): string {
+  const c = document.createElement('canvas'); c.width = c.height = size;
+  ball(c, map, [0, 1, 0], 0, null, 1, true, true);
   return c.toDataURL('image/png');
 }
 

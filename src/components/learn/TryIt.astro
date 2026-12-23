@@ -27,7 +27,7 @@ const longest = {
   phases: 'Full Moon, in the Earth’s shadow: an eclipse of the Moon. It turns a dull red. The crossing points line up like this about every six months.',
   kepler: 'On the orbit of Halley’s Comet the speed at the nearest point is 59.6 times the speed at the furthest, and 81% of each round is spent on the far half.',
   transit: 'A planet 11 times as wide as the Earth blocks 0.0084% of the Sun’s light, one part in 12,000. Here the chart is stretched 8,900 times.',
-  zone: 'Planet d gets 1.11 times the light the Earth does from TRAPPIST-1: inside the zone. With air like ours it could keep seas, though that alone does not make it habitable.',
+  zone: 'A planet here gets 0.99 times the light the Earth does from TRAPPIST-1: inside the zone. With air like ours it could keep seas, though that alone does not make it habitable.',
   doppler: 'Coming towards us at 30,000\u00a0km a second, the red hydrogen line is at 593.66 nm, bluer by 62.6 nm. Stars in our Galaxy move far more slowly.',
   startemp: 'At 12,100 K the star looks blue-white, and at the Sun’s size it would give out 0.058 times the Sun’s light.',
 }[kind];
@@ -113,7 +113,7 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
     {kind === 'kepler' && (
       <div class="ti-view ti-kepler" aria-hidden="true">
         <svg class="ti-ellipse" viewBox="-1.286 -1.08 2.16 2.16" preserveAspectRatio="xMidYMid meet" data-space>
-          <defs><linearGradient id="ti-tail"><stop offset="0" stop-color="#bfe0ff" stop-opacity=".85" /><stop offset="1" stop-color="#bfe0ff" stop-opacity="0" /></linearGradient></defs>
+          <defs><linearGradient id="ti-tail" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#bfe0ff" stop-opacity=".9" /><stop offset="1" stop-color="#bfe0ff" stop-opacity="0" /></linearGradient></defs>
           <g data-sectors></g>
           <path class="ti-path" data-orbit />
           <circle class="ti-sunglow" r="0.11" />
@@ -139,6 +139,7 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
         <svg class="ti-disc-sun" viewBox="-150 -104 300 208">
           <circle r="100" fill="#f2a83a" />
           <image data-sun x="-100" y="-100" width="200" height="200" />
+          <circle data-marker class="ti-marker" cy="30" r="9" />
           <circle data-planet cy="30" r="10" fill="#07080d" />
         </svg>
         <div class="ti-plot ti-low">
@@ -169,7 +170,7 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
       <div class="ti-view ti-light" aria-hidden="true">
         {['In a laboratory', 'From the star'].map((name, row) => (
           <>
-            <p class="ti-label">{name}{row === 1 && <b data-way></b>}</p>
+            <p class="ti-label"><span data-source={row === 1 ? '' : undefined}>{name}</span>{row === 1 && <b data-way></b>}</p>
             <div class="ti-rainbow">{HYDROGEN.map((nm) => <i style={`left:${((nm - 380) / 320) * 100}%`} data-shifted={row === 1 ? '' : undefined}></i>)}</div>
           </>
         ))}
@@ -291,7 +292,7 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
       {kind === 'cannon' && `Newton’s law of gravity, to scale, for a cannon ${CANNON_UP} km up, with the air left out. The thin ring marks 100 km, about where the air begins to matter. Seen from above the North Pole, with the ball fired eastwards, as nearly every real rocket is. Earth map: Solar System Scope, CC BY 4.0, from NASA imagery.`}
       {kind === 'phases' && 'Sizes and distances are not to scale, and in the side view heights are stretched. An eclipse of the Sun is seen only from a narrow track on the Earth. Moon and Earth maps: Solar System Scope, CC BY 4.0, from NASA imagery.'}
       {kind === 'kepler' && 'Kepler’s laws, worked for one planet round the Sun. Sizes of the Sun and planet are not to scale, and every orbit is drawn with the same long width, so the pictures compare shapes, not sizes.'}
-      {kind === 'transit' && 'The planet and the Sun are drawn to scale, seen from very far off, and the crossing is speeded up. The Sun’s darker edge is left out. Sun map: Solar System Scope, CC BY 4.0.'}
+      {kind === 'transit' && 'The planet and the Sun are drawn to scale, seen from very far off, and the crossing is speeded up. The Sun’s darker edge is left out. At the Earth’s size a thin ring marks the planet: it is only a marker. Sun map: Solar System Scope, CC BY 4.0.'}
       {kind === 'zone' && <Fragment>The zone is the one published by <a href="https://arxiv.org/abs/1301.6674" rel="noopener">Kopparapu and others (2013)</a>. It assumes air like the Earth’s, of nitrogen, water and carbon dioxide, and being inside it does not mean a world is habitable. Nobody knows that the planets of TRAPPIST-1 have air at all. That star is a little cooler than the study covers, so its edges are carried slightly past it. Distances are to scale, and the star and planets are not.</Fragment>}
       {kind === 'doppler' && 'This is the Doppler effect, for something moving through space. The redshift of distant galaxies is different: space itself stretches their light on the way. The line positions are those of hydrogen in air.'}
       {kind === 'startemp' && 'A star of the Sun’s size gives out light as the fourth power of its surface temperature (the Stefan-Boltzmann law), all kinds of light counted, not only what the eye sees. Real stars are not all this size: Betelgeuse and Rigel are far bigger, Proxima far smaller.'}
@@ -435,7 +436,7 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
       const at = host.querySelector<HTMLElement>('[data-at]')!;
       const still = matchMedia('(prefers-reduced-motion: reduce)');
       const space = host.querySelector<SVGSVGElement>('[data-space]')!, body = host.querySelector<SVGImageElement>('[data-body]')!;
-      const tail = host.querySelector<SVGPathElement>('[data-tail]')!, sun = host.querySelectorAll<SVGCircleElement>('.ti-sunglow, .ti-sunball');
+      const tail = host.querySelector<SVGPathElement>('[data-tail]')!, fade = host.querySelector('#ti-tail')!, sun = host.querySelectorAll<SVGCircleElement>('.ti-sunglow, .ti-sunball');
       // the planets as their own maps show them
       const maps: Record<string, string> = { 'The Earth': 'earth_day', Mars: 'mars', Mercury: 'mercury' }, faces: Record<string, string> = {};
       let e = 0.206, unit = 0.006, from = 0, comet = false, face = 'Mercury';
@@ -448,7 +449,10 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
         body.setAttribute('width', String(size)); body.setAttribute('height', String(size));
         // a comet's tail points away from the Sun, and grows as it comes in
         if (comet) {
-          const long = unit * Math.min(130, 24 / (r + 0.15)), ux = x / r, uy = y / r, w = 7 * unit;
+          const long = unit * Math.min(95, 18 / (r + 0.15)), ux = x / r, uy = y / r, w = 7 * unit;
+          // it fades to nothing along its length, and the whole of it fades as the comet draws away
+          for (const [attr, v] of [['x1', x], ['y1', y], ['x2', x + ux * long], ['y2', y + uy * long]] as const) fade.setAttribute(attr, String(v));
+          tail.style.opacity = String(Math.max(0, Math.min(1, (1.4 - r) / 0.9)));
           tail.setAttribute('d', `M${x - uy * 3 * unit} ${y + ux * 3 * unit}L${x + ux * long - uy * w} ${y + uy * long + ux * w}L${x + ux * long + uy * w} ${y + uy * long - ux * w}L${x + uy * 3 * unit} ${y - ux * 3 * unit}Z`);
         } else tail.setAttribute('d', '');
         const lit = Math.floor(m * 12);
@@ -620,6 +624,12 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
   .ti-disc-sun, .ti-planview { display: block; width: 100%; height: clamp(230px, 34vw, 360px); }
   .ti-plot.ti-low { height: 120px; margin-left: 4.2rem; }
   .ti-transit .ti-dot { background: #fff; }
+  .ti-marker { fill: none; stroke: #fff; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+  .ti-plot.ti-low { margin-top: 1.2rem; }
+  /* room for two lines, so nothing below moves when the words change */
+  .ti-view > .ti-axis[data-scale] { min-height: 2.8em; margin-top: .7rem; }
+  .ti-planview .ti-ball.ti-on { fill: none; stroke: #fff; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+  .ti-strip .ti-dot.ti-on { background: none; }
   .ti-band { fill: rgba(90,190,120,.24); }
   .ti-planview :global(.ti-ring) { fill: none; stroke: var(--rule); vector-effect: non-scaling-stroke; }
   .ti-planview :global(text) { fill: var(--ink-soft); font-family: var(--r-mono); }
@@ -659,6 +669,6 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
     .ti-saybox > p { font-size: 1.0625rem; }
   }
   /* the cannon's speed always has a line to itself on a phone, or the page jumps when the figure gains a digit */
-  @media (max-width: 520px) { [data-try='cannon'] .ti-slide output { flex-basis: 100%; } .ti-star { grid-template-columns: minmax(0, 1fr); } .ti-disc { aspect-ratio: auto; height: 9rem; } .ti-disc i { width: auto; height: 6rem; } }
+  @media (max-width: 520px) { [data-try='cannon'] .ti-slide output, [data-try='transit'] .ti-slide output, [data-try='zone'] .ti-slide output, [data-try='doppler'] .ti-slide output, .ti-label b { flex-basis: 100%; } .ti-star { grid-template-columns: minmax(0, 1fr); } .ti-disc { aspect-ratio: auto; height: 9rem; } .ti-disc i { width: auto; height: 6rem; } }
   @media print { .tryit { display: none; } }
 </style>

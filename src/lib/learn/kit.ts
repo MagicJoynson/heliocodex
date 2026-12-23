@@ -122,7 +122,8 @@ export function photoScene(o: PhotoOptions): Scene {
         ctx.globalAlpha = 1;
       }
       o.over?.(f, [x, y, pw, ph]);
-      if (!o.hero) label(ctx, o.tag ?? 'Photograph', 14, 18, { colour: ACCENT, size: w < 520 ? 13 : 11 });
+      // just above the picture, wherever it sits, not at the top of a tall stage
+      if (!o.hero) label(ctx, o.tag ?? 'Photograph', Math.max(14, l), Math.max(18, top - 12), { colour: ACCENT, size: w < 520 ? 13 : 11 });
       f.say(o.say[0], o.say[1] ?? '');
     },
   };

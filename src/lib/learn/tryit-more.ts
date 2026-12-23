@@ -1,7 +1,7 @@
 // The three controls that stand inside a lesson's story, in place of the moving picture that showed the same thing:
 // a planet crossing its star, the habitable zone, and the shift of hydrogen's lines. The sums are in tryit.ts.
 import { dip, covered, zone, doppler, HYDROGEN, EARTH_IN_SUN } from './tryit';
-import { loadMap, fromAbove } from './globe';
+import { loadMap, sunFace } from './globe';
 import { show } from './calc';
 
 export interface Parts {
@@ -27,8 +27,9 @@ export function transit({ host, slider, value, presets, press, told }: Parts): C
   const planet = find<SVGCircleElement>(host, '[data-planet]'), curve = find<SVGPathElement>(host, '[data-curve]');
   const dot = find<HTMLElement>(host, '[data-at]'), top = find<HTMLElement>(host, '[data-top]'), mid = find<HTMLElement>(host, '[data-mid]'), low = find<HTMLElement>(host, '[data-low]');
   const stretch = find<HTMLButtonElement>(host, '[data-stretch]'), note = find<HTMLElement>(host, '[data-scale]');
+  const marker = find<SVGCircleElement>(host, '[data-marker]');
   const sun = find<SVGImageElement>(host, '[data-sun]');
-  loadMap('/textures/2k_sun.webp').then((m) => sun.setAttribute('href', fromAbove(m, 480, false, true)), () => {});
+  loadMap('/textures/2k_sun.webp').then((m) => sun.setAttribute('href', sunFace(m)), () => {});
   let stretched = false, depth = 0, r = 0, span = 1;
   // a preset keeps the planet's true width, which the slider's steps would round
   let exact: number | null = 10.97;
@@ -36,6 +37,7 @@ export function transit({ host, slider, value, presets, press, told }: Parts): C
   const X = 1.4, Y = 0.3, at = (f: number) => -X + 2 * X * f;
   const put = (f: number) => {
     planet.setAttribute('cx', String(at(f) * 100));
+    marker.setAttribute('cx', String(at(f) * 100));
     dot.style.left = `${f * 100}%`; dot.style.top = `${((depth * covered(at(f), Y, r)) / span) * 100}%`;
   };
   const rest = whileSeen(find(host, '.ti-transit'), 0.5, (t) => put(still() ? 0.5 : (t / 7) % 1));
@@ -47,7 +49,10 @@ export function transit({ host, slider, value, presets, press, told }: Parts): C
     curve.setAttribute('d', `M${Array.from({ length: 301 }, (_, i) => `${i / 3} ${Math.min(100, ((depth * covered(at(i / 300), Y, r)) / span) * 100).toFixed(2)}`).join('L')}`);
     top.textContent = '100%'; mid.textContent = pc(100 - span * 50); low.textContent = pc(100 - span * 100);
     note.textContent = stretched ? `Stretched: the chart now spans only ${show(span * 100, 2)}% of the Sun’s light.` : 'True scale: the chart runs from all of the Sun’s light down to none.';
-    value.textContent = `${earths.toFixed(1)} Earths wide`;
+    const wide = +earths.toFixed(1);
+    value.textContent = `${wide} Earth${wide === 1 ? '' : 's'} wide`;
+    // a planet as small as this is a speck on a true scale: a ring shows where it is
+    marker.style.display = earths < 2 ? '' : 'none';
     const like = presets.find((b) => Math.abs(Number(b.dataset.v) - earths) < 0.006);
     press((b) => b === like);
     const share = depth * 100, parts = Number((1 / depth).toPrecision(2)).toLocaleString('en-GB');
@@ -84,13 +89,17 @@ export function habitable({ host, slider, value, presets, press, told }: Parts):
     const unit = 200 / Math.max(1, Math.min(svg.clientWidth, svg.clientHeight) - 8) * 1.04;
     band.setAttribute('d', ring(z.outer * k) + ring(z.inner * k));
     star.setAttribute('r', String(id === 'sun' ? 7 : 4)); star.setAttribute('fill', s.disc);
+    const turn = (i: number) => (id === 'sun' ? -2.4 + i * 1.15 : -2.6 + i * 0.8);
     worlds.innerHTML = s.worlds.map(([name, d, c], i) => {
-      const angle = id === 'sun' ? -2.4 + i * 1.15 : -2.6 + i * 0.8;
+      const angle = turn(i);
       const x = Math.cos(angle) * d * k, y = Math.sin(angle) * d * k, label = id === 'sun' ? name.replace('the ', '') : name.slice(7);
       return `<circle class="ti-ring" r="${d * k}"/><circle cx="${x}" cy="${y}" r="${4 * unit}" fill="${c}"/><text x="${x + 6 * unit}" y="${y - 4 * unit}" font-size="${13 * unit}">${label}</text>`;
     }).join('');
     orbit.setAttribute('r', String(a * k));
-    planet.setAttribute('cx', String(a * k * Math.cos(0.55))); planet.setAttribute('cy', String(a * k * Math.sin(0.55))); planet.setAttribute('r', String(7 * unit));
+    // on a real planet the marker rings the planet itself, not another point on its orbit
+    const to = on ? turn(s.worlds.indexOf(on as never)) : 0.55;
+    planet.setAttribute('cx', String(a * k * Math.cos(to))); planet.setAttribute('cy', String(a * k * Math.sin(to))); planet.setAttribute('r', String(7 * unit));
+    planet.classList.toggle('ti-on', !!on); mine.classList.toggle('ti-on', !!on);
     const gets = s.light / (a * a);
     zoneBar.style.left = `${along(z.hot)}%`; zoneBar.style.width = `${along(z.cold) - along(z.hot)}%`;
     mine.style.left = `${along(gets)}%`;
@@ -100,7 +109,13 @@ export function habitable({ host, slider, value, presets, press, told }: Parts):
     value.textContent = `${far} × the Earth’s distance`;
     const who = on ? `${on[0][0].toUpperCase()}${on[0].slice(1)}` : 'A planet here';
     const inside = gets <= z.hot && gets >= z.cold;
-    told(`${on?.[0] === 'the Earth' ? 'The Earth, at its own distance, is' : `${who} gets ${show(gets, 2)} times the light the Earth does from ${s.name}:`} ${inside ? 'inside the zone. With air like ours it could keep seas, though that alone does not make it habitable.' : gets > z.hot ? 'too much for the zone. Seas would be boiled or lost.' : 'too little for the zone. Seas would freeze.'}`);
+    // the zone's inner edge is where, in the study's model, a planet's water escapes to space over time
+    const verdict = inside ? 'inside the zone. With air like ours it could keep seas, though that alone does not make it habitable.'
+      : gets < z.hot ? 'too little for the zone. Seas would freeze.'
+      : gets < 1.5 * z.hot ? 'a little too much. In the model its water would slowly escape to space.'
+      : 'far too much for the zone. It could not hold on to seas.';
+    told(on?.[0] === 'the Earth' ? 'The Earth, at its own distance, is inside the zone, close to its inner edge. It has seas, and life.'
+      : `${who} gets ${show(gets, 2)} times the light the Earth does from ${s.name}: ${verdict}`);
     press((b) => b.dataset.star === id);
   };
   const choose = (next: StarId) => { id = next; slider.value = String(STARS[id].start / STARS[id].view); draw(); };
@@ -112,7 +127,7 @@ export function habitable({ host, slider, value, presets, press, told }: Parts):
 
 export function shift({ host, slider, value, presets, press, told }: Parts): Control {
   const moved = [...host.querySelectorAll<HTMLElement>('[data-shifted]')], near = find<HTMLElement>(host, '[data-near]');
-  const arrow = find<HTMLElement>(host, '[data-way]'), note = find<HTMLElement>(host, '[data-scale]');
+  const arrow = find<HTMLElement>(host, '[data-way]'), source = find<HTMLElement>(host, '[data-source]'), note = find<HTMLElement>(host, '[data-scale]');
   const ticks = [...host.querySelectorAll<HTMLElement>('[data-nm]')];
   // each step of the slider is about a tenth faster, from 1 km a second to a tenth of light speed
   const TOP = 30000, DECADES = Math.log10(TOP);
@@ -127,7 +142,9 @@ export function shift({ host, slider, value, presets, press, told }: Parts): Con
     ticks.forEach((t, i) => { t.textContent = `${(rest + (i - 1) * half).toFixed(half < 5 ? 1 : 0)} nm`; });
     note.textContent = `Close-up of the red line, stretched ${Math.round(160 / half).toLocaleString('en-GB')} times. The dashed mark is where it is in a laboratory.`;
     const speed = `${Math.abs(v).toLocaleString('en-GB')}\u00a0km a second`;
-    arrow.textContent = v === 0 ? 'Standing still' : v > 0 ? `Moving away at ${speed} →` : `← Coming towards us at ${speed}`;
+    source.textContent = v === -300 ? 'From the Andromeda galaxy' : 'From the star';
+    const short = `${Math.abs(v).toLocaleString('en-GB')} km/s`;
+    arrow.textContent = v === 0 ? 'Standing still' : v > 0 ? `Away, ${short} →` : `← Towards us, ${short}`;
     value.textContent = v === 0 ? '0 km/s' : `${speed.replace(' a second', '/s').replace('km/s', 'km/s')} ${v > 0 ? 'away' : 'towards us'}`;
     const size = Math.abs(by) < 0.1 ? Math.abs(by).toFixed(3) : Math.abs(by).toFixed(Math.abs(by) < 10 ? 2 : 1);
     told(v === 0 ? 'A star standing still: its red hydrogen line is where a laboratory finds it, at 656.28 nm.'
