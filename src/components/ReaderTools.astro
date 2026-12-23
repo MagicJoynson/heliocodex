@@ -11,8 +11,8 @@ const lesson = lessonOf(path);
 <section class:list={['reader-tools', variant === 'top' && 'rt-top']} aria-label="This page" data-title={title} data-url={url} data-path={path.replace(/(.)\/$/, '$1')} data-lesson={lesson ?? undefined}>
   <div class="rt-row">
     <div class="rt-group" aria-label="Keep">
-      <button type="button" class="rt-btn" data-save hidden>{variant === 'top' ? 'Save' : 'Save this page'}</button>
-      {lesson && <button type="button" class="rt-btn" data-read hidden>{variant === 'top' ? 'Mark as read' : 'Mark this lesson as read'}</button>}
+      <button type="button" class="rt-btn" data-save data-long={variant === 'top' ? 'Saved: remove' : undefined} hidden>{variant === 'top' ? 'Save' : 'Save this page'}</button>
+      {lesson && <button type="button" class="rt-btn" data-read data-long={variant === 'top' ? 'Marked as read: undo' : undefined} hidden>{variant === 'top' ? 'Mark as read' : 'Mark this lesson as read'}</button>}
     </div>
     <div class="rt-group" aria-label="Share and report">
       <button type="button" class="rt-btn" data-share hidden>{variant === 'top' ? 'Share' : 'Share this page'}</button>
@@ -43,6 +43,12 @@ const lesson = lessonOf(path);
 .rt-top { background: none; padding: 0; border: 0; margin-top: 1.5rem; pointer-events: auto; }
 .rt-top .rt-row, .rt-top .rt-group { gap: .5rem .6rem; }
 .rt-top .rt-btn { padding: .6rem .85rem; }
+/* The row sits inside the opening, so nothing in it may grow once the page is drawn: each button holds its place before
+   the script shows it, and is already wide enough for the longer words it takes when pressed. */
+.rt-top .rt-btn[hidden] { display: inline-flex; visibility: hidden; }
+.rt-top .rt-btn[data-long] { flex-direction: column; justify-content: center; }
+.rt-top .rt-btn[data-long]::after { content: attr(data-long) / ''; height: 0; overflow: hidden; visibility: hidden; }
+@media (scripting: none) { .rt-top .rt-btn[hidden] { display: none; } }
 </style>
 
 <script>
@@ -69,15 +75,18 @@ const lesson = lessonOf(path);
     // the row's own button, and the one where a lesson's questions end
     const reads = [...document.querySelectorAll<HTMLButtonElement>('button[data-read]')];
     const path = box.dataset.path || location.pathname, lesson = box.dataset.lesson;
+    let pressed = false;
     const show = () => {
       const k = load();
       const saved = isSaved(k, path);
       save.textContent = top ? (saved ? 'Saved: remove' : 'Save') : (saved ? 'Saved: remove' : 'Save this page'); save.setAttribute('aria-pressed', String(saved));
       if (lesson) for (const read of reads) { const r = isRead(k, lesson); read.textContent = r ? 'Marked as read: undo' : top && box.contains(read) ? 'Mark as read' : 'Mark this lesson as read'; read.setAttribute('aria-pressed', String(r)); }
-      keep.hidden = !(saved || (lesson && isRead(k, lesson)));
+      // at the top of a lesson the note appears only when the reader presses a button, so that nothing moves on arrival
+      if (!top || pressed) keep.hidden = !(saved || (lesson && isRead(k, lesson)));
     };
     try { localStorage.getItem('heliocodex-saved'); save.hidden = false; if (lesson) for (const read of reads) read.hidden = false; show(); } catch (e) { /* storage refused: the buttons stay hidden */ }
     save.addEventListener('click', () => {
+      pressed = true;
       const k = toggleSaved(load(), path, title);
       if (!isSaved(k, path) && !isSaved(load(), path)) { note('Your saved list is full: remove a page first'); return; }
       if (!write(k)) { note('This browser would not keep it'); return; }
@@ -85,6 +94,7 @@ const lesson = lessonOf(path);
     });
     for (const read of reads) read.addEventListener('click', () => {
       if (!lesson) return;
+      pressed = true;
       const k = toggleRead(load(), lesson);
       if (!write(k)) { note('This browser would not keep it'); return; }
       announce(); show(); note(isRead(k, lesson) ? 'Marked as read' : 'Marked as not read');

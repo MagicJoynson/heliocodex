@@ -1,0 +1,80 @@
+---
+// "Two from last time": two questions from lessons earlier in a route that this reader has marked as read.
+// It stays hidden, with nothing in its place, until there is one. It reads the list kept by lib/keep.ts and writes nothing.
+import { PACKS } from '../../lib/learn/packs';
+import { allLessons } from '../../lib/v2/margin/content';
+import { questionsFor } from '../../lib/learn/questions';
+import { supText } from '../../lib/record';
+// `wrap` is for pages whose body is not already inside the reading column.
+interface Props { id: string; wrap?: boolean }
+const { id, wrap } = Astro.props;
+const earlier = [...new Set(PACKS.flatMap((p) => {
+  const order = p.stages.flatMap((s) => s.lessons);
+  const at = order.indexOf(id);
+  return at > 0 ? order.slice(0, at) : [];
+}))];
+const lessons = await allLessons();
+// the first two questions of each earlier lesson's first look travel with the page, hidden until the script picks
+const sets = earlier.flatMap((x) => {
+  const lesson = lessons.find((l) => l.id === x);
+  const first = lesson?.levels.find((l) => l.id.endsWith('/first-look'));
+  const questions = lesson && first && questionsFor(lesson, first);
+  return lesson && questions ? [{ id: x, title: lesson.data.title, questions: questions.slice(0, 2) }] : [];
+});
+---
+{sets.length > 0 && (
+  <Fragment>
+    <div class:list={['recall-wrap', { reading: wrap }]} hidden>
+      <section class="recall" aria-labelledby="recall-h">
+        <div class="recall-head">
+          <h2 id="recall-h">Two from last time</h2>
+          <p>From lessons you have marked as read. Answer in your head, then check, or carry straight on.</p>
+        </div>
+        <div>
+          {sets.map((set) => (
+            <ol data-from={set.id} hidden>
+              {set.questions.map((x) => (
+                <li hidden>
+                  <p class="recall-from">{set.title}</p>
+                  <details>
+                    <summary><span class="recall-q" set:html={supText(x.q)} /><span class="recall-show">Answer</span></summary>
+                    <div class="recall-a"><p set:html={supText(x.a)} />{x.why && <p set:html={supText(x.why)} />}</div>
+                  </details>
+                </li>
+              ))}
+            </ol>
+          ))}
+        </div>
+      </section>
+    </div>
+    <script is:inline src="/recall.js"></script>
+  </Fragment>
+)}
+
+<style is:global>
+  .recall { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: .8rem clamp(24px, 5vw, 72px); margin: clamp(20px, 3vw, 40px) auto 0; padding: clamp(18px, 2.4vw, 28px) 0 0; border-top: 1px solid var(--rule, rgba(236,231,220,.18)); }
+  .recall-wrap[hidden] { display: none; }
+  .recall-wrap.reading { padding-block: 0; }
+  /* the same space before the next rule line as on the lessons with a guess straight after */
+  .recall-wrap:not(.reading) { padding-bottom: clamp(52px, 7vw, 100px); }
+  .recall h2 { margin: 0 0 .4rem; font: 400 1.45rem/1.2 var(--display, 'Fraunces Variable', 'Fraunces Fallback', Georgia, serif); }
+  .recall-head p { margin: 0; max-width: 22rem; font: 300 1rem/1.5 'Spectral', Georgia, serif; color: var(--ink-soft, #cfc9bc); }
+  .recall ol { list-style: none; margin: 0; padding: 0; }
+  .recall ol[hidden], .recall li[hidden] { display: none; }
+  .recall ol:not([hidden]) ~ ol:not([hidden]) { border-top: 1px solid var(--rule, rgba(236,231,220,.18)); margin-top: .5rem; padding-top: .7rem; }
+  .recall li { margin: 0; padding: 0; max-width: none; }
+  .recall li::before { content: none; }
+  .recall li + li { border-top: 1px solid var(--rule, rgba(236,231,220,.18)); margin-top: .5rem; padding-top: .7rem; }
+  .recall-from { margin: 0 0 4px; font: 400 .9375rem/1.4 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .06em; color: var(--ink-faint, #a59f92); }
+  .recall summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 44px; padding: .3rem 0; }
+  .recall summary::-webkit-details-marker { display: none; }
+  .recall-q { font: 400 1.15rem/1.4 'Spectral', Georgia, serif; color: var(--ink, #ebe6db); }
+  .recall-show { flex: none; font: 400 .9375rem/1.3 'IBM Plex Mono', ui-monospace, monospace; color: var(--accent, #ffb347); }
+  .recall-show::after { content: '+' / ''; margin-left: .5rem; }
+  .recall details[open] .recall-show::after { content: '−' / ''; }
+  .recall summary:focus-visible { outline: 2px solid var(--accent, #ffb347); outline-offset: 2px; }
+  .recall-a { padding-top: 4px; font: 300 1.05rem/1.55 'Spectral', Georgia, serif; color: var(--ink-soft, #cfc9bc); }
+  .recall-a p { margin: 0 0 .4rem; max-width: 34rem; }
+  @media (max-width: 760px) { .recall { grid-template-columns: minmax(0, 1fr); } .recall-head p { display: none; } }
+  @media print { .recall { display: none; } }
+</style>

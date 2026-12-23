@@ -20,7 +20,7 @@ questions:
     why: "Facing the chair all the way means your body must point to each wall in turn, so one full trip round gives one full turn."
   - kind: mistake
     q: "Does the Moon not spin, because we always see the same face?"
-    a: "It does spin: exactly once for each trip round the Earth."
+    a: "No, it does spin: exactly once for each trip round the Earth."
     why: "Always facing the same way towards us means turning once each orbit, not standing still."
 ---
 A moon is a natural object that orbits a planet. The planet orbits the Sun, and the moon goes along with it, circling as they travel.

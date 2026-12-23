@@ -13,6 +13,7 @@ import Stage from './Stage.astro';
 import PackLinks from './PackLinks.astro';
 import Predict from './Predict.astro';
 import WrongIdea from './WrongIdea.astro';
+import Recall from './Recall.astro';
 import Questions from './Questions.astro';
 import Guess from './Guess.astro';
 import { questionsFor } from '../../lib/learn/questions';
@@ -23,7 +24,7 @@ import MovedAnchors from './MovedAnchors.astro';
 import VideoEmbeds from '../VideoEmbeds.astro';
 import '../../styles/reading.css';
 import '../../styles/lesson.css';
-import { loadScenes } from '../../lib/learn/stories';
+import { loadScenes, openingCaption } from '../../lib/learn/stories';
 import { resolveSteps, runsOf } from '../../lib/learn/steps';
 import ReaderTools from '../ReaderTools.astro';
 import { packsOf } from '../../lib/learn/packs';
@@ -52,6 +53,7 @@ const named = recordsForLesson({ id: lesson.id, title: lesson.data.title, summar
 const worthKnowing = facts.filter((f) => f.about.includes(lesson.id)).slice(0, 5);
 const nextId = packsOf(lesson.id)[0]?.after ?? lesson.data.next[0];
 const nextLesson = nextId ? lessons.find((l) => l.id === nextId) : undefined;
+const opening = await openingCaption(lesson.id);
 const title = (id: string) => lessons.find((l) => l.id === id)!.data.title;
 const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', theory: 'From a model, not a direct measurement' } as const;
 ---
@@ -68,10 +70,11 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
         <a class="l-begin" href={predict ? '#predict' : lesson.data.guess ? `#guess-q-${lesson.id}` : '#first-look'}>Begin</a>
         <ReaderTools title={lesson.data.title} path={`/learn/${lesson.id}`} variant="top" />
       </div>
-      <p class="cap" data-caption></p>
+      <p class="cap" data-caption>{opening}</p>
     </header>
 
     {predict && <Predict data={predict} />}
+    <Recall id={lesson.id} wrap />
     {lesson.data.guess && <div class="reading"><Guess guess={lesson.data.guess} id={lesson.id} /></div>}
 
     <section class="story" id="first-look" data-story>

@@ -152,7 +152,7 @@ Heliocodex sets no cookies. It keeps up to eight small things in your browser, a
 - a one-word note in local storage that says whether you want motion reduced, which exists only once you use the "Reduce motion" switch or the motion setting in the 3D view;
 - a one-word note in session storage, kept only until you close the tab, if the 3D view's graphics fail on your device and the page has to restart on a different graphics method;
 - two notes in session storage, also kept only until you close the tab: the page you were reading when you stepped into the 3D view, with how far down it you were, so the 3D view can offer a way back, and the place you were last looking at in the 3D view, so that going back in the same tab carries on from there;
-- a short list in local storage of the pages you saved and the lessons you marked as read, which exists only once you press "Save this page" or "Mark this lesson as read"; and
+- a short list in local storage of the pages you saved and the lessons you marked as read, used to offer you the next lesson and to ask you questions from ones you have read, which exists only once you press "Save this page" or "Mark this lesson as read"; and
 - a note in local storage that says you have chosen not to be counted, which exists only if you use the switch on the cookies page.
 
 None of them is used for advertising or tracking, and none is sent to us. You can remove the first with **Forget my place**, the saved pages and read lessons on the [Saved and read](/saved) page, or all of them by clearing this site's data in your browser.
@@ -288,6 +288,7 @@ You also have the right to complain to the Information Commission, which regulat
 We review this policy at least once a year and whenever we change how the site handles personal data. If we make a change, we'll update this page before the change takes effect and change the date at the top. If a change significantly affects how we use data we already hold about you, and we have your contact details, we'll tell you directly. Earlier versions are available on request.
 
 - **23 December 2026.** Added the "Reduce motion" switch, which keeps one word in your browser.
+- **23 December 2026.** Said that your list of read lessons is also used to ask you questions from them on later lessons in a route.
 - **11 November 2026.** Added visit counting with Cloudflare Web Analytics.
 - **11 November 2026.** First version, written for the launch of the new Heliocodex.
 

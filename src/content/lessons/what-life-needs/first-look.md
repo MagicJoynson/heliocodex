@@ -22,7 +22,7 @@ questions:
     why: "The vent communities get their energy from chemicals in the hot water, not from sunlight, and they were found in 1977."
   - kind: mistake
     q: "Can water bears survive in space with no water at all?"
-    a: "They survive dried out, but they cannot grow until water returns."
+    a: "Yes, dried out, but they cannot grow until water returns."
     why: "Water bears dry out and shut down, and come back to life and grow only when water returns, so they survive space but do not live there."
 ---
 Everything known about life comes from one place. This is it. Nobody has yet found a living thing, or the trace of one, anywhere else. So to guess where else life might be, the only thing to do is to ask what life here cannot do without, and then go looking for worlds that have it.

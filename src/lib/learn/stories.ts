@@ -26,3 +26,6 @@ export const loadScenes: Record<string, () => Promise<{ lens: Scene; steps: Step
 /** Lessons whose control stands inside the story, after this step (counted from 0), in place of the moving picture
  *  that showed the same thing. */
 export const TRY_AFTER: Record<string, number> = { 'how-planets-are-found': 2, 'the-habitable-zone': 0, 'redshift-and-the-doppler-effect': 1 };
+
+/** The words under the opening picture, known when the page is built, so that the script writing them later moves nothing. */
+export const openingCaption = async (id: string) => (await files[`./scenes/${id}.ts`]?.())?.lens.caption ?? '';

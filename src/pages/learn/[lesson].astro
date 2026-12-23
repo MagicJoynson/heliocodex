@@ -9,6 +9,7 @@ import PackLinks from '../../components/learn/PackLinks.astro';
 import WrongIdea from '../../components/learn/WrongIdea.astro';
 import RecordsNamed from '../../components/learn/RecordsNamed.astro';
 import { recordsForLesson } from '../../lib/record-links';
+import Recall from '../../components/learn/Recall.astro';
 import Questions from '../../components/learn/Questions.astro';
 import Guess from '../../components/learn/Guess.astro';
 import { questionsFor } from '../../lib/learn/questions';
@@ -102,6 +103,8 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
     )}
     {pic && <style is:inline set:html={`.prose figure:has(img[src="${pic.src}"]) { display: none; }`} />}
   </header>
+
+  <Recall id={lesson.id} />
 
   {levels.filter((l) => l.id === 'first-look').map((l) => (
     <section class="row" id={l.id}>

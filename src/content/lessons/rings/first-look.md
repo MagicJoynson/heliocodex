@@ -28,7 +28,7 @@ questions:
     why: "If the rings were a solid disc no starlight could get through, so the light must pass through gaps between the pieces."
   - kind: mistake
     q: "Could a spacecraft fly through the gap between the rings and Saturn?"
-    a: "It could. Cassini did it 22 times in 2017 and came to no harm."
+    a: "Yes. Cassini did it 22 times in 2017 and came to no harm."
     why: "The gap between the rings and the planet holds almost no material, so little can hit a craft crossing it."
 ---
 Saturn's rings look solid, like a hat brim. They are not.
