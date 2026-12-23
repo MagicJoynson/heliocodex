@@ -48,6 +48,8 @@ export interface Cruise {
   swing?: number;
   /** how far out to swing round to the arrival side when it is too far round to get there on the way in, metres */
   swingAt?: number;
+  /** the planet the place goes round, so that the way there never passes through it */
+  host?: Focus;
   /** a trip that only pulls back, out past everything near: see `Back` */
   back?: boolean;
 }
@@ -79,6 +81,8 @@ interface Run {
   off: V3;
   /** a push to one side, so that the way out never goes through the world you are leaving */
   bow: { n: V3; by: number; at: number } | null;
+  /** the worlds the way must go round: the one left, and the planet of a moon */
+  solid: { centre: () => V3; radius: number }[];
 }
 
 const UP: V3 = [0, 1, 0];
@@ -407,6 +411,11 @@ export function createFlight(canvas: HTMLElement) {
     let p = add(to, scale(dir, done ? c.d1 : r.far - gone));
     p = add(p, scale(r.off, 1 - smooth(0, 0.3 * r.far, gone)));
     if (r.bow && !done) p = add(p, scale(r.bow.n, ((r.bow.by * 2 * gone * r.bow.at) / (gone * gone + r.bow.at * r.bow.at)) * (1 - smooth(0, 0.3 * r.far, gone))));
+    // and round anything solid in the way: the push grows only very near the surface, and smoothly
+    if (!done) for (const w of r.solid) {
+      const v = sub(p, w.centre()), d = len(v), keep = w.radius * 1.08;
+      if (d > 0 && d < keep * 2) p = add(w.centre(), scale(v, Math.pow(1 + Math.pow(keep / d, 16), 1 / 16)));
+    }
     return { p, dir };
   }
 
@@ -835,7 +844,7 @@ export function createFlight(canvas: HTMLElement) {
       let cs = c0, ds = dir0;
       const toT = sub(c.to.centre(), pos);
       // a journey to something far off is one movement (see Run), and is aimed exactly
-      const journey = c.secs < 0 && !reduced && !c.back && len(toT) > d1 * 3;
+      const journey = c.secs < 0 && !reduced && !c.back && len(toT) > d1 * 1.3;
       // how far out a journey has finished coming round to the arrival side
       const mid = Math.min(Math.max(d1 * 4, c.swingAt ?? d1 * 40), len(toT) / 2);
       if (c.secs !== 0 && !reduced && len(toT) > 1) {
@@ -868,7 +877,7 @@ export function createFlight(canvas: HTMLElement) {
         const far = len(toT), h = Math.min(d0, far / 4);
         const all = Math.log((far - d1 + h) / d1) - Math.log(h / far);
         // the time to come round at a comfortable rate
-        const spin = way.long > 0.01 ? Math.min(5, spinFor(way.at)) : 0;
+        const spin = way.long > 0.01 ? clamp(spinFor(way.at), 1.4, 5) : 0; // never so quick that it starts and stops with a jolt
         const up = 1.5, down = 3.6, t0 = 0.2 * turn;
         // it goes round only once it is facing the way, so the view is never doing both
         const hold = Math.max(0, all / 3.6 - up / 2 - down / 2, round ? Math.max(0.6 * spin - 0, turn + spin + 0.5 - t0 - up - down) : 0);
@@ -883,7 +892,8 @@ export function createFlight(canvas: HTMLElement) {
             bow = { n, by: near.radius * 1.35 - miss, at: Math.max(at, near.radius * 0.3) };
           }
         }
-        run = { t0, up, hold, down, k, far, h, way: way.at, turnFrom: 0, turnTo: 0, off: sub(sub(pos, scale(ds, far)), c.to.centre()), bow };
+        run = { t0, up, hold, down, k, far, h, way: way.at, turnFrom: 0, turnTo: 0, off: sub(sub(pos, scale(ds, far)), c.to.centre()), bow,
+          solid: [...(near && near.radius > 0 ? [{ centre: () => near.centre, radius: near.radius }] : []), ...(c.host && c.host.radius > 0 && c.host.radius !== near?.radius ? [c.host] : [])] };
         const end = t0 + up + hold + down;
         // the view goes round the place between setting off and the place beginning to show
         const when = (dist: number) => {

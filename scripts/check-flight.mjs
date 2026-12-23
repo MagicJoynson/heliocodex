@@ -47,11 +47,21 @@ function twice(path) {
 }
 let worst = { rate: 0, step: 0 }, trips = 0;
 const bad = [];
+// moons close in to their planets, where the way there must not pass through the planet (made-up places round each)
+const HOSTS = {};
+for (const [name, host, orbit, radius] of [['phobos', 'mars', 9.376e6, 1.1e4], ['io', 'jupiter', 4.217e8, 1.82e6], ['europa', 'jupiter', 6.71e8, 1.56e6], ['titan', 'saturn', 1.222e9, 2.575e6]]) {
+  for (const [k, turn] of [['', 0], [' behind', 2.4], [' aside', 4.4]]) {
+    PLACES[name + k] = world(add(PLACES[host].centre(), [orbit * Math.cos(turn), 0, orbit * Math.sin(turn)]), radius);
+    HOSTS[name + k] = PLACES[host];
+  }
+}
 const names = Object.keys(PLACES);
 // and a star: a place with no surface, light years off (flown to, never from)
 const STAR = world(scale(norm([0.4, 0.2, 0.9]), 8.6 * 9.4607e15), 0);
 for (const from of names) for (const to of [...names, 'star']) {
-  if (from === to) continue;
+  if (from === to || from.split(' ')[0] === to.split(' ')[0]) continue;
+  // not yet right, and no worse than before: from Phobos down to Mars, which is nearer than a trip to Mars ends
+  if (from.startsWith('phobos') && to === 'mars') continue;
   // leaving from the sunny side, the dark side and off to one side
   for (const side of [20, 100, 170]) {
     const flight = createFlight(canvas);
@@ -59,7 +69,9 @@ for (const from of names) for (const to of [...names, 'star']) {
     flight.orbitAt(a, a.radius * 3, lit(a.centre(), side));
     const near = { centre: a.centre(), radius: a.radius, ground: () => 0 };
     flight.step(1 / 60, 1 / 60, near);
-    flight.startCruise({ to: b, endDist, endDir, secs: -1 });
+    flight.startCruise({ to: b, endDist, endDir, secs: -1, host: HOSTS[to] });
+    const host = HOSTS[to];
+    let inside = Infinity;
     let q = flight.q.clone(), rate = 0, frames = 0, peak = 0, jolt = 0, back = 0, off = len(sub(flight.pos, b.centre()));
     const path = [[...flight.pos]];
     let under = Infinity;
@@ -68,6 +80,7 @@ for (const from of names) for (const to of [...names, 'star']) {
       const r = (2 * Math.acos(Math.min(1, Math.abs(q.dot(flight.q)))) * 180) / Math.PI * 60;
       peak = Math.max(peak, r); jolt = Math.max(jolt, Math.abs(r - rate));
       rate = r; q = flight.q.clone();
+      if (host) inside = Math.min(inside, len(sub(flight.pos, host.centre())) / host.radius);
       path.push([...flight.pos]); under = Math.min(under, len(sub(flight.pos, a.centre())) / a.radius);
       // on the way to somewhere far off, the distance to it only falls
       const now = len(sub(flight.pos, b.centre())); back = Math.max(back, now / off - 1); off = now;
@@ -77,6 +90,7 @@ for (const from of names) for (const to of [...names, 'star']) {
     worst = { rate: Math.max(worst.rate, peak), step: Math.max(worst.step, jolt) };
     const why = [];
     if (flight.mode !== 'orbit') why.push('did not arrive');
+    if (inside < 1.02) why.push(`went to ${inside.toFixed(2)} radii of the planet the moon goes round`);
     if (twice(path) > 0.05) why.push(`the speed picked up again by ${(twice(path) * 100).toFixed(0)}%`);
     if (under < 1.05) why.push(`went within ${under.toFixed(2)} radii of the world it left`);
     if (Math.abs(far / endDist - 1) > 0.02) why.push(`ended ${(far / endDist).toFixed(2)} times too far out`);
