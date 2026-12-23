@@ -960,8 +960,15 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       ...['neptune', 'uranus', 'saturn', 'jupiter'].map((p) => ({ text: PLANET_NAMES[p], go: p, dir: sub(planetPos[p], cam), hot: cruising && p === focusKey, alpha: covered(p) ? 0 : Math.max(wide * apart, named(p) * 0.9) })),
       { text: 'The Sun', go: 'sun', dir: sunRel, hot: cruising && focusKey === 'sun', alpha: beside && beside.d < len(sunRel) && vdot(beside.dir, norm(sunRel)) > Math.cos(beside.ang * 1.05) ? 0 : wide * (1 - smooth(14, 40, sunPx)) * (1 - smooth(800, 1000, fromSunAU)) },
       ...['mars', 'earth', 'venus', 'mercury'].map((p) => ({ text: PLANET_NAMES[p], go: p, dir: sub(planetPos[p], cam), hot: cruising && p === focusKey, alpha: covered(p) ? 0 : Math.max(wide * apart, named(p) * 0.9) })),
-    ].filter((x) => x.alpha > 0.01);
-    deep.update({ cam, quaternion: camera.quaternion, fovDeg: camera.fov, heightPx: o.canvas.clientHeight, widthPx: o.canvas.clientWidth, starGain: sky.starGain.value, extra, trip: cruising ? focusKey : '' });
+    ];
+    // a moon is too faint a dot to find on the way to it, so its name marks the place until its globe can be seen
+    const toMoon = cruising && !PLANETS.includes(focusKey) && focusKey !== 'sun' && !!system.body(focusKey);
+    if (toMoon) {
+      const d = len(sub(posOf(focusKey), cam));
+      extra.push({ text: system.body(focusKey)!.name, go: focusKey, dir: sub(posOf(focusKey), cam), hot: true, alpha: (radOf(focusKey) / d) * pxPerRad0 > 40 ? 0 : 0.9 });
+    }
+    const tripAt = cruising && (PLANETS.includes(focusKey) || focusKey === 'sun' || toMoon) ? sub(posOf(focusKey), cam) : undefined;
+    deep.update({ cam, quaternion: camera.quaternion, fovDeg: camera.fov, heightPx: o.canvas.clientHeight, widthPx: o.canvas.clientWidth, starGain: sky.starGain.value, extra: extra.filter((x) => x.alpha > 0.01), trip: cruising ? focusKey : '', tripAt });
 
     // light: from the Sun's direction (only the direction matters)
     // the walkable ground is lit from where the Sun is as seen from that world, not from the camera

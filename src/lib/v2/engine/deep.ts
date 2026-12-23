@@ -268,6 +268,8 @@ export interface DeepView {
   extra?: { text: string; dir: V3; alpha: number; hot?: boolean; /** where a click on the name goes */ go?: string }[];
   /** on a trip: where to (as `go` above). Only that name and ones well clear are shown, and it keeps the side it was given */
   trip?: string;
+  /** the direction of the place the trip is for */
+  tripAt?: V3;
 }
 
 export function createDeep(o: { scene: THREE.Scene; far: number; particles: number; labelsAfter: HTMLElement; pxRatio: number; onPick?: (id: string) => void }) {
@@ -862,12 +864,14 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     if (tripTo) {
       // on a trip the worlds bunch and part all the time, and names that hop about are worse than none
       const to = list.find((it) => it.e.go === tripTo);
+      const at = view.tripAt ? project(view.tripAt) : null;
       if (to) {
         // once the name has a side it stays on it
         const sides = SLOTS.map((_, i) => i).filter((i) => tripSlot < 0 || (SLOTS[i][0] < 0) === (SLOTS[tripSlot][0] < 0));
         if (put(to, tripSlot < 0 ? sides : [tripSlot, ...sides])) tripSlot = slotOf.get(to.e.text)!;
       }
-      for (const it of list) if (it !== to && list.every((o) => o === it || Math.hypot(o.p[0] - it.p[0], o.p[1] - it.p[1]) > 90)) put(it, [0]);
+      // and no name near where we are going, or once its globe has taken over the view: it would be read as that world's
+      if (to || !at) for (const it of list) if (it !== to && (!at || Math.hypot(at[0] - it.p[0], at[1] - it.p[1]) > 90) && list.every((o) => o === it || Math.hypot(o.p[0] - it.p[0], o.p[1] - it.p[1]) > 90)) put(it, [0]);
       return;
     }
     // first the names that fit right beside their worlds, then the ones that have to be set to one side: on a small
