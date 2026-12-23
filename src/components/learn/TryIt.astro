@@ -2,7 +2,7 @@
 // One thing the reader can change, a reset, and a sentence that says what happens (HR-034). The sums are in
 // src/lib/learn/tryit.ts. The section is hidden until the script runs: without it the lesson's still pictures
 // say the same things.
-import { SIX, CIRCLE, ESCAPE, EARTH_R, CANNON_UP, R0 } from '../../lib/learn/tryit';
+import { SIX, CIRCLE, EARTH_R, CANNON_UP, R0 } from '../../lib/learn/tryit';
 
 interface Props { kind: 'tilt' | 'cannon' | 'startemp' }
 const { kind } = Astro.props;
@@ -94,7 +94,7 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
     {kind === 'cannon' && (
       <>
         <div class="works-presets" role="group" aria-label="Speeds">
-          {[[4, 'Slow'], [7.5, 'Nearly'], [+CIRCLE.toFixed(2), 'A circle'], [9, 'Faster'], [+ESCAPE.toFixed(2), 'Gone']].map(([v, name]) => <button type="button" data-v={v} aria-pressed="false">{name}</button>)}
+          {[[4, 'Slow'], [7.5, 'Nearly'], [+CIRCLE.toFixed(2), 'A circle'], [9, 'Faster'], [11, 'Gone']].map(([v, name]) => <button type="button" data-v={v} aria-pressed="false">{name}</button>)}
         </div>
         <label class="ti-slide">Speed of the ball <output data-value></output>
           <input type="range" min="2" max="12" step="0.01" value="4" />
@@ -173,7 +173,7 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
         ball.setAttribute('r', String(5 * unit));
         value.textContent = `${v.toFixed(2)} km/s (${(Math.round((v * 3600) / 100) * 100).toLocaleString('en-GB')} km/h)`;
         const far = `${(Math.round(shot.height / 10) * 10).toLocaleString('en-GB')}\u00a0km`;
-        const lap = shot.period < 5400 * 2 ? `${Math.round(shot.period / 60)}\u00a0minutes` : `${show(shot.period / 3600, 2)}\u00a0hours`;
+        const lap = shot.period < 5400 * 2 ? `${Math.round(shot.period / 60)}\u00a0minutes` : shot.period < 2 * 86400 ? `${show(shot.period / 3600, 2)}\u00a0hours` : `${Math.round(shot.period / 86400).toLocaleString('en-GB')}\u00a0days`;
         told(shot.kind === 'lands' ? `The ball falls and hits the ground about ${(Math.round(shot.round / 100) * 100).toLocaleString('en-GB')}\u00a0km round from the cannon.`
           : shot.kind === 'air' ? `The ball nearly gets round, but dips into the air on the far side. The air would slow it and bring it down.`
           : shot.kind === 'low' ? `The ball gets all the way round, dipping to ${far} above the ground on the far side. It is in orbit, once round in ${lap}.`
