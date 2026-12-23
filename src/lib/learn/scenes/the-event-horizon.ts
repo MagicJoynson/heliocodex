@@ -151,7 +151,7 @@ const spaceScene: Scene = {
 // ---- 4. the photograph
 const photoOfM87 = photoScene({
   src: '/img/learn/m87-black-hole-eht.jpg',
-  caption: 'A real photograph, not a drawing: the black hole in the galaxy M87, in radio waves, by the Event Horizon Telescope. Published 10 April 2019. Credit: EHT Collaboration, CC BY 4.0. The marks were added here. The event horizon itself is about two fifths the width of the dark patch.',
+  caption: 'A picture made from radio signals: the black hole in the galaxy M87, by the Event Horizon Telescope. Published 10 April 2019. Credit: EHT Collaboration, CC BY 4.0. The marks were added here. The event horizon itself is about two fifths the width of the dark patch.',
   say: ['M87*, about 55 million light years away', 'As heavy as 6.5 billion Suns'],
   zoom: [0.98, 1.12],
   pointers: [

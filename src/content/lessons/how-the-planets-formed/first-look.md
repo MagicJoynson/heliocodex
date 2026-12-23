@@ -29,7 +29,7 @@ The cloud fell in on itself. Most of it went to the middle and became the Sun. T
 
 <figure class="photo">
   <img src="/img/learn/hl-tauri-disc-alma.jpg" alt="A glowing orange disc seen at a tilt, made of bright rings with dark gaps between them, round a bright centre." width="900" height="900" loading="lazy" />
-  <figcaption><b data-k="model">A model, made from radio measurements.</b> This is happening now round other stars. The disc of dust round the young star HL Tauri, about 450 light years away, taken in 2014 by the ALMA radio telescopes in Chile. The colour was chosen. The dark gaps may be lanes swept clear by planets as they form. Credit: ALMA (ESO/NAOJ/NRAO), CC BY 4.0.</figcaption>
+  <figcaption><b data-k="model">A picture made from radio signals.</b> This is happening now round other stars. The disc of dust round the young star HL Tauri, about 450 light years away, taken in 2014 by the ALMA radio telescopes in Chile. The colour was chosen. The dark gaps may be lanes swept clear by planets as they form. Credit: ALMA (ESO/NAOJ/NRAO), CC BY 4.0.</figcaption>
 </figure>
 
 In the disc, grains of dust bumped into each other and stuck. Specks became pebbles. Pebbles became boulders, and boulders became lumps the size of mountains. The biggest lumps pulled in the others with their gravity, and grew into planets.

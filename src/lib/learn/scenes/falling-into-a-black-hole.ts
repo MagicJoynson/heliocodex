@@ -14,7 +14,7 @@ export const lens = photoScene({ src: '/img/learn/black-hole-disc-simulation-nas
 
 const ours = photoScene({
   src: '/img/learn/sagittarius-a-star-eht.jpg',
-  caption: 'A real picture made from radio waves: Sagittarius A*, the black hole at the centre of our galaxy, published on 12 May 2022. The orange is a colour chosen for the picture. Credit: EHT Collaboration, CC BY 4.0.',
+  caption: 'A picture made from radio signals: Sagittarius A*, the black hole at the centre of our galaxy, published on 12 May 2022. The orange is a colour chosen for the picture. Credit: EHT Collaboration, CC BY 4.0.',
   say: ['The real thing', '4.3 million Suns, and the place this fall is aimed at'], zoom: [0.85, 1], focus: [0.5, 0.5], tag: 'Radio picture',
 });
 

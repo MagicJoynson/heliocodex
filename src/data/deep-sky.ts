@@ -5070,12 +5070,12 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/sagittarius-a-star-eht.jpg', width: 1200, height: 1200,
       alt: 'A fuzzy orange-yellow ring of glowing gas on a black background, with a dark centre.',
-      caption: '<b data-k="model">A model: a radio image, not a photograph of light.</b> The first picture of Sagittarius A*, from the Event Horizon Telescope, reduced in size. The orange is a colour chosen for the radio signal. Credit: EHT Collaboration, by way of ESO. CC BY 4.0.',
+      caption: '<b data-k="model">A picture made from radio signals.</b> The first picture of Sagittarius A*, from the Event Horizon Telescope, reduced in size. The orange is a colour chosen for the radio signal. Credit: EHT Collaboration, by way of ESO. CC BY 4.0.',
     },
     photo2: {
       src: '/img/learn/stars-round-sagittarius-a-gravity-2021.jpg', width: 1280, height: 1280, beside: 'How its mass is measured',
       alt: 'Five fuzzy orange dots on black, four of them close together. One of the four is at the centre of the picture.',
-      caption: '<b data-k="photograph">A photograph, in infrared light.</b> The dot in the middle is Sagittarius A* itself: not the black hole, which gives off no light, but the glow of hot gas close round it. The other bright dots are stars circling it. Made at the end of July 2021 by joining the light of the four big telescopes of the Very Large Telescope. The colour was chosen. Credit: ESO/GRAVITY collaboration, CC BY 4.0.',
+      caption: '<b data-k="model">A model, made by joining the light of four telescopes.</b> The dot in the middle is Sagittarius A* itself: not the black hole, which gives off no light, but the glow of hot gas close round it. The other bright dots are stars circling it. It was made at the end of July 2021 with the four big telescopes of the Very Large Telescope. The colour was chosen. Credit: ESO/GRAVITY collaboration, CC BY 4.0.',
     },
     lessons: ['what-a-black-hole-is', 'the-centre-of-the-galaxy', 'the-event-horizon'],
     sources: [

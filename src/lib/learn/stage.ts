@@ -4,6 +4,8 @@
  * still frame for readers who have asked their device for less motion.
  */
 
+import { sceneKind } from './scene-kind';
+
 export interface Frame {
   ctx: CanvasRenderingContext2D;
   /** Size in CSS pixels. */
@@ -256,6 +258,7 @@ export function mount(host: HTMLElement, first: Scene): Mounted {
   calm.addEventListener('change', kick);
   document.fonts?.ready.then(kick);
   if (cap) cap.textContent = scene.caption;
+  nameKind(cap, scene.caption);
   scene.ready?.then(kick, kick);
   size();
   return {
@@ -265,6 +268,7 @@ export function mount(host: HTMLElement, first: Scene): Mounted {
       scene = next; started = performance.now(); last1 = last2 = '';
       if (say1) say1.textContent = ''; if (say2) say2.textContent = '';
       if (cap) cap.textContent = next.caption;
+      nameKind(cap, next.caption);
       next.ready?.then(kick, kick);
       // one picture gives way to the next with a short fade, not a jump
       if (!calm.matches) canvas.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: 'ease-out' });
@@ -305,4 +309,14 @@ export function story(root: HTMLElement, list: { state: 'own' | 'hold' | 'none';
   addEventListener('scroll', ask, { passive: true });
   addEventListener('resize', ask);
   pick();
+}
+
+/** The kind line under the picture follows what is on it: most scenes are drawings, some are real pictures. */
+function nameKind(cap: Element | null | undefined, caption: string) {
+  const line = cap?.parentElement?.querySelector('.stage-kind');
+  if (!line) return;
+  const k = sceneKind(caption), b = document.createElement('b'), by = document.createElement('span');
+  b.dataset.k = k.kind; b.textContent = k.words;
+  by.className = 'cap-credit'; by.textContent = k.drawn ? 'Drawn by Heliocodex.' : '';
+  line.replaceChildren(b, ' ', by);
 }

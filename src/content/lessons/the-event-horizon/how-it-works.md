@@ -42,7 +42,7 @@ Nobody has been near a black hole, and no probe could report back from inside on
 
 <figure class="photo">
   <img src="/img/learn/m87-polarised-eht.jpg" alt="An orange ring round a dark centre, combed with fine curved lines that sweep round it." width="1090" height="1100" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> The black hole in M87 again, published on 24 March 2021. The fine lines show which way the radio waves are polarised, and they trace the magnetic field in the hot gas just outside the edge. Credit: EHT Collaboration, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="model">A picture made from radio signals.</b> The black hole in M87 again, published on 24 March 2021. The fine lines show which way the radio waves are polarised, and they trace the magnetic field in the hot gas just outside the edge. Credit: EHT Collaboration, CC BY 4.0.</figcaption>
 </figure>
 
 **The pictures.** A network of radio telescopes spread across the Earth, working as one dish the size of the planet, has made images of two black holes: the one in the galaxy M87, published in 2019, and the one at the centre of our own galaxy, published in 2022. Each shows a bright ring with a dark centre. The ring is light from hot gas, bent round the black hole on its way to us. The dark centre is the black hole's shadow. Bending makes the shadow look about two and a half times wider than the horizon itself. The size of both rings matched what general relativity had predicted from the masses.

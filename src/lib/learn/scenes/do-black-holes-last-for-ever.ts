@@ -8,7 +8,7 @@ import { type Step } from '../steps';
 import { TAU, photoScene, dot, line } from '../kit';
 
 const backdrop = stars(90, 1974);
-const M87 = 'A real picture, not a drawing: the shadow of the black hole at the centre of the galaxy M87, in radio waves, by the Event Horizon Telescope. Published 10 April 2019. The glowing ring is hot gas round the black hole and is nothing to do with the faint glow in this lesson. The colour was chosen. Credit: EHT Collaboration, CC BY 4.0.';
+const M87 = 'A picture made from radio signals: the shadow of the black hole at the centre of the galaxy M87, by the Event Horizon Telescope. Published 10 April 2019. The glowing ring is hot gas round the black hole and is nothing to do with the faint glow in this lesson. The colour was chosen. Credit: EHT Collaboration, CC BY 4.0.';
 
 export const lens = photoScene({ src: '/img/learn/m87-black-hole-eht.jpg', caption: M87, say: ['', ''], hero: true, cover: true, zoom: [1.2, 1.3], focus: [0.2, 0.5] });
 

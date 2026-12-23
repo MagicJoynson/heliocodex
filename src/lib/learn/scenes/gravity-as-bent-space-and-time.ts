@@ -108,7 +108,7 @@ const clocksScene: Scene = {
 // ---- 6. where it led
 const hole = photoScene({
   src: '/img/learn/m87-black-hole-eht.jpg',
-  caption: 'A real picture made from radio waves: the black hole at the centre of the galaxy M87, 55 million light years away, published in 2019. The orange is a colour chosen for the picture. Credit: EHT Collaboration, CC BY 4.0.',
+  caption: 'A picture made from radio signals: the black hole at the centre of the galaxy M87, 55 million light years away, published in 2019. The orange is a colour chosen for the picture. Credit: EHT Collaboration, CC BY 4.0.',
   say: ['Predicted by the same equations', 'A black hole, pictured a century after the theory'],
   zoom: [0.8, 1.05], tag: 'Radio picture',
 });

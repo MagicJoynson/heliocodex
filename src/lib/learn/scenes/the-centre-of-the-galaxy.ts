@@ -66,7 +66,7 @@ const orbitScene: Scene = {
 // ---- 5. the black hole itself
 const hole = photoScene({
   src: '/img/learn/sagittarius-a-star-eht.jpg',
-  caption: 'A real picture made from radio waves: Sagittarius A*, the black hole at the centre of our galaxy, published on 12 May 2022. The orange is a colour chosen for the picture. From the Earth it looks about the size of a doughnut on the Moon. Credit: EHT Collaboration, CC BY 4.0.',
+  caption: 'A picture made from radio signals: Sagittarius A*, the black hole at the centre of our galaxy, published on 12 May 2022. The orange is a colour chosen for the picture. From the Earth it looks about the size of a doughnut on the Moon. Credit: EHT Collaboration, CC BY 4.0.',
   say: ['Four million Suns, and almost no light', 'Glowing gas round the dark middle of a black hole'],
   zoom: [0.8, 1.05], tag: 'Radio picture',
 });

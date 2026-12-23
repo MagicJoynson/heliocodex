@@ -44,7 +44,7 @@ questions:
 
 <figure class="photo">
   <img src="/img/learn/stars-round-sagittarius-a-gravity-2021.jpg" alt="Five fuzzy orange dots on black, four of them close together" width="1280" height="1280" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph, in infrared light.</b> The dot in the middle is Sagittarius A* itself: not the black hole, which gives off no light, but the glow of hot gas close round it. The other bright dots are stars circling it. The picture was made at the end of July 2021 by joining the light of the four big telescopes of the Very Large Telescope in Chile. Pictures taken a few months apart show the dots in different places. The colour was chosen. Credit: ESO/GRAVITY collaboration, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="model">A model, made by joining the light of four telescopes.</b> The dot in the middle is Sagittarius A* itself: not the black hole, which gives off no light, but the glow of hot gas close round it. The other bright dots are stars circling it. It was made at the end of July 2021 by joining the light of the four big telescopes of the Very Large Telescope in Chile. Pictures taken a few months apart show the dots in different places. The colour was chosen. Credit: ESO/GRAVITY collaboration, CC BY 4.0.</figcaption>
 </figure>
 
 **S2's close pass.** In May 2018 S2 came within 20 billion kilometres of the black hole. ESO gives that as 120 times the distance from the Earth to the Sun, so it would be well outside the orbit of Neptune if the black hole sat where the Sun is. The team at the European Southern Observatory watched its light as it went by. The light was stretched to slightly longer waves by the black hole's gravity, by the amount Einstein's theory says it should be and not the amount Newton's would give. It was the first time that had been checked so close to a black hole of this size.
@@ -53,7 +53,7 @@ questions:
 
 <figure class="photo">
   <img src="/img/learn/m87-black-hole-eht.jpg" alt="A glowing orange ring round a dark centre" width="1200" height="1200" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph, not a drawing.</b> The black hole in the galaxy M87, pictured first. The picture was made from radio waves gathered in April 2017 and published on 10 April 2019, and the colour was chosen. Credit: EHT Collaboration, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="model">A picture made from radio signals.</b> The black hole in the galaxy M87, pictured first. It was made from radio waves gathered in April 2017 and published on 10 April 2019, and the colour was chosen. Credit: EHT Collaboration, CC BY 4.0.</figcaption>
 </figure>
 
 **A quiet one.** Some galaxies have central black holes that are swallowing a great deal of gas, and the glow of that gas can outshine all their stars. Ours is not doing that at present. Those galaxies are the subject of the lesson on active galaxies.

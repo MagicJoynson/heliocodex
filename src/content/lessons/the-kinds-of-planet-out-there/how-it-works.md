@@ -62,5 +62,5 @@ Both scales are stretched so that each step is ten times the one before. Without
 
 <figure class="photo">
   <img src="/img/learn/hl-tauri-disc-alma.jpg" alt="A glowing orange disc made of bright rings with dark gaps between them" width="900" height="900" loading="lazy" />
-  <figcaption><b data-k="model">A model, made from radio measurements.</b> Another young star with planets on the way. The disc of dust round HL Tauri, about 450 light years away, taken in 2014 by the ALMA radio telescopes in Chile. The colour was chosen. The dark gaps may be lanes swept clear by planets as they form. Credit: ALMA (ESO/NAOJ/NRAO), CC BY 4.0.</figcaption>
+  <figcaption><b data-k="model">A picture made from radio signals.</b> Another young star with planets on the way. The disc of dust round HL Tauri, about 450 light years away, taken in 2014 by the ALMA radio telescopes in Chile. The colour was chosen. The dark gaps may be lanes swept clear by planets as they form. Credit: ALMA (ESO/NAOJ/NRAO), CC BY 4.0.</figcaption>
 </figure>

@@ -161,16 +161,17 @@ const orbitR = Object.entries(facts.planets as unknown as Record<string, { eleme
   @media (max-width: 760px) {
     /* the text sits at the bottom in the flow and the picture takes whatever room is left above it (--room is set from the text's top edge), so the two cannot overlap at any phone size */
     .zoom { height: auto; min-height: max(560px, calc(100svh - var(--header-h, 56px) - 120px)); padding-top: 120px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; }
-    .zp { --cy: calc(var(--room, 200px) / 2); }
-    .zd { width: min(50vw, 200px, calc(var(--room, 200px) - 28px)); }
-    .zp-orbits svg { width: min(52vw, 200px, calc(var(--room, 200px) - 28px)); height: min(52vw, 200px, calc(var(--room, 200px) - 28px)); }
+    .zp { --cy: calc((var(--room, 200px) - 26px) / 2); }
+    .zd { width: min(50vw, 200px, calc(var(--room, 200px) - 56px)); }
+    .zp-orbits svg { width: min(52vw, 200px, calc(var(--room, 200px) - 56px)); height: min(52vw, 200px, calc(var(--room, 200px) - 56px)); }
     .zoom-shade { background: linear-gradient(0deg, rgba(7,8,13,.95) 0%, rgba(7,8,13,.78) 45%, rgba(7,8,13,0) 70%); }
     .zoom-text { position: relative; top: auto; left: auto; right: auto; translate: none; padding: 0 var(--edge) 1rem; }
-    .zoom-foot { position: relative; }
+    .zoom-foot { position: static; }
     .zoom h1 { font-size: 1.95rem; max-width: none; }
     .zoom-lede { font-size: 1rem; margin-top: .7rem; }
     .zoom-cta { margin-top: 1rem; }
-    .zoom-credit { display: none; }
+    /* the credit stays with the picture: it sits at the foot of the picture's room, so the words and buttons below do not move */
+    .zoom-credit { position: absolute; z-index: 3; top: var(--room, 200px); left: var(--edge); right: var(--edge); translate: 0 -100%; width: auto; margin: 0; text-align: center; font-size: .8125rem; line-height: 1.35; text-shadow: 0 0 4px #07080d, 0 0 10px #07080d; }
     /* on a phone six names do not fit, so the tab row gives way to Back, six marks and Next */
     .zoom-steps { display: none; }
     .zoom-pager { display: flex; align-items: center; gap: .9rem; border-top: 1px solid rgba(236,231,220,.35); padding: .35rem 0 .5rem; }
