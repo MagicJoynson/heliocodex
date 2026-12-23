@@ -4,7 +4,7 @@ import { bloom } from 'three/addons/tsl/display/BloomNode.js';
 import { fxaa } from 'three/addons/tsl/display/FXAANode.js';
 
 /**
- * The finishing pass. The two scenes are drawn into a floating-point picture, then:
+ * The finishing pass. The two scenes are drawn into a floating-point picture (on phones, one of eight bits a colour), then:
  *  - an exposure that adapts like an eye (brighter in the dark, dimmer in sunlight or looking at the Sun),
  *  - bloom, so the Sun and bright things glow instead of ending in a hard edge,
  *  - edge smoothing (FXAA, cheap enough for a phone), and on the best devices 4x multisampling as well.
@@ -14,7 +14,10 @@ export interface PostOptions { bloom: boolean; msaa: boolean; hdr: boolean }
 
 export function createPost(renderer: THREE.WebGPURenderer, o: PostOptions) {
   const rt = new THREE.RenderTarget(2, 2, { type: o.hdr ? THREE.HalfFloatType : THREE.UnsignedByteType, depthBuffer: true, samples: o.msaa ? 4 : 0 });
-  rt.texture.colorSpace = THREE.LinearSRGBColorSpace;
+  // Eight bits a colour are too few to hold light in even steps: near black each step shows, and in red, green and blue at
+  // different places, which leaves coloured patches on a planet's night side. Held as sRGB, the steps are small in the dark.
+  // The graphics chip converts both ways, so what is drawn and read here is still plain light.
+  rt.texture.colorSpace = o.hdr ? THREE.LinearSRGBColorSpace : THREE.SRGBColorSpace;
   const exposure = uniform(1);
   const strength = uniform(o.bloom ? 0.5 : 0);
   const scene = texture(rt.texture).mul(exposure);
