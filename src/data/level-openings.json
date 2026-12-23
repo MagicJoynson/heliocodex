@@ -1,0 +1,422 @@
+{
+ "atoms-and-the-four-forces/how-it-works": {
+  "src": "/img/learn/whirlpool-m51-hubble.jpg",
+  "alt": "A spiral galaxy seen face on, with two long arms lined with pink and blue, and a smaller yellow galaxy at the end of one arm.",
+  "width": 1100,
+  "height": 763,
+  "caption": "<b>A photograph.</b> A spiral: the Whirlpool Galaxy, 25 million light years away, by the Hubble Space Telescope in January 2005. It is here for gravity, the weakest of the four forces, which has no limit to its reach and pulls a galaxy together. Credit: NASA, ESA, S. Beckwith (STScI) and the Hubble Heritage Team (STScI/AURA), CC BY 4.0."
+ },
+ "brown-dwarfs/how-it-works": {
+  "src": "/img/learn/gliese-229b-discovery.jpg",
+  "alt": "Two false colour pictures side by side: a small dot beside the glare of a much brighter star",
+  "width": 1100,
+  "height": 458,
+  "caption": "<b>Two photographs</b> of the brown dwarf Gliese 229B, the small dot, beside the glare of the red dwarf it circles. Left: the discovery picture from Palomar Observatory in California, 27 October 1994. Right: the Hubble Space Telescope, 17 November 1995. The streak is made inside the telescope. The colours were chosen to show brightness. Credit: T. Nakajima and S. Kulkarni (Caltech), S. Durrance and D. Golimowski (JHU), NASA."
+ },
+ "dark-matter-and-dark-energy/the-frontier": {
+  "src": "/img/learn/bullet-cluster-xray-chandra.jpg",
+  "alt": "A glowing cloud with a bright cone-shaped clump on its right side, on black.",
+  "width": 900,
+  "height": 728,
+  "caption": "<b>A real picture, in X-rays.</b> Gas at millions of degrees between the galaxies of a far-off cluster, seen by NASA's Chandra X-ray Observatory. In ordinary light this gas does not show at all. The colour was chosen. This is the Bullet Cluster, two clusters that have passed through each other. Most of their mass is not where this gas is, which is some of the plainest evidence for dark matter. Credit: NASA/CXC/CfA/M. Markevitch et al."
+ },
+ "do-black-holes-last-for-ever/how-it-works": {
+  "src": "/img/learn/m87-black-hole-eht.jpg",
+  "alt": "A glowing orange ring round a dark centre",
+  "width": 1200,
+  "height": 1200,
+  "caption": "<b>A photograph, not a drawing.</b> The giant black hole at the centre of the galaxy M87, with hot gas glowing round it. The picture was made from radio waves gathered in April 2017 and published on 10 April 2019, and the colour was chosen. Credit: EHT Collaboration, CC BY 4.0."
+ },
+ "falling-into-a-black-hole/how-it-works": {
+  "src": "/img/learn/sagittarius-a-star-eht.jpg",
+  "alt": "A glowing orange ring with three brighter knots round a dark centre",
+  "width": 1200,
+  "height": 1200,
+  "caption": "<b>A photograph.</b> Sagittarius A*, the quiet black hole at the centre of our own galaxy, 27,000 light years away. Made from radio waves and published on 12 May 2022. The colour was chosen. Credit: EHT Collaboration, CC BY 4.0."
+ },
+ "finding-the-size-of-everything/how-it-works": {
+  "src": "/img/learn/venus-transit-2012-sdo.jpg",
+  "alt": "The edge of the orange Sun with the black disc of Venus just inside it and a few small sunspots",
+  "width": 1300,
+  "height": 731,
+  "caption": "<b>A real picture</b> from NASA’s Solar Dynamics Observatory: Venus, the black disc, at the edge of the Sun on 6 June 2012. The small dark marks are sunspots. The orange colour was chosen. Credit: NASA/SDO, HMI."
+ },
+ "from-a-still-earth-to-a-moving-one/how-it-works": {
+  "src": "/img/learn/galileo-jupiter-moons-1610.jpg",
+  "alt": "A printed page in Latin with rows of small drawings of a circle and stars beside it",
+  "width": 868,
+  "height": 1300,
+  "caption": "<b>A photograph of a page</b> of Galileo’s book of March 1610, in Latin. In each small drawing the circle is Jupiter and the stars are its moons, as he saw them on one night. “Ori.” is east and “Occ.” is west. Public domain, by way of Wikimedia Commons."
+ },
+ "galaxy-clusters/how-it-works": {
+  "src": "/img/learn/bullet-cluster-xray-chandra.jpg",
+  "alt": "A glowing cloud with a bright cone-shaped clump on its right side, on black.",
+  "width": 900,
+  "height": 728,
+  "caption": "<b>A real picture, in X-rays.</b> Gas at millions of degrees between the galaxies of a far-off cluster, seen by NASA's Chandra X-ray Observatory. In ordinary light this gas does not show at all. The colour was chosen. This is the Bullet Cluster, two clusters that have passed through each other. Credit: NASA/CXC/CfA/M. Markevitch et al."
+ },
+ "giants-and-supergiants/how-it-works": {
+  "src": "/img/learn/betelgeuse-dimming-vlt.jpg",
+  "alt": "Two pictures of a blurred orange disc side by side. On the left it is round and evenly bright. On the right its lower half is much darker.",
+  "width": 1100,
+  "height": 550,
+  "caption": "<b>A photograph.</b> The face of Betelgeuse in January 2019 and December 2019, by the SPHERE instrument on ESO's Very Large Telescope in Chile. The dates are part of the published picture. Very few stars are big enough and close enough to be seen as more than a point. Credit: ESO/M. Montargès et al., CC BY 4.0."
+ },
+ "gravity-as-a-lens/how-it-works": {
+  "src": "/img/learn/cosmic-horseshoe-hubble.jpg",
+  "alt": "An orange galaxy with a blue ring of light almost all the way round it",
+  "width": 1100,
+  "height": 860,
+  "caption": "<b>A photograph.</b> The Cosmic Horseshoe, found in 2007, by the Hubble Space Telescope. The blue ring is a far galaxy whose light has been bent right round the orange galaxy in front of it. The colour is built from pictures taken through separate filters. Credit: ESA/Hubble and NASA, CC BY 4.0."
+ },
+ "gravity-as-a-lens/the-physics": {
+  "src": "/img/learn/einstein-cross-hubble.jpg",
+  "alt": "Four bright dots in a cross round a fainter glow at the centre",
+  "width": 800,
+  "height": 800,
+  "caption": "<b>A photograph.</b> The Einstein Cross, by the Hubble Space Telescope. The four bright dots are four views of one far-off quasar. The galaxy in the middle, much nearer to us, bends its light round four ways. The colour is built from pictures taken through separate filters. Credit: ESA/Hubble and NASA, CC BY 4.0."
+ },
+ "gravity-as-bent-space-and-time/how-it-works": {
+  "src": "/img/learn/eclipse-1919-eso.jpg",
+  "alt": "A black disc ringed by the white glow of the Sun’s corona, with a few stars marked by small circles",
+  "width": 1100,
+  "height": 656,
+  "caption": "<b>A photograph.</b> The total eclipse of the Sun on 29 May 1919, restored from a copy of one of the plates used to test Einstein’s theory. The circles and names mark the stars that were measured and were added by ESO. Credit: ESO/Landessternwarte Heidelberg-Königstuhl/F. W. Dyson, A. S. Eddington and C. Davidson, CC BY 4.0."
+ },
+ "how-a-rocket-works/how-it-works": {
+  "src": "/img/learn/apollo-11-launch-1969.jpg",
+  "alt": "A tall white rocket rising beside its launch tower on a column of flame",
+  "width": 764,
+  "height": 1300,
+  "caption": "<b>A photograph.</b> The Saturn V rocket carrying Apollo 11 lifts off from the Kennedy Space Center in Florida on 16 July 1969. Credit: NASA."
+ },
+ "how-a-rocket-works/the-physics": {
+  "src": "/img/learn/goddard-first-rocket-1926.jpg",
+  "alt": "A man in a long coat standing in snow beside a small rocket held in a metal frame",
+  "width": 1004,
+  "height": 1300,
+  "caption": "<b>A photograph.</b> Robert Goddard beside the first rocket to fly on liquid fuel, in its launch frame at Auburn, Massachusetts, on 16 March 1926. The engine is at the top and the fuel tanks are below it. Credit: NASA."
+ },
+ "how-big-is-space/how-it-works": {
+  "src": "/img/learn/alpha-centauri-a-b-hubble.jpg",
+  "alt": "Two brilliant stars side by side on black, each with four long spikes of light.",
+  "width": 1100,
+  "height": 718,
+  "caption": "<b>A photograph.</b> Alpha Centauri A, on the left, and B, by the Hubble Space Telescope. By eye they merge into one star, the third brightest in the night sky. They circle each other once in about 80 years. The spikes are made inside the telescope. Credit: ESA/Hubble and NASA, CC BY 4.0."
+ },
+ "how-big-is-the-universe/how-it-works": {
+  "src": "/img/learn/hubble-ultra-deep-field.jpg",
+  "alt": "A black sky crowded with small galaxies of many shapes and colours",
+  "width": 1100,
+  "height": 1100,
+  "caption": "<b>A photograph.</b> The Hubble Ultra Deep Field. Nearly everything here is a galaxy, and nearly every one is moving away from us. The smallest, reddest smudges are the furthest. Credit: NASA, ESA, S. Beckwith (STScI) and the HUDF Team, CC BY 4.0."
+ },
+ "how-galaxies-form-and-change/how-it-works": {
+  "src": "/img/learn/hubble-ultra-deep-field.jpg",
+  "alt": "A black sky crowded with small galaxies of many shapes and colours",
+  "width": 1100,
+  "height": 1100,
+  "caption": "<b>A photograph.</b> The Hubble Ultra Deep Field. Nearly everything here is a galaxy, and nearly every one is moving away from us. The smallest, reddest smudges are the furthest. Credit: NASA, ESA, S. Beckwith (STScI) and the HUDF Team, CC BY 4.0."
+ },
+ "how-it-all-ends/how-it-works": {
+  "src": "/img/learn/antennae-galaxies-hubble.jpg",
+  "alt": "Two tangled galaxies, with dark dust lanes, pink glowing clouds and bright blue clumps of stars",
+  "width": 1280,
+  "height": 1271,
+  "caption": "<b>A photograph.</b> The Antennae, two galaxies about 65 million light years away that are part way through joining, by the Hubble Space Telescope. The pink clouds are glowing gas and the blue clumps are huge numbers of newly made stars. It is here as two galaxies joining, which in about half the runs of a 2025 study is how things end for ours and Andromeda. Credit: ESA/Hubble and NASA, CC BY 4.0."
+ },
+ "how-planets-are-found/how-it-works": {
+  "src": "/img/learn/beta-pictoris-b-vlt.jpg",
+  "alt": "A dark disc hiding a star, a thin band of dust across it, and two bright dots on opposite sides of a thin ring.",
+  "width": 1100,
+  "height": 707,
+  "caption": "<b>A photograph.</b> Beta Pictoris b, about 60 light years away: the star is hidden, the dust disc was recorded in 1996, and the two bright dots in the circle are the planet in 2003 and in 2009, on opposite sides of its star. The thin ring is ESO’s drawing of the orbit, with the tilt exaggerated. Credit: ESO/A.-M. Lagrange, CC BY 4.0."
+ },
+ "how-planets-are-found/the-physics": {
+  "src": "/img/learn/solar-spectrum-kitt-peak.jpg",
+  "alt": "Dozens of stacked strips of colour running from red at the top through yellow and green to blue and violet at the bottom, all crossed by short dark marks.",
+  "width": 1100,
+  "height": 734,
+  "caption": "<b>A real measurement, shown as a picture.</b> The light of the Sun, spread out so far that it has been cut into strips and stacked like lines of writing, red at the top and violet at the bottom. Every dark mark is a line. Measured at Kitt Peak in Arizona. It is here because a star’s wobble, the first thing worked through here, is read from the shifting of dark lines like these. Credit: N. A. Sharp/KPNO/NOIRLab/NSO/NSF/AURA, CC BY 4.0."
+ },
+ "how-stars-live-and-die/how-it-works": {
+  "src": "/img/learn/pillars-of-creation-webb.jpg",
+  "alt": "Three tall columns of brown gas and dust against a blue field of stars",
+  "width": 635,
+  "height": 1100,
+  "caption": "<b>A photograph.</b> The Pillars of Creation, columns of cold gas and dust 6,500 light years away, by the James Webb Space Telescope in 2022. New stars are forming inside them. Credit: NASA, ESA, CSA, STScI; J. DePasquale, A. Koekemoer, A. Pagan (STScI), CC BY 4.0."
+ },
+ "how-stars-live-and-die/the-physics": {
+  "src": "/img/learn/antares-surface-vlti.jpg",
+  "alt": "A blurred orange disc with lighter and darker patches, on black.",
+  "width": 1100,
+  "height": 1100,
+  "caption": "<b>A real picture, built up from four telescopes working as one.</b> The face of the red supergiant Antares, 550 light years away, made at the European Southern Observatory in 2017. It is here as a heavy star: this level works out how the mass of a star sets how long it can shine. Credit: ESO/K. Ohnaka, CC BY 4.0."
+ },
+ "how-we-know-there-was-a-big-bang/how-it-works": {
+  "src": "/img/learn/cmb-wmap-9-year.jpg",
+  "alt": "An oval map of the whole sky, mottled all over in blue, green, yellow and red",
+  "width": 1280,
+  "height": 640,
+  "caption": "<b>A map, not a photograph.</b> The oldest light over the whole sky, from nine years of measurements by NASA's WMAP spacecraft. Microwaves have no colour: red was chosen for slightly warmer patches and blue for slightly cooler. Credit: NASA/WMAP Science Team."
+ },
+ "inside-planets-and-magnetic-shields/how-it-works": {
+  "src": "/img/learn/mars-viking-global.jpg",
+  "alt": "The red-orange globe of Mars with a long dark canyon across its middle.",
+  "width": 1100,
+  "height": 1100,
+  "caption": "<b>A photograph, stitched together from many.</b> Mars, pieced together from about 1,000 pictures by NASA's Viking 1 orbiter. Solid ground, all the way round. The long scar is the canyon Valles Marineris. It is here because Mars is so far the only other planet whose inside has been measured from its quakes, and it has lost much of its air. Credit: NASA/JPL/USGS."
+ },
+ "listening-for-someone-else/how-it-works": {
+  "src": "/img/learn/m13-hubble.jpg",
+  "alt": "A dense ball of thousands of stars, mostly white and yellow with some red and blue, thickest in the middle.",
+  "width": 1100,
+  "height": 1100,
+  "caption": "<b>A photograph.</b> The middle of the globular cluster M13, by the Hubble Space Telescope. It holds hundreds of thousands of stars and lies about 25,000 light years away in the constellation Hercules. It is here because the message sent from Arecibo in 1974 was aimed at it. Credit: NASA, ESA and the Hubble Heritage Team (STScI/AURA), CC BY 4.0."
+ },
+ "living-in-space/how-it-works": {
+  "src": "/img/learn/mccandless-untethered-1984.jpg",
+  "alt": "A small figure in a white spacesuit floating alone above the curve of the Earth",
+  "width": 1100,
+  "height": 1100,
+  "caption": "<b>A photograph.</b> Bruce McCandless flying free of the Space Shuttle Challenger on 7 February 1984, the first person in space with no line to a spacecraft. A crewmate took it through a window. Credit: NASA."
+ },
+ "looking-for-life-in-the-solar-system/how-it-works": {
+  "src": "/img/learn/enceladus-jets-cassini.jpg",
+  "alt": "The dark edge of a moon with bright jets of spray rising from it into space",
+  "width": 1100,
+  "height": 680,
+  "caption": "<b>A photograph.</b> Jets of water from the hidden ocean of Enceladus, a moon of Saturn, spraying out into space and lit from behind by the Sun. Two pictures by NASA's Cassini spacecraft joined together. Credit: NASA/JPL/Space Science Institute."
+ },
+ "looking-up-for-yourself/how-it-works": {
+  "src": "/img/learn/moon-near-side-lro.jpg",
+  "alt": "The whole face of the Moon in grey, with large dark smooth patches across the upper half and bright, heavily cratered ground in the lower half.",
+  "width": 1100,
+  "height": 1100,
+  "caption": "<b>A photograph.</b> The side of the Moon we always see, pieced together from about 1,300 pictures taken by NASA's Lunar Reconnaissance Orbiter in December 2010. The dark plains are the seas. It is here because a full Moon washes out faint things, so its phase matters when you plan a night. Credit: NASA/GSFC/Arizona State University."
+ },
+ "magnetars-and-gamma-ray-bursts/how-it-works": {
+  "src": "/img/learn/grb-221009a-swift-rings.jpg",
+  "alt": "A bright point at the centre of several red rings",
+  "width": 1084,
+  "height": 1080,
+  "caption": "<b>A picture in X-rays</b> from NASA’s Swift satellite, taken about an hour after the burst GRB 221009A was first detected on 9 October 2022. The bright spot is the fading glow of the burst. The rings are its X-rays bouncing off sheets of dust in our own galaxy. The dark upright line is a flaw in the camera, and the colour was chosen. Credit: NASA/Swift/A. Beardmore (University of Leicester)."
+ },
+ "messengers-other-than-light/how-it-works": {
+  "src": "/img/learn/supernova-1987a-hubble.jpg",
+  "alt": "A small bright ring like a string of pearls, with two fainter, larger loops round it, among scattered stars.",
+  "width": 1100,
+  "height": 1100,
+  "caption": "<b>A photograph.</b> What is left of Supernova 1987A, by the Hubble Space Telescope. The bright ring is about one light year across. It is gas the star threw off at least 20,000 years before it exploded, now lit up by the blast. It is here because detectors caught neutrinos from this star when it blew up in 1987. Credit: ESA/Hubble and NASA, CC BY 4.0."
+ },
+ "neutron-stars-and-pulsars/how-it-works": {
+  "src": "/img/learn/crab-nebula-hubble.jpg",
+  "alt": "A ragged oval cloud laced with orange and green threads, glowing blue inside.",
+  "width": 1100,
+  "height": 1100,
+  "caption": "<b>A photograph.</b> The Crab Nebula, 6,500 light years away, by the Hubble Space Telescope. It is the wreck of a heavy star that was seen to explode in the year 1054, and it is still spreading. Credit: NASA, ESA, J. Hester and A. Loll (Arizona State University), CC BY 4.0."
+ },
+ "neutron-stars-and-pulsars/the-physics": {
+  "src": "/img/learn/magnetar-sgr-1900-ring-spitzer.jpg",
+  "alt": "A bright star in a yellow and green glow with a dark oval beside it",
+  "width": 925,
+  "height": 925,
+  "caption": "<b>A real picture.</b> In infrared light from NASA’s Spitzer Space Telescope: a ring of warm dust about seven light years across round the magnetar SGR 1900+14, at least 20,000 light years away. The magnetar itself is in the middle of the ring and does not show in infrared. The bright spots are ordinary stars. Infrared has no colour, so the colours were chosen. Credit: NASA/JPL-Caltech."
+ },
+ "redshift-and-the-doppler-effect/how-it-works": {
+  "src": "/img/learn/jades-gs-z14-0-webb.jpg",
+  "alt": "A field of distant galaxies with one tiny red smudge boxed and shown enlarged",
+  "width": 1100,
+  "height": 1075,
+  "caption": "<b>A real picture, in infrared.</b> One of the most distant galaxies known, JADES-GS-z14-0, boxed and enlarged, by the James Webb Space Telescope. Its light left about 300 million years after the start, and has been stretched to 15 times its first length on the way. The colours were chosen. Credit: NASA, ESA, CSA, STScI, B. Robertson (UC Santa Cruz), B. Johnson (CfA), S. Tacchella (Cambridge), P. Cargile (CfA), CC BY 4.0."
+ },
+ "redshift-and-the-doppler-effect/the-physics": {
+  "src": "/img/learn/abell-370-hubble.jpg",
+  "alt": "A crowd of yellow galaxies with thin blue arcs of light curving among them",
+  "width": 1100,
+  "height": 1225,
+  "caption": "<b>A photograph.</b> The galaxy cluster Abell 370, by the Hubble Space Telescope. The thin arcs are galaxies far behind the cluster, and their light has been bent on the way by the cluster's gravity. The bending is far stronger than the galaxies you can see could manage, which is one sign of dark matter. It is here for the far galaxies behind it, whose light is stretched as this level explains. Credit: NASA, ESA/Hubble, HST Frontier Fields, CC BY 4.0."
+ },
+ "robot-explorers/how-it-works": {
+  "src": "/img/learn/perseverance-landing-descent-stage.jpg",
+  "alt": "A rover seen from above, hanging on cords over reddish ground",
+  "width": 1100,
+  "height": 825,
+  "caption": "<b>A photograph.</b> The Perseverance rover hanging on its ropes just above the surface of Mars on 18 February 2021, taken by a camera on the rocket-powered frame lowering it. The streaks are dust blown away by the engines. Credit: NASA/JPL-Caltech."
+ },
+ "space-and-time-are-not-fixed/how-it-works": {
+  "src": "/img/learn/einstein-bern-1904.jpg",
+  "alt": "A young man with dark hair and a moustache in a checked suit",
+  "width": 1100,
+  "height": 1438,
+  "caption": "<b>A photograph.</b> Albert Einstein in Bern in 1904 or 1905, about the time he worked out special relativity. Photograph by Lucien Chavan, public domain, by way of Wikimedia Commons."
+ },
+ "spiral-arms/how-it-works": {
+  "src": "/img/learn/whirlpool-m51-hubble.jpg",
+  "alt": "A spiral galaxy seen face on, with two long arms lined with pink and blue, and a smaller yellow galaxy at the end of one arm.",
+  "width": 1100,
+  "height": 763,
+  "caption": "<b>A photograph.</b> A spiral: the Whirlpool Galaxy, 25 million light years away, by the Hubble Space Telescope in January 2005. Credit: NASA, ESA, S. Beckwith (STScI) and the Hubble Heritage Team (STScI/AURA), CC BY 4.0."
+ },
+ "stars-that-change/how-it-works": {
+  "src": "/img/learn/cepheid-v1-andromeda-hubble.jpg",
+  "alt": "Four pictures of the same crowded star field on four dates; the star at the centre is faint in the first two and bright in the last two",
+  "width": 1280,
+  "height": 1280,
+  "caption": "<b>Four photographs.</b> The variable star that Edwin Hubble found in the Andromeda Galaxy in 1923, photographed by the Hubble Space Telescope on four dates from December 2010 to January 2011. It is the star in the middle of each square. It is faint in the top two and bright in the bottom two, and it goes through the whole beat every 31.4 days. The labels are part of the published picture. Credit: NASA, ESA and the Hubble Heritage Team (STScI/AURA), CC BY 4.0."
+ },
+ "supernovae/how-it-works": {
+  "src": "/img/learn/crab-nebula-hubble.jpg",
+  "alt": "A ragged oval cloud laced with orange and green threads, glowing blue inside.",
+  "width": 1100,
+  "height": 1100,
+  "caption": "<b>A photograph.</b> The Crab Nebula, 6,500 light years away, by the Hubble Space Telescope. It is the wreck of a heavy star that was seen to explode in the year 1054, and it is still spreading. Credit: NASA, ESA, J. Hester and A. Loll (Arizona State University), CC BY 4.0."
+ },
+ "telescopes-in-space/how-it-works": {
+  "src": "/img/learn/hubble-in-orbit-2009.jpg",
+  "alt": "The Hubble Space Telescope, a silver tube with two wing-like solar panels, floating above the Earth.",
+  "width": 1100,
+  "height": 730,
+  "caption": "<b>A photograph.</b> The Hubble Space Telescope, taken from the space shuttle Atlantis on 19 May 2009. Like the Space Station, it is falling round the Earth and missing it. Credit: NASA."
+ },
+ "the-centre-of-the-galaxy/how-it-works": {
+  "src": "/img/learn/galactic-centre-stars-naco.jpg",
+  "alt": "A crowded field of blue and red stars with a reddish glow among them",
+  "width": 1100,
+  "height": 1100,
+  "caption": "<b>A photograph in infrared light, shown in colours the eye can see.</b> The stars at the very centre of the Milky Way, from the Very Large Telescope in Chile. The picture is about three light years across (worked out here from its width on the sky). Credit: ESO/S. Gillessen et al., CC BY 4.0."
+ },
+ "the-earth-as-a-planet/how-it-works": {
+  "src": "/img/learn/earth-blue-marble-apollo-17.jpg",
+  "alt": "The whole Earth, blue and white, with Africa at the top and the white of Antarctica fully lit at the bottom.",
+  "width": 1100,
+  "height": 1100,
+  "caption": "<b>A photograph.</b> The whole Earth, taken by the crew of Apollo 17 on 7 December 1972. It is December, so the south is leaning towards the Sun and all of Antarctica is in daylight. Credit: NASA."
+ },
+ "the-expanding-universe/the-physics": {
+  "src": "/img/learn/coma-cluster-hubble.jpg",
+  "alt": "Dozens of glowing galaxies, large and small, scattered across a dark sky",
+  "width": 1100,
+  "height": 781,
+  "caption": "<b>A photograph.</b> Part of the Coma Cluster, which holds more than a thousand galaxies, by the Hubble Space Telescope. Nearly every smudge here is a galaxy. It is here because this level starts from galaxies and their distances. Credit: NASA, ESA and the Hubble Heritage Team (STScI/AURA), with thanks to D. Carter and the Coma HST ACS Treasury Team, CC BY 4.0."
+ },
+ "the-first-journeys/how-it-works": {
+  "src": "/img/learn/sputnik-1-replica.jpg",
+  "alt": "A polished metal ball with four long thin rods",
+  "width": 1094,
+  "height": 896,
+  "caption": "<b>A photograph of a replica</b> of Sputnik 1, the first satellite, kept at the National Air and Space Museum in Washington. The ball is 58 cm across and the rods are its radio aerials. Credit: NASA/NSSDC."
+ },
+ "the-habitable-zone/how-it-works": {
+  "src": "/img/learn/earth-blue-marble-apollo-17.jpg",
+  "alt": "The whole Earth, blue and white, with Africa at the top and the white of Antarctica fully lit at the bottom.",
+  "width": 1100,
+  "height": 1100,
+  "caption": "<b>A photograph.</b> The whole Earth, taken by the crew of Apollo 17 on 7 December 1972. It is December, so the south is leaning towards the Sun and all of Antarctica is in daylight. It is here as the one world in the zone that is known to have life. Credit: NASA."
+ },
+ "the-habitable-zone/the-physics": {
+  "src": "/img/learn/mars-viking-global.jpg",
+  "alt": "The red-orange globe of Mars with a long dark canyon across its middle.",
+  "width": 1100,
+  "height": 1100,
+  "caption": "<b>A photograph, stitched together from many.</b> Mars, pieced together from about 1,000 pictures by NASA's Viking 1 orbiter. Solid ground, all the way round. The long scar is the canyon Valles Marineris. It is here as one of the real planets this level works the sums for: its very thin air warms it by only a few degrees. Credit: NASA/JPL/USGS."
+ },
+ "the-history-of-the-universe/how-it-works": {
+  "src": "/img/learn/cmb-wmap-9-year.jpg",
+  "alt": "An oval map of the whole sky, mottled all over in blue, green, yellow and red",
+  "width": 1280,
+  "height": 640,
+  "caption": "<b>A map, not a photograph.</b> The oldest light over the whole sky, from nine years of measurements by NASA's WMAP spacecraft. Microwaves have no colour: red was chosen for slightly warmer patches and blue for slightly cooler. Credit: NASA/WMAP Science Team."
+ },
+ "the-moon/how-it-works": {
+  "src": "/img/learn/aldrin-apollo-11.jpg",
+  "alt": "An astronaut in a white spacesuit standing on the grey soil of the Moon",
+  "width": 1100,
+  "height": 1074,
+  "caption": "<b>A photograph.</b> Buzz Aldrin on the Moon on 20 July 1969, taken by Neil Armstrong, who is reflected in the visor. Credit: NASA."
+ },
+ "the-oldest-light/how-it-works": {
+  "src": "/img/learn/cmb-wmap-9-year.jpg",
+  "alt": "An oval map of the whole sky, mottled all over in blue, green, yellow and red",
+  "width": 1280,
+  "height": 640,
+  "caption": "<b>A map, not a photograph.</b> The oldest light over the whole sky, from nine years of measurements by NASA's WMAP spacecraft. Microwaves have no colour: red was chosen for slightly warmer patches and blue for slightly cooler. Credit: NASA/WMAP Science Team."
+ },
+ "the-oldest-light/the-physics": {
+  "src": "/img/learn/hubble-ultra-deep-field.jpg",
+  "alt": "A black sky crowded with small galaxies of many shapes and colours",
+  "width": 1100,
+  "height": 1100,
+  "caption": "<b>A photograph.</b> The Hubble Ultra Deep Field. Nearly everything here is a galaxy, and nearly every one is moving away from us. The smallest, reddest smudges are the furthest. It is here for redshift: the stretching of space that reddens far galaxies has also cooled the oldest light. Credit: NASA, ESA, S. Beckwith (STScI) and the HUDF Team, CC BY 4.0."
+ },
+ "the-stuff-between-the-stars/how-it-works": {
+  "src": "/img/learn/barnard-68-infrared-eso.jpg",
+  "alt": "A dark cloud with many reddened stars showing through it",
+  "width": 1100,
+  "height": 1093,
+  "caption": "<b>A real picture.</b> The dark cloud Barnard 68, with infrared light, shown in red, added to two colours of visible light. The stars behind the cloud show through, reddened by the dust. The colours were chosen for the picture. Credit: ESO, CC BY 4.0."
+ },
+ "things-that-hit-the-earth/how-it-works": {
+  "src": "/img/learn/chicxulub-yucatan-heights.jpg",
+  "alt": "A map in greens and yellows of flat land beside the sea, with a faint dark arc across it",
+  "width": 1100,
+  "height": 653,
+  "caption": "<b>A map, not a photograph.</b> The height of the land in the north of the Yucatán Peninsula in Mexico, measured by radar from the Space Shuttle in February 2000. The colours show height, green lowest. The faint dark arc is the buried edge of the crater left by the asteroid that ended the age of the dinosaurs. Credit: NASA/JPL."
+ },
+ "what-a-black-hole-is/how-it-works": {
+  "src": "/img/learn/black-hole-disc-simulation-nasa.jpg",
+  "alt": "A glowing orange disc of streaked gas seen at a slant, with a round black hole in the middle outlined by a thin bright ring.",
+  "width": 1024,
+  "height": 700,
+  "caption": "<b>A computer simulation, not a photograph.</b> A black hole and its disc of hot gas as general relativity says they would look, worked out at NASA in 2019. The colours were chosen. Credit: NASA's Goddard Space Flight Center/Jeremy Schnittman."
+ },
+ "what-a-black-hole-is/the-physics": {
+  "src": "/img/learn/galactic-centre-stars-naco.jpg",
+  "alt": "A crowded field of blue and red stars with a reddish glow among them",
+  "width": 1100,
+  "height": 1100,
+  "caption": "<b>A photograph in infrared light, shown in colours the eye can see.</b> The stars at the very centre of the Milky Way, from the Very Large Telescope in Chile. The picture is about three light years across (worked out here from its width on the sky). It is here because the black hole hidden among these stars is weighed from the paths of stars round it, one of which, S2, this level works through. Credit: ESO/S. Gillessen et al., CC BY 4.0."
+ },
+ "what-a-star-is/how-it-works": {
+  "src": "/img/learn/antares-surface-vlti.jpg",
+  "alt": "A blurred orange disc with lighter and darker patches, on black.",
+  "width": 1100,
+  "height": 1100,
+  "caption": "<b>A real picture, built up from four telescopes working as one.</b> The face of the red supergiant Antares, 550 light years away, made at the European Southern Observatory in 2017. Credit: ESO/K. Ohnaka, CC BY 4.0."
+ },
+ "what-counts-as-a-planet/how-it-works": {
+  "src": "/img/learn/charon-new-horizons.jpg",
+  "alt": "A grey moon with a reddish cap at its north pole",
+  "width": 1100,
+  "height": 1100,
+  "caption": "<b>A photograph.</b> Charon, the largest of Pluto’s five moons and about half as wide as Pluto itself, by NASA’s New Horizons spacecraft, with its colours strengthened. It is here because Pluto, which it circles, is the world the argument is about. Credit: NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute."
+ },
+ "what-gravity-is/the-physics": {
+  "src": "/img/learn/iss-over-earth.jpg",
+  "alt": "The International Space Station with its long solar panels above the Earth",
+  "width": 1100,
+  "height": 728,
+  "caption": "<b>A photograph.</b> The International Space Station, photographed from the Space Shuttle Atlantis on 23 May 2010. It has no engines running. It is simply moving sideways at about 28,000 km an hour, fast enough to keep missing the ground. Credit: NASA."
+ },
+ "what-life-needs/how-it-works": {
+  "src": "/img/learn/black-smoker-atlantic-noaa.jpg",
+  "alt": "A chimney on the sea floor pouring out a dark plume, lit in blue",
+  "width": 900,
+  "height": 1326,
+  "caption": "<b>A photograph.</b> A \"black smoker\", a vent on the floor of the Atlantic Ocean pouring out hot water dark with minerals, lit by the lamps of a submersible. It is here as life’s other source of energy: chemicals from below, with no sunlight. Credit: P. Rona, OAR/National Undersea Research Program, NOAA."
+ },
+ "what-the-sun-is/how-it-works": {
+  "src": "/img/learn/sun-filament-sdo.jpg",
+  "alt": "The whole Sun glowing red, with a long dark thread across its lower half",
+  "width": 1100,
+  "height": 973,
+  "caption": "<b>A photograph, with chosen colours.</b> The Sun on 10 February 2015 in extreme ultraviolet light, which the eye cannot see, so the red was chosen for it. Credit: NASA/SDO."
+ },
+ "where-the-elements-come-from/how-it-works": {
+  "src": "/img/learn/cassiopeia-a-webb.jpg",
+  "alt": "A round shell of pink and orange threads of gas, like shattered glass, wrapped in pale smoke, among blue-white stars.",
+  "width": 960,
+  "height": 1100,
+  "caption": "<b>A photograph.</b> Cassiopeia A in infrared light, by the James Webb Space Telescope. It is the youngest known wreck of an exploded heavy star in our galaxy, and it is about 10 light years across. The pink and orange knots are sulphur, oxygen, argon and neon from inside the star. Credit: NASA, ESA, CSA, STScI, D. Milisavljevic (Purdue University), T. Temim (Princeton University), I. De Looze (University of Gent), CC BY 4.0."
+ }
+}

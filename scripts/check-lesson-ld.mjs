@@ -22,6 +22,16 @@ for (const id of lessons) for (const file of pagesIn(id)) {
   if (!/^PT\d+M$/.test(d.timeRequired ?? '')) problems.push(`${at}: no reading time`);
   for (const k of ['educationalLevel', 'teaches', 'headline', 'description']) if (!d[k]) problems.push(`${at}: no ${k}`);
 }
+// every deeper level opens with a photograph beside its title, and no two levels of a lesson open with the same one
+const opening = new Map();
+for (const l of lessons) for (const level of ['how-it-works', 'the-physics', 'the-frontier']) {
+  const file = resolve(dist, l, `${level}.html`);
+  if (!existsSync(file)) continue;
+  const src = /class="lead-pic[^>]*>\s*<figure[\s\S]*?<img[^>]*?src="([^"]+)"/.exec(readFileSync(file, 'utf8'))?.[1];
+  if (!src) problems.push(`/learn/${l}/${level}: opens without a photograph (name one in src/data/level-openings.json)`);
+  else if (opening.has(`${l} ${src}`)) problems.push(`/learn/${l}/${level}: opens with the same photograph as ${opening.get(`${l} ${src}`)}`);
+  else opening.set(`${l} ${src}`, level);
+}
 console.log(`Lesson structured data: ${pages} pages checked.`);
 if (pages < lessons.length) problems.push(`only ${pages} pages found for ${lessons.length} lessons`);
 if (problems.length) { console.error(`\n${problems.length} problem${problems.length > 1 ? 's' : ''}:\n- ${problems.slice(0, 40).join('\n- ')}`); process.exit(1); }

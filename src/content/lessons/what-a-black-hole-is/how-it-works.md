@@ -41,7 +41,7 @@ A black hole is not a thing made of some special material. It is a region of spa
   <figcaption><b>A photograph, not a drawing.</b> The black hole at the centre of the galaxy M87, called M87*. The picture was made from radio waves gathered in April 2017 and published on 10 April 2019. Credit: EHT Collaboration, CC BY 4.0.</figcaption>
 </figure>
 
-**The first photograph.** The picture above is real. It was taken by the Event Horizon Telescope, which is eight radio telescopes, from Hawaii to Spain to the South Pole, timed against atomic clocks and used together as one telescope the size of the Earth. It had to be that large. Seen from here the ring is so small that it is like measuring the length of a credit card lying on the Moon.
+**The first photograph.** The picture with the orange ring is real. It was taken by the Event Horizon Telescope, which is eight radio telescopes, from Hawaii to Spain to the South Pole, timed against atomic clocks and used together as one telescope the size of the Earth. It had to be that large. Seen from here the ring is so small that it is like measuring the length of a credit card lying on the Moon.
 
 What it shows is M87\*, a black hole of 6.5 billion Suns, 55 million light years away. The bright ring is very hot gas whirling round. The dark patch is the shadow: the region where light that should have reached us fell in. The shadow is about two and a half times wider than the black hole itself, because the black hole bends passing light towards it. One side of the ring is brighter because the gas on that side is rushing towards us.
 

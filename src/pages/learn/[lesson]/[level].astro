@@ -14,7 +14,11 @@ import { dateOfLevel } from '../../../lib/learn/level-date';
 import { lessonPageLd } from '../../../lib/learn/lesson-ld';
 import { LEVEL_FIGURES } from '../../../lib/learn/stories';
 import { placeFigures } from '../../../lib/learn/place-figures';
+import openings from '../../../data/level-openings.json';
 import equationStyles from 'katex/dist/katex.min.css?url';
+import equationFont from 'katex/dist/fonts/KaTeX_Main-Regular.woff2?url';
+import equationItalic from 'katex/dist/fonts/KaTeX_Math-Italic.woff2?url';
+import captionFont from '@fontsource/spectral/files/spectral-latin-300-italic.woff2?url';
 
 export async function getStaticPaths() {
   const lessons = await allLessons();
@@ -56,7 +60,13 @@ const fits = deeper.flatMap((l) => photos.map((f, i) => ({ level: l.id, i, own: 
   .filter((x) => !x.own).sort((x, y) => y.score - x.score);
 const chosen = new Map<string, number>();
 for (const x of fits) if (x.score > 0 && !chosen.has(x.level) && ![...chosen.values()].includes(x.i)) chosen.set(x.level, x.i);
-const lead = chosen.has(level) ? photos[chosen.get(level)!].replace(' loading="lazy"', '') : undefined;
+// Where the lesson has no photograph to spare for a level, one is named for it in src/data/level-openings.json, with the same
+// caption and credit it carries elsewhere on the site, so that no level opens with half its width empty.
+const named = (openings as Record<string, { src: string; alt: string; width: number; height: number; caption: string }>)[`${lesson.id}/${level}`];
+const lead = chosen.has(level) ? photos[chosen.get(level)!].replace(' loading="lazy"', '')
+  : named && `<figure class="photo"><img src="${named.src}" alt="${named.alt.replace(/"/g, '&quot;')}" width="${named.width}" height="${named.height}" /><figcaption>${named.caption}</figcaption></figure>`;
+// its width for each unit of height, so that a tall picture can be made narrower and never squashed (see .lead-pic in lesson.css)
+const leadSize = lead && /<img[^>]*?width="(\d+)" height="(\d+)"/.exec(lead);
 // on a long level, the bold lead-ins also make a short list beside the text on a very wide screen
 const parts: { id: string; name: string }[] = [];
 const signed = lessonHtml.replace(/<p><strong>([^<]{3,90}?)<\/strong>/g, (m, name) => { const id = `on-${parts.length + 1}`; parts.push({ id, name: name.trim().replace(/[.:]$/, '') }); return `<p id="${id}">${m.slice(3)}`; });
@@ -64,6 +74,9 @@ const long = parts.length >= 4 && (entry.body ?? '').split(/\s+/).length >= 900;
 ---
 <Reading title={pageTitle} path={href(level)} description={pageDescription} jsonld={lessonPageLd(lesson, level, pageTitle, pageDescription, Astro.site)}>
   {hasEquations && <link rel="stylesheet" href={equationStyles} data-equations />}
+  {/* fetched early, so that the caption beside the title and the equations do not change size after the page is drawn */}
+  {lead && <link rel="preload" as="font" type="font/woff2" href={captionFont} crossorigin />}
+  {hasEquations && [equationFont, equationItalic].map((font) => <link rel="preload" as="font" type="font/woff2" href={font} crossorigin />)}
   <div class="read-progress" aria-hidden="true"></div>
   <div class="level">
     <div class:list={['level-top', { 'with-pic': lead }]}>
@@ -81,7 +94,7 @@ const long = parts.length >= 4 && (entry.body ?? '').split(/\s+/).length >= 900;
         ))}
       </ol>
 
-      {lead && <div class="lead-pic prose" set:html={lead} />}
+      {lead && <div class="lead-pic prose" style={leadSize && `--shape: ${(+leadSize[1] / +leadSize[2]).toFixed(4)}`} set:html={lead} />}
     </div>
 
     {figure === 'black-hole-sizes' && <BlackHoleSizes />}
@@ -91,7 +104,7 @@ const long = parts.length >= 4 && (entry.body ?? '').split(/\s+/).length >= 900;
     {figure === 'light-calculator' && <Calculator kind="light" />}
 
     <section class:list={['row', 'level-text', { 'with-toc': long, 'has-figure': lessonHtml.includes('<figure') }]} id={level} aria-label={LEVEL_NAMES[level].name}>
-      <div class="prose" set:html={placeFigures(long ? signed : lessonHtml)}></div>
+      <div class="prose" set:html={placeFigures(long ? signed : lessonHtml).replace(/<table[\s>]/g, (m) => `<div class="table-scroll" tabindex="0">${m}`).replace(/<\/table>/g, '</table></div>')}></div>
       {long && (
         <nav class="level-toc" aria-label="In this level">
           <p class="label">In this level</p>
@@ -125,16 +138,8 @@ const long = parts.length >= 4 && (entry.body ?? '').split(/\s+/).length >= 900;
 </Reading>
 
 <script>
-  // Wide tables scroll sideways on a phone and leave the page still.
   // a wide equation scrolls on its own on a narrow screen, so a keyboard needs to be able to reach it
   document.querySelectorAll<HTMLElement>('.prose .katex-display').forEach((eq) => { if (eq.scrollWidth > eq.clientWidth + 1) { eq.tabIndex = 0; eq.setAttribute('role', 'region'); eq.setAttribute('aria-label', 'Equation, scrolls sideways'); } });
-  document.querySelectorAll('.prose table').forEach((table) => {
-    const wrap = document.createElement('div');
-    wrap.className = 'table-scroll';
-    wrap.tabIndex = 0;
-    table.replaceWith(wrap);
-    wrap.append(table);
-  });
   // A thin line under the header shows how far down the page you are.
   const bar = document.querySelector<HTMLElement>('.read-progress')!;
   let pending = 0;

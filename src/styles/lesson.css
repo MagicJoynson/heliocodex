@@ -130,7 +130,8 @@ body:has(.lesson) { background: #0b0b0c; }
 .level-top { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; }
 .level-top .depths-nav { align-self: start; }
 .level-top .lead-pic figure.photo { margin: 0 0 2rem; }
-.level-top .lead-pic img { width: auto; max-width: 100%; max-height: 32rem; }
+/* never taller than 32rem: a tall picture is made narrower, in its own shape, and its space is kept while it loads */
+.level-top .lead-pic figure.photo img { width: min(100%, calc(32rem * var(--shape, 1))); height: auto; }
 .level-top .lead-pic figcaption { max-width: 34rem; }
 @media (min-width: 1000px) {
   .level { --measure: 46rem; }
