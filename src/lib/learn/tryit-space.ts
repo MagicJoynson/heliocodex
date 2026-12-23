@@ -103,20 +103,48 @@ export function tides({ host, slider, value, presets, press, told }: Parts): Con
 // line over and over: one dot for each.
 export function model({ host, slider, value, presets, press, told }: Parts): Control {
   const field = find<HTMLCanvasElement>(host, '[data-field-of-lines]'), ctx = field.getContext('2d')!;
-  const dots = () => {
-    const W = field.clientWidth, STEP = 4;
-    if (!W) return;
-    const cols = Math.floor(W / STEP), rows = Math.ceil(NEPTUNES_TO_STAR / cols), dpr = Math.min(2, devicePixelRatio || 1);
-    field.style.height = `${rows * STEP + 8}px`;
-    field.width = Math.round(W * dpr); field.height = Math.round((rows * STEP + 8) * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  // the grid keeps a margin, so that the two marked dots are whole
+  const STEP = 4, PAD = 5;
+  let shown = 0, cols = 1, id = 0, started = false;
+  const at = (i: number) => [PAD + (i % cols) * STEP, PAD + Math.floor(i / cols) * STEP] as const;
+  const mark = (i: number, colour: string) => { const [x, y] = at(i); ctx.fillStyle = colour; ctx.beginPath(); ctx.arc(x + 1, y + 1, 4, 0, 2 * Math.PI); ctx.fill(); };
+  const upTo = (n: number) => {
     ctx.fillStyle = 'rgba(236,231,220,.42)';
-    for (let i = 1; i < NEPTUNES_TO_STAR - 1; i++) ctx.fillRect((i % cols) * STEP + 1, Math.floor(i / cols) * STEP + 4, 2, 2);
-    const mark = (i: number, colour: string) => { ctx.fillStyle = colour; ctx.beginPath(); ctx.arc((i % cols) * STEP + 2, Math.floor(i / cols) * STEP + 5, 4, 0, 2 * Math.PI); ctx.fill(); };
-    mark(0, '#ffc46b'); mark(NEPTUNES_TO_STAR - 1, '#ff6a48');
+    for (let i = Math.max(1, shown); i < Math.min(n, NEPTUNES_TO_STAR - 1); i++) ctx.fillRect(...at(i), 2, 2);
+    shown = n;
+    mark(0, '#ffc46b');
+    if (n >= NEPTUNES_TO_STAR) mark(NEPTUNES_TO_STAR - 1, '#ff6a48');
   };
-  addEventListener('resize', dots);
-  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); dots(); } }, { rootMargin: '600px' }).observe(field);
+  const size = () => {
+    const W = field.clientWidth;
+    if (!W) return;
+    const dpr = Math.min(2, devicePixelRatio || 1), was = shown;
+    cols = Math.floor((W - 2 * PAD) / STEP);
+    const H = Math.ceil(NEPTUNES_TO_STAR / cols) * STEP + 2 * PAD;
+    field.style.height = `${H}px`;
+    field.width = Math.round(W * dpr); field.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    shown = 0;
+    if (was) upTo(was);
+  };
+  // once, when the grid comes into view, the dots run from the first to the star
+  const fill = () => {
+    if (started) return;
+    started = true; size();
+    if (still()) return upTo(NEPTUNES_TO_STAR);
+    let from = 0;
+    const step = (now: number) => {
+      from ||= now;
+      const t = Math.min(1, (now - from) / 2600);
+      upTo(Math.max(1, Math.round(NEPTUNES_TO_STAR * t)));
+      id = t < 1 ? requestAnimationFrame(step) : 0;
+    };
+    id = requestAnimationFrame(step);
+  };
+  addEventListener('resize', size);
+  addEventListener('beforeprint', () => { cancelAnimationFrame(id); started = true; size(); upTo(NEPTUNES_TO_STAR); });
+  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); size(); } }, { rootMargin: '900px' }).observe(field);
+  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); fill(); } }, { rootMargin: '0px 0px -120px 0px' }).observe(field);
   const each = (name: string) => find<HTMLElement>(host, `[data-is="${name}"]`);
   const kinds = [...host.querySelectorAll<SVGElement>('[data-kind]')];
   const draw = () => {
