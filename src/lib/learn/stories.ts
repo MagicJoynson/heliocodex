@@ -7,6 +7,10 @@ import type { Step } from './steps';
 
 export const STORY_LESSONS: readonly string[] = Object.keys(import.meta.glob('./scenes/*.ts')).map((f) => f.slice(9, -3));
 
+/** Which lessons have each deeper level on a page of its own. The three plain lessons here go first; the rest follow once these are agreed. */
+const FIRST_MOVED: readonly string[] = ['trappist-1', 'seasons', 'dark-matter-and-dark-energy'];
+export const hasLevelPages = (id: string) => STORY_LESSONS.includes(id) || FIRST_MOVED.includes(id);
+
 /** Extra pictures placed above the text of one level of one lesson. */
 export const LEVEL_FIGURES: Record<string, string> = {
   'what-a-black-hole-is/how-it-works': 'black-hole-sizes',

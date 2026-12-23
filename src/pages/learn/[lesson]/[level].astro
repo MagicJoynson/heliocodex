@@ -1,7 +1,6 @@
 ---
 import Crumbs from '../../../components/Crumbs.astro';
-// One deeper level of a lesson, on a page of its own. Only lessons in the visual style have these;
-// the others still carry every level on /learn/<lesson>.
+// One deeper level of a lesson, on a page of its own.
 import { render } from 'astro:content';
 import Reading from '../../../layouts/Reading.astro';
 import BlackHoleSizes from '../../../components/learn/BlackHoleSizes.astro';
@@ -13,18 +12,20 @@ import { allLessons, STRAND_NAMES, LEVEL_NAMES, LEVEL_ORDER, levelOf, type Lesso
 import Byline from '../../../components/Byline.astro';
 import { dateOfLevel } from '../../../lib/learn/level-date';
 import { lessonPageLd } from '../../../lib/learn/lesson-ld';
-import { STORY_LESSONS, LEVEL_FIGURES } from '../../../lib/learn/stories';
+import { hasLevelPages, LEVEL_FIGURES } from '../../../lib/learn/stories';
 import equationStyles from 'katex/dist/katex.min.css?url';
 
 export async function getStaticPaths() {
-  const lessons = (await allLessons()).filter((l) => STORY_LESSONS.includes(l.id));
+  const lessons = (await allLessons()).filter((l) => hasLevelPages(l.id));
   return lessons.flatMap((lesson) => lesson.levels.filter((e) => levelOf(e) !== 'first-look').map((entry) => ({ params: { lesson: lesson.id, level: levelOf(entry) }, props: { lesson, level: levelOf(entry) } })));
 }
 
 const { lesson, level } = Astro.props as { lesson: Lesson; level: string };
 const entry = lesson.levels.find((e) => levelOf(e) === level)!;
 const pageTitle = `${lesson.data.title}: ${LEVEL_NAMES[level].name.toLowerCase()}`.length > 60 ? `${lesson.data.title.split(': ')[0]}: ${LEVEL_NAMES[level].name.toLowerCase()}` : `${lesson.data.title}: ${LEVEL_NAMES[level].name.toLowerCase()}`;
-const pageDescription = `${LEVEL_NAMES[level].reader}. ${lesson.data.summary}`.length > 155 ? lesson.data.summary : `${LEVEL_NAMES[level].reader}. ${lesson.data.summary}`;
+// the level's reader line first, so no two pages of a lesson share a description; cut at a word if it is long
+const fullDescription = `${LEVEL_NAMES[level].reader}. ${lesson.data.summary}`;
+const pageDescription = fullDescription.length > 155 ? `${fullDescription.slice(0, 153).replace(/[\s,;:.]+\S*$/, '')}…` : fullDescription;
 await render(entry);
 // a two-column table of facts has an empty header row: give each header a name that only a screen reader hears
 let hdr = false;

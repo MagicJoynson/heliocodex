@@ -17,6 +17,7 @@ import { questionsFor } from '../../lib/learn/questions';
 import RecordsNamed from './RecordsNamed.astro';
 import { recordsForLesson } from '../../lib/record-links';
 import Evidence from './Evidence.astro';
+import MovedAnchors from './MovedAnchors.astro';
 import VideoEmbeds from '../VideoEmbeds.astro';
 import '../../styles/reading.css';
 import '../../styles/lesson.css';
@@ -98,7 +99,7 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
           <p class="aside">That was the idea. The same subject is written again below for readers who want more, each on a page of its own.</p>
           <ol class="plain-list">
             {deeper.map((entry) => (
-              <li>
+              <li id={levelOf(entry)}>
                 <a href={`/learn/${lesson.id}/${levelOf(entry)}`} data-level-link>
                   <span class="deeper-name">{LEVEL_NAMES[levelOf(entry)].name}</span>
                   <span class="deeper-for">{LEVEL_NAMES[levelOf(entry)].reader}</span>
@@ -172,6 +173,7 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
       </details>
     </div>
   </article>
+  <MovedAnchors lesson={lesson} />
   <VideoEmbeds />
   <ChartFit />
 </Base>
