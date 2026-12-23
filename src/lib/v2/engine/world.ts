@@ -961,7 +961,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       { text: 'The Sun', go: 'sun', dir: sunRel, hot: cruising && focusKey === 'sun', alpha: beside && beside.d < len(sunRel) && vdot(beside.dir, norm(sunRel)) > Math.cos(beside.ang * 1.05) ? 0 : wide * (1 - smooth(14, 40, sunPx)) * (1 - smooth(800, 1000, fromSunAU)) },
       ...['mars', 'earth', 'venus', 'mercury'].map((p) => ({ text: PLANET_NAMES[p], go: p, dir: sub(planetPos[p], cam), hot: cruising && p === focusKey, alpha: covered(p) ? 0 : Math.max(wide * apart, named(p) * 0.9) })),
     ].filter((x) => x.alpha > 0.01);
-    deep.update({ cam, quaternion: camera.quaternion, fovDeg: camera.fov, heightPx: o.canvas.clientHeight, widthPx: o.canvas.clientWidth, starGain: sky.starGain.value, extra });
+    deep.update({ cam, quaternion: camera.quaternion, fovDeg: camera.fov, heightPx: o.canvas.clientHeight, widthPx: o.canvas.clientWidth, starGain: sky.starGain.value, extra, trip: cruising ? focusKey : '' });
 
     // light: from the Sun's direction (only the direction matters)
     // the walkable ground is lit from where the Sun is as seen from that world, not from the camera

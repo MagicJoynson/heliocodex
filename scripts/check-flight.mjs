@@ -59,7 +59,7 @@ for (const from of names) for (const to of names) {
     if (flight.mode !== 'orbit') why.push('did not arrive');
     if (Math.abs(far / endDist - 1) > 0.02) why.push(`ended ${(far / b.radius).toFixed(1)} radii out, not 3`);
     if (side2 > 80) why.push(`arrived ${side2.toFixed(0)} degrees off the Sun, on the night side`);
-    if (frames > 60 * 16) why.push(`took ${(frames / 60).toFixed(1)} s`);
+    if (frames > 60 * 14) why.push(`took ${(frames / 60).toFixed(1)} s`);
     if (peak > MAX_RATE) why.push(`turned at ${peak.toFixed(0)} degrees a second`);
     if (jolt > MAX_STEP) why.push(`the turning jumped by ${jolt.toFixed(1)} degrees a second in one frame`);
     if (why.length) bad.push(`${from} to ${to}, leaving at ${side} degrees: ${why.join('; ')}`);

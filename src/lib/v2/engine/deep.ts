@@ -266,6 +266,8 @@ export interface DeepView {
   starGain: number;
   /** other names to show, such as the planets: direction from the camera (any length) and how strongly */
   extra?: { text: string; dir: V3; alpha: number; hot?: boolean; /** where a click on the name goes */ go?: string }[];
+  /** on a trip: where to (as `go` above). Only that name and ones well clear are shown, and it keeps the side it was given */
+  trip?: string;
 }
 
 export function createDeep(o: { scene: THREE.Scene; far: number; particles: number; labelsAfter: HTMLElement; pxRatio: number; onPick?: (id: string) => void }) {
@@ -842,6 +844,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
    */
   const SLOTS: [number, number][] = [[0, 0], [26, -19], [26, 19], [26, -38], [26, 38], [-26, -19], [-26, 19], [26, -57], [26, 57], [-26, -38], [-26, 38], [-26, -57], [-26, 57], [26, -76], [26, 76]];
   const slotOf = new Map<string, number>();
+  let tripSlot = -1, tripTo = '';
   function bodyNames(view: DeepView) {
     const list = (view.extra ?? []).filter((e) => e.alpha > 0.02).map((e) => ({ e, p: project(e.dir, view) })).filter((x): x is { e: NonNullable<DeepView['extra']>[number]; p: [number, number] } => !!x.p);
     const put = (it: (typeof list)[number], slots: number[]) => {
@@ -855,6 +858,18 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
       }
       return false;
     };
+    if ((view.trip ?? '') !== tripTo) { tripTo = view.trip ?? ''; tripSlot = -1; }
+    if (tripTo) {
+      // on a trip the worlds bunch and part all the time, and names that hop about are worse than none
+      const to = list.find((it) => it.e.go === tripTo);
+      if (to) {
+        // once the name has a side it stays on it
+        const sides = SLOTS.map((_, i) => i).filter((i) => tripSlot < 0 || (SLOTS[i][0] < 0) === (SLOTS[tripSlot][0] < 0));
+        if (put(to, tripSlot < 0 ? sides : [tripSlot, ...sides])) tripSlot = slotOf.get(to.e.text)!;
+      }
+      for (const it of list) if (it !== to && list.every((o) => o === it || Math.hypot(o.p[0] - it.p[0], o.p[1] - it.p[1]) > 90)) put(it, [0]);
+      return;
+    }
     // first the names that fit right beside their worlds, then the ones that have to be set to one side: on a small
     // screen a name set aside could otherwise take the only place another world has
     const rest = list.filter((it) => (slotOf.get(it.e.text) ?? 0) !== 0 || !put(it, [0]));

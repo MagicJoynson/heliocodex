@@ -444,6 +444,12 @@ import { groups } from '../lib/nav';
         const d = star ? DRAWN_STAR : DRAWN[id] ?? (noSize.has(id) ? DRAWN_POINT : kinds[id] && /^(Moon of|Dwarf|Asteroid|Comet|Small)/.test(kinds[id]) ? DRAWN_PLAIN : undefined);
         return d ? { head: `${KIND_LABEL[d.kind]} · ${d.short}`, full: `${KIND_LABEL[d.kind]}: ${d.line.charAt(0).toLowerCase()}${d.line.slice(1)}.` } : null;
       };
+      // one unit for the whole of a trip, so the figure can be watched: light years a second between the stars, times light speed nearer home
+      let inYears = false;
+      const tripSpeed = (v: number) => {
+        const [n, unit] = inYears ? [v / LY, 'ly/s'] : [v / 299_792_458, '× light speed'];
+        return `${n >= 100 ? Math.round(n).toLocaleString('en-GB') : n >= 1 ? n.toFixed(1) : n >= 0.01 ? n.toFixed(2) : n >= 0.0001 ? n.toFixed(4) : '0'} ${unit}`;
+      };
       // past the speed of light the readout says so: this is a way of looking round, not travel as it could happen
       const accel = (v: number) => (v >= 299_792_458 ? ' · faster than light, simulated' : '');
       // a catalogue star the camera has flown to is shown at the distance its page gives (Gaia for Proxima Centauri),
@@ -533,18 +539,22 @@ import { groups } from '../lib/nav';
           if (!on) return;
           run += dt * k * 0.55; // outwards going forwards, inwards going backwards
           const R = Math.hypot(W, H) / 2, c = [W / 2, H * 0.48];
+          // the scale strip, the place line, the note under it and the trip card: no star is drawn across any of them
+          const keep = ['scale', 'crumbs', 'gen', 'eta'].map((id) => $(id).getBoundingClientRect()).filter((b) => b.width > 0);
+          const clear = (x: number, y: number) => keep.reduce((m, b) => Math.min(m, Math.hypot(Math.max(b.left - x, 0, x - b.right), Math.max(b.top - y, 0, y - b.bottom))), 1e4);
           cx.lineCap = 'round';
           for (const [ang, size, ph] of seeds) {
             const u = (((run * (0.6 + ph * 0.8) + ph * 7) % 1) + 1) % 1; // how far out this star has got
             // a star comes out of the middle slowly and passes the edge fast, as things going by do
             const at = (v: number) => R * (0.13 + 0.97 * v * v); // the middle is left clear: it is where you are looking
             const r0 = at(Math.max(0, u - 0.11 * a * a)), r1 = at(u);
-            // and they fade out above the trip card at the foot of the screen, so its words stay clear
-            const low = Math.min(1, Math.max(0, (H * 0.7 - (c[1] + Math.sin(ang) * r1)) / (H * 0.1)));
-            const seen = low * Math.min(1, u * 3) * Math.min(1, (1 - u) * 8) * Math.min(1, a * 2.5);
+            const x0 = c[0] + Math.cos(ang) * r0, y0 = c[1] + Math.sin(ang) * r0, x1 = c[0] + Math.cos(ang) * r1, y1 = c[1] + Math.sin(ang) * r1;
+            const room = Math.min(clear(x0, y0), clear((x0 + x1) / 2, (y0 + y1) / 2), clear(x1, y1));
+            const seen = Math.min(1, Math.max(0, (room - 6) / 24)) * Math.min(1, u * 3) * Math.min(1, (1 - u) * 8) * Math.min(1, a * 2.5);
+            if (seen <= 0) continue;
             cx.strokeStyle = `rgba(${size > 0.85 ? '255,226,190' : '214,228,255'},${(seen * (0.12 + 0.4 * size)).toFixed(3)})`;
             cx.lineWidth = 0.7 + 1.1 * size * u;
-            cx.beginPath(); cx.moveTo(c[0] + Math.cos(ang) * r0, c[1] + Math.sin(ang) * r0); cx.lineTo(c[0] + Math.cos(ang) * r1 + 0.01, c[1] + Math.sin(ang) * r1); cx.stroke();
+            cx.beginPath(); cx.moveTo(x0, y0); cx.lineTo(x1 + 0.01, y1); cx.stroke();
           }
         };
         requestAnimationFrame(draw);
@@ -635,15 +645,17 @@ import { groups } from '../lib/nav';
                 const name = world?.focus.name ?? r.target;
                 const fromSun = world ? Math.hypot(...world.mapState().cam) : 0;
                 const shown = name === 'Rigil Kentaurus' ? 'Rigil Kentaurus (Alpha Centauri)' : cap(name);
-                if (prevMode !== 'cruise' || $('eta-n').textContent !== shown) { $('eta-n').textContent = shown; wayLast = fromSun; wayMin = Infinity; $('eta-w').textContent = ''; }
+                if (prevMode !== 'cruise' || $('eta-n').textContent !== shown) { $('eta-n').textContent = shown; wayLast = fromSun; wayMin = Infinity; inYears = false; $('eta-w').textContent = ''; }
                 // the distance left along the route. It is held still while the view turns (nothing is moving yet), and never shown rising:
                 // the route is measured in steps, which can wobble by a hair
-                const secs = r.secsLeft, left = r.toGo ?? r.dist, togo = (wayMin = r.turning && wayMin < Infinity ? wayMin : Math.min(wayMin, left));
+                const secs = r.secsLeft, left = r.toGo ?? r.dist;
+                if (left > 0.2 * LY) inYears = true; // a trip between the stars is told in light years a second from end to end
+                const togo = (wayMin = r.turning && wayMin < Infinity ? wayMin : Math.min(wayMin, left));
                 // the card clears the view for the last moment of the trip, so you arrive looking at the place and nothing else
-                body.classList.toggle('trip-end', secs < 1.2);
-                $('eta-k').textContent = r.turning ? 'Turning to face' : 'On the way to';
+                body.classList.toggle('trip-end', secs < 1.5);
+                $('eta-k').textContent = r.turning ? 'Turning to face' : secs < 1.5 ? 'Arriving at' : 'On the way to';
                 $('eta-d').textContent = `${fmt(togo)} to go · ${secs < 1 ? 'arriving' : `${Math.round(secs)}\u00a0s`}`;
-                $('eta-s').textContent = r.turning ? 'Not moving yet' : r.speed > 0 ? `${fmtSpeed(r.speed)}${accel(r.speed)}` : '';
+                $('eta-s').textContent = r.turning ? 'Not moving yet' : r.speed > 0 ? `${tripSpeed(r.speed)}${accel(r.speed)}` : '';
                 ($('eta-f') as HTMLElement).style.width = `${Math.max(0, Math.min(100, r.arriving * 100)).toFixed(1)}%`;
                 tripEnd = r.endFromSun ?? -1;
                 // how far from the Sun you are now, and the last landmark distance passed since setting off (wayLast is where the trip
@@ -1333,7 +1345,8 @@ import { groups } from '../lib/nav';
         let shownKey = '';
         function path(): Crumb[] {
           const L = Math.log10(Math.max(Math.hypot(...world.mapState().cam), 1));
-          const id = focusId || 'sun', name = cap(pname.get(id) ?? (world.focus.id === id ? world.focus.name : id));
+          // in the last moment of a trip the place line already names where you are arriving
+          const id = (body.classList.contains('trip-end') ? world.focus.id : focusId) || 'sun', name = cap(pname.get(id) ?? (world.focus.id === id ? world.focus.name : id));
           const inSystem = id === 'sun' || id === 'solar-system' || PLANETS.includes(id) || (parent.has(id) && !id.startsWith('star:'));
           if (id.startsWith('star:') && L < 18.7) return [MW, NB, [name, null]];
           if (L >= 23.7) return [[UN[0], null]];
@@ -1689,7 +1702,6 @@ import { groups } from '../lib/nav';
       .eta-b { display: flex; gap: 10px; margin-top: 6px; }
       .eta button { flex: 1; padding: 0 14px; min-height: 48px; font: 400 .9375rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 999px; white-space: nowrap; }
       .eta button:hover, .eta button:focus-visible { color: var(--warm); border-color: rgba(241,201,142,.6); outline: none; }
-      body.trip-end .eta { opacity: 0; pointer-events: none; }
       body.calm .eta { transition: none; }
       /* on a narrow screen the card sits above the row of controls */
       @media (min-width: 601px) and (max-width: 940px) { .eta { bottom: calc(var(--bot) + 64px); } }
