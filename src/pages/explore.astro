@@ -448,7 +448,8 @@ import { groups } from '../lib/nav';
       let inYears = false;
       const tripSpeed = (v: number) => {
         const [n, unit] = inYears ? [v / LY, 'ly/s'] : [v / 299_792_458, '× light speed'];
-        return `${n >= 100 ? Math.round(n).toLocaleString('en-GB') : n >= 1 ? n.toFixed(1) : n >= 0.01 ? n.toFixed(2) : n >= 0.0001 ? n.toFixed(4) : '0'} ${unit}`;
+        // too small to mean anything in this unit: no line at all, rather than a nought
+        return n < 0.0001 ? '' : `${n >= 100 ? Math.round(n).toLocaleString('en-GB') : n >= 1 ? n.toFixed(1) : n >= 0.01 ? n.toFixed(2) : n.toFixed(4)} ${unit}`;
       };
       // past the speed of light the readout says so: this is a way of looking round, not travel as it could happen
       const accel = (v: number) => (v >= 299_792_458 ? ' · faster than light, simulated' : '');
@@ -655,7 +656,7 @@ import { groups } from '../lib/nav';
                 body.classList.toggle('trip-end', secs < 1.5);
                 $('eta-k').textContent = r.turning ? 'Turning to face' : secs < 1.5 ? 'Arriving at' : 'On the way to';
                 $('eta-d').textContent = `${fmt(togo)} to go · ${secs < 1 ? 'arriving' : `${Math.round(secs)}\u00a0s`}`;
-                $('eta-s').textContent = r.turning ? 'Not moving yet' : r.speed > 0 ? `${tripSpeed(r.speed)}${accel(r.speed)}` : '';
+                $('eta-s').textContent = r.turning ? 'Not moving yet' : tripSpeed(r.speed) ? `${tripSpeed(r.speed)}${accel(r.speed)}` : '';
                 ($('eta-f') as HTMLElement).style.width = `${Math.max(0, Math.min(100, r.arriving * 100)).toFixed(1)}%`;
                 tripEnd = r.endFromSun ?? -1;
                 // how far from the Sun you are now, and the last landmark distance passed since setting off (wayLast is where the trip
@@ -1870,6 +1871,7 @@ import { groups } from '../lib/nav';
         .gen { top: calc(var(--top) + 210px); }
         .eta { left: var(--gut); right: var(--gut); width: auto; margin: 0; bottom: calc(var(--dock) + 10px); }
         .eta-w { min-height: 2.6em; }
+        .eta-b { margin-top: 14px; }
         body:has(.back-chip:not(:disabled)) .gen { left: var(--gut); top: calc(var(--top) + 210px); }
         .controls .pill:focus-visible { outline-offset: -4px; }
       }

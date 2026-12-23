@@ -265,7 +265,7 @@ export interface DeepView {
   /** star field brightness, as the sky's (dims in daylight) */
   starGain: number;
   /** other names to show, such as the planets: direction from the camera (any length) and how strongly */
-  extra?: { text: string; dir: V3; alpha: number; hot?: boolean; /** where a click on the name goes */ go?: string }[];
+  extra?: { text: string; dir: V3; alpha: number; hot?: boolean; /** where a click on the name goes */ go?: string; /** how far the name keeps from the middle of what it names, pixels */ pad?: number }[];
   /** on a trip: where to (as `go` above). Only that name and ones well clear are shown, and it keeps the side it was given */
   trip?: string;
   /** the direction of the place the trip is for */
@@ -852,7 +852,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     const put = (it: (typeof list)[number], slots: number[]) => {
       const { e, p } = it;
       for (const si of slots) {
-        const off = SLOTS[si];
+        const off: [number, number] = [SLOTS[si][0] + (SLOTS[si][0] < 0 ? -1 : 1) * (e.pad ?? 0), SLOTS[si][1]];
         // a name must not lie across another world's dot
         const w = e.text.length * CH + 14, x0 = off[0] < 0 ? p[0] + off[0] - w + 8 : p[0] + off[0], y0 = p[1] + off[1];
         if (list.some((o) => o !== it && o.p[0] > x0 - 5 && o.p[0] < x0 + w + 5 && Math.abs(o.p[1] - y0) < 11)) continue;

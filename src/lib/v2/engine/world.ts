@@ -100,6 +100,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     try { post = createPost(renderer, { bloom: quality.tier >= 2, msaa: quality.tier >= 3, hdr: quality.tier >= 2 }); } catch (e) { console.warn('the finishing pass could not start', e); post = null; }
   }
   let exposureNow = 1;
+  /** how far the eye has got used to the dark on a trip, 0 to 1: the stars and the Milky Way come up while nothing bright fills the view */
+  let darkNow = 0;
   let lastSpeed = 0; // m/s, for tests
   let lastCoasting = false;
 
@@ -915,7 +917,16 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     const sunRel = sub(sunPos, cam);
     sky.update(camera, sunRel, PLANETS.map((p) => ({ slug: p, rel: sub(planetPos[p], cam), radius: RADII[p] })), o.canvas.clientHeight);
     const fromSunPc = len(cam) / PC;
-    sky.glowGain.value = 1 - smooth(300, 3000, fromSunPc);
+    {
+      const wide = (id: string) => (id === 'sun' ? 695_700_000 : radOf(id)) / Math.max(1, len(sub(id === 'sun' ? sunPos : posOf(id), cam)));
+      // how big the brightest thing about looks, radians: the world beside you, or the one you are coming to
+      const big = Math.max(wide(nearId), flight.mode === 'cruise' ? wide(focusKey) : 0);
+      const want = flight.mode === 'cruise' && !reduced && !reducedMotion ? 1 - smooth(0.02, 0.3, big) : 0;
+      // gradual both ways, and never a flash: about a second to open up, a little less to close again
+      darkNow += (want - darkNow) * (1 - Math.exp(-wall / (want > darkNow ? 0.9 : 0.6)));
+      sky.starGain.value = 1 + 1.3 * darkNow;
+      sky.glowGain.value = (1 - smooth(300, 3000, fromSunPc)) * (1 + 0.8 * darkNow);
+    }
     // the orbits and the planets' names, for the views from well above the Sun
     const fromSunAU = len(cam) / AU;
     const wide = smooth(3, 15, fromSunAU) * (1 - smooth(800, 3000, fromSunAU));
@@ -924,7 +935,9 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     const biggestPx = Math.max(...PLANETS.map((q) => { const d = len(sub(planetPos[q], cam)); return (radOf(q) * sizeBoost(q, d) / d) * pxPerRad0; }));
     // nor when close to any planet: from beside Saturn the other planets' paths are just lines across the view
     const nearestR = Math.min(...PLANETS.map((q) => len(sub(planetPos[q], cam)) / radOf(q)));
-    orbitMat.opacity = 0.22 * wide * (1 - smooth(50, 160, biggestPx)) * smooth(300, 3000, nearestR);
+    // nor edge-on, when every path is a stripe straight across the screen
+    const above = Math.abs(sunRel[1]) / Math.max(1, len(sunRel));
+    orbitMat.opacity = 0.22 * wide * (1 - smooth(50, 160, biggestPx)) * smooth(300, 3000, nearestR) * smooth(0.03, 0.16, above);
     orbits.visible = orbitMat.opacity > 0.001;
     orionPhoto(len(sub(ORION, cam)), cam);
     if (orbits.visible) orbits.position.set(-cam[0], -cam[1], -cam[2]);
@@ -967,10 +980,11 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     let tripAt: V3 | undefined;
     if (cruising && (PLANETS.includes(focusKey) || toMoon)) {
       tripAt = sub(posOf(focusKey), cam);
-      const seen = (radOf(focusKey) / len(tripAt)) * pxPerRad0 > 10;
-      const own = extra.find((x) => x.go === focusKey);
-      if (own) own.alpha = seen ? 0 : 0.9;
-      else if (toMoon && !seen) extra.push({ text: system.body(focusKey)!.name, go: focusKey, dir: tripAt, hot: true, alpha: 0.9 });
+      const disc = (radOf(focusKey) / len(tripAt)) * pxPerRad0, seen = disc > 10;
+      const own = extra.find((x) => x.go === focusKey) as { alpha: number; pad?: number } | undefined;
+      // set out past the edge of the globe as it grows, so the name never touches it
+      if (own) { own.alpha = seen ? 0 : 0.9; own.pad = disc; }
+      else if (toMoon && !seen) extra.push({ text: system.body(focusKey)!.name, go: focusKey, dir: tripAt, hot: true, alpha: 0.9, ...{ pad: disc } });
     } else if (cruising && focusKey === 'sun') tripAt = sunRel;
     deep.update({ cam, quaternion: camera.quaternion, fovDeg: camera.fov, heightPx: o.canvas.clientHeight, widthPx: o.canvas.clientWidth, starGain: sky.starGain.value, extra: extra.filter((x) => x.alpha > 0.01), trip: cruising ? focusKey : '', tripAt });
 

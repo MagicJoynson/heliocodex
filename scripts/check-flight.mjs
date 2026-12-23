@@ -32,6 +32,19 @@ const PLACES = {
 /** the side to arrive on: turned from the Sun's line by `deg`, as the page does it */
 const lit = (p, deg) => { const s = norm(scale(p, -1)), w = norm([-s[2], 0.3, s[0]]); const a = (deg * Math.PI) / 180; return norm(add(scale(s, Math.cos(a)), scale(w, Math.sin(a)))); };
 
+/** the speed, taken a fifth of a second at a time, rises once and falls once: how far it goes back the other way, as a share */
+function twice(path) {
+  const v = [];
+  for (let i = 12; i < path.length; i += 12) v.push(len(sub(path[i], path[i - 12])));
+  const top = Math.max(...v), peak = v.indexOf(top);
+  let worst = 0;
+  // on the way up, nothing falls back; on the way down, nothing picks up (the barest movements aside)
+  for (let i = 1; i < v.length; i++) {
+    const [was, now] = i <= peak ? [v[i], v[i - 1]] : [v[i - 1], v[i]];
+    if (now > top * 1e-4 && now > was) worst = Math.max(worst, now / Math.max(was, top * 1e-4) - 1);
+  }
+  return worst;
+}
 let worst = { rate: 0, step: 0 }, trips = 0;
 const bad = [];
 const names = Object.keys(PLACES);
@@ -48,11 +61,14 @@ for (const from of names) for (const to of [...names, 'star']) {
     flight.step(1 / 60, 1 / 60, near);
     flight.startCruise({ to: b, endDist, endDir, secs: -1 });
     let q = flight.q.clone(), rate = 0, frames = 0, peak = 0, jolt = 0, back = 0, off = len(sub(flight.pos, b.centre()));
+    const path = [[...flight.pos]];
+    let under = Infinity;
     while (flight.mode === 'cruise' && frames < 60 * 30) {
       flight.step(1 / 60, 1 / 60, near); frames++;
       const r = (2 * Math.acos(Math.min(1, Math.abs(q.dot(flight.q)))) * 180) / Math.PI * 60;
       peak = Math.max(peak, r); jolt = Math.max(jolt, Math.abs(r - rate));
       rate = r; q = flight.q.clone();
+      path.push([...flight.pos]); under = Math.min(under, len(sub(flight.pos, a.centre())) / a.radius);
       // on the way to somewhere far off, the distance to it only falls
       const now = len(sub(flight.pos, b.centre())); back = Math.max(back, now / off - 1); off = now;
     }
@@ -61,6 +77,8 @@ for (const from of names) for (const to of [...names, 'star']) {
     worst = { rate: Math.max(worst.rate, peak), step: Math.max(worst.step, jolt) };
     const why = [];
     if (flight.mode !== 'orbit') why.push('did not arrive');
+    if (twice(path) > 0.05) why.push(`the speed picked up again by ${(twice(path) * 100).toFixed(0)}%`);
+    if (under < 1.05) why.push(`went within ${under.toFixed(2)} radii of the world it left`);
     if (Math.abs(far / endDist - 1) > 0.02) why.push(`ended ${(far / endDist).toFixed(2)} times too far out`);
     if (b.radius && side2 > 80) why.push(`arrived ${side2.toFixed(0)} degrees off the Sun, on the night side`);
     if (back > 0.001 && len(sub(a.centre(), b.centre())) > b.radius * 1000) why.push(`went ${(back * 100).toFixed(1)}% further off in one frame`);
@@ -78,11 +96,13 @@ for (const from of names) {
   flight.step(1 / 60, 1 / 60, near);
   flight.startCruise({ to: world([2e24, 4e23, -1e24], 0), endDist: 3e22, endDir: norm([0.2, 0.6, 0.77]), secs: -1, back: true });
   let q = flight.q.clone(), rate = 0, frames = 0, peak = 0, jolt = 0;
+  const path = [[...flight.pos]];
   while (flight.mode === 'cruise' && frames < 60 * 30) {
     flight.step(1 / 60, 1 / 60, near); frames++;
     const r = (2 * Math.acos(Math.min(1, Math.abs(q.dot(flight.q)))) * 180) / Math.PI * 60;
-    peak = Math.max(peak, r); jolt = Math.max(jolt, Math.abs(r - rate)); rate = r; q = flight.q.clone();
+    peak = Math.max(peak, r); jolt = Math.max(jolt, Math.abs(r - rate)); rate = r; q = flight.q.clone(); path.push([...flight.pos]);
   }
+  if (twice(path) > 0.05) bad.push(`${from} to the far distance: the speed picked up again by ${(twice(path) * 100).toFixed(0)}%`);
   trips++;
   worst = { rate: Math.max(worst.rate, peak), step: Math.max(worst.step, jolt) };
   if (flight.mode !== 'orbit' || peak > MAX_RATE || jolt > MAX_STEP) bad.push(`${from} to the far distance: turned at ${peak.toFixed(0)} a second, jumped by ${jolt.toFixed(1)}, ${flight.mode}`);
