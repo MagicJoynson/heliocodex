@@ -51,7 +51,7 @@ const spring = photoScene({
 
 const bear = photoScene({
   src: '/img/learn/tardigrade-sem.jpg',
-  caption: 'A picture made with an electron microscope, which shows no colour: a water bear of the kind Milnesium tardigradum. Credit: Schokraie and others (2012), PLoS ONE, CC BY 2.5, lightened and turned round by Wikimedia Commons user Epipelagic.',
+  caption: 'A picture made from an electron microscope’s signals, which carry no colour: a water bear of the kind Milnesium tardigradum. Credit: Schokraie and others (2012), PLoS ONE, CC BY 2.5, lightened and turned round by Wikimedia Commons user Epipelagic.',
   say: ['A water bear', 'Twelve days in open space, and home alive'], zoom: [0.9, 1.02], focus: [0.5, 0.5], tag: 'Microscope picture',
 });
 

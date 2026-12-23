@@ -68,5 +68,5 @@ questions:
 
 <figure class="photo">
   <img src="/img/learn/antares-surface-vlti.jpg" alt="A blurred orange disc with lighter and darker patches, on black." width="1100" height="1100" loading="lazy" />
-  <figcaption><b data-k="model">A model, built from four telescopes working as one.</b> The face of the red supergiant Antares, 550 light years away, made at the European Southern Observatory in 2017. Credit: ESO/K. Ohnaka, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="measured">A picture made from several telescopes’ light.</b> The face of the red supergiant Antares, 550 light years away, made at the European Southern Observatory in 2017. Credit: ESO/K. Ohnaka, CC BY 4.0.</figcaption>
 </figure>

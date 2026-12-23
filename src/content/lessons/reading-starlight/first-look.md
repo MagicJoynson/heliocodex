@@ -25,7 +25,7 @@ The secret is in their light. If you pass sunlight through a prism it spreads in
 
 <figure class="photo">
   <img src="/img/learn/solar-spectrum-kitt-peak.jpg" alt="Dozens of stacked strips of colour running from red at the top through yellow and green to blue and violet at the bottom, all crossed by short dark marks." width="1100" height="734" loading="lazy" />
-  <figcaption><b data-k="model">A model: a real measurement, shown as a picture.</b> The light of the Sun, spread out so far that it has been cut into strips and stacked like lines of writing, red at the top and violet at the bottom. Every dark mark is a line. Measured at Kitt Peak in Arizona. Credit: N. A. Sharp/KPNO/NOIRLab/NSO/NSF/AURA, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="measured">A picture made from a spectrograph’s readings.</b> The light of the Sun, spread out so far that it has been cut into strips and stacked like lines of writing, red at the top and violet at the bottom. Every dark mark is a line. Measured at Kitt Peak in Arizona. Credit: N. A. Sharp/KPNO/NOIRLab/NSO/NSF/AURA, CC BY 4.0.</figcaption>
 </figure>
 
 Each kind of atom makes its own set of lines. Hydrogen has one pattern. Iron has another. So the lines are like fingerprints. Find the pattern, and you know that atom is there.

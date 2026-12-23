@@ -14,7 +14,7 @@ for (const file of walk('dist')) {
     const cap = /<figcaption[^>]*>([\s\S]*?)<\/figcaption>/.exec(body)?.[1] ?? '';
     const kind = /<b data-k="(\w+)"/.exec(cap)?.[1], pics = [...body.matchAll(/<img[^>]*\ssrc="([^"]+)"/g)];
     if (kind && pics.length === 1) kinds.set(pics[0][1], { ...kinds.get(pics[0][1]), [kind]: file.slice(5) });
-    const miss = [!/<b data-k="(photograph|composite|model|diagram)"/.test(cap) && 'kind', !/class="cap-credit"[^>]*>\s*[^<\s]|Credit[:,]|Images?:|public domain|CC BY|CC0/i.test(cap) && 'credit'].filter(Boolean);
+    const miss = [!/<b data-k="(photograph|composite|model|diagram|measured)"/.test(cap) && 'kind', !/class="cap-credit"[^>]*>\s*[^<\s]|Credit[:,]|Images?:|public domain|CC BY|CC0/i.test(cap) && 'credit'].filter(Boolean);
     if (miss.length) bad.push({ file: file.slice(5), cls: /class="([^"]*)"/.exec(attrs)?.[1] ?? '', miss: miss.join('+'), cap: cap.replace(/<[^>]+>/g, '').trim().slice(0, 90) });
   }
 }

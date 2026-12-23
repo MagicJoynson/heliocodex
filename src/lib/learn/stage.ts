@@ -220,7 +220,7 @@ export function mount(host: HTMLElement, first: Scene): Mounted {
   const kind = host.querySelector<HTMLElement>('[data-kind]'), drawn = host.querySelector<HTMLElement>('[data-drawn]');
   const words = (s: Scene) => {
     // where the kind stands on its own line, the caption does not say "A real photograph" again
-    const plain = kind && s.kind ? s.caption.replace(/^(A real photograph|Real photographs|A picture made from radio signals|A picture made with an electron microscope[^:]*): (.)/, (_, _lead, c: string) => c.toUpperCase()) : s.caption;
+    const plain = kind && s.kind ? s.caption.replace(/^(A real photograph|Real photographs|A picture made from [^:]*): (.)/, (_, _lead, c: string) => c.toUpperCase()) : s.caption;
     if (cap) cap.textContent = plain;
     if (kind) { kind.dataset.k = s.kind ?? 'diagram'; kind.textContent = s.words ?? KINDS[s.kind ?? 'diagram']; }
     if (drawn) drawn.hidden = !!s.kind;

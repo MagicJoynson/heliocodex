@@ -248,7 +248,7 @@ const photo = typeof Image === 'undefined' ? null : new Image();
 const photoReady = new Promise<void>((done) => { if (!photo) return done(); photo.onload = photo.onerror = () => done(); photo.src = '/img/learn/m87-black-hole-eht.jpg'; });
 const photoScene: Scene = {
   caption: 'A picture made from radio signals: the black hole at the centre of the galaxy M87, by the Event Horizon Telescope. Published 10 April 2019. Credit: EHT Collaboration, CC BY 4.0. The marks were added here; the black hole itself is about two fifths the width of the dark patch.',
-  kind: 'model',
+  kind: 'measured',
   words: 'A picture made from radio signals.',
   stillAt: 9,
   ready: photoReady,
@@ -271,8 +271,8 @@ const photoScene: Scene = {
         label(ctx, 'Hot gas', cx - size * 0.3 - 6, cy + size * 0.24, { colour: INK, align: 'right' });
         ctx.globalAlpha = 1;
       }
-    } else label(ctx, 'Fetching the photograph', cx, cy, { align: 'center' });
-    label(ctx, 'Photograph', 14, 18, { colour: ACCENT });
+    } else label(ctx, 'Fetching the picture', cx, cy, { align: 'center' });
+    label(ctx, 'Radio picture', 14, 18, { colour: ACCENT });
     say('M87*, 55 million light years away', 'The mass of 6.5 billion Suns');
   },
 };

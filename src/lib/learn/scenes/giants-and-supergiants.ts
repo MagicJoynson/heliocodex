@@ -7,7 +7,7 @@ import { type Step, NONE } from '../steps';
 import { TAU, photoScene, dot } from '../kit';
 
 const backdrop = stars(80, 1920);
-const ANTARES = 'A model, built from four telescopes working as one: the face of the red supergiant Antares, 550 light years away, made at the European Southern Observatory in 2017. Credit: ESO/K. Ohnaka, CC BY 4.0.';
+const ANTARES = 'A picture made from several telescopes’ light: the face of the red supergiant Antares, 550 light years away, made at the European Southern Observatory in 2017. Credit: ESO/K. Ohnaka, CC BY 4.0.';
 
 export const lens = photoScene({ src: '/img/learn/antares-surface-vlti.jpg', caption: ANTARES, say: ['', ''], hero: true, cover: true, zoom: [1.25, 1.35], focus: [0.2, 0.5] });
 
@@ -62,7 +62,7 @@ const dimming = photoScene({
 
 const woh = photoScene({
   src: '/img/learn/woh-g64-vlti.jpg',
-  caption: 'A model, built from telescopes working as one at the European Southern Observatory and published on 21 November 2024: the red supergiant WOH G64, about 163,000 light years away in the Large Magellanic Cloud. The bright oval is the star wrapped in a cocoon of its own dust, and the faint ring is more dust further out. The colour was chosen. Credit: ESO/K. Ohnaka et al., CC BY 4.0.',
+  caption: 'A picture made from four telescopes’ light: the red supergiant WOH G64, published by the European Southern Observatory on 21 November 2024, about 163,000 light years away in the Large Magellanic Cloud. The bright oval is the star wrapped in a cocoon of its own dust, and the faint ring is more dust further out. The colour was chosen. Credit: ESO/K. Ohnaka et al., CC BY 4.0.',
   say: ['One of the biggest stars known', 'The first star in another galaxy to be seen close up'], zoom: [0.95, 1.08], focus: [0.5, 0.5], tag: 'Real picture',
 });
 

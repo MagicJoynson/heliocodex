@@ -25,7 +25,7 @@ The light does not come from stars. Nearly every large galaxy has a giant black 
 
 <figure class="photo">
   <img src="/img/learn/m87-black-hole-eht.jpg" alt="A glowing orange ring round a dark centre" width="1200" height="1200" loading="lazy" />
-  <figcaption><b data-k="model">A picture made from radio signals.</b> The giant black hole at the centre of the galaxy M87, with hot gas glowing round it. It was made from radio waves gathered in April 2017 and published on 10 April 2019, and the colour was chosen. Credit: EHT Collaboration, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="measured">A picture made from radio signals.</b> The giant black hole at the centre of the galaxy M87, with hot gas glowing round it. It was made from radio waves gathered in April 2017 and published on 10 April 2019, and the colour was chosen. Credit: EHT Collaboration, CC BY 4.0.</figcaption>
 </figure>
 
 The brightest active galaxies are called quasars. A quasar can give out thousands of times as much light as our whole galaxy. They are so far away that from the Earth one looks like a faint star, a single point of light.
@@ -51,5 +51,5 @@ The different names may be partly a matter of where we stand. A blazar is an act
 
 <figure class="photo">
   <img src="/img/learn/sagittarius-a-star-eht.jpg" alt="A glowing orange ring with three brighter knots round a dark centre" width="1200" height="1200" loading="lazy" />
-  <figcaption><b data-k="model">A picture made from radio signals.</b> Sagittarius A*, the quiet black hole at the centre of our own galaxy, 27,000 light years away. Published on 12 May 2022. The colour was chosen. Credit: EHT Collaboration, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="measured">A picture made from radio signals.</b> Sagittarius A*, the quiet black hole at the centre of our own galaxy, 27,000 light years away. Published on 12 May 2022. The colour was chosen. Credit: EHT Collaboration, CC BY 4.0.</figcaption>
 </figure>

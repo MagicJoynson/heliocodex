@@ -36,7 +36,7 @@ questions:
 
 <figure class="photo">
   <img src="/img/learn/earth-at-night-black-marble.jpg" alt="The night side of the Earth from space, showing Europe, Africa and the Middle East. Europe and the Nile are thick with points and threads of yellow light. The Sahara is dark." width="1100" height="1100" loading="lazy" />
-  <figcaption><b data-k="model">A model, made from satellite measurements.</b> Europe, Africa and the Middle East at night, built from readings taken by the Suomi NPP satellite in April and October 2012 and laid over a daytime map of the Earth. Every point of light is a town or city shining upwards. Credit: NASA Earth Observatory/NOAA NGDC.</figcaption>
+  <figcaption><b data-k="measured">A picture made from satellite readings.</b> Europe, Africa and the Middle East at night, built from readings taken by the Suomi NPP satellite in April and October 2012 and laid over a daytime map of the Earth. Every point of light is a town or city shining upwards. Credit: NASA Earth Observatory/NOAA NGDC.</figcaption>
 </figure>
 
 **How dark is dark.** Astronomers rate a sky on a scale of nine steps, named after John Bortle. Class 1 is as dark as the Earth gets. Class 9 is the middle of a great city, where only the Moon, the planets and a few of the brightest stars get through. Most people find class 3 or 4 dark enough for a very good night.

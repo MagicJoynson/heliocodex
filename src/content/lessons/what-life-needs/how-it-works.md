@@ -92,5 +92,5 @@ In 2025 a team reported possible signs of a gas called dimethyl sulphide in the 
 
 <figure class="photo">
   <img src="/img/learn/tardigrade-sem.jpg" alt="A plump, eight-legged animal with a wrinkled body and small claws, seen in grey against a pale background." width="1100" height="843" loading="lazy" />
-  <figcaption><b data-k="model">A picture made with an electron microscope.</b> A water bear of the kind Milnesium tardigradum. Such pictures have no colour. Credit: Schokraie and others (2012), PLoS ONE 7(9): e45682, CC BY 2.5. Lightened and turned round by Wikimedia Commons user Epipelagic, and cut down in size here.</figcaption>
+  <figcaption><b data-k="measured">A picture made from an electron microscope’s signals.</b> A water bear of the kind Milnesium tardigradum. Such pictures have no colour. Credit: Schokraie and others (2012), PLoS ONE 7(9): e45682, CC BY 2.5. Lightened and turned round by Wikimedia Commons user Epipelagic, and cut down in size here.</figcaption>
 </figure>
