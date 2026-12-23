@@ -1,5 +1,5 @@
 import { surfaceGravity, horizon, show, GM, orbit, lightSeconds, timeText, AU_KM, LY_KM } from './calc';
-import { dip, covered, zone, doppler, moon as moonAt, kepler, nearFar, farHalf, daylight, hoursText, fire, CIRCLE, ESCAPE, sameSize, colourIndex, lensed, lensLight, tidePull, LENS_SOURCE, IN_SUNS } from './tryit';
+import { dip, covered, zone, doppler, moon as moonAt, kepler, nearFar, farHalf, daylight, hoursText, fire, CIRCLE, ESCAPE, sameSize, colourIndex, lensed, lensLight, tidePull, LENS_SOURCE, IN_SUNS, NEPTUNES_TO_STAR, likeOnEarth } from './tryit';
 let bad = 0;
 const near = (name: string, got: number, want: number, tol: number) => { if (Math.abs(got - want) > tol * Math.abs(want)) { bad++; console.log(`FAIL ${name}: got ${got}, want ${want}`); } };
 // the table in "What gravity is", the physics level: Earth 9.82, Moon 1.62, Mars 3.73, Sun 274 (m/s²)
@@ -53,5 +53,8 @@ for (const beta of [0, 0.4, 1.6]) {
 near('lens far off', lensLight(20), 1, 0.001);
 // the model Sun: the figures "How big is space" gives for a football
 near('football Earth', 0.22 * IN_SUNS.earth, 23.6, 0.003); near('football Neptune', 0.22 * IN_SUNS.neptune, 710, 0.003); near('football star', 0.22 * IN_SUNS.star, 6_350_000, 0.003);
+for (let v = -2; v <= 0.3; v += 0.01) if (!/London to|further than any/.test(likeOnEarth((10 ** v * IN_SUNS.star) / 1000))) { bad++; console.log(`FAIL no comparison at ${v}`); }
+if (likeOnEarth(0.22 * IN_SUNS.star / 1000) !== 'about as far as London to Chicago') { bad++; console.log('FAIL football comparison'); }
+near('lines to the star', NEPTUNES_TO_STAR, 8900, 0.01);
 near('tide at half', tidePull(0.5), 8, 1e-9); near('tide at twice', tidePull(2), 0.125, 1e-9);
 console.log(bad ? `${bad} failed` : 'calc: all pass'); process.exit(bad ? 1 : 0);

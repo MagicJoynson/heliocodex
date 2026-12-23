@@ -3,7 +3,7 @@
 // src/lib/learn/tryit.ts. The section is hidden until the script runs: without it the lesson's still pictures
 // say the same things.
 import { SIX, CIRCLE, EARTH_R, CANNON_UP, R0, HYDROGEN } from '../../lib/learn/tryit';
-import { PLACES, downRuler } from '../../lib/learn/tryit-space';
+import { NEPTUNES_TO_STAR, IN_SUNS } from '../../lib/learn/tryit';
 
 interface Props { kind: 'tilt' | 'cannon' | 'startemp' | 'phases' | 'kepler' | 'transit' | 'zone' | 'doppler' | 'lens' | 'tides' | 'model' }
 const { kind } = Astro.props;
@@ -36,7 +36,7 @@ const longest = {
   // two of nearly the same length: which takes more lines depends on the width
   lens: ['Well to one side: one copy sits near where the galaxy really is, and a very faint one hides close to the middle. Altogether 1.2 times as much light reaches you as with nothing in the way.', 'A little off: you see two copies, a brighter one on the same side as the galaxy behind, and a fainter one opposite. Altogether 2.7 times as much light reaches you as with nothing in the way.'],
   tides: 'At 1.30 times today’s distance the Moon’s stretching of the Earth is 46% of what it is now, less than the Sun’s. The Sun would now raise the bigger tide.',
-  model: 'With the Sun as a ball as tall as a front door, the Earth is 18\u00a0mm wide and 215\u00a0m away. Neptune is 6.46\u00a0km off, and the nearest star 57,700\u00a0km away: further than any two places on Earth are apart.',
+  model: 'With the Sun as a ball as tall as a front door, the Earth is a speck 18\u00a0mm wide, 215\u00a0m away, and Neptune is 6.46\u00a0km off. The nearest star is 57,700\u00a0km away, further than any two places on Earth are apart.',
   startemp: 'At 12,100 K the star looks blue-white, and at the Sun’s size it would give out 0.058 times the Sun’s light.',
 }[kind];
 const months = 'JFMAMJJASOND'.split('');
@@ -216,12 +216,23 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
     )}
     {kind === 'model' && (
       <div class="ti-view ti-model" aria-hidden="true">
-        <div class="ti-ruler">
-          <div class="ti-sunmark">The Sun</div>
-          {PLACES.map(([name, m]) => <span class="ti-place" style={`top:${downRuler(m)}%`}>{name}</span>)}
-          {([['earth', 'Earth'], ['neptune', 'Neptune'], ['star', 'Nearest star']] as const).map(([id, name]) => <span class={`ti-body-at ti-at-${id}`} data-body={id}><i></i><b>{name}</b><span></span></span>)}
-        </div>
-        <p class="ti-axis">Down the line: distance from the Sun on your model, ten times further at each tick.</p>
+        <svg class="ti-pair" viewBox="0 0 360 188">
+          <circle class="ti-bigsun" cx="94" cy="94" r="90" />
+          <g data-kind="football" class="ti-detail"><path d="M94 70l23 17-9 27h-28l-9-27zM94 70V5M117 87l61-20M108 114l37 52M80 114l-37 52M71 87L10 67" /></g>
+          <g data-kind="tennis" class="ti-detail" style="display:none"><path d="M30 30C76 62 76 126 30 158M158 30C112 62 112 126 158 158" /></g>
+          <g data-kind="marble" class="ti-detail" style="display:none"><path d="M36 74C44 46 62 32 86 28M128 148c14-8 24-20 30-34" /></g>
+          <g data-kind="door" class="ti-detail ti-door" style="display:none"><path d="M208 184V4h78v180M220 18h54v66h-54zM220 100h54v68h-54zM272 93h6" /></g>
+          <circle class="ti-speck" cx="326" cy="94" r={90 * IN_SUNS.earthWidth} />
+          <circle class="ti-leader" cx="326" cy="94" r="11" />
+        </svg>
+        <p class="ti-ends"><span data-is="sun">Sun</span><span data-is="grain">Earth</span></p>
+        <p class="ti-axis">Sizes to scale, gap not. The ring only shows where the Earth is.</p>
+        <div class="ti-line"><i style="left:0"></i><i style={`left:${(IN_SUNS.earth / IN_SUNS.neptune) * 100}%`}></i><i style="left:100%"></i></div>
+        <p class="ti-ends"><span data-is="earth">Earth</span><span data-is="neptune">Neptune</span></p>
+        <p class="ti-axis">The Sun is at the left end. This line is to scale.</p>
+        <p class="ti-times">The nearest star is about <b>{(Math.round(NEPTUNES_TO_STAR / 100) * 100).toLocaleString('en-GB')}</b> of those lines away. Here is one dot for each.</p>
+        <canvas data-field-of-lines></canvas>
+        <p class="ti-ends ti-dots-key"><span class="ti-first">First dot: Sun to Neptune, <span data-is="line"></span></span><span class="ti-last">Last dot: the star, <span data-is="star"></span></span></p>
       </div>
     )}
     {kind === 'startemp' && (
@@ -351,7 +362,7 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
     {kind === 'model' && (
       <>
         <div class="works-presets" role="group" aria-label="The Sun is">
-          {([[0.016, 'A marble', 'a marble'], [0.067, 'A tennis ball', 'a tennis ball'], [0.22, 'A football', 'a football'], [2, 'A front door', 'a ball as tall as a front door']] as const).map(([m, label, name]) => <button type="button" data-v={Math.log10(m).toFixed(2)} data-m={m} data-name={name} aria-pressed={m === 0.22 ? 'true' : 'false'}>{label}</button>)}
+          {([[0.016, 'A marble', 'a marble', 'marble'], [0.067, 'A tennis ball', 'a tennis ball', 'tennis'], [0.22, 'A football', 'a football', 'football'], [2, 'A front door', 'a ball as tall as a front door', 'door']] as const).map(([m, label, name, kindOf]) => <button type="button" data-v={Math.log10(m).toFixed(2)} data-m={m} data-name={name} data-kind-of={kindOf} aria-pressed={m === 0.22 ? 'true' : 'false'}>{label}</button>)}
         </div>
         <label class="ti-slide">Width of your Sun <output data-value></output>
           <input type="range" min="-2" max="0.3" step="0.01" value={Math.log10(0.22).toFixed(2)} />
@@ -372,7 +383,7 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
       {kind === 'doppler' && 'This is the Doppler effect, for something moving through space. The redshift of distant galaxies is different: space itself stretches their light on the way. The line positions are those of hydrogen in air.'}
       {kind === 'lens' && 'Worked from Einstein’s bending of light for a lens whose mass sits at one point. The distance off the line is counted in the radius of the ring. Real galaxies and clusters spread their mass out, so they can make four copies, as in the Einstein Cross, or long arcs. The galaxies here are drawn.'}
       {kind === 'tides' && 'This shows the Moon’s part of the tide only. The stretching that raises it, the difference between the pull on one side of the Earth and the other, falls off as the cube of the distance. The bulges are drawn hugely too tall, and sizes and distances are not to scale. The Sun’s own tide and the Moon’s faster month when nearer are left out, and real coasts change the height and timing a great deal. Earth map: Solar System Scope, CC BY 4.0, from NASA imagery.'}
-      {kind === 'model' && 'One scale for sizes and for gaps: the Sun 1.39 million km wide, the Earth 149.6 million km from it, Neptune 30 times further, and Proxima Centauri 4.25 light years away. Distances to places are in a straight line and rounded. The marks show distance only: the planets are not all in a line.'}
+      {kind === 'model' && 'One scale for sizes and distances: the Sun 1.39 million km wide, the Earth 149.6 million km from it, Neptune 30 times further, and Proxima Centauri 4.25 light years away. Places are compared in a straight line from London, and rounded.'}
       {kind === 'startemp' && 'A star of the Sun’s size gives out light as the fourth power of its surface temperature (the Stefan-Boltzmann law), all kinds of light counted, not only what the eye sees. Real stars are not all this size: Betelgeuse and Rigel are far bigger, Proxima far smaller.'}
     </p>
   </div>
@@ -697,16 +708,27 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
   .ti-under output { width: 100%; }
   .ti-wave .ti-dot { background: #fff; }
   .ti-tides .ti-key { margin-left: 4.2rem; }
-  .ti-ruler { position: relative; height: 460px; margin: 2rem 0 1.4rem; font: 400 .8125rem/1.3 var(--r-mono); }
-  .ti-ruler::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1px solid var(--ink-faint); background: repeating-linear-gradient(var(--rule) 0 1px, transparent 1px 12.5%); width: 9px; margin-left: -5px; }
-  .ti-sunmark { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); margin-bottom: .4rem; color: #ffd27a; white-space: nowrap; }
-  .ti-place { position: absolute; right: calc(50% + 14px); transform: translateY(-50%); text-align: right; color: var(--ink-faint); }
-  .ti-body-at { position: absolute; left: 50%; right: 0; transform: translateY(-50%); padding-left: 16px; color: var(--ink); }
-  .ti-body-at i { position: absolute; left: -7px; top: 50%; margin-top: -6px; width: 12px; height: 12px; border-radius: 50%; background: #5a9bff; box-shadow: 0 0 0 2px #0b0b0c; }
-  .ti-at-neptune i { background: #7fd0e0; }
-  .ti-at-star i { background: #e0563a; }
-  .ti-body-at b { display: block; font-weight: 400; }
-  .ti-body-at span { color: var(--accent); }
+  .ti-pair { display: block; width: 100%; max-width: 30rem; height: auto; }
+  .ti-bigsun { fill: #e79a2e; }
+  .ti-detail { fill: none; stroke: #3b2405; stroke-width: 1.5px; opacity: .65; }
+  .ti-door { stroke: var(--ink-faint); opacity: 1; }
+  .ti-speck { fill: #8fbcff; }
+  .ti-leader { fill: none; stroke: var(--ink-faint); stroke-width: 1px; }
+  .ti-pair + .ti-ends { max-width: 30rem; margin-top: 0; }
+  .ti-ends.ti-dots-key { flex-direction: column; }
+  .ti-line { position: relative; height: 1px; background: var(--ink-faint); margin: 1.8rem 6px 0; }
+  .ti-line i { position: absolute; top: 0; width: 9px; height: 9px; margin: -4px 0 0 -4px; border-radius: 50%; background: #5a9bff; }
+  .ti-line i:first-child { width: 12px; height: 12px; margin: -6px 0 0 -6px; background: #ffc46b; }
+  .ti-line i:last-child { background: #7fd0e0; }
+  .ti-ends { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; margin: .7rem 0 0; font: 400 .8125rem/1.6 var(--r-mono); color: var(--ink-soft); }
+  .ti-times { margin: 1.6rem 0 .8rem; font: 300 1.0625rem/1.5 var(--r-serif); }
+  .ti-times b { font-weight: 400; color: var(--accent); }
+  .ti-line, .ti-model > .ti-axis { max-width: 29rem; }
+  .ti-model canvas { display: block; width: 100%; max-width: 30rem; }
+  .ti-model .ti-ends { max-width: 30rem; }
+  .ti-first { color: #ffc46b; }
+  .ti-last { color: #ff6a48; }
+  .ti-first span, .ti-last span { color: inherit; }
   .ti-orbit, .ti-plane { fill: none; stroke: var(--rule); stroke-width: 1px; vector-effect: non-scaling-stroke; }
   .ti-plane { stroke-dasharray: 4 4; stroke: var(--ink-faint); }
   .ti-ray { fill: none; stroke: #e9c48a; stroke-width: 1px; vector-effect: non-scaling-stroke; }

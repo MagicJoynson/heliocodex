@@ -197,3 +197,13 @@ export const farText = (m: number): string => {
   const n = (x: number) => Number(x.toPrecision(3)).toLocaleString('en-GB');
   return m < 1000 ? `${n(m)}\u00a0m` : `${n(m / 1000)}\u00a0km`;
 };
+/** How many times the distance to Neptune the nearest star is. */
+export const NEPTUNES_TO_STAR = Math.round(IN_SUNS.star / IN_SUNS.neptune);
+/** Straight-line distances from London, in kilometres, shortest first. */
+export const FROM_LONDON: [string, number][] = [['Paris', 344], ['Edinburgh', 534], ['Berlin', 930], ['Rome', 1430], ['Athens', 2390], ['Cairo', 3510], ['Chicago', 6350], ['Tokyo', 9560], ['Sydney', 17000]];
+/** Something to compare a distance of `km` with, for any distance the model can give. */
+export function likeOnEarth(km: number): string {
+  if (km > 20_040) return 'further than any two places on Earth are apart';
+  const [city, d] = [...FROM_LONDON].reverse().find(([, d]) => km >= d * 0.92) ?? FROM_LONDON[0];
+  return `${km < d * 0.92 ? 'not quite as far as' : km <= d * 1.08 ? 'about as far as' : 'further than'} London to ${city}`;
+}

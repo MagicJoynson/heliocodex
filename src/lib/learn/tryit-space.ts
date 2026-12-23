@@ -1,6 +1,6 @@
 // Two more controls: a galaxy sliding behind a lens, and the Moon moved nearer or further to change the tides.
 import { type Parts, type Control, whileSeen } from './tryit-more';
-import { lensed, lensLight, tidePull, SUN_TIDE, MOON_KM, LENS_SOURCE, IN_SUNS, farText } from './tryit';
+import { lensed, lensLight, tidePull, SUN_TIDE, MOON_KM, LENS_SOURCE, IN_SUNS, farText, likeOnEarth, NEPTUNES_TO_STAR } from './tryit';
 import { show } from './calc';
 
 const find = <T extends Element>(host: Element, what: string) => host.querySelector<T>(what)!;
@@ -99,27 +99,38 @@ export function tides({ host, slider, value, presets, press, told }: Parts): Con
   return { draw };
 }
 
-// Places to compare with, in metres. The ruler runs from 1 m to 100,000 km, ten times further at each step.
-export const PLACES: [string, number][] = [['Across a room', 5], ['A football pitch', 105], ['A half-hour walk', 2500], ['A marathon', 42_195], ['London to Paris', 344_000], ['London to Chicago', 6_350_000], ['Once round Earth', 40_075_000]];
-export const downRuler = (m: number) => Math.max(0, Math.min(100, (Math.log10(m) / 8) * 100));
-
+// Sun and Earth at one scale, then the distance to Neptune as a line, and the distance to the nearest star as that
+// line over and over: one dot for each.
 export function model({ host, slider, value, presets, press, told }: Parts): Control {
-  const marks = [...host.querySelectorAll<HTMLElement>('[data-body]')];
+  const field = find<HTMLCanvasElement>(host, '[data-field-of-lines]'), ctx = field.getContext('2d')!;
+  const dots = () => {
+    const W = field.clientWidth, STEP = 4;
+    if (!W) return;
+    const cols = Math.floor(W / STEP), rows = Math.ceil(NEPTUNES_TO_STAR / cols), dpr = Math.min(2, devicePixelRatio || 1);
+    field.style.height = `${rows * STEP + 8}px`;
+    field.width = Math.round(W * dpr); field.height = Math.round((rows * STEP + 8) * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = 'rgba(236,231,220,.42)';
+    for (let i = 1; i < NEPTUNES_TO_STAR - 1; i++) ctx.fillRect((i % cols) * STEP + 1, Math.floor(i / cols) * STEP + 4, 2, 2);
+    const mark = (i: number, colour: string) => { ctx.fillStyle = colour; ctx.beginPath(); ctx.arc((i % cols) * STEP + 2, Math.floor(i / cols) * STEP + 5, 4, 0, 2 * Math.PI); ctx.fill(); };
+    mark(0, '#ffc46b'); mark(NEPTUNES_TO_STAR - 1, '#ff6a48');
+  };
+  addEventListener('resize', dots);
+  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); dots(); } }, { rootMargin: '600px' }).observe(field);
+  const each = (name: string) => find<HTMLElement>(host, `[data-is="${name}"]`);
+  const kinds = [...host.querySelectorAll<SVGElement>('[data-kind]')];
   const draw = () => {
     const like = presets.find((b) => Math.abs(Number(b.dataset.v) - Number(slider.value)) < 0.006);
     const sun = like ? Number(like.dataset.m) : 10 ** Number(slider.value);
     const size = sun < 1 ? `${Number((sun * 100).toPrecision(2))}\u00a0cm` : `${Number(sun.toPrecision(2))}\u00a0m`;
     value.textContent = size;
-    for (const el of marks) {
-      const d = sun * IN_SUNS[el.dataset.body as 'earth' | 'neptune' | 'star'];
-      el.style.top = `${downRuler(d)}%`;
-      el.querySelector('i + b + span')!.textContent = farText(d);
-    }
-    const star = sun * IN_SUNS.star, grain = sun * IN_SUNS.earthWidth * 1000;
-    const near = PLACES.find(([, m]) => Math.abs(star / m - 1) < 0.12);
-    const end = star > 20_040_000 ? ': further than any two places on Earth are apart.'
-      : near?.[0].startsWith('London') ? `: about as far as ${near[0]}.` : '.';
-    told(`With the Sun ${like ? `as ${like.dataset.name}` : `${size} across`}, the Earth is ${Number(grain.toPrecision(2))}\u00a0mm wide and ${farText(sun * IN_SUNS.earth)} away. Neptune is ${farText(sun * IN_SUNS.neptune)} off, and the nearest star ${farText(star)} away${end}`);
+    const grain = `${Number((sun * IN_SUNS.earthWidth * 1000).toPrecision(2))}\u00a0mm`;
+    const earth = farText(sun * IN_SUNS.earth), neptune = farText(sun * IN_SUNS.neptune), star = farText(sun * IN_SUNS.star);
+    each('sun').textContent = `Sun, ${size}`; each('grain').textContent = `Earth, ${grain}`;
+    each('earth').textContent = `Earth, ${earth}`; each('neptune').textContent = `Neptune, ${neptune}`;
+    each('line').textContent = neptune; each('star').textContent = star;
+    for (const k of kinds) k.style.display = like && k.dataset.kind === like.dataset.kindOf ? '' : 'none';
+    told(`With the Sun ${like ? `as ${like.dataset.name}` : `${size} across`}, the Earth is a speck ${grain} wide, ${earth} away, and Neptune is ${neptune} off. The nearest star is ${star} away, ${likeOnEarth((sun * IN_SUNS.star) / 1000)}.`);
     press((b) => b === like);
   };
   for (const b of presets) b.addEventListener('click', () => { slider.value = b.dataset.v!; draw(); });
