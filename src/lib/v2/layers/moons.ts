@@ -27,15 +27,19 @@ const SEGMENTS = 320;
 const ASSUMED_RADIUS_KM = 1; // 2 km across, for moons known only as a point of light
 /**
  * Global maps for the moons that have one, fetched only when you first come near that moon. Each is a
- * public-domain NASA and USGS mosaic of real spacecraft pictures (credited on the sources page), with
- * longitude 0 in the middle of the sub-Jupiter or sub-planet side. All of these moons keep one face to
+ * NASA or USGS mosaic of real spacecraft pictures (credited on the sources page), with longitude 0, the
+ * middle of the side facing the planet, at the picture's left edge. All of these moons keep one face to
  * their planet, so the map is turned to face it.
  */
 const MAPS: Record<string, string> = {
   moon: '/textures/moons/moon.webp', io: '/textures/moons/io.webp', europa: '/textures/moons/europa.webp',
   ganymede: '/textures/moons/ganymede.webp', callisto: '/textures/moons/callisto.webp', titan: '/textures/moons/titan.webp',
   enceladus: '/textures/moons/enceladus.webp', dione: '/textures/moons/dione.webp', rhea: '/textures/moons/rhea.webp',
+  mimas: '/textures/moons/mimas.webp', tethys: '/textures/moons/tethys.webp', iapetus: '/textures/moons/iapetus.webp',
+  triton: '/textures/moons/triton.webp', phobos: '/textures/moons/phobos.webp', charon: '/textures/moons/charon.webp',
 };
+/** moons that go round backwards: their north pole, by the IAU's rule for moons, is the far side of the orbit's pole */
+const BACKWARDS = new Set(['triton']);
 const ALBEDO = 0.2; // a middling grey; individual albedos come with each moon's own surface
 
 type V3 = [number, number, number];
@@ -114,7 +118,8 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
   const lit = max(float(0), dot(normalWorld, sunDir)).mul(userData('shade', 'float') as unknown as ReturnType<typeof float>);
   // a soft edge to the lit side, and the faintest glow on the night side so the ball has a shape
   bmat.colorNode = vec3(0.56, 0.55, 0.53).mul(lit.mul(0.97).add(0.012));
-  const ballGeo = new THREE.IcosahedronGeometry(1, 20);
+  // a ball drawn in latitude and longitude, turned so the map's left edge sits on +x, towards the planet
+  const ballGeo = new THREE.SphereGeometry(1, 128, 64).rotateY(Math.PI);
   const balls = new Map<string, THREE.Mesh>();
   // a map is fetched the first time its moon shows as a disc; until it arrives the ball is plain
   const mapped = new Map<string, { mat: THREE.MeshBasicNodeMaterial; state: 'idle' | 'loading' | 'done'; tex?: THREE.Texture }>();
@@ -289,6 +294,7 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
             const ox = off[0], oy = off[1], oz = off[2], ol = Math.hypot(ox, oy, oz) || 1;
             bx.set(-ox / ol, -oy / ol, -oz / ol);
             by.set(oy * vel[2] - oz * vel[1], oz * vel[0] - ox * vel[2], ox * vel[1] - oy * vel[0]).normalize();
+            if (BACKWARDS.has(m.body.id)) by.negate();
             by.addScaledVector(bx, -by.dot(bx)).normalize();
             bz.crossVectors(bx, by);
             ball.quaternion.setFromRotationMatrix(rot.makeBasis(bx, by, bz));

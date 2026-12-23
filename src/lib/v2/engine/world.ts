@@ -156,7 +156,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   const globes = new Map<string, THREE.Group>();
   // POLES gives Uranus the end of its axis that its moons are measured from; its map and its turning are measured from the
   // other end, the one the IAU calls north
-  const GLOBE_POLES: typeof POLES = { ...POLES, uranus: { raDeg: 257.311, decDeg: -15.175 } };
+  const GLOBE_POLES: typeof POLES = { ...POLES, uranus: { raDeg: 257.311, decDeg: -15.175 }, ceres: { raDeg: 291.418, decDeg: 66.764 }, vesta: { raDeg: 309.031, decDeg: 42.235 } };
   /** the spin pole (IAU) in the engine frame, so each globe and its rings lean the right way */
   const poleOf = (id: string) => {
     const P = GLOBE_POLES[id];
@@ -184,7 +184,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   // the prime meridian, W = W0 + rate × days from J2000 (IAU WGCCRE 2015, Archinal et al. 2018): how far round each globe has turned
   const SPIN: Record<string, [number, number]> = {
     mercury: [329.5988, 6.1385108], venus: [160.2, -1.4813688], earth: [190.147, 360.9856235], mars: [176.049863, 350.891982443297],
-    jupiter: [284.95, 870.536], saturn: [38.9, 810.7939024], uranus: [203.81, -501.1600928], neptune: [249.978, 541.1397757], pluto: [302.695, 56.3625225],
+    jupiter: [284.95, 870.536], saturn: [38.9, 810.7939024], uranus: [203.81, -501.1600928], neptune: [249.978, 541.1397757], pluto: [302.695, 56.3625225], ceres: [170.65, 952.1532], vesta: [285.39, 1617.3329428],
   };
   const spinning: { id: string; mesh: THREE.Mesh }[] = [];
   // the drawn surface of a flattened world: semi-axes along the globe's own x (towards the node), y (the pole) and z, in the engine frame.
@@ -303,6 +303,19 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     void globe;
     setDim(p, MAP_DIM);
     lazyMaps.set(p, () => { loader.loadAsync(`/textures/${TEX[p]}`).then((t) => { map.image = t.image; map.needsUpdate = true; stillUntil = performance.now() + 1500; if (reducedMotion || saveData) setDim(p, 1); else mapFades.push({ id: p, t0: performance.now() }); }).catch((e) => { setDim(p, 1); console.error(`the map of ${p} did not load`, e); }); });
+  }
+  // the dwarf planets and asteroids that spacecraft have mapped, longitude 0 in the middle of each picture
+  const WORLD_MAPS: Record<string, string> = { pluto: '/textures/worlds/pluto.webp', ceres: '/textures/worlds/ceres.webp', vesta: '/textures/worlds/vesta.webp' };
+  /** a globe for a dwarf planet, asteroid or comet, made the first time you go there */
+  function makeSmallGlobe(id: string) {
+    const src = WORLD_MAPS[id];
+    if (!src) { makeGlobe(id, radOf(id)); return; }
+    const map = new THREE.Texture();
+    map.colorSpace = THREE.SRGBColorSpace;
+    map.anisotropy = 4;
+    makeGlobe(id, radOf(id), map);
+    setDim(id, MAP_DIM);
+    lazyMaps.set(id, () => { loader.loadAsync(src).then((t) => { map.image = t.image; map.needsUpdate = true; if (reducedMotion || saveData) setDim(id, 1); else mapFades.push({ id, t0: performance.now() }); }).catch((e) => { setDim(id, 1); console.error(`the map of ${id} did not load`, e); }); });
   }
   // the four largest moons of each world, which are the ones whose shadows can be seen crossing it
   const casterLists = new Map<string, { id: string; r: number }[]>();
@@ -877,7 +890,10 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     // the other planets: a globe once it is more than a pixel or so across
     const pxPerRad = o.canvas.clientHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
     // a dwarf planet, asteroid or comet you fly to gets a plain globe of its own (moons are drawn by their layer)
-    if (focusId && !globes.has(focusId) && ['dwarf', 'asteroid', 'comet'].includes(system.body(focusId)?.kind ?? '') && radOf(focusId)) makeGlobe(focusId, radOf(focusId));
+    // (beside one of its moons the dwarf planet itself is wanted too: Pluto hangs in Charon's sky)
+    for (const id of [focusId, focusId ? system.body(focusId)?.parent : undefined]) {
+      if (id && !globes.has(id) && ['dwarf', 'asteroid', 'comet'].includes(system.body(id)?.kind ?? '') && radOf(id)) makeSmallGlobe(id);
+    }
     let marsBoosted = false;
     for (const [p, g] of globes) {
       const r = sub(posOf(p), cam);
