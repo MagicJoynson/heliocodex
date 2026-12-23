@@ -1,7 +1,6 @@
 ---
 // Every lesson, by subject, with filters for subject and depth. The way in for a new reader is /learn (routes first).
 import Crumbs from '../../components/Crumbs.astro';
-import { PLANNED_LESSONS } from '../../data/plan';
 import Reading from '../../layouts/Reading.astro';
 import { PLACES, SUBJECT_ORDER, along, thumb } from '../../lib/learn/map';
 import { allLessons, STRAND_NAMES, LEVEL_NAMES, LEVEL_ORDER, levelOf, type Lesson } from '../../lib/v2/margin/content';
@@ -15,7 +14,7 @@ const subjects = SUBJECT_ORDER.map((id) => ({ id, name: STRAND_NAMES[id], list: 
   .filter((s) => s.list.length)
   .map((s) => {
     const place = PLACES.find((p) => p.strand === s.id);
-    return { ...s, place, pic: s.list.map((l) => thumb(l)).find(Boolean), more: (PLANNED_LESSONS[s.id]?.length ?? 0) > 0, a: place ? along(place.from) : 0, b: place ? along(place.to) : 0 };
+    return { ...s, place, pic: s.list.map((l) => thumb(l)).find(Boolean), a: place ? along(place.from) : 0, b: place ? along(place.to) : 0 };
   });
 ---
 <Reading title="All lessons" path="/learn/all" description={`All ${n} lessons, listed by subject. Filter by subject or by how deep you want to go.`}>
@@ -57,7 +56,7 @@ const subjects = SUBJECT_ORDER.map((id) => ({ id, name: STRAND_NAMES[id], list: 
       <section class="subject" id={`s-${s.id}`} data-subject={s.id} aria-labelledby={`h-${s.id}`}>
         <header>
           {s.pic && <img src={s.pic.src} class:list={[{ face: s.pic.face }]} alt="" width="72" height="54" loading="lazy" decoding="async" />}
-          <h2 id={`h-${s.id}`}><a href={`/learn/subject/${s.id}`}>{s.name}</a>{s.more && <span class="outline-n" aria-hidden="true"></span>}</h2>
+          <h2 id={`h-${s.id}`}><a href={`/learn/subject/${s.id}`}>{s.name}</a></h2>
           {s.place ? (
             <p class="reach">
               <span class="mini" aria-hidden="true"><span class:list={['mini-bar', { dot: s.b - s.a < 0.012 }]} style={`--a:${s.a};--b:${s.b};--tint:${tint((s.a + s.b) / 2)}`} /></span>
@@ -102,8 +101,9 @@ const subjects = SUBJECT_ORDER.map((id) => ({ id, name: STRAND_NAMES[id], list: 
   .pick { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; margin: 1.4rem 0 0; max-width: none; }
   .pick select { min-height: 44px; min-width: 16rem; max-width: 100%; padding: 0 .8rem; background: #0d0e14; color: var(--ink); border: 1px solid var(--rule); border-radius: 2px; font: 400 1.0625rem var(--r-serif); }
   .shown { font: 300 1rem/1.5 var(--r-serif); color: var(--ink-faint); margin: .8rem 0 0; min-height: 1.5em; }
-  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 4rem; align-items: start; margin-top: 1.4rem; }
-  .subject { padding: 1.3rem 0 1.4rem; border-top: 1px solid var(--rule); scroll-margin-top: 5rem; }
+  /* two columns that pack: the subjects run down the first, then down the second, which is also the reading order */
+  .grid { columns: 2; column-gap: 4rem; margin-top: 1.4rem; }
+  .subject { break-inside: avoid; padding: 1.3rem 0 1.4rem; border-top: 1px solid var(--rule); scroll-margin-top: 5rem; }
   .subject[hidden], .subject li[hidden] { display: none; }
   .subject header { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; column-gap: 1.1rem; row-gap: .3rem; padding-bottom: .7rem; }
   .subject header img { grid-row: span 2; width: 4.5rem; height: 3.4rem; object-fit: cover; border-radius: 3px; background: #000; }
@@ -123,10 +123,9 @@ const subjects = SUBJECT_ORDER.map((id) => ({ id, name: STRAND_NAMES[id], list: 
   .subject li a:hover .c-title { color: var(--accent); }
   li.is-read .c-title::after { content: ' · Read'; font: 400 .9375rem/1 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
   .subject a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .outline-n { display: inline-block; width: 6px; height: 6px; margin-left: 9px; vertical-align: .15em; border: 1px dashed var(--accent); border-radius: 50%; opacity: .85; }
   @media (max-width: 1000px) {
     .filters ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .grid { grid-template-columns: minmax(0, 1fr); }
+    .grid { columns: 1; }
   }
   @media (max-width: 560px) {
     .filters ol { gap: 0 1.2rem; }
