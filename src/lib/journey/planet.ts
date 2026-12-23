@@ -330,7 +330,7 @@ export function createPlanet(look: PlanetLook, maxTex: number, wantHi: boolean):
     map: { value: load(look.map) as THREE.Texture },
     nightMap: { value: look.night ? load(look.night) : blank },
     waterMap: { value: look.water ? load(look.water, false) : blank },
-    cloudMap: { value: look.clouds ? load(small ? look.clouds : look.clouds.replace(/^4k_/, '2k_'), false) : blank },
+    cloudMap: { value: (look.clouds ? load(small ? look.clouds : look.clouds.replace(/^4k_/, '2k_'), false) : blank) as THREE.Texture },
     hasNight: { value: look.night ? 1 : 0 },
     hasWater: { value: look.water ? 1 : 0 },
     hasClouds: { value: look.clouds ? 1 : 0 },
