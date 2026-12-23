@@ -45,5 +45,5 @@ These rounded figures add up to a little more than the Earth's average radius of
 
 <figure class="photo">
   <img src="/img/learn/jupiter-aurora-hubble.jpg" alt="The whole of Jupiter, banded cream and rust with the Great Red Spot at lower right, and a bright blue oval of light on its north pole." width="1100" height="1100" loading="lazy" />
-  <figcaption><b>Two real pictures combined.</b> Jupiter in ordinary light, photographed by the Hubble Space Telescope in spring 2014, with Hubble's ultraviolet pictures of the lights at its north pole from 2016 laid on top. Ultraviolet cannot be seen by eye, so the blue was chosen. Credit: NASA, ESA, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="composite">A composite of two pictures.</b> Jupiter in ordinary light, photographed by the Hubble Space Telescope in spring 2014, with Hubble's ultraviolet pictures of the lights at its north pole from 2016 laid on top. Ultraviolet cannot be seen by eye, so the blue was chosen. Credit: NASA, ESA, CC BY 4.0.</figcaption>
 </figure>

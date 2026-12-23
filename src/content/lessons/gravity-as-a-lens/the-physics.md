@@ -49,7 +49,7 @@ At the Sun's edge that is 1.75 seconds of arc, about the width of a coin seen fr
 
 <figure class="photo">
   <img src="/img/learn/charts/starlight-bent-by-the-sun.svg" alt="On the left the Sun. A ray of starlight from the right passes close to it and bends towards it on its way to the Earth at the left edge. A dashed straight line runs back from the Earth along the bent ray to a faint star drawn further from the Sun than the real one." width="800" height="560" loading="lazy" />
-  <figcaption><b>The star moves outwards.</b> Starlight passing the Sun is bent towards it. Looking back along the ray as it arrives, the star appears a little further from the Sun than it really is. During an eclipse, with the Sun's glare blocked, this shift can be measured against a photograph of the same stars taken at night months earlier. Not to scale: the bend is less than a thousandth of a degree.</figcaption>
+  <figcaption><b data-k="diagram">A diagram.</b> <b>The star moves outwards.</b> Starlight passing the Sun is bent towards it. Looking back along the ray as it arrives, the star appears a little further from the Sun than it really is. During an eclipse, with the Sun's glare blocked, this shift can be measured against a photograph of the same stars taken at night months earlier. Not to scale: the bend is less than a thousandth of a degree. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
 **Real data: the 1919 eclipse.** Stars can be seen near the Sun only during a total eclipse. On 29 May 1919 two British teams photographed the stars round the eclipsed Sun, one at Sobral in Brazil and one, with Arthur Eddington, on the island of Príncipe. The results, scaled to the Sun's edge, were:

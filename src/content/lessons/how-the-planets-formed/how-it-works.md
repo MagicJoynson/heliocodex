@@ -60,7 +60,7 @@ The step from pebbles to planetesimals is the hard one. Pebbles tend to bounce o
 
 <figure class="photo">
   <img src="/img/learn/charts/frost-line.svg" alt="A flat disc seen edge on, with the young Sun at the left and a vertical dashed line labelled frost line. Left of the line, four small dots for small rocky planets. Right of the line, four larger dots for giant planets." width="800" height="500" loading="lazy" />
-  <figcaption><b>A diagram.</b> The young disc seen edge on. Inside the frost line only rock and metal were solid. Beyond it water froze as well, so there was more to build with. Not to scale.</figcaption>
+  <figcaption><b data-k="diagram">A diagram.</b> The young disc seen edge on. Inside the frost line only rock and metal were solid. Beyond it water froze as well, so there was more to build with. Not to scale. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
 **The last big collision.** The Earth's final major impact, with a body at least as big as Mars, is thought to have thrown off the material that became the Moon, about 4.5 billion years ago.

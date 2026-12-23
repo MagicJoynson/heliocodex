@@ -6,7 +6,8 @@ import { createStar, type Spot } from './star';
 /**
  * A planet seen from orbit and all the way down to a few kilometres up.
  *
- * The colour comes from a real global map (4k first, 8k swapped in on large screens). Below the
+ * The colour comes from a real global map (4k first on large screens; the 8k copy and the sharper clouds are
+ * fetched once the visitor starts down). Below the
  * map's own resolution the shader adds procedural detail, octave by octave, as each one becomes
  * bigger than a few pixels. That is what keeps the ground sharp while you fall towards it.
  * Lighting, the terminator, haze and the sky are all done here too, so the orbit view and the
@@ -75,6 +76,8 @@ const FRAG = /* glsl */ `
 #include <common>
 #include <logdepthbuf_pars_fragment>
 uniform sampler2D map; uniform sampler2D nightMap; uniform sampler2D waterMap; uniform sampler2D cloudMap;
+// the sharper copies, faded in over the first ones once they have arrived
+uniform sampler2D mapNext; uniform sampler2D cloudNext; uniform float mapMix, cloudMix;
 uniform float hasNight, hasWater, hasClouds, cloudShift;
 uniform vec3 sunDir; uniform vec3 air; uniform float airDensity; uniform vec3 dusk;
 uniform float grain, relief, craters, ambient, limbDark, texRes, time, exposure, saturation;
@@ -108,7 +111,7 @@ void main(){
   vec3 Ng = normalize(vN);
   vec3 L = normalize(sunDir);
   vec3 V = normalize(cameraPosition - vWorld);
-  vec3 base = texture2D(map, vUv).rgb;
+  vec3 base = mix(texture2D(map, vUv).rgb, texture2D(mapNext, vUv).rgb, mapMix);
 
   // ---- detail below the map's resolution ---------------------------------
   float h = 0.0, alb = 0.0;
@@ -195,7 +198,7 @@ void main(){
   // clouds cast shadows on the ground (Earth)
   if (hasClouds > 0.5) {
     vec2 su = vUv + vec2(cloudShift, 0.0) - vec2(L.x, L.y) * 0.0015;
-    col *= 1.0 - 0.38 * texture2D(cloudMap, su).r * day;
+    col *= 1.0 - 0.38 * mix(texture2D(cloudMap, su).r, texture2D(cloudNext, su).r, cloudMix) * day;
   }
 
   // water glints (Earth)
@@ -258,14 +261,14 @@ void main(){
 const CLOUD_FRAG = /* glsl */ `
 #include <common>
 #include <logdepthbuf_pars_fragment>
-uniform sampler2D cloudMap; uniform vec3 sunDir; uniform float shift, texRes, opacity;
+uniform sampler2D cloudMap, cloudNext; uniform float cloudMix; uniform vec3 sunDir; uniform float shift, texRes, opacity;
 varying vec3 vObj; varying vec3 vWorld; varying vec3 vN; varying vec2 vUv;
 ${SIMPLEX3}
 void main(){
   #include <logdepthbuf_fragment>
   vec3 p = normalize(vObj);
   float fp = length(fwidth(vObj)) + 1e-7;
-  float c = texture2D(cloudMap, vUv + vec2(shift, 0.0)).r;
+  float c = mix(texture2D(cloudMap, vUv + vec2(shift, 0.0)).r, texture2D(cloudNext, vUv + vec2(shift, 0.0)).r, cloudMix);
   // break the soft map up into clumps once you are close enough to see past its pixels
   float f = texRes * 0.2, d = 0.0, tw = 0.0;
   for (int i = 0; i < 8; i++) {
@@ -315,6 +318,9 @@ export function createPlanet(look: PlanetLook, maxTex: number, wantHi: boolean):
   // below 800 px wide the 2K copies are used: a phone cannot show the extra detail, and the clouds alone fall from 1.5 MB to 0.5 MB
   const small = typeof matchMedia === 'function' && matchMedia('(max-width: 800px)').matches;
   const TEX = small ? 2048 : 4096;
+  // the drawn detail (craters, grain) is laid out from the width of the map, so it is set for the sharpest map that will come,
+  // and nothing on the ground changes place when that map arrives
+  const hasHi = !small && !!look.mapHi && wantHi && maxTex >= 8192;
   const load = (f: string, srgb = true, cb?: (t: THREE.Texture) => void) => {
     const t = loader.load(`/textures/${small ? f.replace(/^4k_/, '2k_') : f}`, cb);
     t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
@@ -329,7 +335,9 @@ export function createPlanet(look: PlanetLook, maxTex: number, wantHi: boolean):
     map: { value: load(look.map) as THREE.Texture },
     nightMap: { value: look.night ? load(look.night) : blank },
     waterMap: { value: look.water ? load(look.water, false) : blank },
-    cloudMap: { value: look.clouds ? load(look.clouds, false) : blank },
+    cloudMap: { value: (look.clouds ? load(small ? look.clouds : look.clouds.replace(/^4k_/, '2k_'), false) : blank) as THREE.Texture },
+    mapNext: { value: blank as THREE.Texture }, cloudNext: { value: blank as THREE.Texture },
+    mapMix: { value: 0 }, cloudMix: { value: 0 },
     hasNight: { value: look.night ? 1 : 0 },
     hasWater: { value: look.water ? 1 : 0 },
     hasClouds: { value: look.clouds ? 1 : 0 },
@@ -345,7 +353,7 @@ export function createPlanet(look: PlanetLook, maxTex: number, wantHi: boolean):
     limbDark: { value: look.limbDark },
     exposure: { value: look.exposure ?? 1 },
     saturation: { value: look.saturation ?? 1 },
-    texRes: { value: TEX },
+    texRes: { value: hasHi ? 8192 : TEX },
     time: { value: 0 },
     kind: { value: kind },
     hasRings: { value: look.rings ? 1 : 0 },
@@ -355,9 +363,6 @@ export function createPlanet(look: PlanetLook, maxTex: number, wantHi: boolean):
   };
   const ringTex = look.rings ? createRingTexture() : null;
   if (ringTex) uni.ringTex.value = ringTex;
-  if (look.mapHi && wantHi && !small && maxTex >= 8192) {
-    load(look.mapHi, true, (t) => { uni.map.value = t; uni.texRes.value = 8192; });
-  }
 
   const group = new THREE.Group();
   const surface = new THREE.Mesh(
@@ -370,7 +375,7 @@ export function createPlanet(look: PlanetLook, maxTex: number, wantHi: boolean):
 
   let cloudMesh: THREE.Mesh | null = null;
   const cloudUni = {
-    cloudMap: uni.cloudMap, sunDir: { value: sun }, shift: uni.cloudShift, texRes: { value: TEX }, opacity: { value: 1 },
+    cloudMap: uni.cloudMap, cloudNext: uni.cloudNext, cloudMix: uni.cloudMix, sunDir: { value: sun }, shift: uni.cloudShift, texRes: { value: TEX }, opacity: { value: 1 },
   };
   if (look.clouds) {
     cloudMesh = new THREE.Mesh(
@@ -410,11 +415,47 @@ export function createPlanet(look: PlanetLook, maxTex: number, wantHi: boolean):
   sky.renderOrder = -5;
   sky.frustumCulled = false;
 
+  /* The sharper maps are the heaviest things on these pages, and on the opening screen they can
+     hardly be told from the first ones. They are fetched once the visitor starts down (or at once on
+     a screen big enough to show the difference), and decoded, then faded in over a second and a half. */
+  const later: { texel: number; fetch: () => void }[] = [];
+  const upgrade = (file: string, srgb: boolean, width: number, use: (t: THREE.Texture) => void) => {
+    later.push({
+      texel: (Math.PI * 2) / (width / 2), // of the copy on screen now, in radii at the equator
+      fetch: () => { load(file, srgb, (t) => { void (t.image as HTMLImageElement).decode().catch(() => {}).then(() => use(t)); }); },
+    });
+  };
+  const fades: ((now: number) => boolean)[] = [];
+  const fade = (next: { value: THREE.Texture }, mix: { value: number }, now_: { value: THREE.Texture }, t: THREE.Texture) => {
+    next.value = t;
+    // the clock starts after the frame that sends the picture to the graphics card, which can be a long one
+    let from = 0, frames = 0;
+    fades.push((now) => {
+      if (frames++ < 2) from = now;
+      mix.value = Math.min(1, (now - from) / 1500);
+      if (mix.value < 1) return false;
+      now_.value = t; mix.value = 0;
+      return true;
+    });
+  };
+  if (hasHi) upgrade(look.mapHi!, true, 8192, (t) => fade(uni.mapNext, uni.mapMix, uni.map, t));
+  if (!small && look.clouds?.startsWith('4k_')) upgrade(look.clouds, false, 4096, (t) => fade(uni.cloudNext, uni.cloudMix, uni.cloudMap, t));
+  let openingAlt = 0;
+  const sharpen = (cam: THREE.Camera, alt: number) => {
+    openingAlt ||= alt;
+    const started = alt < openingAlt * 0.9;
+    // how much ground, in radii, one screen pixel covers straight below the camera
+    const pixel = (alt * 2) / (cam.projectionMatrix.elements[5] * window.innerHeight * Math.min(window.devicePixelRatio, 1.5));
+    for (let i = later.length - 1; i >= 0; i--) if (started || pixel < later[i].texel * 0.4) later.splice(i, 1)[0].fetch();
+  };
+
   return {
     group,
     sky,
     setSun(d) { sun.copy(d).normalize(); },
     update(cam, alt, t) {
+      if (later.length) sharpen(cam, alt);
+      for (let i = fades.length - 1; i >= 0; i--) if (fades[i](performance.now())) fades.splice(i, 1);
       uni.time.value = t;
       uni.cloudShift.value = t * 0.0004;
       sky.position.copy(cam.position);

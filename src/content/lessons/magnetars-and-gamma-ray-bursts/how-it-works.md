@@ -58,7 +58,7 @@ questions:
 
 <figure class="photo">
   <img src="/img/learn/charts/magnet-strengths.svg" alt="Four bars on a scale where each line is 100 times stronger. The Earth's field is the shortest, a strong magnet is longer, an ordinary neutron star is longer still, and a magnetar's bar reaches almost to the right-hand edge, with a paler stretch for the range of strengths." width="800" height="690" loading="lazy" />
-  <figcaption><b>A chart.</b> The four fields in the table, in tesla. The scale is not even: each line to the right is 100 times stronger than the one before, so the real gaps are far larger than they look. The paler part of the magnetar's bar is the range from 1 billion to 100 billion.</figcaption>
+  <figcaption><b data-k="diagram">A diagram.</b> The four fields in the table, in tesla. The scale is not even: each line to the right is 100 times stronger than the one before, so the real gaps are far larger than they look. The paler part of the magnetar's bar is the range from 1 billion to 100 billion. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
 The strongest magnetar field is about two thousand million million times the Earth's. Worked out here. A spoonful of a neutron star would weigh more than 100 million tonnes, and a magnetar turns slowly for a neutron star, once in about 1 to 12 seconds.
@@ -81,5 +81,5 @@ The strongest magnetar field is about two thousand million million times the Ear
 
 <figure class="photo">
   <img src="/img/learn/kilonova-ngc4993-hubble.jpg" alt="A fuzzy yellow galaxy on black, with a small box marking a dot near it, and three small panels showing the dot fading." width="1100" height="1175" loading="lazy" />
-  <figcaption><b>A photograph.</b> The galaxy NGC 4993, 130 million light years away, by the Hubble Space Telescope. The boxed dot is the glow left by two neutron stars that collided, fading over six days in August 2017. Credit: NASA and ESA. Acknowledgment: A.J. Levan, N.R. Tanvir, A. Fruchter and O. Fox, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> The galaxy NGC 4993, 130 million light years away, by the Hubble Space Telescope. The boxed dot is the glow left by two neutron stars that collided, fading over six days in August 2017. Credit: NASA and ESA. Acknowledgment: A.J. Levan, N.R. Tanvir, A. Fruchter and O. Fox, CC BY 4.0.</figcaption>
 </figure>

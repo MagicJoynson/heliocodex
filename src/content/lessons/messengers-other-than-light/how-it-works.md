@@ -42,5 +42,5 @@ questions:
 
 <figure class="photo">
   <img src="/img/learn/icecube-lab-south-pole.jpg" alt="A blue two-storey building on stilts between two tall silver towers, standing alone on flat white ice under a deep blue sky, with sledges and a large orange hose reel in front." width="1100" height="825" loading="lazy" />
-  <figcaption><b>A photograph.</b> The IceCube Laboratory at the South Pole. The orange reel holds the hose used for drilling holes in the ice. Credit: US Geological Survey, public domain.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> The IceCube Laboratory at the South Pole. The orange reel holds the hose used for drilling holes in the ice. Credit: US Geological Survey, public domain.</figcaption>
 </figure>

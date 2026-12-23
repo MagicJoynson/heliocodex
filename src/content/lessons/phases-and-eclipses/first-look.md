@@ -26,7 +26,7 @@ The Moon goes round the Earth about once a month. When it is on the Sun's side o
 
 <figure class="photo">
   <img src="/img/learn/charts/phases-of-the-moon.svg" alt="A drawing with the Earth in the middle and sunlight coming from the left. An inner ring shows the Moon at eight places round the Earth, always lit on the side facing the Sun. An outer ring shows how the Moon looks from the Earth at each place: dark at new Moon, a growing crescent, half, nearly full, full, and back again." width="1100" height="800" loading="lazy" />
-  <figcaption><b>A drawing.</b> Inner ring: the Moon at eight points in its month, seen from far above the North Pole. Its sunward half is always lit. Outer ring: how it looks from the Earth at each point, as seen from Britain; from Australia the pictures are the other way up. Not to scale.</figcaption>
+  <figcaption><b data-k="diagram">A diagram.</b> Inner ring: the Moon at eight points in its month, seen from far above the North Pole. Its sunward half is always lit. Outer ring: how it looks from the Earth at each point, as seen from Britain; from Australia the pictures are the other way up. Not to scale. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
 The dark part is not the Earth's shadow. It is simply the Moon's own night side.
@@ -36,20 +36,20 @@ The Earth's shadow does reach the Moon now and then, and that is an eclipse of t
 
 <figure class="photo">
   <img src="/img/learn/lunar-eclipse-sequence-2025.jpg" alt="Seven pictures of the Moon in a row: full, then with a curved dark bite growing across it, then wholly dark red." width="1400" height="516" loading="lazy" />
-  <figcaption><b>Seven photographs.</b> The Earth’s shadow crossing the Moon on 14 March 2025. The edge of the shadow is curved because the Earth is round. When the Moon is wholly inside, it turns red: the only light reaching it has been bent through the Earth’s air, from every sunrise and sunset at once. Credit: NASA/Eric Bordelon.</figcaption>
+  <figcaption><b data-k="composite">A composite of seven photographs.</b> The Earth’s shadow crossing the Moon on 14 March 2025. The edge of the shadow is curved because the Earth is round. When the Moon is wholly inside, it turns red: the only light reaching it has been bent through the Earth’s air, from every sunrise and sunset at once. Credit: NASA/Eric Bordelon.</figcaption>
 </figure>
 
 Now and then the Moon passes exactly between us and the Sun, and hides it. That is an eclipse of the Sun. For a few minutes the day goes dark, and the Sun's thin outer glow, which is always there but drowned by daylight, stands out round the black Moon.
 
 <figure class="photo">
   <img src="/img/learn/charts/eclipses-in-line.svg" alt="Two drawings. In the top one the Earth sits between the Sun and the Moon, and the Moon, dark red, lies inside the long cone of the Earth's shadow. In the bottom one the Moon sits between the Sun and the Earth, and the point of its much smaller shadow just touches the Earth." width="1100" height="760" loading="lazy" />
-  <figcaption><b>A drawing.</b> The two kinds of eclipse. The faint gold lines are sunlight grazing the edges, which is what fixes the shape of each shadow. The Earth's shadow is wide enough to swallow the whole Moon, so everyone on the night side sees an eclipse of the Moon. The Moon's shadow only just reaches the Earth, so an eclipse of the Sun is total only along a narrow track. Not to scale: the real Sun is about 400 times further off than the Moon, and about 400 times as wide.</figcaption>
+  <figcaption><b data-k="diagram">A diagram.</b> The two kinds of eclipse. The faint gold lines are sunlight grazing the edges, which is what fixes the shape of each shadow. The Earth's shadow is wide enough to swallow the whole Moon, so everyone on the night side sees an eclipse of the Moon. The Moon's shadow only just reaches the Earth, so an eclipse of the Sun is total only along a narrow track. Not to scale: the real Sun is about 400 times further off than the Moon, and about 400 times as wide. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
 
 <figure class="photo">
   <img src="/img/learn/total-solar-eclipse-2017.jpg" alt="A black disc surrounded by a soft white glow with faint streamers reaching outward, on a dark sky." width="1100" height="872" loading="lazy" />
-  <figcaption><b>A photograph.</b> The total eclipse of the Sun of 21 August 2017, seen from Madras in Oregon. The black disc is the Moon. The white glow is the corona, the Sun’s outer air. Never look at the Sun without proper eclipse glasses, even when most of it is covered. Credit: NASA/Aubrey Gemignani.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> The total eclipse of the Sun of 21 August 2017, seen from Madras in Oregon. The black disc is the Moon. The white glow is the corona, the Sun’s outer air. Never look at the Sun without proper eclipse glasses, even when most of it is covered. Credit: NASA/Aubrey Gemignani.</figcaption>
 </figure>
 
 **The ghost of the full Moon.** Look at a thin crescent Moon just after sunset and you can often see the rest of the disc glowing faintly. That is earthshine. Sunlight bounces off the Earth, lights the Moon's night side, and a little of it bounces back to your eye. The Earth is a far brighter lamp in the Moon's sky than the Moon is in ours.

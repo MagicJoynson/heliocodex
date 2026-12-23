@@ -75,5 +75,5 @@ questions:
 
 <figure class="photo">
   <img src="/img/learn/hubble-ultra-deep-field.jpg" alt="A black square crowded with thousands of small galaxies of every shape and colour: spirals, ovals, and many tiny red and blue specks." width="1100" height="1100" loading="lazy" />
-  <figcaption><b>A photograph.</b> The Hubble Ultra Deep Field. Nearly everything in it is a galaxy. Credit: NASA, ESA, S. Beckwith (STScI) and the HUDF Team, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> The Hubble Ultra Deep Field. Nearly everything in it is a galaxy. Credit: NASA, ESA, S. Beckwith (STScI) and the HUDF Team, CC BY 4.0.</figcaption>
 </figure>

@@ -27,7 +27,7 @@ Nothing can travel faster than light. So from an object like that, nothing can l
 
 Black holes are real. Some are made when very heavy stars die. One with the mass of 4 million Suns sits at the centre of our own galaxy.
 
-In 2019 the world saw one for the first time. This is a real photograph of the black hole in a galaxy called M87, which is 55 million light years away. The glowing ring is hot gas whirling round it. The dark middle is the black hole's shadow. It has the mass of 6.5 billion Suns.
+In 2019 the world saw one for the first time. This is a real picture of the black hole in a galaxy called M87, which is 55 million light years away. It was made from radio signals. The glowing ring is hot gas whirling round it. The dark middle is the black hole's shadow. It has the mass of 6.5 billion Suns.
 
 They do not suck things in from far away. If the Sun were swapped for a black hole of the same mass, the Earth would go cold and dark, but it would carry on round its orbit exactly as before.
 
@@ -39,7 +39,7 @@ They do not suck things in from far away. If the Sun were swapped for a black ho
 
 <figure class="photo">
   <img src="/img/learn/m87-jet-hubble.jpg" alt="A bright yellow galaxy centre with a narrow, knotted blue streak pointing away from it." width="1222" height="1276" loading="lazy" />
-  <figcaption><b>A photograph.</b> A black hole seen by what it does. This is the centre of the galaxy M87, taken by the Hubble Space Telescope. The blue streak is a jet of particles thrown out from just outside the black hole at nearly the speed of light. Credit: The Hubble Heritage Team (STScI/AURA) and NASA/ESA, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> A black hole seen by what it does. This is the centre of the galaxy M87, taken by the Hubble Space Telescope. The blue streak is a jet of particles thrown out from just outside the black hole at nearly the speed of light. Credit: The Hubble Heritage Team (STScI/AURA) and NASA/ESA, CC BY 4.0.</figcaption>
 </figure>
 
 **Our galaxy's black hole.** Almost every large galaxy has a supermassive black hole at its centre, with hundreds of thousands to billions of times the mass of the Sun. Ours is called Sagittarius A*, and it has about 4 million times the Sun's mass. Astronomers proved it was there by following the orbits of stars near the centre of the Milky Way, work that won the 2020 Nobel Prize in Physics. Compared with some, ours is small: the black hole in a galaxy called Holmberg 15A has about 40 billion times the Sun's mass.

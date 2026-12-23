@@ -74,9 +74,10 @@ body:has(.lesson) { background: #0b0b0c; }
   .note-btn::after { content: '+'; margin-left: .4em; }
   .note-btn[aria-expanded='true']::after { content: '\2212'; }
   .note-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .story-stage .cap { display: none; }
+  .story-stage .cap, .story-stage .stage-kind { display: none; }
   .story-stage[data-note-open] figcaption { left: 0; right: 0; top: 100%; bottom: auto; z-index: 3; padding: .8rem var(--gutter) .6rem; background: #141415; border-bottom: 1px solid var(--rule); display: grid; gap: .5rem; }
   .story-stage[data-note-open] .say { display: grid; min-height: 0; font-size: 1rem; }
+  .story-stage[data-note-open] .stage-kind { display: block; margin: 0; }
   .story-stage[data-note-open] .cap { display: block; margin: 0; max-width: none; font-size: .9375rem; line-height: 1.45; }
   .story-stage[data-note-open] .note-btn { justify-self: start; background: none; padding-left: 0; }
   .story-steps { padding: 1.4rem var(--gutter) 0; }

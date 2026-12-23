@@ -64,7 +64,7 @@ Check it the other way. Integrate the formula from 35 to 150 a second with a chi
 
 <figure class="photo">
   <img src="/img/learn/charts/the-chirp-rising.svg" alt="A curve of frequency against the time left before the merger. It is low and nearly flat at the left, then sweeps up ever more steeply towards the right, ending at 150. A shaded band picks out the last fifth of a second, where the frequency climbs from 35 to 150." width="800" height="640" loading="lazy" />
-  <figcaption><b>The note rises.</b> Frequency of the waves against time left before the two merge, from the formula above with a chirp mass of 30 Suns. The shaded part, from 35 to 150 vibrations a second, is the stretch LIGO heard on 14 September 2015. The curve stops at 150, where the two merged and the formula no longer holds.</figcaption>
+  <figcaption><b data-k="diagram">A diagram.</b> <b>The note rises.</b> Frequency of the waves against time left before the two merge, from the formula above with a chirp mass of 30 Suns. The shaded part, from 35 to 150 vibrations a second, is the stretch LIGO heard on 14 September 2015. The curve stops at 150, where the two merged and the formula no longer holds. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
 **How close they came.** Suppose the two masses were equal. A chirp mass of 30 then means two bodies of 35 Suns each, 70 in all. The signal stopped rising at about 150 a second, an orbit of 75 turns a second. Kepler's law gives the separation at that moment:

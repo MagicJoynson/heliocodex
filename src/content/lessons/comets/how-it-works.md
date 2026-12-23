@@ -44,7 +44,7 @@ questions:
 
 <figure class="photo">
   <img src="/img/learn/charts/comet-two-tails.svg" alt="A comet with the Sun to its left. A bright dot, the nucleus, inside a round glow, the coma. Two tails stream away from the Sun to the right: a narrow straight one for the gas, and a broader curved one for the dust." width="800" height="490" loading="lazy" />
-  <figcaption><b>A diagram.</b> A comet with the two tails described above. Both point away from the Sun, whichever way the comet is moving. Not to scale: the tails are far longer than the nucleus.</figcaption>
+  <figcaption><b data-k="diagram">A diagram.</b> A comet with the two tails described above. Both point away from the Sun, whichever way the comet is moving. Not to scale: the tails are far longer than the nucleus. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
 **Where they come from.** Comets come in two families, and each points back to a different store of icy bodies.

@@ -62,5 +62,5 @@ questions:
 
 <figure class="photo">
   <img src="/img/learn/proxima-centauri-hubble.jpg" alt="A bright white star with four long spikes of light, on a black sky with a scattering of faint stars." width="1100" height="1079" loading="lazy" />
-  <figcaption><b>A photograph.</b> Proxima Centauri, seen by the Hubble Space Telescope. It looks brilliant here only because Hubble is so sensitive. The spikes are made inside the telescope. Credit: ESA/Hubble and NASA, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> Proxima Centauri, seen by the Hubble Space Telescope. It looks brilliant here only because Hubble is so sensitive. The spikes are made inside the telescope. Credit: ESA/Hubble and NASA, CC BY 4.0.</figcaption>
 </figure>

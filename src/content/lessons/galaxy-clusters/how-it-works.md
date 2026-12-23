@@ -45,7 +45,7 @@ questions:
 
 <figure class="photo">
   <img src="/img/learn/charts/what-a-galaxy-cluster-is-made-of.svg" alt="A chart of three bars: dark matter about 86 per cent, hot gas between the galaxies about 11 per cent, stars in the galaxies about 3 per cent." width="800" height="390" loading="lazy" />
-  <figcaption><b>A chart.</b> Where the mass of a large cluster is. The gas figure is a measured average for big clusters. The other two are rounded, and differ from cluster to cluster.</figcaption>
+  <figcaption><b data-k="diagram">A diagram.</b> Where the mass of a large cluster is. The gas figure is a measured average for big clusters. The other two are rounded, and differ from cluster to cluster. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
 **The first sign of dark matter.** In 1933 the Swiss astronomer Fritz Zwicky measured how fast the galaxies of the Coma Cluster were moving, using the shifts of the lines in their light. They were going far too fast. With only the mass he could see, the cluster should have flown apart long ago. He wrote that it must be held together by "dunkle Materie", dark matter. Hardly anyone took the idea seriously for decades.
@@ -72,5 +72,5 @@ questions:
 
 <figure class="photo">
   <img src="/img/learn/coma-cluster-hubble.jpg" alt="A black field scattered with dozens of soft yellow oval galaxies of different sizes, one tilted blue spiral, and many tiny distant galaxies between them." width="1100" height="781" loading="lazy" />
-  <figcaption><b>A photograph.</b> Part of the Coma Cluster, taken by the Hubble Space Telescope. The view is several million light years across. Credit: NASA, ESA and the Hubble Heritage Team (STScI/AURA), with thanks to D. Carter and the Coma HST ACS Treasury Team, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> Part of the Coma Cluster, taken by the Hubble Space Telescope. The view is several million light years across. Credit: NASA, ESA and the Hubble Heritage Team (STScI/AURA), with thanks to D. Carter and the Coma HST ACS Treasury Team, CC BY 4.0.</figcaption>
 </figure>

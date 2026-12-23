@@ -47,7 +47,7 @@ A moon fails the first test, because it goes round a planet. That is why our Moo
 
 <figure class="photo">
   <img src="/img/learn/pluto-new-horizons.jpg" alt="The globe of Pluto: a large pale, smooth, heart-shaped plain on the right, dark reddish ground at the lower left, and cratered country round the edges." width="1100" height="1100" loading="lazy" />
-  <figcaption><b>A photograph.</b> Pluto on 14 July 2015, by NASA's New Horizons spacecraft. The colours have been strengthened to bring out the differences across the surface, so this is not quite what the eye would see. Credit: NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> Pluto on 14 July 2015, by NASA's New Horizons spacecraft. The colours have been strengthened to bring out the differences across the surface, so this is not quite what the eye would see. Credit: NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute.</figcaption>
 </figure>
 
 **What "cleared its path" means.** Each of the eight planets is by far the biggest thing anywhere near its own orbit. Over billions of years it has swept up the smaller bodies there, flung them away, or caught them as moons. Pluto has not. Its orbit runs from 30 to 49 times the Earth's distance from the Sun, through a belt full of other icy bodies that it is much too small to shift. Ceres is in the same position in the asteroid belt, where it makes up nearly two fifths of all the mass.
@@ -68,7 +68,7 @@ For comparison, the Moon is 3,475 km wide and the Earth 12,742 km. The width of 
 
 <figure class="photo">
   <img src="/img/learn/ceres-dawn.jpg" alt="A grey, round, heavily cratered world, with a small cluster of brilliant white spots inside one crater near the middle." width="1100" height="1100" loading="lazy" />
-  <figcaption><b>A photograph.</b> Ceres, pieced together from pictures by NASA's Dawn spacecraft, which arrived there in 2015. The bright patch is in a crater called Occator. Credit: NASA/JPL-Caltech/UCLA/MPS/DLR/IDA.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> Ceres, pieced together from pictures by NASA's Dawn spacecraft, which arrived there in 2015. The bright patch is in a crater called Occator. Credit: NASA/JPL-Caltech/UCLA/MPS/DLR/IDA.</figcaption>
 </figure>
 
 **The argument.** The third test is the one people quarrel with. Some scientists who study planets would rather call anything a planet that is big enough to be round, which would bring in Pluto, Ceres and the large moons as well. The definition also speaks only of bodies that go round the Sun, so it says nothing about the thousands of planets now known round other stars. For now, the 2006 wording is the official one.

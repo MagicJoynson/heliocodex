@@ -35,14 +35,14 @@ Saturn's rings look solid, like a hat brim. They are not.
 
 <figure class="photo">
   <img src="/img/learn/saturn-cassini-portrait-2004.jpg" alt="Saturn in soft yellow and tan, tilted, with its wide rings all the way round and their shadow across the planet." width="1100" height="562" loading="lazy" />
-  <figcaption><b>A photograph, stitched together from many.</b> Saturn in natural colour, made from 126 pictures taken by the Cassini spacecraft on 6 October 2004 from 6.3 million km away. Credit: NASA/JPL/Space Science Institute.</figcaption>
+  <figcaption><b data-k="photograph">A photograph, stitched together from many.</b> Saturn in natural colour, made from 126 pictures taken by the Cassini spacecraft on 6 October 2004 from 6.3 million km away. Credit: NASA/JPL/Space Science Institute.</figcaption>
 </figure>
 
 They are made of billions of separate pieces, mostly of water ice. Some are as small as grains of dust. Some are as big as a house. Every piece goes round Saturn on its own, like a tiny moon.
 
 <figure class="photo">
   <img src="/img/learn/saturn-ring-wave-cassini.jpg" alt="Dozens of fine parallel bright and dark stripes running diagonally, close together at one side and wider apart at the other." width="900" height="900" loading="lazy" />
-  <figcaption><b>A photograph.</b> A small part of the rings from close up, by Cassini on 4 June 2017. The picture is about 500 km across. The stripes are a ripple set going by the tug of a moon called Janus. Each dot of the picture is half a kilometre wide, so even here not one piece of ice shows on its own. Credit: NASA/JPL-Caltech/Space Science Institute.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> A small part of the rings from close up, by Cassini on 4 June 2017. The picture is about 500 km across. The stripes are a ripple set going by the tug of a moon called Janus. Each dot of the picture is half a kilometre wide, so even here not one piece of ice shows on its own. Credit: NASA/JPL-Caltech/Space Science Institute.</figcaption>
 </figure>
 
 The rings are enormously wide. If you laid them between the Earth and the Moon they would fill most of the gap.
@@ -54,7 +54,7 @@ Saturn is not the only planet with rings. Jupiter, Uranus and Neptune have them 
 
 <figure class="photo">
   <img src="/img/learn/uranus-rings-webb.jpg" alt="Uranus as a pale blue-white ball with a bright white cap, circled by sharp thin rings and a few dots that are moons." width="800" height="578" loading="lazy" />
-  <figcaption><b>A real picture, in infrared.</b> The rings of Uranus, seen face on by the James Webb Space Telescope and released in December 2023. They are far easier to see in infrared light than in light the eye can see. The colours were chosen. The dots nearby are some of its moons. Credit: NASA, ESA, CSA, STScI, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph, in infrared light.</b> The rings of Uranus, seen face on by the James Webb Space Telescope and released in December 2023. They are far easier to see in infrared light than in light the eye can see. The colours were chosen. The dots nearby are some of its moons. Credit: NASA, ESA, CSA, STScI, CC BY 4.0.</figcaption>
 </figure>
 
 **Galileo's puzzle.** Galileo was the first to see the rings, in 1610, but his telescope was too weak to show what they were. He saw a blob on each side of Saturn and wrote that the planet had "ears". Two years later the ears vanished, and he did not know what to say. The rings had turned edge-on to the Earth, and they are far too thin to see that way. It was 1655 before a Dutch astronomer, Christiaan Huygens, with a better telescope, worked out that Saturn is surrounded by a thin, flat ring that touches it nowhere.
@@ -65,7 +65,7 @@ Saturn is not the only planet with rings. Jupiter, Uranus and Neptune have them 
 
 <figure class="photo">
   <img src="/img/learn/charts/saturn-ring-ice-ball.svg" alt="A chart of three bars: all of Saturn’s ring ice packed solid into one ball about 300 km across, Mimas 394 km and Enceladus 500 km." width="800" height="334" loading="lazy" />
-  <figcaption><b>A chart.</b> The ring ice as one ball, beside two of Saturn’s moons. The ball is a sum: the ring mass Cassini measured, packed as solid ice, gives about 300 km, and the real figure could be a tenth either side. The moons are from NASA’s pages on Mimas and Enceladus.</figcaption>
+  <figcaption><b data-k="diagram">A diagram.</b> The ring ice as one ball, beside two of Saturn’s moons. The ball is a sum: the ring mass Cassini measured, packed as solid ice, gives about 300 km, and the real figure could be a tenth either side. The moons are from NASA’s pages on Mimas and Enceladus. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
 **Round and round.** The pieces near the inner edge of the bright rings go round Saturn in about 8 hours. Those at the outer edge take about 14 (sums). So the inner pieces are always overtaking the outer ones. Neighbouring pieces are travelling at almost the same speed, though, so when they touch it is a gentle nudge, at about the pace of a snail.

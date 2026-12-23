@@ -122,7 +122,7 @@ London gets more than six times as much sunlight a day in June as in December. B
 
 <figure class="photo">
   <img src="/img/learn/charts/noon-sunlight-by-latitude.svg" alt="A graph of sunlight at noon, in watts per square metre, through the months of 2026. The equator's line stays high all year with two gentle peaks. London's line rises from about 400 in winter to over 1,100 in June. A line for 70 degrees north falls to zero in December and January. Sydney's line is high in December and low in June. A dashed vertical line in early January marks when the Earth is nearest the Sun." width="800" height="660" loading="lazy" />
-  <figcaption><b>Noon sunlight, through 2026.</b> Above the air, on flat ground, from JPL's daily positions of the Sun. The Earth is nearest the Sun on 3 January, the dashed line, and that is when London and the far north get the least. Sydney, in the south, has its summer then.</figcaption>
+  <figcaption><b data-k="diagram">A diagram.</b> <b>Noon sunlight, through 2026.</b> Above the air, on flat ground, from JPL's daily positions of the Sun. The Earth is nearest the Sun on 3 January, the dashed line, and that is when London and the far north get the least. Sydney, in the south, has its summer then. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
 **Distance is not the cause.** The Earth's distance from the Sun does change, and step three includes it. Sunlight is ${(152.09 / 147.10)^2 = 1.069}$ times as strong in early January as in early July, a difference of 7 per cent. Two facts show that this is not what makes the seasons.

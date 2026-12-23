@@ -60,7 +60,7 @@ On the largest scale, the light of nearly every galaxy is shifted towards the re
 
 <figure class="photo">
   <img src="/img/learn/charts/three-kinds-of-spectrum.svg" alt="Three strips. The first is a smooth band of colour from violet to red. The second is black with four thin bright lines: violet, blue, blue-green and red. The third is the band of colour again with four thin dark lines in the same places." width="800" height="640" loading="lazy" />
-  <figcaption><b>A chart.</b> The four lines of hydrogen that the eye can see, at 410, 434, 486 and 656 nanometres, drawn as bright lines and as dark lines. The positions are measured ones, and the colours of the band are a guide.</figcaption>
+  <figcaption><b data-k="diagram">A diagram.</b> The four lines of hydrogen that the eye can see, at 410, 434, 486 and 656 nanometres, drawn as bright lines and as dark lines. The positions are measured ones, and the colours of the band are a guide. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
 A hot, dense body gives a smooth band. A thin, hot gas gives bright lines. A cooler gas in front of a hot body gives dark lines. Which of the three a telescope sees says at once what kind of thing it is looking at. On 29 August 1864 the English astronomer William Huggins turned a spectroscope on a small, glowing cloud called the Cat's Eye Nebula. He saw a few bright lines and nothing else. The cloud was glowing gas. Until then nobody had known whether such clouds were gas or distant swarms of stars.

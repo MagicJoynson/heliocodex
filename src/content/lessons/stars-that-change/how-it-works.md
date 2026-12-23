@@ -56,7 +56,7 @@ The figures for how much each changes are in light the eye can see. Those for Mi
 
 <figure class="photo">
   <img src="/img/learn/rs-puppis-hubble.jpg" alt="A brilliant white star with four spikes of light, wrapped in pale shells and wisps of dust, among smaller blue and orange stars." width="1100" height="1080" loading="lazy" />
-  <figcaption><b>A photograph.</b> RS Puppis, a pulsing star about 6,500 light years away, by the Hubble Space Telescope. It brightens and fades by almost five times every 40 days or so. Each brightening travels out through the dust round the star and lights it up shell by shell, which astronomers call a light echo. Credit: NASA, ESA and the Hubble Heritage Team (STScI/AURA)-Hubble/Europe Collaboration. Acknowledgment: H. Bond (STScI and Penn State University), CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> RS Puppis, a pulsing star about 6,500 light years away, by the Hubble Space Telescope. It brightens and fades by almost five times every 40 days or so. Each brightening travels out through the dust round the star and lights it up shell by shell, which astronomers call a light echo. Credit: NASA, ESA and the Hubble Heritage Team (STScI/AURA)-Hubble/Europe Collaboration. Acknowledgment: H. Bond (STScI and Penn State University), CC BY 4.0.</figcaption>
 </figure>
 
 **Mira.** Mira is a red giant about 350 light years away, give or take 40. Measured in infrared light by Woodruff and colleagues in 2004, it is roughly 330 to 400 times as wide as the Sun, and the size depends on the kind of light it is measured in and the moment in its cycle. Its swings are much bigger than a Cepheid's and not so regular. Some peaks are a good deal brighter than others. Its surface is cool even for a red giant, about 3,000 kelvins, give or take 200 (the same 2004 study measured 2,918 and 3,192 at two points in its cycle, which differ by less than the uncertainty).
@@ -65,7 +65,7 @@ The figures for how much each changes are in light the eye can see. Those for Mi
 
 <figure class="photo">
   <img src="/img/learn/betelgeuse-dimming-vlt.jpg" alt="Two pictures of a blurred orange disc side by side. On the left it is round and evenly bright. On the right its lower half is much darker." width="1100" height="550" loading="lazy" />
-  <figcaption><b>A photograph.</b> The face of Betelgeuse in January 2019 and December 2019, by the SPHERE instrument on ESO's Very Large Telescope in Chile. The dates are part of the published picture. Very few stars are big enough and close enough to be seen as more than a point. Credit: ESO/M. Montargès et al., CC BY 4.0.</figcaption>
+  <figcaption><b data-k="composite">A composite of two photographs.</b> The face of Betelgeuse in January 2019 and December 2019, by the SPHERE instrument on ESO's Very Large Telescope in Chile. The dates are part of the published picture. Very few stars are big enough and close enough to be seen as more than a point. Credit: ESO/M. Montargès et al., CC BY 4.0.</figcaption>
 </figure>
 
 **The Great Dimming.** Betelgeuse always varies a little. What happened in the winter of 2019 to 2020 was far more than usual, and for a while there was talk that the star might be about to explode. The pictures above settled it. The team that took them found that the star had pushed out a large bubble of gas. Soon afterwards a patch of its surface cooled, and that let the gas turn into solid dust. The dust hid the southern part of the star from us. It was not an early sign of a supernova.

@@ -12,7 +12,7 @@ export const PRESETS: { name: string; suns: number }[] = [
   { name: 'The Sun', suns: 1 },
   { name: 'A star of 10 Suns', suns: 10 },
   { name: 'Sagittarius A*, in our galaxy', suns: 4.3e6 },
-  { name: 'M87*, photographed in 2019', suns: 6.5e9 },
+  { name: 'M87*, pictured in 2019', suns: 6.5e9 },
   { name: 'One of the heaviest known', suns: 6.6e10 },
 ];
 type Shape = 'disc' | 'tall' | 'peak' | 'orbit';

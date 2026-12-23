@@ -38,7 +38,22 @@ function sourcesOf(url) {
   return existsSync(page) ? [page] : ['src/pages'];
 }
 
+// The site is written in English, with Latin names: no page holds Cyrillic or Vietnamese letters, so those alphabets are
+// left out too. (Something typed into the search box in them shows in the device's own face.)
+// The type packages also offer each face as WOFF and TrueType, for browsers from before 2018. Every browser that can run
+// this site reads WOFF2, so those lines are taken out: less stylesheet to download, and 80 fewer files in a release.
+const woff2Only = {
+  postcssPlugin: 'woff2-only',
+  AtRule: {
+    'font-face': (rule) => { if (/files\/[a-z-]+-(cyrillic|vietnamese)(-ext)?-/.test(rule.toString())) rule.remove(); },
+  },
+  Declaration: {
+    src: (d) => { d.value = d.value.replace(/,\s*url\([^)]*\.(?:woff|ttf)['"]?\)\s*format\((['"]?)(?:woff|truetype)\1\)/g, ''); },
+  },
+};
+
 export default defineConfig({
+  vite: { css: { postcss: { plugins: [woff2Only] } } },
   site: 'https://heliocodex.com',
   output: 'static',
   trailingSlash: 'never',

@@ -66,5 +66,5 @@ The third is the one meant when the observable universe is said to be 46 billion
 
 <figure class="photo">
   <img src="/img/learn/cmb-wmap-9-year.jpg" alt="An oval map of the whole sky mottled evenly in blue, green, yellow and red specks." width="1280" height="640" loading="lazy" />
-  <figcaption><b>A map, not a photograph.</b> The oldest light over the whole sky, from nine years of measurements by NASA's WMAP spacecraft. Microwaves have no colour: red was chosen for slightly warmer patches and blue for slightly cooler. Credit: NASA/WMAP Science Team.</figcaption>
+  <figcaption><b data-k="diagram">A diagram: a map, not a photograph.</b> The oldest light over the whole sky, from nine years of measurements by NASA's WMAP spacecraft. Microwaves have no colour: red was chosen for slightly warmer patches and blue for slightly cooler. Credit: NASA/WMAP Science Team.</figcaption>
 </figure>

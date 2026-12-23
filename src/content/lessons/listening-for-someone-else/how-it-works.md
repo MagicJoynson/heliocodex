@@ -49,5 +49,5 @@ It is not a message. It is the shape a steady source makes as it drifts through 
 
 <figure class="photo">
   <img src="/img/learn/voyager-golden-record-1977.jpg" alt="A man in white overalls and cap holds a small American flag beside a table on which lie a golden disc and its golden cover. Behind him a spacecraft stands in a white gantry." width="1024" height="1280" loading="lazy" />
-  <figcaption><b>A photograph.</b> John Casani with the Golden Record (left) and its cover (right) at Cape Canaveral on 4 August 1977, with Voyager 2 behind him. Credit: NASA/JPL-Caltech.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> John Casani with the Golden Record (left) and its cover (right) at Cape Canaveral on 4 August 1977, with Voyager 2 behind him. Credit: NASA/JPL-Caltech.</figcaption>
 </figure>

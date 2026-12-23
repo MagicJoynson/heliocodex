@@ -43,7 +43,7 @@ Distance is measured between centres. Standing on the ground you are about 6,400
 
 <figure class="photo">
   <img src="/img/learn/astronaut-floating-iss.jpg" alt="An astronaut floating in the middle of a space station laboratory, arms spread, surrounded by equipment." width="1100" height="728" loading="lazy" />
-  <figcaption><b>A photograph.</b> Astronaut Greg Chamitoff floating in the Destiny laboratory of the International Space Station on 13 October 2008. Credit: NASA.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> Astronaut Greg Chamitoff floating in the Destiny laboratory of the International Space Station on 13 October 2008. Credit: NASA.</figcaption>
 </figure>
 
 **Why astronauts float.** The International Space Station flies about 400 km up, where gravity is still about nine tenths as strong as on the ground. Nothing there is weightless in the sense of being beyond gravity. The station and everyone in it are in free fall: falling round the Earth, and missing it, all the time. With nothing pushing up on their feet, they feel no weight. The lesson on orbits explains the falling and missing.

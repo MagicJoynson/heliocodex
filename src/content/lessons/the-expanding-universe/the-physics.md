@@ -55,7 +55,7 @@ $$
 
 <figure class="photo">
   <img src="/img/learn/charts/a-ball-of-galaxies.svg" alt="A dashed circle filled with small galaxies, with us at the centre. One galaxy sits on the edge, a distance R from us, with an arrow pointing outwards labelled moving away, H times R. A note says only the mass inside the sphere pulls it back. The galaxies outside the circle are greyed out, with a note that matter outside has no overall pull." width="800" height="680" loading="lazy" />
-  <figcaption><b>Only the inside counts.</b> A galaxy on the edge of any sphere round us is pulled back by the matter inside the sphere, and the matter outside has no overall effect. Whether the galaxy escapes or falls back is the same question as for a ball thrown from a planet. Not to scale.</figcaption>
+  <figcaption><b data-k="diagram">A diagram.</b> <b>Only the inside counts.</b> A galaxy on the edge of any sphere round us is pulled back by the matter inside the sphere, and the matter outside has no overall effect. Whether the galaxy escapes or falls back is the same question as for a ball thrown from a planet. Not to scale. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
 **The Friedmann equation.** Divide by $R^2/2$ and use ${\dot R / R = H}$, the Hubble rate at that time:

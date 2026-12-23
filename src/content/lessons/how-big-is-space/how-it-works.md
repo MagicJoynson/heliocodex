@@ -48,7 +48,7 @@ No single ruler works for space. Each step outward is so much bigger than the la
 
 <figure class="photo">
   <img src="/img/learn/charts/distances.svg" alt="Nine bars of growing length, from the width of the Earth to the furthest light we can see. Each line is 1,000 times further than the one before." width="800" height="856" loading="lazy" />
-  <figcaption><b>A chart.</b> The nine distances in the table, all on one scale. The scale is not even: each line to the right is 1,000 times further. The light-year figures are changed to kilometres to draw them, using 9.461 million million kilometres to the light year.</figcaption>
+  <figcaption><b data-k="diagram">A diagram.</b> The nine distances in the table, all on one scale. The scale is not even: each line to the right is 1,000 times further. The light-year figures are changed to kilometres to draw them, using 9.461 million million kilometres to the light year. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
 Two things stand out.
@@ -98,5 +98,5 @@ Voyager 1 is the fastest thing to have left the Solar System, and it has been fl
 
 <figure class="photo">
   <img src="/img/learn/pale-blue-dot-voyager.jpg" alt="A dark picture crossed by faint bands of light, with one tiny pale speck in the right-hand band." width="1100" height="1088" loading="lazy" />
-  <figcaption><b>A photograph.</b> The Earth from 6 billion km away, taken by Voyager 1 on 14 February 1990. The Earth is the pale speck part of the way down the right-hand band of light. The bands are sunlight scattered inside the camera. Credit: NASA/JPL-Caltech.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> The Earth from 6 billion km away, taken by Voyager 1 on 14 February 1990. The Earth is the pale speck part of the way down the right-hand band of light. The bands are sunlight scattered inside the camera. Credit: NASA/JPL-Caltech.</figcaption>
 </figure>

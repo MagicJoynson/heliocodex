@@ -8,7 +8,7 @@ import { type Step, NONE } from '../steps';
 import { TAU, photoScene, dot, line } from '../kit';
 
 const backdrop = stars(60, 118);
-const GOLD = 'A real picture, but not a photograph: the surface of a crystal of gold, mapped by a scanning tunnelling microscope. Each small bump is one atom. The colour was chosen. By Erwin Rossen, Eindhoven University of Technology, 2006, released into the public domain.';
+const GOLD = 'A picture made from a scanning microscope’s readings: the surface of a crystal of gold. Each small bump is one atom. The colour was chosen. By Erwin Rossen, Eindhoven University of Technology, 2006, released into the public domain.';
 
 export const lens = photoScene({ src: '/img/learn/gold-atoms-stm.jpg', caption: GOLD, say: ['', ''], hero: true, cover: true, zoom: [1, 1.1], focus: [0.5, 0.5], tag: 'Microscope picture' });
 

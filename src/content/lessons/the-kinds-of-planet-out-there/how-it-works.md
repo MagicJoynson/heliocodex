@@ -34,19 +34,19 @@ Both scales are stretched so that each step is ten times the one before. Without
 
 <figure class="photo">
   <img src="/img/learn/jupiter-juno-2019.jpg" alt="Jupiter, banded in cream and brown cloud, with the Great Red Spot" width="900" height="900" loading="lazy" />
-  <figcaption><b>A photograph, with boosted colours.</b> The yardstick for a gas giant: Jupiter, from NASA's Juno spacecraft on 12 February 2019. Everything in view is cloud. Credit: NASA/JPL-Caltech/SwRI/MSSS, processed by Kevin M. Gill (CC BY).</figcaption>
+  <figcaption><b data-k="photograph">A photograph, with boosted colours.</b> The yardstick for a gas giant: Jupiter, from NASA's Juno spacecraft on 12 February 2019. Everything in view is cloud. Credit: NASA/JPL-Caltech/SwRI/MSSS, processed by Kevin M. Gill (CC BY).</figcaption>
 </figure>
 
 <figure class="photo">
   <img src="/img/learn/neptune-voyager-2.jpg" alt="Neptune, a deep blue globe with a dark spot and wisps of white cloud" width="1100" height="1098" loading="lazy" />
-  <figcaption><b>A photograph, with chosen colours.</b> The yardstick for a Neptune-like planet: Neptune itself, from Voyager 2 in August 1989. The blue is deeper than the eye would see. Credit: NASA/JPL.</figcaption>
+  <figcaption><b data-k="photograph">A photograph, with chosen colours.</b> The yardstick for a Neptune-like planet: Neptune itself, from Voyager 2 in August 1989. The blue is deeper than the eye would see. Credit: NASA/JPL.</figcaption>
 </figure>
 
 **The counts in this lesson** were made for it from the archive's table on the same day. They are not NASA's own. Of the 6,063 planets on the chart, 5,019 have a year shorter than 88 days. Counting a hot Jupiter as anything more than 8 times as wide as the Earth with a year under 10 days gives 768. Counting everything from 1.25 to 4 times the Earth's width gives 3,294, which is 54 per cent. Draw the lines somewhere else and the numbers change, but the picture does not.
 
 <figure class="photo">
   <img src="/img/learn/charts/exoplanets-on-the-chart-counts.svg" alt="A bar chart: 6,063 planets on the chart; 5,019 with a year under 88 days; 3,294 between 1.25 and 4 times the width of the Earth; 768 hot Jupiters" width="800" height="490" loading="lazy" />
-  <figcaption><b>A chart.</b> The counts in the paragraph above, drawn. The groups overlap, so they do not add up to the total.</figcaption>
+  <figcaption><b data-k="diagram">A diagram.</b> The counts in the paragraph above, drawn. The groups overlap, so they do not add up to the total. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
 **Why the chart is lopsided.** Three quarters of these planets were found by watching for a star to dim as a planet crosses in front of it, and most of the rest by the wobble a planet gives its star. Both ways favour big planets on tight orbits. A planet with a ten-year orbit has to be watched for ten years just to see it come round once. So the empty right-hand side of the chart mostly shows what has not been looked for long enough yet.
@@ -62,5 +62,5 @@ Both scales are stretched so that each step is ten times the one before. Without
 
 <figure class="photo">
   <img src="/img/learn/hl-tauri-disc-alma.jpg" alt="A glowing orange disc made of bright rings with dark gaps between them" width="900" height="900" loading="lazy" />
-  <figcaption><b>A real picture, made with radio waves.</b> Another young star with planets on the way. The disc of dust round HL Tauri, about 450 light years away, taken in 2014 by the ALMA radio telescopes in Chile. The colour was chosen. The dark gaps may be lanes swept clear by planets as they form. Credit: ALMA (ESO/NAOJ/NRAO), CC BY 4.0.</figcaption>
+  <figcaption><b data-k="measured">A picture made from radio signals.</b> Another young star with planets on the way. The disc of dust round HL Tauri, about 450 light years away, taken in 2014 by the ALMA radio telescopes in Chile. The colour was chosen. The dark gaps may be lanes swept clear by planets as they form. Credit: ALMA (ESO/NAOJ/NRAO), CC BY 4.0.</figcaption>
 </figure>

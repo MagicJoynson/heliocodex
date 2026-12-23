@@ -60,5 +60,5 @@ questions:
 
 <figure class="photo">
   <img src="/img/learn/henrietta-leavitt-1898.jpg" alt="An old black and white portrait of a woman with dark hair pinned up, wearing a dark dress with a wide lace collar." width="900" height="1195" loading="lazy" />
-  <figcaption><b>A photograph.</b> Henrietta Swan Leavitt in about 1898, aged about 30. The rule she found is still the first step in measuring the distance to other galaxies. Photographer unknown. Public domain, by way of Wikimedia Commons.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> Henrietta Swan Leavitt in about 1898, aged about 30. The rule she found is still the first step in measuring the distance to other galaxies. Photographer unknown. Public domain, by way of Wikimedia Commons.</figcaption>
 </figure>

@@ -70,5 +70,5 @@ The strengths are for particles very close together, and depend on how they are 
 
 <figure class="photo">
   <img src="/img/learn/gold-atoms-stm.jpg" alt="A golden-brown picture crossed by slanting ridges, each ridge made up of rows of small round bumps." width="500" height="480" loading="lazy" />
-  <figcaption><b>Not a photograph: a picture made by touch.</b> The surface of a crystal of gold, mapped by a scanning tunnelling microscope at Eindhoven University of Technology in 2006. Each small bump is a single atom. The colour was chosen. By Erwin Rossen, released into the public domain.</figcaption>
+  <figcaption><b data-k="measured">A picture made from a scanning microscope’s readings.</b> The surface of a crystal of gold, mapped by a scanning tunnelling microscope at Eindhoven University of Technology in 2006. Each small bump is a single atom. The colour was chosen. By Erwin Rossen, released into the public domain.</figcaption>
 </figure>

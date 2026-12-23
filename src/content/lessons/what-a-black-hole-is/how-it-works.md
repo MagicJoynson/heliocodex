@@ -38,7 +38,7 @@ A black hole is not a thing made of some special material. It is a region of spa
 
 <figure class="photo">
   <img src="/img/learn/m87-black-hole-eht.jpg" alt="A blurred orange ring, brighter along its lower edge, round a dark centre." width="1200" height="1200" loading="lazy" />
-  <figcaption><b>A photograph, not a drawing.</b> The black hole at the centre of the galaxy M87, called M87*. The picture was made from radio waves gathered in April 2017 and published on 10 April 2019. Credit: EHT Collaboration, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="measured">A picture made from radio signals.</b> The black hole at the centre of the galaxy M87, called M87*. It was made from radio waves gathered in April 2017 and published on 10 April 2019. Credit: EHT Collaboration, CC BY 4.0.</figcaption>
 </figure>
 
 **The first photograph.** The picture with the orange ring is real. It was taken by the Event Horizon Telescope, which is eight radio telescopes, from Hawaii to Spain to the South Pole, timed against atomic clocks and used together as one telescope the size of the Earth. It had to be that large. Seen from here the ring is so small that it is like measuring the length of a credit card lying on the Moon.
@@ -53,7 +53,7 @@ What it shows is M87\*, a black hole of 6.5 billion Suns, 55 million light years
 | The Sun | 6 km | Two thirds of the height of Mount Everest |
 | A star of 10 Suns | 59 km | A marathon and a half |
 | The black hole at the centre of our galaxy (4.3 million Suns) | 25 million km | 18 Suns side by side |
-| M87\*, the one in the photograph (6.5 billion Suns) | 38 billion km | Four times the width of Neptune's orbit |
+| M87\*, the one in the picture (6.5 billion Suns) | 38 billion km | Four times the width of Neptune's orbit |
 | One of the heaviest estimated, TON 618 (66 billion Suns, a rough estimate good to about a factor of two) | 390 billion km | 43 times the width of Neptune's orbit |
 
 Nothing is going to crush the Earth or the Sun like this. Nature has only a few ways of doing it.
@@ -72,14 +72,14 @@ There is a surprise hidden in these numbers. Double the mass and the width doubl
 
 <figure class="photo">
   <img src="/img/learn/sagittarius-a-star-eht.jpg" alt="A blurred orange ring with three brighter knots, round a dark centre." width="1200" height="1200" loading="lazy" />
-  <figcaption><b>A photograph.</b> Sagittarius A*, the black hole at the centre of our own galaxy, 27,000 light years away. Published on 12 May 2022. From the Earth it looks about the size of a doughnut on the Moon. Credit: EHT Collaboration, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="measured">A picture made from radio signals.</b> Sagittarius A*, the black hole at the centre of our own galaxy, 27,000 light years away. Published on 12 May 2022. From the Earth it looks about the size of a doughnut on the Moon. Credit: EHT Collaboration, CC BY 4.0.</figcaption>
 </figure>
 
-Ours was photographed too, three years after M87\*. It is about 1,500 times lighter and much nearer, so the two rings look almost the same size in the sky. It was the harder one to catch. Gas takes days or weeks to circle M87\*, but only minutes to circle Sagittarius A\*, so the picture kept changing while it was being taken.
+Ours was pictured too, three years after M87\*. It is about 1,500 times lighter and much nearer, so the two rings look almost the same size in the sky. It was the harder one to catch. Gas takes days or weeks to circle M87\*, but only minutes to circle Sagittarius A\*, so the picture kept changing while it was being taken.
 
 <figure class="photo">
   <img src="/img/learn/m87-jet-hubble.jpg" alt="A bright yellow galaxy centre with a narrow, knotted blue streak pointing away from it." width="1222" height="1276" loading="lazy" />
-  <figcaption><b>A photograph.</b> The centre of the galaxy M87, taken by the Hubble Space Telescope. The blue streak is a jet of particles thrown out from just outside the black hole at nearly the speed of light. Credit: The Hubble Heritage Team (STScI/AURA) and NASA/ESA, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> The centre of the galaxy M87, taken by the Hubble Space Telescope. The blue streak is a jet of particles thrown out from just outside the black hole at nearly the speed of light. Credit: The Hubble Heritage Team (STScI/AURA) and NASA/ESA, CC BY 4.0.</figcaption>
 </figure>
 
 A black hole this heavy changes its whole galaxy. Not everything that comes close falls in. Some of the gas is flung outwards along two narrow jets, and M87's is bright enough for Hubble to see.

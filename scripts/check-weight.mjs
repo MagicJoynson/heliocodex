@@ -1,0 +1,46 @@
+// Page-weight limits for the pages HR-042 cut down. Run after the build (`npm run build` does it).
+// Unlike check-budget.mjs, which warns, this FAILS the build, so the weight cannot creep back.
+// It cannot open a browser, so it adds up the files: for home and Deep sky, every picture a phone 390 px wide at
+// three pixels to one would choose by the end of the page; for the Earth page, the globe pictures a computer
+// fetches before the visitor scrolls. Limits are about a tenth above what they weighed when they were set.
+import { readFileSync, statSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
+const KB = 1024, PHONE = 390, DENSITY = 3;
+const size = (url) => statSync(join(root, url.split('?')[0])).size;
+
+// the width a `sizes` list comes to on the phone above, in CSS pixels
+function slot(sizes) {
+  for (const part of sizes.split(',').map((s) => s.trim())) {
+    const m = /^(?:\(max-width:\s*(\d+)px\)\s+)?([\d.]+)(px|vw)$/.exec(part);
+    if (m && (!m[1] || PHONE <= Number(m[1]))) return m[3] === 'vw' ? (PHONE * Number(m[2])) / 100 : Number(m[2]);
+  }
+  return PHONE;
+}
+function pictures(page) {
+  const urls = new Set();
+  for (const [tag] of readFileSync(join(root, page), 'utf8').replace(/<script\b[\s\S]*?<\/script>/g, '').matchAll(/<img\b[^>]*>/g)) {
+    const src = /\ssrc="(\/[^"]+)"/.exec(tag)?.[1];
+    if (!src) continue;
+    const set = /\ssrcset="([^"]+)"/.exec(tag)?.[1];
+    if (!set) { urls.add(src); continue; }
+    const choices = set.split(',').map((c) => c.trim().split(/\s+/)).map(([u, w]) => [u, parseInt(w, 10)]).sort((a, b) => a[1] - b[1]);
+    const need = slot(/\ssizes="([^"]+)"/.exec(tag)?.[1] ?? '100vw') * DENSITY;
+    urls.add((choices.find((c) => c[1] >= need) ?? choices.at(-1))[0]);
+  }
+  return [...urls].reduce((sum, u) => sum + size(u), 0);
+}
+
+const checks = [
+  ['Home, pictures on a phone', pictures('index.html'), 2350],
+  ['Deep sky, pictures on a phone', pictures('deep-sky.html'), 3350],
+  ['Earth, globe pictures before scrolling on a computer', ['4k_earth_day', '2k_earth_clouds', '4k_earth_night', '4k_earth_water'].reduce((s, f) => s + size(`/textures/${f}.webp`), 0), 1600],
+];
+let over = 0;
+for (const [what, bytes, limit] of checks) {
+  const line = `${what}: ${Math.round(bytes / KB)} KB, limit ${limit} KB`;
+  if (bytes > limit * KB) { over++; console.error(`TOO HEAVY. ${line}`); } else console.log(`Page weight. ${line}`);
+}
+if (over) process.exit(1);

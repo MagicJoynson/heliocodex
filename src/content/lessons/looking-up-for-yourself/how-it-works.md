@@ -36,7 +36,7 @@ questions:
 
 <figure class="photo">
   <img src="/img/learn/earth-at-night-black-marble.jpg" alt="The night side of the Earth from space, showing Europe, Africa and the Middle East. Europe and the Nile are thick with points and threads of yellow light. The Sahara is dark." width="1100" height="1100" loading="lazy" />
-  <figcaption><b>A picture made from satellite measurements.</b> Europe, Africa and the Middle East at night, built from readings taken by the Suomi NPP satellite in April and October 2012 and laid over a daytime map of the Earth. Every point of light is a town or city shining upwards. Credit: NASA Earth Observatory/NOAA NGDC.</figcaption>
+  <figcaption><b data-k="measured">A picture made from satellite readings.</b> Europe, Africa and the Middle East at night, built from readings taken by the Suomi NPP satellite in April and October 2012 and laid over a daytime map of the Earth. Every point of light is a town or city shining upwards. Credit: NASA Earth Observatory/NOAA NGDC.</figcaption>
 </figure>
 
 **How dark is dark.** Astronomers rate a sky on a scale of nine steps, named after John Bortle. Class 1 is as dark as the Earth gets. Class 9 is the middle of a great city, where only the Moon, the planets and a few of the brightest stars get through. Most people find class 3 or 4 dark enough for a very good night.
@@ -47,7 +47,7 @@ There is a trick that goes with this. The night cells are thickest away from the
 
 <figure class="photo">
   <img src="/img/learn/milky-way-panorama-eso.jpg" alt="A wide strip of sky with a bright, dusty band of stars running straight across the middle, thickest and brightest at the centre, with two small fuzzy patches below it." width="1100" height="550" loading="lazy" />
-  <figcaption><b>A photograph.</b> The whole sky, north and south, pieced together over several months so that the Milky Way runs across the middle. The two small patches below it are the Magellanic Clouds. Credit: ESO/S. Brunier, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> The whole sky, north and south, pieced together over several months so that the Milky Way runs across the middle. The two small patches below it are the Magellanic Clouds. Credit: ESO/S. Brunier, CC BY 4.0.</figcaption>
 </figure>
 
 **What you can see with no equipment.**

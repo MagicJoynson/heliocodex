@@ -63,7 +63,7 @@ New Horizons could send its pictures home only slowly from so far away. The last
 
 **Landing on Mars.** Perseverance weighs 1,025 kg. It met the air of Mars behind a heat shield, opened a parachute 21 metres wide, and then let go of that too. For the last stretch it hung beneath a frame held up by rocket engines, which lowered it to the ground on ropes and then flew off to crash at a safe distance. On the way down it compared what its cameras saw with a map it carried, and steered clear of danger. It landed within about five metres of where it was aimed. It carries 19 cameras, and several of them filmed the landing.
 
-<figure class="video" data-yt="4czjS9h4Fpg" data-title="Perseverance rover’s descent and touchdown on Mars"><figcaption><b>A real film, from the cameras on the spacecraft.</b> The last minutes of the landing on 18 February 2021: the parachute opening, the heat shield falling away, the ground coming up, and the rover being lowered on its ropes through the dust blown up by the engines. Nothing like it had been filmed before on another planet. Credit: NASA/JPL-Caltech.</figcaption></figure>
+<figure class="video" data-yt="4czjS9h4Fpg" data-title="Perseverance rover’s descent and touchdown on Mars"><figcaption><b data-k="photograph">A photograph: a real film, from the cameras on the spacecraft.</b> The last minutes of the landing on 18 February 2021: the parachute opening, the heat shield falling away, the ground coming up, and the rover being lowered on its ropes through the dust blown up by the engines. Nothing like it had been filmed before on another planet. Credit: NASA/JPL-Caltech.</figcaption></figure>
 
 **What the rovers have done.** Curiosity weighs 899 kg and is about three metres long. By 26 August 2026 it had climbed a full kilometre up the mountain in the middle of its crater. Perseverance had driven 45.25 km by 30 October 2026. It also carried a small helicopter, Ingenuity, which on 19 April 2021 made the first powered flight on another planet. It was meant to fly five times. It flew 72 times before a broken blade grounded it in January 2024.
 
@@ -75,5 +75,5 @@ New Horizons could send its pictures home only slowly from so far away. The last
 
 <figure class="photo">
   <img src="/img/learn/curiosity-selfie-vera-rubin-ridge.jpg" alt="A six-wheeled rover with a tall camera mast stands on a slope of broken reddish rock under a dusty pink sky, with a mountain rising behind it." width="1100" height="785" loading="lazy" />
-  <figcaption><b>A photograph, stitched together from many.</b> Curiosity on Mars in January 2018. The camera is on the end of the rover's arm, and the arm was left out when the pictures were joined. The mountain behind the mast is the one it is climbing. Credit: NASA/JPL-Caltech/MSSS.</figcaption>
+  <figcaption><b data-k="photograph">A photograph, stitched together from many.</b> Curiosity on Mars in January 2018. The camera is on the end of the rover's arm, and the arm was left out when the pictures were joined. The mountain behind the mast is the one it is climbing. Credit: NASA/JPL-Caltech/MSSS.</figcaption>
 </figure>

@@ -80,7 +80,7 @@ p { margin: 0 0 1em; max-width: 33em; } /* 33em, not 66ch: the same width in Spe
   backdrop-filter: blur(6px);
   border-bottom: 1px solid var(--line);
 }
-.wordmark { display: block; line-height: 0; text-decoration: none; }
+.wordmark { display: flex; align-items: center; min-height: 24px; line-height: 0; text-decoration: none; }
 .wordmark img { display: block; height: 28px; width: auto; }
 .site-menu .menu-h { font: 400 .9375rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-faint); margin: 14px 18px 4px; }
 .site-menu-btn { display: none; font: 400 .9375rem/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px; cursor: pointer; }

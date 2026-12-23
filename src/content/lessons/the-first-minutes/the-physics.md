@@ -59,7 +59,7 @@ With ${n/p = 1/7}$ this is ${\tfrac{2}{7} \div \tfrac{8}{7} = 0.25}$. The measur
 
 <figure class="photo">
   <img src="/img/learn/charts/counting-the-helium.svg" alt="Sixteen small balls, fourteen gold protons and two blue neutrons, become one helium nucleus of two protons and two neutrons, and twelve single gold protons, which are hydrogen." width="800" height="600" loading="lazy" />
-  <figcaption><b>Counting the helium.</b> Take 16 particles with one neutron for every seven protons: 2 neutrons and 14 protons. Each helium nucleus needs two of each, so the two neutrons make one helium and use up two protons. That leaves 12 protons as hydrogen. A neutron and a proton weigh almost the same, so helium has 4 of the 16 shares of the mass: 25 per cent.</figcaption>
+  <figcaption><b data-k="diagram">A diagram.</b> <b>Counting the helium.</b> Take 16 particles with one neutron for every seven protons: 2 neutrons and 14 protons. Each helium nucleus needs two of each, so the two neutrons make one helium and use up two protons. That leaves 12 protons as hydrogen. A neutron and a proton weigh almost the same, so helium has 4 of the 16 shares of the mass: 25 per cent. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
 The answer hardly depends on how fast the nuclear reactions go. It depends on the mass difference $Q$, the neutron's lifetime and the rate of expansion, which is why the helium fraction is such a clean test.

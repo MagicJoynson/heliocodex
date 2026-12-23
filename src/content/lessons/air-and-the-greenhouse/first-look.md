@@ -34,7 +34,7 @@ Venus is hot enough to melt lead. Mars is colder than Antarctica. The Earth is i
 
 <figure class="photo">
   <img src="/img/learn/venus-mariner-10.jpg" alt="A smooth cream-white globe with faint tan swirls of cloud, on black." width="1100" height="1100" loading="lazy" />
-  <figcaption><b>A photograph, with chosen colours.</b> Venus, by NASA's Mariner 10 spacecraft in February 1974. The colour was built from pictures taken through orange and ultraviolet filters. All you can see is the top of the cloud. The ground is hidden under air that presses about ninety times as hard as ours. Credit: NASA/JPL-Caltech.</figcaption>
+  <figcaption><b data-k="photograph">A photograph, with chosen colours.</b> Venus, by NASA's Mariner 10 spacecraft in February 1974. The colour was built from pictures taken through orange and ultraviolet filters. All you can see is the top of the cloud. The ground is hidden under air that presses about ninety times as hard as ours. Credit: NASA/JPL-Caltech.</figcaption>
 </figure>
 
 Distance from the Sun is part of the reason, but only part. The bigger reason is air.
@@ -43,14 +43,14 @@ Some gases in the air work like a blanket. They let sunshine in and stop some of
 
 <figure class="photo">
   <img src="/img/learn/earth-thin-air-sunrise-iss.jpg" alt="The curve of the Earth in darkness with the Sun just rising over it, and a thin bright blue line along the edge." width="1100" height="642" loading="lazy" />
-  <figcaption><b>A photograph.</b> All the air there is. The Sun rises behind the Earth, seen from the International Space Station over Indonesia on 21 April 2019, and the atmosphere shows as the thin blue line. Credit: NASA.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> All the air there is. The Sun rises behind the Earth, seen from the International Space Station over Indonesia on 21 April 2019, and the atmosphere shows as the thin blue line. Credit: NASA.</figcaption>
 </figure>
 
 Venus has a blanket that is far too thick. Mars has almost none. The Earth's is just thick enough to keep the oceans from freezing.
 
 <figure class="photo">
   <img src="/img/learn/charts/three-planets-temperature.svg" alt="A temperature scale from cold blue to hot red with Mars at minus 59 degrees, Earth at 15 and Venus at 464, beyond the mark where lead melts." width="800" height="430" loading="lazy" />
-  <figcaption><b>A chart.</b> The average temperature at the ground on each planet, in degrees Celsius. Figures from NASA.</figcaption>
+  <figcaption><b data-k="diagram">A diagram.</b> The average temperature at the ground on each planet, in degrees Celsius. Figures from NASA. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
 **What if there were no air at all?** The Moon shows the answer. It is the same distance from the Sun as we are, but it has no air. In full sunshine its ground reaches about 127 °C, hotter than boiling water. In the dark it falls to about −173 °C. Air does two jobs for the Earth: it keeps in some warmth, and it spreads the warmth round, so that night is only a little colder than day.

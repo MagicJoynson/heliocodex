@@ -70,7 +70,7 @@ All three agree to within a quarter of a day. That is the saros, 6,585.32 days, 
 
 <figure class="photo">
   <img src="/img/learn/charts/sun-and-moon-sizes-2026.svg" alt="A graph of size in the sky, in degrees, through the months of 2026. The Sun's line is a gentle curve, largest in January and smallest in July. The Moon's line swings up and down every month, sometimes above the Sun's line and sometimes below it. A dashed vertical line marks 12 August, when the Moon's line is above the Sun's." width="800" height="660" loading="lazy" />
-  <figcaption><b>Who covers whom, through 2026.</b> The size of the Sun and the Moon in the sky, seen from the Earth's centre, from JPL's positions every six hours. When a new Moon falls in an eclipse season with the Moon above the Sun's line, the eclipse can be total. On 12 August, the dashed line, it was.</figcaption>
+  <figcaption><b data-k="diagram">A diagram.</b> <b>Who covers whom, through 2026.</b> The size of the Sun and the Moon in the sky, seen from the Earth's centre, from JPL's positions every six hours. When a new Moon falls in an eclipse season with the Moon above the Sun's line, the eclipse can be total. On 12 August, the dashed line, it was. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
 **A prediction tested: 12 August 2026.** The track of totality crossed Greenland, Iceland and northern Spain, and ended at sunset over the Balearic Islands. Take one spot on Menorca, the Bronze Age site of Talatí de Dalt, at latitude 39.893° north and longitude 4.215° east.

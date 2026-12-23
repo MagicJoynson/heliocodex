@@ -32,7 +32,7 @@ Anything dropped near the ground falls about 5 metres in its first second. And t
 
 <figure class="photo">
   <img src="/img/learn/iss-over-earth.jpg" alt="The International Space Station, with its long solar panels, above the blue and white Earth." width="1100" height="728" loading="lazy" />
-  <figcaption><b>A photograph.</b> The International Space Station over the Earth, taken from the Space Shuttle Atlantis on 23 May 2010. Credit: NASA.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> The International Space Station over the Earth, taken from the Space Shuttle Atlantis on 23 May 2010. Credit: NASA.</figcaption>
 </figure>
 
 **Real orbits.** The International Space Station flies about 400 km up, at 7.7 km/s, and goes round the Earth in 93 minutes. Higher orbits are slower, because gravity is weaker further out and less sideways speed is needed to keep missing. A satellite 35,786 km up moves at 3.1 km/s and takes one whole turn of the Earth to go round, so it hangs over one spot on the equator. That is where television and weather satellites sit. The Moon, 384,400 km away, moves at just 1 km/s and takes 27.3 days.

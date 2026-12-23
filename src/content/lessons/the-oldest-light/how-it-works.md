@@ -78,5 +78,5 @@ It is still everywhere. Every cubic centimetre of space, including the room you 
 
 <figure class="photo">
   <img src="/img/learn/holmdel-horn-antenna-1962.jpg" alt="A black and white photograph of a huge horn-shaped metal antenna on a turning frame, with a small cabin at its narrow end and two people standing on a platform beneath it." width="1100" height="865" loading="lazy" />
-  <figcaption><b>A photograph.</b> The horn antenna at Bell Telephone Laboratories in Holmdel, New Jersey, in June 1962. It was built in 1959 for work on communication satellites. Credit: NASA.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> The horn antenna at Bell Telephone Laboratories in Holmdel, New Jersey, in June 1962. It was built in 1959 for work on communication satellites. Credit: NASA.</figcaption>
 </figure>

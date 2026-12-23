@@ -22,14 +22,14 @@ Most stars look the same night after night. Some do not. They grow brighter, fad
 
 <figure class="photo">
   <img src="/img/learn/rs-puppis-hubble.jpg" alt="A bright star with spikes of light, wrapped in rings and shells of glowing dust" width="1100" height="1080" loading="lazy" />
-  <figcaption><b>A photograph.</b> RS Puppis, a pulsing star about 6,500 light years away, by the Hubble Space Telescope. It brightens and fades by almost five times every 40 days or so, and each brightening lights up the dust round it shell by shell. Credit: NASA, ESA and the Hubble Heritage Team (STScI/AURA)-Hubble/Europe Collaboration. Acknowledgment: H. Bond (STScI and Penn State University), CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> RS Puppis, a pulsing star about 6,500 light years away, by the Hubble Space Telescope. It brightens and fades by almost five times every 40 days or so, and each brightening lights up the dust round it shell by shell. Credit: NASA, ESA and the Hubble Heritage Team (STScI/AURA)-Hubble/Europe Collaboration. Acknowledgment: H. Bond (STScI and Penn State University), CC BY 4.0.</figcaption>
 </figure>
 
 One kind is especially useful. A Cepheid is a giant star that swells and shrinks on a steady beat, getting brighter and dimmer as it does. Some take a few days over each beat and some take weeks. The slower the beat, the brighter the star really is.
 
 <figure class="photo">
   <img src="/img/learn/henrietta-leavitt-1898.jpg" alt="A black and white portrait of a young woman in a high-collared dress" width="900" height="1195" loading="lazy" />
-  <figcaption><b>A photograph.</b> Henrietta Swan Leavitt in about 1898. She found the rule that the slower a Cepheid beats, the brighter it really is. Photographer unknown. Public domain, by way of Wikimedia Commons.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> Henrietta Swan Leavitt in about 1898. She found the rule that the slower a Cepheid beats, the brighter it really is. Photographer unknown. Public domain, by way of Wikimedia Commons.</figcaption>
 </figure>
 
 That is a great help, because a light in the dark does not tell you how far away it is. A dim light could be a torch nearby or a lighthouse far off. But if you know how bright it really is, you can work out its distance from how faint it looks. Time a Cepheid's beat and you know how bright it really is.
@@ -39,7 +39,7 @@ In 1923 the astronomer Edwin Hubble found a Cepheid in a hazy patch of sky calle
 
 <figure class="photo">
   <img src="/img/learn/cepheid-v1-andromeda-hubble.jpg" alt="Four pictures of the same crowded star field on four dates; the star at the centre is faint in the first two and bright in the last two" width="1280" height="1280" loading="lazy" />
-  <figcaption><b>Four photographs.</b> The very star Edwin Hubble found, photographed by the Hubble Space Telescope on four dates from December 2010 to January 2011. It is the star in the middle of each square. It is faint in the top two and bright in the bottom two, and it goes through the whole beat every 31.4 days. The labels are part of the published picture. Credit: NASA, ESA and the Hubble Heritage Team (STScI/AURA), CC BY 4.0.</figcaption>
+  <figcaption><b data-k="composite">A composite of four photographs.</b> The very star Edwin Hubble found, photographed by the Hubble Space Telescope on four dates from December 2010 to January 2011. It is the star in the middle of each square. It is faint in the top two and bright in the bottom two, and it goes through the whole beat every 31.4 days. The labels are part of the published picture. Credit: NASA, ESA and the Hubble Heritage Team (STScI/AURA), CC BY 4.0.</figcaption>
 </figure>
 
 The rule has a catch. Henrietta Leavitt noticed it in 1908 by studying Cepheids in the Magellanic Clouds, and it tells you how bright one Cepheid is compared with another. To turn that into a distance in light years, you have to measure the distance to at least some Cepheids by a direct method, and then the rule can carry that scale outwards. NASA's pages on distance add two further complications. The link between the beat and the brightness depends a little on what the star is made of, and dust between the stars dims the light on its way to us, which has to be allowed for. Even so, they call Cepheids an excellent way to measure distances, because they are so regular and so bright that they can be picked out in other galaxies.

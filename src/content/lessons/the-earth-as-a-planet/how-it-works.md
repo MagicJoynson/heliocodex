@@ -35,7 +35,7 @@ questions:
 
 <figure class="photo">
   <img src="/img/learn/earth-thin-air-sunrise-iss.jpg" alt="The curved edge of the Earth at sunrise, with the air showing as a thin blue line against black space" width="1100" height="642" loading="lazy" />
-  <figcaption><b>A photograph.</b> All the air there is. The Sun rises behind the Earth, seen from the International Space Station over Indonesia on 21 April 2019, and the atmosphere shows as the thin blue line. Credit: NASA.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> All the air there is. The Sun rises behind the Earth, seen from the International Space Station over Indonesia on 21 April 2019, and the atmosphere shows as the thin blue line. Credit: NASA.</figcaption>
 </figure>
 
 **Inside the Earth.** Nobody has seen any of this. It is worked out from the outside, above all from the way the waves from earthquakes travel through the planet.
@@ -49,7 +49,7 @@ questions:
 
 <figure class="photo">
   <img src="/img/learn/charts/earth-layers-thickness.svg" alt="A bar chart of the thickness of the layers of the Earth: crust about 30 km, mantle about 2,900 km, liquid outer core about 2,300 km, solid inner core 1,221 km" width="800" height="490" loading="lazy" />
-  <figcaption><b>A chart.</b> The layers in the table, drawn to one scale. The crust, which holds every mountain, sea floor and mine, is the short white mark at the top.</figcaption>
+  <figcaption><b data-k="diagram">A diagram.</b> The layers in the table, drawn to one scale. The crust, which holds every mountain, sea floor and mine, is the short white mark at the top. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
 The Earth sorted itself into these layers when it was young and molten. The heavy metals sank to the middle and the lighter rock floated to the top.
@@ -65,5 +65,5 @@ The Earth sorted itself into these layers when it was young and molten. The heav
 
 <figure class="photo">
   <img src="/img/learn/earthrise-apollo-8.jpg" alt="The blue and white Earth, half lit, above the grey horizon of the Moon" width="1100" height="1100" loading="lazy" />
-  <figcaption><b>A photograph.</b> The Earth rising over the edge of the Moon, taken from Apollo 8 on 24 December 1968. Credit: NASA.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> The Earth rising over the edge of the Moon, taken from Apollo 8 on 24 December 1968. Credit: NASA.</figcaption>
 </figure>

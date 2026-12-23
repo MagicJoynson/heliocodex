@@ -39,7 +39,7 @@ questions:
 
 <figure class="photo">
   <img src="/img/learn/charts/impact-gaps.svg" alt="Five bars showing how many years pass between hits by objects of five sizes. A 10 metre object arrives about every 10 years, 50 metres every 1,000 years, 140 metres every 20,000 years, 1 kilometre every 700,000 years and 10 kilometres every 100 million years, the longest bar." width="800" height="520" loading="lazy" />
-  <figcaption><b>A chart.</b> The wait between hits, for each size in the table. The scale is not even: each line to the right is ten times longer, so each step up in size is a far longer wait than the bars first suggest.</figcaption>
+  <figcaption><b data-k="diagram">A diagram.</b> The wait between hits, for each size in the table. The scale is not even: each line to the right is ten times longer, so each step up in size is a far longer wait than the bars first suggest. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
 **Four that we know about.**
@@ -57,14 +57,14 @@ questions:
 
 <figure class="photo">
   <img src="/img/learn/dimorphos-dart-2-seconds.jpg" alt="A grey surface completely covered in sharp-edged boulders and rubble, lit from one side, filling the whole picture." width="1100" height="1100" loading="lazy" />
-  <figcaption><b>A photograph.</b> The last complete picture DART sent, two seconds before it hit, from about 12 km away. The patch of ground shown is 31 metres across. The asteroid is a loose heap of boulders. Credit: NASA/Johns Hopkins APL.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> The last complete picture DART sent, two seconds before it hit, from about 12 km away. The patch of ground shown is 31 metres across. The asteroid is a loose heap of boulders. Credit: NASA/Johns Hopkins APL.</figcaption>
 </figure>
 
 **What DART did.** DART weighed about half a tonne and hit at roughly 22,500 km an hour. NASA had said in advance that changing the orbit by 73 seconds would count as success. The change was 32 minutes, give or take 2, which is more than 25 times as much. A good part of the push came from the rubble that was blasted off the far side, which acted like the exhaust of a rocket.
 
 <figure class="photo">
   <img src="/img/learn/dimorphos-tail-hubble.jpg" alt="A bright blue point of light with a long straight blue tail running to the upper right, and a scatter of faint blue dots round it." width="1100" height="977" loading="lazy" />
-  <figcaption><b>A photograph.</b> Dimorphos on 19 December 2022, nearly four months after the crash, by the Hubble Space Telescope. The tail is dust knocked off by DART. The faint dots round the asteroid are 37 boulders, from 1 to 7 metres across, drifting away at less than 1 km an hour. The blue is the colour chosen for the picture. Credit: NASA, ESA, D. Jewitt (UCLA), CC BY 4.0; image processing by Alyssa Pagan (STScI).</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> Dimorphos on 19 December 2022, nearly four months after the crash, by the Hubble Space Telescope. The tail is dust knocked off by DART. The faint dots round the asteroid are 37 boulders, from 1 to 7 metres across, drifting away at less than 1 km an hour. The blue is the colour chosen for the picture. Credit: NASA, ESA, D. Jewitt (UCLA), CC BY 4.0; image processing by Alyssa Pagan (STScI).</figcaption>
 </figure>
 
 **What comes next.** The European Space Agency's Hera spacecraft was launched on 7 October 2024 to go and look at the result. It had reached the two asteroids by 11 November 2026, to measure the mass of Dimorphos and see what DART did to it.

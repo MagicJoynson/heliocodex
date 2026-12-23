@@ -106,7 +106,7 @@ const sizesScene: Scene = {
 // ---- 5. a real star's face
 const antares = photoScene({
   src: '/img/learn/antares-surface-vlti.jpg',
-  caption: 'A real picture of the face of another star: the red supergiant Antares, 550 light years away, built up from four telescopes working as one at the European Southern Observatory in 2017. When it was made it was the most detailed picture of any star but the Sun. Credit: ESO/K. Ohnaka, CC BY 4.0.',
+  caption: 'A picture made from several telescopes’ light: the face of the red supergiant Antares, 550 light years away, made at the European Southern Observatory in 2017. When it was made it was the most detailed picture of any star but the Sun. Credit: ESO/K. Ohnaka, CC BY 4.0.',
   say: ['Next to Antares, the Sun is a speck', 'Next to most of its neighbours, the Sun is the bright one'],
   zoom: [0.92, 1.02],
 });

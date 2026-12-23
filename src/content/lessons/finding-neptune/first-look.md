@@ -27,7 +27,7 @@ Most planets were found by looking. Neptune was found by doing sums. Two mathema
 
 <figure class="photo">
   <img src="/img/learn/neptune-voyager-2.jpg" alt="Neptune, a deep blue globe with a dark spot and wisps of white cloud" width="1100" height="1098" loading="lazy" />
-  <figcaption><b>A photograph, with chosen colours.</b> Neptune from Voyager 2 in August 1989, the only spacecraft to have visited it. The blue is deeper than the eye would see. Credit: NASA/JPL.</figcaption>
+  <figcaption><b data-k="photograph">A photograph, with chosen colours.</b> Neptune from Voyager 2 in August 1989, the only spacecraft to have visited it. The blue is deeper than the eye would see. Credit: NASA/JPL.</figcaption>
 </figure>
 
 **A planet that would not behave.** In 1781 William Herschel found Uranus, the first planet discovered since ancient times. Astronomers then did what they always did: they worked out its orbit from Newton's law of gravity, allowing for the pulls of Jupiter and Saturn, and printed tables saying where it would be each night for years ahead.
@@ -38,14 +38,14 @@ Uranus did not follow the tables. At first it ran a little ahead of where it sho
 
 <figure class="photo">
   <img src="/img/learn/charts/neptune-pulls-uranus.svg" alt="A drawing of two circular orbits round the Sun. Before 1822 Neptune is ahead of Uranus and an arrow shows it pulling Uranus forward; after 1822 Neptune is behind and the arrow pulls Uranus back." width="800" height="520" loading="lazy" />
-  <figcaption><b>A drawing.</b> Uranus, on the inner orbit, goes round faster than Neptune and overtook it in about 1822. Before that, Neptune was ahead and its pull hurried Uranus along. Afterwards it was behind and held Uranus back. The orbits are to scale; the planets and arrows are not.</figcaption>
+  <figcaption><b data-k="diagram">A diagram.</b> Uranus, on the inner orbit, goes round faster than Neptune and overtook it in about 1822. Before that, Neptune was ahead and its pull hurried Uranus along. Afterwards it was behind and held Uranus back. The orbits are to scale; the planets and arrows are not. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
 **The sums.** In England a young Cambridge mathematician, John Couch Adams, began the calculation in 1843. In France Urbain Le Verrier, working on his own, began it in 1845. It was a hard problem: they had to work backwards from the errors to a planet whose mass, distance and position were all unknown.
 
 <figure class="photo print">
   <img src="/img/learn/le-verrier-lithograph.jpg" alt="A lithograph portrait of a man with wavy fair hair, in a dark coat and waistcoat with a patterned bow tie." width="669" height="851" loading="lazy" />
-  <figcaption><b>A printed portrait.</b> Urbain Le Verrier, in a lithograph printed in Paris in the 19th century. Public domain, by way of Wikimedia Commons.</figcaption>
+  <figcaption><b data-k="diagram">A printed portrait.</b> Urbain Le Verrier, in a lithograph printed in Paris in the 19th century. Public domain, by way of Wikimedia Commons.</figcaption>
 </figure>
 
 Adams told the observatory at Cambridge, which was slow to search. Le Verrier published his answer in 1846 and wrote to Johann Galle at the Berlin Observatory, telling him where to look.

@@ -30,7 +30,7 @@ Astronomers still talk about the sky as the ancients saw it: a great hollow ball
 
 <figure class="photo">
   <img src="/img/learn/star-trails-paranal-eso.jpg" alt="The night sky over a low glass dome in the desert. Every star is drawn out into a short curved streak, and the streaks make rings round one point in the sky." width="1100" height="733" loading="lazy" />
-  <figcaption><b>A photograph.</b> The sky over ESO's Paranal Observatory in Chile, with the camera's shutter held open for 30 minutes. The point the streaks circle is the south pole of the sky. The two smudges, at the left and the top, are the Magellanic Clouds, small galaxies next door to ours. Credit: ESO/F. Char, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> The sky over ESO's Paranal Observatory in Chile, with the camera's shutter held open for 30 minutes. The point the streaks circle is the south pole of the sky. The two smudges, at the left and the top, are the Magellanic Clouds, small galaxies next door to ours. Credit: ESO/F. Char, CC BY 4.0.</figcaption>
 </figure>
 
 **Reading the photograph.** In half an hour the Earth makes one forty-eighth of a turn, which is seven and a half degrees (worked out here: 360 degrees divided by 48). So every streak in the picture is a seven and a half degree piece of a circle. The ones near the pole are short because their circles are small. The ones far from it are long.

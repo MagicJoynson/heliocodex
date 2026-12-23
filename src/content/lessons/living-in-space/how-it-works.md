@@ -57,5 +57,5 @@ Five space agencies from 15 countries built it and run it together.
 
 <figure class="photo">
   <img src="/img/learn/iss-cupola-saint-jacques-2019.jpg" alt="A man in a dark top floats among windows set in a ring, holding a camera with a long lens. Through the windows are blue sea and white cloud." width="1100" height="733" loading="lazy" />
-  <figcaption><b>A photograph.</b> David Saint-Jacques of the Canadian Space Agency in the seven-windowed cupola of the International Space Station on 15 January 2019, photographing the Earth below. Credit: NASA.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> David Saint-Jacques of the Canadian Space Agency in the seven-windowed cupola of the International Space Station on 15 January 2019, photographing the Earth below. Credit: NASA.</figcaption>
 </figure>

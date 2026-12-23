@@ -45,7 +45,7 @@ The squeeze makes the centre hot and dense. In the Sun's core it is nearly 16 mi
 
 <figure class="photo">
   <img src="/img/learn/charts/star-lifetimes.svg" alt="Three bars on a scale where each line is ten times longer. A star of 0.1 Suns has the longest bar, running off the right-hand edge. The Sun's bar is shorter, at 10 billion years, and a star of 10 Suns has the shortest, at 30 million years." width="800" height="352" loading="lazy" />
-  <figcaption><b>A chart.</b> How long stars of three sizes spend burning hydrogen, from the last column of the table. The scale is not even: each line to the right is ten times longer. The red dwarf's bar runs on past the edge because the table says only "trillions of years".</figcaption>
+  <figcaption><b data-k="diagram">A diagram.</b> How long stars of three sizes spend burning hydrogen, from the last column of the table. The scale is not even: each line to the right is ten times longer. The red dwarf's bar runs on past the edge because the table says only "trillions of years". <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
 The last column is the surprise. A heavy star has more fuel, but it burns it far faster, so it dies young. A red dwarf sips its fuel so slowly that none has ever yet run out: the universe, at 13.8 billion years, is not old enough. The figures for red dwarfs come from computer models of stars, because nobody can watch one grow old.
@@ -70,7 +70,7 @@ The last column is the surprise. A heavy star has more fuel, but it burns it far
 
 <figure class="photo">
   <img src="/img/learn/omega-centauri-hubble.jpg" alt="A field packed with thousands of stars: many yellow-white, some bright blue, some orange and red." width="1100" height="562" loading="lazy" />
-  <figcaption><b>A photograph.</b> About 100,000 stars in the heart of the cluster Omega Centauri, by the Hubble Space Telescope in 2009. The colours are real. The red and orange stars are giants near the end of their lives, the blue ones are hot, and the many yellow-white ones are stars like the Sun. Credit: NASA, ESA and the Hubble SM4 ERO Team, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> About 100,000 stars in the heart of the cluster Omega Centauri, by the Hubble Space Telescope in 2009. The colours are real. The red and orange stars are giants near the end of their lives, the blue ones are hot, and the many yellow-white ones are stars like the Sun. Credit: NASA, ESA and the Hubble SM4 ERO Team, CC BY 4.0.</figcaption>
 </figure>
 
 **What is common.** Small stars are common and large ones are rare. About three in every four stars near the Sun are red dwarfs, and not one of them can be seen without a telescope. The bright stars that make up the constellations are the unusual ones: they are either close or very powerful.

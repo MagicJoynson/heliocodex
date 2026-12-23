@@ -88,7 +88,7 @@ const kuiperMarks = [{ t: 'Plutinos', au: res(NEP, 2, 3), hi: 0 }, { t: 'Twotino
       <u class="ov-sun" />
     </div>
     <div class="ov-ticks" aria-hidden="true">{ovTicks.map((t) => <i class:list={[{ odd: [0.5, 2, 20, 200].includes(t) }]} style={`--x:${lx(t)}`}><b>{t.toLocaleString('en-GB')}</b></i>)}<em>au</em></div>
-    <figcaption>Distance from the Sun on one scale where each step is a multiple: 1 to 10 au takes as much room as 10 to 100. One au is the Earth’s distance from the Sun. The small dots are the eight planets.</figcaption>
+    <figcaption><b data-k="diagram">A diagram.</b> Distance from the Sun on one scale where each step is a multiple: 1 to 10 au takes as much room as 10 to 100. One au is the Earth’s distance from the Sun. The small dots are the eight planets.<span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
     <ol class="ov-nav">
       {ZONES.map((z) => (
         <li><a href={`#${z.id}`}><span class="n">{z.name}</span><span class="r">{z.id === 'far' ? 'beyond 100 au' : `${z.from} to ${z.to} au`}</span></a></li>

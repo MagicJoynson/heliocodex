@@ -1,3 +1,4 @@
+import { figcap } from '../figcap';
 import { sheet, head, type Cell } from '../record';
 import { SUN_WIDTH_KM, SUN_RADIUS_KM } from '../sun';
 import SIZES from '../../data/star-sizes.json';
@@ -267,7 +268,7 @@ export function starPage(star: PageStar): { html: string; title: string; descrip
     const ratio = suns >= 1.05 ? `about ${sizeWord(suns)} times as wide as the Sun` : suns > 0.95 ? 'about the same width as the Sun' : `about ${Math.round(suns * 100)} per cent as wide as the Sun`;
     const draw = (x: number, y: number, r: number, fill: string, halo: boolean) => (halo ? `<circle class="sf-halo" cx="${x}" cy="${y}" r="${r + 14}" fill="none" stroke="rgb(${rgb})" stroke-opacity=".3"/><circle class="sf-halo two" cx="${x}" cy="${y}" r="${r + 32}" fill="none" stroke="rgb(${rgb})" stroke-opacity=".16"/>` : '') + `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="#07080d" stroke-width="3"/>`;
     const order = bigIsStar ? [draw(px, py, rStar, `rgb(${rgb})`, true), draw(ux, uy, rSun, 'rgb(255,236,214)', false)] : [draw(ux, uy, rSun, 'rgb(255,236,214)', false), draw(px, py, rStar, `rgb(${rgb})`, true)];
-    return `<figure class="rec-pic star-face size-face"><svg viewBox="0 0 400 360" role="img" aria-label="${n} drawn beside the Sun${notTrue ? ', with the smaller one drawn bigger than true so that it can be seen' : ' to one scale'}: ${ratio}.">${order.join('')}${label(true, rStar, n.toUpperCase())}${label(false, rSun, 'THE SUN')}</svg><figcaption>${n} beside the Sun, ${notTrue ? 'not quite to scale' : 'drawn to one scale'}: ${ratio}.${caveat} ${ang && ang[1] === 'm' ? 'Its width is measured.' : 'Its width is a rough estimate.'} The colour comes from its measured colour index.</figcaption></figure>`;
+    return `<figure class="rec-pic star-face size-face"><svg viewBox="0 0 400 360" role="img" aria-label="${n} drawn beside the Sun${notTrue ? ', with the smaller one drawn bigger than true so that it can be seen' : ' to one scale'}: ${ratio}.">${order.join('')}${label(true, rStar, n.toUpperCase())}${label(false, rSun, 'THE SUN')}</svg><figcaption>${figcap({ kind: 'model', what: `${n} beside the Sun.${caveat}`, size: `${notTrue ? 'Not quite to scale' : 'Drawn to one scale'}: ${ratio}. ${ang && ang[1] === 'm' ? 'Its width is measured.' : 'Its width is a rough estimate.'}`, credit: 'Drawn by Heliocodex.', colour: 'Colour worked out from its measured colour index.' })}</figcaption></figure>`;
   };
   const cells: Cell[] = [
     { key: 'distance', label: 'From the Earth', value: `<span data-ly="${star.distPc < 60 ? ly : ''}">${lyText}</span>`, unit: 'light years', note: `Its light set off <span data-left>about ${lyText} years ago</span>.` },
@@ -282,7 +283,7 @@ export function starPage(star: PageStar): { html: string; title: string; descrip
     head({ crumbs, name: star.name, kind: colour ? `${colour.charAt(0).toUpperCase()}${colour.slice(1)}` : 'A star', lead: `${stage}${mate ? ` It is listed as a companion of ${mate}, right beside it in the sky.` : ''}`.trim() || undefined }),
     byEye ? '<p class="rec-now" data-now-top></p>' : '',
     `<section class="rec-top">
-      ${sizeFace() || `<figure class="rec-pic star-face"><canvas aria-hidden="true"></canvas><figcaption>${hasColour ? 'A drawing in the star\'s own colour, worked out from its measured colour index. It is not a photograph.' : 'A drawing, not a photograph. This star\'s colour is not in the catalogue, so it is drawn plain white.'}</figcaption></figure>`}
+      ${sizeFace() || `<figure class="rec-pic star-face"><canvas aria-hidden="true"></canvas><figcaption>${figcap({ kind: 'model', what: hasColour ? 'The star in its own colour, worked out from its measured colour index. It is not a photograph.' : 'This star\'s colour is not in the catalogue, so it is drawn plain white. It is not a photograph.', credit: 'Drawn by Heliocodex.' })}</figcaption></figure>`}
       <div>${sheet(cells)}<p class="rec-go"><a href="/explore?go=star:${star.index}">Fly to it in 3D</a>${onChart ? `<a href="/sky?star=${star.index}">Find it on the sky map</a>` : ''}</p></div>
     </section>`,
     story ? row('Its story', `${story.paras.map((p) => `<p>${esc(p)}</p>`).join('')}<p class="src">Read more: ${story.sources.map(([l, u]) => `<a href="${u}" rel="noopener">${esc(l)}</a>`).join('; ')}.</p>`) : '',
