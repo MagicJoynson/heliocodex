@@ -336,7 +336,13 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
   const sunGain = u1(0);
   points(1, starMaterial(new Float32Array([0, 0, 0, 4.83]), new Float32Array(bv(0.65)), sunGain), -9, sunGain);
 
-  const starsGain = u1(1);
+  const starsGain = u1(1), restGain = u1(0);
+  // what is fetched only when someone heads for it can land after they do: it then comes up over about a second instead
+  // of popping in, and `coming` lets the note on screen say what is missing meanwhile
+  const landed: Record<'stars' | 'web' | 'cmb', number> = { stars: 0, web: 0, cmb: 0 };
+  const lost = { web: false, cmb: false };
+  const comeUp = (k: keyof typeof landed) => { landed[k] = performance.now(); };
+  const upTo = (k: keyof typeof landed) => (landed[k] ? smooth(0, 1000, performance.now() - landed[k]) : 0);
   let starNames: { i: number; name: string; p: V3; M: number }[] = [];
   let starF: Float32Array | null = null;
   const ready: Promise<unknown>[] = [];
@@ -376,7 +382,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
       const c = bv(f[i * 5 + 4]);
       col[k * 3] = c[0]; col[k * 3 + 1] = c[1]; col[k * 3 + 2] = c[2];
     }
-    starSprites.push(points(n, starMaterial(pos, col, starsGain), -10));
+    starSprites.push(points(n, starMaterial(pos, col, from ? restGain : starsGain), -10));
   };
   const drawn = Promise.all([starsBuf, later('/data/deep/stars.json').then((r) => r.json())]).then(([buf, names]: [ArrayBuffer, [number, string][]]) => {
     starF = new Float32Array(buf);
@@ -395,6 +401,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     all.set(starF!); all.set(rest, starF!.length);
     starF = all;
     drawStars(all, have);
+    comeUp('stars');
     nameStars();
   }).catch((e) => { restAsked = null; console.warn('the fainter stars did not load', e); }));
   /** called with how far from the Sun someone is, or is heading, in parsecs: fetches what shows from there */
@@ -626,7 +633,8 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
       mat.colorNode = vec4(vec3(1, 0.8, 0.62).mul(a).mul(softFall), 1);
       points(close.length, mat, -12, webGain);
     }
-  }).catch((e) => console.error('the galaxy survey could not be drawn', e)));
+    comeUp('web');
+  }).catch((e) => { lost.web = true; console.error('the galaxy survey could not be drawn', e); }));
 
   // ---- home, from so far off that our galaxy and its neighbours are one speck together
   const homeGain = u1(0);
@@ -643,7 +651,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
   const cmbGain = u1(0);
   const cmbTex = new THREE.Texture();
   cmbTex.colorSpace = THREE.SRGBColorSpace;
-  Promise.all([gate, farGate]).then(() => new THREE.TextureLoader().loadAsync('/textures/cmb_wmap9.webp')).then((t) => { cmbTex.image = t.image; cmbTex.needsUpdate = true; }).catch((e) => console.error('the oldest-light map did not load', e));
+  Promise.all([gate, farGate]).then(() => new THREE.TextureLoader().loadAsync('/textures/cmb_wmap9.webp')).then((t) => { cmbTex.image = t.image; cmbTex.needsUpdate = true; comeUp('cmb'); }).catch((e) => { lost.cmb = true; console.error('the oldest-light map did not load', e); });
   const cmbMat = new THREE.MeshBasicNodeMaterial({ transparent: true, depthTest: false, depthWrite: false, side: THREE.FrontSide });
   cmbMat.colorNode = vec4(texture(cmbTex).rgb, 1);
   cmbMat.opacityNode = cmbGain;
@@ -886,9 +894,10 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     lgGain.value = out * (1 - speck);
     homeGain.value = speck * (1 - smooth(3e9, 8e9, dS));
     // the galaxy survey comes in once the Local Group is behind you
-    webGain.value = smooth(1.5e6, 6e6, dS);
+    webGain.value = smooth(1.5e6, 6e6, dS) * upTo('web');
+    restGain.value = upTo('stars');
     // the oldest light shows only from far outside everything else
-    const cm = smooth(5e9, 1.6e10, dS);
+    const cm = smooth(5e9, 1.6e10, dS) * upTo('cmb');
     cmbGain.value = cm * 0.9;
     cmb.visible = cm > 0.001;
     if (cmb.visible) {
@@ -998,7 +1007,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
   };
   /** a Local Group galaxy by name: where it is (parsecs from the Sun) and how far out to stand to see it */
   const galaxyAt = (name: string): { p: V3; stand: number; label: string } | null => { const g = lg.find((x) => x.name === name); return g ? { p: g.p, stand: name === 'LMC' || name === 'SMC' ? 25_000 : 90_000, label: name === 'LMC' ? 'the Large Magellanic Cloud' : name === 'SMC' ? 'the Small Magellanic Cloud' : name } : null; };
-  return { labels, update, ready: settled, galaxyAt, dispose, lgCentre: lgMid, starAt, starLater, moreStars, need, starName: (i: number) => starNames.find((s) => s.i === i)?.name, load: () => open() };
+  return { labels, update, ready: settled, galaxyAt, dispose, lgCentre: lgMid, starAt, starLater, moreStars, need, /** whether what a far place is made of has yet to land, or never did */ coming: (k: 'web' | 'cmb'): 'coming' | 'lost' | null => (landed[k] ? null : lost[k] ? 'lost' : 'coming'), starName: (i: number) => starNames.find((s) => s.i === i)?.name, load: () => open() };
 }
 
 function smooth(a: number, b: number, x: number) {
