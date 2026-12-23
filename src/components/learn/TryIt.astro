@@ -4,7 +4,7 @@
 // say the same things.
 import { SIX, CIRCLE, EARTH_R, CANNON_UP, R0, HYDROGEN } from '../../lib/learn/tryit';
 
-interface Props { kind: 'tilt' | 'cannon' | 'startemp' | 'phases' | 'kepler' | 'transit' | 'zone' | 'doppler' }
+interface Props { kind: 'tilt' | 'cannon' | 'startemp' | 'phases' | 'kepler' | 'transit' | 'zone' | 'doppler' | 'lens' | 'tides' }
 const { kind } = Astro.props;
 const head = {
   tilt: ['Tilt the Earth', 'Lean the Earth more or less, choose a place, and see what happens to the length of its days.'],
@@ -14,6 +14,8 @@ const head = {
   transit: ['Watch a planet cross', 'Change the width of the planet, and see how little of its star’s light it takes.'],
   zone: ['Place a planet', 'Move a planet nearer to its star or further away, round the Sun or round a small red star.'],
   doppler: ['Move a star', 'Send a star towards us or away, and watch the lines of hydrogen in its light.'],
+  lens: ['Bend the light', 'Slide a far galaxy along behind a nearer one, and watch what the nearer one’s gravity makes of it.'],
+  tides: ['Move the Moon nearer', 'Bring the Moon closer or take it further away, and watch the two bulges of the sea. It shows the Moon’s part only: the Sun raises tides too.'],
   startemp: ['Heat a star', 'Keep a star the size of the Sun and change only how hot its surface is.'],
 }[kind];
 // name, latitude, and the longitude the globe turns to
@@ -29,6 +31,8 @@ const longest = {
   transit: 'A planet 11 times as wide as the Earth blocks 0.0084% of the Sun’s light, one part in 12,000. Here the chart is stretched 8,900 times.',
   zone: 'A planet here gets 0.99 times the light the Earth gets from the Sun: inside the zone. With the right sort of air it could keep seas, though that alone does not make it habitable.',
   doppler: 'Moving away at 30,000\u00a0km a second, the red hydrogen line is at 725.60 nm, redder by 69.3 nm. That is past the red end, out of sight. Nearly all stars move far more slowly.',
+  lens: 'Well to one side: one copy sits near where the galaxy really is, and a very faint one hides close to the middle. Altogether 1.2 times as much light reaches you as with nothing in the way.',
+  tides: 'At 1.30 times today’s distance the Moon’s stretching of the Earth is 46% of what it is now, less than the Sun’s. The Sun would now raise the bigger tide.',
   startemp: 'At 12,100 K the star looks blue-white, and at the Sun’s size it would give out 0.058 times the Sun’s light.',
 }[kind];
 const months = 'JFMAMJJASOND'.split('');
@@ -179,6 +183,33 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
         <p class="ti-axis" data-scale></p>
       </div>
     )}
+    {kind === 'lens' && (
+      <div class="ti-view ti-lens" aria-hidden="true"><canvas data-sky></canvas></div>
+    )}
+    {kind === 'tides' && (
+      <div class="ti-view ti-tides" aria-hidden="true">
+        <svg class="ti-sea" viewBox="-108 -92 388 184">
+          <ellipse data-sea />
+          <circle class="ti-earthdot" r="48" />
+          <image data-earth x="-48" y="-48" width="96" height="96" />
+          <path class="ti-pulls" data-pulls />
+          <circle class="ti-coast" data-coast r="4" />
+          <g data-moon><circle class="ti-bright" r="9" /><text y="24" text-anchor="middle">Moon</text></g>
+        </svg>
+        <p class="ti-axis">Arrows: the pull that stretches the sea. The white dot is one coast, carried round.</p>
+        <div class="ti-plot ti-wave">
+          <span class="ti-h" style="top:50%">mean</span>
+          <svg viewBox="0 0 100 17.2" preserveAspectRatio="none">
+            <line class="ti-grid" x1="0" x2="100" y1="8.6" y2="8.6" />
+            <path class="ti-real" d={`M${Array.from({ length: 101 }, (_, i) => `${i} ${(8.6 - Math.cos((4 * Math.PI * i) / 100)).toFixed(3)}`).join('L')}`} />
+            <path class="ti-now" data-now />
+          </svg>
+          <i class="ti-dot" data-at></i>
+        </div>
+        <p class="ti-axis">Up: height of the sea at that coast. Across: one day.</p>
+        <p class="ti-key"><span class="k-now">Your Moon</span><span class="k-real">Today’s Moon</span></p>
+      </div>
+    )}
     {kind === 'startemp' && (
       <>
         <div class="ti-view ti-star">
@@ -283,6 +314,26 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
         </label>
       </>
     )}
+    {kind === 'lens' && (
+      <>
+        <div class="works-presets" role="group" aria-label="How well lined up">
+          {[[0, 'In line'], [0.4, 'A little off'], [1.6, 'Well to one side']].map(([v, name]) => <button type="button" data-v={v} aria-pressed="false">{name}</button>)}
+        </div>
+        <label class="ti-slide">Off the line by <output data-value></output>
+          <input type="range" min="-2" max="2" step="0.01" value="1" />
+        </label>
+      </>
+    )}
+    {kind === 'tides' && (
+      <>
+        <div class="works-presets" role="group" aria-label="Distances">
+          {[[-1, 'Half as far'], [0, 'Today'], [1, 'Twice as far']].map(([v, name]) => <button type="button" data-v={v} aria-pressed={v === 0 ? 'true' : 'false'}>{name}</button>)}
+        </div>
+        <label class="ti-slide">Distance of the Moon <output data-value></output>
+          <input type="range" min="-1" max="1" step="0.01" value="0" />
+        </label>
+      </>
+    )}
     <div class="ti-saybox"><p class="ti-say" aria-hidden="true">{longest}</p><p class="ti-say" role="status" data-say></p></div>
     <p class="ti-reset"><button type="button" data-reset>Reset</button></p>
       </div>
@@ -295,6 +346,8 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
       {kind === 'transit' && 'The planet and the Sun are drawn to scale, seen from very far off, and the crossing is speeded up. The Sun’s darker edge is left out. At the Earth’s size a thin ring marks the planet: it is only a marker. Sun map: Solar System Scope, CC BY 4.0.'}
       {kind === 'zone' && <Fragment>The zone is the one published by <a href="https://arxiv.org/abs/1301.6674" rel="noopener">Kopparapu and others (2013)</a>. It assumes air of nitrogen, water and carbon dioxide, with far more carbon dioxide than ours towards the outer edge, and being inside it does not mean a world is habitable. Nobody knows that the planets of TRAPPIST-1 have air at all. That star is a little cooler than the study covers, so its edges are carried slightly past it. Distances are to scale, and the star and planets are not.</Fragment>}
       {kind === 'doppler' && 'This is the Doppler effect, for something moving through space. The redshift of distant galaxies is different: space itself stretches their light on the way. The line positions are those of hydrogen in air.'}
+      {kind === 'lens' && 'Worked from Einstein’s bending of light for a lens whose mass sits at one point. The distance off the line is counted in the radius of the ring. Real galaxies and clusters spread their mass out, so they can make four copies, as in the Einstein Cross, or long arcs. The galaxies here are drawn.'}
+      {kind === 'tides' && 'This shows the Moon’s part of the tide only. The stretching that raises it, the difference between the pull on one side of the Earth and the other, falls off as the cube of the distance. The bulges are drawn hugely too tall, and sizes and distances are not to scale. The Sun’s own tide and the Moon’s faster month when nearer are left out, and real coasts change the height and timing a great deal. Earth map: Solar System Scope, CC BY 4.0, from NASA imagery.'}
       {kind === 'startemp' && 'A star of the Sun’s size gives out light as the fourth power of its surface temperature (the Stefan-Boltzmann law), all kinds of light counted, not only what the eye sees. Real stars are not all this size: Betelgeuse and Rigel are far bigger, Proxima far smaller.'}
     </p>
   </div>
@@ -306,6 +359,7 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
   import { moon, kepler, nearFar, farHalf, type MoonCase } from '../../lib/learn/tryit';
   import { show } from '../../lib/learn/calc';
   import { transit, habitable, shift, whileSeen } from '../../lib/learn/tryit-more';
+  import { lens, tides } from '../../lib/learn/tryit-space';
   import { tint } from '../../lib/sky/star';
 
   // the Earth map is asked for only when the control is nearly in view
@@ -497,8 +551,12 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
       addEventListener('resize', () => draw());
       // a preset starts the body on its way in to the Sun
       for (const b of buttons) b.addEventListener('click', () => { slider.value = b.dataset.e!; from = performance.now() / 1000 - 0.86 * (10 + 16 * Number(b.dataset.e)); draw(); });
-    } else if (kind === 'transit' || kind === 'zone' || kind === 'doppler') {
-      const make = kind === 'transit' ? transit : kind === 'zone' ? habitable : shift;
+    } else if (kind === 'transit' || kind === 'zone' || kind === 'doppler' || kind === 'lens' || kind === 'tides') {
+      const make = { transit, zone: habitable, doppler: shift, lens, tides }[kind];
+      if (kind === 'tides') {
+        const image = host.querySelector<SVGImageElement>('[data-earth]')!;
+        near(host, () => loadMap().then((m) => image.setAttribute('href', fromAbove(m, 320)), () => {}));
+      }
       const c = make({ host, slider, value, presets: buttons.filter((b) => !('stretch' in b.dataset)), press: (test) => buttons.forEach((b) => { if (!('stretch' in b.dataset)) b.setAttribute('aria-pressed', String(test(b))); }), told });
       draw = c.draw; back = c.back ?? back;
     } else {
@@ -604,6 +662,15 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
   .ti-face canvas { display: block; width: 100%; max-width: 15rem; margin: auto; height: auto; aspect-ratio: 1; }
   .ti-level { grid-column: 1 / -1; }
   .ti-moon, .ti-kepler { margin-bottom: 1rem; }
+  .ti-lens canvas { display: block; width: 100%; height: clamp(230px, 34vw, 360px); margin-bottom: .9rem; }
+  .ti-sea { display: block; width: 100%; height: clamp(180px, 32vw, 340px); }
+  .ti-sea ellipse { fill: #2f5fa8; fill-opacity: .75; }
+  .ti-sea text { fill: var(--ink-soft); font: 400 13px var(--r-mono); }
+  .ti-pulls { fill: none; stroke: var(--accent); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+  .ti-coast { fill: #fff; stroke: #000; stroke-width: 1px; }
+  .ti-plot.ti-wave { height: 150px; margin-top: .8rem; }
+  .ti-wave .ti-dot { background: #fff; }
+  .ti-tides .ti-key { margin-left: 2.9rem; }
   .ti-orbit, .ti-plane { fill: none; stroke: var(--rule); stroke-width: 1px; vector-effect: non-scaling-stroke; }
   .ti-plane { stroke-dasharray: 4 4; stroke: var(--ink-faint); }
   .ti-ray { fill: none; stroke: #e9c48a; stroke-width: 1px; vector-effect: non-scaling-stroke; }

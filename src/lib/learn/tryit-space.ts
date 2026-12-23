@@ -1,0 +1,91 @@
+// Two more controls: a galaxy sliding behind a lens, and the Moon moved nearer or further to change the tides.
+import { type Parts, type Control, whileSeen } from './tryit-more';
+import { lensed, lensLight, tidePull, SUN_TIDE, MOON_KM, LENS_SOURCE } from './tryit';
+import { show } from './calc';
+
+const find = <T extends Element>(host: Element, what: string) => host.querySelector<T>(what)!;
+const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+export function lens({ host, slider, value, presets, press, told }: Parts): Control {
+  const canvas = find<HTMLCanvasElement>(host, '[data-sky]'), ctx = canvas.getContext('2d')!;
+  let queued = 0;
+  const paint = () => {
+    const beta = Number(slider.value);
+    const dpr = Math.min(1.5, devicePixelRatio || 1), W = canvas.clientWidth, H = canvas.clientHeight;
+    if (!W) return;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    const w = canvas.width, h = canvas.height;
+    // one unit is the radius of the ring; the view holds the furthest copy
+    const unit = Math.min(w / 5.5, h / 2.9);
+    const img = ctx.createImageData(w, h), px = img.data;
+    for (let j = 0; j < h; j++) {
+      const y = (j + 0.5 - h / 2) / unit;
+      for (let i = 0; i < w; i++) {
+        const x = (i + 0.5 - w / 2) / unit;
+        const v = Math.min(1, lensed(x, y, beta) * 1.35), at = (j * w + i) * 4;
+        // the galaxy in front, a warm glow in the middle, added to whatever is behind it
+        const front = Math.exp(-(x * x + y * y * 1.7) / 0.035);
+        px[at] = 7 + 135 * v + 240 * front; px[at + 1] = 8 + 185 * v + 175 * front; px[at + 2] = 13 + 242 * v + 100 * front; px[at + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    // where the galaxy behind really is, and the two marks' names
+    ctx.setLineDash([3 * dpr, 4 * dpr]); ctx.strokeStyle = 'rgba(236,231,220,.6)'; ctx.lineWidth = dpr;
+    ctx.beginPath(); ctx.ellipse(w / 2 + beta * unit, h / 2, LENS_SOURCE.a * 1.5 * unit, LENS_SOURCE.b * 1.7 * unit, LENS_SOURCE.turn, 0, 2 * Math.PI); ctx.stroke(); ctx.setLineDash([]);
+    ctx.font = `${13 * dpr}px "IBM Plex Mono", monospace`; ctx.fillStyle = 'rgba(236,231,220,.75)'; ctx.textAlign = 'left';
+    ctx.fillText('Dashed: where it really is', 2 * dpr, h - 6 * dpr);
+  };
+  const draw = () => {
+    const beta = Number(slider.value), off = Math.abs(beta);
+    cancelAnimationFrame(queued); queued = requestAnimationFrame(paint);
+    value.textContent = off < 0.005 ? 'In line' : `${off.toFixed(2)} ${beta < 0 ? 'left' : 'right'}`;
+    const times = lensLight(beta);
+    const light = times < 1.15 ? 'Hardly any more light reaches you than with nothing in the way.' : `Altogether ${times < 10 ? times.toFixed(1) : Math.round(times)} times as much light reaches you as with nothing in the way.`;
+    told(`${off < 0.08 ? 'In line: the light comes round every side, and the galaxy behind is drawn out into a ring.'
+      : off < 0.3 ? 'Nearly in line: the ring starts to break into two long arcs, one on each side.'
+      : off < 1.2 ? 'A little off: you see two copies, a brighter one on the same side as the galaxy behind, and a fainter one opposite.'
+      : 'Well to one side: one copy sits near where the galaxy really is, and a very faint one hides close to the middle.'} ${light}`);
+    press((b) => Math.abs(Number(b.dataset.v) - beta) < 0.005);
+  };
+  addEventListener('resize', draw);
+  for (const b of presets) b.addEventListener('click', () => { slider.value = b.dataset.v!; draw(); });
+  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); paint(); } }).observe(canvas);
+  return { draw };
+}
+
+export function tides({ host, slider, value, presets, press, told }: Parts): Control {
+  const sea = find<SVGEllipseElement>(host, '[data-sea]'), moon = find<SVGGElement>(host, '[data-moon]'), pulls = find<SVGPathElement>(host, '[data-pulls]');
+  const coast = find<SVGCircleElement>(host, '[data-coast]'), wave = find<SVGPathElement>(host, '[data-now]'), dot = find<HTMLElement>(host, '[data-at]');
+  let f = 1, rx = 60, ry = 55;
+  const SPAN = 8.6; // the chart runs this many of today's tides above and below the middle
+  const put = (t: number) => {
+    const a = t * 2 * Math.PI, c = Math.cos(a), s = Math.sin(a);
+    // the coast is on the surface of the sea: its distance from the centre is the ellipse's, in that direction
+    const r = 1 / Math.hypot(c / rx, s / ry);
+    coast.setAttribute('cx', String(r * c)); coast.setAttribute('cy', String(-r * s));
+    dot.style.left = `${t * 100}%`; dot.style.top = `${50 - ((f * Math.cos(2 * a)) / SPAN) * 50}%`;
+  };
+  const rest = whileSeen(find(host, '.ti-tides'), 0, (t) => put(still() ? 0 : (t / 9) % 1));
+  const arrow = (x: number, y: number, dx: number, dy: number) => {
+    const L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, head = Math.min(5, L * 0.6);
+    return `M${x} ${y}l${dx} ${dy}m${-head * (ux + uy * 0.7)} ${-head * (uy - ux * 0.7)}L${x + dx} ${y + dy}l${-head * (ux - uy * 0.7)} ${-head * (uy + ux * 0.7)}`;
+  };
+  const draw = () => {
+    const d = 2 ** Number(slider.value);
+    f = tidePull(d); rx = 56 + 3.5 * f; ry = 56 - 0.7 * f;
+    sea.setAttribute('rx', String(rx)); sea.setAttribute('ry', String(ry));
+    moon.setAttribute('transform', `translate(${70 + 100 * d} 0)`);
+    // the pull left over once the Earth's own fall is taken away: outwards at both ends, inwards at top and bottom
+    pulls.setAttribute('d', [arrow(rx + 2, 0, 2 * f + 1.5, 0), arrow(-rx - 2, 0, -2 * f - 1.5, 0), arrow(0, -ry - 2 - (f + 1), 0, f + 1), arrow(0, ry + 2 + (f + 1), 0, -f - 1)].join(''));
+    wave.setAttribute('d', `M${Array.from({ length: 101 }, (_, i) => `${i} ${(SPAN - f * Math.cos((4 * Math.PI * i) / 100)).toFixed(3)}`).join('L')}`);
+    value.textContent = `${(Math.round((MOON_KM * d) / 1000) * 1000).toLocaleString('en-GB')} km`;
+    const times = d.toFixed(2);
+    told(Math.abs(Number(slider.value)) < 0.005 ? 'This is the Moon as it is. The far side bulges as much as the near side, so a coast passes through two high tides a day.'
+      : d < 1 ? `At ${times === '0.50' ? 'half' : `${times} of`} today’s distance the Moon stretches the Earth ${f < 2 ? `${Math.round((f - 1) * 100)}% harder than now` : `${show(f, 2)} times as hard as now`}. Both bulges grow, the far one too.`
+      : `At ${times === '2.00' ? 'twice' : `${times} times`} today’s distance the Moon’s stretching of the Earth is ${Math.round(f * 100)}% of what it is now${f < SUN_TIDE ? ', less than the Sun’s. The Sun would now raise the bigger tide.' : '. Both bulges shrink.'}`);
+    press((b) => Math.abs(Number(b.dataset.v) - Number(slider.value)) < 0.005);
+    rest();
+  };
+  for (const b of presets) b.addEventListener('click', () => { slider.value = b.dataset.v!; draw(); });
+  return { draw };
+}
