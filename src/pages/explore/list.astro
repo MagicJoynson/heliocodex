@@ -28,18 +28,21 @@ const clusters = {
   'orion-nebula': { name: 'The Orion Nebula', far: 'about 388 parsecs (roughly 1,300 light years)', what: 'The nearest big star nursery.', drawn: 'Distance from Kounkel et al. 2017, the GOBELINS survey (arXiv 1609.04041). The stars shown are the catalogue’s own; the glowing gas is not drawn.' },
 };
 
+// two places share their step's name, so here they are named for what they show
+const OWN_NAME: Record<string, string> = { 'solar-system': 'All the orbits at once', 'milky-way': 'The galaxy from outside' };
+
 type Link = [string, string];
-interface Step { id: string; name: string; width: string; text: string; go: string; records: Link[]; places: string[]; pic?: { src: string; w: number; h: number; alt: string; credit: string } }
+interface Step { id: string; name: string; width: string; text: string; go: string; records: Link[]; places: string[]; pic?: { src: string; w: number; h: number; alt: string; what: string; credit: string } }
 // the same six steps as the opening of the home page
 const steps: Step[] = [
   { id: 'earth', name: 'The Earth', width: '12,742 km across', go: 'earth',
     text: 'Every ocean, mountain and city we know is on this one world. The Moon is its one large companion.',
     records: [['The Earth', '/earth'], ['The Moon', '/worlds/moon']], places: [],
-    pic: { src: '/img/bodies/earth.jpg', w: 900, h: 900, alt: 'The whole Earth, with Africa, the white ice of Antarctica and swirls of cloud over blue sea.', credit: 'Apollo 17 crew, NASA' } },
+    pic: { src: '/img/bodies/earth.jpg', w: 900, h: 900, alt: 'The whole Earth, with Africa, the white ice of Antarctica and swirls of cloud over blue sea.', what: 'The whole Earth, December 1972.', credit: 'Apollo 17 crew, NASA' } },
   { id: 'sun', name: 'The Sun', width: '1.39 million km across', go: 'sun',
     text: 'It is 109 Earths from edge to edge, and every planet in the Solar System goes round it.',
     records: [['The Sun', '/sun']], places: [],
-    pic: { src: '/img/bodies/sun-sdo.jpg', w: 1600, h: 1523, alt: 'The Sun as a glowing orange-red ball, finely mottled, with brighter patches where loops of magnetic field rise above the surface.', credit: 'NASA/SDO, colour chosen' } },
+    pic: { src: '/img/bodies/sun-sdo.jpg', w: 1600, h: 1523, alt: 'The Sun as a glowing orange-red ball, finely mottled, with brighter patches where loops of magnetic field rise above the surface.', what: 'The Sun in ultraviolet light, which the eye cannot see; the colour was chosen.', credit: 'NASA/SDO' } },
   { id: 'solar-system-step', name: 'The Solar System', width: `Neptune’s orbit, ${nep} billion km across`, go: 'solar-system',
     text: 'Eight planets, each on its own path round the Sun, and far beyond them a shell of comets.',
     records: [['Mercury', '/mercury'], ['Venus', '/venus'], ['Earth', '/earth'], ['Mars', '/mars'], ['Jupiter', '/jupiter'], ['Saturn', '/saturn'], ['Uranus', '/uranus'], ['Neptune', '/neptune'], ['Moons, dwarf planets and small bodies', '/worlds']],
@@ -47,15 +50,15 @@ const steps: Step[] = [
   { id: 'nearest-stars', name: 'The nearest stars', width: 'Within about 9 light years', go: 'neighbourhood',
     text: 'The nearest star beyond the Sun is Proxima Centauri. Its light takes 4.25 years to reach us.',
     records: [['Proxima Centauri', '/stars/proxima-centauri'], ['All the star records', '/stars']], places: ['neighbourhood'],
-    pic: { src: '/img/learn/proxima-centauri-hubble.jpg', w: 1100, h: 1100, alt: 'A single bright star with four thin spikes of light, among a few faint stars.', credit: 'ESA/Hubble and NASA, CC BY 4.0' } },
+    pic: { src: '/img/learn/proxima-centauri-hubble.jpg', w: 1100, h: 1100, alt: 'A single bright star with four thin spikes of light, among a few faint stars.', what: 'Proxima Centauri, by the Hubble Space Telescope.', credit: 'ESA/Hubble and NASA, CC BY 4.0' } },
   { id: 'milky-way-step', name: 'The Milky Way', width: 'About 100,000 light years across', go: 'milky-way',
     text: 'Every star you can see by eye belongs to this one galaxy.',
     records: [['The Orion Nebula', '/deep-sky/orion-nebula'], ['Deep sky records', '/deep-sky']], places: ['night-sky', 'pleiades', 'orion-nebula', 'milky-way'],
-    pic: { src: '/img/learn/milky-way-panorama-eso.jpg', w: 1100, h: 550, alt: 'The whole sky pieced together, with the Milky Way as a bright band across the middle.', credit: 'ESO/S. Brunier, CC BY 4.0' } },
+    pic: { src: '/img/learn/milky-way-panorama-eso.jpg', w: 1100, h: 550, alt: 'The whole sky pieced together, with the Milky Way as a bright band across the middle.', what: 'The Milky Way as seen from the Earth, pieced together from many pictures of the whole sky.', credit: 'ESO/S. Brunier, CC BY 4.0' } },
   { id: 'universe', name: 'The universe we can see', width: 'About 93 billion light years across', go: 'cosmic-web',
-    text: 'Edge to edge, as the distance is today: 46 billion light years each way. That is not the age of the light.',
+    text: 'As the distance is today, it is 46 billion light years each way. The oldest light set out 13.8 billion years ago, and space has stretched since.',
     records: [['The Andromeda Galaxy', '/deep-sky/andromeda-galaxy'], ['The Triangulum Galaxy', '/deep-sky/triangulum-galaxy'], ['The Large Magellanic Cloud', '/deep-sky/large-magellanic-cloud']], places: ['local-group', 'cosmic-web', 'cmb'],
-    pic: { src: '/img/learn/hubble-ultra-deep-field.jpg', w: 1100, h: 1100, alt: 'A black sky crowded with small galaxies of many shapes and colours.', credit: 'NASA, ESA, S. Beckwith (STScI) and the HUDF Team, CC BY 4.0' } },
+    pic: { src: '/img/learn/hubble-ultra-deep-field.jpg', w: 1100, h: 1100, alt: 'A black sky crowded with small galaxies of many shapes and colours.', what: 'The Hubble Ultra Deep Field, a tiny patch of sky full of far galaxies.', credit: 'NASA, ESA, S. Beckwith (STScI) and the HUDF Team, CC BY 4.0' } },
 ];
 if (places.some((p) => !steps.some((s) => s.places.includes(p.id)))) throw new Error('/explore/list: a place of the 3D view is on no step');
 ---
@@ -79,7 +82,7 @@ if (places.some((p) => !steps.some((s) => s.places.includes(p.id)))) throw new E
           {s.pic ? (
             <>
               <img src={s.pic.src} alt={s.pic.alt} width={s.pic.w} height={s.pic.h} loading={s.id === 'earth' ? 'eager' : 'lazy'} />
-              <figcaption><b data-k="photograph">A photograph.</b> <span class="cap-credit">Credit: {s.pic.credit}.</span></figcaption>
+              <figcaption><b data-k="photograph">A photograph.</b> {s.pic.what} <span class="cap-credit">Credit: {s.pic.credit}.</span></figcaption>
             </>
           ) : (
             <>
@@ -87,7 +90,7 @@ if (places.some((p) => !steps.some((s) => s.places.includes(p.id)))) throw new E
                 {orbits.map((r) => <circle cx="0" cy="0" r={r.toFixed(3)} />)}
                 <circle class="j-sun" cx="0" cy="0" r=".8" />
               </svg>
-              <figcaption><b data-k="diagram">A diagram.</b> <span class="cap-credit">Drawn by Heliocodex: orbits from JPL elements.</span></figcaption>
+              <figcaption><b data-k="diagram">A diagram.</b> The eight planets’ orbits, to one scale. <span class="cap-credit">Drawn by Heliocodex: orbits from JPL elements.</span></figcaption>
             </>
           )}
         </figure>
@@ -96,12 +99,13 @@ if (places.some((p) => !steps.some((s) => s.places.includes(p.id)))) throw new E
           <h2 id={`${s.id}-h`}>{s.name}</h2>
           <p class="j-text">{s.text}</p>
           <p class="j-3d"><a href={`/explore?go=${s.go}`}>See it in 3D<span class="vh">: {s.name}</span></a></p>
-          <ul class="j-records" aria-label={`Records: ${s.name}`}>
+          <ul class="j-records" aria-label={`Read about: ${s.name}`}>
+            <li class="j-lead" aria-hidden="true">Read about</li>
             {s.records.map(([name, href]) => <li><a href={href}>{name}</a></li>)}
           </ul>
           {s.places.map((id) => {
             const p = placeById.get(id), c = clusters[id as keyof typeof clusters];
-            const name = p?.name ?? c.name;
+            const name = OWN_NAME[id] ?? p?.name ?? c.name;
             return (
               <div class="j-place" id={id === s.id ? undefined : id}>
                 <h3>{name}</h3>

@@ -3,7 +3,7 @@
 @import '@fontsource/spectral/400.css';
 @import '@fontsource/ibm-plex-mono/400.css';
 body:has(.journey) { background: #0b0b0c; }
-.journey { max-width: 76rem; margin: 0 auto; padding: clamp(32px, 5vw, 64px) var(--gutter); font-family: 'Spectral', 'Spectral Fallback', Georgia, serif; color: #ece7dc; }
+.journey { max-width: var(--page); margin: 0 auto; padding: clamp(32px, 5vw, 64px) var(--gutter); font-family: 'Spectral', 'Spectral Fallback', Georgia, serif; color: #ece7dc; }
 .journey a { color: #ece7dc; text-decoration-color: rgba(233,196,138,.55); text-underline-offset: .18em; }
 .journey a:hover { color: #e9c48a; }
 .journey .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -17,7 +17,7 @@ body:has(.journey) { background: #0b0b0c; }
 .j-step:first-of-type { margin-top: 2rem; }
 .j-step::before { content: ''; position: absolute; left: -5px; top: 3.55rem; width: 9px; height: 9px; border-radius: 50%; background: #ffb347; }
 .j-pic { margin: 0; min-width: 0; }
-.j-pic img, .j-pic svg { display: block; width: 100%; height: auto; max-height: 30rem; object-fit: contain; background: #000; }
+.j-pic img, .j-pic svg { display: block; width: 100%; height: auto; max-height: 46rem; object-fit: contain; background: #000; }
 .j-pic svg { aspect-ratio: 1; fill: none; stroke: #ffb347; }
 .j-pic svg circle { stroke-width: 1.3px; vector-effect: non-scaling-stroke; }
 .j-pic svg .j-sun { fill: #ffd18a; stroke: none; }
@@ -31,6 +31,7 @@ body:has(.journey) { background: #0b0b0c; }
 .j-3d a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.4rem; border: 1px solid rgba(255,179,71,.65); border-radius: 999px; font-size: 1.0625rem; text-decoration: none; }
 .j-3d a:hover { border-color: #ffb347; }
 .j-records { list-style: none; padding: 0; margin: 0 0 .5rem; display: flex; flex-wrap: wrap; gap: 0 1.4rem; }
+.j-records .j-lead { display: inline-flex; align-items: center; min-height: 44px; color: #b9b3a6; font-size: 1.0625rem; }
 .j-records a { display: inline-flex; align-items: center; min-height: 44px; font-size: 1.0625rem; }
 .j-place { border-top: 1px solid rgba(236,231,220,.14); padding: 1.2rem 0 .4rem; max-width: 40rem; scroll-margin-top: 16px; }
 .j-place h3 { font: 400 1.3rem/1.3 'Spectral', 'Spectral Fallback', Georgia, serif; margin: 0; }
@@ -41,7 +42,7 @@ body:has(.journey) { background: #0b0b0c; }
 .j-links a { display: inline-block; padding: .55rem 0; }
 .j-more { margin: 3rem 0 0; font-size: 1.0625rem; }
 @media (min-width: 900px) {
-  .j-step { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 5vw, 4.5rem); padding-left: 2.4rem; align-items: start; }
+  .j-step { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 4.5rem); padding-left: 2.4rem; align-items: start; }
   .j-pic { position: sticky; top: 24px; }
 }
 @media print { body:has(.journey) { background: #fff; } .journey, .journey a, .journey p, .journey figcaption { color: #000 !important; } .j-pic { position: static; } }
