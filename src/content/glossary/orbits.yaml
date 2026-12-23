@@ -177,7 +177,8 @@ terms:
     see: [tide, ring-system]
   - id: opposition
     term: Opposition
-    short: "When a planet is on the opposite side of the Earth from the Sun, so it rises at sunset and is at its nearest and brightest."
+    short: "When a planet beyond the Earth's orbit is opposite the Sun in our sky, rising around sunset and close to its nearest and brightest."
+    more: "The closest approach can fall on another day, because neither orbit is a circle. In 2016 Mars was at opposition on 22 May and nearest the Earth on 30 May, NASA says."
     see: [conjunction, synodic-period]
   - id: conjunction
     term: Conjunction

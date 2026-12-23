@@ -18,7 +18,7 @@ const list = [...EPISODES].sort((a, b) => a.year - b.year);
           <li>
             <div>
             <h3><a href={`/history/${c.id}`}>{c.name}</a></h3>
-            <p class="cl-meta">{c.when} · {c.kind}</p>
+            <p class="cl-meta">{c.when} · {c.kind.split(',')[0]}</p>
             <p>{c.lead}</p>
             </div>
             {c.picture && (
