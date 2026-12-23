@@ -230,7 +230,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       const tw = id === 'mars' ? 0.02 : AIRY.has(id) ? 0.045 : 0.004;
       // Venus has a deep hazy cloud: in real pictures its day side fades into the night over a wide soft band, and darkens towards
       // the edge
-      const plain = mu0.add(tw).div(1 + tw).max(0), lambert = id === 'venus' ? pow(plain, 0.65).mul(pow(mu, 0.5).mul(0.38).add(0.77)) : plain;
+      const plain = mu0.add(tw).div(1 + tw).max(0), lambert = id === 'venus' ? pow(plain, 0.65).mul(smoothstep(0, 0.3, plain)).mul(pow(mu, 0.5).mul(0.38).add(0.77)) : plain;
       const m0 = mu0.max(0);
       const seeliger = m0.mul(2).div(m0.add(mu).add(0.001)).min(1.15);
       let lit: any = AIRY.has(id) ? lambert : mix(lambert, seeliger.mul(smoothstep(0, 0.02, mu0)), id === 'mars' ? 0.25 : 0.5);
@@ -442,7 +442,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     // over the paler three it starts at the very brightness the cloud tops have at the edge, so no line shows between them
     // (lit as the cloud top the line of sight skims past, not as the far wall of the shell it lands on)
     const P = (positionWorld as any).sub(L.centre), D = (positionWorld as any).sub(cameraPosition).normalize();
-    const plain = P.sub(D.mul(P.dot(D))).normalize().dot(L.sun).add(0.045).div(1.045).max(0), lambert = id === 'venus' ? pow(plain, 0.65).mul(0.82) : plain;
+    const plain = P.sub(D.mul(P.dot(D))).normalize().dot(L.sun).add(0.045).div(1.045).max(0), lambert = id === 'venus' ? pow(plain, 0.65).mul(smoothstep(0, 0.3, plain)).mul(0.82) : plain;
     const bright = ringless ? pow(t, 3).mul(lambert).mul(0.9) : pow(t, 2.2).mul(day).mul(0.7);
     mat.colorNode = vec4(tone.mul(bright.mul(simNear)), 1);
     const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 512, 256), mat);

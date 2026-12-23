@@ -185,7 +185,8 @@ export function createSunClose(sharp: boolean) {
   col = col.mul(vec3(1, 1, 1).sub(vec3(0.3, 0.46, 0.62).mul(slant)));
   // from far off it is one white glare, as the disc of the sky is; the eye's exposure comes down as you near it
   const mottle = mid.mul(0.16).add(broad.mul(0.14)).add((mx_noise_float(n.mul(70)) as any).mul(0.1)).add(1);
-  col = mix(col, vec3(1.85, 1.5, 0.82).mul(vec3(1, 1, 1).sub(vec3(0.12, 0.46, 0.78).mul(float(1).sub(mu).pow(1.3)))).mul(mottle), far);
+  // a phone holds nothing above 1, so from far off it starts lower there, or the mottling is cut away
+  col = mix(col, vec3(1.85, 1.5, 0.82).mul(sharp ? 1 : 0.58).mul(vec3(1, 1, 1).sub(vec3(0.12, 0.46, 0.78).mul(float(1).sub(mu).pow(1.3)))).mul(mottle), far);
   // phones hold no light above 1: cut off there, red goes first and the gold turns green, so all three come down together
   if (!sharp) col = col.div(col.x.max(1));
   const mat = new THREE.MeshBasicNodeMaterial({ transparent: true });
