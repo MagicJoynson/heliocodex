@@ -1,4 +1,5 @@
 ---
+import { figcap } from '../lib/figcap';
 import Byline from '../components/Byline.astro';
 import Crumbs from '../components/Crumbs.astro';import PlanetSheet from '../components/PlanetSheet.astro';
 import WorldGlance from '../components/WorldGlance.astro';
@@ -80,7 +81,7 @@ const rows: [string, string][] = [
               <text x="937" y="82" text-anchor="middle" opacity=".75">Everest</text>
             </g>
           </svg>
-          <figcaption>True horizontal and vertical scale. Simplified profile, with Everest (8.8 km) at the same scale on the right.</figcaption>
+          <figcaption set:html={figcap({ kind: 'diagram', what: 'Olympus Mons in profile, simplified, with Everest on the right.', size: 'True scale both ways: about 600 km across and 22 km high. Everest is 8.8 km.', credit: 'Drawn by Heliocodex.' })} />
         </figure>
         <div class="copy">
           <p>Valles Marineris, the great canyon, runs for about 4,000 km and goes down as far as 7 km. Fly the length of it and you cross a distance like London to Kabul.</p>
@@ -95,11 +96,11 @@ const rows: [string, string][] = [
         <div class="plates">
           <figure>
             <img src="/img/mars/murray-buttes.jpg" width="850" height="254" alt="A wide stretch of fractured, pale-brown bedrock under a hazy sky." loading="lazy" />
-            <figcaption>Fractured bedrock near the Murray Buttes, Gale Crater. Curiosity’s Mastcam, 5 August 2016. Image: NASA/JPL-Caltech/MSSS.</figcaption>
+            <figcaption set:html={figcap({ kind: 'photograph', what: 'Fractured bedrock near the Murray Buttes, from Curiosity’s Mastcam, 5 August 2016.', size: 'On the ground in Gale Crater, Mars.', credit: 'Credit: NASA/JPL-Caltech/MSSS.' })} />
           </figure>
           <figure class="second">
             <img src="/img/mars/mount-sharp.jpg" width="672" height="242" alt="A smooth rust-coloured slope, Mount Sharp, rising over a flat plain of dark gravel." loading="lazy" />
-            <figcaption>Mount Sharp, 5 km high, rising from the crater floor. Curiosity, 2012. Image: NASA/JPL-Caltech/MSSS.</figcaption>
+            <figcaption set:html={figcap({ kind: 'photograph', what: 'Mount Sharp rising from the crater floor, from Curiosity, 2012.', size: 'The mountain is 5 km high.', credit: 'Credit: NASA/JPL-Caltech/MSSS.' })} />
           </figure>
         </div>
       </section>

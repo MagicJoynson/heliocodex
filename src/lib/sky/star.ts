@@ -1,3 +1,4 @@
+import { figcap } from '../figcap';
 import { sheet, head, type Cell } from '../record';
 import { SUN_WIDTH_KM, SUN_RADIUS_KM } from '../sun';
 import SIZES from '../../data/star-sizes.json';
@@ -267,7 +268,7 @@ export function starPage(star: PageStar): { html: string; title: string; descrip
     const ratio = suns >= 1.05 ? `about ${sizeWord(suns)} times as wide as the Sun` : suns > 0.95 ? 'about the same width as the Sun' : `about ${Math.round(suns * 100)} per cent as wide as the Sun`;
     const draw = (x: number, y: number, r: number, fill: string, halo: boolean) => (halo ? `<circle class="sf-halo" cx="${x}" cy="${y}" r="${r + 14}" fill="none" stroke="rgb(${rgb})" stroke-opacity=".3"/><circle class="sf-halo two" cx="${x}" cy="${y}" r="${r + 32}" fill="none" stroke="rgb(${rgb})" stroke-opacity=".16"/>` : '') + `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="#07080d" stroke-width="3"/>`;
     const order = bigIsStar ? [draw(px, py, rStar, `rgb(${rgb})`, true), draw(ux, uy, rSun, 'rgb(255,236,214)', false)] : [draw(ux, uy, rSun, 'rgb(255,236,214)', false), draw(px, py, rStar, `rgb(${rgb})`, true)];
-    return `<figure class="rec-pic star-face size-face"><svg viewBox="0 0 400 360" role="img" aria-label="${n} drawn beside the Sun${notTrue ? ', with the smaller one drawn bigger than true so that it can be seen' : ' to one scale'}: ${ratio}.">${order.join('')}${label(true, rStar, n.toUpperCase())}${label(false, rSun, 'THE SUN')}</svg><figcaption>${n} beside the Sun, ${notTrue ? 'not quite to scale' : 'drawn to one scale'}: ${ratio}.${caveat} ${ang && ang[1] === 'm' ? 'Its width is measured.' : 'Its width is a rough estimate.'} The colour comes from its measured colour index.</figcaption></figure>`;
+    return `<figure class="rec-pic star-face size-face"><svg viewBox="0 0 400 360" role="img" aria-label="${n} drawn beside the Sun${notTrue ? ', with the smaller one drawn bigger than true so that it can be seen' : ' to one scale'}: ${ratio}.">${order.join('')}${label(true, rStar, n.toUpperCase())}${label(false, rSun, 'THE SUN')}</svg><figcaption>${figcap({ kind: 'model', what: `${n} beside the Sun.${caveat}`, size: `${notTrue ? 'Not quite to scale' : 'Drawn to one scale'}: ${ratio}. ${ang && ang[1] === 'm' ? 'Its width is measured.' : 'Its width is a rough estimate.'}`, credit: 'Drawn by Heliocodex.', colour: 'Colour worked out from its measured colour index.' })}</figcaption></figure>`;
   };
   const cells: Cell[] = [
     { key: 'distance', label: 'From the Earth', value: `<span data-ly="${star.distPc < 60 ? ly : ''}">${lyText}</span>`, unit: 'light years', note: `Its light set off <span data-left>about ${lyText} years ago</span>.` },
