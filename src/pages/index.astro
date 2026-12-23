@@ -57,6 +57,7 @@ const ways: { name: string; text: string; href: string }[] = [
 ];
 ---
 <Base title="Heliocodex: everything up there, measured" path="/" jsonld={{ '@context': 'https://schema.org', ...siteLd, potentialAction: { '@type': 'SearchAction', target: 'https://heliocodex.com/search?q={search_term_string}', 'query-input': 'required name=search_term_string' } }} description="From the world under your feet to the oldest light there is, in real photographs and measurements. Fly through it in 3D, learn how it works, or see what is above you tonight.">
+  <script is:inline src="/continue.js" slot="head"></script>
   <script is:inline>
     // links made before the 3D view moved (/?go=mars and the like) still land in it
     if (/[?&](go|gl)=?/.test(location.search)) location.replace('/explore' + location.search + location.hash);

@@ -66,23 +66,24 @@ const lesson = lessonOf(path);
     // Keeping a page or a lesson: only when the reader presses the button, and only in this browser.
     const keep = box.querySelector<HTMLElement>('[data-rt-keep]')!;
     const save = box.querySelector<HTMLButtonElement>('[data-save]')!;
-    const read = box.querySelector<HTMLButtonElement>('[data-read]');
+    // the row's own button, and the one where a lesson's questions end
+    const reads = [...document.querySelectorAll<HTMLButtonElement>('button[data-read]')];
     const path = box.dataset.path || location.pathname, lesson = box.dataset.lesson;
     const show = () => {
       const k = load();
       const saved = isSaved(k, path);
       save.textContent = top ? (saved ? 'Saved: remove' : 'Save') : (saved ? 'Saved: remove' : 'Save this page'); save.setAttribute('aria-pressed', String(saved));
-      if (read && lesson) { const r = isRead(k, lesson); read.textContent = r ? 'Marked as read: undo' : top ? 'Mark as read' : 'Mark this lesson as read'; read.setAttribute('aria-pressed', String(r)); }
+      if (lesson) for (const read of reads) { const r = isRead(k, lesson); read.textContent = r ? 'Marked as read: undo' : top && box.contains(read) ? 'Mark as read' : 'Mark this lesson as read'; read.setAttribute('aria-pressed', String(r)); }
       keep.hidden = !(saved || (lesson && isRead(k, lesson)));
     };
-    try { localStorage.getItem('heliocodex-saved'); save.hidden = false; if (read) read.hidden = false; show(); } catch (e) { /* storage refused: the buttons stay hidden */ }
+    try { localStorage.getItem('heliocodex-saved'); save.hidden = false; if (lesson) for (const read of reads) read.hidden = false; show(); } catch (e) { /* storage refused: the buttons stay hidden */ }
     save.addEventListener('click', () => {
       const k = toggleSaved(load(), path, title);
       if (!isSaved(k, path) && !isSaved(load(), path)) { note('Your saved list is full: remove a page first'); return; }
       if (!write(k)) { note('This browser would not keep it'); return; }
       announce(); show(); note(isSaved(k, path) ? 'Page saved' : 'Page removed');
     });
-    read?.addEventListener('click', () => {
+    for (const read of reads) read.addEventListener('click', () => {
       if (!lesson) return;
       const k = toggleRead(load(), lesson);
       if (!write(k)) { note('This browser would not keep it'); return; }
