@@ -1,5 +1,7 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "National Park Service, Grand Prismatic Spring", url: "https://www.nps.gov/features/yell/ofvec/exhibits/treasures/thermals/hotspring/grandprismatic.htm" }
   - { label: "NASA, Europa: ingredients for life", url: "https://science.nasa.gov/mission/europa-clipper/why-europa-ingredients-for-life" }
   - { label: "NOAA, What is a hydrothermal vent?", url: "https://oceanservice.noaa.gov/facts/vents.html" }
   - { label: "US National Park Service, Life in extreme heat (Yellowstone)", url: "https://www.nps.gov/yell/learn/nature/life-in-extreme-heat.htm" }

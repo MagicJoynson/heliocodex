@@ -1,5 +1,10 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "ESA: Planck and the cosmic microwave background", url: "https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_and_the_cosmic_microwave_background" }
+  - { label: "NASA/IPAC Extragalactic Database", url: "https://ned.ipac.caltech.edu/" }
+  - { label: "Riess and others (2022): the Hubble constant", url: "https://arxiv.org/abs/2112.04510" }
+  - { label: "Planck Collaboration (2018): cosmological parameters", url: "https://arxiv.org/abs/1807.06209" }
   - { label: "NASA, Large scale structures", url: "https://science.nasa.gov/universe/galaxies/large-scale-structures/" }
   - { label: "Sloan Digital Sky Survey, Data Release 18", url: "https://www.sdss.org/" }
   - { label: "Tully et al. 2014, Nature 513, 71", url: "https://doi.org/10.1038/nature13674" }

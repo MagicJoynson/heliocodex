@@ -1,5 +1,7 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "KQED Quest: Stars and sand grains (a rough estimate)", url: "https://kqed.org/quest/957/stars-and-sand-grains" }
   - { label: "Planck Collaboration, Planck 2018 results. VI. Cosmological parameters", url: "https://arxiv.org/abs/1807.06209" }
   - { label: "Conselice et al., The evolution of galaxy number density at z < 8 and its implications (2016)", url: "https://arxiv.org/abs/1607.03909" }
   - { label: "ESA, How many stars are there in the Universe?", url: "https://www.esa.int/Science_Exploration/Space_Science/Herschel/How_many_stars_are_there_in_the_Universe" }

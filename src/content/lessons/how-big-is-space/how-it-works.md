@@ -1,5 +1,9 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "NASA: the Milky Way (Imagine the Universe)", url: "https://imagine.gsfc.nasa.gov/science/objects/milkyway1.html" }
+  - { label: "NASA: Voyager 2 enters interstellar space", url: "https://www.nasa.gov/news-release/nasas-voyager-2-probe-enters-interstellar-space/" }
+  - { label: "GRAVITY Collaboration (2019): the distance to the Galactic centre", url: "https://arxiv.org/abs/1904.05721" }
   - { label: "NASA NSSDC planetary fact sheets", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" }
   - { label: "NASA, where the Voyagers are now", url: "https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/" }
   - { label: "NASA, the Oort cloud", url: "https://science.nasa.gov/solar-system/oort-cloud/" }

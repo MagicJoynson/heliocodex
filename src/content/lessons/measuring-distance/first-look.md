@@ -1,5 +1,7 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "NASA: Voyager 1’s Pale Blue Dot", url: "https://science.nasa.gov/mission/voyager/voyager-1s-pale-blue-dot/" }
   - { label: "NASA/JPL astrodynamic parameters", url: "https://ssd.jpl.nasa.gov/astro_par.html" }
   - { label: "NASA NSSDC Moon fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
   - { label: "NASA NSSDC Mars fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html" }

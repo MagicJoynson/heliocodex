@@ -1,5 +1,8 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "ESO, First image of a black hole (eso1907)", url: "https://www.eso.org/public/news/eso1907/" }
+  - { label: "ESO, Stars around Sgr A* in July 2021 (eso2119e)", url: "https://www.eso.org/public/images/eso2119e/" }
   - { label: "ESO, Astronomers reveal first image of the black hole at the heart of our galaxy (2022)", url: "https://www.eso.org/public/news/eso2208-eht-mw/" }
   - { label: "ESO, First successful test of Einstein’s general relativity near a supermassive black hole (2018)", url: "https://www.eso.org/public/news/eso1825/" }
   - { label: "ESO, The centre of the Milky Way (NACO image)", url: "https://www.eso.org/public/images/eso0846a/" }

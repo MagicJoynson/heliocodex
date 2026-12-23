@@ -1,5 +1,11 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "Bessel, On the parallax of 61 Cygni (MNRAS, 1838)", url: "https://articles.adsabs.harvard.edu/pdf/1838MNRAS...4..152B" }
+  - { label: "Cambridge University Library, Footprints of the Lion: Glory and Gravity", url: "https://wwwe.lib.cam.ac.uk/CUL/exhibitions/Footprints_of_the_Lion/gravity_glory.html" }
+  - { label: "London Review of Books, Wilding, The Strangest Piece of News", url: "https://www.lrb.co.uk/the-paper/v33/n11/nick-wilding/the-strangest-piece-of-news" }
+  - { label: "MacTutor, Galileo", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Galileo/" }
+  - { label: "MacTutor, Copernicus", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Copernicus/" }
   - { label: "Copernicus (trans. Wallis), On the Revolutions of the Heavenly Spheres, Internet Archive", url: "https://archive.org/download/OnTheRevolutionsOfTheHeavenlySpheres/The%20Revolutions%20of%20the%20Heavenly%20Spheres_djvu.txt" }
   - { label: "Cambridge University HPS, Copernicus's Book", url: "https://www.sites.hps.cam.ac.uk/starry/coperbooks.html" }
   - { label: "Galileo (trans. Carlos), The Sidereal Messenger, Internet Archive", url: "https://www.archive.org/download/siderealmessenge80gali/siderealmessenge80gali_djvu.txt" }

@@ -1,5 +1,10 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "University of Saint Joseph, Cosmic Calendar", url: "https://ise.usj.edu.mo/?p=8785" }
+  - { label: "NASA Photojournal PIA03379, Yucatan Peninsula", url: "https://photojournal.jpl.nasa.gov/catalog/PIA03379" }
+  - { label: "NASA, Webb delivers deepest infrared image of the universe yet", url: "https://science.nasa.gov/missions/webb/nasas-webb-delivers-deepest-infrared-image-of-universe-yet/" }
+  - { label: "International Chronostratigraphic Chart", url: "https://stratigraphy.org/ICSchart/ChronostratChart2024-12.pdf" }
   - { label: "NASA, Overview of the universe: cosmic history", url: "https://science.nasa.gov/universe/overview/" }
   - { label: "ESA, Planck and the cosmic microwave background", url: "https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_and_the_cosmic_microwave_background" }
   - { label: "Smithsonian National Museum of Natural History, Homo sapiens", url: "https://humanorigins.si.edu/evidence/human-fossils/species/homo-sapiens" }

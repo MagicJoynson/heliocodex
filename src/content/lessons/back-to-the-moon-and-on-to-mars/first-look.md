@@ -1,5 +1,8 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "Colaprete and others, Detection of water in the LCROSS ejecta plume (2010), abstract", url: "https://pubmed.ncbi.nlm.nih.gov/20966242/" }
+  - { label: "NASA, Who has walked on the Moon?", url: "https://science.nasa.gov/moon/moon-walkers/" }
   - { label: "NASA, Artemis", url: "https://www.nasa.gov/humans-in-space/artemis/" }
   - { label: "SpacePolicyOnline, NASA is full steam ahead on Artemis III, IV and V (23 October 2026)", url: "https://spacepolicyonline.com/news/nasa-is-full-steam-ahead-on-artemis-iii-iv-and-v/" }
   - { label: "Colaprete and others, Detection of water in the LCROSS ejecta plume (Science, 2010)", url: "https://doi.org/10.1126/science.1186986" }

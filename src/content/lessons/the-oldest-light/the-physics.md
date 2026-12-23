@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "Fixsen and others, The cosmic microwave background spectrum from the full COBE/FIRAS data set (Astrophysical Journal, 1996)", url: "https://arxiv.org/abs/astro-ph/9605054" }
   - { label: "NASA LAMBDA, COBE/FIRAS monopole spectrum (Table 4 of Fixsen and others, 1996), downloaded 13 November 2026", url: "https://lambda.gsfc.nasa.gov/data/cobe/firas/monopole_spec/firas_monopole_spec_v1.txt" }

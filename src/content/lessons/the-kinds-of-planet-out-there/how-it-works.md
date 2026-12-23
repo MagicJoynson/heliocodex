@@ -1,5 +1,7 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "ESO, ALMA image of HL Tauri (eso1436)", url: "https://www.eso.org/public/news/eso1436/" }
   - { label: "NASA Exoplanet Archive, Planetary Systems Composite Data (fetched 11 November 2026)", url: "https://exoplanetarchive.ipac.caltech.edu/" }
   - { label: "NASA, Exoplanet types", url: "https://science.nasa.gov/exoplanets/planet-types/" }
   - { label: "NASA, Gas giants and hot Jupiters", url: "https://science.nasa.gov/exoplanets/gas-giant/" }

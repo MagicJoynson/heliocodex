@@ -119,7 +119,7 @@ const staging: Scene = {
   },
 };
 
-const saturn = photoScene({ src: '/img/learn/apollo-11-launch-1969.jpg', caption: APOLLO + ' The rocket is 111 metres tall.', say: ['16 July 1969: leaving for the Moon', '111 metres tall, burning nearly 14 tonnes a second'], zoom: [0.96, 1.1], focus: [0.5, 0.45] });
+const saturn = photoScene({ src: '/img/learn/apollo-11-launch-1969.jpg', caption: APOLLO + ' The rocket is 111 metres tall.', say: ['16 July 1969: leaving for the Moon', '111 metres tall, burning about 13 tonnes a second'], zoom: [0.96, 1.1], focus: [0.5, 0.45] });
 
 const landing = photoScene({
   src: '/img/learn/falcon-9-booster-landing-2026.jpg',

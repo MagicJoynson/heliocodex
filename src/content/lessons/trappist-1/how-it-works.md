@@ -1,5 +1,9 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "Greene and others, Thermal emission from the Earth-sized exoplanet TRAPPIST-1 b using JWST (Nature, 2023)", url: "https://arxiv.org/abs/2303.14849" }
+  - { label: "TRAPPIST-1 e, first JWST observations (arXiv 2509.05414)", url: "https://arxiv.org/abs/2509.05414" }
+  - { label: "Agol and others, TRAPPIST-1 timings and masses (arXiv 2010.01074)", url: "https://arxiv.org/abs/2010.01074" }
   - { label: "NASA, TRAPPIST-1", url: "https://science.nasa.gov/exoplanets/trappist1/" }
   - { label: "NASA, How we find and characterise exoplanets", url: "https://science.nasa.gov/exoplanets/how-we-find-and-characterize/" }
   - { label: "NASA, the James Webb Space Telescope", url: "https://science.nasa.gov/mission/webb/" }

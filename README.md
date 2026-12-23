@@ -53,6 +53,7 @@ npm run test:sky
 npm run test:keep
 npm run test:credit
 npm run test:calc
+npm run check:corrections # every link on the built corrections page goes to a page that exists; build first
 npm run check:links     # every external link; takes several minutes, and some publishers answer 403 to scripts
 ```
 

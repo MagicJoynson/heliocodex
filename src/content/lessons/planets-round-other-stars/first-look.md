@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, Exoplanets", url: "https://science.nasa.gov/exoplanets/" }
 questions:

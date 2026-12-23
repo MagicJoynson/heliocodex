@@ -1,5 +1,7 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "NASA StarChild, how fast the Sun goes round the galaxy", url: "https://starchild.gsfc.nasa.gov/docs/StarChild/questions/question18.html" }
   - { label: "OpenStax Astronomy 2e, 25.2 Spiral structure", url: "https://openstax.org/books/astronomy-2e/pages/25-2-spiral-structure" }
   - { label: "Dobbs and Baba 2014, Dawes Review 4: Spiral structures in disc galaxies", url: "https://arxiv.org/abs/1407.5062" }
   - { label: "ESA/Hubble, Out of this whirl: the Whirlpool Galaxy (M51) and companion galaxy (2005)", url: "https://esahubble.org/images/heic0506a/" }

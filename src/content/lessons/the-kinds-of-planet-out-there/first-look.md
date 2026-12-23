@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA Exoplanet Archive, Planetary Systems Composite Data (fetched 11 November 2026)", url: "https://exoplanetarchive.ipac.caltech.edu/" }
   - { label: "NASA, Exoplanet types", url: "https://science.nasa.gov/exoplanets/planet-types/" }

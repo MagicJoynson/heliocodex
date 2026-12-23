@@ -1,5 +1,9 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "Liebert and others, the age of Sirius B (arXiv astro-ph/0507523)", url: "https://arxiv.org/abs/astro-ph/0507523" }
+  - { label: "Ribas and others, Proxima Centauri radiative properties (arXiv 1704.08449)", url: "https://arxiv.org/abs/1704.08449" }
+  - { label: "Leconte and others, runaway greenhouse on Earth-like planets (arXiv 1312.3337)", url: "https://arxiv.org/abs/1312.3337" }
   - { label: "Kopparapu and others 2013, Habitable zones around main-sequence stars: new estimates", url: "https://arxiv.org/abs/1301.6674" }
   - { label: "NASA, Venus facts", url: "https://science.nasa.gov/venus/venus-facts/" }
   - { label: "NASA, Mars facts", url: "https://science.nasa.gov/mars/facts/" }

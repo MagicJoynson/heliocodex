@@ -1,5 +1,9 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "Schouws and others (2024): JADES-GS-z14-0 at z = 14.1793", url: "https://arxiv.org/abs/2409.20549" }
+  - { label: "Gaia archive (DR3 radial velocities)", url: "https://gea.esac.esa.int/archive/" }
+  - { label: "ESA Gaia: science performance", url: "https://www.cosmos.esa.int/web/gaia/science-performance" }
   - { label: "Gaia Data Release 3 (ESA/Gaia/DPAC): radial velocities of Kapteyn's Star and Barnard's Star, from the Gaia archive. Gaia data are under CC BY-NC 3.0 IGO; individual values quoted here with credit", url: "https://www.cosmos.esa.int/web/gaia/dr3" }
   - { label: "Cherepashchuk, Dodin and Postnov, Unique microquasar SS433: new results, new issues (Physics-Uspekhi, 2025): the jet speed over 45 years and the shifted centre of the moving lines", url: "https://arxiv.org/abs/2506.01106" }
   - { label: "Margon, Observations of SS 433 (Annual Review of Astronomy and Astrophysics, 1984)", url: "https://doi.org/10.1146/annurev.aa.22.090184.002451" }
@@ -62,7 +66,7 @@ z_\text{average} &= \gamma - 1 \\
 \end{aligned}
 $$
 
-That is a shift of about 10,600 km a second, or 23 nm at the red hydrogen line. What is seen, at whatever angle the jets point, is a centre of symmetry about 20 nm, or 11,000 km a second, to the red of where the line should be. It is the slowing of moving clocks, seen in a star.
+That is a shift of about 10,600 km a second, or 23 nm at the red hydrogen line. What is seen, at whatever angle the jets point, is a centre of symmetry about 23 nm, or nearly 11,000 km a second, to the red of where the line should be. It is the slowing of moving clocks, seen in a star.
 
 <figure class="photo">
   <img src="/img/learn/charts/two-doppler-rules.svg" alt="A graph of redshift against speed, from zero to six tenths of the speed of light. Above the axis, a straight line for the everyday rule and a curve that bends upwards above it for Einstein's rule, both for sources moving away. Below the axis, a straight line and a curve that bends back towards the axis, for sources coming towards us. A dashed vertical line marks the speed of SS 433's jets." width="800" height="760" loading="lazy" />

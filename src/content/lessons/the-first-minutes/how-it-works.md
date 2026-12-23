@@ -1,5 +1,8 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "Davis and Lineweaver, expanding confusion (arXiv astro-ph/0310808)", url: "https://arxiv.org/abs/astro-ph/0310808" }
+  - { label: "Kragh, the history and meanings of the term Big Bang (arXiv 1301.0219)", url: "https://arxiv.org/abs/1301.0219" }
   - { label: "NASA, cosmic history", url: "https://science.nasa.gov/universe/overview/" }
   - { label: "ESA, Planck and the cosmic microwave background", url: "https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_and_the_cosmic_microwave_background" }
   - { label: "ESA, history of cosmic structure formation", url: "https://www.esa.int/Science_Exploration/Space_Science/Planck/History_of_cosmic_structure_formation" }

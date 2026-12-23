@@ -1,5 +1,9 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "SH0ES, Riess and others 2022 (arXiv 2112.04510)", url: "https://arxiv.org/abs/2112.04510" }
+  - { label: "Davis and Lineweaver, expanding confusion (arXiv astro-ph/0310808)", url: "https://arxiv.org/abs/astro-ph/0310808" }
+  - { label: "NASA, JADES-GS-z14-0", url: "https://science.nasa.gov/asset/webb/jades-gs-z14-0-pullout-nircam/" }
   - { label: "NASA, cosmic history", url: "https://science.nasa.gov/universe/overview/" }
   - { label: "Particle Data Group, review of Big Bang nucleosynthesis (2024)", url: "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-bbang-nucleosynthesis.pdf" }
   - { label: "ESA, Planck and the cosmic microwave background", url: "https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_and_the_cosmic_microwave_background" }

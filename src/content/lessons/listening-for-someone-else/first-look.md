@@ -1,5 +1,10 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "NASA Imagine the Universe, The Milky Way galaxy", url: "https://imagine.gsfc.nasa.gov/science/objects/milkyway1.html" }
+  - { label: "NASA, Beyond Earth: a chronicle of deep space exploration", url: "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf" }
+  - { label: "SETI Institute, the Arecibo message", url: "https://www.seti.org/research/seti-101/arecibo-message/" }
+  - { label: "Cocconi and Morrison, Searching for interstellar communications (Cosmic Search reprint)", url: "https://bigear.org/vol1no1/interste.htm" }
   - { label: "SETI Institute, Project Ozma", url: "https://www.seti.org/research/seti-101/project-ozma/" }
   - { label: "Big Ear Radio Observatory, The Big Ear Wow! Signal: What We Know and Don't Know After 20 Years", url: "http://www.bigear.org/wow20th.htm" }
   - { label: "Big Ear Radio Observatory, Explanation of the Code 6EQUJ5 on the Wow! Computer Printout", url: "http://www.bigear.org/6equj5.htm" }

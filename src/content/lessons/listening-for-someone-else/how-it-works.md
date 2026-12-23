@@ -1,5 +1,9 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "NASA Imagine the Universe, The Milky Way galaxy", url: "https://imagine.gsfc.nasa.gov/science/objects/milkyway1.html" }
+  - { label: "INAF, The message of Arecibo", url: "https://play.inaf.it/en/the-message-of-arecibo/" }
+  - { label: "SETI Institute, the Arecibo message", url: "https://www.seti.org/research/seti-101/arecibo-message/" }
   - { label: "SETI Institute, Project Ozma", url: "https://www.seti.org/research/seti-101/project-ozma/" }
   - { label: "Big Ear Radio Observatory, The Big Ear Wow! Signal: What We Know and Don't Know After 20 Years", url: "http://www.bigear.org/wow20th.htm" }
   - { label: "Big Ear Radio Observatory, Explanation of the Code 6EQUJ5 on the Wow! Computer Printout", url: "http://www.bigear.org/6equj5.htm" }
@@ -27,7 +31,7 @@ questions:
 ---
 **The first search.** Drake's search was called Project Ozma. It used the 85-foot (26 metre) dish at Green Bank in West Virginia, from April to July 1960. The two stars were Tau Ceti and Epsilon Eridani, each about 11 light years away. He tuned to 1,420 megahertz, the natural radio note of hydrogen, on the reasoning that any astronomer anywhere would know it. Apart from one false alarm, probably from an aircraft's radar, there was only static.
 
-**Reading "6EQUJ5".** The telescope's computer printed one character for the strength of the signal in each ten seconds or so: the digits 1 to 9, then A for 10, B for 11 and so on. The famous six characters are therefore six numbers.
+**Reading "6EQUJ5".** The telescope's computer printed one character for the strength of the signal every 12 seconds: the digits 1 to 9, then A for 10, B for 11 and so on. The famous six characters are therefore six numbers.
 
 | Character | 6 | E | Q | U | J | 5 |
 |---|---|---|---|---|---|---|

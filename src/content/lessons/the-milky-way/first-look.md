@@ -1,5 +1,9 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "ESO, First image of the black hole at the heart of our galaxy (eso2208)", url: "https://www.eso.org/public/news/eso2208-eht-mw/" }
+  - { label: "NASA, Webb digs into the structural origins of disk galaxies (thickness of the Milky Way)", url: "https://science.nasa.gov/missions/webb/nasas-webb-digs-into-structural-origins-of-disk-galaxies/" }
+  - { label: "NASA StarChild, how fast the Sun goes round the galaxy", url: "https://starchild.gsfc.nasa.gov/docs/StarChild/questions/question18.html" }
   - { label: "NASA, Galaxies", url: "https://science.nasa.gov/universe/galaxies/" }
   - { label: "ESA, Gaia factsheet", url: "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Gaia_factsheet" }
   - { label: "Nobel Prize in Physics 2020: black holes and the centre of our galaxy", url: "https://www.nobelprize.org/prizes/physics/2020/summary/" }

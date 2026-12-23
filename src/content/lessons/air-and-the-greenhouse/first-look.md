@@ -1,5 +1,13 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "NOAA GML, monthly Mauna Loa carbon dioxide data", url: "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.txt" }
+  - { label: "NASA NSSDC Venus fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html" }
+  - { label: "NASA NSSDC Mars fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html" }
+  - { label: "NASA NSSDC Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
+  - { label: "NASA image iss059e027932", url: "https://images.nasa.gov/details/iss059e027932" }
+  - { label: "NASA, Mariner 10", url: "https://science.nasa.gov/mission/mariner-10/" }
+  - { label: "NASA image PIA23791, Venus from Mariner 10", url: "https://images.nasa.gov/details/PIA23791" }
   - { label: "NASA, Venus facts", url: "https://science.nasa.gov/venus/venus-facts/" }
   - { label: "NASA, Earth facts", url: "https://science.nasa.gov/earth/facts/" }
   - { label: "NASA, Mars facts", url: "https://science.nasa.gov/mars/facts/" }

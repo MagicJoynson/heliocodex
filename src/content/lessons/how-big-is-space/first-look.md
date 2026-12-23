@@ -1,5 +1,7 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "NASA: the Milky Way (Imagine the Universe)", url: "https://imagine.gsfc.nasa.gov/science/objects/milkyway1.html" }
   - { label: "NASA NSSDC planetary fact sheets", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" }
   - { label: "NASA NSSDC Sun fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
   - { label: "Reylé and others, The 10 parsec sample in the Gaia era (Astronomy and Astrophysics, 2021): the Gaia parallax of Proxima Centauri, credited ESA/Gaia/DPAC", url: "https://doi.org/10.1051/0004-6361/202140985" }

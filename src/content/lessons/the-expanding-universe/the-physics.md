@@ -1,5 +1,8 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "Friedmann, Uber die Krummung des Raumes (1922)", url: "https://doi.org/10.1007/BF01332580" }
+  - { label: "H0DN Collaboration, the Local Distance Network (arXiv 2510.23823)", url: "https://arxiv.org/abs/2510.23823" }
   - { label: "Planck Collaboration, Planck 2018 results VI: cosmological parameters (Astronomy and Astrophysics, 2020)", url: "https://arxiv.org/abs/1807.06209" }
   - { label: "Riess and others (SH0ES), A comprehensive measurement of the local value of the Hubble constant with 1 km/s/Mpc uncertainty (Astrophysical Journal Letters, 2022)", url: "https://arxiv.org/abs/2112.04510" }
   - { label: "Freedman and others (CCHP), Status report on the Chicago-Carnegie Hubble Program: measurement of the Hubble constant using the Hubble and James Webb space telescopes (Astrophysical Journal, 2025)", url: "https://arxiv.org/abs/2408.06153" }

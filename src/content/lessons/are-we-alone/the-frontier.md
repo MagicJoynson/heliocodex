@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "Bryson and others 2021, rocky habitable-zone planets round Sun-like stars from Kepler data", url: "https://arxiv.org/abs/2010.14812" }
   - { label: "Cassan and others 2012, one or more bound planets per Milky Way star", url: "https://arxiv.org/abs/1202.0903" }

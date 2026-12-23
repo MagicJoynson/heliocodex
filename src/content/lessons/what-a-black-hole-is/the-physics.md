@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA/JPL astrodynamic parameters", url: "https://ssd.jpl.nasa.gov/astro_par.html" }
   - { label: "Nobel Prize in Physics 2020, popular information", url: "https://www.nobelprize.org/prizes/physics/2020/popular-information/" }

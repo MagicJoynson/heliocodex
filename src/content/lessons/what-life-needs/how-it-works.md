@@ -1,5 +1,13 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "Woods Hole, 1979: the smoking gun", url: "https://www.whoi.edu/feature/history-hydrothermal-vents/discovery/1979-2.html" }
+  - { label: "NASA NSSDC Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
+  - { label: "Meadows and others 2018, oxygen as a biosignature", url: "https://arxiv.org/abs/1705.07560" }
+  - { label: "The Astrobiology Primer (arXiv astro-ph/0610926)", url: "https://arxiv.org/abs/astro-ph/0610926" }
+  - { label: "BioNumbers, bacteria respiring in sea ice brine at −20 °C", url: "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=108050" }
+  - { label: "University of Maryland, Deinococcus radiodurans", url: "https://science.umd.edu/labs/delwiche/bsci348s/lec/Deinococcus.html" }
+  - { label: "PMC4650120, early animal evolution", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4650120/" }
   - { label: "NASA, Europa: ingredients for life", url: "https://science.nasa.gov/mission/europa-clipper/why-europa-ingredients-for-life" }
   - { label: "NOAA, What is a hydrothermal vent?", url: "https://oceanservice.noaa.gov/facts/vents.html" }
   - { label: "US National Park Service, Life in extreme heat (Yellowstone)", url: "https://www.nps.gov/yell/learn/nature/life-in-extreme-heat.htm" }

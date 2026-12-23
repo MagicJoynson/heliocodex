@@ -1,5 +1,11 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "Kramer and others, Strong-field gravity tests with pulsars (arXiv)", url: "https://arxiv.org/pdf/2407.16540" }
+  - { label: "Bergemann and others, The Chemical Composition of the Sun (arXiv)", url: "https://arxiv.org/pdf/2503.05402" }
+  - { label: "MacTutor, Cecilia Payne-Gaposchkin", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Payne-Gaposchkin/" }
+  - { label: "Leavitt, Periods of 25 Variable Stars in the Small Magellanic Cloud, Harvard Circular 173 (1912)", url: "https://articles.adsabs.harvard.edu/pdf/1912HarCi.173....1L" }
+  - { label: "MacTutor, Henrietta Leavitt", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Leavitt/" }
   - { label: "Library of Congress, Henrietta Swan Leavitt", url: "https://blogs.loc.gov/inside_adams/2019/12/henriettaleavitt/" }
   - { label: "Harvard Center for Astrophysics, Remembering Astronomer Henrietta Swan Leavitt", url: "https://www.cfa.harvard.edu/news/remembering-astronomer-henrietta-swan-leavitt" }
   - { label: "Carnegie Institution, 1912: Henrietta Leavitt Discovers the Distance Key", url: "https://cosmology.carnegiescience.edu/timeline/1912.html" }

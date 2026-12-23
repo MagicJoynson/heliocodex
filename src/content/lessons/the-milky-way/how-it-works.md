@@ -1,5 +1,9 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "NASA, Hubble shows the Milky Way is destined for a head-on collision with Andromeda (2012)", url: "https://science.nasa.gov/missions/hubble/nasas-hubble-shows-milky-way-is-destined-for-head-on-collision-with-andromeda-galaxy/" }
+  - { label: "NASA, Webb digs into the structural origins of disk galaxies (thickness of the Milky Way)", url: "https://science.nasa.gov/missions/webb/nasas-webb-digs-into-structural-origins-of-disk-galaxies/" }
+  - { label: "NASA StarChild, how fast the Sun goes round the galaxy", url: "https://starchild.gsfc.nasa.gov/docs/StarChild/questions/question18.html" }
   - { label: "Reid and others, Trigonometric parallaxes of high-mass star forming regions: our view of the Milky Way (The Astrophysical Journal, 2019), Table 2", url: "https://arxiv.org/abs/1910.03357" }
   - { label: "NASA, Galaxies", url: "https://science.nasa.gov/universe/galaxies/" }
   - { label: "ESA, Gaia factsheet", url: "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Gaia_factsheet" }

@@ -1,5 +1,9 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "NASA NSSDC, Sun Fact Sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
+  - { label: "NIST, Periodic Table of the Elements", url: "https://physics.nist.gov/PhysRefData/Elements/per_noframes.html" }
+  - { label: "National Nanotechnology Initiative, Just how small is nano?", url: "https://www.nano.gov/about-nanotechnology/just-how-small-is-nano" }
   - { label: "Rutherford, The scattering of alpha and beta particles by matter and the structure of the atom (Philosophical Magazine 21, 1911), transcription at ChemTeam", url: "https://chemteam.info/Chem-History/Rutherford-1911/Rutherford-1911.html" }
   - { label: "American Institute of Physics, Alpha particles and the atom (Rutherford, Geiger and Marsden)", url: "https://history.aip.org/exhibits/rutherford/sections/alpha-particles-atom.html" }
   - { label: "HyperPhysics (Georgia State University), Coupling constants for the fundamental forces", url: "https://hyperphysics.gsu.edu/hbase/Forces/couple.html" }

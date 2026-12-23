@@ -1,5 +1,19 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "International Chronostratigraphic Chart", url: "https://stratigraphy.org/ICSchart/ChronostratChart2024-12.pdf" }
+  - { label: "NASA: Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
+  - { label: "US Department of Energy: the bombing of Hiroshima", url: "https://www.osti.gov/opennet/manhattan-project-history/Events/1945/hiroshima.htm" }
+  - { label: "Silber and others: sample return capsules and meteors", url: "https://arxiv.org/abs/2310.01629" }
+  - { label: "Connelly and others (2012): the age of the first solids", url: "https://pubmed.ncbi.nlm.nih.gov/23118187/" }
+  - { label: "NASA: Hayabusa2", url: "https://science.nasa.gov/mission/hayabusa-2/" }
+  - { label: "NASA: DART changed the asteroid’s motion", url: "https://www.nasa.gov/news-release/nasa-confirms-dart-mission-impact-changed-asteroids-motion-in-space/" }
+  - { label: "JPL Small-Body Database: Apophis", url: "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=99942&phys-par=1" }
+  - { label: "JPL Fireball Data", url: "https://ssd-api.jpl.nasa.gov/fireball.api?date-min=2013-02-15&date-max=2013-02-16" }
+  - { label: "NASA: 115 years since the Tunguska impact", url: "https://www.nasa.gov/solar-system/115-years-ago-the-tunguska-asteroid-impact-event/" }
+  - { label: "French: Traces of Catastrophe, chapter 1", url: "https://www.lpi.usra.edu/publications/books/CB-954/chapter1.pdf" }
+  - { label: "Lunar and Planetary Institute: Barringer Meteor Crater", url: "https://www.lpi.usra.edu/science/kring/epo_web/impact_cratering/enviropages/Barringer/barringerstartpage.html" }
+  - { label: "Lunar and Planetary Institute: the Chicxulub impact crater", url: "https://www.lpi.usra.edu/features/chicxulub/" }
   - { label: "NASA Earth Observatory, A cosmic explosion over Siberia (Tunguska, 50 to 100 metres)", url: "https://science.nasa.gov/earth/earth-observatory/a-cosmic-explosion-over-siberia-154488" }
   - { label: "NASA/JPL CNEOS, Additional details on the large fireball event over Russia on Feb. 15, 2013", url: "https://cneos.jpl.nasa.gov/news/fireball_130301.html" }
   - { label: "NASA, Meteors and meteorites: facts", url: "https://science.nasa.gov/solar-system/meteors-meteorites/facts/" }

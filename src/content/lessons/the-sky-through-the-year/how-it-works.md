@@ -1,5 +1,8 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "NSSDC: Moon fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
+  - { label: "EarthSky: when the March equinox changes constellation", url: "https://earthsky.org/human-world/when-will-the-age-of-aquarius-begin/" }
   - { label: "NASA, From Stargazers to Starships: the path of the Sun, the ecliptic", url: "https://pwg.gsfc.nasa.gov/stargaze/Secliptc.htm" }
   - { label: "NASA, From Stargazers to Starships: precession", url: "https://pwg.gsfc.nasa.gov/stargaze/Sprecess.htm" }
   - { label: "NASA Space Place, Constellations and the night sky through the year", url: "https://spaceplace.nasa.gov/starfinder2/en/" }

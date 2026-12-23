@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "ESO, Astronomers reveal first image of the black hole at the heart of our galaxy (2022)", url: "https://www.eso.org/public/news/eso2208-eht-mw/" }
   - { label: "ESO, First successful test of Einstein’s general relativity near a supermassive black hole (2018)", url: "https://www.eso.org/public/news/eso1825/" }

@@ -1,5 +1,13 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "RocketSTEM, 100 years ago Edwin Hubble settled astronomy's Great Debate", url: "https://www.rocketstem.org/2025/01/25/100-years-ago-edwin-hubble-settled-astronomys-great-debate/" }
+  - { label: "ESA Science, Stellar distances", url: "https://sci.esa.int/web/education/-/35616-stellar-distances" }
+  - { label: "NASA APOD, The 1920 Great Debate (Curtis and Shapley)", url: "https://apod.nasa.gov/debate/1920/cs_real.html" }
+  - { label: "NASA Imagine the Universe, The Milky Way", url: "https://imagine.gsfc.nasa.gov/science/objects/milkyway1.html" }
+  - { label: "Smithsonian Air and Space Quarterly, Edwin Hubble", url: "https://airandspace.si.edu/air-and-space-quarterly/issue-15/edwin-hubble-astronomy" }
+  - { label: "Check Your Change, UK 1p specifications", url: "https://www.checkyourchange.co.uk/1p/" }
+  - { label: "Utrecht University, Transit of Venus bibliography, 18th century", url: "https://webspace.science.uu.nl/~gent0113/venus/venus_text18.htm" }
   - { label: "NASA Goddard NSSDC, Moon Fact Sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
   - { label: "NASA Goddard, How distant is the Moon? (Hipparchus)", url: "https://pwg.gsfc.nasa.gov/stargaze/Shipparc.htm" }
   - { label: "Folkner et al., The Planetary and Lunar Ephemerides DE430 and DE431 (NASA ILRS)", url: "https://ilrs.gsfc.nasa.gov/docs/2014/196C.pdf" }

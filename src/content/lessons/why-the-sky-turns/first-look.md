@@ -1,5 +1,7 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "NSSDC: Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
   - { label: "NASA, From Stargazers to Starships: the celestial sphere", url: "https://pwg.gsfc.nasa.gov/stargaze/Scelsph.htm" }
   - { label: "ESO, Stars circle over the Residencia at Cerro Paranal", url: "https://www.eso.org/public/images/potw1313a/" }
   - { label: "Sky & Telescope, Meet Kochab, a guardian of the pole", url: "https://skyandtelescope.org/astronomy-news/meet-kochab-guardian-pole/" }

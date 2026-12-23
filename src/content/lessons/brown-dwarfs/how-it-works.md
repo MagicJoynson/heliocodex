@@ -1,5 +1,10 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "Updated orbit of Luhman 16 (quoted in Weather on Other Worlds VI)", url: "https://arxiv.org/abs/2107.10995" }
+  - { label: "Allers and others (2020): wind speed on a brown dwarf", url: "https://pubmed.ncbi.nlm.nih.gov/32273464/" }
+  - { label: "Golimowski and others: temperatures of L and T dwarfs", url: "https://arxiv.org/abs/astro-ph/0402475" }
+  - { label: "Rebolo and others: the lithium test in the Pleiades", url: "https://arxiv.org/abs/astro-ph/9607002" }
   - { label: "Spiegel, Burrows and Milsom, The Deuterium-Burning Mass Limit for Brown Dwarfs and Giant Planets", url: "https://arxiv.org/abs/1008.5150" }
   - { label: "Burrows et al., The theory of brown dwarfs and extrasolar giant planets", url: "https://arxiv.org/abs/astro-ph/0103383" }
   - { label: "Oppenheimer, Kulkarni and Stauffer, Brown Dwarfs", url: "https://arxiv.org/abs/astro-ph/9812091" }
@@ -56,7 +61,7 @@ questions:
 
 A brown dwarf does not stay in one class. As it cools it slides down the table, the heavier ones more slowly.
 
-**The nearest.** Luhman 16 is a pair of brown dwarfs 6.5 light years away in the southern constellation Vela. Only the three stars of Alpha Centauri and Barnard's Star are nearer. Kevin Luhman found the pair in 2013 in pictures taken by NASA's WISE satellite, by looking for anything that had moved between one picture and the next. The two are about 35 and 29 times the mass of Jupiter, and circle each other every 27 years. The map was made by Ian Crossfield and others with the Very Large Telescope in Chile, by watching the brighter and darker patches turn into and out of view. The James Webb Space Telescope has since found water vapour, methane and clouds of fine rock grains at about 900 to 1,000 degrees Celsius.
+**The nearest.** Luhman 16 is a pair of brown dwarfs 6.5 light years away in the southern constellation Vela. Only the three stars of Alpha Centauri and Barnard's Star are nearer. Kevin Luhman found the pair in 2013 in pictures taken by NASA's WISE satellite, by looking for anything that had moved between one picture and the next. The two are about 35 and 29 times the mass of Jupiter, and circle each other about every 27 years. The map was made by Ian Crossfield and others with the Very Large Telescope in Chile, by watching the brighter and darker patches turn into and out of view. The James Webb Space Telescope has since found water vapour, methane and signs of clouds of fine rock grains, in a pair whose temperature is about 900 to 1,000 degrees Celsius.
 
 **The coldest.** WISE 0855−0714 is about 7.4 light years away, the fourth nearest system to the Sun, and was also found by Luhman, in 2014. Its temperature is put at between about 250 and 285 kelvin, which is −23 to 12 °C, depending on how it is worked out. It has perhaps 3 to 10 times the mass of Jupiter, so by the rule of thumb it is no heavier than a large planet, drifting between the stars alone. Whether to call it a brown dwarf or a planet without a sun is a matter of taste.
 

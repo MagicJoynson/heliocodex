@@ -1,5 +1,8 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "NASA NSSDC Sun fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
+  - { label: "Nobel Prize, Albert Einstein biography (Patent Office, 1905)", url: "https://www.nobelprize.org/prizes/physics/1921/einstein/biographical/" }
   - { label: "NIST, Pair of aluminium atomic clocks reveal Einstein’s relativity at a personal scale (2010)", url: "https://www.nist.gov/news-events/news/2010/09/nist-pair-aluminum-atomic-clocks-reveal-einsteins-relativity-personal-scale" }
   - { label: "Richard Pogge, Ohio State University, Real-world relativity: the GPS navigation system", url: "https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps.html" }
   - { label: "CERN, The Large Hadron Collider: facts and figures", url: "https://home.cern/science/accelerators/large-hadron-collider" }

@@ -1,5 +1,14 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "Space.com, How many stars are in the Milky Way?", url: "https://www.space.com/25959-how-many-stars-are-in-the-milky-way.html" }
+  - { label: "SETI Institute, Project Ozma", url: "https://www.seti.org/research/seti-101/project-ozma/" }
+  - { label: "NASA, Juice", url: "https://science.nasa.gov/mission/juice/" }
+  - { label: "NASA news release, potential biosignature found by Perseverance", url: "https://www.nasa.gov/news-release/nasa-says-mars-rover-discovered-potential-biosignature-last-year/" }
+  - { label: "NASA, Mars facts", url: "https://science.nasa.gov/mars/facts/" }
+  - { label: "Early animal evolution (PMC4650120)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4650120/" }
+  - { label: "NASA, Earth facts", url: "https://science.nasa.gov/earth/facts/" }
+  - { label: "Schopf and others 2007, evidence of Archean life (PMC)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC1578735" }
   - { label: "NASA, Astrobiology", url: "https://science.nasa.gov/astrobiology/" }
   - { label: "NASA, Mars 2020: Perseverance rover", url: "https://science.nasa.gov/mission/mars-2020-perseverance/" }
   - { label: "NASA, Europa Clipper", url: "https://science.nasa.gov/mission/europa-clipper/" }

@@ -1,5 +1,8 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "Portree, Mir Hardware Heritage (NASA RP 1357)", url: "https://www.nasa.gov/wp-content/uploads/static/history/SP-4225/documentation/mhh/mirheritage.pdf" }
+  - { label: "NASA History, Space Station 20th: Spacewalking History", url: "https://www.nasa.gov/history/space-station-20th-spacewalking-history/" }
   - { label: "NASA, International Space Station facts and figures", url: "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/" }
   - { label: "NASA, The human body in space", url: "https://www.nasa.gov/humans-in-space/the-human-body-in-space/" }
   - { label: "NASA image library, Shannon Walker on the treadmill (ISS024-E-007998)", url: "https://images.nasa.gov/details/iss024e007998" }

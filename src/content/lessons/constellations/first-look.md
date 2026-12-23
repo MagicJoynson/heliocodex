@@ -1,5 +1,8 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "Gaia archive: Hipparcos new reduction", url: "https://gea.esac.esa.int/archive/" }
+  - { label: "NASA image: the Southern Cross from Columbia", url: "https://images.nasa.gov/details/sts075-351-022" }
   - { label: "NASA Space Place, What are constellations?", url: "https://spaceplace.nasa.gov/constellations/en/" }
   - { label: "HYG star database v4.4, David Nash", url: "https://codeberg.org/astronexus/hyg" }
   - { label: "IAU, The Constellations", url: "https://www.iau.org/IAU/IAU/Astronomy-FAQs/Constellations.aspx" }
@@ -45,7 +48,7 @@ Which ones you can see depends on where you live and the time of year. As the Ea
 
 In the 3D view the figures are drawn as lines between the stars. Leave the Solar System and you can watch them pull out of shape.
 
-**Different peoples, different pictures.** The seven bright stars that people in Britain call the Plough are the Big Dipper in North America, a saucepan in France and a wagon in much of northern Europe. The ancient Greeks made them the tail and back of a Great Bear. Some peoples made pictures without stars at all. Aboriginal Australians see an emu in the dark clouds of dust that cross the Milky Way, with its head beside the Southern Cross.
+**Different peoples, different pictures.** The seven bright stars that people in Britain call the Plough are the Big Dipper in North America, King David’s Chariot in old Irish stories and the Great Chariot in France. The ancient Greeks made them the tail and back of a Great Bear. Some peoples made pictures without stars at all. Aboriginal Australians see an emu in the dark clouds of dust that cross the Milky Way, with its head beside the Southern Cross.
 
 **Where the 88 came from.** About half are very old. The Greek astronomer Ptolemy listed 48 nearly two thousand years ago, and most of those came from Mesopotamia long before him. The rest were added from the 1500s onwards, mostly by Europeans who sailed south and saw stars that never rise over Europe. That is why the southern sky has a telescope, a microscope and an air pump in it. In the 1920s astronomers agreed on the list of 88 and drew fixed borders round each.
 

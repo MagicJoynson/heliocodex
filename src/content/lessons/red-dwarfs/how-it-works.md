@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "Adams and Laughlin, A dying universe (Reviews of Modern Physics, 1997): main-sequence lifetime of a star of 0.1 solar masses", url: "https://arxiv.org/abs/astro-ph/9701131" }
   - { label: "RECONS (Georgia State University), Census of objects nearer than 10 parsecs", url: "http://www.recons.org/census.posted.htm" }
@@ -15,6 +16,7 @@ sources:
   - { label: "Innes 1915, A faint star of large proper motion (Union Observatory Circular 30)", url: "https://articles.adsabs.harvard.edu/pdf/1915CiUO...30..235I" }
   - { label: "Kervella, Thevenin and Lovis 2017, Proxima's orbit around Alpha Centauri (arXiv)", url: "https://arxiv.org/abs/1611.03495" }
   - { label: "Barnard 1916, A small star with large proper-motion (Astronomical Journal 29, 181)", url: "https://articles.adsabs.harvard.edu/pdf/1916AJ.....29..181B" }
+  - { label: "Gaia archive (DR3): Barnard's Star moves 10.39 arcseconds a year", url: "https://gea.esac.esa.int/archive/" }
   - { label: "RECONS (Georgia State University), The 100 nearest star systems", url: "http://www.recons.org/TOP100.posted.htm" }
   - { label: "Basant et al. 2025, Four sub-Earth planets orbiting Barnard's Star from MAROON-X and ESPRESSO (arXiv)", url: "https://arxiv.org/abs/2503.08095" }
   - { label: "France et al. 2020, The high-energy radiation environment around a 10 Gyr M dwarf (arXiv)", url: "https://arxiv.org/abs/2009.01259" }
@@ -25,8 +27,8 @@ sources:
 questions:
   - kind: recall
     q: "How fast does Barnard’s Star move across the sky?"
-    a: "10.3 seconds of arc a year, faster than any other star."
-    why: "At 10.3 seconds of arc a year the star takes about 175 years to move the Moon’s width, which is about 1,800 seconds of arc."
+    a: "10.4 seconds of arc a year, faster than any other star."
+    why: "At 10.4 seconds of arc a year the star takes about 175 years to move the Moon’s width, which is about 1,800 seconds of arc."
   - kind: apply
     q: "A red dwarf below about a third of the Sun’s mass is stirred from top to bottom. What does that do to its fuel?"
     a: "It lets the star use nearly all its hydrogen, not only what is at the centre."
@@ -48,7 +50,7 @@ questions:
 
 **Proxima.** It was found in 1915 by Robert Innes at the Union Observatory in Johannesburg. Its surface is at about 2,900 kelvin and it turns once in about 83 days. Taking all its light and heat together it gives out about 0.16 per cent of the Sun's power, which is one part in about 640. In visible light alone it gives out far less, about one part in 18,000. Both fractions were worked out here from published figures for its luminosity. Full daylight cut by 18,000 times is about the light of late dusk.
 
-**Barnard's Star.** The second nearest red dwarf moves across the sky faster than any other star, 10.3 seconds of arc a year. That is the width of the full Moon in about 175 years. Worked out here. The American astronomer Edward Barnard measured the movement in 1916. The star is coming closer, and in about 10,000 years it will pass 3.75 light years from the Sun.
+**Barnard's Star.** The second nearest red dwarf moves across the sky faster than any other star, 10.4 seconds of arc a year. That is the width of the full Moon in about 175 years. Worked out here. The American astronomer Edward Barnard measured the movement in 1916. The star is coming closer, and in about 10,000 years it will pass 3.75 light years from the Sun.
 
 **Stirred, not layered.** In the Sun, the helium made at the centre stays at the centre. The fuel there runs out while most of the Sun's hydrogen, further out, is never used. A red dwarf below about a third of the Sun's mass is different. It boils from the centre to the surface, so the helium is carried away and fresh hydrogen is carried in. Small fuel tank, tiny flame, and nearly every drop used: that is why they last so long. A star like Barnard's should shine for about 2,500 billion years.
 

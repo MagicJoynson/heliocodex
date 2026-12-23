@@ -1,4 +1,5 @@
 ---
+lastChecked: 2026-12-22
 sources:
   - { label: "ESA, Gaia reveals the past and future of the Sun (11 August 2022)", url: "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Gaia_reveals_the_past_and_future_of_the_Sun" }
   - { label: "ESA/Hubble, Apocalypse when? Hubble casts doubt on certainty of galactic collision (2 June 2025)", url: "https://esahubble.org/news/heic2508/" }

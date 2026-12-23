@@ -1,5 +1,7 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "NASA: path of the eclipse of 2 September 2035", url: "https://eclipse.gsfc.nasa.gov/SEpath/SEpath2001/SE2035Sep02Tpath.html" }
   - { label: "NASA NSSDC Moon fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
   - { label: "NASA Goddard eclipse pages", url: "https://eclipse.gsfc.nasa.gov/eclipse.html" }
   - { label: "NASA, Moon phases", url: "https://science.nasa.gov/moon/moon-phases/" }
@@ -47,7 +49,7 @@ A total eclipse works because of a coincidence. The Sun is about 400 times wider
 
 | | Smallest it looks | Largest it looks |
 |---|---|---|
-| The Sun | 0.525° (early July) | 0.542° (early January) |
+| The Sun | 0.524° (early July) | 0.542° (early January) |
 | The Moon | 0.491° (furthest) | 0.548° (nearest) |
 
 The two ranges overlap. When the Moon looks bigger than the Sun the eclipse is total. When it looks smaller, a ring of Sun is left, and the eclipse is called annular, from the Latin for a ring. The Moon is only just big enough even at its best, which is why the longest total eclipse lasts a few minutes and not hours.

@@ -1,5 +1,7 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "Pogge, Real-world relativity: the GPS navigation system (Ohio State University)", url: "https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps.html" }
   - { label: "NASA/JPL astrodynamic parameters", url: "https://ssd.jpl.nasa.gov/astro_par.html" }
   - { label: "NASA NSSDC Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
   - { label: "NASA NSSDC Moon fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
@@ -104,4 +106,4 @@ $$
 
 For Mercury, ${a = 57.909}$ million km and ${e = 0.2056}$, which gives 0.1035 seconds of arc for each orbit. Mercury goes round 415 times in a century, so the total is 43.0 seconds of arc a century. The amount left unexplained by Newton's law was 43.
 
-*Clocks.* A clock at distance $r$ from a mass runs slow, compared with one far away, by the fraction $GM/(rc^2)$. A clock moving at speed $v$ runs slow by $v^2/(2c^2)$. For the clocks on navigation satellites the first effect is a gain of 46 microseconds a day over clocks on the ground, because they are higher up, and the second is a loss of 7, because they are moving fast. The net gain is 39 microseconds a day. Light travels 11.7 km in that time, so a system that ignored the difference would drift by that much each day.
+*Clocks.* A clock at distance $r$ from a mass runs slow, compared with one far away, by the fraction $GM/(rc^2)$. A clock moving at speed $v$ runs slow by $v^2/(2c^2)$. For the clocks on navigation satellites the first effect is a gain of 45 microseconds a day over clocks on the ground, because they are higher up, and the second is a loss of 7, because they are moving fast. The net gain is 38 microseconds a day. Light travels 11.4 km in that time, so a system that ignored the difference would drift by that much each day.

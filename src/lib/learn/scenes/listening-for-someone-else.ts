@@ -36,7 +36,7 @@ const note: Scene = {
 // ---- 2. the 1977 signal
 const WOW: [string, number][] = [['6', 6], ['E', 14], ['Q', 26], ['U', 30], ['J', 19], ['5', 5]];
 const wow: Scene = {
-  caption: 'A chart to scale of the signal recorded on 15 August 1977 by the Big Ear telescope in Ohio. Each bar is its strength over about ten seconds, in multiples of the background, and the character under it is what the computer printed.',
+  caption: 'A chart to scale of the signal recorded on 15 August 1977 by the Big Ear telescope in Ohio. Each bar is its strength over one 12-second step, in multiples of the background, and the character under it is what the computer printed.',
   stillAt: 6,
   draw({ ctx, w, h, t, say }) {
     backdrop(ctx, w, h, 0.25);

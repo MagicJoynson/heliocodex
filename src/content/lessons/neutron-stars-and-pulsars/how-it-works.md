@@ -1,5 +1,12 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "NANOGrav 15-year data set: evidence for a gravitational-wave background (2023)", url: "https://arxiv.org/abs/2306.16213" }
+  - { label: "C. J. Horowitz and K. Kadau, The breaking strain of neutron star crust (2009)", url: "https://arxiv.org/abs/0904.1986" }
+  - { label: "N. Chamel and P. Haensel, Physics of neutron star crusts (2008)", url: "https://arxiv.org/abs/0812.3955" }
+  - { label: "Nobel Prize in Physics 2019, summary", url: "https://www.nobelprize.org/prizes/physics/2019/summary/" }
+  - { label: "NASA: The Crab Nebula (image article)", url: "https://www.nasa.gov/image-article/crab-nebula-3/" }
+  - { label: "ATNF Pulsar Catalogue (Manchester, Hobbs, Teoh and Hobbs, 2005)", url: "https://www.atnf.csiro.au/research/pulsar/psrcat/" }
   - { label: "Hurley and others, An exceptionally bright flare from SGR 1806-20 (Nature, 2005): spike energy at 15 kpc", url: "https://arxiv.org/abs/astro-ph/0502329" }
   - { label: "NASA Imagine the Universe, Neutron stars", url: "https://imagine.gsfc.nasa.gov/science/objects/neutron_stars1.html" }
   - { label: "NASA, Messier 1 (the Crab Nebula)", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-1/" }

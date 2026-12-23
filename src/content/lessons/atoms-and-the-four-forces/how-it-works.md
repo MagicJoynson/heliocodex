@@ -1,5 +1,9 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "HyperPhysics, Fundamental Forces", url: "https://hyperphysics.gsu.edu/hbase/Forces/funfor.html" }
+  - { label: "Los Alamos National Laboratory, Oganesson", url: "https://www.lanl.gov/science-engineering/periodic-table/element/oganesson" }
+  - { label: "Nobel Prize, James Chadwick facts", url: "https://www.nobelprize.org/prizes/physics/1935/chadwick/facts/" }
   - { label: "Rutherford, The scattering of alpha and beta particles by matter and the structure of the atom (Philosophical Magazine 21, 1911), transcription at ChemTeam", url: "https://chemteam.info/Chem-History/Rutherford-1911/Rutherford-1911.html" }
   - { label: "American Institute of Physics, Alpha particles and the atom (Rutherford, Geiger and Marsden)", url: "https://history.aip.org/exhibits/rutherford/sections/alpha-particles-atom.html" }
   - { label: "HyperPhysics (Georgia State University), Coupling constants for the fundamental forces", url: "https://hyperphysics.gsu.edu/hbase/Forces/couple.html" }

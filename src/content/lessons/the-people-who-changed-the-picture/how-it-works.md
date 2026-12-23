@@ -1,5 +1,12 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "Kirsch and others, The Pulsar in the Crab Nebula (arXiv)", url: "https://arxiv.org/pdf/1511.05211" }
+  - { label: "Kramer and others, Strong-field gravity tests with pulsars (arXiv)", url: "https://arxiv.org/pdf/2407.16540" }
+  - { label: "OpenStax Astronomy 2e, The Spectra of Stars", url: "https://openstax.org/books/astronomy-2e/pages/17-3-the-spectra-of-stars-and-brown-dwarfs" }
+  - { label: "Bergemann and others, The Chemical Composition of the Sun (arXiv)", url: "https://arxiv.org/pdf/2503.05402" }
+  - { label: "Choudhuri, How the Saha Ionization Equation Was Discovered (arXiv)", url: "https://arxiv.org/pdf/1810.10898" }
+  - { label: "MacTutor, Cecilia Payne-Gaposchkin", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Payne-Gaposchkin/" }
   - { label: "Leavitt and Pickering, Periods of 25 variable stars in the Small Magellanic Cloud (Harvard College Observatory Circular 173, 1912)", url: "https://ui.adsabs.harvard.edu/abs/1912HarCi.173....1L/abstract" }
   - { label: "Wikimedia Commons, Leavitt's 1912 figures (public domain)", url: "https://commons.wikimedia.org/wiki/File:Leavitt_1912_figures_1%262.png" }
   - { label: "Royal Astronomical Society, Professor Jocelyn Bell Burnell wins Special Breakthrough Prize", url: "https://ras.ac.uk/news-and-press/news/professor-jocelyn-bell-burnell-wins-special-breakthrough-prize" }

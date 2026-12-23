@@ -1,5 +1,7 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "ESO, is this speck of light an exoplanet? (eso0428)", url: "https://www.eso.org/public/news/eso0428/" }
   - { label: "NASA Exoplanet Archive, planets by discovery method (counted 22 December 2026)", url: "https://exoplanetarchive.ipac.caltech.edu/" }
   - { label: "NASA, How we find and characterize exoplanets", url: "https://science.nasa.gov/exoplanets/how-we-find-and-characterize/" }
   - { label: "NASA Exoplanet Catalog, 51 Pegasi b", url: "https://science.nasa.gov/exoplanet-catalog/51-pegasi-b/" }

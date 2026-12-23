@@ -1,5 +1,7 @@
 ---
+lastChecked: 2026-12-22
 sources:
+  - { label: "NASA, Earth facts (average ocean depth 3.6 km)", url: "https://science.nasa.gov/earth/facts/" }
   - { label: "NASA, tides", url: "https://science.nasa.gov/moon/tides/" }
   - { label: "NASA, Io", url: "https://science.nasa.gov/jupiter/jupiter-moons/io/" }
   - { label: "NASA, Moon facts", url: "https://science.nasa.gov/moon/facts/" }
