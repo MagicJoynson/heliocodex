@@ -172,7 +172,7 @@ const moonR2 = MOON_KM * sk2;
       </figure>
         {isMoon && (
           <figure class="wo-size">
-            <svg viewBox={`0 0 600 ${SH}`} role="img" aria-label={`${b.name} drawn to scale beside ${cmp ? 'our Moon and ' : ''}the edge of ${nameOf(b.parent)}`}>
+            <svg viewBox={`0 0 600 ${parR > 96 ? SH + 30 : SH}`} role="img" aria-label={`${b.name} drawn to scale beside ${cmp ? 'our Moon and ' : ''}the edge of ${nameOf(b.parent)}`}>
               <defs><clipPath id="sframe"><rect x="0" y="0" width="600" height={SH} /></clipPath><radialGradient id="shade" cx="35%" cy="35%" r="75%"><stop offset="0" stop-color="#d9d3c6" /><stop offset="1" stop-color="#6d685f" /></radialGradient>
                 <radialGradient id="limb" gradientUnits="userSpaceOnUse" cx={parCx} cy={scy} r={parR}><stop offset={Math.max(0, 1 - 140 / parR)} stop-color="#2a2722" stop-opacity="0" /><stop offset="1" stop-color="#5a5244" stop-opacity=".9" /></radialGradient>
                 <linearGradient id="fadev" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0" /><stop offset=".22" stop-color="#fff" /><stop offset=".78" stop-color="#fff" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></linearGradient>
@@ -182,7 +182,7 @@ const moonR2 = MOON_KM * sk2;
                 : <circle cx={parCx} cy={scy} r={parR} class="s-par" clip-path="url(#sframe)" />}
               <circle cx={meCx} cy={scy} r={meR} fill="url(#shade)" />
               {cmp && <circle cx={moonCx} cy={scy} r={moonR} class="s-moon" />}
-              <text x={parR > 96 ? 6 : parCx} y={parR > 96 ? SH - 42 : SH - 14} text-anchor={parR > 96 ? "start" : "middle"} class="s-t">{parR > 96 ? `${nameOf(b.parent).replace(/^the /, 'The ')}’s edge` : nameOf(b.parent).replace(/^the /, 'The ')}</text>
+              <text x={parR > 96 ? 6 : parCx} y={parR > 96 ? SH + 18 : SH - 14} text-anchor={parR > 96 ? "start" : "middle"} class="s-t">{parR > 96 ? `${nameOf(b.parent).replace(/^the /, 'The ')}’s edge` : nameOf(b.parent).replace(/^the /, 'The ')}</text>
               <text x={meCx} y={SH - 14} text-anchor="middle" class="s-t me">{b.name}</text>
               {cmp && <text x={moonCx} y={SH - 14} text-anchor="middle" class="s-t">Our Moon</text>}
             </svg>
@@ -191,7 +191,7 @@ const moonR2 = MOON_KM * sk2;
         )}
         {sized && (
           <figure class="wo-size">
-            <svg viewBox={`0 0 600 ${SH}`} role="img" aria-label={`${b.name} drawn to scale beside ${bigOne ? 'our Moon' : REF.name}`}>
+            <svg viewBox={`0 0 600 ${parR > 96 ? SH + 30 : SH}`} role="img" aria-label={`${b.name} drawn to scale beside ${bigOne ? 'our Moon' : REF.name}`}>
               <defs><radialGradient id="shade2" cx="35%" cy="35%" r="75%"><stop offset="0" stop-color="#d9d3c6" /><stop offset="1" stop-color="#6d685f" /></radialGradient></defs>
               <circle cx={c2} cy={scy} r={r2} fill="url(#shade2)" />
               {bigOne
