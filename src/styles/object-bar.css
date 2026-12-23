@@ -1,0 +1,7 @@
+/* the bar under an object's name (lib/object-home.ts) */
+.obj-bar { margin: .9rem 0 1.4rem; }
+.obj-bar ul { display: flex; flex-wrap: wrap; gap: 0 clamp(.7rem, 3vw, 1.6rem); list-style: none; margin: 0; padding: 0; }
+.obj-bar li { margin: 0; padding: 0; max-width: none; }
+.obj-bar li::before { content: none; }
+.obj-bar a { display: inline-flex; align-items: center; min-height: 44px; min-width: 24px; font: 400 1.05rem/1.2 'Spectral', Georgia, serif; color: var(--ink, #ebe6db); text-decoration: none; border-bottom: 1px solid rgb(235 230 219 / .28); }
+.obj-bar a:hover, .obj-bar a[aria-current] { border-bottom-color: var(--accent, #ffb347); }

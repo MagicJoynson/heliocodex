@@ -35,6 +35,7 @@ const toolsAbove = parts[1] === 'learn' && parts.length === 3 && !['facts', 'pac
       </div>
     </nav>
   </div>
+  <p class="foot-motion"><button type="button" role="switch" aria-checked="false" data-motion-switch="reload" hidden><span class="foot-knob" aria-hidden="true"></span>Reduce motion</button></p>
   <p class="foot-top"><a href="#top" data-top hidden>Back to top</a></p>
   <p class="foot-small">Heliocodex is run by FALLINGHIPPO LIMITED, company number 17415391, registered in England and Wales. Registered office: 71-75 Shelton Street, London, England, WC2H 9JQ. It is independent of NASA, ESA and every mission named here, and none of them endorses it. Physical data comes from NASA NSSDC planetary fact sheets, orbits from NASA/JPL Solar System Dynamics, and planet maps from Solar System Scope (CC BY 4.0). See <a href="/sources">Sources</a> for everything we use and how.</p>
 </footer>
@@ -51,7 +52,15 @@ const toolsAbove = parts[1] === 'learn' && parts.length === 3 && !['facts', 'pac
 .foot-h { font: 400 .9375rem/1.4 'IBM Plex Mono', 'Plex Fallback', ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 .3rem; color: #a8a296; }
 .foot-col a { color: #d8d2c5; text-decoration: none; }
 .foot-col a:hover { color: #e9c48a; }
-.foot-top { margin: 1.4rem 0 0; }
+.foot-motion { margin: 1.4rem 0 0; }
+.foot-motion button { display: inline-flex; align-items: center; gap: .7rem; min-height: 44px; padding: 0; font: inherit; color: #d8d2c5; background: none; border: 0; cursor: pointer; }
+.foot-motion button[hidden] { display: none; }
+.foot-knob { position: relative; width: 2.4rem; height: 1.3rem; border: 1px solid #a8a296; border-radius: 1rem; }
+.foot-knob::after { content: ''; position: absolute; top: .15rem; left: .15rem; width: .9rem; height: .9rem; border-radius: 50%; background: #a8a296; }
+[aria-checked="true"] > .foot-knob { border-color: #ffb347; }
+[aria-checked="true"] > .foot-knob::after { left: 1.25rem; background: #ffb347; }
+.foot-motion button:focus-visible { outline: 2px solid #ffb347; outline-offset: 3px; }
+.foot-top { margin: .4rem 0 0; }
 .foot-top a[hidden] { display: none; }
 .foot-top a { color: #d8d2c5; display: inline-flex; align-items: center; min-height: 44px; }
 .foot-small { margin: 1.8rem 0 0; max-width: 46rem; padding-top: 1.2rem; border-top: 1px solid rgba(236,231,220,.12); font-size: .9375rem; max-width: 46rem !important; }

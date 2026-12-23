@@ -105,6 +105,8 @@ export function createJourney(canvas: HTMLCanvasElement, haze: HTMLElement, worl
 
   // ---- driver -------------------------------------------------------------
   let progress = 0;
+  // with motion reduced the fall is a set of still views, one for each block of words: scrolling picks the nearest and it fades in
+  const stops = reduce ? [...document.querySelectorAll<HTMLElement>('.beat[data-p]')].map((b) => Number(b.dataset.p)) : [];
   const pointer: Pointer = { x: 0, y: 0, sx: 0, sy: 0 };
   let text = '';
 
@@ -257,7 +259,11 @@ export function createJourney(canvas: HTMLCanvasElement, haze: HTMLElement, worl
   requestAnimationFrame(frame);
 
   return {
-    setProgress(p) { progress = p; },
+    setProgress(p) {
+      if (!stops.length) { progress = p; return; }
+      const stop = stops.reduce((a, b) => (Math.abs(b - p) < Math.abs(a - p) ? b : a));
+      if (stop !== progress) { progress = stop; canvas.animate([{ opacity: 0.25 }, { opacity: 1 }], { duration: 350 }); }
+    },
     setPointer(x, y) { pointer.x = x; pointer.y = y; },
     readout: () => text,
   };

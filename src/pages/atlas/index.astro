@@ -157,7 +157,7 @@ const KNOWN = { theory: 'Never seen. This comes from theory.', derived: 'Worked 
 
   <section class="row" id="marks">
     <div class="hang"><h2>The landmarks</h2><p class="note">From the smallest to the largest, with where each figure comes from.</p></div>
-    <dl class="landmarks">
+    <dl class="landmarks" data-phone-fold="4" data-phone-fold-what="landmarks">
       {bySize.map((l) => (
         <div id={`mark-${l.id}`}>
           <dt><span class="nm">{l.name}</span> <span class="val">{l.value}</span></dt>
@@ -175,6 +175,7 @@ const KNOWN = { theory: 'Never seen. This comes from theory.', derived: 'Worked 
       <p>The widths and orbits of the worlds come from the same data as the 3D model and the charts, and each chart lists its sources.</p>
     </div>
   </section>
+  <script is:inline src="/folds.js"></script>
 </Reading>
 
 <script>

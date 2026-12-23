@@ -1,5 +1,6 @@
 ---
 import { figcap } from '../lib/figcap';
+import ObjectBar from '../components/ObjectBar.astro';
 import Byline from '../components/Byline.astro';
 import Crumbs from '../components/Crumbs.astro';import PlanetSheet from '../components/PlanetSheet.astro';
 import WorldGlance from '../components/WorldGlance.astro';
@@ -30,6 +31,7 @@ const rows: [string, string][] = [
           <Crumbs trail={[['Solar System', '/worlds'], ['Mars', null]]} />
       <p class="kicker">Fourth planet · 1.52 au from the Sun</p>
           <h1>Mars</h1>
+          <ObjectBar world="mars" name="Mars" />
           <p class="lead">Half the width of Earth, cold, dry and very quiet. Keep scrolling and you will fall all the way to the ground.</p>
       <Byline />
       <WorldGlance world="mars" />

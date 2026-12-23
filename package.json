@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/responsive-images.mjs && node scripts/email-off.mjs && node scripts/csp-hashes.mjs && node scripts/check-budget.mjs && node scripts/check-weight.mjs && node scripts/check-lesson-steps.mjs && node scripts/check-questions.mjs && node scripts/check-lesson-ld.mjs && node scripts/check-figures.mjs && node scripts/keep-assets.mjs",
+    "build": "astro build && node scripts/responsive-images.mjs && node scripts/email-off.mjs && node scripts/csp-hashes.mjs && node scripts/check-budget.mjs && node scripts/check-weight.mjs && node scripts/check-lesson-steps.mjs && node scripts/check-questions.mjs && node scripts/check-lesson-ld.mjs && node scripts/check-figures.mjs && node scripts/check-object-bar.mjs && node scripts/keep-assets.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "facts": "python3 -I scripts/build-facts.py",
@@ -28,7 +28,8 @@
     "test:atlas": "rolldown src/lib/v2/atlas/chart.test.ts --file node_modules/.cache/atlas-test.mjs --platform node --log-level warn && node node_modules/.cache/atlas-test.mjs",
     "test:keep": "rolldown src/lib/keep.test.ts --file node_modules/.cache/keep-test.mjs --platform node --log-level warn && node node_modules/.cache/keep-test.mjs",
     "test:credit": "rolldown src/lib/learn/credit.test.ts --file node_modules/.cache/credit-test.mjs --platform node --log-level warn && node node_modules/.cache/credit-test.mjs",
-    "test:calc": "rolldown src/lib/learn/calc.test.ts --file node_modules/.cache/calc-test.mjs --platform node --log-level warn && node node_modules/.cache/calc-test.mjs"
+    "test:calc": "rolldown src/lib/learn/calc.test.ts --file node_modules/.cache/calc-test.mjs --platform node --log-level warn && node node_modules/.cache/calc-test.mjs",
+    "check:object-bar": "node scripts/check-object-bar.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.4.7",
