@@ -216,3 +216,13 @@ export const edgeKm = (suns: number): number => (2 * G_SI * suns * SUN_KG) / C_S
 export const stretchAt = (suns: number, radii = 1): number => (2 * G_SI * suns * SUN_KG * 2) / (edgeKm(suns) * 1000 * radii) ** 3 / WEIGHT;
 /** Where the difference reaches `limit`, in edge radii. */
 export const breaksAt = (suns: number, limit = 100): number => Math.cbrt(stretchAt(suns) / limit);
+
+// A white dwarf's width from its mass: Nauenberg's relation (1972) for cold carbon and oxygen.
+const EARTH_SURFACE = 9.81;
+export const EARTH_KM = 12742;
+/** Width in km for a mass in Suns, below the limit the formula uses (1.44). */
+export const dwarfKm = (suns: number): number => { const r = suns / 1.44; return 2 * 0.01125 * 696000 * Math.sqrt(r ** (-2 / 3) - r ** (2 / 3)); };
+/** Gravity at its surface, in Earth gravities. */
+export const dwarfG = (suns: number): number => (G_SI * suns * SUN_KG) / (dwarfKm(suns) * 500) ** 2 / EARTH_SURFACE;
+/** Picture units per km in the white dwarf drawing. */
+export const PER_KM = 0.0061;

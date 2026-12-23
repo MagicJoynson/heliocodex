@@ -1,6 +1,6 @@
 // Two more controls: a galaxy sliding behind a lens, and the Moon moved nearer or further to change the tides.
 import { type Parts, type Control, whileSeen } from './tryit-more';
-import { lensed, lensLight, tidePull, SUN_TIDE, MOON_KM, LENS_SOURCE, IN_SUNS, farText, likeOnEarth, NEPTUNES_TO_STAR, edgeKm, stretchAt, breaksAt } from './tryit';
+import { lensed, lensLight, tidePull, SUN_TIDE, MOON_KM, LENS_SOURCE, IN_SUNS, farText, likeOnEarth, NEPTUNES_TO_STAR, edgeKm, stretchAt, breaksAt, EARTH_KM, PER_KM, dwarfKm, dwarfG } from './tryit';
 import { show } from './calc';
 
 const find = <T extends Element>(host: Element, what: string) => host.querySelector<T>(what)!;
@@ -226,3 +226,26 @@ export function hole({ host, slider, value, presets, press, told }: Parts): Cont
   return { draw, back: () => { stop(); fall.value = '0'; } };
 }
 const farKm = (km: number) => (km >= 1e12 ? `${Number((km / 1e12).toPrecision(2))}\u00a0trillion km` : km >= 1e9 ? `${Number((km / 1e9).toPrecision(2))}\u00a0billion km` : km >= 1e6 ? `${Number((km / 1e6).toPrecision(2))}\u00a0million km` : `${Number(km.toPrecision(2)).toLocaleString('en-GB')}\u00a0km`);
+
+export function dwarf({ host, slider, value, presets, press, told }: Parts): Control {
+  const ball = find<SVGCircleElement>(host, '[data-dwarf]'), gone = find<SVGGElement>(host, '[data-gone]'), tag = find<SVGTextElement>(host, '[data-tag]');
+  const width = find<HTMLElement>(host, '[data-width]'), weight = find<HTMLElement>(host, '[data-g]');
+  const draw = () => {
+    const suns = Number(slider.value), over = suns >= 1.4;
+    value.textContent = `${suns.toFixed(2)} Suns`;
+    const km = over ? 0 : dwarfKm(suns), times = km / EARTH_KM;
+    ball.setAttribute('r', String(over ? 0 : km * PER_KM / 2));
+    gone.style.display = over ? '' : 'none';
+    tag.textContent = over ? 'No white dwarf' : 'White dwarf';
+    width.textContent = over ? 'none' : `${Number(km.toPrecision(2)).toLocaleString('en-GB')} km`;
+    const g = over ? 0 : Number(dwarfG(suns).toPrecision(2));
+    weight.textContent = over ? 'none' : g >= 1e6 ? `${g / 1e6} million × Earth’s` : `${g.toLocaleString('en-GB')} × Earth’s`;
+    slider.setAttribute('aria-valuetext', over ? `${value.textContent}: too heavy to hold up.` : `${value.textContent}: ${width.textContent} wide.`);
+    const size = Math.abs(times - 1) < 0.05 ? 'about as wide as the Earth' : times > 1 ? `${times.toFixed(1)} times as wide as the Earth` : `${Math.round(times * 100)}% as wide as the Earth`;
+    told(over ? 'Too heavy. The electrons cannot hold it up. A white dwarf fed this much gas by a partner star is thought to blow itself apart as a supernova.'
+      : suns >= 1.25 ? `Nearly at the limit, and only ${size}. A little more mass now shrinks it fast.`
+      : `${suns.toFixed(2)} Suns of matter in a ball ${size}. Add more and it gets smaller, not bigger.`);
+    press((b) => Math.abs(Number(b.dataset.v) - suns) < 0.005);
+  };
+  return { draw };
+}
