@@ -23,5 +23,5 @@ for year in range(FIRST, LAST + 1):
         found += 1
     if not found: sys.exit(f'nothing found for {year}')
 out.sort(key=lambda e: e['at'])
-json.dump({'source': "Eclipse Predictions by Fred Espenak and Jean Meeus, NASA's GSFC", 'url': 'https://eclipse.gsfc.nasa.gov/OH/OH{year}.html', 'first': FIRST, 'last': LAST, 'eclipses': out}, open('src/data/eclipses.json', 'w'), indent=1)
+json.dump({'source': "Eclipse Predictions by Fred Espenak and Jean Meeus, NASA's GSFC", 'url': 'https://eclipse.gsfc.nasa.gov/eclipse.html', 'first': FIRST, 'last': LAST, 'eclipses': out}, open('src/data/eclipses.json', 'w'), indent=1)
 print(len(out), 'eclipses', FIRST, '-', LAST)
