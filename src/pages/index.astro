@@ -198,7 +198,7 @@ const ways: { name: string; text: string; href: string }[] = [
   .k { font: 400 .9375rem/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-faint); margin: 0 0 .7rem; }
   .reach h2, .look h2, .ways h2, .ss-head h2 { font: 350 clamp(1.8rem, 3.2vw, 2.7rem)/1.1 'Fraunces Variable', 'Fraunces Fallback', Georgia, serif; letter-spacing: -.015em; margin: 0; max-width: 20ch; text-wrap: balance; }
   .credits { margin: 1rem 0 0; font: 300 .875rem/1.5 var(--serif); color: var(--ink-faint); max-width: 60rem; }
-  .credits a { color: var(--accent); }
+  .credits a { color: var(--accent); display: inline-block; padding-block: 2px; }
 
   /* how far will you go: five photographs, each a step further out; the rows grow as they go */
   .reach-row { list-style: none; margin: 2rem 0 0; padding: 0; display: flex; gap: 6px; align-items: flex-start; }
@@ -278,6 +278,8 @@ const ways: { name: string; text: string; href: string }[] = [
   .worlds span { font: 400 .9375rem/1 'IBM Plex Mono', 'Plex Fallback', monospace; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; position: absolute; top: calc(50% + var(--j) * .62); }
   .worlds li { position: relative; display: grid; justify-items: center; min-width: 4.6rem; }
   .worlds a:hover span, .worlds a:focus-visible span { color: var(--accent); }
+  /* the small planets are drawn at their true relative size: what can be pressed is never under 24 px */
+  .worlds a { min-width: 24px; min-height: 24px; align-content: center; justify-content: center; }
   .family figcaption { position: relative; z-index: 2; font: italic 300 .95rem/1.5 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink-soft); max-width: none; padding: 1rem var(--edge) 0; margin-left: 0; }
   .family figcaption > * { max-width: 34em; }
   .family figcaption > * , .family figcaption { text-wrap: pretty; }
@@ -328,7 +330,7 @@ const ways: { name: string; text: string; href: string }[] = [
   .b-list { font: 400 1.04rem/1.6 var(--r-serif); color: var(--ink-faint); margin: 0; }
   .b-list a { white-space: nowrap; color: var(--ink); text-decoration-color: rgba(236,231,220,.25); text-underline-offset: .18em; }
   .b-list a:hover { color: var(--accent); }
-  .b-all { margin-left: .6rem; font: 400 .9375rem/1 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent) !important; }
+  .b-all { display: inline-block; padding-block: 5px 4px; margin-left: .6rem; font: 400 .9375rem/1 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent) !important; }
   .b-refs { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; margin-top: 1rem; }
   .b-more-lessons { margin: .9rem 0 0; font: 300 1.04rem/1.5 var(--r-serif); color: var(--ink-faint); }
   .b-more-lessons .b-all { margin-left: 0; }

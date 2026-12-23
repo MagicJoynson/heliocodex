@@ -2,20 +2,21 @@
 import Crumbs from '../../components/Crumbs.astro';
 // Every star that has a page on the site, as one table that can be narrowed and re-ordered: by constellation, by kind
 // of star, by distance and by how bright it looks. The figures come from the same star file (HYG, from Hipparcos) and
-// the same readings the star pages use. Script adds the controls, which only hide and re-order rows and store nothing;
-// without script the page is the full list, brightest first.
+// the same readings the star pages use. The list travels as data and only one page of fifty rows is written into the
+// document, so it stays quick on a phone. Nothing is stored. Without script the first page shows, with a way to the
+// constellation lists, which hold every star.
 import Reading from '../../layouts/Reading.astro';
 import { pageStars } from '../../lib/sky/starlist';
 import { LY_PER_PC, classOf, starHref } from '../../lib/sky/star';
+import { type Row, rowHtml, CLASS_NAME, PER_PAGE } from '../../lib/sky/tablerows';
 import { compareEntries } from '../../lib/sky/compare';
 const comparable = new Set(compareEntries.map((e) => e.href));
 
-const CLASS_NAME: Record<string, string> = { O: 'O, blue', B: 'B, blue-white', A: 'A, white', F: 'F, yellow-white', G: 'G, yellow', K: 'K, orange', M: 'M, red', D: 'White dwarf' };
 const stars = pageStars().filter((s) => !s.companionOf).map((s) => ({ s, k: classOf(s.spect, s.bv, s.distPc), ly: s.distPc * LY_PER_PC })).sort((a, b) => a.s.appMag - b.s.appMag);
 const cons = [...new Set(stars.map((r) => r.s.constellation).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'en-GB'));
-const ly = (n: number) => (n < 10 ? n.toFixed(2) : n < 1000 ? String(Math.round(n)) : Math.round(n).toLocaleString('en-GB'));
-const mag = (m: number) => { const t = Math.abs(m).toFixed(1); return m < 0 && t !== "0.0" ? "−" + t : t; };
-const lum = (l: number) => (l >= 100 ? Math.round(l).toLocaleString('en-GB') : l >= 1 ? l.toFixed(1).replace(/\.0$/, '') : l >= 0.01 ? l.toFixed(2) : l.toExponential(0).replace('e-', ' × 10⁻').replace('e+', ' × 10'));
+const data: Row[] = stars.map(({ s, k, ly: d }) => [s.slug, s.name, cons.indexOf(s.constellation), k, Number(d.toPrecision(6)), Number(s.appMag.toPrecision(6)), Number(s.lumSun.toPrecision(3)), s.index, s.proper ? 1 : 0, comparable.has(starHref(s)) ? 1 : 0]);
+const json = JSON.stringify({ cons, rows: data }).replace(/</g, '\\u003c');
+const pages = Math.ceil(stars.length / PER_PAGE);
 ---
 <Reading title="Every star, by the numbers" path="/stars/table" description={`${stars.length.toLocaleString('en-GB')} stars with a page on Heliocodex in one table: filter by constellation, kind of star, distance and brightness, and sort by how bright, how near or how luminous.`}>
   <header class="cat-head">
@@ -44,101 +45,100 @@ const lum = (l: number) => (l >= 100 ? Math.round(l).toLocaleString('en-GB') : l
   <script is:inline>if (matchMedia('(max-width: 760px)').matches && !location.search) document.querySelector('[data-fold]').open = false;</script>
   <p class="cat-count" data-count role="status" aria-live="polite">{stars.length.toLocaleString('en-GB')} stars</p>
 
-  <noscript><style>.cat-fold { display: none; } .cat tr[hidden] { display: table-row !important; } @media (max-width: 760px) { .cat tr[hidden] { display: grid !important; } }</style></noscript>
+  <noscript>
+    <style>.cat-fold, .cat-pages { display: none !important; }</style>
+    <p class="cat-note">These are the {PER_PAGE} brightest. Filtering and the other pages need JavaScript; every star is also listed <a href="/stars#constellations">by constellation</a>.</p>
+  </noscript>
   <div class="cat-wrap">
     <table class="cat" data-table>
-      <thead><tr><th scope="col" data-sort="name">Star</th><th scope="col">Constellation</th><th scope="col">Kind</th><th scope="col" class="n" data-sort="near,far">Distance</th><th scope="col" class="n" data-sort="bright,faint">Looks like</th><th scope="col" class="n" data-sort="lum,dim" data-dir="descending,ascending">Gives out</th></tr></thead>
-      <tbody>
-        {stars.map(({ s, k, ly: d }, i) => (
-          <tr hidden={i >= 250} data-k={k} data-d={d.toFixed(1)} data-m={s.appMag.toFixed(1)} data-g={Number(s.lumSun.toPrecision(3))} data-i={s.index}{...(s.proper ? { 'data-p': '' } : {})}{...(comparable.has(starHref(s)) ? { 'data-cmp': s.slug } : {})}>
-            <th scope="row"><a href={starHref(s)}>{s.name}</a></th>
-            <td>{s.constellation}</td>
-            <td>{CLASS_NAME[k] ?? 'Not known'}</td>
-            <td class="n">{ly(d)} ly</td>
-            <td class="n">mag {mag(s.appMag)}</td>
-            <td class="n">{lum(s.lumSun)} Suns</td>
-          </tr>
-        ))}
-      </tbody>
+      <caption class="vh">Stars, {PER_PAGE} to a page</caption>
+      <thead><tr><th scope="col" data-sort="name">Star</th><th scope="col">Constellation</th><th scope="col">Kind</th><th scope="col" class="n" data-sort="near,far">Distance</th><th scope="col" class="n" data-sort="bright,faint">Looks like</th><th scope="col" class="n" data-sort="lum,dim" data-dir="descending,ascending">Gives out</th><th scope="col"><span class="vh">In 3D and compare</span></th></tr></thead>
+      <tbody set:html={data.slice(0, PER_PAGE).map((r) => rowHtml(r, cons)).join('')} />
     </table>
   </div>
-  <p class="cat-moreline"><button type="button" class="cat-more" data-more hidden></button></p>
+  <nav class="cat-pages" aria-label="Pages of the star table">
+    <button type="button" data-page="first" aria-disabled="true">First</button>
+    <button type="button" data-page="prev" aria-disabled="true">Previous</button>
+    <span data-page-of>Page 1 of {pages}</span>
+    <button type="button" data-page="next">Next</button>
+    <button type="button" data-page="last">Last</button>
+  </nav>
+  <script type="application/json" id="star-data" set:html={json} />
   <p class="cat-none" data-none hidden>No star matches. <button type="button" class="reset" data-reset>Clear the filters</button></p>
   <p class="cat-note">Distance is in light years, from the star file (HYG, built on the Hipparcos catalogue), with the corrected distances this site uses for the well-known stars. "Looks like" is apparent magnitude: the smaller the number, the brighter the star, and 6.5 is about the faintest the eye sees under a dark sky. "Gives out" is the star's visible light as a number of Suns, the same figure its own page uses; cool red stars give out much of their energy as infrared light the eye cannot see. Kind is the star's spectral class, read from its catalogue type and its measured colour together, the same way its own page reads it. Stars known only as the second of a close pair are left out.</p>
 </Reading>
 
 <script>
+  import { type Row, rowHtml, PER_PAGE } from '../../lib/sky/tablerows';
   const form = document.querySelector<HTMLFormElement>('[data-controls]');
   const fold = document.querySelector<HTMLDetailsElement>('[data-fold]');
   const tbody = document.querySelector<HTMLTableSectionElement>('[data-table] tbody');
   if (form && tbody) {
-    const rows = [...tbody.rows];
+    const { cons, rows } = JSON.parse(document.getElementById('star-data')!.textContent!) as { cons: string[]; rows: Row[] };
+    const low = cons.map((c) => c.toLowerCase()), names = rows.map((r) => r[1].toLowerCase());
     const count = document.querySelector<HTMLElement>('[data-count]')!;
     const none = document.querySelector<HTMLElement>('[data-none]')!;
+    const nav = document.querySelector<HTMLElement>('.cat-pages')!;
+    const of = document.querySelector<HTMLElement>('[data-page-of]')!;
     const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement | HTMLSelectElement;
-    const num = (r: HTMLElement, k: string) => Number(r.dataset[k]);
-    // the names and constellations are read from the cells, and the 3D links are added here (when a row is first shown),
-    // so the page carries each once and the browser only lays out the rows in view
-    for (const r of rows) { r.dataset.n = r.cells[0].textContent!.toLowerCase(); r.dataset.c = r.cells[1].textContent!.toLowerCase(); }
-    const addGo = (r: HTMLTableRowElement) => {
-      const td = document.createElement('td'); td.className = 'go';
-      const a = document.createElement('a'); a.href = `/explore?go=star:${r.dataset.i}`; a.innerHTML = `In 3D<span class="vh"> (fly to ${r.cells[0].textContent})</span>`;
-      td.append(a);
-      if (r.dataset.cmp) { const c = document.createElement('a'); c.href = `/stars/compare?a=sun&b=${r.dataset.cmp}`; c.className = 'cmp'; c.innerHTML = `Compare<span class="vh"> ${r.cells[0].textContent} with the Sun</span>`; td.append(' ', c); }
-      r.append(td);
-    };
-    const PAGE = matchMedia('(max-width: 760px)').matches ? 50 : 250, STEP = PAGE === 50 ? 100 : 500;
-    let limit = PAGE;
-    const more = document.querySelector<HTMLButtonElement>('[data-more]')!;
-    const ORDER: Record<string, (a: HTMLElement, b: HTMLElement) => number> = {
-      bright: (a, b) => num(a, 'm') - num(b, 'm'), near: (a, b) => num(a, 'd') - num(b, 'd'), far: (a, b) => num(b, 'd') - num(a, 'd'),
-      lum: (a, b) => num(b, 'g') - num(a, 'g'), dim: (a, b) => num(a, 'g') - num(b, 'g'),
-      faint: (a, b) => num(b, 'm') - num(a, 'm'),
-      name: (a, b) => (a.dataset.n ?? '').localeCompare(b.dataset.n ?? '', 'en-GB', { numeric: true }),
+    let page = 1, pages = 1;
+    // the list arrives brightest first
+    const ORDER: Record<string, (a: number, b: number) => number> = {
+      bright: (a, b) => a - b, faint: (a, b) => rows[b][5] - rows[a][5] || a - b,
+      near: (a, b) => rows[a][4] - rows[b][4], far: (a, b) => rows[b][4] - rows[a][4],
+      lum: (a, b) => rows[b][6] - rows[a][6], dim: (a, b) => rows[a][6] - rows[b][6],
+      name: (a, b) => names[a].localeCompare(names[b], 'en-GB', { numeric: true }),
     };
     const NAMES = ['q', 'con', 'kind', 'dist', 'look', 'sort'];
     const distOk = (d: number, b: string) => !b || (b === 'a' ? d < 25 : b === 'b' ? d >= 25 && d < 100 : b === 'c' ? d >= 100 && d < 500 : b === 'd' ? d >= 500 && d < 2000 : d >= 2000);
     const lookOk = (m: number, b: string) => !b || (b === 'a' ? m <= 2.5 : b === 'b' ? m > 2.5 && m <= 4.5 : b === 'c' ? m > 4.5 && m <= 6.5 : m > 6.5);
     const nf = new Intl.NumberFormat('en-GB');
-    let laid = 'bright'; // the order the rows are in now
+    let sorted = rows.map((_, i) => i), laid = 'bright';
     function apply(write = true): void {
       const q = (field('q') as HTMLInputElement).value.trim().toLowerCase();
       const con = field('con').value, kind = field('kind').value, dist = field('dist').value, look = field('look').value, sort = field('sort').value || 'bright';
       const named = (field('named') as HTMLInputElement).checked;
-      if (sort !== laid) { // moving 3,000 rows is the slow part: only do it when the order changes
-        const order = ORDER[sort] ?? ORDER.bright, frag = document.createDocumentFragment();
-        [...rows].sort(order).forEach((r) => frag.appendChild(r));
-        tbody!.appendChild(frag); laid = sort;
-      }
-      // only the first `limit` matches are laid out: 3,000 rows at once is slow to draw, especially on a phone
-      let shown = 0;
-      for (const r of tbody!.rows) {
-        const ok = (!q || (r.dataset.n ?? '').includes(q)) && (!con || r.dataset.c === con) && (!kind || r.dataset.k === kind)
-          && (!named || r.dataset.p !== undefined) && distOk(num(r, 'd'), dist) && lookOk(num(r, 'm'), look);
-        if (ok) shown++;
-        const vis = ok && shown <= limit;
-        if (r.hidden === vis) { r.hidden = !vis; }
-        if (vis && r.cells.length < 7) addGo(r);
-      }
-      const showing = Math.min(shown, limit);
-      count.textContent = shown === rows.length && shown <= limit ? `${nf.format(rows.length)} stars` : shown === 0 ? 'No stars match' : shown > limit ? `${nf.format(shown)} ${shown === rows.length ? '' : `of ${nf.format(rows.length)} `}stars, showing ${nf.format(showing)}` : `${nf.format(shown)} of ${nf.format(rows.length)} stars`;
-      more.hidden = shown <= limit;
-      if (shown > limit) more.textContent = `Show ${nf.format(Math.min(STEP, shown - limit))} more`;
+      if (sort !== laid) { sorted = rows.map((_, i) => i).sort(ORDER[sort] ?? ORDER.bright); laid = sort; }
+      const found = sorted.filter((i) => {
+        const r = rows[i];
+        return (!q || names[i].includes(q)) && (!con || low[r[2]] === con) && (!kind || r[3] === kind)
+          && (!named || r[8] === 1) && distOk(Number(r[4].toFixed(1)), dist) && lookOk(Number(r[5].toFixed(1)), look);
+      });
+      const shown = found.length;
+      pages = Math.max(1, Math.ceil(shown / PER_PAGE));
+      page = Math.min(Math.max(1, page), pages);
+      const from = (page - 1) * PER_PAGE;
+      tbody!.innerHTML = found.slice(from, from + PER_PAGE).map((i) => rowHtml(rows[i], cons)).join('');
+      const which = shown === rows.length ? `${nf.format(rows.length)} stars` : `${nf.format(shown)} of ${nf.format(rows.length)} stars`;
+      count.textContent = shown === 0 ? 'No stars match' : pages > 1 ? `${which}, showing ${nf.format(from + 1)} to ${nf.format(Math.min(shown, from + PER_PAGE))}` : which;
+      of.textContent = `Page ${nf.format(page)} of ${nf.format(pages)}`;
+      nav.hidden = pages === 1;
+      for (const b of nav.querySelectorAll('button')) b.setAttribute('aria-disabled', String(b.dataset.page === 'first' || b.dataset.page === 'prev' ? page === 1 : page === pages));
       none.hidden = shown > 0;
       if (write) {
         // the choices live in the address so a filtered list can be shared; nothing is stored on the device
         const u = new URLSearchParams();
         for (const n of NAMES) { const v = field(n).value; if (v && !(n === 'sort' && v === 'bright')) u.set(n, v); }
         if (named) u.set('named', '1');
+        if (page > 1) u.set('page', String(page));
         history.replaceState(null, '', location.pathname + (u.size ? `?${u}` : ''));
       }
     }
+    // a new page: show its top, and put the keyboard on its first star
+    nav.addEventListener('click', (e) => {
+      const b = (e.target as Element).closest<HTMLButtonElement>('button[data-page]');
+      if (!b || b.getAttribute('aria-disabled') === 'true') return;
+      page = b.dataset.page === 'first' ? 1 : b.dataset.page === 'prev' ? page - 1 : b.dataset.page === 'next' ? page + 1 : pages;
+      apply();
+      count.scrollIntoView({ block: 'start' });
+      tbody!.querySelector<HTMLElement>('th a')?.focus({ preventScroll: true });
+    });
     // the column headings sort the table: press once for one way, again for the other. They set the same menu as above.
     const heads = [...document.querySelectorAll<HTMLTableCellElement>('th[data-sort]')];
     for (const th of heads) {
       const [first, second] = th.dataset.sort!.split(','), label = th.textContent!;
       const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'th-sort'; btn.textContent = label;
-      btn.addEventListener('click', () => { const f = field('sort'); f.value = f.value === first && second ? second : first; limit = PAGE; apply(); markSort(); });
+      btn.addEventListener('click', () => { const f = field('sort'); f.value = f.value === first && second ? second : first; page = 1; apply(); markSort(); });
       th.replaceChildren(btn);
     }
     function markSort() { const v = field('sort').value || 'bright'; for (const th of heads) { const [a, b] = th.dataset.sort!.split(','); const dir = (th.dataset.dir ?? 'ascending,descending').split(','); th.setAttribute('aria-sort', v === a ? dir[0] : v === b ? dir[1] : 'none'); } }
@@ -147,10 +147,10 @@ const lum = (l: number) => (l >= 100 ? Math.round(l).toLocaleString('en-GB') : l
     for (const n of NAMES) { const v = p.get(n); if (v !== null) { const f = field(n); f.value = v; if (f.value !== v) f.value = ''; } }
     (field('named') as HTMLInputElement).checked = p.get('named') === '1';
     if (fold) { if (matchMedia('(max-width: 760px)').matches && !location.search) fold.open = false; }
+    page = Math.floor(Number(p.get('page'))) || 1;
     let t = 0;
-    form.addEventListener('input', (e) => { clearTimeout(t); limit = PAGE; t = window.setTimeout(() => apply(), (e.target as HTMLElement).tagName === 'INPUT' && (e.target as HTMLInputElement).type === 'search' ? 120 : 0); });
-    document.querySelectorAll('[data-reset]').forEach((b) => b.addEventListener('click', () => { form.reset(); limit = PAGE; apply(); field('q').focus(); }));
-    more.addEventListener('click', () => { const was = limit; limit += STEP; apply(false); const next = tbody!.rows[was]; if (next && !next.hidden) (next.querySelector('a') as HTMLElement)?.focus({ preventScroll: false }); });
+    form.addEventListener('input', (e) => { clearTimeout(t); page = 1; t = window.setTimeout(() => apply(), (e.target as HTMLElement).tagName === 'INPUT' && (e.target as HTMLInputElement).type === 'search' ? 120 : 0); });
+    document.querySelectorAll('[data-reset]').forEach((b) => b.addEventListener('click', () => { form.reset(); page = 1; apply(); field('q').focus(); }));
     apply(false); markSort();
   }
 </script>
@@ -175,23 +175,26 @@ const lum = (l: number) => (l >= 100 ? Math.round(l).toLocaleString('en-GB') : l
   .cat-count { font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); margin: 14px 0 6px; }
   .cat-wrap { overflow-x: auto; }
   .cat { width: 100%; border-collapse: collapse; font: 400 1rem/1.35 var(--r-serif); }
-  .cat th, .cat td { text-align: left; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
+  .cat :global(th), .cat :global(td) { text-align: left; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
   .cat thead th { font: 400 .9375rem/1.3 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
-  .cat .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .cat tbody th { font-weight: 400; }
+  .cat :global(.n) { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .cat :global(tbody th) { font-weight: 400; }
   .cat :global(.th-sort) { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; background: none; border: 0; padding: 12px 0; min-height: 44px; min-width: 44px; cursor: pointer; border-bottom: 1px solid transparent; }
   .cat :global(.th-sort:hover), .cat :global(.th-sort:focus-visible) { color: var(--accent); border-bottom-color: var(--accent); }
   .cat th[aria-sort='ascending'] :global(.th-sort)::after { content: ' ↑'; } .cat th[aria-sort='descending'] :global(.th-sort)::after { content: ' ↓'; }
   .cat :global(.go a.cmp) { margin-left: 10px; }
-  .cat tbody th a { color: var(--ink); text-decoration: none; border-bottom: 1px solid rgba(236,231,220,.3); }
-  .cat tbody th a:hover, .cat tbody th a:focus-visible { color: var(--accent); border-bottom-color: var(--accent); }
-  .cat td { color: var(--ink-soft); }
+  .cat :global(tbody th a) { color: var(--ink); text-decoration: none; border-bottom: 1px solid rgba(236,231,220,.3); }
+  .cat :global(tbody th a:hover), .cat :global(tbody th a:focus-visible) { color: var(--accent); border-bottom-color: var(--accent); }
+  .cat :global(td) { color: var(--ink-soft); }
   .cat :global(.go) { white-space: nowrap; }
   .cat :global(.go a) { display: inline-flex; align-items: center; min-height: 24px; font: 400 .9375rem/1.2 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(255,179,71,.5); padding-bottom: 2px; }
-  .cat tr[hidden] { display: none; }
-  .cat-moreline { margin: 1.2rem 0 0; }
-  .cat-more { font: 400 .9375rem/1 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); background: none; border: 0; border-bottom: 1px solid rgba(255,179,71,.5); padding: 14px 0 12px; min-height: 44px; cursor: pointer; }
-  .cat-more[hidden] { display: none; }
+  .cat-pages { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.6rem; margin: 1.2rem 0 0; font: 400 .9375rem/1.3 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; }
+  .cat-pages[hidden] { display: none; }
+  .cat-pages span { color: var(--ink-faint); }
+  .cat-pages button { font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--accent); background: none; border: 0; border-bottom: 1px solid rgba(255,179,71,.5); min-height: 44px; min-width: 44px; padding: 0; cursor: pointer; }
+  .cat-pages button[aria-disabled='true'] { color: var(--ink-faint); border-bottom-color: transparent; cursor: default; }
+  .cat-count { scroll-margin-top: calc(var(--header-h) + 8px); }
+  @media (max-width: 760px) { .cat-pages { justify-content: space-between; gap: 0 1rem; } .cat-pages span { order: -1; width: 100%; } }
   .cat-none { font: 300 1.1rem/1.5 var(--r-serif); color: var(--ink-soft); margin: 1.2rem 0; }
   .cat-none[hidden] { display: none; }
   .cat-none .reset { padding: 0 0 2px; min-height: 0; display: inline; }
@@ -199,20 +202,17 @@ const lum = (l: number) => (l >= 100 ? Math.round(l).toLocaleString('en-GB') : l
   .cat :global(.vh) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   @media (max-width: 760px) {
     .cat thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-    .cat, .cat tbody, .cat tr, .cat tbody th, .cat td { display: block; }
+    .cat, .cat tbody, .cat :global(tr), .cat :global(tbody th), .cat :global(td) { display: block; }
     /* a phone row is two lines, about 70 px: the name and the distance, then constellation, kind and brightness. The 3D and compare links are on the star's own page. */
-    .cat tr { padding: 10px 0 11px; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; gap: 0 12px; align-items: baseline; }
-    .cat tr[hidden] { display: none; }
-    .cat th, .cat td { border: 0; padding: 0; }
-    .cat tbody th { grid-column: 1 / 4; grid-row: 1; font-size: 1.2rem; }
-    .cat td { font-size: var(--fs-cap); line-height: 1.4; }
-    .cat td:nth-of-type(1) { grid-column: 1; grid-row: 2; }
-    .cat td:nth-of-type(2) { grid-column: 2; grid-row: 2; }
-    .cat td:nth-of-type(3) { grid-column: 4; grid-row: 1; text-align: right; color: var(--ink); }
-    .cat td:nth-of-type(4) { grid-column: 3; grid-row: 2; text-align: left; }
-    .cat td:nth-of-type(5) { display: none; }
-    /* the 3D link is added by script when a row is first shown: its row of the grid is held open until then, so the rows do not grow */
-    .cat :global(tbody tr:not(:has(> td.go))::after) { content: ''; grid-column: 1 / -1; grid-row: 3; height: 22px; }
+    .cat :global(tbody tr) { padding: 10px 0 11px; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; gap: 0 12px; align-items: baseline; }
+      .cat :global(th), .cat :global(td) { border: 0; padding: 0; }
+    .cat :global(tbody th) { grid-column: 1 / 4; grid-row: 1; font-size: 1.2rem; }
+    .cat :global(td) { font-size: var(--fs-cap); line-height: 1.4; }
+    .cat :global(td:nth-of-type(1)) { grid-column: 1; grid-row: 2; }
+    .cat :global(td:nth-of-type(2)) { grid-column: 2; grid-row: 2; }
+    .cat :global(td:nth-of-type(3)) { grid-column: 4; grid-row: 1; text-align: right; color: var(--ink); }
+    .cat :global(td:nth-of-type(4)) { grid-column: 3; grid-row: 2; text-align: left; }
+    .cat :global(td:nth-of-type(5)) { display: none; }
     .cat :global(td.go) { grid-column: 1 / -1; grid-row: 3; display: flex; gap: 1.4rem; padding-top: 2px; }
     .cat :global(td.go a) { position: relative; min-height: 0; font-size: .9375rem; }
     .cat :global(td.go a::after) { content: ''; position: absolute; left: -6px; right: -6px; top: 50%; height: 44px; transform: translateY(-50%); }
