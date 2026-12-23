@@ -86,11 +86,16 @@ if (places.some((p) => !steps.some((s) => s.places.includes(p.id)))) throw new E
             </>
           ) : (
             <>
-              <svg viewBox="-50 -50 100 100" role="img" aria-label="The eight planets’ orbits drawn to one scale, with the Sun at the middle and Neptune’s orbit outermost.">
+              <svg viewBox="-50 -50 100 100" role="img" aria-label="The eight planets’ orbits drawn to one scale, with the Sun at the middle and Neptune’s orbit outermost. A corner drawing shows the four inner orbits larger.">
                 {orbits.map((r) => <circle cx="0" cy="0" r={r.toFixed(3)} />)}
                 <circle class="j-sun" cx="0" cy="0" r=".8" />
+                {/* the four inner orbits again, larger, in the corner: at Neptune's scale they sit on the Sun */}
+                <g transform="translate(40 40)">
+                  {au.slice().sort((x, y) => x - y).slice(0, 4).map((a, _, four) => <circle cx="0" cy="0" r={((a / four[3]) * 9).toFixed(3)} />)}
+                  <circle class="j-sun" cx="0" cy="0" r=".7" />
+                </g>
               </svg>
-              <figcaption><b data-k="diagram">A diagram.</b> The eight planets’ orbits, to one scale. <span class="cap-credit">Drawn by Heliocodex: orbits from JPL elements.</span></figcaption>
+              <figcaption><b data-k="diagram">A diagram.</b> The eight planets’ orbits, to one scale. The four inner ones are too small to tell apart here, so they are drawn again, larger, in the corner. <span class="cap-credit">Drawn by Heliocodex: orbits from JPL elements.</span></figcaption>
             </>
           )}
         </figure>
