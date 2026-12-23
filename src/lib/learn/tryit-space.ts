@@ -166,28 +166,57 @@ export function model({ host, slider, value, presets, press, told }: Parts): Con
 }
 
 export function hole({ host, slider, value, presets, press, told }: Parts): Control {
-  const body = find<SVGGElement>(host, '[data-faller]'), where = find<HTMLElement>(host, '[data-where]');
+  const fall = find<HTMLInputElement>(host, '[data-fall]'), button = find<HTMLButtonElement>(host, '[data-drop]');
+  const faller = find<SVGGElement>(host, '[data-faller]'), man = find<SVGGElement>(host, '[data-man]'), thread = find<SVGPathElement>(host, '[data-thread]');
+  const snap = find<SVGPathElement>(host, '[data-snap]'), figure = find<HTMLElement>(host, '[data-pull]'), far = find<HTMLElement>(host, '[data-far]'), mark = find<HTMLElement>(host, '[data-mark]');
+  let id = 0;
+  // the astronaut's feet: far away on the right (a thousand edge radii), the edge on the left, ten times nearer at each third
+  const at = (radii: number) => 130 + (Math.min(3, Math.log10(radii)) / 3) * 180;
   const draw = () => {
     const like = presets.find((b) => Math.abs(Number(b.dataset.v) - Number(slider.value)) < 0.006);
     const suns = like ? Number(like.dataset.m) : Number((10 ** Number(slider.value)).toPrecision(2));
-    const mass = suns >= 1e9 ? `${Number((suns / 1e9).toPrecision(2))}\u00a0billion Suns` : suns >= 1e6 ? `${Number((suns / 1e6).toPrecision(2))}\u00a0million Suns` : `${suns.toLocaleString('en-GB')}\u00a0Suns`;
-    value.textContent = mass;
-    const atEdge = stretchAt(suns), torn = atEdge >= 100, out = torn ? breaksAt(suns) : 1;
-    // the ruler runs from the edge to a thousand edge radii, ten times further at each step
-    const x = 96 + (Math.min(3, Math.log10(out)) / 3) * 244;
-    // the drawing stretches with the pull, on a gentle scale, so that both ends of the slider can be seen
-    const long = 1 + Math.max(0, Math.min(1.6, (Math.log10(atEdge) + 1) / 3));
-    body.setAttribute('transform', `translate(${x + 2} 80) scale(${torn ? 1 : long} ${torn ? 1 : 1 / Math.sqrt(long)})`);
-    body.classList.toggle('ti-torn', torn);
-    where.textContent = torn ? `Torn apart here, ${farKm(out * edgeKm(suns))} from the centre` : 'At the edge, in one piece';
-    const wide = farKm(2 * edgeKm(suns));
-    const times = atEdge >= 1 ? `${Number(atEdge.toPrecision(2)).toLocaleString('en-GB')} times your own weight` : atEdge >= 0.01 ? `${Number((atEdge * 100).toPrecision(2))}% of your own weight` : 'less than a hundredth of your own weight';
-    told(torn ? `The edge of this black hole is ${wide} across. You would be torn apart ${farKm(out * edgeKm(suns))} from its centre, before you reached it.`
-      : atEdge >= 1 ? `The edge is ${wide} across. You would reach it stretched hard: your feet pulled more than your head by ${times}.`
-      : `The edge is ${wide} across. As you cross it your feet are pulled more than your head by ${times}. You would pass in without feeling it.`);
+    value.textContent = suns >= 1e9 ? `${Number((suns / 1e9).toPrecision(2))}\u00a0billion Suns` : suns >= 1e6 ? `${Number((suns / 1e6).toPrecision(2))}\u00a0million Suns` : `${suns.toLocaleString('en-GB')}\u00a0Suns`;
+    const radii = 10 ** (3 * (1 - Number(fall.value))), now = stretchAt(suns, radii), atEdge = stretchAt(suns), breaks = atEdge >= 100, out = breaks ? breaksAt(suns) : 1;
+    const torn = now >= 100;
+    // longer and thinner as the pull grows, then a thread
+    const long = 1 + 1.6 * Math.max(0, Math.min(1, (Math.log10(now) + 1) / 3));
+    faller.setAttribute('transform', `translate(${at(radii)} 100)`);
+    man.setAttribute('transform', `scale(${long} ${1 / long ** 0.8})`);
+    man.style.display = torn ? 'none' : ''; thread.style.display = torn ? '' : 'none';
+    snap.style.display = breaks && out <= 1000 ? '' : 'none';
+    snap.setAttribute('transform', `translate(${at(out)} 0)`);
+    mark.textContent = breaks ? 'Dashed line: where you break' : 'The bright ring: the edge';
+    figure.textContent = now >= 1e6 ? `${Number((now / 1e6).toPrecision(2)).toLocaleString('en-GB')} million` : now >= 0.0001 ? now.toLocaleString('en-GB', { maximumSignificantDigits: 2 }) : 'under 0.0001';
+    far.textContent = radii <= 1.001 ? `At the edge, ${farKm(edgeKm(suns))} out` : `${farKm(radii * edgeKm(suns))} from the centre`;
+    fall.setAttribute('aria-valuetext', `${far.textContent}. Pull on your feet over your head: ${figure.textContent} times your weight.`);
+    const where = farKm(out * edgeKm(suns)), wide = farKm(2 * edgeKm(suns)), there = radii <= 1.02;
+    told(torn ? `Torn apart. The pull of this black hole changes so sharply that you break up ${where} from its centre, before you reach the edge.`
+      : breaks ? `Still in one piece, but you will break up ${where} from the centre, outside an edge that is only ${wide} across.`
+      : there ? (atEdge >= 1 ? 'You are at the edge, stretched hard but in one piece.' : 'You are at the edge and have felt nothing. You cross it and carry on. The trouble comes later, inside.')
+      : atEdge >= 1 ? 'Falling. You will reach the edge in one piece, but stretched hard.'
+      : 'Falling, and feeling nothing. This black hole is so wide that its pull hardly differs between your head and your feet.');
     press((b) => b === like);
   };
-  for (const b of presets) b.addEventListener('click', () => { slider.value = b.dataset.v!; draw(); });
-  return { draw };
+  const stop = () => { cancelAnimationFrame(id); id = 0; button.textContent = still() ? 'Fall a step' : 'Fall in'; };
+  button.addEventListener('click', () => {
+    if (id) return stop();
+    if (Number(fall.value) >= 1) fall.value = '0';
+    else if (still()) fall.value = String(Math.min(1, Number(fall.value) + 1 / 6));
+    if (still()) return draw();
+    const start = Number(fall.value);
+    let from = 0;
+    button.textContent = 'Stop';
+    const step = (t: number) => {
+      from ||= t;
+      const p = Math.min(1, start + (t - from) / 7000);
+      fall.value = String(p); draw();
+      if (p < 1) id = requestAnimationFrame(step); else stop();
+    };
+    id = requestAnimationFrame(step);
+  });
+  fall.addEventListener('input', () => { stop(); draw(); });
+  for (const b of presets) b.addEventListener('click', () => { stop(); slider.value = b.dataset.v!; fall.value = '0'; draw(); });
+  stop();
+  return { draw, back: () => { stop(); fall.value = '0'; } };
 }
 const farKm = (km: number) => (km >= 1e9 ? `${Number((km / 1e9).toPrecision(2))}\u00a0billion km` : km >= 1e6 ? `${Number((km / 1e6).toPrecision(2))}\u00a0million km` : `${Number(km.toPrecision(2)).toLocaleString('en-GB')}\u00a0km`);
