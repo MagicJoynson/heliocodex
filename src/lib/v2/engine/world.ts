@@ -961,13 +961,17 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       { text: 'The Sun', go: 'sun', dir: sunRel, hot: cruising && focusKey === 'sun', alpha: beside && beside.d < len(sunRel) && vdot(beside.dir, norm(sunRel)) > Math.cos(beside.ang * 1.05) ? 0 : wide * (1 - smooth(14, 40, sunPx)) * (1 - smooth(800, 1000, fromSunAU)) },
       ...['mars', 'earth', 'venus', 'mercury'].map((p) => ({ text: PLANET_NAMES[p], go: p, dir: sub(planetPos[p], cam), hot: cruising && p === focusKey, alpha: covered(p) ? 0 : Math.max(wide * apart, named(p) * 0.9) })),
     ];
-    // a moon is too faint a dot to find on the way to it, so its name marks the place until its globe can be seen
+    // the place a trip is for keeps its name until its own globe can be seen: a far world, and a moon most of all, is
+    // too faint a dot to find otherwise
     const toMoon = cruising && !PLANETS.includes(focusKey) && focusKey !== 'sun' && !!system.body(focusKey);
-    if (toMoon) {
-      const d = len(sub(posOf(focusKey), cam));
-      extra.push({ text: system.body(focusKey)!.name, go: focusKey, dir: sub(posOf(focusKey), cam), hot: true, alpha: (radOf(focusKey) / d) * pxPerRad0 > 40 ? 0 : 0.9 });
-    }
-    const tripAt = cruising && (PLANETS.includes(focusKey) || focusKey === 'sun' || toMoon) ? sub(posOf(focusKey), cam) : undefined;
+    let tripAt: V3 | undefined;
+    if (cruising && (PLANETS.includes(focusKey) || toMoon)) {
+      tripAt = sub(posOf(focusKey), cam);
+      const seen = (radOf(focusKey) / len(tripAt)) * pxPerRad0 > 10;
+      const own = extra.find((x) => x.go === focusKey);
+      if (own) own.alpha = seen ? 0 : 0.9;
+      else if (toMoon && !seen) extra.push({ text: system.body(focusKey)!.name, go: focusKey, dir: tripAt, hot: true, alpha: 0.9 });
+    } else if (cruising && focusKey === 'sun') tripAt = sunRel;
     deep.update({ cam, quaternion: camera.quaternion, fovDeg: camera.fov, heightPx: o.canvas.clientHeight, widthPx: o.canvas.clientWidth, starGain: sky.starGain.value, extra: extra.filter((x) => x.alpha > 0.01), trip: cruising ? focusKey : '', tripAt });
 
     // light: from the Sun's direction (only the direction matters)
