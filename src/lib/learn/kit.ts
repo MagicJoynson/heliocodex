@@ -2,6 +2,7 @@
  * Pieces shared by the lesson pictures: real photographs set into a scene, lit globes, a glowing
  * sun, and a few small helpers. Each lesson's own file holds what is particular to it.
  */
+import { kindOf, wordsOf } from '../figcap';
 import { type Scene, type Frame, INK, ACCENT, clamp, ease, mix, label } from './stage';
 
 export const TAU = Math.PI * 2;
@@ -31,6 +32,7 @@ export function pairScene(o: PairOptions): Scene {
   const A = photo(o.a), B = photo(o.b);
   return {
     caption: o.caption,
+    kind: 'composite',
     stillAt: 4,
     ready: Promise.all([A.ready, B.ready]).then(() => undefined),
     draw({ ctx, w, h, t, say }) {
@@ -75,6 +77,8 @@ export function photoScene(o: PhotoOptions): Scene {
   const p = photo(o.src);
   return {
     caption: o.caption,
+    kind: kindOf(o.src),
+    words: wordsOf(o.src),
     stillAt: 12,
     ready: p.ready,
     draw(f) {

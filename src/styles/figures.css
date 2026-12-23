@@ -5,7 +5,8 @@
 figure figcaption b[data-k] { font-family: inherit !important; font-size: .9375rem; font-weight: 400 !important; font-style: normal !important; letter-spacing: 0 !important; text-transform: none !important; color: #e9c48a !important; margin-right: .5rem; }
 figure figcaption .cap-scale, figure figcaption .cap-credit, figure figcaption .cap-colour { display: block; margin-top: .3rem; font-style: normal; }
 figure figcaption .cap-credit, figure figcaption .cap-colour { opacity: .82; }
-/* in print the badge is ink */
 .plate-kind, .stage-kind { margin: .5rem 0 0; font-size: .9375rem; line-height: 1.45; opacity: .9; }
 .plate-kind .cap-credit, .stage-kind .cap-credit { display: inline; }
+figure figcaption .cap-credit[hidden] { display: none; }
+/* in print the kind is ink */
 @media print { figure figcaption b[data-k] { color: #000 !important; } }

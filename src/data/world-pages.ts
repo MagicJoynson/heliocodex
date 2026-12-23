@@ -392,7 +392,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/ceres-dawn.jpg', width: 1100, height: 1100,
       alt: 'A grey, round, heavily cratered world, with a small cluster of brilliant white spots inside one crater near the middle.',
-      caption: '<b data-k="composite">A composite, made from photographs.</b> Ceres from NASA’s Dawn spacecraft, a view centred on Occator crater, put together from pictures taken from about 385 km up. The bright spots are salt left behind by seeping brine. Credit: NASA/JPL-Caltech/UCLA/MPS/DLR/IDA.',
+      caption: '<b data-k="photograph">A photograph, stitched together from many.</b> Ceres from NASA’s Dawn spacecraft, a view centred on Occator crater, put together from pictures taken from about 385 km up. The bright spots are salt left behind by seeping brine. Credit: NASA/JPL-Caltech/UCLA/MPS/DLR/IDA.',
     },
     chapters: [
       { title: 'What it looks like', paras: [
@@ -782,7 +782,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/eros-near-2000.jpg', width: 760, height: 838,
       alt: 'A grey, elongated, cratered rock with a saddle-shaped dip in the middle, lit from the right against black.',
-      caption: '<b data-k="composite">A composite, made from photographs.</b> The northern half of Eros, put together from pictures taken by NASA’s NEAR Shoemaker spacecraft in 2000. The dip in the middle is the saddle. Credit: NASA/JPL/JHUAPL.',
+      caption: '<b data-k="photograph">A photograph, stitched together from many.</b> The northern half of Eros, put together from pictures taken by NASA’s NEAR Shoemaker spacecraft in 2000. The dip in the middle is the saddle. Credit: NASA/JPL/JHUAPL.',
     },
     chapters: [
       { title: 'What it looks like', paras: [
@@ -848,7 +848,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/gaspra-galileo-1991.jpg', width: 1024, height: 1024,
       alt: 'A grey, angular, lumpy rock with a few craters and flat faces, lit from the left against black.',
-      caption: '<b data-k="composite">A composite, made from photographs.</b> Gaspra from NASA’s Galileo spacecraft on 29 October 1991, a mosaic of two pictures taken from 5,300 km about ten minutes before the closest approach. Credit: NASA/JPL.',
+      caption: '<b data-k="photograph">A photograph, joined from two.</b> Gaspra from NASA’s Galileo spacecraft on 29 October 1991, a mosaic of two pictures taken from 5,300 km about ten minutes before the closest approach. Credit: NASA/JPL.',
     },
     chapters: [
       { title: 'What it looks like', paras: [
@@ -1072,7 +1072,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/bennu-osiris-rex-regolith.jpg', width: 1100, height: 731,
       alt: 'A rough grey surface strewn with rocks of every size, with two smaller close-up views at the right, one of rubble and one of a smoother patch.',
-      caption: '<b data-k="photograph">Photographs.</b> A part of Bennu’s northern hemisphere, about 180 m wide, from NASA’s OSIRIS-REx spacecraft: a wide view at the left and two close-ups at the right. There are boulders everywhere, and a smooth “pond” of finer material. Credit: NASA/Goddard/University of Arizona.',
+      caption: '<b data-k="composite">A composite of three photographs.</b> A part of Bennu’s northern hemisphere, about 180 m wide, from NASA’s OSIRIS-REx spacecraft: a wide view at the left and two close-ups at the right. There are boulders everywhere, and a smooth “pond” of finer material. Credit: NASA/Goddard/University of Arizona.',
     },
     chapters: [
       { title: 'What it looks like', paras: [
@@ -1136,7 +1136,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/phoebe-cassini-2004.jpg', width: 1100, height: 733,
       alt: 'Two grey, heavily cratered crescents of a moon facing each other against black, with bright streaks running down the wall of a large crater at the top of each.',
-      caption: '<b data-k="photograph">Photographs.</b> Phoebe on 11 June 2004, seen by NASA’s Cassini spacecraft on the way in (left) and on the way out (right). The bright streaks are on the walls of craters, where the dark surface has slid away. Credit: NASA/JPL-Caltech/Space Science Institute.',
+      caption: '<b data-k="composite">A composite of two photographs.</b> Phoebe on 11 June 2004, seen by NASA’s Cassini spacecraft on the way in (left) and on the way out (right). The bright streaks are on the walls of craters, where the dark surface has slid away. Credit: NASA/JPL-Caltech/Space Science Institute.',
     },
     chapters: [
       { title: 'What it looks like up close', paras: [
@@ -1263,7 +1263,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/pallas-sphere-eso-2020.jpg', width: 1280, height: 638,
       alt: 'Two views of a grey, roughly round, dimpled ball against black, with a bright spot near the upper left of the right-hand view.',
-      caption: '<b data-k="photograph">Photographs.</b> Two views of Pallas, taken with the SPHERE instrument on ESO’s Very Large Telescope in Chile, and sharpened by a computer method. The pictures were released in February 2020. They are blurred because Pallas is far away. The bright spot in the right-hand view is in the southern half. Credit: ESO/M. Marsset et al./MISTRAL algorithm (ONERA/CNRS), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Reduced in size.',
+      caption: '<b data-k="composite">A composite of two photographs.</b> Two views of Pallas, taken with the SPHERE instrument on ESO’s Very Large Telescope in Chile, and sharpened by a computer method. The pictures were released in February 2020. They are blurred because Pallas is far away. The bright spot in the right-hand view is in the southern half. Credit: ESO/M. Marsset et al./MISTRAL algorithm (ONERA/CNRS), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Reduced in size.',
     },
     chapters: [
       { title: 'What it looks like', paras: [

@@ -79,7 +79,7 @@ export const PACKS: Pack[] = [
     id: 'black-holes',
     name: 'Black holes and dead stars',
     blurb: 'What is left when a star dies, from an ember the size of the Earth to a place light cannot leave, and how we came to photograph one.',
-    photo: { src: `${P}m87-black-hole-eht.jpg`, width: 1200, height: 1200, alt: 'A blurred orange ring, brighter along its lower edge, round a dark centre.', caption: '<b data-k="model">A picture made from radio signals.</b> The black hole in the galaxy M87, published on 10 April 2019. Credit: EHT Collaboration, CC BY 4.0.' },
+    photo: { src: `${P}m87-black-hole-eht.jpg`, width: 1200, height: 1200, alt: 'A blurred orange ring, brighter along its lower edge, round a dark centre.', caption: 'The black hole in the galaxy M87, published on 10 April 2019. Credit: EHT Collaboration, CC BY 4.0.' },
     stages: [
       { title: 'What you need first', about: 'Gravity, and why a star cannot last for ever.', lessons: ['what-gravity-is', 'how-stars-live-and-die'] },
       { title: 'How stars end', about: 'The explosion, and the three things a star can leave behind.', lessons: ['supernovae', 'white-dwarfs', 'neutron-stars-and-pulsars', 'magnetars-and-gamma-ray-bursts', 'what-a-black-hole-is'] },
@@ -106,7 +106,7 @@ export const PACKS: Pack[] = [
     id: 'light',
     name: 'Light, and how we know',
     blurb: 'Almost everything known about space was learnt from light alone. These lessons show how much a beam of it can tell you.',
-    photo: { src: `${P}antares-surface-vlti.jpg`, width: 1100, height: 1100, alt: 'A blurred orange disc with brighter and darker patches, on black.', caption: '<b data-k="model">A model, built from four telescopes working as one.</b> The face of another star: Antares, 550 light years away, built up from four telescopes working as one. Credit: ESO/K. Ohnaka, CC BY 4.0.' },
+    photo: { src: `${P}antares-surface-vlti.jpg`, width: 1100, height: 1100, alt: 'A blurred orange disc with brighter and darker patches, on black.', caption: 'The face of another star: Antares, 550 light years away, built up from four telescopes working as one. Credit: ESO/K. Ohnaka, CC BY 4.0.' },
     stages: [
       { title: 'What light carries', about: 'The main messenger we have from almost everywhere.', lessons: ['light-the-only-messenger', 'the-whole-spectrum'] },
       { title: 'Reading it', about: 'Temperature, make-up and motion, all from colour.', lessons: ['colour-and-brightness', 'reading-starlight', 'redshift-and-the-doppler-effect'] },

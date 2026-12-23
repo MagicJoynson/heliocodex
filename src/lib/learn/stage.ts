@@ -3,8 +3,8 @@
  * This file sizes the canvas, runs the clock only while the picture is on screen, and holds a
  * still frame for readers who have asked their device for less motion.
  */
+import { KINDS, type Kind } from '../figcap';
 
-import { sceneKind } from './scene-kind';
 
 export interface Frame {
   ctx: CanvasRenderingContext2D;
@@ -25,6 +25,10 @@ export interface Scene {
   stillAt?: number;
   /** One sentence saying what is drawn and what it is based on. */
   caption: string;
+  /** Set when the scene shows a picture we did not draw; its caption then holds the credit. */
+  kind?: Kind;
+  /** The kind line, where the plain word for the kind is not enough. */
+  words?: string;
   /** Settles when anything the scene must fetch, such as a photograph, has arrived. */
   ready?: Promise<unknown>;
 }
@@ -213,6 +217,14 @@ export function mount(host: HTMLElement, first: Scene): Mounted {
   }
   const say1 = host.querySelector<HTMLElement>('[data-say="1"]'), say2 = host.querySelector<HTMLElement>('[data-say="2"]');
   const cap = host.querySelector<HTMLElement>('[data-caption]');
+  const kind = host.querySelector<HTMLElement>('[data-kind]'), drawn = host.querySelector<HTMLElement>('[data-drawn]');
+  const words = (s: Scene) => {
+    // where the kind stands on its own line, the caption does not say "A real photograph" again
+    const plain = kind && s.kind ? s.caption.replace(/^(A real photograph|Real photographs|A picture made from radio signals|A picture made with an electron microscope[^:]*): (.)/, (_, _lead, c: string) => c.toUpperCase()) : s.caption;
+    if (cap) cap.textContent = plain;
+    if (kind) { kind.dataset.k = s.kind ?? 'diagram'; kind.textContent = s.words ?? KINDS[s.kind ?? 'diagram']; }
+    if (drawn) drawn.hidden = !!s.kind;
+  };
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   let scene = first, started = performance.now(), w = 0, h = 0, raf = 0, seen = false, pointer: Frame['pointer'] = null;
   let last1 = '', last2 = '';
@@ -257,8 +269,7 @@ export function mount(host: HTMLElement, first: Scene): Mounted {
   canvas.addEventListener('pointerleave', leave);
   calm.addEventListener('change', kick);
   document.fonts?.ready.then(kick);
-  if (cap) cap.textContent = scene.caption;
-  nameKind(cap, scene.caption);
+  words(scene);
   scene.ready?.then(kick, kick);
   size();
   return {
@@ -267,8 +278,7 @@ export function mount(host: HTMLElement, first: Scene): Mounted {
       if (next === scene) return;
       scene = next; started = performance.now(); last1 = last2 = '';
       if (say1) say1.textContent = ''; if (say2) say2.textContent = '';
-      if (cap) cap.textContent = next.caption;
-      nameKind(cap, next.caption);
+      words(next);
       next.ready?.then(kick, kick);
       // one picture gives way to the next with a short fade, not a jump
       if (!calm.matches) canvas.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: 'ease-out' });
@@ -309,14 +319,4 @@ export function story(root: HTMLElement, list: { state: 'own' | 'hold' | 'none';
   addEventListener('scroll', ask, { passive: true });
   addEventListener('resize', ask);
   pick();
-}
-
-/** The kind line under the picture follows what is on it: most scenes are drawings, some are real pictures. */
-function nameKind(cap: Element | null | undefined, caption: string) {
-  const line = cap?.parentElement?.querySelector('.stage-kind');
-  if (!line) return;
-  const k = sceneKind(caption), b = document.createElement('b'), by = document.createElement('span');
-  b.dataset.k = k.kind; b.textContent = k.words;
-  by.className = 'cap-credit'; by.textContent = k.drawn ? 'Drawn by Heliocodex.' : '';
-  line.replaceChildren(b, ' ', by);
 }

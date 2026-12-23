@@ -248,6 +248,8 @@ const photo = typeof Image === 'undefined' ? null : new Image();
 const photoReady = new Promise<void>((done) => { if (!photo) return done(); photo.onload = photo.onerror = () => done(); photo.src = '/img/learn/m87-black-hole-eht.jpg'; });
 const photoScene: Scene = {
   caption: 'A picture made from radio signals: the black hole at the centre of the galaxy M87, by the Event Horizon Telescope. Published 10 April 2019. Credit: EHT Collaboration, CC BY 4.0. The marks were added here; the black hole itself is about two fifths the width of the dark patch.',
+  kind: 'model',
+  words: 'A picture made from radio signals.',
   stillAt: 9,
   ready: photoReady,
   draw({ ctx, w, h, t, say }) {

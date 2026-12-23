@@ -76,6 +76,7 @@ const crab = photoScene({
   zoom: [0.94, 1.02],
 });
 const endsScene: Scene = {
+  kind: 'composite',
   caption: 'Two real photographs by the Hubble Space Telescope, shown in turn. The Ring Nebula, about 2,000 light years away: NASA, ESA and C. Robert O\'Dell (Vanderbilt University). The Crab Nebula, 6,500 light years away: NASA, ESA, J. Hester and A. Loll (Arizona State University). Both CC BY 4.0.',
   stillAt: 4,
   ready: Promise.all([ring.ready, crab.ready]),

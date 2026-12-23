@@ -65,7 +65,7 @@ The figures for how much each changes are in light the eye can see. Those for Mi
 
 <figure class="photo">
   <img src="/img/learn/betelgeuse-dimming-vlt.jpg" alt="Two pictures of a blurred orange disc side by side. On the left it is round and evenly bright. On the right its lower half is much darker." width="1100" height="550" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> The face of Betelgeuse in January 2019 and December 2019, by the SPHERE instrument on ESO's Very Large Telescope in Chile. The dates are part of the published picture. Very few stars are big enough and close enough to be seen as more than a point. Credit: ESO/M. Montargès et al., CC BY 4.0.</figcaption>
+  <figcaption><b data-k="composite">A composite of two photographs.</b> The face of Betelgeuse in January 2019 and December 2019, by the SPHERE instrument on ESO's Very Large Telescope in Chile. The dates are part of the published picture. Very few stars are big enough and close enough to be seen as more than a point. Credit: ESO/M. Montargès et al., CC BY 4.0.</figcaption>
 </figure>
 
 **The Great Dimming.** Betelgeuse always varies a little. What happened in the winter of 2019 to 2020 was far more than usual, and for a while there was talk that the star might be about to explode. The pictures above settled it. The team that took them found that the star had pushed out a large bubble of gas. Soon afterwards a patch of its surface cooled, and that let the gas turn into solid dust. The dust hid the southern part of the star from us. It was not an early sign of a supernova.
