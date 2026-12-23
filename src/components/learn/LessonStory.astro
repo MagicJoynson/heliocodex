@@ -1,4 +1,6 @@
 ---
+import TryIt from './TryIt.astro';
+import { TRY_IT } from '../../lib/learn/stories';
 import Crumbs from '../Crumbs.astro';
 import ChartFit from '../ChartFit.astro';
 // A lesson in the visual style. This page is the first look: a picture that stays in view and
@@ -87,6 +89,8 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
     <div class="print-figs" data-print-figs hidden></div>
 
     <div class="reading l-rest">
+      {TRY_IT[lesson.id] && <TryIt kind={TRY_IT[lesson.id]} />}
+
       {questionsFor(lesson, first) && <Questions questions={questionsFor(lesson, first)!} id={`${lesson.id}/first-look`} />}
 
       {nextLesson && (

@@ -1,0 +1,275 @@
+---
+// One thing the reader can change, a reset, and a sentence that says what happens (HR-034). The sums are in
+// src/lib/learn/tryit.ts. The section is hidden until the script runs: without it the lesson's still pictures
+// say the same things.
+import { SIX, CIRCLE, ESCAPE, EARTH_R, CANNON_UP, R0 } from '../../lib/learn/tryit';
+
+interface Props { kind: 'tilt' | 'cannon' | 'startemp' }
+const { kind } = Astro.props;
+const head = {
+  tilt: ['Tilt the Earth', 'Lean the Earth more or less, choose a place, and see what happens to the length of its days.'],
+  cannon: ['Fire the cannon', 'Choose how fast the ball leaves the cannon.'],
+  startemp: ['Heat a star', 'Keep a star the size of the Sun and change only how hot its surface is.'],
+}[kind];
+const places = [['Equator', 0], ['Sydney', -33.9], ['London', 51.5], ['Manchester', 53.5], ['Arctic, 70° north', 70]] as const;
+const months = 'JFMAMJJASOND'.split('');
+// the star chart: temperature left to right, hottest on the left as astronomers draw it; light up the side, in Suns
+const K_LO = Math.log10(2500), K_HI = Math.log10(16000), L_LO = -2, L_HI = 2;
+const x = (k: number) => ((K_HI - Math.log10(k)) / (K_HI - K_LO)) * 100;
+const y = (l: number) => ((L_HI - Math.log10(l)) / (L_HI - L_LO)) * 100;
+const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_HI - K_LO) * i) / 40); return `${x(k).toFixed(2)},${y((k / 5772) ** 4).toFixed(2)}`; }).join(' ');
+---
+<section class="works tryit" data-try={kind} aria-labelledby={`try-${kind}`} hidden>
+  <div>
+    <h2 id={`try-${kind}`}>Try it</h2>
+    <p class="note">{head[1]}</p>
+  </div>
+  <div class="ti-body">
+    <h3>{head[0]}</h3>
+
+    <div class="ti-cols">
+      <div class="ti-pic">
+    {kind === 'tilt' && (
+      <>
+        <div class="ti-view ti-year" aria-hidden="true">
+          <div class="ti-plot">
+            {[0, 6, 12, 18, 24].map((h) => <span class="ti-h" style={`top:${100 - (h / 24) * 100}%`}>{h} h</span>)}
+            <svg viewBox="0 0 365 24" preserveAspectRatio="none">
+              {[6, 12, 18].map((h) => <line class="ti-grid" x1="0" x2="365" y1={24 - h} y2={24 - h} />)}
+              <path class="ti-real" data-real />
+              <path class="ti-now" data-now />
+            </svg>
+          </div>
+          <div class="ti-months">{months.map((m) => <span>{m}</span>)}</div>
+        </div>
+      </>
+    )}
+    {kind === 'cannon' && (
+      <>
+        <div class="ti-view ti-sky" aria-hidden="true">
+          <svg data-sky preserveAspectRatio="xMidYMid meet">
+            <circle class="ti-air" cx="0" cy="0" r={EARTH_R + 100} />
+            <circle class="ti-earth" cx="0" cy="0" r={EARTH_R} />
+            <path class="ti-hill" d={`M-420 ${-EARTH_R + 20}L0 ${-R0}L420 ${-EARTH_R + 20}`} />
+            <path class="ti-path" data-path />
+            <circle class="ti-ball" data-ball r="1" />
+          </svg>
+        </div>
+      </>
+    )}
+    {kind === 'startemp' && (
+      <>
+        <div class="ti-view ti-star">
+          <div class="ti-disc" aria-hidden="true"><i data-disc></i></div>
+          <div class="ti-chart" aria-hidden="true">
+            <div class="ti-plot">
+              {[0.01, 0.1, 1, 10, 100].map((l) => <span class="ti-h" style={`top:${y(l)}%`}>{l}</span>)}
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+                {[0.1, 1, 10].map((l) => <line class="ti-grid" x1="0" x2="100" y1={y(l)} y2={y(l)} />)}
+                <polyline class="ti-now" points={line} />
+              </svg>
+              <i class="ti-sun" style={`left:${x(5772)}%;top:${y(1)}%`}></i>
+              <span class="ti-sunname" style={`left:${x(5772)}%;top:${y(1)}%`}>The Sun</span>
+              <i class="ti-dot" data-dot></i>
+            </div>
+            <div class="ti-xs">{[12000, 6000, 3000].map((k) => <span style={`left:${x(k)}%`}>{k.toLocaleString('en-GB')} K</span>)}</div>
+            <p class="ti-axis">Up: light given out, in Suns. Across: surface temperature, hottest on the left.</p>
+          </div>
+        </div>
+      </>
+    )}
+      </div>
+      <div class="ti-side">
+    {kind === 'tilt' && (
+      <>
+        <div class="works-presets" role="group" aria-label="Place">
+          {places.map(([name, lat]) => <button type="button" data-lat={lat} aria-pressed={lat === 51.5 ? 'true' : 'false'}>{name}</button>)}
+        </div>
+        <p class="ti-key" aria-hidden="true"><span class="k-now">Your tilt</span><span class="k-real">The real tilt, 23.4°</span></p>
+        <label class="ti-slide">Tilt of the Earth <output data-value></output>
+          <input type="range" min="0" max="45" step="0.1" value="23.4" />
+        </label>
+      </>
+    )}
+    {kind === 'cannon' && (
+      <>
+        <div class="works-presets" role="group" aria-label="Speeds">
+          {[[4, 'Slow'], [7.5, 'Nearly'], [+CIRCLE.toFixed(2), 'A circle'], [9, 'Faster'], [+ESCAPE.toFixed(2), 'Gone']].map(([v, name]) => <button type="button" data-v={v} aria-pressed="false">{name}</button>)}
+        </div>
+        <label class="ti-slide">Speed of the ball <output data-value></output>
+          <input type="range" min="2" max="12" step="0.01" value="4" />
+        </label>
+      </>
+    )}
+    {kind === 'startemp' && (
+      <>
+        <div class="works-presets" role="group" aria-label="The temperatures of six real stars">
+          {SIX.map(([name, k]) => <button type="button" data-k={k} aria-pressed={k === 5772 ? 'true' : 'false'}>{name === 'The Sun' ? 'The Sun' : `As ${name}`}</button>)}
+        </div>
+        <label class="ti-slide">Surface temperature <output data-value></output>
+          <input type="range" min={K_LO} max={Math.log10(16000)} step="0.001" value={Math.log10(5772)} />
+        </label>
+      </>
+    )}
+    <p class="ti-say" role="status" data-say></p>
+    <p class="ti-reset"><button type="button" data-reset>Reset</button></p>
+      </div>
+    </div>
+    <p class="cap">
+      {kind === 'tilt' && 'Hours from sunrise to sunset, worked from the tilt and the latitude, allowing for the width of the Sun and the way the air bends its light near the horizon. The Earth’s orbit is treated as a circle.'}
+      {kind === 'cannon' && `Newton’s law of gravity, to scale, for a cannon ${CANNON_UP} km up, with the air left out. The thin ring marks 100 km, about where the air begins to matter.`}
+      {kind === 'startemp' && 'A star of the Sun’s size gives out light as the fourth power of its surface temperature (the Stefan-Boltzmann law), all kinds of light counted. Real stars are not all this size: Betelgeuse and Rigel are far bigger, Proxima far smaller.'}
+    </p>
+  </div>
+</section>
+
+<script>
+  import { daylight, hoursText, fire, colourIndex, sameSize, EARTH_R, R0 } from '../../lib/learn/tryit';
+  import { show } from '../../lib/learn/calc';
+  import { tint } from '../../lib/sky/star';
+
+  for (const host of document.querySelectorAll<HTMLElement>('[data-try]')) {
+    const kind = host.dataset.try;
+    const slider = host.querySelector<HTMLInputElement>('input[type="range"]')!;
+    const value = host.querySelector<HTMLElement>('[data-value]')!, say = host.querySelector<HTMLElement>('[data-say]')!;
+    const reset = host.querySelector<HTMLButtonElement>('[data-reset]')!;
+    const buttons = [...host.querySelectorAll<HTMLButtonElement>('.works-presets button')];
+    const start = slider.value;
+    const press = (test: (b: HTMLButtonElement) => boolean) => buttons.forEach((b) => b.setAttribute('aria-pressed', String(test(b))));
+    const told = (text: string) => { slider.setAttribute('aria-valuetext', value.textContent!); if (say.textContent !== text) say.textContent = text; };
+    let draw: () => void, back: () => void = () => {};
+
+    if (kind === 'tilt') {
+      let lat = 51.5, name = 'London';
+      const now = host.querySelector<SVGPathElement>('[data-now]')!, real = host.querySelector<SVGPathElement>('[data-real]')!;
+      // day 0 is 1 January; the March equinox is about day 79
+      const year = (tilt: number) => Array.from({ length: 74 }, (_, i) => { const d = Math.min(365, i * 5); return `${i ? 'L' : 'M'}${d} ${(24 - daylight(tilt, lat, ((d - 79) / 365.25) * 360)).toFixed(2)}`; }).join('');
+      draw = () => {
+        const tilt = Number(slider.value);
+        now.setAttribute('d', year(tilt)); real.setAttribute('d', year(23.4));
+        value.textContent = `${tilt.toFixed(1)}°`;
+        const june = daylight(tilt, lat, 90), dec = daylight(tilt, lat, 270);
+        const where = name === 'Equator' ? 'At the equator' : name.startsWith('Arctic') ? 'At 70° north' : `In ${name}`;
+        const gap = Math.abs(june - dec);
+        told(`${where}, the day on 21 June lasts ${hoursText(june)} and on 21 December ${hoursText(dec)}. ${gap < 0.1 ? (tilt < 0.05 ? 'With no tilt the days hardly change all year, and there are no seasons.' : 'The days here hardly change all year.') : Math.abs(tilt - 23.4) < 0.05 ? 'This is the Earth as it is.' : tilt > 23.4 ? 'More tilt than now: longer days in one half of the year, shorter in the other.' : 'Less tilt than now: the two halves of the year are more alike.'}`);
+      };
+      for (const b of buttons) b.addEventListener('click', () => { lat = Number(b.dataset.lat); name = b.textContent!; press((o) => o === b); draw(); });
+      back = () => { lat = 51.5; name = 'London'; press((o) => o.textContent === 'London'); };
+    } else if (kind === 'cannon') {
+      const svg = host.querySelector<SVGSVGElement>('[data-sky]')!, path = host.querySelector<SVGPathElement>('[data-path]')!;
+      const ball = host.querySelector<SVGCircleElement>('[data-ball]')!;
+      const still = matchMedia('(prefers-reduced-motion: reduce)');
+      let frame = 0, timer = 0;
+      draw = () => {
+        const v = Number(slider.value), shot = fire(v);
+        const d = shot.path.map(([px, py], i) => `${i ? 'L' : 'M'}${px.toFixed(0)} ${(-py).toFixed(0)}`).join('');
+        path.setAttribute('d', d);
+        // fit the Earth and the whole path, up to a long way out
+        const seen = shot.path.filter(([px, py]) => Math.hypot(px, py) <= 4.2 * EARTH_R);
+        const xs = [-EARTH_R, EARTH_R, ...seen.map((p) => p[0])], ys = [-R0, EARTH_R, ...seen.map((p) => -p[1])];
+        const pad = 500, x0 = Math.min(...xs) - pad, y0 = Math.min(...ys) - pad, w = Math.max(...xs) + pad - x0, h = Math.max(...ys) + pad - y0;
+        svg.setAttribute('viewBox', `${x0} ${y0} ${w} ${h}`);
+        const unit = Math.max(w / Math.max(1, svg.clientWidth), h / Math.max(1, svg.clientHeight));
+        ball.setAttribute('r', String(5 * unit));
+        value.textContent = `${v.toFixed(2)} km/s (${(Math.round((v * 3600) / 100) * 100).toLocaleString('en-GB')} km/h)`;
+        const far = `${(Math.round(shot.height / 10) * 10).toLocaleString('en-GB')}\u00a0km`;
+        const lap = shot.period < 5400 * 2 ? `${Math.round(shot.period / 60)}\u00a0minutes` : `${show(shot.period / 3600, 2)}\u00a0hours`;
+        told(shot.kind === 'lands' ? `The ball falls and hits the ground about ${(Math.round(shot.round / 100) * 100).toLocaleString('en-GB')}\u00a0km round from the cannon.`
+          : shot.kind === 'air' ? `The ball nearly gets round, but dips into the air on the far side. The air would slow it and bring it down.`
+          : shot.kind === 'low' ? `The ball gets all the way round, dipping to ${far} above the ground on the far side. It is in orbit, once round in ${lap}.`
+          : shot.kind === 'circle' ? `The ground curves away just as fast as the ball falls. It goes round in a circle, once every ${lap}.`
+          : shot.kind === 'long' ? `The path stretches into an oval that reaches ${far} above the ground, and comes back. Once round takes ${lap}.`
+          : `The ball is too fast to be pulled back. It leaves the Earth and never returns.`);
+        press((b) => Math.abs(Number(b.dataset.v) - v) < 0.006);
+        // one ball runs along the path, a few seconds for the trip, unless the reader has asked for less movement
+        cancelAnimationFrame(frame); clearTimeout(timer);
+        const length = path.getTotalLength();
+        const put = (f: number) => { const p = path.getPointAtLength(f * length); ball.setAttribute('cx', String(p.x)); ball.setAttribute('cy', String(p.y)); };
+        if (still.matches) return put(1);
+        const from = performance.now();
+        const step = (t: number) => { const f = Math.min(1, (t - from) / 3200); put(f); if (f < 1) frame = requestAnimationFrame(step); else if (shot.kind !== 'lands' && shot.kind !== 'away' && shot.kind !== 'air') timer = window.setTimeout(draw, 900); };
+        frame = requestAnimationFrame(step);
+      };
+      for (const b of buttons) b.addEventListener('click', () => { slider.value = b.dataset.v!; draw(); });
+    } else {
+      const disc = host.querySelector<HTMLElement>('[data-disc]')!, dot = host.querySelector<HTMLElement>('[data-dot]')!;
+      const K_LO = Math.log10(2500), K_HI = Math.log10(16000);
+      let exact: number | null = 5772;
+      draw = () => {
+        const k = exact ?? Math.round(10 ** Number(slider.value) / 100) * 100;
+        const [r, g, b] = tint(colourIndex(k)), light = sameSize(k);
+        disc.style.setProperty('--c', `rgb(${r},${g},${b})`);
+        dot.style.setProperty('--c', `rgb(${r},${g},${b})`);
+        dot.style.left = `${((K_HI - Math.log10(k)) / (K_HI - K_LO)) * 100}%`;
+        dot.style.top = `${((2 - Math.log10(light)) / 4) * 100}%`;
+        value.textContent = `${k.toLocaleString('en-GB')} K`;
+        const colour = k < 3900 ? 'orange-red' : k < 5300 ? 'orange' : k < 6000 ? 'white, a little yellow' : k < 7500 ? 'yellow-white' : k < 10000 ? 'white' : 'blue-white';
+        const times = show(light, 2);
+        told(Math.abs(k - 5772) < 30 ? 'This is the Sun: 5,772 K, and by definition it gives out one Sun of light.'
+          : `At ${k.toLocaleString('en-GB')} K the star looks ${colour}, and at the Sun’s size it would give out ${times} times the Sun’s light.`);
+        press((o) => Number(o.dataset.k) === k);
+      };
+      slider.addEventListener('input', () => { exact = null; });
+      for (const b of buttons) b.addEventListener('click', () => { exact = Number(b.dataset.k); slider.value = String(Math.log10(exact)); draw(); });
+      back = () => { exact = 5772; };
+    }
+    slider.addEventListener('input', draw);
+    reset.addEventListener('click', () => { slider.value = start; back(); draw(); });
+    host.hidden = false;
+    // the cannon waits until it is on screen, so the first shot is seen
+    if (kind === 'cannon' && 'IntersectionObserver' in window) {
+      draw();
+      new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); draw(); } }, { threshold: 0.4 }).observe(host.querySelector('[data-sky]')!);
+    } else draw();
+  }
+</script>
+
+<style>
+  .tryit[hidden] { display: none; }
+  .ti-body { min-width: 0; max-width: 46rem; }
+  .ti-cols, .ti-pic, .ti-side { min-width: 0; }
+  @media (min-width: 1200px) {
+    .ti-body { max-width: none; }
+    .ti-cols { display: grid; grid-template-columns: minmax(0, 46rem) minmax(16rem, 26rem); gap: 3rem; align-items: start; }
+    .ti-side .ti-say { margin-top: 1.2rem; }
+  }
+  h3 { font: 400 1.35rem/1.3 var(--r-serif); margin: 0 0 1rem; }
+  .works-presets { margin-bottom: .9rem; }
+  .ti-view { position: relative; }
+  .ti-plot { position: relative; height: clamp(220px, 34vw, 320px); margin: .6rem 0 0 2.9rem; border-bottom: 1px solid var(--rule); }
+  .ti-plot svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .ti-h { position: absolute; right: calc(100% + .5rem); transform: translateY(-50%); font: 400 .8125rem/1 var(--r-mono); color: var(--ink-faint); white-space: nowrap; }
+  .ti-grid { stroke: var(--rule); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+  .ti-now, .ti-real { fill: none; stroke-width: 2.5px; vector-effect: non-scaling-stroke; }
+  .ti-now { stroke: var(--accent); }
+  .ti-real { stroke: var(--ink-faint); stroke-width: 1.5px; stroke-dasharray: 5 5; }
+  .ti-months { display: grid; grid-template-columns: repeat(12, 1fr); margin-left: 2.9rem; text-align: center; font: 400 .8125rem/2 var(--r-mono); color: var(--ink-faint); }
+  .ti-key { display: flex; flex-wrap: wrap; gap: .2rem 1.4rem; margin: .3rem 0 .6rem; font: 400 .875rem/1.5 var(--r-mono); color: var(--ink-soft); }
+  .ti-key span::before { content: ''; display: inline-block; width: 1.4rem; margin-right: .5rem; vertical-align: middle; border-top: 2.5px solid var(--accent); }
+  .ti-key .k-real::before { border-top: 1.5px dashed var(--ink-faint); }
+  .ti-sky svg { display: block; width: 100%; height: clamp(300px, 46vw, 440px); background: #05060a; }
+  .ti-air { fill: none; stroke: rgba(120,160,220,.45); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+  .ti-earth { fill: #16273f; stroke: #7ea6e0; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+  .ti-hill { fill: none; stroke: #ece7dc; stroke-width: 1.2px; vector-effect: non-scaling-stroke; }
+  .ti-path { fill: none; stroke: var(--accent); stroke-width: 2px; vector-effect: non-scaling-stroke; }
+  .ti-ball { fill: #fff; }
+  .ti-star { display: grid; grid-template-columns: minmax(7rem, 1fr) minmax(0, 2.4fr); gap: 1.4rem; align-items: center; margin-bottom: .6rem; }
+  .ti-disc { display: grid; place-items: center; aspect-ratio: 1; background: #05060a; }
+  .ti-disc i { width: 64%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 50% 50%, var(--c, #fff) 62%, color-mix(in srgb, var(--c, #fff) 72%, #000) 100%); box-shadow: 0 0 34px 6px color-mix(in srgb, var(--c, #fff) 40%, transparent); }
+  .ti-dot, .ti-sun { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; }
+  .ti-dot { background: var(--c, #fff); box-shadow: 0 0 0 2px var(--accent); }
+  .ti-sun { border: 1.5px solid var(--ink-soft); }
+  .ti-sunname { position: absolute; margin: -1.4rem 0 0 .5rem; font: 400 .8125rem/1 var(--r-mono); color: var(--ink-soft); white-space: nowrap; }
+  .ti-xs { position: relative; height: 1.6rem; margin-left: 2.9rem; font: 400 .8125rem/1.8 var(--r-mono); color: var(--ink-faint); }
+  .ti-xs span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+  .ti-axis { font: 300 .875rem/1.4 var(--r-serif); color: var(--ink-faint); margin: .2rem 0 0; }
+  .ti-slide { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; font: 300 1.0625rem/1.5 var(--r-serif); }
+  .ti-slide output { font: 400 1rem/1.5 var(--r-mono); color: var(--accent); }
+  .ti-slide input { width: 100%; height: 44px; margin: 0; accent-color: #e9c48a; }
+  .ti-say { font: 300 1.1875rem/1.5 var(--r-serif); margin: .8rem 0 0; min-height: 3em; }
+  .ti-reset { margin: .2rem 0 0; }
+  .ti-reset button { min-height: 44px; font: 400 .9375rem/1 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); background: none; border: 0; border-bottom: 1px solid var(--rule); padding: .5rem 0; cursor: pointer; }
+  .ti-reset button:hover { color: var(--accent); border-color: var(--accent); }
+  @media (max-width: 520px) { .ti-star { grid-template-columns: minmax(0, 1fr); } .ti-disc { aspect-ratio: auto; height: 9rem; } .ti-disc i { width: auto; height: 6rem; } }
+  @media print { .tryit { display: none; } }
+</style>
