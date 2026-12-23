@@ -62,7 +62,7 @@ const beltScene: Scene = {
       ring(ctx, cx, cy, r * au, 'rgba(236,231,220,.2)');
       const a = phase - t * speed, x = cx + Math.cos(a) * r * au, y = cy + Math.sin(a) * r * au; dot(ctx, x, y, size, colour); label(ctx, name, x + size + 5, y - size - 4, { colour: name === 'Neptune' ? SOFT : ACCENT });
     };
-    round(30.1, 0.05, 0.6, '#5b83d6', 'Neptune', 5); round(39.5, 0.033, 2.4, '#c9a98c', 'Pluto', 2.6); round(68, 0.015, 4.3, '#d8d4cc', 'Eris', 2.6);
+    round(30.1, 0.05, 0.6, '#7fafc6', 'Neptune', 5); round(39.5, 0.033, 2.4, '#c9a98c', 'Pluto', 2.6); round(68, 0.015, 4.3, '#d8d4cc', 'Eris', 2.6);
     say('Beyond Neptune there is a belt of icy bodies', 'Pluto and Eris share it with a great many others');
   },
 };

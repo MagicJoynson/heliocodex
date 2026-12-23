@@ -2,6 +2,7 @@ import * as THREE from 'three/webgpu';
 import { uniform, positionLocal, positionWorld, normalWorld, normalView, positionViewDirection, pow, cameraPosition, texture, uv, min, mix, vec2, vec3, vec4, float, dot, length, smoothstep, select } from 'three/tsl';
 import { createSky, GLINT, FAR as SKY_FAR } from './sky';
 import { createGasClouds, isGas, trueColour, gasNear, GAS, HAZE, GAS_NOTE } from './gas-clouds';
+import { createSunClose, SUN_FLOOR, SUN_NOTE, SUN_NOTE_STILL } from './sun-close';
 import { createDeep, PC, radecToEngine, GAL_CENTRE, GAL_X, GAL_Z, SUPERGAL_POLE, pcFromLy, CMB_PC } from './deep';
 import { createTerrain } from './terrain';
 import { loadDemSpec } from './dem';
@@ -225,8 +226,9 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       const mu0 = dot(normalWorld as any, sun);
       const mu = (normalView as any).dot(positionViewDirection as any).max(0);
       const tw = id === 'mars' ? 0.02 : AIRY.has(id) ? 0.045 : 0.004;
-      // Venus's deep bright cloud scatters light on and on, so its day side stays bright much nearer to the night than bare ground does
-      const plain = mu0.add(tw).div(1 + tw).max(0), lambert = id === 'venus' ? pow(plain, 0.4) : plain;
+      // Venus has a deep hazy cloud: in real pictures its day side fades into the night over a wide soft band, and darkens towards
+      // the edge
+      const plain = mu0.add(tw).div(1 + tw).max(0), lambert = id === 'venus' ? pow(plain, 0.65).mul(pow(mu, 0.5).mul(0.38).add(0.77)) : plain;
       const m0 = mu0.max(0);
       const seeliger = m0.mul(2).div(m0.add(mu).add(0.001)).min(1.15);
       let lit: any = AIRY.has(id) ? lambert : mix(lambert, seeliger.mul(smoothstep(0, 0.02, mu0)), id === 'mars' ? 0.25 : 0.5);
@@ -392,7 +394,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   for (const id of Object.keys(GAS)) {
     const ball = globes.get(id)?.children[0] as THREE.Mesh | undefined, L = lits.get(id);
     if (!ball || !L) continue;
-    const s = id === 'saturn' ? 1.006 : id === 'venus' ? 1.012 : id === 'jupiter' ? 1.004 : 1.008;
+    const s = id === 'saturn' ? 1.006 : id === 'venus' ? 1.006 : id === 'jupiter' ? 1.004 : 1.004;
     const ringless = id !== 'saturn' && id !== 'jupiter';
     const t = (normalView as any).dot(positionViewDirection as any).abs().div(Math.sqrt(1 - 1 / (s * s))).clamp(0, 1);
     // a little past the day's edge, as twilight is, so a thin lit rim shows someone on the night side which way day lies
@@ -402,8 +404,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     // over the paler three it starts at the very brightness the cloud tops have at the edge, so no line shows between them
     // (lit as the cloud top the line of sight skims past, not as the far wall of the shell it lands on)
     const P = (positionWorld as any).sub(L.centre), D = (positionWorld as any).sub(cameraPosition).normalize();
-    const plain = P.sub(D.mul(P.dot(D))).normalize().dot(L.sun).add(0.045).div(1.045).max(0), lambert = id === 'venus' ? pow(plain, 0.4) : plain;
-    const bright = ringless ? pow(t, 2).mul(lambert).mul(0.9) : pow(t, 2.2).mul(day).mul(0.7);
+    const plain = P.sub(D.mul(P.dot(D))).normalize().dot(L.sun).add(0.045).div(1.045).max(0), lambert = id === 'venus' ? pow(plain, 0.65).mul(0.82) : plain;
+    const bright = ringless ? pow(t, 3).mul(lambert).mul(0.9) : pow(t, 2.2).mul(day).mul(0.7);
     mat.colorNode = vec4(tone.mul(bright.mul(simNear)), 1);
     const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 512, 256), mat);
     mesh.scale.setScalar(s); mesh.frustumCulled = false; mesh.visible = false; mesh.renderOrder = 2;
@@ -485,6 +487,10 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       if (R > 0 && d > 0 && (R / d) * F > 5) balls.push({ to: scale(to, 1 / d), size: Math.asin(Math.min(1, R / d)) });
     };
     for (const id of SPHERES) if (system.pos(id) || id === 'sun') ball(posOf(id), radOf(id) * sizeBoost(id, len(sub(posOf(id), flight.pos))));
+    { // close to the Sun its glow is as bright behind a word as its face is, so it counts for half as much again
+      const to = sub(sunPos, flight.pos), d = len(to), R = radOf('sun');
+      if (d < R * 8) balls.push({ to: scale(to, 1 / d), size: Math.asin(Math.min(1, R / d)) * 1.5 });
+    }
     if (focusKey && !SPHERES.includes(focusKey) && flight.focus.radius > 0) ball(flight.focus.centre(), flight.focus.radius);
     // the map of the oldest light, once you are outside it
     if (len(sub(sunPos, flight.pos)) > CMB_PC * PC * 0.95) ball(sunPos, CMB_PC * PC);
@@ -533,6 +539,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   const enterDir = norm(add(add(scale(toSun, 0.7), scale(side, 0.55)), scale(north, 0.62)));
   /** a world of cloud is circled no lower than its floor; low over Saturn the view turns towards the equator, where the rings are */
   const gasFocus = (id: string): Partial<Focus> => {
+    if (id === 'sun') return { floor: SUN_FLOOR };
     if (!isGas(id)) return {};
     const { floor } = GAS[id];
     if (id !== 'saturn') return { floor };
@@ -541,7 +548,11 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   const focusOf = (id: string): Focus => id === bodySlug
     ? { centre: () => bodyPos, radius: terrain.radius, ground: (d) => terrain.groundAt(d) }
     : { centre: () => posOf(id), radius: radOf(id), ...(ellipsoidOf(id) ? { ground: (d: V3) => surfaceAlong(id, d, radOf(id)) - radOf(id), flat: true } : {}), ...gasFocus(id) };
-  const sunFocus: Focus = { centre: () => sunPos, radius: 695_700_000 };
+  const sunFocus: Focus = { centre: () => sunPos, radius: 695_700_000, floor: SUN_FLOOR };
+  // the Sun as a ball, for close up; its granules churn on their own clock, which reduced motion stops
+  const sunClose = createSunClose(quality.tier >= 2);
+  local.add(sunClose.group);
+  let sunSeconds = 0, sunShown = 0;
   // the held view at the doorway: how far out, in au (the inner system and the giants at 12, the whole family at 30); ?hold= to try others
   const HOLD_AU = THREE.MathUtils.clamp(Number(params.get('hold')) || (o.canvas.clientWidth < 700 ? 5 : 7), 2, 60);
   flight.orbitAt(sunFocus, HOLD_AU * AU, enterDir, true);
@@ -788,7 +799,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     };
     const f = flight.step(dt, wall, onTerrain
       ? { centre: bodyPos, radius: terrain.radius, ground: (d) => terrain.groundAt(d), ahead }
-      : { centre: posOf(nearId), radius: radOf(nearId), ground: ellipsoidOf(nearId) ? (u) => surfaceAlong(nearId, u, radOf(nearId)) - radOf(nearId) : () => 0, ...(isGas(nearId) ? { floor: GAS[nearId].floor } : {}), ahead });
+      : { centre: posOf(nearId), radius: radOf(nearId), ground: ellipsoidOf(nearId) ? (u) => surfaceAlong(nearId, u, radOf(nearId)) - radOf(nearId) : () => 0, ...(isGas(nearId) ? { floor: GAS[nearId].floor } : nearId === 'sun' ? { floor: SUN_FLOOR } : {}), ahead });
     lastSpeed = f.speed; lastCoasting = !!f.coasting;
     // a cruise has ended (even one so short it started and finished within this frame)
     nearest(flight.pos); // for next frame
@@ -838,6 +849,9 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     const discs = PLANETS.map((q) => [q, discAt(q)] as const);
     const covered = (p: string) => {
       const me = discAt(p);
+      // behind the Sun, once it is large enough to hide anything
+      const toSun = sub(sunPos, cam), dSun = len(toSun), angSun = Math.asin(Math.min(1, 695_700_000 / dSun));
+      if (angSun * pxPerRad0 > 40 && me.d > dSun && Math.acos(Math.max(-1, Math.min(1, vdot(me.dir, scale(toSun, 1 / dSun))))) < angSun * 1.05) return true;
       return discs.some(([q, c]) => {
         if (q === p) return c.ang * pxPerRad0 > 40; // its own name, once its disc is wide enough to carry the picture
         if (c.d >= me.d) return false;
@@ -905,6 +919,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
         }
       }
     }
+    if (!reduced && !reducedMotion) sunSeconds += wall;
+    { const r = sub(sunPos, cam); sunShown = sunClose.update(r, len(r) - 695_700_000, sunSeconds, new THREE.Vector3(0, 1, 0).applyQuaternion(flight.q)); }
     for (const [id, sh] of shells) {
       const r = sub(posOf(id), cam), d = len(r), k = sizeBoost(id, d), R = radOf(id) * k * (1 + sh.h);
       const sd = norm(sub(sunPos, posOf(id)));
@@ -956,7 +972,9 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       const nr = sub(cam, posOf(nearId)), nd = len(nr), R = radOf(nearId);
       const closeness = 1 - smooth(R * 0.5, R * 4, nd - R); // 1 on the ground, 0 far off
       const sunSide = nearId === 'sun' ? 1 : smooth(-0.25, 0.25, vdot(norm(nr), sunDir)); // 1 in daylight, 0 at night
-      const target = (1 - closeness * (sunSide * 0.2 - (1 - sunSide) * 0.6)) * (1 - 0.12 * sunInView);
+      let target = (1 - closeness * (sunSide * 0.2 - (1 - sunSide) * 0.6)) * (1 - 0.12 * sunInView);
+      // a phone's picture holds no light above 1, so dimming it for the Sun would leave the surface grey, not glowing
+      if (quality.tier < 2 && nearId === 'sun') target += (1 - target) * sunShown;
       exposureNow += (target - exposureNow) * (1 - Math.exp(-wall / (target < exposureNow ? 0.5 : 2.2)));
       post.exposure.value = exposureNow;
     }
@@ -1002,7 +1020,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     if (now - readoutAt < 120 && f.mode !== 'cruise') return;
     // on a trip the place is the destination from start to finish: it does not change as you pass through others on the way. Its note waits until you are there
     const farNow = f.mode === 'cruise' && f.endFromSun !== undefined ? placeAt(f.endFromSun, 'sun') : placeAt(len(cam), nearId);
-    const simulated = simNear.value > 0.1 && nearId === simOn && f.mode !== 'cruise';
+    const simulated = ((simNear.value > 0.1 && nearId === simOn) || (sunShown > 0.5 && nearId === 'sun')) && f.mode !== 'cruise';
     const illustrative = simulated || (onTerrain && !terrain.source.resolution && f.alt < terrain.radius * 0.5);
     readoutAt = now;
     // the readout speaks of one thing: what you are circling, or flying yourself, what the Circle button would circle
@@ -1016,7 +1034,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       dist: above, of: around?.name, solid: held.radius > 0,
       far: f.mode === 'cruise' ? !!placeAt(len(cam), nearId) : !!farNow,
       illustrative,
-      note: (simulated && isGas(simOn) ? GAS_NOTE[simOn] : undefined) ?? (illustrative ? 'Illustrative terrain. The hills and craters here are generated to make the view feel real; they are not the measured surface of Mars' : undefined) ?? (farNow && f.mode !== 'cruise' ? PLACE_NOTES[farNow.id] : undefined) ?? (() => { const y = new Date(system.timeMs).getUTCFullYear(); return y < 1800 || y > 2050 ? `Planet and moon positions are approximate in ${y}` : y < 2000 || y > 2040 ? `Moon positions are approximate in ${y}` : undefined; })() ?? (onTerrain && terrain.source.resolution ? `Detail finer than ${fmtRes(terrain.source.resolution)} is generated, not measured` : onTerrain && !terrain.source.resolution && dBody - terrain.radius <= GENERATED_FROM ? 'This ground is generated, not measured' : undefined),
+      note: (simulated ? (nearId === 'sun' ? (reduced || reducedMotion ? SUN_NOTE_STILL : SUN_NOTE) : isGas(simOn) ? GAS_NOTE[simOn] : undefined) : undefined) ?? (illustrative ? 'Illustrative terrain. The hills and craters here are generated to make the view feel real; they are not the measured surface of Mars' : undefined) ?? (farNow && f.mode !== 'cruise' ? PLACE_NOTES[farNow.id] : undefined) ?? (() => { const y = new Date(system.timeMs).getUTCFullYear(); return y < 1800 || y > 2050 ? `Planet and moon positions are approximate in ${y}` : y < 2000 || y > 2040 ? `Moon positions are approximate in ${y}` : undefined; })() ?? (onTerrain && terrain.source.resolution ? `Detail finer than ${fmtRes(terrain.source.resolution)} is generated, not measured` : onTerrain && !terrain.source.resolution && dBody - terrain.radius <= GENERATED_FROM ? 'This ground is generated, not measured' : undefined),
       tech: `${backend} · ${depthMode} · ${stats.tiles} tiles (${stats.live} kept, ${stats.queued} coming, ${stats.built} built, ${stats.inflight} out) · level ${stats.deepest} · ${fpsShown} fps · ${ratio.toFixed(2)}x`,
     });
   }
