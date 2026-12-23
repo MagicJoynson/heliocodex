@@ -67,7 +67,14 @@
       changes.forEach(function (c) { c.addedNodes.forEach(function (n) { if (n.nodeName === 'STYLE') apply(); else if (n.nodeName === 'LINK') n.addEventListener('load', apply); }); });
     }).observe(document.head, { childList: true });
   });
-  window.addEventListener('load', apply);
+  window.addEventListener('load', function () {
+    apply();
+    if (!history.state || !history.state.hcMotion) return;
+    var state = Object.assign({}, history.state); delete state.hcMotion;
+    history.replaceState(state, '');
+    var b = document.querySelector('[data-motion-switch="reload"]');
+    if (b) b.focus({ preventScroll: true });
+  });
   device.addEventListener && device.addEventListener('change', apply);
 
   // the switch at the foot of a page starts the page again, so that everything on it takes the new setting at once
@@ -75,6 +82,8 @@
     var b = e.target.closest && e.target.closest('[data-motion-switch="reload"]');
     if (!b) return;
     window.hcMotion.set(!reduced());
+    // the page's own history entry remembers that the switch was pressed, so the keyboard is put back on it; nothing is stored
+    try { history.replaceState(Object.assign({}, history.state, { hcMotion: 1 }), ''); } catch (err) { /* the page still starts again */ }
     location.reload();
   });
 })();
