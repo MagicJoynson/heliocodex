@@ -228,7 +228,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       const tw = id === 'mars' ? 0.02 : AIRY.has(id) ? 0.045 : 0.004;
       // Venus has a deep hazy cloud: in real pictures its day side fades into the night over a wide soft band, and darkens towards
       // the edge
-      const plain = mu0.add(tw).div(1 + tw).max(0), lambert = id === 'venus' ? pow(plain, 0.85).mul(pow(mu, 0.5).mul(0.3).add(0.7)) : plain;
+      const plain = mu0.add(tw).div(1 + tw).max(0), lambert = id === 'venus' ? pow(plain, 0.65).mul(pow(mu, 0.5).mul(0.38).add(0.77)) : plain;
       const m0 = mu0.max(0);
       const seeliger = m0.mul(2).div(m0.add(mu).add(0.001)).min(1.15);
       let lit: any = AIRY.has(id) ? lambert : mix(lambert, seeliger.mul(smoothstep(0, 0.02, mu0)), id === 'mars' ? 0.25 : 0.5);
@@ -404,7 +404,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     // over the paler three it starts at the very brightness the cloud tops have at the edge, so no line shows between them
     // (lit as the cloud top the line of sight skims past, not as the far wall of the shell it lands on)
     const P = (positionWorld as any).sub(L.centre), D = (positionWorld as any).sub(cameraPosition).normalize();
-    const plain = P.sub(D.mul(P.dot(D))).normalize().dot(L.sun).add(0.045).div(1.045).max(0), lambert = id === 'venus' ? pow(plain, 0.85).mul(0.75) : plain;
+    const plain = P.sub(D.mul(P.dot(D))).normalize().dot(L.sun).add(0.045).div(1.045).max(0), lambert = id === 'venus' ? pow(plain, 0.65).mul(0.82) : plain;
     const bright = ringless ? pow(t, 3).mul(lambert).mul(0.9) : pow(t, 2.2).mul(day).mul(0.7);
     mat.colorNode = vec4(tone.mul(bright.mul(simNear)), 1);
     const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 512, 256), mat);
@@ -972,7 +972,9 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       const nr = sub(cam, posOf(nearId)), nd = len(nr), R = radOf(nearId);
       const closeness = 1 - smooth(R * 0.5, R * 4, nd - R); // 1 on the ground, 0 far off
       const sunSide = nearId === 'sun' ? 1 : smooth(-0.25, 0.25, vdot(norm(nr), sunDir)); // 1 in daylight, 0 at night
-      const target = (1 - closeness * (sunSide * 0.2 - (1 - sunSide) * 0.6)) * (1 - 0.12 * sunInView);
+      let target = (1 - closeness * (sunSide * 0.2 - (1 - sunSide) * 0.6)) * (1 - 0.12 * sunInView);
+      // a phone's picture holds no light above 1, so dimming it for the Sun would leave the surface grey, not glowing
+      if (quality.tier < 2 && nearId === 'sun') target += (1 - target) * sunShown;
       exposureNow += (target - exposureNow) * (1 - Math.exp(-wall / (target < exposureNow ? 0.5 : 2.2)));
       post.exposure.value = exposureNow;
     }
