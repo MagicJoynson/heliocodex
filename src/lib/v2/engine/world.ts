@@ -240,6 +240,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       const m0 = mu0.max(0);
       const seeliger = m0.mul(2).div(m0.add(mu).add(0.001)).min(1.15);
       let lit: any = AIRY.has(id) ? lambert : mix(lambert, seeliger.mul(smoothstep(0, 0.02, mu0)), id === 'mars' ? 0.25 : 0.5);
+      // (on the Earth the dusk eases to nothing: a straight fall ends in a hard line on screen)
+      if (id === 'earth') lit = lit.mul(smoothstep(-tw, 0.2, mu0));
       const P = (positionWorld as any).sub(centre);
       for (const c of casters) {
         const v = c.xyz.sub(P);
@@ -601,7 +603,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
    * 200 times the width of one map pixel, at which a pixel of the map covers four or five on the screen.
    */
   const MAPPED = new Set(['triton', 'mimas', 'tethys', 'iapetus', 'phobos', 'charon', 'pluto', 'ceres', 'vesta']);
-  const mapFloor = (id: string) => (MAPPED.has(id) ? (radOf(id) * 2 * Math.PI * 200) / 2048 : undefined);
+  // the Earth holds 3,000 km up: below that its night lights break into blocks and its cloud picture turns to mush
+  const mapFloor = (id: string) => (id === 'earth' ? (radOf(id) * 3000) / 6371 : MAPPED.has(id) ? (radOf(id) * 2 * Math.PI * 200) / 2048 : undefined);
   const focusOf = (id: string): Focus => id === bodySlug
     ? { centre: () => bodyPos, radius: terrain.radius, ground: (d) => terrain.groundAt(d) }
     : { centre: () => posOf(id), radius: radOf(id), ...(ellipsoidOf(id) ? { ground: (d: V3) => surfaceAlong(id, d, radOf(id)) - radOf(id), flat: true } : {}), hold: mapFloor(id), ...gasFocus(id) };

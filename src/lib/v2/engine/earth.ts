@@ -65,7 +65,9 @@ export function createEarth(o: { day: THREE.Texture; big: boolean; geometry: THR
   }
 
   // ---- the cloud layer: white by day, warm where the Sun is setting on it, and at night a dark veil over the lamps
-  const cmat = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide });
+  // front faces only: past the planet's edge the far side of the layer would be lit as if its normal pointed back at the
+  // Sun, which drew a bright line round the night side
+  const cmat = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false });
   {
     const sunUp = smoothstep(-0.08, 0.3, mu0) as any;
     const warm = mix(vec3(1, 0.55, 0.32), vec3(1, 1, 1), smoothstep(0, 0.3, mu0));
