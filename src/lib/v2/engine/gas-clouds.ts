@@ -32,19 +32,18 @@ export const HAZE: Record<Gas, { tone: [number, number, number]; gather: number;
   jupiter: { tone: [0.46, 0.45, 0.45], gather: 5, most: 0.55 },
   uranus: { tone: [0.42, 0.68, 0.72], gather: 2, most: 0.85 },
   neptune: { tone: [0.36, 0.6, 0.74], gather: 3, most: 0.75 },
-  venus: { tone: [0.8, 0.75, 0.62], gather: 2, most: 0.82 },
+  venus: { tone: [0.92, 0.85, 0.68], gather: 2, most: 0.82 },
 };
 
 /**
- * Two maps are not the colour the eye would see, so their light and shade are kept and the colour is set from measurement
- * (brightness in blue, green and red light: Mallama, Krobusek and Pavlov, Icarus 282, 2017). Neptune's map follows Voyager 2's
- * stretched pictures, a deep blue; it is a pale greenish blue, only a little bluer than Uranus (Irwin and others, Monthly
- * Notices of the Royal Astronomical Society 527, 2024). Venus is a pale cream, not the gold of its map.
+ * Venus's map is gold and the planet is a pale cream to the eye, so its light and shade are kept and the colour is set from
+ * measurement (brightness in blue, green and red light: Mallama, Krobusek and Pavlov, Icarus 282, 2017). Neptune's picture
+ * file has been recoloured the same way (from Voyager 2's deep blue to the pale greenish blue of Irwin and others, Monthly
+ * Notices of the Royal Astronomical Society 527, 2024), so that the drawings elsewhere on the site share it.
  * [linear colour, the map's own mean brightness, how much of its light and shade to keep]
  */
 const SEEN: Partial<Record<Gas, [number, number, number, number, number]>> = {
-  neptune: [0.3, 0.54, 0.66, 0.1, 0.45],
-  venus: [0.76, 0.71, 0.57, 0.56, 0.5],
+  venus: [0.9, 0.82, 0.63, 0.56, 0.5],
 };
 export function trueColour(id: string, map: any): any {
   const c = SEEN[id as Gas];
@@ -58,7 +57,7 @@ export const GAS_NOTE: Record<Gas, string> = {
   saturn: 'Simulated cloud detail and haze. Only the broad colours here come from real pictures',
   jupiter: 'Simulated cloud detail and haze. Only the broad colours here come from real pictures',
   uranus: 'Simulated haze and faint bands. Uranus shows almost no detail; only its colour comes from real pictures',
-  neptune: 'Simulated haze, bands and thin clouds. The colour is set to what the eye would see, paler than Voyager 2’s pictures',
+  neptune: 'Simulated haze, bands and thin clouds. The colour as the eye would see it, paler than in Voyager 2’s pictures',
   venus: 'Simulated haze and cloud shading. To the eye Venus is nearly plain, a pale cream',
 };
 

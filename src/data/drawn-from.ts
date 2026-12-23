@@ -27,7 +27,7 @@ export const DRAWN: Record<string, Drawn> = {
   sun: { kind: 'illustrative', short: 'a texture picture', line: 'A texture picture from Solar System Scope. The real surface boils and changes; this does not' },
   venus: { kind: 'illustrative', short: 'a picture of the clouds', line: 'A picture of the clouds, as put together by Solar System Scope, its colour set paler, as the eye would see it. A camera in visible light cannot see the surface beneath them' },
   uranus: { kind: 'measured', short: 'NASA mission pictures', line: `The cloud tops are built from NASA mission pictures, ${SSS}` },
-  neptune: { kind: 'measured', short: 'NASA mission pictures', line: `The cloud tops are built from NASA mission pictures, ${SSS}. We set the colour to what the eye would see, a paler blue` },
+  neptune: { kind: 'reconstructed', short: 'NASA pictures, colour as the eye would see it', line: `The cloud tops are built from NASA mission pictures, ${SSS}. We changed the colour to show it as the eye would see it, a paler blue` },
 };
 /** the same for anything without its own entry: a star, or a body drawn as a plain globe */
 export const DRAWN_STAR: Drawn = { kind: 'measured', short: 'Hipparcos, a point of light', line: 'Hipparcos (by way of the HYG catalogue) measured its position and brightness. It is drawn as a point of light, with no surface' };
