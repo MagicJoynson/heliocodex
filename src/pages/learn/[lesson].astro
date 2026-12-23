@@ -206,7 +206,7 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
     const follow = () => {
       let id = '';
       try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
-      if (Object.hasOwn(moved, id)) location.replace(`/learn/${movedAt.dataset.lessonId}/${moved[id]}#${id}`);
+      if (Object.hasOwn(moved, id)) location.replace(`/learn/${movedAt.dataset.lessonId}/${moved[id]}${moved[id] === id ? '' : `#${id}`}`); // a link to a whole level opens at its title
     };
     follow();
     addEventListener('hashchange', follow);

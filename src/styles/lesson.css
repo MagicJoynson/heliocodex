@@ -152,16 +152,23 @@ body:has(.lesson) { background: #0b0b0c; }
   .level-toc a:hover { color: var(--accent); }
   .level-toc a[aria-current] { color: var(--ink); border-left-color: var(--accent); }
 }
+/* pictures that end a level stand under the text: side by side, or one with its caption beside it (lib/learn/place-figures.ts) */
+@media (min-width: 1000px) {
+  .level .level-text .prose > .end-figures { max-width: none; clear: both; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.2rem 4rem; margin-top: 2.2rem; }
+  .level .level-text .end-figures > figure { margin: 0; max-width: none; }
+  .level .level-text .end-figures > figure.photo:not(.print):only-child { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: end; }
+  .level .level-text .end-figures > figure.photo:only-child figcaption { margin-top: 0; }
+}
 /* text and tables keep a reading width, and on a very wide screen a level's own drawings and pictures sit beside them */
 .level .level-text { display: block; }
 .level .level-text .prose { display: flow-root; }
 .level .level-text .prose > * { max-width: var(--measure); }
 @media (min-width: 1700px) {
-  .level .level-text .prose > figure { float: right; clear: right; width: calc(100% - var(--measure) - 4rem); max-width: none; margin: 0 0 2.2rem; }
+  .level .level-text .prose > figure:not(.in-text) { float: right; clear: right; width: calc(100% - var(--measure) - 4rem); max-width: none; margin: 0 0 2.2rem; }
   .level .level-text .prose > figure.photo img { max-width: 100%; }
 }
 @media (min-width: 1700px) and (max-width: 1879px) {
-  .level .level-text.with-toc .prose > figure { float: none; width: auto; max-width: var(--measure); }
+  .level .level-text.with-toc .prose > figure:not(.in-text) { float: none; width: auto; max-width: var(--measure); }
 }
 .depths-nav { display: flex; flex-wrap: wrap; gap: .4rem 1.8rem; margin: 0 0 clamp(28px, 4vw, 48px); padding: 0; list-style: none; font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; }
 .depths-nav a, .depths-nav span { display: block; padding: .45rem 0; border-bottom: 1px solid var(--rule); text-decoration: none; color: var(--ink-soft); }
