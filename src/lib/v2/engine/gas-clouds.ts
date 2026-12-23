@@ -5,7 +5,7 @@
  * to plain grey, so detail appears as you come closer and nothing pops in.
  */
 import * as THREE from 'three/webgpu';
-import { positionLocal, texture, vec2, vec3, float, mix, fract, floor, sin, cos, dot, length, atan, select, fwidth, smoothstep } from 'three/tsl';
+import { positionLocal, texture, vec2, vec3, float, mix, fract, floor, sin, cos, dot, length, atan, select, fwidth, smoothstep, pow } from 'three/tsl';
 
 /** mean radius and the lowest you circle it, metres above the drawn cloud tops */
 export const GAS = {
@@ -31,17 +31,35 @@ export const HAZE: Record<Gas, { tone: [number, number, number]; gather: number;
   saturn: { tone: [0.72, 0.58, 0.34], gather: 3, most: 0.88 },
   jupiter: { tone: [0.46, 0.45, 0.45], gather: 5, most: 0.55 },
   uranus: { tone: [0.42, 0.68, 0.72], gather: 2, most: 0.85 },
-  neptune: { tone: [0.14, 0.29, 0.66], gather: 3, most: 0.75 },
-  venus: { tone: [0.8, 0.65, 0.38], gather: 2, most: 0.82 },
+  neptune: { tone: [0.36, 0.6, 0.74], gather: 3, most: 0.75 },
+  venus: { tone: [0.8, 0.75, 0.62], gather: 2, most: 0.82 },
 };
+
+/**
+ * Two maps are not the colour the eye would see, so their light and shade are kept and the colour is set from measurement
+ * (brightness in blue, green and red light: Mallama, Krobusek and Pavlov, Icarus 282, 2017). Neptune's map follows Voyager 2's
+ * stretched pictures, a deep blue; it is a pale greenish blue, only a little bluer than Uranus (Irwin and others, Monthly
+ * Notices of the Royal Astronomical Society 527, 2024). Venus is a pale cream, not the gold of its map.
+ * [linear colour, the map's own mean brightness, how much of its light and shade to keep]
+ */
+const SEEN: Partial<Record<Gas, [number, number, number, number, number]>> = {
+  neptune: [0.3, 0.54, 0.66, 0.1, 0.45],
+  venus: [0.76, 0.71, 0.57, 0.56, 0.5],
+};
+export function trueColour(id: string, map: any): any {
+  const c = SEEN[id as Gas];
+  if (!c) return map;
+  const [r, g, b, mean, keep] = c;
+  return vec3(r, g, b).mul(pow(dot(map, vec3(0.3, 0.59, 0.11)).div(mean).max(0.0001), keep));
+}
 
 /** what the view says while any of this can be seen */
 export const GAS_NOTE: Record<Gas, string> = {
   saturn: 'Simulated cloud detail and haze. Only the broad colours here come from real pictures',
   jupiter: 'Simulated cloud detail and haze. Only the broad colours here come from real pictures',
   uranus: 'Simulated haze and faint bands. Uranus shows almost no detail; only its colour comes from real pictures',
-  neptune: 'Simulated haze, bands and thin clouds. Only the broad colours here come from real pictures',
-  venus: 'Simulated haze and cloud shading. To the eye Venus is nearly plain; the colour comes from a picture of its clouds',
+  neptune: 'Simulated haze, bands and thin clouds. The colour is set to what the eye would see, paler than Voyager 2’s pictures',
+  venus: 'Simulated haze and cloud shading. To the eye Venus is nearly plain, a pale cream',
 };
 
 function noisePicture(sharp: boolean) {
@@ -186,7 +204,7 @@ function uranus(n: Read, x: any, y: any, base: any) {
   return base.mul(vec3(1, 1, 1).add(vec3(-0.05, 0.015, -0.015).mul(broad.g.sub(0.5)))).mul(light.add(1));
 }
 
-/** deep blue with soft bands, and here and there long thin white cloud standing above them */
+/** pale blue with soft bands, and here and there long thin white cloud standing above them */
 function neptune(n: Read, x: any, y: any, base: any) {
   const w = n(x, y, 60, 18).rg.sub(0.5);
   const v = y.add(w.x.mul(1.6));
@@ -195,7 +213,7 @@ function neptune(n: Read, x: any, y: any, base: any) {
   const col = base.mul(light.add(1));
   const where = smoothstep(0.56, 0.72, n(x, y, 75, 26, 0.17).r);
   const streak = smoothstep(0.54, 0.74, n(x.add(w.x.mul(3)), v.add(mid.r.sub(0.5).mul(0.7)), 30, 2.1, 0.83).b);
-  return mix(col, vec3(0.62, 0.72, 0.86), streak.mul(where).mul(0.55));
+  return mix(col, vec3(0.74, 0.8, 0.84), streak.mul(where).mul(0.55));
 }
 
 /** an even, cream deck of cloud: in ordinary light only the gentlest shading shows */

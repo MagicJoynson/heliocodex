@@ -1,7 +1,7 @@
 import * as THREE from 'three/webgpu';
-import { uniform, positionLocal, positionWorld, normalWorld, normalView, positionViewDirection, pow, texture, uv, min, mix, vec2, vec3, vec4, float, dot, length, smoothstep, select } from 'three/tsl';
+import { uniform, positionLocal, positionWorld, normalWorld, normalView, positionViewDirection, pow, cameraPosition, texture, uv, min, mix, vec2, vec3, vec4, float, dot, length, smoothstep, select } from 'three/tsl';
 import { createSky, GLINT, FAR as SKY_FAR } from './sky';
-import { createGasClouds, isGas, gasNear, GAS, HAZE, GAS_NOTE } from './gas-clouds';
+import { createGasClouds, isGas, trueColour, gasNear, GAS, HAZE, GAS_NOTE } from './gas-clouds';
 import { createDeep, PC, radecToEngine, GAL_CENTRE, GAL_X, GAL_Z, SUPERGAL_POLE, pcFromLy, CMB_PC } from './deep';
 import { createTerrain } from './terrain';
 import { loadDemSpec } from './dem';
@@ -238,7 +238,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
         lit = lit.mul(select(along.greaterThan(0).and(c.w.greaterThan(0)), light, float(1)));
       }
       if (extra) lit = lit.mul(extra as any);
-      const base: any = map ? (texture(map) as any).rgb : vec3(0.54, 0.52, 0.5);
+      const base: any = map ? trueColour(id, (texture(map) as any).rgb) : vec3(0.54, 0.52, 0.5);
       mat.colorNode = vec4(base.mul(lit.mul(0.9).add(0.004)).mul(dim), 1);
       mat.needsUpdate = true;
       if (close && isGas(id)) {
@@ -358,12 +358,12 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   // the colours and depths are a look, not a measurement.
   // colour, depth of the glow as a share of the radius, and strength (the gas giants have no sharp edge to glow from)
   const ATMO: Record<string, [number, number, number, number, number]> = {
-    venus: [1.0, 0.82, 0.5, 0.03, 0.8], earth: [0.32, 0.58, 1.0, 0.04, 0.9], mars: [0.95, 0.62, 0.45, 0.03, 0.55],
+    venus: [1.0, 0.93, 0.76, 0.03, 0.8], earth: [0.32, 0.58, 1.0, 0.04, 0.9], mars: [0.95, 0.62, 0.45, 0.03, 0.55],
     // Jupiter and Saturn have none: they are flattened at the poles, so a round shell reads as a fringe, and the
     // honest haze at their edge is too thin to draw
-    uranus: [0.55, 0.88, 0.95, 0.03, 0.6], neptune: [0.38, 0.52, 1.0, 0.03, 0.6],
+    uranus: [0.55, 0.88, 0.95, 0.03, 0.6], neptune: [0.52, 0.8, 0.95, 0.03, 0.6],
   };
-  const shells = new Map<string, { mesh: THREE.Mesh; h: number; sun: { value: THREE.Vector3 } }>();
+  const shells = new Map<string, { mesh: THREE.Mesh; h: number; sun: { value: THREE.Vector3 }; show: { value: number } }>();
   for (const [id, [r, g, b, h, gain]] of Object.entries(ATMO)) {
     const s = 1 + h;
     const sunDirU = uniform(new THREE.Vector3(0, 1, 0)) as any;
@@ -374,25 +374,33 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     const lit = smoothstep(-0.28, 0.75, (positionLocal as any).normalize().dot(sunDirU));
     const k = pow(t, 1.8).mul(lit.mul(gain).add(0.002));
     const mat = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, side: THREE.BackSide, blending: THREE.AdditiveBlending });
-    mat.colorNode = vec4(vec3(r, g, b).mul(k), 1);
+    // (gives way, close in, to the haze that meets the cloud tops without a step)
+    const show = uniform(1) as any;
+    mat.colorNode = vec4(vec3(r, g, b).mul(k).mul(show), 1);
     const mesh = new THREE.Mesh(globeGeo, mat);
     mesh.frustumCulled = false; mesh.visible = false; mesh.renderOrder = 2;
     local.add(mesh);
-    shells.set(id, { mesh, h, sun: sunDirU });
+    shells.set(id, { mesh, h, sun: sunDirU, show });
   }
 
   // ---- close over a gas giant: a soft band of haze standing just above the edge, simulated like the clouds under it
   const hazes = new Map<string, THREE.Mesh>();
-  for (const id of ['saturn', 'jupiter']) { // the others have their glow already
+  for (const id of Object.keys(GAS)) {
     const ball = globes.get(id)?.children[0] as THREE.Mesh | undefined, L = lits.get(id);
     if (!ball || !L) continue;
-    const s = id === 'saturn' ? 1.006 : 1.004;
+    const s = id === 'saturn' ? 1.006 : id === 'venus' ? 1.012 : id === 'jupiter' ? 1.004 : 1.008;
+    const ringless = id !== 'saturn' && id !== 'jupiter';
     const t = (normalView as any).dot(positionViewDirection as any).abs().div(Math.sqrt(1 - 1 / (s * s))).clamp(0, 1);
     // a little past the day's edge, as twilight is, so a thin lit rim shows someone on the night side which way day lies
     const day = smoothstep(-0.22, 0.45, (positionWorld as any).sub(L.centre).normalize().dot(L.sun));
-    const tone = id === 'saturn' ? vec3(0.62, 0.5, 0.3) : vec3(0.42, 0.45, 0.52);
+    const tone = ringless ? vec3(...HAZE[id as keyof typeof HAZE].tone) : id === 'saturn' ? vec3(0.62, 0.5, 0.3) : vec3(0.42, 0.45, 0.52);
     const mat = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, side: THREE.BackSide, blending: THREE.AdditiveBlending });
-    mat.colorNode = vec4(tone.mul(pow(t, 2.2).mul(day).mul(simNear).mul(0.7)), 1);
+    // over the paler three it starts at the very brightness the cloud tops have at the edge, so no line shows between them
+    // (lit as the cloud top the line of sight skims past, not as the far wall of the shell it lands on)
+    const P = (positionWorld as any).sub(L.centre), D = (positionWorld as any).sub(cameraPosition).normalize();
+    const lambert = P.sub(D.mul(P.dot(D))).normalize().dot(L.sun).add(0.045).div(1.045).max(0);
+    const bright = ringless ? pow(t, 2).mul(lambert).mul(0.9) : pow(t, 2.2).mul(day).mul(0.7);
+    mat.colorNode = vec4(tone.mul(bright.mul(simNear)), 1);
     const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 512, 256), mat);
     mesh.scale.setScalar(s); mesh.frustumCulled = false; mesh.visible = false; mesh.renderOrder = 2;
     ball.add(mesh);
@@ -880,6 +888,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
             if (ball) ball.material = v > 0 ? L.close : L.mat;
             const haze = hazes.get(p);
             if (haze) haze.visible = v > 0;
+            const glow = shells.get(p);
+            if (glow && p !== 'jupiter' && p !== 'saturn') glow.show.value = 1 - v;
             if (v > 0) { simNear.value = v; simOn = p; } else if (simOn === p) { simNear.value = 0; simOn = ''; }
           }
           const cs = shadowCasters(p), real = k < 1.02;
