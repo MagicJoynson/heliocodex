@@ -49,7 +49,7 @@ Two of the eight outshine the Sun. Five are red dwarfs, hundreds or thousands of
 
 **A planet next door.** Proxima has a planet of about the mass of the Earth. It goes round every 11.2 days, at a distance where water could be liquid. Whether it has air or water is not known.
 
-**Why the sky misleads.** A star's brightness in the sky depends on two things: how much light it gives out and how far away it is. Sirius is the brightest star in the night sky mostly because it is close. Rigel, in Orion, gives out about 2,000 times more light from a hundred times further off. Meanwhile most of the stars within 20 light years cannot be seen at all. Count the stars you can see and you would think most stars are giants. Count the stars that are really there and the typical star is small, red and dim.
+**Why the sky misleads.** A star's brightness in the sky depends on two things: how much light it gives out and how far away it is. Sirius is the brightest star in the night sky mostly because it is close. Rigel, in Orion, gives out about 2,300 times more light from a hundred times further off. Meanwhile most of the stars within 20 light years cannot be seen at all. Count the stars you can see and you would think most stars are giants. Count the stars that are really there and the typical star is small, red and dim.
 
 **How far that is.** Voyager 1, launched in 1977, is the most distant thing people have made. After nearly fifty years it is about one light day from the Earth. Proxima is 1,550 times further.
 
