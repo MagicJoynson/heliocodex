@@ -1349,7 +1349,9 @@ import { groups } from '../lib/nav';
           // in the last moment of a trip the place line already names where you are arriving
           const id = (body.classList.contains('trip-end') ? world.focus.id : focusId) || 'sun', name = cap(pname.get(id) ?? (world.focus.id === id ? world.focus.name : id));
           const inSystem = id === 'sun' || id === 'solar-system' || PLANETS.includes(id) || (parent.has(id) && !id.startsWith('star:'));
-          if (id.startsWith('star:') && L < 18.7) return [MW, NB, [name, null]];
+          // a trip to or from a star stays in the galaxy, however far the star is, and does not go on naming the one you left
+          const going = body.classList.contains('tripping') && !body.classList.contains('trip-end');
+          if ((id.startsWith('star:') || (going && world.focus.id.startsWith('star:'))) && L < 20.5) return going ? (L < 18.7 ? [MW, [NB[0], null]] : [[MW[0], null]]) : (L < 18.7 ? [MW, NB, [name, null]] : [MW, [name, null]]);
           if (L >= 23.7) return [[UN[0], null]];
           if (L >= 18.7) return [UN, [MW[0], null]];
           if (L >= 14.5 || !inSystem) return id === 'local-group' ? [UN, [name, null]] : [MW, [NB[0], null]];
