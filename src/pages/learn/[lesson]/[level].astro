@@ -65,6 +65,8 @@ for (const x of fits) if (x.score > 0 && !chosen.has(x.level) && ![...chosen.val
 const named = (openings as Record<string, { src: string; alt: string; width: number; height: number; caption: string }>)[`${lesson.id}/${level}`];
 const lead = chosen.has(level) ? photos[chosen.get(level)!].replace(' loading="lazy"', '')
   : named && `<figure class="photo"><img src="${named.src}" alt="${named.alt.replace(/"/g, '&quot;')}" width="${named.width}" height="${named.height}" /><figcaption>${named.caption}</figcaption></figure>`;
+// its width for each unit of height, so that a tall picture can be made narrower and never squashed (see .lead-pic in lesson.css)
+const leadSize = lead && /<img[^>]*?width="(\d+)" height="(\d+)"/.exec(lead);
 // on a long level, the bold lead-ins also make a short list beside the text on a very wide screen
 const parts: { id: string; name: string }[] = [];
 const signed = lessonHtml.replace(/<p><strong>([^<]{3,90}?)<\/strong>/g, (m, name) => { const id = `on-${parts.length + 1}`; parts.push({ id, name: name.trim().replace(/[.:]$/, '') }); return `<p id="${id}">${m.slice(3)}`; });
@@ -92,7 +94,7 @@ const long = parts.length >= 4 && (entry.body ?? '').split(/\s+/).length >= 900;
         ))}
       </ol>
 
-      {lead && <div class="lead-pic prose" set:html={lead} />}
+      {lead && <div class="lead-pic prose" style={leadSize && `--shape: ${(+leadSize[1] / +leadSize[2]).toFixed(4)}`} set:html={lead} />}
     </div>
 
     {figure === 'black-hole-sizes' && <BlackHoleSizes />}
