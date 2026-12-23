@@ -76,7 +76,7 @@ const ways: { name: string; text: string; href: string }[] = [
         {reach.map((r) => (
           <li>
             <a class="rp" href={`/explore?go=${r.go}`} aria-label={`${r.size} ${r.name}. Fly there in 3D`}>
-              <img src={r.src} alt={r.alt} loading="lazy" decoding="async" style={`object-position:${r.pos ?? '50% 50%'}`} />
+              <img src={r.src} alt={r.alt} sizes="(max-width: 760px) 72vw, 480px" loading="lazy" decoding="async" style={`object-position:${r.pos ?? '50% 50%'}`} />
               <span class="rp-t"><span class="rp-fig">{r.size}</span>{" "}<b>{r.name}</b></span>
             </a>
             {r.page && <a class="rp-more" href={r.page}>{r.pageLabel}</a>}
@@ -93,7 +93,7 @@ const ways: { name: string; text: string; href: string }[] = [
       <div class="look-grid">
         {looks.map((l) => (
           <figure class="lkf"><a class="lk" href={`/deep-sky/${l.id}`}>
-            <img src={l.src} alt={l.alt} loading="lazy" decoding="async" />
+            <img src={l.src} alt={l.alt} sizes="(max-width: 760px) 80vw, 800px" loading="lazy" decoding="async" />
             <span class="lk-t"><span class="lk-k">{l.kind.length <= 28 ? l.kind : 'Nebula'}{l.dist && ` · ${l.dist}`}</span><b>{l.name}</b><span class="lk-l">{l.lead}</span></span>
           </a>
           <figcaption class="cr"><b data-k={l.src.includes('hubble-and-webb') ? 'composite' : 'photograph'}>{KINDS[l.src.includes('hubble-and-webb') ? 'composite' : 'photograph']}</b> <span class="cap-credit">{l.credit}</span></figcaption></figure>
@@ -121,7 +121,7 @@ const ways: { name: string; text: string; href: string }[] = [
           {worlds.map((w) => (
             <li class={`w-${w.slug}`} style={`--h:${w.h.toFixed(4)};--w:${w.w.toFixed(4)}`}>
               <a href={`/${w.slug}`}>
-                <img src={w.src} alt={w.alt} width={w.width} height={w.height} loading="lazy" decoding="async" />
+                <img src={w.src} alt={w.alt} width={w.width} height={w.height} sizes="(max-width: 760px) 100px, 440px" loading="lazy" decoding="async" />
                 <span>{w.name.replace('The ', '')}</span>
               </a>
             </li>
@@ -157,7 +157,7 @@ const ways: { name: string; text: string; href: string }[] = [
         </div>
         <p class="b-k">Or choose a subject</p>
         <ul class="b-subj">
-          {strandCards.map((g) => <li><a href={`/learn/subject/${g.strand}`}>{g.pic && <img src={g.pic.src} alt="" width="320" height="180" loading="lazy" decoding="async" />}<span>{g.name}</span></a>{g.credit && <small class="b-cr">{g.credit}</small>}</li>)}
+          {strandCards.map((g) => <li><a href={`/learn/subject/${g.strand}`}>{g.pic && <img src={g.pic.src} alt="" width="320" height="180" sizes="(max-width: 600px) 40vw, 320px" loading="lazy" decoding="async" />}<span>{g.name}</span></a>{g.credit && <small class="b-cr">{g.credit}</small>}</li>)}
           <li class="b-subj-all"><a href="/learn"><span>All {lessons.length} lessons</span><small class="b-cr">Every subject, in order</small></a></li>
         </ul>
       </div>

@@ -7,6 +7,9 @@ const galaxies = DEEP_SKY.filter((d) => /galaxy/i.test(d.kind));
 const clusters = DEEP_SKY.filter((d) => /^(globular|open) cluster|star cloud/i.test(d.kind));
 const nebulae = DEEP_SKY.filter((d) => !galaxies.includes(d) && !clusters.includes(d));
 const groups = [['Galaxies', galaxies], ['Nebulae and their remains', nebulae], ['Star clusters and clouds', clusters]] as const;
+// On a phone a tile is under half the screen, about 5 by 3, and the picture covers it: a wide panorama is
+// drawn much wider than its tile, so it asks for more.
+const tileSizes = (p: { width: number; height: number }) => `(max-width: 760px) ${Math.round(42 * Math.max(1, p.width / p.height / 1.66))}vw, 1000px`;
 ---
 <Reading title="Galaxies and nebulae" path="/deep-sky" description="Pages on single galaxies and nebulae: the Andromeda Galaxy, the Crab and Orion nebulae, the Pillars of Creation, the Large Magellanic Cloud and the Whirlpool Galaxy.">
   <header class="ds-head">
@@ -20,7 +23,7 @@ const groups = [['Galaxies', galaxies], ['Nebulae and their remains', nebulae], 
         {list.filter((d) => !/^Messier \d/.test(d.name)).map((d) => (
           <li>
             <a href={`/deep-sky/${d.id}`}>
-              <img src={d.photo.src} alt="" width={d.photo.width} height={d.photo.height} loading="lazy" />
+              <img src={d.photo.src} alt="" width={d.photo.width} height={d.photo.height} sizes={tileSizes(d.photo)} loading="lazy" />
               <span class="ds-name">{d.name}</span>
               <span class="ds-meta">{[d.kind, d.constellation, dist(d)].filter(Boolean).join(', ')}</span>
             </a>

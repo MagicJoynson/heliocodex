@@ -2,13 +2,15 @@
 // For every photograph an HTML page shows with <img>, it writes WebP copies 480 and 960 pixels wide next to the
 // original in dist/, and gives the <img> a srcset (the copies, then the original) so a phone fetches a small one.
 // The original JPEG or PNG stays as the src, for any browser that cannot use WebP. Nothing is added to the repository.
+// A page that knows how big a picture is drawn says so with its own `sizes`, which is kept. `data-full` also offers a
+// WebP copy at the original width in place of the original, for the big pictures on the home page.
 import { readdirSync, statSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
 const dist = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
-const STEPS = [480, 960];
+const STEPS = [480, 960, 1280]; // 1280 is only made from originals wider than 1320
 const MIN = 520; // pictures narrower than this are left as they are
 function* pages(dir) {
   for (const name of readdirSync(dir)) {
@@ -40,6 +42,17 @@ async function variants(src) {
   return out;
 }
 
+// a WebP copy at the original width, if it really is smaller
+const fulls = new Map();
+async function full(src) {
+  if (!fulls.has(src)) {
+    const file = join(dist, src), url = `${src.replace(/\.(jpe?g|png|webp)$/i, '')}-full.webp`;
+    await sharp(file).webp({ quality: 82 }).toFile(join(dist, url));
+    fulls.set(src, statSync(join(dist, url)).size < statSync(file).size * 0.85 ? url : src);
+  }
+  return fulls.get(src);
+}
+
 let pagesChanged = 0, imgs = 0;
 const IMG = /<img\b[^>]*>/g;
 for (const page of pages(dist)) {
@@ -54,8 +67,10 @@ for (const page of pages(dist)) {
     const attrW = Number(tag.match(/\bwidth="(\d+)"/)?.[1] ?? v.natural);
     // the width it is drawn at on a wide screen is at most its width attribute; on a phone, at most the screen
     const sizes = attrW < 480 ? `${attrW}px` : `(max-width: 760px) 100vw, ${Math.min(attrW, v.natural)}px`;
-    const set = v.widths.map(([u, w]) => `${u} ${w}w`).join(', ');
-    next = next.split(tag).join(tag.replace(/<img\b/, `<img srcset="${set}" sizes="${sizes}"`));
+    const widths = /\bdata-full\b/.test(tag) ? [...v.widths.slice(0, -1), [await full(src), v.natural]] : v.widths;
+    const set = widths.map(([u, w]) => `${u} ${w}w`).join(', ');
+    const own = /\ssizes="/.test(tag);
+    next = next.split(tag).join(tag.replace(/<img\b/, `<img srcset="${set}"${own ? '' : ` sizes="${sizes}"`}`));
     imgs++;
   }
   if (next !== html) { writeFileSync(page, next); pagesChanged++; }

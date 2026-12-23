@@ -46,9 +46,9 @@ const orbitR = Object.entries(facts.planets as unknown as Record<string, { eleme
             <circle cx="0" cy="0" r=".7" fill="#ffd18a" />
           </svg>
         ) : p.kind === 'photo' ? (
-          <img src={p.src} alt={p.alt} decoding="async" loading="lazy" />
+          <img src={p.src} alt={p.alt} decoding="async" loading="lazy" data-full />
         ) : (
-          <span class="zd" style={`--disc:${p.disc}`}><img src={p.src} alt={p.alt} width={p.w} height={p.h} decoding="async" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} /></span>
+          <span class="zd" style={`--disc:${p.disc}`}><img data-full src={p.src} alt={p.alt} width={p.w} height={p.h} decoding="async" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} /></span>
         )}
         <figcaption class="zp-cap"><b data-k={p.of}>{KINDS[p.of]}</b> <span class="cap-credit">{p.credit}</span></figcaption>
       </figure>

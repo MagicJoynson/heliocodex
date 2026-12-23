@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/responsive-images.mjs && node scripts/email-off.mjs && node scripts/csp-hashes.mjs && node scripts/check-budget.mjs && node scripts/check-lesson-steps.mjs && node scripts/check-questions.mjs && node scripts/check-lesson-ld.mjs && node scripts/check-figures.mjs",
+    "build": "astro build && node scripts/responsive-images.mjs && node scripts/email-off.mjs && node scripts/csp-hashes.mjs && node scripts/check-budget.mjs && node scripts/check-weight.mjs && node scripts/check-lesson-steps.mjs && node scripts/check-questions.mjs && node scripts/check-lesson-ld.mjs && node scripts/check-figures.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "facts": "python3 -I scripts/build-facts.py",
