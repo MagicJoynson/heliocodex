@@ -8,7 +8,7 @@ import type { Step } from './steps';
 export const STORY_LESSONS: readonly string[] = Object.keys(import.meta.glob('./scenes/*.ts')).map((f) => f.slice(9, -3));
 
 /** Lessons whose first look ends with one thing the reader can change (src/components/learn/TryIt.astro). */
-export const TRY_IT: Record<string, 'tilt' | 'cannon' | 'startemp'> = { seasons: 'tilt', 'what-an-orbit-is': 'cannon', 'colour-and-brightness': 'startemp' };
+export const TRY_IT: Record<string, 'tilt' | 'cannon' | 'startemp' | 'phases' | 'kepler'> = { 'phases-and-eclipses': 'phases', 'keplers-laws': 'kepler', seasons: 'tilt', 'what-an-orbit-is': 'cannon', 'colour-and-brightness': 'startemp' };
 
 /** Extra pictures placed above the text of one level of one lesson. */
 export const LEVEL_FIGURES: Record<string, string> = {

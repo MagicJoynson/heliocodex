@@ -4,19 +4,25 @@
 // say the same things.
 import { SIX, CIRCLE, EARTH_R, CANNON_UP, R0 } from '../../lib/learn/tryit';
 
-interface Props { kind: 'tilt' | 'cannon' | 'startemp' }
+interface Props { kind: 'tilt' | 'cannon' | 'startemp' | 'phases' | 'kepler' }
 const { kind } = Astro.props;
 const head = {
   tilt: ['Tilt the Earth', 'Lean the Earth more or less, choose a place, and see what happens to the length of its days.'],
   cannon: ['Fire the cannon', 'Choose how fast the ball leaves the cannon.'],
+  phases: ['Move the Moon', 'Carry the Moon round the Earth and watch its face change. Then see what the tilt of its orbit does.'],
+  kepler: ['Stretch an orbit', 'Make an orbit rounder or longer and watch how the speed changes along it.'],
   startemp: ['Heat a star', 'Keep a star the size of the Sun and change only how hot its surface is.'],
 }[kind];
 // name, latitude, and the longitude the globe turns to
 const places = [['Equator', 0, 20], ['Sydney', -33.9, 151.2], ['London', 51.5, 0], ['Arctic, 70° north', 70, 20]] as const;
+const orbits = [['The Earth', 0.0167], ['Mars', 0.0935], ['Mercury', 0.2056], ['Halley’s Comet', 0.967]] as const;
+const moonCases = [['most', 'Most months'], ['season', 'Eclipse season'], ['flat', 'No tilt']] as const;
 // the longest sentence each control can say: room is kept for it, so the page below does not jump
 const longest = {
   tilt: 'At 70° north, the day on 21 June lasts 24 h 00 min and on 21 December no daylight. More tilt than now: longer days in one half of the year, shorter in the other.',
   cannon: 'The path stretches into an oval that reaches 1,000,000\u00a0km above the ground, and comes back. Once round takes 100\u00a0days.',
+  phases: 'Full Moon, in the Earth’s shadow: an eclipse of the Moon. It turns a dull red. With no tilt this would happen every month.',
+  kepler: 'Stretched this far, the planet moves 59.6 times as fast at its nearest as at its furthest, and spends 81% of each round on the far half.',
   startemp: 'At 12,100 K the star looks blue-white, and at the Sun’s size it would give out 0.058 times the Sun’s light.',
 }[kind];
 const months = 'JFMAMJJASOND'.split('');
@@ -73,6 +79,52 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
         </div>
       </>
     )}
+    {kind === 'phases' && (
+      <div class="ti-view ti-moon" aria-hidden="true">
+        <div class="ti-above">
+          <svg viewBox="-130 -130 260 260">
+            <circle class="ti-orbit" r="100" />
+            {[-70, -35, 0, 35, 70].map((y) => <path class="ti-ray" d={`M-130 ${y}h18l-5 -3m5 3l-5 3`} />)}
+            <image data-earth x="-24" y="-24" width="48" height="48" />
+            <g data-moon><circle class="ti-dark" r="11" /><path class="ti-bright" d="M0 -11A11 11 0 0 0 0 11Z" /></g>
+          </svg>
+          <span>From above</span>
+        </div>
+        <div class="ti-face"><canvas data-face></canvas><span>From Earth</span></div>
+        <div class="ti-level">
+          <svg viewBox="-200 -34 400 68">
+            <path class="ti-shadow" d="M0 -11L190 -6V6L0 11Z" />
+            <line class="ti-plane" x1="-180" x2="190" y1="0" y2="0" />
+            <circle class="ti-earthdot" r="11" />
+            <image data-earth-side x="-11" y="-11" width="22" height="22" />
+            <circle class="ti-sunball" cx="-192" cy="0" r="7" />
+            <circle class="ti-bright" data-side r="3.4" />
+          </svg>
+          <span>From the side</span>
+        </div>
+      </div>
+    )}
+    {kind === 'kepler' && (
+      <div class="ti-view ti-kepler" aria-hidden="true">
+        <svg class="ti-ellipse" viewBox="-1.286 -1.08 2.16 2.16" preserveAspectRatio="xMidYMid meet" data-space>
+          <g data-sectors></g>
+          <path class="ti-path" data-orbit />
+          <circle class="ti-sunglow" r="0.11" />
+          <circle class="ti-sunball" r="0.045" />
+          <circle class="ti-ball" data-planet r="0.04" />
+        </svg>
+        <p class="ti-axis">Each slice is swept in the same length of time, and all have the same area.</p>
+        <div class="ti-plot ti-speed">
+          {[0, 2, 4, 6, 8].map((v) => <span class="ti-h" style={`top:${100 - (v / 8) * 100}%`}>{v}×</span>)}
+          <svg viewBox="0 0 100 8" preserveAspectRatio="none">
+            {[2, 4, 6].map((v) => <line class="ti-grid" x1="0" x2="100" y1={8 - v} y2={8 - v} />)}
+            <path class="ti-now" data-speed />
+          </svg>
+          <i class="ti-dot" data-at></i>
+        </div>
+        <p class="ti-axis">Up: speed, against a circle of the same length. Across: one whole round, in time.</p>
+      </div>
+    )}
     {kind === 'startemp' && (
       <>
         <div class="ti-view ti-star">
@@ -126,6 +178,26 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
         </label>
       </>
     )}
+    {kind === 'phases' && (
+      <>
+        <div class="works-presets" role="group" aria-label="The tilt of the Moon’s orbit">
+          {moonCases.map(([v, name]) => <button type="button" data-case={v} aria-pressed={v === 'most' ? 'true' : 'false'}>{name}</button>)}
+        </div>
+        <label class="ti-slide">The Moon on its way round <output data-value></output>
+          <input type="range" min="0" max="360" step="1" value="45" />
+        </label>
+      </>
+    )}
+    {kind === 'kepler' && (
+      <>
+        <div class="works-presets" role="group" aria-label="Real orbits">
+          {orbits.map(([name, e]) => <button type="button" data-e={e} data-name={name} aria-pressed={name === 'Mercury' ? 'true' : 'false'}>{name}</button>)}
+        </div>
+        <label class="ti-slide">How stretched (eccentricity) <output data-value></output>
+          <input type="range" min="0" max="0.97" step="0.001" value="0.206" />
+        </label>
+      </>
+    )}
     <div class="ti-saybox"><p class="ti-say" aria-hidden="true">{longest}</p><p class="ti-say" role="status" data-say></p></div>
     <p class="ti-reset"><button type="button" data-reset>Reset</button></p>
       </div>
@@ -133,14 +205,17 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
     <p class="cap">
       {kind === 'tilt' && 'Hours from sunrise to sunset, worked from the tilt and the latitude, allowing for the width of the Sun and the way the air bends its light near the horizon. The Earth’s orbit is treated as a circle. On the globe, the ring is the path your place is carried round in a day, bright where the Sun is up. Earth map: Solar System Scope, CC BY 4.0, from NASA imagery.'}
       {kind === 'cannon' && `Newton’s law of gravity, to scale, for a cannon ${CANNON_UP} km up, with the air left out. The thin ring marks 100 km, about where the air begins to matter. Seen from above the North Pole, with the ball fired eastwards, as nearly every real rocket is. Earth map: Solar System Scope, CC BY 4.0, from NASA imagery.`}
+      {kind === 'phases' && 'Sizes and distances are not to scale, and in the side view heights are stretched. An eclipse of the Sun is seen only from a narrow track on the Earth. Moon and Earth maps: Solar System Scope, CC BY 4.0, from NASA imagery.'}
+      {kind === 'kepler' && 'Kepler’s laws, worked for one planet round the Sun. Sizes of the Sun and planet are not to scale, and every orbit is drawn with the same long width, so the pictures compare shapes, not sizes.'}
       {kind === 'startemp' && 'A star of the Sun’s size gives out light as the fourth power of its surface temperature (the Stefan-Boltzmann law), all kinds of light counted, not only what the eye sees. Real stars are not all this size: Betelgeuse and Rigel are far bigger, Proxima far smaller.'}
     </p>
   </div>
 </section>
 
 <script>
-  import { loadMap, tilted, fromAbove, type Map } from '../../lib/learn/globe';
+  import { loadMap, tilted, fromAbove, moonFace, type Map } from '../../lib/learn/globe';
   import { daylight, hoursText, fire, colourIndex, sameSize, EARTH_R, R0 } from '../../lib/learn/tryit';
+  import { moon, kepler, nearFar, farHalf, type MoonCase } from '../../lib/learn/tryit';
   import { show } from '../../lib/learn/calc';
   import { tint } from '../../lib/sky/star';
 
@@ -227,6 +302,82 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
         frame = requestAnimationFrame(step);
       };
       for (const b of buttons) b.addEventListener('click', () => { slider.value = b.dataset.v!; draw(); });
+    } else if (kind === 'phases') {
+      let mode: MoonCase = 'most', map: Map | null = null;
+      const g = host.querySelector<SVGGElement>('[data-moon]')!, side = host.querySelector<SVGCircleElement>('[data-side]')!;
+      const face = host.querySelector<HTMLCanvasElement>('[data-face]')!, earth = host.querySelector<SVGImageElement>('[data-earth]')!;
+      const paint = () => {
+        if (!map || !face.clientWidth) return;
+        face.width = face.height = Math.round(face.clientWidth * Math.min(2, devicePixelRatio));
+        const m = moon(Number(slider.value), mode);
+        moonFace(face, map, m.angle, m.eclipse);
+      };
+      near(host, () => {
+        loadMap('/textures/2k_moon.webp').then((x) => { map = x; paint(); }, () => {});
+        loadMap().then((x) => { const url = fromAbove(x, 160, true); earth.setAttribute('href', url); host.querySelector('[data-earth-side]')!.setAttribute('href', url); }, () => {});
+      });
+      let queued = 0;
+      addEventListener('resize', paint);
+      draw = () => {
+        const m = moon(Number(slider.value), mode), a = (m.angle * Math.PI) / 180;
+        // seen from above the North Pole the Moon goes round anticlockwise, starting between us and the Sun
+        g.setAttribute('transform', `translate(${(-100 * Math.cos(a)).toFixed(1)} ${(100 * Math.sin(a)).toFixed(1)})`);
+        // in the shadow, the little Moon in the plan view is dimmed too
+        g.classList.toggle('ti-eclipsed', m.eclipse === 'moon' || m.eclipse === 'moon-part');
+        side.setAttribute('cx', (-150 * Math.cos(a)).toFixed(1));
+        side.setAttribute('cy', (-m.height * 5).toFixed(1));
+        const day = Math.floor(m.day) + 1;
+        value.textContent = `day ${Math.min(30, day)} of 29½`;
+        const where = `${Math.abs(m.height).toFixed(1)}° ${m.height > 0 ? 'above' : 'below'}`;
+        const Name = m.name[0].toUpperCase() + m.name.slice(1);
+        const text = m.eclipse === 'sun' ? 'New Moon, right in front of the Sun: an eclipse of the Sun.'
+          : m.eclipse === 'moon' ? 'Full Moon, in the Earth’s shadow: an eclipse of the Moon. It turns a dull red.'
+          : m.eclipse === 'moon-part' ? 'Full Moon, clipping the Earth’s shadow: a partial eclipse of the Moon.'
+          : (m.name === 'new Moon' || m.name === 'full Moon') && Math.abs(m.height) > 1 ? `${Name}, but it passes ${where} ${m.name === 'new Moon' ? 'the Sun' : 'the middle of the Earth’s shadow'}, so there is no eclipse.`
+          : `${Name}: we see ${Math.round(m.lit * 100)}% of the face lit.`;
+        told(text + (mode === 'flat' && m.eclipse ? ' With no tilt this would happen every month.' : mode === 'season' && m.eclipse ? ' The crossing points line up like this about every six months.' : ''));
+        cancelAnimationFrame(queued); queued = requestAnimationFrame(paint);
+      };
+      for (const b of buttons) b.addEventListener('click', () => { mode = b.dataset.case as MoonCase; press((o) => o === b); draw(); });
+      back = () => { mode = 'most'; press((o) => o.dataset.case === 'most'); };
+    } else if (kind === 'kepler') {
+      const orbit = host.querySelector<SVGPathElement>('[data-orbit]')!, sectors = host.querySelector<SVGGElement>('[data-sectors]')!;
+      const planet = host.querySelector<SVGCircleElement>('[data-planet]')!, speed = host.querySelector<SVGPathElement>('[data-speed]')!;
+      const at = host.querySelector<HTMLElement>('[data-at]')!;
+      const still = matchMedia('(prefers-reduced-motion: reduce)');
+      let e = 0.206, frame = 0, seen = false, from = 0;
+      const put = (m: number) => {
+        const p = kepler(e, m);
+        planet.setAttribute('cx', p.x.toFixed(4)); planet.setAttribute('cy', (-p.y).toFixed(4));
+        at.style.left = `${m * 100}%`; at.style.top = `${100 - (Math.min(8, p.speed) / 8) * 100}%`;
+      };
+      const step = (t: number) => { put(((t - from) / 9000) % 1); frame = seen && !still.matches ? requestAnimationFrame(step) : 0; };
+      const run = () => { cancelAnimationFrame(frame); frame = 0; if (seen && !still.matches) frame = requestAnimationFrame(step); else put(0.12); };
+      new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; from = performance.now(); run(); }).observe(host.querySelector('.ti-kepler')!);
+      // drawn by angle round the ellipse, not by time, so the tight end stays smooth
+      const xy = (E: number) => `${(Math.cos(E) - e).toFixed(4)} ${(-Math.sqrt(1 - e * e) * Math.sin(E)).toFixed(4)}`;
+      draw = () => {
+        e = Number(slider.value);
+        const real = buttons.find((b) => Math.abs(Number(b.dataset.e) - e) < 0.0006);
+        if (real) e = Number(real.dataset.e);
+        // twelve slices, each a twelfth of the time
+        sectors.innerHTML = Array.from({ length: 12 }, (_, i) => {
+          const a = kepler(e, i / 12).E, b = i === 11 ? 2 * Math.PI : kepler(e, (i + 1) / 12).E;
+          return `<path class="ti-slice${i % 2 ? ' odd' : ''}" d="M0 0L${Array.from({ length: 31 }, (_, j) => xy(a + ((b - a) * j) / 30)).join('L')}Z"/>`;
+        }).join('');
+        orbit.setAttribute('d', `M${Array.from({ length: 241 }, (_, i) => xy((i / 240) * 2 * Math.PI)).join('L')}`);
+        // every orbit is drawn with the same long width, centred in the frame
+        host.querySelector('[data-space]')!.setAttribute('viewBox', `${(-e - 1.08).toFixed(3)} -1.08 2.16 2.16`);
+        speed.setAttribute('d', `M${Array.from({ length: 401 }, (_, i) => `${i / 4} ${(8 - Math.min(8, kepler(e, i / 400).speed)).toFixed(3)}`).join('L')}`);
+        value.textContent = e.toFixed(3);
+        const times = nearFar(e), far = Math.round(farHalf(e) * 100);
+        const who = real ? `On the orbit of ${real.dataset.name!.replace(/^The /, 'the ')}` : e < 0.0005 ? 'On a perfect circle' : 'On this orbit';
+        told(e < 0.0005 ? 'On a perfect circle the planet keeps one speed all the way round, and every slice is the same shape.'
+          : `${who} the speed at the nearest point is ${show(times, 3)} times the speed at the furthest, and ${far}% of each round is spent on the far half.`);
+        press((b) => b === real);
+        if (!frame) run();
+      };
+      for (const b of buttons) b.addEventListener('click', () => { slider.value = b.dataset.e!; draw(); });
     } else {
       const disc = host.querySelector<HTMLElement>('[data-disc]')!, dot = host.querySelector<HTMLElement>('[data-dot]')!;
       const K_LO = Math.log10(2500), K_HI = Math.log10(16000);
@@ -322,6 +473,27 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
   .ti-reset { margin: .2rem 0 0; }
   .ti-reset button { min-height: 44px; font: 400 .9375rem/1 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); background: none; border: 0; border-bottom: 1px solid var(--rule); padding: .5rem 0; cursor: pointer; }
   .ti-reset button:hover { color: var(--accent); border-color: var(--accent); }
+  .ti-moon { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: .8rem 1.2rem; align-items: center; }
+  .ti-moon svg { display: block; width: 100%; }
+  .ti-moon span { display: block; text-align: center; font: 400 .8125rem/1.5 var(--r-mono); color: var(--ink-faint); }
+  .ti-face canvas { display: block; width: 100%; max-width: 15rem; margin: 0 auto; height: auto; aspect-ratio: 1; }
+  .ti-level { grid-column: 1 / -1; }
+  .ti-moon, .ti-kepler { margin-bottom: 1rem; }
+  .ti-orbit, .ti-plane { fill: none; stroke: var(--rule); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+  .ti-plane { stroke-dasharray: 4 4; stroke: var(--ink-faint); }
+  .ti-ray { fill: none; stroke: #e9c48a; stroke-width: 1px; vector-effect: non-scaling-stroke; }
+  .ti-dark { fill: #3a3a40; }
+  .ti-bright { fill: #e8e6e0; }
+  .ti-moon :global(.ti-eclipsed .ti-bright) { fill: #a4553f; }
+  .ti-shadow { fill: rgba(130,140,170,.28); }
+  .ti-earthdot { fill: #2f5fa8; }
+  .ti-kepler .ti-ellipse { display: block; width: 100%; height: clamp(220px, 40vw, 360px); }
+  .ti-kepler :global(.ti-slice) { fill: rgba(233,196,138,.20); }
+  .ti-kepler :global(.ti-slice.odd) { fill: rgba(233,196,138,.07); }
+  .ti-sunball { fill: #ffd27a; }
+  .ti-sunglow { fill: rgba(255,200,110,.22); }
+  .ti-speed { height: 130px; margin-bottom: .5rem; }
+  .ti-kepler > .ti-axis { margin-bottom: .3rem; }
   @media (max-width: 760px) {
     /* on a phone the slider and its sentence come straight after the picture, so all three are on the screen together */
     .ti-slide { order: 1; }
@@ -331,6 +503,8 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
     .ti-both { grid-template-columns: minmax(0, 1fr); gap: .3rem; }
     .ti-globe { width: min(100%, 13rem); margin: 0 auto; }
     .ti-year .ti-plot { height: 130px; }
+    .ti-kepler .ti-ellipse { height: 220px; }
+    .ti-speed { height: 110px; }
     .ti-sky svg { height: clamp(260px, 80vw, 340px); }
     .ti-chart .ti-plot { height: 180px; }
     .ti-saybox > p { font-size: 1.0625rem; }

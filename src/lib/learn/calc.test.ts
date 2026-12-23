@@ -1,5 +1,5 @@
 import { surfaceGravity, horizon, show, GM, orbit, lightSeconds, timeText, AU_KM, LY_KM } from './calc';
-import { daylight, hoursText, fire, CIRCLE, ESCAPE, sameSize, colourIndex } from './tryit';
+import { moon as moonAt, kepler, nearFar, farHalf, daylight, hoursText, fire, CIRCLE, ESCAPE, sameSize, colourIndex } from './tryit';
 let bad = 0;
 const near = (name: string, got: number, want: number, tol: number) => { if (Math.abs(got - want) > tol * Math.abs(want)) { bad++; console.log(`FAIL ${name}: got ${got}, want ${want}`); } };
 // the table in "What gravity is", the physics level: Earth 9.82, Moon 1.62, Mars 3.73, Sun 274 (m/s²)
@@ -33,4 +33,10 @@ if (daylight(23.44, 70, 90) !== 24 || daylight(23.44, 70, 270) !== 0 || hoursTex
 near('circle', CIRCLE, 7.73, 0.001); near('escape', ESCAPE, 10.93, 0.001); near('low orbit', fire(CIRCLE).period / 60, 90.4, 0.005);
 if (fire(4).kind !== 'lands' || fire(7.73).kind !== 'circle' || fire(9).kind !== 'long' || fire(11).kind !== 'away' || fire(7.68).kind !== 'low') { bad++; console.log('FAIL fire kinds'); }
 near('Sun-size', sameSize(11544), 16, 1e-9); near('Sun colour', colourIndex(5772), 0.65, 0.05);
+if (moonAt(0, 'most').eclipse !== null || moonAt(180, 'most').eclipse !== null || moonAt(0, 'season').eclipse !== 'sun' || moonAt(180, 'flat').eclipse !== 'moon' || moonAt(90, 'flat').name !== 'first quarter') { bad++; console.log('FAIL moon'); }
+near('Moon height at new', moonAt(0, 'most').height, -5.1, 1e-9);
+near('Mercury near/far', nearFar(0.2056), 1.518, 0.001); near('Halley near/far', nearFar(0.967), 59.6, 0.001);
+near('Halley perihelion', Math.hypot(kepler(0.967, 0).x, kepler(0.967, 0).y), 0.033, 1e-6);
+near('Halley aphelion', Math.hypot(kepler(0.967, 0.5).x, kepler(0.967, 0.5).y), 1.967, 1e-6);
+near('Halley far half', farHalf(0.967), 0.8078, 0.001);
 console.log(bad ? `${bad} failed` : 'calc: all pass'); process.exit(bad ? 1 : 0);

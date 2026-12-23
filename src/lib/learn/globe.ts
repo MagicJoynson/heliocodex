@@ -25,7 +25,7 @@ export function loadMap(src = '/textures/2k_earth_day.webp'): Promise<Map> {
 
 // Fill a square canvas with the globe. axis: the north pole's direction; centre: the longitude facing the reader;
 // sun: null lights it evenly.
-function ball(canvas: HTMLCanvasElement, map: Map, axis: V, centre: number, sun: V | null, fill: number) {
+function ball(canvas: HTMLCanvasElement, map: Map, axis: V, centre: number, sun: V | null, fill: number, airless = false) {
   const S = canvas.width, R = (S / 2) * fill, g = canvas.getContext('2d')!;
   const out = g.createImageData(S, S), px = out.data;
   const toward: V = Math.abs(axis[2]) > 0.99 ? [0, -1, 0] : [0, 0, 1];
@@ -44,11 +44,11 @@ function ball(canvas: HTMLCanvasElement, map: Map, axis: V, centre: number, sun:
       const o = (Math.min(map.h - 1, ((0.5 - lat / Math.PI) * map.h) | 0) * map.w + Math.min(map.w - 1, (u * map.w) | 0)) * 4;
       const t = sun ? Math.min(1, Math.max(0, (dot(n, sun) + 0.08) / 0.22)) : 1;
       const light = sun ? 0.16 + 0.95 * t : 0.62 + 0.45 * n[2];
-      const air = (1 - n[2]) ** 3 * (sun ? t : 1); // a soft blue at the edge
+      const air = airless ? 0 : (1 - n[2]) ** 3 * (sun ? t : 1); // a soft blue at the edge
       const k = (j * S + i) * 4;
       px[k] = map.data[o] * light * (1 - air) + 110 * air;
       px[k + 1] = map.data[o + 1] * light * (1 - air) + 165 * air;
-      px[k + 2] = map.data[o + 2] * light * (1 - air) + 240 * air + (sun ? 14 * (1 - t) : 0);
+      px[k + 2] = map.data[o + 2] * light * (1 - air) + 240 * air + (sun && !airless ? 14 * (1 - t) : 0);
       px[k + 3] = 255 * edge;
     }
   }
@@ -90,8 +90,31 @@ export function tilted(canvas: HTMLCanvasElement, map: Map, tilt: number, lat: n
 }
 
 /** The Earth seen from above the North Pole, evenly lit, as a picture to set into a drawing. */
-export function fromAbove(map: Map, size = 640): string {
+export function fromAbove(map: Map, size = 640, sunlit = false): string {
   const c = document.createElement('canvas'); c.width = c.height = size;
-  ball(c, map, [0, 0, 1], 10, null, 1);
+  ball(c, map, [0, 0, 1], 10, sunlit ? [-1, 0, 0] : null, 1);
   return c.toDataURL('image/png');
+}
+
+/** The Moon's face as we see it, `angle` degrees ahead of the Sun: the right side lights first, seen from the north. */
+export function moonFace(canvas: HTMLCanvasElement, map: Map, angle: number, eclipse: 'sun' | 'moon' | 'moon-part' | null) {
+  const a = angle * RAD, sun: V = [Math.sin(a), 0, -Math.cos(a)];
+  const S = canvas.width, g = canvas.getContext('2d')!;
+  ball(canvas, map, [0, 1, 0], 0, eclipse === 'moon' ? [0, 0, 1] : sun, 0.8, true);
+  if (eclipse === 'moon' || eclipse === 'moon-part') {
+    g.globalCompositeOperation = 'multiply';
+    g.beginPath(); g.arc(eclipse === 'moon' ? S / 2 : S * 0.86, S / 2, eclipse === 'moon' ? S : S * 0.5, 0, 7);
+    g.fillStyle = '#b0503a'; g.fill();
+    g.globalCompositeOperation = 'destination-in';
+    g.beginPath(); g.arc(S / 2, S / 2, S * 0.4, 0, 7); g.fillStyle = '#000'; g.fill();
+    g.globalCompositeOperation = 'source-over';
+  }
+  if (eclipse === 'sun') {
+    // the Sun's faint outer air, seen only then, round a black disc
+    g.clearRect(0, 0, S, S);
+    const glow = g.createRadialGradient(S / 2, S / 2, S * 0.39, S / 2, S / 2, S * 0.5);
+    glow.addColorStop(0, 'rgba(240,244,255,.95)'); glow.addColorStop(0.25, 'rgba(220,230,255,.4)'); glow.addColorStop(1, 'rgba(220,230,255,0)');
+    g.fillStyle = glow; g.beginPath(); g.arc(S / 2, S / 2, S / 2, 0, 7); g.fill();
+    g.fillStyle = '#05060a'; g.beginPath(); g.arc(S / 2, S / 2, S * 0.4, 0, 7); g.fill();
+  }
 }

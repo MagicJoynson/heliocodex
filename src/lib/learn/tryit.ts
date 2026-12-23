@@ -82,3 +82,36 @@ export function colourIndex(kelvin: number): number {
   for (let i = 0; i < 40; i++) { const mid = (lo + hi) / 2; if (t(mid) > kelvin) lo = mid; else hi = mid; }
   return (lo + hi) / 2;
 }
+
+/** The Moon on its way round, for the phases lesson. `angle` is its lead on the Sun in degrees: 0 new, 180 full.
+ *  Its orbit is tilted 5.1°; `season` says where the two crossing points are: along the Sun's line (an eclipse
+ *  season) or a quarter turn from it (most of the year, or the worst case). 'flat' has no tilt at all.
+ *  The Earth's shadow is about 1.4° wide at the Moon's distance and the Moon about 0.52° (the lesson's figures). */
+export type MoonCase = 'most' | 'season' | 'flat';
+export const MOON_TILT = 5.1, SHADOW_HALF = 0.7, MOON_HALF = 0.26;
+export function moon(angle: number, mode: MoonCase) {
+  const a = (((angle % 360) + 360) % 360);
+  const node = mode === 'season' ? 0 : 90;
+  const height = mode === 'flat' ? 0 : MOON_TILT * Math.sin((a - node) * RAD);
+  // how far, in degrees on the sky, the Moon is from a point on the Sun's line (the Sun itself, or opposite it)
+  const from = (at: number) => Math.acos(Math.min(1, Math.cos(height * RAD) * Math.cos((a - at) * RAD))) / RAD;
+  const eclipse: 'sun' | 'moon' | 'moon-part' | null = from(0) < 1 ? 'sun' : from(180) < SHADOW_HALF - MOON_HALF ? 'moon' : from(180) < SHADOW_HALF + MOON_HALF ? 'moon-part' : null;
+  const lit = (1 - Math.cos(a * RAD)) / 2;
+  const name = a < 3 || a > 357 ? 'new Moon' : a < 87 ? 'waxing crescent' : a <= 93 ? 'first quarter' : a < 177 ? 'waxing gibbous'
+    : a <= 183 ? 'full Moon' : a < 267 ? 'waning gibbous' : a <= 273 ? 'last quarter' : 'waning crescent';
+  return { angle: a, height, lit, name, day: (a / 360) * 29.53, eclipse };
+}
+
+/** Kepler's orbits. `e` is the eccentricity; `m` the share of one round gone by since closest approach (0 to 1).
+ *  Returns the place, with the Sun at (0, 0) and half the long width 1, and the speed against that of a circle. */
+export function kepler(e: number, m: number) {
+  const M = (((m % 1) + 1) % 1) * 2 * Math.PI;
+  let E = e > 0.8 ? Math.PI : M;
+  for (let i = 0; i < 40; i++) E -= (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E));
+  const x = Math.cos(E) - e, y = Math.sqrt(1 - e * e) * Math.sin(E);
+  return { E, x, y, speed: Math.sqrt(2 / Math.hypot(x, y) - 1) };
+}
+/** How many times faster at the near end than at the far end. */
+export const nearFar = (e: number) => (1 + e) / (1 - e);
+/** The share of each round spent on the half of the orbit away from the Sun. */
+export const farHalf = (e: number) => 0.5 + e / Math.PI;
