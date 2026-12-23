@@ -1,5 +1,5 @@
 import { surfaceGravity, horizon, show, GM, orbit, lightSeconds, timeText, AU_KM, LY_KM } from './calc';
-import { dip, covered, zone, doppler, moon as moonAt, kepler, nearFar, farHalf, daylight, hoursText, fire, CIRCLE, ESCAPE, sameSize, colourIndex, lensed, lensLight, tidePull, LENS_SOURCE } from './tryit';
+import { dip, covered, zone, doppler, moon as moonAt, kepler, nearFar, farHalf, daylight, hoursText, fire, CIRCLE, ESCAPE, sameSize, colourIndex, lensed, lensLight, tidePull, LENS_SOURCE, IN_SUNS } from './tryit';
 let bad = 0;
 const near = (name: string, got: number, want: number, tol: number) => { if (Math.abs(got - want) > tol * Math.abs(want)) { bad++; console.log(`FAIL ${name}: got ${got}, want ${want}`); } };
 // the table in "What gravity is", the physics level: Earth 9.82, Moon 1.62, Mars 3.73, Sun 274 (m/s²)
@@ -51,5 +51,7 @@ for (const beta of [0, 0.4, 1.6]) {
   near(`lens light at ${beta}`, lensLight(beta), sum / (Math.PI * (a * b + knot.light * knot.r ** 2)), 0.04);
 }
 near('lens far off', lensLight(20), 1, 0.001);
+// the model Sun: the figures "How big is space" gives for a football
+near('football Earth', 0.22 * IN_SUNS.earth, 23.6, 0.003); near('football Neptune', 0.22 * IN_SUNS.neptune, 710, 0.003); near('football star', 0.22 * IN_SUNS.star, 6_350_000, 0.003);
 near('tide at half', tidePull(0.5), 8, 1e-9); near('tide at twice', tidePull(2), 0.125, 1e-9);
 console.log(bad ? `${bad} failed` : 'calc: all pass'); process.exit(bad ? 1 : 0);

@@ -3,8 +3,9 @@
 // src/lib/learn/tryit.ts. The section is hidden until the script runs: without it the lesson's still pictures
 // say the same things.
 import { SIX, CIRCLE, EARTH_R, CANNON_UP, R0, HYDROGEN } from '../../lib/learn/tryit';
+import { PLACES, downRuler } from '../../lib/learn/tryit-space';
 
-interface Props { kind: 'tilt' | 'cannon' | 'startemp' | 'phases' | 'kepler' | 'transit' | 'zone' | 'doppler' | 'lens' | 'tides' }
+interface Props { kind: 'tilt' | 'cannon' | 'startemp' | 'phases' | 'kepler' | 'transit' | 'zone' | 'doppler' | 'lens' | 'tides' | 'model' }
 const { kind } = Astro.props;
 const head = {
   tilt: ['Tilt the Earth', 'Lean the Earth more or less, choose a place, and see what happens to the length of its days.'],
@@ -16,6 +17,7 @@ const head = {
   doppler: ['Move a star', 'Send a star towards us or away, and watch the lines of hydrogen in its light.'],
   lens: ['Bend the light', 'Slide a far galaxy along behind a nearer one, and watch what the nearer one’s gravity makes of it.'],
   tides: ['Move the Moon nearer', 'Bring the Moon closer or take it further away, and watch the two bulges of the sea. It shows the Moon’s part only: the Sun raises tides too.'],
+  model: ['Choose your Sun', 'Shrink the Sun to something you can picture, with everything else shrunk to match, and see how far away it all lands.'],
   startemp: ['Heat a star', 'Keep a star the size of the Sun and change only how hot its surface is.'],
 }[kind];
 // name, latitude, and the longitude the globe turns to
@@ -34,6 +36,7 @@ const longest = {
   // two of nearly the same length: which takes more lines depends on the width
   lens: ['Well to one side: one copy sits near where the galaxy really is, and a very faint one hides close to the middle. Altogether 1.2 times as much light reaches you as with nothing in the way.', 'A little off: you see two copies, a brighter one on the same side as the galaxy behind, and a fainter one opposite. Altogether 2.7 times as much light reaches you as with nothing in the way.'],
   tides: 'At 1.30 times today’s distance the Moon’s stretching of the Earth is 46% of what it is now, less than the Sun’s. The Sun would now raise the bigger tide.',
+  model: 'With the Sun as a ball as tall as a front door, the Earth is 18\u00a0mm wide and 215\u00a0m away. Neptune is 6.46\u00a0km off, and the nearest star 57,700\u00a0km away: further than any two places on Earth are apart.',
   startemp: 'At 12,100 K the star looks blue-white, and at the Sun’s size it would give out 0.058 times the Sun’s light.',
 }[kind];
 const months = 'JFMAMJJASOND'.split('');
@@ -211,6 +214,16 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
         <p class="ti-key"><span class="k-now">Your Moon</span><span class="k-real">Today’s Moon</span></p>
       </div>
     )}
+    {kind === 'model' && (
+      <div class="ti-view ti-model" aria-hidden="true">
+        <div class="ti-ruler">
+          <div class="ti-sunmark">The Sun</div>
+          {PLACES.map(([name, m]) => <span class="ti-place" style={`top:${downRuler(m)}%`}>{name}</span>)}
+          {([['earth', 'Earth'], ['neptune', 'Neptune'], ['star', 'Nearest star']] as const).map(([id, name]) => <span class={`ti-body-at ti-at-${id}`} data-body={id}><i></i><b>{name}</b><span></span></span>)}
+        </div>
+        <p class="ti-axis">Down the line: distance from the Sun on your model, ten times further at each tick.</p>
+      </div>
+    )}
     {kind === 'startemp' && (
       <>
         <div class="ti-view ti-star">
@@ -335,6 +348,16 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
         </label>
       </>
     )}
+    {kind === 'model' && (
+      <>
+        <div class="works-presets" role="group" aria-label="The Sun is">
+          {([[0.016, 'A marble', 'a marble'], [0.067, 'A tennis ball', 'a tennis ball'], [0.22, 'A football', 'a football'], [2, 'A front door', 'a ball as tall as a front door']] as const).map(([m, label, name]) => <button type="button" data-v={Math.log10(m).toFixed(2)} data-m={m} data-name={name} aria-pressed={m === 0.22 ? 'true' : 'false'}>{label}</button>)}
+        </div>
+        <label class="ti-slide">Width of your Sun <output data-value></output>
+          <input type="range" min="-2" max="0.3" step="0.01" value={Math.log10(0.22).toFixed(2)} />
+        </label>
+      </>
+    )}
     <div class="ti-saybox">{[longest].flat().map((text) => <p class="ti-say" aria-hidden="true">{text}</p>)}<p class="ti-say" role="status" data-say></p></div>
     <p class="ti-reset"><button type="button" data-reset>Reset</button></p>
       </div>
@@ -349,6 +372,7 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
       {kind === 'doppler' && 'This is the Doppler effect, for something moving through space. The redshift of distant galaxies is different: space itself stretches their light on the way. The line positions are those of hydrogen in air.'}
       {kind === 'lens' && 'Worked from Einstein’s bending of light for a lens whose mass sits at one point. The distance off the line is counted in the radius of the ring. Real galaxies and clusters spread their mass out, so they can make four copies, as in the Einstein Cross, or long arcs. The galaxies here are drawn.'}
       {kind === 'tides' && 'This shows the Moon’s part of the tide only. The stretching that raises it, the difference between the pull on one side of the Earth and the other, falls off as the cube of the distance. The bulges are drawn hugely too tall, and sizes and distances are not to scale. The Sun’s own tide and the Moon’s faster month when nearer are left out, and real coasts change the height and timing a great deal. Earth map: Solar System Scope, CC BY 4.0, from NASA imagery.'}
+      {kind === 'model' && 'One scale for sizes and for gaps: the Sun 1.39 million km wide, the Earth 149.6 million km from it, Neptune 30 times further, and Proxima Centauri 4.25 light years away. Distances to places are in a straight line and rounded. The marks show distance only: the planets are not all in a line.'}
       {kind === 'startemp' && 'A star of the Sun’s size gives out light as the fourth power of its surface temperature (the Stefan-Boltzmann law), all kinds of light counted, not only what the eye sees. Real stars are not all this size: Betelgeuse and Rigel are far bigger, Proxima far smaller.'}
     </p>
   </div>
@@ -360,7 +384,7 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
   import { moon, kepler, nearFar, farHalf, type MoonCase } from '../../lib/learn/tryit';
   import { show } from '../../lib/learn/calc';
   import { transit, habitable, shift, whileSeen } from '../../lib/learn/tryit-more';
-  import { lens, tides } from '../../lib/learn/tryit-space';
+  import { lens, tides, model } from '../../lib/learn/tryit-space';
   import { tint } from '../../lib/sky/star';
 
   // the Earth map is asked for only when the control is nearly in view
@@ -552,8 +576,8 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
       addEventListener('resize', () => draw());
       // a preset starts the body on its way in to the Sun
       for (const b of buttons) b.addEventListener('click', () => { slider.value = b.dataset.e!; from = performance.now() / 1000 - 0.86 * (10 + 16 * Number(b.dataset.e)); draw(); });
-    } else if (kind === 'transit' || kind === 'zone' || kind === 'doppler' || kind === 'lens' || kind === 'tides') {
-      const make = { transit, zone: habitable, doppler: shift, lens, tides }[kind];
+    } else if (kind === 'transit' || kind === 'zone' || kind === 'doppler' || kind === 'lens' || kind === 'tides' || kind === 'model') {
+      const make = { transit, zone: habitable, doppler: shift, lens, tides, model }[kind];
       if (kind === 'tides') {
         const image = host.querySelector<SVGImageElement>('[data-earth]')!;
         near(host, () => loadMap().then((m) => image.setAttribute('href', fromAbove(m, 320)), () => {}));
@@ -673,6 +697,16 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
   .ti-under output { width: 100%; }
   .ti-wave .ti-dot { background: #fff; }
   .ti-tides .ti-key { margin-left: 4.2rem; }
+  .ti-ruler { position: relative; height: 460px; margin: 2rem 0 1.4rem; font: 400 .8125rem/1.3 var(--r-mono); }
+  .ti-ruler::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1px solid var(--ink-faint); background: repeating-linear-gradient(var(--rule) 0 1px, transparent 1px 12.5%); width: 9px; margin-left: -5px; }
+  .ti-sunmark { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); margin-bottom: .4rem; color: #ffd27a; white-space: nowrap; }
+  .ti-place { position: absolute; right: calc(50% + 14px); transform: translateY(-50%); text-align: right; color: var(--ink-faint); }
+  .ti-body-at { position: absolute; left: 50%; right: 0; transform: translateY(-50%); padding-left: 16px; color: var(--ink); }
+  .ti-body-at i { position: absolute; left: -7px; top: 50%; margin-top: -6px; width: 12px; height: 12px; border-radius: 50%; background: #5a9bff; box-shadow: 0 0 0 2px #0b0b0c; }
+  .ti-at-neptune i { background: #7fd0e0; }
+  .ti-at-star i { background: #e0563a; }
+  .ti-body-at b { display: block; font-weight: 400; }
+  .ti-body-at span { color: var(--accent); }
   .ti-orbit, .ti-plane { fill: none; stroke: var(--rule); stroke-width: 1px; vector-effect: non-scaling-stroke; }
   .ti-plane { stroke-dasharray: 4 4; stroke: var(--ink-faint); }
   .ti-ray { fill: none; stroke: #e9c48a; stroke-width: 1px; vector-effect: non-scaling-stroke; }

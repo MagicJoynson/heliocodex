@@ -188,3 +188,12 @@ export const MOON_KM = 384_400;
 export const SUN_TIDE = 0.46;
 /** The Moon's tide-raising pull at `d` times today's distance, against today's: it falls as the cube. */
 export const tidePull = (d: number): number => 1 / d ** 3;
+
+// ---- the Solar System and the nearest star shrunk until the Sun is an everyday thing
+/** Distances from the Sun, and the Earth's width, in Sun widths. */
+export const IN_SUNS = { earth: 149_600_000 / 1_392_000, neptune: 4_495_000_000 / 1_392_000, star: (4.2465 * 9.4607e12) / 1_392_000, earthWidth: 12_756 / 1_392_000 };
+/** A distance in metres, to three figures. */
+export const farText = (m: number): string => {
+  const n = (x: number) => Number(x.toPrecision(3)).toLocaleString('en-GB');
+  return m < 1000 ? `${n(m)}\u00a0m` : `${n(m / 1000)}\u00a0km`;
+};

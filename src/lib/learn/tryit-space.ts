@@ -1,6 +1,6 @@
 // Two more controls: a galaxy sliding behind a lens, and the Moon moved nearer or further to change the tides.
 import { type Parts, type Control, whileSeen } from './tryit-more';
-import { lensed, lensLight, tidePull, SUN_TIDE, MOON_KM, LENS_SOURCE } from './tryit';
+import { lensed, lensLight, tidePull, SUN_TIDE, MOON_KM, LENS_SOURCE, IN_SUNS, farText } from './tryit';
 import { show } from './calc';
 
 const find = <T extends Element>(host: Element, what: string) => host.querySelector<T>(what)!;
@@ -94,6 +94,33 @@ export function tides({ host, slider, value, presets, press, told }: Parts): Con
       : `At ${times === '2.00' ? 'twice' : `${times} times`} today’s distance the Moon’s stretching of the Earth is ${Math.round(f * 100)}% of what it is now${f < SUN_TIDE ? ', less than the Sun’s. The Sun would now raise the bigger tide.' : '. Both bulges shrink.'}`);
     press((b) => Math.abs(Number(b.dataset.v) - Number(slider.value)) < 0.005);
     rest();
+  };
+  for (const b of presets) b.addEventListener('click', () => { slider.value = b.dataset.v!; draw(); });
+  return { draw };
+}
+
+// Places to compare with, in metres. The ruler runs from 1 m to 100,000 km, ten times further at each step.
+export const PLACES: [string, number][] = [['Across a room', 5], ['A football pitch', 105], ['A half-hour walk', 2500], ['A marathon', 42_195], ['London to Paris', 344_000], ['London to Chicago', 6_350_000], ['Once round Earth', 40_075_000]];
+export const downRuler = (m: number) => Math.max(0, Math.min(100, (Math.log10(m) / 8) * 100));
+
+export function model({ host, slider, value, presets, press, told }: Parts): Control {
+  const marks = [...host.querySelectorAll<HTMLElement>('[data-body]')];
+  const draw = () => {
+    const like = presets.find((b) => Math.abs(Number(b.dataset.v) - Number(slider.value)) < 0.006);
+    const sun = like ? Number(like.dataset.m) : 10 ** Number(slider.value);
+    const size = sun < 1 ? `${Number((sun * 100).toPrecision(2))}\u00a0cm` : `${Number(sun.toPrecision(2))}\u00a0m`;
+    value.textContent = size;
+    for (const el of marks) {
+      const d = sun * IN_SUNS[el.dataset.body as 'earth' | 'neptune' | 'star'];
+      el.style.top = `${downRuler(d)}%`;
+      el.querySelector('i + b + span')!.textContent = farText(d);
+    }
+    const star = sun * IN_SUNS.star, grain = sun * IN_SUNS.earthWidth * 1000;
+    const near = PLACES.find(([, m]) => Math.abs(star / m - 1) < 0.12);
+    const end = star > 20_040_000 ? ': further than any two places on Earth are apart.'
+      : near?.[0].startsWith('London') ? `: about as far as ${near[0]}.` : '.';
+    told(`With the Sun ${like ? `as ${like.dataset.name}` : `${size} across`}, the Earth is ${Number(grain.toPrecision(2))}\u00a0mm wide and ${farText(sun * IN_SUNS.earth)} away. Neptune is ${farText(sun * IN_SUNS.neptune)} off, and the nearest star ${farText(star)} away${end}`);
+    press((b) => b === like);
   };
   for (const b of presets) b.addEventListener('click', () => { slider.value = b.dataset.v!; draw(); });
   return { draw };
