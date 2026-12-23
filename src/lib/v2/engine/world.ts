@@ -10,6 +10,8 @@ import type { SourceSpec } from './tilebuild';
 import { createFlight, type Focus } from './flight';
 import { createPost, type Post } from './post';
 import { createSystem } from './system';
+import { moonFrame } from '../layers/moons';
+import type { KeplerOrbit } from '../atlas/types';
 import { POLES } from '../atlas/kepler';
 import { positionAU, centuriesSinceJ2000 } from '../../orbit';
 import { ellipsoidRadius, ellipsoidAhead, type Ellipsoid } from './ellipsoid';
@@ -156,7 +158,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   const globes = new Map<string, THREE.Group>();
   // POLES gives Uranus the end of its axis that its moons are measured from; its map and its turning are measured from the
   // other end, the one the IAU calls north
-  const GLOBE_POLES: typeof POLES = { ...POLES, uranus: { raDeg: 257.311, decDeg: -15.175 } };
+  const GLOBE_POLES: typeof POLES = { ...POLES, uranus: { raDeg: 257.311, decDeg: -15.175 }, ceres: { raDeg: 291.418, decDeg: 66.764 }, vesta: { raDeg: 309.031, decDeg: 42.235 } };
   /** the spin pole (IAU) in the engine frame, so each globe and its rings lean the right way */
   const poleOf = (id: string) => {
     const P = GLOBE_POLES[id];
@@ -184,7 +186,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   // the prime meridian, W = W0 + rate × days from J2000 (IAU WGCCRE 2015, Archinal et al. 2018): how far round each globe has turned
   const SPIN: Record<string, [number, number]> = {
     mercury: [329.5988, 6.1385108], venus: [160.2, -1.4813688], earth: [190.147, 360.9856235], mars: [176.049863, 350.891982443297],
-    jupiter: [284.95, 870.536], saturn: [38.9, 810.7939024], uranus: [203.81, -501.1600928], neptune: [249.978, 541.1397757], pluto: [302.695, 56.3625225],
+    jupiter: [284.95, 870.536], saturn: [38.9, 810.7939024], uranus: [203.81, -501.1600928], neptune: [249.978, 541.1397757], pluto: [302.695, 56.3625225], ceres: [170.65, 952.1532], vesta: [285.39, 1617.3329428],
   };
   const spinning: { id: string; mesh: THREE.Mesh }[] = [];
   // the drawn surface of a flattened world: semi-axes along the globe's own x (towards the node), y (the pole) and z, in the engine frame.
@@ -303,6 +305,42 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     void globe;
     setDim(p, MAP_DIM);
     lazyMaps.set(p, () => { loader.loadAsync(`/textures/${TEX[p]}`).then((t) => { map.image = t.image; map.needsUpdate = true; stillUntil = performance.now() + 1500; if (reducedMotion || saveData) setDim(p, 1); else mapFades.push({ id: p, t0: performance.now() }); }).catch((e) => { setDim(p, 1); console.error(`the map of ${p} did not load`, e); }); });
+  }
+  // the dwarf planets and asteroids that spacecraft have mapped, longitude 0 in the middle of each picture
+  const WORLD_MAPS: Record<string, string> = { pluto: '/textures/worlds/pluto.webp', ceres: '/textures/worlds/ceres.webp', vesta: '/textures/worlds/vesta.webp' };
+  /** a globe for a dwarf planet, asteroid or comet, made the first time you go there */
+  function makeSmallGlobe(id: string) {
+    const src = WORLD_MAPS[id];
+    if (!src) { makeGlobe(id, radOf(id)); return; }
+    const map = new THREE.Texture();
+    map.colorSpace = THREE.SRGBColorSpace;
+    map.anisotropy = 4;
+    makeGlobe(id, radOf(id), map);
+    setDim(id, MAP_DIM);
+    lazyMaps.set(id, () => { loader.loadAsync(src).then((t) => { map.image = t.image; map.needsUpdate = true; if (reducedMotion || saveData) setDim(id, 1); else mapFades.push({ id, t0: performance.now() }); }).catch((e) => { setDim(id, 1); console.error(`the map of ${id} did not load`, e); }); });
+  }
+  /**
+   * The face each of these worlds is known for, as [latitude, longitude east]: Pluto's pale heart, Charon's side towards
+   * Pluto, Triton's southern cap on the side Voyager saw sharpest, Herschel on Mimas, Odysseus on Tethys, the edge of
+   * Iapetus's dark half, Stickney on Phobos and the bright spots in Occator on Ceres. You arrive over it where the Sun
+   * allows; the Sun and the clock stay where they are.
+   */
+  const FACE: Record<string, [number, number]> = { pluto: [24, 178], charon: [22, 0], triton: [-28, -8], mimas: [2, 248], tethys: [24, 231], iapetus: [8, 232], phobos: [4, 311], ceres: [20, 239] };
+  /** the way out from a world's centre through that face, now, or null for a world with none */
+  function faceOf(id: string): V3 | null {
+    const f = FACE[id];
+    if (!f) return null;
+    const lat = THREE.MathUtils.degToRad(f[0]), lon = THREE.MathUtils.degToRad(f[1]);
+    const v = new THREE.Vector3(Math.cos(lat) * Math.cos(lon), Math.sin(lat), -Math.cos(lat) * Math.sin(lon));
+    const b = system.body(id);
+    if (b?.kind === 'moon' && b.parent && b.orbit.type === 'kepler') v.applyQuaternion(moonFrame(id, b.orbit as KeplerOrbit, b.parent, system.jd(), new THREE.Quaternion()));
+    else {
+      const [w0, rate] = SPIN[id];
+      const Y = poleOf(id), X0 = nodeOf(id), X = X0.sub(Y.clone().multiplyScalar(X0.dot(Y))).normalize();
+      v.applyAxisAngle(new THREE.Vector3(0, 1, 0), THREE.MathUtils.degToRad((w0 + rate * (system.jd() - 2451545)) % 360));
+      v.applyMatrix4(new THREE.Matrix4().makeBasis(X, Y, new THREE.Vector3().crossVectors(X, Y)));
+    }
+    return [v.x, v.y, v.z];
   }
   // the four largest moons of each world, which are the ones whose shadows can be seen crossing it
   const casterLists = new Map<string, { id: string; r: number }[]>();
@@ -545,9 +583,15 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     if (id !== 'saturn') return { floor };
     return { floor, pole: () => { const v = new THREE.Vector3(0, 1, 0).applyQuaternion(globes.get('saturn')!.getWorldQuaternion(new THREE.Quaternion())); return [v.x, v.y, v.z]; } };
   };
+  /**
+   * How low you may go over a world drawn from one of the maps 2,048 pixels round, so its ground never dissolves into a blur:
+   * 200 times the width of one map pixel, at which a pixel of the map covers four or five on the screen.
+   */
+  const MAPPED = new Set(['triton', 'mimas', 'tethys', 'iapetus', 'phobos', 'charon', 'pluto', 'ceres', 'vesta']);
+  const mapFloor = (id: string) => (MAPPED.has(id) ? (radOf(id) * 2 * Math.PI * 200) / 2048 : undefined);
   const focusOf = (id: string): Focus => id === bodySlug
     ? { centre: () => bodyPos, radius: terrain.radius, ground: (d) => terrain.groundAt(d) }
-    : { centre: () => posOf(id), radius: radOf(id), ...(ellipsoidOf(id) ? { ground: (d: V3) => surfaceAlong(id, d, radOf(id)) - radOf(id), flat: true } : {}), ...gasFocus(id) };
+    : { centre: () => posOf(id), radius: radOf(id), ...(ellipsoidOf(id) ? { ground: (d: V3) => surfaceAlong(id, d, radOf(id)) - radOf(id), flat: true } : {}), hold: mapFloor(id), ...gasFocus(id) };
   const sunFocus: Focus = { centre: () => sunPos, radius: 695_700_000, floor: SUN_FLOOR };
   // the Sun as a ball, for close up; its granules churn on their own clock, which reduced motion stops
   const sunClose = createSunClose(quality.tier >= 2);
@@ -799,7 +843,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     };
     const f = flight.step(dt, wall, onTerrain
       ? { centre: bodyPos, radius: terrain.radius, ground: (d) => terrain.groundAt(d), ahead }
-      : { centre: posOf(nearId), radius: radOf(nearId), ground: ellipsoidOf(nearId) ? (u) => surfaceAlong(nearId, u, radOf(nearId)) - radOf(nearId) : () => 0, ...(isGas(nearId) ? { floor: GAS[nearId].floor } : nearId === 'sun' ? { floor: SUN_FLOOR } : {}), ahead });
+      : { centre: posOf(nearId), radius: radOf(nearId), ground: ellipsoidOf(nearId) ? (u) => surfaceAlong(nearId, u, radOf(nearId)) - radOf(nearId) : () => 0, ...(isGas(nearId) ? { floor: GAS[nearId].floor } : nearId === 'sun' ? { floor: SUN_FLOOR } : { floor: mapFloor(nearId) }), ahead });
     lastSpeed = f.speed; lastCoasting = !!f.coasting;
     // a cruise has ended (even one so short it started and finished within this frame)
     nearest(flight.pos); // for next frame
@@ -847,11 +891,14 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     // a name is not shown on a planet's own disc, nor over a nearer planet that hides it
     const discAt = (q: string) => { const d = len(sub(planetPos[q], cam)); return { d, ang: Math.asin(Math.min(1, (radOf(q) * sizeBoost(q, d)) / d)), dir: norm(sub(planetPos[q], cam)) }; };
     const discs = PLANETS.map((q) => [q, discAt(q)] as const);
+    // nor over the face of the moon or small world beside you
+    const beside = !PLANETS.includes(nearNow) && nearNow !== 'sun' ? (() => { const d = len(sub(posOf(nearNow), cam)); return { d, ang: Math.asin(Math.min(1, radOf(nearNow) / d)), dir: norm(sub(posOf(nearNow), cam)) }; })() : null;
     const covered = (p: string) => {
       const me = discAt(p);
       // behind the Sun, once it is large enough to hide anything
       const toSun = sub(sunPos, cam), dSun = len(toSun), angSun = Math.asin(Math.min(1, 695_700_000 / dSun));
       if (angSun * pxPerRad0 > 40 && me.d > dSun && Math.acos(Math.max(-1, Math.min(1, vdot(me.dir, scale(toSun, 1 / dSun))))) < angSun * 1.05) return true;
+      if (beside && beside.d < me.d && beside.ang * pxPerRad0 > 6 && Math.acos(Math.min(1, vdot(beside.dir, me.dir))) < beside.ang * 1.05) return true;
       return discs.some(([q, c]) => {
         if (q === p) return c.ang * pxPerRad0 > 40; // its own name, once its disc is wide enough to carry the picture
         if (c.d >= me.d) return false;
@@ -863,7 +910,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     const sunPx = (695_700_000 / Math.max(1, len(sunRel))) * pxPerRad0;
     const extra = [
       ...['neptune', 'uranus', 'saturn', 'jupiter'].map((p) => ({ text: PLANET_NAMES[p], go: p, dir: sub(planetPos[p], cam), hot: cruising && p === focusKey, alpha: covered(p) ? 0 : Math.max(wide * apart, named(p) * 0.9) })),
-      { text: 'The Sun', go: 'sun', dir: sunRel, hot: cruising && focusKey === 'sun', alpha: wide * (1 - smooth(14, 40, sunPx)) * (1 - smooth(800, 1000, fromSunAU)) },
+      { text: 'The Sun', go: 'sun', dir: sunRel, hot: cruising && focusKey === 'sun', alpha: beside && beside.d < len(sunRel) && vdot(beside.dir, norm(sunRel)) > Math.cos(beside.ang * 1.05) ? 0 : wide * (1 - smooth(14, 40, sunPx)) * (1 - smooth(800, 1000, fromSunAU)) },
       ...['mars', 'earth', 'venus', 'mercury'].map((p) => ({ text: PLANET_NAMES[p], go: p, dir: sub(planetPos[p], cam), hot: cruising && p === focusKey, alpha: covered(p) ? 0 : Math.max(wide * apart, named(p) * 0.9) })),
     ].filter((x) => x.alpha > 0.01);
     deep.update({ cam, quaternion: camera.quaternion, fovDeg: camera.fov, heightPx: o.canvas.clientHeight, widthPx: o.canvas.clientWidth, starGain: sky.starGain.value, extra });
@@ -877,7 +924,10 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     // the other planets: a globe once it is more than a pixel or so across
     const pxPerRad = o.canvas.clientHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
     // a dwarf planet, asteroid or comet you fly to gets a plain globe of its own (moons are drawn by their layer)
-    if (focusId && !globes.has(focusId) && ['dwarf', 'asteroid', 'comet'].includes(system.body(focusId)?.kind ?? '') && radOf(focusId)) makeGlobe(focusId, radOf(focusId));
+    // (beside one of its moons the dwarf planet itself is wanted too: Pluto hangs in Charon's sky)
+    for (const id of [focusId, focusId ? system.body(focusId)?.parent : undefined]) {
+      if (id && !globes.has(id) && ['dwarf', 'asteroid', 'comet'].includes(system.body(id)?.kind ?? '') && radOf(id)) makeSmallGlobe(id);
+    }
     let marsBoosted = false;
     for (const [p, g] of globes) {
       const r = sub(posOf(p), cam);
@@ -1160,7 +1210,18 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
             if (best) endDir = norm([best.x, best.y, best.z] as V3);
           }
         }
-        flight.startCruise({ to: id === bodySlug ? focusOf(id) : { centre: target, radius: measured ? r : 0, ...(measured && ellipsoidOf(id) ? { ground: (d: V3) => surfaceAlong(id, d, r) - r, flat: true } : {}), ...gasFocus(id) }, endDist, endDir, secs });
+        // a world with a face it is known for: arrive over it, turned towards the Sun as far as it takes for it to be lit,
+        // and never so square to the Sun that the ground loses its shape
+        const face = faceOf(id);
+        if (face && len(toS) > 0) {
+          const off = Math.acos(Math.max(-1, Math.min(1, vdot(face, toS))));
+          // (Pluto may be turned a little further from the Sun: its heart is pale enough to read in low light, and wide enough to be lost near the edge)
+          const goal = THREE.MathUtils.clamp(off, THREE.MathUtils.degToRad(28), THREE.MathUtils.degToRad(id === 'pluto' ? 70 : 55));
+          let w = sub(face, scale(toS, vdot(face, toS)));
+          if (len(w) < 1e-3) w = cross(toS, north);
+          endDir = norm(add(scale(toS, Math.cos(goal)), scale(norm(w), Math.sin(goal))));
+        }
+        flight.startCruise({ ...(face ? { swing: 11 } : {}), to: id === bodySlug ? focusOf(id) : { centre: target, radius: measured ? r : 0, ...(measured && ellipsoidOf(id) ? { ground: (d: V3) => surfaceAlong(id, d, r) - r, flat: true } : {}), hold: mapFloor(id), ...gasFocus(id) }, endDist, endDir, secs });
       }
       cruising = true;
       if (reduced) o.onJump?.();

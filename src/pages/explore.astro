@@ -408,6 +408,8 @@ import { groups } from '../lib/nav';
 
       const AU = 149_597_870_700;
       const LY = 9.4607304725808e15;
+      /** keeps a distance's figure on one line with the word after it, in a narrow readout */
+      const tie = (t: string) => t.replace(/^([\d.,]+) /, '$1\u00a0').replace(/ (km|au)$/, '\u00a0$1');
       const fmt = (m: number) => {
         if (m >= 0.995e9 * LY) return `${(m / LY / 1e9).toLocaleString('en-GB', { maximumFractionDigits: 1 })} billion light years`;
         if (m > 1e6 * LY) return `${(m / LY / 1e6).toLocaleString('en-GB', { maximumFractionDigits: 1 })} million light years`;
@@ -559,13 +561,13 @@ import { groups } from '../lib/nav';
           onReadout(r) {
             if (r.mode === 'cruise') {
               $('r-k').textContent = `On the way to ${midLine(world?.focus.name ?? r.target)}`;
-              $('r-v').textContent = fmt(r.dist);
+              $('r-v').textContent = tie(fmt(r.dist));
               $('r-k2').textContent = '';
             } else {
               const name = midLine(r.of ?? world?.focus.name ?? r.target);
               // the same words circling and flying: how high above the surface (a place with no surface is a distance)
               $('r-k').textContent = r.far ? 'Your distance from the Sun' : r.solid ? `Height above ${name}` : `Distance to ${name}`;
-              $('r-v').textContent = fmt(r.far ? shown(r.alt) : r.dist);
+              $('r-v').textContent = tie(fmt(r.far ? shown(r.alt) : r.dist));
               $('r-k2').textContent = r.mode === 'free' ? (r.coasting ? `${fmtSpeed(r.speed)}${accel(r.speed)} · coasting${coarse ? '' : ', X to stop'}` : `${fmtSpeed(r.speed)}${accel(r.speed)}`) : football && r.far ? `Sun as a football: ${fmt(shown(r.alt) * (0.22 / (SUN_WIDTH_KM * 1000)))}` : r.mode === 'orbit' ? 'Circling' : '';
               if (r.mode === 'free') $('r-k2').textContent = `${r.speed > 0.5 ? 'Flying' : 'Looking around'} · ${$('r-k2').textContent}`;
             }
@@ -1802,7 +1804,7 @@ import { groups } from '../lib/nav';
       @media (max-height: 520px) { .sheet { bottom: calc(100% + 12px); max-height: calc(100dvh - var(--bot) - 48px - 12px - 64px); } }
       @media (min-width: 601px) and (max-width: 1180px) {
         .throttle .th { display: none; }
-        .readout { max-width: 180px; }
+        .readout { max-width: 180px; min-width: min-content; } /* a figure and its unit are never parted */
       }
       @media (min-width: 601px) and (max-width: 760px) {
         body .pad { right: calc(var(--gut) + 44px); bottom: calc(var(--bot) + 150px); height: 96px; padding: 14px 0; }

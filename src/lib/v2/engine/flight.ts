@@ -32,6 +32,8 @@ export interface Focus {
   flat?: boolean;
   /** the lowest you circle it, metres above the surface */
   floor?: number;
+  /** the same, for a world whose map runs out before you reach it; unlike `floor` the view does not lean */
+  hold?: number;
   /** low over a world with rings, the view turns to face its equator: the world's north pole */
   pole?: () => V3;
 }
@@ -42,6 +44,8 @@ export interface Cruise {
   /** which side to arrive on (unit, from the centre); left out, the side you are looking from now */
   endDir?: V3;
   secs: number;
+  /** how fast it may swing round the target on the way, degrees a second; left out, 4.4. More for a world whose known face is wanted */
+  swing?: number;
   /** a trip that only pulls back, out past everything near: see `Back` */
   back?: boolean;
 }
@@ -116,7 +120,7 @@ export function createFlight(canvas: HTMLElement) {
 
   // ---- cruise state
   // a trip first turns on the spot to face where it is going (turn seconds, 0 if already facing it), then travels (secs)
-  let cr: null | { back: Back | null; straight: boolean; from: Focus; to: Focus; c0: V3; d0: number; d1: number; dir0: V3; dir1: V3; hump: number; secs: number; turn: number; total: number; p0: V3; q0: THREE.Quaternion | null; q1: THREE.Quaternion | null; t: number } = null;
+  let cr: null | { back: Back | null; straight: boolean; from: Focus; to: Focus; c0: V3; d0: number; d1: number; dir0: V3; dir1: V3; way: (k: number) => V3; hump: number; secs: number; turn: number; total: number; p0: V3; q0: THREE.Quaternion | null; q1: THREE.Quaternion | null; t: number } = null;
 
   let nearNow: { centre: V3; radius: number } | null = null; // the nearest body, as of the last frame
 
@@ -275,6 +279,18 @@ export function createFlight(canvas: HTMLElement) {
     const e = Math.sign(el) * MAX_EL;
     return [(d[0] / h) * Math.cos(e), Math.sin(e), (d[2] / h) * Math.cos(e)];
   }
+  /** a direction as the angle round the vertical and the angle above the level */
+  const level = (v: V3) => ({ az: Math.atan2(v[0], v[2]), el: Math.asin(clamp(v[1], -1, 1)) });
+  /**
+   * The way round from one side of a world to another: how long it is (radians) and where it has got to, 0 to 1. It is the shortest
+   * way, unless that goes high over a pole, where the level view would spin right round in an instant: then it goes round the side.
+   */
+  function wayRound(a: V3, b: V3): { long: number; at: (k: number) => V3 } {
+    const top = Math.max(...[0.2, 0.35, 0.5, 0.65, 0.8].map((k) => Math.abs(slerp(a, b, k)[1])));
+    if (top < Math.sin(THREE.MathUtils.degToRad(55)) || top < Math.max(Math.abs(a[1]), Math.abs(b[1])) + 0.02) return { long: Math.acos(clamp(dot(a, b), -1, 1)), at: (k) => clampEl(norm(slerp(a, b, k))) };
+    const p = level(a), g = level(b), az = Math.atan2(Math.sin(g.az - p.az), Math.cos(g.az - p.az)), el = g.el - p.el;
+    return { long: Math.hypot(az * Math.cos((p.el + g.el) / 2), el), at: (k) => { const z = p.az + az * k, e = p.el + el * k; return clampEl([Math.sin(z) * Math.cos(e), Math.sin(e), Math.cos(z) * Math.cos(e)]); } };
+  }
   /** turn a direction round the vertical by az and up or down by el */
   function turn(d: V3, az: number, el: number): V3 {
     const v = new THREE.Vector3(...d).applyAxisAngle(new THREE.Vector3(0, 1, 0), az);
@@ -283,7 +299,7 @@ export function createFlight(canvas: HTMLElement) {
     if (len(side) > 0.01 && el) { const w = new THREE.Vector3(...o).applyAxisAngle(new THREE.Vector3(...side), -el); o = [w.x, w.y, w.z]; }
     return clampEl(norm(o));
   }
-  const minDistOf = (f: Focus, d: V3) => (f.radius > 0 ? f.radius + (f.flat ? f.ground?.(d) ?? 0 : Math.max(0, f.ground?.(d) ?? 0)) + (f.floor ?? Math.max(f.radius * 0.0012, 400)) : 1e3);
+  const minDistOf = (f: Focus, d: V3) => (f.radius > 0 ? f.radius + (f.flat ? f.ground?.(d) ?? 0 : Math.max(0, f.ground?.(d) ?? 0)) + (f.floor ?? f.hold ?? Math.max(f.radius * 0.0012, 400)) : 1e3);
   const MAX_DIST = 2e27;
 
   const ease = (u: number) => (u < 0.5 ? 4 * u ** 3 : 1 - Math.pow(-2 * u + 2, 3) / 2);
@@ -338,7 +354,7 @@ export function createFlight(canvas: HTMLElement) {
     // With the even slide the camera went right out to that point first and then backed off again, more than twice as far as it had to go
     if (c.straight && c.hump === 0 && c.d1 > c.d0 * 4) keep = 1 - (Math.exp(ld) - c.d0) / (c.d1 - c.d0);
     const ctr = add(scale(c.c0, keep), scale(to, 1 - keep));
-    const dd = clampEl(norm(slerp(c.dir0, c.dir1, smooth(0.2, 0.8, u))));
+    const dd = c.way(smooth(0.2, 0.8, u));
     return { c: ctr, d: Math.exp(ld), dir: dd };
   }
 
@@ -452,7 +468,7 @@ export function createFlight(canvas: HTMLElement) {
       let lo = minDistOf(focus, dir);
       // closer and further are a share of the height above the world, not of the distance to its centre, which near the ground
       // would turn one notch of the wheel into a fall
-      const base = focus.radius > 0 ? lo - (focus.floor ?? Math.max(focus.radius * 0.0012, 400)) : 0;
+      const base = focus.radius > 0 ? lo - (focus.floor ?? focus.hold ?? Math.max(focus.radius * 0.0012, 400)) : 0;
       const high = (d: number) => Math.log(Math.max(1, d - base));
       if (loCap < lo) {
         // the limit rises into place like a spring settling (starts from rest, no jump): about a second
@@ -753,13 +769,12 @@ export function createFlight(canvas: HTMLElement) {
       // world is behind you, as it can be when flying free: then turn first, as on any other trip
       const behind = (() => { if (mode === 'orbit' || !nearNow) return false; const w = sub(nearNow.centre, pos), along = dot(w, dir0); return along > 0 && len(sub(w, scale(dir0, along))) < nearNow.radius * 1.05; })();
       if (c.back && c.secs < 0 && !reduced && !behind && d0 < BACK_GAP / 5 && d1 > BACK_GAP * 1e3) {
-        const level = (v: V3) => ({ az: Math.atan2(v[0], v[2]), el: Math.asin(clamp(v[1], -1, 1)) });
         const a = level(scale(dir0, -1)), b = level(scale(dir1, -1));
         b.az = a.az + Math.atan2(Math.sin(b.az - a.az), Math.cos(b.az - a.az)); // the short way round
         const wide = Math.acos(clamp(dot(dir0, dir1), -1, 1));
         const first = 2.2, turnFor = clamp(wide / THREE.MathUtils.degToRad(40), 0.6, 4), last = 4.8;
         const end = add(c.to.centre(), scale(dir1, d1));
-        cr = { back: { gap: BACK_GAP, end, first, turn: turnFor, from: a, to: b }, straight: true, from, to: c.to, c0, d0, d1, dir0, dir1, hump: 0, secs: first + turnFor + last, turn: 0, total: first + turnFor + last, p0: [pos[0], pos[1], pos[2]], q0: null, q1: null, t: 0 };
+        cr = { back: { gap: BACK_GAP, end, first, turn: turnFor, from: a, to: b }, straight: true, from, to: c.to, c0, d0, d1, dir0, dir1, way: () => dir1, hump: 0, secs: first + turnFor + last, turn: 0, total: first + turnFor + last, p0: [pos[0], pos[1], pos[2]], q0: null, q1: null, t: 0 };
         mode = 'cruise';
         return;
       }
@@ -784,15 +799,17 @@ export function createFlight(canvas: HTMLElement) {
       // while travelling, swing toward the wanted side of the target no faster than about 4.4 degrees a second (the rest is left as it is on arrival)
       let dirEnd = c.endDir ? dir1 : ds;
       if (turn > 0 && c.endDir) {
-        const swing = Math.acos(clamp(dot(ds, dir1), -1, 1));
+        const way = wayRound(ds, dir1), swing = way.long;
         // the whole trip, turn on the spot included, stays near ten seconds, so the swing gets the rest at a gentle 4.4 degrees a second;
         // a short hop turns less and arrives at a smaller angle rather than moving faster
         if (c.secs < 0) secs = clamp(secs, 2.4, Math.max(5, 10.2 - turn));
-        const maxSwing = THREE.MathUtils.degToRad(4.4) * secs;
-        if (swing > maxSwing) { const k2 = maxSwing / swing; dirEnd = clampEl(norm(add(scale(ds, 1 - k2), scale(dir1, k2)))); }
+        // a world wanted face-on may take longer over a short hop, so there is time to come round to it
+        if (c.swing && c.secs !== 0) secs = clamp(swing / THREE.MathUtils.degToRad(c.swing), secs, Math.max(secs, 10.2 - turn));
+        const maxSwing = THREE.MathUtils.degToRad(c.swing ?? 4.4) * secs;
+        if (swing > maxSwing) dirEnd = way.at(maxSwing / swing);
         else dirEnd = dir1;
       }
-      cr = { back: null, straight: !!c.back, from, to: c.to, c0: cs, d0, d1, dir0: ds, dir1: dirEnd, hump, secs, turn, total: turn + secs, p0: [pos[0], pos[1], pos[2]], q0, q1, t: 0 };
+      cr = { back: null, straight: !!c.back, from, to: c.to, c0: cs, d0, d1, dir0: ds, dir1: dirEnd, way: wayRound(ds, dirEnd).at, hump, secs, turn, total: turn + secs, p0: [pos[0], pos[1], pos[2]], q0, q1, t: 0 };
       mode = 'cruise';
     },
     skipCruise() { if (mode === 'cruise' && cr) cr.t = Math.max(cr.t, cr.total - 0.6); },

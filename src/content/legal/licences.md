@@ -60,6 +60,19 @@ The maps of the moons Io, Europa, Ganymede, Callisto and Titan are global mosaic
 
 The maps of Saturn's moons Enceladus, Dione and Rhea are cut from [PIA13423, enhanced-colour maps of Saturn's inner moons](https://science.nasa.gov/photojournal/enhanced-color-maps-of-saturn-inner-moons), credited NASA/JPL/SSI/LPI, made from Cassini pictures. NASA images are not copyrighted and may be used with credit under [NASA's media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/). The picture's own page carries no separate use note. We turned the colour right down (it is enhanced from ultraviolet and infrared filters), filled the areas with no picture at all (mostly near the poles) smoothly from the pixels around them, blended each map's two edges so there is no seam (some patches in the original were only seen at low resolution and look soft), and shrank each map to about 1,000 pixels across. They are loaded only when someone flies to that moon.
 
+The maps of Mimas, Tethys and Iapetus are NASA's Cassini colour maps [PIA18437](https://science.nasa.gov/photojournal/color-maps-of-mimas-2014/), [PIA18439](https://science.nasa.gov/photojournal/color-maps-of-tethys-2014/) and [PIA18436](https://science.nasa.gov/photojournal/color-maps-of-iapetus-2014/), credited NASA/JPL-Caltech/Space Science Institute/Lunar and Planetary Institute, and used under [NASA's media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/).
+
+The map of Pluto is NASA's [Pluto colour map, PIA11707](https://science.nasa.gov/photojournal/pluto-color-map/), from New Horizons, credited NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute.
+
+The maps of Triton, Phobos, Charon, Ceres and Vesta are global mosaics published by the [USGS Astrogeology Science Center](https://astrogeology.usgs.gov/). USGS lists them with no access limits or as public domain, and asks for the authors to be cited:
+
+- [Triton, Voyager 2 global colour mosaic](https://astrogeology.usgs.gov/search/map/triton_voyager_2_global_color_mosaic_600m): NASA, Jet Propulsion Laboratory, Paul Schenk (Lunar and Planetary Institute).
+- [Phobos, Viking global mosaic](https://astrogeology.usgs.gov/search/map/phobos_viking_global_mosaic_5m): Phil Stooke.
+- [Charon, New Horizons global mosaic](https://astrogeology.usgs.gov/search/map/charon_new_horizons_lorri_mvic_global_mosaic_300m): NASA, Johns Hopkins University Applied Physics Laboratory, Southwest Research Institute, Lunar and Planetary Institute.
+- [Ceres](https://astrogeology.usgs.gov/search/map/ceres_dawn_fc_global_mosaic_400m) and [Vesta](https://astrogeology.usgs.gov/search/map/vesta_dawn_fc_hamo_global_mosaic_60m), Dawn framing camera global mosaics: NASA/JPL-Caltech/UCLA/MPS/DLR/IDA.
+
+We shrank all nine of these maps to 2,048 pixels across and saved them smaller, evened the brightness of several, and lightly smoothed Mimas, Tethys and Ceres. We turned the colour of Mimas, Tethys and Iapetus well down, and of Pluto part of the way, because it is exaggerated, and raised the contrast of Ceres. The Triton mosaic comes in colour made from orange, violet and ultraviolet filtered pictures, and we removed most of that colour. Two colours are then our own, laid lightly over the maps: the faint pink of Triton's south, after [PIA00317](https://science.nasa.gov/photojournal/global-color-mosaic-of-triton/) (NASA/JPL/USGS), and the reddish north of Charon, after [PIA19968](https://science.nasa.gov/resource/charon-in-enhanced-color/) (NASA/JHUAPL/SwRI). Where no picture shows the ground (the north of Triton and Vesta, the south of Pluto, Charon and Ceres) we filled it with one plain tone and faded it into the map. They are loaded only when someone flies to that world.
+
 The Earth-by-night map is built from NASA's Black Marble, and the Earth-by-day map from NASA's Blue Marble, as the [sources](/sources) page explains.
 
 ## 4. Star, galaxy and sky data
