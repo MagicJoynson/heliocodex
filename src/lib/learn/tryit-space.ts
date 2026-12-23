@@ -171,7 +171,7 @@ export function hole({ host, slider, value, presets, press, told }: Parts): Cont
   const snap = find<SVGPathElement>(host, '[data-snap]'), figure = find<HTMLElement>(host, '[data-pull]'), far = find<HTMLElement>(host, '[data-far]'), mark = find<HTMLElement>(host, '[data-mark]'), feel = find<HTMLElement>(host, '[data-feel]');
   let id = 0;
   // the astronaut's feet: far away on the right (a thousand edge radii), the edge on the left, ten times nearer at each third
-  const at = (radii: number) => 130 + (Math.min(3, Math.log10(radii)) / 3) * 180;
+  const at = (radii: number) => 117 + (Math.min(3, Math.log10(radii)) / 3) * 193;
   const draw = () => {
     const like = presets.find((b) => Math.abs(Number(b.dataset.v) - Number(slider.value)) < 0.006);
     const suns = like ? Number(like.dataset.m) : Number((10 ** Number(slider.value)).toPrecision(2));
@@ -185,7 +185,7 @@ export function hole({ host, slider, value, presets, press, told }: Parts): Cont
     man.style.display = torn ? 'none' : ''; thread.style.display = torn ? '' : 'none';
     snap.style.display = breaks && out <= 1000 ? '' : 'none';
     snap.setAttribute('transform', `translate(${at(out)} 0)`);
-    mark.textContent = breaks ? 'Dashed line: where you break' : 'The bright ring: the edge';
+    mark.textContent = breaks ? 'Dashed line: where you break' : 'Where the black begins: the edge';
     figure.textContent = now >= 1e6 ? `${Number((now / 1e6).toPrecision(2)).toLocaleString('en-GB')} million` : now >= 0.0001 ? now.toLocaleString('en-GB', { maximumSignificantDigits: 2 }) : 'under 0.0001';
     far.textContent = radii <= 1.001 ? `You are at the edge, ${farKm(edgeKm(suns))} out` : `You are ${farKm(radii * edgeKm(suns))} from the centre`;
     feel.textContent = now < 0.01 ? 'Far too little to feel.' : now < 1 ? 'A tug you might notice.' : now < 10 ? 'A stretch you would clearly feel.' : now < 100 ? 'A dangerous stretch.' : 'Past the breaking point used here.';
@@ -193,8 +193,11 @@ export function hole({ host, slider, value, presets, press, told }: Parts): Cont
     const where = farKm(out * edgeKm(suns)), wide = farKm(2 * edgeKm(suns)), there = radii <= 1.02;
     told(torn ? `Torn apart. You broke up ${where} from the centre, before you reached the edge: the pull of this black hole changes that sharply.`
       : breaks ? `Still in one piece, but you will break up ${where} from the centre, outside an edge that is only ${wide} across.`
-      : there ? (atEdge >= 1 ? 'You crossed the edge in one piece, though stretched hard. Nothing that crosses it can get back out, not even light.' : 'You crossed the edge in one piece and felt nothing. Nothing that crosses it can get back out, not even light. The trouble comes later, inside.')
+      : there ? (atEdge >= 1 ? 'You crossed the edge in one piece, though stretched hard. Nothing that crosses it can get back out, not even light.'
+        : atEdge >= 0.01 ? 'You crossed the edge in one piece, with no more than a tug. Nothing that crosses it can get back out, not even light. The trouble comes later, inside.'
+        : 'You crossed the edge in one piece and felt nothing. Nothing that crosses it can get back out, not even light. The trouble comes later, inside.')
       : atEdge >= 1 ? 'Falling. You will reach the edge in one piece, but stretched hard.'
+      : atEdge >= 0.01 ? 'Falling. You will reach the edge in one piece, feeling no more than a tug.'
       : 'Falling, and feeling nothing. This black hole is so wide that its pull hardly differs between your head and your feet.');
     press((b) => b === like);
     if (!id) button.textContent = rest();
@@ -222,4 +225,4 @@ export function hole({ host, slider, value, presets, press, told }: Parts): Cont
   stop();
   return { draw, back: () => { stop(); fall.value = '0'; } };
 }
-const farKm = (km: number) => (km >= 1e9 ? `${Number((km / 1e9).toPrecision(2))}\u00a0billion km` : km >= 1e6 ? `${Number((km / 1e6).toPrecision(2))}\u00a0million km` : `${Number(km.toPrecision(2)).toLocaleString('en-GB')}\u00a0km`);
+const farKm = (km: number) => (km >= 1e12 ? `${Number((km / 1e12).toPrecision(2))}\u00a0trillion km` : km >= 1e9 ? `${Number((km / 1e9).toPrecision(2))}\u00a0billion km` : km >= 1e6 ? `${Number((km / 1e6).toPrecision(2))}\u00a0million km` : `${Number(km.toPrecision(2)).toLocaleString('en-GB')}\u00a0km`);
