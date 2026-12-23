@@ -11,7 +11,14 @@ const head = {
   cannon: ['Fire the cannon', 'Choose how fast the ball leaves the cannon.'],
   startemp: ['Heat a star', 'Keep a star the size of the Sun and change only how hot its surface is.'],
 }[kind];
-const places = [['Equator', 0], ['Sydney', -33.9], ['London', 51.5], ['Manchester', 53.5], ['Arctic, 70° north', 70]] as const;
+// name, latitude, and the longitude the globe turns to
+const places = [['Equator', 0, 20], ['Sydney', -33.9, 151.2], ['London', 51.5, 0], ['Arctic, 70° north', 70, 20]] as const;
+// the longest sentence each control can say: room is kept for it, so the page below does not jump
+const longest = {
+  tilt: 'At 70° north, the day on 21 June lasts 24 h 00 min and on 21 December no daylight. More tilt than now: longer days in one half of the year, shorter in the other.',
+  cannon: 'The ball gets all the way round, dipping to 100 km above the ground on the far side. It is in orbit, once round in 90 minutes.',
+  startemp: 'At 12,100 K the star looks blue-white, and at the Sun’s size it would give out 0.058 times the Sun’s light.',
+}[kind];
 const months = 'JFMAMJJASOND'.split('');
 // the star chart: temperature left to right, hottest on the left as astronomers draw it; light up the side, in Suns
 const K_LO = Math.log10(2500), K_HI = Math.log10(16000), L_LO = -2, L_HI = 2;
@@ -31,6 +38,9 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
       <div class="ti-pic">
     {kind === 'tilt' && (
       <>
+        <div class="ti-both">
+        <div class="ti-globe" aria-hidden="true"><canvas data-globe></canvas><span>21 June, Sun on the left</span></div>
+        <div class="ti-chartside">
         <div class="ti-view ti-year" aria-hidden="true">
           <div class="ti-plot">
             {[0, 6, 12, 18, 24].map((h) => <span class="ti-h" style={`top:${100 - (h / 24) * 100}%`}>{h} h</span>)}
@@ -42,14 +52,20 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
           </div>
           <div class="ti-months">{months.map((m) => <span>{m}</span>)}</div>
         </div>
+        <p class="ti-key" aria-hidden="true"><span class="k-now">Your tilt</span><span class="k-real">The real tilt, 23.4°</span></p>
+        </div>
+        </div>
       </>
     )}
     {kind === 'cannon' && (
       <>
         <div class="ti-view ti-sky" aria-hidden="true">
           <svg data-sky preserveAspectRatio="xMidYMid meet">
-            <circle class="ti-air" cx="0" cy="0" r={EARTH_R + 100} />
+            <defs><radialGradient id="ti-airglow"><stop offset="0.86" stop-color="#6ea8ff" stop-opacity="0.55" /><stop offset="1" stop-color="#6ea8ff" stop-opacity="0" /></radialGradient></defs>
+            <circle cx="0" cy="0" r={EARTH_R / 0.87} fill="url(#ti-airglow)" />
             <circle class="ti-earth" cx="0" cy="0" r={EARTH_R} />
+            <image data-earth x={-EARTH_R} y={-EARTH_R} width={2 * EARTH_R} height={2 * EARTH_R} />
+            <circle class="ti-air" cx="0" cy="0" r={EARTH_R + 100} />
             <path class="ti-hill" d={`M-420 ${-EARTH_R + 20}L0 ${-R0}L420 ${-EARTH_R + 20}`} />
             <path class="ti-path" data-path />
             <circle class="ti-ball" data-ball r="1" />
@@ -83,9 +99,8 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
     {kind === 'tilt' && (
       <>
         <div class="works-presets" role="group" aria-label="Place">
-          {places.map(([name, lat]) => <button type="button" data-lat={lat} aria-pressed={lat === 51.5 ? 'true' : 'false'}>{name}</button>)}
+          {places.map(([name, lat, lon]) => <button type="button" data-lat={lat} data-lon={lon} aria-pressed={lat === 51.5 ? 'true' : 'false'}>{name}</button>)}
         </div>
-        <p class="ti-key" aria-hidden="true"><span class="k-now">Your tilt</span><span class="k-real">The real tilt, 23.4°</span></p>
         <label class="ti-slide">Tilt of the Earth <output data-value></output>
           <input type="range" min="0" max="45" step="0.1" value="23.4" />
         </label>
@@ -107,26 +122,33 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
           {SIX.map(([name, k]) => <button type="button" data-k={k} aria-pressed={k === 5772 ? 'true' : 'false'}>{name === 'The Sun' ? 'The Sun' : `As ${name}`}</button>)}
         </div>
         <label class="ti-slide">Surface temperature <output data-value></output>
-          <input type="range" min={K_LO} max={Math.log10(16000)} step="0.001" value={Math.log10(5772)} />
+          <input type="range" min={-K_HI} max={-K_LO} step="0.001" value={-Math.log10(5772)} />
         </label>
       </>
     )}
-    <p class="ti-say" role="status" data-say></p>
+    <div class="ti-saybox"><p class="ti-say" aria-hidden="true">{longest}</p><p class="ti-say" role="status" data-say></p></div>
     <p class="ti-reset"><button type="button" data-reset>Reset</button></p>
       </div>
     </div>
     <p class="cap">
-      {kind === 'tilt' && 'Hours from sunrise to sunset, worked from the tilt and the latitude, allowing for the width of the Sun and the way the air bends its light near the horizon. The Earth’s orbit is treated as a circle.'}
-      {kind === 'cannon' && `Newton’s law of gravity, to scale, for a cannon ${CANNON_UP} km up, with the air left out. The thin ring marks 100 km, about where the air begins to matter.`}
-      {kind === 'startemp' && 'A star of the Sun’s size gives out light as the fourth power of its surface temperature (the Stefan-Boltzmann law), all kinds of light counted. Real stars are not all this size: Betelgeuse and Rigel are far bigger, Proxima far smaller.'}
+      {kind === 'tilt' && 'Hours from sunrise to sunset, worked from the tilt and the latitude, allowing for the width of the Sun and the way the air bends its light near the horizon. The Earth’s orbit is treated as a circle. On the globe, the ring is the path your place is carried round in a day, bright where the Sun is up. Earth map: Solar System Scope, CC BY 4.0, from NASA imagery.'}
+      {kind === 'cannon' && `Newton’s law of gravity, to scale, for a cannon ${CANNON_UP} km up, with the air left out. The thin ring marks 100 km, about where the air begins to matter. Seen from above the North Pole; Earth map: Solar System Scope, CC BY 4.0, from NASA imagery.`}
+      {kind === 'startemp' && 'A star of the Sun’s size gives out light as the fourth power of its surface temperature (the Stefan-Boltzmann law), all kinds of light counted, not only what the eye sees. Real stars are not all this size: Betelgeuse and Rigel are far bigger, Proxima far smaller.'}
     </p>
   </div>
 </section>
 
 <script>
+  import { loadMap, tilted, fromAbove, type Map } from '../../lib/learn/globe';
   import { daylight, hoursText, fire, colourIndex, sameSize, EARTH_R, R0 } from '../../lib/learn/tryit';
   import { show } from '../../lib/learn/calc';
   import { tint } from '../../lib/sky/star';
+
+  // the Earth map is asked for only when the control is nearly in view
+  const near = (el: Element, then: () => void) => {
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); then(); } }, { rootMargin: '600px' });
+    io.observe(el);
+  };
 
   for (const host of document.querySelectorAll<HTMLElement>('[data-try]')) {
     const kind = host.dataset.try;
@@ -140,25 +162,38 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
     let draw: () => void, back: () => void = () => {};
 
     if (kind === 'tilt') {
-      let lat = 51.5, name = 'London';
+      let lat = 51.5, lon = 0, name = 'London';
+      const globe = host.querySelector<HTMLCanvasElement>('[data-globe]')!;
+      let map: Map | null = null;
+      const turn = () => {
+        if (!map || !globe.clientWidth) return;
+        globe.width = globe.height = Math.round(globe.clientWidth * Math.min(2, devicePixelRatio));
+        tilted(globe, map, Number(slider.value), lat, lon);
+      };
+      near(host, () => loadMap().then((m) => { map = m; turn(); }, () => { globe.parentElement!.hidden = true; }));
+      let queued = 0;
+      addEventListener('resize', turn);
       const now = host.querySelector<SVGPathElement>('[data-now]')!, real = host.querySelector<SVGPathElement>('[data-real]')!;
       // day 0 is 1 January; the March equinox is about day 79
       const year = (tilt: number) => Array.from({ length: 74 }, (_, i) => { const d = Math.min(365, i * 5); return `${i ? 'L' : 'M'}${d} ${(24 - daylight(tilt, lat, ((d - 79) / 365.25) * 360)).toFixed(2)}`; }).join('');
       draw = () => {
         const tilt = Number(slider.value);
         now.setAttribute('d', year(tilt)); real.setAttribute('d', year(23.4));
+        cancelAnimationFrame(queued); queued = requestAnimationFrame(turn);
         value.textContent = `${tilt.toFixed(1)}°`;
         const june = daylight(tilt, lat, 90), dec = daylight(tilt, lat, 270);
         const where = name === 'Equator' ? 'At the equator' : name.startsWith('Arctic') ? 'At 70° north' : `In ${name}`;
         const gap = Math.abs(june - dec);
-        told(`${where}, the day on 21 June lasts ${hoursText(june)} and on 21 December ${hoursText(dec)}. ${gap < 0.1 ? (tilt < 0.05 ? 'With no tilt the days hardly change all year, and there are no seasons.' : 'The days here hardly change all year.') : Math.abs(tilt - 23.4) < 0.05 ? 'This is the Earth as it is.' : tilt > 23.4 ? 'More tilt than now: longer days in one half of the year, shorter in the other.' : 'Less tilt than now: the two halves of the year are more alike.'}`);
+        told(`${where}, the day on 21 June lasts ${hoursText(june)} and on 21 December ${hoursText(dec)}. ${gap < 0.1 ? (tilt < 0.05 ? 'With no tilt every day is about the same length, and there are no seasons.' : 'The days here hardly change all year.') : Math.abs(tilt - 23.4) < 0.05 ? 'This is the Earth as it is.' : tilt > 23.4 ? 'More tilt than now: longer days in one half of the year, shorter in the other.' : 'Less tilt than now: the two halves of the year are more alike.'}`);
       };
-      for (const b of buttons) b.addEventListener('click', () => { lat = Number(b.dataset.lat); name = b.textContent!; press((o) => o === b); draw(); });
-      back = () => { lat = 51.5; name = 'London'; press((o) => o.textContent === 'London'); };
+      for (const b of buttons) b.addEventListener('click', () => { lat = Number(b.dataset.lat); lon = Number(b.dataset.lon); name = b.textContent!; press((o) => o === b); draw(); });
+      back = () => { lat = 51.5; lon = 0; name = 'London'; press((o) => o.textContent === 'London'); };
     } else if (kind === 'cannon') {
       const svg = host.querySelector<SVGSVGElement>('[data-sky]')!, path = host.querySelector<SVGPathElement>('[data-path]')!;
       const ball = host.querySelector<SVGCircleElement>('[data-ball]')!;
       const still = matchMedia('(prefers-reduced-motion: reduce)');
+      const earth = host.querySelector<SVGImageElement>('[data-earth]')!;
+      near(host, () => loadMap().then((m) => earth.setAttribute('href', fromAbove(m)), () => {})); // the plain disc stays if it cannot load
       let frame = 0, timer = 0;
       draw = () => {
         const v = Number(slider.value), shot = fire(v);
@@ -196,21 +231,24 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
       const K_LO = Math.log10(2500), K_HI = Math.log10(16000);
       let exact: number | null = 5772;
       draw = () => {
-        const k = exact ?? Math.round(10 ** Number(slider.value) / 100) * 100;
+        const k = exact ?? Math.round(10 ** -Number(slider.value) / 100) * 100;
         const [r, g, b] = tint(colourIndex(k)), light = sameSize(k);
         disc.style.setProperty('--c', `rgb(${r},${g},${b})`);
+        // the glow grows with the light given out, on the same ten-times steps as the chart
+        const glow = Math.max(0, Math.min(1, (Math.log10(light) + 1.5) / 3.3));
+        disc.style.setProperty('--g', `${(4 + 56 * glow).toFixed(0)}px`);
         dot.style.setProperty('--c', `rgb(${r},${g},${b})`);
         dot.style.left = `${((K_HI - Math.log10(k)) / (K_HI - K_LO)) * 100}%`;
         dot.style.top = `${((2 - Math.log10(light)) / 4) * 100}%`;
         value.textContent = `${k.toLocaleString('en-GB')} K`;
-        const colour = k < 3900 ? 'orange-red' : k < 5300 ? 'orange' : k < 6000 ? 'white, a little yellow' : k < 7500 ? 'yellow-white' : k < 10000 ? 'white' : 'blue-white';
+        const colour = k < 3900 ? 'red' : k < 5200 ? 'orange' : k < 5700 ? 'yellow-white' : k < 10000 ? 'white' : 'blue-white';
         const times = show(light, 2);
         told(Math.abs(k - 5772) < 30 ? 'This is the Sun: 5,772 K, and by definition it gives out one Sun of light.'
           : `At ${k.toLocaleString('en-GB')} K the star looks ${colour}, and at the Sun’s size it would give out ${times} times the Sun’s light.`);
         press((o) => Number(o.dataset.k) === k);
       };
       slider.addEventListener('input', () => { exact = null; });
-      for (const b of buttons) b.addEventListener('click', () => { exact = Number(b.dataset.k); slider.value = String(Math.log10(exact)); draw(); });
+      for (const b of buttons) b.addEventListener('click', () => { exact = Number(b.dataset.k); slider.value = String(-Math.log10(exact)); draw(); });
       back = () => { exact = 5772; };
     }
     slider.addEventListener('input', draw);
@@ -254,8 +292,9 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
   .ti-path { fill: none; stroke: var(--accent); stroke-width: 2px; vector-effect: non-scaling-stroke; }
   .ti-ball { fill: #fff; }
   .ti-star { display: grid; grid-template-columns: minmax(7rem, 1fr) minmax(0, 2.4fr); gap: 1.4rem; align-items: center; margin-bottom: .6rem; }
-  .ti-disc { display: grid; place-items: center; aspect-ratio: 1; background: #05060a; }
-  .ti-disc i { width: 64%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 50% 50%, var(--c, #fff) 62%, color-mix(in srgb, var(--c, #fff) 72%, #000) 100%); box-shadow: 0 0 34px 6px color-mix(in srgb, var(--c, #fff) 40%, transparent); }
+  .ti-disc { display: grid; place-items: center; aspect-ratio: 1; }
+  /* limb darkening: a star is dimmer towards its rim. The glow is set from the light it gives out. */
+  .ti-disc i { width: 56%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 50% 50%, var(--c, #fff) 35%, color-mix(in srgb, var(--c, #fff) 80%, #000) 62%, color-mix(in srgb, var(--c, #fff) 52%, #000) 71%); box-shadow: 0 0 var(--g, 20px) calc(var(--g, 20px) / 4) color-mix(in srgb, var(--c, #fff) 45%, transparent); transition: box-shadow .15s; }
   .ti-dot, .ti-sun { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; }
   .ti-dot { background: var(--c, #fff); box-shadow: 0 0 0 2px var(--accent); }
   .ti-sun { border: 1.5px solid var(--ink-soft); }
@@ -266,10 +305,33 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
   .ti-slide { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; font: 300 1.0625rem/1.5 var(--r-serif); }
   .ti-slide output { font: 400 1rem/1.5 var(--r-mono); color: var(--accent); }
   .ti-slide input { width: 100%; height: 44px; margin: 0; accent-color: #e9c48a; }
-  .ti-say { font: 300 1.1875rem/1.5 var(--r-serif); margin: .8rem 0 0; min-height: 3em; }
+  .ti-side { display: flex; flex-direction: column; }
+  /* the longest sentence sits unseen under the live one, so the box is always tall enough for any of them */
+  .ti-saybox { display: grid; margin-top: .8rem; }
+  .ti-saybox > p { grid-area: 1 / 1; font: 300 1.1875rem/1.5 var(--r-serif); margin: 0; }
+  .ti-saybox > p[aria-hidden] { visibility: hidden; }
+  .works-presets button:hover:not([aria-pressed='true']) { color: var(--ink); border-color: var(--ink-faint); }
+  .ti-both { display: grid; grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); gap: 1.2rem; align-items: center; }
+  .ti-globe canvas { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+  .ti-globe span { display: block; text-align: center; font: 400 .8125rem/1.5 var(--r-mono); color: var(--ink-faint); }
+  .ti-chartside { min-width: 0; }
+  .ti-chartside .ti-key { margin-left: 2.9rem; }
   .ti-reset { margin: .2rem 0 0; }
   .ti-reset button { min-height: 44px; font: 400 .9375rem/1 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); background: none; border: 0; border-bottom: 1px solid var(--rule); padding: .5rem 0; cursor: pointer; }
   .ti-reset button:hover { color: var(--accent); border-color: var(--accent); }
+  @media (max-width: 760px) {
+    /* on a phone the slider and its sentence come straight after the picture, so all three are on the screen together */
+    .ti-slide { order: 1; }
+    .ti-saybox { order: 2; margin: .4rem 0 .9rem; }
+    .ti-side .works-presets { order: 3; }
+    .ti-reset { order: 4; }
+    .ti-both { grid-template-columns: minmax(0, 1fr); gap: .3rem; }
+    .ti-globe { width: min(100%, 13rem); margin: 0 auto; }
+    .ti-year .ti-plot { height: 130px; }
+    .ti-sky svg { height: clamp(260px, 80vw, 340px); }
+    .ti-chart .ti-plot { height: 180px; }
+    .ti-saybox > p { font-size: 1.0625rem; }
+  }
   @media (max-width: 520px) { .ti-star { grid-template-columns: minmax(0, 1fr); } .ti-disc { aspect-ratio: auto; height: 9rem; } .ti-disc i { width: auto; height: 6rem; } }
   @media print { .tryit { display: none; } }
 </style>
