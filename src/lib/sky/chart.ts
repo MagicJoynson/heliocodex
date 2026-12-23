@@ -44,7 +44,7 @@ function tint(bv: number): string {
 }
 
 export const PLANET_NAMES: Record<string, string> = { mercury: 'Mercury', venus: 'Venus', mars: 'Mars', jupiter: 'Jupiter', saturn: 'Saturn', uranus: 'Uranus', neptune: 'Neptune' };
-const PLANET_TINT: Record<string, string> = { mercury: '#cfc8bd', venus: '#fff3d6', mars: '#ff9b6b', jupiter: '#ffe2b8', saturn: '#f1dca0', uranus: '#bfe9ee', neptune: '#9db8ff' };
+const PLANET_TINT: Record<string, string> = { mercury: '#cfc8bd', venus: '#fff3d6', mars: '#ff9b6b', jupiter: '#ffe2b8', saturn: '#f1dca0', uranus: '#bfe9ee', neptune: '#a9d3e8' };
 const BY_EYE = new Set(['mercury', 'venus', 'mars', 'jupiter', 'saturn']);
 
 /** Where each star stands for one moment, as east, north and up. Worked out once and kept while only the view turns. */
