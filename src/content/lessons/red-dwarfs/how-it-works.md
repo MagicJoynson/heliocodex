@@ -16,6 +16,7 @@ sources:
   - { label: "Innes 1915, A faint star of large proper motion (Union Observatory Circular 30)", url: "https://articles.adsabs.harvard.edu/pdf/1915CiUO...30..235I" }
   - { label: "Kervella, Thevenin and Lovis 2017, Proxima's orbit around Alpha Centauri (arXiv)", url: "https://arxiv.org/abs/1611.03495" }
   - { label: "Barnard 1916, A small star with large proper-motion (Astronomical Journal 29, 181)", url: "https://articles.adsabs.harvard.edu/pdf/1916AJ.....29..181B" }
+  - { label: "Gaia archive (DR3): Barnard's Star moves 10.39 arcseconds a year", url: "https://gea.esac.esa.int/archive/" }
   - { label: "RECONS (Georgia State University), The 100 nearest star systems", url: "http://www.recons.org/TOP100.posted.htm" }
   - { label: "Basant et al. 2025, Four sub-Earth planets orbiting Barnard's Star from MAROON-X and ESPRESSO (arXiv)", url: "https://arxiv.org/abs/2503.08095" }
   - { label: "France et al. 2020, The high-energy radiation environment around a 10 Gyr M dwarf (arXiv)", url: "https://arxiv.org/abs/2009.01259" }
