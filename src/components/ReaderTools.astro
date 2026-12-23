@@ -16,7 +16,7 @@ const lesson = lessonOf(path);
     </div>
     <div class="rt-group" aria-label="Share and report">
       <button type="button" class="rt-btn" data-share hidden>{variant === 'top' ? 'Share' : 'Share this page'}</button>
-      <button type="button" class="rt-btn" data-print hidden>{variant === 'top' ? 'Print' : 'Print or save as PDF'}</button>
+      <button type="button" class="rt-btn" data-print hidden>{lesson ? (variant === 'top' ? 'Print this level' : 'Print this level or save as PDF') : (variant === 'top' ? 'Print' : 'Print or save as PDF')}</button>
       <a class="rt-btn" href={mistakeLink(title, url)}>Report a mistake</a>
     </div>
   </div>

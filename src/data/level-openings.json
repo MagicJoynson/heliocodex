@@ -1,10 +1,10 @@
 {
  "atoms-and-the-four-forces/how-it-works": {
-  "src": "/img/learn/sun-sunspots-sdo.jpg",
-  "alt": "The whole Sun as an orange disc with a cluster of dark spots below the middle.",
-  "width": 1024,
-  "height": 990,
-  "caption": "<b>A photograph.</b> The Sun in ordinary light in October 2014, by NASA's Solar Dynamics Observatory, which watches it from space without a break. The dark group below the middle was the largest of that solar cycle, about ten Earths across. Credit: NASA/SDO."
+  "src": "/img/learn/whirlpool-m51-hubble.jpg",
+  "alt": "A spiral galaxy seen face on, with two long arms lined with pink and blue, and a smaller yellow galaxy at the end of one arm.",
+  "width": 1100,
+  "height": 763,
+  "caption": "<b>A photograph.</b> A spiral: the Whirlpool Galaxy, 25 million light years away, by the Hubble Space Telescope in January 2005. It is here for gravity, the weakest of the four forces, which has no limit to its reach and pulls a galaxy together. Credit: NASA, ESA, S. Beckwith (STScI) and the Hubble Heritage Team (STScI/AURA), CC BY 4.0."
  },
  "brown-dwarfs/how-it-works": {
   "src": "/img/learn/gliese-229b-discovery.jpg",
@@ -18,7 +18,7 @@
   "alt": "A glowing cloud with a bright cone-shaped clump on its right side, on black.",
   "width": 900,
   "height": 728,
-  "caption": "<b>A real picture, in X-rays.</b> Gas at millions of degrees between the galaxies of a far-off cluster, seen by NASA's Chandra X-ray Observatory. In ordinary light this gas does not show at all. The colour was chosen. Credit: NASA/CXC/CfA/M. Markevitch et al."
+  "caption": "<b>A real picture, in X-rays.</b> Gas at millions of degrees between the galaxies of a far-off cluster, seen by NASA's Chandra X-ray Observatory. In ordinary light this gas does not show at all. The colour was chosen. This is the Bullet Cluster, two clusters that have passed through each other. Most of their mass is not where this gas is, which is some of the plainest evidence for dark matter. Credit: NASA/CXC/CfA/M. Markevitch et al."
  },
  "do-black-holes-last-for-ever/how-it-works": {
   "src": "/img/learn/m87-black-hole-eht.jpg",
@@ -53,7 +53,7 @@
   "alt": "A glowing cloud with a bright cone-shaped clump on its right side, on black.",
   "width": 900,
   "height": 728,
-  "caption": "<b>A real picture, in X-rays.</b> Gas at millions of degrees between the galaxies of a far-off cluster, seen by NASA's Chandra X-ray Observatory. In ordinary light this gas does not show at all. The colour was chosen. Credit: NASA/CXC/CfA/M. Markevitch et al."
+  "caption": "<b>A real picture, in X-rays.</b> Gas at millions of degrees between the galaxies of a far-off cluster, seen by NASA's Chandra X-ray Observatory. In ordinary light this gas does not show at all. The colour was chosen. This is the Bullet Cluster, two clusters that have passed through each other. Credit: NASA/CXC/CfA/M. Markevitch et al."
  },
  "giants-and-supergiants/how-it-works": {
   "src": "/img/learn/betelgeuse-dimming-vlt.jpg",
@@ -123,7 +123,7 @@
   "alt": "Two tangled galaxies, with dark dust lanes, pink glowing clouds and bright blue clumps of stars",
   "width": 1280,
   "height": 1271,
-  "caption": "<b>A photograph.</b> The Antennae, two galaxies about 65 million light years away that are part way through joining, by the Hubble Space Telescope. The pink clouds are glowing gas and the blue clumps are huge numbers of newly made stars. Credit: ESA/Hubble and NASA, CC BY 4.0."
+  "caption": "<b>A photograph.</b> The Antennae, two galaxies about 65 million light years away that are part way through joining, by the Hubble Space Telescope. The pink clouds are glowing gas and the blue clumps are huge numbers of newly made stars. It is here as two galaxies joining, which in about half the runs of a 2025 study is how things end for ours and Andromeda. Credit: ESA/Hubble and NASA, CC BY 4.0."
  },
  "how-planets-are-found/how-it-works": {
   "src": "/img/learn/beta-pictoris-b-vlt.jpg",
@@ -137,7 +137,7 @@
   "alt": "Dozens of stacked strips of colour running from red at the top through yellow and green to blue and violet at the bottom, all crossed by short dark marks.",
   "width": 1100,
   "height": 734,
-  "caption": "<b>A real measurement, shown as a picture.</b> The light of the Sun, spread out so far that it has been cut into strips and stacked like lines of writing, red at the top and violet at the bottom. Every dark mark is a line. Measured at Kitt Peak in Arizona. Credit: N. A. Sharp/KPNO/NOIRLab/NSO/NSF/AURA, CC BY 4.0."
+  "caption": "<b>A real measurement, shown as a picture.</b> The light of the Sun, spread out so far that it has been cut into strips and stacked like lines of writing, red at the top and violet at the bottom. Every dark mark is a line. Measured at Kitt Peak in Arizona. It is here because a star’s wobble, the first thing worked through here, is read from the shifting of dark lines like these. Credit: N. A. Sharp/KPNO/NOIRLab/NSO/NSF/AURA, CC BY 4.0."
  },
  "how-stars-live-and-die/how-it-works": {
   "src": "/img/learn/pillars-of-creation-webb.jpg",
@@ -151,7 +151,7 @@
   "alt": "A blurred orange disc with lighter and darker patches, on black.",
   "width": 1100,
   "height": 1100,
-  "caption": "<b>A real picture, built up from four telescopes working as one.</b> The face of the red supergiant Antares, 550 light years away, made at the European Southern Observatory in 2017. Credit: ESO/K. Ohnaka, CC BY 4.0."
+  "caption": "<b>A real picture, built up from four telescopes working as one.</b> The face of the red supergiant Antares, 550 light years away, made at the European Southern Observatory in 2017. It is here as a heavy star: this level works out how the mass of a star sets how long it can shine. Credit: ESO/K. Ohnaka, CC BY 4.0."
  },
  "how-we-know-there-was-a-big-bang/how-it-works": {
   "src": "/img/learn/cmb-wmap-9-year.jpg",
@@ -165,14 +165,14 @@
   "alt": "The red-orange globe of Mars with a long dark canyon across its middle.",
   "width": 1100,
   "height": 1100,
-  "caption": "<b>A photograph, stitched together from many.</b> Mars, pieced together from about 1,000 pictures by NASA's Viking 1 orbiter. Solid ground, all the way round. The long scar is the canyon Valles Marineris. Credit: NASA/JPL/USGS."
+  "caption": "<b>A photograph, stitched together from many.</b> Mars, pieced together from about 1,000 pictures by NASA's Viking 1 orbiter. Solid ground, all the way round. The long scar is the canyon Valles Marineris. It is here because Mars is the only other planet measured with a seismometer so far, and it has lost much of its air. Credit: NASA/JPL/USGS."
  },
  "listening-for-someone-else/how-it-works": {
   "src": "/img/learn/m13-hubble.jpg",
   "alt": "A dense ball of thousands of stars, mostly white and yellow with some red and blue, thickest in the middle.",
   "width": 1100,
   "height": 1100,
-  "caption": "<b>A photograph.</b> The middle of the globular cluster M13, by the Hubble Space Telescope. It holds hundreds of thousands of stars and lies about 25,000 light years away in the constellation Hercules. Credit: NASA, ESA and the Hubble Heritage Team (STScI/AURA), CC BY 4.0."
+  "caption": "<b>A photograph.</b> The middle of the globular cluster M13, by the Hubble Space Telescope. It holds hundreds of thousands of stars and lies about 25,000 light years away in the constellation Hercules. It is here because the message sent from Arecibo in 1974 was aimed at it. Credit: NASA, ESA and the Hubble Heritage Team (STScI/AURA), CC BY 4.0."
  },
  "living-in-space/how-it-works": {
   "src": "/img/learn/mccandless-untethered-1984.jpg",
@@ -193,7 +193,7 @@
   "alt": "The whole face of the Moon in grey, with large dark smooth patches across the upper half and bright, heavily cratered ground in the lower half.",
   "width": 1100,
   "height": 1100,
-  "caption": "<b>A photograph.</b> The side of the Moon we always see, pieced together from about 1,300 pictures taken by NASA's Lunar Reconnaissance Orbiter in December 2010. The dark plains are the seas. Credit: NASA/GSFC/Arizona State University."
+  "caption": "<b>A photograph.</b> The side of the Moon we always see, pieced together from about 1,300 pictures taken by NASA's Lunar Reconnaissance Orbiter in December 2010. The dark plains are the seas. It is here because a full Moon washes out faint things, so its phase matters when you plan a night. Credit: NASA/GSFC/Arizona State University."
  },
  "magnetars-and-gamma-ray-bursts/how-it-works": {
   "src": "/img/learn/grb-221009a-swift-rings.jpg",
@@ -207,7 +207,7 @@
   "alt": "A small bright ring like a string of pearls, with two fainter, larger loops round it, among scattered stars.",
   "width": 1100,
   "height": 1100,
-  "caption": "<b>A photograph.</b> What is left of Supernova 1987A, by the Hubble Space Telescope. The bright ring is about one light year across. It is gas the star threw off at least 20,000 years before it exploded, now lit up by the blast. Credit: ESA/Hubble and NASA, CC BY 4.0."
+  "caption": "<b>A photograph.</b> What is left of Supernova 1987A, by the Hubble Space Telescope. The bright ring is about one light year across. It is gas the star threw off at least 20,000 years before it exploded, now lit up by the blast. It is here because detectors caught neutrinos from this star when it blew up in 1987. Credit: ESA/Hubble and NASA, CC BY 4.0."
  },
  "neutron-stars-and-pulsars/how-it-works": {
   "src": "/img/learn/crab-nebula-hubble.jpg",
@@ -235,7 +235,7 @@
   "alt": "A crowd of yellow galaxies with thin blue arcs of light curving among them",
   "width": 1100,
   "height": 1225,
-  "caption": "<b>A photograph.</b> The galaxy cluster Abell 370, by the Hubble Space Telescope. The thin arcs are galaxies far behind the cluster, and their light has been bent on the way by the cluster's gravity. The bending is far stronger than the galaxies you can see could manage, which is one sign of dark matter. Credit: NASA, ESA/Hubble, HST Frontier Fields, CC BY 4.0."
+  "caption": "<b>A photograph.</b> The galaxy cluster Abell 370, by the Hubble Space Telescope. The thin arcs are galaxies far behind the cluster, and their light has been bent on the way by the cluster's gravity. The bending is far stronger than the galaxies you can see could manage, which is one sign of dark matter. It is here for the far galaxies in it, whose redshift this level explains. Credit: NASA, ESA/Hubble, HST Frontier Fields, CC BY 4.0."
  },
  "robot-explorers/how-it-works": {
   "src": "/img/learn/perseverance-landing-descent-stage.jpg",
@@ -298,7 +298,7 @@
   "alt": "Dozens of glowing galaxies, large and small, scattered across a dark sky",
   "width": 1100,
   "height": 781,
-  "caption": "<b>A photograph.</b> Part of the Coma Cluster, which holds more than a thousand galaxies, by the Hubble Space Telescope. Nearly every smudge here is a galaxy. Credit: NASA, ESA and the Hubble Heritage Team (STScI/AURA), with thanks to D. Carter and the Coma HST ACS Treasury Team, CC BY 4.0."
+  "caption": "<b>A photograph.</b> Part of the Coma Cluster, which holds more than a thousand galaxies, by the Hubble Space Telescope. Nearly every smudge here is a galaxy. It is here because this level starts from galaxies and their distances. Credit: NASA, ESA and the Hubble Heritage Team (STScI/AURA), with thanks to D. Carter and the Coma HST ACS Treasury Team, CC BY 4.0."
  },
  "the-first-journeys/how-it-works": {
   "src": "/img/learn/sputnik-1-replica.jpg",
@@ -312,14 +312,14 @@
   "alt": "The whole Earth, blue and white, with Africa at the top and the white of Antarctica fully lit at the bottom.",
   "width": 1100,
   "height": 1100,
-  "caption": "<b>A photograph.</b> The whole Earth, taken by the crew of Apollo 17 on 7 December 1972. It is December, so the south is leaning towards the Sun and all of Antarctica is in daylight. Credit: NASA."
+  "caption": "<b>A photograph.</b> The whole Earth, taken by the crew of Apollo 17 on 7 December 1972. It is December, so the south is leaning towards the Sun and all of Antarctica is in daylight. It is here as the one world in the zone that is known to have life. Credit: NASA."
  },
  "the-habitable-zone/the-physics": {
   "src": "/img/learn/mars-viking-global.jpg",
   "alt": "The red-orange globe of Mars with a long dark canyon across its middle.",
   "width": 1100,
   "height": 1100,
-  "caption": "<b>A photograph, stitched together from many.</b> Mars, pieced together from about 1,000 pictures by NASA's Viking 1 orbiter. Solid ground, all the way round. The long scar is the canyon Valles Marineris. Credit: NASA/JPL/USGS."
+  "caption": "<b>A photograph, stitched together from many.</b> Mars, pieced together from about 1,000 pictures by NASA's Viking 1 orbiter. Solid ground, all the way round. The long scar is the canyon Valles Marineris. It is here as one of the real planets this level works the sums for: its very thin air warms it by only a few degrees. Credit: NASA/JPL/USGS."
  },
  "the-history-of-the-universe/how-it-works": {
   "src": "/img/learn/cmb-wmap-9-year.jpg",
@@ -347,7 +347,7 @@
   "alt": "A black sky crowded with small galaxies of many shapes and colours",
   "width": 1100,
   "height": 1100,
-  "caption": "<b>A photograph.</b> The Hubble Ultra Deep Field. Nearly everything here is a galaxy, and nearly every one is moving away from us. The smallest, reddest smudges are the furthest. Credit: NASA, ESA, S. Beckwith (STScI) and the HUDF Team, CC BY 4.0."
+  "caption": "<b>A photograph.</b> The Hubble Ultra Deep Field. Nearly everything here is a galaxy, and nearly every one is moving away from us. The smallest, reddest smudges are the furthest. It is here for redshift: the stretching of space that reddens far galaxies has also cooled the oldest light. Credit: NASA, ESA, S. Beckwith (STScI) and the HUDF Team, CC BY 4.0."
  },
  "the-stuff-between-the-stars/how-it-works": {
   "src": "/img/learn/barnard-68-infrared-eso.jpg",
@@ -375,7 +375,7 @@
   "alt": "A crowded field of blue and red stars with a reddish glow among them",
   "width": 1100,
   "height": 1100,
-  "caption": "<b>A photograph in infrared light, shown in colours the eye can see.</b> The stars at the very centre of the Milky Way, from the Very Large Telescope in Chile. The picture is about three light years across (worked out here from its width on the sky). Credit: ESO/S. Gillessen et al., CC BY 4.0."
+  "caption": "<b>A photograph in infrared light, shown in colours the eye can see.</b> The stars at the very centre of the Milky Way, from the Very Large Telescope in Chile. The picture is about three light years across (worked out here from its width on the sky). It is here because the black hole hidden among these stars is weighed from the paths of stars round it, one of which, S2, this level works through. Credit: ESO/S. Gillessen et al., CC BY 4.0."
  },
  "what-a-star-is/how-it-works": {
   "src": "/img/learn/antares-surface-vlti.jpg",
@@ -389,7 +389,7 @@
   "alt": "A grey moon with a reddish cap at its north pole",
   "width": 1100,
   "height": 1100,
-  "caption": "<b>A photograph.</b> Charon, the largest of Pluto’s five moons and about half as wide as Pluto itself, by NASA’s New Horizons spacecraft, with its colours strengthened. Credit: NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute."
+  "caption": "<b>A photograph.</b> Charon, the largest of Pluto’s five moons and about half as wide as Pluto itself, by NASA’s New Horizons spacecraft, with its colours strengthened. It is here because Pluto, which it circles, is the world the argument is about. Credit: NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute."
  },
  "what-gravity-is/the-physics": {
   "src": "/img/learn/iss-over-earth.jpg",
@@ -403,7 +403,7 @@
   "alt": "A chimney on the sea floor pouring out a dark plume, lit in blue",
   "width": 900,
   "height": 1326,
-  "caption": "<b>A photograph.</b> A \"black smoker\", a vent on the floor of the Atlantic Ocean pouring out hot water dark with minerals, lit by the lamps of a submersible. Credit: P. Rona, OAR/National Undersea Research Program, NOAA."
+  "caption": "<b>A photograph.</b> A \"black smoker\", a vent on the floor of the Atlantic Ocean pouring out hot water dark with minerals, lit by the lamps of a submersible. It is here as life’s other source of energy: chemicals from below, with no sunlight. Credit: P. Rona, OAR/National Undersea Research Program, NOAA."
  },
  "what-the-sun-is/how-it-works": {
   "src": "/img/learn/sun-filament-sdo.jpg",
