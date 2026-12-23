@@ -46,6 +46,12 @@ export interface Cruise {
   secs: number;
   /** how fast it may swing round the target on the way, degrees a second; left out, 4.4. More for a world whose known face is wanted */
   swing?: number;
+  /** how far out to swing round to the arrival side when it is too far round to get there on the way in, metres */
+  swingAt?: number;
+  /** the planet the place goes round, so that the way there never passes through it */
+  host?: Focus;
+  /** the planet of the moon being left, if it is one: the way out goes round it too */
+  leaving?: Focus;
   /** a trip that only pulls back, out past everything near: see `Back` */
   back?: boolean;
 }
@@ -58,6 +64,28 @@ export interface Cruise {
  */
 interface Back { gap: number; end: V3; first: number; turn: number; from: { az: number; el: number }; to: { az: number; el: number } }
 const BACK_GAP = 3.9e14; // metres, about 2,600 au: far past the planets, where the Sun is a star among the others, and still far short of the next one
+
+/**
+ * A journey to something far off is one movement. The distance gone is measured by powers of ten at both ends, so what you
+ * leave shrinks away as steadily as what you are coming to grows, and one rate drives the whole of it: it builds, holds,
+ * and dies away over the last few seconds. So the speed rises once and falls once.
+ *
+ * It begins while the view is still turning to face the way. When the side wanted is on the far side of where you are coming
+ * from (Mercury from Jupiter shows you its night side), the view also goes round the place on the way.
+ */
+interface Run {
+  /** when it sets off, seconds into the trip; then how long it takes to build, to hold and to die away; and the rate held, powers of e a second */
+  t0: number; up: number; hold: number; down: number; k: number;
+  /** how far off the place is as the trip sets out, and the scale of the first moves away, metres */
+  far: number; h: number;
+  way: (k: number) => V3; turnFrom: number; turnTo: number;
+  /** what is left over from facing the place exactly */
+  off: V3;
+  /** a push to one side, so that the way out never goes through the world you are leaving */
+  bows: { n: V3; by: number; at: number }[];
+  /** the worlds the way must go round: the one left, and the planet of a moon */
+  solid: { centre: () => V3; radius: number }[];
+}
 
 const UP: V3 = [0, 1, 0];
 /**
@@ -84,7 +112,6 @@ export function createFlight(canvas: HTMLElement) {
   let loVel = 0;
   let loCap = Infinity; // after leaving free flight below the orbit limit, the limit rises into place instead of jumping
   let stopRamp = 0; // seconds of gentle braking left after Stop or Esc
-  const ROUTE_N = 400; let routeLen: Float64Array | null = null; let routeFor: unknown = null; // the length of the trip in hand, step by step
   let cruiseVel: V3 = [0, 0, 0]; // how the camera was moving on a trip, so Stop can slow it down instead of freezing it
   let mode: 'idle' | 'orbit' | 'cruise' | 'free' = 'idle';
   let drift = 0, driftPhase = 0;
@@ -120,7 +147,7 @@ export function createFlight(canvas: HTMLElement) {
 
   // ---- cruise state
   // a trip first turns on the spot to face where it is going (turn seconds, 0 if already facing it), then travels (secs)
-  let cr: null | { back: Back | null; straight: boolean; from: Focus; to: Focus; c0: V3; d0: number; d1: number; dir0: V3; dir1: V3; way: (k: number) => V3; hump: number; secs: number; turn: number; total: number; p0: V3; q0: THREE.Quaternion | null; q1: THREE.Quaternion | null; t: number } = null;
+  let cr: null | { run?: Run; back: Back | null; straight: boolean; from: Focus; to: Focus; c0: V3; d0: number; d1: number; dir0: V3; dir1: V3; way: (k: number) => V3; hump: number; secs: number; turn: number; total: number; p0: V3; q0: THREE.Quaternion | null; q1: THREE.Quaternion | null; t: number } = null;
 
   let nearNow: { centre: V3; radius: number } | null = null; // the nearest body, as of the last frame
 
@@ -271,6 +298,15 @@ export function createFlight(canvas: HTMLElement) {
   function rotate(axis: V3, ang: number) {
     q.premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(...axis), ang));
   }
+  /** the view looking along `d`, horizon level */
+  const levelAlong = (d: V3) => new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(new THREE.Vector3(0, 0, 0), new THREE.Vector3(...d), new THREE.Vector3(...UP)));
+  /** how long it takes to go round a world by `way`, seconds, for the view never to turn faster than is comfortable */
+  function spinFor(way: (k: number) => V3): number {
+    let all = 0, most = 0, was = levelAlong(scale(way(0), -1));
+    for (let i = 1; i <= 32; i++) { const now = levelAlong(scale(way(i / 32), -1)), a = was.angleTo(now); all += a; most = Math.max(most, a); was = now; }
+    // eased in and out, the quickest moment is one and a half times the average
+    return THREE.MathUtils.radToDeg(Math.max(all / 45, (1.5 * 32 * most) / 70));
+  }
   /** keep a direction off the poles, so "up" always means something */
   function clampEl(d: V3): V3 {
     const el = Math.asin(clamp(d[1], -1, 1));
@@ -335,11 +371,11 @@ export function createFlight(canvas: HTMLElement) {
 
   /** where the camera is during a cruise */
   function cruiseAt(u: number): { c: V3; d: number; dir: V3 } {
-    const c = cr!;
+    const c = cr!, d1 = c.d1;
     const pan = smooth(0.12, 0.88, u);
     // distance: logarithmic from the start to the end, plus a rise in the middle wide enough to see both ends
     const e = ease(u);
-    const ld = Math.log(c.d0) * (1 - e) + Math.log(c.d1) * e + c.hump * Math.sin(Math.PI * u);
+    const ld = Math.log(c.d0) * (1 - e) + Math.log(d1) * e + c.hump * Math.sin(Math.PI * u);
     // the slide across is even in space but the closing in is even in scale, so on a trip that ends close to a world the view used
     // to finish zooming while the world was still millions of kilometres off to one side, and then it swept in as a dot and filled
     // the screen in the last half second. The point looked at is now never further from the destination than a share of the
@@ -349,13 +385,41 @@ export function createFlight(canvas: HTMLElement) {
     let keep = 1 - pan;
     // only on the way in, and only when the trip ends closer to its destination than the slide is long: leaving, and trips
     // that end far out (to the galaxy view, say), are as they were
-    if (span > 0 && u > 0.35 && c.d1 < span) { const lim = 0.3 * Math.exp(ld) / span / smooth(0.35, 0.65, u); keep = Math.pow(Math.pow(keep, -4) + Math.pow(lim, -4), -0.25); }
+    if (span > 0 && u > 0.35 && d1 < span) { const lim = 0.3 * Math.exp(ld) / span / smooth(0.35, 0.65, u); keep = Math.pow(Math.pow(keep, -4) + Math.pow(lim, -4), -0.25); }
     // a trip that only pulls back: the point looked at slides out in step with the distance, so the way there is as good as a straight line.
     // With the even slide the camera went right out to that point first and then backed off again, more than twice as far as it had to go
-    if (c.straight && c.hump === 0 && c.d1 > c.d0 * 4) keep = 1 - (Math.exp(ld) - c.d0) / (c.d1 - c.d0);
+    if (c.straight && c.hump === 0 && d1 > c.d0 * 4) keep = 1 - (Math.exp(ld) - c.d0) / (d1 - c.d0);
     const ctr = add(scale(c.c0, keep), scale(to, 1 - keep));
     const dd = c.way(smooth(0.2, 0.8, u));
     return { c: ctr, d: Math.exp(ld), dir: dd };
+  }
+
+  /** how far a journey has come by `t` seconds, in powers of e */
+  function runBy(r: Run, t: number) {
+    const s = Math.max(0, t - r.t0);
+    if (s < r.up) { const x = s / r.up; return r.k * r.up * (x * x * x - (x * x * x * x) / 2); }
+    if (s < r.up + r.hold) return r.k * (r.up / 2 + s - r.up);
+    const y = 1 - Math.min(1, (s - r.up - r.hold) / r.down);
+    return r.k * (r.up / 2 + r.hold + r.down * (1 - y * y * y - (1 - y * y * y * y) / 2));
+  }
+
+  /** where the camera is on a journey, `t` seconds into the trip */
+  function runAt(t: number): { p: V3; dir: V3 } {
+    const c = cr!, r = c.run!, to = c.to.centre();
+    const E = (r.h / r.far) * Math.exp(runBy(r, t));
+    const gone = Math.min(r.far - c.d1, Math.max(0, (E * r.far - r.h) / (1 + E)));
+    const done = t >= c.total;
+    const dir = r.way(done ? 1 : smooth(r.turnFrom, r.turnTo, t));
+    let p = add(to, scale(dir, done ? c.d1 : r.far - gone));
+    p = add(p, scale(r.off, 1 - smooth(0, 0.3 * r.far, gone)));
+    // each push is greatest beside its own world, and gone before the arrival
+    if (!done) for (const b of r.bows) p = add(p, scale(b.n, ((b.by * 2 * gone * b.at) / (gone * gone + b.at * b.at)) * (1 - smooth(b.at, Math.max(0.3 * r.far, b.at + 0.9 * (r.far - b.at)), gone))));
+    // and round anything solid in the way: the push grows only very near the surface, and smoothly
+    if (!done) for (const w of r.solid) {
+      const v = sub(p, w.centre()), d = len(v), keep = w.radius * 1.08;
+      if (d > 0 && d < keep * 2) p = add(w.centre(), scale(v, Math.pow(1 + Math.pow(keep / d, 16), 1 / 16)));
+    }
+    return { p, dir };
   }
 
   /** where the camera is and which way it looks on a trip that pulls back, `t` seconds in */
@@ -395,6 +459,14 @@ export function createFlight(canvas: HTMLElement) {
         pos[0] = at.p[0]; pos[1] = at.p[1]; pos[2] = at.p[2];
         lookAlong(at.look, UP);
         if (cr.t >= cr.total) { focus = cr.to; dir = cr.dir1; dist = distGoal = cr.d1; cr = null; mode = 'orbit'; }
+      } else if (cr.run) {
+        const at = runAt(cr.t);
+        if (wall > 1e-4) cruiseVel = [(at.p[0] - pos[0]) / wall, (at.p[1] - pos[1]) / wall, (at.p[2] - pos[2]) / wall];
+        pos[0] = at.p[0]; pos[1] = at.p[1]; pos[2] = at.p[2];
+        lookAlong(scale(at.dir, -1), UP);
+        // the view comes round to face the way while the journey is already under way
+        if (cr.t < cr.turn && cr.q0) { const x = cr.t / cr.turn; q.slerpQuaternions(cr.q0, q.clone(), x * x * (3 - 2 * x)); }
+        if (cr.t >= cr.total) { focus = cr.to; dir = at.dir; dist = distGoal = cr.d1; cr = null; mode = 'orbit'; }
       } else if (cr.t < cr.turn && cr.q0 && cr.q1) {
         // turning on the spot, slowly in and out, before going anywhere
         pos[0] = cr.p0[0]; pos[1] = cr.p0[1]; pos[2] = cr.p0[2];
@@ -402,7 +474,7 @@ export function createFlight(canvas: HTMLElement) {
         { const x = Math.min(1, cr.t / cr.turn); q.copy(cr.q0).slerp(cr.q1, x * x * (3 - 2 * x)); }
       } else {
         const u = cr.secs > 0 ? (cr.t - cr.turn) / cr.secs : 1;
-        const at = cruiseAt(Math.min(1, Math.max(0, u)));
+        const at = cruiseAt(u < 1 ? Math.max(0, u) : 1);
         const p = add(at.c, scale(at.dir, at.d));
         if (wall > 1e-4) cruiseVel = [(p[0] - pos[0]) / wall, (p[1] - pos[1]) / wall, (p[2] - pos[2]) / wall];
         pos[0] = p[0]; pos[1] = p[1]; pos[2] = p[2];
@@ -671,23 +743,15 @@ export function createFlight(canvas: HTMLElement) {
       else { const target = q.clone(); q.copy(blendFrom).slerp(target, smooth(0, 1, blendT)); }
     }
 
-    return { alt, mode, coasting, speed: mode === 'cruise' ? len(cruiseVel) : len(vel), arriving: cr ? cr.t / Math.max(cr.total, 1e-6) : 1, secsLeft: cr ? Math.max(0, cr.total - cr.t) : 0, /** on a trip, still turning on the spot to face the way: not yet moving */ turning: !!cr && cr.t < cr.turn,
+    return { alt, mode, coasting, speed: mode === 'cruise' ? len(cruiseVel) : len(vel),
+      /** metres a second along the way ahead: on a trip, towards where it is going (below zero while pulling back); swinging round counts for nothing */
+      closing: mode === 'cruise' && cr ? dot(cruiseVel, norm(sub(cr.to.centre(), pos))) : mode === 'free' ? dot(vel, fwd()) : 0, arriving: cr ? cr.t / Math.max(cr.total, 1e-6) : 1, secsLeft: cr ? Math.max(0, cr.total - cr.t) : 0, /** on a trip, still turning on the spot to face the way: not yet moving */ turning: !!cr && cr.t < (cr.run ? cr.run.t0 : cr.turn),
       /** on a trip: metres still to go to the point where it ends, metres come from where it began, and how far from the Sun (the origin) it ends */
       ...(cr ? (() => {
-        // how far is left ALONG THE ROUTE, not in a straight line: a long trip pulls back and swings round before it closes in,
-        // so the straight-line distance to the end grows for a while, and a number that goes up reads as going the wrong way
+        // how far is left, in a straight line: to the place itself on the way in; on the way out, to where the trip ends
         const c = cr; const e = add(c.to.centre(), scale(c.dir1, c.d1));
-        const u0 = c.secs > 0 ? Math.min(1, Math.max(0, (c.t - c.turn) / c.secs)) : 1;
-        // measured once, on a fixed set of steps, so the figure can only fall as the trip goes on (measuring afresh from where
-        // you are each frame gave a slightly different length every time, and the number crept up and down)
-        if (!routeLen || routeFor !== c) {
-          routeFor = c; routeLen = new Float64Array(ROUTE_N + 1);
-          const on = (u: number): V3 => { if (c.back) return backAt(u * c.total).p; const at = cruiseAt(u); return add(at.c, scale(at.dir, at.d)); };
-          let a = on(0);
-          for (let i = 1; i <= ROUTE_N; i++) { const b = on(i / ROUTE_N); routeLen[i] = routeLen[i - 1] + len(sub(b, a)); a = b; }
-        }
-        const f = u0 * ROUTE_N, i0 = Math.min(ROUTE_N - 1, Math.floor(f));
-        const left = routeLen[ROUTE_N] - (routeLen[i0] + (routeLen[i0 + 1] - routeLen[i0]) * (f - i0));
+        const near = len(sub(c.c0, c.to.centre())) > c.d1 && !c.back;
+        const left = near ? Math.max(0, len(sub(pos, c.to.centre())) - c.d1) : len(sub(pos, e));
         return { toGo: left, gone: len(sub(pos, c.p0)), endFromSun: len(e) };
       })() : {}) };
   }
@@ -772,7 +836,7 @@ export function createFlight(canvas: HTMLElement) {
         const a = level(scale(dir0, -1)), b = level(scale(dir1, -1));
         b.az = a.az + Math.atan2(Math.sin(b.az - a.az), Math.cos(b.az - a.az)); // the short way round
         const wide = Math.acos(clamp(dot(dir0, dir1), -1, 1));
-        const first = 2.2, turnFor = clamp(wide / THREE.MathUtils.degToRad(40), 0.6, 4), last = 4.8;
+        const first = 2.2, turnFor = clamp(wide / THREE.MathUtils.degToRad(40), 1.3, 4), last = 4.8;
         const end = add(c.to.centre(), scale(dir1, d1));
         cr = { back: { gap: BACK_GAP, end, first, turn: turnFor, from: a, to: b }, straight: true, from, to: c.to, c0, d0, d1, dir0, dir1, way: () => dir1, hump: 0, secs: first + turnFor + last, turn: 0, total: first + turnFor + last, p0: [pos[0], pos[1], pos[2]], q0: null, q1: null, t: 0 };
         mode = 'cruise';
@@ -782,23 +846,72 @@ export function createFlight(canvas: HTMLElement) {
       let turn = 0, q0: THREE.Quaternion | null = null, q1: THREE.Quaternion | null = null;
       let cs = c0, ds = dir0;
       const toT = sub(c.to.centre(), pos);
+      // a journey to something far off is one movement (see Run), and is aimed exactly
+      const journey = c.secs < 0 && !reduced && !c.back && len(toT) > d1 * 1.3;
+      // how far out a journey has finished coming round to the arrival side
+      const mid = Math.min(Math.max(d1 * 4, c.swingAt ?? d1 * 40), len(toT) / 2);
       if (c.secs !== 0 && !reduced && len(toT) > 1) {
         const vT = norm(toT);
         const ang = Math.acos(clamp(dot(fwd(), vT), -1, 1));
-        if (ang > THREE.MathUtils.degToRad(12)) {
-          turn = clamp(ang / THREE.MathUtils.degToRad(40), 0.6, 4); // about 40 degrees a second on average, 60 at the peak
+        if (ang > THREE.MathUtils.degToRad(journey ? 0.6 : 12)) {
+          turn = clamp(ang / THREE.MathUtils.degToRad(len(toT) < 2e9 ? 50 : 45), ang > THREE.MathUtils.degToRad(12) ? 1 : 0.7, 3.5); // a second at least: a quicker turn starts and stops with a jolt // about 40 degrees a second on average, 60 at the peak
           q0 = q.clone();
           // the trip itself then runs from straight ahead, so the way in is a straight line to the target
           // (kept off the poles, so "up" still means something when the trip ends)
           ds = clampEl(scale(vT, -1));
           cs = sub(pos, scale(ds, d0));
-          const m = new THREE.Matrix4().lookAt(new THREE.Vector3(0, 0, 0), new THREE.Vector3(...scale(ds, -1)), new THREE.Vector3(...UP));
-          q1 = new THREE.Quaternion().setFromRotationMatrix(m);
+          q1 = levelAlong(scale(ds, -1));
+          // the whole of the rotation, roll and all, is what has to be taken gently
+          if (journey) { const a = THREE.MathUtils.radToDeg(q0.angleTo(q1)); turn = clamp(a / 48, a > 12 ? 1.1 : 0.7, 3.8); }
         }
       }
       // while travelling, swing toward the wanted side of the target no faster than about 4.4 degrees a second (the rest is left as it is on arrival)
       let dirEnd = c.endDir ? dir1 : ds;
-      if (turn > 0 && c.endDir) {
+      // a journey to something far off (see Run)
+      let run: Run | undefined;
+      if (journey) {
+        // where the run is measured from: the way we are now facing
+        if (turn === 0) ds = clampEl(norm(scale(toT, -1)));
+        const asked = c.endDir ? wayRound(ds, dir1) : null;
+        const inStride = THREE.MathUtils.degToRad(c.swing ?? 4.4) * clamp(secs, 2.4, Math.max(5, 10.2 - turn));
+        const round = !!asked && asked.long - inStride > THREE.MathUtils.degToRad(25);
+        dirEnd = !asked ? ds : round || asked.long <= inStride ? dir1 : asked.at(inStride / asked.long);
+        const way = wayRound(ds, dirEnd);
+        const far = len(toT), h = Math.min(d0, far / 4);
+        const all = Math.log((far - d1 + h) / d1) - Math.log(h / far);
+        // the time to come round at a comfortable rate
+        const spin = way.long > 0.01 ? clamp(spinFor(way.at), 1.4, 5) : 0; // never so quick that it starts and stops with a jolt
+        const up = 1.5, down = 3.6, t0 = 0.2 * turn;
+        // it goes round only once it is facing the way, so the view is never doing both
+        const hold = Math.max(0, all / 3.6 - up / 2 - down / 2, round ? Math.max(0.6 * spin, turn + spin + 0.5 - t0 - up - down) : 0);
+        const k = all / (up / 2 + hold + down / 2);
+        // out along a straight line, unless that goes through the world being left
+        const bows: Run['bows'] = [];
+        const near = nearNow;
+        const planets = [c.host, c.leaving].filter((w): w is Focus => !!w && w.radius > 0 && w.radius !== near?.radius);
+        for (const w of [...(near ? [near] : []), ...planets.map((x) => ({ centre: x.centre(), radius: x.radius }))]) {
+          const vT = scale(toT, 1 / far), rel = sub(w.centre, pos), at = dot(rel, vT), side = sub(scale(vT, at), rel), miss = len(side);
+          if (at > 0 && at < far && miss < w.radius * 1.15) {
+            const n = miss > w.radius * 1e-3 ? scale(side, 1 / miss) : norm(cross(vT, UP));
+            bows.push({ n, by: w.radius * 1.35 - miss, at: Math.max(at, w.radius * 0.3) });
+          }
+        }
+        run = { t0, up, hold, down, k, far, h, way: way.at, turnFrom: 0, turnTo: 0, off: sub(sub(pos, scale(ds, far)), c.to.centre()), bows,
+          solid: [...(near && near.radius > 0 ? [{ centre: () => near.centre, radius: near.radius }] : []), ...planets] };
+        const end = t0 + up + hold + down;
+        // the view goes round the place between setting off and the place beginning to show
+        const when = (dist: number) => {
+          const gone = far - dist, at = Math.log((gone + h) / (far - gone)) - Math.log(h / far);
+          let a = t0, b = end;
+          for (let i = 0; i < 40; i++) { const m = (a + b) / 2; if (runBy(run!, m) < at) a = m; else b = m; }
+          return a;
+        };
+        run.turnTo = Math.max(when(mid), turn + spin);
+        run.turnFrom = Math.max(turn, Math.min(when(far * 0.8), run.turnTo - spin));
+        secs = Math.max(end, turn + 0.5) - turn;
+      }
+      if (journey) { /* set above */ }
+      else if (turn > 0 && c.endDir) {
         const way = wayRound(ds, dir1), swing = way.long;
         // the whole trip, turn on the spot included, stays near ten seconds, so the swing gets the rest at a gentle 4.4 degrees a second;
         // a short hop turns less and arrives at a smaller angle rather than moving faster
@@ -809,7 +922,7 @@ export function createFlight(canvas: HTMLElement) {
         if (swing > maxSwing) dirEnd = way.at(maxSwing / swing);
         else dirEnd = dir1;
       }
-      cr = { back: null, straight: !!c.back, from, to: c.to, c0: cs, d0, d1, dir0: ds, dir1: dirEnd, way: wayRound(ds, dirEnd).at, hump, secs, turn, total: turn + secs, p0: [pos[0], pos[1], pos[2]], q0, q1, t: 0 };
+      cr = { back: null, run, straight: !!c.back, from, to: c.to, c0: cs, d0, d1, dir0: ds, dir1: dirEnd, way: wayRound(ds, dirEnd).at, hump, secs, turn, total: turn + secs, p0: [pos[0], pos[1], pos[2]], q0, q1, t: 0 };
       mode = 'cruise';
     },
     skipCruise() { if (mode === 'cruise' && cr) cr.t = Math.max(cr.t, cr.total - 0.6); },

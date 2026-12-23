@@ -173,7 +173,7 @@ import { groups } from '../lib/nav';
             <label><input type="radio" name="motion" value="full" checked /> Smooth trips <small>a short glide from place to place</small></label>
             <label><input type="radio" name="motion" value="reduced" /> Reduced motion <small>a quick fade instead of moving</small></label>
             <div class="look-f"><label for="look-sens">Look sensitivity</label><input type="range" id="look-sens" min="0.25" max="3" step="0.05" value="1" aria-describedby="look-sens-v" /><output id="look-sens-v" for="look-sens">1×</output></div>
-            <label><input type="checkbox" id="speed-lines" /> Speed lines on fast trips <small>thin streaks from the middle of the screen. Off, you get only a soft darkening at the edges</small></label>
+            <label><input type="checkbox" id="speed-lines" /> Streaming stars on fast trips <small>stars that stretch past as you go, to give a sense of speed. Simulated. Off, you get only a soft darkening at the edges</small></label>
           </fieldset>
           <fieldset>
             <legend>Picture quality</legend>
@@ -444,6 +444,13 @@ import { groups } from '../lib/nav';
         const d = star ? DRAWN_STAR : DRAWN[id] ?? (noSize.has(id) ? DRAWN_POINT : kinds[id] && /^(Moon of|Dwarf|Asteroid|Comet|Small)/.test(kinds[id]) ? DRAWN_PLAIN : undefined);
         return d ? { head: `${KIND_LABEL[d.kind]} · ${d.short}`, full: `${KIND_LABEL[d.kind]}: ${d.line.charAt(0).toLowerCase()}${d.line.slice(1)}.` } : null;
       };
+      // one unit for the whole of a trip, so the figure can be watched: light years a second between the stars, times light speed nearer home
+      let inYears = false;
+      const tripSpeed = (v: number) => {
+        const [n, unit] = inYears ? [v / LY, 'ly/s'] : [v / 299_792_458, '× light speed'];
+        // too small to mean anything in this unit: no line at all, rather than a nought
+        return n < 0.0001 ? '' : `${n >= 100 ? Math.round(n).toLocaleString('en-GB') : n >= 1 ? n.toFixed(1) : n >= 0.01 ? n.toFixed(2) : n.toFixed(4)} ${unit}`;
+      };
       // past the speed of light the readout says so: this is a way of looking round, not travel as it could happen
       const accel = (v: number) => (v >= 299_792_458 ? ' · faster than light, simulated' : '');
       // a catalogue star the camera has flown to is shown at the distance its page gives (Gaia for Proxima Centauri),
@@ -512,31 +519,44 @@ import { groups } from '../lib/nav';
         [2.5e6 * LY, 'Andromeda'],
       ];
       let wayLast = -1, wayMin = Infinity;
-      let tripK = 0; // 0 to 1 through the middle of a trip: how strong the streaks are
-      // quiet star streaks while travelling: a sense of speed, never on in reduced motion
+      let rush = 0; // how fast you are going forwards, -1 to 1 on a scale of powers of ten: how far the stars stretch
+      // stars that stream, stretch and settle on fast trips. A sense of speed, not what you would really see, and never
+      // with reduced motion
       {
         const cv = $('streaks') as HTMLCanvasElement, cx = cv.getContext('2d');
         const N = 110, seeds = Array.from({ length: N }, () => [Math.random() * Math.PI * 2, Math.random(), Math.random()]);
-        let on = false;
+        let on = false, k = 0, run = 0, last = 0;
         const draw = (t: number) => {
-          const k = prefs.streaks && !reducedNow() ? tripK : 0;
-          if (!cx || (k < 0.01 && !on)) { requestAnimationFrame(draw); return; }
+          requestAnimationFrame(draw);
+          const dt = Math.min(0.1, Math.max(0, (t - last) / 1000)); last = t;
+          // it builds and settles over about a third of a second
+          k += ((prefs.streaks !== false && !reducedNow() ? rush : 0) - k) * (1 - Math.exp(-dt / 0.3));
+          const a = Math.abs(k);
+          if (!cx || (a < 0.01 && !on)) return;
           const W = cv.clientWidth, H = cv.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2);
           if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
           cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H);
-          on = k >= 0.01;
-          if (on) {
-            const R = Math.hypot(W, H) / 2, c = [W / 2, H * 0.48];
-            cx.lineCap = 'round';
-            for (const [a, rr, ph] of seeds) {
-              const u = ((t / 1800) * (0.5 + ph) + ph * 7) % 1; // how far out this streak has run
-              const r0 = R * (0.12 + 0.88 * u * u), len = R * 0.1 * k * (0.3 + u);
-              cx.strokeStyle = `rgba(205,220,255,${(0.06 + 0.14 * k * u * (0.5 + rr * 0.5)).toFixed(3)})`;
-              cx.lineWidth = 0.8 + 1.2 * u;
-              cx.beginPath(); cx.moveTo(c[0] + Math.cos(a) * r0, c[1] + Math.sin(a) * r0); cx.lineTo(c[0] + Math.cos(a) * (r0 + len), c[1] + Math.sin(a) * (r0 + len)); cx.stroke();
-            }
+          on = a >= 0.01;
+          if (!on) return;
+          run += dt * k * 0.55; // outwards going forwards, inwards going backwards
+          const R = Math.hypot(W, H) / 2, c = [W / 2, H * 0.48];
+          // the scale strip, the place line, the note under it and the trip card: no star is drawn across any of them
+          const keep = ['scale', 'crumbs', 'gen', 'eta'].map((id) => $(id).getBoundingClientRect()).filter((b) => b.width > 0);
+          const clear = (x: number, y: number) => keep.reduce((m, b) => Math.min(m, Math.hypot(Math.max(b.left - x, 0, x - b.right), Math.max(b.top - y, 0, y - b.bottom))), 1e4);
+          cx.lineCap = 'round';
+          for (const [ang, size, ph] of seeds) {
+            const u = (((run * (0.6 + ph * 0.8) + ph * 7) % 1) + 1) % 1; // how far out this star has got
+            // a star comes out of the middle slowly and passes the edge fast, as things going by do
+            const at = (v: number) => R * (0.13 + 0.97 * v * v); // the middle is left clear: it is where you are looking
+            const r0 = at(Math.max(0, u - 0.11 * a * a)), r1 = at(u);
+            const x0 = c[0] + Math.cos(ang) * r0, y0 = c[1] + Math.sin(ang) * r0, x1 = c[0] + Math.cos(ang) * r1, y1 = c[1] + Math.sin(ang) * r1;
+            const room = Math.min(clear(x0, y0), clear((x0 + x1) / 2, (y0 + y1) / 2), clear(x1, y1));
+            const seen = Math.min(1, Math.max(0, (room - 6) / 24)) * Math.min(1, u * 3) * Math.min(1, (1 - u) * 8) * Math.min(1, a * 2.5);
+            if (seen <= 0) continue;
+            cx.strokeStyle = `rgba(${size > 0.85 ? '255,226,190' : '214,228,255'},${(seen * (0.12 + 0.4 * size)).toFixed(3)})`;
+            cx.lineWidth = 0.7 + 1.1 * size * u;
+            cx.beginPath(); cx.moveTo(x0, y0); cx.lineTo(x1 + 0.01, y1); cx.stroke();
           }
-          requestAnimationFrame(draw);
         };
         requestAnimationFrame(draw);
       }
@@ -614,8 +634,11 @@ import { groups } from '../lib/nav';
             { const eta = $('eta'), cr = r.mode === 'cruise' && !body.classList.contains('touring');
               eta.hidden = !cr;
               body.classList.toggle('tripping', cr);
-              tripK = cr && !reducedNow() ? Math.sin(Math.PI * Math.min(1, Math.max(0, r.arriving))) : 0;
-              // fast travel darkens the outer edge of the screen (a calm anchor for the eye) instead of streaking: strongest mid-trip, or in a warp gear
+              const tripK = cr && !reducedNow() ? Math.sin(Math.PI * Math.min(1, Math.max(0, r.arriving))) : 0;
+              // nothing below about a third of the speed of light (a hop to the Moon stays still); full at 500 times it
+              { const v = r.closing ?? 0, going = (cr && !r.turning) || (r.mode === 'free' && r.gear >= 4);
+                rush = going ? Math.sign(v) * Math.min(1, Math.max(0, (Math.log10(Math.abs(v) + 1) - 8) / 3.2)) : 0; }
+              // fast travel darkens the outer edge of the screen (a calm anchor for the eye): strongest mid-trip, or in a warp gear
               { const warp = r.mode === 'free' && r.gear >= 4 ? Math.min(1, r.speed / 3e7) : 0;
                 ($('vignette') as HTMLElement).style.opacity = reducedNow() ? '0' : String(Math.max(tripK, warp * 0.9).toFixed(2)); }
               if (cr) { $('aim').hidden = true; picked = ''; body.classList.remove('picking'); }
@@ -623,15 +646,18 @@ import { groups } from '../lib/nav';
                 const name = world?.focus.name ?? r.target;
                 const fromSun = world ? Math.hypot(...world.mapState().cam) : 0;
                 const shown = name === 'Rigil Kentaurus' ? 'Rigil Kentaurus (Alpha Centauri)' : cap(name);
-                if (prevMode !== 'cruise' || $('eta-n').textContent !== shown) { $('eta-n').textContent = shown; wayLast = fromSun; wayMin = Infinity; $('eta-w').textContent = ''; }
+                if (prevMode !== 'cruise' || $('eta-n').textContent !== shown) { $('eta-n').textContent = shown; wayLast = fromSun; wayMin = Infinity; inYears = false; $('eta-w').textContent = ''; }
                 // the distance left along the route. It is held still while the view turns (nothing is moving yet), and never shown rising:
                 // the route is measured in steps, which can wobble by a hair
-                const secs = r.secsLeft, left = r.toGo ?? r.dist, togo = (wayMin = r.turning && wayMin < Infinity ? wayMin : Math.min(wayMin, left));
+                const secs = r.secsLeft, left = r.toGo ?? r.dist;
+                if (left > 0.2 * LY) inYears = true; // a trip between the stars is told in light years a second from end to end
+                const togo = (wayMin = r.turning && wayMin < Infinity ? wayMin : Math.min(wayMin, left));
                 // the card clears the view for the last moment of the trip, so you arrive looking at the place and nothing else
-                body.classList.toggle('trip-end', secs < 1.2);
-                $('eta-k').textContent = r.turning ? 'Turning to face' : 'On the way to';
-                $('eta-d').textContent = `${fmt(togo)} to go · ${secs < 1 ? 'arriving' : `${Math.round(secs)}\u00a0s`}`;
-                $('eta-s').textContent = r.turning ? 'Not moving yet' : r.speed > 0 ? `${fmtSpeed(r.speed)}${accel(r.speed)}` : '';
+                body.classList.toggle('trip-end', secs < 1.5);
+                $('eta-k').textContent = r.turning ? 'Turning to face' : secs < 1.5 ? 'Arriving at' : 'On the way to';
+                // under about 100 km a figure that changes this fast means nothing
+                $('eta-d').textContent = togo < 100_000 && !r.turning ? 'Arriving' : `${fmt(togo)} to go · ${secs < 1 ? 'arriving' : `${Math.round(secs)}\u00a0s`}`;
+                $('eta-s').textContent = r.turning ? 'Not moving yet' : tripSpeed(r.speed) ? `${tripSpeed(r.speed)}${accel(r.speed)}` : '';
                 ($('eta-f') as HTMLElement).style.width = `${Math.max(0, Math.min(100, r.arriving * 100)).toFixed(1)}%`;
                 tripEnd = r.endFromSun ?? -1;
                 // how far from the Sun you are now, and the last landmark distance passed since setting off (wayLast is where the trip
@@ -1017,7 +1043,7 @@ import { groups } from '../lib/nav';
         ls.value = String(prefs.look ?? 1); show(Number(ls.value)); world.setLookSens(Number(ls.value));
         ls.addEventListener('input', () => { const v = Number(ls.value); show(v); world.setLookSens(v); });
         ls.addEventListener('change', () => { prefs.look = Number(ls.value); save(); });
-        const sl = $('speed-lines') as HTMLInputElement; sl.checked = !!prefs.streaks; sl.addEventListener('change', () => { prefs.streaks = sl.checked; save(); }); }
+        const sl = $('speed-lines') as HTMLInputElement; sl.checked = prefs.streaks !== false; sl.addEventListener('change', () => { prefs.streaks = sl.checked; save(); }); }
       { const mo = $('moon-orbits') as HTMLInputElement; mo.checked = !!prefs.moonOrbits; mo.addEventListener('change', () => { prefs.moonOrbits = mo.checked; moonLayer?.setOrbits(mo.checked); save(); }); }
       for (const i of document.querySelectorAll<HTMLInputElement>('input[name="quality"]')) {
         i.checked = i.value === (prefs.quality ?? 'auto');
@@ -1321,9 +1347,12 @@ import { groups } from '../lib/nav';
         let shownKey = '';
         function path(): Crumb[] {
           const L = Math.log10(Math.max(Math.hypot(...world.mapState().cam), 1));
-          const id = focusId || 'sun', name = cap(pname.get(id) ?? (world.focus.id === id ? world.focus.name : id));
+          // in the last moment of a trip the place line already names where you are arriving
+          const id = (body.classList.contains('trip-end') ? world.focus.id : focusId) || 'sun', name = cap(pname.get(id) ?? (world.focus.id === id ? world.focus.name : id));
           const inSystem = id === 'sun' || id === 'solar-system' || PLANETS.includes(id) || (parent.has(id) && !id.startsWith('star:'));
-          if (id.startsWith('star:') && L < 18.7) return [MW, NB, [name, null]];
+          // a trip to or from a star stays in the galaxy, however far the star is, and does not go on naming the one you left
+          const going = body.classList.contains('tripping') && !body.classList.contains('trip-end');
+          if ((id.startsWith('star:') || (going && world.focus.id.startsWith('star:'))) && L < 20.5) return going ? (L < 18.7 ? [MW, [NB[0], null]] : [[MW[0], null]]) : (L < 18.7 ? [MW, NB, [name, null]] : [MW, [name, null]]);
           if (L >= 23.7) return [[UN[0], null]];
           if (L >= 18.7) return [UN, [MW[0], null]];
           if (L >= 14.5 || !inSystem) return id === 'local-group' ? [UN, [name, null]] : [MW, [NB[0], null]];
@@ -1644,7 +1673,7 @@ import { groups } from '../lib/nav';
       .scale button:hover, .scale button:focus-visible { color: var(--warm); outline: none; }
       .scale button.here { color: var(--warm); }
       .streaks { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
-      /* fast travel: the edge of the screen darkens, which gives the eye a calm middle to rest on (no streaks unless asked for) */
+      /* fast travel: the edge of the screen darkens, which gives the eye a calm middle to rest on */
       .vignette { position: fixed; inset: 0; z-index: 3; pointer-events: none; opacity: 0; transition: opacity .4s ease; background: radial-gradient(ellipse 75% 70% at 50% 48%, rgba(0,0,0,0) 58%, rgba(0,0,0,.72) 100%); }
       .look-f { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; padding: 10px 0 4px; }
       .view-sheet .look-f label { grid-column: 1 / -1; display: block; min-height: 0; padding: 0; cursor: default; font: 300 1rem/1.3 var(--serif); color: var(--ink); }
@@ -1677,7 +1706,6 @@ import { groups } from '../lib/nav';
       .eta-b { display: flex; gap: 10px; margin-top: 6px; }
       .eta button { flex: 1; padding: 0 14px; min-height: 48px; font: 400 .9375rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 999px; white-space: nowrap; }
       .eta button:hover, .eta button:focus-visible { color: var(--warm); border-color: rgba(241,201,142,.6); outline: none; }
-      body.trip-end .eta { opacity: 0; pointer-events: none; }
       body.calm .eta { transition: none; }
       /* on a narrow screen the card sits above the row of controls */
       @media (min-width: 601px) and (max-width: 940px) { .eta { bottom: calc(var(--bot) + 64px); } }
@@ -1846,6 +1874,7 @@ import { groups } from '../lib/nav';
         .gen { top: calc(var(--top) + 210px); }
         .eta { left: var(--gut); right: var(--gut); width: auto; margin: 0; bottom: calc(var(--dock) + 10px); }
         .eta-w { min-height: 2.6em; }
+        .eta-b { margin-top: 14px; }
         body:has(.back-chip:not(:disabled)) .gen { left: var(--gut); top: calc(var(--top) + 210px); }
         .controls .pill:focus-visible { outline-offset: -4px; }
       }

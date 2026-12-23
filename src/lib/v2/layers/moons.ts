@@ -76,6 +76,8 @@ export interface MoonsLayer extends Layer {
   setMarkers(on: boolean): void;
   /** Show or hide the orbit lines. On by default. */
   setOrbits(on: boolean): void;
+  /** Fetch a moon's map now: a trip to it has begun. */
+  want(id: string): void;
   /** Stop drawing one moon here, because the engine is now drawing its real surface. */
   hide(id: string, hidden?: boolean): void;
   /** Tell the layer how tall the view is in CSS pixels and its vertical field of view, for sizing. */
@@ -313,6 +315,7 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
   }
 
   return {
+    want: wantMap,
     name: 'moons',
     count: n,
     attach(parent: unknown) { (parent as THREE.Object3D).add(group); },

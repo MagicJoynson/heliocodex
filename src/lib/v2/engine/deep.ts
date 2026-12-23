@@ -1,5 +1,5 @@
 import * as THREE from 'three/webgpu';
-import { instancedBufferAttribute, uv, vec4, vec3, float, exp, exp2, log2, dot, sub, uniform, max, min, clamp, sqrt, smoothstep, length, varying, texture, positionGeometry } from 'three/tsl';
+import { instancedBufferAttribute, uv, vec4, vec3, float, exp, exp2, log2, dot, sub, uniform, max, min, clamp, sqrt, smoothstep, length, mix, varying, texture, positionGeometry } from 'three/tsl';
 import { add, cross, len, norm, scale, type V3 } from './vec';
 
 /**
@@ -265,7 +265,11 @@ export interface DeepView {
   /** star field brightness, as the sky's (dims in daylight) */
   starGain: number;
   /** other names to show, such as the planets: direction from the camera (any length) and how strongly */
-  extra?: { text: string; dir: V3; alpha: number; hot?: boolean; /** where a click on the name goes */ go?: string }[];
+  extra?: { text: string; dir: V3; alpha: number; hot?: boolean; /** where a click on the name goes */ go?: string; /** how far the name keeps from the middle of what it names, pixels */ pad?: number }[];
+  /** on a trip: where to (as `go` above). Only that name and ones well clear are shown, and it keeps the side it was given */
+  trip?: string;
+  /** the direction of the place the trip is for */
+  tripAt?: V3;
 }
 
 export function createDeep(o: { scene: THREE.Scene; far: number; particles: number; labelsAfter: HTMLElement; pxRatio: number; onPick?: (id: string) => void }) {
@@ -314,8 +318,16 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     const b = exp2(float(0.5).sub(m).mul(0.4 * 3.321928));
     // bright stars by their light; the faint ones the eye can just see, as a dim floor that ends near magnitude 8
     const a = vary(min(float(1), b.mul(1.4)).add(float(0.045).mul(float(1).sub(smoothstep(6.0, 8.3, m)))));
-    mat.sizeNode = clamp(float(1.6).add(sqrt(b).mul(2.6)), 1.6, 7).mul(2.2).mul(pxr);
-    mat.colorNode = vec4(C.mul(a).mul(fall).mul(starGain).mul(gain), 1);
+    // points of light: a faint star is a fine, sharp dot; a bright one keeps a small hard core and gathers a soft glow round it
+    const bright = smoothstep(0.35, 1.9, sqrt(b));
+    const wide = mix(float(3.2), float(19), bright); // the sprite's width, css pixels
+    mat.sizeNode = wide.mul(pxr);
+    const g = varying(bright), w = varying(wide);
+    const r = length(sub(uv(), 0.5)).mul(w); // from the middle of the star, css pixels
+    const core = exp(r.div(float(1.05).add(g.mul(0.8))).pow(2).negate()).mul(mix(float(1.45), float(1), g)); // a fine dot holds little light, so it is given more
+    const glow = exp(r.div(w.mul(0.24)).pow(2).negate()).mul(g.mul(0.2));
+    const shape = core.add(glow).mul(max(float(0), float(1).sub(r.mul(2).div(w).pow(2))));
+    mat.colorNode = vec4(C.mul(a).mul(shape).mul(starGain).mul(gain), 1);
     return mat;
   }
 
@@ -834,12 +846,13 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
    */
   const SLOTS: [number, number][] = [[0, 0], [26, -19], [26, 19], [26, -38], [26, 38], [-26, -19], [-26, 19], [26, -57], [26, 57], [-26, -38], [-26, 38], [-26, -57], [-26, 57], [26, -76], [26, 76]];
   const slotOf = new Map<string, number>();
+  let tripSlot = -1, tripTo = '';
   function bodyNames(view: DeepView) {
     const list = (view.extra ?? []).filter((e) => e.alpha > 0.02).map((e) => ({ e, p: project(e.dir, view) })).filter((x): x is { e: NonNullable<DeepView['extra']>[number]; p: [number, number] } => !!x.p);
     const put = (it: (typeof list)[number], slots: number[]) => {
       const { e, p } = it;
       for (const si of slots) {
-        const off = SLOTS[si];
+        const off: [number, number] = [SLOTS[si][0] + (SLOTS[si][0] < 0 ? -1 : 1) * (e.pad ?? 0), SLOTS[si][1]];
         // a name must not lie across another world's dot
         const w = e.text.length * CH + 14, x0 = off[0] < 0 ? p[0] + off[0] - w + 8 : p[0] + off[0], y0 = p[1] + off[1];
         if (list.some((o) => o !== it && o.p[0] > x0 - 5 && o.p[0] < x0 + w + 5 && Math.abs(o.p[1] - y0) < 11)) continue;
@@ -847,6 +860,20 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
       }
       return false;
     };
+    if ((view.trip ?? '') !== tripTo) { tripTo = view.trip ?? ''; tripSlot = -1; }
+    if (tripTo) {
+      // on a trip the worlds bunch and part all the time, and names that hop about are worse than none
+      const to = list.find((it) => it.e.go === tripTo);
+      const at = view.tripAt ? project(view.tripAt, view) : null;
+      if (to) {
+        // once the name has a side it stays on it
+        const sides = SLOTS.map((_, i) => i).filter((i) => tripSlot < 0 || (SLOTS[i][0] < 0) === (SLOTS[tripSlot][0] < 0));
+        if (put(to, tripSlot < 0 ? sides : [tripSlot, ...sides])) tripSlot = slotOf.get(to.e.text)!;
+      }
+      // and no name near where we are going, or once its globe has taken over the view: it would be read as that world's
+      if (to || !at) for (const it of list) if (it !== to && (!at || Math.hypot(at[0] - it.p[0], at[1] - it.p[1]) > 90) && list.every((o) => o === it || Math.hypot(o.p[0] - it.p[0], o.p[1] - it.p[1]) > 90)) put(it, [0]);
+      return;
+    }
     // first the names that fit right beside their worlds, then the ones that have to be set to one side: on a small
     // screen a name set aside could otherwise take the only place another world has
     const rest = list.filter((it) => (slotOf.get(it.e.text) ?? 0) !== 0 || !put(it, [0]));
