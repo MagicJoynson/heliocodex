@@ -1,12 +1,9 @@
-/* One caption for every picture (HR-031): a badge naming its kind, then what it is, how big or how far, and the
-   credit, with a colour note where the colours are not what the eye would see. The mark is drawn, not an emoji. */
-figure figcaption .kind { display: inline-flex; align-items: center; gap: .45rem; margin-right: .6rem; padding: .2rem .5rem .2rem .45rem; border: 1px solid rgba(233,196,138,.5); border-radius: 3px; font: 400 .8125rem/1.2 var(--r-mono, var(--mono, monospace)); font-style: normal; letter-spacing: .08em; text-transform: uppercase; color: #e9c48a; vertical-align: .08em; text-shadow: none; }
-figure figcaption .kind::before { content: ''; width: .75rem; height: .75rem; flex: none; background: currentColor; -webkit-mask: var(--mark) center / contain no-repeat; mask: var(--mark) center / contain no-repeat; }
-.kind[data-k='photograph'] { --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.2'%3E%3Ccircle cx='6' cy='6' r='5'/%3E%3Ccircle cx='6' cy='6' r='2' fill='%23000'/%3E%3C/svg%3E"); }
-.kind[data-k='composite'] { --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.2'%3E%3Cpath d='M1 1h7v7H1zM4 4h7v7H4z'/%3E%3C/svg%3E"); }
-.kind[data-k='model'] { --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Ccircle cx='6' cy='6' r='5' fill='none' stroke='%23000' stroke-width='1.2'/%3E%3Cpath d='M6 1a5 5 0 0 1 0 10z'/%3E%3C/svg%3E"); }
-.kind[data-k='diagram'] { --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.2'%3E%3Cpath d='M1.5 0v10.5H12M3 8l3-4 2 2 3-4'/%3E%3C/svg%3E"); }
+/* One caption for every picture (HR-031): it opens with the kind in plain words ("A photograph."), then says what it
+   is, how big or how far where that tells the reader something, and the credit, with a colour note where the colours
+   are not what the eye would see. */
+/* the lesson pages' own style: the body serif, as written, in the quiet amber; the same everywhere */
+figure figcaption b[data-k] { font: 400 .9375rem/1.4 Spectral, 'Spectral Fallback', Georgia, serif !important; font-style: normal !important; letter-spacing: 0 !important; text-transform: none !important; color: #e9c48a !important; margin-right: .5rem; }
 figure figcaption .cap-scale, figure figcaption .cap-credit, figure figcaption .cap-colour { display: block; margin-top: .3rem; font-style: normal; }
 figure figcaption .cap-credit, figure figcaption .cap-colour { opacity: .82; }
 /* in print the badge is ink */
-@media print { figure figcaption .kind { color: #000; border-color: #000; } }
+@media print { figure figcaption b[data-k] { color: #000 !important; } }

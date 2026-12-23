@@ -24,12 +24,12 @@ So in June the northern half of the world leans towards the Sun. The Sun climbs 
 
 <figure class="photo">
   <img src="/img/learn/charts/the-lean-and-the-year.svg" alt="A drawing of the Earth at four places on its path round the Sun. Its axis leans the same way at all four. In June the north end leans towards the Sun, in December away from it, and in March and September neither end leans towards it." width="1160" height="560" loading="lazy" />
-  <figcaption><span class="kind" data-k="diagram">Diagram</span><span class="cap-what">The Earth at four points on its year round the Sun, with its axis leaning 23.4° the same way at every one. The path is drawn squashed because it is seen at a slant; in fact it is very nearly a circle.</span><span class="cap-scale">Not to scale: the Sun is about 109 times wider than the Earth, and the Earth is about 12,000 of its own widths from the Sun.</span><span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
+  <figcaption><b data-k="diagram">A diagram.</b> <span class="cap-what">The Earth at four points on its year round the Sun, with its axis leaning 23.4° the same way at every one. The path is drawn squashed because it is seen at a slant; in fact it is very nearly a circle.</span><span class="cap-scale">Not to scale: the Sun is about 109 times wider than the Earth, and the Earth is about 12,000 of its own widths from the Sun.</span><span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
 <figure class="photo">
   <img src="/img/learn/earth-epic-june-december-2025.jpg" alt="Two photographs of the whole sunlit Earth, side by side, both centred on Africa. In the left one Europe and the Arctic are in view and Antarctica is out of sight. In the right one the white of Antarctica is in view at the bottom and Europe has slipped over the top edge." width="1100" height="620" loading="lazy" />
-  <figcaption><span class="kind" data-k="composite">Composite</span><span class="cap-what">The Earth on 21 June 2025 (left) and 21 December 2025 (right): two photographs set side by side, both taken close to midday in Britain. In June the north is tipped towards the Sun, and Europe and the Arctic are in sunshine. In December the south is, and all of Antarctica is lit.</span><span class="cap-scale">Taken from about 1.5 million km away, between the Earth and the Sun.</span><span class="cap-credit">Credit: NASA EPIC Team, from the DSCOVR spacecraft.</span></figcaption>
+  <figcaption><b data-k="composite">A composite.</b> <span class="cap-what">The Earth on 21 June 2025 (left) and 21 December 2025 (right): two photographs set side by side, both taken close to midday in Britain. In June the north is tipped towards the Sun, and Europe and the Arctic are in sunshine. In December the south is, and all of Antarctica is lit.</span><span class="cap-scale">Taken from about 1.5 million km away, between the Earth and the Sun.</span><span class="cap-credit">Credit: NASA EPIC Team, from the DSCOVR spacecraft.</span></figcaption>
 </figure>
 
 The southern half of the world gets the opposite. Christmas in Australia is in midsummer.
@@ -37,12 +37,12 @@ The southern half of the world gets the opposite. Christmas in Australia is in m
 
 <figure class="photo">
   <img src="/img/learn/earth-blue-marble-apollo-17.jpg" alt="The whole Earth, blue and white, with Africa at the top and the white of Antarctica fully lit at the bottom." width="1100" height="1100" loading="lazy" />
-  <figcaption><span class="kind" data-k="photograph">Photograph</span><span class="cap-what">The whole Earth, taken by the crew of Apollo 17 on 7 December 1972. It is December, so the south is leaning towards the Sun and all of Antarctica is in daylight.</span><span class="cap-scale">The Earth is 12,742 km across.</span><span class="cap-credit">Credit: NASA.</span></figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> <span class="cap-what">The whole Earth, taken by the crew of Apollo 17 on 7 December 1972. It is December, so the south is leaning towards the Sun and all of Antarctica is in daylight.</span><span class="cap-scale">The Earth is 12,742 km across.</span><span class="cap-credit">Credit: NASA.</span></figcaption>
 </figure>
 
 <figure class="photo">
   <img src="/img/learn/charts/daylight-in-london.svg" alt="A chart of a curve rising from under 8 hours in December to over 16 hours in June and falling again." width="800" height="520" loading="lazy" />
-  <figcaption><span class="kind" data-k="diagram">Diagram</span><span class="cap-what">Hours of daylight in London through the year, from sunrise to sunset. The lean of the Earth more than doubles the length of the day between December and June. Without the width of the Sun and the way the air bends its light near the horizon, the June day would come out about a quarter of an hour shorter.</span><span class="cap-scale">One year, month by month.</span><span class="cap-credit">Worked out by Heliocodex from the tilt of the Earth and the latitude of London.</span></figcaption>
+  <figcaption><b data-k="diagram">A diagram.</b> <span class="cap-what">Hours of daylight in London through the year, from sunrise to sunset. The lean of the Earth more than doubles the length of the day between December and June. Without the width of the Sun and the way the air bends its light near the horizon, the June day would come out about a quarter of an hour shorter.</span><span class="cap-credit">Worked out by Heliocodex from the tilt of the Earth and the latitude of London.</span></figcaption>
 </figure>
 
 **Try it with a torch.** Shine a torch straight down at a table and it makes a small bright circle. Tilt the torch and the same light is smeared out into a long oval, and every part of the oval is dimmer. Low winter sunshine is the tilted torch. That, and the shorter days, is all that winter is.

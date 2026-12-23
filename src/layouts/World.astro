@@ -160,7 +160,7 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
                 <span class="g-sun" />
                 {track.map((t) => <i class:list={[{ me: t.me }]} style={`--x:${t.x}`} />)}
               </div>
-              <figcaption set:html={figcap({ kind: 'diagram', what: 'Its place among the eight planets.', size: 'Each step out is twice as far from the Sun as the last.', credit: 'Drawn by Heliocodex.' })} />
+              <figcaption set:html={figcap({ kind: 'diagram', what: 'Its place among the eight planets.', size: 'On a doubling scale: the same length along the line means twice as far from the Sun.', credit: 'Drawn by Heliocodex.' })} />
             </figure>
           )}
         </div>
