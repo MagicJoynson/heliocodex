@@ -14,6 +14,7 @@ import { dateOfLevel } from '../../../lib/learn/level-date';
 import { lessonPageLd } from '../../../lib/learn/lesson-ld';
 import { LEVEL_FIGURES } from '../../../lib/learn/stories';
 import { placeFigures } from '../../../lib/learn/place-figures';
+import openings from '../../../data/level-openings.json';
 import equationStyles from 'katex/dist/katex.min.css?url';
 
 export async function getStaticPaths() {
@@ -56,7 +57,11 @@ const fits = deeper.flatMap((l) => photos.map((f, i) => ({ level: l.id, i, own: 
   .filter((x) => !x.own).sort((x, y) => y.score - x.score);
 const chosen = new Map<string, number>();
 for (const x of fits) if (x.score > 0 && !chosen.has(x.level) && ![...chosen.values()].includes(x.i)) chosen.set(x.level, x.i);
-const lead = chosen.has(level) ? photos[chosen.get(level)!].replace(' loading="lazy"', '') : undefined;
+// Where the lesson has no photograph to spare for a level, one is named for it in src/data/level-openings.json, with the same
+// caption and credit it carries elsewhere on the site, so that no level opens with half its width empty.
+const named = (openings as Record<string, { src: string; alt: string; width: number; height: number; caption: string }>)[`${lesson.id}/${level}`];
+const lead = chosen.has(level) ? photos[chosen.get(level)!].replace(' loading="lazy"', '')
+  : named && `<figure class="photo"><img src="${named.src}" alt="${named.alt.replace(/"/g, '&quot;')}" width="${named.width}" height="${named.height}" /><figcaption>${named.caption}</figcaption></figure>`;
 // on a long level, the bold lead-ins also make a short list beside the text on a very wide screen
 const parts: { id: string; name: string }[] = [];
 const signed = lessonHtml.replace(/<p><strong>([^<]{3,90}?)<\/strong>/g, (m, name) => { const id = `on-${parts.length + 1}`; parts.push({ id, name: name.trim().replace(/[.:]$/, '') }); return `<p id="${id}">${m.slice(3)}`; });
