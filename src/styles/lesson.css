@@ -99,11 +99,14 @@ body:has(.lesson) { background: #0b0b0c; }
 .deeper { padding: 0 0 clamp(40px, 6vw, 80px); }
 .deeper h2 { font: 300 clamp(2.2rem, 5vw, 3.6rem)/1 var(--r-serif); letter-spacing: -.02em; margin: 0 0 1rem; }
 .deeper .aside { max-width: 36rem; margin-bottom: 2rem; }
-.deeper ol { border-bottom: 1px solid var(--rule); }
+.deeper ol { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--rule); }
 .deeper li a { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) auto; gap: .4rem 4rem; align-items: baseline; padding: 1.5rem 0 1.6rem; border-top: 1px solid var(--rule); text-decoration: none; }
 .deeper-name { font: italic 300 clamp(1.6rem, 3vw, 2.3rem)/1.1 var(--r-serif); color: var(--ink); transition: color .2s ease; }
 .deeper-for { font: 300 1.12rem/1.45 var(--r-serif); color: var(--ink-soft); }
 .deeper li a:hover .deeper-name { color: var(--accent); }
+.lesson .deeper li a { grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) auto auto; }
+.lesson .deeper li a::after { content: '\2192'; color: var(--accent); justify-self: end; }
+@media (max-width: 760px) { .lesson .deeper li a { grid-template-columns: minmax(0, 1fr) auto; } .lesson .deeper .deeper-for { grid-column: 1; } .lesson .deeper li a .label { display: none; } .lesson .deeper li a::after { grid-column: 2; grid-row: 1; } }
 @media (max-width: 760px) { .lesson .endq.endq { margin: 1rem 0; padding: 1.2rem 0; } .lesson .endq.endq h2 { font-size: 1.45rem; margin-bottom: .4rem; } .lesson .endq .endq-why { display: none; } .lesson .endq.endq summary { padding: .8rem 0; } .lesson .endq.endq .a { margin-bottom: .8rem; } .about-lesson { margin-bottom: 1rem; } .deeper { padding-bottom: 1.8rem; } .deeper h2 { font-size: 1.9rem; margin-bottom: .6rem; } .deeper .aside { margin-bottom: 1rem; } .deeper li a { grid-template-columns: minmax(0, 1fr); padding: 1rem 0 1.1rem; } .l-next { margin-bottom: 1.8rem; } }
 
 .lesson .aside, .level .aside { font: 300 1.1rem/1.6 var(--r-serif); color: var(--ink-soft); margin: 0 0 .8rem; }
@@ -135,6 +138,20 @@ body:has(.lesson) { background: #0b0b0c; }
   .level-top.with-pic .lead-pic { grid-column: 2; grid-row: 1 / span 2; }
   .level-top .lead-pic figure.photo { margin-bottom: 2.2rem; }
   .level .level-text .prose { font-size: 1.375rem; line-height: 1.5; }
+}
+/* the parts of a long level, listed beside it on a very wide screen */
+.level-toc { display: none; }
+.level .prose p[id] { scroll-margin-top: calc(var(--header-h) + 1.5rem); }
+@media (min-width: 1700px) {
+  .level .level-text.with-toc { display: grid; grid-template-columns: var(--measure) minmax(0, 18rem); column-gap: 5rem; }
+  /* a level with its own drawings keeps them beside the words, so the list stands at the far edge */
+  .level .level-text.with-toc.has-figure { grid-template-columns: minmax(0, 1fr) 13rem; column-gap: 3rem; }
+  .level-toc { display: block; align-self: start; position: sticky; top: calc(var(--header-h) + 1.5rem); max-height: calc(100vh - var(--header-h) - 3rem); overflow-y: auto; }
+  .level-toc .label { margin: 0 0 .8rem; }
+  .level-toc ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+  .level-toc a { display: block; padding: .45rem 0 .45rem .9rem; border-left: 1px solid var(--rule); font: 300 .9375rem/1.4 var(--r-serif); color: var(--ink-faint); text-decoration: none; }
+  .level-toc a:hover { color: var(--accent); }
+  .level-toc a[aria-current] { color: var(--ink); border-left-color: var(--accent); }
 }
 /* text and tables keep a reading width, and on a very wide screen a level's own drawings and pictures sit beside them */
 .level .level-text { display: block; }

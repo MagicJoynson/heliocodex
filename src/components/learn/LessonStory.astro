@@ -96,8 +96,8 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
       {deeper.length > 0 && (
         <section class="deeper" aria-labelledby="deeper-h">
           <h2 id="deeper-h">Go deeper</h2>
-          <p class="aside">That was the idea. The same subject is written again below for readers who want more, each on a page of its own.</p>
-          <ol class="plain-list">
+          <p class="aside">That was the idea. The same subject is written again for readers who want more, each on a page of its own.</p>
+          <ol class="deeper-rows">
             {deeper.map((entry) => (
               <li id={levelOf(entry)}>
                 <a href={`/learn/${lesson.id}/${levelOf(entry)}`} data-level-link>

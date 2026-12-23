@@ -53,6 +53,10 @@ const fits = deeper.flatMap((l) => photos.map((f, i) => ({ level: l.id, i, own: 
 const chosen = new Map<string, number>();
 for (const x of fits) if (x.score > 0 && !chosen.has(x.level) && ![...chosen.values()].includes(x.i)) chosen.set(x.level, x.i);
 const lead = chosen.has(level) ? photos[chosen.get(level)!].replace(' loading="lazy"', '') : undefined;
+// on a long level, the bold lead-ins also make a short list beside the text on a very wide screen
+const parts: { id: string; name: string }[] = [];
+const signed = lessonHtml.replace(/<p><strong>([^<]{3,90}?)<\/strong>/g, (m, name) => { const id = `on-${parts.length + 1}`; parts.push({ id, name: name.trim().replace(/[.:]$/, '') }); return `<p id="${id}">${m.slice(3)}`; });
+const long = parts.length >= 4 && (entry.body ?? '').split(/\s+/).length >= 900;
 ---
 <Reading title={pageTitle} path={href(level)} description={pageDescription} jsonld={lessonPageLd(lesson, level, pageTitle, pageDescription, Astro.site)}>
   {hasEquations && <link rel="stylesheet" href={equationStyles} data-equations />}
@@ -82,8 +86,14 @@ const lead = chosen.has(level) ? photos[chosen.get(level)!].replace(' loading="l
     {figure === 'orbit-calculator' && <Calculator kind="orbit" />}
     {figure === 'light-calculator' && <Calculator kind="light" />}
 
-    <section class="row level-text" id={level} aria-label={LEVEL_NAMES[level].name}>
-      <div class="prose" set:html={lessonHtml}></div>
+    <section class:list={['row', 'level-text', { 'with-toc': long, 'has-figure': lessonHtml.includes('<figure') }]} id={level} aria-label={LEVEL_NAMES[level].name}>
+      <div class="prose" set:html={long ? signed : lessonHtml}></div>
+      {long && (
+        <nav class="level-toc" aria-label="In this level">
+          <p class="label">In this level</p>
+          <ol>{parts.map((part) => <li><a href={`#${part.id}`} set:html={part.name} /></li>)}</ol>
+        </nav>
+      )}
     </section>
 
     {questionsFor(lesson, entry) && <Questions questions={questionsFor(lesson, entry)!} id={`${lesson.id}/${level}`} />}
@@ -124,8 +134,13 @@ const lead = chosen.has(level) ? photos[chosen.get(level)!].replace(' loading="l
   // A thin line under the header shows how far down the page you are.
   const bar = document.querySelector<HTMLElement>('.read-progress')!;
   let pending = 0;
+  // the list beside a long level marks the part now being read
+  const list = [...document.querySelectorAll<HTMLAnchorElement>('.level-toc a')].map((a) => ({ a, at: document.getElementById(a.hash.slice(1))! }));
   const update = () => {
     pending = 0;
+    let now = list[0];
+    for (const item of list) if (item.at.getBoundingClientRect().top < innerHeight * 0.4) now = item;
+    for (const item of list) if (item === now) item.a.setAttribute('aria-current', 'location'); else item.a.removeAttribute('aria-current');
     const h = document.documentElement, max = h.scrollHeight - innerHeight;
     bar.style.transform = `scaleX(${max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0})`;
   };
