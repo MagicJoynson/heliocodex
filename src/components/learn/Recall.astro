@@ -55,6 +55,8 @@ const sets = earlier.flatMap((x) => {
   .recall { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: .8rem clamp(24px, 5vw, 72px); margin: clamp(20px, 3vw, 40px) auto 0; padding: clamp(18px, 2.4vw, 28px) 0 0; border-top: 1px solid var(--rule, rgba(236,231,220,.18)); }
   .recall-wrap[hidden] { display: none; }
   .recall-wrap.reading { padding-block: 0; }
+  /* the same space before the next rule line as on the lessons with a guess straight after */
+  .recall-wrap:not(.reading) { padding-bottom: clamp(52px, 7vw, 100px); }
   .recall h2 { margin: 0 0 .4rem; font: 400 1.45rem/1.2 var(--display, 'Fraunces Variable', 'Fraunces Fallback', Georgia, serif); }
   .recall-head p { margin: 0; max-width: 22rem; font: 300 1rem/1.5 'Spectral', Georgia, serif; color: var(--ink-soft, #cfc9bc); }
   .recall ol { list-style: none; margin: 0; padding: 0; }
