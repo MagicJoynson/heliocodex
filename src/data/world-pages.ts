@@ -19,12 +19,12 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     globe: {
       src: '/img/learn/titan-cassini-2012.jpg', width: 900, height: 900,
       alt: 'A smooth, hazy orange ball with a darker cap of haze at the top and a faint blue rim.',
-      caption: '<b>A photograph.</b> Titan in natural colour, from NASA’s Cassini spacecraft, released in April 2012. The haze hides the ground; the darker cap at the top is a hood of haze over the north pole. Credit: NASA/JPL-Caltech/Space Science Institute.',
+      caption: '<b data-k="photograph">A photograph.</b> Titan in natural colour, from NASA’s Cassini spacecraft, released in April 2012. The haze hides the ground; the darker cap at the top is a hood of haze over the north pole. Credit: NASA/JPL-Caltech/Space Science Institute.',
     },
     picture: {
       src: '/img/learn/titan-infrared-cassini-2015.jpg', width: 900, height: 900,
       alt: 'A sea-green globe with soft dark bands across its middle, forming a sideways letter H, and a few sharper rectangular patches near its left edge.',
-      caption: '<b>A real picture, in infrared.</b> Titan seen through its haze by NASA’s Cassini spacecraft on 13 November 2015. Infrared light passes through the haze that hides the ground in ordinary light. The dark bands are fields of dunes, and the sharper patches are parts seen from closer. The colours were chosen, each standing for one wavelength of infrared. Credit: NASA/JPL/University of Arizona/University of Idaho.',
+      caption: '<b data-k="photograph">A photograph, in infrared light.</b> Titan seen through its haze by NASA’s Cassini spacecraft on 13 November 2015. Infrared light passes through the haze that hides the ground in ordinary light. The dark bands are fields of dunes, and the sharper patches are parts seen from closer. The colours were chosen, each standing for one wavelength of infrared. Credit: NASA/JPL/University of Arizona/University of Idaho.',
     },
     chapters: [
       { title: 'What it looks like up close', paras: [
@@ -64,7 +64,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/europa-galileo.jpg', width: 1100, height: 1488,
       alt: 'Half of a pale blue-white globe criss-crossed by long rust-brown lines and blotches, fading into shadow on the right.',
-      caption: '<b>A photograph.</b> Europa, pieced together from pictures taken by NASA’s Galileo spacecraft in 1995 and 1998, in colours close to what the eye would see. The brown lines are cracks in the ice. Credit: NASA/JPL-Caltech/SETI Institute.',
+      caption: '<b data-k="photograph">A photograph.</b> Europa, pieced together from pictures taken by NASA’s Galileo spacecraft in 1995 and 1998, in colours close to what the eye would see. The brown lines are cracks in the ice. Credit: NASA/JPL-Caltech/SETI Institute.',
     },
     chapters: [
       { title: 'What it looks like up close', paras: [
@@ -103,7 +103,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/io-galileo-1999.jpg', width: 900, height: 900,
       alt: 'Io as a yellow, orange and pale green globe dotted with black spots and red rings.',
-      caption: '<b>A photograph, stitched together from many.</b> Io, from NASA’s Galileo spacecraft on 3 July 1999, in colours close to what the eye would see. The dark spots are volcanoes. Credit: NASA/JPL/University of Arizona.',
+      caption: '<b data-k="photograph">A photograph, stitched together from many.</b> Io, from NASA’s Galileo spacecraft on 3 July 1999, in colours close to what the eye would see. The dark spots are volcanoes. Credit: NASA/JPL/University of Arizona.',
     },
     chapters: [
       { title: 'What it looks like up close', paras: [
@@ -140,7 +140,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/ganymede-juno-2021.jpg', width: 898, height: 1050,
       alt: 'Part of a large grey globe with dark old ground, paler grooved bands and bright craters with rays.',
-      caption: '<b>A photograph.</b> Ganymede from NASA’s Juno spacecraft on 7 June 2021. It was taken through one filter, so it is in black and white. Credit: NASA/JPL-Caltech/SwRI/MSSS.',
+      caption: '<b data-k="photograph">A photograph.</b> Ganymede from NASA’s Juno spacecraft on 7 June 2021. It was taken through one filter, so it is in black and white. Credit: NASA/JPL-Caltech/SwRI/MSSS.',
     },
     chapters: [
       { title: 'What it looks like up close', paras: [
@@ -176,7 +176,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/callisto-galileo.jpg', width: 740, height: 753,
       alt: 'A dark brown globe peppered all over with bright white spots, the scars of craters.',
-      caption: '<b>A photograph.</b> Callisto from NASA’s Galileo spacecraft. The bright spots are craters, where impacts dug up cleaner ice. Credit: NASA/JPL/DLR.',
+      caption: '<b data-k="photograph">A photograph.</b> Callisto from NASA’s Galileo spacecraft. The bright spots are craters, where impacts dug up cleaner ice. Credit: NASA/JPL/DLR.',
     },
     chapters: [
       { title: 'What it looks like up close', paras: [
@@ -212,12 +212,12 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     globe: {
       src: '/img/learn/enceladus-cassini-2015.jpg', width: 900, height: 900,
       alt: 'A bright white moon, cratered at the top and crossed lower down by long cracks and ridges.',
-      caption: '<b>A photograph.</b> Enceladus from NASA’s Cassini spacecraft in October 2015, as it closed in for its nearest pass over the south pole. Old craters in the north give way to younger, cracked ground. Credit: NASA/JPL-Caltech/Space Science Institute.',
+      caption: '<b data-k="photograph">A photograph.</b> Enceladus from NASA’s Cassini spacecraft in October 2015, as it closed in for its nearest pass over the south pole. Old craters in the north give way to younger, cracked ground. Credit: NASA/JPL-Caltech/Space Science Institute.',
     },
     picture: {
       src: '/img/learn/enceladus-jets-cassini.jpg', width: 1100, height: 680,
       alt: 'The dark edge of a moon with bright jets of spray rising from it into space.',
-      caption: '<b>A photograph.</b> Jets of water from the hidden ocean of Enceladus, lit from behind by the Sun. Two pictures by NASA’s Cassini spacecraft joined together. Credit: NASA/JPL/Space Science Institute.',
+      caption: '<b data-k="photograph">A photograph.</b> Jets of water from the hidden ocean of Enceladus, lit from behind by the Sun. Two pictures by NASA’s Cassini spacecraft joined together. Credit: NASA/JPL/Space Science Institute.',
     },
     chapters: [
       { title: 'What it looks like up close', paras: [
@@ -252,7 +252,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/triton-voyager2-1989.jpg', width: 1200, height: 933,
       alt: 'A lit crescent-shaped part of a globe, pinkish and pale grey, its lower half covered in bright patchy frost and its upper half in a wrinkled texture.',
-      caption: '<b>A photograph, stitched together from many.</b> Triton from NASA’s Voyager 2 in August 1989. The colours were made from pictures through orange, violet and ultraviolet filters, so they are close to, but not exactly, what the eye would see. The pale frost at the bottom is the southern ice cap. Credit: NASA/JPL/USGS.',
+      caption: '<b data-k="photograph">A photograph, stitched together from many.</b> Triton from NASA’s Voyager 2 in August 1989. The colours were made from pictures through orange, violet and ultraviolet filters, so they are close to, but not exactly, what the eye would see. The pale frost at the bottom is the southern ice cap. Credit: NASA/JPL/USGS.',
     },
     chapters: [
       { title: 'What it looks like up close', paras: [
@@ -287,7 +287,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/moon-near-side-lro.jpg', width: 1100, height: 1100,
       alt: 'The whole face of the Moon in grey, with large dark smooth patches across the upper half and bright, heavily cratered ground in the lower half.',
-      caption: '<b>A photograph.</b> The side of the Moon that always faces the Earth, pieced together from about 1,300 pictures taken by NASA’s Lunar Reconnaissance Orbiter in December 2010. Credit: NASA/GSFC/Arizona State University.',
+      caption: '<b data-k="photograph">A photograph.</b> The side of the Moon that always faces the Earth, pieced together from about 1,300 pictures taken by NASA’s Lunar Reconnaissance Orbiter in December 2010. Credit: NASA/GSFC/Arizona State University.',
     },
     chapters: [
       { title: 'What it looks like up close', paras: [
@@ -323,7 +323,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/pluto-new-horizons.jpg', width: 1100, height: 1100,
       alt: 'The globe of Pluto: a large pale, smooth, heart-shaped plain on the right, dark reddish ground at the lower left, and cratered country round the rest.',
-      caption: '<b>A photograph, with the colours stretched.</b> Pluto on 14 July 2015, from NASA’s New Horizons spacecraft, which combined blue, red and infrared pictures. The colours are enhanced so that the differences between one kind of ground and another show up. The pale heart is Sputnik Planitia. Credit: NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute.',
+      caption: '<b data-k="photograph">A photograph, with the colours stretched.</b> Pluto on 14 July 2015, from NASA’s New Horizons spacecraft, which combined blue, red and infrared pictures. The colours are enhanced so that the differences between one kind of ground and another show up. The pale heart is Sputnik Planitia. Credit: NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute.',
     },
     chapters: [
       { title: 'What it looks like', paras: [
@@ -359,7 +359,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/charon-new-horizons.jpg', width: 1100, height: 1100,
       alt: 'A grey globe with a rust-red cap at the top, a broad belt of cracked ground across its middle and craters scattered below.',
-      caption: '<b>A photograph, with the colours stretched.</b> Charon just before the closest approach of NASA’s New Horizons spacecraft on 14 July 2015. Blue, red and infrared pictures were combined, and the colours are enhanced to bring out differences in the ground. Credit: NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute.',
+      caption: '<b data-k="photograph">A photograph, with the colours stretched.</b> Charon just before the closest approach of NASA’s New Horizons spacecraft on 14 July 2015. Blue, red and infrared pictures were combined, and the colours are enhanced to bring out differences in the ground. Credit: NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute.',
     },
     chapters: [
       { title: 'What it looks like up close', paras: [
@@ -392,7 +392,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/ceres-dawn.jpg', width: 1100, height: 1100,
       alt: 'A grey, round, heavily cratered world, with a small cluster of brilliant white spots inside one crater near the middle.',
-      caption: '<b>A picture made from photographs.</b> Ceres from NASA’s Dawn spacecraft, a view centred on Occator crater, put together from pictures taken from about 385 km up. The bright spots are salt left behind by seeping brine. Credit: NASA/JPL-Caltech/UCLA/MPS/DLR/IDA.',
+      caption: '<b data-k="composite">A composite, made from photographs.</b> Ceres from NASA’s Dawn spacecraft, a view centred on Occator crater, put together from pictures taken from about 385 km up. The bright spots are salt left behind by seeping brine. Credit: NASA/JPL-Caltech/UCLA/MPS/DLR/IDA.',
     },
     chapters: [
       { title: 'What it looks like', paras: [
@@ -428,7 +428,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/vesta-dawn-2011.jpg', width: 900, height: 882,
       alt: 'A grey, battered, not quite round world covered in craters, with long grooves running round its middle.',
-      caption: '<b>A photograph.</b> Vesta on 24 July 2011, from NASA’s Dawn spacecraft at a distance of about 5,200 km. The long grooves run parallel to the equator. Credit: NASA/JPL-Caltech/UCLA/MPS/DLR/IDA.',
+      caption: '<b data-k="photograph">A photograph.</b> Vesta on 24 July 2011, from NASA’s Dawn spacecraft at a distance of about 5,200 km. The long grooves run parallel to the equator. Credit: NASA/JPL-Caltech/UCLA/MPS/DLR/IDA.',
     },
     chapters: [
       { title: 'What it looks like', paras: [
@@ -461,7 +461,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/phobos-hirise-5800km.jpg', width: 1100, height: 1087,
       alt: 'A brown, lumpy, heavily cratered moon cut off by the edge of the frame, with a large crater at the lower right and long shallow grooves running across it.',
-      caption: '<b>A photograph, with processed colour.</b> Phobos on 23 March 2008, from the HiRISE camera on NASA’s Mars Reconnaissance Orbiter at a distance of about 5,800 km. The colours come from three bands of light and are not exactly what an eye would see. The big crater is Stickney. Credit: NASA/JPL-Caltech/University of Arizona.',
+      caption: '<b data-k="photograph">A photograph, with processed colour.</b> Phobos on 23 March 2008, from the HiRISE camera on NASA’s Mars Reconnaissance Orbiter at a distance of about 5,800 km. The colours come from three bands of light and are not exactly what an eye would see. The big crater is Stickney. Credit: NASA/JPL-Caltech/University of Arizona.',
     },
     chapters: [
       { title: 'What it looks like up close', paras: [
@@ -497,7 +497,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/deimos-mro-2009.jpg', width: 1100, height: 564,
       alt: 'Two views of the same small, pale, egg-shaped moon on black, with a few craters and a scale bar of 2 kilometres.',
-      caption: '<b>Two photographs, with processed colour.</b> Deimos from the HiRISE camera on NASA’s Mars Reconnaissance Orbiter, in February 2009, in two different lights about five and a half hours apart, with a scale bar of 2 km. The colours are processed and are not exactly what an eye would see. Credit: NASA/JPL-Caltech/University of Arizona.',
+      caption: '<b data-k="composite">A composite: two photographs, with processed colour.</b> Deimos from the HiRISE camera on NASA’s Mars Reconnaissance Orbiter, in February 2009, in two different lights about five and a half hours apart, with a scale bar of 2 km. The colours are processed and are not exactly what an eye would see. Credit: NASA/JPL-Caltech/University of Arizona.',
     },
     chapters: [
       { title: 'What it looks like up close', paras: [
@@ -529,7 +529,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/mimas-cassini-2010.jpg', width: 1100, height: 1100,
       alt: 'A grey, round, heavily cratered moon with one very large crater with a central peak on the right-hand side.',
-      caption: '<b>A mosaic of photographs.</b> Mimas in February 2010, put together from six pictures by NASA’s Cassini spacecraft. The big crater on the right is Herschel. Credit: NASA/JPL-Caltech/Space Science Institute.',
+      caption: '<b data-k="photograph">A photograph, a mosaic of several.</b> Mimas in February 2010, put together from six pictures by NASA’s Cassini spacecraft. The big crater on the right is Herschel. Credit: NASA/JPL-Caltech/Space Science Institute.',
     },
     chapters: [
       { title: 'What it looks like up close', paras: [
@@ -561,7 +561,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/iapetus-cassini-2009.jpg', width: 1100, height: 539,
       alt: 'Two round views of the same moon side by side: the left one almost entirely dark brown, the right one pale cream with scattered dark craters.',
-      caption: '<b>Two processed photographs.</b> Iapetus from NASA’s Cassini spacecraft: its dark side on the left and its bright side on the right. Credit: NASA/JPL/Space Science Institute.',
+      caption: '<b data-k="composite">A composite: two processed photographs.</b> Iapetus from NASA’s Cassini spacecraft: its dark side on the left and its bright side on the right. Credit: NASA/JPL/Space Science Institute.',
     },
     chapters: [
       { title: 'What it looks like up close', paras: [
@@ -594,7 +594,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/miranda-voyager2-1986.jpg', width: 571, height: 574,
       alt: 'A grey, round moon crossed by a patchwork of ridged and grooved ground, with a band of grooved, striped ground on the left, a bright chevron at the bottom and craters scattered over the rest.',
-      caption: '<b>A photograph.</b> Miranda on 24 January 1986, from NASA’s Voyager 2 spacecraft. Voyager passed closer to Miranda than to any other moon of Uranus. Only the south, which was lit by the Sun, was seen. Credit: NASA/JPL-Caltech.',
+      caption: '<b data-k="photograph">A photograph.</b> Miranda on 24 January 1986, from NASA’s Voyager 2 spacecraft. Voyager passed closer to Miranda than to any other moon of Uranus. Only the south, which was lit by the Sun, was seen. Credit: NASA/JPL-Caltech.',
     },
     chapters: [
       { title: 'What it looks like up close', paras: [
@@ -626,7 +626,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/ariel-voyager2-1986.jpg', width: 845, height: 650,
       alt: 'The curved edge of a pinkish-grey moon, with bright patches, craters and long straight valleys running across it.',
-      caption: '<b>A photograph, in colour.</b> Part of Ariel on 24 January 1986, from NASA’s Voyager 2 spacecraft. The straight valleys are fault canyons, and the ground between them is cratered. Credit: NASA/JPL.',
+      caption: '<b data-k="photograph">A photograph, in colour.</b> Part of Ariel on 24 January 1986, from NASA’s Voyager 2 spacecraft. The straight valleys are fault canyons, and the ground between them is cratered. Credit: NASA/JPL.',
     },
     chapters: [
       { title: 'What it looks like up close', paras: [
@@ -658,7 +658,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/umbriel-voyager2-1986.jpg', width: 400, height: 400,
       alt: 'A dark grey, round moon thickly covered in craters, with a small bright patch on the top edge.',
-      caption: '<b>A photograph.</b> Umbriel on 24 January 1986, from NASA’s Voyager 2 spacecraft, the most detailed picture of it. The small bright patch at the top edge is the bright ring. Credit: NASA/JPL.',
+      caption: '<b data-k="photograph">A photograph.</b> Umbriel on 24 January 1986, from NASA’s Voyager 2 spacecraft, the most detailed picture of it. The small bright patch at the top edge is the bright ring. Credit: NASA/JPL.',
     },
     chapters: [
       { title: 'What it looks like up close', paras: [
@@ -689,7 +689,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/titania-voyager2-1986.jpg', width: 784, height: 560,
       alt: 'A pale grey, round moon with bright streaks and many circular craters, and a long curved valley near its right edge.',
-      caption: '<b>A photograph.</b> Titania on 24 January 1986, from NASA’s Voyager 2 spacecraft at a distance of about 500,000 km. A long canyon curves near the right-hand edge. Credit: NASA/JPL.',
+      caption: '<b data-k="photograph">A photograph.</b> Titania on 24 January 1986, from NASA’s Voyager 2 spacecraft at a distance of about 500,000 km. A long canyon curves near the right-hand edge. Credit: NASA/JPL.',
     },
     chapters: [
       { title: 'What it looks like up close', paras: [
@@ -720,7 +720,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/oberon-voyager2-1986.jpg', width: 500, height: 500,
       alt: 'A pale, pinkish-grey, round moon thickly covered in craters, some with bright rays spreading from them and some with dark floors.',
-      caption: '<b>A photograph, in colour.</b> Oberon on 24 January 1986, from NASA’s Voyager 2 spacecraft. Several large craters have bright rays, and some have dark floors. Credit: NASA/JPL.',
+      caption: '<b data-k="photograph">A photograph, in colour.</b> Oberon on 24 January 1986, from NASA’s Voyager 2 spacecraft. Several large craters have bright rays, and some have dark floors. Credit: NASA/JPL.',
     },
     chapters: [
       { title: 'What it looks like up close', paras: [
@@ -750,7 +750,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/hyperion-cassini-2011.jpg', width: 940, height: 940,
       alt: 'A grey, lumpy, crescent-shaped moon pitted all over with deep craters, lit from one side against black.',
-      caption: '<b>A photograph.</b> The sunlit southern part of Hyperion, from NASA’s Cassini spacecraft. The moon’s south pole is near the bottom of the lit ground. Credit: NASA/JPL/Space Science Institute.',
+      caption: '<b data-k="photograph">A photograph.</b> The sunlit southern part of Hyperion, from NASA’s Cassini spacecraft. The moon’s south pole is near the bottom of the lit ground. Credit: NASA/JPL/Space Science Institute.',
     },
     chapters: [
       { title: 'What it looks like up close', paras: [
@@ -782,7 +782,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/eros-near-2000.jpg', width: 760, height: 838,
       alt: 'A grey, elongated, cratered rock with a saddle-shaped dip in the middle, lit from the right against black.',
-      caption: '<b>A picture made from photographs.</b> The northern half of Eros, put together from pictures taken by NASA’s NEAR Shoemaker spacecraft in 2000. The dip in the middle is the saddle. Credit: NASA/JPL/JHUAPL.',
+      caption: '<b data-k="composite">A composite, made from photographs.</b> The northern half of Eros, put together from pictures taken by NASA’s NEAR Shoemaker spacecraft in 2000. The dip in the middle is the saddle. Credit: NASA/JPL/JHUAPL.',
     },
     chapters: [
       { title: 'What it looks like', paras: [
@@ -816,7 +816,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/ida-dactyl-galileo.jpg', width: 580, height: 400,
       alt: 'A large, elongated, cratered rock in a tawny colour with a tiny round moon to its right, and a small boxed inset showing the same rock in grey.',
-      caption: '<b>A photograph, with the colours stretched.</b> Ida and its small moon Dactyl, from NASA’s Galileo spacecraft in 1993. The colours are enhanced to show differences in the ground, and the small inset is Ida in more natural light. Credit: NASA/JPL/USGS.',
+      caption: '<b data-k="photograph">A photograph, with the colours stretched.</b> Ida and its small moon Dactyl, from NASA’s Galileo spacecraft in 1993. The colours are enhanced to show differences in the ground, and the small inset is Ida in more natural light. Credit: NASA/JPL/USGS.',
     },
     chapters: [
       { title: 'What it looks like', paras: [
@@ -848,7 +848,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/gaspra-galileo-1991.jpg', width: 1024, height: 1024,
       alt: 'A grey, angular, lumpy rock with a few craters and flat faces, lit from the left against black.',
-      caption: '<b>A picture made from photographs.</b> Gaspra from NASA’s Galileo spacecraft on 29 October 1991, a mosaic of two pictures taken from 5,300 km about ten minutes before the closest approach. Credit: NASA/JPL.',
+      caption: '<b data-k="composite">A composite, made from photographs.</b> Gaspra from NASA’s Galileo spacecraft on 29 October 1991, a mosaic of two pictures taken from 5,300 km about ten minutes before the closest approach. Credit: NASA/JPL.',
     },
     chapters: [
       { title: 'What it looks like', paras: [
@@ -878,7 +878,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/mathilde-near-1997.jpg', width: 640, height: 398,
       alt: 'Two views of a dark, rounded and craggy rock, the left one partly in shadow and the right one lit from the left.',
-      caption: '<b>Two photographs.</b> Mathilde from NASA’s NEAR Shoemaker spacecraft, on its flyby of 27 June 1997. Only part of the asteroid was lit and seen. Credit: NASA/JPL/JHUAPL.',
+      caption: '<b data-k="composite">A composite of two photographs.</b> Mathilde from NASA’s NEAR Shoemaker spacecraft, on its flyby of 27 June 1997. Only part of the asteroid was lit and seen. Credit: NASA/JPL/JHUAPL.',
     },
     chapters: [
       { title: 'What it looks like', paras: [
@@ -910,7 +910,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/dimorphos-dart-2-seconds.jpg', width: 1100, height: 1100,
       alt: 'A grey surface completely covered in sharp-edged boulders and rubble, lit from one side, filling the whole picture.',
-      caption: '<b>A photograph.</b> The surface of Dimorphos, the small moon of Didymos, about two seconds before NASA’s DART spacecraft hit it on 26 September 2022. Credit: NASA/Johns Hopkins APL.',
+      caption: '<b data-k="photograph">A photograph.</b> The surface of Dimorphos, the small moon of Didymos, about two seconds before NASA’s DART spacecraft hit it on 26 September 2022. Credit: NASA/Johns Hopkins APL.',
     },
     chapters: [
       { title: 'What it looks like', paras: [
@@ -942,7 +942,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/comet-hartley-2-epoxi-2010.jpg', width: 509, height: 444,
       alt: 'A grey, peanut-shaped lump of rock and ice against black, with bright jets spraying from its right-hand end.',
-      caption: '<b>A photograph.</b> The nucleus of comet Hartley 2 from NASA’s EPOXI mission on 4 November 2010, with jets of dust and ice spraying from its ends. Credit: NASA/JPL-Caltech/UMD.',
+      caption: '<b data-k="photograph">A photograph.</b> The nucleus of comet Hartley 2 from NASA’s EPOXI mission on 4 November 2010, with jets of dust and ice spraying from its ends. Credit: NASA/JPL-Caltech/UMD.',
     },
     chapters: [
       { title: 'Its tail and its head', paras: [
@@ -975,7 +975,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/wild-2-stardust-2004.jpg', width: 390, height: 352,
       alt: 'A pitted, rounded grey lump on a grey background, with steep-sided hollows and rough ground.',
-      caption: '<b>A photograph.</b> The nucleus of comet Wild 2, from the navigation camera of NASA’s Stardust spacecraft on 2 January 2004. Credit: NASA/JPL-Caltech.',
+      caption: '<b data-k="photograph">A photograph.</b> The nucleus of comet Wild 2, from the navigation camera of NASA’s Stardust spacecraft on 2 January 2004. Credit: NASA/JPL-Caltech.',
     },
     chapters: [
       { title: 'Its tail and its head', paras: [
@@ -1007,7 +1007,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/tempel-1-deep-impact-2005.jpg', width: 900, height: 900,
       alt: 'A grey, lumpy, cratered comet nucleus lit from the left, with a huge burst of white light and rays at its lower right edge.',
-      caption: '<b>A photograph.</b> Comet Tempel 1 on 4 July 2005, 67 seconds after NASA’s Deep Impact probe hit it, taken by the camera on the main spacecraft. The flash is sunlight on the cloud thrown up by the hit. Credit: NASA/JPL-Caltech/UMD.',
+      caption: '<b data-k="photograph">A photograph.</b> Comet Tempel 1 on 4 July 2005, 67 seconds after NASA’s Deep Impact probe hit it, taken by the camera on the main spacecraft. The flash is sunlight on the cloud thrown up by the hit. Credit: NASA/JPL-Caltech/UMD.',
     },
     chapters: [
       { title: 'Its tail and its head', paras: [
@@ -1040,7 +1040,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/borrelly-deep-space-1-2001.jpg', width: 500, height: 500,
       alt: 'A bright white, elongated, bowling-pin-shaped comet nucleus on black, with faint jets of dust streaming from it to the lower left.',
-      caption: '<b>A photograph, brightened.</b> Comet Borrelly on 22 September 2001, from NASA’s Deep Space 1 spacecraft. The picture is enhanced to show dust streaming off, which is why the nucleus looks so white. Credit: NASA/JPL.',
+      caption: '<b data-k="photograph">A photograph, brightened.</b> Comet Borrelly on 22 September 2001, from NASA’s Deep Space 1 spacecraft. The picture is enhanced to show dust streaming off, which is why the nucleus looks so white. Credit: NASA/JPL.',
     },
     chapters: [
       { title: 'Its tail and its head', paras: [
@@ -1072,7 +1072,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/bennu-osiris-rex-regolith.jpg', width: 1100, height: 731,
       alt: 'A rough grey surface strewn with rocks of every size, with two smaller close-up views at the right, one of rubble and one of a smoother patch.',
-      caption: '<b>Photographs.</b> A part of Bennu’s northern hemisphere, about 180 m wide, from NASA’s OSIRIS-REx spacecraft: a wide view at the left and two close-ups at the right. There are boulders everywhere, and a smooth “pond” of finer material. Credit: NASA/Goddard/University of Arizona.',
+      caption: '<b data-k="photograph">Photographs.</b> A part of Bennu’s northern hemisphere, about 180 m wide, from NASA’s OSIRIS-REx spacecraft: a wide view at the left and two close-ups at the right. There are boulders everywhere, and a smooth “pond” of finer material. Credit: NASA/Goddard/University of Arizona.',
     },
     chapters: [
       { title: 'What it looks like', paras: [
@@ -1105,7 +1105,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/comet-hale-bopp-1997-eso.jpg', width: 1100, height: 773,
       alt: 'A comet with a bright head and two tails against a field of stars: a straight blue one and a wide, curved, cream-coloured one.',
-      caption: '<b>A photograph.</b> Comet Hale-Bopp on 14 March 1997. It has two tails. The straight blue one is gas, blown directly away from the Sun by the wind. The wide pale one is dust, which lags behind along the comet’s path. Credit: ESO/E. Slawik, CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph.</b> Comet Hale-Bopp on 14 March 1997. It has two tails. The straight blue one is gas, blown directly away from the Sun by the wind. The wide pale one is dust, which lags behind along the comet’s path. Credit: ESO/E. Slawik, CC BY 4.0.',
     },
     chapters: [
       { title: 'Its tail and its head', paras: [
@@ -1136,7 +1136,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/phoebe-cassini-2004.jpg', width: 1100, height: 733,
       alt: 'Two grey, heavily cratered crescents of a moon facing each other against black, with bright streaks running down the wall of a large crater at the top of each.',
-      caption: '<b>Photographs.</b> Phoebe on 11 June 2004, seen by NASA’s Cassini spacecraft on the way in (left) and on the way out (right). The bright streaks are on the walls of craters, where the dark surface has slid away. Credit: NASA/JPL-Caltech/Space Science Institute.',
+      caption: '<b data-k="photograph">Photographs.</b> Phoebe on 11 June 2004, seen by NASA’s Cassini spacecraft on the way in (left) and on the way out (right). The bright streaks are on the walls of craters, where the dark surface has slid away. Credit: NASA/JPL-Caltech/Space Science Institute.',
     },
     chapters: [
       { title: 'What it looks like up close', paras: [
@@ -1169,7 +1169,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/nereid-voyager2-1989.jpg', width: 200, height: 200,
       alt: 'A small, faint, lumpy grey blob in the middle of a black square.',
-      caption: '<b>A photograph.</b> Nereid from NASA’s Voyager 2 spacecraft on 24 August 1989, at a distance of 4.7 million km. This is the best picture there is, and it is enlarged here from a very small original. Credit: NASA/JPL.',
+      caption: '<b data-k="photograph">A photograph.</b> Nereid from NASA’s Voyager 2 spacecraft on 24 August 1989, at a distance of 4.7 million km. This is the best picture there is, and it is enlarged here from a very small original. Credit: NASA/JPL.',
     },
     chapters: [
       { title: 'What it looks like up close', paras: [
@@ -1200,7 +1200,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/comet-67p-rosetta-navcam-2014.jpg', width: 1024, height: 1024,
       alt: 'A grey, rough-surfaced, two-lobed rock against black: a smaller lump on the left joined by a narrow neck to a larger lump on the right, with sharp shadows.',
-      caption: '<b>A photograph.</b> The nucleus of comet 67P from about 83 km away on 20 August 2014, taken by the navigation camera of ESA’s Rosetta spacecraft. The whole nucleus is about 4 km across. Credit: ESA/Rosetta/NAVCAM, <a href="https://creativecommons.org/licenses/by-sa/3.0/igo/">CC BY-SA 3.0 IGO</a>. Recompressed, otherwise unchanged.',
+      caption: '<b data-k="photograph">A photograph.</b> The nucleus of comet 67P from about 83 km away on 20 August 2014, taken by the navigation camera of ESA’s Rosetta spacecraft. The whole nucleus is about 4 km across. Credit: ESA/Rosetta/NAVCAM, <a href="https://creativecommons.org/licenses/by-sa/3.0/igo/">CC BY-SA 3.0 IGO</a>. Recompressed, otherwise unchanged.',
     },
     chapters: [
       { title: 'Its tail and its head', paras: [
@@ -1232,7 +1232,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/hygiea-sphere-eso-2019.jpg', width: 1280, height: 824,
       alt: 'A fuzzy, nearly round grey ball with faint lighter and darker patches against black.',
-      caption: '<b>A photograph.</b> Hygiea, taken with the SPHERE instrument on ESO’s Very Large Telescope in Chile, and sharpened by a computer method. It is blurred because Hygiea is far away and small. Credit: ESO/P. Vernazza et al./MISTRAL algorithm (ONERA/CNRS), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Reduced in size.',
+      caption: '<b data-k="photograph">A photograph.</b> Hygiea, taken with the SPHERE instrument on ESO’s Very Large Telescope in Chile, and sharpened by a computer method. It is blurred because Hygiea is far away and small. Credit: ESO/P. Vernazza et al./MISTRAL algorithm (ONERA/CNRS), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Reduced in size.',
     },
     chapters: [
       { title: 'What it looks like', paras: [
@@ -1263,7 +1263,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/pallas-sphere-eso-2020.jpg', width: 1280, height: 638,
       alt: 'Two views of a grey, roughly round, dimpled ball against black, with a bright spot near the upper left of the right-hand view.',
-      caption: '<b>Photographs.</b> Two views of Pallas, taken with the SPHERE instrument on ESO’s Very Large Telescope in Chile, and sharpened by a computer method. The pictures were released in February 2020. They are blurred because Pallas is far away. The bright spot in the right-hand view is in the southern half. Credit: ESO/M. Marsset et al./MISTRAL algorithm (ONERA/CNRS), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Reduced in size.',
+      caption: '<b data-k="photograph">Photographs.</b> Two views of Pallas, taken with the SPHERE instrument on ESO’s Very Large Telescope in Chile, and sharpened by a computer method. The pictures were released in February 2020. They are blurred because Pallas is far away. The bright spot in the right-hand view is in the southern half. Credit: ESO/M. Marsset et al./MISTRAL algorithm (ONERA/CNRS), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Reduced in size.',
     },
     chapters: [
       { title: 'What it looks like', paras: [
@@ -1293,7 +1293,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/makemake-hubble-2015.jpg', width: 1280, height: 1280,
       alt: 'A very bright white dot with faint rays across it, and a tiny, much fainter dot just above and to its left.',
-      caption: '<b>A photograph.</b> Makemake and its moon, from the Hubble Space Telescope, April 2015. The moon is the faint dot above the bright glare of Makemake. Credit: NASA, ESA, and A. Parker and M. Buie (Southwest Research Institute), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Reduced in size.',
+      caption: '<b data-k="photograph">A photograph.</b> Makemake and its moon, from the Hubble Space Telescope, April 2015. The moon is the faint dot above the bright glare of Makemake. Credit: NASA, ESA, and A. Parker and M. Buie (Southwest Research Institute), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Reduced in size.',
     },
     chapters: [
       { title: 'What it looks like', paras: [
@@ -1801,7 +1801,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/tethys-cassini-2017.jpg', width: 1020, height: 1020,
       alt: 'A round, pale grey, heavily cratered moon lit from the left, with one huge crater with a mountainous middle on its left side.',
-      caption: '<b>A photograph.</b> Tethys, from NASA’s Cassini spacecraft, released in 2017. The large crater with the mountainous middle, on the left, is Odysseus. Credit: NASA/JPL-Caltech/Space Science Institute. Saved at its original size.',
+      caption: '<b data-k="photograph">A photograph.</b> Tethys, from NASA’s Cassini spacecraft, released in 2017. The large crater with the mountainous middle, on the left, is Odysseus. Credit: NASA/JPL-Caltech/Space Science Institute. Saved at its original size.',
     },
     chapters: [
       { title: 'What it looks like up close', paras: [
@@ -1832,7 +1832,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/dione-cassini-2015.jpg', width: 1020, height: 1020,
       alt: 'A close view of the curved edge of a grey, deeply cratered moon, with long straight cliffs and a large crater with a flat floor near the middle.',
-      caption: '<b>A photograph.</b> Dione, from NASA’s Cassini spacecraft during a close flyby on 16 June 2015, with part of the moon in shadow on the right. Credit: NASA/JPL-Caltech/Space Science Institute. Saved at its original size.',
+      caption: '<b data-k="photograph">A photograph.</b> Dione, from NASA’s Cassini spacecraft during a close flyby on 16 June 2015, with part of the moon in shadow on the right. Credit: NASA/JPL-Caltech/Space Science Institute. Saved at its original size.',
     },
     chapters: [
       { title: 'What it looks like up close', paras: [
@@ -1863,7 +1863,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/rhea-cassini-2005.jpg', width: 1100, height: 1100,
       alt: 'A large round grey moon, covered in craters of every size, brighter at the bottom than at the top.',
-      caption: '<b>A mosaic of photographs.</b> Rhea, put together from 21 pictures taken by NASA’s Cassini spacecraft and released in 2005. The great basin Tirawa is just above and to the right of the middle. Credit: NASA/JPL/Space Science Institute. Reduced in size.',
+      caption: '<b data-k="photograph">A photograph, a mosaic of several.</b> Rhea, put together from 21 pictures taken by NASA’s Cassini spacecraft and released in 2005. The great basin Tirawa is just above and to the right of the middle. Credit: NASA/JPL/Space Science Institute. Reduced in size.',
     },
     chapters: [
       { title: 'What it looks like up close', paras: [

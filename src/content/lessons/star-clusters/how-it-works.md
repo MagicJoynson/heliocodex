@@ -42,7 +42,7 @@ The Pleiades are the best known. The cluster is roughly 445 light years away, th
 
 <figure class="photo">
   <img src="/img/learn/charts/cluster-sizes.svg" alt="Two bars on a scale where each step is ten times the last. An open cluster holds from a few dozen to a few thousand stars, and the Pleiades has over 1,000. A globular cluster holds from several thousand to millions, and M13 has over 100,000." width="800" height="646" loading="lazy" />
-  <figcaption><b>A chart.</b> How many stars the two kinds hold. The bars show the ranges in the table above, drawn roughly. The dots are the Pleiades and M13, each with more than the number shown. Each step along the bottom is ten times the one before.</figcaption>
+  <figcaption><b data-k="diagram">A diagram.</b> How many stars the two kinds hold. The bars show the ranges in the table above, drawn roughly. The dots are the Pleiades and M13, each with more than the number shown. Each step along the bottom is ten times the one before. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
 Old stars are mostly reddish, the hot blue ones having burnt out long ago, so a globular cluster looks redder than an open one. Our neighbour galaxy Andromeda has over 400 of them.

@@ -41,5 +41,5 @@ In 2019 astronomers published the first picture of this. It shows a glowing ring
 
 <figure class="photo">
   <img src="/img/learn/sagittarius-a-star-eht.jpg" alt="A glowing orange ring with three brighter knots round a dark centre." width="1200" height="1200" loading="lazy" />
-  <figcaption><b>A photograph.</b> A second black hole, with the same glowing ring round a dark middle: Sagittarius A*, the black hole at the centre of our own galaxy, 27,000 light years away. Made from radio waves and published on 12 May 2022. The colour was chosen. Credit: EHT Collaboration, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> A second black hole, with the same glowing ring round a dark middle: Sagittarius A*, the black hole at the centre of our own galaxy, 27,000 light years away. Made from radio waves and published on 12 May 2022. The colour was chosen. Credit: EHT Collaboration, CC BY 4.0.</figcaption>
 </figure>

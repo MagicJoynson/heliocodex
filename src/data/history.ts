@@ -28,7 +28,7 @@ export const EPISODES: Episode[] = [
     picture: {
       src: '/img/learn/galileo-moon-drawings-1610.jpg', width: 937, height: 1300,
       alt: 'Five ink-wash drawings of the Moon in different phases, each with a ragged boundary between light and dark.',
-      caption: '<b>Drawings, not photographs.</b> The Moon as Galileo drew it from what he saw through his telescope, printed in his book of 1610. Public domain, by way of Wikimedia Commons.',
+      caption: '<b data-k="diagram">Drawings, not photographs.</b> The Moon as Galileo drew it from what he saw through his telescope, printed in his book of 1610. Public domain, by way of Wikimedia Commons.',
     },
     chapters: [
       { title: 'What he saw', paras: [
@@ -65,7 +65,7 @@ export const EPISODES: Episode[] = [
     picture: {
       src: '/img/learn/venus-transit-2012-sdo.jpg', width: 1300, height: 731,
       alt: 'The Sun in orange with a small black disc at its edge, which is Venus, and a few small dark sunspots.',
-      caption: '<b>A real picture, from 2012.</b> Venus, the black disc, at the edge of the Sun on 6 June 2012, seen by NASA’s Solar Dynamics Observatory. It is not from 1761 or 1769. The orange colour was chosen. Credit: NASA/SDO, HMI.',
+      caption: '<b data-k="photograph">A photograph, from 2012.</b> Venus, the black disc, at the edge of the Sun on 6 June 2012, seen by NASA’s Solar Dynamics Observatory. It is not from 1761 or 1769. The orange colour was chosen. Credit: NASA/SDO, HMI.',
     },
     chapters: [
       { title: 'The idea', paras: [
@@ -138,7 +138,7 @@ export const EPISODES: Episode[] = [
     picture: {
       src: '/img/learn/neptune-voyager-2.jpg', width: 1100, height: 1098,
       alt: 'The deep blue globe of Neptune with a dark oval storm and thin white clouds.',
-      caption: '<b>A photograph, with chosen colours.</b> Neptune from Voyager 2 in August 1989, the only spacecraft to have been there. It is made from images taken through green and orange filters, and the blue is stronger than the eye would see. Credit: NASA/JPL.',
+      caption: '<b data-k="photograph">A photograph, with chosen colours.</b> Neptune from Voyager 2 in August 1989, the only spacecraft to have been there. It is made from images taken through green and orange filters, and the blue is stronger than the eye would see. Credit: NASA/JPL.',
     },
     chapters: [
       { title: 'A planet found with sums', paras: [

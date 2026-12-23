@@ -53,7 +53,7 @@ The Gaia spacecraft measured the parallax of Cepheids in the Milky Way, which fi
 
 <figure class="photo">
   <img src="/img/learn/charts/distance-ladder.svg" alt="A ladder of four rungs with arrows pointing up. From the bottom: parallax, which reaches stars in our own galaxy; Cepheids, galaxies out to about 130 million light years; Type Ia supernovae, far beyond the Cepheids; redshift, everything further still." width="800" height="760" loading="lazy" />
-  <figcaption><b>A diagram.</b> The four rungs of the ladder, with the nearest at the bottom. It shows the order of the rungs, not a scale of distance. Each rung is set by the one below it.</figcaption>
+  <figcaption><b data-k="diagram">A diagram.</b> The four rungs of the ladder, with the nearest at the bottom. It shows the order of the rungs, not a scale of distance. Each rung is set by the one below it. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
 A mistake on a low rung is carried up to every rung above, which is why so much work goes into the bottom of the ladder.

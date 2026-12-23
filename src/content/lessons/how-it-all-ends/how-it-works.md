@@ -48,5 +48,5 @@ The last four rows are from Fred Adams and Gregory Laughlin's paper of 1997, whi
 
 <figure class="photo">
   <img src="/img/learn/andromeda-hubble-mosaic.jpg" alt="A long, narrow picture of a tilted spiral galaxy: a bright yellow centre, lanes of dark dust and a blue outer rim crowded with stars." width="2000" height="373" loading="lazy" />
-  <figcaption><b>A photograph.</b> The Andromeda galaxy, pieced together from more than 600 pictures taken by the Hubble Space Telescope over ten years. About 200 million separate stars can be told apart in the full picture. Credit: NASA, ESA, B. Williams (University of Washington), CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> The Andromeda galaxy, pieced together from more than 600 pictures taken by the Hubble Space Telescope over ten years. About 200 million separate stars can be told apart in the full picture. Credit: NASA, ESA, B. Williams (University of Washington), CC BY 4.0.</figcaption>
 </figure>

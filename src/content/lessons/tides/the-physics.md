@@ -80,7 +80,7 @@ half the stretch along the line, pointing inwards. So the tide stretches the Ear
 
 <figure class="photo">
   <img src="/img/learn/charts/tide-stretch-and-squeeze.svg" alt="A drawing of the Earth with arrows round its edge. Arrows on the sides facing towards and away from the Moon point outwards and are long; arrows at the top and bottom point inwards and are half as long. A dashed oval round the Earth is stretched along the line to the Moon." width="800" height="560" loading="lazy" />
-  <figcaption><b>A drawing.</b> The tidal pull at sixteen points round the Earth, worked out from the formulas on this page. The arrows show its direction and relative size; the Moon is far off to the right. The dashed oval is the shape the water would take, drawn millions of times taller than it is.</figcaption>
+  <figcaption><b data-k="diagram">A diagram.</b> The tidal pull at sixteen points round the Earth, worked out from the formulas on this page. The arrows show its direction and relative size; the Moon is far off to the right. The dashed oval is the shape the water would take, drawn millions of times taller than it is. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
 **Step four: one formula for everywhere.** Both results come from one expression, the tidal potential, which gives the energy per kilogram at a point on the surface at angle $\theta$ from the line to the Moon:

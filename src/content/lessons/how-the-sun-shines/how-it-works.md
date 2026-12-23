@@ -52,7 +52,7 @@ In the 1960s Raymond Davis set out to catch a few, with a tank of cleaning fluid
 
 <figure class="photo">
   <img src="/img/learn/charts/how-long-the-sun-could-shine.svg" alt="A chart of three bars: burning like coal, about 5,000 years; shrinking under its own weight, about 30 million years; fusing hydrogen, about 10 billion years." width="800" height="420" loading="lazy" />
-  <figcaption><b>A chart.</b> How long the Sun could keep up its present output on three different sources of energy. The bars are drawn so that equal steps along mean equal multiplications. Only the last is long enough to fit the age of the Earth.</figcaption>
+  <figcaption><b data-k="diagram">A diagram.</b> How long the Sun could keep up its present output on three different sources of energy. The bars are drawn so that equal steps along mean equal multiplications. Only the last is long enough to fit the age of the Earth. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
 **The sums.** Three short sums carry the whole argument, and each uses the Sun's measured output of 383 million million million million watts (380 in round figures).

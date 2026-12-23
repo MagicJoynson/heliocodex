@@ -42,7 +42,7 @@ questions:
 
 <figure class="photo">
   <img src="/img/learn/charts/artemis-flights.svg" alt="A time line from 2022 to 2029 with five Artemis flights. I in late 2022 and II in spring 2026 are filled dots, before today. III in 2027 and IV and V in 2028 are open dots, after today." width="800" height="280" loading="lazy" />
-  <figcaption><b>A chart.</b> The five Artemis flights in order. The two flown are filled in; the three still planned are open, placed where the plans stood on 13 November 2026. Planned dates are drawn mid-year or early and late in the year, as the plans give them, not on exact days.</figcaption>
+  <figcaption><b data-k="diagram">A diagram.</b> The five Artemis flights in order. The two flown are filled in; the three still planned are open, placed where the plans stood on 13 November 2026. Planned dates are drawn mid-year or early and late in the year, as the plans give them, not on exact days. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
 | Flight | What it is for |
@@ -61,7 +61,7 @@ China is following its own path. It is building a rocket, Long March 10, a capsu
 
 <figure class="photo">
   <img src="/img/learn/earth-crescent-over-moon-artemis-ii.jpg" alt="A half-lit grey Moon covered in craters, with a small bright crescent Earth hanging above it in black space. Faint blurred blobs of light float in the dark." width="1100" height="733" loading="lazy" />
-  <figcaption><b>A photograph.</b> A thin crescent Earth over the far side of the Moon, taken by the Artemis II crew on 6 April 2026. They were the first people to fly round the Moon since Apollo 17 in 1972. The faint blobs are reflections in the spacecraft's window. Credit: NASA.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> A thin crescent Earth over the far side of the Moon, taken by the Artemis II crew on 6 April 2026. They were the first people to fly round the Moon since Apollo 17 in 1972. The faint blobs are reflections in the spacecraft's window. Credit: NASA.</figcaption>
 </figure>
 
 **Why fuel made on the Moon is worth so much.** To leave a world for good, a spacecraft has to reach its escape velocity. From the Earth that is 11.2 km a second. From the Moon it is 2.38 km a second. The energy needed for each kilogram goes with the square of the speed, so lifting a kilogram clear of the Moon takes about 22 times less energy than lifting it clear of the Earth (a sum: 11.2 ÷ 2.38 = 4.7, and 4.7 × 4.7 = 22). There is no air on the Moon to push through either. Water, oxygen and fuel made there and sent onwards start with a huge head start.

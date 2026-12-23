@@ -39,7 +39,7 @@ The Sun is somewhere in the middle, and brighter than most of its neighbours.
 
 <figure class="photo">
   <img src="/img/learn/omega-centauri-hubble.jpg" alt="A field packed with thousands of stars: many yellow-white, some bright blue, some orange and red." width="1100" height="562" loading="lazy" />
-  <figcaption><b>A photograph.</b> About 100,000 stars in the heart of the cluster Omega Centauri, in their real colours. Credit: NASA, ESA and the Hubble SM4 ERO Team, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> About 100,000 stars in the heart of the cluster Omega Centauri, in their real colours. Credit: NASA, ESA and the Hubble SM4 ERO Team, CC BY 4.0.</figcaption>
 </figure>
 
 **Different colours, different heat.** Look at the stars on a clear night and you will see that they are not all white. Some are bluish and some are orange or red. The colour shows how hot the surface is. Blue stars are the hottest, and red stars are the coolest. The Sun is in between, with a surface of about 5,500 degrees Celsius.

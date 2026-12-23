@@ -63,5 +63,5 @@ The oldest light of all was given off by glowing gas at about 3,000 degrees, whe
 
 <figure class="photo">
   <img src="/img/learn/hubble-ultra-deep-field.jpg" alt="A black field scattered with hundreds of small galaxies of many shapes and colours: blue spirals, yellow ovals and tiny red smudges." width="1100" height="1100" loading="lazy" />
-  <figcaption><b>A photograph.</b> The Hubble Ultra Deep Field. The smallest, reddest smudges are the most distant galaxies in the picture, and stretching is one of the reasons they are red. Credit: NASA, ESA, S. Beckwith (STScI) and the HUDF Team, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> The Hubble Ultra Deep Field. The smallest, reddest smudges are the most distant galaxies in the picture, and stretching is one of the reasons they are red. Credit: NASA, ESA, S. Beckwith (STScI) and the HUDF Team, CC BY 4.0.</figcaption>
 </figure>

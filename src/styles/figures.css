@@ -1,9 +1,11 @@
 /* One caption for every picture (HR-031): it opens with the kind in plain words ("A photograph."), then says what it
    is, how big or how far where that tells the reader something, and the credit, with a colour note where the colours
    are not what the eye would see. */
-/* the lesson pages' own style: the body serif, as written, in the quiet amber; the same everywhere */
-figure figcaption b[data-k] { font: 400 .9375rem/1.4 Spectral, 'Spectral Fallback', Georgia, serif !important; font-style: normal !important; letter-spacing: 0 !important; text-transform: none !important; color: #e9c48a !important; margin-right: .5rem; }
+/* as written, in the quiet amber, in the same face as the rest of its caption */
+figure figcaption b[data-k] { font-family: inherit !important; font-size: .9375rem; font-weight: 400 !important; font-style: normal !important; letter-spacing: 0 !important; text-transform: none !important; color: #e9c48a !important; margin-right: .5rem; }
 figure figcaption .cap-scale, figure figcaption .cap-credit, figure figcaption .cap-colour { display: block; margin-top: .3rem; font-style: normal; }
 figure figcaption .cap-credit, figure figcaption .cap-colour { opacity: .82; }
 /* in print the badge is ink */
+.plate-kind, .stage-kind { margin: .5rem 0 0; font-size: .9375rem; line-height: 1.45; opacity: .9; }
+.plate-kind .cap-credit, .stage-kind .cap-credit { display: inline; }
 @media print { figure figcaption b[data-k] { color: #000 !important; } }

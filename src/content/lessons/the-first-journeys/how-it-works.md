@@ -75,5 +75,5 @@ In all, 24 people flew to the Moon between December 1968 and December 1972, thre
 
 <figure class="photo">
   <img src="/img/learn/apollo-17-schmitt-boulder.jpg" alt="A small figure in a white spacesuit stands at the left of an enormous split grey boulder. Smooth grey hills rise behind under a black sky." width="1100" height="1140" loading="lazy" />
-  <figcaption><b>A photograph.</b> The geologist Harrison Schmitt beside a split boulder in the Taurus-Littrow valley on 13 December 1972, during the last walk on the Moon. Eugene Cernan took the picture. Credit: NASA.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> The geologist Harrison Schmitt beside a split boulder in the Taurus-Littrow valley on 13 December 1972, during the last walk on the Moon. Eugene Cernan took the picture. Credit: NASA.</figcaption>
 </figure>

@@ -35,14 +35,14 @@ That is an orbit: falling, and missing, for ever.
 
 <figure class="photo">
   <img src="/img/learn/charts/falling-round-the-earth.svg" alt="A drawing of the Earth with a tall mountain on top. Three dashed curves leave the mountain top and fall to the ground, each further round than the last. A fourth path, in gold, goes all the way round the Earth without touching it." width="1240" height="720" loading="lazy" />
-  <figcaption><b>A drawing.</b> Isaac Newton's thought experiment, from his <i>Treatise of the System of the World</i>, published in 1728. Each faster shot falls just as fast as the last but travels further sideways while it falls. The gold path is fast enough that the round ground drops away beneath it as quickly as it falls. The mountain is drawn far too tall: a real one would need to stand above the air, more than 100 km high.</figcaption>
+  <figcaption><b data-k="diagram">A diagram.</b> Isaac Newton's thought experiment, from his <i>Treatise of the System of the World</i>, published in 1728. Each faster shot falls just as fast as the last but travels further sideways while it falls. The gold path is fast enough that the round ground drops away beneath it as quickly as it falls. The mountain is drawn far too tall: a real one would need to stand above the air, more than 100 km high. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
 **It really is that fast.** The International Space Station is an orbiting cannonball with people inside. It flies a few hundred kilometres up at nearly 28,000 km/h, which is about 8 km every second, and goes round the Earth about every 90 minutes. Its crew see the Sun rise and set about sixteen times in every day. The first thing humans ever put into orbit was a metal ball called Sputnik 1, launched by the Soviet Union on 4 October 1957. It carried a simple radio transmitter, and it started the space age.
 
 <figure class="photo">
   <img src="/img/learn/hubble-in-orbit-2009.jpg" alt="The Hubble Space Telescope, a silver tube with two wing-like solar panels, floating above the Earth." width="1100" height="730" loading="lazy" />
-  <figcaption><b>A photograph.</b> Another orbiting cannonball: the Hubble Space Telescope, taken from the space shuttle Atlantis on 19 May 2009. Like the Space Station, it is falling round the Earth and missing it. Credit: NASA.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> Another orbiting cannonball: the Hubble Space Telescope, taken from the space shuttle Atlantis on 19 May 2009. Like the Space Station, it is falling round the Earth and missing it. Credit: NASA.</figcaption>
 </figure>
 
 **Higher is slower.** Gravity is weaker further from the Earth, so a higher orbit needs less speed, and it is also a longer way round. A satellite 35,786 km up takes 23 hours 56 minutes to go once round, exactly as long as the Earth takes to turn once, so it seems to hang over one spot on the equator. Many television and weather satellites sit there. The Moon is about nine times as far from the Earth's middle, at 384,400 km. It moves at only about 1 km every second and takes 27.3 days to go round.

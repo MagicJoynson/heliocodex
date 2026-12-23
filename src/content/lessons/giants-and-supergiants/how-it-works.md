@@ -53,7 +53,7 @@ questions:
 
 <figure class="photo">
   <img src="/img/learn/charts/giant-star-widths.svg" alt="Eight bars showing how wide each star is compared with the Sun. The Sun is a thin line, Arcturus, Aldebaran and Rigel are short, the Sun in 5 billion years is longer, Antares and Betelgeuse reach about a third of the way across, and WOH G64 stretches almost to the right-hand edge, with a paler stretch for the range of published sizes." width="800" height="772" loading="lazy" />
-  <figcaption><b>A chart.</b> The widths in the table, in Suns, on an even scale. Arcturus, Aldebaran and Rigel come from measured sizes in the sky and the star's distance, Antares from an estimated size. The paler part of the WOH G64 bar is the gap between two published figures. The Sun's own future width is given as "more than 200", so its bar shows 200.</figcaption>
+  <figcaption><b data-k="diagram">A diagram.</b> The widths in the table, in Suns, on an even scale. Arcturus, Aldebaran and Rigel come from measured sizes in the sky and the star's distance, Antares from an estimated size. The paler part of the WOH G64 bar is the gap between two published figures. The Sun's own future width is given as "more than 200", so its bar shows 200. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
 **Not all supergiants are red.** Rigel, the blue-white foot of Orion, is a supergiant too. It is 74 times as wide as the Sun, but its surface is at about 12,100 kelvin, twice as hot as the Sun's, and it gives out about 120,000 times the Sun's light, counting every kind, most of it ultraviolet the eye cannot see. In visible light alone it is about 52,000 Suns. It is about 8 million years old. Heavy stars can swing between blue and red more than once before the end.
@@ -68,5 +68,5 @@ questions:
 
 <figure class="photo">
   <img src="/img/learn/antares-surface-vlti.jpg" alt="A blurred orange disc with lighter and darker patches, on black." width="1100" height="1100" loading="lazy" />
-  <figcaption><b>A real picture, built up from four telescopes working as one.</b> The face of the red supergiant Antares, 550 light years away, made at the European Southern Observatory in 2017. Credit: ESO/K. Ohnaka, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="model">A model, built from four telescopes working as one.</b> The face of the red supergiant Antares, 550 light years away, made at the European Southern Observatory in 2017. Credit: ESO/K. Ohnaka, CC BY 4.0.</figcaption>
 </figure>

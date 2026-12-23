@@ -38,7 +38,7 @@ That changed in April 2026, when the four people of Artemis II flew round the fa
 
 <figure class="photo">
   <img src="/img/learn/moon-south-pole-clementine.jpg" alt="A grey cratered landscape seen from straight above, with crater floors near the middle filled with black shadow." width="1100" height="1100" loading="lazy" />
-  <figcaption><b>A photograph.</b> The Moon's south pole from straight above, built from about 1,500 pictures taken by the Clementine spacecraft in 1994. The pole is at the centre. The Sun only ever skims the horizon here, so the black crater floors are always in shadow. Credit: NASA/JPL/USGS.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> The Moon's south pole from straight above, built from about 1,500 pictures taken by the Clementine spacecraft in 1994. The pole is at the centre. The Sun only ever skims the horizon here, so the black crater floors are always in shadow. Credit: NASA/JPL/USGS.</figcaption>
 </figure>
 
 In October 2009 a spacecraft called LCROSS fired a spent rocket stage into one of those craters, Cabeus, and flew through the cloud it threw up. The cloud held water. Other spacecraft have since found the signs of ice on the surface in the shadows round both poles.
@@ -51,14 +51,14 @@ Ice is the most useful thing that could be found there. Melted, it is water to d
 
 <figure class="photo">
   <img src="/img/learn/charts/moon-and-mars-trip-days.svg" alt="A chart of two bars: a crewed trip to lunar orbit, 3.2 days, a very short bar; an uncrewed cruise to Mars and a landing, 203 days, a bar about sixty times longer." width="800" height="250" loading="lazy" />
-  <figcaption><b>A chart.</b> Two real journeys, and not a like-for-like race. Apollo 11 was a crewed fast trip, timed to entering orbit round the Moon (75 hours 50 minutes, NASA); the landing came at about 4.3 days. Perseverance was an uncrewed cruise, timed all the way to landing (30 July 2020 to 18 February 2021, NASA/JPL), on an efficient path and not the fastest possible. The Moon trip is short mainly because the Moon is so near: about 1.3 light seconds away (384,400 km).</figcaption>
+  <figcaption><b data-k="diagram">A diagram.</b> Two real journeys, and not a like-for-like race. Apollo 11 was a crewed fast trip, timed to entering orbit round the Moon (75 hours 50 minutes, NASA); the landing came at about 4.3 days. Perseverance was an uncrewed cruise, timed all the way to landing (30 July 2020 to 18 February 2021, NASA/JPL), on an efficient path and not the fastest possible. The Moon trip is short mainly because the Moon is so near: about 1.3 light seconds away (384,400 km). <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
 The air on Mars is thin, less than one hundredth as thick as the Earth's, and almost all carbon dioxide. It cannot be breathed, but it can be used.
 
 <figure class="photo">
   <img src="/img/learn/moxie-into-perseverance.jpg" alt="People in white protective suits and masks lower a gold box on cables into the open body of a large machine." width="1280" height="720" loading="lazy" />
-  <figcaption><b>A photograph.</b> Engineers lower MOXIE, a gold box 24 by 24 by 31 cm, into the Perseverance rover before it left for Mars in 2020. On Mars it pulled carbon dioxide out of the air and split it to make oxygen. Credit: NASA/JPL-Caltech.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> Engineers lower MOXIE, a gold box 24 by 24 by 31 cm, into the Perseverance rover before it left for Mars in 2020. On Mars it pulled carbon dioxide out of the air and split it to make oxygen. Credit: NASA/JPL-Caltech.</figcaption>
 </figure>
 
 Between 2021 and 2023 MOXIE made oxygen on Mars sixteen times, 122 grams in all. That is about what a small dog breathes in ten hours. It is a tiny amount, but it was the first time anything useful had been made from another planet's air. To fill the tanks of a rocket home, a crew would need a far bigger machine, and a way to turn the oxygen into a liquid and store it.

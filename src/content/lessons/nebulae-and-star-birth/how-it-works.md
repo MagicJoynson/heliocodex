@@ -55,7 +55,7 @@ A heavy star ends in a supernova, which throws its material out at 15,000 to 40,
 
 <figure class="photo">
   <img src="/img/learn/charts/star-birth-cycle.svg" alt="Four steps stacked from top to bottom and joined by arrows: a cold cloud of gas and dust, a protostar heated as it falls in, a star held up by fusion, and a dying star blowing its gas out. A line runs from the last step back up to the first, and below it is the label: the gas mixes into new clouds." width="800" height="636" loading="lazy" />
-  <figcaption><b>A diagram.</b> The round trip described above, from a cold cloud to a star and back into a cloud.</figcaption>
+  <figcaption><b data-k="diagram">A diagram.</b> The round trip described above, from a cold cloud to a star and back into a cloud. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
 **What the 3D view shows.** The view of the night sky draws stars, not clouds, so the Orion Nebula itself is not there. What you can find is where it lies: in Orion, among the stars that hang below the three of the belt.

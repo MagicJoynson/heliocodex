@@ -41,7 +41,7 @@ The nearest is about 250 light years away and the furthest several times that. C
 
 <figure class="photo">
   <img src="/img/learn/charts/orion-in-depth.svg" alt="A bar chart of distances in light years for seven stars of Orion: Bellatrix 250, Betelgeuse 550, Saiph 650, Mintaka 690, Alnitak 740, Rigel 860, and Alnilam nearly 2,000, with its bar drawn paler because the figure is uncertain." width="800" height="608" loading="lazy" />
-  <figcaption><b>A chart.</b> The seven bright stars of Orion by their distance from us, from the table above. Alnilam’s bar is drawn paler because catalogue distances beyond a thousand light years are uncertain.</figcaption>
+  <figcaption><b data-k="diagram">A diagram.</b> The seven bright stars of Orion by their distance from us, from the table above. Alnilam’s bar is drawn paler because catalogue distances beyond a thousand light years are uncertain. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
 **Why the sky changes with the seasons.** The stars are there all the time, but you can only see them at night, and night is the side of the Earth facing away from the Sun. As the Earth goes round the Sun, that side looks out on a different part of space. Each night the stars are a little further west than at the same time the night before, and after a year they are back where they started. A constellation that lies in the direction of the Sun is up only in the daytime and cannot be seen at all.

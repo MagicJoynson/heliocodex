@@ -16,6 +16,6 @@ const longInitials = 'Picture. Credit: A. B. Author, C. D. Other, E. F. Third, G
 assert.equal(oneLineCredit(longInitials, 60).endsWith('CC BY 4.0'), true, 'initials are not sentence ends');
 
 // no "Credit:" marker: the last sentence is the credit
-assert.equal(oneLineCredit('<b>A photograph.</b> A diagram. Public domain, by way of Wikimedia Commons.'), 'Public domain, by way of Wikimedia Commons');
-assert.equal(oneLineCredit('<b>Not a photograph.</b> A crystal. By Erwin Rossen, released into the public domain.'), 'By Erwin Rossen, released into the public domain');
+assert.equal(oneLineCredit('<b data-k="photograph">A photograph.</b> A diagram. Public domain, by way of Wikimedia Commons.'), 'Public domain, by way of Wikimedia Commons');
+assert.equal(oneLineCredit('<b data-k="diagram">A diagram, not a photograph.</b> A crystal. By Erwin Rossen, released into the public domain.'), 'By Erwin Rossen, released into the public domain');
 console.log('credit: all passed');

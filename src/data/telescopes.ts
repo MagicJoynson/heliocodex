@@ -29,7 +29,7 @@ export const SCOPES: Scope[] = [
     picture: {
       src: '/img/learn/hubble-in-orbit-2009.jpg', width: 1100, height: 730,
       alt: 'The Hubble Space Telescope, a silver tube with two wing-like solar panels, floating above the Earth.',
-      caption: '<b>A photograph.</b> Hubble in orbit in 2009, after its last visit from astronauts, cut down in size. Credit: NASA.',
+      caption: '<b data-k="photograph">A photograph.</b> Hubble in orbit in 2009, after its last visit from astronauts, cut down in size. Credit: NASA.',
     },
     chapters: [
       { title: 'What it was built to do', paras: [
@@ -74,7 +74,7 @@ export const SCOPES: Scope[] = [
     picture: {
       src: '/img/learn/webb-mirror-goddard-2017.jpg', width: 1100, height: 1100,
       alt: 'A huge mirror made of gold six-sided pieces standing upright in a hall, with two people in white suits on orange lifts in front of it.',
-      caption: '<b>A photograph.</b> The mirror of the James Webb Space Telescope at NASA’s Goddard Space Flight Center in Maryland, before launch, cut down in size. The two people show its size. Credit: NASA’s Goddard Space Flight Center.',
+      caption: '<b data-k="photograph">A photograph.</b> The mirror of the James Webb Space Telescope at NASA’s Goddard Space Flight Center in Maryland, before launch, cut down in size. The two people show its size. Credit: NASA’s Goddard Space Flight Center.',
     },
     chapters: [
       { title: 'What it was built to do', paras: [
@@ -118,7 +118,7 @@ export const SCOPES: Scope[] = [
     picture: {
       src: '/img/learn/bullet-cluster-xray-chandra.jpg', width: 900, height: 728,
       alt: 'A glowing cloud with a bright cone-shaped clump on its right side, on black.',
-      caption: '<b>A picture made from X-ray data, with the colour chosen.</b> Gas at millions of degrees between the galaxies of the Bullet Cluster, seen by Chandra. This gas is not visible in ordinary light. Credit: NASA/CXC/CfA/M. Markevitch et al.',
+      caption: '<b data-k="photograph">A photograph, from X-ray data, with the colour chosen.</b> Gas at millions of degrees between the galaxies of the Bullet Cluster, seen by Chandra. This gas is not visible in ordinary light. Credit: NASA/CXC/CfA/M. Markevitch et al.',
     },
     chapters: [
       { title: 'What it was built to do', paras: [

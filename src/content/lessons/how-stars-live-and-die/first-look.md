@@ -47,7 +47,7 @@ When the fuel in the middle runs low, a star swells into a giant. What happens n
 
 <figure class="photo">
   <img src="/img/learn/ring-nebula-hubble.jpg" alt="An oval ring of orange gas round a blue middle, with a small white dot at its centre." width="1100" height="1100" loading="lazy" />
-  <figcaption><b>A photograph.</b> The Ring Nebula, about 2,000 light years away, by the Hubble Space Telescope. A star like the Sun has let its outer layers drift away. The small dot in the middle is what is left of it, a white dwarf. Credit: NASA, ESA and C. Robert O'Dell (Vanderbilt University), CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> The Ring Nebula, about 2,000 light years away, by the Hubble Space Telescope. A star like the Sun has let its outer layers drift away. The small dot in the middle is what is left of it, a white dwarf. Credit: NASA, ESA and C. Robert O'Dell (Vanderbilt University), CC BY 4.0.</figcaption>
 </figure>
 
 **A violent ending.** A star of more than about eight Suns ends in a very different way. It goes on finding new fuel, each burning faster than the last, until its middle is iron, which gives no more energy. With nothing left to hold it up, the middle falls in on itself in less than a second, and the rest of the star is thrown out in an explosion called a supernova. For a few weeks one supernova can outshine a whole galaxy of stars.
@@ -58,7 +58,7 @@ When the fuel in the middle runs low, a star swells into a giant. What happens n
 
 <figure class="photo">
   <img src="/img/learn/crab-nebula-hubble.jpg" alt="A ragged oval cloud laced with orange and green threads, glowing blue inside." width="1100" height="1100" loading="lazy" />
-  <figcaption><b>A photograph.</b> The Crab Nebula, 6,500 light years away, by the Hubble Space Telescope. It is the wreck of a heavy star that was seen to explode in the year 1054, and it is still spreading. Credit: NASA, ESA, J. Hester and A. Loll (Arizona State University), CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> The Crab Nebula, 6,500 light years away, by the Hubble Space Telescope. It is the wreck of a heavy star that was seen to explode in the year 1054, and it is still spreading. Credit: NASA, ESA, J. Hester and A. Loll (Arizona State University), CC BY 4.0.</figcaption>
 </figure>
 
 **Nothing is wasted.** Almost every element heavier than hydrogen and helium was made inside stars. When stars die they scatter what they have made, and it goes into new clouds and new worlds.

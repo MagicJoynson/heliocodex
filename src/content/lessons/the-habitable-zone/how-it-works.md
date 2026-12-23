@@ -81,5 +81,5 @@ The Sun is still brightening, by about one per cent every hundred million years.
 
 <figure class="photo">
   <img src="/img/learn/venus-mariner-10.jpg" alt="A smooth cream-white globe with faint tan swirls of cloud, on black." width="1100" height="1100" loading="lazy" />
-  <figcaption><b>A photograph, with chosen colours.</b> Venus, taken by NASA's Mariner 10 spacecraft on 7 and 8 February 1974. The colour was built from pictures taken through orange and ultraviolet filters. Credit: NASA/JPL-Caltech.</figcaption>
+  <figcaption><b data-k="photograph">A photograph, with chosen colours.</b> Venus, taken by NASA's Mariner 10 spacecraft on 7 and 8 February 1974. The colour was built from pictures taken through orange and ultraviolet filters. Credit: NASA/JPL-Caltech.</figcaption>
 </figure>

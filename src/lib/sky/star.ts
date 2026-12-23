@@ -283,7 +283,7 @@ export function starPage(star: PageStar): { html: string; title: string; descrip
     head({ crumbs, name: star.name, kind: colour ? `${colour.charAt(0).toUpperCase()}${colour.slice(1)}` : 'A star', lead: `${stage}${mate ? ` It is listed as a companion of ${mate}, right beside it in the sky.` : ''}`.trim() || undefined }),
     byEye ? '<p class="rec-now" data-now-top></p>' : '',
     `<section class="rec-top">
-      ${sizeFace() || `<figure class="rec-pic star-face"><canvas aria-hidden="true"></canvas><figcaption>${hasColour ? 'A drawing in the star\'s own colour, worked out from its measured colour index. It is not a photograph.' : 'A drawing, not a photograph. This star\'s colour is not in the catalogue, so it is drawn plain white.'}</figcaption></figure>`}
+      ${sizeFace() || `<figure class="rec-pic star-face"><canvas aria-hidden="true"></canvas><figcaption>${figcap({ kind: 'model', what: hasColour ? 'The star in its own colour, worked out from its measured colour index. It is not a photograph.' : 'This star\'s colour is not in the catalogue, so it is drawn plain white. It is not a photograph.', credit: 'Drawn by Heliocodex.' })}</figcaption></figure>`}
       <div>${sheet(cells)}<p class="rec-go"><a href="/explore?go=star:${star.index}">Fly to it in 3D</a>${onChart ? `<a href="/sky?star=${star.index}">Find it on the sky map</a>` : ''}</p></div>
     </section>`,
     story ? row('Its story', `${story.paras.map((p) => `<p>${esc(p)}</p>`).join('')}<p class="src">Read more: ${story.sources.map(([l, u]) => `<a href="${u}" rel="noopener">${esc(l)}</a>`).join('; ')}.</p>`) : '',

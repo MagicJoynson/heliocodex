@@ -45,5 +45,5 @@ The count, from NASA's Exoplanet Archive on 22 December 2026:
 
 <figure class="photo">
   <img src="/img/learn/2m1207-planet-vlt.jpg" alt="A large white disc with a blue-green fringe in the middle of a black frame, and a much smaller, fuzzy red dot to its lower left. Labels give a name and a separation." width="1100" height="1100" loading="lazy" />
-  <figcaption><b>A real picture, in infrared.</b> The brown dwarf 2M1207 and, in red, its planet, taken with the Very Large Telescope. Infrared has no colour, so the colours were chosen for the picture. Credit: ESO, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph, in infrared light.</b> The brown dwarf 2M1207 and, in red, its planet, taken with the Very Large Telescope. Infrared has no colour, so the colours were chosen for the picture. Credit: ESO, CC BY 4.0.</figcaption>
 </figure>

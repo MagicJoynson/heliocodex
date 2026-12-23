@@ -56,5 +56,5 @@ The last one would be about a tenth of a millimetre across. Nothing is known tha
 
 <figure class="photo">
   <img src="/img/learn/stephen-hawking-2008.jpg" alt="Stephen Hawking in his wheelchair on a stage, in a dark suit, with large pictures of the Earth and Mars on a screen behind him." width="900" height="1109" loading="lazy" />
-  <figcaption><b>A photograph.</b> Stephen Hawking giving a lecture in Washington on 21 April 2008 to mark fifty years of NASA. He lived from 1942 to 2018. Credit: NASA/Paul E. Alers.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> Stephen Hawking giving a lecture in Washington on 21 April 2008 to mark fifty years of NASA. He lived from 1942 to 2018. Credit: NASA/Paul E. Alers.</figcaption>
 </figure>

@@ -90,7 +90,7 @@ const KNOWN = { theory: 'Never seen. This comes from theory.', derived: 'Worked 
           </g>
         ))}
       </svg>
-      <figcaption>Not to scale between rings: each step outwards is a jump of ten times or far more. {places.filter((p) => p.model).length} of the views are partly models; their rings are dashed.</figcaption>
+      <figcaption><b data-k="diagram">A diagram.</b> Not to scale between rings: each step outwards is a jump of ten times or far more. {places.filter((p) => p.model).length} of the views are partly models; their rings are dashed.<span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
     </figure>
     <ul class="reach-list">
       {places.map((p) => <li><a href={p.chart ?? `/explore?go=${p.id}`}>{p.name}</a> <span>{p.what}{p.model && <> <em>Partly a model.</em></>}</span> <a class="go3d" href={`/explore?go=${p.id}`} aria-label={`Fly out to ${p.name} in 3D`}>In 3D</a></li>)}

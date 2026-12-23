@@ -50,7 +50,7 @@ None of these missions is designed to find life outright. They are designed to f
 
 <figure class="photo">
   <img src="/img/learn/charts/missions-to-find-life.svg" alt="A time line from 2020 to 2036 with a marker for today and a bar for each place. Mars: Perseverance, travelling from launch in July 2020 to landing in February 2021, then at work to today. Europa: Clipper, from launch in October 2024 to arrival in April 2030. Enceladus: no mission on its way yet. Titan: Dragonfly, from a launch planned for 2028 to arrival in late 2034." width="800" height="656" loading="lazy" />
-  <figcaption><b>A chart.</b> Blue bars run from launch to arrival. The amber bar shows a mission at work, up to today. The outlined bar is a plan, and its dates can slip. Dates are from NASA’s mission pages.</figcaption>
+  <figcaption><b data-k="diagram">A diagram.</b> Blue bars run from launch to arrival. The amber bar shows a mission at work, up to today. The outlined bar is a plan, and its dates can slip. Dates are from NASA’s mission pages. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
 **Round other stars.** No spacecraft can reach another star's planets in any useful time, so the search is done with light. A biosignature is something measurable from far away that would be hard to explain without life. The best example is in our own air. Oxygen and methane destroy one another, so finding both together means something keeps supplying them. On Earth that something is life.

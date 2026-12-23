@@ -56,7 +56,7 @@ All the stars and cold gas in the Galaxy come to about ${6.3 \times 10^{10}}$ Su
 
 <figure class="photo">
   <img src="/img/learn/charts/the-milky-way-turns-too-fast.svg" alt="A chart of orbital speed against distance from the centre of the Milky Way, from 0 to 26 kiloparsecs. Five gold dots, measured speeds, stay between about 200 and 230 kilometres a second from 5 to 25 kiloparsecs, the outermost with a longer error bar. A dashed blue curve, the speed if the stars and gas were all the mass, falls from about 180 at the Sun's distance to about 100 at 25. The Sun is marked at 8.1 kiloparsecs." width="800" height="640" loading="lazy" />
-  <figcaption><b>The Milky Way turns too fast.</b> Gold: the five measured speeds in the table above, from 23,000 red giants, with the uncertainty of each. Blue dashes: the speed if the stars and cold gas, 63 billion Suns, were all the mass there is and all lay inside the orbit. Data: Eilers and others, 2019; Bland-Hawthorn and Gerhard, 2016.</figcaption>
+  <figcaption><b data-k="diagram">A diagram.</b> <b>The Milky Way turns too fast.</b> Gold: the five measured speeds in the table above, from 23,000 red giants, with the uncertainty of each. Blue dashes: the speed if the stars and cold gas, 63 billion Suns, were all the mass there is and all lay inside the orbit. Data: Eilers and others, 2019; Bland-Hawthorn and Gerhard, 2016. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
 **A flat curve means a spread-out halo.** If the speed stays the same with distance, the formula says the mass inside grows in step with $r$. Each shell of thickness $dr$ then adds the same mass, $v^2 dr / G$, and spreading that over the shell's area $4\pi r^2$ gives the density:

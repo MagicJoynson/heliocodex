@@ -77,6 +77,7 @@ const two = (v: number) => v.toFixed(2);
       </div>
       <figure class="plate-holder">
         <Plate spec={spec} figure={f} bodies={inFigure(f.id)} jd={jd} drawnFor={drawnFor} summary={summaries[f.id]} />
+        <figcaption class="plate-kind"><b data-k="diagram">A diagram.</b> <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
       </figure>
     </section>
   ))}
@@ -91,6 +92,7 @@ const two = (v: number) => v.toFixed(2);
     <figure class="plate-holder">
       <Spread id="inner" numeral="V" title="Asteroids by the size of their orbits" spread={smallSpread.inner} marks={innerMarks} counted={counted}
         summary={`A count of known asteroids by the size of their orbits, from ${smallSpread.inner.fromAu} to ${smallSpread.inner.toAu} astronomical units. Most lie between 2.1 and 3.3, with clear gaps at ${gaps.map((g) => two(g.au)).join(', ')} and small separate groups near ${two(inStep(J, 3, 2))} and ${two(J)}.`} />
+      <figcaption class="plate-kind"><b data-k="diagram">A diagram.</b> <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
     </figure>
   </section>
 
@@ -104,6 +106,7 @@ const two = (v: number) => v.toFixed(2);
     <figure class="plate-holder">
       <Spread id="outer" numeral="VI" title="Bodies beyond Neptune by the size of their orbits" spread={smallSpread.outer} marks={outerMarks} counted={counted}
         summary={`A count of known bodies by the size of their orbits, from ${smallSpread.outer.fromAu} to ${smallSpread.outer.toAu} astronomical units. Most lie between about 39 and 48, with a sharp spike at ${inStep(N, 2, 3).toFixed(1)}.`} />
+      <figcaption class="plate-kind"><b data-k="diagram">A diagram.</b> <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
     </figure>
   </section>
 

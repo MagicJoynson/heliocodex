@@ -35,7 +35,7 @@ It shines because of what goes on in the middle. There the gas is so hot and so 
 
 <figure class="photo">
   <img src="/img/learn/sun-sunspots-sdo.jpg" alt="The whole Sun as an orange disc with a cluster of dark spots below the middle." width="1024" height="990" loading="lazy" />
-  <figcaption><b>A photograph.</b> The Sun in ordinary light in October 2014, by NASA's Solar Dynamics Observatory. The dark group of sunspots was the largest of that solar cycle, almost 130,000 km (80,000 miles) across, ten Earths side by side. Credit: NASA/SDO.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> The Sun in ordinary light in October 2014, by NASA's Solar Dynamics Observatory. The dark group of sunspots was the largest of that solar cycle, almost 130,000 km (80,000 miles) across, ten Earths side by side. Credit: NASA/SDO.</figcaption>
 </figure>
 
 **How far, and how hot.** The Sun is about 150 million km away, and its light takes 8 minutes 19 seconds to reach us. If it vanished now, we would see it shine for just over eight minutes more. Its surface is about 5,500 degrees Celsius, and at the very centre it is nearly 16 million degrees.

@@ -22,7 +22,7 @@ Every so often a comet turns up that nobody was expecting. It falls in from the 
 
 <figure class="photo">
   <img src="/img/learn/comet-tsuchinshan-atlas-iss-2024.jpg" alt="A small bright comet with a short tail among faint stars, above bands of yellow and blue glow along the edge of the Earth." width="1100" height="733" loading="lazy" />
-  <figcaption><b>A photograph.</b> A visitor from the Oort cloud. Comet Tsuchinshan-ATLAS, photographed from the International Space Station by the astronaut Matthew Dominick on 22 September 2024. The coloured bands are the glow of the Earth's upper air. Credit: NASA.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> A visitor from the Oort cloud. Comet Tsuchinshan-ATLAS, photographed from the International Space Station by the astronaut Matthew Dominick on 22 September 2024. The coloured bands are the glow of the Earth's upper air. Credit: NASA.</figcaption>
 </figure>
 
 These comets come from every direction: from above the planets, from below them and from the sides. So wherever they start, it cannot be a flat ring like the planets' orbits. It has to be all around us.
@@ -33,7 +33,7 @@ It is a very long way off. Sunlight reaches the Earth in about eight minutes. It
 
 <figure class="photo">
   <img src="/img/learn/charts/oort-cloud-distances.svg" alt="A chart of five bars on a scale where each step is ten times further: Neptune 30, Voyager 1 172, the start of the Oort cloud at 2,000 to 5,000, its end at about 100,000 and the nearest star at 268,000." width="800" height="590" loading="lazy" />
-  <figcaption><b>A chart.</b> Distances from the Sun, counting the distance from the Sun to the Earth as 1. The scale is not an even one: each faint line is ten times further than the last. The edges of the cloud are estimates. Voyager 1, the furthest thing people have sent, is not a tenth of the way to the inside edge.</figcaption>
+  <figcaption><b data-k="diagram">A diagram.</b> Distances from the Sun, counting the distance from the Sun to the Earth as 1. The scale is not an even one: each faint line is ten times further than the last. The edges of the cloud are estimates. Voyager 1, the furthest thing people have sent, is not a tenth of the way to the inside edge. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
 Nobody has ever seen the cloud itself. Each lump is small, dark and much too far away for any telescope. We know it only from the comets that fall out of it, which is why the shell you see here is marked as a model.
@@ -41,7 +41,7 @@ Nobody has ever seen the cloud itself. Each lump is small, dark and much too far
 
 <figure class="photo">
   <img src="/img/learn/comet-bernardinelli-bernstein-hubble.jpg" alt="A fuzzy blue glow with a bright point at its centre, on a dark background." width="400" height="340" loading="lazy" />
-  <figcaption><b>A real picture, in a chosen colour.</b> One lump on its way in. Comet Bernardinelli-Bernstein, seen by the Hubble Space Telescope on 8 January 2022, is the largest comet yet measured, with a solid centre up to about 135 km across. Even Hubble shows only the haze of gas and dust round it. Credit: NASA, ESA, Man-To Hui (Macau University of Science and Technology), David Jewitt (UCLA), Alyssa Pagan (STScI), CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph, in a chosen colour.</b> One lump on its way in. Comet Bernardinelli-Bernstein, seen by the Hubble Space Telescope on 8 January 2022, is the largest comet yet measured, with a solid centre up to about 135 km across. Even Hubble shows only the haze of gas and dust round it. Credit: NASA, ESA, Man-To Hui (Macau University of Science and Technology), David Jewitt (UCLA), Alyssa Pagan (STScI), CC BY 4.0.</figcaption>
 </figure>
 
 Oort put the idea forward in 1950. What he had to explain was where long-period comets come from, and why they arrive from every direction instead of along the flat plane that the planets, the asteroid belt and the Kuiper belt share. NASA's page on the cloud says that is why it is a cloud and not a belt: its objects can circle the Sun at any angle, over, under and around it, as a thick bubble of icy debris.

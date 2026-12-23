@@ -53,7 +53,7 @@ This is the equilibrium temperature. The 4 underneath comes from the ratio of th
 
 <figure class="photo">
   <img src="/img/learn/charts/sunlight-in-heat-out.svg" alt="Parallel gold arrows of sunlight come from the left and stop on a dark planet. A dashed oval through the planet marks the disc that catches them. Red arrows of heat leave the planet in every direction." width="800" height="600" loading="lazy" />
-  <figcaption><b>In through a disc, out all round.</b> Sunlight arrives from one direction, so the planet catches only what falls on its shadow, a disc of area πR². It gives out heat from its whole surface, four times that area. That ratio is the 4 in the formula.</figcaption>
+  <figcaption><b data-k="diagram">A diagram.</b> <b>In through a disc, out all round.</b> Sunlight arrives from one direction, so the planet catches only what falls on its shadow, a disc of area πR². It gives out heat from its whole surface, four times that area. That ratio is the 4 in the formula. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
 **Real data: three planets.** NASA's fact sheets give the sunlight and albedo of each planet, and the average temperature measured at its surface.

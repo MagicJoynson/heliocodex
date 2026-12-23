@@ -44,7 +44,7 @@ export const CRAFT: Craft[] = [
     picture: {
       src: '/img/learn/pale-blue-dot-voyager.jpg', width: 1100, height: 1088,
       alt: 'A grainy dark picture crossed by pale bands of light, with one tiny pale speck in the right-hand band.',
-      caption: '<b>A photograph, reprocessed in 2020 from the 1990 frames.</b> The Earth from 40 au away. Voyager 1 took the original on 14 February 1990 from beyond Neptune, 6 billion km out. The Earth is the pale speck in the right-hand band of light, which is sunlight scattered inside the camera. Credit: NASA/JPL-Caltech.',
+      caption: '<b data-k="photograph">A photograph, reprocessed in 2020 from the 1990 frames.</b> The Earth from 40 au away. Voyager 1 took the original on 14 February 1990 from beyond Neptune, 6 billion km out. The Earth is the pale speck in the right-hand band of light, which is sunlight scattered inside the camera. Credit: NASA/JPL-Caltech.',
     },
     chapters: [
       { title: 'What it was built to do', paras: [
@@ -91,7 +91,7 @@ export const CRAFT: Craft[] = [
     picture: {
       src: '/img/learn/neptune-voyager-2.jpg', width: 1100, height: 1098,
       alt: 'The deep blue globe of Neptune with a dark oval storm and thin white clouds.',
-      caption: '<b>A photograph, in made-up colours.</b> Neptune from Voyager 2 in August 1989, the only spacecraft to have been there. NASA made the picture from images taken through green and orange filters, and the blue is stronger than the eye would see. Credit: NASA/JPL.',
+      caption: '<b data-k="photograph">A photograph, in made-up colours.</b> Neptune from Voyager 2 in August 1989, the only spacecraft to have been there. NASA made the picture from images taken through green and orange filters, and the blue is stronger than the eye would see. Credit: NASA/JPL.',
     },
     chapters: [
       { title: 'What it was built to do', paras: [
@@ -133,7 +133,7 @@ export const CRAFT: Craft[] = [
     picture: {
       src: '/img/learn/io-galileo-1999.jpg', width: 900, height: 900,
       alt: 'Io as a yellow, orange and pale green globe dotted with black spots and red rings.',
-      caption: '<b>A photograph, joined from many.</b> Io, from NASA’s Galileo spacecraft on 3 July 1999, in colours close to what the eye would see. Credit: NASA/JPL/University of Arizona.',
+      caption: '<b data-k="photograph">A photograph, joined from many.</b> Io, from NASA’s Galileo spacecraft on 3 July 1999, in colours close to what the eye would see. Credit: NASA/JPL/University of Arizona.',
     },
     chapters: [
       { title: 'What it was built to do', paras: [
@@ -173,7 +173,7 @@ export const CRAFT: Craft[] = [
     picture: {
       src: '/img/learn/saturn-backlit-cassini-2013.jpg', width: 1400, height: 544,
       alt: 'The dark disc of Saturn with the Sun hidden behind it, circled by its glowing golden rings and by faint pale blue outer rings.',
-      caption: '<b>A photograph, joined from many.</b> Saturn from behind, with the Sun hidden by the planet, taken by the Cassini spacecraft on 19 July 2013. The colours are close to what the eye would see. Credit: NASA/JPL-Caltech/SSI.',
+      caption: '<b data-k="photograph">A photograph, joined from many.</b> Saturn from behind, with the Sun hidden by the planet, taken by the Cassini spacecraft on 19 July 2013. The colours are close to what the eye would see. Credit: NASA/JPL-Caltech/SSI.',
     },
     chapters: [
       { title: 'What it was built to do', paras: [
@@ -213,7 +213,7 @@ export const CRAFT: Craft[] = [
     picture: {
       src: '/img/learn/pluto-new-horizons.jpg', width: 1100, height: 1100,
       alt: 'The globe of Pluto: a large pale, smooth, heart-shaped plain on the right, dark reddish ground at the lower left, and cratered country round the edges.',
-      caption: '<b>A photograph.</b> Pluto on 14 July 2015, by NASA’s New Horizons spacecraft. The colours have been strengthened to bring out the differences across the surface, so this is not quite what the eye would see. Credit: NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute.',
+      caption: '<b data-k="photograph">A photograph.</b> Pluto on 14 July 2015, by NASA’s New Horizons spacecraft. The colours have been strengthened to bring out the differences across the surface, so this is not quite what the eye would see. Credit: NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute.',
     },
     chapters: [
       { title: 'What it was built to do', paras: [
@@ -254,7 +254,7 @@ export const CRAFT: Craft[] = [
     picture: {
       src: '/img/learn/jupiter-juno-2019.jpg', width: 900, height: 900,
       alt: 'Jupiter as a banded ball of cream, tan and white swirling cloud, with the Great Red Spot near its upper right edge.',
-      caption: '<b>A photograph, with boosted colours.</b> Jupiter from NASA’s Juno spacecraft on 12 February 2019. Everything in view is cloud. The Great Red Spot, at upper right, is a storm wider than the Earth. Credit: NASA/JPL-Caltech/SwRI/MSSS, processed by Kevin M. Gill (CC BY).',
+      caption: '<b data-k="photograph">A photograph, with boosted colours.</b> Jupiter from NASA’s Juno spacecraft on 12 February 2019. Everything in view is cloud. The Great Red Spot, at upper right, is a storm wider than the Earth. Credit: NASA/JPL-Caltech/SwRI/MSSS, processed by Kevin M. Gill (CC BY).',
     },
     chapters: [
       { title: 'What it was built to do', paras: [

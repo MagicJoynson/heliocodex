@@ -74,7 +74,7 @@ questions:
 
 <figure class="photo">
   <img src="/img/learn/charts/space-telescope-years.svg" alt="A time line from 1990 to 2028 with nine bars, one for each space telescope in the table. Compton runs 1991 to 2000, Chandra from 1999 and Fermi from 2008 to now, Spitzer 2003 to 2020, Kepler 2009 to 2018, Planck 2009 to 2013, Gaia 2013 to 2025, TESS from 2018 and Euclid from 2023 to now." width="800" height="856" loading="lazy" />
-  <figcaption><b>A chart.</b> When each telescope in the table worked. The ones still working are in gold and stop at today. The Webb telescope and the newest, Roman, are not in the table and are left out.</figcaption>
+  <figcaption><b data-k="diagram">A diagram.</b> When each telescope in the table worked. The ones still working are in gold and stop at today. The Webb telescope and the newest, Roman, are not in the table and are left out. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
 **The newest.** NASA's Nancy Grace Roman Space Telescope was launched on 30 August 2026 and reached the same balance point as Webb on 8 December. Its mirror is the same size as Hubble's, but each picture takes in about 100 times as much sky. It is named after the NASA astronomer who did most to get Hubble built. NASA released its first pictures from it on 7 December 2026.
@@ -83,5 +83,5 @@ questions:
 
 <figure class="photo">
   <img src="/img/learn/webb-mirror-goddard-2017.jpg" alt="A huge mirror made of gold six-sided pieces standing upright in a hall, with two people in white suits on orange lifts in front of it." width="1100" height="1100" loading="lazy" />
-  <figcaption><b>A photograph.</b> The mirror of the James Webb Space Telescope at NASA's Goddard Space Flight Center in Maryland, before launch. The two people show its size: it is 6.5 metres across. Credit: NASA's Goddard Space Flight Center.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> The mirror of the James Webb Space Telescope at NASA's Goddard Space Flight Center in Maryland, before launch. The two people show its size: it is 6.5 metres across. Credit: NASA's Goddard Space Flight Center.</figcaption>
 </figure>

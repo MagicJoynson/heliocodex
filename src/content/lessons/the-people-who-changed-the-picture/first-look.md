@@ -37,14 +37,14 @@ Most of what is known about the sky was not found in one flash by one genius. It
 
 <figure class="photo">
   <img src="/img/learn/charts/changing-the-picture-working-lives.svg" alt="A timeline of four bars: Leavitt from the 1890s to 1921, Payne from the 1920s to the 1960s, Bell from the 1960s to now, Rubin from the 1950s to the 2010s." width="800" height="496" loading="lazy" />
-  <figcaption><b>A chart.</b> When the four worked, by decade, drawn from the working lives given below. Together they cover more than a hundred years.</figcaption>
+  <figcaption><b data-k="diagram">A diagram.</b> When the four worked, by decade, drawn from the working lives given below. Together they cover more than a hundred years. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
 **Henrietta Leavitt: how far away things are.** Working life: the 1890s to 1921.
 
 <figure class="photo">
   <img src="/img/learn/henrietta-leavitt-1898-wide.jpg" alt="An old black and white portrait of a woman with dark hair pinned up, wearing a dark dress with a wide lace collar." width="900" height="696" loading="lazy" />
-  <figcaption><b>A photograph.</b> Henrietta Swan Leavitt in about 1898, aged about 30. Photographer unknown. Public domain, by way of Wikimedia Commons.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> Henrietta Swan Leavitt in about 1898, aged about 30. Photographer unknown. Public domain, by way of Wikimedia Commons.</figcaption>
 </figure>
 
 Leavitt worked at Harvard College Observatory as one of its "computers": women paid by the hour, 30 cents an hour in her case, to measure stars on glass photographs. She was given photographs of the Magellanic Clouds, two small star clouds seen from the southern half of the world, and found 1,777 stars in them that brighten and fade over and over.
@@ -55,7 +55,7 @@ Then she noticed something. In the Small Cloud, the stars that took longer to br
 
 <figure class="photo">
   <img src="/img/learn/cecilia-payne-harvard.jpg" alt="A black and white photograph of a young woman with short dark hair in a ribbed jumper, sitting at a desk in an office full of filing cabinets." width="1100" height="848" loading="lazy" />
-  <figcaption><b>A photograph.</b> Cecilia Payne at Harvard College Observatory. The date is not recorded. Credit: Smithsonian Institution/Science Service. Public domain.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> Cecilia Payne at Harvard College Observatory. The date is not recorded. Credit: Smithsonian Institution/Science Service. Public domain.</figcaption>
 </figure>
 
 Payne grew up in England and studied at Cambridge, which did not then give degrees to women. She moved to Harvard in 1923. In 1925, aged 25, she worked out what the dark lines in starlight really mean. Everyone had assumed that the stars were made of much the same things as the Earth. Her answer was that they are almost all hydrogen and helium, the two lightest elements, with everything else a small trace.
@@ -72,7 +72,7 @@ For a while the team half joked that it might be a signal from someone else, and
 
 <figure class="photo">
   <img src="/img/learn/vera-rubin-measuring-spectra-1974.jpg" alt="A black and white photograph of a woman in large glasses and a patterned dress, holding a small glass plate beside a heavy metal measuring machine." width="1100" height="848" loading="lazy" />
-  <figcaption><b>A photograph.</b> Vera Rubin measuring spectra at the Carnegie Institution in Washington in 1974. Credit: NOIRLab/NSF/AURA, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> Vera Rubin measuring spectra at the Carnegie Institution in Washington in 1974. Credit: NOIRLab/NSF/AURA, CC BY 4.0.</figcaption>
 </figure>
 
 Rubin wanted to study astronomy at Princeton, which would not take women on its astronomy course. She studied elsewhere, and in the 1970s, with Kent Ford, she measured how fast stars and gas go round spiral galaxies. The outer parts should have gone round slowly, the way the outer planets go slowly round the Sun. They did not. They went round as fast as the inner parts. Something unseen, with far more mass than all the stars, must be holding them in. That is the best evidence for what is now called dark matter. A great telescope in Chile, the Vera C. Rubin Observatory, is named after her.

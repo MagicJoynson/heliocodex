@@ -92,7 +92,7 @@ The A, B and C rings, from 74,658 to 136,780 km, cover an area of ${\pi (r_2^2 -
 
 <figure class="photo">
   <img src="/img/learn/charts/where-the-rings-end.svg" alt="A strip to scale outwards from Saturn's centre. Half of Saturn's disc is at the left. The C ring is a faint band, the B ring a bright band, then a dark gap, the Cassini Division, then the A ring. A dashed line just inside the outer edge of the A ring marks the Roche limit for a loose pile of ice. Small moons cluster just beyond it, and Mimas is further out. A mark at the outer edge of the B ring is labelled 2 laps for 1 of Mimas." width="800" height="660" loading="lazy" />
-  <figcaption><b>Where the rings end.</b> Distances outwards from Saturn's centre, to scale. The rings stop, and the moons begin, close to the Roche limit for a loose pile of ice. The outer edge of the B ring is where a piece would go round twice for each orbit of Mimas. Data: NSSDC; NASA JPL.</figcaption>
+  <figcaption><b data-k="diagram">A diagram.</b> <b>Where the rings end.</b> Distances outwards from Saturn's centre, to scale. The rings stop, and the moons begin, close to the Roche limit for a loose pile of ice. The outer edge of the B ring is where a piece would go round twice for each orbit of Mimas. Data: NSSDC; NASA JPL. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
 **Try it yourself.** A piece at the inner edge of the C ring takes 5.78 hours for each lap, and a piece at the outer edge of the A ring takes 14.34. How often does the inner one overtake the outer?

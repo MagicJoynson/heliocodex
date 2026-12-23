@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import { siteLd } from '../lib/site';
 import '../styles/reading.css';
 import { portraits } from '../lib/portraits';
+import { KINDS } from '../lib/figcap';
 import { allLessons, STRAND_NAMES } from '../lib/v2/margin/content';
 import { STRAND_ORDER } from '../lib/v2/margin/content';
 import { WORLD_PAGES } from '../data/world-pages';
@@ -95,7 +96,7 @@ const ways: { name: string; text: string; href: string }[] = [
             <img src={l.src} alt={l.alt} loading="lazy" decoding="async" />
             <span class="lk-t"><span class="lk-k">{l.kind.length <= 28 ? l.kind : 'Nebula'}{l.dist && ` · ${l.dist}`}</span><b>{l.name}</b><span class="lk-l">{l.lead}</span></span>
           </a>
-          <figcaption class="cr">{l.credit}</figcaption></figure>
+          <figcaption class="cr"><b data-k={l.src.includes('hubble-and-webb') ? 'composite' : 'photograph'}>{KINDS[l.src.includes('hubble-and-webb') ? 'composite' : 'photograph']}</b> <span class="cap-credit">{l.credit}</span></figcaption></figure>
         ))}
       </div>
       <p class="credits"><a href="/deep-sky">All the galaxies and nebulae</a></p>
@@ -129,7 +130,9 @@ const ways: { name: string; text: string; href: string }[] = [
       </div>
       <figcaption>
         <span class="swipe">Swipe sideways for the outer planets →</span>
+        <b data-k="composite">A composite.</b>
         The Sun and its eight planets in real spacecraft photographs, all drawn to one scale. The distances would never fit: at this size, Neptune would be <b id="nep">about 5 kilometres</b> off to the right. <a href="/explore">See it at true size and distance</a>.
+        <span class="cap-credit">Credit: NASA; Jupiter also ESA, A. Simon and M. H. Wong, CC BY 4.0. Each planet’s own page gives its full credit.</span>
       </figcaption>
     </figure>
   </section>

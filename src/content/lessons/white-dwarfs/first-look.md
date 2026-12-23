@@ -24,14 +24,14 @@ In about 5 billion years the Sun will run out of fuel. It will swell into a red 
 
 <figure class="photo">
   <img src="/img/learn/helix-nebula-hubble.jpg" alt="A huge ring of glowing gas, blue-green inside and orange-red at the rim, like an eye, with a tiny white dot at its centre." width="900" height="970" loading="lazy" />
-  <figcaption><b>A photograph, with chosen colours.</b> What the Sun will do. The Helix Nebula is the outer layers of a star like the Sun, blown off into space. The tiny dot in the very middle is what remains: a new white dwarf. Made from pictures by the Hubble Space Telescope and the 4-metre telescope at Cerro Tololo in Chile. Credit: NASA, ESA, C. R. O'Dell (Vanderbilt University), M. Meixner, P. McCullough and G. Bacon (STScI), CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph, with chosen colours.</b> What the Sun will do. The Helix Nebula is the outer layers of a star like the Sun, blown off into space. The tiny dot in the very middle is what remains: a new white dwarf. Made from pictures by the Hubble Space Telescope and the 4-metre telescope at Cerro Tololo in Chile. Credit: NASA, ESA, C. R. O'Dell (Vanderbilt University), M. Meixner, P. McCullough and G. Bacon (STScI), CC BY 4.0.</figcaption>
 </figure>
 
 A white dwarf is the bare core of a dead star. It is tiny for a star, only about as big as the Earth. But a typical one holds about half as much stuff as the whole Sun, so it is squeezed very tight. A piece the size of a sugar cube would weigh about a tonne.
 
 <figure class="photo">
   <img src="/img/learn/charts/white-dwarf-and-earth.svg" alt="Two circles of nearly the same size, labelled the Earth, 12,742 km, and Sirius B, 11,260 km." width="800" height="400" loading="lazy" />
-  <figcaption><b>A chart.</b> The white dwarf Sirius B beside the Earth, to scale. It is a little smaller than the Earth, and it holds as much stuff as the whole Sun.</figcaption>
+  <figcaption><b data-k="diagram">A diagram.</b> The white dwarf Sirius B beside the Earth, to scale. It is a little smaller than the Earth, and it holds as much stuff as the whole Sun. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
 A white dwarf has no fuel left to burn. It starts out white hot, and from then on it only cools, like a coal taken out of a fire. That takes billions of years.
@@ -42,7 +42,7 @@ One of the first two white dwarfs ever found goes round Sirius, the brightest st
 
 <figure class="photo">
   <img src="/img/learn/sirius-a-b-hubble.jpg" alt="A brilliant star with long spikes of light, and a tiny faint dot beside it at lower left." width="1007" height="1100" loading="lazy" />
-  <figcaption><b>A photograph.</b> Sirius, by the Hubble Space Telescope. The tiny dot at lower left is the white dwarf, Sirius B. The picture was made very bright on purpose so that the dot would show. Credit: NASA, ESA, H. Bond (STScI) and M. Barstow (University of Leicester), CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> Sirius, by the Hubble Space Telescope. The tiny dot at lower left is the white dwarf, Sirius B. The picture was made very bright on purpose so that the dot would show. Credit: NASA, ESA, H. Bond (STScI) and M. Barstow (University of Leicester), CC BY 4.0.</figcaption>
 </figure>
 
 **What happens to the Sun first.** NASA gives the Sun's story in some detail. In about 5 billion years it will run out of hydrogen in its core, and the star will swell into a red giant so big that it swallows Mercury. It will spend only about a billion years as a red giant, against the nearly 10 billion it spends fusing hydrogen now. After it has used up its helium it is not hot enough to burn the carbon it has made, so the core shrinks, the outer layers swell out even further, and the star becomes an even bigger giant. NASA's page says the Sun's radius will then be larger than the Earth's orbit. Whether the Earth is swallowed is not settled, because the Sun will be losing mass as it swells. The star is unstable and loses mass until it blows its outer layers off, and the core is left behind.

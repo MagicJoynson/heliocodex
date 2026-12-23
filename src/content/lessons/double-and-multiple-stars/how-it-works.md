@@ -25,7 +25,7 @@ A binary star is two stars in orbit round each other. Neither one stands still i
 
 <figure class="photo">
   <img src="/img/learn/charts/binary-balance-point.svg" alt="Two dashed circles around a small white dot, the balance point. A large amber star travels on the small circle close to the dot. A small blue star travels on the large circle far from it." width="800" height="580" loading="lazy" />
-  <figcaption><b>A diagram.</b> Two stars going round their balance point. The heavier star makes the smaller circle and the lighter one the larger. The sizes and orbits are only for the picture.</figcaption>
+  <figcaption><b data-k="diagram">A diagram.</b> Two stars going round their balance point. The heavier star makes the smaller circle and the lighter one the larger. The sizes and orbits are only for the picture. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
 **How common they are.** A careful survey of 454 stars like the Sun, all close enough to study well, found these shares:

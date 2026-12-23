@@ -91,7 +91,7 @@ With NIST's constants that is 0.46 Suns. This is an order-of-magnitude argument,
 
 <figure class="photo">
   <img src="/img/learn/charts/electrons-against-gravity.svg" alt="A graph of energy per electron against how far the star is squeezed. Three straight lines rise from the corner. The middle one is labelled electrons push out. A steeper line above it is labelled gravity, heavier star, and a shallower one below is labelled gravity, lighter star." width="800" height="640" loading="lazy" />
-  <figcaption><b>Why squeezing does not help.</b> For electrons moving near the speed of light, both energies grow in step as the star shrinks, so on this drawing they are straight lines from the same corner. If gravity's line is the steeper, it stays ahead at every size and the star cannot stop shrinking. Which line is steeper depends only on the mass. In a lighter white dwarf the electrons move more slowly, and their line bends upwards, so a balance is found. Not to scale.</figcaption>
+  <figcaption><b data-k="diagram">A diagram.</b> <b>Why squeezing does not help.</b> For electrons moving near the speed of light, both energies grow in step as the star shrinks, so on this drawing they are straight lines from the same corner. If gravity's line is the steeper, it stays ahead at every size and the star cannot stop shrinking. Which line is steeper depends only on the mass. In a lighter white dwarf the electrons move more slowly, and their line bends upwards, so a balance is found. Not to scale. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
 **Try it yourself.** Use the escape speed formula, $\sqrt{2GM/R}$, to show that Sirius B's escape speed is about 2.3 per cent of the speed of light.

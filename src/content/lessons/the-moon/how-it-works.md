@@ -37,7 +37,7 @@ The width is twice the mean radius in NASA’s fact sheet, and the fraction for 
 
 <figure class="photo">
   <img src="/img/learn/moon-near-side-lro.jpg" alt="The whole face of the Moon in grey, with large dark smooth patches across the upper half and bright, heavily cratered ground in the lower half." width="1100" height="1100" loading="lazy" />
-  <figcaption><b>A photograph.</b> The side of the Moon we always see, pieced together from about 1,300 pictures taken by NASA's Lunar Reconnaissance Orbiter in December 2010. The dark plains are the seas. Credit: NASA/GSFC/Arizona State University.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> The side of the Moon we always see, pieced together from about 1,300 pictures taken by NASA's Lunar Reconnaissance Orbiter in December 2010. The dark plains are the seas. Credit: NASA/GSFC/Arizona State University.</figcaption>
 </figure>
 
 **Seas and highlands.** The seas are great hollows blasted out by impacts and later flooded with lava, which set into dark, smooth rock. That happened between about 4.2 and 1.2 billion years ago. The bright highlands are older. They are the Moon's first crust, which set from an ocean of molten rock that once covered the whole Moon, about 4.4 billion years ago. The highlands have been collecting craters ever since, which is why they are so battered.
@@ -46,11 +46,11 @@ The width is twice the mean radius in NASA’s fact sheet, and the fraction for 
 
 **Why one face.** The Earth's gravity pulls a little harder on the near side of the Moon than on the far side. Long ago that pull slowed the Moon's spin until one turn matched one orbit, and it has stayed that way. Many moons of other planets have ended up the same.
 
-<figure class="video" data-yt="nr5Pj6GQL2o" data-title="Tour of the Moon in 4K"><figcaption><b>Not a film from a camera: a flight made from real measurements.</b> Every hill and crater here is where NASA’s Lunar Reconnaissance Orbiter measured it to be, and the surface is built from its photographs. The tour passes the great basins, the bright young crater Tycho, the south pole and the valley where Apollo 17 landed. About 5 minutes, with a spoken commentary. Credit: NASA’s Scientific Visualization Studio.</figcaption></figure>
+<figure class="video" data-yt="nr5Pj6GQL2o" data-title="Tour of the Moon in 4K"><figcaption><b data-k="model">A model: not a film from a camera, but a flight made from real measurements.</b> Every hill and crater here is where NASA’s Lunar Reconnaissance Orbiter measured it to be, and the surface is built from its photographs. The tour passes the great basins, the bright young crater Tycho, the south pole and the valley where Apollo 17 landed. About 5 minutes, with a spoken commentary. Credit: NASA’s Scientific Visualization Studio.</figcaption></figure>
 
 <figure class="photo">
   <img src="/img/learn/moon-far-side-lro.jpg" alt="The other face of the Moon in grey: craters crowded edge to edge, with only two or three small dark patches." width="1100" height="1100" loading="lazy" />
-  <figcaption><b>A photograph.</b> The far side of the Moon, which can never be seen from the Earth, from pictures by NASA's Lunar Reconnaissance Orbiter. Credit: NASA/GSFC/Arizona State University.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> The far side of the Moon, which can never be seen from the Earth, from pictures by NASA's Lunar Reconnaissance Orbiter. Credit: NASA/GSFC/Arizona State University.</figcaption>
 </figure>
 
 **Two different faces.** The crust on the side facing the Earth is only about two thirds as thick as the crust on the far side, and lava has flooded far more of the near side. That is why the seas are mostly on the side that faces us. Why the two halves came to differ is still being worked out.

@@ -36,7 +36,7 @@ The stars near the pole, such as the Plough and Cassiopeia, are not on this list
 
 <figure class="photo">
   <img src="/img/learn/zodiacal-light-la-silla-eso.jpg" alt="A starry sky after sunset above a dark mountain landscape. A tall, soft cone of pale light rises from the orange glow on the horizon towards the top of the picture." width="1100" height="814" loading="lazy" />
-  <figcaption><b>A photograph.</b> The zodiacal light over ESO's La Silla Observatory in Chile, looking west a few minutes after sunset in September 2009. The cone of light is sunlight scattered by dust between the planets, and it lies along the path the Sun takes through the sky. Credit: ESO/Y. Beletsky, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> The zodiacal light over ESO's La Silla Observatory in Chile, looking west a few minutes after sunset in September 2009. The cone of light is sunlight scattered by dust between the planets, and it lies along the path the Sun takes through the sky. Credit: ESO/Y. Beletsky, CC BY 4.0.</figcaption>
 </figure>
 
 **The ecliptic.** The ecliptic is the plane of the Earth's orbit, drawn on the sky. The planets all go round the Sun in nearly the same plane, so they never stray far from it. The Moon's path is tilted to it by about 5 degrees and crosses it twice a month. An eclipse can happen only when the Moon is at one of those crossings, which is where the word ecliptic comes from.

@@ -69,5 +69,5 @@ A brown dwarf does not stay in one class. As it cools it slides down the table, 
 
 <figure class="photo">
   <img src="/img/learn/luhman-16b-weather-map.jpg" alt="Six orange and yellow globes in a ring, each with a faint grid and blotchy lighter and darker patches, labelled with times from 0 to 4.1 hours." width="1100" height="778" loading="lazy" />
-  <figcaption><b>A map, not a photograph.</b> The brown dwarf Luhman 16B at six moments in one turn, worked out from the changes in its light. Light patches are gaps in the cloud and dark ones are thick cloud. The colours were chosen. Credit: ESO/I. Crossfield, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="diagram">A diagram: a map, not a photograph.</b> The brown dwarf Luhman 16B at six moments in one turn, worked out from the changes in its light. Light patches are gaps in the cloud and dark ones are thick cloud. The colours were chosen. Credit: ESO/I. Crossfield, CC BY 4.0.</figcaption>
 </figure>

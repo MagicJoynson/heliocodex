@@ -48,7 +48,7 @@ questions:
 
 <figure class="photo">
   <img src="/img/learn/charts/how-empty-space-is.svg" alt="A chart of four bars: air in a room, 50 million million million atoms in a cubic centimetre; a thick cloud between the stars, 1,000 or more; space between the stars on average, about 1; space round the Sun, about 0.1." width="800" height="506" loading="lazy" />
-  <figcaption><b>A chart.</b> How many atoms there are in a cubic centimetre. The bars are drawn by powers of ten: the bar for air would otherwise be longer than the Solar System is wide.</figcaption>
+  <figcaption><b data-k="diagram">A diagram.</b> How many atoms there are in a cubic centimetre. The bars are drawn by powers of ten: the bar for air would otherwise be longer than the Solar System is wide. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
 **A worked example: how empty.** Spread evenly, the gas of the Galaxy would come to about one atom in each cubic centimetre. The air you are breathing has about 50 million million million atoms in the same space (a sum from its density). Most of the space between the stars is a better vacuum than any pump on the Earth can make.
@@ -73,5 +73,5 @@ The dust took longer. In 1930 Robert Trumpler compared the sizes of star cluster
 
 <figure class="photo">
   <img src="/img/learn/barnard-68-visible-vlt.jpg" alt="A field crowded with stars, with a large rounded patch in the middle that is completely black." width="1100" height="1100" loading="lazy" />
-  <figcaption><b>A photograph.</b> The dark cloud Barnard 68, taken in visible light with the Very Large Telescope in Chile in March 1999. Credit: ESO, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> The dark cloud Barnard 68, taken in visible light with the Very Large Telescope in Chile in March 1999. Credit: ESO, CC BY 4.0.</figcaption>
 </figure>

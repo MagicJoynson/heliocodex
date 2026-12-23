@@ -68,5 +68,5 @@ The gas is another matter. Clouds of gas are huge and they do collide. They are 
 
 <figure class="photo">
   <img src="/img/learn/hubble-sequence-through-time.jpg" alt="Three panels of small galaxy photographs arranged in a tuning-fork pattern, labelled today, 4 billion years and 11 billion years. The galaxies in the oldest panel are smaller, redder and less tidy." width="1280" height="625" loading="lazy" />
-  <figcaption><b>Real photographs, arranged.</b> Galaxies photographed by the Hubble Space Telescope, sorted by shape at three ages. The labels give how long ago the light left them. The galaxies were picked to show the pattern, and their ages are approximate. Credit: NASA, ESA, M. Kornmesser, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="composite">A composite: real photographs, arranged.</b> Galaxies photographed by the Hubble Space Telescope, sorted by shape at three ages. The labels give how long ago the light left them. The galaxies were picked to show the pattern, and their ages are approximate. Credit: NASA, ESA, M. Kornmesser, CC BY 4.0.</figcaption>
 </figure>

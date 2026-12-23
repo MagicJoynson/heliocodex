@@ -48,7 +48,7 @@ questions:
 
 <figure class="photo print">
   <img src="/img/learn/leavitt-1912-figures.png" alt="Two old printed graphs side by side. In each, two rows of dots joined by lines run from lower left to upper right, one row above the other." width="866" height="431" loading="lazy" />
-  <figcaption><b>Leavitt's own graphs, as printed in 1912.</b> Up the side is brightness, brighter towards the top. In the left graph the period in days runs along the bottom; on the right it is the logarithm of the period, which turns the curve into a straight line. The upper row is each star at its brightest, the lower row at its faintest. Public domain.</figcaption>
+  <figcaption><b data-k="diagram">A diagram: Leavitt's own graphs, as printed in 1912.</b> Up the side is brightness, brighter towards the top. In the left graph the period in days runs along the bottom; on the right it is the logarithm of the period, which turns the curve into a straight line. The upper row is each star at its brightest, the lower row at its faintest. Public domain.</figcaption>
 </figure>
 
 Why it works: all the stars in the Small Cloud are at about the same distance, so if one looks brighter than another, it really is brighter. The rule therefore says how bright a star of each period truly is. Light spreads out as it travels, so a star twice as far away looks four times fainter, and ten times as far away looks a hundred times fainter. Knowing how bright a star truly is and measuring how bright it looks gives its distance.
@@ -67,7 +67,7 @@ Nothing as big as an ordinary star could flash that fast: light takes 1.3 second
 
 <figure class="photo">
   <img src="/img/learn/crab-pulsar-hubble.jpg" alt="A dense field of bright knots and wisps of gas, with two bright stars close together near the middle." width="1100" height="1083" loading="lazy" />
-  <figcaption><b>A photograph.</b> The heart of the Crab Nebula, by the Hubble Space Telescope. The pulsar is the left-hand one of the two bright stars near the middle. Credit: Jeff Hester and Paul Scowen (Arizona State University), and NASA/ESA, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> The heart of the Crab Nebula, by the Hubble Space Telescope. The pulsar is the left-hand one of the two bright stars near the middle. Credit: Jeff Hester and Paul Scowen (Arizona State University), and NASA/ESA, CC BY 4.0.</figcaption>
 </figure>
 
 In 2018 Bell, by then Jocelyn Bell Burnell, was given a Special Breakthrough Prize of 3 million dollars. She gave all of it to a fund, run by the Institute of Physics, that helps women, students from minority ethnic groups and refugees to train as physics researchers.
@@ -78,7 +78,7 @@ Most of a spiral galaxy's light comes from near its middle, so its outer stars a
 
 <figure class="photo">
   <img src="/img/learn/charts/galaxy-rotation-shape.svg" alt="A chart with two lines starting together at the bottom left and rising. The dashed line then falls away to the right; the solid line stays level." width="800" height="420" loading="lazy" />
-  <figcaption><b>A drawing.</b> The shape of what Rubin and Ford found. If a galaxy held only what shines, its outer parts would go round more slowly, like the dashed line. What they measured stays level, like the solid line. This shows the shape only, not the numbers for any one galaxy.</figcaption>
+  <figcaption><b data-k="diagram">A diagram.</b> The shape of what Rubin and Ford found. If a galaxy held only what shines, its outer parts would go round more slowly, like the dashed line. What they measured stays level, like the solid line. This shows the shape only, not the numbers for any one galaxy. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
 Speed that stays level means the mass keeps growing the further out you go, even where there are few stars. The Swiss astronomer Fritz Zwicky had seen a hint of the same thing in 1933, in how fast galaxies move inside a cluster. Rubin's measurements made it hard to ignore. The best figures today, from the Planck spacecraft, put the unseen matter at about five times the ordinary matter in the universe. Nobody yet knows what it is.
