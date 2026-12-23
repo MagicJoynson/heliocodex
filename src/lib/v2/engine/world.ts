@@ -156,7 +156,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   const globes = new Map<string, THREE.Group>();
   // POLES gives Uranus the end of its axis that its moons are measured from; its map and its turning are measured from the
   // other end, the one the IAU calls north
-  const GLOBE_POLES: typeof POLES = { ...POLES, uranus: { raDeg: 257.311, decDeg: -15.175 }, ceres: { raDeg: 291.418, decDeg: 66.764 }, vesta: { raDeg: 309.031, decDeg: 42.235 } };
+  const GLOBE_POLES: typeof POLES = { ...POLES, uranus: { raDeg: 257.311, decDeg: -15.175 }, ceres: { raDeg: 291.418, decDeg: 66.764 }, vesta: { raDeg: 309.031, decDeg: 42.235 }, triton: { raDeg: 299.36, decDeg: 41.17 } };
   /** the spin pole (IAU) in the engine frame, so each globe and its rings lean the right way */
   const poleOf = (id: string) => {
     const P = GLOBE_POLES[id];
@@ -1159,6 +1159,20 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
           let lo = 0, hi = 1;
           for (let i = 0; i < 20; i++) { const m = (lo + hi) / 2; if (vdot(norm(slerp(now, lit, m)), toS) < 0.3) lo = m; else hi = m; }
           endDir = norm(slerp(now, lit, hi));
+        }
+        // Triton: no picture shows its north, so arrive looking a little up from the south, keeping the same angle off the Sun
+        if (id === 'triton' && len(toS) > 0) {
+          const north3 = poleOf('triton'), axis = new THREE.Vector3(...toS);
+          const e0 = new THREE.Vector3(...endDir);
+          let best = e0;
+          // the smallest turn round the Sun's line that gets 30 degrees south; failing that, as far south as a turn can get
+          for (let deg = 2; deg <= 180 && best.dot(north3) > -0.5; deg += 2) {
+            for (const sg of [1, -1]) {
+              const c = e0.clone().applyAxisAngle(axis, sg * deg * Math.PI / 180);
+              if (c.dot(north3) < best.dot(north3)) best = c;
+            }
+          }
+          endDir = norm([best.x, best.y, best.z] as V3);
         }
         // Saturn: arrive on the face of the rings the Sun lights (it changes with the date), at least about ten degrees clear of their plane.
         // Turn round the Sun's line, the smallest turn that gets there, so the angle off the Sun stays as it was.
