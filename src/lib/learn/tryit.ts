@@ -226,3 +226,5 @@ export const dwarfKm = (suns: number): number => { const r = suns / 1.44; return
 export const dwarfG = (suns: number): number => (G_SI * suns * SUN_KG) / (dwarfKm(suns) * 500) ** 2 / EARTH_SURFACE;
 /** Picture units per km in the white dwarf drawing. */
 export const PER_KM = 0.0061;
+/** Tonnes in a 5 ml teaspoon, at the star's average density. */
+export const teaspoonTonnes = (suns: number): number => (suns * SUN_KG * 5e-6) / ((4 / 3) * Math.PI * (dwarfKm(suns) * 500) ** 3) / 1000;
