@@ -486,6 +486,10 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       if (R > 0 && d > 0 && (R / d) * F > 5) balls.push({ to: scale(to, 1 / d), size: Math.asin(Math.min(1, R / d)) });
     };
     for (const id of SPHERES) if (system.pos(id) || id === 'sun') ball(posOf(id), radOf(id) * sizeBoost(id, len(sub(posOf(id), flight.pos))));
+    { // close to the Sun its glow is as bright behind a word as its face is, so it counts for half as much again
+      const to = sub(sunPos, flight.pos), d = len(to), R = radOf('sun');
+      if (d < R * 8) balls.push({ to: scale(to, 1 / d), size: Math.asin(Math.min(1, R / d)) * 1.5 });
+    }
     if (focusKey && !SPHERES.includes(focusKey) && flight.focus.radius > 0) ball(flight.focus.centre(), flight.focus.radius);
     // the map of the oldest light, once you are outside it
     if (len(sub(sunPos, flight.pos)) > CMB_PC * PC * 0.95) ball(sunPos, CMB_PC * PC);
