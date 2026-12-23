@@ -1,6 +1,8 @@
 import * as THREE from 'three/webgpu';
 import { uniform, positionLocal, positionWorld, normalWorld, normalView, positionViewDirection, pow, cameraPosition, texture, uv, min, mix, vec2, vec3, vec4, float, dot, length, smoothstep, select } from 'three/tsl';
 import { createSky, GLINT, FAR as SKY_FAR } from './sky';
+import { createStarClose } from './star-close';
+import { starLook, starRoom } from './star-size';
 import { createGasClouds, isGas, trueColour, gasNear, GAS, HAZE, GAS_NOTE } from './gas-clouds';
 import { createSunClose, SUN_FLOOR, SUN_NOTE, SUN_NOTE_STILL } from './sun-close';
 import { createEarth, EARTH_FROM_PX } from './earth';
@@ -39,6 +41,10 @@ export interface Readout {
   dist: number; // height above the surface of what you are circling, or would circle, metres
   of?: string; // flying yourself: the name of that
   solid?: boolean; // it has a surface
+  /** beside a catalogue star drawn as a disc: whether its size is measured or worked out */
+  starDisc?: 'measured' | 'estimated';
+  starMottled?: boolean; // and it carries a drawn mottling
+  starBy?: string; // who measured its size
   tech: string; // renderer, depth mode, tiles
   /** what on screen is generated rather than measured, when anything is */
   note?: string;
@@ -148,6 +154,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   const deep = createDeep({ scene: sky.scene, far: SKY_FAR, particles: [40_000, 70_000, 110_000, 150_000][quality.tier], labelsAfter: o.canvas, pxRatio: Math.min(devicePixelRatio, 2), onPick: (id) => { if (canFlyTo(id)) engine.flyTo({ target: id }).catch(() => {}); } });
   for (const p of PLANETS) if (p !== bodySlug) sky.glint(p, GLINT[p]);
   sky.glint(bodySlug, GLINT[bodySlug]);
+  const starClose = createStarClose(sky.scene, SKY_FAR, o.canvas);
 
   const local = new THREE.Scene();
   local.add(terrain.group);
@@ -692,7 +699,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       new THREE.TextureLoader().load('/textures/orion-nebula.webp', (t) => {
         t.colorSpace = THREE.SRGBColorSpace;
         orionMat = new THREE.MeshBasicNodeMaterial({ transparent: true, opacity: 0, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending });
-        { const q = uv(), edge = smoothstep(float(0), float(0.14), min(min(q.x, float(1).sub(q.x)), min(q.y, float(1).sub(q.y)))); orionMat.colorNode = texture(t, q).mul(edge); }
+        { const q = uv(), edge = float(1).sub(smoothstep(float(0.24), float(0.5), q.sub(0.5).length())); orionMat.colorNode = texture(t, q).mul(edge); }
         orion = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), orionMat);
         orion.scale.set(orionW, orionW, 1); orion.frustumCulled = false; orion.renderOrder = -2; local.add(orion);
       });
@@ -780,6 +787,24 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     return { id: 'cmb', band: 'cosmic' };
   }
   let starAim = -1; // the catalogue star last flown to, or -1
+  let starDisc: 'measured' | 'estimated' | undefined; // the disc drawn now, and where its size comes from
+  let starFaces: { dir: V3; ang: number }[] = [];
+  let starSeconds = 0, starMottled = false;
+  let starBy: string | undefined;
+  const lookOf = (i: number) => { const s = deep.starInfo(i); return s ? starLook(i, s.absMag, s.bv) : null; };
+  /**
+   * How far from a star to stop: so that the star, or the Sun drawn beside it at the same scale if that is bigger, is a
+   * quarter of the screen's shorter side in radius; further back for a giant, so the Earth's orbit fits round it.
+   */
+  const starStand = (look: { radius: number; suns: number }) => {
+    const short = Math.min(o.canvas.clientWidth, o.canvas.clientHeight), half = o.canvas.clientHeight / 2 / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    const sinOf = (px: number) => Math.sin(Math.atan(px / half));
+    const { most } = starRoom(o.canvas.clientWidth, o.canvas.clientHeight);
+    const ring = sinOf(most);
+    // a star smaller than the Sun comes close enough for the Sun's ring to fill that room round it
+    if (look.suns < 1) return 695_700_000 / ring;
+    return Math.max(look.radius / sinOf(Math.min(0.25 * short, most)), look.suns > 15 && look.suns < 1000 ? AU / ring : 0);
+  };
   let lastCtx: Context | null = null, ctxAt = 0, ctxClock = 0, forceCtx = false;
   // the bodies that can be "near": the Sun, the planets, every moon with a measured size
   const SPHERES = ['sun', ...PLANETS, ...allBodies.filter((b) => b.kind === 'moon' && b.meanRadiusKm).map((b) => b.id)];
@@ -844,7 +869,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   function frame() {
     if (!entered) {
       const t0 = performance.now();
-      if ((reduced || saveData) && t0 > stillUntil) return;
+      if ((reduced || saveData) && t0 > stillUntil && !starClose.pending()) return;
       if (t0 - lastDraw < 28) return;
       lastDraw = t0;
     }
@@ -927,6 +952,23 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       sky.starGain.value = 1 + 1.3 * darkNow;
       sky.glowGain.value = (1 - smooth(300, 3000, fromSunPc)) * (1 + 0.8 * darkNow);
     }
+    {
+      // the star last flown to is drawn as a disc while you are beside it, in place of its point of light
+      const at = starAim >= 0 ? starOf(`star:${starAim}`) : null;
+      const rel = at ? sub(at, cam) : null;
+      const info = rel && len(rel) < 0.05 * PC ? deep.starInfo(starAim) : null;
+      const look = info ? starLook(starAim, info.absMag, info.bv) : null;
+      // (the clock of the mottling stands still for reduced motion)
+      if (!reduced && !reducedMotion) starSeconds += wall;
+      // past 50 parsecs a distance, and so a size, is known only roughly
+      const close = rel && info && look ? starClose.update(rel, deep.starName(starAim) ?? 'This star', look, len(at!) > 50 * PC, camera, o.canvas.clientWidth, o.canvas.clientHeight, starSeconds, flight.mode === 'cruise', reduced || reducedMotion) : (starClose.hide(), []);
+      starFaces = close;
+      starDisc = look?.how;
+      starBy = look?.by;
+      starMottled = !!look?.mottled;
+      // its point of light gives way only once the disc has taken over
+      deep.hideStar((close[0]?.px ?? 0) >= 5 ? starAim : -1);
+    }
     // the orbits and the planets' names, for the views from well above the Sun
     const fromSunAU = len(cam) / AU;
     const wide = smooth(3, 15, fromSunAU) * (1 - smooth(800, 3000, fromSunAU));
@@ -986,7 +1028,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       if (own) { own.alpha = seen ? 0 : 0.9; own.pad = disc; }
       else if (toMoon && !seen) extra.push({ text: system.body(focusKey)!.name, go: focusKey, dir: tripAt, hot: true, alpha: 0.9, ...{ pad: disc } });
     } else if (cruising && focusKey === 'sun') tripAt = sunRel;
-    deep.update({ cam, quaternion: camera.quaternion, fovDeg: camera.fov, heightPx: o.canvas.clientHeight, widthPx: o.canvas.clientWidth, starGain: sky.starGain.value, extra: extra.filter((x) => x.alpha > 0.01), trip: cruising ? focusKey : '', tripAt });
+    deep.update({ cam, quaternion: camera.quaternion, fovDeg: camera.fov, heightPx: o.canvas.clientHeight, widthPx: o.canvas.clientWidth, starGain: sky.starGain.value, extra: extra.filter((x) => x.alpha > 0.01), trip: cruising ? focusKey : '', tripAt, discs: starFaces });
 
     // light: from the Sun's direction (only the direction matters)
     // the walkable ground is lit from where the Sun is as seen from that world, not from the camera
@@ -1173,6 +1215,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       target: farNow ? PLACE_NAMES[farNow.id] : system.body(nearId)?.name ?? nearId,
       // measured to the surface that is drawn (hills, or a flattened globe), so it reads the same circling as flying
       dist: above, of: around?.name, solid: held.radius > 0,
+      starDisc, starMottled, starBy,
       far: f.mode === 'cruise' ? !!placeAt(len(cam), nearId) : !!farNow,
       illustrative,
       note: (simulated ? (nearId === 'sun' ? (reduced || reducedMotion ? SUN_NOTE_STILL : SUN_NOTE) : isGas(simOn) ? GAS_NOTE[simOn] : undefined) : undefined) ?? (illustrative ? 'Illustrative terrain. The hills and craters here are generated to make the view feel real; they are not the measured surface of Mars' : undefined) ?? (farNow && f.mode !== 'cruise' ? lateNote(farNow.id) ?? PLACE_NOTES[farNow.id] : undefined) ?? (() => { const y = new Date(system.timeMs).getUTCFullYear(); return y < 1800 || y > 2050 ? `Planet and moon positions are approximate in ${y}` : y < 2000 || y > 2040 ? `Moon positions are approximate in ${y}` : undefined; })() ?? (onTerrain && terrain.source.resolution ? `Detail finer than ${fmtRes(terrain.source.resolution)} is generated, not measured` : onTerrain && !terrain.source.resolution && dBody - terrain.radius <= GENERATED_FROM ? 'This ground is generated, not measured' : undefined),
@@ -1243,7 +1286,9 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       { const m = /^star:(\d+)$/.exec(id); starAim = sp && m ? Number(m[1]) : -1; }
       const ga = galaxyOf(id);
       const gc = ga ? scale(ga.p, PC) : null;
-      const P = PLACES[id] ?? (ga && gc ? { centre: () => gc, dist: ga.stand * PC, dir: () => norm(add(norm(scale(gc, -1)), [0, 0.2, 0])) } : undefined) ?? (sp ? { centre: () => sp, dist: 2000 * AU, dir: () => norm(add(norm(scale(sp, -1)), [0, 0.15, 0])) } : undefined);
+      // a star: stop on the side facing home, where it shows as a disc of its true size beside the Sun at the same scale
+      const size = sp ? lookOf(starAim) : null;
+      const P = PLACES[id] ?? (ga && gc ? { centre: () => gc, dist: ga.stand * PC, dir: () => norm(add(norm(scale(gc, -1)), [0, 0.2, 0])) } : undefined) ?? (sp && size ? { centre: () => sp, dist: starStand(size), dir: () => norm(add(norm(scale(sp, -1)), [0, 0.15, 0])) } : undefined);
       const secs = reduced ? 0 : opts?.secs ?? -1;
       // what only shows from far out is asked for as the trip starts
       if (P) deep.need(len(P.centre()) / PC + P.dist / PC);
@@ -1254,7 +1299,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
         focusId = ''; focusHold = 0;
         focusKey = id; focusName = PLACE_NAMES[id] ?? ga?.label ?? (sp ? (deep.starName(starAim) ?? 'the star') : id);
         const c = P.centre();
-        flight.startCruise({ to: len(c) < 1 ? sunFocus : { centre: () => c, radius: 0 }, endDist: view.distanceKm ? view.distanceKm * 1000 : P.dist, endDir: P.dir(), secs, back: P.back });
+        const to: Focus = len(c) < 1 ? sunFocus : size ? { centre: () => c, radius: size.radius, hold: size.radius } : { centre: () => c, radius: 0 };
+        flight.startCruise({ to, endDist: view.distanceKm ? Math.max(view.distanceKm * 1000, 2 * to.radius) : P.dist, endDir: P.dir(), secs, back: P.back });
       } else {
         const target = (): V3 => posOf(id);
         const measured = id === 'sun' || id === bodySlug || radiusOf(id) > 0;

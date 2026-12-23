@@ -6,6 +6,7 @@ import SIZES from '../../data/star-sizes.json';
 import DISTANCES from '../../data/star-distances.json';
 import TEMPERATURES from '../../data/star-temperatures.json';
 import { STAR_STORIES } from '../../data/star-stories';
+import { temperature } from './temperature';
 // angular sizes (milliarcseconds) for named stars, by HD number: 'm' measured, from the JMMC Measured Diameters
 // Catalogue (the paper given); 'e' estimated from the star's colours in the JMMC Stellar Diameters Catalogue v2
 const SIZE = SIZES as unknown as Record<string, [number, 'm' | 'e', string]>;
@@ -19,12 +20,7 @@ export interface Star {
 
 export const slugOf = (name: string) => name.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-/**
- * Surface temperature from colour, in kelvin: the formula of Ballesteros (2012, EPL 97, 34008),
- * which treats the star as a perfect glowing body. Good to a few hundred degrees for ordinary
- * stars, worse for the very hottest and coolest.
- */
-export const temperature = (bv: number) => 4600 * (1 / (0.92 * bv + 1.7) + 1 / (0.92 * bv + 0.62));
+export { temperature };
 
 /** The colour a star of this colour index looks, as red, green, blue. */
 export function tint(bv: number): [number, number, number] {

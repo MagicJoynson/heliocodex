@@ -1,5 +1,5 @@
 import * as THREE from 'three/webgpu';
-import { instancedBufferAttribute, uv, vec4, vec3, float, exp, exp2, log2, dot, sub, uniform, max, min, clamp, sqrt, smoothstep, length, mix, varying, texture, positionGeometry } from 'three/tsl';
+import { instancedBufferAttribute, instanceIndex, uv, vec4, vec3, float, exp, exp2, log2, dot, sub, uniform, max, min, clamp, sqrt, smoothstep, length, mix, varying, texture, positionGeometry } from 'three/tsl';
 import { add, cross, len, norm, scale, type V3 } from './vec';
 
 /**
@@ -264,6 +264,8 @@ export interface DeepView {
   widthPx: number;
   /** star field brightness, as the sky's (dims in daylight) */
   starGain: number;
+  /** stars drawn as discs: the way to each and half the angle it fills, so that no name is written across a face */
+  discs?: { dir: V3; ang: number }[];
   /** other names to show, such as the planets: direction from the camera (any length) and how strongly */
   extra?: { text: string; dir: V3; alpha: number; hot?: boolean; /** where a click on the name goes */ go?: string; /** how far the name keeps from the middle of what it names, pixels */ pad?: number }[];
   /** on a trip: where to (as `go` above). Only that name and ones well clear are shown, and it keeps the side it was given */
@@ -305,8 +307,11 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     return s;
   }
 
+  const starsGain = u1(1);
+  const hidden = u1(-1); // the star drawn close up as a disc, so its point of light is left out
+
   // ---- stars, brightness from their real distance to the camera
-  function starMaterial(posAttr: Float32Array, colAttr: Float32Array, gain: N1) {
+  function starMaterial(posAttr: Float32Array, colAttr: Float32Array, gain: N1, /** the catalogue number of its first star, or -1 for points that are not in it */ from = -1) {
     const mat = new THREE.PointsNodeMaterial({ transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: false });
     const P = attr4(posAttr);
     const C = attr3(colAttr);
@@ -327,7 +332,8 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     const core = exp(r.div(float(1.05).add(g.mul(0.8))).pow(2).negate()).mul(mix(float(1.45), float(1), g)); // a fine dot holds little light, so it is given more
     const glow = exp(r.div(w.mul(0.24)).pow(2).negate()).mul(g.mul(0.2));
     const shape = core.add(glow).mul(max(float(0), float(1).sub(r.mul(2).div(w).pow(2))));
-    mat.colorNode = vec4(C.mul(a).mul(shape).mul(starGain).mul(gain), 1);
+    const shown = from >= 0 ? float(instanceIndex).add(from).sub(hidden).abs().min(1) : float(1);
+    mat.colorNode = vec4(C.mul(a).mul(shape).mul(starGain).mul(gain).mul(vary(shown)), 1);
     return mat;
   }
 
@@ -348,13 +354,14 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
   const sunGain = u1(0);
   points(1, starMaterial(new Float32Array([0, 0, 0, 4.83]), new Float32Array(bv(0.65)), sunGain), -9, sunGain);
 
-  const starsGain = u1(1), restGain = u1(0);
+  const restGain = u1(0);
   // what is fetched only when someone heads for it can land after they do: it then comes up over about a second instead
   // of popping in, and `coming` lets the note on screen say what is missing meanwhile
   const landed: Record<'stars' | 'web' | 'cmb', number> = { stars: 0, web: 0, cmb: 0 };
   const lost = { web: false, cmb: false };
   const comeUp = (k: keyof typeof landed) => { landed[k] = performance.now(); };
   const upTo = (k: keyof typeof landed) => (landed[k] ? smooth(0, 1000, performance.now() - landed[k]) : 0);
+  let stars: THREE.Sprite | null = null;
   let starNames: { i: number; name: string; p: V3; M: number }[] = [];
   let starF: Float32Array | null = null;
   const ready: Promise<unknown>[] = [];
@@ -394,7 +401,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
       const c = bv(f[i * 5 + 4]);
       col[k * 3] = c[0]; col[k * 3 + 1] = c[1]; col[k * 3 + 2] = c[2];
     }
-    starSprites.push(points(n, starMaterial(pos, col, from ? restGain : starsGain), -10));
+    starSprites.push(points(n, starMaterial(pos, col, from ? restGain : starsGain, from), -10));
   };
   const drawn = Promise.all([starsBuf, later('/data/deep/stars.json').then((r) => r.json())]).then(([buf, names]: [ArrayBuffer, [number, string][]]) => {
     starF = new Float32Array(buf);
@@ -781,6 +788,8 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
   /** `off` sets the name to one side of its place (pixels), joined to it by a thin line; a negative first value puts it on the left */
   function tag(text: string, dir: V3, alpha: number, view: DeepView, kind = '', go = '', hot = false, off?: [number, number], /** a place on the screen to use instead of where the thing is: for a pointer at the edge to something out of view */ fixed?: [number, number]): boolean {
     if (alpha <= 0.02 || shown >= 28) return false;
+    const l = Math.hypot(dir[0], dir[1], dir[2]);
+    if (!fixed && view.discs?.some((f) => dir[0] * f.dir[0] + dir[1] * f.dir[1] + dir[2] * f.dir[2] > l * Math.cos(Math.min(1.5, f.ang * 1.3)))) return false;
     const at = fixed ?? project(dir, view);
     if (!at) return false;
     let x = at[0];
@@ -938,6 +947,8 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     for (const s of starSprites) s.visible = dS < 2e5;
     // the figures from beyond the planets, fading from the Oort cloud outwards (0.5 parsec) and gone by 5 parsecs, before they turn into a tangle
     figGain.value = smooth(150 * AUpc, 2000 * AUpc, dS) * (0.04 + 0.13 * (1 - smooth(1, 12, dS))) * (1 - smooth(0.5, 5, dS));
+    // the patterns hold only as seen from near the Sun, so none is drawn beside another star
+    if (view.discs?.length) figGain.value = 0;
     if (figures) figures.visible = figGain.value > 0.002;
     for (const x of gated) x.s.visible = x.g.value > 0.002;
 
@@ -945,7 +956,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     if (performance.now() - avoidAt > 400) {
       avoidAt = performance.now();
       { const c = getComputedStyle(labels); notchL = parseFloat(c.paddingLeft) || 0; notchR = parseFloat(c.paddingRight) || 0; }
-      avoid = ['.gen', '.where', '.readout', '.gear-pill', '.back-chip', '.centre', '.eta', '.scale', '#margin-tab', '.crumbs ol', '#hint', '#pad', '.coach:not([hidden])', '.tour:not([hidden])', '.controls', '.clock', '.minimap.on'].map((q) => document.querySelector(q)).filter((e): e is Element => !!e)
+      avoid = ['.gen', '.where', '.readout', '.gear-pill', '.back-chip', '.centre', '.eta', '.scale', '#margin-tab', '.crumbs ol', '#hint', '#pad', '.coach:not([hidden])', '.tour:not([hidden])', '.controls', '.clock', '.minimap.on', '.star-note', '.star-cmp'].map((q) => document.querySelector(q)).filter((e): e is Element => !!e)
         // the ring in the middle counts only when it is drawn, and the passing hint for as long as any of it shows, fading in or out
         .filter((e) => !e.classList.contains('centre') || parseFloat(getComputedStyle(e).opacity) > 0.01)
         .filter((e) => e.id !== 'hint' || (e.classList.contains('show') && !e.classList.contains('no-room')) || parseFloat(getComputedStyle(e).opacity) > 0.01)
@@ -968,7 +979,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     const reach = Math.max(4, dS * 0.9);
     if (neighbours > 0.01 && starNames.length) {
       const near = starNames.filter((s) => len(s.p) < reach).sort((a, b) => len(a.p) - len(b.p)).slice(0, 14);
-      for (const s of near) tag(s.name, rel(s.p), neighbours, view, 'star', `star:${s.i}`);
+      for (const s of near) if (s.i !== hidden.value) tag(s.name, rel(s.p), neighbours, view, 'star', `star:${s.i}`);
     }
     // otherwise the brightest named stars, once you are out among them
     const starsOn = smooth(0.02, 0.2, dS) * (1 - smooth(3000, 8000, dS)) * (1 - neighbours);
@@ -978,13 +989,13 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
         const r = rel(s.p);
         const dd = Math.max(1e-5, len(r));
         const m = s.M + 5 * Math.log10(dd / 10);
-        if (m < 2.2) scored.push({ name: s.name, d: r, m, i: s.i });
+        if (m < 2.2 && s.i !== hidden.value) scored.push({ name: s.name, d: r, m, i: s.i });
       }
       scored.sort((a, b) => a.m - b.m);
       for (const s of scored.slice(0, 12)) tag(s.name, s.d, starsOn * (1 - smooth(0.5, 2.2, s.m)) + 0.25 * starsOn, view, 'star', `star:${s.i}`);
     }
     // the constellations' names, while the figures still look like themselves
-    const figOn = smooth(150 * AUpc, 2000 * AUpc, dS) * (1 - smooth(1, 4, dS));
+    const figOn = view.discs?.length ? 0 : smooth(150 * AUpc, 2000 * AUpc, dS) * (1 - smooth(1, 4, dS));
     if (figOn > 0.02 && figNames.length) {
       for (const fg of figNames) {
         let x = 0, y = 0, z = 0;
@@ -1032,9 +1043,16 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     if (!starF || !Number.isInteger(n) || n < 0 || n >= starF.length / 5) return null;
     return [starF[n * 5], starF[n * 5 + 1], starF[n * 5 + 2]];
   };
+  /** what the catalogue holds of star n that its look close up depends on */
+  const starInfo = (n: number): { absMag: number; bv: number; rgb: [number, number, number] } | null => {
+    if (!starAt(n) || !starF) return null;
+    const c = bv(starF[n * 5 + 4]);
+    // a little fuller in colour than its point of light, so a disc does not look white
+    return { absMag: starF[n * 5 + 3], bv: starF[n * 5 + 4], rgb: [c[0] ** 3, c[1] ** 3, c[2] ** 3] };
+  };
   /** a Local Group galaxy by name: where it is (parsecs from the Sun) and how far out to stand to see it */
   const galaxyAt = (name: string): { p: V3; stand: number; label: string } | null => { const g = lg.find((x) => x.name === name); return g ? { p: g.p, stand: name === 'LMC' || name === 'SMC' ? 25_000 : 90_000, label: name === 'LMC' ? 'the Large Magellanic Cloud' : name === 'SMC' ? 'the Small Magellanic Cloud' : name } : null; };
-  return { labels, update, ready: settled, galaxyAt, dispose, lgCentre: lgMid, starAt, starLater, moreStars, need, /** whether what a far place is made of has yet to land, or never did */ coming: (k: 'web' | 'cmb'): 'coming' | 'lost' | null => (landed[k] ? null : lost[k] ? 'lost' : 'coming'), starName: (i: number) => starNames.find((s) => s.i === i)?.name, load: () => open() };
+  return { labels, update, starInfo, hideStar: (n: number) => { hidden.value = n; }, ready: settled, galaxyAt, dispose, lgCentre: lgMid, starAt, starLater, moreStars, need, /** whether what a far place is made of has yet to land, or never did */ coming: (k: 'web' | 'cmb'): 'coming' | 'lost' | null => (landed[k] ? null : lost[k] ? 'lost' : 'coming'), starName: (i: number) => starNames.find((s) => s.i === i)?.name, load: () => open() };
 }
 
 function smooth(a: number, b: number, x: number) {
