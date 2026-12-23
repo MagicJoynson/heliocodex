@@ -1659,7 +1659,7 @@ import { groups } from '../lib/nav';
       @media (prefers-reduced-motion: reduce) { .lm-world { animation: none; } }
       /* a phone's toolbar is full: there the switch is the Motion choice in Settings */
       @media (max-width: 600px), (max-height: 500px) { #motion-btn { display: none; } }
-      #motion-btn[aria-pressed="true"] { border-color: var(--accent, #ffb347); }
+      #motion-btn[aria-pressed="true"], #motion-btn[aria-pressed="true"]:hover, #motion-btn[aria-pressed="true"]:focus-visible { color: var(--warm); background: var(--glass); border-color: var(--warm); }
       html.quick .threshold { opacity: 0; visibility: hidden; pointer-events: none; transition: none; }
       .eta { position: fixed; z-index: 18; left: var(--gut); bottom: var(--bot); width: min(25rem, calc(100vw - 2 * var(--gut))); margin: 0 -14px -12px; padding: 14px 16px 14px; border-radius: 14px; background: rgba(9,9,11,.92); backdrop-filter: blur(6px); display: grid; gap: 0; transition: opacity .5s ease; }
       .eta[hidden] { display: none; }
@@ -1714,7 +1714,7 @@ import { groups } from '../lib/nav';
       .pill { white-space: nowrap; font: 400 .9375rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); background: var(--glass); border: 1px solid var(--line); border-radius: 999px; padding: 15px 18px; min-height: 48px; }
       a.list-link { display: inline-flex; align-items: center; text-decoration: none; }
       .pill:hover, .pill:focus-visible, .pill[aria-expanded="true"] { color: var(--warm); border-color: rgba(241,201,142,.6); outline: none; }
-      .sheet { position: absolute; right: 0; bottom: calc(100% + 62px); width: min(22rem, calc(100vw - 2 * var(--gut))); max-height: min(66vh, 36rem); overflow-y: auto; padding: 16px 18px 8px; background: rgba(9,9,11,.96); border: 1px solid var(--line); }
+      .sheet { position: absolute; right: 0; bottom: calc(100% + 62px); width: min(22rem, calc(100vw - 2 * var(--gut))); max-height: min(66vh, 36rem); overflow-y: auto; padding: 16px 18px 8px; background: #09090b; border: 1px solid var(--line); }
       .sheet[hidden] { display: none; }
       @media (max-width: 479px), (max-width: 600px) and (min-height: 501px) { .sheet { position: fixed; left: var(--gut); right: var(--gut); width: auto; bottom: calc(var(--bot) + 66px); max-height: 60vh; } }
       .goto-find { width: 100%; min-height: 44px; margin: 0 0 10px; padding: 10px 12px; font: 400 1rem/1.2 var(--serif); color: var(--ink); background: rgba(236,231,220,.06); border: 1px solid var(--line); border-radius: 8px; }
