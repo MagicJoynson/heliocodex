@@ -197,8 +197,10 @@ export function hole({ host, slider, value, presets, press, told }: Parts): Cont
       : atEdge >= 1 ? 'Falling. You will reach the edge in one piece, but stretched hard.'
       : 'Falling, and feeling nothing. This black hole is so wide that its pull hardly differs between your head and your feet.');
     press((b) => b === like);
+    if (!id) button.textContent = rest();
   };
-  const stop = () => { cancelAnimationFrame(id); id = 0; button.textContent = still() ? 'Fall a step' : 'Fall in'; };
+  const rest = () => (Number(fall.value) >= 1 ? 'Fall again' : still() ? 'Fall a step' : 'Fall in');
+  const stop = () => { cancelAnimationFrame(id); id = 0; button.textContent = rest(); };
   button.addEventListener('click', () => {
     if (id) return stop();
     if (Number(fall.value) >= 1) fall.value = '0';
