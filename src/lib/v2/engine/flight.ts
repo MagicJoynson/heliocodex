@@ -110,7 +110,7 @@ export function createFlight(canvas: HTMLElement) {
   let spin = { az: 0, el: 0 }; // drift after a drag, radians a second
 
   // how the view is turned about the point below you, low over a world with rings, and which pole you have your back to
-  let yaw = 0, yawOf: Focus | null = null, yawHemi = 0;
+  let yaw = 0, yawFull = 0, lean = 0, yawOf: Focus | null = null, yawHemi = 0;
   /** how far down the lean and the turn have got: 0 high up, 1 at the floor */
   const lowness = (f: Focus, h: number) => 1 - THREE.MathUtils.smoothstep(Math.log(Math.max(1, h)), Math.log(f.floor! * 1.3), Math.log(f.radius * 0.6));
 
@@ -474,27 +474,36 @@ export function createFlight(canvas: HTMLElement) {
       if (focus.floor) {
         const R = focus.radius + (focus.ground?.(dir) ?? 0), h = Math.max(1, dist - R);
         const horizon = Math.asin(Math.min(1, R / (R + h))), w = lowness(focus, h);
+        const fresh = yawOf !== focus, most = fresh ? Infinity : 1.4 * dt; // the turn and the lean go no faster than about 80 degrees a second, however fast you scroll
+        if (fresh) { yaw = 0; yawFull = 0; yawHemi = 0; lean = 0; yawOf = focus; }
+        const D = new THREE.Vector3(...dir);
+        let turnTo = 0;
         if (focus.pole && w > 0) {
-          const P = new THREE.Vector3(...focus.pole()), D = new THREE.Vector3(...dir);
+          const P = new THREE.Vector3(...focus.pole());
           // chosen on the way down and then held, so crossing the equator does not swing the view round
-          if (yawOf !== focus || !yawHemi) { yawHemi = Math.sign(P.dot(D)) || 1; yaw = 0; yawOf = focus; }
+          if (!yawHemi) yawHemi = Math.sign(P.dot(D)) || 1;
           const up = new THREE.Vector3(0, 1, 0).applyQuaternion(q).projectOnPlane(D).normalize();
           // not square on to the equator, where the rings are high overhead, but 62 degrees round from it, where they rise from the horizon
           const to = P.clone().multiplyScalar(-yawHemi).projectOnPlane(D);
-          if (to.lengthSq() > 1e-4) {
+          // over the pole itself every way is towards the equator and the rings are below the horizon, so the turn is let go before it gets there
+          const clear = THREE.MathUtils.smoothstep(to.length(), 0.12, 0.5);
+          if (clear > 0) {
             // a narrow screen looks nearer to where they rise, or they would be off its side
             const half = Math.atan(Math.tan(THREE.MathUtils.degToRad(fovDeg / 2)) * (canvas.clientWidth / Math.max(1, canvas.clientHeight)));
             to.applyAxisAngle(D, (THREE.MathUtils.degToRad(90) - half * 0.7) * yawHemi);
             let full = Math.atan2(up.clone().cross(to.normalize()).dot(D), up.dot(to));
             // the same way round as the frame before, so the turn never flips from one side to the other
-            const was = yaw / Math.max(w, 1e-3);
-            full += Math.round((was - full) / (2 * Math.PI)) * 2 * Math.PI;
-            yaw = full * w;
-          }
-          q.premultiply(new THREE.Quaternion().setFromAxisAngle(D, yaw));
-        } else { yaw = 0; yawHemi = 0; }
+            full += Math.round((yawFull - full) / (2 * Math.PI)) * 2 * Math.PI;
+            yawFull = full;
+            turnTo = full * w * clear;
+          } else yawFull = 0;
+        } else { yawFull = 0; yawHemi = 0; }
+        // whole circles look the same, so going round a pole does not wind the turn up
+        if (Math.abs(yaw) > Math.PI * 1.5 && w > 0.999) { const c = Math.sign(yaw) * 2 * Math.PI; yaw -= c; yawFull -= c; turnTo -= c; }
+        yaw += clamp(turnTo - yaw, -most, most);
+        q.premultiply(new THREE.Quaternion().setFromAxisAngle(D, yaw));
         // a little more sky where there are rings to see in it
-        const lean = Math.max(0, horizon - THREE.MathUtils.degToRad(focus.pole ? 2 : 13)) * w;
+        lean += clamp(Math.max(0, horizon - THREE.MathUtils.degToRad(focus.pole ? 2 : 13)) * w - lean, -most, most);
         q.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), lean));
       }
     } else if (mode === 'idle' && drift && !reduced) {
