@@ -790,6 +790,8 @@ export function createFlight(canvas: HTMLElement) {
         // the whole trip, turn on the spot included, stays near ten seconds, so the swing gets the rest at a gentle 4.4 degrees a second;
         // a short hop turns less and arrives at a smaller angle rather than moving faster
         if (c.secs < 0) secs = clamp(secs, 2.4, Math.max(5, 10.2 - turn));
+        // a world wanted face-on may take longer over a short hop, so there is time to come round to it
+        if (c.swing && c.secs !== 0) secs = clamp(swing / THREE.MathUtils.degToRad(c.swing), secs, Math.max(secs, 10.2 - turn));
         const maxSwing = THREE.MathUtils.degToRad(c.swing ?? 4.4) * secs;
         if (swing > maxSwing) { const k2 = maxSwing / swing; dirEnd = clampEl(norm(add(scale(ds, 1 - k2), scale(dir1, k2)))); }
         else dirEnd = dir1;
