@@ -198,7 +198,7 @@ export function surfaceTemperature(star: Star) {
  * A star's whole page, as the words and marks that go inside its <article>. The pages built ahead
  * of time and the shared page for catalogue stars both use this, so every star is described the same way.
  */
-export function starPage(star: PageStar): { html: string; title: string; description: string; rgb: string; byEye: boolean } {
+export function starPage(star: PageStar): { html: string; title: string; description: string; rgb: string; byEye: boolean; widthKm: number; widthMeasured: boolean } {
   const ly = star.distPc * LY_PER_PC;
   // the nearest star is given to the hundredth, the figure the lesson and the 3D view use
   const lyText = fmtLy(ly);
@@ -285,6 +285,7 @@ export function starPage(star: PageStar): { html: string; title: string; descrip
       ${sizeFace() || `<figure class="rec-pic star-face"><canvas aria-hidden="true"></canvas><figcaption>${figcap({ kind: 'model', what: hasColour ? 'The star in its own colour, worked out from its measured colour index. It is not a photograph.' : 'This star\'s colour is not in the catalogue, so it is drawn plain white. It is not a photograph.', credit: 'Drawn by Heliocodex.' })}</figcaption></figure>`}
       <div>${sheet(cells)}</div>
     </section>`,
+    '<!--rail-->',
     story ? row('Its story', `<span id="story"></span>${story.paras.map((p) => `<p>${esc(p)}</p>`).join('')}<p class="src">Read more: ${story.sources.map(([l, u]) => `<a href="${u}" rel="noopener">${esc(l)}</a>`).join('; ')}.</p>`) : '',
     row('About these numbers', `<p>${lyText} light years means the light you see from ${it} tonight set off about ${lyText} years ago. Everything we know about it is that much out of date.${doubt ? ` ${doubt}` : ''}</p>
       <p>It gives out ${lumText}. Its brightness in our sky is magnitude ${star.appMag.toFixed(2).replace('-', '−')}: smaller numbers are brighter, and the faintest stars the eye can see are about 6.</p>
@@ -303,5 +304,5 @@ export function starPage(star: PageStar): { html: string; title: string; descrip
   const where = star.constellation && !star.name.endsWith(star.constellation) ? ` in ${star.constellation}` : '';
   // the site name is added after this, so leave room for it; where it will not fit, say less about where the star is
   const title = `${star.name}: ${what}${where}`.length > 60 ? `${star.name}: ${what}` : `${star.name}: ${what}${where}`;
-  return { html, title, description: `${lead.replace(/<[^>]+>/g, '').replace(/&#(\d+);/g, (_, c) => String.fromCharCode(Number(c)))} It is ${lyText} light years away.`, rgb, byEye };
+  return { html, title, description: `${lead.replace(/<[^>]+>/g, '').replace(/&#(\d+);/g, (_, c) => String.fromCharCode(Number(c)))} It is ${lyText} light years away.`, rgb, byEye, widthKm: suns * SUN_WIDTH_KM, widthMeasured: ang?.[1] === 'm' };
 }

@@ -1,4 +1,6 @@
 ---
+import ScaleRail from '../../components/ScaleRail.astro';
+import { LESSON_SCALE } from '../../data/scale-subjects';
 import Crumbs from '../../components/Crumbs.astro';
 import { render } from 'astro:content';
 import Reading from '../../layouts/Reading.astro';
@@ -120,6 +122,8 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
   ))}
 
   {TRY_IT[lesson.id] && <TryIt kind={TRY_IT[lesson.id]} />}
+
+  {LESSON_SCALE[lesson.id] && <ScaleRail {...LESSON_SCALE[lesson.id]} />}
 
   {levels.filter((l) => l.id === 'first-look').map((l) => questionsFor(lesson, l.entry) && <Questions questions={questionsFor(lesson, l.entry)!} id={`${lesson.id}/first-look`} />)}
 
