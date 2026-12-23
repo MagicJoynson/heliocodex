@@ -8,7 +8,7 @@ import type { Step } from './steps';
 export const STORY_LESSONS: readonly string[] = Object.keys(import.meta.glob('./scenes/*.ts')).map((f) => f.slice(9, -3));
 
 /** Lessons whose first look ends with one thing the reader can change (src/components/learn/TryIt.astro). */
-export const TRY_IT: Record<string, 'tilt' | 'cannon' | 'startemp' | 'phases' | 'kepler'> = { 'phases-and-eclipses': 'phases', 'keplers-laws': 'kepler', seasons: 'tilt', 'what-an-orbit-is': 'cannon', 'colour-and-brightness': 'startemp' };
+export const TRY_IT: Record<string, 'tilt' | 'cannon' | 'startemp' | 'phases' | 'kepler' | 'transit' | 'zone' | 'doppler'> = { 'how-planets-are-found': 'transit', 'the-habitable-zone': 'zone', 'redshift-and-the-doppler-effect': 'doppler', 'phases-and-eclipses': 'phases', 'keplers-laws': 'kepler', seasons: 'tilt', 'what-an-orbit-is': 'cannon', 'colour-and-brightness': 'startemp' };
 
 /** Extra pictures placed above the text of one level of one lesson. */
 export const LEVEL_FIGURES: Record<string, string> = {
@@ -22,3 +22,7 @@ export const LEVEL_FIGURES: Record<string, string> = {
 /** The pictures for a lesson, fetched only when its page is open. One file in ./scenes for each lesson, named after it. */
 const files = import.meta.glob<{ lens: Scene; steps: Step[] }>('./scenes/*.ts');
 export const loadScenes: Record<string, () => Promise<{ lens: Scene; steps: Step[] }>> = Object.fromEntries(Object.entries(files).map(([f, load]) => [f.slice(9, -3), load]));
+
+/** Lessons whose control stands inside the story, after this step (counted from 0), in place of the moving picture
+ *  that showed the same thing. */
+export const TRY_AFTER: Record<string, number> = { 'how-planets-are-found': 2, 'the-habitable-zone': 0, 'redshift-and-the-doppler-effect': 1 };

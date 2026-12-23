@@ -90,9 +90,9 @@ export function tilted(canvas: HTMLCanvasElement, map: Map, tilt: number, lat: n
 }
 
 /** The Earth seen from above the North Pole, evenly lit, as a picture to set into a drawing. */
-export function fromAbove(map: Map, size = 640, sunlit = false): string {
+export function fromAbove(map: Map, size = 640, sunlit = false, airless = false): string {
   const c = document.createElement('canvas'); c.width = c.height = size;
-  ball(c, map, [0, 0, 1], 10, sunlit ? [-1, 0, 0] : null, 1);
+  ball(c, map, [0, 0, 1], 10, sunlit ? [-1, 0, 0] : null, 1, airless);
   return c.toDataURL('image/png');
 }
 

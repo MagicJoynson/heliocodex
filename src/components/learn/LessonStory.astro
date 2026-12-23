@@ -1,6 +1,6 @@
 ---
 import TryIt from './TryIt.astro';
-import { TRY_IT } from '../../lib/learn/stories';
+import { TRY_IT, TRY_AFTER } from '../../lib/learn/stories';
 import Crumbs from '../Crumbs.astro';
 import ChartFit from '../ChartFit.astro';
 // A lesson in the visual style. This page is the first look: a picture that stays in view and
@@ -41,7 +41,10 @@ const steps = (first.rendered?.html ?? '').split(/(?<=<\/p>|<\/ul>|<\/ol>|<\/tab
 const declared = (await loadScenes[lesson.id]?.())?.steps ?? [];
 const states = resolveSteps(declared);
 if (states.length !== steps.length) throw new Error(`${lesson.id}: ${states.length} declared steps but ${steps.length} on the page`);
-const runs = runsOf(steps.map((html, i) => ({ html, i, state: states[i].state })));
+const items = steps.map((html, i) => ({ html, i, state: states[i].state }));
+// a control that stands inside the story splits it in two
+const after = TRY_AFTER[lesson.id];
+const parts = after === undefined ? [runsOf(items)] : [runsOf(items.slice(0, after + 1)), runsOf(items.slice(after + 1))];
 const minutes = (entry: (typeof deeper)[number]) => Math.max(2, Math.round((entry.body ?? '').split(/\s+/).length / 200));
 const predict = lesson.data.predict;
 const words = lesson.data.terms.map((id) => terms.find((t) => t.id === id)!);
@@ -76,20 +79,25 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
         <h2>{LEVEL_NAMES['first-look'].name}</h2>
         <p class="note">{LEVEL_NAMES['first-look'].reader}</p>
       </div>
-      {runs.map((run) => (
-        <div class:list={['run', run.pic ? 'run-pic' : 'run-text']} data-run>
-          {run.pic && <Stage class="story-stage" />}
-          <ol class="story-steps">
-            {run.items.map((it) => <li data-step data-i={it.i} data-pic={it.state}><div class="prose" set:html={it.html} /></li>)}
-          </ol>
-        </div>
+      {parts.map((runs, n) => (
+        <>
+          {n > 0 && <div class="reading story-try"><TryIt kind={TRY_IT[lesson.id]} /></div>}
+          {runs.map((run) => (
+            <div class:list={['run', run.pic ? 'run-pic' : 'run-text']} data-run>
+              {run.pic && <Stage class="story-stage" />}
+              <ol class="story-steps">
+                {run.items.map((it) => <li data-step data-i={it.i} data-pic={it.state}><div class="prose" set:html={it.html} /></li>)}
+              </ol>
+            </div>
+          ))}
+        </>
       ))}
     </section>
 
     <div class="print-figs" data-print-figs hidden></div>
 
     <div class="reading l-rest">
-      {TRY_IT[lesson.id] && <TryIt kind={TRY_IT[lesson.id]} />}
+      {TRY_IT[lesson.id] && after === undefined && <TryIt kind={TRY_IT[lesson.id]} />}
 
       {questionsFor(lesson, first) && <Questions questions={questionsFor(lesson, first)!} id={`${lesson.id}/first-look`} />}
 

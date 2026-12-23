@@ -1,5 +1,5 @@
 import { surfaceGravity, horizon, show, GM, orbit, lightSeconds, timeText, AU_KM, LY_KM } from './calc';
-import { moon as moonAt, kepler, nearFar, farHalf, daylight, hoursText, fire, CIRCLE, ESCAPE, sameSize, colourIndex } from './tryit';
+import { dip, covered, zone, doppler, moon as moonAt, kepler, nearFar, farHalf, daylight, hoursText, fire, CIRCLE, ESCAPE, sameSize, colourIndex } from './tryit';
 let bad = 0;
 const near = (name: string, got: number, want: number, tol: number) => { if (Math.abs(got - want) > tol * Math.abs(want)) { bad++; console.log(`FAIL ${name}: got ${got}, want ${want}`); } };
 // the table in "What gravity is", the physics level: Earth 9.82, Moon 1.62, Mars 3.73, Sun 274 (m/s²)
@@ -39,4 +39,9 @@ near('Mercury near/far', nearFar(0.2056), 1.518, 0.001); near('Halley near/far',
 near('Halley perihelion', Math.hypot(kepler(0.967, 0).x, kepler(0.967, 0).y), 0.033, 1e-6);
 near('Halley aphelion', Math.hypot(kepler(0.967, 0.5).x, kepler(0.967, 0.5).y), 1.967, 1e-6);
 near('Halley far half', farHalf(0.967), 0.8078, 0.001);
+near('Jupiter dip', dip(10.97), 0.0101, 0.01); near('Earth dip', dip(1), 0.0000839, 0.01);
+near('transit full', covered(0, 0.3, 0.1), 1, 1e-9); near('transit half', covered(1, 0, 0.01), 0.5, 0.01);
+near('Sun inner edge', zone(5772, 1).inner, 0.99, 0.006); near('Sun outer edge', zone(5772, 1).outer, 1.70, 0.006);
+if (![0.02925, 0.03849, 0.04683].every((a) => a > zone(2566, 0.000553).inner && a < zone(2566, 0.000553).outer) || 0.02227 > zone(2566, 0.000553).inner || 0.06189 < zone(2566, 0.000553).outer) { bad++; console.log('FAIL TRAPPIST-1 zone'); }
+near('H-alpha towards', doppler(656.28, -300), 655.624, 1e-5);
 console.log(bad ? `${bad} failed` : 'calc: all pass'); process.exit(bad ? 1 : 0);

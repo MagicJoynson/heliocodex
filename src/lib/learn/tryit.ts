@@ -115,3 +115,38 @@ export function kepler(e: number, m: number) {
 export const nearFar = (e: number) => (1 + e) / (1 - e);
 /** The share of each round spent on the half of the orbit away from the Sun. */
 export const farHalf = (e: number) => 0.5 + e / Math.PI;
+
+/** The share of the Sun's light a planet blocks as it crosses, its width given in Earths: the two areas compared,
+ *  with the Sun's darker edge left out. 6,371 km and 695,700 km are the Earth's and the Sun's radii. */
+export const EARTH_IN_SUN = 6371 / 695700;
+export const dip = (earths: number) => (earths * EARTH_IN_SUN) ** 2;
+
+/** How much of the dip is under way, 0 to 1, with a planet of radius r at (x, y) by a star of radius 1: the part of the
+ *  planet's disc that lies over the star's. */
+export function covered(x: number, y: number, r: number): number {
+  const d = Math.hypot(x, y);
+  if (d >= 1 + r) return 0;
+  if (d <= 1 - r) return 1;
+  const a = Math.acos((d * d + r * r - 1) / (2 * d * r)), b = Math.acos((d * d + 1 - r * r) / (2 * d));
+  return (r * r * a + b - 0.5 * Math.sqrt((-d + r + 1) * (d + r - 1) * (d - r + 1) * (d + r + 1))) / (Math.PI * r * r);
+}
+
+/** The habitable zone of Kopparapu and others (2013, ApJ 765, 131, Table 3): the light, against what the Earth gets,
+ *  at the inner edge (moist greenhouse) and the outer edge (maximum greenhouse) for a star of surface temperature
+ *  `teff` in kelvin, and the distances, in Earth distances, for a star giving `light` Suns. */
+export function zone(teff: number, light: number) {
+  const t = teff - 5780;
+  const at = (s: number, a: number, b: number, c: number, d: number) => s + a * t + b * t ** 2 + c * t ** 3 + d * t ** 4;
+  const hot = at(1.014, 8.1774e-5, 1.7063e-9, -4.3241e-12, -6.6462e-16);
+  const cold = at(0.3438, 5.8942e-5, 1.6558e-9, -3.0045e-12, -5.2983e-16);
+  return { hot, cold, inner: Math.sqrt(light / hot), outer: Math.sqrt(light / cold) };
+}
+
+/** A wavelength, in nanometres, from something moving at `v` kilometres a second: away is positive (the Doppler
+ *  effect for light, for a thing moving through space along the line of sight). */
+export function doppler(nm: number, v: number): number {
+  const b = v / 299792.458;
+  return nm * Math.sqrt((1 + b) / (1 - b));
+}
+/** Hydrogen's four lines in visible light, in nanometres, as measured in air. */
+export const HYDROGEN = [410.17, 434.05, 486.13, 656.28];
