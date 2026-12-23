@@ -7,7 +7,7 @@ export const CLASS_NAME: Record<string, string> = { O: 'O, blue', B: 'B, blue-wh
 
 const ly = (n: number) => (n < 10 ? n.toFixed(2) : n < 1000 ? String(Math.round(n)) : Math.round(n).toLocaleString('en-GB'));
 const mag = (m: number) => { const t = Math.abs(m).toFixed(1); return m < 0 && t !== '0.0' ? '−' + t : t; };
-const lum = (l: number) => (l >= 100 ? Math.round(l).toLocaleString('en-GB') : l >= 1 ? l.toFixed(1).replace(/\.0$/, '') : l >= 0.01 ? l.toFixed(2) : l.toExponential(0).replace('e-', ' × 10⁻').replace('e+', ' × 10'));
+const lum = (l: number) => (l >= 100 ? Math.round(l).toLocaleString('en-GB') : l >= 1 ? l.toFixed(1).replace(/\.0$/, '') : l >= 0.01 ? l.toFixed(2) : l.toExponential(0).replace(/e-(\d+)/, (_, p: string) => ` × 10⁻${[...p].map((c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(c)]).join('')}`));
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 
 export function rowHtml([slug, name, con, kind, d, m, g, index, , compare]: Row, cons: string[]): string {

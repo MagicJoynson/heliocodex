@@ -63,7 +63,7 @@ export function chart(plot: HTMLElement): void {
   // brightest first; a name with no room is left off, and fewer are shown on a phone
   function place(): void {
     plot.dataset.placed = '';
-    const taken = fixed.map((t) => t.getBBox()), most = matchMedia('(max-width: 760px)').matches ? 12 : names.length;
+    const taken = fixed.map((t) => t.getBBox()), most = matchMedia('(max-width: 1000px)').matches ? 12 : names.length;
     let used = 0;
     for (const t of names) {
       t.style.display = '';
@@ -75,7 +75,7 @@ export function chart(plot: HTMLElement): void {
   let covered: SVGTextElement[] = [];
   function show(i: number): void {
     on = i;
-    ring.toggleAttribute('hidden', i < 0); label.textContent = '';
+    ring.setAttribute('display', i < 0 ? 'none' : 'inline'); label.textContent = '';
     for (const t of covered) t.style.display = '';
     covered = [];
     if (i < 0) return;
@@ -92,7 +92,7 @@ export function chart(plot: HTMLElement): void {
     covered = shown().filter((t) => clash(box, t.getBBox()));
     for (const t of covered) t.style.display = 'none';
   }
-  const close = () => { panel.hidden = true; panel.replaceChildren(); touch.setAttribute('hidden', ''); };
+  const close = () => { panel.hidden = true; panel.replaceChildren(); touch.setAttribute('display', 'none'); };
   const at = (e: MouseEvent) => { const b = plot.getBoundingClientRect(); return near(e.clientX - b.left, e.clientY - b.top); };
 
   plot.addEventListener('pointermove', (e) => {
@@ -112,7 +112,7 @@ export function chart(plot: HTMLElement): void {
     // the place touched stays marked on the chart, and the stars there are listed under it
     const b = plot.getBoundingClientRect(), k = scale();
     touch.setAttribute('cx', String((e.clientX - b.left) / k)); touch.setAttribute('cy', String((e.clientY - b.top) / k)); touch.setAttribute('r', String(REACH / k));
-    touch.removeAttribute('hidden');
+    touch.setAttribute('display', 'inline');
     const title = document.createElement('p'); title.textContent = found.length === 1 ? 'The star you touched' : 'The stars where you touched';
     panel.append(title, ...found.map((i) => { const a = document.createElement('a'); a.href = href(dots[i]); a.textContent = `Meet ${dots[i][1]} →`; return a; }));
     panel.hidden = false;
