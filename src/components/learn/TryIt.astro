@@ -31,7 +31,8 @@ const longest = {
   transit: 'A planet 11 times as wide as the Earth blocks 0.0084% of the Sun’s light, one part in 12,000. Here the chart is stretched 8,900 times.',
   zone: 'A planet here gets 0.99 times the light the Earth gets from the Sun: inside the zone. With the right sort of air it could keep seas, though that alone does not make it habitable.',
   doppler: 'Moving away at 30,000\u00a0km a second, the red hydrogen line is at 725.60 nm, redder by 69.3 nm. That is past the red end, out of sight. Nearly all stars move far more slowly.',
-  lens: 'Well to one side: one copy sits near where the galaxy really is, and a very faint one hides close to the middle. Altogether 1.2 times as much light reaches you as with nothing in the way.',
+  // two of nearly the same length: which takes more lines depends on the width
+  lens: ['Well to one side: one copy sits near where the galaxy really is, and a very faint one hides close to the middle. Altogether 1.2 times as much light reaches you as with nothing in the way.', 'A little off: you see two copies, a brighter one on the same side as the galaxy behind, and a fainter one opposite. Altogether 2.7 times as much light reaches you as with nothing in the way.'],
   tides: 'At 1.30 times today’s distance the Moon’s stretching of the Earth is 46% of what it is now, less than the Sun’s. The Sun would now raise the bigger tide.',
   startemp: 'At 12,100 K the star looks blue-white, and at the Sun’s size it would give out 0.058 times the Sun’s light.',
 }[kind];
@@ -334,7 +335,7 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
         </label>
       </>
     )}
-    <div class="ti-saybox"><p class="ti-say" aria-hidden="true">{longest}</p><p class="ti-say" role="status" data-say></p></div>
+    <div class="ti-saybox">{[longest].flat().map((text) => <p class="ti-say" aria-hidden="true">{text}</p>)}<p class="ti-say" role="status" data-say></p></div>
     <p class="ti-reset"><button type="button" data-reset>Reset</button></p>
       </div>
     </div>

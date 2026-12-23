@@ -87,7 +87,7 @@ export function tides({ host, slider, value, presets, press, told }: Parts): Con
     // the pull left over once the Earth's own fall is taken away: outwards at both ends, inwards at top and bottom
     pulls.setAttribute('d', [arrow(rx + 2, 0, 2 * f + 1.5, 0), arrow(-rx - 2, 0, -2 * f - 1.5, 0), arrow(0, -ry - 2 - (f + 1), 0, f + 1), arrow(0, ry + 2 + (f + 1), 0, -f - 1)].join(''));
     wave.setAttribute('d', `M${Array.from({ length: 101 }, (_, i) => `${i} ${(SPAN - f * Math.cos((4 * Math.PI * i) / 100)).toFixed(3)}`).join('L')}`);
-    value.textContent = `${(Math.round((MOON_KM * d) / 1000) * 1000).toLocaleString('en-GB')} km`;
+    value.textContent = `${(Math.round(Math.round(MOON_KM / 1000) * d) * 1000).toLocaleString('en-GB')} km`;
     const times = d.toFixed(2);
     told(Math.abs(Number(slider.value)) < 0.005 ? 'This is the Moon as it is. The far side bulges almost as much as the near side, so a coast passes through two high tides a day.'
       : d < 1 ? `At ${times === '0.50' ? 'half' : `${times} of`} today’s distance the Moon stretches the Earth ${f < 2 ? `${Math.round((f - 1) * 100)}% harder than now` : `${show(f, 2)} times as hard as now`}. Both bulges grow, the far one too.`
