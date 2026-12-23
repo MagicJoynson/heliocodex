@@ -191,7 +191,33 @@ function jupiter(n: Read, x: any, y: any, base: any, circ: number, lite: boolean
   const pale = h(6).greaterThan(0.45).select(vec3(0.78, 0.76, 0.7), vec3(0.55, 0.3, 0.19));
   col = mix(col, pale.mul(light.mul(0.3).add(1)), inside.mul(0.8));
   const collar = smoothstep(0.75, 1.0, d).mul(smoothstep(1.0, 1.4, d).oneMinus()).mul(has);
-  return col.mul(collar.mul(torn.r).mul(-0.45).add(1));
+  col = col.mul(collar.mul(torn.r).mul(-0.45).add(1));
+  return redSpot(n, x, y, base, col, circ, lite);
+}
+
+/**
+ * The Great Red Spot, where the map shows it (21 degrees south) and at its size there, about 17,000 by 11,000 km. The map has
+ * only a smooth oval of colour, so low down it looked flat; the winding lanes inside it are simulated like everything else.
+ */
+function redSpot(n: Read, x: any, y: any, base: any, col: any, circ: number, lite: boolean) {
+  const dx = fract(x.div(circ).sub(0.1313).add(0.5)).sub(0.5).mul(circ), dy = y.add(25.75);
+  const rough = n(x, y, 9, 6, 0.37);
+  const q = vec2(dx.div(9.1), dy.div(5.6));
+  const r = length(q).add(rough.r.sub(0.5).mul(0.22));
+  // the angle round the spot, wound tighter towards the middle, taken whichever of two ways has no jump at this pixel
+  const t = atan(q.y, q.x).div(2 * Math.PI), a = fract(t), b = fract(t.add(0.5)).sub(0.5);
+  const turn = select(fwidth(a).lessThanEqual(fwidth(b).add(1e-6)), a, b).add(r.mul(0.55)).add(rough.g.sub(0.5).mul(0.12));
+  const lanes = n(turn.mul(circ), r, circ / 3, 0.9, 0.53), fine = n(turn.mul(circ), r.add(lanes.r.sub(0.5).mul(0.25)), circ / 7, 0.33, 0.71);
+  let light = lanes.b.sub(0.5).mul(0.75).add(fine.g.sub(0.5).mul(0.55));
+  if (!lite) light = light.add(n(x.add(fine.r.mul(3)), y, 3, 1.6, 0.11).a.sub(0.5).mul(0.3));
+  const core = smoothstep(0.85, 0.15, r);
+  const red = mix(mix(base, vec3(0.62, 0.3, 0.17), 0.45), vec3(0.45, 0.17, 0.1), core.mul(0.5)).mul(light.add(1));
+  const inside = smoothstep(1.12, 0.86, r);
+  // a pale hollow hugs the oval, and a thin darker lane marks its edge
+  const hollow = smoothstep(0.98, 1.18, r).mul(smoothstep(1.6, 1.2, r));
+  const edge = smoothstep(0.82, 0.97, r).mul(smoothstep(1.12, 0.97, r));
+  const around = mix(col, vec3(0.74, 0.68, 0.6).mul(light.mul(0.6).add(1)), hollow.mul(0.65));
+  return mix(around, red, inside).mul(edge.mul(-0.28).add(1));
 }
 
 /** nearly blank, as it is: wide, very faint bands and no more */
