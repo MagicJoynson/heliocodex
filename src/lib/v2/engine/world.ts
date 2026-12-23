@@ -1296,7 +1296,10 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
           if (len(w) < 1e-3) w = cross(toS, north);
           endDir = norm(add(scale(toS, Math.cos(goal)), scale(norm(w), Math.sin(goal))));
         }
-        flight.startCruise({ ...(face ? { swing: 11 } : {}), to: id === bodySlug ? focusOf(id) : { centre: target, radius: measured ? r : 0, ...(measured && ellipsoidOf(id) ? { ground: (d: V3) => surfaceAlong(id, d, r) - r, flat: true } : {}), hold: mapFloor(id), ...gasFocus(id) }, endDist, endDir, secs });
+        // a moon is swung round well inside its distance from its planet, so the planet is never flown through or past close
+        const host = system.body(id)?.kind === 'moon' ? system.body(id)?.parent : undefined;
+        const swingAt = host ? Math.min(endDist * 60, len(sub(tg, posOf(host))) * 0.4) : undefined;
+        flight.startCruise({ swingAt, ...(face ? { swing: 11 } : {}), to: id === bodySlug ? focusOf(id) : { centre: target, radius: measured ? r : 0, ...(measured && ellipsoidOf(id) ? { ground: (d: V3) => surfaceAlong(id, d, r) - r, flat: true } : {}), hold: mapFloor(id), ...gasFocus(id) }, endDist, endDir, secs });
       }
       cruising = true;
       if (reduced) o.onJump?.();

@@ -1,0 +1,87 @@
+// Flight never jerks: flies the real flight code through a set of trips at sixty frames a second, with no browser and no
+// picture, and reads the camera's turning and distance each frame. Runs with the build.
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import ts from 'typescript';
+
+mkdirSync('node_modules/.cache', { recursive: true });
+const tmp = mkdtempSync(join('node_modules/.cache', 'flight-'));
+for (const name of ['vec', 'flight']) {
+  const js = ts.transpileModule(readFileSync(`src/lib/v2/engine/${name}.ts`, 'utf8'), { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } }).outputText;
+  writeFileSync(join(tmp, `${name}.mjs`), js.replace(/from '\.\/vec'/g, "from './vec.mjs'"));
+}
+// the little of a browser that the controls listen to
+const deaf = () => {};
+const canvas = { addEventListener: deaf, removeEventListener: deaf, setPointerCapture: deaf, getBoundingClientRect: () => ({ left: 0, top: 0, width: 1280, height: 800 }), clientWidth: 1280, clientHeight: 800, style: {} };
+Object.assign(globalThis, { window: globalThis, self: globalThis, addEventListener: deaf, removeEventListener: deaf, innerWidth: 1280, innerHeight: 800, devicePixelRatio: 1, matchMedia: () => ({ matches: false, addEventListener: deaf }), document: { addEventListener: deaf, activeElement: null, body: {} } });
+
+const { createFlight } = await import(pathToFileURL(join(tmp, 'flight.mjs')).href);
+const { add, sub, scale, norm, len, dot, AU } = await import(pathToFileURL(join(tmp, 'vec.mjs')).href);
+rmSync(tmp, { recursive: true, force: true });
+
+/** the most the view may turn in a second, degrees, and the most that rate may change in one frame */
+const MAX_RATE = 80, MAX_STEP = 4.5;
+const world = (at, radius) => ({ centre: () => at, radius });
+const at = (au, deg, lift = 0) => [Math.cos((deg * Math.PI) / 180) * au * AU, lift * AU, Math.sin((deg * Math.PI) / 180) * au * AU];
+const PLACES = {
+  mercury: world(at(0.39, 40), 2.44e6), venus: world(at(0.72, 170), 6.05e6), earth: world(at(1, 260), 6.37e6),
+  moon: world(add(at(1, 260), [3.84e8, 0, 0]), 1.74e6), mars: world(at(1.52, 10), 3.39e6), jupiter: world(at(5.2, 130), 6.99e7),
+  saturn: world(at(9.5, 300, 0.2), 5.82e7), neptune: world(at(30, 80, -0.4), 2.46e7),
+};
+/** the side to arrive on: turned from the Sun's line by `deg`, as the page does it */
+const lit = (p, deg) => { const s = norm(scale(p, -1)), w = norm([-s[2], 0.3, s[0]]); const a = (deg * Math.PI) / 180; return norm(add(scale(s, Math.cos(a)), scale(w, Math.sin(a)))); };
+
+let worst = { rate: 0, step: 0 }, trips = 0;
+const bad = [];
+const names = Object.keys(PLACES);
+for (const from of names) for (const to of names) {
+  if (from === to) continue;
+  // leaving from the sunny side, the dark side and off to one side
+  for (const side of [20, 100, 170]) {
+    const flight = createFlight(canvas);
+    const a = PLACES[from], b = PLACES[to], endDist = b.radius * 3, endDir = lit(b.centre(), 55);
+    flight.orbitAt(a, a.radius * 3, lit(a.centre(), side));
+    const near = { centre: a.centre(), radius: a.radius, ground: () => 0 };
+    flight.step(1 / 60, 1 / 60, near);
+    flight.startCruise({ to: b, endDist, endDir, secs: -1 });
+    let q = flight.q.clone(), rate = 0, frames = 0, peak = 0, jolt = 0;
+    while (flight.mode === 'cruise' && frames < 60 * 30) {
+      flight.step(1 / 60, 1 / 60, near); frames++;
+      const r = (2 * Math.acos(Math.min(1, Math.abs(q.dot(flight.q)))) * 180) / Math.PI * 60;
+      peak = Math.max(peak, r); jolt = Math.max(jolt, Math.abs(r - rate));
+      rate = r; q = flight.q.clone();
+    }
+    trips++;
+    const where = sub(flight.pos, b.centre()), far = len(where), side2 = (Math.acos(Math.min(1, dot(norm(where), norm(scale(b.centre(), -1))))) * 180) / Math.PI;
+    worst = { rate: Math.max(worst.rate, peak), step: Math.max(worst.step, jolt) };
+    const why = [];
+    if (flight.mode !== 'orbit') why.push('did not arrive');
+    if (Math.abs(far / endDist - 1) > 0.02) why.push(`ended ${(far / b.radius).toFixed(1)} radii out, not 3`);
+    if (side2 > 80) why.push(`arrived ${side2.toFixed(0)} degrees off the Sun, on the night side`);
+    if (frames > 60 * 16) why.push(`took ${(frames / 60).toFixed(1)} s`);
+    if (peak > MAX_RATE) why.push(`turned at ${peak.toFixed(0)} degrees a second`);
+    if (jolt > MAX_STEP) why.push(`the turning jumped by ${jolt.toFixed(1)} degrees a second in one frame`);
+    if (why.length) bad.push(`${from} to ${to}, leaving at ${side} degrees: ${why.join('; ')}`);
+  }
+}
+// and out past everything, to where the Sun is a point: back first, turning on the way
+for (const from of names) {
+  const flight = createFlight(canvas), a = PLACES[from];
+  flight.orbitAt(a, a.radius * 3, lit(a.centre(), 100));
+  const near = { centre: a.centre(), radius: a.radius, ground: () => 0 };
+  flight.step(1 / 60, 1 / 60, near);
+  flight.startCruise({ to: world([2e24, 4e23, -1e24], 0), endDist: 3e22, endDir: norm([0.2, 0.6, 0.77]), secs: -1, back: true });
+  let q = flight.q.clone(), rate = 0, frames = 0, peak = 0, jolt = 0;
+  while (flight.mode === 'cruise' && frames < 60 * 30) {
+    flight.step(1 / 60, 1 / 60, near); frames++;
+    const r = (2 * Math.acos(Math.min(1, Math.abs(q.dot(flight.q)))) * 180) / Math.PI * 60;
+    peak = Math.max(peak, r); jolt = Math.max(jolt, Math.abs(r - rate)); rate = r; q = flight.q.clone();
+  }
+  trips++;
+  worst = { rate: Math.max(worst.rate, peak), step: Math.max(worst.step, jolt) };
+  if (flight.mode !== 'orbit' || peak > MAX_RATE || jolt > MAX_STEP) bad.push(`${from} to the far distance: turned at ${peak.toFixed(0)} a second, jumped by ${jolt.toFixed(1)}, ${flight.mode}`);
+}
+console.log(`Flight: ${trips} trips; fastest turn ${worst.rate.toFixed(0)} degrees a second, sharpest change ${worst.step.toFixed(1)} a frame.`);
+if (bad.length) { console.error(`Flight check failed on ${bad.length} trips:\n  ${bad.slice(0, 25).join('\n  ')}`); process.exit(1); }
+console.log('Flight OK.');
