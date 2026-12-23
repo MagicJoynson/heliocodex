@@ -2,6 +2,7 @@ import * as THREE from 'three/webgpu';
 import { uniform, positionLocal, positionWorld, normalWorld, normalView, positionViewDirection, pow, cameraPosition, texture, uv, min, mix, vec2, vec3, vec4, float, dot, length, smoothstep, select } from 'three/tsl';
 import { createSky, GLINT, FAR as SKY_FAR } from './sky';
 import { createGasClouds, isGas, trueColour, gasNear, GAS, HAZE, GAS_NOTE } from './gas-clouds';
+import { createSunClose, SUN_FLOOR, SUN_NOTE, SUN_NOTE_STILL } from './sun-close';
 import { createDeep, PC, radecToEngine, GAL_CENTRE, GAL_X, GAL_Z, SUPERGAL_POLE, pcFromLy, CMB_PC } from './deep';
 import { createTerrain } from './terrain';
 import { loadDemSpec } from './dem';
@@ -533,6 +534,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   const enterDir = norm(add(add(scale(toSun, 0.7), scale(side, 0.55)), scale(north, 0.62)));
   /** a world of cloud is circled no lower than its floor; low over Saturn the view turns towards the equator, where the rings are */
   const gasFocus = (id: string): Partial<Focus> => {
+    if (id === 'sun') return { floor: SUN_FLOOR };
     if (!isGas(id)) return {};
     const { floor } = GAS[id];
     if (id !== 'saturn') return { floor };
@@ -541,7 +543,11 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   const focusOf = (id: string): Focus => id === bodySlug
     ? { centre: () => bodyPos, radius: terrain.radius, ground: (d) => terrain.groundAt(d) }
     : { centre: () => posOf(id), radius: radOf(id), ...(ellipsoidOf(id) ? { ground: (d: V3) => surfaceAlong(id, d, radOf(id)) - radOf(id), flat: true } : {}), ...gasFocus(id) };
-  const sunFocus: Focus = { centre: () => sunPos, radius: 695_700_000 };
+  const sunFocus: Focus = { centre: () => sunPos, radius: 695_700_000, floor: SUN_FLOOR };
+  // the Sun as a ball, for close up; its granules churn on their own clock, which reduced motion stops
+  const sunClose = createSunClose(quality.tier >= 2);
+  local.add(sunClose.group);
+  let sunSeconds = 0, sunShown = 0;
   // the held view at the doorway: how far out, in au (the inner system and the giants at 12, the whole family at 30); ?hold= to try others
   const HOLD_AU = THREE.MathUtils.clamp(Number(params.get('hold')) || (o.canvas.clientWidth < 700 ? 5 : 7), 2, 60);
   flight.orbitAt(sunFocus, HOLD_AU * AU, enterDir, true);
@@ -788,7 +794,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     };
     const f = flight.step(dt, wall, onTerrain
       ? { centre: bodyPos, radius: terrain.radius, ground: (d) => terrain.groundAt(d), ahead }
-      : { centre: posOf(nearId), radius: radOf(nearId), ground: ellipsoidOf(nearId) ? (u) => surfaceAlong(nearId, u, radOf(nearId)) - radOf(nearId) : () => 0, ...(isGas(nearId) ? { floor: GAS[nearId].floor } : {}), ahead });
+      : { centre: posOf(nearId), radius: radOf(nearId), ground: ellipsoidOf(nearId) ? (u) => surfaceAlong(nearId, u, radOf(nearId)) - radOf(nearId) : () => 0, ...(isGas(nearId) ? { floor: GAS[nearId].floor } : nearId === 'sun' ? { floor: SUN_FLOOR } : {}), ahead });
     lastSpeed = f.speed; lastCoasting = !!f.coasting;
     // a cruise has ended (even one so short it started and finished within this frame)
     nearest(flight.pos); // for next frame
@@ -838,6 +844,9 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     const discs = PLANETS.map((q) => [q, discAt(q)] as const);
     const covered = (p: string) => {
       const me = discAt(p);
+      // behind the Sun, once it is large enough to hide anything
+      const toSun = sub(sunPos, cam), dSun = len(toSun), angSun = Math.asin(Math.min(1, 695_700_000 / dSun));
+      if (angSun * pxPerRad0 > 40 && me.d > dSun && Math.acos(Math.max(-1, Math.min(1, vdot(me.dir, scale(toSun, 1 / dSun))))) < angSun * 1.05) return true;
       return discs.some(([q, c]) => {
         if (q === p) return c.ang * pxPerRad0 > 40; // its own name, once its disc is wide enough to carry the picture
         if (c.d >= me.d) return false;
@@ -905,6 +914,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
         }
       }
     }
+    if (!reduced && !reducedMotion) sunSeconds += wall;
+    { const r = sub(sunPos, cam); sunShown = sunClose.update(r, len(r) - 695_700_000, sunSeconds, new THREE.Vector3(0, 1, 0).applyQuaternion(flight.q)); }
     for (const [id, sh] of shells) {
       const r = sub(posOf(id), cam), d = len(r), k = sizeBoost(id, d), R = radOf(id) * k * (1 + sh.h);
       const sd = norm(sub(sunPos, posOf(id)));
@@ -1002,7 +1013,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     if (now - readoutAt < 120 && f.mode !== 'cruise') return;
     // on a trip the place is the destination from start to finish: it does not change as you pass through others on the way. Its note waits until you are there
     const farNow = f.mode === 'cruise' && f.endFromSun !== undefined ? placeAt(f.endFromSun, 'sun') : placeAt(len(cam), nearId);
-    const simulated = simNear.value > 0.1 && nearId === simOn && f.mode !== 'cruise';
+    const simulated = ((simNear.value > 0.1 && nearId === simOn) || (sunShown > 0.5 && nearId === 'sun')) && f.mode !== 'cruise';
     const illustrative = simulated || (onTerrain && !terrain.source.resolution && f.alt < terrain.radius * 0.5);
     readoutAt = now;
     // the readout speaks of one thing: what you are circling, or flying yourself, what the Circle button would circle
@@ -1016,7 +1027,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       dist: above, of: around?.name, solid: held.radius > 0,
       far: f.mode === 'cruise' ? !!placeAt(len(cam), nearId) : !!farNow,
       illustrative,
-      note: (simulated && isGas(simOn) ? GAS_NOTE[simOn] : undefined) ?? (illustrative ? 'Illustrative terrain. The hills and craters here are generated to make the view feel real; they are not the measured surface of Mars' : undefined) ?? (farNow && f.mode !== 'cruise' ? PLACE_NOTES[farNow.id] : undefined) ?? (() => { const y = new Date(system.timeMs).getUTCFullYear(); return y < 1800 || y > 2050 ? `Planet and moon positions are approximate in ${y}` : y < 2000 || y > 2040 ? `Moon positions are approximate in ${y}` : undefined; })() ?? (onTerrain && terrain.source.resolution ? `Detail finer than ${fmtRes(terrain.source.resolution)} is generated, not measured` : onTerrain && !terrain.source.resolution && dBody - terrain.radius <= GENERATED_FROM ? 'This ground is generated, not measured' : undefined),
+      note: (simulated ? (nearId === 'sun' ? (reduced || reducedMotion ? SUN_NOTE_STILL : SUN_NOTE) : isGas(simOn) ? GAS_NOTE[simOn] : undefined) : undefined) ?? (illustrative ? 'Illustrative terrain. The hills and craters here are generated to make the view feel real; they are not the measured surface of Mars' : undefined) ?? (farNow && f.mode !== 'cruise' ? PLACE_NOTES[farNow.id] : undefined) ?? (() => { const y = new Date(system.timeMs).getUTCFullYear(); return y < 1800 || y > 2050 ? `Planet and moon positions are approximate in ${y}` : y < 2000 || y > 2040 ? `Moon positions are approximate in ${y}` : undefined; })() ?? (onTerrain && terrain.source.resolution ? `Detail finer than ${fmtRes(terrain.source.resolution)} is generated, not measured` : onTerrain && !terrain.source.resolution && dBody - terrain.radius <= GENERATED_FROM ? 'This ground is generated, not measured' : undefined),
       tech: `${backend} · ${depthMode} · ${stats.tiles} tiles (${stats.live} kept, ${stats.queued} coming, ${stats.built} built, ${stats.inflight} out) · level ${stats.deepest} · ${fpsShown} fps · ${ratio.toFixed(2)}x`,
     });
   }

@@ -151,6 +151,8 @@ export function createSky(opts: { catalogue?: boolean } = {}) {
     const halo = Math.min(0.9, Math.max(angR * 18, 0.035)) * sunGlareScale;
     sun.position.set(dir[0] * FAR, dir[1] * FAR, dir[2] * FAR);
     sun.scale.setScalar(2 * FAR * Math.tan(halo));
+    // close up the ball takes over (sun-close.ts): a flat disc cannot match its outline there, so this one goes
+    sunFade.value *= 1 - smoothN(0.42, 0.65, angR);
     sun.visible = sunFade.value > 0.001;
     // never smaller than a couple of pixels, so from the edge of the system the Sun is still the
     // brightest thing in the sky rather than a faint smudge
