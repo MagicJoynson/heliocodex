@@ -1,8 +1,10 @@
 ---
 import Crumbs from '../../components/Crumbs.astro';
-import Reading from '../../layouts/Reading.astro';
-import { places } from '../../lib/v2/atlas/places';
-const LY = 9.4607304725808e15;
+import Base from '../../layouts/Base.astro';
+import facts from '../../data/facts.json';
+import { places, placeById } from '../../lib/v2/atlas/places';
+import '../../styles/journey-list.css';
+
 // how far from the Sun each place is, in words (the same distances the 3D view shows)
 const HOW_FAR: Record<string, string> = {
   'solar-system': 'about 30 times the Earth’s distance from the Sun, out to Neptune',
@@ -14,56 +16,110 @@ const HOW_FAR: Record<string, string> = {
   'cosmic-web': 'a few hundred million light years',
   cmb: '46 billion light years, the edge of what we can see',
 };
-void LY;
-const bodies = [['sun', 'The Sun'], ['mercury', 'Mercury'], ['venus', 'Venus'], ['earth', 'Earth'], ['mars', 'Mars'], ['jupiter', 'Jupiter'], ['saturn', 'Saturn'], ['uranus', 'Uranus'], ['neptune', 'Neptune']];
+
+// the orbit drawing: radii to one linear scale, Neptune's at 46 of a 100-unit half-width
+const au = Object.values(facts.planets as unknown as Record<string, { elements: { a_au: number } }>).map((p) => p.elements.a_au);
+const orbits = au.map((a) => (a / Math.max(...au)) * 46);
+const nep = ((Math.max(...au) * 2 * 149597870.7) / 1e9).toFixed(0);
+
+// Two clusters the 3D view can visit that are not on the list of places.
+const clusters = {
+  pleiades: { name: 'The Pleiades', far: 'about 136 parsecs (444 light years), in Taurus', what: 'A young star cluster.', drawn: 'Distance from Melis et al. 2014, Science 345, 1029. The stars shown are the catalogue’s own.' },
+  'orion-nebula': { name: 'The Orion Nebula', far: 'about 388 parsecs (roughly 1,300 light years)', what: 'The nearest big star nursery.', drawn: 'Distance from Kounkel et al. 2017, the GOBELINS survey (arXiv 1609.04041). The stars shown are the catalogue’s own; the glowing gas is not drawn.' },
+};
+
+type Link = [string, string];
+interface Step { id: string; name: string; width: string; text: string; go: string; records: Link[]; places: string[]; pic?: { src: string; w: number; h: number; alt: string; credit: string } }
+// the same six steps as the opening of the home page
+const steps: Step[] = [
+  { id: 'earth', name: 'The Earth', width: '12,742 km across', go: 'earth',
+    text: 'Every ocean, mountain and city we know is on this one world. The Moon is its one large companion.',
+    records: [['The Earth', '/earth'], ['The Moon', '/worlds/moon']], places: [],
+    pic: { src: '/img/bodies/earth.jpg', w: 900, h: 900, alt: 'The whole Earth, with Africa, the white ice of Antarctica and swirls of cloud over blue sea.', credit: 'Apollo 17 crew, NASA' } },
+  { id: 'sun', name: 'The Sun', width: '1.39 million km across', go: 'sun',
+    text: 'It is 109 Earths from edge to edge, and every planet in the Solar System goes round it.',
+    records: [['The Sun', '/sun']], places: [],
+    pic: { src: '/img/bodies/sun-sdo.jpg', w: 1600, h: 1523, alt: 'The Sun as a glowing orange-red ball, finely mottled, with brighter patches where loops of magnetic field rise above the surface.', credit: 'NASA/SDO, colour chosen' } },
+  { id: 'solar-system-step', name: 'The Solar System', width: `Neptune’s orbit, ${nep} billion km across`, go: 'solar-system',
+    text: 'Eight planets, each on its own path round the Sun, and far beyond them a shell of comets.',
+    records: [['Mercury', '/mercury'], ['Venus', '/venus'], ['Earth', '/earth'], ['Mars', '/mars'], ['Jupiter', '/jupiter'], ['Saturn', '/saturn'], ['Uranus', '/uranus'], ['Neptune', '/neptune'], ['Moons, dwarf planets and small bodies', '/worlds']],
+    places: ['solar-system', 'oort-cloud'] },
+  { id: 'nearest-stars', name: 'The nearest stars', width: 'Within about 9 light years', go: 'neighbourhood',
+    text: 'The nearest star beyond the Sun is Proxima Centauri. Its light takes 4.25 years to reach us.',
+    records: [['Proxima Centauri', '/stars/proxima-centauri'], ['All the star records', '/stars']], places: ['neighbourhood'],
+    pic: { src: '/img/learn/proxima-centauri-hubble.jpg', w: 1100, h: 1100, alt: 'A single bright star with four thin spikes of light, among a few faint stars.', credit: 'ESA/Hubble and NASA, CC BY 4.0' } },
+  { id: 'milky-way-step', name: 'The Milky Way', width: 'About 100,000 light years across', go: 'milky-way',
+    text: 'Every star you can see by eye belongs to this one galaxy.',
+    records: [['The Orion Nebula', '/deep-sky/orion-nebula'], ['Deep sky records', '/deep-sky']], places: ['night-sky', 'pleiades', 'orion-nebula', 'milky-way'],
+    pic: { src: '/img/learn/milky-way-panorama-eso.jpg', w: 1100, h: 550, alt: 'The whole sky pieced together, with the Milky Way as a bright band across the middle.', credit: 'ESO/S. Brunier, CC BY 4.0' } },
+  { id: 'universe', name: 'The universe we can see', width: 'About 93 billion light years across', go: 'cosmic-web',
+    text: 'Edge to edge, as the distance is today: 46 billion light years each way. That is not the age of the light.',
+    records: [['The Andromeda Galaxy', '/deep-sky/andromeda-galaxy'], ['The Triangulum Galaxy', '/deep-sky/triangulum-galaxy'], ['The Large Magellanic Cloud', '/deep-sky/large-magellanic-cloud']], places: ['local-group', 'cosmic-web', 'cmb'],
+    pic: { src: '/img/learn/hubble-ultra-deep-field.jpg', w: 1100, h: 1100, alt: 'A black sky crowded with small galaxies of many shapes and colours.', credit: 'NASA, ESA, S. Beckwith (STScI) and the HUDF Team, CC BY 4.0' } },
+];
+if (places.some((p) => !steps.some((s) => s.places.includes(p.id)))) throw new Error('/explore/list: a place of the 3D view is on no step');
 ---
-<Reading
+<Base
   title="Travel the universe, without the 3D view"
-  description="Every stop on the way from the Sun out to the oldest light, as a plain list with the same facts, distances and links as the 3D explorer."
+  description="The same journey as the 3D explorer in six steps of scale, from the Earth to the edge of what can be seen, each with a picture, distances and links to its records."
   path="/explore/list">
-  <Crumbs trail={[['Explore in 3D', '/explore'], ['In a list', null]]} />
-  <h1>Travel the universe, in a list</h1>
-  <p class="lede">The 3D explorer takes you from the Sun out to the oldest light there is. This page is the same journey as plain text: every stop, how far it is, what is real and what is a model, and where to read more. It works with a keyboard, a screen reader or no graphics at all. <a href="/explore">Open the 3D explorer</a>.</p>
+  <article class="journey">
+    <header class="j-head">
+      <Crumbs trail={[['Explore in 3D', '/explore'], ['In a list', null]]} />
+      <h1>From the Earth to the edge, in six steps</h1>
+      <p class="j-lede">The journey of the 3D view, as a page you can read with a keyboard, a screen reader or no graphics at all. Each step says how wide the view is, what is real and what is a model, and where to read more. <a href="/explore">Open the 3D view</a>.</p>
+      <nav class="j-jump" aria-label="The six steps">
+        <ul>{steps.map((s) => <li><a href={`#${s.id}`}>{s.name}</a></li>)}</ul>
+      </nav>
+    </header>
 
-  <h2 id="worlds">The Sun and the planets</h2>
-  <ul>
-    {bodies.map(([id, name]) => <li><a href={id === 'sun' ? '/sun' : `/${id}`}>{name}</a> · <a href={`/explore?go=${id}`}>see it in 3D</a></li>)}
-  </ul>
-  <p>Moons, dwarf planets and small bodies are on <a href="/worlds">the Solar System page</a>.</p>
-
-  <h2 id="ladder">Out to the edge, in eight steps</h2>
-  <ol>
-    {places.map((p) => (
-      <li id={p.id}>
-        <h3>{p.name}</h3>
-        <p><b>How far:</b> {HOW_FAR[p.id]}.</p>
-        <p>{p.what}</p>
-        <p><b>{p.model ? 'A model.' : 'Real measurements.'}</b> {p.drawn}</p>
-        <p>
-          <a href={`/explore?go=${p.id}`}>See it in 3D</a>
-          {p.chart && <> · <a href={p.chart}>See the chart</a></>}
-        </p>
-        {p.credits.length > 0 && <p class="note">From {p.credits.map((c, i) => <>{i > 0 && ', '}<a href={c.url}>{c.label}</a></>)}.</p>}
-      </li>
+    {steps.map((s) => (
+      <section class="j-step" id={s.id} aria-labelledby={`${s.id}-h`}>
+        <figure class="j-pic">
+          {s.pic ? (
+            <>
+              <img src={s.pic.src} alt={s.pic.alt} width={s.pic.w} height={s.pic.h} loading={s.id === 'earth' ? 'eager' : 'lazy'} />
+              <figcaption><b data-k="photograph">A photograph.</b> <span class="cap-credit">Credit: {s.pic.credit}.</span></figcaption>
+            </>
+          ) : (
+            <>
+              <svg viewBox="-50 -50 100 100" role="img" aria-label="The eight planets’ orbits drawn to one scale, with the Sun at the middle and Neptune’s orbit outermost.">
+                {orbits.map((r) => <circle cx="0" cy="0" r={r.toFixed(3)} />)}
+                <circle class="j-sun" cx="0" cy="0" r=".8" />
+              </svg>
+              <figcaption><b data-k="diagram">A diagram.</b> <span class="cap-credit">Drawn by Heliocodex: orbits from JPL elements.</span></figcaption>
+            </>
+          )}
+        </figure>
+        <div class="j-words">
+          <p class="j-width">{s.width}</p>
+          <h2 id={`${s.id}-h`}>{s.name}</h2>
+          <p class="j-text">{s.text}</p>
+          <p class="j-3d"><a href={`/explore?go=${s.go}`}>See it in 3D<span class="vh">: {s.name}</span></a></p>
+          <ul class="j-records" aria-label={`Records: ${s.name}`}>
+            {s.records.map(([name, href]) => <li><a href={href}>{name}</a></li>)}
+          </ul>
+          {s.places.map((id) => {
+            const p = placeById.get(id), c = clusters[id as keyof typeof clusters];
+            const name = p?.name ?? c.name;
+            return (
+              <div class="j-place" id={id === s.id ? undefined : id}>
+                <h3>{name}</h3>
+                <p class="j-far">{p ? HOW_FAR[id] : c.far}</p>
+                <p>{p ? p.what : c.what}</p>
+                <p class="j-drawn">{p && <b>{p.model ? 'Partly a model.' : 'Real measurements.'} </b>}{p ? p.drawn : c.drawn}</p>
+                <p class="j-links">
+                  <a href={`/explore?go=${id}`}>See it in 3D<span class="vh">: {name}</span></a>
+                  {p?.chart && <> · <a href={p.chart}>See the chart<span class="vh">: {name}</span></a></>}
+                </p>
+                {p && p.credits.length > 0 && <p class="j-from">From {p.credits.map((cr, i) => <>{i > 0 && ', '}<a href={cr.url}>{cr.label}</a></>)}.</p>}
+              </div>
+            );
+          })}
+        </div>
+      </section>
     ))}
-  </ol>
 
-  <h2 id="clusters">Two famous places inside the Milky Way</h2>
-  <ul>
-    <li><b>The Pleiades</b>, a young star cluster about 136 parsecs (444 light years) away, in Taurus. Distance from Melis et al. 2014, <i>Science</i> 345, 1029. The stars shown are the catalogue’s own. <a href="/explore?go=pleiades">See it in 3D</a></li>
-    <li><b>The Orion Nebula</b>, the nearest big star nursery, about 388 parsecs (roughly 1,300 light years) away. Distance from Kounkel et al. 2017, the GOBELINS survey (arXiv 1609.04041). The stars shown are the catalogue’s own; the glowing gas is not drawn. <a href="/explore?go=orion-nebula">See it in 3D</a></li>
-  </ul>
-
-  <h2 id="more">Keep reading</h2>
-  <ul>
-    <li><a href="/learn">Lessons</a>, from a first look to the deep end</li>
-    <li><a href="/sky">Tonight’s sky</a></li>
-    <li><a href="/atlas">The charts</a></li>
-    <li><a href="/sources">Where every figure comes from</a></li>
-  </ul>
-</Reading>
-
-<style is:global>
-  .reading > p:not(.lede), .reading > ul, .reading > ol { font-size: var(--fs-body); line-height: 1.6; }
-  .reading > ol > li > h3 { margin-top: 2rem; }
-</style>
+    <p class="j-more">Keep reading: <a href="/learn">lessons</a>, <a href="/sky">tonight’s sky</a>, <a href="/atlas">the charts</a>, or <a href="/sources">where every figure comes from</a>.</p>
+  </article>
+</Base>

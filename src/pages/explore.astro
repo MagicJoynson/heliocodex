@@ -158,6 +158,7 @@ import { groups } from '../lib/nav';
           <p class="time-note">The planets are placed from NASA and JPL orbit fits for 1800 to 2050, and the moons for 2000 to 2040. Outside those years positions are approximate.</p>
         </div>
       </div>
+      <a class="pill list-link" href="/explore/list" aria-label="List: the journey without 3D">List</a>
       <div class="pop" id="view">
         <button type="button" class="pill icon" id="view-btn" aria-expanded="false" aria-controls="view-sheet" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h10M17 7h4M3 17h4M11 17h10" /><circle cx="15" cy="7" r="2.2" /><circle cx="9" cy="17" r="2.2" /></svg><span class="lbl">Settings</span></button>
         <div class="sheet view-sheet" id="view-sheet" role="group" aria-label="View settings" hidden>
@@ -1691,6 +1692,7 @@ import { groups } from '../lib/nav';
       body.arrived .controls { opacity: 1; pointer-events: auto; }
       .pop { position: relative; }
       .pill { white-space: nowrap; font: 400 .9375rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); background: var(--glass); border: 1px solid var(--line); border-radius: 999px; padding: 15px 18px; min-height: 48px; }
+      a.list-link { display: inline-flex; align-items: center; text-decoration: none; }
       .pill:hover, .pill:focus-visible, .pill[aria-expanded="true"] { color: var(--warm); border-color: rgba(241,201,142,.6); outline: none; }
       .sheet { position: absolute; right: 0; bottom: calc(100% + 62px); width: min(22rem, calc(100vw - 2 * var(--gut))); max-height: min(66vh, 36rem); overflow-y: auto; padding: 16px 18px 8px; background: rgba(9,9,11,.96); border: 1px solid var(--line); }
       .sheet[hidden] { display: none; }
@@ -1770,7 +1772,7 @@ import { groups } from '../lib/nav';
       /* ---- phone dock: four big slots along the bottom, in place of the floating pills */
       @media (max-width: 479px), (max-width: 600px) and (min-height: 501px) {
         :root { --dock: calc(56px + env(safe-area-inset-bottom, 0px)); }
-        .controls { box-sizing: border-box; left: 0; right: 0; bottom: 0; gap: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: stretch; height: var(--dock); padding-bottom: env(safe-area-inset-bottom, 0px); background: rgba(7,8,13,.92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-top: 1px solid var(--line); }
+        .controls { box-sizing: border-box; left: 0; right: 0; bottom: 0; gap: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: stretch; height: var(--dock); padding-bottom: env(safe-area-inset-bottom, 0px); background: rgba(7,8,13,.92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-top: 1px solid var(--line); }
         .controls .pop { display: block; min-width: 0; }
         .controls .pop > .pill, .controls > .pill { width: 100%; height: 100%; min-height: 55px; border: 0; border-radius: 0; background: transparent; padding: 0 4px; font-size: .9375rem; letter-spacing: .12em; display: grid; place-items: center; }
         .controls > #tour-btn { order: 3; }
@@ -1780,7 +1782,7 @@ import { groups } from '../lib/nav';
         .coach p { font-size: 1rem; }
         body.picking .gears, body.picking .pad { visibility: hidden; }
         body.coaching .hud, body.picking .hud { padding-bottom: calc(var(--dock) + 170px); }
-        .controls > #goto { order: 1; } .controls > #time { order: 2; } .controls > #view { order: 4; } .controls > #help-btn { order: 5; }
+        .controls > #goto { order: 1; } .controls > #time { order: 2; } .controls > .list-link { order: 4; } .controls > #view { order: 5; } .controls > #help-btn { order: 6; }
         .controls .pill[aria-expanded="true"] { box-shadow: inset 0 2px 0 var(--warm); }
         .controls > .pill[aria-pressed="true"] { color: var(--warm); background: transparent; box-shadow: inset 0 2px 0 var(--warm); }
         .sheet { bottom: calc(var(--dock) + 8px); }
