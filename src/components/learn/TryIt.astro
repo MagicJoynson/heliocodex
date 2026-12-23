@@ -241,7 +241,7 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
         dot.style.left = `${((K_HI - Math.log10(k)) / (K_HI - K_LO)) * 100}%`;
         dot.style.top = `${((2 - Math.log10(light)) / 4) * 100}%`;
         value.textContent = `${k.toLocaleString('en-GB')} K`;
-        const colour = k < 3900 ? 'red' : k < 5200 ? 'orange' : k < 5700 ? 'yellow-white' : k < 10000 ? 'white' : 'blue-white';
+        const colour = k < 3200 ? 'red' : k < 5200 ? 'orange' : k < 5700 ? 'yellow-white' : k < 10000 ? 'white' : 'blue-white';
         const times = show(light, 2);
         told(Math.abs(k - 5772) < 30 ? 'This is the Sun: 5,772 K, and by definition it gives out one Sun of light.'
           : `At ${k.toLocaleString('en-GB')} K the star looks ${colour}, and at the Sun’s size it would give out ${times} times the Sun’s light.`);
@@ -266,7 +266,7 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
   .tryit[hidden] { display: none; }
   .ti-body { min-width: 0; max-width: 46rem; }
   .ti-cols, .ti-pic, .ti-side { min-width: 0; }
-  @media (min-width: 1200px) {
+  @media (min-width: 1560px) {
     .ti-body { max-width: none; }
     .ti-cols { display: grid; grid-template-columns: minmax(0, 46rem) minmax(16rem, 26rem); gap: 3rem; align-items: start; }
     .ti-side .ti-say { margin-top: 1.2rem; }
@@ -311,7 +311,7 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
   .ti-saybox > p { grid-area: 1 / 1; font: 300 1.1875rem/1.5 var(--r-serif); margin: 0; }
   .ti-saybox > p[aria-hidden] { visibility: hidden; }
   .works-presets button:hover:not([aria-pressed='true']) { color: var(--ink); border-color: var(--ink-faint); }
-  .ti-both { display: grid; grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); gap: 1.2rem; align-items: center; }
+  .ti-both { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1.2rem; align-items: center; }
   .ti-globe canvas { display: block; width: 100%; height: auto; aspect-ratio: 1; }
   .ti-globe span { display: block; text-align: center; font: 400 .8125rem/1.5 var(--r-mono); color: var(--ink-faint); }
   .ti-chartside { min-width: 0; }

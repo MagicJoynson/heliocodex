@@ -60,7 +60,7 @@ function ball(canvas: HTMLCanvasElement, map: Map, axis: V, centre: number, sun:
 export function tilted(canvas: HTMLCanvasElement, map: Map, tilt: number, lat: number, lon: number) {
   const s = Math.sin(tilt * RAD), axis: V = [SUN[0] * s, Math.cos(tilt * RAD), SUN[2] * s];
   const AHEAD = -38; // the place is shown this far west of the middle, on the day side
-  const { R, e1, e2 } = ball(canvas, map, axis, lon - AHEAD, SUN, 0.84);
+  const { R, e1, e2 } = ball(canvas, map, axis, lon - AHEAD, SUN, 0.8);
   const S = canvas.width, g = canvas.getContext('2d')!, dpr = S / Math.max(1, canvas.clientWidth);
   const at = (L: number): V => {
     const c = Math.cos(lat * RAD), a = Math.sin(lat * RAD), p = Math.cos(L * RAD) * c, q = Math.sin(L * RAD) * c;
@@ -72,10 +72,10 @@ export function tilted(canvas: HTMLCanvasElement, map: Map, tilt: number, lat: n
   for (const way of [1, -1]) {
     const from: V = [axis[0] * way, axis[1] * way, axis[2] * way];
     if (from[2] < -0.05) continue;
-    g.beginPath(); g.moveTo(...xy(from)); g.lineTo(...xy([from[0] * 1.17, from[1] * 1.17, from[2] * 1.17])); g.stroke();
+    g.beginPath(); g.moveTo(...xy(from)); g.lineTo(...xy([from[0] * 1.14, from[1] * 1.14, from[2] * 1.14])); g.stroke();
   }
   g.fillStyle = 'rgba(235,230,219,.9)'; g.font = `${13 * dpr}px "IBM Plex Mono", monospace`; g.textAlign = 'center';
-  g.fillText('N', ...xy([axis[0] * 1.17 + 0.07, axis[1] * 1.17, 0]));
+  g.fillText('N', ...xy([axis[0] * 1.14 + 0.07, axis[1] * 1.14, 0]));
   for (let L = -180; L < 180; L += 3) {
     const a = at(L), b = at(L + 3);
     if (a[2] < 0 || b[2] < 0) continue;
