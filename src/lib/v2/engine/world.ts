@@ -388,7 +388,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     if (!ball || !L) continue;
     const s = id === 'saturn' ? 1.006 : 1.004;
     const t = (normalView as any).dot(positionViewDirection as any).abs().div(Math.sqrt(1 - 1 / (s * s))).clamp(0, 1);
-    const day = smoothstep(-0.1, 0.5, (positionWorld as any).sub(L.centre).normalize().dot(L.sun));
+    // a little past the day's edge, as twilight is, so a thin lit rim shows someone on the night side which way day lies
+    const day = smoothstep(-0.22, 0.45, (positionWorld as any).sub(L.centre).normalize().dot(L.sun));
     const tone = id === 'saturn' ? vec3(0.62, 0.5, 0.3) : vec3(0.42, 0.45, 0.52);
     const mat = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, side: THREE.BackSide, blending: THREE.AdditiveBlending });
     mat.colorNode = vec4(tone.mul(pow(t, 2.2).mul(day).mul(simNear).mul(0.7)), 1);
@@ -907,7 +908,10 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       saturnShadows.sunH.value.copy(w).applyQuaternion(saturnShadows.holder.quaternion.clone().invert());
       const b = saturnShadows.ball;
       const l = saturnShadows.sunH.value.clone().applyEuler(new THREE.Euler(0, -b.rotation.y, 0));
+      // made a unit again: the scale is in metres, which left numbers so small that the shader took the Sun to be in the ring plane
+      // and drew no shadow at all
       saturnShadows.sunL.value.set(l.x / b.scale.x, l.y / b.scale.y, l.z / b.scale.z);
+      saturnShadows.sunL.value.normalize();
       // which side of the ring plane the camera is on, against the side the Sun is on
       const hp = saturnShadows.holder.position;
       const camH = new THREE.Vector3(-hp.x, -hp.y, -hp.z).applyQuaternion(saturnShadows.holder.quaternion.clone().invert());

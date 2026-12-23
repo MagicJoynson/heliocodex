@@ -92,20 +92,24 @@ function jupiter(n: Read, x: any, y: any, base: any, circ: number, lite: boolean
   const rough = smoothstep(0.38, 0.62, belt).oneMinus().mul(0.8).add(0.35);
   let u = x.add(big.r.sub(0.5).mul(5).mul(rough)), v = y.add(big.g.sub(0.5).mul(2.6).mul(rough));
 
-  // storms: the world is cut into cells and some hold an oval, which winds the clouds round itself
-  const cw = circ / Math.round(circ / 12), ch = 7;
+  // storms: the world is cut into cells and some hold an oval, of very different sizes. Its middle is calm; the flow is
+  // drawn out and torn round its edge
+  const cw = circ / Math.round(circ / 16), ch = 7;
   const cell = vec2(floor(x.div(cw)), floor(y.div(ch)));
   const h = (k: number) => fract(sin(dot(cell, vec2(127.1 + k, 311.7 - k))).mul(43758.5453));
-  const centre = vec2(cell.x.add(h(1).mul(0.4).add(0.3)).mul(cw), cell.y.add(h(2).mul(0.3).add(0.35)).mul(ch));
-  const rad = h(3).mul(1.4).add(0.6);
+  const centre = vec2(cell.x.add(h(1).mul(0.24).add(0.38)).mul(cw), cell.y.add(h(2).mul(0.2).add(0.4)).mul(ch));
+  const rad = h(3).mul(h(3)).mul(1.7).add(0.35);
   const off = vec2(x, y).sub(centre);
-  const d = length(vec2(off.x.div(rad.mul(1.8)), off.y.div(rad)));
+  const torn = n(u, v, 11, 5, 0.91);
+  const d = length(vec2(off.x.div(rad.mul(1.9)), off.y.div(rad))).add(torn.r.sub(0.5).mul(0.75));
   const has = select(h(4).greaterThan(0.45), float(1), float(0));
-  const inside = smoothstep(0.55, 1, d).oneMinus().mul(has);
-  const ang = smoothstep(0, 1.25, d).oneMinus().pow(1.5).mul(has).mul(h(5).greaterThan(0.5).select(float(5), float(-5)));
+  const inside = smoothstep(0.55, 1.05, d).oneMinus().mul(has);
+  // the winding is all in the rim: none in the middle, none outside
+  const rim = smoothstep(0.3, 0.85, d).mul(smoothstep(0.85, 1.35, d).oneMinus()).mul(has);
+  const ang = rim.mul(h(5).greaterThan(0.5).select(float(1.5), float(-1.5)));
   const ca = cos(ang), sa = sin(ang);
-  const turned = vec2(off.x.mul(ca).sub(off.y.mul(1.8).mul(sa)), off.x.div(1.8).mul(sa).add(off.y.mul(ca)));
-  u = u.add(turned.x.sub(off.x));
+  const turned = vec2(off.x.mul(ca).sub(off.y.mul(1.9).mul(sa)), off.x.div(1.9).mul(sa).add(off.y.mul(ca)));
+  u = u.add(turned.x.sub(off.x)).add(torn.g.sub(0.5).mul(3).mul(rim));
   v = v.add(turned.y.sub(off.y));
 
   const mid = n(u, v, 24, 7, 0.57);
@@ -134,9 +138,9 @@ function jupiter(n: Read, x: any, y: any, base: any, circ: number, lite: boolean
   // blue-grey gaps where the flow is roughest
   const gap = smoothstep(0.6, 0.74, fine.g).mul(rough).mul(white.oneMinus());
   col = mix(col, vec3(0.2, 0.25, 0.31).mul(light.add(1)), gap.mul(0.6));
-  // a storm is a pale oval, or a rust one, with a darker collar
-  const pale = h(6).greaterThan(0.45).select(vec3(1.18, 1.18, 1.16), vec3(1.14, 0.82, 0.62));
-  col = col.mul(mix(vec3(1, 1, 1), pale, inside.mul(0.85)));
-  const collar = smoothstep(0.7, 0.95, d).mul(smoothstep(0.95, 1.35, d).oneMinus()).mul(has);
-  return col.mul(collar.mul(-0.2).add(1));
+  // a storm is a pale oval or a rust one, smooth in the middle, with a darker broken collar
+  const pale = h(6).greaterThan(0.45).select(vec3(0.78, 0.76, 0.7), vec3(0.55, 0.3, 0.19));
+  col = mix(col, pale.mul(light.mul(0.3).add(1)), inside.mul(0.8));
+  const collar = smoothstep(0.75, 1.0, d).mul(smoothstep(1.0, 1.4, d).oneMinus()).mul(has);
+  return col.mul(collar.mul(torn.r).mul(-0.45).add(1));
 }

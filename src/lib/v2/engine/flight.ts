@@ -484,7 +484,7 @@ export function createFlight(canvas: HTMLElement) {
           if (to.lengthSq() > 1e-4) {
             // a narrow screen looks nearer to where they rise, or they would be off its side
             const half = Math.atan(Math.tan(THREE.MathUtils.degToRad(fovDeg / 2)) * (canvas.clientWidth / Math.max(1, canvas.clientHeight)));
-            to.applyAxisAngle(D, (THREE.MathUtils.degToRad(85) - half * 0.5) * yawHemi);
+            to.applyAxisAngle(D, (THREE.MathUtils.degToRad(90) - half * 0.7) * yawHemi);
             let full = Math.atan2(up.clone().cross(to.normalize()).dot(D), up.dot(to));
             // the same way round as the frame before, so the turn never flips from one side to the other
             const was = yaw / Math.max(w, 1e-3);
@@ -494,7 +494,7 @@ export function createFlight(canvas: HTMLElement) {
           q.premultiply(new THREE.Quaternion().setFromAxisAngle(D, yaw));
         } else { yaw = 0; yawHemi = 0; }
         // a little more sky where there are rings to see in it
-        const lean = Math.max(0, horizon - THREE.MathUtils.degToRad(focus.pole ? 9 : 13)) * w;
+        const lean = Math.max(0, horizon - THREE.MathUtils.degToRad(focus.pole ? 2 : 13)) * w;
         q.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), lean));
       }
     } else if (mode === 'idle' && drift && !reduced) {
