@@ -50,6 +50,8 @@ export interface Cruise {
   swingAt?: number;
   /** the planet the place goes round, so that the way there never passes through it */
   host?: Focus;
+  /** the planet of the moon being left, if it is one: the way out goes round it too */
+  leaving?: Focus;
   /** a trip that only pulls back, out past everything near: see `Back` */
   back?: boolean;
 }
@@ -80,7 +82,7 @@ interface Run {
   /** what is left over from facing the place exactly */
   off: V3;
   /** a push to one side, so that the way out never goes through the world you are leaving */
-  bow: { n: V3; by: number; at: number } | null;
+  bows: { n: V3; by: number; at: number }[];
   /** the worlds the way must go round: the one left, and the planet of a moon */
   solid: { centre: () => V3; radius: number }[];
 }
@@ -410,7 +412,8 @@ export function createFlight(canvas: HTMLElement) {
     const dir = r.way(done ? 1 : smooth(r.turnFrom, r.turnTo, t));
     let p = add(to, scale(dir, done ? c.d1 : r.far - gone));
     p = add(p, scale(r.off, 1 - smooth(0, 0.3 * r.far, gone)));
-    if (r.bow && !done) p = add(p, scale(r.bow.n, ((r.bow.by * 2 * gone * r.bow.at) / (gone * gone + r.bow.at * r.bow.at)) * (1 - smooth(0, 0.3 * r.far, gone))));
+    // each push is greatest beside its own world, and gone before the arrival
+    if (!done) for (const b of r.bows) p = add(p, scale(b.n, ((b.by * 2 * gone * b.at) / (gone * gone + b.at * b.at)) * (1 - smooth(b.at, Math.max(0.3 * r.far, b.at + 0.9 * (r.far - b.at)), gone))));
     // and round anything solid in the way: the push grows only very near the surface, and smoothly
     if (!done) for (const w of r.solid) {
       const v = sub(p, w.centre()), d = len(v), keep = w.radius * 1.08;
@@ -880,20 +883,21 @@ export function createFlight(canvas: HTMLElement) {
         const spin = way.long > 0.01 ? clamp(spinFor(way.at), 1.4, 5) : 0; // never so quick that it starts and stops with a jolt
         const up = 1.5, down = 3.6, t0 = 0.2 * turn;
         // it goes round only once it is facing the way, so the view is never doing both
-        const hold = Math.max(0, all / 3.6 - up / 2 - down / 2, round ? Math.max(0.6 * spin - 0, turn + spin + 0.5 - t0 - up - down) : 0);
+        const hold = Math.max(0, all / 3.6 - up / 2 - down / 2, round ? Math.max(0.6 * spin, turn + spin + 0.5 - t0 - up - down) : 0);
         const k = all / (up / 2 + hold + down / 2);
         // out along a straight line, unless that goes through the world being left
-        let bow: Run['bow'] = null;
+        const bows: Run['bows'] = [];
         const near = nearNow;
-        if (near) {
-          const vT = scale(toT, 1 / far), rel = sub(near.centre, pos), at = dot(rel, vT), side = sub(scale(vT, at), rel), miss = len(side);
-          if (at > 0 && miss < near.radius * 1.15) {
-            const n = miss > near.radius * 1e-3 ? scale(side, 1 / miss) : norm(cross(vT, UP));
-            bow = { n, by: near.radius * 1.35 - miss, at: Math.max(at, near.radius * 0.3) };
+        const planets = [c.host, c.leaving].filter((w): w is Focus => !!w && w.radius > 0 && w.radius !== near?.radius);
+        for (const w of [...(near ? [near] : []), ...planets.map((x) => ({ centre: x.centre(), radius: x.radius }))]) {
+          const vT = scale(toT, 1 / far), rel = sub(w.centre, pos), at = dot(rel, vT), side = sub(scale(vT, at), rel), miss = len(side);
+          if (at > 0 && at < far && miss < w.radius * 1.15) {
+            const n = miss > w.radius * 1e-3 ? scale(side, 1 / miss) : norm(cross(vT, UP));
+            bows.push({ n, by: w.radius * 1.35 - miss, at: Math.max(at, w.radius * 0.3) });
           }
         }
-        run = { t0, up, hold, down, k, far, h, way: way.at, turnFrom: 0, turnTo: 0, off: sub(sub(pos, scale(ds, far)), c.to.centre()), bow,
-          solid: [...(near && near.radius > 0 ? [{ centre: () => near.centre, radius: near.radius }] : []), ...(c.host && c.host.radius > 0 && c.host.radius !== near?.radius ? [c.host] : [])] };
+        run = { t0, up, hold, down, k, far, h, way: way.at, turnFrom: 0, turnTo: 0, off: sub(sub(pos, scale(ds, far)), c.to.centre()), bows,
+          solid: [...(near && near.radius > 0 ? [{ centre: () => near.centre, radius: near.radius }] : []), ...planets] };
         const end = t0 + up + hold + down;
         // the view goes round the place between setting off and the place beginning to show
         const when = (dist: number) => {

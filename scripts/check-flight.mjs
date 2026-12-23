@@ -69,8 +69,8 @@ for (const from of names) for (const to of [...names, 'star']) {
     flight.orbitAt(a, a.radius * 3, lit(a.centre(), side));
     const near = { centre: a.centre(), radius: a.radius, ground: () => 0 };
     flight.step(1 / 60, 1 / 60, near);
-    flight.startCruise({ to: b, endDist, endDir, secs: -1, host: HOSTS[to] });
-    const host = HOSTS[to];
+    const host = HOSTS[to], left = HOSTS[from] !== b && HOSTS[from] !== host ? HOSTS[from] : undefined;
+    flight.startCruise({ to: b, endDist, endDir, secs: -1, host, leaving: left });
     let inside = Infinity;
     let q = flight.q.clone(), rate = 0, frames = 0, peak = 0, jolt = 0, back = 0, off = len(sub(flight.pos, b.centre()));
     const path = [[...flight.pos]];
@@ -80,7 +80,7 @@ for (const from of names) for (const to of [...names, 'star']) {
       const r = (2 * Math.acos(Math.min(1, Math.abs(q.dot(flight.q)))) * 180) / Math.PI * 60;
       peak = Math.max(peak, r); jolt = Math.max(jolt, Math.abs(r - rate));
       rate = r; q = flight.q.clone();
-      if (host) inside = Math.min(inside, len(sub(flight.pos, host.centre())) / host.radius);
+      for (const w of [host, left]) if (w) inside = Math.min(inside, len(sub(flight.pos, w.centre())) / w.radius);
       path.push([...flight.pos]); under = Math.min(under, len(sub(flight.pos, a.centre())) / a.radius);
       // on the way to somewhere far off, the distance to it only falls
       const now = len(sub(flight.pos, b.centre())); back = Math.max(back, now / off - 1); off = now;
@@ -90,7 +90,7 @@ for (const from of names) for (const to of [...names, 'star']) {
     worst = { rate: Math.max(worst.rate, peak), step: Math.max(worst.step, jolt) };
     const why = [];
     if (flight.mode !== 'orbit') why.push('did not arrive');
-    if (inside < 1.02) why.push(`went to ${inside.toFixed(2)} radii of the planet the moon goes round`);
+    if (inside < 1.02) why.push(`went to ${inside.toFixed(2)} radii of a planet with a moon at one end`);
     if (twice(path) > 0.05) why.push(`the speed picked up again by ${(twice(path) * 100).toFixed(0)}%`);
     if (under < 1.05) why.push(`went within ${under.toFixed(2)} radii of the world it left`);
     if (Math.abs(far / endDist - 1) > 0.02) why.push(`ended ${(far / endDist).toFixed(2)} times too far out`);
