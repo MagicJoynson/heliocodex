@@ -147,7 +147,7 @@ export function createFlight(canvas: HTMLElement) {
 
   // ---- cruise state
   // a trip first turns on the spot to face where it is going (turn seconds, 0 if already facing it), then travels (secs)
-  let cr: null | { run?: Run; back: Back | null; straight: boolean; from: Focus; to: Focus; c0: V3; d0: number; d1: number; dir0: V3; dir1: V3; way: (k: number) => V3; hump: number; secs: number; turn: number; total: number; p0: V3; q0: THREE.Quaternion | null; q1: THREE.Quaternion | null; t: number } = null;
+  let cr: null | { run?: Run; /** a short way round: how far from the centre it sets out */ arc?: { r0: number }; back: Back | null; straight: boolean; from: Focus; to: Focus; c0: V3; d0: number; d1: number; dir0: V3; dir1: V3; way: (k: number) => V3; hump: number; secs: number; turn: number; total: number; p0: V3; q0: THREE.Quaternion | null; q1: THREE.Quaternion | null; t: number } = null;
 
   let nearNow: { centre: V3; radius: number } | null = null; // the nearest body, as of the last frame
 
@@ -467,6 +467,17 @@ export function createFlight(canvas: HTMLElement) {
         // the view comes round to face the way while the journey is already under way
         if (cr.t < cr.turn && cr.q0) { const x = cr.t / cr.turn; q.slerpQuaternions(cr.q0, q.clone(), x * x * (3 - 2 * x)); }
         if (cr.t >= cr.total) { focus = cr.to; dir = at.dir; dist = distGoal = cr.d1; cr = null; mode = 'orbit'; }
+      } else if (cr.arc) {
+        // round and across to the arrival, about the centre of the place, so it is never gone through
+        const s = smooth(0, 1, cr.t / cr.total), dirNow = cr.way(s);
+        const p = add(cr.to.centre(), scale(dirNow, Math.exp(Math.log(cr.arc.r0) + Math.log(cr.d1 / cr.arc.r0) * s)));
+        if (wall > 1e-4) cruiseVel = [(p[0] - pos[0]) / wall, (p[1] - pos[1]) / wall, (p[2] - pos[2]) / wall];
+        pos[0] = p[0]; pos[1] = p[1]; pos[2] = p[2];
+        // turn to the place as it lay at the start, then carry that view round with the way gone (a turn towards a moving
+        // aim could flip from one side to the other)
+        q.copy(levelAlong(scale(dirNow, -1)));
+        if (cr.q0 && cr.q1) q.multiply(cr.q1.clone().invert()).multiply(cr.q0.clone().slerp(cr.q1, smooth(0, 0.7, cr.t / cr.total)));
+        if (cr.t >= cr.total) { focus = cr.to; dir = dirNow; dist = distGoal = cr.d1; cr = null; mode = 'orbit'; }
       } else if (cr.t < cr.turn && cr.q0 && cr.q1) {
         // turning on the spot, slowly in and out, before going anywhere
         pos[0] = cr.p0[0]; pos[1] = cr.p0[1]; pos[2] = cr.p0[2];
@@ -839,6 +850,15 @@ export function createFlight(canvas: HTMLElement) {
         const first = 2.2, turnFor = clamp(wide / THREE.MathUtils.degToRad(40), 1.3, 4), last = 4.8;
         const end = add(c.to.centre(), scale(dir1, d1));
         cr = { back: { gap: BACK_GAP, end, first, turn: turnFor, from: a, to: b }, straight: true, from, to: c.to, c0, d0, d1, dir0, dir1, way: () => dir1, hump: 0, secs: first + turnFor + last, turn: 0, total: first + turnFor + last, p0: [pos[0], pos[1], pos[2]], q0: null, q1: null, t: 0 };
+        mode = 'cruise';
+        return;
+      }
+      // to somewhere no further off than the trip ends (a planet from its own moon), there is no run at it: go round instead
+      const out = sub(pos, c.to.centre()), r0 = len(out);
+      if (c.secs < 0 && !reduced && !c.back && len(out) <= d1 * 1.3 && c.to.radius > 0 && r0 > c.to.radius * 1.02) {
+        const way = wayRound(clampEl(norm(out)), dir1), from0 = q.clone(), to0 = levelAlong(scale(clampEl(norm(out)), -1));
+        const secs = clamp(spinFor(way.at) + (1.5 * THREE.MathUtils.radToDeg(from0.angleTo(to0))) / (0.7 * 70), 2.8, 9);
+        cr = { back: null, arc: { r0 }, straight: false, from, to: c.to, c0: c.to.centre(), d0, d1, dir0: clampEl(norm(out)), dir1, way: way.at, hump: 0, secs, turn: 0, total: secs, p0: [pos[0], pos[1], pos[2]], q0: from0, q1: to0, t: 0 };
         mode = 'cruise';
         return;
       }

@@ -55,13 +55,16 @@ for (const [name, host, orbit, radius] of [['phobos', 'mars', 9.376e6, 1.1e4], [
     HOSTS[name + k] = PLACES[host];
   }
 }
+// and a moon that rides closer to its planet than a trip to the planet ends
+for (const [k, turn] of [['', 0], [' behind', 2.4], [' aside', 4.4]]) {
+  PLACES['mimas' + k] = world(add(PLACES.saturn.centre(), [1.855e8 * Math.cos(turn), 0, 1.855e8 * Math.sin(turn)]), 1.98e5);
+  HOSTS['mimas' + k] = PLACES.saturn;
+}
 const names = Object.keys(PLACES);
 // and a star: a place with no surface, light years off (flown to, never from)
 const STAR = world(scale(norm([0.4, 0.2, 0.9]), 8.6 * 9.4607e15), 0);
 for (const from of names) for (const to of [...names, 'star']) {
   if (from === to || from.split(' ')[0] === to.split(' ')[0]) continue;
-  // not yet right, and no worse than before: from Phobos down to Mars, which is nearer than a trip to Mars ends
-  if (from.startsWith('phobos') && to === 'mars') continue;
   // leaving from the sunny side, the dark side and off to one side
   for (const side of [20, 100, 170]) {
     const flight = createFlight(canvas);
