@@ -15,7 +15,7 @@ const HIGH = 0.0024;
 /** how wide the Earth must be on screen, in pixels of radius, before the extra maps are fetched */
 export const EARTH_FROM_PX = 40;
 
-export function createEarth(o: { day: THREE.Texture; big: boolean; geometry: THREE.BufferGeometry; loader: THREE.TextureLoader; /** the spin pole, in the engine frame */ pole: THREE.Vector3; sun: any }) {
+export function createEarth(o: { day: THREE.Texture; big: boolean; geometry: THREE.BufferGeometry; loader: THREE.TextureLoader; /** the spin pole, in the engine frame */ pole: THREE.Vector3; sun: any; /** called once the sharper day picture is in `day` */ onDay?: () => void }) {
   const blank = (colour: boolean) => {
     const t = new THREE.Texture();
     t.colorSpace = colour ? THREE.SRGBColorSpace : THREE.NoColorSpace;
@@ -95,7 +95,7 @@ export function createEarth(o: { day: THREE.Texture; big: boolean; geometry: THR
     into(night, 'night', () => { arrived.push(hasNight); });
     into(water, 'water', () => { arrived.push(hasWater); });
     into(clouds, 'clouds', () => { arrived.push(hasClouds); shell.visible = true; });
-    if (o.big) into(o.day, 'day', () => {});
+    if (o.big) into(o.day, 'day', () => o.onDay?.());
   }
 
   /** once a frame: brings in the maps that have arrived */

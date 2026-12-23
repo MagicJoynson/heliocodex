@@ -337,7 +337,6 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
   points(1, starMaterial(new Float32Array([0, 0, 0, 4.83]), new Float32Array(bv(0.65)), sunGain), -9, sunGain);
 
   const starsGain = u1(1);
-  let stars: THREE.Sprite | null = null;
   let starNames: { i: number; name: string; p: V3; M: number }[] = [];
   let starF: Float32Array | null = null;
   const ready: Promise<unknown>[] = [];
@@ -346,20 +345,63 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
   let open: () => void = () => {};
   const gate = new Promise<void>((res) => { open = res; });
   const later = (url: string) => gate.then(() => fetch(url));
-  const starsBuf = later('/data/deep/stars.bin').then((r) => r.arrayBuffer());
-  ready.push(Promise.all([starsBuf, later('/data/deep/stars.json').then((r) => r.json())]).then(([buf, names]: [ArrayBuffer, [number, string][]]) => {
-    const f = new Float32Array(buf);
-    starF = f;
-    const n = f.length / 5;
+  // beyond that, two things wait until someone heads their way: the fainter stars, and what only shows from millions of
+  // light years out (the galaxy survey and the oldest light)
+  let openFar: () => void = () => {};
+  const farGate = new Promise<void>((res) => { openFar = res; });
+  // stars.bin is in order of brightness as seen from here, so its first 40,000 (to magnitude 8) are all that show from
+  // among the planets. They are asked for by themselves; a server that sends the whole file instead is used as it is
+  const FIRST = 40_000, REC = 20;
+  const part = (range: string) => fetch('/data/deep/stars.bin', { headers: { Range: range } }).then(async (r) => {
+    if (!r.ok) throw new Error(`stars.bin: ${r.status}`);
+    const total = Number(r.headers.get('Content-Range')?.split('/')[1]) || 0;
+    return { whole: r.status !== 206, total, buf: await r.arrayBuffer() };
+  });
+  let starTotal = 0, restAsked: Promise<void> | null = null;
+  const first = gate.then(() => part(`bytes=0-${FIRST * REC - 1}`)).then((x) => { starTotal = (x.whole ? x.buf.byteLength : x.total) / REC; return x; });
+  const starsBuf = first.then((x) => x.buf);
+  const starSprites: THREE.Sprite[] = [];
+  let namesAll: [number, string][] = [];
+  const nameStars = () => {
+    const f = starF!, n = f.length / 5;
+    starNames = namesAll.filter(([i]) => i < n).map(([i, name]) => ({ i, name, p: [f[i * 5], f[i * 5 + 1], f[i * 5 + 2]] as V3, M: f[i * 5 + 3] }));
+  };
+  /** draws the stars from number `from` of `f` on */
+  const drawStars = (f: Float32Array, from: number) => {
+    const n = f.length / 5 - from;
     const pos = new Float32Array(n * 4), col = new Float32Array(n * 3);
-    for (let i = 0; i < n; i++) {
-      pos[i * 4] = f[i * 5]; pos[i * 4 + 1] = f[i * 5 + 1]; pos[i * 4 + 2] = f[i * 5 + 2]; pos[i * 4 + 3] = f[i * 5 + 3];
+    for (let k = 0; k < n; k++) {
+      const i = from + k;
+      pos[k * 4] = f[i * 5]; pos[k * 4 + 1] = f[i * 5 + 1]; pos[k * 4 + 2] = f[i * 5 + 2]; pos[k * 4 + 3] = f[i * 5 + 3];
       const c = bv(f[i * 5 + 4]);
-      col[i * 3] = c[0]; col[i * 3 + 1] = c[1]; col[i * 3 + 2] = c[2];
+      col[k * 3] = c[0]; col[k * 3 + 1] = c[1]; col[k * 3 + 2] = c[2];
     }
-    stars = points(n, starMaterial(pos, col, starsGain), -10);
-    starNames = names.map(([i, name]) => ({ i, name, p: [f[i * 5], f[i * 5 + 1], f[i * 5 + 2]] as V3, M: f[i * 5 + 3] }));
-  }));
+    starSprites.push(points(n, starMaterial(pos, col, starsGain), -10));
+  };
+  const drawn = Promise.all([starsBuf, later('/data/deep/stars.json').then((r) => r.json())]).then(([buf, names]: [ArrayBuffer, [number, string][]]) => {
+    starF = new Float32Array(buf);
+    namesAll = names;
+    drawStars(starF, 0);
+    nameStars();
+  });
+  ready.push(drawn);
+  /** fetches and draws the rest of the catalogue, once */
+  const moreStars = (): Promise<void> => (restAsked ??= drawn.then(async () => {
+    const have = starF!.length / 5;
+    if (have >= starTotal) return;
+    const x = await part(`bytes=${have * REC}-`);
+    const rest = new Float32Array(x.whole ? x.buf.slice(have * REC) : x.buf);
+    const all = new Float32Array(starF!.length + rest.length);
+    all.set(starF!); all.set(rest, starF!.length);
+    starF = all;
+    drawStars(all, have);
+    nameStars();
+  }).catch((e) => { restAsked = null; console.warn('the fainter stars did not load', e); }));
+  /** called with how far from the Sun someone is, or is heading, in parsecs: fetches what shows from there */
+  const need = (pc: number) => {
+    if (pc > 0.05) void moreStars();
+    if (pc > 5e4) openFar();
+  };
 
   // ---- the constellation figures (d3-celestial's lines, BSD 3-Clause), drawn between the stars' real places,
   // so from the Earth they are the familiar figures and from anywhere else they come apart
@@ -532,10 +574,10 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
   // ---- the Sloan Digital Sky Survey (DR18): forty thousand galaxies in the part of the sky it mapped, each a point of light
   const webGain = u1(0);
   // with each comes how crowded its neighbourhood is, worked out from the same positions (scripts/data/build-sdss-crowd.py)
-  const bytes = (u: string) => later(u).then((r) => { if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.arrayBuffer(); });
+  const bytes = (u: string) => Promise.all([gate, farGate]).then(() => fetch(u)).then((r) => { if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.arrayBuffer(); });
   // without it the galaxies are still drawn, all alike, a little brighter than average so they show on a phone, and none with a glow
   const crowding = bytes('/data/deep/sdss-crowd.bin').catch((e) => { console.warn('the galaxies are drawn without their crowding', e); return null; });
-  ready.push(Promise.all([bytes('/data/deep/sdss.bin'), crowding]).then(([buf, near]) => {
+  void (Promise.all([bytes('/data/deep/sdss.bin'), crowding]).then(([buf, near]) => {
     const f = new Float32Array(buf);
     const n = f.length / 4;
     const known = near?.byteLength === n;
@@ -584,7 +626,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
       mat.colorNode = vec4(vec3(1, 0.8, 0.62).mul(a).mul(softFall), 1);
       points(close.length, mat, -12, webGain);
     }
-  }));
+  }).catch((e) => console.error('the galaxy survey could not be drawn', e)));
 
   // ---- home, from so far off that our galaxy and its neighbours are one speck together
   const homeGain = u1(0);
@@ -601,7 +643,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
   const cmbGain = u1(0);
   const cmbTex = new THREE.Texture();
   cmbTex.colorSpace = THREE.SRGBColorSpace;
-  gate.then(() => new THREE.TextureLoader().loadAsync('/textures/cmb_wmap9.webp')).then((t) => { cmbTex.image = t.image; cmbTex.needsUpdate = true; }).catch((e) => console.error('the oldest-light map did not load', e));
+  Promise.all([gate, farGate]).then(() => new THREE.TextureLoader().loadAsync('/textures/cmb_wmap9.webp')).then((t) => { cmbTex.image = t.image; cmbTex.needsUpdate = true; }).catch((e) => console.error('the oldest-light map did not load', e));
   const cmbMat = new THREE.MeshBasicNodeMaterial({ transparent: true, depthTest: false, depthWrite: false, side: THREE.FrontSide });
   cmbMat.colorNode = vec4(texture(cmbTex).rgb, 1);
   cmbMat.opacityNode = cmbGain;
@@ -856,7 +898,8 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
       cmb.scale.setScalar(CMB_PC * s);
       cmbMat.side = dS > CMB_PC ? THREE.FrontSide : THREE.BackSide;
     }
-    if (stars) stars.visible = dS < 2e5;
+    need(dS);
+    for (const s of starSprites) s.visible = dS < 2e5;
     // the figures from beyond the planets, fading from the Oort cloud outwards (0.5 parsec) and gone by 5 parsecs, before they turn into a tangle
     figGain.value = smooth(150 * AUpc, 2000 * AUpc, dS) * (0.04 + 0.13 * (1 - smooth(1, 12, dS))) * (1 - smooth(0.5, 5, dS));
     if (figures) figures.visible = figGain.value > 0.002;
@@ -948,13 +991,14 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
 
   const settled = Promise.allSettled(ready).then((r) => { for (const x of r) if (x.status === 'rejected') console.error('part of the sky beyond the Solar System could not be drawn', x.reason); return r; });
   /** Where star n of stars.bin is, in parsecs from the Sun (engine frame), once the catalogue has loaded. */
+  const starLater = (n: number) => !!starF && Number.isInteger(n) && n >= starF.length / 5 && n < starTotal;
   const starAt = (n: number): V3 | null => {
     if (!starF || !Number.isInteger(n) || n < 0 || n >= starF.length / 5) return null;
     return [starF[n * 5], starF[n * 5 + 1], starF[n * 5 + 2]];
   };
   /** a Local Group galaxy by name: where it is (parsecs from the Sun) and how far out to stand to see it */
   const galaxyAt = (name: string): { p: V3; stand: number; label: string } | null => { const g = lg.find((x) => x.name === name); return g ? { p: g.p, stand: name === 'LMC' || name === 'SMC' ? 25_000 : 90_000, label: name === 'LMC' ? 'the Large Magellanic Cloud' : name === 'SMC' ? 'the Small Magellanic Cloud' : name } : null; };
-  return { labels, update, ready: settled, galaxyAt, dispose, lgCentre: lgMid, starAt, starName: (i: number) => starNames.find((s) => s.i === i)?.name, load: () => open() };
+  return { labels, update, ready: settled, galaxyAt, dispose, lgCentre: lgMid, starAt, starLater, moreStars, need, starName: (i: number) => starNames.find((s) => s.i === i)?.name, load: () => open() };
 }
 
 function smooth(a: number, b: number, x: number) {

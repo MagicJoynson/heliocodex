@@ -224,7 +224,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   interface Lit { sun: { value: THREE.Vector3 }; centre: { value: THREE.Vector3 }; sunTan: { value: number }; casters: { value: THREE.Vector4 }[]; dim: { value: number }; mat: THREE.MeshBasicNodeMaterial; close?: THREE.MeshBasicNodeMaterial; paint: (extra?: unknown) => void }
   const lits = new Map<string, Lit>();
   let earth: ReturnType<typeof createEarth> | null = null;
-  function sunlit(id: string, map?: THREE.Texture) {
+  const dayIn = new Map<string, () => void>(); // told when a sharper day picture lands from somewhere else (the Earth's)
+  function sunlit(id: string, map?: THREE.Texture, soft?: THREE.Texture, sharp?: { value: number }) {
     const sun = uniform(new THREE.Vector3(0, 1, 0)) as any, centre = uniform(new THREE.Vector3()) as any, sunTan = uniform(0.005) as any, dim = uniform(1) as any;
     const casters = [0, 1, 2, 3].map(() => uniform(new THREE.Vector4(0, 0, 0, 0)) as any);
     const mat = new THREE.MeshBasicNodeMaterial();
@@ -254,10 +255,12 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
         lit = lit.mul(select(along.greaterThan(0).and(c.w.greaterThan(0)), light, float(1)));
       }
       if (extra) lit = lit.mul(extra as any);
-      const base: any = map ? trueColour(id, (texture(map) as any).rgb) : vec3(0.54, 0.52, 0.5);
+      // where there is a small copy of the map too, one crosses into the other as `sharp` goes from 0 to 1
+      const pic: any = !map ? null : soft ? mix((texture(soft) as any).rgb, (texture(map) as any).rgb, sharp as any) : (texture(map) as any).rgb;
+      const base: any = map ? trueColour(id, pic) : vec3(0.54, 0.52, 0.5);
       let seen: any = base.mul(lit.mul(0.9).add(0.004));
       if (id === 'earth' && map) {
-        earth = createEarth({ day: map, big: quality.tier >= 2, geometry: globeGeo, loader, pole: poleOf(id), sun });
+        earth = createEarth({ day: map, big: quality.tier >= 2, geometry: globeGeo, loader, pole: poleOf(id), sun, onDay: () => dayIn.get(id)?.() });
         seen = earth.surface(base, lit);
       }
       mat.colorNode = vec4(seen.mul(dim), 1);
@@ -275,13 +278,13 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     lits.set(id, { sun, centre, sunTan, casters, dim, mat, close, paint });
     return mat;
   }
-  function makeGlobe(id: string, radius: number, map?: THREE.Texture) {
+  function makeGlobe(id: string, radius: number, map?: THREE.Texture, soft?: THREE.Texture, sharp?: { value: number }) {
     const holder = new THREE.Group();
     // y along the spin pole and x towards the node, so turning about y by W puts longitude 0 where the IAU says
     const Y = poleOf(id), X0 = nodeOf(id);
     const X = X0.sub(Y.clone().multiplyScalar(X0.dot(Y))).normalize();
     holder.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Y, new THREE.Vector3().crossVectors(X, Y)));
-    const g = new THREE.Mesh(isGas(id) ? fineGeo : globeGeo, sunlit(id, map));
+    const g = new THREE.Mesh(isGas(id) ? fineGeo : globeGeo, sunlit(id, map, soft, sharp));
     const sh = SHAPE[id];
     if (sh) g.scale.set(sh[0] * 1000, sh[1] * 1000, sh[2] * 1000);
     else g.scale.setScalar(radius);
@@ -306,21 +309,41 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   }
   // the globes' maps are about 3 MB between them and only matter once you are on your way, so they are
   // fetched when you go in (after the first view has its bandwidth), not before
-  const lazyMaps = new Map<string, () => void>();
+  const lazyMaps = new Map<string, () => void>(), smallMaps = new Map<string, () => void>();
   const MAP_DIM = 0.54;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mapFades: { id: string; t0: number }[] = [];
+  const sharpFades: { sharp: { value: number }; t0: number }[] = [];
   const setDim = (id: string, v: number) => { const l = lits.get(id); if (l) l.dim.value = v; };
   for (const p of PLANETS) {
-    const map = new THREE.Texture();
-    map.colorSpace = THREE.SRGBColorSpace;
-    map.anisotropy = 4;
-    const globe = makeGlobe(p, RADII[p], map);
-    // until its map arrives the ball is plain grey; when it does, the colour comes up over about a second instead of popping in
+    // two pictures: a 1k copy, which is enough while the world is small on screen, and the 2k map, which comes when it
+    // grows or is flown to
+    const [map, soft] = [0, 1].map(() => { const t = new THREE.Texture(); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; });
+    const sharp = uniform(0) as any;
+    const globe = makeGlobe(p, RADII[p], map, soft, sharp);
+    // until a picture arrives the ball is plain grey; when it does, the colour comes up over about a second instead of popping in
     void globe;
     setDim(p, MAP_DIM);
-    // (the Earth's sharper day picture, from earth.ts, may land first and is not put back to this one)
-    lazyMaps.set(p, () => { loader.loadAsync(`/textures/${TEX[p]}`).then((t) => { if (!((map.image as { width?: number } | null)?.width! > t.image.width)) { map.image = t.image; map.needsUpdate = true; } stillUntil = performance.now() + 1500; if (reducedMotion || saveData) setDim(p, 1); else mapFades.push({ id: p, t0: performance.now() }); }).catch((e) => { setDim(p, 1); console.error(`the map of ${p} did not load`, e); }); });
+    let shown = false, full = false;
+    const still = () => reducedMotion || saveData;
+    const comeUp = () => { if (shown) return; shown = true; if (still()) setDim(p, 1); else mapFades.push({ id: p, t0: performance.now() }); };
+    // over a picture already showing, the larger one crosses in; on a grey ball it is simply the picture
+    const crossIn = () => {
+      if (!full) { full = true; if (!shown || still()) sharp.value = 1; else sharpFades.push({ sharp, t0: performance.now() }); }
+      comeUp();
+    };
+    // once the Earth's sharper day picture is in, the smaller ones are not wanted
+    dayIn.set(p, () => { lazyMaps.delete(p); smallMaps.delete(p); crossIn(); });
+    const take = (url: string, big: boolean) => { loader.loadAsync(url).then((t) => {
+      const into = big ? map : soft;
+      if (!big && full) return;
+      // (the Earth's sharper day picture, from earth.ts, may land first and is not put back to this one)
+      if (!(big && (into.image as { width?: number } | null)?.width! > t.image.width)) { into.image = t.image; into.needsUpdate = true; }
+      stillUntil = performance.now() + 1500;
+      if (big) crossIn(); else comeUp();
+    }).catch((e) => { if (!shown) setDim(p, 1); console.error(`the map of ${p} did not load`, e); }); };
+    smallMaps.set(p, () => take(`/textures/1k_${p}.webp`, false));
+    lazyMaps.set(p, () => take(`/textures/${TEX[p]}`, true));
   }
   // the dwarf planets and asteroids that spacecraft have mapped, longitude 0 in the middle of each picture
   const WORLD_MAPS: Record<string, string> = { pluto: '/textures/worlds/pluto.webp', ceres: '/textures/worlds/ceres.webp', vesta: '/textures/worlds/vesta.webp' };
@@ -953,11 +976,18 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       const k = sizeBoost(p, d);
       g.scale.setScalar(k);
       g.visible = (radOf(p) * k / d) * pxPerRad > 1.5;
-      // a planet's picture is fetched when it is big enough on screen to show one (about 12 pixels across), not before
-      if (p === 'mars' && (radOf(p) * k / d) * pxPerRad > 6 && marsMapLoader) { marsMapLoader(); marsMapLoader = null; }
-      if ((radOf(p) * k / d) * pxPerRad > 6) { const want = lazyMaps.get(p); if (want) { lazyMaps.delete(p); want(); } }
+      // a planet's picture is fetched when it is big enough on screen to show one (about 12 pixels across), not before.
+      // The walkable ground of Mars, and its larger map, show only from close by
+      if (p === 'mars' && d - radOf(p) < 2e7 && marsMapLoader) { marsMapLoader(); marsMapLoader = null; }
+      const half = (radOf(p) * k / d) * pxPerRad;
+      if (half > 6) {
+        // about 500 of the screen's own pixels across is where the 1k copy starts to look soft
+        const maps = half * 2 * Math.min(devicePixelRatio, 2) > 500 || !PLANETS.includes(p) || !lazyMaps.has(p) ? lazyMaps : smallMaps;
+        const want = maps.get(p);
+        if (want) { maps.delete(p); want(); }
+      }
       // (not for the doorway's enlarged planets: only once you are on your way)
-      if (p === 'earth' && entered && !doorway && (radOf(p) * k / d) * pxPerRad > EARTH_FROM_PX) earth?.load();
+      if (p === 'earth' && entered && !doorway && half > EARTH_FROM_PX) earth?.load();
       if (p === 'earth') earth?.step();
       // Mars has walkable ground of its own: its plain globe only stands in while it is drawn bigger than life
       // beyond 1,500 km the generated heights would only bend its outline out of round, so the smooth globe is shown until you come down
@@ -1026,6 +1056,11 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       const f = mapFades[i], k = Math.min(1, (performance.now() - f.t0) / 900);
       setDim(f.id, MAP_DIM + (1 - MAP_DIM) * k * k * (3 - 2 * k));
       if (k >= 1) mapFades.splice(i, 1);
+    }
+    for (let i = sharpFades.length - 1; i >= 0; i--) {
+      const f = sharpFades[i], k = Math.min(1, (performance.now() - f.t0) / 900);
+      f.sharp.value = k * k * (3 - 2 * k);
+      if (k >= 1) sharpFades.splice(i, 1);
     }
     for (const { id, mesh } of spinning) {
       const [w0, rate] = SPIN[id];
@@ -1156,13 +1191,18 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   };
   // a galaxy of the Local Group, as 'galaxy:<name>'
   const galaxyOf = (id: string) => (id.startsWith('galaxy:') ? deep.galaxyAt(id.slice(7)) : null);
-  const canFlyTo = (id: string) => id in PLACES || id === 'sun' || !!planetPos[id] || !!system.pos(id) || !!starOf(id) || !!galaxyOf(id);
+  // a star beyond the first, bright part of the catalogue is there to be had, and is fetched when someone asks to go
+  const starToCome = (id: string) => { const m = /^star:(\d+)$/.exec(id); return !!m && deep.starLater(Number(m[1])); };
+  let asked = 0; // counts flights asked for, so that one which had to wait for the stars gives way to any asked since
+  const canFlyTo = (id: string) => id in PLACES || id === 'sun' || !!planetPos[id] || !!system.pos(id) || !!starOf(id) || starToCome(id) || !!galaxyOf(id);
   const engine: Engine = {
     canFlyTo,
-    flyTo(view: View, opts) {
+    flyTo(view: View, opts): Promise<void> {
       loadFar();
       const id = typeof view.target === 'string' ? view.target : '';
       if (!canFlyTo(id)) return Promise.reject(new Error(`cannot fly to ${id || 'that place yet'}`));
+      const mine = ++asked;
+      if (starToCome(id)) return deep.moreStars().then(() => (mine !== asked ? Promise.reject(abort('replaced by another flight')) : starOf(id) ? engine.flyTo(view, opts) : Promise.reject(new Error(`cannot fly to ${id}: the stars did not load`))));
       // only now, with somewhere to go, does the flight in progress give way
       if (pendingFly) { pendingFly.reject(abort('replaced by another flight')); pendingFly = null; }
       if (view.timeIso) system.setTime(view.timeIso);
@@ -1172,6 +1212,9 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       const gc = ga ? scale(ga.p, PC) : null;
       const P = PLACES[id] ?? (ga && gc ? { centre: () => gc, dist: ga.stand * PC, dir: () => norm(add(norm(scale(gc, -1)), [0, 0.2, 0])) } : undefined) ?? (sp ? { centre: () => sp, dist: 2000 * AU, dir: () => norm(add(norm(scale(sp, -1)), [0, 0.15, 0])) } : undefined);
       const secs = reduced ? 0 : opts?.secs ?? -1;
+      // what only shows from far out is asked for as the trip starts
+      if (P) deep.need(len(P.centre()) / PC + P.dist / PC);
+      else if (sp) deep.need(len(sp) / PC);
       if (id === 'sun') sunClose.want();
       if (isGas(id)) gasClouds.want();
       if (P) {
