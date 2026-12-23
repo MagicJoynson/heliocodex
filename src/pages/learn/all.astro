@@ -24,7 +24,7 @@ const subjects = SUBJECT_ORDER.map((id) => ({ id, name: STRAND_NAMES[id], list: 
     <p class="lead">Near to far, by how long their light takes to reach you. {n} lessons on {subjects.length} subjects.</p>
   </header>
 
-  <form class="filters" data-filters hidden>
+  <form class="filters" data-filters>
     <fieldset>
       <legend>How deep</legend>
       <ol>
@@ -45,10 +45,10 @@ const subjects = SUBJECT_ORDER.map((id) => ({ id, name: STRAND_NAMES[id], list: 
       <label for="f-subject">Subject</label>
       <select id="f-subject" name="subject">
         <option value="">Every subject</option>
-        {subjects.map((s) => <option value={s.id}>{s.name}</option>)}
+        {subjects.map((s) => <option value={s.id} data-depths={LEVEL_ORDER.filter((k) => s.list.some((l) => levelsOf(l).includes(k))).join(' ')}>{s.name}</option>)}
       </select>
     </p>
-    <p class="shown" role="status" data-shown></p>
+    <p class="shown" role="status" data-shown>{n} lessons shown</p>
   </form>
 
   <div class="grid">
@@ -82,6 +82,8 @@ const subjects = SUBJECT_ORDER.map((id) => ({ id, name: STRAND_NAMES[id], list: 
 <style>
   .all-head h1 { font: 300 clamp(2.2rem, 5vw, 3.6rem)/1.08 var(--r-serif); letter-spacing: -.015em; margin: .8rem 0 .9rem; }
   .all-head .lead { font: 300 1.15rem/1.55 var(--r-serif); color: var(--ink-soft); margin: 0 0 2rem; max-width: 44rem; }
+  /* without scripting the filters could do nothing, so they are not offered */
+  @media (scripting: none) { .filters { display: none; } }
   .filters fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   .filters legend, .pick label { font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint); padding: 0; }
   .filters ol { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 2rem; }
@@ -103,6 +105,10 @@ const subjects = SUBJECT_ORDER.map((id) => ({ id, name: STRAND_NAMES[id], list: 
   .shown { font: 300 1rem/1.5 var(--r-serif); color: var(--ink-faint); margin: .8rem 0 0; min-height: 1.5em; }
   /* two columns that pack: the subjects run down the first, then down the second, which is also the reading order */
   .grid { columns: 2; column-gap: 4rem; margin-top: 1.4rem; }
+  /* one subject alone takes the whole width, its lessons in two columns */
+  .grid.one { columns: 1; }
+  .grid.one ol { columns: 2; column-gap: 4rem; }
+  .grid.one li { break-inside: avoid; }
   .subject { break-inside: avoid; padding: 1.3rem 0 1.4rem; border-top: 1px solid var(--rule); scroll-margin-top: 5rem; }
   .subject[hidden], .subject li[hidden] { display: none; }
   .subject header { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; column-gap: 1.1rem; row-gap: .3rem; padding-bottom: .7rem; }
@@ -125,7 +131,7 @@ const subjects = SUBJECT_ORDER.map((id) => ({ id, name: STRAND_NAMES[id], list: 
   .subject a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   @media (max-width: 1000px) {
     .filters ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .grid { columns: 1; }
+    .grid, .grid.one ol { columns: 1; }
   }
   @media (max-width: 560px) {
     .filters ol { gap: 0 1.2rem; }
@@ -147,9 +153,15 @@ const subjects = SUBJECT_ORDER.map((id) => ({ id, name: STRAND_NAMES[id], list: 
   const form = document.querySelector<HTMLFormElement>('[data-filters]')!;
   const select = form.querySelector<HTMLSelectElement>('select')!;
   const radios = [...form.querySelectorAll<HTMLInputElement>('input[name=depth]')];
+  const grid = document.querySelector<HTMLElement>('.grid')!;
   const subs = [...document.querySelectorAll<HTMLElement>('.subject')];
   const apply = () => {
-    const depth = radios.find((r) => r.checked)!.value, subject = select.value;
+    const depth = radios.find((r) => r.checked)!.value;
+    // a subject with nothing at this depth cannot be chosen; if it was the one chosen, every subject shows instead
+    [...select.options].forEach((o) => { o.disabled = !!o.value && !o.dataset.depths!.split(' ').includes(depth); });
+    if (select.selectedOptions[0]?.disabled) select.value = '';
+    const subject = select.value;
+    grid.classList.toggle('one', !!subject);
     let n = 0;
     subs.forEach((s) => {
       let here = 0;
@@ -169,12 +181,12 @@ const subjects = SUBJECT_ORDER.map((id) => ({ id, name: STRAND_NAMES[id], list: 
     const r = radios.find((x) => x.value === q.get('depth')); if (r) r.checked = true;
   };
   form.addEventListener('change', () => {
+    apply(); // first, because it may put the subject back to every subject
     const depth = radios.find((r) => r.checked)!.value, q = new URLSearchParams();
     if (select.value) q.set('subject', select.value);
     if (depth !== radios[0].value) q.set('depth', depth);
     history.replaceState(history.state, '', `${location.pathname}${q.size ? `?${q}` : ''}`);
-    apply();
   });
   form.addEventListener('submit', (e) => e.preventDefault());
-  form.hidden = false; read(); apply();
+  read(); apply();
 </script>

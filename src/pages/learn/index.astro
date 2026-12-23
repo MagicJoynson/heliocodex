@@ -1,13 +1,12 @@
 ---
+import Continue from '../../components/Continue.astro';
 import Reading from '../../layouts/Reading.astro';
-import tones from '../../data/image-tones.json';
 import { PACKS, packLessons } from '../../lib/learn/packs';
 import { SUBJECT_ORDER } from '../../lib/learn/map';
 import { allLessons, allTerms, allFacts, STRAND_NAMES, levelOf, type Lesson } from '../../lib/v2/margin/content';
 
 const [lessons, terms, facts] = await Promise.all([allLessons(), allTerms(), allFacts()]);
 const byId = new Map(lessons.map((l) => [l.id, l]));
-const inStrand = (id: string) => lessons.filter((l) => l.data.strand === id);
 const words = (s: string) => (s.match(/\S+/g) ?? []).length;
 const minutes = (l: Lesson, level: string) => {
   const lv = l.levels.find((x) => levelOf(x) === level);
@@ -15,19 +14,11 @@ const minutes = (l: Lesson, level: string) => {
 };
 const packMinutes = (ids: string[]) => ids.reduce((n, id) => { const l = byId.get(id); return n + (l ? minutes(l, 'first-look') : 0); }, 0);
 
-const taken = new Set<string>(['/img/learn/earth-blue-marble-apollo-17.jpg']);
-const lit = tones as Record<string, number>;
-// a route's round picture is its own photograph, unless a lesson on this page has already taken it: then the first other good photograph from its lessons
-const routePic = (p: (typeof PACKS)[number]) => {
-  if (!taken.has(p.photo.src)) { taken.add(p.photo.src); return p.photo.src; }
-  for (const id of packLessons(p)) {
-    const l = byId.get(id);
-    if (!l) continue;
-    for (const lv of l.levels) for (const m of (lv.body ?? '').matchAll(/src="(\/img\/learn\/(?!charts\/)[^"]+\.(?:jpg|png|webp))"/g)) {
-      if ((lit[m[1]] ?? 1) >= 0.08 && !taken.has(m[1])) { taken.add(m[1]); return m[1]; }
-    }
-  }
-  return p.photo.src;
+// a route's round picture is its own photograph, except where that one says little at this size or is already the page's opening picture
+const DISC: Record<string, string> = {
+  'the-night-sky': '/img/learn/star-trails-paranal-eso.jpg',
+  'galaxies-and-the-universe': '/img/learn/whirlpool-m51-hubble.jpg',
+  'other-worlds-and-life': '/img/learn/enceladus-jets-cassini.jpg',
 };
 const first = PACKS[0];
 // three or four lessons from each route, named so a reader can tell the routes apart (desktop only)
@@ -48,11 +39,10 @@ const topics = (p: (typeof PACKS)[number]) => (TOPICS[p.id] ?? []).map((id) => {
   if (!l || !packLessons(p).includes(id)) throw new Error(`/learn: ${id} is not a lesson in the route ${p.id}`);
   return l.data.title;
 });
-const routes = PACKS.slice(1).map((p) => ({ p, src: routePic(p), about: topics(p) }));
+const routes = PACKS.slice(1).map((p) => ({ p, src: DISC[p.id] ?? p.photo.src, about: topics(p) }));
 const n = lessons.length;
 const subjects = SUBJECT_ORDER.filter((id) => lessons.some((l) => l.data.strand === id));
 const START_PIC = { src: '/img/learn/earth-blue-marble-apollo-17.jpg', width: 1100, height: 1100 };
-import Continue from '../../components/Continue.astro';
 ---
 <Reading title="Lessons" path="/learn" description={`${n} astronomy lessons on ${subjects.length} subjects, gathered into routes that start from nothing and go on as far as the equations.`}>
   <script is:inline src="/continue.js" slot="head"></script>
@@ -114,11 +104,10 @@ import Continue from '../../components/Continue.astro';
 
 <style>
   h2 { font: 400 clamp(1.6rem, 2.6vw, 2.1rem)/1.12 var(--r-serif); letter-spacing: -.01em; margin: 0; }
-  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .sec-head { display: grid; gap: .6rem; margin-bottom: 1.8rem; max-width: 44rem; }
+  .sec-head { display: grid; gap: .6rem; margin-bottom: 1.5rem; max-width: 44rem; }
   .sec-head p { font: 300 1.05rem/1.5 var(--r-serif); color: var(--ink-faint); margin: 0; }
 
-  .start { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: 2rem 3.5rem; align-items: center; padding: 2.2rem 0 2.4rem; border-top: 1px solid var(--rule); }
+  .start { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: 2rem 3.5rem; align-items: center; padding: 1.3rem 0 1.4rem; border-top: 1px solid var(--rule); }
   .start-pic { display: block; aspect-ratio: 16 / 9; overflow: hidden; }
   .start-pic img { width: 100%; height: 100%; object-fit: contain; display: block; mix-blend-mode: lighten; }
   .start h2 { font: 300 clamp(2rem, 3.4vw, 2.8rem)/1.05 var(--r-serif); letter-spacing: -.015em; margin: .7rem 0 .9rem; }
@@ -129,9 +118,9 @@ import Continue from '../../components/Continue.astro';
   .start-link { text-decoration: none; border-bottom: 1px solid rgba(233,196,138,.5); padding: 10px 0 3px; }
 
   /* routes: a plain ruled list in two columns, a small round photograph leading each */
-  .routes { padding: 2.4rem 0 2.4rem; border-top: 1px solid var(--rule); }
+  .routes { padding: 1.9rem 0 1.8rem; border-top: 1px solid var(--rule); }
   .routes ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 3.5rem; }
-  .routes a { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 1.4rem; align-items: center; padding: .9rem 0; border-top: 1px solid var(--rule); text-decoration: none; color: var(--ink); height: 100%; box-sizing: border-box; }
+  .routes a { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 1.4rem; align-items: center; padding: .65rem 0; border-top: 1px solid var(--rule); text-decoration: none; color: var(--ink); height: 100%; box-sizing: border-box; }
   .routes li { max-width: none; }
   .r-disc { width: 5.5rem; height: 5.5rem; border-radius: 50%; overflow: hidden; background: #000; box-shadow: 0 0 0 1px var(--rule); }
   .r-disc img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -143,7 +132,7 @@ import Continue from '../../components/Continue.astro';
   .routes a:hover .r-disc { box-shadow: 0 0 0 1px var(--accent), 0 0 20px rgba(233,196,138,.25); }
 
   /* the other way in: every lesson on one page, or one subject */
-  .choose { padding: 2.4rem 0 0; border-top: 1px solid var(--rule); }
+  .choose { padding: 1.9rem 0 0; border-top: 1px solid var(--rule); }
   .choose-go { margin: 0 0 1.4rem; }
   .choose-go a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border: 1px solid rgba(233,196,138,.55); border-radius: 999px; font: 400 1rem/1.3 var(--r-serif); text-decoration: none; color: var(--ink); }
   .choose-go a:hover { border-color: var(--accent); color: var(--accent); }
@@ -152,7 +141,7 @@ import Continue from '../../components/Continue.astro';
   .choose li a { display: flex; align-items: center; min-height: 44px; height: 100%; box-sizing: border-box; padding: .35rem 0; font: 300 1.04rem/1.35 var(--r-serif); text-decoration: none; }
   .choose li a:hover { color: var(--accent); }
   .choose a:focus-visible, .routes a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .look { font: 300 1.02rem/1.6 var(--r-serif); color: var(--ink-faint); margin: 1.6rem 0 0; }
+  .look { font: 300 1.02rem/1.6 var(--r-serif); color: var(--ink-faint); margin: 1.2rem 0 0; }
 
   @media (max-width: 760px) {
     .start { grid-template-columns: 1fr; }
