@@ -113,6 +113,7 @@ If you follow a link from a Heliocodex page to NASA, a journal or any other site
 If we add anything that stores or reads information on your device, we will update this page first, change the date at the top, and ask for your consent where the law requires it.
 
 - **23 December 2026.** Added the "Reduce motion" switch and the one word it keeps on your device.
+- **23 December 2026.** Said that your list of read lessons is also used to ask you questions from them on later lessons in a route.
 - **22 December 2026.** Corrected section 1: clearing this site's data does not stop visit counting.
 - **11 November 2026.** Added visit counting with Cloudflare Web Analytics, the opt-out switch and the notes about them.
 - **11 November 2026.** First version.

@@ -21,7 +21,7 @@ questions:
     why: "The heavier ball is pulled harder but is also harder to get moving, and the two effects cancel out exactly."
   - kind: mistake
     q: "Is there no gravity at the Space Station?"
-    a: "Gravity there is still nearly nine tenths of its value on the ground."
+    a: "There is. It is still nearly nine tenths of its value on the ground."
     why: "The astronauts float because they and the station are falling together all the way round the Earth, so nothing presses on anything else."
 ---
 Drop a ball and it falls. The same thing that pulls the ball down holds the Moon near the Earth and the Earth near the Sun. It is called gravity.

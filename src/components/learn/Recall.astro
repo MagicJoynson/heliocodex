@@ -2,6 +2,9 @@
 // "Two from last time": two questions from lessons earlier in a route that this reader has marked as read.
 // It stays hidden, with nothing in its place, until there is one. It reads the list kept by lib/keep.ts and writes nothing.
 import { PACKS } from '../../lib/learn/packs';
+import { allLessons } from '../../lib/v2/margin/content';
+import { questionsFor } from '../../lib/learn/questions';
+import { supText } from '../../lib/record';
 // `wrap` is for pages whose body is not already inside the reading column.
 interface Props { id: string; wrap?: boolean }
 const { id, wrap } = Astro.props;
@@ -10,57 +13,53 @@ const earlier = [...new Set(PACKS.flatMap((p) => {
   const at = order.indexOf(id);
   return at > 0 ? order.slice(0, at) : [];
 }))];
+const lessons = await allLessons();
+// the first two questions of each earlier lesson's first look travel with the page, hidden until the script picks
+const sets = earlier.flatMap((x) => {
+  const lesson = lessons.find((l) => l.id === x);
+  const first = lesson?.levels.find((l) => l.id.endsWith('/first-look'));
+  const questions = lesson && first && questionsFor(lesson, first);
+  return lesson && questions ? [{ id: x, title: lesson.data.title, questions: questions.slice(0, 2) }] : [];
+});
 ---
-{earlier.length > 0 && (
-  <div class:list={['recall-wrap', { reading: wrap }]} hidden>
-  <section class="recall" data-recall={earlier.join(' ')} aria-labelledby="recall-h">
-    <div class="recall-head">
-      <h2 id="recall-h">Two from last time</h2>
-      <p>From lessons you have marked as read. Answer in your head, then check, or carry straight on.</p>
+{sets.length > 0 && (
+  <Fragment>
+    <div class:list={['recall-wrap', { reading: wrap }]} hidden>
+      <section class="recall" aria-labelledby="recall-h">
+        <div class="recall-head">
+          <h2 id="recall-h">Two from last time</h2>
+          <p>From lessons you have marked as read. Answer in your head, then check, or carry straight on.</p>
+        </div>
+        <div>
+          {sets.map((set) => (
+            <ol data-from={set.id} hidden>
+              {set.questions.map((x) => (
+                <li hidden>
+                  <p class="recall-from">{set.title}</p>
+                  <details>
+                    <summary><span class="recall-q" set:html={supText(x.q)} /><span class="recall-show">Answer</span></summary>
+                    <div class="recall-a"><p set:html={supText(x.a)} />{x.why && <p set:html={supText(x.why)} />}</div>
+                  </details>
+                </li>
+              ))}
+            </ol>
+          ))}
+        </div>
+      </section>
     </div>
-    <ol></ol>
-  </section>
-  </div>
+    <script is:inline src="/recall.js"></script>
+  </Fragment>
 )}
 
-<script>
-  import { load } from '../../lib/keep';
-  type Set = { title: string; questions: { q: string; a: string; why: string }[] };
-  const box = document.querySelector<HTMLElement>('[data-recall]');
-  if (box) {
-    const read = load().read;
-    const done = box.dataset.recall!.split(' ').filter((x) => read.includes(x));
-    // the two read most recently; if only one has been read, both questions come from it
-    const recent = done.sort((a, b) => read.indexOf(a) - read.indexOf(b)).slice(-2);
-    const day = Math.floor(Date.now() / 864e5);
-    const el = (tag: string, cls: string, html: string) => { const e = document.createElement(tag); e.className = cls; e.innerHTML = html; return e; };
-    Promise.all(recent.map((x) => fetch(`/recall/${x}.json`).then((r) => (r.ok ? r.json() as Promise<Set> : null)).catch(() => null))).then((sets) => {
-      const got = sets.filter((s): s is Set => !!s);
-      if (!got.length) return;
-      const picks = got.length > 1 ? got.map((s) => [s, s.questions[day % s.questions.length]] as const)
-        : [0, 1].map((n) => [got[0], got[0].questions[(day + n) % got[0].questions.length]] as const);
-      for (const [set, x] of picks) {
-        const li = document.createElement('li');
-        const from = el('p', 'recall-from', ''); from.textContent = set.title;
-        const d = document.createElement('details');
-        const s = document.createElement('summary');
-        s.append(el('span', 'recall-q', x.q), el('span', 'recall-show', 'Answer'));
-        const a = el('div', 'recall-a', `<p>${x.a}</p>${x.why ? `<p>${x.why}</p>` : ''}`);
-        d.append(s, a);
-        li.append(from, d);
-        box.querySelector('ol')!.append(li);
-      }
-      box.parentElement!.hidden = false;
-    });
-  }
-</script>
-
 <style is:global>
-  .recall { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: .8rem clamp(24px, 5vw, 72px); margin: clamp(20px, 3vw, 40px) auto; padding: clamp(18px, 2.4vw, 28px) 0; border-block: 1px solid var(--rule, rgba(236,231,220,.18)); }
+  .recall { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: .8rem clamp(24px, 5vw, 72px); margin: clamp(20px, 3vw, 40px) auto 0; padding: clamp(18px, 2.4vw, 28px) 0 0; border-top: 1px solid var(--rule, rgba(236,231,220,.18)); }
   .recall-wrap[hidden] { display: none; }
+  .recall-wrap.reading { padding-block: 0; }
   .recall h2 { margin: 0 0 .4rem; font: 400 1.45rem/1.2 var(--display, 'Fraunces Variable', 'Fraunces Fallback', Georgia, serif); }
   .recall-head p { margin: 0; max-width: 22rem; font: 300 1rem/1.5 'Spectral', Georgia, serif; color: var(--ink-soft, #cfc9bc); }
   .recall ol { list-style: none; margin: 0; padding: 0; }
+  .recall ol[hidden], .recall li[hidden] { display: none; }
+  .recall ol:not([hidden]) ~ ol:not([hidden]) { border-top: 1px solid var(--rule, rgba(236,231,220,.18)); margin-top: .5rem; padding-top: .7rem; }
   .recall li { margin: 0; padding: 0; max-width: none; }
   .recall li::before { content: none; }
   .recall li + li { border-top: 1px solid var(--rule, rgba(236,231,220,.18)); margin-top: .5rem; padding-top: .7rem; }

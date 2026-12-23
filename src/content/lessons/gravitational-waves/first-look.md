@@ -11,7 +11,7 @@ questions:
     why: "Two black holes spiralling together make the strongest ripples we can catch, and the signal’s rising pitch fitted two heavy objects merging."
   - kind: apply
     q: "An ice-skater pirouettes. Does she make gravitational waves, and could LIGO catch them?"
-    a: "She makes them, but they are far too weak to notice."
+    a: "Yes, she makes them. No, LIGO could not catch them: they are far too weak."
     why: "Waves are made whenever a mass accelerates, and only the most violent events in space make waves we can hope to catch."
   - kind: mistake
     q: "Is a gravitational wave a kind of light or a particle?"

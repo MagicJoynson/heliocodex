@@ -15,7 +15,7 @@ questions:
     why: "Proxima is 4.25 light years away, while sunlight reaches the Earth in about eight minutes."
   - kind: apply
     q: "A small red dwarf lies only 8 light years away. Could you see it without a telescope?"
-    a: "Almost certainly not."
+    a: "No, almost certainly not."
     why: "Most of the Sun’s near neighbours are red dwarfs, far too faint to see by eye."
   - kind: mistake
     q: "Is the nearest star one of the brightest in the sky?"
