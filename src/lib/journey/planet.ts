@@ -76,6 +76,8 @@ const FRAG = /* glsl */ `
 #include <common>
 #include <logdepthbuf_pars_fragment>
 uniform sampler2D map; uniform sampler2D nightMap; uniform sampler2D waterMap; uniform sampler2D cloudMap;
+// the sharper copies, faded in over the first ones once they have arrived
+uniform sampler2D mapNext; uniform sampler2D cloudNext; uniform float mapMix, cloudMix;
 uniform float hasNight, hasWater, hasClouds, cloudShift;
 uniform vec3 sunDir; uniform vec3 air; uniform float airDensity; uniform vec3 dusk;
 uniform float grain, relief, craters, ambient, limbDark, texRes, time, exposure, saturation;
@@ -109,7 +111,7 @@ void main(){
   vec3 Ng = normalize(vN);
   vec3 L = normalize(sunDir);
   vec3 V = normalize(cameraPosition - vWorld);
-  vec3 base = texture2D(map, vUv).rgb;
+  vec3 base = mix(texture2D(map, vUv).rgb, texture2D(mapNext, vUv).rgb, mapMix);
 
   // ---- detail below the map's resolution ---------------------------------
   float h = 0.0, alb = 0.0;
@@ -196,7 +198,7 @@ void main(){
   // clouds cast shadows on the ground (Earth)
   if (hasClouds > 0.5) {
     vec2 su = vUv + vec2(cloudShift, 0.0) - vec2(L.x, L.y) * 0.0015;
-    col *= 1.0 - 0.38 * texture2D(cloudMap, su).r * day;
+    col *= 1.0 - 0.38 * mix(texture2D(cloudMap, su).r, texture2D(cloudNext, su).r, cloudMix) * day;
   }
 
   // water glints (Earth)
@@ -259,14 +261,14 @@ void main(){
 const CLOUD_FRAG = /* glsl */ `
 #include <common>
 #include <logdepthbuf_pars_fragment>
-uniform sampler2D cloudMap; uniform vec3 sunDir; uniform float shift, texRes, opacity;
+uniform sampler2D cloudMap, cloudNext; uniform float cloudMix; uniform vec3 sunDir; uniform float shift, texRes, opacity;
 varying vec3 vObj; varying vec3 vWorld; varying vec3 vN; varying vec2 vUv;
 ${SIMPLEX3}
 void main(){
   #include <logdepthbuf_fragment>
   vec3 p = normalize(vObj);
   float fp = length(fwidth(vObj)) + 1e-7;
-  float c = texture2D(cloudMap, vUv + vec2(shift, 0.0)).r;
+  float c = mix(texture2D(cloudMap, vUv + vec2(shift, 0.0)).r, texture2D(cloudNext, vUv + vec2(shift, 0.0)).r, cloudMix);
   // break the soft map up into clumps once you are close enough to see past its pixels
   float f = texRes * 0.2, d = 0.0, tw = 0.0;
   for (int i = 0; i < 8; i++) {
@@ -331,6 +333,8 @@ export function createPlanet(look: PlanetLook, maxTex: number, wantHi: boolean):
     nightMap: { value: look.night ? load(look.night) : blank },
     waterMap: { value: look.water ? load(look.water, false) : blank },
     cloudMap: { value: (look.clouds ? load(small ? look.clouds : look.clouds.replace(/^4k_/, '2k_'), false) : blank) as THREE.Texture },
+    mapNext: { value: blank as THREE.Texture }, cloudNext: { value: blank as THREE.Texture },
+    mapMix: { value: 0 }, cloudMix: { value: 0 },
     hasNight: { value: look.night ? 1 : 0 },
     hasWater: { value: look.water ? 1 : 0 },
     hasClouds: { value: look.clouds ? 1 : 0 },
@@ -368,7 +372,7 @@ export function createPlanet(look: PlanetLook, maxTex: number, wantHi: boolean):
 
   let cloudMesh: THREE.Mesh | null = null;
   const cloudUni = {
-    cloudMap: uni.cloudMap, sunDir: { value: sun }, shift: uni.cloudShift, texRes: { value: look.clouds && !small ? 2048 : TEX }, opacity: { value: 1 },
+    cloudMap: uni.cloudMap, cloudNext: uni.cloudNext, cloudMix: uni.cloudMix, sunDir: { value: sun }, shift: uni.cloudShift, texRes: { value: look.clouds && !small ? 2048 : TEX }, opacity: { value: 1 },
   };
   if (look.clouds) {
     cloudMesh = new THREE.Mesh(
@@ -410,7 +414,7 @@ export function createPlanet(look: PlanetLook, maxTex: number, wantHi: boolean):
 
   /* The sharper maps are the heaviest things on these pages, and on the opening screen they can
      hardly be told from the first ones. They are fetched once the visitor starts down (or at once on
-     a screen big enough to show the difference), and decoded before they are swapped in. */
+     a screen big enough to show the difference), and decoded, then faded in over a second and a half. */
   const later: { texel: number; fetch: () => void }[] = [];
   const upgrade = (file: string, srgb: boolean, width: number, use: (t: THREE.Texture) => void) => {
     later.push({
@@ -418,8 +422,19 @@ export function createPlanet(look: PlanetLook, maxTex: number, wantHi: boolean):
       fetch: () => { load(file, srgb, (t) => { void (t.image as HTMLImageElement).decode().catch(() => {}).then(() => use(t)); }); },
     });
   };
-  if (!small && look.mapHi && wantHi && maxTex >= 8192) upgrade(look.mapHi, true, 8192, (t) => { uni.map.value = t; uni.texRes.value = 8192; });
-  if (!small && look.clouds?.startsWith('4k_')) upgrade(look.clouds, false, 4096, (t) => { uni.cloudMap.value = t; cloudUni.texRes.value = 4096; });
+  const fades: ((now: number) => boolean)[] = [];
+  const fade = (next: { value: THREE.Texture }, mix: { value: number }, now_: { value: THREE.Texture }, t: THREE.Texture, done: () => void) => {
+    next.value = t;
+    const from = performance.now();
+    fades.push((now) => {
+      mix.value = Math.min(1, (now - from) / 1500);
+      if (mix.value < 1) return false;
+      now_.value = t; mix.value = 0; done();
+      return true;
+    });
+  };
+  if (!small && look.mapHi && wantHi && maxTex >= 8192) upgrade(look.mapHi, true, 8192, (t) => fade(uni.mapNext, uni.mapMix, uni.map, t, () => { uni.texRes.value = 8192; }));
+  if (!small && look.clouds?.startsWith('4k_')) upgrade(look.clouds, false, 4096, (t) => fade(uni.cloudNext, uni.cloudMix, uni.cloudMap, t, () => { cloudUni.texRes.value = 4096; }));
   let openingAlt = 0;
   const sharpen = (cam: THREE.Camera, alt: number) => {
     openingAlt ||= alt;
@@ -435,6 +450,7 @@ export function createPlanet(look: PlanetLook, maxTex: number, wantHi: boolean):
     setSun(d) { sun.copy(d).normalize(); },
     update(cam, alt, t) {
       if (later.length) sharpen(cam, alt);
+      for (let i = fades.length - 1; i >= 0; i--) if (fades[i](performance.now())) fades.splice(i, 1);
       uni.time.value = t;
       uni.cloudShift.value = t * 0.0004;
       sky.position.copy(cam.position);
