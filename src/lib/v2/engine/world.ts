@@ -860,11 +860,14 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     // a name is not shown on a planet's own disc, nor over a nearer planet that hides it
     const discAt = (q: string) => { const d = len(sub(planetPos[q], cam)); return { d, ang: Math.asin(Math.min(1, (radOf(q) * sizeBoost(q, d)) / d)), dir: norm(sub(planetPos[q], cam)) }; };
     const discs = PLANETS.map((q) => [q, discAt(q)] as const);
+    // nor over the face of the moon or small world beside you
+    const beside = !PLANETS.includes(nearNow) && nearNow !== 'sun' ? (() => { const d = len(sub(posOf(nearNow), cam)); return { d, ang: Math.asin(Math.min(1, radOf(nearNow) / d)), dir: norm(sub(posOf(nearNow), cam)) }; })() : null;
     const covered = (p: string) => {
       const me = discAt(p);
       // behind the Sun, once it is large enough to hide anything
       const toSun = sub(sunPos, cam), dSun = len(toSun), angSun = Math.asin(Math.min(1, 695_700_000 / dSun));
       if (angSun * pxPerRad0 > 40 && me.d > dSun && Math.acos(Math.max(-1, Math.min(1, vdot(me.dir, scale(toSun, 1 / dSun))))) < angSun * 1.05) return true;
+      if (beside && beside.d < me.d && beside.ang * pxPerRad0 > 6 && Math.acos(Math.min(1, vdot(beside.dir, me.dir))) < beside.ang * 1.05) return true;
       return discs.some(([q, c]) => {
         if (q === p) return c.ang * pxPerRad0 > 40; // its own name, once its disc is wide enough to carry the picture
         if (c.d >= me.d) return false;
@@ -876,7 +879,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     const sunPx = (695_700_000 / Math.max(1, len(sunRel))) * pxPerRad0;
     const extra = [
       ...['neptune', 'uranus', 'saturn', 'jupiter'].map((p) => ({ text: PLANET_NAMES[p], go: p, dir: sub(planetPos[p], cam), hot: cruising && p === focusKey, alpha: covered(p) ? 0 : Math.max(wide * apart, named(p) * 0.9) })),
-      { text: 'The Sun', go: 'sun', dir: sunRel, hot: cruising && focusKey === 'sun', alpha: wide * (1 - smooth(14, 40, sunPx)) * (1 - smooth(800, 1000, fromSunAU)) },
+      { text: 'The Sun', go: 'sun', dir: sunRel, hot: cruising && focusKey === 'sun', alpha: beside && beside.d < len(sunRel) && vdot(beside.dir, norm(sunRel)) > Math.cos(beside.ang * 1.05) ? 0 : wide * (1 - smooth(14, 40, sunPx)) * (1 - smooth(800, 1000, fromSunAU)) },
       ...['mars', 'earth', 'venus', 'mercury'].map((p) => ({ text: PLANET_NAMES[p], go: p, dir: sub(planetPos[p], cam), hot: cruising && p === focusKey, alpha: covered(p) ? 0 : Math.max(wide * apart, named(p) * 0.9) })),
     ].filter((x) => x.alpha > 0.01);
     deep.update({ cam, quaternion: camera.quaternion, fovDeg: camera.fov, heightPx: o.canvas.clientHeight, widthPx: o.canvas.clientWidth, starGain: sky.starGain.value, extra });
