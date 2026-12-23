@@ -1,7 +1,7 @@
 import * as THREE from 'three/webgpu';
 import { uniform, positionLocal, positionWorld, normalWorld, normalView, positionViewDirection, pow, texture, uv, min, mix, vec2, vec3, vec4, float, dot, length, smoothstep, select } from 'three/tsl';
 import { createSky, GLINT, FAR as SKY_FAR } from './sky';
-import { createGasClouds, isGas, GAS_FLOOR } from './gas-clouds';
+import { createGasClouds, isGas, gasNear, GAS, HAZE, GAS_NOTE } from './gas-clouds';
 import { createDeep, PC, radecToEngine, GAL_CENTRE, GAL_X, GAL_Z, SUPERGAL_POLE, pcFromLy, CMB_PC } from './deep';
 import { createTerrain } from './terrain';
 import { loadDemSpec } from './dem';
@@ -242,9 +242,9 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       mat.colorNode = vec4(base.mul(lit.mul(0.9).add(0.004)).mul(dim), 1);
       mat.needsUpdate = true;
       if (close && isGas(id)) {
-        // a haze that thickens towards the horizon: warm and deep over Saturn, thinner and paler over Jupiter
-        const haze = id === 'saturn' ? vec3(0.72, 0.58, 0.34) : vec3(0.46, 0.45, 0.45);
-        const thick = pow(float(1).sub(mu), id === 'saturn' ? 3 : 5).mul(id === 'saturn' ? 0.88 : 0.55);
+        const H = HAZE[id];
+        const haze = vec3(...H.tone);
+        const thick = pow(float(1).sub(mu), H.gather).mul(H.most);
         const col = mix(gasClouds(id, base, simNear), haze, thick.mul(simNear)).mul(lit.mul(0.9).add(0.004));
         close.colorNode = vec4(col.mul(dim), 1);
         close.needsUpdate = true;
@@ -383,7 +383,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
 
   // ---- close over a gas giant: a soft band of haze standing just above the edge, simulated like the clouds under it
   const hazes = new Map<string, THREE.Mesh>();
-  for (const id of ['saturn', 'jupiter']) {
+  for (const id of ['saturn', 'jupiter']) { // the others have their glow already
     const ball = globes.get(id)?.children[0] as THREE.Mesh | undefined, L = lits.get(id);
     if (!ball || !L) continue;
     const s = id === 'saturn' ? 1.006 : 1.004;
@@ -519,11 +519,12 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   const toSun = norm(sub(sunPos, bodyPos));
   const side = norm(cross(toSun, north));
   const enterDir = norm(add(add(scale(toSun, 0.7), scale(side, 0.55)), scale(north, 0.62)));
-  /** a gas giant is circled no lower than 3,000 km; low over Saturn the view turns towards the equator, where the rings are */
+  /** a world of cloud is circled no lower than its floor; low over Saturn the view turns towards the equator, where the rings are */
   const gasFocus = (id: string): Partial<Focus> => {
     if (!isGas(id)) return {};
-    if (id !== 'saturn') return { floor: GAS_FLOOR };
-    return { floor: GAS_FLOOR, pole: () => { const v = new THREE.Vector3(0, 1, 0).applyQuaternion(globes.get('saturn')!.getWorldQuaternion(new THREE.Quaternion())); return [v.x, v.y, v.z]; } };
+    const { floor } = GAS[id];
+    if (id !== 'saturn') return { floor };
+    return { floor, pole: () => { const v = new THREE.Vector3(0, 1, 0).applyQuaternion(globes.get('saturn')!.getWorldQuaternion(new THREE.Quaternion())); return [v.x, v.y, v.z]; } };
   };
   const focusOf = (id: string): Focus => id === bodySlug
     ? { centre: () => bodyPos, radius: terrain.radius, ground: (d) => terrain.groundAt(d) }
@@ -775,7 +776,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     };
     const f = flight.step(dt, wall, onTerrain
       ? { centre: bodyPos, radius: terrain.radius, ground: (d) => terrain.groundAt(d), ahead }
-      : { centre: posOf(nearId), radius: radOf(nearId), ground: ellipsoidOf(nearId) ? (u) => surfaceAlong(nearId, u, radOf(nearId)) - radOf(nearId) : () => 0, ...(isGas(nearId) ? { floor: GAS_FLOOR } : {}), ahead });
+      : { centre: posOf(nearId), radius: radOf(nearId), ground: ellipsoidOf(nearId) ? (u) => surfaceAlong(nearId, u, radOf(nearId)) - radOf(nearId) : () => 0, ...(isGas(nearId) ? { floor: GAS[nearId].floor } : {}), ahead });
     lastSpeed = f.speed; lastCoasting = !!f.coasting;
     // a cruise has ended (even one so short it started and finished within this frame)
     nearest(flight.pos); // for next frame
@@ -874,8 +875,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
           L.centre.value.set(r[0], r[1], r[2]);
           L.sunTan.value = 695_700_000 / dS;
           if (isGas(p) && L.close) {
-            // detail starts to show 150,000 km up and is all there by 8,000 km
-            const h = len(sub(posOf(p), cam)) - radOf(p), v = 1 - THREE.MathUtils.smoothstep(Math.log(Math.max(h, 1)), Math.log(8e6), Math.log(1.5e8));
+            const v = gasNear(p, len(sub(posOf(p), cam)) - radOf(p));
             const ball = globes.get(p)?.children[0] as THREE.Mesh | undefined;
             if (ball) ball.material = v > 0 ? L.close : L.mat;
             const haze = hazes.get(p);
@@ -1002,7 +1002,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       dist: above, of: around?.name, solid: held.radius > 0,
       far: f.mode === 'cruise' ? !!placeAt(len(cam), nearId) : !!farNow,
       illustrative,
-      note: (simulated ? 'Simulated cloud detail and haze. Only the broad colours here come from real pictures' : undefined) ?? (illustrative ? 'Illustrative terrain. The hills and craters here are generated to make the view feel real; they are not the measured surface of Mars' : undefined) ?? (farNow && f.mode !== 'cruise' ? PLACE_NOTES[farNow.id] : undefined) ?? (() => { const y = new Date(system.timeMs).getUTCFullYear(); return y < 1800 || y > 2050 ? `Planet and moon positions are approximate in ${y}` : y < 2000 || y > 2040 ? `Moon positions are approximate in ${y}` : undefined; })() ?? (onTerrain && terrain.source.resolution ? `Detail finer than ${fmtRes(terrain.source.resolution)} is generated, not measured` : onTerrain && !terrain.source.resolution && dBody - terrain.radius <= GENERATED_FROM ? 'This ground is generated, not measured' : undefined),
+      note: (simulated && isGas(simOn) ? GAS_NOTE[simOn] : undefined) ?? (illustrative ? 'Illustrative terrain. The hills and craters here are generated to make the view feel real; they are not the measured surface of Mars' : undefined) ?? (farNow && f.mode !== 'cruise' ? PLACE_NOTES[farNow.id] : undefined) ?? (() => { const y = new Date(system.timeMs).getUTCFullYear(); return y < 1800 || y > 2050 ? `Planet and moon positions are approximate in ${y}` : y < 2000 || y > 2040 ? `Moon positions are approximate in ${y}` : undefined; })() ?? (onTerrain && terrain.source.resolution ? `Detail finer than ${fmtRes(terrain.source.resolution)} is generated, not measured` : onTerrain && !terrain.source.resolution && dBody - terrain.radius <= GENERATED_FROM ? 'This ground is generated, not measured' : undefined),
       tech: `${backend} · ${depthMode} · ${stats.tiles} tiles (${stats.live} kept, ${stats.queued} coming, ${stats.built} built, ${stats.inflight} out) · level ${stats.deepest} · ${fpsShown} fps · ${ratio.toFixed(2)}x`,
     });
   }
