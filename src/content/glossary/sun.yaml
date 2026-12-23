@@ -89,6 +89,7 @@ terms:
     see: [corona, heliosphere, aurora, magnetosphere]
   - id: solar-flare
     term: Solar flare
+    lesson: the-active-sun
     short: "A sudden burst of light, from radio waves to X-rays, when tangled magnetic field above a sunspot group snaps into a simpler shape."
     see: [sunspot, coronal-mass-ejection]
   - id: coronal-mass-ejection

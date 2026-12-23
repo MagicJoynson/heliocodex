@@ -50,6 +50,7 @@ terms:
     see: [magnetosphere, plasma]
   - id: magnetosphere
     term: Magnetosphere
+    lesson: inside-planets-and-magnetic-shields
     short: "The space round a planet ruled by its own magnetic field, which turns the solar wind aside."
     more: "Jupiter's is the largest structure in the Solar System after the heliosphere."
     see: [magnetic-field, solar-wind, aurora]
@@ -72,12 +73,14 @@ terms:
     see: [impact-crater]
   - id: cryovolcanism
     term: Cryovolcanism
+    lesson: ocean-moons
     also: [cryovolcano, ice volcano]
     short: "Eruptions of water, ammonia or methane in place of molten rock."
     more: "Enceladus sprays water from cracks near its south pole, found by the Cassini spacecraft in 2005."
     see: [subsurface-ocean, tidal-heating]
   - id: subsurface-ocean
     term: Subsurface ocean
+    lesson: ocean-moons
     short: "A layer of liquid water hidden under the icy crust of a moon or dwarf planet."
     more: "The evidence is strong for Europa, Ganymede, Callisto, Enceladus and Titan."
     see: [tidal-heating, cryovolcanism]
@@ -140,6 +143,7 @@ terms:
     see: [trans-neptunian-object, dwarf-planet, oort-cloud]
   - id: trans-neptunian-object
     term: Trans-Neptunian object
+    lesson: rubble-and-ice
     also: [TNO]
     short: "Any small body whose orbit lies, on average, beyond Neptune's."
     see: [kuiper-belt, dwarf-planet]

@@ -12,15 +12,23 @@ const when = (iso: string) => new Date(iso + 'T12:00:00Z').toLocaleDateString('e
     <h1>The telescopes that went to look</h1>
     <p class="lead">Most of what we know about the Universe beyond the Solar System came through a few great telescopes. Here are some: what each sees, what it found, and where it is now.</p>
   </header>
-  <section class="row">
+  <section class="row craft-row">
     <div class="hang"><h2>In order of first light</h2></div>
     <div class="prose">
       <ol class="craft-list">
         {list.map((c) => (
           <li>
+            <div>
             <h3><a href={`/telescopes/${c.id}`}>{c.name}</a></h3>
             <p class="cl-meta">{c.began ?? 'Launched'} {when(c.launched)} · {c.to} · {c.status === 'active' ? `last reported ${c.asOf}` : `ended ${c.asOf}`}</p>
             <p>{c.lead}</p>
+            </div>
+            {c.picture && (
+              <figure>
+                <img src={c.picture.src} alt={c.picture.alt} width={c.picture.width} height={c.picture.height} loading="lazy" decoding="async" />
+                <figcaption set:html={c.picture.caption} />
+              </figure>
+            )}
           </li>
         ))}
       </ol>
@@ -38,5 +46,16 @@ const when = (iso: string) => new Date(iso + 'T12:00:00Z').toLocaleDateString('e
   .craft-list h3 a { color: var(--ink); text-decoration-color: rgba(233,196,138,.5); text-underline-offset: .18em; }
   .craft-list p { margin: 0 0 .35rem; max-width: 40rem; }
   .craft-list .cl-meta { font: 400 .9375rem/1.5 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+  /* on a wide screen each entry's own picture, with its credit, stands beside it; a phone keeps the plain list */
+  .craft-list figure { display: none; margin: 0; }
+  @media (min-width: 1200px) {
+    .craft-row { grid-template-columns: minmax(0, var(--margin-col)) minmax(0, 1fr); }
+    .craft-row > .prose, .craft-row .craft-list { max-width: none; }
+    .craft-row .cl-note { max-width: 40rem; }
+    .craft-list li { max-width: none; display: grid; grid-template-columns: minmax(0, 40rem) minmax(0, 1fr); gap: 3rem; align-items: start; }
+    .craft-list figure { display: block; max-width: 34rem; }
+    .craft-list img { display: block; width: 100%; height: auto; max-height: 17rem; object-fit: contain; object-position: left top; }
+    .craft-list figcaption { margin-top: .5rem; font: 300 .9375rem/1.45 var(--r-serif); color: var(--ink-faint); }
+  }
   .cl-note { margin-top: 1.4rem; max-width: 40rem; color: var(--ink-soft); }
 </style>

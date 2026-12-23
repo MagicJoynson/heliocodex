@@ -123,6 +123,7 @@ terms:
     see: [solar-day]
   - id: solar-day
     term: Solar day
+    lesson: the-sky-through-the-year
     short: "The time from one noon to the next: on Earth, 24 hours on average."
     more: "It is longer than the sidereal day because the Earth moves along its orbit as it spins, and has to turn a little further to bring the Sun back overhead."
     see: [sidereal-day]
@@ -134,6 +135,7 @@ terms:
     see: [absolute-magnitude, luminosity]
   - id: absolute-magnitude
     term: Absolute magnitude
+    lesson: colour-and-brightness
     short: "How bright a star would look if it were moved to a standard distance of 10 parsecs."
     more: "It lets stars be compared fairly. The Sun's is 4.83: from 10 parsecs it would be only a faint star."
     see: [apparent-magnitude, luminosity, parsec]

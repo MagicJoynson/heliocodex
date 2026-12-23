@@ -75,17 +75,20 @@ terms:
     lesson: keplers-laws
   - id: periapsis
     term: Periapsis
+    lesson: keplers-laws
     also: [perigee, perijove, pericentre]
     short: "The nearest point of an orbit to whatever is being orbited."
     more: "It takes a special name for some bodies: perihelion round the Sun, perigee round the Earth, perijove round Jupiter."
     see: [apoapsis, perihelion]
   - id: apoapsis
     term: Apoapsis
+    lesson: keplers-laws
     also: [apogee, apojove, apocentre]
     short: "The furthest point of an orbit from whatever is being orbited."
     see: [periapsis, aphelion]
   - id: orbital-period
     term: Orbital period
+    lesson: keplers-laws
     short: "The time taken to go once round an orbit."
     more: "For the Earth it is 365.256 days measured against the stars."
     see: [semi-major-axis, synodic-period, keplers-laws]
@@ -103,6 +106,7 @@ terms:
     lesson: keplers-laws
   - id: inclination
     term: Inclination
+    lesson: phases-and-eclipses
     short: "The tilt of an orbit against a chosen flat plane, usually the ecliptic or the equator of the planet being orbited."
     more: "The Moon's orbit is tilted by about 5.1° to the ecliptic, which is why there is not an eclipse every month."
     see: [node, ecliptic]
@@ -114,11 +118,13 @@ terms:
     lesson: phases-and-eclipses
   - id: prograde
     term: Prograde
+    lesson: how-the-planets-formed
     short: "Moving or spinning the same way as most things in the system."
     more: "In the Solar System that is anticlockwise seen from above the Sun's north pole."
     see: [retrograde]
   - id: retrograde
     term: Retrograde
+    lesson: what-a-moon-is
     short: "Moving or spinning the opposite way to most things in the system."
     more: "Venus spins backwards. Triton goes round Neptune backwards, the best sign that it was captured and did not form there."
     see: [prograde, irregular-moon]

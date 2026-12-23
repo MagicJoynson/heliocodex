@@ -90,6 +90,7 @@ terms:
     see: [apparent-magnitude, absolute-magnitude, inverse-square-law]
   - id: inverse-square-law
     term: Inverse square law
+    lesson: light-the-only-messenger
     short: "The rule that light, and gravity, spread out and weaken with the square of the distance."
     more: "Twice as far is a quarter as strong. Sunlight at Jupiter, 5.2 times further out than the Earth, is 27 times weaker."
     see: [luminosity, gravity]

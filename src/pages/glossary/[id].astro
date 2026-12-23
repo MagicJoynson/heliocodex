@@ -20,9 +20,6 @@ const spoken = new RegExp(`(?<![\\w-])(${[t.term, ...t.also].filter((w) => w.len
 const uses = (l: (typeof lessons)[number]) => l.levels.reduce((n, lv) => n + ((lv.body ?? '').replace(/<[^>]+>/g, ' ').match(spoken)?.length ?? 0), 0);
 const best = own ? null : lessons.map((l) => ({ l, n: uses(l) })).filter((x) => x.n > 0).sort((a, b) => b.n - a.n)[0]?.l;
 const lesson = own ?? best;
-// and one that no lesson uses keeps company with its neighbours in the alphabet
-const at = terms.findIndex((x) => x.id === t.id);
-const near = lesson ? [] : [...terms.slice(Math.max(0, at - 3), at), ...terms.slice(at + 1, at + 4)];
 // the lesson's own opening photograph, with its caption and credit, keeps the definition company on a wide screen
 const pic = lesson ? cover(lesson) : null;
 const plain = (s: string) => s.replace(/<[^>]+>/g, '');
@@ -36,7 +33,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'DefinedTerm', name: t.t
     <h1>{t.term}</h1>
     {t.also.length > 0 && <p class="gt-also">Also: {t.also.join(', ')}</p>}
   </header>
-  <div class="gt-cols">
+  <div class:list={['gt-cols', { alone: !lesson }]}>
     <div class="gt-body">
       <p class="gt-short" set:html={sup(t.short)} />
       {t.more && <p class="gt-more" set:html={sup(t.more)} />}
@@ -64,14 +61,6 @@ const ld = { '@context': 'https://schema.org', '@type': 'DefinedTerm', name: t.t
         <p class="gt-sum">{lesson.data.summary}</p>
       </aside>
     )}
-    {!lesson && (
-      <aside class="gt-side gt-near" aria-labelledby="gt-near-h">
-        <h2 id="gt-near-h">Next to it in the glossary</h2>
-        <dl>
-          {near.map((x) => <div><dt><a href={`/glossary/${x.id}`}>{x.term}</a></dt><dd set:html={sup(x.short)} /></div>)}
-        </dl>
-      </aside>
-    )}
   </div>
 </Reading>
 
@@ -86,11 +75,11 @@ const ld = { '@context': 'https://schema.org', '@type': 'DefinedTerm', name: t.t
   .gt-more { font: 300 1.12rem/1.6 var(--r-serif); color: var(--ink-soft); margin: 0 0 1rem; }
   .gt-see, .gt-side h2 { margin-top: 2.2rem; }
   .gt-see h2, .gt-side h2 { font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: .8rem; }
-  .gt-see dl, .gt-near dl { margin: 0; }
-  .gt-see dl div, .gt-near dl div { padding: .7rem 0; border-top: 1px solid var(--rule); }
-  .gt-see dt, .gt-near dt { font: 400 1.18rem/1.3 var(--r-serif); }
-  .gt-see dd, .gt-near dd { margin: .2rem 0 0; font: 300 1.02rem/1.5 var(--r-serif); color: var(--ink-soft); }
-  .gt-see dt a, .gt-near dt a, .gt-less a { color: var(--accent); }
+  .gt-see dl { margin: 0; }
+  .gt-see dl div div { padding: .7rem 0; border-top: 1px solid var(--rule); }
+  .gt-see dt { font: 400 1.18rem/1.3 var(--r-serif); }
+  .gt-see dd { margin: .2rem 0 0; font: 300 1.02rem/1.5 var(--r-serif); color: var(--ink-soft); }
+  .gt-see dt a, .gt-less a { color: var(--accent); }
   .gt-side { min-width: 0; }
   .gt-side figure { margin: 0; }
   .gt-side img { display: block; width: 100%; height: auto; max-height: 34rem; object-fit: contain; object-position: left top; border-radius: 3px; }
@@ -100,5 +89,10 @@ const ld = { '@context': 'https://schema.org', '@type': 'DefinedTerm', name: t.t
   @media (min-width: 1000px) {
     .gt-cols { grid-template-columns: minmax(0, 40rem) minmax(0, 1fr); }
     .gt-side h2 { margin-top: 1.6rem; }
+    /* a word no lesson uses: its related words take the whole width, two to a row */
+    .gt-cols.alone { grid-template-columns: minmax(0, 1fr); }
+    .alone .gt-body { max-width: none; }
+    .alone .gt-short, .alone .gt-more { max-width: 40rem; }
+    .alone .gt-see dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 5rem; }
   }
 </style>
