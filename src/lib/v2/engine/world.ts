@@ -3,6 +3,7 @@ import { uniform, positionLocal, positionWorld, normalWorld, normalView, positio
 import { createSky, GLINT, FAR as SKY_FAR } from './sky';
 import { createGasClouds, isGas, trueColour, gasNear, GAS, HAZE, GAS_NOTE } from './gas-clouds';
 import { createSunClose, SUN_FLOOR, SUN_NOTE, SUN_NOTE_STILL } from './sun-close';
+import { createEarth, EARTH_FROM_PX } from './earth';
 import { createDeep, PC, radecToEngine, GAL_CENTRE, GAL_X, GAL_Z, SUPERGAL_POLE, pcFromLy, CMB_PC } from './deep';
 import { createTerrain } from './terrain';
 import { loadDemSpec } from './dem';
@@ -222,6 +223,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   let simOn = '';
   interface Lit { sun: { value: THREE.Vector3 }; centre: { value: THREE.Vector3 }; sunTan: { value: number }; casters: { value: THREE.Vector4 }[]; dim: { value: number }; mat: THREE.MeshBasicNodeMaterial; close?: THREE.MeshBasicNodeMaterial; paint: (extra?: unknown) => void }
   const lits = new Map<string, Lit>();
+  let earth: ReturnType<typeof createEarth> | null = null;
   function sunlit(id: string, map?: THREE.Texture) {
     const sun = uniform(new THREE.Vector3(0, 1, 0)) as any, centre = uniform(new THREE.Vector3()) as any, sunTan = uniform(0.005) as any, dim = uniform(1) as any;
     const casters = [0, 1, 2, 3].map(() => uniform(new THREE.Vector4(0, 0, 0, 0)) as any);
@@ -230,13 +232,16 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     const paint = (extra?: unknown) => {
       const mu0 = dot(normalWorld as any, sun);
       const mu = (normalView as any).dot(positionViewDirection as any).max(0);
-      const tw = id === 'mars' ? 0.02 : AIRY.has(id) ? 0.045 : 0.004;
+      // (Earth's air carries the light a good way past the edge of day: about 7 degrees of dusk)
+      const tw = id === 'mars' ? 0.02 : id === 'earth' ? 0.12 : AIRY.has(id) ? 0.045 : 0.004;
       // Venus has a deep hazy cloud: in real pictures its day side fades into the night over a wide soft band, and darkens towards
       // the edge
       const plain = mu0.add(tw).div(1 + tw).max(0), lambert = id === 'venus' ? pow(plain, 0.65).mul(smoothstep(0, 0.3, plain)).mul(pow(mu, 0.5).mul(0.38).add(0.77)) : plain;
       const m0 = mu0.max(0);
       const seeliger = m0.mul(2).div(m0.add(mu).add(0.001)).min(1.15);
       let lit: any = AIRY.has(id) ? lambert : mix(lambert, seeliger.mul(smoothstep(0, 0.02, mu0)), id === 'mars' ? 0.25 : 0.5);
+      // (on the Earth the dusk eases to nothing: a straight fall ends in a hard line on screen)
+      if (id === 'earth') lit = lit.mul(smoothstep(-tw, 0.2, mu0));
       const P = (positionWorld as any).sub(centre);
       for (const c of casters) {
         const v = c.xyz.sub(P);
@@ -250,7 +255,12 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       }
       if (extra) lit = lit.mul(extra as any);
       const base: any = map ? trueColour(id, (texture(map) as any).rgb) : vec3(0.54, 0.52, 0.5);
-      mat.colorNode = vec4(base.mul(lit.mul(0.9).add(0.004)).mul(dim), 1);
+      let seen: any = base.mul(lit.mul(0.9).add(0.004));
+      if (id === 'earth' && map) {
+        earth = createEarth({ day: map, big: quality.tier >= 2, geometry: globeGeo, loader, pole: poleOf(id), sun });
+        seen = earth.surface(base, lit);
+      }
+      mat.colorNode = vec4(seen.mul(dim), 1);
       mat.needsUpdate = true;
       if (close && isGas(id)) {
         const H = HAZE[id];
@@ -277,6 +287,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     else g.scale.setScalar(radius);
     if (SPIN[id]) spinning.push({ id, mesh: g });
     g.frustumCulled = false;
+    // the clouds turn with the ground, a little above it
+    if (id === 'earth' && earth) g.add(earth.shell);
     holder.add(g);
     holder.visible = false;
     local.add(holder);
@@ -307,7 +319,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     // until its map arrives the ball is plain grey; when it does, the colour comes up over about a second instead of popping in
     void globe;
     setDim(p, MAP_DIM);
-    lazyMaps.set(p, () => { loader.loadAsync(`/textures/${TEX[p]}`).then((t) => { map.image = t.image; map.needsUpdate = true; stillUntil = performance.now() + 1500; if (reducedMotion || saveData) setDim(p, 1); else mapFades.push({ id: p, t0: performance.now() }); }).catch((e) => { setDim(p, 1); console.error(`the map of ${p} did not load`, e); }); });
+    // (the Earth's sharper day picture, from earth.ts, may land first and is not put back to this one)
+    lazyMaps.set(p, () => { loader.loadAsync(`/textures/${TEX[p]}`).then((t) => { if (!((map.image as { width?: number } | null)?.width! > t.image.width)) { map.image = t.image; map.needsUpdate = true; } stillUntil = performance.now() + 1500; if (reducedMotion || saveData) setDim(p, 1); else mapFades.push({ id: p, t0: performance.now() }); }).catch((e) => { setDim(p, 1); console.error(`the map of ${p} did not load`, e); }); });
   }
   // the dwarf planets and asteroids that spacecraft have mapped, longitude 0 in the middle of each picture
   const WORLD_MAPS: Record<string, string> = { pluto: '/textures/worlds/pluto.webp', ceres: '/textures/worlds/ceres.webp', vesta: '/textures/worlds/vesta.webp' };
@@ -591,7 +604,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
    * 200 times the width of one map pixel, at which a pixel of the map covers four or five on the screen.
    */
   const MAPPED = new Set(['triton', 'mimas', 'tethys', 'iapetus', 'phobos', 'charon', 'pluto', 'ceres', 'vesta']);
-  const mapFloor = (id: string) => (MAPPED.has(id) ? (radOf(id) * 2 * Math.PI * 200) / 2048 : undefined);
+  // the Earth holds 3,000 km up: below that its night lights break into blocks and its cloud picture turns to mush
+  const mapFloor = (id: string) => (id === 'earth' ? (radOf(id) * 3000) / 6371 : MAPPED.has(id) ? (radOf(id) * 2 * Math.PI * 200) / 2048 : undefined);
   const focusOf = (id: string): Focus => id === bodySlug
     ? { centre: () => bodyPos, radius: terrain.radius, ground: (d) => terrain.groundAt(d) }
     : { centre: () => posOf(id), radius: radOf(id), ...(ellipsoidOf(id) ? { ground: (d: V3) => surfaceAlong(id, d, radOf(id)) - radOf(id), flat: true } : {}), hold: mapFloor(id), ...gasFocus(id) };
@@ -942,6 +956,9 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       // a planet's picture is fetched when it is big enough on screen to show one (about 12 pixels across), not before
       if (p === 'mars' && (radOf(p) * k / d) * pxPerRad > 6 && marsMapLoader) { marsMapLoader(); marsMapLoader = null; }
       if ((radOf(p) * k / d) * pxPerRad > 6) { const want = lazyMaps.get(p); if (want) { lazyMaps.delete(p); want(); } }
+      // (not for the doorway's enlarged planets: only once you are on your way)
+      if (p === 'earth' && entered && !doorway && (radOf(p) * k / d) * pxPerRad > EARTH_FROM_PX) earth?.load();
+      if (p === 'earth') earth?.step();
       // Mars has walkable ground of its own: its plain globe only stands in while it is drawn bigger than life
       // beyond 1,500 km the generated heights would only bend its outline out of round, so the smooth globe is shown until you come down
       if (p === bodySlug) { marsBoosted = k > 1.02 || dBody - terrain.radius > GENERATED_FROM; g.visible = marsBoosted && (radOf(p) * k / d) * pxPerRad > 1.5; }
