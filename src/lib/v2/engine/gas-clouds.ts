@@ -62,8 +62,9 @@ export const GAS_NOTE: Record<Gas, string> = {
   venus: 'Simulated haze and cloud shading. To the eye Venus is nearly plain, a pale cream',
 };
 
-function noisePicture(sharp: boolean) {
-  const N = 512, data = new Uint8Array(N * N * 4);
+const N = 512;
+/** the noise takes a noticeable moment on a phone, so it stops after every row and is carried on a little in each frame */
+function* noise(data: Uint8Array): Generator<void> {
   // a fixed table of random numbers, so every visit draws the same clouds
   let seed = 7;
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -78,25 +79,31 @@ function noisePicture(sharp: boolean) {
           const top = g[j0 + i] + (g[j0 + i1] - g[j0 + i]) * sa, bot = g[j1 + i] + (g[j1 + i1] - g[j1 + i]) * sa;
           sum[y * N + x] += (top + (bot - top) * sb - 0.5) * amp;
         }
+        yield;
       }
     }
     for (let k = 0; k < N * N; k++) data[k * 4 + ch] = Math.max(0, Math.min(255, 128 + sum[k] * 300));
   }
-  const t = new THREE.DataTexture(data, N, N);
+}
+
+/** empty until `noise` has filled it */
+function noisePicture(sharp: boolean) {
+  const t = new THREE.DataTexture(new Uint8Array(N * N * 4), N, N);
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
   t.magFilter = THREE.LinearFilter;
   t.minFilter = THREE.LinearMipmapLinearFilter;
   t.generateMipmaps = true;
   t.anisotropy = sharp ? 8 : 2;
-  t.needsUpdate = true;
   return t;
 }
 
 /** `lite` is for phones and small computers: fewer readings of the noise picture and no separate storms' rims */
 export function createGasClouds(lite: boolean) {
   let pic: THREE.DataTexture | null = null;
+  // the picture is worked out only for someone on the way to a cloudy world
+  let work: Generator<void> | null = null, wanted = false, urgent = false, drawn = false, ready = 0, last = 0;
   /** the colour of the cloud tops: `base` from the measured map, `near` 0 far off to 1 close in */
-  return function colour(id: Gas, base: any, near: any): any {
+  function colour(id: Gas, base: any, near: any): any {
     const tex = (pic ??= noisePicture(!lite));
     const circ = (2 * Math.PI * GAS[id].radius) / 1e6; // thousands of kilometres round
     const p = (positionLocal as any).normalize();
@@ -108,7 +115,24 @@ export function createGasClouds(lite: boolean) {
     const n = (u: any, v: any, wide: number, tall: number, shift = 0) => texture(tex, vec2(u.div(circ / Math.max(1, Math.round(circ / wide))).add(shift), v.div(tall).add(shift * 0.7))) as any;
     const c = id === 'saturn' ? saturn(n, x, y, base, lite) : id === 'jupiter' ? jupiter(n, x, y, base, circ, lite) : id === 'uranus' ? uranus(n, x, y, base) : id === 'neptune' ? neptune(n, x, y, base) : venus(n, x, y, base);
     return mix(base, c, near);
-  };
+  }
+  return Object.assign(colour, {
+    /** a cloudy world is being headed for; `now` if its cloud detail should already be showing */
+    want(now = false) { wanted = true; urgent ||= now; },
+    /** once a frame: carries the picture on, and says how far the detail may show, 0 until it is worked out, then up to 1 over about half a second */
+    step(): number {
+      if (wanted && !drawn && pic) {
+        work ??= noise(pic.image.data as Uint8Array);
+        // a share of each frame's time, so that a slow machine is ready about as soon as a fast one
+        const now = performance.now(), gap = last ? now - last : 0;
+        for (const stop = now + Math.min(40, Math.max(4, gap * (urgent ? 0.6 : 0.25))); !drawn && performance.now() < stop;) drawn = !!work.next().done;
+        if (drawn) pic.needsUpdate = true;
+      } else if (drawn && ready < 1) ready = Math.min(1, ready + 0.04);
+      urgent = false;
+      last = performance.now();
+      return ready;
+    },
+  });
 }
 
 type Read = (u: any, v: any, wide: number, tall: number, shift?: number) => any;

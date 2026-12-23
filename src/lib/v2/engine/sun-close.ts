@@ -112,7 +112,7 @@ const PLACED = SPOTS.map(([lat, lon, umbra, whole]) => {
   return { c, e, f, at: new THREE.Vector4(umbra, whole, lat, lon) };
 });
 
-export function createSunClose(sharp: boolean) {
+export function createSunClose(sharp: boolean, ball: THREE.BufferGeometry) {
   const N = sharp ? 1024 : 512, data = new Uint8Array(N * N * 4), work = picture(N, data), map = pictureTexture(data, N, sharp);
   // the picture is worked out only for someone on the way to the Sun: a trip there, or coming within 60 of its radii
   // (inside Mercury's path, ten times further out than the surface first shows)
@@ -193,7 +193,7 @@ export function createSunClose(sharp: boolean) {
   if (!sharp) col = col.div(col.x.max(1));
   const mat = new THREE.MeshBasicNodeMaterial({ transparent: true });
   mat.colorNode = vec4(col, near);
-  const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 512, 256), mat);
+  const mesh = new THREE.Mesh(ball, mat);
   mesh.scale.setScalar(SUN_RADIUS);
   mesh.frustumCulled = false;
   mesh.renderOrder = -2;
