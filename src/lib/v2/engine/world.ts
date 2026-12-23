@@ -1,6 +1,7 @@
 import * as THREE from 'three/webgpu';
-import { uniform, positionLocal, positionWorld, normalWorld, normalView, positionViewDirection, pow, texture, uv, min, mix, vec2, vec3, vec4, float, dot, length, smoothstep, select, atan } from 'three/tsl';
+import { uniform, positionLocal, positionWorld, normalWorld, normalView, positionViewDirection, pow, texture, uv, min, mix, vec2, vec3, vec4, float, dot, length, smoothstep, select } from 'three/tsl';
 import { createSky, GLINT, FAR as SKY_FAR } from './sky';
+import { createGasClouds, isGas, GAS_FLOOR } from './gas-clouds';
 import { createDeep, PC, radecToEngine, GAL_CENTRE, GAL_X, GAL_Z, SUPERGAL_POLE, pcFromLy, CMB_PC } from './deep';
 import { createTerrain } from './terrain';
 import { loadDemSpec } from './dem';
@@ -206,49 +207,17 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
    * their shadows on it: each is a sphere between the point and the Sun, with a soft edge as wide as the Sun's disc makes it.
    */
   const AIRY = new Set(['venus', 'earth', 'jupiter', 'saturn', 'uranus', 'neptune']);
-  // STUDY PROTOTYPE: made-up cloud texture, laid over the measured map of a gas giant and faded in as you go down
+  // Saturn and Jupiter close in: simulated cloud detail and haze, as a second material used only once you are near
   const simNear = uniform(0) as any;
-  const noiseTex = (() => {
-    const N = 512, data = new Uint8Array(N * N * 4);
-    const hash = (x: number, y: number, s: number) => { const v = Math.sin(x * 127.1 + y * 311.7 + s * 74.7) * 43758.5453; return v - Math.floor(v); };
-    const value = (u: number, v: number, c: number, s: number) => {
-      const x = u * c, y = v * c, i = Math.floor(x), j = Math.floor(y), a = x - i, b = y - j, fa = a * a * (3 - 2 * a), fb = b * b * (3 - 2 * b);
-      const at = (di: number, dj: number) => hash((i + di) % c, (j + dj) % c, s);
-      return (at(0, 0) * (1 - fa) + at(1, 0) * fa) * (1 - fb) + (at(0, 1) * (1 - fa) + at(1, 1) * fa) * fb;
-    };
-    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) for (let ch = 0; ch < 4; ch++) {
-      let v = 0, amp = 0.5;
-      for (let o = 0, c = 6; o < 6; o++, c *= 2, amp *= 0.55) v += (value(x / N, y / N, c, ch * 13 + o) - 0.5) * amp;
-      data[(y * N + x) * 4 + ch] = Math.max(0, Math.min(255, 128 + v * 300));
-    }
-    const t = new THREE.DataTexture(data, N, N);
-    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 8; t.needsUpdate = true;
-    return t;
-  })();
-  const simClouds = (base: any, R: number) => {
-    const p = (positionLocal as any).normalize();
-    // east and north, in thousands of kilometres
-    const x = atan(p.z, p.x).mul(R / 1000), y = p.y.asin().mul(R / 1000);
-    const circ = 2 * Math.PI * R / 1000;
-    const n = (u: any, v: any, wide: number, tall: number) => (texture(noiseTex, vec2(u.div(circ / Math.max(1, Math.round(circ / wide))), v.div(tall))) as any);
-    const swirl = n(x, y, 14, 6).rg.sub(0.5);
-    const u1 = x.add(swirl.x.mul(5)), v1 = y.add(swirl.y.mul(1.6));
-    const fine = n(u1, v1, 2.6, 1.3).ba.sub(0.5);
-    const u2 = u1.add(fine.x.mul(0.9)), v2 = v1.add(fine.y.mul(0.35));
-    const big = n(u1, v1, 30, 5).r.sub(0.5), mid = n(u2, v2, 8, 2).g.sub(0.5), small = n(u2, v2, 2.2, 0.8).b.sub(0.5), tiny = n(u2, v2, 0.6, 0.35).a.sub(0.5);
-    // lit from one side: the difference from a step away gives the billows some relief
-    const relief = n(u2.add(0.05), v2.add(0.04), 2.2, 0.8).b.sub(n(u2.sub(0.05), v2.sub(0.04), 2.2, 0.8).b);
-    const d = big.mul(0.35).add(mid.mul(0.3)).add(small.mul(0.28)).add(tiny.mul(0.16)).add(relief.mul(0.5));
-    const warm = n(u1, v1, 11, 3).a.sub(0.5);
-    const tint = vec3(1, 1, 1).add(vec3(0.16, 0.02, -0.14).mul(warm));
-    return mix(base, base.mul(tint).mul(d.add(1)), simNear);
-  };
-  interface Lit { sun: { value: THREE.Vector3 }; centre: { value: THREE.Vector3 }; sunTan: { value: number }; casters: { value: THREE.Vector4 }[]; dim: { value: number }; mat: THREE.MeshBasicNodeMaterial; paint: (extra?: unknown) => void }
+  const gasClouds = createGasClouds(quality.tier <= 2);
+  let simOn = '';
+  interface Lit { sun: { value: THREE.Vector3 }; centre: { value: THREE.Vector3 }; sunTan: { value: number }; casters: { value: THREE.Vector4 }[]; dim: { value: number }; mat: THREE.MeshBasicNodeMaterial; close?: THREE.MeshBasicNodeMaterial; paint: (extra?: unknown) => void }
   const lits = new Map<string, Lit>();
   function sunlit(id: string, map?: THREE.Texture) {
     const sun = uniform(new THREE.Vector3(0, 1, 0)) as any, centre = uniform(new THREE.Vector3()) as any, sunTan = uniform(0.005) as any, dim = uniform(1) as any;
     const casters = [0, 1, 2, 3].map(() => uniform(new THREE.Vector4(0, 0, 0, 0)) as any);
     const mat = new THREE.MeshBasicNodeMaterial();
+    const close = isGas(id) ? new THREE.MeshBasicNodeMaterial() : undefined;
     const paint = (extra?: unknown) => {
       const mu0 = dot(normalWorld as any, sun);
       const mu = (normalView as any).dot(positionViewDirection as any).max(0);
@@ -269,16 +238,20 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
         lit = lit.mul(select(along.greaterThan(0).and(c.w.greaterThan(0)), light, float(1)));
       }
       if (extra) lit = lit.mul(extra as any);
-      let base: any = map ? (texture(map) as any).rgb : vec3(0.54, 0.52, 0.5);
-      if (!params.has('nosim') && (id === 'saturn' || id === 'jupiter')) base = simClouds(base, id === 'saturn' ? 58_232 : 69_911);
-      let col: any = base.mul(lit.mul(0.9).add(0.004));
-      // STUDY PROTOTYPE: a haze that thickens towards the horizon
-      if (id === 'saturn' || id === 'jupiter') col = mix(col, vec3(0.55, 0.6, 0.68).mul(lit.mul(0.9)), pow(float(1).sub(mu), 4).mul(0.75).mul(simNear));
-      mat.colorNode = vec4(col.mul(dim), 1);
+      const base: any = map ? (texture(map) as any).rgb : vec3(0.54, 0.52, 0.5);
+      mat.colorNode = vec4(base.mul(lit.mul(0.9).add(0.004)).mul(dim), 1);
       mat.needsUpdate = true;
+      if (close && isGas(id)) {
+        // a haze that thickens towards the horizon: warm and deep over Saturn, thinner and paler over Jupiter
+        const haze = id === 'saturn' ? vec3(0.72, 0.58, 0.34) : vec3(0.46, 0.45, 0.45);
+        const thick = pow(float(1).sub(mu), id === 'saturn' ? 3 : 5).mul(id === 'saturn' ? 0.88 : 0.55);
+        const col = mix(gasClouds(id, base, simNear), haze, thick.mul(simNear)).mul(lit.mul(0.9).add(0.004));
+        close.colorNode = vec4(col.mul(dim), 1);
+        close.needsUpdate = true;
+      }
     };
     paint();
-    lits.set(id, { sun, centre, sunTan, casters, dim, mat, paint });
+    lits.set(id, { sun, centre, sunTan, casters, dim, mat, close, paint });
     return mat;
   }
   function makeGlobe(id: string, radius: number, map?: THREE.Texture) {
@@ -287,7 +260,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     const Y = poleOf(id), X0 = nodeOf(id);
     const X = X0.sub(Y.clone().multiplyScalar(X0.dot(Y))).normalize();
     holder.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Y, new THREE.Vector3().crossVectors(X, Y)));
-    const g = new THREE.Mesh(id === 'saturn' || id === 'jupiter' ? new THREE.SphereGeometry(1, 512, 256) : globeGeo, sunlit(id, map));
+    const g = new THREE.Mesh(isGas(id) ? new THREE.SphereGeometry(1, 512, 256) : globeGeo, sunlit(id, map));
     const sh = SHAPE[id];
     if (sh) g.scale.set(sh[0] * 1000, sh[1] * 1000, sh[2] * 1000);
     else g.scale.setScalar(radius);
@@ -406,6 +379,23 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     mesh.frustumCulled = false; mesh.visible = false; mesh.renderOrder = 2;
     local.add(mesh);
     shells.set(id, { mesh, h, sun: sunDirU });
+  }
+
+  // ---- close over a gas giant: a soft band of haze standing just above the edge, simulated like the clouds under it
+  const hazes = new Map<string, THREE.Mesh>();
+  for (const id of ['saturn', 'jupiter']) {
+    const ball = globes.get(id)?.children[0] as THREE.Mesh | undefined, L = lits.get(id);
+    if (!ball || !L) continue;
+    const s = id === 'saturn' ? 1.006 : 1.004;
+    const t = (normalView as any).dot(positionViewDirection as any).abs().div(Math.sqrt(1 - 1 / (s * s))).clamp(0, 1);
+    const day = smoothstep(-0.1, 0.5, (positionWorld as any).sub(L.centre).normalize().dot(L.sun));
+    const tone = id === 'saturn' ? vec3(0.62, 0.5, 0.3) : vec3(0.42, 0.45, 0.52);
+    const mat = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, side: THREE.BackSide, blending: THREE.AdditiveBlending });
+    mat.colorNode = vec4(tone.mul(pow(t, 2.2).mul(day).mul(simNear).mul(0.7)), 1);
+    const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 512, 256), mat);
+    mesh.scale.setScalar(s); mesh.frustumCulled = false; mesh.visible = false; mesh.renderOrder = 2;
+    ball.add(mesh);
+    hazes.set(id, mesh);
   }
 
   // ---- layers other parts of the site add (moons, orbits, labels); drawn with depth, round the camera
@@ -528,9 +518,15 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   const toSun = norm(sub(sunPos, bodyPos));
   const side = norm(cross(toSun, north));
   const enterDir = norm(add(add(scale(toSun, 0.7), scale(side, 0.55)), scale(north, 0.62)));
+  /** a gas giant is circled no lower than 3,000 km; low over Saturn the view turns towards the equator, where the rings are */
+  const gasFocus = (id: string): Partial<Focus> => {
+    if (!isGas(id)) return {};
+    if (id !== 'saturn') return { floor: GAS_FLOOR };
+    return { floor: GAS_FLOOR, pole: () => { const v = new THREE.Vector3(0, 1, 0).applyQuaternion(globes.get('saturn')!.getWorldQuaternion(new THREE.Quaternion())); return [v.x, v.y, v.z]; } };
+  };
   const focusOf = (id: string): Focus => id === bodySlug
     ? { centre: () => bodyPos, radius: terrain.radius, ground: (d) => terrain.groundAt(d) }
-    : { centre: () => posOf(id), radius: radOf(id), ...(ellipsoidOf(id) ? { ground: (d: V3) => surfaceAlong(id, d, radOf(id)) - radOf(id), flat: true } : {}), ...(id === 'saturn' || id === 'jupiter' ? { floor: 3_000_000 } : {}) };
+    : { centre: () => posOf(id), radius: radOf(id), ...(ellipsoidOf(id) ? { ground: (d: V3) => surfaceAlong(id, d, radOf(id)) - radOf(id), flat: true } : {}), ...gasFocus(id) };
   const sunFocus: Focus = { centre: () => sunPos, radius: 695_700_000 };
   // the held view at the doorway: how far out, in au (the inner system and the giants at 12, the whole family at 30); ?hold= to try others
   const HOLD_AU = THREE.MathUtils.clamp(Number(params.get('hold')) || (o.canvas.clientWidth < 700 ? 5 : 7), 2, 60);
@@ -778,7 +774,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     };
     const f = flight.step(dt, wall, onTerrain
       ? { centre: bodyPos, radius: terrain.radius, ground: (d) => terrain.groundAt(d), ahead }
-      : { centre: posOf(nearId), radius: radOf(nearId), ground: ellipsoidOf(nearId) ? (u) => surfaceAlong(nearId, u, radOf(nearId)) - radOf(nearId) : () => 0, ahead });
+      : { centre: posOf(nearId), radius: radOf(nearId), ground: ellipsoidOf(nearId) ? (u) => surfaceAlong(nearId, u, radOf(nearId)) - radOf(nearId) : () => 0, ...(isGas(nearId) ? { floor: GAS_FLOOR } : {}), ahead });
     lastSpeed = f.speed; lastCoasting = !!f.coasting;
     // a cruise has ended (even one so short it started and finished within this frame)
     nearest(flight.pos); // for next frame
@@ -876,7 +872,15 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
           L.sun.value.set(ps[0] / dS, ps[1] / dS, ps[2] / dS);
           L.centre.value.set(r[0], r[1], r[2]);
           L.sunTan.value = 695_700_000 / dS;
-          if (p === 'saturn' || p === 'jupiter') { const h = len(sub(posOf(p), cam)) - radOf(p); if (h < radOf(p)) simNear.value = 1 - THREE.MathUtils.smoothstep(Math.log(Math.max(h, 1)), Math.log(6e6), Math.log(4e7)); else if (flight.focus.radius === 0 || focusKey === p) simNear.value = 0; }
+          if (isGas(p) && L.close) {
+            // detail starts to show 150,000 km up and is all there by 8,000 km
+            const h = len(sub(posOf(p), cam)) - radOf(p), v = 1 - THREE.MathUtils.smoothstep(Math.log(Math.max(h, 1)), Math.log(8e6), Math.log(1.5e8));
+            const ball = globes.get(p)?.children[0] as THREE.Mesh | undefined;
+            if (ball) ball.material = v > 0 ? L.close : L.mat;
+            const haze = hazes.get(p);
+            if (haze) haze.visible = v > 0;
+            if (v > 0) { simNear.value = v; simOn = p; } else if (simOn === p) { simNear.value = 0; simOn = ''; }
+          }
           const cs = shadowCasters(p), real = k < 1.02;
           for (let i = 0; i < 4; i++) {
             const m = real ? cs[i] : undefined, mp = m ? system.pos(m.id) : null;
@@ -980,7 +984,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     if (now - readoutAt < 120 && f.mode !== 'cruise') return;
     // on a trip the place is the destination from start to finish: it does not change as you pass through others on the way. Its note waits until you are there
     const farNow = f.mode === 'cruise' && f.endFromSun !== undefined ? placeAt(f.endFromSun, 'sun') : placeAt(len(cam), nearId);
-    const simulated = simNear.value > 0.25 && (nearId === 'saturn' || nearId === 'jupiter') && f.mode !== 'cruise';
+    const simulated = simNear.value > 0.1 && nearId === simOn && f.mode !== 'cruise';
     const illustrative = simulated || (onTerrain && !terrain.source.resolution && f.alt < terrain.radius * 0.5);
     readoutAt = now;
     // the readout speaks of one thing: what you are circling, or flying yourself, what the Circle button would circle
@@ -1120,7 +1124,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
             if (best) endDir = norm([best.x, best.y, best.z] as V3);
           }
         }
-        flight.startCruise({ to: id === bodySlug ? focusOf(id) : { centre: target, radius: measured ? r : 0, ...(measured && ellipsoidOf(id) ? { ground: (d: V3) => surfaceAlong(id, d, r) - r, flat: true } : {}), ...(id === 'saturn' || id === 'jupiter' ? { floor: 3_000_000 } : {}) }, endDist, endDir, secs });
+        flight.startCruise({ to: id === bodySlug ? focusOf(id) : { centre: target, radius: measured ? r : 0, ...(measured && ellipsoidOf(id) ? { ground: (d: V3) => surfaceAlong(id, d, r) - r, flat: true } : {}), ...gasFocus(id) }, endDist, endDir, secs });
       }
       cruising = true;
       if (reduced) o.onJump?.();

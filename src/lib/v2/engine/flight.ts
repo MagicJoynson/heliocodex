@@ -32,6 +32,8 @@ export interface Focus {
   flat?: boolean;
   /** the lowest you circle it, metres above the surface */
   floor?: number;
+  /** low over a world with rings, the view turns to face its equator: the world's north pole */
+  pole?: () => V3;
 }
 
 export interface Cruise {
@@ -106,6 +108,11 @@ export function createFlight(canvas: HTMLElement) {
   let dir: V3 = [0, 0, 1]; // from the focus to the camera
   let dist = 1, distGoal = 1;
   let spin = { az: 0, el: 0 }; // drift after a drag, radians a second
+
+  // how the view is turned about the point below you, low over a world with rings, and which pole you have your back to
+  let yaw = 0, yawOf: Focus | null = null, yawHemi = 0;
+  /** how far down the lean and the turn have got: 0 high up, 1 at the floor */
+  const lowness = (f: Focus, h: number) => 1 - THREE.MathUtils.smoothstep(Math.log(Math.max(1, h)), Math.log(f.floor! * 1.3), Math.log(f.radius * 0.6));
 
   // ---- cruise state
   // a trip first turns on the spot to face where it is going (turn seconds, 0 if already facing it), then travels (secs)
@@ -355,7 +362,7 @@ export function createFlight(canvas: HTMLElement) {
    * Advance one frame. `near` is the nearest body, for free flight's floor and speed.
    * Returns the height above that body's ground.
    */
-  function step(dt: number, wall: number, near: { centre: V3; radius: number; ground: (dir: V3) => number; /** metres along a direction to the surface of the first body in the way (Infinity if none) */ ahead?: (dir: V3) => number }) {
+  function step(dt: number, wall: number, near: { centre: V3; radius: number; ground: (dir: V3) => number; /** a gas giant: how low you may fly, metres */ floor?: number; /** metres along a direction to the surface of the first body in the way (Infinity if none) */ ahead?: (dir: V3) => number }) {
     nearNow = near;
     // ---- keys in orbit and cruise: turn and zoom at a steady, gentle rate
     const k = (c: string) => keys.has(c);
@@ -398,7 +405,23 @@ export function createFlight(canvas: HTMLElement) {
         // close to a world a small turn round it sweeps the ground a long way, so the turn is cut to keep the ground under the pointer
         const near1 = focus.radius > 0 ? (pixelAngle() * Math.max(0, dist - focus.radius)) / focus.radius : Infinity;
         const kk = Math.min(0.0014, near1) * lookSens;
-        const daz = -look.dx * kk - stick.dx, del = look.dy * kk + stick.dy;
+        let daz = -look.dx * kk - stick.dx, del = look.dy * kk + stick.dy;
+        // low over a gas giant the view looks along the cloud tops and may be turned towards the rings, so a drag is worked
+        // out from the screen: the ground in the middle of the view follows the pointer
+        const w = focus.floor && (look.dx || look.dy) ? lowness(focus, dist - focus.radius - (focus.ground?.(dir) ?? 0)) : 0;
+        if (w > 0) {
+          const D = new THREE.Vector3(...dir), R = focus.radius + (focus.ground?.(dir) ?? 0);
+          // how far off the ground in the middle of the view is
+          const down = -new THREE.Vector3(0, 0, -1).applyQuaternion(q).dot(D);
+          const under = dist * dist * (1 - down * down), far = under < R * R ? dist * down - Math.sqrt(R * R - under) : dist - R;
+          const k1 = ((pixelAngle() * far) / R) * lookSens;
+          const right1 = new THREE.Vector3(1, 0, 0).applyQuaternion(q).projectOnPlane(D).normalize();
+          const ahead1 = new THREE.Vector3(0, 1, 0).applyQuaternion(q).projectOnPlane(D).normalize();
+          const n = D.clone().addScaledVector(right1, -look.dx * k1).addScaledVector(ahead1, look.dy * k1).normalize();
+          const az1 = Math.atan2(n.x, n.z) - Math.atan2(D.x, D.z);
+          daz += (Math.atan2(Math.sin(az1), Math.cos(az1)) + look.dx * kk) * w;
+          del += (Math.asin(clamp(n.y, -1, 1)) - Math.asin(clamp(D.y, -1, 1)) - look.dy * kk) * w;
+        }
         az += daz; el += del;
         // what is left over after letting go: a short, soft drift (none with reduced motion)
         if (!reduced && wall > 0) spin = { az: daz / wall * 0.3, el: del / wall * 0.3 };
@@ -413,7 +436,15 @@ export function createFlight(canvas: HTMLElement) {
         spin.az *= f; spin.el *= f;
         if (Math.abs(spin.az) + Math.abs(spin.el) < 0.01) spin = { az: 0, el: 0 };
       }
-      if (az || el) dir = turn(dir, az, el);
+      if (az || el) {
+        const was = dir;
+        dir = turn(dir, az, el);
+        // a gas giant is much flattened: low over one, going round it keeps your height above the cloud tops, not above its centre
+        if (focus.floor && focus.ground) {
+          const step = (focus.ground(dir) - focus.ground(was)) * lowness(focus, dist - focus.radius - focus.ground(was));
+          dist += step; distGoal += step;
+        }
+      }
       // zooming: the wheel, a pinch, + and −, Page Up and Down
       const zin = (gp ? gp.up - gp.down : 0) + (k('Equal') || k('NumpadAdd') || k('PageUp') ? 1 : 0) - (k('Minus') || k('NumpadSubtract') || k('PageDown') ? 1 : 0);
       if (gp && (gp.lx || gp.ly)) onPadFree?.();
@@ -442,8 +473,28 @@ export function createFlight(canvas: HTMLElement) {
       // low over a world with a floor (a gas giant), the view leans up towards the horizon
       if (focus.floor) {
         const R = focus.radius + (focus.ground?.(dir) ?? 0), h = Math.max(1, dist - R);
-        const horizon = Math.asin(Math.min(1, R / (R + h))), w = 1 - THREE.MathUtils.smoothstep(Math.log(h), Math.log(focus.floor * 1.3), Math.log(focus.radius * 0.6));
-        const lean = Math.max(0, horizon - THREE.MathUtils.degToRad(13)) * w;
+        const horizon = Math.asin(Math.min(1, R / (R + h))), w = lowness(focus, h);
+        if (focus.pole && w > 0) {
+          const P = new THREE.Vector3(...focus.pole()), D = new THREE.Vector3(...dir);
+          // chosen on the way down and then held, so crossing the equator does not swing the view round
+          if (yawOf !== focus || !yawHemi) { yawHemi = Math.sign(P.dot(D)) || 1; yaw = 0; yawOf = focus; }
+          const up = new THREE.Vector3(0, 1, 0).applyQuaternion(q).projectOnPlane(D).normalize();
+          // not square on to the equator, where the rings are high overhead, but 62 degrees round from it, where they rise from the horizon
+          const to = P.clone().multiplyScalar(-yawHemi).projectOnPlane(D);
+          if (to.lengthSq() > 1e-4) {
+            // a narrow screen looks nearer to where they rise, or they would be off its side
+            const half = Math.atan(Math.tan(THREE.MathUtils.degToRad(fovDeg / 2)) * (canvas.clientWidth / Math.max(1, canvas.clientHeight)));
+            to.applyAxisAngle(D, (THREE.MathUtils.degToRad(85) - half * 0.5) * yawHemi);
+            let full = Math.atan2(up.clone().cross(to.normalize()).dot(D), up.dot(to));
+            // the same way round as the frame before, so the turn never flips from one side to the other
+            const was = yaw / Math.max(w, 1e-3);
+            full += Math.round((was - full) / (2 * Math.PI)) * 2 * Math.PI;
+            yaw = full * w;
+          }
+          q.premultiply(new THREE.Quaternion().setFromAxisAngle(D, yaw));
+        } else { yaw = 0; yawHemi = 0; }
+        // a little more sky where there are rings to see in it
+        const lean = Math.max(0, horizon - THREE.MathUtils.degToRad(focus.pole ? 9 : 13)) * w;
         q.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), lean));
       }
     } else if (mode === 'idle' && drift && !reduced) {
@@ -487,7 +538,7 @@ export function createFlight(canvas: HTMLElement) {
       // top speed: about your own height a second; a gear multiplies it in open space and fades out near a body
       const boost = fast > 1 ? 4 : 1;
       // the room you have is to the floor you may not go below (see the floor below), not to the bare surface
-      const floorGap = Math.max(1.7, near.radius * 3e-7);
+      const floorGap = near.floor ?? Math.max(1.7, near.radius * 3e-7);
       const roomAhead = near.ahead ? (d: V3) => Math.max(0, near.ahead!(d) - floorGap) : undefined;
       const h = clamp(alt, 2, 1e27);
       const open = smooth(near.radius * 0.5, near.radius * 3, dNear - near.radius);
