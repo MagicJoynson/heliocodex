@@ -99,11 +99,14 @@ body:has(.lesson) { background: #0b0b0c; }
 .deeper { padding: 0 0 clamp(40px, 6vw, 80px); }
 .deeper h2 { font: 300 clamp(2.2rem, 5vw, 3.6rem)/1 var(--r-serif); letter-spacing: -.02em; margin: 0 0 1rem; }
 .deeper .aside { max-width: 36rem; margin-bottom: 2rem; }
-.deeper ol { border-bottom: 1px solid var(--rule); }
+.deeper ol { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--rule); }
 .deeper li a { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) auto; gap: .4rem 4rem; align-items: baseline; padding: 1.5rem 0 1.6rem; border-top: 1px solid var(--rule); text-decoration: none; }
 .deeper-name { font: italic 300 clamp(1.6rem, 3vw, 2.3rem)/1.1 var(--r-serif); color: var(--ink); transition: color .2s ease; }
 .deeper-for { font: 300 1.12rem/1.45 var(--r-serif); color: var(--ink-soft); }
 .deeper li a:hover .deeper-name { color: var(--accent); }
+.lesson .deeper li a { grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) auto auto; }
+.lesson .deeper li a::after { content: '\2192'; color: var(--accent); justify-self: end; }
+@media (max-width: 760px) { .lesson .deeper li a { grid-template-columns: minmax(0, 1fr) auto; } .lesson .deeper .deeper-for { grid-column: 1; } .lesson .deeper li a .label { display: none; } .lesson .deeper li a::after { grid-column: 2; grid-row: 1; } }
 @media (max-width: 760px) { .lesson .endq.endq { margin: 1rem 0; padding: 1.2rem 0; } .lesson .endq.endq h2 { font-size: 1.45rem; margin-bottom: .4rem; } .lesson .endq .endq-why { display: none; } .lesson .endq.endq summary { padding: .8rem 0; } .lesson .endq.endq .a { margin-bottom: .8rem; } .about-lesson { margin-bottom: 1rem; } .deeper { padding-bottom: 1.8rem; } .deeper h2 { font-size: 1.9rem; margin-bottom: .6rem; } .deeper .aside { margin-bottom: 1rem; } .deeper li a { grid-template-columns: minmax(0, 1fr); padding: 1rem 0 1.1rem; } .l-next { margin-bottom: 1.8rem; } }
 
 .lesson .aside, .level .aside { font: 300 1.1rem/1.6 var(--r-serif); color: var(--ink-soft); margin: 0 0 .8rem; }
@@ -119,10 +122,54 @@ body:has(.lesson) { background: #0b0b0c; }
 .lesson .onward a, .level .onward a { font: 400 1.25rem/1.25 var(--r-serif); }
 
 /* ---- a deeper level, on its own page */
-.level .reading-head { margin-bottom: clamp(28px, 4vw, 48px); }
-.level .reading-head h1 { font-style: italic; }
-.level .of { font: 300 clamp(1.12rem, 1rem + .45vw, 1.34rem)/1.4 var(--r-serif); color: var(--ink-soft); margin: 0 0 .9rem; }
-.level .of a { text-decoration: none; }
+.level .reading-head { margin: 0 0 clamp(20px, 2.5vw, 32px); }
+.level .reading-head h1 { margin-bottom: .5rem; }
+.level .level-name { font: italic 300 clamp(1.7rem, 1.3rem + 1.4vw, 2.6rem)/1.15 var(--r-serif); margin: 0 0 .5rem; color: var(--accent); }
+.read-progress { position: fixed; top: var(--header-h); left: 0; right: 0; height: 2px; background: var(--accent, #e9c48a); transform: scaleX(0); transform-origin: left; z-index: 40; pointer-events: none; }
+/* the opening: words and level tabs on the left, a real photograph from the lesson on the right; one column on a narrow screen */
+.level-top { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; }
+.level-top .depths-nav { align-self: start; }
+.level-top .lead-pic figure.photo { margin: 0 0 2rem; }
+.level-top .lead-pic img { width: auto; max-width: 100%; max-height: 32rem; }
+.level-top .lead-pic figcaption { max-width: 34rem; }
+@media (min-width: 1000px) {
+  .level { --measure: 46rem; }
+  .level-top.with-pic { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 4rem; }
+  .level-top.with-pic .lead-pic { grid-column: 2; grid-row: 1 / span 2; }
+  .level-top .lead-pic figure.photo { margin-bottom: 2.2rem; }
+  .level .level-text .prose { font-size: 1.375rem; line-height: 1.5; }
+}
+/* the parts of a long level, listed beside it on a very wide screen */
+.level-toc { display: none; }
+.level .prose p[id] { scroll-margin-top: calc(var(--header-h) + 1.5rem); }
+@media (min-width: 1700px) {
+  /* the list always stands at the far edge, so it does not move from one level to the next */
+  .level .level-text.with-toc { display: grid; grid-template-columns: minmax(0, 1fr) 13rem; column-gap: 3rem; }
+  .level-toc { display: block; align-self: start; position: sticky; top: calc(var(--header-h) + 1.5rem); max-height: calc(100vh - var(--header-h) - 3rem); overflow-y: auto; }
+  .level-toc .label { margin: 0 0 .8rem; }
+  .level-toc ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+  .level-toc a { display: block; padding: .45rem 0 .45rem .9rem; border-left: 1px solid var(--rule); font: 300 .9375rem/1.4 var(--r-serif); color: var(--ink-faint); text-decoration: none; }
+  .level-toc a:hover { color: var(--accent); }
+  .level-toc a[aria-current] { color: var(--ink); border-left-color: var(--accent); }
+}
+/* pictures that end a level stand under the text: side by side, or one with its caption beside it (lib/learn/place-figures.ts) */
+@media (min-width: 1000px) {
+  .level .level-text .prose > .end-figures { max-width: none; clear: both; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.2rem 4rem; margin-top: 2.2rem; }
+  .level .level-text .end-figures > figure { margin: 0; max-width: none; }
+  .level .level-text .end-figures > figure.photo:not(.print):only-child { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: end; }
+  .level .level-text .end-figures > figure.photo:only-child figcaption { margin-top: 0; }
+}
+/* text and tables keep a reading width, and on a very wide screen a level's own drawings and pictures sit beside them */
+.level .level-text { display: block; }
+.level .level-text .prose { display: flow-root; }
+.level .level-text .prose > * { max-width: var(--measure); }
+@media (min-width: 1700px) {
+  .level .level-text .prose > figure:not(.in-text) { float: right; clear: right; width: calc(100% - var(--measure) - 4rem); max-width: none; margin: 0 0 2.2rem; }
+  .level .level-text .prose > figure.photo img { max-width: 100%; }
+}
+@media (min-width: 1700px) and (max-width: 1879px) {
+  .level .level-text.with-toc .prose > figure:not(.in-text) { float: none; width: auto; max-width: var(--measure); }
+}
 .depths-nav { display: flex; flex-wrap: wrap; gap: .4rem 1.8rem; margin: 0 0 clamp(28px, 4vw, 48px); padding: 0; list-style: none; font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; }
 .depths-nav a, .depths-nav span { display: block; padding: .45rem 0; border-bottom: 1px solid var(--rule); text-decoration: none; color: var(--ink-soft); }
 .depths-nav a:hover { color: var(--accent); border-color: var(--accent); }

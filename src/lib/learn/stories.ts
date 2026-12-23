@@ -1,6 +1,6 @@
 /**
  * Which lessons have been rebuilt in the visual style: a moving picture that follows the first
- * look, and each deeper level on a page of its own. Lessons not listed here keep the plain page.
+ * look. Lessons not listed here keep the plain first page. Every lesson has each deeper level on a page of its own.
  */
 import type { Scene } from './stage';
 import type { Step } from './steps';

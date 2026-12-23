@@ -1,7 +1,6 @@
 ---
 import Crumbs from '../../../components/Crumbs.astro';
-// One deeper level of a lesson, on a page of its own. Only lessons in the visual style have these;
-// the others still carry every level on /learn/<lesson>.
+// One deeper level of a lesson, on a page of its own.
 import { render } from 'astro:content';
 import Reading from '../../../layouts/Reading.astro';
 import BlackHoleSizes from '../../../components/learn/BlackHoleSizes.astro';
@@ -13,18 +12,21 @@ import { allLessons, STRAND_NAMES, LEVEL_NAMES, LEVEL_ORDER, levelOf, type Lesso
 import Byline from '../../../components/Byline.astro';
 import { dateOfLevel } from '../../../lib/learn/level-date';
 import { lessonPageLd } from '../../../lib/learn/lesson-ld';
-import { STORY_LESSONS, LEVEL_FIGURES } from '../../../lib/learn/stories';
+import { LEVEL_FIGURES } from '../../../lib/learn/stories';
+import { placeFigures } from '../../../lib/learn/place-figures';
 import equationStyles from 'katex/dist/katex.min.css?url';
 
 export async function getStaticPaths() {
-  const lessons = (await allLessons()).filter((l) => STORY_LESSONS.includes(l.id));
+  const lessons = await allLessons();
   return lessons.flatMap((lesson) => lesson.levels.filter((e) => levelOf(e) !== 'first-look').map((entry) => ({ params: { lesson: lesson.id, level: levelOf(entry) }, props: { lesson, level: levelOf(entry) } })));
 }
 
 const { lesson, level } = Astro.props as { lesson: Lesson; level: string };
 const entry = lesson.levels.find((e) => levelOf(e) === level)!;
 const pageTitle = `${lesson.data.title}: ${LEVEL_NAMES[level].name.toLowerCase()}`.length > 60 ? `${lesson.data.title.split(': ')[0]}: ${LEVEL_NAMES[level].name.toLowerCase()}` : `${lesson.data.title}: ${LEVEL_NAMES[level].name.toLowerCase()}`;
-const pageDescription = `${LEVEL_NAMES[level].reader}. ${lesson.data.summary}`.length > 155 ? lesson.data.summary : `${LEVEL_NAMES[level].reader}. ${lesson.data.summary}`;
+// the level's reader line first, so no two pages of a lesson share a description; cut at a word if it is long
+const fullDescription = `${LEVEL_NAMES[level].reader}. ${lesson.data.summary}`;
+const pageDescription = fullDescription.length > 155 ? `${fullDescription.slice(0, 153).replace(/[\s,;:.]+\S*$/, '')}…` : fullDescription;
 await render(entry);
 // a two-column table of facts has an empty header row: give each header a name that only a screen reader hears
 let hdr = false;
@@ -36,27 +38,51 @@ const href = (id: string) => (id === 'first-look' ? `/learn/${lesson.id}` : `/le
 const figure = LEVEL_FIGURES[`${lesson.id}/${level}`];
 const lessons = await allLessons();
 const title = (id: string) => lessons.find((l) => l.id === id)!.data.title;
+const missing = LEVEL_ORDER.filter((id) => !have.includes(id)).map((id) => LEVEL_NAMES[id].name.toLowerCase());
+const missingLine = missing.length > 0 && `${missing.join(' and ').replace(/^t/, 'T')} ${missing.length > 1 ? 'are' : 'is'} still to be written.`;
+// A photograph from the lesson to open the page with. Each level takes the one whose caption shares most words with its
+// text. It is never one that another deeper level shows, and the one that opens the lesson only when it fits far better than
+// the rest. A level with none that fits goes without. Drawings stay where they were written.
+const photos = [...new Set(lesson.levels.flatMap((e) => e.rendered?.html.match(/<figure class="photo[^"]*">[\s\S]*?<\/figure>/g) ?? []))].filter((f) => !f.includes('/img/learn/charts/'));
+const wordsOf = (html: string) => new Set(html.replace(/<[^>]+>/g, ' ').toLowerCase().match(/[a-z]{5,}/g) ?? []);
+const captions = photos.map((f) => wordsOf(`${f.match(/alt="([^"]*)"/)?.[1] ?? ''} ${f}`));
+const deeper = LEVEL_ORDER.filter((id) => id !== 'first-look' && have.includes(id)).map((id) => {
+  const html = lesson.levels.find((e) => levelOf(e) === id)!.rendered?.html ?? '';
+  return { id, html, words: wordsOf(html.replace(/<figure[\s\S]*?<\/figure>/g, ' ')) };
+});
+const srcOf = (f: string) => f.match(/src="([^"]+)"/)![1];
+const taken = (f: string) => deeper.some((l) => l.html.includes(srcOf(f)));
+const fits = deeper.flatMap((l) => photos.map((f, i) => ({ level: l.id, i, own: taken(f), score: (i === 0 ? 0.6 : 1) * [...captions[i]].filter((w) => l.words.has(w)).length / Math.sqrt(captions[i].size) })))
+  .filter((x) => !x.own).sort((x, y) => y.score - x.score);
+const chosen = new Map<string, number>();
+for (const x of fits) if (x.score > 0 && !chosen.has(x.level) && ![...chosen.values()].includes(x.i)) chosen.set(x.level, x.i);
+const lead = chosen.has(level) ? photos[chosen.get(level)!].replace(' loading="lazy"', '') : undefined;
+// on a long level, the bold lead-ins also make a short list beside the text on a very wide screen
+const parts: { id: string; name: string }[] = [];
+const signed = lessonHtml.replace(/<p><strong>([^<]{3,90}?)<\/strong>/g, (m, name) => { const id = `on-${parts.length + 1}`; parts.push({ id, name: name.trim().replace(/[.:]$/, '') }); return `<p id="${id}">${m.slice(3)}`; });
+const long = parts.length >= 4 && (entry.body ?? '').split(/\s+/).length >= 900;
 ---
 <Reading title={pageTitle} path={href(level)} description={pageDescription} jsonld={lessonPageLd(lesson, level, pageTitle, pageDescription, Astro.site)}>
   {hasEquations && <link rel="stylesheet" href={equationStyles} data-equations />}
+  <div class="read-progress" aria-hidden="true"></div>
   <div class="level">
-    <header class="reading-head">
-      <Crumbs trail={[['Learn', '/learn'], [STRAND_NAMES[lesson.data.strand], `/learn/subject/${lesson.data.strand}`], [lesson.data.title, null]]} />
-      <p class="of"><a href={`/learn/${lesson.id}`}>{lesson.data.title}</a></p>
-      <h1>{LEVEL_NAMES[level].name}</h1>
-      <p class="lead">{LEVEL_NAMES[level].reader}.</p>
-      <Byline date={dateOfLevel(lesson, level)} />
-    </header>
+    <div class:list={['level-top', { 'with-pic': lead }]}>
+      <header class="reading-head">
+        <Crumbs trail={[['Learn', '/learn'], [STRAND_NAMES[lesson.data.strand], `/learn/subject/${lesson.data.strand}`], [lesson.data.title, null]]} />
+        <h1>{lesson.data.title}</h1>
+        <h2 class="level-name">{LEVEL_NAMES[level].name}</h2>
+        <p class="lead">{LEVEL_NAMES[level].reader}.</p>
+        <Byline date={dateOfLevel(lesson, level)} />
+      </header>
 
-    <ol class="depths-nav" aria-label="Levels of this lesson">
-      {LEVEL_ORDER.map((id) => (
-        <li>
-          {have.includes(id)
-            ? <a href={href(id)} aria-current={id === level ? 'page' : undefined}>{LEVEL_NAMES[id].name}</a>
-            : <span class="absent">{LEVEL_NAMES[id].name}, still to be written</span>}
-        </li>
-      ))}
-    </ol>
+      <ol class="depths-nav" aria-label="Levels of this lesson">
+        {LEVEL_ORDER.filter((id) => have.includes(id)).map((id) => (
+          <li><a href={href(id)} aria-current={id === level ? 'page' : undefined}>{LEVEL_NAMES[id].name}</a></li>
+        ))}
+      </ol>
+
+      {lead && <div class="lead-pic prose" set:html={lead} />}
+    </div>
 
     {figure === 'black-hole-sizes' && <BlackHoleSizes />}
     {figure === 'gravity-calculator' && <Calculator kind="gravity" />}
@@ -64,12 +90,14 @@ const title = (id: string) => lessons.find((l) => l.id === id)!.data.title;
     {figure === 'orbit-calculator' && <Calculator kind="orbit" />}
     {figure === 'light-calculator' && <Calculator kind="light" />}
 
-    <section class="row" id={level}>
-      <div class="hang sticks">
-        <h2>{LEVEL_NAMES[level].name}</h2>
-        <p class="note">{LEVEL_NAMES[level].reader}</p>
-      </div>
-      <div class="prose" set:html={lessonHtml}></div>
+    <section class:list={['row', 'level-text', { 'with-toc': long, 'has-figure': lessonHtml.includes('<figure') }]} id={level} aria-label={LEVEL_NAMES[level].name}>
+      <div class="prose" set:html={placeFigures(long ? signed : lessonHtml)}></div>
+      {long && (
+        <nav class="level-toc" aria-label="In this level">
+          <p class="label">In this level</p>
+          <ol>{parts.map((part) => <li><a href={`#${part.id}`} set:html={part.name} /></li>)}</ol>
+        </nav>
+      )}
     </section>
 
     {questionsFor(lesson, entry) && <Questions questions={questionsFor(lesson, entry)!} id={`${lesson.id}/${level}`} />}
@@ -92,6 +120,7 @@ const title = (id: string) => lessons.find((l) => l.id === id)!.data.title;
         {lesson.data.next.map((id) => <li><span class="label">Next lesson</span><a href={`/learn/${id}`}>{title(id)}</a></li>)}
       </ul>
     </nav>
+    {missingLine && <p class="aside small-note">{missingLine}</p>}
   </div>
 </Reading>
 
@@ -106,4 +135,19 @@ const title = (id: string) => lessons.find((l) => l.id === id)!.data.title;
     table.replaceWith(wrap);
     wrap.append(table);
   });
+  // A thin line under the header shows how far down the page you are.
+  const bar = document.querySelector<HTMLElement>('.read-progress')!;
+  let pending = 0;
+  // the list beside a long level marks the part now being read
+  const list = [...document.querySelectorAll<HTMLAnchorElement>('.level-toc a')].map((a) => ({ a, at: document.getElementById(a.hash.slice(1))! }));
+  const update = () => {
+    pending = 0;
+    let now = list[0];
+    for (const item of list) if (item.at.getBoundingClientRect().top < 140) now = item;
+    for (const item of list) if (item === now) item.a.setAttribute('aria-current', 'location'); else item.a.removeAttribute('aria-current');
+    const h = document.documentElement, max = h.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0})`;
+  };
+  addEventListener('scroll', () => { if (!pending) pending = requestAnimationFrame(update); }, { passive: true });
+  update();
 </script>

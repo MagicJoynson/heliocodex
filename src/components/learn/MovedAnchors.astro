@@ -1,0 +1,18 @@
+---
+// A lesson's deeper levels used to sit on the lesson page itself, so old links name a place as /learn/<lesson>#<place>.
+// This lists every id that moved, worked out from the level's own text; the lesson page's script sends such a link on.
+import { levelOf, type Lesson } from '../../lib/v2/margin/content';
+import { render } from 'astro:content';
+
+interface Props { lesson: Lesson }
+const { lesson } = Astro.props;
+const moved: Record<string, string> = {};
+for (const entry of lesson.levels) {
+  const level = levelOf(entry);
+  if (level === 'first-look') continue;
+  await render(entry);
+  for (const id of [level, `endq-${lesson.id}-${level}`, ...[...(entry.rendered?.html ?? '').matchAll(/ id="([^"]+)"/g)].map((m) => m[1])]) moved[id] ??= level;
+}
+---
+<span hidden data-moved={JSON.stringify(moved)} data-lesson-id={lesson.id}></span>
+
