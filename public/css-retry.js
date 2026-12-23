@@ -1,9 +1,11 @@
 // During a release, a new page can ask for a new stylesheet from a server that does not have it yet, and then shows unstyled.
-// This asks again, up to three times per stylesheet with longer waits, and then stops. It stores and sends nothing.
+// This asks again, up to five times per stylesheet with longer waits (about a minute in all), and then stops.
+// If it is still missing after the second try, the page itself may be from the release before, so it is reloaded once,
+// on the same terms as for a script. It stores and sends nothing.
 // A script lost the same way cannot be asked for again by the same page, so the page is reloaded, once,
 // and only while it is still starting and the reader has not touched it.
 (function () {
-  var waits = [1000, 4000, 10000];
+  var waits = [1000, 4000, 10000, 20000, 30000];
   var tries = {};
   function retry(link) {
     var base = link.getAttribute('href');
@@ -12,6 +14,7 @@
     if (base.indexOf('/_astro/') !== 0 || link.dataset.retried) return;
     link.dataset.retried = '1';
     var n = tries[base] || 0;
+    if (n === 2) reloadOnce();
     if (n >= waits.length) return;
     tries[base] = n + 1;
     setTimeout(function () {
