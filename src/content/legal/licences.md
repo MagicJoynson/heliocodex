@@ -36,7 +36,7 @@ The photographs on the planet pages are from NASA missions and photographers. Ea
 
 **How NASA material may be used.** NASA's media guidelines say NASA content is generally not subject to copyright in the United States, and that it may be used for educational or informational purposes, including web pages, as long as NASA is acknowledged as the source. They say it must not be used to suggest that NASA endorses a product, service or organisation, and that NASA's insignia, logotype and seal are not in the public domain and need NASA's approval. JPL's policy asks for a credit such as "Courtesy NASA/JPL-Caltech" unless the caption says otherwise. We follow both: each image carries the credit that came with it, no NASA or JPL logo is used anywhere on the site, and the [terms](/terms) and the foot of every page say that Heliocodex is independent of NASA.
 
-**What we have done to them.** We have resized and compressed the images so that they load quickly. We say in the caption where an image has been computed, coloured or enhanced by someone else, for example the Great Red Spot picture, which is an enhanced colour image made by Gerald Eichstädt from JunoCam data, and the picture of Maat Mons, which is computer-generated from Magellan radar data with the height exaggerated.
+**What we have done to them.** We have resized and compressed the images so that they load quickly. We say in the caption where an image has been computed, coloured or enhanced by someone else, for example the picture of Maat Mons, which is computer-generated from Magellan radar data with the height exaggerated.
 
 **Link previews.** When a link to a lesson, a world or a planet is shared, the picture that appears with it is the page's own opening picture, cut to a wide shape and made smaller, with nothing added. Its credit is the one printed under the picture on the page. Pages whose opening picture we do not reuse in this way, such as the Great Red Spot, show the Heliocodex card instead.
 
@@ -154,6 +154,7 @@ We look at every message promptly, normally within 5 working days. Where somethi
 
 We update this page when we add a new source, picture or tool, and change the date at the top.
 
+- **23 December 2026.** Replaced the Great Red Spot picture on the Jupiter page with one from Voyager 1 (NASA/JPL), and removed the example that described the old one.
 - **14 November 2026, later.** Added ESA's Hipparcos Catalogue as the source of most of HYG's distances, with the credit ESA asks for. Added the licence to four pictures from Hubble and Webb, and a note on pictures that credit more than one agency. Replaced the Huygens photograph of Titan's surface, which ESA shares only under its own standard licence, with a Cassini picture from NASA.
 - **14 November 2026.** Added the pulsar and exoplanet catalogues to the table, and the acknowledgements each catalogue asks for, in their own words. Added Gaia, for the star parallaxes in the level on measuring distance and the star speeds in the level on redshift, with the acknowledgement Gaia asks for.
 - **11 November 2026.** First version, written for the launch of the new Heliocodex.
