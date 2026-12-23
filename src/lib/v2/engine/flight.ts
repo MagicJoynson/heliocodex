@@ -469,14 +469,15 @@ export function createFlight(canvas: HTMLElement) {
         if (cr.t >= cr.total) { focus = cr.to; dir = at.dir; dist = distGoal = cr.d1; cr = null; mode = 'orbit'; }
       } else if (cr.arc) {
         // round and across to the arrival, about the centre of the place, so it is never gone through
-        const s = smooth(0, 1, cr.t / cr.total), dirNow = cr.way(s);
+        // squared, so the world you leave drifts off before the way opens up, not gone in a blink
+        const s = smooth(0, 1, cr.t / cr.total) ** 2, dirNow = cr.way(s);
         const p = add(cr.to.centre(), scale(dirNow, Math.exp(Math.log(cr.arc.r0) + Math.log(cr.d1 / cr.arc.r0) * s)));
         if (wall > 1e-4) cruiseVel = [(p[0] - pos[0]) / wall, (p[1] - pos[1]) / wall, (p[2] - pos[2]) / wall];
         pos[0] = p[0]; pos[1] = p[1]; pos[2] = p[2];
         // turn to the place as it lay at the start, then carry that view round with the way gone (a turn towards a moving
         // aim could flip from one side to the other)
         q.copy(levelAlong(scale(dirNow, -1)));
-        if (cr.q0 && cr.q1) q.multiply(cr.q1.clone().invert()).multiply(cr.q0.clone().slerp(cr.q1, smooth(0, 0.7, cr.t / cr.total)));
+        if (cr.q0 && cr.q1) q.multiply(cr.q1.clone().invert()).multiply(cr.q0.clone().slerp(cr.q1, smooth(0.1, 0.85, cr.t / cr.total)));
         if (cr.t >= cr.total) { focus = cr.to; dir = dirNow; dist = distGoal = cr.d1; cr = null; mode = 'orbit'; }
       } else if (cr.t < cr.turn && cr.q0 && cr.q1) {
         // turning on the spot, slowly in and out, before going anywhere
@@ -857,7 +858,7 @@ export function createFlight(canvas: HTMLElement) {
       const out = sub(pos, c.to.centre()), r0 = len(out);
       if (c.secs < 0 && !reduced && !c.back && len(out) <= d1 * 1.3 && c.to.radius > 0 && r0 > c.to.radius * 1.02) {
         const way = wayRound(clampEl(norm(out)), dir1), from0 = q.clone(), to0 = levelAlong(scale(clampEl(norm(out)), -1));
-        const secs = clamp(spinFor(way.at) + (1.5 * THREE.MathUtils.radToDeg(from0.angleTo(to0))) / (0.7 * 70), 2.8, 9);
+        const secs = clamp(spinFor(way.at) + (1.5 * THREE.MathUtils.radToDeg(from0.angleTo(to0))) / (0.75 * 70), 5, 9);
         cr = { back: null, arc: { r0 }, straight: false, from, to: c.to, c0: c.to.centre(), d0, d1, dir0: clampEl(norm(out)), dir1, way: way.at, hump: 0, secs, turn: 0, total: secs, p0: [pos[0], pos[1], pos[2]], q0: from0, q1: to0, t: 0 };
         mode = 'cruise';
         return;
