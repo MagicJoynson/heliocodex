@@ -87,6 +87,7 @@ terms:
     term: Luminosity
     short: "The total power a star gives out, in every direction and at every wavelength."
     more: "The Sun's is 3.828 × 10²⁶ watts."
+    lesson: colour-and-brightness
     see: [apparent-magnitude, absolute-magnitude, inverse-square-law]
   - id: inverse-square-law
     term: Inverse square law

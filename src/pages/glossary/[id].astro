@@ -50,15 +50,15 @@ const ld = { '@context': 'https://schema.org', '@type': 'DefinedTerm', name: t.t
     </div>
     {lesson && (
       <aside class="gt-side" aria-labelledby="gt-less-h">
-        {pic && (
-          <figure>
-            <img src={pic.src} alt="" loading="lazy" decoding="async" />
-            {pic.caption && <figcaption set:html={pic.caption} />}
-          </figure>
-        )}
         <h2 id="gt-less-h">{own ? 'The lesson that explains it' : 'A lesson that uses it'}</h2>
         <p class="gt-less"><a href={`/learn/${lesson.id}`}>{lesson.data.title}</a></p>
         <p class="gt-sum">{lesson.data.summary}</p>
+        {pic && (
+          <figure>
+            <img src={pic.src} width={pic.width} height={pic.height} alt="" loading="lazy" decoding="async" />
+            {pic.caption && <figcaption set:html={pic.caption} />}
+          </figure>
+        )}
       </aside>
     )}
   </div>
@@ -81,14 +81,14 @@ const ld = { '@context': 'https://schema.org', '@type': 'DefinedTerm', name: t.t
   .gt-see dd { margin: .2rem 0 0; font: 300 1.02rem/1.5 var(--r-serif); color: var(--ink-soft); }
   .gt-see dt a, .gt-less a { color: var(--accent); }
   .gt-side { min-width: 0; }
-  .gt-side figure { margin: 0; }
+  .gt-side figure { margin: 1.6rem 0 0; }
   .gt-side img { display: block; width: 100%; height: auto; max-height: 34rem; object-fit: contain; object-position: left top; border-radius: 3px; }
   .gt-side figcaption { margin-top: .6rem; font: 300 .9375rem/1.5 var(--r-serif); color: var(--ink-faint); max-width: 40rem; }
   .gt-less { font: 400 1.6rem/1.3 var(--r-serif); margin: 0 0 .5rem; }
   .gt-sum { font: 300 1.08rem/1.55 var(--r-serif); color: var(--ink-soft); margin: 0; max-width: 36rem; }
   @media (min-width: 1000px) {
     .gt-cols { grid-template-columns: minmax(0, 40rem) minmax(0, 1fr); }
-    .gt-side h2 { margin-top: 1.6rem; }
+    .gt-side h2 { margin-top: 0; }
     /* a word no lesson uses: its related words take the whole width, two to a row */
     .gt-cols.alone { grid-template-columns: minmax(0, 1fr); }
     .alone .gt-body { max-width: none; }

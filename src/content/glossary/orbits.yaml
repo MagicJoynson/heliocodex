@@ -9,6 +9,7 @@ terms:
   - id: mass
     term: Mass
     short: "How much matter a thing holds. It is the same wherever you take it."
+    lesson: what-gravity-is
     see: [weight, gravity, density]
   - id: weight
     term: Weight
@@ -19,6 +20,7 @@ terms:
     term: Density
     short: "Mass divided by volume: how tightly a thing is packed."
     more: "Water is 1,000 kg per cubic metre and the Earth averages 5,513. Saturn averages 687, less than water."
+    lesson: three-kinds-of-planet
     see: [mass]
   - id: orbit
     term: Orbit
@@ -42,6 +44,7 @@ terms:
     term: Escape velocity
     short: "The speed needed to leave a body for good without any further push."
     more: "It is 11.2 km/s from the surface of the Earth, 2.4 km/s from the Moon and about 618 km/s from the visible surface of the Sun."
+    lesson: leaving-and-arriving
     see: [orbital-velocity, gravity]
   - id: ellipse
     term: Ellipse
@@ -188,6 +191,7 @@ terms:
     term: Transit
     short: "When a small body crosses the face of a larger one as we see it."
     more: "Mercury and Venus can transit the Sun. Most known planets of other stars were found by the tiny dip in starlight as they crossed."
+    lesson: how-planets-are-found
     see: [occultation, exoplanet]
   - id: occultation
     term: Occultation
