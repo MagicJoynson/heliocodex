@@ -132,7 +132,7 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
     </div>
     <p class="cap">
       {kind === 'tilt' && 'Hours from sunrise to sunset, worked from the tilt and the latitude, allowing for the width of the Sun and the way the air bends its light near the horizon. The Earth’s orbit is treated as a circle. On the globe, the ring is the path your place is carried round in a day, bright where the Sun is up. Earth map: Solar System Scope, CC BY 4.0, from NASA imagery.'}
-      {kind === 'cannon' && `Newton’s law of gravity, to scale, for a cannon ${CANNON_UP} km up, with the air left out. The thin ring marks 100 km, about where the air begins to matter. Seen from above the North Pole; Earth map: Solar System Scope, CC BY 4.0, from NASA imagery.`}
+      {kind === 'cannon' && `Newton’s law of gravity, to scale, for a cannon ${CANNON_UP} km up, with the air left out. The thin ring marks 100 km, about where the air begins to matter. Seen from above the North Pole, with the ball fired eastwards, as nearly every real rocket is. Earth map: Solar System Scope, CC BY 4.0, from NASA imagery.`}
       {kind === 'startemp' && 'A star of the Sun’s size gives out light as the fourth power of its surface temperature (the Stefan-Boltzmann law), all kinds of light counted, not only what the eye sees. Real stars are not all this size: Betelgeuse and Rigel are far bigger, Proxima far smaller.'}
     </p>
   </div>
@@ -197,11 +197,11 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
       let frame = 0, timer = 0;
       draw = () => {
         const v = Number(slider.value), shot = fire(v);
-        const d = shot.path.map(([px, py], i) => `${i ? 'L' : 'M'}${px.toFixed(0)} ${(-py).toFixed(0)}`).join('');
+        const d = shot.path.map(([px, py], i) => `${i ? 'L' : 'M'}${(-px).toFixed(0)} ${(-py).toFixed(0)}`).join('');
         path.setAttribute('d', d);
         // fit the Earth and the whole path, up to a long way out
         const seen = shot.path.filter(([px, py]) => Math.hypot(px, py) <= 4.2 * EARTH_R);
-        const xs = [-EARTH_R, EARTH_R, ...seen.map((p) => p[0])], ys = [-R0, EARTH_R, ...seen.map((p) => -p[1])];
+        const xs = [-EARTH_R, EARTH_R, ...seen.map((p) => -p[0])], ys = [-R0, EARTH_R, ...seen.map((p) => -p[1])];
         const pad = 500, x0 = Math.min(...xs) - pad, y0 = Math.min(...ys) - pad, w = Math.max(...xs) + pad - x0, h = Math.max(...ys) + pad - y0;
         svg.setAttribute('viewBox', `${x0} ${y0} ${w} ${h}`);
         const unit = Math.max(w / Math.max(1, svg.clientWidth), h / Math.max(1, svg.clientHeight));
@@ -241,7 +241,7 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
         dot.style.left = `${((K_HI - Math.log10(k)) / (K_HI - K_LO)) * 100}%`;
         dot.style.top = `${((2 - Math.log10(light)) / 4) * 100}%`;
         value.textContent = `${k.toLocaleString('en-GB')} K`;
-        const colour = k < 3200 ? 'red' : k < 5200 ? 'orange' : k < 5700 ? 'yellow-white' : k < 10000 ? 'white' : 'blue-white';
+        const colour = k < 3200 ? 'orange-red' : k < 5200 ? 'orange' : k < 5700 ? 'yellow-white' : k < 10000 ? 'white' : 'blue-white';
         const times = show(light, 2);
         told(Math.abs(k - 5772) < 30 ? 'This is the Sun: 5,772 K, and by definition it gives out one Sun of light.'
           : `At ${k.toLocaleString('en-GB')} K the star looks ${colour}, and at the Sun’s size it would give out ${times} times the Sun’s light.`);
@@ -285,7 +285,7 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
   .ti-key { display: flex; flex-wrap: wrap; gap: .2rem 1.4rem; margin: .3rem 0 .6rem; font: 400 .875rem/1.5 var(--r-mono); color: var(--ink-soft); }
   .ti-key span::before { content: ''; display: inline-block; width: 1.4rem; margin-right: .5rem; vertical-align: middle; border-top: 2.5px solid var(--accent); }
   .ti-key .k-real::before { border-top: 1.5px dashed var(--ink-faint); }
-  .ti-sky svg { display: block; width: 100%; height: clamp(300px, 46vw, 440px); background: #05060a; }
+  .ti-sky svg { display: block; width: 100%; height: clamp(300px, 46vw, 440px); }
   .ti-air { fill: none; stroke: rgba(120,160,220,.45); stroke-width: 1px; vector-effect: non-scaling-stroke; }
   .ti-earth { fill: #16273f; stroke: #7ea6e0; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
   .ti-hill { fill: none; stroke: #ece7dc; stroke-width: 1.2px; vector-effect: non-scaling-stroke; }
@@ -310,7 +310,7 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
   .ti-saybox { display: grid; margin-top: .8rem; }
   .ti-saybox > p { grid-area: 1 / 1; font: 300 1.1875rem/1.5 var(--r-serif); margin: 0; }
   .ti-saybox > p[aria-hidden] { visibility: hidden; }
-  .works-presets button:hover:not([aria-pressed='true']) { color: var(--ink); border-color: var(--ink-faint); }
+  .works-presets button:hover:not([aria-pressed='true']) { color: var(--ink); border-color: var(--rule); }
   .ti-both { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1.2rem; align-items: center; }
   .ti-globe canvas { display: block; width: 100%; height: auto; aspect-ratio: 1; }
   .ti-globe span { display: block; text-align: center; font: 400 .8125rem/1.5 var(--r-mono); color: var(--ink-faint); }
