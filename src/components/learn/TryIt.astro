@@ -18,17 +18,17 @@ const head = {
 }[kind];
 // name, latitude, and the longitude the globe turns to
 const places = [['Equator', 0, 20], ['Sydney', -33.9, 151.2], ['London', 51.5, 0], ['Arctic, 70° north', 70, 20]] as const;
-const orbits = [['The Earth', 0.0167], ['Mars', 0.0935], ['Mercury', 0.2056], ['Halley’s Comet', 0.967]] as const;
+const orbits = [['The Earth', 0.0167], ['Mars', 0.094], ['Mercury', 0.2056], ['Halley’s Comet', 0.967]] as const;
 const moonCases = [['most', 'Most months'], ['season', 'Eclipse season'], ['flat', 'No tilt']] as const;
 // the longest sentence each control can say: room is kept for it, so the page below does not jump
 const longest = {
-  tilt: 'At 70° north, the day on 21 June lasts 24 h 00 min and on 21 December no daylight. More tilt than now: longer days in one half of the year, shorter in the other.',
+  tilt: 'At the equator, the day on 21 June lasts 12\u00a0h\u00a007\u00a0min and on 21 December 12\u00a0h\u00a007\u00a0min. With no tilt every day is about the same length, and there are no seasons.',
   cannon: 'The path stretches into an oval that reaches 1,000,000\u00a0km above the ground, and comes back. Once round takes 100\u00a0days.',
   phases: 'Full Moon, in the Earth’s shadow: an eclipse of the Moon. It turns a dull red. The crossing points line up like this about every six months.',
   kepler: 'On the orbit of Halley’s Comet the speed at the nearest point is 59.6 times the speed at the furthest, and 81% of each round is spent on the far half.',
   transit: 'A planet 11 times as wide as the Earth blocks 0.0084% of the Sun’s light, one part in 12,000. Here the chart is stretched 8,900 times.',
-  zone: 'A planet here gets 0.99 times the light the Earth does from TRAPPIST-1: inside the zone. With air like ours it could keep seas, though that alone does not make it habitable.',
-  doppler: 'Coming towards us at 30,000\u00a0km a second, the red hydrogen line is at 593.66 nm, bluer by 62.6 nm. Stars in our Galaxy move far more slowly.',
+  zone: 'A planet here gets 0.99 times the light the Earth gets from the Sun: inside the zone. With the right sort of air it could keep seas, though that alone does not make it habitable.',
+  doppler: 'Moving away at 30,000\u00a0km a second, the red hydrogen line is at 725.60 nm, redder by 69.3 nm. That is past the red end, out of sight. Nearly all stars move far more slowly.',
   startemp: 'At 12,100 K the star looks blue-white, and at the Sun’s size it would give out 0.058 times the Sun’s light.',
 }[kind];
 const months = 'JFMAMJJASOND'.split('');
@@ -293,7 +293,7 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
       {kind === 'phases' && 'Sizes and distances are not to scale, and in the side view heights are stretched. An eclipse of the Sun is seen only from a narrow track on the Earth. Moon and Earth maps: Solar System Scope, CC BY 4.0, from NASA imagery.'}
       {kind === 'kepler' && 'Kepler’s laws, worked for one planet round the Sun. Sizes of the Sun and planet are not to scale, and every orbit is drawn with the same long width, so the pictures compare shapes, not sizes.'}
       {kind === 'transit' && 'The planet and the Sun are drawn to scale, seen from very far off, and the crossing is speeded up. The Sun’s darker edge is left out. At the Earth’s size a thin ring marks the planet: it is only a marker. Sun map: Solar System Scope, CC BY 4.0.'}
-      {kind === 'zone' && <Fragment>The zone is the one published by <a href="https://arxiv.org/abs/1301.6674" rel="noopener">Kopparapu and others (2013)</a>. It assumes air like the Earth’s, of nitrogen, water and carbon dioxide, and being inside it does not mean a world is habitable. Nobody knows that the planets of TRAPPIST-1 have air at all. That star is a little cooler than the study covers, so its edges are carried slightly past it. Distances are to scale, and the star and planets are not.</Fragment>}
+      {kind === 'zone' && <Fragment>The zone is the one published by <a href="https://arxiv.org/abs/1301.6674" rel="noopener">Kopparapu and others (2013)</a>. It assumes air of nitrogen, water and carbon dioxide, with far more carbon dioxide than ours towards the outer edge, and being inside it does not mean a world is habitable. Nobody knows that the planets of TRAPPIST-1 have air at all. That star is a little cooler than the study covers, so its edges are carried slightly past it. Distances are to scale, and the star and planets are not.</Fragment>}
       {kind === 'doppler' && 'This is the Doppler effect, for something moving through space. The redshift of distant galaxies is different: space itself stretches their light on the way. The line positions are those of hydrogen in air.'}
       {kind === 'startemp' && 'A star of the Sun’s size gives out light as the fourth power of its surface temperature (the Stefan-Boltzmann law), all kinds of light counted, not only what the eye sees. Real stars are not all this size: Betelgeuse and Rigel are far bigger, Proxima far smaller.'}
     </p>
@@ -424,7 +424,7 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
           : m.eclipse === 'moon' ? 'Full Moon, in the Earth’s shadow: an eclipse of the Moon. It turns a dull red.'
           : m.eclipse === 'moon-part' ? 'Full Moon, clipping the Earth’s shadow: a partial eclipse of the Moon.'
           : (m.name === 'new Moon' || m.name === 'full Moon') && Math.abs(m.height) > 1 ? `${Name}, but the tilt carries it ${where} ${m.name === 'new Moon' ? 'the Sun' : 'the middle of the Earth’s shadow'}, so there is no eclipse.`
-          : `${Name}: we see ${Math.round(m.lit * 100)}% of the face lit.`;
+          : `${Name}: we see ${Math.round(m.lit * 100) === 0 ? 'less than 1' : Math.round(m.lit * 100) === 100 ? 'over 99' : Math.round(m.lit * 100)}% of the face lit.`;
         told(text + (mode === 'flat' && m.eclipse ? ' With no tilt this would happen every month.' : mode === 'season' && m.eclipse ? ' The crossing points line up like this about every six months.' : ''));
         cancelAnimationFrame(queued); queued = requestAnimationFrame(paint);
       };
@@ -643,7 +643,7 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
   .ti-view .ti-xs span:last-child { transform: translateX(-100%); }
   .ti-label { display: flex; flex-wrap: wrap; justify-content: space-between; margin: .5rem 0 .3rem; font: 400 .8125rem/1.5 var(--r-mono); color: var(--ink-faint); }
   .ti-label b { font-weight: 400; color: var(--ink); }
-  .ti-rainbow { position: relative; height: clamp(44px, 8vw, 80px); background: linear-gradient(90deg, #2b0a4a, #4a2bd0 11%, #2f6bff 22%, #22c1d6 34%, #35c75a 45%, #e8e04a 62%, #f59a2c 72%, #e0362c 84%, #5a0f0c); }
+  .ti-rainbow { position: relative; overflow: hidden; height: clamp(44px, 8vw, 80px); background: linear-gradient(90deg, #2b0a4a, #4a2bd0 11%, #2f6bff 22%, #22c1d6 34%, #35c75a 45%, #e8e04a 62%, #f59a2c 72%, #e0362c 84%, #5a0f0c); }
   .ti-rainbow i, .ti-close i { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: #05060a; }
   .ti-close { background: #d5382c; margin-top: 1.1rem; }
   .ti-close i { width: 6px; margin-left: -3px; }
@@ -669,6 +669,9 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
     .ti-saybox > p { font-size: 1.0625rem; }
   }
   /* the cannon's speed always has a line to itself on a phone, or the page jumps when the figure gains a digit */
-  @media (max-width: 520px) { [data-try='cannon'] .ti-slide output, [data-try='transit'] .ti-slide output, [data-try='zone'] .ti-slide output, [data-try='doppler'] .ti-slide output, .ti-label b { flex-basis: 100%; } .ti-star { grid-template-columns: minmax(0, 1fr); } .ti-disc { aspect-ratio: auto; height: 9rem; } .ti-disc i { width: auto; height: 6rem; } }
+  /* the longest figures have a line to themselves at every width, and the star's direction on a narrow one, for the same reason */
+  [data-try='doppler'] .ti-slide output, [data-try='zone'] .ti-slide output { flex-basis: 100%; }
+  @media (max-width: 899px) { .ti-label b { flex-basis: 100%; } }
+  @media (max-width: 520px) { [data-try='cannon'] .ti-slide output, [data-try='transit'] .ti-slide output, [data-try='phases'] .ti-slide output { flex-basis: 100%; } .ti-star { grid-template-columns: minmax(0, 1fr); } .ti-disc { aspect-ratio: auto; height: 9rem; } .ti-disc i { width: auto; height: 6rem; } }
   @media print { .tryit { display: none; } }
 </style>

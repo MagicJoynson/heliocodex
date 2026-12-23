@@ -110,12 +110,12 @@ export function habitable({ host, slider, value, presets, press, told }: Parts):
     const who = on ? `${on[0][0].toUpperCase()}${on[0].slice(1)}` : 'A planet here';
     const inside = gets <= z.hot && gets >= z.cold;
     // the zone's inner edge is where, in the study's model, a planet's water escapes to space over time
-    const verdict = inside ? 'inside the zone. With air like ours it could keep seas, though that alone does not make it habitable.'
+    const verdict = inside ? 'inside the zone. With the right sort of air it could keep seas, though that alone does not make it habitable.'
       : gets < z.hot ? 'too little for the zone. Seas would freeze.'
       : gets < 1.5 * z.hot ? 'a little too much. In the model its water would slowly escape to space.'
       : 'far too much for the zone. It could not hold on to seas.';
     told(on?.[0] === 'the Earth' ? 'The Earth, at its own distance, is inside the zone, close to its inner edge. It has seas, and life.'
-      : `${who} gets ${show(gets, 2)} times the light the Earth does from ${s.name}: ${verdict}`);
+      : `${who} gets ${show(gets, 2)} times the light the Earth gets from the Sun: ${verdict}`);
     press((b) => b.dataset.star === id);
   };
   const choose = (next: StarId) => { id = next; slider.value = String(STARS[id].start / STARS[id].view); draw(); };
@@ -148,7 +148,7 @@ export function shift({ host, slider, value, presets, press, told }: Parts): Con
     value.textContent = v === 0 ? '0 km/s' : `${speed.replace(' a second', '/s').replace('km/s', 'km/s')} ${v > 0 ? 'away' : 'towards us'}`;
     const size = Math.abs(by) < 0.1 ? Math.abs(by).toFixed(3) : Math.abs(by).toFixed(Math.abs(by) < 10 ? 2 : 1);
     told(v === 0 ? 'A star standing still: its red hydrogen line is where a laboratory finds it, at 656.28 nm.'
-      : `${v > 0 ? 'Moving away' : 'Coming towards us'} at ${speed}, the red hydrogen line is at ${now.toFixed(2)} nm, ${v > 0 ? 'redder' : 'bluer'} by ${size} nm.${Math.abs(v) > 5000 ? ' Stars in our Galaxy move far more slowly.' : ''}`);
+      : `${v > 0 ? 'Moving away' : 'Coming towards us'} at ${speed}, the red hydrogen line is at ${now.toFixed(2)} nm, ${v > 0 ? 'redder' : 'bluer'} by ${size} nm.${now > 700 ? ' That is past the red end, out of sight. Nearly all stars move far more slowly.' : Math.abs(v) > 5000 ? ' Nearly all stars in our Galaxy move far more slowly.' : ''}`);
     press((b) => Number(b.dataset.v) === v);
   };
   slider.addEventListener('input', () => { exact = null; });
