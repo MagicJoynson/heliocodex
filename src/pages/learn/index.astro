@@ -57,6 +57,7 @@ const routes = PACKS.slice(1).map((p) => ({ p, src: routePic(p) }));
 const n = lessons.length;
 const deeper = lessons.filter((l) => levelsOf(l).includes('the-physics') || levelsOf(l).includes('the-frontier'));
 const START_PIC = { src: '/img/learn/earth-blue-marble-apollo-17.jpg', width: 1100, height: 1100 };
+import Continue from '../../components/Continue.astro';
 ---
 <Reading title="Lessons" path="/learn" description={`${n} lessons on ${subjects.length} subjects, from the ground under your feet to the oldest light, each written at up to four depths.`}>
   <header class="reading-head with-pic" style="--pic: url(/img/learn/orion-nebula-hubble.jpg)">
@@ -64,6 +65,8 @@ const START_PIC = { src: '/img/learn/earth-blue-marble-apollo-17.jpg', width: 11
     <h1>Every lesson, in one place</h1>
     <p class="lead">{n} lessons on {subjects.length} subjects, from the ground under your feet to the oldest light. Each is written at more than one depth, so you can stop at the idea or go on to the numbers and the equations.</p>
   </header>
+
+  <Continue variant="row" />
 
   <section class="depths" aria-labelledby="depth-h">
     <h2 id="depth-h" class="vh">The four depths</h2>

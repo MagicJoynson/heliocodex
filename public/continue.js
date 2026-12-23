@@ -1,0 +1,25 @@
+// Home and Learn offer the next lesson to a reader who has marked one as read. It only reads the list that button keeps
+// (src/lib/keep.ts); it stores nothing and sends nothing. With nothing marked, the block stays hidden.
+(function () {
+  function draw() {
+    var box = document.querySelector('[data-continue]');
+    var data = document.getElementById('continue-data');
+    if (!box || !data) return;
+    var lessons = JSON.parse(data.textContent), read = [];
+    try {
+      var kept = JSON.parse(localStorage.getItem('heliocodex-saved') || '{}');
+      if (Array.isArray(kept.read)) read = kept.read.filter(function (id) { return Object.prototype.hasOwnProperty.call(lessons, id); });
+    } catch (e) { /* storage refused or unreadable: offer nothing */ }
+    var last = read[read.length - 1], next = last && lessons[last][1], seen = [];
+    while (next && read.indexOf(next) !== -1 && seen.indexOf(next) === -1) { seen.push(next); next = lessons[next][1]; }
+    if (!next || !lessons[next] || read.indexOf(next) !== -1) { box.hidden = true; return; }
+    box.querySelector('a').href = '/learn/' + next;
+    box.querySelector('[data-continue-title]').textContent = lessons[next][0];
+    var after = box.querySelector('[data-continue-after]');
+    if (after) after.textContent = lessons[last][0];
+    box.hidden = false;
+  }
+  draw();
+  addEventListener('pageshow', function (e) { if (e.persisted) draw(); });
+  addEventListener('storage', draw);
+})();
