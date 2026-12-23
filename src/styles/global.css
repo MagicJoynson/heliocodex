@@ -235,3 +235,6 @@ a[data-outline]::after { content: ''; display: inline-block; width: 6px; height:
 .byline .by-date { display: block; }
 .byline-date { margin: 0 0 1rem; }
 @media print { .byline a { text-decoration: none; } }
+
+/* a heading names its subject; the page's own line sits just beneath it */
+.h-sub { display: block; margin: 0 0 .35rem; color: var(--ink, #ebe6db); }
