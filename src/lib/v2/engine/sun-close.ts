@@ -19,7 +19,7 @@ export const SUN_FLOOR = 30_000_000;
 export const SUN_NOTE = 'Simulated granules, spots and glow. They churn far faster than on the real Sun';
 export const SUN_NOTE_STILL = 'Simulated granules, spots and glow, not a picture of the Sun today';
 
-/** 0 until the picture of the granules has been worked out, then up to 1 over about half a second. Until then the sky's disc stays */
+/** 0 until the picture of the granules has been worked out (which starts only on the way to the Sun), then up to 1 over about half a second. Until then the sky's disc stays */
 let ready = 0;
 
 /** how much of the glare round the Sun has passed from the sky's disc to the ball, 0 to 1 */
@@ -112,9 +112,11 @@ const PLACED = SPOTS.map(([lat, lon, umbra, whole]) => {
   return { c, e, f, at: new THREE.Vector4(umbra, whole, lat, lon) };
 });
 
-export function createSunClose(sharp: boolean) {
+export function createSunClose(sharp: boolean, ball: THREE.BufferGeometry) {
   const N = sharp ? 1024 : 512, data = new Uint8Array(N * N * 4), work = picture(N, data), map = pictureTexture(data, N, sharp);
-  let drawn = false;
+  // the picture is worked out only for someone on the way to the Sun: a trip there, or coming within 60 of its radii
+  // (inside Mercury's path, ten times further out than the surface first shows)
+  let drawn = false, wanted = false, last = 0;
   ready = 0;
   const near = uniform(0) as any, time = uniform(0) as any;
   const toCentre = uniform(new THREE.Vector3()) as any; // the Sun's middle from the camera, metres
@@ -185,12 +187,13 @@ export function createSunClose(sharp: boolean) {
   col = col.mul(vec3(1, 1, 1).sub(vec3(0.3, 0.46, 0.62).mul(slant)));
   // from far off it is one white glare, as the disc of the sky is; the eye's exposure comes down as you near it
   const mottle = mid.mul(0.16).add(broad.mul(0.14)).add((mx_noise_float(n.mul(70)) as any).mul(0.1)).add(1);
-  col = mix(col, vec3(1.85, 1.5, 0.82).mul(vec3(1, 1, 1).sub(vec3(0.12, 0.46, 0.78).mul(float(1).sub(mu).pow(1.3)))).mul(mottle), far);
+  // a phone holds nothing above 1, so from far off it starts lower there, or the mottling is cut away
+  col = mix(col, vec3(1.85, 1.5, 0.82).mul(sharp ? 1 : 0.58).mul(vec3(1, 1, 1).sub(vec3(0.12, 0.46, 0.78).mul(float(1).sub(mu).pow(1.3)))).mul(mottle), far);
   // phones hold no light above 1: cut off there, red goes first and the gold turns green, so all three come down together
   if (!sharp) col = col.div(col.x.max(1));
   const mat = new THREE.MeshBasicNodeMaterial({ transparent: true });
   mat.colorNode = vec4(col, near);
-  const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 512, 256), mat);
+  const mesh = new THREE.Mesh(ball, mat);
   mesh.scale.setScalar(SUN_RADIUS);
   mesh.frustumCulled = false;
   mesh.renderOrder = -2;
@@ -231,12 +234,19 @@ export function createSunClose(sharp: boolean) {
   return {
     group,
     near,
+    /** a trip to the Sun has started */
+    want() { wanted = true; },
     /** each frame: where the Sun's middle is from the camera, how high you are, and the seconds of churning so far */
     update(rel: [number, number, number], height: number, seconds: number, up: THREE.Vector3) {
+      wanted ||= height < SUN_RADIUS * 60;
       if (!drawn) {
-        for (const stop = performance.now() + 4; !drawn && performance.now() < stop;) drawn = !!work.next().done;
+        // a share of each frame's time, so that a slow machine is ready about as soon as a fast one; a bigger share if
+        // you have come down fast and the surface is nearly in view
+        const now = performance.now(), share = height < SUN_RADIUS * 15 ? 0.6 : 0.25, gap = last ? now - last : 0;
+        for (const stop = now + Math.min(40, Math.max(4, gap * share)); wanted && !drawn && performance.now() < stop;) drawn = !!work.next().done;
         if (drawn) map.needsUpdate = true;
       } else if (ready < 1) ready = Math.min(1, ready + 0.04);
+      last = performance.now();
       const v = sunNear(height);
       near.value = v;
       const l = Math.log(Math.max(height, 1));

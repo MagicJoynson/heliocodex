@@ -154,6 +154,9 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   // ---- the other planets, as plain lit globes until each gets its own ground
   const TEX: Record<string, string> = { mercury: '2k_mercury.webp', venus: '2k_venus_atmosphere.jpg', earth: '2k_earth_day.webp', mars: '2k_mars.webp', jupiter: '2k_jupiter.webp', saturn: '2k_saturn.webp', uranus: '2k_uranus.jpg', neptune: '2k_neptune.jpg' };
   const globeGeo = new THREE.SphereGeometry(1, 96, 48);
+  // the very fine ball for the worlds that are looked at from just above their cloud or surface: the cloudy five, their
+  // hazes and the Sun. One is built and shared, since each takes a noticeable share of start-up on a phone
+  const fineGeo = new THREE.SphereGeometry(1, 512, 256);
   const loader = new THREE.TextureLoader();
   const globes = new Map<string, THREE.Group>();
   // POLES gives Uranus the end of its axis that its moons are measured from; its map and its turning are measured from the
@@ -230,7 +233,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       const tw = id === 'mars' ? 0.02 : AIRY.has(id) ? 0.045 : 0.004;
       // Venus has a deep hazy cloud: in real pictures its day side fades into the night over a wide soft band, and darkens towards
       // the edge
-      const plain = mu0.add(tw).div(1 + tw).max(0), lambert = id === 'venus' ? pow(plain, 0.65).mul(pow(mu, 0.5).mul(0.38).add(0.77)) : plain;
+      const plain = mu0.add(tw).div(1 + tw).max(0), lambert = id === 'venus' ? pow(plain, 0.65).mul(smoothstep(0, 0.3, plain)).mul(pow(mu, 0.5).mul(0.38).add(0.77)) : plain;
       const m0 = mu0.max(0);
       const seeliger = m0.mul(2).div(m0.add(mu).add(0.001)).min(1.15);
       let lit: any = AIRY.has(id) ? lambert : mix(lambert, seeliger.mul(smoothstep(0, 0.02, mu0)), id === 'mars' ? 0.25 : 0.5);
@@ -268,7 +271,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     const Y = poleOf(id), X0 = nodeOf(id);
     const X = X0.sub(Y.clone().multiplyScalar(X0.dot(Y))).normalize();
     holder.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Y, new THREE.Vector3().crossVectors(X, Y)));
-    const g = new THREE.Mesh(isGas(id) ? new THREE.SphereGeometry(1, 512, 256) : globeGeo, sunlit(id, map));
+    const g = new THREE.Mesh(isGas(id) ? fineGeo : globeGeo, sunlit(id, map));
     const sh = SHAPE[id];
     if (sh) g.scale.set(sh[0] * 1000, sh[1] * 1000, sh[2] * 1000);
     else g.scale.setScalar(radius);
@@ -442,10 +445,10 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     // over the paler three it starts at the very brightness the cloud tops have at the edge, so no line shows between them
     // (lit as the cloud top the line of sight skims past, not as the far wall of the shell it lands on)
     const P = (positionWorld as any).sub(L.centre), D = (positionWorld as any).sub(cameraPosition).normalize();
-    const plain = P.sub(D.mul(P.dot(D))).normalize().dot(L.sun).add(0.045).div(1.045).max(0), lambert = id === 'venus' ? pow(plain, 0.65).mul(0.82) : plain;
+    const plain = P.sub(D.mul(P.dot(D))).normalize().dot(L.sun).add(0.045).div(1.045).max(0), lambert = id === 'venus' ? pow(plain, 0.65).mul(smoothstep(0, 0.3, plain)).mul(0.82) : plain;
     const bright = ringless ? pow(t, 3).mul(lambert).mul(0.9) : pow(t, 2.2).mul(day).mul(0.7);
     mat.colorNode = vec4(tone.mul(bright.mul(simNear)), 1);
-    const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 512, 256), mat);
+    const mesh = new THREE.Mesh(fineGeo, mat);
     mesh.scale.setScalar(s); mesh.frustumCulled = false; mesh.visible = false; mesh.renderOrder = 2;
     ball.add(mesh);
     hazes.set(id, mesh);
@@ -594,7 +597,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     : { centre: () => posOf(id), radius: radOf(id), ...(ellipsoidOf(id) ? { ground: (d: V3) => surfaceAlong(id, d, radOf(id)) - radOf(id), flat: true } : {}), hold: mapFloor(id), ...gasFocus(id) };
   const sunFocus: Focus = { centre: () => sunPos, radius: 695_700_000, floor: SUN_FLOOR };
   // the Sun as a ball, for close up; its granules churn on their own clock, which reduced motion stops
-  const sunClose = createSunClose(quality.tier >= 2);
+  const sunClose = createSunClose(quality.tier >= 2, fineGeo);
   local.add(sunClose.group);
   let sunSeconds = 0, sunShown = 0;
   // the held view at the doorway: how far out, in au (the inner system and the giants at 12, the whole family at 30); ?hold= to try others
@@ -929,6 +932,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       if (id && !globes.has(id) && ['dwarf', 'asteroid', 'comet'].includes(system.body(id)?.kind ?? '') && radOf(id)) makeSmallGlobe(id);
     }
     let marsBoosted = false;
+    const gasReady = gasClouds.step();
     for (const [p, g] of globes) {
       const r = sub(posOf(p), cam);
       const d = len(r);
@@ -951,7 +955,9 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
           L.centre.value.set(r[0], r[1], r[2]);
           L.sunTan.value = 695_700_000 / dS;
           if (isGas(p) && L.close) {
-            const v = gasNear(p, len(sub(posOf(p), cam)) - radOf(p));
+            const height = len(sub(posOf(p), cam)) - radOf(p), shows = gasNear(p, height);
+            if (height < GAS[p].radius * 6) gasClouds.want(shows > 0);
+            const v = shows * gasReady;
             const ball = globes.get(p)?.children[0] as THREE.Mesh | undefined;
             if (ball) ball.material = v > 0 ? L.close : L.mat;
             const haze = hazes.get(p);
@@ -1149,6 +1155,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       const gc = ga ? scale(ga.p, PC) : null;
       const P = PLACES[id] ?? (ga && gc ? { centre: () => gc, dist: ga.stand * PC, dir: () => norm(add(norm(scale(gc, -1)), [0, 0.2, 0])) } : undefined) ?? (sp ? { centre: () => sp, dist: 2000 * AU, dir: () => norm(add(norm(scale(sp, -1)), [0, 0.15, 0])) } : undefined);
       const secs = reduced ? 0 : opts?.secs ?? -1;
+      if (id === 'sun') sunClose.want();
+      if (isGas(id)) gasClouds.want();
       if (P) {
         focusId = ''; focusHold = 0;
         focusKey = id; focusName = PLACE_NAMES[id] ?? ga?.label ?? (sp ? (deep.starName(starAim) ?? 'the star') : id);
