@@ -19,7 +19,7 @@ export const SUN_FLOOR = 30_000_000;
 export const SUN_NOTE = 'Simulated granules, spots and glow. They churn far faster than on the real Sun';
 export const SUN_NOTE_STILL = 'Simulated granules, spots and glow, not a picture of the Sun today';
 
-/** 0 until the picture of the granules has been worked out, then up to 1 over about half a second. Until then the sky's disc stays */
+/** 0 until the picture of the granules has been worked out (which starts only on the way to the Sun), then up to 1 over about half a second. Until then the sky's disc stays */
 let ready = 0;
 
 /** how much of the glare round the Sun has passed from the sky's disc to the ball, 0 to 1 */
@@ -114,7 +114,9 @@ const PLACED = SPOTS.map(([lat, lon, umbra, whole]) => {
 
 export function createSunClose(sharp: boolean) {
   const N = sharp ? 1024 : 512, data = new Uint8Array(N * N * 4), work = picture(N, data), map = pictureTexture(data, N, sharp);
-  let drawn = false;
+  // the picture is worked out only for someone on the way to the Sun: a trip there, or coming within 60 of its radii
+  // (inside Mercury's path, ten times further out than the surface first shows)
+  let drawn = false, wanted = false, last = 0;
   ready = 0;
   const near = uniform(0) as any, time = uniform(0) as any;
   const toCentre = uniform(new THREE.Vector3()) as any; // the Sun's middle from the camera, metres
@@ -232,12 +234,19 @@ export function createSunClose(sharp: boolean) {
   return {
     group,
     near,
+    /** a trip to the Sun has started */
+    want() { wanted = true; },
     /** each frame: where the Sun's middle is from the camera, how high you are, and the seconds of churning so far */
     update(rel: [number, number, number], height: number, seconds: number, up: THREE.Vector3) {
+      wanted ||= height < SUN_RADIUS * 60;
       if (!drawn) {
-        for (const stop = performance.now() + 4; !drawn && performance.now() < stop;) drawn = !!work.next().done;
+        // a share of each frame's time, so that a slow machine is ready about as soon as a fast one; a bigger share if
+        // you have come down fast and the surface is nearly in view
+        const now = performance.now(), share = height < SUN_RADIUS * 15 ? 0.6 : 0.25, gap = last ? now - last : 0;
+        for (const stop = now + Math.min(40, Math.max(4, gap * share)); wanted && !drawn && performance.now() < stop;) drawn = !!work.next().done;
         if (drawn) map.needsUpdate = true;
       } else if (ready < 1) ready = Math.min(1, ready + 0.04);
+      last = performance.now();
       const v = sunNear(height);
       near.value = v;
       const l = Math.log(Math.max(height, 1));
