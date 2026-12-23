@@ -318,6 +318,9 @@ export function createPlanet(look: PlanetLook, maxTex: number, wantHi: boolean):
   // below 800 px wide the 2K copies are used: a phone cannot show the extra detail, and the clouds alone fall from 1.5 MB to 0.5 MB
   const small = typeof matchMedia === 'function' && matchMedia('(max-width: 800px)').matches;
   const TEX = small ? 2048 : 4096;
+  // the drawn detail (craters, grain) is laid out from the width of the map, so it is set for the sharpest map that will come,
+  // and nothing on the ground changes place when that map arrives
+  const hasHi = !small && !!look.mapHi && wantHi && maxTex >= 8192;
   const load = (f: string, srgb = true, cb?: (t: THREE.Texture) => void) => {
     const t = loader.load(`/textures/${small ? f.replace(/^4k_/, '2k_') : f}`, cb);
     t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
@@ -350,7 +353,7 @@ export function createPlanet(look: PlanetLook, maxTex: number, wantHi: boolean):
     limbDark: { value: look.limbDark },
     exposure: { value: look.exposure ?? 1 },
     saturation: { value: look.saturation ?? 1 },
-    texRes: { value: TEX },
+    texRes: { value: hasHi ? 8192 : TEX },
     time: { value: 0 },
     kind: { value: kind },
     hasRings: { value: look.rings ? 1 : 0 },
@@ -372,7 +375,7 @@ export function createPlanet(look: PlanetLook, maxTex: number, wantHi: boolean):
 
   let cloudMesh: THREE.Mesh | null = null;
   const cloudUni = {
-    cloudMap: uni.cloudMap, cloudNext: uni.cloudNext, cloudMix: uni.cloudMix, sunDir: { value: sun }, shift: uni.cloudShift, texRes: { value: look.clouds && !small ? 2048 : TEX }, opacity: { value: 1 },
+    cloudMap: uni.cloudMap, cloudNext: uni.cloudNext, cloudMix: uni.cloudMix, sunDir: { value: sun }, shift: uni.cloudShift, texRes: { value: TEX }, opacity: { value: 1 },
   };
   if (look.clouds) {
     cloudMesh = new THREE.Mesh(
@@ -423,18 +426,20 @@ export function createPlanet(look: PlanetLook, maxTex: number, wantHi: boolean):
     });
   };
   const fades: ((now: number) => boolean)[] = [];
-  const fade = (next: { value: THREE.Texture }, mix: { value: number }, now_: { value: THREE.Texture }, t: THREE.Texture, done: () => void) => {
+  const fade = (next: { value: THREE.Texture }, mix: { value: number }, now_: { value: THREE.Texture }, t: THREE.Texture) => {
     next.value = t;
-    const from = performance.now();
+    // the clock starts after the frame that sends the picture to the graphics card, which can be a long one
+    let from = 0, frames = 0;
     fades.push((now) => {
+      if (frames++ < 2) from = now;
       mix.value = Math.min(1, (now - from) / 1500);
       if (mix.value < 1) return false;
-      now_.value = t; mix.value = 0; done();
+      now_.value = t; mix.value = 0;
       return true;
     });
   };
-  if (!small && look.mapHi && wantHi && maxTex >= 8192) upgrade(look.mapHi, true, 8192, (t) => fade(uni.mapNext, uni.mapMix, uni.map, t, () => { uni.texRes.value = 8192; }));
-  if (!small && look.clouds?.startsWith('4k_')) upgrade(look.clouds, false, 4096, (t) => fade(uni.cloudNext, uni.cloudMix, uni.cloudMap, t, () => { cloudUni.texRes.value = 4096; }));
+  if (hasHi) upgrade(look.mapHi!, true, 8192, (t) => fade(uni.mapNext, uni.mapMix, uni.map, t));
+  if (!small && look.clouds?.startsWith('4k_')) upgrade(look.clouds, false, 4096, (t) => fade(uni.cloudNext, uni.cloudMix, uni.cloudMap, t));
   let openingAlt = 0;
   const sharpen = (cam: THREE.Camera, alt: number) => {
     openingAlt ||= alt;
