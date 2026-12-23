@@ -139,7 +139,7 @@ const long = parts.length >= 4 && (entry.body ?? '').split(/\s+/).length >= 900;
   const update = () => {
     pending = 0;
     let now = list[0];
-    for (const item of list) if (item.at.getBoundingClientRect().top < innerHeight * 0.4) now = item;
+    for (const item of list) if (item.at.getBoundingClientRect().top < 140) now = item;
     for (const item of list) if (item === now) item.a.setAttribute('aria-current', 'location'); else item.a.removeAttribute('aria-current');
     const h = document.documentElement, max = h.scrollHeight - innerHeight;
     bar.style.transform = `scaleX(${max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0})`;
