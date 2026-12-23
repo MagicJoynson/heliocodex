@@ -19,6 +19,8 @@ const browser = await chromium.launch();
 let bad = 0, seen = 0;
 for (const width of [390, 1920]) {
   const page = await browser.newPage({ viewport: { width, height: 1000 } });
+  // a test run must never be counted as a visit
+  await page.route(/cloudflareinsights/, (route) => route.abort());
   for (const path of pages) {
     await page.goto(base + path, { waitUntil: 'domcontentloaded' });
     const found = await page.evaluate(async () => {
