@@ -3,12 +3,12 @@
 // the lesson pages use (the first route it belongs to, else the lesson's own "next"). Shown by public/continue.js.
 import { allLessons } from '../lib/v2/margin/content';
 import { packsOf } from '../lib/learn/packs';
-interface Props { variant: 'chip' | 'row' }
+interface Props { variant: 'line' | 'row' }
 const { variant } = Astro.props;
 const lessons = Object.fromEntries((await allLessons()).map((l) => [l.id, [l.data.title, packsOf(l.id)[0]?.after ?? l.data.next[0] ?? null]]));
 ---
 <div class:list={['continue', `continue-${variant}`]} data-continue hidden>
-  <a href="/learn"><span class="continue-k">Continue</span> <span class="continue-t" data-continue-title></span> <span aria-hidden="true">→</span></a>
+  <a href="/learn"><span class="continue-k">{variant === 'line' ? 'Continue:' : 'Continue'}</span> <span class="continue-t" data-continue-title></span> <span aria-hidden="true">→</span></a>
   {variant === 'row' && <p>You last marked <span data-continue-after></span> as read.</p>}
 </div>
 <script is:inline type="application/json" id="continue-data" set:html={JSON.stringify(lessons)}></script>
@@ -16,13 +16,16 @@ const lessons = Object.fromEntries((await allLessons()).map((l) => [l.id, [l.dat
 
 <style>
   .continue[hidden] { display: none; }
+  :global(html.has-continue) .continue[hidden] { display: block; visibility: hidden; }
   .continue a { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .8rem; min-height: 44px; box-sizing: border-box; padding: .6rem 1rem; border: 1px solid rgba(233,196,138,.55); border-radius: 2px; background: rgba(7,8,13,.82); color: #ebe6db; text-decoration: none; font: 400 1.2rem/1.35 'Spectral', 'Spectral Fallback', Georgia, serif; }
   .continue a:hover, .continue a:focus-visible { border-color: #ffb347; color: #ffb347; }
   .continue-k { font: 400 .8125rem/1.4 'IBM Plex Mono', 'Plex Fallback', ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; color: #ffb347; }
-  .continue-chip { position: absolute; z-index: 4; top: 16px; left: 0; right: 0; padding: 0 var(--edge); pointer-events: none; }
-  /* on a phone it takes its own line, so it never covers the picture */
-  @media (max-width: 760px) { .continue-chip { position: static; padding: 12px var(--edge) 0; background: #07080d; } .continue-chip a { display: flex; } }
-  .continue-chip a { pointer-events: auto; }
+  /* on the home page: one quiet line under the two buttons */
+  .continue-line a { min-height: 44px; margin-top: .5rem; padding: .6rem 0 0; border: 0; background: none; font-size: 1.0625rem; color: #cfc9bc; }
+  .continue-line .continue-k { font: inherit; letter-spacing: 0; text-transform: none; color: #a8a296; }
+  .continue-line .continue-t { text-decoration: underline; text-decoration-color: rgba(255,179,71,.6); text-underline-offset: .2em; }
+  /* beside the picture it hangs below the block, so the opening does not move when it appears */
+  @media (min-width: 761px) { .continue-line { position: absolute; top: 100%; left: var(--edge); } }
   .continue-row { margin: 0 0 clamp(20px, 3vw, 36px); }
   .continue-row p { margin: .5rem 0 0; font: 300 .9375rem/1.5 'Spectral', 'Spectral Fallback', Georgia, serif; color: #a8a296; }
   @media print { .continue { display: none; } }

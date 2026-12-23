@@ -6,6 +6,7 @@
  * "Start at home" row below carries the same steps.
  */
 import facts from '../data/facts.json';
+import Continue from './Continue.astro';
 const au = Object.values(facts.planets as unknown as Record<string, { elements: { a_au: number } }>).map((p) => p.elements.a_au);
 const KM_PER_AU = 149597870.7;
 const neptuneOrbit = Math.max(...au) * 2 * KM_PER_AU; // width of Neptune's orbit, km
@@ -57,6 +58,7 @@ const orbitR = Object.entries(facts.planets as unknown as Record<string, { eleme
     <h1 id="zoom-h">{words[0].h}</h1>
     <p class="zoom-lede" id="zs-lede">{words[0].t}</p>
     <p class="zoom-cta"><a class="zoom-enter" id="zs-go" href={`/explore?go=${words[0].go}`}>Explore in 3D</a><a class="zoom-browse" href="/universe">Browse the universe</a></p>
+    <Continue variant="line" />
   </div>
   <div class="zoom-foot">
     <p class="zoom-credit" id="zg-credit">{plates[0].credit}</p>

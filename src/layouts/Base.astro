@@ -27,6 +27,7 @@ const full = title === 'Heliocodex' || `${title} · Heliocodex`.length > 60 ? ti
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script is:inline src="/css-retry.js"></script>
+    <slot name="head" />
     {[spectral300, spectral400, fraunces].map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
     <title>{full}</title>
     <meta name="description" content={description} />

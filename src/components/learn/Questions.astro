@@ -49,7 +49,8 @@ const { questions, id } = Astro.props;
   .endq-done { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; }
   .endq-done:has(button[hidden]) { display: none; }
   .endq-done button { font: 400 .9375rem/1 var(--mono, ui-monospace, monospace); letter-spacing: .1em; text-transform: uppercase; min-height: 48px; padding: 0 1.2rem; border-radius: 2px; border: 1px solid var(--accent, #ffb347); background: none; color: var(--accent, #ffb347); cursor: pointer; }
-  .endq-done button[aria-pressed="true"] { background: var(--accent, #ffb347); color: #07080d; }
+  /* once pressed it steps back, so that the next lesson is the thing to press */
+  .endq-done button[aria-pressed="true"] { border-color: transparent; color: var(--ink-soft, #cfc9bc); padding: 0; text-decoration: underline; text-underline-offset: .25em; }
   .endq-done p { margin: 0; flex: 1 1 14rem; font: 300 .9375rem/1.5 var(--serif, Georgia, serif); color: var(--ink-faint, #a59f92); }
   @media print { .endq-done { display: none; } }
   @media (max-width: 760px) { .endq-done { grid-column: 1; margin-top: .6rem; } .endq { grid-template-columns: minmax(0, 1fr); margin: 1rem 0; padding: 1.2rem 0; } .endq h2 { font-size: 1.45rem; margin-bottom: .4rem; } .endq-why { display: none; } summary { flex-direction: column; gap: .4rem; padding: .8rem 0; } .a { margin-bottom: .8rem; } }
