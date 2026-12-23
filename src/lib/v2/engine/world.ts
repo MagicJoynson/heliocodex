@@ -1209,7 +1209,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
         const face = faceOf(id);
         if (face && len(toS) > 0) {
           const off = Math.acos(Math.max(-1, Math.min(1, vdot(face, toS))));
-          const goal = THREE.MathUtils.clamp(off, THREE.MathUtils.degToRad(28), THREE.MathUtils.degToRad(55));
+          // (Pluto may be turned a little further from the Sun: its heart is pale enough to read in low light, and wide enough to be lost near the edge)
+          const goal = THREE.MathUtils.clamp(off, THREE.MathUtils.degToRad(28), THREE.MathUtils.degToRad(id === 'pluto' ? 70 : 55));
           let w = sub(face, scale(toS, vdot(face, toS)));
           if (len(w) < 1e-3) w = cross(toS, north);
           endDir = norm(add(scale(toS, Math.cos(goal)), scale(norm(w), Math.sin(goal))));
