@@ -3,7 +3,7 @@
 // Everything shown is measured data from src/data/bodies; the chapters to come are headings only.
 import Reading from '../../layouts/Reading.astro';
 import { outlineWorlds, kindName, CHAPTERS, nameOf, why, AU_KM, PLANET_PAGES } from '../../lib/worlds';
-import { dataNote } from '../../lib/data-note';
+import { dataNote, checkNote } from '../../lib/data-note';
 import { body } from '../../data/bodies/index';
 import { fmt } from '../../lib/format';
 import type { Body } from '../../lib/v2/atlas/types';
@@ -113,7 +113,7 @@ const meR = Math.max(1.2, rMe * sk), meCx = parEdge + 50 + meR;
 const moonR = cmp ? cmp * sk : 0, moonCx = meCx + meR + 50 + moonR;
 // the record leads with the whole world; a close view moves into the first chapter
 const go = goFor(b);
-const dataLine = dataNote(b.id);
+const dataLine = [dataNote(b.id), checkNote(b.id)].filter(Boolean).join(' ');
 const crafts = craftTo(`/worlds/${b.id}`);
 const siblings = b.parent ? outlineWorlds.filter((w) => w.parent === b.parent && w.id !== b.id).sort((m, n) => (o.aKm - (m.orbit as { aKm: number }).aKm) ** 2 - (o.aKm - (n.orbit as { aKm: number }).aKm) ** 2).slice(0, 5) : [];
 const related = lessonsAbout(await allLessons(), b.id, b.name.replace(/^The /, ''), 2, await allFacts());

@@ -1,0 +1,767 @@
+{
+ "amalthea": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "shape",
+   "tilt",
+   "size",
+   "mass",
+   "density"
+  ]
+ },
+ "apophis": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size"
+  ]
+ },
+ "ariel": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size",
+   "mass",
+   "density"
+  ]
+ },
+ "arrokoth": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt"
+  ]
+ },
+ "bennu": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size"
+  ]
+ },
+ "borrelly": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size"
+  ]
+ },
+ "callisto": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size",
+   "mass",
+   "density"
+  ]
+ },
+ "ceres": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size",
+   "mass"
+  ]
+ },
+ "charon": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size",
+   "mass"
+  ]
+ },
+ "chiron": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size"
+  ]
+ },
+ "churyumov-gerasimenko": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size"
+  ]
+ },
+ "deimos": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size",
+   "mass",
+   "density"
+  ]
+ },
+ "didymos": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size"
+  ]
+ },
+ "dione": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size",
+   "mass",
+   "density"
+  ]
+ },
+ "enceladus": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size",
+   "mass",
+   "density"
+  ]
+ },
+ "encke": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size"
+  ]
+ },
+ "epimetheus": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "shape",
+   "tilt",
+   "size",
+   "mass",
+   "density"
+  ]
+ },
+ "eris": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt"
+  ]
+ },
+ "eros": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size"
+  ]
+ },
+ "europa": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "shape",
+   "tilt",
+   "size",
+   "mass",
+   "density"
+  ]
+ },
+ "ganymede": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "shape",
+   "tilt",
+   "size",
+   "mass",
+   "density"
+  ]
+ },
+ "gaspra": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size"
+  ]
+ },
+ "gonggong": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt"
+  ]
+ },
+ "hale-bopp": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size"
+  ]
+ },
+ "halley": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size"
+  ]
+ },
+ "hartley-2": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size"
+  ]
+ },
+ "haumea": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt"
+  ]
+ },
+ "hektor": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size"
+  ]
+ },
+ "himalia": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "shape",
+   "size",
+   "mass",
+   "density"
+  ]
+ },
+ "hydra": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size",
+   "mass",
+   "density"
+  ]
+ },
+ "hygiea": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size"
+  ]
+ },
+ "hyperion": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size",
+   "mass",
+   "density"
+  ]
+ },
+ "iapetus": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size",
+   "mass",
+   "density"
+  ]
+ },
+ "ida": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size"
+  ]
+ },
+ "io": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "shape",
+   "tilt",
+   "size",
+   "mass",
+   "density"
+  ]
+ },
+ "itokawa": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size"
+  ]
+ },
+ "janus": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "shape",
+   "tilt",
+   "size",
+   "mass",
+   "density"
+  ]
+ },
+ "juno": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size"
+  ]
+ },
+ "larissa": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size",
+   "mass",
+   "density"
+  ]
+ },
+ "leleakuhonua": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt"
+  ]
+ },
+ "lutetia": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size"
+  ]
+ },
+ "makemake": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt"
+  ]
+ },
+ "mathilde": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size"
+  ]
+ },
+ "mimas": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size",
+   "mass",
+   "density"
+  ]
+ },
+ "miranda": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size",
+   "mass",
+   "density"
+  ]
+ },
+ "moon": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size",
+   "mass",
+   "density"
+  ]
+ },
+ "nereid": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size"
+  ]
+ },
+ "nix": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size",
+   "mass",
+   "density"
+  ]
+ },
+ "oberon": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size",
+   "mass",
+   "density"
+  ]
+ },
+ "orcus": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt"
+  ]
+ },
+ "pallas": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size"
+  ]
+ },
+ "pandora": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "shape",
+   "tilt",
+   "size",
+   "mass",
+   "density"
+  ]
+ },
+ "phobos": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size",
+   "mass",
+   "density"
+  ]
+ },
+ "phoebe": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size",
+   "mass",
+   "density"
+  ]
+ },
+ "pluto": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt"
+  ]
+ },
+ "prometheus": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "shape",
+   "tilt",
+   "size",
+   "mass",
+   "density"
+  ]
+ },
+ "proteus": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size",
+   "mass",
+   "density"
+  ]
+ },
+ "psyche": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size"
+  ]
+ },
+ "puck": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "tilt"
+  ]
+ },
+ "quaoar": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt"
+  ]
+ },
+ "rhea": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size",
+   "mass",
+   "density"
+  ]
+ },
+ "ryugu": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size"
+  ]
+ },
+ "sedna": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt"
+  ]
+ },
+ "tempel-1": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size"
+  ]
+ },
+ "tethys": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size",
+   "mass",
+   "density"
+  ]
+ },
+ "thebe": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "shape",
+   "tilt",
+   "size",
+   "mass",
+   "density"
+  ]
+ },
+ "titan": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size",
+   "mass",
+   "density"
+  ]
+ },
+ "titania": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size",
+   "mass",
+   "density"
+  ]
+ },
+ "triton": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size",
+   "mass",
+   "density"
+  ]
+ },
+ "umbriel": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size",
+   "mass",
+   "density"
+  ]
+ },
+ "vesta": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size"
+  ]
+ },
+ "wild-2": {
+  "on": "24 December 2026",
+  "what": [
+   "distance",
+   "period",
+   "shape",
+   "tilt",
+   "size"
+  ]
+ }
+}

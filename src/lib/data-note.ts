@@ -3,6 +3,7 @@
 import moonFile from '../data/bodies/moons.json';
 import dwarfFile from '../data/bodies/dwarfs.json';
 import smallFile from '../data/bodies/small.json';
+import checks from '../data/world-checks.json';
 
 type Row = { id: string; parent?: string; meanRadiusKm?: number; radiusSource?: unknown; orbitSource?: { label: string } };
 const moonDate = moonFile._sources.fetched;
@@ -23,4 +24,15 @@ export function dataNote(id: string): string {
   const radius = row.radiusSource as { label: string } | undefined;
   const sized = row.meanRadiusKm && (!radius || radius.label.startsWith('NASA/JPL'));
   return `${sized ? 'Orbit and size' : 'Orbit'} data from NASA/JPL, downloaded ${longDate(fetched)}.`;
+}
+
+const WORDS: Record<string, string> = { distance: 'distance', period: 'time to go round', shape: 'shape of the path', tilt: 'tilt of the path', size: 'size', mass: 'mass', density: 'density', 'found year': 'year of discovery' };
+
+/** Which of this world's figures were compared with NASA/JPL and matched, and when; '' where none were. */
+export function checkNote(id: string): string {
+  const c = (checks as Record<string, { on: string; what: string[] }>)[id];
+  if (!c) return '';
+  const words = c.what.map((w) => WORDS[w]);
+  const list = words.length > 1 ? `${words.slice(0, -1).join(', ')} and ${words[words.length - 1]}` : words[0];
+  return `${list.charAt(0).toUpperCase()}${list.slice(1)} matched against NASA/JPL on ${c.on}.`;
 }
