@@ -125,7 +125,7 @@ export function createRide(o: { sharp: boolean; still: boolean }): Ride {
     const turn = Math.atan2(q.z, q.x), s = Math.tanh(turn / 1.25), mid = 1 - s * s;
     // the star sweeps across above, as the planet slides the other way beneath it
     const sAz = narrow ? 9 * s : 25 * s, sEl = narrow ? 8 + 4 * mid : 1 + 9.5 * mid;
-    const pAz = narrow ? -6 * s : -17 * s, pEl = narrow ? -13 : -10 - 1.5 * mid;
+    const pAz = narrow ? -6 * s : -17 * s, pEl = narrow ? -9.5 : -10 - 1.5 * mid;
     star.position.copy(way(sAz, sEl)).multiplyScalar((q.r * KM_AU) / PLANET_KM);
     world.position.copy(way(pAz, pEl)).multiplyScalar(1 / Math.sin((narrow ? 8 : 8.6) * D2R));
     spark.scale.setScalar(((q.r * KM_AU) / PLANET_KM) * 0.035);

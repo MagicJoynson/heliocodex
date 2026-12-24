@@ -6,12 +6,12 @@
   "note": "The orbit, the planet’s width and the star are measured. The planet’s look is our drawing",
   "raDeg": 140.6565,
   "decDeg": 50.6038,
-  "distancePc": 58.4,
-  "distanceSource": "exoplanet.eu, CC BY 4.0",
+  "distancePc": 66.03,
+  "distanceSource": "Gaia, as given by Buelens et al. 2026",
   "source": "Pearson et al. 2022 and Rosenthal et al. 2021, as gathered by Sikora et al. 2024",
   "sourceUrl": "https://arxiv.org/abs/2407.12456",
   "star": { "radiusSun": 1.066, "tempK": 5565 },
   "planets": [
-    { "letter": "b", "periodDays": 111.436765, "transitBjd": 2458888.07466, "periBjd": 2459885.273, "e": 0.93183, "omegaDeg": -58.887, "aAu": 0.4603, "radiusEarth": 11.57, "lightEarth": 0.155, "kind": "gas", "say": "A giant that falls past its star every 111 days: its look is our drawing. Its orbit and width are measured", "look": "A giant ball of gas about as wide as Jupiter", "line": "111 days a year, on the most stretched of orbits: from 130 million km out to 4.5 million km in." }
+    { "letter": "b", "periodDays": 111.436765, "transitBjd": 2458888.07466, "periBjd": 2459885.273, "e": 0.93183, "omegaDeg": -58.887, "aAu": 0.4603, "radiusEarth": 11.57, "lightEarth": 0.155, "kind": "gas", "say": "A giant that falls past its star every 111 days: its look is our drawing. Its orbit and width are measured", "look": "A giant ball of gas about as wide as Jupiter", "line": "111 days a year, on the most stretched of orbits: from 133 million km out to under 5 million km in." }
   ]
 }

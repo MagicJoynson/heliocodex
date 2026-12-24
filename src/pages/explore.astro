@@ -972,7 +972,7 @@ import { groups } from '../lib/nav';
         (document.querySelector('.ride-about') as HTMLDetailsElement).open = false;
         const tick = () => {
           const ride = world?.ride;
-          if (!ride) { body.classList.remove('riding'); $('ride').hidden = true; return; }
+          if (!ride) { body.classList.remove('riding'); $('ride').hidden = true; $('sys-sun').focus({ preventScroll: true }); return; }
           const s = ride.state(narrow.matches);
           rideText($('ride-when'), s.when);
           s.rows.forEach(([label, value], i) => { const row = $(`ride-row${i}`); row.hidden = !value; rideText(row.firstElementChild as HTMLElement, label); rideText(row.lastElementChild as HTMLElement, value); });
@@ -995,13 +995,13 @@ import { groups } from '../lib/nav';
         tick();
         $('ride-pause').focus({ preventScroll: true });
       }
-      const leaveRide = () => { world?.stopRide(); $('sys-sun').focus({ preventScroll: true }); };
+      const leaveRide = () => world?.stopRide();
       $('ride-pause').addEventListener('click', () => { const r = world?.ride; if (r) r.paused = !r.paused; });
       document.querySelectorAll<HTMLElement>('[data-rate]').forEach((b) => b.addEventListener('click', () => { const r = world?.ride; if (r) r.rate = Number(b.dataset.rate); }));
       $('ride-rate').addEventListener('click', () => { const r = world?.ride; if (r) r.rate = r.rate === 0.25 ? 0.5 : r.rate === 0.5 ? 5 : 0.25; });
       $('ride-leave').addEventListener('click', leaveRide);
       // while riding, keys and wheel do not steer the map underneath
-      addEventListener('keydown', (e) => { if (!world?.ride) return; if (e.key === 'Escape') leaveRide(); if (e.key !== 'Tab' && e.key !== 'Enter' && !(e.key === ' ' && (e.target as HTMLElement).closest?.('button, summary'))) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+      addEventListener('keydown', (e) => { if (!world?.ride || e.ctrlKey || e.metaKey || e.altKey || /^F\d/.test(e.key) || (e.target as HTMLElement).closest?.('header, input, .menu')) return; if (e.key === 'Escape') leaveRide(); if (e.key !== 'Tab' && e.key !== 'Enter' && !(e.key === ' ' && (e.target as HTMLElement).closest?.('button, summary'))) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
       $('ride').addEventListener('wheel', (e) => e.stopPropagation());
       $('sys-uv').addEventListener('click', () => { if (world) { world.ultraviolet = !world.ultraviolet; $('sys-uv').setAttribute('aria-pressed', String(world.ultraviolet)); } });
       $('sys-compare').addEventListener('click', () => {
@@ -1800,6 +1800,7 @@ import { groups } from '../lib/nav';
         .ride-about { left: 6px; top: 6px; max-width: calc(100% - 12px); }
         .ride-read { left: 8px; bottom: calc(var(--bot) + 76px); line-height: 1.45; }
         .ride-read .ride-when { font-size: 1.3rem; }
+        .ride:not(.flight) .ride-read { bottom: calc(var(--bot) + 104px); } /* clear of the line that says time has slowed */
         .ride-ctl { left: 8px; right: 8px; bottom: calc(var(--bot) + 14px); align-items: flex-start; }
         .ride-ctl > div { justify-content: flex-start; }
       }

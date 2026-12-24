@@ -97,7 +97,7 @@ export function createCrossing(o: { sharp: boolean; still: boolean }): Ride {
   // the flight is framed for the shape of the screen: worked out again only when that changes
   const framing = (narrow: boolean, aspect: number) => {
     const half = narrow ? 2.92 : 1.495, mid2 = new THREE.Vector3(narrow ? 0 : 0.6, narrow ? -1.34 : -0.56, FAR);
-    const fov0 = narrow ? 88 : 60, d0 = narrow ? 5.6 : 6, phase = (narrow ? 112 : 97) * D2R;
+    const fov0 = narrow ? 88 : 60, d0 = narrow ? 5.6 : 6, phase = (narrow ? 124 : 97) * D2R;
     const P0 = planetAt(-7), toStar = P0.clone().negate().normalize();
     const side = new THREE.Vector3(-1, 0.1, 0).addScaledVector(toStar, -new THREE.Vector3(-1, 0.1, 0).dot(toStar)).normalize();
     const C0 = P0.clone().addScaledVector(toStar.clone().multiplyScalar(Math.cos(phase)).addScaledVector(side, Math.sin(phase)), d0);

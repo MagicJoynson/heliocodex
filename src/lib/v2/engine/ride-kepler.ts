@@ -197,7 +197,7 @@ export function createTwoSuns(o: { sharp: boolean; still: boolean }): Ride {
 
   return {
     title: 'Kepler-16 b',
-    about: 'A giant about Saturn’s weight with two suns. The clouds and the moon are imagined: no moon is known, and this one is here to cast the two shadows. The suns and orbits are measured. The red sun’s light is drawn far stronger than life so that its shadow shows. When the small sun crosses the orange one you watch through dark glass; that takes about 7 hours, worked out from their sizes and orbits, and comes round about every 50 days.',
+    about: 'A giant about Saturn’s weight with two suns. The clouds and the moon are imagined: no moon is known, and this one is here to cast the two shadows. The suns and orbits are measured. The red sun’s light is drawn far stronger than life so that its shadow shows. When the small sun crosses the orange one you watch through dark glass; that takes about 6 hours, worked out from their sizes and orbits, and comes round about every 50 days.',
     mapLabel: '',
     state(small: boolean): RideState {
       const { day, z } = stage(), at = bearing(day), apart = Math.abs(at.b - at.a) / D2R, hours = Math.round(Math.abs(day) * 24), days = Math.round(Math.abs(day));
