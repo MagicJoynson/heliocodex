@@ -116,7 +116,7 @@ export const BATCH_2: Exoplanet[] = [
     summary: 'Kepler-1649 c is a planet almost the size of the Earth in the warm zone of a small red star, first thrown out as a false alarm.',
     lead: 'An Earth sized world that was nearly lost as a false alarm.',
     checked: { what: 'Distance, size, year, starlight and temperature', on: ON },
-    picture: drawing('kepler-1649-c', 'A drawn tan cratered globe with yellow streaks.'),
+    picture: drawing('kepler-1649-c', 'A drawn tan cratered globe with faint yellow patches.'),
     beside: { what: 'Earth', lo: 1.06, hi: 1.06 },
     cells: [
       distance('300', 'From the measured distance of its star, 92.5 parsecs.'),
@@ -145,7 +145,7 @@ export const BATCH_2: Exoplanet[] = [
     summary: 'Kepler-22 b was the first planet with a measured size found in the warm zone of a star other than the Sun.',
     lead: 'The first planet of known size found in another star’s warm zone.',
     checked: { what: 'Size, mass limit, year and temperature', on: ON }, catalogue: from('Distance'),
-    picture: { ...drawing('kepler-22-b', 'A drawn blue globe with white swirls of cloud.'), caption: '<b data-k="model">Our drawing.</b> Nobody has seen this planet. The ocean and clouds are only one possibility: it may have no surface at all. Credit: Heliocodex.' },
+    picture: { ...drawing('kepler-22-b', 'A drawn pale globe wrapped in grey blue haze and cloud.'), caption: '<b data-k="model">Our drawing.</b> Nobody has seen this planet. The haze and cloud are only one possibility: it may have no surface at all. Credit: Heliocodex.' },
     beside: { what: 'Earth', lo: 2.1, hi: 2.1 },
     cells: [
       distance('635'),
@@ -158,7 +158,7 @@ export const BATCH_2: Exoplanet[] = [
     sections: [
       { title: 'Why it stands out', paras: [
         'Announced in 2011, it showed that planets with measured sizes could be found where water might be liquid round a star like ours.',
-        'At about twice the Earth’s width it may be a water world or a small gas world. The blue ocean in our drawing is only one possibility.',
+        'At about twice the Earth’s width it may be a water world or a small gas world. Which of the two is not known.',
       ] },
       { title: 'If you hovered beside it', paras: [
         'Its sun would look a little wider than ours does from the Earth, and much the same colour.',
