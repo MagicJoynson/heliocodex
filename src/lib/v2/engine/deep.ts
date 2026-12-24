@@ -995,7 +995,8 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     if (performance.now() - avoidAt > 400) {
       avoidAt = performance.now();
       { const c = getComputedStyle(labels); notchL = parseFloat(c.paddingLeft) || 0; notchR = parseFloat(c.paddingRight) || 0; }
-      avoid = ['.gen', '.where', '.readout', '.gear-pill', '.back-chip', '.centre', '.eta', '.scale', '#margin-tab', '.crumbs ol', '#hint', '#pad', '.coach:not([hidden])', '.tour:not([hidden])', '.controls', '.clock', '.minimap.on', '.star-note', '.star-cmp', '.sys-compare'].map((q) => document.querySelector(q)).filter((e): e is Element => !!e)
+      // (on a phone in the clear view the controls have faded, and the names may have their room)
+      avoid = (document.body.classList.contains('clear') ? ['.place-look', '.centre', '#pad', '.star-note', '.aim', '.clear-show'] : ['.gen', '.where', '.readout', '.gear-pill', '.back-chip', '.centre', '.eta', '.scale', '#margin-tab', '.crumbs ol', '#hint', '#pad', '.coach:not([hidden])', '.tour:not([hidden])', '.controls', '.clock', '.minimap.on', '.star-note', '.star-cmp', '.sys-compare', '.place-btn', '.place-panel', '.aim', '.coach']).map((q) => document.querySelector(q)).filter((e): e is Element => !!e)
         // the ring in the middle counts only when it is drawn, and the passing hint for as long as any of it shows, fading in or out
         .filter((e) => !e.classList.contains('centre') || parseFloat(getComputedStyle(e).opacity) > 0.01)
         .filter((e) => e.id !== 'hint' || (e.classList.contains('show') && !e.classList.contains('no-room')) || parseFloat(getComputedStyle(e).opacity) > 0.01)
