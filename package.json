@@ -21,6 +21,7 @@
     "check:charts": "node scripts/check-charts.mjs",
     "check:shapes": "node scripts/check-picture-shapes.mjs",
     "check:lesson-ld": "node scripts/check-lesson-ld.mjs && node scripts/check-flight.mjs",
+    "check:star-counts": "node scripts/check-star-counts.mjs",
     "check:dates": "node scripts/build-lesson-dates.mjs --check",
     "check:atlas-labels": "node scripts/check-atlas-labels.mjs",
     "check:tryit": "node scripts/check-tryit.mjs",

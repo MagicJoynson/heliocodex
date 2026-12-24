@@ -11,6 +11,7 @@ sources:
   - { label: "Brands and others, The R136 star cluster dissected with HST/STIS III (2022): initial mass of R136a1 at least 250 Suns", url: "https://arxiv.org/abs/2202.11080" }
   - { label: "Raghavan and others, A Survey of Stellar Families: Multiplicity of Solar-Type Stars (2010): 44% have companions", url: "https://arxiv.org/abs/1007.0414" }
   - { label: "OpenStax, Astronomy 2e, The H-R diagram (Ross 614B: a twelfth of the Sun's mass, a tenth of its diameter)", url: "https://openstax.org/books/astronomy-2e/pages/18-4-the-h-r-diagram" }
+  - { label: "HYG star database v4.4, David Nash (8,715 stars to magnitude 6.5 in the file this site draws)", url: "https://codeberg.org/astronexus/hyg" }
   - { label: "Harvard Smithsonian, Yale Bright Star Catalog (9,110 stars)", url: "http://tdc-www.harvard.edu/catalogs/bsc5.html" }
   - { label: "NASA HEASARC, Bright Star Catalogue (stars brighter than magnitude 6.5)", url: "https://heasarc.gsfc.nasa.gov/W3Browse/star-catalog/bsc5p.html" }
 questions:
@@ -52,6 +53,6 @@ The Sun is somewhere in the middle, and brighter than most of its neighbours.
 
 **Pairs and families.** Many stars come in pairs or small families, circling one another. About four in ten stars like the Sun have at least one partner. So the Sun, on its own, is no oddity.
 
-**How many there are.** On a dark night you can see a few thousand stars with the naked eye, and there are about 9,000 over the whole sky, north and south together. A telescope shows a vast number more. Our own galaxy, the Milky Way, holds a few hundred billion, and the European Space Agency's Gaia spacecraft has made measurements of about two billion stars and other objects.
+**How many there are.** On a dark night you can see a few thousand stars with the naked eye, and there are about 8,700 over the whole sky, north and south together. A telescope shows a vast number more. Our own galaxy, the Milky Way, holds a few hundred billion, and the European Space Agency's Gaia spacecraft has made measurements of about two billion stars and other objects.
 
 **Where the elements came from.** The first stars were made almost entirely of hydrogen and helium. Most of the other elements in your body, such as the carbon, oxygen and iron, were made inside stars and spread out when they died.
