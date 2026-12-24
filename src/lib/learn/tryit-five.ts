@@ -168,6 +168,10 @@ export function balance({ host, slider, value, presets, press, told }: Parts): C
     const k = W / 2 / wide;
     return { k, x: (dx: number) => W / 2 + (dx - shift) * k, y: (dy: number) => H / 2 - dy * k };
   };
+  const gone = (p: { x: number; y: number }) => {
+    const W = canvas.clientWidth, H = canvas.clientHeight, at = frame(W, H);
+    return W > 0 && (at.x(p.x) < 0 || at.x(p.x) > W || at.y(p.y) < 0 || at.y(p.y) > H);
+  };
   const paint = () => {
     const { g, W, H } = fit(canvas);
     if (!W) return;
@@ -210,15 +214,17 @@ export function balance({ host, slider, value, presets, press, told }: Parts): C
     g.strokeStyle = '#c9c3b6'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(8, H - 10); g.lineTo(8 + bar, H - 10); g.stroke();
     g.fillStyle = '#c9c3b6'; g.textAlign = 'left'; g.fillText(long < 1e6 ? '200,000 km' : `${long / 1e6} million km`, 14 + bar, H - 11);
     // all five points, seen from far off: not to scale
-    const R = 34, cx = W - R - 24, cy = R + 20;
-    g.fillStyle = 'rgba(5,6,11,.85)'; g.fillRect(cx - R - 20, cy - R - 18, 2 * R + 40, 2 * R + 36);
+    const R = 28, cx = W - R - 34, cy = R + 24;
+    g.fillStyle = 'rgba(5,6,11,.85)'; g.fillRect(cx - R - 30, cy - R - 24, 2 * R + 62, 2 * R + 46);
     g.strokeStyle = 'rgba(236,231,220,.3)'; g.lineWidth = 1; g.beginPath(); g.arc(cx, cy, R, 0, 2 * Math.PI); g.stroke();
     g.fillStyle = '#ffc46b'; dot(g, cx, cy, 4.5); g.fillStyle = '#5b95e6'; dot(g, cx + R, cy, 3.5);
     g.textAlign = 'center';
-    for (const [n, a, r] of [['1', 0, R - 11], ['2', 0, R + 11], ['3', Math.PI, R], ['4', Math.PI / 3, R], ['5', -Math.PI / 3, R]] as const) {
+    // each point, and where its name goes: off the line
+    for (const [n, a, r, dx, dy] of [['1', 0, R - 9, -6, -13], ['2', 0, R + 9, 6, -13], ['3', Math.PI, R, -16, 0], ['4', Math.PI / 3, R, 12, -10], ['5', -Math.PI / 3, R, 12, 10]] as const) {
+      const px = cx + r * Math.cos(a), py = cy - r * Math.sin(a);
       g.fillStyle = n === spot ? '#ffb347' : '#8d93a6';
-      g.fillText(`L${n}`, cx + r * Math.cos(a), cy - r * Math.sin(a) + (n === '1' || n === '2' ? -10 : 0));
-      dot(g, cx + r * Math.cos(a), cy - r * Math.sin(a), n === spot ? 3 : 2);
+      dot(g, px, py, n === spot ? 3 : 2);
+      g.fillText(`L${n}`, px + dx, py + dy);
     }
   };
   addEventListener('resize', paint);
@@ -232,8 +238,9 @@ export function balance({ host, slider, value, presets, press, told }: Parts): C
     keep.setAttribute('aria-pressed', String(nudging)); wider.setAttribute('aria-pressed', String(start > 1000));
     told(spot === '4' ? 'Here it takes centuries. It drifts off along the Earth’s path, slows, turns and comes back. The turning holds it in.'
       : nudging ? 'A small push every three weeks, and it stays. Webb does this, on a wide loop round its point.'
-      : far > start * 8 ? 'It is going. This point is like a pencil on its tip: the further off you are, the harder you are pushed away.'
-      : `It starts ${start.toLocaleString('en-GB')} km off the point. Let time pass.`);
+      : !day ? `It starts ${start.toLocaleString('en-GB')} km off the point. Let time pass.`
+      : gone(at) ? 'It has left the picture, and only its trail shows. The further off it got, the harder it was pushed away.'
+      : 'It is drifting off. This point is like a pencil on its tip: the further off you are, the harder you are pushed away.');
     press((b) => b.dataset.v === spot);
     paint();
   };
@@ -345,8 +352,9 @@ export function impact({ host, slider, value, presets, press, told }: Parts): Co
   whenSeen(canvas, paint);
   const draw = () => {
     const D = metres(), km = craterKm(D), mt = impactMt(D);
+    const published = exact === 20 ? 'about 440 thousand tonnes of TNT' : exact === 40 ? 'at least 2.5 million tonnes of TNT' : exact === 10000 ? 'about 100 trillion tonnes of TNT' : '';
     made.textContent = km ? `a crater about ${words(km)} km wide` : 'a burst in the air, no crater';
-    force.textContent = mt < 1 ? `${words(mt * 1000)} thousand tonnes of TNT` : `${big(mt * 1e6)} tonnes of TNT`;
+    force.textContent = published || (mt < 1 ? `${words(mt * 1000)} thousand tonnes of TNT` : `${big(mt * 1e6)} tonnes of TNT`);
     often.textContent = `once in ${big(Number(impactEveryYears(D).toPrecision(1)))} years`;
     value.textContent = D >= 1000 ? `${words(D / 1000)} km` : `${words(D)} m`;
     told(exact === 20 ? 'Chelyabinsk, 2013: about 20 m across. It burst high up with the force of about 440,000 tonnes of TNT and broke windows far around.'

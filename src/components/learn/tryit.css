@@ -1412,10 +1412,8 @@ html[data-motion="reduce"] [data-try][data-try] .ti-blast, html[data-motion="red
 [data-try][data-try] .ti-spectrum svg g path { stroke-width: 3; }
 [data-try][data-try] .ti-ground { fill: #2a251f; }
 [data-try][data-try] .ti-impact > .ti-pulls-you b { font-size: 1.15rem; line-height: 1.35; white-space: normal; }
-[data-try][data-try] .ti-balance button[data-nudge][aria-pressed='false'] { background: none; border: 1px solid var(--accent); color: var(--accent); }
 [data-try][data-try] .ti-balance canvas { aspect-ratio: 1 / .9; }
 [data-try][data-try] .ti-balance .ti-btns { flex-wrap: wrap; }
-[data-try][data-try] .ti-balance button[data-far-start][aria-pressed='false'] { background: none; border: 1px solid var(--accent); color: var(--accent); }
 [data-try][data-try] .ti-spectrum figure { margin: 0 auto .4rem; max-width: 18rem; }
 [data-try][data-try] .ti-spectrum figure[hidden], [data-try][data-try] .ti-spectrum p[data-shot][hidden] { display: none; }
 [data-try][data-try] .ti-spectrum figure img { display: block; width: 100%; height: auto; aspect-ratio: 1; background: #000; }
@@ -1425,3 +1423,5 @@ html[data-motion="reduce"] [data-try][data-try] .ti-blast, html[data-motion="red
 [data-try][data-try] .ti-moons .ti-thrice p::before { content: ''; display: inline-block; width: .7em; height: .7em; margin-right: .4em; border-radius: 50%; background: #e3cf63; }
 [data-try][data-try] .ti-moons .ti-thrice p:nth-child(2)::before { background: #e6ddcb; }
 [data-try][data-try] .ti-moons .ti-thrice p:nth-child(3)::before { background: #9d9284; }
+[data-try][data-try] button[data-hear]:not([data-on]), [data-try][data-try] button[data-nudge][aria-pressed='false'], [data-try][data-try] button[data-far-start][aria-pressed='false'] { background: none; border: 1px solid var(--accent); color: var(--accent); }
+[data-try][data-try] button[data-hear][data-on] { background: var(--accent); border: 1px solid var(--accent); color: #14100a; }

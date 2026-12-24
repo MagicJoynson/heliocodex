@@ -23,7 +23,7 @@ export function hear(button: HTMLButtonElement, samples: (rate: number) => Float
       gain.gain.cancelScheduledValues(now); gain.gain.setValueAtTime(gain.gain.value, now); gain.gain.linearRampToValueAtTime(0, now + FADE);
       source.stop(now + FADE); source = null;
     }
-    button.textContent = label; button.setAttribute('aria-pressed', 'false');
+    button.textContent = label; button.removeAttribute('data-on');
   };
   const start = () => {
     ctx ??= new AudioContext();
@@ -34,7 +34,7 @@ export function hear(button: HTMLButtonElement, samples: (rate: number) => Float
     gain = ctx.createGain(); gain.gain.setValueAtTime(0, ctx.currentTime); gain.gain.linearRampToValueAtTime(1, ctx.currentTime + FADE);
     source.connect(gain).connect(ctx.destination);
     source.onended = stop; source.start();
-    button.textContent = 'Stop'; button.setAttribute('aria-pressed', 'true');
+    button.textContent = 'Stop'; button.setAttribute('data-on', '');
   };
   button.addEventListener('click', () => (source ? stop() : start()));
   addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
