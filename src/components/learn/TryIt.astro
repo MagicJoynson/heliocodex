@@ -6,7 +6,7 @@ import { SIX, CIRCLE, EARTH_R, CANNON_UP, R0, HYDROGEN } from '../../lib/learn/t
 import CSS from './tryit.css?inline';
 import { NEPTUNES_TO_STAR, IN_SUNS, EARTH_KM, PER_KM, dwarfKm } from '../../lib/learn/tryit';
 
-interface Props { kind: 'tilt' | 'cannon' | 'startemp' | 'phases' | 'kepler' | 'transit' | 'zone' | 'doppler' | 'lens' | 'tides' | 'model' | 'hole' | 'dwarf' }
+interface Props { kind: 'tilt' | 'cannon' | 'startemp' | 'phases' | 'kepler' | 'transit' | 'zone' | 'doppler' | 'lens' | 'tides' | 'model' | 'hole' | 'dwarf' | 'expand' | 'rings' | 'ship' | 'fuel' }
 const { kind } = Astro.props;
 const head = {
   tilt: ['Tilt the Earth', 'Lean the Earth more or less, choose a place, and see what happens to the length of its days.'],
@@ -19,6 +19,10 @@ const head = {
   lens: ['Bend the light', 'Slide a far galaxy along behind a nearer one, and watch what the nearer one’s gravity makes of it.'],
   tides: ['Move the Moon nearer', 'Bring the Moon closer or take it further away, and watch the two bulges of the sea. It shows the Moon’s part only: the Sun raises tides too.'],
   model: ['Choose your Sun', 'Shrink the Sun to something you can picture, with everything else shrunk to match, and see how far away it all lands.'],
+  fuel: ['Fuel a rocket', 'Choose where to go, what to burn and how to build it, and see how much of the rocket is left for the cargo.'],
+  ship: ['Fly a ship', 'Pick somewhere to go and how fast. Watch the calendar at home and the one aboard.'],
+  rings: ['Move a moon in', 'Bring a loose, icy moon closer to Saturn and see how long it lasts.'],
+  expand: ['Stretch space', 'Make the gaps between the galaxies grow. Then move to another galaxy and look again.'],
   dwarf: ['Add mass to a white dwarf', 'It is what is left of a star like the Sun. Give it more mass and watch what happens to its size.'],
   hole: ['Pick your black hole', 'Fall in feet first. Change the black hole’s mass and see whether you reach its edge in one piece.'],
   startemp: ['Heat a star', 'Keep a star the size of the Sun and change only how hot its surface is.'],
@@ -40,12 +44,25 @@ const longest = {
   lens: ['Well to one side: one copy sits near where the galaxy really is, and a very faint one hides close to the middle. Altogether 1.2 times as much light reaches you as with nothing in the way.', 'A little off: you see two copies, a brighter one on the same side as the galaxy behind, and a fainter one opposite. Altogether 2.7 times as much light reaches you as with nothing in the way.'],
   tides: 'At 1.30 times today’s distance the Moon’s stretching of the Earth is 46% of what it is now, less than the Sun’s. The Sun would now raise the bigger tide.',
   model: 'With the Sun as a ball as tall as a front door, the Earth is a bead 18\u00a0mm wide, 215\u00a0m away, and Neptune is 6.46\u00a0km off. The nearest star is 57,700\u00a0km away, further than any two places on Earth are apart.',
+  fuel: 'In one piece, 90% of it is fuel and oxygen, and the empty tanks go all the way. One piece burns one fuel: this one burns kerosene.',
+  ship: 'Seen from home, your clock runs 1.022 times slower. Nothing here goes faster than light.',
+  rings: ['Inside the Roche limit. Saturn’s stretching beats the moon’s own gravity, and its pieces spread into a ring.',
+    'Start again with a whole moon. Saturn is stretching it into an egg, nearly at the limit.'],
+  expand: 'From here it looks just the same. There is no centre. Every galaxy is still leaving, and B has still moved twice as much as A.',
   dwarf: 'Too heavy: no white dwarf can hold this up. Feed one towards this weight and it is thought to blow itself apart as a supernova.',
   hole: ['You crossed the edge in one piece, with no more than a tug. Nothing that crosses it can get back out, not even light. The trouble comes later, inside.',
     'Torn apart. You broke up 1,800\u00a0km from the centre, before you reached the edge: the pull of this black hole changes that sharply.',
     'Still in one piece, but you will break up 12,000\u00a0km from the centre, outside an edge that is only 10,000\u00a0km across.'],
   startemp: 'At 12,100 K the star looks blue-white, and at the Sun’s size it would give out 0.058 times the Sun’s light.',
 }[kind];
+// galaxies for the stretching control. Four places to stand, then 150 and 300 million light years from each
+// (45 and 90 units), then a nudged grid that keeps clear of them and their names
+const HOMES = [[180, 130], [88, 176], [252, 74], [124, 58]];
+const special = [[0, 0], [-37.5, -24.9], [89.1, 12.6]].flatMap(([dx, dy]) => HOMES.map(([x, y]) => [+(x + dx).toFixed(1), +(y + dy).toFixed(1)]));
+const field = [...special, ...Array.from({ length: 15 * 12 }, (_, i) => {
+  const c = i % 15, r = Math.floor(i / 15), nudge = (k: number) => ((Math.sin((i + 1) * k) * 43758.5) % 1) * 15;
+  return [+(c * 40 - 100 + nudge(12.9)).toFixed(1), +(r * 36 - 86 + nudge(78.2)).toFixed(1)];
+}).filter(([x, y]) => special.every(([u, v]) => Math.hypot(x - u, y - v) > 33))];
 const months = 'JFMAMJJASOND'.split('');
 // the star chart: temperature left to right, hottest on the left as astronomers draw it; light up the side, in Suns
 const K_LO = Math.log10(2500), K_HI = Math.log10(16000), L_LO = -2, L_HI = 2;
@@ -287,6 +304,117 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
         </div>
       </div>
     )}
+    {kind === 'expand' && (
+      <div class="ti-view ti-expand">
+        <svg viewBox="0 0 360 260" aria-hidden="true">
+          <defs>
+            <radialGradient id="ti-smudge"><stop offset="0" stop-color="#fff" stop-opacity=".95" /><stop offset=".45" stop-color="#cfd6e6" stop-opacity=".5" /><stop offset="1" stop-color="#cfd6e6" stop-opacity="0" /></radialGradient>
+            <g id="ti-spiral" transform="scale(1 .66)"><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M1.8 0.0L2.0 0.4L2.1 0.8L2.1 1.3L2.0 1.9L1.7 2.4L1.3 2.9L0.8 3.3L0.2 3.6L-0.6 3.8L-1.3 3.9L-2.2 3.7L-3.0 3.4L-3.8 2.9L-4.5 2.3L-5.0 1.4L-5.4 0.5L-5.7 -0.6L-5.7 -1.7L-5.4 -2.9L-5.0 -4.0L-4.3 -5.0L-3.4 -5.9L-2.3 -6.7L-1.0 -7.2L0.4 -7.5L1.9 -7.5L3.4 -7.2L4.8 -6.6M-1.8 0.0L-2.0 -0.4L-2.1 -0.8L-2.1 -1.3L-2.0 -1.9L-1.7 -2.4L-1.3 -2.9L-0.8 -3.3L-0.2 -3.6L0.6 -3.8L1.3 -3.9L2.2 -3.7L3.0 -3.4L3.8 -2.9L4.5 -2.3L5.0 -1.4L5.4 -0.5L5.7 0.6L5.7 1.7L5.4 2.9L5.0 4.0L4.3 5.0L3.4 5.9L2.3 6.7L1.0 7.2L-0.4 7.5L-1.9 7.5L-3.4 7.2L-4.8 6.6" stroke-width="2.6" opacity=".18" /><path d="M1.8 0.0L2.0 0.4L2.1 0.8L2.1 1.3L2.0 1.9L1.7 2.4L1.3 2.9L0.8 3.3L0.2 3.6L-0.6 3.8L-1.3 3.9L-2.2 3.7L-3.0 3.4L-3.8 2.9L-4.5 2.3L-5.0 1.4L-5.4 0.5L-5.7 -0.6L-5.7 -1.7L-5.4 -2.9L-5.0 -4.0L-4.3 -5.0L-3.4 -5.9L-2.3 -6.7L-1.0 -7.2L0.4 -7.5L1.9 -7.5L3.4 -7.2L4.8 -6.6M-1.8 0.0L-2.0 -0.4L-2.1 -0.8L-2.1 -1.3L-2.0 -1.9L-1.7 -2.4L-1.3 -2.9L-0.8 -3.3L-0.2 -3.6L0.6 -3.8L1.3 -3.9L2.2 -3.7L3.0 -3.4L3.8 -2.9L4.5 -2.3L5.0 -1.4L5.4 -0.5L5.7 0.6L5.7 1.7L5.4 2.9L5.0 4.0L4.3 5.0L3.4 5.9L2.3 6.7L1.0 7.2L-0.4 7.5L-1.9 7.5L-3.4 7.2L-4.8 6.6" stroke-width="1" opacity=".62" /></g><circle r="4.4" fill="url(#ti-smudge)" /><circle r="1.5" fill="currentColor" /></g>
+            <g id="ti-oval" fill="currentColor"><ellipse rx="6" ry="3.4" opacity=".45" /><ellipse rx="2.4" ry="1.5" /></g>
+            <g id="ti-blur"><circle r="6" fill="url(#ti-smudge)" /><ellipse rx="3" ry="1.4" fill="currentColor" opacity=".8" /></g>
+          </defs>
+          <path class="ti-mesh" data-grid />
+          {field.map(([x, y], i) => <g data-gx data-x={x} data-y={y} transform={`translate(${x} ${y})`} class={['ti-warm', 'ti-blue', 'ti-pale'][(i * 7) % 3]}><use href={`#${['ti-spiral', 'ti-oval', 'ti-blur'][(i * 5 + (i >> 2)) % 3]}`} transform={`rotate(${(i * 67) % 180})`} /></g>)}
+          <g data-you class="ti-you" transform="translate(180 130)"><circle r="11" /><text y="25">You</text></g>
+          {['A', 'B'].map((n, k) => <g data-mark-g class="ti-pick" transform={`translate(${special[4 * (k + 1)].join(' ')})`}><circle r="11" /><text x="0" y="-15">{n}</text></g>)}
+        </svg>
+        <button type="button" class="ti-drop" data-move>Move to another galaxy</button>
+        <div aria-hidden="true">
+          <p class="ti-pulls-you ti-small">Galaxy A is<b data-row></b></p>
+          <p class="ti-pulls-you ti-small">Galaxy B is<b data-row></b></p>
+        </div>
+      </div>
+    )}
+    {kind === 'ship' && (
+      <div class="ti-view ti-ship">
+        <svg viewBox="0 0 360 162" aria-hidden="true">
+          <defs><radialGradient id="ti-red"><stop offset=".3" stop-color="#ff7a4a" stop-opacity=".7" /><stop offset="1" stop-color="#ff5a2a" stop-opacity="0" /></radialGradient>
+            <radialGradient id="ti-there"><stop offset="0" stop-color="#fff" /><stop offset=".25" stop-color="#ffd9a0" stop-opacity=".85" /><stop offset="1" stop-color="#ffb347" stop-opacity="0" /></radialGradient></defs>
+          <path class="ti-bgstars" d="M26 20h.01M71 41h.01M112 15h.01M139 92h.01M176 29h.01M203 101h.01M231 17h.01M262 88h.01M286 26h.01M346 34h.01M14 96h.01M97 104h.01M247 47h.01M160 68h.01M318 101h.01" />
+          <path class="ti-route" d="M70 62H290" />
+          <circle class="ti-homeworld" cx="42" cy="62" r="20" />
+          <image data-earth x="22" y="42" width="40" height="40" />
+          <g data-look="star"><circle cx="318" cy="62" r="17" fill="url(#ti-red)" /><circle class="ti-proxima" cx="318" cy="62" r="6" /></g>
+          <g data-look="centre" style="display:none"><circle cx="318" cy="62" r="34" fill="url(#ti-there)" /><circle cx="318" cy="62" r="4" fill="#000" /></g>
+          <g data-look="galaxy" style="display:none" transform="rotate(-28 318 62)"><ellipse cx="318" cy="62" rx="36" ry="12" fill="url(#ti-there)" /><ellipse class="ti-arm" cx="318" cy="62" rx="27" ry="8" /></g>
+          <g data-ship><path class="ti-jet" d="M-14 -3.5Q-24 -2 -34 0Q-24 2 -14 3.5z" /><path class="ti-fin" d="M-6 -4L-15 -11L-13 -3zM-6 4L-15 11L-13 3z" /><path class="ti-craft" d="M16 0Q10 -6 0 -6H-12Q-15 -3 -15 0T-12 6H0Q10 6 16 0z" /><circle class="ti-port" cx="4" cy="0" r="2.4" /></g>
+          <text class="ti-end" x="356" y="20" data-there>Nearest star</text>
+          <text class="ti-start" x="4" y="116">At home</text>
+          <text class="ti-end" x="356" y="116">Aboard</text>
+          <g data-home><text class="ti-cal ti-start" x="4" y="137"></text><text class="ti-start" x="4" y="155"></text></g>
+          <g data-aboard><text class="ti-cal ti-end" x="356" y="137"></text><text class="ti-end" x="356" y="155"></text></g>
+        </svg>
+        <div class="ti-saybox"><p aria-hidden="true">You and your twin are both 30 at launch. When you arrive, you are 68. Your twin has been dead for thousands of years.</p><p data-twins></p></div>
+        <div class="ti-saybox"><p aria-hidden="true">Aboard, the way there measures about 350,000 light years, not 2.5 million.</p><p data-shrunk></p></div>
+      </div>
+    )}
+    {kind === 'fuel' && (
+      <div class="ti-view ti-fuel">
+        <svg viewBox="0 0 360 270" aria-hidden="true">
+          <rect width="360" height="270" data-sky />
+          <path class="ti-bgstars" data-stars d="M26 30h.01M122 52h.01M168 18h.01M214 78h.01M252 34h.01M300 96h.01M340 58h.01M196 140h.01M322 168h.01M140 112h.01M48 96h.01M268 122h.01" />
+          <g data-moon><circle class="ti-moonball" cx="318" cy="76" r="20" /><image data-moon-map x="298" y="56" width="40" height="40" /></g>
+          <circle class="ti-curve" cx="180" cy="900" r="600" data-curve />
+          <g data-ground><path class="ti-land" d="M0 242H360V270H0z" /><path class="ti-tower" d="M22 242V96M30 242V96M22 110l8 14M30 110l-8 14M22 150l8 14M30 150l-8 14M22 190l8 14M30 190l-8 14M22 110h22" /></g>
+          <g data-rocket><g data-stack></g><g data-nose><path class="ti-shroud" d="M-20 0Q-20 -30 0 -40Q20 -30 20 0z" /><path class="ti-capsule" d="M-9 -5L-5 -19Q0 -23 5 -19L9 -5z" /><circle class="ti-port" cx="0" cy="-13" r="2.6" /></g></g>
+          <g data-legend><rect data-key class="ti-cargopart" x="132" y="126" width="12" height="12" /><rect data-key class="ti-fuelpart" x="132" y="150" width="12" height="12" /><rect data-key class="ti-drypart" x="132" y="174" width="12" height="12" />
+            <text x="150" y="161" data-part></text><text x="150" y="185" data-part></text><text x="150" y="137" data-part></text></g>
+          <text class="ti-end" x="352" y="22" data-flight></text><text class="ti-end ti-outcome" x="352" y="42" data-flight></text>
+        </svg>
+        <div class="ti-choose">
+        <div class="works-presets" role="group" aria-label="Where to go">
+          {[[2, 'To space'], [9.4, 'To orbit'], [12.5, 'To the Moon']].map(([v, name]) => <button type="button" data-v={v} aria-pressed={v === 9.4 ? 'true' : 'false'}>{name}</button>)}
+        </div>
+        <div class="works-presets" role="group" aria-label="What to burn">
+          {[['k', 'Kerosene'], ['h', 'Hydrogen'], ['m', 'Kerosene, then hydrogen']].map(([v, name]) => <button type="button" data-f={v} aria-pressed={v === 'h' ? 'true' : 'false'}>{name}</button>)}
+        </div>
+        <div class="works-presets" role="group" aria-label="How to build it">
+          {[[1, 'One piece'], [2, 'Two stages'], [3, 'Three stages']].map(([v, name]) => <button type="button" data-n={v} aria-pressed={v === 1 ? 'true' : 'false'}>{name}</button>)}
+        </div>
+        </div>
+        <button type="button" class="ti-drop" data-launch>Launch</button>
+        <div class="ti-saybox ti-pulls-you">
+          <p aria-hidden="true"><b>Not quite</b><span>With tanks we can build today it gains only 8.7 of the 12.5 km a second, even carrying nothing.</span></p>
+          <p><b data-big></b><span data-after></span></p>
+        </div>
+        <details class="ti-realbox" data-realbox style="visibility:hidden">
+          <summary>Compare with the real rocket</summary>
+          <p data-real-one></p>
+        </details>
+      </div>
+    )}
+    {kind === 'rings' && (
+      <div class="ti-view ti-rings">
+        <svg viewBox="0 0 360 360" aria-hidden="true">
+          <defs>
+            <radialGradient id="ti-saturn"><stop offset="0" stop-color="#d9c59c" /><stop offset=".3" stop-color="#ddcaa1" /><stop offset=".48" stop-color="#d6c196" /><stop offset=".64" stop-color="#e3d2a9" /><stop offset=".82" stop-color="#d3be90" /><stop offset="1" stop-color="#b49a6b" /></radialGradient>
+            <linearGradient id="ti-night" x1="1" y1="0" x2="0" y2="1"><stop offset=".42" stop-color="#05040a" stop-opacity="0" /><stop offset=".85" stop-color="#05040a" stop-opacity=".82" /></linearGradient>
+            <radialGradient id="ti-icemoon" cx=".62" cy=".38" r=".7"><stop offset="0" stop-color="#f4f7fb" /><stop offset=".6" stop-color="#c3ccd9" /><stop offset="1" stop-color="#77839a" /></radialGradient>
+            <clipPath id="ti-ringclip"><circle cx="180" cy="180" r={48 * 2.269} /></clipPath>
+          </defs>
+          {/* the real rings at their true distances: C, B, the Cassini Division, A with the Encke gap */}
+          {([[1.239, 1.527, 0.09], [1.527, 1.951, 0.3], [1.951, 2.027, 0.05], [2.027, 2.205, 0.2], [2.224, 2.269, 0.2]] as const).map(([a, b, o]) => <circle class="ti-oldrings" cx="180" cy="180" r={24 * (a + b)} stroke-width={48 * (b - a)} opacity={o} />)}
+          <g clip-path="url(#ti-ringclip)"><rect class="ti-cast" x="0" y="-48" width="120" height="96" transform="translate(180 180) rotate(135)" /></g>
+          <circle cx="180" cy="180" r="48" fill="url(#ti-saturn)" />
+          <circle cx="180" cy="180" r="48" fill="url(#ti-night)" />
+          <circle class="ti-limit" cx="180" cy="180" r={48 * 2.22} />
+          <circle class="ti-track" cx="180" cy="180" r={48 * 3.2} data-orbit />
+          <g data-moon-g transform={`translate(${180 + 48 * 3.2} 180)`}>
+            <g data-moon-shape>
+              <circle r="10" fill="url(#ti-icemoon)" />
+              <g class="ti-craters"><circle cx="-3" cy="-3" r="2.6" /><circle cx="4" cy="3" r="1.8" /><circle cx="-4" cy="4.5" r="1.3" /><circle cx="3" cy="-5" r="1" /><circle cx="6.5" cy="-1" r=".8" /></g>
+              <path class="ti-crack" data-crack style="display:none" d="M-10 -1L-5 1L-2 -3L2 1L5 -1L10 1M-2 -3L-1 -10M2 1L0 10" />
+            </g>
+          </g>
+          <path class="ti-ice" data-ice /><path class="ti-ice ti-ice-dim" data-ice />
+          <text class="ti-limit-name" x="180" y={180 + 48 * 2.22 + 17}>Roche limit</text>
+        </svg>
+        <div aria-hidden="true">
+          <p class="ti-pulls-you ti-small"><span data-who>The moon is</span>, from Saturn’s centre<b data-far></b></p>
+          <p class="ti-pulls-you ti-small">Saturn’s stretching is<b data-tide></b></p>
+        </div>
+      </div>
+    )}
     {kind === 'startemp' && (
       <>
         <div class="ti-view ti-star">
@@ -421,6 +549,45 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
         </label>
       </>
     )}
+    {kind === 'ship' && (
+      <>
+        <div class="works-presets" role="group" aria-label="Where to go" data-goals>
+          {([[4.25, 'Nearest star', 'star'], [27000, 'Galaxy’s centre', 'centre'], [2500000, 'Andromeda', 'galaxy']] as const).map(([ly, name, look]) => <button type="button" data-ly={ly} data-name={name} data-goes={look} aria-pressed={look === 'star' ? 'true' : 'false'}>{name}</button>)}
+        </div>
+        <div class="works-presets" role="group" aria-label="Speeds" data-speeds>
+          {[[0.301, 'Half'], [0.873, '87%'], [2, '99%'], [6, '99.9999%']].map(([v, name]) => <button type="button" data-v={v} aria-pressed="false">{name}</button>)}
+          <button type="button" data-v="6" data-surprise="true" aria-pressed="false">Surprise me</button>
+        </div>
+        <label class="ti-slide ti-under">Speed of the ship <output data-value></output>
+          <input type="range" min="0.046" max="6" step="0.001" value="0.873" />
+        </label>
+      </>
+    )}
+    {kind === 'fuel' && (
+      <>
+        <div class="works-presets" role="group" aria-label="Real rockets">
+          {[['falcon', 'As Falcon 9'], ['saturn', 'As Saturn V']].map(([v, name]) => <button type="button" data-as={v} aria-pressed="false">{name}</button>)}
+        </div>
+        <label class="ti-slide ti-under">Speed it must gain <output data-value></output>
+          <input type="range" min="1" max="14" step="0.1" value="9.4" />
+        </label>
+      </>
+    )}
+    {kind === 'rings' && (
+      <>
+        <div class="works-presets" role="group" aria-label="Where to put the moon">
+          {([[0.135, 'Far out'], [0.585, 'At the limit'], [0.775, 'Among the rings']] as const).map(([v, label]) => <button type="button" data-v={v} aria-pressed="false">{label}</button>)}
+        </div>
+        <label class="ti-slide ti-under">Move the moon in <output data-value></output>
+          <input type="range" min="0" max="1" step="0.005" value="0.135" />
+        </label>
+      </>
+    )}
+    {kind === 'expand' && (
+      <label class="ti-slide ti-under">Space stretched <output data-value></output>
+        <input type="range" min="1" max="1.7" step="0.01" value="1" />
+      </label>
+    )}
     {kind === 'dwarf' && (
       <>
         <div class="works-presets" role="group" aria-label="White dwarfs">
@@ -466,6 +633,10 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
       {kind === 'lens' && 'Worked from Einstein’s bending of light for a lens whose mass sits at one point. The distance off the line is counted in the radius of the ring. Real galaxies and clusters spread their mass out, so they can make four copies, as in the Einstein Cross, or long arcs. The galaxies here are drawn.'}
       {kind === 'tides' && 'This shows the Moon’s part of the tide only. The stretching that raises it, the difference between the pull on one side of the Earth and the other, falls off as the cube of the distance. The bulges are drawn hugely too tall, and sizes and distances are not to scale. The Sun’s own tide and the Moon’s faster month when nearer are left out, and real coasts change the height and timing a great deal. Earth map: Solar System Scope, CC BY 4.0, from NASA imagery.'}
       {kind === 'model' && 'One scale for sizes and distances: the Sun 1.39 million km wide, the Earth 149.6 million km from it, Neptune 30 times further, and Proxima Centauri 4.25 light years away. Places are compared in a straight line from London, and rounded.'}
+      {kind === 'ship' && 'Special relativity, for a steady speed all the way. Getting up to speed and stopping again are left out, and no ship we can build comes near these speeds. Distances: the nearest star 4.25 light years, the centre of the Milky Way about 27,000, Andromeda about 2.5 million. The drawing is not to scale. Earth map: Solar System Scope, CC BY 4.0, from NASA imagery.'}
+      {kind === 'fuel' && <Fragment>The rocket equation, with the speed shared equally between the stages. Exhaust speeds, in km a second: kerosene 2.9 from the pad (the Saturn V’s F-1 engine gave 2.6 at sea level and 3.0 in space) and 3.4 higher up (SpaceX reported 3.35 for Falcon 9’s upper engine in <a href="https://www.satellitetoday.com/finance/2009/03/16/spacex-tests-merlin-vacuum-engine/" rel="noopener">a 2009 test</a>); hydrogen 4.1 from the pad (the <a href="https://www.l3harris.com/all-capabilities/rs-25-engine" rel="noopener">Space Shuttle’s main engine</a> gave 3.6 at sea level and 4.4 in space) and 4.2 higher up (the Saturn V’s J-2). Tanks and engines: 5% of a full kerosene stage and 10% of a hydrogen one. The Saturn V’s were 6%, and 9 to 13%. The speeds to gain are rough. The 9.4 km a second to reach orbit includes what gravity and the air take on the way up: the orbit itself is about 7.8. To the Moon means heading there, not stopping or landing. The capsule is the same one tonne throughout. Falcon 9’s weight and load: <a href="https://www.nasa.gov/commercial-crew-program-press-kit/" rel="noopener">NASA’s press kit</a>. Moon map: Solar System Scope, CC BY 4.0, from NASA imagery.</Fragment>}
+      {kind === 'rings' && 'A drawing, seen from above Saturn’s pole. The moon is drawn far larger than life. The limit is for a loose, icy moon, about 2.2 times Saturn’s radius from its centre; small solid moons such as Pan do survive inside it. Nobody is sure this is how Saturn’s rings began.'}
+      {kind === 'expand' && 'A drawing: flat, and far more regular than the real thing. Only the gaps grow. A galaxy, and a group held together by its own gravity, does not swell. The grid stands for space itself. The picture shows how far each galaxy has gone, not how long it took.'}
       {kind === 'dwarf' && 'Both circles are to scale. The size comes from a standard formula for a cold white dwarf made of carbon and oxygen (Nauenberg, 1972). Real ones are still hot, so a little wider: Sirius B is measured at 11,260 km. The figures near the limit are rough. The teaspoon is an average for the whole star, and the explosion is drawn. Earth map: Solar System Scope, CC BY 4.0, from NASA imagery.'}
       {kind === 'hole' && 'For a person two metres long falling feet first towards a black hole that does not spin. Breaking here means the feet pulled harder than the head by 100 times their own weight: where a body gives way is not exactly known, so the point is rough. The black hole, its ring of bent light and the stars are drawn, not to scale, and the hole is the same size for every mass.'}
       {kind === 'startemp' && 'A star of the Sun’s size gives out light as the fourth power of its surface temperature (the Stefan-Boltzmann law), all kinds of light counted, not only what the eye sees. Real stars are not all this size: Betelgeuse and Rigel are far bigger, Proxima far smaller.'}
@@ -474,12 +645,12 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
 </section>
 
 <script>
-  import { loadMap, tilted, fromAbove, moonFace, type Map } from '../../lib/learn/globe';
+  import { loadMap, tilted, fromAbove, sunFace, moonFace, type Map } from '../../lib/learn/globe';
   import { daylight, hoursText, fire, colourIndex, sameSize, EARTH_R, R0 } from '../../lib/learn/tryit';
   import { moon, kepler, nearFar, farHalf, type MoonCase } from '../../lib/learn/tryit';
   import { show } from '../../lib/learn/calc';
   import { transit, habitable, shift, whileSeen } from '../../lib/learn/tryit-more';
-  import { lens, tides, model, hole, dwarf } from '../../lib/learn/tryit-space';
+  import { lens, tides, model, hole, dwarf, expand, rings, ship, fuel } from '../../lib/learn/tryit-space';
   import { tint } from '../../lib/sky/star';
 
   // the Earth map is asked for only when the control is nearly in view
@@ -671,11 +842,15 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
       addEventListener('resize', () => draw());
       // a preset starts the body on its way in to the Sun
       for (const b of buttons) b.addEventListener('click', () => { slider.value = b.dataset.e!; from = performance.now() / 1000 - 0.86 * (10 + 16 * Number(b.dataset.e)); draw(); });
-    } else if (kind === 'transit' || kind === 'zone' || kind === 'doppler' || kind === 'lens' || kind === 'tides' || kind === 'model' || kind === 'hole' || kind === 'dwarf') {
-      const make = { transit, zone: habitable, doppler: shift, lens, tides, model, hole, dwarf }[kind];
-      if (kind === 'tides' || kind === 'dwarf') {
+    } else if (kind === 'transit' || kind === 'zone' || kind === 'doppler' || kind === 'lens' || kind === 'tides' || kind === 'model' || kind === 'hole' || kind === 'dwarf' || kind === 'expand' || kind === 'rings' || kind === 'ship' || kind === 'fuel') {
+      const make = { transit, zone: habitable, doppler: shift, lens, tides, model, hole, dwarf, expand, rings, ship, fuel }[kind];
+      if (kind === 'tides' || kind === 'dwarf' || kind === 'ship') {
         const image = host.querySelector<SVGImageElement>('[data-earth]')!;
         near(host, () => loadMap().then((m) => image.setAttribute('href', fromAbove(m, 320)), () => {}));
+      }
+      if (kind === 'fuel') {
+        const image = host.querySelector<SVGImageElement>('[data-moon-map]')!;
+        near(host, () => loadMap('/textures/2k_moon.webp').then((m) => image.setAttribute('href', sunFace(m, 96)), () => {}));
       }
       const c = make({ host, slider, value, presets: buttons.filter((b) => !('stretch' in b.dataset)), press: (test) => buttons.forEach((b) => { if (!('stretch' in b.dataset)) b.setAttribute('aria-pressed', String(test(b))); }), told });
       draw = c.draw; back = c.back ?? back;

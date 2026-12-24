@@ -1154,3 +1154,204 @@ html[data-motion="reduce"] [data-try][data-try] .ti-blast, html[data-motion="red
     transform: scale(1.6);
   }
 }
+
+[data-try][data-try] .ti-expand svg {
+  background: #050509;
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: hidden;
+}
+
+[data-try][data-try] .ti-warm {
+  color: #ffd3a1;
+}
+
+[data-try][data-try] .ti-blue {
+  color: #b4caff;
+}
+
+[data-try][data-try] .ti-pale {
+  color: #e4e4ec;
+}
+
+[data-try][data-try] .ti-mesh {
+  fill: none;
+  stroke: #6f86b8;
+  stroke-width: 1px;
+  opacity: .34;
+}
+
+[data-try][data-try] .ti-you circle {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2px;
+}
+
+[data-try][data-try] .ti-you text {
+  fill: var(--accent);
+  font: 600 13px var(--r-mono);
+  text-anchor: middle;
+}
+
+[data-try][data-try] .ti-pick circle {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5px;
+}
+
+[data-try][data-try] .ti-pick text {
+  fill: var(--accent);
+  font: 600 14px var(--r-mono);
+  text-anchor: middle;
+}
+
+[data-try][data-try] .ti-expand {
+  container-type: inline-size;
+}
+
+@container (width <= 370px) {
+  [data-try][data-try] .ti-you text, [data-try][data-try] .ti-pick text {
+    font-size: 16.5px;
+  }
+}
+
+@container (width >= 480px) {
+  [data-try][data-try] .ti-you text, [data-try][data-try] .ti-pick text {
+    font-size: 10px;
+  }
+}
+
+[data-try][data-try] .ti-rings svg {
+  background: #050509;
+  width: 100%;
+  max-width: 30rem;
+  height: auto;
+  display: block;
+}
+
+[data-try][data-try] .ti-oldrings {
+  fill: none;
+  stroke: #e3cfa0;
+}
+
+[data-try][data-try] .ti-cast {
+  fill: #05050a;
+  opacity: .72;
+}
+
+[data-try][data-try] .ti-track {
+  fill: none;
+  stroke: #9fb0d0;
+  stroke-width: 1px;
+  opacity: .25;
+}
+
+[data-try][data-try] .ti-craters {
+  fill: #6f7c94;
+  opacity: .5;
+}
+
+[data-try][data-try] .ti-crack {
+  fill: none;
+  stroke: #1d2333;
+  stroke-width: .9px;
+}
+
+[data-try][data-try] .ti-limit {
+  fill: none;
+  stroke: var(--ink-faint);
+  stroke-width: 1px;
+  stroke-dasharray: 3 4;
+}
+
+[data-try][data-try] .ti-limit-name {
+  fill: var(--ink-soft);
+  font: 400 13px var(--r-mono);
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: #050409;
+  stroke-width: .4em;
+  stroke-linejoin: round;
+}
+
+[data-try][data-try] .ti-rings {
+  container-type: inline-size;
+}
+
+@container (width <= 370px) {
+  [data-try][data-try] .ti-limit-name {
+    font-size: 16.5px;
+  }
+}
+
+@container (width >= 480px) {
+  [data-try][data-try] .ti-limit-name {
+    font-size: 10px;
+  }
+}
+
+[data-try][data-try] .ti-ice {
+  fill: none;
+  stroke: #eef3fb;
+  stroke-width: 2.4px;
+  stroke-linecap: round;
+}
+
+[data-try][data-try] .ti-ice-dim {
+  stroke: #a9b8d0;
+  stroke-width: 1.8px;
+}
+
+/* "The moon is" and "The pieces are" change, but stay in their sentence */
+[data-try][data-try] .ti-pulls-you span[data-who] {
+  display: inline;
+  color: inherit;
+}
+
+[data-try][data-try] .ti-ship svg { display: block; width: 100%; height: auto; background: #050509; }
+[data-try][data-try] .ti-ship { container-type: inline-size; }
+[data-try][data-try] .ti-ship text { fill: var(--ink-soft); font: 400 13px var(--r-mono); }
+[data-try][data-try] .ti-ship text.ti-start { text-anchor: start; }
+[data-try][data-try] .ti-ship text.ti-end { text-anchor: end; }
+[data-try][data-try] .ti-ship text.ti-cal { fill: var(--accent); font-size: 17px; }
+[data-try][data-try] .ti-route { stroke: var(--ink-faint); stroke-width: 1px; stroke-dasharray: 2 5; }
+[data-try][data-try] .ti-homeworld { fill: #2f5fa8; }
+[data-try][data-try] .ti-proxima { fill: #ff8a5c; }
+[data-try][data-try] .ti-arm { fill: none; stroke: #ffd9a0; stroke-width: 1px; opacity: .7; }
+[data-try][data-try] .ti-craft { fill: #ece7dc; }
+[data-try][data-try] .ti-fin { fill: #e9a552; }
+[data-try][data-try] .ti-port { fill: #33415c; }
+[data-try][data-try] .ti-jet { fill: #9db9ff; }
+@container (max-width: 370px) { [data-try][data-try] .ti-ship text { font-size: 16.5px; } [data-try][data-try] .ti-ship text.ti-cal { font-size: 17px; } }
+@container (min-width: 480px) { [data-try][data-try] .ti-ship text { font-size: 10px; } [data-try][data-try] .ti-ship text.ti-cal { font-size: 15px; } }
+[data-try][data-try] .ti-fuel svg { display: block; width: 100%; height: auto; background: #050509; }
+[data-try][data-try] .ti-fuel { container-type: inline-size; }
+[data-try][data-try] .ti-fuel text { fill: var(--ink); font: 400 13px var(--r-mono); }
+[data-try][data-try] .ti-bell { fill: #8f8a80; }
+[data-try][data-try] .ti-shroud { fill: #12131a; stroke: #ece7dc; stroke-width: 1.2px; }
+[data-try][data-try] .ti-capsule { fill: #fff; }
+[data-try][data-try] .ti-flame { fill: #ffd9a0; }
+[data-try][data-try] .ti-hull { fill: #d9d5cc; }
+[data-try][data-try] .ti-window { fill: #15161d; }
+[data-try][data-try] .ti-fins { fill: #8f8a80; }
+[data-try][data-try] .ti-land { fill: #1d2a22; }
+[data-try][data-try] .ti-tower { fill: none; stroke: #8f8a80; stroke-width: 1.5px; }
+[data-try][data-try] .ti-curve { fill: #1d4270; stroke: #9cc0f0; stroke-width: 2px; }
+[data-try][data-try] .ti-moonball { fill: #cfcbc2; }
+[data-try][data-try] .ti-fuel text.ti-end { text-anchor: end; }
+[data-try][data-try] .ti-fuel text.ti-outcome { fill: var(--accent); }
+[data-try][data-try] .ti-fuelpart { fill: #e9a552; }
+[data-try][data-try] .ti-drypart { fill: #8f8a80; }
+[data-try][data-try] .ti-cargopart { fill: #fff; }
+[data-try][data-try] .ti-join { fill: #050509; }
+[data-try][data-try] .ti-nogo { fill: #3a2a22; }
+@container (max-width: 370px) { [data-try][data-try] .ti-fuel text { font-size: 16.5px; } }
+@container (min-width: 480px) { [data-try][data-try] .ti-fuel text { font-size: 10px; } }
+[data-try][data-try] .ti-choose { margin: .5rem 0 0; }
+[data-try][data-try] .ti-choose .works-presets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .3rem; margin: 0 0 .3rem; }
+[data-try][data-try] .ti-choose .works-presets button { width: 100%; margin: 0; padding-inline: .2rem; letter-spacing: 0; line-height: 1.2; }
+[data-try][data-try] .ti-realbox summary { cursor: pointer; min-height: 2.75rem; display: flex; align-items: center; gap: .4rem; color: var(--accent); }
+[data-try][data-try] .ti-realbox summary::before { content: '+'; }
+[data-try][data-try] .ti-realbox[open] summary::before { content: '−'; }
+[data-try][data-try] .ti-realbox p { margin: 0 0 .6rem; }

@@ -228,3 +228,36 @@ export const dwarfG = (suns: number): number => (G_SI * suns * SUN_KG) / (dwarfK
 export const PER_KM = 0.0061;
 /** Tonnes in a 5 ml teaspoon, at the star's average density. */
 export const teaspoonTonnes = (suns: number): number => (suns * SUN_KG * 5e-6) / ((4 / 3) * Math.PI * (dwarfKm(suns) * 500) ** 3) / 1000;
+// A loose moon of ice at Saturn: the limit and the lap, as in the rings lesson.
+export const SATURN_KM = 60268;
+export const ROCHE_ICE = 2.22;
+/** Hours for one lap of Saturn at a distance in Saturn radii from its centre. */
+export const saturnLap = (radii: number): number => (2 * Math.PI * Math.sqrt((radii * SATURN_KM * 1000) ** 3 / 3.7931e16)) / 3600;
+/** A trip at a steady share of the speed of light. `nines` is -log10(1 - that share), so 2 is 99% and 6 is 99.9999%. */
+export const shipTrip = (nines: number, ly: number): { beta: number; home: number; aboard: number; slow: number } => {
+  const beta = 1 - 10 ** -nines, slow = 1 / Math.sqrt(1 - beta * beta), home = ly / beta;
+  return { beta, home, aboard: home / slow, slow };
+};
+/**
+ * Exhaust speeds in km/s for a stage that starts on the pad and for one lit high up, and tanks and engines as a share of
+ * a full stage. Kerosene: F-1 and Merlin engines, Saturn V first stage and Falcon 9 tanks. Hydrogen: J-2, Saturn V upper stages.
+ */
+export const FUELS = { k: { pad: 2.9, up: 3.4, dry: 0.05 }, h: { pad: 4.1, up: 4.2, dry: 0.1 } };
+export type Burn = 'k' | 'h' | 'm';
+export interface Rocket { cargo: number; fuel: number; each: { share: number; dry: number }[]; reached: number }
+/**
+ * The rocket equation, with the speed shared equally between the stages. `m` is kerosene below and hydrogen above, as in
+ * the Saturn V. Shares are of the launch mass; `cargo` is 0 when such a rocket cannot get there even with nothing on top.
+ */
+export const rocket = (speed: number, burn: Burn, stages: number): Rocket => {
+  const parts = Array.from({ length: stages }, (_, i) => {
+    const f = FUELS[burn === 'm' ? (i ? 'h' : 'k') : burn], ve = i ? f.up : f.pad;
+    return { dry: f.dry, kept: (Math.exp(-speed / (stages * ve)) - f.dry) / (1 - f.dry) };
+  });
+  // the most it can gain with nothing on top, when that is not enough
+  const most = parts.reduce((n, q, i) => n + (i ? FUELS[burn === 'm' ? 'h' : burn].up : FUELS[burn === 'm' ? 'k' : burn].pad) * Math.log(1 / q.dry), 0);
+  if (parts.some((q) => q.kept <= 0)) return { reached: Math.min(most, speed - 0.01), cargo: 0, fuel: parts.reduce((n, q) => n + (1 - q.dry) / stages, 0), each: parts.map((q) => ({ share: 1 / stages, dry: q.dry })) };
+  let left = 1;
+  const each = parts.map((q) => { const share = left * (1 - q.kept); left *= q.kept; return { share, dry: q.dry }; });
+  return { reached: speed, cargo: left, fuel: each.reduce((n, q) => n + q.share * (1 - q.dry), 0), each };
+};
