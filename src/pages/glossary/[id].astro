@@ -39,7 +39,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'DefinedTerm', name: t.t
       {t.more && <p class="gt-more" set:html={sup(t.more)} />}
       {t.checked && (
         <p class="gt-checked">Figures last checked {t.checked.on} against {t.checked.against.map((s, i) => (
-          <Fragment>{i > 0 && ' and '}<a href={s.url}>{s.label}</a></Fragment>
+          <Fragment>{i > 0 && (i === t.checked!.against.length - 1 ? ' and ' : ', ')}<a href={s.url}>{s.label}</a></Fragment>
         ))}.</p>
       )}
       {t.see.length > 0 && (

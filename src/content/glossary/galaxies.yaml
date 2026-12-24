@@ -6,6 +6,10 @@ terms:
     more: "The smallest hold a few thousand stars and the largest more than a trillion."
     see: [milky-way, spiral-galaxy, elliptical-galaxy]
     lesson: kinds-of-galaxy
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, galaxies", url: "https://science.nasa.gov/universe/galaxies/" }
   - id: milky-way
     term: Milky Way
     also: [the Galaxy]
@@ -13,12 +17,21 @@ terms:
     more: "It is a flat disc of stars about 100,000 light years across, with the Sun roughly half way out from the centre."
     see: [galaxy, spiral-galaxy, local-group]
     lesson: the-milky-way
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, how big is the Milky Way", url: "https://science.nasa.gov/universe/stories/quick-reads/how-big-is-our-galaxy-the-milky-way/" }
+        - { label: "NASA, Sun facts", url: "https://science.nasa.gov/sun/facts/" }
   - id: spiral-galaxy
     term: Spiral galaxy
     short: "A galaxy shaped like a flat, turning disc with bright arms winding out from the middle."
     more: "The arms are where new stars are forming. In about two thirds of spirals, the Milky Way among them, the arms start from a straight bar of stars."
     see: [galaxy, elliptical-galaxy, milky-way]
     lesson: kinds-of-galaxy
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, types of galaxies", url: "https://science.nasa.gov/universe/galaxies/types/" }
   - id: elliptical-galaxy
     term: Elliptical galaxy
     short: "A smooth, rounded galaxy with no disc or arms, made mostly of old stars."
@@ -37,12 +50,21 @@ terms:
     more: "Clusters are the largest things that gravity holds together. The nearest large one, in Virgo, is about 54 million light years away."
     see: [galaxy, local-group, dark-matter]
     lesson: kinds-of-galaxy
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, large-scale structures", url: "https://science.nasa.gov/universe/galaxies/large-scale-structures/" }
+        - { label: "Mei and others, distances in the Virgo cluster (54 million light years is our sum)", url: "https://arxiv.org/abs/astro-ph/0702510" }
   - id: big-bang
     term: Big Bang
     short: "The hot, dense early state from which the universe has been expanding and cooling for 13.8 billion years."
     more: "It was not an explosion at one place in space. Space itself was expanding, everywhere at once."
     see: [cosmic-microwave-background, hubble-constant, redshift]
     lesson: the-expanding-universe
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, universe overview", url: "https://science.nasa.gov/universe/overview/" }
   - id: cosmic-microwave-background
     term: Cosmic microwave background
     also: [CMB]
@@ -50,24 +72,41 @@ terms:
     more: "It was released about 380,000 years after the Big Bang, when the universe first became clear enough for light to travel freely."
     see: [big-bang, redshift, look-back-time]
     lesson: the-expanding-universe
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, universe overview", url: "https://science.nasa.gov/universe/overview/" }
   - id: hubble-constant
     term: Hubble constant
     short: "The number that says how fast the universe is expanding today."
     more: "It is about 70 km/s for every megaparsec of distance, which is about 21 km/s for every million light years. Two ways of measuring it disagree by nearly a tenth."
     see: [redshift, big-bang, parsec]
     lesson: the-expanding-universe
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "Planck Collaboration, cosmological parameters", url: "https://arxiv.org/abs/1807.06209" }
+        - { label: "Riess and others, the local Hubble constant", url: "https://arxiv.org/abs/2112.04510" }
   - id: dark-matter
     term: Dark matter
     short: "Matter that gives out no light at all and is known only by the pull of its gravity."
     more: "There seems to be about five times as much of it as of ordinary matter. Nobody yet knows what it is made of."
     see: [dark-energy, gravitational-lensing, galaxy-cluster]
     lesson: dark-matter-and-dark-energy
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "Planck Collaboration, cosmological parameters (five times is our sum)", url: "https://arxiv.org/abs/1807.06209" }
   - id: dark-energy
     term: Dark energy
     short: "The name for whatever is making the expansion of the universe speed up."
     more: "It was found in 1998. It makes up about 68 per cent of everything in the universe, and what it is remains unknown."
     see: [dark-matter, hubble-constant, big-bang]
     lesson: dark-matter-and-dark-energy
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, dark energy", url: "https://science.nasa.gov/dark-energy/" }
   - id: gravitational-lensing
     term: Gravitational lensing
     short: "The bending of light by gravity as it passes something massive."
@@ -87,6 +126,10 @@ terms:
     more: "The Milky Way lies on the outer edge of one called Laniakea, about 520 million light years across."
     see: [galaxy-cluster, local-group, cosmic-web]
     lesson: the-cosmic-web
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "Tully and others, the Laniakea supercluster (520 million light years is our sum)", url: "https://arxiv.org/abs/1409.0880" }
   - id: void
     term: Void
     also: [cosmic void]
@@ -113,6 +156,10 @@ terms:
     more: "With the loose electrons gone the universe turned clear, and the light set free is the cosmic microwave background."
     see: [cosmic-microwave-background, plasma, big-bang]
     lesson: the-first-minutes
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, universe overview", url: "https://science.nasa.gov/universe/overview/" }
   - id: cosmic-dark-ages
     term: Dark ages
     also: [cosmic dark ages]
@@ -120,6 +167,10 @@ terms:
     more: "The universe then was hydrogen and helium gas, slowly gathering under gravity."
     see: [recombination, star, big-bang]
     lesson: the-first-minutes
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, universe overview", url: "https://science.nasa.gov/universe/overview/" }
   - id: galaxy-merger
     term: Galaxy merger
     short: "Two galaxies falling together under gravity and settling into one."
@@ -138,12 +189,22 @@ terms:
     more: "Collisions between galaxies set them off by squeezing clouds of gas. The Antennae galaxies have more than a thousand young star clusters made this way."
     see: [galaxy-merger, molecular-cloud, star-cluster]
     lesson: when-galaxies-collide
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, the Antennae galaxies", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-60-61/" }
   - id: supermassive-black-hole
     term: Supermassive black hole
     short: "A black hole of hundreds of thousands to billions of times the mass of the Sun, found at the centre of a galaxy."
     more: "Most large galaxies have one. The Milky Way's is 4.3 million Suns. The one in the galaxy M87 is 6.5 billion."
     see: [black-hole, active-galaxy, accretion-disc]
     lesson: active-galaxies-and-quasars
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, types of black hole", url: "https://science.nasa.gov/universe/black-holes/types/" }
+        - { label: "GRAVITY Collaboration, the mass at the Galactic Centre", url: "https://arxiv.org/abs/2112.07478" }
+        - { label: "Event Horizon Telescope, the mass of M87*", url: "https://arxiv.org/abs/1906.11238" }
   - id: active-galaxy
     term: Active galaxy
     also: [active galactic nucleus, AGN]
@@ -164,6 +225,10 @@ terms:
     more: "It looks like a normal galaxy in ordinary light but is bright in infrared. Named after Carl Seyfert, who first picked them out in 1943."
     see: [active-galaxy, infrared]
     lesson: active-galaxies-and-quasars
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, types of galaxies", url: "https://science.nasa.gov/universe/galaxies/types/" }
   - id: blazar
     term: Blazar
     short: "An active galaxy with a jet pointing almost straight at the Earth."
@@ -184,6 +249,11 @@ terms:
     more: "It is about 2.5 million light years away. On a dark night it is the most distant thing most people can see without a telescope. In 1923 Edwin Hubble showed it lay far outside the Milky Way."
     see: [milky-way, local-group, spiral-galaxy]
     lesson: the-distance-ladder
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, Messier 31", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-31/" }
+        - { label: "NASA, the star that changed the universe", url: "https://science.nasa.gov/missions/hubble/hubble-views-the-star-that-changed-the-universe/" }
   - id: magellanic-clouds
     term: Magellanic Clouds
     also: [Large Magellanic Cloud, Small Magellanic Cloud]
@@ -218,3 +288,7 @@ terms:
     more: "In 2017 eight stations at six sites observed at a wavelength of 1.3 mm, with baselines up to 10,700 km. The ring measured 42 ± 3 microarcseconds across. With M87 taken to be 16.8 ± 0.8 million parsecs away, the team derived a central mass of (6.5 ± 0.7) × 10⁹ Suns. The image is consistent with the shadow of a Kerr black hole, as expected from general relativity."
     see: [interferometer, supermassive-black-hole, event-horizon, radio-waves]
     lesson: the-event-horizon
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "Event Horizon Telescope, first M87 results", url: "https://arxiv.org/abs/1906.11238" }
