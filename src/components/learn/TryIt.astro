@@ -3,7 +3,7 @@
 // src/lib/learn/tryit.ts. The section is hidden until the script runs: without it the lesson's still pictures
 // say the same things.
 import { SIX, CIRCLE, EARTH_R, CANNON_UP, R0, HYDROGEN } from '../../lib/learn/tryit';
-import { NEW_CSS, NEW_KINDS } from '../../lib/learn/tryit-css';
+import CSS from './tryit.css?inline';
 import { NEPTUNES_TO_STAR, IN_SUNS, EARTH_KM, PER_KM, dwarfKm } from '../../lib/learn/tryit';
 
 interface Props { kind: 'tilt' | 'cannon' | 'startemp' | 'phases' | 'kepler' | 'transit' | 'zone' | 'doppler' | 'lens' | 'tides' | 'model' | 'hole' | 'dwarf' }
@@ -54,7 +54,7 @@ const y = (l: number) => ((L_HI - Math.log10(l)) / (L_HI - L_LO)) * 100;
 const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_HI - K_LO) * i) / 40); return `${x(k).toFixed(2)},${y((k / 5772) ** 4).toFixed(2)}`; }).join(' ');
 ---
 <section class="works tryit" data-try={kind} aria-labelledby={`try-${kind}`} hidden>
-  {NEW_KINDS.includes(kind) && <style is:inline set:html={NEW_CSS}></style>}
+  <style is:inline set:html={CSS}></style>
   <div>
     <h2 id={`try-${kind}`}>Try it</h2>
     <p class="note">{head[1]}</p>
@@ -716,140 +716,3 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
     } else draw();
   }
 </script>
-
-<style>
-  .tryit[hidden] { display: none; }
-  .ti-body { min-width: 0; max-width: 46rem; }
-  .ti-cols, .ti-pic, .ti-side { min-width: 0; }
-  @media (min-width: 1560px) {
-    .ti-body { max-width: none; }
-    .ti-cols { display: grid; grid-template-columns: minmax(0, 46rem) minmax(16rem, 26rem); gap: 3rem; align-items: start; }
-    .ti-side .ti-say { margin-top: 1.2rem; }
-  }
-  h3 { font: 400 1.35rem/1.3 var(--r-serif); margin: 0 0 1rem; }
-  .works-presets { margin-bottom: .9rem; }
-  .ti-view { position: relative; }
-  .ti-plot { position: relative; height: clamp(220px, 34vw, 320px); margin: .6rem 0 0 2.9rem; border-bottom: 1px solid var(--rule); }
-  .ti-plot svg { width: 100%; height: 100%; display: block; overflow: visible; }
-  .ti-h { position: absolute; right: calc(100% + .5rem); transform: translateY(-50%); font: 400 .8125rem/1 var(--r-mono); color: var(--ink-faint); white-space: nowrap; }
-  .ti-grid { stroke: var(--rule); stroke-width: 1px; vector-effect: non-scaling-stroke; }
-  .ti-now, .ti-real { fill: none; stroke-width: 2.5px; vector-effect: non-scaling-stroke; }
-  .ti-now { stroke: var(--accent); }
-  .ti-real { stroke: var(--ink-faint); stroke-width: 1.5px; stroke-dasharray: 5 5; }
-  .ti-months { display: grid; grid-template-columns: repeat(12, 1fr); margin-left: 2.9rem; text-align: center; font: 400 .8125rem/2 var(--r-mono); color: var(--ink-faint); }
-  .ti-key { display: flex; flex-wrap: wrap; gap: .2rem 1.4rem; margin: .3rem 0 .6rem; font: 400 .875rem/1.5 var(--r-mono); color: var(--ink-soft); }
-  .ti-key span::before { content: ''; display: inline-block; width: 1.4rem; margin-right: .5rem; vertical-align: middle; border-top: 2.5px solid var(--accent); }
-  .ti-key .k-real::before { border-top: 1.5px dashed var(--ink-faint); }
-  .ti-sky svg { display: block; width: 100%; height: clamp(300px, 46vw, 440px); }
-  .ti-air { fill: none; stroke: rgba(120,160,220,.45); stroke-width: 1px; vector-effect: non-scaling-stroke; }
-  .ti-earth { fill: #16273f; stroke: #7ea6e0; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
-  .ti-hill { fill: none; stroke: #ece7dc; stroke-width: 1.2px; vector-effect: non-scaling-stroke; }
-  .ti-path { fill: none; stroke: var(--accent); stroke-width: 2px; vector-effect: non-scaling-stroke; }
-  .ti-ball { fill: #fff; }
-  .ti-star { display: grid; grid-template-columns: minmax(7rem, 1fr) minmax(0, 2.4fr); gap: 1.4rem; align-items: center; margin-bottom: .6rem; }
-  .ti-disc { display: grid; place-items: center; aspect-ratio: 1; }
-  /* limb darkening: a star is dimmer towards its rim. The glow is set from the light it gives out. */
-  .ti-disc i { width: 56%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 50% 50%, var(--c, #fff) 35%, color-mix(in srgb, var(--c, #fff) 80%, #000) 62%, color-mix(in srgb, var(--c, #fff) 52%, #000) 71%); box-shadow: 0 0 var(--g, 20px) calc(var(--g, 20px) / 4) color-mix(in srgb, var(--c, #fff) 45%, transparent); transition: box-shadow .15s; }
-  .ti-dot, .ti-sun { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; }
-  .ti-dot { background: var(--c, #fff); box-shadow: 0 0 0 2px var(--accent); }
-  .ti-sun { border: 1.5px solid var(--ink-soft); }
-  .ti-sunname { position: absolute; margin: -1.4rem 0 0 .5rem; font: 400 .8125rem/1 var(--r-mono); color: var(--ink-soft); white-space: nowrap; }
-  .ti-xs { position: relative; height: 1.6rem; margin-left: 2.9rem; font: 400 .8125rem/1.8 var(--r-mono); color: var(--ink-faint); }
-  .ti-xs span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
-  .ti-axis { font: 300 .875rem/1.4 var(--r-serif); color: var(--ink-faint); margin: .2rem 0 0; }
-  .ti-slide { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; font: 300 1.0625rem/1.5 var(--r-serif); }
-  .ti-slide output { font: 400 1rem/1.5 var(--r-mono); color: var(--accent); }
-  .ti-slide input { width: 100%; height: 44px; margin: 0; accent-color: #e9c48a; }
-  .ti-side { display: flex; flex-direction: column; }
-  /* the longest sentence sits unseen under the live one, so the box is always tall enough for any of them */
-  .ti-saybox { display: grid; margin-top: .8rem; }
-  .ti-saybox > p { grid-area: 1 / 1; font: 300 1.1875rem/1.5 var(--r-serif); margin: 0; }
-  .ti-saybox > p[aria-hidden] { visibility: hidden; }
-  .works-presets button:hover:not([aria-pressed='true']) { color: var(--ink); border-color: var(--rule); }
-  .ti-both { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1.2rem; align-items: center; }
-  .ti-globe canvas { display: block; width: 100%; height: auto; aspect-ratio: 1; }
-  .ti-globe span { display: block; text-align: center; font: 400 .8125rem/1.5 var(--r-mono); color: var(--ink-faint); }
-  .ti-chartside { min-width: 0; }
-  .ti-chartside .ti-key { margin-left: 2.9rem; }
-  .ti-reset { margin: .2rem 0 0; }
-  .ti-reset button { min-height: 44px; font: 400 .9375rem/1 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); background: none; border: 0; border-bottom: 1px solid var(--rule); padding: .5rem 0; cursor: pointer; }
-  .ti-reset button:hover { color: var(--accent); border-color: var(--accent); }
-  .ti-moon { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: .8rem 1.2rem; }
-  .ti-above, .ti-face { display: flex; flex-direction: column; }
-  .ti-moon .ti-above span, .ti-face span { margin-top: auto; }
-  .ti-moon svg { display: block; width: 100%; }
-  .ti-moon span { display: block; text-align: center; font: 400 .8125rem/1.5 var(--r-mono); color: var(--ink-faint); }
-  .ti-face canvas { display: block; width: 100%; max-width: 15rem; margin: auto; height: auto; aspect-ratio: 1; }
-  .ti-level { grid-column: 1 / -1; }
-  .ti-moon, .ti-kepler { margin-bottom: 1rem; }
-  .ti-orbit, .ti-plane { fill: none; stroke: var(--rule); stroke-width: 1px; vector-effect: non-scaling-stroke; }
-  .ti-plane { stroke-dasharray: 4 4; stroke: var(--ink-faint); }
-  .ti-ray { fill: none; stroke: #e9c48a; stroke-width: 1px; vector-effect: non-scaling-stroke; }
-  .ti-dark { fill: #3a3a40; }
-  .ti-bright { fill: #e8e6e0; }
-  .ti-moon :global(.ti-eclipsed .ti-bright) { fill: #a4553f; }
-  .ti-bright.ti-eclipsed { fill: #a4553f; }
-  .ti-shadow { fill: rgba(130,140,170,.28); }
-  .ti-earthdot { fill: #2f5fa8; }
-  .ti-kepler .ti-ellipse { display: block; width: 100%; height: clamp(220px, 40vw, 360px); }
-  .ti-kepler :global(.ti-slice) { fill: rgba(233,196,138,.20); }
-  .ti-kepler :global(.ti-slice.odd) { fill: rgba(233,196,138,.07); }
-  .ti-kepler :global(.ti-slice.lit) { fill: rgba(255,214,140,.55); }
-  .ti-sunball { fill: #ffd27a; }
-  .ti-sunglow { fill: rgba(255,200,110,.22); }
-  .ti-speed { height: 130px; margin-bottom: .5rem; }
-  .ti-kepler > .ti-axis { margin-bottom: .3rem; }
-  .ti-disc-sun, .ti-planview { display: block; width: 100%; height: clamp(230px, 34vw, 360px); }
-  .ti-plot.ti-low { height: 120px; margin-left: 4.2rem; }
-  .ti-transit .ti-dot { background: #fff; }
-  .ti-marker { fill: none; stroke: #fff; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
-  .ti-plot.ti-low { margin-top: 1.2rem; }
-  /* room for two lines, so nothing below moves when the words change */
-  .ti-view > .ti-axis[data-scale] { min-height: 2.8em; margin-top: .7rem; }
-  .ti-planview .ti-ball.ti-on { fill: none; stroke: #fff; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
-  .ti-strip .ti-dot.ti-on { background: none; }
-  .ti-band { fill: rgba(90,190,120,.24); }
-  .ti-planview :global(.ti-ring) { fill: none; stroke: var(--rule); vector-effect: non-scaling-stroke; }
-  .ti-planview :global(text) { fill: var(--ink-soft); font-family: var(--r-mono); }
-  .ti-mine { fill: none; stroke: #fff; stroke-dasharray: 3 5; vector-effect: non-scaling-stroke; }
-  .ti-strip, .ti-close { position: relative; height: 2.4rem; border-bottom: 1px solid var(--rule); margin-top: .6rem; }
-  .ti-zonebar { position: absolute; top: 0; bottom: 0; background: rgba(90,190,120,.3); }
-  .ti-strip :global([data-marks] i) { position: absolute; bottom: 3px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; }
-  .ti-strip .ti-dot { top: 40%; background: #fff; }
-  .ti-view .ti-xs { margin-left: 0; }
-  .ti-view .ti-xs span:first-child { transform: none; }
-  .ti-view .ti-xs span:last-child { transform: translateX(-100%); }
-  .ti-label { display: flex; flex-wrap: wrap; justify-content: space-between; margin: .5rem 0 .3rem; font: 400 .8125rem/1.5 var(--r-mono); color: var(--ink-faint); }
-  .ti-label b { font-weight: 400; color: var(--ink); }
-  .ti-rainbow { position: relative; overflow: hidden; height: clamp(44px, 8vw, 80px); background: linear-gradient(90deg, #2b0a4a, #4a2bd0 11%, #2f6bff 22%, #22c1d6 34%, #35c75a 45%, #e8e04a 62%, #f59a2c 72%, #e0362c 84%, #5a0f0c); }
-  .ti-rainbow i, .ti-close i { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: #05060a; }
-  .ti-close { background: #d5382c; margin-top: 1.1rem; }
-  .ti-close i { width: 6px; margin-left: -3px; }
-  .ti-close u { position: absolute; left: 50%; top: -6px; bottom: -6px; border-left: 2px dashed #fff; }
-  .ti-ticks { display: flex; justify-content: space-between; font: 400 .8125rem/2 var(--r-mono); color: var(--ink-faint); }
-  .ti-view > .ti-axis { margin-bottom: .6rem; }
-  @media (max-width: 760px) {
-    /* on a phone the slider and its sentence come straight after the picture, so all three are on the screen together */
-    .ti-slide { order: 1; }
-    .ti-saybox { order: 2; margin: .4rem 0 .9rem; }
-    .ti-side .works-presets { order: 3; }
-    .ti-reset { order: 4; }
-    .ti-both { grid-template-columns: minmax(0, 1fr); gap: .3rem; }
-    .ti-globe { width: min(100%, 13rem); margin: 0 auto; }
-    .ti-year .ti-plot { height: 130px; }
-    .ti-kepler .ti-ellipse { height: 220px; }
-    .ti-speed { height: 110px; }
-    .ti-sky svg { height: clamp(260px, 80vw, 340px); }
-    .ti-disc-sun, .ti-planview { height: 220px; }
-    .ti-plot.ti-low { height: 90px; }
-    .ti-light .ti-axis { font-size: .8125rem; }
-    .ti-chart .ti-plot { height: 180px; }
-    .ti-saybox > p { font-size: 1.0625rem; }
-  }
-  /* the cannon's speed always has a line to itself on a phone, or the page jumps when the figure gains a digit */
-  /* the longest figures have a line to themselves at every width, and the star's direction on a narrow one, for the same reason */
-  [data-try='doppler'] .ti-slide output, [data-try='zone'] .ti-slide output { flex-basis: 100%; }
-  @media (max-width: 899px) { .ti-label b { flex-basis: 100%; } }
-  @media (max-width: 520px) { [data-try='cannon'] .ti-slide output, [data-try='transit'] .ti-slide output, [data-try='phases'] .ti-slide output { flex-basis: 100%; } .ti-star { grid-template-columns: minmax(0, 1fr); } .ti-disc { aspect-ratio: auto; height: 9rem; } .ti-disc i { width: auto; height: 6rem; } }
-  @media print { .tryit { display: none; } }
-</style>
