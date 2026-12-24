@@ -10,7 +10,7 @@ const cell = (key: Cell['key'], value: string, unit: string, note: string, label
 const distance = (ly: string, note = 'From the exoplanet.eu catalogue.') => cell('distance', `About ${ly}`, 'light years', note);
 const drawing = (id: string, alt: string) => ({
   src: `/img/exoplanets/globes/${id}.webp`, width: 900, height: 900, kind: 'model' as const, alt,
-  caption: '<b data-k="model">Our drawing.</b> Nobody has seen this planet. The colours and markings are guesses. Credit: Heliocodex.',
+  caption: '<b data-k="model">Artist’s impression.</b> Nobody has seen this planet. The colours and markings are guesses. Credit: Heliocodex.',
 });
 const lost = 'Nobody has seen this planet.';
 
@@ -145,7 +145,7 @@ export const BATCH_2: Exoplanet[] = [
     summary: 'Kepler-22 b was the first planet with a measured size found in the warm zone of a star other than the Sun.',
     lead: 'The first planet of known size found in another star’s warm zone.',
     checked: { what: 'Size, mass limit, year and temperature', on: ON }, catalogue: from('Distance'),
-    picture: { ...drawing('kepler-22-b', 'A drawn pale globe wrapped in grey blue haze and cloud.'), caption: '<b data-k="model">Our drawing.</b> Nobody has seen this planet. The haze and cloud are only one possibility: it may have no surface at all. Credit: Heliocodex.' },
+    picture: { ...drawing('kepler-22-b', 'A drawn pale globe wrapped in grey blue haze and cloud.'), caption: '<b data-k="model">Artist’s impression.</b> Nobody has seen this planet. The haze and cloud are only one possibility: it may have no surface at all. Credit: Heliocodex.' },
     beside: { what: 'Earth', lo: 2.1, hi: 2.1 },
     cells: [
       distance('635'),
@@ -333,6 +333,7 @@ export const BATCH_2: Exoplanet[] = [
     id: 'kepler-16-b', name: 'Kepler-16 b', aliases: ['Kepler-16 (AB)b'], star: 'Kepler-16', constellation: 'Cygnus',
     summary: 'Kepler-16 b is a planet about the size of Saturn that circles two stars at once.',
     lead: 'A planet with two suns in its sky.',
+    go: 'sys:kepler-16.b',
     checked: { what: 'Distance, size, mass and year', on: ON },
     picture: drawing('kepler-16-b', 'A drawn globe banded in cream and grey.'),
     beside: { what: 'Jupiter', lo: 0.75, hi: 0.75 },

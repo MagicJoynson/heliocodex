@@ -3,6 +3,8 @@
 import type { Cell } from '../lib/record';
 import { BATCH_1 } from './exoplanets-1';
 import { BATCH_2 } from './exoplanets-2';
+import { BATCH_3 } from './exoplanets-3';
+import { BATCH_4 } from './exoplanets-4';
 import { NEAR } from './exoplanets-near';
 
 export interface Exoplanet {
@@ -35,7 +37,7 @@ export interface Exoplanet {
 }
 
 /** Flights that are live in the 3D view. A planet page shows its fly button only for these. */
-export const LIVE_FLIGHTS = new Set<string>([...'bcdefgh'].map((l) => `sys:trappist-1.${l}`).concat('sys:proxima.b'));
+export const LIVE_FLIGHTS = new Set<string>([...'bcdefgh'].map((l) => `sys:trappist-1.${l}`).concat('sys:proxima.b', 'sys:51-pegasi.b', 'sys:gj-436.b', 'sys:kepler-16.b', 'sys:hd-80606.b', 'sys:wd-1856.b'));
 
 export const EXOPLANETS: Exoplanet[] = [
   {
@@ -50,7 +52,7 @@ export const EXOPLANETS: Exoplanet[] = [
     picture: {
       src: '/img/exoplanets/globes/trappist-1-e.webp', width: 900, height: 900, kind: 'model',
       alt: 'A drawn globe in red light, with orange land, dark purple patches and thin cloud.',
-      caption: '<b data-k="model">Our drawing.</b> Nobody has seen this planet. The colours and markings are guesses. Credit: Heliocodex.',
+      caption: '<b data-k="model">Artist’s impression.</b> Nobody has seen this planet. The colours and markings are guesses. Credit: Heliocodex.',
     },
     row: [['b', 1.116], ['c', 1.097], ['d', 0.788], ['e', 0.920], ['f', 1.045], ['g', 1.129], ['h', 0.755]].map(([letter, radius]) => ({ letter: letter as string, radius: radius as number, go: `sys:trappist-1.${letter}` })),
     cells: [
@@ -115,10 +117,10 @@ export const EXOPLANETS: Exoplanet[] = [
       alt: 'An orange ring of dust seen at a slant round a black disc, with a bright round point to the right of the middle: the planet.',
       caption: '<b data-k="photograph">A photograph, in infrared light.</b> The planet is the bright point right of the middle. The star is hidden behind a mask. Reduced in size. Credit: ESO/A. Müller et al., CC BY 4.0.',
     },
-    beside: { what: 'Jupiter', lo: 1.8, hi: 3.6 },
+    beside: { what: 'Jupiter', lo: 1.4, hi: 3.7 },
     cells: [
       { key: 'distance', label: '', value: 'About 370', unit: 'light years', note: 'From the measured distance of its star, 113 parsecs.' },
-      { key: 'size', label: '', value: '1.8 to 3.6', unit: 'Jupiters across', note: 'What we measure may be dust round the planet, wider than the planet itself.' },
+      { key: 'size', label: '', value: '1.4 to 3.7', unit: 'Jupiters across', note: 'Studies disagree: 1.4 to 3.7 (2018), about 3 (2020) and 1.8 to 3.6 (2021). Some of this may be dust round the planet.' },
       { key: 'temperature', label: '', value: 'About 900', unit: '°C', note: 'Readings of its light range from about 800 to 1,100 °C.' },
       { key: 'mass', label: '', value: 'Under 10', unit: 'Jupiters', note: 'Models of its brightness suggest about 3. The orbits of the two planets give only the upper limit (2021).' },
       { key: 'orbit', label: 'From its star', value: 'About 21', unit: 'Earth distances', note: 'That is 21 times the Earth’s distance from the Sun, a little further out than Uranus. Its path is slightly oval.' },
@@ -152,7 +154,7 @@ export const EXOPLANETS: Exoplanet[] = [
     lessons: ['how-the-planets-formed', 'how-planets-are-found'],
     sources: [
       { label: 'Keppler and others (2018): the discovery and the distance', url: 'https://arxiv.org/abs/1806.11568' },
-      { label: 'Müller and others (2018): the star, its size and temperature', url: 'https://arxiv.org/abs/1806.11567' },
+      { label: 'Müller and others (2018): the planet’s orbit, size and temperature', url: 'https://arxiv.org/abs/1806.11567' },
       { label: 'Wang and others (2021): mass, orbit, size, temperature and age', url: 'https://arxiv.org/abs/2101.04187' },
       { label: 'Stolker and others (2020): a wide, dusty outer layer', url: 'https://arxiv.org/abs/2009.04483' },
       { label: 'Haffert and others (2019): the second planet, and gas falling onto both', url: 'https://arxiv.org/abs/1906.01486' },
@@ -162,6 +164,6 @@ export const EXOPLANETS: Exoplanet[] = [
     ],
   },
   ...BATCH_1,
-  ...BATCH_2,
+  ...BATCH_2, ...BATCH_3, ...BATCH_4,
   ...NEAR,
 ];

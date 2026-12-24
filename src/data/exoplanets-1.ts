@@ -12,7 +12,7 @@ const distance = (ly: string) => cell('distance', `About ${ly}`, 'light years', 
 
 const drawing = (id: string, alt: string, note = 'Nobody has seen its face. The colours and markings are guesses.') => ({
   src: `/img/exoplanets/globes/${id}.webp`, width: 900, height: 900, kind: 'model' as const, alt,
-  caption: `<b data-k="model">Our drawing.</b> ${note} Credit: Heliocodex.`,
+  caption: `<b data-k="model">Artist’s impression.</b> ${note} Credit: Heliocodex.`,
 });
 
 export const BATCH_1: Exoplanet[] = [
@@ -20,6 +20,7 @@ export const BATCH_1: Exoplanet[] = [
     id: '51-pegasi-b', name: '51 Pegasi b', aliases: ['51 Peg b'], star: '51 Pegasi', constellation: 'Pegasus',
     summary: '51 Pegasi b is the giant planet that changed astronomy: the first found round a star like the Sun, circling it in about four days.',
     lead: 'The planet that showed other solar systems could be nothing like our own.',
+    go: 'sys:51-pegasi.b',
     checked: { what: 'Mass, year and orbit', on: ON }, catalogue: EU,
     picture: drawing('51-pegasi-b', 'A drawn globe banded in dusty pink and mauve.'),
     beside: { what: 'Jupiter', lo: 1.0, hi: 1.9 },
