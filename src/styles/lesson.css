@@ -96,7 +96,7 @@ body:has(.lesson) { background: #0b0b0c; }
    size; what shrinks is the air between steps, the held picture (so a short run is not padded to a whole screen) and
    the gaps round what follows. The opening stops a little short of the window, so the next thing shows under it. */
 @media (min-width: 861px) {
-  .l-hero { height: calc(100svh - var(--header-h) - 5rem); }
+  .l-hero { height: calc(100svh - var(--header-h) - 7rem); }
   .run { --gap: 1.75rem; }
   .story > .hang { padding: 1.6rem 0 1.4rem; }
   .run-pic { min-height: min(100svh - var(--header-h), 36rem); }
