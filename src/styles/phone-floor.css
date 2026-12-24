@@ -19,7 +19,7 @@
   .ledger-kicker, .drawn-list span, .plate-world, .plate figcaption, .wo-badge span, .wo-facts dt, .plate-holder::after { font-size: .9375rem !important; }
   /* words inside drawings that are drawn at roughly one pixel to the unit */
   .wm-vs text, .up-ring .r-alt, .up-ring .r-dir { font-size: .9375rem !important; }
-  .narrow .t-sub { font-size: 13px !important; } /* inside a drawing that is scaled to the screen; the longest line must stay inside it */
+  .narrow .t-sub { font-size: 14px !important; } /* inside a drawing that is scaled to the screen; the longest line must stay inside it */
   /* drawings shown at about 0.6 of their own size (600-unit viewBox in a 358 px column) */
   .wo-size .s-t { font-size: 22px !important; }
   .profile svg text { font-size: 37px !important; } /* the whole drawing fits the screen, so its lettering is drawn larger */
