@@ -7,7 +7,7 @@
   "decDeg": 51.7574,
   "distancePc": 75,
   "distanceSource": "Triaud et al. 2022",
-  "source": "Doyle et al. 2011",
+  "source": "Doyle et al. 2011; the red sun’s warmth from Moorman et al. 2018",
   "sourceUrl": "https://arxiv.org/abs/1109.3432",
   "star": { "radiusSun": 0.6489, "tempK": 4450 },
   "companion": { "radiusSun": 0.22623, "tempK": 3308, "aAu": 0.2243, "periodDays": 41.079, "shareA": 0.227 },

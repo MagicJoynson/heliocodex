@@ -1,8 +1,8 @@
 // HD 80606 b: a stretched orbit, and the planet warming as it swings past its star.
-// Read at source (Sikora et al. 2024, arXiv 2407.12456): 111.4 days, eccentricity 0.932, 0.88 AU out to 0.03 AU in,
+// Read at source (Sikora et al. 2024, arXiv 2407.12456): 111.4 days, eccentricity 0.932, 0.89 AU out to 0.031 AU in,
 // and the warmth Webb measured over 21 hours round closest approach. Outside those hours it is a simple model.
 
-export const SWING = { period: 111.436765, e: 0.93183, far: 0.88, near: 0.03, cold: 300, hot: 1500, /** hours to close most of a gap in warmth (the Spitzer figure the paper quotes) */ lag: 4.5 };
+export const SWING = { period: 111.436765, e: 0.93183, far: 0.889, near: 0.0314, cold: 300, hot: 1500, /** hours to close most of a gap in warmth (the Spitzer figure the paper quotes) */ lag: 4.5 };
 const A = (SWING.far + SWING.near) / 2;
 
 /** where it is `days` after closest approach: x towards that point, z a quarter turn on, both in AU */
