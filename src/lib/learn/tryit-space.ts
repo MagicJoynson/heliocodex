@@ -480,12 +480,12 @@ export function fuel({ host, slider, value, presets, press, told }: Parts): Cont
     stars.style.opacity = String(going ? clamp01(climb * 1.6 - 0.4) * (falls ? 1 - after * 0.7 : 1) : 0);
     ground.setAttribute('transform', `translate(0 ${done * 220})`);
     earth.setAttribute('cy', String(900 - 75 * clamp01((done - 0.3) / (n * 0.7)) + (falls ? 110 * after : 0))); // the curve sinks as the blue comes back
-    moon.style.opacity = String(stays && flight.speed >= 12 ? after : 0);
+    moon.style.opacity = String(stays && flight.speed >= 12.4 ? after : 0);
     legend.style.display = going ? 'none' : '';
     const speedNow = flight.reached * climb;
     sFar.textContent = going ? `${speedNow.toFixed(1)} of ${flight.speed.toFixed(1)} km/s` : '';
     sWhat.textContent = !going ? '' : done < n ? (n > 1 ? `Stage ${now + 1} of ${n}` : 'Climbing')
-      : !flight.ok ? 'Tanks dry. Falls back' : up ? 'Up, then back down' : flight.speed >= 12 ? 'Off to the Moon' : 'In orbit';
+      : !flight.ok ? 'Tanks dry. Falls back' : up ? 'Up, then back down' : flight.speed >= 12.4 ? 'Off to the Moon' : 'In orbit';
   };
   const draw = () => {
     cancelAnimationFrame(queued);
@@ -527,7 +527,7 @@ export function fuel({ host, slider, value, presets, press, told }: Parts): Cont
     tTank.textContent = r.cargo ? `Tanks, engines ${pc(1 - r.fuel - r.cargo)}` : 'for any cargo';
     tCargo.textContent = !r.cargo ? '' : vast ? 'Cargo under 1%' : `Cargo ${pc(r.cargo)}`;
     for (const k of host.querySelectorAll<SVGElement>('[data-key]')) k.style.display = r.cargo ? '' : 'none';
-    big.textContent = !r.cargo ? 'Not quite' : vast ? 'Barely' : `${tonnes < 100 ? Math.round(tonnes) : Number(tonnes.toPrecision(2))} tonnes`;
+    big.textContent = !r.cargo ? 'Not quite' : vast ? 'Barely' : `${tonnes < 10 ? tonnes.toFixed(1) : tonnes < 100 ? Math.round(tonnes) : Number(tonnes.toPrecision(2))} tonnes`;
     after.textContent = !r.cargo ? `With tanks we can build today it gains only ${r.reached.toFixed(1)} of the ${speed.toFixed(1)} km a second, even carrying nothing.`
       : vast ? 'Hundreds of tonnes must leave the ground for each tonne of cargo.' : 'must leave the ground for every tonne of cargo that arrives.';
     const one = picked.stages === 1;
