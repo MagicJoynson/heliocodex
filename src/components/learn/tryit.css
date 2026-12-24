@@ -13,15 +13,17 @@
   min-width: 0;
 }
 
-@media (min-width: 1560px) {
+/* from 1280px the picture and its controls sit side by side, so one control does not take more than a screen
+   (narrower than that the drawings' lettering would drop under 12px) */
+@media (min-width: 1280px) {
   [data-try] .ti-body {
     max-width: none;
   }
 
   [data-try] .ti-cols {
-    grid-template-columns: minmax(0, 46rem) minmax(16rem, 26rem);
+    grid-template-columns: minmax(0, 46rem) minmax(16rem, 22rem);
     align-items: start;
-    gap: 3rem;
+    gap: 2.5rem;
     display: grid;
   }
 

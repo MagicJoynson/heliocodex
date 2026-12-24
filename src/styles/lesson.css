@@ -92,6 +92,23 @@ body:has(.lesson) { background: #0b0b0c; }
 }
 @media (prefers-reduced-motion: reduce) { .is-live .story-steps li, .is-live .story-steps li .prose { transition: none; } }
 
+/* ---- on a wide screen the lesson is kept short (HR-009: no first look longer than nine screens). The text keeps its
+   size; what shrinks is the air between steps, the held picture (so a short run is not padded to a whole screen) and
+   the gaps round what follows. The opening stops a little short of the window, so the next thing shows under it. */
+@media (min-width: 861px) {
+  .l-hero { height: calc(100svh - var(--header-h) - 5rem); }
+  .run { --gap: 1.75rem; }
+  .story > .hang { padding: 1.6rem 0 1.4rem; }
+  .run-pic { min-height: min(100svh - var(--header-h), 36rem); }
+  .story-stage { height: min(100svh - var(--header-h), 36rem); top: calc(var(--header-h) + max(0px, (100svh - var(--header-h) - 36rem) / 2)); }
+  .story-steps .prose figure.photo img { width: auto; max-width: min(100%, 34rem); height: auto; max-height: 300px; }
+  .lesson .l-rest { padding-top: 2.5rem; }
+  .l-next { margin-bottom: 1.5rem; }
+  .deeper { padding-bottom: 2rem; }
+  .deeper h2 { font-size: 1.85rem; margin: 0 0 .4rem; }
+  .works { padding: 1.8rem 0 2rem; }
+}
+
 /* ---- what follows the story */
 .l-next { margin: 0 0 clamp(32px, 5vw, 56px); }
 .l-next .btn { text-align: left; line-height: 1.35; }
