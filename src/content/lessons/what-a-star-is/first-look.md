@@ -52,6 +52,6 @@ The Sun is somewhere in the middle, and brighter than most of its neighbours.
 
 **Pairs and families.** Many stars come in pairs or small families, circling one another. About four in ten stars like the Sun have at least one partner. So the Sun, on its own, is no oddity.
 
-**How many there are.** On a dark night you can see a few thousand stars with the naked eye, and there are about 9,000 over the whole sky, north and south together. A telescope shows a vast number more. Our own galaxy, the Milky Way, holds a few hundred billion, and the European Space Agency's Gaia spacecraft has made measurements of about two billion stars and other objects.
+**How many there are.** On a dark night you can see a few thousand stars with the naked eye, and there are about 8,700 over the whole sky, north and south together. A telescope shows a vast number more. Our own galaxy, the Milky Way, holds a few hundred billion, and the European Space Agency's Gaia spacecraft has made measurements of about two billion stars and other objects.
 
 **Where the elements came from.** The first stars were made almost entirely of hydrogen and helium. Most of the other elements in your body, such as the carbon, oxygen and iron, were made inside stars and spread out when they died.

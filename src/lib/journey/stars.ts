@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 
 /**
- * The real night sky: the 8,700 or so stars of magnitude 6.5 or brighter in the HYG database (see
+ * The real night sky: the stars of magnitude 6.5 or brighter in the HYG database (see
  * scripts/build-stars.py), placed by their true positions, sized by brightness and coloured by their B-V index.
  * A heavily blurred Milky Way map sits behind them for the diffuse glow only.
  */

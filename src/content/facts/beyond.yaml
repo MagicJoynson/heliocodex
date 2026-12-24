@@ -9,7 +9,7 @@ facts:
     basis: worked-out
     source: { label: "NASA, where the Voyagers are now", url: "https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/" }
   - id: naked-eye-stars
-    text: "From the whole Earth, about 9,000 stars are bright enough to see without a telescope. From one dark place at one moment you can see perhaps 2,500 of them."
+    text: "From the whole Earth, about 8,700 stars are bright enough to see without a telescope. From one dark place at one moment you can see perhaps 2,500 of them."
     about: [night-sky]
     basis: worked-out
     source: { label: "Yale Bright Star Catalogue, via NASA HEASARC", url: "https://heasarc.gsfc.nasa.gov/w3browse/star-catalog/bsc5p.html" }
