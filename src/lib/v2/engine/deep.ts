@@ -1017,13 +1017,15 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     // the Sun's neighbours by name, faint or not, while you are among them
     const neighbours = smooth(0.3, 1.5, dS) * (1 - smooth(60, 150, dS));
     const reach = Math.max(4, dS * 0.9);
-    if (neighbours > 0.01 && starNames.length) {
+    // on a phone inside a planet system the few names are its own planets' and the Sun's: far-off stars only crowd them
+    const crowded = !!view.quiet && (view.widthPx <= 600 || view.heightPx <= 500);
+    if (neighbours > 0.01 && starNames.length && !crowded) {
       const near = starNames.filter((s) => len(s.p) < reach).sort((a, b) => len(a.p) - len(b.p)).slice(0, 14);
       for (const s of near) if (s.i !== hidden.value && !view.skip?.includes(s.i)) tag(s.name, rel(s.p), neighbours, view, view.planets?.(s.p) ? 'host' : 'star', `star:${s.i}`);
     }
     // otherwise the brightest named stars, once you are out among them
     const starsOn = smooth(0.02, 0.2, dS) * (1 - smooth(3000, 8000, dS)) * (1 - neighbours);
-    if (starsOn > 0.01 && starNames.length) {
+    if (starsOn > 0.01 && starNames.length && !crowded) {
       const scored: { name: string; d: V3; p: V3; m: number; i: number }[] = [];
       for (const s of starNames) {
         const r = rel(s.p);
