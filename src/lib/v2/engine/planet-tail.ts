@@ -37,10 +37,12 @@ export function planetTail(p: { orbit: number; planet: number; /** the star's ra
     // flow that points at the eye looks round, not long
     const sideways: N = length(seen).div(unit).div(length(going).max(0.0001)); // the group is scaled, and this is a share, not a size
     const draw: N = step(wide.mul(clear), away); // never one mote filling the eye
-    mat.scaleNode = vec2(max(long.mul(sideways), wide), wide).mul(draw);
+    // from far off each mote is drawn broader and fainter, so that the whole is smooth and no single one shows
+    const soft: N = smoothstep(500, 3500, away).mul(p.sharp === false ? 2.2 : 1.6).add(1);
+    mat.scaleNode = vec2(max(long.mul(sideways), wide.mul(soft)), wide.mul(soft)).mul(draw);
     const d: N = length((uv() as N).sub(0.5));
     mat.colorNode = colour;
-    mat.opacityNode = exp(d.mul(d).mul(-18)).mul(smoothstep(0.5, 0.3, d)).mul(opacity(away)).mul(thinned).mul(smoothstep(wide.mul(clear), wide.mul(clear * 3.5), away));
+    mat.opacityNode = exp(d.mul(d).mul(-18)).mul(smoothstep(0.5, 0.3, d)).mul(opacity(away)).mul(thinned).mul(smoothstep(wide.mul(clear), wide.mul(clear * 3.5), away)).div(pow(soft, float(0.85)));
     const sprite = new THREE.Sprite(mat);
     sprite.count = n;
     sprite.frustumCulled = false;

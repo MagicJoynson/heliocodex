@@ -1,8 +1,8 @@
 {
   "id": "gj-436",
   "name": "GJ 436",
-  "about": "A small red star whose planet trails hydrogen, its tail drawn as an artist’s impression",
-  "note": "The planet’s year and size are measured, and the tail has been seen in ultraviolet light. The tail’s shape and colour are an artist’s impression, and so is the planet’s look. The orbit is drawn as a circle: it is slightly oval",
+  "about": "A planet trailing hydrogen: an artist’s impression",
+  "note": "The gas is seen only in ultraviolet light. The tail’s shape and the planet’s look are ours. The orbit is really slightly oval",
   "raDeg": 175.5458,
   "decDeg": 26.7064,
   "distancePc": 10.2,
@@ -11,6 +11,6 @@
   "sourceUrl": "https://arxiv.org/abs/1409.4038",
   "star": { "radiusSun": 0.455, "tempK": 3416 },
   "planets": [
-    { "letter": "b", "periodDays": 2.64389803, "transitBjd": 2454865.084034, "aAu": 0.0308, "radiusEarth": 4.1, "lightEarth": 27, "kind": "neptune", "tail": true, "say": "This planet is losing hydrogen into a vast tail, drawn here as an artist’s impression. Telescopes see the gas in ultraviolet light; eyes would not. The planet’s look is our drawing too. Its size and year are measured", "look": "A ball of gas a little over four times as wide as the Earth", "line": "2.6 days a year. About four times as wide as the Earth, and losing hydrogen into a tail." }
+    { "letter": "b", "periodDays": 2.64389803, "transitBjd": 2454865.084034, "aAu": 0.0308, "radiusEarth": 4.1, "lightEarth": 27, "kind": "neptune", "tail": true, "say": "A planet losing hydrogen: an artist’s impression. The gas shows only in ultraviolet light. Its size and year are measured", "look": "A ball of gas a little over four times as wide as the Earth", "line": "2.6 days a year. About four times as wide as the Earth, and losing hydrogen into a tail." }
   ]
 }
