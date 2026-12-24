@@ -22,6 +22,11 @@ terms:
     more: "Water is 1,000 kg per cubic metre and the Earth averages 5,513. Saturn averages 687, less than water."
     lesson: three-kinds-of-planet
     see: [mass]
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, Saturn fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html" }
+        - { label: "NASA, Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
   - id: orbit
     term: Orbit
     short: "The path one body follows around another, held there by gravity."
@@ -40,12 +45,22 @@ terms:
     more: "Close above the Earth it is about 7.8 km/s. The Earth itself goes round the Sun at 29.8 km/s."
     see: [escape-velocity, orbit]
     lesson: what-an-orbit-is
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, Earth fact sheet (the 7.8 km/s is our sum from it)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
   - id: escape-velocity
     term: Escape velocity
     short: "The speed needed to leave a body for good without any further push."
     more: "It is 11.2 km/s from the surface of the Earth, 2.4 km/s from the Moon and about 618 km/s from the visible surface of the Sun."
     lesson: leaving-and-arriving
     see: [orbital-velocity, gravity]
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
+        - { label: "NASA, Moon fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
+        - { label: "NASA, Sun fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
   - id: ellipse
     term: Ellipse
     short: "A stretched circle, the shape of every closed orbit."
@@ -58,6 +73,12 @@ terms:
     more: "The Earth's is 0.0167, Mars's is 0.0935 and Halley's Comet's is 0.967."
     see: [ellipse, perihelion, aphelion]
     lesson: keplers-laws
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
+        - { label: "NASA, Mars fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html" }
+        - { label: "NASA, comet fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/cometfact.html" }
   - id: semi-major-axis
     term: Semi-major axis
     short: "Half the longest width of an elliptical orbit, which serves as its average size."
@@ -70,12 +91,22 @@ terms:
     more: "The Earth reaches it in early January, at about 147.1 million km."
     see: [aphelion, periapsis, eccentricity]
     lesson: keplers-laws
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
+        - { label: "US Naval Observatory, dates of the seasons", url: "https://aa.usno.navy.mil/data/Earth_Seasons" }
   - id: aphelion
     term: Aphelion
     short: "The point of an orbit furthest from the Sun."
     more: "The Earth reaches it in early July, at about 152.1 million km."
     see: [perihelion, apoapsis]
     lesson: keplers-laws
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
+        - { label: "US Naval Observatory, dates of the seasons", url: "https://aa.usno.navy.mil/data/Earth_Seasons" }
   - id: periapsis
     term: Periapsis
     lesson: keplers-laws
@@ -95,24 +126,40 @@ terms:
     short: "The time taken to go once round an orbit."
     more: "For the Earth it is 365.256 days measured against the stars."
     see: [semi-major-axis, synodic-period, keplers-laws]
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
   - id: synodic-period
     term: Synodic period
     short: "The time for two bodies to come back to the same line-up as seen from a third."
     more: "The Moon orbits the Earth in 27.32 days, but its phases repeat every 29.53 days because the Earth has moved on round the Sun in the meantime."
     see: [orbital-period, phase]
     lesson: phases-and-eclipses
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, Moon fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
   - id: keplers-laws
     term: Kepler's laws
     short: "Three rules, found by Johannes Kepler between 1609 and 1619, that describe how planets move round the Sun."
     more: "Orbits are ellipses with the Sun at one focus; a planet sweeps out equal areas in equal times; and the square of the period goes as the cube of the orbit's size."
     see: [ellipse, semi-major-axis, orbital-period]
     lesson: keplers-laws
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, orbits and Kepler’s laws", url: "https://science.nasa.gov/solar-system/orbits-and-keplers-laws/" }
   - id: inclination
     term: Inclination
     lesson: phases-and-eclipses
     short: "The tilt of an orbit against a chosen flat plane, usually the ecliptic or the equator of the planet being orbited."
     more: "The Moon's orbit is tilted by about 5.1° to the ecliptic, which is why there is not an eclipse every month."
     see: [node, ecliptic]
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, Moon fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
   - id: node
     term: Node
     short: "One of the two points where a tilted orbit crosses the plane it is measured against."
@@ -137,17 +184,33 @@ terms:
     short: "The balance point that two bodies both go round."
     more: "For the Earth and Moon it lies inside the Earth, about 4,670 km from the centre. For the Sun and Jupiter it lies just outside the Sun's surface."
     see: [orbit, mass]
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, Moon fact sheet (the distances are our sums)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
+        - { label: "NASA, Jupiter fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html" }
+        - { label: "NASA, Sun fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
   - id: hill-sphere
     term: Hill sphere
     short: "The region around a planet where its own gravity wins over the Sun's, so a moon can stay."
     more: "The Earth's reaches out about 1.5 million km, roughly four times the distance of the Moon."
     see: [lagrange-point, irregular-moon]
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, Earth fact sheet (the distance is our sum)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
+        - { label: "NASA, Sun fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
+        - { label: "NASA, Moon fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
   - id: lagrange-point
     term: Lagrange point
     also: [L1, L2, L4, L5]
     short: "One of five places where a small object can keep step with two larger ones."
     more: "The James Webb Space Telescope circles the point called L2, about 1.5 million km from the Earth on the side away from the Sun."
     see: [trojan, hill-sphere]
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, Webb’s orbit", url: "https://science.nasa.gov/mission/webb/orbit/" }
   - id: tide
     term: Tide
     short: "The stretching of one body by another's gravity, which pulls harder on the near side than on the far side."
@@ -204,6 +267,10 @@ terms:
     more: "A total one is possible only because the Sun is about 400 times wider than the Moon and about 400 times further away."
     see: [lunar-eclipse, umbra, penumbra, node]
     lesson: phases-and-eclipses
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, the geometry of eclipses", url: "https://science.nasa.gov/eclipses/geometry/" }
   - id: lunar-eclipse
     term: Lunar eclipse
     short: "When the Moon passes through the Earth's shadow."
@@ -240,9 +307,13 @@ terms:
     term: Gravity assist
     also: [slingshot, flyby, swing-by]
     short: "Passing close to a moving planet to gain or lose speed without using fuel."
-    more: "Voyager 2 used four in a row to reach Neptune in twelve years."
+    more: "Voyager 2 used three in a row, at Jupiter, Saturn and Uranus, to reach Neptune twelve years after launch."
     see: [transfer-orbit, gravity]
     lesson: leaving-and-arriving
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, Voyager 2", url: "https://science.nasa.gov/mission/voyager/voyager-2/" }
   - id: general-relativity
     term: General relativity
     short: "Einstein's theory that gravity is the bending of space and time by mass and energy."
@@ -253,6 +324,6 @@ terms:
     term: Milankovitch cycles
     also: [orbital cycles]
     short: "Slow, regular changes in the shape of the Earth's orbit and the tilt and wobble of its axis, which Milutin Milankovitch proposed as a pacemaker of the ice ages."
-    more: "The orbit changes from nearly circular to more oval on a cycle of about 100,000 years. The axial tilt varies between about 22 and 24 degrees every 41,000 years. The axis wobbles over 19,000 to 23,000 years. NASA says the climate record peaks at those intervals, although tangled feedbacks make the relationship complex and other factors must have contributed as well."
+    more: "The orbit changes from nearly circular to more oval on a cycle of about 100,000 years. The axial tilt varies between 22.1 and 24.5 degrees every 41,000 years. The axis wobbles over 19,000 to 23,000 years. NASA says the climate record peaks at those intervals, although tangled feedbacks make the relationship complex and other factors must have contributed as well."
     see: [eccentricity, axial-tilt, precession]
     lesson: the-earth-as-a-planet

@@ -16,11 +16,19 @@ terms:
     short: "The lightest and commonest element, a single proton with a single electron."
     more: "It makes up about 74% of the Sun’s outer layers by mass."
     see: [helium, nuclear-fusion]
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "Asplund and others, The chemical composition of the Sun", url: "https://arxiv.org/abs/0909.0948" }
   - id: helium
     term: Helium
     short: "The second lightest element, and what the Sun makes from hydrogen."
     more: "It is about 25% of the Sun by mass. Everything heavier adds up to under 2%."
     see: [hydrogen, nuclear-fusion]
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "Asplund and others, The chemical composition of the Sun", url: "https://arxiv.org/abs/0909.0948" }
   - id: nuclear-fusion
     term: Nuclear fusion
     also: [fusion]
@@ -28,11 +36,19 @@ terms:
     more: "Each second the Sun turns about 600 million tonnes of hydrogen into helium, and about 4 million tonnes of that leaves as light."
     see: [solar-core, hydrogen, helium, neutrino]
     lesson: what-the-sun-is
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, Sun fact sheet (the 600 million tonnes is our sum from it)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
   - id: neutrino
     term: Neutrino
     short: "A particle with almost no mass that passes through ordinary matter nearly untouched."
     more: "Fusion in the Sun's core makes them in huge numbers. Tens of billions pass through each square centimetre of you every second, day and night."
     see: [nuclear-fusion, solar-core]
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "Haxton and others, Solar neutrinos: status and prospects", url: "https://arxiv.org/abs/1208.5723" }
   - id: solar-core
     term: Core (of the Sun)
     also: [core]
@@ -40,29 +56,50 @@ terms:
     more: "The temperature at the centre is about 15.7 million kelvin."
     see: [nuclear-fusion, radiative-zone]
     lesson: what-the-sun-is
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA Marshall, the solar interior", url: "https://solarscience.msfc.nasa.gov/interior.shtml" }
+        - { label: "NASA, Sun fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
   - id: radiative-zone
     term: Radiative zone
     short: "The thick layer round the Sun's core where energy works its way outward as light, absorbed and given out again countless times."
     more: "The gas is so dense that energy takes about 170,000 years to get from the core to just under the surface."
     see: [solar-core, convective-zone]
     lesson: what-the-sun-is
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, Sun facts", url: "https://science.nasa.gov/sun/facts/" }
   - id: convective-zone
     term: Convective zone
     also: [convection zone]
     short: "The outer third of the Sun, where heat is carried up by rising and sinking gas, like water at a rolling boil."
     see: [radiative-zone, granule, photosphere]
     lesson: what-the-sun-is
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA Marshall, the solar interior", url: "https://solarscience.msfc.nasa.gov/interior.shtml" }
   - id: photosphere
     term: Photosphere
     short: "The layer of the Sun that we see, where the gas turns clear enough for light to get out."
     more: "It is a few hundred kilometres deep and about 5,772 K. The Sun has no solid surface, and this is the nearest thing to one."
     see: [granule, sunspot, chromosphere]
     lesson: what-the-sun-is
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, Sun fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
   - id: granule
     term: Granule
     short: "The top of a column of hot gas rising at the Sun's surface, about 1,000 to 1,500 km across."
     more: "Each lasts ten minutes or so before it cools, sinks at its edges and is replaced."
     see: [convective-zone, photosphere]
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "Rincon and Rieutord, The Sun’s supergranulation", url: "https://arxiv.org/abs/1005.5376" }
   - id: sunspot
     term: Sunspot
     short: "A darker, cooler patch on the Sun where strong magnetism holds back the heat rising from below."
@@ -74,6 +111,11 @@ terms:
     more: "The Sun's magnetic poles swap over at each peak, so the full magnetic cycle is about 22 years."
     lesson: the-active-sun
     see: [sunspot, solar-flare]
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, Sun fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
+        - { label: "Christensen-Dalsgaard, Helioseismology", url: "https://arxiv.org/abs/astro-ph/0207403" }
   - id: chromosphere
     term: Chromosphere
     short: "The thin layer just above the Sun's visible surface, seen as a red rim during a total eclipse."
@@ -83,11 +125,19 @@ terms:
     short: "The Sun's thin outer atmosphere, which at over a million kelvin is far hotter than the surface beneath it."
     more: "Why it is so hot is not fully settled. By eye it can be seen only during a total solar eclipse."
     see: [chromosphere, solar-wind, x-rays]
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA Marshall, the corona", url: "https://solarscience.msfc.nasa.gov/corona.shtml" }
   - id: solar-wind
     term: Solar wind
     short: "A stream of charged particles that blows outward from the Sun all the time."
     more: "It passes the Earth at several hundred kilometres per second."
     see: [corona, heliosphere, aurora, magnetosphere]
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA Marshall, the solar wind", url: "https://solarscience.msfc.nasa.gov/SolarWind.shtml" }
   - id: solar-flare
     term: Solar flare
     lesson: the-active-sun
@@ -99,6 +149,10 @@ terms:
     short: "A huge cloud of plasma thrown off the Sun, which can reach the Earth in about 15 hours to several days."
     more: "When one arrives it can set off bright aurorae and disturb power grids and satellites."
     see: [solar-flare, aurora, solar-wind]
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NOAA, coronal mass ejections", url: "https://www.swpc.noaa.gov/phenomena/coronal-mass-ejections" }
   - id: aurora
     term: Aurora
     also: [northern lights, southern lights]
@@ -108,8 +162,13 @@ terms:
   - id: heliosphere
     term: Heliosphere
     short: "The bubble that the solar wind blows in the thin gas between the stars."
-    more: "Voyager 1 crossed its edge in 2012 at about 121 au from the Sun, and Voyager 2 in 2018 at about 119 au."
+    more: "Voyager 1 crossed its edge in 2012 at about 122 au from the Sun, and Voyager 2 in 2018 at about 119 au."
     see: [solar-wind, heliopause]
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, Voyager’s interstellar mission", url: "https://science.nasa.gov/mission/voyager/interstellar-mission/" }
+        - { label: "Dialynas and others, Voyager 2’s crossing of the heliopause", url: "https://arxiv.org/abs/1907.03425" }
   - id: heliopause
     term: Heliopause
     short: "The edge of the heliosphere, where the solar wind is stopped by the gas between the stars."
@@ -120,3 +179,8 @@ terms:
     short: "The long, steady part of a star's life while it fuses hydrogen in its core."
     more: "The Sun is about 4.6 billion years into a main-sequence life of roughly 10 billion."
     see: [star, nuclear-fusion]
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, Sun facts", url: "https://science.nasa.gov/sun/facts/" }
+        - { label: "NASA, star types (the 10 billion years is our sum from the two)", url: "https://science.nasa.gov/universe/stars/types/" }

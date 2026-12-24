@@ -7,6 +7,10 @@ terms:
     more: "It is fixed by definition at exactly 149,597,870.7 km, which light crosses in about 8 minutes 19 seconds."
     see: [light-year, parsec, light-time]
     lesson: measuring-distance
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "JPL, astrodynamic parameters", url: "https://ssd.jpl.nasa.gov/astro_par.html" }
   - id: light-year
     term: Light year
     also: [ly, light-year]
@@ -21,6 +25,10 @@ terms:
     more: "It is how far away you would have to stand for the gap between the Earth and the Sun to look one arcsecond wide. One parsec is 206,265 au."
     see: [parallax, arcsecond, light-year]
     lesson: measuring-distance
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "JPL, astrodynamic parameters (3.26 and 206,265 are our sums)", url: "https://ssd.jpl.nasa.gov/astro_par.html" }
   - id: light-time
     term: Light time
     also: [light second, light minute, light hour]
@@ -28,6 +36,11 @@ terms:
     more: "The Moon is about 1.3 light seconds away, the Sun 8.3 light minutes, and Neptune a little over 4 light hours."
     see: [speed-of-light, light-year, look-back-time]
     lesson: measuring-distance
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, Moon fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
+        - { label: "NASA, Neptune fact sheet (the times are our sums)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html" }
   - id: power-of-ten
     term: Power of ten
     also: [order of magnitude]
@@ -39,14 +52,23 @@ terms:
     term: Arcsecond
     also: [arcminute, second of arc]
     short: "A very small angle, one 3,600th of a degree."
-    more: "The full Moon is about 1,800 arcseconds wide. A one pound coin looks one arcsecond wide from nearly 5 km away."
+    more: "The full Moon is about 1,900 arcseconds wide. A one pound coin looks one arcsecond wide from nearly 5 km away."
     see: [parallax, parsec]
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, Moon fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
+        - { label: "Royal Mint, the one pound coin (the 5 km is our sum)", url: "https://www.royalmint.com/discover/uk-coins/coin-design-and-specifications/one-pound-coin/" }
   - id: parallax
     term: Parallax
     short: "The small shift of a nearby star against far ones as the Earth moves round the Sun."
     more: "The size of the shift gives the distance directly. Even the nearest star, Proxima Centauri, shifts by only 0.77 arcseconds."
     see: [parsec, arcsecond]
     lesson: measuring-distance
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "RECONS, the nearest 100 star systems", url: "http://www.recons.org/TOP100.posted.htm" }
   - id: ecliptic
     term: Ecliptic
     short: "The line the Sun appears to follow against the stars through the year, which is the plane of the Earth's orbit seen from inside it."
@@ -62,6 +84,10 @@ terms:
     short: "One of the 88 named areas into which the whole sky is officially divided."
     more: "The stars of a constellation only line up from where we stand. Most are at very different distances and have nothing to do with one another."
     see: [celestial-sphere, zodiac]
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA Space Place, constellations", url: "https://spaceplace.nasa.gov/constellations/en/" }
   - id: celestial-sphere
     term: Celestial sphere
     short: "An imaginary ball around the Earth with the stars painted on the inside, used for mapping the sky."
@@ -72,6 +98,10 @@ terms:
     short: "The Earth's equator pushed outward onto the sky."
     more: "It is tilted 23.4° to the ecliptic. The two cross at the points where the Sun stands at the equinoxes."
     see: [ecliptic, equinox, declination]
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
   - id: celestial-pole
     term: Celestial pole
     short: "One of the two points in the sky straight above the Earth's poles, around which the stars appear to turn."
@@ -99,46 +129,80 @@ terms:
     more: "The Earth's is 23.44°, which gives it seasons. Uranus leans by about 98°, so it rolls round the Sun on its side."
     see: [solstice, equinox, precession]
     lesson: seasons
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
+        - { label: "NASA, Uranus fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html" }
   - id: solstice
     term: Solstice
     short: "One of the two days each year when one pole is tipped most directly towards the Sun, giving the longest and shortest days."
     more: "They fall on about 21 June and 21 December."
     see: [equinox, axial-tilt]
     lesson: seasons
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "US Naval Observatory, dates of the seasons", url: "https://aa.usno.navy.mil/data/Earth_Seasons" }
   - id: equinox
     term: Equinox
     short: "One of the two days each year when the Sun stands over the equator and day and night are close to equal everywhere."
     more: "They fall on about 20 March and 22 or 23 September."
     see: [solstice, celestial-equator]
     lesson: seasons
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "US Naval Observatory, dates of the seasons", url: "https://aa.usno.navy.mil/data/Earth_Seasons" }
   - id: precession
     term: Precession
     short: "The slow circling of a spinning body's axis, like the wobble of a spinning top."
     more: "The Earth's axis takes about 26,000 years to go round once, so the pole star changes over the centuries."
     see: [axial-tilt, celestial-pole]
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, basics of space flight", url: "https://science.nasa.gov/learn/basics-of-space-flight/chapter2-1/" }
   - id: sidereal-day
     term: Sidereal day
     short: "The time a planet takes to turn once measured against the stars."
     more: "For the Earth it is 23 hours 56 minutes 4 seconds, about four minutes shorter than the day on the clock."
     see: [solar-day]
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
   - id: solar-day
     term: Solar day
     lesson: the-sky-through-the-year
     short: "The time from one noon to the next: on Earth, 24 hours on average."
     more: "It is longer than the sidereal day because the Earth moves along its orbit as it spins, and has to turn a little further to bring the Sun back overhead."
     see: [sidereal-day]
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
   - id: apparent-magnitude
     term: Apparent magnitude
     also: [magnitude]
     short: "How bright a star or planet looks from the Earth, on a scale where smaller numbers mean brighter."
     more: "Five magnitudes is a factor of exactly 100 in brightness. Sirius is −1.44, and the faintest stars the eye can see from a dark place are about 6."
     see: [absolute-magnitude, luminosity]
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "OpenStax, Astronomy: the brightness of stars", url: "https://openstax.org/books/astronomy-2e/pages/17-1-the-brightness-of-stars" }
+        - { label: "Heliocodex, Sirius, from the HYG catalogue", url: "https://heliocodex.com/stars/sirius" }
   - id: absolute-magnitude
     term: Absolute magnitude
     lesson: colour-and-brightness
     short: "How bright a star would look if it were moved to a standard distance of 10 parsecs."
     more: "It lets stars be compared fairly. The Sun's is 4.83: from 10 parsecs it would be only a faint star."
     see: [apparent-magnitude, luminosity, parsec]
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, Sun fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
   - id: standard-candle
     term: Standard candle
     also: [standard candles]

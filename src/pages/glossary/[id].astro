@@ -37,6 +37,11 @@ const ld = { '@context': 'https://schema.org', '@type': 'DefinedTerm', name: t.t
     <div class="gt-body">
       <p class="gt-short" set:html={sup(t.short)} />
       {t.more && <p class="gt-more" set:html={sup(t.more)} />}
+      {t.checked && (
+        <p class="gt-checked">Figures last checked {t.checked.on} against {t.checked.against.map((s, i) => (
+          <Fragment>{i > 0 && (i === t.checked!.against.length - 1 ? ' and ' : ', ')}<a href={s.url}>{s.label}</a></Fragment>
+        ))}.</p>
+      )}
       {t.see.length > 0 && (
         <section class="gt-see" aria-labelledby="gt-see-h">
           <h2 id="gt-see-h">Related words</h2>
@@ -73,6 +78,8 @@ const ld = { '@context': 'https://schema.org', '@type': 'DefinedTerm', name: t.t
   .gt-body { max-width: 40rem; }
   .gt-short { font: 400 1.4rem/1.5 var(--r-serif); color: var(--ink); margin: 0 0 1rem; }
   .gt-more { font: 300 1.12rem/1.6 var(--r-serif); color: var(--ink-soft); margin: 0 0 1rem; }
+  .gt-checked { font: 300 .9375rem/1.55 var(--r-serif); color: var(--ink-faint); margin: 1.4rem 0 0; }
+  .gt-checked a { color: var(--accent); overflow-wrap: anywhere; }
   .gt-see, .gt-side h2 { margin-top: 2.2rem; }
   .gt-see h2, .gt-side h2 { font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: .8rem; }
   .gt-see dl { margin: 0; }

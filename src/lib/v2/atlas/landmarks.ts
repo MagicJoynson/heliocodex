@@ -73,7 +73,7 @@ export const landmarks: Landmark[] = [
   { id: 'webb', name: 'The Webb telescope', value: '1.5 million km from the Earth', metres: 1.5e9, side: 'distance',
     note: 'The James Webb Space Telescope keeps station on the far side of the Earth from the Sun, about four times as far away as the Moon.',
     source: { label: 'NASA, Webb’s orbit', url: 'https://science.nasa.gov/mission/webb/orbit/' } },
-  { id: 'heliopause', name: 'The edge of the Sun’s wind', value: '121 au from the Sun', metres: 121 * AU, side: 'distance',
+  { id: 'heliopause', name: 'The edge of the Sun’s wind', value: '122 au from the Sun', metres: 122 * AU, side: 'distance',
     note: 'Where Voyager 1 left the bubble blown by the Sun and entered the thin gas between the stars, in August 2012. Voyager 2 crossed at 119 au in another direction: the edge moves in and out.',
     source: { label: 'Gurnett et al. 2013, Science 341, 1489', url: 'https://doi.org/10.1126/science.1241681' } },
   { id: 'voyager-1', name: 'Voyager 1 in November 2026', value: '172 au from the Sun', metres: 172.3 * AU, side: 'distance',
