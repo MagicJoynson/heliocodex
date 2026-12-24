@@ -1,8 +1,8 @@
 {
   "id": "51-pegasi",
   "name": "51 Pegasi",
-  "about": "Home of the first planet found round a star like the Sun, announced in 1995",
-  "note": "Its year is measured. Its width is an estimate, its look is a guess, and studies disagree about how its orbit is tilted",
+  "about": "First planet found at a Sun-like star",
+  "note": "It was announced in 1995. Its year is measured. Its width is an estimate, its look is a guess, and studies disagree about how its orbit is tilted",
   "aside": "The catalogue behind our gold markers also lists a second planet, c, far further out. It is not shown.",
   "catalogueName": "Helvetios",
   "glint": "51 Peg",
@@ -15,6 +15,6 @@
   "sourceUrl": "https://arxiv.org/abs/1701.07257",
   "star": { "radiusSun": 1.14, "tempK": 5790 },
   "planets": [
-    { "letter": "b", "periodDays": 4.2307869, "transitBjd": 2456326.9314, "aAu": 0.0528, "radiusEarth": 13.45, "radiusEstimated": true, "leastMass": "has a mass of about half to three fifths of Jupiter’s", "lead": "The first planet found round a star like the Sun.", "lightEarth": 472, "kind": "hotgiant", "look": "A giant ball of gas, seen here with broad bands and fiercely hot", "line": "4.2 days a year. About half to three fifths of Jupiter’s mass: studies disagree. It gets hundreds of times the sunlight Earth does." }
+    { "letter": "b", "periodDays": 4.2307869, "transitBjd": 2456326.9314, "aAu": 0.0528, "radiusEarth": 13.45, "radiusEstimated": true, "leastMass": "has a mass of about half to three fifths of Jupiter’s", "lead": "First planet found at a Sun-like star.", "lightEarth": 472, "kind": "hotgiant", "look": "A giant ball of gas, seen here with broad bands and fiercely hot", "line": "4.2 days a year. About half to three fifths of Jupiter’s mass: studies disagree. It gets hundreds of times the sunlight Earth does." }
   ]
 }
