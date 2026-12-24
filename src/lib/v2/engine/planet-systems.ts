@@ -11,6 +11,8 @@ import { AU, add, len, norm, scale, sub, cross, dot, type V3 } from './vec';
 export interface SystemFile {
   id: string; name: string; about: string; raDeg: number; decDeg: number; distancePc: number; source: string; sourceUrl: string;
   star: { radiusSun: number; tempK: number };
+  /** how far the orbits are tipped from face on to our line of sight, degrees; left out, they are seen edge-on */
+  incDeg?: number;
   /** a second sun circling the first: how far apart, how often, and what share of that the first stands from their centre */
   companion?: { radiusSun: number; tempK: number; aAu: number; periodDays: number; shareA: number };
   planets: { letter: string; periodDays: number; transitBjd: number; aAu: number; radiusEarth: number; lightEarth: number; kind: PlanetKind; look: string; radiusEstimated?: boolean; leastMass?: string; line?: string; /** what matters most about it, said before anything else */ lead?: string; /** losing gas into a tail: see planet-tail.ts */ tail?: boolean; /** a stretched orbit: how stretched, where its closest point lies (degrees from the sky plane, as published for the star's wobble) and when it was last there */ e?: number; omegaDeg?: number; periBjd?: number; /** said of it in place of the usual words */ say?: string }[];
@@ -47,8 +49,10 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
     // the one nearest the sky's north
     const north: V3 = [0, 1, 0];
     const n = norm(sub(north, scale(los, dot(north, los))));
-    const e1 = scale(los, -1); // towards us: where a planet is when it crosses the star
-    const e2 = cross(n, e1);
+    const e2 = cross(n, scale(los, -1));
+    // towards us, where a planet is when it crosses the star; tipped towards north where the orbits are not seen edge-on
+    const i = ((f.incDeg ?? 90) * Math.PI) / 180;
+    const e1 = add(scale(los, -Math.sin(i)), scale(n, Math.cos(i)));
     return { f, centre, n, e1, e2, ringed: f.rings ? ringFrame(los) : (null as RingFrame | null), group: null as null | ReturnType<typeof draw> };
   });
   type Sys = (typeof list)[number];
