@@ -252,7 +252,8 @@ test('3D view: a system you can fly to and its gold glint are in the same spot',
   const glints = JSON.parse(readFileSync('public/data/deep/planet-systems.json', 'utf8')).systems as [string, number, number, number, number, number][];
   const EPS = (23.4392911 * Math.PI) / 180;
   for (const file of readdirSync('src/data/systems')) {
-    const s = JSON.parse(readFileSync(`src/data/systems/${file}`, 'utf8')) as { name: string; catalogueName?: string; raDeg: number; decDeg: number; distancePc: number; planets: unknown[] };
+    const s = JSON.parse(readFileSync(`src/data/systems/${file}`, 'utf8')) as { name: string; catalogueName?: string; raDeg: number; decDeg: number; distancePc: number; planets: unknown[]; rings?: boolean };
+    if (s.rings) continue; // not among the stars with known planets, so it has no gold glint
     const g = glints.find((x) => x[0] === (s.catalogueName ?? s.name));
     if (!g) throw new Error(`${s.name}: no glint`);
     const a = (s.raDeg * Math.PI) / 180, d = (s.decDeg * Math.PI) / 180, x = Math.cos(d) * Math.cos(a), y = Math.cos(d) * Math.sin(a), z = Math.sin(d);

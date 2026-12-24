@@ -29,7 +29,7 @@ const clusters = {
 };
 
 // the planet systems of other stars that the 3D view can visit, from the same files it draws them from
-const systems = Object.values(import.meta.glob<{ id: string; name: string; about: string; distancePc: number; source: string; sourceUrl: string }>('../../data/systems/*.json', { eager: true, import: 'default' })).sort((a, b) => a.distancePc - b.distancePc);
+const systems = Object.values(import.meta.glob<{ id: string; name: string; about: string; distancePc: number; source: string; sourceUrl: string; rings?: boolean }>('../../data/systems/*.json', { eager: true, import: 'default' })).sort((a, b) => a.distancePc - b.distancePc);
 
 // two places share their step's name, so here they are named for what they show
 const OWN_NAME: Record<string, string> = { 'solar-system': 'All the orbits at once', 'milky-way': 'The galaxy from outside' };
@@ -128,15 +128,15 @@ if (places.some((p) => !steps.some((s) => s.places.includes(p.id)))) throw new E
               </div>
             );
           })}
-          {s.id === 'nearest-stars' && systems.map((f) => {
+          {systems.filter((f) => s.id === (f.distancePc < 20 ? 'nearest-stars' : 'milky-way-step')).map((f) => {
             const name = f.name;
             return (
               <div class="j-place" id={f.id}>
-                <h3>{name} and its planets</h3>
+                <h3>{name} and its {f.rings ? 'rings' : 'planets'}</h3>
                 <p class="j-far">{(f.distancePc * 3.26156).toFixed(f.distancePc < 10 ? 2 : 0)} light years</p>
                 <p>{f.about}.</p>
-                <p class="j-drawn"><b>Partly a model.</b> The orbits are measured. Nobody has seen these planets, so what they look like is a guess.</p>
-                <p class="j-links"><a href={`/explore?go=sys:${f.id}`}>See it in 3D<span class="vh">: {name} and its planets</span></a></p>
+                <p class="j-drawn">{f.rings ? <><b>An artist’s impression.</b> One dimming was seen in 2007 and never again, and what caused it may not circle that star at all.</> : <><b>Partly a model.</b> The orbits are measured. Nobody has seen these planets, so what they look like is a guess.</>}</p>
+                <p class="j-links"><a href={`/explore?go=sys:${f.id}`}>See it in 3D<span class="vh">: {name} and its {f.rings ? 'rings' : 'planets'}</span></a></p>
                 <p class="j-from">From <a href={f.sourceUrl}>{f.source.split(',')[0]}</a>.</p>
               </div>
             );
