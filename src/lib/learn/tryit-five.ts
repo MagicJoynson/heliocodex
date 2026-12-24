@@ -358,7 +358,9 @@ export function impact({ host, slider, value, presets, press, told }: Parts): Co
   const draw = () => {
     const D = metres(), km = hole(), mt = impactMt(D);
     const published = exact === 20 ? 'about 440 thousand tonnes of TNT' : exact === 40 ? 'at least 2.5 million tonnes of TNT' : exact === 10000 ? 'about 100 trillion tonnes of TNT' : '';
-    made.textContent = km ? `a crater about ${words(km)} km wide` : 'a burst in the air, no crater';
+    // NASA says a rock of about 50 m may or may not make a crater
+    const unsure = !km && exact === null && D >= 50;
+    made.textContent = km ? `a crater about ${words(km)} km wide` : unsure ? 'may or may not leave a crater' : 'a burst in the air, no crater';
     force.textContent = published || (mt < 1 ? `${words(mt * 1000)} thousand tonnes of TNT` : `${big(mt * 1e6)} tonnes of TNT`);
     often.textContent = `once in ${big(Number(impactEveryYears(D).toPrecision(1)))} years`;
     value.textContent = D >= 1000 ? `${words(D / 1000)} km` : `${words(D)} m`;
@@ -366,7 +368,8 @@ export function impact({ host, slider, value, presets, press, told }: Parts): Co
       : exact === 40 ? 'Meteor Crater, Arizona, about 50,000 years ago: a rock of 30 to 50 m dug a hole 1.2 km wide.'
       : exact === 10000 ? 'Chicxulub, Mexico, 66 million years ago: about 10 km across, a crater about 180 km wide, and the end of the big dinosaurs.'
       : km ? 'It arrives so fast that it blasts out a hole many times its own width.' : D < 30 ? 'The air stops a rock this small. It breaks up and bursts before it lands.'
-      : 'A stony rock this size usually bursts in the air. In 1908 one flattened more than 2,000 square km of Siberian forest.');
+      : D < 50 ? 'A stony rock this size usually bursts in the air. In 1908 one flattened more than 2,000 square km of Siberian forest.'
+      : 'A rock this size may burst in the air or reach the ground. It depends what it is made of, how fast it comes and how steeply.');
     press((b) => Number(b.dataset.v) === exact);
     paint();
   };
