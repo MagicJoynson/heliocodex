@@ -1328,7 +1328,10 @@ html[data-motion="reduce"] [data-try][data-try] .ti-blast, html[data-motion="red
 [data-try][data-try] .ti-fuel svg { display: block; width: 100%; height: auto; background: #050509; }
 [data-try][data-try] .ti-fuel { container-type: inline-size; }
 [data-try][data-try] .ti-fuel text { fill: var(--ink); font: 400 13px var(--r-mono); }
-[data-try][data-try] .ti-nose, [data-try][data-try] .ti-fins, [data-try][data-try] .ti-bell { fill: #8f8a80; }
+[data-try][data-try] .ti-bell { fill: #8f8a80; }
+[data-try][data-try] .ti-shroud { fill: #12131a; stroke: #ece7dc; stroke-width: 1.2px; }
+[data-try][data-try] .ti-capsule { fill: #fff; }
+[data-try][data-try] .ti-flame { fill: #9db9ff; }
 [data-try][data-try] .ti-fuelpart { fill: #e9a552; }
 [data-try][data-try] .ti-drypart { fill: #8f8a80; }
 [data-try][data-try] .ti-cargopart { fill: #fff; }

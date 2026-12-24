@@ -60,5 +60,5 @@ near('stretch at the galaxy centre', stretchAt(4.3e6), 1.1e-4, 0.05); near('10 S
 near('Sirius B width', dwarfKm(1.018), 11260, 0.07); near('lap at the A ring edge', saturnLap(136775 / SATURN_KM), 14.4, 0.02); near('teaspoon', teaspoonTonnes(0.6), 2.2, 0.05); near('typical dwarf gravity', dwarfG(0.6), 108000, 0.05);
 near('tide at half', tidePull(0.5), 8, 1e-9); near('tide at twice', tidePull(2), 0.125, 1e-9);
 near('ship at 99%', shipTrip(2, 4.25).slow, 7.09, 0.001); near('Andromeda aboard at six nines', shipTrip(6, 2_500_000).aboard, 3536, 0.001);
-near('single stage hydrogen to orbit is nine tenths fuel', rocket(9.4, 4.2, 1).fuel, 0.9, 0.02); if (rocket(9.4, 2.7, 1).cargo !== 0 || !(rocket(9.4, 2.7, 3).cargo > 0)) { bad++; console.log('FAIL kerosene stages'); }
+near('single stage hydrogen is nine tenths fuel', rocket(9.4, 'h', 1).fuel, 0.9, 0.02); near('as Falcon 9', 1 / rocket(9.4, 'k', 2).cargo, 30, 0.05); near('as Saturn V', 1 / rocket(12.5, 'm', 3).cargo, 58, 0.05); if (rocket(9.4, 'k', 1).cargo !== 0) { bad++; console.log('FAIL kerosene in one piece'); }
 console.log(bad ? `${bad} failed` : 'calc: all pass'); process.exit(bad ? 1 : 0);

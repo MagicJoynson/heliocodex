@@ -1,6 +1,6 @@
 // Two more controls: a galaxy sliding behind a lens, and the Moon moved nearer or further to change the tides.
 import { type Parts, type Control, whileSeen } from './tryit-more';
-import { lensed, lensLight, tidePull, SUN_TIDE, MOON_KM, LENS_SOURCE, IN_SUNS, farText, likeOnEarth, NEPTUNES_TO_STAR, edgeKm, stretchAt, breaksAt, EARTH_KM, PER_KM, dwarfKm, dwarfG, teaspoonTonnes, SATURN_KM, ROCHE_ICE, saturnLap, shipTrip, rocket, DRY } from './tryit';
+import { lensed, lensLight, tidePull, SUN_TIDE, MOON_KM, LENS_SOURCE, IN_SUNS, farText, likeOnEarth, NEPTUNES_TO_STAR, edgeKm, stretchAt, breaksAt, EARTH_KM, PER_KM, dwarfKm, dwarfG, teaspoonTonnes, SATURN_KM, ROCHE_ICE, saturnLap, shipTrip, rocket, type Burn } from './tryit';
 import { show } from './calc';
 
 const find = <T extends Element>(host: Element, what: string) => host.querySelector<T>(what)!;
@@ -430,51 +430,103 @@ export function ship({ host, slider, value, presets, press, told }: Parts): Cont
 }
 
 export function fuel({ host, slider, value, presets, press, told }: Parts): Control {
-  const stack = find<SVGGElement>(host, '[data-stack]');
+  const stack = find<SVGGElement>(host, '[data-stack]'), nose = find<SVGGElement>(host, '[data-nose]'), jets = find<SVGGElement>(host, '[data-jets]');
   const [tFuel, tTank, tCargo] = [...host.querySelectorAll<SVGTextElement>('[data-part]')];
-  const big = find<HTMLElement>(host, '[data-big]'), after = find<HTMLElement>(host, '[data-after]');
-  const picked = { exhaust: 4.2, stages: 1 };
+  const big = find<HTMLElement>(host, '[data-big]'), after = find<HTMLElement>(host, '[data-after]'), real = find<HTMLElement>(host, '[data-real-one]');
+  const button = find<HTMLButtonElement>(host, '[data-launch]');
+  const AS: Record<string, { v: string; f: Burn; n: number }> = { falcon: { v: '9.4', f: 'k', n: 2 }, saturn: { v: '12.5', f: 'm', n: 3 } };
+  const picked: { burn: Burn; stages: number } = { burn: 'h', stages: 1 };
   const NS = 'http://www.w3.org/2000/svg';
-  const box = (y: number, h: number, c: string) => {
-    const r = document.createElementNS(NS, 'rect');
-    for (const [k, v] of Object.entries({ x: '52', y: String(y), width: '56', height: String(Math.max(0, h)), class: c })) r.setAttribute(k, v);
-    stack.append(r);
+  const make = (tag: string, at: Record<string, string | number>, into: Element) => {
+    const e = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(at)) e.setAttribute(k, String(v));
+    into.append(e);
+    return e as SVGElement;
   };
   const pc = (x: number) => (x * 100 < 10 ? (x * 100).toFixed(1) : String(Math.round(x * 100))) + '%';
+  let stages: { g: SVGElement; tank: SVGElement; full: number; top: number; bottom: number }[] = [];
+  let flame: SVGElement, queued = 0, width = 40;
+  // how the rocket stands `done` stages into its flight: emptied stages fall away, the burning one drains
+  const fly = (done: number) => {
+    const last = stages.length - 1;
+    stages.forEach((q, i) => {
+      const used = Math.max(0, Math.min(1, done - i)), gone = i < last || !nose.dataset.ok ? Math.max(0, Math.min(1, (done - i - 1) * 2.5)) : 0;
+      q.tank.setAttribute('y', String(q.bottom - q.full * (1 - used)));
+      q.tank.setAttribute('height', String(Math.max(0, q.full * (1 - used))));
+      const drops = i < last && gone > 0;
+      q.g.setAttribute('transform', drops ? `translate(${-gone * 14} ${gone * 90}) rotate(${-gone * 14} 70 ${q.bottom})` : '');
+      q.g.style.opacity = drops ? String(1 - gone) : '';
+    });
+    const now = Math.min(last, Math.floor(done)), lit = done > 0 && done < stages.length;
+    flame.style.display = lit ? '' : 'none';
+    if (lit) flame.setAttribute('transform', `translate(70 ${stages[now].bottom + 10}) scale(1 ${0.85 + 0.3 * Math.random()})`);
+  };
   const draw = () => {
-    const speed = Number(slider.value), r = rocket(speed, picked.exhaust, picked.stages);
+    cancelAnimationFrame(queued);
+    const speed = Number(slider.value), r = rocket(speed, picked.burn, picked.stages), tonnes = r.cargo ? 1 / r.cargo : 0;
     value.textContent = `${speed.toFixed(1)} km a second`;
-    stack.textContent = '';
-    // heights are shares of the mass at launch, the first stage at the bottom
-    let y = 222;
-    const H = 180;
-    if (r.cargo) {
-      for (const share of r.each) {
-        const all = share * H, dry = all * DRY;
-        box(y - all + dry, all - dry, 'ti-fuelpart');
-        box(y - all, dry, 'ti-drypart');
-        y -= all;
-        box(y - 0.5, 1, 'ti-join');
-      }
-      box(y - Math.max(2, r.cargo * H), Math.max(2, r.cargo * H), 'ti-cargopart');
-    } else box(y - H, H, 'ti-nogo');
-    tFuel.textContent = r.cargo ? `Fuel and oxygen ${pc(r.fuel)}` : 'It can never';
-    tTank.textContent = r.cargo ? `Tanks, engines ${pc(1 - r.fuel - r.cargo)}` : 'get there';
+    stack.textContent = ''; jets.textContent = '';
+    // the cargo stays one tonne, so the rocket is drawn bigger the more it takes to lift it
+    const size = r.cargo ? Math.max(0, Math.min(1, (Math.log10(tonnes) - 1) / 2)) : 1;
+    const tall = 80 + 110 * size;
+    width = 26 + 30 * size;
+    const x = 70 - width / 2;
+    let y = 232;
+    const body = r.each.reduce((n, q) => n + q.share, 0);
+    stages = r.each.map((q) => {
+      const h = (q.share / body) * tall, g = make('g', {}, stack), bottom = y, full = h * (1 - q.dry);
+      make('rect', { x, y: y - h, width, height: h, class: 'ti-drypart' }, g);
+      const tank = make('rect', { x, y: y - full, width, height: full, class: r.cargo ? 'ti-fuelpart' : 'ti-nogo' }, g);
+      make('rect', { x, y: y - h - 0.6, width, height: 1.2, class: 'ti-join' }, g);
+      y -= h;
+      return { g, tank, full, top: y, bottom };
+    });
+    nose.setAttribute('transform', `translate(70 ${y})`);
+    nose.dataset.ok = r.cargo ? '1' : '';
+    const bells = Math.max(1, Math.min(7, Math.round(Math.sqrt(r.cargo ? tonnes : 900) / 2.6)));
+    for (let k = 0; k < bells; k++) {
+      const cx = x + ((k + 0.5) * width) / bells, half = Math.min(6, (width / bells) * 0.45);
+      make('path', { d: `M${cx - half * 0.5} 232L${cx - half} 242h${half * 2}L${cx + half * 0.5} 232z`, class: 'ti-bell' }, stack);
+    }
+    flame = make('path', { d: `M${-width / 2} 0Q0 ${34} ${width / 2} 0z`, class: 'ti-flame' }, jets);
+    flame.style.display = 'none';
+    tFuel.textContent = r.cargo ? `Fuel and oxygen ${pc(r.fuel)}` : 'No room left';
+    tTank.textContent = r.cargo ? `Tanks, engines ${pc(1 - r.fuel - r.cargo)}` : 'for any cargo';
     tCargo.textContent = r.cargo ? `Cargo ${pc(r.cargo)}` : '';
     for (const k of host.querySelectorAll<SVGElement>('[data-key]')) k.style.display = r.cargo ? '' : 'none';
-    const tonnes = r.cargo ? 1 / r.cargo : 0;
-    big.textContent = r.cargo ? `${tonnes < 10 ? tonnes.toFixed(1) : Math.round(Number(tonnes.toPrecision(2))).toLocaleString('en-GB')} tonnes` : 'No amount';
-    after.textContent = r.cargo ? 'must leave the ground for every tonne of cargo that arrives.' : 'of fuel will do it: the empty tanks alone are too heavy.';
-    told(!r.cargo ? 'Even with nothing on top, this rocket runs dry too soon. Build it in stages and drop the empty tanks on the way.'
-      : picked.stages === 1 ? `In one piece, ${pc(r.fuel)} of it is fuel and oxygen, and the empty tanks go all the way.`
-      : 'In three stages, each drops its empty tanks, so less dead weight has to be pushed.');
-    press((b) => (b.dataset.v ? Math.abs(Number(b.dataset.v) - speed) < 0.05 : b.dataset.ve ? Number(b.dataset.ve) === picked.exhaust : Number(b.dataset.n) === picked.stages));
+    big.textContent = r.cargo ? `${tonnes < 100 ? Math.round(tonnes) : Number(tonnes.toPrecision(2)).toLocaleString('en-GB')} tonnes` : 'Not quite';
+    after.textContent = r.cargo ? 'must leave the ground for every tonne of cargo that arrives.' : 'With tanks we can build today, it runs dry before it gets there, even carrying nothing.';
+    const one = picked.stages === 1;
+    told(!r.cargo ? 'Change the fuel, or drop the empty tanks on the way by building it in stages.'
+      : tonnes > 200 && one ? 'Barely. Almost all of it is fuel and tank, and the cargo is a sliver.'
+      : one ? `In one piece, ${pc(r.fuel)} of it is fuel and oxygen, and the empty tanks go all the way.${picked.burn === 'm' ? ' One piece burns one fuel: this one burns kerosene.' : ''}`
+      : `In ${picked.stages === 2 ? 'two' : 'three'} stages, each drops its empty tanks, so there is less dead weight to push.`);
+    const is = (k: string) => Math.abs(Number(AS[k].v) - speed) < 0.05 && AS[k].f === picked.burn && AS[k].n === picked.stages;
+    real.textContent = is('saturn') ? 'The real Saturn V: about 65 tonnes on the pad for each tonne sent towards the Moon.'
+      : is('falcon') ? 'The real Falcon 9, thrown away after one flight: about 24 tonnes on the pad for each tonne put in low orbit.' : '';
+    press((b) => (b.dataset.as ? is(b.dataset.as) : b.dataset.v ? Math.abs(Number(b.dataset.v) - speed) < 0.05 : b.dataset.f ? b.dataset.f === picked.burn : Number(b.dataset.n) === picked.stages));
+    button.textContent = 'Launch';
   };
+  button.addEventListener('click', () => {
+    draw();
+    const all = stages.length;
+    button.textContent = 'Launch again';
+    if (still()) { fly(all); return; }
+    const from = performance.now();
+    const step = (now: number) => {
+      const done = Math.min(all + 0.4, (now - from) / 1500);
+      fly(done);
+      if (done < all + 0.4) queued = requestAnimationFrame(step);
+    };
+    queued = requestAnimationFrame(step);
+  });
   for (const b of presets) b.addEventListener('click', () => {
+    const as = AS[b.dataset.as ?? ''];
+    if (as) { slider.value = as.v; picked.burn = as.f; picked.stages = as.n; }
     if (b.dataset.v) slider.value = b.dataset.v;
-    if (b.dataset.ve) picked.exhaust = Number(b.dataset.ve);
+    if (b.dataset.f) picked.burn = b.dataset.f as Burn;
     if (b.dataset.n) picked.stages = Number(b.dataset.n);
     draw();
   });
-  return { draw, back: () => { picked.exhaust = 4.2; picked.stages = 1; } };
+  return { draw, back: () => { picked.burn = 'h'; picked.stages = 1; } };
 }

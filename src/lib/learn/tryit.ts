@@ -238,15 +238,24 @@ export const shipTrip = (nines: number, ly: number): { beta: number; home: numbe
   const beta = 1 - 10 ** -nines, slow = 1 / Math.sqrt(1 - beta * beta), home = ly / beta;
   return { beta, home, aboard: home / slow, slow };
 };
-/** Tanks and engines as a share of each stage's full mass, about what the Saturn V's first two stages managed. */
-export const DRY = 0.08;
 /**
- * The rocket equation. `speed` to gain and `exhaust` speed in km/s, `stages` equal stages. Shares of the launch mass;
- * `cargo` is 0 when such a rocket cannot get there even with nothing on top.
+ * Exhaust speeds in km/s for a stage that starts on the pad and for one lit high up, and tanks and engines as a share of
+ * a full stage. Kerosene: F-1 and Merlin engines, Saturn V first stage and Falcon 9 tanks. Hydrogen: J-2, Saturn V upper stages.
  */
-export const rocket = (speed: number, exhaust: number, stages: number): { cargo: number; fuel: number; each: number[] } => {
-  const kept = (Math.exp(-speed / (stages * exhaust)) - DRY) / (1 - DRY);
-  if (kept <= 0) return { cargo: 0, fuel: 1 - DRY, each: [] };
-  const each = Array.from({ length: stages }, (_, i) => (1 - kept) * kept ** i);
-  return { cargo: kept ** stages, fuel: (1 - DRY) * (1 - kept ** stages), each };
+export const FUELS = { k: { pad: 2.9, up: 3.4, dry: 0.05 }, h: { pad: 4.1, up: 4.2, dry: 0.1 } };
+export type Burn = 'k' | 'h' | 'm';
+export interface Rocket { cargo: number; fuel: number; each: { share: number; dry: number }[] }
+/**
+ * The rocket equation, with the speed shared equally between the stages. `m` is kerosene below and hydrogen above, as in
+ * the Saturn V. Shares are of the launch mass; `cargo` is 0 when such a rocket cannot get there even with nothing on top.
+ */
+export const rocket = (speed: number, burn: Burn, stages: number): Rocket => {
+  const parts = Array.from({ length: stages }, (_, i) => {
+    const f = FUELS[burn === 'm' ? (i ? 'h' : 'k') : burn], ve = i ? f.up : f.pad;
+    return { dry: f.dry, kept: (Math.exp(-speed / (stages * ve)) - f.dry) / (1 - f.dry) };
+  });
+  if (parts.some((q) => q.kept <= 0)) return { cargo: 0, fuel: parts.reduce((n, q) => n + (1 - q.dry) / stages, 0), each: parts.map((q) => ({ share: 1 / stages, dry: q.dry })) };
+  let left = 1;
+  const each = parts.map((q) => { const share = left * (1 - q.kept); left *= q.kept; return { share, dry: q.dry }; });
+  return { cargo: left, fuel: each.reduce((n, q) => n + q.share * (1 - q.dry), 0), each };
 };
