@@ -34,7 +34,7 @@ export interface DeepSky {
   atlas?: string;
   lessons: string[];
   /** The figures in the large print that were compared by reading the source cited for them, and the day. Set it only after reading it. */
-  checked?: { what: string; on: string };
+  checked?: { what: string; on: string; by?: string };
   sources: { label: string; url: string }[];
   /** other names people look it up by */
   also: string;
@@ -161,7 +161,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'orion-nebula',
-    checked: { what: 'Distance', on: '24 December 2026' },
+    checked: { what: 'Distance', on: '24 December 2026', by: 'the 2017 paper' },
     name: 'The Orion Nebula',
     kind: 'Star-forming nebula',
     summary: 'The Orion Nebula (M42) is a cloud of glowing gas about 1,300 light years away where stars are forming, visible to the unaided eye below Orion’s belt.',
@@ -225,7 +225,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'pillars-of-creation',
-    checked: { what: 'Distance', on: '24 December 2026' },
+    checked: { what: 'Distance', on: '24 December 2026', by: 'NASA’s Webb page' },
     name: 'The Pillars of Creation',
     kind: 'Columns of gas and dust in the Eagle Nebula',
     summary: 'The Pillars of Creation are columns of gas and dust in the Eagle Nebula, 6,500 light years away in Serpens, where new stars are forming.',
@@ -4740,7 +4740,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-44',
-    checked: { what: 'Distance and size', on: '24 December 2026' },
+    checked: { what: 'Distance and size', on: '24 December 2026', by: 'NASA’s page' },
     name: 'Messier 44',
     kind: 'Open cluster',
     summary: 'Messier 44, the Beehive Cluster or Praesepe, is among the closest open clusters, close to 600 light years away, and easy to see without a telescope.',
@@ -4782,7 +4782,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-45',
-    checked: { what: 'Distance', on: '24 December 2026' },
+    checked: { what: 'Distance', on: '24 December 2026', by: 'NASA’s page' },
     name: 'Messier 45',
     kind: 'Open cluster',
     summary: 'Messier 45, the Pleiades, is an open cluster in Taurus, easy to see without a telescope and wrapped in blue nebulosity.',
