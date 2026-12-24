@@ -158,12 +158,14 @@ export function createExo(o: {
           // the one asked about is always drawn, its name on whichever side has room
           // beside its ring on whichever side is clear, or else a line below or above
           const fitsR = p[0] + w < u.widthPx - 56, fitsL = p[0] - w > 8;
-          const spot = ([[0, 0, fitsR], [1, 0, fitsL], [0, 20, fitsR], [1, 20, fitsL], [0, -20, fitsR], [1, -20, fitsL]] as const)
-            .find(([left, dy, fits]) => fits && o.reserve(left ? p[0] - w : p[0] + 9, p[1] + dy, w)) ?? [fitsR ? 0 : 1, 20];
+          // on a phone it may fit on neither side: then it goes above or below, moved along until all of it shows
+          const right = p[0] + 9, leftOf = p[0] - w, slid = Math.max(8, Math.min(right, u.widthPx - 48 - w));
+          const spot = ([[right, 0, fitsR], [leftOf, 0, fitsL], [right, 20, fitsR], [leftOf, 20, fitsL], [right, -20, fitsR], [leftOf, -20, fitsL], [slid, 20, true], [slid, -20, true], [slid, 38, true], [slid, -38, true]] as const)
+            .find(([x, dy, fits]) => fits && o.reserve(x, p[1] + dy, w)) ?? [slid, 20];
           o.reserve(p[0] - 7, p[1], 14);
           mark(p[0], p[1], label, 1, 14);
           const t = marks[used - 1].firstChild as HTMLElement;
-          t.style.left = spot[0] ? `${-(w - 8)}px` : '18px';
+          t.style.left = `${spot[0] - p[0] + 8}px`;
           t.style.marginTop = `${spot[1]}px`;
           return;
         }
@@ -181,13 +183,19 @@ export function createExo(o: {
   }
 
   const known = new WeakMap<V3, boolean>(); // asked for every name on every frame, and the answer never changes
-  /** whether a star at this place (parsecs from the Sun) is one with planets: the catalogues differ a little in distance */
+  /**
+   * whether a star at this place (parsecs from the Sun) is one with planets. The catalogues agree closely on where a star
+   * is in the sky, less so for near ones that have moved, and can differ by a third in how far off it is
+   */
   const holds = (p: V3) => {
     if (!on || !data || gain < 0.3) return false;
     let yes = known.get(p);
     if (yes === undefined) {
       const r = Math.hypot(...p);
-      known.set(p, (yes = data.some((s) => Math.hypot(s[1] - p[0], s[2] - p[1], s[3] - p[2]) < 0.01 + r * 0.03)));
+      known.set(p, (yes = data.some((s) => {
+        const d = Math.hypot(s[1], s[2], s[3]), off = Math.hypot(s[1] / d - p[0] / r, s[2] / d - p[1] / r, s[3] / d - p[2] / r);
+        return off < 0.0005 + 0.005 / r && Math.abs(d / r - 1) < 0.35;
+      })));
     }
     return yes;
   };
