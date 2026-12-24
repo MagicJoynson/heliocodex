@@ -483,7 +483,7 @@ export function fuel({ host, slider, value, presets, press, told }: Parts): Cont
     moon.style.opacity = String(stays && flight.speed >= 12.4 ? after : 0);
     legend.style.display = going ? 'none' : '';
     const speedNow = flight.reached * climb;
-    sFar.textContent = going ? `${speedNow.toFixed(1)} of ${flight.speed.toFixed(1)} km/s` : '';
+    sFar.textContent = going ? `${speedNow.toFixed(!flight.ok && flight.speed - flight.reached < 0.095 ? 2 : 1)} of ${flight.speed.toFixed(1)} km/s` : '';
     sWhat.textContent = !going ? '' : done < n ? (n > 1 ? `Stage ${now + 1} of ${n}` : 'Climbing')
       : !flight.ok ? 'Tanks dry. Falls back' : up ? 'Up, then back down' : flight.speed >= 12.4 ? 'Off to the Moon' : 'In orbit';
   };
@@ -538,7 +538,10 @@ export function fuel({ host, slider, value, presets, press, told }: Parts): Cont
     const is = (k: string) => Math.abs(Number(AS[k].v) - speed) < 0.05 && AS[k].f === picked.burn && AS[k].n === picked.stages;
     real.textContent = is('saturn') ? 'The real Saturn V: about 65 tonnes on the pad for each tonne sent towards the Moon.'
       : is('falcon') ? 'The real Falcon 9, thrown away after one flight: about 24 tonnes on the pad for each tonne put in low orbit.' : '';
-    real.parentElement!.hidden = !real.textContent;
+    // its room is kept, so the buttons under it stay under the finger
+    const box = real.parentElement as HTMLDetailsElement;
+    box.style.visibility = real.textContent ? '' : 'hidden';
+    if (!real.textContent) box.open = false;
     press((b) => (b.dataset.as ? is(b.dataset.as) : b.dataset.v ? Math.abs(Number(b.dataset.v) - speed) < 0.05 : b.dataset.f ? b.dataset.f === picked.burn : Number(b.dataset.n) === picked.stages));
     button.textContent = 'Launch';
   };
