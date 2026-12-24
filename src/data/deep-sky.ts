@@ -2047,7 +2047,6 @@ export const DEEP_SKY: DeepSky[] = [
     also: 'M49 Messier 49 elliptical galaxy Virgo cluster NGC 4472',
     cells: [
       { key: 'distance', value: 'About 60 million', unit: 'light years', note: 'NASA’s Messier catalogue figure. ESA/Hubble’s text and table say 56 million.' },
-      { key: 'size', value: '157,000', unit: 'light years across', note: 'ESA/Hubble’s figure.' },
       { key: 'type', value: 'Elliptical galaxy', note: 'A smooth, rounded galaxy with little structure and older stars than a spiral.' },
       { key: 'found', label: 'Found', value: '1771', note: 'By Charles Messier.' },
     ],
@@ -2055,7 +2054,7 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'What it is',
         paras: [
-          'Messier 49 is an elliptical galaxy in Virgo, 60 million light years away by NASA’s figure and 56 million by ESA/Hubble’s. ESA gives its diameter as 157,000 light years and calls it brighter than any other galaxy at its distance or nearer. NASA’s caption says it holds about 200 billion stars.',
+          'Messier 49 is an elliptical galaxy in Virgo, 60 million light years away by NASA’s figure and 56 million by ESA/Hubble’s. ESA calls it brighter than any other galaxy at its distance or nearer. NASA’s caption says it holds about 200 billion stars.',
           'Charles Messier found it in 1771. NASA says it was the first object discovered in the Virgo Cluster and the first elliptical galaxy detected outside the Local Group.',
         ],
       },
@@ -2475,7 +2474,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-70',
-    checked: { what: 'Distance', on: '24 December 2026' },
+    checked: { what: 'Distance and size', on: '24 December 2026' },
     name: 'Messier 70',
     kind: 'Globular cluster',
     summary: 'Messier 70 is a globular cluster of stars in the constellation Sagittarius, 30,000 light years away, found by Charles Messier in 1780.',
@@ -2486,7 +2485,7 @@ export const DEEP_SKY: DeepSky[] = [
     also: 'M70 Messier 70 NGC 6681 globular cluster Sagittarius core collapse',
     cells: [
       { key: 'distance', value: '30,000', unit: 'light years', note: 'Both NASA and ESA/Hubble give this figure.' },
-      { key: 'size', value: 'About 68', unit: 'light years across', note: 'ESA/Hubble’s figure.' },
+      { key: 'size', value: 'About 65', unit: 'light years across', note: 'NOIRLab’s figure.' },
       { key: 'type', value: 'Globular cluster', note: 'A tight ball of very old stars held together by gravity.' },
       { key: 'found', label: 'Found', value: '1780', note: 'By Charles Messier.' },
     ],
@@ -2494,7 +2493,7 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'What it is',
         paras: [
-          'Messier 70 is a globular cluster in Sagittarius, 30,000 light years away; NASA and ESA/Hubble agree. Charles Messier found it in 1780. ESA says it is roughly 68 light years across.',
+          'Messier 70 is a globular cluster in Sagittarius, 30,000 light years away; NASA and ESA/Hubble agree. Charles Messier found it in 1780. NOIRLab puts it at about 65 light years across.',
         ],
       },
       {
@@ -2519,6 +2518,7 @@ export const DEEP_SKY: DeepSky[] = [
     lessons: ['star-clusters'],
     sources: [
       { label: 'NASA, Hubble Messier catalog: M70', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-70/' },
+      { label: 'NOIRLab, noao-m70: M70, its size', url: 'https://noirlab.edu/public/images/noao-m70/' },
       { label: 'ESA/Hubble, potw1215a: Tight and bright', url: 'https://esahubble.org/images/potw1215a/' },
     ],
   },
@@ -3354,7 +3354,6 @@ export const DEEP_SKY: DeepSky[] = [
     also: 'M79 Messier 79 NGC 1904 globular cluster Lepus Méchain Canis Major Dwarf',
     cells: [
       { key: 'distance', value: 'About 41,000', unit: 'light years', note: 'NASA’s Messier catalogue figure. ESA/Hubble says about 40,000.' },
-      { key: 'size', value: 'About 120', unit: 'light years across', note: 'ESA/Hubble’s figure.' },
       { key: 'type', value: 'Globular cluster', note: 'A tight ball of very old stars held together by gravity.' },
       { key: 'found', label: 'Found', value: '1780', note: 'By Pierre Méchain, both NASA and ESA/Hubble say.' },
     ],
@@ -3362,7 +3361,7 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'What it is',
         paras: [
-          'Messier 79, also catalogued as NGC 1904, is a globular cluster in Lepus, about 41,000 light years away by NASA’s figure and about 40,000 by ESA/Hubble’s. Pierre Méchain found it in 1780, and ESA says William Herschel resolved its stars about four years later. ESA gives roughly 120 light years across, about 150,000 stars and estimates its age at 11.7 billion years.',
+          'Messier 79, also catalogued as NGC 1904, is a globular cluster in Lepus, about 41,000 light years away by NASA’s figure and about 40,000 by ESA/Hubble’s. Pierre Méchain found it in 1780, and ESA says William Herschel resolved its stars about four years later. ESA gives about 150,000 stars and estimates its age at 11.7 billion years.',
         ],
       },
       {
