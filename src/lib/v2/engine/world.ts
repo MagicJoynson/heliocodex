@@ -1671,10 +1671,10 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     get ringSystem() { return !!systems.near(flight.pos)?.rings; },
     /** at a system, or a planet, that is losing gas into a tail: the gas can be shown or put away */
     /** at a system that has a ride or a flight of its own, which one */
-    get rideHere() { return !systems.near(flight.pos) ? '' : focusKey.startsWith('sys:hd-80606') ? 'hd-80606' : focusKey.startsWith('sys:wd-1856') ? 'wd-1856' : focusKey.startsWith('sys:kepler-16') ? 'kepler-16' : focusKey.startsWith('sys:beta-pictoris') ? 'beta-pictoris' : focusKey.startsWith('sys:pds-70') ? 'pds-70' : ''; },
+    get rideHere() { return !systems.near(flight.pos) ? '' : focusKey.startsWith('sys:hd-80606') ? 'hd-80606' : focusKey.startsWith('sys:wd-1856') ? 'wd-1856' : focusKey.startsWith('sys:kepler-16') ? 'kepler-16' : focusKey.startsWith('sys:beta-pictoris') ? 'beta-pictoris' : focusKey.startsWith('sys:pds-70') ? 'pds-70' : focusKey.startsWith('sys:wasp-12') ? 'wasp-12' : ''; },
     startRide(which: string) {
       const make = { sharp: quality.tier >= 2, still: reduced };
-      return (which === 'pds-70' ? import('./ride-pds70').then((m) => m.createGap) : which === 'beta-pictoris' ? import('./ride-betapic').then((m) => m.createDisc) : which === 'kepler-16' ? import('./ride-kepler').then((m) => m.createTwoSuns) : which === 'wd-1856' ? import('./ride-1856').then((m) => m.createCrossing) : import('./ride-80606').then((m) => m.createRide)).then((create) => {
+      return (which === 'wasp-12' ? import('./ride-wasp12').then((m) => m.createOnceRound) : which === 'pds-70' ? import('./ride-pds70').then((m) => m.createGap) : which === 'beta-pictoris' ? import('./ride-betapic').then((m) => m.createDisc) : which === 'kepler-16' ? import('./ride-kepler').then((m) => m.createTwoSuns) : which === 'wd-1856' ? import('./ride-1856').then((m) => m.createCrossing) : import('./ride-80606').then((m) => m.createRide)).then((create) => {
         ride = rides[which] ??= create(make);
         ride.restart();
         riding = true;

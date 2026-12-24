@@ -412,7 +412,9 @@ export function planetSurface(p: { radiusKm: number; tempK: number; kind: Planet
       if (p.tempK > 2500) {
         // the colour follows the heat, and the edge of the disc is cooler and redder, as on anything that glows itself
         const hot = smoothstep(-0.2, 1, sun).mul(facing.mul(0.3).add(0.7)).add(gaps.mul(0.05)).add(deep.mul(0.06));
-        const fire: N = mix(mix(mix(colour([0.07, 0.002, 0.0004]), colour([0.33, 0.035, 0.003]), smoothstep(0.08, 0.38, hot)), colour([0.86, 0.24, 0.018]), smoothstep(0.38, 0.7, hot)), colour([1.3, 0.78, 0.33]), smoothstep(0.7, 1.02, hot));
+        // one unbroken fade: each colour rises by its own power of the heat, so red comes first and yellow last
+        const h = hot.clamp(0, 1.04);
+        const fire: N = vec3(pow(h, float(1.7)).mul(1.3), pow(h, float(3.6)).mul(0.78), pow(h, float(6)).mul(0.33));
         glow = fire.mul(smoothstep(-0.3, 0.3, sun));
         surface = colour([0.0005, 0.0003, 0.0003]);
         haze = [0, 0, 0];
