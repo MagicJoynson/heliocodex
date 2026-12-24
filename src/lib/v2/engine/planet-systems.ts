@@ -148,7 +148,7 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
       if (!r) return undefined;
       if (r.i < 0 && r.s.f.rings) return among ? 'Down among the rings. This close-up is ours: nobody knows what they are made of, and the lumps are drawn far too large' : `${r.s.f.note}`;
       if (r.i < 0) return `${r.s.f.about}. ${r.s.f.note ?? 'Sizes and orbits are measured. Every look is a guess: nobody has seen these surfaces'}`;
-      if (r.s.f.planets[r.i].radiusEstimated) return `${r.s.f.planets[r.i].lead ? `${r.s.f.planets[r.i].lead} ` : ''}This look and size are guesses. Its year is measured, and it ${r.s.f.planets[r.i].leastMass}. ${r.s.f.planets[r.i].look}. It probably keeps one face to its star`;
+      if (r.s.f.planets[r.i].radiusEstimated) return `${r.s.f.planets[r.i].lead ? `${r.s.f.planets[r.i].lead} ` : ''}This look is a guess and the size an estimate. The year is measured, and it ${r.s.f.planets[r.i].leastMass}. ${r.s.f.planets[r.i].look}. It probably keeps one face to its star`;
       // where something has been measured, the drawing’s own note says what. It comes second: a phone shows the first
       // sentence, and that one should be short
       const measured = r.s.group?.planets[r.i].surface.note.split('An impression')[0] ?? '';
