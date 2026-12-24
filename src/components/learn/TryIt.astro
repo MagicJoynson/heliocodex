@@ -353,7 +353,7 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
         <svg viewBox="0 0 360 270" aria-hidden="true">
           <rect width="360" height="270" data-sky />
           <path class="ti-bgstars" data-stars d="M26 30h.01M122 52h.01M168 18h.01M214 78h.01M252 34h.01M300 96h.01M340 58h.01M196 140h.01M322 168h.01M140 112h.01M48 96h.01M268 122h.01" />
-          <circle class="ti-moonball" cx="318" cy="70" r="20" data-moon />
+          <g data-moon><circle class="ti-moonball" cx="318" cy="76" r="20" /><image data-moon-map x="298" y="56" width="40" height="40" /></g>
           <circle class="ti-curve" cx="180" cy="900" r="600" data-curve />
           <g data-ground><path class="ti-land" d="M0 242H360V270H0z" /><path class="ti-tower" d="M22 242V96M30 242V96M22 110l8 14M30 110l-8 14M22 150l8 14M30 150l-8 14M22 190l8 14M30 190l-8 14M22 110h22" /></g>
           <g data-rocket><g data-stack></g><g data-nose><path class="ti-shroud" d="M-20 0Q-20 -30 0 -40Q20 -30 20 0z" /><path class="ti-capsule" d="M-9 -5L-5 -19Q0 -23 5 -19L9 -5z" /><circle class="ti-port" cx="0" cy="-13" r="2.6" /></g></g>
@@ -632,7 +632,7 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
       {kind === 'tides' && 'This shows the Moon’s part of the tide only. The stretching that raises it, the difference between the pull on one side of the Earth and the other, falls off as the cube of the distance. The bulges are drawn hugely too tall, and sizes and distances are not to scale. The Sun’s own tide and the Moon’s faster month when nearer are left out, and real coasts change the height and timing a great deal. Earth map: Solar System Scope, CC BY 4.0, from NASA imagery.'}
       {kind === 'model' && 'One scale for sizes and distances: the Sun 1.39 million km wide, the Earth 149.6 million km from it, Neptune 30 times further, and Proxima Centauri 4.25 light years away. Places are compared in a straight line from London, and rounded.'}
       {kind === 'ship' && 'Special relativity, for a steady speed all the way. Getting up to speed and stopping again are left out, and no ship we can build comes near these speeds. Distances: the nearest star 4.25 light years, the centre of the Milky Way about 27,000, Andromeda about 2.5 million. The drawing is not to scale. Earth map: Solar System Scope, CC BY 4.0, from NASA imagery.'}
-      {kind === 'fuel' && 'The rocket equation, with the speed shared equally between the stages. Exhaust speeds: kerosene 2.9 km a second from the pad and 3.4 higher up, between the sea level and vacuum figures of the F-1 and Merlin engines; hydrogen 4.1 and 4.2, as the J-2. Tanks and engines: 5% of a full kerosene stage and 10% of a hydrogen one, near those of the Saturn V and Falcon 9. The speeds include what gravity and the air take on the way up, so they are rough. Towards the Moon means heading there, not stopping or landing. The capsule is the same one tonne throughout.'}
+      {kind === 'fuel' && 'The rocket equation, with the speed shared equally between the stages. Exhaust speeds: kerosene 2.9 km a second from the pad and 3.4 higher up, between the sea level and vacuum figures of the F-1 and Merlin engines; hydrogen 4.1 and 4.2, as the J-2. Tanks and engines: 5% of a full kerosene stage and 10% of a hydrogen one, near those of the Saturn V and Falcon 9. The speeds are rough. Towards the Moon means heading there, not stopping or landing. The 9.4 km a second to reach orbit includes what gravity and the air take on the way up: the orbit itself is about 7.8. Exhaust speeds and Falcon 9 figures are from Wikipedia’s pages on the F-1 engine, the J-2 engine and Falcon 9 Full Thrust, and Saturn V tank weights from NASA’s flight manual for SA-503. The capsule is the same one tonne throughout. Moon map: Solar System Scope, CC BY 4.0, from NASA imagery.'}
       {kind === 'rings' && 'A drawing, seen from above Saturn’s pole. The moon is drawn far larger than life. The limit is for a loose, icy moon, about 2.2 times Saturn’s radius from its centre; small solid moons such as Pan do survive inside it. Nobody is sure this is how Saturn’s rings began.'}
       {kind === 'expand' && 'A drawing: flat, and far more regular than the real thing. Only the gaps grow. A galaxy, and a group held together by its own gravity, does not swell. The grid stands for space itself. The picture shows how far each galaxy has gone, not how long it took.'}
       {kind === 'dwarf' && 'Both circles are to scale. The size comes from a standard formula for a cold white dwarf made of carbon and oxygen (Nauenberg, 1972). Real ones are still hot, so a little wider: Sirius B is measured at 11,260 km. The figures near the limit are rough. The teaspoon is an average for the whole star, and the explosion is drawn. Earth map: Solar System Scope, CC BY 4.0, from NASA imagery.'}
@@ -643,7 +643,7 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
 </section>
 
 <script>
-  import { loadMap, tilted, fromAbove, moonFace, type Map } from '../../lib/learn/globe';
+  import { loadMap, tilted, fromAbove, sunFace, moonFace, type Map } from '../../lib/learn/globe';
   import { daylight, hoursText, fire, colourIndex, sameSize, EARTH_R, R0 } from '../../lib/learn/tryit';
   import { moon, kepler, nearFar, farHalf, type MoonCase } from '../../lib/learn/tryit';
   import { show } from '../../lib/learn/calc';
@@ -845,6 +845,10 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
       if (kind === 'tides' || kind === 'dwarf' || kind === 'ship') {
         const image = host.querySelector<SVGImageElement>('[data-earth]')!;
         near(host, () => loadMap().then((m) => image.setAttribute('href', fromAbove(m, 320)), () => {}));
+      }
+      if (kind === 'fuel') {
+        const image = host.querySelector<SVGImageElement>('[data-moon-map]')!;
+        near(host, () => loadMap('/textures/2k_moon.webp').then((m) => image.setAttribute('href', sunFace(m, 96)), () => {}));
       }
       const c = make({ host, slider, value, presets: buttons.filter((b) => !('stretch' in b.dataset)), press: (test) => buttons.forEach((b) => { if (!('stretch' in b.dataset)) b.setAttribute('aria-pressed', String(test(b))); }), told });
       draw = c.draw; back = c.back ?? back;

@@ -445,7 +445,7 @@ export function fuel({ host, slider, value, presets, press, told }: Parts): Cont
   };
   const pc = (x: number) => (x * 100 < 10 ? (x * 100).toFixed(1) : String(Math.round(x * 100))) + '%';
   const rocketG = find<SVGGElement>(host, '[data-rocket]'), sky = find<SVGRectElement>(host, '[data-sky]'), ground = find<SVGGElement>(host, '[data-ground]');
-  const earth = find<SVGCircleElement>(host, '[data-curve]'), stars = find<SVGPathElement>(host, '[data-stars]'), moon = find<SVGCircleElement>(host, '[data-moon]');
+  const earth = find<SVGCircleElement>(host, '[data-curve]'), stars = find<SVGPathElement>(host, '[data-stars]'), moon = find<SVGGElement>(host, '[data-moon]');
   const legend = find<SVGGElement>(host, '[data-legend]'), [sFar, sWhat] = [...host.querySelectorAll<SVGTextElement>('[data-flight]')];
   let stages: { g: SVGElement; tank: SVGElement; full: number; bottom: number }[] = [];
   let flame: SVGElement, queued = 0, tall = 100;
@@ -479,7 +479,7 @@ export function fuel({ host, slider, value, presets, press, told }: Parts): Cont
     sky.setAttribute('fill', mix([35, 64, 107], [5, 5, 9], clamp01(climb * 1.3) * (falls ? 1 - after : 1)));
     stars.style.opacity = String(going ? clamp01(climb * 1.6 - 0.4) * (falls ? 1 - after * 0.7 : 1) : 0);
     ground.setAttribute('transform', `translate(0 ${done * 220})`);
-    earth.setAttribute('cy', String(900 - 75 * clamp01((done - 0.3) / (n * 0.7))));
+    earth.setAttribute('cy', String(900 - 75 * clamp01((done - 0.3) / (n * 0.7)) + (falls ? 110 * after : 0))); // the curve sinks as the blue comes back
     moon.style.opacity = String(stays && flight.speed >= 12 ? after : 0);
     legend.style.display = going ? 'none' : '';
     const speedNow = flight.reached * climb;
