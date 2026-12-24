@@ -376,19 +376,24 @@ export function rings({ host, slider, value, presets, press, told }: Parts): Con
 }
 
 export function ship({ host, slider, value, presets, press, told }: Parts): Control {
-  const craft = find<SVGGElement>(host, '[data-ship]'), homeCal = find<SVGTextElement>(host, '[data-home]'), myCal = find<SVGTextElement>(host, '[data-aboard]');
+  const craft = find<SVGGElement>(host, '[data-ship]'), homeCal = [...host.querySelectorAll<SVGTextElement>('[data-home] text')], myCal = [...host.querySelectorAll<SVGTextElement>('[data-aboard] text')];
   const name = find<SVGTextElement>(host, '[data-there]'), shrunk = find<HTMLElement>(host, '[data-shrunk]'), twin = find<HTMLElement>(host, '[data-twins]');
   const goals = [...host.querySelectorAll<HTMLButtonElement>('[data-goals] button')];
   const looks = [...host.querySelectorAll<SVGGElement>('[data-look]')];
   let goal = goals[0], trip = shipTrip(Number(slider.value), 4.25), began = 0;
-  // two figures for small numbers, whole years up to ten thousand, three figures beyond
-  const round = (n: number) => Number(n < 100 ? n.toPrecision(2) : n < 1e4 ? n.toFixed(0) : n.toPrecision(3)).toLocaleString('en-GB');
-  const span = (y: number, whole: number) => (whole < 2 ? `${Math.round(y * 12)} months` : whole < 20 ? `${y.toFixed(1)} years` : `${round(y)} years`);
+  // no more exact than the distances are: two figures from a hundred up
+  const about = (n: number) => (n < 10 ? n.toFixed(1).replace(/\.0$/, '') : n < 100 ? String(Math.round(n))
+    : n < 1e6 ? `about ${Number(n.toPrecision(2)).toLocaleString('en-GB')}` : `about ${Number((n / 1e6).toPrecision(2))} million`);
+  // the number on one line and its unit under it, so that both ends fit on a phone
+  const calendar = ([n, unit]: SVGTextElement[], whole: number, done: number) => {
+    n.textContent = whole < 2 ? String(Math.round(whole * done * 12)) : about(whole * done);
+    unit.textContent = whole < 2 ? 'months' : 'years';
+  };
   const FLIGHT = 6, REST = 3;
   const put = (done: number) => {
     craft.setAttribute('transform', `translate(${72 + 196 * done} 62)`);
-    homeCal.textContent = span(trip.home * done, trip.home);
-    myCal.textContent = span(trip.aboard * done, trip.aboard);
+    calendar(homeCal, trip.home, done);
+    calendar(myCal, trip.aboard, done);
   };
   whileSeen(find(host, '.ti-ship'), 0, (t) => put(still() ? 1 : Math.min(1, ((t - began) % (FLIGHT + REST)) / FLIGHT)));
   const draw = () => {
@@ -401,21 +406,20 @@ export function ship({ host, slider, value, presets, press, told }: Parts): Cont
     for (const g of looks) g.style.display = g.dataset.look === goal.dataset.goes ? '' : 'none';
     began = performance.now() / 1000;
     put(still() ? 1 : 0);
-    const measured = ly / trip.slow;
-    shrunk.textContent = `Aboard, the way there measures ${round(measured)} light years, not ${ly.toLocaleString('en-GB')}.`;
-    const years = (y: number) => Math.round(y).toLocaleString('en-GB');
-    twin.textContent = trip.home < 70
-      ? `You and your twin are both 30 at launch. When you arrive, your twin is ${years(30 + trip.home)} and you are ${years(30 + trip.aboard)}.`
-      : trip.aboard < 70
-        ? `You and your twin are both 30 at launch. When you arrive, you are ${years(30 + trip.aboard)}. Your twin has been dead for thousands of years.`
-        : `No one would live to arrive: it takes ${round(trip.aboard)} years even aboard.`;
-    if (trip.home >= 70 && trip.aboard < 70 && trip.home < 1000) twin.textContent = `You and your twin are both 30 at launch. When you arrive, you are ${years(30 + trip.aboard)}. Your twin has not lived to see it.`;
-    const times = trip.slow < 1.1 ? trip.slow.toFixed(3) : trip.slow < 10 ? trip.slow.toFixed(1) : Math.round(trip.slow).toLocaleString('en-GB');
-    told(`At home, ${span(trip.home, trip.home)} pass. Aboard, ${span(trip.aboard, trip.aboard)}: your clock runs ${times} times slower. Nothing here goes faster than light.`);
-    press((b) => Math.abs(Number(b.dataset.v) - Number(slider.value)) < 0.005);
+    const far = (y: number) => (y < 100 ? String(y) : about(y).replace('about ', ''));
+    shrunk.textContent = `Aboard, the way there measures ${about(ly / trip.slow)} light years, not ${far(ly)}.`;
+    const age = (y: number) => Math.round(30 + y);
+    const both = 'You and your twin are both 30 at launch. When you arrive,';
+    twin.textContent = trip.aboard >= 70 ? `No one would live to arrive: it takes ${about(trip.aboard)} years even aboard.`
+      : trip.home < 70 ? `${both} your twin is ${age(trip.home)} and you are ${age(trip.aboard)}.`
+      : `${both} you are ${age(trip.aboard)}. Your twin ${trip.home < 1000 ? 'has not lived to see it' : 'has been dead for thousands of years'}.`;
+    const times = trip.slow < 1.1 ? trip.slow.toFixed(3) : trip.slow < 10 ? trip.slow.toFixed(1).replace(/\.0$/, '') : Math.round(trip.slow).toLocaleString('en-GB');
+    told(`Your clock runs ${times} times slower. Nothing here goes faster than light.`);
+    // "Surprise me" is one place and one speed together
+    press((b) => Math.abs(Number(b.dataset.v) - Number(slider.value)) < 0.005 && (!b.dataset.surprise || goal === goals[1]));
     for (const b of goals) b.setAttribute('aria-pressed', String(b === goal));
   };
-  for (const b of presets.filter((x) => x.dataset.v)) b.addEventListener('click', () => { slider.value = b.dataset.v!; draw(); });
+  for (const b of presets.filter((x) => x.dataset.v)) b.addEventListener('click', () => { if (b.dataset.surprise) goal = goals[1]; slider.value = b.dataset.v!; draw(); });
   for (const b of goals) b.addEventListener('click', () => { goal = b; draw(); });
   return { draw, back: () => { goal = goals[0]; } };
 }

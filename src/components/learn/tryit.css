@@ -1311,14 +1311,18 @@ html[data-motion="reduce"] [data-try][data-try] .ti-blast, html[data-motion="red
 
 [data-try][data-try] .ti-ship svg { display: block; width: 100%; height: auto; background: #050509; }
 [data-try][data-try] .ti-ship { container-type: inline-size; }
-[data-try][data-try] .ti-ship text { fill: var(--ink-soft); font: 400 13px var(--r-mono); text-anchor: middle; }
+[data-try][data-try] .ti-ship text { fill: var(--ink-soft); font: 400 13px var(--r-mono); }
+[data-try][data-try] .ti-ship text.ti-start { text-anchor: start; }
+[data-try][data-try] .ti-ship text.ti-end { text-anchor: end; }
 [data-try][data-try] .ti-ship text.ti-cal { fill: var(--accent); font-size: 17px; }
 [data-try][data-try] .ti-route { stroke: var(--ink-faint); stroke-width: 1px; stroke-dasharray: 2 5; }
-[data-try][data-try] .ti-homeworld { fill: #2f5fa8; stroke: #7ea6e0; stroke-width: 2px; }
+[data-try][data-try] .ti-homeworld { fill: #2f5fa8; }
+[data-try][data-try] .ti-proxima { fill: #ff8a5c; }
 [data-try][data-try] .ti-arm { fill: none; stroke: #ffd9a0; stroke-width: 1px; opacity: .7; }
 [data-try][data-try] .ti-craft { fill: #ece7dc; }
+[data-try][data-try] .ti-fin { fill: #e9a552; }
+[data-try][data-try] .ti-port { fill: #33415c; }
 [data-try][data-try] .ti-jet { fill: #9db9ff; }
 [data-try][data-try] .ti-ages { margin: .8rem 0 .2rem; font: 300 1.1875rem/1.5 var(--r-serif); min-height: 3em; }
-@container (max-width: 370px) { [data-try][data-try] .ti-ship text { font-size: 16.5px; } [data-try][data-try] .ti-ship text.ti-cal { font-size: 18px; } }
+@container (max-width: 370px) { [data-try][data-try] .ti-ship text { font-size: 16.5px; } [data-try][data-try] .ti-ship text.ti-cal { font-size: 17px; } }
 @container (min-width: 480px) { [data-try][data-try] .ti-ship text { font-size: 10px; } [data-try][data-try] .ti-ship text.ti-cal { font-size: 15px; } }
-[data-try][data-try] .ti-ship text.ti-end { text-anchor: end; }
