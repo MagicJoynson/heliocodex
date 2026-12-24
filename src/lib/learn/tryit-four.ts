@@ -44,7 +44,11 @@ function hear(button: HTMLButtonElement, samples: (rate: number) => Float32Array
 
 export function pulsar({ host, slider, value, presets, press, told }: Parts): Control {
   const core = find<SVGCircleElement>(host, '[data-core]'), glow = find<SVGCircleElement>(host, '[data-glow]');
-  const spot = find<SVGEllipseElement>(host, '[data-spot]'), beams = [...host.querySelectorAll<SVGPathElement>('[data-beam]')];
+  const grains = [...host.querySelectorAll<SVGEllipseElement>('[data-grain]')], hot = find<SVGCircleElement>(host, '[data-hot]');
+  const warm = find<SVGCircleElement>(host, '[data-warm]'), fade = find<SVGRadialGradientElement>(host, '[data-fade]');
+  // where each patch of the surface sits, spread evenly over the ball
+  const at3 = grains.map((_, i) => ({ up: Math.asin(-0.9 + (1.8 * (i + 0.5)) / grains.length), round: i * 2.39996, size: 0.07 + 0.07 * ((i * 7) % 5) / 4 }));
+  const beams = [...host.querySelectorAll<SVGPathElement>('[data-beam]')];
   const dish = find<SVGPathElement>(host, '[data-dish]'), flash = find<SVGCircleElement>(host, '[data-flash]');
   const mate = find<SVGGElement>(host, '[data-mate]');
   const wide = find<HTMLElement>(host, '[data-wide]'), turns = find<HTMLElement>(host, '[data-turns]');
@@ -67,14 +71,20 @@ export function pulsar({ host, slider, value, presets, press, told }: Parts): Co
     beams.forEach((b, i) => {
       const at = a + i * Math.PI, x = Math.cos(at) * L, y = Math.sin(at) * L * 0.22, w = 7 + 13 * Math.abs(Math.cos(at));
       b.setAttribute('d', `M${CX} ${CY}L${CX + x} ${CY + y - w}L${CX + x} ${CY + y + w}Z`);
-      b.style.opacity = String(lit() ? 0.55 + 0.45 * Math.sin(at) : 0);
+      b.style.opacity = String(lit() ? 0.6 + 0.4 * Math.sin(at) : 0);
     });
+    fade.setAttribute('r', String(Math.hypot(Math.cos(a) * L, Math.sin(a) * L * 0.22)));
     flash.style.opacity = String(lit() ? Math.max(0, Math.cos(a)) ** 40 : 0);
-    // a mark on the surface shows the turning, quicker as the core shrinks but never more than about once a second
+    // patches on the surface show the turning, quicker as the core shrinks but never more than about once a second
     const slow = still() ? 0.6 : (now / (8 - 6.6 * t)) * 2 * Math.PI, r = Number(core.getAttribute('r'));
-    spot.setAttribute('cx', String(CX + r * 0.82 * Math.sin(slow))); spot.setAttribute('cy', String(CY + r * 0.25));
-    spot.setAttribute('rx', String(Math.max(0.5, r * 0.12 * Math.abs(Math.cos(slow))))); spot.setAttribute('ry', String(r * 0.12));
-    spot.style.display = Math.cos(slow) > 0 && !spun ? '' : 'none';
+    grains.forEach((g, i) => {
+      const { up, round, size } = at3[i], lon = round + slow, front = Math.cos(up) * Math.cos(lon);
+      g.style.display = front > 0.05 ? '' : 'none';
+      g.setAttribute('cx', String(CX + r * 0.94 * Math.cos(up) * Math.sin(lon))); g.setAttribute('cy', String(CY + r * 0.94 * Math.sin(up)));
+      g.setAttribute('rx', String(r * size * Math.max(0.25, Math.abs(Math.cos(lon))))); g.setAttribute('ry', String(r * size * 0.8));
+      g.style.opacity = String(front * 0.55);
+      g.classList.toggle('ti-light', i % 3 === 0);
+    });
     let d = '';
     const clock = still() ? 0 : now;
     for (let i = 0; i <= 168; i++) {
@@ -91,7 +101,8 @@ export function pulsar({ host, slider, value, presets, press, told }: Parts): Co
     t = spun ? 1 : Number(slider.value);
     const km = coreKm(t), r = 86 * (13 / 86) ** t;
     core.setAttribute('r', String(r)); glow.setAttribute('r', String(r * 2.3));
-    core.style.fill = `color-mix(in srgb, #cfe0ff ${Math.round(t * 100)}%, #e98d46)`;
+    hot.setAttribute('r', String(r)); hot.style.opacity = String(t);
+    warm.setAttribute('r', String(r * 1.45)); warm.style.opacity = String(clamp01(1 - t * 1.4));
     glow.style.opacity = String(clamp01(t * 1.5 - 0.5));
     mate.style.display = spun ? '' : 'none';
     const hz = rate(), period = 1 / hz;
@@ -118,16 +129,17 @@ export function life({ host, slider, value, presets, press, told }: Parts): Cont
   const canvas = find<HTMLCanvasElement>(host, '[data-years]'), ctx = canvas.getContext('2d')!;
   const disc = find<HTMLElement>(host, '[data-star]');
   const long = find<HTMLElement>(host, '[data-long]'), burns = find<HTMLElement>(host, '[data-burns]');
+  const zoom = find<HTMLElement>(host, '[data-zoom]'), sliver = find<HTMLElement>(host, '[data-sliver]'), zoomText = find<HTMLElement>(host, '[data-zoomtext]');
   let years = 1e10, exact: number | null = null;
-  // one square for each thousand million years; 60 across
+  // one square for each billion years; 75 across and 40 down, short enough to sit on one screen with the slider
   const paint = () => {
     const W = canvas.clientWidth;
     if (!W) return;
-    const dpr = Math.min(2, devicePixelRatio || 1), COLS = 60, cell = W / COLS, rows = 51;
+    const dpr = Math.min(2, devicePixelRatio || 1), COLS = 75, cell = W / COLS, rows = 40;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(rows * cell * dpr);
     canvas.style.height = `${rows * cell}px`;
     ctx.scale(dpr, dpr);
-    const n = years / 1e9, side = cell - Math.max(1, cell * 0.22);
+    const n = years / 1e9, side = cell - Math.max(0.8, cell * 0.22);
     const at = (i: number) => [(i % COLS) * cell, Math.floor(i / COLS) * cell] as const;
     ctx.fillStyle = 'rgba(236,231,220,.09)';
     for (let i = 0; i < COLS * rows; i++) ctx.fillRect(...at(i), side, side);
@@ -143,7 +155,12 @@ export function life({ host, slider, value, presets, press, told }: Parts): Cont
     const m = exact ?? Number((10 ** Number(slider.value)).toPrecision(2));
     years = lifeYears(m);
     const sig = (n: number) => Number(n.toPrecision(2)).toLocaleString('en-GB');
-    const age = years >= 1e12 ? `about ${sig(years / 1e12)} million million years` : years >= 1e9 ? `about ${sig(years / 1e9)} thousand million years` : `about ${sig(years / 1e6)} million years`;
+    const age = years >= 1e12 ? `about ${sig(years / 1e12)} trillion years` : years >= 1e9 ? `about ${sig(years / 1e9)} billion years` : `about ${sig(years / 1e6)} million years`;
+    // a life shorter than one square is all but invisible on the grid, so that square is shown large beside it
+    const share = years / 1e9;
+    zoom.style.visibility = share < 1 ? '' : 'hidden';
+    sliver.style.width = `${Math.min(100, share * 100)}%`;
+    zoomText.textContent = `The first square, enlarged. This star’s whole life fills ${share < 0.01 ? Number((share * 100).toPrecision(1)) : Number((share * 100).toPrecision(2))}% of it.`;
     const faster = m / (years / 1e10);
     long.textContent = age;
     burns.textContent = Math.abs(m - 1) < 0.005 ? 'as the Sun does' : faster > 1 ? `about ${sig(Number(faster.toPrecision(1)))} times as fast as the Sun` : `about ${sig(Number((1 / faster).toPrecision(1)))} times slower than the Sun`;
@@ -153,7 +170,7 @@ export function life({ host, slider, value, presets, press, told }: Parts): Cont
     const colour = k < 3500 ? 1.6 : k < 5000 ? 1.0 : k < 5900 ? 0.65 : k < 7500 ? 0.35 : k < 10000 ? 0.05 : -0.2;
     const [r, g, b] = tint(colour);
     disc.style.setProperty('--c', `rgb(${r},${g},${b})`);
-    disc.style.setProperty('--d', `${(2.2 * m ** 0.4).toFixed(2)}rem`);
+    disc.style.setProperty('--s', (m ** 0.4).toFixed(3));
     paint();
     told(m < 0.25 ? 'A red dwarf sips its fuel. The universe is not old enough for a single one to have died.'
       : m < 0.8 ? 'Smaller than the Sun, so dimmer, and it lasts longer than the universe has so far.'
