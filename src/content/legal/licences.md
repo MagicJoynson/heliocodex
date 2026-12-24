@@ -85,6 +85,12 @@ We shrank all nine of these maps to 2,048 pixels across and saved them smaller, 
 
 The Earth-by-day and Earth-by-night maps are [Solar System Scope](https://www.solarsystemscope.com/textures/)'s, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), like the other maps at the top of this section. Solar System Scope builds them from NASA's Blue Marble and Black Marble, as the [sources](/sources) page explains.
 
+Three small worlds in the 3D view have their true shapes. We made each much smaller.
+
+- Bennu: the OSIRIS-REx mission's [5 cm picture mosaic and its ground positions](https://astrogeology.usgs.gov/search/map/bennu_osiris_rex_ocams_global_pan_mosaic_5cm) (University of Arizona; Bennett et al. 2020, *Icarus*), published by USGS Astrogeology, which lists them as public domain and asks that the authors be cited. We raised the picture's brightness.
+- Arrokoth: the New Horizons [shape model and albedo map](https://pdssbn.astro.umd.edu/holdings/pds4-nh_derived:arrokoth_shapemodel_porter2024-v1.0/SUPPORT/dataset.shtml) by Simon Porter (2024), NASA Planetary Data System, [CC0](https://creativecommons.org/publicdomain/zero/1.0/). We coloured the map to the measured red, raised its contrast, seated its two halves a little closer and added the bright join between them.
+- Eros: [shape of (433) Eros](https://zenodo.org/records/10820812) by Mark Wieczorek (2024), from Robert Gaskell's NEAR Shoemaker model, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We sampled it on a coarser grid. The surface on it is our own drawing.
+
 ## 4. Star, galaxy and sky data
 
 We read the licences of Solar System Scope, exoplanet.eu, the Sloan survey, d3-celestial, Hipparcos, Gaia and NASA’s media guidelines at their sources on 24 December 2026.
