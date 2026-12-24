@@ -181,11 +181,11 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
     /** the whole system's outer edge and the side to see it from */
     overview(id: string, jd?: number) {
       const r = ref(id)!;
-      // a system with a tail is seen with that planet on the near side and a little to one side, so head and tail are both in view
+      // a system with a tail is seen with that planet at the left, clear of the words above it and the height below, and the tail away over the top
       const t = r.s.f.planets.findIndex((p) => p.tail);
       if (t >= 0 && jd !== undefined) {
         const out = norm(sub(planetAt(r.s, t, jd), r.s.centre)), side = norm(cross(r.s.n, out));
-        return { reach: mercury ? 0.3871 * AU : r.s.f.planets[t].aAu * AU, dir: norm(add(scale(r.s.n, 0.62), add(scale(out, 0.64), scale(side, 0.45)))) };
+        return { reach: mercury ? 0.3871 * AU : r.s.f.planets[t].aAu * 1.12 * AU, dir: norm(add(scale(r.s.n, 0.62), add(scale(out, 0.4), scale(side, 0.68)))) };
       }
       if (r.s.ringed) return { reach: (mercury ? 200 : 62) * 1e9, dir: ringView(r.s.ringed) };
       // with Mercury's orbit drawn round it, stand back far enough to see that too

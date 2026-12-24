@@ -11,6 +11,6 @@
   "sourceUrl": "https://arxiv.org/abs/1409.4038",
   "star": { "radiusSun": 0.455, "tempK": 3416 },
   "planets": [
-    { "letter": "b", "periodDays": 2.64389803, "transitBjd": 2454865.084034, "aAu": 0.0308, "radiusEarth": 4.1, "lightEarth": 27, "kind": "neptune", "tail": true, "say": "A planet losing hydrogen: an artist’s impression. The gas shows only in ultraviolet light. Its size and year are measured", "look": "A ball of gas a little over four times as wide as the Earth", "line": "2.6 days a year. About four times as wide as the Earth, and losing hydrogen into a tail." }
+    { "letter": "b", "periodDays": 2.64389803, "transitBjd": 2454865.084034, "aAu": 0.0308, "radiusEarth": 4.1, "lightEarth": 27, "kind": "neptune", "tail": true, "say": "A planet losing hydrogen: an artist’s impression. The gas shows only in ultraviolet light. Its size and year are measured", "look": "A blue-green ball of gas, drawn with bands of cloud", "line": "2.6 days a year. About four times as wide as the Earth, and losing hydrogen into a tail." }
   ]
 }
