@@ -1348,3 +1348,10 @@ html[data-motion="reduce"] [data-try][data-try] .ti-blast, html[data-motion="red
 [data-try][data-try] .ti-nogo { fill: #3a2a22; }
 @container (max-width: 370px) { [data-try][data-try] .ti-fuel text { font-size: 16.5px; } }
 @container (min-width: 480px) { [data-try][data-try] .ti-fuel text { font-size: 10px; } }
+[data-try][data-try] .ti-choose { margin: .5rem 0 0; }
+[data-try][data-try] .ti-choose .works-presets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .3rem; margin: 0 0 .3rem; }
+[data-try][data-try] .ti-choose .works-presets button { width: 100%; margin: 0; padding-inline: .2rem; letter-spacing: 0; line-height: 1.2; }
+[data-try][data-try] .ti-realbox summary { cursor: pointer; min-height: 2.75rem; display: flex; align-items: center; gap: .4rem; color: var(--accent); }
+[data-try][data-try] .ti-realbox summary::before { content: '+'; }
+[data-try][data-try] .ti-realbox[open] summary::before { content: '−'; }
+[data-try][data-try] .ti-realbox p { margin: 0 0 .6rem; }

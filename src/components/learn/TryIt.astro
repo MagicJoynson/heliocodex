@@ -361,15 +361,26 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
             <text x="150" y="161" data-part></text><text x="150" y="185" data-part></text><text x="150" y="137" data-part></text></g>
           <text class="ti-end" x="352" y="22" data-flight></text><text class="ti-end ti-outcome" x="352" y="42" data-flight></text>
         </svg>
+        <div class="ti-choose">
+        <div class="works-presets" role="group" aria-label="Where to go">
+          {[[2, 'To space'], [9.4, 'To orbit'], [12.5, 'To the Moon']].map(([v, name]) => <button type="button" data-v={v} aria-pressed={v === 9.4 ? 'true' : 'false'}>{name}</button>)}
+        </div>
+        <div class="works-presets" role="group" aria-label="What to burn">
+          {[['k', 'Kerosene'], ['h', 'Hydrogen'], ['m', 'Kerosene, then hydrogen']].map(([v, name]) => <button type="button" data-f={v} aria-pressed={v === 'h' ? 'true' : 'false'}>{name}</button>)}
+        </div>
+        <div class="works-presets" role="group" aria-label="How to build it">
+          {[[1, 'One piece'], [2, 'Two stages'], [3, 'Three stages']].map(([v, name]) => <button type="button" data-n={v} aria-pressed={v === 1 ? 'true' : 'false'}>{name}</button>)}
+        </div>
+        </div>
         <button type="button" class="ti-drop" data-launch>Launch</button>
         <div class="ti-saybox ti-pulls-you">
           <p aria-hidden="true"><b>Not quite</b><span>With tanks we can build today it gains only 8.7 of the 12.5 km a second, even carrying nothing.</span></p>
           <p><b data-big></b><span data-after></span></p>
         </div>
-        <div class="ti-saybox">
-          <p aria-hidden="true">The real Falcon 9, thrown away after one flight: about 24 tonnes on the pad for each tonne put in low orbit.</p>
+        <details class="ti-realbox" data-realbox hidden>
+          <summary>Compare with the real rocket</summary>
           <p data-real-one></p>
-        </div>
+        </details>
       </div>
     )}
     {kind === 'rings' && (
@@ -554,15 +565,6 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
     )}
     {kind === 'fuel' && (
       <>
-        <div class="works-presets" role="group" aria-label="Where to go">
-          {[[2, 'Straight up to space'], [9.4, 'Into orbit'], [12.5, 'Towards the Moon']].map(([v, name]) => <button type="button" data-v={v} aria-pressed={v === 9.4 ? 'true' : 'false'}>{name}</button>)}
-        </div>
-        <div class="works-presets" role="group" aria-label="What to burn">
-          {[['k', 'Kerosene'], ['h', 'Hydrogen'], ['m', 'Kerosene, then hydrogen']].map(([v, name]) => <button type="button" data-f={v} aria-pressed={v === 'h' ? 'true' : 'false'}>{name}</button>)}
-        </div>
-        <div class="works-presets" role="group" aria-label="How to build it">
-          {[[1, 'In one piece'], [2, 'Two stages'], [3, 'Three stages']].map(([v, name]) => <button type="button" data-n={v} aria-pressed={v === 1 ? 'true' : 'false'}>{name}</button>)}
-        </div>
         <div class="works-presets" role="group" aria-label="Real rockets">
           {[['falcon', 'As Falcon 9'], ['saturn', 'As Saturn V']].map(([v, name]) => <button type="button" data-as={v} aria-pressed="false">{name}</button>)}
         </div>
@@ -632,7 +634,7 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
       {kind === 'tides' && 'This shows the Moon’s part of the tide only. The stretching that raises it, the difference between the pull on one side of the Earth and the other, falls off as the cube of the distance. The bulges are drawn hugely too tall, and sizes and distances are not to scale. The Sun’s own tide and the Moon’s faster month when nearer are left out, and real coasts change the height and timing a great deal. Earth map: Solar System Scope, CC BY 4.0, from NASA imagery.'}
       {kind === 'model' && 'One scale for sizes and distances: the Sun 1.39 million km wide, the Earth 149.6 million km from it, Neptune 30 times further, and Proxima Centauri 4.25 light years away. Places are compared in a straight line from London, and rounded.'}
       {kind === 'ship' && 'Special relativity, for a steady speed all the way. Getting up to speed and stopping again are left out, and no ship we can build comes near these speeds. Distances: the nearest star 4.25 light years, the centre of the Milky Way about 27,000, Andromeda about 2.5 million. The drawing is not to scale. Earth map: Solar System Scope, CC BY 4.0, from NASA imagery.'}
-      {kind === 'fuel' && <Fragment>The rocket equation, with the speed shared equally between the stages. Exhaust speeds, in km a second: kerosene 2.9 from the pad (the Saturn V’s F-1 engine gave 2.6 at sea level and 3.0 in space) and 3.4 higher up (Falcon 9’s upper engine, from Wikipedia’s Falcon 9 page); hydrogen 4.1 from the pad (the <a href="https://www.l3harris.com/all-capabilities/rs-25-engine" rel="noopener">Space Shuttle’s main engine</a> gave 3.6 at sea level and 4.4 in space) and 4.2 higher up (the Saturn V’s J-2). Tanks and engines: 5% of a full kerosene stage and 10% of a hydrogen one. The Saturn V’s were 6%, and 9 to 13%. The speeds to gain are rough. The 9.4 km a second to reach orbit includes what gravity and the air take on the way up: the orbit itself is about 7.8. Towards the Moon means heading there, not stopping or landing. The capsule is the same one tonne throughout. Falcon 9’s weight and load: <a href="https://www.nasa.gov/commercial-crew-program-press-kit/" rel="noopener">NASA’s press kit</a>. Moon map: Solar System Scope, CC BY 4.0, from NASA imagery.</Fragment>}
+      {kind === 'fuel' && <Fragment>The rocket equation, with the speed shared equally between the stages. Exhaust speeds, in km a second: kerosene 2.9 from the pad (the Saturn V’s F-1 engine gave 2.6 at sea level and 3.0 in space) and 3.4 higher up (SpaceX reported 3.35 for Falcon 9’s upper engine in <a href="https://www.satellitetoday.com/finance/2009/03/16/spacex-tests-merlin-vacuum-engine/" rel="noopener">a 2009 test</a>); hydrogen 4.1 from the pad (the <a href="https://www.l3harris.com/all-capabilities/rs-25-engine" rel="noopener">Space Shuttle’s main engine</a> gave 3.6 at sea level and 4.4 in space) and 4.2 higher up (the Saturn V’s J-2). Tanks and engines: 5% of a full kerosene stage and 10% of a hydrogen one. The Saturn V’s were 6%, and 9 to 13%. The speeds to gain are rough. The 9.4 km a second to reach orbit includes what gravity and the air take on the way up: the orbit itself is about 7.8. Towards the Moon means heading there, not stopping or landing. The capsule is the same one tonne throughout. Falcon 9’s weight and load: <a href="https://www.nasa.gov/commercial-crew-program-press-kit/" rel="noopener">NASA’s press kit</a>. Moon map: Solar System Scope, CC BY 4.0, from NASA imagery.</Fragment>}
       {kind === 'rings' && 'A drawing, seen from above Saturn’s pole. The moon is drawn far larger than life. The limit is for a loose, icy moon, about 2.2 times Saturn’s radius from its centre; small solid moons such as Pan do survive inside it. Nobody is sure this is how Saturn’s rings began.'}
       {kind === 'expand' && 'A drawing: flat, and far more regular than the real thing. Only the gaps grow. A galaxy, and a group held together by its own gravity, does not swell. The grid stands for space itself. The picture shows how far each galaxy has gone, not how long it took.'}
       {kind === 'dwarf' && 'Both circles are to scale. The size comes from a standard formula for a cold white dwarf made of carbon and oxygen (Nauenberg, 1972). Real ones are still hot, so a little wider: Sirius B is measured at 11,260 km. The figures near the limit are rough. The teaspoon is an average for the whole star, and the explosion is drawn. Earth map: Solar System Scope, CC BY 4.0, from NASA imagery.'}

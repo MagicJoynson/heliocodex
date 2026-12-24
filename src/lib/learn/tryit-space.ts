@@ -528,7 +528,7 @@ export function fuel({ host, slider, value, presets, press, told }: Parts): Cont
     tCargo.textContent = !r.cargo ? '' : vast ? 'Cargo under 1%' : `Cargo ${pc(r.cargo)}`;
     for (const k of host.querySelectorAll<SVGElement>('[data-key]')) k.style.display = r.cargo ? '' : 'none';
     big.textContent = !r.cargo ? 'Not quite' : vast ? 'Barely' : `${tonnes < 10 ? tonnes.toFixed(1) : tonnes < 100 ? Math.round(tonnes) : Number(tonnes.toPrecision(2))} tonnes`;
-    after.textContent = !r.cargo ? `With tanks we can build today it gains only ${r.reached.toFixed(1)} of the ${speed.toFixed(1)} km a second, even carrying nothing.`
+    after.textContent = !r.cargo ? `With tanks we can build today it gains only ${r.reached.toFixed(speed - r.reached < 0.095 ? 2 : 1)} of the ${speed.toFixed(1)} km a second, even carrying nothing.`
       : vast ? 'Hundreds of tonnes must leave the ground for each tonne of cargo.' : 'must leave the ground for every tonne of cargo that arrives.';
     const one = picked.stages === 1;
     told(!r.cargo ? 'Change the fuel, or drop the empty tanks on the way by building it in stages.'
@@ -538,6 +538,7 @@ export function fuel({ host, slider, value, presets, press, told }: Parts): Cont
     const is = (k: string) => Math.abs(Number(AS[k].v) - speed) < 0.05 && AS[k].f === picked.burn && AS[k].n === picked.stages;
     real.textContent = is('saturn') ? 'The real Saturn V: about 65 tonnes on the pad for each tonne sent towards the Moon.'
       : is('falcon') ? 'The real Falcon 9, thrown away after one flight: about 24 tonnes on the pad for each tonne put in low orbit.' : '';
+    real.parentElement!.hidden = !real.textContent;
     press((b) => (b.dataset.as ? is(b.dataset.as) : b.dataset.v ? Math.abs(Number(b.dataset.v) - speed) < 0.05 : b.dataset.f ? b.dataset.f === picked.burn : Number(b.dataset.n) === picked.stages));
     button.textContent = 'Launch';
   };

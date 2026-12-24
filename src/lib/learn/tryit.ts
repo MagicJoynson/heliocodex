@@ -256,7 +256,7 @@ export const rocket = (speed: number, burn: Burn, stages: number): Rocket => {
   });
   // the most it can gain with nothing on top, when that is not enough
   const most = parts.reduce((n, q, i) => n + (i ? FUELS[burn === 'm' ? 'h' : burn].up : FUELS[burn === 'm' ? 'k' : burn].pad) * Math.log(1 / q.dry), 0);
-  if (parts.some((q) => q.kept <= 0)) return { reached: Math.min(most, speed - 0.1), cargo: 0, fuel: parts.reduce((n, q) => n + (1 - q.dry) / stages, 0), each: parts.map((q) => ({ share: 1 / stages, dry: q.dry })) };
+  if (parts.some((q) => q.kept <= 0)) return { reached: Math.min(most, speed - 0.01), cargo: 0, fuel: parts.reduce((n, q) => n + (1 - q.dry) / stages, 0), each: parts.map((q) => ({ share: 1 / stages, dry: q.dry })) };
   let left = 1;
   const each = parts.map((q) => { const share = left * (1 - q.kept); left *= q.kept; return { share, dry: q.dry }; });
   return { reached: speed, cargo: left, fuel: each.reduce((n, q) => n + q.share * (1 - q.dry), 0), each };
