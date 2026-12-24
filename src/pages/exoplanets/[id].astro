@@ -18,7 +18,7 @@ const headHtml = head({ crumbs, name: p.name, kind: `Planet of the star ${p.star
 const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 ---
 <Reading jsonld={recordLd({ path: `/exoplanets/${p.id}`, name: p.name, description: p.summary, kind: 'Planet round another star', trail: crumbs })} title={`${p.name}: a planet round another star`} path={`/exoplanets/${p.id}`} description={p.summary}>
-  <article class="rec exo-record">
+  <article class="rec deep-record exo-record">
     <Fragment set:html={headHtml} />
     <section class="rec-top" id="data">
       <figure class="rec-pic">

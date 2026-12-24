@@ -45,14 +45,14 @@ export const EXOPLANETS: Exoplanet[] = [
         paras: [
           'Seven planets close to the Earth in size circle one small star, all nearer to it than Mercury is to the Sun. TRAPPIST-1 e is the fourth out.',
           'It gets about two thirds as much energy from its star as the Earth does from the Sun. With the right air, water could stay liquid on it.',
-          'Its size and weight are both measured. That is rare for a planet this small in the warm zone of its star.',
+          'Both its size and its weight are measured, which is how we know it is mostly rock and metal.',
         ],
       },
       {
         title: 'Does it have air?',
         paras: [
           'Nobody knows yet. The Webb telescope watched it cross its star four times in 2023. Those results rule out a thick air made mostly of hydrogen with clouds in it.',
-          'A thinner air rich in nitrogen is still possible. So is bare rock. Spots on the star muddle the signal, and more observations are under way.',
+          'An air rich in nitrogen is still possible. So is bare rock. Spots on the star muddle the signal, and more observations are under way.',
         ],
       },
       {
