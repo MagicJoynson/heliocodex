@@ -2,6 +2,7 @@
 // picture is a drawing: no planet here has been seen as more than a dot, and most not even that.
 import type { Cell } from '../lib/record';
 import { BATCH_1 } from './exoplanets-1';
+import { BATCH_2 } from './exoplanets-2';
 import { NEAR } from './exoplanets-near';
 
 export interface Exoplanet {
@@ -161,5 +162,6 @@ export const EXOPLANETS: Exoplanet[] = [
     ],
   },
   ...BATCH_1,
+  ...BATCH_2,
   ...NEAR,
 ];
