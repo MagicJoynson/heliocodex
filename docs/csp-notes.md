@@ -26,6 +26,8 @@ A local server sent the exact header, once as Report-Only and once enforced, and
 ## Known weakness
 `style-src` still allows `'unsafe-inline'`, because pages use `style="..."` attributes and Astro writes small inline styles. Hashes cannot cover style attributes without `'unsafe-hashes'` and a hash for every value, so styles stay as they are. A style cannot run code, so this is the lesser risk.
 
+Since 24 December 2026 `<style>` blocks are locked: `scripts/style-hashes.mjs` gives every built page a `<meta>` policy, `style-src-elem`, listing the SHA-256 hashes of that page's own blocks, so an added block is refused. It is a `<meta>` because the hashes differ by page and one `_headers` line is too short for all of them. `style="..."` attributes are still allowed by the header.
+
 ## To switch it off quickly
 Rename `Content-Security-Policy` to `Content-Security-Policy-Report-Only` in `public/_headers` and deploy. The browser then only reports and blocks nothing.
 
