@@ -319,7 +319,7 @@ export const DEEP_SKY: DeepSky[] = [
       {
         key: 'distance', value: 'About 31', unit: 'million light years',
         note: 'NASA’s figure. ESA/Hubble, which released the photograph, gives 25 million, so the two sources differ.',
-        prov: { measure: 'Distance to the galaxy', kind: 'Measured, and the sources disagree', also: 'ESA/Hubble, heic0506a: 25 million light years', unc: 'Neither page states an uncertainty', source: 'NASA, Hubble Messier catalog, Messier 51', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-51/', checked: '24 December 2026' },
+        prov: { measure: 'Distance to the galaxy', kind: 'Measured, and the sources disagree', also: 'ESA/Hubble, heic0506a: 25 million light years', unc: 'Neither page states an uncertainty', source: 'NASA, Hubble Messier catalog, Messier 51', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-51/', updated: '26 August 2026', checked: '24 December 2026' },
       },
       { key: 'type', value: 'Spiral', note: 'A grand-design spiral seen face on, with two clear arms. A smaller galaxy, NGC 5195, sits at the end of one arm.' },
       { key: 'seen', value: 'Small telescope', note: 'Its apparent magnitude is 8.4, which is fainter than the stars you can see by eye. NASA says a small telescope shows it most easily during May.' },
