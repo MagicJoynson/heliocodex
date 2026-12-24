@@ -47,10 +47,12 @@ for name, planets in systems.items():
 # its glint is put exactly there
 for f in sorted((pathlib.Path(__file__).resolve().parent.parent / 'src/data/systems').glob('*.json')):
     s = json.loads(f.read_text())
+    if s.get('rings'):
+        continue
     a, d = math.radians(s['raDeg']), math.radians(s['decDeg'])
     x, y, z = math.cos(d) * math.cos(a), math.cos(d) * math.sin(a), math.sin(d)
     at = (x, -y * math.sin(EPS) + z * math.cos(EPS), -(y * math.cos(EPS) + z * math.sin(EPS)))
-    row = next(r for r in out if r[0] == s.get('catalogueName', s['name']))
+    row = next(r for r in out if r[0] == s.get('glint', s.get('catalogueName', s['name'])))
     row[1:4] = [round(v * s['distancePc'], 6) for v in at]
 out.sort(key=lambda s: s[1] ** 2 + s[2] ** 2 + s[3] ** 2)
 path = pathlib.Path(__file__).resolve().parent.parent / 'public/data/deep/planet-systems.json'

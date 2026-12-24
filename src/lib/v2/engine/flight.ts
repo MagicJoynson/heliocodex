@@ -776,7 +776,8 @@ export function createFlight(canvas: HTMLElement) {
         const c = cr; const e = add(c.to.centre(), scale(c.dir1, c.d1));
         const near = len(sub(c.c0, c.to.centre())) > c.d1 && !c.back;
         const left = near ? Math.max(0, len(sub(pos, c.to.centre())) - c.d1) : len(sub(pos, e));
-        return { toGo: left, gone: len(sub(pos, c.p0)), endFromSun: len(e) };
+        // a flight along a path of its own does not head straight for its end, so there is no true distance left to give
+        return { toGo: left, winding: !!c.path, gone: len(sub(pos, c.p0)), endFromSun: len(e) };
       })() : {}) };
   }
 

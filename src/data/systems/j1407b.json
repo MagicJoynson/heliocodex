@@ -1,0 +1,16 @@
+{
+  "id": "j1407b",
+  "name": "J1407b",
+  "about": "Something with rings far wider than Saturn’s passed in front of a young star in 2007",
+  "note": "An artist’s impression. One dimming of a young star was seen in 2007, never again, and what caused it may not circle that star at all. The rings reach about 90 million km from the centre. Alone in the dark they would hardly show, so we have lit them for you",
+  "aside": "The ring pattern and colours are ours. The extent and the one clear gap come from the published model.",
+  "raDeg": 211.9497,
+  "decDeg": -39.7618,
+  "distancePc": 138.7,
+  "distanceSource": "Kenworthy et al. 2020, Astronomy & Astrophysics 633, A115",
+  "source": "Kenworthy and Mamajek 2015, The Astrophysical Journal 800, 126",
+  "sourceUrl": "https://arxiv.org/abs/1501.05652",
+  "star": { "radiusSun": 0.15, "tempK": 2000 },
+  "rings": true,
+  "planets": []
+}

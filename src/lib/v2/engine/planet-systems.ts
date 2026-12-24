@@ -4,12 +4,13 @@ import * as THREE from 'three/webgpu';
 import { uv, vec4, float, exp, sub as tsub, smoothstep, normalView, positionViewDirection, mix, vec3 } from 'three/tsl';
 import { radecToEngine, PC } from './deep';
 import { planetSurface, type PlanetKind } from './planet-surface';
+import { createRings, createRingSizes, ringFrame, ringRoute, ringView, type RingFrame, RING_R } from './ring-world';
 import { AU, add, len, norm, scale, sub, cross, dot, type V3 } from './vec';
 
 export interface SystemFile {
   id: string; name: string; about: string; raDeg: number; decDeg: number; distancePc: number; source: string; sourceUrl: string;
   star: { radiusSun: number; tempK: number };
-  planets: { letter: string; periodDays: number; transitBjd: number; aAu: number; radiusEarth: number; lightEarth: number; kind: PlanetKind; look: string; radiusEstimated?: boolean; leastMass?: string; line?: string }[];
+  planets: { letter: string; periodDays: number; transitBjd: number; aAu: number; radiusEarth: number; lightEarth: number; kind: PlanetKind; look: string; radiusEstimated?: boolean; leastMass?: string; line?: string; /** what matters most about it, said before anything else */ lead?: string }[];
   /** something true about the system that the view cannot show */
   aside?: string;
   /** what is worth seeing in this sky: named stars near enough to outshine the rest */
@@ -18,6 +19,12 @@ export interface SystemFile {
   note?: string;
   /** the star's name in our catalogue, whose point of light gives way to this one close up */
   catalogueName?: string;
+  /** the name its gold marker goes by, where the catalogue's name for the star differs */
+  glint?: string;
+  /** planets the marker's catalogue counts that are not drawn, for the reason given in `aside` */
+  undrawn?: number;
+  /** no planets to show, but rings about the thing itself: see ring-world.ts */
+  rings?: boolean;
 }
 
 const files = import.meta.glob<SystemFile>('../../../data/systems/*.json', { eager: true, import: 'default' });
@@ -39,7 +46,7 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
     const n = norm(sub(north, scale(los, dot(north, los))));
     const e1 = scale(los, -1); // towards us: where a planet is when it crosses the star
     const e2 = cross(n, e1);
-    return { f, centre, n, e1, e2, group: null as null | ReturnType<typeof draw> };
+    return { f, centre, n, e1, e2, ringed: f.rings ? ringFrame(los) : (null as RingFrame | null), group: null as null | ReturnType<typeof draw> };
   });
   type Sys = (typeof list)[number];
   const ref = (id: string) => {
@@ -54,21 +61,25 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
     return add(s.centre, add(scale(s.e1, a * Math.cos(t)), scale(s.e2, a * Math.sin(t))));
   };
 
-  function draw(s: { f: SystemFile; e1: V3; e2: V3 }) {
+  function draw(s: { f: SystemFile; e1: V3; e2: V3; ringed: RingFrame | null }) {
     const holder = new THREE.Group();
     const ball = new THREE.SphereGeometry(1, 96, 64);
     // the star while it is only a few pixels wide: a disc and a glow. Nearer, it is drawn close up, as any star is
     const starMat = new THREE.MeshBasicNodeMaterial();
-    // deep orange-red, darker and redder to the rim, as a star this cool is
-    { const mu = (normalView as any).dot(positionViewDirection).clamp(0, 1); starMat.colorNode = vec4(mix(vec3(0.5, 0.08, 0.02), vec3(1.2, 0.4, 0.11), mu.pow(0.6)), 1); }
+    // coloured by its heat, darker to the rim: deep orange-red for a cool star, near white for one like the Sun
+    const hot = s.f.star.tempK > 4500;
+    { const mu = (normalView as any).dot(positionViewDirection).clamp(0, 1); starMat.colorNode = vec4(mix(hot ? vec3(0.9, 0.6, 0.34) : vec3(0.5, 0.08, 0.02), hot ? vec3(1.2, 1.08, 0.92) : vec3(1.2, 0.4, 0.11), mu.pow(0.6)), 1); }
     const star = new THREE.Mesh(ball, starMat);
     star.scale.setScalar(s.f.star.radiusSun * SUN_R);
     const glowMat = new THREE.SpriteNodeMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
-    { const r = tsub(uv(), 0.5).mul(2).length(); glowMat.colorNode = vec4(1, 0.3, 0.09, exp(r.mul(-5)).mul(0.55).mul(float(1).sub(smoothstep(0.7, 1, r)))); }
+    { const r = tsub(uv(), 0.5).mul(2).length(); glowMat.colorNode = vec4(hot ? vec3(1, 0.86, 0.66) : vec3(1, 0.3, 0.09), exp(r.mul(-5)).mul(0.55).mul(float(1).sub(smoothstep(0.7, 1, r)))); }
     const glow = new THREE.Sprite(glowMat);
     glow.scale.setScalar(s.f.star.radiusSun * SUN_R * 14);
     star.frustumCulled = glow.frustumCulled = false;
-    holder.add(star, glow);
+    const rings = s.ringed ? createRings(s.ringed, o.sharp) : null;
+    const sizes = s.ringed ? createRingSizes(s.ringed) : null;
+    if (rings && sizes) holder.add(rings.holder, sizes.holder);
+    else holder.add(star, glow);
     const ring = (a: number, colour: number, opacity: number) => {
       const pts: number[] = [];
       for (let k = 0; k <= 720; k++) {
@@ -110,10 +121,12 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
       return { sprite, pos: scale(radecToEngine(x.raDeg, x.decDeg), x.distancePc * PC) };
     });
     o.scene.add(holder);
-    return { holder, star, glow, orbits, mercury, planets, sights };
+    if (rings) mercury.visible = false;
+    return { holder, star, glow, orbits, mercury, planets, sights, rings, sizes };
   }
 
   let mercury = false;
+  let among = false; // down among the lumps of a ring system
   return {
     has: (id: string) => isSystemId(id) && !!ref(id),
     ids: () => list.flatMap((s) => [`sys:${s.f.id}`, ...s.f.planets.map((p) => `sys:${s.f.id}.${p.letter}`)]),
@@ -133,8 +146,9 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
     note(id: string): string | undefined {
       const r = isSystemId(id) ? ref(id) : null;
       if (!r) return undefined;
+      if (r.i < 0 && r.s.f.rings) return among ? 'Down among the rings. This close-up is ours: nobody knows what they are made of, and the lumps are drawn far too large' : `${r.s.f.note}`;
       if (r.i < 0) return `${r.s.f.about}. ${r.s.f.note ?? 'Sizes and orbits are measured. Every look is a guess: nobody has seen these surfaces'}`;
-      if (r.s.f.planets[r.i].radiusEstimated) return `This look and size are guesses. Its year is measured, and it is ${r.s.f.planets[r.i].leastMass}. ${r.s.f.planets[r.i].look}. It probably keeps one face to its star`;
+      if (r.s.f.planets[r.i].radiusEstimated) return `${r.s.f.planets[r.i].lead ? `${r.s.f.planets[r.i].lead} ` : ''}This look is a guess and the size an estimate. The year is measured, and it ${r.s.f.planets[r.i].leastMass}. ${r.s.f.planets[r.i].look}. It probably keeps one face to its star`;
       // where something has been measured, the drawing’s own note says what. It comes second: a phone shows the first
       // sentence, and that one should be short
       const measured = r.s.group?.planets[r.i].surface.note.split('An impression')[0] ?? '';
@@ -153,6 +167,7 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
     /** the whole system's outer edge and the side to see it from */
     overview(id: string) {
       const r = ref(id)!;
+      if (r.s.ringed) return { reach: (mercury ? 200 : 62) * 1e9, dir: ringView(r.s.ringed) };
       // with Mercury's orbit drawn round it, stand back far enough to see that too
       return { reach: mercury ? 0.3871 * AU : Math.max(...r.s.f.planets.map((p) => p.aAu * AU)), dir: norm(add(scale(r.s.n, 0.62), scale(r.s.e1, 0.78))) };
     },
@@ -277,11 +292,35 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
         },
       };
     },
+    /** the flight along a system's rings from where you are, ending `dist` from their centre, underneath */
+    rings(id: string, from: V3, dist: number, tall = false) {
+      const r = ref(id);
+      if (!r?.s.ringed) return null;
+      const way = ringRoute(r.s.ringed, sub(from, r.s.centre), dist, tall), c = r.s.centre;
+      return { dir: ringView(r.s.ringed, true), path: { secs: way.secs, at: (t: number) => { const x = way.at(t); return { p: add(c, x.p), look: x.look }; } } };
+    },
+    /** what is named on a ring system when its size is being shown */
+    ringMarks(cam: V3, narrow = false) {
+      const s = list.find((x) => x.ringed && len(sub(x.centre, cam)) < NEAR);
+      const z = s?.group?.sizes;
+      return mercury && s && z ? [{ text: narrow ? 'Saturn’s rings: this dot' : 'Saturn’s rings, same scale: this dot', pos: add(s.centre, z.saturn), /* too long to sit beside its dot on a narrow screen */ ...(narrow ? { under: true } : {}) }, { text: narrow ? 'Earth to Sun' : 'Earth to Sun, 150 million km', pos: add(s.centre, z.earth), /* off the circle it names, joined by a short line */ off: [narrow ? -22 : 22, -26] as [number, number], or: [{ pos: add(s.centre, z.near[0]), off: [22, 24] as [number, number] }, { pos: add(s.centre, z.near[1]), off: [-22, 24] as [number, number] }] }] : [];
+    },
+    get amongRings() { return among; },
+    /** in a system with rings, whether the sheet lies across the way to something far off: its name must not be written over them */
+    behindRings(cam: V3) {
+      const s = list.find((x) => x.ringed && len(sub(x.centre, cam)) < NEAR);
+      if (!s?.ringed) return undefined;
+      const n = s.ringed.n, from = sub(cam, s.centre);
+      return (dir: V3) => {
+        const t = -dot(from, n) / dot(dir, n);
+        return t > 0 && len(add(from, scale(dir, t))) < RING_R;
+      };
+    },
     starOf: (id: string) => { const r = ref(id); return r ? { id: `sys:${r.s.f.id}`, centre: r.s.centre } : null; },
     /** the system whose star is this one of the catalogue, so that it is offered once, with one look */
     ofStar(name: string) { const s = list.find((x) => x.f.catalogueName === name); return s ? `sys:${s.f.id}` : null; },
     /** the system you are in, if any */
-    near(cam: V3) { const s = list.find((x) => len(sub(x.centre, cam)) < NEAR); return s ? { id: `sys:${s.f.id}`, name: s.f.name, catalogueName: s.f.catalogueName, centre: s.centre, star: s.f.star } : null; },
+    near(cam: V3) { const s = list.find((x) => len(sub(x.centre, cam)) < NEAR); return s ? { id: `sys:${s.f.id}`, name: s.f.name, catalogueName: s.f.catalogueName, centre: s.centre, star: s.f.star, rings: !!s.f.rings } : null; },
     set compare(on: boolean) { mercury = on; },
     get compare() { return mercury; },
     /** how much larger than life a world is drawn: only seen from out over its whole system, so it can be found and tapped */
@@ -295,6 +334,7 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
     },
     /** `renderer` and `frameMs` are for drawing each world's markings, a little each frame, so that arriving never stops the screen */
     update(cam: V3, jd: number, pxPerRad: number, renderer: THREE.WebGPURenderer, frameMs: number) {
+      among = false;
       let drawing = false; // one world at a time: the one being flown to first, then any shown large
       for (const s of list) {
         const rel = sub(s.centre, cam), here = len(rel) < NEAR;
@@ -305,7 +345,8 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
         const g = (s.group ??= draw(s));
         g.holder.visible = true;
         g.holder.position.set(rel[0], rel[1], rel[2]);
-        g.mercury.visible = mercury;
+        g.mercury.visible = mercury && !s.f.rings;
+        if (g.rings) { among = g.rings.update(scale(rel, -1)); g.sizes!.holder.visible = mercury; }
         g.star.visible = g.glow.visible = (s.f.star.radiusSun * SUN_R * pxPerRad) / len(rel) < 2.5;
         for (const x of g.sights) {
           // only its direction matters: it is set well outside the planets, which can then pass in front of it

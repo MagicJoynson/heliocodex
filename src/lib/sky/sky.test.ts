@@ -252,13 +252,14 @@ test('3D view: a system you can fly to and its gold glint are in the same spot',
   const glints = JSON.parse(readFileSync('public/data/deep/planet-systems.json', 'utf8')).systems as [string, number, number, number, number, number][];
   const EPS = (23.4392911 * Math.PI) / 180;
   for (const file of readdirSync('src/data/systems')) {
-    const s = JSON.parse(readFileSync(`src/data/systems/${file}`, 'utf8')) as { name: string; catalogueName?: string; raDeg: number; decDeg: number; distancePc: number; planets: unknown[] };
-    const g = glints.find((x) => x[0] === (s.catalogueName ?? s.name));
+    const s = JSON.parse(readFileSync(`src/data/systems/${file}`, 'utf8')) as { name: string; catalogueName?: string; raDeg: number; decDeg: number; distancePc: number; planets: unknown[]; rings?: boolean; glint?: string; undrawn?: number };
+    if (s.rings) continue; // not among the stars with known planets, so it has no gold glint
+    const g = glints.find((x) => x[0] === (s.glint ?? s.catalogueName ?? s.name));
     if (!g) throw new Error(`${s.name}: no glint`);
     const a = (s.raDeg * Math.PI) / 180, d = (s.decDeg * Math.PI) / 180, x = Math.cos(d) * Math.cos(a), y = Math.cos(d) * Math.sin(a), z = Math.sin(d);
     const at = [x, -y * Math.sin(EPS) + z * Math.cos(EPS), -(y * Math.cos(EPS) + z * Math.sin(EPS))].map((v) => v * s.distancePc);
     if (at.some((v, i) => Math.abs(v - (g[i + 1] as number)) > 1e-5)) throw new Error(`${s.name}: the glint is at ${g.slice(1, 4)}, the system at ${at}`);
-    if (g[4] !== s.planets.length) throw new Error(`${s.name}: the glint counts ${g[4]} planets, the view draws ${s.planets.length}`);
+    if (g[4] !== s.planets.length + (s.undrawn ?? 0)) throw new Error(`${s.name}: the glint counts ${g[4]} planets, the view draws ${s.planets.length}`);
   }
 });
 console.log(failed.length ? `\n${failed.length} failed` : '\nall passed');

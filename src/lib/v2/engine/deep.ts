@@ -271,7 +271,11 @@ export interface DeepView {
   /** catalogue stars the page names itself */
   skip?: number[];
   /** other names to show, such as the planets: direction from the camera (any length) and how strongly */
-  extra?: { text: string; dir: V3; alpha: number; hot?: boolean; /** where a click on the name goes */ go?: string; /** how far the name keeps from the middle of what it names, pixels */ pad?: number }[];
+  extra?: { text: string; dir: V3; alpha: number; hot?: boolean; /** where a click on the name goes */ go?: string; /** how far the name keeps from the middle of what it names, pixels */ pad?: number; /** set the name this far from its point, joined by a line */ off?: [number, number]; /** centre the name below its point */ under?: boolean; /** other points the name may be joined to, where the first has no room */ or?: { dir: V3; off: [number, number] }[] }[];
+  /** whether something lies between the eye and whatever is this way, far off */
+  behind?: (dir: V3) => boolean;
+  /** the names of a planet system's own things stand on dark plates, where what lies behind them is bright */
+  plate?: boolean;
   /** on a trip: where to (as `go` above). Only that name and ones well clear are shown, and it keeps the side it was given */
   trip?: string;
   /** the direction of the place the trip is for */
@@ -795,6 +799,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
   function tag(text: string, dir: V3, alpha: number, view: DeepView, kind = '', go = '', hot = false, off?: [number, number], /** a place on the screen to use instead of where the thing is: for a pointer at the edge to something out of view */ fixed?: [number, number]): boolean {
     if (alpha <= 0.02 || shown >= 28) return false;
     const l = Math.hypot(dir[0], dir[1], dir[2]);
+    if (!go.startsWith('sys:') && view.behind?.(dir)) return false;
     if (!fixed && !go.startsWith('sys:') && view.discs?.some((f) => dir[0] * f.dir[0] + dir[1] * f.dir[1] + dir[2] * f.dir[2] > l * Math.cos(Math.min(1.5, f.ang * (go.startsWith('star:') && view.skip?.includes(Number(go.slice(5))) ? 1.02 : 1.3))))) return false;
     const at = fixed ?? project(dir, view);
     if (!at) return false;
@@ -815,6 +820,16 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     const bx = flip ? x - w + 8 : x;
     if (bx < notchL + 6 || ((fig || set) && bx + w > limit)) return false;
     if (y < (set ? 70 : 128) || (set && y > view.heightPx - 20)) return false; // nothing is named under the header or the scale strip
+    // nor may the lettering run on to a face from beside it: the name is measured against each disc as drawn
+    if (!fixed && view.discs?.length && !go.startsWith('sys:') && !(go.startsWith('star:') && view.skip?.includes(Number(go.slice(5))))) {
+      const focal = view.heightPx / 2 / Math.tan((view.fovDeg * Math.PI) / 360);
+      if (view.discs.some((f) => {
+        const c = project(f.dir, view);
+        if (!c) return false;
+        const R = Math.tan(Math.min(1.4, f.ang)) * focal + 4;
+        return Math.hypot(Math.max(bx, Math.min(bx + w, c[0])) - c[0], y - c[1]) < R;
+      })) return false;
+    }
     // the earlier (more important) one wins, and all keep clear of the panels and captions drawn over the view
     if (!free(bx, y, w, kind === 'cluster' ? 28 : 17)) return false;
     // a line from a world to its name must not run through a name already placed
@@ -828,6 +843,9 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     el.style.opacity = String(Math.min(1, alpha));
     el.style.transform = flip ? `translate(${(x + 4).toFixed(1)}px, ${(y - (go ? 12 : 5)).toFixed(1)}px) translateX(-100%)` : `translate(${(x - 4).toFixed(1)}px, ${(y - (go ? 12 : 5)).toFixed(1)}px)`;
     el.dataset.go = go;
+    const plate = !!view.plate && go.startsWith('sys:');
+    el.style.backgroundColor = plate ? 'rgba(9,9,11,.8)' : '';
+    el.style.borderRadius = plate ? '999px' : '';
     el.style.pointerEvents = go && alpha > 0.35 ? 'auto' : 'none';
     el.style.cursor = go ? 'pointer' : '';
     el.style.padding = fig ? (go ? '7px 8px' : '0') : flip ? (go ? '7px 12px 7px 8px' : '0 12px 0 0') : (go ? '7px 8px 7px 12px' : '0 0 0 12px');
@@ -862,10 +880,25 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
   const SLOTS: [number, number][] = [[0, 0], [26, -19], [26, 19], [26, -38], [26, 38], [-26, -19], [-26, 19], [26, -57], [26, 57], [-26, -38], [-26, 38], [-26, -57], [-26, 57], [26, -76], [26, 76]];
   const slotOf = new Map<string, number>();
   let tripSlot = -1, tripTo = '';
+  // the mark on something too small to see, where its name has to stand away from it
+  const speck = document.createElement('i');
+  speck.style.cssText = 'position:absolute;left:0;top:0;width:6px;height:6px;border:2px solid #ffd294;border-radius:50%;box-shadow:0 0 4px #000;will-change:transform;pointer-events:none;display:none;';
+  labels.appendChild(speck);
   function bodyNames(view: DeepView) {
+    speck.style.display = 'none';
     const list = (view.extra ?? []).filter((e) => e.alpha > 0.02).map((e) => ({ e, p: project(e.dir, view) })).filter((x): x is { e: NonNullable<DeepView['extra']>[number]; p: [number, number] } => !!x.p);
     const put = (it: (typeof list)[number], slots: number[]) => {
       const { e, p } = it;
+      if (e.off || e.under) {
+        slotOf.set(e.text, 0); // it has its own place; a trip still asks which one it took
+        const w = e.text.length * CH + 14;
+        const put1 = (dir: V3, off?: [number, number], at?: [number, number]) => tag(e.text, dir, e.alpha, view, 'body', e.go ?? '', !!e.hot, off, at);
+        const x = Math.max(10, Math.min(view.widthPx - 66 - w, p[0] - w / 2));
+        // its first place, then the next, where a panel or another name is in the way
+        const named = e.under ? put1(e.dir, undefined, [x, p[1] + 24]) || put1(e.dir, undefined, [x, p[1] - 24]) : put1(e.dir, e.off) || !!e.or?.some((o) => put1(o.dir, o.off));
+        if (named && e.under) { speck.style.display = ''; speck.style.transform = `translate(${(p[0] - 5).toFixed(1)}px, ${(p[1] - 5).toFixed(1)}px)`; }
+        return named;
+      }
       for (const si of slots) {
         const off: [number, number] = [SLOTS[si][0] + (SLOTS[si][0] < 0 ? -1 : 1) * (e.pad ?? 0), SLOTS[si][1]];
         // a name must not lie across another world's dot

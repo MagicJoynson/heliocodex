@@ -60,6 +60,8 @@ export interface Readout {
   turning?: boolean;
   /** on a trip: metres to the point where it ends, metres come so far, and how far from the Sun it ends */
   toGo?: number;
+  /** on a trip: the route winds, and no distance left is given */
+  winding?: boolean;
   gone?: number;
   endFromSun?: number;
 }
@@ -961,7 +963,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     {
       // the star of a planet system being visited, given by its figures: it is drawn in place of the catalogue one
       const host = systems.near(cam);
-      const hostStar = host && { at: host.centre, name: host.name, look: starLookOf(host.star.radiusSun, host.star.tempK) };
+      const hostStar = host && !host.rings ? { at: host.centre, name: host.name, look: starLookOf(host.star.radiusSun, host.star.tempK) } : null;
       // the star last flown to is drawn as a disc while you are beside it, in place of its point of light
       const at = hostStar?.at ?? (starAim >= 0 ? starOf(`star:${starAim}`) : null);
       const rel = at ? sub(at, cam) : null;
@@ -1046,16 +1048,17 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
         const d = sub(posOf(id), cam), disc = (radOf(id) * systems.boost(id, cam, pxPerRad0, system.jd()) / Math.max(1, len(d))) * pxPerRad0;
         const star = id === here.id;
         const hidden = !star && systems.ids().some((q) => { if (q === id || !q.startsWith(here.id)) return false; const c = sub(posOf(q), cam); return len(c) < len(d) && Math.acos(Math.min(1, vdot(norm(c), norm(d)))) < Math.asin(Math.min(1, radOf(q) / len(c))); });
-        extra.push({ text: star ? here.name : id.slice(here.id.length + 1), go: id, dir: d, hot: cruising && id === focusKey, alpha: hidden || disc > 30 ? 0 : 0.9, ...{ pad: disc } });
+        extra.push({ text: star ? here.name : id.slice(here.id.length + 1), go: id, dir: d, hot: cruising && id === focusKey, alpha: hidden || disc > 30 ? 0 : 0.9, ...{ pad: disc }, ...(star && here.rings ? { off: [40, -44] as [number, number] } : {}) });
       }
       // the stars that rule this sky, by the names people know
+      for (const x of systems.ringMarks(cam, o.canvas.clientWidth < 720)) extra.push({ text: x.text, go: here!.id, dir: sub(x.pos, cam), hot: false, alpha: 0.95, ...('off' in x ? { off: x.off, or: x.or!.map((o) => ({ dir: sub(o.pos, cam), off: o.off })) } : {}), ...('under' in x ? { under: x.under } : {}) });
       for (const x of systems.sights(cam)) extra.push({ text: o.canvas.clientWidth < 600 ? x.name.replace(/ A and B$/, '') : x.name, go: `star:${deep.starIndex(x.catalogueNames[0])}`, dir: sub(x.pos, cam), hot: false, alpha: 0.95 });
     }
     const faces = [...starFaces, ...(() => { const here = systems.near(cam); return here ? systems.ids().filter((q) => q.startsWith(`${here.id}.`)).map((q) => { const d = sub(posOf(q), cam); return { dir: norm(d), ang: Math.asin(Math.min(1, radOf(q) / len(d))) }; }) : []; })()] ;
-    deep.update({ cam, quaternion: camera.quaternion, fovDeg: camera.fov, heightPx: o.canvas.clientHeight, widthPx: o.canvas.clientWidth, starGain: sky.starGain.value, extra: extra.filter((x) => x.alpha > 0.01), trip: cruising ? focusKey : '', tripAt, planets: exo.holds, quiet: !!systems.near(cam), skip: systems.sights(cam).flatMap((x) => x.catalogueNames.map((n) => deep.starIndex(n))),
+    deep.update({ cam, quaternion: camera.quaternion, fovDeg: camera.fov, heightPx: o.canvas.clientHeight, widthPx: o.canvas.clientWidth, starGain: sky.starGain.value, extra: extra.filter((x) => x.alpha > 0.01), trip: cruising ? focusKey : '', tripAt, plate: !!systems.near(cam)?.rings, behind: systems.behindRings(cam), planets: systems.near(cam) ? undefined : exo.holds, quiet: !!systems.near(cam), skip: systems.sights(cam).flatMap((x) => x.catalogueNames.map((n) => deep.starIndex(n))),
       // no far-off name is written across a star's face, nor across a world of the system you are in
       discs: faces });
-    exo.update({ cam, quaternion: camera.quaternion, fovDeg: camera.fov, heightPx: o.canvas.clientHeight, widthPx: o.canvas.clientWidth, discs: faces });
+    exo.update({ cam, quaternion: camera.quaternion, fovDeg: camera.fov, heightPx: o.canvas.clientHeight, widthPx: o.canvas.clientWidth, discs: faces, quiet: !!systems.near(cam) });
 
     // light: from the Sun's direction (only the direction matters)
     // the walkable ground is lit from where the Sun is as seen from that world, not from the camera
@@ -1240,7 +1243,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     const above = Math.max(0, len(sub(held.centre(), cam)) - held.radius - (held.radius > 0 ? held.ground?.(norm(sub(cam, held.centre()))) ?? 0 : 0));
     o.onReadout?.({
       alt: f.alt, speed: f.speed, closing: f.closing, coasting: f.coasting, gear: flight.gear, mode: f.mode, arriving: f.arriving, secsLeft: f.secsLeft,
-      turning: f.turning, toGo: f.toGo, gone: f.gone, endFromSun: f.endFromSun,
+      turning: f.turning, toGo: f.toGo, winding: f.winding, gone: f.gone, endFromSun: f.endFromSun,
       target: farNow ? PLACE_NAMES[farNow.id] : systems.name(nearId) ?? system.body(nearId)?.name ?? nearId,
       // measured to the surface that is drawn (hills, or a flattened globe), so it reads the same circling as flying
       dist: above, of: around?.name, solid: held.radius > 0,
@@ -1591,6 +1594,22 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       }
     },
     /** beside a planet of another system: go round to see it with its star, or back to its day side */
+    /** down to the rings, along them and through their gap */
+    flyRings() {
+      if (flight.mode !== 'orbit') return;
+      const home = systems.near(flight.pos);
+      if (!home?.rings) return;
+      const view = systems.overview(home.id), half = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * Math.min(1, camera.aspect);
+      const dist = (view.reach * 1.12) / half, way = systems.rings(home.id, [flight.pos[0], flight.pos[1], flight.pos[2]], dist, camera.aspect < 0.9)!;
+      focusKey = home.id;
+      // with motion reduced there is no flight: the view goes straight to the far side, and back again on the next press
+      if (reduced && vdot(norm(sub([flight.pos[0], flight.pos[1], flight.pos[2]], posOf(home.id))), way.dir) > 0.97) way.dir = view.dir;
+      flight.startCruise({ to: { centre: () => posOf(home.id), radius: radOf(home.id) }, endDist: dist, endDir: way.dir, secs: reduced ? 0 : -1, path: way.path });
+      cruising = true;
+      if (reduced) o.onJump?.();
+    },
+    get ringSystem() { return !!systems.near(flight.pos)?.rings; },
+    get amongRings() { return systems.amongRings; },
     seeSky(what: 'day' | 'star' | 'sun') {
       const id = focusKey;
       if (flight.mode !== 'orbit' || !id.includes('.') || !systems.has(id)) return;
@@ -1609,6 +1628,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     get compareOrbit() { return systems.compare; },
     /** the planet system you are in, if any */
     get planetSystem() { return systems.near(flight.pos)?.id ?? null; },
+    /** close beside a planet of another system: a giant is seen from much further off than a small world */
+    get besidePlanet() { return focusKey.includes('.') && systems.has(focusKey) && len(sub(posOf(focusKey), flight.pos)) - radOf(focusKey) < Math.max(2e8, radOf(focusKey) * 14); },
     /** inside another system, the distance that matters is from its own star */
     get fromStar() { const here = systems.near(flight.pos); return here ? { name: here.name, metres: len(sub(posOf(here.id), flight.pos)) } : null; },
     /** what "circle" would circle from here */

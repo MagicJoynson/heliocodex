@@ -137,13 +137,14 @@ export function createExo(o: {
   }
 
   /** each frame, after the other names have taken their places */
-  function update(u: { cam: V3; quaternion: THREE.Quaternion; fovDeg: number; widthPx: number; heightPx: number; /** worlds and stars drawn as discs: no ring or name is written over one */ discs?: { dir: V3; ang: number }[] }) {
+  function update(u: { cam: V3; quaternion: THREE.Quaternion; fovDeg: number; widthPx: number; heightPx: number; /** worlds and stars drawn as discs: no ring or name is written over one */ discs?: { dir: V3; ang: number }[]; /** inside a planet system: the markers stand well back and go unnamed, so none is taken for one of its worlds */ quiet?: boolean }) {
     const c: V3 = [u.cam[0] / 3.0856775814913673e16, u.cam[1] / 3.0856775814913673e16, u.cam[2] / 3.0856775814913673e16];
     const dS = Math.hypot(...c);
     if (on && dS > 0.3 && dS < 2e4) load();
     gain = on && data ? smooth(0.3, 1.5, dS) * (1 - smooth(8000, 20000, dS)) : 0;
     camPc.value.set(c[0], c[1], c[2]);
-    glow.value = gain;
+    const back = u.quiet ? 0.28 : 1;
+    glow.value = gain * back;
     if (sprite) sprite.visible = gain > 0.002;
     view = { cam: c, tan: Math.tan(THREE.MathUtils.degToRad(u.fovDeg / 2)), w: u.widthPx, h: u.heightPx };
     q.copy(u.quaternion).invert();
@@ -172,9 +173,9 @@ export function createExo(o: {
           return;
         }
         // fainter the further off it is; its name only where there is room for one
-        const alpha = gain * Math.max(0.3, Math.min(0.95, 1.15 - Math.log10(Math.max(1, p[2] / 10)) / 2.2));
+        const alpha = gain * back * Math.max(0.3, Math.min(0.95, 1.15 - Math.log10(Math.max(1, p[2] / 10)) / 2.2));
         if (on_(p[0], p[1])) return; // behind a world
-        if (named < (narrow ? 3 : 6) && p[2] < 40 && p[0] + w < u.widthPx - 56 && !on_(p[0] + w / 2, p[1]) && !on_(p[0] + w - 12, p[1]) && o.reserve(p[0] - 7, p[1], w)) { named++; mark(p[0], p[1], label, alpha, 11); }
+        if (!u.quiet && named < (narrow ? 3 : 6) && p[2] < 40 && p[0] + w < u.widthPx - 56 && !on_(p[0] + w / 2, p[1]) && !on_(p[0] + w - 12, p[1]) && o.reserve(p[0] - 7, p[1], w)) { named++; mark(p[0], p[1], label, alpha, 11); }
         else if (o.reserve(p[0] - 7, p[1], 14)) mark(p[0], p[1], '', alpha, 11);
       };
       // whether a place on the screen lies on a disc
