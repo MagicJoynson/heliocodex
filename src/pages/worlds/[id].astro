@@ -164,11 +164,11 @@ const moonR2 = MOON_KM * sk2;
             {rings.map((g) => <circle cx={fx} cy={fy} r={g.r} class:list={['ring', { crossed: g.crosses }]} />)}
             {!round && pDraw > 0 && <circle cx={fx} cy={fy} r={Math.max(3, pDraw)} class="centre" />}
           </g>
-          {ringLabels.map((g) => <text x={g.x} y={ly + 4} class="ring-t">{g.name}</text>)}
           <ellipse cx={ecx} cy={fy} rx={erx} ry={ery} class="path" />
+          {ringLabels.map((g) => <text x={g.x} y={ly + 4} class="ring-t">{g.name}</text>)}
           {round && <circle cx={fx} cy={fy} r="6" class="centre sun" />}
           {round && <text x={fx} y={fy + 30} class="foc-t" text-anchor="middle">Sun</text>}
-          {!round && <text x={fx} y={fy + Math.max(3, pDraw) + 26} class="foc-t" text-anchor="middle">{nameOf(b.parent).replace(/^the /, 'The ')}</text>}
+          {!round && <text x={fx} y={fy + Math.max(3, pDraw) + 8} dy="1em" class="foc-t" text-anchor="middle">{nameOf(b.parent).replace(/^the /, 'The ')}</text>}
           <circle cx={ecx + erx} cy={fy} r="5" class="me" />
         </svg>
         <figcaption><b data-k="diagram">A diagram.</b> The path of {midName} round {round ? 'the Sun' : nameOf(b.parent)}, seen from above and drawn to scale. The white dot is {midName} itself, moving round once every 24 seconds; it starts at the nearest point, and if you have asked your device for less motion it stays there.{round && rings.length > 0 && (crossed.length > 0 ? <> It crosses the {crossed.length === 1 ? 'path' : 'paths'} of {and(crossed)}, drawn as dashed rings{uncrossed.length > 0 && <>; the plain {uncrossed.length === 1 ? 'ring is' : 'rings are'} {and(uncrossed)}</>}.</> : <> The faint rings are the paths of {and(rings.map((g) => g.name))}.</>)} Orbit from {b.sources[0]?.label}.<span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
@@ -327,6 +327,8 @@ const moonR2 = MOON_KM * sk2;
   .wo-orbit .ring.crossed { stroke: rgba(142,174,255,.38); stroke-dasharray: 2 5; }
   .wo-orbit { --u: .5; }
   .wo-orbit .ring-t { font: 400 max(12px, calc(13px / var(--u))) var(--r-mono); fill: rgba(142,174,255,.8); text-anchor: middle; paint-order: stroke; stroke: #0b0b0c; stroke-width: 4px; }
+  /* a dark edge round every word, so a path crossing it never runs through the letters (HR-040) */
+  .wo-orbit :is(.foc-t, .me-t, .ring-t) { paint-order: stroke; stroke: #0b0b0c; stroke-width: .35em; stroke-linejoin: round; }
   .wo-orbit .foc-t, .wo-orbit .me-t { font: 400 max(20px, calc(13px / var(--u))) var(--r-mono); fill: var(--ink-soft); }
   .wo-orbit .centre { fill: #c4bdaf; } .wo-orbit .centre.sun { fill: #f6d38e; filter: drop-shadow(0 0 6px rgba(246,211,142,.8)); }
   .wo-orbit .path { fill: none; stroke: var(--accent); stroke-width: 1.5; }
