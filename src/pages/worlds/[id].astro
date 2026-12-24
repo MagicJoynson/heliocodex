@@ -15,6 +15,8 @@ import { SHOW_OUTLINES, recordLd } from '../../lib/site';
 import { shareFor } from '../../lib/share';
 import { sunAu } from '../../lib/worlds';
 import { craftTo } from '../../lib/endings';
+import ScaleRail from '../../components/ScaleRail.astro';
+import { kmAcross } from '../../lib/scale';
 import '../../styles/record.css';
 
 export function getStaticPaths() {
@@ -104,7 +106,7 @@ const cmp = b.id === 'moon' ? null : MOON_KM;
 const sk = 70 / Math.max(rMe, cmp ?? 0, b.id === 'moon' ? MOON_KM : 0);
 const SH = 230, scy = 100;
 const parR = (parent?.meanRadiusKm ?? 0) * sk;
-const parEdge = parR > 150 ? 150 : 30 + 2 * parR;
+const parEdge = parR > 96 ? 150 : 30 + 2 * parR;
 const parCx = parEdge - parR;
 const meR = Math.max(1.2, rMe * sk), meCx = parEdge + 50 + meR;
 const moonR = cmp ? cmp * sk : 0, moonCx = meCx + meR + 50 + moonR;
@@ -150,6 +152,7 @@ const moonR2 = MOON_KM * sk2;
     </section>
     <section class="row wide wo-draw">
       <div class="hang"><h2>{isMoon ? 'Its path and size' : 'Its path'}</h2></div>
+      <div class="wo-draw-in">
       <div class:list={['draw-pair', { one: !isMoon && !sized }]}>
       <figure class="wo-orbit" data-e={o.e} data-days={periodDays} data-cx={ecx} data-cy={fy} data-rx={erx} data-ry={ery}>
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`The path of ${b.name} round ${round ? 'the Sun' : nameOf(b.parent)}, drawn to scale`}>
@@ -169,26 +172,26 @@ const moonR2 = MOON_KM * sk2;
       </figure>
         {isMoon && (
           <figure class="wo-size">
-            <svg viewBox={`0 0 600 ${SH}`} role="img" aria-label={`${b.name} drawn to scale beside ${cmp ? 'our Moon and ' : ''}the edge of ${nameOf(b.parent)}`}>
+            <svg viewBox={`0 0 600 ${parR > 96 ? SH + 30 : SH}`} role="img" aria-label={`${b.name} drawn to scale beside ${cmp ? 'our Moon and ' : ''}the edge of ${nameOf(b.parent)}`}>
               <defs><clipPath id="sframe"><rect x="0" y="0" width="600" height={SH} /></clipPath><radialGradient id="shade" cx="35%" cy="35%" r="75%"><stop offset="0" stop-color="#d9d3c6" /><stop offset="1" stop-color="#6d685f" /></radialGradient>
                 <radialGradient id="limb" gradientUnits="userSpaceOnUse" cx={parCx} cy={scy} r={parR}><stop offset={Math.max(0, 1 - 140 / parR)} stop-color="#2a2722" stop-opacity="0" /><stop offset="1" stop-color="#5a5244" stop-opacity=".9" /></radialGradient>
                 <linearGradient id="fadev" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0" /><stop offset=".22" stop-color="#fff" /><stop offset=".78" stop-color="#fff" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></linearGradient>
                 <mask id="limbmask"><rect x="0" y="0" width="600" height={SH} fill="url(#fadev)" /></mask></defs>
-              {parR > 150
+              {parR > 96
                 ? <g mask="url(#limbmask)"><circle cx={parCx} cy={scy} r={parR} fill="url(#limb)" /><circle cx={parCx} cy={scy} r={parR} class="s-limb" /></g>
                 : <circle cx={parCx} cy={scy} r={parR} class="s-par" clip-path="url(#sframe)" />}
               <circle cx={meCx} cy={scy} r={meR} fill="url(#shade)" />
               {cmp && <circle cx={moonCx} cy={scy} r={moonR} class="s-moon" />}
-              <text x={parR > 150 ? 6 : parCx} y={parR > 150 ? SH - 42 : SH - 14} text-anchor={parR > 150 ? "start" : "middle"} class="s-t">{parR > 150 ? `${nameOf(b.parent).replace(/^the /, 'The ')}’s edge` : nameOf(b.parent).replace(/^the /, 'The ')}</text>
+              <text x={parR > 96 ? 6 : parCx} y={parR > 96 ? SH + 18 : SH - 14} text-anchor={parR > 96 ? "start" : "middle"} class="s-t">{parR > 96 ? `${nameOf(b.parent).replace(/^the /, 'The ')}’s edge` : nameOf(b.parent).replace(/^the /, 'The ')}</text>
               <text x={meCx} y={SH - 14} text-anchor="middle" class="s-t me">{b.name}</text>
               {cmp && <text x={moonCx} y={SH - 14} text-anchor="middle" class="s-t">Our Moon</text>}
             </svg>
-            <figcaption><b data-k="diagram">A diagram.</b> {b.name}, {cmp ? 'our Moon and ' : ''}{nameOf(b.parent)}, drawn to one scale from their measured sizes, as plain discs.{parR > 150 && <> At this scale {nameOf(b.parent)} is so large that only a gently curving stretch of its edge fits.</>}<span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
+            <figcaption><b data-k="diagram">A diagram.</b> {b.name}, {cmp ? 'our Moon and ' : ''}{nameOf(b.parent)}, drawn to one scale from their measured sizes, as plain discs.{parR > 96 && <> At this scale {nameOf(b.parent)} is so large that only part of it fits.</>}<span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
           </figure>
         )}
         {sized && (
           <figure class="wo-size">
-            <svg viewBox={`0 0 600 ${SH}`} role="img" aria-label={`${b.name} drawn to scale beside ${bigOne ? 'our Moon' : REF.name}`}>
+            <svg viewBox={`0 0 600 ${parR > 96 ? SH + 30 : SH}`} role="img" aria-label={`${b.name} drawn to scale beside ${bigOne ? 'our Moon' : REF.name}`}>
               <defs><radialGradient id="shade2" cx="35%" cy="35%" r="75%"><stop offset="0" stop-color="#d9d3c6" /><stop offset="1" stop-color="#6d685f" /></radialGradient></defs>
               <circle cx={c2} cy={scy} r={r2} fill="url(#shade2)" />
               {bigOne
@@ -196,7 +199,7 @@ const moonR2 = MOON_KM * sk2;
                 : REF.up
                   ? <g class="s-bar"><line x1={bx} y1={scy - refPx / 2} x2={bx} y2={scy + refPx / 2} /><line x1={bx - 7} y1={scy - refPx / 2} x2={bx + 7} y2={scy - refPx / 2} /><line x1={bx - 7} y1={scy + refPx / 2} x2={bx + 7} y2={scy + refPx / 2} /></g>
                   : <g class="s-bar"><line x1={bx} y1={scy} x2={bx + refPx} y2={scy} /><line x1={bx} y1={scy - 7} x2={bx} y2={scy + 7} /><line x1={bx + refPx} y1={scy - 7} x2={bx + refPx} y2={scy + 7} /></g>}
-              <text x={c2} y={SH - 14} text-anchor="middle" class="s-t me">{b.name}</text>
+              <text x={Math.max(c2, b.name.length * 6.3 + 4)} y={SH - 14} text-anchor="middle" class="s-t me">{b.name}</text>
               {bigOne
                 ? <text x={bx + moonR2} y={SH - 14} text-anchor="middle" class="s-t">Our Moon</text>
                 : <text x={REF.up ? bx + 16 : bx} y={REF.up ? scy + 7 : scy + 34} text-anchor="start" class="s-t">{REF.name}</text>}
@@ -204,6 +207,8 @@ const moonR2 = MOON_KM * sk2;
             <figcaption><b data-k="diagram">A diagram.</b> {b.name} and {bigOne ? 'our Moon' : REF.name.replace(/^The /, 'the ').replace(/^Strait/, 'the Strait')}, drawn to one scale. {b.name} is drawn as a plain disc from its mean width, {D2 < 1 ? `${fmt(D2 * 1000)} m` : `${fmt(D2)} km`}{bigOne ? '' : ', although it is not round'}.<span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
           </figure>
         )}
+      </div>
+      {dKm && <ScaleRail name={b.name} size={dKm >= 1e6 ? kmAcross(dKm) : `${fmt(dKm)} km across`} km={dKm} say={b.id === 'titan' ? 'About two fifths of the Earth’s width, and half as wide again as our Moon.' : undefined} />}
       </div>
     </section>
     {page ? page.chapters.map((c, i) => (

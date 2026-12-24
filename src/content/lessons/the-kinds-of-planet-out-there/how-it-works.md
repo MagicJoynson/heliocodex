@@ -1,8 +1,8 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-23
 sources:
   - { label: "ESO, ALMA image of HL Tauri (eso1436)", url: "https://www.eso.org/public/news/eso1436/" }
-  - { label: "NASA Exoplanet Archive, Planetary Systems Composite Data (fetched 11 November 2026)", url: "https://exoplanetarchive.ipac.caltech.edu/" }
+  - { label: "Extrasolar Planets Encyclopaedia, exoplanet.eu (Observatoire de Paris), CC BY 4.0, downloaded 23 December 2026", url: "https://exoplanet.eu/catalog/" }
   - { label: "NASA, Exoplanet types", url: "https://science.nasa.gov/exoplanets/planet-types/" }
   - { label: "NASA, Gas giants and hot Jupiters", url: "https://science.nasa.gov/exoplanets/gas-giant/" }
   - { label: "NASA, Super-Earths", url: "https://science.nasa.gov/exoplanets/super-earth/" }
@@ -17,11 +17,11 @@ questions:
     a: "No. A super-Earth can be gas, rock or a mixture of the two."
     why: "Width alone cannot tell rock from gas, since a big rocky world and a small core wrapped in thick gas can be the same width, and the mass is needed too."
   - kind: mistake
-    q: "Should the chart’s groups add up to the total of 6,063 planets?"
+    q: "Should the chart’s groups add up to the total of 4,721 planets?"
     a: "No. The groups overlap, so they do not add up to the total."
     why: "A planet can be in more than one group, such as a gas giant with a short year."
 ---
-**What the chart is.** It is drawn from NASA's Exoplanet Archive as it stood on 11 November 2026. The archive listed 6,464 confirmed planets that day. The chart shows the 6,063 that have both a width and a length of year. Some of the widths were not measured directly: where only a planet's mass is known, the archive works out a likely width from it.
+**What the chart is.** It is drawn from the [Extrasolar Planets Encyclopaedia](https://exoplanet.eu/) at exoplanet.eu, run from the Observatoire de Paris, as it stood on 23 December 2026. We count 6,424 confirmed planets in it, keeping those up to 13 times the mass of Jupiter that go round a star and are not in doubt. The chart shows the 4,721 that have a length of year and a published width, and fall inside its edges. Widths the catalogue marks as estimates from a model are left out. Data: exoplanet.eu, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), grouped and converted by Heliocodex.
 
 Both scales are stretched so that each step is ten times the one before. Without that, nearly every dot would be squashed into one corner.
 
@@ -42,14 +42,14 @@ Both scales are stretched so that each step is ten times the one before. Without
   <figcaption><b data-k="photograph">A photograph, with chosen colours.</b> The yardstick for a Neptune-like planet: Neptune itself, from Voyager 2 in August 1989. The blue is deeper than the eye would see. Credit: NASA/JPL.</figcaption>
 </figure>
 
-**The counts in this lesson** were made for it from the archive's table on the same day. They are not NASA's own. Of the 6,063 planets on the chart, 5,019 have a year shorter than 88 days. Counting a hot Jupiter as anything more than 8 times as wide as the Earth with a year under 10 days gives 768. Counting everything from 1.25 to 4 times the Earth's width gives 3,294, which is 54 per cent. Draw the lines somewhere else and the numbers change, but the picture does not.
+**The counts in this lesson** were made for it from the same download. They are not the catalogue's own. Of the 4,721 planets on the chart, 4,476 have a year shorter than 88 days. Counting a hot Jupiter as anything more than 8 times as wide as the Earth with a year under 10 days gives 762. Counting everything from 1.25 to 4 times the Earth's width gives 2,888, which is 61 per cent. Draw the lines somewhere else and the numbers change, but the picture does not.
 
 <figure class="photo">
-  <img src="/img/learn/charts/exoplanets-on-the-chart-counts.svg" alt="A bar chart: 6,063 planets on the chart; 5,019 with a year under 88 days; 3,294 between 1.25 and 4 times the width of the Earth; 768 hot Jupiters" width="800" height="490" loading="lazy" />
+  <img src="/img/learn/charts/exoplanets-on-the-chart-counts.svg" alt="A bar chart: 4,721 planets on the chart; 4,476 with a year under 88 days; 2,888 between 1.25 and 4 times the width of the Earth; 762 hot Jupiters" width="800" height="490" loading="lazy" />
   <figcaption><b data-k="diagram">A diagram.</b> The counts in the paragraph above, drawn. The groups overlap, so they do not add up to the total. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
-**Why the chart is lopsided.** Three quarters of these planets were found by watching for a star to dim as a planet crosses in front of it, and most of the rest by the wobble a planet gives its star. Both ways favour big planets on tight orbits. A planet with a ten-year orbit has to be watched for ten years just to see it come round once. So the empty right-hand side of the chart mostly shows what has not been looked for long enough yet.
+**Why the chart is lopsided.** About 99 in every 100 of these planets were found by watching for a star to dim as a planet crosses in front of it, because that is what gives a planet's width. That way favours big planets on tight orbits. A planet with a ten-year orbit has to be watched for ten years just to see it come round once. So the empty right-hand side of the chart mostly shows what has not been looked for long enough yet.
 
 **The first hot Jupiter** was 51 Pegasi b, about 50 light years away, found in 1995. It was the first planet found round a star like the Sun. Some hot Jupiters go round in as little as 18 hours. One idea is that they form far out, where there is ice to build with, and drift inward while the star still has its disc of gas. Another is that the pull of other planets throws them in later. Both may happen.
 

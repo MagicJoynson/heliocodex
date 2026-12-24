@@ -2,6 +2,8 @@
 import TryIt from './TryIt.astro';
 import { TRY_IT, TRY_AFTER } from '../../lib/learn/stories';
 import Crumbs from '../Crumbs.astro';
+import ScaleRail from '../ScaleRail.astro';
+import { LESSON_SCALE } from '../../data/scale-subjects';
 import ChartFit from '../ChartFit.astro';
 // A lesson in the visual style. This page is the first look: a picture that stays in view and
 // changes as each paragraph comes past. The deeper levels are pages of their own, linked below.
@@ -102,6 +104,8 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
     <div class="reading l-rest">
       {TRY_IT[lesson.id] && after === undefined && <TryIt kind={TRY_IT[lesson.id]} />}
 
+
+      {LESSON_SCALE[lesson.id] && <ScaleRail {...LESSON_SCALE[lesson.id]} />}
       {questionsFor(lesson, first) && <Questions questions={questionsFor(lesson, first)!} id={`${lesson.id}/first-look`} />}
 
       {nextLesson && (

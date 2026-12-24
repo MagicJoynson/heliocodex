@@ -39,7 +39,7 @@
 .rec-go a { font: 400 .9375rem/1 var(--r-mono, monospace); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(233,196,138,.5); padding-bottom: 3px; }
 /* the story: a comfortable measure and a size that reads easily */
 .rec .row .prose p { font-size: var(--fs-body); line-height: 1.65; max-width: var(--measure); }
-.rec .closeup { margin: 0 0 1.6rem; max-width: 34em; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.4rem; align-items: end; }
+.rec .closeup { margin: 0 0 1.6rem; max-width: 34em; display: grid; grid-template-columns: fit-content(calc(100% - 12.4rem)) minmax(11rem, 1fr); gap: 1.4rem; align-items: end; }
 .rec .closeup img { display: block; max-width: 100%; max-height: 28rem; width: auto; height: auto; border-radius: 2px; }
 .rec .closeup figcaption { font: 300 .95rem/1.5 var(--r-serif); color: var(--ink-soft); margin: 0; }
 /* a second picture set beside the part that describes it: under the text until there is room for a column of its own */

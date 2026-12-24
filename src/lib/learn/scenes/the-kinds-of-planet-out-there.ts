@@ -1,6 +1,6 @@
 /**
  * Pictures for the lesson "The kinds of planet out there". The chart is real: every dot is a
- * confirmed planet from NASA's Exoplanet Archive, placed by its measured (or, for some, estimated)
+ * confirmed planet from exoplanet.eu, placed by its published
  * width and the length of its year. The lava world is a drawing of something nobody has seen.
  * The picture of PDS 70b is a real one.
  */
@@ -11,7 +11,7 @@ import { planets, PLOTTED } from '../data/exoplanets';
 
 const backdrop = stars(110, 61);
 let all: [number, number][] | null = null;
-const CHART = 'Each dot is a real planet round another star, from NASA’s Exoplanet Archive on 11 November 2026. Across: the length of its year. Up: its width. Each step on either scale is ten times the last.';
+const CHART = 'Each dot is a real planet round another star, from exoplanet.eu (CC BY 4.0) on 23 December 2026. Across: the length of its year. Up: its width. Each step on either scale is ten times the last.';
 
 // our own planets: year in days, width in Earths
 const OURS: [string, number, number, number, number, CanvasTextAlign][] = [
@@ -72,21 +72,21 @@ const oursScene: Scene = {
 
 // ---- 3. how we look
 const seenScene: Scene = {
-  caption: `${CHART} Lit up: the planets with a year shorter than Mercury’s 88 days, which is 5,019 of the ${PLOTTED.toLocaleString('en-GB')} (counted here).`,
+  caption: `${CHART} Lit up: the planets with a year shorter than Mercury’s 88 days, which is 4,476 of the ${PLOTTED.toLocaleString('en-GB')} (counted here).`,
   stillAt: 6,
-  draw(f) { backdrop(f.ctx, f.w, f.h, 0.3); const k = f.t > 1.5; chart(f, { pick: k ? (lp) => lp < Math.log10(88) : undefined, ours: 0.9 }); f.say(k ? 'A year shorter than Mercury’s: more than four in five' : 'Which are the easy ones to find?', 'Big and close in is easiest to catch. The rest are still hiding'); },
+  draw(f) { backdrop(f.ctx, f.w, f.h, 0.3); const k = f.t > 1.5; chart(f, { pick: k ? (lp) => lp < Math.log10(88) : undefined, ours: 0.9 }); f.say(k ? 'A year shorter than Mercury’s: more than nine in ten' : 'Which are the easy ones to find?', 'Big and close in is easiest to catch. The rest are still hiding'); },
 };
 
 // ---- 4. hot Jupiters
 const hotScene: Scene = {
-  caption: `${CHART} Lit up: giants more than 8 times as wide as the Earth with a year of less than 10 days. There are 768 on the chart (counted here).`,
+  caption: `${CHART} Lit up: giants more than 8 times as wide as the Earth with a year of less than 10 days. There are 762 on the chart (counted here).`,
   stillAt: 6,
   draw(f) { backdrop(f.ctx, f.w, f.h, 0.3); chart(f, { pick: f.t > 1.2 ? (lp, lr) => lp < 1 && lr > Math.log10(8) : undefined, ours: 0.9 }); f.say('Hot Jupiters', 'Giants with a year of a few days. Ours takes twelve years'); },
 };
 
 // ---- 5. between the Earth and Neptune
 const betweenScene: Scene = {
-  caption: `${CHART} Lit up: planets from 1.25 to 4 times as wide as the Earth. There are 3,294, more than half of the chart (counted here).`,
+  caption: `${CHART} Lit up: planets from 1.25 to 4 times as wide as the Earth. There are 2,888, more than half of the chart (counted here).`,
   stillAt: 6,
   draw(f) { backdrop(f.ctx, f.w, f.h, 0.3); chart(f, { pick: f.t > 1.2 ? (_, lr) => lr >= Math.log10(1.25) && lr < Math.log10(4) : undefined, ours: 0.9 }); f.say('Between the Earth and Neptune', 'The commonest kind found, and we have none'); },
 };
