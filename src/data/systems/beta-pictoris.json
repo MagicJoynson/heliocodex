@@ -1,0 +1,18 @@
+{
+  "id": "beta-pictoris",
+  "name": "Beta Pictoris",
+  "about": "A young giant planet inside a disc of dust",
+  "note": "The orbit’s width and the planet’s size are measured. Where the planet is today is not shown. The dust disc is seen on the flight",
+  "aside": "The catalogue behind our gold markers lists more planets here. Only b is shown.",
+  "undrawn": 2,
+  "raDeg": 86.8212,
+  "decDeg": -51.0665,
+  "distancePc": 19.3,
+  "distanceSource": "exoplanet.eu, CC BY 4.0",
+  "source": "Lacour et al. 2021 and Brandt et al. 2021",
+  "sourceUrl": "https://arxiv.org/abs/2011.06215",
+  "star": { "radiusSun": 1.54, "tempK": 8050 },
+  "planets": [
+    { "letter": "b", "periodDays": 7670, "transitBjd": 2455000, "aAu": 9.9, "radiusEarth": 16.8, "lightEarth": 0.09, "kind": "young", "say": "A young giant still hot from its making: its look is our drawing. Its size and orbit are measured", "look": "A young giant ball of gas about one and a half times as wide as Jupiter, glowing with its own heat", "line": "About 21 years to go round, about as far out as Saturn is from the Sun." }
+  ]
+}
