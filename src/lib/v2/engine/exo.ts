@@ -180,11 +180,16 @@ export function createExo(o: {
     for (let i = used; i < marks.length; i++) if (marks[i].style.display !== 'none') marks[i].style.display = 'none';
   }
 
+  const known = new WeakMap<V3, boolean>(); // asked for every name on every frame, and the answer never changes
   /** whether a star at this place (parsecs from the Sun) is one with planets: the catalogues differ a little in distance */
   const holds = (p: V3) => {
     if (!on || !data || gain < 0.3) return false;
-    const r = Math.hypot(...p);
-    return data.some((s) => Math.hypot(s[1] - p[0], s[2] - p[1], s[3] - p[2]) < 0.01 + r * 0.03);
+    let yes = known.get(p);
+    if (yes === undefined) {
+      const r = Math.hypot(...p);
+      known.set(p, (yes = data.some((s) => Math.hypot(s[1] - p[0], s[2] - p[1], s[3] - p[2]) < 0.01 + r * 0.03)));
+    }
+    return yes;
   };
 
   return {
