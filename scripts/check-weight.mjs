@@ -6,6 +6,7 @@
 import { readFileSync, statSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { brotliCompressSync } from 'node:zlib';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 const KB = 1024, PHONE = 390, DENSITY = 3;
@@ -33,7 +34,31 @@ function pictures(page) {
   return [...urls].reduce((sum, u) => sum + size(u), 0);
 }
 
+// The 3D view as a phone opens it. No browser here, so it is the page, its styles, every script they can pull in
+// (more than a phone runs), and the data and pictures the view asks for before anyone moves; the star file only as
+// far as the first 40,000 stars, which is all it asks for. A new file fetched at the start must be added here.
+// The limit is 2.5 MB less the 270 KB or so of fonts, icons and headers that a browser also counts.
+function explore() {
+  const br = (buf) => brotliCompressSync(buf).length, at = (url) => join(root, url);
+  const html = readFileSync(at('explore.html'), 'utf8'), seen = new Set();
+  let total = br(Buffer.from(html));
+  const add = (url) => {
+    if (seen.has(url)) return;
+    seen.add(url);
+    const text = readFileSync(at(url), 'utf8');
+    total += br(Buffer.from(text));
+    if (url.endsWith('.js')) for (const [, next] of text.matchAll(/(?:from|import)\s*\(?\s*["'`]\.\/([\w.-]+\.js)["'`]/g)) add(`/_astro/${next}`);
+  };
+  for (const [, url] of html.matchAll(/(?:src|href)="(\/[^"?]+\.(?:js|css))/g)) add(url);
+  total += br(readFileSync(at('v2/margin.json')));
+  for (const f of ['stars', 'constellations', 'local-group']) total += br(readFileSync(at(`data/deep/${f}.json`)));
+  total += Math.min(40_000 * 20, size('/data/deep/stars.bin'));
+  for (const f of ['2k_sun', '2k_milky_way_glow_x8', '4k_saturn_ring', ...['mercury', 'venus', 'earth', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'].map((n) => `1k_${n}`)]) total += size(`/textures/${f}.webp`);
+  return total;
+}
+
 const checks = [
+  ['3D view, what a phone fetches to open it', explore(), 2230],
   ['Home, pictures on a phone', pictures('index.html'), 2350],
   ['Deep sky, pictures on a phone', pictures('deep-sky.html'), 3350],
   ['Earth, globe pictures before scrolling on a computer', ['4k_earth_day', '2k_earth_clouds', '4k_earth_night', '4k_earth_water'].reduce((s, f) => s + size(`/textures/${f}.webp`), 0), 1600],

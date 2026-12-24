@@ -88,7 +88,7 @@ export function pulsar({ host, slider, value, presets, press, told }: Parts): Co
     mate.style.display = spun ? '' : 'none';
     const hz = rate(), period = 1 / hz;
     wide.textContent = `${km >= 100 ? (Math.round(km / 10) * 10).toLocaleString('en-GB') : Math.round(km)} km wide`;
-    const spin = hz >= 1 ? `${Math.round(hz)} times a second` : period < 90 ? `once in ${Math.round(period)} second${Math.round(period) === 1 ? '' : 's'}` : `once in ${Math.round(period / 60)} minutes`;
+    const spin = hz >= 1.5 ? `${Math.round(hz)} times a second` : hz >= 0.75 ? 'once a second' : period < 90 ? `once in ${Math.round(period)} second${Math.round(period) === 1 ? '' : 's'}` : `once in ${Math.round(period / 60)} minutes`;
     turns.textContent = spin;
     value.textContent = wide.textContent;
     const button = find<HTMLButtonElement>(host, '[data-hear]');
