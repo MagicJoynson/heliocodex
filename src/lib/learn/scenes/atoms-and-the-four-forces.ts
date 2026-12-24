@@ -88,7 +88,7 @@ const sunPhoto = photoScene({
 
 const galaxy = photoScene({
   src: '/img/learn/whirlpool-m51-hubble.jpg',
-  caption: 'A real photograph: the Whirlpool Galaxy, M51, 25 million light years away, by the Hubble Space Telescope in January 2005. The colour is built from pictures taken through separate filters. Credit: NASA, ESA, S. Beckwith (STScI) and the Hubble Heritage Team (STScI/AURA), CC BY 4.0.',
+  caption: 'A real photograph: the Whirlpool Galaxy, M51, 31 million light years away, by the Hubble Space Telescope in January 2005. The colour is built from pictures taken through separate filters. Credit: NASA, ESA, S. Beckwith (STScI) and the Hubble Heritage Team (STScI/AURA), CC BY 4.0.',
   say: ['Why the weakest force rules the sky', 'Gravity never cancels, and reaches for ever'], cover: true, zoom: [1, 1.12], focus: [0.5, 0.5],
 });
 

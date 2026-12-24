@@ -24,7 +24,7 @@ questions:
     a: "No. Stars near the middle get round much sooner than stars further out."
     why: "Because inner stars lap outer ones, a fixed arm would wind up tight within a few turns."
 ---
-This is the Whirlpool Galaxy, about 25 million light years away, seen from straight above. That is the European Hubble team’s figure; NASA’s page gives 31 million. Two bright arms wind out from its middle. Many galaxies have arms like these, and so does our own. They look like the most solid thing about a galaxy. They are the least.
+This is the Whirlpool Galaxy, about 31 million light years away, seen from straight above. That is NASA’s figure; the European Hubble team gives 25 million. Two bright arms wind out from its middle. Many galaxies have arms like these, and so does our own. They look like the most solid thing about a galaxy. They are the least.
 
 Here is the puzzle. A galaxy does not turn like a wheel. Stars near the middle get round much sooner than stars further out. If an arm were a fixed string of stars, the inner end would keep lapping the outer end, and within a few turns the arm would be wound up like a watch spring. Galaxies have turned dozens of times. Their arms should be gone.
 
