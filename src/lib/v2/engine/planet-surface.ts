@@ -33,6 +33,17 @@ const MEAN: Record<PlanetKind, C> = {
   azure: [0.03, 0.1, 0.32], haze: [0.5, 0.43, 0.3], young: [0.25, 0.04, 0.03],
 };
 
+// smaller giants as their page stills draw them: deep colour, pale colour, the glow of the air. The cold ones are blue;
+// warmer air holds no methane blue
+const NEPTUNES: [C, C, C][] = [
+  [[0.025, 0.15, 0.27], [0.11, 0.36, 0.46], [0.12, 0.45, 0.65]], // blue-green
+  [[0.012, 0.055, 0.22], [0.06, 0.18, 0.48], [0.1, 0.25, 0.75]], // deep blue
+  [[0.08, 0.13, 0.17], [0.3, 0.4, 0.46], [0.3, 0.45, 0.55]], // slate
+  [[0.13, 0.1, 0.17], [0.36, 0.3, 0.43], [0.45, 0.35, 0.6]], // violet-grey
+  [[0.18, 0.08, 0.07], [0.48, 0.28, 0.23], [0.6, 0.3, 0.22]], // mauve-brown
+  [[0.2, 0.15, 0.09], [0.55, 0.45, 0.3], [0.6, 0.48, 0.28]], // sand
+];
+
 // only so many worlds keep their pictures: the one looked at least lately gives its own up
 type Holder = { seen: number; release(): void };
 const holding = new Set<Holder>();
@@ -44,7 +55,7 @@ const MEASURED: Record<string, string> = {
   'TRAPPIST-1 c': 'The Webb telescope found no thick atmosphere here, with about 107 °C on the day side: it may be bare rock, or keep a very thin layer of oxygen (Zieba and others, 2023; Gillon and others, 2026).',
 };
 
-export function planetSurface(p: { radiusKm: number; tempK: number; kind: PlanetKind; seed: number; /** false on phones: fewer layers of detail */ sharp?: boolean; /** the temperature of its star, for the colour of the light */ starK?: number; /** the planet's name: it fixes the pattern, and lets the note say what was measured */ name?: string; /** one face always to its star (taken to be so for lava worlds unless told otherwise) */ locked?: boolean; /** nothing moves of itself, for Reduce motion */ still?: boolean; /** for the families that come up often, what sets this one apart */ marking?: 'patches' | 'smooth' | 'knots' | 'storms' }) {
+export function planetSurface(p: { radiusKm: number; tempK: number; kind: PlanetKind; seed: number; /** false on phones: fewer layers of detail */ sharp?: boolean; /** the temperature of its star, for the colour of the light */ starK?: number; /** the planet's name: it fixes the pattern, and lets the note say what was measured */ name?: string; /** one face always to its star (taken to be so for lava worlds unless told otherwise) */ locked?: boolean; /** nothing moves of itself, for Reduce motion */ still?: boolean; /** for the families that come up often, what sets this one apart */ marking?: 'patches' | 'smooth' | 'knots' | 'storms'; /** a smaller giant takes the colour its page's still has, chosen by warmth and name */ tinted?: boolean }) {
   const sharp = p.sharp !== false;
   const light = uniform(new THREE.Vector3(1, 0, 0));
   const mat = new THREE.MeshBasicNodeMaterial();
@@ -55,6 +66,8 @@ export function planetSurface(p: { radiusKm: number; tempK: number; kind: Planet
   const its = chance(seedOf(p.name, p.seed) + 1);
   const vary = [its(), its(), its(), its()];
   const hotSpot = uniform(new THREE.Vector3(1, 0, 0));
+  const tones = p.tempK < 400 ? [0, 1] : p.tempK < 700 ? [0, 2, 3] : [3, 4, 5];
+  const [deepTone, paleTone, airTone] = NEPTUNES[p.tinted ? tones[Math.floor(vary[3] * tones.length)] : 0];
   const [r, g, b] = glowOf(p.starK ?? 5772).map((v) => v ** 2.2 * 0.75 + 0.25);
 
   // `paint` collects what can be drawn beforehand. Given the pictures, `build` reads them in place of drawing
@@ -368,14 +381,14 @@ export function planetSurface(p: { radiusKm: number; tempK: number; kind: Planet
     case 'neptune': { // smooth blue-green, a few bright drawn-out clouds and a dark oval
       surface = still(() => {
         const q = swirled(1.2, 0.1);
-        let c: N = mix(colour([0.025, 0.15, 0.27]), colour([0.11, 0.36, 0.46]), smoothstep(-0.3, 0.3, noise(1, vec3(q.x, q.y.mul(5), q.z) as N)));
+        let c: N = mix(colour(deepTone), colour(paleTone), smoothstep(-0.3, 0.3, noise(1, vec3(q.x, q.y.mul(5), q.z) as N)));
         const wisp = smoothstep(0.18, 0.42, layers(2, 5, vec3(q.x.mul(1.4), q.y.mul(6), q.z.mul(1.4)) as N));
         c = mix(c, colour([0.75, 0.82, 0.86]), wisp.mul(0.9));
         const oval = smoothstep(0.26, 0.2, (at.sub(vec3(0.55, -0.3, 0.78).normalize()).mul(vec3(1, 2.3, 1)) as N).length());
-        c = mix(c, colour([0.008, 0.045, 0.11]), oval);
+        c = mix(c, colour(deepTone).mul(0.35), oval);
         return c;
       });
-      haze = [0.12, 0.45, 0.65]; soft = 0.45;
+      haze = airTone; soft = 0.45;
       break;
     }
     case 'puffy': { // huge for its weight: layer on layer of thin haze, soft to the very edge
@@ -418,7 +431,7 @@ export function planetSurface(p: { radiusKm: number; tempK: number; kind: Planet
     mat.opacityNode = first.opacity;
   }
   const sunward: N = dot(normalWorld as N, light);
-  const plain = vec4(vec3(...MEAN[p.kind === 'banded-ice' && p.radiusKm < 3 * 6371 ? 'halfice' : p.kind]).mul(vec3(r, g, b)).mul(smoothstep(-0.1, 0.25, sunward).mul(max(sunward, float(0)).mul(1.05).add(0.19)).add(0.012)), 1);
+  const plain = vec4(vec3(...(p.kind === 'neptune' ? (deepTone.map((v, k) => (v + paleTone[k]) / 2) as C) : MEAN[p.kind === 'banded-ice' && p.radiusKm < 3 * 6371 ? 'halfice' : p.kind])).mul(vec3(r, g, b)).mul(smoothstep(-0.1, 0.25, sunward).mul(max(sunward, float(0)).mul(1.05).add(0.19)).add(0.012)), 1);
   mat.colorNode = plain;
 
   // the brushes are made once and serve both passes: making them again would draw the marks somewhere else

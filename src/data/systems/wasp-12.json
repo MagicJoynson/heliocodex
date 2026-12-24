@@ -16,6 +16,6 @@
   "incDeg": 83.4,
   "glint": "WASP-12 A",
   "planets": [
-    { "letter": "b", "page": "wasp-12-b", "periodDays": 1.09141937, "transitBjd": 2457103.2, "aAu": 0.02344, "radiusEarth": 21.3, "lightEarth": 7370.0, "kind": "dark", "drawnAs": {"name": "WASP-12 b", "tempK": 2593, "seed": 2}, "look": "A very dark giant, hot enough to glow", "say": "A giant on its way into its star: the look is our drawing. Its year is measured and slowly shortening", "line": "A year of 26 hours. Nearly twice as wide as Jupiter." }
+    { "letter": "b", "arriveLit": 28, "page": "wasp-12-b", "periodDays": 1.09141937, "transitBjd": 2457103.2, "aAu": 0.02344, "radiusEarth": 21.3, "lightEarth": 7370.0, "kind": "dark", "drawnAs": {"name": "WASP-12 b", "tempK": 2593, "seed": 2}, "look": "A very dark giant, hot enough to glow", "say": "A giant on its way into its star: the look is our drawing. Its year is measured and slowly shortening", "line": "A year of 26 hours. Nearly twice as wide as Jupiter." }
   ]
 }

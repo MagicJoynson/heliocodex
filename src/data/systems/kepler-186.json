@@ -19,6 +19,6 @@
     { "letter": "c", "periodDays": 7.267302, "transitBjd": 2451548.2702859, "aAu": 0.0451, "radiusEarth": 1.26, "lightEarth": 23.8, "kind": "baked", "look": "A rocky ball", "line": "7 days a year." },
     { "letter": "d", "periodDays": 13.342996, "transitBjd": 2451554.3400972, "aAu": 0.0781, "radiusEarth": 1.4, "lightEarth": 7.94, "kind": "rocky", "look": "A rocky ball", "line": "13 days a year." },
     { "letter": "e", "periodDays": 22.407704, "transitBjd": 2451550.601926, "aAu": 0.11, "radiusEarth": 1.27, "lightEarth": 4.0, "kind": "rocky", "look": "A rocky ball", "line": "22 days a year." },
-    { "letter": "f", "page": "kepler-186-f", "periodDays": 129.9441, "transitBjd": 2451622.96646, "aAu": 0.432, "radiusEarth": 1.17, "lightEarth": 0.26, "kind": "banded-ice", "drawnAs": {"name": "Kepler-186 f", "tempK": 200, "seed": 6}, "look": "A rocky world in orange light, in the zone where water could stay liquid", "line": "130 days a year. The first Earth-sized world found where water could stay liquid." }
+    { "letter": "f", "page": "kepler-186-f", "periodDays": 129.9441, "transitBjd": 2451622.96646, "aAu": 0.432, "radiusEarth": 1.17, "lightEarth": 0.26, "kind": "banded-ice", "drawnAs": {"name": "Kepler-186 f", "tempK": 200, "seed": 6}, "look": "A rocky world in the zone where water could stay liquid", "line": "130 days a year. The first Earth-sized world found where water could stay liquid." }
   ]
 }

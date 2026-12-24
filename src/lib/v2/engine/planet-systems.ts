@@ -1,8 +1,9 @@
 // Other planet systems, each from one data file in src/data/systems: where the star and its planets are on the engine's
 // clock, and what is drawn of them. Positions are heliocentric metres, like everything else in the engine.
 import * as THREE from 'three/webgpu';
-import { uv, vec4, float, exp, sub as tsub, smoothstep, normalView, positionViewDirection, mix, vec3 } from 'three/tsl';
+import { uv, uniform, vec4, float, exp, sub as tsub, smoothstep, normalView, positionViewDirection, mix, vec3 } from 'three/tsl';
 import { radecToEngine, PC } from './deep';
+import { glowOf } from './star-size';
 import { planetSurface, type PlanetKind } from './planet-surface';
 import { planetTail } from './planet-tail';
 import { createRings, createRingSizes, ringFrame, ringRoute, ringView, type RingFrame, RING_R } from './ring-world';
@@ -15,7 +16,7 @@ export interface SystemFile {
   incDeg?: number;
   /** a second sun circling the first: how far apart, how often, and what share of that the first stands from their centre */
   companion?: { radiusSun: number; tempK: number; aAu: number; periodDays: number; shareA: number };
-  planets: { /** its page on the site, under /exoplanets */ page?: string; /** drawn as the still on that page is: the pattern follows from the name, or the seed */ drawnAs?: { name: string; tempK: number; seed: number }; letter: string; periodDays: number; transitBjd: number; aAu: number; radiusEarth: number; lightEarth: number; kind: PlanetKind; look: string; radiusEstimated?: boolean; leastMass?: string; line?: string; /** what matters most about it, said before anything else */ lead?: string; /** losing gas into a tail: see planet-tail.ts */ tail?: boolean; /** a stretched orbit: how stretched, where its closest point lies (degrees from the sky plane, as published for the star's wobble) and when it was last there */ e?: number; omegaDeg?: number; periBjd?: number; /** said of it in place of the usual words */ say?: string }[];
+  planets: { /** its page on the site, under /exoplanets */ page?: string; /** drawn as the still on that page is: the pattern follows from the name, or the seed */ drawnAs?: { name: string; tempK: number; seed: number }; /** arrive with the lit face toward you: degrees round from its star */ arriveLit?: number; letter: string; periodDays: number; transitBjd: number; aAu: number; radiusEarth: number; lightEarth: number; kind: PlanetKind; look: string; radiusEstimated?: boolean; leastMass?: string; line?: string; /** what matters most about it, said before anything else */ lead?: string; /** losing gas into a tail: see planet-tail.ts */ tail?: boolean; /** a stretched orbit: how stretched, where its closest point lies (degrees from the sky plane, as published for the star's wobble) and when it was last there */ e?: number; omegaDeg?: number; periBjd?: number; /** said of it in place of the usual words */ say?: string }[];
   /** something true about the system that the view cannot show */
   aside?: string;
   /** what is worth seeing in this sky: named stars near enough to outshine the rest */
@@ -35,6 +36,13 @@ export interface SystemFile {
 const files = import.meta.glob<SystemFile>('../../../data/systems/*.json', { eager: true, import: 'default' });
 export const SYSTEMS: SystemFile[] = Object.values(files);
 const SUN_R = 695_700_000, EARTH_R = 6_371_000;
+/** a frame looking along `out`, upright against `up` */
+const basis = (out: V3, up: V3) => {
+  const x = norm(cross(up, out)), y = cross(out, x);
+  return new THREE.Matrix4().makeBasis(new THREE.Vector3(...x), new THREE.Vector3(...y), new THREE.Vector3(...out));
+};
+// the stills were taken along z, of a ball turned 0.28 about x and -0.1 about z
+const STILL = new THREE.Quaternion().setFromEuler(new THREE.Euler(0.28, 0, -0.1));
 /** how near (metres) you must be for a system to be drawn and named */
 const NEAR = 3000 * AU;
 
@@ -108,6 +116,18 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
     const sizes = s.ringed ? createRingSizes(s.ringed) : null;
     if (rings && sizes) holder.add(rings.holder, sizes.holder);
     else holder.add(star, glow);
+    // (drawn as the glow is, from where each pixel lies across the square: a hard heart in a glare of the star's colour)
+    const glint = new THREE.SpriteNodeMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+    const shine = uniform(1);
+    {
+      const r = tsub(uv(), 0.5).mul(2).length(), heart = float(1).sub(smoothstep(0.1, 0.17, r));
+      const [cr, cg, cb] = glowOf(s.f.star.tempK).map((v) => v ** 2.2);
+      const glare = exp(r.mul(-6)).mul(1.3).mul(float(1).sub(smoothstep(0.7, 1, r)));
+      glint.colorNode = vec4(mix(vec3(cr, cg, cb), vec3(1.15, 1.1, 1.05), heart), heart.add(glare).clamp(0, 1).mul(shine));
+    }
+    const point = new THREE.Sprite(glint);
+    point.frustumCulled = false;
+    if (!rings) holder.add(point);
     // the second sun, where there is one: always drawn as itself, since from here it is never near enough to need more
     let second: InstanceType<typeof THREE.Group> | null = null;
     if (s.f.companion) {
@@ -141,12 +161,12 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
     const mercury = ring(0.3871 * AU, 0xffb347, 0.6);
     const planets = s.f.planets.map((p, i) => {
       // (its temperature as the Earth’s would be under that much starlight)
-      const surface = planetSurface({ kind: p.kind, radiusKm: p.radiusEarth * 6371, tempK: p.drawnAs?.tempK ?? 255 * p.lightEarth ** 0.25, starK: s.f.star.tempK, seed: p.drawnAs?.seed ?? i + 1, sharp: o.sharp, name: p.drawnAs?.name ?? `${s.f.name} ${p.letter}`, still: o.still });
+      const surface = planetSurface({ kind: p.kind, radiusKm: p.radiusEarth * 6371, tempK: p.drawnAs?.tempK ?? 255 * p.lightEarth ** 0.25, starK: s.f.star.tempK, seed: p.drawnAs?.seed ?? i + 1, sharp: o.sharp, name: p.drawnAs?.name ?? `${s.f.name} ${p.letter}`, tinted: !!p.drawnAs, still: o.still });
       const mesh = new THREE.Mesh(ball, surface.material);
       mesh.scale.setScalar(p.radiusEarth * EARTH_R);
       mesh.frustumCulled = false;
       holder.add(mesh);
-      return { mesh, surface };
+      return { mesh, surface, face: null as null | V3 };
     });
     // the gas a planet is losing, about its star: worked in Earth radii, in the plane of the orbit
     const tails = s.f.planets.flatMap((p, i) => {
@@ -175,7 +195,7 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
     });
     o.scene.add(holder);
     if (rings) mercury.visible = false;
-    return { holder, star, glow, second, orbits, mercury, planets, sights, rings, sizes, tails };
+    return { holder, star, glow, point, shine, second, orbits, mercury, planets, sights, rings, sizes, tails };
   }
 
   let mercury = false;
@@ -184,7 +204,7 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
   /** the way a planet is moving along its orbit */
   const ahead = (s: Sys, i: number, jd: number): V3 => norm(sub(planetAt(s, i, jd + s.f.planets[i].periodDays * 0.01), planetAt(s, i, jd)));
   // only a close-in planet can be said to keep one face to its star
-  const held = (p: SystemFile['planets'][number]) => (p.periodDays < 30 ? '. It probably keeps one face to its star' : '');
+  const held = (p: SystemFile['planets'][number]) => (p.periodDays < 20 ? '. It probably keeps one face to its star' : '');
   return {
     has: (id: string) => isSystemId(id) && !!ref(id),
     ids: () => list.flatMap((s) => [`sys:${s.f.id}`, ...s.f.planets.map((p) => `sys:${s.f.id}.${p.letter}`)]),
@@ -246,6 +266,8 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
       const { s, i } = ref(id)!;
       const me = planetAt(s, i, jd), toStar = norm(sub(s.centre, me));
       // a planet with a tail is seen from well above the orbit and a little ahead, its lit half across from the tail
+      const lit = s.f.planets[i].arriveLit;
+      if (lit !== undefined) return norm(add(scale(toStar, Math.cos((lit * Math.PI) / 180)), scale(norm(cross(toStar, s.n)), Math.sin((lit * Math.PI) / 180))));
       if (s.f.planets[i].tail) return norm(add(add(scale(toStar, 0.6), scale(norm(cross(toStar, s.n)), dot(cross(toStar, s.n), ahead(s, i, jd)) > 0 ? 0.12 : -0.12)), scale(s.n, 0.78)));
       const sisters = s.f.planets.map((_, k) => k).filter((k) => k !== i).map((k) => {
         const d = sub(planetAt(s, k, jd), me);
@@ -437,6 +459,14 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
         g.mercury.visible = mercury && !s.f.rings;
         if (g.rings) { among = g.rings.update(scale(rel, -1)); g.sizes!.holder.visible = mercury; }
         g.star.visible = g.glow.visible = (s.f.star.radiusSun * SUN_R * pxPerRad) / len(rel) < 2.5;
+        // out where the whole system is in view the star is a shining point; nearer, its own disc takes over
+        const across = (2 * s.f.star.radiusSun * SUN_R * pxPerRad) / len(rel);
+        g.shine.value = 1 - THREE.MathUtils.smoothstep(across, 8, 30);
+        g.point.visible = !s.f.companion && g.shine.value > 0.01;
+        // drawn no further off than this: a square laid out at its true distance comes out torn from across a wide system
+        const off = Math.min(len(rel), 1e10), place = sub(scale(norm(rel), off), rel);
+        g.point.position.set(place[0], place[1], place[2]);
+        g.point.scale.setScalar(off * 0.07);
         if (s.f.companion) {
           const at = suns(s, jd);
           g.star.position.set(at.a[0], at.a[1], at.a[2]);
@@ -476,6 +506,13 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
           p.surface.towardsStar(l[0], l[1], l[2]);
           // one face to the star
           p.mesh.rotation.y = Math.atan2(-d[2], d[0]);
+          // a world with a still on its page turns toward the side you arrive on the face the still shows
+          if (s.f.planets[i].drawnAs) {
+            const side = norm(cross(d, s.n));
+            if (!p.face) { const a = this.arrival(`sys:${s.f.id}.${s.f.planets[i].letter}`, jd); p.face = [dot(a, d), dot(a, s.n), dot(a, side)]; }
+            const out = norm(add(scale(d, p.face[0]), add(scale(s.n, p.face[1]), scale(side, p.face[2]))));
+            p.mesh.quaternion.setFromRotationMatrix(basis(out, s.n)).multiply(STILL);
+          }
         });
       }
     },
