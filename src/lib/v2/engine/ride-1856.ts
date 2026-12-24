@@ -102,7 +102,7 @@ export function createCrossing(o: { sharp: boolean; still: boolean }): Ride {
     const side = new THREE.Vector3(-1, 0.1, 0).addScaledVector(toStar, -new THREE.Vector3(-1, 0.1, 0).dot(toStar)).normalize();
     const C0 = P0.clone().addScaledVector(toStar.clone().multiplyScalar(Math.cos(phase)).addScaledVector(side, Math.sin(phase)), d0);
     const basis = (p: THREE.Vector3, q: THREE.Vector3) => { const y = p.clone().cross(q).normalize(), z = p.clone().cross(y); return new THREE.Matrix4().makeBasis(p, y, z); };
-    const pView = way(narrow ? 8 : 37, narrow ? -21 : -10), sView = way(narrow ? -15 : -36, narrow ? 32 : 9);
+    const pView = way(narrow ? 8 : 37, narrow ? -21 : -10), sView = way(narrow ? -15 : -36, narrow ? 24 : 9);
     const q0 = new THREE.Quaternion().setFromRotationMatrix(basis(P0.clone().sub(C0).normalize(), C0.clone().negate().normalize()).multiply(basis(pView, sView).invert()));
     const ndc0 = new THREE.Vector2(pView.x / -pView.z / (tan(fov0) * aspect), pView.y / -pView.z / tan(fov0));
     return { half, mid2, fov0, d0, P0, q0, ndc0 };

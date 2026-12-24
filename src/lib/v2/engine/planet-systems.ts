@@ -426,6 +426,8 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
           g.star.position.set(at.a[0], at.a[1], at.a[2]);
           g.glow.position.copy(g.star.position);
           g.second!.position.set(at.b[0], at.b[1], at.b[2]);
+          // from out over the whole system it keeps a glow wide enough to be seen as the other sun
+          g.second!.children[1].scale.setScalar(Math.max(s.f.companion.radiusSun * SUN_R * 14, (30 / pxPerRad) * len(add(rel, at.b))));
         }
         for (const x of g.sights) {
           // only its direction matters: it is set well outside the planets, which can then pass in front of it
