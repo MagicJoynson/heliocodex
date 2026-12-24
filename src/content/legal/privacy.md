@@ -12,7 +12,7 @@ updated: 2026-12-24
 - You don't need an account, and nothing on this site asks for your name, email address or any other detail about you.
 - This site sets no cookies and shows no adverts of its own (a YouTube video you choose to play may show its own). It counts visits with Cloudflare Web Analytics, which uses no cookies and doesn't follow you from one visit to the next. You can switch even that off, and it respects your browser's Do Not Track and Global Privacy Control settings. Nothing you do here is profiled.
 - Our web host, Cloudflare, sees your IP address and basic technical details when your browser asks for a page. That is how every website works. We don't download, keep or look at those logs.
-- The sky map can use your position, but only if you tap "Use where I am" and your browser says yes. The position is worked out in your browser and is never sent to us. It is remembered on your device so that other pages can use it, and you can remove it with "Forget my place".
+- The sky map can use your position, but only if you tap "Use where I am" and your browser says yes. The position is worked out in your browser and we don't receive it, except through some older copied sky map links (see section 4). It is remembered on your device so that other pages can use it, and you can remove it with "Forget my place".
 - You can save pages and mark lessons as read. Those choices are kept in your own browser only, never sent to us, and you can remove them on the Saved and read page.
 - If you email us, we use what you send to reply and keep a record of the conversation.
 - We never sell personal data and we don't share it with advertisers.
@@ -267,7 +267,7 @@ We don't make any decisions about you by automated means alone, and we don't use
 
 ## 16. Children
 
-Heliocodex is an educational site, and many of the people who use it will be children. It is built to need nothing from them. There are no accounts, no adverts of our own (a YouTube video may show its own, and plays only if a visitor presses Play), no tracking across other sites, no profiling and no way to talk to other visitors, and nothing a child types into the sky map or the birthday-star finder leaves their device. We have kept the ICO's Age-Appropriate Design Code (the "Children's code") in mind in building it: we collect as little as we can, we don't profile anyone and we don't use nudges to keep people on the site.
+Heliocodex is an educational site, and many of the people who use it will be children. It is built to need nothing from them. There are no accounts, no adverts of our own (a YouTube video may show its own, and plays only if a visitor presses Play), no tracking across other sites, no profiling and no way to talk to other visitors, and what a child types into the sky map or the birthday-star finder stays on their device, unless they copy a sky map link and share it (section 4 says what older links send). We have kept the ICO's Age-Appropriate Design Code (the "Children's code") in mind in building it: we collect as little as we can, we don't profile anyone and we don't use nudges to keep people on the site.
 
 If you are under 13, please ask a parent or carer before you email us. If you're a parent or carer and believe a child has sent us personal data, email us and we'll delete it. We never knowingly ask children for personal data.
 
