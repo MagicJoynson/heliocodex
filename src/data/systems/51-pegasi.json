@@ -1,0 +1,20 @@
+{
+  "id": "51-pegasi",
+  "name": "51 Pegasi",
+  "about": "Home of the first planet found round a star like the Sun, announced in 1995",
+  "note": "Its year is measured. Its width is an estimate, its look is a guess, and studies disagree about how its orbit is tilted",
+  "aside": "The catalogue behind our gold markers also lists a second planet, c, far further out. It is not shown.",
+  "catalogueName": "Helvetios",
+  "glint": "51 Peg",
+  "undrawn": 1,
+  "raDeg": 344.3668,
+  "decDeg": 20.7688,
+  "distancePc": 15.46,
+  "distanceSource": "HYG v4.4",
+  "source": "Birkby et al. 2017, The Astronomical Journal 153, 138, and Cont et al. 2026, Astronomy & Astrophysics",
+  "sourceUrl": "https://arxiv.org/abs/1701.07257",
+  "star": { "radiusSun": 1.02, "tempK": 5790 },
+  "planets": [
+    { "letter": "b", "periodDays": 4.2307869, "transitBjd": 2456326.9314, "aAu": 0.0528, "radiusEarth": 13.45, "radiusEstimated": true, "leastMass": "has a mass of about half to three fifths of Jupiter’s", "lead": "The first planet found round a star like the Sun.", "lightEarth": 376, "kind": "hotgiant", "look": "A giant ball of gas, seen here with broad bands and fiercely hot", "line": "4.2 days a year. About half to three fifths of Jupiter’s mass: studies disagree. It gets hundreds of times the sunlight Earth does." }
+  ]
+}

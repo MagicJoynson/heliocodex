@@ -10,7 +10,7 @@ import { AU, add, len, norm, scale, sub, cross, dot, type V3 } from './vec';
 export interface SystemFile {
   id: string; name: string; about: string; raDeg: number; decDeg: number; distancePc: number; source: string; sourceUrl: string;
   star: { radiusSun: number; tempK: number };
-  planets: { letter: string; periodDays: number; transitBjd: number; aAu: number; radiusEarth: number; lightEarth: number; kind: PlanetKind; look: string; radiusEstimated?: boolean; leastMass?: string; line?: string }[];
+  planets: { letter: string; periodDays: number; transitBjd: number; aAu: number; radiusEarth: number; lightEarth: number; kind: PlanetKind; look: string; radiusEstimated?: boolean; leastMass?: string; line?: string; /** what matters most about it, said before anything else */ lead?: string }[];
   /** something true about the system that the view cannot show */
   aside?: string;
   /** what is worth seeing in this sky: named stars near enough to outshine the rest */
@@ -19,6 +19,10 @@ export interface SystemFile {
   note?: string;
   /** the star's name in our catalogue, whose point of light gives way to this one close up */
   catalogueName?: string;
+  /** the name its gold marker goes by, where the catalogue's name for the star differs */
+  glint?: string;
+  /** planets the marker's catalogue counts that are not drawn, for the reason given in `aside` */
+  undrawn?: number;
   /** no planets to show, but rings about the thing itself: see ring-world.ts */
   rings?: boolean;
 }
@@ -62,12 +66,13 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
     const ball = new THREE.SphereGeometry(1, 96, 64);
     // the star while it is only a few pixels wide: a disc and a glow. Nearer, it is drawn close up, as any star is
     const starMat = new THREE.MeshBasicNodeMaterial();
-    // deep orange-red, darker and redder to the rim, as a star this cool is
-    { const mu = (normalView as any).dot(positionViewDirection).clamp(0, 1); starMat.colorNode = vec4(mix(vec3(0.5, 0.08, 0.02), vec3(1.2, 0.4, 0.11), mu.pow(0.6)), 1); }
+    // coloured by its heat, darker to the rim: deep orange-red for a cool star, near white for one like the Sun
+    const hot = s.f.star.tempK > 4500;
+    { const mu = (normalView as any).dot(positionViewDirection).clamp(0, 1); starMat.colorNode = vec4(mix(hot ? vec3(0.9, 0.6, 0.34) : vec3(0.5, 0.08, 0.02), hot ? vec3(1.2, 1.08, 0.92) : vec3(1.2, 0.4, 0.11), mu.pow(0.6)), 1); }
     const star = new THREE.Mesh(ball, starMat);
     star.scale.setScalar(s.f.star.radiusSun * SUN_R);
     const glowMat = new THREE.SpriteNodeMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
-    { const r = tsub(uv(), 0.5).mul(2).length(); glowMat.colorNode = vec4(1, 0.3, 0.09, exp(r.mul(-5)).mul(0.55).mul(float(1).sub(smoothstep(0.7, 1, r)))); }
+    { const r = tsub(uv(), 0.5).mul(2).length(); glowMat.colorNode = vec4(hot ? vec3(1, 0.86, 0.66) : vec3(1, 0.3, 0.09), exp(r.mul(-5)).mul(0.55).mul(float(1).sub(smoothstep(0.7, 1, r)))); }
     const glow = new THREE.Sprite(glowMat);
     glow.scale.setScalar(s.f.star.radiusSun * SUN_R * 14);
     star.frustumCulled = glow.frustumCulled = false;
@@ -143,7 +148,7 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
       if (!r) return undefined;
       if (r.i < 0 && r.s.f.rings) return among ? 'Down among the rings. This close-up is ours: nobody knows what they are made of, and the lumps are drawn far too large' : `${r.s.f.note}`;
       if (r.i < 0) return `${r.s.f.about}. ${r.s.f.note ?? 'Sizes and orbits are measured. Every look is a guess: nobody has seen these surfaces'}`;
-      if (r.s.f.planets[r.i].radiusEstimated) return `This look and size are guesses. Its year is measured, and it ${r.s.f.planets[r.i].leastMass}. ${r.s.f.planets[r.i].look}. It probably keeps one face to its star`;
+      if (r.s.f.planets[r.i].radiusEstimated) return `${r.s.f.planets[r.i].lead ? `${r.s.f.planets[r.i].lead} ` : ''}This look and size are guesses. Its year is measured, and it ${r.s.f.planets[r.i].leastMass}. ${r.s.f.planets[r.i].look}. It probably keeps one face to its star`;
       // where something has been measured, the drawing’s own note says what. It comes second: a phone shows the first
       // sentence, and that one should be short
       const measured = r.s.group?.planets[r.i].surface.note.split('An impression')[0] ?? '';
