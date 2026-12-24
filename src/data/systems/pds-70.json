@@ -1,0 +1,18 @@
+{
+  "id": "pds-70",
+  "name": "PDS 70",
+  "about": "Two planets still forming",
+  "note": "The tilt and the orbits’ widths are measured. Where the planets are today is not shown here. The discs are seen on the flight",
+  "raDeg": 212.0421,
+  "decDeg": -41.398,
+  "distancePc": 113,
+  "distanceSource": "Keppler et al. 2018",
+  "source": "Müller et al. 2018 and Wang et al. 2021",
+  "sourceUrl": "https://arxiv.org/abs/2101.04187",
+  "incDeg": 51.7,
+  "star": { "radiusSun": 1.26, "tempK": 3972 },
+  "planets": [
+    { "letter": "b", "periodDays": 35400, "transitBjd": 2455000, "aAu": 21, "radiusEarth": 22.4, "lightEarth": 0.001, "kind": "young", "say": "A giant still being made: its look is our drawing. Its orbit is measured, and studies disagree on its size", "look": "A giant ball of gas still gathering more, perhaps wrapped in dust", "line": "Roughly a century to go round, a little further out than Uranus is from the Sun." },
+    { "letter": "c", "periodDays": 74100, "transitBjd": 2455000, "aAu": 34.3, "radiusEarth": 22.4, "radiusEstimated": true, "lightEarth": 0.0004, "kind": "young", "say": "A second young giant, with a small disc of its own: its look is our drawing", "look": "A young giant ball of gas with a small disc round it", "line": "Roughly two centuries to go round. It has a small disc of its own, from which moons could form." }
+  ]
+}

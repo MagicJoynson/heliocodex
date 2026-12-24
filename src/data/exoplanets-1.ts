@@ -185,7 +185,7 @@ export const BATCH_1: Exoplanet[] = [
       cell('size', 'About 1.5', 'Jupiters across', 'More than sixteen times as wide as the Earth.'),
       cell('mass', 'About 9', 'Jupiters', 'From the orbits and the pull on its star (2021).'),
       cell('temperature', 'About 1,300', '°C', 'Still hot from its making.'),
-      cell('orbit', 'About 10', 'Earth distances', 'About as far out as Saturn is from the Sun. One lap takes about 21 years.', 'From its star'),
+      cell('orbit', 'About 10', 'Earth distances', 'About as far out as Saturn is from the Sun. One lap takes about 24 years.', 'From its star'),
       cell('day', 'About 8', 'hours', 'Its equator moves at nearly 100,000 km an hour.', 'Its day'),
     ],
     sections: [
