@@ -33,6 +33,8 @@ export interface DeepSky {
   /** the Atlas entry, where there is one */
   atlas?: string;
   lessons: string[];
+  /** The figures in the large print that were compared by reading the source cited for them, and the day. Set it only after reading it. */
+  checked?: { what: string; on: string };
   sources: { label: string; url: string }[];
   /** other names people look it up by */
   also: string;
@@ -41,6 +43,7 @@ export interface DeepSky {
 export const DEEP_SKY: DeepSky[] = [
   {
     id: 'andromeda-galaxy',
+    checked: { what: 'Distance and size', on: '24 December 2026' },
     name: 'The Andromeda Galaxy',
     kind: 'Spiral galaxy',
     summary: 'The Andromeda Galaxy (M31) is a spiral galaxy 2.5 million light years away in the constellation Andromeda, the nearest large galaxy to the Milky Way.',
@@ -90,6 +93,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'crab-nebula',
+    checked: { what: 'Distance and size', on: '24 December 2026' },
     name: 'The Crab Nebula',
     kind: 'Supernova remnant',
     summary: 'The Crab Nebula (M1) is the remains of a star that exploded in 1054, about 6,500 light years away in Taurus, with a pulsar at its centre that turns about 30 times a second.',
@@ -157,6 +161,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'orion-nebula',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'The Orion Nebula',
     kind: 'Star-forming nebula',
     summary: 'The Orion Nebula (M42) is a cloud of glowing gas about 1,300 light years away where stars are forming, visible to the unaided eye below Orion’s belt.',
@@ -167,7 +172,7 @@ export const DEEP_SKY: DeepSky[] = [
     also: 'M42 Messier 42 NGC 1976 great nebula Trapezium',
     cells: [
       { key: 'distance', value: 'About 1,300', unit: 'light years', note: 'The Orion Nebula Cluster is 388 ± 5 parsecs away, about 1,265 light years (Kounkel and others 2017, from radio positions measured over about two years). Older sources, including the 2006 Hubble release, say 1,500.' },
-      { key: 'size', value: 'About 11', unit: 'light years', note: 'Across the Hubble picture. The mosaic covers 30 arcminutes of sky, which is about 11 light years at this distance. The cloud itself reaches further.' },
+      { key: 'size', value: 'About 11', unit: 'light years', note: 'Across the Hubble picture, which NASA says is as large on the sky as the full Moon. At this distance that is about 11 light years; NASA gives 13 at the older distance of 1,500. The cloud itself reaches further.' },
       { key: 'type', value: 'Emission nebula', note: 'Gas lit up by the ultraviolet light of young, hot stars inside it.' },
       { key: 'seen', value: 'Unaided eye', note: 'As a fuzzy patch in Orion’s sword, below the three stars of the belt. Binoculars show it clearly.' },
     ],
@@ -212,6 +217,7 @@ export const DEEP_SKY: DeepSky[] = [
     go: 'orion-nebula',
     lessons: ['nebulae-and-star-birth', 'how-stars-live-and-die'],
     sources: [
+      { label: 'NASA, Astronomy Picture of the Day, 19 January 2006: the Orion Nebula', url: 'https://science.nasa.gov/image-article/apod-2006-january-19-orion-nebula-the-hubble-view/' },
       { label: 'ESA/Hubble, heic0601a', url: 'https://esahubble.org/images/heic0601a/' },
       { label: 'NASA, Hubble Messier catalog: M42, the Orion Nebula (constellation Orion)', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-42/' },
       { label: 'Kounkel and others 2017, GOBELINS survey (arXiv 1609.04041)', url: 'https://arxiv.org/abs/1609.04041' },
@@ -219,6 +225,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'pillars-of-creation',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'The Pillars of Creation',
     kind: 'Columns of gas and dust in the Eagle Nebula',
     summary: 'The Pillars of Creation are columns of gas and dust in the Eagle Nebula, 6,500 light years away in Serpens, where new stars are forming.',
@@ -253,6 +260,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'large-magellanic-cloud',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'The Large Magellanic Cloud',
     kind: 'Irregular dwarf galaxy',
     summary: 'The Large Magellanic Cloud is a small irregular galaxy about 163,000 light years away that orbits the Milky Way, visible to the unaided eye from the Southern Hemisphere.',
@@ -298,9 +306,10 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'whirlpool-galaxy',
+    checked: { what: 'Distance and brightness', on: '24 December 2026' },
     name: 'The Whirlpool Galaxy',
     kind: 'Spiral galaxy',
-    summary: 'The Whirlpool Galaxy (M51) is a spiral galaxy about 25 million light years away in Canes Venatici, seen face on, with a smaller galaxy at the end of one arm.',
+    summary: 'The Whirlpool Galaxy (M51) is a spiral galaxy about 31 million light years away in Canes Venatici, seen face on, with a smaller galaxy at the end of one arm.',
     lead: 'A spiral galaxy seen square on, so that its arms show as clearly as in a drawing.',
     constellation: 'Canes Venatici',
     m: 51,
@@ -308,9 +317,9 @@ export const DEEP_SKY: DeepSky[] = [
     also: 'M51 Messier 51 NGC 5194 NGC 5195 spiral',
     cells: [
       {
-        key: 'distance', value: 'About 25', unit: 'million light years',
-        note: 'ESA/Hubble’s figure. NASA’s page for the same galaxy gives 31 million, so the two sources differ.',
-        prov: { measure: 'Distance to the galaxy', kind: 'Measured, and the sources disagree', also: 'NASA, Hubble Messier catalog, Messier 51: 31 million light years', unc: 'Neither page states an uncertainty', source: 'ESA/Hubble, heic0506a', url: 'https://esahubble.org/images/heic0506a/', updated: '25 April 2005', checked: '19 December 2026' },
+        key: 'distance', value: 'About 31', unit: 'million light years',
+        note: 'NASA’s figure. ESA/Hubble, which released the photograph, gives 25 million, so the two sources differ.',
+        prov: { measure: 'Distance to the galaxy', kind: 'Measured, and the sources disagree', also: 'ESA/Hubble, heic0506a: 25 million light years', unc: 'Neither page states an uncertainty', source: 'NASA, Hubble Messier catalog, Messier 51', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-51/', updated: '26 August 2026', checked: '24 December 2026' },
       },
       { key: 'type', value: 'Spiral', note: 'A grand-design spiral seen face on, with two clear arms. A smaller galaxy, NGC 5195, sits at the end of one arm.' },
       { key: 'seen', value: 'Small telescope', note: 'Its apparent magnitude is 8.4, which is fainter than the stars you can see by eye. NASA says a small telescope shows it most easily during May.' },
@@ -327,7 +336,7 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'How far, and how we know',
         paras: [
-          'ESA/Hubble puts the Whirlpool about 25 million light years away. NASA’s page on the same galaxy says 31 million. Each is given as a measured distance and they differ, so this page uses ESA/Hubble’s figure, which comes with the photograph, and says that it does.',
+          'NASA puts the Whirlpool about 31 million light years away. ESA/Hubble, which released the photograph, says 25 million. Each is given as a measured distance and they differ, so this page uses NASA’s figure and says that it does.',
           'Either way, the light in the picture set out millions of years before it reached the telescope.',
         ],
       },
@@ -355,7 +364,7 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'What is still unknown',
         paras: [
-          'Two things on this page are not settled. The first is the distance: ESA/Hubble says 25 million light years and NASA says 31 million.',
+          'Two things on this page are not settled. The first is the distance: NASA says 31 million light years and ESA/Hubble says 25 million.',
           'The second is why the arms are so prominent. Both agencies say only that some astronomers think the close encounter with NGC 5195 is the reason.',
         ],
       },
@@ -380,6 +389,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'ring-nebula',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'The Ring Nebula',
     kind: 'Planetary nebula',
     summary: 'The Ring Nebula (M57) is a shell of gas cast off by a dying Sun-like star, about 2,000 light years away in the constellation Lyra.',
@@ -414,6 +424,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'triangulum-galaxy',
+    checked: { what: 'Distance and size', on: '24 December 2026' },
     name: 'The Triangulum Galaxy',
     kind: 'Spiral galaxy',
     summary: 'The Triangulum Galaxy (M33) is a spiral galaxy about 3 million light years away in the constellation Triangulum, about half the size of the Milky Way.',
@@ -450,17 +461,18 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'sombrero-galaxy',
+    checked: { what: 'Distance and size', on: '24 December 2026' },
     name: 'The Sombrero Galaxy',
     kind: 'Spiral galaxy',
-    summary: 'The Sombrero Galaxy (M104) is a spiral galaxy about 30 million light years away in Virgo, seen nearly edge-on, with a bright core and a thick dark lane of dust.',
+    summary: 'The Sombrero Galaxy (M104) is a spiral galaxy about 28 million light years away in Virgo, seen nearly edge-on, with a bright core and a thick dark lane of dust.',
     lead: 'A spiral galaxy tilted almost edge-on, with a bright bulge and a dark dust lane round its middle.',
     constellation: 'Virgo',
     m: 104,
     ly: 30000000,
     also: 'M104 Messier 104 NGC 4594 spiral edge-on Virgo cluster',
     cells: [
-      { key: 'distance', value: 'About 30', unit: 'million light years', note: 'ESA/Hubble’s figure. NASA’s Messier page says 28 million, so the sources differ.' },
-      { key: 'size', value: '50,000', unit: 'light years across', note: 'ESA/Hubble’s figure.' },
+      { key: 'distance', value: 'About 28', unit: 'million light years', note: 'NASA’s figure. ESA/Hubble says 30 million, so the sources differ.' },
+      { key: 'size', value: '50,000', unit: 'light years across', note: 'NASA’s figure, from its Astronomy Picture of the Day.' },
       { key: 'mass', label: 'Mass', value: '800 billion', unit: 'Suns', note: 'Both NASA and ESA/Hubble give this figure. ESA/Hubble calls it one of the most massive objects in its group of galaxies.' },
       { key: 'type', value: 'Spiral', note: 'Tilted nearly edge-on, so we see the disc from the side.' },
     ],
@@ -480,20 +492,22 @@ export const DEEP_SKY: DeepSky[] = [
     },
     lessons: ['kinds-of-galaxy'],
     sources: [
+      { label: 'NASA, Astronomy Picture of the Day, 29 March 2019: M104', url: 'https://science.nasa.gov/image-article/apod-2019-march-29-m104-the-sombrero-galaxy/' },
       { label: 'ESA/Hubble, opo0328a', url: 'https://esahubble.org/images/opo0328a/' },
       { label: 'NASA, Hubble Messier catalog: M104, the Sombrero Galaxy', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-104/' },
     ],
   },
   {
     id: 'helix-nebula',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'The Helix Nebula',
     kind: 'Planetary nebula',
-    summary: 'The Helix Nebula (NGC 7293) is the glowing gas of a dying Sun-like star, about 700 light years away in the constellation Aquarius.',
+    summary: 'The Helix Nebula (NGC 7293) is the glowing gas of a dying Sun-like star, about 650 light years away in the constellation Aquarius.',
     lead: 'The gas shed by a dying star like the Sun, seen from Earth as a doughnut.',
     constellation: 'Aquarius',
     also: 'NGC 7293 Caldwell 63 planetary nebula eye of god',
     cells: [
-      { key: 'distance', value: '700', unit: 'light years', note: 'ESA/Hubble’s figure.' },
+      { key: 'distance', value: '650', unit: 'light years', note: 'NASA’s figure. ESA/Hubble gives 700.' },
       { key: 'type', value: 'Planetary nebula', note: 'The glowing gaseous envelope expelled by a dying, Sun-like star.' },
     ],
     chapters: [
@@ -512,11 +526,13 @@ export const DEEP_SKY: DeepSky[] = [
     },
     lessons: ['how-stars-live-and-die', 'nebulae-and-star-birth'],
     sources: [
+      { label: 'NASA, Hubble Caldwell catalog: Caldwell 63, the Helix Nebula', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-63/' },
       { label: 'ESA/Hubble, opo0432d', url: 'https://esahubble.org/images/opo0432d/' },
     ],
   },
   {
     id: 'small-magellanic-cloud',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'The Small Magellanic Cloud',
     kind: 'Irregular dwarf galaxy',
     summary: 'The Small Magellanic Cloud is a dwarf galaxy about 200,000 light years away in the constellation Tucana, the smaller twin of the Large Magellanic Cloud.',
@@ -549,6 +565,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'eagle-nebula',
+    checked: { what: 'Distance and size', on: '24 December 2026' },
     name: 'The Eagle Nebula',
     kind: 'Star-forming nebula and star cluster',
     summary: 'The Eagle Nebula (M16) is a star-forming cloud and young star cluster about 7,000 light years away in Serpens, home of the Pillars of Creation.',
@@ -621,6 +638,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'hercules-cluster',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'The Hercules Cluster',
     kind: 'Globular cluster',
     summary: 'The Hercules Cluster (M13) is a globular cluster of stars about 25,000 light years away in the constellation Hercules, found by Edmond Halley in 1714.',
@@ -716,6 +734,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'dumbbell-nebula',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'The Dumbbell Nebula',
     kind: 'Planetary nebula',
     summary: 'The Dumbbell Nebula (M27) is a planetary nebula more than 1,200 light years away in the constellation Vulpecula, spotted by Charles Messier in 1764.',
@@ -762,6 +781,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'lagoon-nebula',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'The Lagoon Nebula',
     kind: 'Emission nebula',
     summary: 'The Lagoon Nebula (M8) is a glowing cloud of gas about 5,200 light years away in the constellation Sagittarius, found by Giovanni Battista Hodierna in 1654.',
@@ -857,6 +877,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'trifid-nebula',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'The Trifid Nebula',
     kind: 'Star-forming nebula',
     summary: 'The Trifid Nebula (M20) is a star-forming nebula in the constellation Sagittarius, 5,000 light years away by NASA’s figure and 9,000 by ESA/Hubble’s, found by Charles Messier in 1764.',
@@ -4699,6 +4720,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-44',
+    checked: { what: 'Distance and size', on: '24 December 2026' },
     name: 'Messier 44',
     kind: 'Open cluster',
     summary: 'Messier 44, the Beehive Cluster or Praesepe, is among the closest open clusters, close to 600 light years away, and easy to see without a telescope.',
@@ -4709,14 +4731,14 @@ export const DEEP_SKY: DeepSky[] = [
     also: 'M44 Messier 44 Beehive Cluster Praesepe NGC 2632 open cluster Cancer',
     cells: [
       { key: 'distance', value: 'Close to 600', unit: 'light years', note: 'Among the closest open clusters.' },
-      { key: 'size', value: 'More than twice', unit: 'the Moon’s width on the sky' },
+      { key: 'size', value: 'About three', unit: 'full Moons wide on the sky', note: 'About 1.5 degrees, by NASA’s figure.' },
       { key: 'type', value: 'Open cluster', note: 'A group of stars in the same part of the sky, loosely bound together.' },
     ],
     chapters: [
       {
         title: 'What it is',
         paras: [
-          'Messier 44 (NGC 2632) is the Beehive Cluster, also called Praesepe, a Latin word for a manger. You can see it easily without a telescope, and it spans more than twice the width of the full Moon. People have noted it since prehistoric times.',
+          'Messier 44 (NGC 2632) is the Beehive Cluster, also called Praesepe, a Latin word for a manger. You can see it easily without a telescope, and it covers about as much sky as three full Moons side by side. People have noted it since prehistoric times.',
           'Galileo was among the first to point his new telescope at it. At close to 600 light years it is among the closest open clusters to us.',
         ],
       },
@@ -4734,11 +4756,13 @@ export const DEEP_SKY: DeepSky[] = [
     },
     lessons: ['star-clusters'],
     sources: [
+      { label: 'NASA, Hubble Messier catalog: M44', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-44/' },
       { label: 'NOIRLab, image noao-m44: M44', url: 'https://noirlab.edu/public/images/noao-m44/' },
     ],
   },
   {
     id: 'messier-45',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 45',
     kind: 'Open cluster',
     summary: 'Messier 45, the Pleiades, is an open cluster in Taurus, easy to see without a telescope and wrapped in blue nebulosity.',
@@ -4747,6 +4771,7 @@ export const DEEP_SKY: DeepSky[] = [
     m: 45,
     also: 'M45 Messier 45 Pleiades Seven Sisters Subaru open cluster Taurus',
     cells: [
+      { key: 'distance', value: 'About 445', unit: 'light years', note: 'NASA’s figure, which it says is not universally agreed. Radio measurements give 136.2 ± 1.2 parsecs, about 444 light years (Melis and others 2014).' },
       { key: 'type', value: 'Open cluster', note: 'A group of stars in the same part of the sky, loosely bound together.' },
     ],
     chapters: [
@@ -4777,6 +4802,8 @@ export const DEEP_SKY: DeepSky[] = [
     },
     lessons: ['star-clusters', 'nebulae-and-star-birth'],
     sources: [
+      { label: 'NASA, Hubble Messier catalog: M45', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-45/' },
+      { label: 'Melis and others (2014), A VLBI resolution of the Pleiades distance controversy', url: 'https://arxiv.org/abs/1408.6544' },
       { label: 'NOIRLab, image noao-m45: M45', url: 'https://noirlab.edu/public/images/noao-m45/' },
     ],
   },
@@ -4952,6 +4979,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-87',
+    checked: { what: 'Distance and size', on: '24 December 2026' },
     name: 'Messier 87',
     kind: 'Elliptical galaxy',
     summary: 'Messier 87 is a giant elliptical galaxy in the constellation Virgo, about 54 million light years away, with a black hole at its centre that fires out a jet.',
@@ -4962,7 +4990,7 @@ export const DEEP_SKY: DeepSky[] = [
     also: 'M87 Messier 87 NGC 4486 Virgo A elliptical galaxy Virgo Cluster jet black hole',
     cells: [
       { key: 'distance', value: 'About 54', unit: 'million light years', note: 'NASA and the text of the ESA/Hubble page say 54. ESA/Hubble’s data table says 55.' },
-      { key: 'size', value: '120,000', unit: 'light years across', note: 'ESA/Hubble’s figure for the galaxy’s diameter.' },
+      { key: 'size', value: 'More than 120,000', unit: 'light years across', note: 'NASA’s figure, from its Astronomy Picture of the Day.' },
       { key: 'type', value: 'Elliptical galaxy', note: 'A smooth, rounded galaxy. ESA/Hubble describes the bulk of M87 as a smooth population of older stars.' },
       { key: 'found', label: 'Found', value: '1781', note: 'By Charles Messier, NASA says.' },
     ],
@@ -4970,7 +4998,7 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'What it is',
         paras: [
-          'Messier 87 is a giant elliptical galaxy in Virgo. It is the dominant galaxy at the middle of the Virgo Cluster, a family of about 2,000 galaxies. NASA and ESA both give its distance as 54 million light years in their text, though ESA’s data table says 55 million. ESA gives its diameter as 120,000 light years.',
+          'Messier 87 is a giant elliptical galaxy in Virgo. It is the dominant galaxy at the middle of the Virgo Cluster, a family of about 2,000 galaxies. NASA and ESA both give its distance as 54 million light years in their text, though ESA’s data table says 55 million. NASA’s Astronomy Picture of the Day puts it at more than 120,000 light years across.',
           'Charles Messier found it in 1781, NASA says. It holds several trillion stars. For comparison, NASA says the Milky Way holds only a few hundred billion.',
         ],
       },
@@ -5006,12 +5034,14 @@ export const DEEP_SKY: DeepSky[] = [
     },
     lessons: ['kinds-of-galaxy', 'active-galaxies-and-quasars'],
     sources: [
+      { label: 'NASA, Astronomy Picture of the Day, 20 May 2010: M87', url: 'https://science.nasa.gov/image-article/apod-2010-may-20-m87-elliptical-galaxy-with-jet/' },
       { label: 'NASA, Hubble Messier catalog: M87', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-87/' },
       { label: 'ESA/Hubble, heic0815f: Lord of the stars', url: 'https://esahubble.org/images/heic0815f/' },
     ],
   },
   {
     id: 'sagittarius-a-star',
+    checked: { what: 'Distance and size', on: '24 December 2026' },
     name: 'Sagittarius A*',
     kind: 'Supermassive black hole',
     summary: 'Sagittarius A* is the black hole at the centre of the Milky Way, about 27,000 light years away and about four million times the mass of the Sun, in the direction of the constellation Sagittarius.',
@@ -5020,7 +5050,7 @@ export const DEEP_SKY: DeepSky[] = [
     also: 'Sgr A* Sgr A star Sagittarius A star Milky Way black hole galactic centre supermassive black hole Event Horizon Telescope S2 GRAVITY',
     cells: [
       { key: 'distance', value: 'About 27,000', unit: 'light years',
-        note: 'GRAVITY’s fit to the orbit of the star S2 gives 8,277 parsecs, which is 26,990 light years. An ESO release from 2018 rounded it down to 26,000, and its 2022 release says 27,000.',
+        note: 'GRAVITY’s fit to the orbit of the star S2 gives 8,277 parsecs, which is just under 27,000 light years. An ESO release from 2018 rounded it down to 26,000, and its 2022 release says 27,000.',
         prov: { measure: 'Distance to Sagittarius A*', kind: 'Measured from the orbit of a star', also: 'ESO, eso1825 (2018): 26,000 light years. ESO, eso2208 (2022): 27,000 light years.', unc: '± 9 parsecs from the fit; the paper says the systematic error is about 30 parsecs', source: 'GRAVITY Collaboration 2022, Astronomy & Astrophysics 657, L12', url: 'https://arxiv.org/abs/2112.07478', updated: '2022', checked: '19 December 2026' } },
       { key: 'mass', value: 'About 4.3 million', unit: 'times the mass of the Sun',
         note: 'From the orbits of four stars. The Event Horizon Telescope’s own estimate, from the size of the ring, is 4.0 million, with a range from 3.4 to 5.1 million. NASA’s Chandra page says 4.5 million, an older figure.',

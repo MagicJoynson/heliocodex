@@ -38,7 +38,9 @@ const DENSITY_SAYS: Record<string, string> = {
 };
 // When each NASA NSSDC fact sheet says it was last updated, read from the page itself on the day the figures were checked.
 const SHEET_UPDATED: Record<string, string> = { sun: '9 May 2024', mercury: '11 January 2024', venus: '11 January 2024', earth: '15 November 2024', mars: '19 May 2025', jupiter: '2 October 2024', saturn: '18 March 2025', uranus: '2 October 2024', neptune: '3 October 2024' };
-const CHECKED = '4 December 2026';
+// The day the data sheets' figures were last compared with the fact sheets. Change it only after comparing them again.
+export const SHEET_CHECKED = '4 December 2026';
+const CHECKED = SHEET_CHECKED;
 // The reference the fact sheet itself gives for the rotation period (its footnote), where it gives one.
 const SPIN_FRAME: Record<string, string> = {
   jupiter: 'System III (1965.0) coordinates, the rotation of its magnetic field',

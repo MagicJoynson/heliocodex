@@ -2,7 +2,7 @@
 // The full data sheet, directly under a planet's (or the Sun's) opening screen: the same record sheet as
 // every moon, star and small world, so any two can be compared.
 import { sheet } from '../lib/record';
-import { planetCells } from '../lib/planet-sheet';
+import { planetCells, SHEET_CHECKED } from '../lib/planet-sheet';
 import '../styles/record.css';
 import ScaleRail from './ScaleRail.astro';
 import { body } from '../data/bodies/index';
@@ -15,7 +15,7 @@ const km = (body(world)?.meanRadiusKm ?? (world === 'sun' ? 695700 : 0)) * 2;
   <div class="psheet-in">
     <h2 id="sheet-h">{name} in numbers</h2>
     <Fragment set:html={sheet(planetCells(world))} />
-    <p class="psheet-src">From the NASA planetary fact sheets and JPL. <a href="#more-h">Sources, lessons and more</a></p>
+    <p class="psheet-src">From the NASA planetary fact sheets and JPL, last checked {SHEET_CHECKED}. <a href="#more-h">Sources, lessons and more</a></p>
     {km > 0 && <ScaleRail name={world === 'sun' ? 'The Sun' : world === 'earth' ? 'The Earth' : name} size={km >= 1e6 ? kmAcross(km) : `${Math.round(km).toLocaleString('en-GB')} km across`} km={km} say={world === 'earth' ? 'This is the first of the eight landmarks.' : undefined} />}
   </div>
 </section>
@@ -33,6 +33,7 @@ const km = (body(world)?.meanRadiusKm ?? (world === 'sun' ? 695700 : 0)) * 2;
   .psheet :global(.rec-sheet .rc:last-child:nth-child(odd)) { grid-column: auto; }
   .psheet-src { font: 400 .9375rem/1.5 var(--r-serif); color: var(--ink-soft); margin: 1.1rem 0 0; }
   .psheet-src a { color: var(--accent); margin-left: .6rem; }
+  @media (max-width: 640px) { .psheet-src a { display: block; margin: .2rem 0 0; } }
 
   /* each world sets the sheet in its own face and arrangement; the cells and figures are the same for all */
   .psheet h2 { font-family: var(--display, var(--r-serif)); display: block; position: static; padding: 0; }
