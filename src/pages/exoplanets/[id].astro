@@ -22,9 +22,9 @@ const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
     <Fragment set:html={headHtml} />
     <section class="rec-top" id="data">
       <figure class="rec-pic">
-        <img src={p.picture.src} alt={p.picture.alt} width="600" height="600" />
-        <figcaption><b data-k="model">Our drawing.</b> Nobody has seen this planet. The colours and markings are guesses. Credit: Heliocodex.</figcaption>
-        <p class="exo-fly"><a href={`/explore?go=${p.go}`}>Fly to {p.name} in 3D</a></p>
+        <img src={p.picture.src} alt={p.picture.alt} width={p.picture.width} height={p.picture.height} />
+        <figcaption set:html={p.picture.caption} />
+        {p.go && <p class="exo-fly"><a href={`/explore?go=${p.go}`}>Fly to {p.name} in 3D</a></p>}
       </figure>
       <div>
         <Fragment set:html={sheet(p.cells)} />
@@ -34,11 +34,33 @@ const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
         </p>
       </div>
     </section>
-    {p.sections.map((c) => (
-      <section class="row" id={slug(c.title)}>
-        <div class="hang"><h2>{c.title}</h2></div>
-        <div class="prose">{c.paras.map((t) => <p>{t}</p>)}</div>
-      </section>
+    {p.sections.map((c, i) => (
+      <Fragment>
+        <section class="row" id={slug(c.title)}>
+          <div class="hang"><h2>{c.title}</h2></div>
+          <div class="prose">{c.paras.map((t) => <p>{t}</p>)}</div>
+        </section>
+        {p.row && i === 1 && (
+          <section class="row" id="to-scale">
+            <div class="hang"><h2>To scale</h2></div>
+            <div class="prose">
+              <figure class="exo-scale">
+                <div class="pair">
+                  <span class="one"><span class="disc earth" style="--r:1" /><span>Earth</span></span>
+                  <span class="one"><span class="disc this" style={`--r:${p.row.find((s) => p.name.endsWith(` ${s.letter}`))!.radius}`} /><span>{p.name.slice(-1)}</span></span>
+                </div>
+                <p class="exo-k">All seven, in order from the star. Choose one to fly there.</p>
+                <ol class="seven">
+                  {p.row.map((s) => (
+                    <li><a class="one" href={`/explore?go=${s.go}`} aria-label={`Fly to ${p.star} ${s.letter}`} aria-current={p.name.endsWith(` ${s.letter}`) ? 'true' : undefined}><span class:list={['disc', { this: p.name.endsWith(` ${s.letter}`) }]} style={`--r:${s.radius}`} /><span>{s.letter}</span></a></li>
+                  ))}
+                </ol>
+                <figcaption><b data-k="diagram">A diagram.</b> Sizes to one scale. The gaps between them are not. Credit: Heliocodex.</figcaption>
+              </figure>
+            </div>
+          </section>
+        )}
+      </Fragment>
     ))}
     <section class="row small">
       <div class="hang"><h2>Where this comes from</h2></div>
@@ -51,6 +73,17 @@ const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
 
 <style>
   .exo-checked { font: 300 .9375rem/1.5 var(--r-serif); color: var(--ink-faint); margin: .75rem 0 0; }
+  .exo-scale { margin: 0; --u: 2.1rem; }
+  .exo-scale .pair { display: flex; align-items: flex-end; gap: 1rem; }
+  .exo-scale .seven { display: flex; align-items: flex-end; justify-content: space-between; max-width: 26rem; list-style: none; margin: 0; padding: 0; }
+  .exo-scale .seven li { margin: 0; padding: 0; }
+  .exo-scale .seven li::before { content: none; }
+  .exo-scale .one { display: flex; flex-direction: column; align-items: center; gap: .35rem; min-width: 2.5rem; min-height: 2.75rem; justify-content: flex-end; text-decoration: none; color: var(--ink-soft); font: 400 .9375rem/1.2 var(--r-serif); }
+  .exo-scale a.one { color: var(--accent); }
+  .exo-scale .disc { display: block; width: calc(var(--r) * var(--u)); height: calc(var(--r) * var(--u)); border-radius: 50%; border: 1px solid var(--ink-soft); }
+  .exo-scale .disc.this { background: var(--accent); border-color: var(--accent); }
+  .exo-scale .disc.earth { background: var(--ink-soft); }
+  .exo-k { font: 400 .9375rem/1.4 var(--r-serif); color: var(--ink-faint); margin: 1.4rem 0 .6rem; }
   .exo-fly { margin: 1rem 0 0; }
   .exo-fly a { display: inline-block; padding: .7rem 1.2rem; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); text-decoration: none; font: 400 1rem/1.3 var(--r-serif); }
 </style>
