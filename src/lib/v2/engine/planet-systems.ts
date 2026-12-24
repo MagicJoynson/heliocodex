@@ -4,13 +4,14 @@ import * as THREE from 'three/webgpu';
 import { uv, vec4, float, exp, sub as tsub, smoothstep, normalView, positionViewDirection, mix, vec3 } from 'three/tsl';
 import { radecToEngine, PC } from './deep';
 import { planetSurface, type PlanetKind } from './planet-surface';
+import { planetTail } from './planet-tail';
 import { createRings, createRingSizes, ringFrame, ringRoute, ringView, type RingFrame, RING_R } from './ring-world';
 import { AU, add, len, norm, scale, sub, cross, dot, type V3 } from './vec';
 
 export interface SystemFile {
   id: string; name: string; about: string; raDeg: number; decDeg: number; distancePc: number; source: string; sourceUrl: string;
   star: { radiusSun: number; tempK: number };
-  planets: { letter: string; periodDays: number; transitBjd: number; aAu: number; radiusEarth: number; lightEarth: number; kind: PlanetKind; look: string; radiusEstimated?: boolean; leastMass?: string; line?: string; /** what matters most about it, said before anything else */ lead?: string }[];
+  planets: { letter: string; periodDays: number; transitBjd: number; aAu: number; radiusEarth: number; lightEarth: number; kind: PlanetKind; look: string; radiusEstimated?: boolean; leastMass?: string; line?: string; /** what matters most about it, said before anything else */ lead?: string; /** losing gas into a tail: see planet-tail.ts */ tail?: boolean; /** said of it in place of the usual words */ say?: string }[];
   /** something true about the system that the view cannot show */
   aside?: string;
   /** what is worth seeing in this sky: named stars near enough to outshine the rest */
@@ -61,7 +62,7 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
     return add(s.centre, add(scale(s.e1, a * Math.cos(t)), scale(s.e2, a * Math.sin(t))));
   };
 
-  function draw(s: { f: SystemFile; e1: V3; e2: V3; ringed: RingFrame | null }) {
+  function draw(s: { f: SystemFile; n: V3; e1: V3; e2: V3; ringed: RingFrame | null }) {
     const holder = new THREE.Group();
     const ball = new THREE.SphereGeometry(1, 96, 64);
     // the star while it is only a few pixels wide: a disc and a glow. Nearer, it is drawn close up, as any star is
@@ -104,6 +105,15 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
       holder.add(mesh);
       return { mesh, surface };
     });
+    // the gas a planet is losing, about its star: worked in Earth radii, in the plane of the orbit
+    const tails = s.f.planets.flatMap((p, i) => {
+      if (!p.tail) return [];
+      const tail = planetTail({ orbit: (p.aAu * AU) / EARTH_R, planet: p.radiusEarth, star: (s.f.star.radiusSun * SUN_R) / EARTH_R, still: o.still, sharp: o.sharp, unit: EARTH_R });
+      tail.group.scale.setScalar(EARTH_R);
+      tail.group.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(...s.e1), new THREE.Vector3(...scale(s.n, -1)), new THREE.Vector3(...s.e2)));
+      holder.add(tail.group);
+      return [{ i, tail }];
+    });
     // the stars that rule this sky, drawn as bright as that: a hard point in a soft glare, the same size wherever you are
     const sights = (s.f.sights ?? []).map((x) => {
       const mat = new THREE.SpriteNodeMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
@@ -122,11 +132,14 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
     });
     o.scene.add(holder);
     if (rings) mercury.visible = false;
-    return { holder, star, glow, orbits, mercury, planets, sights, rings, sizes };
+    return { holder, star, glow, orbits, mercury, planets, sights, rings, sizes, tails };
   }
 
   let mercury = false;
   let among = false; // down among the lumps of a ring system
+  let gas = true; // the ultraviolet gas of a planet that is losing it, shown or not
+  /** the way a planet is moving along its orbit */
+  const ahead = (s: Sys, i: number, jd: number): V3 => norm(sub(planetAt(s, i, jd + s.f.planets[i].periodDays * 0.01), planetAt(s, i, jd)));
   return {
     has: (id: string) => isSystemId(id) && !!ref(id),
     ids: () => list.flatMap((s) => [`sys:${s.f.id}`, ...s.f.planets.map((p) => `sys:${s.f.id}.${p.letter}`)]),
@@ -148,6 +161,7 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
       if (!r) return undefined;
       if (r.i < 0 && r.s.f.rings) return among ? 'Down among the rings. This close-up is ours: nobody knows what they are made of, and the lumps are drawn far too large' : `${r.s.f.note}`;
       if (r.i < 0) return `${r.s.f.about}. ${r.s.f.note ?? 'Sizes and orbits are measured. Every look is a guess: nobody has seen these surfaces'}`;
+      if (r.s.f.planets[r.i].say) return r.s.f.planets[r.i].say;
       if (r.s.f.planets[r.i].radiusEstimated) return `${r.s.f.planets[r.i].lead ? `${r.s.f.planets[r.i].lead} ` : ''}This look is a guess and the size an estimate. The year is measured, and it ${r.s.f.planets[r.i].leastMass}. ${r.s.f.planets[r.i].look}. It probably keeps one face to its star`;
       // where something has been measured, the drawing’s own note says what. It comes second: a phone shows the first
       // sentence, and that one should be short
@@ -178,6 +192,8 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
     arrival(id: string, jd: number, wide = true, short = false): V3 {
       const { s, i } = ref(id)!;
       const me = planetAt(s, i, jd), toStar = norm(sub(s.centre, me));
+      // a planet with a tail is seen from well above the orbit and a little ahead, its lit half across from the tail
+      if (s.f.planets[i].tail) return norm(add(add(scale(toStar, 0.6), scale(norm(cross(toStar, s.n)), dot(cross(toStar, s.n), ahead(s, i, jd)) > 0 ? 0.12 : -0.12)), scale(s.n, 0.78)));
       const sisters = s.f.planets.map((_, k) => k).filter((k) => k !== i).map((k) => {
         const d = sub(planetAt(s, k, jd), me);
         return { dir: norm(d), size: (s.f.planets[k].radiusEarth * EARTH_R) / len(d) };
@@ -306,6 +322,14 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
       return mercury && s && z ? [{ text: narrow ? 'Saturn’s rings: this dot' : 'Saturn’s rings, same scale: this dot', pos: add(s.centre, z.saturn), /* too long to sit beside its dot on a narrow screen */ ...(narrow ? { under: true } : {}) }, { text: narrow ? 'Earth to Sun' : 'Earth to Sun, 150 million km', pos: add(s.centre, z.earth), /* off the circle it names, joined by a short line */ off: [narrow ? -22 : 22, -26] as [number, number], or: [{ pos: add(s.centre, z.near[0]), off: [22, 24] as [number, number] }, { pos: add(s.centre, z.near[1]), off: [-22, 24] as [number, number] }] }] : [];
     },
     get amongRings() { return among; },
+    set gas(on: boolean) { gas = on; },
+    get gas() { return gas; },
+    /** whether this system, or this planet, has a tail of gas */
+    hasTail(id: string) { const r = isSystemId(id) ? ref(id) : null; return !!r && (r.i < 0 ? r.s.f.planets.some((p) => p.tail) : !!r.s.f.planets[r.i].tail); },
+    /** how far off to arrive at a planet with a tail, to see the head of it; metres */
+    standOff(id: string, narrow: boolean): number | null { const r = isSystemId(id) ? ref(id) : null, p = r && r.i >= 0 ? r.s.f.planets[r.i] : null; return p?.tail ? (narrow ? 38 : 34) * (p.radiusEarth / 3.65) * EARTH_R : null; },
+    /** draw what has to be drawn before the view itself */
+    prepare(renderer: THREE.WebGPURenderer, camera: THREE.Camera) { for (const s of list) if (s.group?.holder.visible) for (const t of s.group.tails) t.tail.prepare(renderer, camera); },
     /** in a system with rings, whether the sheet lies across the way to something far off: its name must not be written over them */
     behindRings(cam: V3) {
       const s = list.find((x) => x.ringed && len(sub(x.centre, cam)) < NEAR);
@@ -329,6 +353,8 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
       if (!r || r.i < 0) return 1;
       const reach = Math.max(...r.s.f.planets.map((p) => p.aAu * AU));
       const wide = len(sub(r.s.centre, cam)) >= reach * 1.4;
+      // a planet drawn larger than life would stick out of its own gas
+      if (gas && wide && r.s.f.planets[r.i].tail) return 1;
       if (!wide && id !== going) return 1;
       return Math.max(1, ((wide ? 7 : 5) * len(sub(planetAt(r.s, r.i, jd), cam))) / (pxPerRad * r.s.f.planets[r.i].radiusEarth * EARTH_R));
     },
@@ -362,6 +388,11 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
         // nor edge-on, when every path is a stripe across the screen
         const tipped = THREE.MathUtils.smoothstep(Math.abs(dot(norm(scale(rel, -1)), s.n)), 0.05, 0.25);
         g.orbits.forEach((l) => { const o = 0.22 * THREE.MathUtils.smoothstep(close, 30, 300) * tipped; (l.material as THREE.LineBasicNodeMaterial).opacity = o; l.visible = o > 0.004; });
+        for (const { i, tail } of g.tails) {
+          const p = s.f.planets[i];
+          tail.group.visible = gas;
+          tail.update(2 * Math.PI * (((jd - p.transitBjd) / p.periodDays) % 1), o.still ? 0 : performance.now() / 1000);
+        }
         g.planets.forEach((p, i) => {
           const at = sub(planetAt(s, i, jd), s.centre);
           p.mesh.position.set(at[0], at[1], at[2]);
