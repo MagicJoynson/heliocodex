@@ -32,7 +32,9 @@ if (holder) {
       const arrow = svg.querySelector<SVGGElement>('[data-sunward]');
       // a drawing whose direction in space is not known cannot say which way the Sun lies, and has nothing placed
       if (arrow && s && !f.adrift) {
-        arrow.setAttribute('transform', `translate(${((sx / len) * r).toFixed(1)} ${((sy / len) * r).toFixed(1)})`);
+        // straight down, stop short of the date line at the foot of the plate
+        const at = sy > 0 ? Math.min(r, (448 * len) / sy) : r;
+        arrow.setAttribute('transform', `translate(${((sx / len) * at).toFixed(1)} ${((sy / len) * at).toFixed(1)})`);
         arrow.querySelector('path')?.setAttribute('transform', `rotate(${((Math.atan2(sy, sx) * 180) / Math.PI).toFixed(1)})`);
         const label = arrow.querySelector('text');
         label?.setAttribute('x', (-(sx / len) * 52).toFixed(1));
