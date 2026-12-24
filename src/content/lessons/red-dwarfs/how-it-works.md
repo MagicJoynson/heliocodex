@@ -28,7 +28,7 @@ questions:
   - kind: recall
     q: "How fast does Barnard’s Star move across the sky?"
     a: "10.4 seconds of arc a year, faster than any other star."
-    why: "At 10.4 seconds of arc a year the star takes about 175 years to move the Moon’s width, which is about 1,800 seconds of arc."
+    why: "At 10.4 seconds of arc a year the star takes about 180 years to move the Moon’s width, which is about 1,900 seconds of arc."
   - kind: apply
     q: "A red dwarf below about a third of the Sun’s mass is stirred from top to bottom. What does that do to its fuel?"
     a: "It lets the star use nearly all its hydrogen, not only what is at the centre."
@@ -50,7 +50,7 @@ questions:
 
 **Proxima.** It was found in 1915 by Robert Innes at the Union Observatory in Johannesburg. Its surface is at about 2,900 kelvin and it turns once in about 83 days. Taking all its light and heat together it gives out about 0.16 per cent of the Sun's power, which is one part in about 640. In visible light alone it gives out far less, about one part in 18,000. Both fractions were worked out here from published figures for its luminosity. Full daylight cut by 18,000 times is about the light of late dusk.
 
-**Barnard's Star.** The second nearest red dwarf moves across the sky faster than any other star, 10.4 seconds of arc a year. That is the width of the full Moon in about 175 years. Worked out here. The American astronomer Edward Barnard measured the movement in 1916. The star is coming closer, and in about 10,000 years it will pass 3.75 light years from the Sun.
+**Barnard's Star.** The second nearest red dwarf moves across the sky faster than any other star, 10.4 seconds of arc a year. That is the width of the full Moon in about 180 years. Worked out here. The American astronomer Edward Barnard measured the movement in 1916. The star is coming closer, and in about 10,000 years it will pass 3.75 light years from the Sun.
 
 **Stirred, not layered.** In the Sun, the helium made at the centre stays at the centre. The fuel there runs out while most of the Sun's hydrogen, further out, is never used. A red dwarf below about a third of the Sun's mass is different. It boils from the centre to the surface, so the helium is carried away and fresh hydrogen is carried in. Small fuel tank, tiny flame, and nearly every drop used: that is why they last so long. A star like Barnard's should shine for about 2,500 billion years.
 

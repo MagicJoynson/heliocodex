@@ -216,9 +216,15 @@ terms:
     term: Quasar
     also: [quasi-stellar object]
     short: "The most luminous kind of active galaxy, so bright that its centre can be seen across billions of light years."
-    more: "A quasar can give out thousands of times the energy of the Milky Way. The first, 3C 273, was recognised in 1963. Over a million are now known."
+    more: "A quasar can give out thousands of times the energy of the Milky Way. The first, 3C 273, was recognised in 1963. More than 800,000 had been classified by 2021."
     see: [active-galaxy, supermassive-black-hole, look-back-time]
     lesson: active-galaxies-and-quasars
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, types of galaxies", url: "https://science.nasa.gov/universe/galaxies/types/" }
+        - { label: "NASA, a close look at quasar 3C 273", url: "https://science.nasa.gov/missions/hubble/nasas-hubble-takes-the-closest-ever-look-at-a-quasar/" }
+        - { label: "Flesch, the Milliquas catalogue of quasars", url: "https://arxiv.org/abs/2105.12985" }
   - id: seyfert-galaxy
     term: Seyfert galaxy
     short: "The commonest and least powerful kind of active galaxy."
