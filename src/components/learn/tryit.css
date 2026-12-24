@@ -1363,8 +1363,6 @@ html[data-motion="reduce"] [data-try][data-try] .ti-blast, html[data-motion="red
 @container (min-width: 480px) { [data-try][data-try] .ti-four svg text { font-size: 10px; } }
 [data-try][data-try] .ti-space { fill: #050509; }
 [data-try][data-try] .ti-four .ti-bgstars { stroke: #aab2c6; stroke-width: 1.6; stroke-linecap: round; fill: none; opacity: .7; }
-[data-try][data-try] .ti-grain ellipse { fill: #3a1208; }
-[data-try][data-try] .ti-grain ellipse.ti-light { fill: #fff; }
 [data-try][data-try] .ti-stream { fill: none; stroke: #e98d46; stroke-width: 3; stroke-linecap: round; }
 [data-try][data-try] .ti-dish { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linejoin: round; }
 [data-try][data-try] .ti-skystrip { fill: #0e1120; stroke: var(--rule); }
@@ -1390,3 +1388,5 @@ html[data-motion="reduce"] [data-try][data-try] .ti-blast, html[data-motion="red
 [data-try][data-try] .works-presets.ti-three button { width: 100%; margin: 0; padding-inline: .2rem; letter-spacing: 0; line-height: 1.2; }
 [data-try][data-try] .ti-four .ti-duo b { white-space: normal; }
 [data-try][data-try] .ti-life .ti-duo b { min-height: 4.3rem; }
+[data-try][data-try] .works-presets.ti-across { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .3rem; }
+[data-try][data-try] .works-presets.ti-across button { width: 100%; margin: 0; padding-inline: .1rem; letter-spacing: 0; line-height: 1.2; }

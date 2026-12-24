@@ -366,11 +366,16 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
           <defs><radialGradient id="ti-pglow"><stop offset="0" stop-color="#cfe0ff" stop-opacity=".7" /><stop offset="1" stop-color="#cfe0ff" stop-opacity="0" /></radialGradient>
             <radialGradient id="ti-pbeam" gradientUnits="userSpaceOnUse" cx="150" cy="122" r="190" data-fade><stop offset="0" stop-color="#eef4ff" stop-opacity=".95" /><stop offset=".45" stop-color="#b4c8f8" stop-opacity=".55" /><stop offset="1" stop-color="#8fb0f0" stop-opacity="0" /></radialGradient>
             <radialGradient id="ti-pwarm"><stop offset=".55" stop-color="#e98d46" stop-opacity=".55" /><stop offset="1" stop-color="#e98d46" stop-opacity="0" /></radialGradient>
+            <radialGradient id="ti-pdark"><stop offset="0" stop-color="#8a2f12" /><stop offset="1" stop-color="#8a2f12" stop-opacity="0" /></radialGradient>
+            <radialGradient id="ti-plight"><stop offset="0" stop-color="#fff2cc" /><stop offset="1" stop-color="#fff2cc" stop-opacity="0" /></radialGradient>
+            <radialGradient id="ti-ppole"><stop offset="0" stop-color="#fff" /><stop offset=".35" stop-color="#fff" stop-opacity=".85" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></radialGradient>
+            <clipPath id="ti-pball"><circle cx="150" cy="122" r="86" data-clip /></clipPath>
             <radialGradient id="ti-pred" cx=".42" cy=".4" r=".62"><stop offset="0" stop-color="#ffe2b0" /><stop offset=".55" stop-color="#ee9a4e" /><stop offset="1" stop-color="#8a3a22" /></radialGradient>
             <radialGradient id="ti-pblue" cx=".42" cy=".4" r=".62"><stop offset="0" stop-color="#ffffff" /><stop offset=".55" stop-color="#cfe0ff" /><stop offset="1" stop-color="#5d7cc4" /></radialGradient></defs>
           <path data-beam fill="url(#ti-pbeam)" /><path data-beam fill="url(#ti-pbeam)" />
           <circle data-core cx="150" cy="122" r="86" fill="url(#ti-pred)" /><circle data-hot cx="150" cy="122" r="86" fill="url(#ti-pblue)" />
-          <g class="ti-grain">{Array.from({ length: 34 }, () => <ellipse data-grain />)}</g>
+          <g clip-path="url(#ti-pball)">{Array.from({ length: 26 }, (_, i) => <ellipse data-grain fill={i % 2 ? 'url(#ti-plight)' : 'url(#ti-pdark)'} />)}</g>
+          <ellipse data-pole fill="url(#ti-ppole)" /><ellipse data-pole fill="url(#ti-ppole)" />
           <circle data-flash cx="326" cy="122" r="17" fill="url(#ti-pglow)" />
           <circle cx="326" cy="122" r="6" fill="#4d86d8" /><text class="ti-mid" x="326" y="150">Earth</text>
           <text x="12" y="228">Not drawn to scale</text>
@@ -666,7 +671,7 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
     )}
     {kind === 'life' && (
       <>
-        <div class="works-presets" role="group" aria-label="Which star">
+        <div class="works-presets ti-across" role="group" aria-label="Which star">
           {([[0.1, 'Red dwarf'], [1, 'The Sun'], [10, 'Ten Suns'], [25, '25 Suns']] as const).map(([m, label]) => <button type="button" data-m={m} aria-pressed={m === 1 ? 'true' : 'false'}>{label}</button>)}
         </div>
         <label class="ti-slide ti-under">Its mass <output data-value></output>

@@ -47,7 +47,8 @@ export function pulsar({ host, slider, value, presets, press, told }: Parts): Co
   const grains = [...host.querySelectorAll<SVGEllipseElement>('[data-grain]')], hot = find<SVGCircleElement>(host, '[data-hot]');
   const warm = find<SVGCircleElement>(host, '[data-warm]'), fade = find<SVGRadialGradientElement>(host, '[data-fade]');
   // where each patch of the surface sits, spread evenly over the ball
-  const at3 = grains.map((_, i) => ({ up: Math.asin(-0.9 + (1.8 * (i + 0.5)) / grains.length), round: i * 2.39996, size: 0.07 + 0.07 * ((i * 7) % 5) / 4 }));
+  const at3 = grains.map((_, i) => ({ up: Math.asin(-0.9 + (1.8 * (i + 0.5)) / grains.length), round: i * 2.39996, size: 0.26 + 0.2 * ((i * 7) % 5) / 4 }));
+  const poles = [...host.querySelectorAll<SVGEllipseElement>('[data-pole]')], clip = find<SVGCircleElement>(host, '[data-clip]');
   const beams = [...host.querySelectorAll<SVGPathElement>('[data-beam]')];
   const dish = find<SVGPathElement>(host, '[data-dish]'), flash = find<SVGCircleElement>(host, '[data-flash]');
   const mate = find<SVGGElement>(host, '[data-mate]');
@@ -77,13 +78,21 @@ export function pulsar({ host, slider, value, presets, press, told }: Parts): Co
     flash.style.opacity = String(lit() ? Math.max(0, Math.cos(a)) ** 40 : 0);
     // patches on the surface show the turning, quicker as the core shrinks but never more than about once a second
     const slow = still() ? 0.6 : (now / (8 - 6.6 * t)) * 2 * Math.PI, r = Number(core.getAttribute('r'));
+    clip.setAttribute('r', String(r));
     grains.forEach((g, i) => {
       const { up, round, size } = at3[i], lon = round + slow, front = Math.cos(up) * Math.cos(lon);
-      g.style.display = front > 0.05 ? '' : 'none';
-      g.setAttribute('cx', String(CX + r * 0.94 * Math.cos(up) * Math.sin(lon))); g.setAttribute('cy', String(CY + r * 0.94 * Math.sin(up)));
-      g.setAttribute('rx', String(r * size * Math.max(0.25, Math.abs(Math.cos(lon))))); g.setAttribute('ry', String(r * size * 0.8));
-      g.style.opacity = String(front * 0.55);
-      g.classList.toggle('ti-light', i % 3 === 0);
+      g.style.display = front > 0 ? '' : 'none';
+      g.setAttribute('cx', String(CX + r * Math.cos(up) * Math.sin(lon))); g.setAttribute('cy', String(CY + r * Math.sin(up)));
+      g.setAttribute('rx', String(r * size * Math.max(0.3, Math.cos(lon)))); g.setAttribute('ry', String(r * size * 0.75));
+      // soft mottling, which smooths away as the core turns into a neutron star
+      g.style.opacity = String(front * 0.6 * (1 - 0.9 * clamp01(t * 1.6 - 0.6)));
+    });
+    // a neutron star is smooth but for the two bright places its beams leave from
+    poles.forEach((p, i) => {
+      const at = a + i * Math.PI, near = Math.sin(at);
+      p.setAttribute('cx', String(CX + r * 0.8 * Math.cos(at))); p.setAttribute('cy', String(CY + r * 0.8 * 0.22 * near));
+      p.setAttribute('rx', String(r * 0.55 * (0.45 + 0.55 * Math.abs(near)))); p.setAttribute('ry', String(r * 0.55));
+      p.style.opacity = String(lit() ? clamp01(0.55 + 0.6 * near) : 0);
     });
     let d = '';
     const clock = still() ? 0 : now;
