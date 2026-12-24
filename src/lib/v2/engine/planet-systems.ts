@@ -11,6 +11,8 @@ import { AU, add, len, norm, scale, sub, cross, dot, type V3 } from './vec';
 export interface SystemFile {
   id: string; name: string; about: string; raDeg: number; decDeg: number; distancePc: number; source: string; sourceUrl: string;
   star: { radiusSun: number; tempK: number };
+  /** a second sun circling the first: how far apart, how often, and what share of that the first stands from their centre */
+  companion?: { radiusSun: number; tempK: number; aAu: number; periodDays: number; shareA: number };
   planets: { letter: string; periodDays: number; transitBjd: number; aAu: number; radiusEarth: number; lightEarth: number; kind: PlanetKind; look: string; radiusEstimated?: boolean; leastMass?: string; line?: string; /** what matters most about it, said before anything else */ lead?: string; /** losing gas into a tail: see planet-tail.ts */ tail?: boolean; /** a stretched orbit: how stretched, where its closest point lies (degrees from the sky plane, as published for the star's wobble) and when it was last there */ e?: number; omegaDeg?: number; periBjd?: number; /** said of it in place of the usual words */ say?: string }[];
   /** something true about the system that the view cannot show */
   aside?: string;
@@ -77,6 +79,12 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
     return add(scale(near, a * (Math.cos(E) - e)), scale(on, a * Math.sqrt(1 - e * e) * Math.sin(E)));
   };
 
+  /** where a system's first and second suns stand, from their shared centre */
+  const suns = (s: { f: SystemFile; e1: V3; e2: V3 }, jd: number) => {
+    const c = s.f.companion!, t = 2 * Math.PI * ((jd / c.periodDays) % 1), way = add(scale(s.e1, Math.cos(t)), scale(s.e2, Math.sin(t))), a = c.aAu * AU;
+    return { a: scale(way, -c.shareA * a), b: scale(way, (1 - c.shareA) * a) };
+  };
+
   function draw(s: { f: SystemFile; n: V3; e1: V3; e2: V3; ringed: RingFrame | null }) {
     const holder = new THREE.Group();
     const ball = new THREE.SphereGeometry(1, 96, 64);
@@ -96,6 +104,22 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
     const sizes = s.ringed ? createRingSizes(s.ringed) : null;
     if (rings && sizes) holder.add(rings.holder, sizes.holder);
     else holder.add(star, glow);
+    // the second sun, where there is one: always drawn as itself, since from here it is never near enough to need more
+    let second: InstanceType<typeof THREE.Group> | null = null;
+    if (s.f.companion) {
+      const c = s.f.companion, mat = new THREE.MeshBasicNodeMaterial();
+      { const mu = (normalView as any).dot(positionViewDirection).clamp(0, 1); mat.colorNode = vec4(mix(vec3(0.5, 0.08, 0.02), vec3(1.2, 0.4, 0.11), mu.pow(0.6)), 1); }
+      const disc = new THREE.Mesh(ball, mat);
+      disc.scale.setScalar(c.radiusSun * SUN_R);
+      const haze = new THREE.SpriteNodeMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+      { const r = tsub(uv(), 0.5).mul(2).length(); haze.colorNode = vec4(vec3(1, 0.3, 0.09), exp(r.mul(-5)).mul(0.55).mul(float(1).sub(smoothstep(0.7, 1, r)))); }
+      const halo = new THREE.Sprite(haze);
+      halo.scale.setScalar(c.radiusSun * SUN_R * 14);
+      disc.frustumCulled = halo.frustumCulled = false;
+      second = new THREE.Group();
+      second.add(disc, halo);
+      holder.add(second);
+    }
     const ring = (a: number, colour: number, opacity: number, path?: SystemFile['planets'][number]) => {
       const pts: number[] = [];
       for (let k = 0; k <= 720; k++) {
@@ -147,7 +171,7 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
     });
     o.scene.add(holder);
     if (rings) mercury.visible = false;
-    return { holder, star, glow, orbits, mercury, planets, sights, rings, sizes, tails };
+    return { holder, star, glow, second, orbits, mercury, planets, sights, rings, sizes, tails };
   }
 
   let mercury = false;
@@ -162,6 +186,8 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
       const r = isSystemId(id) ? ref(id) : null;
       return r ? (r.i < 0 ? r.s.centre : planetAt(r.s, r.i, jd)) : null;
     },
+    /** where the (first) star of a system stands: its centre, unless it is one of a pair */
+    starPlace(id: string, jd: number): V3 | null { const r = ref(id); return !r ? null : r.s.f.companion ? add(r.s.centre, suns(r.s, jd).a) : r.s.centre; },
     radius(id: string): number {
       const r = isSystemId(id) ? ref(id) : null;
       return r ? (r.i < 0 ? r.s.f.star.radiusSun * SUN_R : r.s.f.planets[r.i].radiusEarth * EARTH_R) : 0;
@@ -395,6 +421,12 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
         g.mercury.visible = mercury && !s.f.rings;
         if (g.rings) { among = g.rings.update(scale(rel, -1)); g.sizes!.holder.visible = mercury; }
         g.star.visible = g.glow.visible = (s.f.star.radiusSun * SUN_R * pxPerRad) / len(rel) < 2.5;
+        if (s.f.companion) {
+          const at = suns(s, jd);
+          g.star.position.set(at.a[0], at.a[1], at.a[2]);
+          g.glow.position.copy(g.star.position);
+          g.second!.position.set(at.b[0], at.b[1], at.b[2]);
+        }
         for (const x of g.sights) {
           // only its direction matters: it is set well outside the planets, which can then pass in front of it
           const to = norm(sub(x.pos, cam)), at = sub(scale(to, 1e9), rel);

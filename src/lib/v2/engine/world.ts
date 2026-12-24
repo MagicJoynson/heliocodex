@@ -967,7 +967,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     {
       // the star of a planet system being visited, given by its figures: it is drawn in place of the catalogue one
       const host = systems.near(cam);
-      const hostStar = host && !host.rings ? { at: host.centre, name: host.name, look: starLookOf(host.star.radiusSun, host.star.tempK) } : null;
+      const hostStar = host && !host.rings ? { at: systems.starPlace(host.id, system.jd())!, name: host.name, look: starLookOf(host.star.radiusSun, host.star.tempK) } : null;
       // the star last flown to is drawn as a disc while you are beside it, in place of its point of light
       const at = hostStar?.at ?? (starAim >= 0 ? starOf(`star:${starAim}`) : null);
       const rel = at ? sub(at, cam) : null;
@@ -1627,10 +1627,10 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     get ringSystem() { return !!systems.near(flight.pos)?.rings; },
     /** at a system, or a planet, that is losing gas into a tail: the gas can be shown or put away */
     /** at a system that has a ride or a flight of its own, which one */
-    get rideHere() { return !systems.near(flight.pos) ? '' : focusKey.startsWith('sys:hd-80606') ? 'hd-80606' : focusKey.startsWith('sys:wd-1856') ? 'wd-1856' : ''; },
+    get rideHere() { return !systems.near(flight.pos) ? '' : focusKey.startsWith('sys:hd-80606') ? 'hd-80606' : focusKey.startsWith('sys:wd-1856') ? 'wd-1856' : focusKey.startsWith('sys:kepler-16') ? 'kepler-16' : ''; },
     startRide(which: string) {
       const make = { sharp: quality.tier >= 2, still: reduced };
-      return (which === 'wd-1856' ? import('./ride-1856').then((m) => m.createCrossing) : import('./ride-80606').then((m) => m.createRide)).then((create) => {
+      return (which === 'kepler-16' ? import('./ride-kepler').then((m) => m.createTwoSuns) : which === 'wd-1856' ? import('./ride-1856').then((m) => m.createCrossing) : import('./ride-80606').then((m) => m.createRide)).then((create) => {
         ride = rides[which] ??= create(make);
         ride.restart();
         riding = true;

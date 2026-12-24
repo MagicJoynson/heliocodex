@@ -107,7 +107,7 @@ export function createCrossing(o: { sharp: boolean; still: boolean }): Ride {
     const ndc0 = new THREE.Vector2(pView.x / -pView.z / (tan(fov0) * aspect), pView.y / -pView.z / tan(fov0));
     return { half, mid2, fov0, d0, P0, q0, ndc0 };
   };
-  let narrow = false, aspect = 1, at = framing(false, 1.6), time = o.still ? MIDDLE : 0, paused = o.still, ready = false;
+  let narrow = false, aspect = 1, tall_ = 900, at = framing(false, 1.6), time = o.still ? MIDDLE : 0, paused = o.still, ready = false;
 
   /** a wide view draws a ball away from the middle as an oval: squeeze it by the same amount the other way */
   const round = (mesh: THREE.Mesh, p: THREE.Vector3) => {
@@ -207,7 +207,7 @@ export function createCrossing(o: { sharp: boolean; still: boolean }): Ride {
         paused,
         rate: null,
         map: ease((u - 0.85) / 0.15),
-        tag: { text: 'its star', x: (tagAt.x + 1) / 2, y: (1 - tagAt.y) / 2, opacity: 1 - ease(turn * 6) },
+        tags: [{ text: 'its star', x: (tagAt.x + 1) / 2, y: (1 - tagAt.y) / 2 + 34 / tall_, opacity: 1 - ease(turn * 6) }],
       };
     },
     drawMap,
@@ -222,6 +222,7 @@ export function createCrossing(o: { sharp: boolean; still: boolean }): Ride {
     draw(renderer: THREE.WebGPURenderer, width: number, height: number, ms: number) {
       if (look.draw(renderer, ms) && !ready) { ready = true; look.material.needsUpdate = true; }
       const tall = width < 600 && height > width;
+      tall_ = height;
       if (tall !== narrow || width / height !== aspect) {
         narrow = tall;
         aspect = width / height;

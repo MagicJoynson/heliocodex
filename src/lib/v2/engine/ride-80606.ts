@@ -11,7 +11,7 @@ const KM_AU = 149597870.7, D2R = Math.PI / 180, PLANET_KM = 11.57 * 6371, STAR_K
 export const RIDE_RATES = [0.25, 0.5, 5];
 
 /** what the page writes over a ride: a heading, up to three rows of label and figure, and the state of its buttons */
-export type RideState = { when: string; rows: [string, string][]; slowed: string; paused: boolean; rate: number | null; /** how strongly the drawing in the corner shows */ map: number; /** a name written by something in the picture, at fractions of the screen */ tag?: { text: string; x: number; y: number; opacity: number } };
+export type RideState = { when: string; rows: [string, string][]; slowed: string; paused: boolean; rate: number | null; /** how strongly the drawing in the corner shows */ map: number; /** a name written by something in the picture, at fractions of the screen */ tags?: { text: string; x: number; y: number; opacity: number }[] };
 
 /** a ride or flight by a world: a scene of its own, drawn in place of the map while it runs */
 export interface Ride {

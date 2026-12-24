@@ -52,7 +52,13 @@ for f in sorted((pathlib.Path(__file__).resolve().parent.parent / 'src/data/syst
     a, d = math.radians(s['raDeg']), math.radians(s['decDeg'])
     x, y, z = math.cos(d) * math.cos(a), math.cos(d) * math.sin(a), math.sin(d)
     at = (x, -y * math.sin(EPS) + z * math.cos(EPS), -(y * math.cos(EPS) + z * math.sin(EPS)))
-    row = next(r for r in out if r[0] == s.get('glint', s.get('catalogueName', s['name'])))
+    named = s.get('glint', s.get('catalogueName', s['name']))
+    row = next((r for r in out if r[0] == named), None)
+    if row is None:
+        # the catalogue gives this star no distance (Kepler-16): its file cites one, so it gets its marker
+        row = [named, 0, 0, 0, len(s['planets']), 1]
+        out.append(row)
+        left -= 1
     row[1:4] = [round(v * s['distancePc'], 6) for v in at]
 out.sort(key=lambda s: s[1] ** 2 + s[2] ** 2 + s[3] ** 2)
 path = pathlib.Path(__file__).resolve().parent.parent / 'public/data/deep/planet-systems.json'
