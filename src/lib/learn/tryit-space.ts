@@ -387,8 +387,9 @@ export function ship({ host, slider, value, presets, press, told }: Parts): Cont
   // the number on one line and its unit under it, so that both ends fit on a phone
   const calendar = ([n, unit]: SVGTextElement[], whole: number, done: number) => {
     const v = whole * done;
-    n.textContent = whole < 2 ? String(Math.round(v * 12)) : whole < 10 ? v.toFixed(1) : v < 100 ? String(Math.round(v)) : about(v);
-    unit.textContent = `${whole < 2 ? 'month' : 'year'}${n.textContent === '1' ? '' : 's'}`;
+    const days = whole < 1 / 6;
+    n.textContent = days ? String(Math.round(v * 365.25)) : whole < 2 ? String(Math.round(v * 12)) : whole < 10 ? v.toFixed(1) : v < 100 ? String(Math.round(v)) : about(v);
+    unit.textContent = `${days ? 'day' : whole < 2 ? 'month' : 'year'}${n.textContent === '1' ? '' : 's'}`;
   };
   const FLIGHT = 6, REST = 3;
   const put = (done: number) => {
@@ -408,7 +409,10 @@ export function ship({ host, slider, value, presets, press, told }: Parts): Cont
     began = performance.now() / 1000;
     put(still() ? 1 : 0);
     const far = (y: number) => (y < 100 ? String(y) : about(y).replace('about ', ''));
-    shrunk.textContent = `Aboard, the way there measures ${about(ly / trip.slow)} light years, not ${far(ly)}.`;
+    const less = 100 * (1 - 1 / trip.slow), short = ly / trip.slow;
+    // at low speeds the two lengths round to the same figure, and near light speed the short one would round to nothing
+    shrunk.textContent = less < 5 ? `Aboard, the way there measures only ${less.toFixed(1)}% shorter.`
+      : `Aboard, the way there measures ${short < 0.1 ? Number(short.toPrecision(1)) : about(short)} light years, not ${far(ly)}.`;
     const age = (y: number) => Math.round(30 + y);
     const both = 'You and your twin are both 30 at launch. When you arrive,';
     twin.textContent = trip.aboard >= 70 ? `No one would live to arrive: it takes ${about(trip.aboard)} years even aboard.`
