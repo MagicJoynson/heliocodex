@@ -1,6 +1,6 @@
 // Two more controls: a galaxy sliding behind a lens, and the Moon moved nearer or further to change the tides.
 import { type Parts, type Control, whileSeen } from './tryit-more';
-import { lensed, lensLight, tidePull, SUN_TIDE, MOON_KM, LENS_SOURCE, IN_SUNS, farText, likeOnEarth, NEPTUNES_TO_STAR, edgeKm, stretchAt, breaksAt, EARTH_KM, PER_KM, dwarfKm, dwarfG, teaspoonTonnes, SATURN_KM, ROCHE_ICE, saturnLap } from './tryit';
+import { lensed, lensLight, tidePull, SUN_TIDE, MOON_KM, LENS_SOURCE, IN_SUNS, farText, likeOnEarth, NEPTUNES_TO_STAR, edgeKm, stretchAt, breaksAt, EARTH_KM, PER_KM, dwarfKm, dwarfG, teaspoonTonnes, SATURN_KM, ROCHE_ICE, saturnLap, shipTrip } from './tryit';
 import { show } from './calc';
 
 const find = <T extends Element>(host: Element, what: string) => host.querySelector<T>(what)!;
@@ -373,4 +373,40 @@ export function rings({ host, slider, value, presets, press, told }: Parts): Con
   // each button starts from a whole moon, so the break-up is seen every time
   for (const b of presets) b.addEventListener('click', () => { torn = false; again = false; slider.value = b.dataset.v!; draw(); });
   return { draw, back: () => { torn = false; again = false; since = 0; theta = 0; } };
+}
+
+export function ship({ host, slider, value, presets, press, told }: Parts): Control {
+  const mirrors = find<SVGPathElement>(host, '[data-mirrors]'), path = find<SVGPathElement>(host, '[data-path]');
+  const still1 = find<SVGCircleElement>(host, '[data-rest]'), moving = find<SVGCircleElement>(host, '[data-moving]'), carried = find<SVGGElement>(host, '[data-carried]');
+  const home = find<HTMLElement>(host, '[data-home]'), aboard = find<HTMLElement>(host, '[data-aboard]');
+  let top = 30, H = 140, across = 0, slow = 1;
+  const X0 = 112, WIDE = 232, REST = 44;
+  // a flash that goes down and up again: 0 is the bottom mirror
+  const at = (ticks: number) => { const u = ticks % 2; return top + H - H * (u < 1 ? u : 2 - u); };
+  const put = (t: number) => {
+    still1.setAttribute('cy', String(at(t)));
+    const mine = t / slow, x = X0 + across * (mine % 1);
+    moving.setAttribute('cx', String(x)); moving.setAttribute('cy', String(at(mine)));
+    carried.setAttribute('transform', `translate(${x} 0)`);
+    path.setAttribute('d', Math.floor(mine) % 2 ? `M${X0} ${top}l${across} ${H}` : `M${X0} ${top + H}l${across} ${-H}`);
+  };
+  whileSeen(find(host, '.ti-ship'), 0, (t) => put(still() ? 0.6 * slow : t / 1.2));
+  const draw = () => {
+    const beta = Math.tanh(Number(slider.value)), trip = shipTrip(beta);
+    slow = trip.slow;
+    // both clocks shrink together when the slanting path would not fit
+    H = Math.min(140, WIDE / (beta * slow)); across = H * beta * slow; top = 100 - H / 2;
+    carried.querySelector('path')!.setAttribute('d', `M-11 ${top - 2}h22M-11 ${top + H + 2}h22`);
+    mirrors.setAttribute('d', `M${REST - 11} ${top - 2}h22M${REST - 11} ${top + H + 2}h22`);
+    put(still() ? 0.6 * slow : 0);
+    const share = beta > 0.999 ? (beta * 100).toFixed(2) : beta > 0.985 ? (beta * 100).toFixed(1) : String(Math.round(beta * 100));
+    const years = (y: number) => (y < 1 ? `${Math.round(y * 12)} months` : `${y < 10 ? y.toFixed(1) : Math.round(y)} years`);
+    value.textContent = `${share}% of light speed`;
+    home.textContent = years(trip.home); aboard.textContent = years(trip.aboard);
+    const times = slow < 1.1 ? slow.toFixed(3) : slow < 10 ? slow.toFixed(1) : String(Math.round(slow));
+    told(`For every tick of the clock aboard, the clock at home ticks ${times} times. ${slow < 1.05 ? 'At this speed the two hardly differ.' : slow < 3 ? 'The flash aboard has further to go, and light cannot hurry.' : 'You would arrive much younger than the calendar at home says.'}`);
+    press((b) => Math.abs(Number(b.dataset.v) - Number(slider.value)) < 0.005);
+  };
+  for (const b of presets) b.addEventListener('click', () => { slider.value = b.dataset.v!; draw(); });
+  return { draw };
 }

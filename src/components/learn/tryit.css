@@ -1308,3 +1308,12 @@ html[data-motion="reduce"] [data-try][data-try] .ti-blast, html[data-motion="red
   display: inline;
   color: inherit;
 }
+
+[data-try][data-try] .ti-ship svg { display: block; width: 100%; max-width: 30rem; height: auto; background: #050509; }
+[data-try][data-try] .ti-mirror { fill: none; stroke: #ece7dc; stroke-width: 3px; }
+[data-try][data-try] .ti-flightpath { fill: none; stroke: #ffd9a0; stroke-width: 1.2px; stroke-dasharray: 4 4; }
+[data-try][data-try] .ti-flashdot { fill: #fff3d8; }
+[data-try][data-try] .ti-ship text { fill: var(--ink-soft); font: 400 13px var(--r-mono); text-anchor: middle; }
+[data-try][data-try] .ti-ship { container-type: inline-size; }
+@container (max-width: 370px) { [data-try][data-try] .ti-ship text { font-size: 16.5px; } }
+@container (min-width: 480px) { [data-try][data-try] .ti-ship text { font-size: 10px; } }
