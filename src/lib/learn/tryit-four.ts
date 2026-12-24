@@ -67,20 +67,26 @@ export function pulsar({ host, slider, value, presets, press, told }: Parts): Co
   }, true);
   const CX = 150, CY = 122, L = 190, DRAWN = 1.4; // the drawing turns at most once in 1.4 seconds
   const BASE = 306, HIGH = 40, SPAN = 4 * DRAWN;
+  // The beams lean away from square to the spin, so only one of the two ever sweeps over the Earth: the other passes above it.
+  const LEAN = (14 * Math.PI) / 180, C = Math.cos(LEAN), S = Math.sin(LEAN);
+  const aim = (a: number, i: number) => {
+    const way = i ? -1 : 1, near = C * Math.sin(a);
+    return { x: way * (C * C * Math.cos(a) + S * S), y: way * (C * S * (1 - Math.cos(a)) + 0.22 * near), near: way * near };
+  };
   const put = (now: number) => {
     const turn = still() ? 0 : (now / DRAWN) % 1, a = turn * 2 * Math.PI;
     beams.forEach((b, i) => {
-      const at = a + i * Math.PI, x = Math.cos(at) * L, y = Math.sin(at) * L * 0.22, w = 7 + 13 * Math.abs(Math.cos(at));
+      const to = aim(a, i), x = to.x * L, y = to.y * L, w = 7 + 13 * Math.abs(to.x);
       b.setAttribute('d', `M${CX} ${CY}L${CX + x} ${CY + y - w}L${CX + x} ${CY + y + w}Z`);
-      b.style.opacity = String(lit() ? 0.6 + 0.4 * Math.sin(at) : 0);
+      b.style.opacity = String(lit() ? 0.6 + 0.4 * to.near : 0);
     });
-    fade.setAttribute('r', String(Math.hypot(Math.cos(a) * L, Math.sin(a) * L * 0.22)));
+    fade.setAttribute('r', String(Math.max(1, Math.hypot(aim(a, 0).x, aim(a, 0).y) * L)));
     flash.style.opacity = String(lit() ? Math.max(0, Math.cos(a)) ** 40 : 0);
     // patches on the surface show the turning, quicker as the core shrinks but never more than about once a second
     const slow = still() ? 0.6 : (now / (8 - 6.6 * t)) * 2 * Math.PI, r = Number(core.getAttribute('r'));
     clip.setAttribute('r', String(r));
     grains.forEach((g, i) => {
-      const { up, round, size } = at3[i], lon = round + slow, front = Math.cos(up) * Math.cos(lon);
+      const { up, round, size } = at3[i], lon = round - slow, front = Math.cos(up) * Math.cos(lon);
       g.style.display = front > 0 ? '' : 'none';
       g.setAttribute('cx', String(CX + r * Math.cos(up) * Math.sin(lon))); g.setAttribute('cy', String(CY + r * Math.sin(up)));
       g.setAttribute('rx', String(r * size * Math.max(0.3, Math.cos(lon)))); g.setAttribute('ry', String(r * size * 0.75));
@@ -89,8 +95,8 @@ export function pulsar({ host, slider, value, presets, press, told }: Parts): Co
     });
     // a neutron star is smooth but for the two bright places its beams leave from
     poles.forEach((p, i) => {
-      const at = a + i * Math.PI, near = Math.sin(at);
-      p.setAttribute('cx', String(CX + r * 0.8 * Math.cos(at))); p.setAttribute('cy', String(CY + r * 0.8 * 0.22 * near));
+      const { x, y, near } = aim(a, i);
+      p.setAttribute('cx', String(CX + r * 0.8 * x)); p.setAttribute('cy', String(CY + r * 0.8 * y));
       p.setAttribute('rx', String(r * 0.55 * (0.45 + 0.55 * Math.abs(near)))); p.setAttribute('ry', String(r * 0.55));
       p.style.opacity = String(lit() ? clamp01(0.55 + 0.6 * near) : 0);
     });
@@ -198,15 +204,18 @@ export function life({ host, slider, value, presets, press, told }: Parts): Cont
 export function parallax({ host, slider, value, presets, press, told }: Parts): Control {
   const earth = find<SVGCircleElement>(host, '[data-earth-dot]'), sight = find<SVGPathElement>(host, '[data-sight]');
   const near = find<SVGGElement>(host, '[data-near]'), seen = find<SVGCircleElement>(host, '[data-on-sky]');
-  const name = find<SVGTextElement>(host, '[data-star-name]');
+  const name = find<SVGTextElement>(host, '[data-star-name]'), here = find<SVGTextElement>(host, '[data-earth-name]');
   const real = find<HTMLElement>(host, '[data-coin]'), far = find<HTMLElement>(host, '[data-far]');
   const PROXIMA = 0.768, HALF = 62; // half the shift is drawn this wide for Proxima
   let star = presets[0];
   const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const draw = () => {
-    const month = Number(slider.value), a = (month / 12) * 2 * Math.PI, p = Number(star.dataset.p);
-    const ex = 180 + 58 * Math.cos(a), ey = 262 + 22 * Math.sin(a);
+    const month = Number(slider.value), p = Number(star.dataset.p);
+    // each star is furthest left, with north up, in its own month; seen from the north the Earth goes round anticlockwise
+    const a = ((month - Number(star.dataset.left)) / 12) * 2 * Math.PI;
+    const ex = 180 + 58 * Math.cos(a), ey = 262 - 22 * Math.sin(a);
     earth.setAttribute('cx', String(ex)); earth.setAttribute('cy', String(ey));
+    here.setAttribute('x', String(ex + (ex < 180 ? -10 : 10))); here.setAttribute('y', String(ey + 4)); here.style.textAnchor = ex < 180 ? 'end' : 'start';
     // the star stands still; the further it is, the higher it is drawn and the less its place on the sky moves
     const sy = 190 - 34 * (PROXIMA / p - 1) * 0.9;
     near.setAttribute('transform', `translate(180 ${sy.toFixed(1)})`);
@@ -282,7 +291,7 @@ export function chirp({ host, slider, value, presets, press, told }: Parts): Con
     value.textContent = gone ? 'Merged' : `${left >= 0.01 ? left.toFixed(2) : left.toFixed(3)} seconds before`;
     told(gone ? '36 and 29 make 65, but 62 are left. The other 3 Suns’ worth left as gravitational waves.'
       : u < 0.05 ? 'Two black holes, of 36 and 29 Suns, about as far apart as London and Berlin.'
-      : u < 0.75 ? 'The waves carry energy away, so the two draw closer, and closer means faster.'
+      : u < 0.89 ? 'The waves carry energy away, so the two draw closer, and closer means faster.'
       : 'The last turns: they swing round each other at over half the speed of light, and the note shoots up.');
     press((b) => Math.abs(Number(b.dataset.v) - u) < 0.005);
     rest();
