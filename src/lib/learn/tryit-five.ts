@@ -18,6 +18,8 @@ function fit(canvas: HTMLCanvasElement) {
 }
 const dot = (g: CanvasRenderingContext2D, x: number, y: number, r: number) => { g.beginPath(); g.arc(x, y, r, 0, 2 * Math.PI); g.fill(); };
 const whenSeen = (el: Element, then: () => void) => new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); then(); } }).observe(el);
+/** The drawings' own lettering, the same as in the site's other controls. */
+const lettering = (el: Element) => `13px ${getComputedStyle(el).getPropertyValue('--mono') || 'monospace'}`;
 const words = (n: number) => Number(n.toPrecision(2)).toLocaleString('en-GB');
 const big = (n: number) => (n >= 1e12 ? `${words(n / 1e12)} trillion` : n >= 1e9 ? `${words(n / 1e9)} billion` : n >= 1e6 ? `${words(n / 1e6)} million` : words(n));
 
@@ -78,14 +80,14 @@ export function sky({ host, slider, value, presets, press, told }: Parts): Contr
     const pole = { alt: Math.abs(lat), az: lat >= 0 ? 0 : 180 };
     const [px, py] = at(pole);
     g.strokeStyle = '#ffb347'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(px - 7, py); g.lineTo(px + 7, py); g.moveTo(px, py - 7); g.lineTo(px, py + 7); g.stroke();
-    g.font = '13px sans-serif'; g.textBaseline = 'middle'; g.textAlign = 'left';
+    g.font = lettering(canvas); g.textBaseline = 'middle'; g.textAlign = 'left';
     // a few that many people know, named while they are up
     const taken: [number, number][] = [];
     for (const [name, ra, dec] of KNOWN) {
       const p = starStands(dec, hours * 15.041 - ra, lat);
       if (p.alt < 4) continue;
       const [x, y] = at(p), w = g.measureText(name).width, tx = x + w + 8 > W ? x - w - 7 : x + 7;
-      if (taken.some(([a, b]) => Math.abs(a - tx) < 80 && Math.abs(b - y) < 15)) continue;
+      if (taken.some(([a, b]) => Math.abs(a - tx) < 115 && Math.abs(b - y) < 15)) continue;
       taken.push([tx, y]);
       g.fillStyle = '#fff'; dot(g, x, y, 2.6);
       g.strokeStyle = '#05070f'; g.lineWidth = 3; g.strokeText(name, tx, y); g.fillStyle = '#ece7dc'; g.fillText(name, tx, y);
@@ -120,7 +122,7 @@ export function sky({ host, slider, value, presets, press, told }: Parts): Contr
     lat = Number(slider.value);
     const share = (k: string) => (stars.length ? `${Math.round((100 * stars.filter((s) => starKind(s.dec, lat) === k).length) / stars.length)}%` : '');
     always.textContent = share('always'); never.textContent = share('never');
-    value.textContent = lat === 0 ? '0°, on the equator' : `${Math.abs(Math.round(lat))}° ${lat > 0 ? 'north' : 'south'}`;
+    value.textContent = lat === 0 ? '0°, on the equator' : `${Math.abs(lat)}° ${lat > 0 ? 'north' : 'south'}`;
     told(Math.abs(lat) > 88 ? 'At a pole nothing rises or sets. Every star you can see circles level with the horizon.'
       : Math.abs(lat) < 2 ? 'On the equator the pole lies on the horizon. Every star rises and sets, and in time you see them all.'
       : 'Stars near the pole (amber) circle without setting. The rest rise in the east and set in the west.');
@@ -189,7 +191,7 @@ export function balance({ host, slider, value, presets, press, told }: Parts): C
       const len = 4 + 9 * Math.min(1, a / (far * 8)), ux = ax / a, uy = -ay / a, ex = px + (ux * len) / 2, ey = py + (uy * len) / 2;
       g.beginPath(); g.moveTo(px - (ux * len) / 2, py - (uy * len) / 2); g.lineTo(ex, ey); g.stroke(); dot(g, ex, ey, 1.6);
     }
-    g.font = '13px sans-serif'; g.textBaseline = 'middle';
+    g.font = lettering(canvas); g.textBaseline = 'middle';
     if (spot !== '4') {
       const ex = X(spot === '2' ? -(x0 - 1 + MU) * AU_KM : (1 - MU - x0) * AU_KM), ey = Y(0);
       const ball = g.createRadialGradient(ex - 3, ey - 3, 1, ex, ey, 10);
@@ -198,9 +200,9 @@ export function balance({ host, slider, value, presets, press, told }: Parts): C
       g.fillStyle = '#ece7dc'; g.textAlign = 'center'; g.fillText('Earth', ex, ey + 22);
       g.textAlign = 'left'; g.fillStyle = '#ffc46b'; g.fillText('← to the Sun', 8, H / 2 - 24);
     } else {
-      // the Sun lies down and to the left, the Earth below
+      // the Sun lies down and to the left, the Earth down and to the right
       g.fillStyle = '#ffc46b'; g.textAlign = 'left'; g.fillText('↙ to the Sun', 8, H - 40);
-      g.fillStyle = '#9cc4ff'; g.textAlign = 'right'; g.fillText('to the Earth ↓', W - 8, H - 40);
+      g.fillStyle = '#9cc4ff'; g.textAlign = 'right'; g.fillText('to the Earth ↘', W - 8, H - 40);
     }
     g.strokeStyle = '#ffb347'; g.lineWidth = 1.5; g.beginPath(); g.arc(X(0), Y(0), 8, 0, 2 * Math.PI); g.stroke();
     const p = path();
@@ -313,12 +315,14 @@ export function impact({ host, slider, value, presets, press, told }: Parts): Co
   const force = find<HTMLElement>(host, '[data-force]'), often = find<HTMLElement>(host, '[data-often]');
   let exact: number | null = null;
   const metres = () => exact ?? Number((10 ** Number(slider.value)).toPrecision(2));
+  /** The crater in km: the measured one for a real event, otherwise the lesson's rough figure. */
+  const hole = () => (exact === 40 ? 1.2 : exact === 10_000 ? 180 : craterKm(metres()));
   const paint = () => {
     const { g, W, H } = fit(canvas);
     if (!W) return;
-    const D = metres(), km = craterKm(D), cx = W / 2, cy = (H - 46) / 2;
+    const D = metres(), km = hole(), cx = W / 2, cy = (H - 46) / 2;
     // how many km the picture is across: it steps out as the hole grows, so sizes can be told apart
-    const span = km ? [6, 20, 80, 300, 1200].find((w) => km <= w * 0.45) ?? 1200 : 300;
+    const span = km ? [6, 20, 80, 300, 1200].find((w) => km <= w * 0.45) ?? 1200 : 120;
     const k = W / span;
     g.fillStyle = '#1b1612'; g.fillRect(0, 0, W, H);
     for (let i = 0; i < 500; i++) { g.fillStyle = `rgba(160,130,100,${0.05 + 0.12 * rnd(i)})`; dot(g, rnd(i + 40) * W, rnd(i + 80) * H, 1 + 2 * rnd(i + 90)); }
@@ -335,23 +339,24 @@ export function impact({ host, slider, value, presets, press, told }: Parts): Co
       // wide craters have a ring or a peak inside
       if (km > 20) { g.lineWidth = 2; g.strokeStyle = 'rgba(222,198,166,.45)'; g.beginPath(); g.arc(cx, cy, R * 0.45, 0, 2 * Math.PI); g.stroke(); }
     } else {
-      const R = Math.min(H * 0.4, D * k * 1.6);
+      // the reach of the blast, by the forest flattened in 1908: about 50 km across for a rock of some 50 m
+      const R = Math.min(H * 0.4, D * k * 0.5);
       const flash = g.createRadialGradient(cx, cy, 0, cx, cy, R);
       flash.addColorStop(0, 'rgba(255,240,214,.95)'); flash.addColorStop(0.2, 'rgba(255,176,90,.65)'); flash.addColorStop(1, 'rgba(255,140,60,0)');
       g.fillStyle = flash; dot(g, cx, cy, R);
     }
     // something of a known size, to the same scale
-    const [what, long] = ([['Great Britain, end to end: about 970 km', 970], ['London, about 50 km across', 50], ['The Golden Gate Bridge, 2.7 km', 2.7]] as const).find(([, l]) => l <= span * 0.85)!;
+    const [what, long] = ([['Great Britain end to end, 970 km', 970], ['London, about 50 km across', 50], ['The Golden Gate Bridge, 2.7 km', 2.7]] as const).find(([, l]) => l <= span * 0.85)!;
     const w = long * k;
     g.fillStyle = 'rgba(12,10,9,.85)'; g.fillRect(0, H - 46, W, 46);
     g.strokeStyle = '#ffb347'; g.lineWidth = 3; g.beginPath(); g.moveTo(cx - w / 2, H - 32); g.lineTo(cx + w / 2, H - 32); g.moveTo(cx - w / 2, H - 38); g.lineTo(cx - w / 2, H - 26); g.moveTo(cx + w / 2, H - 38); g.lineTo(cx + w / 2, H - 26); g.stroke();
-    g.fillStyle = '#ece7dc'; g.font = '13px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'bottom'; g.fillText(what, cx, H - 6);
+    g.fillStyle = '#ece7dc'; g.font = lettering(canvas); g.textAlign = 'center'; g.textBaseline = 'bottom'; g.fillText(what, cx, H - 6);
     g.textAlign = 'left'; g.textBaseline = 'top'; g.fillText(`This view is ${span.toLocaleString('en-GB')} km across`, 8, 8);
   };
   addEventListener('resize', paint);
   whenSeen(canvas, paint);
   const draw = () => {
-    const D = metres(), km = craterKm(D), mt = impactMt(D);
+    const D = metres(), km = hole(), mt = impactMt(D);
     const published = exact === 20 ? 'about 440 thousand tonnes of TNT' : exact === 40 ? 'at least 2.5 million tonnes of TNT' : exact === 10000 ? 'about 100 trillion tonnes of TNT' : '';
     made.textContent = km ? `a crater about ${words(km)} km wide` : 'a burst in the air, no crater';
     force.textContent = published || (mt < 1 ? `${words(mt * 1000)} thousand tonnes of TNT` : `${big(mt * 1e6)} tonnes of TNT`);
@@ -360,7 +365,8 @@ export function impact({ host, slider, value, presets, press, told }: Parts): Co
     told(exact === 20 ? 'Chelyabinsk, 2013: about 20 m across. It burst high up with the force of about 440,000 tonnes of TNT and broke windows far around.'
       : exact === 40 ? 'Meteor Crater, Arizona, about 50,000 years ago: a rock of 30 to 50 m dug a hole 1.2 km wide.'
       : exact === 10000 ? 'Chicxulub, Mexico, 66 million years ago: about 10 km across, a crater about 180 km wide, and the end of the big dinosaurs.'
-      : km ? 'It arrives so fast that it blasts out a hole many times its own width.' : 'The air stops a rock this small. It breaks up and bursts before it lands.');
+      : km ? 'It arrives so fast that it blasts out a hole many times its own width.' : D < 30 ? 'The air stops a rock this small. It breaks up and bursts before it lands.'
+      : 'A stony rock this size usually bursts in the air. In 1908 one flattened more than 2,000 square km of Siberian forest.');
     press((b) => Number(b.dataset.v) === exact);
     paint();
   };

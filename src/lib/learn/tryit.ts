@@ -355,11 +355,14 @@ export const MOON_STARTS = [0, 0, 90] as const;
  * second. Real rocks and speeds differ, several times over.
  */
 export const impactMt = (metres: number): number => (0.5 * 3000 * (Math.PI / 6) * metres ** 3 * 20_000 ** 2) / 4.184e15;
-/** How often one this size arrives, in years: the lesson's three figures with a smooth line between. */
-export function impactEveryYears(metres: number): number {
-  const k: [number, number][] = [[10, 10], [40, 1000], [10_000, 1e8]];
-  const i = metres <= k[1][0] ? 0 : 1, [a, b] = [k[i], k[i + 1]];
-  return a[1] * (metres / a[0]) ** (Math.log(b[1] / a[1]) / Math.log(b[0] / a[0]));
+/** A smooth line through a table whose two columns both run over many powers of ten, carried on past its ends. */
+function between(table: readonly (readonly [number, number])[], x: number): number {
+  let i = 0;
+  while (i < table.length - 2 && x > table[i + 1][0]) i++;
+  const [a, b] = [table[i], table[i + 1]];
+  return a[1] * (x / a[0]) ** (Math.log(b[1] / a[1]) / Math.log(b[0] / a[0]));
 }
-/** The crater, in km: 0 for a rock that bursts in the air. Between Barringer's 1.2 km and Chicxulub's 180 km. */
-export const craterKm = (metres: number): number => (metres < 30 ? 0 : 1.2 * (metres / 40) ** (Math.log(150) / Math.log(250)));
+/** How often one this size arrives, in years: the lesson's table (NASA), with a smooth line between its rows. */
+export const impactEveryYears = (metres: number): number => between([[10, 10], [40, 1000], [50, 1000], [140, 20_000], [1000, 700_000], [10_000, 1e8]], metres);
+/** The crater, in km, from the lesson's table: 0 below about 80 metres, where a stony rock bursts in the air. */
+export const craterKm = (metres: number): number => (metres < 80 ? 0 : between([[140, 1.5], [1000, 10], [10_000, 100]], metres));

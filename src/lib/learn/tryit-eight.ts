@@ -43,8 +43,8 @@ export function halo({ host, slider, value, told }: Parts): Control {
   const canvas = find<HTMLCanvasElement>(host, '[data-galaxy]'), curve = find<SVGPathElement>(host, '[data-model]'), gaps = find<SVGPathElement>(host, '[data-gaps]');
   const miss = find<HTMLElement>(host, '[data-miss]'), share = find<HTMLElement>(host, '[data-share]');
   const stars = Array.from({ length: 4600 }, (_, i) => {
-    // a disc that thins outwards, most of it crowded loosely along two arms; the first 3,600 are faint
-    const r = 0.4 + 24 * rnd(i) ** 1.7, arm = i % 4 ? (i % 2) * Math.PI + Math.log(r + 1) * 2.4 + (rnd(i + 2000) - 0.5) * 0.8 : rnd(i + 1000) * 2 * Math.PI;
+    // a disc that thins outwards, most of it crowded loosely along two arms whose outer ends trail behind the turning; the first 3,600 are faint
+    const r = 0.4 + 24 * rnd(i) ** 1.7, arm = i % 4 ? (i % 2) * Math.PI - Math.log(r + 1) * 2.4 + (rnd(i + 2000) - 0.5) * 0.8 : rnd(i + 1000) * 2 * Math.PI;
     const faint = i < 3600;
     return { r, a: arm, size: faint ? 0.35 + 0.5 * rnd(i + 3000) : 0.6 + 1.2 * rnd(i + 3000) ** 4, light: faint ? 0.2 + 0.35 * rnd(i + 4000) : 0.45 + 0.55 * rnd(i + 4000), warm: r < 5 };
   });
@@ -86,7 +86,7 @@ export function halo({ host, slider, value, told }: Parts): Control {
     const part = unseenSuns(25, unseen) / (unseenSuns(25, unseen) + seenSuns(25));
     const near = Math.abs(off) <= 6;
     miss.textContent = near ? 'fits the measurements' : `is ${Math.round(Math.abs(off))} km/s too ${off < 0 ? 'slow' : 'fast'}`;
-    share.textContent = `${Math.round(part * 100)}% of it unseen`;
+    share.textContent = `${Math.round(part * 100)}% is unseen`;
     value.textContent = unseen < 0.005 ? 'None' : `${Math.round(unseenSuns(25, unseen) / 1e9)} billion Suns`;
     told(unseen < 0.02 ? 'With stars and gas alone, the outer stars should dawdle. The dots show that they do not.'
       : near ? `It fits. Within 80,000 light years of the centre, about ${Math.round(part * 100)}% of the matter in this model gives no light. Nobody has yet caught any of it.`
@@ -103,7 +103,8 @@ export function arm({ host, slider, value, presets, press, told }: Parts): Contr
   // seen turning along with the pattern, so the arms hold still. Stars go round at 230 km a second; the pattern's
   // own rate, one turn matching the stars 15 kiloparsecs out, is our choice
   const PATTERN = 230 / 15, BUNCH = 0.43, MYR = 1 / 977.8;
-  const shape = (r: number) => Math.log(r) * 2.6;
+  // the outer ends trail behind the turning, as they do in nearly every real spiral
+  const shape = (r: number) => -Math.log(r) * 2.6;
   const seen = (r: number, a0: number, myr: number) => {
     const free = a0 + (230 / r - PATTERN) * myr * MYR;
     return free + BUNCH * Math.sin(2 * (free - shape(r)));
@@ -257,7 +258,7 @@ export function cluster({ host, slider, value, presets, press, told }: Parts): C
     years = exact ?? 10 ** Number(slider.value);
     const m = oldestMass(years);
     top.textContent = m > 24.5 ? 'still all there' : `about ${sig(m)} Suns`;
-    gone.textContent = m > 24.5 ? 'blue' : m > 2.5 ? 'blue-white' : m > 1.4 ? 'white' : m > 1.05 ? 'yellow-white' : m > 0.8 ? 'yellow' : 'orange';
+    gone.textContent = m > 15 ? 'blue' : m > 2.5 ? 'blue-white' : m > 1.4 ? 'white' : m > 1.05 ? 'yellow-white' : m > 0.8 ? 'yellow' : 'orange';
     const digits = exact ? 3 : 2, round = (n: number) => Number(n.toPrecision(digits));
     value.textContent = years >= 1e9 ? `${round(years / 1e9)} billion years` : `${round(years / 1e6)} million years`;
     told(years < 1e7 ? 'A newborn cluster, lit by its heavy blue stars.'
