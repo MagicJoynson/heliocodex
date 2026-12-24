@@ -1221,3 +1221,84 @@ html[data-motion="reduce"] [data-try][data-try] .ti-blast, html[data-motion="red
     font-size: 10px;
   }
 }
+
+[data-try][data-try] .ti-rings svg {
+  background: #050509;
+  width: 100%;
+  max-width: 30rem;
+  height: auto;
+  display: block;
+}
+
+[data-try][data-try] .ti-oldrings {
+  fill: none;
+  stroke: #e3cfa0;
+}
+
+[data-try][data-try] .ti-cast {
+  fill: #05050a;
+  opacity: .72;
+}
+
+[data-try][data-try] .ti-track {
+  fill: none;
+  stroke: #9fb0d0;
+  stroke-width: 1px;
+  opacity: .25;
+}
+
+[data-try][data-try] .ti-craters {
+  fill: #6f7c94;
+  opacity: .5;
+}
+
+[data-try][data-try] .ti-crack {
+  fill: none;
+  stroke: #1d2333;
+  stroke-width: .9px;
+}
+
+[data-try][data-try] .ti-limit {
+  fill: none;
+  stroke: var(--ink-faint);
+  stroke-width: 1px;
+  stroke-dasharray: 3 4;
+}
+
+[data-try][data-try] .ti-limit-name {
+  fill: var(--ink-soft);
+  font: 400 13px var(--r-mono);
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: #050409;
+  stroke-width: .4em;
+  stroke-linejoin: round;
+}
+
+[data-try][data-try] .ti-rings {
+  container-type: inline-size;
+}
+
+@container (width <= 370px) {
+  [data-try][data-try] .ti-limit-name {
+    font-size: 16.5px;
+  }
+}
+
+@container (width >= 480px) {
+  [data-try][data-try] .ti-limit-name {
+    font-size: 10px;
+  }
+}
+
+[data-try][data-try] .ti-ice {
+  fill: none;
+  stroke: #eef3fb;
+  stroke-width: 2.4px;
+  stroke-linecap: round;
+}
+
+[data-try][data-try] .ti-ice-dim {
+  stroke: #a9b8d0;
+  stroke-width: 1.8px;
+}

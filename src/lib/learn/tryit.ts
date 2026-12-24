@@ -228,3 +228,8 @@ export const dwarfG = (suns: number): number => (G_SI * suns * SUN_KG) / (dwarfK
 export const PER_KM = 0.0061;
 /** Tonnes in a 5 ml teaspoon, at the star's average density. */
 export const teaspoonTonnes = (suns: number): number => (suns * SUN_KG * 5e-6) / ((4 / 3) * Math.PI * (dwarfKm(suns) * 500) ** 3) / 1000;
+// A loose moon of ice at Saturn: the limit and the lap, as in the rings lesson.
+export const SATURN_KM = 60268;
+export const ROCHE_ICE = 2.22;
+/** Hours for one lap of Saturn at a distance in Saturn radii from its centre. */
+export const saturnLap = (radii: number): number => (2 * Math.PI * Math.sqrt((radii * SATURN_KM * 1000) ** 3 / 3.7931e16)) / 3600;

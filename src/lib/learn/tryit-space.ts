@@ -1,6 +1,6 @@
 // Two more controls: a galaxy sliding behind a lens, and the Moon moved nearer or further to change the tides.
 import { type Parts, type Control, whileSeen } from './tryit-more';
-import { lensed, lensLight, tidePull, SUN_TIDE, MOON_KM, LENS_SOURCE, IN_SUNS, farText, likeOnEarth, NEPTUNES_TO_STAR, edgeKm, stretchAt, breaksAt, EARTH_KM, PER_KM, dwarfKm, dwarfG, teaspoonTonnes } from './tryit';
+import { lensed, lensLight, tidePull, SUN_TIDE, MOON_KM, LENS_SOURCE, IN_SUNS, farText, likeOnEarth, NEPTUNES_TO_STAR, edgeKm, stretchAt, breaksAt, EARTH_KM, PER_KM, dwarfKm, dwarfG, teaspoonTonnes, SATURN_KM, ROCHE_ICE, saturnLap } from './tryit';
 import { show } from './calc';
 
 const find = <T extends Element>(host: Element, what: string) => host.querySelector<T>(what)!;
@@ -307,4 +307,70 @@ export function expand({ host, slider, value, told }: Parts): Control {
     draw();
   });
   return { draw, back: () => { stop(); n = 0; moved = false; view = at[0]; } };
+}
+
+export function rings({ host, slider, value, presets, press, told }: Parts): Control {
+  const moon = find<SVGGElement>(host, '[data-moon-g]'), shape = find<SVGGElement>(host, '[data-moon-shape]'), crack = find<SVGPathElement>(host, '[data-crack]');
+  const orbit = find<SVGCircleElement>(host, '[data-orbit]'), ice = [...host.querySelectorAll<SVGPathElement>('[data-ice]')];
+  const far = find<HTMLElement>(host, '[data-far]'), tide = find<HTMLElement>(host, '[data-tide]'), who = find<HTMLElement>(host, '[data-who]');
+  const R = 48, CX = 180, CY = 180, LASTS = 4.8;
+  // the same pieces every time: where each sits in the moon (u outwards, v along the orbit) and how far round it drifts
+  const chance = (i: number, k: number) => Math.abs((Math.sin((i + 1) * k) * 43758.5) % 1);
+  const pieces = Array.from({ length: 460 }, (_, i) => {
+    const r = Math.sqrt(chance(i, 12.9)), a = chance(i, 78.2) * 2 * Math.PI;
+    return { u: r * Math.cos(a), v: r * Math.sin(a), turn: chance(i, 39.4), skew: chance(i, 57.3) - 0.5 };
+  });
+  const smooth = (x: number) => { const k = Math.max(0, Math.min(1, x)); return k * k * (3 - 2 * k); };
+  const lap = (radii: number) => 2.6 * radii ** -1.5;
+  let torn = false, again = false, since = 0, theta = 0, last = 0;
+  const show = () => {
+    const d = 3.5 - 2.2 * Number(slider.value);
+    const q = Math.max(0, Math.min(1, ((ROCHE_ICE / d) ** 3 - 0.35) / 0.65)), sx = 1 + 0.6 * q, sy = 1 - 0.22 * q;
+    // the moon gives way to its own rubble
+    const left = torn ? 1 - smooth(since / (LASTS * 0.55)) : 1;
+    orbit.setAttribute('r', String(d * R));
+    orbit.style.display = torn ? 'none' : '';
+    moon.style.display = left > 0.02 ? '' : 'none';
+    moon.setAttribute('transform', `translate(${(CX + d * R * Math.cos(theta)).toFixed(1)} ${(CY - d * R * Math.sin(theta)).toFixed(1)}) rotate(${((-theta * 180) / Math.PI).toFixed(1)})`);
+    shape.setAttribute('transform', `scale(${(sx * left).toFixed(3)} ${(sy * left).toFixed(3)})`);
+    crack.style.display = torn ? '' : 'none';
+    const paths = ['', ''];
+    if (torn) pieces.forEach((p, i) => {
+      // the two ends peel off first; then pieces further in run ahead and those further out fall behind
+      const off = 0.06 + 0.4 * (1 - Math.abs(p.u)), k = smooth((since / LASTS - off) / (1 - off));
+      const inMoon = d * R + p.u * 10 * sx, out = (d + p.u * 0.11 + p.skew * 0.05) * R;
+      const radius = inMoon + (out - inMoon) * k;
+      const lead = -Math.sign(p.u) * p.turn * 2 * Math.PI;
+      const angle = theta + ((p.v * 10 * sy) / (d * R)) * (1 - k) + lead * k + Math.max(0, since - LASTS) * (lap(d + p.u * 0.11) - lap(d));
+      paths[i % 2] += `M${(CX + radius * Math.cos(angle)).toFixed(1)} ${(CY - radius * Math.sin(angle)).toFixed(1)}h.01`;
+    });
+    ice.forEach((p, k) => p.setAttribute('d', paths[k]));
+  };
+  // the moon circles, faster the closer it is
+  whileSeen(find(host, '.ti-rings'), 0, (t) => {
+    const dt = Math.min(0.05, last ? t - last : 0);
+    last = t;
+    if (still()) return;
+    theta += dt * lap(3.5 - 2.2 * Number(slider.value));
+    if (torn) since += dt;
+    show();
+  });
+  const draw = () => {
+    const d = 3.5 - 2.2 * Number(slider.value), pull = (ROCHE_ICE / d) ** 3, inside = d <= ROCHE_ICE + 0.001;
+    if (inside && !torn) { torn = true; again = false; since = still() ? LASTS : 0; }
+    else if (!inside && torn) { torn = false; again = true; }
+    if (still()) theta = 0;
+    value.textContent = `${d.toFixed(2)} Saturn radii`;
+    far.textContent = `${(Math.round((d * SATURN_KM) / 1000) * 1000).toLocaleString('en-GB')} km\n${saturnLap(d).toFixed(0)} hours a lap`;
+    tide.textContent = inside ? `${pull < 1.05 ? 'just enough' : `${pull.toFixed(1)} times what it takes`}\nto tear the moon apart` : `${Math.round(pull * 100)}% of what it takes\nto tear the moon apart`;
+    slider.setAttribute('aria-valuetext', `${value.textContent} from the centre. ${tide.textContent}.`);
+    who.textContent = inside ? 'The pieces are' : 'The moon is';
+    const whole = pull >= 0.8 ? 'Saturn is stretching it into an egg, nearly at the limit.' : pull > 0.55 ? 'Saturn is stretching it into an egg.' : 'Out here its own gravity wins, and it goes round in one piece.';
+    told(inside ? 'Inside the Roche limit. Saturn’s stretching beats the moon’s own gravity, and its pieces spread into a ring.' : again ? `Start again with a whole moon. ${whole}` : `A loose, icy moon. ${whole}`);
+    show();
+    press((b) => Math.abs(Number(b.dataset.v) - Number(slider.value)) < 0.003);
+  };
+  // each button starts from a whole moon, so the break-up is seen every time
+  for (const b of presets) b.addEventListener('click', () => { torn = false; again = false; slider.value = b.dataset.v!; draw(); });
+  return { draw, back: () => { torn = false; again = false; since = 0; theta = 0; } };
 }
