@@ -486,7 +486,7 @@ import { groups } from '../lib/nav';
       // where a line is set in capitals, a planet's letter stays small: a capital B would mean a second star
       const cased = (el: HTMLElement, text: string) => {
         const whole = document.createElement('bdi'); // one box, so that no space is lost where the line lays its parts side by side
-        text.split(/(?<=[\d ])([b-h])(?![A-Za-z\d])/).forEach((part, i) => {
+        text.split(/(?<=[\d \u00a0])([b-h])(?![A-Za-z\d])/).forEach((part, i) => {
           if (i % 2 === 0) return whole.append(part);
           const l = document.createElement('i'); l.style.cssText = 'text-transform:none;font-style:normal'; l.textContent = part; whole.append(l);
         });
