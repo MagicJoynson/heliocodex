@@ -3,6 +3,7 @@
 // Everything shown is measured data from src/data/bodies; the chapters to come are headings only.
 import Reading from '../../layouts/Reading.astro';
 import { outlineWorlds, kindName, CHAPTERS, nameOf, why, AU_KM, PLANET_PAGES } from '../../lib/worlds';
+import { dataNote } from '../../lib/data-note';
 import { body } from '../../data/bodies/index';
 import { fmt } from '../../lib/format';
 import type { Body } from '../../lib/v2/atlas/types';
@@ -112,6 +113,7 @@ const meR = Math.max(1.2, rMe * sk), meCx = parEdge + 50 + meR;
 const moonR = cmp ? cmp * sk : 0, moonCx = meCx + meR + 50 + moonR;
 // the record leads with the whole world; a close view moves into the first chapter
 const go = goFor(b);
+const dataLine = dataNote(b.id);
 const crafts = craftTo(`/worlds/${b.id}`);
 const siblings = b.parent ? outlineWorlds.filter((w) => w.parent === b.parent && w.id !== b.id).sort((m, n) => (o.aKm - (m.orbit as { aKm: number }).aKm) ** 2 - (o.aKm - (n.orbit as { aKm: number }).aKm) ** 2).slice(0, 5) : [];
 const related = lessonsAbout(await allLessons(), b.id, b.name.replace(/^The /, ''), 2, await allFacts());
@@ -142,6 +144,7 @@ const moonR2 = MOON_KM * sk2;
       )}
       <div>
         <Fragment set:html={sheet(cells)} />
+        {dataLine && <p class="wo-data">{dataLine}</p>}
         {(parentHref || related.length > 1) && (
           <p class="rec-go" id="lessons">
             {parentHref && <a href={parentHref}>{nameOf(b.parent).replace(/^the /, 'The ')}</a>}
@@ -310,6 +313,7 @@ const moonR2 = MOON_KM * sk2;
   .draw-pair figure { margin: 0; }
   .wo-later .prose p { color: var(--ink-faint); }
   @media (max-width: 760px) { .draw-pair { grid-template-columns: minmax(0, 1fr); } }
+  .wo-data { font: 300 .9375rem/1.5 var(--r-serif); color: var(--ink-faint); margin: .75rem 0 0; }
   .wo-head { margin-bottom: clamp(28px, 4vw, 48px); }
   .wo-head h1 { font: 300 clamp(2.6rem, 6vw, 4.6rem)/1 var(--r-serif); margin: .6rem 0 1rem; }
   .wo-badge { display: flex; gap: .8rem; align-items: center; font: 300 1rem/1.4 var(--r-serif); color: var(--ink-soft); margin: 0; }
