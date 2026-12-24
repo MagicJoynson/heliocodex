@@ -8,7 +8,8 @@
    "size",
    "mass",
    "density"
-  ]
+  ],
+  "periodFrom": "sheet-explained"
  },
  "apophis": {
   "on": "24 December 2026",
@@ -180,7 +181,8 @@
    "size",
    "mass",
    "density"
-  ]
+  ],
+  "periodFrom": "sheet-explained"
  },
  "eris": {
   "on": "24 December 2026",
@@ -210,7 +212,8 @@
    "size",
    "mass",
    "density"
-  ]
+  ],
+  "periodFrom": "sheet-explained"
  },
  "ganymede": {
   "on": "24 December 2026",
@@ -221,7 +224,8 @@
    "size",
    "mass",
    "density"
-  ]
+  ],
+  "periodFrom": "sheet-explained"
  },
  "gaspra": {
   "on": "24 December 2026",
@@ -299,7 +303,8 @@
    "size",
    "mass",
    "density"
-  ]
+  ],
+  "periodFrom": "sheet"
  },
  "hydra": {
   "on": "24 December 2026",
@@ -366,7 +371,8 @@
    "size",
    "mass",
    "density"
-  ]
+  ],
+  "periodFrom": "sheet-explained"
  },
  "itokawa": {
   "on": "24 December 2026",
@@ -387,7 +393,8 @@
    "size",
    "mass",
    "density"
-  ]
+  ],
+  "periodFrom": "sheet-explained"
  },
  "juno": {
   "on": "24 December 2026",
@@ -547,7 +554,8 @@
    "size",
    "mass",
    "density"
-  ]
+  ],
+  "periodFrom": "sheet-explained"
  },
  "phobos": {
   "on": "24 December 2026",
@@ -591,7 +599,8 @@
    "size",
    "mass",
    "density"
-  ]
+  ],
+  "periodFrom": "sheet-explained"
  },
  "proteus": {
   "on": "24 December 2026",
@@ -694,7 +703,8 @@
    "size",
    "mass",
    "density"
-  ]
+  ],
+  "periodFrom": "sheet-explained"
  },
  "titan": {
   "on": "24 December 2026",

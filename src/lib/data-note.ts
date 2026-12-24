@@ -30,9 +30,10 @@ const WORDS: Record<string, string> = { distance: 'distance', period: 'time to g
 
 /** Which of this world's figures were compared with NASA/JPL and matched, and when; '' where none were. */
 export function checkNote(id: string): string {
-  const c = (checks as Record<string, { on: string; what: string[] }>)[id];
+  const c = (checks as Record<string, { on: string; what: string[]; periodFrom?: string }>)[id];
   if (!c) return '';
   const words = c.what.map((w) => WORDS[w]);
   const list = words.length > 1 ? `${words.slice(0, -1).join(', ')} and ${words[words.length - 1]}` : words[0];
-  return `${list.charAt(0).toUpperCase()}${list.slice(1)} matched against NASA/JPL on ${c.on}.`;
+  const sheet = c.periodFrom ? ` Time to go round matched against NASA’s planetary fact sheet on ${c.on}.${c.periodFrom === 'sheet-explained' ? ' JPL’s table of orbits lists a slightly different period, timed from one closest approach to the next.' : ''}` : '';
+  return `${list.charAt(0).toUpperCase()}${list.slice(1)} matched against NASA/JPL on ${c.on}.${sheet}`;
 }
