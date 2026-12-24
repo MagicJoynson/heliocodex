@@ -12,6 +12,7 @@ export interface Scope extends Craft {
 export const SCOPES: Scope[] = [
   {
     id: 'hubble',
+    checked: { what: 'The launch date, mirror width, height and time per orbit', on: '24 December 2026' },
     name: 'Hubble Space Telescope',
     kind: 'Space telescope, NASA',
     launched: '1990-04-24',
@@ -57,6 +58,7 @@ export const SCOPES: Scope[] = [
   },
   {
     id: 'webb',
+    checked: { what: 'The launch date, mirror, distance and wavelengths', on: '24 December 2026' },
     name: 'James Webb Space Telescope',
     kind: 'Space telescope, NASA with ESA and CSA',
     launched: '2021-12-25',
@@ -101,6 +103,7 @@ export const SCOPES: Scope[] = [
   },
   {
     id: 'chandra',
+    checked: { what: 'The launch date, mirrors and orbit', on: '24 December 2026' },
     name: 'Chandra X-ray Observatory',
     kind: 'Space telescope, NASA',
     launched: '1999-07-23',
@@ -143,6 +146,7 @@ export const SCOPES: Scope[] = [
   },
   {
     id: 'gaia',
+    checked: { what: 'The launch date, distance and observing dates', on: '24 December 2026' },
     name: 'Gaia',
     kind: 'Space telescope, ESA',
     launched: '2013-12-19',
@@ -181,6 +185,7 @@ export const SCOPES: Scope[] = [
   },
   {
     id: 'vera-rubin-observatory',
+    checked: { what: 'The first-look date, mirror width and camera', on: '24 December 2026' },
     name: 'Vera C. Rubin Observatory',
     kind: 'Survey telescope on a mountain, NSF and DOE',
     launched: '2025-06-23',
