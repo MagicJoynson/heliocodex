@@ -1355,3 +1355,33 @@ html[data-motion="reduce"] [data-try][data-try] .ti-blast, html[data-motion="red
 [data-try][data-try] .ti-realbox summary::before { content: '+'; }
 [data-try][data-try] .ti-realbox[open] summary::before { content: '−'; }
 [data-try][data-try] .ti-realbox p { margin: 0 0 .6rem; }
+[data-try][data-try] .ti-four { container-type: inline-size; }
+[data-try][data-try] .ti-four svg { display: block; width: 100%; height: auto; }
+[data-try][data-try] .ti-four svg text { fill: var(--ink); font: 400 13px var(--r-mono); }
+[data-try][data-try] .ti-four svg text.ti-mid { text-anchor: middle; }
+@container (max-width: 370px) { [data-try][data-try] .ti-four svg text { font-size: 16.5px; } }
+@container (min-width: 480px) { [data-try][data-try] .ti-four svg text { font-size: 10px; } }
+[data-try][data-try] .ti-space { fill: #050509; }
+[data-try][data-try] .ti-four .ti-bgstars { stroke: #aab2c6; stroke-width: 1.6; stroke-linecap: round; fill: none; opacity: .7; }
+[data-try][data-try] .ti-spot { fill: rgba(5, 5, 9, .45); }
+[data-try][data-try] .ti-stream { fill: none; stroke: #e98d46; stroke-width: 3; stroke-linecap: round; }
+[data-try][data-try] .ti-dish { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linejoin: round; }
+[data-try][data-try] .ti-skystrip { fill: #0e1120; stroke: var(--rule); }
+[data-try][data-try] .ti-sight { fill: none; stroke: #ebe6db; stroke-opacity: .45; stroke-dasharray: 3 4; }
+[data-try][data-try] .ti-yearpath { fill: none; stroke: #8fb0f0; stroke-opacity: .5; }
+[data-try][data-try] .ti-ripple { fill: none; stroke: #8fb0f0; stroke-width: 1.5; }
+[data-try][data-try] .ti-bh { fill: #000; stroke: #ffd9a0; stroke-width: 2; }
+[data-try][data-try] .ti-gwave { fill: none; stroke: var(--accent); stroke-width: 1.4; }
+[data-try][data-try] .ti-nowline { stroke: #ebe6db; stroke-width: 1.5; }
+[data-try][data-try] .ti-starbox { height: 9.5rem; display: grid; place-items: center; background: #050509; overflow: hidden; }
+[data-try][data-try] .ti-starbox i { width: var(--d, 2.2rem); height: var(--d, 2.2rem); border-radius: 50%; background: radial-gradient(circle, #fff 0, var(--c, #ffd9a0) 55%, var(--c, #ffd9a0) 100%); box-shadow: 0 0 1.6rem var(--c, #ffd9a0); }
+[data-try][data-try] .ti-life canvas { display: block; width: 100%; }
+[data-try][data-try] .ti-note4 { font-size: .875rem; color: var(--ink-faint); margin: .5rem 0 0; }
+[data-try][data-try] .ti-four .ti-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin: .6rem 0; }
+[data-try][data-try] .ti-four .ti-duo p { margin: 0; }
+[data-try][data-try] .ti-four .ti-duo b { display: block; font-size: 1.05rem; line-height: 1.35; min-height: 2.85rem; }
+[data-try][data-try] .ti-btns { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; }
+[data-try][data-try] .ti-drop:disabled { opacity: .45; cursor: default; }
+[data-try][data-try] .works-presets.ti-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .3rem; }
+[data-try][data-try] .works-presets.ti-three button { width: 100%; margin: 0; padding-inline: .2rem; letter-spacing: 0; line-height: 1.2; }
+[data-try][data-try] .ti-four .ti-duo b { white-space: normal; }

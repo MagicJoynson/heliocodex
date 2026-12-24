@@ -1,5 +1,5 @@
 import { surfaceGravity, horizon, show, GM, orbit, lightSeconds, timeText, AU_KM, LY_KM } from './calc';
-import { dip, covered, zone, doppler, moon as moonAt, kepler, nearFar, farHalf, daylight, hoursText, fire, CIRCLE, ESCAPE, sameSize, colourIndex, lensed, lensLight, tidePull, LENS_SOURCE, IN_SUNS, NEPTUNES_TO_STAR, likeOnEarth, edgeKm, stretchAt, breaksAt, dwarfKm, dwarfG, teaspoonTonnes, saturnLap, SATURN_KM, shipTrip, rocket } from './tryit';
+import { dip, covered, zone, doppler, moon as moonAt, kepler, nearFar, farHalf, daylight, hoursText, fire, CIRCLE, ESCAPE, sameSize, colourIndex, lensed, lensLight, tidePull, LENS_SOURCE, IN_SUNS, NEPTUNES_TO_STAR, likeOnEarth, edgeKm, stretchAt, breaksAt, dwarfKm, dwarfG, teaspoonTonnes, saturnLap, SATURN_KM, shipTrip, rocket, coreKm, coreSpin, lifeYears, coinKm, chirpHz, chirpApartKm } from './tryit';
 let bad = 0;
 const near = (name: string, got: number, want: number, tol: number) => { if (Math.abs(got - want) > tol * Math.abs(want)) { bad++; console.log(`FAIL ${name}: got ${got}, want ${want}`); } };
 // the table in "What gravity is", the physics level: Earth 9.82, Moon 1.62, Mars 3.73, Sun 274 (m/s²)
@@ -61,4 +61,7 @@ near('Sirius B width', dwarfKm(1.018), 11260, 0.07); near('lap at the A ring edg
 near('tide at half', tidePull(0.5), 8, 1e-9); near('tide at twice', tidePull(2), 0.125, 1e-9);
 near('ship at 99%', shipTrip(2, 4.25).slow, 7.09, 0.001); near('Andromeda aboard at six nines', shipTrip(6, 2_500_000).aboard, 3536, 0.001);
 near('single stage hydrogen is nine tenths fuel', rocket(9.4, 'h', 1).fuel, 0.9, 0.02); near('as Falcon 9', 1 / rocket(9.4, 'k', 2).cargo, 30, 0.05); near('as Saturn V', 1 / rocket(12.5, 'm', 3).cargo, 58, 0.05); if (rocket(9.4, 'k', 1).cargo !== 0) { bad++; console.log('FAIL kerosene in one piece'); }
+near('core at 20 km', coreSpin(coreKm(1)), 25, 1e-9); near('core at the start', 1 / coreSpin(coreKm(0)), 900, 1e-9);
+near('Sun life', lifeYears(1), 1e10, 1e-9); near('ten Suns', lifeYears(10), 3e7, 1e-9); near('a tenth', lifeYears(0.1), 3e12, 1e-9); near('25 Suns', lifeYears(25), 3e6, 1e-9);
+near('coin for Proxima', coinKm(1.536), 3.15, 0.01); near('chirp starts', chirpHz(0.2), 35, 1e-9); near('chirp ends', chirpHz(0.0005), 250, 1e-9); near('apart at 35', chirpApartKm(35), 893, 0.01);
 console.log(bad ? `${bad} failed` : 'calc: all pass'); process.exit(bad ? 1 : 0);

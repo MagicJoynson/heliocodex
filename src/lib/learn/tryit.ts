@@ -261,3 +261,29 @@ export const rocket = (speed: number, burn: Burn, stages: number): Rocket => {
   const each = parts.map((q) => { const share = left * (1 - q.kept); left *= q.kept; return { share, dry: q.dry }; });
   return { reached: speed, cargo: left, fuel: each.reduce((n, q) => n + q.share * (1 - q.dry), 0), each };
 };
+/**
+ * A star's core squeezed, `t` from 0 (3,000 km wide, once in 15 minutes) to 1 (20 km). It keeps its spin, so half as
+ * wide turns four times as fast. Both starting figures are ours, within the lesson's "thousands of kilometres" and
+ * "minutes or hours": a worked example, not a measurement.
+ */
+export const coreKm = (t: number): number => 3000 * (20 / 3000) ** t;
+export const coreSpin = (km: number): number => (3000 / km) ** 2 / 900;
+/** The fastest pulsar known, turns a second (Hessels and others, 2006). */
+export const FASTEST_HZ = 716;
+/** Years a star lives, by its mass in Suns: straight lines, on ten-times scales, between the lesson's four figures. */
+const LIVES = [[0.1, 3e12], [1, 1e10], [10, 3e7], [25, 3e6]];
+export const lifeYears = (m: number): number => {
+  const i = Math.max(1, LIVES.findIndex(([x]) => m <= x));
+  const [[a, ta], [b, tb]] = [LIVES[i - 1], LIVES[i]];
+  return ta * (tb / ta) ** (Math.log(m / a) / Math.log(b / a));
+};
+/** How far off a £1 coin (23.43 mm) must be to look this many seconds of arc wide, km. */
+export const coinKm = (arcsec: number): number => 23.43e-6 / ((arcsec / 3600) * RAD);
+/**
+ * The 2015 merger, two black holes of 36 and 29 Suns: the waves rose from 35 to 250 a second in about 0.2 s. `left` is
+ * seconds to go. The rise follows the law for two bodies spiralling in (rate goes as the time left to the power -3/8).
+ */
+export const CHIRP_SECONDS = 0.2;
+export const chirpHz = (left: number): number => (left > 0 ? Math.min(250, 35 * (CHIRP_SECONDS / left) ** 0.375) : 250);
+/** How far apart the pair are when the waves come `hz` times a second (they circle half as often), km, by Kepler's law. */
+export const chirpApartKm = (hz: number): number => Math.cbrt((1.327e20 * 65) / (Math.PI * hz) ** 2) / 1000;
