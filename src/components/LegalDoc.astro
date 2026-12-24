@@ -9,12 +9,16 @@ const { id } = Astro.props;
 const entry = await getEntry('legal', id);
 if (!entry) throw new Error(`No legal page called ${id}`);
 const { headings } = await render(entry);
+// the licences page is long and people come to it for one credit, so it has a find box, and its tables stack on a phone
+const finds = id === 'licences';
 // Wide tables scroll sideways on a phone, so each one sits in a region that the keyboard can reach.
 let n = 0, h = false;
 const html = (entry.rendered?.html ?? '')
-  .replace(/<table>/g, () => `<div class="table-scroll" role="region" aria-label="Table ${++n}, scrolls sideways" tabindex="0"><table>`)
+  .replace(/<table>/g, () => `<div class="table-scroll" role="region" aria-label="Table ${++n}${finds ? '' : ', scrolls sideways'}" tabindex="0"><table>`)
   .replace(/<\/table>/g, '</table></div>')
   // a two-column table of facts has an empty header row: give each header a name that only a screen reader hears
+  // where a table stacks, each licence keeps its heading beside it
+  .replace(/<td>(?=(?:(?!<td>)[\s\S])*?<\/td>\s*<\/tr>)/g, finds ? '<td data-label="Licence or terms">' : '<td>')
   .replace(/<th><\/th>/g, () => `<th><span class="vh">${(h = !h) ? 'Item' : 'Detail'}</span></th>`);
 // the short version stands beside the full text where there is room, and above it where there is not
 const short = html.match(/<div class="short-version">[\s\S]*?<\/div>/)?.[0] ?? '';
@@ -33,8 +37,17 @@ const others = [
     <p class="lead">{entry.data.lead}</p>
   </header>
 
-  <section class="row legal">
+  <section class:list={['row legal', { finds }]}>
     <div class="hang sticks">
+      {finds && (
+        <form class="credit-find" role="search" data-no-submit hidden>
+          <label for="cfind">Find a credit</label>
+          <input id="cfind" type="search" autocomplete="off" spellcheck="false" placeholder="Pluto, fonts, Hipparcos" aria-describedby="ccount" />
+          <p id="ccount" role="status"></p>
+          <p id="celse" hidden>Each photograph is credited on the <a href="/sources">sources</a> page.</p>
+          <ol id="cfound" aria-label="Credits found" hidden></ol>
+        </form>
+      )}
       <h2>Contents</h2>
       <nav class="legal-toc" aria-label="Contents of this page">
         <ol class="plain-list">
@@ -76,6 +89,55 @@ const others = [
   </script>
 )}
 
+<script>
+  // Find a credit: lists the paragraphs, list items and table rows that hold every word typed, each a link to its place.
+  // Nothing on the page is folded or taken away, and without script the page is the same with the contents list alone.
+  const form = document.querySelector<HTMLFormElement>('.credit-find');
+  if (form) {
+    const MOST = 6;
+    const input = form.querySelector('input')!, count = form.querySelector<HTMLElement>('#ccount')!, list = form.querySelector<HTMLElement>('#cfound')!, elsewhere = form.querySelector<HTMLElement>('#celse')!;
+    const plain = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[‘’]/g, "'").toLowerCase();
+    type Place = { el: HTMLElement; part: string; words: string; find: string };
+    const places: Place[] = [];
+    let part = '';
+    for (const el of document.querySelectorAll<HTMLElement>('.legal-full :is(h2, p, li, tbody tr)')) {
+      if (el.tagName === 'H2') { part = (el.textContent ?? '').replace(/^\d+\.\s*/, ''); continue; }
+      if (part === 'Changes') continue; // the page's own history, not a credit
+      const words = (el.tagName === 'TR' ? [...el.children].map((c) => c.textContent?.trim()).join('. ') : el.textContent ?? '').replace(/\s+/g, ' ').trim();
+      el.id ||= `credit-${places.length + 1}`;
+      places.push({ el, part, words, find: plain(`${part} ${words}`) });
+    }
+    const clip = (t: string, q: string) => {
+      const at = Math.max(0, plain(t).indexOf(q)), from = at < 60 ? 0 : t.indexOf(' ', at - 40) + 1;
+      const cut = t.slice(from, from + 110);
+      return (from ? '… ' : '') + (from + 110 < t.length ? `${cut.slice(0, cut.lastIndexOf(' '))} …` : cut);
+    };
+    const show = () => {
+      const q = plain(input.value).split(/\s+/).filter(Boolean);
+      const found = q.length && q.join('').length > 1 ? places.filter((p) => q.every((w) => p.find.includes(w))) : [];
+      // a section named after the word comes first and the list of trade marks last; a row or list item is a credit for one
+      // thing, so it comes before running text; then whichever names it soonest
+      const rank = (p: Place) => (p.part === 'Names and trade marks' ? 2 : q.length && q.every((w) => plain(p.part).includes(w)) ? 0 : 1);
+      found.sort((a, b) => rank(a) - rank(b) || Number(a.el.tagName === 'P') - Number(b.el.tagName === 'P') || plain(a.words).indexOf(q[0]) - plain(b.words).indexOf(q[0]));
+      list.replaceChildren(...found.slice(0, MOST).map((p) => {
+        const li = document.createElement('li'), a = document.createElement('a'), where = document.createElement('span');
+        a.href = `#${p.el.id}`; where.textContent = p.part; a.append(where, clip(p.words, q[0]));
+        li.append(a); return li;
+      }));
+      list.hidden = !found.length;
+      form.closest('.legal')!.classList.toggle('finding', !!found.length);
+      // the credit of each photograph is on the Sources page, not here, so a search with no finds must not read as "no credit"
+      elsewhere.hidden = q.join('').length < 2 || !!found.length;
+      count.textContent = q.join('').length < 2 ? '' : !found.length ? 'Nothing on this page.' : found.length > MOST ? `${found.length} places. The first ${MOST} are here; add a word to narrow them.` : found.length === 1 ? '1 place' : `${found.length} places`;
+    };
+    input.addEventListener('input', show);
+    // Enter goes to the first find, which also puts a phone's keyboard away
+    form.addEventListener('submit', () => list.querySelector('a')?.focus());
+    form.hidden = false;
+    if (input.value) show(); // coming back to the page, the browser may have kept the word
+  }
+</script>
+
 <style is:global>
   .legal-toc ol { margin: 1rem 0 0; font: 400 1.0625rem/1.4 var(--r-serif); }
   .legal-toc li { margin: 0 0 .5rem; }
@@ -111,5 +173,38 @@ const others = [
   .legal .table-scroll td, .legal .table-scroll th { min-width: 7rem; }
   .legal .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .legal .table-scroll:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
-  @media (max-width: 760px) { .legal > .hang { display: none; } .legal > .prose { grid-column: 1; } }
+  .credit-find { margin: 0 0 2rem; }
+  .credit-find label { display: block; font: 400 clamp(1.5rem, 2.4vw, 1.95rem)/1.15 var(--r-serif); color: var(--ink); }
+  .credit-find input { width: 100%; min-height: 44px; margin: .5rem 0 0; padding: .2rem 0 .3rem; font: 300 1.2rem/1.4 var(--r-serif); color: var(--ink); background: none; border: 0; border-bottom: 1px solid var(--ink-faint); border-radius: 0; }
+  .credit-find input::placeholder { color: var(--ink-faint); opacity: 1; }
+  .credit-find input:focus { outline: none; border-color: var(--accent); box-shadow: 0 1px 0 var(--accent); }
+  .credit-find p { font: 400 1rem/1.4 var(--r-serif); color: var(--ink-faint); margin: .6rem 0 0; min-height: 1.4em; }
+  .credit-find p[hidden] { display: none; }
+  .credit-find ol { list-style: none; padding: 0; margin: .4rem 0 0; border-top: 1px solid var(--rule); }
+  .credit-find li { border-bottom: 1px solid var(--rule); margin: 0; }
+  .legal .credit-find li a { display: block; padding: .6rem 0 .7rem; font: 300 1.0625rem/1.4 var(--r-serif); color: var(--ink-soft); text-decoration: none; overflow-wrap: anywhere; }
+  .credit-find a span { display: block; font-weight: 400; color: var(--accent); }
+  .legal .credit-find li a:hover { color: var(--ink); }
+  /* while a search shows its finds, they stand in the contents list's place */
+  .legal.finding > .hang > :is(h2, .legal-toc) { display: none; }
+  .legal-full [id^='credit-'] { scroll-margin-top: calc(var(--header-h) + 1.5rem); }
+  .legal-full [id^='credit-']:target { background: rgba(255, 179, 71, .1); box-shadow: 0 0 0 .5rem rgba(255, 179, 71, .1); }
+  .legal-full tr[id^='credit-']:target { box-shadow: none; }
+  @media (min-width: 761px) { .legal.finding .credit-find ol { max-height: calc(100vh - var(--header-h) - 13rem); overflow-y: auto; } }
+  @media (max-width: 760px) {
+    .legal > .hang { display: none; }
+    .legal > .prose { grid-column: 1; }
+    .legal.finds > .hang { display: block; grid-row: auto; margin-bottom: 1rem; }
+    .legal.finds .legal-toc ol { margin-top: .5rem; }
+    .legal.finds .legal-toc li { margin: 0; border-bottom: 1px solid var(--rule); }
+    .legal.finds .legal-toc a { display: flex; align-items: center; min-height: 44px; }
+    /* one credit a block, so its licence is in view with it and not off to the right */
+    .legal.finds .table-scroll { overflow: visible; background: none; }
+    .legal.finds .table-scroll :is(table, tbody, tr, td) { display: block; min-width: 0; width: auto; }
+    .legal.finds .table-scroll thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .legal.finds .table-scroll tr { border-bottom: 1px solid var(--rule); padding: .8rem 0 .9rem; }
+    .legal.finds .table-scroll td { border: 0; padding: .1rem 0; }
+    .legal.finds .table-scroll td:first-child { color: var(--ink); font-weight: 400; }
+    .legal.finds .table-scroll td[data-label]::before { content: attr(data-label) ': '; color: var(--ink-faint); }
+  }
 </style>

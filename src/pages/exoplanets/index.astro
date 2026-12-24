@@ -90,15 +90,26 @@ const credit = (id: string) => (photo(id) ? by(id).picture.caption.replace(/^[\s
   .xw-rest li::before { content: none; }
   .xw-rest .xw-name { margin-top: .6rem; }
   @media (max-width: 760px) {
-    .xw { margin-top: 3rem; }
-    .xw-lead { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+    .xw { margin-top: 2.4rem; }
+    .xw-lead { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
     /* the name goes below the picture, as it does for the other worlds */
     .xw-lead .xw-t { display: contents; }
     .xw-lead h2 { margin: 0; }
     .xw-lead figure, .flip .xw-lead figure { order: 1; }
     .xw-lead .xw-name, .xw-lead .xw-line { order: 2; }
-    .xw-sub { margin-bottom: 1rem; }
-    .xw-rest, .flip .xw-rest { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.8rem 1rem; margin-top: 1.8rem; }
-    .xw-rest li { width: auto; }
+    .xw-sub { margin-bottom: .6rem; }
+    /* the rest of a group is a list: a small picture, with the name, what kind of picture it is and the line beside it,
+       so 47 worlds stay within twelve screens and every one can still be seen and read */
+    .xw-rest, .flip .xw-rest { display: block; margin-top: 1rem; }
+    /* the words sit beside the picture; what kind of picture it is stands at the end of the name's line, or under the name where a narrow phone has no room for both */
+    .xw-rest li { position: relative; display: flex; flex-wrap: wrap; align-items: center; align-content: flex-start; column-gap: .7rem; width: auto; min-height: calc(4.75rem + 1.1rem); padding: .55rem 0 .55rem 5.45rem; border-top: 1px solid var(--rule); }
+    .xw-rest figure { display: contents; }
+    .xw-rest figure > a { position: absolute; left: 0; top: .55rem; width: 4.75rem; }
+    .xw-rest .xw-name { order: 1; flex: 1 0 auto; max-width: 100%; margin: 0; }
+    .xw-rest .xw-name a { min-height: 32px; font-size: 1.2rem; }
+    .xw-rest figcaption { order: 2; flex: 0 0 auto; margin: 0; font-size: .8125rem; }
+    .xw-rest .xw-line { order: 3; flex: 0 0 100%; margin: 0; font-size: 1rem; line-height: 1.4; }
+    .xw-rest li:has(.shot) figcaption { order: 4; flex: 0 0 100%; margin-top: .2rem; }
+    .xw-lead figure:has(.globe) { max-width: 13rem; }
   }
 </style>

@@ -204,6 +204,14 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
       const r = e.getBoundingClientRect();
       if (r.width) clear.push([r.left - b.left - 8, r.top - b.top - 8, r.right - b.left + 8, r.bottom - b.top + 8]);
     }
+    // and line by line: a planet's name may stand at the end of a short line, where a star's would only crowd the words
+    const over: Room['clear'] = [], lines = document.createRange();
+    for (const e of document.querySelectorAll<HTMLElement>('.sky-head > *')) {
+      lines.selectNodeContents(e);
+      for (const r of lines.getClientRects()) if (r.width) over.push([r.left - b.left - 6, r.top - b.top, r.right - b.left + 6, r.bottom - b.top]);
+    }
+    // each line reaches down to the next, so no scrap of a figure's line is left standing between two lines of words
+    over.forEach((o, i) => { const next = over[i + 1]; if (next && next[1] > o[3] && next[1] - o[3] < 40) o[3] = next[1]; });
     // on a narrow screen the words run right across, so the round chart starts beneath them
     const head = document.querySelector<HTMLElement>('.sky-head')!.getBoundingClientRect();
     const last = (dayNote.hidden ? line : dayNote).getBoundingClientRect();
@@ -212,7 +220,7 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
     // and a card that runs right across the foot takes that room too, so what was touched stays in sight above it
     const cr = card.getBoundingClientRect();
     if (!card.hidden && cr.width > b.width * 0.55) foot = Math.min(foot, cr.top - b.top + 16);
-    room = { foot, clear, top };
+    room = { foot, clear, words: [...clear.slice(1), ...over], over, top };
   }
 
   // ---- turning the view
@@ -298,7 +306,7 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
     picked = k;
     const first = `It is ${whereabouts(k)}, ${nf(k.altDeg)}° above the horizon.`;
     // while the time slides, only the line that says where it is needs to change
-    if (!fresh) { const old = card.querySelector('.sky-card-text'); if (old && old.textContent !== first) old.textContent = first; return; }
+    if (!fresh) { const old = card.querySelector('[data-now]'); if (old && old.textContent !== first) old.textContent = first; return; }
     const parts: HTMLElement[] = [el('p', k.kind === 'star' ? 'A star' : k.kind === 'planet' ? 'A planet' : k.kind === 'moon' ? 'Our moon' : 'Our star', 'label')];
     const known = k.kind === 'star' ? every[k.index!] : undefined, called = k.name || (Array.isArray(known) ? known[0] : known) || '';
     parts.push(el('h2', called || 'A star with no common name'));
@@ -317,7 +325,7 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
     } else if (k.kind === 'moon') {
       lines.push(`${nf(k.lit! * 100)} per cent of its face is lit at this moment. It is ${nf(Math.round(k.km! / 100) * 100)} km from you.`);
     } else lines.push('Never look straight at the Sun.');
-    for (const l of lines) parts.push(el('p', l, 'sky-card-text'));
+    for (const l of lines) { const p = el('p', l, 'sky-card-text'); if (l === first) p.dataset.now = ''; parts.push(p); }
     const go = document.createElement('p'); go.className = 'sky-card-links';
     const link = (href: string, text: string) => { const a = document.createElement('a'); a.href = href; a.textContent = text; go.append(a); };
     if (k.kind === 'star') { if (called) link(Array.isArray(known) || !known ? `/stars/${Array.isArray(known) && known[1] ? known[1] : slug(called)}` : `/stars/catalogue?n=${k.index}`, called.length > 22 ? 'Meet this star' : `Meet ${called}`); link(`/explore?go=star:${k.index}`, 'Fly to it in 3D'); }
@@ -391,6 +399,7 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
     const b = canvas.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
     let best: Mark | null = null, gap = 28;
     for (const k of marks) {
+      if (k.hid) continue;
       // planets and the Moon win over a star beside them
       const d = Math.hypot(k.x - x, k.y - y) - (k.kind === 'star' ? 0 : 8) + (k.kind === 'star' ? (k.mag ?? 5) * 1.5 : 0);
       if (d < gap) { gap = d; best = k; }
