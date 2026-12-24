@@ -15,17 +15,17 @@ const drawing = (id: string, alt: string) => ({
 
 export const BATCH_3: Exoplanet[] = [
   {
-    id: 'gj-436-b', name: 'GJ 436 b', aliases: ['Gliese 436 b'], star: 'GJ 436', constellation: 'Leo',
+    id: 'gj-436-b', name: 'GJ 436 b', aliases: ['Gliese 436 b'], star: 'GJ 436', constellation: 'Leo', go: 'sys:gj-436.b',
     summary: 'GJ 436 b is a planet about the size of Neptune, 33 light years away, that trails a vast cloud of hydrogen boiled off by its star.',
     lead: 'A Neptune-sized planet with a tail, like a comet.',
-    checked: { what: 'The hydrogen cloud, year and orbit', on: ON }, catalogue: from('Distance, size, mass and temperature'),
+    checked: { what: 'The hydrogen cloud, size, mass, year and orbit', on: ON }, catalogue: from('Distance and temperature'),
     picture: drawing('gj-436-b', 'A drawn globe in muted blue.'),
-    beside: { what: 'Earth', lo: 3.65, hi: 3.65 },
+    beside: { what: 'Earth', lo: 4.1, hi: 4.1 },
     cells: [
       distance('33'),
-      cell('size', '3.6', 'Earths across', 'Close to Neptune’s width.'),
-      cell('mass', 'About 19', 'Earths', 'A little more than Neptune.'),
-      cell('orbit', '2.6', 'days', 'About 4.3 million km from its star.', 'Its year'),
+      cell('size', '4.1', 'Earths across', 'A little wider than Neptune.'),
+      cell('mass', 'About 25', 'Earths', 'About half as much again as Neptune.'),
+      cell('orbit', '2.6', 'days', 'About 4.6 million km from its star, on a slightly oval path.', 'Its year'),
       cell('temperature', 'About 310', '°C', 'Worked out from the starlight it gets.'),
       cell('type', 'Warm Neptune', '', 'A thick envelope of gas and no ground.'),
     ],
@@ -45,9 +45,10 @@ export const BATCH_3: Exoplanet[] = [
     ],
     lessons: ['the-kinds-of-planet-out-there', 'red-dwarfs'],
     sources: [
+      { label: 'Lanotte and others (2014): size, mass and orbit', url: 'https://arxiv.org/abs/1409.4038' },
       { label: 'Ehrenreich and others (2015): the hydrogen cloud', url: 'https://arxiv.org/abs/1506.07541' },
       { label: 'Lavie and others (2017): the length of the tail', url: 'https://arxiv.org/abs/1709.04686' },
-      eu('distance, size, mass, year and temperature'),
+      eu('distance and temperature'),
     ],
   },
   {
