@@ -24,7 +24,7 @@ const cells: Cell[] = d.cells.map((c) => ({ ...c, label: c.label ?? '' }));
 const unopened = /esahubble\.org|adsabs/;
 const readFrom = () => {
   if (d.checked?.by) return d.checked.by;
-  if (!d.sources.some((s) => unopened.test(s.url))) return 'the sources';
+  if (!d.sources.some((s) => unopened.test(s.url))) return d.sources.length > 1 ? 'the sources' : 'the source';
   const read = d.sources.filter((s) => !unopened.test(s.url)).map((s) => new URL(s.url).hostname);
   const who = [['NASA', /nasa\.gov$/], ['NOIRLab', /noirlab\.edu$/], ['ESO', /eso\.org$/]] as const;
   const names = who.filter(([, r]) => read.some((h) => r.test(h))).map(([n]) => `${n}’s`);

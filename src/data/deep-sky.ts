@@ -260,7 +260,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'large-magellanic-cloud',
-    checked: { what: 'Distance', on: '24 December 2026' },
+    checked: { what: 'Distance', on: '24 December 2026', by: 'NASA’s Swift survey page' },
     name: 'The Large Magellanic Cloud',
     kind: 'Irregular dwarf galaxy',
     summary: 'The Large Magellanic Cloud is a small irregular galaxy about 163,000 light years away that orbits the Milky Way, visible to the unaided eye from the Southern Hemisphere.',
