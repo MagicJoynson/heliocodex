@@ -38,9 +38,9 @@ export function mountPhoneView(narrow: MediaQueryList, coarse: boolean): PhoneVi
     if (!narrow.matches) return;
     // a planet system offers two buttons: the row has room for the one that matters most there, and More has the other
     const star = $('sys-compare'), sun = $('sys-sun');
-    const first = body.classList.contains('ringed') || sun.getAttribute('aria-pressed') === 'true' ? sun : star;
+    const first = body.classList.contains('ringed') || sun.dataset.tail || sun.getAttribute('aria-pressed') === 'true' ? sun : star;
     lay(row, [$('goto'), $('gears'), first, document.querySelector('.star-cmp'), more]);
-    lay(sheet, [first === sun ? star : sun, $('time-btn'), $('tour-btn'), document.querySelector('.list-link'), $('view-btn'), $('help-btn')]);
+    lay(sheet, [first === sun ? star : sun, $('sys-uv'), $('time-btn'), $('tour-btn'), document.querySelector('.list-link'), $('view-btn'), $('help-btn')]);
     lay(panel, [$('crumbs'), document.querySelector('.readout'), $('gen'), $('scale')]);
     if (body.classList.contains('tripping')) clear(false);
   };
