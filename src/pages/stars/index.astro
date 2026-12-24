@@ -95,7 +95,7 @@ import { PLANNED_LESSONS } from '../../data/plan';
         <defs><linearGradient id="hr-sky" x1="0" x2="1"><stop offset="0" stop-color="#9db4ff" stop-opacity=".07" /><stop offset=".5" stop-color="#fff4e8" stop-opacity=".03" /><stop offset="1" stop-color="#ff9b5a" stop-opacity=".07" /></linearGradient></defs>
         <rect x={PADL} y="10" width={W - PADL - 10} height={H - PADB - 10} fill="url(#hr-sky)" />
         {lumTicks.map((t) => <g class="tick tick-y"><line x1={PADL} x2={W - 10} y1={t.y} y2={t.y} /><text x={PADL - 8} y={t.y + 4} text-anchor="end">{t.l}</text></g>)}
-        {tempTicks.map((t) => <g class="tick"><line x1={t.x} x2={t.x} y1="10" y2={H - PADB} /><text x={t.x} y={H - PADB + 18} dx={t.t === 30000 ? 6 : undefined} text-anchor="middle">{t.t.toLocaleString('en-GB')} K</text></g>)}
+        {tempTicks.map((t) => <g class="tick"><line x1={t.x} x2={t.x} y1="10" y2={H - PADB} /><text x={t.x} y={H - PADB + 18} dx={t.t === 30000 ? 6 : undefined} class={t.t === 10000 ? 'wide-only' : undefined} text-anchor="middle">{t.t.toLocaleString('en-GB')} K</text></g>)}
         <text class="axis" x={PADL} y={H - 6}>Hotter and bluer</text>
         <text class="axis" x={W - 10} y={H - 6} text-anchor="end">Cooler and redder</text>
         <text class="zone" x={hx(1.25)} y={hy(-6.6)}>Supergiants</text>
@@ -276,6 +276,9 @@ import { PLANNED_LESSONS } from '../../data/plan';
     .hr .tick text, .hr .axis, .hr .name, .hr .hov { font-size: 22.5px !important; }
     .hr .zone { font-size: 22.5px !important; }
     .hr .name { stroke-width: 6px !important; }
+    .hr .tick text.wide-only { display: none; }
+    .hr .axis { transform: translateY(22px); }
+    .hr svg { margin-bottom: 18px; }
   }
   .hr svg { position: relative; width: 100%; height: auto; display: block; overflow: visible; pointer-events: none; }
   .hr-plot { position: relative; touch-action: manipulation; }

@@ -77,7 +77,7 @@ const NESTS = [{ cls: 'wide', W: 720, LX: 400, ...nest(340, 40) }, { cls: 'narro
     <p class="t-more">Read about <a href="/telescopes/hubble">Hubble</a>, <a href="/telescopes/webb">Webb</a>, <a href="/telescopes/chandra">Chandra</a>, <a href="/telescopes/gaia">Gaia</a> and the <a href="/telescopes/vera-rubin-observatory">Vera C. Rubin Observatory</a> on <a href="/telescopes">their own pages</a>.</p>
     {NESTS.map((n) => (
       <svg class:list={['t-nest', n.cls]} width={n.W} height={n.H} viewBox={`0 0 ${n.W} ${n.H}`} role="img" aria-label="The main mirrors of eight telescopes as circles to one scale, all set in the same corner.">
-        <line x1="0" y1={n.S + 22} x2={n.S + 20} y2={n.S + 22} class="t-base" />
+        <line x1="0" y1={n.S + 22} x2={Math.min(n.S + 20, n.LX - 8)} y2={n.S + 22} class="t-base" />
         {n.items.map((t) => <circle cx={t.r} cy={n.S + 22 - t.r} r={Math.max(1.5, t.r)} class:list={['t-c', t.kind]} />)}
         {n.items.map((t) => <path d={`M${t.r} ${t.top - 4} L${t.r + 6} ${t.top - 4} C ${n.LX - 30} ${t.top - 4}, ${n.LX - 40} ${t.y - 4}, ${n.LX - 6} ${t.y - 4}`} class="t-lead" />)}
         {n.items.map((t) => (
