@@ -266,6 +266,10 @@ export interface DeepView {
   starGain: number;
   /** stars drawn as discs: the way to each and half the angle it fills, so that no name is written across a face */
   discs?: { dir: V3; ang: number }[];
+  /** beside another star: the model of the comet cloud round home is left out, so the Sun reads as the ordinary star it is from there */
+  quiet?: boolean;
+  /** catalogue stars the page names itself */
+  skip?: number[];
   /** other names to show, such as the planets: direction from the camera (any length) and how strongly */
   extra?: { text: string; dir: V3; alpha: number; hot?: boolean; /** where a click on the name goes */ go?: string; /** how far the name keeps from the middle of what it names, pixels */ pad?: number }[];
   /** on a trip: where to (as `go` above). Only that name and ones well clear are shown, and it keeps the side it was given */
@@ -791,7 +795,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
   function tag(text: string, dir: V3, alpha: number, view: DeepView, kind = '', go = '', hot = false, off?: [number, number], /** a place on the screen to use instead of where the thing is: for a pointer at the edge to something out of view */ fixed?: [number, number]): boolean {
     if (alpha <= 0.02 || shown >= 28) return false;
     const l = Math.hypot(dir[0], dir[1], dir[2]);
-    if (!fixed && view.discs?.some((f) => dir[0] * f.dir[0] + dir[1] * f.dir[1] + dir[2] * f.dir[2] > l * Math.cos(Math.min(1.5, f.ang * 1.3)))) return false;
+    if (!fixed && !go.startsWith('sys:') && view.discs?.some((f) => dir[0] * f.dir[0] + dir[1] * f.dir[1] + dir[2] * f.dir[2] > l * Math.cos(Math.min(1.5, f.ang * (go.startsWith('star:') && view.skip?.includes(Number(go.slice(5))) ? 1.02 : 1.3))))) return false;
     const at = fixed ?? project(dir, view);
     if (!at) return false;
     let x = at[0];
@@ -922,7 +926,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     // the Sun becomes a star between 1,000 and 3,000 au
     sunGain.value = smooth(1000 * AUpc, 3000 * AUpc, dS);
     kuiperGain.value = smooth(6 / 206_264.806, 25 / 206_264.806, dS) * (1 - smooth(600 / 206_264.806, 1800 / 206_264.806, dS)); // gone before it closes up into a grey ring round the Sun
-    oortGain.value = smooth(300 / 206_264.806, 3000 / 206_264.806, dS) * (1 - smooth(1.5, 6, dS));
+    oortGain.value = smooth(300 / 206_264.806, 3000 / 206_264.806, dS) * (1 - smooth(1.5, 6, dS)) * (view.quiet ? 0 : 1);
     // the model of our galaxy, and the Local Group, take over from the painted Milky Way between 300 pc and 3 kpc out
     const out = smooth(300, 3000, dS);
     // and are put away again where the whole Local Group is no more than a pixel or two: a hundred thousand points were being worked out
@@ -958,7 +962,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     if (performance.now() - avoidAt > 400) {
       avoidAt = performance.now();
       { const c = getComputedStyle(labels); notchL = parseFloat(c.paddingLeft) || 0; notchR = parseFloat(c.paddingRight) || 0; }
-      avoid = ['.gen', '.where', '.readout', '.gear-pill', '.back-chip', '.centre', '.eta', '.scale', '#margin-tab', '.crumbs ol', '#hint', '#pad', '.coach:not([hidden])', '.tour:not([hidden])', '.controls', '.clock', '.minimap.on', '.star-note', '.star-cmp'].map((q) => document.querySelector(q)).filter((e): e is Element => !!e)
+      avoid = ['.gen', '.where', '.readout', '.gear-pill', '.back-chip', '.centre', '.eta', '.scale', '#margin-tab', '.crumbs ol', '#hint', '#pad', '.coach:not([hidden])', '.tour:not([hidden])', '.controls', '.clock', '.minimap.on', '.star-note', '.star-cmp', '.sys-compare'].map((q) => document.querySelector(q)).filter((e): e is Element => !!e)
         // the ring in the middle counts only when it is drawn, and the passing hint for as long as any of it shows, fading in or out
         .filter((e) => !e.classList.contains('centre') || parseFloat(getComputedStyle(e).opacity) > 0.01)
         .filter((e) => e.id !== 'hint' || (e.classList.contains('show') && !e.classList.contains('no-room')) || parseFloat(getComputedStyle(e).opacity) > 0.01)
@@ -981,7 +985,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     const reach = Math.max(4, dS * 0.9);
     if (neighbours > 0.01 && starNames.length) {
       const near = starNames.filter((s) => len(s.p) < reach).sort((a, b) => len(a.p) - len(b.p)).slice(0, 14);
-      for (const s of near) if (s.i !== hidden.value) tag(s.name, rel(s.p), neighbours, view, view.planets?.(s.p) ? 'host' : 'star', `star:${s.i}`);
+      for (const s of near) if (s.i !== hidden.value && !view.skip?.includes(s.i)) tag(s.name, rel(s.p), neighbours, view, view.planets?.(s.p) ? 'host' : 'star', `star:${s.i}`);
     }
     // otherwise the brightest named stars, once you are out among them
     const starsOn = smooth(0.02, 0.2, dS) * (1 - smooth(3000, 8000, dS)) * (1 - neighbours);
@@ -994,7 +998,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
         if (m < 2.2 && s.i !== hidden.value) scored.push({ name: s.name, d: r, p: s.p, m, i: s.i });
       }
       scored.sort((a, b) => a.m - b.m);
-      for (const s of scored.slice(0, 12)) tag(s.name, s.d, starsOn * (1 - smooth(0.5, 2.2, s.m)) + 0.25 * starsOn, view, view.planets?.(s.p) ? 'host' : 'star', `star:${s.i}`);
+      for (const s of scored.slice(0, 12)) if (s.i !== hidden.value && !view.skip?.includes(s.i)) tag(s.name, s.d, starsOn * (1 - smooth(0.5, 2.2, s.m)) + 0.25 * starsOn, view, view.planets?.(s.p) ? 'host' : 'star', `star:${s.i}`);
     }
     // the constellations' names, while the figures still look like themselves
     const figOn = view.discs?.length ? 0 : smooth(150 * AUpc, 2000 * AUpc, dS) * (1 - smooth(1, 4, dS));
@@ -1056,7 +1060,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
   const galaxyAt = (name: string): { p: V3; stand: number; label: string } | null => { const g = lg.find((x) => x.name === name); return g ? { p: g.p, stand: name === 'LMC' || name === 'SMC' ? 25_000 : 90_000, label: name === 'LMC' ? 'the Large Magellanic Cloud' : name === 'SMC' ? 'the Small Magellanic Cloud' : name } : null; };
   /** takes a strip of the screen for something drawn by another layer, if no name or panel is there. After `update` */
   const reserve = (x: number, y: number, w: number) => free(x, y, w, 14) && (placed.push([x, y, w]), true);
-  return { labels, update, reserve, starInfo, hideStar: (n: number) => { hidden.value = n; }, ready: settled, galaxyAt, dispose, lgCentre: lgMid, starAt, starLater, moreStars, need, /** whether what a far place is made of has yet to land, or never did */ coming: (k: 'web' | 'cmb'): 'coming' | 'lost' | null => (landed[k] ? null : lost[k] ? 'lost' : 'coming'), starName: (i: number) => starNames.find((s) => s.i === i)?.name, load: () => open() };
+  return { labels, update, reserve, starInfo, hideStar: (n: number) => { hidden.value = n; }, ready: settled, galaxyAt, dispose, lgCentre: lgMid, starAt, starLater, moreStars, need, /** whether what a far place is made of has yet to land, or never did */ coming: (k: 'web' | 'cmb'): 'coming' | 'lost' | null => (landed[k] ? null : lost[k] ? 'lost' : 'coming'), starName: (i: number) => starNames.find((s) => s.i === i)?.name, starIndex: (name: string) => starNames.find((s) => s.name === name)?.i ?? -1, load: () => open() };
 }
 
 function smooth(a: number, b: number, x: number) {

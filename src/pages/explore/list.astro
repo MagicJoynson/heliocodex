@@ -28,6 +28,9 @@ const clusters = {
   'orion-nebula': { name: 'The Orion Nebula', far: 'about 388 parsecs (roughly 1,300 light years)', what: 'The nearest big star nursery.', drawn: 'Distance from Kounkel et al. 2017, the GOBELINS survey (arXiv 1609.04041). The stars shown are the catalogue’s own; the glowing gas is a Hubble photograph laid flat at the nebula’s distance.' },
 };
 
+// the planet systems of other stars that the 3D view can visit, from the same files it draws them from
+const systems = Object.values(import.meta.glob<{ id: string; name: string; about: string; distancePc: number; source: string; sourceUrl: string }>('../../data/systems/*.json', { eager: true, import: 'default' })).sort((a, b) => a.distancePc - b.distancePc);
+
 // two places share their step's name, so here they are named for what they show
 const OWN_NAME: Record<string, string> = { 'solar-system': 'All the orbits at once', 'milky-way': 'The galaxy from outside' };
 
@@ -122,6 +125,19 @@ if (places.some((p) => !steps.some((s) => s.places.includes(p.id)))) throw new E
                   {p?.chart && <> · <a href={p.chart}>See the chart<span class="vh">: {name}</span></a></>}
                 </p>
                 {p && p.credits.length > 0 && <p class="j-from">From {p.credits.map((cr, i) => <>{i > 0 && ', '}<a href={cr.url}>{cr.label}</a></>)}.</p>}
+              </div>
+            );
+          })}
+          {s.id === 'nearest-stars' && systems.map((f) => {
+            const name = f.name;
+            return (
+              <div class="j-place" id={f.id}>
+                <h3>{name} and its planets</h3>
+                <p class="j-far">{(f.distancePc * 3.26156).toFixed(f.distancePc < 10 ? 2 : 0)} light years</p>
+                <p>{f.about}.</p>
+                <p class="j-drawn"><b>Partly a model.</b> The orbits are measured. Nobody has seen these planets, so what they look like is a guess.</p>
+                <p class="j-links"><a href={`/explore?go=sys:${f.id}`}>See it in 3D<span class="vh">: {name} and its planets</span></a></p>
+                <p class="j-from">From <a href={f.sourceUrl}>{f.source.split(',')[0]}</a>.</p>
               </div>
             );
           })}

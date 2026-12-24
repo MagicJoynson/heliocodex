@@ -32,7 +32,8 @@ export function createExo(o: {
     // near ones larger and brighter than far ones, so that there is depth, and thousands together keep their shape
     const close = float(15).div(d).clamp(0, 1).pow(0.6);
     const size = float(3.6).add(close.mul(6));
-    mat.sizeNode = size;
+    // none for the system you are inside: its own star and worlds are drawn there
+    mat.sizeNode = size.mul(step(float(0.05), d));
     const at = sub(uv(), 0.5).mul(2), q = abs(at);
     const arms = max(float(1).sub(q.x).mul(step(q.y, float(0.14))), float(1).sub(q.y).mul(step(q.x, float(0.14))));
     // a small one would break into dashes, so below seven and a half pixels it is a soft round point
@@ -83,6 +84,7 @@ export function createExo(o: {
   let view: { cam: V3; tan: number; w: number; h: number } | null = null;
   function screen(s: System): [number, number, number] | null {
     const c = view!.cam, rx = s[1] - c[0], ry = s[2] - c[1], rz = s[3] - c[2];
+    if (Math.hypot(rx, ry, rz) < 0.05) return null; // the system you are inside
     v.set(rx, ry, rz).applyQuaternion(q);
     if (v.z >= 0) return null;
     const x = (v.x / -v.z / (view!.tan * (view!.w / view!.h)) + 1) / 2 * view!.w, y = (1 - v.y / -v.z / view!.tan) / 2 * view!.h;
@@ -135,7 +137,7 @@ export function createExo(o: {
   }
 
   /** each frame, after the other names have taken their places */
-  function update(u: { cam: V3; quaternion: THREE.Quaternion; fovDeg: number; widthPx: number; heightPx: number }) {
+  function update(u: { cam: V3; quaternion: THREE.Quaternion; fovDeg: number; widthPx: number; heightPx: number; /** worlds and stars drawn as discs: no ring or name is written over one */ discs?: { dir: V3; ang: number }[] }) {
     const c: V3 = [u.cam[0] / 3.0856775814913673e16, u.cam[1] / 3.0856775814913673e16, u.cam[2] / 3.0856775814913673e16];
     const dS = Math.hypot(...c);
     if (on && dS > 0.3 && dS < 2e4) load();
@@ -171,8 +173,15 @@ export function createExo(o: {
         }
         // fainter the further off it is; its name only where there is room for one
         const alpha = gain * Math.max(0.3, Math.min(0.95, 1.15 - Math.log10(Math.max(1, p[2] / 10)) / 2.2));
-        if (named < (narrow ? 3 : 6) && p[2] < 40 && p[0] + w < u.widthPx - 56 && o.reserve(p[0] - 7, p[1], w)) { named++; mark(p[0], p[1], label, alpha, 11); }
+        if (on_(p[0], p[1])) return; // behind a world
+        if (named < (narrow ? 3 : 6) && p[2] < 40 && p[0] + w < u.widthPx - 56 && !on_(p[0] + w / 2, p[1]) && !on_(p[0] + w - 12, p[1]) && o.reserve(p[0] - 7, p[1], w)) { named++; mark(p[0], p[1], label, alpha, 11); }
         else if (o.reserve(p[0] - 7, p[1], 14)) mark(p[0], p[1], '', alpha, 11);
+      };
+      // whether a place on the screen lies on a disc
+      const t = view.tan, on_ = (x: number, y: number) => {
+        if (!u.discs?.length) return false;
+        v.set((x / view!.w * 2 - 1) * t * (view!.w / view!.h), (1 - y / view!.h * 2) * t, -1).normalize().applyQuaternion(u.quaternion);
+        return u.discs.some((f) => v.x * f.dir[0] + v.y * f.dir[1] + v.z * f.dir[2] > Math.cos(Math.min(1.5, f.ang * 1.08)));
       };
       let named = 0;
       if (chosen) show(chosen, true);

@@ -47,6 +47,11 @@ export function starLook(index: number, absMag: number, bv: number): StarLook {
   return { radius: suns * sun, how: held?.[1] === 'm' ? 'measured' : 'estimated', suns, kelvin, light, mottled: kelvin < 6800 && suns > 0.05, by: MEASURED_BY[index] };
 }
 
+/** a star given by its figures, for a host that is not in stars.bin */
+export function starLookOf(suns: number, kelvin: number): StarLook {
+  return { radius: suns * SUN_RADIUS_KM * 1000, how: 'measured', suns, kelvin, light: suns * suns * (kelvin / 5772) ** 4, mottled: kelvin < 6800 && suns > 0.05 };
+}
+
 const PARTS: [number, string][] = [[0.9, 'nine tenths'], [0.8, 'four fifths'], [0.75, 'three quarters'], [2 / 3, 'two thirds'], [0.6, 'three fifths'], [0.5, 'half'], [0.4, 'two fifths'], [1 / 3, 'a third'], [0.25, 'a quarter'], [0.2, 'a fifth'], [1 / 6, 'a sixth'], [1 / 7, 'a seventh'], [0.125, 'an eighth'], [1 / 9, 'a ninth'], [0.1, 'a tenth']];
 
 /** a star's width against the Sun's, in words; "about" for a wider one whose size is not well known */

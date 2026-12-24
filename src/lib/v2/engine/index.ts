@@ -17,6 +17,8 @@ export { eclToWorld } from './vec';
 
 /** What the camera is near, for the margin to pick its lessons and facts. Fired when it changes. */
 export interface Context {
+  /** in another planet system: the world or star there that the view is on (sys:trappist-1 or sys:trappist-1.e) */
+  system?: string;
   /** Body id of the nearest body that fills a useful part of the view, or a scale place. */
   near: string;
   /** Rough distance band, so the margin can change its tone: on the ground, in orbit, between worlds, far out. */

@@ -4,6 +4,7 @@
 // It talks to the engine only through engine/index.ts. Everything it shows is built with
 // textContent, never from HTML strings, so nothing in the content files can inject markup.
 import type { Context, Engine } from '../engine/index';
+import type { SystemFile } from '../engine/planet-systems';
 import type { Body } from '../atlas/types';
 import { allBodies } from '../../../data/bodies/index';
 import { fmtKm } from '../atlas/chart';
@@ -22,6 +23,7 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Record<string,
 }
 
 const byId = new Map(allBodies.map((b) => [b.id, b]));
+const systems = Object.values(import.meta.glob<SystemFile>('../../../data/systems/*.json', { eager: true, import: 'default' }));
 const who = (id: string) => byId.get(id);
 const nameOf = (id: string) => byId.get(id)?.name ?? PLACE_NAMES[id] ?? id;
 const theName = (id: string) => (id === 'earth' ? 'the Earth' : nameOf(id).replace(/^The /, 'the '));
@@ -103,9 +105,44 @@ export function mountMargin(engine: Engine): void {
   }
   const termItem = (t: MTerm) => el('div', null, el('dt', null, t.term), el('dd', null, t.short, t.more ? el('span', { class: 'm-more' }, t.more) : null));
 
+  // ---- another planet system: its worlds side by side, each a way to go there
+  function renderSystem(p: HTMLElement, s: SystemFile, near: string): void {
+    const key = `sys:${s.id}|${near}`;
+    if (key === shownFor) return;
+    shownFor = key;
+    const here = s.planets.find((x) => near === `sys:${s.id}.${x.letter}`);
+    const widest = Math.max(1, ...s.planets.map((x) => x.radiusEarth));
+    const disc = (r: number, cls: string) => { const i = el('i', { class: cls, 'aria-hidden': 'true' }); i.style.width = i.style.height = `${Math.round((30 * r) / widest)}px`; return i; };
+    const row = s.planets.map((x) => {
+      const b = flyButton(`sys:${s.id}.${x.letter}`, '', undefined, 'm-world')!;
+      b.setAttribute('aria-label', `Go to ${s.name} ${x.letter}`);
+      if (x === here) b.setAttribute('aria-current', 'true');
+      b.append(disc(x.radiusEarth, `m-${x.kind}`), el('span', null, x.letter));
+      return b;
+    });
+    const earth = el('span', { class: 'm-world m-earth' }, disc(1, ''), el('span', null, 'Earth'));
+    // the same number of decimals all the way down a column
+    const to = (n: number, d: number) => n.toLocaleString('en-GB', { minimumFractionDigits: d, maximumFractionDigits: d });
+    p.replaceChildren(
+      el('p', { class: 'm-kicker' }, 'Another planet system'),
+      el('h2', null, here ? `${s.name} ${here.letter}` : s.name),
+      el('p', { class: 'm-what' }, here ? `${here.look}. This is a guess: nobody has seen its surface.` : `${s.about}.`),
+      el('h3', null, s.planets.length === 1 ? 'Beside the Earth, to the same scale' : 'Its worlds, to the same scale'),
+      el('div', { class: 'm-worlds' }, ...row, earth),
+      // one or two worlds read better as a sentence each than as a table
+      s.planets.length <= 2 ? el('ul', null, ...s.planets.map((x) => el('li', null, el('p', null, el('b', null, `${x.letter}: `), x.line ?? '')))) : el('table', { class: 'm-table' },
+        el('thead', null, el('tr', null, ...['World', 'Width, Earth 1', 'Year, days', 'Starlight, Earth 1'].map((t) => el('th', { scope: 'col' }, t)))),
+        el('tbody', null, ...s.planets.map((x) => el('tr', x === here ? { 'aria-current': 'true' } : null, el('th', { scope: 'row' }, x.letter), el('td', null, x.radiusEstimated ? `about ${to(x.radiusEarth, 1)}, a guess` : to(x.radiusEarth, 2)), el('td', null, to(x.periodDays, 1)), el('td', null, to(x.lightEarth, 2)))))),
+      el('p', { class: 'm-src' }, s.note ? `${s.note}. ${s.aside ?? ''} Source: ` : 'Sizes and orbits: ', el('a', { href: s.sourceUrl, target: '_blank', rel: 'noopener' }, s.source)),
+      el('div', { class: 'm-acts' }, here ? flyButton(`sys:${s.id}`, 'See the whole system') : flyButton('earth', 'Go home to the Earth')));
+    if (open && current === 'here' && !reading) { scroller.scrollTop = 0; said.textContent = `The Codex now shows ${s.name}.`; }
+  }
+
   // ---- Here
   function renderHere(): void {
     const p = pane('here');
+    const at = ctx?.system, system = at ? systems.find((s) => at === `sys:${s.id}` || at.startsWith(`sys:${s.id}.`)) : undefined;
+    if (at && system) { renderSystem(p, system, at); return; }
     if (!ctx || !data) { p.replaceChildren(el('p', { class: 'm-wait' }, ctx ? 'Fetching the Codex…' : 'Finding out where you are…')); return; }
     const got = pick(ctx, data, who);
     // While real heights are missing the engine stands a generated world in for the real one and says so in the readout.
