@@ -1,5 +1,5 @@
 // Beta Pictoris: in from far outside its disc of dust, over the ring, down into the belt and on to planet b. Its own small
-// scene, drawn in place of the map while it runs. The disc's tilt, width and thickness and the planet's orbit and size
+// scene, drawn in place of the map while it runs. The disc's tilt, width and thickness and the planet's orbit
 // follow measurements (Matra et al. 2019, arXiv 1902.04081; Golimowski et al. 2006, arXiv astro-ph/0602292; Lacour et al.
 // 2021); the disc is drawn far brighter than it is, the clumps and streaks are ours, and the planet's look is imagined.
 import * as THREE from 'three/webgpu';
