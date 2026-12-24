@@ -253,5 +253,6 @@ export function dwarf({ host, slider, value, presets, press, told }: Parts): Con
       : `${suns.toFixed(2)} Suns of matter in a ball ${size}. Add more and it gets smaller, not bigger.`);
     press((b) => Math.abs(Number(b.dataset.v) - suns) < 0.005);
   };
+  for (const b of presets) b.addEventListener('click', () => { slider.value = b.dataset.v!; draw(); });
   return { draw };
 }
