@@ -253,7 +253,7 @@ export const BATCH_2: Exoplanet[] = [
         'The two larger planets are each about four times the Earth’s mass.',
       ] },
       { title: 'If you stood there', paras: [
-        'There would be no sunrise as we know it. The pulsar is only a few kilometres wide and would be a point.',
+        'There would be no sunrise as we know it. The pulsar is only about 20 km wide and would be a point.',
         'It pours out radiation and particles that nothing living could be expected to bear.',
       ] },
       { title: 'What has been seen', paras: [ `${lost} All that is seen is the timing of the pulsar’s pulses.` ] },
@@ -312,7 +312,7 @@ export const BATCH_2: Exoplanet[] = [
     ],
     sections: [
       { title: 'Why it stands out', paras: [
-        'It lies in M4, a globular cluster about 12.7 billion years old. If the planet formed with the cluster, planets were being made very early in the life of the universe.',
+        'It lies in M4, a globular cluster about 12 billion years old. If the planet formed with the cluster, planets were being made very early in the life of the universe.',
         'It circles a pulsar and a white dwarf, both remains of stars. In 2003 the Hubble telescope picked out the white dwarf, which settled that the third body is small enough to be a planet.',
       ] },
       { title: 'If you hovered beside it', paras: [
@@ -323,7 +323,8 @@ export const BATCH_2: Exoplanet[] = [
     ],
     lessons: ['neutron-stars-and-pulsars', 'star-clusters'],
     sources: [
-      { label: 'Sigurdsson and others (2003): the white dwarf, the orbit and the cluster', url: 'https://arxiv.org/abs/astro-ph/0307339' },
+      { label: 'Sigurdsson and others (2003): the white dwarf and the orbit', url: 'https://arxiv.org/abs/astro-ph/0307339' },
+      { label: 'Bedin and others (2009): the age of the cluster', url: 'https://arxiv.org/abs/0903.2839' },
       eu('distance, mass and year'),
     ],
   },
