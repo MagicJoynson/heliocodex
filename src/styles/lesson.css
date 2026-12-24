@@ -123,12 +123,15 @@ body:has(.lesson) { background: #0b0b0c; }
 
 /* on the widest screens a photograph or chart stands beside its words, as large as its own file and the window allow */
 @media (min-width: 1800px) {
+  .story-steps .prose figure.photo img { width: min(100%, var(--file, 100%), calc(72svh * var(--shape, 1.5))); }
+  .story-steps .prose figure.photo figcaption { max-width: 44rem; }
+}
+/* wider still, there is room for the words, the photograph and the moving picture side by side */
+@media (min-width: 2200px) {
   .run-pic:has(.prose > figure.photo) { grid-template-columns: minmax(0, 66%) minmax(0, 1fr); }
   .run-pic .story-steps .prose:has(> figure.photo) { max-width: none; display: grid; grid-template-columns: minmax(0, 30rem) minmax(0, 1fr); column-gap: clamp(32px, 2.5vw, 56px); align-items: start; align-content: start; }
   .run-pic .story-steps .prose:has(> figure.photo) > * { grid-column: 1; }
   .run-pic .story-steps .prose:has(> figure.photo) > figure.photo { grid-column: 2; grid-row: 1 / span 12; margin: 0; }
-  .story-steps .prose figure.photo img { width: min(100%, var(--file, 100%), calc(72svh * var(--shape, 1.5))); }
-  .story-steps .prose figure.photo figcaption { max-width: 44rem; }
 }
 
 /* ---- what follows the story */
