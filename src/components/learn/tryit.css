@@ -1390,3 +1390,14 @@ html[data-motion="reduce"] [data-try][data-try] .ti-blast, html[data-motion="red
 [data-try][data-try] .ti-life .ti-duo b { min-height: 4.3rem; }
 [data-try][data-try] .works-presets.ti-across { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .3rem; }
 [data-try][data-try] .works-presets.ti-across button { width: 100%; margin: 0; padding-inline: .1rem; letter-spacing: 0; line-height: 1.2; }
+[data-try][data-try] .ti-halo canvas { display: block; width: 100%; aspect-ratio: 2 / 1; background: #050509; }
+[data-try][data-try] .ti-arm canvas { display: block; width: 100%; aspect-ratio: 1 / .92; max-height: 34rem; background: #050509; }
+[data-try][data-try] .ti-mirror canvas { display: block; width: 100%; aspect-ratio: 1 / .82; max-height: 30rem; background: #06070c; }
+[data-try][data-try] .ti-cluster canvas { display: block; width: 100%; aspect-ratio: 1 / .78; max-height: 30rem; background: #050509; }
+[data-try][data-try] .ti-axes { fill: none; stroke: #555b6e; }
+[data-try][data-try] .ti-four svg text.ti-endt { text-anchor: end; }
+[data-try][data-try] .ti-model-line { fill: none; stroke: #cfd8ee; stroke-width: 2.2; }
+[data-try][data-try] .ti-gaps { fill: none; stroke: #ff8a5c; stroke-width: 1.5; stroke-dasharray: 3 3; }
+[data-try][data-try] .ti-measured { fill: var(--accent); }
+[data-try][data-try] .works-presets.ti-halves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .3rem; }
+[data-try][data-try] .works-presets.ti-halves button { width: 100%; margin: 0; padding-inline: .2rem; letter-spacing: 0; line-height: 1.2; }

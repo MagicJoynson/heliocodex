@@ -6,7 +6,7 @@ import { SIX, CIRCLE, EARTH_R, CANNON_UP, R0, HYDROGEN } from '../../lib/learn/t
 import CSS from './tryit.css?inline';
 import { NEPTUNES_TO_STAR, IN_SUNS, EARTH_KM, PER_KM, dwarfKm } from '../../lib/learn/tryit';
 
-interface Props { kind: 'tilt' | 'cannon' | 'startemp' | 'phases' | 'kepler' | 'transit' | 'zone' | 'doppler' | 'lens' | 'tides' | 'model' | 'hole' | 'dwarf' | 'expand' | 'rings' | 'ship' | 'fuel' | 'pulsar' | 'life' | 'parallax' | 'chirp' }
+interface Props { kind: 'tilt' | 'cannon' | 'startemp' | 'phases' | 'kepler' | 'transit' | 'zone' | 'doppler' | 'lens' | 'tides' | 'model' | 'hole' | 'dwarf' | 'expand' | 'rings' | 'ship' | 'fuel' | 'pulsar' | 'life' | 'parallax' | 'chirp' | 'halo' | 'arm' | 'mirror' | 'cluster' }
 const { kind } = Astro.props;
 const head = {
   tilt: ['Tilt the Earth', 'Lean the Earth more or less, choose a place, and see what happens to the length of its days.'],
@@ -19,6 +19,10 @@ const head = {
   lens: ['Bend the light', 'Slide a far galaxy along behind a nearer one, and watch what the nearer one’s gravity makes of it.'],
   tides: ['Move the Moon nearer', 'Bring the Moon closer or take it further away, and watch the two bulges of the sea. It shows the Moon’s part only: the Sun raises tides too.'],
   model: ['Choose your Sun', 'Shrink the Sun to something you can picture, with everything else shrunk to match, and see how far away it all lands.'],
+  halo: ['Weigh a galaxy', 'The dots are measured star speeds. Add unseen matter until the line from the model meets them.'],
+  arm: ['Follow a star through an arm', 'Run time forward and follow one marked star as it passes through the spiral arms.'],
+  mirror: ['Widen the mirror', 'Two stars sit very close together. Make the telescope’s mirror wider until you can tell them apart.'],
+  cluster: ['Age a star cluster', 'Its stars were born together. Let time pass and watch which ones go first.'],
   pulsar: ['Squeeze a star’s core', 'Squeeze the middle of a dying star down to the size of a city, and listen to what is left.'],
   life: ['Choose a star’s weight', 'Give a star more matter or less, and see how long it lives.'],
   parallax: ['Measure a star', 'Carry the Earth round the Sun and watch a near star move against the far ones.'],
@@ -48,6 +52,10 @@ const longest = {
   lens: ['Well to one side: one copy sits near where the galaxy really is, and a very faint one hides close to the middle. Altogether 1.2 times as much light reaches you as with nothing in the way.', 'A little off: you see two copies, a brighter one on the same side as the galaxy behind, and a fainter one opposite. Altogether 2.7 times as much light reaches you as with nothing in the way.'],
   tides: 'At 1.30 times today’s distance the Moon’s stretching of the Earth is 46% of what it is now, less than the Sun’s. The Sun would now raise the bigger tide.',
   model: 'With the Sun as a ball as tall as a front door, the Earth is a bead 18\u00a0mm wide, 215\u00a0m away, and Neptune is 6.46\u00a0km off. The nearest star is 57,700\u00a0km away, further than any two places on Earth are apart.',
+  halo: 'It fits. Within 80,000 light years of the centre, about 74% of the matter in this model gives no light. Nobody has yet caught any of it.',
+  arm: 'In an arm, the marked star slows and the others bunch round it, like cars in a jam.',
+  mirror: 'This mirror catches 31,000,000 times the light of your eye in the dark. It is too narrow to part the pair, however much you magnify.',
+  cluster: 'Only small, slow stars are left, with red giants among them. Astronomers read a cluster’s age from where this has got to.',
   pulsar: 'Collapse alone does not do this. Gas falling from a companion star spun it up, over millions of years. The record holder, in the cluster Terzan 5, still has its companion.',
   life: 'A red dwarf sips its fuel. The universe is not old enough for a single one to have died.',
   parallax: 'In September the star appears close to the middle of its swing. The further the star, the smaller the swing, and astronomers turn its size straight into a distance.',
@@ -356,6 +364,55 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
         <div class="ti-saybox"><p aria-hidden="true">Aboard, the way there measures about 350,000 light years, not 2.5 million.</p><p data-shrunk></p></div>
       </div>
     )}
+    {kind === 'halo' && (
+      <div class="ti-view ti-four ti-halo">
+        <canvas data-galaxy aria-hidden="true"></canvas>
+        <svg viewBox="0 0 360 172" aria-hidden="true">
+          <rect class="ti-space" width="360" height="172" />
+          <path class="ti-axes" d="M40 14V134H352" />
+          {[0, 100, 200].map((v) => <text class="ti-endt" x="35" y={138 - (v / 260) * 120}>{v}</text>)}
+          <text x="4" y="14">km/s</text>
+          {[[0, '0'], [7.67, '25,000'], [15.33, '50,000'], [23, '75,000']].map(([r, t]) => <text class="ti-mid" x={40 + (Number(r) / 27) * 312} y="150">{t}</text>)}
+          <text class="ti-endt" x="354" y="168">Light years from the centre</text>
+          <path class="ti-gaps" data-gaps />
+          <path class="ti-model-line" data-model />
+          {[[5.27, 226.8], [8.19, 228.9], [15.22, 217.1], [20.27, 199.8], [24.82, 198.4]].map(([r, v]) => <circle class="ti-measured" cx={40 + (r / 27) * 312} cy={134 - (v / 260) * 120} r="4.5" />)}
+        </svg>
+        <div class="ti-duo">
+          <p class="ti-pulls-you">The line<b data-miss></b></p>
+          <p class="ti-pulls-you">The galaxy drawn has<b data-share></b></p>
+        </div>
+      </div>
+    )}
+    {kind === 'arm' && (
+      <div class="ti-view ti-four ti-arm">
+        <canvas data-disc-arm aria-hidden="true"></canvas>
+        <button type="button" class="ti-drop" data-play>Let time run</button>
+        <div class="ti-duo">
+          <p class="ti-pulls-you">The marked star is<b data-where></b></p>
+          <p class="ti-pulls-you">Arms passed through<b data-passes></b></p>
+        </div>
+      </div>
+    )}
+    {kind === 'mirror' && (
+      <div class="ti-view ti-four ti-mirror">
+        <canvas data-eyepiece aria-hidden="true"></canvas>
+        <div class="ti-duo">
+          <p class="ti-pulls-you">You see<b data-seeing></b></p>
+          <p class="ti-pulls-you">Finest detail: as wide as<b data-fine></b></p>
+        </div>
+      </div>
+    )}
+    {kind === 'cluster' && (
+      <div class="ti-view ti-four ti-cluster">
+        <canvas data-cluster aria-hidden="true"></canvas>
+        <button type="button" class="ti-drop" data-play>Let it age</button>
+        <div class="ti-duo">
+          <p class="ti-pulls-you">Heaviest star still in its prime<b data-top></b></p>
+          <p class="ti-pulls-you">Its colour<b data-gone></b></p>
+        </div>
+      </div>
+    )}
     {kind === 'pulsar' && (
       <div class="ti-view ti-four ti-pulsar">
         <svg viewBox="0 0 360 330" aria-hidden="true">
@@ -659,6 +716,38 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
         </label>
       </>
     )}
+    {kind === 'halo' && (
+      <>
+        <label class="ti-slide ti-under">Unseen matter <output data-value></output>
+          <input type="range" min="0" max="1.6" step="0.01" value="0" />
+        </label>
+      </>
+    )}
+    {kind === 'arm' && (
+      <label class="ti-slide ti-under">Time passed <output data-value></output>
+        <input type="range" min="0" max="900" step="2" value="0" />
+      </label>
+    )}
+    {kind === 'mirror' && (
+      <>
+        <div class="works-presets ti-halves" role="group" aria-label="A real mirror">
+          <button type="button" data-v="2.4" aria-pressed="false">Hubble, 2.4 m</button><button type="button" data-v="39" aria-pressed="false">Extremely Large, 39 m</button>
+        </div>
+        <label class="ti-slide ti-under">Width of the mirror <output data-value></output>
+          <input type="range" min="-1" max="1.591" step="0.001" value="-0.3" />
+        </label>
+      </>
+    )}
+    {kind === 'cluster' && (
+      <>
+        <div class="works-presets ti-three" role="group" aria-label="Which cluster">
+          <button type="button" data-v="2000000" aria-pressed="true">Newborn</button><button type="button" data-v="125000000" aria-pressed="false">The Pleiades</button><button type="button" data-v="12100000000" aria-pressed="false">Messier 4</button>
+        </div>
+        <label class="ti-slide ti-under">Its age <output data-value></output>
+          <input type="range" min="6.301" max="10.114" step="0.001" value="6.301" />
+        </label>
+      </>
+    )}
     {kind === 'pulsar' && (
       <>
         <div class="works-presets ti-three" role="group" aria-label="Which core">
@@ -770,6 +859,10 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
       {kind === 'tides' && 'This shows the Moon’s part of the tide only. The stretching that raises it, the difference between the pull on one side of the Earth and the other, falls off as the cube of the distance. The bulges are drawn hugely too tall, and sizes and distances are not to scale. The Sun’s own tide and the Moon’s faster month when nearer are left out, and real coasts change the height and timing a great deal. Earth map: Solar System Scope, CC BY 4.0, from NASA imagery.'}
       {kind === 'model' && 'One scale for sizes and distances: the Sun 1.39 million km wide, the Earth 149.6 million km from it, Neptune 30 times further, and Proxima Centauri 4.25 light years away. Places are compared in a straight line from London, and rounded.'}
       {kind === 'ship' && 'Special relativity, for a steady speed all the way. Getting up to speed and stopping again are left out, and no ship we can build comes near these speeds. Distances: the nearest star 4.25 light years, the centre of the Milky Way about 27,000, Andromeda about 2.5 million. The drawing is not to scale. Earth map: Solar System Scope, CC BY 4.0, from NASA imagery.'}
+      {kind === 'halo' && <Fragment>A model, not a measurement: stars and gas of about 64 thousand million Suns in a bulge and a disc, worked as if round, and a round halo of unseen matter fitted to the dots, which are the Milky Way’s star speeds from <a href="https://arxiv.org/abs/1810.09466" rel="noopener">Eilers and others (2019)</a>. The haze is drawn only so that you can see where the unseen matter is. They put the whole halo at about 725 thousand million Suns. A <a href="https://arxiv.org/abs/2309.00048" rel="noopener">2023 study</a> finds the speeds falling faster far out, and a much lighter galaxy, but still mostly unseen. Dark matter is the leading explanation; nobody has yet caught any.</Fragment>}
+      {kind === 'arm' && 'A drawing of the idea that an arm is a jam that stars pass through, seen turning along with the arms so that they hold still. Stars are taken to move at 230 km a second. How fast a real galaxy’s pattern turns, and how long it lasts, are not settled; the rate here is our choice. Not a map of the Milky Way.'}
+      {kind === 'mirror' && 'Two equal stars a tenth of a second of arc apart, seen in green light through a perfect mirror, by the usual rule for the finest detail a round opening can part. Air blurs the view from the ground, so a telescope like the Extremely Large Telescope needs mirrors that correct for it, and does best in infrared. The picture’s brightness is evened out; a wider mirror also gathers far more light. Beyond a few metres the two points are drawn larger than they would be, so that you can see them.'}
+      {kind === 'cluster' && <Fragment>Star lifetimes are the lesson’s rough figures, so take the masses as a guide. The Pleiades are about 125 million years old (<a href="https://arxiv.org/abs/astro-ph/9804005" rel="noopener">Stauffer and others, 1998</a>) and Messier 4 about 12 billion (<a href="https://arxiv.org/abs/astro-ph/0401443" rel="noopener">Hansen and others, 2004</a>), each found by another method. A real globular cluster holds far more stars than are drawn, and heavy stars are rarer than shown.</Fragment>}
       {kind === 'pulsar' && <Fragment>A worked example. The starting size and spin, 3,000 km and once in 15 minutes, are our choice, and 25 turns a second is what follows if the core keeps all its spin. Real young pulsars vary. The two sizes are not drawn to the same scale, and the drawing turns far slower than the star, never flashing more than once a second. “Hear it” makes the pulses in your browser at their true rate. The fastest known, 716 turns a second, is from <a href="https://arxiv.org/abs/astro-ph/0601337" rel="noopener">Hessels and others (2006)</a>.</Fragment>}
       {kind === 'life' && 'Rough figures, the lesson’s own: about 3 trillion years at a tenth of the Sun’s mass, 10 billion for the Sun, 30 million at ten Suns and 3 million at twenty-five, with a smooth line between. A star’s make-up changes them too. The colours and sizes drawn are a guide only.'}
       {kind === 'parallax' && <Fragment>Parallaxes: Proxima Centauri 0.768, Sirius 0.379 and 61 Cygni 0.286 seconds of arc. The swing from one side of the orbit to the other is twice that, and the distance in parsecs is one divided by the parallax. A £1 coin is <a href="https://www.royalmint.com/discover/uk-coins/coin-design-and-specifications/one-pound-coin/" rel="noopener">23.43 mm across</a>. The months are each star’s own, with north at the top. The stars’ own drifting is left out, and the picture is not to scale.</Fragment>}
@@ -792,6 +885,7 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
   import { transit, habitable, shift, whileSeen } from '../../lib/learn/tryit-more';
   import { lens, tides, model, hole, dwarf, expand, rings, ship, fuel } from '../../lib/learn/tryit-space';
   import { pulsar, life, parallax, chirp } from '../../lib/learn/tryit-four';
+  import { halo, arm, mirror, cluster } from '../../lib/learn/tryit-eight';
   import { tint } from '../../lib/sky/star';
 
   // the Earth map is asked for only when the control is nearly in view
@@ -983,8 +1077,8 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
       addEventListener('resize', () => draw());
       // a preset starts the body on its way in to the Sun
       for (const b of buttons) b.addEventListener('click', () => { slider.value = b.dataset.e!; from = performance.now() / 1000 - 0.86 * (10 + 16 * Number(b.dataset.e)); draw(); });
-    } else if (kind === 'transit' || kind === 'zone' || kind === 'doppler' || kind === 'lens' || kind === 'tides' || kind === 'model' || kind === 'hole' || kind === 'dwarf' || kind === 'expand' || kind === 'rings' || kind === 'ship' || kind === 'fuel' || kind === 'pulsar' || kind === 'life' || kind === 'parallax' || kind === 'chirp') {
-      const make = { transit, zone: habitable, doppler: shift, lens, tides, model, hole, dwarf, expand, rings, ship, fuel, pulsar, life, parallax, chirp }[kind];
+    } else if (kind === 'transit' || kind === 'zone' || kind === 'doppler' || kind === 'lens' || kind === 'tides' || kind === 'model' || kind === 'hole' || kind === 'dwarf' || kind === 'expand' || kind === 'rings' || kind === 'ship' || kind === 'fuel' || kind === 'pulsar' || kind === 'life' || kind === 'parallax' || kind === 'chirp' || kind === 'halo' || kind === 'arm' || kind === 'mirror' || kind === 'cluster') {
+      const make = { transit, zone: habitable, doppler: shift, lens, tides, model, hole, dwarf, expand, rings, ship, fuel, pulsar, life, parallax, chirp, halo, arm, mirror, cluster }[kind];
       if (kind === 'tides' || kind === 'dwarf' || kind === 'ship') {
         const image = host.querySelector<SVGImageElement>('[data-earth]')!;
         near(host, () => loadMap().then((m) => image.setAttribute('href', fromAbove(m, 320)), () => {}));

@@ -287,3 +287,22 @@ export const CHIRP_SECONDS = 0.2;
 export const chirpHz = (left: number): number => (left > 0 ? Math.min(250, 35 * (CHIRP_SECONDS / left) ** 0.375) : 250);
 /** How far apart the pair are when the waves come `hz` times a second (they circle half as often), km, by Kepler's law. */
 export const chirpApartKm = (hz: number): number => Math.cbrt((1.327e20 * 65) / (Math.PI * hz) ** 2) / 1000;
+/**
+ * A simple model of the Milky Way's turning, for "Weigh a galaxy": a bulge of 9 and a disc of 55 thousand million
+ * Suns for the stars and gas, and a round halo of unseen matter fitted to the lesson's measured speeds (Eilers and
+ * others, 2019). `unseen` is 0 for no halo and 1 for the fitted one. Distances in kiloparsecs.
+ */
+const G_KPC = 4.30091e-6; // kpc (km/s)² per Sun
+export const seenSuns = (r: number): number => 0.9e10 * (r / (r + 0.5)) ** 2 + 5.5e10 * (1 - (1 + r / 2.6) * Math.exp(-r / 2.6));
+export const unseenSuns = (r: number, unseen = 1): number => (unseen * (178 * r / Math.hypot(r, 4.5)) ** 2 * r) / G_KPC;
+export const galaxyKmS = (r: number, unseen: number): number => Math.sqrt((G_KPC * (seenSuns(r) + unseenSuns(r, unseen))) / Math.max(0.05, r));
+/** The measured speeds: kiloparsecs from the centre, km a second. */
+export const MILKY_WAY = [[5.27, 226.8], [8.19, 228.9], [15.22, 217.1], [20.27, 199.8], [24.82, 198.4]] as const;
+/** The finest detail a mirror this wide can separate in green light, seconds of arc (Rayleigh's rule). */
+export const finestArcsec = (metres: number): number => (((1.22 * 550e-9) / metres) / RAD) * 3600;
+/** The heaviest star still on its long middle life in a cluster this old: `lifeYears` run backwards. */
+export const oldestMass = (years: number): number => {
+  let lo = 0.1, hi = 25;
+  for (let i = 0; i < 40; i++) { const mid = Math.sqrt(lo * hi); if (lifeYears(mid) > years) lo = mid; else hi = mid; }
+  return lo;
+};
