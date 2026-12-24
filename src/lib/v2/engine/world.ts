@@ -100,6 +100,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   (renderer as unknown as { onDeviceLost: (i: unknown) => void }).onDeviceLost = (info) => { console.warn('GPU lost', info); o.onLost?.(); };
   o.canvas.addEventListener('webglcontextlost', () => o.onLost?.());
   renderer.autoClear = false;
+  // the ride past HD 80606, drawn in place of the map while it runs; made when first asked for
+  let ride: import('./ride-80606').Ride | null = null, riding = false;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NoToneMapping;
   const backend = (renderer.backend as { isWebGPUBackend?: boolean }).isWebGPUBackend ? 'WebGPU' : 'WebGL 2';
@@ -884,6 +886,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     { const now = performance.now(); if (now - fpsAt >= 1000) { fpsShown = Math.round((fpsCount * 1000) / (now - fpsAt)); fpsCount = 0; fpsAt = now; } }
     const wall = Math.min(timer.getDelta(), 1);
     const dt = Math.min(wall, 0.1);
+    if (riding && ride) { ride.step(dt); ride.draw(renderer, o.canvas.clientWidth, o.canvas.clientHeight, wall * 1000); return; }
     // the governor ignores one-off stalls (a tab switch, a shader compiling)
     if (wall < 0.1) frameAvg += (wall * 1000 - frameAvg) * 0.05;
     if ((sinceAdjust += dt) > 1.5) {
@@ -1321,6 +1324,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       loadFar();
       const id = typeof view.target === 'string' ? view.target : '';
       if (!canFlyTo(id)) return Promise.reject(new Error(`cannot fly to ${id || 'that place yet'}`));
+      riding = false;
       const mine = ++asked;
       if (starToCome(id)) return deep.moreStars().then(() => (mine !== asked ? Promise.reject(abort('replaced by another flight')) : starOf(id) ? engine.flyTo(view, opts) : Promise.reject(new Error(`cannot fly to ${id}: the stars did not load`))));
       // a star that has its planets here is flown to as that system
@@ -1621,6 +1625,17 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     },
     get ringSystem() { return !!systems.near(flight.pos)?.rings; },
     /** at a system, or a planet, that is losing gas into a tail: the gas can be shown or put away */
+    /** at HD 80606 or its planet, where the ride can be taken */
+    get rideHere() { return !!systems.near(flight.pos) && focusKey.startsWith('sys:hd-80606'); },
+    startRide() {
+      return import('./ride-80606').then((m) => {
+        ride ??= m.createRide({ sharp: quality.tier >= 2, still: reduced });
+        ride.restart();
+        riding = true;
+      });
+    },
+    stopRide() { riding = false; },
+    get ride() { return riding ? ride : null; },
     get tailHere() { return !!systems.near(flight.pos) && systems.hasTail(focusKey); },
     set ultraviolet(on: boolean) { systems.gas = on; },
     get ultraviolet() { return systems.gas; },
