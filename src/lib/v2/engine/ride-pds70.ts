@@ -26,8 +26,7 @@ export function createGap(o: { sharp: boolean; still: boolean }): Ride {
     sky.add(new THREE.Points(g, new THREE.PointsMaterial({ color: colour, size, sizeAttenuation: false })));
   }
 
-  // ---- the dust. Distances in au; y is up, the belt lies flat, south-west to the right ----
-  const TILT = Math.tan(4.5 * D2R);
+  // ---- the dust. Distances in au; y is up, the disc lies flat ----
   const eye = uniform(new THREE.Vector3()), ax = uniform(new THREE.Vector3()), ay = uniform(new THREE.Vector3()), az = uniform(new THREE.Vector3()), gain = uniform(1), lumps = uniform(0), contrast = uniform(1), ringed = uniform(0);
   const STEPS = soft ? 22 : o.sharp ? 140 : 64;
   const dust = Fn(() => {
@@ -282,7 +281,7 @@ export function createGap(o: { sharp: boolean; still: boolean }): Ride {
     const dp = at.distanceTo(P), ap = Math.asin(Math.min(0.9, RP / dp)) / px;
     const dc = at.distanceTo(PC), ac = Math.asin(Math.min(0.9, RP / dc)) / px;
     lit.scale.setScalar(dc * px * 30);
-    tag(0, 'the star', s < 20 && !(narrow && s > 6) ? V(0, 0, 0) : null, 18);
+    tag(0, 'the star', s < 20 && !((narrow || height < 500) && s > 6) ? V(0, 0, 0) : null, 18);
     tag(1, 'planet b', (s > 6 && s < 16) || s >= 20 ? P : null, ap + 10);
     tag(2, 'planet c', s > 6 && s < 20 ? PC : null, ac + 10);
     // each planet as a point of light while too small to see
@@ -296,7 +295,7 @@ export function createGap(o: { sharp: boolean; still: boolean }): Ride {
 
   return {
     title: 'PDS 70',
-    about: 'A star only a few million years old, with two planets growing in a gap in its disc of gas and dust. The discs are brightened so you can see them. The ring, the gap, the inner disc and both planets follow pictures from the ALMA radio telescope and the Very Large Telescope. Planet b is 1.8 to 3.6 Jupiters across (studies disagree, and some of that may be dust round it). The shape of the gas falling on to it, the lanes in the small disc of planet c and the look of the clouds are imagined. The faint clumps and passing streaks are ours, to show movement.',
+    about: 'A star only a few million years old, with two planets growing in a gap in its disc of gas and dust. The discs are brightened so you can see them. The ring, the gap, the inner disc and both planets follow pictures from the ALMA radio telescope and the Very Large Telescope. Planet b is 1.4 to 3.7 Jupiters across (studies disagree, and some of that may be dust round it). The shape of the gas falling on to it, the lanes in the small disc of planet c and the look of the clouds are imagined. The faint clumps and passing streaks are ours, to show movement.',
     mapLabel: '',
     state(small: boolean): RideState {
       const far = at.length();
