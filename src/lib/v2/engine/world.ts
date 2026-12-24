@@ -1014,7 +1014,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     {
       // the star of a planet system being visited, given by its figures: it is drawn in place of the catalogue one
       const host = systems.near(cam);
-      const hostStar = host && !host.rings ? { at: systems.starPlace(host.id, system.jd())!, name: host.name, look: starLookOf(host.star.radiusSun, host.star.tempK) } : null;
+      const hostStar = host && !host.rings && !host.star.pulsarPeriodMs ? { at: systems.starPlace(host.id, system.jd())!, name: host.name, look: starLookOf(host.star.radiusSun, host.star.tempK) } : null;
       // the star last flown to is drawn as a disc while you are beside it, in place of its point of light
       const at = hostStar?.at ?? (starAim >= 0 ? starOf(`star:${starAim}`) : null);
       const rel = at ? sub(at, cam) : null;
@@ -1402,6 +1402,9 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
           focusHold = view.reach * 8;
           to = { centre: () => star.centre, radius: radOf(id) };
           endDist = (view.reach * 1.12) / half; endDir = view.dir;
+          // a pulsar is the thing to see: you arrive beside it, and pull back for its planets
+          const close = systems.pulsarView(id);
+          if (close) { endDist = close.dist * Math.max(1, 0.8 / camera.aspect); endDir = close.dir; }
         } else {
           endDist = radOf(id) * arrive(); focusHold = endDist * 30;
           to = { centre: () => posOf(id), radius: radOf(id) };

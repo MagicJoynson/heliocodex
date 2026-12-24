@@ -6,12 +6,14 @@ import { radecToEngine, PC } from './deep';
 import { glowOf } from './star-size';
 import { planetSurface, type PlanetKind } from './planet-surface';
 import { planetTail } from './planet-tail';
+import { createPulsar, pulsarNote, PULSAR_STAND } from './pulsar';
 import { createRings, createRingSizes, ringFrame, ringRoute, ringView, type RingFrame, RING_R } from './ring-world';
 import { AU, add, len, norm, scale, sub, cross, dot, type V3 } from './vec';
 
 export interface SystemFile {
   id: string; name: string; about: string; raDeg: number; decDeg: number; distancePc: number; source: string; sourceUrl: string;
-  star: { radiusSun: number; tempK: number };
+  /** `pulsarPeriodMs`: the star is a pulsar, spinning once in this long (drawn by pulsar.ts) */
+  star: { radiusSun: number; tempK: number; pulsarPeriodMs?: number };
   /** how far the orbits are tipped from face on to our line of sight, degrees; left out, they are seen edge-on */
   incDeg?: number;
   /** a second sun circling the first: how far apart, how often, and what share of that the first stands from their centre */
@@ -114,7 +116,9 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
     star.frustumCulled = glow.frustumCulled = false;
     const rings = s.ringed ? createRings(s.ringed, o.sharp) : null;
     const sizes = s.ringed ? createRingSizes(s.ringed) : null;
+    const pulsar = s.f.star.pulsarPeriodMs ? createPulsar({ radiusM: s.f.star.radiusSun * SUN_R, axis: s.n, still: o.still }) : null;
     if (rings && sizes) holder.add(rings.holder, sizes.holder);
+    else if (pulsar) holder.add(pulsar.group);
     else holder.add(star, glow);
     // (drawn as the glow is, from where each pixel lies across the square: a hard heart in a glare of the star's colour)
     const glint = new THREE.SpriteNodeMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
@@ -195,7 +199,7 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
     });
     o.scene.add(holder);
     if (rings) mercury.visible = false;
-    return { holder, star, glow, point, shine, second, orbits, mercury, planets, sights, rings, sizes, tails };
+    return { holder, star, glow, point, shine, second, orbits, mercury, planets, sights, rings, sizes, tails, pulsar };
   }
 
   let mercury = false;
@@ -227,6 +231,7 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
       const r = isSystemId(id) ? ref(id) : null;
       if (!r) return undefined;
       if (r.i < 0 && r.s.f.rings) return among ? 'Down among the rings. This close-up is ours: nobody knows what they are made of, and the lumps are drawn far too large' : `${r.s.f.note}`;
+      if (r.i < 0 && r.s.f.star.pulsarPeriodMs) return `${pulsarNote(r.s.f.star.pulsarPeriodMs, !!o.still)}. ${r.s.f.note ?? ''}`.trim();
       if (r.i < 0) return `${r.s.f.about}. ${r.s.f.note ?? 'Sizes and orbits are measured. Every look is a guess: nobody has seen these surfaces'}`;
       if (r.s.f.planets[r.i].say) return r.s.f.planets[r.i].say;
       if (r.s.f.planets[r.i].radiusEstimated) return `${r.s.f.planets[r.i].lead ? `${r.s.f.planets[r.i].lead} ` : ''}This look is a guess and the size an estimate. The year is measured, and it ${r.s.f.planets[r.i].leastMass}. ${r.s.f.planets[r.i].look}${held(r.s.f.planets[r.i])}`;
@@ -413,6 +418,12 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
     hasTail(id: string) { const r = isSystemId(id) ? ref(id) : null; return !!r && (r.i < 0 ? r.s.f.planets.some((p) => p.tail) : !!r.s.f.planets[r.i].tail); },
     /** how far off to arrive at a planet with a tail, to see the head of it; metres */
     standOff(id: string, narrow: boolean): number | null { const r = isSystemId(id) ? ref(id) : null, p = r && r.i >= 0 ? r.s.f.planets[r.i] : null; return p?.tail ? (narrow ? 38 : 34) * (p.radiusEarth / 3.65) * EARTH_R : null; },
+    /** where a pulsar is best seen from: close beside it, its beams across the view */
+    pulsarView(id: string): { dist: number; dir: V3 } | null {
+      const r = isSystemId(id) ? ref(id) : null;
+      if (!r || r.i >= 0 || !r.s.f.star.pulsarPeriodMs) return null;
+      return { dist: PULSAR_STAND * r.s.f.star.radiusSun * SUN_R, dir: norm(add(norm(cross(r.s.n, [0, 1, 0])), scale(r.s.n, 0.22))) };
+    },
     /** draw what has to be drawn before the view itself */
     prepare(renderer: THREE.WebGPURenderer, camera: THREE.Camera) { for (const s of list) if (s.group?.holder.visible) for (const t of s.group.tails) t.tail.prepare(renderer, camera); },
     /** in a system with rings, whether the sheet lies across the way to something far off: its name must not be written over them */
@@ -462,11 +473,12 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
         // out where the whole system is in view the star is a shining point; nearer, its own disc takes over
         const across = (2 * s.f.star.radiusSun * SUN_R * pxPerRad) / len(rel);
         g.shine.value = 1 - THREE.MathUtils.smoothstep(across, 8, 30);
-        g.point.visible = !s.f.companion && g.shine.value > 0.01;
+        g.point.visible = !s.f.companion && !g.pulsar && g.shine.value > 0.01;
         // drawn no further off than this: a square laid out at its true distance comes out torn from across a wide system
         const off = Math.min(len(rel), 1e10), place = sub(scale(norm(rel), off), rel);
         g.point.position.set(place[0], place[1], place[2]);
         g.point.scale.setScalar(off * 0.07);
+        g.pulsar?.update(rel, pxPerRad);
         if (s.f.companion) {
           const at = suns(s, jd);
           g.star.position.set(at.a[0], at.a[1], at.a[2]);
