@@ -33,8 +33,8 @@ export interface Exoplanet {
   sources: { label: string; url: string }[];
 }
 
-/** Flights that are live in the 3D view. Empty until the planet systems are released. */
-export const LIVE_FLIGHTS = new Set<string>();
+/** Flights that are live in the 3D view. A planet page shows its fly button only for these. */
+export const LIVE_FLIGHTS = new Set<string>([...'bcdefgh'].map((l) => `sys:trappist-1.${l}`).concat('sys:proxima.b'));
 
 export const EXOPLANETS: Exoplanet[] = [
   {
@@ -119,7 +119,7 @@ export const EXOPLANETS: Exoplanet[] = [
       { key: 'distance', label: '', value: 'About 370', unit: 'light years', note: 'From the measured distance of its star, 113 parsecs.' },
       { key: 'size', label: '', value: '1.8 to 3.6', unit: 'Jupiters across', note: 'What we measure may be dust round the planet, wider than the planet itself.' },
       { key: 'temperature', label: '', value: 'About 900', unit: '°C', note: 'Readings of its light range from about 800 to 1,100 °C.' },
-      { key: 'mass', label: '', value: 'Under 10', unit: 'Jupiters', note: 'The best estimate is about 3, from the orbits of the two planets (2021).' },
+      { key: 'mass', label: '', value: 'Under 10', unit: 'Jupiters', note: 'Models of its brightness suggest about 3. The orbits of the two planets give only the upper limit (2021).' },
       { key: 'orbit', label: 'From its star', value: 'About 21', unit: 'Earth distances', note: 'That is 21 times the Earth’s distance from the Sun, a little further out than Uranus. Its path is slightly oval.' },
       { key: 'type', label: '', value: 'Gas giant', note: 'Still forming. The star is about 5 to 8 million years old.' },
     ],

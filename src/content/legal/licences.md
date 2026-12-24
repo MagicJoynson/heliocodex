@@ -44,6 +44,8 @@ The photographs on the planet pages are from NASA missions and photographers. Ea
 
 **Pictures from ESA/Hubble, ESA/Webb and ESO.** Pictures from the Hubble and Webb space telescopes that ESA/Hubble or ESA/Webb have released, and pictures from ESO, are shared under the [Creative Commons Attribution 4.0 International licence](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0). Each carries its full credit, in the words its release page gives, and "CC BY 4.0" beside it.
 
+**The picture of HR 8799.** The picture of the planets of HR 8799, on the page about HR 8799 b, is from the [International Gemini Observatory](https://noirlab.edu/public/images/gemini0808a/) and is shared under CC BY 4.0. We cut off a line at the bottom and made it smaller.
+
 **Pictures from ESA's Rosetta mission.** The picture of comet 67P is from the Rosetta navigation camera and is shared by the European Space Agency under the [Creative Commons Attribution-ShareAlike 3.0 IGO licence](https://creativecommons.org/licenses/by-sa/3.0/igo/) (CC BY-SA 3.0 IGO). It is credited "ESA/Rosetta/NAVCAM". We have only recompressed it. If you adapt it, you must share your version under the same licence and say what you changed. ESA does not endorse Heliocodex.
 
 **Pictures with more than one agency in the credit.** Some NASA pictures also credit a partner, such as the German Aerospace Center (DLR) on some pictures from Dawn and Galileo. We show the credit exactly as NASA gives it.
@@ -90,6 +92,7 @@ The Earth-by-night map is built from NASA's Black Marble, and the Earth-by-day m
 | Proxima Centauri’s planets b and d in the 3D view: least masses and orbits, and the star’s size | [Suárez Mascareño et al. 2025](https://arxiv.org/abs/2507.21751), *Astronomy & Astrophysics* | Individual cited values. The planets’ widths are our estimates from their masses, and their places on their orbits are guesses; the view says so |
 | Constellation figures | [d3-celestial](https://github.com/ofrohn/d3-celestial) by Olaf Frohn, © 2015 | BSD 3-Clause licence. The full notice is in [this file](/data/deep/constellations.LICENSE.txt). |
 | Stars with known planets, marked in the 3D view: their names, positions, distances and number of planets | [Extrasolar Planets Encyclopaedia](https://exoplanet.eu), accessed 23 December 2026, grouped by star and unit-converted by Heliocodex | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Our file made from it is shared under the same licence. |
+| Some figures on the pages about planets round other stars, such as distances. Each page says which | [Extrasolar Planets Encyclopaedia, exoplanet.eu](https://exoplanet.eu/), downloaded 23 December 2026, rounded and unit-converted by Heliocodex | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Planet sizes, masses, gravity, temperatures and moon counts | NASA's [Space Science Data Coordinated Archive](https://nssdc.gsfc.nasa.gov/planetary/factsheet/) planetary fact sheets | NASA data, used under NASA's guidelines |
 | Positions of the planets | [NASA/JPL Solar System Dynamics](https://ssd.jpl.nasa.gov/planets/approx_pos.html), approximate positions of the major planets, and [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) | NASA/JPL data, used under NASA's guidelines |
 | Meteor shower dates, rates and speeds on the Sky this week page | The International Meteor Organization's [2026 Meteor Shower Calendar](https://www.imo.net/files/meteor-shower/cal2026.pdf), Table 5, Working List of Visual Meteor Showers | Individual cited values, credited to the IMO |
@@ -158,6 +161,7 @@ We look at every message promptly, normally within 5 working days. Where somethi
 
 We update this page when we add a new source, picture or tool, and change the date at the top.
 
+- **24 December 2026, later.** Added the pages about planets round other stars: their figures from exoplanet.eu, and the picture of HR 8799 from the International Gemini Observatory.
 - **24 December 2026.** Added the Extrasolar Planets Encyclopaedia (exoplanet.eu) as the source of the stars with known planets marked in the 3D view.
 - **23 December 2026, later.** The chart of planets round other stars in the lesson on the kinds of planet out there is now drawn from exoplanet.eu (CC BY 4.0) in place of the NASA Exoplanet Archive's table.
 - **23 December 2026.** Replaced the Great Red Spot picture on the Jupiter page with one from Voyager 1 (NASA/JPL), and removed the example that described the old one.

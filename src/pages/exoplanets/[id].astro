@@ -13,7 +13,7 @@ export function getStaticPaths() {
 }
 const p = EXOPLANETS.find((x) => x.id === Astro.params.id)!;
 const lessons = (await allLessons()).filter((l) => p.lessons.includes(l.id));
-const crumbs: [string, string][] = [['Universe', '/universe']];
+const crumbs: [string, string][] = [['Other worlds', '/exoplanets']];
 const headHtml = head({ crumbs, name: p.name, kind: p.kindLine ?? `Planet of the star ${p.star}, in ${p.constellation}`, lead: p.lead });
 const live = (go?: string) => !!go && LIVE_FLIGHTS.has(go);
 const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -107,7 +107,7 @@ const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
   .exo-scale .disc.earth { background: var(--ink-soft); }
   .exo-scale.giant { --u: 3rem; }
   .exo-scale .range { display: flex; align-items: center; justify-content: center; width: calc(var(--r) * var(--u)); height: calc(var(--r) * var(--u)); border-radius: 50%; border: 1px dashed var(--accent); }
-  .exo-scale.giant figcaption, .exo-scale.small-world figcaption { margin-top: 1rem; }
+  .exo-scale figcaption { margin-top: 1rem; }
   .exo-scale.small-world { --u: 3rem; }
   .exo-record .rec-go a { line-height: 1.8; }
   .exo-k { font: 400 .9375rem/1.4 var(--r-serif); color: var(--ink-faint); margin: 1.4rem 0 .6rem; }

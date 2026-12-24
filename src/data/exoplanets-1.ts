@@ -27,7 +27,7 @@ export const BATCH_1: Exoplanet[] = [
       distance('50'),
       cell('mass', '0.48', 'Jupiters', 'Measured in 2017 from water in its own air.'),
       cell('orbit', '4.2', 'days', 'It goes round its star in about four days.', 'Its year'),
-      cell('orbit', '7.8', 'million km', 'About a seventh of Mercury’s distance from the Sun.', 'From its star'),
+      cell('orbit', '7.9', 'million km', 'About a seventh of Mercury’s distance from the Sun.', 'From its star'),
       cell('size', 'Not measured', '', 'It does not pass in front of its star. Estimates run from about 1 to 1.9 Jupiters across.'),
       cell('type', 'Gas giant', '', 'The first of the kind now called hot Jupiters.'),
     ],
@@ -38,7 +38,7 @@ export const BATCH_1: Exoplanet[] = [
         'In 2017 astronomers picked out water in its air.',
       ] },
       { title: 'If you hovered beside it', paras: [
-        'The star would rule your sky. It is much like the Sun, but would look about twenty times as wide as the Sun does from the Earth.',
+        'The star would rule your sky. It is much like the Sun, but would look more than twenty times as wide as the Sun does from the Earth.',
         'Planets this close are expected to keep one face to their star, so one half would have endless day. This has not been measured here.',
         'Below you there would be only deeper and deeper gas.',
       ] },
@@ -86,6 +86,7 @@ export const BATCH_1: Exoplanet[] = [
     sources: [
       { label: 'Hu and others (2024): the air, size, mass and temperature', url: 'https://arxiv.org/abs/2405.04744' },
       { label: 'von Braun and others (2011): the size of the star', url: 'https://arxiv.org/abs/1106.1152' },
+      { label: 'Winn and others (2011): the length of its year', url: 'https://arxiv.org/abs/1104.5230' },
       eu,
     ],
   },
@@ -181,7 +182,7 @@ export const BATCH_1: Exoplanet[] = [
     cells: [
       distance('63'),
       cell('size', 'About 1.5', 'Jupiters across', 'More than sixteen times as wide as the Earth.'),
-      cell('mass', 'About 9', 'Jupiters', 'From the orbits and the pull on its star (2020).'),
+      cell('mass', 'About 9', 'Jupiters', 'From the orbits and the pull on its star (2021).'),
       cell('temperature', 'About 1,300', '°C', 'Still hot from its making.'),
       cell('orbit', 'About 10', 'Earth distances', 'About as far out as Saturn is from the Sun. One lap takes about 21 years.', 'From its star'),
       cell('day', 'About 8', 'hours', 'Its equator moves at nearly 100,000 km an hour.', 'Its day'),
@@ -213,7 +214,7 @@ export const BATCH_1: Exoplanet[] = [
   },
   {
     id: 'hr-8799-b', name: 'HR 8799 b', star: 'HR 8799', constellation: 'Pegasus',
-    summary: 'HR 8799 b is the outermost of four giant planets photographed round a young star about 128 light years away.',
+    summary: 'HR 8799 b is the outermost of four giant planets photographed round a young star about 133 light years away.',
     lead: 'The outermost of four giants photographed circling one star.',
     checked: { what: 'Distance, size, mass, temperature, year and orbit', on: ON },
     picture: {
@@ -223,7 +224,7 @@ export const BATCH_1: Exoplanet[] = [
     },
     beside: { what: 'Jupiter', lo: 1.2, hi: 1.2 },
     cells: [
-      cell('distance', 'About 128', 'light years', 'From the measured distance of its star, 39.4 parsecs.'),
+      cell('distance', 'About 133', 'light years', 'From the measured distance of its star, 40.8 parsecs.'),
       cell('size', 'About 1.2', 'Jupiters across', 'From models fitted to its light (2008).'),
       cell('mass', '5 to 11', 'Jupiters', 'From its brightness, using models of young planets (2008).'),
       cell('temperature', '600 to 850', '°C', 'Studies in 2008 and 2011 read its light differently.'),
@@ -247,22 +248,22 @@ export const BATCH_1: Exoplanet[] = [
     ],
     lessons: ['how-planets-are-found', 'how-the-planets-formed'],
     sources: [
-      { label: 'Marois and others (2008): the first three planets, distance, size, mass and year', url: 'https://arxiv.org/abs/0811.2606' },
+      { label: 'Marois and others (2008): the first three planets, size, mass and year', url: 'https://arxiv.org/abs/0811.2606' },
       { label: 'Marois and others (2010): the fourth planet', url: 'https://arxiv.org/abs/1011.4918' },
       { label: 'Barman and others (2011): water, clouds and temperature', url: 'https://arxiv.org/abs/1103.3895' },
-      { label: 'Balmer and others (2025): carbon dioxide', url: 'https://arxiv.org/abs/2503.13608' },
+      { label: 'Balmer and others (2025): carbon dioxide and the distance', url: 'https://arxiv.org/abs/2503.13608' },
       { label: 'Gemini Observatory, image gemini0808a: the photograph', url: 'https://noirlab.edu/public/images/gemini0808a/' },
     ],
   },
   {
     id: 'pso-j318.5-22', name: 'PSO J318.5-22', star: '', kindLine: 'A planet with no star, in Capricornus', constellation: 'Capricornus',
-    summary: 'PSO J318.5-22 is a body the size of a giant planet that drifts alone about 80 light years away, circling no star.',
+    summary: 'PSO J318.5-22 is a body the size of a giant planet that drifts alone about 72 light years away, circling no star.',
     lead: 'A world the size of a giant planet, drifting with no star at all.',
     checked: { what: 'Distance, size, mass, temperature, age and day length', on: ON }, 
     picture: drawing('pso-j318.5-22', 'A drawn globe glowing dull orange through dark cloud.', 'It has been seen only as a faint dot, and we have no picture of it that we may use. The patches are guesses.'),
     beside: { what: 'Jupiter', lo: 1.4, hi: 1.53 },
     cells: [
-      cell('distance', 'About 80', 'light years', 'Measured from its own slight shift as the Earth goes round the Sun.'),
+      cell('distance', 'About 72', 'light years', 'Measured in 2016 from its own slight shift as the Earth goes round the Sun.'),
       cell('size', '1.4 to 1.5', 'Jupiters across', 'Two sets of models of young bodies give slightly different widths.'),
       cell('mass', 'About 6.5', 'Jupiters', 'From models of young bodies (2013).'),
       cell('temperature', 'About 890', '°C', 'Its own heat: there is no star to warm it.'),
@@ -286,7 +287,8 @@ export const BATCH_1: Exoplanet[] = [
     ],
     lessons: ['brown-dwarfs', 'how-planets-are-found'],
     sources: [
-      { label: 'Liu and others (2013): the discovery, distance, size, mass and temperature', url: 'https://arxiv.org/abs/1310.0457' },
+      { label: 'Liu and others (2013): the discovery, size, mass and temperature', url: 'https://arxiv.org/abs/1310.0457' },
+      { label: 'Liu and others (2016): the distance', url: 'https://arxiv.org/abs/1612.02426' },
       { label: 'Biller and others (2018): the length of its day and its clouds', url: 'https://arxiv.org/abs/1712.03746' },
     ],
   },
