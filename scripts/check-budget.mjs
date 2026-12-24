@@ -1,4 +1,4 @@
-// Page-weight budget. Run after the build (`npm run build` does it). It only warns: it always exits 0.
+// Page-weight budget. Run after the build (`npm run build` does it). Over a limit, or unable to measure, fails the build.
 // Text (HTML, JavaScript, CSS) is measured after Brotli compression, as the host sends it. Pictures and textures are measured as stored.
 import { readdirSync, statSync, readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -59,6 +59,6 @@ try {
   failed = true;
   console.warn(`Budget check could not run: ${e.message}`);
 }
-if (failed) process.exitCode = 0;
-else if (warnings.length) console.warn(`\nPage-weight budget: ${warnings.length} over\n` + warnings.map((w) => `  over budget, ${w}`).join('\n') + '\n');
+if (failed) process.exitCode = 1;
+else if (warnings.length) process.exitCode = 1, console.error(`\nPage-weight budget: ${warnings.length} over\n` + warnings.map((w) => `  over budget, ${w}`).join('\n') + '\n');
 else console.log('Page-weight budget: all within limits');

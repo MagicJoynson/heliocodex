@@ -180,7 +180,6 @@ body:has(.reading-head.with-pic) { overflow-x: clip; }
 .fold > summary::-webkit-details-marker { display: none; }
 .fold > summary::after { content: '+'; }
 .fold[open] > summary::after { content: '\2212'; }
-.fold .fold-min { font: 400 .9375rem/1 var(--r-serif); color: var(--ink-faint); }
 .fold[open] > summary { margin-bottom: 1.6rem; }
 .fold > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 

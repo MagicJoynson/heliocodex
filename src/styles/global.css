@@ -107,9 +107,6 @@ p { margin: 0 0 1em; max-width: 33em; } /* 33em, not 66ch: the same width in Spe
   color: var(--ink-soft); text-shadow: 0 0 6px #000, 0 0 2px #000; white-space: nowrap;
 }
 .scene-label:hover, .scene-label.is-selected { color: var(--accent); }
-.stage-title { position: absolute; left: var(--gutter); top: 24px; pointer-events: none; max-width: 28ch; }
-.stage-title h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
-.stage-title p { color: var(--ink-soft); font-size: 0.95rem; margin-top: 8px; }
 
 .controls {
   position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%);
@@ -143,14 +140,6 @@ p { margin: 0 0 1em; max-width: 33em; } /* 33em, not 66ch: the same width in Spe
 
 /* index rows */
 .wrap { padding: 0 var(--gutter); max-width: var(--page); margin: 0 auto; }
-.section-pad { padding-top: 72px; padding-bottom: 72px; }
-.body-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
-.body-table th { text-align: left; font: 400 .9375rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); padding: 0 12px 12px 0; border-bottom: 1px solid var(--line); }
-.body-table td { padding: 14px 12px 14px 0; border-bottom: 1px solid var(--line); vertical-align: baseline; }
-.body-table td.num, .body-table th.num { text-align: right; font-family: var(--mono); }
-.body-table a { font: 400 1.25rem var(--serif); text-decoration: none; }
-.body-table a:hover { color: var(--accent); }
-.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 10px; }
 .table-scroll { overflow-x: auto; }
 
 /* body page */
