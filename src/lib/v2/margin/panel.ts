@@ -133,7 +133,7 @@ export function mountMargin(engine: Engine): void {
       // one or two worlds read better as a sentence each than as a table
       s.planets.length <= 2 ? el('ul', null, ...s.planets.map((x) => el('li', null, el('p', null, el('b', null, `${x.letter}: `), x.line ?? '')))) : el('table', { class: 'm-table' },
         el('thead', null, el('tr', null, ...['World', 'Width, Earth 1', 'Year, days', 'Starlight, Earth 1'].map((t) => el('th', { scope: 'col' }, t)))),
-        el('tbody', null, ...s.planets.map((x) => el('tr', x === here ? { 'aria-current': 'true' } : null, el('th', { scope: 'row' }, x.letter), el('td', null, x.radiusEstimated ? `about ${to(x.radiusEarth, 1)}, a guess` : to(x.radiusEarth, 2)), el('td', null, to(x.periodDays, 1)), el('td', null, to(x.lightEarth, 2)))))),
+        el('tbody', null, ...s.planets.map((x) => el('tr', x === here ? { 'aria-current': 'true' } : null, el('th', { scope: 'row' }, x.letter), el('td', null, x.radiusEstimated ? `about ${to(x.radiusEarth, 1)}, a guess` : to(x.radiusEarth, 2)), el('td', null, to(x.periodDays, 1)), el('td', null, x.lightEarth < 0.1 ? String(Number(x.lightEarth.toPrecision(2))) : to(x.lightEarth, 2)))))),
       el('p', { class: 'm-src' }, s.note ? `${s.note}. ${s.aside ?? ''} Source: ` : 'Sizes and orbits: ', el('a', { href: s.sourceUrl, target: '_blank', rel: 'noopener' }, s.source)),
       // the way to the page about a world here: the one you are at, or the one the system is known for
       el('div', { class: 'm-acts' }, ...(here ? [here] : s.planets.filter((x) => x.page)).filter((x) => x.page).map((x) => el('a', { class: 'm-act', href: `/exoplanets/${x.page}` }, `Read about ${s.name} ${x.letter}`)),

@@ -1,7 +1,7 @@
 {
   "id": "55-cancri",
   "name": "55 Cancri",
-  "about": "Five planets, one with seas of lava",
+  "about": "Five planets, one perhaps with seas of lava",
   "note": "Only e’s width is measured. The other widths are estimates, and every look is a guess",
   "raDeg": 133.1492,
   "decDeg": 28.3308,
@@ -16,10 +16,10 @@
   "catalogueName": "Copernicus",
   "glint": "55 Cnc A",
   "planets": [
-    { "letter": "e", "page": "55-cancri-e", "periodDays": 0.736546, "transitBjd": 2455962.0, "aAu": 0.016, "radiusEarth": 1.86, "lightEarth": 2480.0, "kind": "lava", "drawnAs": {"name": "55 Cnc Ae", "tempK": 2400, "seed": 1}, "look": "A rocky ball with seas of molten rock", "line": "A year shorter than a day. Nearly twice as wide as the Earth." },
+    { "letter": "e", "page": "55-cancri-e", "periodDays": 0.736546, "transitBjd": 2455962.0, "aAu": 0.016, "radiusEarth": 1.95, "lightEarth": 2480.0, "kind": "lava", "drawnAs": {"name": "55 Cnc Ae", "tempK": 2400, "seed": 1}, "look": "A rocky ball with seas of molten rock", "line": "A year shorter than a day. Nearly twice as wide as the Earth." },
     { "letter": "b", "periodDays": 14.651552, "transitBjd": 2453035.0, "aAu": 0.118, "radiusEarth": 10.09, "lightEarth": 45.6, "kind": "hotgiant", "look": "A banded ball of gas", "radiusEstimated": true, "leastMass": "has at least four fifths of Jupiter’s mass", "line": "15 days a year." },
     { "letter": "c", "periodDays": 44.3936, "transitBjd": 2453983.0, "aAu": 0.247, "radiusEarth": 6.73, "lightEarth": 10.4, "kind": "neptune", "look": "A ball of gas wrapped in cloud", "radiusEstimated": true, "leastMass": "has at least a sixth of Jupiter’s mass", "line": "44 days a year." },
     { "letter": "f", "periodDays": 260.58, "transitBjd": 2451878.0, "aAu": 0.802, "radiusEarth": 6.16, "lightEarth": 0.987, "kind": "gas", "look": "A ball of gas wrapped in cloud", "radiusEstimated": true, "leastMass": "has at least a seventh of Jupiter’s mass", "line": "261 days a year." },
-    { "letter": "d", "periodDays": 4799.0, "transitBjd": 2453490.0, "aAu": 5.6, "radiusEarth": 12.33, "lightEarth": 0.0202, "kind": "banded-ice", "look": "A cold banded giant", "radiusEstimated": true, "leastMass": "is estimated to pull like a small giant", "line": "About 13 years a lap, further out than Jupiter is from the Sun." }
+    { "letter": "d", "periodDays": 4799.0, "transitBjd": 2453490.0, "aAu": 5.6, "radiusEarth": 12.33, "lightEarth": 0.0202, "kind": "banded-ice", "look": "A cold banded giant", "radiusEstimated": true, "leastMass": "has at least three times Jupiter’s mass", "line": "About 13 years a lap, further out than Jupiter is from the Sun." }
   ]
 }

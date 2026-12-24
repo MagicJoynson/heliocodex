@@ -817,6 +817,8 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     // a world right at the edge sits under the Codex tab's strip, where the view is cut off: its name moves in to end at that strip, and loses its ring
     const nudge = flip && !set && x + 8 > limit ? x + 8 - limit : 0;
     x -= nudge;
+    // a planet's own dot can stand in that strip too: its name, set to the left, is drawn in far enough to be kept
+    if (flip && set && go.startsWith('sys:')) x -= Math.max(0, x + 8 - limit);
     const bx = flip ? x - w + 8 : x;
     if (bx < notchL + 6 || ((fig || set) && bx + w > limit)) return false;
     if (y < (set ? 70 : 128) || (set && y > view.heightPx - 20)) return false; // nothing is named under the header or the scale strip

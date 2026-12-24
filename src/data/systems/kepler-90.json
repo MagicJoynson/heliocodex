@@ -17,7 +17,7 @@
   "planets": [
     { "letter": "b", "periodDays": 7.008151, "transitBjd": 2454970.8, "aAu": 0.074, "radiusEarth": 1.31, "lightEarth": 324.0, "kind": "baked", "look": "A scorched rocky ball", "line": "7 days a year. A little wider than the Earth." },
     { "letter": "c", "periodDays": 8.719375, "transitBjd": 2454872.5, "aAu": 0.089, "radiusEarth": 1.19, "lightEarth": 224.0, "kind": "baked", "look": "A scorched rocky ball", "line": "9 days a year." },
-    { "letter": "i", "periodDays": 14.44912, "transitBjd": 2455644.2, "aAu": 0.2, "radiusEarth": 1.32, "lightEarth": 44.3, "kind": "rocky", "look": "A hot rocky ball", "line": "14 days a year. Found in 2017 by a computer trained to spot faint dips." },
+    { "letter": "i", "periodDays": 14.44912, "transitBjd": 2455644.2, "aAu": 0.123, "radiusEarth": 1.32, "lightEarth": 117.0, "kind": "baked", "look": "A scorched rocky ball", "line": "14 days a year. Found in 2017 by a computer trained to spot faint dips." },
     { "letter": "d", "periodDays": 59.73667, "transitBjd": 2454992.0, "aAu": 0.32, "radiusEarth": 2.87, "lightEarth": 17.3, "kind": "neptune", "look": "A ball of gas wrapped in cloud", "line": "60 days a year." },
     { "letter": "e", "periodDays": 91.93913, "transitBjd": 2454967.2, "aAu": 0.42, "radiusEarth": 2.66, "lightEarth": 10.1, "kind": "neptune", "look": "A ball of gas wrapped in cloud", "line": "92 days a year." },
     { "letter": "f", "periodDays": 124.9144, "transitBjd": 2455087.8, "aAu": 0.48, "radiusEarth": 2.88, "lightEarth": 7.69, "kind": "neptune", "look": "A ball of gas wrapped in cloud", "line": "125 days a year." },
