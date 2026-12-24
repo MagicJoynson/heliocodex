@@ -8,10 +8,10 @@ const EU = 'Distance from the exoplanet.eu catalogue, downloaded 23 December 202
 const eu = { label: 'The Extrasolar Planets Encyclopaedia, exoplanet.eu (CC BY 4.0): the distance', url: 'https://exoplanet.eu/' };
 
 const cell = (key: Cell['key'], value: string, unit: string, note: string, label = ''): Cell => ({ key, label, value, unit, note });
-const distance = (ly: string) => cell('distance', `About ${ly}`, 'light years', 'The catalogue’s figure for its star.');
+const distance = (ly: string) => cell('distance', `About ${ly}`, 'light years', 'From the exoplanet.eu catalogue.');
 
 const drawing = (id: string, alt: string, note = 'Nobody has seen its face. The colours and markings are guesses.') => ({
-  src: `/img/exoplanets/${id}.jpg`, width: 1100, height: 1100, kind: 'model' as const, alt,
+  src: `/img/exoplanets/globes/${id}.webp`, width: 900, height: 900, kind: 'model' as const, alt,
   caption: `<b data-k="model">Our drawing.</b> ${note} Credit: Heliocodex.`,
 });
 
@@ -38,9 +38,9 @@ export const BATCH_1: Exoplanet[] = [
         'In 2017 astronomers picked out water in its air.',
       ] },
       { title: 'If you hovered beside it', paras: [
-        'There is no ground to stand on. It is a giant made mostly of gas.',
-        'Its star is much like the Sun, but would look about twenty times as wide as the Sun does from the Earth.',
+        'The star would rule your sky. It is much like the Sun, but would look about twenty times as wide as the Sun does from the Earth.',
         'Planets this close are expected to keep one face to their star, so one half would have endless day. This has not been measured here.',
+        'Below you there would be only deeper and deeper gas.',
       ] },
       { title: 'What has been seen', paras: [
         'Nobody has seen this planet. It was found because it tugs its star to and fro, and its water shows as faint lines in the light of the pair.',
@@ -111,7 +111,7 @@ export const BATCH_1: Exoplanet[] = [
         'Winds in its air blow eastwards at thousands of kilometres an hour.',
       ] },
       { title: 'If you hovered beside it', paras: [
-        'There is no ground. You would be above a hazy blue sky with no bottom you could reach.',
+        'Below you would lie a hazy blue top with nothing solid under it.',
         'Its star is smaller and more orange than the Sun, yet would look about twenty four times as wide as the Sun does from the Earth.',
         'Fierce winds would carry you round from the day side to the night side.',
       ] },
@@ -150,9 +150,9 @@ export const BATCH_1: Exoplanet[] = [
         'Its upper air is escaping. Hydrogen, oxygen and carbon have been seen streaming well above it.',
       ] },
       { title: 'If you hovered beside it', paras: [
-        'There is no ground to stand on.',
+        'The air around you would be slowly boiling off into space. You would not see it by eye: it shows in ultraviolet light.',
         'Its star is a little larger than the Sun and would look about twenty five times as wide as the Sun does from the Earth.',
-        'Around you the top of its air would be slowly boiling off into space. You would not see it by eye: it shows in ultraviolet light.',
+        'Below you there is gas and no ground.',
       ] },
       { title: 'What has been seen', paras: [
         'Nobody has seen this planet itself. It shows as a small, regular dip in the light of its star.',
@@ -193,9 +193,10 @@ export const BATCH_1: Exoplanet[] = [
         'It has a sister, Beta Pictoris c, closer in.',
       ] },
       { title: 'If you hovered beside it', paras: [
-        'There is no ground. Below you the clouds would glow by their own heat.',
+        'Sunrise would follow sunset very quickly, because the planet turns once in about eight hours.',
         'Its star is white, hotter and brighter than the Sun, and from here would be a dazzling point much smaller than the Sun looks to us.',
         'The sky would hold a band of dust: the disc the planets came from. How bright it would look to the eye is not known.',
+        'Below you the clouds would glow by their own heat.',
       ] },
       { title: 'What has been seen', paras: [
         'The planet itself, as a point of light. No telescope can show its face.',
@@ -212,9 +213,9 @@ export const BATCH_1: Exoplanet[] = [
   },
   {
     id: 'hr-8799-b', name: 'HR 8799 b', star: 'HR 8799', constellation: 'Pegasus',
-    summary: 'HR 8799 b is the outermost of four giant planets photographed round a young star about 129 light years away.',
+    summary: 'HR 8799 b is the outermost of four giant planets photographed round a young star about 128 light years away.',
     lead: 'The outermost of four giants photographed circling one star.',
-    checked: { what: 'Mass and temperature', on: ON }, catalogue: 'Distance, size, year and orbit from the exoplanet.eu catalogue, downloaded 23 December 2026.',
+    checked: { what: 'Distance, size, mass, temperature, year and orbit', on: ON },
     picture: {
       src: '/img/exoplanets/hr-8799-b.jpg', width: 1100, height: 1088, kind: 'photograph',
       alt: 'A blue field with a blank disc where the star is and three bright dots round it: the farthest out, on the left, is this planet.',
@@ -222,10 +223,10 @@ export const BATCH_1: Exoplanet[] = [
     },
     beside: { what: 'Jupiter', lo: 1.2, hi: 1.2 },
     cells: [
-      distance('129'),
-      cell('size', 'About 1.2', 'Jupiters across', 'The catalogue’s figure.'),
+      cell('distance', 'About 128', 'light years', 'From the measured distance of its star, 39.4 parsecs.'),
+      cell('size', 'About 1.2', 'Jupiters across', 'From models fitted to its light (2008).'),
       cell('mass', '5 to 11', 'Jupiters', 'From its brightness, using models of young planets (2008).'),
-      cell('temperature', 'About 800', '°C', 'From the light of its cloudy air (2011).'),
+      cell('temperature', '600 to 850', '°C', 'Studies in 2008 and 2011 read its light differently.'),
       cell('orbit', 'About 68', 'Earth distances', 'More than twice as far out as Neptune is from the Sun.', 'From its star'),
       cell('orbit', 'About 450', 'years', 'Only a small part of one lap has been watched.', 'Its year'),
     ],
@@ -236,9 +237,9 @@ export const BATCH_1: Exoplanet[] = [
         'Its air holds water and, as the Webb telescope showed, carbon dioxide, under thick clouds.',
       ] },
       { title: 'If you hovered beside it', paras: [
-        'There is no ground. The clouds below would glow a dull red by their own heat.',
-        'Its star is white and brighter than the Sun, but so far off that it would be only a fierce point of light.',
-        'The three sister planets would be points too. This is worked out from the distances.',
+        'You would share the sky with three sister giants, though from here each would be only a point of light.',
+        'Its star is white and brighter than the Sun, but so far off that it too would be only a fierce point.',
+        'Below you the clouds would glow a dull red by their own heat. These are worked out from the distances.',
       ] },
       { title: 'What has been seen', paras: [
         'The planet itself, as a point of light. No telescope can show its face.',
@@ -246,24 +247,23 @@ export const BATCH_1: Exoplanet[] = [
     ],
     lessons: ['how-planets-are-found', 'how-the-planets-formed'],
     sources: [
-      { label: 'Marois and others (2008): the first three planets and their masses', url: 'https://arxiv.org/abs/0811.2606' },
+      { label: 'Marois and others (2008): the first three planets, distance, size, mass and year', url: 'https://arxiv.org/abs/0811.2606' },
       { label: 'Marois and others (2010): the fourth planet', url: 'https://arxiv.org/abs/1011.4918' },
       { label: 'Barman and others (2011): water, clouds and temperature', url: 'https://arxiv.org/abs/1103.3895' },
       { label: 'Balmer and others (2025): carbon dioxide', url: 'https://arxiv.org/abs/2503.13608' },
       { label: 'Gemini Observatory, image gemini0808a: the photograph', url: 'https://noirlab.edu/public/images/gemini0808a/' },
-      { label: 'The Extrasolar Planets Encyclopaedia, exoplanet.eu (CC BY 4.0): distance, size and orbit', url: 'https://exoplanet.eu/' },
     ],
   },
   {
     id: 'pso-j318.5-22', name: 'PSO J318.5-22', star: '', kindLine: 'A planet with no star, in Capricornus', constellation: 'Capricornus',
     summary: 'PSO J318.5-22 is a body the size of a giant planet that drifts alone about 80 light years away, circling no star.',
     lead: 'A world the size of a giant planet, drifting with no star at all.',
-    checked: { what: 'Mass, temperature, age and day length', on: ON }, catalogue: 'Distance and size from the exoplanet.eu catalogue, downloaded 23 December 2026.',
+    checked: { what: 'Distance, size, mass, temperature, age and day length', on: ON }, 
     picture: drawing('pso-j318.5-22', 'A drawn globe glowing dull orange through dark cloud.', 'It has been seen only as a faint dot, and we have no picture of it that we may use. The patches are guesses.'),
-    beside: { what: 'Jupiter', lo: 1.4, hi: 1.4 },
+    beside: { what: 'Jupiter', lo: 1.4, hi: 1.53 },
     cells: [
-      distance('80'),
-      cell('size', 'About 1.4', 'Jupiters across', 'The catalogue’s figure.'),
+      cell('distance', 'About 80', 'light years', 'Measured from its own slight shift as the Earth goes round the Sun.'),
+      cell('size', '1.4 to 1.5', 'Jupiters across', 'Two sets of models of young bodies give slightly different widths.'),
       cell('mass', 'About 6.5', 'Jupiters', 'From models of young bodies (2013).'),
       cell('temperature', 'About 890', '°C', 'Its own heat: there is no star to warm it.'),
       cell('day', '8.6', 'hours', 'From the way its brightness rises and falls as it turns.', 'Its day'),
@@ -277,8 +277,8 @@ export const BATCH_1: Exoplanet[] = [
         'It drifts with the same family of young stars as Beta Pictoris.',
       ] },
       { title: 'If you hovered beside it', paras: [
-        'There would be no sunrise. It has no sun.',
-        'The only light from below would be the dull glow of its own heat through the clouds, and above you the stars.',
+        'There would be no sunrise, ever. It has no sun.',
+        'Above you would be the stars, and below you only the dull glow of its own heat through the clouds.',
       ] },
       { title: 'What has been seen', paras: [
         'A faint, very red point of light. Everything else comes from splitting and timing that light.',
@@ -286,20 +286,19 @@ export const BATCH_1: Exoplanet[] = [
     ],
     lessons: ['brown-dwarfs', 'how-planets-are-found'],
     sources: [
-      { label: 'Liu and others (2013): the discovery, mass, temperature and distance', url: 'https://arxiv.org/abs/1310.0457' },
+      { label: 'Liu and others (2013): the discovery, distance, size, mass and temperature', url: 'https://arxiv.org/abs/1310.0457' },
       { label: 'Biller and others (2018): the length of its day and its clouds', url: 'https://arxiv.org/abs/1712.03746' },
-      { label: 'The Extrasolar Planets Encyclopaedia, exoplanet.eu (CC BY 4.0): distance and size', url: 'https://exoplanet.eu/' },
     ],
   },
   {
     id: 'k2-18-b', name: 'K2-18 b', star: 'K2-18', constellation: 'Leo',
     summary: 'K2-18 b is a planet between the Earth and Neptune in size that gets about as much energy from its red star as the Earth does from the Sun.',
     lead: 'A world with about the Earth’s share of starlight, under a thick sky.',
-    checked: { what: 'Size, mass, starlight, year and air', on: ON }, catalogue: EU,
+    checked: { what: 'Distance, size, mass, starlight, year and air', on: ON }, 
     picture: drawing('k2-18-b', 'A drawn globe wrapped in soft tan haze.', 'Nobody has seen its face. The haze is a guess.'),
     beside: { what: 'Earth', lo: 2.6, hi: 2.6 },
     cells: [
-      distance('124'),
+      cell('distance', 'About 124', 'light years', 'From the measured distance of its star, 38 parsecs.'),
       cell('size', '2.6', 'Earths across', 'Measured as it crosses its star.'),
       cell('mass', '8.6', 'Earths', 'From how far it pulls its star.'),
       cell('light', '1.0', 'of the Earth’s', 'Mostly red and infrared light.', 'Starlight it gets'),
@@ -313,9 +312,8 @@ export const BATCH_1: Exoplanet[] = [
         'One team has also reported signs of a gas that on the Earth comes from living things. Others who studied the same data found the evidence is not there. There is no sign of life that astronomers agree on.',
       ] },
       { title: 'If you hovered beside it', paras: [
-        'There may be no ground you could reach.',
-        'Its red star would look about three times as wide as our Sun does from the Earth.',
-        'If there is a surface, you would weigh about a quarter more there than here. These are worked out from measured sizes.',
+        'A red sun would hang in the sky, about three times as wide as our Sun looks from the Earth.',
+        'Whether there is any ground you could reach is not known. If there is a surface at the size we measure, you would weigh about a quarter more there than on the Earth.',
       ] },
       { title: 'What has been seen', paras: [
         'Nobody has seen this planet. Its air is read from the starlight that filters through its edge as it crosses its star.',
@@ -327,7 +325,6 @@ export const BATCH_1: Exoplanet[] = [
       { label: 'Madhusudhan and others (2023): methane and carbon dioxide', url: 'https://arxiv.org/abs/2309.05566' },
       { label: 'Madhusudhan and others (2025): the claimed sign', url: 'https://arxiv.org/abs/2504.12267' },
       { label: 'Luque and others (2025): why the evidence is not enough', url: 'https://arxiv.org/abs/2505.13407' },
-      eu,
     ],
   },
   {
@@ -352,9 +349,9 @@ export const BATCH_1: Exoplanet[] = [
         'Its path carries it across its star nearly from pole to pole, not round the middle.',
       ] },
       { title: 'If you hovered beside it', paras: [
-        'There is no ground, and no spacecraft we could build would last.',
-        'Its star would look nearly seventy times as wide as our Sun does from the Earth, blue white and filling much of the sky.',
+        'A blue white star would fill much of the sky, looking nearly seventy times as wide as our Sun does from the Earth.',
         'Below you the day side would shine like the surface of a star.',
+        'No spacecraft we could build would last here.',
       ] },
       { title: 'What has been seen', paras: [
         'Nobody has seen this planet as a shape. It is known from how the light of its star changes.',
@@ -369,8 +366,8 @@ export const BATCH_1: Exoplanet[] = [
   },
   {
     id: 'wasp-76-b', name: 'WASP-76 b', aliases: ['WASP-76 Ab'], star: 'WASP-76', constellation: 'Pisces',
-    summary: 'WASP-76 b is a hot giant planet where iron turns to vapour by day and appears to condense again on the night side.',
-    lead: 'A giant where iron boils by day and appears to rain out by night.',
+    summary: 'WASP-76 b is a giant planet so hot that iron drifts through its air as vapour. It may condense again on the night side.',
+    lead: 'A giant so hot that its air carries iron as a gas.',
     checked: { what: 'Size, mass, year and iron', on: ON }, catalogue: 'Distance and temperature from the exoplanet.eu catalogue, downloaded 23 December 2026.',
     picture: drawing('wasp-76-b', 'A drawn globe glowing orange with a bright band of cloud.'),
     beside: { what: 'Jupiter', lo: 1.85, hi: 1.85 },
@@ -385,12 +382,12 @@ export const BATCH_1: Exoplanet[] = [
     sections: [
       { title: 'Why it stands out', paras: [
         'In 2020 astronomers saw iron vapour in the air along the edge where day turns to night, blowing towards the night side.',
-        'On the other edge, where night turns to day, the iron was missing. It seems to condense on the way across the dark side. That is where the idea of iron rain comes from.',
+        'On the other edge, where night turns to day, the iron signal was missing. The discoverers concluded that iron condenses on the way across the dark side, which is where the idea of iron rain comes from.',
+        'Rain is not the only explanation. Later studies found that a difference in temperature between the two edges, or thick high clouds, could give much the same signal.',
       ] },
       { title: 'If you hovered beside it', paras: [
-        'There is no ground.',
-        'Its star would look about fifty times as wide as our Sun does from the Earth.',
-        'Fly from the glare of the day side into the night and you might pass through clouds of iron droplets. Nobody has seen the droplets.',
+        'Flying from day into night, you would leave a glare under a star that looks about fifty times as wide as our Sun does from the Earth.',
+        'If iron does condense over there, you might pass through clouds of iron droplets. Nobody has seen them.',
       ] },
       { title: 'What has been seen', paras: [
         'Nobody has seen this planet as a shape. The iron shows as faint lines in starlight passing through its air.',
@@ -399,6 +396,8 @@ export const BATCH_1: Exoplanet[] = [
     lessons: ['how-planets-are-found', 'the-kinds-of-planet-out-there'],
     sources: [
       { label: 'Ehrenreich and others (2020): the iron, size, mass, orbit and star', url: 'https://arxiv.org/abs/2003.05528' },
+      { label: 'Wardenier and others (2021): a temperature difference could explain it', url: 'https://arxiv.org/abs/2105.11034' },
+      { label: 'Savel and others (2021): clouds could explain it', url: 'https://arxiv.org/abs/2109.00163' },
       { label: 'The Extrasolar Planets Encyclopaedia, exoplanet.eu (CC BY 4.0): distance and temperature', url: 'https://exoplanet.eu/' },
     ],
   },

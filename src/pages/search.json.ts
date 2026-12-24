@@ -11,6 +11,7 @@ import { sections } from '../lib/nav';
 import { landmarks } from '../lib/v2/atlas/landmarks';
 import { goFor, goStar, lessonsAbout } from '../lib/objects';
 import { DEEP_SKY } from '../data/deep-sky';
+import { EXOPLANETS } from '../data/exoplanets';
 import { CRAFT } from '../data/spacecraft';
 import { SCOPES } from '../data/telescopes';
 import { EPISODES } from '../data/history';
@@ -62,6 +63,9 @@ export const GET: APIRoute = async () => {
   }
   // The galaxies and nebulae with a page of their own. Each opens that page; the ones the 3D view can place also fly there.
   for (const d of DEEP_SKY) out.push([d.name.replace(/^The /, ''), /galaxy/i.test(d.kind) ? 'Galaxy' : /^(globular|open) cluster/i.test(d.kind) ? 'Star cluster' : 'Nebula', `/deep-sky/${d.id}`, `${d.also}${d.m ? ' M' + d.m + ' Messier ' + d.m : ''}`, undefined, d.go, d.lessons.join(' ')]);
+  // The planets round other stars with a page of their own, found by their catalogue names too.
+  out.push(['Other worlds', 'Page', '/exoplanets', 'exoplanets planets round other stars']);
+  for (const p of EXOPLANETS) out.push([p.name, 'Planet round another star', `/exoplanets/${p.id}`, `exoplanet ${p.star} ${(p.aliases ?? []).join(' ')}`, `||${p.lead}`, undefined, p.lessons.join(' ')]);
   // The spacecraft, telescope and history pages: each opens that page, and is found by what it was, where it went and its first line.
   for (const c of CRAFT) out.push([c.name, 'Spacecraft', `/spacecraft/${c.id}`, `${c.kind} mission probe`, `||${c.lead}`]);
   for (const t of SCOPES) out.push([t.name, 'Telescope', `/telescopes/${t.id}`, `${t.kind} observatory`, `||${t.lead}`]);

@@ -2,6 +2,7 @@
 // picture is a drawing: no planet here has been seen as more than a dot, and most not even that.
 import type { Cell } from '../lib/record';
 import { BATCH_1 } from './exoplanets-1';
+import { NEAR } from './exoplanets-near';
 
 export interface Exoplanet {
   id: string;
@@ -46,7 +47,7 @@ export const EXOPLANETS: Exoplanet[] = [
     checked: { what: 'Distance, size, mass, year and starlight', on: '24 December 2026' },
     go: 'sys:trappist-1.e',
     picture: {
-      src: '/img/exoplanets/trappist-1-e.jpg', width: 1100, height: 1100, kind: 'model',
+      src: '/img/exoplanets/globes/trappist-1-e.webp', width: 900, height: 900, kind: 'model',
       alt: 'A drawn globe in red light, with orange land, dark purple patches and thin cloud.',
       caption: '<b data-k="model">Our drawing.</b> Nobody has seen this planet. The colours and markings are guesses. Credit: Heliocodex.',
     },
@@ -135,8 +136,7 @@ export const EXOPLANETS: Exoplanet[] = [
       {
         title: 'If you hovered beside it',
         paras: [
-          'There is no ground to stand on. A giant like this is gas all the way down, and you would have to hover.',
-          'Below you the cloud tops, or the dust above them, would be hot enough to glow a dull orange by their own heat.',
+          'Everything round you would still be coming together. Below, the cloud tops, or the dust above them, would be hot enough to glow a dull orange by their own heat.',
           'Its star would look about a sixteenth as wide as our Sun does from the Earth: a tiny, fierce orange point. It would still light the planet several hundred times more brightly than the full Moon lights the Earth.',
           'Even at its closest, the sister planet would be only a point of light. These are worked out from the measured sizes and distances. Nobody has seen the view.',
         ],
@@ -161,4 +161,5 @@ export const EXOPLANETS: Exoplanet[] = [
     ],
   },
   ...BATCH_1,
+  ...NEAR,
 ];
