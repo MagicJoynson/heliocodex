@@ -6,6 +6,10 @@ terms:
     more: "This is the International Astronomical Union's definition of 2006. It gives the Solar System eight."
     see: [dwarf-planet, terrestrial-planet, gas-giant, ice-giant, exoplanet]
     lesson: three-kinds-of-planet
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, what is a planet", url: "https://science.nasa.gov/solar-system/planets/what-is-a-planet/" }
   - id: dwarf-planet
     term: Dwarf planet
     short: "A body that orbits the Sun and is round, but shares its orbit with many others."
@@ -45,6 +49,11 @@ terms:
     short: "The warming of a planet when gases in its air let sunlight in but hold back the heat trying to leave."
     more: "It keeps the Earth about 33 °C warmer than it would otherwise be. On Venus it keeps the ground at about 464 °C, hot enough to melt lead."
     see: [atmosphere, albedo]
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, the greenhouse effect", url: "https://science.nasa.gov/climate-change/faq/what-is-the-greenhouse-effect/" }
+        - { label: "NASA, Venus fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html" }
   - id: magnetic-field
     term: Magnetic field
     short: "The region round a magnet, or round moving electric charge, in which other magnets and charges feel a force."
@@ -80,6 +89,10 @@ terms:
     short: "Eruptions of water, ammonia or methane in place of molten rock."
     more: "Enceladus sprays water from cracks near its south pole, found by the Cassini spacecraft in 2005."
     see: [subsurface-ocean, tidal-heating]
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, Enceladus", url: "https://science.nasa.gov/saturn/moons/enceladus/" }
   - id: subsurface-ocean
     term: Subsurface ocean
     lesson: ocean-moons
@@ -92,6 +105,11 @@ terms:
     short: "A flat disc of countless small pieces of ice or rock in orbit round a planet."
     more: "All four giant planets have one. Saturn's main rings are about 270,000 km across and mostly only about 10 metres thick."
     see: [roche-limit, shepherd-moon]
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, Saturn facts", url: "https://science.nasa.gov/saturn/facts/" }
+        - { label: "NASA, Saturn’s rings fact sheet (the width is our sum)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/satringfact.html" }
   - id: shepherd-moon
     term: Shepherd moon
     short: "A small moon whose gravity keeps the edge of a ring sharp or holds a narrow ring together."
@@ -119,11 +137,20 @@ terms:
     short: "The region between the orbits of Mars and Jupiter where most known asteroids are found."
     more: "It is mostly empty space. Everything in it together has about 3% of the mass of the Moon."
     see: [asteroid, resonance]
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, asteroid fact sheet (the 3 per cent is our sum)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/asteroidfact.html" }
+        - { label: "NASA, Moon fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
   - id: trojan
     term: Trojan
     short: "An asteroid that shares a planet's orbit, keeping about 60° ahead of it or behind."
     more: "Jupiter has many thousands. They gather round the Lagrange points called L4 and L5."
     see: [lagrange-point, asteroid]
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, asteroid facts", url: "https://science.nasa.gov/solar-system/asteroids/facts/" }
   - id: comet
     term: Comet
     short: "A small body of ice, dust and rock that grows a cloud of gas and a tail when it comes near the Sun."
@@ -144,6 +171,10 @@ terms:
     short: "A wide ring of icy bodies beyond Neptune, from about 30 to about 50 au from the Sun."
     more: "Pluto is its best known member."
     see: [trans-neptunian-object, dwarf-planet, oort-cloud]
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, Kuiper Belt facts", url: "https://science.nasa.gov/solar-system/kuiper-belt/facts/" }
   - id: trans-neptunian-object
     term: Trans-Neptunian object
     lesson: rubble-and-ice
@@ -155,6 +186,10 @@ terms:
     short: "A vast, thin shell of icy bodies thought to surround the Solar System out to tens of thousands of au."
     more: "Nothing has ever been seen in it. It is worked out from the orbits of comets that fall in from every direction."
     see: [comet, kuiper-belt, heliopause]
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, Oort Cloud facts", url: "https://science.nasa.gov/solar-system/oort-cloud/facts/" }
   - id: meteoroid
     term: Meteoroid
     short: "A piece of rock or metal in space, smaller than an asteroid: anything from a grain of dust to a boulder."
@@ -192,6 +227,10 @@ terms:
     short: "A planet that orbits a star other than the Sun."
     more: "The first found round a Sun-like star was 51 Pegasi b, in 1995."
     see: [transit, habitable-zone]
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, 51 Pegasi b", url: "https://science.nasa.gov/exoplanet-catalog/51-pegasi-b/" }
   - id: habitable-zone
     term: Habitable zone
     short: "The range of distances from a star at which a planet with a suitable atmosphere could keep liquid water on its surface."
