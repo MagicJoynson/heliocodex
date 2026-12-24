@@ -68,7 +68,7 @@ export const BATCH_2: Exoplanet[] = [
         'Its star has at least two more planets, c and d, further out.',
       ] },
       { title: 'If you stood there', paras: [
-        'A deep red sun would look about four times as wide as ours does from the Earth, and most of its warmth would reach you as infrared.',
+        'A deep red sun would look about five times as wide as ours does from the Earth, and most of its warmth would reach you as infrared.',
         'If it keeps one face to its star, as planets this close usually do, that sun would hardly move. This has not been measured.',
       ] },
       { title: 'What has been seen', paras: [ `${lost} It was found from the sway of its star.` ] },
@@ -132,7 +132,7 @@ export const BATCH_2: Exoplanet[] = [
         'It is close to the Earth in size and gets about three quarters as much energy. With the right air, water could stay liquid on it.',
       ] },
       { title: 'If you stood there', paras: [
-        'A red sun would look about three times as wide as ours does from the Earth.',
+        'A red sun would look between three and four times as wide as ours does from the Earth.',
         'An inner planet, about the size of Venus, circles every nine days and would pass between you and that sun.',
       ] },
       { title: 'What has been seen', paras: [ `${lost} Telescopes see its star dim as it passes in front.` ] },
