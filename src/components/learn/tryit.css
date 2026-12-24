@@ -1425,3 +1425,9 @@ html[data-motion="reduce"] [data-try][data-try] .ti-blast, html[data-motion="red
 [data-try][data-try] .ti-moons .ti-thrice p:nth-child(3)::before { background: #9d9284; }
 [data-try][data-try] button[data-hear]:not([data-on]), [data-try][data-try] button[data-nudge][aria-pressed='false'], [data-try][data-try] button[data-far-start][aria-pressed='false'] { background: none; border: 1px solid var(--accent); color: var(--accent); }
 [data-try][data-try] button[data-hear][data-on] { background: var(--accent); border: 1px solid var(--accent); color: #14100a; }
+/* the same height at every setting */
+[data-try][data-try] .ti-spectrum figcaption { min-height: 5.2rem; }
+[data-try][data-try] .ti-spectrum p.ti-none { margin-bottom: 5.6rem; }
+[data-try][data-try] .ti-spectrum .ti-duo b { display: block; min-height: 4.2em; }
+[data-try][data-try] .ti-impact .ti-duo b { display: block; min-height: 4.2em; }
+[data-try][data-try] .ti-impact > .ti-pulls-you b { display: block; min-height: 2.7em; }

@@ -374,7 +374,7 @@ export function spectrum({ host, slider, value, presets, press, told }: Parts): 
   const bands = [...host.querySelectorAll<SVGGElement>('[data-band]')], scope = find<HTMLElement>(host, '[data-scope]'), where = find<HTMLElement>(host, '[data-reach]');
   const B = [
     ['Radio', 'Very Large Array, New Mexico', 'the ground', 'Radio passes clean through the air, day and night, cloud or not.'],
-    ['Microwaves', 'Planck, in space', 'partly to the ground', 'Water in the air soaks up much of this. The finest work is done from high deserts or from space.'],
+    ['Microwaves', 'ALMA, high in Chile', 'partly to the ground', 'Water in the air soaks up much of this. The finest work is done from high deserts or from space.'],
     ['Infrared', 'James Webb, in space', 'partly to mountain tops', 'Most infrared is stopped by water and carbon dioxide. It passes through dust in space.'],
     ['Visible light', 'Very Large Telescope, Chile', 'the ground', 'The narrow band our eyes use comes through, which is probably why they use it.'],
     ['Ultraviolet', 'Hubble, in space', 'stopped high up', 'Ozone stops most of it, which is as well for our skin.'],
