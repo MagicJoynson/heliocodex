@@ -333,6 +333,7 @@ export const BATCH_2: Exoplanet[] = [
     id: 'kepler-16-b', name: 'Kepler-16 b', aliases: ['Kepler-16 (AB)b'], star: 'Kepler-16', constellation: 'Cygnus',
     summary: 'Kepler-16 b is a planet about the size of Saturn that circles two stars at once.',
     lead: 'A planet with two suns in its sky.',
+    go: 'sys:kepler-16.b',
     checked: { what: 'Distance, size, mass and year', on: ON },
     picture: drawing('kepler-16-b', 'A drawn globe banded in cream and grey.'),
     beside: { what: 'Jupiter', lo: 0.75, hi: 0.75 },

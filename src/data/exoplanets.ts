@@ -37,7 +37,7 @@ export interface Exoplanet {
 }
 
 /** Flights that are live in the 3D view. A planet page shows its fly button only for these. */
-export const LIVE_FLIGHTS = new Set<string>([...'bcdefgh'].map((l) => `sys:trappist-1.${l}`).concat('sys:proxima.b', 'sys:51-pegasi.b', 'sys:gj-436.b'));
+export const LIVE_FLIGHTS = new Set<string>([...'bcdefgh'].map((l) => `sys:trappist-1.${l}`).concat('sys:proxima.b', 'sys:51-pegasi.b', 'sys:gj-436.b', 'sys:kepler-16.b', 'sys:hd-80606.b', 'sys:wd-1856.b'));
 
 export const EXOPLANETS: Exoplanet[] = [
   {
