@@ -166,7 +166,7 @@ export const BATCH_3: Exoplanet[] = [
     ],
   },
   {
-    id: 'kepler-186-f', name: 'Kepler-186 f', star: 'Kepler-186', constellation: 'Cygnus',
+    id: 'kepler-186-f', go: 'sys:kepler-186.f', name: 'Kepler-186 f', star: 'Kepler-186', constellation: 'Cygnus',
     summary: 'Kepler-186 f was the first planet about the size of the Earth found in the zone round another star where water could be liquid.',
     lead: 'The first Earth-sized world found where water could stay liquid.',
     checked: { what: 'Year, starlight and the mass range', on: ON }, catalogue: from('Distance and size'),

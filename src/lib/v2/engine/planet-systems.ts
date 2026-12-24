@@ -15,7 +15,7 @@ export interface SystemFile {
   incDeg?: number;
   /** a second sun circling the first: how far apart, how often, and what share of that the first stands from their centre */
   companion?: { radiusSun: number; tempK: number; aAu: number; periodDays: number; shareA: number };
-  planets: { letter: string; periodDays: number; transitBjd: number; aAu: number; radiusEarth: number; lightEarth: number; kind: PlanetKind; look: string; radiusEstimated?: boolean; leastMass?: string; line?: string; /** what matters most about it, said before anything else */ lead?: string; /** losing gas into a tail: see planet-tail.ts */ tail?: boolean; /** a stretched orbit: how stretched, where its closest point lies (degrees from the sky plane, as published for the star's wobble) and when it was last there */ e?: number; omegaDeg?: number; periBjd?: number; /** said of it in place of the usual words */ say?: string }[];
+  planets: { /** its page on the site, under /exoplanets */ page?: string; /** drawn as the still on that page is: the pattern follows from the name, or the seed */ drawnAs?: { name: string; tempK: number; seed: number }; letter: string; periodDays: number; transitBjd: number; aAu: number; radiusEarth: number; lightEarth: number; kind: PlanetKind; look: string; radiusEstimated?: boolean; leastMass?: string; line?: string; /** what matters most about it, said before anything else */ lead?: string; /** losing gas into a tail: see planet-tail.ts */ tail?: boolean; /** a stretched orbit: how stretched, where its closest point lies (degrees from the sky plane, as published for the star's wobble) and when it was last there */ e?: number; omegaDeg?: number; periBjd?: number; /** said of it in place of the usual words */ say?: string }[];
   /** something true about the system that the view cannot show */
   aside?: string;
   /** what is worth seeing in this sky: named stars near enough to outshine the rest */
@@ -141,7 +141,7 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
     const mercury = ring(0.3871 * AU, 0xffb347, 0.6);
     const planets = s.f.planets.map((p, i) => {
       // (its temperature as the Earth’s would be under that much starlight)
-      const surface = planetSurface({ kind: p.kind, radiusKm: p.radiusEarth * 6371, tempK: 255 * p.lightEarth ** 0.25, starK: s.f.star.tempK, seed: i + 1, sharp: o.sharp, name: `${s.f.name} ${p.letter}`, still: o.still });
+      const surface = planetSurface({ kind: p.kind, radiusKm: p.radiusEarth * 6371, tempK: p.drawnAs?.tempK ?? 255 * p.lightEarth ** 0.25, starK: s.f.star.tempK, seed: p.drawnAs?.seed ?? i + 1, sharp: o.sharp, name: p.drawnAs?.name ?? `${s.f.name} ${p.letter}`, still: o.still });
       const mesh = new THREE.Mesh(ball, surface.material);
       mesh.scale.setScalar(p.radiusEarth * EARTH_R);
       mesh.frustumCulled = false;
@@ -183,6 +183,8 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
   let gas = true; // the ultraviolet gas of a planet that is losing it, shown or not
   /** the way a planet is moving along its orbit */
   const ahead = (s: Sys, i: number, jd: number): V3 => norm(sub(planetAt(s, i, jd + s.f.planets[i].periodDays * 0.01), planetAt(s, i, jd)));
+  // only a close-in planet can be said to keep one face to its star
+  const held = (p: SystemFile['planets'][number]) => (p.periodDays < 30 ? '. It probably keeps one face to its star' : '');
   return {
     has: (id: string) => isSystemId(id) && !!ref(id),
     ids: () => list.flatMap((s) => [`sys:${s.f.id}`, ...s.f.planets.map((p) => `sys:${s.f.id}.${p.letter}`)]),
@@ -207,11 +209,11 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
       if (r.i < 0 && r.s.f.rings) return among ? 'Down among the rings. This close-up is ours: nobody knows what they are made of, and the lumps are drawn far too large' : `${r.s.f.note}`;
       if (r.i < 0) return `${r.s.f.about}. ${r.s.f.note ?? 'Sizes and orbits are measured. Every look is a guess: nobody has seen these surfaces'}`;
       if (r.s.f.planets[r.i].say) return r.s.f.planets[r.i].say;
-      if (r.s.f.planets[r.i].radiusEstimated) return `${r.s.f.planets[r.i].lead ? `${r.s.f.planets[r.i].lead} ` : ''}This look is a guess and the size an estimate. The year is measured, and it ${r.s.f.planets[r.i].leastMass}. ${r.s.f.planets[r.i].look}. It probably keeps one face to its star`;
+      if (r.s.f.planets[r.i].radiusEstimated) return `${r.s.f.planets[r.i].lead ? `${r.s.f.planets[r.i].lead} ` : ''}This look is a guess and the size an estimate. The year is measured, and it ${r.s.f.planets[r.i].leastMass}. ${r.s.f.planets[r.i].look}${held(r.s.f.planets[r.i])}`;
       // where something has been measured, the drawing’s own note says what. It comes second: a phone shows the first
       // sentence, and that one should be short
       const measured = r.s.group?.planets[r.i].surface.note.split('An impression')[0] ?? '';
-      return `This look is a guess from its size and starlight. ${measured}${r.s.f.planets[r.i].look}. It probably keeps one face to its star`;
+      return `This look is a guess from its size and starlight. ${measured}${r.s.f.planets[r.i].look}${held(r.s.f.planets[r.i])}`;
     },
     /** from beside a planet, looking past it at home: the side to stand on so that the Sun is just clear of its edge */
     towardsSun(id: string, jd: number, wide: boolean): V3 {
@@ -341,20 +343,30 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
         const d = bearing(norm(sub(S, p)));
         return along(d[0] + near(swing[0] - lastStar[0]) * k, d[1] + (swing[1] - lastStar[1]) * k);
       };
+      // Neither leg may pass through anything: where one would, it is eased out and over the top, from twice the margin in,
+      // so the path bends and never jumps. Where you set off closer than that, the margin shrinks to suit
+      const bodies = [{ at: () => S, r: R }, ...s.f.planets.map((p, k) => ({ at: () => planetAt(s, k, jd()), r: p.radiusEarth * EARTH_R }))]
+        .map((b) => ({ at: b.at, m: Math.min(b.r * 1.3, len(sub(from, b.at())) / 2) }));
+      const clear = (p: V3): V3 => bodies.reduce((q: V3, b) => {
+        const c = b.at(), rel = sub(q, c), d = len(rel);
+        if (d >= 2 * b.m) return q;
+        const lift = add(rel, scale(s.n, (2 * b.m - d) * 0.6));
+        return add(c, scale(norm(lift), b.m + (d * d) / (4 * b.m)));
+      }, p);
       const SPLIT = 0.45;
       return {
         secs: 9,
         at(t: number): { p: V3; look: V3 } {
           if (t < SPLIT) {
             const e = THREE.MathUtils.smoothstep(t, 0, SPLIT);
-            const p = add(S, scale(round(d0, nearer, e), Math.exp(Math.log(r0) + Math.log(rN / r0) * e)));
+            const p = clear(add(S, scale(round(d0, nearer, e), Math.exp(Math.log(r0) + Math.log(rN / r0) * e))));
             return { p, look: ahead(p, e) };
           }
           // away from the star quickly, so the sky between is soon over, then slowly in
           const x = (t - SPLIT) / (1 - SPLIT), y = x < 0.08 ? x * x / 0.16 : x - 0.04, e = 1 - (1 - y / 0.96) ** 3, me = planetAt(s, i, jd());
           const b0 = sub(N, me), rb = len(b0);
           const dir = round(norm(b0), out, THREE.MathUtils.smoothstep(e, 0.35, 1));
-          const p = add(me, scale(dir, Math.exp(Math.log(rb) + Math.log(dist / rb) * e)));
+          const p = clear(add(me, scale(dir, Math.exp(Math.log(rb) + Math.log(dist / rb) * e))));
           return { p, look: turn(ahead(N, 1), norm(sub(me, p)), THREE.MathUtils.smoothstep(x, 0, 0.2)) };
         },
       };

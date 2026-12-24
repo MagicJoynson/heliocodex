@@ -1,0 +1,20 @@
+{
+  "id": "hd-209458",
+  "name": "HD 209458",
+  "about": "The first planet seen crossing its star",
+  "note": "Its size and year are measured. Its look is our drawing",
+  "raDeg": 330.7917,
+  "decDeg": 18.8844,
+  "distancePc": 47.0,
+  "distanceSource": "exoplanet.eu, CC BY 4.0",
+  "source": "Figures from exoplanet.eu, CC BY 4.0",
+  "sourceUrl": "https://exoplanet.eu/catalog/?query_f=HD+209458",
+  "star": {
+    "radiusSun": 1.203,
+    "tempK": 6092
+  },
+  "incDeg": 86.6,
+  "planets": [
+    { "letter": "b", "page": "hd-209458-b", "periodDays": 3.52472, "transitBjd": 2453344.8, "aAu": 0.04747, "radiusEarth": 15.47, "lightEarth": 797.0, "kind": "puffy", "drawnAs": {"name": "HD 209458 b", "tempK": 1450, "seed": 1}, "look": "A pale, swollen ball of gas", "say": "The first planet seen crossing its star: the look is our drawing. Its size and year are measured", "line": "3.5 days a year. Wider than Jupiter, with less than its mass." }
+  ]
+}

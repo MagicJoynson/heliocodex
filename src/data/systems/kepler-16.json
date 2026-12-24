@@ -12,6 +12,6 @@
   "star": { "radiusSun": 0.6489, "tempK": 4450 },
   "companion": { "radiusSun": 0.22623, "tempK": 3308, "aAu": 0.2243, "periodDays": 41.079, "shareA": 0.227 },
   "planets": [
-    { "letter": "b", "periodDays": 228.776, "transitBjd": 2455212.12, "aAu": 0.7048, "radiusEarth": 8.45, "lightEarth": 0.34, "kind": "gas", "say": "A giant with two suns: its look is our drawing. Its size and year are measured", "look": "A giant ball of gas about three quarters as wide as Jupiter", "line": "229 days a year, round two stars that circle each other every 41 days." }
+    { "letter": "b", "page": "kepler-16-b", "periodDays": 228.776, "transitBjd": 2455212.12, "aAu": 0.7048, "radiusEarth": 8.45, "lightEarth": 0.34, "kind": "gas", "say": "A giant with two suns: its look is our drawing. Its size and year are measured", "look": "A giant ball of gas about three quarters as wide as Jupiter", "line": "229 days a year, round two stars that circle each other every 41 days." }
   ]
 }

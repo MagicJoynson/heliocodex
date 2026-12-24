@@ -1,0 +1,21 @@
+{
+  "id": "hd-189733",
+  "name": "HD 189733",
+  "about": "A giant that would look deep blue",
+  "note": "Its size, year and blue colour are measured. The markings are our drawing",
+  "raDeg": 300.1792,
+  "decDeg": 22.7108,
+  "distancePc": 19.3,
+  "distanceSource": "exoplanet.eu, CC BY 4.0",
+  "source": "Figures from exoplanet.eu, CC BY 4.0",
+  "sourceUrl": "https://exoplanet.eu/catalog/?query_f=HD+189733",
+  "star": {
+    "radiusSun": 0.805,
+    "tempK": 4875
+  },
+  "incDeg": 85.5,
+  "glint": "HD 189733 A",
+  "planets": [
+    { "letter": "b", "page": "hd-189733-b", "periodDays": 2.219, "transitBjd": 2453988.8, "aAu": 0.031, "radiusEarth": 12.76, "lightEarth": 343.0, "kind": "azure", "drawnAs": {"name": "HD 189733 Ab", "tempK": 1200, "seed": 1}, "look": "A deep blue giant streaked with cloud", "say": "A giant that would look deep blue: the colour is measured, the markings are our drawing", "line": "2.2 days a year. Deep blue, though not from any sea." }
+  ]
+}

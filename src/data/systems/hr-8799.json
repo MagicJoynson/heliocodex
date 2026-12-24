@@ -1,0 +1,25 @@
+{
+  "id": "hr-8799",
+  "name": "HR 8799",
+  "about": "Four giants photographed round one star",
+  "note": "Photographs show them only as points of light. Their looks are our drawing, and where each is along its orbit is not to date",
+  "raDeg": 346.8708,
+  "decDeg": 21.1342,
+  "distancePc": 39.4,
+  "distanceSource": "HYG v4.4",
+  "source": "Figures from exoplanet.eu, CC BY 4.0",
+  "sourceUrl": "https://exoplanet.eu/catalog/?query_f=HR+8799",
+  "star": {
+    "radiusSun": 1.5,
+    "tempK": 7193
+  },
+  "incDeg": 26,
+  "aside": "A fifth, much closer in, was reported in 2023. It is not shown.",
+  "undrawn": 1,
+  "planets": [
+    { "letter": "e", "periodDays": 18000, "transitBjd": 2452445.0, "aAu": 15.8, "radiusEarth": 13.11, "lightEarth": 0.0217, "kind": "young", "say": "A giant photographed far from its star, shown here as our drawing. Its size is an estimate and its year a fit", "look": "A young giant glowing dull red by its own heat", "radiusEstimated": true, "leastMass": "has about 12 times Jupiter’s mass", "line": "About 49 years a lap. The innermost of the four drawn." },
+    { "letter": "d", "periodDays": 41054, "transitBjd": 2463861.2, "aAu": 25.85, "radiusEarth": 13.45, "lightEarth": 0.00812, "kind": "young", "say": "A giant photographed far from its star, shown here as our drawing. Its size is an estimate and its year a fit", "look": "A young giant glowing dull red by its own heat", "radiusEstimated": true, "leastMass": "has about 9 times Jupiter’s mass", "line": "About 112 years a lap." },
+    { "letter": "c", "periodDays": 82145, "transitBjd": 2496724.75, "aAu": 43.44, "radiusEarth": 14.57, "lightEarth": 0.00288, "kind": "young", "say": "A giant photographed far from its star, shown here as our drawing. Its size is an estimate and its year a fit", "look": "A young giant glowing dull red by its own heat", "radiusEstimated": true, "leastMass": "has about 9 times Jupiter’s mass", "line": "About 225 years a lap." },
+    { "letter": "b", "page": "hr-8799-b", "periodDays": 164250, "transitBjd": 2582945.0, "aAu": 68.79, "radiusEarth": 13.45, "lightEarth": 0.00115, "kind": "young", "say": "A giant photographed far from its star, shown here as our drawing. Its size is an estimate and its year a fit", "look": "A young giant glowing dull red by its own heat", "radiusEstimated": true, "leastMass": "has about 5 times Jupiter’s mass", "line": "About 450 years a lap, twice Neptune’s distance out and more." }
+  ]
+}

@@ -135,7 +135,9 @@ export function mountMargin(engine: Engine): void {
         el('thead', null, el('tr', null, ...['World', 'Width, Earth 1', 'Year, days', 'Starlight, Earth 1'].map((t) => el('th', { scope: 'col' }, t)))),
         el('tbody', null, ...s.planets.map((x) => el('tr', x === here ? { 'aria-current': 'true' } : null, el('th', { scope: 'row' }, x.letter), el('td', null, x.radiusEstimated ? `about ${to(x.radiusEarth, 1)}, a guess` : to(x.radiusEarth, 2)), el('td', null, to(x.periodDays, 1)), el('td', null, to(x.lightEarth, 2)))))),
       el('p', { class: 'm-src' }, s.note ? `${s.note}. ${s.aside ?? ''} Source: ` : 'Sizes and orbits: ', el('a', { href: s.sourceUrl, target: '_blank', rel: 'noopener' }, s.source)),
-      el('div', { class: 'm-acts' }, here ? flyButton(`sys:${s.id}`, 'See the whole system') : flyButton('earth', 'Go home to the Earth')));
+      // the way to the page about a world here: the one you are at, or the one the system is known for
+      el('div', { class: 'm-acts' }, ...(here ? [here] : s.planets.filter((x) => x.page)).filter((x) => x.page).map((x) => el('a', { class: 'm-act', href: `/exoplanets/${x.page}` }, `Read about ${s.name} ${x.letter}`)),
+        here ? flyButton(`sys:${s.id}`, 'See the whole system') : flyButton('earth', 'Go home to the Earth')));
     if (open && current === 'here' && !reading) { scroller.scrollTop = 0; said.textContent = `The Codex now shows ${s.name}.`; }
   }
 

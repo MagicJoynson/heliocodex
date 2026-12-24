@@ -1,0 +1,25 @@
+{
+  "id": "kepler-11",
+  "name": "Kepler-11",
+  "about": "Six planets packed close round one sun",
+  "note": "Sizes and years are measured. Every look is a guess: nobody has seen these surfaces",
+  "raDeg": 297.1151,
+  "decDeg": 41.9091,
+  "distancePc": 658.59,
+  "distanceSource": "exoplanet.eu, CC BY 4.0",
+  "source": "Figures from exoplanet.eu, CC BY 4.0",
+  "sourceUrl": "https://exoplanet.eu/catalog/?query_f=Kepler-11",
+  "star": {
+    "radiusSun": 1.06,
+    "tempK": 5663
+  },
+  "incDeg": 89.6,
+  "planets": [
+    { "letter": "b", "page": "kepler-11-b", "periodDays": 10.3039, "transitBjd": 2454971.5, "aAu": 0.091, "radiusEarth": 1.8, "lightEarth": 126.0, "kind": "neptune", "drawnAs": {"name": "Kepler-11 b", "tempK": 900, "seed": 1}, "look": "A hazy ball of gas", "line": "10 days a year. Under twice as wide as the Earth." },
+    { "letter": "c", "periodDays": 13.0241, "transitBjd": 2454971.2, "aAu": 0.107, "radiusEarth": 2.87, "lightEarth": 90.9, "kind": "haze", "look": "A hazy ball of gas", "line": "13 days a year." },
+    { "letter": "d", "periodDays": 22.6845, "transitBjd": 2454981.5, "aAu": 0.155, "radiusEarth": 3.12, "lightEarth": 43.3, "kind": "haze", "look": "A hazy ball of gas", "line": "23 days a year." },
+    { "letter": "e", "periodDays": 31.9996, "transitBjd": 2454987.2, "aAu": 0.195, "radiusEarth": 4.19, "lightEarth": 27.4, "kind": "neptune", "look": "A hazy ball of gas", "line": "32 days a year. The widest of the six." },
+    { "letter": "f", "periodDays": 46.6888, "transitBjd": 2454964.8, "aAu": 0.25, "radiusEarth": 2.49, "lightEarth": 16.7, "kind": "haze", "look": "A hazy ball of gas", "line": "47 days a year." },
+    { "letter": "g", "periodDays": 118.3807, "transitBjd": 2455120.2, "aAu": 0.466, "radiusEarth": 3.33, "lightEarth": 4.79, "kind": "neptune", "look": "A hazy ball of gas", "line": "118 days a year, well apart from the other five." }
+  ]
+}

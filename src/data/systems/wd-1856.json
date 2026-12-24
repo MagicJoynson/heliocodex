@@ -12,6 +12,6 @@
   "sourceUrl": "https://arxiv.org/abs/2504.16982",
   "star": { "radiusSun": 0.0121, "tempK": 4920 },
   "planets": [
-    { "letter": "b", "periodDays": 1.407939217, "transitBjd": 2458779.3750828, "aAu": 0.02085, "radiusEarth": 10.6, "lightEarth": 0.178, "kind": "banded-ice", "say": "A cold giant beside the dead core of its star: its look is our drawing. Its size and year are measured", "look": "A giant ball of gas about as wide as Jupiter", "line": "34 hours a year, round a white dwarf less than an eighth as wide as the planet itself." }
+    { "letter": "b", "page": "wd-1856-b", "periodDays": 1.407939217, "transitBjd": 2458779.3750828, "aAu": 0.02085, "radiusEarth": 10.6, "lightEarth": 0.178, "kind": "banded-ice", "say": "A cold giant beside the dead core of its star: its look is our drawing. Its size and year are measured", "look": "A giant ball of gas about as wide as Jupiter", "line": "34 hours a year, round a white dwarf less than an eighth as wide as the planet itself." }
   ]
 }
