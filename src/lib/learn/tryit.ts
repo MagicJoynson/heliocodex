@@ -261,3 +261,108 @@ export const rocket = (speed: number, burn: Burn, stages: number): Rocket => {
   const each = parts.map((q) => { const share = left * (1 - q.kept); left *= q.kept; return { share, dry: q.dry }; });
   return { reached: speed, cargo: left, fuel: each.reduce((n, q) => n + q.share * (1 - q.dry), 0), each };
 };
+/**
+ * A star's core squeezed, `t` from 0 (3,000 km wide, once in 15 minutes) to 1 (20 km). It keeps its spin, so half as
+ * wide turns four times as fast. Both starting figures are ours, within the lesson's "thousands of kilometres" and
+ * "minutes or hours": a worked example, not a measurement.
+ */
+export const coreKm = (t: number): number => 3000 * (20 / 3000) ** t;
+export const coreSpin = (km: number): number => (3000 / km) ** 2 / 900;
+/** The fastest pulsar known, turns a second (Hessels and others, 2006). */
+export const FASTEST_HZ = 716;
+/** Years a star lives, by its mass in Suns: straight lines, on ten-times scales, between the lesson's four figures. */
+const LIVES = [[0.1, 3e12], [1, 1e10], [10, 3e7], [25, 3e6]];
+export const lifeYears = (m: number): number => {
+  const i = Math.max(1, LIVES.findIndex(([x]) => m <= x));
+  const [[a, ta], [b, tb]] = [LIVES[i - 1], LIVES[i]];
+  return ta * (tb / ta) ** (Math.log(m / a) / Math.log(b / a));
+};
+/** How far off a £1 coin (23.43 mm) must be to look this many seconds of arc wide, km. */
+export const coinKm = (arcsec: number): number => 23.43e-6 / ((arcsec / 3600) * RAD);
+/**
+ * The 2015 merger, two black holes of 36 and 29 Suns: the waves rose from 35 to 250 a second in about 0.2 s. `left` is
+ * seconds to go. The rise follows the law for two bodies spiralling in (rate goes as the time left to the power -3/8).
+ */
+export const CHIRP_SECONDS = 0.2;
+export const chirpHz = (left: number): number => (left > 0 ? Math.min(250, 35 * (CHIRP_SECONDS / left) ** 0.375) : 250);
+/** How far apart the pair are when the waves come `hz` times a second (they circle half as often), km, by Kepler's law. */
+export const chirpApartKm = (hz: number): number => Math.cbrt((1.327e20 * 65) / (Math.PI * hz) ** 2) / 1000;
+/**
+ * A simple model of the Milky Way's turning, for "Weigh a galaxy": a bulge of 9 and a disc of 55 thousand million
+ * Suns for the stars and gas, and a round halo of unseen matter fitted to the lesson's measured speeds (Eilers and
+ * others, 2019). `unseen` is 0 for no halo and 1 for the fitted one. Distances in kiloparsecs.
+ */
+const G_KPC = 4.30091e-6; // kpc (km/s)² per Sun
+export const seenSuns = (r: number): number => 0.9e10 * (r / (r + 0.5)) ** 2 + 5.5e10 * (1 - (1 + r / 2.6) * Math.exp(-r / 2.6));
+export const unseenSuns = (r: number, unseen = 1): number => (unseen * (178 * r / Math.hypot(r, 4.5)) ** 2 * r) / G_KPC;
+export const galaxyKmS = (r: number, unseen: number): number => Math.sqrt((G_KPC * (seenSuns(r) + unseenSuns(r, unseen))) / Math.max(0.05, r));
+/** The measured speeds: kiloparsecs from the centre, km a second. */
+export const MILKY_WAY = [[5.27, 226.8], [8.19, 228.9], [15.22, 217.1], [20.27, 199.8], [24.82, 198.4]] as const;
+/** The finest detail a mirror this wide can separate in green light, seconds of arc (Rayleigh's rule). */
+export const finestArcsec = (metres: number): number => (((1.22 * 550e-9) / metres) / RAD) * 3600;
+/** The heaviest star still on its long middle life in a cluster this old: `lifeYears` run backwards. */
+export const oldestMass = (years: number): number => {
+  let lo = 0.1, hi = 25;
+  for (let i = 0; i < 40; i++) { const mid = Math.sqrt(lo * hi); if (lifeYears(mid) > years) lo = mid; else hi = mid; }
+  return lo;
+};
+
+/** The height of a star above the horizon, and its bearing from north through east, in degrees. */
+export function starStands(decDeg: number, hourAngleDeg: number, latDeg: number): { alt: number; az: number } {
+  const d = decDeg * RAD, h = hourAngleDeg * RAD, l = latDeg * RAD;
+  const up = Math.sin(l) * Math.sin(d) + Math.cos(l) * Math.cos(d) * Math.cos(h);
+  const az = Math.atan2(-Math.cos(d) * Math.sin(h), Math.cos(l) * Math.sin(d) - Math.sin(l) * Math.cos(d) * Math.cos(h));
+  return { alt: Math.asin(Math.max(-1, Math.min(1, up))) / RAD, az: (az / RAD + 360) % 360 };
+}
+/** Whether a star at this declination never sets, never rises, or does both, seen from this latitude. */
+export const starKind = (decDeg: number, latDeg: number): 'always' | 'never' | 'both' => {
+  const s = latDeg < 0 ? -1 : 1, d = s * decDeg, l = s * latDeg;
+  return d > 90 - l ? 'always' : d < l - 90 ? 'never' : 'both';
+};
+
+/**
+ * The Sun and the Earth seen turning with the Earth: the Sun at -MU and the Earth at 1 - MU, the distance between them
+ * one, and a year 2π. A probe's state is [x, y, vx, vy].
+ */
+export const MU = 3.003e-6;
+export const AU_KM = 149_597_871;
+function pull([x, y, vx, vy]: number[]): number[] {
+  const a = x + MU, b = x - 1 + MU, r = Math.hypot(a, y) ** 3, s = Math.hypot(b, y) ** 3;
+  return [vx, vy, 2 * vy + x - ((1 - MU) * a) / r - (MU * b) / s, -2 * vx + y - ((1 - MU) * y) / r - (MU * y) / s];
+}
+export function fly(state: number[], time: number, steps: number): number[] {
+  const h = time / steps;
+  const add = (a: number[], b: number[], k: number) => a.map((v, i) => v + k * b[i]);
+  for (let n = 0; n < steps; n++) {
+    const k1 = pull(state), k2 = pull(add(state, k1, h / 2)), k3 = pull(add(state, k2, h / 2)), k4 = pull(add(state, k3, h));
+    state = state.map((v, i) => v + (h / 6) * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]));
+  }
+  return state;
+}
+/** Where L1 or L2 lies along the line from the Sun through the Earth: found by halving. */
+export function linePoint(which: 1 | 2): number {
+  let lo = which === 1 ? 0.98 : 1 - MU + 0.002, hi = which === 1 ? 1 - MU - 0.002 : 1.02;
+  for (let i = 0; i < 60; i++) { const mid = (lo + hi) / 2; if (pull([mid, 0, 0, 0])[2] > 0) hi = mid; else lo = mid; }
+  return lo;
+}
+
+/** The orbits of Io, Europa and Ganymede, in days (JPL), and the angle each starts at, so that they keep Laplace's rule. */
+export const MOON_DAYS = [1.769, 3.551, 7.155] as const;
+export const MOON_STARTS = [0, 0, 90] as const;
+
+/**
+ * The energy of a rock arriving, in millions of tonnes of TNT, for rock of 3,000 kg to the cubic metre at 20 km a
+ * second. Real rocks and speeds differ, several times over.
+ */
+export const impactMt = (metres: number): number => (0.5 * 3000 * (Math.PI / 6) * metres ** 3 * 20_000 ** 2) / 4.184e15;
+/** A smooth line through a table whose two columns both run over many powers of ten, carried on past its ends. */
+function between(table: readonly (readonly [number, number])[], x: number): number {
+  let i = 0;
+  while (i < table.length - 2 && x > table[i + 1][0]) i++;
+  const [a, b] = [table[i], table[i + 1]];
+  return a[1] * (x / a[0]) ** (Math.log(b[1] / a[1]) / Math.log(b[0] / a[0]));
+}
+/** How often one this size arrives, in years: the lesson's table (NASA), with a smooth line between its rows. */
+export const impactEveryYears = (metres: number): number => between([[10, 10], [40, 1000], [50, 1000], [140, 20_000], [1000, 700_000], [10_000, 1e8]], metres);
+/** The crater, in km, from the lesson's table: 0 below about 80 metres, where a stony rock bursts in the air. */
+export const craterKm = (metres: number): number => (metres < 80 ? 0 : between([[140, 1.5], [1000, 10], [10_000, 100]], metres));

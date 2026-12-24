@@ -1355,3 +1355,83 @@ html[data-motion="reduce"] [data-try][data-try] .ti-blast, html[data-motion="red
 [data-try][data-try] .ti-realbox summary::before { content: '+'; }
 [data-try][data-try] .ti-realbox[open] summary::before { content: '−'; }
 [data-try][data-try] .ti-realbox p { margin: 0 0 .6rem; }
+[data-try][data-try] .ti-four { container-type: inline-size; }
+[data-try][data-try] .ti-four svg { display: block; width: 100%; height: auto; }
+[data-try][data-try] .ti-four svg text { fill: var(--ink); font: 400 13px var(--r-mono); }
+[data-try][data-try] .ti-four svg text.ti-mid { text-anchor: middle; }
+@container (max-width: 370px) { [data-try][data-try] .ti-four svg text { font-size: 16.5px; } }
+@container (min-width: 480px) { [data-try][data-try] .ti-four svg text { font-size: 10px; } }
+[data-try][data-try] .ti-space { fill: #050509; }
+[data-try][data-try] .ti-four .ti-bgstars { stroke: #aab2c6; stroke-width: 1.6; stroke-linecap: round; fill: none; opacity: .7; }
+[data-try][data-try] .ti-stream { fill: none; stroke: #e98d46; stroke-width: 3; stroke-linecap: round; }
+[data-try][data-try] .ti-dish { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linejoin: round; }
+[data-try][data-try] .ti-skystrip { fill: #0e1120; stroke: var(--rule); }
+[data-try][data-try] .ti-sight { fill: none; stroke: #ebe6db; stroke-opacity: .45; stroke-dasharray: 3 4; }
+[data-try][data-try] .ti-yearpath { fill: none; stroke: #8fb0f0; stroke-opacity: .5; }
+[data-try][data-try] .ti-ripple { fill: none; stroke: #8fb0f0; stroke-width: 1.5; }
+[data-try][data-try] .ti-bh { fill: #000; stroke: #ffd9a0; stroke-width: 2; }
+[data-try][data-try] .ti-gwave { fill: none; stroke: var(--accent); stroke-width: 1.4; }
+[data-try][data-try] .ti-nowline { stroke: #ebe6db; stroke-width: 1.5; }
+[data-try][data-try] .ti-starbox { --h: clamp(8rem, 40cqw, 16rem); height: var(--h); display: grid; place-items: center; background: #050509; overflow: hidden; }
+[data-try][data-try] .ti-starbox i { width: calc(var(--s, 1) * var(--h) * .22); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 42% 40%, #fff 0, var(--c, #ffd9a0) 48%, var(--c, #ffd9a0) 100%); box-shadow: 0 0 calc(var(--s, 1) * var(--h) * .1) var(--c, #ffd9a0); }
+[data-try][data-try] .ti-zoom { display: flex; gap: .7rem; align-items: center; margin: .5rem 0 0; font-size: .875rem; line-height: 1.35; min-height: 2.4rem; }
+[data-try][data-try] .ti-onesq { flex: none; width: 2.4rem; height: 2.4rem; outline: 1px solid #8fb0f0; background: rgba(236, 231, 220, .09); }
+[data-try][data-try] .ti-onesq i { display: block; height: 100%; min-width: 1px; background: #ffc46b; }
+[data-try][data-try] .ti-life canvas { display: block; width: 100%; }
+[data-try][data-try] .ti-note4 { font-size: .875rem; color: var(--ink-faint); margin: .5rem 0 0; }
+[data-try][data-try] .ti-four .ti-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin: .6rem 0; }
+[data-try][data-try] .ti-four .ti-duo p { margin: 0; }
+[data-try][data-try] .ti-four .ti-duo b { display: block; font-size: 1.05rem; line-height: 1.35; min-height: 2.85rem; }
+[data-try][data-try] .ti-btns { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; }
+[data-try][data-try] .ti-drop:disabled { opacity: .45; cursor: default; }
+[data-try][data-try] .works-presets.ti-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .3rem; }
+[data-try][data-try] .works-presets.ti-three button { width: 100%; margin: 0; padding-inline: .2rem; letter-spacing: 0; line-height: 1.2; }
+[data-try][data-try] .ti-four .ti-duo b { white-space: normal; }
+[data-try][data-try] .ti-life .ti-duo b { min-height: 4.3rem; }
+[data-try][data-try] .works-presets.ti-across { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .3rem; }
+[data-try][data-try] .works-presets.ti-across button { width: 100%; margin: 0; padding-inline: .1rem; letter-spacing: 0; line-height: 1.2; }
+[data-try][data-try] .ti-halo canvas { display: block; width: 100%; aspect-ratio: 2 / 1; background: #050509; }
+[data-try][data-try] .ti-spiral canvas { display: block; width: 100%; aspect-ratio: 1 / .92; max-height: 34rem; background: #050509; }
+[data-try][data-try] .ti-mirror canvas { display: block; width: 100%; aspect-ratio: 1 / .82; max-height: 30rem; background: #06070c; }
+[data-try][data-try] .ti-cluster canvas { display: block; width: 100%; aspect-ratio: 1 / .78; max-height: 30rem; background: #050509; }
+[data-try][data-try] .ti-axes { fill: none; stroke: #555b6e; }
+[data-try][data-try] .ti-four svg text.ti-endt { text-anchor: end; }
+[data-try][data-try] .ti-model-line { fill: none; stroke: #cfd8ee; stroke-width: 2.2; }
+[data-try][data-try] .ti-gaps { fill: none; stroke: #ff8a5c; stroke-width: 1.5; stroke-dasharray: 3 3; }
+[data-try][data-try] .ti-measured { fill: var(--accent); }
+[data-try][data-try] .works-presets.ti-halves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .3rem; }
+[data-try][data-try] .works-presets.ti-halves button { width: 100%; margin: 0; padding-inline: .2rem; letter-spacing: 0; line-height: 1.2; }
+[data-try][data-try] .ti-sky canvas { display: block; width: 100%; aspect-ratio: 1; max-height: 34rem; background: #050509; }
+[data-try][data-try] .ti-balance canvas { display: block; width: 100%; aspect-ratio: 1 / .78; max-height: 30rem; background: #05060b; }
+[data-try][data-try] .ti-moons canvas { display: block; width: 100%; aspect-ratio: 1 / .88; max-height: 32rem; background: #050509; }
+[data-try][data-try] .ti-impact canvas { display: block; width: 100%; aspect-ratio: 1 / .7; max-height: 28rem; }
+[data-try][data-try] .ti-thrice { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+[data-try][data-try] .ti-shaft { opacity: .22; }
+[data-try][data-try] .ti-on .ti-shaft { opacity: .8; }
+[data-try][data-try] .ti-on text { fill: var(--accent); }
+[data-try][data-try] .ti-spectrum svg g path { stroke-width: 3; }
+[data-try][data-try] .ti-ground { fill: #2a251f; }
+[data-try][data-try] .ti-impact > .ti-pulls-you b { font-size: 1.15rem; line-height: 1.35; white-space: normal; }
+[data-try][data-try] .ti-balance canvas { aspect-ratio: 1 / .9; }
+[data-try][data-try] .ti-balance .ti-btns { flex-wrap: wrap; }
+[data-try][data-try] .ti-spectrum figure { margin: 0 auto .4rem; max-width: 18rem; }
+/* the pictures lie on top of one another, so the page keeps one height whichever is showing */
+[data-try][data-try] .ti-shots { display: grid; justify-items: center; }
+[data-try][data-try] .ti-shots > * { grid-area: 1 / 1; width: 100%; }
+[data-try][data-try] .ti-shots > [hidden] { visibility: hidden; }
+[data-try][data-try] .ti-shots > figure[hidden] { display: block; }
+[data-try][data-try] .ti-shots > p[hidden] { display: grid; }
+[data-try][data-try] .ti-spectrum figure img { display: block; width: 100%; height: auto; aspect-ratio: 1; background: #000; }
+[data-try][data-try] .ti-spectrum figcaption { text-align: center; font-size: .85rem; line-height: 1.35; min-height: 2.4rem; }
+[data-try][data-try] .ti-spectrum p.ti-none { display: grid; place-content: center; max-width: 18rem; aspect-ratio: 1; margin: 0 auto; padding: 1.5rem; align-self: start; text-align: center; background: #000; }
+[data-try][data-try] .ti-balance button:disabled { opacity: .35; }
+[data-try][data-try] .ti-moons .ti-thrice p::before { content: ''; display: inline-block; width: .7em; height: .7em; margin-right: .4em; border-radius: 50%; background: #e3cf63; }
+[data-try][data-try] .ti-moons .ti-thrice p:nth-child(2)::before { background: #e6ddcb; }
+[data-try][data-try] .ti-moons .ti-thrice p:nth-child(3)::before { background: #9d9284; }
+[data-try][data-try] button[data-hear]:not([data-on]), [data-try][data-try] button[data-nudge][aria-pressed='false'], [data-try][data-try] button[data-far-start][aria-pressed='false'] { background: none; border: 1px solid var(--accent); color: var(--accent); }
+[data-try][data-try] button[data-hear][data-on] { background: var(--accent); border: 1px solid var(--accent); color: #14100a; }
+/* room for the longest answer, so the page does not jump as the slider moves */
+[data-try][data-try] .ti-impact .ti-duo b[data-force], [data-try][data-try] .ti-spectrum .ti-duo b[data-scope] { min-height: 4.3rem; }
+[data-try][data-try] .ti-impact > .ti-pulls-you b[data-made] { min-height: 3.15rem; }
+@container (min-width: 310px) { [data-try][data-try] .ti-impact > .ti-pulls-you b[data-made] { min-height: 0; } }
+@container (min-width: 480px) { [data-try][data-try] .ti-impact .ti-duo b[data-force], [data-try][data-try] .ti-spectrum .ti-duo b[data-scope] { min-height: 2.9rem; } }

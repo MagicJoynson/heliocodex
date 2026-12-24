@@ -6,7 +6,7 @@ import { SIX, CIRCLE, EARTH_R, CANNON_UP, R0, HYDROGEN } from '../../lib/learn/t
 import CSS from './tryit.css?inline';
 import { NEPTUNES_TO_STAR, IN_SUNS, EARTH_KM, PER_KM, dwarfKm } from '../../lib/learn/tryit';
 
-interface Props { kind: 'tilt' | 'cannon' | 'startemp' | 'phases' | 'kepler' | 'transit' | 'zone' | 'doppler' | 'lens' | 'tides' | 'model' | 'hole' | 'dwarf' | 'expand' | 'rings' | 'ship' | 'fuel' }
+interface Props { kind: 'tilt' | 'cannon' | 'startemp' | 'phases' | 'kepler' | 'transit' | 'zone' | 'doppler' | 'lens' | 'tides' | 'model' | 'hole' | 'dwarf' | 'expand' | 'rings' | 'ship' | 'fuel' | 'pulsar' | 'life' | 'parallax' | 'chirp' | 'halo' | 'arm' | 'mirror' | 'cluster' | 'sky' | 'balance' | 'moons' | 'impact' | 'spectrum' }
 const { kind } = Astro.props;
 const head = {
   tilt: ['Tilt the Earth', 'Lean the Earth more or less, choose a place, and see what happens to the length of its days.'],
@@ -19,6 +19,19 @@ const head = {
   lens: ['Bend the light', 'Slide a far galaxy along behind a nearer one, and watch what the nearer one’s gravity makes of it.'],
   tides: ['Move the Moon nearer', 'Bring the Moon closer or take it further away, and watch the two bulges of the sea. It shows the Moon’s part only: the Sun raises tides too.'],
   model: ['Choose your Sun', 'Shrink the Sun to something you can picture, with everything else shrunk to match, and see how far away it all lands.'],
+  sky: ['Turn the sky', 'Pick a place on the Earth and watch which stars circle and which rise and set.'],
+  balance: ['Park at a balance point', 'A probe starts a little way off a balance point. Let time pass and see whether it stays.'],
+  moons: ['Keep the beat', 'Run time forward and count how often each of Jupiter’s three inner big moons goes round.'],
+  impact: ['Drop a rock', 'Change the size of a rock from space and see what it does when it arrives, and how often that happens.'],
+  spectrum: ['Pick your light', 'Move through the kinds of light and see which ones get down through the air.'],
+  halo: ['Weigh a galaxy', 'The dots are measured star speeds. Add unseen matter until the line from the model meets them.'],
+  arm: ['Follow a star through an arm', 'Run time forward and follow one marked star as it passes through the spiral arms.'],
+  mirror: ['Widen the mirror', 'Two stars sit very close together. Make the telescope’s mirror wider until you can tell them apart.'],
+  cluster: ['Age a star cluster', 'Its stars were born together. Let time pass and watch which ones go first.'],
+  pulsar: ['Squeeze a star’s core', 'Squeeze the middle of a dying star down to the size of a city, and listen to what is left.'],
+  life: ['Choose a star’s weight', 'Give a star more matter or less, and see how long it lives.'],
+  parallax: ['Measure a star', 'Carry the Earth round the Sun and watch a near star move against the far ones.'],
+  chirp: ['Bring two black holes together', 'Run the last moments before two black holes became one, and hear the waves they made.'],
   fuel: ['Fuel a rocket', 'Choose where to go, what to burn and how to build it, and see how much of the rocket is left for the cargo.'],
   ship: ['Fly a ship', 'Pick somewhere to go and how fast. Watch the calendar at home and the one aboard.'],
   rings: ['Move a moon in', 'Bring a loose, icy moon closer to Saturn and see how long it lasts.'],
@@ -44,6 +57,19 @@ const longest = {
   lens: ['Well to one side: one copy sits near where the galaxy really is, and a very faint one hides close to the middle. Altogether 1.2 times as much light reaches you as with nothing in the way.', 'A little off: you see two copies, a brighter one on the same side as the galaxy behind, and a fainter one opposite. Altogether 2.7 times as much light reaches you as with nothing in the way.'],
   tides: 'At 1.30 times today’s distance the Moon’s stretching of the Earth is 46% of what it is now, less than the Sun’s. The Sun would now raise the bigger tide.',
   model: 'With the Sun as a ball as tall as a front door, the Earth is a bead 18\u00a0mm wide, 215\u00a0m away, and Neptune is 6.46\u00a0km off. The nearest star is 57,700\u00a0km away, further than any two places on Earth are apart.',
+  sky: 'Stars near the pole (amber) circle without setting. The rest rise in the east and set in the west.',
+  balance: 'Here it takes centuries. It drifts off along the Earth’s path, slows, turns and comes back. The turning holds it in.',
+  moons: 'Io and Europa meet at almost the same place every time, shown in amber. Meeting there again and again is what keeps their orbits in step.',
+  impact: 'Chelyabinsk, 2013: about 20 m across. It burst high up with the force of about 440,000 tonnes of TNT and broke windows far around.',
+  spectrum: 'Stopped too, though the strongest make flashes in the air that telescopes on the ground can catch.',
+  halo: 'It fits. Within 80,000 light years of the centre, about 74% of the matter in this model gives no light. Nobody has yet caught any of it.',
+  arm: 'In an arm, the marked star slows and the others bunch round it, like cars in a jam.',
+  mirror: 'This mirror catches 31,000,000 times the light of your eye in the dark. It is too narrow to part the pair, however much you magnify.',
+  cluster: 'Only small, slow stars are left, with red giants among them. Astronomers read a cluster’s age from where this has got to.',
+  pulsar: 'Collapse alone does not do this. Gas falling from a companion star spun it up, over millions of years. The record holder, in the cluster Terzan 5, still has its companion.',
+  life: 'A red dwarf sips its fuel. The universe is not old enough for a single one to have died.',
+  parallax: 'In September the star appears close to the middle of its swing. The further the star, the smaller the swing, and astronomers turn its size straight into a distance.',
+  chirp: 'The last turns: they swing round each other at over half the speed of light, and the note shoots up.',
   fuel: 'In one piece, 90% of it is fuel and oxygen, and the empty tanks go all the way. One piece burns one fuel: this one burns kerosene.',
   ship: 'Seen from home, your clock runs 1.022 times slower. Nothing here goes faster than light.',
   rings: ['Inside the Roche limit. Saturn’s stretching beats the moon’s own gravity, and its pieces spread into a ring.',
@@ -348,6 +374,212 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
         <div class="ti-saybox"><p aria-hidden="true">Aboard, the way there measures about 350,000 light years, not 2.5 million.</p><p data-shrunk></p></div>
       </div>
     )}
+    {kind === 'sky' && (
+      <div class="ti-view ti-four ti-sky">
+        <canvas data-dome aria-hidden="true"></canvas>
+        <div class="ti-duo">
+          <p class="ti-pulls-you">Stars that never set<b data-always></b></p>
+          <p class="ti-pulls-you">Stars you never see<b data-never></b></p>
+        </div>
+      </div>
+    )}
+    {kind === 'balance' && (
+      <div class="ti-view ti-four ti-balance">
+        <canvas data-orbit-box aria-hidden="true"></canvas>
+        <div class="ti-btns"><button type="button" class="ti-drop" data-play>Let time pass</button><button type="button" class="ti-drop" data-nudge aria-pressed="false">Nudge every 3 weeks</button><button type="button" class="ti-drop" data-far-start aria-pressed="false">Start 100 times further off</button></div>
+        <div class="ti-duo">
+          <p class="ti-pulls-you">The probe is off by<b data-off></b></p>
+          <p class="ti-pulls-you">Nudges so far<b data-fired></b></p>
+        </div>
+      </div>
+    )}
+    {kind === 'moons' && (
+      <div class="ti-view ti-four ti-moons">
+        <canvas data-jupiter aria-hidden="true"></canvas>
+        <div class="ti-btns"><button type="button" class="ti-drop" data-play>Let time run</button><button type="button" class="ti-drop" data-hear>Hear it</button></div>
+        <div class="ti-thrice">
+          <p class="ti-pulls-you">Io laps<b data-laps></b></p>
+          <p class="ti-pulls-you">Europa<b data-laps></b></p>
+          <p class="ti-pulls-you">Ganymede<b data-laps></b></p>
+        </div>
+      </div>
+    )}
+    {kind === 'impact' && (
+      <div class="ti-view ti-four ti-impact">
+        <canvas data-crater aria-hidden="true"></canvas>
+        <p class="ti-pulls-you">It makes<b data-made></b></p>
+        <div class="ti-duo">
+          <p class="ti-pulls-you">Force, roughly<b data-force></b></p>
+          <p class="ti-pulls-you">How often, roughly<b data-often></b></p>
+        </div>
+      </div>
+    )}
+    {kind === 'spectrum' && (
+      <div class="ti-view ti-four ti-spectrum">
+        <div class="ti-shots">
+        <figure data-shot="0" hidden><img src="/img/learn/crab-radio.jpg" alt="The Crab Nebula in radio waves: a red mesh of fine threads." width="640" height="640" loading="lazy" /><figcaption><b data-k="measured">A picture made from radio readings.</b> Radio, from the Very Large Array. <span class="cap-credit">NRAO/AUI/NSF, CC BY 4.0.</span></figcaption></figure>
+        <p class="ti-none" data-shot="1" hidden>No open picture of the Crab Nebula in microwaves to show here.</p>
+        <figure data-shot="2" hidden><img src="/img/learn/crab-infrared.jpg" alt="The Crab Nebula in infrared light: a yellow tangle of clouds." width="640" height="640" loading="lazy" /><figcaption><b data-k="measured">A picture made from infrared readings.</b> Infrared, from Spitzer. <span class="cap-credit">JPL/Caltech, CC BY 4.0.</span></figcaption></figure>
+        <figure data-shot="3"><img src="/img/learn/crab-visible.jpg" alt="The Crab Nebula in visible light: sharp green filaments." width="640" height="640" loading="lazy" /><figcaption><b data-k="photograph">A photograph, tinted green.</b> Visible light, from Hubble. <span class="cap-credit">NASA, ESA/Hubble, CC BY 4.0.</span></figcaption></figure>
+        <figure data-shot="4" hidden><img src="/img/learn/crab-ultraviolet.jpg" alt="The Crab Nebula in ultraviolet light: a soft blue glow among stars." width="640" height="640" loading="lazy" /><figcaption><b data-k="measured">A picture made from ultraviolet readings.</b> Ultraviolet, from XMM-Newton. <span class="cap-credit">ESA, CC BY 4.0.</span></figcaption></figure>
+        <figure data-shot="5" hidden><img src="/img/learn/crab-xray.jpg" alt="The Crab Nebula in X-rays: a small purple ring and jet round its pulsar." width="640" height="640" loading="lazy" /><figcaption><b data-k="measured">A picture made from X-ray readings.</b> X‑rays, from Chandra. <span class="cap-credit">CXC, CC BY 4.0.</span></figcaption></figure>
+        <p class="ti-none" data-shot="6" hidden>No open picture of the Crab Nebula in gamma rays to show here.</p>
+        </div>
+        <svg viewBox="0 100 360 180" aria-hidden="true">
+          <rect class="ti-space" width="360" height="280" />
+          <text x="6" y="116">From space</text>
+          <path class="ti-ground" d="M0 236L150 236L176 204L204 236L360 236V240H0Z" />
+          <g data-band><rect class="ti-shaft" x="16" y="124" width="40" height="108" fill="#b98a6a" /><path d="M16 232h40" stroke="#b98a6a" /><text class="ti-mid" x="36" y="254">Radio</text></g>
+          <g data-band><rect class="ti-shaft" x="64" y="124" width="40" height="89" fill="#c99b62" /><path d="M64 213h40" stroke="#c99b62" /><text class="ti-mid" x="84" y="272">Micro</text></g>
+          <g data-band><rect class="ti-shaft" x="112" y="124" width="40" height="75" fill="#d8694a" /><path d="M112 199h40" stroke="#d8694a" /><text class="ti-mid" x="132" y="254">Infra</text></g>
+          <g data-band><rect class="ti-shaft" x="160" y="124" width="40" height="108" fill="#e9dfa8" /><path d="M160 232h40" stroke="#e9dfa8" /><text class="ti-mid" x="180" y="272">Light</text></g>
+          <g data-band><rect class="ti-shaft" x="208" y="124" width="40" height="35" fill="#9aa6e8" /><path d="M208 159h40" stroke="#9aa6e8" /><text class="ti-mid" x="228" y="254">Ultra</text></g>
+          <g data-band><rect class="ti-shaft" x="256" y="124" width="40" height="18" fill="#8fd0d8" /><path d="M256 142h40" stroke="#8fd0d8" /><text class="ti-mid" x="276" y="272">X-ray</text></g>
+          <g data-band><rect class="ti-shaft" x="304" y="124" width="40" height="31" fill="#d6d9e6" /><path d="M304 155h40" stroke="#d6d9e6" /><text class="ti-mid" x="324" y="254">Gamma</text></g>
+        </svg>
+        <div class="ti-duo">
+          <p class="ti-pulls-you">A telescope for it<b data-scope></b></p>
+          <p class="ti-pulls-you">It reaches<b data-reach></b></p>
+        </div>
+      </div>
+    )}
+    {kind === 'halo' && (
+      <div class="ti-view ti-four ti-halo">
+        <canvas data-galaxy aria-hidden="true"></canvas>
+        <svg viewBox="0 0 360 172" aria-hidden="true">
+          <rect class="ti-space" width="360" height="172" />
+          <path class="ti-axes" d="M40 14V134H352" />
+          {[0, 100, 200].map((v) => <text class="ti-endt" x="35" y={138 - (v / 260) * 120}>{v}</text>)}
+          <text x="4" y="14">km/s</text>
+          {[[0, '0'], [7.67, '25,000'], [15.33, '50,000'], [23, '75,000']].map(([r, t]) => <text class="ti-mid" x={40 + (Number(r) / 27) * 312} y="150">{t}</text>)}
+          <text class="ti-endt" x="354" y="168">Light years from the centre</text>
+          <path class="ti-gaps" data-gaps />
+          <path class="ti-model-line" data-model />
+          {[[5.27, 226.8], [8.19, 228.9], [15.22, 217.1], [20.27, 199.8], [24.82, 198.4]].map(([r, v]) => <circle class="ti-measured" cx={40 + (r / 27) * 312} cy={134 - (v / 260) * 120} r="4.5" />)}
+        </svg>
+        <div class="ti-duo">
+          <p class="ti-pulls-you">The line<b data-miss></b></p>
+          <p class="ti-pulls-you">Of the galaxy drawn<b data-share></b></p>
+        </div>
+      </div>
+    )}
+    {kind === 'arm' && (
+      <div class="ti-view ti-four ti-spiral">
+        <canvas data-disc-arm aria-hidden="true"></canvas>
+        <button type="button" class="ti-drop" data-play>Let time run</button>
+        <div class="ti-duo">
+          <p class="ti-pulls-you">The marked star is<b data-where></b></p>
+          <p class="ti-pulls-you">Arms passed through<b data-passes></b></p>
+        </div>
+      </div>
+    )}
+    {kind === 'mirror' && (
+      <div class="ti-view ti-four ti-mirror">
+        <canvas data-eyepiece aria-hidden="true"></canvas>
+        <div class="ti-duo">
+          <p class="ti-pulls-you">You see<b data-seeing></b></p>
+          <p class="ti-pulls-you">Finest detail: as wide as<b data-fine></b></p>
+        </div>
+      </div>
+    )}
+    {kind === 'cluster' && (
+      <div class="ti-view ti-four ti-cluster">
+        <canvas data-cluster aria-hidden="true"></canvas>
+        <button type="button" class="ti-drop" data-play>Let it age</button>
+        <div class="ti-duo">
+          <p class="ti-pulls-you">Heaviest star still in its prime<b data-top></b></p>
+          <p class="ti-pulls-you">Its colour<b data-gone></b></p>
+        </div>
+      </div>
+    )}
+    {kind === 'pulsar' && (
+      <div class="ti-view ti-four ti-pulsar">
+        <svg viewBox="0 0 360 330" aria-hidden="true">
+          <rect class="ti-space" width="360" height="330" />
+          <path class="ti-bgstars" d="M33 21h.01 M130 74h.01 M227 127h.01 M324 180h.01 M65 7h.01 M162 60h.01 M259 113h.01 M356 166h.01 M97 219h.01 M194 46h.01 M291 99h.01 M32 152h.01 M129 205h.01 M226 32h.01 M323 85h.01 M64 138h.01 M161 191h.01 M258 18h.01 M355 71h.01 M96 124h.01 M193 177h.01 M290 4h.01 M31 57h.01 M128 110h.01 M225 163h.01 M322 216h.01 M63 43h.01 M160 96h.01 M257 149h.01 M354 202h.01 M95 29h.01 M192 82h.01 M289 135h.01 M30 188h.01 M127 15h.01 M224 68h.01 M321 121h.01 M62 174h.01 M159 227h.01 M256 54h.01 M353 107h.01 M94 160h.01 M191 213h.01 M288 40h.01 M29 93h.01 M126 146h.01" />
+          <g data-mate style="display:none"><circle cx="52" cy="62" r="30" fill="#c96a34" /><path class="ti-stream" d="M78 76Q120 92 142 116" /><text x="14" y="112">Companion</text></g>
+          <circle data-warm cx="150" cy="122" r="120" fill="url(#ti-pwarm)" /><circle data-glow cx="150" cy="122" r="20" fill="url(#ti-pglow)" />
+          <defs><radialGradient id="ti-pglow"><stop offset="0" stop-color="#cfe0ff" stop-opacity=".7" /><stop offset="1" stop-color="#cfe0ff" stop-opacity="0" /></radialGradient>
+            <radialGradient id="ti-pbeam" gradientUnits="userSpaceOnUse" cx="150" cy="122" r="190" data-fade><stop offset="0" stop-color="#eef4ff" stop-opacity=".95" /><stop offset=".45" stop-color="#b4c8f8" stop-opacity=".55" /><stop offset="1" stop-color="#8fb0f0" stop-opacity="0" /></radialGradient>
+            <radialGradient id="ti-pwarm"><stop offset=".55" stop-color="#e98d46" stop-opacity=".55" /><stop offset="1" stop-color="#e98d46" stop-opacity="0" /></radialGradient>
+            <radialGradient id="ti-pdark"><stop offset="0" stop-color="#8a2f12" /><stop offset="1" stop-color="#8a2f12" stop-opacity="0" /></radialGradient>
+            <radialGradient id="ti-plight"><stop offset="0" stop-color="#fff2cc" /><stop offset="1" stop-color="#fff2cc" stop-opacity="0" /></radialGradient>
+            <radialGradient id="ti-ppole"><stop offset="0" stop-color="#fff" /><stop offset=".35" stop-color="#fff" stop-opacity=".85" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></radialGradient>
+            <clipPath id="ti-pball"><circle cx="150" cy="122" r="86" data-clip /></clipPath>
+            <radialGradient id="ti-pred" cx=".42" cy=".4" r=".62"><stop offset="0" stop-color="#ffe2b0" /><stop offset=".55" stop-color="#ee9a4e" /><stop offset="1" stop-color="#8a3a22" /></radialGradient>
+            <radialGradient id="ti-pblue" cx=".42" cy=".4" r=".62"><stop offset="0" stop-color="#ffffff" /><stop offset=".55" stop-color="#cfe0ff" /><stop offset="1" stop-color="#5d7cc4" /></radialGradient></defs>
+          <path data-beam fill="url(#ti-pbeam)" /><path data-beam fill="url(#ti-pbeam)" />
+          <circle data-core cx="150" cy="122" r="86" fill="url(#ti-pred)" /><circle data-hot cx="150" cy="122" r="86" fill="url(#ti-pblue)" />
+          <g clip-path="url(#ti-pball)">{Array.from({ length: 26 }, (_, i) => <ellipse data-grain fill={i % 2 ? 'url(#ti-plight)' : 'url(#ti-pdark)'} />)}</g>
+          <ellipse data-pole fill="url(#ti-ppole)" /><ellipse data-pole fill="url(#ti-ppole)" />
+          <circle data-flash cx="326" cy="122" r="17" fill="url(#ti-pglow)" />
+          <circle cx="326" cy="122" r="6" fill="#4d86d8" /><text class="ti-mid" x="326" y="150">Earth</text>
+          <text x="12" y="228">Not drawn to scale</text>
+          <text x="12" y="254">A radio dish on Earth picks up</text>
+          <path class="ti-dish" data-dish />
+        </svg>
+        <button type="button" class="ti-drop" data-hear disabled>Hear it</button>
+        <div class="ti-duo">
+          <p class="ti-pulls-you">The core is<b data-wide></b></p>
+          <p class="ti-pulls-you">and turns<b data-turns></b></p>
+        </div>
+      </div>
+    )}
+    {kind === 'life' && (
+      <div class="ti-view ti-four ti-life">
+        <div class="ti-starbox" aria-hidden="true"><i data-star></i></div>
+        <div class="ti-duo">
+          <p class="ti-pulls-you">It lives<b data-long></b></p>
+          <p class="ti-pulls-you">and burns its fuel<b data-burns></b></p>
+        </div>
+        <canvas data-years aria-hidden="true"></canvas>
+        <p class="ti-zoom" data-zoom><span class="ti-onesq" aria-hidden="true"><i data-sliver></i></span><span data-zoomtext></span></p>
+        <p class="ti-note4">One square is a billion years. The blue box is the age of the universe.</p>
+      </div>
+    )}
+    {kind === 'parallax' && (
+      <div class="ti-view ti-four ti-parallax">
+        <svg viewBox="0 0 360 312" aria-hidden="true">
+          <rect class="ti-space" width="360" height="312" />
+          <rect class="ti-skystrip" x="12" y="26" width="336" height="54" rx="3" />
+          <path class="ti-bgstars" d="M43 37h.01 M132 68h.01 M221 51h.01 M310 34h.01 M79 65h.01 M168 48h.01 M257 31h.01 M26 62h.01 M115 45h.01 M204 76h.01 M293 59h.01 M62 42h.01 M151 73h.01 M240 56h.01 M329 39h.01 M98 70h.01 M187 53h.01 M276 36h.01 M45 67h.01 M134 50h.01 M223 33h.01 M312 64h.01 M81 47h.01 M170 30h.01 M259 61h.01 M28 44h.01 M117 75h.01 M206 58h.01 M295 41h.01 M64 72h.01 M153 55h.01 M242 38h.01 M331 69h.01 M100 52h.01" />
+          <text x="12" y="17">Sky, one full Moon wide</text>
+          <path class="ti-sight" data-sight />
+          <circle data-on-sky cx="180" cy="52" r="5" fill="#ffc46b" />
+          <g data-near><circle r="7" fill="#ffd9a0" /><text data-star-name x="14" y="5"></text></g>
+          <ellipse class="ti-yearpath" cx="180" cy="262" rx="58" ry="22" />
+          <circle cx="180" cy="262" r="10" fill="#ffc46b" /><text class="ti-mid" x="180" y="307">Sun</text>
+          <circle data-earth-dot r="6" fill="#4d86d8" /><text data-earth-name>Earth</text>
+        </svg>
+        <div class="ti-duo">
+          <p class="ti-pulls-you">The star is<b data-far></b></p>
+          <p class="ti-pulls-you">Its whole swing is as wide as<b data-coin></b></p>
+        </div>
+        <p class="ti-note4">The swing is drawn about 450 times too big for this patch of sky.</p>
+      </div>
+    )}
+    {kind === 'chirp' && (
+      <div class="ti-view ti-four ti-chirp">
+        <svg viewBox="0 0 360 320" aria-hidden="true">
+          <rect class="ti-space" width="360" height="320" />
+          <path class="ti-bgstars" d="M33 21h.01 M130 74h.01 M227 127h.01 M324 180h.01 M65 7h.01 M162 60h.01 M259 113h.01 M356 166h.01 M97 219h.01 M194 46h.01 M291 99h.01 M32 152h.01 M129 205h.01 M226 32h.01 M323 85h.01 M64 138h.01 M161 191h.01 M258 18h.01 M355 71h.01 M96 124h.01 M193 177h.01 M290 4h.01 M31 57h.01 M128 110h.01 M225 163h.01 M322 216h.01 M63 43h.01 M160 96h.01 M257 149h.01 M354 202h.01 M95 29h.01 M192 82h.01 M289 135h.01 M30 188h.01 M127 15h.01 M224 68h.01 M321 121h.01 M62 174h.01 M159 227h.01 M256 54h.01 M353 107h.01 M94 160h.01 M191 213h.01 M288 40h.01 M29 93h.01 M126 146h.01" />
+          {[0, 1, 2, 3, 4].map(() => <ellipse class="ti-ripple" cx="180" cy="108" data-ripple />)}
+          <circle class="ti-bh" r="15" data-one /><circle class="ti-bh" r="18" data-two />
+          <circle class="ti-bh" cx="180" cy="108" r="24" data-merged style="display:none" />
+          <text x="12" y="222">The wave, last fifth of a second</text>
+          <path class="ti-gwave" data-wave />
+          <line class="ti-nowline" y1="230" y2="306" data-now />
+        </svg>
+        <div class="ti-btns">
+          <button type="button" class="ti-drop" data-play>Play it slowly</button>
+          <button type="button" class="ti-drop" data-hear>Hear it</button>
+        </div>
+        <div class="ti-duo">
+          <p class="ti-pulls-you">They are<b data-apart></b></p>
+          <p class="ti-pulls-you">and<b data-rate></b></p>
+        </div>
+      </div>
+    )}
     {kind === 'fuel' && (
       <div class="ti-view ti-fuel">
         <svg viewBox="0 0 360 270" aria-hidden="true">
@@ -563,6 +795,118 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
         </label>
       </>
     )}
+    {kind === 'sky' && (
+      <>
+        <div class="works-presets ti-three" role="group" aria-label="A place">
+          <button type="button" data-v="51.5" aria-pressed="true">London</button><button type="button" data-v="0" aria-pressed="false">Quito</button><button type="button" data-v="-90" aria-pressed="false">South Pole</button>
+        </div>
+        <label class="ti-slide ti-under">Latitude <output data-value></output>
+          <input type="range" min="-90" max="90" step="0.5" value="51.5" />
+        </label>
+      </>
+    )}
+    {kind === 'balance' && (
+      <>
+        <div class="works-presets ti-three" role="group" aria-label="Which point">
+          <button type="button" data-v="1" aria-pressed="false">L1, sunward</button><button type="button" data-v="2" aria-pressed="true">L2, Webb’s</button><button type="button" data-v="4" aria-pressed="false">L4, ahead</button>
+        </div>
+        <label class="ti-slide ti-under">Time passed <output data-value></output>
+          <input type="range" min="0" max="400" step="1" value="0" />
+        </label>
+      </>
+    )}
+    {kind === 'moons' && (
+      <label class="ti-slide ti-under">Time passed <output data-value></output>
+        <input type="range" min="0" max="28.62" step="0.01" value="0" />
+      </label>
+    )}
+    {kind === 'impact' && (
+      <>
+        <div class="works-presets ti-three" role="group" aria-label="A real one">
+          <button type="button" data-v="20" aria-pressed="false">Chelyabinsk</button><button type="button" data-v="40" aria-pressed="false">Meteor Crater</button><button type="button" data-v="10000" aria-pressed="false">Chicxulub</button>
+        </div>
+        <label class="ti-slide ti-under">Size of the rock <output data-value></output>
+          <input type="range" min="1" max="4" step="0.01" value="2" />
+        </label>
+      </>
+    )}
+    {kind === 'spectrum' && (
+      <label class="ti-slide ti-under">Kind of light <output data-value></output>
+        <input type="range" min="0" max="6" step="1" value="3" />
+      </label>
+    )}
+    {kind === 'halo' && (
+      <>
+        <label class="ti-slide ti-under">Unseen matter <output data-value></output>
+          <input type="range" min="0" max="1.6" step="0.01" value="0" />
+        </label>
+      </>
+    )}
+    {kind === 'arm' && (
+      <label class="ti-slide ti-under">Time passed <output data-value></output>
+        <input type="range" min="0" max="900" step="2" value="0" />
+      </label>
+    )}
+    {kind === 'mirror' && (
+      <>
+        <div class="works-presets ti-halves" role="group" aria-label="A real mirror">
+          <button type="button" data-v="2.4" aria-pressed="false">Hubble, 2.4 m</button><button type="button" data-v="39" aria-pressed="false">Extremely Large, 39 m</button>
+        </div>
+        <label class="ti-slide ti-under">Width of the mirror <output data-value></output>
+          <input type="range" min="-1" max="1.591" step="0.001" value="-0.3" />
+        </label>
+      </>
+    )}
+    {kind === 'cluster' && (
+      <>
+        <div class="works-presets ti-three" role="group" aria-label="Which cluster">
+          <button type="button" data-v="2000000" aria-pressed="true">Newborn</button><button type="button" data-v="125000000" aria-pressed="false">The Pleiades</button><button type="button" data-v="12000000000" aria-pressed="false">Messier 4</button>
+        </div>
+        <label class="ti-slide ti-under">Its age <output data-value></output>
+          <input type="range" min="6.301" max="10.114" step="0.001" value="6.301" />
+        </label>
+      </>
+    )}
+    {kind === 'pulsar' && (
+      <>
+        <div class="works-presets ti-three" role="group" aria-label="Which core">
+          <button type="button" data-v="0" aria-pressed="true">Just before</button><button type="button" data-v="1" aria-pressed="false">Neutron star</button><button type="button" data-v="1" data-spun="1" aria-pressed="false">Fastest known</button>
+        </div>
+        <label class="ti-slide ti-under">Squeeze it <output data-value></output>
+          <input type="range" min="0" max="1" step="0.01" value="0" />
+        </label>
+      </>
+    )}
+    {kind === 'life' && (
+      <>
+        <div class="works-presets ti-across" role="group" aria-label="Which star">
+          {([[0.1, 'Red dwarf'], [1, 'The Sun'], [10, 'Ten Suns'], [25, '25 Suns']] as const).map(([m, label]) => <button type="button" data-m={m} aria-pressed={m === 1 ? 'true' : 'false'}>{label}</button>)}
+        </div>
+        <label class="ti-slide ti-under">Its mass <output data-value></output>
+          <input type="range" min="-1" max="1.398" step="0.001" value="0" />
+        </label>
+      </>
+    )}
+    {kind === 'parallax' && (
+      <>
+        <div class="works-presets ti-three" role="group" aria-label="Which star">
+          {([['Proxima Centauri', 0.768, 1.1], ['Sirius', 0.379, 8.7], ['61 Cygni', 0.286, 4.3]] as const).map(([name, p, left], i) => <button type="button" data-p={p} data-left={left} data-name={name} aria-pressed={i ? 'false' : 'true'}>{name}</button>)}
+        </div>
+        <label class="ti-slide ti-under">Month <output data-value></output>
+          <input type="range" min="0" max="12" step="0.25" value="0" />
+        </label>
+      </>
+    )}
+    {kind === 'chirp' && (
+      <>
+        <div class="works-presets ti-three" role="group" aria-label="Which moment">
+          <button type="button" data-v="0" aria-pressed="true">Fifth of a second</button><button type="button" data-v="0.9" aria-pressed="false">Last turns</button><button type="button" data-v="1" aria-pressed="false">One hole</button>
+        </div>
+        <label class="ti-slide ti-under">Time to the merger <output data-value></output>
+          <input type="range" min="0" max="1" step="0.005" value="0" />
+        </label>
+      </>
+    )}
     {kind === 'fuel' && (
       <>
         <div class="works-presets" role="group" aria-label="Real rockets">
@@ -634,6 +978,19 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
       {kind === 'tides' && 'This shows the Moon’s part of the tide only. The stretching that raises it, the difference between the pull on one side of the Earth and the other, falls off as the cube of the distance. The bulges are drawn hugely too tall, and sizes and distances are not to scale. The Sun’s own tide and the Moon’s faster month when nearer are left out, and real coasts change the height and timing a great deal. Earth map: Solar System Scope, CC BY 4.0, from NASA imagery.'}
       {kind === 'model' && 'One scale for sizes and distances: the Sun 1.39 million km wide, the Earth 149.6 million km from it, Neptune 30 times further, and Proxima Centauri 4.25 light years away. Places are compared in a straight line from London, and rounded.'}
       {kind === 'ship' && 'Special relativity, for a steady speed all the way. Getting up to speed and stopping again are left out, and no ship we can build comes near these speeds. Distances: the nearest star 4.25 light years, the centre of the Milky Way about 27,000, Andromeda about 2.5 million. The drawing is not to scale. Earth map: Solar System Scope, CC BY 4.0, from NASA imagery.'}
+      {kind === 'sky' && 'The brighter stars of our own catalogue, seen looking straight up, with the horizon as the rim, north at the top and east on the left. Trails show the last two hours. The sky is drawn without daylight, the Moon or the planets, and an hour passes in two seconds.'}
+      {kind === 'balance' && <Fragment>Worked from the pulls of the Sun and the Earth on a round orbit, seen turning with the Earth. At L4 the slider counts years, not days. The short arrows show where the pull and that turning together would push something at rest. Each nudge is shown as putting the probe back where it began. Webb does not sit still: it loops widely round L2 and <a href="https://ntrs.nasa.gov/citations/20220010259" rel="noopener">checks its course about every 21 days</a>.</Fragment>}
+      {kind === 'moons' && 'Orbital periods 1.769, 3.551 and 7.155 days, from JPL: close to one, two and four, and the small remainder slowly turns the places where they meet. Orbits are drawn as circles; the moons are not to scale and Jupiter is drawn larger than life. Jupiter: NASA/JPL-Caltech/SwRI/MSSS, processed by Kevin M. Gill, CC BY. “Hear it” gives one tick a lap, three pitches, sped up.'}
+      {kind === 'impact' && <Fragment>With a real event picked, its force is a published one: Chelyabinsk from <a href="https://www.nasa.gov/solar-system/five-years-after-the-chelyabinsk-meteor-nasa-leads-efforts-in-planetary-defense/" rel="noopener">NASA</a>, Meteor Crater from <a href="https://www.nature.com/articles/434157a" rel="noopener">Melosh and Collins (2005)</a>, Chicxulub from the <a href="https://www.lpi.usra.edu/science/kring/Chicxulub/discovery/" rel="noopener">Lunar and Planetary Institute</a>. For other sizes the force is rough, for a stony rock at 20 km a second; real ones differ several times over. Craters, and how often each size arrives, are the lesson’s, from <a href="https://science.nasa.gov/solar-system/asteroids/facts/" rel="noopener">NASA</a>; showing no crater below about 80 m is our own rough cut-off. Chicxulub’s crater, about 180 km, is wider than the general figure of about 100 km for a 10 km rock: that figure is a rough one, and a crater also depends on speed, angle and the ground struck. The rock that made Meteor Crater was iron, which gets through the air where stone bursts. The crater’s size and age are <a href="https://meteorcrater.com/" rel="noopener">its owners’</a>.</Fragment>}
+      {kind === 'spectrum' && <Fragment>One object, the Crab Nebula, 6,500 light years away, in five kinds of light, each tinted to tell them apart. Pictures, CC BY 4.0, from ESA/Hubble: <a href="https://esahubble.org/images/potw1720b/" rel="noopener">radio</a> (NRAO/AUI/NSF), <a href="https://esahubble.org/images/potw1720c/" rel="noopener">infrared</a> (JPL/Caltech), <a href="https://esahubble.org/images/potw1720d/" rel="noopener">visible</a> (NASA, ESA/Hubble), <a href="https://esahubble.org/images/potw1720e/" rel="noopener">ultraviolet</a> (ESA) and <a href="https://esahubble.org/images/potw1720f/" rel="noopener">X-ray</a> (CXC). The bars below show roughly where each kind of light is stopped; each has windows and walls inside it, and the heights are not to scale.</Fragment>}
+      {kind === 'halo' && <Fragment>A model, not a measurement: stars and gas of about 64 billion Suns in a bulge and a disc, worked as if round, and a round halo of unseen matter fitted to the dots, which are the Milky Way’s star speeds from <a href="https://arxiv.org/abs/1810.09466" rel="noopener">Eilers and others (2019)</a>. The arms are drawn turning as one, and the marked star moves at the speed on the chart. The haze is drawn only so that you can see where the unseen matter is. Eilers and others put the whole halo at about 725 billion Suns. A <a href="https://arxiv.org/abs/2309.00048" rel="noopener">2023 study</a> finds the speeds falling faster far out, and a much lighter galaxy, but still mostly unseen. Dark matter is the leading explanation; nobody has yet caught any.</Fragment>}
+      {kind === 'arm' && 'A drawing of the idea that an arm is a jam that stars pass through, seen turning along with the arms so that they hold still. Stars are taken to move at 230 km a second. How fast a real galaxy’s pattern turns, and how long it lasts, are not settled; the rate here is our choice. Not a map of the Milky Way.'}
+      {kind === 'mirror' && 'Two equal stars a tenth of a second of arc apart, seen in green light through a perfect mirror, by the usual rule for the finest detail a round opening can part. Air blurs the view from the ground, so a telescope like the Extremely Large Telescope needs mirrors that correct for it, and does best in infrared. The picture’s brightness is evened out; a wider mirror also gathers far more light. Beyond a few metres the two points are drawn larger than they would be, so that you can see them. The Extremely Large Telescope is still being built.'}
+      {kind === 'cluster' && <Fragment>Star lifetimes are the lesson’s rough figures, so take the masses as a guide. The Pleiades are about 125 million years old (<a href="https://arxiv.org/abs/astro-ph/9804005" rel="noopener">Stauffer and others, 1998</a>) and Messier 4 about 12 billion (<a href="https://arxiv.org/abs/0903.2839" rel="noopener">Bedin and others, 2009</a>), each found by another method. A real globular cluster holds far more stars than are drawn, and heavy stars are rarer than shown.</Fragment>}
+      {kind === 'pulsar' && <Fragment>A worked example. The starting size and spin, 3,000 km and once in 15 minutes, are our choice, and 25 turns a second is what follows if the core keeps all its spin. Real young pulsars vary. The two sizes are not drawn to the same scale, and the drawing turns far slower than the star, never flashing more than once a second. “Hear it” makes the pulses in your browser at their true rate. The fastest known, 716 turns a second, is from <a href="https://arxiv.org/abs/astro-ph/0601337" rel="noopener">Hessels and others (2006)</a>.</Fragment>}
+      {kind === 'life' && 'Rough figures, the lesson’s own: about 3 trillion years at a tenth of the Sun’s mass, 10 billion for the Sun, 30 million at ten Suns and 3 million at twenty-five, with a smooth line between. A star’s make-up changes them too. The colours and sizes drawn are a guide only.'}
+      {kind === 'parallax' && <Fragment>Parallaxes: Proxima Centauri 0.768, Sirius 0.379 and 61 Cygni 0.286 seconds of arc. The swing from one side of the orbit to the other is twice that, and the distance in parsecs is one divided by the parallax. A £1 coin is <a href="https://www.royalmint.com/discover/uk-coins/coin-design-and-specifications/one-pound-coin/" rel="noopener">23.43 mm across</a>. The months are each star’s own, with north at the top. The stars’ own drifting is left out, and the picture is not to scale.</Fragment>}
+      {kind === 'chirp' && <Fragment>The first waves ever caught, on 14 September 2015: two black holes of about 36 and 29 Suns, rising from 35 to 250 waves a second (<a href="https://arxiv.org/abs/1602.03837" rel="noopener">LIGO and Virgo, 2016</a>). The curve is drawn from the simple law for two bodies spiralling in, not the measured signal, and the distances apart are Newton’s, so rough at the end. “Hear it” turns the wave into sound at its own pitch and speed: a real gravitational wave makes no noise. Small speakers lose the low start.</Fragment>}
       {kind === 'fuel' && <Fragment>The rocket equation, with the speed shared equally between the stages. Exhaust speeds, in km a second: kerosene 2.9 from the pad (the Saturn V’s F-1 engine gave 2.6 at sea level and 3.0 in space) and 3.4 higher up (SpaceX reported 3.35 for Falcon 9’s upper engine in <a href="https://www.satellitetoday.com/finance/2009/03/16/spacex-tests-merlin-vacuum-engine/" rel="noopener">a 2009 test</a>); hydrogen 4.1 from the pad (the <a href="https://www.l3harris.com/all-capabilities/rs-25-engine" rel="noopener">Space Shuttle’s main engine</a> gave 3.6 at sea level and 4.4 in space) and 4.2 higher up (the Saturn V’s J-2). Tanks and engines: 5% of a full kerosene stage and 10% of a hydrogen one. The Saturn V’s were 6%, and 9 to 13%. The speeds to gain are rough. The 9.4 km a second to reach orbit includes what gravity and the air take on the way up: the orbit itself is about 7.8. To the Moon means heading there, not stopping or landing. The capsule is the same one tonne throughout. Falcon 9’s weight and load: <a href="https://www.nasa.gov/commercial-crew-program-press-kit/" rel="noopener">NASA’s press kit</a>. Moon map: Solar System Scope, CC BY 4.0, from NASA imagery.</Fragment>}
       {kind === 'rings' && 'A drawing, seen from above Saturn’s pole. The moon is drawn far larger than life. The limit is for a loose, icy moon, about 2.2 times Saturn’s radius from its centre; small solid moons such as Pan do survive inside it. Nobody is sure this is how Saturn’s rings began.'}
       {kind === 'expand' && 'A drawing: flat, and far more regular than the real thing. Only the gaps grow. A galaxy, and a group held together by its own gravity, does not swell. The grid stands for space itself. The picture shows how far each galaxy has gone, not how long it took.'}
@@ -651,6 +1008,9 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
   import { show } from '../../lib/learn/calc';
   import { transit, habitable, shift, whileSeen } from '../../lib/learn/tryit-more';
   import { lens, tides, model, hole, dwarf, expand, rings, ship, fuel } from '../../lib/learn/tryit-space';
+  import { pulsar, life, parallax, chirp } from '../../lib/learn/tryit-four';
+  import { halo, arm, mirror, cluster } from '../../lib/learn/tryit-eight';
+  import { sky, balance, moons, impact, spectrum } from '../../lib/learn/tryit-five';
   import { tint } from '../../lib/sky/star';
 
   // the Earth map is asked for only when the control is nearly in view
@@ -842,8 +1202,8 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
       addEventListener('resize', () => draw());
       // a preset starts the body on its way in to the Sun
       for (const b of buttons) b.addEventListener('click', () => { slider.value = b.dataset.e!; from = performance.now() / 1000 - 0.86 * (10 + 16 * Number(b.dataset.e)); draw(); });
-    } else if (kind === 'transit' || kind === 'zone' || kind === 'doppler' || kind === 'lens' || kind === 'tides' || kind === 'model' || kind === 'hole' || kind === 'dwarf' || kind === 'expand' || kind === 'rings' || kind === 'ship' || kind === 'fuel') {
-      const make = { transit, zone: habitable, doppler: shift, lens, tides, model, hole, dwarf, expand, rings, ship, fuel }[kind];
+    } else if (kind === 'transit' || kind === 'zone' || kind === 'doppler' || kind === 'lens' || kind === 'tides' || kind === 'model' || kind === 'hole' || kind === 'dwarf' || kind === 'expand' || kind === 'rings' || kind === 'ship' || kind === 'fuel' || kind === 'pulsar' || kind === 'life' || kind === 'parallax' || kind === 'chirp' || kind === 'halo' || kind === 'arm' || kind === 'mirror' || kind === 'cluster' || kind === 'sky' || kind === 'balance' || kind === 'moons' || kind === 'impact' || kind === 'spectrum') {
+      const make = { transit, zone: habitable, doppler: shift, lens, tides, model, hole, dwarf, expand, rings, ship, fuel, pulsar, life, parallax, chirp, halo, arm, mirror, cluster, sky, balance, moons, impact, spectrum }[kind];
       if (kind === 'tides' || kind === 'dwarf' || kind === 'ship') {
         const image = host.querySelector<SVGImageElement>('[data-earth]')!;
         near(host, () => loadMap().then((m) => image.setAttribute('href', fromAbove(m, 320)), () => {}));
