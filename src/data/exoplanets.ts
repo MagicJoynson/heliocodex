@@ -1,6 +1,7 @@
 // Record pages for planets round other stars. Each figure is from a source that was opened and read, and the
 // picture is a drawing: no planet here has been seen as more than a dot, and most not even that.
 import type { Cell } from '../lib/record';
+import { BATCH_1 } from './exoplanets-1';
 
 export interface Exoplanet {
   id: string;
@@ -15,8 +16,12 @@ export interface Exoplanet {
   go?: string;
   /** catalogue forms of the name, for search */
   aliases?: string[];
-  /** a giant drawn beside Jupiter, from the smallest to the largest size the sources allow, in Jupiters */
-  beside?: { lo: number; hi: number };
+  /** drawn beside Jupiter or the Earth, from the smallest to the largest size the sources allow */
+  beside?: { what: 'Jupiter' | 'Earth'; lo: number; hi: number };
+  /** figures taken from a catalogue and not compared with a paper */
+  catalogue?: string;
+  /** replaces "Planet of the star ..." */
+  kindLine?: string;
   /** a real photograph where one exists, otherwise our drawing. The caption names the licence for a photograph. */
   picture: { src: string; alt: string; width: number; height: number; kind: 'model' | 'photograph'; caption: string };
   /** its system to one scale, the Earth beside it: radius in Earths, and where each sister flies to */
@@ -108,7 +113,7 @@ export const EXOPLANETS: Exoplanet[] = [
       alt: 'An orange ring of dust seen at a slant round a black disc, with a bright round point to the right of the middle: the planet.',
       caption: '<b data-k="photograph">A photograph, in infrared light.</b> The planet is the bright point right of the middle. The star is hidden behind a mask. Reduced in size. Credit: ESO/A. Müller et al., CC BY 4.0.',
     },
-    beside: { lo: 1.8, hi: 3.6 },
+    beside: { what: 'Jupiter', lo: 1.8, hi: 3.6 },
     cells: [
       { key: 'distance', label: '', value: 'About 370', unit: 'light years', note: 'From the measured distance of its star, 113 parsecs.' },
       { key: 'size', label: '', value: '1.8 to 3.6', unit: 'Jupiters across', note: 'What we measure may be dust round the planet, wider than the planet itself.' },
@@ -155,4 +160,5 @@ export const EXOPLANETS: Exoplanet[] = [
       { label: 'ESO, image eso1821a: the photograph', url: 'https://www.eso.org/public/images/eso1821a/' },
     ],
   },
+  ...BATCH_1,
 ];

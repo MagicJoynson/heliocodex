@@ -14,7 +14,7 @@ export function getStaticPaths() {
 const p = EXOPLANETS.find((x) => x.id === Astro.params.id)!;
 const lessons = (await allLessons()).filter((l) => p.lessons.includes(l.id));
 const crumbs: [string, string][] = [['Universe', '/universe']];
-const headHtml = head({ crumbs, name: p.name, kind: `Planet of the star ${p.star}, in ${p.constellation}`, lead: p.lead });
+const headHtml = head({ crumbs, name: p.name, kind: p.kindLine ?? `Planet of the star ${p.star}, in ${p.constellation}`, lead: p.lead });
 const live = (go?: string) => !!go && LIVE_FLIGHTS.has(go);
 const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 ---
@@ -29,7 +29,7 @@ const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
       </figure>
       <div>
         <Fragment set:html={sheet(p.cells)} />
-        <p class="exo-checked">{p.checked.what} matched the sources below on {p.checked.on}.</p>
+        <p class="exo-checked">{p.checked.what} matched the sources below on {p.checked.on}.{p.catalogue && ` ${p.catalogue}`}</p>
         <p class="rec-go" id="lessons">
           {lessons.map((l) => <a href={`/learn/${l.id}`}>Lesson: {l.data.title}</a>)}
         </p>
@@ -67,12 +67,17 @@ const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
           <section class="row" id="to-scale">
             <div class="hang"><h2>To scale</h2></div>
             <div class="prose">
-              <figure class="exo-scale giant">
+              <figure class:list={['exo-scale', p.beside.what === 'Jupiter' ? 'giant' : 'small-world']}>
                 <div class="pair">
-                  <span class="one"><span class="disc earth" style="--r:1" /><span>Jupiter</span></span>
-                  <span class="one"><span class="range" style={`--r:${p.beside.hi}`}><span class="disc this" style={`--r:${p.beside.lo}`} /></span><span>{p.name}</span></span>
+                  <span class="one"><span class="disc earth" style="--r:1" /><span>{p.beside.what}</span></span>
+                  <span class="one">
+                    {p.beside.hi > p.beside.lo
+                      ? <span class="range" style={`--r:${p.beside.hi}`}><span class="disc this" style={`--r:${p.beside.lo}`} /></span>
+                      : <span class="disc this" style={`--r:${p.beside.lo}`} />}
+                    <span>{p.name}</span>
+                  </span>
                 </div>
-                <figcaption><b data-k="diagram">A diagram.</b> Sizes to one scale. The solid disc is the smallest it may be and the dashed ring the largest. Credit: Heliocodex.</figcaption>
+                <figcaption><b data-k="diagram">A diagram.</b> Sizes to one scale.{p.beside.hi > p.beside.lo && ' The solid disc is the smallest it may be and the dashed ring the largest.'} Credit: Heliocodex.</figcaption>
               </figure>
             </div>
           </section>
@@ -102,7 +107,8 @@ const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
   .exo-scale .disc.earth { background: var(--ink-soft); }
   .exo-scale.giant { --u: 3rem; }
   .exo-scale .range { display: flex; align-items: center; justify-content: center; width: calc(var(--r) * var(--u)); height: calc(var(--r) * var(--u)); border-radius: 50%; border: 1px dashed var(--accent); }
-  .exo-scale.giant figcaption { margin-top: 1rem; }
+  .exo-scale.giant figcaption, .exo-scale.small-world figcaption { margin-top: 1rem; }
+  .exo-scale.small-world { --u: 3rem; }
   .exo-k { font: 400 .9375rem/1.4 var(--r-serif); color: var(--ink-faint); margin: 1.4rem 0 .6rem; }
   .exo-fly { margin: 1rem 0 0; }
   .exo-fly a { display: inline-block; padding: .7rem 1.2rem; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); text-decoration: none; font: 400 1rem/1.3 var(--r-serif); }
