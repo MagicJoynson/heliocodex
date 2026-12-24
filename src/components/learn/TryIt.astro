@@ -6,7 +6,7 @@ import { SIX, CIRCLE, EARTH_R, CANNON_UP, R0, HYDROGEN } from '../../lib/learn/t
 import CSS from './tryit.css?inline';
 import { NEPTUNES_TO_STAR, IN_SUNS, EARTH_KM, PER_KM, dwarfKm } from '../../lib/learn/tryit';
 
-interface Props { kind: 'tilt' | 'cannon' | 'startemp' | 'phases' | 'kepler' | 'transit' | 'zone' | 'doppler' | 'lens' | 'tides' | 'model' | 'hole' | 'dwarf' }
+interface Props { kind: 'tilt' | 'cannon' | 'startemp' | 'phases' | 'kepler' | 'transit' | 'zone' | 'doppler' | 'lens' | 'tides' | 'model' | 'hole' | 'dwarf' | 'expand' }
 const { kind } = Astro.props;
 const head = {
   tilt: ['Tilt the Earth', 'Lean the Earth more or less, choose a place, and see what happens to the length of its days.'],
@@ -19,6 +19,7 @@ const head = {
   lens: ['Bend the light', 'Slide a far galaxy along behind a nearer one, and watch what the nearer one’s gravity makes of it.'],
   tides: ['Move the Moon nearer', 'Bring the Moon closer or take it further away, and watch the two bulges of the sea. It shows the Moon’s part only: the Sun raises tides too.'],
   model: ['Choose your Sun', 'Shrink the Sun to something you can picture, with everything else shrunk to match, and see how far away it all lands.'],
+  expand: ['Stretch space', 'Make the gaps between the galaxies grow. Then move to another galaxy and look again.'],
   dwarf: ['Add mass to a white dwarf', 'It is what is left of a star like the Sun. Give it more mass and watch what happens to its size.'],
   hole: ['Pick your black hole', 'Fall in feet first. Change the black hole’s mass and see whether you reach its edge in one piece.'],
   startemp: ['Heat a star', 'Keep a star the size of the Sun and change only how hot its surface is.'],
@@ -40,12 +41,21 @@ const longest = {
   lens: ['Well to one side: one copy sits near where the galaxy really is, and a very faint one hides close to the middle. Altogether 1.2 times as much light reaches you as with nothing in the way.', 'A little off: you see two copies, a brighter one on the same side as the galaxy behind, and a fainter one opposite. Altogether 2.7 times as much light reaches you as with nothing in the way.'],
   tides: 'At 1.30 times today’s distance the Moon’s stretching of the Earth is 46% of what it is now, less than the Sun’s. The Sun would now raise the bigger tide.',
   model: 'With the Sun as a ball as tall as a front door, the Earth is a bead 18\u00a0mm wide, 215\u00a0m away, and Neptune is 6.46\u00a0km off. The nearest star is 57,700\u00a0km away, further than any two places on Earth are apart.',
+  expand: 'From here it looks just the same. There is no centre. Every galaxy is still leaving, and B has still moved twice as much as A.',
   dwarf: 'Too heavy: no white dwarf can hold this up. Feed one towards this weight and it is thought to blow itself apart as a supernova.',
   hole: ['You crossed the edge in one piece, with no more than a tug. Nothing that crosses it can get back out, not even light. The trouble comes later, inside.',
     'Torn apart. You broke up 1,800\u00a0km from the centre, before you reached the edge: the pull of this black hole changes that sharply.',
     'Still in one piece, but you will break up 12,000\u00a0km from the centre, outside an edge that is only 10,000\u00a0km across.'],
   startemp: 'At 12,100 K the star looks blue-white, and at the Sun’s size it would give out 0.058 times the Sun’s light.',
 }[kind];
+// galaxies for the stretching control. Four places to stand, then 150 and 300 million light years from each
+// (45 and 90 units), then a nudged grid that keeps clear of them and their names
+const HOMES = [[180, 130], [88, 176], [252, 74], [124, 58]];
+const special = [[0, 0], [-37.5, -24.9], [89.1, 12.6]].flatMap(([dx, dy]) => HOMES.map(([x, y]) => [+(x + dx).toFixed(1), +(y + dy).toFixed(1)]));
+const field = [...special, ...Array.from({ length: 15 * 12 }, (_, i) => {
+  const c = i % 15, r = Math.floor(i / 15), nudge = (k: number) => ((Math.sin((i + 1) * k) * 43758.5) % 1) * 15;
+  return [+(c * 40 - 100 + nudge(12.9)).toFixed(1), +(r * 36 - 86 + nudge(78.2)).toFixed(1)];
+}).filter(([x, y]) => special.every(([u, v]) => Math.hypot(x - u, y - v) > 33))];
 const months = 'JFMAMJJASOND'.split('');
 // the star chart: temperature left to right, hottest on the left as astronomers draw it; light up the side, in Suns
 const K_LO = Math.log10(2500), K_HI = Math.log10(16000), L_LO = -2, L_HI = 2;
@@ -287,6 +297,27 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
         </div>
       </div>
     )}
+    {kind === 'expand' && (
+      <div class="ti-view ti-expand">
+        <svg viewBox="0 0 360 260" aria-hidden="true">
+          <defs>
+            <radialGradient id="ti-smudge"><stop offset="0" stop-color="#fff" stop-opacity=".95" /><stop offset=".45" stop-color="#cfd6e6" stop-opacity=".5" /><stop offset="1" stop-color="#cfd6e6" stop-opacity="0" /></radialGradient>
+            <g id="ti-spiral" transform="scale(1 .66)"><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M1.8 0.0L2.0 0.4L2.1 0.8L2.1 1.3L2.0 1.9L1.7 2.4L1.3 2.9L0.8 3.3L0.2 3.6L-0.6 3.8L-1.3 3.9L-2.2 3.7L-3.0 3.4L-3.8 2.9L-4.5 2.3L-5.0 1.4L-5.4 0.5L-5.7 -0.6L-5.7 -1.7L-5.4 -2.9L-5.0 -4.0L-4.3 -5.0L-3.4 -5.9L-2.3 -6.7L-1.0 -7.2L0.4 -7.5L1.9 -7.5L3.4 -7.2L4.8 -6.6M-1.8 0.0L-2.0 -0.4L-2.1 -0.8L-2.1 -1.3L-2.0 -1.9L-1.7 -2.4L-1.3 -2.9L-0.8 -3.3L-0.2 -3.6L0.6 -3.8L1.3 -3.9L2.2 -3.7L3.0 -3.4L3.8 -2.9L4.5 -2.3L5.0 -1.4L5.4 -0.5L5.7 0.6L5.7 1.7L5.4 2.9L5.0 4.0L4.3 5.0L3.4 5.9L2.3 6.7L1.0 7.2L-0.4 7.5L-1.9 7.5L-3.4 7.2L-4.8 6.6" stroke-width="2.6" opacity=".18" /><path d="M1.8 0.0L2.0 0.4L2.1 0.8L2.1 1.3L2.0 1.9L1.7 2.4L1.3 2.9L0.8 3.3L0.2 3.6L-0.6 3.8L-1.3 3.9L-2.2 3.7L-3.0 3.4L-3.8 2.9L-4.5 2.3L-5.0 1.4L-5.4 0.5L-5.7 -0.6L-5.7 -1.7L-5.4 -2.9L-5.0 -4.0L-4.3 -5.0L-3.4 -5.9L-2.3 -6.7L-1.0 -7.2L0.4 -7.5L1.9 -7.5L3.4 -7.2L4.8 -6.6M-1.8 0.0L-2.0 -0.4L-2.1 -0.8L-2.1 -1.3L-2.0 -1.9L-1.7 -2.4L-1.3 -2.9L-0.8 -3.3L-0.2 -3.6L0.6 -3.8L1.3 -3.9L2.2 -3.7L3.0 -3.4L3.8 -2.9L4.5 -2.3L5.0 -1.4L5.4 -0.5L5.7 0.6L5.7 1.7L5.4 2.9L5.0 4.0L4.3 5.0L3.4 5.9L2.3 6.7L1.0 7.2L-0.4 7.5L-1.9 7.5L-3.4 7.2L-4.8 6.6" stroke-width="1" opacity=".62" /></g><circle r="4.4" fill="url(#ti-smudge)" /><circle r="1.5" fill="currentColor" /></g>
+            <g id="ti-oval" fill="currentColor"><ellipse rx="6" ry="3.4" opacity=".45" /><ellipse rx="2.4" ry="1.5" /></g>
+            <g id="ti-blur"><circle r="6" fill="url(#ti-smudge)" /><ellipse rx="3" ry="1.4" fill="currentColor" opacity=".8" /></g>
+          </defs>
+          <path class="ti-mesh" data-grid />
+          {field.map(([x, y], i) => <g data-gx data-x={x} data-y={y} transform={`translate(${x} ${y})`} class={['ti-warm', 'ti-blue', 'ti-pale'][(i * 7) % 3]}><use href={`#${['ti-spiral', 'ti-oval', 'ti-blur'][(i * 5 + (i >> 2)) % 3]}`} transform={`rotate(${(i * 67) % 180})`} /></g>)}
+          <g data-you class="ti-you" transform="translate(180 130)"><circle r="11" /><text y="25">You</text></g>
+          {['A', 'B'].map((n, k) => <g data-mark-g class="ti-pick" transform={`translate(${special[4 * (k + 1)].join(' ')})`}><circle r="11" /><text x="0" y="-15">{n}</text></g>)}
+        </svg>
+        <button type="button" class="ti-drop" data-move>Move to another galaxy</button>
+        <div aria-hidden="true">
+          <p class="ti-pulls-you ti-small">Galaxy A is<b data-row></b></p>
+          <p class="ti-pulls-you ti-small">Galaxy B is<b data-row></b></p>
+        </div>
+      </div>
+    )}
     {kind === 'startemp' && (
       <>
         <div class="ti-view ti-star">
@@ -421,6 +452,11 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
         </label>
       </>
     )}
+    {kind === 'expand' && (
+      <label class="ti-slide ti-under">Space stretched <output data-value></output>
+        <input type="range" min="1" max="1.7" step="0.01" value="1" />
+      </label>
+    )}
     {kind === 'dwarf' && (
       <>
         <div class="works-presets" role="group" aria-label="White dwarfs">
@@ -467,6 +503,7 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
       {kind === 'tides' && 'This shows the Moon’s part of the tide only. The stretching that raises it, the difference between the pull on one side of the Earth and the other, falls off as the cube of the distance. The bulges are drawn hugely too tall, and sizes and distances are not to scale. The Sun’s own tide and the Moon’s faster month when nearer are left out, and real coasts change the height and timing a great deal. Earth map: Solar System Scope, CC BY 4.0, from NASA imagery.'}
       {kind === 'model' && 'One scale for sizes and distances: the Sun 1.39 million km wide, the Earth 149.6 million km from it, Neptune 30 times further, and Proxima Centauri 4.25 light years away. Places are compared in a straight line from London, and rounded.'}
       {kind === 'dwarf' && 'Both circles are to scale. The size comes from a standard formula for a cold white dwarf made of carbon and oxygen (Nauenberg, 1972). Real ones are still hot, so a little wider: Sirius B is measured at 11,260 km. The figures near the limit are rough. The teaspoon is an average for the whole star, and the explosion is drawn. Earth map: Solar System Scope, CC BY 4.0, from NASA imagery.'}
+      {kind === 'expand' && 'A drawing: flat, and far more regular than the real thing. Only the gaps grow. A galaxy, and a group held together by its own gravity, does not swell. The grid stands for space itself. The picture shows how far each galaxy has gone, not how long it took.'}
       {kind === 'hole' && 'For a person two metres long falling feet first towards a black hole that does not spin. Breaking here means the feet pulled harder than the head by 100 times their own weight: where a body gives way is not exactly known, so the point is rough. The black hole, its ring of bent light and the stars are drawn, not to scale, and the hole is the same size for every mass.'}
       {kind === 'startemp' && 'A star of the Sun’s size gives out light as the fourth power of its surface temperature (the Stefan-Boltzmann law), all kinds of light counted, not only what the eye sees. Real stars are not all this size: Betelgeuse and Rigel are far bigger, Proxima far smaller.'}
     </p>
@@ -479,7 +516,7 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
   import { moon, kepler, nearFar, farHalf, type MoonCase } from '../../lib/learn/tryit';
   import { show } from '../../lib/learn/calc';
   import { transit, habitable, shift, whileSeen } from '../../lib/learn/tryit-more';
-  import { lens, tides, model, hole, dwarf } from '../../lib/learn/tryit-space';
+  import { lens, tides, model, hole, dwarf, expand } from '../../lib/learn/tryit-space';
   import { tint } from '../../lib/sky/star';
 
   // the Earth map is asked for only when the control is nearly in view
@@ -671,8 +708,8 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
       addEventListener('resize', () => draw());
       // a preset starts the body on its way in to the Sun
       for (const b of buttons) b.addEventListener('click', () => { slider.value = b.dataset.e!; from = performance.now() / 1000 - 0.86 * (10 + 16 * Number(b.dataset.e)); draw(); });
-    } else if (kind === 'transit' || kind === 'zone' || kind === 'doppler' || kind === 'lens' || kind === 'tides' || kind === 'model' || kind === 'hole' || kind === 'dwarf') {
-      const make = { transit, zone: habitable, doppler: shift, lens, tides, model, hole, dwarf }[kind];
+    } else if (kind === 'transit' || kind === 'zone' || kind === 'doppler' || kind === 'lens' || kind === 'tides' || kind === 'model' || kind === 'hole' || kind === 'dwarf' || kind === 'expand') {
+      const make = { transit, zone: habitable, doppler: shift, lens, tides, model, hole, dwarf, expand }[kind];
       if (kind === 'tides' || kind === 'dwarf') {
         const image = host.querySelector<SVGImageElement>('[data-earth]')!;
         near(host, () => loadMap().then((m) => image.setAttribute('href', fromAbove(m, 320)), () => {}));

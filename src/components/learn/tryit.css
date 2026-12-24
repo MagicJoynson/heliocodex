@@ -1154,3 +1154,70 @@ html[data-motion="reduce"] [data-try][data-try] .ti-blast, html[data-motion="red
     transform: scale(1.6);
   }
 }
+
+[data-try][data-try] .ti-expand svg {
+  background: #050509;
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: hidden;
+}
+
+[data-try][data-try] .ti-warm {
+  color: #ffd3a1;
+}
+
+[data-try][data-try] .ti-blue {
+  color: #b4caff;
+}
+
+[data-try][data-try] .ti-pale {
+  color: #e4e4ec;
+}
+
+[data-try][data-try] .ti-mesh {
+  fill: none;
+  stroke: #6f86b8;
+  stroke-width: 1px;
+  opacity: .34;
+}
+
+[data-try][data-try] .ti-you circle {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2px;
+}
+
+[data-try][data-try] .ti-you text {
+  fill: var(--accent);
+  font: 600 13px var(--r-mono);
+  text-anchor: middle;
+}
+
+[data-try][data-try] .ti-pick circle {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5px;
+}
+
+[data-try][data-try] .ti-pick text {
+  fill: var(--accent);
+  font: 600 14px var(--r-mono);
+  text-anchor: middle;
+}
+
+[data-try][data-try] .ti-expand {
+  container-type: inline-size;
+}
+
+@container (width <= 370px) {
+  [data-try][data-try] .ti-you text, [data-try][data-try] .ti-pick text {
+    font-size: 16.5px;
+  }
+}
+
+@container (width >= 480px) {
+  [data-try][data-try] .ti-you text, [data-try][data-try] .ti-pick text {
+    font-size: 10px;
+  }
+}

@@ -256,3 +256,55 @@ export function dwarf({ host, slider, value, presets, press, told }: Parts): Con
   for (const b of presets) b.addEventListener('click', () => { slider.value = b.dataset.v!; draw(); });
   return { draw };
 }
+
+export function expand({ host, slider, value, told }: Parts): Control {
+  const dots = [...host.querySelectorAll<SVGGElement>('[data-gx]')], at = dots.map((d) => [Number(d.dataset.x), Number(d.dataset.y)]);
+  const grid = find<SVGPathElement>(host, '[data-grid]'), you = find<SVGGElement>(host, '[data-you]'), button = find<HTMLButtonElement>(host, '[data-move]');
+  const marks = [...host.querySelectorAll<SVGGElement>('[data-mark-g]')], rows = [...host.querySelectorAll<HTMLElement>('[data-row]')];
+  // the first dots are the four places to stand, then each one's galaxy A, then each one's galaxy B
+  const HOMES = 4;
+  let n = 0, moved = false, id = 0, view = at[0];
+  const show = () => {
+    const s = Number(slider.value), [cx, cy] = view;
+    const to = (x: number, y: number) => `${(180 + (x - cx) * s).toFixed(1)} ${(130 + (y - cy) * s).toFixed(1)}`;
+    dots.forEach((d, i) => d.setAttribute('transform', `translate(${to(at[i][0], at[i][1])})`));
+    let path = '';
+    for (let x = -180; x <= 540; x += 45) path += `M${to(x, -230)}L${to(x, 490)}`;
+    for (let y = -185; y <= 490; y += 45) path += `M${to(-180, y)}L${to(540, y)}`;
+    grid.setAttribute('d', path);
+    you.setAttribute('transform', `translate(${to(at[n][0], at[n][1])})`);
+    marks.forEach((m, k) => { m.style.display = id ? 'none' : ''; const [x, y] = at[HOMES * (k + 1) + n]; m.setAttribute('transform', `translate(${to(x, y)})`); });
+  };
+  const draw = () => {
+    const s = Number(slider.value);
+    value.textContent = `${s.toFixed(2)} times`;
+    show();
+    [150, 300].forEach((far, k) => {
+      // from A, so that B always reads as exactly twice it
+      const now = Math.round(150 * s) * (k + 1);
+      rows[k].textContent = `${now} million light years\n${now > far ? `gone ${now - far} million further` : 'no stretching yet'}`;
+    });
+    slider.setAttribute('aria-valuetext', `${value.textContent}. Galaxy A: ${rows[0].textContent}. Galaxy B: ${rows[1].textContent}.`);
+    const stretched = s >= 1.005;
+    told(moved ? `From here it looks just the same. There is no centre. ${stretched ? 'Every galaxy is still leaving, and B has still moved twice as much as A.' : 'Stretch space and see.'}`
+      : stretched ? 'Every galaxy has moved away from yours. B started twice as far off as A, and has moved twice as much.'
+      : 'You are on the galaxy in the middle. Stretch space and watch what all the others do.');
+  };
+  const stop = () => { cancelAnimationFrame(id); id = 0; };
+  button.addEventListener('click', () => {
+    stop(); n = (n + 1) % HOMES; moved = true;
+    const from = view, goal = at[n];
+    if (still()) { view = goal; return draw(); }
+    let began = 0;
+    // glide across with the stretch kept, so every galaxy is seen to be leaving still
+    const step = (t: number) => {
+      began ||= t;
+      const u = Math.min(1, (t - began) / 1400), e = u * u * (3 - 2 * u);
+      view = [from[0] + (goal[0] - from[0]) * e, from[1] + (goal[1] - from[1]) * e];
+      if (u < 1) { id = requestAnimationFrame(step); show(); } else { id = 0; show(); }
+    };
+    id = requestAnimationFrame(step);
+    draw();
+  });
+  return { draw, back: () => { stop(); n = 0; moved = false; view = at[0]; } };
+}
