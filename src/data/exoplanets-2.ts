@@ -18,7 +18,7 @@ export const BATCH_2: Exoplanet[] = [
   {
     id: 'barnards-star-b', name: 'Barnard’s Star b', aliases: ['Barnard b', 'GJ 699 b'], star: 'Barnard’s Star', constellation: 'Ophiuchus',
     summary: 'Barnard’s Star b is a small planet circling one of the Sun’s nearest neighbours, about six light years away.',
-    lead: 'A world smaller than the Earth, six light years from home.',
+    lead: 'A world probably smaller than the Earth, six light years from home.',
     checked: { what: 'Distance, least mass, year, temperature and orbit', on: ON },
     picture: drawing('barnard-s-star-b', 'A drawn grey brown cratered globe.'),
     cells: [
@@ -145,12 +145,12 @@ export const BATCH_2: Exoplanet[] = [
     summary: 'Kepler-22 b was the first planet with a measured size found in the warm zone of a star other than the Sun.',
     lead: 'The first planet of known size found in another star’s warm zone.',
     checked: { what: 'Size, mass limit, year and temperature', on: ON }, catalogue: from('Distance'),
-    picture: drawing('kepler-22-b', 'A drawn blue globe with white swirls of cloud.'),
-    beside: { what: 'Earth', lo: 2.38, hi: 2.38 },
+    picture: { ...drawing('kepler-22-b', 'A drawn blue globe with white swirls of cloud.'), caption: '<b data-k="model">Our drawing.</b> Nobody has seen this planet. The ocean and clouds are only one possibility: it may have no surface at all. Credit: Heliocodex.' },
+    beside: { what: 'Earth', lo: 2.1, hi: 2.1 },
     cells: [
       distance('635'),
-      cell('size', '2.4', 'Earths across', 'Measured from the dip in starlight as it crosses its star.'),
-      cell('mass', 'Under 124', 'Earths', 'Only an upper limit is known.'),
+      cell('size', '2.1', 'Earths across', 'Measured from the dip in starlight, as revised in 2023.'),
+      cell('mass', 'Probably under 9', 'Earths', 'Its pull on its star was too small to measure in 2023, so this limit is not firm.'),
       cell('orbit', '290', 'days', 'A year not far off ours, round a star much like the Sun.', 'Its year'),
       cell('temperature', 'About −11', '°C', 'Before any warming by air, which is not known.'),
       cell('type', 'Not settled', '', 'There is no evidence that it is rocky.'),
@@ -158,7 +158,7 @@ export const BATCH_2: Exoplanet[] = [
     sections: [
       { title: 'Why it stands out', paras: [
         'Announced in 2011, it showed that planets with measured sizes could be found where water might be liquid round a star like ours.',
-        'At 2.4 times the Earth’s width it may be a water world or a small gas world. The blue ocean in our drawing is only one possibility.',
+        'At about twice the Earth’s width it may be a water world or a small gas world. The blue ocean in our drawing is only one possibility.',
       ] },
       { title: 'If you hovered beside it', paras: [
         'Its sun would look a little wider than ours does from the Earth, and much the same colour.',
@@ -167,7 +167,7 @@ export const BATCH_2: Exoplanet[] = [
       { title: 'What has been seen', paras: [ `${lost} Its star dims slightly once every 290 days.` ] },
     ],
     lessons: ['the-habitable-zone', 'how-planets-are-found'],
-    sources: [ { label: 'Borucki and others (2012): the discovery, size, year, temperature and star', url: 'https://arxiv.org/abs/1112.1640' }, eu('the distance') ],
+    sources: [ { label: 'Borucki and others (2012): the discovery, year, temperature and star', url: 'https://arxiv.org/abs/1112.1640' }, { label: 'Bonomo and others (2023): the size and the mass limit', url: 'https://arxiv.org/abs/2304.05773' }, eu('the distance') ],
   },
   {
     id: 'tres-2-b', name: 'TrES-2 b', aliases: ['TrES-2 Ab', 'Kepler-1 b'], star: 'TrES-2', constellation: 'Draco',
