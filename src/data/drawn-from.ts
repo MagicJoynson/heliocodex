@@ -38,6 +38,11 @@ export const DRAWN: Record<string, Drawn> = {
   uranus: { kind: 'measured', short: 'NASA mission pictures', line: `The cloud tops are built from NASA mission pictures, ${SSS}` },
   neptune: { kind: 'reconstructed', short: 'NASA pictures, colour as the eye would see it', line: `The cloud tops are built from NASA mission pictures, ${SSS}. We changed the colour to show it as the eye would see it, a paler blue` },
 };
+/** a catalogue star you are beside, drawn as a disc: its size is measured for some and worked out for the rest */
+export function drawnStarDisc(how: 'measured' | 'estimated', mottled: boolean, by?: string): Drawn {
+  const line = `Its position and brightness are from Hipparcos (by way of the HYG catalogue). ${how === 'measured' ? `It is drawn to its measured size${by ? ` (${by})` : ''}` : 'Its size is an estimate from its brightness and temperature, and a close pair is drawn as one star'}. The colour is that of its temperature, and the darkening towards its edge is a typical figure, not measured for this star.${mottled ? ' The mottling is a drawing, not a picture of this star' : ' No surface features are drawn'}`;
+  return { kind: how === 'measured' ? 'measured' : 'reconstructed', short: `${how === 'measured' ? 'true size' : 'size estimated'}${mottled ? ', mottling is a drawing' : ', no surface features'}`, line };
+}
 /** the same for anything without its own entry: a star, or a body drawn as a plain globe */
 export const DRAWN_STAR: Drawn = { kind: 'measured', short: 'Hipparcos, a point of light', line: 'Hipparcos (by way of the HYG catalogue) measured its position and brightness. It is drawn as a point of light, with no surface' };
 export const DRAWN_PLAIN: Drawn = { kind: 'illustrative', short: 'a plain globe, no map', line: 'Its path and mean size are measured. Its surface has no map here, so it is drawn as a plain globe' };

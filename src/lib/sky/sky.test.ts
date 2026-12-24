@@ -8,6 +8,9 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { pageStars, properStars } from './starlist';
 import { MODERN, LY_PER_PC, fmtLy, sunsAcross, starRadiusAu, reach } from './star';
 import SIZES from '../../data/star-sizes.json';
+import RADII from '../../data/star-radii.json';
+import { widthInWords } from '../v2/engine/star-size';
+import { wayWords } from '../v2/way';
 
 const failed: string[] = [];
 function test(name: string, fn: () => void) {
@@ -204,6 +207,39 @@ test('a star N Suns across reaches N x 0.00465 au, not half', () => {
   if (!(bet > 3 && bet < 4)) throw new Error(`Betelgeuse should reach 3 to 4 au, got ${bet.toFixed(2)}`);
   if (!(ant > 2.5 && ant < 4)) throw new Error(`Antares should reach 2.5 to 4 au, got ${ant.toFixed(2)}`);
   if (reach(bet) !== 'beyond Mars' || reach(ant) !== 'beyond Mars') throw new Error(`both lie beyond Mars and short of Jupiter: ${reach(bet)}, ${reach(ant)}`);
+});
+test('3D view: star-radii.json matches star-sizes.json (run node scripts/star-radii.mjs)', () => {
+  const meta = JSON.parse(readFileSync('public/data/deep/stars-meta.json', 'utf8')) as { stars: [number, string, string, number, number | null, string, string, number][] };
+  const radii = RADII as unknown as Record<string, [number, string]>, sizes = SIZES as unknown as Record<string, [number, string, string]>;
+  let n = 0;
+  for (const s of meta.stars) {
+    const size = s[4] ? sizes[String(s[4])] : undefined;
+    const byHip: Record<number, number> = { 70890: 0.141, 87937: 0.187 }; // measured, for stars with no HD number
+    if (byHip[s[3]]) { n++; if (Math.abs((radii[s[0]]?.[0] ?? 0) - byHip[s[3]]) > 1e-6) throw new Error(`Hipparcos ${s[3]}: the measured radius is missing`); continue; }
+    if (!size) continue;
+    n++;
+    const held = radii[s[0]];
+    if (!held || held[1] !== size[1] || Math.abs(held[0] / sunsAcross(size[0], s[7]) - 1) > 0.002) throw new Error(`star ${s[0]}: the table does not match`);
+  }
+  if (n !== Object.keys(radii).length) throw new Error(`the table has ${Object.keys(radii).length} stars, the sizes give ${n}`);
+});
+test('3D view: the trip card never says you are further than the place you are flying to', () => {
+  const AU = 149_597_870_700, LY = 9_460_730_472_580_800;
+  const marks: [number, string][] = [[30.07 * AU, 'Neptune'], [100_000 * AU, 'the far edge of the Oort cloud'], [4.25 * LY, 'Proxima Centauri, the nearest star'], [8.6 * LY, 'Sirius']];
+  const trips: [string, number][] = [['Neptune', 30.3 * AU], ['Proxima Centauri', 4.246 * LY], ['Sirius', 8.61 * LY]];
+  for (const [to, end] of trips) for (let k = 0; k <= 1000; k++) {
+    // to the stop, and a little past it, as when the view settles beside the place
+    const way = wayWords(marks, AU, AU + (end * 1.001 - AU) * (k / 1000), end, to);
+    if (way.includes(to)) throw new Error(`bound for ${to}, the card said${way}`);
+  }
+  const say = (at: number, from = AU, end = 100 * LY) => wayWords(marks, from, at, end, 'Vega');
+  if (say(8.61 * LY) !== ' · further than Proxima Centauri, the nearest star') throw new Error(`barely past Sirius is not past it: ${say(8.61 * LY)}`);
+  if (say(9 * LY) !== ' · further than Sirius') throw new Error(`well past Sirius: ${say(9 * LY)}`);
+  if (say(2 * LY, 20 * LY, AU) !== ' · nearer than Proxima Centauri, the nearest star') throw new Error(`coming home: ${say(2 * LY, 20 * LY, AU)}`);
+});
+test('3D view: a star’s width against the Sun, in words', () => {
+  const want: [number, boolean, string][] = [[0.141, false, 'about a seventh as wide as the Sun'], [0.187, false, 'about a fifth as wide as the Sun'], [1, false, 'about as wide as the Sun'], [1.7, false, '1.7 times as wide as the Sun'], [760, true, 'about 760 times as wide as the Sun'], [0.012, false, 'about 83 times narrower than the Sun']];
+  for (const [n, about, words] of want) if (widthInWords(n, about) !== words) throw new Error(`${n}: ${widthInWords(n, about)}`);
 });
 console.log(failed.length ? `\n${failed.length} failed` : '\nall passed');
 if (failed.length) throw new Error(`${failed.length} sky tests failed`);
