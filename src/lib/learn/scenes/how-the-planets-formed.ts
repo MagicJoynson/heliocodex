@@ -122,7 +122,7 @@ const frost: Scene = {
   stillAt: 5,
   draw({ ctx, w, h, say }) {
     backdrop(ctx, w, h, 0.2);
-    const y = h * 0.34, x0 = w * 0.14, xs = w * 0.4, x1 = w * 0.92, narrow = w < 600;
+    const y = h * 0.34, x0 = w * 0.14, xs = w * 0.4, x1 = w * 0.92, narrow = w < 720;
     const g = ctx.createRadialGradient(x0 - 14, y, 0, x0 - 14, y, 28); g.addColorStop(0, 'rgba(255,235,180,1)'); g.addColorStop(1, 'rgba(255,200,100,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x0 - 14, y, 28, 0, TAU); ctx.fill();
     // the three labels above the line stay inside a short picture: the frost line's name first, then the two sides under it
     const fy = Math.max(10, y - 100), hy = fy + 16;

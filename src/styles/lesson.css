@@ -119,7 +119,7 @@ body:has(.lesson) { background: #0b0b0c; }
   .run-text .story-steps .prose:has(> figure.photo:not(:only-child)) { max-width: none; display: grid; grid-template-columns: minmax(0, 38rem) minmax(0, 1fr); column-gap: clamp(32px, 4vw, 72px); align-items: start; align-content: start; }
   .run-text .story-steps .prose:has(> figure.photo:not(:only-child)) > * { grid-column: 1; }
   .run-text .story-steps .prose:has(> figure.photo:not(:only-child)) > figure.photo { grid-column: 2; grid-row: 1 / span 12; margin: 0; }
-  .run-text .story-steps .prose > figure.photo ~ figure.photo { grid-row: auto; margin-top: 1.5rem; }
+  .run-text .story-steps .prose:has(> figure.photo:not(:only-child)) > figure.photo ~ figure.photo { grid-row: auto; margin-top: 1.5rem; }
 }
 
 /* on the widest screens a photograph or chart stands beside its words, as large as its own file and the window allow */
@@ -133,7 +133,7 @@ body:has(.lesson) { background: #0b0b0c; }
   .run-pic .story-steps .prose:has(> figure.photo:not(:only-child)) { max-width: none; display: grid; grid-template-columns: minmax(0, 30rem) minmax(0, 1fr); column-gap: clamp(32px, 2.5vw, 56px); align-items: start; align-content: start; }
   .run-pic .story-steps .prose:has(> figure.photo:not(:only-child)) > * { grid-column: 1; }
   .run-pic .story-steps .prose:has(> figure.photo:not(:only-child)) > figure.photo { grid-column: 2; grid-row: 1 / span 12; margin: 0; }
-  .run-pic .story-steps .prose > figure.photo ~ figure.photo { grid-row: auto; margin-top: 1.5rem; }
+  .run-pic .story-steps .prose:has(> figure.photo:not(:only-child)) > figure.photo ~ figure.photo { grid-row: auto; margin-top: 1.5rem; }
 }
 
 /* ---- what follows the story */

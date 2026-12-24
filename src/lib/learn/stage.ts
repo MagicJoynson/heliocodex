@@ -81,8 +81,9 @@ const keepClear = (w: number, h: number) => (w < 560 ? [{ x0: w - 134, x1: w, y0
 
 export function label(ctx: CanvasRenderingContext2D, text: string, x: number, y: number, opts: { align?: CanvasTextAlign; colour?: string; size?: number; nudge?: boolean; plate?: boolean | string } = {}): void {
   const r = room.get(ctx);
-  // lettering is never smaller than 13 px on a narrow drawing, whatever size the scene asked for
-  const size = Math.max(opts.size ?? 11, r && r.w < 560 ? 13 : 0), align = opts.align ?? 'left', up = text.toUpperCase();
+  // lettering is never smaller than 13 px on the screen, whatever size the scene asked for and however far the drawing is enlarged
+  const enlarged = r ? Math.max(1, (ctx.canvas.clientWidth || r.w) / r.w) : 1;
+  const size = Math.max(opts.size ?? 11, r ? 13 / enlarged : 0), align = opts.align ?? 'left', up = text.toUpperCase();
   ctx.font = `400 ${size}px ${MONO}`;
   ctx.textAlign = align;
   ctx.textBaseline = 'middle';
