@@ -1675,7 +1675,7 @@ import { groups } from '../lib/nav';
       .sys-compare[aria-pressed="true"] { color: var(--warm); border-color: rgba(241,201,142,.6); }
       .sys-compare:hover, .sys-compare:focus-visible { color: var(--warm); }
       /* on a phone: beside Look around, and beside the height, so neither lies over the planet */
-      @media (max-width: 600px) { .sys-compare { top: auto; padding: 0 12px; letter-spacing: 0; bottom: calc(var(--bot) + 140px); } .sys-sun { bottom: calc(var(--bot) + 44px); } .crumbs li.letter > *::before { content: attr(data-host); margin-right: 1ch; text-transform: uppercase; } }
+      @media (max-width: 600px) { .sys-compare { top: auto; padding: 0 12px; letter-spacing: 0; bottom: calc(var(--bot) + 140px); } body.coaching .sys-compare { visibility: hidden; } .sys-sun { bottom: calc(var(--bot) + 44px); } .crumbs li.letter > *::before { content: attr(data-host); margin-right: 1ch; text-transform: uppercase; } }
       @media (max-width: 360px) { .sys-compare { font-size: .8125rem; } }
       body.tripping .sys-compare, body.ui-hidden .sys-compare, body.touring .sys-compare { display: none; }
       .crumbs { position: fixed; z-index: 19; left: var(--gut); top: calc(var(--top) + 112px); max-width: calc(100vw - 2 * var(--gut)); opacity: 0; pointer-events: none; transition: opacity .8s ease .4s; }

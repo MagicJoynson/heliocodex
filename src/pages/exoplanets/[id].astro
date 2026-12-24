@@ -1,0 +1,116 @@
+---
+// A planet round another star, in the record layout. Text and figures are in src/data/exoplanets.ts, each from
+// a named source. The picture is drawn by us, and the page says so beside it.
+import Reading from '../../layouts/Reading.astro';
+import { EXOPLANETS, LIVE_FLIGHTS } from '../../data/exoplanets';
+import { allLessons } from '../../lib/v2/margin/content';
+import { sheet, head } from '../../lib/record';
+import { recordLd } from '../../lib/site';
+import '../../styles/record.css';
+
+export function getStaticPaths() {
+  return EXOPLANETS.map((p) => ({ params: { id: p.id } }));
+}
+const p = EXOPLANETS.find((x) => x.id === Astro.params.id)!;
+const lessons = (await allLessons()).filter((l) => p.lessons.includes(l.id));
+const crumbs: [string, string][] = [['Other worlds', '/exoplanets']];
+const headHtml = head({ crumbs, name: p.name, kind: p.kindLine ?? `Planet of the star ${p.star}, in ${p.constellation}`, lead: p.lead });
+const live = (go?: string) => !!go && LIVE_FLIGHTS.has(go);
+const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+---
+<Reading jsonld={recordLd({ path: `/exoplanets/${p.id}`, name: p.name, description: p.summary, kind: 'Planet round another star', trail: crumbs })} title={`${p.name}: a planet round another star`} path={`/exoplanets/${p.id}`} description={p.summary}>
+  <article class="rec deep-record exo-record">
+    <Fragment set:html={headHtml} />
+    <section class="rec-top" id="data">
+      <figure class="rec-pic">
+        <img src={p.picture.src} alt={p.picture.alt} width={p.picture.width} height={p.picture.height} />
+        <figcaption set:html={p.picture.caption} />
+        {live(p.go) && <p class="exo-fly"><a href={`/explore?go=${p.go}`}>Fly to {p.name} in 3D</a></p>}
+      </figure>
+      <div>
+        <Fragment set:html={sheet(p.cells)} />
+        <p class="exo-checked">{p.checked.what} matched the sources below on {p.checked.on}.{p.catalogue && ` ${p.catalogue}`}</p>
+        <p class="rec-go" id="lessons">
+          {lessons.map((l) => <a href={`/learn/${l.id}`}>Lesson: {l.data.title}</a>)}
+        </p>
+      </div>
+    </section>
+    {p.sections.map((c, i) => (
+      <Fragment>
+        <section class="row" id={slug(c.title)}>
+          <div class="hang"><h2>{c.title}</h2></div>
+          <div class="prose">{c.paras.map((t) => <p>{t}</p>)}</div>
+        </section>
+        {p.row && i === 1 && (
+          <section class="row" id="to-scale">
+            <div class="hang"><h2>To scale</h2></div>
+            <div class="prose">
+              <figure class="exo-scale">
+                <div class="pair">
+                  <span class="one"><span class="disc earth" style="--r:1" /><span>Earth</span></span>
+                  <span class="one"><span class="disc this" style={`--r:${p.row.find((s) => p.name.endsWith(` ${s.letter}`))!.radius}`} /><span>{p.name.slice(-1)}</span></span>
+                </div>
+                <p class="exo-k">All seven, in order from the star.{p.row.every((s) => live(s.go)) && ' Choose one to fly there.'}</p>
+                <ol class="seven">
+                  {p.row.map((s) => (
+                    <li>{live(s.go)
+                      ? <a class="one" href={`/explore?go=${s.go}`} aria-label={`Fly to ${p.star} ${s.letter}`} aria-current={p.name.endsWith(` ${s.letter}`) ? 'true' : undefined}><span class:list={['disc', { this: p.name.endsWith(` ${s.letter}`) }]} style={`--r:${s.radius}`} /><span>{s.letter}</span></a>
+                      : <span class="one" aria-current={p.name.endsWith(` ${s.letter}`) ? 'true' : undefined}><span class:list={['disc', { this: p.name.endsWith(` ${s.letter}`) }]} style={`--r:${s.radius}`} /><span>{s.letter}</span></span>}</li>
+                  ))}
+                </ol>
+                <figcaption><b data-k="diagram">A diagram.</b> Sizes to one scale. The gaps between them are not. Credit: Heliocodex.</figcaption>
+              </figure>
+            </div>
+          </section>
+        )}
+        {p.beside && i === 1 && (
+          <section class="row" id="to-scale">
+            <div class="hang"><h2>To scale</h2></div>
+            <div class="prose">
+              <figure class:list={['exo-scale', p.beside.what === 'Jupiter' ? 'giant' : 'small-world']}>
+                <div class="pair">
+                  <span class="one"><span class="disc earth" style="--r:1" /><span>{p.beside.what}</span></span>
+                  <span class="one">
+                    {p.beside.hi > p.beside.lo
+                      ? <span class="range" style={`--r:${p.beside.hi}`}><span class="disc this" style={`--r:${p.beside.lo}`} /></span>
+                      : <span class="disc this" style={`--r:${p.beside.lo}`} />}
+                    <span>{p.name}</span>
+                  </span>
+                </div>
+                <figcaption><b data-k="diagram">A diagram.</b> Sizes to one scale.{p.beside.hi > p.beside.lo && ' The solid disc is the smallest it may be and the dashed ring the largest.'} Credit: Heliocodex.</figcaption>
+              </figure>
+            </div>
+          </section>
+        )}
+      </Fragment>
+    ))}
+    <section class="row small">
+      <div class="hang"><h2>Where this comes from</h2></div>
+      <div class="prose">
+        <ul class="rec-sources">{p.sources.map((s) => <li><a href={s.url} rel="noopener">{s.label}</a></li>)}</ul>
+      </div>
+    </section>
+  </article>
+</Reading>
+
+<style>
+  .exo-checked { font: 300 .9375rem/1.5 var(--r-serif); color: var(--ink-faint); margin: .75rem 0 0; }
+  .exo-scale { margin: 0; --u: 2.1rem; }
+  .exo-scale .pair { display: flex; align-items: flex-end; gap: 1rem; }
+  .exo-scale .seven { display: flex; align-items: flex-end; justify-content: space-between; max-width: 26rem; list-style: none; margin: 0; padding: 0; }
+  .exo-scale .seven li { margin: 0; padding: 0; }
+  .exo-scale .seven li::before { content: none; }
+  .exo-scale .one { display: flex; flex-direction: column; align-items: center; gap: .35rem; min-width: 2.5rem; min-height: 2.75rem; justify-content: flex-end; text-decoration: none; color: var(--ink-soft); font: 400 .9375rem/1.2 var(--r-serif); }
+  .exo-scale a.one { color: var(--accent); }
+  .exo-scale .disc { display: block; width: calc(var(--r) * var(--u)); height: calc(var(--r) * var(--u)); border-radius: 50%; border: 1px solid var(--ink-soft); }
+  .exo-scale .disc.this { background: var(--accent); border-color: var(--accent); }
+  .exo-scale .disc.earth { background: var(--ink-soft); }
+  .exo-scale.giant { --u: 3rem; }
+  .exo-scale .range { display: flex; align-items: center; justify-content: center; width: calc(var(--r) * var(--u)); height: calc(var(--r) * var(--u)); border-radius: 50%; border: 1px dashed var(--accent); }
+  .exo-scale figcaption { margin-top: 1rem; }
+  .exo-scale.small-world { --u: 3rem; }
+  .exo-record .rec-go a { line-height: 1.8; }
+  .exo-k { font: 400 .9375rem/1.4 var(--r-serif); color: var(--ink-faint); margin: 1.4rem 0 .6rem; }
+  .exo-fly { margin: 1rem 0 0; }
+  .exo-fly a { display: inline-block; padding: .7rem 1.2rem; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); text-decoration: none; font: 400 1rem/1.3 var(--r-serif); }
+</style>
