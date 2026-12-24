@@ -406,13 +406,17 @@ export function planetSurface(p: { radiusKm: number; tempK: number; kind: Planet
       const marks: N = still(() => vec3(smoothstep(-0.05, 0.5, layers(1.8, 5, swirled(2.6, 0.4))), smoothstep(-0.15, 0.45, layers(5, 4, swirled(1.7, 0.55))), 0));
       const deep: N = marks.x, gaps: N = marks.y;
       glow = mix(colour([0.09, 0.006, 0.002]), colour([0.55, 0.09, 0.012]), gaps.mul(deep)).mul(deep).mul(gaps.mul(0.8).add(0.2)).mul(smoothstep(0, 0.5, facing));
-      // hot enough and the whole day side shines by itself: orange where the star stands overhead, redder and fainter
-      // towards the edge of day, a little mottled. (At 2,900 K its own light is about a tenth of a white surface's there.)
-      if (p.tempK > 2500) {
-        const day = smoothstep(-0.05, 0.9, sun);
-        glow = mix(colour([0.11, 0.012, 0.001]), colour([0.62, 0.23, 0.035]), day.mul(day)).mul(smoothstep(-0.15, 0.6, sun)).mul(float(0.55).add(gaps.mul(0.35)).add(deep.mul(0.5))).mul(facing.mul(0.45).add(0.55)).add(glow.mul(0.3));
-      }
       haze = [0.035, 0.045, 0.09]; soft = 0.15;
+      // Hot enough and the whole day side shines by itself, reflecting next to nothing: hottest under the star, through
+      // orange into deep red at the edge of day, and dark beyond. The temperature is measured, the swirls are ours
+      if (p.tempK > 2500) {
+        // the colour follows the heat, and the edge of the disc is cooler and redder, as on anything that glows itself
+        const hot = smoothstep(-0.2, 1, sun).mul(facing.mul(0.3).add(0.7)).add(gaps.mul(0.05)).add(deep.mul(0.06));
+        const fire: N = mix(mix(mix(colour([0.07, 0.002, 0.0004]), colour([0.33, 0.035, 0.003]), smoothstep(0.08, 0.38, hot)), colour([0.86, 0.24, 0.018]), smoothstep(0.38, 0.7, hot)), colour([1.3, 0.78, 0.33]), smoothstep(0.7, 1.02, hot));
+        glow = fire.mul(smoothstep(-0.3, 0.3, sun));
+        surface = colour([0.0005, 0.0003, 0.0003]);
+        haze = [0, 0, 0];
+      }
       break;
     }
   }

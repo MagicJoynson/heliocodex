@@ -329,15 +329,15 @@ export const BATCH_4: Exoplanet[] = [
     id: 'wasp-12-b', go: 'sys:wasp-12.b', name: 'WASP-12 b', star: 'WASP-12', constellation: 'Auriga',
     summary: 'WASP-12 b is a hot giant planet whose orbit is measurably shrinking, so that it is on course to fall into its star.',
     lead: 'A giant spiralling slowly into its star.',
-    checked: { what: 'The shrinking orbit', on: ON }, catalogue: from('Distance, size, mass and temperature'),
-    picture: drawing('wasp-12-b', 'A drawn very dark globe with a red glow.'),
+    checked: { what: 'The shrinking orbit', on: ON }, catalogue: from('Distance, size and mass'),
+    picture: drawing('wasp-12-b', 'A drawn globe glowing by its own heat, pale gold on the day side and deep red towards the dark night side.'),
     beside: { what: 'Jupiter', lo: 1.9, hi: 1.9 },
     cells: [
       distance('1,400'),
       cell('size', 'About 1.9', 'Jupiters across', 'Swollen by heat.'),
       cell('mass', 'About 1.5', 'Jupiters', 'Half as much again as Jupiter.'),
       cell('orbit', '1.1', 'days', 'Getting shorter by about 29 thousandths of a second a year.', 'Its year'),
-      cell('temperature', 'About 2,300', '°C', 'Worked out from the starlight it gets.'),
+      cell('temperature', 'About 2,700', '°C', 'Measured on the day side, from the heat it gives off.'),
       cell('type', 'Hot Jupiter', '', 'On a shrinking path.'),
     ],
     sections: [
@@ -357,7 +357,8 @@ export const BATCH_4: Exoplanet[] = [
     lessons: ['tides', 'the-kinds-of-planet-out-there'],
     sources: [
       { label: 'Yee and others (2020): the orbit is decaying', url: 'https://arxiv.org/abs/1911.09131' },
-      eu('distance, size, mass and temperature'),
+      { label: 'Schwartz and others (2017): the day-side temperature', url: 'https://arxiv.org/abs/1707.05790' },
+      eu('distance, size and mass'),
     ],
   },
   {
