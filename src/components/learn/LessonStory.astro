@@ -47,6 +47,15 @@ const steps = (first.rendered?.html ?? '').split(/(?<=<\/p>|<\/ul>|<\/ol>|<\/tab
   else out.push(s);
   return out;
 }, []);
+// A photograph or chart stands with the paragraph before it, which is the one it shows: on a wide screen it sits beside
+// that paragraph, not the next. The two named here are about the paragraph that follows them.
+const WITH_NEXT = ['leftovers-beside-the-moon', 'omega-centauri'];
+for (let i = 1; i < steps.length; i++) {
+  const lead = steps[i].match(/^\s*(?:<figure\b[\s\S]*?<\/figure>\s*)+/)?.[0];
+  if (!lead || lead.length === steps[i].length || WITH_NEXT.some((name) => lead.includes(name))) continue;
+  steps[i - 1] += lead;
+  steps[i] = steps[i].slice(lead.length);
+}
 // each step declares what sits beside it; the steps with a picture are grouped so one picture stays put for the whole group
 const declared = (await loadScenes[lesson.id]?.())?.steps ?? [];
 const states = resolveSteps(declared);
