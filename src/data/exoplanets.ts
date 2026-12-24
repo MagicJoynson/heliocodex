@@ -52,7 +52,7 @@ export const EXOPLANETS: Exoplanet[] = [
     picture: {
       src: '/img/exoplanets/globes/trappist-1-e.webp', width: 900, height: 900, kind: 'model',
       alt: 'A drawn globe in red light, with orange land, dark purple patches and thin cloud.',
-      caption: '<b data-k="model">Our drawing.</b> Nobody has seen this planet. The colours and markings are guesses. Credit: Heliocodex.',
+      caption: '<b data-k="model">Artist’s impression.</b> Nobody has seen this planet. The colours and markings are guesses. Credit: Heliocodex.',
     },
     row: [['b', 1.116], ['c', 1.097], ['d', 0.788], ['e', 0.920], ['f', 1.045], ['g', 1.129], ['h', 0.755]].map(([letter, radius]) => ({ letter: letter as string, radius: radius as number, go: `sys:trappist-1.${letter}` })),
     cells: [

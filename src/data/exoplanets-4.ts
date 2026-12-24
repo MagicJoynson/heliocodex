@@ -10,7 +10,7 @@ const cell = (key: Cell['key'], value: string, unit: string, note: string, label
 const distance = (ly: string, note = 'From the exoplanet.eu catalogue.') => cell('distance', `About ${ly}`, 'light years', note);
 const drawing = (id: string, alt: string) => ({
   src: `/img/exoplanets/globes/${id}.webp`, width: 900, height: 900, kind: 'model' as const, alt,
-  caption: '<b data-k="model">Our drawing.</b> Nobody has seen this planet. The colours and markings are guesses. Credit: Heliocodex.',
+  caption: '<b data-k="model">Artist’s impression.</b> Nobody has seen this planet. The colours and markings are guesses. Credit: Heliocodex.',
 });
 
 export const BATCH_4: Exoplanet[] = [
@@ -222,8 +222,8 @@ export const BATCH_4: Exoplanet[] = [
   },
   {
     id: 'ltt-9779-b', name: 'LTT 9779 b', star: 'LTT 9779', constellation: 'Sculptor',
-    summary: 'LTT 9779 b is a very hot planet a little wider than Neptune that reflects most of the light falling on it.',
-    lead: 'A scorched world that shines like a mirror.',
+    summary: 'LTT 9779 b is a very hot planet a little wider than Neptune with a very reflective day side.',
+    lead: 'A scorched world with very bright clouds.',
     checked: { what: 'Year and reflectivity', on: ON }, catalogue: from('Distance, size, mass and temperature'),
     picture: drawing('ltt-9779-b', 'A drawn bright pale globe with silvery cloud.'),
     beside: { what: 'Earth', lo: 4.72, hi: 4.72 },
@@ -238,7 +238,7 @@ export const BATCH_4: Exoplanet[] = [
     sections: [
       { title: 'Why it stands out', paras: [
         'Planets of this size are hardly ever found this close to a star, because the heat should strip their gas away. This one still has some.',
-        'Measurements with Europe’s CHEOPS telescope show it reflects about 70 to 80 per cent of the light in that telescope’s view, much like Venus. Bright clouds are the likely reason.',
+        'It is very reflective, probably because of bright clouds. The figures disagree on how much. A 2025 study of light measured by Europe’s CHEOPS telescope gives about 73 per cent. A study with the James Webb telescope, in redder light, gives about 50 per cent for the whole day side, and more for one half of it than the other.',
       ] },
       { title: 'If you hovered beside it', paras: [
         'Its star would be huge, and the clouds below you dazzling.',
@@ -252,6 +252,7 @@ export const BATCH_4: Exoplanet[] = [
     sources: [
       { label: 'Jenkins and others (2020): the discovery and year', url: 'https://arxiv.org/abs/2009.12832' },
       { label: 'Saha and others (2025): how much light it reflects', url: 'https://arxiv.org/abs/2506.17550' },
+      { label: 'Coulombe and others (2025): the James Webb measurement', url: 'https://arxiv.org/abs/2501.14016' },
       eu('distance, size, mass and temperature'),
     ],
   },

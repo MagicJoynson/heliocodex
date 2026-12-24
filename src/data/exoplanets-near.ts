@@ -4,7 +4,7 @@ import type { Exoplanet } from './exoplanets';
 const ON = '24 December 2026';
 const drawing = (id: string, alt: string) => ({
   src: `/img/exoplanets/globes/${id}.webp`, width: 900, height: 900, kind: 'model' as const, alt,
-  caption: '<b data-k="model">Our drawing.</b> Nobody has seen this planet. The colours and markings are guesses. Credit: Heliocodex.',
+  caption: '<b data-k="model">Artist’s impression.</b> Nobody has seen this planet. The colours and markings are guesses. Credit: Heliocodex.',
 });
 
 export const NEAR: Exoplanet[] = [

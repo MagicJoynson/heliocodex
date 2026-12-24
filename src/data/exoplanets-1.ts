@@ -12,7 +12,7 @@ const distance = (ly: string) => cell('distance', `About ${ly}`, 'light years', 
 
 const drawing = (id: string, alt: string, note = 'Nobody has seen its face. The colours and markings are guesses.') => ({
   src: `/img/exoplanets/globes/${id}.webp`, width: 900, height: 900, kind: 'model' as const, alt,
-  caption: `<b data-k="model">Our drawing.</b> ${note} Credit: Heliocodex.`,
+  caption: `<b data-k="model">Artist’s impression.</b> ${note} Credit: Heliocodex.`,
 });
 
 export const BATCH_1: Exoplanet[] = [
