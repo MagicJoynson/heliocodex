@@ -623,7 +623,7 @@ import { groups } from '../lib/nav';
             } else {
               const name = midLine(r.of ?? world?.focus.name ?? r.target);
               // the same words circling and flying: how high above the surface (a place with no surface is a distance)
-              cased($('r-k'), r.far ? 'Your distance from the Sun' : r.solid && !world?.ringSystem ? `Height above ${name}` : `Distance to ${name}`);
+              cased($('r-k'), r.far ? 'Your distance from the Sun' : r.solid && !world?.ringSystem ? `Height above ${name}`.replace(/ ([a-z])$/, '\u00a0$1') : `Distance to ${name}`.replace(/ ([a-z])$/, '\u00a0$1'));
               $('r-v').textContent = tie(fmt(r.far ? shown(r.alt) : r.dist));
               $('r-k2').textContent = r.mode === 'free' ? (r.coasting ? `${fmtSpeed(r.speed)}${accel(r.speed)} · coasting${coarse ? '' : ', X to stop'}` : `${fmtSpeed(r.speed)}${accel(r.speed)}`) : football && r.far ? `Sun as a football: ${fmt(shown(r.alt) * (0.22 / (SUN_WIDTH_KM * 1000)))}` : r.mode === 'orbit' ? 'Circling' : '';
               if (r.mode === 'free') $('r-k2').textContent = `${r.speed > 0.5 ? 'Flying' : 'Looking around'} · ${$('r-k2').textContent}`;

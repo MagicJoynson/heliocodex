@@ -160,6 +160,7 @@ export function planetTail(p: { orbit: number; planet: number; /** the star's ra
     gas.add(shell);
   }
 
+  let starCover: THREE.Sprite;
   // the planet and its star in the small picture: black, but they hide what is behind them
   {
     const dark = new THREE.MeshBasicNodeMaterial();
@@ -172,8 +173,16 @@ export function planetTail(p: { orbit: number; planet: number; /** the star's ra
     planet.material = body;
     planet.frustumCulled = false;
     planet.renderOrder = -1;
-    const star = new THREE.Mesh(new THREE.SphereGeometry(p.star, 48, 32), dark);
+    // The star hides with a flat disc that faces the camera, as the star itself is drawn close up: a ball seen towards
+    // the side of the view comes out wider than that disc, and would cut the tail square some way short of it
+    const cover = new THREE.SpriteNodeMaterial({ depthWrite: true });
+    cover.colorNode = vec4(0, 0, 0, 1);
+    cover.opacityNode = step(length((uv() as N).sub(0.5)), 0.5);
+    cover.alphaTest = 0.5;
+    const star = new THREE.Sprite(cover);
+    starCover = star;
     star.renderOrder = -1;
+    star.frustumCulled = false;
     gas.add(planet, star);
   }
   // the small picture, added to the view
@@ -230,6 +239,9 @@ export function planetTail(p: { orbit: number; planet: number; /** the star's ra
       if (target.width !== w || target.height !== h) target.setSize(w, h);
       group.updateWorldMatrix(true, false);
       group.matrixWorld.decompose(gas.position, gas.quaternion, gas.scale);
+      // as wide as the star looks from here: its radius over the length of the line that just grazes it
+      const far = camera.position.distanceTo(gas.position) / unit;
+      starCover.scale.setScalar(2 * far * Math.tan(Math.asin(Math.min(0.95, p.star / Math.max(p.star, far)))));
       const was = renderer.getRenderTarget(), alpha = renderer.getClearAlpha();
       renderer.getClearColor(clear);
       renderer.setClearColor(0x000000, 1);
