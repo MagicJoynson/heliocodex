@@ -1,0 +1,20 @@
+{
+  "id": "proxima",
+  "name": "Proxima Centauri",
+  "about": "The nearest star to the Sun, and the two planets confirmed round it",
+  "note": "Each year is measured, but only the least each planet can weigh. Widths are estimates, where each is on its orbit is our guess, the tilt of the orbits is unknown and nobody has seen either surface",
+  "aside": "A third planet, c, has been proposed. The evidence for it is weak, so it is not shown.",
+  "catalogueName": "Proxima Centauri",
+  "sights": [{ "name": "Alpha Centauri A and B", "catalogueNames": ["Rigil Kentaurus", "Toliman"], "raDeg": 219.902, "decDeg": -60.834, "distancePc": 1.338 }],
+  "raDeg": 217.4289,
+  "decDeg": -62.6795,
+  "distancePc": 1.302,
+  "distanceSource": "HYG v4.4",
+  "source": "Suárez Mascareño et al. 2025, Astronomy & Astrophysics",
+  "sourceUrl": "https://arxiv.org/abs/2507.21751",
+  "star": { "radiusSun": 0.141, "tempK": 2900 },
+  "planets": [
+    { "letter": "d", "periodDays": 5.12338, "transitBjd": 2457001.3, "aAu": 0.02881, "radiusEarth": 0.69, "radiusEstimated": true, "leastMass": "at least a quarter as heavy as the Earth (0.26 Earths or more)", "lightEarth": 1.81, "kind": "warm", "look": "A small rocky world, warmer than the Earth", "line": "5.1 days a year. At least a quarter as heavy as the Earth (0.26 or more). Gets nearly twice the sunlight Earth does." },
+    { "letter": "b", "periodDays": 11.18465, "transitBjd": 2457000, "aAu": 0.04848, "radiusEarth": 1.02, "radiusEstimated": true, "leastMass": "at least about as heavy as the Earth (1.055 Earths or more)", "lightEarth": 0.64, "kind": "eyeball", "look": "Perhaps frozen all over but for one open patch facing its star, in the zone where water could stay liquid", "line": "11.2 days a year. At least about as heavy as the Earth (1.055 or more). Gets about two thirds of the sunlight Earth does." }
+  ]
+}

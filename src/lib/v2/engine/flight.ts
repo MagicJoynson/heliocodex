@@ -39,6 +39,8 @@ export interface Focus {
 }
 
 export interface Cruise {
+  /** a way laid out by the caller: where the camera is and which way it looks, `s` from 0 (setting out) to 1 (arrived) */
+  path?: { at: (s: number) => { p: V3; look: V3 }; secs: number };
   to: Focus;
   endDist: number; // distance from the centre to arrive at, metres
   /** which side to arrive on (unit, from the centre); left out, the side you are looking from now */
@@ -147,7 +149,7 @@ export function createFlight(canvas: HTMLElement) {
 
   // ---- cruise state
   // a trip first turns on the spot to face where it is going (turn seconds, 0 if already facing it), then travels (secs)
-  let cr: null | { run?: Run; /** a short way round: how far from the centre it sets out */ arc?: { r0: number }; back: Back | null; straight: boolean; from: Focus; to: Focus; c0: V3; d0: number; d1: number; dir0: V3; dir1: V3; way: (k: number) => V3; hump: number; secs: number; turn: number; total: number; p0: V3; q0: THREE.Quaternion | null; q1: THREE.Quaternion | null; t: number } = null;
+  let cr: null | { run?: Run; /** a short way round: how far from the centre it sets out */ arc?: { r0: number }; back: Back | null; path?: Cruise['path']; straight: boolean; from: Focus; to: Focus; c0: V3; d0: number; d1: number; dir0: V3; dir1: V3; way: (k: number) => V3; hump: number; secs: number; turn: number; total: number; p0: V3; q0: THREE.Quaternion | null; q1: THREE.Quaternion | null; t: number } = null;
 
   let nearNow: { centre: V3; radius: number } | null = null; // the nearest body, as of the last frame
 
@@ -299,6 +301,8 @@ export function createFlight(canvas: HTMLElement) {
     q.premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(...axis), ang));
   }
   /** the view looking along `d`, horizon level */
+  /** on a way laid out by the caller: the view you set out with, turned into the way's own over the first part of it */
+  const turnInto = (v: THREE.Quaternion, q0: THREE.Quaternion, q1: THREE.Quaternion, s: number) => (s < 0.45 ? v.multiply(q1.clone().invert()).multiply(q0.clone().slerp(q1, smooth(0, 0.45, s))) : v);
   const levelAlong = (d: V3) => new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(new THREE.Vector3(0, 0, 0), new THREE.Vector3(...d), new THREE.Vector3(...UP)));
   /** how long it takes to go round a world by `way`, seconds, for the view never to turn faster than is comfortable */
   function spinFor(way: (k: number) => V3): number {
@@ -453,7 +457,15 @@ export function createFlight(canvas: HTMLElement) {
 
     if (mode === 'cruise' && cr) {
       cr.t = Math.min(cr.total, cr.t + Math.min(wall, 0.1)); // a stall pauses the trip instead of jumping it; down to ten frames a second a trip still takes the time it says
-      if (cr.back) {
+      if (cr.path) {
+        const s = cr.t / cr.total, at = cr.path.at(s);
+        if (wall > 1e-4) cruiseVel = [(at.p[0] - pos[0]) / wall, (at.p[1] - pos[1]) / wall, (at.p[2] - pos[2]) / wall];
+        pos[0] = at.p[0]; pos[1] = at.p[1]; pos[2] = at.p[2];
+        q.copy(levelAlong(at.look));
+        // turn to the way as it looked at the start and carry that view along it (a turn towards a moving aim could flip over)
+        if (cr.q0 && cr.q1) turnInto(q, cr.q0, cr.q1, s);
+        if (cr.t >= cr.total) { focus = cr.to; dir = norm(sub(pos, cr.to.centre())); dist = distGoal = len(sub(pos, cr.to.centre())); cr = null; mode = 'orbit'; }
+      } else if (cr.back) {
         const at = backAt(cr.t);
         if (wall > 1e-4) cruiseVel = [(at.p[0] - pos[0]) / wall, (at.p[1] - pos[1]) / wall, (at.p[2] - pos[2]) / wall];
         pos[0] = at.p[0]; pos[1] = at.p[1]; pos[2] = at.p[2];
@@ -828,6 +840,17 @@ export function createFlight(canvas: HTMLElement) {
       if (c.secs === 0) blendFrom = null;
       else if (mode === 'free') startBlend(0.6);
       loCap = Infinity; calm = null;
+      if (c.path && c.secs !== 0 && !reduced) {
+        const out1 = c.endDir ?? [0, 0, 1];
+        // as long as it takes for the sky never to rush by: fly it once in steps first, and find the fastest turn
+        const q1 = levelAlong(c.path.at(0).look);
+        let was = q.clone(), most = 0;
+        for (let i = 1; i <= 60; i++) { const now = turnInto(levelAlong(c.path.at(i / 60).look), q, q1, i / 60); most = Math.max(most, was.angleTo(now)); was = now; }
+        const secs = c.path.secs * clamp((THREE.MathUtils.radToDeg(most) * 60) / c.path.secs / 74, 1, 1.7);
+        cr = { back: null, path: c.path, straight: false, from: focus, to: c.to, c0: c.to.centre(), d0: len(sub(pos, c.to.centre())), d1: c.endDist, dir0: out1, dir1: out1, way: () => out1, hump: 0, secs, turn: 0, total: secs, p0: [pos[0], pos[1], pos[2]], q0: q.clone(), q1, t: 0 };
+        mode = 'cruise';
+        return;
+      }
       const from = focus;
       // where the view is centred now: the focus in orbit, or straight ahead in free flight
       const c0: V3 = mode === 'free' ? add(pos, scale(fwd(), Math.max(1, len(sub(pos, from.centre()))))) : [...from.centre()] as V3;
