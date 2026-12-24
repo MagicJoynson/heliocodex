@@ -3,6 +3,7 @@
 import type { Cell } from '../lib/record';
 import { BATCH_1 } from './exoplanets-1';
 import { BATCH_2 } from './exoplanets-2';
+import { BATCH_3 } from './exoplanets-3';
 import { NEAR } from './exoplanets-near';
 
 export interface Exoplanet {
@@ -35,7 +36,7 @@ export interface Exoplanet {
 }
 
 /** Flights that are live in the 3D view. A planet page shows its fly button only for these. */
-export const LIVE_FLIGHTS = new Set<string>([...'bcdefgh'].map((l) => `sys:trappist-1.${l}`).concat('sys:proxima.b'));
+export const LIVE_FLIGHTS = new Set<string>([...'bcdefgh'].map((l) => `sys:trappist-1.${l}`).concat('sys:proxima.b', 'sys:51-pegasi.b'));
 
 export const EXOPLANETS: Exoplanet[] = [
   {
@@ -162,6 +163,6 @@ export const EXOPLANETS: Exoplanet[] = [
     ],
   },
   ...BATCH_1,
-  ...BATCH_2,
+  ...BATCH_2, ...BATCH_3,
   ...NEAR,
 ];
