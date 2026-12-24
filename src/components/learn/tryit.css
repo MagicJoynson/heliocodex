@@ -1302,3 +1302,9 @@ html[data-motion="reduce"] [data-try][data-try] .ti-blast, html[data-motion="red
   stroke: #a9b8d0;
   stroke-width: 1.8px;
 }
+
+/* "The moon is" and "The pieces are" change, but stay in their sentence */
+[data-try][data-try] .ti-pulls-you span[data-who] {
+  display: inline;
+  color: inherit;
+}
