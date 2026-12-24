@@ -13,10 +13,16 @@ const hiss = (k: number) => { const v = Math.sin(k * 127.1 + 311.7) * 43758.5453
 
 /** A "Hear it" button: nothing exists until it is pressed, and it says Stop while it sounds. */
 function hear(button: HTMLButtonElement, samples: (rate: number) => Float32Array, loop: boolean) {
-  let ctx: AudioContext | null = null, source: AudioBufferSourceNode | null = null;
+  let ctx: AudioContext | null = null, source: AudioBufferSourceNode | null = null, gain: GainNode | null = null;
+  const FADE = 0.03; // seconds up and down, so that starting and stopping never click
   const label = button.textContent!;
   const stop = () => {
-    if (source) { source.onended = null; source.stop(); source = null; }
+    if (source && ctx && gain) {
+      const now = ctx.currentTime;
+      source.onended = null;
+      gain.gain.cancelScheduledValues(now); gain.gain.setValueAtTime(gain.gain.value, now); gain.gain.linearRampToValueAtTime(0, now + FADE);
+      source.stop(now + FADE); source = null;
+    }
     button.textContent = label; button.setAttribute('aria-pressed', 'false');
   };
   const start = () => {
@@ -24,7 +30,9 @@ function hear(button: HTMLButtonElement, samples: (rate: number) => Float32Array
     void ctx.resume();
     const data = samples(ctx.sampleRate), buffer = ctx.createBuffer(1, data.length, ctx.sampleRate);
     buffer.getChannelData(0).set(data);
-    source = ctx.createBufferSource(); source.buffer = buffer; source.loop = loop; source.connect(ctx.destination);
+    source = ctx.createBufferSource(); source.buffer = buffer; source.loop = loop;
+    gain = ctx.createGain(); gain.gain.setValueAtTime(0, ctx.currentTime); gain.gain.linearRampToValueAtTime(1, ctx.currentTime + FADE);
+    source.connect(gain).connect(ctx.destination);
     source.onended = stop; source.start();
     button.textContent = 'Stop'; button.setAttribute('aria-pressed', 'true');
   };
@@ -213,7 +221,7 @@ export function chirp({ host, slider, value, presets, press, told }: Parts): Con
   };
   const sound = hear(find<HTMLButtonElement>(host, '[data-hear]'), (sr) => {
     const quiet = Math.round(sr * 0.05), tone = signal(Math.round(sr * END)), data = new Float32Array(quiet * 2 + tone.length);
-    tone.forEach((v, i) => { data[quiet + i] = 0.6 * v * Math.min(1, i / (sr * 0.01)); });
+    tone.forEach((v, i) => { data[quiet + i] = 0.35 * v * Math.min(1, i / (sr * 0.01), (tone.length - 1 - i) / (sr * 0.005)); });
     return data;
   }, false);
   wave.setAttribute('d', Array.from(signal(900), (v, i) => `${i ? 'L' : 'M'}${(12 + (i / 899) * 336).toFixed(1)} ${(268 - v * 36).toFixed(1)}`).join(''));
