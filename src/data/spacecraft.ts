@@ -24,11 +24,14 @@ export interface Craft {
   /** Pages on this site that go with it: [label, href]. */
   more: [string, string][];
   sources: { label: string; url: string }[];
+  /** What was compared with those sources, and when. Name only what was matched. */
+  checked?: { what: string; on: string };
 }
 
 export const CRAFT: Craft[] = [
   {
     id: 'voyager-1',
+    checked: { what: 'The launch date, mass and light-day date', on: '24 December 2026' },
     name: 'Voyager 1',
     kind: 'Flyby probe, NASA',
     launched: '1977-09-05',
@@ -72,6 +75,7 @@ export const CRAFT: Craft[] = [
       { label: 'NASA, Voyager 1 returns science data to Earth again (22 December 2026)', url: 'https://science.nasa.gov/blogs/voyager/2026/12/22/nasas-voyager-1-returns-science-data-to-earth-again/' },
       { label: 'NASA, Voyager mission pages', url: 'https://science.nasa.gov/mission/voyager/' },
       { label: 'NASA, Voyager instruments', url: 'https://science.nasa.gov/mission/voyager/instruments/' },
+      { label: 'NASA space science data archive, Voyager 1', url: 'https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1977-084A' },
       { label: 'NASA, Voyager 1', url: 'https://science.nasa.gov/mission/voyager/voyager-1/' },
       { label: 'NASA, Voyager mission overview', url: 'https://science.nasa.gov/mission/voyager/mission-overview/' },
       { label: 'NASA Voyager blog, 18 November 2026', url: 'https://science.nasa.gov/blogs/voyager/2026/11/18/voyager-1-engineers-analyze-data-issue-ready-to-confirm-light-day/' },
@@ -81,6 +85,7 @@ export const CRAFT: Craft[] = [
   },
   {
     id: 'voyager-2',
+    checked: { what: 'The launch date and mass', on: '24 December 2026' },
     name: 'Voyager 2',
     kind: 'Flyby probe, NASA',
     launched: '1977-08-20',
@@ -115,6 +120,7 @@ export const CRAFT: Craft[] = [
     more: [['Voyager 1', '/spacecraft/voyager-1'], ['Jupiter', '/jupiter'], ['Saturn', '/saturn'], ['Uranus', '/uranus'], ['Neptune', '/neptune'], ['Fly to Neptune in 3D', '/explore?go=neptune']],
     sources: [
       { label: 'NASA, Voyager instruments', url: 'https://science.nasa.gov/mission/voyager/instruments/' },
+      { label: 'NASA space science data archive, Voyager 2', url: 'https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1977-076A' },
       { label: 'NASA, Voyager 2', url: 'https://science.nasa.gov/mission/voyager/voyager-2/' },
       { label: 'NASA, Voyager mission overview', url: 'https://science.nasa.gov/mission/voyager/mission-overview/' },
       { label: 'NASA news release, 10 December 2018', url: 'https://www.nasa.gov/news-release/nasas-voyager-2-probe-enters-interstellar-space/' },
@@ -123,6 +129,7 @@ export const CRAFT: Craft[] = [
   },
   {
     id: 'galileo',
+    checked: { what: 'The launch and end dates, mass and number of orbits', on: '24 December 2026' },
     name: 'Galileo',
     kind: 'Orbiter and atmospheric probe, NASA',
     launched: '1989-10-18',
@@ -163,6 +170,7 @@ export const CRAFT: Craft[] = [
   },
   {
     id: 'cassini-huygens',
+    checked: { what: 'The launch and end dates, masses, orbits and moon flybys', on: '24 December 2026' },
     name: 'Cassini–Huygens',
     kind: 'Orbiter and Titan probe, NASA with ESA and ASI',
     launched: '1997-10-15',
@@ -203,6 +211,7 @@ export const CRAFT: Craft[] = [
   },
   {
     id: 'new-horizons',
+    checked: { what: 'The launch date, mass and Pluto flyby', on: '24 December 2026' },
     name: 'New Horizons',
     kind: 'Flyby probe, NASA',
     launched: '2006-01-19',
@@ -244,6 +253,7 @@ export const CRAFT: Craft[] = [
   },
   {
     id: 'juno',
+    checked: { what: 'The launch and arrival dates, first orbit and closest height', on: '24 December 2026' },
     name: 'Juno',
     kind: 'Orbiter, NASA',
     launched: '2011-08-05',
@@ -288,6 +298,7 @@ export const CRAFT: Craft[] = [
   },
   {
     id: 'parker-solar-probe',
+    checked: { what: 'The launch date, mass and top speed', on: '24 December 2026' },
     name: 'Parker Solar Probe',
     kind: 'Sun probe, NASA',
     launched: '2018-08-12',

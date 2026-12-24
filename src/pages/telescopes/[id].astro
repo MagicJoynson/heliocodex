@@ -49,7 +49,7 @@ const desc = c.lead.slice(0, 158);
     <section class="row small">
       <div class="hang"><h2>Where this comes from</h2></div>
       <div class="prose">
-        <p>{c.sources.map((s, i) => <>{i > 0 && '; '}<a href={s.url} rel="noopener">{s.label}</a></>)}. {c.status === 'active' ? `What it is doing now is as the source said on ${c.asOf}.` : ''}{lead ? ' The picture is credited under it and listed on the ' : ' Credits for the pictures on this site are on the '}<a href="/sources">sources page</a>.</p>
+        <p>{/* the mark sits inside the link: on a phone the link is a box of its own, and a mark after it would drop to the next line alone */}{c.sources.map((s, i) => <>{i > 0 && ' '}<a href={s.url} rel="noopener"><span>{s.label}{i < c.sources.length - 1 ? ';' : '.'}</span></a></>)} {c.status === 'active' ? `What it is doing now is as the source said on ${c.asOf}.` : ''}{lead ? ' The picture is credited under it and listed on the ' : ' Credits for the pictures on this site are on the '}<a href="/sources">sources page</a>.{c.checked && <> {c.checked.what} matched the pages named here on {c.checked.on}.</>}</p>
       </div>
     </section>
   </article>

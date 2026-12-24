@@ -15,6 +15,7 @@ export type Episode = Omit<Craft, 'launched' | 'to' | 'status' | 'asOf' | 'kind'
 export const EPISODES: Episode[] = [
   {
     id: 'galileo-1610',
+    checked: { what: 'The year and the four moons', on: '24 December 2026' },
     name: 'Galileo and the moons of Jupiter',
     kind: 'Observation, 1610',
     year: 1610,
@@ -52,6 +53,7 @@ export const EPISODES: Episode[] = [
   },
   {
     id: 'transits-of-venus-1761-1769',
+    checked: { what: 'The transit dates and times', on: '24 December 2026' },
     name: 'The transits of Venus, 1761 and 1769',
     kind: 'Measurement, 1761 to 1769',
     year: 1761,
@@ -94,6 +96,7 @@ export const EPISODES: Episode[] = [
   },
   {
     id: 'herschel-uranus-1781',
+    checked: { what: 'The date and the house in Bath', on: '24 December 2026' },
     name: 'Herschel and Uranus, 1781',
     kind: 'Discovery, 1781',
     year: 1781,
@@ -121,10 +124,12 @@ export const EPISODES: Episode[] = [
       { label: 'Herschel Museum of Astronomy', url: 'https://herschelmuseum.org.uk/' },
       { label: 'Herschel Museum of Astronomy, history of the house', url: 'https://herschelmuseum.org.uk/about/history/' },
       { label: 'NASA, Uranus', url: 'https://science.nasa.gov/uranus/' },
+      { label: 'NASA, exploration of Uranus (the date)', url: 'https://science.nasa.gov/uranus/exploration/' },
     ],
   },
   {
     id: 'neptune-1846',
+    checked: { what: 'The year and how Neptune was found', on: '24 December 2026' },
     name: 'The finding of Neptune, 1846',
     kind: 'Discovery, 1846',
     year: 1846,
@@ -160,6 +165,7 @@ export const EPISODES: Episode[] = [
   },
   {
     id: 'hubble-1929',
+    checked: { what: 'The year and the figures from the paper', on: '24 December 2026' },
     name: 'Hubble and the expanding Universe, 1929',
     kind: 'Discovery, 1929',
     year: 1929,
