@@ -69,10 +69,10 @@ export function widthInWords(suns: number, about: boolean): string {
  * widest a disc or ring may be, as a radius, with room for its words.
  */
 export function starRoom(w: number, h: number): { kind: 'phone' | 'short' | 'wide'; top: number; foot: number; most: number } {
-  if (h < 480) return { kind: 'short', top: 128, foot: h - 60, most: Math.max(40, Math.min(h / 2 - 132, 64)) };
+  if (h <= 500) return { kind: 'short', top: 56, foot: h - 66, most: Math.max(40, Math.min(h / 2 - 70, w / 2 - 270)) };
   if (h > w) {
-    const top = 224, foot = h - (w < 340 ? 198 : 206);
-    if (w < 600) return { kind: 'phone', top, foot, most: Math.max(34, Math.min(w / 2 - 52, h / 2 - top - 28, foot - h / 2 - 48)) };
+    const phone = w <= 600, top = phone ? 60 : 224, foot = h - (phone ? 72 : 206);
+    if (phone) return { kind: 'phone', top, foot, most: Math.max(34, Math.min(w / 2 - 52, h / 2 - top - 28, foot - h / 2 - 48)) };
     return { kind: 'wide', top, foot: h - 70, most: Math.min(w / 2 - 52, 0.34 * h, h / 2 - top - 28) };
   }
   return { kind: 'wide', top: w < 1320 || (h < 800 && w < 1500) ? 232 : 140, foot: h - 70, most: Math.max(72, Math.min(h / 2 - 215, 0.34 * h)) };

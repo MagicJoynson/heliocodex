@@ -130,18 +130,8 @@ export function createStarClose(scene: THREE.Scene, far: number, under: HTMLElem
     e.style.textAlign = left ? 'left' : 'center';
     e.style.transform = `translate(${at[0]}px, ${at[1]}px)${left ? '' : ' translateX(-50%)'}`;
   };
-  // on a phone the button sits by "Look around", clear of the words: beside it upright, above it on its side
-  const mode = document.getElementById('mode-btn');
   // the hint shown on arrival lies over the words, so they come up once it has gone
   const hint = document.getElementById('hint');
-  let modeAt: DOMRect | undefined, modeRead = -1e9;
-  function park(kind: 'phone' | 'short', viewW: number, viewH: number) {
-    if (performance.now() - modeRead > 300) { modeAt = mode?.getBoundingClientRect(); modeRead = performance.now(); }
-    const by = modeAt?.width ? modeAt : null;
-    button.style.display = 'block';
-    if (kind === 'phone') button.style.transform = `translate(${viewW - 16}px, ${by ? by.top + (by.height - 44) / 2 : viewH - 200}px) translateX(-100%)`;
-    else button.style.transform = `translate(${by ? by.left : viewW - 270}px, ${(by ? by.top : viewH - 107) - 52}px)`;
-  }
   const join = (e: HTMLElement, x: number, from: number, to: number) => {
     if (to - from < 6) { e.style.display = 'none'; return; }
     e.style.display = 'block';
@@ -207,7 +197,7 @@ export function createStarClose(scene: THREE.Scene, far: number, under: HTMLElem
     for (const e of [words.sun, words.orbit, leads.sun, leads.orbit]) e.style.opacity = String(shown);
     const short = Math.min(viewW, viewH), tall = viewH > viewW;
     const { kind, top, foot } = starRoom(viewW, viewH), near = kind === 'phone' ? 8 : 14;
-    button.textContent = kind === 'wide' ? 'Compare with the Sun' : viewW < 340 ? 'Compare' : 'Compare sizes';
+    button.textContent = kind === 'wide' ? 'Compare with the Sun' : 'Compare';
     const orbitText = kind === 'wide' || (kind === 'phone' && viewW >= 380) ? 'The Earth’s orbit, to scale' : 'The Earth’s orbit';
 
     // the Sun's size, round the star's own centre; beside a giant it would be less than a pixel, so the ring is drawn wider and says so
@@ -243,7 +233,7 @@ export function createStarClose(scene: THREE.Scene, far: number, under: HTMLElem
       say(words.sun, sunText, fits && sunOn ? [x, y] : null, true);
       if (sunOn) y += 20;
       say(words.orbit, orbitText, fits && orbitOn ? [x, y] : null, true);
-      park(kind, viewW, viewH);
+      button.style.display = ''; // on a phone it stands in the row of controls (lib/v2/phone-view.ts)
       return faces;
     }
     // on a short screen there is no room above the rings: every line then goes underneath, matched to its ring by colour
@@ -268,7 +258,7 @@ export function createStarClose(scene: THREE.Scene, far: number, under: HTMLElem
       // the star's name is already at the top of the screen
       if (under + 18 > foot && sunOn && orbitOn) { say(words.sun, '', null); leads.sun.style.display = 'none'; }
       say(words.star, width, under + 18 <= foot ? [cx, under] : null);
-      park(kind, viewW, viewH);
+      button.style.display = ''; // on a phone it stands in the row of controls (lib/v2/phone-view.ts)
       return faces;
     }
     say(words.star, tall ? `${name}\n${width}` : `${name}: ${width}`, under < foot ? [cx, under] : null);
