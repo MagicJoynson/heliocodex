@@ -107,7 +107,7 @@ export function arm({ host, slider, value, presets, press, told }: Parts): Contr
     const free = a0 + (230 / r - PATTERN) * myr * MYR;
     return free + BUNCH * Math.sin(2 * (free - shape(r)));
   };
-  const stars = Array.from({ length: 2600 }, (_, i) => ({ r: 2.5 + 11.5 * rnd(i + 9) ** 0.9, a: rnd(i + 5000) * 2 * Math.PI, size: 0.5 + 0.9 * rnd(i + 7000) ** 3, light: 0.25 + 0.7 * rnd(i + 8000) }));
+  const stars = Array.from({ length: 2600 }, (_, i) => ({ r: 2.5 + 11.5 * rnd(i + 9) ** 0.9, a: rnd(i + 5000) * 2 * Math.PI, size: 0.7 + 1.1 * rnd(i + 7000) ** 3, light: 0.35 + 0.65 * rnd(i + 8000) }));
   const MINE = { r: 8, a: shape(8) };
   /** how close the marked star is to the middle of an arm: 1 in it, -1 midway between */
   const inArm = (myr: number) => -Math.cos(2 * (seen(MINE.r, MINE.a, myr) - shape(MINE.r)));
