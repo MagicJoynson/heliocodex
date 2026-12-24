@@ -296,10 +296,10 @@ export const BATCH_4: Exoplanet[] = [
     lead: 'A newborn planet inside a disc of dust.',
     checked: { what: 'Distance, year, size, the mass limit, age and disc', on: ON }, catalogue: from('Temperature'),
     picture: drawing('au-mic-b', 'A drawn soft blue globe.'),
-    beside: { what: 'Earth', lo: 4.8, hi: 4.8 },
+    beside: { what: 'Earth', lo: 4.2, hi: 4.2 },
     cells: [
       distance('32'),
-      cell('size', 'About 4.8', 'Earths across', 'Somewhat wider than Neptune.'),
+      cell('size', 'About 4.2', 'Earths across', 'A little wider than Neptune.'),
       cell('mass', 'Under 57', 'Earths', 'The limit at discovery. The catalogue now gives about 9.'),
       cell('orbit', '8.5', 'days', 'About a fifth of Mercury’s distance from the Sun.', 'Its year'),
       cell('temperature', 'About 300', '°C', 'Worked out from the starlight it gets.'),
