@@ -7,7 +7,7 @@ const ON = '24 December 2026';
 const EU = 'Distance from the exoplanet.eu catalogue, downloaded 23 December 2026.';
 const eu = { label: 'The Extrasolar Planets Encyclopaedia, exoplanet.eu (CC BY 4.0): the distance', url: 'https://exoplanet.eu/' };
 
-const cell = (key: string, value: string, unit: string, note: string, label = ''): Cell => ({ key, label, value, unit, note });
+const cell = (key: Cell['key'], value: string, unit: string, note: string, label = ''): Cell => ({ key, label, value, unit, note });
 const distance = (ly: string) => cell('distance', `About ${ly}`, 'light years', 'The catalogue’s figure for its star.');
 
 const drawing = (id: string, alt: string, note = 'Nobody has seen its face. The colours and markings are guesses.') => ({
@@ -27,7 +27,7 @@ export const BATCH_1: Exoplanet[] = [
       distance('50'),
       cell('mass', '0.48', 'Jupiters', 'Measured in 2017 from water in its own air.'),
       cell('orbit', '4.2', 'days', 'It goes round its star in about four days.', 'Its year'),
-      cell('from', '7.8', 'million km', 'About a seventh of Mercury’s distance from the Sun.', 'From its star'),
+      cell('orbit', '7.8', 'million km', 'About a seventh of Mercury’s distance from the Sun.', 'From its star'),
       cell('size', 'Not measured', '', 'It does not pass in front of its star. Estimates run from about 1 to 1.9 Jupiters across.'),
       cell('type', 'Gas giant', '', 'The first of the kind now called hot Jupiters.'),
     ],
@@ -183,7 +183,7 @@ export const BATCH_1: Exoplanet[] = [
       cell('size', 'About 1.5', 'Jupiters across', 'More than sixteen times as wide as the Earth.'),
       cell('mass', 'About 9', 'Jupiters', 'From the orbits and the pull on its star (2020).'),
       cell('temperature', 'About 1,300', '°C', 'Still hot from its making.'),
-      cell('from', 'About 10', 'Earth distances', 'About as far out as Saturn is from the Sun. One lap takes about 21 years.', 'From its star'),
+      cell('orbit', 'About 10', 'Earth distances', 'About as far out as Saturn is from the Sun. One lap takes about 21 years.', 'From its star'),
       cell('day', 'About 8', 'hours', 'Its equator moves at nearly 100,000 km an hour.', 'Its day'),
     ],
     sections: [
@@ -226,7 +226,7 @@ export const BATCH_1: Exoplanet[] = [
       cell('size', 'About 1.2', 'Jupiters across', 'The catalogue’s figure.'),
       cell('mass', '5 to 11', 'Jupiters', 'From its brightness, using models of young planets (2008).'),
       cell('temperature', 'About 800', '°C', 'From the light of its cloudy air (2011).'),
-      cell('from', 'About 68', 'Earth distances', 'More than twice as far out as Neptune is from the Sun.', 'From its star'),
+      cell('orbit', 'About 68', 'Earth distances', 'More than twice as far out as Neptune is from the Sun.', 'From its star'),
       cell('orbit', 'About 450', 'years', 'Only a small part of one lap has been watched.', 'Its year'),
     ],
     sections: [
