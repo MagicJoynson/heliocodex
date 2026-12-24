@@ -11,7 +11,7 @@ import { AU, add, len, norm, scale, sub, cross, dot, type V3 } from './vec';
 export interface SystemFile {
   id: string; name: string; about: string; raDeg: number; decDeg: number; distancePc: number; source: string; sourceUrl: string;
   star: { radiusSun: number; tempK: number };
-  planets: { letter: string; periodDays: number; transitBjd: number; aAu: number; radiusEarth: number; lightEarth: number; kind: PlanetKind; look: string; radiusEstimated?: boolean; leastMass?: string; line?: string; /** what matters most about it, said before anything else */ lead?: string; /** losing gas into a tail: see planet-tail.ts */ tail?: boolean; /** said of it in place of the usual words */ say?: string }[];
+  planets: { letter: string; periodDays: number; transitBjd: number; aAu: number; radiusEarth: number; lightEarth: number; kind: PlanetKind; look: string; radiusEstimated?: boolean; leastMass?: string; line?: string; /** what matters most about it, said before anything else */ lead?: string; /** losing gas into a tail: see planet-tail.ts */ tail?: boolean; /** a stretched orbit: how stretched, where its closest point lies (degrees from the sky plane, as published for the star's wobble) and when it was last there */ e?: number; omegaDeg?: number; periBjd?: number; /** said of it in place of the usual words */ say?: string }[];
   /** something true about the system that the view cannot show */
   aside?: string;
   /** what is worth seeing in this sky: named stars near enough to outshine the rest */
@@ -58,8 +58,23 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
     return letter !== undefined && i < 0 ? null : { s, i };
   };
   const planetAt = (s: Sys, i: number, jd: number): V3 => {
-    const p = s.f.planets[i], a = p.aAu * AU, t = 2 * Math.PI * (((jd - p.transitBjd) / p.periodDays) % 1);
+    const p = s.f.planets[i];
+    if (p.e) return add(s.centre, stretched(s, p, eccentricAt(p.e, (2 * Math.PI * (jd - p.periBjd!)) / p.periodDays)));
+    const a = p.aAu * AU, t = 2 * Math.PI * (((jd - p.transitBjd) / p.periodDays) % 1);
     return add(s.centre, add(scale(s.e1, a * Math.cos(t)), scale(s.e2, a * Math.sin(t))));
+  };
+  /** Kepler's equation: the angle that places a planet on a stretched orbit, from the time since its closest point */
+  const eccentricAt = (e: number, mean: number) => {
+    const M = mean - 2 * Math.PI * Math.round(mean / (2 * Math.PI));
+    let E = e > 0.8 ? Math.PI * Math.sign(M) : M;
+    for (let i = 0; i < 30; i++) E -= (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E));
+    return E;
+  };
+  /** from the star to a place on a stretched orbit; it crosses the star, seen from here, a quarter turn less omega past its closest point */
+  const stretched = (s: { e1: V3; e2: V3 }, p: SystemFile['planets'][number], E: number): V3 => {
+    const a = p.aAu * AU, e = p.e!, f = ((90 - p.omegaDeg!) * Math.PI) / 180;
+    const near = sub(scale(s.e1, Math.cos(f)), scale(s.e2, Math.sin(f))), on = add(scale(s.e1, Math.sin(f)), scale(s.e2, Math.cos(f)));
+    return add(scale(near, a * (Math.cos(E) - e)), scale(on, a * Math.sqrt(1 - e * e) * Math.sin(E)));
   };
 
   function draw(s: { f: SystemFile; n: V3; e1: V3; e2: V3; ringed: RingFrame | null }) {
@@ -81,10 +96,10 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
     const sizes = s.ringed ? createRingSizes(s.ringed) : null;
     if (rings && sizes) holder.add(rings.holder, sizes.holder);
     else holder.add(star, glow);
-    const ring = (a: number, colour: number, opacity: number) => {
+    const ring = (a: number, colour: number, opacity: number, path?: SystemFile['planets'][number]) => {
       const pts: number[] = [];
       for (let k = 0; k <= 720; k++) {
-        const t = (k / 720) * 2 * Math.PI, p = add(scale(s.e1, a * Math.cos(t)), scale(s.e2, a * Math.sin(t)));
+        const t = (k / 720) * 2 * Math.PI, p = path?.e ? stretched(s, path, t) : add(scale(s.e1, a * Math.cos(t)), scale(s.e2, a * Math.sin(t)));
         pts.push(p[0], p[1], p[2]);
       }
       const geo = new THREE.BufferGeometry();
@@ -94,7 +109,7 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
       holder.add(line);
       return line;
     };
-    const orbits = s.f.planets.map((p) => ring(p.aAu * AU, 0xebe6db, 0.22));
+    const orbits = s.f.planets.map((p) => ring(p.aAu * AU, 0xebe6db, 0.22, p));
     const mercury = ring(0.3871 * AU, 0xffb347, 0.6);
     const planets = s.f.planets.map((p, i) => {
       // (its temperature as the Earth’s would be under that much starlight)
@@ -189,7 +204,7 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
       }
       if (r.s.ringed) return { reach: (mercury ? 200 : 62) * 1e9, dir: ringView(r.s.ringed) };
       // with Mercury's orbit drawn round it, stand back far enough to see that too
-      return { reach: mercury ? 0.3871 * AU : Math.max(...r.s.f.planets.map((p) => p.aAu * AU)), dir: norm(add(scale(r.s.n, 0.62), scale(r.s.e1, 0.78))) };
+      return { reach: mercury ? 0.3871 * AU : Math.max(...r.s.f.planets.map((p) => p.aAu * (1 + (p.e ?? 0)) * AU)), dir: norm(add(scale(r.s.n, 0.62), scale(r.s.e1, 0.78))) };
     },
     /**
      * Which side of a planet to arrive on: seventy degrees round from its star, so about two thirds of the face you see is
@@ -357,7 +372,7 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
     boost(id: string, cam: V3, pxPerRad: number, jd: number): number {
       const r = isSystemId(id) ? ref(id) : null;
       if (!r || r.i < 0) return 1;
-      const reach = Math.max(...r.s.f.planets.map((p) => p.aAu * AU));
+      const reach = Math.max(...r.s.f.planets.map((p) => p.aAu * (1 + (p.e ?? 0)) * AU));
       const wide = len(sub(r.s.centre, cam)) >= reach * 1.4;
       // a planet drawn larger than life would stick out of its own gas
       if (gas && wide && r.s.f.planets[r.i].tail) return 1;
