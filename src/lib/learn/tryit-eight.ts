@@ -42,10 +42,11 @@ function player(button: HTMLButtonElement, slider: HTMLInputElement, seconds: nu
 export function halo({ host, slider, value, told }: Parts): Control {
   const canvas = find<HTMLCanvasElement>(host, '[data-galaxy]'), curve = find<SVGPathElement>(host, '[data-model]'), gaps = find<SVGPathElement>(host, '[data-gaps]');
   const miss = find<HTMLElement>(host, '[data-miss]'), share = find<HTMLElement>(host, '[data-share]');
-  const stars = Array.from({ length: 1100 }, (_, i) => {
-    // a disc that thins outwards, crowded loosely along two arms
-    const r = 0.4 + 24 * rnd(i) ** 1.9, arm = i % 3 ? (i % 2) * Math.PI + Math.log(r + 1) * 2.4 + (rnd(i + 2000) - 0.5) * 1.3 : rnd(i + 1000) * 2 * Math.PI;
-    return { r, a: arm, size: 0.5 + 1.3 * rnd(i + 3000) ** 4, light: 0.3 + 0.7 * rnd(i + 4000), warm: r < 5 };
+  const stars = Array.from({ length: 4600 }, (_, i) => {
+    // a disc that thins outwards, most of it crowded loosely along two arms; the first 3,600 are faint
+    const r = 0.4 + 24 * rnd(i) ** 1.7, arm = i % 4 ? (i % 2) * Math.PI + Math.log(r + 1) * 2.4 + (rnd(i + 2000) - 0.5) * 0.8 : rnd(i + 1000) * 2 * Math.PI;
+    const faint = i < 3600;
+    return { r, a: arm, size: faint ? 0.35 + 0.5 * rnd(i + 3000) : 0.6 + 1.2 * rnd(i + 3000) ** 4, light: faint ? 0.2 + 0.35 * rnd(i + 4000) : 0.45 + 0.55 * rnd(i + 4000), warm: r < 5 };
   });
   const marked = [{ r: 22, a: 0.6 }];
   let unseen = 0, turned = 0, last = 0;
@@ -64,7 +65,7 @@ export function halo({ host, slider, value, told }: Parts): Control {
     const angle = (r: number, a0: number) => a0 + (turned * galaxyKmS(r, unseen)) / r;
     for (const s of stars) {
       g.fillStyle = s.warm ? `rgba(255,222,170,${s.light})` : `rgba(206,218,244,${s.light})`;
-      dot(g, ...at(s.r, angle(s.r, s.a)), s.size);
+      dot(g, ...at(s.r, s.a + turned * 9), s.size);
     }
     for (const m of marked) {
       const now = angle(m.r, m.a), back = galaxyKmS(m.r, unseen) / m.r / 10;
@@ -86,7 +87,7 @@ export function halo({ host, slider, value, told }: Parts): Control {
     const near = Math.abs(off) <= 6;
     miss.textContent = near ? 'fits the measurements' : `is ${Math.round(Math.abs(off))} km/s too ${off < 0 ? 'slow' : 'fast'}`;
     share.textContent = `${Math.round(part * 100)}% of it unseen`;
-    value.textContent = unseen < 0.005 ? 'None' : `${unseen.toFixed(2)} times the best fit`;
+    value.textContent = unseen < 0.005 ? 'None' : `${Math.round(unseenSuns(25, unseen) / 1e9)} billion Suns`;
     told(unseen < 0.02 ? 'With stars and gas alone, the outer stars should dawdle. The dots show that they do not.'
       : near ? `It fits. Within 80,000 light years of the centre, about ${Math.round(part * 100)}% of the matter in this model gives no light. Nobody has yet caught any of it.`
       : off < 0 ? 'Closer. The outer part of the line is still under the dots.'
@@ -140,7 +141,7 @@ export function arm({ host, slider, value, presets, press, told }: Parts): Contr
     for (let t = 2, was = inArm(0); t <= myr; t += 2) { const is = inArm(t); if (was >= 0.6 && is < 0.6) through++; was = is; }
     const now = inArm(myr);
     where.textContent = now >= 0.6 ? 'in an arm' : now <= -0.6 ? 'between arms' : 'on its way';
-    passes.textContent = through === 1 ? 'once' : through === 0 ? 'none yet' : `${through} times`;
+    passes.textContent = String(through);
     value.textContent = `${Math.round(myr)} million years`;
     told(now >= 0.6 ? 'In an arm, the marked star slows and the others bunch round it, like cars in a jam.'
       : through ? 'Out of the arm it pulls ahead again. The arm stays; the stars in it keep changing.'
@@ -242,7 +243,10 @@ export function cluster({ host, slider, value, presets, press, told }: Parts): C
         g.fillStyle = `rgb(${r},${gr},${b})`; dot(g, x, y, size);
       } else if (years < life * 1.12) {
         // swollen and red at the end of its life
-        g.fillStyle = 'rgba(255,130,70,.95)'; dot(g, x, y, 2 + 2 * Math.log2(1 + s.m));
+        const size = 2 + 2 * Math.log2(1 + s.m), glow = g.createRadialGradient(x, y, 0, x, y, size * 2.6);
+        glow.addColorStop(0, 'rgba(255,130,70,.75)'); glow.addColorStop(1, 'rgba(255,130,70,0)');
+        g.fillStyle = glow; dot(g, x, y, size * 2.6);
+        g.fillStyle = 'rgb(255,150,90)'; dot(g, x, y, size);
       } else if (s.m < 8) { g.fillStyle = 'rgba(200,215,255,.35)'; dot(g, x, y, 0.8); } // a white dwarf, faint
     }
   };
@@ -254,9 +258,11 @@ export function cluster({ host, slider, value, presets, press, told }: Parts): C
     const m = oldestMass(years);
     top.textContent = m > 24.5 ? 'still all there' : `about ${sig(m)} Suns`;
     gone.textContent = m > 24.5 ? 'blue' : m > 2.5 ? 'blue-white' : m > 1.4 ? 'white' : m > 1.05 ? 'yellow-white' : m > 0.8 ? 'yellow' : 'orange';
-    value.textContent = years >= 1e9 ? `${Number((years / 1e9).toPrecision(3))} billion years` : `${Number((years / 1e6).toPrecision(3))} million years`;
+    const digits = exact ? 3 : 2, round = (n: number) => Number(n.toPrecision(digits));
+    value.textContent = years >= 1e9 ? `${round(years / 1e9)} billion years` : `${round(years / 1e6)} million years`;
     told(years < 1e7 ? 'A newborn cluster, lit by its heavy blue stars.'
-      : years < 1e9 ? 'The heaviest have swollen red and died. The bluest star left says how old the cluster is.'
+      : m > 2.5 ? 'The heaviest have swollen red and died. The bluest star left says how old the cluster is.'
+      : m > 1.1 ? 'The blue stars have gone. White stars are now the heaviest still in their prime.'
       : 'Only small, slow stars are left, with red giants among them. Astronomers read a cluster’s age from where this has got to.');
     press((b) => Math.abs(Number(b.dataset.v) - years) < years * 0.001);
     paint();
