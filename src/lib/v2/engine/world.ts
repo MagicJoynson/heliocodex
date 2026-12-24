@@ -1194,6 +1194,12 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     try {
       post?.begin();
       renderer.clear();
+      // at a planet with a tail the view holds a few seconds and then pulls back to the whole orbit, unless someone takes over
+      if (pull) {
+        if (focusKey !== pull.id) pull = null;
+        else if (!cruising && flight.mode === 'orbit') { pull.at ||= performance.now() + 6000; if (performance.now() > pull.at) { const to = pull.id.split('.')[0]; pull = null; engine.flyTo({ target: to }).catch(() => {}); } }
+      }
+      systems.prepare(renderer, camera);
       renderer.render(sky.scene, sky.camera);
       renderer.clearDepth();
       terrain.group.visible = !tiny && !marsBoosted;
@@ -1303,6 +1309,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   const starToCome = (id: string) => { const m = /^star:(\d+)$/.exec(id); return !!m && deep.starLater(Number(m[1])); };
   let afterLeg: null | (() => void) = null; // the second half of a trip made in two
   // on a short phone the planet is seen from further off, so the buttons do not lie over it
+  let pull: { id: string; at: number } | null = null;
+  for (const e of ['pointerdown', 'wheel', 'keydown']) addEventListener(e, () => { pull = null; }, { passive: true });
   const arrive = () => (camera.aspect <= 1 && o.canvas.clientHeight < 720 ? 6 : 4);
   let looking = false; // the trip under way only turns to another view of where you are
   let asked = 0; // counts flights asked for, so that one which had to wait for the stars gives way to any asked since
@@ -1318,6 +1326,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       // a star that has its planets here is flown to as that system
       { const m = /^star:(\d+)$/.exec(id), own = m && systems.ofStar(deep.starName(Number(m[1])) ?? ''); if (own) return engine.flyTo({ ...view, target: own }, opts); }
       // only now, with somewhere to go, does the flight in progress give way
+      pull = null;
       looking = false;
       afterLeg = null;
       if (pendingFly) { pendingFly.reject(abort('replaced by another flight')); pendingFly = null; }
@@ -1337,7 +1346,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
         let to: Focus, endDist: number, endDir: V3;
         if (isStar) {
           // the whole of it: far enough for the outer orbit to fit the narrower side of the screen
-          const view = systems.overview(id), half = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * Math.min(1, camera.aspect);
+          const view = systems.overview(id, system.jd()), half = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * Math.min(1, camera.aspect);
           focusHold = view.reach * 8;
           to = { centre: () => star.centre, radius: radOf(id) };
           endDist = (view.reach * 1.12) / half; endDir = view.dir;
@@ -1345,6 +1354,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
           endDist = radOf(id) * arrive(); focusHold = endDist * 30;
           to = { centre: () => posOf(id), radius: radOf(id) };
           endDir = systems.arrival(id, system.jd(), camera.aspect > 0.9, arrive() > 4);
+          const off = systems.standOff(id, camera.aspect <= 1);
+          if (off) { endDist = off; focusHold = off * 30; if (secs !== 0) pull = { id, at: 0 }; }
         }
         const go = () => {
           focusName = systems.name(id)!;
@@ -1354,7 +1365,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
         };
         afterLeg = null;
         if (!isStar && secs !== 0 && !reduced && systems.near(flight.pos)?.id !== star.id) {
-          const view = systems.overview(star.id);
+          const view = systems.overview(star.id, system.jd());
           focusName = systems.name(star.id)!; // the first half of the way is to the system, and the card says so
           flight.startCruise({ to: { centre: () => star.centre, radius: radOf(star.id) }, endDist: view.reach * 2.6, endDir: view.dir, secs });
           afterLeg = go;
@@ -1609,6 +1620,10 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       if (reduced) o.onJump?.();
     },
     get ringSystem() { return !!systems.near(flight.pos)?.rings; },
+    /** at a system, or a planet, that is losing gas into a tail: the gas can be shown or put away */
+    get tailHere() { return !!systems.near(flight.pos) && systems.hasTail(focusKey); },
+    set ultraviolet(on: boolean) { systems.gas = on; },
+    get ultraviolet() { return systems.gas; },
     get amongRings() { return systems.amongRings; },
     seeSky(what: 'day' | 'star' | 'sun') {
       const id = focusKey;

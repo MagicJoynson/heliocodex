@@ -1,0 +1,16 @@
+{
+  "id": "gj-436",
+  "name": "GJ 436",
+  "about": "A planet trailing hydrogen: an artist’s impression",
+  "note": "The gas is seen only in ultraviolet light. The tail’s shape and the planet’s look are ours. The orbit is really slightly oval",
+  "raDeg": 175.5458,
+  "decDeg": 26.7064,
+  "distancePc": 10.2,
+  "distanceSource": "exoplanet.eu, CC BY 4.0",
+  "source": "Lanotte et al. 2014, Astronomy & Astrophysics 572, A73, and Ehrenreich et al. 2015, Nature 522, 459",
+  "sourceUrl": "https://arxiv.org/abs/1409.4038",
+  "star": { "radiusSun": 0.455, "tempK": 3416 },
+  "planets": [
+    { "letter": "b", "periodDays": 2.64389803, "transitBjd": 2454865.084034, "aAu": 0.0308, "radiusEarth": 4.1, "lightEarth": 27, "kind": "neptune", "tail": true, "say": "A planet losing hydrogen: an artist’s impression. The gas shows only in ultraviolet light. Its size and year are measured", "look": "A blue-green ball of gas, drawn with bands of cloud", "line": "2.6 days a year. About four times as wide as the Earth, and losing hydrogen into a tail." }
+  ]
+}
