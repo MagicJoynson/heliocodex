@@ -276,7 +276,7 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
   .opener .lead { font: 300 clamp(1.1rem, 1rem + .4vw, 1.3rem)/1.55 var(--r-serif); color: var(--ink-soft); margin: 0; }
   .op-pic { margin: 0; }
   .signposts { margin: 1.2rem 0 0; max-width: 34rem; }
-  .signposts summary { cursor: pointer; display: inline-flex; align-items: center; min-height: 44px; font: 400 .9375rem/1.3 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .signposts summary { cursor: pointer; display: inline-flex; align-items: center; min-height: 44px; font: 400 1.0625rem/1.3 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--accent); }
   .signposts summary::after { content: '+'; margin-left: .7rem; font-size: 1.3em; line-height: 1; }
   .signposts[open] summary::after { content: '\2212'; }
   .signposts ol { margin: .4rem 0 0; padding: 0 0 0 1.2rem; font: 400 1.05rem/1.5 var(--r-serif); }
@@ -303,7 +303,7 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
   .op-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .op-pic figcaption { font: italic 300 .9375rem/1.45 var(--r-serif); color: var(--ink-faint); margin-top: .7rem; }
   .op-pic figcaption :global(b) { font: 400 .9375rem/1.4 var(--r-mono); font-style: normal; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-right: .4em; }
-  .go-see { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; margin: 1.4rem 0 0; font: 400 .9375rem/1 var(--r-mono); letter-spacing: .12em; text-transform: uppercase; }
+  .go-see { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; margin: 1.4rem 0 0; font: 400 1.0625rem/1.2 'Spectral', 'Spectral Fallback', Georgia, serif; }
   .go-see a { text-decoration: none; border-bottom: 1px solid rgba(233,196,138,.5); padding-bottom: 3px; }
   .depth { list-style: none; margin: 2rem 0 0; padding: 0; border-left: 1px solid var(--rule); }
   .depth a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .1rem 1rem; padding: .55rem 0 .55rem calc(1.1rem + var(--i) * .9rem); text-decoration: none; position: relative; }
