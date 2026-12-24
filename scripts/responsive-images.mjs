@@ -2,16 +2,16 @@
 // For every photograph an HTML page shows with <img>, it writes WebP copies 480 and 960 pixels wide next to the
 // original in dist/, and gives the <img> a srcset (the copies, then the original) so a phone fetches a small one.
 // The original JPEG or PNG stays as the src, for any browser that cannot use WebP. Nothing is added to the repository.
-// A page that knows how big a picture is drawn says so with its own `sizes`, which is kept. `data-full` also offers a
-// WebP copy at the original width in place of the original, for the big pictures on the home page.
+// Where the original is the best choice, a WebP copy at its own width stands in for it if that is at least 15% smaller.
+// A page that knows how big a picture is drawn says so with its own `sizes`, which is kept.
 import { readdirSync, statSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
 const dist = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
-const STEPS = [480, 960, 1280]; // 1280 is only made from originals wider than 1320
-const MIN = 520; // pictures narrower than this are left as they are
+const STEPS = [320, 480, 640, 960, 1280]; // 1280 is only made from originals wider than 1320; 320 and 640 are what a phone needs for thumbnails and half-width pictures
+const MIN = 520; // pictures narrower than this get no smaller copies, only the WebP one
 function* pages(dir) {
   for (const name of readdirSync(dir)) {
     const p = join(dir, name);
@@ -27,10 +27,10 @@ async function variants(src) {
   const file = join(dist, src);
   if (existsSync(file)) {
     const img = sharp(file), meta = await img.metadata();
-    if (meta.width >= MIN) {
+    if (meta.width) {
       const base = src.replace(/\.(jpe?g|png|webp)$/i, '');
       const widths = [];
-      const steps = STEPS.filter((s) => s < meta.width - 40);
+      const steps = meta.width >= MIN ? STEPS.filter((s) => s < meta.width - 40) : [];
       await Promise.all(steps.map((w) => sharp(file).resize({ width: w }).webp({ quality: 78, effort: 2 }).toFile(join(dist, `${base}-${w}w.webp`))));
       for (const w of steps) widths.push([`${base}-${w}w.webp`, w]);
       // the original itself is the largest choice, so a wide screen gets exactly what it got before
@@ -47,8 +47,10 @@ const fulls = new Map();
 async function full(src) {
   if (!fulls.has(src)) {
     const file = join(dist, src), url = `${src.replace(/\.(jpe?g|png|webp)$/i, '')}-full.webp`;
-    await sharp(file).webp({ quality: 82 }).toFile(join(dist, url));
-    fulls.set(src, statSync(join(dist, url)).size < statSync(file).size * 0.85 ? url : src);
+    const copy = await sharp(file).webp({ quality: 82 }).toBuffer();
+    const smaller = copy.length < statSync(file).size * 0.85; // written only if it is used
+    if (smaller) writeFileSync(join(dist, url), copy);
+    fulls.set(src, smaller ? url : src);
   }
   return fulls.get(src);
 }
@@ -67,7 +69,10 @@ for (const page of pages(dist)) {
     const attrW = Number(tag.match(/\bwidth="(\d+)"/)?.[1] ?? v.natural);
     // the width it is drawn at on a wide screen is at most its width attribute; on a phone, at most the screen
     const sizes = attrW < 480 ? `${attrW}px` : `(max-width: 760px) 100vw, ${Math.min(attrW, v.natural)}px`;
-    const widths = /\bdata-full\b/.test(tag) ? [...v.widths.slice(0, -1), [await full(src), v.natural]] : v.widths;
+    // the 320 copy is only for thumbnails: offered to anything bigger, a desktop screen takes it and looks softer
+    const drawn = /\ssizes="(\d+)px"/.exec(tag)?.[1] ?? /^(\d+)px$/.exec(sizes)?.[1];
+    const widths = [...v.widths.slice(0, -1).filter(([, w]) => w > 320 || (drawn && Number(drawn) <= 106)), [await full(src), v.natural]];
+    if (widths.length === 1 && widths[0][0] === src) continue;
     const set = widths.map(([u, w]) => `${u} ${w}w`).join(', ');
     const own = /\ssizes="/.test(tag);
     next = next.split(tag).join(tag.replace(/<img\b/, `<img srcset="${set}"${own ? '' : ` sizes="${sizes}"`}`));

@@ -2,7 +2,8 @@
 // Unlike check-budget.mjs, which warns, this FAILS the build, so the weight cannot creep back.
 // It cannot open a browser, so it adds up the files: for home and Deep sky, every picture a phone 390 px wide at
 // three pixels to one would choose by the end of the page; for the Earth page, the globe pictures a computer
-// fetches before the visitor scrolls. Limits are about a tenth above what they weighed when they were set.
+// fetches before the visitor scrolls. Limits are a little above what they weighed when they were set; home and Deep
+// sky are held so that the whole page, with its type and scripts, stays under 2 MB on a phone.
 import { readFileSync, statSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -59,8 +60,8 @@ function explore() {
 
 const checks = [
   ['3D view, what a phone fetches to open it', explore(), 2230],
-  ['Home, pictures on a phone', pictures('index.html'), 2350],
-  ['Deep sky, pictures on a phone', pictures('deep-sky.html'), 3350],
+  ['Home, pictures on a phone', pictures('index.html'), 1700],
+  ['Deep sky, pictures on a phone', pictures('deep-sky.html'), 1750],
   ['Earth, globe pictures before scrolling on a computer', ['4k_earth_day', '2k_earth_clouds', '4k_earth_night', '4k_earth_water'].reduce((s, f) => s + size(`/textures/${f}.webp`), 0), 1600],
 ];
 let over = 0;
