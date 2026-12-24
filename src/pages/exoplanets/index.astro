@@ -18,7 +18,7 @@ const groups: { id: string; title: string; text: string; worlds: string[] }[] = 
 const photo = (id: string) => by(id).picture.kind === 'photograph';
 // the same kind and words as on the planet's own page
 const kind = (id: string) => by(id).picture.caption.match(/data-k="(\w+)"/)![1];
-const said = (id: string) => ({ model: 'Our drawing', photograph: 'A photograph.', composite: 'Photographs put together.' } as Record<string, string>)[kind(id)];
+const said = (id: string) => ({ model: 'Artist’s impression.', photograph: 'A photograph.', composite: 'Photographs put together.' } as Record<string, string>)[kind(id)];
 const src = (id: string) => by(id).picture.src;
 const alt = (id: string) => by(id).picture.alt;
 const credit = (id: string) => (photo(id) ? by(id).picture.caption.replace(/^[\s\S]*Credit:\s*/, '').replace(/\.$/, '') : '');

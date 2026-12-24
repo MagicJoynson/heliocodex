@@ -19,7 +19,7 @@ export const BATCH_3: Exoplanet[] = [
     summary: 'GJ 436 b is a planet about the size of Neptune, 33 light years away, that trails a vast cloud of hydrogen boiled off by its star.',
     lead: 'A Neptune-sized planet with a tail, like a comet.',
     checked: { what: 'The hydrogen cloud, size, mass, year and orbit', on: ON }, catalogue: from('Distance and temperature'),
-    picture: drawing('gj-436-b', 'A drawn globe in muted blue.'),
+    picture: drawing('gj-436-b', 'A drawn blue-green globe with soft bands and small streaks of white cloud.'),
     beside: { what: 'Earth', lo: 4.1, hi: 4.1 },
     cells: [
       distance('33'),
@@ -56,11 +56,11 @@ export const BATCH_3: Exoplanet[] = [
     summary: 'HD 80606 b is a giant planet on a very stretched orbit that swings close to its star and far out again every 111 days.',
     lead: 'A giant that dives at its star and swings away again, every 111 days.',
     go: 'sys:hd-80606.b',
-    checked: { what: 'Orbit, temperature swing and star size', on: ON }, catalogue: from('Distance, size and mass'),
-    picture: drawing('hd-80606-b', 'A drawn banded globe in brown and blue.'),
+    checked: { what: 'Distance, orbit, temperature swing and star size', on: ON }, catalogue: from('Size and mass'),
+    picture: drawing('hd-80606-b', 'A drawn globe banded in brown and pale pink, with a few orange spots.'),
     beside: { what: 'Jupiter', lo: 1.03, hi: 1.03 },
     cells: [
-      distance('190'),
+      distance('215', 'From the measured distance of its star, 66 parsecs.'),
       cell('size', 'About 1', 'Jupiters across', 'About as wide as Jupiter.'),
       cell('mass', 'About 4', 'Jupiters', 'Four times Jupiter’s mass.'),
       cell('orbit', '111', 'days', 'Most of it spent far from the star.', 'Its year'),
@@ -86,7 +86,8 @@ export const BATCH_3: Exoplanet[] = [
       { label: 'Naef and others (2001): the discovery', url: 'https://arxiv.org/abs/astro-ph/0106256' },
       { label: 'Hébrard and others (2010): the tilted path and the star’s size', url: 'https://arxiv.org/abs/1004.0790' },
       { label: 'Sikora and others (2025): Webb watches a close pass', url: 'https://arxiv.org/abs/2407.12456' },
-      eu('distance, size and mass'),
+      { label: 'Buelens and others (2026): the distance, from Gaia', url: 'https://arxiv.org/abs/2611.40212' },
+      eu('size and mass'),
     ],
   },
   {
@@ -95,7 +96,7 @@ export const BATCH_3: Exoplanet[] = [
     lead: 'A giant planet far bigger than the dead star it circles.',
     go: 'sys:wd-1856.b',
     checked: { what: 'Distance, orbit, temperature, mass limit and star size', on: ON }, catalogue: from('Size'),
-    picture: drawing('wd-1856-b', 'A drawn dark banded globe.'),
+    picture: drawing('wd-1856-b', 'A drawn globe with wavy bands of white and slate blue.'),
     beside: { what: 'Jupiter', lo: 0.93, hi: 0.93 },
     cells: [
       distance('81', 'From the measured distance of its star, 24.75 parsecs.'),
@@ -128,13 +129,13 @@ export const BATCH_3: Exoplanet[] = [
   },
   {
     id: 'gj-1214-b', name: 'GJ 1214 b', aliases: ['Gliese 1214 b'], star: 'GJ 1214', constellation: 'Ophiuchus',
-    summary: 'GJ 1214 b is a planet between the Earth and Neptune in size, 42 light years away, wrapped in a thick bright haze that hides what lies below.',
+    summary: 'GJ 1214 b is a planet between the Earth and Neptune in size, 48 light years away, wrapped in a thick bright haze that hides what lies below.',
     lead: 'A world wrapped in haze so thick that nothing below it can be seen.',
     checked: { what: 'Distance, haze, day and night temperatures', on: ON }, catalogue: from('Size, mass and year'),
-    picture: drawing('gj-1214-b', 'A drawn pale smooth globe.'),
+    picture: drawing('gj-1214-b', 'A drawn smooth tan globe with no clear markings.'),
     beside: { what: 'Earth', lo: 2.74, hi: 2.74 },
     cells: [
-      distance('42', 'From the measured distance of its star, about 13 parsecs.'),
+      distance('48', 'From the measured distance of its star, 14.6 parsecs.'),
       cell('size', '2.7', 'Earths across', 'Between the Earth and Neptune.'),
       cell('mass', 'About 8', 'Earths', 'Less than half Neptune’s.'),
       cell('orbit', '1.6', 'days', 'About 2.1 million km from its star.', 'Its year'),
@@ -157,9 +158,10 @@ export const BATCH_3: Exoplanet[] = [
     ],
     lessons: ['the-kinds-of-planet-out-there', 'air-and-the-greenhouse'],
     sources: [
-      { label: 'Charbonneau and others (2009): the discovery, distance and star', url: 'https://arxiv.org/abs/0912.3229' },
+      { label: 'Charbonneau and others (2009): the discovery and star', url: 'https://arxiv.org/abs/0912.3229' },
       { label: 'Kreidberg and others (2014): cloud or haze', url: 'https://arxiv.org/abs/1401.0022' },
       { label: 'Kempton and others (2023): Webb’s heat map', url: 'https://arxiv.org/abs/2305.06240' },
+      { label: 'Cloutier and others (2021): the distance, from Gaia', url: 'https://arxiv.org/abs/2107.14732' },
       eu('size, mass and year'),
     ],
   },
@@ -168,7 +170,7 @@ export const BATCH_3: Exoplanet[] = [
     summary: 'Kepler-186 f was the first planet about the size of the Earth found in the zone round another star where water could be liquid.',
     lead: 'The first Earth-sized world found where water could stay liquid.',
     checked: { what: 'Year, starlight and the mass range', on: ON }, catalogue: from('Distance and size'),
-    picture: drawing('kepler-186-f', 'A drawn globe of land and dark patches in orange light.'),
+    picture: drawing('kepler-186-f', 'A drawn pale stony globe with dark brown patches and craters.'),
     beside: { what: 'Earth', lo: 1.17, hi: 1.17 },
     cells: [
       distance('560'),
@@ -203,7 +205,7 @@ export const BATCH_3: Exoplanet[] = [
     summary: 'WASP-39 b is a puffed-up giant planet where the Webb telescope made the first clear detection of carbon dioxide beyond the Solar System.',
     lead: 'Where carbon dioxide was first clearly found on a world round another star.',
     checked: { what: 'Size, mass, year, temperature and gases', on: ON }, catalogue: from('Distance'),
-    picture: drawing('wasp-39-b', 'A drawn pale banded globe.'),
+    picture: drawing('wasp-39-b', 'A drawn globe with slanting bands of dusty red and pink.'),
     beside: { what: 'Jupiter', lo: 1.27, hi: 1.27 },
     cells: [
       distance('750'),
@@ -239,7 +241,7 @@ export const BATCH_3: Exoplanet[] = [
     summary: 'WASP-121 b is a scorched giant planet so close to its star that magnesium and iron gas are escaping from it into space.',
     lead: 'So close to its star that metal is streaming off into space.',
     checked: { what: 'Size, mass, year, temperatures, escaping metals and orbit', on: ON }, catalogue: from('Distance'),
-    picture: drawing('wasp-121-b', 'A drawn globe in dark red and orange.'),
+    picture: drawing('wasp-121-b', 'A drawn globe banded in orange and dark red, with a bright stripe round the middle.'),
     beside: { what: 'Jupiter', lo: 1.87, hi: 1.87 },
     cells: [
       distance('880'),
@@ -277,7 +279,7 @@ export const BATCH_3: Exoplanet[] = [
     summary: 'K2-141 b is a rocky planet that circles its star in under seven hours, hot enough for its day side to be molten.',
     lead: 'A rocky world where a year lasts less than seven hours.',
     checked: { what: 'Size, mass, year, temperature and star size', on: ON }, catalogue: from('Distance'),
-    picture: drawing('k2-141-b', 'A drawn dark globe with glowing cracks.'),
+    picture: drawing('k2-141-b', 'A drawn globe of glowing orange lava with grey islands of crust.'),
     beside: { what: 'Earth', lo: 1.51, hi: 1.51 },
     cells: [
       distance('200'),
@@ -312,7 +314,7 @@ export const BATCH_3: Exoplanet[] = [
     summary: 'Kepler-1520 b appears to be a small planet crumbling into a tail of dust as it circles its star in under 16 hours.',
     lead: 'A small world that seems to be crumbling into dust.',
     checked: { what: 'Year, size limit, the changing dips and distance from its star', on: ON }, catalogue: from('Distance'),
-    picture: drawing('kepler-1520-b', 'A drawn small grey rocky globe.'),
+    picture: drawing('kepler-1520-b', 'A small drawn globe of glowing rock with a faint tail of dust streaming off to the right.'),
     cells: [
       distance('2,100'),
       cell('size', 'Under 0.72', 'Earths across', 'Too small for its own shadow to be picked out.'),
@@ -346,7 +348,7 @@ export const BATCH_3: Exoplanet[] = [
     summary: 'OGLE-2005-BLG-390L b is a frozen planet of a few Earth masses, about 21,000 light years away, found when its star bent the light of a more distant one.',
     lead: 'A frozen world found by the way its star’s gravity bent light.',
     checked: { what: 'Mass, orbit, distance and temperature', on: ON },
-    picture: drawing('ogle-2005-blg-390l-b', 'A drawn icy pale globe.'),
+    picture: drawing('ogle-2005-blg-390l-b', 'A drawn pale tan globe crossed by long reddish cracks.'),
     cells: [
       distance('21,500', 'From the paper’s estimate, 6.6 thousand parsecs, give or take about a sixth.'),
       cell('mass', 'About 5.5', 'Earths', 'It could be about half or double that.'),
@@ -379,7 +381,7 @@ export const BATCH_3: Exoplanet[] = [
     summary: 'WASP-107 b is nearly as wide as Jupiter but has only about a tenth of its mass, making it one of the puffiest planets known.',
     lead: 'Almost as wide as Jupiter, with a tenth of its mass.',
     checked: { what: 'Size, mass, temperature, gases and helium', on: ON }, catalogue: from('Distance and year'),
-    picture: drawing('wasp-107-b', 'A drawn soft pale globe.'),
+    picture: drawing('wasp-107-b', 'A drawn soft globe in pale pink and cream.'),
     beside: { what: 'Jupiter', lo: 0.94, hi: 0.94 },
     cells: [
       distance('210'),

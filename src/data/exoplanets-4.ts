@@ -16,13 +16,13 @@ const drawing = (id: string, alt: string) => ({
 export const BATCH_4: Exoplanet[] = [
   {
     id: 'lhs-1140-b', name: 'LHS 1140 b', star: 'LHS 1140', constellation: 'Cetus',
-    summary: 'LHS 1140 b is a planet larger than the Earth, 41 light years away, that may be rich in water or wrapped in a thin envelope of hydrogen.',
+    summary: 'LHS 1140 b is a planet larger than the Earth, 49 light years away, that may be rich in water or wrapped in a thin envelope of hydrogen.',
     lead: 'A nearby temperate world that may hold a great deal of water.',
-    checked: { what: 'Size, mass and what it may be made of', on: ON }, catalogue: from('Distance, year and temperature'),
-    picture: drawing('lhs-1140-b', 'A drawn pale blue globe.'),
+    checked: { what: 'Distance, size, mass and what it may be made of', on: ON }, catalogue: from('Year and temperature'),
+    picture: drawing('lhs-1140-b', 'A drawn pale tan globe with one round patch of dark sea.'),
     beside: { what: 'Earth', lo: 1.73, hi: 1.73 },
     cells: [
-      distance('41'),
+      distance('49', 'From the measured distance of its star, 14.96 parsecs.'),
       cell('size', '1.73', 'Earths across', 'Known to within two per cent.'),
       cell('mass', '5.6', 'Earths', 'Known to within a few per cent.'),
       cell('orbit', '24.7', 'days', 'Round a small red star.', 'Its year'),
@@ -44,8 +44,8 @@ export const BATCH_4: Exoplanet[] = [
     ],
     lessons: ['the-habitable-zone', 'red-dwarfs'],
     sources: [
-      { label: 'Cadieux and others (2024): size, mass and what it may be', url: 'https://arxiv.org/abs/2310.15490' },
-      eu('distance, year and temperature'),
+      { label: 'Cadieux and others (2024): distance, size, mass and what it may be', url: 'https://arxiv.org/abs/2310.15490' },
+      eu('year and temperature'),
     ],
   },
   {
@@ -53,7 +53,7 @@ export const BATCH_4: Exoplanet[] = [
     summary: 'TOI-700 d is a planet about the size of the Earth, 100 light years away, in the zone round its star where water could be liquid.',
     lead: 'An Earth-sized world in the mild zone, found by the TESS telescope.',
     checked: { what: 'Size, year and starlight', on: ON }, catalogue: from('Distance and mass'),
-    picture: drawing('toi-700-d', 'A drawn globe of dark seas and pale cloud in reddish light.'),
+    picture: drawing('toi-700-d', 'A drawn globe of dark purple seas and orange land.'),
     beside: { what: 'Earth', lo: 1.14, hi: 1.14 },
     cells: [
       distance('100'),
@@ -67,7 +67,7 @@ export const BATCH_4: Exoplanet[] = [
       { title: 'Why it stands out', paras: [
         'It was the first planet of the Earth’s size in a habitable zone to be found by NASA’s TESS telescope, in 2020.',
         'The Spitzer telescope saw it cross its star again, which removed any remaining doubt that it is real.',
-        'Two more planets circle closer in.',
+        'Three more planets circle closer in.',
       ] },
       { title: 'If you stood there', paras: [
         'A red sun would look larger than ours does from the Earth.',
@@ -81,6 +81,7 @@ export const BATCH_4: Exoplanet[] = [
     sources: [
       { label: 'Gilbert and others (2020): the discovery and starlight', url: 'https://arxiv.org/abs/2001.00952' },
       { label: 'Rodriguez and others (2020): size and year from Spitzer', url: 'https://arxiv.org/abs/2001.00954' },
+      { label: 'Gilbert and others (2023): the fourth planet', url: 'https://arxiv.org/abs/2301.03617' },
       eu('distance and mass'),
     ],
   },
@@ -89,7 +90,7 @@ export const BATCH_4: Exoplanet[] = [
     summary: 'Kepler-452 b is a planet wider than the Earth that circles a star much like the Sun once in about a year.',
     lead: 'A year much like ours, round a star much like the Sun.',
     checked: { what: 'Size, year, starlight and the star', on: ON }, catalogue: from('Distance'),
-    picture: drawing('kepler-452-b', 'A drawn globe with brown land, blue water and cloud.'),
+    picture: drawing('kepler-452-b', 'A drawn globe wrapped in pale blue-grey haze and cloud.'),
     beside: { what: 'Earth', lo: 1.63, hi: 1.63 },
     cells: [
       distance('1,800'),
@@ -124,7 +125,7 @@ export const BATCH_4: Exoplanet[] = [
     summary: 'Kepler-10 b was the first rocky planet found by the Kepler telescope, circling its star in 20 hours.',
     lead: 'Kepler’s first rocky planet, with a year of 20 hours.',
     checked: { what: 'Year and discovery', on: ON }, catalogue: from('Distance, size, mass and temperature'),
-    picture: drawing('kepler-10-b', 'A drawn dark globe with glowing patches.'),
+    picture: drawing('kepler-10-b', 'A drawn globe of bright yellow and orange lava with dark patches of crust.'),
     beside: { what: 'Earth', lo: 1.47, hi: 1.47 },
     cells: [
       distance('610'),
@@ -158,7 +159,7 @@ export const BATCH_4: Exoplanet[] = [
     summary: 'CoRoT-7 b was the first planet smaller than the giants to have its width measured, and it circles its star in under a day.',
     lead: 'The first small planet beyond the Sun to have its width measured.',
     checked: { what: 'Year and discovery', on: ON }, catalogue: from('Distance, size and mass'),
-    picture: drawing('corot-7-b', 'A drawn dark cracked globe.'),
+    picture: drawing('corot-7-b', 'A drawn globe with glowing lava on one side and dark, cracked rock on the other.'),
     beside: { what: 'Earth', lo: 1.52, hi: 1.52 },
     cells: [
       distance('490'),
@@ -191,7 +192,7 @@ export const BATCH_4: Exoplanet[] = [
     summary: 'GJ 367 b is a planet smaller than the Earth and unusually dense, 31 light years away, whose year lasts under eight hours.',
     lead: 'A small, heavy world that seems to be mostly iron.',
     checked: { what: 'Size, mass, year and density', on: ON }, catalogue: from('Distance and temperature'),
-    picture: drawing('gj-367-b', 'A drawn small grey metallic globe.'),
+    picture: drawing('gj-367-b', 'A drawn dark brown globe, cratered and slightly lopsided.'),
     beside: { what: 'Earth', lo: 0.72, hi: 0.72 },
     cells: [
       distance('31'),
@@ -225,7 +226,7 @@ export const BATCH_4: Exoplanet[] = [
     summary: 'LTT 9779 b is a very hot planet a little wider than Neptune with a very reflective day side.',
     lead: 'A scorched world with very bright clouds.',
     checked: { what: 'Year and reflectivity', on: ON }, catalogue: from('Distance, size, mass and temperature'),
-    picture: drawing('ltt-9779-b', 'A drawn bright pale globe with silvery cloud.'),
+    picture: drawing('ltt-9779-b', 'A drawn bright white globe with silvery bands of cloud.'),
     beside: { what: 'Earth', lo: 4.72, hi: 4.72 },
     cells: [
       distance('260'),
@@ -261,7 +262,7 @@ export const BATCH_4: Exoplanet[] = [
     summary: 'TOI-849 b may be the bare core of a giant planet, as heavy as 39 Earths and circling its star in under a day.',
     lead: 'Perhaps the exposed core of a giant planet.',
     checked: { what: 'Mass, density and the core explanation', on: ON }, catalogue: from('Distance, size, year and temperature'),
-    picture: drawing('toi-849-b', 'A drawn dark rough globe.'),
+    picture: drawing('toi-849-b', 'A drawn dark globe covered in glowing orange cracks.'),
     beside: { what: 'Earth', lo: 3.44, hi: 3.44 },
     cells: [
       distance('740'),
@@ -295,7 +296,7 @@ export const BATCH_4: Exoplanet[] = [
     summary: 'AU Mic b is a young planet circling a restless red star only 22 million years old, inside a disc of dust seen edge on.',
     lead: 'A newborn planet inside a disc of dust.',
     checked: { what: 'Distance, year, size, the mass limit, age and disc', on: ON }, catalogue: from('Temperature'),
-    picture: drawing('au-mic-b', 'A drawn soft blue globe.'),
+    picture: drawing('au-mic-b', 'A drawn dusty mauve globe with small streaks of white cloud.'),
     beside: { what: 'Earth', lo: 4.2, hi: 4.2 },
     cells: [
       distance('32'),
@@ -364,7 +365,7 @@ export const BATCH_4: Exoplanet[] = [
     summary: 'WASP-33 b is a very hot giant planet that circles a hot, fast-spinning star backwards.',
     lead: 'A blazing giant that goes round its star backwards.',
     checked: { what: 'Year, the backward orbit, the star and the mass limit', on: ON }, catalogue: from('Distance, size, mass and temperature'),
-    picture: drawing('wasp-33-b', 'A drawn glowing orange globe.'),
+    picture: drawing('wasp-33-b', 'A drawn pale yellow globe, deep orange along one side.'),
     beside: { what: 'Jupiter', lo: 1.6, hi: 1.6 },
     cells: [
       distance('380'),
