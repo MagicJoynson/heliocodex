@@ -278,7 +278,9 @@ import { PLANNED_LESSONS } from '../../data/plan';
     .hr .name { stroke-width: 6px !important; }
     .hr .tick text.wide-only { display: none; }
     .hr .axis { transform: translateY(22px); }
-    .hr svg { margin-bottom: 18px; }
+    /* room for it below the chart, outside the plot: the dots and the scale are both placed by the plot's own height */
+    .hr-scroll { padding-bottom: 18px; }
+    .hr .hr-scale { margin-bottom: 18px; }
   }
   .hr svg { position: relative; width: 100%; height: auto; display: block; overflow: visible; pointer-events: none; }
   .hr-plot { position: relative; touch-action: manipulation; }
