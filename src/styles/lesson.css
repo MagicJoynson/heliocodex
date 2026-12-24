@@ -286,3 +286,6 @@ body:has(.lesson) { background: #0b0b0c; }
   .opt input[type="radio"] { width: 24px; height: 24px; margin: 0; }
   .skip { min-height: 44px; padding: .6rem .4rem; }
 }
+
+/* The trail sits high over the opening picture, where the shade is thinnest, so on a phone it carries its own (HR-040). */
+@media (max-width: 760px) { .l-hero .crumbs ol { background: rgba(11, 11, 12, .72); box-shadow: 0 0 12px 10px rgba(11, 11, 12, .72); border-radius: 6px; } }

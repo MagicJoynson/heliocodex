@@ -52,11 +52,15 @@ The photographs on the planet pages are from NASA missions and photographers. Ea
 
 **People in pictures.** Where people appear in an image, such as the launch photograph, the rights in their likeness aren't covered by the NASA guidelines. Don't use those images commercially without checking.
 
+**Pictures others have processed.** The picture of Jupiter from Juno was processed by Kevin M. Gill from NASA’s data and is shared under a Creative Commons Attribution licence (CC BY). The picture of a water bear under an electron microscope, in the lesson on what life needs, is by Schokraie and others (2012) under [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/), lightened, turned round and cut down. Each has its full credit beside it.
+
 **Videos.** A few lessons carry a video made by NASA, mostly by its Goddard Space Flight Center and Scientific Visualization Studio, and hosted on NASA's own YouTube channels. Like NASA's photographs, NASA video is generally not subject to copyright in the United States, and its media guidelines apply: NASA is credited beside each video, and nothing here suggests that NASA endorses Heliocodex. The still picture shown before you press play is a frame from the same video. A video plays from YouTube only when you press its Play button; see [cookies and storage](/cookies) for what that does.
 
 ## 3. Maps and textures
 
 The maps wrapped round each world in the 3D view, and the Earth, Moon and Sun maps in some of the lessons’ “Try it” drawings, are from [Solar System Scope](https://www.solarsystemscope.com/textures/), under the [Creative Commons Attribution 4.0 International licence](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0). Solar System Scope builds them from NASA mission imagery. We changed them: we resized them, converted them to smaller formats and, for Mercury and the Earth's clouds, turned them to greyscale. We changed the colour of the Neptune map, and of Venus in the 3D view, to what the eye would see. Under the licence you may share and adapt them, including commercially, if you credit Solar System Scope, link to the licence and say what has been changed. If you take them from us, please do the same, and better still get them from the source.
+
+The faint glow of the Milky Way behind the stars in the 3D view is made from Solar System Scope’s star map, under the same licence: we smoothed it and changed its brightness.
 
 The maps of the moons Io, Europa, Ganymede, Callisto and Titan are global mosaics made by the [USGS Astrogeology Science Center](https://astrogeology.usgs.gov/) from NASA pictures: Galileo and Voyager for the Jovian moons, and Cassini for Titan (the 2015 Map of Titan, PIA 19658, from the Cassini imaging team). They are works of the United States government and carry no use restrictions, except that Titan's asks for its authors to be cited: the Cassini imaging team (NASA/JPL-Caltech/Space Science Institute). We shrank them to about 1,000 pixels across (Io's, the [Galileo SSI global colour merge mosaic at 1 km a pixel](https://astrogeology.usgs.gov/search/map/io_galileo_ssi_voyager_color_merged_global_mosaic_1km), to about 2,000), filled the gaps near the poles with the average colour of the others, and shifted Io's so that longitude 0 sits at its edge. They are loaded only when someone flies to that moon. The Moon uses the Solar System Scope map above.
 
@@ -79,10 +83,12 @@ The Earth-by-night map is built from NASA's Black Marble, and the Earth-by-day m
 
 ## 4. Star, galaxy and sky data
 
+We read the licences of Solar System Scope, exoplanet.eu, the Sloan survey, d3-celestial, Hipparcos, Gaia and NASA’s media guidelines at their sources on 24 December 2026.
+
 | What | Where from | Licence or terms |
 | --- | --- | --- |
 | About 109,000 stars in the 3D view, the star pages, the sky map and the birthday-star finder | [HYG star database, version 4.4](https://codeberg.org/astronexus/hyg), by David Nash, put together from the Hipparcos, Yale and Gliese catalogues. Most of its distances come from the [Hipparcos Catalogue](https://www.cosmos.esa.int/web/hipparcos/catalogues) of the European Space Agency, in the 2007 reduction by van Leeuwen | HYG: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Our files made from it are shared under the same licence (see section 5). ESA distributes the Hipparcos Catalogue under [CC BY-NC 3.0 IGO](https://creativecommons.org/licenses/by-nc/3.0/igo/), and asks for the credit "Credit: ESA" (see below). |
-| The 9,000 or so bright stars behind each planet scene | The Yale Bright Star Catalogue, 5th revised edition (Hoffleit and Warren), through NASA HEASARC | A published scientific catalogue, used as the source describes |
+| The 8,700 or so bright stars behind each planet scene | [HYG star database, version 4.4](https://codeberg.org/astronexus/hyg) (David Nash), stars of magnitude 6.5 or brighter | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Our file made from it is shared under the same licence. |
 | Twenty-six well-known galaxies near us, each value cited individually | [McConnachie 2012](https://doi.org/10.1088/0004-6256/144/1/4), Astronomical Journal 144, 4 | Published scientific data, cited as the paper asks |
 | Distances to the Pleiades and the Orion Nebula | Melis et al. 2014, *Science* 345, 1029 (Pleiades, 136.2 parsecs); Kounkel et al. 2017, GOBELINS survey, arXiv 1609.04041 (Orion Nebula Cluster, 388 parsecs) | Two individual cited values, one per place, credited to the authors. No table or text is copied. |
 | About 42,000 galaxies in the cosmic web | The [Sloan Digital Sky Survey](https://www.sdss.org/), Data Release 18 (one galaxy in fifteen of the clean galaxy spectra) | Public domain. SDSS states that "All SDSS data released in our public data releases are considered in the public domain" ([image and data use policy](https://www.sdss.org/collaboration/image-use-policy/)). Credited to the Sloan Digital Sky Survey. |
@@ -108,7 +114,6 @@ The Earth-by-night map is built from NASA's Black Marble, and the Earth-by-day m
 
 - The ATNF Pulsar Catalogue: Manchester, R. N., Hobbs, G. B., Teoh, A. and Hobbs, M., Astronomical Journal, 129, 1993–2006 (2005), [astro-ph/0412641](https://arxiv.org/abs/astro-ph/0412641), and the catalogue at https://www.atnf.csiro.au/research/pulsar/psrcat/.
 - The NASA Exoplanet Archive: "This research has made use of the NASA Exoplanet Archive, which is operated by the California Institute of Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration Program."
-- The Yale Bright Star Catalogue, through HEASARC: "This research has made use of data and/or software provided by the High Energy Astrophysics Science Archive Research Center (HEASARC), which is a service of the Astrophysics Science Division at NASA/GSFC."
 - The cosmic web galaxies: the Sloan Digital Sky Survey, Data Release 18, https://www.sdss.org. The map of them on the cosmic web lesson page is drawn from the same data and is credited the same way.
 - The Local Group galaxies: McConnachie 2012, Astronomical Journal 144, 4.
 - Hipparcos, behind the HYG distances: Credit: ESA. ESA, 1997, The Hipparcos and Tycho Catalogues, ESA SP-1200; and van Leeuwen, F., 2007, Validation of the new Hipparcos reduction, Astronomy and Astrophysics 474, 653.
@@ -128,7 +133,7 @@ The licence covers the data. It doesn't cover the rest of the site, which stays 
 
 ## 6. Fonts
 
-The site reads in Spectral, Inter and IBM Plex Mono, and each world page adds one display typeface of its own. They are free under the [SIL Open Font Licence 1.1](https://openfontlicense.org/) and are served from this site, not from Google or anyone else, through the [Fontsource](https://fontsource.org/) packages: Spectral, IBM Plex, Fraunces, Archivo, Bodoni Moda, Libre Caslon, Young Serif, Bevan, Italiana, Instrument Serif, Big Shoulders and Inter. Each font's designers and its copyright notice are on the Fontsource page for it.
+The site reads in Spectral, Fraunces and IBM Plex Mono, and each world page adds one display typeface of its own. They are free under the [SIL Open Font Licence 1.1](https://openfontlicense.org/) and are served from this site, not from Google or anyone else, through the [Fontsource](https://fontsource.org/) packages: Spectral, IBM Plex, Fraunces, Archivo, Bodoni Moda, Libre Caslon, Young Serif, Bevan, Italiana, Instrument Serif and Big Shoulders. Each font's designers and its copyright notice are on the Fontsource page for it.
 
 ## 7. Software
 
@@ -164,6 +169,7 @@ We look at every message promptly, normally within 5 working days. Where somethi
 
 We update this page when we add a new source, picture or tool, and change the date at the top.
 
+- **24 December 2026, evening.** The bright stars behind the planet scenes are now drawn from the HYG database in place of the Yale Bright Star Catalogue, which states no open licence. Added the Milky Way glow and two processed pictures, took out a typeface the site does not use, and noted when the licences were last read.
 - **24 December 2026, later.** Added the pages about planets round other stars: their figures from exoplanet.eu, and the picture of HR 8799 from the International Gemini Observatory.
 - **24 December 2026.** Added the Extrasolar Planets Encyclopaedia (exoplanet.eu) as the source of the stars with known planets marked in the 3D view.
 - **23 December 2026, later.** The chart of planets round other stars in the lesson on the kinds of planet out there is now drawn from exoplanet.eu (CC BY 4.0) in place of the NASA Exoplanet Archive's table.

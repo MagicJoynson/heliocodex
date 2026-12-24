@@ -3,7 +3,7 @@
 // Everything shown is measured data from src/data/bodies; the chapters to come are headings only.
 import Reading from '../../layouts/Reading.astro';
 import { outlineWorlds, kindName, CHAPTERS, nameOf, why, AU_KM, PLANET_PAGES } from '../../lib/worlds';
-import { dataNote } from '../../lib/data-note';
+import { dataNote, checkNote } from '../../lib/data-note';
 import { body } from '../../data/bodies/index';
 import { fmt } from '../../lib/format';
 import type { Body } from '../../lib/v2/atlas/types';
@@ -96,6 +96,8 @@ const ly = fy + ery + 16;
 let lastX = -Infinity;
 const ringLabels = [...rings].sort((m, n) => n.r - m.r).filter((g) => g.r > ery + 18 && ly < H - 4).map((g) => ({ ...g, x: fx - Math.sqrt(g.r * g.r - (ly - fy) ** 2) }))
   .filter((g) => { const w = g.name.length * 7.4 + 10; if (g.x - w / 2 < 2 || g.x - w / 2 < lastX) return false; lastX = g.x + w / 2; return true; });
+// the names sit wholly below the path, so a drawing that has them is a little taller
+const VH = H + (ringLabels.length ? 28 : 0);
 const crossed = rings.filter((g) => g.crosses).map((g) => g.name);
 const uncrossed = rings.filter((g) => !g.crosses).map((g) => g.name);
 const and = (l: string[]) => l.map((n) => (n === 'Earth' ? 'the Earth' : n)).join(', ').replace(/, ([^,]*)$/, ' and $1');
@@ -113,7 +115,7 @@ const meR = Math.max(1.2, rMe * sk), meCx = parEdge + 50 + meR;
 const moonR = cmp ? cmp * sk : 0, moonCx = meCx + meR + 50 + moonR;
 // the record leads with the whole world; a close view moves into the first chapter
 const go = goFor(b);
-const dataLine = dataNote(b.id);
+const dataLine = [dataNote(b.id), checkNote(b.id)].filter(Boolean).join(' ');
 const crafts = craftTo(`/worlds/${b.id}`);
 const siblings = b.parent ? outlineWorlds.filter((w) => w.parent === b.parent && w.id !== b.id).sort((m, n) => (o.aKm - (m.orbit as { aKm: number }).aKm) ** 2 - (o.aKm - (n.orbit as { aKm: number }).aKm) ** 2).slice(0, 5) : [];
 const related = lessonsAbout(await allLessons(), b.id, b.name.replace(/^The /, ''), 2, await allFacts());
@@ -158,17 +160,17 @@ const moonR2 = MOON_KM * sk2;
       <div class="wo-draw-in">
       <div class:list={['draw-pair', { one: !isMoon && !sized }]}>
       <figure class="wo-orbit" data-e={o.e} data-days={periodDays} data-cx={ecx} data-cy={fy} data-rx={erx} data-ry={ery}>
-        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`The path of ${b.name} round ${round ? 'the Sun' : nameOf(b.parent)}, drawn to scale`}>
-          <defs><clipPath id="frame"><rect x="0" y="0" width={W} height={H} /></clipPath></defs>
+        <svg viewBox={`0 0 ${W} ${VH}`} role="img" aria-label={`The path of ${b.name} round ${round ? 'the Sun' : nameOf(b.parent)}, drawn to scale`}>
+          <defs><clipPath id="frame"><rect x="0" y="0" width={W} height={VH} /></clipPath></defs>
           <g clip-path="url(#frame)">
             {rings.map((g) => <circle cx={fx} cy={fy} r={g.r} class:list={['ring', { crossed: g.crosses }]} />)}
             {!round && pDraw > 0 && <circle cx={fx} cy={fy} r={Math.max(3, pDraw)} class="centre" />}
           </g>
-          {ringLabels.map((g) => <text x={g.x} y={ly + 4} class="ring-t">{g.name}</text>)}
           <ellipse cx={ecx} cy={fy} rx={erx} ry={ery} class="path" />
+          {ringLabels.map((g) => <text x={g.x} y={fy + ery + 8} dy="1em" class="ring-t">{g.name}</text>)}
           {round && <circle cx={fx} cy={fy} r="6" class="centre sun" />}
           {round && <text x={fx} y={fy + 30} class="foc-t" text-anchor="middle">Sun</text>}
-          {!round && <text x={fx} y={fy + Math.max(3, pDraw) + 26} class="foc-t" text-anchor="middle">{nameOf(b.parent).replace(/^the /, 'The ')}</text>}
+          {!round && <text x={fx} y={fy + Math.max(3, pDraw) + 8} dy="1em" class="foc-t" text-anchor="middle">{nameOf(b.parent).replace(/^the /, 'The ')}</text>}
           <circle cx={ecx + erx} cy={fy} r="5" class="me" />
         </svg>
         <figcaption><b data-k="diagram">A diagram.</b> The path of {midName} round {round ? 'the Sun' : nameOf(b.parent)}, seen from above and drawn to scale. The white dot is {midName} itself, moving round once every 24 seconds; it starts at the nearest point, and if you have asked your device for less motion it stays there.{round && rings.length > 0 && (crossed.length > 0 ? <> It crosses the {crossed.length === 1 ? 'path' : 'paths'} of {and(crossed)}, drawn as dashed rings{uncrossed.length > 0 && <>; the plain {uncrossed.length === 1 ? 'ring is' : 'rings are'} {and(uncrossed)}</>}.</> : <> The faint rings are the paths of {and(rings.map((g) => g.name))}.</>)} Orbit from {b.sources[0]?.label}.<span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
@@ -327,6 +329,8 @@ const moonR2 = MOON_KM * sk2;
   .wo-orbit .ring.crossed { stroke: rgba(142,174,255,.38); stroke-dasharray: 2 5; }
   .wo-orbit { --u: .5; }
   .wo-orbit .ring-t { font: 400 max(12px, calc(13px / var(--u))) var(--r-mono); fill: rgba(142,174,255,.8); text-anchor: middle; paint-order: stroke; stroke: #0b0b0c; stroke-width: 4px; }
+  /* a dark edge round every word, so a path crossing it never runs through the letters (HR-040) */
+  .wo-orbit :is(.foc-t, .me-t, .ring-t) { paint-order: stroke; stroke: #0b0b0c; stroke-width: .35em; stroke-linejoin: round; }
   .wo-orbit .foc-t, .wo-orbit .me-t { font: 400 max(20px, calc(13px / var(--u))) var(--r-mono); fill: var(--ink-soft); }
   .wo-orbit .centre { fill: #c4bdaf; } .wo-orbit .centre.sun { fill: #f6d38e; filter: drop-shadow(0 0 6px rgba(246,211,142,.8)); }
   .wo-orbit .path { fill: none; stroke: var(--accent); stroke-width: 1.5; }

@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 
 /**
- * The real night sky: 9,096 stars from the Yale Bright Star Catalogue (NASA HEASARC copy of
- * BSC5P), placed by their true positions, sized by brightness and coloured by their B-V index.
+ * The real night sky: the 8,700 or so stars of magnitude 6.5 or brighter in the HYG database (see
+ * scripts/build-stars.py), placed by their true positions, sized by brightness and coloured by their B-V index.
  * A heavily blurred Milky Way map sits behind them for the diffuse glow only.
  */
 function bvToRgb(bv: number): [number, number, number] {

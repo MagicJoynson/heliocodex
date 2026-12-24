@@ -279,3 +279,6 @@ details.stretch[open] .when-open { display: inline; }
 @media screen and (min-width: 761px) {
   .plate .inset-mark text, .plate .numeral, .plate .sunward text, .deep .when, .deep .rings text, .deep .stamp { font-size: 18px; }
 }
+
+/* the date note sits inside the drawing, where a path can cross it (HR-040) */
+.plate .when { paint-order: stroke; stroke: var(--bg, #0b0b0c); stroke-width: 5px; stroke-linejoin: round; }
