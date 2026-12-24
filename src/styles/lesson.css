@@ -21,7 +21,7 @@ body:has(.lesson) { background: #0b0b0c; }
 .l-hero h1 { font: 300 clamp(3rem, 9.5vw, 8rem)/.94 var(--r-serif); letter-spacing: -.03em; margin: 0 0 1.6rem; text-wrap: balance; }
 .l-hero .lead { font: 300 clamp(1.15rem, 1rem + .6vw, 1.5rem)/1.5 var(--r-serif); color: var(--ink-soft); margin: 0; max-width: 38rem; }
 .l-hero .byline { margin: .8rem 0 2rem; }
-.l-begin { display: inline-block; font: 400 .9375rem/1 var(--r-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); text-decoration: none; padding: .2rem 0 .7rem; border-bottom: 1px solid var(--accent); }
+.l-begin { display: inline-block; font: 400 1.0625rem/1.2 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink); text-decoration: none; padding: .2rem 0 .7rem; border-bottom: 1px solid var(--accent); }
 .l-begin:hover { color: var(--accent); }
 .l-hero > .cap { position: absolute; z-index: 1; right: var(--edge); bottom: 1.1rem; max-width: 22rem; text-align: right; font-size: .9375rem; }
 
@@ -91,6 +91,50 @@ body:has(.lesson) { background: #0b0b0c; }
   .is-live .story-steps li[data-on] .prose { border-left-color: var(--accent); }
 }
 @media (prefers-reduced-motion: reduce) { .is-live .story-steps li, .is-live .story-steps li .prose { transition: none; } }
+
+/* ---- on a wide screen the lesson is kept short (HR-009: no first look longer than nine screens). The text keeps its
+   size; what shrinks is the air between steps, the held picture (so a short run is not padded to a whole screen) and
+   the gaps round what follows. The opening stops a little short of the window, so the next thing shows under it. */
+@media (min-width: 861px) {
+  .l-hero { height: calc(100svh - var(--header-h) - 7rem); }
+  .run { --gap: 1.75rem; }
+  .story > .hang { padding: 1.6rem 0 1.4rem; }
+  .run-pic { min-height: min(100svh - var(--header-h), 36rem); }
+  /* the picture has all the room to the right of the words, out to the edge of the window, and is as tall as the words
+     beside it allow (--steps-h, set by the page), up to the whole window: it never makes the lesson longer */
+  .run-pic { grid-template-columns: minmax(0, min(38rem, 46%)) minmax(0, 1fr); column-gap: clamp(24px, 3vw, 64px); margin-right: min(0px, calc(var(--gutter) - (100vw - 100%) / 2)); }
+  .story-stage { --stage-h: clamp(min(100svh - var(--header-h), 36rem), var(--steps-h, 36rem), 100svh - var(--header-h)); height: var(--stage-h); top: calc(var(--header-h) + (100svh - var(--header-h) - var(--stage-h)) / 2); }
+  .story-stage figcaption { width: min(100%, 40rem); justify-self: center; }
+  .story-steps .prose figure.photo img { width: min(100%, var(--file, 100%), max(34rem, calc(clamp(300px, 40vw - 276px, 520px) * var(--shape, 1.5)))); max-width: none; height: auto; }
+  .lesson .l-rest { padding-top: 2.5rem; }
+  .l-next { margin-bottom: 1.5rem; }
+  .deeper { padding-bottom: 2rem; }
+  .deeper h2 { font-size: 1.85rem; margin: 0 0 .4rem; }
+  .works { padding: 1.8rem 0 2rem; }
+}
+
+/* where a stretch of words has no picture beside it, a photograph in those words stands in the empty room to their right */
+@media (min-width: 1600px) {
+  .run-text .story-steps:has(figure.photo) { max-width: none; }
+  .run-text .story-steps .prose:has(> figure.photo:not(:only-child)) { max-width: none; display: grid; grid-template-columns: minmax(0, 38rem) minmax(0, 1fr); column-gap: clamp(32px, 4vw, 72px); align-items: start; align-content: start; }
+  .run-text .story-steps .prose:has(> figure.photo:not(:only-child)) > * { grid-column: 1; }
+  .run-text .story-steps .prose:has(> figure.photo:not(:only-child)) > figure.photo { grid-column: 2; grid-row: 1 / span 12; margin: 0; }
+  .run-text .story-steps .prose:has(> figure.photo:not(:only-child)) > figure.photo ~ figure.photo { grid-row: auto; margin-top: 1.5rem; }
+}
+
+/* on the widest screens a photograph or chart stands beside its words, as large as its own file and the window allow */
+@media (min-width: 1800px) {
+  .story-steps .prose figure.photo img { width: min(100%, var(--file, 100%), max(34rem, calc(72svh * var(--shape, 1.5)))); }
+  .story-steps .prose figure.photo figcaption { max-width: 44rem; }
+}
+/* wider still, there is room for the words, the photograph and the moving picture side by side */
+@media (min-width: 2200px) {
+  .run-pic:has(.prose > figure.photo:not(:only-child)) { grid-template-columns: minmax(0, 66%) minmax(0, 1fr); }
+  .run-pic .story-steps .prose:has(> figure.photo:not(:only-child)) { max-width: none; display: grid; grid-template-columns: minmax(0, 30rem) minmax(0, 1fr); column-gap: clamp(32px, 2.5vw, 56px); align-items: start; align-content: start; }
+  .run-pic .story-steps .prose:has(> figure.photo:not(:only-child)) > * { grid-column: 1; }
+  .run-pic .story-steps .prose:has(> figure.photo:not(:only-child)) > figure.photo { grid-column: 2; grid-row: 1 / span 12; margin: 0; }
+  .run-pic .story-steps .prose:has(> figure.photo:not(:only-child)) > figure.photo ~ figure.photo { grid-row: auto; margin-top: 1.5rem; }
+}
 
 /* ---- what follows the story */
 .l-next { margin: 0 0 clamp(32px, 5vw, 56px); }
@@ -173,7 +217,7 @@ body:has(.lesson) { background: #0b0b0c; }
 @media (min-width: 1700px) and (max-width: 1879px) {
   .level .level-text.with-toc .prose > figure:not(.in-text) { float: none; width: auto; max-width: var(--measure); }
 }
-.depths-nav { display: flex; flex-wrap: wrap; gap: .4rem 1.8rem; margin: 0 0 clamp(28px, 4vw, 48px); padding: 0; list-style: none; font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; }
+.depths-nav { display: flex; flex-wrap: wrap; gap: .4rem 1.8rem; margin: 0 0 clamp(28px, 4vw, 48px); padding: 0; list-style: none; font: 400 1.0625rem/1.4 'Spectral', 'Spectral Fallback', Georgia, serif; }
 .depths-nav a, .depths-nav span { display: block; padding: .45rem 0; border-bottom: 1px solid var(--rule); text-decoration: none; color: var(--ink-soft); }
 .depths-nav a:hover { color: var(--accent); border-color: var(--accent); }
 .depths-nav [aria-current] { color: var(--ink); border-color: var(--accent); }
@@ -190,7 +234,7 @@ body:has(.lesson) { background: #0b0b0c; }
 .works-controls { margin-top: 1.1rem; display: grid; gap: .9rem; }
 .works-controls input[type='range'] { width: 100%; accent-color: #e9c48a; height: 28px; margin: 0; }
 .works-presets { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; }
-.works-presets button { font: 400 .9375rem/1 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); background: none; border: 0; border-bottom: 1px solid var(--rule); padding: .7rem 0 .55rem; cursor: pointer; }
+.works-presets button { font: 400 1.0625rem/1.2 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink-soft); background: none; border: 0; border-bottom: 1px solid var(--rule); padding: .7rem 0 .55rem; cursor: pointer; }
 .works-presets button:hover, .works-presets button[aria-pressed='true'] { color: var(--accent); border-color: var(--accent); }
 @media (max-width: 760px) { .works { grid-template-columns: minmax(0, 1fr); } }
 
@@ -223,11 +267,11 @@ body:has(.lesson) { background: #0b0b0c; }
 .opt-l { font: 400 1.15rem/1.3 var(--r-serif); }
 .opt-d { font: 400 .9375rem/1.3 var(--r-mono); color: var(--ink-faint); text-align: right; }
 .predict-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.6rem; margin: 1.6rem 0 0; }
-.lesson .btn, .lesson a.btn { display: inline-flex; align-items: center; min-height: 44px; font: 400 .9375rem/1 var(--r-mono); letter-spacing: .12em; text-transform: uppercase; color: #160f05; background: var(--accent); border: 0; border-radius: 999px; padding: .95rem 1.6rem; text-decoration: none; cursor: pointer; }
+.lesson .btn, .lesson a.btn { display: inline-flex; align-items: center; min-height: 44px; font: 400 1.0625rem/1.2 'Spectral', 'Spectral Fallback', Georgia, serif; color: #160f05; background: var(--accent); border: 0; border-radius: 999px; padding: .95rem 1.6rem; text-decoration: none; cursor: pointer; }
 .lesson .btn:hover:not(:disabled) { background: #f3d4a2; }
 .lesson .btn:disabled { opacity: .7; cursor: not-allowed; }
 .lesson .btn:focus-visible, .lesson .skip:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.skip { font: 400 .9375rem/1.2 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); padding: .6rem 0; }
+.skip { font: 400 1.0625rem/1.2 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink-soft); padding: .6rem 0; }
 .predict-hint { font: italic 300 .95rem/1.4 var(--r-serif); color: var(--ink-faint); margin: .8rem 0 0; }
 .predict-q-plain { font: 300 clamp(1.4rem, 1.1rem + 1.2vw, 2rem)/1.35 var(--r-serif); margin: 0 0 1.2rem; }
 .predict-plain { font: 300 1.25rem/1.5 var(--r-serif); margin: 0; }
@@ -259,7 +303,7 @@ body:has(.lesson) { background: #0b0b0c; }
 .evidence .beat h3 { font: 400 1.2rem/1.35 var(--r-serif); margin: 0 0 .4rem; color: var(--ink); }
 .evidence .beat p { margin: 0; }
 .working { margin: 2rem 0 0; border-top: 1px solid var(--rule); padding-top: 1rem; }
-.working summary { font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); cursor: pointer; padding: .4rem 0; }
+.working summary { font: 400 1.0625rem/1.4 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink-soft); cursor: pointer; padding: .4rem 0; }
 .working summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .working ul { margin: .8rem 0 0; padding-left: 1.2rem; }
 .working li { margin: 0 0 .6rem; }
@@ -267,7 +311,7 @@ body:has(.lesson) { background: #0b0b0c; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .calc-body { display: grid; gap: 1.1rem; min-width: 0; }
 .calc-fields { display: flex; flex-wrap: wrap; gap: .8rem 1.8rem; }
-.calc-fields label { font: 400 .9375rem/1.2 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); display: flex; align-items: center; gap: .6rem; }
+.calc-fields label { font: 400 1.0625rem/1.2 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink-soft); display: flex; align-items: center; gap: .6rem; }
 .calc-fields input { font: 400 1rem/1.2 var(--r-mono); color: var(--ink); background: transparent; border: 1px solid var(--ink-faint); border-radius: 3px; padding: .55rem .6rem; width: 9.5rem; min-height: 44px; }
 .calc-fields input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .calc-out { margin: 0; display: grid; gap: 0; max-width: 40rem; }

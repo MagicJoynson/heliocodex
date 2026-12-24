@@ -87,7 +87,9 @@ export function photoScene(o: PhotoOptions): Scene {
       const [z0, z1] = o.zoom ?? [1, 1.1], z = mix(z0, z1, ease(t / 12));
       const ratio = img.naturalWidth / img.naturalHeight;
       const wide = o.hero && w > 760, roomX = wide ? w * 0.34 : 0, roomW = w - roomX;
-      const fit = o.cover || o.hero ? Math.max(roomW / ratio, h) : Math.min(roomW / ratio, h * 0.98);
+      // a photograph shown whole is never drawn larger than its file
+      const scale = ctx.getTransform().a / Math.min(devicePixelRatio || 1, 2);
+      const fit = o.cover || o.hero ? Math.max(roomW / ratio, h) : Math.min(roomW / ratio, h * 0.98, img.naturalHeight / scale / Math.max(z0, z1));
       const ph = fit * z, pw = ph * ratio, [fx, fy] = o.focus ?? [0.5, 0.5];
       let x = roomX + roomW / 2 - pw * fx, y = h * (o.hero ? 0.5 : 0.49) - ph * fy;
       // a picture that fills its room never shows a bare strip along one side
@@ -112,11 +114,11 @@ export function photoScene(o: PhotoOptions): Scene {
           const ax = x + pw * q.at[0], ay = y + ph * q.at[1], by = clamp(y + ph * q.to[1], 30, h - 12);
           let bx = clamp(x + pw * q.to[0], 12, w - 12);
           const right = (q.align ?? (bx > ax ? 'left' : 'right')) === 'left';
-          ctx.font = `400 ${w < 520 ? 13 : 11}px "IBM Plex Mono", monospace`; const tw = ctx.measureText(q.text.toUpperCase()).width + 12;
+          ctx.font = `400 13px "IBM Plex Mono", monospace`; const tw = ctx.measureText(q.text.toUpperCase()).width + 12;
           bx = right ? Math.min(bx, w - tw) : Math.max(bx, tw);
           ctx.strokeStyle = 'rgba(236,231,220,.6)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
           ctx.shadowColor = 'rgba(0,0,0,.9)'; ctx.shadowBlur = 6;
-          label(ctx, q.text, bx + (right ? 6 : -6), by, { colour: INK, align: right ? 'left' : 'right', size: w < 520 ? 13 : 11, plate: true });
+          label(ctx, q.text, bx + (right ? 6 : -6), by, { colour: INK, align: right ? 'left' : 'right', size: 13, plate: true });
           ctx.shadowBlur = 0;
         }
         ctx.globalAlpha = 1;
