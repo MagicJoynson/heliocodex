@@ -43,7 +43,7 @@ const longest = {
   lens: ['Well to one side: one copy sits near where the galaxy really is, and a very faint one hides close to the middle. Altogether 1.2 times as much light reaches you as with nothing in the way.', 'A little off: you see two copies, a brighter one on the same side as the galaxy behind, and a fainter one opposite. Altogether 2.7 times as much light reaches you as with nothing in the way.'],
   tides: 'At 1.30 times today’s distance the Moon’s stretching of the Earth is 46% of what it is now, less than the Sun’s. The Sun would now raise the bigger tide.',
   model: 'With the Sun as a ball as tall as a front door, the Earth is a bead 18\u00a0mm wide, 215\u00a0m away, and Neptune is 6.46\u00a0km off. The nearest star is 57,700\u00a0km away, further than any two places on Earth are apart.',
-  ship: 'Your clock runs 707 times slower. Nothing here goes faster than light.',
+  ship: 'Seen from home, your clock runs 707 times slower. Nothing here goes faster than light.',
   rings: ['Inside the Roche limit. Saturn’s stretching beats the moon’s own gravity, and its pieces spread into a ring.',
     'Start again with a whole moon. Saturn is stretching it into an egg, nearly at the limit.'],
   expand: 'From here it looks just the same. There is no centre. Every galaxy is still leaving, and B has still moved twice as much as A.',
@@ -342,8 +342,8 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
           <g data-home><text class="ti-cal ti-start" x="4" y="137"></text><text class="ti-start" x="4" y="155"></text></g>
           <g data-aboard><text class="ti-cal ti-end" x="356" y="137"></text><text class="ti-end" x="356" y="155"></text></g>
         </svg>
-        <p class="ti-ages" data-twins></p>
-        <p class="ti-ages" data-shrunk></p>
+        <div class="ti-saybox"><p aria-hidden="true">You and your twin are both 30 at launch. When you arrive, you are 68. Your twin has been dead for thousands of years.</p><p data-twins></p></div>
+        <div class="ti-saybox"><p aria-hidden="true">Aboard, the way there measures about 3,500 light years, not 2.5 million.</p><p data-shrunk></p></div>
       </div>
     )}
     {kind === 'rings' && (

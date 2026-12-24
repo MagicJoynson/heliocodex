@@ -1323,6 +1323,5 @@ html[data-motion="reduce"] [data-try][data-try] .ti-blast, html[data-motion="red
 [data-try][data-try] .ti-fin { fill: #e9a552; }
 [data-try][data-try] .ti-port { fill: #33415c; }
 [data-try][data-try] .ti-jet { fill: #9db9ff; }
-[data-try][data-try] .ti-ages { margin: .8rem 0 .2rem; font: 300 1.1875rem/1.5 var(--r-serif); min-height: 3em; }
 @container (max-width: 370px) { [data-try][data-try] .ti-ship text { font-size: 16.5px; } [data-try][data-try] .ti-ship text.ti-cal { font-size: 17px; } }
 @container (min-width: 480px) { [data-try][data-try] .ti-ship text { font-size: 10px; } [data-try][data-try] .ti-ship text.ti-cal { font-size: 15px; } }

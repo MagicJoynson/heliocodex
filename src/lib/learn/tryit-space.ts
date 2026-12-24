@@ -386,8 +386,9 @@ export function ship({ host, slider, value, presets, press, told }: Parts): Cont
     : n < 1e6 ? `about ${Number(n.toPrecision(2)).toLocaleString('en-GB')}` : `about ${Number((n / 1e6).toPrecision(2))} million`);
   // the number on one line and its unit under it, so that both ends fit on a phone
   const calendar = ([n, unit]: SVGTextElement[], whole: number, done: number) => {
-    n.textContent = whole < 2 ? String(Math.round(whole * done * 12)) : about(whole * done);
-    unit.textContent = whole < 2 ? 'months' : 'years';
+    const v = whole * done;
+    n.textContent = whole < 2 ? String(Math.round(v * 12)) : whole < 10 ? v.toFixed(1) : v < 100 ? String(Math.round(v)) : about(v);
+    unit.textContent = `${whole < 2 ? 'month' : 'year'}${n.textContent === '1' ? '' : 's'}`;
   };
   const FLIGHT = 6, REST = 3;
   const put = (done: number) => {
@@ -414,7 +415,7 @@ export function ship({ host, slider, value, presets, press, told }: Parts): Cont
       : trip.home < 70 ? `${both} your twin is ${age(trip.home)} and you are ${age(trip.aboard)}.`
       : `${both} you are ${age(trip.aboard)}. Your twin ${trip.home < 1000 ? 'has not lived to see it' : 'has been dead for thousands of years'}.`;
     const times = trip.slow < 1.1 ? trip.slow.toFixed(3) : trip.slow < 10 ? trip.slow.toFixed(1).replace(/\.0$/, '') : Math.round(trip.slow).toLocaleString('en-GB');
-    told(`Your clock runs ${times} times slower. Nothing here goes faster than light.`);
+    told(`Seen from home, your clock runs ${times} times slower. Nothing here goes faster than light.`);
     // "Surprise me" is one place and one speed together
     press((b) => Math.abs(Number(b.dataset.v) - Number(slider.value)) < 0.005 && (!b.dataset.surprise || goal === goals[1]));
     for (const b of goals) b.setAttribute('aria-pressed', String(b === goal));
