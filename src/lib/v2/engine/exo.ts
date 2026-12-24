@@ -31,14 +31,14 @@ export function createExo(o: {
     mat.positionNode = rel.div(d).mul(o.far);
     // near ones larger and brighter than far ones, so that there is depth, and thousands together keep their shape
     const close = float(15).div(d).clamp(0, 1).pow(0.6);
-    const size = float(3.2).add(close.mul(6.3));
+    const size = float(3.6).add(close.mul(6));
     mat.sizeNode = size;
     const at = sub(uv(), 0.5).mul(2), q = abs(at);
     const arms = max(float(1).sub(q.x).mul(step(q.y, float(0.14))), float(1).sub(q.y).mul(step(q.x, float(0.14))));
     // a small one would break into dashes, so below six pixels it is a soft round point
     const soft = exp(dot(at, at).mul(-3.2)).mul(max(float(0), float(1).sub(dot(at, at))));
     const shape = mix(soft, arms, varying(step(float(6), size) as never) as unknown as ReturnType<typeof float>);
-    mat.colorNode = vec4(vec3(1, 0.68, 0.26).mul(shape).mul(varying(close.mul(0.72).add(0.14) as never) as unknown as ReturnType<typeof float>).mul(glow), 1);
+    mat.colorNode = vec4(vec3(1, 0.68, 0.26).mul(shape).mul(varying(close.mul(0.68).add(0.22) as never) as unknown as ReturnType<typeof float>).mul(glow), 1);
     sprite = new THREE.Sprite(mat as unknown as THREE.SpriteMaterial);
     sprite.count = data!.length;
     sprite.frustumCulled = false;
