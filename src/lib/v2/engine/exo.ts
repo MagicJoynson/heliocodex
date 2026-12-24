@@ -35,9 +35,9 @@ export function createExo(o: {
     mat.sizeNode = size;
     const at = sub(uv(), 0.5).mul(2), q = abs(at);
     const arms = max(float(1).sub(q.x).mul(step(q.y, float(0.14))), float(1).sub(q.y).mul(step(q.x, float(0.14))));
-    // a small one would break into dashes, so below six pixels it is a soft round point
+    // a small one would break into dashes, so below seven and a half pixels it is a soft round point
     const soft = exp(dot(at, at).mul(-3.2)).mul(max(float(0), float(1).sub(dot(at, at))));
-    const shape = mix(soft, arms, varying(step(float(6), size) as never) as unknown as ReturnType<typeof float>);
+    const shape = mix(soft, arms, varying(step(float(7.5), size) as never) as unknown as ReturnType<typeof float>);
     mat.colorNode = vec4(vec3(1, 0.68, 0.26).mul(shape).mul(varying(close.mul(0.68).add(0.22) as never) as unknown as ReturnType<typeof float>).mul(glow), 1);
     sprite = new THREE.Sprite(mat as unknown as THREE.SpriteMaterial);
     sprite.count = data!.length;
