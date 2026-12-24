@@ -2,7 +2,7 @@
 title: "Privacy policy"
 description: "What personal data Heliocodex handles, why, who sees it, how long it is kept and what your rights are. In short, almost none."
 lead: "Heliocodex is built so that it does not need to know who you are. This page says exactly what does reach us, what stays on your own device, and what you can do about either."
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 <div class="short-version">
@@ -98,7 +98,9 @@ When you choose a place yourself, the page remembers it in your browser's local 
 
 If you type your age into the birthday-star finder on the stars page, it is used by the page to pick a star and is thrown away. It isn't sent anywhere and it isn't kept.
 
-Because we never receive this information, it isn't personal data that we hold, and this policy mostly describes it so that you can see exactly what happens.
+There is one exception. A link copied from the sky map before 24 December 2026 has the place after a ? in its address. Opening such a link sends that address, place included, to our host, Cloudflare, which may record it in its server logs. Links copied since then put the place after a #, which your browser does not send to the host.
+
+Apart from that case, we never receive this information, so it isn't personal data that we hold, and this policy mostly describes it so that you can see exactly what happens.
 
 ### When you email or write to us
 
@@ -287,6 +289,7 @@ You also have the right to complain to the Information Commission, which regulat
 
 We review this policy at least once a year and whenever we change how the site handles personal data. If we make a change, we'll update this page before the change takes effect and change the date at the top. If a change significantly affects how we use data we already hold about you, and we have your contact details, we'll tell you directly. Earlier versions are available on request.
 
+- **24 December 2026.** Said that an older sky map link sends the place in it to our host when it is opened, and that new links do not.
 - **23 December 2026.** Added the "Reduce motion" switch, which keeps one word in your browser.
 - **23 December 2026.** Said that your list of read lessons is also used to ask you questions from them on later lessons in a route.
 - **11 November 2026.** Added visit counting with Cloudflare Web Analytics.
