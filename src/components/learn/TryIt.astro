@@ -264,13 +264,14 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
         <svg viewBox="0 0 360 200" aria-hidden="true">
           <defs>
             <radialGradient id="ti-hot"><stop offset="0" stop-color="#dbe6ff" stop-opacity=".9" /><stop offset=".55" stop-color="#9db9ff" stop-opacity=".35" /><stop offset="1" stop-color="#7f9fff" stop-opacity="0" /></radialGradient>
+            <radialGradient id="ti-mist"><stop offset="0" stop-color="#ffb347" stop-opacity=".16" /><stop offset=".6" stop-color="#ff9a4d" stop-opacity=".12" /><stop offset="1" stop-color="#ff7a3d" stop-opacity="0" /></radialGradient>
             <radialGradient id="ti-shell"><stop offset=".45" stop-color="#ff9a4d" stop-opacity="0" /><stop offset=".72" stop-color="#ffb347" stop-opacity=".55" /><stop offset=".86" stop-color="#ffd9a0" stop-opacity=".8" /><stop offset="1" stop-color="#ff7a3d" stop-opacity="0" /></radialGradient>
           </defs>
           <circle class="ti-earth" cx="88" cy="96" r={EARTH_KM * PER_KM / 2} />
           <image data-earth x={88 - EARTH_KM * PER_KM / 2} y={96 - EARTH_KM * PER_KM / 2} width={EARTH_KM * PER_KM} height={EARTH_KM * PER_KM} />
           <circle cx="262" cy="96" r={dwarfKm(0.6) * PER_KM * 0.85} fill="url(#ti-hot)" data-glow />
           <circle class="ti-ember-glow" cx="262" cy="96" r={dwarfKm(0.6) * PER_KM / 2} data-dwarf />
-          <g data-gone class="ti-gone" style="display:none"><circle class="ti-blast" cx="262" cy="96" r="84" fill="url(#ti-shell)" /><circle class="ti-flash" cx="262" cy="96" r="60" fill="url(#ti-hot)" /></g>
+          <g data-gone class="ti-gone" style="display:none"><circle class="ti-haze" cx="262" cy="96" r="84" fill="url(#ti-mist)" /><circle class="ti-blast" cx="262" cy="96" r="92" fill="url(#ti-shell)" /><circle class="ti-flash" cx="262" cy="96" r="60" fill="url(#ti-hot)" /></g>
           <text x="88" y="190">The Earth</text>
           <text x="262" y="190" data-tag>White dwarf</text>
         </svg>
@@ -838,13 +839,15 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
   @media (max-width: 26rem), (min-width: 1560px) and (max-width: 1640px) { .ti-hole .ti-ends span:last-child { min-height: 3.2em; } }
   .ti-dwarf svg { display: block; width: 100%; height: auto; background: #050509; }
   .ti-ember-glow { fill: #f4f7ff; }
-  .ti-flash { opacity: 0; }
+  .ti-flash, .ti-blast { opacity: 0; }
   @media (prefers-reduced-motion: no-preference) {
-    .ti-blast { transform-box: fill-box; transform-origin: center; animation: ti-blast 1.6s cubic-bezier(.2, .7, .3, 1); }
+    .ti-blast { transform-box: fill-box; transform-origin: center; animation: ti-blast 3.6s cubic-bezier(.2, .6, .4, 1); }
+    .ti-haze { animation: ti-haze 3.6s ease-in; }
     .ti-flash { transform-box: fill-box; transform-origin: center; animation: ti-flash .9s ease-out; }
   }
-  :global(html[data-motion='reduce']) .ti-blast, :global(html[data-motion='reduce']) .ti-flash { animation: none; }
-  @keyframes ti-blast { from { transform: scale(.12); } }
+  :global(html[data-motion='reduce']) .ti-blast, :global(html[data-motion='reduce']) .ti-flash, :global(html[data-motion='reduce']) .ti-haze { animation: none; }
+  @keyframes ti-blast { 0% { opacity: 1; transform: scale(.12); } 40% { opacity: .85; } 75% { opacity: .4; } 100% { opacity: 0; transform: scale(1.3); } }
+  @keyframes ti-haze { 0%, 30% { opacity: 0; } }
   @keyframes ti-flash { 0% { opacity: 1; transform: scale(.2); } 30% { opacity: 1; transform: scale(1.3); } 100% { opacity: 0; transform: scale(1.6); } }
   .ti-figures { display: grid; }
   .ti-figures > * { grid-area: 1 / 1; }

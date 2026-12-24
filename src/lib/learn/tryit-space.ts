@@ -242,7 +242,7 @@ export function dwarf({ host, slider, value, presets, press, told }: Parts): Con
     if (!over) width.textContent = `${Number(km.toPrecision(2)).toLocaleString('en-GB')} km`;
     const g = over ? 0 : Number(dwarfG(suns).toPrecision(2)), t = over ? 0 : Number(teaspoonTonnes(suns).toPrecision(2));
     if (!over) weight.textContent = g >= 1e6 ? `${g / 1e6} million × Earth’s` : `${g.toLocaleString('en-GB')} × Earth’s`;
-    const like = t < 1 ? 'a horse' : t < 3 ? 'a car' : t < 8 ? 'an elephant' : t < 45 ? 'a loaded lorry' : t < 200 ? 'a blue whale' : 'a loaded jumbo jet';
+    const like = t < 1 ? 'a horse' : t < 3 ? 'a car' : t < 8 ? 'an elephant' : t < 20 ? 'a double-decker bus' : t < 45 ? 'a loaded lorry' : t < 200 ? 'a blue whale' : 'a loaded jumbo jet';
     // two lines at every mass, so the block keeps its height
     if (!over) spoon.textContent = `${t.toLocaleString('en-GB')} tonnes\nlike ${like}`;
     figures.classList.toggle('ti-over', over);
