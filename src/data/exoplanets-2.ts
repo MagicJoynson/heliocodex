@@ -301,10 +301,10 @@ export const BATCH_2: Exoplanet[] = [
     id: 'psr-b1620-26-b', name: 'PSR B1620-26 b', aliases: ['PSR B1620-26 (AB)b', 'Methuselah'], star: 'PSR B1620-26', constellation: 'Scorpius',
     summary: 'PSR B1620-26 b is a giant planet circling a pulsar and a white dwarf together, inside an ancient cluster of stars.',
     lead: 'A planet perhaps nearly as old as the galaxy, circling two dead stars.',
-    checked: { what: 'The two dead stars, the orbit and the cluster’s age', on: ON }, catalogue: from('Distance, mass and year'),
+    checked: { what: 'Distance, the two dead stars, the orbit and the cluster’s age', on: ON }, catalogue: from('Mass and year'),
     picture: drawing('psr-b1620-26-b', 'A drawn pale blue banded globe.'),
     cells: [
-      distance('12,400'),
+      distance('6,000', 'The distance of the cluster M4, 1.85 kiloparsecs.'),
       cell('mass', 'About 2.5', 'Jupiters', 'From the timing of the pulsar.'),
       cell('orbit', 'About 100', 'years', 'About 23 times the Earth’s distance from the Sun.', 'Its year'),
       cell('size', 'Not measured', '', 'It is known only by its pull.'),
@@ -325,7 +325,8 @@ export const BATCH_2: Exoplanet[] = [
     sources: [
       { label: 'Sigurdsson and others (2003): the white dwarf and the orbit', url: 'https://arxiv.org/abs/astro-ph/0307339' },
       { label: 'Bedin and others (2009): the age of the cluster', url: 'https://arxiv.org/abs/0903.2839' },
-      eu('distance, mass and year'),
+      { label: 'Baumgardt and Vasiliev (2021): the distance of the cluster M4 (NGC 6121)', url: 'https://arxiv.org/abs/2105.09526' },
+      eu('mass and year'),
     ],
   },
   {
@@ -351,7 +352,7 @@ export const BATCH_2: Exoplanet[] = [
         'Two suns would rise and set together, an orange one and a smaller, much fainter red one, changing places over a few weeks.',
         'Below you there would be only deeper gas.',
       ] },
-      { title: 'What has been seen', paras: [ `${lost} Both stars dim in turn as it passes in front of each.` ] },
+      { title: 'What has been seen', paras: [ `${lost} It was found because both stars dimmed in turn as it passed in front of each. Its path slowly tilts, and its discoverers worked out that from 2018 to about 2042 it would miss both stars as seen from here.` ] },
     ],
     lessons: ['double-and-multiple-stars', 'how-planets-are-found'],
     sources: [
