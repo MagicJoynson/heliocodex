@@ -33,6 +33,8 @@ export interface DeepSky {
   /** the Atlas entry, where there is one */
   atlas?: string;
   lessons: string[];
+  /** The figures in the large print that were compared by reading the source cited for them, and the day. Set it only after reading it. */
+  checked?: { what: string; on: string };
   sources: { label: string; url: string }[];
   /** other names people look it up by */
   also: string;
@@ -41,6 +43,7 @@ export interface DeepSky {
 export const DEEP_SKY: DeepSky[] = [
   {
     id: 'andromeda-galaxy',
+    checked: { what: 'Distance and size', on: '24 December 2026' },
     name: 'The Andromeda Galaxy',
     kind: 'Spiral galaxy',
     summary: 'The Andromeda Galaxy (M31) is a spiral galaxy 2.5 million light years away in the constellation Andromeda, the nearest large galaxy to the Milky Way.',
@@ -90,6 +93,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'crab-nebula',
+    checked: { what: 'Distance and size', on: '24 December 2026' },
     name: 'The Crab Nebula',
     kind: 'Supernova remnant',
     summary: 'The Crab Nebula (M1) is the remains of a star that exploded in 1054, about 6,500 light years away in Taurus, with a pulsar at its centre that turns about 30 times a second.',
@@ -157,6 +161,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'orion-nebula',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'The Orion Nebula',
     kind: 'Star-forming nebula',
     summary: 'The Orion Nebula (M42) is a cloud of glowing gas about 1,300 light years away where stars are forming, visible to the unaided eye below Orion’s belt.',
@@ -219,6 +224,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'pillars-of-creation',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'The Pillars of Creation',
     kind: 'Columns of gas and dust in the Eagle Nebula',
     summary: 'The Pillars of Creation are columns of gas and dust in the Eagle Nebula, 6,500 light years away in Serpens, where new stars are forming.',
@@ -253,6 +259,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'large-magellanic-cloud',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'The Large Magellanic Cloud',
     kind: 'Irregular dwarf galaxy',
     summary: 'The Large Magellanic Cloud is a small irregular galaxy about 163,000 light years away that orbits the Milky Way, visible to the unaided eye from the Southern Hemisphere.',
@@ -298,6 +305,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'whirlpool-galaxy',
+    checked: { what: 'Brightness', on: '24 December 2026' },
     name: 'The Whirlpool Galaxy',
     kind: 'Spiral galaxy',
     summary: 'The Whirlpool Galaxy (M51) is a spiral galaxy about 25 million light years away in Canes Venatici, seen face on, with a smaller galaxy at the end of one arm.',
@@ -380,6 +388,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'ring-nebula',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'The Ring Nebula',
     kind: 'Planetary nebula',
     summary: 'The Ring Nebula (M57) is a shell of gas cast off by a dying Sun-like star, about 2,000 light years away in the constellation Lyra.',
@@ -414,6 +423,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'triangulum-galaxy',
+    checked: { what: 'Distance and size', on: '24 December 2026' },
     name: 'The Triangulum Galaxy',
     kind: 'Spiral galaxy',
     summary: 'The Triangulum Galaxy (M33) is a spiral galaxy about 3 million light years away in the constellation Triangulum, about half the size of the Milky Way.',
@@ -517,6 +527,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'small-magellanic-cloud',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'The Small Magellanic Cloud',
     kind: 'Irregular dwarf galaxy',
     summary: 'The Small Magellanic Cloud is a dwarf galaxy about 200,000 light years away in the constellation Tucana, the smaller twin of the Large Magellanic Cloud.',
@@ -549,6 +560,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'eagle-nebula',
+    checked: { what: 'Distance and size', on: '24 December 2026' },
     name: 'The Eagle Nebula',
     kind: 'Star-forming nebula and star cluster',
     summary: 'The Eagle Nebula (M16) is a star-forming cloud and young star cluster about 7,000 light years away in Serpens, home of the Pillars of Creation.',
@@ -621,6 +633,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'hercules-cluster',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'The Hercules Cluster',
     kind: 'Globular cluster',
     summary: 'The Hercules Cluster (M13) is a globular cluster of stars about 25,000 light years away in the constellation Hercules, found by Edmond Halley in 1714.',
@@ -716,6 +729,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'dumbbell-nebula',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'The Dumbbell Nebula',
     kind: 'Planetary nebula',
     summary: 'The Dumbbell Nebula (M27) is a planetary nebula more than 1,200 light years away in the constellation Vulpecula, spotted by Charles Messier in 1764.',
@@ -762,6 +776,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'lagoon-nebula',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'The Lagoon Nebula',
     kind: 'Emission nebula',
     summary: 'The Lagoon Nebula (M8) is a glowing cloud of gas about 5,200 light years away in the constellation Sagittarius, found by Giovanni Battista Hodierna in 1654.',
@@ -857,6 +872,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'trifid-nebula',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'The Trifid Nebula',
     kind: 'Star-forming nebula',
     summary: 'The Trifid Nebula (M20) is a star-forming nebula in the constellation Sagittarius, 5,000 light years away by NASA’s figure and 9,000 by ESA/Hubble’s, found by Charles Messier in 1764.',
@@ -4699,6 +4715,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-44',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 44',
     kind: 'Open cluster',
     summary: 'Messier 44, the Beehive Cluster or Praesepe, is among the closest open clusters, close to 600 light years away, and easy to see without a telescope.',
@@ -4952,6 +4969,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-87',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 87',
     kind: 'Elliptical galaxy',
     summary: 'Messier 87 is a giant elliptical galaxy in the constellation Virgo, about 54 million light years away, with a black hole at its centre that fires out a jet.',
@@ -5012,6 +5030,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'sagittarius-a-star',
+    checked: { what: 'Distance and size', on: '24 December 2026' },
     name: 'Sagittarius A*',
     kind: 'Supermassive black hole',
     summary: 'Sagittarius A* is the black hole at the centre of the Milky Way, about 27,000 light years away and about four million times the mass of the Sun, in the direction of the constellation Sagittarius.',
@@ -5020,7 +5039,7 @@ export const DEEP_SKY: DeepSky[] = [
     also: 'Sgr A* Sgr A star Sagittarius A star Milky Way black hole galactic centre supermassive black hole Event Horizon Telescope S2 GRAVITY',
     cells: [
       { key: 'distance', value: 'About 27,000', unit: 'light years',
-        note: 'GRAVITY’s fit to the orbit of the star S2 gives 8,277 parsecs, which is 26,990 light years. An ESO release from 2018 rounded it down to 26,000, and its 2022 release says 27,000.',
+        note: 'GRAVITY’s fit to the orbit of the star S2 gives 8,277 parsecs, which is just under 27,000 light years. An ESO release from 2018 rounded it down to 26,000, and its 2022 release says 27,000.',
         prov: { measure: 'Distance to Sagittarius A*', kind: 'Measured from the orbit of a star', also: 'ESO, eso1825 (2018): 26,000 light years. ESO, eso2208 (2022): 27,000 light years.', unc: '± 9 parsecs from the fit; the paper says the systematic error is about 30 parsecs', source: 'GRAVITY Collaboration 2022, Astronomy & Astrophysics 657, L12', url: 'https://arxiv.org/abs/2112.07478', updated: '2022', checked: '19 December 2026' } },
       { key: 'mass', value: 'About 4.3 million', unit: 'times the mass of the Sun',
         note: 'From the orbits of four stars. The Event Horizon Telescope’s own estimate, from the size of the ring, is 4.0 million, with a range from 3.4 to 5.1 million. NASA’s Chandra page says 4.5 million, an older figure.',

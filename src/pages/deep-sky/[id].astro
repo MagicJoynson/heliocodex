@@ -42,6 +42,7 @@ const showContents = d.chapters.length >= 3 || (d.pending ?? []).length > 0;
       )}
       <div>
         <Fragment set:html={sheet(cells)} />
+        {d.checked && <p class="ds-checked">{d.checked.what} matched the sources below on {d.checked.on}.</p>}
         {lessons.length > 1 && (
           <p class="rec-go" id="lessons">
             {lessons.map((l) => <a href={`/learn/${l.id}`}>Lesson: {l.data.title}</a>)}
@@ -108,3 +109,7 @@ const showContents = d.chapters.length >= 3 || (d.pending ?? []).length > 0;
     </section>
   </article>
 </Reading>
+
+<style>
+  .ds-checked { font: 300 .9375rem/1.5 var(--r-serif); color: var(--ink-faint); margin: .75rem 0 0; }
+</style>

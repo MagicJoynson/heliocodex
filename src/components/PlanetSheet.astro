@@ -33,6 +33,7 @@ const km = (body(world)?.meanRadiusKm ?? (world === 'sun' ? 695700 : 0)) * 2;
   .psheet :global(.rec-sheet .rc:last-child:nth-child(odd)) { grid-column: auto; }
   .psheet-src { font: 400 .9375rem/1.5 var(--r-serif); color: var(--ink-soft); margin: 1.1rem 0 0; }
   .psheet-src a { color: var(--accent); margin-left: .6rem; }
+  @media (max-width: 640px) { .psheet-src a { display: block; margin: .2rem 0 0; } }
 
   /* each world sets the sheet in its own face and arrangement; the cells and figures are the same for all */
   .psheet h2 { font-family: var(--display, var(--r-serif)); display: block; position: static; padding: 0; }
