@@ -306,3 +306,60 @@ export const oldestMass = (years: number): number => {
   for (let i = 0; i < 40; i++) { const mid = Math.sqrt(lo * hi); if (lifeYears(mid) > years) lo = mid; else hi = mid; }
   return lo;
 };
+
+/** The height of a star above the horizon, and its bearing from north through east, in degrees. */
+export function starStands(decDeg: number, hourAngleDeg: number, latDeg: number): { alt: number; az: number } {
+  const d = decDeg * RAD, h = hourAngleDeg * RAD, l = latDeg * RAD;
+  const up = Math.sin(l) * Math.sin(d) + Math.cos(l) * Math.cos(d) * Math.cos(h);
+  const az = Math.atan2(-Math.cos(d) * Math.sin(h), Math.cos(l) * Math.sin(d) - Math.sin(l) * Math.cos(d) * Math.cos(h));
+  return { alt: Math.asin(Math.max(-1, Math.min(1, up))) / RAD, az: (az / RAD + 360) % 360 };
+}
+/** Whether a star at this declination never sets, never rises, or does both, seen from this latitude. */
+export const starKind = (decDeg: number, latDeg: number): 'always' | 'never' | 'both' => {
+  const s = latDeg < 0 ? -1 : 1, d = s * decDeg, l = s * latDeg;
+  return d > 90 - l ? 'always' : d < l - 90 ? 'never' : 'both';
+};
+
+/**
+ * The Sun and the Earth seen turning with the Earth: the Sun at -MU and the Earth at 1 - MU, the distance between them
+ * one, and a year 2π. A probe's state is [x, y, vx, vy].
+ */
+export const MU = 3.003e-6;
+export const AU_KM = 149_597_871;
+function pull([x, y, vx, vy]: number[]): number[] {
+  const a = x + MU, b = x - 1 + MU, r = Math.hypot(a, y) ** 3, s = Math.hypot(b, y) ** 3;
+  return [vx, vy, 2 * vy + x - ((1 - MU) * a) / r - (MU * b) / s, -2 * vx + y - ((1 - MU) * y) / r - (MU * y) / s];
+}
+export function fly(state: number[], time: number, steps: number): number[] {
+  const h = time / steps;
+  const add = (a: number[], b: number[], k: number) => a.map((v, i) => v + k * b[i]);
+  for (let n = 0; n < steps; n++) {
+    const k1 = pull(state), k2 = pull(add(state, k1, h / 2)), k3 = pull(add(state, k2, h / 2)), k4 = pull(add(state, k3, h));
+    state = state.map((v, i) => v + (h / 6) * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]));
+  }
+  return state;
+}
+/** Where L1 or L2 lies along the line from the Sun through the Earth: found by halving. */
+export function linePoint(which: 1 | 2): number {
+  let lo = which === 1 ? 0.98 : 1 - MU + 0.002, hi = which === 1 ? 1 - MU - 0.002 : 1.02;
+  for (let i = 0; i < 60; i++) { const mid = (lo + hi) / 2; if (pull([mid, 0, 0, 0])[2] > 0) hi = mid; else lo = mid; }
+  return lo;
+}
+
+/** The orbits of Io, Europa and Ganymede, in days (JPL), and the angle each starts at, so that they keep Laplace's rule. */
+export const MOON_DAYS = [1.769, 3.551, 7.155] as const;
+export const MOON_STARTS = [0, 0, 90] as const;
+
+/**
+ * The energy of a rock arriving, in millions of tonnes of TNT, for rock of 3,000 kg to the cubic metre at 20 km a
+ * second. Real rocks and speeds differ, several times over.
+ */
+export const impactMt = (metres: number): number => (0.5 * 3000 * (Math.PI / 6) * metres ** 3 * 20_000 ** 2) / 4.184e15;
+/** How often one this size arrives, in years: the lesson's three figures with a smooth line between. */
+export function impactEveryYears(metres: number): number {
+  const k: [number, number][] = [[10, 10], [40, 1000], [10_000, 1e8]];
+  const i = metres <= k[1][0] ? 0 : 1, [a, b] = [k[i], k[i + 1]];
+  return a[1] * (metres / a[0]) ** (Math.log(b[1] / a[1]) / Math.log(b[0] / a[0]));
+}
+/** The crater, in km: 0 for a rock that bursts in the air. Between Barringer's 1.2 km and Chicxulub's 180 km. */
+export const craterKm = (metres: number): number => (metres < 30 ? 0 : 1.2 * (metres / 40) ** (Math.log(150) / Math.log(250)));

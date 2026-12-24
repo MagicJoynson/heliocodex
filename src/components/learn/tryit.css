@@ -1401,3 +1401,15 @@ html[data-motion="reduce"] [data-try][data-try] .ti-blast, html[data-motion="red
 [data-try][data-try] .ti-measured { fill: var(--accent); }
 [data-try][data-try] .works-presets.ti-halves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .3rem; }
 [data-try][data-try] .works-presets.ti-halves button { width: 100%; margin: 0; padding-inline: .2rem; letter-spacing: 0; line-height: 1.2; }
+[data-try][data-try] .ti-sky canvas { display: block; width: 100%; aspect-ratio: 1; max-height: 34rem; background: #050509; }
+[data-try][data-try] .ti-balance canvas { display: block; width: 100%; aspect-ratio: 1 / .78; max-height: 30rem; background: #05060b; }
+[data-try][data-try] .ti-moons canvas { display: block; width: 100%; aspect-ratio: 1 / .88; max-height: 32rem; background: #050509; }
+[data-try][data-try] .ti-impact canvas { display: block; width: 100%; aspect-ratio: 1 / .7; max-height: 28rem; }
+[data-try][data-try] .ti-thrice { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+[data-try][data-try] .ti-shaft { opacity: .22; }
+[data-try][data-try] .ti-on .ti-shaft { opacity: .8; }
+[data-try][data-try] .ti-on text { fill: var(--accent); }
+[data-try][data-try] .ti-spectrum svg g path { stroke-width: 3; }
+[data-try][data-try] .ti-ground { fill: #2a251f; }
+[data-try][data-try] .ti-impact > .ti-pulls-you b { font-size: 1.15rem; line-height: 1.35; white-space: normal; }
+[data-try][data-try] .ti-balance button[data-nudge][aria-pressed='false'] { background: none; border: 1px solid var(--accent); color: var(--accent); }

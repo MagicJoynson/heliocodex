@@ -12,7 +12,7 @@ const clamp01 = (n: number) => Math.max(0, Math.min(1, n));
 const hiss = (k: number) => { const v = Math.sin(k * 127.1 + 311.7) * 43758.5453; return (v - Math.floor(v)) * 2 - 1; };
 
 /** A "Hear it" button: nothing exists until it is pressed, and it says Stop while it sounds. */
-function hear(button: HTMLButtonElement, samples: (rate: number) => Float32Array, loop: boolean) {
+export function hear(button: HTMLButtonElement, samples: (rate: number) => Float32Array, loop: boolean) {
   let ctx: AudioContext | null = null, source: AudioBufferSourceNode | null = null, gain: GainNode | null = null;
   const FADE = 0.03; // seconds up and down, so that starting and stopping never click
   const label = button.textContent!;
