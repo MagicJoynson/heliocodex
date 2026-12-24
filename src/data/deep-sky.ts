@@ -687,6 +687,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-2',
+    checked: { what: 'Distance and size', on: '24 December 2026' },
     name: 'Messier 2',
     kind: 'Globular cluster',
     summary: 'Messier 2 is a globular cluster of stars in the constellation Aquarius, 37,000 light years away by NASA’s figure and 55,000 by ESA/Hubble’s, found by Jean-Dominique Maraldi in 1746.',
@@ -1364,6 +1365,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-94',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 94',
     kind: 'Spiral galaxy',
     summary: 'Messier 94 is a spiral galaxy in the constellation Canes Venatici, about 16 million light years away, found by Pierre Méchain in 1781.',
@@ -1411,6 +1413,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-100',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 100',
     kind: 'Spiral galaxy',
     summary: 'Messier 100 is a spiral galaxy in the constellation Coma Berenices, about 56 million light years away, found by Pierre Méchain in 1781.',
@@ -1506,6 +1509,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-12',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 12',
     kind: 'Globular cluster',
     summary: 'Messier 12 is a globular cluster of stars in the constellation Ophiuchus, about 23,000 light years away, found by Charles Messier in 1764.',
@@ -1553,6 +1557,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-30',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 30',
     kind: 'Globular cluster',
     summary: 'Messier 30 is a globular cluster of stars in the constellation Capricornus, about 27,500 light years away, found by Charles Messier in 1764.',
@@ -1601,6 +1606,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-62',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 62',
     kind: 'Globular cluster',
     summary: 'Messier 62 is a globular cluster of stars in the constellation Ophiuchus, about 22,200 light years away, found by Charles Messier in 1771.',
@@ -1695,6 +1701,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-74',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 74',
     kind: 'Spiral galaxy',
     summary: 'Messier 74 is a spiral galaxy in the constellation Pisces, about 32 million light years away, found in 1780 by Charles Messier’s observing assistant.',
@@ -1741,6 +1748,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-66',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 66',
     kind: 'Spiral galaxy',
     summary: 'Messier 66 is a spiral galaxy in the constellation Leo, about 35 million light years away, found in 1780 by Charles Messier.',
@@ -1834,6 +1842,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-9',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 9',
     kind: 'Globular cluster',
     summary: 'Messier 9 is a globular cluster of stars in the constellation Ophiuchus, 25,000 light years away, found by Charles Messier in 1764.',
@@ -1930,6 +1939,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-28',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 28',
     kind: 'Globular cluster',
     summary: 'Messier 28 is a globular cluster of stars in the constellation Sagittarius, 18,000 light years away, the first known to contain a millisecond pulsar.',
@@ -1977,6 +1987,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-43',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 43',
     kind: 'Star-forming nebula',
     summary: 'Messier 43 is a star-forming nebula in the constellation Orion, 1,600 light years away by NASA’s figure, next to the Orion Nebula.',
@@ -2025,6 +2036,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-49',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 49',
     kind: 'Elliptical galaxy',
     summary: 'Messier 49 is an elliptical galaxy in the constellation Virgo, 60 million light years away by NASA’s figure, found by Charles Messier in 1771.',
@@ -2074,6 +2086,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-53',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 53',
     kind: 'Globular cluster',
     summary: 'Messier 53 is a globular cluster of stars in the constellation Coma Berenices, about 59,700 light years away, found by Johann Elert Bode in 1775.',
@@ -2121,6 +2134,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-54',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 54',
     kind: 'Globular cluster',
     summary: 'Messier 54 is a globular cluster in the constellation Sagittarius, 90,000 light years away, the first globular cluster found outside the Milky Way.',
@@ -2168,6 +2182,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-56',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 56',
     kind: 'Globular cluster',
     summary: 'Messier 56 is a globular cluster of stars in the constellation Lyra, about 33,000 light years away, found by Charles Messier in 1779.',
@@ -2215,6 +2230,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-59',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 59',
     kind: 'Elliptical galaxy',
     summary: 'Messier 59 is an elliptical galaxy in the constellation Virgo, 60 million light years away by NASA’s figure, found by Johann Gottfried Koehler in 1779.',
@@ -2263,6 +2279,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-60',
+    checked: { what: 'Distance and size', on: '24 December 2026' },
     name: 'Messier 60',
     kind: 'Elliptical galaxy',
     summary: 'Messier 60 is an elliptical galaxy in the constellation Virgo, 54 million light years away by NASA’s figure, with a central black hole of about 4.5 billion Suns.',
@@ -2312,6 +2329,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-65',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 65',
     kind: 'Spiral galaxy',
     summary: 'Messier 65 is a spiral galaxy in the constellation Leo, 35 million light years away by NASA’s figure, and a member of the Leo Triplet.',
@@ -2360,6 +2378,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-68',
+    checked: { what: 'Distance and size', on: '24 December 2026' },
     name: 'Messier 68',
     kind: 'Globular cluster',
     summary: 'Messier 68 is a globular cluster of stars in the constellation Hydra, about 33,000 light years away, found by Charles Messier in 1780.',
@@ -2408,6 +2427,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-69',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 69',
     kind: 'Globular cluster',
     summary: 'Messier 69 is a globular cluster of stars in the constellation Sagittarius, about 29,700 light years away, one of the most metal-rich known.',
@@ -2455,6 +2475,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-70',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 70',
     kind: 'Globular cluster',
     summary: 'Messier 70 is a globular cluster of stars in the constellation Sagittarius, 30,000 light years away, found by Charles Messier in 1780.',
@@ -2503,6 +2524,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-71',
+    checked: { what: 'Distance and size', on: '24 December 2026' },
     name: 'Messier 71',
     kind: 'Globular cluster',
     summary: 'Messier 71 is a globular cluster of stars in the constellation Sagitta, 13,000 light years away, long mistaken for an open cluster.',
@@ -2551,6 +2573,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-72',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 72',
     kind: 'Globular cluster',
     summary: 'Messier 72 is a globular cluster of stars in the constellation Aquarius, about 50,000 light years away, found by Pierre Méchain in 1780.',
@@ -2598,6 +2621,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-75',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 75',
     kind: 'Globular cluster',
     summary: 'Messier 75 is a globular cluster of stars in the constellation Sagittarius, about 67,500 light years away, found by Pierre Méchain in 1780.',
@@ -2645,6 +2669,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-84',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 84',
     kind: 'Elliptical galaxy',
     summary: 'Messier 84 is an elliptical galaxy in the constellation Virgo, about 60 million light years away, with a supermassive black hole at its core.',
@@ -2692,6 +2717,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-85',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 85',
     kind: 'Elliptical or lenticular galaxy',
     summary: 'Messier 85 is an elliptical or lenticular galaxy in the constellation Coma Berenices, 60 million light years away by NASA’s figure, found by Pierre Méchain in 1781.',
@@ -2740,6 +2766,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-86',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 86',
     kind: 'Elliptical or lenticular galaxy',
     summary: 'Messier 86 is an elliptical or lenticular galaxy in the constellation Virgo, 52 million light years away by NASA’s figure, moving towards us.',
@@ -2787,6 +2814,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-88',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 88',
     kind: 'Spiral galaxy',
     summary: 'Messier 88 is a spiral galaxy in the constellation Coma Berenices, 63 million light years away, found by Charles Messier in 1781.',
@@ -2834,6 +2862,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-89',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 89',
     kind: 'Elliptical galaxy',
     summary: 'Messier 89 is an elliptical galaxy in the constellation Virgo, about 50 million light years away by NASA’s figure, found by Charles Messier in 1781.',
@@ -2881,6 +2910,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-90',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 90',
     kind: 'Spiral galaxy',
     summary: 'Messier 90 is a spiral galaxy in the constellation Virgo, 59 million light years away by NASA’s figure, moving out of the Virgo Cluster towards us.',
@@ -2928,6 +2958,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-95',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 95',
     kind: 'Spiral galaxy',
     summary: 'Messier 95 is a barred spiral galaxy in the constellation Leo, about 33 million light years away by NASA’s figure, found by Pierre Méchain in 1781.',
@@ -2975,6 +3006,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-96',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 96',
     kind: 'Spiral galaxy',
     summary: 'Messier 96 is a spiral galaxy in the constellation Leo, 35 million light years away, the brightest galaxy of its group.',
@@ -3022,6 +3054,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-98',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 98',
     kind: 'Spiral galaxy',
     summary: 'Messier 98 is a spiral galaxy in the constellation Coma Berenices, about 44 million light years away, found by Pierre Méchain in 1781.',
@@ -3069,6 +3102,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-99',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 99',
     kind: 'Spiral galaxy',
     summary: 'Messier 99 is a spiral galaxy in the constellation Coma Berenices, 55 million light years away by NASA’s figure, home to the unclassified outburst PTF 10fqs.',
@@ -3116,6 +3150,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-105',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 105',
     kind: 'Elliptical galaxy',
     summary: 'Messier 105 is an elliptical galaxy in the constellation Leo, 32 million light years away by NASA’s figure, found by Pierre Méchain in 1781.',
@@ -3164,6 +3199,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-107',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 107',
     kind: 'Globular cluster',
     summary: 'Messier 107 is a globular cluster of stars in the constellation Ophiuchus, 20,000 light years away, found by Pierre Méchain in 1782.',
@@ -3259,6 +3295,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-61',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 61',
     kind: 'Spiral galaxy',
     summary: 'Messier 61 is a barred spiral galaxy in the constellation Virgo, 55 million light years away by NASA’s figure, found by Barnaba Oriani in 1779.',
@@ -3306,6 +3343,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-79',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 79',
     kind: 'Globular cluster',
     summary: 'Messier 79 is a globular cluster of stars in the constellation Lepus, about 41,000 light years away by NASA’s figure, found by Pierre Méchain in 1780.',
@@ -3354,6 +3392,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-18',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 18',
     kind: 'Open cluster',
     summary: 'Messier 18 is a small, thinly populated open cluster in Sagittarius, about 5,000 light years away and only around 30 million years old.',
@@ -3393,6 +3432,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-19',
+    checked: { what: 'Distance and size', on: '24 December 2026' },
     name: 'Messier 19',
     kind: 'Globular cluster',
     summary: 'Messier 19 is a globular cluster in Ophiuchus, over 28,000 light years away and one of the Messier globulars nearest the centre of the Milky Way.',
@@ -3434,6 +3474,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-23',
+    checked: { what: 'Distance and size', on: '24 December 2026' },
     name: 'Messier 23',
     kind: 'Open cluster',
     summary: 'Messier 23 is a bright, rich star cluster in Sagittarius, some 2,200 light years away and over 200 million years old.',
@@ -3479,6 +3520,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-26',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 26',
     kind: 'Open cluster',
     summary: 'Messier 26 is a fairly compact open cluster in Scutum, about 5,000 light years away and around 90 million years old.',
@@ -3518,6 +3560,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-29',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 29',
     kind: 'Open cluster',
     summary: 'Messier 29 is an open cluster in Cygnus, between 4,000 and 6,000 light years away, dimmed by dust.',
@@ -3557,6 +3600,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-34',
+    checked: { what: 'Distance and size', on: '24 December 2026' },
     name: 'Messier 34',
     kind: 'Open cluster',
     summary: 'Messier 34 is an open cluster in Perseus, 1,400 light years away, with about a hundred stars.',
@@ -3642,6 +3686,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-36',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 36',
     kind: 'Open cluster',
     summary: 'Messier 36 is an open cluster in Auriga, about 4,000 light years away, much younger than its neighbours M37 and M38 and with no evolved red giants.',
@@ -3721,6 +3766,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-38',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 38',
     kind: 'Open cluster',
     summary: 'Messier 38 is an open cluster in Auriga, a little over 4,000 light years away and about 200 million years old.',
@@ -3766,6 +3812,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-39',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 39',
     kind: 'Open cluster',
     summary: 'Messier 39 is a loose open cluster in Cygnus, about 800 light years away, with around 30 members.',
@@ -3805,6 +3852,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-46',
+    checked: { what: 'Distance and size', on: '24 December 2026' },
     name: 'Messier 46',
     kind: 'Open cluster',
     summary: 'Messier 46 is a rich open cluster in Puppis, 5,400 light years away, with a planetary nebula, NGC 2438, that is almost certainly not a true member.',
@@ -3852,6 +3900,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-47',
+    checked: { what: 'Distance and size', on: '24 December 2026' },
     name: 'Messier 47',
     kind: 'Open cluster',
     summary: 'Messier 47 is a bright, coarse open cluster of some 50 stars in Puppis, about 1,600 light years away.',
@@ -3892,6 +3941,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-48',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 48',
     kind: 'Open cluster',
     summary: 'Messier 48 is an open cluster in Hydra, 1,500 light years away and about 300 million years old, that went unidentified until the 1950s because of an error in Messier’s published position.',
@@ -3937,6 +3987,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-50',
+    checked: { what: 'Distance and size', on: '24 December 2026' },
     name: 'Messier 50',
     kind: 'Open cluster',
     summary: 'Messier 50 is an open cluster in Monoceros, about 3,000 light years away and around 20 light years across.',
@@ -3976,6 +4027,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-52',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 52',
     kind: 'Open cluster',
     summary: 'Messier 52 is an open cluster in Cassiopeia, about 7,000 light years away, close on the sky to the Bubble Nebula.',
@@ -4014,6 +4066,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-55',
+    checked: { what: 'Distance and size', on: '24 December 2026' },
     name: 'Messier 55',
     kind: 'Globular cluster',
     summary: 'Messier 55 is a globular cluster in Sagittarius, about 18,000 light years away and 100 light years across, large on the sky and very loose.',
@@ -4053,6 +4106,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-58',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 58',
     kind: 'Spiral galaxy',
     summary: 'Messier 58 is a barred spiral galaxy in Virgo, a member of the Virgo Cluster about 60 million light years away.',
@@ -4134,6 +4188,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-78',
+    checked: { what: 'Distance and size', on: '24 December 2026' },
     name: 'Messier 78',
     kind: 'Reflection nebula',
     summary: 'Messier 78 is the brightest diffuse reflection nebula in the sky, about 1,600 light years away and around 4 light years across, in the Orion complex.',
@@ -4174,6 +4229,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-80',
+    checked: { what: 'Distance and size', on: '24 December 2026' },
     name: 'Messier 80',
     kind: 'Globular cluster',
     summary: 'Messier 80 is a globular cluster in Scorpius, over 27,000 light years away and one of the densest, with several hundred thousand stars.',
@@ -4213,6 +4269,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-91',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 91',
     kind: 'Spiral galaxy',
     summary: 'Messier 91 is a barred spiral galaxy in Coma Berenices, a member of the Virgo Cluster about 60 million light years away.',
@@ -4252,6 +4309,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-93',
+    checked: { what: 'Distance and size', on: '24 December 2026' },
     name: 'Messier 93',
     kind: 'Open cluster',
     summary: 'Messier 93 is a small, bright open cluster in Puppis, about 3,500 light years away, with maybe 100 members.',
@@ -4328,6 +4386,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-103',
+    checked: { what: 'Distance and size', on: '24 December 2026' },
     name: 'Messier 103',
     kind: 'Open cluster',
     summary: 'Messier 103 is a distant open cluster in Cassiopeia, about 8,000 light years away and 14 light years across.',
@@ -4370,6 +4429,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-108',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 108',
     kind: 'Spiral galaxy',
     summary: 'Messier 108 is a nearly edge-on spiral galaxy in Ursa Major, around 40 to 50 million light years away.',
@@ -4409,6 +4469,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-109',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 109',
     kind: 'Barred spiral galaxy',
     summary: 'Messier 109 is a barred spiral galaxy in Ursa Major, around 40 to 50 million light years away.',
@@ -4447,6 +4508,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-14',
+    checked: { what: 'Distance and size', on: '24 December 2026' },
     name: 'Messier 14',
     kind: 'Globular cluster',
     summary: 'Messier 14 is a globular cluster in Ophiuchus, about 29,000 light years away and about 72 light years across, somewhat looser than many.',
@@ -4524,6 +4586,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-67',
+    checked: { what: 'Distance and size', on: '24 December 2026' },
     name: 'Messier 67',
     kind: 'Open cluster',
     summary: 'Messier 67 is an open cluster in Cancer, some 2,500 light years away and believed to be 10 billion years old, one of the oldest known.',
@@ -4658,6 +4721,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-25',
+    checked: { what: 'Distance and size', on: '24 December 2026' },
     name: 'Messier 25',
     kind: 'Open cluster',
     summary: 'Messier 25 is a middle-aged open cluster in Sagittarius, around 2,000 light years away and about 90 million years old, which has only an Index Catalogue number.',
@@ -4699,6 +4763,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-41',
+    checked: { what: 'Distance and size', on: '24 December 2026' },
     name: 'Messier 41',
     kind: 'Open cluster',
     summary: 'Messier 41 is an open cluster in Canis Major, roughly 2,300 light years away and about 200 million years old, with only about a hundred stars.',
@@ -4829,6 +4894,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-76',
+    checked: { what: 'Distance and size', on: '24 December 2026' },
     name: 'Messier 76',
     kind: 'Planetary nebula',
     summary: 'Messier 76, the Little Dumbbell, is a planetary nebula in Perseus, about 2,500 light years away by a very uncertain estimate and among the faintest objects in Messier’s list.',
@@ -4916,6 +4982,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-106',
+    checked: { what: 'Distance', on: '24 December 2026' },
     name: 'Messier 106',
     kind: 'Spiral galaxy',
     summary: 'Messier 106 is a spiral galaxy of type Sb in Canes Venatici, around 25 million light years away, and a Seyfert galaxy.',
@@ -4961,6 +5028,7 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-24',
+    checked: { what: 'Size', on: '24 December 2026' },
     name: 'Messier 24',
     kind: 'Star cloud',
     summary: 'Messier 24, the Sagittarius Star Cloud, is a patch of the Milky Way in Sagittarius that Messier listed as a nebulosity.',
