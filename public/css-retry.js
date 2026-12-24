@@ -45,7 +45,7 @@
     var t = e.target;
     if (!t) return;
     if (t.tagName === 'LINK' && t.rel === 'stylesheet') retry(t);
-    else if (t.tagName === 'SCRIPT' && t.type === 'module' && t.src.indexOf(location.origin + '/_astro/') === 0) reloadOnce();
+    else if (t.tagName === 'SCRIPT' && t.src.indexOf(location.origin + '/_astro/') === 0) reloadOnce();
   }, true);
   // A script fetched later (import()) reports its failure here instead.
   window.addEventListener('vite:preloadError', reloadOnce);

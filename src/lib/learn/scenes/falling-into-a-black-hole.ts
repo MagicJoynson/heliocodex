@@ -72,24 +72,6 @@ const clocks: Scene = {
   },
 };
 
-// ---- 5. pulled into a thread
-const stretch: Scene = {
-  caption: 'A diagram, not to scale. The pull is stronger on the nearer end of a falling body than on the farther end, so the body is drawn out long and squeezed thin.',
-  stillAt: 7,
-  draw({ ctx, w, h, t, say }) {
-    backdrop(ctx, w, h, 0.35);
-    const k = ease(clamp((t % 10) / 7, 0, 1)), cy = h * 0.42, hx = w * 0.9, rh = Math.min(w, h) * 0.2;
-    hole(ctx, hx + rh * 0.4, cy, rh);
-    const mid = mix(w * 0.16, w * 0.42, k), len = mix(26, Math.min(w * 0.36, 280), k ** 1.5), thick = mix(26, 3, k ** 0.8);
-    ctx.fillStyle = 'rgba(236,231,220,.9)'; ctx.beginPath(); ctx.ellipse(mid, cy, len / 2, thick / 2, 0, 0, TAU); ctx.fill();
-    const ax = mid + len / 2 + 8, bx = mid - len / 2 - 8;
-    line(ctx, [ax, cy - 22, ax + 34, cy - 22], ACCENT, 2.2); line(ctx, [ax + 34, cy - 22, ax + 27, cy - 27], ACCENT, 2.2); line(ctx, [ax + 34, cy - 22, ax + 27, cy - 17], ACCENT, 2.2);
-    line(ctx, [bx + 8, cy - 22, bx + 22, cy - 22], SOFT, 1.6); line(ctx, [bx + 22, cy - 22, bx + 17, cy - 26], SOFT, 1.6); line(ctx, [bx + 22, cy - 22, bx + 17, cy - 18], SOFT, 1.6);
-    label(ctx, 'Strong pull', ax + 4, cy - 34, { align: 'left', colour: ACCENT }); label(ctx, 'Weaker', bx + 22, cy - 34, { align: 'right', colour: SOFT });
-    say('Stretched one way, squeezed the other', 'In NASA’s fall, 12.8 seconds after crossing the edge');
-  },
-};
-
 // ---- 6. the fly-by
 const flyby: Scene = {
   caption: 'A diagram of NASA’s second journey: close round the black hole and away again. The two clocks agreed at the start. At the end the traveller’s is 36 minutes behind.',
@@ -110,5 +92,5 @@ const flyby: Scene = {
   },
 };
 
-export const steps: Step[] = [ours, approach, fall, clocks, stretch, flyby, NONE];
+export const steps: Step[] = [ours, approach, fall, clocks, NONE, flyby, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */

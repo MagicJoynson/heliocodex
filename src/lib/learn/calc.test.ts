@@ -1,5 +1,5 @@
 import { surfaceGravity, horizon, show, GM, orbit, lightSeconds, timeText, AU_KM, LY_KM } from './calc';
-import { dip, covered, zone, doppler, moon as moonAt, kepler, nearFar, farHalf, daylight, hoursText, fire, CIRCLE, ESCAPE, sameSize, colourIndex } from './tryit';
+import { dip, covered, zone, doppler, moon as moonAt, kepler, nearFar, farHalf, daylight, hoursText, fire, CIRCLE, ESCAPE, sameSize, colourIndex, lensed, lensLight, tidePull, LENS_SOURCE, IN_SUNS, NEPTUNES_TO_STAR, likeOnEarth, edgeKm, stretchAt, breaksAt, dwarfKm, dwarfG, teaspoonTonnes } from './tryit';
 let bad = 0;
 const near = (name: string, got: number, want: number, tol: number) => { if (Math.abs(got - want) > tol * Math.abs(want)) { bad++; console.log(`FAIL ${name}: got ${got}, want ${want}`); } };
 // the table in "What gravity is", the physics level: Earth 9.82, Moon 1.62, Mars 3.73, Sun 274 (m/s²)
@@ -44,4 +44,19 @@ near('transit full', covered(0, 0.3, 0.1), 1, 1e-9); near('transit half', covere
 near('Sun inner edge', zone(5772, 1).inner, 0.99, 0.006); near('Sun outer edge', zone(5772, 1).outer, 1.70, 0.006);
 if (![0.02925, 0.03849, 0.04683].every((a) => a > zone(2566, 0.000553).inner && a < zone(2566, 0.000553).outer) || 0.02227 > zone(2566, 0.000553).inner || 0.06189 < zone(2566, 0.000553).outer) { bad++; console.log('FAIL TRAPPIST-1 zone'); }
 near('H-alpha towards', doppler(656.28, -300), 655.624, 1e-5);
+// the lens: the light worked from the point formula against the same light counted off the picture, square by square
+for (const beta of [0, 0.4, 1.6]) {
+  let sum = 0; const step = 0.008, { a, b, knot } = LENS_SOURCE;
+  for (let y = -3; y < 3; y += step) for (let x = -3; x < 3; x += step) sum += lensed(x + step / 2, y + step / 2, beta) * step * step;
+  near(`lens light at ${beta}`, lensLight(beta), sum / (Math.PI * (a * b + knot.light * knot.r ** 2)), 0.04);
+}
+near('lens far off', lensLight(20), 1, 0.001);
+// the model Sun: the figures "How big is space" gives for a football
+near('football Earth', 0.22 * IN_SUNS.earth, 23.6, 0.003); near('football Neptune', 0.22 * IN_SUNS.neptune, 710, 0.003); near('football star', 0.22 * IN_SUNS.star, 6_350_000, 0.003);
+for (let v = -2; v <= 0.3; v += 0.01) if (!/London to|further than any/.test(likeOnEarth((10 ** v * IN_SUNS.star) / 1000))) { bad++; console.log(`FAIL no comparison at ${v}`); }
+if (likeOnEarth(0.22 * IN_SUNS.star / 1000) !== 'about as far as London to Chicago') { bad++; console.log('FAIL football comparison'); }
+near('lines to the star', NEPTUNES_TO_STAR, 8900, 0.01);
+near('stretch at the galaxy centre', stretchAt(4.3e6), 1.1e-4, 0.05); near('10 Suns edge', 2 * edgeKm(10), 59.1, 0.01); near('10 Suns breaks', breaksAt(10) * edgeKm(10), 1760, 0.02);
+near('Sirius B width', dwarfKm(1.018), 11260, 0.07); near('teaspoon', teaspoonTonnes(0.6), 2.2, 0.05); near('typical dwarf gravity', dwarfG(0.6), 108000, 0.05);
+near('tide at half', tidePull(0.5), 8, 1e-9); near('tide at twice', tidePull(2), 0.125, 1e-9);
 console.log(bad ? `${bad} failed` : 'calc: all pass'); process.exit(bad ? 1 : 0);

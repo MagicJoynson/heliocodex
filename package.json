@@ -6,7 +6,7 @@
   "scripts": {
     "check:flight": "node scripts/check-flight.mjs",
     "dev": "astro dev",
-    "build": "astro build && node scripts/responsive-images.mjs && node scripts/email-off.mjs && node scripts/csp-hashes.mjs && node scripts/check-budget.mjs && node scripts/check-weight.mjs && node scripts/check-lesson-steps.mjs && node scripts/check-questions.mjs && node scripts/check-lesson-ld.mjs && node scripts/check-figures.mjs && node scripts/check-object-bar.mjs && node scripts/check-flight.mjs && node scripts/keep-assets.mjs",
+    "build": "astro build && node scripts/responsive-images.mjs && node scripts/email-off.mjs && node scripts/version-scripts.mjs && node scripts/csp-hashes.mjs && node scripts/check-budget.mjs && node scripts/check-weight.mjs && node scripts/check-lesson-steps.mjs && node scripts/check-questions.mjs && node scripts/check-lesson-ld.mjs && node scripts/check-figures.mjs && node scripts/check-object-bar.mjs && node scripts/check-flight.mjs && node scripts/keep-assets.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "facts": "python3 -I scripts/build-facts.py",
@@ -23,6 +23,7 @@
     "check:lesson-ld": "node scripts/check-lesson-ld.mjs && node scripts/check-flight.mjs",
     "check:dates": "node scripts/build-lesson-dates.mjs --check",
     "check:atlas-labels": "node scripts/check-atlas-labels.mjs",
+    "check:tryit": "node scripts/check-tryit.mjs",
     "eclipses": "python3 -I scripts/build-eclipses.py",
     "test:sky": "rolldown src/lib/sky/sky.test.ts --file node_modules/.cache/sky-test.mjs --platform node --log-level warn && node node_modules/.cache/sky-test.mjs",
     "test:search": "rolldown src/lib/search.test.ts --file node_modules/.cache/search-test.mjs --platform node --log-level warn && node node_modules/.cache/search-test.mjs",

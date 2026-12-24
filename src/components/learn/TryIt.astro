@@ -3,8 +3,10 @@
 // src/lib/learn/tryit.ts. The section is hidden until the script runs: without it the lesson's still pictures
 // say the same things.
 import { SIX, CIRCLE, EARTH_R, CANNON_UP, R0, HYDROGEN } from '../../lib/learn/tryit';
+import CSS from './tryit.css?inline';
+import { NEPTUNES_TO_STAR, IN_SUNS, EARTH_KM, PER_KM, dwarfKm } from '../../lib/learn/tryit';
 
-interface Props { kind: 'tilt' | 'cannon' | 'startemp' | 'phases' | 'kepler' | 'transit' | 'zone' | 'doppler' }
+interface Props { kind: 'tilt' | 'cannon' | 'startemp' | 'phases' | 'kepler' | 'transit' | 'zone' | 'doppler' | 'lens' | 'tides' | 'model' | 'hole' | 'dwarf' }
 const { kind } = Astro.props;
 const head = {
   tilt: ['Tilt the Earth', 'Lean the Earth more or less, choose a place, and see what happens to the length of its days.'],
@@ -14,6 +16,11 @@ const head = {
   transit: ['Watch a planet cross', 'Change the width of the planet, and see how little of its star’s light it takes.'],
   zone: ['Place a planet', 'Move a planet nearer to its star or further away, round the Sun or round a small red star.'],
   doppler: ['Move a star', 'Send a star towards us or away, and watch the lines of hydrogen in its light.'],
+  lens: ['Bend the light', 'Slide a far galaxy along behind a nearer one, and watch what the nearer one’s gravity makes of it.'],
+  tides: ['Move the Moon nearer', 'Bring the Moon closer or take it further away, and watch the two bulges of the sea. It shows the Moon’s part only: the Sun raises tides too.'],
+  model: ['Choose your Sun', 'Shrink the Sun to something you can picture, with everything else shrunk to match, and see how far away it all lands.'],
+  dwarf: ['Add mass to a white dwarf', 'It is what is left of a star like the Sun. Give it more mass and watch what happens to its size.'],
+  hole: ['Pick your black hole', 'Fall in feet first. Change the black hole’s mass and see whether you reach its edge in one piece.'],
   startemp: ['Heat a star', 'Keep a star the size of the Sun and change only how hot its surface is.'],
 }[kind];
 // name, latitude, and the longitude the globe turns to
@@ -29,6 +36,14 @@ const longest = {
   transit: 'A planet 11 times as wide as the Earth blocks 0.0084% of the Sun’s light, one part in 12,000. Here the chart is stretched 8,900 times.',
   zone: 'A planet here gets 0.99 times the light the Earth gets from the Sun: inside the zone. With the right sort of air it could keep seas, though that alone does not make it habitable.',
   doppler: 'Moving away at 30,000\u00a0km a second, the red hydrogen line is at 725.60 nm, redder by 69.3 nm. That is past the red end, out of sight. Nearly all stars move far more slowly.',
+  // two of nearly the same length: which takes more lines depends on the width
+  lens: ['Well to one side: one copy sits near where the galaxy really is, and a very faint one hides close to the middle. Altogether 1.2 times as much light reaches you as with nothing in the way.', 'A little off: you see two copies, a brighter one on the same side as the galaxy behind, and a fainter one opposite. Altogether 2.7 times as much light reaches you as with nothing in the way.'],
+  tides: 'At 1.30 times today’s distance the Moon’s stretching of the Earth is 46% of what it is now, less than the Sun’s. The Sun would now raise the bigger tide.',
+  model: 'With the Sun as a ball as tall as a front door, the Earth is a bead 18\u00a0mm wide, 215\u00a0m away, and Neptune is 6.46\u00a0km off. The nearest star is 57,700\u00a0km away, further than any two places on Earth are apart.',
+  dwarf: 'Too heavy: no white dwarf can hold this up. Feed one towards this weight and it is thought to blow itself apart as a supernova.',
+  hole: ['You crossed the edge in one piece, with no more than a tug. Nothing that crosses it can get back out, not even light. The trouble comes later, inside.',
+    'Torn apart. You broke up 1,800\u00a0km from the centre, before you reached the edge: the pull of this black hole changes that sharply.',
+    'Still in one piece, but you will break up 12,000\u00a0km from the centre, outside an edge that is only 10,000\u00a0km across.'],
   startemp: 'At 12,100 K the star looks blue-white, and at the Sun’s size it would give out 0.058 times the Sun’s light.',
 }[kind];
 const months = 'JFMAMJJASOND'.split('');
@@ -39,6 +54,7 @@ const y = (l: number) => ((L_HI - Math.log10(l)) / (L_HI - L_LO)) * 100;
 const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_HI - K_LO) * i) / 40); return `${x(k).toFixed(2)},${y((k / 5772) ** 4).toFixed(2)}`; }).join(' ');
 ---
 <section class="works tryit" data-try={kind} aria-labelledby={`try-${kind}`} hidden>
+  <style is:inline set:html={CSS}></style>
   <div>
     <h2 id={`try-${kind}`}>Try it</h2>
     <p class="note">{head[1]}</p>
@@ -179,6 +195,98 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
         <p class="ti-axis" data-scale></p>
       </div>
     )}
+    {kind === 'lens' && (
+      <div class="ti-view ti-lens" aria-hidden="true"><canvas data-sky></canvas></div>
+    )}
+    {kind === 'tides' && (
+      <div class="ti-view ti-tides" aria-hidden="true">
+        <svg class="ti-sea" viewBox="-108 -92 410 184">
+          <ellipse data-sea />
+          <circle class="ti-earthdot" r="48" />
+          <image data-earth x="-48" y="-48" width="96" height="96" />
+          <path class="ti-pulls" data-pulls />
+          <circle class="ti-coast" data-coast r="4" />
+          <g data-moon><circle class="ti-bright" r="9" /><text y="24" text-anchor="middle">Moon</text></g>
+        </svg>
+        <p class="ti-axis">Arrows: the pull that stretches the sea. The white dot is one coast, carried round.</p>
+        <div class="ti-plot ti-wave">
+          <span class="ti-h" style="top:50%">average</span>
+          <svg viewBox="0 0 100 17.2" preserveAspectRatio="none">
+            <line class="ti-grid" x1="0" x2="100" y1="8.6" y2="8.6" />
+            <path class="ti-real" d={`M${Array.from({ length: 101 }, (_, i) => `${i} ${(8.6 - Math.cos((4 * Math.PI * i) / 100)).toFixed(3)}`).join('L')}`} />
+            <path class="ti-now" data-now />
+          </svg>
+          <i class="ti-dot" data-at></i>
+        </div>
+        <p class="ti-axis">Up: height of the sea at that coast. Across: one day.</p>
+        <p class="ti-key"><span class="k-now">Your Moon</span><span class="k-real">Today’s Moon</span></p>
+      </div>
+    )}
+    {kind === 'model' && (
+      <div class="ti-view ti-model" aria-hidden="true">
+        <svg class="ti-pair" viewBox="0 0 360 204">
+          <defs><radialGradient id="ti-glass" cx="36%" cy="32%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".85" /><stop offset=".28" stop-color="#fff" stop-opacity=".12" /><stop offset="1" stop-color="#5a2200" stop-opacity=".55" /></radialGradient></defs>
+          <circle class="ti-bigsun" cx="94" cy="94" r="90" />
+          <g data-kind="football" class="ti-ball-football"><path d="M94.0 70.0L116.8 86.6L108.1 113.4L79.9 113.4L71.2 86.6zM94.0 38.0L73.5 27.1L67.7 7.9A90 90 0 0 1 120.3 7.9L114.5 27.1zM147.3 76.7L151.3 53.8L167.7 42.4A90 90 0 0 1 184.0 92.4L164.0 92.8zM126.9 139.3L149.9 136.1L165.9 148.2A90 90 0 0 1 123.3 179.1L116.8 160.2zM61.1 139.3L71.2 160.2L64.7 179.1A90 90 0 0 1 22.1 148.2L38.1 136.1zM40.7 76.7L24.0 92.8L4.0 92.4A90 90 0 0 1 20.3 42.4L36.7 53.8z" /><path class="ti-seam" d="M94.0 70.0L94.0 38.0M114.5 27.1L151.3 53.8M135.1 37.4L146.9 21.2M116.8 86.6L147.3 76.7M164.0 92.8L149.9 136.1M160.6 115.6L179.6 121.8M108.1 113.4L126.9 139.3M116.8 160.2L71.2 160.2M94.0 164.0L94.0 184.0M79.9 113.4L61.1 139.3M38.1 136.1L24.0 92.8M27.4 115.6L8.4 121.8M71.2 86.6L40.7 76.7M36.7 53.8L73.5 27.1M52.9 37.4L41.1 21.2" /></g>
+          <g data-kind="tennis" class="ti-ball-tennis" style="display:none"><path d="M30 30C82 58 82 130 30 158M158 30C106 58 106 130 158 158" /></g>
+          <g data-kind="marble" class="ti-ball-marble" style="display:none"><path class="ti-swirl" d="M22 128C70 140 72 70 100 58s56 6 68-22c-14 52-44 36-62 62s-22 62-84 30z" /><circle cx="94" cy="94" r="90" fill="url(#ti-glass)" /></g>
+          <g data-kind="door" class="ti-ball-door" style="display:none"><path d="M208 184V4h78v180M220 18h54v66h-54zM220 100h54v68h-54zM272 93h6" /></g>
+          <path class="ti-across" d="M4 195H184M4 189v12M184 189v12" />
+          <circle class="ti-speck" cx="326" cy="94" r={90 * IN_SUNS.earthWidth} />
+          <circle class="ti-leader" cx="326" cy="94" r="11" />
+        </svg>
+        <p class="ti-ends"><span data-is="sun">Sun</span><span data-is="grain">Earth</span></p>
+        <p class="ti-axis">Zoomed in: your Sun fills the picture whatever its size. The Earth is to the same scale, the gap is not. The ring only shows where it is.</p>
+        <div class="ti-line"><i style="left:0"></i><i style={`left:${(IN_SUNS.earth / IN_SUNS.neptune) * 100}%`}></i><i style="left:100%"></i></div>
+        <p class="ti-ends"><span data-is="earth">Earth</span><span data-is="neptune">Neptune</span></p>
+        <p class="ti-axis">The Sun is at the left end. This line is to scale.</p>
+      </div>
+    )}
+    {kind === 'hole' && (
+      <div class="ti-view ti-hole">
+        <svg viewBox="0 0 360 200" aria-hidden="true">
+          <path class="ti-bgstars" d="M242.9 151.0h.01M298.2 188.5h.01M279.7 185.4h.01M349.3 129.4h.01M334.2 23.6h.01M193.5 41.5h.01M289.0 31.3h.01M299.4 27.6h.01M239.5 21.8h.01M89.0 8.0h.01M217.1 139.3h.01M262.7 195.1h.01M332.5 60.1h.01M154.0 16.4h.01M148.4 134.8h.01M154.0 46.0h.01M267.7 9.8h.01M283.7 169.8h.01M167.7 122.0h.01M82.7 189.0h.01M343.7 186.9h.01M158.7 58.2h.01M210.8 160.9h.01M25.7 185.0h.01M299.4 172.1h.01M236.6 187.4h.01M218.8 58.7h.01M137.7 14.2h.01M172.8 35.5h.01" />
+          <path class="ti-bgarcs" d="M17.1 51.7A66 66 0 0 1 41.9 37.1M91.2 33.1A73 73 0 0 1 110.7 45.6M104.3 153.3A68 68 0 0 1 80.2 165.5M17.4 165.2A79 79 0 0 1 2.2 151.6M118.8 129.6A64 64 0 0 1 108.4 144.1M-2.8 129.1A71 71 0 0 1 -8.9 104.4" />
+          <circle class="ti-glow" cx="62" cy="100" r="58" />
+          <circle class="ti-bent" cx="62" cy="100" r="58" />
+          <circle class="ti-pit" cx="62" cy="100" r="54" />
+          <path class="ti-snap" data-snap d="M0 58V142" />
+          <g data-faller class="ti-faller">
+            <g data-man><path class="ti-legs" d="M2 -5L16 -3.5M2 5L16 3.5" /><path class="ti-trunk" d="M18 0H24" /><path class="ti-arms" d="M25 -6L17 -11M25 6L17 11" /><circle cx="33" cy="0" r="6.5" /><path class="ti-visor" d="M32 -3.5a4 4 0 0 1 0 7z" /></g>
+            <path class="ti-thread" data-thread d="M0 0H92" />
+          </g>
+        </svg>
+        <button type="button" class="ti-drop" data-drop>Fall in</button>
+        <p class="ti-ends" aria-hidden="true"><span data-mark></span><span data-far></span></p>
+        <p class="ti-pulls-you" aria-hidden="true">Your feet are pulled harder than your head by<b data-pull></b>times your own weight.<span data-feel></span></p>
+      </div>
+    )}
+    {kind === 'dwarf' && (
+      <div class="ti-view ti-dwarf">
+        <svg viewBox="0 0 360 200" aria-hidden="true">
+          <defs>
+            <radialGradient id="ti-hot"><stop offset="0" stop-color="#dbe6ff" stop-opacity=".9" /><stop offset=".55" stop-color="#9db9ff" stop-opacity=".35" /><stop offset="1" stop-color="#7f9fff" stop-opacity="0" /></radialGradient>
+            <radialGradient id="ti-mist"><stop offset="0" stop-color="#ffb347" stop-opacity=".16" /><stop offset=".6" stop-color="#ff9a4d" stop-opacity=".12" /><stop offset="1" stop-color="#ff7a3d" stop-opacity="0" /></radialGradient>
+            <radialGradient id="ti-shell"><stop offset=".45" stop-color="#ff9a4d" stop-opacity="0" /><stop offset=".72" stop-color="#ffb347" stop-opacity=".55" /><stop offset=".86" stop-color="#ffd9a0" stop-opacity=".8" /><stop offset="1" stop-color="#ff7a3d" stop-opacity="0" /></radialGradient>
+          </defs>
+          <circle class="ti-earth" cx="88" cy="96" r={EARTH_KM * PER_KM / 2} />
+          <image data-earth x={88 - EARTH_KM * PER_KM / 2} y={96 - EARTH_KM * PER_KM / 2} width={EARTH_KM * PER_KM} height={EARTH_KM * PER_KM} />
+          <circle cx="262" cy="96" r={dwarfKm(0.6) * PER_KM * 0.85} fill="url(#ti-hot)" data-glow />
+          <circle class="ti-ember-glow" cx="262" cy="96" r={dwarfKm(0.6) * PER_KM / 2} data-dwarf />
+          <g data-gone class="ti-gone" style="display:none"><circle class="ti-haze" cx="262" cy="96" r="84" fill="url(#ti-mist)" /><circle class="ti-blast" cx="262" cy="96" r="92" fill="url(#ti-shell)" /><circle class="ti-flash" cx="262" cy="96" r="60" fill="url(#ti-hot)" /></g>
+          <text x="88" y="190">The Earth</text>
+          <text x="262" y="190" data-tag>White dwarf</text>
+        </svg>
+        <div class="ti-figures" data-figures aria-hidden="true">
+          <div>
+            <p class="ti-pulls-you">Its width<b data-width></b></p>
+            <p class="ti-pulls-you ti-small">Gravity at its surface<b data-g></b></p>
+            <p class="ti-pulls-you ti-small">A teaspoon of it would weigh<b data-spoon></b></p>
+          </div>
+          <p class="ti-none">No white dwarf can be this heavy.</p>
+        </div>
+      </div>
+    )}
     {kind === 'startemp' && (
       <>
         <div class="ti-view ti-star">
@@ -283,10 +391,70 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
         </label>
       </>
     )}
-    <div class="ti-saybox"><p class="ti-say" aria-hidden="true">{longest}</p><p class="ti-say" role="status" data-say></p></div>
+    {kind === 'lens' && (
+      <>
+        <div class="works-presets" role="group" aria-label="How well lined up">
+          {[[0, 'In line'], [0.4, 'A little off'], [1.6, 'Well to one side']].map(([v, name]) => <button type="button" data-v={v} aria-pressed="false">{name}</button>)}
+        </div>
+        <label class="ti-slide ti-under">Off the line by <output data-value></output>
+          <input type="range" min="-2" max="2" step="0.01" value="1" />
+        </label>
+      </>
+    )}
+    {kind === 'tides' && (
+      <>
+        <div class="works-presets" role="group" aria-label="Distances">
+          {[[-1, 'Half as far'], [0, 'Today'], [1, 'Twice as far']].map(([v, name]) => <button type="button" data-v={v} aria-pressed={v === 0 ? 'true' : 'false'}>{name}</button>)}
+        </div>
+        <label class="ti-slide">Distance of the Moon <output data-value></output>
+          <input type="range" min="-1" max="1" step="0.01" value="0" />
+        </label>
+      </>
+    )}
+    {kind === 'model' && (
+      <>
+        <div class="works-presets" role="group" aria-label="The Sun is">
+          {([[0.016, 'A marble', 'a marble', 'marble'], [0.067, 'A tennis ball', 'a tennis ball', 'tennis'], [0.22, 'A football', 'a football', 'football'], [2, 'A front door', 'a ball as tall as a front door', 'door']] as const).map(([m, label, name, kindOf]) => <button type="button" data-v={Math.log10(m).toFixed(2)} data-m={m} data-name={name} data-kind-of={kindOf} aria-pressed={m === 0.22 ? 'true' : 'false'}>{label}</button>)}
+        </div>
+        <label class="ti-slide">Width of your Sun <output data-value></output>
+          <input type="range" min="-2" max="0.3" step="0.01" value={Math.log10(0.22).toFixed(2)} />
+        </label>
+      </>
+    )}
+    {kind === 'dwarf' && (
+      <>
+        <div class="works-presets" role="group" aria-label="White dwarfs">
+          {([[0.6, 'A typical one'], [1.02, 'Sirius B'], [1.38, 'Nearly too heavy']] as const).map(([m, label]) => <button type="button" data-v={m.toFixed(2)} aria-pressed="false">{label}</button>)}
+        </div>
+        <label class="ti-slide ti-under">Its mass <output data-value></output>
+          <input type="range" min="0.3" max="1.5" step="0.01" value="0.6" />
+        </label>
+      </>
+    )}
+    {kind === 'hole' && (
+      <>
+        <div class="works-presets" role="group" aria-label="Real and typical black holes">
+          {([[10, 'A dead star, 10 Suns'], [4.3e6, 'Our galaxy’s centre'], [6.5e9, 'M87’s giant']] as const).map(([m, label]) => <button type="button" data-v={Math.log10(m).toFixed(2)} data-m={m} aria-pressed={m === 10 ? 'true' : 'false'}>{label}</button>)}
+        </div>
+        <label class="ti-slide ti-under">Mass of the black hole <output data-value></output>
+          <input type="range" min="0.7" max="10" step="0.01" value="1" />
+        </label>
+        <label class="ti-slide">How far you have fallen
+          <input type="range" min="0" max="1" step="0.005" value="0" data-fall />
+        </label>
+      </>
+    )}
+    <div class="ti-saybox">{[longest].flat().map((text) => <p class="ti-say" aria-hidden="true">{text}</p>)}<p class="ti-say" role="status" data-say></p></div>
     <p class="ti-reset"><button type="button" data-reset>Reset</button></p>
       </div>
     </div>
+    {kind === 'model' && (
+      <div class="ti-model ti-reach" aria-hidden="true">
+        <p class="ti-times">The nearest star is about <b>{(Math.round(NEPTUNES_TO_STAR / 100) * 100).toLocaleString('en-GB')}</b> of those lines away. Here is one dot for each.</p>
+        <canvas data-field-of-lines></canvas>
+        <p class="ti-ends ti-dots-key"><span class="ti-first">First dot: Sun to Neptune, <span data-is="line"></span></span><span class="ti-last">Last dot: the star, <span data-is="star"></span></span></p>
+      </div>
+    )}
     <p class="cap">
       {kind === 'tilt' && 'Hours from sunrise to sunset, worked from the tilt and the latitude, allowing for the width of the Sun and the way the air bends its light near the horizon. The Earth’s orbit is treated as a circle. On the globe, the ring is the path your place is carried round in a day, bright where the Sun is up. Earth map: Solar System Scope, CC BY 4.0, from NASA imagery.'}
       {kind === 'cannon' && `Newton’s law of gravity, to scale, for a cannon ${CANNON_UP} km up, with the air left out. The thin ring marks 100 km, about where the air begins to matter. Seen from above the North Pole, with the ball fired eastwards, as nearly every real rocket is. Earth map: Solar System Scope, CC BY 4.0, from NASA imagery.`}
@@ -295,6 +463,11 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
       {kind === 'transit' && 'The planet and the Sun are drawn to scale, seen from very far off, and the crossing is speeded up. The Sun’s darker edge is left out. At the Earth’s size a thin ring marks the planet: it is only a marker. Sun map: Solar System Scope, CC BY 4.0.'}
       {kind === 'zone' && <Fragment>The zone is the one published by <a href="https://arxiv.org/abs/1301.6674" rel="noopener">Kopparapu and others (2013)</a>. It assumes air of nitrogen, water and carbon dioxide, with far more carbon dioxide than ours towards the outer edge, and being inside it does not mean a world is habitable. Nobody knows that the planets of TRAPPIST-1 have air at all. That star is a little cooler than the study covers, so its edges are carried slightly past it. Distances are to scale, and the star and planets are not.</Fragment>}
       {kind === 'doppler' && 'This is the Doppler effect, for something moving through space. The redshift of distant galaxies is different: space itself stretches their light on the way. The line positions are those of hydrogen in air.'}
+      {kind === 'lens' && 'Worked from Einstein’s bending of light for a lens whose mass sits at one point. The distance off the line is counted in the radius of the ring. Real galaxies and clusters spread their mass out, so they can make four copies, as in the Einstein Cross, or long arcs. The galaxies here are drawn.'}
+      {kind === 'tides' && 'This shows the Moon’s part of the tide only. The stretching that raises it, the difference between the pull on one side of the Earth and the other, falls off as the cube of the distance. The bulges are drawn hugely too tall, and sizes and distances are not to scale. The Sun’s own tide and the Moon’s faster month when nearer are left out, and real coasts change the height and timing a great deal. Earth map: Solar System Scope, CC BY 4.0, from NASA imagery.'}
+      {kind === 'model' && 'One scale for sizes and distances: the Sun 1.39 million km wide, the Earth 149.6 million km from it, Neptune 30 times further, and Proxima Centauri 4.25 light years away. Places are compared in a straight line from London, and rounded.'}
+      {kind === 'dwarf' && 'Both circles are to scale. The size comes from a standard formula for a cold white dwarf made of carbon and oxygen (Nauenberg, 1972). Real ones are still hot, so a little wider: Sirius B is measured at 11,260 km. The figures near the limit are rough. The teaspoon is an average for the whole star, and the explosion is drawn. Earth map: Solar System Scope, CC BY 4.0, from NASA imagery.'}
+      {kind === 'hole' && 'For a person two metres long falling feet first towards a black hole that does not spin. Breaking here means the feet pulled harder than the head by 100 times their own weight: where a body gives way is not exactly known, so the point is rough. The black hole, its ring of bent light and the stars are drawn, not to scale, and the hole is the same size for every mass.'}
       {kind === 'startemp' && 'A star of the Sun’s size gives out light as the fourth power of its surface temperature (the Stefan-Boltzmann law), all kinds of light counted, not only what the eye sees. Real stars are not all this size: Betelgeuse and Rigel are far bigger, Proxima far smaller.'}
     </p>
   </div>
@@ -306,6 +479,7 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
   import { moon, kepler, nearFar, farHalf, type MoonCase } from '../../lib/learn/tryit';
   import { show } from '../../lib/learn/calc';
   import { transit, habitable, shift, whileSeen } from '../../lib/learn/tryit-more';
+  import { lens, tides, model, hole, dwarf } from '../../lib/learn/tryit-space';
   import { tint } from '../../lib/sky/star';
 
   // the Earth map is asked for only when the control is nearly in view
@@ -497,8 +671,12 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
       addEventListener('resize', () => draw());
       // a preset starts the body on its way in to the Sun
       for (const b of buttons) b.addEventListener('click', () => { slider.value = b.dataset.e!; from = performance.now() / 1000 - 0.86 * (10 + 16 * Number(b.dataset.e)); draw(); });
-    } else if (kind === 'transit' || kind === 'zone' || kind === 'doppler') {
-      const make = kind === 'transit' ? transit : kind === 'zone' ? habitable : shift;
+    } else if (kind === 'transit' || kind === 'zone' || kind === 'doppler' || kind === 'lens' || kind === 'tides' || kind === 'model' || kind === 'hole' || kind === 'dwarf') {
+      const make = { transit, zone: habitable, doppler: shift, lens, tides, model, hole, dwarf }[kind];
+      if (kind === 'tides' || kind === 'dwarf') {
+        const image = host.querySelector<SVGImageElement>('[data-earth]')!;
+        near(host, () => loadMap().then((m) => image.setAttribute('href', fromAbove(m, 320)), () => {}));
+      }
       const c = make({ host, slider, value, presets: buttons.filter((b) => !('stretch' in b.dataset)), press: (test) => buttons.forEach((b) => { if (!('stretch' in b.dataset)) b.setAttribute('aria-pressed', String(test(b))); }), told });
       draw = c.draw; back = c.back ?? back;
     } else {
@@ -538,140 +716,3 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
     } else draw();
   }
 </script>
-
-<style>
-  .tryit[hidden] { display: none; }
-  .ti-body { min-width: 0; max-width: 46rem; }
-  .ti-cols, .ti-pic, .ti-side { min-width: 0; }
-  @media (min-width: 1560px) {
-    .ti-body { max-width: none; }
-    .ti-cols { display: grid; grid-template-columns: minmax(0, 46rem) minmax(16rem, 26rem); gap: 3rem; align-items: start; }
-    .ti-side .ti-say { margin-top: 1.2rem; }
-  }
-  h3 { font: 400 1.35rem/1.3 var(--r-serif); margin: 0 0 1rem; }
-  .works-presets { margin-bottom: .9rem; }
-  .ti-view { position: relative; }
-  .ti-plot { position: relative; height: clamp(220px, 34vw, 320px); margin: .6rem 0 0 2.9rem; border-bottom: 1px solid var(--rule); }
-  .ti-plot svg { width: 100%; height: 100%; display: block; overflow: visible; }
-  .ti-h { position: absolute; right: calc(100% + .5rem); transform: translateY(-50%); font: 400 .8125rem/1 var(--r-mono); color: var(--ink-faint); white-space: nowrap; }
-  .ti-grid { stroke: var(--rule); stroke-width: 1px; vector-effect: non-scaling-stroke; }
-  .ti-now, .ti-real { fill: none; stroke-width: 2.5px; vector-effect: non-scaling-stroke; }
-  .ti-now { stroke: var(--accent); }
-  .ti-real { stroke: var(--ink-faint); stroke-width: 1.5px; stroke-dasharray: 5 5; }
-  .ti-months { display: grid; grid-template-columns: repeat(12, 1fr); margin-left: 2.9rem; text-align: center; font: 400 .8125rem/2 var(--r-mono); color: var(--ink-faint); }
-  .ti-key { display: flex; flex-wrap: wrap; gap: .2rem 1.4rem; margin: .3rem 0 .6rem; font: 400 .875rem/1.5 var(--r-mono); color: var(--ink-soft); }
-  .ti-key span::before { content: ''; display: inline-block; width: 1.4rem; margin-right: .5rem; vertical-align: middle; border-top: 2.5px solid var(--accent); }
-  .ti-key .k-real::before { border-top: 1.5px dashed var(--ink-faint); }
-  .ti-sky svg { display: block; width: 100%; height: clamp(300px, 46vw, 440px); }
-  .ti-air { fill: none; stroke: rgba(120,160,220,.45); stroke-width: 1px; vector-effect: non-scaling-stroke; }
-  .ti-earth { fill: #16273f; stroke: #7ea6e0; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
-  .ti-hill { fill: none; stroke: #ece7dc; stroke-width: 1.2px; vector-effect: non-scaling-stroke; }
-  .ti-path { fill: none; stroke: var(--accent); stroke-width: 2px; vector-effect: non-scaling-stroke; }
-  .ti-ball { fill: #fff; }
-  .ti-star { display: grid; grid-template-columns: minmax(7rem, 1fr) minmax(0, 2.4fr); gap: 1.4rem; align-items: center; margin-bottom: .6rem; }
-  .ti-disc { display: grid; place-items: center; aspect-ratio: 1; }
-  /* limb darkening: a star is dimmer towards its rim. The glow is set from the light it gives out. */
-  .ti-disc i { width: 56%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 50% 50%, var(--c, #fff) 35%, color-mix(in srgb, var(--c, #fff) 80%, #000) 62%, color-mix(in srgb, var(--c, #fff) 52%, #000) 71%); box-shadow: 0 0 var(--g, 20px) calc(var(--g, 20px) / 4) color-mix(in srgb, var(--c, #fff) 45%, transparent); transition: box-shadow .15s; }
-  .ti-dot, .ti-sun { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; }
-  .ti-dot { background: var(--c, #fff); box-shadow: 0 0 0 2px var(--accent); }
-  .ti-sun { border: 1.5px solid var(--ink-soft); }
-  .ti-sunname { position: absolute; margin: -1.4rem 0 0 .5rem; font: 400 .8125rem/1 var(--r-mono); color: var(--ink-soft); white-space: nowrap; }
-  .ti-xs { position: relative; height: 1.6rem; margin-left: 2.9rem; font: 400 .8125rem/1.8 var(--r-mono); color: var(--ink-faint); }
-  .ti-xs span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
-  .ti-axis { font: 300 .875rem/1.4 var(--r-serif); color: var(--ink-faint); margin: .2rem 0 0; }
-  .ti-slide { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; font: 300 1.0625rem/1.5 var(--r-serif); }
-  .ti-slide output { font: 400 1rem/1.5 var(--r-mono); color: var(--accent); }
-  .ti-slide input { width: 100%; height: 44px; margin: 0; accent-color: #e9c48a; }
-  .ti-side { display: flex; flex-direction: column; }
-  /* the longest sentence sits unseen under the live one, so the box is always tall enough for any of them */
-  .ti-saybox { display: grid; margin-top: .8rem; }
-  .ti-saybox > p { grid-area: 1 / 1; font: 300 1.1875rem/1.5 var(--r-serif); margin: 0; }
-  .ti-saybox > p[aria-hidden] { visibility: hidden; }
-  .works-presets button:hover:not([aria-pressed='true']) { color: var(--ink); border-color: var(--rule); }
-  .ti-both { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1.2rem; align-items: center; }
-  .ti-globe canvas { display: block; width: 100%; height: auto; aspect-ratio: 1; }
-  .ti-globe span { display: block; text-align: center; font: 400 .8125rem/1.5 var(--r-mono); color: var(--ink-faint); }
-  .ti-chartside { min-width: 0; }
-  .ti-chartside .ti-key { margin-left: 2.9rem; }
-  .ti-reset { margin: .2rem 0 0; }
-  .ti-reset button { min-height: 44px; font: 400 .9375rem/1 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); background: none; border: 0; border-bottom: 1px solid var(--rule); padding: .5rem 0; cursor: pointer; }
-  .ti-reset button:hover { color: var(--accent); border-color: var(--accent); }
-  .ti-moon { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: .8rem 1.2rem; }
-  .ti-above, .ti-face { display: flex; flex-direction: column; }
-  .ti-moon .ti-above span, .ti-face span { margin-top: auto; }
-  .ti-moon svg { display: block; width: 100%; }
-  .ti-moon span { display: block; text-align: center; font: 400 .8125rem/1.5 var(--r-mono); color: var(--ink-faint); }
-  .ti-face canvas { display: block; width: 100%; max-width: 15rem; margin: auto; height: auto; aspect-ratio: 1; }
-  .ti-level { grid-column: 1 / -1; }
-  .ti-moon, .ti-kepler { margin-bottom: 1rem; }
-  .ti-orbit, .ti-plane { fill: none; stroke: var(--rule); stroke-width: 1px; vector-effect: non-scaling-stroke; }
-  .ti-plane { stroke-dasharray: 4 4; stroke: var(--ink-faint); }
-  .ti-ray { fill: none; stroke: #e9c48a; stroke-width: 1px; vector-effect: non-scaling-stroke; }
-  .ti-dark { fill: #3a3a40; }
-  .ti-bright { fill: #e8e6e0; }
-  .ti-moon :global(.ti-eclipsed .ti-bright) { fill: #a4553f; }
-  .ti-bright.ti-eclipsed { fill: #a4553f; }
-  .ti-shadow { fill: rgba(130,140,170,.28); }
-  .ti-earthdot { fill: #2f5fa8; }
-  .ti-kepler .ti-ellipse { display: block; width: 100%; height: clamp(220px, 40vw, 360px); }
-  .ti-kepler :global(.ti-slice) { fill: rgba(233,196,138,.20); }
-  .ti-kepler :global(.ti-slice.odd) { fill: rgba(233,196,138,.07); }
-  .ti-kepler :global(.ti-slice.lit) { fill: rgba(255,214,140,.55); }
-  .ti-sunball { fill: #ffd27a; }
-  .ti-sunglow { fill: rgba(255,200,110,.22); }
-  .ti-speed { height: 130px; margin-bottom: .5rem; }
-  .ti-kepler > .ti-axis { margin-bottom: .3rem; }
-  .ti-disc-sun, .ti-planview { display: block; width: 100%; height: clamp(230px, 34vw, 360px); }
-  .ti-plot.ti-low { height: 120px; margin-left: 4.2rem; }
-  .ti-transit .ti-dot { background: #fff; }
-  .ti-marker { fill: none; stroke: #fff; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
-  .ti-plot.ti-low { margin-top: 1.2rem; }
-  /* room for two lines, so nothing below moves when the words change */
-  .ti-view > .ti-axis[data-scale] { min-height: 2.8em; margin-top: .7rem; }
-  .ti-planview .ti-ball.ti-on { fill: none; stroke: #fff; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
-  .ti-strip .ti-dot.ti-on { background: none; }
-  .ti-band { fill: rgba(90,190,120,.24); }
-  .ti-planview :global(.ti-ring) { fill: none; stroke: var(--rule); vector-effect: non-scaling-stroke; }
-  .ti-planview :global(text) { fill: var(--ink-soft); font-family: var(--r-mono); }
-  .ti-mine { fill: none; stroke: #fff; stroke-dasharray: 3 5; vector-effect: non-scaling-stroke; }
-  .ti-strip, .ti-close { position: relative; height: 2.4rem; border-bottom: 1px solid var(--rule); margin-top: .6rem; }
-  .ti-zonebar { position: absolute; top: 0; bottom: 0; background: rgba(90,190,120,.3); }
-  .ti-strip :global([data-marks] i) { position: absolute; bottom: 3px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; }
-  .ti-strip .ti-dot { top: 40%; background: #fff; }
-  .ti-view .ti-xs { margin-left: 0; }
-  .ti-view .ti-xs span:first-child { transform: none; }
-  .ti-view .ti-xs span:last-child { transform: translateX(-100%); }
-  .ti-label { display: flex; flex-wrap: wrap; justify-content: space-between; margin: .5rem 0 .3rem; font: 400 .8125rem/1.5 var(--r-mono); color: var(--ink-faint); }
-  .ti-label b { font-weight: 400; color: var(--ink); }
-  .ti-rainbow { position: relative; overflow: hidden; height: clamp(44px, 8vw, 80px); background: linear-gradient(90deg, #2b0a4a, #4a2bd0 11%, #2f6bff 22%, #22c1d6 34%, #35c75a 45%, #e8e04a 62%, #f59a2c 72%, #e0362c 84%, #5a0f0c); }
-  .ti-rainbow i, .ti-close i { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: #05060a; }
-  .ti-close { background: #d5382c; margin-top: 1.1rem; }
-  .ti-close i { width: 6px; margin-left: -3px; }
-  .ti-close u { position: absolute; left: 50%; top: -6px; bottom: -6px; border-left: 2px dashed #fff; }
-  .ti-ticks { display: flex; justify-content: space-between; font: 400 .8125rem/2 var(--r-mono); color: var(--ink-faint); }
-  .ti-view > .ti-axis { margin-bottom: .6rem; }
-  @media (max-width: 760px) {
-    /* on a phone the slider and its sentence come straight after the picture, so all three are on the screen together */
-    .ti-slide { order: 1; }
-    .ti-saybox { order: 2; margin: .4rem 0 .9rem; }
-    .ti-side .works-presets { order: 3; }
-    .ti-reset { order: 4; }
-    .ti-both { grid-template-columns: minmax(0, 1fr); gap: .3rem; }
-    .ti-globe { width: min(100%, 13rem); margin: 0 auto; }
-    .ti-year .ti-plot { height: 130px; }
-    .ti-kepler .ti-ellipse { height: 220px; }
-    .ti-speed { height: 110px; }
-    .ti-sky svg { height: clamp(260px, 80vw, 340px); }
-    .ti-disc-sun, .ti-planview { height: 220px; }
-    .ti-plot.ti-low { height: 90px; }
-    .ti-light .ti-axis { font-size: .8125rem; }
-    .ti-chart .ti-plot { height: 180px; }
-    .ti-saybox > p { font-size: 1.0625rem; }
-  }
-  /* the cannon's speed always has a line to itself on a phone, or the page jumps when the figure gains a digit */
-  /* the longest figures have a line to themselves at every width, and the star's direction on a narrow one, for the same reason */
-  [data-try='doppler'] .ti-slide output, [data-try='zone'] .ti-slide output { flex-basis: 100%; }
-  @media (max-width: 899px) { .ti-label b { flex-basis: 100%; } }
-  @media (max-width: 520px) { [data-try='cannon'] .ti-slide output, [data-try='transit'] .ti-slide output, [data-try='phases'] .ti-slide output { flex-basis: 100%; } .ti-star { grid-template-columns: minmax(0, 1fr); } .ti-disc { aspect-ratio: auto; height: 9rem; } .ti-disc i { width: auto; height: 6rem; } }
-  @media print { .tryit { display: none; } }
-</style>

@@ -150,3 +150,81 @@ export function doppler(nm: number, v: number): number {
 }
 /** Hydrogen's four lines in visible light, in nanometres, as measured in air. */
 export const HYDROGEN = [410.17, 434.05, 486.13, 656.28];
+
+// ---- a lens whose mass sits at one point. Distances on the sky are counted in the radius of the ring it would make.
+/** The galaxy behind: an oval patch of light with a brighter knot, so that its copies can be told apart. */
+export const LENS_SOURCE = { a: 0.17, b: 0.1, turn: -0.5, knot: { x: 0.09, y: -0.07, r: 0.045, light: 0.9 } };
+/** The light seen towards (x, y) when the galaxy behind is at (beta, 0). The point seen there really lies at
+ *  θ − θ/|θ|², and a lens does not change how bright a surface looks, only how much of the sky it covers. */
+export function lensed(x: number, y: number, beta: number): number {
+  const r2 = x * x + y * y || 1e-9;
+  const u = x - x / r2 - beta, v = y - y / r2;
+  const { a, b, turn, knot } = LENS_SOURCE, c = Math.cos(turn), s = Math.sin(turn);
+  const p = (u * c + v * s) / a, q = (-u * s + v * c) / b;
+  return Math.exp(-(p * p + q * q)) + knot.light * Math.exp(-((u - knot.x) ** 2 + (v - knot.y) ** 2) / knot.r ** 2);
+}
+/** How many times as much light arrives as with no lens: the magnification of a point, (u² + 2) / u√(u² + 4),
+ *  averaged over the patch of light (evenly spaced samples of its two Gaussian parts). */
+export function lensLight(beta: number): number {
+  const { a, b, turn, knot } = LENS_SOURCE, c = Math.cos(turn), s = Math.sin(turn);
+  const one = (u: number, v: number) => { const r = Math.max(1e-4, Math.hypot(u, v)); return (r * r + 2) / (r * Math.sqrt(r * r + 4)); };
+  // a Gaussian patch is a set of rings of equal light: ring i holds the light between (i, i+1)/N of the whole
+  const patch = (cx: number, cy: number, sa: number, sb: number) => {
+    let sum = 0; const N = 40, M = 64;
+    for (let i = 0; i < N; i++) {
+      // rings are crowded towards the middle, where the magnification climbs steeply
+      const t0 = (i + 0.5) / N, r = Math.sqrt(-Math.log(1 - t0 * t0)), share = 2 * t0;
+      for (let j = 0; j < M; j++) { const t = (2 * Math.PI * (j + 0.5)) / M, p = r * sa * Math.cos(t), q = r * sb * Math.sin(t); sum += share * one(cx + p * c - q * s, cy + p * s + q * c); }
+    }
+    return sum / (N * M);
+  };
+  const main = a * b, small = knot.light * knot.r * knot.r;
+  return (main * patch(beta, 0, a, b) + small * patch(beta + knot.x, knot.y, knot.r, knot.r)) / (main + small);
+}
+
+// ---- tides
+export const MOON_KM = 384_400;
+/** The Sun's tide-raising pull, against the Moon's today. */
+export const SUN_TIDE = 0.46;
+/** The Moon's tide-raising pull at `d` times today's distance, against today's: it falls as the cube. */
+export const tidePull = (d: number): number => 1 / d ** 3;
+
+// ---- the Solar System and the nearest star shrunk until the Sun is an everyday thing
+/** Distances from the Sun, and the Earth's width, in Sun widths. */
+export const IN_SUNS = { earth: 149_600_000 / 1_392_000, neptune: 4_495_000_000 / 1_392_000, star: (4.2465 * 9.4607e12) / 1_392_000, earthWidth: 12_756 / 1_392_000 };
+/** A distance in metres, to three figures. */
+export const farText = (m: number): string => {
+  const n = (x: number) => Number(x.toPrecision(3)).toLocaleString('en-GB');
+  return m < 1000 ? `${n(m)}\u00a0m` : `${n(m / 1000)}\u00a0km`;
+};
+/** How many times the distance to Neptune the nearest star is. */
+export const NEPTUNES_TO_STAR = Math.round(IN_SUNS.star / IN_SUNS.neptune);
+/** Straight-line distances from London, in kilometres, shortest first. */
+export const FROM_LONDON: [string, number][] = [['Paris', 344], ['Edinburgh', 534], ['Berlin', 930], ['Rome', 1430], ['Athens', 2390], ['Cairo', 3510], ['Chicago', 6350], ['Tokyo', 9560], ['Sydney', 17000]];
+/** Something to compare a distance of `km` with, for any distance the model can give. */
+export function likeOnEarth(km: number): string {
+  if (km > 20_040) return 'further than any two places on Earth are apart';
+  const [city, d] = [...FROM_LONDON].reverse().find(([, d]) => km >= d * 0.92) ?? FROM_LONDON[0];
+  return `${km < d * 0.92 ? 'not quite as far as' : km <= d * 1.08 ? 'about as far as' : 'further than'} London to ${city}`;
+}
+
+// ---- falling in: how hard the feet are pulled compared with the head, for a person 2 m long pointing at the hole
+const G_SI = 6.674_30e-11, C_SI = 299_792_458, SUN_KG = 1.988_4e30, WEIGHT = 9.806_65;
+/** The radius of the edge of a black hole of `suns` solar masses, in kilometres. */
+export const edgeKm = (suns: number): number => (2 * G_SI * suns * SUN_KG) / C_SI ** 2 / 1000;
+/** The difference in pull, in times the person's own weight, at `radii` edge radii from the centre: 2GM·L/r³. */
+export const stretchAt = (suns: number, radii = 1): number => (2 * G_SI * suns * SUN_KG * 2) / (edgeKm(suns) * 1000 * radii) ** 3 / WEIGHT;
+/** Where the difference reaches `limit`, in edge radii. */
+export const breaksAt = (suns: number, limit = 100): number => Math.cbrt(stretchAt(suns) / limit);
+
+// A white dwarf's width from its mass: Nauenberg's relation (1972) for cold carbon and oxygen.
+const EARTH_SURFACE = 9.81;
+export const EARTH_KM = 12742;
+/** Width in km for a mass in Suns, below the limit the formula uses (1.44). */
+export const dwarfKm = (suns: number): number => { const r = suns / 1.44; return 2 * 0.01125 * 696000 * Math.sqrt(r ** (-2 / 3) - r ** (2 / 3)); };
+/** Gravity at its surface, in Earth gravities. */
+export const dwarfG = (suns: number): number => (G_SI * suns * SUN_KG) / (dwarfKm(suns) * 500) ** 2 / EARTH_SURFACE;
+/** Picture units per km in the white dwarf drawing. */
+export const PER_KM = 0.0061;
+/** Tonnes in a 5 ml teaspoon, at the star's average density. */
+export const teaspoonTonnes = (suns: number): number => (suns * SUN_KG * 5e-6) / ((4 / 3) * Math.PI * (dwarfKm(suns) * 500) ** 3) / 1000;

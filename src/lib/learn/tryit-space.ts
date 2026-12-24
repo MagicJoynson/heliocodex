@@ -1,0 +1,258 @@
+// Two more controls: a galaxy sliding behind a lens, and the Moon moved nearer or further to change the tides.
+import { type Parts, type Control, whileSeen } from './tryit-more';
+import { lensed, lensLight, tidePull, SUN_TIDE, MOON_KM, LENS_SOURCE, IN_SUNS, farText, likeOnEarth, NEPTUNES_TO_STAR, edgeKm, stretchAt, breaksAt, EARTH_KM, PER_KM, dwarfKm, dwarfG, teaspoonTonnes } from './tryit';
+import { show } from './calc';
+
+const find = <T extends Element>(host: Element, what: string) => host.querySelector<T>(what)!;
+const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+export function lens({ host, slider, value, presets, press, told }: Parts): Control {
+  const canvas = find<HTMLCanvasElement>(host, '[data-sky]'), ctx = canvas.getContext('2d')!;
+  let queued = 0;
+  const paint = () => {
+    const beta = Number(slider.value);
+    const dpr = Math.min(1.5, devicePixelRatio || 1), W = canvas.clientWidth, H = canvas.clientHeight;
+    if (!W) return;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    const w = canvas.width, h = canvas.height;
+    // one unit is the radius of the ring; the view holds the furthest copy
+    const unit = Math.min(w / 5.5, h / 2.9);
+    const img = ctx.createImageData(w, h), px = img.data;
+    for (let j = 0; j < h; j++) {
+      const y = (j + 0.5 - h / 2) / unit;
+      for (let i = 0; i < w; i++) {
+        const x = (i + 0.5 - w / 2) / unit;
+        const v = Math.min(1, lensed(x, y, beta) * 1.35), at = (j * w + i) * 4;
+        // the galaxy in front, a warm glow in the middle, added to whatever is behind it
+        const front = Math.exp(-(x * x + y * y * 1.7) / 0.035);
+        px[at] = 7 + 135 * v + 240 * front; px[at + 1] = 8 + 185 * v + 175 * front; px[at + 2] = 13 + 242 * v + 100 * front; px[at + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    // where the galaxy behind really is, and the two marks' names
+    ctx.setLineDash([3 * dpr, 4 * dpr]); ctx.strokeStyle = 'rgba(236,231,220,.6)'; ctx.lineWidth = dpr;
+    ctx.beginPath(); ctx.ellipse(w / 2 + beta * unit, h / 2, LENS_SOURCE.a * 1.5 * unit, LENS_SOURCE.b * 1.7 * unit, LENS_SOURCE.turn, 0, 2 * Math.PI); ctx.stroke(); ctx.setLineDash([]);
+    ctx.font = `${13 * dpr}px "IBM Plex Mono", monospace`; ctx.fillStyle = 'rgba(236,231,220,.75)'; ctx.textAlign = 'left';
+    ctx.fillText('Dashed: where it really is', 2 * dpr, h - 6 * dpr);
+  };
+  const draw = () => {
+    const beta = Number(slider.value), off = Math.abs(beta);
+    cancelAnimationFrame(queued); queued = requestAnimationFrame(paint);
+    value.textContent = off < 0.005 ? 'In line' : `${off.toFixed(2)} ring ${off.toFixed(2) === '1.00' ? 'radius' : 'radii'} ${beta < 0 ? 'left' : 'right'}`;
+    const times = lensLight(beta);
+    const light = times < 1.15 ? 'Hardly any more light reaches you than with nothing in the way.' : `Altogether ${times < 10 ? times.toFixed(1) : Math.round(times)} times as much light reaches you as with nothing in the way.`;
+    told(`${off < 0.08 ? 'In line: the light comes round every side, and the galaxy behind is drawn out into a ring.'
+      : off < 0.3 ? 'Nearly in line: the ring starts to break into two long arcs, one on each side.'
+      : off < 1.2 ? 'A little off: you see two copies, a brighter one on the same side as the galaxy behind, and a fainter one opposite.'
+      : 'Well to one side: one copy sits near where the galaxy really is, and a very faint one hides close to the middle.'} ${light}`);
+    press((b) => Math.abs(Number(b.dataset.v) - beta) < 0.005);
+  };
+  addEventListener('resize', draw);
+  for (const b of presets) b.addEventListener('click', () => { slider.value = b.dataset.v!; draw(); });
+  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); paint(); } }).observe(canvas);
+  return { draw };
+}
+
+export function tides({ host, slider, value, presets, press, told }: Parts): Control {
+  const sea = find<SVGEllipseElement>(host, '[data-sea]'), moon = find<SVGGElement>(host, '[data-moon]'), pulls = find<SVGPathElement>(host, '[data-pulls]');
+  const coast = find<SVGCircleElement>(host, '[data-coast]'), wave = find<SVGPathElement>(host, '[data-now]'), dot = find<HTMLElement>(host, '[data-at]');
+  let f = 1, rx = 60, ry = 55;
+  const SPAN = 8.6; // the chart runs this many of today's tides above and below the middle
+  const put = (t: number) => {
+    const a = t * 2 * Math.PI, c = Math.cos(a), s = Math.sin(a);
+    // the coast is on the surface of the sea: its distance from the centre is the ellipse's, in that direction
+    const r = 1 / Math.hypot(c / rx, s / ry);
+    coast.setAttribute('cx', String(r * c)); coast.setAttribute('cy', String(-r * s));
+    dot.style.left = `${t * 100}%`; dot.style.top = `${50 - ((f * Math.cos(2 * a)) / SPAN) * 50}%`;
+  };
+  const rest = whileSeen(find(host, '.ti-tides'), 0, (t) => put(still() ? 0 : (t / 9) % 1));
+  const arrow = (x: number, y: number, dx: number, dy: number) => {
+    const L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, head = Math.min(5, L * 0.6);
+    return `M${x} ${y}l${dx} ${dy}m${-head * (ux + uy * 0.7)} ${-head * (uy - ux * 0.7)}L${x + dx} ${y + dy}l${-head * (ux - uy * 0.7)} ${-head * (uy + ux * 0.7)}`;
+  };
+  // the Moon's name stays 13 px on screen, however small the drawing is
+  const drawing = find<SVGSVGElement>(host, '.ti-sea'), label = find<SVGTextElement>(host, '.ti-sea text');
+  const name = () => {
+    const box = drawing.viewBox.baseVal, unit = Math.min(drawing.clientWidth / box.width, drawing.clientHeight / box.height);
+    if (unit) { label.style.fontSize = `${13 / unit}px`; label.setAttribute('y', String(12 + 14 / unit)); }
+  };
+  addEventListener('resize', name);
+  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); name(); } }).observe(drawing);
+  const draw = () => {
+    const d = 2 ** Number(slider.value);
+    f = tidePull(d); rx = 56 + 3.5 * f; ry = 56 - 0.7 * f;
+    sea.setAttribute('rx', String(rx)); sea.setAttribute('ry', String(ry));
+    moon.setAttribute('transform', `translate(${70 + 100 * d} 0)`);
+    name();
+    // the pull left over once the Earth's own fall is taken away: outwards at both ends, inwards at top and bottom
+    pulls.setAttribute('d', [arrow(rx + 2, 0, 2 * f + 1.5, 0), arrow(-rx - 2, 0, -2 * f - 1.5, 0), arrow(0, -ry - 2 - (f + 1), 0, f + 1), arrow(0, ry + 2 + (f + 1), 0, -f - 1)].join(''));
+    wave.setAttribute('d', `M${Array.from({ length: 101 }, (_, i) => `${i} ${(SPAN - f * Math.cos((4 * Math.PI * i) / 100)).toFixed(3)}`).join('L')}`);
+    value.textContent = `${(Math.round(Math.round(MOON_KM / 1000) * d) * 1000).toLocaleString('en-GB')} km`;
+    const times = d.toFixed(2);
+    told(Math.abs(Number(slider.value)) < 0.005 ? 'This is the Moon as it is. The far side bulges almost as much as the near side, so a coast passes through two high tides a day.'
+      : d < 1 ? `At ${times === '0.50' ? 'half' : `${times} of`} today’s distance the Moon stretches the Earth ${f < 2 ? `${Math.round((f - 1) * 100)}% harder than now` : `${show(f, 2)} times as hard as now`}. Both bulges grow, the far one too.`
+      : `At ${times === '2.00' ? 'twice' : `${times} times`} today’s distance the Moon’s stretching of the Earth is ${Math.round(f * 100)}% of what it is now${f < SUN_TIDE ? ', less than the Sun’s. The Sun would now raise the bigger tide.' : '. Both bulges shrink.'}`);
+    press((b) => Math.abs(Number(b.dataset.v) - Number(slider.value)) < 0.005);
+    rest();
+  };
+  for (const b of presets) b.addEventListener('click', () => { slider.value = b.dataset.v!; draw(); });
+  return { draw };
+}
+
+// Sun and Earth at one scale, then the distance to Neptune as a line, and the distance to the nearest star as that
+// line over and over: one dot for each.
+export function model({ host, slider, value, presets, press, told }: Parts): Control {
+  const field = find<HTMLCanvasElement>(host, '[data-field-of-lines]'), ctx = field.getContext('2d')!;
+  // the grid keeps a margin, so that the two marked dots are whole
+  const STEP = 4, PAD = 5;
+  let shown = 0, cols = 1, id = 0, started = false;
+  const at = (i: number) => [PAD + (i % cols) * STEP, PAD + Math.floor(i / cols) * STEP] as const;
+  const mark = (i: number, colour: string) => { const [x, y] = at(i); ctx.fillStyle = colour; ctx.beginPath(); ctx.arc(x + 1, y + 1, 4, 0, 2 * Math.PI); ctx.fill(); };
+  const upTo = (n: number) => {
+    ctx.fillStyle = 'rgba(236,231,220,.42)';
+    for (let i = Math.max(1, shown); i < Math.min(n, NEPTUNES_TO_STAR - 1); i++) ctx.fillRect(...at(i), 2, 2);
+    shown = n;
+    mark(0, '#ffc46b');
+    if (n >= NEPTUNES_TO_STAR) mark(NEPTUNES_TO_STAR - 1, '#ff6a48');
+  };
+  const size = () => {
+    const W = field.clientWidth;
+    if (!W) return;
+    const dpr = Math.min(2, devicePixelRatio || 1), was = shown;
+    cols = Math.floor((W - 2 * PAD) / STEP);
+    const H = Math.ceil(NEPTUNES_TO_STAR / cols) * STEP + 2 * PAD;
+    field.style.height = `${H}px`;
+    field.width = Math.round(W * dpr); field.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    shown = 0;
+    if (was) upTo(was);
+  };
+  // once, when the grid comes into view, the dots run from the first to the star
+  const fill = () => {
+    if (started) return;
+    started = true; size();
+    if (still()) return upTo(NEPTUNES_TO_STAR);
+    let from = 0;
+    const step = (now: number) => {
+      from ||= now;
+      const t = Math.min(1, (now - from) / 2600);
+      upTo(Math.max(1, Math.round(NEPTUNES_TO_STAR * t)));
+      id = t < 1 ? requestAnimationFrame(step) : 0;
+    };
+    id = requestAnimationFrame(step);
+  };
+  addEventListener('resize', size);
+  addEventListener('beforeprint', () => { cancelAnimationFrame(id); started = true; size(); upTo(NEPTUNES_TO_STAR); });
+  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); size(); } }, { rootMargin: '900px' }).observe(field);
+  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); fill(); } }, { rootMargin: '0px 0px -120px 0px' }).observe(field);
+  const each = (name: string) => find<HTMLElement>(host, `[data-is="${name}"]`);
+  const kinds = [...host.querySelectorAll<SVGElement>('[data-kind]')];
+  const draw = () => {
+    const like = presets.find((b) => Math.abs(Number(b.dataset.v) - Number(slider.value)) < 0.006);
+    const sun = like ? Number(like.dataset.m) : 10 ** Number(slider.value);
+    const size = sun < 1 ? `${Number((sun * 100).toPrecision(2))}\u00a0cm` : `${Number(sun.toPrecision(2))}\u00a0m`;
+    value.textContent = size;
+    const grain = `${Number((sun * IN_SUNS.earthWidth * 1000).toPrecision(2))}\u00a0mm`;
+    const earth = farText(sun * IN_SUNS.earth), neptune = farText(sun * IN_SUNS.neptune), star = farText(sun * IN_SUNS.star);
+    each('sun').textContent = `Sun, ${size}`; each('grain').textContent = `Earth, ${grain}`;
+    each('earth').textContent = `Earth, ${earth}`; each('neptune').textContent = `Neptune, ${neptune}`;
+    each('line').textContent = neptune; each('star').textContent = star;
+    for (const k of kinds) k.style.display = like && k.dataset.kind === like.dataset.kindOf ? '' : 'none';
+    told(`With the Sun ${like ? `as ${like.dataset.name}` : `${size} across`}, the Earth is a ${sun * IN_SUNS.earthWidth < 0.005 ? 'speck' : 'bead'} ${grain} wide, ${earth} away, and Neptune is ${neptune} off. The nearest star is ${star} away, ${likeOnEarth((sun * IN_SUNS.star) / 1000)}.`);
+    press((b) => b === like);
+  };
+  for (const b of presets) b.addEventListener('click', () => { slider.value = b.dataset.v!; draw(); });
+  return { draw };
+}
+
+export function hole({ host, slider, value, presets, press, told }: Parts): Control {
+  const fall = find<HTMLInputElement>(host, '[data-fall]'), button = find<HTMLButtonElement>(host, '[data-drop]');
+  const faller = find<SVGGElement>(host, '[data-faller]'), man = find<SVGGElement>(host, '[data-man]'), thread = find<SVGPathElement>(host, '[data-thread]');
+  const snap = find<SVGPathElement>(host, '[data-snap]'), figure = find<HTMLElement>(host, '[data-pull]'), far = find<HTMLElement>(host, '[data-far]'), mark = find<HTMLElement>(host, '[data-mark]'), feel = find<HTMLElement>(host, '[data-feel]');
+  let id = 0;
+  // the astronaut's feet: far away on the right (a thousand edge radii), the edge on the left, ten times nearer at each third
+  const at = (radii: number) => 117 + (Math.min(3, Math.log10(radii)) / 3) * 193;
+  const draw = () => {
+    const like = presets.find((b) => Math.abs(Number(b.dataset.v) - Number(slider.value)) < 0.006);
+    const suns = like ? Number(like.dataset.m) : Number((10 ** Number(slider.value)).toPrecision(2));
+    value.textContent = suns >= 1e9 ? `${Number((suns / 1e9).toPrecision(2))}\u00a0billion Suns` : suns >= 1e6 ? `${Number((suns / 1e6).toPrecision(2))}\u00a0million Suns` : `${suns.toLocaleString('en-GB')}\u00a0Suns`;
+    const radii = 10 ** (3 * (1 - Number(fall.value))), now = stretchAt(suns, radii), atEdge = stretchAt(suns), breaks = atEdge >= 100, out = breaks ? breaksAt(suns) : 1;
+    const torn = now >= 100;
+    // longer and thinner as the pull grows, then a thread
+    const long = 1 + 1.6 * Math.max(0, Math.min(1, (Math.log10(now) + 1) / 3));
+    faller.setAttribute('transform', `translate(${at(radii)} 100)`);
+    man.setAttribute('transform', `scale(${long} ${1 / long ** 0.8})`);
+    man.style.display = torn ? 'none' : ''; thread.style.display = torn ? '' : 'none';
+    snap.style.display = breaks && out <= 1000 ? '' : 'none';
+    snap.setAttribute('transform', `translate(${at(out)} 0)`);
+    mark.textContent = breaks ? 'Dashed line: where you break' : 'Where the black begins: the edge';
+    figure.textContent = now >= 1e6 ? `${Number((now / 1e6).toPrecision(2)).toLocaleString('en-GB')} million` : now >= 0.0001 ? now.toLocaleString('en-GB', { maximumSignificantDigits: 2 }) : 'under 0.0001';
+    far.textContent = radii <= 1.001 ? `You are at the edge, ${farKm(edgeKm(suns))} out` : `You are ${farKm(radii * edgeKm(suns))} from the centre`;
+    feel.textContent = now < 0.01 ? 'Far too little to feel.' : now < 1 ? 'A tug you might notice.' : now < 10 ? 'A stretch you would clearly feel.' : now < 100 ? 'A dangerous stretch.' : 'Past the breaking point used here.';
+    fall.setAttribute('aria-valuetext', `${far.textContent}. Pull on your feet over your head: ${figure.textContent} times your weight. ${feel.textContent}`);
+    const where = farKm(out * edgeKm(suns)), wide = farKm(2 * edgeKm(suns)), there = radii <= 1.02;
+    told(torn ? `Torn apart. You broke up ${where} from the centre, before you reached the edge: the pull of this black hole changes that sharply.`
+      : breaks ? `Still in one piece, but you will break up ${where} from the centre, outside an edge that is only ${wide} across.`
+      : there ? (atEdge >= 1 ? 'You crossed the edge in one piece, though stretched hard. Nothing that crosses it can get back out, not even light.'
+        : atEdge >= 0.01 ? 'You crossed the edge in one piece, with no more than a tug. Nothing that crosses it can get back out, not even light. The trouble comes later, inside.'
+        : 'You crossed the edge in one piece and felt nothing. Nothing that crosses it can get back out, not even light. The trouble comes later, inside.')
+      : atEdge >= 1 ? 'Falling. You will reach the edge in one piece, but stretched hard.'
+      : atEdge >= 0.01 ? 'Falling. You will reach the edge in one piece, feeling no more than a tug.'
+      : 'Falling, and feeling nothing. This black hole is so wide that its pull hardly differs between your head and your feet.');
+    press((b) => b === like);
+    if (!id) button.textContent = rest();
+  };
+  const rest = () => (Number(fall.value) >= 1 ? 'Fall again' : still() ? 'Fall a step' : 'Fall in');
+  const stop = () => { cancelAnimationFrame(id); id = 0; button.textContent = rest(); };
+  button.addEventListener('click', () => {
+    if (id) return stop();
+    if (Number(fall.value) >= 1) fall.value = '0';
+    else if (still()) fall.value = String(Math.min(1, Number(fall.value) + 1 / 6));
+    if (still()) return draw();
+    const start = Number(fall.value);
+    let from = 0;
+    button.textContent = 'Stop';
+    const step = (t: number) => {
+      from ||= t;
+      const p = Math.min(1, start + (t - from) / 7000);
+      fall.value = String(p); draw();
+      if (p < 1) id = requestAnimationFrame(step); else stop();
+    };
+    id = requestAnimationFrame(step);
+  });
+  fall.addEventListener('input', () => { stop(); draw(); });
+  for (const b of presets) b.addEventListener('click', () => { stop(); slider.value = b.dataset.v!; fall.value = '0'; draw(); });
+  stop();
+  return { draw, back: () => { stop(); fall.value = '0'; } };
+}
+const farKm = (km: number) => (km >= 1e12 ? `${Number((km / 1e12).toPrecision(2))}\u00a0trillion km` : km >= 1e9 ? `${Number((km / 1e9).toPrecision(2))}\u00a0billion km` : km >= 1e6 ? `${Number((km / 1e6).toPrecision(2))}\u00a0million km` : `${Number(km.toPrecision(2)).toLocaleString('en-GB')}\u00a0km`);
+
+export function dwarf({ host, slider, value, presets, press, told }: Parts): Control {
+  const ball = find<SVGCircleElement>(host, '[data-dwarf]'), glow = find<SVGCircleElement>(host, '[data-glow]'), gone = find<SVGGElement>(host, '[data-gone]'), tag = find<SVGTextElement>(host, '[data-tag]');
+  const figures = find<HTMLElement>(host, '[data-figures]'), spoon = find<HTMLElement>(host, '[data-spoon]');
+  const width = find<HTMLElement>(host, '[data-width]'), weight = find<HTMLElement>(host, '[data-g]');
+  const draw = () => {
+    const suns = Number(slider.value), over = suns >= 1.4;
+    value.textContent = `${suns.toFixed(2)} Suns`;
+    const km = over ? 0 : dwarfKm(suns), times = km / EARTH_KM;
+    ball.setAttribute('r', String(over ? 0 : km * PER_KM / 2));
+    glow.setAttribute('r', String(over ? 0 : km * PER_KM * 0.85));
+    gone.style.display = over ? '' : 'none';
+    tag.textContent = over ? 'No white dwarf' : 'White dwarf';
+    if (!over) width.textContent = `${Number(km.toPrecision(2)).toLocaleString('en-GB')} km`;
+    const g = over ? 0 : Number(dwarfG(suns).toPrecision(2)), t = over ? 0 : Number(teaspoonTonnes(suns).toPrecision(2));
+    if (!over) weight.textContent = g >= 1e6 ? `${g / 1e6} million × Earth’s` : `${g.toLocaleString('en-GB')} × Earth’s`;
+    const like = t < 1 ? 'a horse' : t < 3 ? 'a car' : t < 8 ? 'an elephant' : t < 20 ? 'a double-decker bus' : t < 45 ? 'a loaded lorry' : t < 200 ? 'a blue whale' : 'a loaded jumbo jet';
+    // two lines at every mass, so the block keeps its height
+    if (!over) spoon.textContent = `${t.toLocaleString('en-GB')} tonnes\nlike ${like}`;
+    figures.classList.toggle('ti-over', over);
+    slider.setAttribute('aria-valuetext', over ? `${value.textContent}: no white dwarf can be this heavy.` : `${value.textContent}: ${width.textContent} wide. A teaspoon of it would weigh ${spoon.textContent}.`);
+    const size = Math.abs(times - 1) < 0.05 ? 'about as wide as the Earth' : times > 1 ? `${times.toFixed(1)} times as wide as the Earth` : `${Math.round(times * 100)}% as wide as the Earth`;
+    told(over ? 'Too heavy: no white dwarf can hold this up. Feed one towards this weight and it is thought to blow itself apart as a supernova.'
+      : suns >= 1.25 ? `Nearly at the limit, and only ${size}. A little more mass now shrinks it fast.`
+      : `${suns.toFixed(2)} Suns of matter in a ball ${size}. Add more and it gets smaller, not bigger.`);
+    press((b) => Math.abs(Number(b.dataset.v) - suns) < 0.005);
+  };
+  for (const b of presets) b.addEventListener('click', () => { slider.value = b.dataset.v!; draw(); });
+  return { draw };
+}
