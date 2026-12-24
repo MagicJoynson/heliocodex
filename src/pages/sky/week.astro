@@ -296,11 +296,16 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
   .events .wait { color: var(--ink-faint); font: 300 1.1rem/1.5 var(--r-serif); }
   .ev { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: .4rem 2.2rem; padding: 1.35rem 0 1.5rem; border-top: 1px solid var(--rule); position: relative; }
   .ev:first-child { border-top: 0; padding-top: .2rem; }
+  /* two to a line where there is room, in time order across and then down */
+  @media (min-width: 1100px) {
+    .events { max-width: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 4rem; }
+    .ev, .ev:first-child { grid-template-columns: 8rem minmax(0, 1fr); gap: .4rem 1.4rem; align-content: start; border-top: 1px solid var(--rule); padding: 1.35rem 0 1.5rem; }
+  }
   .ev .when { display: block; font: 400 .9375rem/1.5 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); }
   .ev .when b { display: block; font-weight: 400; color: var(--accent); }
   .ev h3 { font: 400 1.4rem/1.25 var(--r-serif); margin: 0 0 .35rem; color: var(--ink); }
   .ev p { font: 300 1.08rem/1.6 var(--r-serif); color: var(--ink-soft); margin: 0; max-width: 40rem; }
-  .ev p.see3d { font: 400 .9375rem/1.5 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; margin: .7rem 0 0; }
+  .ev p.see3d { font: 400 1.0625rem/1.5 'Spectral', 'Spectral Fallback', Georgia, serif; margin: .7rem 0 0; }
   .see3d a { display: inline-block; padding: .35rem 0; color: var(--accent); text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; }
   .see3d a:hover, .see3d a:focus-visible { color: var(--ink); }
   .ev-meteors h3::before, .ev-moon h3::before, .ev-planets h3::before, .ev-sun h3::before, .ev-orbit h3::before { display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; margin-right: .6rem; vertical-align: .08em; content: ''; background: var(--ink-faint); }
@@ -350,7 +355,7 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
   table.met td, table.ecl td { font: 300 1.02rem/1.4 var(--r-serif); color: var(--ink-soft); padding: .65rem 1rem .65rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
   table.met tr.on th { color: var(--accent); }
   table.met tr.on th::after { content: ' · active now'; font: 400 .9375rem/1 var(--r-mono); letter-spacing: .04em; color: var(--accent); }
-  .swipe { display: none; font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin: 0; }
+  .swipe { display: none; font: 400 1.0625rem/1.4 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--accent); margin: 0; }
   .table-scroll { background: linear-gradient(to right, #0b0b0c 30%, transparent), linear-gradient(to left, #0b0b0c 30%, transparent) 100% 0, radial-gradient(farthest-side at 0 50%, rgba(233,196,138,.28), transparent), radial-gradient(farthest-side at 100% 50%, rgba(233,196,138,.28), transparent) 100% 0; background-repeat: no-repeat; background-size: 2.4rem 100%, 2.4rem 100%, .9rem 100%, .9rem 100%; background-attachment: local, local, scroll, scroll; }
   .fine { font: 300 .98rem/1.55 var(--r-serif); color: var(--ink-faint); max-width: 48rem; margin: 0; }
   .how .prose { max-width: 44rem; }

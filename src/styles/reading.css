@@ -20,7 +20,7 @@ body:has(.reading) { background: #0b0b0c; }
 .reading a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .reading p { max-width: none; }
 
-.label { font: 400 .9375rem/1.5 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); margin: 0; }
+.label { font: 400 1.0625rem/1.5 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink-faint); margin: 0; }
 .label a { text-decoration: none; color: inherit; }
 .label a:hover { color: var(--accent); }
 
@@ -38,7 +38,7 @@ body:has(.reading) { background: #0b0b0c; }
 .row.wide { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; padding: 2.6rem 0 3rem; }
 .row.wide > .hang { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem 2rem; }
 .row.wide > .hang .note, .row.wide > .hang .about { margin: 0; max-width: 36rem; }
-.row.wide > .hang .more { font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; color: var(--accent); }
+.row.wide > .hang .more { font: 400 1.0625rem/1.4 'Spectral', 'Spectral Fallback', Georgia, serif; text-decoration: none; color: var(--accent); }
 .row.wide > .hang .more:hover { text-decoration: underline; }
 /* cards: a picture, a name and a line, used for anything you browse */
 .cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.2rem 1.6rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--card-min, 16rem)), 1fr)); }
@@ -197,3 +197,29 @@ body:has(.reading-head.with-pic) { overflow-x: clip; }
 .reading .fold-btn[aria-expanded='false']::after { content: '+' / ''; margin-left: .6rem; }
 .reading .fold-btn[aria-expanded='true']::after { content: '−' / ''; margin-left: .6rem; }
 .reading .fold-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* How reading pages use a wide window (HR-022). Lesson pages keep a layout of their own and are left out by :has(> .opener).
+   The opening: the title on the left and what the page is for on the right, so neither half is empty. */
+@media (min-width: 1100px) {
+  .reading > .reading-head:not(.with-pic, .own-head) { max-width: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 4rem; align-items: end; }
+  .reading > .reading-head:not(.with-pic, .own-head) > * { grid-column: 2; }
+  .reading > .reading-head:not(.with-pic, .own-head) > :is(.label:first-child, nav:first-child) { grid-column: 1 / -1; grid-row: 1; }
+  .reading > .reading-head:not(.with-pic, .own-head) > h1 { grid-column: 1; grid-row: 1 / span 6; margin-bottom: 0; align-self: start; }
+  .reading > .reading-head:not(.with-pic, .own-head):has(> :is(.label, nav):first-child) > h1 { grid-row: 2 / span 6; }
+  /* two short parts side by side, each under its own heading */
+  .pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 4rem; }
+  .pairs > .row { display: block; }
+  .pairs > .row > .hang { margin-bottom: 1.2rem; }
+  .pairs > .tall { grid-row: span 2; }
+  .pairs:has(> .tall) { grid-template-rows: auto auto 1fr; }
+  /* prose under a heading that has the full width runs in two columns */
+  .reading:not(:has(> :is(.opener, .level))) .row.wide > .prose:has(> :nth-child(2)) { max-width: none; columns: 2; column-gap: 4rem; }
+}
+/* From here a row has room for two columns of text beside its heading. A part is short, so both columns are on screen at once. */
+@media (min-width: 1700px) {
+  .reading:not(:has(> :is(.opener, .level))) .row:not(.wide, .with-side, .legal, .craft-row, .log-row, .pairs > *) { grid-template-columns: minmax(0, var(--margin-col)) minmax(0, 1fr); }
+  .reading:not(:has(> :is(.opener, .level))) .row:not(.wide, .with-side, .legal, .craft-row, .log-row, .pairs > *) > .prose:has(> :nth-child(2)) { max-width: none; columns: 2; column-gap: 4rem; }
+}
+.row > .prose p { orphans: 3; widows: 3; }
+.row > .prose :is(figure, table, .table-scroll, details, li) { break-inside: avoid; }
+.row > .prose :is(h3, h4) { break-after: avoid; }

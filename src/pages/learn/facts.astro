@@ -39,7 +39,8 @@ const basisNote = { measured: '', 'worked-out': 'Worked out', theory: 'From a mo
 </Reading>
 
 <style>
-  .facts { display: grid; gap: 1.7rem; }
+  .facts { display: grid; gap: 1.7rem 4rem; }
+  @media (min-width: 1700px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .facts li { scroll-margin-top: calc(var(--header-h) + 1rem); }
   .row { scroll-margin-top: calc(var(--header-h) + 3.5rem); }
   .facts p:first-child { font: 300 var(--fs-body)/1.58 var(--r-serif); color: var(--ink); margin: 0 0 .4rem; }

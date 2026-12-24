@@ -159,20 +159,20 @@ const pages = Math.ceil(stars.length / PER_PAGE);
   .cat-head { max-width: 52rem; margin-bottom: clamp(20px, 3vw, 32px); }
   .cat-head h1 { font: 300 clamp(1.8rem, 3.2vw, 2.6rem)/1.1 var(--r-serif); margin: 0 0 .9rem; text-wrap: balance; }
   .cat-head .lead { font: 300 clamp(1.08rem, 1rem + .3vw, 1.25rem)/1.55 var(--r-serif); color: var(--ink-soft); margin: 0; }
-  .cat-fold > summary { font: 400 .9375rem/1 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); cursor: pointer; padding: 14px 0; min-height: 44px; list-style: none; border-top: 1px solid var(--rule); }
+  .cat-fold > summary { font: 400 1.0625rem/1 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--accent); cursor: pointer; padding: 14px 0; min-height: 44px; list-style: none; border-top: 1px solid var(--rule); }
   .cat-fold > summary::-webkit-details-marker { display: none; }
   .cat-fold > summary::after { content: ' +'; }
   .cat-fold[open] > summary::after { content: ' −'; }
   .cat-fold[hidden] { display: none; }
   .cat-controls { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: end; padding: 4px 0 18px; border-bottom: 1px solid var(--rule); }
-  .f { display: grid; gap: 5px; font: 400 .9375rem/1 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+  .f { display: grid; gap: 5px; font: 400 1.0625rem/1 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink-faint); }
   .f input, .f select { font: 400 1rem/1.2 var(--r-serif); color: var(--ink); background: transparent; border: 1px solid var(--rule); border-radius: 3px; padding: 9px 10px; min-height: 44px; letter-spacing: 0; text-transform: none; }
   .f select option { background: #0e1018; color: var(--ink); }
   .f-q input { min-width: 12rem; }
   .c { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font: 400 1rem/1.2 var(--r-serif); color: var(--ink-soft); }
   .c input { width: 20px; height: 20px; accent-color: var(--accent); }
-  .reset { font: 400 .9375rem/1 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); background: none; border: 0; border-bottom: 1px solid rgba(255,179,71,.5); padding: 12px 0 6px; cursor: pointer; min-height: 44px; }
-  .cat-count { font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); margin: 14px 0 6px; }
+  .reset { font: 400 1.0625rem/1 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--accent); background: none; border: 0; border-bottom: 1px solid rgba(255,179,71,.5); padding: 12px 0 6px; cursor: pointer; min-height: 44px; }
+  .cat-count { font: 400 1.0625rem/1.4 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink-faint); margin: 14px 0 6px; }
   .cat-wrap { overflow-x: auto; }
   .cat { width: 100%; border-collapse: collapse; font: 400 1rem/1.35 var(--r-serif); }
   .cat :global(th), .cat :global(td) { text-align: left; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
@@ -187,8 +187,8 @@ const pages = Math.ceil(stars.length / PER_PAGE);
   .cat :global(tbody th a:hover), .cat :global(tbody th a:focus-visible) { color: var(--accent); border-bottom-color: var(--accent); }
   .cat :global(td) { color: var(--ink-soft); }
   .cat :global(.go) { white-space: nowrap; }
-  .cat :global(.go a) { display: inline-flex; align-items: center; min-height: 24px; font: 400 .9375rem/1.2 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(255,179,71,.5); padding-bottom: 2px; }
-  .cat-pages { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.6rem; margin: 1.2rem 0 0; font: 400 .9375rem/1.3 var(--r-mono); letter-spacing: .1em; text-transform: uppercase; }
+  .cat :global(.go a) { display: inline-flex; align-items: center; min-height: 24px; font: 400 1.0625rem/1.2 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(255,179,71,.5); padding-bottom: 2px; }
+  .cat-pages { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.6rem; margin: 1.2rem 0 0; font: 400 1.0625rem/1.3 'Spectral', 'Spectral Fallback', Georgia, serif; }
   .cat-pages[hidden] { display: none; }
   .cat-pages span { color: var(--ink-faint); }
   .cat-pages button { font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--accent); background: none; border: 0; border-bottom: 1px solid rgba(255,179,71,.5); min-height: 44px; min-width: 44px; padding: 0; cursor: pointer; }

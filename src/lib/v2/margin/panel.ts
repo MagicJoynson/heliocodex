@@ -7,6 +7,7 @@ import type { Context, Engine } from '../engine/index';
 import type { SystemFile } from '../engine/planet-systems';
 import type { Body } from '../atlas/types';
 import { allBodies } from '../../../data/bodies/index';
+import { moonCount } from '../../../data/moon-counts';
 import { fmtKm } from '../atlas/chart';
 import { fmtAu } from '../atlas/sun';
 import { LIGHT_YEAR_M, RULES, TOP } from '../atlas/ruler';
@@ -40,7 +41,7 @@ const BASIS = { measured: '', 'worked-out': 'Worked out', theory: 'From a model'
 /** One plain sentence on what a body is, from the data. */
 function whatIs(b: Body): string {
   const wide = b.meanRadiusKm ? `${fmtKm(b.meanRadiusKm * 2)} wide` : '';
-  const n = moonsOf(b.id).length;
+  const n = Math.max(moonCount(b.id), moonsOf(b.id).length); // the site's one count, which includes a moon with no orbit published yet
   const moons = n === 0 ? '' : n === 1 ? ' It has one moon.' : ` It has ${n} known moons.`;
   if (b.kind === 'star') return `The star at the centre of the Solar System, ${wide}.`;
   if (b.kind === 'planet') return `A planet, ${wide}.${moons || ' It has no moons.'}`;

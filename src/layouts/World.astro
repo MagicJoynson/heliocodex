@@ -328,11 +328,10 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
       .wgroup { display: flex; gap: clamp(12px, 1.6vw, 22px); }
       .wgroup + .wgroup { padding-left: clamp(12px, 1.6vw, 22px); border-left: 1px solid rgba(255,255,255,.22); }
       .wgroup[data-group='explore'] a { color: var(--ink); }
-      .wmenu-h { font: 400 .9375rem/1 var(--mono); letter-spacing: .14em; color: var(--ink-faint, #a8a296); margin: 12px 16px 2px; }
+      .wmenu-h { font: 400 1.0625rem/1 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink-faint, #a8a296); margin: 12px 16px 2px; }
       .wnav a[aria-current] { color: var(--ink); }
-      .wmenu-btn { display: none; font: 400 .9375rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink); background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.25); border-radius: 999px; padding: 9px 14px; cursor: pointer; }
+      .wmenu-btn { display: none; font: 400 1.0625rem/1 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink); background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.25); border-radius: 999px; padding: 9px 14px; cursor: pointer; }
       .wmenu { position: fixed; z-index: 11; top: 54px; right: clamp(16px, 4vw, 48px); display: grid; width: min(22rem, calc(100vw - 32px)); background: rgba(8,8,10,.96); border: 1px solid rgba(255,255,255,.16); padding: 6px 0; font: 400 1.02rem/1 var(--serif, 'Spectral', 'Spectral Fallback', Georgia, serif); }
-      .wmenu-h { text-transform: uppercase; }
       .wmenu[hidden] { display: none; }
       .top .mark img { display: block; height: 28px; width: auto; }
       .more { position: relative; z-index: 5; background: var(--night, #0b0b0c); color: var(--ink, #ece7dc); font-family: 'Spectral', 'Spectral Fallback', Georgia, serif; border-top: 1px solid color-mix(in srgb, var(--ink, #ece7dc) 12%, transparent); }
@@ -407,7 +406,7 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
       .more-cards .name { font: 400 1.2rem/1.25 'Spectral', 'Spectral Fallback', Georgia, serif; }
       .more-cards a:hover .name { color: var(--accent, #e9c48a); }
       .more-cards .line { font: 300 .95rem/1.5 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink-soft, #a8a296); }
-      .wfoot { position: relative; z-index: 5; display: flex; flex-wrap: wrap; gap: 10px 22px; padding: 28px var(--pad) 36px; background: rgba(0,0,0,.7); font: 400 .9375rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+      .wfoot { position: relative; z-index: 5; display: flex; flex-wrap: wrap; gap: 10px 22px; padding: 28px var(--pad) 36px; background: rgba(0,0,0,.7); font: 400 1.0625rem/1.4 'Spectral', 'Spectral Fallback', Georgia, serif; }
       .wfoot a { color: var(--ink-soft); text-decoration: none; }
       .wfoot a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
       .wmenu a { color: var(--ink); text-decoration: none; padding: 14px 18px; }

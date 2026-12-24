@@ -18,6 +18,8 @@ export interface Craft {
   lead: string;
   cells: Cell[];
   picture?: { src: string; width: number; height: number; alt: string; caption: string };
+  /** For the list of spacecraft, where the picture is shown small: a closer crop, if the whole one would lose its subject. */
+  close?: Craft['picture'];
   chapters: { title: string; paras: string[] }[];
   /** Pages on this site that go with it: [label, href]. */
   more: [string, string][];
@@ -45,6 +47,11 @@ export const CRAFT: Craft[] = [
       src: '/img/learn/pale-blue-dot-voyager.jpg', width: 1100, height: 1088,
       alt: 'A grainy dark picture crossed by pale bands of light, with one tiny pale speck in the right-hand band.',
       caption: '<b data-k="photograph">A photograph, reprocessed in 2020 from the 1990 frames.</b> The Earth from 40 au away. Voyager 1 took the original on 14 February 1990 from beyond Neptune, 6 billion km out. The Earth is the pale speck in the right-hand band of light, which is sunlight scattered inside the camera. Credit: NASA/JPL-Caltech.',
+    },
+    close: {
+      src: '/img/learn/pale-blue-dot-close.jpg', width: 840, height: 630,
+      alt: 'A single small white dot in the middle of a faint band of light, on a dark, grainy background.',
+      caption: '<b data-k="photograph">A photograph, reprocessed in 2020 from the 1990 frames and cropped here.</b> The dot in the middle is the Earth, photographed by Voyager 1 on 14 February 1990 from 6 billion km away. The band of light is sunlight scattered inside the camera. Credit: NASA/JPL-Caltech.',
     },
     chapters: [
       { title: 'What it was built to do', paras: [

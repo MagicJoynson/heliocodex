@@ -19,7 +19,7 @@ const lessons = Object.fromEntries((await allLessons()).map((l) => [l.id, [l.dat
   :global(html.has-continue) .continue[hidden] { display: block; visibility: hidden; }
   .continue a { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .8rem; min-height: 44px; box-sizing: border-box; padding: .6rem 1rem; border: 1px solid rgba(233,196,138,.55); border-radius: 2px; background: rgba(7,8,13,.82); color: #ebe6db; text-decoration: none; font: 400 1.2rem/1.35 'Spectral', 'Spectral Fallback', Georgia, serif; }
   .continue a:hover, .continue a:focus-visible { border-color: #ffb347; color: #ffb347; }
-  .continue-k { font: 400 .8125rem/1.4 'IBM Plex Mono', 'Plex Fallback', ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; color: #ffb347; }
+  .continue-k { font: 400 1.0625rem/1.4 'Spectral', 'Spectral Fallback', Georgia, serif; color: #ffb347; }
   /* on the home page: one quiet line under the two buttons */
   .continue-line a { min-height: 44px; margin-top: .5rem; padding: .6rem 0 0; border: 0; background: none; font-size: 1.0625rem; color: #cfc9bc; }
   .continue-line .continue-k { font: inherit; letter-spacing: 0; text-transform: none; color: #a8a296; }
