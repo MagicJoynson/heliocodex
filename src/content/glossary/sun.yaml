@@ -164,6 +164,11 @@ terms:
     short: "The bubble that the solar wind blows in the thin gas between the stars."
     more: "Voyager 1 crossed its edge in 2012 at about 122 au from the Sun, and Voyager 2 in 2018 at about 119 au."
     see: [solar-wind, heliopause]
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, Voyager’s interstellar mission", url: "https://science.nasa.gov/mission/voyager/interstellar-mission/" }
+        - { label: "Dialynas and others, Voyager 2’s crossing of the heliopause", url: "https://arxiv.org/abs/1907.03425" }
   - id: heliopause
     term: Heliopause
     short: "The edge of the heliosphere, where the solar wind is stopped by the gas between the stars."
