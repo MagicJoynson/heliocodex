@@ -1,45 +1,26 @@
-"""Build public/data/stars.bin from the Yale Bright Star Catalogue (5th ed., BSC5P via NASA HEASARC).
+"""Build public/data/stars.bin, the bright stars behind the planet scenes, from the HYG star database already in
+public/data/deep/stars.bin (HYG v4.4, D. Nash, CC BY-SA 4.0; see scripts/data/build-deep.py).
 
-Download first:
-  curl -LO https://heasarc.gsfc.nasa.gov/FTP/heasarc/dbase/tdat_files/heasarc_bsc5p.tdat.gz && gunzip heasarc_bsc5p.tdat.gz
-  python3 scripts/build-stars.py heasarc_bsc5p.tdat
+  python3 scripts/build-stars.py
 
-Output: little-endian float32 records [x, y, z, vmag, b_minus_v], unit vectors in ecliptic J2000
-coordinates with y towards the north ecliptic pole (the same frame as the solar-system scene).
+Every star of apparent magnitude 6.5 or brighter, brightest first. Output: little-endian float32 records
+[x, y, z, vmag, b_minus_v], unit vectors in ecliptic J2000 coordinates with y towards the north ecliptic pole
+(the same frame as the solar-system scene). A star with no usable distance in HYG is not in the source file.
 """
-import math, struct, sys
+import math, struct
 
-src = sys.argv[1] if len(sys.argv) > 1 else 'heasarc_bsc5p.tdat'
-lines = open(src, encoding='latin-1').read().splitlines()
-fields = None
-for l in lines:
-    if l.startswith('line[1]'):
-        fields = l.split('=', 1)[1].split()
-start = lines.index('<DATA>') + 1
-eps = math.radians(23.4392911)
+with open('public/data/deep/stars.bin', 'rb') as f:
+    deep = f.read()
 out = []
-for l in lines[start:]:
-    if l.startswith('<END>') or not l.strip():
+for x, y, z, absmag, bv in struct.iter_unpack('<5f', deep):
+    r = math.sqrt(x * x + y * y + z * z)
+    if r == 0:  # the Sun
         continue
-    v = dict(zip(fields, l.split('|')))
-    try:
-        ra, dec, mag = float(v['ra']), float(v['dec']), float(v['vmag'])
-    except ValueError:
-        continue
-    try:
-        bv = float(v['bv_color'])
-    except ValueError:
-        bv = 0.6
-    a, d = math.radians(ra), math.radians(dec)
-    xe, ye, ze = math.cos(d) * math.cos(a), math.cos(d) * math.sin(a), math.sin(d)
-    # equatorial -> ecliptic
-    xl = xe
-    yl = ye * math.cos(eps) + ze * math.sin(eps)
-    zl = -ye * math.sin(eps) + ze * math.cos(eps)
-    # scene frame: x = xl, y = zl (north ecliptic pole up), z = -yl
-    out.append((xl, zl, -yl, mag, bv))
+    mag = absmag + 5 * math.log10(r) - 5
+    if mag <= 6.5005:
+        out.append((x / r, y / r, z / r, mag, bv))
 out.sort(key=lambda s: s[3])
 with open('public/data/stars.bin', 'wb') as f:
     for s in out:
         f.write(struct.pack('<5f', *s))
-print(len(out), 'stars, brightest', out[0][3], 'faintest', out[-1][3])
+print(len(out), 'stars, brightest', round(out[0][3], 2), 'faintest', round(out[-1][3], 2))

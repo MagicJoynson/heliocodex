@@ -48,7 +48,7 @@ export function createSky(opts: { catalogue?: boolean } = {}) {
   glow.renderOrder = -20;
   scene.add(glow);
 
-  // ---- stars: the Yale Bright Star Catalogue, as instanced sprites
+  // ---- stars: the brighter stars of the HYG database, as instanced sprites
   if (opts.catalogue !== false) fetch('/data/stars.bin').then((r) => r.arrayBuffer()).then((buf) => {
     const f = new Float32Array(buf);
     const n = f.length / 5;
