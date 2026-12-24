@@ -83,7 +83,7 @@ The Earth-by-night map is built from NASA's Black Marble, and the Earth-by-day m
 
 ## 4. Star, galaxy and sky data
 
-We read the licences of HYG, Solar System Scope, exoplanet.eu, the Sloan survey, d3-celestial, Hipparcos, Gaia and NASA’s media guidelines at their sources on 24 December 2026.
+We read the licences of Solar System Scope, exoplanet.eu, the Sloan survey, d3-celestial, Hipparcos, Gaia and NASA’s media guidelines at their sources on 24 December 2026.
 
 | What | Where from | Licence or terms |
 | --- | --- | --- |
