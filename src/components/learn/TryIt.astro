@@ -351,11 +351,15 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
     {kind === 'fuel' && (
       <div class="ti-view ti-fuel">
         <svg viewBox="0 0 360 270" aria-hidden="true">
-          <g data-jets></g>
-          <g data-stack></g>
-          <g data-nose><path class="ti-shroud" d="M-20 0Q-20 -32 0 -40Q20 -32 20 0z" /><path class="ti-capsule" d="M-9 -5L-5 -19Q0 -23 5 -19L9 -5z" /><circle class="ti-port" cx="0" cy="-13" r="2.6" /></g>
-          <rect data-key class="ti-cargopart" x="132" y="126" width="12" height="12" /><rect data-key class="ti-fuelpart" x="132" y="150" width="12" height="12" /><rect data-key class="ti-drypart" x="132" y="174" width="12" height="12" />
-          <text x="150" y="161" data-part></text><text x="150" y="185" data-part></text><text x="150" y="137" data-part></text>
+          <rect width="360" height="270" data-sky />
+          <path class="ti-bgstars" data-stars d="M26 30h.01M122 52h.01M168 18h.01M214 78h.01M252 34h.01M300 96h.01M340 58h.01M196 140h.01M322 168h.01M140 112h.01M48 96h.01M268 122h.01" />
+          <circle class="ti-moonball" cx="318" cy="70" r="20" data-moon />
+          <circle class="ti-curve" cx="180" cy="900" r="600" data-curve />
+          <g data-ground><path class="ti-land" d="M0 242H360V270H0z" /><path class="ti-tower" d="M22 242V96M30 242V96M22 110l8 14M30 110l-8 14M22 150l8 14M30 150l-8 14M22 190l8 14M30 190l-8 14M22 110h22" /></g>
+          <g data-rocket><g data-stack></g><g data-nose><path class="ti-shroud" d="M-20 0Q-20 -30 0 -40Q20 -30 20 0z" /><path class="ti-capsule" d="M-9 -5L-5 -19Q0 -23 5 -19L9 -5z" /><circle class="ti-port" cx="0" cy="-13" r="2.6" /></g></g>
+          <g data-legend><rect data-key class="ti-cargopart" x="132" y="126" width="12" height="12" /><rect data-key class="ti-fuelpart" x="132" y="150" width="12" height="12" /><rect data-key class="ti-drypart" x="132" y="174" width="12" height="12" />
+            <text x="150" y="161" data-part></text><text x="150" y="185" data-part></text><text x="150" y="137" data-part></text></g>
+          <text class="ti-end" x="352" y="22" data-flight></text><text class="ti-end ti-outcome" x="352" y="42" data-flight></text>
         </svg>
         <button type="button" class="ti-drop" data-launch>Launch</button>
         <div class="ti-saybox ti-pulls-you">

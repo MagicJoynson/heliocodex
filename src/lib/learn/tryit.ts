@@ -244,7 +244,7 @@ export const shipTrip = (nines: number, ly: number): { beta: number; home: numbe
  */
 export const FUELS = { k: { pad: 2.9, up: 3.4, dry: 0.05 }, h: { pad: 4.1, up: 4.2, dry: 0.1 } };
 export type Burn = 'k' | 'h' | 'm';
-export interface Rocket { cargo: number; fuel: number; each: { share: number; dry: number }[] }
+export interface Rocket { cargo: number; fuel: number; each: { share: number; dry: number }[]; reached: number }
 /**
  * The rocket equation, with the speed shared equally between the stages. `m` is kerosene below and hydrogen above, as in
  * the Saturn V. Shares are of the launch mass; `cargo` is 0 when such a rocket cannot get there even with nothing on top.
@@ -254,8 +254,10 @@ export const rocket = (speed: number, burn: Burn, stages: number): Rocket => {
     const f = FUELS[burn === 'm' ? (i ? 'h' : 'k') : burn], ve = i ? f.up : f.pad;
     return { dry: f.dry, kept: (Math.exp(-speed / (stages * ve)) - f.dry) / (1 - f.dry) };
   });
-  if (parts.some((q) => q.kept <= 0)) return { cargo: 0, fuel: parts.reduce((n, q) => n + (1 - q.dry) / stages, 0), each: parts.map((q) => ({ share: 1 / stages, dry: q.dry })) };
+  // the most it can gain with nothing on top, when that is not enough
+  const most = parts.reduce((n, q, i) => n + (i ? FUELS[burn === 'm' ? 'h' : burn].up : FUELS[burn === 'm' ? 'k' : burn].pad) * Math.log(1 / q.dry), 0);
+  if (parts.some((q) => q.kept <= 0)) return { reached: Math.min(most, speed - 0.1), cargo: 0, fuel: parts.reduce((n, q) => n + (1 - q.dry) / stages, 0), each: parts.map((q) => ({ share: 1 / stages, dry: q.dry })) };
   let left = 1;
   const each = parts.map((q) => { const share = left * (1 - q.kept); left *= q.kept; return { share, dry: q.dry }; });
-  return { cargo: left, fuel: each.reduce((n, q) => n + q.share * (1 - q.dry), 0), each };
+  return { reached: speed, cargo: left, fuel: each.reduce((n, q) => n + q.share * (1 - q.dry), 0), each };
 };

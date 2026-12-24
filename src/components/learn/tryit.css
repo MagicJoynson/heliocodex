@@ -1331,7 +1331,16 @@ html[data-motion="reduce"] [data-try][data-try] .ti-blast, html[data-motion="red
 [data-try][data-try] .ti-bell { fill: #8f8a80; }
 [data-try][data-try] .ti-shroud { fill: #12131a; stroke: #ece7dc; stroke-width: 1.2px; }
 [data-try][data-try] .ti-capsule { fill: #fff; }
-[data-try][data-try] .ti-flame { fill: #9db9ff; }
+[data-try][data-try] .ti-flame { fill: #ffd9a0; }
+[data-try][data-try] .ti-hull { fill: #d9d5cc; }
+[data-try][data-try] .ti-window { fill: #15161d; }
+[data-try][data-try] .ti-fins { fill: #8f8a80; }
+[data-try][data-try] .ti-land { fill: #1d2a22; }
+[data-try][data-try] .ti-tower { fill: none; stroke: #8f8a80; stroke-width: 1.5px; }
+[data-try][data-try] .ti-curve { fill: #1d4270; stroke: #9cc0f0; stroke-width: 2px; }
+[data-try][data-try] .ti-moonball { fill: #cfcbc2; }
+[data-try][data-try] .ti-fuel text.ti-end { text-anchor: end; }
+[data-try][data-try] .ti-fuel text.ti-outcome { fill: var(--accent); }
 [data-try][data-try] .ti-fuelpart { fill: #e9a552; }
 [data-try][data-try] .ti-drypart { fill: #8f8a80; }
 [data-try][data-try] .ti-cargopart { fill: #fff; }

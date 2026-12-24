@@ -430,7 +430,7 @@ export function ship({ host, slider, value, presets, press, told }: Parts): Cont
 }
 
 export function fuel({ host, slider, value, presets, press, told }: Parts): Control {
-  const stack = find<SVGGElement>(host, '[data-stack]'), nose = find<SVGGElement>(host, '[data-nose]'), jets = find<SVGGElement>(host, '[data-jets]');
+  const stack = find<SVGGElement>(host, '[data-stack]'), nose = find<SVGGElement>(host, '[data-nose]');
   const [tFuel, tTank, tCargo] = [...host.querySelectorAll<SVGTextElement>('[data-part]')];
   const big = find<HTMLElement>(host, '[data-big]'), after = find<HTMLElement>(host, '[data-after]'), real = find<HTMLElement>(host, '[data-real-one]');
   const button = find<HTMLButtonElement>(host, '[data-launch]');
@@ -444,61 +444,95 @@ export function fuel({ host, slider, value, presets, press, told }: Parts): Cont
     return e as SVGElement;
   };
   const pc = (x: number) => (x * 100 < 10 ? (x * 100).toFixed(1) : String(Math.round(x * 100))) + '%';
-  let stages: { g: SVGElement; tank: SVGElement; full: number; top: number; bottom: number }[] = [];
-  let flame: SVGElement, queued = 0, width = 40;
-  // how the rocket stands `done` stages into its flight: emptied stages fall away, the burning one drains
+  const rocketG = find<SVGGElement>(host, '[data-rocket]'), sky = find<SVGRectElement>(host, '[data-sky]'), ground = find<SVGGElement>(host, '[data-ground]');
+  const earth = find<SVGCircleElement>(host, '[data-curve]'), stars = find<SVGPathElement>(host, '[data-stars]'), moon = find<SVGCircleElement>(host, '[data-moon]');
+  const legend = find<SVGGElement>(host, '[data-legend]'), [sFar, sWhat] = [...host.querySelectorAll<SVGTextElement>('[data-flight]')];
+  let stages: { g: SVGElement; tank: SVGElement; full: number; bottom: number }[] = [];
+  let flame: SVGElement, queued = 0, tall = 100;
+  let flight = { speed: 9.4, reached: 9.4, ok: true };
+  const clamp01 = (n: number) => Math.max(0, Math.min(1, n));
+  const mix = (a: number[], b: number[], t: number) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(' ')})`;
+  // `done` counts stages burned; anything past the last one is what happens afterwards
   const fly = (done: number) => {
-    const last = stages.length - 1;
+    const n = stages.length, last = n - 1, going = done > 0;
+    const climb = clamp01(done / n), after = clamp01((done - n) / 1.6);
+    const up = flight.ok && flight.speed < 9.3, stays = flight.ok && !up, falls = !stays;
     stages.forEach((q, i) => {
-      const used = Math.max(0, Math.min(1, done - i)), gone = i < last || !nose.dataset.ok ? Math.max(0, Math.min(1, (done - i - 1) * 2.5)) : 0;
+      const used = clamp01(done - i), gone = i < last ? clamp01((done - i - 1) * 1.6) : 0;
       q.tank.setAttribute('y', String(q.bottom - q.full * (1 - used)));
-      q.tank.setAttribute('height', String(Math.max(0, q.full * (1 - used))));
-      const drops = i < last && gone > 0;
-      q.g.setAttribute('transform', drops ? `translate(${-gone * 14} ${gone * 90}) rotate(${-gone * 14} 70 ${q.bottom})` : '');
-      q.g.style.opacity = drops ? String(1 - gone) : '';
+      q.tank.setAttribute('height', String(q.full * (1 - used)));
+      // an emptied stage takes its own engine with it
+      q.g.setAttribute('transform', gone ? `translate(${-gone * 22} ${gone * 130}) rotate(${-gone * 40} 0 ${q.bottom})` : '');
+      q.g.style.opacity = gone ? String(1 - gone * gone) : '';
     });
-    const now = Math.min(last, Math.floor(done)), lit = done > 0 && done < stages.length;
+    const now = Math.min(last, Math.floor(done)), lit = going && done < n;
     flame.style.display = lit ? '' : 'none';
-    if (lit) flame.setAttribute('transform', `translate(70 ${stages[now].bottom + 10}) scale(1 ${0.85 + 0.3 * Math.random()})`);
+    if (lit) flame.setAttribute('transform', `translate(0 ${stages[now].bottom + 8}) scale(1 ${0.85 + 0.3 * Math.random()})`);
+    // off the pad, then leaning over towards level; a rocket too slow to stay up tips on over and comes back
+    const off = clamp01(done / 1.2), lean = up || (stays && flight.speed < 9.3) ? 0 : clamp01((done - 0.4) / (n - 0.4));
+    const x = 70 + 90 * lean + (falls && !up ? 90 * after : 0);
+    let y = 232 - 40 * off * (tall < 140 ? 1 : 0.3);
+    let turn = up ? 180 * clamp01((after - 0.3) / 0.5) : 75 * lean;
+    if (flight.speed < 9.3 && !up) turn = 75 * lean;
+    if (falls) { turn += up ? 0 : 90 * after; y += after * after * 90; }
+    rocketG.setAttribute('transform', `translate(${x} ${y}) rotate(${turn} 0 ${-tall / 2}) scale(${1 - 0.3 * climb})`);
+    sky.setAttribute('fill', mix([35, 64, 107], [5, 5, 9], clamp01(climb * 1.3) * (falls ? 1 - after : 1)));
+    stars.style.opacity = String(going ? clamp01(climb * 1.6 - 0.4) * (falls ? 1 - after * 0.7 : 1) : 0);
+    ground.setAttribute('transform', `translate(0 ${done * 220})`);
+    earth.setAttribute('cy', String(900 - 75 * clamp01((done - 0.3) / (n * 0.7))));
+    moon.style.opacity = String(stays && flight.speed >= 12 ? after : 0);
+    legend.style.display = going ? 'none' : '';
+    const speedNow = flight.reached * climb;
+    sFar.textContent = going ? `${speedNow.toFixed(1)} of ${flight.speed.toFixed(1)} km/s` : '';
+    sWhat.textContent = !going ? '' : done < n ? (n > 1 ? `Stage ${now + 1} of ${n}` : 'Climbing')
+      : !flight.ok ? 'Tanks dry. Falls back' : up ? 'Up, then back down' : flight.speed >= 12 ? 'Off to the Moon' : 'In orbit';
   };
   const draw = () => {
     cancelAnimationFrame(queued);
-    const speed = Number(slider.value), r = rocket(speed, picked.burn, picked.stages), tonnes = r.cargo ? 1 / r.cargo : 0;
+    const speed = Number(slider.value), r = rocket(speed, picked.burn, picked.stages), tonnes = r.cargo ? 1 / r.cargo : 0, vast = tonnes > 200;
     value.textContent = `${speed.toFixed(1)} km a second`;
-    stack.textContent = ''; jets.textContent = '';
+    flight = { speed, reached: r.reached, ok: r.cargo > 0 };
+    stack.textContent = '';
     // the cargo stays one tonne, so the rocket is drawn bigger the more it takes to lift it
-    const size = r.cargo ? Math.max(0, Math.min(1, (Math.log10(tonnes) - 1) / 2)) : 1;
-    const tall = 80 + 110 * size;
-    width = 26 + 30 * size;
-    const x = 70 - width / 2;
-    let y = 232;
-    const body = r.each.reduce((n, q) => n + q.share, 0);
-    stages = r.each.map((q) => {
-      const h = (q.share / body) * tall, g = make('g', {}, stack), bottom = y, full = h * (1 - q.dry);
-      make('rect', { x, y: y - h, width, height: h, class: 'ti-drypart' }, g);
-      const tank = make('rect', { x, y: y - full, width, height: full, class: r.cargo ? 'ti-fuelpart' : 'ti-nogo' }, g);
-      make('rect', { x, y: y - h - 0.6, width, height: 1.2, class: 'ti-join' }, g);
-      y -= h;
-      return { g, tank, full, top: y, bottom };
-    });
-    nose.setAttribute('transform', `translate(70 ${y})`);
-    nose.dataset.ok = r.cargo ? '1' : '';
-    const bells = Math.max(1, Math.min(7, Math.round(Math.sqrt(r.cargo ? tonnes : 900) / 2.6)));
-    for (let k = 0; k < bells; k++) {
-      const cx = x + ((k + 0.5) * width) / bells, half = Math.min(6, (width / bells) * 0.45);
-      make('path', { d: `M${cx - half * 0.5} 232L${cx - half} 242h${half * 2}L${cx + half * 0.5} 232z`, class: 'ti-bell' }, stack);
+    const size = r.cargo ? clamp01((Math.log10(tonnes) - 1) / 2) : 1;
+    tall = 80 + 110 * size;
+    const width = 30 + 28 * size, x = -width / 2;
+    let y = 0;
+    const body = r.each.reduce((n, q) => n + q.share, 0), heights = r.each.map((q) => (q.share / body) * tall);
+    const groups: SVGElement[] = [];
+    // drawn from the top down, so each stage hides the engine of the one above until it falls away
+    const tops = heights.map((_, i) => -heights.slice(0, i + 1).reduce((a, b) => a + b, 0));
+    stages = [];
+    for (let i = r.each.length - 1; i >= 0; i--) {
+      const h = heights[i], bottom = tops[i] + h, g = make('g', {}, stack);
+      const bells = i ? 1 : Math.max(2, Math.min(5, Math.round(2 + 3 * size)));
+      for (let k = 0; k < bells; k++) {
+        const cx = x + ((k + 0.5) * width) / bells, half = Math.min(6, (width / bells) * 0.45);
+        make('path', { d: `M${cx - half * 0.5} ${bottom}L${cx - half} ${bottom + 9}h${half * 2}L${cx + half * 0.5} ${bottom}z`, class: 'ti-bell' }, g);
+      }
+      if (!i) make('path', { d: `M${x} ${-Math.min(h, 34)}L${x - 13} 4H${x}zM${-x} ${-Math.min(h, 34)}L${-x + 13} 4H${-x}z`, class: 'ti-fins' }, g);
+      make('rect', { x, y: tops[i], width, height: h, rx: 2, class: 'ti-hull' }, g);
+      // a window cut in the side, to see what is left in the tank
+      const inset = Math.min(6, width * 0.16), room = Math.max(0, h - 5), full = room * (1 - r.each[i].dry * 2);
+      make('rect', { x: x + inset, y: tops[i] + 2.5, width: width - 2 * inset, height: room, rx: 3, class: 'ti-window' }, g);
+      const tank = make('rect', { x: x + inset, y: bottom - 2.5 - full, width: width - 2 * inset, height: full, class: r.cargo ? 'ti-fuelpart' : 'ti-nogo' }, g);
+      stages[i] = { g, tank, full, bottom: bottom - 2.5 };
+      groups.push(g);
     }
-    flame = make('path', { d: `M${-width / 2} 0Q0 ${34} ${width / 2} 0z`, class: 'ti-flame' }, jets);
-    flame.style.display = 'none';
+    y = tops[tops.length - 1];
+    nose.setAttribute('transform', `translate(0 ${y})`);
+    flame = make('path', { d: `M${-width / 2.4} 0Q0 ${44} ${width / 2.4} 0z`, class: 'ti-flame' }, stack);
+    fly(0);
     tFuel.textContent = r.cargo ? `Fuel and oxygen ${pc(r.fuel)}` : 'No room left';
     tTank.textContent = r.cargo ? `Tanks, engines ${pc(1 - r.fuel - r.cargo)}` : 'for any cargo';
-    tCargo.textContent = r.cargo ? `Cargo ${pc(r.cargo)}` : '';
+    tCargo.textContent = !r.cargo ? '' : vast ? 'Cargo under 1%' : `Cargo ${pc(r.cargo)}`;
     for (const k of host.querySelectorAll<SVGElement>('[data-key]')) k.style.display = r.cargo ? '' : 'none';
-    big.textContent = r.cargo ? `${tonnes < 100 ? Math.round(tonnes) : Number(tonnes.toPrecision(2)).toLocaleString('en-GB')} tonnes` : 'Not quite';
-    after.textContent = r.cargo ? 'must leave the ground for every tonne of cargo that arrives.' : 'With tanks we can build today, it runs dry before it gets there, even carrying nothing.';
+    big.textContent = !r.cargo ? 'Not quite' : vast ? 'Barely' : `${tonnes < 100 ? Math.round(tonnes) : Number(tonnes.toPrecision(2))} tonnes`;
+    after.textContent = !r.cargo ? `With tanks we can build today it gains only ${r.reached.toFixed(1)} of the ${speed.toFixed(1)} km a second, even carrying nothing.`
+      : vast ? 'Hundreds of tonnes must leave the ground for each tonne of cargo.' : 'must leave the ground for every tonne of cargo that arrives.';
     const one = picked.stages === 1;
     told(!r.cargo ? 'Change the fuel, or drop the empty tanks on the way by building it in stages.'
-      : tonnes > 200 && one ? 'Barely. Almost all of it is fuel and tank, and the cargo is a sliver.'
+      : vast ? 'Almost all of it is fuel and tank, so a slightly better engine would change the sum a great deal.'
       : one ? `In one piece, ${pc(r.fuel)} of it is fuel and oxygen, and the empty tanks go all the way.${picked.burn === 'm' ? ' One piece burns one fuel: this one burns kerosene.' : ''}`
       : `In ${picked.stages === 2 ? 'two' : 'three'} stages, each drops its empty tanks, so there is less dead weight to push.`);
     const is = (k: string) => Math.abs(Number(AS[k].v) - speed) < 0.05 && AS[k].f === picked.burn && AS[k].n === picked.stages;
@@ -509,14 +543,14 @@ export function fuel({ host, slider, value, presets, press, told }: Parts): Cont
   };
   button.addEventListener('click', () => {
     draw();
-    const all = stages.length;
+    const all = stages.length, end = all + 1.8;
     button.textContent = 'Launch again';
-    if (still()) { fly(all); return; }
+    if (still()) { fly(end); return; }
     const from = performance.now();
     const step = (now: number) => {
-      const done = Math.min(all + 0.4, (now - from) / 1500);
+      const done = Math.min(end, (now - from) / 1500);
       fly(done);
-      if (done < all + 0.4) queued = requestAnimationFrame(step);
+      if (done < end) queued = requestAnimationFrame(step);
     };
     queued = requestAnimationFrame(step);
   });
