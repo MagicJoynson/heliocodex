@@ -38,7 +38,7 @@ const nest = (S: number, gap: number) => {
   });
   return { S, items, H: Math.max(S + 26, floor) + 8 };
 };
-const NESTS = [{ cls: 'wide', W: 720, LX: 400, ...nest(340, 40) }, { cls: 'narrow', W: 358, LX: 156, ...nest(150, 36) }];
+const NESTS = [{ cls: 'wide', W: 720, LX: 400, ...nest(340, 40) }, { cls: 'narrow', W: 358, LX: 156, ...nest(150, 36) }, { cls: 'narrow tiny', W: 300, LX: 98, ...nest(90, 36) }];
 ---
 <Reading title="Discovery" path="/discovery" description="The missions, people and telescopes behind what we know, set out by name, year and size.">
   <header class="d-head">
@@ -158,7 +158,10 @@ const NESTS = [{ cls: 'wide', W: 720, LX: 400, ...nest(340, 40) }, { cls: 'narro
   .t-name { font: 400 17px var(--r-serif); fill: var(--ink-soft); }
   .t-sub { font: 400 .9375rem var(--r-mono); fill: var(--ink-faint); }
   .narrow .t-name { font-size: .9375rem; }
-  @media (max-width: 760px) { .t-nest.wide { display: none; } .t-nest.narrow { display: block; } }
+  .t-nest.tiny { display: none; }
+  @media (max-width: 760px) { .t-nest.wide { display: none; } .t-nest.narrow:not(.tiny) { display: block; } }
+  /* on the smallest phones the drawing is narrower, so that the dates are not scaled below 13 px */
+  @media (max-width: 374px) { .t-nest.narrow:not(.tiny) { display: none; } .t-nest.tiny { display: block; } }
   .t-note { font: 300 .9375rem/1.5 var(--r-serif); color: var(--ink-faint); margin-top: 1.4rem; }
   @media (max-width: 760px) {
     .m-line { height: auto; border-top: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; }
