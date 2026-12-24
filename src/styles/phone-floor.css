@@ -5,18 +5,18 @@
   .site-menu .menu-h, .site-menu-btn, .wmenu-h, .wmenu-btn, .foot-h,
   /* home, Learn, subjects, lessons */
   .label, .scale-track b, .ledger th, .ledger td, .p-count, .i-count, .d-count, .outline-n, .scale-here, .start-btn, .start-link,
-  .w-ends span, .w-track b, .later h2 span, .c-first, .c-levels, .a-map, .l-begin, .cap, .plain-list a, .plain-list span,
+  .w-ends span, .w-track b, .l-begin, .cap, .plain-list a, .plain-list span,
   /* Worlds, world pages, records */
   .lane-h, .wp-au, .wr-name small, .wm-ticks b, .wm-zone span, .wm-v small, .wm-v a, .wm-vl small, .wm-vl a, .vl-moons, .vl-moons a, .w,
-  .rec-go a, .rc dt, .rec-sheet dt,
+  .rc dt, .rec-sheet dt,
   /* planet pages */
-  .alt-label, .kicker, .more-btn, .more-link, .more-h3, .ml-strand, .wglance dt, .wg-go a, .profile figcaption, .plates figcaption,
+  .alt-label, .kicker, .more-btn, .more-link, .more-h3, .ml-strand, .wglance dt, .profile figcaption, .plates figcaption,
   /* Sky, Atlas, Stars, Discovery */
-  .sky-hint, .sky-bar button, .pop summary span, .pop-body button, .go3d, .unit, .val, .ruler .more a, .tag, .src, .print-button, .moons th, .moons .go a, .fit,
-  .age label, .age button, .letter h3, .soon li span, .also, .m-item small, .p-years, .names dt, .along a.a-map,
+  .sky-hint, .sky-bar button, .pop summary span, .pop-body button, .unit, .val, .ruler .more a, .tag, .src, .moons th, .fit,
+  .age label, .age button, .letter h3, .soon li span, .also, .m-item small, .p-years, .names dt, 
   /* lessons, sources, cookies, world records (found in the type audit) */
-  .go-see, .go-see a, .d-time, .depths-nav a, .depths-nav .absent, figcaption b, .prose table th, .facts-table thead th, .count-switch button,
-  .ledger-kicker, .sheets a, .drawn-list span, .plate-world, .plate figcaption, .wo-badge span, .wo-facts dt, .plate-holder::after { font-size: .9375rem !important; }
+  .go-see, .go-see a, .d-time, .depths-nav a, .depths-nav .absent, figcaption b, .prose table th, .facts-table thead th, 
+  .ledger-kicker, .drawn-list span, .plate-world, .plate figcaption, .wo-badge span, .wo-facts dt, .plate-holder::after { font-size: .9375rem !important; }
   /* words inside drawings that are drawn at roughly one pixel to the unit */
   .wm-vs text, .up-ring .r-alt, .up-ring .r-dir { font-size: .9375rem !important; }
   .narrow .t-sub { font-size: 13px !important; } /* inside a drawing that is scaled to the screen; the longest line must stay inside it */
@@ -37,19 +37,19 @@
 
 /* Desktop floor: the same 13 px for the small mono labels that sat under it at every width. Only labels measured under 13 px on a desktop are listed
    here, because a rule like this must never make a bigger label smaller. */
-.site-menu .menu-h, .wmenu-h, .rec-go a, .rc dt, .rec-sheet dt, .label, .go-see, .go-see a, .d-time,
-.opener figcaption b, .prose figure.photo figcaption b, .prose table th, .alt-label, .wglance dt, .wg-go a, .names dt, .also, .sky-hint, .bar-row button,
-.bar-look button, .bar-look .label, .pop summary .label, .pop summary span, .pop-body button, .more-h3, .ml-strand, .back h2, .plain-list a, .kicker, .profile figcaption, .plates figcaption, .more-btn, .more-link, .plate-world, .worlds li span, .ledger thead th, .ledger .kind, .ledger-kicker, .sheets a, .drawn-list span { font-size: .9375rem !important; }
+.site-menu .menu-h, .wmenu-h, .rc dt, .rec-sheet dt, .label, .go-see, .go-see a, .d-time,
+.opener figcaption b, .prose figure.photo figcaption b, .prose table th, .alt-label, .wglance dt, .names dt, .also, .sky-hint, .bar-row button,
+.bar-look button, .bar-look .label, .pop summary .label, .pop summary span, .pop-body button, .more-h3, .ml-strand, .back h2, .plain-list a, .kicker, .profile figcaption, .plates figcaption, .more-btn, .more-link, .plate-world, .worlds li span, .ledger thead th, .ledger .kind, .ledger-kicker, .drawn-list span { font-size: .9375rem !important; }
 /* more labels found by the audit at 960 and 1440 */
-.a-map, .along a.a-map, .reading .along a, .p-years, .m-item small, .m-line b, .p-chart b, .w-track b, .w-ends span, .c-first, .c-levels, .later h2 span, .fit, .print-button, .count-switch button,
-.plate figcaption, .site-menu-btn, .wmenu-btn, .moons thead th, .moons .go a, .atlas-toc a, .ruler .more a { font-size: .9375rem !important; }
+.reading .along a, .p-years, .m-item small, .m-line b, .p-chart b, .w-track b, .w-ends span, .fit, 
+.plate figcaption, .site-menu-btn, .wmenu-btn, .moons thead th, .ruler .more a { font-size: .9375rem !important; }
 .profile svg text, .up-ring .r-alt, .up-ring .r-dir { font-size: 13.6px !important; }
 @media (max-width: 760px) { .profile svg text { font-size: 37px !important; } /* the whole drawing fits the screen, so its lettering is drawn larger */ }
 
 /* and the rest found at 1440 in the layout pass: Learn, Atlas, Stars, Sky and Worlds labels, buttons and counts */
-.start-btn, .start-link, .scale-here, .scale-track b, .p-count, .i-count, .d-count, .go3d, .unit, .val, .tag, .lane-h, .l-begin, .cap, .age label, .age button, .letter h3,
+.start-btn, .start-link, .scale-here, .scale-track b, .p-count, .i-count, .d-count, .unit, .val, .tag, .lane-h, .l-begin, .cap, .age label, .age button, .letter h3,
 .sky-bar button, .soon li span, .src, .tn-item span, .tonight .tn-where span,
-.pack-head figcaption b, .depths a, .depths span, .depths-nav a, .depths-nav .absent, .moon-charts span, .lessons .tag, .lessons .num, .reach-list .go3d, .landmarks dt .val { font-size: .9375rem !important; }
+.pack-head figcaption b, .depths a, .depths span, .depths-nav a, .depths-nav .absent, .moon-charts span, .lessons .tag, .lessons .num, .landmarks dt .val { font-size: .9375rem !important; }
 
 /* Maths in lessons: the small raised and lowered figures are drawn at 0.7 of the line, so the line is made big enough that they stay at 13 px or more on a phone. */
 @media (max-width: 760px) {

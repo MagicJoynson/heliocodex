@@ -2247,6 +2247,12 @@ import { groups } from '../lib/nav';
         #gear-pill .gp-k { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
         .place-btn b { font-size: .9375rem; letter-spacing: -.01em; }
         .place-panel .scale button { font-size: .875rem; white-space: nowrap; }
+        /* a planet's letter is the end of its name, so the whole name has to fit */
+        .eta { padding: 0 2px 0 12px; }
+        .eta b { flex-shrink: 0; font-size: .9375rem; letter-spacing: -.01em; }
+        .eta-d { flex: 1 1 2.4rem; min-width: 2.4rem; margin: 0 2px 0 7px; }
+        .eta button { min-width: 44px; padding: 0 5px; }
+        .hint { right: calc(var(--gr) + 84px); padding: 7px 10px; }
       }
     </style>
   </body>

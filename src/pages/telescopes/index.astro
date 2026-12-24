@@ -2,6 +2,7 @@
 import Onward from '../../components/Onward.astro';// The spacecraft that explored the Solar System, one page each, newest launch last. Every page is written from the
 // operator's own pages.
 import Reading from '../../layouts/Reading.astro';
+import '../../styles/craft-list.css';
 import { SCOPES } from '../../data/telescopes';
 const list = [...SCOPES].sort((a, b) => a.launched.localeCompare(b.launched));
 const when = (iso: string) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -37,25 +38,3 @@ const when = (iso: string) => new Date(iso + 'T12:00:00Z').toLocaleDateString('e
   </section>
   <Onward links={[['Spacecraft', '/spacecraft', 'The missions that went to the worlds themselves'], ['History of astronomy', '/history', 'How the telescope changed what we knew'], ['Looking up for yourself', '/learn/looking-up-for-yourself', 'You need no telescope to begin']]} />
 </Reading>
-
-<style>
-  .craft-list { list-style: none; margin: 0; padding: 0; }
-  .craft-list li { border-top: 1px solid var(--rule); padding: 1rem 0 1.1rem; }
-  .craft-list li:last-child { border-bottom: 1px solid var(--rule); }
-  .craft-list h3 { font-size: 1.35rem; margin: 0 0 .25rem; }
-  .craft-list h3 a { color: var(--ink); text-decoration-color: rgba(233,196,138,.5); text-underline-offset: .18em; }
-  .craft-list p { margin: 0 0 .35rem; max-width: 40rem; }
-  .craft-list .cl-meta { font: 400 .9375rem/1.5 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
-  /* on a wide screen each entry's own picture, with its credit, stands beside it; a phone keeps the plain list */
-  .craft-list figure { display: none; margin: 0; }
-  @media (min-width: 1200px) {
-    .craft-row { grid-template-columns: minmax(0, var(--margin-col)) minmax(0, 1fr); }
-    .craft-row > .prose, .craft-row .craft-list { max-width: none; }
-    .craft-row .cl-note { max-width: 40rem; }
-    .craft-list li { max-width: none; display: grid; grid-template-columns: minmax(0, 40fr) minmax(0, 28fr); gap: 3rem; align-items: start; }
-    .craft-list figure { display: block; max-width: 34rem; }
-    .craft-list img { display: block; width: 100%; height: auto; max-height: 17rem; object-fit: contain; object-position: left top; }
-    .craft-list figcaption { margin-top: .5rem; font: 300 .9375rem/1.45 var(--r-serif); color: var(--ink-faint); }
-  }
-  .cl-note { margin-top: 1.4rem; max-width: 40rem; color: var(--ink-soft); }
-</style>

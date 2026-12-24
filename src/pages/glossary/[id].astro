@@ -28,7 +28,7 @@ const path = `/glossary/${t.id}`;
 const ld = { '@context': 'https://schema.org', '@type': 'DefinedTerm', name: t.term, alternateName: t.also.length ? t.also : undefined, description: plain(t.short), url: `https://heliocodex.com${path}`, inDefinedTermSet: { '@type': 'DefinedTermSet', name: 'Heliocodex glossary', url: 'https://heliocodex.com/glossary' } };
 ---
 <Reading title={`${t.term}: what it means`} path={path} description={description} jsonld={ld}>
-  <header class="reading-head gt-head">
+  <header class="reading-head own-head gt-head">
     <Crumbs trail={[['Glossary', '/glossary'], [t.term, null]]} />
     <h1>{t.term}</h1>
     {t.also.length > 0 && <p class="gt-also">Also: {t.also.join(', ')}</p>}
@@ -81,7 +81,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'DefinedTerm', name: t.t
   .gt-checked { font: 300 .9375rem/1.55 var(--r-serif); color: var(--ink-faint); margin: 1.4rem 0 0; }
   .gt-checked a { color: var(--accent); overflow-wrap: anywhere; }
   .gt-see, .gt-side h2 { margin-top: 2.2rem; }
-  .gt-see h2, .gt-side h2 { font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: .8rem; }
+  .gt-see h2, .gt-side h2 { font: 400 1.0625rem/1.4 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink-faint); margin-bottom: .8rem; }
   .gt-see dl { margin: 0; }
   .gt-see dl div { padding: .7rem 0; border-top: 1px solid var(--rule); }
   .gt-see dt { font: 400 1.18rem/1.3 var(--r-serif); }
