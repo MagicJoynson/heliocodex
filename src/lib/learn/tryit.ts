@@ -233,9 +233,8 @@ export const SATURN_KM = 60268;
 export const ROCHE_ICE = 2.22;
 /** Hours for one lap of Saturn at a distance in Saturn radii from its centre. */
 export const saturnLap = (radii: number): number => (2 * Math.PI * Math.sqrt((radii * SATURN_KM * 1000) ** 3 / 3.7931e16)) / 3600;
-/** A trip to the nearest star at a steady share of the speed of light: years at home, years aboard. */
-export const PROXIMA_LY = 4.25;
-export const shipTrip = (beta: number): { home: number; aboard: number; slow: number } => {
-  const slow = 1 / Math.sqrt(1 - beta * beta), home = PROXIMA_LY / beta;
-  return { home, aboard: home / slow, slow };
+/** A trip at a steady share of the speed of light. `nines` is -log10(1 - that share), so 2 is 99% and 6 is 99.9999%. */
+export const shipTrip = (nines: number, ly: number): { beta: number; home: number; aboard: number; slow: number } => {
+  const beta = 1 - 10 ** -nines, slow = 1 / Math.sqrt(1 - beta * beta), home = ly / beta;
+  return { beta, home, aboard: home / slow, slow };
 };

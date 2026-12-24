@@ -376,37 +376,46 @@ export function rings({ host, slider, value, presets, press, told }: Parts): Con
 }
 
 export function ship({ host, slider, value, presets, press, told }: Parts): Control {
-  const mirrors = find<SVGPathElement>(host, '[data-mirrors]'), path = find<SVGPathElement>(host, '[data-path]');
-  const still1 = find<SVGCircleElement>(host, '[data-rest]'), moving = find<SVGCircleElement>(host, '[data-moving]'), carried = find<SVGGElement>(host, '[data-carried]');
-  const home = find<HTMLElement>(host, '[data-home]'), aboard = find<HTMLElement>(host, '[data-aboard]');
-  let top = 30, H = 140, across = 0, slow = 1;
-  const X0 = 112, WIDE = 232, REST = 44;
-  // a flash that goes down and up again: 0 is the bottom mirror
-  const at = (ticks: number) => { const u = ticks % 2; return top + H - H * (u < 1 ? u : 2 - u); };
-  const put = (t: number) => {
-    still1.setAttribute('cy', String(at(t)));
-    const mine = t / slow, x = X0 + across * (mine % 1);
-    moving.setAttribute('cx', String(x)); moving.setAttribute('cy', String(at(mine)));
-    carried.setAttribute('transform', `translate(${x} 0)`);
-    path.setAttribute('d', Math.floor(mine) % 2 ? `M${X0} ${top}l${across} ${H}` : `M${X0} ${top + H}l${across} ${-H}`);
+  const craft = find<SVGGElement>(host, '[data-ship]'), homeCal = find<SVGTextElement>(host, '[data-home]'), myCal = find<SVGTextElement>(host, '[data-aboard]');
+  const name = find<SVGTextElement>(host, '[data-there]'), shrunk = find<HTMLElement>(host, '[data-shrunk]'), twin = find<HTMLElement>(host, '[data-twins]');
+  const goals = [...host.querySelectorAll<HTMLButtonElement>('[data-goals] button')];
+  const looks = [...host.querySelectorAll<SVGGElement>('[data-look]')];
+  let goal = goals[0], trip = shipTrip(Number(slider.value), 4.25), began = 0;
+  // two figures for small numbers, whole years up to ten thousand, three figures beyond
+  const round = (n: number) => Number(n < 100 ? n.toPrecision(2) : n < 1e4 ? n.toFixed(0) : n.toPrecision(3)).toLocaleString('en-GB');
+  const span = (y: number, whole: number) => (whole < 2 ? `${Math.round(y * 12)} months` : whole < 20 ? `${y.toFixed(1)} years` : `${round(y)} years`);
+  const FLIGHT = 6, REST = 3;
+  const put = (done: number) => {
+    craft.setAttribute('transform', `translate(${72 + 196 * done} 62)`);
+    homeCal.textContent = span(trip.home * done, trip.home);
+    myCal.textContent = span(trip.aboard * done, trip.aboard);
   };
-  whileSeen(find(host, '.ti-ship'), 0, (t) => put(still() ? 0.6 * slow : t / 1.2));
+  whileSeen(find(host, '.ti-ship'), 0, (t) => put(still() ? 1 : Math.min(1, ((t - began) % (FLIGHT + REST)) / FLIGHT)));
   const draw = () => {
-    const beta = Math.tanh(Number(slider.value)), trip = shipTrip(beta);
-    slow = trip.slow;
-    // both clocks shrink together when the slanting path would not fit
-    H = Math.min(140, WIDE / (beta * slow)); across = H * beta * slow; top = 100 - H / 2;
-    carried.querySelector('path')!.setAttribute('d', `M-11 ${top - 2}h22M-11 ${top + H + 2}h22`);
-    mirrors.setAttribute('d', `M${REST - 11} ${top - 2}h22M${REST - 11} ${top + H + 2}h22`);
-    put(still() ? 0.6 * slow : 0);
-    const share = beta > 0.999 ? (beta * 100).toFixed(2) : beta > 0.985 ? (beta * 100).toFixed(1) : String(Math.round(beta * 100));
-    const years = (y: number) => (y < 1 ? `${Math.round(y * 12)} months` : `${y < 10 ? y.toFixed(1) : Math.round(y)} years`);
-    value.textContent = `${share}% of light speed`;
-    home.textContent = years(trip.home); aboard.textContent = years(trip.aboard);
-    const times = slow < 1.1 ? slow.toFixed(3) : slow < 10 ? slow.toFixed(1) : String(Math.round(slow));
-    told(`For every tick of the clock aboard, the clock at home ticks ${times} times. ${slow < 1.05 ? 'At this speed the two hardly differ.' : slow < 3 ? 'The flash aboard has further to go, and light cannot hurry.' : 'You would arrive much younger than the calendar at home says.'}`);
+    const ly = Number(goal.dataset.ly);
+    trip = shipTrip(Number(slider.value), ly);
+    const percent = trip.beta * 100, places = Math.max(0, Math.round(Number(slider.value)) - 2);
+    const share = `${percent.toFixed(trip.beta > 0.985 ? Math.min(4, places || 1) : 0).replace(/\.0$/, '')}%`;
+    value.textContent = `${share} of light speed`;
+    name.textContent = goal.dataset.name!;
+    for (const g of looks) g.style.display = g.dataset.look === goal.dataset.goes ? '' : 'none';
+    began = performance.now() / 1000;
+    put(still() ? 1 : 0);
+    const measured = ly / trip.slow;
+    shrunk.textContent = `Aboard, the way there measures ${round(measured)} light years, not ${ly.toLocaleString('en-GB')}.`;
+    const years = (y: number) => Math.round(y).toLocaleString('en-GB');
+    twin.textContent = trip.home < 70
+      ? `You and your twin are both 30 at launch. When you arrive, your twin is ${years(30 + trip.home)} and you are ${years(30 + trip.aboard)}.`
+      : trip.aboard < 70
+        ? `You and your twin are both 30 at launch. When you arrive, you are ${years(30 + trip.aboard)}. Your twin has been dead for thousands of years.`
+        : `No one would live to arrive: it takes ${round(trip.aboard)} years even aboard.`;
+    if (trip.home >= 70 && trip.aboard < 70 && trip.home < 1000) twin.textContent = `You and your twin are both 30 at launch. When you arrive, you are ${years(30 + trip.aboard)}. Your twin has not lived to see it.`;
+    const times = trip.slow < 1.1 ? trip.slow.toFixed(3) : trip.slow < 10 ? trip.slow.toFixed(1) : Math.round(trip.slow).toLocaleString('en-GB');
+    told(`At home, ${span(trip.home, trip.home)} pass. Aboard, ${span(trip.aboard, trip.aboard)}: your clock runs ${times} times slower. Nothing here goes faster than light.`);
     press((b) => Math.abs(Number(b.dataset.v) - Number(slider.value)) < 0.005);
+    for (const b of goals) b.setAttribute('aria-pressed', String(b === goal));
   };
-  for (const b of presets) b.addEventListener('click', () => { slider.value = b.dataset.v!; draw(); });
-  return { draw };
+  for (const b of presets.filter((x) => x.dataset.v)) b.addEventListener('click', () => { slider.value = b.dataset.v!; draw(); });
+  for (const b of goals) b.addEventListener('click', () => { goal = b; draw(); });
+  return { draw, back: () => { goal = goals[0]; } };
 }
