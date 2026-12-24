@@ -33,7 +33,7 @@ const credit = (id: string) => (photo(id) ? by(id).picture.caption.replace(/^[\s
     <section class:list={['xw', { flip: gi % 2 }]} id={g.id}>
       <div class="xw-lead">
         <figure>
-          <a href={`/exoplanets/${g.worlds[0]}`} tabindex="-1" aria-hidden="true"><img class:list={[photo(g.worlds[0]) ? 'shot' : 'globe']} src={src(g.worlds[0])} alt={alt(g.worlds[0])} width="720" height="720" loading={gi ? 'lazy' : 'eager'} decoding="async" /></a>
+          <a href={`/exoplanets/${g.worlds[0]}`} tabindex="-1" aria-hidden="true"><img class:list={[photo(g.worlds[0]) ? 'shot' : 'globe']} src={src(g.worlds[0])} alt={alt(g.worlds[0])} width="720" height="720" loading={gi ? 'lazy' : 'eager'} fetchpriority={gi ? undefined : 'high'} decoding={gi ? 'async' : 'sync'} /></a>
           <figcaption><b data-k={kind(g.worlds[0])}>{said(g.worlds[0])}</b> {photo(g.worlds[0]) ? `Credit: ${credit(g.worlds[0])}.` : <span class="xw-own">Credit: Heliocodex.</span>}</figcaption>
         </figure>
         <div class="xw-t">
