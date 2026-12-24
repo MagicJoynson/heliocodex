@@ -1,0 +1,56 @@
+---
+// A planet round another star, in the record layout. Text and figures are in src/data/exoplanets.ts, each from
+// a named source. The picture is drawn by us, and the page says so beside it.
+import Reading from '../../layouts/Reading.astro';
+import { EXOPLANETS } from '../../data/exoplanets';
+import { allLessons } from '../../lib/v2/margin/content';
+import { sheet, head } from '../../lib/record';
+import { recordLd } from '../../lib/site';
+import '../../styles/record.css';
+
+export function getStaticPaths() {
+  return EXOPLANETS.map((p) => ({ params: { id: p.id } }));
+}
+const p = EXOPLANETS.find((x) => x.id === Astro.params.id)!;
+const lessons = (await allLessons()).filter((l) => p.lessons.includes(l.id));
+const crumbs: [string, string][] = [['Universe', '/universe']];
+const headHtml = head({ crumbs, name: p.name, kind: `Planet of the star ${p.star}, in ${p.constellation}`, lead: p.lead });
+const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+---
+<Reading jsonld={recordLd({ path: `/exoplanets/${p.id}`, name: p.name, description: p.summary, kind: 'Planet round another star', trail: crumbs })} title={`${p.name}: a planet round another star`} path={`/exoplanets/${p.id}`} description={p.summary}>
+  <article class="rec exo-record">
+    <Fragment set:html={headHtml} />
+    <section class="rec-top" id="data">
+      <figure class="rec-pic">
+        <img src={p.picture.src} alt={p.picture.alt} width="600" height="600" />
+        <figcaption><b data-k="model">Our drawing.</b> Nobody has seen this planet. The colours and markings are guesses. Credit: Heliocodex.</figcaption>
+        <p class="exo-fly"><a href={`/explore?go=${p.go}`}>Fly to {p.name} in 3D</a></p>
+      </figure>
+      <div>
+        <Fragment set:html={sheet(p.cells)} />
+        <p class="exo-checked">{p.checked.what} matched the sources below on {p.checked.on}.</p>
+        <p class="rec-go" id="lessons">
+          {lessons.map((l) => <a href={`/learn/${l.id}`}>Lesson: {l.data.title}</a>)}
+        </p>
+      </div>
+    </section>
+    {p.sections.map((c) => (
+      <section class="row" id={slug(c.title)}>
+        <div class="hang"><h2>{c.title}</h2></div>
+        <div class="prose">{c.paras.map((t) => <p>{t}</p>)}</div>
+      </section>
+    ))}
+    <section class="row small">
+      <div class="hang"><h2>Where this comes from</h2></div>
+      <div class="prose">
+        <ul class="rec-sources">{p.sources.map((s) => <li><a href={s.url} rel="noopener">{s.label}</a></li>)}</ul>
+      </div>
+    </section>
+  </article>
+</Reading>
+
+<style>
+  .exo-checked { font: 300 .9375rem/1.5 var(--r-serif); color: var(--ink-faint); margin: .75rem 0 0; }
+  .exo-fly { margin: 1rem 0 0; }
+  .exo-fly a { display: inline-block; padding: .7rem 1.2rem; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); text-decoration: none; font: 400 1rem/1.3 var(--r-serif); }
+</style>
