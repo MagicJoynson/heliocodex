@@ -406,6 +406,12 @@ export function planetSurface(p: { radiusKm: number; tempK: number; kind: Planet
       const marks: N = still(() => vec3(smoothstep(-0.05, 0.5, layers(1.8, 5, swirled(2.6, 0.4))), smoothstep(-0.15, 0.45, layers(5, 4, swirled(1.7, 0.55))), 0));
       const deep: N = marks.x, gaps: N = marks.y;
       glow = mix(colour([0.09, 0.006, 0.002]), colour([0.55, 0.09, 0.012]), gaps.mul(deep)).mul(deep).mul(gaps.mul(0.8).add(0.2)).mul(smoothstep(0, 0.5, facing));
+      // hot enough and the whole day side shines by itself: orange where the star stands overhead, redder and fainter
+      // towards the edge of day, a little mottled. (At 2,900 K its own light is about a tenth of a white surface's there.)
+      if (p.tempK > 2500) {
+        const day = smoothstep(-0.05, 0.9, sun);
+        glow = mix(colour([0.11, 0.012, 0.001]), colour([0.62, 0.23, 0.035]), day.mul(day)).mul(smoothstep(-0.15, 0.6, sun)).mul(float(0.55).add(gaps.mul(0.35)).add(deep.mul(0.5))).mul(facing.mul(0.45).add(0.55)).add(glow.mul(0.3));
+      }
       haze = [0.035, 0.045, 0.09]; soft = 0.15;
       break;
     }
