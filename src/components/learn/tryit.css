@@ -1325,3 +1325,14 @@ html[data-motion="reduce"] [data-try][data-try] .ti-blast, html[data-motion="red
 [data-try][data-try] .ti-jet { fill: #9db9ff; }
 @container (max-width: 370px) { [data-try][data-try] .ti-ship text { font-size: 16.5px; } [data-try][data-try] .ti-ship text.ti-cal { font-size: 17px; } }
 @container (min-width: 480px) { [data-try][data-try] .ti-ship text { font-size: 10px; } [data-try][data-try] .ti-ship text.ti-cal { font-size: 15px; } }
+[data-try][data-try] .ti-fuel svg { display: block; width: 100%; height: auto; background: #050509; }
+[data-try][data-try] .ti-fuel { container-type: inline-size; }
+[data-try][data-try] .ti-fuel text { fill: var(--ink); font: 400 13px var(--r-mono); }
+[data-try][data-try] .ti-nose, [data-try][data-try] .ti-fins, [data-try][data-try] .ti-bell { fill: #8f8a80; }
+[data-try][data-try] .ti-fuelpart { fill: #e9a552; }
+[data-try][data-try] .ti-drypart { fill: #8f8a80; }
+[data-try][data-try] .ti-cargopart { fill: #fff; }
+[data-try][data-try] .ti-join { fill: #050509; }
+[data-try][data-try] .ti-nogo { fill: #3a2a22; }
+@container (max-width: 370px) { [data-try][data-try] .ti-fuel text { font-size: 15.5px; } }
+@container (min-width: 480px) { [data-try][data-try] .ti-fuel text { font-size: 10px; } }

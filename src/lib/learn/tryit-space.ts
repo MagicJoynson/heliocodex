@@ -1,6 +1,6 @@
 // Two more controls: a galaxy sliding behind a lens, and the Moon moved nearer or further to change the tides.
 import { type Parts, type Control, whileSeen } from './tryit-more';
-import { lensed, lensLight, tidePull, SUN_TIDE, MOON_KM, LENS_SOURCE, IN_SUNS, farText, likeOnEarth, NEPTUNES_TO_STAR, edgeKm, stretchAt, breaksAt, EARTH_KM, PER_KM, dwarfKm, dwarfG, teaspoonTonnes, SATURN_KM, ROCHE_ICE, saturnLap, shipTrip } from './tryit';
+import { lensed, lensLight, tidePull, SUN_TIDE, MOON_KM, LENS_SOURCE, IN_SUNS, farText, likeOnEarth, NEPTUNES_TO_STAR, edgeKm, stretchAt, breaksAt, EARTH_KM, PER_KM, dwarfKm, dwarfG, teaspoonTonnes, SATURN_KM, ROCHE_ICE, saturnLap, shipTrip, rocket, DRY } from './tryit';
 import { show } from './calc';
 
 const find = <T extends Element>(host: Element, what: string) => host.querySelector<T>(what)!;
@@ -427,4 +427,54 @@ export function ship({ host, slider, value, presets, press, told }: Parts): Cont
   for (const b of presets.filter((x) => x.dataset.v)) b.addEventListener('click', () => { if (b.dataset.surprise) goal = goals[1]; slider.value = b.dataset.v!; draw(); });
   for (const b of goals) b.addEventListener('click', () => { goal = b; draw(); });
   return { draw, back: () => { goal = goals[0]; } };
+}
+
+export function fuel({ host, slider, value, presets, press, told }: Parts): Control {
+  const stack = find<SVGGElement>(host, '[data-stack]');
+  const [tFuel, tTank, tCargo] = [...host.querySelectorAll<SVGTextElement>('[data-part]')];
+  const big = find<HTMLElement>(host, '[data-big]'), after = find<HTMLElement>(host, '[data-after]');
+  const picked = { exhaust: 4.2, stages: 1 };
+  const NS = 'http://www.w3.org/2000/svg';
+  const box = (y: number, h: number, c: string) => {
+    const r = document.createElementNS(NS, 'rect');
+    for (const [k, v] of Object.entries({ x: '52', y: String(y), width: '56', height: String(Math.max(0, h)), class: c })) r.setAttribute(k, v);
+    stack.append(r);
+  };
+  const pc = (x: number) => (x * 100 < 10 ? (x * 100).toFixed(1) : String(Math.round(x * 100))) + '%';
+  const draw = () => {
+    const speed = Number(slider.value), r = rocket(speed, picked.exhaust, picked.stages);
+    value.textContent = `${speed.toFixed(1)} km a second`;
+    stack.textContent = '';
+    // heights are shares of the mass at launch, the first stage at the bottom
+    let y = 222;
+    const H = 180;
+    if (r.cargo) {
+      for (const share of r.each) {
+        const all = share * H, dry = all * DRY;
+        box(y - all + dry, all - dry, 'ti-fuelpart');
+        box(y - all, dry, 'ti-drypart');
+        y -= all;
+        box(y - 0.5, 1, 'ti-join');
+      }
+      box(y - Math.max(2, r.cargo * H), Math.max(2, r.cargo * H), 'ti-cargopart');
+    } else box(y - H, H, 'ti-nogo');
+    tFuel.textContent = r.cargo ? `Fuel and oxygen ${pc(r.fuel)}` : 'It can never';
+    tTank.textContent = r.cargo ? `Tanks, engines ${pc(1 - r.fuel - r.cargo)}` : 'get there';
+    tCargo.textContent = r.cargo ? `Cargo ${pc(r.cargo)}` : '';
+    for (const k of host.querySelectorAll<SVGElement>('[data-key]')) k.style.display = r.cargo ? '' : 'none';
+    const tonnes = r.cargo ? 1 / r.cargo : 0;
+    big.textContent = r.cargo ? `${tonnes < 10 ? tonnes.toFixed(1) : Math.round(Number(tonnes.toPrecision(2))).toLocaleString('en-GB')} tonnes` : 'No amount';
+    after.textContent = r.cargo ? 'must leave the ground for every tonne of cargo that arrives.' : 'of fuel will do it: the empty tanks alone are too heavy.';
+    told(!r.cargo ? 'Even with nothing on top, this rocket runs dry too soon. Build it in stages and drop the empty tanks on the way.'
+      : picked.stages === 1 ? `In one piece, ${pc(r.fuel)} of it is fuel and oxygen, and the empty tanks go all the way.`
+      : 'In three stages, each drops its empty tanks, so less dead weight has to be pushed.');
+    press((b) => (b.dataset.v ? Math.abs(Number(b.dataset.v) - speed) < 0.05 : b.dataset.ve ? Number(b.dataset.ve) === picked.exhaust : Number(b.dataset.n) === picked.stages));
+  };
+  for (const b of presets) b.addEventListener('click', () => {
+    if (b.dataset.v) slider.value = b.dataset.v;
+    if (b.dataset.ve) picked.exhaust = Number(b.dataset.ve);
+    if (b.dataset.n) picked.stages = Number(b.dataset.n);
+    draw();
+  });
+  return { draw, back: () => { picked.exhaust = 4.2; picked.stages = 1; } };
 }

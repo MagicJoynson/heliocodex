@@ -238,3 +238,15 @@ export const shipTrip = (nines: number, ly: number): { beta: number; home: numbe
   const beta = 1 - 10 ** -nines, slow = 1 / Math.sqrt(1 - beta * beta), home = ly / beta;
   return { beta, home, aboard: home / slow, slow };
 };
+/** Tanks and engines as a share of each stage's full mass, about what the Saturn V's first two stages managed. */
+export const DRY = 0.08;
+/**
+ * The rocket equation. `speed` to gain and `exhaust` speed in km/s, `stages` equal stages. Shares of the launch mass;
+ * `cargo` is 0 when such a rocket cannot get there even with nothing on top.
+ */
+export const rocket = (speed: number, exhaust: number, stages: number): { cargo: number; fuel: number; each: number[] } => {
+  const kept = (Math.exp(-speed / (stages * exhaust)) - DRY) / (1 - DRY);
+  if (kept <= 0) return { cargo: 0, fuel: 1 - DRY, each: [] };
+  const each = Array.from({ length: stages }, (_, i) => (1 - kept) * kept ** i);
+  return { cargo: kept ** stages, fuel: (1 - DRY) * (1 - kept ** stages), each };
+};
