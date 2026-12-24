@@ -232,11 +232,15 @@ export function mount(host: HTMLElement, first: Scene): Mounted {
     if (say1 && a !== last1) say1.textContent = last1 = a;
     if (say2 && b !== last2) say2.textContent = last2 = b;
   };
+  // a big drawing is drawn as a smaller one and enlarged, so that its lines and lettering grow with it
+  const beside = host.classList.contains('story-stage');
+  let grow = 1;
   function size(): void {
     const box = canvas.getBoundingClientRect(), ratio = Math.min(devicePixelRatio || 1, 2);
-    w = box.width; h = box.height;
-    canvas.width = Math.round(w * ratio); canvas.height = Math.round(h * ratio);
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    grow = beside ? clamp(Math.min(box.width / 620, box.height / 440), 1, 1.6) : 1;
+    w = box.width / grow; h = box.height / grow;
+    canvas.width = Math.round(box.width * ratio); canvas.height = Math.round(box.height * ratio);
+    ctx.setTransform(ratio * grow, 0, 0, ratio * grow, 0, 0);
   }
   function frame(): void {
     raf = 0;
@@ -263,7 +267,7 @@ export function mount(host: HTMLElement, first: Scene): Mounted {
   watch.observe(canvas);
   const sized = new ResizeObserver(() => { size(); kick(); });
   sized.observe(canvas);
-  const move = (e: PointerEvent) => { const b = canvas.getBoundingClientRect(); pointer = { x: e.clientX - b.left, y: e.clientY - b.top }; };
+  const move = (e: PointerEvent) => { const b = canvas.getBoundingClientRect(); pointer = { x: (e.clientX - b.left) / grow, y: (e.clientY - b.top) / grow }; };
   const leave = () => { pointer = null; };
   canvas.addEventListener('pointermove', move);
   canvas.addEventListener('pointerleave', leave);

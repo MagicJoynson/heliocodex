@@ -100,13 +100,25 @@ body:has(.lesson) { background: #0b0b0c; }
   .run { --gap: 1.75rem; }
   .story > .hang { padding: 1.6rem 0 1.4rem; }
   .run-pic { min-height: min(100svh - var(--header-h), 36rem); }
-  .story-stage { height: min(100svh - var(--header-h), 36rem); top: calc(var(--header-h) + max(0px, (100svh - var(--header-h) - 36rem) / 2)); }
-  .story-steps .prose figure.photo img { width: auto; max-width: min(100%, 34rem); height: auto; max-height: 300px; }
+  /* the picture has all the room to the right of the words, out to the edge of the window, and is as tall as the words
+     beside it allow (--steps-h, set by the page), up to the whole window: it never makes the lesson longer */
+  .run-pic { grid-template-columns: minmax(0, min(38rem, 46%)) minmax(0, 1fr); column-gap: clamp(24px, 3vw, 64px); margin-right: calc(var(--gutter) - var(--edge)); }
+  .story-stage { --stage-h: clamp(min(100svh - var(--header-h), 36rem), var(--steps-h, 36rem), 100svh - var(--header-h)); height: var(--stage-h); top: calc(var(--header-h) + (100svh - var(--header-h) - var(--stage-h)) / 2); }
+  .story-stage figcaption { width: min(100%, 40rem); justify-self: center; }
+  .story-steps .prose figure.photo img { width: min(100%, var(--file, 100%), calc(clamp(300px, 40vw - 276px, 520px) * var(--shape, 1.5))); max-width: none; height: auto; }
   .lesson .l-rest { padding-top: 2.5rem; }
   .l-next { margin-bottom: 1.5rem; }
   .deeper { padding-bottom: 2rem; }
   .deeper h2 { font-size: 1.85rem; margin: 0 0 .4rem; }
   .works { padding: 1.8rem 0 2rem; }
+}
+
+/* where a stretch of words has no picture beside it, a photograph in those words stands in the empty room to their right */
+@media (min-width: 1200px) {
+  .run-text .story-steps:has(figure.photo) { max-width: none; }
+  .run-text .story-steps .prose:has(> figure.photo) { max-width: none; display: grid; grid-template-columns: minmax(0, 38rem) minmax(0, 1fr); column-gap: clamp(32px, 4vw, 72px); align-items: start; align-content: start; }
+  .run-text .story-steps .prose:has(> figure.photo) > * { grid-column: 1; }
+  .run-text .story-steps .prose:has(> figure.photo) > figure.photo { grid-column: 2; grid-row: 1 / span 12; margin: 0; }
 }
 
 /* ---- what follows the story */

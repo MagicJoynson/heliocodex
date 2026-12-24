@@ -39,12 +39,21 @@ const [lessons, terms, facts] = await Promise.all([allLessons(), allTerms(), all
 const first = lesson.levels.find((l) => levelOf(l) === 'first-look')!;
 const deeper = lesson.levels.filter((l) => levelOf(l) !== 'first-look');
 // one step of the story for each paragraph of the first look
-const steps = (first.rendered?.html ?? '').split(/(?<=<\/p>|<\/ul>|<\/ol>|<\/table>)\s*(?=<)/).filter((s) => s.trim());
+// (a figure is never cut in two: a chart with a key ends a list inside its figure, which used to leave the caption
+// outside it, in the lesson's own lettering)
+const steps = (first.rendered?.html ?? '').split(/(?<=<\/p>|<\/ul>|<\/ol>|<\/table>)\s*(?=<)/).filter((s) => s.trim()).reduce<string[]>((out, s) => {
+  const last = out[out.length - 1];
+  if (last && (last.match(/<figure\b/g)?.length ?? 0) > (last.match(/<\/figure>/g)?.length ?? 0)) out[out.length - 1] += s;
+  else out.push(s);
+  return out;
+}, []);
 // each step declares what sits beside it; the steps with a picture are grouped so one picture stays put for the whole group
 const declared = (await loadScenes[lesson.id]?.())?.steps ?? [];
 const states = resolveSteps(declared);
 if (states.length !== steps.length) throw new Error(`${lesson.id}: ${states.length} declared steps but ${steps.length} on the page`);
-const items = steps.map((html, i) => ({ html, i, state: states[i].state }));
+// each photograph in the words says its shape and file width, so its room is kept before it arrives (styles/lesson.css)
+const shaped = (html: string) => html.replace(/<img\b([^>]*?)width="(\d+)" height="(\d+)"/g, (_, rest: string, w: string, h: string) => `<img style="--shape:${(+w / +h).toFixed(4)};--file:${w}px"${rest}width="${w}" height="${h}"`);
+const items = steps.map((html, i) => ({ html: shaped(html), i, state: states[i].state }));
 // a control that stands inside the story splits it in two
 const after = TRY_AFTER[lesson.id];
 const parts = after === undefined ? [runsOf(items)] : [runsOf(items.slice(0, after + 1)), runsOf(items.slice(after + 1))];
@@ -243,6 +252,9 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
       const list = resolveSteps(declared);
       mount(page.querySelector<HTMLElement>('.l-hero')!, lens);
       page.querySelectorAll<HTMLElement>('[data-run]').forEach((run) => story(run, list));
+      // the height of the words in each run, which the picture beside them may grow to (styles/lesson.css)
+      const tall = new ResizeObserver((all) => all.forEach((e) => (e.target.parentElement as HTMLElement).style.setProperty('--steps-h', `${Math.round(e.borderBoxSize[0].blockSize)}px`)));
+      page.querySelectorAll('[data-run] > .story-steps').forEach((ol) => tall.observe(ol));
       page.classList.add('is-live');
       printPhotos(page, list.flatMap((r) => (r.state === 'own' && r.scene ? [r.scene] : [])));
     });
