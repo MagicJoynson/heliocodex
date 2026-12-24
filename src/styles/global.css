@@ -228,3 +228,11 @@ a[data-outline]::after { content: ''; display: inline-block; width: 6px; height:
 
 /* a heading names its subject; the page's own line sits just beneath it */
 .h-sub { display: block; margin: 0 0 .8rem; font-size: 1.3em; line-height: 1.35; color: var(--ink, #ebe6db); }
+
+/* Forced colours (Windows contrast themes) repaint the page but not pictures or drawings. The wordmark and the
+   drawings are lettered for a dark ground, so they keep one and stay readable under a light theme. */
+@media (forced-colors: active) {
+  .wordmark img, .foot-mark img { background: #07080d; box-shadow: 0 0 0 3px #07080d; }
+  main svg[role='img'] { forced-color-adjust: none; background: #07080d; color: #ebe6db; }
+  input:focus-visible { outline: 2px solid Highlight !important; } /* some find boxes mark focus by a colour change, which a contrast theme takes away */
+}
