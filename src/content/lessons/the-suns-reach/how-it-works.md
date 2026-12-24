@@ -59,7 +59,7 @@ Two spacecraft have crossed it.
 
 | | Crossed the heliopause | At a distance of (Earth = 1) |
 |---|---|---|
-| Voyager 1 | August 2012 | 121 |
+| Voyager 1 | August 2012 | 122 |
 | Voyager 2 | November 2018 | 119 |
 
 Both found the same things on the far side: the Sun's particles fell away, and the gas became denser and colder. Voyager 1 is now about 170 times as far from the Sun as the Earth is, and its radio signals take just over a day to arrive.

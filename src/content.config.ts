@@ -133,6 +133,8 @@ const glossary = defineCollection({
       see: z.array(z.string()).default([]),
       lesson: z.string().optional(),
       view: view.optional(),
+      /** Only where the figures were really compared with these pages that day. */
+      checked: z.object({ on: z.string(), against: z.array(z.object({ label: z.string(), url: z.string().url() })).min(1) }).optional(),
     })),
   }),
 });
