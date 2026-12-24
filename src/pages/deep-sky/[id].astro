@@ -20,6 +20,18 @@ const sizeCell = d.cells.find((c) => c.key === 'size');
 const width = sizeCell ? lightYearSize(sizeCell.value, sizeCell.unit) : null;
 const lessons = (await allLessons()).filter((l) => d.lessons.includes(l.id));
 const cells: Cell[] = d.cells.map((c) => ({ ...c, label: c.label ?? '' }));
+// Some listed pages refuse to be opened from here. Where one is listed, the line names what was read instead of "the sources".
+const unopened = /esahubble\.org|adsabs/;
+const readFrom = () => {
+  if (d.checked?.by) return d.checked.by;
+  if (!d.sources.some((s) => unopened.test(s.url))) return d.sources.length > 1 ? 'the sources' : 'the source';
+  const read = d.sources.filter((s) => !unopened.test(s.url)).map((s) => new URL(s.url).hostname);
+  const who = [['NASA', /nasa\.gov$/], ['NOIRLab', /noirlab\.edu$/], ['ESO', /eso\.org$/]] as const;
+  const names = who.filter(([, r]) => read.some((h) => r.test(h))).map(([n]) => `${n}’s`);
+  const pages = read.filter((h) => who.some(([, r]) => r.test(h))).length;
+  const papers = read.filter((h) => h === 'arxiv.org').length;
+  return [names.length ? `${names.join(' and ')} page${pages > 1 ? 's' : ''}` : '', papers ? `the paper${papers > 1 ? 's' : ''}` : ''].filter(Boolean).join(' and ');
+};
 const crumbs: [string, string][] = [['Galaxies and nebulae', '/deep-sky']];
 const headHtml = head({ crumbs, name: d.name, kind: `${d.kind} in ${d.constellation}`, lead: d.lead });
 const wide = d.photo.width / d.photo.height > 2;
@@ -42,7 +54,7 @@ const showContents = d.chapters.length >= 3 || (d.pending ?? []).length > 0;
       )}
       <div>
         <Fragment set:html={sheet(cells)} />
-        {d.checked && <p class="ds-checked">{d.checked.what} matched the sources below on {d.checked.on}.</p>}
+        {d.checked && <p class="ds-checked">{d.checked.what} matched {readFrom()} below on {d.checked.on}.</p>}
         {lessons.length > 1 && (
           <p class="rec-go" id="lessons">
             {lessons.map((l) => <a href={`/learn/${l.id}`}>Lesson: {l.data.title}</a>)}
