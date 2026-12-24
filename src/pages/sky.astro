@@ -505,6 +505,20 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
     place.value = String(first);
     setPlace(CITIES[first][0], CITIES[first][1], CITIES[first][2], `Guessed from your device's clock. For your exact sky, choose "Use where I am".`, false);
   }
+  // ---- what a link to this view holds. It sits after the # of the address, which a browser never sends to the host, so a
+  // position stays between the people who share the link. Links made before December 2026 had it after the ?: they still
+  // open, and are rewritten in the address bar straight away.
+  const linkQ = (() => {
+    const q = new URLSearchParams(location.search), h = new URLSearchParams(location.hash.includes('=') ? location.hash.slice(1) : '');
+    if (q.has('lat') || q.has('lon')) {
+      for (const k of ['lat', 'lon', 'place', 't', 'az', 'alt', 'fov', 'pick', 'star']) if (q.has(k)) { h.set(k, q.get(k)!); q.delete(k); }
+      history.replaceState(history.state, '', `${location.pathname}${q.toString() ? `?${q}` : ''}#${h}`);
+    }
+    h.forEach((v, k) => q.set(k, v));
+    return q;
+  })();
+  // a link pasted over this page changes only what follows the #, which does not load the page again by itself
+  addEventListener('hashchange', () => { if (/[#&]l(at|on)=/.test(location.hash)) location.reload(); });
   // by day the page opens on tonight's sky, since that is what people come for
   if (!linkTime()) tonight(true);
   // "Change place" on other pages links here with #where: open the place chooser straight away
@@ -517,7 +531,7 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
   const shareNote = $('sky-share-note');
   /** The moment named in the link, as a time, or null when it is missing or not a real date. */
   function linkTime(): number | null {
-    const t = new URLSearchParams(location.search).get('t');
+    const t = linkQ.get('t');
     if (!t || !/^\d{4}-\d\d-\d\dT\d\d:\d\dZ$/.test(t)) return null;
     const ms = Date.parse(t);
     return !Number.isNaN(ms) && new Date(ms).toISOString().slice(0, 16) + 'Z' === t && Math.abs(ms - Date.now()) < 200 * 365.25 * 864e5 ? ms : null;
@@ -525,13 +539,13 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
   function shareLink(): string {
     // a position from the device is cut to about 11 km, so a link does not give away a street
     const dp = where.name === 'Where you are' ? 1 : 2;
-    const u = new URL('/sky', location.origin);
-    u.searchParams.set('lat', where.lat.toFixed(dp)); u.searchParams.set('lon', where.lon.toFixed(dp));
-    if (where.name !== 'Where you are' && where.name !== 'The place you typed') u.searchParams.set('place', where.name);
-    u.searchParams.set('t', when().toISOString().slice(0, 16) + 'Z');
-    u.searchParams.set('az', String(Math.round(view.azDeg))); u.searchParams.set('alt', String(Math.round(view.altDeg))); u.searchParams.set('fov', String(Math.round(view.fovDeg)));
-    if (picked) u.searchParams.set('pick', picked.id);
-    return u.toString();
+    const u = new URLSearchParams();
+    u.set('lat', where.lat.toFixed(dp)); u.set('lon', where.lon.toFixed(dp));
+    if (where.name !== 'Where you are' && where.name !== 'The place you typed') u.set('place', where.name);
+    u.set('t', when().toISOString().slice(0, 16) + 'Z');
+    u.set('az', String(Math.round(view.azDeg))); u.set('alt', String(Math.round(view.altDeg))); u.set('fov', String(Math.round(view.fovDeg)));
+    if (picked) u.set('pick', picked.id);
+    return `${location.origin}/sky#${u}`;
   }
   $('sky-share').addEventListener('click', async () => {
     const url = shareLink();
@@ -541,7 +555,7 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
   });
   /** Open a shared link: only plain numbers and ids are read, and a place from a link is not kept on this device. */
   function fromLink(): void {
-    const q = new URLSearchParams(location.search), num = (k: string) => (q.has(k) && /^-?\d{1,3}(\.\d{1,4})?$/.test(q.get(k)!) ? Number(q.get(k)) : NaN);
+    const q = linkQ, num = (k: string) => (q.has(k) && /^-?\d{1,3}(\.\d{1,4})?$/.test(q.get(k)!) ? Number(q.get(k)) : NaN);
     const la = num('lat'), lo = num('lon');
     if (Math.abs(la) <= 90 && Math.abs(lo) <= 180) {
       const given = (q.get('place') ?? '').slice(0, 60), i = CITIES.findIndex(([n, a, b]) => n === given && Math.abs(a - la) < 0.06 && Math.abs(b - lo) < 0.06);
@@ -558,7 +572,7 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
     const az = n('az', 0, 360), alt = n('alt', 4, 90), fov = n('fov', 30, 240);
     if (!Number.isNaN(az) && !Number.isNaN(alt) && !Number.isNaN(fov)) linkView = { azDeg: az % 360, altDeg: alt, fovDeg: fov };
   }
-  const linked = ['lat', 'lon', 't', 'az', 'alt', 'fov', 'pick'].some((k) => new URLSearchParams(location.search).has(k));
+  const linked = ['lat', 'lon', 't', 'az', 'alt', 'fov', 'pick'].some((k) => linkQ.has(k));
   if (linked) fromLink();
 
   const hold = $('sky-hold');
@@ -566,7 +580,7 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
     data = d; hold.remove(); paint();
     if (linked) {
       if (linkView) { view = linkView; paint(); }
-      const pk = new URLSearchParams(location.search).get('pick');
+      const pk = linkQ.get('pick');
       if (pk && /^(star:\d+|[a-z]{3,12})$/.test(pk)) {
         let m = marks.find((k) => k.id === pk);
         if (!m) { const looking = view; view = wholeSky(w, h, room); paint(); m = marks.find((k) => k.id === pk); view = looking; paint(); }
@@ -575,7 +589,7 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
       }
     }
     // a star page can send its star here to be pointed out
-    const asked = new URLSearchParams(location.search).get('star');
+    const asked = linkQ.get('star');
     if (asked && /^\d+$/.test(asked)) namesReady.then(() => {
       const looking = view;
       view = wholeSky(w, h, room); paint();

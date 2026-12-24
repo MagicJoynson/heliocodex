@@ -26,6 +26,8 @@ const full = title === 'Heliocodex' || `${title} · Heliocodex`.length > 60 ? ti
 <html lang="en-GB">
   <head>
     <meta charset="utf-8" />
+    {/* an old sky link has the position after the ?: this keeps it out of the address sent with each file the page fetches */}
+    {path === '/sky' && <meta name="referrer" content="strict-origin" />}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script is:inline src="/css-retry.js"></script>
     <script is:inline src="/motion.js"></script>

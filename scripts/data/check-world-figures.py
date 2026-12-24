@@ -62,9 +62,25 @@ for b in small:
         dd=(d.get('discovery') or {}).get('date') or ''
         t('found year',dd[:4]==str(b['discovered']['year']))
     out[b['id']]=(ok,bad); time.sleep(0.5)
+# The period column of JPL's table of satellite orbits is the time from one closest approach to the next, for
+# orbits that are turning. Where ours (the time to go once round against the stars) therefore differs from it,
+# compare with NASA's planetary fact sheets, which list the same kind of period as the pages do.
+def sheet(name):
+    s=get(f'https://nssdc.gsfc.nasa.gov/planetary/factsheet/{name}.html')
+    rows=[[re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>','',c))).strip() for c in re.split(r'<t[dh][^>]*>',r)[1:]] for r in re.split(r'<tr[^>]*>',s)]
+    return {r[0].split(' ')[0]:r[3] for r in rows if len(r)>3 and re.fullmatch(r'\d+\.\d+',r[3])}
+sheets={**sheet('joviansatfact'),**sheet('saturniansatfact')}
+bodies={x['id']:x for x in json.load(open(R+'src/data/bodies/moons.json'))['moons']}
+other={}
+for k,v in out.items():
+    b=bodies.get(k)
+    if b and 'period' in v[1] and b['name'] in sheets and close(b['orbit']['periodDays'],float(sheets[b['name']]),0.0005):
+        # JPL's precession periods account for the difference in every case but Himalia, whose distant orbit is
+        # pulled about too much by the Sun for that sum to close: it gets the check without the explanation
+        other[k]='sheet' if k=='himalia' else 'sheet-explained'; v[1].remove('period')
 today=datetime.datetime.now(datetime.timezone.utc)
 on=f"{today.day} {today.strftime('%B %Y')}"
-checks={k:{'on':on,'what':v[0]} for k,v in sorted(out.items()) if v[0]}
+checks={k:{'on':on,'what':v[0],**({'periodFrom':other[k]} if k in other else {})} for k,v in sorted(out.items()) if v[0]}
 json.dump(checks,open('src/data/world-checks.json','w'),indent=1)
 print('pages',len(pages),'with a check',len(checks))
 for k,v in out.items():

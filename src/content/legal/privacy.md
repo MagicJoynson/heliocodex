@@ -2,7 +2,7 @@
 title: "Privacy policy"
 description: "What personal data Heliocodex handles, why, who sees it, how long it is kept and what your rights are. In short, almost none."
 lead: "Heliocodex is built so that it does not need to know who you are. This page says exactly what does reach us, what stays on your own device, and what you can do about either."
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 <div class="short-version">
@@ -12,7 +12,7 @@ updated: 2026-12-23
 - You don't need an account, and nothing on this site asks for your name, email address or any other detail about you.
 - This site sets no cookies and shows no adverts of its own (a YouTube video you choose to play may show its own). It counts visits with Cloudflare Web Analytics, which uses no cookies and doesn't follow you from one visit to the next. You can switch even that off, and it respects your browser's Do Not Track and Global Privacy Control settings. Nothing you do here is profiled.
 - Our web host, Cloudflare, sees your IP address and basic technical details when your browser asks for a page. That is how every website works. We don't download, keep or look at those logs.
-- The sky map can use your position, but only if you tap "Use where I am" and your browser says yes. The position is worked out in your browser and is never sent to us. It is remembered on your device so that other pages can use it, and you can remove it with "Forget my place".
+- The sky map can use your position, but only if you tap "Use where I am" and your browser says yes. The position is worked out in your browser and we don't receive it, except through some older copied sky map links (see section 4). It is remembered on your device so that other pages can use it, and you can remove it with "Forget my place".
 - You can save pages and mark lessons as read. Those choices are kept in your own browser only, never sent to us, and you can remove them on the Saved and read page.
 - If you email us, we use what you send to reply and keep a record of the conversation.
 - We never sell personal data and we don't share it with advertisers.
@@ -98,7 +98,9 @@ When you choose a place yourself, the page remembers it in your browser's local 
 
 If you type your age into the birthday-star finder on the stars page, it is used by the page to pick a star and is thrown away. It isn't sent anywhere and it isn't kept.
 
-Because we never receive this information, it isn't personal data that we hold, and this policy mostly describes it so that you can see exactly what happens.
+There is one exception. A link copied from the sky map before 24 December 2026 has the place after a ? in its address. Opening such a link sends that address, place included, to our host, Cloudflare, which may record it in its server logs. Links copied since then put the place after a #, which your browser does not send to the host.
+
+Apart from that case, we never receive this information, so it isn't personal data that we hold, and this policy mostly describes it so that you can see exactly what happens.
 
 ### When you email or write to us
 
@@ -265,7 +267,7 @@ We don't make any decisions about you by automated means alone, and we don't use
 
 ## 16. Children
 
-Heliocodex is an educational site, and many of the people who use it will be children. It is built to need nothing from them. There are no accounts, no adverts of our own (a YouTube video may show its own, and plays only if a visitor presses Play), no tracking across other sites, no profiling and no way to talk to other visitors, and nothing a child types into the sky map or the birthday-star finder leaves their device. We have kept the ICO's Age-Appropriate Design Code (the "Children's code") in mind in building it: we collect as little as we can, we don't profile anyone and we don't use nudges to keep people on the site.
+Heliocodex is an educational site, and many of the people who use it will be children. It is built to need nothing from them. There are no accounts, no adverts of our own (a YouTube video may show its own, and plays only if a visitor presses Play), no tracking across other sites, no profiling and no way to talk to other visitors, and what a child types into the sky map or the birthday-star finder stays on their device, unless they copy a sky map link and share it (section 4 says what older links send). We have kept the ICO's Age-Appropriate Design Code (the "Children's code") in mind in building it: we collect as little as we can, we don't profile anyone and we don't use nudges to keep people on the site.
 
 If you are under 13, please ask a parent or carer before you email us. If you're a parent or carer and believe a child has sent us personal data, email us and we'll delete it. We never knowingly ask children for personal data.
 
@@ -287,6 +289,7 @@ You also have the right to complain to the Information Commission, which regulat
 
 We review this policy at least once a year and whenever we change how the site handles personal data. If we make a change, we'll update this page before the change takes effect and change the date at the top. If a change significantly affects how we use data we already hold about you, and we have your contact details, we'll tell you directly. Earlier versions are available on request.
 
+- **24 December 2026.** Said that an older sky map link sends the place in it to our host when it is opened, and that new links do not.
 - **23 December 2026.** Added the "Reduce motion" switch, which keeps one word in your browser.
 - **23 December 2026.** Said that your list of read lessons is also used to ask you questions from them on later lessons in a route.
 - **11 November 2026.** Added visit counting with Cloudflare Web Analytics.
