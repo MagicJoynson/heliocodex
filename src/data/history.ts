@@ -124,6 +124,7 @@ export const EPISODES: Episode[] = [
       { label: 'Herschel Museum of Astronomy', url: 'https://herschelmuseum.org.uk/' },
       { label: 'Herschel Museum of Astronomy, history of the house', url: 'https://herschelmuseum.org.uk/about/history/' },
       { label: 'NASA, Uranus', url: 'https://science.nasa.gov/uranus/' },
+      { label: 'NASA, exploration of Uranus (the date)', url: 'https://science.nasa.gov/uranus/exploration/' },
     ],
   },
   {
