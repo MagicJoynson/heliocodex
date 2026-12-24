@@ -346,24 +346,25 @@ import { groups } from '../lib/nav';
     <button type="button" class="sys-compare sys-sun" id="sys-sun" hidden aria-pressed="false">See our Sun</button>
     <button type="button" class="sys-compare sys-uv" id="sys-uv" hidden aria-pressed="true">Ultraviolet gas</button>
     <p class="ring-say" id="ring-say" hidden>Our close-up. Lumps not to scale.</p>
-    <section class="ride" id="ride" hidden aria-label="The ride past HD 80606">
-      <details class="ride-about"><summary><b>HD 80606 b</b> <span>artist’s impression · about</span></summary><p>A giant on an orbit stretched like a comet’s, 111 days round. Here you fall with it past its star. The Webb telescope measured the day side’s warmth from 11 hours before the closest point to 7 hours after, in November 2022; the rest is worked out. Sizes seen are true to scale. The planet’s markings and glow are an artist’s impression, with the hottest glow turned part way towards you.</p></details>
-      <canvas class="ride-map" id="ride-map" role="img" aria-label="The whole orbit seen from above, with a dot for each day near the star and a ring where the planet is now"></canvas>
+    <section class="ride" id="ride" hidden aria-label="A closer look">
+      <details class="ride-about"><summary><b id="ride-title"></b> <span>artist’s impression · about</span></summary><p id="ride-text"></p></details>
+      <span class="ride-tag" id="ride-tag" aria-hidden="true"></span>
+      <canvas class="ride-map" id="ride-map" role="img"></canvas>
       <div class="ride-read">
         <p class="ride-when" id="ride-when"></p>
-        <p>From its star <b id="ride-dist"></b></p>
-        <p class="ride-wide">Speed <b id="ride-speed"></b></p>
-        <p><span id="ride-wl"></span> <b id="ride-warm"></b></p>
+        <p id="ride-row0"><span></span> <b></b></p>
+        <p id="ride-row1"><span></span> <b></b></p>
+        <p id="ride-row2"><span></span> <b></b></p>
       </div>
       <div class="ride-ctl">
         <p class="ride-slow" id="ride-slow"></p>
         <div>
           <button type="button" id="ride-pause">Pause</button>
-          <span class="ride-wide">Each second</span>
-          <button type="button" class="ride-wide" data-rate="0.25">6 hours</button>
-          <button type="button" class="ride-wide" data-rate="0.5">12 hours</button>
-          <button type="button" class="ride-wide" data-rate="5">5 days</button>
-          <button type="button" class="ride-narrow" id="ride-rate"></button>
+          <span class="ride-wide ride-rates">Each second</span>
+          <button type="button" class="ride-wide ride-rates" data-rate="0.25">6 hours</button>
+          <button type="button" class="ride-wide ride-rates" data-rate="0.5">12 hours</button>
+          <button type="button" class="ride-wide ride-rates" data-rate="5">5 days</button>
+          <button type="button" class="ride-narrow ride-rates" id="ride-rate"></button>
           <button type="button" id="ride-leave">Leave<span class="ride-wide"> the ride</span></button>
         </div>
       </div>
@@ -687,7 +688,7 @@ import { groups } from '../lib/nav';
               if (!beside && r.mode !== 'cruise') skyView = 'day'; // not on the way round to the other view
               b.hidden = !here || (!beside && r.dist <= 2e8);
               const on = beside ? skyView === 'star' : !!world?.compareOrbit;
-              const sun = $('sys-sun') as HTMLButtonElement; const ringed = here && !!world?.ringSystem; const tail = here && !!world?.tailHere; $('sys-uv').hidden = !tail; body.classList.toggle('tail', tail); $('sys-uv').setAttribute('aria-pressed', String(!!world?.ultraviolet)); sun.dataset.tail = beside && tail ? '1' : ''; const rideHere = here && !!world?.rideHere; sun.dataset.ride = rideHere ? '1' : ''; sun.hidden = !beside && !ringed && !rideHere; sun.setAttribute('aria-pressed', String(skyView === 'sun')); sun.textContent = sun.dataset.tail ? 'Whole orbit' : rideHere ? 'Ride past its star' : ringed ? 'Fly the rings' : skyView === 'sun' ? 'Day side' : 'See our Sun'; if (ringed) b.hidden = false; body.classList.toggle('ringed', !!world?.ringSystem); $('ring-say').hidden = !(r.mode === 'cruise' && world?.amongRings); b.dataset.what = beside ? 'star' : 'orbit'; b.setAttribute('aria-pressed', String(on));
+              const sun = $('sys-sun') as HTMLButtonElement; const ringed = here && !!world?.ringSystem; const tail = here && !!world?.tailHere; $('sys-uv').hidden = !tail; body.classList.toggle('tail', tail); $('sys-uv').setAttribute('aria-pressed', String(!!world?.ultraviolet)); sun.dataset.tail = beside && tail ? '1' : ''; const rideHere = here ? world?.rideHere ?? '' : ''; sun.dataset.ride = rideHere; sun.hidden = !beside && !ringed && !rideHere; sun.setAttribute('aria-pressed', String(skyView === 'sun')); sun.textContent = sun.dataset.tail ? 'Whole orbit' : rideHere === 'hd-80606' ? 'Ride past its star' : rideHere ? 'Watch it cross' : ringed ? 'Fly the rings' : skyView === 'sun' ? 'Day side' : 'See our Sun'; if (ringed) b.hidden = false; body.classList.toggle('ringed', !!world?.ringSystem); $('ring-say').hidden = !(r.mode === 'cruise' && world?.amongRings); b.dataset.what = beside ? 'star' : 'orbit'; b.setAttribute('aria-pressed', String(on));
               b.textContent = beside ? (on ? 'Day side' : 'See its star') : ringed ? (on ? 'Hide size' : 'Show size') : 'Mercury’s orbit'; }
             body.classList.toggle('far', !!r.far);
             body.classList.toggle('free', r.mode === 'free');
@@ -957,22 +958,33 @@ import { groups } from '../lib/nav';
           const b = document.createElement('button'); b.type = 'button'; b.textContent = n === 'Rigil Kentaurus' ? 'Alpha Centauri' : n; b.addEventListener('click', () => { shutPops(); goTo(`star:${st[0]}`); }); row.appendChild(b); }
         if (row.children.length) { const after = list.querySelector('.goto-far-row')?.nextSibling ?? list.querySelector('.goto-foot'); list.insertBefore(h, after); list.insertBefore(row, after); }
       };
-      $('sys-sun').addEventListener('click', () => { if (!world) return; if ($('sys-sun').dataset.ride) { world.startRide().then(rideShow).catch((e) => console.warn('the ride could not start', e)); return; } if ($('sys-sun').dataset.tail) { world.flyTo({ target: world.focus.id.split('.')[0] }).catch(() => {}); return; } if (world.ringSystem) { world.flyRings(); return; } skyView = skyView === 'sun' ? 'day' : 'sun'; world.seeSky(skyView); });
-      // the ride past HD 80606 has the screen to itself: its own readouts and buttons, until you leave it
-      const rideText = (id: string, v: string) => { const el = $(id); if (el.textContent !== v) el.textContent = v; };
+      $('sys-sun').addEventListener('click', () => { if (!world) return; if ($('sys-sun').dataset.ride) { world.startRide($('sys-sun').dataset.ride!).then(rideShow).catch((e) => console.warn('the ride could not start', e)); return; } if ($('sys-sun').dataset.tail) { world.flyTo({ target: world.focus.id.split('.')[0] }).catch(() => {}); return; } if (world.ringSystem) { world.flyRings(); return; } skyView = skyView === 'sun' ? 'day' : 'sun'; world.seeSky(skyView); });
+      // a ride or flight has the screen to itself: its own readouts and buttons, until you leave it
+      const rideText = (el: HTMLElement, v: string) => { if (el.textContent !== v) el.textContent = v; };
       function rideShow() {
+        const first = world?.ride;
+        if (!first) return;
         body.classList.add('riding');
         $('ride').hidden = false;
+        rideText($('ride-title'), first.title);
+        rideText($('ride-text'), first.about);
+        $('ride-map').setAttribute('aria-label', first.mapLabel);
+        (document.querySelector('.ride-about') as HTMLDetailsElement).open = false;
         const tick = () => {
           const ride = world?.ride;
           if (!ride) { body.classList.remove('riding'); $('ride').hidden = true; return; }
-          const s = ride.state();
-          rideText('ride-when', s.when); rideText('ride-dist', s.distance); rideText('ride-speed', s.speed); rideText('ride-warm', s.warmth);
-          rideText('ride-wl', narrow.matches ? (s.measured ? 'Day side, from Webb' : 'Day side, worked out') : s.measured ? 'Day side warmth, measured by Webb' : 'Day side warmth, worked out');
-          rideText('ride-slow', s.slowed && `${narrow.matches ? 'Slowed' : 'Slowed near the closest point'}: ${s.slowed}${narrow.matches ? '' : ' a second'}`);
-          rideText('ride-pause', s.paused ? 'Play' : 'Pause');
-          rideText('ride-rate', `${s.rate === 0.25 ? '6 h' : s.rate === 0.5 ? '12 h' : '5 days'} a second`);
+          const s = ride.state(narrow.matches);
+          rideText($('ride-when'), s.when);
+          s.rows.forEach(([label, value], i) => { const row = $(`ride-row${i}`); row.hidden = !value; rideText(row.firstElementChild as HTMLElement, label); rideText(row.lastElementChild as HTMLElement, value); });
+          rideText($('ride-slow'), s.slowed);
+          rideText($('ride-pause'), s.paused ? 'Play' : 'Pause');
+          $('ride').classList.toggle('flight', s.rate === null);
+          rideText($('ride-rate'), `${s.rate === 0.25 ? '6 h' : s.rate === 0.5 ? '12 h' : '5 days'} a second`);
           document.querySelectorAll<HTMLElement>('[data-rate]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.rate) === s.rate)));
+          const tag = $('ride-tag');
+          rideText(tag, s.tag?.text ?? '');
+          if (s.tag) { tag.style.left = `${s.tag.x * 100}vw`; tag.style.top = `calc(${s.tag.y * 100}vh - var(--bar, 56px) + 34px)`; tag.style.opacity = String(s.tag.opacity); }
+          $('ride-map').style.opacity = String(s.map);
           ride.drawMap($('ride-map') as HTMLCanvasElement);
           requestAnimationFrame(tick);
         };
@@ -980,9 +992,9 @@ import { groups } from '../lib/nav';
         $('ride-pause').focus({ preventScroll: true });
       }
       const leaveRide = () => { world?.stopRide(); $('sys-sun').focus({ preventScroll: true }); };
-      $('ride-pause').addEventListener('click', () => { const r = world?.ride; if (r) r.paused = !r.state().paused; });
+      $('ride-pause').addEventListener('click', () => { const r = world?.ride; if (r) r.paused = !r.paused; });
       document.querySelectorAll<HTMLElement>('[data-rate]').forEach((b) => b.addEventListener('click', () => { const r = world?.ride; if (r) r.rate = Number(b.dataset.rate); }));
-      $('ride-rate').addEventListener('click', () => { const r = world?.ride; if (r) r.rate = r.state().rate === 0.25 ? 0.5 : r.state().rate === 0.5 ? 5 : 0.25; });
+      $('ride-rate').addEventListener('click', () => { const r = world?.ride; if (r) r.rate = r.rate === 0.25 ? 0.5 : r.rate === 0.5 ? 5 : 0.25; });
       $('ride-leave').addEventListener('click', leaveRide);
       // while riding, keys and wheel do not steer the map underneath
       addEventListener('keydown', (e) => { if (!world?.ride) return; if (e.key === 'Escape') leaveRide(); if (e.key !== 'Tab' && e.key !== 'Enter' && !(e.key === ' ' && (e.target as HTMLElement).closest?.('button, summary'))) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
@@ -1769,6 +1781,10 @@ import { groups } from '../lib/nav';
       .ride-ctl .ride-narrow { display: none; }
       .ride-slow { color: var(--warm); padding: 2px 10px; background: rgba(4,5,10,.72); border-radius: 8px; }
       .ride-slow:empty { visibility: hidden; }
+      .ride-read p[hidden] { display: none; }
+      .ride-tag { position: absolute; transform: translate(-50%, 0); white-space: nowrap; pointer-events: none; }
+      .ride.flight .ride-ctl .ride-rates, .ride.flight #ride-leave .ride-wide { display: none; }
+      .ride.flight .ride-map { top: auto; bottom: 80px; width: 340px; height: 150px; }
       @media (max-width: 1099px) { .ride-read { bottom: 80px; } }
       @media (max-width: 600px), (max-height: 500px) {
         .ride .ride-wide { display: none; }
@@ -1782,6 +1798,8 @@ import { groups } from '../lib/nav';
         .ride-ctl > div { justify-content: flex-start; }
       }
       @media (max-width: 360px) { .ride-ctl button { padding: 0 11px; font-size: .8125rem; } .ride-ctl > div { gap: 6px; } }
+      @media (max-width: 600px) { .ride.flight .ride-map { left: 8px; right: 8px; width: auto; height: 130px; bottom: calc(var(--bot) + 150px); } }
+      @media (max-height: 500px) and (min-width: 601px) { .ride.flight .ride-map { width: 300px; height: 120px; bottom: 68px; } }
       @media (max-height: 500px) and (min-width: 601px) { .ride-map { top: 8px; } .ride-read { bottom: 12px; } .ride-ctl { left: auto; bottom: 12px; align-items: flex-end; } }
       .crumbs { position: fixed; z-index: 19; left: var(--gut); top: calc(var(--top) + 112px); max-width: calc(100vw - 2 * var(--gut)); opacity: 0; pointer-events: none; transition: opacity .8s ease .4s; }
       body.arrived .crumbs { opacity: 1; pointer-events: auto; }

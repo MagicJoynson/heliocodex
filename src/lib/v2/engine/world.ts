@@ -101,6 +101,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   o.canvas.addEventListener('webglcontextlost', () => o.onLost?.());
   renderer.autoClear = false;
   // the ride past HD 80606, drawn in place of the map while it runs; made when first asked for
+  const rides: Record<string, import('./ride-80606').Ride> = {};
   let ride: import('./ride-80606').Ride | null = null, riding = false;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NoToneMapping;
@@ -1625,11 +1626,12 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     },
     get ringSystem() { return !!systems.near(flight.pos)?.rings; },
     /** at a system, or a planet, that is losing gas into a tail: the gas can be shown or put away */
-    /** at HD 80606 or its planet, where the ride can be taken */
-    get rideHere() { return !!systems.near(flight.pos) && focusKey.startsWith('sys:hd-80606'); },
-    startRide() {
-      return import('./ride-80606').then((m) => {
-        ride ??= m.createRide({ sharp: quality.tier >= 2, still: reduced });
+    /** at a system that has a ride or a flight of its own, which one */
+    get rideHere() { return !systems.near(flight.pos) ? '' : focusKey.startsWith('sys:hd-80606') ? 'hd-80606' : focusKey.startsWith('sys:wd-1856') ? 'wd-1856' : ''; },
+    startRide(which: string) {
+      const make = { sharp: quality.tier >= 2, still: reduced };
+      return (which === 'wd-1856' ? import('./ride-1856').then((m) => m.createCrossing) : import('./ride-80606').then((m) => m.createRide)).then((create) => {
+        ride = rides[which] ??= create(make);
         ride.restart();
         riding = true;
       });

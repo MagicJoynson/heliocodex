@@ -10,11 +10,25 @@ const KM_AU = 149597870.7, D2R = Math.PI / 180, PLANET_KM = 11.57 * 6371, STAR_K
 /** the speeds offered, in days of the planet's time each second */
 export const RIDE_RATES = [0.25, 0.5, 5];
 
-export type RideState = { when: string; distance: string; speed: string; warmth: string; measured: boolean; slowed: string; paused: boolean; rate: number };
+/** what the page writes over a ride: a heading, up to three rows of label and figure, and the state of its buttons */
+export type RideState = { when: string; rows: [string, string][]; slowed: string; paused: boolean; rate: number | null; /** how strongly the drawing in the corner shows */ map: number; /** a name written by something in the picture, at fractions of the screen */ tag?: { text: string; x: number; y: number; opacity: number } };
 
-export type Ride = ReturnType<typeof createRide>;
+/** a ride or flight by a world: a scene of its own, drawn in place of the map while it runs */
+export interface Ride {
+  title: string;
+  about: string;
+  mapLabel: string;
+  state(small: boolean): RideState;
+  drawMap(canvas: HTMLCanvasElement): void;
+  time: number;
+  rate: number;
+  paused: boolean;
+  restart(): void;
+  step(dt: number): void;
+  draw(renderer: THREE.WebGPURenderer, width: number, height: number, ms: number): void;
+}
 
-export function createRide(o: { sharp: boolean; still: boolean }) {
+export function createRide(o: { sharp: boolean; still: boolean }): Ride {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x03040a);
   const camera = new THREE.PerspectiveCamera(42, 1, 0.3, 2e5);
@@ -129,18 +143,21 @@ export function createRide(o: { sharp: boolean; still: boolean }) {
   };
 
   const words = (v: number) => (v >= 1 ? `${+v.toFixed(v < 3 ? 1 : 0)} days` : `${Math.round(v * 24)} hours`);
-  const state = (): RideState => {
+  const state = (small: boolean): RideState => {
     const q = swingPlace(days), a = swingPlace(days - 0.005), b = swingPlace(days + 0.005);
     const v = (Math.hypot(b.x - a.x, b.z - a.z) * KM_AU) / (0.01 * 86400), hours = Math.round(Math.abs(days) * 24), side = days < 0 ? 'before' : 'after', now = eff();
+    const warmth = `${(Math.round((swingWarmth(days) - 273) / 10) * 10).toLocaleString('en-GB')} °C`, measured = swingMeasured(days);
     return {
       when: hours === 0 ? 'Closest to its star' : hours >= 48 ? `${Math.round(Math.abs(days))} days ${side} closest` : `${hours} ${hours === 1 ? 'hour' : 'hours'} ${side} closest`,
-      distance: `${Math.round(q.r * 149.5979)} million km`,
-      speed: `${Math.round(v)} km a second`,
-      warmth: `${(Math.round((swingWarmth(days) - 273) / 10) * 10).toLocaleString('en-GB')} °C`,
-      measured: swingMeasured(days),
-      slowed: !paused && now < rate * 0.97 ? `${words(now)} a second` : '',
+      rows: [
+        ['From its star', `${Math.round(q.r * 149.5979)} million km`],
+        ['Speed', small ? '' : `${Math.round(v)} km a second`],
+        [small ? (measured ? 'Day side, from Webb' : 'Day side, worked out') : measured ? 'Day side warmth, measured by Webb' : 'Day side warmth, worked out', warmth],
+      ],
+      slowed: !paused && now < rate * 0.97 ? (small ? `Slowed: ${words(now)}` : `Slowed near the closest point: ${words(now)} a second`) : '',
       paused,
       rate,
+      map: 1,
     };
   };
 
@@ -178,13 +195,16 @@ export function createRide(o: { sharp: boolean; still: boolean }) {
   };
 
   return {
-    scene,
-    camera,
+    title: 'HD 80606 b',
+    about: 'A giant on an orbit stretched like a comet’s, 111 days round. Here you fall with it past its star. The Webb telescope measured the day side’s warmth from 11 hours before the closest point to 7 hours after, in November 2022; the rest is worked out. Sizes seen are true to scale. The planet’s markings and glow are an artist’s impression, with the hottest glow turned part way towards you.',
+    mapLabel: 'The whole orbit seen from above, with a dot for each day near the star and a ring where the planet is now',
     state,
     drawMap,
-    get days() { return days; },
-    set days(d: number) { days = d; },
+    get time() { return days; },
+    set time(d: number) { days = d; },
+    get rate() { return rate; },
     set rate(r: number) { rate = r; },
+    get paused() { return paused; },
     set paused(p: boolean) { paused = p; },
     /** from the start again, as when first stepped aboard */
     restart() { days = o.still ? 0 : -4; rate = 0.5; paused = o.still; },
