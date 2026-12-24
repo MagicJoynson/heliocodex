@@ -331,6 +331,7 @@ import { groups } from '../lib/nav';
     </main>
 
     <script>
+      import { wayWords } from '../lib/v2/way';
       import { createWorld } from '../lib/v2/engine/world';
       import { GEARS } from '../lib/v2/engine/flight';
       import { DRAWN, DRAWN_STAR, drawnStarDisc, DRAWN_PLAIN, DRAWN_POINT, KIND_LABEL } from '../data/drawn-from';
@@ -664,9 +665,7 @@ import { groups } from '../lib/nav';
                 tripEnd = r.endFromSun ?? -1;
                 // how far from the Sun you are now, and the last landmark distance passed since setting off (wayLast is where the trip
                 // began). Both are measured from the Sun, and the line says so: the route curves, so it is not the same as the distance to go
-                let way = '';
-                if (fromSun > wayLast) { for (const [m, text] of WAY) if (m > wayLast && m <= fromSun) way = ` · further than ${text}`; }
-                else for (const [m, text] of WAY) if (m < wayLast && m >= fromSun) { way = ` · nearer than ${text}`; break; }
+                const way = wayWords(WAY, wayLast, fromSun, tripEnd, name);
                 const line = r.turning ? '' : `${fmt(fromSun)} from the Sun${way}`;
                 if ($('eta-w').textContent !== line) $('eta-w').textContent = line;
               } else { tripEnd = -1; body.classList.remove('trip-end'); } }

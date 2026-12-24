@@ -10,6 +10,7 @@ import { MODERN, LY_PER_PC, fmtLy, sunsAcross, starRadiusAu, reach } from './sta
 import SIZES from '../../data/star-sizes.json';
 import RADII from '../../data/star-radii.json';
 import { widthInWords } from '../v2/engine/star-size';
+import { wayWords } from '../v2/way';
 
 const failed: string[] = [];
 function test(name: string, fn: () => void) {
@@ -221,6 +222,20 @@ test('3D view: star-radii.json matches star-sizes.json (run node scripts/star-ra
     if (!held || held[1] !== size[1] || Math.abs(held[0] / sunsAcross(size[0], s[7]) - 1) > 0.002) throw new Error(`star ${s[0]}: the table does not match`);
   }
   if (n !== Object.keys(radii).length) throw new Error(`the table has ${Object.keys(radii).length} stars, the sizes give ${n}`);
+});
+test('3D view: the trip card never says you are further than the place you are flying to', () => {
+  const AU = 149_597_870_700, LY = 9_460_730_472_580_800;
+  const marks: [number, string][] = [[30.07 * AU, 'Neptune'], [100_000 * AU, 'the far edge of the Oort cloud'], [4.25 * LY, 'Proxima Centauri, the nearest star'], [8.6 * LY, 'Sirius']];
+  const trips: [string, number][] = [['Neptune', 30.3 * AU], ['Proxima Centauri', 4.246 * LY], ['Sirius', 8.61 * LY]];
+  for (const [to, end] of trips) for (let k = 0; k <= 1000; k++) {
+    // to the stop, and a little past it, as when the view settles beside the place
+    const way = wayWords(marks, AU, AU + (end * 1.001 - AU) * (k / 1000), end, to);
+    if (way.includes(to)) throw new Error(`bound for ${to}, the card said${way}`);
+  }
+  const say = (at: number, from = AU, end = 100 * LY) => wayWords(marks, from, at, end, 'Vega');
+  if (say(8.61 * LY) !== ' · further than Proxima Centauri, the nearest star') throw new Error(`barely past Sirius is not past it: ${say(8.61 * LY)}`);
+  if (say(9 * LY) !== ' · further than Sirius') throw new Error(`well past Sirius: ${say(9 * LY)}`);
+  if (say(2 * LY, 20 * LY, AU) !== ' · nearer than Proxima Centauri, the nearest star') throw new Error(`coming home: ${say(2 * LY, 20 * LY, AU)}`);
 });
 test('3D view: a star’s width against the Sun, in words', () => {
   const want: [number, boolean, string][] = [[0.141, false, 'about a seventh as wide as the Sun'], [0.187, false, 'about a fifth as wide as the Sun'], [1, false, 'about as wide as the Sun'], [1.7, false, '1.7 times as wide as the Sun'], [760, true, 'about 760 times as wide as the Sun'], [0.012, false, 'about 83 times narrower than the Sun']];
