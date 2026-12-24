@@ -14,7 +14,7 @@ const groups: { id: string; title: string; text: string; worlds: string[] }[] = 
 const photo = (id: string) => by(id).picture.kind === 'photograph';
 // the same kind and words as on the planet's own page
 const kind = (id: string) => by(id).picture.caption.match(/data-k="(\w+)"/)![1];
-const said = (id: string) => ({ model: 'Our drawing.', photograph: 'A photograph.', composite: 'Photographs put together.' } as Record<string, string>)[kind(id)];
+const said = (id: string) => ({ model: 'Our drawing', photograph: 'A photograph.', composite: 'Photographs put together.' } as Record<string, string>)[kind(id)];
 const src = (id: string) => by(id).picture.src;
 const alt = (id: string) => by(id).picture.alt;
 const credit = (id: string) => (photo(id) ? by(id).picture.caption.replace(/^[\s\S]*Credit:\s*/, '').replace(/\.$/, '') : '');
@@ -29,7 +29,7 @@ const credit = (id: string) => (photo(id) ? by(id).picture.caption.replace(/^[\s
       <div class="xw-lead">
         <figure>
           <a href={`/exoplanets/${g.worlds[0]}`} tabindex="-1" aria-hidden="true"><img class:list={[photo(g.worlds[0]) ? 'shot' : 'globe']} src={src(g.worlds[0])} alt={alt(g.worlds[0])} width="720" height="720" loading={gi ? 'lazy' : 'eager'} decoding="async" /></a>
-          <figcaption><b data-k={kind(g.worlds[0])}>{said(g.worlds[0])}</b> Credit: {photo(g.worlds[0]) ? credit(g.worlds[0]) : 'Heliocodex'}.</figcaption>
+          <figcaption><b data-k={kind(g.worlds[0])}>{said(g.worlds[0])}</b> {photo(g.worlds[0]) ? `Credit: ${credit(g.worlds[0])}.` : <span class="xw-own">Credit: Heliocodex.</span>}</figcaption>
         </figure>
         <div class="xw-t">
           <h2>{g.title}</h2>
@@ -43,7 +43,7 @@ const credit = (id: string) => (photo(id) ? by(id).picture.caption.replace(/^[\s
           <li>
             <figure>
               <a href={`/exoplanets/${id}`} tabindex="-1" aria-hidden="true"><img class:list={[photo(id) ? 'shot' : 'globe']} src={src(id)} alt={alt(id)} width="720" height="720" loading="lazy" decoding="async" /></a>
-              <figcaption><b data-k={kind(id)}>{said(id)}</b> Credit: {photo(id) ? credit(id) : 'Heliocodex'}.</figcaption>
+              <figcaption><b data-k={kind(id)}>{said(id)}</b> {photo(id) ? `Credit: ${credit(id)}.` : <span class="xw-own">Credit: Heliocodex.</span>}</figcaption>
             </figure>
             <p class="xw-name"><a href={`/exoplanets/${id}`}>{by(id).name}</a></p>
             <p class="xw-line">{by(id).lead}</p>
@@ -62,11 +62,12 @@ const credit = (id: string) => (photo(id) ? by(id).picture.caption.replace(/^[\s
   img.shot { aspect-ratio: 1; object-fit: cover; background: #000; }
   figcaption { font: 300 .875rem/1.45 var(--serif); color: var(--ink-faint); margin: .5rem 0 0; }
   figcaption b { font-weight: 400; }
+  /* our own drawings need no visible credit under every globe; it stays for screen readers */
+  .xw-own { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .xw-lead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem 4rem; align-items: center; }
   .flip .xw-lead figure { order: 2; }
   .xw-lead figure { max-width: 30rem; width: 100%; justify-self: center; }
   h2 { font: 350 clamp(1.8rem, 3.4vw, 2.8rem)/1.1 'Fraunces Variable', 'Fraunces Fallback', Georgia, serif; margin: 0 0 .8rem; }
-  h2::after { content: none; }
   .xw-sub { font: 400 1.15rem/1.55 var(--serif); color: var(--ink-soft); margin: 0 0 2rem; max-width: 32rem; }
   .xw-name { margin: 0; }
   .xw-name a { display: inline-flex; align-items: center; min-height: 44px; font: 400 1.35rem/1.2 'Fraunces Variable', 'Fraunces Fallback', Georgia, serif; color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
@@ -81,7 +82,11 @@ const credit = (id: string) => (photo(id) ? by(id).picture.caption.replace(/^[\s
   @media (max-width: 760px) {
     .xw { margin-top: 3rem; }
     .xw-lead { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+    /* the name goes below the picture, as it does for the other worlds */
+    .xw-lead .xw-t { display: contents; }
+    .xw-lead h2 { margin: 0; }
     .xw-lead figure, .flip .xw-lead figure { order: 1; }
+    .xw-lead .xw-name, .xw-lead .xw-line { order: 2; }
     .xw-sub { margin-bottom: 1rem; }
     .xw-rest, .flip .xw-rest { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.8rem 1rem; margin-top: 1.8rem; }
     .xw-rest li { width: auto; }
