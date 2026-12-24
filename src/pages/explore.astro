@@ -607,7 +607,7 @@ import { groups } from '../lib/nav';
             } else {
               const name = midLine(r.of ?? world?.focus.name ?? r.target);
               // the same words circling and flying: how high above the surface (a place with no surface is a distance)
-              cased($('r-k'), r.far ? 'Your distance from the Sun' : r.solid ? `Height above ${name}` : `Distance to ${name}`);
+              cased($('r-k'), r.far ? 'Your distance from the Sun' : r.solid && !world?.ringSystem ? `Height above ${name}` : `Distance to ${name}`);
               $('r-v').textContent = tie(fmt(r.far ? shown(r.alt) : r.dist));
               $('r-k2').textContent = r.mode === 'free' ? (r.coasting ? `${fmtSpeed(r.speed)}${accel(r.speed)} · coasting${coarse ? '' : ', X to stop'}` : `${fmtSpeed(r.speed)}${accel(r.speed)}`) : football && r.far ? `Sun as a football: ${fmt(shown(r.alt) * (0.22 / (SUN_WIDTH_KM * 1000)))}` : r.mode === 'orbit' ? 'Circling' : '';
               if (r.mode === 'free') $('r-k2').textContent = `${r.speed > 0.5 ? 'Flying' : 'Looking around'} · ${$('r-k2').textContent}`;
@@ -638,7 +638,7 @@ import { groups } from '../lib/nav';
             body.classList.toggle('sys', !!world?.planetSystem);
             { // one button for where you are: out over the system, our innermost orbit for size; beside a planet, a look to its star
               const b = $('sys-compare') as HTMLButtonElement, here = !!world?.planetSystem && !world.focus.id.startsWith('star:') && r.mode !== 'cruise'; // beside the star itself, its own note and button stand here
-              const beside = here && world!.focus.id.includes('.') && r.dist < 2e8;
+              const beside = here && !!world?.besidePlanet;
               if (!beside && r.mode !== 'cruise') skyView = 'day'; // not on the way round to the other view
               b.hidden = !here || (!beside && r.dist <= 2e8);
               const on = beside ? skyView === 'star' : !!world?.compareOrbit;
@@ -1679,7 +1679,8 @@ import { groups } from '../lib/nav';
       .sys-compare[hidden] { display: none; }
       .ring-say { position: fixed; z-index: 19; left: var(--gut); right: var(--gut); bottom: calc(var(--bot) + 96px); width: fit-content; margin: 0 auto; padding: 8px 16px; border-radius: 14px; background: rgba(9,9,11,.9); text-align: center; font: 400 1rem/1.4 var(--serif); color: var(--ink); pointer-events: none; }
       .ring-say[hidden] { display: none; }
-      @media (max-width: 600px) { .ring-say { bottom: auto; top: calc(var(--top) + 170px); } } /* the trip card has the lower part */
+      @media (max-width: 1300px) { .ring-say { bottom: auto; top: calc(var(--top) + 170px); } } /* the trip card has the lower part */
+      @media (max-height: 500px) { .ring-say { bottom: auto; top: calc(var(--top) + 82px); } }
       .sys-sun { top: calc(var(--top) + 164px); }
       .crumbs li.letter > * { text-transform: none; }
       @media (min-width: 601px) { body.sys .gen { max-width: 19rem; } } /* clear of a planet held mid-view */

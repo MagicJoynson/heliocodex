@@ -217,9 +217,9 @@ export function createRingSizes(frame: RingFrame) {
     l.renderOrder = 10;
     holder.add(l);
   };
-  const saturn = inPlane(frame, 245 * M, -1.35, 0);
+  const saturn = inPlane(frame, 195 * M, -1.35, 0);
   line([0, 0, 0], 149.6 * M, 0xffb347);
   line(saturn, 0.1367 * M, 0xebe6db);
   line(saturn, 0.0582 * M, 0xebe6db);
-  return { holder, saturn, earth: inPlane(frame, 149.6 * M, 1.62, 0) };
+  return { holder, saturn, earth: inPlane(frame, 149.6 * M, 1.62, 0), /** the near side of the same circle, right and left */ near: [inPlane(frame, 149.6 * M, -0.95, 0), inPlane(frame, 149.6 * M, -1.75, 0)] };
 }

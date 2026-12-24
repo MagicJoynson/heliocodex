@@ -303,7 +303,7 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
     ringMarks(cam: V3, narrow = false) {
       const s = list.find((x) => x.ringed && len(sub(x.centre, cam)) < NEAR);
       const z = s?.group?.sizes;
-      return mercury && s && z ? [{ text: narrow ? 'Saturn’s rings: this dot' : 'Saturn’s rings, same scale: this dot', pos: add(s.centre, z.saturn), /* too long to sit beside its dot on a narrow screen */ ...(narrow ? { under: true } : {}) }, { text: narrow ? 'Earth to Sun' : 'Earth to Sun, 150 million km', pos: add(s.centre, z.earth), /* off the circle it names, joined by a short line */ off: [narrow ? -22 : 22, -26] as [number, number] }] : [];
+      return mercury && s && z ? [{ text: narrow ? 'Saturn’s rings: this dot' : 'Saturn’s rings, same scale: this dot', pos: add(s.centre, z.saturn), /* too long to sit beside its dot on a narrow screen */ ...(narrow ? { under: true } : {}) }, { text: narrow ? 'Earth to Sun' : 'Earth to Sun, 150 million km', pos: add(s.centre, z.earth), /* off the circle it names, joined by a short line */ off: [narrow ? -22 : 22, -26] as [number, number], or: [{ pos: add(s.centre, z.near[0]), off: [22, 24] as [number, number] }, { pos: add(s.centre, z.near[1]), off: [-22, 24] as [number, number] }] }] : [];
     },
     get amongRings() { return among; },
     /** in a system with rings, whether the sheet lies across the way to something far off: its name must not be written over them */

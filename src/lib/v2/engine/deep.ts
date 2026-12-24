@@ -271,7 +271,7 @@ export interface DeepView {
   /** catalogue stars the page names itself */
   skip?: number[];
   /** other names to show, such as the planets: direction from the camera (any length) and how strongly */
-  extra?: { text: string; dir: V3; alpha: number; hot?: boolean; /** where a click on the name goes */ go?: string; /** how far the name keeps from the middle of what it names, pixels */ pad?: number; /** set the name this far from its point, joined by a line */ off?: [number, number]; /** centre the name below its point */ under?: boolean }[];
+  extra?: { text: string; dir: V3; alpha: number; hot?: boolean; /** where a click on the name goes */ go?: string; /** how far the name keeps from the middle of what it names, pixels */ pad?: number; /** set the name this far from its point, joined by a line */ off?: [number, number]; /** centre the name below its point */ under?: boolean; /** other points the name may be joined to, where the first has no room */ or?: { dir: V3; off: [number, number] }[] }[];
   /** whether something lies between the eye and whatever is this way, far off */
   behind?: (dir: V3) => boolean;
   /** the names of a planet system's own things stand on dark plates, where what lies behind them is bright */
@@ -892,7 +892,10 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
       if (e.off || e.under) {
         slotOf.set(e.text, 0); // it has its own place; a trip still asks which one it took
         const w = e.text.length * CH + 14;
-        const named = tag(e.text, e.dir, e.alpha, view, 'body', e.go ?? '', !!e.hot, e.off, e.under ? [Math.max(10, Math.min(view.widthPx - 66 - w, p[0] - w / 2)), p[1] + 24] : undefined);
+        const put1 = (dir: V3, off?: [number, number], at?: [number, number]) => tag(e.text, dir, e.alpha, view, 'body', e.go ?? '', !!e.hot, off, at);
+        const x = Math.max(10, Math.min(view.widthPx - 66 - w, p[0] - w / 2));
+        // its first place, then the next, where a panel or another name is in the way
+        const named = e.under ? put1(e.dir, undefined, [x, p[1] + 24]) || put1(e.dir, undefined, [x, p[1] - 24]) : put1(e.dir, e.off) || !!e.or?.some((o) => put1(o.dir, o.off));
         if (named && e.under) { speck.style.display = ''; speck.style.transform = `translate(${(p[0] - 5).toFixed(1)}px, ${(p[1] - 5).toFixed(1)}px)`; }
         return named;
       }
