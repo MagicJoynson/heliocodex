@@ -1,0 +1,17 @@
+{
+  "id": "wd-1856",
+  "name": "WD 1856+534",
+  "glint": "WD 1856+534 A",
+  "about": "A giant planet beside the dead core of its star",
+  "note": "The orbit and both widths are measured. The planet’s look is our drawing",
+  "raDeg": 284.4139,
+  "decDeg": 53.5093,
+  "distancePc": 24.75,
+  "distanceSource": "Gaia parallax as given by Vanderburg et al. 2020",
+  "source": "Limbach et al. 2025 (size, warmth, orbit’s width) and Vanderburg et al. 2020 (crossing time, distance)",
+  "sourceUrl": "https://arxiv.org/abs/2504.16982",
+  "star": { "radiusSun": 0.0121, "tempK": 4920 },
+  "planets": [
+    { "letter": "b", "periodDays": 1.407939217, "transitBjd": 2458779.3750828, "aAu": 0.02085, "radiusEarth": 10.6, "lightEarth": 0.178, "kind": "banded-ice", "say": "A cold giant beside the dead core of its star: its look is our drawing. Its size and year are measured", "look": "A giant ball of gas about as wide as Jupiter", "line": "34 hours a year, round a white dwarf less than an eighth as wide as the planet itself." }
+  ]
+}

@@ -100,6 +100,9 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   (renderer as unknown as { onDeviceLost: (i: unknown) => void }).onDeviceLost = (info) => { console.warn('GPU lost', info); o.onLost?.(); };
   o.canvas.addEventListener('webglcontextlost', () => o.onLost?.());
   renderer.autoClear = false;
+  // the ride past HD 80606, drawn in place of the map while it runs; made when first asked for
+  const rides: Record<string, import('./ride-80606').Ride> = {};
+  let ride: import('./ride-80606').Ride | null = null, riding = false;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NoToneMapping;
   const backend = (renderer.backend as { isWebGPUBackend?: boolean }).isWebGPUBackend ? 'WebGPU' : 'WebGL 2';
@@ -884,6 +887,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     { const now = performance.now(); if (now - fpsAt >= 1000) { fpsShown = Math.round((fpsCount * 1000) / (now - fpsAt)); fpsCount = 0; fpsAt = now; } }
     const wall = Math.min(timer.getDelta(), 1);
     const dt = Math.min(wall, 0.1);
+    if (riding && ride) { ride.step(dt); ride.draw(renderer, o.canvas.clientWidth, o.canvas.clientHeight, wall * 1000); return; }
     // the governor ignores one-off stalls (a tab switch, a shader compiling)
     if (wall < 0.1) frameAvg += (wall * 1000 - frameAvg) * 0.05;
     if ((sinceAdjust += dt) > 1.5) {
@@ -963,7 +967,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     {
       // the star of a planet system being visited, given by its figures: it is drawn in place of the catalogue one
       const host = systems.near(cam);
-      const hostStar = host && !host.rings ? { at: host.centre, name: host.name, look: starLookOf(host.star.radiusSun, host.star.tempK) } : null;
+      const hostStar = host && !host.rings ? { at: systems.starPlace(host.id, system.jd())!, name: host.name, look: starLookOf(host.star.radiusSun, host.star.tempK) } : null;
       // the star last flown to is drawn as a disc while you are beside it, in place of its point of light
       const at = hostStar?.at ?? (starAim >= 0 ? starOf(`star:${starAim}`) : null);
       const rel = at ? sub(at, cam) : null;
@@ -1321,6 +1325,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       loadFar();
       const id = typeof view.target === 'string' ? view.target : '';
       if (!canFlyTo(id)) return Promise.reject(new Error(`cannot fly to ${id || 'that place yet'}`));
+      riding = false;
       const mine = ++asked;
       if (starToCome(id)) return deep.moreStars().then(() => (mine !== asked ? Promise.reject(abort('replaced by another flight')) : starOf(id) ? engine.flyTo(view, opts) : Promise.reject(new Error(`cannot fly to ${id}: the stars did not load`))));
       // a star that has its planets here is flown to as that system
@@ -1621,6 +1626,18 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     },
     get ringSystem() { return !!systems.near(flight.pos)?.rings; },
     /** at a system, or a planet, that is losing gas into a tail: the gas can be shown or put away */
+    /** at a system that has a ride or a flight of its own, which one */
+    get rideHere() { return !systems.near(flight.pos) ? '' : focusKey.startsWith('sys:hd-80606') ? 'hd-80606' : focusKey.startsWith('sys:wd-1856') ? 'wd-1856' : focusKey.startsWith('sys:kepler-16') ? 'kepler-16' : ''; },
+    startRide(which: string) {
+      const make = { sharp: quality.tier >= 2, still: reduced };
+      return (which === 'kepler-16' ? import('./ride-kepler').then((m) => m.createTwoSuns) : which === 'wd-1856' ? import('./ride-1856').then((m) => m.createCrossing) : import('./ride-80606').then((m) => m.createRide)).then((create) => {
+        ride = rides[which] ??= create(make);
+        ride.restart();
+        riding = true;
+      });
+    },
+    stopRide() { riding = false; },
+    get ride() { return riding ? ride : null; },
     get tailHere() { return !!systems.near(flight.pos) && systems.hasTail(focusKey); },
     set ultraviolet(on: boolean) { systems.gas = on; },
     get ultraviolet() { return systems.gas; },

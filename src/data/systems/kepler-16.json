@@ -1,0 +1,17 @@
+{
+  "id": "kepler-16",
+  "name": "Kepler-16",
+  "about": "A giant planet with two suns",
+  "note": "The widths and orbits are measured. Where each sun and the planet are today is not shown",
+  "raDeg": 289.0757,
+  "decDeg": 51.7574,
+  "distancePc": 75,
+  "distanceSource": "Triaud et al. 2022",
+  "source": "Doyle et al. 2011; the red sun’s warmth from Moorman et al. 2018",
+  "sourceUrl": "https://arxiv.org/abs/1109.3432",
+  "star": { "radiusSun": 0.6489, "tempK": 4450 },
+  "companion": { "radiusSun": 0.22623, "tempK": 3308, "aAu": 0.2243, "periodDays": 41.079, "shareA": 0.227 },
+  "planets": [
+    { "letter": "b", "periodDays": 228.776, "transitBjd": 2455212.12, "aAu": 0.7048, "radiusEarth": 8.45, "lightEarth": 0.34, "kind": "gas", "say": "A giant with two suns: its look is our drawing. Its size and year are measured", "look": "A giant ball of gas about three quarters as wide as Jupiter", "line": "229 days a year, round two stars that circle each other every 41 days." }
+  ]
+}
