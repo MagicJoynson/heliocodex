@@ -194,7 +194,7 @@ terms:
     checked:
       on: "24 December 2026"
       against:
-        - { label: "LIGO and Virgo, the first detection", url: "https://arxiv.org/abs/1602.03837" }
+        - { label: "LIGO and Virgo, the first detection (the light years are our sum)", url: "https://arxiv.org/abs/1602.03837" }
   - id: variable-star
     term: Variable star
     also: [variable stars]
