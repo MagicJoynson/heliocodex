@@ -3,7 +3,7 @@
 import { type Parts, type Control, whileSeen } from './tryit-more';
 import { hear } from './tryit-four';
 import { tint } from '../sky/star';
-import { starStands, starKind, fly, linePoint, AU_KM, MOON_DAYS, MOON_STARTS, impactMt, impactEveryYears, craterKm } from './tryit';
+import { starStands, starKind, fly, linePoint, AU_KM, MU, MOON_DAYS, MOON_STARTS, impactMt, impactEveryYears, craterKm } from './tryit';
 
 const find = <T extends Element>(host: Element, what: string) => host.querySelector<T>(what)!;
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -19,7 +19,7 @@ function fit(canvas: HTMLCanvasElement) {
 const dot = (g: CanvasRenderingContext2D, x: number, y: number, r: number) => { g.beginPath(); g.arc(x, y, r, 0, 2 * Math.PI); g.fill(); };
 const whenSeen = (el: Element, then: () => void) => new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); then(); } }).observe(el);
 const words = (n: number) => Number(n.toPrecision(2)).toLocaleString('en-GB');
-const big = (n: number) => (n >= 1e12 ? `${words(n / 1e12)} million million` : n >= 1e9 ? `${words(n / 1e9)} billion` : n >= 1e6 ? `${words(n / 1e6)} million` : words(n));
+const big = (n: number) => (n >= 1e12 ? `${words(n / 1e12)} trillion` : n >= 1e9 ? `${words(n / 1e9)} billion` : n >= 1e6 ? `${words(n / 1e6)} million` : words(n));
 
 /** A button that moves the slider along steadily until the end, and says Stop while it does. */
 function player(button: HTMLButtonElement, slider: HTMLInputElement, seconds: number, draw: () => void) {
@@ -41,6 +41,8 @@ function player(button: HTMLButtonElement, slider: HTMLInputElement, seconds: nu
   slider.addEventListener('input', halt);
   return halt;
 }
+
+const KNOWN = [['Polaris', 37.95, 89.26], ['Sirius', 101.29, -16.72], ['Vega', 279.23, 38.78], ['Betelgeuse', 88.79, 7.41], ['The Plough', 165.93, 61.75], ['Southern Cross', 186.65, -63.1], ['Canopus', 95.99, -52.7], ['Arcturus', 213.92, 19.18], ['Antares', 247.35, -26.43]] as const;
 
 export function sky({ host, slider, value, presets, press, told }: Parts): Control {
   const canvas = find<HTMLCanvasElement>(host, '[data-dome]'), always = find<HTMLElement>(host, '[data-always]'), never = find<HTMLElement>(host, '[data-never]');
@@ -76,8 +78,24 @@ export function sky({ host, slider, value, presets, press, told }: Parts): Contr
     const pole = { alt: Math.abs(lat), az: lat >= 0 ? 0 : 180 };
     const [px, py] = at(pole);
     g.strokeStyle = '#ffb347'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(px - 7, py); g.lineTo(px + 7, py); g.moveTo(px, py - 7); g.lineTo(px, py + 7); g.stroke();
-    g.fillStyle = '#c9c3b6'; g.font = '13px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    for (const [t, az] of [['N', 0], ['E', 90], ['S', 180], ['W', 270]] as const) g.fillText(t, cx - (R + 10) * Math.sin(az * RAD), cy - (R + 10) * Math.cos(az * RAD));
+    g.font = '13px sans-serif'; g.textBaseline = 'middle'; g.textAlign = 'left';
+    // a few that many people know, named while they are up
+    const taken: [number, number][] = [];
+    for (const [name, ra, dec] of KNOWN) {
+      const p = starStands(dec, hours * 15.041 - ra, lat);
+      if (p.alt < 4) continue;
+      const [x, y] = at(p), w = g.measureText(name).width, tx = x + w + 8 > W ? x - w - 7 : x + 7;
+      if (taken.some(([a, b]) => Math.abs(a - tx) < 80 && Math.abs(b - y) < 15)) continue;
+      taken.push([tx, y]);
+      g.fillStyle = '#fff'; dot(g, x, y, 2.6);
+      g.strokeStyle = '#05070f'; g.lineWidth = 3; g.strokeText(name, tx, y); g.fillStyle = '#ece7dc'; g.fillText(name, tx, y);
+    }
+    g.fillStyle = '#c9c3b6'; g.textAlign = 'center';
+    if (Math.abs(lat) > 88) {
+      // at a pole every way along the ground leads the same way
+      const way = lat > 0 ? 'South' : 'North';
+      g.fillText(`Every way is ${way.toLowerCase()}`, cx, cy + R + 10);
+    } else for (const [t, az] of [['N', 0], ['E', 90], ['S', 180], ['W', 270]] as const) g.fillText(t, cx - (R + 10) * Math.sin(az * RAD), cy - (R + 10) * Math.cos(az * RAD));
   };
   whenSeen(canvas, () => {
     void fetch('/data/sky/stars.bin').then((r) => r.arrayBuffer()).then((buf) => {
@@ -115,21 +133,25 @@ export function sky({ host, slider, value, presets, press, told }: Parts): Contr
 
 export function balance({ host, slider, value, presets, press, told }: Parts): Control {
   const canvas = find<HTMLCanvasElement>(host, '[data-orbit-box]'), off = find<HTMLElement>(host, '[data-off]'), fired = find<HTMLElement>(host, '[data-fired]');
-  const keep = find<HTMLButtonElement>(host, '[data-nudge]');
+  const keep = find<HTMLButtonElement>(host, '[data-nudge]'), wider = find<HTMLButtonElement>(host, '[data-far-start]');
   const halt = player(find<HTMLButtonElement>(host, '[data-play]'), slider, 12, () => draw());
-  const DAY = (2 * Math.PI) / 365.25, DAYS = 400, EVERY = 21, START = 1000 / AU_KM;
-  const spots: Record<string, [number, number]> = { '1': [linePoint(1), 0], '2': [linePoint(2), 0], '4': [0.5 - 3.003e-6, Math.sqrt(3) / 2] };
+  const DAY = (2 * Math.PI) / 365.25, DAYS = 400, EVERY = 21;
+  const L4: [number, number] = [0.5 - MU, Math.sqrt(3) / 2];
+  const spots: Record<string, [number, number]> = { '1': [linePoint(1), 0], '2': [linePoint(2), 0], '4': L4 };
   const paths = new Map<string, { x: number; y: number }[]>();
-  let spot = '2', nudging = false;
+  let spot = '2', nudging = false, start = 1000;
   /** Where the probe is each day, in km from the spot. */
   const path = () => {
-    const key = `${spot}${nudging}`;
+    const key = `${spot}${nudging}${start}`;
     let got = paths.get(key);
     if (!got) {
-      const [x0, y0] = spots[spot], begin = () => [x0 + START, y0, 0, 0];
+      const [x0, y0] = spots[spot], begin = () => [x0 + start / AU_KM, y0, 0, 0];
       let s = begin();
-      got = [{ x: 1000, y: 0 }];
-      for (let d = 1; d <= DAYS; d++) {
+      got = [{ x: start, y: 0 }];
+      if (spot === '4') {
+        // kept every five days, 73 to a year
+        for (let i = 1; i <= DAYS * 73; i++) { s = fly(s, DAY * 5, 1); got.push({ x: (s[0] - x0) * AU_KM, y: (s[1] - y0) * AU_KM }); }
+      } else for (let d = 1; d <= DAYS; d++) {
         s = fly(s, DAY, 8);
         got.push({ x: (s[0] - x0) * AU_KM, y: (s[1] - y0) * AU_KM });
         if (nudging && d % EVERY === 0) s = begin();
@@ -138,46 +160,87 @@ export function balance({ host, slider, value, presets, press, told }: Parts): C
     }
     return got;
   };
-  const WIDE = 500_000; // km from the spot to the edge of the picture
+  /** What the picture spans: km either side of the middle, and where the middle is, in km from the spot. */
+  const frame = (W: number, H: number) => {
+    // at L4 the picture opens out to hold the whole of the long swing
+    const wide = spot === '4' ? path().reduce((m, p) => Math.max(m, Math.abs(p.x) * 1.15, (Math.abs(p.y) * 1.15 * W) / H), 600_000) : 1_150_000;
+    const shift = spot === '1' ? 750_000 : spot === '2' ? -750_000 : 0;
+    const k = W / 2 / wide;
+    return { k, x: (dx: number) => W / 2 + (dx - shift) * k, y: (dy: number) => H / 2 - dy * k };
+  };
   const paint = () => {
     const { g, W, H } = fit(canvas);
     if (!W) return;
-    const cx = W / 2, cy = H / 2, k = H / 2 / WIDE, day = Math.round(Number(slider.value));
-    for (let i = 0; i < 70; i++) { g.fillStyle = `rgba(220,224,236,${0.15 + 0.35 * rnd(i)})`; dot(g, rnd(i + 1) * W, rnd(i + 2) * H, 0.7); }
-    g.strokeStyle = 'rgba(236,231,220,.22)'; g.lineWidth = 1; g.setLineDash([3, 4]);
-    g.beginPath(); g.moveTo(0, cy); g.lineTo(W, cy); g.stroke(); g.setLineDash([]);
-    g.fillStyle = '#c9c3b6'; g.font = '13px sans-serif'; g.textBaseline = 'bottom';
-    g.textAlign = 'left'; g.fillText(spot === '4' ? '' : spot === '2' ? '← Sun, and Earth 1.5 million km off' : '← Sun', 6, cy - 4);
-    g.textAlign = 'right'; g.fillText(spot === '1' ? 'Earth, 1.5 million km →' : '', W - 6, cy - 4);
-    g.textAlign = 'center'; g.textBaseline = 'top'; g.fillText('The balance point', cx, cy + 34);
-    // a scale of 100,000 km
-    g.strokeStyle = '#c9c3b6'; g.beginPath(); g.moveTo(10, H - 12); g.lineTo(10 + 100_000 * k, H - 12); g.stroke();
-    g.textAlign = 'left'; g.textBaseline = 'bottom'; g.fillText('100,000 km', 10, H - 16);
-    g.strokeStyle = '#ffb347'; g.lineWidth = 1.5; g.beginPath(); g.arc(cx, cy, 7, 0, 2 * Math.PI); g.stroke();
-    const p = path(), at = (i: number) => [cx + p[i].x * k, cy - p[i].y * k] as const;
-    g.strokeStyle = 'rgba(160,196,255,.85)'; g.lineWidth = 2; g.beginPath(); g.moveTo(...at(0));
-    for (let i = 1; i <= day; i++) g.lineTo(...at(i));
-    g.stroke();
-    g.fillStyle = '#eef3ff'; dot(g, ...at(day), 5);
+    const { k, x: X, y: Y } = frame(W, H), day = Math.round(Number(slider.value)), now = day * (spot === '4' ? 73 : 1), [x0, y0] = spots[spot];
+    for (let i = 0; i < 90; i++) { g.fillStyle = `rgba(220,224,236,${0.12 + 0.3 * rnd(i)})`; dot(g, rnd(i + 1) * W, rnd(i + 2) * H, 0.7); }
+    // where the pull and the turning together would push something at rest
+    g.strokeStyle = 'rgba(236,231,220,.3)'; g.fillStyle = 'rgba(236,231,220,.3)'; g.lineWidth = 1;
+    for (let px = 20; px < W; px += 34) for (let py = 18; py < H; py += 34) {
+      const dx = (px - X(0)) / k, dy = (Y(0) - py) / k;
+      if (Math.hypot(px - X(0), py - Y(0)) < 16) continue;
+      const [, , ax, ay] = fly([x0 + dx / AU_KM, y0 + dy / AU_KM, 0, 0], 1e-5, 1).map((v) => v / 1e-5);
+      const a = Math.hypot(ax, ay), far = Math.hypot(dx, dy) / AU_KM;
+      if (!a) continue;
+      // longer where the push is strong for the distance
+      const len = 4 + 9 * Math.min(1, a / (far * 8)), ux = ax / a, uy = -ay / a, ex = px + (ux * len) / 2, ey = py + (uy * len) / 2;
+      g.beginPath(); g.moveTo(px - (ux * len) / 2, py - (uy * len) / 2); g.lineTo(ex, ey); g.stroke(); dot(g, ex, ey, 1.6);
+    }
+    g.font = '13px sans-serif'; g.textBaseline = 'middle';
+    if (spot !== '4') {
+      const ex = X(spot === '2' ? -(x0 - 1 + MU) * AU_KM : (1 - MU - x0) * AU_KM), ey = Y(0);
+      const ball = g.createRadialGradient(ex - 3, ey - 3, 1, ex, ey, 10);
+      ball.addColorStop(0, '#bfe0ff'); ball.addColorStop(1, '#2a62b8');
+      g.fillStyle = ball; dot(g, ex, ey, 10);
+      g.fillStyle = '#ece7dc'; g.textAlign = 'center'; g.fillText('Earth', ex, ey + 22);
+      g.textAlign = 'left'; g.fillStyle = '#ffc46b'; g.fillText('← to the Sun', 8, H / 2 - 24);
+    } else {
+      // the Sun lies down and to the left, the Earth below
+      g.fillStyle = '#ffc46b'; g.textAlign = 'left'; g.fillText('↙ to the Sun', 8, H - 40);
+      g.fillStyle = '#9cc4ff'; g.textAlign = 'right'; g.fillText('to the Earth ↓', W - 8, H - 40);
+    }
+    g.strokeStyle = '#ffb347'; g.lineWidth = 1.5; g.beginPath(); g.arc(X(0), Y(0), 8, 0, 2 * Math.PI); g.stroke();
+    const p = path();
+    g.save(); g.shadowColor = '#8fc0ff'; g.shadowBlur = 10;
+    g.strokeStyle = '#a9ceff'; g.lineWidth = 2.2; g.beginPath(); g.moveTo(X(p[0].x), Y(p[0].y));
+    for (let i = 1; i <= now; i++) g.lineTo(X(p[i].x), Y(p[i].y));
+    if (spot === '4') { g.lineWidth = 1.2; g.shadowBlur = 0; }
+    g.stroke(); g.fillStyle = '#fff'; g.shadowBlur = 10; dot(g, X(p[now].x), Y(p[now].y), 4.5); g.restore();
+    // a scale
+    const long = [200_000, 1_000_000, 5_000_000, 20_000_000].filter((n) => n * k <= W * 0.3).pop() ?? 200_000, bar = long * k;
+    g.strokeStyle = '#c9c3b6'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(8, H - 10); g.lineTo(8 + bar, H - 10); g.stroke();
+    g.fillStyle = '#c9c3b6'; g.textAlign = 'left'; g.fillText(long < 1e6 ? '200,000 km' : `${long / 1e6} million km`, 14 + bar, H - 11);
+    // all five points, seen from far off: not to scale
+    const R = 34, cx = W - R - 24, cy = R + 20;
+    g.fillStyle = 'rgba(5,6,11,.85)'; g.fillRect(cx - R - 20, cy - R - 18, 2 * R + 40, 2 * R + 36);
+    g.strokeStyle = 'rgba(236,231,220,.3)'; g.lineWidth = 1; g.beginPath(); g.arc(cx, cy, R, 0, 2 * Math.PI); g.stroke();
+    g.fillStyle = '#ffc46b'; dot(g, cx, cy, 4.5); g.fillStyle = '#5b95e6'; dot(g, cx + R, cy, 3.5);
+    g.textAlign = 'center';
+    for (const [n, a, r] of [['1', 0, R - 11], ['2', 0, R + 11], ['3', Math.PI, R], ['4', Math.PI / 3, R], ['5', -Math.PI / 3, R]] as const) {
+      g.fillStyle = n === spot ? '#ffb347' : '#8d93a6';
+      g.fillText(`L${n}`, cx + r * Math.cos(a), cy - r * Math.sin(a) + (n === '1' || n === '2' ? -10 : 0));
+      dot(g, cx + r * Math.cos(a), cy - r * Math.sin(a), n === spot ? 3 : 2);
+    }
   };
   addEventListener('resize', paint);
   whenSeen(canvas, paint);
   const draw = () => {
-    const day = Math.round(Number(slider.value)), at = path()[day], far = Math.hypot(at.x, at.y);
+    const day = Math.round(Number(slider.value)), at = path()[day * (spot === '4' ? 73 : 1)], far = Math.hypot(at.x, at.y);
     off.textContent = `${far < 1e6 ? (Math.round(far / 100) * 100).toLocaleString('en-GB') : big(far)} km`;
-    fired.textContent = String(nudging ? Math.floor(day / EVERY) : 0);
-    value.textContent = `${day} days`;
-    keep.setAttribute('aria-pressed', String(nudging));
-    told(spot === '4' ? 'Here the probe barely stirs. A small push only sets it swinging slowly round the point.'
+    fired.textContent = String(nudging && spot !== '4' ? Math.floor(day / EVERY) : 0);
+    value.textContent = spot === '4' ? `${day} years` : `${day} days`;
+    keep.disabled = spot === '4';
+    keep.setAttribute('aria-pressed', String(nudging)); wider.setAttribute('aria-pressed', String(start > 1000));
+    told(spot === '4' ? 'Here it takes centuries. It drifts off along the Earth’s path, slows, turns and comes back. The turning holds it in.'
       : nudging ? 'A small push every three weeks, and it stays. Webb does this, on a wide loop round its point.'
-      : far > 100_000 ? 'It has gone. This point is like a pencil on its tip: the further off you are, the harder you are pulled away.'
-      : 'It starts 1,000 km off the point. Let time pass.');
+      : far > start * 8 ? 'It is going. This point is like a pencil on its tip: the further off you are, the harder you are pushed away.'
+      : `It starts ${start.toLocaleString('en-GB')} km off the point. Let time pass.`);
     press((b) => b.dataset.v === spot);
     paint();
   };
   keep.addEventListener('click', () => { nudging = !nudging; draw(); });
+  wider.addEventListener('click', () => { start = start > 1000 ? 1000 : 100_000; draw(); });
   for (const b of presets) b.addEventListener('click', () => { halt(); spot = b.dataset.v!; draw(); });
-  return { draw, back: () => { halt(); spot = '2'; nudging = false; } };
+  return { draw, back: () => { halt(); spot = '2'; nudging = false; start = 1000; } };
 }
 
 export function moons({ host, slider, value, told }: Parts): Control {
@@ -199,35 +262,40 @@ export function moons({ host, slider, value, told }: Parts): Control {
     }
     return data;
   }, true);
-  const RADII = [422, 671, 1070], TINT = ['#e8c45a', '#d9d2c4', '#a89c8a'];
+  const RADII = [422, 671, 1070], TINT = ['#e3cf63', '#e6ddcb', '#9d9284'];
+  const face = new Image();
+  face.onload = () => paint();
+  // how long from one meeting of Io and Europa to the next
+  const MEET = 1 / (1 / MOON_DAYS[0] - 1 / MOON_DAYS[1]);
   const paint = () => {
     const { g, W, H } = fit(canvas);
     if (!W) return;
     const cx = W / 2, cy = H / 2, k = (Math.min(W, H) / 2 - 12) / 1070, days = Number(slider.value);
-    const body = g.createRadialGradient(cx - 8, cy - 8, 2, cx, cy, 70 * k);
-    body.addColorStop(0, '#f0dcc0'); body.addColorStop(1, '#9a7454');
-    g.fillStyle = body; dot(g, cx, cy, 70 * k);
+    // the globe fills the middle of its photograph; drawn larger than to scale
+    const J = 26;
+    if (face.complete && face.naturalWidth) { const w = face.naturalWidth; g.save(); g.beginPath(); g.arc(cx, cy, J, 0, 2 * Math.PI); g.clip(); g.drawImage(face, w * 0.13, w * 0.135, w * 0.713, w * 0.713, cx - J, cy - J, 2 * J, 2 * J); g.restore(); }
     const where = MOON_DAYS.map((p, i) => {
       const a = MOON_STARTS[i] * RAD + (2 * Math.PI * days) / p;
       return [cx + RADII[i] * k * Math.cos(a), cy - RADII[i] * k * Math.sin(a), a] as const;
     });
     g.lineWidth = 1;
     RADII.forEach((r) => { g.strokeStyle = 'rgba(236,231,220,.16)'; g.beginPath(); g.arc(cx, cy, r * k, 0, 2 * Math.PI); g.stroke(); });
-    // a line where two of them stand in a row on the same side
-    for (const [i, j] of [[0, 1], [1, 2]]) {
-      if (Math.cos(where[i][2] - where[j][2]) > 0.97) { g.strokeStyle = '#ffb347'; g.lineWidth = 2; g.beginPath(); g.moveTo(cx, cy); g.lineTo(where[j][0], where[j][1]); g.stroke(); }
+    // every place where Io and Europa have met so far, and a ring of light as they meet
+    for (let n = 0; n * MEET <= days + 0.001; n++) {
+      const a = (2 * Math.PI * n * MEET) / MOON_DAYS[1], age = days - n * MEET;
+      const x = cx + RADII[1] * k * Math.cos(a), y = cy - RADII[1] * k * Math.sin(a);
+      g.strokeStyle = 'rgba(255,179,71,.75)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(cx + RADII[0] * k * Math.cos(a), cy - RADII[0] * k * Math.sin(a)); g.lineTo(x, y); g.stroke();
+      if (age < 0.6) { g.strokeStyle = `rgba(255,214,150,${1 - age / 0.6})`; g.lineWidth = 2.5; g.beginPath(); g.arc(x, y, 9 + 22 * (age / 0.6), 0, 2 * Math.PI); g.stroke(); }
     }
     where.forEach(([x, y], i) => { g.fillStyle = TINT[i]; dot(g, x, y, i === 2 ? 7 : 5.5); });
-    g.fillStyle = '#c9c3b6'; g.font = '13px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'bottom';
-    ['Io', 'Europa', 'Ganymede'].forEach((n, i) => g.fillText(n, Math.max(32, Math.min(W - 32, where[i][0])), i ? Math.max(14, where[i][1] - 9) : where[i][1] + 23));
   };
   addEventListener('resize', paint);
-  whenSeen(canvas, paint);
+  whenSeen(canvas, () => { face.src = '/img/learn/jupiter-juno-2019.jpg'; paint(); });
   const draw = () => {
     const days = Number(slider.value);
     laps.forEach((el, i) => { el.textContent = (days / MOON_DAYS[i]).toFixed(1); });
     value.textContent = `${days.toFixed(1)} days`;
-    told('While Ganymede goes round once, Europa goes round twice and Io four times. They never all line up on one side.');
+    told('Io and Europa meet at almost the same place every time, shown in amber. Meeting there again and again is what keeps their orbits in step.');
     paint();
   };
   return { draw, back: () => { halt(); sound.stop(); } };
@@ -241,40 +309,37 @@ export function impact({ host, slider, value, presets, press, told }: Parts): Co
   const paint = () => {
     const { g, W, H } = fit(canvas);
     if (!W) return;
-    const D = metres(), km = craterKm(D), cx = W / 2, cy = H / 2;
-    const speckle = (n: number, seed: number, colour: string, reach: number, r0: number) => {
-      for (let i = 0; i < n; i++) {
-        const a = rnd(i + seed) * 2 * Math.PI, r = r0 + reach * rnd(i + seed + 1) ** 2;
-        g.fillStyle = colour; dot(g, cx + r * Math.cos(a), cy + r * Math.sin(a), 0.6 + 1.6 * rnd(i + seed + 2) ** 3);
-      }
-    };
+    const D = metres(), km = craterKm(D), cx = W / 2, cy = (H - 46) / 2;
+    // how many km the picture is across: it steps out as the hole grows, so sizes can be told apart
+    const span = km ? [6, 20, 80, 300, 1200].find((w) => km <= w * 0.45) ?? 1200 : 300;
+    const k = W / span;
     g.fillStyle = '#1b1612'; g.fillRect(0, 0, W, H);
     for (let i = 0; i < 500; i++) { g.fillStyle = `rgba(160,130,100,${0.05 + 0.12 * rnd(i)})`; dot(g, rnd(i + 40) * W, rnd(i + 80) * H, 1 + 2 * rnd(i + 90)); }
-    // the picture is scaled so that what happened fills much of it
-    const R = H * 0.3;
-    let span: number; // km across the picture's height
     if (km) {
-      span = (km * H) / (2 * R);
-      speckle(420, 300, 'rgba(216,190,160,.55)', R * 1.3, R * 1.02);
+      const R = Math.max(3, (km * k) / 2);
+      for (let i = 0; i < 420; i++) {
+        const a = rnd(i + 300) * 2 * Math.PI, r = R * (1.02 + 1.2 * rnd(i + 301) ** 2);
+        g.fillStyle = 'rgba(216,190,160,.55)'; dot(g, cx + r * Math.cos(a), cy + r * Math.sin(a), Math.min(1.8, R / 25) * (0.4 + rnd(i + 302) ** 3));
+      }
       const bowl = g.createRadialGradient(cx - R * 0.25, cy - R * 0.25, R * 0.1, cx, cy, R);
       bowl.addColorStop(0, '#2a2019'); bowl.addColorStop(0.75, '#43342a'); bowl.addColorStop(1, '#a98d70');
       g.fillStyle = bowl; dot(g, cx, cy, R);
-      g.lineWidth = Math.max(2, R * 0.07); g.strokeStyle = 'rgba(222,198,166,.8)'; g.beginPath(); g.arc(cx, cy, R, 0, 2 * Math.PI); g.stroke();
+      g.lineWidth = Math.max(1.5, R * 0.07); g.strokeStyle = 'rgba(222,198,166,.85)'; g.beginPath(); g.arc(cx, cy, R, 0, 2 * Math.PI); g.stroke();
       // wide craters have a ring or a peak inside
-      if (km > 20) { g.lineWidth = 3; g.strokeStyle = 'rgba(222,198,166,.45)'; g.beginPath(); g.arc(cx, cy, R * 0.45, 0, 2 * Math.PI); g.stroke(); }
+      if (km > 20) { g.lineWidth = 2; g.strokeStyle = 'rgba(222,198,166,.45)'; g.beginPath(); g.arc(cx, cy, R * 0.45, 0, 2 * Math.PI); g.stroke(); }
     } else {
-      span = 100 * (D / 20); // a burst high up: the ground that hears it
-      const flash = g.createRadialGradient(cx, cy, 0, cx, cy, R * 1.4);
-      flash.addColorStop(0, 'rgba(255,240,214,.95)'); flash.addColorStop(0.18, 'rgba(255,176,90,.6)'); flash.addColorStop(1, 'rgba(255,140,60,0)');
-      g.fillStyle = flash; dot(g, cx, cy, R * 1.4);
-      g.strokeStyle = 'rgba(255,214,170,.4)'; g.lineWidth = 1.5;
-      for (const r of [0.8, 1.15]) { g.beginPath(); g.arc(cx, cy, R * r, 0, 2 * Math.PI); g.stroke(); }
+      const R = Math.min(H * 0.4, D * k * 1.6);
+      const flash = g.createRadialGradient(cx, cy, 0, cx, cy, R);
+      flash.addColorStop(0, 'rgba(255,240,214,.95)'); flash.addColorStop(0.2, 'rgba(255,176,90,.65)'); flash.addColorStop(1, 'rgba(255,140,60,0)');
+      g.fillStyle = flash; dot(g, cx, cy, R);
     }
-    const nice = [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100].filter((n) => n <= span * 0.3).pop() ?? 0.1;
-    g.fillStyle = 'rgba(12,10,9,.75)'; g.fillRect(6, H - 36, Math.max(70, (nice / span) * H) + 12, 30);
-    g.strokeStyle = '#ece7dc'; g.lineWidth = 2; g.beginPath(); g.moveTo(12, H - 12); g.lineTo(12 + (nice / span) * H, H - 12); g.stroke();
-    g.fillStyle = '#ece7dc'; g.font = '13px sans-serif'; g.textAlign = 'left'; g.textBaseline = 'bottom';
-    g.fillText(nice < 1 ? `${nice * 1000} m` : `${nice} km`, 12, H - 17);
+    // something of a known size, to the same scale
+    const [what, long] = ([['Great Britain, end to end: about 970 km', 970], ['London, about 50 km across', 50], ['The Golden Gate Bridge, 2.7 km', 2.7]] as const).find(([, l]) => l <= span * 0.85)!;
+    const w = long * k;
+    g.fillStyle = 'rgba(12,10,9,.85)'; g.fillRect(0, H - 46, W, 46);
+    g.strokeStyle = '#ffb347'; g.lineWidth = 3; g.beginPath(); g.moveTo(cx - w / 2, H - 32); g.lineTo(cx + w / 2, H - 32); g.moveTo(cx - w / 2, H - 38); g.lineTo(cx - w / 2, H - 26); g.moveTo(cx + w / 2, H - 38); g.lineTo(cx + w / 2, H - 26); g.stroke();
+    g.fillStyle = '#ece7dc'; g.font = '13px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'bottom'; g.fillText(what, cx, H - 6);
+    g.textAlign = 'left'; g.textBaseline = 'top'; g.fillText(`This view is ${span.toLocaleString('en-GB')} km across`, 8, 8);
   };
   addEventListener('resize', paint);
   whenSeen(canvas, paint);
@@ -282,7 +347,7 @@ export function impact({ host, slider, value, presets, press, told }: Parts): Co
     const D = metres(), km = craterKm(D), mt = impactMt(D);
     made.textContent = km ? `a crater about ${words(km)} km wide` : 'a burst in the air, no crater';
     force.textContent = mt < 1 ? `${words(mt * 1000)} thousand tonnes of TNT` : `${big(mt * 1e6)} tonnes of TNT`;
-    often.textContent = `once in ${big(impactEveryYears(D))} years`;
+    often.textContent = `once in ${big(Number(impactEveryYears(D).toPrecision(1)))} years`;
     value.textContent = D >= 1000 ? `${words(D / 1000)} km` : `${words(D)} m`;
     told(exact === 20 ? 'Chelyabinsk, 2013: about 20 m across. It burst high up with the force of about 440,000 tonnes of TNT and broke windows far around.'
       : exact === 40 ? 'Meteor Crater, Arizona, about 50,000 years ago: a rock of 30 to 50 m dug a hole 1.2 km wide.'
@@ -297,12 +362,13 @@ export function impact({ host, slider, value, presets, press, told }: Parts): Co
 }
 
 export function spectrum({ host, slider, value, presets, press, told }: Parts): Control {
+  const shots = [...host.querySelectorAll<HTMLElement>('[data-shot]')];
   const bands = [...host.querySelectorAll<SVGGElement>('[data-band]')], scope = find<HTMLElement>(host, '[data-scope]'), where = find<HTMLElement>(host, '[data-reach]');
   const B = [
     ['Radio', 'Very Large Array, New Mexico', 'the ground', 'Radio passes clean through the air, day and night, cloud or not.'],
     ['Microwaves', 'Planck, in space', 'partly to the ground', 'Water in the air soaks up much of this. The finest work is done from high deserts or from space.'],
     ['Infrared', 'James Webb, in space', 'partly to mountain tops', 'Most infrared is stopped by water and carbon dioxide. It passes through dust in space.'],
-    ['Visible light', 'Very Large Telescope, Chile', 'the ground', 'The narrow band our eyes use comes through, which is surely why they use it.'],
+    ['Visible light', 'Very Large Telescope, Chile', 'the ground', 'The narrow band our eyes use comes through, which is probably why they use it.'],
     ['Ultraviolet', 'Hubble, in space', 'stopped high up', 'Ozone stops most of it, which is as well for our skin.'],
     ['X-rays', 'Chandra, in space', 'stopped very high up', 'The top of the air takes it all. X-ray telescopes must be in space.'],
     ['Gamma rays', 'Fermi, in space', 'stopped high up', 'Stopped too, though the strongest make flashes in the air that telescopes on the ground can catch.'],
@@ -310,6 +376,7 @@ export function spectrum({ host, slider, value, presets, press, told }: Parts): 
   const draw = () => {
     const i = Math.round(Number(slider.value)), [name, tel, reach, say] = B[i];
     bands.forEach((g, j) => g.classList.toggle('ti-on', i === j));
+    shots.forEach((el) => { el.hidden = Number(el.dataset.shot) !== i; });
     scope.textContent = tel; where.textContent = reach; value.textContent = name;
     told(say);
     press((b) => Number(b.dataset.v) === i);

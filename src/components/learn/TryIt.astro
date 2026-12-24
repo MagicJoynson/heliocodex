@@ -20,7 +20,7 @@ const head = {
   tides: ['Move the Moon nearer', 'Bring the Moon closer or take it further away, and watch the two bulges of the sea. It shows the Moon’s part only: the Sun raises tides too.'],
   model: ['Choose your Sun', 'Shrink the Sun to something you can picture, with everything else shrunk to match, and see how far away it all lands.'],
   sky: ['Turn the sky', 'Pick a place on the Earth and watch which stars circle and which rise and set.'],
-  balance: ['Park at a balance point', 'A probe starts 1,000 km off a balance point. Let time pass and see whether it stays.'],
+  balance: ['Park at a balance point', 'A probe starts a little way off a balance point. Let time pass and see whether it stays.'],
   moons: ['Keep the beat', 'Run time forward and count how often each of Jupiter’s three inner big moons goes round.'],
   impact: ['Drop a rock', 'Change the size of a rock from space and see what it does when it arrives, and how often that happens.'],
   spectrum: ['Pick your light', 'Move through the kinds of light and see which ones get down through the air.'],
@@ -58,8 +58,8 @@ const longest = {
   tides: 'At 1.30 times today’s distance the Moon’s stretching of the Earth is 46% of what it is now, less than the Sun’s. The Sun would now raise the bigger tide.',
   model: 'With the Sun as a ball as tall as a front door, the Earth is a bead 18\u00a0mm wide, 215\u00a0m away, and Neptune is 6.46\u00a0km off. The nearest star is 57,700\u00a0km away, further than any two places on Earth are apart.',
   sky: 'Stars near the pole (amber) circle without setting. The rest rise in the east and set in the west.',
-  balance: 'It has gone. This point is like a pencil on its tip: the further off you are, the harder you are pulled away.',
-  moons: 'While Ganymede goes round once, Europa goes round twice and Io four times. They never all line up on one side.',
+  balance: 'Here it takes centuries. It drifts off along the Earth’s path, slows, turns and comes back. The turning holds it in.',
+  moons: 'Io and Europa meet at almost the same place every time, shown in amber. Meeting there again and again is what keeps their orbits in step.',
   impact: 'Chicxulub, Mexico, 66 million years ago: about 10 km across, a crater about 180 km wide, and the end of the big dinosaurs.',
   spectrum: 'Stopped too, though the strongest make flashes in the air that telescopes on the ground can catch.',
   halo: 'It fits. Within 80,000 light years of the centre, about 74% of the matter in this model gives no light. Nobody has yet caught any of it.',
@@ -386,7 +386,7 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
     {kind === 'balance' && (
       <div class="ti-view ti-four ti-balance">
         <canvas data-orbit-box aria-hidden="true"></canvas>
-        <div class="ti-btns"><button type="button" class="ti-drop" data-play>Let time pass</button><button type="button" class="ti-drop" data-nudge aria-pressed="false">Nudge every 3 weeks</button></div>
+        <div class="ti-btns"><button type="button" class="ti-drop" data-play>Let time pass</button><button type="button" class="ti-drop" data-nudge aria-pressed="false">Nudge every 3 weeks</button><button type="button" class="ti-drop" data-far-start aria-pressed="false">Start 100 times further off</button></div>
         <div class="ti-duo">
           <p class="ti-pulls-you">The probe is off by<b data-off></b></p>
           <p class="ti-pulls-you">Nudges so far<b data-fired></b></p>
@@ -416,17 +416,24 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
     )}
     {kind === 'spectrum' && (
       <div class="ti-view ti-four ti-spectrum">
-        <svg viewBox="0 0 360 280" aria-hidden="true">
+        <figure data-shot="0" hidden><img src="/img/learn/crab-radio.jpg" alt="The Crab Nebula in radio waves: a red mesh of fine threads." width="640" height="640" loading="lazy" /><figcaption><b data-k="measured">A picture made from radio readings.</b> Radio, from the Very Large Array. <span class="cap-credit">NRAO/AUI/NSF, CC BY 4.0.</span></figcaption></figure>
+        <p class="ti-none" data-shot="1" hidden>No open picture of the Crab Nebula in microwaves to show here.</p>
+        <figure data-shot="2" hidden><img src="/img/learn/crab-infrared.jpg" alt="The Crab Nebula in infrared light: a yellow tangle of clouds." width="640" height="640" loading="lazy" /><figcaption><b data-k="measured">A picture made from infrared readings.</b> Infrared, from Spitzer. <span class="cap-credit">JPL/Caltech, CC BY 4.0.</span></figcaption></figure>
+        <figure data-shot="3"><img src="/img/learn/crab-visible.jpg" alt="The Crab Nebula in visible light: sharp green filaments." width="640" height="640" loading="lazy" /><figcaption><b data-k="photograph">A photograph, tinted green.</b> Visible light, from Hubble. <span class="cap-credit">NASA, ESA/Hubble, CC BY 4.0.</span></figcaption></figure>
+        <figure data-shot="4" hidden><img src="/img/learn/crab-ultraviolet.jpg" alt="The Crab Nebula in ultraviolet light: a soft blue glow among stars." width="640" height="640" loading="lazy" /><figcaption><b data-k="measured">A picture made from ultraviolet readings.</b> Ultraviolet, from XMM-Newton. <span class="cap-credit">ESA, CC BY 4.0.</span></figcaption></figure>
+        <figure data-shot="5" hidden><img src="/img/learn/crab-xray.jpg" alt="The Crab Nebula in X-rays: a small purple ring and jet round its pulsar." width="640" height="640" loading="lazy" /><figcaption><b data-k="measured">A picture made from X-ray readings.</b> X-rays, from Chandra. <span class="cap-credit">CXC, CC BY 4.0.</span></figcaption></figure>
+        <p class="ti-none" data-shot="6" hidden>No open picture of the Crab Nebula in gamma rays to show here.</p>
+        <svg viewBox="0 100 360 180" aria-hidden="true">
           <rect class="ti-space" width="360" height="280" />
-          <text x="6" y="16">From space</text>
+          <text x="6" y="116">From space</text>
           <path class="ti-ground" d="M0 236L150 236L176 204L204 236L360 236V240H0Z" />
-          <g data-band><rect class="ti-shaft" x="16" y="24" width="40" height="208" fill="#b98a6a" /><path d="M16 232h40" stroke="#b98a6a" /><text class="ti-mid" x="36" y="254">Radio</text></g>
-          <g data-band><rect class="ti-shaft" x="64" y="24" width="40" height="172" fill="#c99b62" /><path d="M64 196h40" stroke="#c99b62" /><text class="ti-mid" x="84" y="272">Micro</text></g>
-          <g data-band><rect class="ti-shaft" x="112" y="24" width="40" height="144" fill="#d8694a" /><path d="M112 168h40" stroke="#d8694a" /><text class="ti-mid" x="132" y="254">Infra</text></g>
-          <g data-band><rect class="ti-shaft" x="160" y="24" width="40" height="208" fill="#e9dfa8" /><path d="M160 232h40" stroke="#e9dfa8" /><text class="ti-mid" x="180" y="272">Light</text></g>
-          <g data-band><rect class="ti-shaft" x="208" y="24" width="40" height="68" fill="#9aa6e8" /><path d="M208 92h40" stroke="#9aa6e8" /><text class="ti-mid" x="228" y="254">Ultra</text></g>
-          <g data-band><rect class="ti-shaft" x="256" y="24" width="40" height="34" fill="#8fd0d8" /><path d="M256 58h40" stroke="#8fd0d8" /><text class="ti-mid" x="276" y="272">X-ray</text></g>
-          <g data-band><rect class="ti-shaft" x="304" y="24" width="40" height="60" fill="#d6d9e6" /><path d="M304 84h40" stroke="#d6d9e6" /><text class="ti-mid" x="324" y="254">Gamma</text></g>
+          <g data-band><rect class="ti-shaft" x="16" y="124" width="40" height="108" fill="#b98a6a" /><path d="M16 232h40" stroke="#b98a6a" /><text class="ti-mid" x="36" y="254">Radio</text></g>
+          <g data-band><rect class="ti-shaft" x="64" y="124" width="40" height="89" fill="#c99b62" /><path d="M64 213h40" stroke="#c99b62" /><text class="ti-mid" x="84" y="272">Micro</text></g>
+          <g data-band><rect class="ti-shaft" x="112" y="124" width="40" height="75" fill="#d8694a" /><path d="M112 199h40" stroke="#d8694a" /><text class="ti-mid" x="132" y="254">Infra</text></g>
+          <g data-band><rect class="ti-shaft" x="160" y="124" width="40" height="108" fill="#e9dfa8" /><path d="M160 232h40" stroke="#e9dfa8" /><text class="ti-mid" x="180" y="272">Light</text></g>
+          <g data-band><rect class="ti-shaft" x="208" y="124" width="40" height="35" fill="#9aa6e8" /><path d="M208 159h40" stroke="#9aa6e8" /><text class="ti-mid" x="228" y="254">Ultra</text></g>
+          <g data-band><rect class="ti-shaft" x="256" y="124" width="40" height="18" fill="#8fd0d8" /><path d="M256 142h40" stroke="#8fd0d8" /><text class="ti-mid" x="276" y="272">X-ray</text></g>
+          <g data-band><rect class="ti-shaft" x="304" y="124" width="40" height="31" fill="#d6d9e6" /><path d="M304 155h40" stroke="#d6d9e6" /><text class="ti-mid" x="324" y="254">Gamma</text></g>
         </svg>
         <div class="ti-duo">
           <p class="ti-pulls-you">A telescope for it<b data-scope></b></p>
@@ -970,10 +977,10 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
       {kind === 'model' && 'One scale for sizes and distances: the Sun 1.39 million km wide, the Earth 149.6 million km from it, Neptune 30 times further, and Proxima Centauri 4.25 light years away. Places are compared in a straight line from London, and rounded.'}
       {kind === 'ship' && 'Special relativity, for a steady speed all the way. Getting up to speed and stopping again are left out, and no ship we can build comes near these speeds. Distances: the nearest star 4.25 light years, the centre of the Milky Way about 27,000, Andromeda about 2.5 million. The drawing is not to scale. Earth map: Solar System Scope, CC BY 4.0, from NASA imagery.'}
       {kind === 'sky' && 'The brighter stars of our own catalogue, seen looking straight up, with the horizon as the rim, north at the top and east on the left. Trails show the last two hours. The sky is drawn without daylight, the Moon or the planets, and an hour passes in two seconds.'}
-      {kind === 'balance' && <Fragment>Worked from the pulls of the Sun and a round Earth orbit alone, seen turning with the Earth. Each nudge is shown as putting the probe back where it began. Webb does not sit still: it loops widely round L2 and <a href="https://ntrs.nasa.gov/citations/20220010259" rel="noopener">checks its course about every 21 days</a>.</Fragment>}
-      {kind === 'moons' && 'Orbital periods 1.769, 3.551 and 7.155 days, from JPL: close to one, two and four, and the small remainder slowly turns the places where they meet. Orbits are drawn as circles; the moons are not to scale. “Hear it” gives one tick a lap, three pitches, sped up.'}
+      {kind === 'balance' && <Fragment>Worked from the pulls of the Sun and the Earth on a round orbit, seen turning with the Earth. At L4 the slider counts years, not days. The short arrows show where the pull and that turning together would push something at rest. Each nudge is shown as putting the probe back where it began. Webb does not sit still: it loops widely round L2 and <a href="https://ntrs.nasa.gov/citations/20220010259" rel="noopener">checks its course about every 21 days</a>.</Fragment>}
+      {kind === 'moons' && 'Orbital periods 1.769, 3.551 and 7.155 days, from JPL: close to one, two and four, and the small remainder slowly turns the places where they meet. Orbits are drawn as circles; the moons are not to scale and Jupiter is drawn larger than life. Jupiter: NASA/JPL-Caltech/SwRI/MSSS, processed by Kevin M. Gill, CC BY. “Hear it” gives one tick a lap, three pitches, sped up.'}
       {kind === 'impact' && <Fragment>Force and crater are rough: a stony rock at 20 km a second; real ones differ several times over with speed, make-up and angle. How often each size arrives is the lesson’s, from <a href="https://science.nasa.gov/solar-system/asteroids/facts/" rel="noopener">NASA</a>. Chelyabinsk’s force is <a href="https://doi.org/10.1017/S1743921316002982" rel="noopener">Borovička’s</a>, Meteor Crater’s figures <a href="https://meteorcrater.com/" rel="noopener">its owners’</a>, and Chicxulub’s from <a href="https://www3.nd.edu/~cneal/CRN_Papers/Schulte10_Sci_Chicxulub.pdf" rel="noopener">Schulte and others (2010)</a>.</Fragment>}
-      {kind === 'spectrum' && 'A simple picture of where each kind of light is mostly stopped. In truth each band has windows and walls inside it, and the heights are not to scale.'}
+      {kind === 'spectrum' && <Fragment>One object, the Crab Nebula, 6,500 light years away, in five kinds of light, each tinted to tell them apart. Pictures, CC BY 4.0, from ESA/Hubble: <a href="https://esahubble.org/images/potw1720b/" rel="noopener">radio</a> (NRAO/AUI/NSF), <a href="https://esahubble.org/images/potw1720c/" rel="noopener">infrared</a> (JPL/Caltech), <a href="https://esahubble.org/images/potw1720d/" rel="noopener">visible</a> (NASA, ESA/Hubble), <a href="https://esahubble.org/images/potw1720e/" rel="noopener">ultraviolet</a> (ESA) and <a href="https://esahubble.org/images/potw1720f/" rel="noopener">X-ray</a> (CXC). The bars below show roughly where each kind of light is stopped; each has windows and walls inside it, and the heights are not to scale.</Fragment>}
       {kind === 'halo' && <Fragment>A model, not a measurement: stars and gas of about 64 billion Suns in a bulge and a disc, worked as if round, and a round halo of unseen matter fitted to the dots, which are the Milky Way’s star speeds from <a href="https://arxiv.org/abs/1810.09466" rel="noopener">Eilers and others (2019)</a>. The arms are drawn turning as one, and the marked star moves at the speed on the chart. The haze is drawn only so that you can see where the unseen matter is. They put the whole halo at about 725 billion Suns. A <a href="https://arxiv.org/abs/2309.00048" rel="noopener">2023 study</a> finds the speeds falling faster far out, and a much lighter galaxy, but still mostly unseen. Dark matter is the leading explanation; nobody has yet caught any.</Fragment>}
       {kind === 'arm' && 'A drawing of the idea that an arm is a jam that stars pass through, seen turning along with the arms so that they hold still. Stars are taken to move at 230 km a second. How fast a real galaxy’s pattern turns, and how long it lasts, are not settled; the rate here is our choice. Not a map of the Milky Way.'}
       {kind === 'mirror' && 'Two equal stars a tenth of a second of arc apart, seen in green light through a perfect mirror, by the usual rule for the finest detail a round opening can part. Air blurs the view from the ground, so a telescope like the Extremely Large Telescope needs mirrors that correct for it, and does best in infrared. The picture’s brightness is evened out; a wider mirror also gathers far more light. Beyond a few metres the two points are drawn larger than they would be, so that you can see them. The Extremely Large Telescope is still being built.'}
