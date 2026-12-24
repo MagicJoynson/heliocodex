@@ -220,7 +220,7 @@ export const BATCH_1: Exoplanet[] = [
     picture: {
       src: '/img/exoplanets/hr-8799-b.jpg', width: 1100, height: 1088, kind: 'photograph',
       alt: 'A blue field with a blank disc where the star is and three bright dots round it: the farthest out, on the left, is this planet.',
-      caption: '<b data-k="photograph">A photograph, in infrared light, from 2008.</b> This planet is the point on the left. The star’s light has been removed. The other two points are sisters. Reduced in size. Credit: International Gemini Observatory, CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph, in infrared light, from 2008.</b> This planet is the point on the left. The star’s light has been removed. The other two points are sisters. Trimmed and reduced in size. Credit: International Gemini Observatory, CC BY 4.0.',
     },
     beside: { what: 'Jupiter', lo: 1.2, hi: 1.2 },
     cells: [
