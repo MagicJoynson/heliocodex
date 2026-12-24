@@ -237,6 +237,10 @@ export function planetTail(p: { orbit: number; planet: number; /** the star's ra
       const by = Math.max(1, Math.min(shrink, size.x / 200));
       const w = Math.round(size.x / by), h = Math.round(size.y / by);
       if (target.width !== w || target.height !== h) target.setSize(w, h);
+      // a planet's surface is painted tile by tile and can leave the card clipping to its last tile: clip to the whole
+      // picture, or only that tile is wiped and the gas piles up in squares
+      target.scissorTest = true;
+      target.scissor.set(0, 0, w, h);
       group.updateWorldMatrix(true, false);
       group.matrixWorld.decompose(gas.position, gas.quaternion, gas.scale);
       // as wide as the star looks from here: its radius over the length of the line that just grazes it
@@ -246,8 +250,10 @@ export function planetTail(p: { orbit: number; planet: number; /** the star's ra
       renderer.getClearColor(clear);
       renderer.setClearColor(0x000000, 1);
       renderer.setRenderTarget(target);
-      renderer.clear(); // the view clears by hand, so this picture must too, or the gas piles up frame on frame
+      const byHand = renderer.autoClear;
+      renderer.autoClear = true; // the view clears by hand, so this picture must ask, or the gas piles up frame on frame
       renderer.render(gas, camera);
+      renderer.autoClear = byHand;
       renderer.setRenderTarget(was);
       renderer.setClearColor(clear, alpha);
     },
