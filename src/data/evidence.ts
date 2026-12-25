@@ -37,7 +37,10 @@ export const HUBBLE_1929: [string, number, number][] = [
 ];
 
 /** Table I of Harvard Circular 173 (1912): the period in days, then the magnitude at brightest and at faintest, of 25 stars in the
- *  Small Magellanic Cloud. The two lines are hers too: one magnitude brighter for each 0.48 in the logarithm of the period. */
+ *  Small Magellanic Cloud. The two lines are hers too: the slope is the one she prints, one magnitude brighter for each 0.48 in the
+ *  logarithm of the period, and their heights are set by the differences she prints beside each star, not by a fit of ours.
+ *  Star 1374 (8.397 days) is right as it stands: its faintest value, 15.2, disagrees with its own printed difference by 0.6, but
+ *  15.2 is where her graph puts it. */
 export const LEAVITT_1912: [number, number, number][] = [[1.25336, 14.8, 16.1], [1.6637, 14.8, 16.4], [1.762, 14.8, 16.4], [1.87502, 15.1, 16.3], [2.17352, 14.7, 15.6], [2.913, 14.4, 15.7], [3.501, 14.7, 15.9], [4.2897, 14.6, 16.1], [4.547, 14.3, 15.3], [4.9866, 14.3, 15.5], [5.311, 14.4, 15.4], [5.323, 14.3, 15.2], [6.2926, 13.8, 14.8], [6.65, 14.1, 14.8], [7.483, 14.0, 14.8], [8.397, 13.9, 15.2], [10.336, 13.6, 14.7], [11.645, 13.4, 14.6], [12.417, 13.8, 14.8], [13.08, 13.4, 14.4], [13.47, 13.4, 14.3], [16.75, 13.0, 14.6], [31.94, 12.2, 14.1], [65.8, 11.4, 12.8], [127, 11.2, 12.1]];
 export const LEAVITT_LINES = { step: .48, brightest: 15.6, faintest: 16.8 };
 
