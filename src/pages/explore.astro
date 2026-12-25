@@ -471,11 +471,13 @@ import { groups } from '../lib/nav';
       const AU = 149_597_870_700;
       const LY = 9.4607304725808e15;
       /** keeps a distance's figure on one line with the word after it, in a narrow readout */
-      const tie = (t: string) => t.replace(/^([\d.,]+) /, '$1\u00a0').replace(/ (km|au)$/, '\u00a0$1');
+      const tie = (t: string) => t.replace(/^(about )?([\d.,]+) /, (_, a, n) => `${a ? 'about\u00a0' : ''}${n}\u00a0`).replace(/ (km|au)$/, '\u00a0$1');
       const fmt = (m: number) => {
-        if (m >= 0.995e9 * LY) return `${(m / LY / 1e9).toLocaleString('en-GB', { maximumFractionDigits: 1 })} billion light years`;
-        if (m > 1e6 * LY) return `${(m / LY / 1e6).toLocaleString('en-GB', { maximumFractionDigits: 1 })} million light years`;
-        if (m > 0.05 * LY) return `${(m / LY).toLocaleString('en-GB', { maximumFractionDigits: m > 100 * LY ? 0 : 2 })} light years`;
+        if (m >= 0.995e9 * LY) return `about ${(m / LY / 1e9).toLocaleString('en-GB', { maximumFractionDigits: 1 })} billion light years`;
+        if (m > 1e6 * LY) return `about ${(m / LY / 1e6).toLocaleString('en-GB', { maximumFractionDigits: 1 })} million light years`;
+        // past the nearest stars no distance is known to the last light year, so none is given to it
+        if (m > 100 * LY) return `about ${(m / LY).toLocaleString('en-GB', { maximumSignificantDigits: 3 })} light years`;
+        if (m > 0.05 * LY) return `${(m / LY).toLocaleString('en-GB', { maximumFractionDigits: 2 })} light years`;
         if (m > 0.1 * AU) return `${(m / AU).toFixed(m > 10 * AU ? 1 : 2)} au`;
         if (m > 1e9) return `${(m / 1e9).toFixed(1)} million km`;
         if (m > 10_000) return `${Math.round(m / 1000).toLocaleString('en-GB')} km`;
@@ -716,7 +718,7 @@ import { groups } from '../lib/nav';
               const off = tie(fmt(r.far ? shown(r.alt) : r.dist));
               // (a moon gone dark says why where its distance usually stands: the distance is still in the panel)
               const shadowed = /^In .+’s shadow now$/.test(r.note ?? '') ? r.note!.slice(0, -4) : '';
-              put('place-d', shadowed ? shadowed : r.viewing ? `${off} to ${r.of}` : r.mode === 'free' && r.speed > 0.5 ? `${fmtSpeed(r.speed)}${r.speed >= 299_792_458 ? ', simulated' : ''}` : r.far ? `${off}${innerWidth < 360 ? '' : ' from the Sun'}` : `${off}${looks ? '' : r.solid && r.dist < 1e6 ? ' up' : ' away'}`);
+              put('place-d', shadowed ? shadowed : r.viewing ? `${off} to ${r.of}` : r.mode === 'free' && r.speed > 0.5 ? `${fmtSpeed(r.speed)}${r.speed >= 299_792_458 ? ', simulated' : ''}` : r.far ? `${off}${innerWidth < 360 ? '' : off.startsWith('about') ? ' away' : ' from the Sun'}` : `${off}${looks ? '' : r.solid && r.dist < 1e6 ? ' up' : ' away'}`);
             }
             $('tech').textContent = r.tech;
             {

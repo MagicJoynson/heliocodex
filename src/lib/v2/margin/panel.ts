@@ -61,7 +61,7 @@ function howFar(c: Context, starLy?: number): string {
   const ly = (c.km * 1000) / LIGHT_YEAR_M;
   if (ly <= 0.1) return `${fmtAu(c.km)} from the Sun`;
   const big = ly >= 1e9 ? [1e9, ' billion'] as const : ly >= 1e6 ? [1e6, ' million'] as const : [1, ''] as const;
-  return `${(ly / big[0]).toLocaleString('en-GB', { maximumSignificantDigits: 3 })}${big[1]} light years from the Sun`;
+  return `${ly > 100 ? 'about ' : ''}${(ly / big[0]).toLocaleString('en-GB', { maximumSignificantDigits: 3 })}${big[1]} light years from the Sun`;
 }
 
 export function mountMargin(engine: Engine): void {

@@ -1107,7 +1107,14 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
         if (!g) continue;
         const name = n === 'LMC' ? 'Large Magellanic Cloud' : n === 'SMC' ? 'Small Magellanic Cloud' : n === 'Andromeda' ? 'Andromeda' : 'Triangulum';
         const small = n === 'LMC' || n === 'SMC';
-        tag(name, rel(g.p), out * (1 - smooth(small ? 4e5 : 4e6, small ? 1.5e6 : 2e7, dS)) * (small ? smooth(1e4, 2.5e4, dS) : 1), view, 'galaxy', `galaxy:${n}`);
+        // close enough for its disc to fill much of the view, its name stands just under it, off the bright middle
+        const R = n === 'Andromeda' ? 28_000 : n === 'Triangulum' ? 9_000 : n === 'LMC' ? 4_800 : 3_000;
+        let at = rel(g.p);
+        if ((R / Math.max(1, len(at))) * pxPerRad.value > 70) {
+          const down = new THREE.Vector3(-0.35, -1, 0).normalize().applyQuaternion(view.quaternion);
+          at = [at[0] + down.x * R, at[1] + down.y * R, at[2] + down.z * R];
+        }
+        tag(name, at, out * (1 - smooth(small ? 4e5 : 4e6, small ? 1.5e6 : 2e7, dS)) * (small ? smooth(1e4, 2.5e4, dS) : 1), view, 'galaxy', `galaxy:${n}`);
       }
       const mid = lgMid();
       if (mid) tag('The Local Group', rel(mid), smooth(6e6, 1.5e7, dS) * (1 - smooth(4e8, 1.5e9, dS)), view, 'group', 'local-group');
