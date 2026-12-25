@@ -35,6 +35,11 @@
   .l-hero .cap, .l-hero canvas { display: none !important; }
   .l-hero, .l-hero-words, header.l-hero { min-height: 0 !important; height: auto !important; padding: 0 0 4mm !important; margin: 0 !important; display: block !important; }
   .story { display: block !important; padding: 0 !important; }
+  /* the screen's text-beside-drawing columns leave half of each sheet empty on paper */
+  .story .run { display: block !important; }
+  .story .run .prose, .story-steps .prose { max-width: none !important; width: auto !important; }
+  /* drawings wipe in as they are scrolled to; on paper each one is shown whole */
+  figure svg, svg.chart { clip-path: none !important; }
   .story-steps, [data-step] { margin: 0 !important; padding: 0 !important; min-height: 0 !important; height: auto !important; list-style: none; }
   .story-steps li, [data-step] { padding: 1mm 0 !important; margin: 0 !important; opacity: 1 !important; }
   /* a world page's opening scrim sits over the head of the page and printed it blank */
