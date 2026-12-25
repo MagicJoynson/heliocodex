@@ -41,7 +41,7 @@ import { groups } from '../lib/nav';
       // coming in from another page of the site, with ?enter=1, or having been in before: no second "Enter" to press
       (function () {
         try {
-          var q = new URLSearchParams(location.search), quick = q.has('enter') || q.has('go') || q.has('tour');
+          var q = new URLSearchParams(location.search), quick = q.has('enter') || q.has('go') || q.has('view') || q.has('tour');
           if (!quick && document.referrer) { var r = new URL(document.referrer); quick = r.origin === location.origin && r.pathname.indexOf('/explore') !== 0; }
           if (!quick) quick = JSON.parse(localStorage.getItem('heliocodex-view') || '{}').entered === true;
           quick = true; // the model starts at once; the ring only shows when the graphics check fails
@@ -326,6 +326,7 @@ import { groups } from '../lib/nav';
       <button type="button" id="coach-ok">Got it</button>
     </div>
     <div class="aim" id="aim" hidden aria-hidden="true"><b id="aim-n"></b><span id="aim-d"></span><i>Click to fly there</i><button type="button" class="aim-go" id="aim-go">Fly here</button></div>
+    <p class="view-line" id="view-line" aria-hidden="true"></p>
     <p class="hint" id="hint" aria-hidden="true"><span class="fine-only">Drag to go round · Scroll to go closer · Click a world to go there · W A S D to fly</span><span class="coarse-only">Drag to go round · Spread two fingers to go closer · Tap a world, then Fly here</span><span class="brief-only">Drag to go round · Spread to zoom</span></p>
     <section class="tour" id="tour" aria-label="Guided tour" hidden>
       <p class="tour-k" id="tour-k">Stop 1 of 10</p>
@@ -376,6 +377,7 @@ import { groups } from '../lib/nav';
       import { wayWords } from '../lib/v2/way';
       import { createWorld } from '../lib/v2/engine/world';
       import { GEARS } from '../lib/v2/engine/flight';
+      import { VIEWS } from '../lib/v2/engine/views';
       import { DRAWN, DRAWN_STAR, drawnStarDisc, DRAWN_PLAIN, DRAWN_POINT, KIND_LABEL, type DrawnKind } from '../data/drawn-from';
       import { SUN_WIDTH_KM } from '../lib/sun';
       import { mountPhoneView, type PhoneView } from '../lib/v2/phone-view';
@@ -442,6 +444,7 @@ import { groups } from '../lib/nav';
         h.classList.toggle('no-room', top < innerHeight * 0.45 || onNote);
       };
       let hintT = 0;
+      let viewT = 0;
       const showHint = (ms: number) => {
         const h = $('hint');
         placeHint(); h.classList.add('show'); dispatchEvent(new Event('hc-panels'));
@@ -517,9 +520,9 @@ import { groups } from '../lib/nav';
       };
 
       const params = new URLSearchParams(location.search);
-      const linkedTo = params.has('go'); // a link that names a place goes in without the click
+      const linkedTo = params.has('go') || params.has('view'); // a link that names a place goes in without the click
       // coming back to the 3D view in the same tab, with nowhere asked for: carry on from where you were
-      if (!params.has('go') && !params.has('tour')) { try { const at = sessionStorage.getItem('hc-at'); if (at) params.set('go', at); } catch {} }
+      if (!params.has('go') && !params.has('view') && !params.has('tour')) { try { const at = sessionStorage.getItem('hc-at'); if (at) params.set('go', at); } catch {} }
       // coming from the lesson on how big space is: show distances again on its scale, the Sun as a football 22 cm across
       let football = false;
       // the one Back control. With places behind you it goes to the last place. With none, and a page of the site you
@@ -628,6 +631,7 @@ import { groups } from '../lib/nav';
       const startedAt = performance.now();
       try {
         world = await createWorld({
+          onViewLeft() { const u = new URL(location.href); if (u.searchParams.has('view')) { u.searchParams.delete('view'); history.replaceState(history.state, '', u); } },
           canvas: $('space') as HTMLCanvasElement,
           onSelect: coarse ? (a) => {
             const card = $('aim');
@@ -688,6 +692,10 @@ import { groups } from '../lib/nav';
               const b = $('sys-compare') as HTMLButtonElement, here = !!world?.planetSystem && !world.focus.id.startsWith('star:') && r.mode !== 'cruise'; // beside the star itself, its own note and button stand here
               const beside = here && !!world?.besidePlanet;
               if (!beside && r.mode !== 'cruise') skyView = 'day'; // not on the way round to the other view
+              body.classList.toggle('viewing', !!r.viewing);
+              // a phone has no room for the note: the view's one line shows as you arrive, then leaves the picture alone
+              { const line = $('view-line'), text = r.viewing && narrow.matches ? r.note ?? '' : '';
+                if ((line.dataset.t ?? '') !== text) { line.dataset.t = text; clearTimeout(viewT); if (text) line.textContent = text; line.classList.toggle('show', !!text); if (text) viewT = window.setTimeout(() => line.classList.remove('show'), 9000); } }
               b.hidden = !here || (!beside && r.dist <= 2e8);
               const on = beside ? skyView === 'star' : !!world?.compareOrbit;
               const sun = $('sys-sun') as HTMLButtonElement; const ringed = here && !!world?.ringSystem; const tail = here && !!world?.tailHere; $('sys-uv').hidden = !tail && !ringed; body.classList.toggle('tail', tail); if (tail) $('sys-uv').setAttribute('aria-pressed', String(!!world?.ultraviolet)); else $('sys-uv').removeAttribute('aria-pressed'); $('sys-uv').textContent = tail ? 'Ultraviolet gas' : 'Star crossing'; sun.dataset.tail = beside && tail ? '1' : ''; const rideHere = here ? world?.rideHere ?? '' : ''; sun.dataset.ride = rideHere; sun.hidden = !beside && !ringed && !rideHere; sun.setAttribute('aria-pressed', String(skyView === 'sun')); sun.textContent = sun.dataset.tail ? 'Whole orbit' : rideHere === 'hd-80606' ? 'Ride past its star' : rideHere === 'kepler-16' ? 'See two suns' : rideHere === 'beta-pictoris' ? 'Through its disc' : rideHere === 'pds-70' ? 'Into the gap' : rideHere === 'wasp-12' ? 'Go round it' : rideHere === 'wasp-76' ? 'Into the dark side' : rideHere ? 'Watch it cross' : ringed ? 'Fly the rings' : skyView === 'sun' ? 'Day side' : 'See our Sun'; if (ringed) b.hidden = false; body.classList.toggle('ringed', !!world?.ringSystem); $('ring-say').hidden = !(r.mode === 'cruise' && world?.amongRings); b.dataset.what = beside ? 'star' : 'orbit'; b.setAttribute('aria-pressed', String(on));
@@ -773,7 +781,7 @@ import { groups } from '../lib/nav';
             $('threshold').setAttribute('inert', '');
             $('said').textContent = `The 3D view is ready, at ${midLine(world.focus.name)}. The controls are at the end of the page. Press M for the guide.`;
             if (!prefs.coached) { $('coach').hidden = false; body.classList.add('coaching'); }
-            else if (!narrow.matches) showHint(9000);
+            else if (!narrow.matches && !params.has('view')) showHint(9000);
             // ?go=<id>&d=<km>: carry on to a place once the way in has arrived (the atlas links here)
             const go = params.get('go');
             // a star waits for the catalogue to load, for up to 15 seconds
@@ -914,6 +922,15 @@ import { groups } from '../lib/nav';
       // the planets, then the places beyond them: a visitor looking for a galaxy should not scroll past fifty moons
       { const far = list.querySelector<HTMLElement>('.goto-far'), farRow = list.querySelector<HTMLElement>('.goto-far-row'), firstRow = list.querySelector('.goto-row');
         if (far && farRow && firstRow) { firstRow.after(far); far.after(farRow); } }
+      // views worth seeing, first in the list: one tap each, and the address can be passed on
+      { const h = document.createElement('p'); h.className = 'goto-h'; h.textContent = 'Views worth seeing';
+        const row = document.createElement('div'); row.className = 'goto-row';
+        for (const v of VIEWS) {
+          const b = document.createElement('button'); b.type = 'button'; b.textContent = v.name;
+          b.addEventListener('click', () => { shutPops(); world.showView(v.id); const u = new URL(location.href); u.searchParams.delete('go'); u.searchParams.delete('d'); u.searchParams.set('view', v.id); history.replaceState(history.state, '', u); ($('space') as HTMLElement).focus({ preventScroll: true }); $('said').textContent = `${v.name}. ${v.why}.`; });
+          row.appendChild(b);
+        }
+        list.prepend(h, row); }
       // search: type a name, go there. Places and the named stars of the catalogue.
       const find = document.createElement('input');
       find.type = 'search'; find.id = 'goto-find'; find.autocomplete = 'off'; find.placeholder = 'Search: Mars, Sirius…'; find.setAttribute('aria-label', 'Search for a place or a star'); find.className = 'goto-find';
@@ -1549,7 +1566,7 @@ import { groups } from '../lib/nav';
         body.classList.add('in');
         if (!prefs.entered) { prefs.entered = true; save(); }
         // a link to somewhere (?go=saturn) goes straight there; the way in past Mars is for visitors who came with no destination
-        setTimeout(() => { const g = params.get('go'); wentDirect = world.enter(5, g && !g.startsWith('star:') && !params.has('d') ? g : undefined); }, reducedNow() ? 300 : 700);
+        setTimeout(() => { const g = params.get('go'); wentDirect = world.enter(5, g && !g.startsWith('star:') && !params.has('d') ? g : undefined); const v = params.get('view'); if (v) wentDirect = world.showView(v) || wentDirect; }, reducedNow() ? 300 : 700);
       }
       ap.addEventListener('click', go);
       if (document.documentElement.classList.contains('quick')) setTimeout(go, 250);
@@ -1796,6 +1813,11 @@ import { groups } from '../lib/nav';
       .ride-tag { position: absolute; transform: translate(-50%, 0); white-space: nowrap; pointer-events: none; color: var(--ink); background: rgba(4,5,10,.7); border-radius: 6px; padding: 0 7px; font-size: .8125rem; }
       .ride-tag:empty { display: none; }
       .ride-map[hidden] { display: none; }
+      /* a view is a photograph: the small map and the scale step out of it */
+      body.viewing .minimap, body.viewing .scale { visibility: hidden; }
+      .view-line { position: fixed; left: 20px; right: 20px; bottom: 96px; margin: 0; text-align: center; font-size: .875rem; line-height: 1.4; color: var(--ink); text-shadow: 0 0 6px #000, 0 0 2px #000; pointer-events: none; opacity: 0; transition: opacity .6s; }
+      .view-line.show { opacity: 1; }
+      @media (prefers-reduced-motion: reduce) { .view-line { transition: none; } }
       .ride.flight .ride-ctl .ride-rates, .ride.flight #ride-leave .ride-wide { display: none; }
       .ride.flight .ride-map { top: auto; bottom: 80px; width: 340px; height: 150px; }
       @media (min-width: 601px) { .ride.flight .ride-map[data-orbit] { width: 210px; height: 108px; } }
