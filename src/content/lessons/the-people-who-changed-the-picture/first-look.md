@@ -17,7 +17,6 @@ sources:
   - { label: "AIP, Oral history: Vera Rubin, astronomer and dark-matter trailblazer (interview by Alan Lightman, 1989)", url: "https://www.aip.org/history/oral-history-vera-rubin" }
   - { label: "Rubin, Seeing dark matter in the Andromeda galaxy (Physics Today, 2006)", url: "https://physicstoday.aip.org/article/59/12/8/387114" }
   - { label: "Wikimedia Commons, Henrietta Swan Leavitt (about 1898, public domain)", url: "https://commons.wikimedia.org/wiki/File:Henrietta_Swan_Leavitt.jpg" }
-  - { label: "Wikimedia Commons, Cecilia Payne-Gaposchkin, Smithsonian Institution/Science Service (public domain)", url: "https://commons.wikimedia.org/wiki/File:Cecilia_Helena_Payne-Gaposchkin_(1900-1979)_-_Science_Service.jpg" }
   - { label: "NOIRLab, Vera Rubin measuring spectra, 1974 (CC BY 4.0)", url: "https://noirlab.edu/public/images/VeraRubin-6-enlarged-CC/" }
 questions:
   - kind: recall
@@ -54,8 +53,8 @@ Then she noticed something. In the Small Cloud, the stars that took longer to br
 **Cecilia Payne: what the stars are made of.** Working life: the 1920s to the 1960s.
 
 <figure class="photo">
-  <img src="/img/learn/cecilia-payne-harvard.jpg" alt="A black and white photograph of a young woman with short dark hair in a ribbed jumper, sitting at a desk in an office full of filing cabinets." width="1100" height="848" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> Cecilia Payne at Harvard College Observatory. The date is not recorded. Credit: Smithsonian Institution/Science Service. Public domain.</figcaption>
+  <img src="/img/learn/solar-spectrum-kitt-peak.jpg" alt="Dozens of stacked strips of colour running from red at the top through yellow and green to blue and violet at the bottom, all crossed by short dark marks." width="1100" height="734" loading="lazy" />
+  <figcaption><b data-k="measured">A picture made from a spectrograph’s readings.</b> The Sun’s light spread out and cut into strips. Dark lines like these in starlight are what Payne learned to read. A later measurement, not one of hers. Credit: N. A. Sharp/KPNO/NOIRLab/NSO/NSF/AURA, CC BY 4.0.</figcaption>
 </figure>
 
 Payne grew up in England and studied at Cambridge, which did not then give degrees to women. She moved to Harvard in 1923. In 1925, aged 25, she worked out what the dark lines in starlight really mean. Everyone had assumed that the stars were made of much the same things as the Earth. Her answer was that they are almost all hydrogen and helium, the two lightest elements, with everything else a small trace.

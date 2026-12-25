@@ -17,7 +17,6 @@ export const PEOPLE_PICTURES: Record<string, PersonPicture> = {
   'henrietta-swan-leavitt': { by: 'a photograph of about 1898, photographer unknown', source: commons('Leavitt aavso.jpg') },
   'albert-einstein': { by: 'a photograph by Lucien Chavan, Bern, about 1904', source: commons('Einstein patentoffice.jpg') },
   'arthur-eddington': { by: 'a photograph from the George Grantham Bain Collection, Library of Congress', source: commons('Arthur Stanley Eddington.jpg') },
-  'cecilia-payne-gaposchkin': { by: 'a photograph from Science Service, Smithsonian Institution', source: 'https://commons.wikimedia.org/wiki/File:Cecilia_Helena_Payne-Gaposchkin_(1900-1979)_-_Science_Service.jpg' },
   'vera-rubin': { by: 'a photograph of 1974, NOIRLab/NSF/AURA, CC BY 4.0', source: 'https://noirlab.edu/public/images/VeraRubin-6-enlarged-CC/' },
   'carl-sagan': { by: 'a photograph of 1980, NASA/JPL', source: commons('Carl Sagan Planetary Society.JPG') },
   'stephen-hawking': { by: 'a photograph of 2008, NASA/Paul E. Alers', source: 'https://images.nasa.gov/details/200804210009HQ' },

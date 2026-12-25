@@ -56,7 +56,7 @@ const NESTS = [{ cls: 'wide', W: 760, LX: 552, ...nest(460, 62, true) }, { cls: 
     <ul class="p-wall">
       {people.map((p) => (
         <li id={`p-${idOf(p.name)}`} style={`--a:${px(p.born)};--b:${px(p.died ?? 2026)}`}>
-          {PEOPLE_PICTURES[idOf(p.name)] ? <img src={`/img/people/${idOf(p.name)}.webp`} alt="" width="320" height="384" loading="lazy" decoding="async" /> : <span class="p-none" aria-hidden="true"><b>{p.name.split(' ').pop()!.replace('Chandrasekhar', 'Chandra\u00adsekhar')}</b></span>}
+          {PEOPLE_PICTURES[idOf(p.name)] ? <img src={`/img/people/${idOf(p.name)}.webp`} alt="" width="320" height="384" loading="lazy" decoding="async" /> : <span class="p-none" aria-hidden="true"><b>{p.name.split(' ').pop()!.replace('Chandrasekhar', 'Chandra\u00adsekhar').replace('Gaposchkin', 'Gaposch\u00adkin')}</b></span>}
           <span class="p-life" aria-hidden="true" />
           <span class="p-n">{p.name}</span><small>{p.died ? `${p.born}–${p.died}` : `born ${p.born}`}</small>
         </li>
