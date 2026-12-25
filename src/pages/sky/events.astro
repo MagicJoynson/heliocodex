@@ -44,6 +44,18 @@ const short = (e: Item) => e.title.replace(/^(\w+) (solar|lunar) eclipse$/, (_, 
     <h1>Sky events</h1>
     <p class="lead">The moments worth planning a night around over the next two years: planets at their best, pairs that pass close, eclipses, and the Moon at its nearest and farthest.</p>
     <p class="ev-how">Whether you can see an event depends on where you stand: <a href="/sky">the sky map</a> and <a href="/sky/week">Sky this week</a> show your own sky.</p>
+    {first && (
+      <div class="ev-next" id="ev-next">
+        <p class="label">Next up</p>
+        <span class="ev-mark" id="ev-next-mark" set:html={eventMark(first)} />
+        <h2 id="ev-next-t">{first.title}</h2>
+        <time class="ev-next-when" id="ev-next-when" datetime={first.at.toISOString()}><b>{day(first.at)}</b> <span>{clock(first.at)}</span></time>
+        <p class="ev-next-why" id="ev-next-why">{first.text}</p>
+        {first.figure && <p class="fig" id="ev-next-fig">{first.figure}</p>}
+        <p class="see3d" id="ev-next-3d" hidden><a href="/explore"></a></p>
+        <p class="ev-tz" id="ev-tz">Times are in Universal Time (UT); your own clock comes first where your browser knows it.</p>
+      </div>
+    )}
     {/* The next great event, written by hand. Britain's figures are worked out from NASA Goddard's Besselian elements
         for 2 August 2027 (eclipse.gsfc.nasa.gov/SEbeselm/SEbeselm2001/SE2027Aug02Tbeselm.html), at sea level. */}
     <section class="ev-great" id="ev-great" data-until={Date.parse('2027-08-02T12:00:00Z')} aria-labelledby="h-great">
@@ -59,21 +71,10 @@ const short = (e: Item) => e.title.replace(/^(\w+) (solar|lunar) eclipse$/, (_, 
         <p>The south west sees more, about 47% from Penzance. The north sees less: about 27% from Edinburgh and 15% from Lerwick.</p>
         <p>Never look at the Sun without proper eclipse glasses, even when part of it is covered.</p>
         <p class="ev-links"><a href="/learn/phases-and-eclipses">How eclipses work</a> <a href="https://eclipse.gsfc.nasa.gov/SEpath/SEpath2001/SE2027Aug02Tpath.html" rel="noopener">NASA’s table of the track</a></p>
-        <p class="ev-src">British figures worked out by Heliocodex from Eclipse Predictions by Fred Espenak (NASA’s GSFC).</p>
+        <p>Elsewhere, <a href="https://www.timeanddate.com/eclipse/solar/2027-august-2" rel="noopener">timeanddate.com’s page on this eclipse</a> gives times and coverage for your own town.</p>
+      <p class="ev-src">British figures worked out by Heliocodex from Eclipse Predictions by Fred Espenak (NASA’s GSFC).</p>
       </div>
     </section>
-    {first && (
-      <div class="ev-next" id="ev-next">
-        <p class="label">Next up</p>
-        <span class="ev-mark" id="ev-next-mark" set:html={eventMark(first)} />
-        <h2 id="ev-next-t">{first.title}</h2>
-        <time class="ev-next-when" id="ev-next-when" datetime={first.at.toISOString()}><b>{day(first.at)}</b> <span>{clock(first.at)}</span></time>
-        <p class="ev-next-why" id="ev-next-why">{first.text}</p>
-        {first.figure && <p class="fig" id="ev-next-fig">{first.figure}</p>}
-        <p class="see3d" id="ev-next-3d" hidden><a href="/explore"></a></p>
-        <p class="ev-tz" id="ev-tz">Times are in Universal Time (UT); your own clock comes first where your browser knows it.</p>
-      </div>
-    )}
   </header>
 
 
@@ -183,11 +184,11 @@ const short = (e: Item) => e.title.replace(/^(\w+) (solar|lunar) eclipse$/, (_, 
       b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', id);
       // a folded month names its best event, with its mark and date, then says how many more there are
       var evs = [].slice.call(list.querySelectorAll('.evi:not([hidden])'));
-      var best = evs.reduce(function (x, y) { return +y.dataset.rank < +x.dataset.rank ? y : x; });
-      var when = new Date(+best.dataset.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
-      var said = best.dataset.short + ', ' + when + (n > 1 ? ', and ' + (n - 1) + ' more' : '');
+      var best = evs.filter(function (e) { return !e.classList.contains('evi-sun'); }).sort(function (x, y) { return +x.dataset.rank - +y.dataset.rank || +x.dataset.at - +y.dataset.at; })[0];
+      var when = best && new Date(+best.dataset.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+      var said = best ? best.dataset.short + ', ' + when + (n > 1 ? ', and ' + (n - 1) + ' more' : '') : 'A quiet month, ' + n + (n === 1 ? ' event' : ' events');
       var month = m.querySelector('h2').textContent.trim().split(/\s+/)[0];
-      var word = document.createElement('span'), mark = best.querySelector('.ev-mark').cloneNode(true);
+      var word = document.createElement('span'), mark = best ? best.querySelector('.ev-mark').cloneNode(true) : '';
       var say = function (t) { word.textContent = t; };
       b.append(mark, word); say(said);
       m.classList.add('ev-shut');
@@ -228,6 +229,10 @@ const short = (e: Item) => e.title.replace(/^(\w+) (solar|lunar) eclipse$/, (_, 
   .reading .ev-great .ev-links a { display: inline-block; padding: .6rem 0; min-height: 44px; box-sizing: border-box; font: 400 1.0625rem/1.4 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--accent); }
   @media (min-width: 900px) { .reading .ev-great { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; } }
   @media (max-width: 760px) {
+    /* what is next, in three lines, so that the great event below is still near the top */
+    .reading .ev-head .ev-next { margin: 1.4rem 0 0; padding-top: 1rem; }
+    .reading .ev-next h2 { font-size: 1.4rem; margin: .15rem 0 .2rem; }
+    .reading .ev-next h2::after, .reading .ev-next .ev-mark, .reading .ev-next-why, .reading .ev-next .fig, .reading .ev-next .see3d, .reading .ev-next .ev-tz { display: none; }
     .reading .row.ev-shut { padding-block: .7rem .35rem; row-gap: 0; }
     .reading .ev-shut .hang { row-gap: .2rem; }
     .reading .ev-shut .hang h2 { font-size: 1.3rem; margin: 0; }
