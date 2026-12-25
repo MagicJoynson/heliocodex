@@ -47,6 +47,8 @@ function whatIs(b: Body): string {
   if (b.kind === 'planet') return `A planet, ${wide}.${moons || ' It has no moons.'}`;
   if (b.kind === 'dwarf') return `A dwarf planet${wide ? `, ${wide}` : ''}.${moons}`;
   if (b.kind === 'moon') return wide ? `A moon of ${theName(b.parent!)}, ${wide}.` : `A small moon of ${theName(b.parent!)}. Nobody has measured how wide it is.`;
+  // Arrokoth is filed with the asteroids, but it orbits out past Neptune and is not one
+  if (b.id === 'arrokoth') return wide ? `A Kuiper belt object, ${wide}.` : 'A Kuiper belt object.';
   if (b.kind === 'asteroid') return wide ? `An asteroid, ${wide}.` : 'An asteroid.';
   if (b.kind === 'comet') return wide ? `A comet. Its solid core is ${wide}.` : 'A comet.';
   return '';

@@ -676,9 +676,12 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
    * How low you may go over a world drawn from one of the maps 2,048 pixels round, so its ground never dissolves into a blur:
    * 200 times the width of one map pixel, at which a pixel of the map covers four or five on the screen.
    */
-  const MAPPED = new Set(['triton', 'mimas', 'tethys', 'iapetus', 'phobos', 'charon', 'pluto', 'ceres', 'vesta']);
+  const MAPPED = new Set(['triton', 'mimas', 'tethys', 'iapetus', 'phobos', 'charon', 'pluto', 'ceres', 'vesta', 'enceladus', 'dione', 'rhea', 'moon', 'io', 'europa', 'ganymede', 'callisto', 'titan']);
+  const NARROW = new Set(['enceladus', 'dione', 'rhea', 'europa', 'ganymede', 'callisto', 'titan']); // their maps are half as wide, so they are held twice as high
   // the Earth holds 3,000 km up: below that its night lights break into blocks and its cloud picture turns to mush
-  const mapFloor = (id: string) => (SHAPE_MODELS[id] ? radOf(id) * SHAPE_MODELS[id].low : id === 'earth' ? (radOf(id) * 3000) / 6371 : MAPPED.has(id) ? (radOf(id) * 2 * Math.PI * 200) / 2048 : undefined);
+  // a moon or dwarf planet with no map is a plain ball: close to, it is only a grey screen, so you are held where it still reads as a ball
+  const isBare = (id: string) => { const kind = system.body(id)?.kind; return (kind === 'moon' || kind === 'dwarf') && !SHAPE_MODELS[id]; };
+  const mapFloor = (id: string) => (SHAPE_MODELS[id] ? radOf(id) * SHAPE_MODELS[id].low : id === 'earth' ? (radOf(id) * 3000) / 6371 : MAPPED.has(id) ? (radOf(id) * 2 * Math.PI * 200) / (NARROW.has(id) ? 1024 : 2048) : isBare(id) ? radOf(id) * 0.8 : undefined);
   /** the radius a body is framed and circled by: for one with a true shape, out to its furthest point */
   const boundOf = (id: string) => radOf(id) * (SHAPE_MODELS[id]?.reach ?? 1);
   /** the ground under a direction from a body with a true shape, as the globe stands and turns now */
