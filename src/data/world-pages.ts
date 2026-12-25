@@ -409,7 +409,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
       caption: '<b data-k="photograph">A photograph, with the colours stretched.</b> Charon just before the closest approach of NASA’s New Horizons spacecraft on 14 July 2015. Blue, red and infrared pictures were combined, and the colours are enhanced to bring out differences in the ground. Credit: NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute.',
     },
     near: {
-      src: '/img/learn/charon-canyons-new-horizons-2015.jpg', width: 905, height: 1110,
+      src: '/img/learn/charon-canyons-new-horizons-2015.jpg', width: 885, height: 980,
       alt: 'Cratered grey ground broken by a belt of deep canyons and cliffs, with a smoother plain below.',
       caption: '<b data-k="composite">A composite.</b> Canyons across Charon, with the plain Vulcan Planitia below them, from pictures taken by NASA’s New Horizons on 14 July 2015. The colour is added from a second camera and made stronger. Details down to about 0.8 km can be seen. Credit: NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute.',
     },

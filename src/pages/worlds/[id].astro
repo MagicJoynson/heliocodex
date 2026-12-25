@@ -23,6 +23,7 @@ import OpenPhoto from '../../components/OpenPhoto.astro';
 import { OPEN_PHOTOS } from '../../data/open-photos';
 import '../../styles/record.css';
 import '../../styles/picture-view.css';
+import OpenPhotoViewer from '../../components/OpenPhotoViewer.astro';
 
 export function getStaticPaths() {
   return outlineWorlds.map((b) => ({ params: { id: b.id } }));
@@ -273,8 +274,8 @@ const moonR2 = MOON_KM * sk2;
       <div class="prose"><p>{/* the mark sits inside the link: on a phone the link is a box of its own, and a mark after it would drop to the next line alone */}{[...(page?.sources ?? []), ...b.sources].map((s, i, all) => <>{i > 0 && ' '}<a href={s.url} rel="noopener"><span>{s.label}{i < all.length - 1 ? ';' : '.'}</span></a></>)}</p></div>
     </section>
   </article>
+  {page?.near && <OpenPhotoViewer />}
 </Reading>
-<script>import '../../lib/picture-view';</script>
 
 <script>
   // The path draws itself once as it arrives; then the world moves round it at its true pace (Kepler's equation), one orbit
