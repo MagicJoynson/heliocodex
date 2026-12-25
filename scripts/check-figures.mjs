@@ -1,14 +1,19 @@
 // HR-031: every figure in the built site names its kind and carries a credit.
+// Every picture address in a page must also have its file: a wrong width in a srcset shows nothing on some screens only.
 // Kind: <b data-k="photograph|composite|model|diagram"> in the figcaption. Credit: <span class="cap-credit"> or "Credit:".
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : e.name.endsWith('.html') ? [join(d, e.name)] : []));
 const bad = [];
+const gone = new Map(); // picture address with no file -> a page that asks for it
 const kinds = new Map(); // picture file -> kind -> a page that says so
 let total = 0;
 for (const file of walk('dist')) {
   const html = readFileSync(file, 'utf8').replace(/<script[\s\S]*?<\/script>/g, '');
+  for (const [src] of html.matchAll(/(?<=["'\s(,])\/(?:img|textures)\/[^\s"'(),?#&]+\.(?:webp|jpe?g|png|svg|avif)/g)) {
+    if (!gone.has(src) && !existsSync(join('dist', src))) gone.set(src, file.slice(5));
+  }
   for (const [, attrs, body] of html.matchAll(/<figure\b([^>]*)>([\s\S]*?)<\/figure>/g)) {
     total++;
     const cap = /<figcaption[^>]*>([\s\S]*?)<\/figcaption>/.exec(body)?.[1] ?? '';
@@ -17,6 +22,11 @@ for (const file of walk('dist')) {
     const miss = [!/<b data-k="(photograph|composite|model|diagram|measured)"/.test(cap) && 'kind', !/class="cap-credit"[^>]*>\s*[^<\s]|Credit[:,]|Images?:|public domain|CC BY|CC0/i.test(cap) && 'credit'].filter(Boolean);
     if (miss.length) bad.push({ file: file.slice(5), cls: /class="([^"]*)"/.exec(attrs)?.[1] ?? '', miss: miss.join('+'), cap: cap.replace(/<[^>]+>/g, '').trim().slice(0, 90) });
   }
+}
+if (gone.size) {
+  console.error(`${gone.size} picture addresses have no file:`);
+  for (const [src, page] of gone) console.error(`  ${src} on ${page}`);
+  process.exit(1);
 }
 if (bad.length) {
   const by = new Map();
