@@ -109,6 +109,12 @@ const crossed = rings.filter((g) => g.crosses).map((g) => g.name);
 const uncrossed = rings.filter((g) => !g.crosses).map((g) => g.name);
 const and = (l: string[]) => l.map((n) => (n === 'Earth' ? 'the Earth' : n)).join(', ').replace(/, ([^,]*)$/, ' and $1');
 const pDraw = pR * k;
+// the name of what it goes round stands under it, moved left when the path bends in close there, or below a path too thin to hold it
+const focName = round ? 'Sun' : nameOf(b.parent).replace(/^the /, 'The ');
+const half = focName.length * 8.1, focTop = fy + (round ? 6 : Math.max(3, pDraw)) + 8, pathAt = (x: number) => ery * Math.sqrt(Math.max(0, 1 - ((x - ecx) / erx) ** 2));
+const inX = focTop + 27 - fy < ery - 6 ? Math.min(fx, ecx + erx * Math.sqrt(1 - ((focTop + 27 - fy) / ery) ** 2) - half - 8) : -Infinity;
+const outX = Math.min(fx, W - half - 4);
+const foc = fx - inX < 30 ? { x: inX, y: focTop } : { x: outX, y: fy + pathAt(outX - half) + 8 };
 // size drawing for moons: the moon beside our Moon, and the edge of its planet, all to one scale
 const isMoon = b.kind === 'moon' && !!b.meanRadiusKm;
 const rMe = b.meanRadiusKm ?? 0;
@@ -118,8 +124,10 @@ const SH = 230, scy = 100;
 const parR = (parent?.meanRadiusKm ?? 0) * sk;
 const parEdge = parR > 96 ? 150 : 30 + 2 * parR;
 const parCx = parEdge - parR;
-const meR = Math.max(1.2, rMe * sk), meCx = parEdge + 50 + meR;
-const moonR = cmp ? cmp * sk : 0, moonCx = meCx + meR + 50 + moonR;
+// two discs stand far enough apart for their names, which are drawn largest on the narrowest phone
+const namesNeed = (m: string, n: string) => (m.length + n.length) * 8.1 + 14;
+const meR = Math.max(1.2, rMe * sk), meCx = Math.max(parEdge + 50 + meR, parR > 96 ? 0 : parCx + namesNeed(nameOf(b.parent).replace(/^the /, 'The '), b.name));
+const moonR = cmp ? cmp * sk : 0, moonCx = Math.max(meCx + meR + 50 + moonR, meCx + namesNeed(b.name, 'Our Moon'));
 // the record leads with the whole world; a close view moves into the first chapter
 const go = goFor(b);
 const dataLine = [dataNote(b.id), checkNote(b.id)].filter(Boolean).join(' ');
@@ -184,8 +192,7 @@ const moonR2 = MOON_KM * sk2;
           <ellipse cx={ecx} cy={fy} rx={erx} ry={ery} class="path" />
           {ringLabels.map((g) => <text x={g.x} y={fy + ery + 8} dy="1em" class="ring-t">{g.name}</text>)}
           {round && <circle cx={fx} cy={fy} r="6" class="centre sun" />}
-          {round && <text x={fx} y={fy + 30} class="foc-t" text-anchor="middle">Sun</text>}
-          {!round && <text x={fx} y={fy + Math.max(3, pDraw) + 8} dy="1em" class="foc-t" text-anchor="middle">{nameOf(b.parent).replace(/^the /, 'The ')}</text>}
+          <text x={foc.x} y={foc.y} dy="1em" class="foc-t" text-anchor="middle">{focName}</text>
           <circle cx={ecx + erx} cy={fy} r="5" class="me" />
         </svg>
         <figcaption><b data-k="diagram">A diagram.</b> The path of {midName} round {round ? 'the Sun' : nameOf(b.parent)}, seen from above and drawn to scale. The white dot is {midName} itself, moving round once every 24 seconds; it starts at the nearest point, and if you have asked your device for less motion it stays there.{round && rings.length > 0 && (crossed.length > 0 ? <> It crosses the {crossed.length === 1 ? 'path' : 'paths'} of {and(crossed)}, drawn as dashed rings{uncrossed.length > 0 && <>; the plain {uncrossed.length === 1 ? 'ring is' : 'rings are'} {and(uncrossed)}</>}.</> : <> The faint rings are the paths of {and(rings.map((g) => g.name))}.</>)} Orbit from {b.sources[0]?.label}.<span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
@@ -291,7 +298,7 @@ const moonR2 = MOON_KM * sk2;
   const svg = fig?.querySelector<SVGSVGElement>('svg');
   // the drawing is 600 units wide and shrinks with the column; tell the words how much, so they stay 13 px on screen at any width
   if (fig && svg && 'ResizeObserver' in window) {
-    const tell = () => { /* a drawing held down by its height shrinks by that instead */ const r = svg.getBoundingClientRect(), w = Math.min(r.width, r.height); if (w > 0) { fig.style.setProperty('--u', String(w / 600)); tidy(); } };
+    const tell = () => { /* a drawing held down by its height shrinks by that instead */ const r = svg.getBoundingClientRect(), v = svg.viewBox.baseVal, u = Math.min(r.width / v.width, r.height / v.height); if (u > 0) { fig.style.setProperty('--u', String(u)); tidy(); } };
     // once the words are their true size, a ring name that would touch another word or run off the drawing is left out (the caption still names every ring)
     const tidy = () => {
       const keep: DOMRect[] = [];
@@ -357,10 +364,14 @@ const moonR2 = MOON_KM * sk2;
     .world-record .wo-size, .world-record .wo-orbit { margin: .4rem 0 2.2rem; }
     .world-record .last { order: 200; }
     .draw-pair { grid-template-columns: minmax(0, 1fr); }
-    /* a second photograph waits for the first paragraph, so two never stand one on the other */
-    .world-record .prose:has(> .op-globe) { display: flex; flex-direction: column; }
+    /* a second photograph waits for the first paragraph, and a third for the second, so they never stand one on another */
+    .world-record .prose:has(> .closeup) { display: flex; flex-direction: column; }
     .world-record .prose > .op-globe { order: 1; margin-bottom: 1.4rem; }
-    .world-record .prose > .op-globe ~ p:not(.op-globe + p) { order: 2; }
+    .world-record .prose > .op-globe ~ p:nth-of-type(n+2) { order: 2; }
+    .world-record .with-side .prose > .closeup:not(.op-globe) { order: 1; margin-bottom: 1.4rem; }
+    .world-record .with-side .prose > .closeup:not(.op-globe) ~ p:nth-of-type(n+2) { order: 2; }
+    .world-record .with-side .prose:has(> .closeup:not(.op-globe)) > .op-globe { order: 3; }
+    .world-record .with-side .prose > .closeup:not(.op-globe) ~ p:nth-of-type(n+3) { order: 4; }
   }
   .wo-data { font: 300 .9375rem/1.5 var(--r-serif); color: var(--ink-faint); margin: .75rem 0 0; }
   .wo-orbit { margin: 0; }

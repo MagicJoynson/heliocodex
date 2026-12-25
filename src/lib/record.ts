@@ -29,12 +29,19 @@ function provTable(list: Cell[]): string {
 
 /** A note too long for half a phone screen: it would run down the page three words to a line. */
 const isLong = (note = '') => note.replace(/<[^>]+>/g, '').length > 84;
+/** The cells that take a whole row on a phone: every long one, and a short one left with nobody beside it. */
+function wholeRows(list: Cell[]): boolean[] {
+  const whole = list.map((c) => isLong(c.note));
+  for (let i = 0; i < list.length; i++) if (!whole[i]) { if (i + 1 < list.length && !whole[i + 1]) i++; else whole[i] = true; }
+  return whole;
+}
 
 /** `together`: the sources stand in one list under the sheet, not under each figure. */
 export function sheet(cells: Cell[], together = false): string {
   const have = new Map(cells.map((c) => [c.key, c]));
   const list = ORDER.filter((k) => have.has(k)).map((k) => have.get(k)!);
-  return `<dl class="rec-sheet">${list.map((c) => `<div class="rc${isLong(c.note) ? ' long' : ''}" data-k="${c.key}"><dt>${c.label || LABEL[c.key]}</dt><dd><b>${c.value}</b>${c.unit ? ` <span>${c.unit}</span>` : ''}${c.note ? `<p>${c.note}</p>` : ''}${c.prov && !together ? provBlock(c.prov) : ''}</dd></div>`).join('')}</dl>${together ? provTable(list) : ''}`;
+  const whole = wholeRows(list);
+  return `<dl class="rec-sheet">${list.map((c, i) => `<div class="rc${whole[i] ? ' long' : ''}" data-k="${c.key}"><dt>${c.label || LABEL[c.key]}</dt><dd><b>${c.value}</b>${c.unit ? ` <span>${c.unit}</span>` : ''}${c.note ? `<p>${c.note}</p>` : ''}${c.prov && !together ? provBlock(c.prov) : ''}</dd></div>`).join('')}</dl>${together ? provTable(list) : ''}`;
 }
 
 /** The top of a record: where it sits, its name and kind on one line, and one sentence. */
