@@ -984,6 +984,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     pendingView = null;
     const v = p.v;
     if (view?.lift) { setDim(view.at, 1); earth?.lift(1); }
+      clockWas ??= Math.abs(system.timeMs - Date.now()) < 60_000 ? 'live' : system.timeMs;
       if (v.time) system.setTime(v.time);
       else if (v.orbitHours) {
         // the moment in one turn of the moon, from now, when the subject is lit from well to one side
@@ -1008,11 +1009,15 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   const holdView = () => { const s = standAt(view!, where); flight.standAt(s.eye, s.look, s.up); if (view!.lift && !mapFades.some((f) => f.id === view!.at)) { setDim(view!.at, view!.lift); if (view!.at === 'earth') earth?.lift(view!.lift); } // an upright pair needs height, not width
     setLens(view!.stand.kind === 'pair' && camera.aspect < 1 ? view!.lens * 1.3 : lensFov(view!.lens)); };
   /** the picture is let go of: the ordinary lens again */
+  /** the date the reader had before a view set its own */
+  let clockWas: number | 'live' | null = null;
   const leaveView = () => {
     if (!view) return;
     if (view.lift) { setDim(view.at, 1); earth?.lift(1); }
     compose(null); earth?.lamps(1);
     view = null;
+    // a view has its own date: give back the one the reader had
+    if (clockWas !== null) { system.setTime(clockWas === 'live' ? null : new Date(clockWas).toISOString()); clockWas = null; }
     setLens(THREE.MathUtils.clamp(55 / Math.min(1, camera.aspect * 1.3), 55, 78));
     forceCtx = true;
     o.onViewLeft?.();
@@ -1662,7 +1667,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       return () => { layers.delete(layer); layer.detach?.(); holder.removeFromParent(); };
     },
     onContext(cb) { contextCbs.add(cb); if (lastCtx) cb(lastCtx); return () => contextCbs.delete(cb); },
-    setTime(iso) { system.setTime(iso); },
+    setTime(iso) { clockWas = null; system.setTime(iso); },
     setRate(r) { system.setRate(r); },
     get timeMs() { return system.timeMs; },
     get rate() { return system.rate; },
