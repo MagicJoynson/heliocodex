@@ -346,6 +346,8 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
    */
   function keepInSight(k: Mark): void {
     if (card.hidden || !mom || card.getBoundingClientRect().width <= box.getBoundingClientRect().width * 0.55) return;
+    // the card has only just opened: take its room into account before drawing anything
+    measure();
     const top = document.querySelector<HTMLElement>('.sky-head')!.getBoundingClientRect().bottom - box.getBoundingClientRect().top + 16;
     const foot = card.getBoundingClientRect().top - box.getBoundingClientRect().top - 16;
     const clear = (m?: Mark) => !!m && m.x > 24 && m.x < w - 24 && m.y > top && m.y < foot;
