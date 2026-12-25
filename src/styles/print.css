@@ -50,6 +50,10 @@
   /* links on to other lessons and packs mean nothing on paper, and left a last page of a few words */
   .onward, .packs-in, nav[aria-label='Other lessons'], nav[aria-label='Lesson packs this lesson is part of'] { display: none !important; }
   .l-begin, .story .hang .note { display: none !important; }
+  /* nothing to press or open on paper: the answer buttons, their hints, the plus and minus marks, and the links to other levels */
+  .guess-hint, .g-check, .endq .show, .endq-words p:not(.endq-k), .deeper, .about-lesson, .lesson-end, .le-do, .le-kept { display: none !important; }
+  summary::after, summary::before { content: none !important; }
+  summary { list-style: none; }
   img { max-width: 100% !important; max-height: 120mm !important; width: auto !important; height: auto !important; object-fit: contain; break-inside: avoid; filter: none !important; }
   /* drawings are made for a dark page: turned over so their pale lines print dark, hues kept */
   svg { filter: invert(1) hue-rotate(180deg); }
