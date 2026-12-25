@@ -125,8 +125,27 @@ export function createJourney(canvas: HTMLCanvasElement, haze: HTMLElement, worl
 
   const pos = new THREE.Vector3(), dir = new THREE.Vector3(), fwd = new THREE.Vector3(), look = new THREE.Vector3(), q = new THREE.Quaternion();
   const endAlt = o.handoverAlt;
-  // the worlds whose opening words sit on the left: the planet starts a little right of centre so the name is not printed across it
-  const SHIFTED: Record<string, [number, number]> = { mars: [0.22, 0.72], earth: [0.2, 0.74], jupiter: [0.2, 0.7], mercury: [0.25, 0.7] };
+  // on a wide window the planet starts whole, in the free space beside the opening words, so nothing is printed across it. The words are measured now and then, as a font arriving late moves them.
+  const rings = !!o.look.rings;
+  const RINGS = 2.35; // Saturn's rings reach well beyond the globe
+  const beside = { W: 0, H: 0, at: 0, x: 0, zoom: 1 };
+  const discRadius = (H: number) => ((H / 2) * Math.tan(Math.asin(1 / (1 + o.startAltRadii)))) / Math.tan(THREE.MathUtils.degToRad(camA.fov / 2));
+  function placeBeside(W: number, H: number, now: number) {
+    if (beside.W === W && beside.H === H && now - beside.at < 700) return beside;
+    beside.W = W; beside.H = H; beside.at = now;
+    const copy = document.querySelector<HTMLElement>('.beat[data-p="0"] .copy'), name = copy?.querySelector('h1');
+    if (!copy || !name) return beside;
+    const box = copy.getBoundingClientRect(), r = document.createRange();
+    r.selectNodeContents(name);
+    const letters = r.getBoundingClientRect(), left = Math.min(box.left, letters.left), right = Math.max(box.right, letters.right);
+    const onRight = left > W - right, room = onRight ? left : W - right;
+    // a clear gap beside the words, and a small one at the edge of the window
+    const gap = Math.max(28, W * 0.04), edge = Math.max(14, W * 0.015), free = room - gap - edge;
+    const across = Math.max(80, Math.min(free, H * (rings ? 1.15 : 0.74)));
+    beside.x = (onRight ? edge + free / 2 : W - edge - free / 2) - W / 2;
+    beside.zoom = Math.min(1, across / 2 / (discRadius(H) * (rings ? RINGS : 1)));
+    return beside;
+  }
   let clock = performance.now(), tSim = 0, shifted = 0, shiftedY = 0, zoomed = 1;
   function frame(now: number) {
     const dt = Math.min((now - clock) / 1000, 0.1);
@@ -215,21 +234,22 @@ export function createJourney(canvas: HTMLCanvasElement, haze: HTMLElement, worl
       renderer.toneMapping = THREE.NoToneMapping;
       renderer.toneMappingExposure = 1;
       renderer.shadowMap.enabled = false;
-      // on a wide screen the planet starts smaller and right of centre, clear of the title on the left, and eases back to the middle as the fall begins
+      // on a wide screen the planet starts clear of the words, and eases back to the middle as the fall begins
       {
-        const W = innerWidth, H = innerHeight, fr = SHIFTED[document.body.dataset.world ?? ''];
-        const k = fr && !small && W >= 981 && W > H * 1.2 ? 1 - ease(clamp01(p / 0.12)) : 0;
-        let sh = fr ? W * fr[0] * k : 0, zm = fr ? 1 - (1 - fr[1]) * k : 1, sy = 0;
-        // on a phone the planet starts as a whole disc in the space above the words, not behind them, and eases to full size as the fall begins
-        if (small && H > W * 1.1) {
-          const kp = 1 - ease(clamp01(p / 0.12));
+        const W = innerWidth, H = innerHeight, upright = W / H <= 10 / 11; // the same line as in World.astro
+        const k = W >= 761 && !upright ? 1 - ease(clamp01(p / 0.12)) : 0;
+        let sh = 0, zm = 1, sy = 0;
+        if (k > 0) { const b = placeBeside(W, H, now); sh = b.x * k; zm = 1 - (1 - b.zoom) * k; }
+        // on a phone or an upright tablet the planet starts as a whole disc in the space above the words, not behind them, and eases to full size as the fall begins
+        const kp = upright ? 1 - ease(clamp01(p / 0.12)) : 0;
+        planet.setOpening?.(W >= 761 ? Math.max(k, kp) : 0); // a phone keeps the shade over the scene instead
+        if (upright) {
           if (kp > 0) {
-            const kick = document.querySelector<HTMLElement>('.beat[data-p="0"] .kicker');
-            const top = 62, bottom = (kick ? kick.getBoundingClientRect().top + scrollY : H * 0.4) - 14;
-            const D = Math.max(80, Math.min(bottom - top, W * 0.78)), cy = top + Math.max(0, bottom - top - D) / 2 + D / 2;
-            const r1 = (H / 2) * Math.tan(Math.asin(1 / (1 + o.startAltRadii))) / Math.tan(THREE.MathUtils.degToRad(camA.fov / 2));
-            const ext = document.body.dataset.world === 'saturn' ? 2.35 : 1; // Saturn's rings reach well beyond the globe
-            const z0 = Math.min(1, (D / 2) / (r1 * ext));
+            const first = document.querySelector<HTMLElement>('.beat[data-p="0"] .copy');
+            const top = 66, bottom = (first ? first.getBoundingClientRect().top + scrollY : H * 0.4) - 12;
+            // Saturn is measured across its rings, which are seen at a slant and so are only about half as tall as they are wide
+            const D = Math.max(80, rings ? Math.min((bottom - top) / 0.5, W * 0.96) : Math.min(bottom - top, W * 0.78)), cy = top + Math.max(0, bottom - top) / 2;
+            const z0 = Math.min(1, D / 2 / (discRadius(H) * (rings ? RINGS : 1)));
             zm = 1 - (1 - z0) * kp; sy = (H / 2 - cy) * kp;
           }
         }

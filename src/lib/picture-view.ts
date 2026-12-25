@@ -10,7 +10,7 @@ function build(): HTMLDialogElement {
   d.className = 'pv';
   d.innerHTML = '<div class="pv-pic" tabindex="0" role="region" aria-label="The picture. When it is enlarged, the arrow keys move it."><img alt="" /><p class="pv-wait" role="status">Loading the picture</p></div><div class="pv-foot"><p class="pv-cap"></p><button type="button" class="pv-zoom" aria-pressed="false">Zoom in</button><button type="button" class="pv-close">Close</button></div>';
   d.querySelector('.pv-close')!.addEventListener('click', () => d.close());
-  // enlarged, the picture is drawn at its full size (at least twice the window) and the window scrolls over it
+  // enlarged, the picture is drawn at its full size (at least twice the window, less for a small file) and the window scrolls over it
   const pic = d.querySelector<HTMLElement>('.pv-pic')!, zoom = d.querySelector<HTMLButtonElement>('.pv-zoom')!;
   const set = (on: boolean, x = .5, y = .5) => {
     d.classList.toggle('pv-big', on);

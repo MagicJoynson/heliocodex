@@ -47,6 +47,8 @@ export interface PlanetLook {
   /** limb darkening for gas giants and cloud decks, 0 = none */
   limbDark: number;
   exposure?: number;
+  /** on a wide window's first screen, where the whole globe stands on black with no shade over it: how much of the light to keep, so that the cloud bands show and the limb darkens */
+  opening?: number;
   saturation?: number;
   /** Saturn's rings, with their shadow on the planet */
   rings?: boolean;
@@ -306,6 +308,8 @@ export interface Planet {
   group: THREE.Group;
   sky: THREE.Mesh;
   setSun(dir: THREE.Vector3): void;
+  /** k = 1 on the first screen of a wide window, 0 once the fall is under way */
+  setOpening?(k: number): void;
   /** call every frame with the camera's altitude in radii */
   update(cam: THREE.Camera, altitude: number, t: number): void;
 }
@@ -449,10 +453,18 @@ export function createPlanet(look: PlanetLook, maxTex: number, wantHi: boolean):
     for (let i = later.length - 1; i >= 0; i--) if (started || pixel < later[i].texel * 0.4) later.splice(i, 1)[0].fetch();
   };
 
+  let open = 1;
   return {
     group,
     sky,
     setSun(d) { sun.copy(d).normalize(); },
+    setOpening(k) {
+      if (look.opening === undefined) return;
+      open = 1 - (1 - look.opening) * k;
+      uni.exposure.value = (look.exposure ?? 1) * open;
+      uni.limbDark.value = look.limbDark + (1 - look.limbDark) * 0.7 * k;
+      uni.air.value.fromArray(look.air).multiplyScalar(1 - 0.5 * k); // the haze at the limb, which would otherwise ring the globe in white
+    },
     update(cam, alt, t) {
       if (later.length) sharpen(cam, alt);
       for (let i = fades.length - 1; i >= 0; i--) if (fades[i](performance.now())) fades.splice(i, 1);
@@ -464,7 +476,7 @@ export function createPlanet(look: PlanetLook, maxTex: number, wantHi: boolean):
       skyUni.dip.value = Math.sqrt(2 * Math.max(alt, 0));
       const m = look.airDensity > 0 ? THREE.MathUtils.smoothstep(look.skyTop - alt, 0, look.skyTop * 0.85) : 0;
       skyUni.mixAmt.value = m;
-      shellUni.strength.value = (look.rim ?? 1) * (1 - THREE.MathUtils.smoothstep(look.airHeight * 1.2 - alt, 0, look.airHeight));
+      shellUni.strength.value = open * (look.rim ?? 1) * (1 - THREE.MathUtils.smoothstep(look.airHeight * 1.2 - alt, 0, look.airHeight));
       if (cloudMesh) cloudUni.opacity.value = 1 - THREE.MathUtils.smoothstep(0.0024 - alt, 0, 0.0012) * 0.6;
     },
   };

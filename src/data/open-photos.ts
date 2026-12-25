@@ -1,12 +1,16 @@
 /**
  * The photograph an object's page opens on. One entry per object, by the id in its address; a page without one keeps the ordinary record head.
- * Files in public/img/open: `<id>.webp` is the whole photograph, at most 2,560 px wide; `<id>-tall.webp` is the part shown on a phone.
+ * Files in public/img/open: `<id>.webp` is the whole photograph, at most 2,560 px wide (3,200 for a long panorama, which a tall window cuts at the ends); `<id>-tall.webp` is the part shown on a phone.
  * `widest` is the widest shape (width over height) the picture may be cut to with its subject still whole. On a wider window it stops growing and fades into the page; a globe on black has its own shape here and is never cut.
  * Every licence was read on the source page on the date given.
  */
 export interface OpenPhoto {
   width: number; height: number; tallWidth: number; tallHeight: number;
+  /** the part shown on a phone, where it is not `<id>-tall.webp` */
+  tall?: string;
   widest: number;
+  /** the shape the picture is cut to on an ordinary window, where that is taller than the photograph itself: a panorama may lose its empty ends */
+  shape?: number;
   /** empty black under the picture on a phone, as a share of its height, so that the name does not cover the subject */
   under?: number;
   /** where the subject sits, as object-position */
@@ -26,6 +30,8 @@ export interface OpenPhoto {
   credit: string;
   source: string;
   licenceRead: string;
+  /** what the picture shows, for the Sources page, where the id is not the name of an object */
+  name?: string;
   /** the chapter that takes the picture the page used to open on, when that is a different photograph ('*' is the first chapter, on a world's page) */
   oldPhotoIn?: string;
 }
@@ -40,11 +46,11 @@ export const OPEN_PHOTOS: Record<string, OpenPhoto> = {
     oldPhotoIn: 'What you are looking at',
   },
   'andromeda-galaxy': {
-    width: 2560, height: 1656, tallWidth: 1170, tallHeight: 1455, widest: 2.5, under: .14, at: '50% 50%', middle: [.51, .5],
-    alt: 'The whole Andromeda Galaxy as a long tilted oval with a glowing centre, among countless stars, with two small bright galaxies close to it.',
+    width: 3200, height: 1163, tallWidth: 1170, tallHeight: 1462, widest: 2.75, shape: 2.1, under: .14, at: '46% 50%', middle: [.505, .45],
+    alt: 'The Andromeda Galaxy as a long tilted oval, golden in the middle and blue-violet at the ends, wound with lanes of dark dust, with a small bright galaxy above it and stars all round.',
     kind: 'photograph', kindSays: 'A photograph.',
-    caption: 'The galaxy as the Digitized Sky Survey saw it from the ground. The two bright ovals beside it are smaller galaxies, M32 just below the centre and M110 to the upper right. The separate stars are in our own galaxy.',
-    credit: 'ESA/Hubble & Digitized Sky Survey 2. Acknowledgment: Davide De Martin (ESA/Hubble), CC BY 4.0', source: 'https://esahubble.org/images/heic1112f/', licenceRead: '2026-12-25',
+    caption: 'The galaxy from the Kitt Peak Visitor Center in Arizona. The small bright oval above it, left of the middle, is another galaxy, M32. The separate stars are in our own galaxy.',
+    credit: 'KPNO/NOIRLab/NSF/AURA/Adam Block, CC BY 4.0', source: 'https://noirlab.edu/public/images/noao-m31fsqblock/', licenceRead: '2026-12-25',
   },
   europa: {
     width: 2300, height: 1700, tallWidth: 1170, tallHeight: 865, widest: 1.62, under: .3, at: '50% 20%', middle: [.5, .38],
@@ -185,5 +191,40 @@ export const OPEN_PHOTOS: Record<string, OpenPhoto> = {
     caption: 'Charon just before the closest approach of NASA’s New Horizons spacecraft on 14 July 2015. Blue, red and infrared pictures were combined, and the colours are enhanced to bring out differences in the ground.',
     credit: 'NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute', source: 'https://science.nasa.gov/photojournal/charon-in-enhanced-color/', licenceRead: '2026-12-25',
     changed: 'cut down in size, with black added at the sides',
+  },
+};
+
+/** The photographs that whole sections open on, by the id of the file. Each opens on a picture that no other page opens on, but Galaxies and nebulae, which opens on its first galaxy, cut square on a phone so that the list is near. */
+export const SECTION_PHOTOS: Record<string, OpenPhoto> = {
+  'andromeda-galaxy': { ...OPEN_PHOTOS['andromeda-galaxy'], tall: '/img/open/andromeda-galaxy-square.webp', tallWidth: 1170, tallHeight: 1170, under: .2 },
+  'milky-way': {
+    name: 'The Milky Way, the whole sky', width: 2560, height: 1109, tallWidth: 1170, tallHeight: 1040, widest: 3, shape: 2, under: .1, at: '50% 50%', shade: .4, middle: [.5, .5],
+    alt: 'The whole night sky in one picture: the Milky Way as a bright band crossed by dark dust, thickest in the middle, with two small hazy patches below it.',
+    kind: 'composite', kindSays: 'A photograph, joined from many.',
+    caption: 'The sky all the way round the Earth, laid out flat. The band is our own galaxy, seen from inside. On the whole picture, two hazy patches below it are its small neighbours, the Magellanic Clouds.',
+    credit: 'ESO/S. Brunier, CC BY 4.0', source: 'https://www.eso.org/public/images/eso0932a/', licenceRead: '2026-12-25',
+    changed: 'cropped at the top and bottom and cut down in size',
+  },
+  'venus-transit': {
+    name: 'Venus passing the Sun, 2012', width: 2340, height: 1400, tallWidth: 1170, tallHeight: 999, widest: 2.7, under: .16, at: '50% 0%', middle: [.3, .3],
+    alt: 'The edge of the Sun in gold, with bright loops of hot gas rising from it, and Venus as a small black disc just outside the edge.',
+    kind: 'photograph', kindSays: 'A photograph in ultraviolet light, coloured gold.',
+    caption: 'Venus, the black disc, about to cross the Sun on 5 June 2012, seen by NASA’s Solar Dynamics Observatory. In 1761 and 1769 astronomers timed the same event to measure how far away the Sun is.',
+    credit: 'NASA/SDO, AIA', source: 'https://images.nasa.gov/details/GSFC_20171208_Archive_e001745', licenceRead: '2026-12-25',
+    changed: 'brightened evenly',
+  },
+  'vlt-lasers': {
+    name: 'Lasers of the Very Large Telescope', width: 2560, height: 1704, tallWidth: 1170, tallHeight: 1123, widest: 2.7, under: .12, at: '50% 62%', middle: [.52, .55],
+    alt: 'Looking up from inside a dark telescope dome: four bright orange laser beams run from the telescope to a point in a starry sky, seen through the open roof.',
+    kind: 'photograph', kindSays: 'A photograph.',
+    caption: 'Four lasers leaving one of the telescopes of ESO’s Very Large Telescope in Chile, in 2016. They make points of light high in the air, and the telescope watches those to undo the blur of the atmosphere.',
+    credit: 'ESO/F. Kamphues, CC BY 4.0', source: 'https://www.eso.org/public/images/eso1613a/', licenceRead: '2026-12-25',
+  },
+  'saturn-backlit': {
+    name: 'Saturn from behind', width: 3200, height: 1244, tallWidth: 1170, tallHeight: 952, widest: 2.57, shape: 2.1, under: .36, at: '50% 50%', shade: .6, middle: [.5, .54],
+    alt: 'The dark disc of Saturn with the Sun hidden behind it, circled by golden rings and by wide, faint blue rings outside them.',
+    kind: 'composite', kindSays: 'A photograph, joined from many.',
+    caption: 'Saturn with the Sun behind it, taken by the Cassini spacecraft on 19 July 2013. It is joined from 141 pictures, in natural colour.',
+    credit: 'NASA/JPL-Caltech/SSI', source: 'https://images.nasa.gov/details/PIA17172', licenceRead: '2026-12-25',
   },
 };

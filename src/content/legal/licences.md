@@ -2,7 +2,7 @@
 title: "Licences and credits"
 description: "Who owns what on Heliocodex, the licences behind every picture, map, catalogue, font and tool we use, and how to reuse our work or tell us about a problem."
 lead: "Heliocodex stands on other people's work, most of it given freely to the public by NASA and by astronomers who put their catalogues online. This page says whose each part is, on what terms it is shared and what you may do with it."
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 <div class="short-version">
@@ -43,6 +43,8 @@ The photographs on the planet pages are from NASA missions and photographers. Ea
 **Images that have an owner besides NASA.** Where NASA has used a third party's picture, or a person has processed NASA's data and credited themselves, that person keeps their rights and their credit, and NASA's permission does not pass on theirs. If you want to reuse a photograph from this site, please go to NASA or the source in the credit, check the terms that come with the original and use their copy, not ours.
 
 **Pictures from ESA/Hubble, ESA/Webb and ESO.** Pictures from the Hubble and Webb space telescopes that ESA/Hubble or ESA/Webb have released, and pictures from ESO, are shared under the [Creative Commons Attribution 4.0 International licence](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0). Each carries its full credit, in the words its release page gives, and "CC BY 4.0" beside it.
+
+**Pictures from NOIRLab.** Pictures released by [NOIRLab](https://noirlab.edu/public/copyright/), the American national observatory for astronomy at night, such as the photograph of the Andromeda Galaxy taken at Kitt Peak and many of the star clusters, are shared under CC BY 4.0. Each carries the credit its release page gives, and "CC BY 4.0" beside it. We made them smaller and cut some of them to fit the page.
 
 **The picture of HR 8799.** The picture of the planets of HR 8799, on the page about HR 8799 b, is from the [International Gemini Observatory](https://noirlab.edu/public/images/gemini0808a/) and is shared under CC BY 4.0. We cut off a line at the bottom and made it smaller.
 

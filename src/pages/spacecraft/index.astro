@@ -3,17 +3,17 @@ import Onward from '../../components/Onward.astro';
 // The spacecraft that explored the Solar System, one page each, newest launch last. Every page is written from the
 // mission's own NASA pages.
 import Reading from '../../layouts/Reading.astro';
+import OpenPhoto from '../../components/OpenPhoto.astro';
+import { SECTION_PHOTOS } from '../../data/open-photos';
 import '../../styles/craft-list.css';
 import { CRAFT } from '../../data/spacecraft';
 const list = [...CRAFT].sort((a, b) => a.launched.localeCompare(b.launched));
 const when = (iso: string) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 <Reading title="Spacecraft" path="/spacecraft" description="The spacecraft that explored the Solar System: when each was launched, where it went, what it found and what became of it.">
-  <header class="reading-head">
-    <p class="label">Spacecraft</p>
-    <h1>The spacecraft that went to look</h1>
-    <p class="lead">Every close picture of a planet or a moon beyond the Earth was taken by a machine that someone built and sent. Here are some of them: what each was for, what it found, and where it is now.</p>
-  </header>
+  <OpenPhoto id="saturn-backlit" photo={SECTION_PHOTOS['saturn-backlit']} name="The spacecraft that went to look" kind="Saturn, seen by Cassini" kindHref="/spacecraft/cassini-huygens">
+    <p>Every close picture of a planet or a moon beyond the Earth was taken by a machine that someone built and sent. Here are some of them: what each was for, what it found, and where it is now.</p>
+  </OpenPhoto>
   <section class="row craft-row">
     <div class="hang"><h2>In order of launch</h2></div>
     <div class="prose">

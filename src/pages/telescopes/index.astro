@@ -2,17 +2,17 @@
 import Onward from '../../components/Onward.astro';// The spacecraft that explored the Solar System, one page each, newest launch last. Every page is written from the
 // operator's own pages.
 import Reading from '../../layouts/Reading.astro';
+import OpenPhoto from '../../components/OpenPhoto.astro';
+import { SECTION_PHOTOS } from '../../data/open-photos';
 import '../../styles/craft-list.css';
 import { SCOPES } from '../../data/telescopes';
 const list = [...SCOPES].sort((a, b) => a.launched.localeCompare(b.launched));
 const when = (iso: string) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 <Reading title="Telescopes" path="/telescopes" description="The great telescopes: Hubble, Webb, Chandra, Gaia and the Vera C. Rubin Observatory. What each sees, what it found and where it is now.">
-  <header class="reading-head">
-    <p class="label">Telescopes</p>
-    <h1>The telescopes that went to look</h1>
-    <p class="lead">Most of what we know about the Universe beyond the Solar System came through a few great telescopes. Here are some: what each sees, what it found, and where it is now.</p>
-  </header>
+  <OpenPhoto id="vlt-lasers" photo={SECTION_PHOTOS['vlt-lasers']} name="The telescopes that went to look" kind="The Very Large Telescope at work" kindHref="/learn/telescopes">
+    <p>Most of what we know about the Universe beyond the Solar System came through a few great telescopes. Here are some: what each sees, what it found, and where it is now.</p>
+  </OpenPhoto>
   <section class="row craft-row">
     <div class="hang"><h2>In order of first light</h2></div>
     <div class="prose">
