@@ -67,7 +67,7 @@ const desc = c.lead.slice(0, 158);
   /* the photograph fills its column and is shown whole, so nothing of the craft is trimmed; never wider than its own pixels */
   .craft-record .rec-pic img { width: 100%; max-width: calc(var(--w) * 1px); height: auto; aspect-ratio: auto; max-height: none; }
   /* the same button as the other pages that open a picture full screen */
-  .craft-open { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; margin-top: .8rem; padding: 0 1.1rem; font: 400 1.0625rem/1.2 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink); text-decoration: none; border: 1px solid rgba(235, 230, 219, .55); border-radius: 999px; }
+  .craft-open { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; margin-top: .8rem; padding: 0 1.1rem; font: 400 1.0625rem/1.2 var(--serif); color: var(--ink); text-decoration: none; border: 1px solid rgba(235, 230, 219, .55); border-radius: 999px; }
   .craft-open:hover { border-color: var(--accent); color: var(--accent); }
   @media print { .craft-open { display: none; } }
   .craft-record .prose figure.photo { margin: 1.4rem 0 0; }

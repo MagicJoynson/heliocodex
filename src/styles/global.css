@@ -154,14 +154,14 @@ a[data-outline]::after { content: ''; display: inline-block; width: 6px; height:
 /* The line under a lesson or record title: who is behind the words, and a date where one is known (src/lib/byline.ts). */
 .byline { margin: .8rem 0 0; font: 400 .9375rem/1.5 var(--serif); color: var(--ink-faint, #a59f92); }
 .byline a { white-space: nowrap; color: inherit; text-decoration: underline; text-underline-offset: .15em; }
-.byline a:hover { color: var(--accent, #ffb347); }
+.byline a:hover { color: var(--accent); }
 /* the date has its own line at every width: run on after the names, a wrap could leave its dot starting a line */
 .byline .by-date { display: block; }
 .byline-date { margin: 0 0 1rem; }
 @media print { .byline a { text-decoration: none; } }
 
 /* a heading names its subject; the page's own line sits just beneath it */
-.h-sub { display: block; margin: 0 0 .8rem; font-size: 1.3em; line-height: 1.35; color: var(--ink, #ebe6db); }
+.h-sub { display: block; margin: 0 0 .8rem; font-size: 1.3em; line-height: 1.35; color: var(--ink); }
 
 /* Forced colours (Windows contrast themes) repaint the page but not pictures or drawings. The wordmark and the
    drawings are lettered for a dark ground, so they keep one and stay readable under a light theme. */
