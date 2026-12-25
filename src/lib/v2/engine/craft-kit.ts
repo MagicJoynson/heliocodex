@@ -8,10 +8,13 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 /** what is drawn on the face of a dish: where the struts that shade it stand (degrees), from and to what radius, and the small mirror's radius */
 export interface Face { struts: number[]; from: number; to: number; mirror: number }
 
-export type Stuff = 'white' | 'blanket' | 'gold' | 'silver' | 'metal' | 'dark' | 'louvre' | 'glass' | 'record';
+export type Stuff = 'white' | 'blanket' | 'gold' | 'silver' | 'metal' | 'dark' | 'louvre' | 'glass' | 'record' | 'backing' | 'rim';
 
 /** the colour, the sharpness and strength of the shine, and how crinkled the surface is */
 const LOOK: Record<Stuff, { c: [number, number, number]; shine: number; gloss: number; crinkle?: number }> = {
+  // the back of a dish, which the Sun never reaches, and the edge of it, which catches the light from behind
+  backing: { c: [0.17, 0.17, 0.175], shine: 0.04, gloss: 12 },
+  rim: { c: [0.82, 0.79, 0.72], shine: 0, gloss: 12 },
   white: { c: [0.66, 0.66, 0.63], shine: 0.08, gloss: 12 },
   blanket: { c: [0.03, 0.03, 0.036], shine: 0.22, gloss: 14, crinkle: 0.7 },
   gold: { c: [0.55, 0.35, 0.08], shine: 0.8, gloss: 22, crinkle: 0.75 },
@@ -72,7 +75,7 @@ export function createKit() {
     const gleam = (way: any, much: number) => pow(max(float(0), dot(n, normalize(way.add(eye)))), float(L.gloss)).mul(much);
     const glint = gleam(sun, L.shine).mul(smoothstep(0, 0.1, lit)).add(gleam(soft, L.shine * 0.8));
     const tint: any = mix(vec3(1, 1, 1), base.mul(1.8), float(kind === 'gold' || kind === 'record' ? 1 : 0));
-    m.colorNode = base.mul(lit.mul(face ? 0.95 : 1.05).add(fill)).mul(shade).add(tint.mul(glint)) as any;
+    m.colorNode = kind === 'rim' ? base as any : base.mul(lit.mul(face ? 0.95 : 1.05).add(fill)).mul(shade).add(tint.mul(glint)) as any;
     return m;
   }
   function stuff(kind: Stuff): THREE.MeshBasicNodeMaterial {
@@ -116,7 +119,7 @@ export function createKit() {
   }
 
   /** a dish opening towards +z, its rim at `depth` above its middle */
-  function dish(radius: number, depth: number, face: Face, front: Stuff = 'white', back: Stuff = 'white'): THREE.Group {
+  function dish(radius: number, depth: number, face: Face, front: Stuff = 'white', back: Stuff = 'backing'): THREE.Group {
     const g = new THREE.Group();
     const shape = (lift: number) => Array.from({ length: 25 }, (_, i) => { const r = (radius * i) / 24; return new THREE.Vector2(r, depth * (r / radius) ** 2 + lift); });
     for (const [lift, kind] of [[0, back], [0.012, front]] as const) {
@@ -125,7 +128,7 @@ export function createKit() {
       if (lift) { m.material = build(kind, { radius, depth, ...face }); m.userData.keep = true; }
       g.add(m);
     }
-    const lip = mesh(new THREE.TorusGeometry(radius, radius * 0.008, 8, 96), 'white');
+    const lip = mesh(new THREE.TorusGeometry(radius, radius * 0.006, 8, 128), 'rim');
     lip.position.z = depth + 0.006;
     g.add(lip);
     return g;
