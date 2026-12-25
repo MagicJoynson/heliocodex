@@ -4270,5 +4270,47 @@
   "alt": "Arrokoth as two grey, lumpy lobes joined at a narrow neck, the bigger one on the right, with a bright collar where they meet and a few pale patches.",
   "from": "/img/open/arrokoth.webp",
   "mode": "whole"
+ },
+ "/deep-sky/messier-15": {
+  "src": "/img/share/deep-sky-messier-15.jpg",
+  "alt": "A ball of white and blue stars packed tightly into a bright centre, with orange stars scattered around it.",
+  "from": "/img/open/messier-15.webp",
+  "mode": "fill"
+ },
+ "/deep-sky/messier-4": {
+  "src": "/img/share/deep-sky-messier-4.jpg",
+  "alt": "A loose crowd of white and blue stars, with bright orange ones standing out among them.",
+  "from": "/img/open/messier-4.webp",
+  "mode": "fill"
+ },
+ "/deep-sky/messier-46": {
+  "src": "/img/share/deep-sky-messier-46.jpg",
+  "alt": "A rich field of white stars, with one small round nebula like a bubble among them.",
+  "from": "/img/open/messier-46.webp",
+  "mode": "fill"
+ },
+ "/deep-sky/messier-62": {
+  "src": "/img/share/deep-sky-messier-62.jpg",
+  "alt": "A dense pale pink ball of stars at the left, thinning to scattered orange and white stars on black at the right.",
+  "from": "/img/open/messier-62.webp",
+  "mode": "fill"
+ },
+ "/deep-sky/messier-7": {
+  "src": "/img/share/deep-sky-messier-7.jpg",
+  "alt": "A knot of bright blue stars in front of thousands of faint golden ones, with dark clouds of dust below.",
+  "from": "/img/open/messier-7.webp",
+  "mode": "fill"
+ },
+ "/deep-sky/messier-80": {
+  "src": "/img/share/deep-sky-messier-80.jpg",
+  "alt": "A dense ball of thousands of white stars, brilliant at the centre, sprinkled with bright orange ones.",
+  "from": "/img/open/messier-80.webp",
+  "mode": "fill"
+ },
+ "/deep-sky/wild-duck-cluster": {
+  "src": "/img/share/deep-sky-wild-duck-cluster.jpg",
+  "alt": "Scattered white, blue and orange stars of many brightnesses across a black background.",
+  "from": "/img/open/wild-duck-cluster.webp",
+  "mode": "fill"
  }
 }
