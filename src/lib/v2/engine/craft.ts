@@ -30,7 +30,7 @@ const CRAFT: Record<string, Spec> = {
   'craft:voyager-1': { name: 'Voyager 1', about: 'The farthest thing people have made. Our own drawing from published sizes, where JPL says it is', ...voyager },
   'craft:voyager-2': { name: 'Voyager 2', about: 'The only craft to have visited Uranus and Neptune. Our own drawing from published sizes, where JPL says it is', ...voyager },
   // (Webb keeps its shield between itself and the Sun; which way round it is turned about that line changes as it works)
-  'craft:webb': { name: 'Webb', about: 'A telescope that stays in the shade of its own sunshield, to keep cold. Our own drawing from published sizes, where JPL says it is', draw: drawWebb, radius: 7, stand: [28, 27], axes: (x, y, z) => [y, scale(x, -1), z], soft: [0.25, 0.7, -0.65], from: [0.2, 0.66, -0.72], nearEarth: true },
+  'craft:webb': { name: 'Webb', about: 'A telescope that stays in the shade of its own sunshield, to keep cold. Our own drawing from published sizes, where JPL says it is', draw: drawWebb, radius: 7, stand: [28, 27], axes: (x, y, z) => [y, scale(x, -1), z], soft: [0.3, 0.8, -0.3], from: [0.2, 0.66, -0.72], nearEarth: true },
 };
 export const isCraftId = (id: string) => id.startsWith('craft:');
 const rows = table.craft as unknown as Record<string, number[][]>;

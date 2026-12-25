@@ -16,7 +16,7 @@ const LOOK: Record<Stuff, { c: [number, number, number]; shine: number; gloss: n
   backing: { c: [0.17, 0.17, 0.175], shine: 0.04, gloss: 12 },
   rim: { c: [0.82, 0.79, 0.72], shine: 0, gloss: 12 },
   // Webb's gold mirrors, the two faces of its sunshield, and solar cells
-  mirror: { c: [1.0, 0.7, 0.2], shine: 0.9, gloss: 120 },
+  mirror: { c: [1.0, 0.72, 0.19], shine: 0.9, gloss: 120 },
   // a smoother gold foil for large flat faces, and the bright edge of a film
   foil: { c: [0.55, 0.36, 0.09], shine: 0.7, gloss: 30, crinkle: 0.1 },
   edge: { c: [0.55, 0.55, 0.6], shine: 0.6, gloss: 20 },
@@ -61,11 +61,11 @@ export function createKit() {
     if (kind === 'film' || kind === 'kapton') {
       const way: any = atan((p as any).x, (p as any).y), r: any = length((p as any).xy);
       // creases run out from the middle towards the corners: broad ones, with fine sharp ones among them
-      const broad = (mx_noise_vec3 as any)(vec3(way.mul(5), r.mul(0.22), p.z.mul(3))).x;
-      const fine = float(1).sub(abs((mx_noise_vec3 as any)(vec3(way.mul(11), r.mul(0.24), p.z.mul(5))).y));
+      const broad = (mx_noise_vec3 as any)(vec3(way.mul(5), r.mul(0.07), p.z.mul(0.5))).x;
+      const fine = float(1).sub(abs((mx_noise_vec3 as any)(vec3(way.mul(12), r.mul(0.06), p.z.mul(0.6))).y));
       const sag = (mx_noise_vec3 as any)(p.mul(0.3)).z;
       shade = float(0.72).add(r.div(11).mul(0.3)).add(broad.mul(0.75)).add(sag.mul(0.4)).max(0.12);
-      streak = pow(fine.clamp(0, 1), float(14)).mul(smoothstep(-0.15, 0.45, (mx_noise_vec3 as any)(p.mul(0.45)).x));
+      streak = pow(fine.clamp(0, 1), float(18)).mul(smoothstep(-0.15, 0.45, (mx_noise_vec3 as any)(p.mul(0.45)).x));
     }
     if (face) {
       // the dish is made along y and then stood up, so across it is (x, -z) in the craft's own frame
@@ -98,11 +98,13 @@ export function createKit() {
       // a mirror shows what is round it. What it is given to show: a soft bright side of the sky, broad light and dark
       // shapes, and stars. Each segment is tipped its own way, so each shows a different piece
       const seen: any = reflect(eye.negate(), n).add((mx_noise_vec3 as any)(p.mul(0.55)).mul(0.1));
-      const sweep = smoothstep(-0.1, 1, dot(seen, soft));
-      const shapes = smoothstep(-0.05, 0.09, (mx_noise_vec3 as any)(seen.mul(2.7)).x);
+      // one broad sweep from light to dark across the whole mirror, broken differently in each segment by its tip
+      const q: any = p, across = q.x.mul(0.62).sub(q.z.add(2.3).mul(0.78)).add((mx_noise_vec3 as any)(p.mul(0.8)).x.mul(1.6));
+      const sweep = smoothstep(-2.6, 2.8, across).mul(0.75).add(smoothstep(-0.1, 1, dot(seen, soft)).mul(0.25));
+      const shapes = smoothstep(-0.04, 0.07, (mx_noise_vec3 as any)(seen.mul(3).add(p.mul(0.7))).x);
       const bands = pow(float(1).sub(abs((mx_noise_vec3 as any)(seen.mul(5)).y)).clamp(0, 1), float(10));
       const stars = smoothstep(0.66, 0.86, (mx_noise_vec3 as any)(seen.mul(46)).z);
-      const light = sweep.mul(shapes.mul(1.05).add(0.4)).add(pow(sweep, float(5)).mul(0.6)).add(bands.mul(0.18)).add(0.09);
+      const light = sweep.mul(sweep).mul(shapes.mul(0.75).add(0.4)).add(shapes.mul(0.07)).add(bands.mul(0.2).mul(sweep)).add(0.045);
       m.colorNode = base.mul(light).add(vec3(1, 0.93, 0.75).mul(stars.mul(0.9))).add(tint.mul(glint).mul(0.4)) as any;
       return m;
     }
