@@ -143,7 +143,7 @@ export const OPEN_PHOTOS: Record<string, OpenPhoto> = {
     kind: 'photograph', kindSays: 'A photograph, with the colours chosen.',
     caption: 'The Ring Nebula, from the Hubble Space Telescope with views from the ground added.',
     credit: 'NASA, ESA, and C. Robert O’Dell (Vanderbilt University), CC BY 4.0', source: 'https://esahubble.org/images/heic1310a/', licenceRead: '2026-12-25',
-    changed: 'cut down in size, with black added at the sides',
+    changed: 'cut down in size, with the faint sky round the nebula faded into black',
   },
   io: {
     width: 2560, height: 1969, tallWidth: 1170, tallHeight: 1170, widest: 1.3, under: .34, at: '50% 50%', middle: [.5, .5], shift: .13,
@@ -151,6 +151,7 @@ export const OPEN_PHOTOS: Record<string, OpenPhoto> = {
     kind: 'photograph', kindSays: 'A photograph, stitched together from many.',
     caption: 'Io, from NASA’s Galileo spacecraft on 3 July 1999, in colours close to what the eye would see. The dark spots are volcanoes.',
     credit: 'NASA/JPL/University of Arizona', source: 'https://science.nasa.gov/photojournal/global-image-of-io-true-color/', licenceRead: '2026-12-25',
+    changed: 'cut down in size, with black added round the edge',
   },
   enceladus: {
     width: 2560, height: 1969, tallWidth: 1170, tallHeight: 1366, widest: 1.3, under: .24, at: '50% 50%', middle: [.5, .55], shift: .13,
@@ -158,6 +159,7 @@ export const OPEN_PHOTOS: Record<string, OpenPhoto> = {
     kind: 'photograph', kindSays: 'A photograph, stitched together from many, with the colours changed.',
     caption: 'Enceladus from NASA’s Cassini spacecraft on 14 July 2005, made from 21 pictures. Ultraviolet and infrared light were added, which turns the long cracks blue: the ice there has coarser grains.',
     credit: 'NASA/JPL/Space Science Institute', source: 'https://science.nasa.gov/photojournal/zooming-in-on-enceladus-mosaic/', licenceRead: '2026-12-25',
+    changed: 'cut down in size, with black added round the edge',
     oldPhotoIn: '*',
   },
   triton: {
@@ -166,6 +168,7 @@ export const OPEN_PHOTOS: Record<string, OpenPhoto> = {
     kind: 'photograph', kindSays: 'A photograph, stitched together from many.',
     caption: 'Triton from NASA’s Voyager 2 in August 1989. The colours were made from pictures through orange, violet and ultraviolet filters, so they are close to, but not exactly, what the eye would see. The pale frost at the bottom is the southern ice cap.',
     credit: 'NASA/JPL/USGS', source: 'https://science.nasa.gov/photojournal/global-color-mosaic-of-triton/', licenceRead: '2026-12-25',
+    changed: 'cut down in size, with black added round the edge',
   },
   pluto: {
     width: 2560, height: 2048, tallWidth: 1170, tallHeight: 1170, widest: 1.25, under: .32, at: '50% 50%', middle: [.52, .52], shift: .13,
@@ -173,6 +176,7 @@ export const OPEN_PHOTOS: Record<string, OpenPhoto> = {
     kind: 'photograph', kindSays: 'A photograph, with the colours stretched.',
     caption: 'Pluto on 14 July 2015, from NASA’s New Horizons spacecraft, which combined blue, red and infrared pictures. The colours are enhanced so that the differences between one kind of ground and another show up. The pale heart is Sputnik Planitia.',
     credit: 'NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute', source: 'https://science.nasa.gov/photojournal/the-rich-color-variations-of-pluto/', licenceRead: '2026-12-25',
+    changed: 'cut down in size, with black added at the sides',
   },
   charon: {
     width: 2500, height: 2000, tallWidth: 1170, tallHeight: 1196, widest: 1.25, under: .32, at: '50% 50%', middle: [.48, .48], shift: .13,
@@ -180,5 +184,6 @@ export const OPEN_PHOTOS: Record<string, OpenPhoto> = {
     kind: 'photograph', kindSays: 'A photograph, with the colours stretched.',
     caption: 'Charon just before the closest approach of NASA’s New Horizons spacecraft on 14 July 2015. Blue, red and infrared pictures were combined, and the colours are enhanced to bring out differences in the ground.',
     credit: 'NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute', source: 'https://science.nasa.gov/photojournal/charon-in-enhanced-color/', licenceRead: '2026-12-25',
+    changed: 'cut down in size, with black added at the sides',
   },
 };

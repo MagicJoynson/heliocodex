@@ -262,7 +262,7 @@ const moonR2 = MOON_KM * sk2;
     )}
     <section class="row small">
       <div class="hang"><h2>Where this comes from</h2></div>
-      <div class="prose"><p>{[...(page?.sources ?? []), ...b.sources].map((s, i) => <>{i > 0 && '; '}<a href={s.url} rel="noopener">{s.label}</a></>)}.</p></div>
+      <div class="prose"><p>{/* the mark sits inside the link: on a phone the link is a box of its own, and a mark after it would drop to the next line alone */}{[...(page?.sources ?? []), ...b.sources].map((s, i, all) => <>{i > 0 && ' '}<a href={s.url} rel="noopener"><span>{s.label}{i < all.length - 1 ? ';' : '.'}</span></a></>)}</p></div>
     </section>
   </article>
 </Reading>
