@@ -2,19 +2,24 @@
 // shapes that recur (dishes, rods, lattice booms, drums). Everything is in metres. Drawn by us from published sizes
 // and photographs: no agency's model file is used, and no agency's logo is drawn.
 import * as THREE from 'three/webgpu';
-import { uniform, vec3, float, normalWorld, positionLocal, positionWorld, dot, max, min, pow, mix, mx_noise_vec3, normalize, smoothstep, sin, cos, abs, atan, fract, fwidth, length } from 'three/tsl';
+import { uniform, reflect, vec3, float, normalWorld, positionLocal, positionWorld, dot, max, min, pow, mix, mx_noise_vec3, normalize, smoothstep, sin, cos, abs, atan, fract, fwidth, length } from 'three/tsl';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 /** what is drawn on the face of a dish: where the struts that shade it stand (degrees), from and to what radius, and the small mirror's radius */
 export interface Face { struts: number[]; from: number; to: number; mirror: number }
 
-export type Stuff = 'white' | 'blanket' | 'gold' | 'silver' | 'metal' | 'dark' | 'louvre' | 'glass' | 'record' | 'backing' | 'rim';
+export type Stuff = 'white' | 'blanket' | 'gold' | 'silver' | 'metal' | 'dark' | 'louvre' | 'glass' | 'record' | 'backing' | 'rim' | 'mirror' | 'kapton' | 'film' | 'cells';
 
 /** the colour, the sharpness and strength of the shine, and how crinkled the surface is */
 const LOOK: Record<Stuff, { c: [number, number, number]; shine: number; gloss: number; crinkle?: number }> = {
   // the back of a dish, which the Sun never reaches, and the edge of it, which catches the light from behind
   backing: { c: [0.17, 0.17, 0.175], shine: 0.04, gloss: 12 },
   rim: { c: [0.82, 0.79, 0.72], shine: 0, gloss: 12 },
+  // Webb's gold mirrors, the two faces of its sunshield, and solar cells
+  mirror: { c: [1.0, 0.68, 0.16], shine: 0.5, gloss: 60 },
+  kapton: { c: [0.3, 0.17, 0.3], shine: 0.5, gloss: 14, crinkle: 0.05 },
+  film: { c: [0.3, 0.3, 0.34], shine: 0.45, gloss: 16, crinkle: 0.05 },
+  cells: { c: [0.03, 0.04, 0.1], shine: 0.5, gloss: 50 },
   white: { c: [0.66, 0.66, 0.63], shine: 0.08, gloss: 12 },
   blanket: { c: [0.03, 0.03, 0.036], shine: 0.22, gloss: 14, crinkle: 0.7 },
   gold: { c: [0.55, 0.35, 0.08], shine: 0.8, gloss: 22, crinkle: 0.75 },
@@ -48,6 +53,13 @@ export function createKit() {
     if (kind === 'louvre') base = base.mul(mix(float(0.16), float(1), smoothstep(-0.25, 0.25, sin(p.z.mul(95)))));
     if (kind === 'record') base = base.mul(float(0.85).add(sin(length(p.xz).mul(900)).mul(0.15)));
     let shade: any = float(1);
+    // a stretched film is never quite flat: it creases towards its corners and is paler towards its edges
+    if (kind === 'film' || kind === 'kapton') {
+      const way: any = atan((p as any).x, (p as any).y), r: any = length((p as any).xy);
+      const crease = (mx_noise_vec3 as any)(vec3(way.mul(7), r.mul(0.35), p.z.mul(4))).x;
+      const sag = (mx_noise_vec3 as any)(p.mul(0.28)).y;
+      shade = float(0.72).add(r.div(11).mul(0.5)).add(crease.mul(0.3)).add(sag.mul(0.28));
+    }
     if (face) {
       // the dish is made along y and then stood up, so across it is (x, -z) in the craft's own frame
       const x: any = p.x, y: any = p.z.negate(), r: any = length(p.xz);
@@ -74,8 +86,11 @@ export function createKit() {
     const fill = max(float(0), dot(n, eye)).mul(0.1).add(0.05).add(back.mul(0.42));
     const gleam = (way: any, much: number) => pow(max(float(0), dot(n, normalize(way.add(eye)))), float(L.gloss)).mul(much);
     const glint = gleam(sun, L.shine).mul(smoothstep(0, 0.1, lit)).add(gleam(soft, L.shine * 0.8));
-    const tint: any = mix(vec3(1, 1, 1), base.mul(1.8), float(kind === 'gold' || kind === 'record' ? 1 : 0));
-    m.colorNode = kind === 'rim' ? base as any : base.mul(lit.mul(face ? 0.95 : 1.05).add(fill)).mul(shade).add(tint.mul(glint)) as any;
+    const tint: any = mix(vec3(1, 1, 1), base.mul(1.8), float(kind === 'gold' || kind === 'record' || kind === 'mirror' ? 1 : 0));
+    // a mirror shows what is round it: here a soft glow from one side of the sky, running across each segment
+    const seen: any = reflect(eye.negate(), n);
+    const shown: any = smoothstep(-0.35, 1, dot(seen, soft)).mul(0.9).add((mx_noise_vec3 as any)(seen.mul(3.5).add(p.mul(0.16))).x.mul(0.42)).add(0.14);
+    m.colorNode = kind === 'mirror' ? base.mul(shown).add(tint.mul(glint)) as any : kind === 'rim' ? base as any : base.mul(lit.mul(face ? 0.95 : 1.05).add(fill)).mul(shade).add(tint.mul(glint)) as any;
     return m;
   }
   function stuff(kind: Stuff): THREE.MeshBasicNodeMaterial {

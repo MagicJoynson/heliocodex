@@ -35,6 +35,7 @@ export const DRAWN: Record<string, Drawn> = {
   // spacecraft, drawn by us (engine/craft.ts)
   'craft:voyager-1': { kind: 'reconstructed', tag: 'Our drawing', short: 'our drawing, JPL position', line: 'Our own drawing from published sizes and NASA photographs, not a model of the real craft. Its place is from JPL’s Horizons service' },
   'craft:voyager-2': { kind: 'reconstructed', tag: 'Our drawing', short: 'our drawing, JPL position', line: 'Our own drawing from published sizes and NASA photographs, not a model of the real craft. Its place is from JPL’s Horizons service' },
+  'craft:webb': { kind: 'reconstructed', tag: 'Our drawing', short: 'our drawing, JPL position', line: 'Our own drawing from published sizes and NASA photographs, not a model of the real craft. Its place is from JPL’s Horizons service' },
   // small bodies drawn on their true shapes (scripts/shape-models.py)
   bennu: { kind: 'measured', short: 'OSIRIS-REx shape and pictures', line: 'The mosaic of pictures from NASA’s OSIRIS-REx spacecraft (University of Arizona; Bennett et al. 2020), made brighter, on the shape those pictures measured. Hollows under boulders are filled' },
   eros: { kind: 'illustrative', short: 'measured shape and craters, patches drawn', line: 'The shape and craters were measured from the pictures of NASA’s NEAR Shoemaker (as a model by Wieczorek 2024). The patches and speckle on them are drawn by us, in the measured colour' },

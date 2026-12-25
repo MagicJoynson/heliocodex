@@ -16,7 +16,7 @@ import { createFlight, type Focus } from './flight';
 import { createPost, type Post } from './post';
 import { createSystem } from './system';
 import { createPlanetSystems, isSystemId } from './planet-systems';
-import { createCraft, isCraftId, CRAFT_RADIUS } from './craft';
+import { createCraft, isCraftId } from './craft';
 import { moonFrame } from '../layers/moons';
 import type { KeplerOrbit } from '../atlas/types';
 import { POLES } from '../atlas/kepler';
@@ -129,7 +129,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   const RADII: Record<string, number> = { mercury: 2_439_700, venus: 6_051_800, earth: 6_371_000, mars: 3_389_500, jupiter: 69_911_000, saturn: 58_232_000, uranus: 25_362_000, neptune: 24_622_000 };
   // live positions, updated in place every frame so references stay valid
   const planetPos = Object.fromEntries(PLANETS.map((p) => [p, [...system.pos(p)!] as V3])) as Record<string, V3>;
-  const radiusOf = (id: string): number => RADII[id] ?? (isCraftId(id) ? CRAFT_RADIUS : isSystemId(id) ? systems.radius(id) : (system.body(id)?.meanRadiusKm ?? SHAPE_MODELS[id]?.radiusKm ?? 0) * 1000);
+  const radiusOf = (id: string): number => RADII[id] ?? (isCraftId(id) ? craft.radius(id) : isSystemId(id) ? systems.radius(id) : (system.body(id)?.meanRadiusKm ?? SHAPE_MODELS[id]?.radiusKm ?? 0) * 1000);
 
   // ---- the test world sits where Mars is
   const bodySlug = 'mars';
@@ -168,7 +168,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
 
   const local = new THREE.Scene();
   const systems = createPlanetSystems({ scene: local, sharp: quality.tier >= 2, still: matchMedia('(prefers-reduced-motion: reduce)').matches });
-  const craft = createCraft({ scene: local });
+  const craft = createCraft({ scene: local, earth: () => planetPos.earth });
   local.add(terrain.group);
   const sunLight = new THREE.DirectionalLight(0xfff3e6, 2.6);
   local.add(sunLight, sunLight.target);
@@ -1478,7 +1478,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
         if (id === 'earth') earth?.load();
         layers.forEach((l) => l.want?.(id)); // the moons' own maps
         // a body with no measured size: stand off 200 km, since nobody knows how big it is
-        const endDist = view.distanceKm ? view.distanceKm * 1000 : isCraftId(id) ? (camera.aspect < 1 ? 11 : 13) : measured ? r * (id === 'sun' ? 8 : id === 'saturn' ? 4.6 : (SHAPE_MODELS[id]?.reach ?? 1) > 1.2 ? 3.6 : 3) : 200_000; // (a long body is kept clear of the words round the edges)
+        const endDist = view.distanceKm ? view.distanceKm * 1000 : isCraftId(id) ? craft.stand(id, camera.aspect < 1) : measured ? r * (id === 'sun' ? 8 : id === 'saturn' ? 4.6 : (SHAPE_MODELS[id]?.reach ?? 1) > 1.2 ? 3.6 : 3) : 200_000; // (a long body is kept clear of the words round the edges)
         focusHold = endDist * 4;
         focusKey = id; focusName = id === 'sun' ? 'the Sun' : craft.name(id) ?? system.body(id)?.name ?? PLANET_NAMES[id] ?? id;
         // arrive from the side you are looking from, unless that side is in shadow: then turn only as far as it takes to see it lit

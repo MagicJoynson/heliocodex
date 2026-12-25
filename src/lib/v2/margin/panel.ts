@@ -145,17 +145,21 @@ export function mountMargin(engine: Engine): void {
   }
 
   function renderCraft(p: HTMLElement, id: string): void {
+    if (id === shownFor) return;
     const c = CRAFT.find((x) => `craft:${x.id}` === id);
-    if (!c || id === shownFor) return;
+    const webb = id === 'craft:webb';
+    if (!c && !webb) return;
     shownFor = id;
+    const name = c?.name ?? 'The James Webb Space Telescope';
+    const link = (href: string, text: string) => el('a', { href, target: '_blank', rel: 'noopener' }, text);
     p.replaceChildren(
       el('p', { class: 'm-kicker' }, 'A spacecraft'),
-      el('h2', null, c.name),
-      el('p', { class: 'm-what' }, c.lead),
-      el('p', { class: 'm-drawn' }, 'This is our own drawing, made from published sizes and NASA photographs. The dish is 3.66 m across and the long boom 13 m.'),
-      el('p', { class: 'm-src' }, 'Where it is: ', el('a', { href: 'https://ssd.jpl.nasa.gov/horizons/', target: '_blank', rel: 'noopener' }, 'JPL Horizons'), '. Sizes: ', el('a', { href: 'https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1977-084A', target: '_blank', rel: 'noopener' }, 'NASA’s space science data archive'), '.'),
-      el('div', { class: 'm-acts' }, el('a', { class: 'm-act', href: `/spacecraft/${c.id}` }, `Read about ${c.name}`), flyButton('earth', 'Go home to the Earth')));
-    if (open && current === 'here' && !reading) { scroller.scrollTop = 0; said.textContent = `The Codex now shows ${c.name}.`; }
+      el('h2', null, name),
+      el('p', { class: 'm-what' }, c?.lead ?? 'Launched on 25 December 2021, it looks at the sky in infrared light from 1.5 million km beyond the Earth.'),
+      el('p', { class: 'm-drawn' }, webb ? 'This is our own drawing, made from published sizes and NASA’s pictures. The sunshield is 21.2 m by 14.2 m and the main mirror 6.5 m across.' : 'This is our own drawing, made from published sizes and NASA photographs. The dish is 3.66 m across and the long boom 13 m.'),
+      el('p', { class: 'm-src' }, 'Where it is: ', link('https://ssd.jpl.nasa.gov/horizons/', 'JPL Horizons'), '. Sizes: ', webb ? link('https://science.nasa.gov/mission/webb/science-overview/science-explainers/telescope-overview', 'NASA') : link('https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1977-084A', 'NASA’s space science data archive'), '.'),
+      el('div', { class: 'm-acts' }, ...(c ? [el('a', { class: 'm-act', href: `/spacecraft/${c.id}` }, `Read about ${c.name}`)] : []), flyButton('earth', 'Go home to the Earth')));
+    if (open && current === 'here' && !reading) { scroller.scrollTop = 0; said.textContent = `The Codex now shows ${name}.`; }
   }
 
   // ---- Here
