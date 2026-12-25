@@ -22,6 +22,7 @@ import { kmAcross } from '../../lib/scale';
 import OpenPhoto from '../../components/OpenPhoto.astro';
 import { OPEN_PHOTOS } from '../../data/open-photos';
 import '../../styles/record.css';
+import '../../styles/picture-view.css';
 
 export function getStaticPaths() {
   return outlineWorlds.map((b) => ({ params: { id: b.id } }));
@@ -232,6 +233,7 @@ const moonR2 = MOON_KM * sk2;
           <figure class="side-pic" style={`--w:${page.near.width}px`}>
             <img src={page.near.src} alt={page.near.alt} width={page.near.width} height={page.near.height} loading="lazy" />
             <figcaption set:html={page.near.caption} />
+            <a class="pic-open" href={page.near.src} data-picture data-w={page.near.width} data-h={page.near.height}>See it full screen</a>
           </figure>
         )}
         <div class="prose">
@@ -272,6 +274,7 @@ const moonR2 = MOON_KM * sk2;
     </section>
   </article>
 </Reading>
+<script>import '../../lib/picture-view';</script>
 
 <script>
   // The path draws itself once as it arrives; then the world moves round it at its true pace (Kepler's equation), one orbit
