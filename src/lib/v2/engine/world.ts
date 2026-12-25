@@ -179,7 +179,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
 
   const local = new THREE.Scene();
   const systems = createPlanetSystems({ scene: local, sharp: quality.tier >= 2, still: matchMedia('(prefers-reduced-motion: reduce)').matches });
-  const craft = createCraft({ scene: local, earth: () => planetPos.earth, jupiter: () => planetPos.jupiter });
+  const craft = createCraft({ scene: local, earth: () => planetPos.earth, jupiter: () => planetPos.jupiter, saturn: () => planetPos.saturn });
   local.add(terrain.group);
   const sunLight = new THREE.DirectionalLight(0xfff3e6, 2.6);
   local.add(sunLight, sunLight.target);
@@ -1060,14 +1060,18 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     o.onViewLeft?.();
   };
   /** a view has its own date: give back the one the reader had, and bring the camera along with the world it is beside */
-  const giveBackDate = () => {
-    if (clockWas === null) return;
+  /** change the date under the camera, which comes along with the world it is beside */
+  const moveDate = (iso: string | null) => {
     const id = nearNow, was = posOf(id), old: V3 = [was[0], was[1], was[2]];
-    system.setTime(clockWas === 'live' ? null : new Date(clockWas).toISOString()); clockWas = null;
+    system.setTime(iso);
     for (const p of PLANETS) { const q = system.pos(p)!; planetPos[p][0] = q[0]; planetPos[p][1] = q[1]; planetPos[p][2] = q[2]; }
     const now = posOf(id);
     for (const k of [0, 1, 2]) flight.pos[k] += now[k] - old[k];
     prevNear = { id, p: [now[0], now[1], now[2]] };
+  };
+  const giveBackDate = () => {
+    if (clockWas === null) return;
+    moveDate(clockWas === 'live' ? null : new Date(clockWas).toISOString()); clockWas = null;
   };
   // a drag, a pinch, the wheel or a flying key takes over from where the picture was taken
   const takeOver = () => { if (pendingView) { pendingView = null; o.onViewLeft?.(); } if (!view) return; leaveView(); flight.setFree(); };
@@ -1688,6 +1692,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       afterLeg = null;
       if (pendingFly) { pendingFly.reject(abort('replaced by another flight')); pendingFly = null; }
       if (view.timeIso) system.setTime(view.timeIso);
+      // a craft that has gone is shown on a day when it was there, and the reader's date is given back on leaving
+      { const day = craft.day(id, system.jd()); if (day && !view.timeIso) { clockWas = Math.abs(system.timeMs - Date.now()) < 60_000 ? 'live' : system.timeMs; moveDate(day); } }
       const sp = starOf(id);
       { const m = /^star:(\d+)$/.exec(id); starAim = sp && m ? Number(m[1]) : -1; }
       const ga = galaxyOf(id);
