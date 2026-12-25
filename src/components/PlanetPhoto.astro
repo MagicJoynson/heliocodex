@@ -8,10 +8,14 @@ const { world } = Astro.props;
 const p = PLANET_PHOTOS[world];
 const at = `/img/planet-photos/${world}`;
 const ratio = (p.width / p.height).toFixed(3);
-const fill = `min(100vw, calc(94svh * ${ratio}))`;
+// a picture nearly as tall as it is wide leaves room under it for the first line of the caption, which says how the colours were made
+const high = p.width / p.height < 2 ? 'calc(100svh - 8.5rem)' : '94svh';
+// one with no black round it keeps the full width and loses a little of its top instead; full screen shows it whole
+const cover = high !== '94svh' && !p.fade;
+const fill = cover ? '100vw' : `min(100vw, calc(${high} * ${ratio}))`;
 ---
 <script>import '../lib/picture-view';</script>
-<figure class="pphoto" data-fade={p.fade}>
+<figure class="pphoto" data-fade={p.fade} data-cover={cover ? '' : undefined} style={`--high: ${high}`}>
   <picture>
     <source media="(max-width: 760px)" srcset={`${at}-tall.webp`} width={p.tall[0]} height={p.tall[1]} />
     <img src={`${at}.webp`} srcset={p.mid ? `${at}-${p.mid}.webp ${p.mid}w, ${at}.webp ${p.width}w` : undefined} sizes={p.mid ? fill : undefined} alt={p.alt} width={p.width} height={p.height} style={p.own ? `max-width:min(100%, ${p.width}px)` : undefined} loading="lazy" decoding="async" />
@@ -24,7 +28,8 @@ const fill = `min(100vw, calc(94svh * ${ratio}))`;
   /* covers the scene; the height gauge stands aside meanwhile (World.astro) */
   .pphoto { position: relative; z-index: 5; margin: 0; padding-bottom: clamp(1.6rem, 3vw, 2.6rem); background: #000; color: var(--ink); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 3rem; align-items: start; }
   .pphoto picture { grid-column: 1 / -1; }
-  .pphoto img { display: block; width: 100%; height: auto; max-height: 94svh; object-fit: contain; margin: 0 auto; }
+  .pphoto img { display: block; width: 100%; height: auto; max-height: var(--high); object-fit: contain; margin: 0 auto; }
+  .pphoto[data-cover] img { object-fit: cover; object-position: 50% 100%; }
   .pphoto[data-fade='foot'] img { -webkit-mask-image: linear-gradient(#000 62%, rgb(0 0 0 / .72) 76%, rgb(0 0 0 / .3) 89%, transparent); mask-image: linear-gradient(#000 62%, rgb(0 0 0 / .72) 76%, rgb(0 0 0 / .3) 89%, transparent); }
   .pphoto[data-fade='round'] img { width: auto; max-width: 100%; -webkit-mask-image: radial-gradient(closest-side, #000 88%, transparent); mask-image: radial-gradient(closest-side, #000 88%, transparent); }
   .pphoto figcaption { margin: 0 0 0 var(--pad, 24px); padding: 0; width: auto; max-width: 46rem; font: 400 1rem/1.5 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink-soft); text-align: left; background: none; }
