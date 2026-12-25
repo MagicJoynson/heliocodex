@@ -8,7 +8,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 /** what is drawn on the face of a dish: where the struts that shade it stand (degrees), from and to what radius, and the small mirror's radius */
 export interface Face { struts: number[]; from: number; to: number; mirror: number }
 
-export type Stuff = 'white' | 'blanket' | 'gold' | 'silver' | 'metal' | 'dark' | 'louvre' | 'glass' | 'record' | 'backing' | 'rim' | 'mirror' | 'kapton' | 'film' | 'cells';
+export type Stuff = 'white' | 'blanket' | 'gold' | 'silver' | 'metal' | 'dark' | 'louvre' | 'glass' | 'record' | 'backing' | 'rim' | 'mirror' | 'kapton' | 'film' | 'cells' | 'foil' | 'edge';
 
 /** the colour, the sharpness and strength of the shine, and how crinkled the surface is */
 const LOOK: Record<Stuff, { c: [number, number, number]; shine: number; gloss: number; crinkle?: number }> = {
@@ -16,9 +16,12 @@ const LOOK: Record<Stuff, { c: [number, number, number]; shine: number; gloss: n
   backing: { c: [0.17, 0.17, 0.175], shine: 0.04, gloss: 12 },
   rim: { c: [0.82, 0.79, 0.72], shine: 0, gloss: 12 },
   // Webb's gold mirrors, the two faces of its sunshield, and solar cells
-  mirror: { c: [1.0, 0.68, 0.16], shine: 0.5, gloss: 60 },
-  kapton: { c: [0.3, 0.17, 0.3], shine: 0.5, gloss: 14, crinkle: 0.05 },
-  film: { c: [0.3, 0.3, 0.34], shine: 0.45, gloss: 16, crinkle: 0.05 },
+  mirror: { c: [1.0, 0.7, 0.2], shine: 0.9, gloss: 120 },
+  // a smoother gold foil for large flat faces, and the bright edge of a film
+  foil: { c: [0.55, 0.36, 0.09], shine: 0.7, gloss: 30, crinkle: 0.1 },
+  edge: { c: [0.55, 0.55, 0.6], shine: 0.6, gloss: 20 },
+  kapton: { c: [0.34, 0.13, 0.3], shine: 0.9, gloss: 26, crinkle: 0.09 },
+  film: { c: [0.34, 0.35, 0.4], shine: 0.7, gloss: 18, crinkle: 0.09 },
   cells: { c: [0.03, 0.04, 0.1], shine: 0.5, gloss: 50 },
   white: { c: [0.66, 0.66, 0.63], shine: 0.08, gloss: 12 },
   blanket: { c: [0.03, 0.03, 0.036], shine: 0.22, gloss: 14, crinkle: 0.7 },
@@ -53,12 +56,16 @@ export function createKit() {
     if (kind === 'louvre') base = base.mul(mix(float(0.16), float(1), smoothstep(-0.25, 0.25, sin(p.z.mul(95)))));
     if (kind === 'record') base = base.mul(float(0.85).add(sin(length(p.xz).mul(900)).mul(0.15)));
     let shade: any = float(1);
-    // a stretched film is never quite flat: it creases towards its corners and is paler towards its edges
+    /** bright threads where a stretched film has creased */
+    let streak: any = float(0);
     if (kind === 'film' || kind === 'kapton') {
       const way: any = atan((p as any).x, (p as any).y), r: any = length((p as any).xy);
-      const crease = (mx_noise_vec3 as any)(vec3(way.mul(7), r.mul(0.35), p.z.mul(4))).x;
-      const sag = (mx_noise_vec3 as any)(p.mul(0.28)).y;
-      shade = float(0.72).add(r.div(11).mul(0.5)).add(crease.mul(0.3)).add(sag.mul(0.28));
+      // creases run out from the middle towards the corners: broad ones, with fine sharp ones among them
+      const broad = (mx_noise_vec3 as any)(vec3(way.mul(5), r.mul(0.22), p.z.mul(3))).x;
+      const fine = float(1).sub(abs((mx_noise_vec3 as any)(vec3(way.mul(17), r.mul(0.45), p.z.mul(5))).y));
+      const sag = (mx_noise_vec3 as any)(p.mul(0.3)).z;
+      shade = float(0.72).add(r.div(11).mul(0.3)).add(broad.mul(0.75)).add(sag.mul(0.4)).max(0.12);
+      streak = pow(fine.clamp(0, 1), float(9)).mul(smoothstep(-0.15, 0.45, (mx_noise_vec3 as any)(p.mul(0.45)).x));
     }
     if (face) {
       // the dish is made along y and then stood up, so across it is (x, -z) in the craft's own frame
@@ -87,10 +94,20 @@ export function createKit() {
     const gleam = (way: any, much: number) => pow(max(float(0), dot(n, normalize(way.add(eye)))), float(L.gloss)).mul(much);
     const glint = gleam(sun, L.shine).mul(smoothstep(0, 0.1, lit)).add(gleam(soft, L.shine * 0.8));
     const tint: any = mix(vec3(1, 1, 1), base.mul(1.8), float(kind === 'gold' || kind === 'record' || kind === 'mirror' ? 1 : 0));
-    // a mirror shows what is round it: here a soft glow from one side of the sky, running across each segment
-    const seen: any = reflect(eye.negate(), n);
-    const shown: any = smoothstep(-0.35, 1, dot(seen, soft)).mul(0.9).add((mx_noise_vec3 as any)(seen.mul(3.5).add(p.mul(0.16))).x.mul(0.42)).add(0.14);
-    m.colorNode = kind === 'mirror' ? base.mul(shown).add(tint.mul(glint)) as any : kind === 'rim' ? base as any : base.mul(lit.mul(face ? 0.95 : 1.05).add(fill)).mul(shade).add(tint.mul(glint)) as any;
+    if (kind === 'mirror') {
+      // a mirror shows what is round it. What it is given to show: a soft bright side of the sky, broad light and dark
+      // shapes, and stars. Each segment is tipped its own way, so each shows a different piece
+      const seen: any = reflect(eye.negate(), n).add((mx_noise_vec3 as any)(p.mul(0.55)).mul(0.22));
+      const sweep = smoothstep(-0.1, 1, dot(seen, soft));
+      const shapes = smoothstep(-0.06, 0.1, (mx_noise_vec3 as any)(seen.mul(4.2)).x);
+      const bands = pow(float(1).sub(abs((mx_noise_vec3 as any)(seen.mul(7.5)).y)).clamp(0, 1), float(6));
+      const stars = smoothstep(0.66, 0.86, (mx_noise_vec3 as any)(seen.mul(46)).z);
+      const light = sweep.mul(shapes.mul(0.75).add(0.3)).add(bands.mul(0.4)).add(0.035);
+      m.colorNode = base.mul(light).add(vec3(1, 0.93, 0.75).mul(stars.mul(0.9))).add(tint.mul(glint).mul(0.4)) as any;
+      return m;
+    }
+    const plain = base.mul(lit.mul(face ? 0.95 : 1.05).add(fill)).mul(shade).add(tint.mul(glint));
+    m.colorNode = kind === 'rim' ? base as any : plain.add(mix(vec3(0.75, 0.77, 0.85), vec3(1, 0.72, 0.9), float(kind === 'kapton' ? 1 : 0)).mul(streak).mul(lit.add(back.mul(0.7)).mul(0.5).add(0.04))) as any;
     return m;
   }
   function stuff(kind: Stuff): THREE.MeshBasicNodeMaterial {
