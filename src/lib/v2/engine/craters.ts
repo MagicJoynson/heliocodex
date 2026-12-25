@@ -49,7 +49,8 @@ export interface CraterField {
  * @param seed      changes every crater
  * @param smallest  narrowest crater worth making, metres
  */
-export function createCraters(radius: number, widest: number, seed = 1, smallest = 1): CraterField {
+/** with `rimmed`, every crater keeps a raised rim, so that it reads as a bowl whichever side the light comes from */
+export function createCraters(radius: number, widest: number, seed = 1, smallest = 1, rimmed = false): CraterField {
   const largest = widest / D_MAX;
   const noise = createNoise3(seed + 5);
   const fn = (dx: number, dy: number, dz: number, detail: number): number => {
@@ -82,8 +83,8 @@ export function createCraters(radius: number, widest: number, seed = 1, smallest
         const age = ((k2 >>> 12) & 1023) / 1024, fresh = age * age * age;
         const depth = 2 * rad * w * (0.04 + 0.13 * fresh);
         // a fresh crater has a crisp raised rim; a worn one is a soft dish with none
-        const crisp = fresh < 0.15 ? 0 : fresh > 0.55 ? 1 : (fresh - 0.15) / 0.4;
-        const rim = depth * 0.18 * crisp;
+        const crisp = rimmed ? 1 : fresh < 0.15 ? 0 : fresh > 0.55 ? 1 : (fresh - 0.15) / 0.4;
+        const rim = depth * (rimmed ? 0.34 : 0.18) * crisp;
         let s: number;
         if (x < 1) { const g = 1 - x * x; s = -depth * (crisp * g + (1 - crisp) * g * g) + rim * x * x; }
         else { const f = (REACH - x) / (REACH - 1); s = rim * f * f; }

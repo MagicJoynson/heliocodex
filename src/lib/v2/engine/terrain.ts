@@ -1,5 +1,5 @@
 import * as THREE from 'three/webgpu';
-import { attribute, mix, positionGeometry, normalGeometry, uniform, vec2, vec3, float, smoothstep, transformNormalToView, length, atan, acos, fract, fwidth, select, texture, clamp, mx_noise_float } from 'three/tsl';
+import { attribute, mix, positionGeometry, normalGeometry, uniform, vec2, vec3, float, smoothstep, transformNormalToView, length, atan, acos, fract, fwidth, select, texture, clamp, mx_noise_float, dot as tslDot, sin } from 'three/tsl';
 import { buildTile, makeSource, tileIndex, tileSize, type SourceSpec, type TileData, type TileRequest } from './tilebuild';
 import { dot, len, norm, sub, type V3 } from './vec';
 
@@ -75,10 +75,21 @@ export function createTerrain(o: TerrainOptions) {
     const p = d.mul(radius);
     const mark = (size: number, much: number) => mx_noise_float(p.div(size)).mul(much).mul(clamp(float(1.4).sub(length(fwidth(p)).div(size).mul(4)), 0, 1));
     const close = smoothstep(float(900_000), float(150_000), length(positionGeometry.sub(camRel)));
-    const marks = mark(14_000, 0.3).add(mark(2_600, 0.26)).add(mark(480, 0.22)).add(mark(80, 0.18)).mul(close);
     const ground = texture(o.map, vec2(u, v)).rgb;
+    // the map's own light and dark say what kind of ground it is: dark country is stony and broken, pale country is
+    // dusty and smooth, with stretches of dunes here and there
+    const light = tslDot(ground, vec3(0.3, 0.6, 0.1));
+    const dusty = smoothstep(float(0.09), float(0.24), light);
+    const marks = mark(14_000, 0.3).add(mark(2_600, 0.26)).add(mark(480, 0.22).add(mark(80, 0.2)).mul(mix(float(1.35), float(0.45), dusty)));
+    const sweep = mx_noise_float(p.div(2_400)).mul(2.2).add(mx_noise_float(p.div(7_000)).mul(5));
+    const dunes = sin(tslDot(p, vec3(0.62, 0.35, -0.7)).div(95).add(sweep)).mul(0.16)
+      .mul(smoothstep(0.12, 0.3, mx_noise_float(p.div(38_000).add(vec3(3.1, 8.2, 1.4))))).mul(dusty)
+      .mul(clamp(float(1.4).sub(length(fwidth(p)).div(600).mul(4)), 0, 1));
+    // toned a little from the map's strong red towards the dusty tan and grey-brown Mars shows, the same at every height
+    const toned = mix(ground, mix(vec3(0.8, 0.72, 0.66), vec3(1.2, 0.98, 0.72), dusty).mul(light), 0.42);
     // (lifted as the camera comes down, as an eye would open up over dim ground)
-    mat.colorNode = ground.mul(mix(float(1), float(1.45), close)).mul(float(1).add(marks)).mul(mix(float(0.6), float(1), flat));
+    mat.colorNode = toned.mul(mix(float(1), float(1.4), close)).mul(float(1).add(marks.add(dunes).mul(close))).mul(mix(float(0.6), float(1), flat));
+    mat.emissiveNode = toned.mul(0.035); // (the sky's own glow, so that no hollow is pitch black)
   } else {
     // plain grey ground
     mat.colorNode = mix(vec3(0.23, 0.225, 0.215), vec3(0.47, 0.455, 0.43), flat);
