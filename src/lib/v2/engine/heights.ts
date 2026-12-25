@@ -1,4 +1,5 @@
 import { createNoise3 } from './noise';
+import { createCraters } from './craters';
 import type { V3 } from './vec';
 
 /**
@@ -39,11 +40,13 @@ export interface HeightSource {
 export function testWorld(radius = 3_389_500, seed = 7): HeightSource {
   const n1 = createNoise3(seed), n2 = createNoise3(seed + 11), n3 = createNoise3(seed + 23);
   const LONGEST = 600_000; // m
+  // made-up craters up to 18 km across, so that low over Mars there is something with a shape to fly past
+  const craters = createCraters(radius, 16_000, seed, 40);
   const TOP = 5_500, RIDGE = 3_200;
   return {
     radius,
     maxHeight: TOP + RIDGE + 2_300,
-    minHeight: -(TOP + 2_300),
+    minHeight: -(TOP + 2_300 + 6_000),
     height(d, detail) {
       const x = d[0] * radius, y = d[1] * radius, z = d[2] * radius;
       // continents: very low frequency, decides where the high ground is
@@ -69,7 +72,7 @@ export function testWorld(radius = 3_389_500, seed = 7): HeightSource {
         h += n3(x * fw, y * fw, z * fw) * a * (0.55 + 0.45 * high);
         w *= 0.5; a *= 0.6;
       }
-      return h;
+      return h + craters(d[0], d[1], d[2], detail) * 1.5;
     },
   };
 }

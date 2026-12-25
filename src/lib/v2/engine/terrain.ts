@@ -1,5 +1,5 @@
 import * as THREE from 'three/webgpu';
-import { attribute, mix, positionGeometry, normalGeometry, uniform, vec2, vec3, float, smoothstep, transformNormalToView, length, atan, acos, fract, fwidth, select, texture, clamp } from 'three/tsl';
+import { attribute, mix, positionGeometry, normalGeometry, uniform, vec2, vec3, float, smoothstep, transformNormalToView, length, atan, acos, fract, fwidth, select, texture, clamp, mx_noise_float } from 'three/tsl';
 import { buildTile, makeSource, tileIndex, tileSize, type SourceSpec, type TileData, type TileRequest } from './tilebuild';
 import { dot, len, norm, sub, type V3 } from './vec';
 
@@ -70,7 +70,15 @@ export function createTerrain(o: TerrainOptions) {
     const u1 = fract(lon), u2 = fract(lon.add(0.5)).sub(0.5);
     const u = select(fwidth(u1).lessThanEqual(fwidth(u2).add(1e-6)), u1, u2);
     const v = float(1).sub(acos(clamp(d.y, -1, 1)).div(Math.PI));
-    mat.colorNode = texture(o.map, vec2(u, v)).rgb.mul(mix(float(0.62), float(1), flat));
+    // Close to the ground the map's smallest dot is kilometres wide, so finer markings are made up: patches of darker
+    // and paler dust at four sizes, each left out once it is smaller than a pixel. The page says they are not measured
+    const p = d.mul(radius);
+    const mark = (size: number, much: number) => mx_noise_float(p.div(size)).mul(much).mul(clamp(float(1.4).sub(length(fwidth(p)).div(size).mul(4)), 0, 1));
+    const close = smoothstep(float(900_000), float(150_000), length(positionGeometry.sub(camRel)));
+    const marks = mark(14_000, 0.3).add(mark(2_600, 0.26)).add(mark(480, 0.22)).add(mark(80, 0.18)).mul(close);
+    const ground = texture(o.map, vec2(u, v)).rgb;
+    // (lifted as the camera comes down, as an eye would open up over dim ground)
+    mat.colorNode = ground.mul(mix(float(1), float(1.45), close)).mul(float(1).add(marks)).mul(mix(float(0.6), float(1), flat));
   } else {
     // plain grey ground
     mat.colorNode = mix(vec3(0.23, 0.225, 0.215), vec3(0.47, 0.455, 0.43), flat);
