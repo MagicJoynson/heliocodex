@@ -4241,7 +4241,7 @@ export const DEEP_SKY: DeepSky[] = [
     name: 'Messier 80',
     kind: 'Globular cluster',
     summary: 'Messier 80 is a globular cluster in Scorpius, over 27,000 light years away and one of the densest, with several hundred thousand stars.',
-    lead: 'One of the densest globular clusters.',
+    lead: 'In 1860 a new star flared up inside this tightly packed ball of stars, and faded again. Hubble helped to find the burnt-out star that did it.',
     constellation: 'Scorpius',
     m: 80,
     ly: 27000,
@@ -4259,6 +4259,13 @@ export const DEEP_SKY: DeepSky[] = [
         ],
       },
       {
+        title: 'The star that flared in 1860',
+        paras: [
+          'In 1860 a nova was seen in Messier 80. A nova happens when a white dwarf, the burnt-out core of a star, draws hydrogen off a close companion until the hydrogen on its surface explodes. NASA says Hubble’s ultraviolet pictures helped astronomers find the hot, faint star that was left.',
+          'NASA also says it holds more than twice as many blue stragglers, stars that look too young for their cluster, as the other globular clusters Hubble has surveyed.',
+        ],
+      },
+      {
         title: 'The picture',
         paras: [
           'This is a Hubble picture. The bright orange stars are red giants: stars about as heavy as the Sun that are near the end of their lives.',
@@ -4272,6 +4279,7 @@ export const DEEP_SKY: DeepSky[] = [
     },
     lessons: ['star-clusters'],
     sources: [
+      { label: 'NASA, Hubble’s Messier catalogue: Messier 80', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-80/' },
       { label: 'NOIRLab, image noao-m80: M80', url: 'https://noirlab.edu/public/images/noao-m80/' },
       { label: 'ESA/Hubble, opo9926a: Hubble images a swarm of ancient stars', url: 'https://esahubble.org/images/opo9926a/' },
     ],

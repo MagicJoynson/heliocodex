@@ -347,7 +347,7 @@ export const OPEN_PHOTOS: Record<string, OpenPhoto> = {
     credit: 'ESA/Hubble & NASA, M. Libralato, G. Piotto, A. Sarajedini, CC BY 4.0', source: 'https://esahubble.org/images/potm2610a/', licenceRead: '2026-12-25',
   },
   'messier-15': {
-    width: 1710, height: 1359, tallWidth: 900, tallHeight: 1074, widest: 3, under: .18, at: '50% 50%', middle: [.5, .5],
+    width: 1710, height: 1250, tallWidth: 780, tallHeight: 931, widest: 3, under: .18, at: '50% 50%', middle: [.5, .5],
     alt: 'A ball of white and blue stars packed tightly into a bright centre, with orange stars scattered around it.',
     kind: 'photograph', kindSays: 'A photograph.',
     caption: 'The middle of Messier 15, from the Hubble Space Telescope, in ultraviolet, visible and infrared light. The blue stars are the hotter ones.',
@@ -363,7 +363,7 @@ export const OPEN_PHOTOS: Record<string, OpenPhoto> = {
     changed: 'cropped and cut down in size',
   },
   'messier-7': {
-    width: 1710, height: 1312, tallWidth: 900, tallHeight: 1003, widest: 3, under: .18, at: '50% 50%', middle: [.48, .55],
+    width: 1710, height: 1193, tallWidth: 780, tallHeight: 869, widest: 3, under: .18, at: '50% 50%', middle: [.48, .55],
     alt: 'A knot of bright blue stars in front of thousands of faint golden ones, with dark clouds of dust below.',
     kind: 'photograph', kindSays: 'A photograph.',
     caption: 'Messier 7, the blue stars, in front of the crowded middle of the Milky Way. From a telescope on the ground.',
@@ -371,7 +371,7 @@ export const OPEN_PHOTOS: Record<string, OpenPhoto> = {
     changed: 'cropped and cut down in size',
   },
   'messier-62': {
-    width: 1710, height: 1404, tallWidth: 900, tallHeight: 1161, widest: 3, under: .18, at: '50% 50%', middle: [.25, .52],
+    width: 1710, height: 1228, tallWidth: 780, tallHeight: 1006, widest: 3, under: .18, at: '50% 50%', middle: [.25, .52],
     alt: 'A dense pale pink ball of stars at the left, thinning to scattered orange and white stars on black at the right.',
     kind: 'photograph', kindSays: 'A photograph.',
     caption: 'Messier 62, from the Hubble Space Telescope, off to one side so that its thinning edge shows.',
@@ -379,7 +379,7 @@ export const OPEN_PHOTOS: Record<string, OpenPhoto> = {
     changed: 'cropped and cut down in size',
   },
   'messier-80': {
-    width: 1688, height: 1864, tallWidth: 1170, tallHeight: 1379, widest: 3, under: .18, at: '50% 50%', middle: [.5, .5],
+    width: 1750, height: 969, tallWidth: 1000, tallHeight: 1212, widest: 3, under: .18, at: '50% 50%', middle: [.5, .5],
     alt: 'A dense ball of thousands of white stars, brilliant at the centre, sprinkled with bright orange ones.',
     kind: 'photograph', kindSays: 'A photograph.',
     caption: 'Messier 80, from the Hubble Space Telescope. The bright red stars are giants, near the end of their lives.',
@@ -783,12 +783,12 @@ export const SECTION_PHOTOS: Record<string, OpenPhoto> = {
     changed: 'cropped at the top and bottom and cut down in size',
   },
   'webb-mirror': {
-    name: 'The mirror of the James Webb Space Telescope', width: 2560, height: 1600, tallWidth: 1170, tallHeight: 1076, widest: 2.7, under: .14, at: '50% 40%', middle: [.5, .45],
+    name: 'The mirror of the James Webb Space Telescope', width: 2560, height: 1192, tallWidth: 1170, tallHeight: 1076, widest: 2.7, under: .14, at: '50% 0%', middle: [.5, .45],
     alt: 'A huge mirror of eighteen gold six-sided pieces seen from below, with a black mast of three legs standing in front of it.',
     kind: 'photograph', kindSays: 'A photograph.',
     caption: 'The main mirror of the James Webb Space Telescope, 6.5 metres across, after its last tests at NASA’s Goddard Space Flight Center in 2017.',
     credit: 'NASA/Goddard/Chris Gunn', source: 'https://images.nasa.gov/details/GSFC_20171208_Archive_e000079', licenceRead: '2026-12-25',
-    changed: 'cut down in size',
+    changed: 'cropped and cut down in size',
   },
   'venus-transit': {
     name: 'Venus passing the Sun, 2012', width: 2340, height: 1400, tallWidth: 1170, tallHeight: 999, widest: 2.7, under: .16, at: '50% 0%', middle: [.3, .3],

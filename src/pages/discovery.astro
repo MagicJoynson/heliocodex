@@ -6,9 +6,9 @@ import { MISSIONS, PEOPLE, TELESCOPES, idOf } from '../data/plan';
 import { CRAFT } from '../data/spacecraft';
 import OpenPhoto from '../components/OpenPhoto.astro';
 import { SECTION_PHOTOS } from '../data/open-photos';
-import { existsSync } from 'node:fs';
-const faceOf = (id: string) => existsSync(`public/img/people/${id}.webp`);
-const craftPic = (name: string) => { const c = CRAFT.find((c) => c.name === name); return c && (c.close ?? c.picture); };
+import { PEOPLE_PICTURES } from '../data/portraits-people';
+// five craft with a picture that says what they are at this size, in the order they set off
+const SHOWN = ['voyager-1', 'galileo', 'cassini-huygens', 'new-horizons', 'juno'].map((id) => CRAFT.find((c) => c.id === id)!);
 const pageOf = (name: string) => CRAFT.find((c) => c.name === name)?.id;
 
 // missions: launch years along a line, each in the first lane where it does not touch the one before
@@ -47,7 +47,7 @@ const NESTS = [{ cls: 'wide', W: 720, LX: 400, ...nest(340, 40) }, { cls: 'narro
 ---
 <Reading title="Discovery" path="/discovery" description="The missions, people and telescopes behind what we know, set out by name, year and size.">
   <OpenPhoto id="webb-mirror" photo={SECTION_PHOTOS['webb-mirror']} name="Who found it out, and with what" kind="The mirror of the James Webb Space Telescope" kindHref="/telescopes/webb">
-    <p>The people, the spacecraft and the telescopes behind everything else on this site. Each moment of discovery has a page too: <a href="/history">how we found out</a>.</p>
+    <p>The people, the spacecraft and the telescopes behind everything else on this site. The moments themselves are in <a href="/history">how we found out</a>.</p>
   </OpenPhoto>
 
   <section class="d-part d-first" aria-labelledby="p-h">
@@ -55,22 +55,26 @@ const NESTS = [{ cls: 'wide', W: 720, LX: 400, ...nest(340, 40) }, { cls: 'narro
     <ul class="p-wall">
       {people.map((p) => (
         <li id={`p-${idOf(p.name)}`} style={`--a:${px(p.born)};--b:${px(p.died ?? 2026)}`}>
-          {faceOf(idOf(p.name)) ? <img src={`/img/people/${idOf(p.name)}.webp`} alt="" width="320" height="384" loading="lazy" decoding="async" /> : <span class="p-none" />}
+          {PEOPLE_PICTURES[idOf(p.name)] ? <img src={`/img/people/${idOf(p.name)}.webp`} alt="" width="320" height="384" loading="lazy" decoding="async" /> : <span class="p-none" aria-hidden="true"><b>{p.name.split(' ').pop()!.replace('Chandrasekhar', 'Chandra\u00adsekhar')}</b></span>}
           <span class="p-life" aria-hidden="true" />
-          <span class="p-n">{p.name}</span><small>{p.born}–{p.died ?? ''}</small>
+          <span class="p-n">{p.name}</span><small>{p.died ? `${p.born}–${p.died}` : `born ${p.born}`}</small>
         </li>
       ))}
     </ul>
-    <p class="m-more">The line under each face runs from {P0} to today. The bright part is that person’s lifetime.</p>
+    <p class="m-more p-note">The line under each face runs from {P0} to today. The bright part is that person’s lifetime. Pictures of <a href={PEOPLE_PICTURES['vera-rubin'].source}>Vera Rubin</a>: NOIRLab/NSF/AURA, CC BY 4.0; <a href={PEOPLE_PICTURES['jocelyn-bell-burnell'].source}>Jocelyn Bell Burnell</a>: Roger W Haworth, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>, both cropped.</p>
+    <details class="p-credits"><summary>Where the portraits come from</summary><ul>{people.filter((p) => PEOPLE_PICTURES[idOf(p.name)]).map((p) => { const f = PEOPLE_PICTURES[idOf(p.name)]; return <li><a href={f.source} rel="noopener">{p.name}</a>: {f.by}.</li>; })}</ul><p>Each is cropped to the face and cut down in size. Those with no licence named are in the public domain.</p></details>
   </section>
 
   <section class="d-part" aria-labelledby="m-h">
     <h2 id="m-h">Missions, by the year they set off</h2>
+    <ul class="c-row">
+      {SHOWN.map((c) => { const i = c.picture!; return <li><a href={`/spacecraft/${c.id}`}><img src={i.src} alt="" width={i.width} height={i.height} loading="lazy" decoding="async" /><b>{c.name}</b></a></li>; })}
+    </ul>
     <noscript><style>.m-line .m-item { visibility: visible; }</style></noscript>
     <div class="m-line" style={`--lanes:${lanes.length}`}>
       {[1960, 1970, 1980, 1990, 2000, 2010, 2020].map((y) => <i style={`--x:${mx(y)}`}><b>{y}</b></i>)}
       {ms.map((m) => pageOf(m.name)
-        ? <a class:list={['m-item', 'has-page', { flip: m.flip }]} href={`/spacecraft/${pageOf(m.name)}`} style={`--x:${m.at};--l:${m.lane}`} title={`${m.name}, ${m.year}: ${m.to}. Read about it.`}>{craftPic(m.name) && <img src={craftPic(m.name)!.src} alt="" width="44" height="44" loading="lazy" />}<em>{m.name}</em><small>{m.year} · {m.to}</small></a>
+        ? <a class:list={['m-item', 'has-page', { flip: m.flip }]} href={`/spacecraft/${pageOf(m.name)}`} style={`--x:${m.at};--l:${m.lane}`} title={`${m.name}, ${m.year}: ${m.to}. Read about it.`}><em>{m.name}</em><small>{m.year} · {m.to}</small></a>
         : <span class:list={['m-item', { flip: m.flip }]} id={`m-${idOf(m.name)}`} style={`--x:${m.at};--l:${m.lane}`} title={`${m.name}, ${m.year}: ${m.to}`}><em>{m.name}</em><small>{m.year} · {m.to}</small></span>)}
     </div>
     <p class="m-more">The ones that are links have a page of their own, with what each found. <a href="/spacecraft">All the spacecraft pages</a>.</p>
@@ -137,8 +141,20 @@ const NESTS = [{ cls: 'wide', W: 720, LX: 400, ...nest(340, 40) }, { cls: 'narro
   .p-wall small { font: 400 .9375rem/1.4 var(--r-mono); color: var(--ink-faint); }
   @media (max-width: 1000px) { .p-wall { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
   @media (max-width: 760px) { .p-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem .9rem; } .p-n { font-size: 1rem; } .p-wall small { font-size: .875rem; } }
-  .m-item.has-page:has(img) { grid-template-columns: 44px auto; column-gap: .7rem; }
-  .m-item img { grid-row: 1 / 3; width: 44px; height: 44px; object-fit: cover; border-radius: 2px; }
+  .p-none { container-type: inline-size; display: grid; align-content: center; box-sizing: border-box; padding: 0 9%; }
+  .p-none b { font: 300 21cqw/1.1 'Fraunces Variable', 'Fraunces Fallback', Georgia, serif; color: var(--accent); hyphens: manual; }
+  .p-note { max-width: 60rem; }
+  .p-credits { margin-top: .8rem; max-width: 60rem; font: 400 1.0625rem/1.5 var(--r-serif); color: var(--ink-soft); }
+  .p-credits summary { width: fit-content; padding: .7rem 0; cursor: pointer; text-decoration: underline; text-decoration-color: rgba(233,196,138,.7); text-underline-offset: .25em; }
+  .p-credits li { margin: 0 0 .35rem; }
+  .p-credits ul { margin: .4rem 0; padding: 0; list-style: none; columns: 26rem; }
+  .c-row { list-style: none; margin: 0 0 3.4rem; padding: 0; max-width: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.4rem clamp(1rem, 1.8vw, 2rem); }
+  .c-row li { margin: 0; }
+  .c-row img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: .7rem; }
+  .c-row a { color: var(--ink); text-decoration: none; }
+  .c-row b { font: 400 1.0625rem/1.3 var(--r-serif); border-bottom: 1px solid var(--accent); }
+  .c-row a:is(:hover, :focus-visible) b { color: var(--accent); }
+  @media (max-width: 760px) { .c-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } .c-row li:first-child { grid-column: 1 / -1; } }
   .d-head { max-width: 48rem; margin-bottom: clamp(32px, 5vw, 56px); }
   .d-head h1 { font: 300 clamp(2.4rem, 5.5vw, 4.2rem)/1.04 var(--r-serif); margin: .6rem 0 1rem; text-wrap: balance; }
   .d-head .lead { font: 300 clamp(1.08rem, 1rem + .3vw, 1.25rem)/1.55 var(--r-serif); color: var(--ink-soft); margin: 0; }
@@ -190,7 +206,7 @@ const NESTS = [{ cls: 'wide', W: 720, LX: 400, ...nest(340, 40) }, { cls: 'narro
     .p-name small { margin: 0; }
   }
   .t-more { max-width: 40rem; margin: 0 0 1rem; color: var(--ink-soft); }
-  .t-more a { display: inline-block; min-height: 44px; line-height: 44px; }
+  .t-more a { padding-block: .35rem; }
   .d-more { max-width: 40rem; margin: -.5rem 0 1rem; color: var(--ink-soft); }
   .d-more a { display: inline-block; min-height: 44px; line-height: 44px; }
 </style>

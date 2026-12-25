@@ -10,12 +10,12 @@ const plainCredit = (c: string) => c.replace(/<[^>]+>/g, '').replace(/^[\s\S]*?C
 const jupiter = portraits.find((p) => p.slug === 'jupiter')!;
 const whirl = DEEP_SKY.find((d) => d.id === 'whirlpool-galaxy')!;
 const parts: { name: string; scale: string; text: string; src: string; alt: string; credit: string; links: [string, string][] }[] = [
-  { name: 'The Solar System', scale: 'Out to Neptune, 4.5 billion km from the Sun', text: 'The Sun, the eight planets and their moons, with the small worlds between and beyond, each on a page of its own.', src: jupiter.src, alt: jupiter.alt, credit: `Jupiter, ${plainCredit(jupiter.credit)}`, links: [['Every world, by distance', '/worlds'], ['Catalogue of worlds', '/worlds/catalogue'], ['Fly it in 3D', '/explore?go=solar-system']] },
+  { name: 'The Solar System', scale: 'Out to Neptune, 4.5 billion km from the Sun', text: 'The Sun, the eight planets and their moons, with the small worlds between and beyond, each on a page of its own.', src: '/img/home/universe-jupiter.webp', alt: jupiter.alt, credit: `Jupiter, ${plainCredit(jupiter.credit)}`, links: [['Every world, by distance', '/worlds'], ['Catalogue of worlds', '/worlds/catalogue'], ['Fly it in 3D', '/explore?go=solar-system']] },
   { name: 'Stars', scale: 'From the Sun to stars thousands of light years away', text: 'Every star you can see with the eye, and many you cannot, with how far, how bright and how hot each one is.', src: '/img/learn/proxima-centauri-hubble.jpg', alt: 'A single bright star with four thin spikes of light, among a few faint stars.', credit: 'Proxima Centauri, ESA/Hubble and NASA, CC BY 4.0', links: [['Meet a star', '/stars'], ['Compare two stars', '/stars/compare'], ['Fly to the nearest stars', '/explore?go=neighbourhood']] },
   { name: 'Other worlds', scale: 'From 4 light years to hundreds', text: 'Planets round other stars: some photographed, some hot enough to melt rock, some where water could be. Each with its figures and sources.', src: '/img/exoplanets/pds-70-b.jpg', alt: 'An orange ring of dust seen at a slant, with a young planet as a bright point inside it.', credit: 'PDS 70 b, ESO/A. Müller et al., CC BY 4.0', links: [['Choose a world', '/exoplanets']] },
   { name: 'Galaxies and nebulae', scale: 'From the Milky Way out to other galaxies', text: 'One page for each famous object beyond the stars: its distance, size and kind, a real photograph, and where each figure comes from.', src: whirl.photo.src, alt: whirl.photo.alt, credit: `${whirl.name}, ${plainCredit(whirl.photo.caption)}`, links: [['All the galaxies and nebulae', '/deep-sky'], ['Messier catalogue', '/deep-sky/messier'], ['Charts of the galaxies', '/atlas/galaxies']] },
-  { name: 'Black holes', scale: 'From 1,560 light years to 54 million', text: 'Two have had their picture taken: the one at the middle of our own galaxy, and a far heavier one in Messier 87. The lessons say what they are, and what it would be like to fall in.', src: '/img/learn/m87-black-hole-eht.jpg', alt: 'A soft orange ring of light, brighter along its lower edge, round a dark middle.', credit: 'Messier 87’s black hole, Event Horizon Telescope Collaboration, CC BY 4.0', links: [['Ours: Sagittarius A*', '/deep-sky/sagittarius-a-star'], ['Messier 87', '/deep-sky/messier-87'], ['What a black hole is', '/learn/what-a-black-hole-is'], ['Falling in', '/learn/falling-into-a-black-hole']] },
-  { name: 'As far as anyone can see', scale: 'Light that set out more than 13 billion years ago', text: 'The farthest galaxies are red smudges, seen as they were when the universe was young. Behind them, in every direction, is the oldest light there is.', src: '/img/learn/hubble-ultra-deep-field.jpg', alt: 'Hundreds of small galaxies of many shapes and colours, scattered over black.', credit: 'The Hubble Ultra Deep Field, plainly credited on Sources', links: [['The oldest light', '/learn/the-oldest-light'], ['How big is the universe?', '/learn/how-big-is-the-universe'], ['Its history so far', '/learn/the-history-of-the-universe']] },
+  { name: 'Black holes', scale: 'The nearest known is 1,560 light years away', text: 'Two have had their picture taken: the one at the middle of our own galaxy, and a far heavier one in Messier 87. The lessons say what they are, and what it would be like to fall in.', src: '/img/learn/m87-black-hole-eht.jpg', alt: 'A soft orange ring of light, brighter along its lower edge, round a dark middle.', credit: 'Messier 87’s black hole, Event Horizon Telescope Collaboration, CC BY 4.0', links: [['Ours: Sagittarius A*', '/deep-sky/sagittarius-a-star'], ['Messier 87', '/deep-sky/messier-87'], ['What a black hole is', '/learn/what-a-black-hole-is'], ['Falling in', '/learn/falling-into-a-black-hole']] },
+  { name: 'As far as anyone can see', scale: 'Light that set out more than 13 billion years ago', text: 'The farthest galaxies are red smudges, seen as they were when the universe was young. Behind them, in every direction, is the oldest light there is.', src: '/img/learn/hubble-ultra-deep-field.jpg', alt: 'Hundreds of small galaxies of many shapes and colours, scattered over black.', credit: 'The Hubble Ultra Deep Field, NASA, ESA, and S. Beckwith (STScI) and the HUDF Team, CC BY 4.0', links: [['The oldest light', '/learn/the-oldest-light'], ['How big is the universe?', '/learn/how-big-is-the-universe'], ['Its history so far', '/learn/the-history-of-the-universe']] },
 ];
 ---
 <Reading title="The Universe" path="/universe" description="Every place on Heliocodex in order of distance: the Solar System, the stars, and the galaxies and nebulae beyond, each with real photographs and measured figures.">
@@ -26,7 +26,7 @@ const parts: { name: string; scale: string; text: string; src: string; alt: stri
   <ol class="u-list">
     {parts.map((p) => (
       <li class="u-part">
-        <img src={p.src} alt={p.alt} loading="lazy" decoding="async" />
+        <img src={p.src} alt={p.alt} class:list={{ whole: p.src.includes('universe-jupiter') }} loading="lazy" decoding="async" />
         <div class="u-t">
           <p class="u-scale">{p.scale}</p>
           <h2>{p.name}</h2>
@@ -42,6 +42,7 @@ const parts: { name: string; scale: string; text: string; src: string; alt: stri
     <ul class="u-how">
       {[['Spacecraft', '/spacecraft', '/img/learn/galileo-checkout-1989.jpg', 'What we sent there, and what it saw.'], ['Telescopes', '/telescopes', '/img/learn/hubble-in-orbit-2009.jpg', 'What we look with, on the ground and above it.'], ['How we found out', '/history', '/img/learn/galileo-moon-drawings-1610.jpg', 'The moments when someone worked it out.'], ['Who found it out', '/discovery', '/img/learn/henrietta-leavitt-1898.jpg', 'The people, by when they lived.']].map(([n, h, i, t]) => <li><a href={h}><img src={i} alt="" loading="lazy" decoding="async" /><b>{n}</b></a><span>{t}</span></li>)}
     </ul>
+    <p class="u-credit">Pictures: the Galileo spacecraft before launch, 1989, and the Hubble Space Telescope in 2009, NASA; Galileo’s drawings of the Moon, 1610, and Henrietta Swan Leavitt in about 1898, public domain. Full credits on <a href="/sources">Sources</a>.</p>
   </section>
 </Reading>
 
@@ -52,6 +53,7 @@ const parts: { name: string; scale: string; text: string; src: string; alt: stri
   .u-part { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2rem 3rem; align-items: center; }
   .u-part:nth-child(even) img { order: 2; }
   .u-part img { width: 100%; height: clamp(240px, 28vw, 380px); object-fit: cover; display: block; background: #000; }
+  .u-part img.whole { object-fit: contain; }
   .u-scale { font: 400 .9375rem/1.4 var(--mono); letter-spacing: .06em; color: var(--accent); margin: 0 0 .4rem; }
   .u-t h2 { font: 350 clamp(1.7rem, 3vw, 2.4rem)/1.1 'Fraunces Variable', 'Fraunces Fallback', Georgia, serif; margin: 0 0 .6rem; }
   .u-text { font: 400 1.08rem/1.55 var(--serif); color: var(--ink-soft); margin: 0 0 1rem; max-width: 34rem; }
@@ -69,5 +71,5 @@ const parts: { name: string; scale: string; text: string; src: string; alt: stri
   .u-how span { display: block; margin-top: .45rem; font: 400 1.0625rem/1.5 var(--serif); color: var(--ink-soft); }
   @media (max-width: 760px) { .u-how { grid-template-columns: repeat(2, minmax(0, 1fr)); } .u-how img { height: 150px; } }
   @media (min-width: 1500px) { .u-part img { height: 440px; } .u-part { gap: 2rem 4.5rem; } }
-  @media (max-width: 760px) { .u-part { grid-template-columns: minmax(0, 1fr); } .u-part:nth-child(even) img { order: 0; } }
+  @media (max-width: 760px) { .u-part { grid-template-columns: minmax(0, 1fr); } .u-part:nth-child(even) img { order: 0; } .u-list { gap: 2.2rem; } .u-part { gap: .9rem; } .u-part img { height: 168px; } .u-text { margin-bottom: .4rem; } }
 </style>
