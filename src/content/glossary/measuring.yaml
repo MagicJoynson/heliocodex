@@ -18,6 +18,11 @@ terms:
     more: "It measures distance, not time. One light year is about 63,241 au, and the nearest star beyond the Sun is 4.25 light years away."
     see: [astronomical-unit, parsec, speed-of-light]
     lesson: measuring-distance
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "JPL, astronomical constants (our sums for the distance and au)", url: "https://ssd.jpl.nasa.gov/astro_par.html" }
+        - { label: "NASA Goddard, the nearest star", url: "https://imagine.gsfc.nasa.gov/features/cosmic/nearest_star_info.html" }
   - id: parsec
     term: Parsec
     also: [pc, kiloparsec, megaparsec]
@@ -118,6 +123,10 @@ terms:
     also: [Dec]
     short: "The sky's version of latitude, from +90° at the north celestial pole to -90° at the south."
     see: [right-ascension, celestial-equator]
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, Basics of Space Flight, reference systems", url: "https://science.nasa.gov/learn/basics-of-space-flight/chapter2-2/" }
   - id: zenith
     term: Zenith
     short: "The point in the sky straight above your head."

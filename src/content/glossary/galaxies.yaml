@@ -44,6 +44,11 @@ terms:
     more: "It has more than 50 known members spread over about 10 million light years. The Milky Way and Andromeda are much the largest."
     see: [milky-way, galaxy-cluster]
     lesson: kinds-of-galaxy
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, galaxies", url: "https://science.nasa.gov/universe/galaxies/" }
+        - { label: "NASA Goddard, the Local Group", url: "https://imagine.gsfc.nasa.gov/features/cosmic/local_group_info.html" }
   - id: galaxy-cluster
     term: Galaxy cluster
     short: "Hundreds or thousands of galaxies held together by gravity."

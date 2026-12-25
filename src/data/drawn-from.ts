@@ -19,7 +19,7 @@ export const DRAWN: Record<string, Drawn> = {
   europa: { kind: 'reconstructed', short: 'Galileo and Voyager (USGS)', line: 'A mosaic of Galileo and Voyager pictures (USGS), in the grey they were taken in. The poles are filled in' },
   ganymede: { kind: 'reconstructed', short: 'Galileo and Voyager (USGS)', line: 'A mosaic of Galileo and Voyager pictures (USGS), in the grey they were taken in. The poles are filled in' },
   callisto: { kind: 'reconstructed', short: 'Galileo and Voyager (USGS)', line: 'A mosaic of Galileo and Voyager pictures (USGS), in the grey they were taken in. The poles are filled in' },
-  titan: { kind: 'reconstructed', short: 'Cassini (NASA, USGS)', line: 'A map from Cassini pictures (NASA, USGS), in the grey they were taken in. The poles are filled in' },
+  titan: { kind: 'reconstructed', short: 'Cassini (NASA, USGS)', line: 'A map by the Cassini imaging team from its own pictures, published by USGS, in the grey they were taken in. The poles are filled in' },
   enceladus: { kind: 'reconstructed', short: 'Cassini (NASA)', line: 'A map from Cassini pictures (NASA). We turned NASA’s exaggerated colour down and filled the gaps' },
   dione: { kind: 'reconstructed', short: 'Cassini (NASA)', line: 'A map from Cassini pictures (NASA). We turned NASA’s exaggerated colour down and filled the gaps' },
   rhea: { kind: 'reconstructed', short: 'Cassini (NASA)', line: 'A map from Cassini pictures (NASA). We turned NASA’s exaggerated colour down and filled the gaps' },

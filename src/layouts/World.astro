@@ -320,16 +320,10 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
       .top { position: fixed; z-index: 10; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 16px; height: 56px; padding: 0 max(clamp(16px, 4vw, 48px), calc((100% - var(--page)) / 2 + clamp(16px, 4vw, 48px))); background: rgba(7,8,13,.9); backdrop-filter: blur(6px); border-bottom: 1px solid rgba(236,231,220,.14); }
             .top .find { --hd-h: 56px; }
       .top a { color: var(--ink); text-decoration: none; }
-      .wnav { display: flex; gap: clamp(12px, 1.6vw, 22px); }
-      .wnav a { color: var(--ink-soft); }
       /* the opening words sit over the brightest view of the planet: a soft shade behind them keeps them readable */
       main > .beat:first-of-type { position: relative; isolation: isolate; }
       main > .beat:first-of-type :is(h1, p) { text-shadow: 0 1px 3px rgba(0,0,0,.55), 0 2px 24px rgba(0,0,0,.55); }
-      .wgroup { display: flex; gap: clamp(12px, 1.6vw, 22px); }
-      .wgroup + .wgroup { padding-left: clamp(12px, 1.6vw, 22px); border-left: 1px solid rgba(255,255,255,.22); }
-      .wgroup[data-group='explore'] a { color: var(--ink); }
       .wmenu-h { font: 400 1.0625rem/1 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink-faint, #a8a296); margin: 12px 16px 2px; }
-      .wnav a[aria-current] { color: var(--ink); }
       .wmenu-btn { display: none; font: 400 1.0625rem/1 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink); background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.25); border-radius: 999px; padding: 9px 14px; cursor: pointer; }
       .wmenu { position: fixed; z-index: 11; top: 54px; right: clamp(16px, 4vw, 48px); display: grid; width: min(22rem, calc(100vw - 32px)); background: rgba(8,8,10,.96); border: 1px solid rgba(255,255,255,.16); padding: 6px 0; font: 400 1.02rem/1 var(--serif, 'Spectral', 'Spectral Fallback', Georgia, serif); }
       .wmenu[hidden] { display: none; }
@@ -362,10 +356,6 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
       .g-sun { position: absolute; left: -18px; bottom: -9px; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle, #ffd27a, #f39a2e 70%); }
       .g-track i { position: absolute; left: calc(var(--x) * 100%); bottom: -4px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: color-mix(in srgb, var(--ink, #ece7dc) 35%, transparent); }
       .g-track i.me { width: 13px; height: 13px; margin-left: -6.5px; bottom: -7px; background: var(--accent, #e9c48a); box-shadow: 0 0 12px color-mix(in srgb, var(--accent, #e9c48a) 60%, transparent); }
-      .g-facts { margin: 0; display: grid; gap: 0; }
-      .g-facts div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1rem; padding: .5rem 0; border-top: 1px solid color-mix(in srgb, var(--ink, #ece7dc) 8%, transparent); }
-      .g-facts dt { font: 400 .9375rem/1.6 'IBM Plex Mono', 'Plex Fallback', monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft, #a8a296); }
-      .g-facts dd { margin: 0; font: 300 1rem/1.45 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink, #ece7dc); }
       .more-go2 { margin: 2rem 0 0; }
       /* lessons: the one that looks at this world, large, the rest of its own beside it */
       .ml-about { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 0 3rem; align-items: start; }
@@ -382,33 +372,17 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
       .ml-rest a { display: grid; gap: .3rem; padding: 1rem 0 1.1rem; border-bottom: 1px solid color-mix(in srgb, var(--ink, #ece7dc) 10%, transparent); text-decoration: none; color: var(--ink, #ece7dc); }
       .ml-rest li:first-child a { padding-top: 0; }
       .ml-rest .name { font: 400 1.2rem/1.25 'Spectral', 'Spectral Fallback', Georgia, serif; }
-      .ml-lead:hover .name, .ml-rest a:hover .name, .ml-mentions a:hover .name { color: var(--accent, #e9c48a); }
-      .ml-mentions { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .9rem 2.4rem; }
-      .ml-mentions a { display: grid; gap: .15rem; text-decoration: none; color: var(--ink, #ece7dc); }
-      .ml-mentions .name { font: 400 1.1rem/1.3 'Spectral', 'Spectral Fallback', Georgia, serif; }
+      .ml-lead:hover .name, .ml-rest a:hover .name { color: var(--accent, #e9c48a); }
       .ml-pic { position: relative; display: block; overflow: hidden; border-radius: 3px; background: #000; }
       .ml-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
       .ml-pic img.face { object-fit: contain; transform: scale(.85); }
-      @media (max-width: 980px) { .glance { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .g-facts { grid-column: 1 / -1; } }
+      @media (max-width: 980px) { .glance { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
       @media (max-width: 760px) {
         .glance { grid-template-columns: minmax(0, 1fr); }
-        .g-facts div { grid-template-columns: 8.5rem minmax(0, 1fr); }
         .ml-about { grid-template-columns: minmax(0, 1fr); }
         .ml-rest { margin-top: 1.4rem; }
         .ml-rest li:first-child a { padding-top: 1rem; border-top: 1px solid color-mix(in srgb, var(--ink, #ece7dc) 10%, transparent); }
-        .ml-mentions { display: grid; gap: .9rem; }
       }
-      .more-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
-      .more-cards a { display: grid; gap: .6rem; text-decoration: none; color: var(--ink, #ece7dc); }
-      .more-cards .pic { display: block; position: relative; aspect-ratio: 16 / 9; background: radial-gradient(circle at 30% 30%, #2a2217, #0b0b0c 70%); overflow: hidden; border-radius: 3px; }
-      .more-cards img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-      .more-cards img.face { object-fit: contain; padding: 3% 0; background: #000; }
-      .more-cards .name { font: 400 1.2rem/1.25 'Spectral', 'Spectral Fallback', Georgia, serif; }
-      .more-cards a:hover .name { color: var(--accent, #e9c48a); }
-      .more-cards .line { font: 300 .95rem/1.5 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink-soft, #a8a296); }
-      .wfoot { position: relative; z-index: 5; display: flex; flex-wrap: wrap; gap: 10px 22px; padding: 28px var(--pad) 36px; background: rgba(0,0,0,.7); font: 400 1.0625rem/1.4 'Spectral', 'Spectral Fallback', Georgia, serif; }
-      .wfoot a { color: var(--ink-soft); text-decoration: none; }
-      .wfoot a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
       .wmenu a { color: var(--ink); text-decoration: none; padding: 14px 18px; }
       .wmenu a:hover { background: rgba(255,255,255,.06); }
       .top a:hover { text-decoration: underline; text-underline-offset: 4px; }
