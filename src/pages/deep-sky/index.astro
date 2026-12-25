@@ -10,6 +10,8 @@ const FIRST = 'andromeda-galaxy', first = DEEP_SKY.find((d) => d.id === FIRST)!;
 const galaxies = DEEP_SKY.filter((d) => /galaxy/i.test(d.kind) && d.id !== FIRST);
 const clusters = DEEP_SKY.filter((d) => /^(globular|open) cluster|star cloud/i.test(d.kind));
 const nebulae = DEEP_SKY.filter((d) => d.id !== FIRST && !galaxies.includes(d) && !clusters.includes(d));
+// a large tile for an object known by a name and with a picture that can carry it; the rest of the catalogue is a compact list
+const large = (d: (typeof DEEP_SKY)[number]) => !/^Messier \d/.test(d.name) && (!!OPEN_PHOTOS[d.id] || !d.id.startsWith('messier-'));
 const groups = [['Galaxies', galaxies], ['Nebulae and their remains', nebulae], ['Star clusters and clouds', clusters]] as const;
 // On a phone a tile is under half the screen, about 5 by 3, and the picture covers it: a wide panorama is
 // drawn much wider than its tile, so it asks for more.
@@ -28,7 +30,7 @@ const tile = (d: (typeof DEEP_SKY)[number]) => {
     <section class="ds-group">
       <h2>{title}</h2>
       <ul class="ds-list">
-        {list.filter((d) => !/^Messier \d/.test(d.name)).map((d) => (
+        {list.filter(large).map((d) => (
           <li>
             <a href={`/deep-sky/${d.id}`}>
               <img {...tile(d)} alt="" loading="lazy" />
@@ -38,11 +40,11 @@ const tile = (d: (typeof DEEP_SKY)[number]) => {
           </li>
         ))}
       </ul>
-      {list.some((d) => /^Messier \d/.test(d.name)) && (
+      {list.some((d) => !large(d)) && (
         <>
           <h3 class="ds-more">More from the Messier catalogue</h3>
           <ul class="ds-compact" data-phone-fold="4" data-phone-fold-what="from the Messier catalogue">
-            {list.filter((d) => /^Messier \d/.test(d.name)).map((d) => (
+            {list.filter((d) => !large(d)).map((d) => (
               <li>
                 <a href={`/deep-sky/${d.id}`}>
                   <img src={`/img/thumbs/ds/${d.id}.jpg`} alt="" width="64" height="64" loading="lazy" />

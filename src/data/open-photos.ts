@@ -77,7 +77,7 @@ export const OPEN_PHOTOS: Record<string, OpenPhoto> = {
     width: 2560, height: 1720, tallWidth: 1170, tallHeight: 1034, widest: 3, under: .22, at: '50% 46%', middle: [.51, .48],
     alt: 'A tilted spiral galaxy with a large cream-coloured core and thin blue arms winding round it against a dark sky.',
     kind: 'photograph', kindSays: 'A photograph.',
-    caption: 'Messier 81, a mosaic from the Hubble Space Telescope, taken between 2004 and 2006 in blue, visible and infrared light.',
+    caption: 'Bode’s Galaxy, a mosaic from the Hubble Space Telescope, taken between 2004 and 2006 in blue, visible and infrared light.',
     credit: 'NASA, ESA and the Hubble Heritage Team (STScI/AURA). Acknowledgment: A. Zezas and J. Huchra (Harvard-Smithsonian Center for Astrophysics), CC BY 4.0', source: 'https://esahubble.org/images/heic0710a/', licenceRead: '2026-12-25',
   },
   'cigar-galaxy': {

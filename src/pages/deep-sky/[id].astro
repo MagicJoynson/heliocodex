@@ -37,7 +37,9 @@ const readFrom = () => {
   return [names.length ? `${names.join(' and ')} page${pages > 1 ? 's' : ''}` : '', papers ? `the paper${papers > 1 ? 's' : ''}` : ''].filter(Boolean).join(' and ');
 };
 const crumbs: [string, string][] = [['Galaxies and nebulae', '/deep-sky']];
-const headHtml = head({ crumbs, name: d.name, kind: `${d.kind} in ${d.constellation}`, lead: d.lead });
+// an object known by a name says its catalogue number in the line under it
+const kindLine = `${d.m && !d.name.startsWith('Messier') ? `Messier ${d.m}, ${d.kind.charAt(0).toLowerCase()}${d.kind.slice(1)}` : d.kind} in ${d.constellation}`;
+const headHtml = head({ crumbs, name: d.name, kind: kindLine, lead: d.lead });
 const wide = d.photo.width / d.photo.height > 2;
 const opens = OPEN_PHOTOS[d.id]; // the photograph this page opens on, across the whole width
 const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -49,7 +51,7 @@ const showContents = d.chapters.length >= 3 || (d.pending ?? []).length > 0;
 <Reading jsonld={recordLd({ path: `/deep-sky/${d.id}`, name: d.name, description: d.summary, kind: d.kind, trail: crumbs })} title={`${d.name}: ${d.kind.toLowerCase()}`} path={`/deep-sky/${d.id}`} description={d.summary}>
   <article class="rec deep-record">
     {opens
-      ? <OpenPhoto id={d.id} photo={opens} crumbs={crumbs} name={d.name} kind={`${d.kind} in ${d.constellation}`} lead={d.lead} bar={bar} />
+      ? <OpenPhoto id={d.id} photo={opens} crumbs={crumbs} name={d.name} kind={kindLine} lead={d.lead} bar={bar} />
       : <><Fragment set:html={headHtml} /><Fragment set:html={bar} /></>}
     <section class:list={['rec-top', { 'no-pic': wide || opens }]} id="data">
       {!wide && !opens && (
