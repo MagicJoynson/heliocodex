@@ -417,9 +417,19 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     if (id === 'arrokoth') return poleOf(id).multiplyScalar(-1).toArray() as V3;
     // Eros: from over a pole, where its long outline and the saddle in it show
     if (id === 'eros') { const at = system.pos(id), pole = poleOf(id); return (at && vdot(pole.toArray() as V3, at) > 0 ? pole.negate() : pole).toArray() as V3; }
+    // Titan's map is pieced from passes that do not match: of the sides where few joins show, the one the Sun lights best now
+    if (id === 'titan') {
+      const at = system.pos(id);
+      if (!at) return null;
+      const toS = norm(scale(at, -1));
+      return ([[-25, 90], [-35, 278], [-35, 320], [-30, 40]] as const).map(([la, lo]) => onGround(id, la, lo)).reduce((a, b) => (vdot(b, toS) > vdot(a, toS) ? b : a));
+    }
     const f = FACE[id];
-    if (!f) return null;
-    const lat = THREE.MathUtils.degToRad(f[0]), lon = THREE.MathUtils.degToRad(f[1]);
+    return f ? onGround(id, f[0], f[1]) : null;
+  }
+  /** the way out from a world's centre through that latitude and longitude, now */
+  function onGround(id: string, latDeg: number, lonDeg: number): V3 {
+    const lat = THREE.MathUtils.degToRad(latDeg), lon = THREE.MathUtils.degToRad(lonDeg);
     const v = new THREE.Vector3(Math.cos(lat) * Math.cos(lon), Math.sin(lat), -Math.cos(lat) * Math.sin(lon));
     const b = system.body(id);
     if (b?.kind === 'moon' && b.parent && b.orbit.type === 'kepler') v.applyQuaternion(moonFrame(id, b.orbit as KeplerOrbit, b.parent, system.jd(), new THREE.Quaternion()));
