@@ -409,8 +409,14 @@ export function draw(ctx: CanvasRenderingContext2D, w: number, h: number, data: 
   // the planets, the Moon and the Sun are named first, all together, so that no name covers another or another body. They may stand in the
   // fading edge of the sky, but never over the words on the picture: one with no room goes without its name (it can still be touched, and is in the list below)
   const bodyNames = wanted.filter((l) => l.must !== undefined), lines: Spot['line'][] = [];
+  const chosen = picked ? marks.find((k) => k.id === picked.id && !k.hid) : undefined;
   const spotsFor = placeNames(
-    bodyNames.map((l) => { ctx.font = l.font; return { x: l.x - l.must!, y: l.y, disc: l.disc!, reach: l.must!, wide: ctx.measureText(l.text).width, left: l.endAt !== undefined }; }),
+    bodyNames.map((l) => {
+      ctx.font = l.font;
+      // the one that is chosen has a ring round it, and its name stands outside the ring
+      const x = l.x - l.must!, ring = chosen && Math.hypot(x - chosen.x, l.y - chosen.y) < 1 ? chosen.r + 9 : 0;
+      return { x, y: l.y, disc: Math.max(l.disc!, ring && ring + 1), reach: Math.max(l.must!, ring && ring + 5), wide: ctx.measureText(l.text).width, left: l.endAt !== undefined };
+    }),
     (b) => (sits(b, true) && clear(b) ? 0 : sits(b, false) && !behindWords(b) && !(capBox && meets(b, capBox)) ? 1 : null),
     (b) => b.x > 0 && b.x < w && b.y > 0 && b.y < h,
   );
