@@ -551,7 +551,7 @@ import { groups } from '../lib/nav';
       };
 
       const params = new URLSearchParams(location.search);
-      const linkedTo = params.has('go') || params.has('view'); // a link that names a place goes in without the click
+      const linkedTo = params.has('go') || params.has('view') || params.has('heavy'); // a link that names a place goes in without the click
       // coming back to the 3D view in the same tab, with nowhere asked for: carry on from where you were
       if (!params.has('go') && !params.has('view') && !params.has('tour')) { try { const at = sessionStorage.getItem('hc-at'); if (at) params.set('go', at); } catch {} }
       // nowhere asked for, here or earlier in this tab: the opening. Nobody waits for it; a drag, scroll or key goes straight on
