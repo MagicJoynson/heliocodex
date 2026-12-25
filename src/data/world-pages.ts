@@ -196,7 +196,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
       caption: '<b data-k="photograph">A photograph.</b> Callisto from NASA’s Galileo spacecraft. The bright spots are craters, where impacts dug up cleaner ice. Credit: NASA/JPL/DLR.',
     },
     near: {
-      src: '/img/learn/callisto-har-crater-galileo-1997.jpg', width: 1100, height: 1060,
+      src: '/img/learn/callisto-har-crater-galileo-1997.jpg', width: 1100, height: 1113,
       alt: 'Rough grey ground crowded with craters, with a large ringed crater in the middle and a sharper one on its edge.',
       caption: '<b data-k="photograph">A photograph.</b> Har crater on Callisto, taken by NASA’s Galileo spacecraft on 25 June 1997. Har is the worn double ring in the middle, 50 km across; a younger crater has broken its edge. The picture shows about 100 km of ground from side to side. Credit: NASA/JPL/University of Arizona.',
     },

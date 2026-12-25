@@ -630,6 +630,7 @@ import { groups } from '../lib/nav';
       const lightText = (m: number) => { const sec = m / 299_792_458; return sec < 1 ? '' : sec < 90 ? `Light takes ${Math.round(sec)} s` : sec < 5400 ? `Light takes ${Math.round(sec / 60)} min` : sec < 172800 ? `Light takes ${(sec / 3600).toFixed(1)} h` : ''; };
       const startedAt = performance.now();
       try {
+        let veilT = 0;
         world = await createWorld({
           onViewLeft() { const u = new URL(location.href); if (u.searchParams.has('view')) { u.searchParams.delete('view'); history.replaceState(history.state, '', u); } },
           canvas: $('space') as HTMLCanvasElement,
@@ -768,10 +769,14 @@ import { groups } from '../lib/nav';
             try { sessionStorage.setItem('hc-at', id); } catch {}
             const u = new URL(location.href); u.searchParams.set('go', id); u.searchParams.delete('d'); history.replaceState(history.state, '', u);
           },
-          onJump() {
-            // reduced motion: the view has jumped; let it come up out of black instead
-            const v = $('veil');
-            v.classList.remove('lift'); void v.offsetWidth; v.classList.add('lift');
+          onJump(ready) {
+            // reduced motion, or a composed view: the camera has jumped; let it come up out of black instead
+            const v = $('veil'), lift = () => { v.classList.remove('hold', 'lift'); void v.offsetWidth; v.classList.add('lift'); };
+            clearInterval(veilT);
+            if (!ready) { lift(); return; }
+            const until = performance.now() + 8000;
+            v.classList.remove('lift'); v.classList.add('hold');
+            veilT = window.setInterval(() => { if (ready() || performance.now() > until) { clearInterval(veilT); lift(); } }, 150);
           },
           onArrive() {
             body.classList.add('in', 'arrived');
@@ -832,7 +837,7 @@ import { groups } from '../lib/nav';
         // the guide: lessons, facts, glossary and atlas for wherever you are
         import('../lib/v2/margin/panel').then(({ mountMargin }) => mountMargin(world));
         // testing: ?debug exposes the engine to scripts
-        if (params.has('debug')) { (window as unknown as { __w: typeof world }).__w = world; body.classList.add('debug'); }
+        if (params.has('debug')) { (window as unknown as { __w: typeof world }).__w = world; (window as unknown as { __views: typeof VIEWS }).__views = VIEWS; body.classList.add('debug'); }
         // ?t=2027-01-01 sets the date (the Sky events links use it, with ?go=<planet>)
         if (params.get('t')) world.setTime(params.get('t'));
       } catch (e) {
@@ -1613,6 +1618,7 @@ import { groups } from '../lib/nav';
 
       /* a black veil that lifts after a jump, for reduced motion */
       .veil { position: fixed; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 1; }
+      .veil.hold { opacity: 1; }
       .veil.lift { animation: lift .45s ease-out; }
       @keyframes lift { from { opacity: 1; } to { opacity: 0; } }
 

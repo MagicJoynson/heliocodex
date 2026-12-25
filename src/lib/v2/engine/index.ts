@@ -51,6 +51,8 @@ export interface Layer {
   shadow?(id: string): string | undefined;
   /** Called as a trip starts, with where it is going: fetch what the arrival will need. */
   want?(id: string): void;
+  /** False while what was wanted for it has not arrived. */
+  ready?(id: string): boolean;
   /** Called when the view changes size: its height in CSS pixels and vertical field of view. */
   resize?(heightPx: number, fovDeg: number): void;
 }

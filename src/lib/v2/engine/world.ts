@@ -86,7 +86,7 @@ export function pickQuality(): Quality {
 /** metres above Mars below which the generated ground is drawn; above it the smooth globe stands in */
 const GENERATED_FROM = 1.5e6;
 
-export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r: Readout) => void; onArrive?: () => void; onLost?: () => void; onJump?: () => void; /** with this set, a tap on a world selects it (the page shows a card with Fly here) instead of flying at once; null is a tap on empty sky */ onSelect?: (a: { id: string; name: string; metres: number } | null) => void; onFocus?: (id: string, name: string) => void; /** a trip has ended, by arriving, a jump or Stop */ onTripEnd?: () => void; /** the view was let go of */ onViewLeft?: () => void; forceWebGL?: boolean; quality?: Quality }) {
+export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r: Readout) => void; onArrive?: () => void; onLost?: () => void; onJump?: (/** hold the dark until this is true */ ready?: () => boolean) => void; /** with this set, a tap on a world selects it (the page shows a card with Fly here) instead of flying at once; null is a tap on empty sky */ onSelect?: (a: { id: string; name: string; metres: number } | null) => void; onFocus?: (id: string, name: string) => void; /** a trip has ended, by arriving, a jump or Stop */ onTripEnd?: () => void; /** the view was let go of */ onViewLeft?: () => void; forceWebGL?: boolean; quality?: Quality }) {
   const quality = o.quality ?? pickQuality();
   // Reversed-z only gains precision with a float depth buffer, which three.js gives us on WebGPU.
   // On WebGL 2 the canvas depth is 24-bit integer, so there a logarithmic buffer is the better choice.
@@ -954,11 +954,12 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   };
   const lensFov = (deg: number) => Math.min(100, camera.aspect >= 1 ? deg : THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(deg / 2)) / camera.aspect)));
   const setLens = (fov: number) => { if (Math.abs(camera.fov - fov) < 1e-3) return; camera.fov = fov; flight.setFov(fov); camera.updateProjectionMatrix(); for (const l of layers) sizeLayer(l); };
-  const holdView = () => { const s = standAt(view!, where); flight.standAt(s.eye, s.look, s.up); // an upright pair needs height, not width
+  const holdView = () => { const s = standAt(view!, where); flight.standAt(s.eye, s.look, s.up); if (view!.lift && !mapFades.some((f) => f.id === view!.at)) setDim(view!.at, view!.lift); // an upright pair needs height, not width
     setLens(view!.stand.kind === 'pair' && camera.aspect < 1 ? view!.lens * 1.3 : lensFov(view!.lens)); };
   /** the picture is let go of: the ordinary lens again */
   const leaveView = () => {
     if (!view) return;
+    if (view.lift) setDim(view.at, 1);
     view = null;
     setLens(THREE.MathUtils.clamp(55 / Math.min(1, camera.aspect * 1.3), 55, 78));
     forceCtx = true;
@@ -1603,7 +1604,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       entered = true;
       holdView();
       forceCtx = true;
-      o.onJump?.();
+      // the picture comes up only once both worlds wear their maps
+      o.onJump?.(() => [v.from, v.at].every((id) => layers.every((l) => l.ready?.(id) ?? true) && (lits.get(id)?.dim.value ?? 1) > 0.99));
       o.onFocus?.(focusKey, focusName);
       return true;
     },

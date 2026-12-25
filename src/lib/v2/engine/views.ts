@@ -13,24 +13,23 @@ export interface View {
   from: string;
   at: string;
   /** degrees the shorter side of the screen takes in: small is a long lens */
-  lens: number;
+  lens: number; /** the subject is shown this much brighter, as a camera set for it would */ lift?: number;
   /** a fixed moment, or the hours one orbit takes, so a time near now with the subject well lit can be picked */
   time?: string;
   orbitHours?: number;
   stand:
-    | { kind: 'horizon'; height: number /* km */; above: number /* degrees from the horizon to the subject's middle */; low: number /* degrees the middle of the picture lies under the subject */; aside?: number }
+    | { kind: 'horizon'; height: number /* km */; above: number /* degrees from the horizon to the subject's middle */; low: number /* degrees the middle of the picture lies under the subject */; aside?: number; round?: number }
     | { kind: 'rings'; radii: number; lift: number; round: number }
-    | { kind: 'pair'; far: number /* times the distance between them */ };
+    | { kind: 'pair'; radii: number; off: number /* times the distance between them */ };
 }
 
 export const VIEWS: View[] = [
-  { id: 'earthrise', name: 'Earthrise', from: 'moon', at: 'earth', lens: 13, time: '1968-12-24T16:38:00Z', why: 'The Earth on the day Apollo 8’s crew photographed it rising over the Moon', stand: { kind: 'horizon', height: 110, above: 2.6, low: 1.2, aside: 1.6 } },
+  { id: 'earthrise', name: 'Earthrise', from: 'moon', at: 'earth', lens: 13, lift: 1.35, time: '1968-12-24T16:38:00Z', why: 'The Earth on the day Apollo 8’s crew photographed it rising over the Moon', stand: { kind: 'horizon', height: 1700, above: 4, low: 1.2, aside: 1.6 } },
   { id: 'saturn-rings', name: 'Under Saturn’s rings', from: 'saturn', at: 'saturn', lens: 62, why: 'The rings are 270,000 km across, and mostly only about 10 m thick', stand: { kind: 'rings', radii: 2.5, lift: 7, round: 62 } },
-  { id: 'jupiter-from-io', name: 'Jupiter from Io', from: 'io', at: 'jupiter', lens: 42, orbitHours: 42.5, why: 'From Io, Jupiter is nearly forty full Moons wide', stand: { kind: 'horizon', height: 40, above: 13, low: 2.5 } },
-  { id: 'saturn-from-iapetus', name: 'Saturn from Iapetus', from: 'iapetus', at: 'saturn', lens: 11, orbitHours: 1904, why: 'Its tilted path gives Iapetus a view of the rings the inner moons never get', stand: { kind: 'horizon', height: 60, above: 3, low: 1.4, aside: 1.2 } },
-  { id: 'uranus-from-miranda', name: 'Uranus from Miranda', from: 'miranda', at: 'uranus', lens: 48, orbitHours: 33.9, why: 'Uranus is tipped right over on its side, and its moons circle it that way', stand: { kind: 'horizon', height: 15, above: 15, low: 3 } },
-  { id: 'neptune-from-triton', name: 'Neptune from Triton', from: 'triton', at: 'neptune', lens: 24, orbitHours: 141, why: 'Triton is the only large moon that goes round its planet backwards', stand: { kind: 'horizon', height: 40, above: 6.5, low: 1.5 } },
-  { id: 'pluto-and-charon', name: 'Pluto and Charon', from: 'pluto', at: 'charon', lens: 21, orbitHours: 153.3, why: 'Charon is half Pluto’s width, and they always show each other the same face', stand: { kind: 'pair', far: 3.4 } },
+  { id: 'jupiter-from-io', name: 'Jupiter from Io', from: 'io', at: 'jupiter', lens: 42, orbitHours: 42.5, why: 'From Io, Jupiter is nearly forty full Moons wide', stand: { kind: 'horizon', height: 1800, above: 14, low: 3 } },
+  { id: 'saturn-from-iapetus', name: 'Saturn from Iapetus', from: 'iapetus', at: 'saturn', lens: 8, orbitHours: 1904, why: 'Its tilted path gives Iapetus a view of the rings the inner moons never get', stand: { kind: 'horizon', height: 700, above: 2.6, low: 1, round: 90 } },
+  { id: 'neptune-from-triton', name: 'Neptune from Triton', from: 'triton', at: 'neptune', lens: 24, orbitHours: 141, why: 'Triton is the only large moon that goes round its planet backwards', stand: { kind: 'horizon', height: 1400, above: 7, low: 1.5, round: 90 } },
+  { id: 'pluto-and-charon', name: 'Pluto and Charon', from: 'pluto', at: 'charon', lens: 32, orbitHours: 153.3, why: 'Charon is half Pluto’s width, and they always show each other the same face', stand: { kind: 'pair', radii: 4.4, off: 22 } },
 ];
 
 export interface Where { pos: (id: string) => V3; radius: (id: string) => number; sun: () => V3; ringPole: () => V3; north: V3; tall: () => boolean }
@@ -54,7 +53,8 @@ export function standAt(v: View, w: Where): Stand {
     const R = w.radius(v.from), h = s.height * 1000, line = norm(sub(at, from));
     // "up" is near the pole the worlds turn about, so bands and rings lie as we expect them, leaning towards the Sun so
     // that the ground under us is lit
-    const up = square(add(w.north, scale(square(norm(sub(w.sun(), from)), line, w.north), 0.7)), line, w.north);
+    // `round` carries us along the edge of the moon, to stand over better mapped or brighter ground
+    const up = turned(square(add(w.north, scale(square(norm(sub(w.sun(), from)), line, w.north), 0.7)), line, w.north), line, s.round ?? 0);
     const dip = Math.acos(R / (R + h));
     const a = -dip + s.above * D;
     const eye = add(from, scale(add(scale(up, Math.cos(a)), scale(line, Math.sin(a))), R + h));
@@ -76,15 +76,14 @@ export function standAt(v: View, w: Where): Stand {
     look = norm(add(look, scale(up, 0.1))); // the planet sits low, the rings sweep over
     return { eye, look, up: square(up, look, w.north) };
   }
-  // the two of them side by side (one above the other on an upright screen), seen mostly from the Sun's side
-  const line = norm(sub(at, from)), mid = add(from, scale(sub(at, from), 0.45));
-  const side = square(norm(sub(w.sun(), mid)), line, w.north);
-  const eye = add(mid, scale(side, len(sub(at, from)) * s.far));
-  const look = norm(sub(mid, eye));
-  let up = norm(cross(line, look));
-  if (dot(up, w.north) < 0) up = scale(up, -1);
-  // upright: turned a quarter, a little off true so it does not look ruled
-  if (w.tall()) up = turned(line, look, 12);
+  // close behind the nearer one, the other beyond its edge, seen from the Sun's side of the line between them
+  const line = norm(sub(at, from)), side = square(norm(sub(w.sun(), from)), line, w.north);
+  const t = s.off * D, eye = sub(from, scale(add(scale(line, Math.cos(t)), scale(side, Math.sin(t))), w.radius(v.from) * s.radii));
+  const a = norm(sub(from, eye)), b = norm(sub(at, eye));
+  const look = norm(add(a, scale(sub(b, a), 0.55)));
+  // on a wide screen the two lie across it, a little off level; on an upright one, one above the other
+  const apart = square(sub(b, a), look, w.north), flat = square(w.north, apart, side);
+  const up = w.tall() ? turned(apart, look, 12) : turned(square(flat, look, side), look, 16);
   return { eye, look, up };
 }
 

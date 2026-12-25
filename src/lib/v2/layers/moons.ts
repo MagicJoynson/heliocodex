@@ -78,6 +78,8 @@ export interface MoonsLayer extends Layer {
   setOrbits(on: boolean): void;
   /** Fetch a moon's map now: a trip to it has begun. */
   want(id: string): void;
+  /** False while a moon's map is still on its way. */
+  ready(id: string): boolean;
   /** Stop drawing one moon here, because the engine is now drawing its real surface. */
   hide(id: string, hidden?: boolean): void;
   /** Tell the layer how tall the view is in CSS pixels and its vertical field of view, for sizing. */
@@ -316,6 +318,7 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
 
   return {
     want: wantMap,
+    ready: (id) => mapped.get(id)?.state !== 'loading',
     name: 'moons',
     count: n,
     attach(parent: unknown) { (parent as THREE.Object3D).add(group); },
