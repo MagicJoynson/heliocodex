@@ -6,13 +6,11 @@ import Reading from '../../layouts/Reading.astro';
 import OpenPhoto from '../../components/OpenPhoto.astro';
 import { SECTION_PHOTOS } from '../../data/open-photos';
 import { EPISODES } from '../../data/history';
-import { EVIDENCE, HUBBLE_1929 } from '../../data/evidence';
+import { DRAWN, EVIDENCE } from '../../data/evidence';
+import MomentDrawing from '../../components/MomentDrawing.astro';
 const list = [...EPISODES].sort((a, b) => a.year - b.year);
-// Hubble's figures of 1929, drawn again from the table in his paper
-const gx = (r: number) => 70 + r * 335, gy = (v: number) => 400 - v * .32;
-const GRAPH = '<b data-k="diagram">A diagram, from Hubble’s own figures.</b> The 24 galaxies in the table of his paper of 1929, and the line he settled on: 500 km a second faster for every million parsecs. A parsec is 3.26 light years. Credit: drawn by Heliocodex.';
 ---
-<Reading title="How we found out" path="/history" description="Discoveries in astronomy, each with its evidence: Galileo’s moons of Jupiter, the transits of Venus, Uranus, Neptune and the expanding Universe, each from its sources.">
+<Reading title="How we found out" path="/history" description="Discoveries in astronomy, each with its evidence: Galileo’s moons of Jupiter, the transits of Venus, Uranus, Neptune, the eclipse of 1919, the expanding Universe and the first gravitational wave, each from its sources.">
   <OpenPhoto id="venus-transit" photo={SECTION_PHOTOS['venus-transit']} name="How we found out" kind="Venus about to cross the Sun" kindHref="/history/transits-of-venus-1761-1769">
     <p>Some of what we know was found out on one night, or by one expedition, or by one paper. Here are some of those moments, each told only as far as its sources go.</p>
   </OpenPhoto>
@@ -20,10 +18,10 @@ const GRAPH = '<b data-k="diagram">A diagram, from Hubble’s own figures.</b> T
     {list.map((c) => {
       const e = EVIDENCE[c.id];
       return (
-        <li class:list={['moment', e ? `is-${e.shape}` : 'is-graph']}>
+        <li class:list={['moment', `is-${e?.shape ?? DRAWN[c.id].shape}`]}>
           <div class="m-head">
             <p class="m-when">{c.when}</p>
-            <h2><a href={`/history/${c.id}`}>{c.name.replace(/, 1[\d and]+$/, '')}</a></h2>
+            <h2><a href={`/history/${c.id}`}>{c.name.replace(/, (1|2)[\d and]+$/, '')}</a></h2>
           </div>
           <figure>
             {e ? (
@@ -35,18 +33,9 @@ const GRAPH = '<b data-k="diagram">A diagram, from Hubble’s own figures.</b> T
                 {e.marks?.map((m) => <span class={`m-mark ${m.side}`} style={`--x:${m.wide[0]}%;--y:${m.wide[1]}%;--tx:${m.tall[0]}%;--ty:${m.tall[1]}%`}>{m.says}</span>)}
               </div>
             ) : (
-              <svg class="m-graph" viewBox="0 0 800 552" role="img" aria-label="Hubble’s 24 galaxies set out by distance and speed. The farther ones are mostly moving away faster, along a sloping line.">
-                {[0, 500, 1000].map((v) => <Fragment><line x1="70" x2="780" y1={gy(v)} y2={gy(v)} class:list={['g-rule', { zero: v === 0 }]} /><text x="60" y={gy(v) + 6} text-anchor="end">{v.toLocaleString('en-GB')}</text></Fragment>)}
-                {[0, 1, 2].map((r) => <text x={gx(r)} y="508" text-anchor="middle">{r}</text>)}
-                <text x="780" y="540" text-anchor="end" class="g-ax">Distance, in millions of parsecs</text>
-                <text x="70" y="24" class="g-ax">Speed away from us, in km a second</text>
-                <line x1={gx(0)} y1={gy(0)} x2={gx(2.1)} y2={gy(1050)} class="g-fit" />
-                {HUBBLE_1929.map(([n, r, v]) => <circle cx={gx(r)} cy={gy(v)} r="6.5" class="g-dot"><title>{n}</title></circle>)}
-                <text x={gx(.275) + 14} y={gy(-220) + 2} class="g-name">Andromeda, coming towards us</text>
-                <text x={gx(2) - 14} y={gy(1090) + 2} text-anchor="end" class="g-name">Messier 60</text>
-              </svg>
+              <MomentDrawing id={c.id} />
             )}
-            <figcaption set:html={e ? e.caption : GRAPH} />
+            <figcaption set:html={(e ?? DRAWN[c.id]).caption} />
           </figure>
           <p class="m-lead">{c.lead}</p>
         </li>
@@ -71,11 +60,6 @@ const GRAPH = '<b data-k="diagram">A diagram, from Hubble’s own figures.</b> T
   .moment h2::after { content: none; }
   .moment h2 a { color: var(--ink); text-decoration-thickness: 1px; text-decoration-color: rgba(233,196,138,.5); text-underline-offset: .16em; }
   .moment .m-lead { margin: 0; font: 400 1.1875rem/1.55 var(--r-serif); color: var(--ink); max-width: 30rem; }
-  .m-graph text { font: 400 19px var(--r-serif); fill: var(--ink-soft); }
-  .m-graph .g-ax { fill: var(--ink-faint); }
-  .g-rule { stroke: rgba(236,231,220,.12); } .g-rule.zero { stroke: rgba(236,231,220,.4); }
-  .g-fit { stroke: var(--accent); stroke-width: 1.5; }
-  .g-dot { fill: var(--ink); }
   .m-note { max-width: 42rem; color: var(--ink-soft); }
   .m-pic { position: relative; }
   .m-mark { position: absolute; left: var(--x); top: var(--y); font: 500 1.0625rem/1 var(--r-serif); color: #6b2408; white-space: nowrap; text-shadow: 0 0 3px #d8cfae, 0 0 3px #d8cfae, 0 0 5px #d8cfae; }
@@ -88,7 +72,6 @@ const GRAPH = '<b data-k="diagram">A diagram, from Hubble’s own figures.</b> T
     .is-page .m-pic, .is-chart .m-pic { margin: 0 calc(-1 * var(--pad, 1rem)); }
     .is-object .m-pic { max-width: 17rem; margin: 0 auto; }
     .moment { gap: 1.1rem; }
-    .m-graph text { font-size: 29px; }
   }
   @media (max-width: 350px) { .m-mark { font-size: .9375rem; } .m-mark.right { transform: translate(.7rem, -2.6rem); } }
   @media (min-width: 1000px) {
@@ -100,7 +83,7 @@ const GRAPH = '<b data-k="diagram">A diagram, from Hubble’s own figures.</b> T
     .moment { grid-template-rows: auto 1fr; }
     .is-object figure { display: grid; grid-template-columns: minmax(0, 1fr) minmax(12rem, 16rem); gap: 2rem; align-items: end; }
     .moment.is-chart { grid-template-rows: auto auto auto; row-gap: 1.8rem; }
-    .moment.is-chart figure { display: contents; } .is-chart .m-pic { grid-area: 1 / 1 / span 1 / span 12; }
+    .moment.is-chart figure { display: contents; } .is-chart :is(.m-pic, .m-wave) { grid-area: 1 / 1 / span 1 / span 12; }
     .moment.is-chart .m-head { grid-area: 2 / 1 / span 1 / span 5; padding: 0; } .moment.is-chart .m-lead { grid-area: 3 / 1 / span 1 / span 5; margin-top: -1rem !important; }
     .moment.is-chart figcaption { grid-area: 2 / 7 / span 2 / span 6; margin: 0; }
   }

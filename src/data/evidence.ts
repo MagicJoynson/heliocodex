@@ -35,3 +35,10 @@ export const HUBBLE_1929: [string, number, number][] = [
   ['Messier 101', .45, 200], ['Messier 94', .5, 290], ['Messier 51', .5, 270], ['NGC 4449', .63, 200], ['NGC 4214', .8, 300], ['Messier 81', .9, -30], ['Messier 66', .9, 650], ['Messier 64', .9, 150],
   ['Messier 83', .9, 500], ['Messier 77', 1, 920], ['Messier 63', 1.1, 450], ['NGC 7331', 1.1, 500], ['Messier 106', 1.4, 500], ['NGC 4151', 1.7, 960], ['Messier 85', 2, 500], ['Messier 49', 2, 850], ['Messier 87', 2, 800], ['Messier 60', 2, 1090],
 ];
+
+/** The captions of the moments we draw ourselves, in src/components/MomentDrawing.astro. */
+export const DRAWN: Record<string, { shape: 'graph' | 'chart'; caption: string }> = {
+  'eclipse-1919': { shape: 'graph', caption: '<b data-k="diagram">A diagram, from the measurements of 1919.</b> Seven stars photographed from Sobral in Brazil. The stars and the Sun are to scale, but the shifts are drawn 600 times too long: the largest was about 1 second of arc, the width of a penny 4 km away. Figures from <a href="https://archive.org/details/philtrans06337895">Dyson, Eddington and Davidson (1920)</a>. Credit: drawn by Heliocodex.' },
+  'hubble-1929': { shape: 'graph', caption: '<b data-k="diagram">A diagram, from Hubble’s own figures.</b> The 24 galaxies in the table of his paper of 1929, and the line he settled on: 500 km a second faster for every million parsecs. A parsec is 3.26 light years. Credit: drawn by Heliocodex.' },
+  'waves-2015': { shape: 'chart', caption: '<b data-k="measured">Drawn from the detectors’ own readings.</b> Space stretching and squeezing at two places 3,000 km apart. To lay one over the other, as the discovery paper does, Hanford’s is moved 7 thousandths of a second earlier and turned upside down, because the wave reached it later and it faces another way. Noise outside the wave’s own range is filtered out. Data: <a href="https://gwosc.org/eventapi/html/GWTC-1-confident/GW150914/v3/">Gravitational Wave Open Science Center</a>, LIGO, Virgo and KAGRA, CC BY 4.0. Credit: drawn by Heliocodex.' },
+};
