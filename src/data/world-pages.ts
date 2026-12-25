@@ -661,7 +661,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     near: {
       src: '/img/learn/miranda-verona-voyager2-1986.jpg', width: 1016, height: 1002,
       alt: 'Ridges, grooves and a great bright cliff face falling into black shadow.',
-      caption: '<b data-k="photograph">A photograph.</b> A great cliff on Miranda, below and right of centre, taken by NASA’s Voyager 2 on 24 January 1986 from 36,250 km. It may be 5 km high. Credit: NASA/JPL.',
+      caption: '<b data-k="photograph">A photograph.</b> Verona Rupes, the great cliff below and right of centre, taken by NASA’s Voyager 2 on 24 January 1986 from 36,250 km. This is the only view of it, at a slant, so its height is not well known: estimates run from 5 to 20 km. Credit: NASA/JPL.',
     },
     chapters: [
       { title: 'What it looks like up close', paras: [
@@ -1272,7 +1272,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     near: {
       src: '/img/learn/comet-67p-close-rosetta-2014.jpg', width: 1024, height: 1024,
       alt: 'Sharp cliffs, boulders and dusty slopes lit hard from one side against deep black shadow.',
-      caption: '<b data-k="photograph">A photograph.</b> Cliffs and boulders on comet 67P, taken by the navigation camera of ESA’s Rosetta on 19 October 2014 from about 8 km above the surface. The picture is about 800 m across. Credit: ESA/Rosetta/NAVCAM, <a href="https://creativecommons.org/licenses/by-sa/3.0/igo/" rel="license noopener">CC BY-SA IGO 3.0</a>; resized.',
+      caption: '<b data-k="photograph">A photograph.</b> Cliffs and boulders on comet 67P, taken by the navigation camera of ESA’s Rosetta on 19 October 2014 from about 8 km above the surface. The picture is about 800 m across. Credit: ESA/Rosetta/NAVCAM, <a href="https://creativecommons.org/licenses/by-sa/3.0/igo/" rel="license noopener">CC BY-SA IGO 3.0</a>; our resized copy is shared under the same licence.',
     },
     chapters: [
       { title: 'Its tail and its head', paras: [
