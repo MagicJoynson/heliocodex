@@ -4,6 +4,7 @@
 // sky is seen from the ground. The view can be turned, and tipped back to show the whole sky.
 import Base from '../layouts/Base.astro';
 import '../styles/reading.css';
+import { VIEW_CSS } from '../lib/sky/view-css';
 import { CITIES } from '../lib/sky/cities';
 import { pageStars } from '../lib/sky/starlist';
 import { MODERN, LY_PER_PC } from '../lib/sky/star';
@@ -100,6 +101,9 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
           <div><dt>Moon</dt><dd>Working it out…</dd></div>
           <div><dt>Planets</dt><dd>Working it out…</dd></div>
         </dl>
+        <a class="glance-view" href="/sky/week">
+          <figure><div class="gv-pic" id="gv-pic"></div><figcaption><b data-k="diagram">A diagram.</b> <span id="gv-cap">The next thing worth going out for.</span> <span class="cap-credit">Drawn by Heliocodex.</span></figcaption></figure>
+        </a>
         <p class="glance-note">Worked out from the Sun, the Moon and the planets for the place you chose. It cannot see cloud, so look out of the window before you go.</p>
       </section>
 
@@ -138,6 +142,22 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
       </section>
     </div>
   </article>
+  <style is:inline set:html={VIEW_CSS}></style>
+  <style is:inline>
+    .glance .glance-view { display: block; max-width: 30rem; margin: 1.2rem 0; text-decoration: none; }
+    @media (min-width: 1100px) { .glance { position: relative; } .glance .glance-view { position: absolute; top: 2rem; right: 0; width: 22rem; margin: 0; } }
+    .glance .glance-view figure { margin: 0; } .glance .gv-pic { aspect-ratio: 360 / 220; }
+    .glance .glance-view figcaption { font: 300 .9375rem/1.45 var(--r-serif); color: var(--ink-faint); margin-top: .4rem; }
+  </style>
+  <script>
+    import { herePlace } from '../lib/sky/remember';
+    import { chooseSights, view, whenWords } from '../lib/sky/sights';
+    const p = herePlace(), first = chooseSights(new Date(), p).coming[0];
+    if (first?.look) {
+      document.getElementById('gv-pic')!.replaceChildren(view(first.e, first.title, first.look, p.lat, p.lon));
+      document.getElementById('gv-cap')!.textContent = `${first.title}: ${whenWords(first, p.zone).join(' ').replace(/^Before dawn, (?=.*)/, first.venus ? '' : 'Before dawn, ')}.`;
+    }
+  </script>
 </Base>
 
 <script>

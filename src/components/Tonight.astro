@@ -4,6 +4,7 @@
 // with times as the clocks read there. Nothing is sent anywhere.
 import { upcoming } from '../lib/sky/upcoming';
 import Continue from './Continue.astro';
+import { VIEW_CSS } from '../lib/sky/view-css';
 // the next few events worth looking up for, worked out when the site is built; the page picks the first one still ahead
 const t0 = new Date();
 const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) => !['sun', 'near', 'far'].includes(i.kind)).slice(0, 12)
@@ -12,6 +13,7 @@ const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) =
 <section class="tonight" aria-labelledby="tn-h" data-tonight data-ahead={JSON.stringify(ahead)}>
   <Continue variant="band" />
   <noscript><style>.tonight .tn-where, .tonight .tn-moon svg { display: none; }</style></noscript>
+  <div class="tn-words">
   <div class="tn-where"><h2 id="tn-h">Tonight from <span data-tn-place>London</span></h2><a class="tn-change" href="/sky#where" data-tn-change>Change place</a></div>
   <div class="tn-item tn-moon">
     <svg width="60" height="60" viewBox="-30 -30 60 60" aria-hidden="true" focusable="false"><circle r="26" class="dark" /><path class="lit" d="" /></svg>
@@ -22,7 +24,23 @@ const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) =
   <a class="tn-go" href="/sky/week">Sky this week</a>
   <a class="tn-go" href="/sky/events">Sky events</a>
   <p class="tn-next" data-tn-next hidden></p>
+  </div>
+  <a class="tn-view" href="/sky/week" data-tn-view>
+    <p class="tn-sight"><b data-tn-sight>Sky this week</b><span data-tn-when></span></p>
+    <figure><div class="tn-pic" data-tn-pic></div><figcaption><b data-k="diagram">A diagram.</b> <span data-tn-cap></span> <span class="cap-credit">Drawn by Heliocodex.</span></figcaption></figure>
+  </a>
 </section>
+<style is:inline set:html={VIEW_CSS}></style>
+<style is:inline>
+  .tonight .tn-words { flex: 1 1 30rem; display: flex; flex-wrap: wrap; gap: 18px 44px; align-items: center; }
+  .tonight .tn-view { flex: 0 1 26rem; max-width: 100%; text-decoration: none; }
+  .tonight .tn-view figure { margin: 0; }
+  .tonight .tn-pic { aspect-ratio: 360 / 220; }
+  .tonight .tn-sight { margin: 0 0 .4rem; font: 400 1.25rem/1.3 var(--serif); color: var(--ink); }
+  .tonight .tn-sight b { font-weight: 400; display: block; } .tonight .tn-sight span { display: block; font-size: .9375rem; color: var(--ink-faint); min-height: 1.4em; }
+  .tonight .tn-view figcaption { font: 400 .9375rem/1.45 var(--serif); color: var(--ink-faint); margin-top: .4rem; min-height: 2.9em; }
+  @media (max-width: 760px) { .tonight .tn-view, .tonight .tn-words { flex: none; width: 100%; } .tonight .tn-words { flex-direction: column; align-items: flex-start; } }
+</style>
 
 <script>
   import { tonight } from '../lib/sky/tonight';
@@ -75,6 +93,20 @@ const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) =
       }
     } catch { /* the line is an extra: leave it out */ }
     root.setAttribute('data-ready', '');
+    void drawSight(p);
+  }
+  // the drawing is worked out after the words are on the page, and its code is fetched only then
+  async function drawSight(p: ReturnType<typeof herePlace>): Promise<void> {
+    const { chooseSights, view, whenWords, WAY_LONG } = await import('../lib/sky/sights');
+    const first = chooseSights(new Date(), p).coming[0];
+    const box = root?.querySelector('[data-tn-pic]');
+    if (!first?.look || !box) return;
+    text('tn-sight', first.title);
+    text('tn-when', whenWords(first, p.zone).join(' '));
+    text('tn-cap', `Facing ${WAY_LONG[Math.round(first.look.az / 45) % 8]}.`);
+    box.replaceChildren(view(first.e, first.title, first.look, p.lat, p.lon));
+    // the picture says what is next, so the line that did is put away
+    root?.querySelector('[data-tn-next]')?.setAttribute('hidden', '');
   }
   fill();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) fill(); });
