@@ -53,7 +53,7 @@ export function chart(plot: HTMLElement): void {
     for (const e of el('.zone')) {
       const x = X(n(e, 'x')), y = Y(n(e, 'y')) + (e.textContent === 'White dwarfs' ? 16 : 0); // under its few dots, not across them
       set(e, { x, y });
-      if (was.get(e)!.transform) set(e, { transform: `rotate(${(Math.atan(Math.tan((31 * Math.PI) / 180) * (ky / kx)) * 180) / Math.PI} ${x} ${y})` });
+      if (was.get(e)!.transform) set(e, { transform: `rotate(${(Math.atan(Math.tan((18 * Math.PI) / 180) * (ky / kx)) * 180) / Math.PI} ${x} ${y})` });
     }
     const sun = el('circle.sun')[0], sx = X(n(sun, 'cx')), sy = Y(n(sun, 'cy'));
     set(sun, { cx: sx, cy: sy, r: 5 });

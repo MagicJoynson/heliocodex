@@ -33,7 +33,7 @@ const hit = (a: Box, b: Box) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1
 const taken: Box[] = [
   [hx(0.65) - 70, hy(4.83) + 6, hx(0.65) + 8, hy(4.83) + 24],
   [hx(1.25) - 2, hy(-6.6) - 16, hx(1.25) + 100, hy(-6.6) + 4],
-  [hx(1.15) - 2, hy(-2.2) - 16, hx(1.15) + 50, hy(-2.2) + 4],
+  [hx(1.2) - 2, hy(2.6) - 16, hx(1.2) + 50, hy(2.6) + 4],
   [hx(-0.2) - 2, hy(12.5) - 16, hx(-0.2) + 105, hy(12.5) + 4],
 ];
 const placed = new Map<string, { x: number; y: number; anchor: string; name: string }>();
@@ -100,8 +100,8 @@ import { PLANNED_LESSONS } from '../../data/plan';
         <text class="axis" x={PADL} y={H - 6}>Hotter and bluer</text>
         <text class="axis" x={W - 10} y={H - 6} text-anchor="end">Cooler and redder</text>
         <text class="zone" x={hx(1.25)} y={hy(-6.6)}>Supergiants</text>
-        <text class="zone" x={hx(1.15)} y={hy(-2.2)}>Giants</text>
-        <text class="zone" x={hx(0.95)} y={hy(9.5)} transform={`rotate(31 ${hx(0.95)} ${hy(9.5)})`}>The main band</text>
+        <text class="zone" x={hx(1.2)} y={hy(2.6)}>Giants</text>
+        <text class="zone" x={hx(0.7)} y={hy(7)} transform={`rotate(18 ${hx(0.7)} ${hy(7)})`}>The main band</text>
         <text class="zone" x={hx(-0.2)} y={hy(12.5)}>White dwarfs</text>
         {[...placed].map(([slug, p]) => <text data-star={slug} class="name" x={p.x.toFixed(1)} y={p.y.toFixed(1)} text-anchor={p.anchor}>{p.name}</text>)}
         <circle cx={hx(0.65)} cy={hy(4.83)} r="7" class="sun" /><text class="name sun-name" x={hx(0.65) - 11} y={hy(4.83) + 18} text-anchor="end">The Sun</text>
@@ -115,7 +115,7 @@ import { PLANNED_LESSONS } from '../../data/plan';
       <div class="hr-panel" hidden></div>
       <p class="vh" role="status" id="hr-said"></p>
       <noscript><p class="hr-noscript">The dots need JavaScript. Every star on the chart is in the lists of names below.</p></noscript>
-      <figcaption><b data-k="diagram">A diagram.</b> Colour from each star's measured B−V colour, turned into a surface temperature in kelvin (degrees above absolute zero) with Ballesteros's formula; true brightness from its distance and how bright it looks. The scale of brightness is in Suns, and each line is a hundred times the one below. Data: HYG database (CC BY-SA 4.0), with modern distances where they differ. With a keyboard, the arrow keys move from star to star and Enter opens one; the same stars are listed by name below.</figcaption>
+      <figcaption><b data-k="diagram">A diagram.</b> Colour from each star's measured B−V colour, turned into a surface temperature in kelvin (degrees above absolute zero) with Ballesteros's formula; true brightness from its distance and how bright it looks. The main band is what astronomers call the main sequence. The scale of brightness is in Suns, and each line is a hundred times the one below. Data: HYG database (CC BY-SA 4.0), with modern distances where they differ. With a keyboard, the arrow keys move from star to star and Enter opens one; the same stars are listed by name below.</figcaption>
     </figure>
   </section>
 
@@ -392,8 +392,8 @@ import { PLANNED_LESSONS } from '../../data/plan';
       // the sky is drawn beside the words, so its left edge fades out rather than ending on a line
       const fade = off ? `linear-gradient(to right, transparent ${Math.max(0, off - 40)}px, #000 ${off + 120}px)` : 'none';
       canvas.style.webkitMaskImage = fade; canvas.style.maskImage = fade;
-      const room: Room = side ? { foot: h, clear: [], top: 0 } : { foot: r.top - b.top + 24, clear: [], top: 0 };
-      marks = draw(ctx, w, h, data, moment(showNow ? new Date() : dusk.at, lat, lon), wholeSky(w, h, room), { figures: true, names: true, path: true }, null, room);
+      const room: Room = side ? { foot: h, clear: [], top: 0 } : { foot: r.top - b.top - 8, clear: [], top: 0 };
+      marks = draw(ctx, w, h, data, moment(showNow ? new Date() : dusk.at, lat, lon), wholeSky(w, h, room), { figures: true, names: true, path: true, groups: W >= 600 }, null, room);
     };
     const near = (x: number, y: number) => marks.filter((m) => (m.kind === 'star' && m.name) || m.kind === 'planet').map((m) => ({ m, d: Math.hypot(m.x + off - x, m.y - y) })).filter((c) => c.d <= Math.max(18, c.m.r + 12)).sort((a, b) => a.d - b.d)[0]?.m;
     canvas.addEventListener('pointermove', (e) => { const b = canvas.getBoundingClientRect(); canvas.style.cursor = near(e.clientX - b.left, e.clientY - b.top) ? 'pointer' : 'default'; });

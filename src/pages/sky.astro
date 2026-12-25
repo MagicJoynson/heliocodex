@@ -470,7 +470,8 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
   /** Minutes from now until it is properly dark, or 0 if it already is. Null where it does not get dark tonight. */
   function untilDark(): number | null {
     const sunAt = (mins: number) => { const m = moment(new Date(Date.now() + mins * 60000), where.lat, where.lon); return toSky(sunFromEarth(m.T), m).altDeg; };
-    if (sunAt(0) < -9) return 0;
+    // once the Sun is well down (civil dusk) it is no longer "still light": the sky is shown as it is, and no note
+    if (sunAt(0) < -6) return 0;
     for (let mins = 5; mins <= 1440; mins += 5) if (sunAt(mins) < -12) return mins;
     return null;
   }
@@ -664,7 +665,7 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
     .fold > summary::after { content: '+'; color: var(--accent); font-size: 1.3rem; }
     .fold[open] > summary::after { content: '\2212'; }
   }
-  @media (max-width: 560px) and (min-height: 480px) { .sky .sky-dock a { font: 400 .9375rem/1 var(--r-serif); letter-spacing: normal; text-decoration: none; } }
+  @media (max-width: 560px) and (min-height: 480px) { .sky .sky-dock a { font: 400 .9375rem/1 var(--r-serif); letter-spacing: normal !important; text-decoration: none; } }
 </style>
 
 <style>
