@@ -327,9 +327,9 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
       caption: '<b data-k="photograph">A photograph.</b> The side of the Moon that always faces the Earth, pieced together from about 1,300 pictures taken by NASA’s Lunar Reconnaissance Orbiter in December 2010. Credit: NASA/GSFC/Arizona State University.',
     },
     near: {
-      src: '/img/learn/moon-tycho-peak-lro-2011.jpg', width: 1000, height: 1000,
-      alt: 'A rocky summit seen at a slant, with a single large rounded boulder sitting in a hollow near the top.',
-      caption: '<b data-k="photograph">A photograph.</b> The top of the central peak of the crater Tycho, seen at a slant by NASA’s Lunar Reconnaissance Orbiter in 2011. The picture is about 1,200 m wide and the big boulder near the top about 120 m. Credit: NASA/GSFC/Arizona State University.',
+      src: '/img/learn/moon-daedalus-apollo11-1969.jpg', width: 1000, height: 1000,
+      alt: 'A wide crater with terraced walls and a small group of hills on its flat floor, among many smaller craters, lit from low on one side.',
+      caption: '<b data-k="photograph">A photograph.</b> The crater Daedalus on the far side of the Moon, seen at a slant from orbit by the crew of Apollo 11 in July 1969. The far side is never in view from the Earth. Credit: NASA.',
     },
     chapters: [
       { title: 'What it looks like up close', paras: [
