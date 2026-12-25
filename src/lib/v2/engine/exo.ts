@@ -2,6 +2,7 @@
 // the remarkable ones, and for any other when it is pointed at, tapped or stepped to with the N key. The data is from
 // exoplanet.eu (CC BY 4.0), made by scripts/exo-systems.py, and is fetched only once someone is out among the stars.
 // The shape, not only the colour, tells a glint from a star.
+import { onDisc } from './hidden';
 import * as THREE from 'three/webgpu';
 import { uv, uniform, vec3, vec4, float, sub, abs, max, step, mix, exp, dot, length, varying, instancedBufferAttribute } from 'three/tsl';
 import type { V3 } from './vec';
@@ -86,8 +87,7 @@ export function createExo(o: {
     const c = view!.cam, rx = s[1] - c[0], ry = s[2] - c[1], rz = s[3] - c[2];
     if (Math.hypot(rx, ry, rz) < 0.05) return null; // the system you are inside
     // a star behind a world or another star's face is not there to be named or picked
-    const l = Math.hypot(rx, ry, rz);
-    if (view!.discs?.some((f) => (rx * f.dir[0] + ry * f.dir[1] + rz * f.dir[2]) / l > Math.cos(Math.min(1.5, f.ang * 1.08)))) return null;
+    if (view!.discs?.some((f) => onDisc([rx, ry, rz], f, 1.08))) return null;
     v.set(rx, ry, rz).applyQuaternion(q);
     if (v.z >= 0) return null;
     const x = (v.x / -v.z / (view!.tan * (view!.w / view!.h)) + 1) / 2 * view!.w, y = (1 - v.y / -v.z / view!.tan) / 2 * view!.h;

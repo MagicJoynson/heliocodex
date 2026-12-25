@@ -1,4 +1,5 @@
 import * as THREE from 'three/webgpu';
+import { canHide, onDisc, type Disc } from './hidden';
 import { instancedBufferAttribute, instanceIndex, uv, vec4, vec3, float, exp, exp2, log2, dot, sub, uniform, max, min, clamp, sqrt, smoothstep, length, mix, varying, texture, positionGeometry, positionLocal, atan, acos, fract, vec2, int } from 'three/tsl';
 import { add, cross, len, norm, scale, type V3, dot as vdot } from './vec';
 
@@ -831,8 +832,8 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     const l = Math.hypot(dir[0], dir[1], dir[2]);
     if (!go.startsWith('sys:') && view.behind?.(dir)) return false;
     // (names of worlds come with their place in metres, so one in front of a disc is kept; all else lies behind)
-    const over = (f: { id?: string; d?: number }) => !f.id || (f.id !== go && (kind !== 'body' || f.d! < l));
-    if (!fixed && !go.startsWith('sys:') && view.discs?.some((f) => over(f) && dir[0] * f.dir[0] + dir[1] * f.dir[1] + dir[2] * f.dir[2] > l * Math.cos(Math.min(1.5, f.ang * (go.startsWith('star:') && view.skip?.includes(Number(go.slice(5))) ? 1.02 : 1.3))))) return false;
+    const over = (f: Disc) => canHide(f, go, kind === 'body' ? l : undefined);
+    if (!fixed && !go.startsWith('sys:') && view.discs?.some((f) => over(f) && onDisc(dir, f, go.startsWith('star:') && view.skip?.includes(Number(go.slice(5))) ? 1.02 : 1.3))) return false;
     const at = fixed ?? project(dir, view);
     if (!at) return false;
     let x = at[0];
