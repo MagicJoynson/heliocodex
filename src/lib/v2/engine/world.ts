@@ -542,6 +542,11 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
 
   // ---- layers other parts of the site add (moons, orbits, labels); drawn with depth, round the camera
   const layers = new Set<Layer>();
+  /** a moon gone dark says why */
+  const shadowNote = (id: string) => {
+    for (const l of layers) { const p = l.shadow?.(id); if (p) return `In ${p === 'earth' ? 'the Earth' : PLANET_NAMES[p] ?? p}’s shadow now`; }
+    return undefined;
+  };
   const layerRoot = new THREE.Group();
   local.add(layerRoot);
 
@@ -1307,7 +1312,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       starDisc, starMottled, starBy,
       far: inSystem ? false : f.mode === 'cruise' ? !!placeAt(len(cam), nearId) : !!farNow,
       illustrative,
-      note: (inSystem && f.mode !== 'cruise' ? ((t) => (t && systems.ids().some((q) => q.startsWith(inSystem.id) && systems.boost(q, cam, o.canvas.clientHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))), system.jd()) > 1.05) ? `${t}. Planets are drawn larger than life` : t))(systems.note(nearId)) : undefined) ?? (simulated ? (nearId === 'sun' ? (reduced || reducedMotion ? SUN_NOTE_STILL : SUN_NOTE) : isGas(simOn) ? GAS_NOTE[simOn] : undefined) : undefined) ?? (illustrative ? 'Illustrative terrain. The hills and craters here are generated to make the view feel real; they are not the measured surface of Mars' : undefined) ?? (f.mode !== 'cruise' && (!farNow || ['neighbourhood', 'night-sky', 'milky-way'].includes(farNow.id)) ? exo.note() : undefined) ?? (farNow && f.mode !== 'cruise' ? lateNote(farNow.id) ?? PLACE_NOTES[farNow.id] : undefined) ?? (() => { const y = new Date(system.timeMs).getUTCFullYear(); return y < 1800 || y > 2050 ? `Planet and moon positions are approximate in ${y}` : y < 2000 || y > 2040 ? `Moon positions are approximate in ${y}` : undefined; })() ?? (onTerrain && terrain.source.resolution ? `Detail finer than ${fmtRes(terrain.source.resolution)} is generated, not measured` : onTerrain && !terrain.source.resolution && dBody - terrain.radius <= GENERATED_FROM ? 'This ground is generated, not measured' : undefined),
+      note: (f.mode !== 'cruise' ? shadowNote(nearId) : undefined) ?? (inSystem && f.mode !== 'cruise' ? ((t) => (t && systems.ids().some((q) => q.startsWith(inSystem.id) && systems.boost(q, cam, o.canvas.clientHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))), system.jd()) > 1.05) ? `${t}. Planets are drawn larger than life` : t))(systems.note(nearId)) : undefined) ?? (simulated ? (nearId === 'sun' ? (reduced || reducedMotion ? SUN_NOTE_STILL : SUN_NOTE) : isGas(simOn) ? GAS_NOTE[simOn] : undefined) : undefined) ?? (illustrative ? 'Illustrative terrain. The hills and craters here are generated to make the view feel real; they are not the measured surface of Mars' : undefined) ?? (f.mode !== 'cruise' && (!farNow || ['neighbourhood', 'night-sky', 'milky-way'].includes(farNow.id)) ? exo.note() : undefined) ?? (farNow && f.mode !== 'cruise' ? lateNote(farNow.id) ?? PLACE_NOTES[farNow.id] : undefined) ?? (() => { const y = new Date(system.timeMs).getUTCFullYear(); return y < 1800 || y > 2050 ? `Planet and moon positions are approximate in ${y}` : y < 2000 || y > 2040 ? `Moon positions are approximate in ${y}` : undefined; })() ?? (onTerrain && terrain.source.resolution ? `Detail finer than ${fmtRes(terrain.source.resolution)} is generated, not measured` : onTerrain && !terrain.source.resolution && dBody - terrain.radius <= GENERATED_FROM ? 'This ground is generated, not measured' : undefined),
       tech: `${backend} · ${depthMode} · ${stats.tiles} tiles (${stats.live} kept, ${stats.queued} coming, ${stats.built} built, ${stats.inflight} out) · level ${stats.deepest} · ${fpsShown} fps · ${ratio.toFixed(2)}x`,
     });
   }

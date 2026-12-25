@@ -47,6 +47,8 @@ export interface Layer {
    */
   update?(rel: (id: string) => [number, number, number] | null, timeJd: number): boolean | void;
   detach?(): void;
+  /** The planet whose shadow that moon is in, if this layer draws it and it is. */
+  shadow?(id: string): string | undefined;
   /** Called as a trip starts, with where it is going: fetch what the arrival will need. */
   want?(id: string): void;
   /** Called when the view changes size: its height in CSS pixels and vertical field of view. */
