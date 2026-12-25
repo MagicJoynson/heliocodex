@@ -40,7 +40,27 @@ const MAPS: Record<string, string> = {
 };
 /** moons that go round backwards: their north pole, by the IAU's rule for moons, is the far side of the orbit's pole */
 const BACKWARDS = new Set(['triton']);
-const ALBEDO = 0.2; // a middling grey; individual albedos come with each moon's own surface
+const ALBEDO = 0.2; // a middling grey, for moons with no figure below
+/**
+ * How much of the light falling on it each large moon throws back (visual geometric albedo), from NASA's
+ * planetary and satellite fact sheets (nssdc.gsfc.nasa.gov/planetary/factsheet). It sets how bright the moon's
+ * point of light is, and the brightness its map is brought to.
+ */
+const ALBEDOS: Record<string, number> = {
+  moon: 0.12, phobos: 0.07, deimos: 0.08, io: 0.62, europa: 0.68, ganymede: 0.44, callisto: 0.19, mimas: 0.6,
+  enceladus: 1.0, tethys: 0.8, dione: 0.7, rhea: 0.7, titan: 0.22, triton: 0.72, charon: 0.42,
+};
+/**
+ * Each map is a mosaic with its own stretch of greys, so as they come Ganymede's is nearly as dark as Callisto's,
+ * though Ganymede throws back more than twice as much light. These bring each map to its moon's albedo (the
+ * average of the map in plain light times this is 0.85 of the albedo, less for the brightest, whose pale
+ * ground would otherwise be cut off flat white). Work them out again if a map changes. The Moon, which is
+ * seen beside no other, and Titan's ground, which is seen through haze, are left as they are.
+ */
+const MAP_GAIN: Record<string, number> = {
+  io: 2.0, europa: 1.85, ganymede: 4.9, callisto: 3.3, enceladus: 4.1, mimas: 1.65, tethys: 1.9, dione: 2.1,
+  rhea: 2.4, iapetus: 1.2, triton: 1.9, charon: 1.5, phobos: 0.7,
+};
 
 type V3 = [number, number, number];
 
@@ -171,7 +191,7 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
     const wear = (t: THREE.Texture) => {
       t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.wrapS = THREE.RepeatWrapping;
       e.tex?.dispose();
-      e.tex = t; e.mat.colorNode = id === 'moon' ? asTheEyeSeesIt(texture(t, uv()).rgb) : texture(t, uv()).rgb.mul(lit.mul(0.97).add(0.012)); e.mat.needsUpdate = true;
+      e.tex = t; e.mat.colorNode = id === 'moon' ? asTheEyeSeesIt(texture(t, uv()).rgb) : texture(t, uv()).rgb.mul(MAP_GAIN[id] ?? 1).mul(lit.mul(0.97).add(0.012)); e.mat.needsUpdate = true;
     };
     // a copy a few KB long comes first, so that there is always a surface to see; the full map then sharpens it
     loader.load(MAPS[id].replace('/moons/', '/moons/tiny/'), (t) => { if (full) t.dispose(); else wear(t); });
@@ -365,7 +385,7 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
         const a = Math.acos(Math.max(-1, Math.min(1, cosA)));
         phase = (Math.sin(a) + (Math.PI - a) * Math.cos(a)) / Math.PI; // a matt ball
       }
-      const flux = (ALBEDO * phase * shade * m.radiusM * m.radiusM) / ((dSun / AU) ** 2 * dist * dist);
+      const flux = ((ALBEDOS[m.body.id] ?? ALBEDO) * phase * shade * m.radiusM * m.radiusM) / ((dSun / AU) ** 2 * dist * dist);
       // the full Moon seen from Earth (flux about 2.45e-6 in these units) is magnitude -12.7
       const mag = -12.7 - 2.5 * Math.log10(Math.max(1e-30, flux / 2.45e-6));
       let b = Math.pow(10, -0.4 * (mag - 0.5));
