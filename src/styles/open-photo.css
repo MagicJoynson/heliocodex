@@ -50,7 +50,7 @@ body:has(.op) { overflow-x: clip; }
 @media (max-width: 374px) { .op-words h1 { font-size: 2.1rem; } }
 /* on paper: the photograph, then the name under it, with no shade */
 @media print {
-  .op-open, .op-band picture::after, .op-words::before { display: none !important; }
+  .op-open, .op-go, .op-band picture::after, .op-words::before { display: none !important; }
   .op-band { position: static; height: auto !important; max-height: none; aspect-ratio: auto; margin: 0; overflow: visible; }
   .op-img { margin: 0; translate: none; -webkit-mask-image: none; mask-image: none; }
   .op-words { position: static; padding: 4mm 0 0; }

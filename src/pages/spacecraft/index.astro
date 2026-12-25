@@ -18,7 +18,7 @@ const name = (id: string) => CRAFT.find((c) => c.id === id)!.name;
     <p>Hardly any of these flew straight to where they were going. Most stole speed from one planet to reach the next, and some went inwards first to get out. These are their real paths, seen from above the Solar System.</p>
   </OpenPhoto>
   <section class="far" aria-labelledby="far-h">
-    <h2 id="far-h">Three are leaving us</h2>
+    <h2 id="far-h">Three that are leaving us</h2>
     {[paths.leaving, paths['leaving-tall']].map((set, tall) => (
       <svg class:list={['cr far-map', { tall }]} viewBox={`0 0 ${set[0].w} ${set[0].h}`} role="img" aria-label={`The paths of Voyager 1, Voyager 2 and New Horizons, all running ${tall ? 'down the page' : 'out to the right'}, far beyond the orbit of Neptune.`}>
         <g class="cr-orbits">{set[0].orbits.map((o) => <path d={o} />)}</g>
@@ -37,7 +37,7 @@ const name = (id: string) => CRAFT.find((c) => c.id === id)!.name;
     <dl>
       {away.map(([n, id]) => <div><dt>{n}</dt><dd>{paths.now[id].au.toFixed(1)}<small> au from the Sun</small></dd></div>)}
     </dl>
-    <p class="far-note">Distances on {on}, worked out by JPL Horizons. One au is the Earth’s distance from the Sun, about 150 million km. The drawing is flat, so it hides that Voyager 1 is also about {Math.round(paths.now['voyager-1'].up)} au above the level of the planets and Voyager 2 is {Math.round(-paths.now['voyager-2'].up)} below it.</p>
+    <p class="far-note">Pioneer 10 and Pioneer 11 are on their way out too, though nobody can hear them: Pioneer 11 was last in touch in 1995 and Pioneer 10 in 2003. Distances on {on}, worked out by JPL Horizons. One au is the Earth’s distance from the Sun, about 150 million km. The drawing is flat, so it hides that Voyager 1 is also about {Math.round(paths.now['voyager-1'].up)} au above the level of the planets and Voyager 2 is {Math.round(-paths.now['voyager-2'].up)} below it.</p>
   </section>
   <p class="route-key">Below, in order of launch, <span class="k-path"></span> is the craft’s path and <span class="k-dot"></span> is each new year. The thin rings are the planets’ orbits, to scale; the planets and the Sun are not.</p>
   <ol class="routes">

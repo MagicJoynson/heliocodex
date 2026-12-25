@@ -94,5 +94,7 @@ const basisNote = { measured: '', 'worked-out': 'Worked out', theory: 'From a mo
     .fp { position: sticky; top: calc(var(--header-h) + 4rem); } .fp-pic { width: fit-content; max-width: 100%; margin-inline: auto; } .fp-pic img { width: auto; max-width: 100%; max-height: calc(100svh - var(--header-h) - 10rem); }
     .fp figcaption { max-width: 38rem; }
   }
+  /* on white paper, or on a light contrast theme, "lighten" would leave nothing of the picture */
+  @media print, (forced-colors: active) { .fp-pic { width: fit-content; } .fp-pic img { mix-blend-mode: normal; } .fp-pic svg { filter: none; forced-color-adjust: none; } }
   @media print { .flist[hidden] { content-visibility: visible; } .fp { position: static; } }
 </style>

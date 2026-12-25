@@ -81,6 +81,7 @@ const looks = LOOKS.map((l) => ({ ...l, scope: SCOPES.find((s) => s.id === l.id)
     .look h2 { order: 1; } .look .lk-light { order: 2; margin-top: -1rem; } .lk-pic { order: 3; } .look figcaption { order: 4; margin-top: -.5rem; } .look .lk-say > * { order: 5; } .look .lk-say > h2 { order: 1; } .look .lk-say > .lk-light { order: 2; }
     .look p { margin-top: 0; } .look .lk-size { margin: 0; } .look .lk-when { margin-top: -.3rem; }
   }
+  @media print { .lk-pic { width: fit-content; margin-inline: 0; } }
   @media (max-width: 760px) { .lk-pic { margin-inline: calc(50% - 50vw); } .lk-moon-on { bottom: 14%; right: 6%; } }
   @media (max-width: 350px) { .lk-moon-on { right: 9%; } }
   @media (min-width: 1000px) {
