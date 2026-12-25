@@ -1,5 +1,5 @@
 import * as THREE from 'three/webgpu';
-import { instancedBufferAttribute, uv, vec4, vec3, float, exp, dot, sub, max, uniform, normalWorld, texture, userData } from 'three/tsl';
+import { instancedBufferAttribute, uv, vec4, vec3, float, exp, dot, sub, max, uniform, normalWorld, texture, userData, min } from 'three/tsl';
 import type { Body, Layer } from '../engine/index';
 import type { KeplerOrbit } from '../atlas/types';
 import { keplerPath, keplerPosition, eclToEngine } from '../atlas/kepler';
@@ -138,6 +138,12 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
   const lit = max(float(0), dot(normalWorld, sunDir)).mul(userData('shade', 'float') as unknown as ReturnType<typeof float>);
   // a soft edge to the lit side, and the faintest glow on the night side so the ball has a shape
   bmat.colorNode = vec3(0.56, 0.55, 0.53).mul(lit.mul(0.97).add(0.012));
+  // Our own Moon as the eye has it: the dusty ground sends light back so that the face is nearly as bright at its
+  // edge as in the middle, and the fresh craters come near white. A soft shoulder keeps the brightest from burning out.
+  const asTheEyeSeesIt = (ground: any) => {
+    const c = ground.mul(lit.pow(0.55).mul(0.97).add(0.012)).mul(2.3), over = max(vec3(0), c.sub(0.7));
+    return min(c, vec3(0.7)).add(vec3(1).sub(exp(over.div(-0.3))).mul(0.3));
+  };
   // a ball drawn in latitude and longitude, turned so the map's left edge sits on +x, towards the planet
   const ballGeo = new THREE.SphereGeometry(1, 128, 64).rotateY(Math.PI);
   const balls = new Map<string, THREE.Mesh>();
@@ -153,7 +159,7 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
     const wear = (t: THREE.Texture) => {
       t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.wrapS = THREE.RepeatWrapping;
       e.tex?.dispose();
-      e.tex = t; e.mat.colorNode = texture(t, uv()).rgb.mul(lit.mul(0.97).add(0.012)); e.mat.needsUpdate = true;
+      e.tex = t; e.mat.colorNode = id === 'moon' ? asTheEyeSeesIt(texture(t, uv()).rgb) : texture(t, uv()).rgb.mul(lit.mul(0.97).add(0.012)); e.mat.needsUpdate = true;
     };
     // a copy a few KB long comes first, so that there is always a surface to see; the full map then sharpens it
     loader.load(MAPS[id].replace('/moons/', '/moons/tiny/'), (t) => { if (full) t.dispose(); else wear(t); });
