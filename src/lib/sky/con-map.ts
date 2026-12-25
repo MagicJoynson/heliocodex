@@ -72,10 +72,11 @@ export function drawMap(name: string, kind: keyof typeof KINDS) {
     .filter(({ p }) => p.front && p.x >= 0 && p.x <= 1000 && p.y >= 0 && p.y <= height)
     .sort((a, b) => b.s.appMag - a.s.appMag)
     .map(({ s, p }) => {
-      const own = s.constellation === name, r = radius(s.appMag);
+      // on a map that takes in a great deal of sky the neighbours are many: drawn smaller and fainter, so the figure leads
+      const own = s.constellation === name, crowd = !own && span > 60, r = radius(s.appMag) * (crowd ? 0.65 : 1);
       const rgb = s.bv === null ? [236, 231, 220] : tint(s.bv);
       return {
-        s, x: n1(p.x), y: n1(p.y), r: n1(r * u), own, fill: `rgb(${rgb.join(',')})`,
+        s, x: n1(p.x), y: n1(p.y), r: n1(r * u), own, faint: crowd, fill: `rgb(${rgb.join(',')})`,
         glow: s.appMag <= (own ? 2.6 : 2.0) ? n1(r * (own ? 4 : 3) * u) : 0,
         hit: n1(Math.max(r + 4, 12) * u),
         href: own && s.proper && s.slug ? starHref(s) : '',
@@ -108,7 +109,11 @@ export function drawMap(name: string, kind: keyof typeof KINDS) {
   const minX = kind === 'wide' ? 1000 * (0.5 - 0.29) : 2, maxX = kind === 'wide' ? 1000 * (0.5 + 0.29) : 998;
   // The brightest neighbours in the whole frame, and the brightest two in the middle of it. One out towards the side is
   // only on screen on a wider window, so its name carries the shape of window it needs (see `from` below).
-  const bright = stars.filter((d) => !d.own && d.s.proper && d.s.slug && d.s.appMag <= 2 && !(kind === 'wide' && d.x < 450 && d.y > height * 0.72));
+  // A neighbour is named only where its whole dot is on the map, and on a phone only where no other bright star is so
+  // close that the name could be taken for that one's.
+  const bright = stars.filter((d) => !d.own && d.s.proper && d.s.slug && d.s.appMag <= 2 && !(kind === 'wide' && d.x < 450 && d.y > height * 0.72)
+    && d.x - d.r >= 0 && d.x + d.r <= 1000 && d.y - d.r >= 0 && d.y + d.r <= height
+    && !(kind === 'narrow' && stars.some((o) => o !== d && o.glow > 0 && Math.hypot(o.x - d.x, o.y - d.y) < 34 * u)));
   const neighbours = [...new Set([...bright.filter((d) => d.x > minX && d.x < maxX).slice(-2), ...bright.slice(-3)])];
   // A second star of a pair adds nothing by name, and nor do the faintest on a phone.
   const own = stars.filter((d) => d.href && !/ [B-D]$/.test(d.s.proper!) && d.s.proper !== 'Toliman' && (kind === 'wide' || d.s.appMag <= 5));
@@ -154,7 +159,7 @@ export function drawMap(name: string, kind: keyof typeof KINDS) {
       leaders += `M${n1(d.x + (nx - d.x) * from)} ${n1(d.y + (ny - d.y) * from)}L${n1(d.x + (nx - d.x) * to)} ${n1(d.y + (ny - d.y) * to)}`;
     }
     // the width of window, against the height of the band, at which the whole name is on screen
-    const need = Math.ceil((Math.max(500 - spot[0], spot[0] + tw - 500) * 2 * aspect) / 100) / 10;
+    const need = Math.ceil((Math.max(500 - spot[0], spot[0] + tw - 500, d.own ? 0 : Math.abs(d.x - 500) + d.r) * 2 * aspect) / 100) / 10;
     names.push({ from: kind === 'wide' && need > 1.5 ? Math.min(26, Math.round(need * 10)) : 0, name: d.s.name, href: starHref(d.s), own: d.own, left: n1(spot[0] / 10), top: n1((spot[1] / height) * 100) });
   }
   return { kind, aspect: Math.round(aspect * 1000) / 1000, height, stars, lines, leaders, names };

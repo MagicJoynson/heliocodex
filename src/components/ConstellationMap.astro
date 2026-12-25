@@ -23,8 +23,8 @@ const maps = [drawMap(name, 'narrow'), drawMap(name, 'wide')];
         <path class="cm-lines" d={m.lines} />
         {m.leaders && <path class="cm-leads" d={m.leaders} />}
         {m.stars.map((s, i) => <>
-          {s.glow > 0 && <circle cx={s.x} cy={s.y} r={s.glow} fill={`url(#g-${m.kind}-${i})`} />}
-          <circle cx={s.x} cy={s.y} r={s.r} fill={s.fill} opacity={s.own ? undefined : s.glow ? '.8' : '.5'} />
+          {s.glow > 0 && <circle cx={s.x} cy={s.y} r={s.glow} fill={`url(#g-${m.kind}-${i})`} opacity={s.faint ? '.5' : undefined} />}
+          <circle cx={s.x} cy={s.y} r={s.r} fill={s.fill} opacity={s.own ? undefined : s.faint ? (s.glow ? '.55' : '.32') : s.glow ? '.8' : '.5'} />
           {s.href && <a href={s.href} tabindex="-1"><circle cx={s.x} cy={s.y} r={s.hit} fill="transparent" /></a>}
         </>)}
       </svg>
