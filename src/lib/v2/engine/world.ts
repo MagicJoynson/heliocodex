@@ -1273,10 +1273,12 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     };
     // all eight are named in the wide views (the outer ones first, so they keep their places; the inner four fan out round the Sun), and the Sun with them
     const sunPx = (695_700_000 / Math.max(1, len(sunRel))) * pxPerRad0;
+    // a planet that shows as a small disc has its name set out past its edge, not across its face
+    const edge = (p: string) => { const r = discAt(p).ang * pxPerRad0; return r > 3 ? r : 0; };
     const extra = [
-      ...['neptune', 'uranus', 'saturn', 'jupiter'].map((p) => ({ text: PLANET_NAMES[p], go: p, dir: sub(planetPos[p], cam), hot: cruising && p === focusKey, alpha: covered(p) ? 0 : Math.max(wide * apart, named(p) * 0.9) })),
+      ...['neptune', 'uranus', 'saturn', 'jupiter'].map((p) => ({ text: PLANET_NAMES[p], go: p, dir: sub(planetPos[p], cam), hot: cruising && p === focusKey, alpha: covered(p) ? 0 : Math.max(wide * apart, named(p) * 0.9), pad: edge(p) })),
       { text: 'The Sun', go: 'sun', dir: sunRel, hot: cruising && focusKey === 'sun', alpha: beside && beside.d < len(sunRel) && vdot(beside.dir, norm(sunRel)) > Math.cos(beside.ang * 1.05) ? 0 : wide * (1 - smooth(14, 40, sunPx)) * (1 - smooth(800, 1000, fromSunAU)) },
-      ...['mars', 'earth', 'venus', 'mercury'].map((p) => ({ text: PLANET_NAMES[p], go: p, dir: sub(planetPos[p], cam), hot: cruising && p === focusKey, alpha: covered(p) ? 0 : Math.max(wide * apart, named(p) * 0.9) })),
+      ...['mars', 'earth', 'venus', 'mercury'].map((p) => ({ text: PLANET_NAMES[p], go: p, dir: sub(planetPos[p], cam), hot: cruising && p === focusKey, alpha: covered(p) ? 0 : Math.max(wide * apart, named(p) * 0.9), pad: edge(p) })),
     ];
     // beside a spacecraft the sky is left bare but for the Sun, which it names itself: how far from anything it is
     if (fine) for (const x of extra) x.alpha = 0;
