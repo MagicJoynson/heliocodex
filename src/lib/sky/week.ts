@@ -156,20 +156,20 @@ export function events(from: Date, to: Date): Event[] {
   for (const [target, name] of PHASES) {
     for (const c of crossings(passes(elongationMoon, target), from, to, step)) {
       if (!c.up) continue;
-      out.push({ at: c.at, kind: 'moon', title: name, text: name === 'New Moon' ? 'The Moon is between us and the Sun, so the dark side faces us. The nights are at their darkest for faint things: a good time for galaxies and the Milky Way.' : name === 'Full Moon' ? 'The Moon is opposite the Sun and rises at sunset. Its light washes out faint stars and meteors.' : `Half the Moon's face is lit, ${name === 'First quarter' ? 'in the evening sky' : 'in the morning sky'}. Shadows along the terminator show the craters best now.` });
+      out.push({ at: c.at, kind: 'moon', title: name, text: name === 'New Moon' ? 'The Moon is between us and the Sun, so the dark side faces us. The nights are at their darkest for faint things: a good time for galaxies and the Milky Way.' : name === 'Full Moon' ? 'The Moon is opposite the Sun and rises at sunset. Its light washes out faint stars and meteors.' : `Half the Moon’s face is lit, ${name === 'First quarter' ? 'in the evening sky' : 'in the morning sky'}. Shadows along the terminator show the craters best now.` });
     }
   }
   // the Moon's nearest and farthest points
   const km = (d: Date) => moonPlace(T_(d)).km;
   const near = lowest(km, from, to, step), far = lowest(km, from, to, step, -1);
   const kmText = (v: number) => (Math.round(Math.abs(v) / 100) * 100).toLocaleString('en-GB');
-  if (near) out.push({ at: near.at, kind: 'orbit', title: 'Moon at its nearest', text: `The Moon is ${kmText(near.v)} km away, the closest point of this month's orbit.` });
-  if (far) out.push({ at: far.at, kind: 'orbit', title: 'Moon at its farthest', text: `The Moon is ${kmText(far.v)} km away, the farthest point of this month's orbit.` });
+  if (near) out.push({ at: near.at, kind: 'orbit', title: 'Moon at its nearest', text: `The Moon is ${kmText(near.v)} km away, the closest point of this month’s orbit.` });
+  if (far) out.push({ at: far.at, kind: 'orbit', title: 'Moon at its farthest', text: `The Moon is ${kmText(far.v)} km away, the farthest point of this month’s orbit.` });
   // the Moon passing a planet
   for (const id of NAKED) {
     const gap = (d: Date) => apart(moonLL(d), planetLL(id, d));
     const m = lowest(gap, new Date(from.getTime() - 6 * 3600000), new Date(to.getTime() + 6 * 3600000), 30 * MIN);
-    if (m && m.v < 5 && m.at >= from && m.at <= to) out.push({ at: m.at, kind: 'planets', title: `Moon near ${NAME[id]}`, text: `The Moon passes ${degs(m.v)} from ${NAME[id]}, measured from the centre of the Earth. From where you stand the gap can differ by up to a degree, because the Moon is so close.` });
+    if (m && m.v < 5 && m.at >= from && m.at <= to) out.push({ at: m.at, kind: 'planets', title: `Moon near ${NAME[id]}`, text: `At its closest, the Moon passes ${degs(m.v)} from ${NAME[id]}, measured from the centre of the Earth. From where you stand the gap can differ by up to a degree, because the Moon is so close.` });
   }
   // two planets close together
   for (let i = 0; i < NAKED.length; i++) for (let j = i + 1; j < NAKED.length; j++) {
