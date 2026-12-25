@@ -35,19 +35,13 @@ const closeScene: Scene = {
 };
 
 // ---- 2. no ground, and a real look at the surface
+// The words beside this show the Sun with its sunspots, so this side shows it in another light.
 const surface = photoScene({
-  src: '/img/learn/sun-sunspots-sdo.jpg',
-  caption: 'A real photograph: the Sun in ordinary light in October 2014, by NASA\'s Solar Dynamics Observatory. The dark patches are sunspots, cooler than the gas round them. This group was the largest for 24 years, about 130,000 km across. Credit: NASA/SDO. The marks and the Earth for size were added here.',
+  src: '/img/learn/sun-filament-sdo.jpg',
+  caption: 'A real photograph: the Sun in extreme ultraviolet light on 10 February 2015, by NASA\'s Solar Dynamics Observatory, with colour added. The dark line is a ribbon of cooler gas held above the surface, 67 Earths long. Credit: NASA/SDO. The marks were added here.',
   say: ['The edge looks sharp, but it is gas all the way', 'It is only where the gas becomes too thick to see into'],
-  zoom: [0.96, 1.04],
-  pointers: [{ at: [0.49, 0.665], to: [0.3, 0.86], text: 'Sunspots' }, { at: [0.905, 0.25], to: [0.99, 0.12], text: 'Not a surface', align: 'right' }],
-  over({ ctx, t }, [x, y, pw, ph]) {
-    const k = ease((t - 3) / 1.5); if (k <= 0) return;
-    const ex = x + pw * 0.64, ey = y + ph * 0.665, r = Math.max((pw * 0.93) / 109 / 2, 1.2);
-    ctx.globalAlpha = k; dot(ctx, ex, ey, r, '#2f5fa8'); ring(ctx, ex, ey, r + 5, 'rgba(11,11,12,.7)');
-    ctx.font = `400 ${ctx.canvas.clientWidth < 520 ? 13 : 11}px "IBM Plex Mono", monospace`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = 'rgba(11,11,12,.9)'; const tw = ctx.measureText('THE EARTH, TO SCALE').width; if (ex + r + 10 + tw > x + pw - 6) { ctx.textAlign = 'right'; ctx.fillText('THE EARTH, TO SCALE', ex - r - 10, ey); } else ctx.fillText('THE EARTH, TO SCALE', ex + r + 10, ey);
-    ctx.globalAlpha = 1;
-  },
+  zoom: [0.96, 1.04], focus: [0.5, 0.52],
+  pointers: [{ at: [0.52, 0.6], to: [0.2, 0.9], text: 'A ribbon of gas' }, { at: [0.86, 0.28], to: [0.99, 0.1], text: 'Not a surface', align: 'right' }],
 });
 
 // ---- 3. how big

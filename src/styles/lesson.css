@@ -38,7 +38,7 @@ body:has(.lesson) { background: #0b0b0c; }
 .run-text .story-steps { max-width: 40rem; }
 .story-stage { grid-area: stage; position: sticky; top: var(--header-h); height: calc(100svh - var(--header-h)); margin: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
 .story-stage canvas { min-height: 0; }
-.story-stage figcaption { padding: 0 0 1.4rem; display: grid; gap: .8rem; }
+.story-stage figcaption { padding: 1.75rem 0 1.4rem; display: grid; gap: .8rem; }
 .note-btn { display: none; }
 .say { margin: 0; display: grid; gap: .1rem; min-height: 3.7rem; font: 300 clamp(1.15rem, 1rem + .55vw, 1.5rem)/1.3 var(--r-serif); font-variant-numeric: tabular-nums lining-nums; }
 .say [data-say='1'] { color: var(--ink-soft); }

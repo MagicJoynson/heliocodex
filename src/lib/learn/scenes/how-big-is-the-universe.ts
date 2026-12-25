@@ -57,7 +57,7 @@ const stretch: Scene = {
 
 const deep = photoScene({
   src: '/img/learn/hubble-ultra-deep-field.jpg',
-  caption: 'A real photograph: the Hubble Ultra Deep Field, a patch of sky a tenth as wide as the full Moon, holding nearly 10,000 galaxies. Credit: NASA, ESA, S. Beckwith (STScI) and the HUDF Team, CC BY 4.0.',
+  caption: 'A real photograph: the Hubble Ultra Deep Field, a patch of sky a tenth as wide as the full Moon, holding nearly 10,000 galaxies. Credit: NASA, ESA, and S. Beckwith (STScI) and the HUDF Team, CC BY 4.0.',
   say: ['One small patch of sky', 'Nearly 10,000 galaxies, and every patch is like it'], cover: true, zoom: [1.05, 1.3], focus: [0.45, 0.55],
 });
 

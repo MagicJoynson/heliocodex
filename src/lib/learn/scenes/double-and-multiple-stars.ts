@@ -9,7 +9,7 @@
  */
 import { type Scene, SOFT, ACCENT, FAINT, clamp, ease, label, stars, phone } from '../stage';
 import { type Step, NONE } from '../steps';
-import { TAU, dot, line, ring } from '../kit';
+import { TAU, dot, globe, grow, line, ring, shine } from '../kit';
 
 const backdrop = stars(110, 709);
 const MA = 2.06, MB = 1.02, PERIOD = 50.13;
@@ -20,17 +20,18 @@ export const lens: Scene = {
   stillAt: 3,
   draw({ ctx, w, h, t, say }) {
     backdrop(ctx, w, h, 0.35);
-    const tight = phone(w, h), roomX = w > 760 ? w * 0.34 : 0, roomW = w - roomX, cx = tight ? w * 0.7 : roomX + roomW / 2, cy = tight ? h * 0.5 : h * (roomX ? 0.46 : 0.3), R = tight ? Math.min(h * 0.2, w * 0.12) : Math.min(roomW * 0.3, h * (roomX ? 0.3 : 0.17)), total = MA + MB;
+    const tight = phone(w, h), roomX = w > 760 ? w * 0.34 : 0, roomW = w - roomX, cx = tight ? w * 0.7 : roomX + roomW / 2, cy = tight ? h * 0.5 : h * (roomX ? 0.46 : 0.44), R = tight ? Math.min(h * 0.3, w * 0.17) : Math.min(roomW * (roomX ? 0.3 : 0.36), h * (roomX ? 0.3 : 0.33), tight ? Infinity : (cy - 40) / (2 * MA / (MA + MB))), total = MA + MB;
     const rA = (MB / total) * R * 2, rB = (MA / total) * R * 2, a = (t / 10) * TAU;
     ring(ctx, cx, cy, rA, 'rgba(233,196,138,.3)', 1, [3, 5]); ring(ctx, cx, cy, rB, 'rgba(159,192,230,.3)', 1, [3, 5]);
     const ax = cx + Math.cos(a) * rA, ay = cy + Math.sin(a) * rA, bx = cx - Math.cos(a) * rB, by = cy - Math.sin(a) * rB;
     line(ctx, [ax, ay, bx, by], 'rgba(236,231,220,.25)');
     dot(ctx, cx, cy, 2.4, 'rgba(236,231,220,.8)');
-    dot(ctx, ax, ay, 8, '#fff6e0'); dot(ctx, bx, by, 5, '#9fc0e6');
+    const k = roomX ? 1 : tight ? 0.8 : grow(w, h);
+    shine(ctx, ax, ay, 8 * k, 1, '255,236,200', '#fff6e0'); shine(ctx, bx, by, 5 * k, 0.9, '159,192,255', '#cfe0ff');
     // the names stand still in a key under the picture, each with its own dot, so nothing a star or the balance point does can run into them
     const lx = tight ? 14 : Math.max(14, cx - 80);
     [['#fff6e0', 8, 'Sirius A, 2.06 Suns', SOFT], ['#9fc0e6', 5, 'Sirius B, 1.02 Suns', SOFT], ['rgba(236,231,220,.8)', 2.4, 'Balance point', FAINT]].forEach(([colour, r, name, ink], k) => {
-      const ky = tight ? 22 + k * 18 : h - 46 + k * 15; dot(ctx, lx, ky, Math.min(r as number, 5), colour as string); label(ctx, tight ? (name as string).replace('Sirius ', '').replace(', ', ': ') : name as string, lx + 14, ky, { colour: ink as string, size: 10 });
+      const ky = tight ? 22 + k * 18 : h - 52 + k * 18; dot(ctx, lx, ky, Math.min(r as number, 5), colour as string); label(ctx, tight ? (name as string).replace('Sirius ', '').replace(', ', ': ') : name as string, lx + 14, ky, { colour: ink as string, size: 13 });
     });
     say('Neither star stands still', `They go round a point between them every ${PERIOD} years`);
   },
@@ -38,20 +39,32 @@ export const lens: Scene = {
 
 // ---- 2. how many stars share a home
 const SHARES: [string, number, string][] = [['One star alone', 56, '#9fc0e6'], ['Two stars', 33, '#e9c48a'], ['Three stars', 8, '#d0584a'], ['Four or more', 3, '#c9a0dc']];
+// where each of a hundred systems sits: the kinds are mixed, as they would be in the sky
+const HUNDRED = (() => { const kinds = SHARES.flatMap(([, v], i) => Array.from({ length: v }, () => i)); let seed = 7; for (let i = kinds.length - 1; i > 0; i--) { seed = (seed * 9301 + 49297) % 233280; const j = Math.floor((seed / 233280) * (i + 1)); [kinds[i], kinds[j]] = [kinds[j], kinds[i]]; } return kinds; })();
+// one system: its stars, close together
+function system(ctx: CanvasRenderingContext2D, x: number, y: number, kind: number, r: number, turn: number, colour: string): void {
+  if (kind === 0) { dot(ctx, x, y, r * 1.15, colour); return; }
+  const n = kind + 1, out = r * (n === 2 ? 1.3 : 1.7);
+  if (n === 2) line(ctx, [x + Math.cos(turn) * out, y + Math.sin(turn) * out, x - Math.cos(turn) * out, y - Math.sin(turn) * out], 'rgba(236,231,220,.25)');
+  for (let i = 0; i < n; i++) { const a = turn + (i / n) * TAU; dot(ctx, x + Math.cos(a) * out, y + Math.sin(a) * out, r * 0.9, colour); }
+}
 const share: Scene = {
-  caption: 'How the 454 Sun-like stars in the survey by Raghavan and others (2010) were found to be grouped, as a share of systems. Counted star by star and not system by system, about two in three of these stars have a partner: the 44 in 100 systems with company hold at least 102 stars, against 56 alone. That sum is ours, from the survey’s figures.',
+  caption: 'A hundred star systems, coloured in the shares found among the 454 Sun-like stars in the survey by Raghavan and others (2010), and mixed up as they would be. Counted star by star and not system by system, about two in three of these stars have a partner: the 44 in 100 systems with company hold at least 102 stars, against 56 alone. That sum is ours, from the survey’s figures.',
   stillAt: 4,
   draw({ ctx, w, h, t, say }) {
     backdrop(ctx, w, h, 0.25);
-    const narrow = w < 520, x0 = w * (narrow ? 0.4 : 0.3), x1 = w * 0.92, y0 = h * 0.2, step = h * 0.13, k = ease(clamp(t / 2.5, 0, 1));
-    line(ctx, [x0, y0 - 14, x0, y0 + step * 4 - 12], 'rgba(236,231,220,.4)');
-    SHARES.forEach(([name, v, col], i) => {
-      const y = y0 + i * step, len = (v / 60) * (x1 - x0) * k;
-      label(ctx, name, x0 - 10, y, { align: 'right', colour: SOFT, size: 10 });
-      ctx.fillStyle = col; ctx.globalAlpha = 0.85; ctx.fillRect(x0, y - 10, len, 20); ctx.globalAlpha = 1;
-      if (k > 0.95) label(ctx, `${v}%`, x0 + len + 8, y, { align: 'left', colour: SOFT, size: 11 });
+    const tight = phone(w, h), cols = tight ? 20 : 10, rows = 100 / cols, keyH = tight ? 40 : 56;
+    // the key stands under the hundred, but on a phone over it, clear of the drawing's own button
+    const x0 = w * 0.04, W = w * 0.92, y0 = tight ? keyH + 8 : h * 0.04, H = tight ? h - y0 - 44 : h - y0 - keyH - 24, r = Math.min(W / cols, H / rows) * 0.11, k = ease(clamp(t / 2.5, 0, 1));
+    HUNDRED.forEach((kind, i) => {
+      if (i / 100 > k) return;
+      system(ctx, x0 + ((i % cols) + 0.5) * (W / cols), y0 + (Math.floor(i / cols) + 0.5) * (H / rows), kind, r, i * 2.4 + t * (kind ? 0.5 : 0), SHARES[kind][2]);
     });
-    label(ctx, 'Share of systems', x0, y0 + step * 4 + 8, { align: 'left', colour: FAINT, size: 9 });
+    // the key, two by two, clear of the drawing's own button on a phone
+    SHARES.forEach(([name, v, col], i) => {
+      const x = w * (i % 2 ? (tight ? 0.6 : 0.55) : 0.06), y = tight ? 14 + Math.floor(i / 2) * 20 : y0 + H + 18 + Math.floor(i / 2) * 24;
+      system(ctx, x + 8, y, i, 3, 0.4, col); label(ctx, `${name}: ${v}`, x + 24, y, { align: 'left', colour: SOFT, size: 13 });
+    });
     say('Most Sun-like systems hold a single star', 'But counting stars, about two in three have a partner');
   },
 };
@@ -62,13 +75,14 @@ const centauri: Scene = {
   stillAt: 4,
   draw({ ctx, w, h, t, say }) {
     backdrop(ctx, w, h, 0.3);
-    const tight = phone(w, h), cx = w / 2, cy = tight ? Math.min(w * 0.3, (h - 40) / 2) + 36 : h * 0.45, s = (tight ? Math.min(w * 0.3, (h - 40) / 2) : Math.min(w * 0.44, h * 0.38)) / 30.07, MA2 = 1.13, MB2 = 0.97, sep = 24;
-    for (const [name, au] of [['Uranus', 19.19], ['Neptune', 30.07]] as [string, number][]) { ring(ctx, cx, cy, au * s, 'rgba(236,231,220,.2)'); label(ctx, `${name}’s orbit`, cx, cy - au * s - 9, { align: 'center', colour: FAINT, size: 9 }); }
+    const tight = phone(w, h), cx = w / 2, cy = tight ? Math.min(w * 0.3, (h - 40) / 2) + 36 : h * 0.49, s = (tight ? Math.min(w * 0.3, (h - 40) / 2) : Math.min(w * 0.46, h * 0.43)) / 30.07, MA2 = 1.13, MB2 = 0.97, sep = 24;
+    for (const [name, au] of [['Uranus', 19.19], ['Neptune', 30.07]] as [string, number][]) { ring(ctx, cx, cy, au * s, 'rgba(236,231,220,.2)'); label(ctx, `${name}’s orbit`, cx, cy - au * s - 9, { align: 'center', colour: FAINT, size: 13 }); }
     const rA = (MB2 / (MA2 + MB2)) * sep * s, rB = (MA2 / (MA2 + MB2)) * sep * s, a = (t / 12) * TAU;
-    dot(ctx, cx + Math.cos(a) * rA, cy + Math.sin(a) * rA, 6, '#fff3d0'); dot(ctx, cx - Math.cos(a) * rB, cy - Math.sin(a) * rB, 5, '#ffcf8a');
-    label(ctx, 'A', cx + Math.cos(a) * rA, cy + Math.sin(a) * rA - 13, { align: 'center', colour: SOFT, size: 10 }); label(ctx, 'B', cx - Math.cos(a) * rB, cy - Math.sin(a) * rB + 15, { align: 'center', colour: SOFT, size: 10 });
-    if (tight) label(ctx, 'One orbit: 79.91 years', 6, 10, { align: 'left', colour: ACCENT, size: 10, nudge: false });
-    else label(ctx, 'One orbit: 79.91 years', cx, cy + 30.07 * s + 22, { align: 'center', colour: ACCENT, size: 10 });
+    const k = tight ? 1 : grow(w, h);
+    shine(ctx, cx + Math.cos(a) * rA, cy + Math.sin(a) * rA, 6 * k, 1, '255,226,170', '#fff3d0'); shine(ctx, cx - Math.cos(a) * rB, cy - Math.sin(a) * rB, 5 * k, 0.9, '255,190,120', '#ffcf8a');
+    label(ctx, 'A', cx + Math.cos(a) * rA, cy + Math.sin(a) * rA - 13 * k - 6, { align: 'center', colour: SOFT, size: 13 }); label(ctx, 'B', cx - Math.cos(a) * rB, cy - Math.sin(a) * rB + 12 * k + 8, { align: 'center', colour: SOFT, size: 13 });
+    if (tight) label(ctx, 'One orbit: 79.91 years', 6, 10, { align: 'left', colour: ACCENT, size: 13, nudge: false });
+    else label(ctx, 'One orbit: 79.91 years', cx, Math.min(h - 12, cy + 30.07 * s + 20), { align: 'center', colour: ACCENT, size: 13 });
     say('Two stars about as far apart as Uranus is from the Sun', 'A third, Proxima, circles them far beyond the picture');
   },
 };
@@ -79,18 +93,19 @@ const kepler: Scene = {
   stillAt: 5,
   draw({ ctx, w, h, t, say }) {
     backdrop(ctx, w, h, 0.3);
-    const cx = w / 2, cy = h * 0.45, R = Math.min(w * 0.3, h * 0.34), pa = (t / 229) * 24 * TAU * 0.5, sa = (t / 41) * 24 * TAU * 0.5, r1 = R * 0.12, r2 = R * 0.2;
+    const cx = w / 2, cy = h * 0.49, R = Math.min(w * (w > 560 ? 0.3 : 0.33), h * 0.4), k = grow(w, h), pa = (t / 229) * 24 * TAU * 0.5, sa = (t / 41) * 24 * TAU * 0.5, r1 = R * 0.16, r2 = R * 0.3;
     ring(ctx, cx, cy, R, 'rgba(159,192,230,.3)', 1, [3, 5]);
-    dot(ctx, cx + Math.cos(sa) * r1, cy + Math.sin(sa) * r1, 6, '#ffd9a0'); dot(ctx, cx - Math.cos(sa) * r2 * 0.5, cy - Math.sin(sa) * r2 * 0.5, 4, '#e88f5a');
-    dot(ctx, cx + Math.cos(pa) * R, cy + Math.sin(pa) * R, 4.5, '#9fc0e6');
+    ring(ctx, cx, cy, r1, 'rgba(236,231,220,.14)'); ring(ctx, cx, cy, r2 * 0.75, 'rgba(236,231,220,.14)');
+    shine(ctx, cx + Math.cos(sa) * r1, cy + Math.sin(sa) * r1, 7 * k, 1, '255,205,140', '#ffe4bc'); shine(ctx, cx - Math.cos(sa) * r2 * 0.75, cy - Math.sin(sa) * r2 * 0.75, 4.5 * k, 0.8, '232,130,80', '#ffb184');
+    globe(ctx, cx + Math.cos(pa) * R, cy + Math.sin(pa) * R, 6 * k, '170,200,240', '40,60,100');
     // the planet's name and its 229 days ride together on the outside of its orbit, in the planet's own colour, away from the stars
     const per = w > 560 ? 'Planet: 229 days' : '229 days', ux = Math.cos(pa), uy = Math.sin(pa), px = cx + ux * R, py = cy + uy * R, PL = '#9fc0e6';
     {
       // always beside the planet, never above or below it, where the top and bottom of the drawing would push the text onto the dot
-      const al = ux >= 0 ? 'left' : 'right', lx = px + (ux >= 0 ? 15 : -15);
-      label(ctx, 'Kepler-16b', lx, py + uy * 6 - 8, { align: al, colour: PL, size: 10 }); label(ctx, per, lx, py + uy * 6 + 9, { align: al, colour: PL, size: 10, nudge: true });
+      const al = ux >= 0 ? 'left' : 'right', lx = px + (ux >= 0 ? 6 + 6 * k : -6 - 6 * k);
+      label(ctx, 'Kepler-16b', lx, py + uy * 6 - 8, { align: al, colour: PL, size: 13 }); label(ctx, per, lx, py + uy * 6 + 9, { align: al, colour: PL, size: 13, nudge: true });
     }
-    label(ctx, 'Stars: 41 days', cx, cy + r2 + 22, { align: 'center', colour: FAINT, size: 9 });
+    label(ctx, 'Stars: 41 days', cx, cy + r2 + 30, { align: 'center', colour: SOFT, size: 13 });
     say('A planet that has two suns', 'The pair turns about five and a half times for each lap of the planet');
   },
 };

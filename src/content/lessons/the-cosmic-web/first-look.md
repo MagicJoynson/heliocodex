@@ -21,7 +21,7 @@ A galaxy is a whole island of stars, and there are more galaxies than anyone cou
 
 <figure class="photo">
   <img src="/img/learn/hubble-ultra-deep-field.jpg" alt="A black sky crowded with small galaxies of many shapes and colours" width="1100" height="1100" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> The Hubble Ultra Deep Field, a patch of sky that looks empty to the eye. Almost every speck here is a whole galaxy. Credit: NASA, ESA, S. Beckwith (STScI) and the HUDF Team, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> The Hubble Ultra Deep Field, a patch of sky that looks empty to the eye. Almost every speck here is a whole galaxy. Credit: NASA, ESA, and S. Beckwith (STScI) and the HUDF Team, CC BY 4.0.</figcaption>
 </figure>
 
 Galaxies keep company. Ours, the Milky Way, lives in a small gathering of more than 50 called the Local Group. Bigger gatherings, called clusters, hold hundreds or thousands of galaxies each.

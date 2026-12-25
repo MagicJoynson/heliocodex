@@ -291,7 +291,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo2: {
       src: '/img/learn/supernova-1987a-hubble.jpg', width: 1100, height: 1100,
       alt: 'A small bright ring like a string of pearls, with two fainter, larger loops round it, among scattered stars.',
-      caption: '<b data-k="photograph">A photograph of one small part.</b> What is left of Supernova 1987A, by the Hubble Space Telescope. Credit: ESA/Hubble and NASA, CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph of one small part.</b> What is left of Supernova 1987A, by the Hubble Space Telescope. Credit: ESA/Hubble &amp; NASA, CC BY 4.0.',
     },
     go: 'local-group',
     atlas: '/atlas#mark-large-magellanic-cloud',
@@ -522,7 +522,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/helix-nebula-hubble.jpg', width: 900, height: 970,
       alt: 'A huge ring of blue, green and red gas with a darker centre, scattered with comet-like streaks pointing inwards.',
-      caption: '<b data-k="photograph">A photograph.</b> The Helix Nebula, from the Hubble Space Telescope and the Mosaic II camera on the 4-metre telescope at Cerro Tololo, cut down in size. Credit: NASA, ESA, C.R. O’Dell (Vanderbilt University), and M. Meixner, P. McCullough, and G. Bacon (Space Telescope Science Institute), CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph.</b> The Helix Nebula, from the Hubble Space Telescope and the Mosaic II camera on the 4-metre telescope at Cerro Tololo, cut down in size. Credit: NASA, ESA, C.R. O’Dell (Vanderbilt University), and M. Meixner, P. McCullough, and G. Bacon (Space Telescope Science Institute).',
     },
     lessons: ['how-stars-live-and-die', 'nebulae-and-star-birth'],
     sources: [
@@ -773,7 +773,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/dumbbell-nebula-hubble.jpg', width: 1100, height: 654,
       alt: 'A close view of glowing gas in blue, green and orange, with a bright yellow wedge of light and a scatter of small stars.',
-      caption: '<b data-k="photograph">A photograph.</b> A close-up of part of the Dumbbell Nebula, from the Hubble Space Telescope, cut down in size. Credit: NASA/ESA and the Hubble Heritage Team (STScI/AURA), CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph.</b> A close-up of part of the Dumbbell Nebula, from the Hubble Space Telescope, cut down in size. Credit: NASA/ESA and the Hubble Heritage Team (STScI/AURA).',
     },
     lessons: ['how-stars-live-and-die', 'nebulae-and-star-birth'],
     sources: [
@@ -5112,7 +5112,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m87-elliptical-galaxy-hubble.jpg', width: 1100, height: 1089,
       alt: 'A large, smooth, yellow-white glow of stars, brightest at the centre, scattered with tiny points of light, with a short blue jet pointing out from the core.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 87, from the Hubble Space Telescope, reduced in size. Credit: NASA, ESA, and the Hubble Heritage Team (STScI/AURA); Acknowledgment: P. Cote (Herzberg Institute of Astrophysics) and E. Baltz (Stanford University). CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph.</b> Messier 87, from the Hubble Space Telescope, reduced in size. Credit: NASA, ESA, and the Hubble Heritage Team (STScI/AURA); Acknowledgment: P. Cote (Herzberg Institute of Astrophysics) and E. Baltz (Stanford University).',
     },
     photo2: {
       src: '/img/learn/m87-jet-hubble.jpg', width: 1222, height: 1276, beside: 'What stands out',

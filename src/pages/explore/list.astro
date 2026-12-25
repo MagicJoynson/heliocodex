@@ -61,7 +61,7 @@ const steps: Step[] = [
   { id: 'universe', name: 'The universe we can see', width: 'About 93 billion light years across', go: 'cosmic-web',
     text: 'As the distance is today, it is 46 billion light years each way. The oldest light set out 13.8 billion years ago, and space has stretched since.',
     records: [['The Andromeda Galaxy', '/deep-sky/andromeda-galaxy'], ['The Triangulum Galaxy', '/deep-sky/triangulum-galaxy'], ['The Large Magellanic Cloud', '/deep-sky/large-magellanic-cloud']], places: ['local-group', 'cosmic-web', 'cmb'],
-    pic: { src: '/img/learn/hubble-ultra-deep-field.jpg', w: 1100, h: 1100, alt: 'A black sky crowded with small galaxies of many shapes and colours.', what: 'The Hubble Ultra Deep Field, a tiny patch of sky full of far galaxies.', credit: 'NASA, ESA, S. Beckwith (STScI) and the HUDF Team, CC BY 4.0' } },
+    pic: { src: '/img/learn/hubble-ultra-deep-field.jpg', w: 1100, h: 1100, alt: 'A black sky crowded with small galaxies of many shapes and colours.', what: 'The Hubble Ultra Deep Field, a tiny patch of sky full of far galaxies.', credit: 'NASA, ESA, and S. Beckwith (STScI) and the HUDF Team, CC BY 4.0' } },
 ];
 if (places.some((p) => !steps.some((s) => s.places.includes(p.id)))) throw new Error('/explore/list: a place of the 3D view is on no step');
 ---

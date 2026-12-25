@@ -81,7 +81,7 @@ const detector: Scene = {
 // ---- 4. 1987
 const sn = photoScene({
   src: '/img/learn/supernova-1987a-hubble.jpg',
-  caption: 'A real photograph: what is left of Supernova 1987A, in the Large Magellanic Cloud, by the Hubble Space Telescope. The rings are gas the star threw off long before it exploded, lit up by the blast. Credit: ESA/Hubble and NASA, CC BY 4.0. The mark was added here.',
+  caption: 'A real photograph: what is left of Supernova 1987A, in the Large Magellanic Cloud, by the Hubble Space Telescope. The rings are gas the star threw off long before it exploded, lit up by the blast. Credit: ESA/Hubble & NASA, CC BY 4.0. The mark was added here.',
   say: ['Supernova 1987A', '25 neutrinos from its core were caught, before anyone saw the light'],
   zoom: [1, 1.5], focus: [0.5, 0.5],
 });

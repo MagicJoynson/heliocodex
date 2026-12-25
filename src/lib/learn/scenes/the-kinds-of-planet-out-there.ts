@@ -81,14 +81,14 @@ const seenScene: Scene = {
 
 // ---- 4. hot Jupiters
 const hotScene: Scene = {
-  caption: `${CHART} Lit up: giants more than 8 times as wide as the Earth with a year of less than 10 days. There are 762 on the chart (counted here).`,
+  caption: `${CHART} Lit up: giants more than 8 times as wide as the Earth with a year of less than 10 days. There are 763 on the chart (counted here).`,
   stillAt: 6,
   draw(f) { backdrop(f.ctx, f.w, f.h, 0.3); chart(f, { pick: f.t > 1.2 ? (lp, lr) => lp < 1 && lr > Math.log10(8) : undefined, ours: 0.9 }); f.say('Hot Jupiters', 'Giants with a year of a few days. Ours takes twelve years'); },
 };
 
 // ---- 5. between the Earth and Neptune
 const betweenScene: Scene = {
-  caption: `${CHART} Lit up: planets from 1.25 to 4 times as wide as the Earth. There are 2,888, more than half of the chart (counted here).`,
+  caption: `${CHART} Lit up: planets from 1.25 to 4 times as wide as the Earth. There are 2,891, more than half of the chart (counted here).`,
   stillAt: 6,
   draw(f) { backdrop(f.ctx, f.w, f.h, 0.3); chart(f, { pick: f.t > 1.2 ? (_, lr) => lr >= Math.log10(1.25) && lr < Math.log10(4) : undefined, ours: 0.9 }); f.say('Between the Earth and Neptune', 'The commonest kind found, and we have none'); },
 };

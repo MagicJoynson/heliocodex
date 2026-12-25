@@ -7,7 +7,7 @@ import { type Step, NONE } from '../steps';
 import { TAU, photoScene, dot, line } from '../kit';
 
 const backdrop = stars(80, 1842);
-const HUDF = 'A real photograph: the Hubble Ultra Deep Field, with nearly 10,000 galaxies. The smallest, reddest ones are the most distant, and their light has been stretched the most. Credit: NASA, ESA, S. Beckwith (STScI) and the HUDF Team, CC BY 4.0.';
+const HUDF = 'A real photograph: the Hubble Ultra Deep Field, with nearly 10,000 galaxies. The smallest, reddest ones are the most distant, and their light has been stretched the most. Credit: NASA, ESA, and S. Beckwith (STScI) and the HUDF Team, CC BY 4.0.';
 const M31 = 'A real photograph: the Andromeda galaxy, pieced together from more than 600 pictures taken by the Hubble Space Telescope over ten years. Credit: NASA, ESA, B. Williams (University of Washington), CC BY 4.0.';
 
 export const lens = photoScene({ src: '/img/learn/abell-370-hubble.jpg', caption: 'A real photograph: the galaxy cluster Abell 370, by the Hubble Space Telescope. The stretched arcs are far more distant galaxies, bent and brightened by the cluster’s gravity. Credit: NASA, ESA/Hubble, HST Frontier Fields, CC BY 4.0.', say: ['', ''], hero: true, cover: true, zoom: [1, 1.1], focus: [0.5, 0.45] });

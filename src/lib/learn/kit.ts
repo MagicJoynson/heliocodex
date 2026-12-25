@@ -166,3 +166,47 @@ export function words(ctx: CanvasRenderingContext2D, text: string, x: number, y:
   ctx.font = `${opts.italic ? 'italic ' : ''}300 ${opts.size ?? 15}px Spectral, Georgia, serif`;
   ctx.textAlign = opts.align ?? 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = opts.colour ?? INK; ctx.fillText(text, x, y);
 }
+
+/** How much larger than the smallest drawing a drawing of this size can be, for lines, dots and stars. */
+export const grow = (w: number, h: number): number => clamp(Math.min(w, h * 1.1) / 300, 1, 2.2);
+
+/** A soft round light. The colour is "r,g,b". */
+export function blob(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, rgb: string, a: number): void {
+  if (r <= 0 || a <= 0) return;
+  const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(1, `rgba(${rgb},0)`);
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
+}
+
+/** A star with a soft light round it and four thin rays, as a telescope shows a bright one. */
+export function shine(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, a = 1, rgb = '255,205,130', core = '#fff4d9'): void {
+  blob(ctx, x, y, r * 6, rgb, 0.2 * a); blob(ctx, x, y, r * 2.4, rgb, 0.75 * a);
+  for (const [dx, dy] of [[1, 0], [0, 1]]) line(ctx, [x - dx * r * 4.5, y - dy * r * 4.5, x + dx * r * 4.5, y + dy * r * 4.5], `rgba(${rgb},${0.3 * a})`, 1);
+  dot(ctx, x, y, r, core);
+}
+
+/** A round piece cut from a photograph: `zoom` 1 takes the widest square, `fx` and `fy` say where its middle is. */
+export function roundPhoto(ctx: CanvasRenderingContext2D, src: string, x: number, y: number, r: number, zoom = 1, fx = 0.5, fy = 0.5): void {
+  const img = photo(src).img;
+  if (r <= 0) return;
+  ctx.save(); ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.clip();
+  ctx.fillStyle = '#111114'; ctx.fillRect(x - r, y - r, r * 2, r * 2);
+  if (img?.naturalWidth) {
+    const side = Math.min(img.naturalWidth, img.naturalHeight) / zoom;
+    ctx.drawImage(img, img.naturalWidth * fx - side / 2, img.naturalHeight * fy - side / 2, side, side, x - r, y - r, r * 2, r * 2);
+  }
+  ctx.restore();
+}
+
+/** A rocky ball lit from the upper left, with craters placed at random. Colours are "r,g,b". */
+export function rock(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, lit: string, dark: string, seed: number): void {
+  globe(ctx, x, y, r, lit, dark);
+  let n = seed * 97;
+  const next = () => (n = (n * 9301 + 49297) % 233280) / 233280;
+  ctx.save(); ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.clip();
+  for (let i = 0; i < 70; i++) {
+    const a = next() * TAU, d = Math.sqrt(next()) * r, s = r * (0.02 + next() * next() * 0.16), cx = x + Math.cos(a) * d, cy = y + Math.sin(a) * d;
+    dot(ctx, cx, cy, s, 'rgba(0,0,0,.18)'); ring(ctx, cx + s * 0.12, cy + s * 0.12, s, 'rgba(255,255,255,.12)', 1);
+  }
+  ctx.restore();
+}

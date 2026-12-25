@@ -17,11 +17,11 @@ questions:
     a: "No. A super-Earth can be gas, rock or a mixture of the two."
     why: "Width alone cannot tell rock from gas, since a big rocky world and a small core wrapped in thick gas can be the same width, and the mass is needed too."
   - kind: mistake
-    q: "Should the chart’s groups add up to the total of 4,721 planets?"
+    q: "Should the chart’s groups add up to the total of 4,722 planets?"
     a: "No. The groups overlap, so they do not add up to the total."
     why: "A planet can be in more than one group, such as a gas giant with a short year."
 ---
-**What the chart is.** It is drawn from the [Extrasolar Planets Encyclopaedia](https://exoplanet.eu/) at exoplanet.eu, run from the Observatoire de Paris, as it stood on 23 December 2026. We count 6,424 confirmed planets in it, keeping those up to 13 times the mass of Jupiter that go round a star and are not in doubt. The chart shows the 4,721 that have a length of year and a published width, and fall inside its edges. Widths the catalogue marks as estimates from a model are left out. Data: exoplanet.eu, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), grouped and converted by Heliocodex.
+**What the chart is.** It is drawn from the [Extrasolar Planets Encyclopaedia](https://exoplanet.eu/) at exoplanet.eu, run from the Observatoire de Paris, as it stood on 23 December 2026. We count 6,426 confirmed planets in it, keeping those up to 13 times the mass of Jupiter that go round a star and are not in doubt. The chart shows the 4,722 that have a length of year and a published width, and fall inside its edges. Widths the catalogue marks as estimates from a model are left out. Eleven of the catalogue’s own widths and masses are in the wrong unit, and those are put right. Data: exoplanet.eu, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), grouped and converted by Heliocodex.
 
 Both scales are stretched so that each step is ten times the one before. Without that, nearly every dot would be squashed into one corner.
 
@@ -42,10 +42,10 @@ Both scales are stretched so that each step is ten times the one before. Without
   <figcaption><b data-k="photograph">A photograph, with chosen colours.</b> The yardstick for a Neptune-like planet: Neptune itself, from Voyager 2 in August 1989. The blue is deeper than the eye would see. Credit: NASA/JPL.</figcaption>
 </figure>
 
-**The counts in this lesson** were made for it from the same download. They are not the catalogue's own. Of the 4,721 planets on the chart, 4,476 have a year shorter than 88 days. Counting a hot Jupiter as anything more than 8 times as wide as the Earth with a year under 10 days gives 762. Counting everything from 1.25 to 4 times the Earth's width gives 2,888, which is 61 per cent. Draw the lines somewhere else and the numbers change, but the picture does not.
+**The counts in this lesson** were made for it from the same download. They are not the catalogue's own. Of the 4,722 planets on the chart, 4,476 have a year shorter than 88 days. Counting a hot Jupiter as anything more than 8 times as wide as the Earth with a year under 10 days gives 763. Counting everything from 1.25 to 4 times the Earth's width gives 2,891, which is 61 per cent. Draw the lines somewhere else and the numbers change, but the picture does not.
 
 <figure class="photo">
-  <img src="/img/learn/charts/exoplanets-on-the-chart-counts.svg" alt="A bar chart: 4,721 planets on the chart; 4,476 with a year under 88 days; 2,888 between 1.25 and 4 times the width of the Earth; 762 hot Jupiters" width="800" height="490" loading="lazy" />
+  <img src="/img/learn/charts/exoplanets-on-the-chart-counts.svg" alt="A bar chart: 4,722 planets on the chart; 4,476 with a year under 88 days; 2,891 between 1.25 and 4 times the width of the Earth; 763 hot Jupiters" width="800" height="490" loading="lazy" />
   <figcaption><b data-k="diagram">A diagram.</b> The counts in the paragraph above, drawn. The groups overlap, so they do not add up to the total. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
