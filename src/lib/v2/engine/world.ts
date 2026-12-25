@@ -13,6 +13,7 @@ import { createSunClose, SUN_FLOOR, SUN_NOTE, SUN_NOTE_STILL } from './sun-close
 import { createEarth, EARTH_FROM_PX } from './earth';
 import { createDeep, PC, radecToEngine, GAL_CENTRE, GAL_X, GAL_Z, SUPERGAL_POLE, pcFromLy, CMB_PC } from './deep';
 import { createTerrain, marsTone } from './terrain';
+import { createHiMaps, texelPx } from './hi-maps';
 import { loadDemSpec } from './dem';
 import type { SourceSpec } from './tilebuild';
 import { createFlight, type Focus } from './flight';
@@ -364,6 +365,9 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   // fetched when you go in (after the first view has its bandwidth), not before
   const lazyMaps = new Map<string, () => void>(), smallMaps = new Map<string, () => void>();
   const MAP_DIM = 0.54;
+  // 4096 maps the site already has, for a close look on a computer
+  const hiMaps = createHiMaps({ mercury: '/textures/4k_mercury.webp' }, quality.tier === 3, (url) => loader.loadAsync(url), () => { stillUntil = performance.now() + 1500; });
+  const usualMaps = new Map<string, THREE.Texture>();
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mapFades: { id: string; t0: number }[] = [];
   const sharpFades: { sharp: { value: number }; t0: number }[] = [];
@@ -376,6 +380,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     const globe = makeGlobe(p, RADII[p], map, soft, sharp);
     // until a picture arrives the ball is plain grey; when it does, the colour comes up over about a second instead of popping in
     void globe;
+    usualMaps.set(p, map);
     setDim(p, MAP_DIM);
     let shown = false, full = false;
     const still = () => reducedMotion || saveData;
@@ -750,7 +755,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   // a planet round another star is a painted ball, and a pulsar a small bright one: the same limit, so neither fills the screen
   const sysFloor = (id: string) => (!systems.has(id) ? undefined : id.includes('.') ? radOf(id) * 0.8 : systems.pulsarView(id) ? radOf(id) * 2 : undefined);
   const mapFloor = (id: string) => (// (Titan's map is joined from passes that do not quite match, so you stop before a join fills the screen)
-    id === 'titan' ? radOf(id) * 1.75 : SHAPE_MODELS[id] ? radOf(id) * SHAPE_MODELS[id].low : id === 'earth' ? (radOf(id) * 3000) / 6371 : isCraftId(id) ? 2 : MAPPED.has(id) ? (radOf(id) * 2 * Math.PI * 200) / (NARROW.has(id) ? 1024 : 2048) : isBare(id) ? radOf(id) * 0.8 : sysFloor(id));
+    id === 'titan' ? radOf(id) * 1.75 : SHAPE_MODELS[id] ? radOf(id) * SHAPE_MODELS[id].low : id === 'earth' ? (radOf(id) * 3000) / 6371 : id === 'mercury' ? (radOf(id) * 2 * Math.PI * 200) / (quality.tier === 3 ? 4096 : 2048) : isCraftId(id) ? 2 : MAPPED.has(id) ? (radOf(id) * 2 * Math.PI * 200) / (NARROW.has(id) ? 1024 : 2048) : isBare(id) ? radOf(id) * 0.8 : sysFloor(id));
   /** the radius a body is framed and circled by: for one with a true shape, out to its furthest point */
   const boundOf = (id: string) => radOf(id) * (SHAPE_MODELS[id]?.reach ?? 1);
   /** the ground under a direction from a body with a true shape, as the globe stands and turns now */
@@ -1395,6 +1400,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       // The walkable ground of Mars, and its larger map, show only from close by
       if (p === 'mars' && d - radOf(p) < 2e7 && marsMapLoader) { marsMapLoader(); marsMapLoader = null; }
       const half = (radOf(p) * k / d) * pxPerRad;
+      const usual = usualMaps.get(p);
+      if (usual) hiMaps.offer(p, usual, texelPx(radOf(p) * k, d - radOf(p) * k, pxPerRad * Math.min(devicePixelRatio, 2)));
       if (half > 6) {
         // about 500 of the screen's own pixels across is where the 1k copy starts to look soft
         const maps = half * 2 * Math.min(devicePixelRatio, 2) > 500 || !PLANETS.includes(p) || !lazyMaps.has(p) ? lazyMaps : smallMaps;
