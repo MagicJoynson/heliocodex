@@ -86,7 +86,7 @@ import { PLANNED_LESSONS } from '../../data/plan';
   <section class="row wide" id="map">
     <div class="hang"><h2>Every named star, by colour and true brightness</h2><p class="note">How bright each star really is, not how bright it looks from here, against how hot it is. Most stars, the Sun among them, fall on one band; the giants and the dead stars sit apart. Touch or click a dot to meet that star.</p></div>
     <p class="hr-hint" id="hr-hint">Swipe sideways to see the whole chart →</p>
-    <figure class="hr" aria-label="Hertzsprung-Russell chart of named stars. On a phone, scroll sideways.">
+    <figure class="hr" aria-label="Hertzsprung-Russell chart of named stars">
       <div class="hr-view">
       <div class="hr-scale" aria-hidden="true"><b>Suns</b>{lumTicks.map((t) => <span style={`top:${(t.y / H) * 100}%`}>{t.l.replace(/ Suns?$/, '')}</span>)}</div>
       <div class="hr-scroll">
@@ -105,6 +105,7 @@ import { PLANNED_LESSONS } from '../../data/plan';
         <text class="zone" x={hx(-0.2)} y={hy(12.5)}>White dwarfs</text>
         {[...placed].map(([slug, p]) => <text data-star={slug} class="name" x={p.x.toFixed(1)} y={p.y.toFixed(1)} text-anchor={p.anchor}>{p.name}</text>)}
         <circle cx={hx(0.65)} cy={hy(4.83)} r="7" class="sun" /><text class="name sun-name" x={hx(0.65) - 11} y={hy(4.83) + 18} text-anchor="end">The Sun</text>
+        <text class="unit" x="0" y="14">Suns</text>
         <circle class="hr-touch" display="none" /><circle class="hr-ring" r="7" display="none" /><text class="name hov"></text>
       </svg>
       <a class="hr-hot" tabindex="-1" aria-hidden="true" hidden></a>
@@ -181,7 +182,7 @@ import { PLANNED_LESSONS } from '../../data/plan';
   .sh-words { position: relative; padding: clamp(3rem, 10vw, 7rem) var(--gutter, 24px) clamp(1.4rem, 3vw, 2.4rem); max-width: calc(var(--page, 76rem)); width: 100%; margin: 0 auto; background: linear-gradient(to top, rgba(5,7,12,.94) 0%, rgba(5,7,12,.82) 55%, rgba(5,7,12,0) 100%); }
   @media (min-width: 900px) { .sh-words { width: auto; max-width: 34rem; margin: 0 auto 0 max(var(--gutter, 24px), calc((100vw - var(--page, 76rem)) / 2 + var(--gutter, 24px))); padding: 0 0 clamp(2rem, 5vw, 4rem); background: none; } }
   .sh-words h1 { font: 300 clamp(2.5rem, 6.4vw, 4.8rem)/1 var(--r-serif); letter-spacing: -.02em; margin: 0 0 1rem; text-wrap: balance; max-width: 40rem; }
-  .sh-words .place { min-height: 4.2em; margin: .5rem 0 0; font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .02em; color: var(--ink-soft); }
+  .sh-words .place { min-height: 4.2em; margin: .5rem 0 0; font: 400 1rem/1.45 var(--r-serif); color: var(--ink-soft); }
   .sh-words .sh-now { display: inline-block; min-height: 44px; padding: 0; margin: 0; border: 0; background: none; cursor: pointer; font: 400 1.0625rem/1.3 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink, #ebe6db); text-decoration: underline; text-decoration-color: rgba(255,179,71,.6); text-underline-offset: .18em; }
   .sh-words .sh-now:hover { color: var(--accent, #ffb347); }
   .sh-words .sh-now[hidden] { display: none; }
@@ -286,6 +287,18 @@ import { PLANNED_LESSONS } from '../../data/plan';
     .hr-scroll { padding-bottom: 18px; }
     .hr .hr-scale { margin-bottom: 18px; }
   }
+  .hr svg .unit { display: none; fill: var(--ink-faint); font: 400 13px var(--r-mono); }
+  /* an upright phone: the whole chart is in sight, drawn one unit to a pixel (see hrchart.ts) */
+  @media (max-width: 600px) {
+    .hr-view { display: block; }
+    .hr .hr-scale, .hr-hint:not([hidden]) { display: none; }
+    .hr-scroll { overflow: visible; padding-bottom: 0; }
+    .hr-plot { min-width: 0; margin: 0; }
+    .hr .tick-y text, .hr svg .unit { display: inline; }
+    .hr .tick text, .hr .axis, .hr .name, .hr .hov, .hr .zone { font-size: 13px !important; }
+    .hr .name { stroke-width: 4px !important; }
+    .hr .axis { transform: none; }
+  }
   .hr svg { position: relative; width: 100%; height: auto; display: block; overflow: visible; pointer-events: none; }
   .hr-plot { position: relative; touch-action: manipulation; }
   .hr-plot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -370,7 +383,7 @@ import { PLANNED_LESSONS } from '../../data/plan';
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
       // on a wide screen the words sit at the left and the sky is drawn in the room beside them; on a phone the words run along the foot
       const r = words.getBoundingClientRect(), side = W >= 900;
-      off = side ? Math.min(W * 0.4, r.right - b.left + 24) : 0;
+      off = side ? Math.min(W * 0.52, r.right - b.left + 16) : 0;
       const w = W - off;
       ctx.translate(off, 0);
       // the sky is drawn beside the words, so its left edge fades out rather than ending on a line

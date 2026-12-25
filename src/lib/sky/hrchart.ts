@@ -12,11 +12,57 @@ export function chart(plot: HTMLElement): void {
   const touch = plot.querySelector<SVGCircleElement>('.hr-touch')!;
   const ring = plot.querySelector<SVGCircleElement>('.hr-ring')!, label = plot.querySelector<SVGTextElement>('.hov')!;
   const said = document.getElementById('hr-said')!;
-  const W = Number(plot.dataset.w), dots = JSON.parse(plot.dataset.dots!) as Dot[];
+  const dots = JSON.parse(plot.dataset.dots!) as Dot[];
+  // the chart is drawn wide in the page. On an upright phone it is drawn again upright, one unit to a pixel, so that all
+  // of it is in sight: the giants on the right and the white dwarfs at the foot, with no sideways scrolling
+  const W0 = Number(plot.dataset.w), H0 = Number(plot.dataset.h), L0 = 100, T0 = 10, B0 = 46, R0 = 10;
+  let W = W0, left = L0;
+  const upright = matchMedia('(max-width: 600px)');
+  const svg = plot.querySelector('svg')!, wide = dots.map((d) => [d[2], d[3], d[4]]);
+  const el = <T extends Element>(q: string) => [...svg.querySelectorAll<T>(q)];
+  const was = new Map<Element, Record<string, string | null>>();
+  const worded = el('.tick text, .axis'), words = worded.map((t) => t.textContent);
+  for (const e of el<Element>('rect, line, text, circle.sun')) was.set(e, Object.fromEntries(['x', 'y', 'x1', 'x2', 'y1', 'y2', 'cx', 'cy', 'r', 'width', 'height', 'transform', 'text-anchor'].map((k) => [k, e.getAttribute(k)])));
+  const set = (e: Element, a: Record<string, number | string>) => { for (const [k, v] of Object.entries(a)) e.setAttribute(k, String(v)); };
+  function layout(): void {
+    for (const [e, a] of was) for (const [k, v] of Object.entries(a)) if (v === null) e.removeAttribute(k); else e.setAttribute(k, v);
+    dots.forEach((d, i) => { [d[2], d[3], d[4]] = wide[i]; });
+    worded.forEach((t, i) => { t.textContent = words[i]; });
+    W = W0; left = L0;
+    svg.setAttribute('viewBox', `0 0 ${W0} ${H0}`);
+    if (!upright.matches || !plot.clientWidth) return;
+    W = plot.clientWidth; left = 68; // room for "1/10,000"
+    const H = Math.min(520, Math.round(W * 1.35)), T = 24, B = 48, R = 4;
+    const kx = (W - left - R) / (W0 - L0 - R0), ky = (H - T - B) / (H0 - T0 - B0);
+    const X = (x: number) => left + (x - L0) * kx, Y = (y: number) => T + (y - T0) * ky;
+    const n = (e: Element, k: string) => Number(was.get(e)![k]);
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    dots.forEach((d, i) => { d[2] = X(wide[i][0]); d[3] = Y(wide[i][1]); d[4] = wide[i][2] * 0.7; });
+    for (const e of el('rect')) set(e, { x: left, y: T, width: W - left - R, height: H - T - B });
+    for (const g of el('.tick')) {
+      const line = g.querySelector('line')!, text = g.querySelector('text')!;
+      if (g.classList.contains('tick-y')) { const y = Y(n(line, 'y1')); set(line, { x1: left, x2: W - R, y1: y, y2: y }); set(text, { x: left - 6, y: y + 4 }); text.textContent = text.textContent!.replace(/ Suns?$/, ''); }
+      else {
+        const x = X(n(line, 'x1')); set(line, { x1: x, x2: x, y1: T, y2: H - B }); set(text, { x, y: H - B + 18 });
+        if (x > W - 32) set(text, { x: W - R, 'text-anchor': 'end' }); // the last temperature is not cut off
+      }
+    }
+    el('.axis').forEach((e, i) => { set(e, { x: i ? W - R : left, y: H - 4 }); e.textContent = i ? 'Cooler →' : '← Hotter'; });
+    // on the narrowest phones 4,000 and 3,000 would run into each other
+    if (W < 340) for (const t of el('.tick:not(.tick-y) text')) if (t.textContent!.startsWith('4,000')) t.textContent = '';
+    for (const e of el('.zone')) {
+      const x = X(n(e, 'x')), y = Y(n(e, 'y')) + (e.textContent === 'White dwarfs' ? 16 : 0); // under its few dots, not across them
+      set(e, { x, y });
+      if (was.get(e)!.transform) set(e, { transform: `rotate(${(Math.atan(Math.tan((31 * Math.PI) / 180) * (ky / kx)) * 180) / Math.PI} ${x} ${y})` });
+    }
+    const sun = el('circle.sun')[0], sx = X(n(sun, 'cx')), sy = Y(n(sun, 'cy'));
+    set(sun, { cx: sx, cy: sy, r: 5 });
+    set(el('.sun-name')[0], { x: sx - 7, y: sy + 15 });
+  }
   const across = dots.map((_, i) => i).sort((a, b) => dots[a][2] - dots[b][2] || dots[a][3] - dots[b][3]);
   const down = dots.map((_, i) => i).sort((a, b) => dots[a][3] - dots[b][3] || dots[a][2] - dots[b][2]);
   let on = -1;
-  const scale = () => plot.clientWidth / W;
+  const scale = () => plot.clientWidth / W || 1;
   const href = (d: Dot) => `/stars/${d[0]}`;
   const names = [...plot.querySelectorAll<SVGTextElement>('text[data-star]')]; // brightest first
   const fixed = [...plot.querySelectorAll<SVGTextElement>('.zone, .sun-name')];
@@ -50,7 +96,7 @@ export function chart(plot: HTMLElement): void {
     for (const [rank, spot] of tries.entries()) {
       set(spot);
       const box = t.getBBox();
-      if (box.x < 100 || box.x + box.width > W || edges.some((e) => box.x < e && box.x + box.width > e) || taken.some((o) => clash(box, o)) || dots.some((o) => o[4] > 4 && under(o, box))) continue;
+      if (box.x < left || box.x + box.width > W || edges.some((e) => box.x < e && box.x + box.width > e) || taken.some((o) => clash(box, o)) || dots.some((o) => o[4] > 4 && under(o, box))) continue;
       const n = dots.filter((o) => under(o, box)).length + rank * 1.5; // beside the dot reads best
       if (n < fewest) { fewest = n; best = spot; }
     }
@@ -132,6 +178,12 @@ export function chart(plot: HTMLElement): void {
     const x = plot.offsetLeft + dots[i][2] * scale();
     if (x < frame.scrollLeft + 40 || x > frame.scrollLeft + frame.clientWidth - 40) frame.scrollLeft = x - frame.clientWidth / 2;
   });
-  new ResizeObserver(() => { close(); show(-1); hot.hidden = true; paint(); place(); }).observe(plot);
+  let width = -1;
+  new ResizeObserver(() => {
+    // (the upright drawing sets the plot's own height, so only a change of width is a new size)
+    if (plot.clientWidth === width) return;
+    width = plot.clientWidth;
+    close(); show(-1); hot.hidden = true; layout(); paint(); place();
+  }).observe(plot);
   document.fonts?.ready.then(place);
 }
