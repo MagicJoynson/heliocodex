@@ -1162,8 +1162,8 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
       for (const n of ['Andromeda', 'Triangulum', 'LMC', 'SMC']) {
         const g = lg.find((x) => x.name === n);
         if (!g) continue;
-        const at = glow && (n === 'LMC' || n === 'SMC') ? project(rel(g.p), view) : null;
-        if (at && inGlow(at, glow, view)) continue;
+        const seen = glow && (n === 'LMC' || n === 'SMC') ? project(rel(g.p), view) : null;
+        if (seen && inGlow(seen, glow, view)) continue;
         const name = n === 'LMC' ? 'Large Magellanic Cloud' : n === 'SMC' ? 'Small Magellanic Cloud' : n === 'Andromeda' ? 'Andromeda' : 'Triangulum';
         const small = n === 'LMC' || n === 'SMC';
         // close enough for its disc to fill much of the view, its name stands just under it, off the bright middle
