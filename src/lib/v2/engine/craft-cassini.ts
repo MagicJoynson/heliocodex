@@ -80,7 +80,7 @@ export function drawCassini(k: Kit): THREE.Group {
   add(lattice(V(0, 1.0, 1.55), V(0, 11.5, 1.55), 0.22, 0.008, 'silver'), box(V(0, 6.2, 1.55), 0.24, 0.24, 0.24, 'gold'), box(V(0, 11.6, 1.55), 0.2, 0.2, 0.2, 'gold'));
   // ---- the three radio antennas, 10 m each, at wide angles to one another
   const foot = V(0.75, -0.55, 1.75);
-  for (const [x, y, z] of [[0.8, -0.55, 0.22], [-0.25, -0.75, -0.62], [0.32, -0.72, 0.62]] as const) add(rod(foot, foot.clone().addScaledVector(V(x, y, z).normalize(), 10), 0.014, 'metal'));
+  for (const [x, y, z] of [[0.8, -0.55, 0.22], [-0.25, -0.75, -0.62], [0.32, -0.72, 0.62]] as const) add(rod(foot, foot.clone().addScaledVector(V(x, y, z).normalize(), 10), 0.03, 'metal')); // thicker than the wire, or they break into dots
 
   return k.bake(craft);
 }

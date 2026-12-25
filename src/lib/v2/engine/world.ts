@@ -253,6 +253,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   const AIRY = new Set(['venus', 'earth', 'jupiter', 'saturn', 'uranus', 'neptune']);
   // Saturn and Jupiter close in: simulated cloud detail and haze, as a second material used only once you are near
   const simNear = uniform(0) as any;
+  const goldHex = uniform(0) as any; // 1 for 2016 and 2017, when Saturn's hexagon was golden
   const gasClouds = createGasClouds(quality.tier <= 2);
   let simOn = '';
   interface Lit { sun: { value: THREE.Vector3 }; centre: { value: THREE.Vector3 }; sunTan: { value: number }; casters: { value: THREE.Vector4 }[]; dim: { value: number }; mat: THREE.MeshBasicNodeMaterial; close?: THREE.MeshBasicNodeMaterial; paint: (extra?: unknown) => void }
@@ -299,9 +300,12 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       if (extra) lit = lit.mul(extra as any);
       // where there is a small copy of the map too, one crosses into the other as `sharp` goes from 0 to 1
       const pic: any = !map ? null : soft ? mix((texture(soft) as any).rgb, (texture(map) as any).rgb, sharp as any) : (texture(map) as any).rgb;
-      const base: any = map ? (id === 'mars' ? marsTone(trueColour(id, pic)) : trueColour(id, pic)) : vec3(0.54, 0.52, 0.5);
+      let base: any = map ? (id === 'mars' ? marsTone(trueColour(id, pic)) : trueColour(id, pic)) : vec3(0.54, 0.52, 0.5);
       // (a small body's steep walls would otherwise read as holes where they face away from the Sun: they are given a
       // little of the light its own ground would throw back at them)
+      // Saturn's north polar hexagon turned from bluish to golden between 2012 and 2016 (NASA, PIA21049). The map we hold
+      // shows it blue-grey, so for the dates around Cassini's last orbits it is warmed
+      if (id === 'saturn' && map) base = mix(base, base.mul(vec3(1.3, 1.04, 0.62)), smoothstep(0.93, 0.955, (positionLocal as any).normalize().y).mul(goldHex));
       let seen: any = base.mul(lit.mul(0.9).add(SHAPE_MODELS[id] ? 0.035 : 0.004));
       if (id === 'earth' && map) {
         earth = createEarth({ day: map, big: quality.tier >= 2, geometry: globeGeo, loader, pole: poleOf(id), sun, onDay: () => dayIn.get(id)?.() });
@@ -1115,6 +1119,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     // camera's; choosing it now, after a setTime, would compare the camera with the new positions
     const nearId = nearNow;
     system.advance(wall);
+    goldHex.value = system.jd() > 2457550 && system.jd() < 2458120 ? 1 : 0;
     if (opened && clockWas === 'live' && (reduced || performance.now() - openedAt > OPENING_FAST_FOR)) system.setRate(1);
     if (glide) {
       const k = Math.min(1, (performance.now() - glide.t0) / 1800);

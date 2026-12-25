@@ -46,7 +46,7 @@ const CRAFT: Record<string, Spec> = {
   // (Juno turns to keep its dish on the Earth, which from Jupiter is all but the way to the Sun)
   'craft:juno': { name: 'Juno', about: 'Circling Jupiter since 2016, on long looping orbits. Our own drawing from published sizes, where JPL says it is', draw: drawJuno, radius: 11, stand: [30, 40], soft: [-0.5, 0.6, -0.55], launched: '2011-08-05', atJupiter: { from: '2016-07-06', to: '2028-09-01', why: 'We draw Juno only at Jupiter, from July 2016 to September 2028, the dates JPL gives its path for' } },
   // (its last orbits: from the first dive inside the rings to the end. The dish is shown towards the Sun, as when it sent home)
-  'craft:cassini': { name: 'Cassini', about: 'Thirteen years at Saturn, ended on 15 September 2017. Our own drawing from published sizes, on the path JPL gives', draw: drawCassini, radius: 9, stand: [24, 36], soft: [-0.5, 0.6, -0.55], launched: '1997-10-15', day: '2017-06-29T19:00:00Z', atSaturn: { from: '2017-04-23T00:02Z', to: '2017-09-15T10:28Z', why: 'We draw Cassini in its last 22 orbits, from 23 April to 15 September 2017, when it flew into Saturn' } },
+  'craft:cassini': { name: 'Cassini', about: 'Cassini spent thirteen years at Saturn, until 15 September 2017. This is our own drawing, on its real path from JPL', draw: drawCassini, radius: 9, stand: [24, 29], soft: [-0.5, 0.6, -0.55], launched: '1997-10-15', day: '2017-06-29T19:00:00Z', atSaturn: { from: '2017-04-23T00:02Z', to: '2017-09-15T10:28Z', why: 'We draw Cassini in its last 22 orbits, from 23 April to 15 September 2017, when it flew into Saturn' } },
 };
 /** the dates between which a craft that stays by a planet is drawn */
 const by = (id: string) => CRAFT[id].atJupiter ?? CRAFT[id].atSaturn;
@@ -186,6 +186,8 @@ export function createCraft(o: { scene: THREE.Object3D; earth: () => V3; jupiter
       if (!(id in CRAFT)) return undefined;
       const at = by(id);
       if (at && !flying(id, jd)) return at.why;
+      // on the last day, the clock is the craft's: say how long the news took
+      if (CRAFT[id].atSaturn && jd >= 2458011.5) return `It broke up in Saturn’s air at about 10:32 UTC on 15 September 2017. The news reached Earth at 11:55, about 83 minutes later`;
       if (CRAFT[id].atSaturn) return `${CRAFT[id].about}. It is ${(Math.round(len(sub(placeAt(id, jd), o.saturn())) / 1e6) * 1000).toLocaleString('en-GB')} km from the middle of Saturn`;
       if (at) { const d = len(sub(placeAt(id, jd), o.jupiter())); return `${CRAFT[id].about}. It is ${d < 2e9 ? `${Math.round(d / 1e6).toLocaleString('en-GB')} thousand km` : `${(d / 1e9).toFixed(1)} million km`} from the middle of Jupiter`; }
       if (!flying(id, jd)) return `${CRAFT[id].name} had not been launched on this date. It left the Earth on ${new Date(CRAFT[id].launched).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}`;
@@ -213,7 +215,7 @@ export function createCraft(o: { scene: THREE.Object3D; earth: () => V3; jupiter
         return scale(view, -1);
       };
       // Juno is seen from as near its dish's side as keeps Jupiter in the picture, high up, so that all three wings show
-      if (CRAFT[id].atSaturn) return towardsSunWith(norm(sub(o.saturn(), placeAt(id, jd))), axes(id, jd)[2], tall ? [-0.3, 0.3, 0.2, 0.7] : [-0.1, 0.6, 0.1, 0.45]);
+      if (CRAFT[id].atSaturn) return towardsSunWith(norm(sub(o.saturn(), placeAt(id, jd))), axes(id, jd)[2], tall ? [-0.07, 0.07, 0.25, 0.7] : [-0.1, 0.6, 0.1, 0.45]);
       if (CRAFT[id].atJupiter) return towardsSunWith(norm(sub(o.jupiter(), placeAt(id, jd))), axes(id, jd)[2], tall ? [-0.25, 0.25, 0.45, 0.64] : [-0.1, 0.56, 0.2, 0.36]);
       const from = CRAFT[id].from;
       if (from) { const [x, y, zz] = axes(id, jd); return norm(add(add(scale(x, from[0]), scale(y, from[1])), scale(zz, from[2]))); }
