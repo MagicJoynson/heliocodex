@@ -1004,6 +1004,32 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     }
   }
 
+  /**
+   * The galaxies too small and faint to make out from out here (all but the four drawn as models) each get a small open ring
+   * where they are, and a name where there is room for one, the brightest first. Nothing about them is drawn any larger:
+   * the ring is a mark on the screen, not the galaxy
+   */
+  const rings = new Map<string, HTMLElement>();
+  const BIG = ['Andromeda', 'Triangulum', 'LMC', 'SMC'];
+  function smallGalaxies(view: DeepView, rel: (p: V3) => V3, alpha: number) {
+    if (alpha <= 0.02) return;
+    const most = view.widthPx < 700 ? 5 : 22; // (a phone's screen is kept near empty: rings for all, names for a few)
+    let named = 0;
+    for (const g of lg.filter((x) => !BIG.includes(x.name) && x.mv !== undefined).sort((a, b) => a.mv! - b.mv!)) {
+      const dir = rel(g.p), at = project(dir, view);
+      if (!at || !free(at[0] - 4, at[1], 8, 4)) continue;
+      let el = rings.get(g.name);
+      if (!el) {
+        el = document.createElement('i');
+        el.style.cssText = 'position:absolute;left:0;top:0;width:7px;height:7px;border:1px solid #cfc9bc;border-radius:50%;box-shadow:0 0 3px #000;pointer-events:none;';
+        labels.appendChild(el); rings.set(g.name, el);
+      }
+      el.style.display = ''; el.style.opacity = String(Math.min(0.75, alpha));
+      el.style.transform = `translate(${(at[0] - 4.5).toFixed(1)}px, ${(at[1] - 4.5).toFixed(1)}px)`;
+      if (named < most && tag(g.name.replace(/ \(.*\)$/, '').replace(/ (dSph|dIrr)$/, ''), dir, alpha * 0.7, view, 'galaxy', `galaxy:${g.name}`)) named++;
+    }
+  }
+
   const mwCentreLabel = GAL_CENTRE;
   const lgMid = (): V3 | null => { const m = lg.find((g) => g.name === 'Andromeda'); return m ? scale(add(GAL_CENTRE, m.p), 0.5) : null; };
 
@@ -1084,6 +1110,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     }
     shown = 0;
     ledN = 0;
+    for (const r of rings.values()) r.style.display = 'none';
     placed.length = 0;
     lines.length = 0;
     invQ.copy(view.quaternion).invert();
@@ -1143,6 +1170,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
         }
         tag(name, at, out * (1 - smooth(small ? 4e5 : 4e6, small ? 1.5e6 : 2e7, dS)) * (small ? smooth(1e4, 2.5e4, dS) : 1), view, 'galaxy', `galaxy:${n}`);
       }
+      smallGalaxies(view, rel, out * smooth(8e4, 2.5e5, dS) * (1 - smooth(2.5e6, 5e6, dS)));
       const mid = lgMid();
       if (mid) tag('The Local Group', rel(mid), smooth(6e6, 1.5e7, dS) * (1 - smooth(4e8, 1.5e9, dS)), view, 'group', 'local-group');
     }
