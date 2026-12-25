@@ -4,8 +4,9 @@
 // et al. 2022). Sizes of planet and star and the distance between them are true to scale. The clouds, the drops and the
 // colours are an artist's impression, the drops far larger than any real ones.
 import * as THREE from 'three/webgpu';
-import { vec3, float, uniform, positionLocal, normalView, positionViewDirection, smoothstep, mx_fractal_noise_float, mix, pow, atan, asin, exp, uv } from 'three/tsl';
+import { vec2, vec3, float, uniform, positionLocal, normalView, positionViewDirection, smoothstep, mx_fractal_noise_float, mix, pow, atan, asin, exp, uv, attribute, texture3D, screenUV, screenCoordinate, select, sqrt, dot, length, fract, sin } from 'three/tsl';
 import { planetSurface } from './planet-surface';
+import { noiseVolume, NOISE_CELLS } from './noise-volume';
 import system from '../../../data/systems/wasp-76.json';
 import type { Ride, RideState } from './ride-80606';
 
@@ -34,7 +35,7 @@ const over = (round: number, north: number, r: number, into = new THREE.Vector3(
   into.set(Math.cos(round * D2R) * Math.cos(north * D2R) * r, Math.sin(north * D2R) * r, -Math.sin(round * D2R) * Math.cos(north * D2R) * r);
 
 export function createIronWeather(o: { sharp: boolean; still: boolean }): Ride {
-  const scene = new THREE.Scene(), sky = new THREE.Scene();
+  const scene = new THREE.Scene(), sky = new THREE.Scene(), air2 = new THREE.Scene();
   const cam = new THREE.PerspectiveCamera(52, 1, 0.0008, 400), skyCam = new THREE.PerspectiveCamera(60, 1, 1, 2e5);
   let s = 76;
   const rnd = () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
@@ -71,25 +72,59 @@ export function createIronWeather(o: { sharp: boolean; still: boolean }): Ride {
   const planet = new THREE.Mesh(new THREE.SphereGeometry(1, 256, 192), look.material);
   scene.add(planet);
 
-  // two decks of cloud, only past the evening edge
-  const drift = uniform(0);
-  const deck = (r: number, grain: number, thick: number) => {
-    // from either side: the flight passes between the decks
-    const m = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide });
-    const p = (positionLocal as any).normalize(), round = atan(p.z.negate(), p.x), north = asin(p.y);
-    const q = vec3(p.x.mul(1.0), p.y.mul(2.4), p.z.mul(1.0)).add(vec3(drift.mul(-0.004), 0, drift.mul(0.004)));
-    const n = mx_fractal_noise_float(q.mul(grain), o.sharp ? 5 : 3).add(mx_fractal_noise_float(q.mul(grain * 0.28).add(7), 2).mul(0.7));
-    const where = smoothstep(1.55, 2.0, round).mul(smoothstep(3.1, 2.75, round)).mul(smoothstep(1.15, 0.65, north.abs()));
-    // warmed from below by its own heat, and catching the star's light by the edge of day
-    const lit = smoothstep(-0.45, 0.1, p.x);
-    m.colorNode = mix(vec3(0.075, 0.05, 0.047), vec3(0.62, 0.36, 0.22), lit).add(vec3(0.1, 0.055, 0.035).mul(smoothstep(0, 0.7, n)));
-    m.opacityNode = smoothstep(-0.08, 0.55, n).mul(where).mul(thick);
-    const mesh = new THREE.Mesh(new THREE.SphereGeometry(r, 192, 144), m);
-    scene.add(mesh);
-    return mesh;
-  };
-  deck(1.022, 16, 0.75);
-  deck(1.05, 9, 0.8);
+  // the air, looked through point by point along each line of sight: thick haze past the evening edge, lit red from
+  // below by the planet's own heat, and only a thin soft rim elsewhere. A gas planet has no ground to see
+  const TOP = 1.075, STEPS = o.sharp ? 18 : 12;
+  const drift = uniform(0), thickness = uniform(30), detail = uniform(1);
+  const at = uniform(new THREE.Vector3()), right = uniform(new THREE.Vector3()), upward = uniform(new THREE.Vector3()), forward = uniform(new THREE.Vector3()), half = uniform(new THREE.Vector2(1, 1));
+  const haze = new THREE.MeshBasicNodeMaterial({ transparent: true, depthTest: false, depthWrite: false });
+  {
+    const noise = (q: any) => (texture3D(noiseVolume(), q.div(NOISE_CELLS)) as any).r.mul(2).sub(1);
+    const uvw = (screenUV as any).mul(2).sub(1);
+    const ray = (forward as any).add((right as any).mul(uvw.x.mul((half as any).x))).sub((upward as any).mul(uvw.y.mul((half as any).y))).normalize();
+    const along = dot(at as any, ray), off = dot(at as any, at as any);
+    const outer = along.mul(along).sub(off.sub(TOP * TOP)), inner = along.mul(along).sub(off.sub(1));
+    const from = along.negate().sub(sqrt(outer.max(0))).max(0);
+    // stop at the far side of the air, or where the line meets the planet
+    const meets = inner.greaterThan(0).and(along.lessThan(0));
+    const to = select(meets, along.negate().sub(sqrt(inner.max(0))), along.negate().add(sqrt(outer.max(0)))).max(from);
+    const span = to.sub(from);
+    const speck = fract(sin(dot(screenCoordinate.xy, vec2(12.9898, 78.233))).mul(43758.5453));
+    let light: any = vec3(0, 0, 0), clear: any = float(1), last: any = from;
+    for (let i = 1; i <= STEPS; i++) {
+      // short steps near the eye, long ones far off
+      const next = from.add(span.mul((i / STEPS) ** 1.6));
+      const t = mix(last, next, speck.mul(0.45).add(0.3)), q = (at as any).add(ray.mul(t)), r = length(q), n3 = q.div(r);
+      const h = r.sub(1).div(TOP - 1).clamp(0, 1);
+      const moved = q.add(vec3((drift as any).mul(-0.0012), 0, (drift as any).mul(0.0012)));
+      const big = noise(vec3(moved.x, moved.y.mul(2.2), moved.z).mul(9).add(3));
+      // lumps with some depth to them: two sizes, the finer put away where it would only make grain
+      const stretched = vec3(moved.x, moved.y.mul(1.5), moved.z);
+      // seen from far off the lumps blend away, and broad bands take their place
+      const close = (detail as any).sub(0.25).div(0.75);
+      const lump = noise(stretched.mul(24).add(11)).mul(close.mul(0.75).add(0.25)).add(noise(stretched.mul(61).add(29)).mul(close).mul(0.3)).add(sin(n3.y.mul(13).add(big.mul(2.5))).mul(float(1).sub(close)).mul(0.22));
+      const round = atan(n3.z.negate(), n3.x), past = select(round.lessThan(-0.6), round.add(Math.PI * 2), round).add(big.mul(0.7)).add(lump.mul(0.12));
+      const night = smoothstep(1.62, 2.5, past).mul(float(1).sub(smoothstep(2.9, 4.7, past))).mul(float(1).sub(smoothstep(0.6, 1.35, asin(n3.y).abs().add(big.mul(0.3)))));
+      // two decks, with thinner air between for the flight to pass along
+      const under = float(1).sub(smoothstep(0.14, 0.42, h)), overhead = smoothstep(0.6, 0.74, h).mul(float(1).sub(smoothstep(0.84, 1, h))).mul(smoothstep(2, 2.7, past));
+      const cover = smoothstep(-0.3, 0.34, lump.add(big.mul(0.35)));
+      const dense = night.mul(under.mul(cover.mul(2).add(0.35)).add(overhead.mul(cover.mul(2.6).add(0.04))).add(0.1)).add(float(0.09).mul(exp(h.mul(-5))));
+      // the lower deck glows with the planet's heat through its gaps; the upper one is dark at its thickest
+      const low = mix(vec3(0.8, 0.17, 0.035), vec3(0.055, 0.016, 0.014), cover);
+      const high = mix(vec3(0.24, 0.12, 0.085), vec3(0.012, 0.008, 0.01), cover);
+      const between = mix(vec3(0.13, 0.05, 0.035), vec3(0.07, 0.045, 0.045), smoothstep(0.3, 0.75, h));
+      const dark = mix(mix(between, low, under), high, overhead);
+      const colour = mix(dark, vec3(0.55, 0.27, 0.13).mul(big.mul(0.25).add(0.9)), smoothstep(-0.4, 0.2, n3.x));
+      const stop = float(1).sub(exp(dense.mul(next.sub(last)).mul(thickness).negate()));
+      light = light.add(colour.mul(clear).mul(stop));
+      clear = clear.mul(float(1).sub(stop));
+      last = next;
+    }
+    const solid = select(outer.greaterThan(0), float(1).sub(clear), float(0));
+    haze.colorNode = light.div(solid.max(0.001));
+    haze.opacityNode = solid;
+  }
+  const air = new THREE.QuadMesh(haze);
 
   /** streaks, each a thin ribbon turned to face the eye, faint at its tail and bright at its head */
   const streaks = (n: number) => {
@@ -99,22 +134,29 @@ export function createIronWeather(o: { sharp: boolean; still: boolean }): Ride {
     const index = new Uint16Array(n * 6);
     for (let i = 0; i < n; i++) index.set([0, 1, 2, 2, 1, 3].map((k) => i * 4 + k), i * 6);
     g.setIndex(new THREE.BufferAttribute(index, 1));
-    const mesh = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
+    const across = new Float32Array(n * 8);
+    for (let i = 0; i < n * 4; i++) across[i * 2] = i % 2 ? 1 : -1;
+    g.setAttribute('uv', new THREE.BufferAttribute(across, 2));
+    // a bright thread with a faint glow about it
+    const m = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
+    const x = (uv() as any).x;
+    m.colorNode = attribute('color', 'vec3').mul(exp(x.mul(x).mul(-30)).add(exp(x.mul(x).mul(-4)).mul(0.22)));
+    const mesh = new THREE.Mesh(g, m);
     mesh.frustumCulled = false;
     mesh.renderOrder = 5;
-    scene.add(mesh);
+    air2.add(mesh);
     return { g, pos, col, mesh };
   };
-  const WIND = o.sharp ? 2600 : 1400, DROPS = o.sharp ? 3600 : 1800;
+  const WIND = o.sharp ? 2200 : 1100, DROPS = o.sharp ? 2600 : 1200;
   const wind = streaks(WIND), rain = streaks(DROPS);
   const windSeed = Array.from({ length: WIND }, () => [rnd(), (rnd() + rnd() - 1) * 52, rnd(), rnd()]);
   // the drops fall about the eye: how far off to the side and ahead, where in its fall, how bright
   const dropSeed = Array.from({ length: DROPS }, () => [(rnd() - 0.5) * 2, (rnd() - 0.5) * 2, rnd(), rnd()]);
   const A = new THREE.Vector3(), B = new THREE.Vector3(), side = new THREE.Vector3(), eye = new THREE.Vector3();
-  /** from A, the tail, to B, the head; `wide` is a share of how far off it is, so it stays as fine near or far */
+  /** from A, the tail, to B, the head; `wide` is half its width, never finer than the screen can show */
   const set = (l: ReturnType<typeof streaks>, i: number, wide: number, r: number, g: number, b: number) => {
     eye.subVectors(cam.position, B);
-    side.subVectors(B, A).cross(eye).setLength(eye.length() * wide);
+    side.subVectors(B, A).cross(eye).setLength(Math.max(wide, eye.length() * 0.0026));
     [A.x - side.x * 0.3, A.y - side.y * 0.3, A.z - side.z * 0.3, A.x + side.x * 0.3, A.y + side.y * 0.3, A.z + side.z * 0.3, B.x - side.x, B.y - side.y, B.z - side.z, B.x + side.x, B.y + side.y, B.z + side.z].forEach((v, k) => (l.pos[i * 12 + k] = v));
     l.col.set([0, 0, 0, 0, 0, 0, r, g, b, r, g, b], i * 12);
   };
@@ -126,7 +168,7 @@ export function createIronWeather(o: { sharp: boolean; still: boolean }): Ride {
       const k = thin * (0.2 + 0.6 * bright) * THREE.MathUtils.smoothstep(go, -15, 25) * (1 - THREE.MathUtils.smoothstep(go, 92, 120));
       over(go - 2.4, lat, r, A);
       over(go, lat, r, B);
-      set(wind, i, 0.0009, 0.95 * k, 0.6 * k, 0.28 * k);
+      set(wind, i, 0, 0.95 * k, 0.6 * k, 0.28 * k);
     });
     // rain only past the evening edge, and only to be seen from in among it
     const there = THREE.MathUtils.smoothstep(round, 100, 118) * (1 - THREE.MathUtils.smoothstep(far, 1.08, 1.5));
@@ -136,16 +178,21 @@ export function createIronWeather(o: { sharp: boolean; still: boolean }): Ride {
     over(round + 90, 0, 1, east);
     poleward.crossVectors(down, east);
     dropSeed.forEach(([x, z, at, bright], i) => {
-      const fall = (at + t * (0.5 + bright * 0.3)) % 1, r = 1.066 - fall * 0.06;
-      // more of them ahead than behind, and slanted by the wind
-      A.copy(down).addScaledVector(east, 0.05 + x * 0.14 + fall * 0.012).addScaledVector(poleward, z * 0.11).normalize().multiplyScalar(r);
-      B.copy(down).addScaledVector(east, 0.05 + x * 0.14 + fall * 0.012 + 0.0016).addScaledVector(poleward, z * 0.11).normalize().multiplyScalar(r - 0.0055);
-      const k = there * (0.25 + 0.75 * bright) * Math.sin(Math.PI * fall);
-      set(rain, i, 0.0011, 0.9 * k, 0.66 * k, 0.48 * k);
+      const fall = (at + t * (0.42 + bright * 0.4)) % 1, r = 1.066 - fall * 0.06;
+      // more of them ahead than behind, slanted by the wind, each its own length
+      // an upright screen is narrow: the rain is gathered in front of it
+      const ahead = 0.05 + x * (narrow ? 0.09 : 0.14) + fall * 0.012, over = z * (narrow ? 0.055 : 0.11), long = 0.0018 + ((i * 0.618) % 1) * 0.006;
+      A.copy(down).addScaledVector(east, ahead).addScaledVector(poleward, over).normalize().multiplyScalar(r);
+      B.copy(down).addScaledVector(east, ahead + long * 0.3).addScaledVector(poleward, over).normalize().multiplyScalar(r - long);
+      // the near ones are few and bright, the far ones lost in the haze; each cools from yellow to red as it falls
+      const near = 1 - 0.88 * THREE.MathUtils.smoothstep(B.distanceTo(cam.position), 0.015, 0.11);
+      const k = there * near * (0.3 + 0.7 * bright * bright) * Math.sin(Math.PI * fall) * (narrow ? 1.6 : 1.15);
+      set(rain, i, narrow ? 0.00028 : 0.00022, k, (0.74 - 0.5 * fall) * k, (0.42 - 0.36 * fall) * k);
     });
   };
   const roundAt = curve(1), northAt = curve(2), farAt = curve(3);
   const START = o.still ? 25 : 0;
+  const size = new THREE.Vector2();
   let time = START, paused = o.still, ready = false, blown = -1, narrow = false;
   const ahead = new THREE.Vector3(), up = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0);
   const place = () => {
@@ -159,6 +206,17 @@ export function createIronWeather(o: { sharp: boolean; still: boolean }): Ride {
     cam.lookAt(ahead);
     cam.updateMatrixWorld();
     skyCam.quaternion.copy(cam.quaternion);
+    at.value.copy(cam.position);
+    right.value.setFromMatrixColumn(cam.matrixWorld, 0);
+    upward.value.setFromMatrixColumn(cam.matrixWorld, 1);
+    forward.value.setFromMatrixColumn(cam.matrixWorld, 2).negate();
+    const tall = Math.tan((cam.fov / 2) * D2R);
+    half.value.set(tall * cam.aspect, tall);
+    // thinner as seen from far off, so the globe's own bands still show through
+    const far = THREE.MathUtils.smoothstep(d, 1.1, 2.4);
+    thickness.value = 55 - 42 * far;
+    // fine billows seen from far off would break into grain
+    detail.value = 1 - 0.75 * far;
   };
 
   return {
@@ -205,6 +263,8 @@ export function createIronWeather(o: { sharp: boolean; still: boolean }): Ride {
       renderer.render(sky, skyCam);
       renderer.clearDepth();
       renderer.render(scene, cam);
+      air.render(renderer);
+      renderer.render(air2, cam);
     },
   };
 }
