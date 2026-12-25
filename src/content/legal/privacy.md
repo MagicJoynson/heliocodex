@@ -212,7 +212,7 @@ We keep personal data only for as long as we need it for the purpose we collecte
 
 Cloudflare doesn't publish a fixed retention period for the server logs it keeps when serving a customer's site. Its privacy policy says it keeps personal information for a period that is consistent with its business purposes and then deletes it. We don't download, copy or keep these logs ourselves.
 
-The place saved on the sky map, and the pages and lessons you chose to keep, stay on your device for as long as you leave them there. We can't delete them for you, because we never have them, but you can remove them yourself in a second with **Forget my place** and the **Forget everything on this page** button on the [Saved and read](/saved) page.
+The place saved on the sky map, and the pages and lessons you chose to keep, stay on your device for as long as you leave them there. We can't delete them for you, because we keep no copy of them, but you can remove them yourself in a second with **Forget my place** and the **Forget everything on this page** button on the [Saved and read](/saved) page.
 
 Emails deleted from our mailbox may remain in Google's backups for a short time before they are permanently removed, in line with Google's data processing terms.
 
