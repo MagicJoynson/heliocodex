@@ -72,7 +72,7 @@ export function createOnceRound(o: { sharp: boolean; still: boolean }): Ride {
   const flow = uniform(0);
   {
     const path = new THREE.CatmullRomCurve3([[1.0, 0, 0], [2.6, 0, -0.25], [5.5, 0, -1.3], [9.5, 0, -3.6], [13.5, 0, -7], [17, 0, -9.5]].map((p) => new THREE.Vector3(...p as [number, number, number])));
-    for (const [wide, strength, seed] of [[0.2, 0.8, 0], [0.45, 0.35, 7]]) {
+    for (const [wide, strength, seed] of [[0.16, 0.5, 0], [0.4, 0.2, 7]]) {
       const g = new THREE.TubeGeometry(path, 160, 1, 24, false), at = g.getAttribute('position'), c = new THREE.Vector3(), v = new THREE.Vector3();
       // thin where it leaves the planet, spreading as it goes
       for (let i = 0; i <= 160; i++) {
@@ -85,7 +85,9 @@ export function createOnceRound(o: { sharp: boolean; still: boolean }): Ride {
       }
       const m = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
       const along = (uv() as any).x;
-      const clumps = mx_fractal_noise_float(vec3(along.mul(22).sub(flow).add(seed), (uv() as any).y.mul(5), float(seed)), 4).mul(0.9).add(0.6).max(0);
+      // drawn out into long threads, with gaps between them
+      const threads = mx_fractal_noise_float(vec3(along.mul(9).sub(flow).add(seed), (uv() as any).y.mul(18), float(seed)), 4);
+      const clumps = pow(threads.mul(1.3).add(0.5).clamp(0, 1.4), float(2));
       const soft = pow((normalView as any).dot(positionViewDirection).abs(), float(2));
       m.colorNode = mix(vec3(1, 0.5, 0.14), vec3(0.75, 0.16, 0.03), along);
       m.opacityNode = soft.mul(clumps).mul(smoothstep(0, 0.04, along)).mul(smoothstep(1, 0.25, along)).mul(strength);
@@ -94,6 +96,16 @@ export function createOnceRound(o: { sharp: boolean; still: boolean }): Ride {
       stream.add(tube);
     }
   }
+
+  // a thin red edge round the night side, so that it is a world and not a hole in the sky
+  const rim = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+  const side = (normalView as any).dot(positionViewDirection).abs();
+  rim.colorNode = vec3(0.5, 0.09, 0.02);
+  rim.opacityNode = pow(smoothstep(0, 0.4, side), float(2)).mul(smoothstep(0.62, 0.4, side)).mul(0.55);
+  const edge = new THREE.Mesh(new THREE.SphereGeometry(1.06, 128, 96), rim);
+  edge.matrixAutoUpdate = false;
+  edge.frustumCulled = false;
+  world.add(edge);
 
   /** a wide view draws a ball away from the middle as an oval: squeeze it by the same amount the other way */
   const round = (mesh: THREE.Mesh, at: THREE.Vector3, turn: THREE.Matrix4) => {
@@ -128,6 +140,7 @@ export function createOnceRound(o: { sharp: boolean; still: boolean }): Ride {
     look.towardsStar(light.x, light.y, light.z);
     round(planet, world.position, turn.clone().multiply(stretch));
     round(disc, star.position, turn);
+    round(edge, world.position, turn.clone().multiply(stretch));
   };
 
   const state = (small: boolean): RideState => {
