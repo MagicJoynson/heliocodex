@@ -1615,6 +1615,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   const canFlyTo = (id: string) => id in PLACES || id === 'sun' || !!planetPos[id] || !!system.pos(id) || systems.has(id) || craft.has(id) || !!starOf(id) || starToCome(id) || !!galaxyOf(id) || /^galaxy:(Andromeda|Triangulum|LMC|SMC)$/.test(id);
   // the framing: the whole globe with dark above it on a wide screen, two thirds of the width on an upright one. The
   // still shown while loading (public/img/explore/opening-*.webp) has the same numbers: render it again if they change
+  // The shape of the picture is the same on any date; only the height of the Sun over the rings changes. Render the
+  // stills again by the end of 2028, and after the Sun crosses the ring plane in 2039
   const openingLens = () => (camera.aspect >= 1 ? 40 : 55);
   const holdOpening = () => {
     setLens(openingLens());
