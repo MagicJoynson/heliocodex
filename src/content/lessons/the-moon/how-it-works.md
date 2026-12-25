@@ -42,6 +42,13 @@ The width is twice the mean radius in NASA’s fact sheet, and the fraction for 
 
 **Seas and highlands.** The seas are great hollows blasted out by impacts and later flooded with lava, which set into dark, smooth rock. That happened between about 4.2 and 1.2 billion years ago. The bright highlands are older. They are the Moon's first crust, which set from an ocean of molten rock that once covered the whole Moon, about 4.4 billion years ago. The highlands have been collecting craters ever since, which is why they are so battered.
 
+**Is the Moon white?** It looks white because we see it lit up against a black sky. It is in fact a dark world. It sends back about 11 per cent of the sunlight that falls on it, while the Earth sends back about 29 per cent. A picture with both in it shows the difference.
+
+<figure class="photo">
+  <img src="/img/learn/earth-moon-dscovr-2015.jpg" alt="The whole sunlit Earth, blue with white cloud, with the dark grey Moon passing in front of it." width="900" height="900" loading="lazy" />
+  <figcaption><b data-k="photograph">A photograph.</b> The Moon crossing in front of the Earth in July 2015, lit by the same Sun, seen from the DSCOVR spacecraft 1.5 million km from the Earth. The side of the Moon in view is the far side. Credit: NASA/NOAA.</figcaption>
+</figure>
+
 **The collision.** The body that hit the Earth has been given a name, Theia. The best evidence for it came back with the Apollo crews, who brought home 382 kilograms of rock and soil. The Moon's rocks turned out to be very like the Earth's, and one fine detail of their oxygen matches too closely to be chance. The Moon also has only a small iron core. Both make sense if the Moon was built from the outer, rocky layers of the Earth and of the body that struck it. Rocks from the Moon show that it formed about 60 million years after the Solar System began.
 
 **Why one face.** The Earth's gravity pulls a little harder on the near side of the Moon than on the far side. Long ago that pull slowed the Moon's spin until one turn matched one orbit, and it has stayed that way. Many moons of other planets have ended up the same.

@@ -35,6 +35,11 @@ Hardly any of these have been photographed. Nearly all were found through what t
 
 A transit only happens if the orbit is edge-on to us. For a planet at the Earth's distance from a star like the Sun, the chance is about 1 in 200. So for every planet found this way, there are many more that never cross.
 
+<figure class="photo">
+  <img src="/img/learn/charts/transit-dip-diagram.svg" alt="A diagram: a small dark planet crossing a yellow star, and below it a line of brightness that drops while the planet is in front, then returns" width="800" height="640" loading="lazy" />
+  <figcaption><b data-k="diagram">A diagram.</b> A planet the width of Jupiter crossing a star like the Sun, with the sizes to scale. The dip is drawn far deeper than it really is. The two figures are sums made from the widths of the Sun, Jupiter and the Earth. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
+</figure>
+
 **The wobble.** A star and its planet both circle their shared centre of mass. The star's circle is small, but its light gives it away. Dark lines in its spectrum shift a little towards blue as it comes towards us and towards red as it goes away. Jupiter moves the Sun at about 12 metres a second, the speed of a sprinter. The Earth moves it at 9 cm a second. The planet of 51 Pegasi moves its star at more than 50 metres a second, which is why it was found first.
 
 **Both together.** A transit gives a planet's size and the wobble gives its mass. Mass divided by volume is density, and density says whether a planet is rock, water or gas.

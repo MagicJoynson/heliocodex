@@ -1,6 +1,7 @@
 ---
 lastChecked: 2026-12-22
 sources:
+  - { label: "Percy, Common misconceptions about the universe (University of Toronto)", url: "https://www.astro.utoronto.ca/~percy/miscons2019.pdf" }
   - { label: "NASA: path of the eclipse of 2 September 2035", url: "https://eclipse.gsfc.nasa.gov/SEpath/SEpath2001/SE2035Sep02Tpath.html" }
   - { label: "NASA NSSDC Moon fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
   - { label: "NASA Goddard eclipse pages", url: "https://eclipse.gsfc.nasa.gov/eclipse.html" }
@@ -39,6 +40,11 @@ questions:
 
 **Why there is not an eclipse every month.** The Moon's orbit is tilted by 5.1° to the Earth's. That sounds small, but the Earth's shadow at the Moon's distance is only about 1.4° wide, so the Moon usually misses it. An eclipse needs the full or new Moon to fall near one of the two points where the tilted orbits cross. That line-up comes round about every six months.
 
+<figure class="photo">
+  <img src="/img/learn/charts/why-not-every-month.svg" alt="Two views of the Earth’s shadow where it falls at the Moon's distance. In most months the full Moon passes well above the shadow. When the full Moon comes near a crossing of the two orbits it passes through the shadow and is eclipsed." width="800" height="700" loading="lazy" />
+  <figcaption><b data-k="diagram">A diagram.</b> <b>Why most months miss.</b> The Earth’s shadow and the Moon, seen from the Earth. The widths and the 5.1° gap are drawn to one scale. The gap shown is the largest it can be. The dashed line is the path the shadow keeps to. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
+</figure>
+
 **An eclipse of the Moon** happens when the full Moon passes through the Earth's shadow. Everyone on the night side of the Earth can watch, and the whole thing can last hours. In the deepest part of the shadow the Moon does not vanish. It turns a dull red, lit by sunlight that has been bent through the Earth's air.
 
 **An eclipse of the Sun** happens when the new Moon passes in front of the Sun. The dark core of the Moon's shadow is narrow by the time it reaches us, never more than about 270 km across, and it sweeps over the ground at more than 1,700 km/h. Only people on that narrow track see the Sun fully covered, and never for longer than about seven and a half minutes.
@@ -73,6 +79,7 @@ The two ranges overlap. When the Moon looks bigger than the Sun the eclipse is t
 
 **Common mistakes.**
 
+- *A full Moon is twice as bright as a half Moon.* It is more than ten times as bright. When it is full the Sun is behind us, so we see hardly any shadows. At half, the ground in view is full of long shadows, which take away much of the light.
 - *A supermoon is huge.* A full Moon at the near end of the orbit is about 12 per cent wider than one at the far end, and about a quarter brighter (sums from the fact sheet). Side by side the difference would be plain. On separate nights hardly anyone can tell.
 - *The Moon is bigger when it is low.* It looks enormous near the horizon, but it is the same size as when it is overhead. Hold a small coin at arm's length against it both times. Nobody is quite sure why the eye is fooled.
 - *A blue Moon is blue.* The name is given to an extra full Moon in a season or a month. The colour is the same as ever.

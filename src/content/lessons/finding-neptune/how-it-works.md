@@ -45,6 +45,11 @@ questions:
 | night of 23 to 24 September 1846 | Johann Galle and Heinrich d'Arrest find it in Berlin |
 | 10 October 1846 | William Lassell finds Neptune's largest moon, Triton |
 
+<figure class="photo">
+  <img src="/img/learn/charts/neptune-pulls-uranus.svg" alt="A drawing of two circular orbits round the Sun. Before 1822 Neptune is ahead of Uranus and an arrow shows it pulling Uranus forward; after 1822 Neptune is behind and the arrow pulls Uranus back." width="800" height="520" loading="lazy" />
+  <figcaption><b data-k="diagram">A diagram.</b> Uranus, on the inner orbit, goes round faster than Neptune and overtook it in about 1822. Before that, Neptune was ahead and its pull hurried Uranus along. Afterwards it was behind and held Uranus back. The orbits are to scale; the planets and arrows are not. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
+</figure>
+
 **Why one planet can push another.** Every body pulls on every other, with a force that grows weaker with the square of the distance between them. The Sun's pull steers Uranus round its orbit. Jupiter and Saturn add small tugs, and astronomers of the 1800s knew how to allow for those. What was left over, after every known pull had been counted, had to come from something else.
 
 Uranus takes 84 years to go round the Sun and Neptune takes about 165, so Uranus slowly catches up and passes Neptune once every 171 years or so. As it came up from behind before 1822, Neptune's pull was partly forward, along Uranus's path, and sped it up a little. After passing, the pull was partly backward and slowed it. That change from ahead to behind was the fingerprint Adams and Le Verrier read.

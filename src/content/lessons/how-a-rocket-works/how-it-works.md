@@ -56,6 +56,6 @@ Add the fuel and oxygen in the three stages and you get about 2,600 tonnes, out 
 **Landing a booster.** After a Falcon 9's first stage has done its work it turns, steers itself down through the air with four grid-shaped fins, relights its engines to slow down and lands on four legs that fold out. By October 2024, less than nine years after the first landing, its boosters had landed 335 times and been flown again 310 times.
 
 <figure class="photo">
-  <img src="/img/learn/artemis-ii-booster-separation.jpg" alt="Two slim white rockets with orange flames tumble away to left and right against a dark blue sky. Below them is a small cluster of four bright white lights." width="912" height="1300" loading="lazy" />
+  <img data-beside="What staging buys." src="/img/learn/artemis-ii-booster-separation.jpg" alt="Two slim white rockets with orange flames tumble away to left and right against a dark blue sky. Below them is a small cluster of four bright white lights." width="912" height="1300" loading="lazy" />
   <figcaption><b data-k="photograph">A photograph.</b> Staging as it happens: the two side boosters of the Space Launch System fall away, empty, after lift-off on 1 April 2026. The four lights below are the engines of the main stage, carrying the four people of Artemis II on towards the Moon. Credit: NASA.</figcaption>
 </figure>

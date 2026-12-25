@@ -23,8 +23,8 @@ The real cause is that the Earth leans. Its axis is tipped over by 23.4°, and i
 So in June the northern half of the world leans towards the Sun. The Sun climbs high, the days are long, and the ground has time to warm. Six months later the Earth is on the other side of its orbit, still leaning the same way, which now means the north leans away. The Sun stays low and the days are short.
 
 <figure class="photo">
-  <img src="/img/learn/charts/the-lean-and-the-year.svg" alt="A drawing of the Earth at four places on its path round the Sun. Its axis leans the same way at all four. In June the north end leans towards the Sun, in December away from it, and in March and September neither end leans towards it." width="1160" height="560" loading="lazy" />
-  <figcaption><b data-k="diagram">A diagram.</b> <span class="cap-what">The Earth at four points on its year round the Sun, with its axis leaning 23.4° the same way at every one. The path is drawn squashed because it is seen at a slant; in fact it is very nearly a circle.</span><span class="cap-scale">Not to scale: the Sun is about 109 times wider than the Earth, and the Earth is about 12,000 of its own widths from the Sun.</span><span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
+  <img src="/img/learn/charts/the-lean-and-the-year.svg" alt="A drawing of the Earth at four places on its path round the Sun. Its axis leans the same way at all four. In June the north end leans towards the Sun, in December away from it, and in March and September neither end leans towards it." width="800" height="764" loading="lazy" />
+  <figcaption><b data-k="diagram">A diagram.</b> <span class="cap-what">The Earth at four points on its year round the Sun, with its axis leaning 23.4° the same way at every one. The path is drawn slightly squashed because it is seen at a slant; in fact it is very nearly a circle.</span><span class="cap-scale">Not to scale: the Sun is about 109 times wider than the Earth, and the Earth is about 12,000 of its own widths from the Sun.</span><span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
 <figure class="photo">

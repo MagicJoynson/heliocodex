@@ -106,7 +106,7 @@ const long = parts.length >= 4 && (entry.body ?? '').split(/\s+/).length >= 900;
     {figure === 'orbit-calculator' && <Calculator kind="orbit" />}
     {figure === 'light-calculator' && <Calculator kind="light" />}
 
-    <section class:list={['row', 'level-text', { 'with-toc': long, 'has-figure': lessonHtml.includes('<figure') }]} id={level} aria-label={LEVEL_NAMES[level].name}>
+    <section class:list={['row', 'level-text', { 'with-toc': long, placed: level === 'how-it-works', 'has-figure': lessonHtml.includes('<figure') }]} id={level} aria-label={LEVEL_NAMES[level].name}>
       <div class="prose" set:html={placeFigures(long ? signed : lessonHtml).replace(/<table[\s>]/g, (m) => `<div class="table-scroll" tabindex="0">${m}`).replace(/<\/table>/g, '</table></div>')}></div>
       {long && (
         <nav class="level-toc" aria-label="In this level">
@@ -145,6 +145,9 @@ const long = parts.length >= 4 && (entry.body ?? '').split(/\s+/).length >= 900;
 </Reading>
 
 <script>
+  import { marginFigures } from '../../../lib/learn/margin-figures';
+  const prose = document.querySelector<HTMLElement>('.level-text.placed > .prose');
+  if (prose) marginFigures(prose);
   // a wide equation scrolls on its own on a narrow screen, so a keyboard needs to be able to reach it
   document.querySelectorAll<HTMLElement>('.prose .katex-display').forEach((eq) => { if (eq.scrollWidth > eq.clientWidth + 1) { eq.tabIndex = 0; eq.setAttribute('role', 'region'); eq.setAttribute('aria-label', 'Equation, scrolls sideways'); } });
   // A thin line under the header shows how far down the page you are.

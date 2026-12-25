@@ -32,6 +32,11 @@ questions:
 
 The answer is that the Earth's own pull joins in. At the right spot, it adds to or takes away from the Sun's pull by just enough to make the spacecraft's year the same length as ours. Joseph-Louis Lagrange found the complete set of five such points in 1772. Every pair of orbiting bodies has them: Sun and Earth, Earth and Moon, Sun and Jupiter.
 
+<figure class="photo">
+  <img src="/img/learn/charts/five-balance-points.svg" alt="A diagram of the Sun in the middle of a circle, the Earth on the circle, and five crosses: L1 and L2 either side of the Earth, L3 on the far side of the Sun, and L4 and L5 ahead of and behind the Earth." width="800" height="660" loading="lazy" />
+  <figcaption><b data-k="diagram">A diagram, not to scale.</b> The five balance points of the Sun and the Earth, seen from above. L1 and L2 are really a hundred times closer to the Earth than to the Sun. The Webb telescope is at L2. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
+</figure>
+
 **The five points, for the Sun and Earth.**
 
 | Point | Where | Steady? | What is there |

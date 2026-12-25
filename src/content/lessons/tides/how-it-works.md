@@ -36,6 +36,11 @@ questions:
 
 **Spring and neap.** At new and full Moon the Sun and Moon pull along the same line and their tides add up. These are spring tides, with the highest highs and lowest lows. At half Moon they pull at right angles and partly cancel, giving the weaker neap tides. The pattern repeats twice in every 29.5 days.
 
+<figure class="photo">
+  <img src="/img/learn/charts/spring-and-neap-tides.svg" alt="Above, the Sun, Earth and Moon in a line, with the sea round the Earth stretched into a long oval. Below, the Moon at a right angle to the Sun, and a much rounder oval, its long way towards the Moon." width="800" height="860" loading="lazy" />
+  <figcaption><b data-k="diagram">A diagram.</b> <b>Spring and neap.</b> Not to scale, and the sea’s stretch is drawn millions of times too big. The two ovals are in proportion to each other, 1.46 of the Moon’s stretch against 0.54. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
+</figure>
+
 **Timing.** The Moon moves on round its orbit while the Earth turns, so a place on the Earth takes 24 hours 50 minutes to come back under it. High tides are therefore about 12 hours 25 minutes apart and arrive roughly 50 minutes later each day.
 
 **Size.** In mid-ocean the bulge is only about half a metre high. Coasts change everything. Where the sea is funnelled into a narrowing bay the water heaps up: the range reaches about 16 metres in the Bay of Fundy in Canada and about 14 metres in the Severn Estuary.

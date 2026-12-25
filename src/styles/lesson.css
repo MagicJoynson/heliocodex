@@ -223,6 +223,29 @@ body:has(.lesson) { background: #0b0b0c; }
 @media (min-width: 1700px) and (max-width: 1879px) {
   .level .level-text.with-toc .prose > figure:not(.in-text) { float: none; width: auto; max-width: var(--measure); }
 }
+/* How it works: a photograph or drawing takes the width of the text, with its caption beside it in the margin. On a very wide screen the picture itself moves to the margin, beside its paragraph (lib/learn/margin-figures.ts); a film stays and keeps its caption beside it */
+@media screen and (min-width: 1200px) and (max-width: 1699px) {
+  .level .level-text.placed .prose > figure.photo:not(.print) { max-width: none; display: grid; grid-template-columns: minmax(0, var(--measure)) minmax(0, 18rem); column-gap: 2.5rem; align-items: end; justify-content: start; }
+  .level .level-text.placed .prose > figure.photo:not(.print) > figcaption { margin-top: 0; max-width: none; }
+}
+@media screen and (min-width: 1200px) {
+  .level .level-text.placed .prose > figure.video { float: none; width: auto; max-width: none; display: grid; grid-template-columns: minmax(0, var(--measure)) minmax(0, 18rem); column-gap: 2.5rem; align-items: end; justify-content: start; }
+  .level .level-text.placed .prose > figure.video > figcaption { margin-top: 0; max-width: none; }
+  .level .level-text.placed .end-figures > figure.video:only-child { grid-column: 1 / -1; max-width: none; display: grid; grid-template-columns: minmax(0, var(--measure)) minmax(0, 18rem); column-gap: 2.5rem; align-items: end; }
+  .level .level-text.placed .end-figures > figure.video:only-child > figcaption { margin-top: 0; max-width: none; }
+  .level .level-text.placed .prose > figure.photo:not(.print) > img { width: 100%; max-width: none; height: auto; max-height: 82svh; object-fit: contain; object-position: left; }
+}
+@media screen and (min-width: 1700px) {
+  .level .level-text.placed .prose { position: relative; }
+  .level .level-text.placed .prose > figure.photo:not(.print) { float: none; width: auto; max-width: var(--measure); margin: 1.6rem 0 2.2rem; }
+  .level .level-text.placed .prose figure.photo.in-margin:not(.print) { position: absolute; right: 0; display: block; max-width: none; margin: 0; }
+  .level .level-text.placed .prose figure.photo.in-margin:not(.print) > img { width: 100%; max-width: 100%; max-height: none; }
+  .level .level-text.placed .prose figure.photo.in-margin:not(.print) > figcaption { margin-top: .8rem; max-width: 34rem; }
+}
+@media screen and (min-width: 1700px) and (scripting: enabled) {
+  .level .level-text.placed .prose:has(figure.photo:not(.print)):not([data-placed]) { visibility: hidden; animation: placed-anyway 0s 4s forwards; }
+}
+@keyframes placed-anyway { to { visibility: visible; } }
 .depths-nav { display: flex; flex-wrap: wrap; gap: .4rem 1.8rem; margin: 0 0 clamp(28px, 4vw, 48px); padding: 0; list-style: none; font: 400 1.0625rem/1.4 'Spectral', 'Spectral Fallback', Georgia, serif; }
 .depths-nav a, .depths-nav span { display: block; padding: .45rem 0; border-bottom: 1px solid var(--rule); text-decoration: none; color: var(--ink-soft); }
 .depths-nav a:hover { color: var(--accent); border-color: var(--accent); }

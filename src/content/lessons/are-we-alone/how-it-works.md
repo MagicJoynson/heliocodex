@@ -1,6 +1,7 @@
 ---
 lastChecked: 2026-12-22
 sources:
+  - { label: "NASA, Unidentified Anomalous Phenomena Independent Study Team report (2023)", url: "https://science.nasa.gov/wp-content/uploads/2023/09/uap-independent-study-team-final-report.pdf" }
   - { label: "Space.com, How many stars are in the Milky Way?", url: "https://www.space.com/25959-how-many-stars-are-in-the-milky-way.html" }
   - { label: "SETI Institute, Project Ozma", url: "https://www.seti.org/research/seti-101/project-ozma/" }
   - { label: "NASA, Juice", url: "https://science.nasa.gov/mission/juice/" }
@@ -58,6 +59,8 @@ None of these missions is designed to find life outright. They are designed to f
 Reading the air of a small rocky planet is at the edge of what the Webb telescope can do, and no biosignature has been confirmed. There have been claims: a gas called phosphine on Venus in 2020, and a sulphur compound on the planet K2-18 b in 2025. Other teams looking at the same or newer data did not agree, and neither claim is accepted.
 
 **Listening.** Since 1960, radio telescopes have listened for signals from other civilisations, a search known as SETI. Nothing confirmed has been heard. The search so far has covered a tiny part of the sky, of the radio dial and of time, so silence does not yet tell us much.
+
+**Have they visited us?** Some people think so, and point to things seen in the sky that nobody could identify. In 2023 a team set up by NASA studied those reports. It found no reason to conclude that they come from beyond the Earth, and said that the scientific journals hold no conclusive evidence that any of them do. It also said what it could not settle. A small handful of sightings cannot be identified, and the information needed to explain them often does not exist. Its advice was to collect better information.
 
 **How to read a headline.** A claim of life elsewhere has to pass several tests. Is the measurement real, and has another instrument repeated it? Could anything that is not alive produce the same result? Volcanoes, sunlight and ordinary chemistry can make many of the same gases and patterns. So far every claim has stopped at one of these steps. Scientists in this field expect the first true discovery to arrive not as one announcement but as years of evidence adding up.
 
