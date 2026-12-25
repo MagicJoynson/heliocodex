@@ -76,11 +76,9 @@ export function createPulsar(o: { radiusM: number; axis: V3; still?: boolean }) 
       const face = (normalView as any).dot(positionViewDirection).abs();
       mat.colorNode = vec4(vec3(...colour), along.pow(2.2).mul(face.pow(2)).mul(smoothstep(1, 0.985, along)).mul(strength));
       const cone = new THREE.CylinderGeometry(0.3 * R * width, WIDE * width, LONG, 64, 48, true);
-      // (its narrow end, which is uv.y = 1, at the pole)
+      // (its narrow end, which is uv.y = 1, is turned down to the pole)
       cone.rotateX(Math.PI);
       cone.translate(0, LONG / 2 + 0.95 * R, 0);
-      const uvs = cone.getAttribute('uv') as THREE.BufferAttribute;
-      for (let i = 0; i < uvs.count; i++) uvs.setY(i, 1 - uvs.getY(i));
       const beam = new THREE.Mesh(cone, mat);
       if (way < 0) beam.rotation.x = Math.PI;
       add(magnet, beam);
@@ -93,7 +91,7 @@ export function createPulsar(o: { radiusM: number; axis: V3; still?: boolean }) 
   {
     const r = (uv() as any).sub(0.5).mul(2).length();
     const fade = exp(r.mul(-7)).mul(0.55).add(exp(r.mul(-30)).mul(0.6)).mul(float(1).sub(smoothstep(0.7, 1, r)));
-    haze.colorNode = vec4(vec3(0.62, 0.74, 1), fade.mul(flare));
+    haze.colorNode = (vec4 as any)(vec3(0.62, 0.74, 1), fade.mul(flare));
   }
   const glare = new THREE.Sprite(haze);
   add(group, glare);
