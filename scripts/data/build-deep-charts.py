@@ -51,7 +51,7 @@ for i in range(len(raw) // 20):
     if pc * LY_PER_PC <= NEAR_LY:
         near.append([round(g[0], 2), round(g[1], 2), round(g[2], 2), round(absmag, 2), round(ci, 2), names.get(i, '')])
     app = absmag + 5 * math.log10(pc / 10)
-    if app <= SKY_MAG:
+    if round(app, 2) <= SKY_MAG:  # the catalogue gives magnitudes to two places; a star of exactly 6.00 counts
         row = [round(g[0]), round(g[1]), round(g[2])]
         sky.append(row)
         if i in names:

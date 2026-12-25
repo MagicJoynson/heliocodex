@@ -43,7 +43,7 @@ export const places: Place[] = [
     drawn: 'Every star is a real one, at its measured distance and with its measured colour. The constellation figures are lines drawn between their stars’ real places, so from out here they pull out of shape. Further off they fade away.',
     credits: [HYG, D3_CELESTIAL] },
   { id: 'night-sky', chart: '/atlas/stars#figure-sky', name: 'The night sky', model: false,
-    what: 'Every star you can see from the Earth, from far enough away to see them as a cloud.',
+    what: 'The stars you can see from the Earth, from far enough away to see them as a cloud.',
     drawn: 'Every star is a real one, at its measured distance. The further away a star is, the less sure its distance.',
     credits: [HYG] },
   { id: 'milky-way', chart: '/atlas/galaxies#figure-milky-way', name: 'The Milky Way', model: true,

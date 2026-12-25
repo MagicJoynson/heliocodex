@@ -220,7 +220,7 @@ We look at every message promptly, normally within 5 working days. Where somethi
 
 We update this page when we add a new source, picture or tool, and change the date at the top.
 
-- **25 December 2026, night.** The Milky Way behind the stars in the 3D view is now made from the ESO/S. Brunier panorama, not from Solar System Scope’s star map.
+- **25 December 2026, night.** The Milky Way behind the stars in the 3D view is now made from the ESO/S. Brunier panorama, not from Solar System Scope’s star map. The pages for the planets and the Sun no longer draw a glow behind the stars.
 - **25 December 2026, evening.** New map of the Moon in the 3D view and in the lessons’ drawings, made from the Clementine mosaic in NASA’s archive, in place of the Solar System Scope one.
 - **25 December 2026, later.** Replaced the scans of two pages of Galileo's book of 1610, because one library asks for permission and the other's terms were not clear, with the Smithsonian Libraries and Archives' own scans, which it gives under CC0.
 - **25 December 2026, later.** Replaced the pictures of the Moon taken from the Lunar Reconnaissance Orbiter camera website, whose terms ask for permission for commercial use, with pictures from Galileo and Apollo 16.
