@@ -12,9 +12,14 @@ const maps = [drawMap(name, 'narrow'), drawMap(name, 'wide')];
   {maps.map((m) => m && (
     <div class={`cm cm-${m.kind}`} style={`--a:${m.aspect}`}>
       <svg viewBox={`0 0 1000 ${m.height}`} aria-hidden="true" focusable="false">
+        <defs>
+          {m.stars.map((s, i) => s.glow > 0 && (
+            <radialGradient id={`g-${m.kind}-${i}`}><stop offset="0" stop-color={s.fill} stop-opacity=".55" /><stop offset=".3" stop-color={s.fill} stop-opacity=".2" /><stop offset="1" stop-color={s.fill} stop-opacity="0" /></radialGradient>
+          ))}
+        </defs>
         <path class="cm-lines" d={m.lines} />
-        {m.stars.map((s) => <>
-          {s.glow && <circle cx={s.x} cy={s.y} r={s.glow} fill={s.fill} opacity=".16" />}
+        {m.stars.map((s, i) => <>
+          {s.glow > 0 && <circle cx={s.x} cy={s.y} r={s.glow} fill={`url(#g-${m.kind}-${i})`} />}
           <circle cx={s.x} cy={s.y} r={s.r} fill={s.fill} opacity={s.own ? undefined : '.5'} />
           {s.href && <a href={s.href} tabindex="-1"><circle cx={s.x} cy={s.y} r={s.hit} fill="transparent" /></a>}
         </>)}

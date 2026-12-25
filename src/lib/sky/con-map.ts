@@ -51,7 +51,7 @@ export function drawMap(name: string, kind: keyof typeof KINDS) {
   const span = (w * 180) / Math.PI;
   const limit = span > 70 ? (kind === 'narrow' ? 5 : 5.6) : span > 40 ? (kind === 'narrow' ? 5.5 : 6) : 6.5;
   const n1 = (v: number) => Math.round(v * 10) / 10;
-  const radius = (m: number) => Math.max(0.6, Math.min(7, 0.7 + Math.pow(Math.max(0, 6.5 - m), 1.45) * 0.34)) * (kind === 'narrow' ? 0.85 : 1);
+  const radius = (m: number) => Math.max(0.6, Math.min(9, 0.7 + Math.pow(Math.max(0, 6.5 - m), 1.55) * 0.34)) * (kind === 'narrow' ? 0.85 : 1);
 
   const stars = allStars()
     .filter((s) => s.appMag <= limit || (s.constellation === name && (s.proper && s.appMag <= 6.5)))
@@ -63,7 +63,7 @@ export function drawMap(name: string, kind: keyof typeof KINDS) {
       const rgb = s.bv === null ? [236, 231, 220] : tint(s.bv);
       return {
         s, x: n1(p.x), y: n1(p.y), r: n1(r * u), own, fill: `rgb(${rgb.join(',')})`,
-        glow: own && s.appMag <= 2.6 ? n1(r * 2.8 * u) : 0,
+        glow: own && s.appMag <= 2.6 ? n1(r * 4 * u) : 0,
         hit: n1(Math.max(r + 4, 12) * u),
         href: own && s.proper && s.slug ? starHref(s) : '',
       };
@@ -81,7 +81,7 @@ export function drawMap(name: string, kind: keyof typeof KINDS) {
   const names: { name: string; href: string; left: number; top: number }[] = [];
   for (const d of [...stars].reverse()) {
     if (!d.href) continue;
-    const tw = d.s.name.length * k.font * 0.47 * u, th = k.font * 1.15 * u, gap = d.r + 4 * u;
+    const tw = d.s.name.length * k.font * 0.53 * u, th = k.font * 1.15 * u, gap = d.r + 4 * u;
     const spots = [[d.x + gap, d.y - th / 2], [d.x - gap - tw, d.y - th / 2], [d.x - tw / 2, d.y + gap], [d.x - tw / 2, d.y - gap - th]];
     const spot = spots.find(([x, y]) => x >= 2 && y >= 2 && x + tw <= 998 && y + th <= height - 2
       && !taken.some(([ax, ay, bx, by]) => x < bx && x + tw > ax && y < by && y + th > ay));
