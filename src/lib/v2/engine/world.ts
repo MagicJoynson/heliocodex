@@ -988,8 +988,11 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       else if (v.orbitHours) {
         // the moment in one turn of the moon, from now, when the subject is lit from well to one side
         const from = Date.now(), at = (k: number) => new Date(from + (k / 72) * v.orbitHours! * 3.6e6).toISOString();
+        // where we stand is carried round the moon (or over one side of it), the ground there may be in the dark: the subject is
+        // lit the same way twice in each turn, and the Sun is on our ground only one of the times
+        const lit = v.trailing || (v.stand.kind === 'horizon' && !!v.stand.round);
         let best = 0, off = Infinity;
-        for (let k = 0; k < 72; k++) { system.setTime(at(k)); const d = Math.abs(phaseOf(v, where) - 50) + (v.trailing && sunBehind(v) ? 0 : v.trailing ? 200 : 0); if (d < off) { off = d; best = k; } }
+        for (let k = 0; k < 72; k++) { system.setTime(at(k)); const d = Math.abs(phaseOf(v, where) - 50) + (lit && !sunBehind(v) ? 200 : 0); if (d < off) { off = d; best = k; } }
         system.setTime(at(best));
       } else system.setTime(null);
       view = v;

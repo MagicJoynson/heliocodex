@@ -661,7 +661,7 @@ import { groups } from '../lib/nav';
               const off = tie(fmt(r.far ? shown(r.alt) : r.dist));
               // (a moon gone dark says why where its distance usually stands: the distance is still in the panel)
               const shadowed = /^In .+’s shadow now$/.test(r.note ?? '') ? r.note!.slice(0, -4) : '';
-              put('place-d', shadowed ? shadowed : r.mode === 'free' && r.speed > 0.5 ? `${fmtSpeed(r.speed)}${r.speed >= 299_792_458 ? ', simulated' : ''}` : r.far ? `${off}${innerWidth < 360 ? '' : ' from the Sun'}` : `${off}${looks ? '' : r.solid && r.dist < 1e6 ? ' up' : ' away'}`);
+              put('place-d', shadowed ? shadowed : r.viewing ? `${off} to ${r.of}` : r.mode === 'free' && r.speed > 0.5 ? `${fmtSpeed(r.speed)}${r.speed >= 299_792_458 ? ', simulated' : ''}` : r.far ? `${off}${innerWidth < 360 ? '' : ' from the Sun'}` : `${off}${looks ? '' : r.solid && r.dist < 1e6 ? ' up' : ' away'}`);
             }
             $('tech').textContent = r.tech;
             {
@@ -1817,6 +1817,7 @@ import { groups } from '../lib/nav';
       body.viewing .minimap, body.viewing .scale { visibility: hidden; }
       .view-line { position: fixed; left: 20px; right: 20px; bottom: 96px; width: fit-content; max-width: calc(100% - 40px); margin: 0 auto; padding: 8px 12px; border-radius: 10px; background: rgb(7 8 13 / .72); text-align: center; font-size: .875rem; line-height: 1.4; color: var(--ink); text-shadow: 0 0 6px #000, 0 0 2px #000; pointer-events: none; opacity: 0; transition: opacity .6s; }
       .view-line.show { opacity: 1; }
+      body.coaching .view-line { bottom: 150px; } /* above the first-visit tips, which stand in the same place */
       @media (prefers-reduced-motion: reduce) { .view-line { transition: none; } }
       .ride.flight .ride-ctl .ride-rates, .ride.flight #ride-leave .ride-wide { display: none; }
       .ride.flight .ride-map { top: auto; bottom: 80px; width: 340px; height: 150px; }
