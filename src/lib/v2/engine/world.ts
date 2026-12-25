@@ -1261,7 +1261,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       const sunDir = norm(sub(sunPos, cam)), look = fwdOf();
       const sunInView = vdot(sunDir, look) > Math.cos(THREE.MathUtils.degToRad(Math.min(75, camera.fov * 0.8))) ? 1 : 0;
       const nr = sub(cam, posOf(nearId)), nd = len(nr), R = radOf(nearId);
-      const closeness = 1 - smooth(R * 0.5, R * 4, nd - R); // 1 on the ground, 0 far off
+      // 1 on the ground, 0 far off. Another star's worlds have their light painted on: our Sun says nothing about them
+      const closeness = isSystemId(nearId) ? 0 : 1 - smooth(R * 0.5, R * 4, nd - R);
       const sunSide = nearId === 'sun' ? 1 : smooth(-0.25, 0.25, vdot(norm(nr), sunDir)); // 1 in daylight, 0 at night
       let target = (1 - closeness * (sunSide * 0.2 - (1 - sunSide) * 0.6)) * (1 - 0.12 * sunInView);
       // a phone's picture holds no light above 1, so dimming it for the Sun would leave the surface grey, not glowing
