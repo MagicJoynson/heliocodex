@@ -1,11 +1,14 @@
 ---
-// The moments on /history that we draw from the published figures: the eclipse of 1919, Hubble's galaxies of 1929 and the
+// The moments on /history that we draw from the published figures: Leavitt's stars of 1912, the eclipse of 1919, Hubble's galaxies of 1929 and the
 // first gravitational wave of 2015. Every point comes from the paper or data file named in its caption.
-import { HUBBLE_1929 } from '../data/evidence';
+import { HUBBLE_1929, LEAVITT_1912, LEAVITT_LINES } from '../data/evidence';
 import { STARS_1919, SUN_1919, SUN_AT_1919, UNIT_1919 } from '../data/eclipse-1919';
 import wave from '../data/gw150914.json';
 const { id } = Astro.props as { id: string };
 const gx = (r: number) => 70 + r * 335, gy = (v: number) => 400 - v * .32;
+// 1912: magnitudes run upwards to the bright end, and the period is on a logarithmic scale marked in plain days
+const lx = (days: number) => 70 + Math.log10(days) * 322, ly = (m: number) => 56 + (m - 11) * 74;
+const rule = (at: number, days: number) => at - Math.log10(days) / LEAVITT_LINES.step;
 // 1919: north up and east on the left, as it is in the sky. A shift of one second of arc is drawn 600 times too long.
 const S = 296, LONGER = 600, sx = (x: number) => 392 - x * S, sy = (y: number) => 442 - y * S;
 const shift = LONGER / 60 / UNIT_1919;
@@ -27,6 +30,17 @@ const views = [{ cls: 'wide', w: 1600, h: 560, from: .26, tall: 205 }, { cls: 't
     {HUBBLE_1929.map(([n, r, v]) => <circle cx={gx(r)} cy={gy(v)} r="6.5" class="g-dot"><title>{n}</title></circle>)}
     <text x={gx(.275) + 14} y={gy(-220) + 2} class="g-name">Andromeda, coming towards us</text>
     <text x={gx(2) - 14} y={gy(1090) + 2} text-anchor="end" class="g-name">Messier 60</text>
+  </svg>
+)}
+{id === 'leavitt-1912' && (
+  <svg class="m-graph" viewBox="0 0 800 562" role="img" aria-label="Twenty-five stars set out by how long each takes to brighten and fade, and how bright it looks. The slower stars are the brighter ones, along two sloping lines.">
+    {[12, 14, 16].map((m) => <Fragment><line x1="70" x2="780" y1={ly(m)} y2={ly(m)} class="g-rule" /><text x="60" y={ly(m) + 6} text-anchor="end">{m}</text></Fragment>)}
+    {[1, 3, 10, 30, 100].map((d) => <text x={lx(d)} y="512" text-anchor="middle">{d}</text>)}
+    <text x="780" y="551" text-anchor="end" class="g-ax">Days to brighten, fade and brighten again</text>
+    <text x="70" y="24" class="g-ax">Magnitude, brighter towards the top</text>
+    {[LEAVITT_LINES.brightest, LEAVITT_LINES.faintest].map((at) => <line x1={lx(1.15)} y1={ly(rule(at, 1.15))} x2={lx(140)} y2={ly(rule(at, 140))} class="g-fit" />)}
+    {LEAVITT_1912.map(([d, top, foot]) => <g><line x1={lx(d)} x2={lx(d)} y1={ly(top)} y2={ly(foot)} class="l-range" /><circle cx={lx(d)} cy={ly(top)} r="6.5" class="g-dot" /><circle cx={lx(d)} cy={ly(foot)} r="5" class="e-home" /></g>)}
+    <g transform="translate(110 96)"><circle r="6.5" class="g-dot" /><text x="20" y="8">At its brightest</text><circle cy="44" r="5" class="e-home" /><text x="20" y="52">At its faintest</text></g>
   </svg>
 )}
 {id === 'eclipse-1919' && (
@@ -57,7 +71,7 @@ const views = [{ cls: 'wide', w: 1600, h: 560, from: .26, tall: 205 }, { cls: 't
   .m-graph .g-ax { fill: var(--ink-faint); }
   .g-rule { stroke: rgba(236,231,220,.12); } .g-rule.zero { stroke: rgba(236,231,220,.4); }
   .g-fit { stroke: var(--accent); stroke-width: 1.5; }
-  .g-dot { fill: var(--ink); }
+  .g-dot { fill: var(--ink); } .l-range { stroke: rgba(236,231,220,.34); }
   .e-sun { fill: #08080a; } .e-shift { stroke: var(--accent); stroke-width: 2; } .e-home { fill: #0b0b0c; stroke: var(--ink); stroke-width: 1.8; } .e-seen { fill: var(--accent); }
   .w-l, .w-h { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; } .w-l { stroke: rgb(142 174 255); } .w-h { stroke: var(--accent); }
   .m-wave text { font-size: 25px; }

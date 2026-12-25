@@ -7,8 +7,7 @@ sources:
   - { label: "Bergemann and others, The Chemical Composition of the Sun (arXiv)", url: "https://arxiv.org/pdf/2503.05402" }
   - { label: "Choudhuri, How the Saha Ionization Equation Was Discovered (arXiv)", url: "https://arxiv.org/pdf/1810.10898" }
   - { label: "MacTutor, Cecilia Payne-Gaposchkin", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Payne-Gaposchkin/" }
-  - { label: "Leavitt and Pickering, Periods of 25 variable stars in the Small Magellanic Cloud (Harvard College Observatory Circular 173, 1912)", url: "https://ui.adsabs.harvard.edu/abs/1912HarCi.173....1L/abstract" }
-  - { label: "Wikimedia Commons, Leavitt's 1912 figures (public domain)", url: "https://commons.wikimedia.org/wiki/File:Leavitt_1912_figures_1%262.png" }
+  - { label: "Leavitt and Pickering, Periods of 25 variable stars in the Small Magellanic Cloud (Harvard College Observatory Circular 173, 1912)", url: "https://articles.adsabs.harvard.edu/pdf/1912HarCi.173....1L" }
   - { label: "Royal Astronomical Society, Professor Jocelyn Bell Burnell wins Special Breakthrough Prize", url: "https://ras.ac.uk/news-and-press/news/professor-jocelyn-bell-burnell-wins-special-breakthrough-prize" }
   - { label: "Royal Swedish Academy of Sciences, Antony Hewish (1974 Nobel Prize in Physics)", url: "https://www.kva.se/en/prize-laureate/antony-hewish-2/" }
   - { label: "Chandra X-ray Center, Crab Nebula in Context", url: "https://chandra.harvard.edu/photo/1999/0052/0052_context.html" }
@@ -46,9 +45,9 @@ questions:
 ---
 **Leavitt's law, 1912.** Leavitt had already listed 1,777 stars that change in brightness in the two Magellanic Clouds, in a paper of 1908. For 25 of those in the Small Cloud she worked out the period, the time each takes to brighten, fade and brighten again. The shortest took just over a day and the longest 127 days. When she set each star's brightness against its period, the points fell along a line.
 
-<figure class="photo print">
-  <img src="/img/learn/leavitt-1912-figures.png" alt="Two old printed graphs side by side. In each, two rows of dots joined by lines run from lower left to upper right, one row above the other." width="866" height="431" loading="lazy" />
-  <figcaption><b data-k="diagram">A diagram: Leavitt's own graphs, as printed in 1912.</b> Up the side is brightness, brighter towards the top. In the left graph the period in days runs along the bottom; on the right it is the logarithm of the period, which turns the curve into a straight line. The upper row is each star at its brightest, the lower row at its faintest. Public domain.</figcaption>
+<figure class="photo">
+  <img src="/img/learn/charts/leavitt-1912.svg" alt="Twenty-five stars set out by how long each takes to brighten and fade, and how bright it looks. The slower stars are the brighter ones, along two sloping lines." width="800" height="590" loading="lazy" />
+  <figcaption><b data-k="diagram">A diagram, from Leavitt’s own figures.</b> Each upright line is one star, from its faintest to its brightest. The two sloping lines are the ones she found. The days along the bottom are squeezed up as they grow, which turns the curve into a straight line. Credit: drawn by Heliocodex from the 25 stars in the table of the <a href="https://articles.adsabs.harvard.edu/pdf/1912HarCi.173....1L">1912 circular</a>.</figcaption>
 </figure>
 
 Why it works: all the stars in the Small Cloud are at about the same distance, so if one looks brighter than another, it really is brighter. The rule therefore says how bright a star of each period truly is. Light spreads out as it travels, so a star twice as far away looks four times fainter, and ten times as far away looks a hundred times fainter. Knowing how bright a star truly is and measuring how bright it looks gives its distance.
