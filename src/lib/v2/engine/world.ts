@@ -1493,7 +1493,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   let lift = 0;
   let rings: ReturnType<typeof ringsNow> = [];
   const holdPull = () => {
-    const f = frameAt(way, pb!.s), a = Math.atan(2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * lift);
+    const f = frameAt(way, pb!.s, camera.aspect), a = Math.atan(2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * lift);
     pb!.metres = f.metres;
     // look a little below it
     flight.standAt(f.eye, norm(add(scale(f.look, Math.cos(a)), scale(f.up, -Math.sin(a)))), norm(add(scale(f.up, Math.cos(a)), scale(f.look, Math.sin(a)))));

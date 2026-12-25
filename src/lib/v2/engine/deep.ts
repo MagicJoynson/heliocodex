@@ -1,5 +1,5 @@
 import * as THREE from 'three/webgpu';
-import { instancedBufferAttribute, instanceIndex, uv, vec4, vec3, float, exp, exp2, log2, dot, sub, uniform, max, min, clamp, sqrt, smoothstep, length, mix, varying, texture, positionGeometry } from 'three/tsl';
+import { instancedBufferAttribute, instanceIndex, uv, vec4, vec3, float, exp, exp2, log2, dot, sub, uniform, max, min, clamp, sqrt, smoothstep, length, mix, varying, texture, positionGeometry, positionLocal, atan, acos, fract, vec2, int } from 'three/tsl';
 import { add, cross, len, norm, scale, type V3 } from './vec';
 
 /**
@@ -705,7 +705,12 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
   cmbTex.colorSpace = THREE.SRGBColorSpace;
   Promise.all([gate, farGate]).then(() => new THREE.TextureLoader().loadAsync('/textures/cmb_wmap9.webp')).then((t) => { cmbTex.image = t.image; cmbTex.needsUpdate = true; comeUp('cmb'); }).catch((e) => { lost.cmb = true; console.error('the oldest-light map did not load', e); });
   const cmbMat = new THREE.MeshBasicNodeMaterial({ transparent: true, depthTest: false, depthWrite: false, side: THREE.FrontSide });
-  cmbMat.colorNode = vec4(texture(cmbTex).rgb, 1);
+  // the map is read for each dot of the screen from its direction, not carried across the sphere's triangles from their
+  // corners, which pinches it into a star of streaks at each pole. The same mapping as the sphere's own
+  {
+    const d = positionLocal.normalize(), at = vec2(fract(atan(d.z, d.x.negate()).div(Math.PI * 2)), float(1).sub(acos(clamp(d.y, -1, 1)).div(Math.PI)));
+    cmbMat.colorNode = vec4(texture(cmbTex, at).level(int(0)).rgb, 1);
+  }
   cmbMat.opacityNode = cmbGain;
   const cmb = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 48), cmbMat);
   cmb.frustumCulled = false;

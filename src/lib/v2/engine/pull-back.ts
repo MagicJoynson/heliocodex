@@ -8,7 +8,7 @@ import { add, scale, sub, type V3 } from './vec';
 
 /** distances from what is looked at, as powers of ten of a metre */
 export const FROM = 7.45, TO = 27.02;
-export const SECONDS = 64;
+export const SECONDS = 70;
 
 /** `at` is where the step buttons stop; `from` is where the words change, which is when the thing comes into the picture */
 export interface Stop { from: number; at: number; name: string; line: string; kind: 'Measured' | 'Drawn'; /** what a colour means, for a phone, which has no room for the line */ key?: string }
@@ -32,7 +32,7 @@ export const sAt = (log: number) => (log - FROM) / (TO - FROM);
 export const stopAt = (s: number) => { const at = logAt(s) + 1e-6; let i = 0; while (i + 1 < STOPS.length && STOPS[i + 1].from <= at) i++; return i; };
 
 /** how fast it goes there, against its average: slow while something new arrives, quick across the empty stretches */
-const ARRIVALS = [8.9, 11.3, 13.0, 14.0, 15.6, 17.2, 18.6, 21.1, 22.5, 24.6, 26.95];
+const ARRIVALS = [8.9, 11.3, 13.0, 14.0, 15.6, 17.2, 18.6, 21.1, 22.5, 24.6, 26.4, 26.95];
 const speed = (s: number) => { const log = logAt(s); return 2.3 - 1.85 * Math.max(...ARRIVALS.map((a) => Math.exp(-(((log - a) / 0.4) ** 2)))); };
 const PACE = (() => { let t = 0; for (let i = 0; i < 400; i++) t += 1 / speed((i + 0.5) / 400) / 400; return t; })();
 /** `dt` seconds of play on from `s`, so that the whole way takes SECONDS */
@@ -59,13 +59,18 @@ const smooth = (a: number, b: number, x: number) => { const t = Math.min(1, Math
 const quat = (dir: V3, up: V3) => new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(new THREE.Vector3(...dir), new THREE.Vector3(), new THREE.Vector3(...up)));
 
 /** where to stand a share `s` of the way out */
-export function frameAt(way: Way, s: number): { eye: V3; look: V3; up: V3; metres: number } {
+export function frameAt(way: Way, s: number, /** the picture's width over its height */ aspect = 1.6): { eye: V3; look: V3; up: V3; metres: number } {
   const log = logAt(s), metres = 10 ** log, { earth, sun, galaxy, group, web } = way.centres;
   const towards = (from: V3, to: V3, a: number, b: number) => add(from, scale(sub(to, from), smooth(a, b, log)));
   let centre = towards(earth(), sun(), 10.3, 12);
   centre = towards(centre, galaxy(), 19.9, 21.3);
   // half way to Andromeda, so that the two great galaxies face each other
-  centre = towards(centre, group(), 21.6, 22.35);
+  // ... but never so far that our own leaves a narrow picture before the other has come into it
+  {
+    const to = group(), off = Math.hypot(...sub(to, galaxy()));
+    const room = 0.38 * 2 * metres * Math.tan((lens(aspect) * Math.PI) / 360) * aspect;
+    centre = add(centre, scale(sub(to, centre), Math.min(smooth(21.6, 22.35, log), room / Math.max(1, off))));
+  }
   centre = towards(centre, web(), 23.9, 25.4);
   centre = towards(centre, sun(), 25.9, TO);
   const v = way.views;
@@ -77,8 +82,9 @@ export function frameAt(way: Way, s: number): { eye: V3; look: V3; up: V3; metre
 }
 
 /** the picture's width at the distance of what is looked at, in words; `aspect` is width over height */
+const lens = (aspect: number) => Math.min(78, Math.max(55, 55 / Math.min(1, aspect * 1.3)));
 export function wideWords(metres: number, aspect: number): string {
-  const fov = Math.min(78, Math.max(55, 55 / Math.min(1, aspect * 1.3))), w = 2 * metres * Math.tan((fov * Math.PI) / 360) * aspect;
+  const fov = lens(aspect), w = 2 * metres * Math.tan((fov * Math.PI) / 360) * aspect;
   const two = (v: number) => Number(v.toPrecision(2)).toLocaleString('en-GB');
   const many = (v: number) => (v >= 1e9 ? `${two(v / 1e9)} billion` : v >= 1e6 ? `${two(v / 1e6)} million` : two(v));
   const km = w / 1000, au = w / 149_597_870_700, ly = w / 9.4607e15;
