@@ -698,8 +698,10 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   // the Earth holds 3,000 km up: below that its night lights break into blocks and its cloud picture turns to mush
   // a moon or dwarf planet with no map is a plain ball: close to, it is only a grey screen, so you are held where it still reads as a ball
   const isBare = (id: string) => { const kind = system.body(id)?.kind; return (kind === 'moon' || kind === 'dwarf') && !SHAPE_MODELS[id]; };
+  // a planet round another star is a painted ball, and a pulsar a small bright one: the same limit, so neither fills the screen
+  const sysFloor = (id: string) => (!systems.has(id) ? undefined : id.includes('.') ? radOf(id) * 0.8 : systems.pulsarView(id) ? radOf(id) * 1.5 : undefined);
   const mapFloor = (id: string) => (// (Titan's map is joined from passes that do not quite match, so you stop before a join fills the screen)
-    id === 'titan' ? radOf(id) * 1.75 : SHAPE_MODELS[id] ? radOf(id) * SHAPE_MODELS[id].low : id === 'earth' ? (radOf(id) * 3000) / 6371 : isCraftId(id) ? 2 : MAPPED.has(id) ? (radOf(id) * 2 * Math.PI * 200) / (NARROW.has(id) ? 1024 : 2048) : isBare(id) ? radOf(id) * 0.8 : undefined);
+    id === 'titan' ? radOf(id) * 1.75 : SHAPE_MODELS[id] ? radOf(id) * SHAPE_MODELS[id].low : id === 'earth' ? (radOf(id) * 3000) / 6371 : isCraftId(id) ? 2 : MAPPED.has(id) ? (radOf(id) * 2 * Math.PI * 200) / (NARROW.has(id) ? 1024 : 2048) : isBare(id) ? radOf(id) * 0.8 : sysFloor(id));
   /** the radius a body is framed and circled by: for one with a true shape, out to its furthest point */
   const boundOf = (id: string) => radOf(id) * (SHAPE_MODELS[id]?.reach ?? 1);
   /** the ground under a direction from a body with a true shape, as the globe stands and turns now */
@@ -1425,14 +1427,14 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
           // the whole of it: far enough for the outer orbit to fit the narrower side of the screen
           const view = systems.overview(id, system.jd()), half = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * Math.min(1, camera.aspect);
           focusHold = view.reach * 8;
-          to = { centre: () => star.centre, radius: radOf(id) };
+          to = { centre: () => star.centre, radius: radOf(id), hold: sysFloor(id) };
           endDist = (view.reach * 1.12) / half; endDir = view.dir;
           // a pulsar is the thing to see: you arrive beside it, and pull back for its planets
           const close = systems.pulsarView(id);
           if (close) { endDist = close.dist * Math.max(1, 0.8 / camera.aspect); endDir = close.dir; }
         } else {
           endDist = radOf(id) * arrive(); focusHold = endDist * 30;
-          to = { centre: () => posOf(id), radius: radOf(id) };
+          to = { centre: () => posOf(id), radius: radOf(id), hold: sysFloor(id) };
           endDir = systems.arrival(id, system.jd(), camera.aspect > 0.9, arrive() > 4);
           const off = systems.standOff(id, camera.aspect <= 1);
           if (off) { endDist = off; focusHold = off * 30; if (secs !== 0) pull = { id, at: 0 }; }
