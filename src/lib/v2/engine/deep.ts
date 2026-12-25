@@ -903,7 +903,8 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     el.style.opacity = String(Math.min(1, alpha));
     el.style.transform = flip ? `translate(${(x + 4).toFixed(1)}px, ${(y - (go ? 12 : 5)).toFixed(1)}px) translateX(-100%)` : `translate(${(x - 4).toFixed(1)}px, ${(y - (go ? 12 : 5)).toFixed(1)}px)`;
     el.dataset.go = go;
-    const plate = !!view.plate && go.startsWith('sys:');
+    // (the belt's name lies on its own dots, so it has a dark ground to stand on)
+    const plate = (!!view.plate && go.startsWith('sys:')) || kind === 'belt';
     el.style.backgroundColor = plate ? 'rgba(9,9,11,.8)' : '';
     el.style.borderRadius = plate ? '999px' : '';
     el.style.pointerEvents = go && alpha > 0.35 ? 'auto' : 'none';
@@ -914,7 +915,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     const sig = `${kind}|${flip ? 1 : 0}|${set || nudge ? 1 : 0}`;
     if (el.dataset.sig !== sig) {
       // a constellation is an area, not a point: no ring, and a cooler, spaced-out name
-      el.style.backgroundImage = fig ? 'none' : flip ? ringBgR : ringBg;
+      el.style.backgroundImage = fig || kind === 'belt' ? 'none' : flip ? ringBgR : ringBg;
       el.style.backgroundSize = set || nudge ? '0 0' : '';
       // names among the survey's galaxies lie over bright threads: fuller ink and a darker edge, so they still read
       const web = kind === 'cluster' || kind === 'group';
@@ -1129,7 +1130,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
         .sort((a, b) => b.at![1] - a.at![1]);
       // (only from outside it, where its ring can be seen as one)
       const out45 = smooth(40 / 206_264.806, 55 / 206_264.806, dS);
-      for (const s of spots) if (tag('The Kuiper belt', s.d, kuiperGain.value * out45, view, 'constellation')) break;
+      for (const s of spots) if (tag('The Kuiper belt', s.d, kuiperGain.value * out45, view, 'belt')) break;
     }
     // the Sun's neighbours by name, faint or not, while you are among them
     const neighbours = smooth(0.3, 1.5, dS) * (1 - smooth(60, 150, dS));

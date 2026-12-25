@@ -888,7 +888,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   };
   /** what is drawn from a model rather than measured, out where each place is */
   const PLACE_NOTES: Record<string, string> = {
-    'solar-system': 'The Kuiper belt is drawn from a model; its bodies are far too small to see from here',
+    'solar-system': 'The Kuiper belt is drawn from a model. Its bodies are far too small to see from here',
     'oort-cloud': 'The Oort cloud is drawn from a model; nobody has seen it, only comets that come from it',
     neighbourhood: 'Real stars at their measured distances. Stars whose distance is not known are left out',
     'night-sky': 'Real stars at their measured distances, seen from outside the sky. The Pleiades and the Orion Nebula are each placed by one measured distance, so depth within them is drawn. The blue dust is from a photograph, laid flat',
