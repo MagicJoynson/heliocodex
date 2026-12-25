@@ -5,6 +5,8 @@
  */
 import type { CellKey, Prov } from '../lib/record';
 
+/** A close view cut from an object's photograph. `marks`: names put on it, each at its share of the width and height; keep them within the middle half of the width, which is all a phone shows. */
+export interface CloseView { src: string; width: number; height: number; alt: string; caption: string; marks?: [number, number, string][] }
 export interface DeepSkyCell { key: CellKey; label?: string; value: string; unit?: string; note?: string; prov?: Prov }
 export interface DeepSky {
   id: string;
@@ -20,7 +22,8 @@ export interface DeepSky {
   /** distance in light years, for sorting the Messier table; the cell holds the figure as written */
   ly?: number;
   cells: DeepSkyCell[];
-  chapters: { title: string; paras: string[] }[];
+  /** `view`: a close view cut from the photograph, set beside the words. `then`: a second passage, across a second view. */
+  chapters: { title: string; paras: string[]; view?: CloseView; then?: { paras: string[]; view: CloseView } }[];
   /** Parts of the record that are not written yet. Each is listed on the page with a dashed ring. */
   pending?: string[];
   /** What is not settled, drawn only from what this record already says. Shown as the standard "What is still unknown" section. */
@@ -330,7 +333,6 @@ export const DEEP_SKY: DeepSky[] = [
         title: 'What it is',
         paras: [
           'The Whirlpool is a spiral galaxy in Canes Venatici, the Hunting Dogs. We look straight down on its disc, and it is close enough that astronomers can study how a typical spiral is built and how it makes stars.',
-          'Pink clouds of lit-up gas, where stars are being born, run along its arms, with blue clusters of young stars beside them. A smaller yellow galaxy, NGC 5195, sits at the end of one arm.',
         ],
       },
       {
@@ -345,8 +347,21 @@ export const DEEP_SKY: DeepSky[] = [
         paras: [
           'Hubble took the photograph in January 2005, using its Advanced Camera for Surveys. ESA/Hubble released it in April 2005.',
           'The Whirlpool has two long, clean arms, a pattern astronomers call grand design. Plenty of spirals have several short, ragged arms instead.',
-          'Walk outwards across one arm in the picture and the colours change in order. Dark lanes of gas and dust lie on the inner edge. Next come pink patches, where new stars are lighting up the gas around them. Bright blue clusters of young stars sit on the outer edge. The yellowish middle of the galaxy holds older stars.',
+          'The yellowish middle of the galaxy holds older stars. The arms wind out from it, each with a dark line of gas and dust along it.',
         ],
+        view: {
+          src: '/img/open/whirlpool-middle.webp', width: 1600, height: 1200,
+          alt: 'The glowing cream middle of a spiral galaxy, with thin brown lanes winding out of it into two arms dotted with pink.',
+          caption: '<b data-k="photograph">A photograph.</b> The middle of the Whirlpool. Credit: <a href="https://esahubble.org/images/heic0506a/" rel="noopener">NASA, ESA, S. Beckwith (STScI) and the Hubble Heritage Team (STScI/AURA), CC BY 4.0</a>, a small part of the picture.',
+        },
+        then: {
+          paras: ['Walk outwards across one arm and the colours change in order. Dark lanes of gas and dust lie on the inner edge. Next come pink patches, where new stars are lighting up the gas around them. Bright blue clusters of young stars sit on the outer edge.'],
+          view: {
+            src: '/img/open/whirlpool-arm.webp', width: 2560, height: 1220, marks: [[35, 46, 'Dust'], [56, 48, 'Gas lit by new stars'], [60, 19, 'Young blue clusters']],
+            alt: 'Part of a spiral arm close up: brown dust at lower left, then a band of glowing pink patches, then hundreds of blue stars, and the dark beyond.',
+            caption: '<b data-k="photograph">A photograph.</b> One arm of the Whirlpool, with the galaxy’s middle out of sight to the lower left. Credit: <a href="https://esahubble.org/images/heic0506a/" rel="noopener">NASA, ESA, S. Beckwith (STScI) and the Hubble Heritage Team (STScI/AURA), CC BY 4.0</a>, a small part of the picture.',
+          },
+        },
       },
       {
         title: 'The companion',
@@ -354,12 +369,11 @@ export const DEEP_SKY: DeepSky[] = [
           'The small yellowish galaxy NGC 5195 looks as if it is pulling on the end of one arm. Hubble’s view shows it is actually moving past behind the Whirlpool, and ESA/Hubble says that this pass has lasted for hundreds of millions of years.',
           'Some astronomers think its gravity sets up waves that travel through the Whirlpool’s disc. Where a wave crowds the gas together, the denser clouds can fall in on themselves and form stars, which could be why the arms stand out so strongly. That idea is not settled.',
         ],
-      },
-      {
-        title: 'How it was found',
-        paras: [
-          'Charles Messier found the Whirlpool in 1773, according to NASA, and it became the 51st entry in his catalogue. Its apparent magnitude is 8.4, and NASA says a small telescope shows it most easily during May.',
-        ],
+        view: {
+          src: '/img/open/whirlpool-companion.webp', width: 1600, height: 1200,
+          alt: 'A glowing yellow galaxy crossed by brown threads of dust, with a dark lane dotted with pink running across its upper half.',
+          caption: '<b data-k="photograph">A photograph.</b> NGC 5195. The dark line across it is the end of the Whirlpool’s arm, which lies in front. Credit: <a href="https://esahubble.org/images/heic0506a/" rel="noopener">NASA, ESA, S. Beckwith (STScI) and the Hubble Heritage Team (STScI/AURA), CC BY 4.0</a>, a small part of the picture.',
+        },
       },
       {
         title: 'What is still unknown',

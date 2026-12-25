@@ -9,16 +9,24 @@
 .pv-pic { position: relative; display: grid; place-items: center; min-height: 0; }
 .pv-pic img { display: block; width: 100%; height: 100%; object-fit: contain; min-height: 0; cursor: zoom-in; }
 .pv-big .pv-pic { display: block; place-items: normal; overflow: auto; }
+/* the names over a sky we drew keep to the picture, small and enlarged */
+.pv-pic .pv-sky { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.pv-big .pv-pic .pv-sky { width: max(110vw, min(200vw, var(--w) * 1.5px), var(--w) * 1px); height: auto; }
+.pv-big .pv-sky text { font-size: 21px; }
+@media (max-height: 580px) { .pv:not(.pv-big) .pv-sky text { font-size: 72px; } }
 /* a small file is drawn at no more than one and a half times its size, so that it does not go soft, but always larger than the window */
 .pv-big .pv-pic img { width: max(110vw, min(200vw, var(--w) * 1.5px), var(--w) * 1px); height: auto; max-width: none; cursor: zoom-out; }
 .pv-wait { position: absolute; margin: 0; font: 300 1.0625rem/1.4 var(--serif); }
 .pv-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; padding: .8rem clamp(16px, 3vw, 40px) max(1rem, env(safe-area-inset-bottom)); }
 .pv-cap { margin: 0 auto 0 0; max-width: 62rem; font: 300 .9375rem/1.5 var(--serif); color: var(--ink-soft, #cfc9bc); }
+.pv-go { flex: none; display: flex; align-items: center; gap: .9rem; margin: 0; font: 300 1.0625rem/1.2 var(--serif); color: var(--ink-soft, #cfc9bc); white-space: nowrap; }
+.pv-go[hidden] { display: none; }
+.pv-cap .pv-name { display: block; font: 300 1.5rem/1.3 'Fraunces', 'Fraunces Fallback', Georgia, serif; color: var(--ink, #ebe6db); }
 .pv-cap a { color: inherit; text-underline-offset: .18em; }
 .pv-cap b { font-weight: 400; color: var(--accent, #e9c48a); }
-.pv-close, .pv-zoom { flex: none; min-height: 44px; padding: 0 1.3rem; font: 400 1.0625rem/1.2 var(--serif); color: inherit; background: transparent; border: 1px solid rgba(235, 230, 219, .55); border-radius: 999px; cursor: pointer; }
-.pv-close:hover, .pv-zoom:hover { border-color: var(--accent, #e9c48a); color: var(--accent, #e9c48a); }
-@media (max-width: 760px) { .pv-foot { display: grid; grid-template-columns: 1fr 1fr; } .pv-cap { grid-column: 1 / -1; max-height: 26dvh; overflow-y: auto; } }
+.pv-foot button { flex: none; min-height: 44px; padding: 0 1.3rem; font: 400 1.0625rem/1.2 var(--serif); color: inherit; background: transparent; border: 1px solid rgba(235, 230, 219, .55); border-radius: 999px; cursor: pointer; }
+.pv-foot button:hover { border-color: var(--accent, #e9c48a); color: var(--accent, #e9c48a); }
+@media (max-width: 760px) { .pv-foot { display: grid; grid-template-columns: 1fr 1fr; } .pv-go { grid-column: 1 / -1; justify-content: space-between; } .pv-cap { grid-column: 1 / -1; max-height: 26dvh; overflow-y: auto; } }
 @media (max-height: 500px) { .pv-cap { max-height: 5.5rem; overflow-y: auto; } }
 /* the picture fades in, unless the reader has asked for less motion */
 @media (prefers-reduced-motion: no-preference) { :root:not([data-motion='reduce']) .pv[open] { animation: pv-in .22s ease-out; } @keyframes pv-in { from { opacity: 0; } } }

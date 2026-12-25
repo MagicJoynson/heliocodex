@@ -12,7 +12,7 @@ updated: 2026-12-26
 - The words, lessons, drawings, 3D scenes and software are ours. Share links freely and quote short extracts with credit. Ask before reusing more.
 - NASA says its pictures are generally not subject to copyright in the United States, and that you may use them for education and information. Credit NASA as the source and don't suggest that NASA endorses you. NASA's logos are not free to use.
 - The planet maps are from Solar System Scope (CC BY 4.0). The star catalogue is HYG (CC BY-SA 4.0), whose distances come mostly from ESA's Hipparcos Catalogue (Credit: ESA). Every other source is named below, with its licence.
-- Our star data files that are made from HYG are shared under the same CC BY-SA 4.0 licence. You are welcome to use them.
+- Our star data files that are made from HYG are shared under the same CC BY-SA 4.0 licence. You are welcome to use them. So are the drawings of the sky at the top of the pages of famous stars, such as [Vega](/stars/vega), which are made from HYG over the Milky Way’s glow from [ESO/S. Brunier’s panorama](https://www.eso.org/public/images/eso0932a/) (CC BY 4.0).
 - Heliocodex is not connected to NASA, ESA, JPL or any of the missions and organisations named here.
 - If you think we have used something we shouldn't, or got a credit wrong, tell us and we will put it right quickly.
 

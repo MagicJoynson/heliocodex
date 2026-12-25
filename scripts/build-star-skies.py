@@ -13,6 +13,26 @@ EPS = math.radians(23.4392911)
 # field: how many degrees the wide picture spans; tall: the same for a phone. x, y: where the star stands, as shares of the picture
 SKIES = {
     'vega': dict(row=4, field=57, tall=22, x=.62, y=.46, left=['Sulafat', 'Sadr']),
+    'arcturus': dict(row=2, field=60, tall=34, x=.62, y=0.62),
+    'canopus': dict(row=1, field=60, tall=34, x=.62, y=0.46),
+    'capella': dict(row=5, field=55, tall=28, x=.62, y=0.42),
+    'rigel': dict(row=6, field=55, tall=30, x=.62, y=0.66),
+    'procyon': dict(row=7, field=60, tall=30, x=.62, y=0.5),
+    'achernar': dict(row=9, field=60, tall=34, x=.62, y=0.5),
+    'hadar': dict(row=10, field=50, tall=24, x=.62, y=0.5),
+    'altair': dict(row=11, field=55, tall=28, x=.62, y=0.5),
+    'acrux': dict(row=12, field=42, tall=20, x=.62, y=0.6),
+    'aldebaran': dict(row=13, side=-1, field=55, tall=28, x=.62, y=0.5),
+    'spica': dict(row=15, field=65, tall=36, x=.62, y=0.6),
+    'pollux': dict(row=17, field=55, tall=30, x=.62, y=0.42),
+    'deneb': dict(row=19, field=55, tall=28, x=.62, y=0.4),
+    'regulus': dict(row=22, field=60, tall=32, x=.62, y=0.6),
+    'castor': dict(row=24, field=55, tall=30, x=.62, y=0.36),
+    'bellatrix': dict(row=27, field=55, tall=30, x=.62, y=0.42),
+    'polaris': dict(row=47, field=84, tall=44, x=.62, y=0.5),
+    'algol': dict(row=61, field=55, tall=30, x=.62, y=0.55),
+    'mizar': dict(row=69, field=60, tall=32, x=.62, y=0.42),
+    'albireo': dict(row=186, field=55, tall=26, x=.62, y=0.62),
 }
 WIDE, TALL = (2560, 1240), (1170, 1330)
 
@@ -49,7 +69,7 @@ def tint(v):
 RGB = tint(bv)
 
 
-def sky(name, size, field, x, y, row, zoom, left):
+def sky(name, size, field, x, y, row, zoom, left, side0=1):
     W, H = size
     # a stereographic view centred on the star: north up, east left
     p = eq[row]; e = np.array([-p[1], p[0], 0]); e /= np.linalg.norm(e); n = np.cross(p, e)
@@ -92,8 +112,11 @@ def sky(name, size, field, x, y, row, zoom, left):
     img = 1 - np.exp(-img * 1.15)
     img = np.clip(img, 0, 1) ** (1 / 1.35)
     rng = np.random.default_rng(1)
-    img += rng.normal(0, .0035, (H, W, 1))  # a trace of grain hides the steps in so dim a glow
-    Image.fromarray((np.clip(img, 0, 1) * 255 + .5).astype(np.uint8)).save(OUT / f'{name}.webp', quality=80, method=6)
+    # grain hides the steps in so soft a glow: most where the star's own glow is, as in a long exposure
+    yy, xx = np.ogrid[0:H, 0:W]
+    near = np.exp(-((xx - X0) ** 2 + (yy - Y0) ** 2) / (2 * (330 * zoom) ** 2)).astype(np.float32)[..., None]
+    img += rng.normal(0, 1, (H, W, 1)) * (.004 + .009 * near)
+    Image.fromarray((np.clip(img, 0, 1) * 255 + .5).astype(np.uint8)).save(OUT / f'{name}.webp', quality=88, method=6)
 
     fig = next(f for f in FIGURES if f['id'] == meta['stars'][row][F['con']])
     inside = lambda i: -60 < px[i] < W + 60 and -60 < py[i] < H + 60 and front[i]
@@ -102,20 +125,32 @@ def sky(name, size, field, x, y, row, zoom, left):
         for i, j in f['lines']:
             if not (inside(i) or inside(j)) or not (front[i] and front[j]): continue
             L = math.hypot(px[j] - px[i], py[j] - py[i])
-            gap = lambda k: (90 if k == row else 14 + 9 * min(2.5, 10 ** (-.2 * (mag[k] - 3)))) * zoom
+            gap = lambda k: (30 if k == row else 9 + 7 * min(2.5, 10 ** (-.2 * (mag[k] - 3)))) * zoom
             if L < gap(i) + gap(j) + 6: continue
             t0, t1 = gap(i) / L, 1 - gap(j) / L
             q = lambda t: (round(float(px[i] + (px[j] - px[i]) * t)), round(float(py[i] + (py[j] - py[i]) * t)))
             lines.append((f['id'] == fig['id'], *q(t0), *q(t1)))
-    names = []
-    for m in meta['stars']:
-        i = m[0]
-        if i != row and m[F['proper']] and mag[i] < (3.8 if m[F['con']] == fig['id'] else 2.6) and front[i] and 40 < px[i] < W - 40 and 40 < py[i] < H - 40:
-            side = -1 if m[F['proper']] in left else 1
-            names.append([m[F['proper']], round(float(px[i])) + side * round(20 + 7 * min(4, 10 ** (-.2 * (mag[i] - 3)))), round(float(py[i])), side])
+    # names, brightest first. One that would run into the star, another star's name or a bright star goes to the other side, or is left out
+    # letters are bigger on the tall picture, since a phone shows it small; its foot, and the lower left of the wide one, lie under the page's title
+    letter, tallness = (24, 30) if H > W else (18, 21)
+    own = letter * len(meta['stars'][row][F['proper']])
+    names, taken = [], [(X0 - 60 * zoom, X0 + 60 * zoom, Y0 - 45, Y0 + 45), tuple(sorted((X0 + side0 * 60, X0 + side0 * (84 + own)))) + (Y0 - tallness, Y0 + tallness)]
+    title = lambda a, b: b > .7 * H if H > W else a < .47 * W and b > .62 * H
+    known = sorted((m for m in meta['stars'] if m[0] != row and m[F['proper']] and not m[F['proper']].endswith(' B')
+                    and mag[m[0]] < (3.1 if m[F['con']] == fig['id'] else 2.3) and front[m[0]]), key=lambda m: mag[m[0]])
+    for m in known:
+        i, word = m[0], m[F['proper']]
+        off, wide = round(20 + 7 * min(4, 10 ** (-.2 * (mag[i] - 3)))), letter * len(word)
+        for side in ((-1, 1) if word in left else (1, -1)):
+            a = px[i] + side * off; a, b = (a, a + wide) if side > 0 else (a - wide, a)
+            if a < 24 or b > W - 24 or not 40 < py[i] < H - 40 or title(a, py[i]): continue
+            if any(a < d and b > c and py[i] - tallness < f and py[i] + tallness > e for c, d, e, f in taken): continue
+            taken += [(a, b, py[i] - tallness, py[i] + tallness), (px[i] - 14, px[i] + 14, py[i] - 14, py[i] + 14)]
+            names.append([word, round(float(px[i])) + side * off, round(float(py[i])), side])
+            break
     print(name, W, H, 'stars', shown, 'KB', (OUT / f'{name}.webp').stat().st_size // 1024, names)
     path = lambda own: ''.join(f'M{a} {b}L{c} {d}' for o, a, b, c, d in lines if o == own)
-    return dict(w=W, h=H, x=round(X0), y=round(Y0), stars=int(shown), own=path(True), others=path(False), names=names)
+    return dict(w=W, h=H, x=round(X0), y=round(Y0), side=side0, stars=int(shown), own=path(True), others=path(False), names=names)
 
 
 if __name__ == '__main__':
@@ -123,5 +158,5 @@ if __name__ == '__main__':
     data = json.loads(file.read_text()) if file.exists() else {}
     for id in sys.argv[1:] or SKIES:
         k = SKIES[id]
-        data[id] = dict(wide=sky(id, WIDE, k['field'], k['x'], k['y'], k['row'], 1, k.get('left', [])), tall=sky(f'{id}-tall', TALL, k['tall'], k.get('tx', .56), k.get('ty', .34), k['row'], 1.15, k.get('left', [])))
+        data[id] = dict(wide=sky(id, WIDE, k['field'], k['x'], k['y'], k['row'], 1, k.get('left', []), k.get('side', 1)), tall=sky(f'{id}-tall', TALL, k['tall'], k.get('tx', .56), k.get('ty', .34), k['row'], 1.15, k.get('left', []), k.get('side', 1)))
     file.write_text(json.dumps(data, separators=(',', ':')) + '\n')

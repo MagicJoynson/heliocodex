@@ -67,9 +67,10 @@ export const STAR_STORIES: Record<string, StarStory> = {
   betelgeuse: {
     paras: [
       'The name comes from the Arabic for the hand of al-Jawza, the Arabic figure that corresponds to Orion. A mistake in copying the name into European books has left it with the odd spelling.',
-      'Betelgeuse is a red supergiant, so large that its disc can be seen in the biggest telescopes. In late 2019 it began to fade, and by February 2020 it had dropped to about 36 per cent of its usual brightness, easy to notice by eye. ESO’s Very Large Telescope took pictures of it before and during the fading, and showed that its surface had changed and that dust surrounded it, though the cause of the fading was not yet settled. The star is not expected to explode now.',
+      'Betelgeuse is a red supergiant, so large that its disc can be seen in the biggest telescopes. In late 2019 it began to fade, and by February 2020 it had dropped to about 36 per cent of its usual brightness, easy to notice by eye. By April it was back to normal.',
+      'ESO’s Very Large Telescope took pictures of it before and during the fading. In June 2021 Miguel Montargès and others published what they concluded from them: the star had thrown off a large bubble of gas, then a patch of its surface cooled, and the gas turned to a cloud of dust that hid part of the star from us. They found no sign in it that the star is about to explode.',
     ],
-    sources: [['ESO: Betelgeuse’s great dimming (eso2003)', 'https://www.eso.org/public/news/eso2003/'], IAU],
+    sources: [['ESO: the mystery of Betelgeuse’s dip in brightness (eso2109)', 'https://www.eso.org/public/news/eso2109/'], IAU],
   },
   altair: {
     paras: [
