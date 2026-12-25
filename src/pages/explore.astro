@@ -1233,7 +1233,7 @@ import { groups } from '../lib/nav';
           const ms = world.timeMs, r = world.rate, live = r === 1 && Math.abs(ms - Date.now()) < 5000;
           const d = new Date(ms);
           clockDate.textContent = `${d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}, ${d.toISOString().slice(11, 16)} UTC`;
-          clockMode.textContent = live ? 'Live, real rate' : r === 0 ? 'Paused' : `${r < 0 ? 'Backwards, ' : ''}${Math.abs(r).toLocaleString('en-GB')}× real rate`;
+          clockMode.textContent = live ? (world.planetSystem === 'sys:psr-b1257-12' ? (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'Live, spin held' : 'Live, spin slowed') : 'Live, real rate') : r === 0 ? 'Paused' : `${r < 0 ? 'Backwards, ' : ''}${Math.abs(r).toLocaleString('en-GB')}× real rate`;
           document.getElementById('clock')!.classList.toggle('live', live);
         };
         tick(); window.setInterval(tick, 500);

@@ -3,7 +3,7 @@
 // how far they lean from the spin are a drawing. The spin is shown far slower than it is, and nothing flashes: a beam
 // that sweeps your way brightens the glow over about a second, at most twice a turn.
 import * as THREE from 'three/webgpu';
-import { uv, uniform, float, vec4, vec3, mix, smoothstep, exp, sin, cos, atan, normalView, positionViewDirection, positionLocal } from 'three/tsl';
+import { uv, uniform, float, vec4, vec3, mix, smoothstep, exp, sin, cos, atan, normalView, positionViewDirection, positionLocal, screenUV, min } from 'three/tsl';
 import { norm, cross, type V3 } from './vec';
 
 /** seconds for one turn as shown */
@@ -17,7 +17,7 @@ export function pulsarNote(periodMs: number, still: boolean): string {
   const turns = 1000 / periodMs;
   const slower = Number((turns * SHOWN_TURN_S).toPrecision(2)).toLocaleString('en-GB');
   const spin = still ? `It turns ${Math.round(turns)} times a second; here it is held still` : `It turns ${Math.round(turns)} times a second, shown here ${slower} times slower`;
-  return `An artist’s impression. ${spin}. The beams are radio waves, which eyes cannot see`;
+  return `The first planets confirmed beyond the Sun circle this dead star. An artist’s impression. ${spin}. The beams are radio waves, which eyes cannot see`;
 }
 
 export function createPulsar(o: { radiusM: number; axis: V3; still?: boolean }) {
@@ -69,12 +69,14 @@ export function createPulsar(o: { radiusM: number; axis: V3; still?: boolean }) 
 
   // the two beams, out along the magnetic axis: soft cones, bright at the root and fading to nothing
   const LONG = 110 * R, WIDE = 13 * R;
+  // fainter towards the top and bottom of the screen, where the words and buttons are
+  const clear = mix(float(0.12), float(1), smoothstep(0.02, 0.32, min(screenUV.y, float(1).sub(screenUV.y))));
   for (const way of [1, -1]) {
     for (const [width, strength, colour] of [[1, 0.34, [0.34, 0.5, 1]], [0.34, 0.55, [0.7, 0.82, 1]]] as const) {
       const mat = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending });
       const along = (uv() as any).y; // 0 at the far end, 1 at the root
       const face = (normalView as any).dot(positionViewDirection).abs();
-      mat.colorNode = vec4(vec3(...colour), along.pow(2.2).mul(face.pow(2)).mul(smoothstep(1, 0.985, along)).mul(strength));
+      mat.colorNode = vec4(vec3(...colour), along.pow(2.2).mul(face.pow(2)).mul(smoothstep(1, 0.985, along)).mul(strength).mul(clear));
       const cone = new THREE.CylinderGeometry(0.3 * R * width, WIDE * width, LONG, 64, 48, true);
       // (its narrow end, which is uv.y = 1, is turned down to the pole)
       cone.rotateX(Math.PI);
