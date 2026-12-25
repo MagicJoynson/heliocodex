@@ -34,7 +34,13 @@ try {
   let css = 0;
   for (const p of walk(root)) {
     const text = /\.(html|js|css)$/.test(p);
-    const size = text ? brotliCompressSync(readFileSync(p)).length : statSync(p).size, rel = p.slice(root.length + 1).replaceAll('\\', '/');
+    const rel = p.slice(root.length + 1).replaceAll('\\', '/');
+    // Compressing four thousand pages took nearly three minutes. A page or script already under its limit before
+    // compression cannot be over it afterwards (with a kilobyte to spare for Brotli's own framing), so only the
+    // bigger ones are compressed. CSS is always compressed: it is the sum that is limited.
+    const raw = statSync(p).size;
+    const limit = p.endsWith('.html') ? (HTML_EXCEPTIONS[rel] ?? BUDGET.html) : p.endsWith('.js') ? BUDGET.script : 0;
+    const size = text && raw > limit - KB ? brotliCompressSync(readFileSync(p)).length : raw;
     if (p.endsWith('.html') && size > (HTML_EXCEPTIONS[rel] ?? BUDGET.html)) warn('HTML page', size, HTML_EXCEPTIONS[rel] ?? BUDGET.html, rel);
     else if (p.endsWith('.js') && size > BUDGET.script) warn('Script', size, BUDGET.script, rel);
     else if (p.endsWith('.css')) css += size;
