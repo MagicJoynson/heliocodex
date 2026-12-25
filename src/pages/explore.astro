@@ -488,7 +488,7 @@ import { groups } from '../lib/nav';
       /** keeps a distance's figure on one line with the word after it, in a narrow readout */
       const tie = (t: string) => t.replace(/^(about )?([\d.,]+) /, (_, a, n) => `${a ? 'about\u00a0' : ''}${n}\u00a0`).replace(/ (km|au)$/, '\u00a0$1');
       const fmt = (m: number) => {
-        if (m >= 0.995e9 * LY) return `about ${(m / LY / 1e9).toLocaleString('en-GB', { maximumFractionDigits: 1 })} billion light years`;
+        if (m >= 0.995e9 * LY) return `about ${(m / LY / 1e9).toLocaleString('en-GB', { maximumFractionDigits: m < 1e11 * LY ? 1 : 0 })} billion light years`;
         if (m > 1e6 * LY) return `about ${(m / LY / 1e6).toLocaleString('en-GB', { maximumFractionDigits: 1 })} million light years`;
         // past the nearest stars no distance is known to the last light year, so none is given to it
         if (m > 100 * LY) return `about ${(m / LY).toLocaleString('en-GB', { maximumSignificantDigits: 3 })} light years`;
@@ -1308,6 +1308,8 @@ import { groups } from '../lib/nav';
       };
       for (const i of motionIn) i.addEventListener('change', () => chooseMotion(i.value === 'reduced'));
       motionBtn.addEventListener('click', () => chooseMotion(!reducedNow()));
+      // the device's own setting can change while the page is open
+      matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => { world?.setReduced(reducedNow()); if (reducedNow()) world?.drift(0); showMotion(); });
       showMotion();
       // look sensitivity and speed lines: kept with the other view choices
       { const ls = $('look-sens') as HTMLInputElement, lv = $('look-sens-v') as HTMLOutputElement;
@@ -1787,7 +1789,8 @@ import { groups } from '../lib/nav';
       html.still .poster { display: block; position: fixed; inset: 0; z-index: 1; pointer-events: none; background: #000 url(/img/explore/opening-wide.webp) center / auto 100% no-repeat; transition: opacity .6s ease .3s, visibility 0s .9s; }
       html.still.drawn .poster { opacity: 0; visibility: hidden; }
       html.still.quick .loadmark { display: none; }
-      @media (min-width: 1700px) { html.still .poster { background-image: url(/img/explore/opening-large.webp); } }
+      @media (min-width: 1700px), (min-aspect-ratio: 189/100) { html.still .poster { background-image: url(/img/explore/opening-large.webp); } }
+      @media (max-width: 1699px) and (min-aspect-ratio: 189/100) { html.still .poster { background-size: auto 120%; } }
       @media (max-aspect-ratio: 1/1) { html.still .poster { background-image: url(/img/explore/opening-tall.webp); background-size: 100% auto; } }
       body.opening .op { display: flex; position: fixed; z-index: 3; left: 0; right: 0; bottom: max(18px, env(safe-area-inset-bottom)); flex-direction: column; align-items: center; gap: 12px; padding: 0 10px; pointer-events: none; }
       body.opening :is(#controls, #hud, #clock, #minimap, #gen, #crumbs, #scale, #place, #step-back, #margin-tab, #hint) { visibility: hidden; }

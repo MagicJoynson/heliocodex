@@ -1103,7 +1103,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     // camera's; choosing it now, after a setTime, would compare the camera with the new positions
     const nearId = nearNow;
     system.advance(wall);
-    if (opened && clockWas === 'live' && performance.now() - openedAt > OPENING_FAST_FOR) system.setRate(1);
+    if (opened && clockWas === 'live' && (reduced || performance.now() - openedAt > OPENING_FAST_FOR)) system.setRate(1);
     if (glide) {
       const k = Math.min(1, (performance.now() - glide.t0) / 1800);
       system.setTime(k < 1 ? new Date(Date.now() + glide.lag * (1 - k * k * (3 - 2 * k))).toISOString() : null);
@@ -1805,7 +1805,16 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     },
     /** stand in one of the views worth seeing: the screen dips to black and comes up on it */
     pullBack(on: boolean) {
-      if (!on) { if (pb) { pb = null; flight.setFree(); forceCtx = true; } return; }
+      if (!on) {
+        if (!pb) return;
+        // the pull back held the camera on a point just in front of it: distances and the scroll wheel need a real thing again
+        const near = pb.metres < 1e10 ? 'earth' : 'sun';
+        pb = null;
+        focusKey = focusId = near; focusName = near === 'earth' ? 'Earth' : 'the Sun';
+        flight.takeFocus(focusOf(near)); flight.setFree(); forceCtx = true;
+        o.onFocus?.(focusKey, focusName);
+        return;
+      }
       pendingView = null; leaveView(); if (flight.mode === 'cruise') flight.stop();
       cruising = false; afterLeg = null; asked++;
       earth?.load(); deep.load(); lazyMaps.get('earth')?.(); lazyMaps.delete('earth');

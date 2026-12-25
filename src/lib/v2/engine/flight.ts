@@ -454,7 +454,8 @@ export function createFlight(canvas: HTMLElement) {
    */
   function step(dt: number, wall: number, near: { centre: V3; radius: number; ground: (dir: V3) => number; /** a gas giant: how low you may fly, metres */ floor?: number; /** metres along a direction to the surface of the first body in the way (Infinity if none) */ ahead?: (dir: V3) => number }) {
     nearNow = near;
-    if (mode !== 'orbit') idle = 0; // on a trip, held or flying yourself, the wait has not begun
+    // on a trip, held or flying yourself, or with Go to or the Codex open over the view, the wait has not begun
+    if (mode !== 'orbit' || ['sheet-open', 'margin-open'].some((c) => document.body.classList?.contains(c))) idle = 0;
     // ---- keys in orbit and cruise: turn and zoom at a steady, gentle rate
     const k = (c: string) => keys.has(c);
     const fast = k('ShiftLeft') || k('ShiftRight') ? 2.5 : 1;
@@ -838,6 +839,11 @@ export function createFlight(canvas: HTMLElement) {
     release() { drift = 0; if (mode === 'idle') mode = 'orbit'; },
     /** the held view turns slowly about its focus (radians a second); 0 holds it still. Off with reduced motion. */
     setDrift(v: number) { drift = v; },
+    /** what the view is about from now on, seen from where the camera already is: nothing moves or turns */
+    takeFocus(f: Focus) {
+      const r = sub(pos, f.centre());
+      focus = f; loCap = Infinity; calm = null; dir = clampEl(norm(r)); dist = distGoal = len(r);
+    },
     /** look at a focus from a side and distance at once, without moving there */
     orbitAt(f: Focus, d: number, side: V3, hold = false, up: V3 = UP) {
       focus = f; loCap = Infinity; calm = null; dir = clampEl(norm(side)); dist = distGoal = d; cr = null; mode = hold ? 'idle' : 'orbit';

@@ -193,6 +193,24 @@ for (const from of names) {
     want('asking for less motion stops it there and then', v.turned(30) < 1e-3);
   }
   want('not low over the ground, where it would slide past underfoot', circling(1.2).turned(60) < 1e-3);
+  for (const panel of ['sheet-open', 'margin-open']) {
+    const v = circling();
+    document.body.classList = { contains: (c) => c === panel };
+    want(`no turning while a panel is open (${panel})`, v.turned(60) < 1e-3);
+    delete document.body.classList;
+  }
+  {
+    // closing How big is it all: the view takes hold of a real thing again without the camera moving
+    const v = circling();
+    const point = world(add(v.flight.pos, [1e6, 0, 0]), 0);
+    v.flight.orbitAt(point, 1e6, [-1, 0, 0]);
+    v.flight.setDrift(0);
+    const was = [...v.flight.pos];
+    v.flight.takeFocus(PLACES.earth);
+    v.run(1 / 60);
+    want('taking a new focus does not move the camera', len(sub(v.flight.pos, was)) < 1);
+    want('and distances are to that thing again', Math.abs(v.flight.dist - len(sub(was, PLACES.earth.centre()))) < 1);
+  }
   if (fails.length) { console.error(`Drift check failed:\n  ${fails.join('\n  ')}`); process.exit(1); }
   console.log('Drift OK: turns only when left alone, and stops at any touch.');
 }
