@@ -131,6 +131,9 @@ const opens = OPEN_PHOTOS[b.id]; // the photograph this page opens on, across th
 const lead = page && !opens ? (page.globe ?? page.picture ?? null) : null;
 const closeup = page?.globe ? (page.picture ?? null) : null;
 const pathTop = !opens && !lead; // nobody has a photograph we can show: the page opens on the world's own path
+// on a phone the two drawings leave the top and stand after the chapters they go with, so the words are never one long run
+const chapterAt = (...names: RegExp[]) => { for (const n of names) { const i = page?.chapters.findIndex((c) => n.test(c.title)) ?? -1; if (i >= 0) return i; } return 0; };
+const sizeAfter = chapterAt(/made of/), pathAfter = chapterAt(/^Its path/, /found/);
 const oldGlobe = opens?.oldPhotoIn ? (page?.globe ?? page?.picture) : null; // the picture this page used to open on, when it is a different one
 // a body that is not a moon is drawn beside our Moon when it is big enough to compare, and beside a named length when it is not
 const sized = !isMoon && rMe > 0;
@@ -144,7 +147,7 @@ const bx = c2 + r2 + 70; // where the length or the Moon sits
 const moonR2 = MOON_KM * sk2;
 ---
 <Reading jsonld={recordLd({ path: `/worlds/${b.id}`, name: b.name, description: metaDesc, kind: metaKind, image: shareFor(`/worlds/${b.id}`, Astro.site).own ? shareFor(`/worlds/${b.id}`, Astro.site).src : undefined, trail: crumbs })} title={(b.kind === 'comet' && /comet/i.test(b.name) ? `${b.name}: orbit and facts` : `${b.name}: ${lowerKind}`).replace(/the Earth/g, 'Earth')} path={`/worlds/${b.id}`} description={metaDesc}>
-  <article class="rec world-record">
+  <article class="rec world-record" style={`--size-at:${sizeAfter * 10 + 15};--path-at:${pathAfter * 10 + 16}`}>
     {opens
       ? <OpenPhoto id={b.id} photo={opens} crumbs={crumbs} name={b.name} kind={kindLine} lead={page?.lead} bar={bar} />
       : pathTop ? <OpenPath b={b} crumbs={crumbs} kind={kindLine} lead={page?.lead ?? note?.why} bar={bar} note={NO_PHOTO[b.id]} />
@@ -232,7 +235,7 @@ const moonR2 = MOON_KM * sk2;
       </div>
     </section>
     {page ? page.chapters.map((c, i) => (
-      <section class:list={['row', { 'with-side': i === 0 && page.near }]}>
+      <section class:list={['row', { 'with-side': i === 0 && page.near }]} style={`order:${i * 10 + 10}`}>
         <div class="hang"><h2>{c.title}</h2></div>
         {i === 0 && page.near && (
           <figure class="side-pic" style={`--w:${page.near.width}px`}>
@@ -265,7 +268,7 @@ const moonR2 = MOON_KM * sk2;
       </section>
     )}
     {(crafts.length > 0 || siblings.length > 0) && (
-      <section class="row small">
+      <section class="row small last">
         <div class="hang"><h2>Keep exploring</h2></div>
         <div class="prose">
           {crafts.length > 0 && <p class="rec-go">{crafts.map((c) => <a href={`/spacecraft/${c.id}`}>Mission: {c.name}</a>)}</p>}
@@ -273,7 +276,7 @@ const moonR2 = MOON_KM * sk2;
         </div>
       </section>
     )}
-    <section class="row small">
+    <section class="row small last">
       <div class="hang"><h2>Where this comes from</h2></div>
       <div class="prose"><p>{/* the mark sits inside the link: on a phone the link is a box of its own, and a mark after it would drop to the next line alone */}{[...(page?.sources ?? []), ...b.sources].map((s, i, all) => <>{i > 0 && ' '}<a href={s.url} rel="noopener"><span>{s.label}{i < all.length - 1 ? ';' : '.'}</span></a></>)}</p></div>
     </section>
@@ -344,7 +347,21 @@ const moonR2 = MOON_KM * sk2;
   .draw-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 48px); align-items: start; }
   .draw-pair figure { margin: 0; }
   .wo-later .prose p { color: var(--ink-faint); }
-  @media (max-width: 760px) { .draw-pair { grid-template-columns: minmax(0, 1fr); } }
+  /* a phone: the boxes round the drawings are opened up, and each drawing takes its place among the chapters */
+  @media (max-width: 760px) {
+    .world-record:has(.row[style]) { display: flex; flex-direction: column; }
+    .world-record:has(.row[style]) :is(.wo-draw, .wo-draw-in, .draw-pair) { display: contents; }
+    .world-record:has(.row[style]) .wo-draw > .hang { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .world-record .wo-size { order: var(--size-at); }
+    .world-record .wo-orbit { order: var(--path-at); }
+    .world-record .wo-size, .world-record .wo-orbit { margin: .4rem 0 2.2rem; }
+    .world-record .last { order: 200; }
+    .draw-pair { grid-template-columns: minmax(0, 1fr); }
+    /* a second photograph waits for the first paragraph, so two never stand one on the other */
+    .world-record .prose:has(> .op-globe) { display: flex; flex-direction: column; }
+    .world-record .prose > .op-globe { order: 1; margin-bottom: 1.4rem; }
+    .world-record .prose > .op-globe ~ p:not(.op-globe + p) { order: 2; }
+  }
   .wo-data { font: 300 .9375rem/1.5 var(--r-serif); color: var(--ink-faint); margin: .75rem 0 0; }
   .wo-orbit { margin: 0; }
   :global(.wo-rate) { display: flex; align-items: center; gap: 1rem; margin: .6rem 0 0; font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); }
