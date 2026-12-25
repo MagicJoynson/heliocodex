@@ -97,16 +97,6 @@ export function createOnceRound(o: { sharp: boolean; still: boolean }): Ride {
     }
   }
 
-  // a thin red edge round the night side, so that it is a world and not a hole in the sky
-  const rim = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
-  const side = (normalView as any).dot(positionViewDirection).abs();
-  rim.colorNode = vec3(0.5, 0.09, 0.02);
-  rim.opacityNode = pow(smoothstep(0, 0.4, side), float(2)).mul(smoothstep(0.62, 0.4, side)).mul(0.2);
-  const edge = new THREE.Mesh(new THREE.SphereGeometry(1.06, 128, 96), rim);
-  edge.matrixAutoUpdate = false;
-  edge.frustumCulled = false;
-  world.add(edge);
-
   /** a wide view draws a ball away from the middle as an oval: squeeze it by the same amount the other way */
   const round = (mesh: THREE.Mesh, at: THREE.Vector3, turn: THREE.Matrix4) => {
     const u = at.clone().normalize(), e = new THREE.Vector3(0, 0, 1).addScaledVector(u, -u.z).normalize(), k = Math.max(0, -u.z) - 1;
@@ -140,7 +130,6 @@ export function createOnceRound(o: { sharp: boolean; still: boolean }): Ride {
     look.towardsStar(light.x, light.y, light.z);
     round(planet, world.position, turn.clone().multiply(stretch));
     round(disc, star.position, turn);
-    round(edge, world.position, turn.clone().multiply(stretch));
   };
 
   const state = (small: boolean): RideState => {
