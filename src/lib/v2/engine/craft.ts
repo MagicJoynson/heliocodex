@@ -1,0 +1,176 @@
+// Spacecraft you can fly to. Where each one is comes from JPL's Horizons service (src/data/craft-positions.json, one
+// place a year); what it looks like is our own drawing. Positions are heliocentric metres, like everything else.
+import * as THREE from 'three/webgpu';
+import { uv, uniform, vec4, vec3, float, exp, abs, smoothstep, sub as tsub } from 'three/tsl';
+import { createKit, type Kit } from './craft-kit';
+import { drawVoyager } from './craft-voyager';
+import { drawWebb } from './craft-webb';
+import table from '../../../data/craft-positions.json';
+import { AU, add, len, norm, scale, sub, cross, dot as dot3, type V3 } from './vec';
+
+interface Spec {
+  name: string;
+  about: string;
+  draw: (k: Kit) => THREE.Group;
+  /** how far from its middle its parts reach that matter on arrival, metres */
+  radius: number;
+  /** how far off one arrives, on a wide screen and on a tall one */
+  stand: [number, number];
+  /** its own axes, from the level frame whose z is towards the Sun */
+  axes?: (x: V3, y: V3, z: V3) => [V3, V3, V3];
+  /** where the soft light comes from, in its own axes */
+  soft: V3;
+  /** arrive from the side away from the Sun with the Sun in view; otherwise from this direction, in its own axes */
+  from?: V3;
+  /** its table gives places from the Earth, not from the Sun */
+  nearEarth?: boolean;
+  /** the day it left the Earth: before that there is nothing to draw */
+  launched: string;
+}
+const voyager = { draw: drawVoyager, radius: 3, stand: [13, 11] as [number, number], soft: [-0.55, 0.65, -0.55] as V3 };
+const CRAFT: Record<string, Spec> = {
+  'craft:voyager-1': { name: 'Voyager 1', about: 'The farthest thing people have made. Our own drawing from published sizes, where JPL says it is', launched: '1977-09-05', ...voyager },
+  'craft:voyager-2': { name: 'Voyager 2', about: 'The only craft to have visited Uranus and Neptune. Our own drawing from published sizes, where JPL says it is', launched: '1977-08-20', ...voyager },
+  // (Webb keeps its shield between itself and the Sun; which way round it is turned about that line changes as it works)
+  'craft:webb': { name: 'Webb', about: 'A telescope that stays in the shade of its own sunshield, to keep cold. Our own drawing from published sizes, where JPL says it is', draw: drawWebb, radius: 7, stand: [28, 35], axes: (x, y, z) => [y, scale(x, -1), z], soft: [0.3, 0.8, -0.3], from: [0.2, 0.66, -0.72], nearEarth: true, launched: '2021-12-25' },
+};
+export const isCraftId = (id: string) => id.startsWith('craft:');
+const flying = (id: string, jd: number) => jd >= Date.parse(CRAFT[id].launched) / 864e5 + 2440587.5;
+const rows = table.craft as unknown as Record<string, number[][]>;
+/** its row in the table at that date, in metres in the engine's axes; a straight line between rows will do */
+function rowAt(id: string, jd: number): V3 {
+  const t = rows[id.slice(6)];
+  let i = 1;
+  while (i < t.length - 1 && t[i][0] < jd) i++;
+  const [a, b] = [t[i - 1], t[i]], f = (jd - a[0]) / (b[0] - a[0]);
+  const at = [1, 2, 3].map((n) => (a[n] + (b[n] - a[n]) * f) * AU);
+  return [at[0], at[2], -at[1]]; // ecliptic to the engine's axes
+}
+
+export function createCraft(o: { scene: THREE.Object3D; earth: () => V3 }) {
+  /** where it is from the Sun */
+  function placeAt(id: string, jd: number): V3 {
+    if (!CRAFT[id].nearEarth) return rowAt(id, jd);
+    const t = rows[id.slice(6)], earth = o.earth();
+    // (outside the table it is put where the point it circles is: 1.5 million km beyond the Earth)
+    return add(earth, jd < t[0][0] || jd > t[t.length - 1][0] ? scale(norm(earth), 1.5e9) : rowAt(id, jd));
+  }
+  const made = new Map<string, { holder: THREE.Group; model: THREE.Group; dot: THREE.Sprite; size: { value: number }; kit: ReturnType<typeof createKit>; sun: THREE.Group; star: THREE.Sprite; name: THREE.Sprite }>();
+  /** a sharp point with a soft halo and four fine rays */
+  function glow() {
+    const m = new THREE.SpriteNodeMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+    const at = tsub(uv(), 0.5).mul(2), r = at.length();
+    const ray = exp(abs(at.x).mul(-70)).add(exp(abs(at.y).mul(-70))).mul(exp(r.mul(-3.5)));
+    const light = exp(r.mul(r).mul(-260)).mul(2).add(exp(r.mul(-7)).mul(0.55)).add(ray.mul(0.7)).mul(float(1).sub(smoothstep(0.75, 1, r)));
+    m.colorNode = (vec4 as any)(vec3(1, 0.95, 0.86), light);
+    const s = new THREE.Sprite(m);
+    s.frustumCulled = false;
+    return s;
+  }
+  function label(text: string) {
+    const c = document.createElement('canvas');
+    c.width = 256; c.height = 64;
+    const x = c.getContext('2d')!;
+    x.font = '34px Spectral, Georgia, serif';
+    x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillStyle = '#ebe6db';
+    x.fillText(text, 128, 32);
+    const map = new THREE.CanvasTexture(c);
+    map.colorSpace = THREE.SRGBColorSpace;
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map, transparent: true, depthWrite: false }));
+    s.frustumCulled = false;
+    return s;
+  }
+  function draw(id: string) {
+    let g = made.get(id);
+    if (g) return g;
+    const kit = createKit(), holder = new THREE.Group(), model = CRAFT[id].draw(kit);
+    // a point of light while it is too small to see, so that it can be found on the way
+    const mat = new THREE.SpriteNodeMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+    const size = uniform(1) as any;
+    const r = tsub(uv(), 0.5).mul(2).length();
+    mat.colorNode = (vec4 as any)(vec3(1, 0.93, 0.8), exp(r.mul(-6)).mul(float(1).sub(smoothstep(0.7, 1, r))).mul(size));
+    const dot = new THREE.Sprite(mat);
+    dot.frustumCulled = false;
+    // the Sun, seen from out here: one star, far brighter than the rest, with its name
+    const sun = new THREE.Group(), star = glow(), name = label('The Sun');
+    sun.add(star, name);
+    holder.add(model, dot, sun);
+    o.scene.add(holder);
+    g = { holder, model, dot, size, kit, sun, star, name };
+    made.set(id, g);
+    return g;
+  }
+  /** the craft's own axes: z towards the Sun, x and y across */
+  function axes(id: string, jd: number): [V3, V3, V3] {
+    const z = norm(scale(placeAt(id, jd), -1)), x = norm(cross([0, 1, 0], z)), y = cross(z, x);
+    return CRAFT[id].axes?.(x, y, z) ?? [x, y, z];
+  }
+  /** towards the Sun, and up and right as someone looking that way has them */
+  function sunward(id: string, jd: number): [V3, V3, V3] {
+    const z = axes(id, jd)[2], north: V3 = [0, 1, 0];
+    const up = norm(sub(north, scale(z, dot3(north, z))));
+    return [z, up, cross(z, up)];
+  }
+  return {
+    ids: () => Object.keys(CRAFT),
+    has: (id: string) => id in CRAFT,
+    name: (id: string): string | undefined => CRAFT[id]?.name,
+    /** what it is, and how long sunlight takes to reach it on the date shown */
+    note(id: string, jd: number): string | undefined {
+      if (!(id in CRAFT)) return undefined;
+      if (!flying(id, jd)) return `${CRAFT[id].name} had not been launched on this date. It left the Earth on ${new Date(CRAFT[id].launched).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}`;
+      if (CRAFT[id].nearEarth) { const d = len(sub(placeAt(id, jd), o.earth())); return `${CRAFT[id].about}. It is ${(d / 1e9).toFixed(1)} million km from the Earth, about ${Math.round(d / 299_792_458)} seconds for light`; }
+      const min = Math.round((len(placeAt(id, jd)) / AU) * 8.3167);
+      return `${CRAFT[id].about}. Sunlight takes ${Math.floor(min / 60)} hours ${min % 60} minutes to reach it`;
+    },
+    pos: placeAt,
+    radius: (id: string) => CRAFT[id]?.radius ?? 3,
+    stand: (id: string, tall: boolean) => CRAFT[id].stand[tall ? 1 : 0],
+    /**
+     * Where to look from on arrival: from the far side, so that the Sun is in view beyond the craft. It stands above
+     * and a little to the right on a phone, and further to the right on a wide screen.
+     */
+    arrival(id: string, jd: number, tall: boolean): V3 {
+      const from = CRAFT[id].from;
+      if (from) { const [x, y, zz] = axes(id, jd); return norm(add(add(scale(x, from[0]), scale(y, from[1])), scale(zz, from[2]))); }
+      // where the Sun should stand on the screen, in the camera's own terms (the camera keeps the ecliptic level)
+      const z = axes(id, jd)[2], [sx, sy] = tall ? [0.14, 0.5] : [0.52, 0.2];
+      let view = z;
+      for (let i = 0; i < 24; i++) {
+        const right = norm(cross(view, [0, 1, 0])), up = cross(right, view);
+        view = norm(sub(scale(z, Math.hypot(1, sx, sy)), add(scale(right, sx), scale(up, sy))));
+      }
+      return scale(view, -1);
+    },
+    update(cam: V3, pxPerRad: number, jd: number, focus: string) {
+      if (focus && isCraftId(focus) && focus in CRAFT) draw(focus);
+      for (const [id, g] of made) {
+        const at = placeAt(id, jd), rel = sub(at, cam), far = len(rel);
+        g.holder.position.set(rel[0], rel[1], rel[2]);
+        const [x, y, z] = axes(id, jd);
+        g.model.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(...x), new THREE.Vector3(...y), new THREE.Vector3(...z)));
+        g.kit.sun.value.set(...z);
+        const w3 = CRAFT[id].soft, [, up, right] = sunward(id, jd);
+        // (a craft seen against the Sun is lit softly from above and one side of the view; the others from their own side)
+        const soft = CRAFT[id].from ? add(add(scale(x, w3[0]), scale(y, w3[1])), scale(z, w3[2])) : add(add(scale(right, w3[0]), scale(up, w3[1])), scale(z, w3[2]));
+        g.kit.soft.value.set(...norm(soft));
+        // the Sun, drawn a fixed distance off in its true direction, so that it is in the right place from anywhere close
+        const close = far < 2000 && !CRAFT[id].from; // (from a million miles the Sun is the Sun the view already draws)
+        g.sun.visible = close;
+        if (close) {
+          const D = 5e4, toSun = norm(scale(at, -1)), w = scale(toSun, D);
+          g.sun.position.set(w[0] - rel[0], w[1] - rel[1], w[2] - rel[2]);
+          g.star.scale.setScalar((110 / pxPerRad) * D);
+          g.name.scale.set((96 / pxPerRad) * D, (24 / pxPerRad) * D, 1);
+          g.name.center.set(0.5, 1.9);
+        }
+        const px = (CRAFT[id].radius / far) * pxPerRad;
+        g.model.visible = px > 1 && flying(id, jd);
+        g.size.value = 1 - THREE.MathUtils.smoothstep(px, 4, 24);
+        g.dot.visible = g.size.value > 0 && far < 2e11 && flying(id, jd); // (from across the Solar System it is not to be seen)
+        g.dot.scale.setScalar((14 / pxPerRad) * far);
+      }
+    },
+  };
+}

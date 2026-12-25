@@ -268,6 +268,8 @@ export interface DeepView {
   discs?: { dir: V3; ang: number }[];
   /** beside another star: the model of the comet cloud round home is left out, so the Sun reads as the ordinary star it is from there */
   quiet?: boolean;
+  /** leave the Kuiper belt's model out: beside a spacecraft it crowds the Sun */
+  bare?: boolean;
   /** catalogue stars the page names itself */
   skip?: number[];
   /** other names to show, such as the planets: direction from the camera (any length) and how strongly */
@@ -960,7 +962,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     const AUpc = 1 / 206_264.806;
     // the Sun becomes a star between 1,000 and 3,000 au
     sunGain.value = smooth(1000 * AUpc, 3000 * AUpc, dS);
-    kuiperGain.value = smooth(6 / 206_264.806, 25 / 206_264.806, dS) * (1 - smooth(600 / 206_264.806, 1800 / 206_264.806, dS)); // gone before it closes up into a grey ring round the Sun
+    kuiperGain.value = smooth(6 / 206_264.806, 25 / 206_264.806, dS) * (1 - smooth(600 / 206_264.806, 1800 / 206_264.806, dS)) * (view.bare ? 0 : 1); // gone before it closes up into a grey ring round the Sun
     oortGain.value = smooth(300 / 206_264.806, 3000 / 206_264.806, dS) * (1 - smooth(1.5, 6, dS)) * (view.quiet ? 0 : 1);
     // the model of our galaxy, and the Local Group, take over from the painted Milky Way between 300 pc and 3 kpc out
     const out = smooth(300, 3000, dS);

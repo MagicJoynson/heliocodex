@@ -99,6 +99,8 @@ We shrank these maps, and the Iapetus and Pluto maps above, to 2,048 pixels acro
 
 The Earth-by-day and Earth-by-night maps are [Solar System Scope](https://www.solarsystemscope.com/textures/)'s, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), like the other maps at the top of this section. Solar System Scope builds them from NASA's Blue Marble and Black Marble, as the [sources](/sources) page explains.
 
+**Spacecraft in the 3D view.** The James Webb Space Telescope is our own drawing too, from [sizes NASA publishes](https://science.nasa.gov/mission/webb/fact-sheet/), with its position, every six days, from the same Horizons service. Voyager 1 and 2 are our own drawings, made from sizes [NASA's space science data archive](https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1977-084A) publishes and from NASA's photographs of the craft. No agency's model file is used and no logo is drawn. Their positions, one a year, are from [JPL's Horizons service](https://ssd.jpl.nasa.gov/horizons/) (NASA/JPL-Caltech). NASA says data from its missions in its science data services is [free to use (CC0)](https://science.data.nasa.gov/about/license) unless a file is marked otherwise.
+
 Three small worlds in the 3D view have their true shapes. We made each much smaller.
 
 - Bennu: the OSIRIS-REx mission's [5 cm picture mosaic and its ground positions](https://astrogeology.usgs.gov/search/map/bennu_osiris_rex_ocams_global_pan_mosaic_5cm) (University of Arizona; Bennett et al. 2020, *Icarus*), published by USGS Astrogeology, which lists them as public domain and asks that the authors be cited. We raised the picture's brightness.
@@ -214,6 +216,7 @@ We look at every message promptly, normally within 5 working days. Where somethi
 
 We update this page when we add a new source, picture or tool, and change the date at the top.
 
+- **25 December 2026, later.** Replaced the scans of two pages of Galileo's book of 1610, because one library asks for permission and the other's terms were not clear, with the Smithsonian Libraries and Archives' own scans, which it gives under CC0.
 - **25 December 2026, later.** Replaced the pictures of the Moon taken from the Lunar Reconnaissance Orbiter camera website, whose terms ask for permission for commercial use, with pictures from Galileo and Apollo 16.
 - **25 December 2026.** Added the credits for the pictures now at the top of some star pages.
 - **25 December 2026.** New maps of Mimas, Tethys, Enceladus and Rhea in the 3D view, from copies labelled public domain, and a fresh copy of the Ceres map.

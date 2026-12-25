@@ -27,9 +27,9 @@ export const EPISODES: Episode[] = [
       { key: 'seen', label: 'Found', value: 'Four moons', note: 'Io, Europa, Ganymede and Callisto, which NASA says are called the Galilean satellites after him.' },
     ],
     picture: {
-      src: '/img/learn/galileo-moon-drawings-1610.jpg', width: 937, height: 1300,
-      alt: 'Five ink-wash drawings of the Moon in different phases, each with a ragged boundary between light and dark.',
-      caption: '<b data-k="diagram">Drawings, not photographs.</b> The Moon as Galileo drew it from what he saw through his telescope, printed in his book of 1610. Public domain, by way of Wikimedia Commons.',
+      src: '/img/learn/galileo-moon-etchings-1610.jpg', width: 937, height: 1300,
+      alt: 'Two round etchings of the Moon, one above the other on an old page, each half light and half dark with a ragged edge between.',
+      caption: '<b data-k="diagram">Drawings, not photographs.</b> The Moon as Galileo drew it from what he saw through his telescope, on a page of his book of 1610. Smithsonian Libraries and Archives, CC0, cropped.',
     },
     chapters: [
       { title: 'What he saw', paras: [

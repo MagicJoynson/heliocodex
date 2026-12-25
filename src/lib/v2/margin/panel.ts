@@ -24,6 +24,7 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Record<string,
 }
 
 const byId = new Map(allBodies.map((b) => [b.id, b]));
+import { CRAFT } from '../../../data/spacecraft';
 const systems = Object.values(import.meta.glob<SystemFile>('../../../data/systems/*.json', { eager: true, import: 'default' }));
 const who = (id: string) => byId.get(id);
 const nameOf = (id: string) => byId.get(id)?.name ?? PLACE_NAMES[id] ?? id;
@@ -143,9 +144,28 @@ export function mountMargin(engine: Engine): void {
     if (open && current === 'here' && !reading) { scroller.scrollTop = 0; said.textContent = `The Codex now shows ${s.name}.`; }
   }
 
+  function renderCraft(p: HTMLElement, id: string): void {
+    if (id === shownFor) return;
+    const c = CRAFT.find((x) => `craft:${x.id}` === id);
+    const webb = id === 'craft:webb';
+    if (!c && !webb) return;
+    shownFor = id;
+    const name = c?.name ?? 'The James Webb Space Telescope';
+    const link = (href: string, text: string) => el('a', { href, target: '_blank', rel: 'noopener' }, text);
+    p.replaceChildren(
+      el('p', { class: 'm-kicker' }, 'A spacecraft'),
+      el('h2', null, name),
+      el('p', { class: 'm-what' }, c?.lead ?? 'Launched on 25 December 2021, it looks at the sky in infrared light. It circles a point about 1.5 million km beyond the Earth, which is why its distance changes.'),
+      el('p', { class: 'm-drawn' }, webb ? 'This is our own drawing, made from published sizes and NASA’s pictures. The sunshield is 21.2 m by 14.2 m and the main mirror 6.5 m across.' : 'This is our own drawing, made from published sizes and NASA photographs. The dish is 3.66 m across and the long boom 13 m.'),
+      el('p', { class: 'm-src' }, 'Where it is: ', link('https://ssd.jpl.nasa.gov/horizons/', 'JPL Horizons'), '. Sizes: ', webb ? link('https://science.nasa.gov/mission/webb/fact-sheet/', 'NASA') : link('https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1977-084A', 'NASA’s space science data archive'), '.'),
+      el('div', { class: 'm-acts' }, ...(c ? [el('a', { class: 'm-act', href: `/spacecraft/${c.id}` }, `Read about ${c.name}`)] : []), flyButton('earth', 'Go home to the Earth')));
+    if (open && current === 'here' && !reading) { scroller.scrollTop = 0; said.textContent = `The Codex now shows ${name}.`; }
+  }
+
   // ---- Here
   function renderHere(): void {
     const p = pane('here');
+    if (ctx?.near.startsWith('craft:')) { renderCraft(p, ctx.near); return; }
     const at = ctx?.system, system = at ? systems.find((s) => at === `sys:${s.id}` || at.startsWith(`sys:${s.id}.`)) : undefined;
     if (at && system) { renderSystem(p, system, at); return; }
     if (!ctx || !data) { p.replaceChildren(el('p', { class: 'm-wait' }, ctx ? 'Fetching the Codex…' : 'Finding out where you are…')); return; }

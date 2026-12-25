@@ -70,8 +70,8 @@ const overtake: Scene = {
 };
 
 const jupiter = photoScene({
-  src: '/img/learn/galileo-jupiter-moons-1610.jpg',
-  caption: 'A real photograph of a page of Galileo’s book of March 1610, in Latin. In each small drawing the circle is Jupiter and the stars are its moons, as he saw them on one night. “Ori.” is east and “Occ.” is west. Public domain, by way of Wikimedia Commons.',
+  src: '/img/learn/galileo-sidereus-page-23-1610.jpg',
+  caption: 'A real photograph of a page of Galileo’s book of March 1610, in Latin. In each small drawing the circle is Jupiter and the stars are its moons, as he saw them on one night. “Ori.” is east and “Occ.” is west. Smithsonian Libraries and Archives, CC0, cropped.',
   say: ['January 1610: moons going round Jupiter', 'Not everything circles the Earth'], zoom: [1, 1.25], focus: [0.5, 0.3], tag: 'Printed page, 1610',
 });
 
