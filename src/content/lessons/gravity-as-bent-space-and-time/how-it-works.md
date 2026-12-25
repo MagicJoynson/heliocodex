@@ -1,7 +1,6 @@
 ---
 lastChecked: 2026-12-22
 sources:
-  - { label: "ESO, Highest resolution image of the 1919 solar eclipse", url: "https://www.eso.org/public/images/potw1926a/" }
   - { label: "Lawrence Berkeley National Laboratory, Precession of the perihelion of Mercury", url: "https://aether.lbl.gov/www/classes/p10/gr/PrecessionperihelionMercury.htm" }
   - { label: "NIST, Pair of aluminium atomic clocks reveal Einstein’s relativity at a personal scale (2010)", url: "https://www.nist.gov/news-events/news/2010/09/nist-pair-aluminum-atomic-clocks-reveal-einsteins-relativity-personal-scale" }
   - { label: "Richard Pogge, Ohio State University, Real-world relativity: the GPS navigation system", url: "https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps.html" }

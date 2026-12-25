@@ -52,7 +52,7 @@ facts:
     about: [solar-system, pluto]
     source: { label: "NASA, Arrokoth", url: "https://science.nasa.gov/solar-system/kuiper-belt/arrokoth-2014-mu69/" }
   - id: interstellar-visitors
-    text: "Three objects have been caught passing through the Solar System from other stars: ’Oumuamua in 2017, comet Borisov in 2019 and comet 3I/ATLAS in 2025. All were moving too fast for the Sun to hold."
+    text: "Three objects have been caught passing through the Solar System from other stars: ‘Oumuamua in 2017, comet Borisov in 2019 and comet 3I/ATLAS in 2025. All were moving too fast for the Sun to hold."
     about: [solar-system, neighbourhood]
     source: { label: "NASA, comet 3I/ATLAS", url: "https://science.nasa.gov/solar-system/comets/3i-atlas/" }
   - id: shooting-stars-are-small

@@ -18,10 +18,10 @@ const views = [{ cls: 'wide', w: 1600, h: 560, from: .26, tall: 205 }, { cls: 't
 });
 ---
 {id === 'hubble-1929' && (
-  <svg class="m-graph" viewBox="0 0 800 552" role="img" aria-label="Hubble’s 24 galaxies set out by distance and speed. The farther ones are mostly moving away faster, along a sloping line.">
+  <svg class="m-graph" viewBox="0 0 800 562" role="img" aria-label="Hubble’s 24 galaxies set out by distance and speed. The farther ones are mostly moving away faster, along a sloping line.">
     {[0, 500, 1000].map((v) => <Fragment><line x1="70" x2="780" y1={gy(v)} y2={gy(v)} class:list={['g-rule', { zero: v === 0 }]} /><text x="60" y={gy(v) + 6} text-anchor="end">{v.toLocaleString('en-GB')}</text></Fragment>)}
-    {[0, 1, 2].map((r) => <text x={gx(r)} y="508" text-anchor="middle">{r}</text>)}
-    <text x="780" y="540" text-anchor="end" class="g-ax">Distance, in millions of parsecs</text>
+    {[0, 1, 2].map((r) => <text x={gx(r)} y="514" text-anchor="middle">{r}</text>)}
+    <text x="780" y="551" text-anchor="end" class="g-ax">Distance, in millions of parsecs</text>
     <text x="70" y="24" class="g-ax">Speed away from us, in km a second</text>
     <line x1={gx(0)} y1={gy(0)} x2={gx(2.1)} y2={gy(1050)} class="g-fit" />
     {HUBBLE_1929.map(([n, r, v]) => <circle cx={gx(r)} cy={gy(v)} r="6.5" class="g-dot"><title>{n}</title></circle>)}
@@ -52,6 +52,7 @@ const views = [{ cls: 'wide', w: 1600, h: 560, from: .26, tall: 205 }, { cls: 't
 ))}
 
 <style is:global>
+  .m-graph { overflow: visible; }
   .m-graph text { font: 400 19px var(--r-serif); fill: var(--ink-soft); }
   .m-graph .g-ax { fill: var(--ink-faint); }
   .g-rule { stroke: rgba(236,231,220,.12); } .g-rule.zero { stroke: rgba(236,231,220,.4); }
@@ -62,5 +63,6 @@ const views = [{ cls: 'wide', w: 1600, h: 560, from: .26, tall: 205 }, { cls: 't
   .m-wave text { font-size: 25px; }
   .m-wave.tall { display: none !important; }
   .is-graph .m-eclipse { max-width: 46rem; }
-  @media (max-width: 760px) { .m-graph text { font-size: 29px; } .m-wave text { font-size: 29px; } .m-wave.wide { display: none !important; } .m-wave.tall { display: block !important; } .e-home, .e-seen { r: 9px; } }
+  @media (max-width: 760px) { .m-graph text, .m-wave text { font-size: 32px; } .m-wave.wide { display: none !important; } .m-wave.tall { display: block !important; } .e-home, .e-seen { r: 9px; } }
+  @media (max-width: 359px) { .m-graph text, .m-wave text { font-size: 37px; } }
 </style>
