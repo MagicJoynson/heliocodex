@@ -80,7 +80,7 @@ export function createTerrain(o: TerrainOptions) {
     // dusty and smooth, with stretches of dunes here and there
     const light = tslDot(ground, vec3(0.3, 0.6, 0.1));
     const dusty = smoothstep(float(0.09), float(0.24), light);
-    const marks = mark(14_000, 0.3).add(mark(2_600, 0.26)).add(mark(480, 0.22).add(mark(80, 0.2)).mul(mix(float(1.35), float(0.45), dusty)));
+    const marks = mark(14_000, 0.3).add(mark(2_600, 0.26)).add(mark(480, 0.22).add(mark(190, 0.2)).add(mark(80, 0.2)).mul(mix(float(1.35), float(0.45), dusty)));
     const sweep = mx_noise_float(p.div(2_400)).mul(2.2).add(mx_noise_float(p.div(7_000)).mul(5));
     const dunes = sin(tslDot(p, vec3(0.62, 0.35, -0.7)).div(95).add(sweep)).mul(0.16)
       .mul(smoothstep(0.12, 0.3, mx_noise_float(p.div(38_000).add(vec3(3.1, 8.2, 1.4))))).mul(dusty)

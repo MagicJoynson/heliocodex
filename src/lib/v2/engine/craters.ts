@@ -53,6 +53,8 @@ export interface CraterField {
 export function createCraters(radius: number, widest: number, seed = 1, smallest = 1, rimmed = false): CraterField {
   const largest = widest / D_MAX;
   const noise = createNoise3(seed + 5);
+  // the rimmed ones are seen large and close, where much wandering looks like straight sides
+  const wobble = rimmed ? 0.045 : WOBBLE;
   const fn = (dx: number, dy: number, dz: number, detail: number): number => {
     let h = 0;
     // one size of cube per pass, each 0.71 of the last, so the sizes overlap and the ground is crowded
@@ -77,7 +79,7 @@ export function createCraters(radius: number, widest: number, seed = 1, smallest
         if (hor2 >= lim * lim) continue;
         // the rim is not a true circle: its radius wanders a little with direction
         const len = Math.sqrt(vx * vx + vy * vy + vz * vz) || 1, q = 1.1 / len, off = (k2 >>> 22) * 0.37;
-        const x = (Math.sqrt(hor2 > 0 ? hor2 : 0) / rad) * (1 + WOBBLE * noise(vx * q + off, vy * q - off, vz * q + off * 0.5));
+        const x = (Math.sqrt(hor2 > 0 ? hor2 : 0) / rad) * (1 + wobble * noise(vx * q + off, vy * q - off, vz * q + off * 0.5));
         if (x >= REACH) continue;
         // most craters are old and worn: depth from a 25th to a sixth of the width, weighted to shallow
         const age = ((k2 >>> 12) & 1023) / 1024, fresh = age * age * age;

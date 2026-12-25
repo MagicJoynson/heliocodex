@@ -16,8 +16,8 @@ export const SUN_RADIUS = 695_700_000;
  * real to show any closer.
  */
 export const SUN_FLOOR = 30_000_000;
-export const SUN_NOTE = 'Simulated granules, spots and glow. They churn far faster than on the real Sun';
-export const SUN_NOTE_STILL = 'Simulated granules, spots and glow, not a picture of the Sun today';
+export const SUN_NOTE = 'Drawn: the grain, spots and glow are not today’s Sun. They churn far faster than real ones';
+export const SUN_NOTE_STILL = 'Drawn: the grain, spots and glow are not today’s Sun';
 
 /** 0 until the picture of the granules has been worked out (which starts only on the way to the Sun), then up to 1 over about half a second. Until then the sky's disc stays */
 let ready = 0;
@@ -196,8 +196,14 @@ export function createSunClose(sharp: boolean, ball: THREE.BufferGeometry) {
   col = mix(col, vec3(1.2, 0.71, 0.12), smoothstep(0.34, 0.68, h));
   col = mix(col, mix(vec3(1.22, 1.05, 0.6), vec3(1.5, 1.2, 0.6), high), smoothstep(0.66, 1.02, h)); // close in, only just past white, or the bloom hazes the sky
   // towards the edge it is dimmer and redder, as the real Sun is; less so low down, where nearly all you see is at a slant
-  const slant = float(1).sub(mu).mul(mix(float(0.55), float(1.25), high));
-  col = col.mul(vec3(1, 1, 1).sub(vec3(0.3, 0.46, 0.62).add(vec3(0.07, 0.12, 0.1).mul(high)).mul(slant.mul(mix(float(1), slant.div(1.25).add(0.45), high)))));
+  const slant = float(1).sub(mu).mul(0.55);
+  const low = col.mul(vec3(1, 1, 1).sub(vec3(0.3, 0.46, 0.62).mul(slant)));
+  // Seen whole, the darkening follows the measured curve for visible light, I(mu) = 1 - a(1 - mu) - b(1 - mu)^2: gradual
+  // from half way out, to under half as bright in red and under a third in green at the very edge. The middle is held just
+  // under white, or the curve is cut off flat
+  const q = float(1).sub(mu);
+  const limb = vec3(1, 1, 1).sub(vec3(0.35, 0.47, 0.6).mul(q)).sub(vec3(0.2, 0.23, 0.2).mul(q.mul(q)));
+  col = mix(low, col.mul(0.84).mul(limb), high);
   // from far off it is one white glare, as the disc of the sky is; the eye's exposure comes down as you near it
   const mottle = mid.mul(0.16).add(broad.mul(0.14)).add((mx_noise_float(n.mul(70)) as any).mul(0.1)).add(1);
   // a phone holds nothing above 1, so from far off it starts lower there, or the mottling is cut away
@@ -224,7 +230,7 @@ export function createSunClose(sharp: boolean, ball: THREE.BufferGeometry) {
     const up = hgt.max(0);
     const ragged = (read(0.9, 0.83) as any).b.sub(0.5);
     const rim = exp(up.div(mix(float(0.0025), float(0.005), high).add(ragged.mul(0.0016))).negate()).mul(mix(float(0.9), float(0.03), high));
-    const soft = exp(up.div(mix(float(0.0055), float(0.035), high)).negate()).mul(mix(float(0.6), float(0.16), high));
+    const soft = exp(up.div(mix(float(0.0055), float(0.035), high)).negate()).mul(mix(float(0.6), float(0.09), high));
     const wide = exp(up.div(mix(float(0.014), float(0.13), high)).negate()).mul(mix(float(0.07), float(0.1), high)).mul(wideGain);
     let glow: any = vec3(1.0, 0.55, 0.16).mul(rim).add(vec3(1.0, 0.68, 0.24).mul(soft)).add(vec3(1.0, 0.58, 0.16).mul(wide));
     if (!sharp) glow = glow.div(glow.x.max(1)); // as for the surface
