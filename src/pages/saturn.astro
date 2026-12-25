@@ -114,8 +114,12 @@ const rows: [string, string][] = [
   body { font-size: clamp(1.1rem, 1.02rem + .35vw, 1.3rem); }
   .beat { justify-items: center; text-align: center; }
   .copy { max-width: 33rem; }
+  /* the opening words stand on the left, so the planet and its rings have the rest of the window */
+  .beat[data-p="0"] { justify-items: start; text-align: left; }
+  .beat[data-p="0"] :is(.lead, .wglance) { margin-left: 0 !important; margin-right: 0 !important; }
+  .beat[data-p="0"] .kicker { text-align: left; }
   .copy p { text-wrap: balance; }
-  h1 { font-size: clamp(4.6rem, 18vw, 13rem); letter-spacing: .06em; line-height: .95; margin-bottom: .2em; position: relative; }
+  h1 { font-size: clamp(4.6rem, 12.5vw, 11rem); letter-spacing: .04em; line-height: .95; margin-bottom: .2em; position: relative; }
   h2 { font-size: clamp(2.1rem, 4.6vw, 3.3rem); letter-spacing: .04em; position: relative; display: inline-block; padding: .1em .4em; }
   .lead { font-size: 1.22em; line-height: 1.5; max-width: 24em; margin-inline: auto; }
   .kicker { text-align: center; }

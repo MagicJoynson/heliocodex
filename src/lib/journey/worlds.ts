@@ -155,7 +155,7 @@ export const worlds: Record<string, World> = {
     hazeCss: 'radial-gradient(120% 90% at 50% 100%, #f2d27a 0%, #d6a043 45%, #7a4a1c 100%)',
     orbit: {
       look: {
-        map: '4k_venus_clouds.webp', detail: 'veil', grain: 0.07, relief: 0, craters: 0, exposure: 0.86, saturation: 1.1,
+        map: '4k_venus_clouds.webp', detail: 'veil', grain: 0.07, relief: 0, craters: 0, exposure: 0.86, opening: 0.7, saturation: 1.1,
         air: [1, 0.86, 0.6], airDensity: 0.22, airHeight: 0.02, dusk: [1, 0.74, 0.44],
         skyZenith: [0.36, 0.31, 0.3], skyHorizon: [0.95, 0.84, 0.6], skyTop: 0.03, ambient: 0.03, limbDark: 0.35,
       },
@@ -204,7 +204,7 @@ export const worlds: Record<string, World> = {
     hazeCss: 'radial-gradient(120% 90% at 50% 100%, #e8cfa4 0%, #b88a5a 45%, #4a2e1e 100%)',
     orbit: {
       look: {
-        map: '4k_jupiter.webp', mapHi: '8k_jupiter.webp', detail: 'bands', grain: 0.2, relief: 0, craters: 0, exposure: 0.95, saturation: 1.35,
+        map: '4k_jupiter.webp', mapHi: '8k_jupiter.webp', detail: 'bands', grain: 0.2, relief: 0, craters: 0, exposure: 0.95, opening: 0.74, saturation: 1.35,
         air: [0.82, 0.76, 0.66], airDensity: 0.12, airHeight: 0.01, dusk: [1, 0.7, 0.5],
         skyZenith: [0.09, 0.1, 0.15], skyHorizon: [0.79, 0.66, 0.5], skyTop: 0.004, ambient: 0.02, limbDark: 0.55,
       },
@@ -231,13 +231,14 @@ export const worlds: Record<string, World> = {
     hazeCss: 'radial-gradient(120% 90% at 50% 100%, #f1e2bf 0%, #c9ad7c 45%, #3c3226 100%)',
     orbit: {
       look: {
-        map: '4k_saturn.webp', detail: 'bands', grain: 0.16, stretch: 7, relief: 0, craters: 0, exposure: 0.95, saturation: 1.05,
+        map: '4k_saturn.webp', detail: 'bands', grain: 0.16, stretch: 7, relief: 0, craters: 0, exposure: 0.95, opening: 0.88, saturation: 1.05,
         air: [0.86, 0.8, 0.66], airDensity: 0.14, airHeight: 0.01, dusk: [1, 0.78, 0.55],
         skyZenith: [0.035, 0.07, 0.16], skyHorizon: [0.78, 0.68, 0.5], skyTop: 0.004, ambient: 0.02, limbDark: 0.5,
         rings: true, flattening: 0.098,
       },
       radiusKm: 60268, startAltRadii: 5.2, handoverAlt: 0.0016,
-      target: { lat: 40, lon: 0 }, startYaw: 0.5, startTilt: -0.15,
+      // the start is on the sunny side and a little above the rings, so they open wide and the shadow falls behind
+      target: { lat: 40, lon: 0 }, startYaw: -0.6, startTilt: 0.45,
       // northern summer, late afternoon: the Sun 26.7° north of the ring plane, low in the west
       landing: { sunElev: 0, sunYaw: 0, faceYaw: 0, pitch: 7, sun: SATURN_SUN, faceSouth: true },
       moons: [],
@@ -253,7 +254,7 @@ export const worlds: Record<string, World> = {
     hazeCss: 'radial-gradient(120% 90% at 50% 100%, #d9f1ef 0%, #8fc3c6 45%, #1d3a44 100%)',
     orbit: {
       look: {
-        map: '2k_uranus.jpg', detail: 'bands', grain: 0.1, relief: 0, craters: 0, exposure: 1, saturation: 1.05, stretch: 8,
+        map: '2k_uranus.jpg', detail: 'bands', grain: 0.1, relief: 0, craters: 0, exposure: 1, opening: 0.72, saturation: 1.05, stretch: 8,
         air: [0.66, 0.86, 0.88], airDensity: 0.14, airHeight: 0.006, rim: 0.4, dusk: [0.5, 0.78, 0.8],
         skyZenith: [0.05, 0.14, 0.22], skyHorizon: [0.6, 0.8, 0.82], skyTop: 0.005, ambient: 0.02, limbDark: 0.6,
         flattening: 0.023,
@@ -279,13 +280,13 @@ export const worlds: Record<string, World> = {
     hazeCss: 'radial-gradient(120% 90% at 50% 100%, #cfe6f1 0%, #7fafc6 45%, #142f3c 100%)',
     orbit: {
       look: {
-        map: '2k_neptune.jpg', detail: 'bands', grain: 0.22, relief: 0, craters: 0, exposure: 1, saturation: 1.1, stretch: 5,
+        map: '2k_neptune.jpg', detail: 'bands', grain: 0.22, relief: 0, craters: 0, exposure: 1, opening: 0.68, saturation: 1.1, stretch: 5,
         air: [0.56, 0.79, 0.92], airDensity: 0.16, airHeight: 0.006, rim: 0.5, dusk: [0.8, 0.85, 1],
         skyZenith: [0.02, 0.08, 0.15], skyHorizon: [0.52, 0.75, 0.86], skyTop: 0.005, ambient: 0.02, limbDark: 0.55,
         flattening: 0.017,
       },
       radiusKm: 24764, startAltRadii: 3, handoverAlt: 0.002,
-      target: { lat: 29, lon: 0 }, startYaw: -0.9, startTilt: -0.25,
+      target: { lat: 29, lon: 0 }, startYaw: -0.9, startTilt: 0.3,
       landing: { sunElev: 0, sunYaw: 0, faceYaw: 0, pitch: 4, sun: NEPTUNE_SUN, faceSouth: true },
       moons: [],
     },
