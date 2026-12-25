@@ -17,6 +17,8 @@ export const PEOPLE_PICTURES: Record<string, PersonPicture> = {
   'henrietta-swan-leavitt': { by: 'a photograph of about 1898, photographer unknown', source: commons('Leavitt aavso.jpg') },
   'albert-einstein': { by: 'a photograph by Lucien Chavan, Bern, about 1904', source: commons('Einstein patentoffice.jpg') },
   'arthur-eddington': { by: 'a photograph from the George Grantham Bain Collection, Library of Congress', source: commons('Arthur Stanley Eddington.jpg') },
+  // Vera Rubin, Carl Sagan and Stephen Hawking: shown here and in the lessons as history only. Never in an advert, a share picture or anything
+  // that promotes the site. NOIRLab and NASA both say that using a picture of a recognisable person commercially needs that person's permission.
   'vera-rubin': { by: 'a photograph of the early 1970s, Carnegie Institution for Science, by way of NOIRLab, CC BY 4.0', source: 'https://noirlab.edu/public/images/VeraRubin-6-enlarged-CC/' },
   'carl-sagan': { by: 'a photograph of 1980, NASA/JPL', source: commons('Carl Sagan Planetary Society.JPG') },
   'stephen-hawking': { by: 'a photograph of 2008, NASA/Paul E. Alers', source: 'https://images.nasa.gov/details/200804210009HQ' },
