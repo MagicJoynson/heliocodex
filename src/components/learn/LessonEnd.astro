@@ -15,9 +15,11 @@ const here = lessons.find((l) => l.id === id)!;
 const nextId = packsOf(id)[0]?.after ?? here.data.next[0];
 const next = nextId ? lessons.find((l) => l.id === nextId) : undefined;
 const pic = next && cover(next);
+// this lesson's own picture, for Saved and search to show (they would otherwise take the next lesson's)
+const own = cover(here)?.src ?? '';
 const route = packsOf(id)[0];
 ---
-<section class:list={['lesson-end', { bare: !pic }]} aria-label="The end of this lesson">
+<section class:list={['lesson-end', { bare: !pic }]} aria-label="The end of this lesson" data-own-cover={own}>
   {pic && <a class="le-pic" href={`/learn/${next!.id}`} tabindex="-1" aria-hidden="true"><img src={pic.src} alt="" width="800" height="600" loading="lazy" decoding="async" /></a>}
   <div class="le-words">
     {route && <p class="le-place">Lesson {route.place} of {route.of} in <a href={`/learn/packs/${route.pack.id}`}>{route.pack.name}</a></p>}

@@ -1,5 +1,5 @@
-// A line to draw a reader into a lesson: its first question, where it is written as one, and otherwise its summary.
-export function lessonLine(data: { asks: string[]; summary: string }): string {
-  const a = data.asks[0];
-  return a && /^(why|how|what|when|where|which|who|is|are|do|does|did|can|could|will|would)\b/i.test(a) ? `${a[0].toUpperCase()}${a.slice(1).replace(/\?$/, '')}?` : data.summary;
+// A line to draw a reader into a lesson: its own summary. The questions in `asks` are search words, written in small
+// letters ("when can i see orion") and often the title over again, so they are not shown as they stand.
+export function lessonLine(data: { summary: string }): string {
+  return data.summary;
 }

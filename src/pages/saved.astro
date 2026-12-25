@@ -13,7 +13,7 @@ const lessons = (await allLessons()).map((l) => ({ id: l.id, title: l.data.title
   <header class="reading-head">
     <p class="label"><a href="/learn">Learn</a> / Saved and read</p>
     <h1>Saved and read</h1>
-    <p class="lead">The pages you have saved and the lessons you have marked as read. They are kept in this browser on this device, never sent to us, and you can wipe them below.</p>
+    <p class="lead">The pages you have saved and the lessons you have marked as read. The list is kept in this browser on this device and never sent to us, and you can wipe it below.</p>
   </header>
 
   <script id="lesson-list" type="application/json" set:html={JSON.stringify(lessons)} />
@@ -51,7 +51,7 @@ const lessons = (await allLessons()).map((l) => ({ id: l.id, title: l.data.title
   <section class="row" aria-labelledby="wipe-h">
     <div class="hang"><h2 id="wipe-h">Keeping and forgetting</h2></div>
     <div class="prose">
-      <p>This list lives in your browser’s local storage, under the name <code>heliocodex-saved</code>. It holds the addresses and titles of the pages you saved and the names of the lessons you marked, and nothing else: no dates, no account, no count of how long you read. It exists only once you press one of those buttons. We never receive it, so we cannot see it or recover it, and it will not follow you to another browser or device. Clearing this site’s data in your browser removes it too. Details are on the <a href="/cookies">cookies and storage page</a>.</p>
+      <p>This list lives in your browser’s local storage, under the name <code>heliocodex-saved</code>. It holds the addresses and titles of the pages you saved and the names of the lessons you marked, and nothing else: no dates, no account, no count of how long you read. It exists only once you press one of those buttons. To show the pictures, this page asks our site for each saved page and picture as you reach it, as your browser does when you open them. We never receive the list itself, so we cannot recover it, and it will not follow you to another browser or device. Clearing this site’s data in your browser removes it too. Details are on the <a href="/cookies">cookies and storage page</a>.</p>
       <div class="sv-wipe">
         <button type="button" class="sv-btn" id="sv-forget" hidden>Forget everything on this page</button>
         <span class="sv-confirm" id="sv-confirm" hidden>
@@ -67,6 +67,7 @@ const lessons = (await allLessons()).map((l) => ({ id: l.id, title: l.data.title
 </Reading>
 
 <style is:global>
+  section.row[hidden] { display: none; } /* .row is a grid, which would show an empty heading */
   .sv-count:focus { outline: none; }
   .sv-count { font: 400 1.15rem/1.5 var(--r-serif); color: var(--ink); margin: 0 0 .7rem; }
   .sv-bar { height: 6px; background: rgba(236,231,220,.14); border-radius: 3px; max-width: 28rem; overflow: hidden; margin-bottom: 1.2rem; }
@@ -107,6 +108,8 @@ const lessons = (await allLessons()).map((l) => ({ id: l.id, title: l.data.title
   /* the two "nothing yet" lines keep their space until the list has been read, so the page does not jump */
   .sv-help[hidden] { display: none; }
   html:not([data-sv]) .sv-help[hidden] { display: block; visibility: hidden; }
+  /* the rows are shown once the list has been read, all in their final places: shown earlier, they slide down as it fills */
+  @media (scripting: enabled) { html:not([data-sv]) .reading-head ~ .row, html:not([data-sv]) footer { visibility: hidden; } }
   .sv-btn { font: 400 1.0625rem/1 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink); background: none; border: 1px solid rgba(236,231,220,.34); border-radius: 2px; padding: 0 1rem; min-height: 44px; cursor: pointer; }
   .sv-btn:hover, .sv-btn:focus-visible { border-color: var(--accent); color: var(--accent); }
   .sv-danger { border-color: rgba(233,196,138,.7); }
@@ -129,11 +132,17 @@ const lessons = (await allLessons()).map((l) => ({ id: l.id, title: l.data.title
   const pictures = new Map<string, ReturnType<typeof pagePicture>>();
   const picture = (path: string) => {
     const box = document.createElement('span'); box.className = 'sv-pic'; box.setAttribute('aria-hidden', 'true');
-    if (!pictures.has(path)) pictures.set(path, pagePicture(path));
-    pictures.get(path)!.then((p) => {
-      if (p?.src) { const img = document.createElement('img'); img.src = p.src; img.alt = ''; box.append(img); }
-      else if (p?.light) { box.classList.add('light'); box.style.setProperty('--light', p.light); }
-    });
+    // asked for only when its row is near the window, so a long list does not fetch every page at once
+    const near = new IntersectionObserver((seen) => {
+      if (!seen.some((e) => e.isIntersecting)) return;
+      near.disconnect();
+      if (!pictures.has(path)) pictures.set(path, pagePicture(path));
+      pictures.get(path)!.then((p) => {
+        if (p?.src) { const img = document.createElement('img'); img.src = p.src; img.alt = ''; box.append(img); }
+        else if (p?.light) { box.classList.add('light'); box.style.setProperty('--light', p.light); }
+      });
+    }, { rootMargin: '300px' });
+    near.observe(box);
     return box;
   };
   const row = (href: string | null, text: string, remove: () => void, what: string, pictured = false) => {

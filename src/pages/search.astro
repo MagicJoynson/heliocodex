@@ -84,6 +84,7 @@ const BROWSE: [string, string, string, string][] = [
 </style>
 <script>
   import { loadIndex, rank, extras } from '../lib/search';
+  import { ownImage } from '../lib/page-picture';
   const q = new URLSearchParams(location.search).get('q') ?? '';
   const ol = document.querySelector('.search-results')!;
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -104,7 +105,7 @@ const BROWSE: [string, string, string, string][] = [
     const lead = text(page.querySelector('.rec-lead, .gt-short, .lead'));
     card.querySelector('.bm-line')!.textContent = lead.match(/^.*?[.?!](?=\s|$)/)?.[0] ?? lead;
     card.querySelector('.bm-figs')!.innerHTML = [...page.querySelectorAll('.rec-sheet .rc')].slice(0, 2).map((c) => `<div><dt>${esc(text(c.querySelector('dt')))}</dt><dd>${esc([text(c.querySelector('dd > b')), text(c.querySelector('dd > span'))].join(' ').trim())}</dd></div>`).join('');
-    const src = [...page.querySelectorAll('img')].map((i) => i.getAttribute('src') ?? '').find((s) => /^\/img\/(?!video)[^$]+$/.test(s));
+    const src = ownImage(page);
     const pic = card.querySelector<HTMLElement>('.bm-pic');
     if (!pic) return;
     if (src) pic.innerHTML = `<img src="${esc(src)}" alt="" decoding="async">`;
