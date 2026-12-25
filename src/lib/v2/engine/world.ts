@@ -579,6 +579,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     for (const l of layers) { const p = l.shadow?.(id); if (p) return `In ${p === 'earth' ? 'the Earth' : PLANET_NAMES[p] ?? p}’s shadow now`; }
     return undefined;
   };
+  let titanBare = false; // Titan is seen as its haze shows it, unless you ask for the ground
   const layerRoot = new THREE.Group();
   local.add(layerRoot);
 
@@ -1760,8 +1761,10 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
           // and not the night side. Keep the direction you came in on if it already lies in that band; otherwise swing the shortest way into it,
           // straight towards or away from the Sun (the flight limits how fast it swings, so a short hop gets as far as it can)
           const a0 = Math.acos(Math.max(-1, Math.min(1, vdot(now, toS)))) * 180 / Math.PI;
-          if (a0 < 45 || a0 > 65) {
-            const goal = (a0 < 45 ? 50 : 62) * Math.PI / 180;
+          // (Titan's haze is at its most solid with a quarter to a third of the disc in shadow, so it arrives a little further round)
+          const [from, to] = id === 'titan' && !titanBare ? [72, 82] : [45, 65];
+          if (a0 < from || a0 > to) {
+            const goal = (a0 < from ? from + 5 : to - 3) * Math.PI / 180;
             let w = sub(now, scale(toS, vdot(now, toS)));
             // coming in along the Sun's line: slip to the side the old slant used, a little above the plane
             if (len(w) < 1e-3) w = norm(add(scale(norm(cross(toS, north)), 0.8), scale(north, 0.42)));
@@ -1900,7 +1903,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       setTimeout(() => { doorway = null; }, 900); // the planets settle to their true size under the fade
       loadFar();
       if (to && to !== bodySlug && engine.canFlyTo(to)) {
-        engine.flyTo({ target: to }, { secs: reduced ? 0 : secs }).catch(() => {});
+        engine.flyTo({ target: to }, { secs: reduced ? 0 : isCraftId(to) ? -1 : secs }).catch(() => {});
         return true;
       }
       // the overview: the view is already here (held), so it is simply let go of: no trip, nothing to wait for
@@ -2045,6 +2048,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     get tailHere() { return !!systems.near(flight.pos) && systems.hasTail(focusKey); },
     set ultraviolet(on: boolean) { systems.gas = on; },
     get ultraviolet() { return systems.gas; },
+    set titanGround(on: boolean) { if (on === titanBare) return; titanBare = on; for (const l of layers) l.setGround?.(on); stillUntil = performance.now() + 1500; },
+    get titanGround() { return titanBare; },
     get amongRings() { return systems.amongRings; },
     seeSky(what: 'day' | 'star' | 'sun') {
       const id = focusKey;

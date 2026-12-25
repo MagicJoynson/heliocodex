@@ -1,5 +1,5 @@
 import * as THREE from 'three/webgpu';
-import { instancedBufferAttribute, uv, vec4, vec3, float, exp, dot, sub, max, uniform, normalWorld, texture, userData, min, mix } from 'three/tsl';
+import { instancedBufferAttribute, uv, vec4, vec3, float, exp, dot, sub, max, uniform, normalWorld, texture, userData, min, mix, smoothstep, positionLocal, normalView, positionViewDirection } from 'three/tsl';
 import type { Body, Layer } from '../engine/index';
 import type { KeplerOrbit } from '../atlas/types';
 import { keplerPath, keplerPosition, eclToEngine } from '../atlas/kepler';
@@ -84,6 +84,8 @@ export interface MoonsLayer extends Layer {
   composed(from: string | null): void;
   /** Draw unresolved moons as small sharp discs, not points with a glow. */
   crisp(on: boolean): void;
+  /** Show Titan's ground in place of its haze, or put the haze back. */
+  setGround(on: boolean): void;
   /** Stop drawing one moon here, because the engine is now drawing its real surface. */
   hide(id: string, hidden?: boolean): void;
   /** Tell the layer how tall the view is in CSS pixels and its vertical field of view, for sizing. */
@@ -188,6 +190,56 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
     balls.set(m.body.id, mesh);
     group.add(mesh);
   }
+
+  // ---- Titan's air. Its haze hides the ground from every eye, so what you arrive at is a soft orange globe with a thin blue
+  // layer at its edge: our drawing, coloured after Cassini's natural-colour photograph. The map stays for those who ask
+  const HAZE_R = 1.05; // the top of the thick haze, about 130 km above the ground
+  let ground = false;
+  const facing = (normalView as any).dot(positionViewDirection as any).abs();
+  const shadeHere = userData('shade', 'float') as unknown as ReturnType<typeof float>;
+  // (the haze thins away at the edge rather than ending, so the material is see-through there)
+  const hazeMat = new THREE.MeshBasicNodeMaterial({ transparent: true });
+  {
+    const north = (positionLocal as any).normalize().y;
+    // yellow in the south and middle, warmer across the northern half, with the darker hood over the pole. The edge
+    // only darkens and turns a little brown, as in Cassini's picture
+    const warm = smoothstep(-0.4, 0.45, north);
+    const tone = mix(mix(vec3(0.84, 0.68, 0.145), vec3(1.05, 0.5, 0.1), warm), vec3(0.6, 0.3, 0.08), smoothstep(0.8, 0.99, north));
+    const brown = mix(vec3(0.82, 0.72, 0.68), vec3(1, 1, 1), smoothstep(0.15, 0.75, facing));
+    // the thick air carries the light a little way past the line between day and night, fading slowly into it
+    const day = smoothstep(-0.3, 0.8, dot(normalWorld, sunDir)).mul(shadeHere);
+    const limb = smoothstep(0, 0.85, facing).mul(0.6).add(0.4);
+    hazeMat.colorNode = tone.mul(brown).mul(day.mul(limb).add(0.003)) as any;
+    hazeMat.opacityNode = smoothstep(0, 0.52, facing);
+  }
+  // the blue layer: a thin, faint line just outside the haze wherever sunlight reaches, fading to black on the outside
+  const rimMat = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+  const RIM = 1.028;
+  {
+    // how far from the middle of the globe this line of sight passes, in radii of the haze
+    const out = float(1).sub(facing.mul(facing)).max(0).sqrt().mul(RIM);
+    const beyond = float(1).sub(smoothstep(0.992, RIM, out));
+    const veil = smoothstep(0.95, 0.992, out).mul(beyond.mul(beyond));
+    const day = smoothstep(-0.35, 0.45, (normalWorld as any).dot(sunDir)).mul(shadeHere);
+    rimMat.colorNode = vec4(vec3(0.013, 0.034, 0.068).mul(veil).mul(day), 1);
+  }
+  const titan = balls.get('titan');
+  const rim = new THREE.Mesh(ballGeo, rimMat);
+  rim.scale.setScalar(RIM);
+  rim.frustumCulled = false;
+  rim.userData.shade = 1;
+  const mapMat = titan?.material as THREE.Material | undefined;
+  const titanR = moons.find((m) => m.body.id === 'titan')?.radiusM ?? 0;
+  function dress() {
+    if (!titan || !mapMat) return;
+    titan.material = ground ? mapMat : hazeMat;
+    titan.scale.setScalar(titanR * (ground ? 1 : HAZE_R));
+    rim.visible = !ground;
+  }
+  titan?.add(rim);
+  if (titan) titan.renderOrder = 1;
+  rim.renderOrder = 2;
+  dress();
 
   // ---- orbit lines, made for one planet at a time
   const lineGroup = new THREE.Group();
@@ -330,10 +382,11 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
       if (ball) {
         ball.visible = asBall > 0;
         ball.userData.shade = shade;
+        if (ball === titan) rim.userData.shade = shade;
         if (ball.visible) {
           ball.position.set(x, y, z);
           if (mapped.has(m.body.id)) {
-            wantMap(m.body.id);
+            if (ball !== titan || ground) wantMap(m.body.id);
             // longitude 0 faces the planet, north is the orbit's pole
             moonFrame(m.body.id, m.orbit, m.parent, timeJd, ball.quaternion);
           }
@@ -363,7 +416,7 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
       group.removeFromParent();
       dropLines();
       for (const e of mapped.values()) { e.tex?.dispose(); e.mat.dispose(); }
-      ballGeo.dispose(); pmat.dispose(); bmat.dispose(); strongLine.dispose(); faintLine.dispose();
+      ballGeo.dispose(); hazeMat.dispose(); rimMat.dispose(); pmat.dispose(); bmat.dispose(); strongLine.dispose(); faintLine.dispose();
     },
     /** the planet whose shadow this moon stands in just now, if it does */
     shadow(id: string) {
@@ -371,6 +424,7 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
       return ball?.visible && ball.userData.shade < 0.5 ? moons.find((m) => m.body.id === id)?.parent : undefined;
     },
     setMarkers(on) { markers = on; },
+    setGround(on) { ground = on; if (on) wantMap('titan'); dress(); },
     setOrbits(on) { orbits = on; },
     hide(id, hidden = true) { const m = moons.find((x) => x.body.id === id); if (m) m.hidden = hidden; },
     resize(heightPx, fovDeg) { viewH = heightPx; fov = fovDeg; },
