@@ -21,6 +21,7 @@ const maps = [drawMap(name, 'narrow'), drawMap(name, 'wide')];
           ))}
         </defs>
         <path class="cm-lines" d={m.lines} />
+        {m.leaders && <path class="cm-leads" d={m.leaders} />}
         {m.stars.map((s, i) => <>
           {s.glow > 0 && <circle cx={s.x} cy={s.y} r={s.glow} fill={`url(#g-${m.kind}-${i})`} />}
           <circle cx={s.x} cy={s.y} r={s.r} fill={s.fill} opacity={s.own ? undefined : s.glow ? '.8' : '.5'} />
@@ -58,6 +59,7 @@ const maps = [drawMap(name, 'narrow'), drawMap(name, 'wide')];
   }
   .cm svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: hidden; }
   .cm-lines { fill: none; stroke: rgba(233, 196, 138, .34); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+  .cm-leads { fill: none; stroke: rgba(235, 230, 219, .55); stroke-width: 1px; vector-effect: non-scaling-stroke; }
   .cm-names { list-style: none; margin: 0; padding: 0; }
   .cm-names li { position: absolute; line-height: 1; white-space: nowrap; }
   .cm-names a { display: inline-block; font: 300 .875rem/1.1 var(--r-serif); color: #ece7dc; text-decoration: none; text-shadow: 0 0 4px #07080d, 0 0 8px #07080d; }

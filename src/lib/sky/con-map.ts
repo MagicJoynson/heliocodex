@@ -105,6 +105,7 @@ export function drawMap(name: string, kind: keyof typeof KINDS) {
   const neighbours = stars.filter((d) => !d.own && d.s.proper && d.s.slug && d.s.appMag <= 2 && d.x > minX + 20 && d.x < maxX - 20).slice(-2);
   const wanted = [...stars.filter((d) => d.href), ...neighbours].sort((a, b) => a.s.appMag - b.s.appMag);
   const names: { name: string; href: string; left: number; top: number; own: boolean }[] = [];
+  let leaders = '';
   for (const d of wanted) {
     const tw = d.s.name.length * k.font * 0.52 * u, th = k.font * 1.1 * u;
     const around = (gap: number) => { const g = gap * 0.6; return [
@@ -114,13 +115,25 @@ export function drawMap(name: string, kind: keyof typeof KINDS) {
     const clear = ([x, y]: number[], lines: boolean) => x >= minX && y >= 2 && x + tw <= maxX && y + th <= height - 2
       && !taken.some(([ax, ay, bx, by]) => x < bx && x + tw > ax && y < by && y + th > ay)
       && !(lines && segments.some((l) => crosses(l, [x, y, x + tw, y + th])));
-    // a bright star is one a reader looks for: try farther out for it, and only then let its name lie across a faint line
+    // a bright star is one a reader looks for: try every way round it, and farther out, and only then let its name lie
+    // across a faint line
     const bright = d.s.appMag <= 2.3, gap = d.r + 4 * u;
-    const spots = bright ? [...around(gap), ...around(gap + 7 * u), ...around(gap + 14 * u)] : around(gap);
+    const ring = (far: number) => Array.from({ length: 16 }, (_, i) => {
+      const c = Math.cos((i * Math.PI) / 8), n = Math.sin((i * Math.PI) / 8);
+      return [d.x + c * far + ((c - 1) * tw) / 2, d.y + n * far + ((n - 1) * th) / 2];
+    });
+    const spots = bright ? [0, 5, 10, 16, 22].flatMap((more) => [...around(gap + more * u), ...ring(gap + more * u)]) : around(gap);
     const spot = spots.find((s) => clear(s, true)) ?? (bright ? spots.find((s) => clear(s, false)) : undefined);
     if (!spot) continue;
     taken.push([spot[0], spot[1], spot[0] + tw, spot[1] + th]);
+    // a name that had to stand off from its star is tied to it with a short line
+    const nx = Math.max(spot[0], Math.min(d.x, spot[0] + tw)), ny = Math.max(spot[1], Math.min(d.y, spot[1] + th));
+    const off = Math.hypot(nx - d.x, ny - d.y);
+    if (off > d.r + 8 * u) {
+      const from = (d.r + 2 * u) / off, to = 1 - (2 * u) / off;
+      leaders += `M${n1(d.x + (nx - d.x) * from)} ${n1(d.y + (ny - d.y) * from)}L${n1(d.x + (nx - d.x) * to)} ${n1(d.y + (ny - d.y) * to)}`;
+    }
     names.push({ name: d.s.name, href: starHref(d.s), own: d.own, left: n1(spot[0] / 10), top: n1((spot[1] / height) * 100) });
   }
-  return { kind, aspect: Math.round(aspect * 1000) / 1000, height, stars, lines, names };
+  return { kind, aspect: Math.round(aspect * 1000) / 1000, height, stars, lines, leaders, names };
 }
