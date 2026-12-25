@@ -53,13 +53,13 @@ const aldrin = photoScene({
 });
 
 const sites = photoScene({
-  src: '/img/learn/moon-near-side-lro.jpg',
-  caption: 'A real picture of the side of the Moon that faces the Earth, built up from photographs by the Lunar Reconnaissance Orbiter. Credit: NASA/GSFC/Arizona State University. The numbers were added here, and mark where Apollo 11, 12, 14, 15, 16 and 17 landed, placed from NASA’s published positions.',
+  src: '/img/learn/moon-galileo-1992.jpg',
+  caption: 'A real photograph of the side of the Moon that faces the Earth, with the colours made stronger, by NASA’s Galileo spacecraft in December 1992. Credit: NASA/JPL/USGS. The numbers were added here, and mark where Apollo 11, 12, 14, 15, 16 and 17 landed, placed from NASA’s published positions.',
   say: ['Six landings, twelve people', 'July 1969 to December 1972'], zoom: [0.96, 1.04], focus: [0.5, 0.48],
   pointers: [
-    { at: [0.693, 0.494], to: [0.8, 0.52], text: '11', align: 'left' }, { at: [0.3075, 0.5255], to: [0.2, 0.5], text: '12', align: 'right' },
-    { at: [0.3547, 0.531], to: [0.4, 0.65], text: '14', align: 'left' }, { at: [0.5276, 0.2864], to: [0.44, 0.19], text: '15', align: 'right' },
-    { at: [0.628, 0.5756], to: [0.68, 0.69], text: '16', align: 'left' }, { at: [0.7329, 0.3326], to: [0.83, 0.26], text: '17', align: 'left' },
+    { at: [0.623, 0.612], to: [0.74, 0.66], text: '11', align: 'left' }, { at: [0.232, 0.627], to: [0.12, 0.6], text: '12', align: 'right' },
+    { at: [0.277, 0.638], to: [0.34, 0.76], text: '14', align: 'left' }, { at: [0.458, 0.396], to: [0.37, 0.3], text: '15', align: 'right' },
+    { at: [0.554, 0.695], to: [0.62, 0.81], text: '16', align: 'left' }, { at: [0.673, 0.44], to: [0.8, 0.36], text: '17', align: 'left' },
   ],
 });
 

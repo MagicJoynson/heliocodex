@@ -72,6 +72,16 @@ export interface PhotoOptions {
   over?(f: Frame, box: [number, number, number, number]): void;
 }
 
+/**
+ * Pictures of a whole world whose edge comes close to the edge of the file, with the narrowest black margin round each as a share of
+ * the width. The melting must stop inside that margin, and the picture must stay inside the room, or the world's own edge is smudged.
+ */
+const GLOBES: Record<string, number> = {
+  'earth-blue-marble-apollo-17': 0.03, 'europa-galileo': 0.04, 'jupiter-aurora-hubble': 0.06, 'mars-viking-global': 0.01,
+  'moon-far-side-apollo-16': 0.01, 'moon-galileo-1992': 0.01, 'neptune-voyager-2': 0.06, 'pluto-new-horizons': 0.07,
+  'sun-filament-sdo': 0.03, 'sun-sunspots-sdo': 0.01, 'venus-mariner-10': 0.08,
+};
+
 /** A scene that shows a real photograph, drifting slowly closer, with its edges melted into the page. */
 export function photoScene(o: PhotoOptions): Scene {
   const p = photo(o.src);
@@ -89,14 +99,22 @@ export function photoScene(o: PhotoOptions): Scene {
       const wide = o.hero && w > 760, roomX = wide ? w * 0.34 : 0, roomW = w - roomX;
       // a photograph shown whole is never drawn larger than its file
       const scale = ctx.getTransform().a / Math.min(devicePixelRatio || 1, 2);
-      const fit = o.cover || o.hero ? Math.max(roomW / ratio, h) : Math.min(roomW / ratio, h * 0.98, img.naturalHeight / scale / Math.max(z0, z1));
-      const ph = fit * z, pw = ph * ratio, [fx, fy] = o.focus ?? [0.5, 0.5];
+      const margin = o.cover || o.hero ? undefined : GLOBES[o.src.slice(o.src.lastIndexOf('/') + 1, -4)];
+      const room = Math.min(roomW / ratio, h * 0.98, img.naturalHeight / scale / Math.max(z0, z1));
+      // a whole world is sized and centred so that all of it is still there at the end of the drift
+      const fit = o.cover || o.hero ? Math.max(roomW / ratio, h) : margin === undefined ? room : Math.min(room, (h * 0.92) / Math.max(z0, z1), roomW / ratio / Math.max(z0, z1, 1));
+      const ph = fit * z, pw = ph * ratio, [fx, fy] = margin === undefined ? o.focus ?? [0.5, 0.5] : [0.5, 0.5];
       let x = roomX + roomW / 2 - pw * fx, y = h * (o.hero ? 0.5 : 0.49) - ph * fy;
+      // room above it for the word in the corner
+      if (margin !== undefined) y = Math.max(y, h * 0.05);
       // a picture that fills its room never shows a bare strip along one side
       if (o.cover || o.hero) { if (pw >= roomW) x = clamp(x, roomX + roomW - pw, roomX); if (ph >= h) y = clamp(y, h - ph, 0); }
+      // round a whole world the file is pure black, a shade darker than the page: take the lighter of the two so no box shows
+      if (margin !== undefined) { ctx.fillStyle = 'rgb(11,11,12)'; ctx.fillRect(0, 0, w, h); ctx.globalCompositeOperation = 'lighten'; }
       ctx.drawImage(img, x, y, pw, ph);
+      ctx.globalCompositeOperation = 'source-over';
       // the edges of the photograph are melted into the page, so it never sits in a hard box
-      const soft = Math.min(w, h) * (o.hero ? 0.3 : 0.12) * (o.edge ?? 1);
+      const usual = Math.min(w, h) * (o.hero ? 0.3 : 0.12) * (o.edge ?? 1), soft = margin === undefined ? usual : Math.min(usual, pw * margin);
       const fade = (x0: number, y0: number, x1: number, y1: number, rx: number, ry: number, rw: number, rh: number) => {
         const g = ctx.createLinearGradient(x0, y0, x1, y1);
         g.addColorStop(0, 'rgba(11,11,12,1)'); g.addColorStop(1, 'rgba(11,11,12,0)');

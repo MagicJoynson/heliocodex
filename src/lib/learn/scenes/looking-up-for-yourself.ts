@@ -50,8 +50,8 @@ const milkyWay = photoScene({
 
 // ---- 4. start with the easy things
 const moon = photoScene({
-  src: '/img/learn/moon-near-side-lro.jpg',
-  caption: 'A real photograph: the near side of the Moon, by NASA’s Lunar Reconnaissance Orbiter. Credit: NASA/GSFC/Arizona State University.',
+  src: '/img/learn/moon-galileo-1992.jpg',
+  caption: 'A real photograph, with the colours made stronger: the near side of the Moon, by NASA’s Galileo spacecraft in December 1992. Credit: NASA/JPL/USGS.',
   say: ['Start with the Moon', 'Its dark seas and biggest craters show in any binoculars'],
   zoom: [1, 1.25], focus: [0.5, 0.75],
 });

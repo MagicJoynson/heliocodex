@@ -33,8 +33,11 @@
 .size-face svg { display: block; width: 100%; height: auto; max-height: 26rem; }
 .size-face .sf-t { font: 400 16.5px 'IBM Plex Mono', 'Plex Fallback', monospace; letter-spacing: .1em; }
 .size-face .sf-halo { transform-box: fill-box; transform-origin: center; animation: sf-breathe 8s ease-in-out infinite alternate; }
-.size-face .sf-halo.two { animation-delay: -4s; }
 @keyframes sf-breathe { from { transform: scale(.985); } to { transform: scale(1.025); } }
 @media (prefers-reduced-motion: reduce) { .size-face .sf-halo { animation: none; } }
 .rec-now { font: 400 1.0625rem/1.5 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--accent); margin: .9rem 0 0; }
 .rec-now:empty { display: none; }
+
+/* a real picture of the star: it fills its column, is never drawn wider than its own pixels, and leads on a phone */
+.star .rec-pic.star-photo img { width: 100%; max-width: calc(var(--w) * 1px); height: auto; max-height: none; }
+@media (max-width: 760px) { .star .rec-top > .rec-pic.star-photo { order: -1; } }

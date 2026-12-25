@@ -7,6 +7,8 @@ import DISTANCES from '../../data/star-distances.json';
 import TEMPERATURES from '../../data/star-temperatures.json';
 import { STAR_STORIES } from '../../data/star-stories';
 import { temperature } from './temperature';
+import { STAR_VARIABLES, rangeSight } from '../../data/star-variables';
+import { STAR_PHOTOS } from '../../data/star-photos';
 // angular sizes (milliarcseconds) for named stars, by HD number: 'm' measured, from the JMMC Measured Diameters
 // Catalogue (the paper given); 'e' estimated from the star's colours in the JMMC Stellar Diameters Catalogue v2
 const SIZE = SIZES as unknown as Record<string, [number, 'm' | 'e', string]>;
@@ -40,7 +42,8 @@ export function kind(given: string | null): { colour: string; stage: string } {
   if (/^D/.test(spect.trim())) return { colour: 'a white dwarf', stage: 'It is the dead core of a star that was once like the Sun: about the size of the Earth, no longer making energy, and slowly cooling.' };
   const colour = CLASSES[spect.trim()[0]?.toUpperCase() ?? ''] ?? '';
   const m = /(Ia|Ib|III|II|IV|V)(?![IV])/.exec(spect.replace(/^[OBAFGKM][0-9.]*/, '')) ?? /(Ia|Ib|III|II|IV|V)/.exec(spect);
-  const stage = !m ? '' : m[1] === 'Ia' || m[1] === 'Ib' ? 'It is a supergiant: a very heavy star, swollen to an enormous size and near the end of its life.'
+  // a carbon star's luminosity class does not tell its mass, so say only what its type says
+  const stage = /^C/.test(spect.trim()) ? 'It is a carbon star: its spectrum is marked by carbon.' : !m ? '' : m[1] === 'Ia' || m[1] === 'Ib' ? 'It is a supergiant: a very heavy star, swollen to an enormous size and near the end of its life.'
     : m[1] === 'II' ? 'It is a bright giant: a star that has left the steady part of its life and swollen up.'
     : m[1] === 'III' ? 'It is a giant: a star that has used up the hydrogen in its core and swollen up.'
     : m[1] === 'IV' ? 'It is a subgiant: a star just beginning to leave the long, steady part of its life.'
@@ -211,7 +214,7 @@ export function starPage(star: PageStar): { html: string; title: string; descrip
   const mate = star.companionOf ? `<a href="${star.companionOf.href}">${esc(star.companionOf.name)}</a>` : '';
   const lumText = lum >= 1.5 ? `${round2(lum)} times as much visible light as the Sun` : lum > 0.67 ? 'about as much visible light as the Sun' : lum >= 0.01 ? `${round2(lum * 100)} per cent of the Sun's visible light` : `one ${round2(1 / lum)}th of the Sun's visible light`;
   const lead = `${colour ? `${called} is ${colour}` : `${called} is a star`}${star.constellation ? `, in the constellation ${esc(star.constellation)}.` : '.'}`;
-  const sight = !byEye ? 'It is too faint to see without a telescope.' : star.appMag <= 1.5 ? 'It is one of the brightest stars in the whole sky, easy to see even from a town.' : star.appMag <= 3.5 ? 'It is easy to see by eye on a clear night.' : star.appMag <= 5 ? 'It can be seen by eye away from bright lights.' : 'It can just be seen by eye from a really dark place.';
+  const sight = !byEye ? (star.appMag <= 9.5 ? 'It is too faint to see by eye. Binoculars will show it from a dark place.' : 'It is too faint to see without a telescope.') : star.appMag <= 1.5 ? 'It is one of the brightest stars in the whole sky, easy to see even from a town.' : star.appMag <= 3.5 ? 'It is easy to see by eye on a clear night.' : star.appMag <= 5 ? 'It can be seen by eye away from bright lights.' : 'It can just be seen by eye from a really dark place.';
   const row = (title: string, body: string, small = false) => `<section class="row${small ? ' small' : ''}"><div class="hang"><h2>${title}</h2></div><div class="prose">${body}</div></section>`;
   const story = STAR_STORIES[star.slug];
   const names: [string, string][] = [];
@@ -244,35 +247,40 @@ export function starPage(star: PageStar): { html: string; title: string; descrip
   // beside the Sun, to one scale, when the star's size is known; otherwise the plain glow (drawn on a canvas by starpage.ts)
   const sizeFace = (): string => {
     if (!(suns > 0) || !hasColour) return '';
-    const R = 140, bigIsStar = suns >= 1, rStar = bigIsStar ? R : Math.max(R * suns, 2.5), rSun = bigIsStar ? Math.max(R / suns, 2.5) : R;
-    const cx = 190, cy = 180, bigR = Math.max(rStar, rSun), sm = Math.min(rStar, rSun);
-    const sx = Math.min(400 - sm - 4, cx + bigR * 0.78), sy = Math.min(360 - sm - 4, cy + bigR * 0.78);
-    const at = (isStar: boolean) => (isStar === bigIsStar ? [cx, cy] : [sx, sy]);
-    const label = (isStar: boolean, r: number, text: string) => {
-      const [x, y] = at(isStar);
-      return r >= 62 ? `<text x="${x}" y="${y + 5}" text-anchor="middle" fill="#07080d" class="sf-t">${text}</text>`
-        : (() => {
-          // a small body's name sits above it: where that is over the big disc, it is drawn dark so that it can be read
-          const tx = Math.min(x + r, 396), ty = y - r - 10, over = Math.hypot(tx - 45 - cx, ty - cy) < bigR;
-          const edge = cx + Math.sqrt(Math.max(bigR * bigR - (ty - cy) ** 2, 0));
-          return `<text x="${over ? Math.min(tx, edge - 14) : tx}" y="${ty}" text-anchor="end" fill="${over ? '#07080d' : '#a8a296'}" class="sf-t">${text}</text>`;
-        })();
-    };
+    // the two stand side by side on one line, the larger on the left, each with its name under it, never inside a disc
+    const bigIsStar = suns >= 1, small = bigIsStar ? 1 / suns : suns;
+    const names = [n.toUpperCase(), 'THE SUN'], [hwB, hwS] = (bigIsStar ? names : [names[1], names[0]]).map((t) => t.length * 5.9);
+    let R = 133, rs = 0, gap = 0, width = 999;
+    while (width > 344 && R > 60) { R -= 1; rs = Math.max(R * small, 2.5); gap = Math.max(26, hwB + hwS + 12 - R - rs); width = Math.max(R, hwB) + R + gap + rs + Math.max(rs, hwS); }
+    const bx = 200 - width / 2 + Math.max(R, hwB), sx = Math.min(bx + R + gap + rs, 398 - hwS), floor = 170 + R;
+    const rStar = bigIsStar ? R : rs, rSun = bigIsStar ? rs : R;
+    const at = (isStar: boolean) => (isStar === bigIsStar ? [bx, floor - R] : [sx, floor - rs]);
+    const label = (isStar: boolean, text: string) => `<text x="${at(isStar)[0]}" y="${floor + 28}" text-anchor="middle" fill="#a8a296" class="sf-t">${text}</text>`;
     const [px, py] = at(true), [ux, uy] = at(false);
     // below a couple of pixels a true-scale Sun would vanish, so it is drawn at that least size and the caption says so
     const trueR = bigIsStar ? R / suns : R * suns, notTrue = (bigIsStar ? rSun : rStar) > trueR * 1.05;
     const caveat = notTrue ? ` The ${bigIsStar ? 'Sun' : n} is drawn bigger than true here, as a dot: to one scale it would be too small to see.` : '';
     const ratio = suns >= 1.05 ? `about ${sizeWord(suns)} times as wide as the Sun` : suns > 0.95 ? 'about the same width as the Sun' : `about ${Math.round(suns * 100)} per cent as wide as the Sun`;
-    const draw = (x: number, y: number, r: number, fill: string, halo: boolean) => (halo ? `<circle class="sf-halo" cx="${x}" cy="${y}" r="${r + 14}" fill="none" stroke="rgb(${rgb})" stroke-opacity=".3"/><circle class="sf-halo two" cx="${x}" cy="${y}" r="${r + 32}" fill="none" stroke="rgb(${rgb})" stroke-opacity=".16"/>` : '') + `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="#07080d" stroke-width="3"/>`;
-    const order = bigIsStar ? [draw(px, py, rStar, `rgb(${rgb})`, true), draw(ux, uy, rSun, 'rgb(255,236,214)', false)] : [draw(ux, uy, rSun, 'rgb(255,236,214)', false), draw(px, py, rStar, `rgb(${rgb})`, true)];
-    return `<figure class="rec-pic star-face size-face"><svg viewBox="0 0 400 360" role="img" aria-label="${n} drawn beside the Sun${notTrue ? ', with the smaller one drawn bigger than true so that it can be seen' : ' to one scale'}: ${ratio}.">${order.join('')}${label(true, rStar, n.toUpperCase())}${label(false, rSun, 'THE SUN')}</svg><figcaption>${figcap({ kind: 'model', what: `${n} beside the Sun.${caveat}`, size: `${notTrue ? 'Not quite to scale' : 'Drawn to one scale'}: ${ratio}. ${ang && ang[1] === 'm' ? 'Its width is measured.' : 'Its width is a rough estimate.'}`, credit: 'Drawn by Heliocodex.', colour: 'Colour worked out from its measured colour index.' })}</figcaption></figure>`;
+    // a soft edge, half faded exactly at the true width, and a gentle glow in the same colour
+    const draw = (x: number, y: number, r: number, colour: string, id: string) => {
+      const out = r + Math.min(30, Math.max(8, r * 0.25));
+      const grad = (name: string, stops: [number, number][]) => `<radialGradient id="${name}">${stops.map(([o, a]) => `<stop offset="${o.toFixed(3)}" stop-color="${colour}" stop-opacity="${a}"/>`).join('')}</radialGradient>`;
+      const edge = r < 6 ? `<circle cx="${x}" cy="${y}" r="${r}" fill="${colour}"/>` : `<circle cx="${x}" cy="${y}" r="${r * 1.035}" fill="url(#${id})"/>`;
+      return `<defs>${grad(id, [[0, 1], [0.9, 1], [0.966, 0.55], [1, 0]])}${grad(`${id}-glow`, [[r / out, 0.34], [(r / out + 1) / 2, 0.1], [1, 0]])}</defs><circle class="sf-halo" cx="${x}" cy="${y}" r="${out}" fill="url(#${id}-glow)"/>${edge}`;
+    };
+    const order = [draw(px, py, rStar, `rgb(${rgb})`, 'sf-star'), draw(ux, uy, rSun, 'rgb(255,236,214)', 'sf-sun')];
+    return `<figure class="rec-pic star-face size-face"><svg viewBox="0 0 400 360" role="img" aria-label="${n} drawn beside the Sun${notTrue ? ', with the smaller one drawn bigger than true so that it can be seen' : ' to one scale'}: ${ratio}.">${order.join('')}${label(true, names[0])}${label(false, names[1])}</svg><figcaption>${figcap({ kind: 'model', what: `${n} beside the Sun.${caveat}`, size: `${notTrue ? 'Not quite to scale' : 'Drawn to one scale'}: ${ratio}. ${ang && ang[1] === 'm' ? 'Its width is measured.' : 'Its width is a rough estimate.'}`, credit: 'Drawn by Heliocodex.', colour: 'Colour worked out from its measured colour index.' })}</figcaption></figure>`;
   };
+  const photo = STAR_PHOTOS[star.slug];
+  const photoFace = photo ? `<figure class="rec-pic star-photo"><img src="${photo.src}" alt="${photo.alt}" width="${photo.width}" height="${photo.height}" style="--w:${photo.width}" /><figcaption><b data-k="${photo.kind}">${photo.what}</b> ${photo.words} Credit: ${photo.credit}.</figcaption></figure>` : '';
   const cells: Cell[] = [
     { key: 'distance', label: 'From the Earth', value: `<span data-ly="${star.distPc < 60 ? ly : ''}">${lyText}</span>`, unit: 'light years', note: `Its light set off <span data-left>about ${lyText} years ago</span>.` },
     ...(sizeCell ? [sizeCell] : []),
     ...(tempCell ? [tempCell] : []),
-    { key: 'light', label: 'Light given out', value: lum >= 1.5 ? round2(lum) : lum > 0.67 ? 'About 1' : round2(lum), unit: lum > 0.67 && lum < 1.5 ? 'Sun' : lum >= 1.5 ? 'Suns' : 'of a Sun', note: `Visible light, compared with the Sun.${!unnamed && rank <= 20 ? ` From the Earth it is ${placing(rank)} star in the night sky.` : ''}` },
-    { key: 'seen', label: 'Seen from the Earth', value: star.appMag.toFixed(2).replace('-', '−'), unit: 'magnitude', note: sight },
+    { key: 'light', label: 'Light given out', value: lum >= 1.5 ? round2(lum) : lum > 0.67 ? 'About 1' : lum >= 0.095 ? round2(lum) : `1/${round2(1 / lum)}`, unit: lum > 0.67 && lum < 1.5 ? 'Sun' : lum >= 1.5 ? 'Suns' : 'of a Sun', note: `Visible light, compared with the Sun.${!unnamed && rank <= 20 ? ` From the Earth it is ${placing(rank)} star in the night sky.` : ''}` },
+    STAR_VARIABLES[star.slug]
+      ? { key: 'seen', label: 'Seen from the Earth', value: `${STAR_VARIABLES[star.slug].bright.toFixed(1)} to ${STAR_VARIABLES[star.slug].faint.toFixed(1)}`, unit: 'magnitude', note: rangeSight(STAR_VARIABLES[star.slug]) }
+      : { key: 'seen', label: 'Seen from the Earth', value: star.appMag.toFixed(2).replace('-', '−'), unit: 'magnitude', note: sight },
     ...(spect ? [{ key: 'type', label: 'Spectral type', value: esc(spect), note: colour ? `${colour.charAt(0).toUpperCase()}${colour.slice(1)}.` : undefined } as Cell] : []),
   ];
   const crumbs: [string, string][] = [['Tonight’s sky', '/sky'], ['Stars', '/stars'], ...(star.constellation ? [[star.constellation, `/stars/in/${slugOf(star.constellation)}`] as [string, string]] : [])];
@@ -282,10 +290,12 @@ export function starPage(star: PageStar): { html: string; title: string; descrip
     barHtml({ story: story ? '#story' : null, data: '#data', chart: byEye || star.distPc <= 6.13 ? '/atlas/stars' : null, go: `star:${star.index}`, sky: onChart ? `/sky?star=${star.index}` : null, lessonsAt: '#lessons' }, star.name),
     byEye ? '<p class="rec-now" data-now-top></p>' : '',
     `<section class="rec-top" id="data">
-      ${sizeFace() || `<figure class="rec-pic star-face"><canvas aria-hidden="true"></canvas><figcaption>${figcap({ kind: 'model', what: hasColour ? 'The star in its own colour, worked out from its measured colour index. It is not a photograph.' : 'This star\'s colour is not in the catalogue, so it is drawn plain white. It is not a photograph.', credit: 'Drawn by Heliocodex.' })}</figcaption></figure>`}
+      ${photoFace || sizeFace() || `<figure class="rec-pic star-face"><canvas aria-hidden="true"></canvas><figcaption>${figcap({ kind: 'model', what: hasColour ? 'The star in its own colour, worked out from its measured colour index. It is not a photograph.' : 'This star\'s colour is not in the catalogue, so it is drawn plain white. It is not a photograph.', credit: 'Drawn by Heliocodex.' })}</figcaption></figure>`}
       <div>${sheet(cells)}</div>
     </section>`,
     '<!--rail-->',
+    // where a picture takes the top of the page, the drawing of the star beside the Sun comes here instead
+    photo && sizeFace() ? row('Beside the Sun', sizeFace()) : '',
     story ? row('Its story', `<span id="story"></span>${story.paras.map((p) => `<p>${esc(p)}</p>`).join('')}<p class="src">Read more: ${story.sources.map(([l, u]) => `<a href="${u}" rel="noopener">${esc(l)}</a>`).join('; ')}.</p>`) : '',
     row('About these numbers', `<p>${lyText} light years means the light you see from ${it} tonight set off about ${lyText} years ago. Everything we know about it is that much out of date.${doubt ? ` ${doubt}` : ''}</p>
       <p>It gives out ${lumText}. Its brightness in our sky is magnitude ${star.appMag.toFixed(2).replace('-', '−')}: smaller numbers are brighter, and the faintest stars the eye can see are about 6.</p>

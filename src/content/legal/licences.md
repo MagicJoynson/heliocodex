@@ -56,6 +56,8 @@ The photographs on the planet pages are from NASA missions and photographers. Ea
 
 **Pictures others have processed.** The picture of Jupiter from Juno was processed by Kevin M. Gill from NASA’s data and is shared under a Creative Commons Attribution licence (CC BY). The picture of a water bear under an electron microscope, in the lesson on what life needs, is by Schokraie and others (2012) under [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/), lightened, turned round and cut down. Each has its full credit beside it.
 
+**Pictures at the top of star pages.** The NASA ones are credited, as on each page: Sirius to "NASA, H.E. Bond and E. Nelan (Space Telescope Science Institute, Baltimore, Md.); M. Barstow and M. Burleigh (University of Leicester, U.K.); and J.B. Holberg (University of Arizona)"; Zeta Ophiuchi to "NASA/JPL-Caltech"; the cloud beside Merope to "NASA/STScI/George H. Herbig and Theodore Simon (IfA, U. Hawaii)"; and Polaris and its companion, one panel cut from a larger sheet, to "NASA, ESA, N. Evans (Harvard-Smithsonian CfA), and H. Bond (STScI)". The others are from ESO and ESA/Hubble under CC BY 4.0, with the full credit under each.
+
 **Videos.** A few lessons carry a video made by NASA, mostly by its Goddard Space Flight Center and Scientific Visualization Studio, and hosted on NASA's own YouTube channels. Like NASA's photographs, NASA video is generally not subject to copyright in the United States, and its media guidelines apply: NASA is credited beside each video, and nothing here suggests that NASA endorses Heliocodex. The still picture shown before you press play is a frame from the same video. A video plays from YouTube only when you press its Play button; see [cookies and storage](/cookies) for what that does.
 
 ## 3. Maps and textures
@@ -210,6 +212,8 @@ We look at every message promptly, normally within 5 working days. Where somethi
 
 We update this page when we add a new source, picture or tool, and change the date at the top.
 
+- **25 December 2026, later.** Replaced the pictures of the Moon taken from the Lunar Reconnaissance Orbiter camera website, whose terms ask for permission for commercial use, with pictures from Galileo and Apollo 16.
+- **25 December 2026.** Added the credits for the pictures now at the top of some star pages.
 - **25 December 2026.** New maps of Mimas, Tethys, Enceladus and Rhea in the 3D view, from copies labelled public domain, and a fresh copy of the Ceres map.
 - **24 December 2026, evening.** The bright stars behind the planet scenes are now drawn from the HYG database in place of the Yale Bright Star Catalogue, which states no open licence. Added the Milky Way glow and two processed pictures, took out a typeface the site does not use, and noted when the licences were last read.
 - **24 December 2026, later.** Added the pages about planets round other stars: their figures from exoplanet.eu, and the picture of HR 8799 from the International Gemini Observatory.

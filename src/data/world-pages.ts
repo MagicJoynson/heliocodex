@@ -322,9 +322,9 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     lead: 'The Earth’s only natural satellite, and the only other world people have walked on.',
     temperature: { value: '−133 to 121 °C', note: 'From night to day at the equator. There is no air to even it out.' },
     picture: {
-      src: '/img/learn/moon-near-side-lro.jpg', width: 1100, height: 1100,
-      alt: 'The whole face of the Moon in grey, with large dark smooth patches across the upper half and bright, heavily cratered ground in the lower half.',
-      caption: '<b data-k="photograph">A photograph.</b> The side of the Moon that always faces the Earth, pieced together from about 1,300 pictures taken by NASA’s Lunar Reconnaissance Orbiter in December 2010. Credit: NASA/GSFC/Arizona State University.',
+      src: '/img/learn/moon-galileo-1992.jpg', width: 1100, height: 1100,
+      alt: 'The whole face of the Moon in strengthened colour, with dark blue-grey and greenish seas across the upper half and pale ground below, and white streaks spreading from a crater near the bottom.',
+      caption: '<b data-k="photograph">A photograph, with the colours made stronger.</b> The side of the Moon that always faces the Earth, from NASA’s Galileo spacecraft on 7 December 1992. The dark patches are plains of old lava. The bright streaks near the bottom spread from the crater Tycho. Credit: NASA/JPL/USGS.',
     },
     near: {
       src: '/img/learn/moon-daedalus-apollo11-1969.jpg', width: 1000, height: 1000,

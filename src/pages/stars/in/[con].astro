@@ -42,7 +42,7 @@ const shape: Shape = {
 const SHOWN = 40;
 const londonText = findingIt(shape, 51.5, 'London');
 const dot = (s: PageStar) => `background:rgb(${(s.bv === null ? [236, 231, 220] : tint(s.bv)).join(',')})`;
-const sight = (m: number) => (m <= 1.5 ? 'One of the brightest in the sky' : m <= 3.5 ? 'Easy to see' : m <= 5 ? 'Seen away from bright lights' : m <= 6.5 ? 'Just seen from a dark place' : 'Needs a telescope');
+const sight = (m: number) => (m <= 1.5 ? 'One of the brightest in the sky' : m <= 3.5 ? 'Easy to see' : m <= 5 ? 'Seen away from bright lights' : m <= 6.5 ? 'Just seen from a dark place' : m <= 9.5 ? 'Needs binoculars' : 'Needs a telescope');
 ---
 <Reading jsonld={recordLd({ path: `/stars/in/${slugOf(name)}`, name, description: `All ${byEye} stars in the constellation ${name} that the eye can see, brightest first.`, kind: 'A constellation', trail: [['Stars', '/stars'], ['Constellations', '/stars#constellations']] })} title={`The stars of ${name}`} path={`/stars/in/${slugOf(name)}`} description={`All ${byEye} stars in the constellation ${name} that the eye can see, brightest first, each with a page of its own.`}>
   <ConstellationMap name={name}>

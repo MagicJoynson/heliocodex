@@ -1,6 +1,6 @@
 // The spacecraft pages: each is a short, sourced account of one NASA mission. Every figure and date below is
-// from the mission's own NASA pages (the sources listed on each entry), and the pictures are ones already on the
-// site, with the credit and licence the sources page gives for them. "Status" is tied to a dated NASA statement,
+// from the mission's own NASA pages (the sources listed on each entry), and each picture's credit is printed
+// under it and listed on the sources page. "Status" is tied to a dated NASA statement,
 // and `asOf` is that date: a live figure such as a distance is never written here, because it would go stale.
 import type { Cell } from '../lib/record';
 
@@ -20,6 +20,8 @@ export interface Craft {
   picture?: { src: string; width: number; height: number; alt: string; caption: string };
   /** For the list of spacecraft, where the picture is shown small: a closer crop, if the whole one would lose its subject. */
   close?: Craft['picture'];
+  /** A second picture, shown with the first chapter: what the craft saw. */
+  also?: Craft['picture'];
   chapters: { title: string; paras: string[] }[];
   /** Pages on this site that go with it: [label, href]. */
   more: [string, string][];
@@ -47,14 +49,14 @@ export const CRAFT: Craft[] = [
       { key: 'type', label: 'Kind', value: 'Flyby probe', note: 'It never orbited anything. It flew past each planet once.' },
     ],
     picture: {
+      src: '/img/learn/voyager-1-encapsulation-1977.jpg', width: 864, height: 1100,
+      alt: 'A spacecraft with a large white dish and dark booms standing in a white hall beside tall work platforms.',
+      caption: '<b data-k="photograph">A photograph.</b> Voyager 1 being put back into its cover at Kennedy Space Center, August 1977. Credit: NASA/KSC.',
+    },
+    also: {
       src: '/img/learn/pale-blue-dot-voyager.jpg', width: 1100, height: 1088,
       alt: 'A grainy dark picture crossed by pale bands of light, with one tiny pale speck in the right-hand band.',
       caption: '<b data-k="photograph">A photograph, reprocessed in 2020 from the 1990 frames.</b> The Earth from 40 au away. Voyager 1 took the original on 14 February 1990 from beyond Neptune, 6 billion km out. The Earth is the pale speck in the right-hand band of light, which is sunlight scattered inside the camera. Credit: NASA/JPL-Caltech.',
-    },
-    close: {
-      src: '/img/learn/pale-blue-dot-close.jpg', width: 840, height: 630,
-      alt: 'A single small white dot in the middle of a faint band of light, on a dark, grainy background.',
-      caption: '<b data-k="photograph">A photograph, reprocessed in 2020 from the 1990 frames and cropped here.</b> The dot in the middle is the Earth, photographed by Voyager 1 on 14 February 1990 from 6 billion km away. The band of light is sunlight scattered inside the camera. Credit: NASA/JPL-Caltech.',
     },
     chapters: [
       { title: 'What it was built to do', paras: [
@@ -101,6 +103,11 @@ export const CRAFT: Craft[] = [
       { key: 'type', label: 'Kind', value: 'Flyby probe', note: 'Each planet was one pass, and gravity bent its path on to the next.' },
     ],
     picture: {
+      src: '/img/learn/voyager-2-encapsulation-1977.jpg', width: 869, height: 1100,
+      alt: 'A spacecraft with a white dish and dark booms being lowered into a clear protective cover, with tall work platforms round it.',
+      caption: '<b data-k="photograph">A photograph.</b> Voyager 2 being closed into its cover at Kennedy Space Center, August 1977. Credit: NASA/JPL-Caltech/KSC.',
+    },
+    also: {
       src: '/img/learn/neptune-voyager-2.jpg', width: 1100, height: 1098,
       alt: 'The deep blue globe of Neptune with a dark oval storm and thin white clouds.',
       caption: '<b data-k="photograph">A photograph, in made-up colours.</b> Neptune from Voyager 2 in August 1989, the only spacecraft to have been there. NASA made the picture from images taken through green and orange filters, and the blue is stronger than the eye would see. Credit: NASA/JPL.',
@@ -145,6 +152,11 @@ export const CRAFT: Craft[] = [
       { key: 'type', label: 'Kind', value: 'Orbiter and probe', note: 'It also dropped a probe into Jupiter’s atmosphere.' },
     ],
     picture: {
+      src: '/img/learn/galileo-checkout-1989.jpg', width: 880, height: 1100,
+      alt: 'A tall spacecraft topped by a dark dish, with workers in white suits round its base.',
+      caption: '<b data-k="photograph">A photograph.</b> Technicians at work on Galileo at Kennedy Space Center, July 1989, before it was joined to the rocket stage that sent it on from orbit. Credit: NASA/KSC.',
+    },
+    also: {
       src: '/img/learn/io-galileo-1999.jpg', width: 900, height: 900,
       alt: 'Io as a yellow, orange and pale green globe dotted with black spots and red rings.',
       caption: '<b data-k="photograph">A photograph, joined from many.</b> Io, from NASA’s Galileo spacecraft on 3 July 1999, in colours close to what the eye would see. Credit: NASA/JPL/University of Arizona.',
@@ -186,6 +198,11 @@ export const CRAFT: Craft[] = [
       { key: 'type', label: 'Kind', value: 'Orbiter and probe', note: 'The Cassini orbiter, and Huygens, a European lander for Titan.' },
     ],
     picture: {
+      src: '/img/learn/cassini-assembly-1997.jpg', width: 733, height: 1100,
+      alt: 'A very large spacecraft with a white dish on top, with technicians in white suits gathered round its lower half.',
+      caption: '<b data-k="photograph">A photograph.</b> Technicians preparing part of the Cassini orbiter to be joined to its engine section at Kennedy Space Center, July 1997. Credit: NASA/KSC.',
+    },
+    also: {
       src: '/img/learn/saturn-backlit-cassini-2013.jpg', width: 1400, height: 544,
       alt: 'The dark disc of Saturn with the Sun hidden behind it, circled by its glowing golden rings and by faint pale blue outer rings.',
       caption: '<b data-k="photograph">A photograph, joined from many.</b> Saturn from behind, with the Sun hidden by the planet, taken by the Cassini spacecraft on 19 July 2013. The colours are close to what the eye would see. Credit: NASA/JPL-Caltech/SSI.',
@@ -233,6 +250,11 @@ export const CRAFT: Craft[] = [
       { key: 'type', label: 'Kind', value: 'Flyby probe', note: 'Far too fast to stop or to orbit anything.' },
     ],
     picture: {
+      src: '/img/learn/new-horizons-assembly-2005.jpg', width: 730, height: 1100,
+      alt: 'A gold-covered spacecraft hanging from a crane while workers in white clean-room suits guide it.',
+      caption: '<b data-k="photograph">A photograph.</b> New Horizons, wrapped in gold insulation, being moved onto its upper rocket stage at Kennedy Space Center, December 2005. Credit: NASA/KSC.',
+    },
+    also: {
       src: '/img/learn/pluto-new-horizons.jpg', width: 1100, height: 1100,
       alt: 'The globe of Pluto: a large pale, smooth, heart-shaped plain on the right, dark reddish ground at the lower left, and cratered country round the edges.',
       caption: '<b data-k="photograph">A photograph.</b> Pluto on 14 July 2015, by NASA’s New Horizons spacecraft. The colours have been strengthened to bring out the differences across the surface, so this is not quite what the eye would see. Credit: NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute.',
@@ -275,6 +297,11 @@ export const CRAFT: Craft[] = [
       { key: 'type', label: 'Kind', value: 'Orbiter', note: 'It stays in orbit round Jupiter, swinging in to about 3,500 km above the cloud tops and out again.' },
     ],
     picture: {
+      src: '/img/learn/juno-solar-array-test-2011.jpg', width: 1100, height: 733,
+      alt: 'People in white clean-room suits beside a long, tall wing of dark solar panels joined to a spacecraft.',
+      caption: '<b data-k="photograph">A photograph.</b> One of Juno’s three solar wings being tested at Titusville, Florida, May 2011. Credit: NASA/Jack Pfaller.',
+    },
+    also: {
       src: '/img/learn/jupiter-juno-2019.jpg', width: 900, height: 900,
       alt: 'Jupiter as a banded ball of cream, tan and white swirling cloud, with the Great Red Spot near its upper right edge.',
       caption: '<b data-k="photograph">A photograph, with boosted colours.</b> Jupiter from NASA’s Juno spacecraft on 12 February 2019. Everything in view is cloud. The Great Red Spot, at upper right, is a storm wider than the Earth. Credit: NASA/JPL-Caltech/SwRI/MSSS, processed by Kevin M. Gill (CC BY).',
@@ -319,6 +346,11 @@ export const CRAFT: Craft[] = [
       { key: 'distance', label: 'Fastest', value: '690,000 km/h', note: 'The record speed, set on 24 December 2024, at its closest approach, about 6.1 million km above the Sun’s surface.' },
       { key: 'type', label: 'Kind', value: 'Sun probe', note: 'It flies through the Sun’s outer atmosphere, the corona, and out again, on an orbit that brings it back again and again.' },
     ],
+    picture: {
+      src: '/img/learn/parker-heat-shield-2018.jpg', width: 733, height: 1100,
+      alt: 'Workers on ladders lowering a large flat shield onto a tall spacecraft in a white room.',
+      caption: '<b data-k="photograph">A photograph.</b> The heat shield being fitted to Parker Solar Probe, June 2018. Credit: NASA/Glenn Benson.',
+    },
     chapters: [
       { title: 'What it was built to do', paras: [
         'The Sun’s outer atmosphere, the corona, is far hotter than the Sun’s visible surface, and the solar wind pours out of it. Nobody could tell where the wind really begins without going there. Parker Solar Probe was built to fly into it.',
