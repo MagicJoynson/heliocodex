@@ -889,7 +889,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   /** what is drawn from a model rather than measured, out where each place is */
   const PLACE_NOTES: Record<string, string> = {
     'solar-system': 'The Kuiper belt is drawn from a model. Its bodies are far too small to see from here',
-    'oort-cloud': 'The Oort cloud is drawn from a model; nobody has seen it, only comets that come from it',
+    'oort-cloud': 'The Oort cloud is drawn from a model. Nobody has seen it, only comets that come from it',
     neighbourhood: 'Real stars at their measured distances. Stars whose distance is not known are left out',
     'night-sky': 'Real stars at their measured distances, seen from outside the sky. The Pleiades and the Orion Nebula are each placed by one measured distance, so depth within them is drawn. The blue dust is from a photograph, laid flat',
     'milky-way': 'The galaxy’s shape is reconstructed from measurements made from inside it, because no one has seen it from outside. It is a model, and its points of light stand in for stars: they are not real ones',
@@ -908,7 +908,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   };
   function placeAt(fromSun: number, nearId: string): { id: string; band: Context['band'] } | null {
     const pc = fromSun / PC;
-    if (pc < 1) {
+    if (pc < 1.45) { // (the comet cloud is seen whole from a little over a parsec out)
       if (nearId !== 'sun' || fromSun < 50 * AU) return null;
       return fromSun < 2000 * AU ? { id: 'solar-system', band: 'system' } : { id: 'oort-cloud', band: 'interstellar' };
     }
@@ -1624,7 +1624,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   };
   const PLACES: Record<string, { centre: () => V3; dist: number; dir: () => V3; /** the way there is a plain pull back */ back?: boolean }> = {
     'solar-system': { centre: () => sunPos, dist: 60 * AU, dir: () => fromAbove(35) },
-    'oort-cloud': { centre: () => sunPos, dist: 100_000 * AU, dir: () => fromAbove(35) },
+    'oort-cloud': { centre: () => sunPos, dist: 285_000 * AU, dir: () => fromAbove(35) },
     neighbourhood: { centre: () => sunPos, dist: ly(30), dir: galNorth },
     'night-sky': { centre: () => sunPos, dist: ly(1500), dir: galNorth },
     'milky-way': { centre: () => scale(GAL_CENTRE, PC), dist: ly(150_000), dir: () => norm(add(scale(GAL_Z, Math.sin(0.7)), scale(GAL_X, -Math.cos(0.7)))) },

@@ -773,7 +773,10 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
       const ct = 2 * R.next() - 1, ph = R.next() * 2 * Math.PI, st = Math.sqrt(1 - ct * ct);
       return [r * st * Math.cos(ph) * AUpc, r * ct * flat * AUpc, r * st * Math.sin(ph) * AUpc];
     };
-    dots(Math.round(o.particles * 0.08), () => (R.next() < 0.35 ? sphere(2000 * Math.pow(10, R.next()), 0.45) : sphere(20_000 * Math.pow(5, R.next()), 1)), oortGain, [0.7, 0.78, 0.92], 0.28);
+    // Most of it is the wide, thin outer shell, weighted outwards so that from outside it reads as a hollow round cloud.
+    // The inner disc is drawn very faintly: heaped up at the middle it looked like a cluster of stars round the Sun
+    dots(Math.round(o.particles * 0.12), () => sphere(74_000 + 18_000 * R.next(), 1), oortGain, [0.5, 0.7, 1.0], 0.8, 2.0);
+    dots(Math.round(o.particles * 0.015), () => sphere(3000 * Math.pow(7, R.next()), 0.4), oortGain, [0.55, 0.72, 1.0], 0.12, 1.6);
   }
 
   // ---- names
@@ -1051,7 +1054,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
       kuiperGain.value = smooth(6 / 206_264.806, 25 / 206_264.806, dS) * (1 - smooth(600 / 206_264.806, 1800 / 206_264.806, dS)) * (view.bare ? 0 : 1); // gone before it closes up into a grey ring round the Sun
       // seen from further off than its own width the cloud's dots pile onto a few pixels, so they are dimmed as it shrinks:
       // from another star it must never outshine the Sun at its middle
-      oortGain.value = smooth(300 / 206_264.806, 3000 / 206_264.806, dS) * Math.min(1, (0.6 / Math.max(dS, 1e-9)) ** 3) * (1 - smooth(1.5, 6, dS)) * (view.quiet ? 0 : 1);
+      oortGain.value = smooth(300 / 206_264.806, 3000 / 206_264.806, dS) * Math.min(1, (1.5 / Math.max(dS, 1e-9)) ** 3) * (1 - smooth(1.5, 6, dS)) * (view.quiet ? 0 : 1);
     // the model of our galaxy, and the Local Group, take over from the painted Milky Way between 300 pc and 3 kpc out
     const out = smooth(300, 3000, dS);
     // and are put away again where the whole Local Group is no more than a pixel or two: a hundred thousand points were being worked out
@@ -1079,7 +1082,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     need(dS);
     for (const s of starSprites) s.visible = dS < 2e5;
     // the figures from beyond the planets, fading from the Oort cloud outwards (0.5 parsec) and gone by 5 parsecs, before they turn into a tangle
-    figGain.value = smooth(150 * AUpc, 2000 * AUpc, dS) * (0.04 + 0.13 * (1 - smooth(1, 12, dS))) * (1 - smooth(0.5, 5, dS));
+    figGain.value = smooth(150 * AUpc, 2000 * AUpc, dS) * (0.04 + 0.13 * (1 - smooth(1, 12, dS))) * (1 - smooth(0.5, 5, dS)) * (1 - 0.75 * smooth(0.5, 0.9, dS));
     // the patterns hold only as seen from near the Sun, so none is drawn beside another star
     if (view.discs?.length || view.pulling) figGain.value = 0;
     if (figures) figures.visible = figGain.value > 0.002;
@@ -1131,6 +1134,13 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
       // (only from outside it, where its ring can be seen as one)
       const out45 = smooth(40 / 206_264.806, 55 / 206_264.806, dS);
       for (const s of spots) if (tag('The Kuiper belt', s.d, kuiperGain.value * out45, view, 'belt')) break;
+    }
+    // the Oort cloud by name, at the top of its outer edge as you see it, once you are far enough out to see it whole
+    if (oortGain.value > 0.3 && dS > 0.3) {
+      const up: V3 = [0, 1, 0], c0 = rel([0, 0, 0]), n = norm(c0);
+      const side = norm([up[0] - n[0] * n[1], up[1] - n[1] * n[1], up[2] - n[2] * n[1]]);
+      const r = 92_000 / 206_264.806;
+      tag('The Oort cloud', [c0[0] + side[0] * r, c0[1] + side[1] * r, c0[2] + side[2] * r], oortGain.value * smooth(0.3, 0.7, dS), view, 'belt');
     }
     // the Sun's neighbours by name, faint or not, while you are among them
     const neighbours = smooth(0.3, 1.5, dS) * (1 - smooth(60, 150, dS));
