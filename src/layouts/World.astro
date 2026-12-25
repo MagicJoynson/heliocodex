@@ -425,7 +425,7 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
       /* an oval about twice as wide as the words, so there is neither a corner nor a side to see */
       .copy::before { content: ''; position: absolute; z-index: -1; pointer-events: none; inset: -42% -60%; --s: 4 7 12; background: radial-gradient(closest-side, rgb(var(--s) / var(--back, .7)) 46%, rgb(var(--s) / calc(var(--back, .7) * .93)) 58%, rgb(var(--s) / calc(var(--back, .7) * .78)) 68%, rgb(var(--s) / calc(var(--back, .7) * .5)) 79%, rgb(var(--s) / calc(var(--back, .7) * .22)) 89%, rgb(var(--s) / calc(var(--back, .7) * .06)) 96%, transparent); }
       /* on a phone the words fill the width: only the top and bottom can fade */
-      @media (max-width: 760px) { .copy::before { inset: -2.2rem -4.8rem; border-radius: 5rem; background: rgb(var(--s) / var(--back, .56)); filter: blur(1.7rem); } }
+      @media (max-width: 760px) { .copy::before { inset: -2.2rem -4.8rem; border-radius: 5rem; background: rgb(var(--s) / var(--back, .46)); filter: blur(1.7rem); } }
       .beat.wide .copy { max-width: 36rem; }
       h1, h2 { font-family: var(--display); font-weight: 400; margin: 0 0 .5em; line-height: 1.04; text-wrap: balance; }
       .copy p { margin: 0 0 1em; color: var(--ink); text-shadow: var(--tshadow); text-wrap: pretty; }

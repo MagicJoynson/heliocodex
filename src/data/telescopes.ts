@@ -7,12 +7,15 @@ import type { Craft } from './spacecraft';
 export interface Scope extends Craft {
   /** What to call the first date on the index: 'Launched' for a spacecraft, 'First look' for a telescope on the ground. */
   began?: string;
+  /** Where the operator's own pages disagree, and which figure we use. Shown with the sources. */
+  differs?: string;
 }
 
 export const SCOPES: Scope[] = [
   {
     id: 'hubble',
     checked: { what: 'The launch date, mirror width, height and time per orbit', on: '24 December 2026' },
+    differs: 'NASA’s Hubble pages give its height as 483 km, or 300 miles. NASA’s Webb pages give 560 km and 600 km, and we have not found a page that explains the difference, so we use the Hubble pages’ figure.',
     name: 'Hubble Space Telescope',
     kind: 'Space telescope, NASA',
     launched: '1990-04-24',
