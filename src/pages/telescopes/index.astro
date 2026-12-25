@@ -11,7 +11,7 @@ const when = (iso: string) => new Date(iso + 'T12:00:00Z').toLocaleDateString('e
 const looks = LOOKS.map((l) => ({ ...l, scope: SCOPES.find((s) => s.id === l.id)! }));
 ---
 <Reading title="Telescopes" path="/telescopes" description="What the great telescopes saw: one picture each from Webb, Hubble, Chandra, the Vera C. Rubin Observatory and Gaia, from a speck of sky to the whole of it.">
-  <OpenPhoto id="vlt-lasers" photo={SECTION_PHOTOS['vlt-lasers']} name="The telescopes that went to look" kind="The Very Large Telescope at work" kindHref="/learn/telescopes">
+  <OpenPhoto id="vlt-lasers" photo={SECTION_PHOTOS['vlt-lasers']} name="What the telescopes see" kind="The Very Large Telescope at work" kindHref="/learn/telescopes">
     <p>Each telescope sees a different sky. Here is one picture from each of five, starting with a patch you could hide behind a grain of sand at arm’s length, and ending with the whole sky.</p>
   </OpenPhoto>
   <ol class="looks">

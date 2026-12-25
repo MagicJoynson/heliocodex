@@ -1,0 +1,36 @@
+---
+// One spacecraft's path, drawn to scale from above, with a small photograph of each world at the place it met it.
+import paths from '../data/craft-paths.json';
+import type { Stop } from '../data/craft-routes';
+interface Props { id: string; stops: Stop[]; alt: string; endName?: string; }
+const { id, stops, alt, endName } = Astro.props;
+const d = (paths as any)[id] as { w: number; h: number; path: string; orbits: string[]; years: number[][]; stops: number[][]; end: number[]; sun: number[] };
+const R = d.h > 900 ? 34 : 30;
+const spot = (s: Stop, [x, y]: number[]) => ({  up: [x, y - R - 14, 'middle'], down: [x, y + R + 8, 'middle', 1], left: [x - R - 12, y, 'end', .35], right: [x + R + 12, y, 'start', .35] }[s.side ?? 'up'] as [number, number, string, number?]);
+const inside = ([x, y]: number[]) => x > 0 && x < d.w && y > 0 && y < d.h;
+---
+<svg class="cr" viewBox={`0 0 ${d.w} ${d.h}`} role="img" aria-label={alt}>
+  <defs>
+    <clipPath id={`cr-${id}`} clipPathUnits="objectBoundingBox"><circle cx=".5" cy=".5" r=".5" /></clipPath>
+  </defs>
+  <g class="cr-orbits">{d.orbits.map((o) => <path d={o} />)}</g>
+  <path class="cr-path" d={d.path} />
+  {d.years.filter(inside).map(([x, y]) => <circle class="cr-year" cx={x} cy={y} r="3.6" />)}
+  <circle class="cr-sun" cx={d.sun[0]} cy={d.sun[1]} r="8" />
+  {inside(d.end) && endName && (
+    <g><circle class="cr-end" cx={d.end[0]} cy={d.end[1]} r="9" /><text x={d.end[0]} y={d.end[1]} dy="1.7em" text-anchor="middle">{endName}</text></g>
+  )}
+  {stops.map((s, i) => {
+    if (!s.img) return null;
+    const [x, y] = d.stops[i], [tx, ty, anchor, dy = 0] = spot(s, d.stops[i]);
+    return (
+      <g>
+        <circle class="cr-back" cx={x} cy={y} r={R + 3} />
+        {s.img === 'saturn'
+          ? <image href="/img/thumbs/saturn-clear.webp" x={x - R * 1.5} y={y - R * 1.5} width={R * 3} height={R * 3} />
+          : <image href={`/img/thumbs/${s.img}.jpg`} x={x - R} y={y - R} width={R * 2} height={R * 2} clip-path={`url(#cr-${id})`} />}
+        <text x={tx} y={ty} dy={`${dy}em`} text-anchor={anchor}>{s.name}</text>
+      </g>
+    );
+  })}
+</svg>
