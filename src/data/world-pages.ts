@@ -28,6 +28,11 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
       alt: 'A sea-green globe with soft dark bands across its middle, forming a sideways letter H, and a few sharper rectangular patches near its left edge.',
       caption: '<b data-k="photograph">A photograph, in infrared light.</b> Titan seen through its haze by NASA’s Cassini spacecraft on 13 November 2015. Infrared light passes through the haze that hides the ground in ordinary light. The dark bands are fields of dunes, and the sharper patches are parts seen from closer. The colours were chosen, each standing for one wavelength of infrared. Credit: NASA/JPL/University of Arizona/University of Idaho.',
     },
+    near: {
+      src: '/img/learn/titan-lakes-cassini-radar-2006.jpg', width: 1100, height: 1143,
+      alt: 'Flat tan ground scattered with irregular dark blue lakes, the largest filling the lower right corner.',
+      caption: '<b data-k="composite">A radar picture.</b> Lakes of liquid near Titan’s north pole, mapped through the haze by NASA’s Cassini spacecraft on 22 July 2006. The colours are added: smooth liquid returns little radar and is tinted blue. The strip this is cut from is about 140 km across. Credit: NASA/JPL-Caltech/USGS.',
+    },
     chapters: [
       { title: 'What it looks like up close', paras: [
         'From outside, Titan is a featureless orange ball. Its air is thick with a haze of carbon-rich dust that hides the ground completely in ordinary light. The Cassini spacecraft saw through it with radar and with infrared cameras, and found a world that looks surprisingly like the Earth: dunes, river channels, lakes and seas, mountains and plains.',
@@ -111,6 +116,11 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
       src: '/img/learn/io-galileo-1999.jpg', width: 900, height: 900,
       alt: 'Io as a yellow, orange and pale green globe dotted with black spots and red rings.',
       caption: '<b data-k="photograph">A photograph, stitched together from many.</b> Io, from NASA’s Galileo spacecraft on 3 July 1999, in colours close to what the eye would see. The dark spots are volcanoes. Credit: NASA/JPL/University of Arizona.',
+    },
+    near: {
+      src: '/img/learn/io-tupan-patera-galileo-2001.jpg', width: 736, height: 680,
+      alt: 'A volcanic crater seen from above, its floor patched in bright orange, red and dark green, set in pale yellow ground.',
+      caption: '<b data-k="photograph">A photograph.</b> Tupan Patera, a volcanic crater on Io about 75 km across, taken by NASA’s Galileo spacecraft in October 2001. The colours are only a little stronger than the eye would see, and the red includes some infrared light. Credit: NASA/JPL/University of Arizona.',
     },
     chapters: [
       { title: 'What it looks like up close', paras: [
@@ -236,6 +246,11 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
       alt: 'The dark edge of a moon with bright jets of spray rising from it into space.',
       caption: '<b data-k="photograph">A photograph.</b> Jets of water from the hidden ocean of Enceladus, lit from behind by the Sun. Two pictures by NASA’s Cassini spacecraft joined together. Credit: NASA/JPL/Space Science Institute.',
     },
+    near: {
+      src: '/img/learn/enceladus-south-cassini-2009.jpg', width: 1100, height: 508,
+      alt: 'Icy ground folded into dense ridges and long cracks that bend and cross one another.',
+      caption: '<b data-k="composite">A composite.</b> Cracked ice near the south pole of Enceladus, pieced together from pictures taken by NASA’s Cassini spacecraft on 21 November 2009. The part shown is about 90 km from side to side. Credit: NASA/JPL/Space Science Institute.',
+    },
     chapters: [
       { title: 'What it looks like up close', paras: [
         'Enceladus is a small, brilliant white ball of ice. It reflects nearly all the sunlight that falls on it, more than any other large body in the Solar System, because its surface is kept coated in fresh snow.',
@@ -271,6 +286,11 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
       alt: 'A lit crescent-shaped part of a globe, pinkish and pale grey, its lower half covered in bright patchy frost and its upper half in a wrinkled texture.',
       caption: '<b data-k="photograph">A photograph, stitched together from many.</b> Triton from NASA’s Voyager 2 in August 1989. The colours were made from pictures through orange, violet and ultraviolet filters, so they are close to, but not exactly, what the eye would see. The pale frost at the bottom is the southern ice cap. Credit: NASA/JPL/USGS.',
     },
+    near: {
+      src: '/img/learn/triton-north-voyager2-1989.jpg', width: 935, height: 772,
+      alt: 'Low cliffs and winding ridges in grey ground under a low Sun, with one small fresh crater on a smooth plain to the right.',
+      caption: '<b data-k="photograph">A photograph.</b> Triton’s northern half, taken by NASA’s Voyager 2 in August 1989 from less than 80,000 km. The Sun is low, so shadows pick out the cliffs. The smooth plain on the right has a single fresh impact crater. Credit: NASA/JPL.',
+    },
     chapters: [
       { title: 'What it looks like up close', paras: [
         'Triton is pink-grey and very cold, about −235 °C at the surface, one of the coldest places ever measured in the Solar System. Much of what Voyager 2 saw was a wrinkled plain that the scientists called cantaloupe terrain, after the skin of the melon.',
@@ -305,6 +325,11 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
       src: '/img/learn/moon-near-side-lro.jpg', width: 1100, height: 1100,
       alt: 'The whole face of the Moon in grey, with large dark smooth patches across the upper half and bright, heavily cratered ground in the lower half.',
       caption: '<b data-k="photograph">A photograph.</b> The side of the Moon that always faces the Earth, pieced together from about 1,300 pictures taken by NASA’s Lunar Reconnaissance Orbiter in December 2010. Credit: NASA/GSFC/Arizona State University.',
+    },
+    near: {
+      src: '/img/learn/moon-tycho-peak-lro-2011.jpg', width: 1000, height: 1000,
+      alt: 'A rocky summit seen at a slant, with a single large rounded boulder sitting in a hollow near the top.',
+      caption: '<b data-k="photograph">A photograph.</b> The top of the central peak of the crater Tycho, seen at a slant by NASA’s Lunar Reconnaissance Orbiter in 2011. The picture is about 1,200 m wide and the big boulder near the top about 120 m. Credit: NASA/GSFC/Arizona State University.',
     },
     chapters: [
       { title: 'What it looks like up close', paras: [
@@ -342,6 +367,11 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
       alt: 'The globe of Pluto: a large pale, smooth, heart-shaped plain on the right, dark reddish ground at the lower left, and cratered country round the rest.',
       caption: '<b data-k="photograph">A photograph, with the colours stretched.</b> Pluto on 14 July 2015, from NASA’s New Horizons spacecraft, which combined blue, red and infrared pictures. The colours are enhanced so that the differences between one kind of ground and another show up. The pale heart is Sputnik Planitia. Credit: NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute.',
     },
+    near: {
+      src: '/img/learn/pluto-mountains-new-horizons-2015.jpg', width: 1100, height: 707,
+      alt: 'Jagged mountains beside a smooth plain, seen at a low angle to the curved horizon, with thin layers of haze above.',
+      caption: '<b data-k="photograph">A photograph.</b> Mountains up to 3,500 m high beside the ice plain Sputnik Planitia, taken by NASA’s New Horizons 15 minutes after its closest pass on 14 July 2015, looking back towards the Sun. The scene is 380 km across. Credit: NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute.',
+    },
     chapters: [
       { title: 'What it looks like', paras: [
         'Until 2015 Pluto was a smudge of a few pixels. Then New Horizons flew past and showed a world with more kinds of country than anyone had guessed. The most striking is a bright plain about 1,000 km across, shaped like a heart and named Sputnik Planitia. It is a sheet of frozen nitrogen with almost no craters, which means it is young, probably less than 10 million years old, and still being renewed. The ice slowly turns over in cells a few tens of kilometres wide, rather like a pan of thick porridge on a very low heat.',
@@ -378,6 +408,11 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
       alt: 'A grey globe with a rust-red cap at the top, a broad belt of cracked ground across its middle and craters scattered below.',
       caption: '<b data-k="photograph">A photograph, with the colours stretched.</b> Charon just before the closest approach of NASA’s New Horizons spacecraft on 14 July 2015. Blue, red and infrared pictures were combined, and the colours are enhanced to bring out differences in the ground. Credit: NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute.',
     },
+    near: {
+      src: '/img/learn/charon-canyons-new-horizons-2015.jpg', width: 905, height: 1110,
+      alt: 'Cratered grey ground broken by a belt of deep canyons and cliffs, with a smoother plain below.',
+      caption: '<b data-k="composite">A composite.</b> Canyons across Charon, with the plain Vulcan Planitia below them, from pictures taken by NASA’s New Horizons on 14 July 2015. The colour is added from a second camera and made stronger. Details down to about 0.8 km can be seen. Credit: NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute.',
+    },
     chapters: [
       { title: 'What it looks like up close', paras: [
         'Charon is a grey ball of ice, and it was expected to be dull. It is not. Round its middle runs a belt of cliffs and canyons, one of them, Serenity Chasma, several kilometres deep. South of the belt lies a smoother plain with far fewer craters, as if the surface had been renewed.',
@@ -410,6 +445,11 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
       src: '/img/learn/ceres-dawn.jpg', width: 1100, height: 1100,
       alt: 'A grey, round, heavily cratered world, with a small cluster of brilliant white spots inside one crater near the middle.',
       caption: '<b data-k="photograph">A photograph, stitched together from many.</b> Ceres from NASA’s Dawn spacecraft, a view centred on Occator crater, put together from pictures taken from about 385 km up. The bright spots are salt left behind by seeping brine. Credit: NASA/JPL-Caltech/UCLA/MPS/DLR/IDA.',
+    },
+    near: {
+      src: '/img/learn/ceres-occator-dawn-2018.jpg', width: 1100, height: 1131,
+      alt: 'Dark ground with several brilliant white patches, the largest crossed by thin dark cracks.',
+      caption: '<b data-k="composite">A composite.</b> Bright salt deposits on the floor of Occator crater, taken by NASA’s Dawn spacecraft from as low as 34 km and laid over a slightly less sharp view. Published in 2018. Credit: NASA/JPL-Caltech/UCLA/MPS/DLR/IDA/PSI.',
     },
     chapters: [
       { title: 'What it looks like', paras: [
@@ -446,6 +486,11 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
       src: '/img/learn/vesta-dawn-2011.jpg', width: 900, height: 882,
       alt: 'A grey, battered, not quite round world covered in craters, with long grooves running round its middle.',
       caption: '<b data-k="photograph">A photograph.</b> Vesta on 24 July 2011, from NASA’s Dawn spacecraft at a distance of about 5,200 km. The long grooves run parallel to the equator. Credit: NASA/JPL-Caltech/UCLA/MPS/DLR/IDA.',
+    },
+    near: {
+      src: '/img/learn/vesta-snowman-dawn-2011.jpg', width: 1100, height: 585,
+      alt: 'Three round craters in a row, the largest at the bottom, on grooved and pitted grey ground.',
+      caption: '<b data-k="photograph">A photograph.</b> Three craters nicknamed the Snowman, taken by NASA’s Dawn spacecraft on 24 July 2011 from about 5,200 km. The yellow bar is 15 km long. Credit: NASA/JPL-Caltech/UCLA/MPS/DLR/IDA.',
     },
     chapters: [
       { title: 'What it looks like', paras: [
@@ -612,6 +657,11 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
       src: '/img/learn/miranda-voyager2-1986.jpg', width: 571, height: 574,
       alt: 'A grey, round moon crossed by a patchwork of ridged and grooved ground, with a band of grooved, striped ground on the left, a bright chevron at the bottom and craters scattered over the rest.',
       caption: '<b data-k="photograph">A photograph.</b> Miranda on 24 January 1986, from NASA’s Voyager 2 spacecraft. Voyager passed closer to Miranda than to any other moon of Uranus. Only the south, which was lit by the Sun, was seen. Credit: NASA/JPL-Caltech.',
+    },
+    near: {
+      src: '/img/learn/miranda-verona-voyager2-1986.jpg', width: 1016, height: 1002,
+      alt: 'Ridges, grooves and a great bright cliff face falling into black shadow.',
+      caption: '<b data-k="photograph">A photograph.</b> A great cliff on Miranda, below and right of centre, taken by NASA’s Voyager 2 on 24 January 1986 from 36,250 km. It may be 5 km high. Credit: NASA/JPL.',
     },
     chapters: [
       { title: 'What it looks like up close', paras: [
@@ -1219,6 +1269,11 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
       alt: 'A grey, rough-surfaced, two-lobed rock against black: a smaller lump on the left joined by a narrow neck to a larger lump on the right, with sharp shadows.',
       caption: '<b data-k="photograph">A photograph.</b> The nucleus of comet 67P from about 83 km away on 20 August 2014, taken by the navigation camera of ESA’s Rosetta spacecraft. The whole nucleus is about 4 km across. Credit: ESA/Rosetta/NAVCAM, <a href="https://creativecommons.org/licenses/by-sa/3.0/igo/">CC BY-SA 3.0 IGO</a>. Recompressed, otherwise unchanged.',
     },
+    near: {
+      src: '/img/learn/comet-67p-close-rosetta-2014.jpg', width: 1024, height: 1024,
+      alt: 'Sharp cliffs, boulders and dusty slopes lit hard from one side against deep black shadow.',
+      caption: '<b data-k="photograph">A photograph.</b> Cliffs and boulders on comet 67P, taken by the navigation camera of ESA’s Rosetta on 19 October 2014 from about 8 km above the surface. The picture is about 800 m across. Credit: ESA/Rosetta/NAVCAM, <a href="https://creativecommons.org/licenses/by-sa/3.0/igo/" rel="license noopener">CC BY-SA IGO 3.0</a>; resized.',
+    },
     chapters: [
       { title: 'Its tail and its head', paras: [
         'The solid part of the comet, its nucleus, is about 4 km long. It is made of two lobes with a narrow neck between them, probably two separate comets that touched gently long ago and stuck. Its surface is very dark, with cliffs, boulders, pits and flat dusty plains, and from some of the pits jets of dust and gas burst out when the Sun warms them.',
@@ -1457,6 +1512,11 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
   },
   arrokoth: {
     lead: 'A small icy world in the Kuiper belt, shaped like two joined balls, the most distant place a spacecraft has looked at closely.',
+    near: {
+      src: '/img/learn/arrokoth-new-horizons-2019.jpg', width: 1100, height: 816,
+      alt: 'A body made of two rounded lobes joined by a narrow bright neck, one smaller and one larger.',
+      caption: '<b data-k="composite">A composite.</b> Arrokoth from 6,628 km, nine pictures from NASA’s New Horizons added together, taken on 1 January 2019. Details of about 33 m can be seen. Credit: NASA/Johns Hopkins Applied Physics Laboratory/Southwest Research Institute/National Optical Astronomy Observatory.',
+    },
     chapters: [
       { title: 'What it looks like', paras: [
         'It is about 36 km long and is made of two lobes joined at a narrow neck, like a snowman or a peanut. The larger lobe is about one and a half times as long as the smaller. It is red, with brighter patches near the neck.',
