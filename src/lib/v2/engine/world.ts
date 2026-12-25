@@ -1651,6 +1651,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     },
     registerLayer(layer: Layer) {
       layers.add(layer);
+      if (view) layer.composed?.(view.from); // a layer that arrives after the view was composed still has to be told
       const holder = new THREE.Group();
       layerRoot.add(holder);
       layer.attach(holder);
