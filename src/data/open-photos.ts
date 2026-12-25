@@ -7,6 +7,8 @@
 export interface OpenPhoto {
   width: number; height: number; tallWidth: number; tallHeight: number;
   widest: number;
+  /** the shape the picture is cut to on an ordinary window, where that is taller than the photograph itself: a panorama may lose its empty ends */
+  shape?: number;
   /** empty black under the picture on a phone, as a share of its height, so that the name does not cover the subject */
   under?: number;
   /** where the subject sits, as object-position */
@@ -26,6 +28,8 @@ export interface OpenPhoto {
   credit: string;
   source: string;
   licenceRead: string;
+  /** what the picture shows, for the Sources page, where the id is not the name of an object */
+  name?: string;
   /** the chapter that takes the picture the page used to open on, when that is a different photograph ('*' is the first chapter, on a world's page) */
   oldPhotoIn?: string;
 }
@@ -185,5 +189,16 @@ export const OPEN_PHOTOS: Record<string, OpenPhoto> = {
     caption: 'Charon just before the closest approach of NASA’s New Horizons spacecraft on 14 July 2015. Blue, red and infrared pictures were combined, and the colours are enhanced to bring out differences in the ground.',
     credit: 'NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute', source: 'https://science.nasa.gov/photojournal/charon-in-enhanced-color/', licenceRead: '2026-12-25',
     changed: 'cut down in size, with black added at the sides',
+  },
+};
+
+/** The photographs that whole sections open on, by the id of the file. Galaxies and nebulae opens on `andromeda-galaxy` above. */
+export const SECTION_PHOTOS: Record<string, OpenPhoto> = {
+  'saturn-backlit': {
+    name: 'Saturn from behind', width: 3200, height: 1244, tallWidth: 1170, tallHeight: 952, widest: 2.57, shape: 2.1, under: .36, at: '50% 50%', shade: .6, middle: [.5, .54],
+    alt: 'The dark disc of Saturn with the Sun hidden behind it, circled by golden rings and by wide, faint blue rings outside them.',
+    kind: 'composite', kindSays: 'A photograph, joined from many.',
+    caption: 'Saturn with the Sun behind it, taken by the Cassini spacecraft on 19 July 2013. It is joined from 141 pictures, in natural colour.',
+    credit: 'NASA/JPL-Caltech/SSI', source: 'https://images.nasa.gov/details/PIA17172', licenceRead: '2026-12-25',
   },
 };

@@ -13,6 +13,11 @@ body:has(.op) { overflow-x: clip; }
 .op-words .crumbs { margin: 0 0 .3rem; }
 .op-words h1 { font: 300 clamp(2.6rem, 5.2vw, 4.7rem)/1.02 var(--r-serif); letter-spacing: -.015em; margin: 0; color: var(--ink); max-width: 13em; text-wrap: balance; }
 .op-kind { font: 400 clamp(1.05rem, 1rem + .3vw, 1.3rem)/1.35 var(--r-serif); color: var(--accent); margin: .5rem 0 0; }
+/* on a section's page the line names the picture and leads to it */
+.op-kind a { display: inline-flex; align-items: center; min-height: 44px; margin: -.5rem 0; color: inherit; text-underline-offset: .2em; }
+.op-lead p { margin: 0; }
+.op-section { margin-bottom: clamp(1.8rem, 3vw, 2.8rem); }
+@media (min-width: 1100px) { .op-section h1 { max-width: none; } }
 .op-open { grid-column: 2; grid-row: 2; justify-self: end; align-self: start; margin-top: .8rem; display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; box-sizing: border-box; font: 400 1.0625rem/1.2 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink); text-decoration: none; border: 1px solid rgba(235, 230, 219, .55); border-radius: 999px; }
 .op-open:hover { border-color: var(--accent); color: var(--accent); }
 .op a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }

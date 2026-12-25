@@ -190,6 +190,12 @@ export const CRAFT: Craft[] = [
       alt: 'The dark disc of Saturn with the Sun hidden behind it, circled by its glowing golden rings and by faint pale blue outer rings.',
       caption: '<b data-k="photograph">A photograph, joined from many.</b> Saturn from behind, with the Sun hidden by the planet, taken by the Cassini spacecraft on 19 July 2013. The colours are close to what the eye would see. Credit: NASA/JPL-Caltech/SSI.',
     },
+    // the list of spacecraft opens on the picture above, so its row shows the jets
+    close: {
+      src: '/img/learn/enceladus-jets-cassini.jpg', width: 1100, height: 680,
+      alt: 'The dark edge of a moon with bright jets of spray rising from it into space.',
+      caption: '<b data-k="photograph">A photograph.</b> Jets of water from the hidden ocean of Enceladus, lit from behind by the Sun. Two pictures by NASA’s Cassini spacecraft joined together. Credit: NASA/JPL/Space Science Institute.',
+    },
     chapters: [
       { title: 'What it was built to do', paras: [
         'Cassini–Huygens was a joint mission of NASA, the European Space Agency and the Italian Space Agency. It was two craft in one: the Cassini orbiter, to study Saturn, its rings and its moons for years, and Huygens, a probe built by Europe to go down through the thick air of Titan, Saturn’s biggest moon.',

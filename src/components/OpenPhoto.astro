@@ -6,13 +6,14 @@ import type { OpenPhoto } from '../data/open-photos';
 import '../styles/crumbs.css';
 import '../styles/open-photo.css';
 import '../styles/picture-view.css';
-interface Props { id: string; photo: OpenPhoto; crumbs: [string, string][]; name: string; kind: string; lead?: string; bar: string }
-const { id, photo: p, crumbs, name, kind, lead, bar } = Astro.props;
+// An object's page has a trail, a kind and a bar of tabs. A section's page has none of them: `kind` can be a link to the object in the picture (`kindHref`), and its lead comes in the slot, since it may hold links.
+interface Props { id: string; photo: OpenPhoto; crumbs?: [string, string][]; name: string; kind?: string; kindHref?: string; lead?: string; bar?: string }
+const { id, photo: p, crumbs, name, kind, kindHref, lead, bar } = Astro.props;
 const src = `/img/open/${id}.webp`, tall = `/img/open/${id}-tall.webp`;
-const shape = p.width / p.height;
+const shape = p.shape ?? p.width / p.height;
 const cap = `<b data-k="${p.kind}">${p.kindSays}</b> ${p.caption} <span class="op-credit">Credit: <a href="${p.source}" rel="noopener">${p.credit.replace(/&/g, '&amp;')}</a>${p.changed ? `, ${p.changed}` : p.credit.endsWith('CC BY 4.0') ? ', cut down in size' : ''}.</span>`;
 ---
-<header class="op">
+<header class:list={['op', { 'op-section': !bar }]}>
   <figure class="op-fig">
     <div class="op-band" style={`--shape:${shape.toFixed(4)};--widest:${p.widest};--at:${p.at};--shift:${(p.shift ?? 0) * 100}vw;--shade:${p.shade ?? (p.shift ? .5 : 1)};--pic:${p.under ? (100 / (1 + p.under)).toFixed(1) : 126}%;--tall:${p.tallWidth} / ${Math.round(p.tallHeight * (1 + (p.under ?? 0)))}`}>
       <picture>
@@ -20,22 +21,23 @@ const cap = `<b data-k="${p.kind}">${p.kindSays}</b> ${p.caption} <span class="o
         <img class="op-img" src={src} data-steps="1280 1920" sizes={`(max-width: 760px) 100vw, min(100vw, calc((100svh - 9.9rem) * ${Math.max(p.widest, shape)}))`} alt={p.alt} width={p.width} height={p.height} fetchpriority="high" />
       </picture>
       <div class="op-words">
-        <nav class="crumbs" aria-label="Breadcrumb"><ol>
+        {crumbs && <nav class="crumbs" aria-label="Breadcrumb"><ol>
           {crumbs.map(([t, h]) => <li><a href={h}>{t}</a><span class="sep" aria-hidden="true">/</span></li>)}
           <li><span aria-current="page">{name}</span></li>
-        </ol></nav>
+        </ol></nav>}
         <h1>{name}</h1>
-        <p class="op-kind">{kind}</p>
+        {kind && <p class="op-kind">{kindHref ? <a href={kindHref}>{kind}</a> : kind}</p>}
       </div>
     </div>
     <a class="op-open" href={src} data-picture data-w={p.width} data-h={p.height} data-middle={p.middle.join(' ')}>See it full screen</a>
     {/* before the caption, so that on a phone the first words after the name say what the object is; a wide window puts it under the caption */}
     {lead && <p class="rec-lead op-lead">{lead}</p>}
+    {Astro.slots.has('default') && <div class="op-lead"><slot /></div>}
     <figcaption set:html={cap} />
   </figure>
-  <div class="op-under">
+  {bar && <div class="op-under">
     <Fragment set:html={bylineHtml()} />
     <Fragment set:html={bar} />
-  </div>
+  </div>}
 </header>
 <script>import '../lib/picture-view';</script>
