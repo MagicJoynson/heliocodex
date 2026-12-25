@@ -101,7 +101,7 @@ export function createOnceRound(o: { sharp: boolean; still: boolean }): Ride {
   const rim = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
   const side = (normalView as any).dot(positionViewDirection).abs();
   rim.colorNode = vec3(0.5, 0.09, 0.02);
-  rim.opacityNode = pow(smoothstep(0, 0.4, side), float(2)).mul(smoothstep(0.62, 0.4, side)).mul(0.55);
+  rim.opacityNode = pow(smoothstep(0, 0.4, side), float(2)).mul(smoothstep(0.62, 0.4, side)).mul(0.2);
   const edge = new THREE.Mesh(new THREE.SphereGeometry(1.06, 128, 96), rim);
   edge.matrixAutoUpdate = false;
   edge.frustumCulled = false;
@@ -155,7 +155,8 @@ export function createOnceRound(o: { sharp: boolean; still: boolean }): Ride {
       slowed: '',
       paused,
       rate: null,
-      map: 1,
+      // a phone has no room for the drawing of the orbit: the words say where you are
+      map: small ? 0 : 1,
     };
   };
 

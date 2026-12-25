@@ -414,7 +414,7 @@ export function planetSurface(p: { radiusKm: number; tempK: number; kind: Planet
         const hot = smoothstep(-0.2, 1, sun).mul(facing.mul(0.3).add(0.7)).add(gaps.mul(0.05)).add(deep.mul(0.06));
         // one unbroken fade: each colour rises by its own power of the heat, so red comes first and yellow last
         const h = hot.clamp(0, 1.04);
-        const fire: N = vec3(pow(h, float(1.7)).mul(1.3), pow(h, float(3.6)).mul(0.78), pow(h, float(6)).mul(0.33));
+        const fire: N = (vec3 as any)(pow(h, float(1.7)).mul(1.3), pow(h, float(3.6)).mul(0.78), pow(h, float(6)).mul(0.33));
         glow = fire.mul(smoothstep(-0.3, 0.3, sun));
         surface = colour([0.0005, 0.0003, 0.0003]);
         haze = [0, 0, 0];
