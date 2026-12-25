@@ -6,7 +6,7 @@
 //   illustrative  drawn for the view; it gives the look, not a measured surface
 // Positions, sizes and orbits of all the bodies are measured (JPL); this line is about the surface that is drawn.
 export type DrawnKind = 'measured' | 'reconstructed' | 'illustrative';
-export interface Drawn { kind: DrawnKind; /** a few words for the quiet line */ short: string; line: string }
+export interface Drawn { kind: DrawnKind; /** a few words for the quiet line */ short: string; line: string; /** said on a phone's top line, where the rest does not show */ tag?: string }
 
 const SSS = 'as put together by Solar System Scope';
 export const DRAWN: Record<string, Drawn> = {
@@ -32,6 +32,10 @@ export const DRAWN: Record<string, Drawn> = {
   pluto: { kind: 'reconstructed', short: 'New Horizons; enhanced colour, south unseen', line: 'A New Horizons colour mosaic from 2015, its enhanced colour turned down, though still not exactly what the eye would see. The plain south has never been seen, and the soft parts were only seen from a long way off' },
   ceres: { kind: 'reconstructed', short: 'Dawn pictures', line: 'A mosaic of pictures from NASA’s Dawn spacecraft (2015), in grey with its contrast raised. A small patch at the south pole was in darkness and is filled with a plain tone' },
   vesta: { kind: 'reconstructed', short: 'Dawn; far north unseen', line: 'A mosaic of pictures from NASA’s Dawn spacecraft (2011 and 2012), in grey. The far north was in darkness then and is left plain. It is drawn on a ball; the real Vesta is not round' },
+  // small bodies drawn on their true shapes (scripts/shape-models.py)
+  bennu: { kind: 'measured', short: 'OSIRIS-REx shape and pictures', line: 'The mosaic of pictures from NASA’s OSIRIS-REx spacecraft (University of Arizona; Bennett et al. 2020), made brighter, on the shape those pictures measured. Hollows under boulders are filled' },
+  eros: { kind: 'illustrative', short: 'measured shape and craters, patches drawn', line: 'The shape and craters were measured from the pictures of NASA’s NEAR Shoemaker (as a model by Wieczorek 2024). The patches and speckle on them are drawn by us, in the measured colour' },
+  arrokoth: { kind: 'reconstructed', tag: 'Part guessed', short: 'New Horizons; join and back guessed', line: 'The shape and picture map the New Horizons team made from its flyby of 2019 (Porter 2024). One side was barely seen: its shape is a guess and it is left plain. In their model the halves only touch: we seated them a little closer and drew the bright join as the pictures show it. The red is the measured colour, gentler than in the best-known photograph, whose colour was enhanced, and the contrast is raised' },
   moon: { kind: 'measured', short: 'NASA mission pictures', line: `The surface is built from NASA mission pictures, ${SSS}` },
   sun: { kind: 'illustrative', short: 'a texture picture', line: 'A texture picture from Solar System Scope. The real surface boils and changes; this does not' },
   venus: { kind: 'illustrative', short: 'a picture of the clouds', line: 'A picture of the clouds, as put together by Solar System Scope, its colour set paler, as the eye would see it. A camera in visible light cannot see the surface beneath them' },

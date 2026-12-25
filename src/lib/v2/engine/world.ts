@@ -1,5 +1,6 @@
+import { SHAPE_MODELS, loadShape, loadShapeMap, loadRelief, shapeRadius } from './shape-models';
 import * as THREE from 'three/webgpu';
-import { uniform, positionLocal, positionWorld, normalWorld, normalView, positionViewDirection, pow, cameraPosition, texture, uv, min, mix, vec2, vec3, vec4, float, dot, length, smoothstep, select } from 'three/tsl';
+import { uniform, positionLocal, positionWorld, normalWorld, normalView, positionViewDirection, pow, cameraPosition, texture, uv, min, mix, vec2, vec3, vec4, float, dot, length, smoothstep, select, modelWorldMatrix, normalize } from 'three/tsl';
 import { createSky, GLINT, FAR as SKY_FAR } from './sky';
 import { createStarClose } from './star-close';
 import { createExo } from './exo';
@@ -127,7 +128,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   const RADII: Record<string, number> = { mercury: 2_439_700, venus: 6_051_800, earth: 6_371_000, mars: 3_389_500, jupiter: 69_911_000, saturn: 58_232_000, uranus: 25_362_000, neptune: 24_622_000 };
   // live positions, updated in place every frame so references stay valid
   const planetPos = Object.fromEntries(PLANETS.map((p) => [p, [...system.pos(p)!] as V3])) as Record<string, V3>;
-  const radiusOf = (id: string): number => RADII[id] ?? (isSystemId(id) ? systems.radius(id) : (system.body(id)?.meanRadiusKm ?? 0) * 1000);
+  const radiusOf = (id: string): number => RADII[id] ?? (isSystemId(id) ? systems.radius(id) : (system.body(id)?.meanRadiusKm ?? SHAPE_MODELS[id]?.radiusKm ?? 0) * 1000);
 
   // ---- the test world sits where Mars is
   const bodySlug = 'mars';
@@ -181,7 +182,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   const globes = new Map<string, THREE.Group>();
   // POLES gives Uranus the end of its axis that its moons are measured from; its map and its turning are measured from the
   // other end, the one the IAU calls north
-  const GLOBE_POLES: typeof POLES = { ...POLES, uranus: { raDeg: 257.311, decDeg: -15.175 }, ceres: { raDeg: 291.418, decDeg: 66.764 }, vesta: { raDeg: 309.031, decDeg: 42.235 } };
+  // Arrokoth's spin pole is from the New Horizons team (Spencer et al. 2020): it lies flat to its orbit, so you meet it face on. Bennu's is from OSIRIS-REx (Lauretta et al. 2019), Eros's from the IAU
+  const GLOBE_POLES: typeof POLES = { ...POLES, uranus: { raDeg: 257.311, decDeg: -15.175 }, ceres: { raDeg: 291.418, decDeg: 66.764 }, vesta: { raDeg: 309.031, decDeg: 42.235 }, arrokoth: { raDeg: 317.488, decDeg: -24.888 }, bennu: { raDeg: 85.65, decDeg: -60.17 }, eros: { raDeg: 11.35, decDeg: 17.22 } };
   /** the spin pole (IAU) in the engine frame, so each globe and its rings lean the right way */
   const poleOf = (id: string) => {
     const P = GLOBE_POLES[id];
@@ -242,6 +244,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   let simOn = '';
   interface Lit { sun: { value: THREE.Vector3 }; centre: { value: THREE.Vector3 }; sunTan: { value: number }; casters: { value: THREE.Vector4 }[]; dim: { value: number }; mat: THREE.MeshBasicNodeMaterial; close?: THREE.MeshBasicNodeMaterial; paint: (extra?: unknown) => void }
   const lits = new Map<string, Lit>();
+  // the finer ground of a true shape: which way it faces, and whether that has arrived
+  const reliefs = new Map<string, { map: THREE.Texture; on: { value: number } }>();
   let earth: ReturnType<typeof createEarth> | null = null;
   const dayIn = new Map<string, () => void>(); // told when a sharper day picture lands from somewhere else (the Earth's)
   function sunlit(id: string, map?: THREE.Texture, soft?: THREE.Texture, sharp?: { value: number }) {
@@ -249,8 +253,10 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     const casters = [0, 1, 2, 3].map(() => uniform(new THREE.Vector4(0, 0, 0, 0)) as any);
     const mat = new THREE.MeshBasicNodeMaterial();
     const close = isGas(id) ? new THREE.MeshBasicNodeMaterial() : undefined;
+    const fine = reliefs.get(id);
     const paint = (extra?: unknown) => {
-      const mu0 = dot(normalWorld as any, sun);
+      const facing: any = fine ? normalize(mix(normalWorld as any, normalize((modelWorldMatrix as any).mul(vec4((texture(fine.map) as any).rgb.mul(2).sub(1), 0)).xyz), fine.on as any)) : normalWorld;
+      const mu0 = dot(facing, sun);
       const mu = (normalView as any).dot(positionViewDirection as any).max(0);
       // (Earth's air carries the light a good way past the edge of day: about 7 degrees of dusk)
       const tw = id === 'mars' ? 0.02 : id === 'earth' ? 0.12 : AIRY.has(id) ? 0.045 : 0.004;
@@ -262,6 +268,10 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       let lit: any = AIRY.has(id) ? lambert : mix(lambert, seeliger.mul(smoothstep(0, 0.02, mu0)), id === 'mars' ? 0.25 : 0.5);
       // (on the Earth the dusk eases to nothing: a straight fall ends in a hard line on screen)
       if (id === 'earth') lit = lit.mul(smoothstep(-tw, 0.2, mu0));
+      // Eros's saddle lies along the edge of day as you arrive: a hard edge there breaks into black holes and pale drips
+      // that look like a fault, so its light falls away gently and the hollow reads as a hollow
+      const wrap = SHAPE_MODELS[id]?.wrap;
+      if (wrap) lit = pow(mu0.add(wrap).div(1 + wrap).max(0), 1.6).mul(1.35);
       const P = (positionWorld as any).sub(centre);
       for (const c of casters) {
         const v = c.xyz.sub(P);
@@ -277,7 +287,9 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       // where there is a small copy of the map too, one crosses into the other as `sharp` goes from 0 to 1
       const pic: any = !map ? null : soft ? mix((texture(soft) as any).rgb, (texture(map) as any).rgb, sharp as any) : (texture(map) as any).rgb;
       const base: any = map ? trueColour(id, pic) : vec3(0.54, 0.52, 0.5);
-      let seen: any = base.mul(lit.mul(0.9).add(0.004));
+      // (a small body's steep walls would otherwise read as holes where they face away from the Sun: they are given a
+      // little of the light its own ground would throw back at them)
+      let seen: any = base.mul(lit.mul(0.9).add(SHAPE_MODELS[id] ? 0.035 : 0.004));
       if (id === 'earth' && map) {
         earth = createEarth({ day: map, big: quality.tier >= 2, geometry: globeGeo, loader, pole: poleOf(id), sun, onDay: () => dayIn.get(id)?.() });
         seen = earth.surface(base, lit);
@@ -368,14 +380,29 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   const WORLD_MAPS: Record<string, string> = { pluto: '/textures/worlds/pluto.webp', ceres: '/textures/worlds/ceres.webp', vesta: '/textures/worlds/vesta.webp' };
   /** a globe for a dwarf planet, asteroid or comet, made the first time you go there */
   function makeSmallGlobe(id: string) {
-    const src = WORLD_MAPS[id];
+    const model = SHAPE_MODELS[id], src = model?.map ?? WORLD_MAPS[id];
     if (!src) { makeGlobe(id, radOf(id)); return; }
     const map = new THREE.Texture();
     map.colorSpace = THREE.SRGBColorSpace;
     map.anisotropy = 4;
+    if (model) map.wrapS = map.wrapT = THREE.RepeatWrapping;
+    if (model?.relief) {
+      const relief = new THREE.Texture();
+      relief.anisotropy = 4; relief.wrapS = relief.wrapT = THREE.RepeatWrapping;
+      reliefs.set(id, { map: relief, on: uniform(0) as unknown as { value: number } });
+    }
     makeGlobe(id, radOf(id), map);
     setDim(id, MAP_DIM);
-    lazyMaps.set(id, () => { loader.loadAsync(src).then((t) => { map.image = t.image; map.needsUpdate = true; if (reducedMotion || saveData) setDim(id, 1); else mapFades.push({ id, t0: performance.now() }); }).catch((e) => { setDim(id, 1); console.error(`the map of ${id} did not load`, e); }); });
+    // a body with a true shape takes its shape and its picture together: the picture only fits that shape
+    const picture = () => (model
+      ? Promise.all([loadShape(id), loadShapeMap(src), model.relief ? loadRelief(model.relief) : null]).then(([shape, t, ground]) => {
+        (globes.get(id)!.children[0] as THREE.Mesh).geometry = shape;
+        const fine = reliefs.get(id);
+        if (ground && fine) { fine.map.image = ground.image; fine.map.needsUpdate = true; fine.on.value = 1; }
+        return t;
+      })
+      : loader.loadAsync(src));
+    lazyMaps.set(id, () => { picture().then((t) => { map.image = t.image; map.needsUpdate = true; if (reducedMotion || saveData) setDim(id, 1); else mapFades.push({ id, t0: performance.now() }); }).catch((e) => { setDim(id, 1); console.error(`the map of ${id} did not load`, e); }); });
   }
   /**
    * The face each of these worlds is known for, as [latitude, longitude east]: Pluto's pale heart, Charon's side towards
@@ -386,6 +413,10 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   const FACE: Record<string, [number, number]> = { pluto: [24, 178], charon: [22, 0], triton: [-28, -8], mimas: [2, 248], tethys: [24, 231], iapetus: [8, 232], phobos: [4, 311], ceres: [20, 239] };
   /** the way out from a world's centre through that face, now, or null for a world with none */
   function faceOf(id: string): V3 | null {
+    // Arrokoth: over its southern side, the one New Horizons pictured
+    if (id === 'arrokoth') return poleOf(id).multiplyScalar(-1).toArray() as V3;
+    // Eros: from over a pole, where its long outline and the saddle in it show
+    if (id === 'eros') { const at = system.pos(id), pole = poleOf(id); return (at && vdot(pole.toArray() as V3, at) > 0 ? pole.negate() : pole).toArray() as V3; }
     const f = FACE[id];
     if (!f) return null;
     const lat = THREE.MathUtils.degToRad(f[0]), lon = THREE.MathUtils.degToRad(f[1]);
@@ -647,10 +678,23 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
    */
   const MAPPED = new Set(['triton', 'mimas', 'tethys', 'iapetus', 'phobos', 'charon', 'pluto', 'ceres', 'vesta']);
   // the Earth holds 3,000 km up: below that its night lights break into blocks and its cloud picture turns to mush
-  const mapFloor = (id: string) => (id === 'earth' ? (radOf(id) * 3000) / 6371 : MAPPED.has(id) ? (radOf(id) * 2 * Math.PI * 200) / 2048 : undefined);
+  const mapFloor = (id: string) => (SHAPE_MODELS[id] ? radOf(id) * SHAPE_MODELS[id].low : id === 'earth' ? (radOf(id) * 3000) / 6371 : MAPPED.has(id) ? (radOf(id) * 2 * Math.PI * 200) / 2048 : undefined);
+  /** the radius a body is framed and circled by: for one with a true shape, out to its furthest point */
+  const boundOf = (id: string) => radOf(id) * (SHAPE_MODELS[id]?.reach ?? 1);
+  /** the ground under a direction from a body with a true shape, as the globe stands and turns now */
+  const under = new THREE.Vector3(), stand = new THREE.Quaternion();
+  const shapeGround = (id: string, d: V3): number => {
+    const mesh = globes.get(id)?.children[0];
+    if (mesh) under.set(d[0], d[1], d[2]).applyQuaternion(mesh.getWorldQuaternion(stand).invert());
+    const r = mesh ? shapeRadius(id, under.x, under.y, under.z) : undefined;
+    return r === undefined ? 0 : radOf(id) * r - boundOf(id);
+  };
+  /** where the drawn surface lies, for a focus on a body that is not a plain ball */
+  const drawnGround = (id: string): Pick<Focus, 'ground' | 'flat'> => (SHAPE_MODELS[id] ? { ground: (d) => shapeGround(id, d), flat: true }
+    : ellipsoidOf(id) ? { ground: (d) => surfaceAlong(id, d, radOf(id)) - radOf(id), flat: true } : {});
   const focusOf = (id: string): Focus => id === bodySlug
     ? { centre: () => bodyPos, radius: terrain.radius, ground: (d) => terrain.groundAt(d) }
-    : { centre: () => posOf(id), radius: radOf(id), ...(ellipsoidOf(id) ? { ground: (d: V3) => surfaceAlong(id, d, radOf(id)) - radOf(id), flat: true } : {}), hold: mapFloor(id), ...gasFocus(id) };
+    : { centre: () => posOf(id), radius: boundOf(id), ...drawnGround(id), hold: mapFloor(id), ...gasFocus(id) };
   const sunFocus: Focus = { centre: () => sunPos, radius: 695_700_000, floor: SUN_FLOOR };
   // the Sun as a ball, for close up; its granules churn on their own clock, which reduced motion stops
   const sunClose = createSunClose(quality.tier >= 2, fineGeo);
@@ -928,7 +972,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     };
     const f = flight.step(dt, wall, onTerrain
       ? { centre: bodyPos, radius: terrain.radius, ground: (d) => terrain.groundAt(d), ahead }
-      : { centre: posOf(nearId), radius: radOf(nearId), ground: ellipsoidOf(nearId) ? (u) => surfaceAlong(nearId, u, radOf(nearId)) - radOf(nearId) : () => 0, ...(isGas(nearId) ? { floor: GAS[nearId].floor } : nearId === 'sun' ? { floor: SUN_FLOOR } : { floor: mapFloor(nearId) }), ahead });
+      : { centre: posOf(nearId), radius: boundOf(nearId), ground: drawnGround(nearId).ground ?? (() => 0), ...(isGas(nearId) ? { floor: GAS[nearId].floor } : nearId === 'sun' ? { floor: SUN_FLOOR } : { floor: mapFloor(nearId) }), ahead });
     lastSpeed = f.speed; lastCoasting = !!f.coasting;
     // a cruise has ended (even one so short it started and finished within this frame)
     nearest(flight.pos); // for next frame
@@ -1393,7 +1437,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       } else {
         const target = (): V3 => posOf(id);
         const measured = id === 'sun' || id === bodySlug || radiusOf(id) > 0;
-        const r = radOf(id);
+        const r = boundOf(id);
         focusId = PLANETS.includes(id) || id === 'sun' ? '' : id;
         // every picture the arrival needs is asked for now, as the trip starts, so it is sharp when you get there: the world's own
         // map, the planet that will fill the sky behind a moon, and the Earth's lamps, water and cloud
@@ -1403,7 +1447,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
         if (id === 'earth') earth?.load();
         layers.forEach((l) => l.want?.(id)); // the moons' own maps
         // a body with no measured size: stand off 200 km, since nobody knows how big it is
-        const endDist = view.distanceKm ? view.distanceKm * 1000 : measured ? r * (id === 'sun' ? 8 : id === 'saturn' ? 4.6 : 3) : 200_000;
+        const endDist = view.distanceKm ? view.distanceKm * 1000 : measured ? r * (id === 'sun' ? 8 : id === 'saturn' ? 4.6 : (SHAPE_MODELS[id]?.reach ?? 1) > 1.2 ? 3.6 : 3) : 200_000; // (a long body is kept clear of the words round the edges)
         focusHold = endDist * 4;
         focusKey = id; focusName = id === 'sun' ? 'the Sun' : system.body(id)?.name ?? PLANET_NAMES[id] ?? id;
         // arrive from the side you are looking from, unless that side is in shadow: then turn only as far as it takes to see it lit
@@ -1457,7 +1501,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
         if (face && len(toS) > 0) {
           const off = Math.acos(Math.max(-1, Math.min(1, vdot(face, toS))));
           // (Pluto may be turned a little further from the Sun: its heart is pale enough to read in low light, and wide enough to be lost near the edge)
-          const goal = THREE.MathUtils.clamp(off, THREE.MathUtils.degToRad(28), THREE.MathUtils.degToRad(id === 'pluto' ? 70 : 55));
+          const goal = THREE.MathUtils.clamp(off, THREE.MathUtils.degToRad(id === 'eros' ? 55 : 28), THREE.MathUtils.degToRad(id === 'pluto' || id === 'eros' ? 70 : 55)); // (Eros with the Sun low, so its craters throw shadows)
           let w = sub(face, scale(toS, vdot(face, toS)));
           if (len(w) < 1e-3) w = cross(toS, north);
           endDir = norm(add(scale(toS, Math.cos(goal)), scale(norm(w), Math.sin(goal))));
@@ -1465,7 +1509,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
         // a moon is swung round well inside its distance from its planet, so the planet is never flown through or past close
         const swingAt = host ? Math.min(endDist * 40, len(sub(tg, posOf(host))) * 0.4) : undefined;
         const left = system.body(nearNow)?.kind === 'moon' ? system.body(nearNow)?.parent ?? '' : ''; // and nor is the planet of the moon you leave
-        flight.startCruise({ swingAt, ...(left && left !== id && left !== host ? { leaving: focusOf(left) } : {}), ...(host ? { host: focusOf(host) } : {}), ...(face ? { swing: 11 } : {}), to: id === bodySlug ? focusOf(id) : { centre: target, radius: measured ? r : 0, ...(measured && ellipsoidOf(id) ? { ground: (d: V3) => surfaceAlong(id, d, r) - r, flat: true } : {}), hold: mapFloor(id), ...gasFocus(id) }, endDist, endDir, secs });
+        flight.startCruise({ swingAt, ...(left && left !== id && left !== host ? { leaving: focusOf(left) } : {}), ...(host ? { host: focusOf(host) } : {}), ...(face ? { swing: 11 } : {}), to: id === bodySlug ? focusOf(id) : { centre: target, radius: measured ? r : 0, ...(measured ? drawnGround(id) : {}), hold: mapFloor(id), ...gasFocus(id) }, endDist, endDir, secs });
       }
       cruising = true;
       if (reduced) o.onJump?.();
