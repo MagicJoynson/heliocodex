@@ -25,7 +25,7 @@ export const FALL_PICTURES: Record<string, FallPicture> = {
     credit: 'NASA/JPL/Space Science Institute, cropped', page: `${P}PIA06175`,
   },
   'saturn-squashed': {
-    src: '/img/fall/saturn-hubble-2021.webp', width: 1470, height: 900, kind: 'photograph', says: 'A photograph.',
+    src: '/img/fall/saturn-hubble-2021.webp', width: 1180, height: 620, kind: 'photograph', says: 'A photograph.',
     alt: 'The whole of Saturn with its rings, a banded globe of gold and brown that is plainly wider than it is tall.',
     text: 'Saturn on 12 September 2021, from the Hubble Space Telescope. The globe is wider than it is tall.',
     credit: `${HUBBLE}, cropped`, page: 'https://esahubble.org/images/heic2113c/',

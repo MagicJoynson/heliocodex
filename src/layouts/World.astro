@@ -413,7 +413,8 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
       main { position: relative; z-index: 5; overflow-x: clip; }
       /* the soft dark backing of the words after a picture must not lie over its caption */
       main .beat figure { position: relative; z-index: 1; }
-      main .beat .plate figcaption { font: 400 1rem/1.5 'Spectral', 'Spectral Fallback', Georgia, serif; letter-spacing: 0; background: rgba(5,6,9,.68); border-radius: 3px; padding: 6px 10px; margin-inline: -10px; }
+      main .beat .plate figcaption { font: 400 1rem/1.5 'Spectral', 'Spectral Fallback', Georgia, serif; letter-spacing: 0; }
+      main .beat figcaption { background: rgba(5,6,9,.68); border-radius: 3px; padding: 6px 10px; margin-inline: -10px; }
       main .beat figcaption a { color: inherit; }
       .beat { min-height: 120svh; display: grid; align-content: center; gap: 56px; padding: 18svh var(--pad); }
       .beat:first-child { min-height: 100svh; align-content: end; padding-bottom: 12svh; }
