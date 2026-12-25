@@ -88,7 +88,7 @@ export function drawMap(name: string, kind: keyof typeof KINDS) {
   // Names, brightest first, each beside its star where it covers no line, star or other name. Where there is no such
   // room the name is left out (the dot is still a link). The two brightest neighbours are named too.
   type Box = [number, number, number, number];
-  const taken: Box[] = stars.filter((d) => d.own || d.s.appMag <= 4.5).map((d) => [d.x - d.r, d.y - d.r, d.x + d.r, d.y + d.r]);
+  const taken: Box[] = stars.filter((d) => d.s.appMag <= 3.6).map((d) => [d.x - d.r, d.y - d.r, d.x + d.r, d.y + d.r]);
   const segments: Box[] = figure.lines.flatMap(([a, b]) => { const p = byRow!.get(a), q = byRow!.get(b); if (!p || !q) return []; const m = at(p), t = at(q); return [[m.x, m.y, t.x, t.y] as Box]; });
   const crosses = ([x1, y1, x2, y2]: Box, [ax, ay, bx, by]: Box) => {
     // does the segment pass through the box (Liang and Barsky)
@@ -106,17 +106,18 @@ export function drawMap(name: string, kind: keyof typeof KINDS) {
   const wanted = [...stars.filter((d) => d.href), ...neighbours].sort((a, b) => a.s.appMag - b.s.appMag);
   const names: { name: string; href: string; left: number; top: number; own: boolean }[] = [];
   for (const d of wanted) {
-    const tw = d.s.name.length * k.font * 0.52 * u, th = k.font * 1.1 * u, gap = d.r + 4 * u, g = gap * 0.6;
-    const spots = [
+    const tw = d.s.name.length * k.font * 0.52 * u, th = k.font * 1.1 * u;
+    const around = (gap: number) => { const g = gap * 0.6; return [
       [d.x + gap, d.y - th / 2], [d.x - gap - tw, d.y - th / 2], [d.x - tw / 2, d.y + gap], [d.x - tw / 2, d.y - gap - th],
       [d.x + g, d.y - g - th], [d.x + g, d.y + g], [d.x - g - tw, d.y - g - th], [d.x - g - tw, d.y + g],
-    ];
-    const spot = spots.find(([x, y]) => {
-      const box: Box = [x, y, x + tw, y + th];
-      return x >= minX && y >= 2 && x + tw <= maxX && y + th <= height - 2
-        && !taken.some(([ax, ay, bx, by]) => x < bx && x + tw > ax && y < by && y + th > ay)
-        && !segments.some((l) => crosses(l, box));
-    });
+    ]; };
+    const clear = ([x, y]: number[], lines: boolean) => x >= minX && y >= 2 && x + tw <= maxX && y + th <= height - 2
+      && !taken.some(([ax, ay, bx, by]) => x < bx && x + tw > ax && y < by && y + th > ay)
+      && !(lines && segments.some((l) => crosses(l, [x, y, x + tw, y + th])));
+    // a bright star is one a reader looks for: try farther out for it, and only then let its name lie across a faint line
+    const bright = d.s.appMag <= 2.3, gap = d.r + 4 * u;
+    const spots = bright ? [...around(gap), ...around(gap + 7 * u), ...around(gap + 14 * u)] : around(gap);
+    const spot = spots.find((s) => clear(s, true)) ?? (bright ? spots.find((s) => clear(s, false)) : undefined);
     if (!spot) continue;
     taken.push([spot[0], spot[1], spot[0] + tw, spot[1] + th]);
     names.push({ name: d.s.name, href: starHref(d.s), own: d.own, left: n1(spot[0] / 10), top: n1((spot[1] / height) * 100) });

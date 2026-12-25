@@ -53,6 +53,7 @@ const maps = [drawMap(name, 'narrow'), drawMap(name, 'wide')];
     .cm-words { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; max-width: var(--page); margin: 0 auto; padding: 5rem var(--gutter) clamp(1.2rem, 2.6vw, 2.2rem); box-sizing: border-box; pointer-events: none; }
     .cm-words :global(a) { pointer-events: auto; }
     .cm-words :global(h1) { margin: 0; }
+    .con-map figcaption { margin-inline: 0; }
     .cm-words::before { content: ''; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; background: linear-gradient(to top, rgba(0, 0, 0, .86), rgba(0, 0, 0, .7) calc(100% - 7rem), rgba(0, 0, 0, 0)); -webkit-mask-image: linear-gradient(to right, #000 30%, transparent 62%); mask-image: linear-gradient(to right, #000 30%, transparent 62%); }
   }
   .cm svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: hidden; }
