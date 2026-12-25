@@ -9,6 +9,7 @@ import { landmarks } from '../../lib/v2/atlas/landmarks';
 import { bodyMarks, landmarkMarks, layout, RULES, STRETCHES, emptySteps, writtenPerStep } from '../../lib/v2/atlas/ruler';
 import { places } from '../../lib/v2/atlas/places';
 import { julianDate } from '../../lib/v2/atlas/kepler';
+import previewNames from '../../data/atlas-preview-names.json';
 import '../../styles/atlas.css';
 
 const marks = [...landmarkMarks(), ...bodyMarks(allBodies, julianDate(new Date()))];
@@ -70,7 +71,7 @@ const KNOWN = { theory: 'Never seen. This comes from theory.', derived: 'Worked 
   <section class="row wide previews" aria-label="Six of the charts, nearest first">
     <ul>
       {previews.map((c) => (
-        <li><a href={`/atlas/${c.id}`}><img src={`/img/atlas/${c.id}.webp`} alt="" width="800" height="800" loading="lazy" decoding="async" /><span class="pv-name">{c.name}</span><span class="pv-far">{c.far}</span></a></li>
+        <li><a href={`/atlas/${c.id}`}><span class="pv-pic"><img src={`/img/atlas/${c.id}.webp`} alt="" width="800" height="800" loading="lazy" decoding="async" />{(previewNames[c.id as keyof typeof previewNames] as [string, number, number][]).map(([name, x, y]) => <span class="pv-on" aria-hidden="true" style={`left:${Math.max(14, Math.min(86, x))}%;top:${y}%`}>{name}</span>)}</span><span class="pv-name">{c.name}</span><span class="pv-far">{c.far}</span></a></li>
       ))}
     </ul>
   </section>
@@ -83,10 +84,20 @@ const KNOWN = { theory: 'Never seen. This comes from theory.', derived: 'Worked 
     .previews li::before { content: none; }
     .previews a { display: block; text-decoration: none; }
     .previews img { display: block; width: 100%; height: auto; }
+    .previews .pv-pic { display: block; position: relative; }
+    .previews .pv-on { display: none; }
     .previews .pv-name { display: block; margin-top: .7rem; font: 300 1.4rem/1.25 var(--r-serif); color: var(--ink); }
     .previews .pv-far { display: block; font: 300 1rem/1.45 var(--r-serif); color: var(--ink-soft); }
     .previews a:hover .pv-name { color: var(--accent); }
-    @media (max-width: 760px) { .previews ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem .9rem; align-items: start; } .previews li:nth-child(n) { grid-column: span 1; } .previews .pv-name { font-size: 1.125rem; } .previews .pv-far { font-size: .9375rem; } }
+    /* on a phone: one chart to a row with its main names, each wider than the one before */
+    @media (max-width: 760px) {
+      .previews ul { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+      .previews li:nth-child(n) { grid-column: 1; width: 75%; }
+      .previews li:nth-child(2) { width: 80%; } .previews li:nth-child(3) { width: 85%; } .previews li:nth-child(4) { width: 90%; }
+      .previews li:nth-child(5) { width: 95%; } .previews li:nth-child(6) { width: 100%; }
+      .previews .pv-on { display: block; position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font: 400 .875rem/1.2 var(--r-serif); color: var(--ink); text-shadow: 0 0 4px #0b0b0c, 0 0 2px #0b0b0c, 0 0 2px #0b0b0c; }
+      .previews .pv-name { font-size: 1.25rem; } .previews .pv-far { font-size: 1rem; }
+    }
   </style>
 
   <nav class="row atlas-toc" aria-label="On this page">

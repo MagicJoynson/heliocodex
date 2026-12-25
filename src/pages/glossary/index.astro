@@ -54,6 +54,17 @@ const drawing = (name: string, alt: string) => inline(`<img alt="${alt}">`, `/im
     #topic-stars:focus-visible ~ .tp-tabs [for=topic-stars], #topic-planets:focus-visible ~ .tp-tabs [for=topic-planets], #topic-galaxies:focus-visible ~ .tp-tabs [for=topic-galaxies], #topic-sky:focus-visible ~ .tp-tabs [for=topic-sky] { outline: 2px solid var(--accent); outline-offset: 3px; }
     @media (max-width: 760px) { .topics .tp { grid-template-columns: minmax(0, 1fr); } .topics ul { gap: 0 1.2rem; } .topics a { font-size: 1.0625rem; } }
     @media print { .topics { display: none; } }
+    /* on a phone every letter is in sight in two rows, and a word opens its meaning where it stands */
+    @media (max-width: 760px) {
+      nav.letters.letters.letters { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); padding: 0; }
+      nav.letters.letters.letters a { display: grid; place-items: center; min-width: 0; min-height: 36px; padding: 0; }
+      #main-content .letter.letter.letter, .letter.letter.letter { scroll-margin-top: calc(var(--header-h) + 5rem); }
+      .letter .term.term.open { grid-column: 1 / -1; }
+      .letter .term.term.open dd { display: block; }
+      .letter .term.term.open dt { color: var(--accent); }
+      .letter .term .more { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: .4rem; font-size: 1rem; }
+    }
+    @media (min-width: 761px) { .letter .term .more { display: none; } }
   </style>
   <header class="reading-head g-head">
     <h1>Glossary</h1>
@@ -96,6 +107,7 @@ const drawing = (name: string, alt: string) => inline(`<img alt="${alt}">`, `/im
             <dt><a class="tn" href={`/glossary/${t.id}`}>{t.term}</a>{t.also.length > 0 && <span class="also">{t.also.join(', ')}</span>}</dt>
             <dd>
               <p set:html={sup(t.short)} />
+              <a class="more" href={`/glossary/${t.id}`}>More about this word</a>
             </dd>
           </div>
         ))}
@@ -106,6 +118,17 @@ const drawing = (name: string, alt: string) => inline(`<img alt="${alt}">`, `/im
 </Reading>
 
 <script>
+  // on a phone a touch on a word opens its meaning in place; its own page is one link further
+  const small = matchMedia('(max-width: 760px)');
+  const words = [...document.querySelectorAll<HTMLAnchorElement>('.term .tn')];
+  const asButtons = () => words.forEach((a) => { if (small.matches) { a.setAttribute('role', 'button'); a.setAttribute('aria-expanded', String(a.closest('.term')!.classList.contains('open'))); } else { a.removeAttribute('role'); a.removeAttribute('aria-expanded'); } });
+  asButtons(); small.addEventListener('change', asButtons);
+  for (const a of words) {
+    const toggle = () => a.setAttribute('aria-expanded', String(a.closest('.term')!.classList.toggle('open')));
+    a.addEventListener('click', (e) => { if (!small.matches || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); toggle(); });
+    a.addEventListener('keydown', (e) => { if (small.matches && e.key === ' ') { e.preventDefault(); toggle(); } });
+  }
+
   // type to narrow the list; letters with nothing left are hidden
   const input = document.getElementById('gfind') as HTMLInputElement;
   const terms = [...document.querySelectorAll<HTMLElement>('.term')];
@@ -158,9 +181,6 @@ const drawing = (name: string, alt: string) => inline(`<img alt="${alt}">`, `/im
     .g-find label { grid-column: 1 / -1; }
     .letter .hang h2 { font-size: 2.2rem; }
     .letter { grid-template-columns: minmax(0, 1fr); padding-block: 1.6rem 1.4rem; }
-    /* the alphabet is one row you swipe along, each letter a 44 px target */
-    .letters { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-    .letters a { flex: none; min-width: 44px; min-height: 44px; display: grid; place-items: center; padding: 0; }
     .also { display: none; }
     dl { columns: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.2rem; }
     .term { padding: 0; border-top: 1px solid var(--rule); }
