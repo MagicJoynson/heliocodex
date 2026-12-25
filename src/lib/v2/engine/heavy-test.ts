@@ -16,7 +16,7 @@ export function createHeavyTest(renderer: THREE.WebGPURenderer, camera: THREE.Pe
   const R = 1e9;
   let from: V3 | null = null;
   const thick = (p: any) => {
-    const n = texture3D(noise, p.mul(0.23).add(0.13)).level(0).r.mul(0.66).add(texture3D(noise, p.mul(0.61)).level(0).r.mul(0.34));
+    const n = texture3D(noise, p.mul(0.23).add(0.13)).level(float(0)).r.mul(0.66).add(texture3D(noise, p.mul(0.61)).level(float(0)).r.mul(0.34));
     return smoothstep(float(0.44), float(0.66), n).mul(float(1).sub(p.dot(p)).clamp(0, 1));
   };
   const effect: HeavyEffect = {
@@ -26,7 +26,7 @@ export function createHeavyTest(renderer: THREE.WebGPURenderer, camera: THREE.Pe
       return { from, radius: R };
     },
     density: thick,
-    glow: (p: any) => mix(vec3(0.62, 0.11, 0.17), vec3(0.1, 0.36, 0.42), smoothstep(float(0.4), float(0.62), texture3D(noise, p.mul(0.17).add(0.41)).level(0).r)),
+    glow: (p: any) => mix(vec3(0.62, 0.11, 0.17), vec3(0.1, 0.36, 0.42), smoothstep(float(0.4), float(0.62), texture3D(noise, p.mul(0.17).add(0.41)).level(float(0)).r)),
     thickness: 3.2,
     stars: [
       { at: [0.06, 0.04, 0.05], colour: [3.2, 3.6, 4.4] }, { at: [-0.09, 0.02, -0.04], colour: [3.2, 3.4, 4] },

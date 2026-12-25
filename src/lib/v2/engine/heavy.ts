@@ -96,7 +96,7 @@ export function createHeavy(renderer: THREE.WebGPURenderer, effect: HeavyEffect,
       t.addAssign(dt);
     });
     return through;
-  });
+  }) as unknown as (at: any) => any;
 
   const lay = Fn(() => {
     const d = rayAt().toVar();
