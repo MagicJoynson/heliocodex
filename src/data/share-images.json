@@ -614,7 +614,7 @@
  "/worlds/charon": {
   "src": "/img/share/worlds-charon.jpg",
   "alt": "A grey globe with a rust-red cap at the top, a broad belt of cracked ground across its middle and craters scattered below.",
-  "from": "/img/learn/charon-new-horizons.jpg",
+  "from": "/img/open/charon.webp",
   "mode": "whole"
  },
  "/worlds/deimos": {
@@ -637,8 +637,8 @@
  },
  "/worlds/enceladus": {
   "src": "/img/share/worlds-enceladus.jpg",
-  "alt": "A bright white moon, cratered at the top and crossed lower down by long cracks and ridges.",
-  "from": "/img/learn/enceladus-cassini-2015.jpg",
+  "alt": "A white, icy globe, smooth in places and cratered in others, with long blue-green cracks running down to its south pole.",
+  "from": "/img/open/enceladus.webp",
   "mode": "whole"
  },
  "/worlds/eros": {
@@ -649,9 +649,9 @@
  },
  "/worlds/europa": {
   "src": "/img/share/worlds-europa.jpg",
-  "alt": "Half of a pale blue-white globe criss-crossed by long rust-brown lines and blotches, fading into shadow on the right.",
-  "from": "/img/learn/europa-galileo.jpg",
-  "mode": "whole"
+  "alt": "Europa’s sunlit half as a pale blue-white dome criss-crossed by long rust-brown lines, its lower edge fading into night.",
+  "from": "/img/open/europa.webp",
+  "mode": "fill"
  },
  "/worlds/ganymede": {
   "src": "/img/share/worlds-ganymede.jpg",
@@ -692,7 +692,7 @@
  "/worlds/io": {
   "src": "/img/share/worlds-io.jpg",
   "alt": "Io as a yellow, orange and pale green globe dotted with black spots and red rings.",
-  "from": "/img/learn/io-galileo-1999.jpg",
+  "from": "/img/open/io.webp",
   "mode": "whole"
  },
  "/worlds/makemake": {
@@ -752,7 +752,7 @@
  "/worlds/pluto": {
   "src": "/img/share/worlds-pluto.jpg",
   "alt": "The globe of Pluto: a large pale, smooth, heart-shaped plain on the right, dark reddish ground at the lower left, and cratered country round the rest.",
-  "from": "/img/learn/pluto-new-horizons.jpg",
+  "from": "/img/open/pluto.webp",
   "mode": "whole"
  },
  "/worlds/rhea": {
@@ -781,9 +781,9 @@
  },
  "/worlds/triton": {
   "src": "/img/share/worlds-triton.jpg",
-  "alt": "A lit crescent-shaped part of a globe, pinkish and pale grey, its lower half covered in bright patchy frost and its upper half in a wrinkled texture.",
-  "from": "/img/learn/triton-voyager2-1989.jpg",
-  "mode": "fill"
+  "alt": "A lit part of a globe, pinkish and pale grey, its lower half covered in bright patchy frost and its upper half in a wrinkled texture.",
+  "from": "/img/open/triton.webp",
+  "mode": "whole"
  },
  "/worlds/vesta": {
   "src": "/img/share/worlds-vesta.jpg",
@@ -4030,5 +4030,89 @@
   "alt": "Onkaria, drawn as a glow in its own colour, 42 light years away",
   "from": "drawn",
   "mode": "drawn"
+ },
+ "/deep-sky/andromeda-galaxy": {
+  "src": "/img/share/deep-sky-andromeda-galaxy.jpg",
+  "alt": "The whole Andromeda Galaxy as a long tilted oval with a glowing centre, among countless stars, with two small bright galaxies close to it.",
+  "from": "/img/open/andromeda-galaxy.webp",
+  "mode": "fill"
+ },
+ "/deep-sky/cigar-galaxy": {
+  "src": "/img/share/deep-sky-cigar-galaxy.jpg",
+  "alt": "A bright, dusty galaxy seen from the side as a slanting streak of light, with ragged red plumes of gas above and below its middle.",
+  "from": "/img/open/cigar-galaxy.webp",
+  "mode": "fill"
+ },
+ "/deep-sky/crab-nebula": {
+  "src": "/img/share/deep-sky-crab-nebula.jpg",
+  "alt": "A ragged oval cloud laced with orange and green threads, glowing blue inside.",
+  "from": "/img/open/crab-nebula.webp",
+  "mode": "whole"
+ },
+ "/deep-sky/eagle-nebula": {
+  "src": "/img/share/deep-sky-eagle-nebula.jpg",
+  "alt": "A red glowing cloud full of stars, with dark columns of dust in the middle and a cluster of bright blue stars to their upper right.",
+  "from": "/img/open/eagle-nebula.webp",
+  "mode": "fill"
+ },
+ "/deep-sky/helix-nebula": {
+  "src": "/img/share/deep-sky-helix-nebula.jpg",
+  "alt": "A ring of orange threads round a dark blue centre, like an eye, among bright blue-white stars.",
+  "from": "/img/open/helix-nebula.webp",
+  "mode": "fill"
+ },
+ "/deep-sky/lagoon-nebula": {
+  "src": "/img/share/deep-sky-lagoon-nebula.jpg",
+  "alt": "A bright pink cloud with a white heart, crossed by dark threads of dust, in a dense brown field of stars.",
+  "from": "/img/open/lagoon-nebula.webp",
+  "mode": "fill"
+ },
+ "/deep-sky/messier-81": {
+  "src": "/img/share/deep-sky-messier-81.jpg",
+  "alt": "A tilted spiral galaxy with a large cream-coloured core and thin blue arms winding round it against a dark sky.",
+  "from": "/img/open/messier-81.webp",
+  "mode": "fill"
+ },
+ "/deep-sky/omega-nebula": {
+  "src": "/img/share/deep-sky-omega-nebula.jpg",
+  "alt": "A pale swan-shaped glow in the middle of a wide field of green and rust-coloured gas, thick with stars.",
+  "from": "/img/open/omega-nebula.webp",
+  "mode": "fill"
+ },
+ "/deep-sky/orion-nebula": {
+  "src": "/img/share/deep-sky-orion-nebula.jpg",
+  "alt": "A great bowl of pink, orange and blue-grey gas with a brilliant white centre, a smaller round cloud above it, and dark sky on both sides.",
+  "from": "/img/open/orion-nebula.webp",
+  "mode": "fill"
+ },
+ "/deep-sky/ring-nebula": {
+  "src": "/img/share/deep-sky-ring-nebula.jpg",
+  "alt": "A glowing oval ring of blue, green and orange gas with a faint dot at its centre.",
+  "from": "/img/open/ring-nebula.webp",
+  "mode": "whole"
+ },
+ "/deep-sky/sombrero-galaxy": {
+  "src": "/img/share/deep-sky-sombrero-galaxy.jpg",
+  "alt": "A galaxy seen edge-on: a wide white glow, a dark band of dust across its middle and a thin disc stretching to either side.",
+  "from": "/img/open/sombrero-galaxy.webp",
+  "mode": "fill"
+ },
+ "/deep-sky/southern-pinwheel": {
+  "src": "/img/share/deep-sky-southern-pinwheel.jpg",
+  "alt": "A spiral galaxy filling the frame, with a yellow-white core and curving arms full of pink clouds, blue stars and dark dust.",
+  "from": "/img/open/southern-pinwheel.webp",
+  "mode": "fill"
+ },
+ "/deep-sky/triangulum-galaxy": {
+  "src": "/img/share/deep-sky-triangulum-galaxy.jpg",
+  "alt": "A loose spiral galaxy with a pale centre and ragged arms dotted with red clouds, in a field of stars.",
+  "from": "/img/open/triangulum-galaxy.webp",
+  "mode": "fill"
+ },
+ "/deep-sky/whirlpool-galaxy": {
+  "src": "/img/share/deep-sky-whirlpool-galaxy.jpg",
+  "alt": "A spiral galaxy seen face on, with two long arms lined with pink and blue, and a smaller yellow galaxy at the end of one arm.",
+  "from": "/img/open/whirlpool-galaxy.webp",
+  "mode": "fill"
  }
 }

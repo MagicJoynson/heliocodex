@@ -60,7 +60,12 @@ const stepped = new Map();
 async function steps(src, want) {
   if (!stepped.has(src)) {
     const file = join(dist, src), { width } = await sharp(file).metadata(), base = src.replace(/\.webp$/, '');
-    await Promise.all(want.map((w) => sharp(file).resize({ width: w }).webp({ quality: 76, effort: 4 }).toFile(join(dist, `${base}-${w}w.webp`))));
+    // a field of thousands of stars packs badly, so its quality comes down until the copy weighs at most 200 bytes for each pixel of width
+    await Promise.all(want.map(async (w) => {
+      let out;
+      for (const quality of [76, 66, 56, 46]) { out = await sharp(file).resize({ width: w }).webp({ quality, effort: 4 }).toBuffer(); if (out.length < w * 200) break; }
+      writeFileSync(join(dist, `${base}-${w}w.webp`), out);
+    }));
     stepped.set(src, [...want.map((w) => `${base}-${w}w.webp ${w}w`), `${src} ${width}w`].join(', '));
   }
   return stepped.get(src);

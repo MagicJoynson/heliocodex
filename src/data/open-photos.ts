@@ -1,7 +1,7 @@
 /**
  * The photograph an object's page opens on. One entry per object, by the id in its address; a page without one keeps the ordinary record head.
  * Files in public/img/open: `<id>.webp` is the whole photograph, at most 2,560 px wide; `<id>-tall.webp` is the part shown on a phone.
- * `widest` is the widest shape (width over height) the picture may be cut to with its subject still whole. On a wider window it stops growing and fades into the page.
+ * `widest` is the widest shape (width over height) the picture may be cut to with its subject still whole. On a wider window it stops growing and fades into the page; a globe on black has its own shape here and is never cut.
  * Every licence was read on the source page on the date given.
  */
 export interface OpenPhoto {
@@ -11,6 +11,12 @@ export interface OpenPhoto {
   under?: number;
   /** where the subject sits, as object-position */
   at: string;
+  /** how far the picture is moved to the right on a wide window, as a share of the window: for a whole globe on black, so the name stands beside it */
+  shift?: number;
+  /** how strong the shade behind the name is on a wide window: half for a globe, whose name stands on black, and full for the rest */
+  shade?: number;
+  /** what we changed, for the licences that ask for it */
+  changed?: string;
   /** the middle of the subject, as shares of the width and height: where "Zoom in" goes */
   middle: [number, number];
   alt: string;
@@ -20,24 +26,24 @@ export interface OpenPhoto {
   credit: string;
   source: string;
   licenceRead: string;
-  /** the chapter that takes the picture the page used to open on */
+  /** the chapter that takes the picture the page used to open on, when that is a different photograph ('*' is the first chapter, on a world's page) */
   oldPhotoIn?: string;
 }
 
 export const OPEN_PHOTOS: Record<string, OpenPhoto> = {
   'orion-nebula': {
-    width: 2560, height: 1988, tallWidth: 1170, tallHeight: 1322, widest: 1.95, at: '50% 48%', middle: [.46, .38],
+    width: 2560, height: 1988, tallWidth: 1170, tallHeight: 1322, widest: 2.7, at: '50% 40%', middle: [.46, .38],
     alt: 'A great bowl of pink, orange and blue-grey gas with a brilliant white centre, a smaller round cloud above it, and dark sky on both sides.',
     kind: 'photograph', kindSays: 'A photograph.',
-    caption: 'The whole nebula in visible light and near infrared, from ESO’s VLT Survey Telescope in Chile. The small round cloud above the bright centre is Messier 43.',
+    caption: 'The Orion Nebula in visible light and near infrared, from ESO’s VLT Survey Telescope in Chile. The small round cloud above the bright centre is Messier 43.',
     credit: 'ESO/G. Beccari, CC BY 4.0', source: 'https://www.eso.org/public/images/eso1723a/', licenceRead: '2026-12-25',
     oldPhotoIn: 'What you are looking at',
   },
   'andromeda-galaxy': {
-    width: 2560, height: 1656, tallWidth: 1170, tallHeight: 1455, widest: 2.2, under: .14, at: '50% 55%', middle: [.51, .5],
+    width: 2560, height: 1656, tallWidth: 1170, tallHeight: 1455, widest: 2.5, under: .14, at: '50% 50%', middle: [.51, .5],
     alt: 'The whole Andromeda Galaxy as a long tilted oval with a glowing centre, among countless stars, with two small bright galaxies close to it.',
     kind: 'photograph', kindSays: 'A photograph.',
-    caption: 'The whole galaxy, from the Digitized Sky Survey, taken from the ground. The two bright ovals beside it are smaller galaxies, M32 just below the centre and M110 to the upper right. The separate stars are in our own galaxy.',
+    caption: 'The galaxy as the Digitized Sky Survey saw it from the ground. The two bright ovals beside it are smaller galaxies, M32 just below the centre and M110 to the upper right. The separate stars are in our own galaxy.',
     credit: 'ESA/Hubble & Digitized Sky Survey 2. Acknowledgment: Davide De Martin (ESA/Hubble), CC BY 4.0', source: 'https://esahubble.org/images/heic1112f/', licenceRead: '2026-12-25',
   },
   europa: {
@@ -46,5 +52,133 @@ export const OPEN_PHOTOS: Record<string, OpenPhoto> = {
     kind: 'photograph', kindSays: 'A photograph.',
     caption: 'Europa, pieced together from pictures taken by NASA’s Galileo spacecraft in 1995 and 1998, in colours close to what the eye would see. The brown lines are cracks in the ice. The poles are at the left and right.',
     credit: 'NASA/JPL-Caltech/SETI Institute', source: 'https://science.nasa.gov/photojournal/europas-stunning-surface-2/', licenceRead: '2026-12-25',
+  },
+  'sombrero-galaxy': {
+    width: 2560, height: 1435, tallWidth: 1170, tallHeight: 820, widest: 3, under: .5, at: '50% 44%', middle: [.49, .49],
+    alt: 'A galaxy seen edge-on: a wide white glow, a dark band of dust across its middle and a thin disc stretching to either side.',
+    kind: 'photograph', kindSays: 'A photograph.',
+    caption: 'A Hubble mosaic of the Sombrero Galaxy. We see it from just six degrees off the plane of its disc.',
+    credit: 'NASA/ESA and The Hubble Heritage Team (STScI/AURA), CC BY 4.0', source: 'https://esahubble.org/images/opo0328a/', licenceRead: '2026-12-25',
+  },
+  'whirlpool-galaxy': {
+    width: 2560, height: 1777, tallWidth: 1170, tallHeight: 812, widest: 3, under: .5, at: '50% 42%', middle: [.39, .5],
+    alt: 'A spiral galaxy seen face on, with two long arms lined with pink and blue, and a smaller yellow galaxy at the end of one arm.',
+    kind: 'photograph', kindSays: 'A photograph.',
+    caption: 'The Whirlpool Galaxy by the Hubble Space Telescope in January 2005. The smaller galaxy at the right is its companion, NGC 5195.',
+    credit: 'NASA, ESA, S. Beckwith (STScI), and The Hubble Heritage Team (STScI/AURA), CC BY 4.0', source: 'https://esahubble.org/images/heic0506a/', licenceRead: '2026-12-25',
+  },
+  'messier-81': {
+    width: 2560, height: 1720, tallWidth: 1170, tallHeight: 1034, widest: 3, under: .22, at: '50% 46%', middle: [.51, .48],
+    alt: 'A tilted spiral galaxy with a large cream-coloured core and thin blue arms winding round it against a dark sky.',
+    kind: 'photograph', kindSays: 'A photograph.',
+    caption: 'Messier 81, a mosaic from the Hubble Space Telescope, taken between 2004 and 2006 in blue, visible and infrared light.',
+    credit: 'NASA, ESA and the Hubble Heritage Team (STScI/AURA). Acknowledgment: A. Zezas and J. Huchra (Harvard-Smithsonian Center for Astrophysics), CC BY 4.0', source: 'https://esahubble.org/images/heic0710a/', licenceRead: '2026-12-25',
+  },
+  'cigar-galaxy': {
+    width: 2560, height: 1994, tallWidth: 1170, tallHeight: 949, widest: 3, under: .32, at: '50% 48%', middle: [.5, .47],
+    alt: 'A bright, dusty galaxy seen from the side as a slanting streak of light, with ragged red plumes of gas above and below its middle.',
+    kind: 'photograph', kindSays: 'A photograph.',
+    caption: 'The Cigar Galaxy, a mosaic from the Hubble Space Telescope. The red plumes are glowing hydrogen, blown out from the centre, where stars are forming fast.',
+    credit: 'NASA, ESA and the Hubble Heritage Team (STScI/AURA). Acknowledgment: J. Gallagher (University of Wisconsin), M. Mountain (STScI) and P. Puxley (NSF), CC BY 4.0', source: 'https://esahubble.org/images/heic0604a/', licenceRead: '2026-12-25',
+    oldPhotoIn: 'What stands out',
+  },
+  'southern-pinwheel': {
+    width: 2560, height: 1665, tallWidth: 1170, tallHeight: 1228, widest: 3, under: .22, at: '50% 50%', middle: [.47, .51],
+    alt: 'A spiral galaxy filling the frame, with a yellow-white core and curving arms full of pink clouds, blue stars and dark dust.',
+    kind: 'photograph', kindSays: 'A photograph.',
+    caption: 'The Southern Pinwheel Galaxy, Messier 83, from the Hubble Space Telescope. The pink patches are clouds where stars are forming.',
+    credit: 'NASA, ESA, and the Hubble Heritage Team (STScI/AURA). Acknowledgement: William Blair (Johns Hopkins University), CC BY 4.0', source: 'https://esahubble.org/images/heic1403a/', licenceRead: '2026-12-25',
+    oldPhotoIn: 'What stands out',
+  },
+  'triangulum-galaxy': {
+    width: 2560, height: 2147, tallWidth: 1170, tallHeight: 1115, widest: 3, under: .34, at: '50% 47%', middle: [.51, .5],
+    alt: 'A loose spiral galaxy with a pale centre and ragged arms dotted with red clouds, in a field of stars.',
+    kind: 'photograph', kindSays: 'A photograph.',
+    caption: 'The Triangulum Galaxy from ESO’s VLT Survey Telescope in Chile. The red spots along its arms are glowing clouds of gas.',
+    credit: 'ESO, CC BY 4.0', source: 'https://www.eso.org/public/images/eso1424a/', licenceRead: '2026-12-25',
+    oldPhotoIn: 'What it is',
+  },
+  'eagle-nebula': {
+    width: 2560, height: 2560, tallWidth: 1170, tallHeight: 1376, widest: 3, under: .12, at: '50% 64%', middle: [.48, .5],
+    alt: 'A red glowing cloud full of stars, with dark columns of dust in the middle and a cluster of bright blue stars to their upper right.',
+    kind: 'photograph', kindSays: 'A photograph.',
+    caption: 'The Eagle Nebula by the Wide-Field Imager on the MPG/ESO 2.2-metre telescope at La Silla. The small dark columns at the centre are the Pillars of Creation.',
+    credit: 'ESO, CC BY 4.0', source: 'https://www.eso.org/public/images/eso0926a/', licenceRead: '2026-12-25',
+  },
+  'lagoon-nebula': {
+    width: 2560, height: 1714, tallWidth: 1170, tallHeight: 931, widest: 3, under: .36, at: '50% 62%', middle: [.5, .66],
+    alt: 'A bright pink cloud with a white heart, crossed by dark threads of dust, in a dense brown field of stars.',
+    kind: 'photograph', kindSays: 'A photograph.',
+    caption: 'The Lagoon Nebula and the stars round it, from the MPG/ESO 2.2-metre telescope at La Silla in Chile.',
+    credit: 'ESO, CC BY 4.0', source: 'https://www.eso.org/public/images/eso0936a/', licenceRead: '2026-12-25',
+    oldPhotoIn: 'What stands out',
+  },
+  'omega-nebula': {
+    width: 2560, height: 2560, tallWidth: 1170, tallHeight: 1263, widest: 3, under: .18, at: '50% 46%', middle: [.52, .5],
+    alt: 'A pale swan-shaped glow in the middle of a wide field of green and rust-coloured gas, thick with stars.',
+    kind: 'photograph', kindSays: 'A photograph.',
+    caption: 'The Omega Nebula and its fainter outer parts, from ESO’s VLT Survey Telescope in Chile. This was the first picture released from it.',
+    credit: 'ESO/INAF-VST/OmegaCAM. Acknowledgement: OmegaCen/Astro-WISE/Kapteyn Institute, CC BY 4.0', source: 'https://www.eso.org/public/images/eso1119a/', licenceRead: '2026-12-25',
+    oldPhotoIn: 'What stands out',
+  },
+  'helix-nebula': {
+    width: 2560, height: 2560, tallWidth: 1170, tallHeight: 1355, widest: 3, under: .12, at: '50% 50%', middle: [.48, .5],
+    alt: 'A ring of orange threads round a dark blue centre, like an eye, among bright blue-white stars.',
+    kind: 'photograph', kindSays: 'A photograph in infrared light, with the colours chosen.',
+    caption: 'The Helix Nebula from ESO’s VISTA telescope in Chile. Infrared light shows strands of cold gas that are mostly hidden in ordinary pictures.',
+    credit: 'ESO/VISTA/J. Emerson. Acknowledgment: Cambridge Astronomical Survey Unit, CC BY 4.0', source: 'https://www.eso.org/public/images/eso1205a/', licenceRead: '2026-12-25',
+    oldPhotoIn: 'What it is',
+  },
+  'crab-nebula': {
+    width: 2560, height: 1969, tallWidth: 1170, tallHeight: 1170, widest: 1.3, under: .28, at: '50% 50%', middle: [.5, .5], shift: .13, shade: .9,
+    alt: 'A ragged oval cloud laced with orange and green threads, glowing blue inside.',
+    kind: 'photograph', kindSays: 'A photograph, with the colours chosen.',
+    caption: 'The whole Crab Nebula, put together from 24 exposures by the Hubble Space Telescope.',
+    credit: 'NASA, ESA and Allison Loll/Jeff Hester (Arizona State University). Acknowledgement: Davide De Martin (ESA/Hubble), CC BY 4.0', source: 'https://esahubble.org/images/heic0515a/', licenceRead: '2026-12-25',
+    changed: 'cut down in size, with black added round the edge',
+  },
+  'ring-nebula': {
+    width: 2560, height: 1969, tallWidth: 1170, tallHeight: 1197, widest: 1.3, under: .2, at: '50% 50%', middle: [.5, .5], shift: .13,
+    alt: 'A glowing oval ring of blue, green and orange gas with a faint dot at its centre.',
+    kind: 'photograph', kindSays: 'A photograph, with the colours chosen.',
+    caption: 'The Ring Nebula, from the Hubble Space Telescope with views from the ground added.',
+    credit: 'NASA, ESA, and C. Robert O’Dell (Vanderbilt University), CC BY 4.0', source: 'https://esahubble.org/images/heic1310a/', licenceRead: '2026-12-25',
+    changed: 'cut down in size, with black added at the sides',
+  },
+  io: {
+    width: 2560, height: 1969, tallWidth: 1170, tallHeight: 1170, widest: 1.3, under: .34, at: '50% 50%', middle: [.5, .5], shift: .13,
+    alt: 'Io as a yellow, orange and pale green globe dotted with black spots and red rings.',
+    kind: 'photograph', kindSays: 'A photograph, stitched together from many.',
+    caption: 'Io, from NASA’s Galileo spacecraft on 3 July 1999, in colours close to what the eye would see. The dark spots are volcanoes.',
+    credit: 'NASA/JPL/University of Arizona', source: 'https://science.nasa.gov/photojournal/global-image-of-io-true-color/', licenceRead: '2026-12-25',
+  },
+  enceladus: {
+    width: 2560, height: 1969, tallWidth: 1170, tallHeight: 1366, widest: 1.3, under: .24, at: '50% 50%', middle: [.5, .55], shift: .13,
+    alt: 'A white, icy globe, smooth in places and cratered in others, with long blue-green cracks running down to its south pole.',
+    kind: 'photograph', kindSays: 'A photograph, stitched together from many, with the colours changed.',
+    caption: 'Enceladus from NASA’s Cassini spacecraft on 14 July 2005, made from 21 pictures. Ultraviolet and infrared light were added, which turns the long cracks blue: the ice there has coarser grains.',
+    credit: 'NASA/JPL/Space Science Institute', source: 'https://science.nasa.gov/photojournal/zooming-in-on-enceladus-mosaic/', licenceRead: '2026-12-25',
+    oldPhotoIn: '*',
+  },
+  triton: {
+    width: 2560, height: 1600, tallWidth: 1170, tallHeight: 925, widest: 1.6, under: .42, at: '50% 50%', middle: [.45, .5], shift: .12,
+    alt: 'A lit part of a globe, pinkish and pale grey, its lower half covered in bright patchy frost and its upper half in a wrinkled texture.',
+    kind: 'photograph', kindSays: 'A photograph, stitched together from many.',
+    caption: 'Triton from NASA’s Voyager 2 in August 1989. The colours were made from pictures through orange, violet and ultraviolet filters, so they are close to, but not exactly, what the eye would see. The pale frost at the bottom is the southern ice cap.',
+    credit: 'NASA/JPL/USGS', source: 'https://science.nasa.gov/photojournal/global-color-mosaic-of-triton/', licenceRead: '2026-12-25',
+  },
+  pluto: {
+    width: 2560, height: 2048, tallWidth: 1170, tallHeight: 1170, widest: 1.25, under: .32, at: '50% 50%', middle: [.52, .52], shift: .13,
+    alt: 'The globe of Pluto: a large pale, smooth, heart-shaped plain on the right, dark reddish ground at the lower left, and cratered country round the rest.',
+    kind: 'photograph', kindSays: 'A photograph, with the colours stretched.',
+    caption: 'Pluto on 14 July 2015, from NASA’s New Horizons spacecraft, which combined blue, red and infrared pictures. The colours are enhanced so that the differences between one kind of ground and another show up. The pale heart is Sputnik Planitia.',
+    credit: 'NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute', source: 'https://science.nasa.gov/photojournal/the-rich-color-variations-of-pluto/', licenceRead: '2026-12-25',
+  },
+  charon: {
+    width: 2500, height: 2000, tallWidth: 1170, tallHeight: 1196, widest: 1.25, under: .32, at: '50% 50%', middle: [.48, .48], shift: .13,
+    alt: 'A grey globe with a rust-red cap at the top, a broad belt of cracked ground across its middle and craters scattered below.',
+    kind: 'photograph', kindSays: 'A photograph, with the colours stretched.',
+    caption: 'Charon just before the closest approach of NASA’s New Horizons spacecraft on 14 July 2015. Blue, red and infrared pictures were combined, and the colours are enhanced to bring out differences in the ground.',
+    credit: 'NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute', source: 'https://science.nasa.gov/photojournal/charon-in-enhanced-color/', licenceRead: '2026-12-25',
   },
 };
