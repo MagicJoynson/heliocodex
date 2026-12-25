@@ -69,11 +69,15 @@ export function createFirstCrossing(o: { sharp: boolean; still: boolean }): Ride
   const backdrop = new THREE.QuadMesh(paint);
   const face = new THREE.MeshBasicNodeMaterial();
   const mu = (normalView as any).dot(positionViewDirection).max(0);
-  const grain = mx_fractal_noise_float((positionLocal as any).mul(14 / S), 4).mul(0.09).add(1);
+  // two fine grains laid across each other, faint: one coarse grain alone shows its squares when the star is large
+  const spot3 = (positionLocal as any).mul(1 / S);
+  const grain = mx_fractal_noise_float(spot3.mul(34), 3).mul(0.035).add(mx_fractal_noise_float(spot3.zxy.add(spot3.yzx).mul(41), 2).mul(0.025)).add(1);
   face.colorNode = mix(vec3(1, 0.82, 0.56), vec3(1, 0.97, 0.9), pow(mu, float(0.6))).mul(grain).mul(pow(mu, float(0.4)).mul(0.45).add(0.55));
   const disc = new THREE.Mesh(new THREE.SphereGeometry(S, 160, 120), face);
 
   const look = planetSurface({ radiusKm: PLANET_KM, tempK: b0.drawnAs.tempK, kind: 'puffy', seed: b0.drawnAs.seed, starK: system.star.tempK, sharp: o.sharp, name: 'HD 209458 b', locked: true, still: o.still });
+  // its soft see-through edge would let the star shine through the dark side: here it stops the light
+  Object.assign(look.material, { transparent: false, depthWrite: true, opacityNode: null });
   const planet = new THREE.Mesh(new THREE.SphereGeometry(1, 192, 128), look.material);
   // starlight coming through the top of its air: a thin warm edge, seen from the night side
   const rim = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
@@ -121,7 +125,7 @@ export function createFirstCrossing(o: { sharp: boolean; still: boolean }): Ride
     const end = new THREE.Vector3(narrow ? 0 : S * 0.42, narrow ? -S * 0.45 : -S * 0.12, FAR);
     aim.copy(P).lerp(end, back);
     const d0 = narrow ? 6.4 : 4.6, d = lerpLog(d0, 30000, back);
-    const half0 = d0 * Math.tan(((narrow ? 74 : 50) / 2) * D2R), half1 = narrow ? (S * 1.16) / aspect : S * 1.38;
+    const half0 = d0 * Math.tan(((narrow ? 74 : 50) / 2) * D2R), half1 = narrow ? (S * 1.38) / aspect : S * 1.38;
     cam.fov = (2 * Math.atan(lerpLog(half0, half1, back) / d)) / D2R;
     cam.aspect = aspect;
     cam.near = d * 0.02;
