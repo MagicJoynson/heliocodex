@@ -407,6 +407,18 @@ export function planetSurface(p: { radiusKm: number; tempK: number; kind: Planet
       const deep: N = marks.x, gaps: N = marks.y;
       glow = mix(colour([0.09, 0.006, 0.002]), colour([0.55, 0.09, 0.012]), gaps.mul(deep)).mul(deep).mul(gaps.mul(0.8).add(0.2)).mul(smoothstep(0, 0.5, facing));
       haze = [0.035, 0.045, 0.09]; soft = 0.15;
+      // Hot enough and the whole day side shines by itself, reflecting next to nothing: hottest under the star, through
+      // orange into deep red at the edge of day, and dark beyond. The temperature is measured, the swirls are ours
+      if (p.tempK > 2500) {
+        // the colour follows the heat, and the edge of the disc is cooler and redder, as on anything that glows itself
+        const hot = smoothstep(-0.2, 1, sun).mul(facing.mul(0.3).add(0.7)).add(gaps.mul(0.05)).add(deep.mul(0.06));
+        // one unbroken fade: each colour rises by its own power of the heat, so red comes first and yellow last
+        const h = hot.clamp(0, 1.04);
+        const fire: N = (vec3 as any)(pow(h, float(1.7)).mul(1.3), pow(h, float(3.6)).mul(0.78), pow(h, float(6)).mul(0.33));
+        glow = fire.mul(smoothstep(-0.3, 0.3, sun));
+        surface = colour([0.0005, 0.0003, 0.0003]);
+        haze = [0, 0, 0];
+      }
       break;
     }
   }
@@ -460,6 +472,10 @@ export function planetSurface(p: { radiusKm: number; tempK: number; kind: Planet
     renderer.render(w.scene, w.camera.children[face] as THREE.Camera);
     renderer.setRenderTarget(was, wasFace, wasMip);
     renderer.autoClear = clear;
+    // the card can be left clipping to this tile, and the next view is then only partly wiped: half a planet goes
+    // black. Switch the clipping off again here, where it was switched on
+    target.scissorTest = false;
+    renderer.setScissorTest(false);
   };
   const clearAway = () => {
     if (!work) return;
