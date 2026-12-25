@@ -1,5 +1,6 @@
 ---
 import Crumbs from '../../../components/Crumbs.astro';
+import ConstellationMap from '../../../components/ConstellationMap.astro';
 // Every star of one constellation that the site knows: all those the eye can see, and any fainter ones with names.
 import Reading from '../../../layouts/Reading.astro';
 import { allStars, type PageStar } from '../../../lib/sky/starlist';
@@ -13,6 +14,11 @@ export function getStaticPaths() {
   return [...groups].map(([name, stars]) => ({ params: { con: slugOf(name) }, props: { name, stars: stars.sort((a, b) => a.appMag - b.appMag) } }));
 }
 const { name, stars } = Astro.props as { name: string; stars: PageStar[] };
+// a real photograph of the constellation, where we hold one with clear terms
+const PHOTOS: Record<string, { src: string; width: number; height: number; alt: string; caption: string }> = {
+  Orion: { src: '/img/learn/orion-over-alma-eso.jpg', width: 1100, height: 736, alt: 'A sky crowded with stars above three white radio dishes at night. One star in the middle is plainly orange among blue ones.', caption: 'Orion above the ALMA telescopes in Chile, seen upside down from the south. Betelgeuse is the orange star in the middle of the sky, to the left of the largest dish. Rigel is the bright blue-white star above that dish. Credit: ESO/B. Tafreshi (twanight.org), CC BY 4.0.' },
+};
+const photo = PHOTOS[name];
 const byEye = stars.filter((s) => s.appMag <= 6.5).length, own = stars.filter((s) => s.proper && s.appMag <= 6.5).length;
 // the list also carries fainter stars that have names, so its count can be higher than the number seen by eye
 const faint = stars.length - byEye;
@@ -39,11 +45,19 @@ const dot = (s: PageStar) => `background:rgb(${(s.bv === null ? [236, 231, 220] 
 const sight = (m: number) => (m <= 1.5 ? 'One of the brightest in the sky' : m <= 3.5 ? 'Easy to see' : m <= 5 ? 'Seen away from bright lights' : m <= 6.5 ? 'Just seen from a dark place' : 'Needs a telescope');
 ---
 <Reading jsonld={recordLd({ path: `/stars/in/${slugOf(name)}`, name, description: `All ${byEye} stars in the constellation ${name} that the eye can see, brightest first.`, kind: 'A constellation', trail: [['Stars', '/stars'], ['Constellations', '/stars#constellations']] })} title={`The stars of ${name}`} path={`/stars/in/${slugOf(name)}`} description={`All ${byEye} stars in the constellation ${name} that the eye can see, brightest first, each with a page of its own.`}>
-  <header class="reading-head">
+  <ConstellationMap name={name}>
     <Crumbs trail={[['Stars', '/stars'], ['Constellations', '/stars#constellations'], [name, null]]} />
     <h1>{name}</h1>
+  </ConstellationMap>
+  <header class="reading-head">
     <p class="lead">{byEye} {byEye === 1 ? 'star' : 'stars'} in {name} can be seen by eye from a dark place. {own === 0 ? 'None of them has a name of its own.' : own === 1 ? 'One has a name of its own.' : `${own} have names of their own.`} The rest go by a Greek letter, a number, or their place in a catalogue. {faint === 0 ? 'All of them are listed below, brightest first.' : `The list below also has ${faint} fainter ${faint === 1 ? 'star that has a name' : 'stars that have names'}, so it holds ${stars.length}, brightest first.`}</p>
   </header>
+  {photo && (
+    <figure class="con-photo">
+      <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" sizes="(max-width: 760px) 100vw, 1100px" />
+      <figcaption><b data-k="photograph">A photograph.</b> {photo.caption}</figcaption>
+    </figure>
+  )}
   <section class="row">
     <div class="hang"><h2>Finding it</h2></div>
     <div class="prose">
@@ -96,6 +110,10 @@ const sight = (m: number) => (m <= 1.5 ? 'One of the brightest in the sky' : m <
 </script>
 
 <style>
+  .con-photo { margin: 0 0 clamp(28px, 4vw, 48px); }
+  .con-photo img { display: block; width: 100%; height: auto; max-height: 86vh; object-fit: contain; object-position: left; }
+  .con-photo figcaption { margin-top: .9rem; max-width: 46rem; font: 300 .9375rem/1.5 var(--r-serif); color: var(--ink-faint); }
+  .con-photo b { font-weight: 400; color: var(--ink-soft); }
   .con-more summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font: 400 1.0625rem/1.4 var(--r-serif); color: var(--accent); border-top: 1px solid var(--rule); }
   .con-more summary::after { content: '+' / ''; margin-left: .6rem; }
   .con-more[open] summary::after { content: '−' / ''; }

@@ -1,0 +1,92 @@
+---
+// A constellation drawn from our own star records: where each star is, how bright it looks and its measured colour,
+// with the figure's lines faint behind. North is up and east is left, as the sky is seen from below.
+// Drawn twice, for a narrow window and a wide one, so that the frame and the names suit each.
+import { drawMap } from '../lib/sky/con-map';
+
+interface Props { name: string }
+const { name } = Astro.props;
+const maps = [drawMap(name, 'narrow'), drawMap(name, 'wide')];
+---
+<figure class="con-map">
+  <div class="cm-top">
+  <div class="cm-words"><slot /></div>
+  {maps.map((m) => m && (
+    <div class={`cm-band cm-${m.kind}`}>
+    <div class="cm" style={`--a:${m.aspect}`}>
+      <svg viewBox={`0 0 1000 ${m.height}`} aria-hidden="true" focusable="false">
+        <defs>
+          {m.stars.map((s, i) => s.glow > 0 && (
+            <radialGradient id={`g-${m.kind}-${i}`}><stop offset="0" stop-color={s.fill} stop-opacity=".55" /><stop offset=".3" stop-color={s.fill} stop-opacity=".2" /><stop offset="1" stop-color={s.fill} stop-opacity="0" /></radialGradient>
+          ))}
+        </defs>
+        <path class="cm-lines" d={m.lines} />
+        {m.leaders && <path class="cm-leads" d={m.leaders} />}
+        {m.stars.map((s, i) => <>
+          {s.glow > 0 && <circle cx={s.x} cy={s.y} r={s.glow} fill={`url(#g-${m.kind}-${i})`} opacity={s.faint ? '.5' : undefined} />}
+          <circle cx={s.x} cy={s.y} r={s.r} fill={s.fill} opacity={s.own ? undefined : s.faint ? (s.glow ? '.55' : '.32') : s.glow ? '.8' : '.5'} />
+          {s.href && <a href={s.href} tabindex="-1"><circle cx={s.x} cy={s.y} r={s.hit} fill="transparent" /></a>}
+        </>)}
+      </svg>
+      <ul class="cm-names" aria-label={`Named stars on the map of ${name}`}>
+        {m.names.map((n) => <li class={n.from ? `cm-from-${n.from}` : undefined} style={`left:${n.left}%;top:${n.top}%;translate:${n.pull}`}><a class={n.own ? undefined : 'cm-far'} href={n.href}>{n.name}</a></li>)}
+      </ul>
+    </div>
+    </div>
+  ))}
+  </div>
+  <figcaption><b data-k="diagram">A star map, drawn from our star records.</b> North is at the top and east is on the left. A bigger dot is a star that looks brighter, and the colours follow each star's measured colour. Dimmer dots belong to neighbouring constellations. The lines are one modern way of drawing the figure. Stars: <a href="https://codeberg.org/astronexus/hyg" rel="noopener">HYG 4.4</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>. Lines: <a href="/sources">d3-celestial, BSD 3-Clause</a>.</figcaption>
+</figure>
+
+<style>
+  .con-map { margin: 0 0 clamp(28px, 4vw, 48px); }
+  .cm { position: relative; margin: 0 auto; aspect-ratio: var(--a); }
+  .cm-narrow .cm { width: min(100%, calc(86vh * var(--a))); background: radial-gradient(ellipse at center, #0c0e17 0, #07080d 70%); }
+  .cm-wide { display: none; }
+  .cm-words :global(h1) { font: 300 clamp(2.6rem, 5.2vw, 4.7rem)/1.02 var(--r-serif); letter-spacing: -.015em; margin: 0 0 1.1rem; }
+  /* The same opening as a record's photograph: the band is as tall as the window allows, less the header and a strip of
+     what follows, the sky runs from edge to edge, and the name stands over its foot on a fade. */
+  @media (min-width: 900px) {
+    .cm-narrow { display: none; }
+    .cm-top { position: relative; margin-inline: calc(50% - 50vw); }
+    .cm-wide { display: block; position: relative; height: max(22rem, min(100svh - 8rem, 100vw / 1.55)); overflow: hidden; background: radial-gradient(ellipse at 50% 45%, #0c0e17 0, #07080d 60%); }
+    .cm-wide .cm { position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%); height: 100%; }
+    .cm-words { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; max-width: var(--page); margin: 0 auto; padding: 5rem var(--gutter) clamp(1.2rem, 2.6vw, 2.2rem); box-sizing: border-box; pointer-events: none; }
+    .cm-words :global(a) { pointer-events: auto; }
+    .cm-words :global(h1) { margin: 0; }
+    .con-map figcaption { margin-inline: 0; }
+    /* eased all the way out, so that no edge shows where the shade ends */
+    .cm-words::before { content: ''; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; background: linear-gradient(to top, rgba(0, 0, 0, .86), rgba(0, 0, 0, .74) 35%, rgba(0, 0, 0, .52) 55%, rgba(0, 0, 0, .28) 72%, rgba(0, 0, 0, .1) 87%, rgba(0, 0, 0, 0)); -webkit-mask-image: linear-gradient(to right, #000 16%, rgba(0, 0, 0, .86) 28%, rgba(0, 0, 0, .62) 40%, rgba(0, 0, 0, .36) 52%, rgba(0, 0, 0, .16) 64%, rgba(0, 0, 0, .04) 76%, transparent 88%); mask-image: linear-gradient(to right, #000 16%, rgba(0, 0, 0, .86) 28%, rgba(0, 0, 0, .62) 40%, rgba(0, 0, 0, .36) 52%, rgba(0, 0, 0, .16) 64%, rgba(0, 0, 0, .04) 76%, transparent 88%); }
+    .cm-wide { container-type: size; }
+    /* a name out towards the side shows only where the window is wide enough to hold all of it */
+    .cm-wide .cm-names li[class^='cm-from-'] { display: none; }
+    @container (min-aspect-ratio: 16/10) { .cm-wide .cm-names li.cm-from-16 { display: list-item; } }
+    @container (min-aspect-ratio: 17/10) { .cm-wide .cm-names li.cm-from-17 { display: list-item; } }
+    @container (min-aspect-ratio: 18/10) { .cm-wide .cm-names li.cm-from-18 { display: list-item; } }
+    @container (min-aspect-ratio: 19/10) { .cm-wide .cm-names li.cm-from-19 { display: list-item; } }
+    @container (min-aspect-ratio: 20/10) { .cm-wide .cm-names li.cm-from-20 { display: list-item; } }
+    @container (min-aspect-ratio: 21/10) { .cm-wide .cm-names li.cm-from-21 { display: list-item; } }
+    @container (min-aspect-ratio: 22/10) { .cm-wide .cm-names li.cm-from-22 { display: list-item; } }
+    @container (min-aspect-ratio: 23/10) { .cm-wide .cm-names li.cm-from-23 { display: list-item; } }
+    @container (min-aspect-ratio: 24/10) { .cm-wide .cm-names li.cm-from-24 { display: list-item; } }
+    @container (min-aspect-ratio: 25/10) { .cm-wide .cm-names li.cm-from-25 { display: list-item; } }
+    @container (min-aspect-ratio: 26/10) { .cm-wide .cm-names li.cm-from-26 { display: list-item; } }
+  }
+  .cm svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: hidden; }
+  .cm-lines { fill: none; stroke: rgba(233, 196, 138, .34); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+  .cm-leads { fill: none; stroke: rgba(235, 230, 219, .55); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+  .cm-names { list-style: none; margin: 0; padding: 0; }
+  .cm-names li { position: absolute; line-height: 1; white-space: nowrap; }
+  .cm-names a { display: inline-block; font: 300 .875rem/1.1 var(--r-serif); color: #ece7dc; text-decoration: none; text-shadow: 0 0 4px #07080d, 0 0 8px #07080d; }
+  .cm-wide .cm-names a { font-size: clamp(1.0625rem, .8vw, 1.4rem); }
+  .cm-names a.cm-far { color: #a8a296; }
+  .cm-names a:hover { color: var(--accent); text-decoration: underline; }
+  .cm-names a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  figcaption { margin: .9rem auto 0; max-width: 46rem; font: 300 .9375rem/1.5 var(--r-serif); color: var(--ink-faint); }
+  figcaption b { font-weight: 400; color: var(--ink-soft); }
+  /* A contrast theme repaints the page: the map keeps its dark sky so the stars and names stay readable. */
+  @media (forced-colors: active) { .cm-band { forced-color-adjust: none; background: #07080d; color: #ece7dc; } .cm-words { forced-color-adjust: auto; } }
+</style>
+<style is:global>
+  @media (min-width: 900px) { .reading:has(.con-map) { padding-top: 0; } body:has(.con-map) { overflow-x: clip; } }
+</style>

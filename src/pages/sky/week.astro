@@ -33,7 +33,7 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
   </header>
 
   <section class="row wide" aria-labelledby="h-events">
-    <div class="hang"><h2 id="h-events">What to look for</h2><p class="note" id="wk-events-note">In time order, with the day and the time as the clocks read where you are.</p></div>
+    <div class="hang"><h2 id="h-events">What to look for</h2><p class="note" id="wk-events-note">What you can see comes first, with when to look, as the clocks read where you are.</p></div>
     <ol class="events" id="wk-events"><li class="wait">Working it out…</li></ol>
   </section>
 
@@ -109,10 +109,11 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
 
 <script>
   import { herePlace, keepPlace } from '../../lib/sky/remember';
-  import { moment, toSky, sunFromEarth, planetFromEarth, moonSky } from '../../lib/sky/place';
+  import { moment, toSky, planetFromEarth, moonSky } from '../../lib/sky/place';
   import { CITIES, clockIn, clocksDiffer } from '../../lib/sky/cities';
   import { wayOf, heightOf } from '../../lib/sky/words';
   import { see3d } from '../../lib/sky/see3d';
+  import { bestLook } from '../../lib/sky/best';
   import { events, day, planetsWeek, nightEdges, localMidnight, offsetMin, moonLit, sunAt, SHOWERS, showerActive } from '../../lib/sky/week';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -162,19 +163,27 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
     const ev = events(start, end);
     const ol = $('wk-events'); ol.replaceChildren();
     if (!ev.length) ol.append(el('li', 'wait', 'A quiet week: no phase, pairing or peak falls in it. Look at the planets below.'));
-    for (const e of ev) {
-      const li = el('li', `ev ev-${e.kind}`);
-      const time = el('time', 'when'); time.setAttribute('datetime', e.at.toISOString());
+    // what can be seen comes first, in the order to go out and look; then what cannot be seen from here, then plain dates
+    const entries = ev.map((e) => ({ e, look: bestLook(e, p.lat, p.lon, start) }))
+      .map((x) => ({ ...x, rank: x.look ? (x.look.seen ? 0 : 1) : 2, when: x.look?.seen ? x.look.from : x.e.at }))
+      .sort((a, b) => a.rank - b.rank || a.when.getTime() - b.when.getTime());
+    if (ev.length && !entries.some((x) => x.rank === 0)) ol.append(el('li', 'wait', `Nothing in this week's list can be seen from ${p.from}. The planets further down may still be up.`));
+    let group = 0;
+    for (const { e, look, rank, when } of entries) {
+      if (rank !== group) { group = rank; ol.append(el('li', 'ev-head', rank === 1 ? `Not to be seen from ${p.from}` : 'Dates this week')); }
+      const li = el('li', `ev ev-${e.kind}${rank ? ' ev-later' : ''}`);
       // the seasons are only timed to about a quarter of an hour by these orbits, so they are given to the hour
-      let shown = e.at;
-      if (e.kind === 'sun') { const off = offsetMin(e.at, zone) * 60000; shown = new Date(Math.round((e.at.getTime() + off) / 3600000) * 3600000 - off); }
-      time.append(el('b', undefined, dayLabel(shown, zone)), el('span', undefined, (e.kind === 'sun' ? 'about ' : '') + at(shown)));
+      let exact = e.at;
+      if (e.kind === 'sun') { const off = offsetMin(e.at, zone) * 60000; exact = new Date(Math.round((e.at.getTime() + off) / 3600000) * 3600000 - off); }
+      const moment_ = `${e.kind === 'sun' ? 'about ' : ''}${at(exact)}`;
+      const time = el('time', 'when'); time.setAttribute('datetime', (look?.seen ? when : exact).toISOString());
+      time.append(el('b', undefined, dayLabel(look?.seen ? when : exact, zone)), el('span', undefined, look?.seen ? (e.kind === 'meteors' || look.until.getTime() - when.getTime() <= 3 * 3600000 ? `about ${clockIn(when, zone)} to ${at(look.until)}` : `from about ${at(when)}`) : rank === 2 ? moment_ : 'not visible'));
       const body = el('div', 'what');
-      // a pairing with the Moon at midday cannot be seen then: say so
-      const dm = moment(e.at, p.lat, p.lon), daylight = toSky(sunFromEarth(dm.T), dm).altDeg > -6;
-      const moonUp = moonSky(dm).altDeg > 0;
-      const extra = !e.title.startsWith('Moon near') ? '' : !moonUp ? ' The Moon is below the horizon where you are at that moment.' : daylight ? ' The sky is still light where you are at that moment, so it is hard to see.' : '';
-      body.append(el('h3', undefined, e.title), el('p', undefined, e.text + extra));
+      body.append(el('h3', undefined, e.title));
+      if (look?.seen) body.append(el('p', 'look', e.kind === 'meteors' ? `Look anywhere dark. At its best, the point they stream from is ${look.where}.` : `Look ${look.where}.`));
+      else if (look) body.append(el('p', 'look', `You will not see it: ${look.why}.`));
+      body.append(el('p', undefined, e.text));
+      if (rank < 2) body.append(el('p', 'exact', `${e.kind === 'meteors' ? 'Peak' : 'Exact moment'}: ${dayLabel(exact, zone)}, ${moment_}`));
       const v3 = e.kind === 'planets' ? see3d(e.title, e.at) : null;
       if (v3) { const a = el('a', undefined, `See ${v3.planet} in 3D on this date`) as HTMLAnchorElement; a.href = v3.href; const sp = el('p', 'see3d'); sp.append(a); body.append(sp); }
       li.append(time, body); ol.append(li);
@@ -293,6 +302,10 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
   .wk-where { flex: 1 1 100%; min-height: 1.45em; }
 
   .events { list-style: none; margin: 0; padding: 0; max-width: 52rem; }
+  .events .ev-head { grid-column: 1 / -1; font: 400 1.25rem/1.3 var(--r-serif); color: var(--ink-faint); border-top: 1px solid var(--rule); padding: 2rem 0 .6rem; }
+  .ev p.look { color: var(--ink); font-weight: 400; margin-bottom: .35rem; }
+  .ev p.exact { font: 400 .9375rem/1.5 var(--r-mono); color: var(--ink-faint); margin-top: .5rem; }
+  .ev-later h3 { color: var(--ink-soft); }
   .events .wait { color: var(--ink-faint); font: 300 1.1rem/1.5 var(--r-serif); }
   .ev { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: .4rem 2.2rem; padding: 1.35rem 0 1.5rem; border-top: 1px solid var(--rule); position: relative; }
   .ev:first-child { border-top: 0; padding-top: .2rem; }

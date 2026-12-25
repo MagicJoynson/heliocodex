@@ -1,5 +1,7 @@
 ---
 import Reading from '../layouts/Reading.astro';
+import { WHATS_NEW } from '../data/whats-new';
+const when = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 <Reading title="About Heliocodex" path="/about" description="Who runs Heliocodex, what it is for, where its facts come from, and how to reach us with a correction or a question.">
   <header class="reading-head">
@@ -13,6 +15,14 @@ import Reading from '../layouts/Reading.astro';
       <div class="prose">
         <p>Heliocodex is a space reference. You can look a world or a star up and get one page with its measurements beside its photograph. You can read lessons that start with a first look and go as deep as the physics. And you can leave the page and fly to the same object in 3D, at its true size and distance.</p>
         <p>It is for anyone curious about space: readers of any age, students and amateur astronomers. It is free and has no accounts. It shows no adverts of its own. A few lessons carry a video that plays from YouTube, which may show its own adverts; nothing is sent to YouTube until you press Play.</p>
+      </div>
+    </section>
+    <section class="row">
+      <div class="hang"><h2>What is new</h2></div>
+      <div class="prose">
+        <ul>
+          {WHATS_NEW.slice(0, 6).map((n) => <li><a href={n.href}>{n.text}</a> ({when(n.date)})</li>)}
+        </ul>
       </div>
     </section>
     <section class="row">

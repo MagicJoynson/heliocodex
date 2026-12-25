@@ -66,6 +66,9 @@ const vars = (p: { row: number }, q?: { row: number }) => `--r:${p.row};--pr:${(
   .scale ol { list-style: none; margin: 0; padding: 0; }
   .scale ol li { z-index: 1; width: max-content; border-left: 1px solid rgba(236,231,220,.55); font: 400 .9375rem/1.25 'Spectral', 'Spectral Fallback', serif; color: var(--ink, #ebe6db); }
   .scale ol li::before { content: none; }
+  /* a mark's box can reach over its neighbour's words, so only the words themselves take the press */
+  .scale ol li { pointer-events: none; }
+  .scale ol li a { pointer-events: auto; }
   .scale ol li.flip { transform: translateX(calc(-100% + 1px)); border-left: 0; border-right: 1px solid rgba(236,231,220,.55); text-align: right; align-items: flex-end; }
   .scale ol a { display: flex; flex-direction: column; align-items: inherit; min-height: 44px; color: inherit; text-decoration: none; }
   .scale ol a span, .scale-all a span { text-decoration: underline; text-decoration-color: rgba(233, 196, 138, .5); text-underline-offset: .18em; text-decoration-thickness: 1px; }

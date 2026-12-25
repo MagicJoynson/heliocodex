@@ -113,18 +113,18 @@ export function planetLook(id: Naked, d: Date): { mag: number; au: number; elong
 /**
  * The year's main meteor showers: International Meteor Organization, 2026 Meteor Shower Calendar, Table 5
  * (Working List of Visual Meteor Showers). `peakLon` is the solar longitude of the maximum (2000.0),
- * `zhr` the rate under a perfect sky, `kms` the speed in km/s. Active dates are month-day ranges.
+ * `zhr` the rate under a perfect sky, `kms` the speed in km/s, `ra` and `dec` the radiant in degrees. Active dates are month-day ranges.
  */
-export interface Shower { name: string; from: [number, number]; to: [number, number]; peakLon: number; zhr: number; kms: number }
+export interface Shower { name: string; from: [number, number]; to: [number, number]; peakLon: number; zhr: number; kms: number; ra: number; dec: number }
 export const SHOWERS: Shower[] = [
-  { name: 'Quadrantids', from: [12, 28], to: [1, 12], peakLon: 283.15, zhr: 80, kms: 41 },
-  { name: 'April Lyrids', from: [4, 14], to: [4, 30], peakLon: 32.32, zhr: 18, kms: 49 },
-  { name: 'Eta Aquariids', from: [4, 19], to: [5, 28], peakLon: 45.5, zhr: 50, kms: 66 },
-  { name: 'Perseids', from: [7, 17], to: [8, 24], peakLon: 140.0, zhr: 100, kms: 59 },
-  { name: 'Orionids', from: [10, 2], to: [11, 7], peakLon: 208, zhr: 20, kms: 66 },
-  { name: 'Leonids', from: [11, 6], to: [11, 30], peakLon: 235.27, zhr: 15, kms: 71 },
-  { name: 'Geminids', from: [12, 4], to: [12, 20], peakLon: 262.2, zhr: 150, kms: 35 },
-  { name: 'Ursids', from: [12, 17], to: [12, 26], peakLon: 270.7, zhr: 10, kms: 33 },
+  { name: 'Quadrantids', from: [12, 28], to: [1, 12], peakLon: 283.15, zhr: 80, kms: 41, ra: 230, dec: 49 },
+  { name: 'April Lyrids', from: [4, 14], to: [4, 30], peakLon: 32.32, zhr: 18, kms: 49, ra: 271, dec: 34 },
+  { name: 'Eta Aquariids', from: [4, 19], to: [5, 28], peakLon: 45.5, zhr: 50, kms: 66, ra: 338, dec: -1 },
+  { name: 'Perseids', from: [7, 17], to: [8, 24], peakLon: 140.0, zhr: 100, kms: 59, ra: 48, dec: 58 },
+  { name: 'Orionids', from: [10, 2], to: [11, 7], peakLon: 208, zhr: 20, kms: 66, ra: 95, dec: 16 },
+  { name: 'Leonids', from: [11, 6], to: [11, 30], peakLon: 235.27, zhr: 15, kms: 71, ra: 152, dec: 22 },
+  { name: 'Geminids', from: [12, 4], to: [12, 20], peakLon: 262.2, zhr: 150, kms: 35, ra: 112, dec: 33 },
+  { name: 'Ursids', from: [12, 17], to: [12, 26], peakLon: 270.7, zhr: 10, kms: 33, ra: 217, dec: 76 },
 ];
 /** The moment the Sun is at a given longitude, nearest to a date, searching a year either side of it. */
 export function sunAt(lon: number, near: Date): Date {

@@ -29,7 +29,6 @@ const strip = portraits.map((p) => ({ ...p, h: (p.km / jupiterKm) / p.disc, w: (
 const sun = strip[0];
 const worlds = strip.slice(1);
 import Tonight from '../components/Tonight.astro';
-import WhatsNew from '../components/WhatsNew.astro';
 import ZoomOut from '../components/ZoomOut.astro';
 import { DEEP_SKY } from '../data/deep-sky';
 // one ladder from a single world to the whole universe; each figure is already stated on its own page or in the 3D view.
@@ -68,7 +67,21 @@ const ways: { name: string; text: string; href: string }[] = [
   <ZoomOut />
 
   <Tonight />
-  <WhatsNew />
+  <section class="look" aria-labelledby="look-h">
+    <div class="wrap">
+      <h2 id="look-h">Three objects beyond the Solar System.</h2>
+      <div class="look-grid">
+        {looks.map((l) => (
+          <figure class="lkf"><a class="lk" href={`/deep-sky/${l.id}`}>
+            <img src={l.src} alt={l.alt} sizes="(max-width: 760px) 80vw, 800px" loading="lazy" decoding="async" />
+            <span class="lk-t"><span class="lk-k">{l.kind.length <= 28 ? l.kind : 'Nebula'}{l.dist && ` · ${l.dist}`}</span><b>{l.name}</b><span class="lk-l">{l.lead}</span></span>
+          </a>
+          <figcaption class="cr"><b data-k={l.src.includes('hubble-and-webb') ? 'composite' : 'photograph'}>{KINDS[l.src.includes('hubble-and-webb') ? 'composite' : 'photograph']}</b> <span class="cap-credit">{l.credit}</span></figcaption></figure>
+        ))}
+      </div>
+      <p class="credits"><a href="/deep-sky">All the galaxies and nebulae</a></p>
+    </div>
+  </section>
 
   <section class="reach" aria-labelledby="reach-h">
     <div class="wrap">
@@ -85,22 +98,6 @@ const ways: { name: string; text: string; href: string }[] = [
           </li>
         ))}
       </ol>
-    </div>
-  </section>
-
-  <section class="look" aria-labelledby="look-h">
-    <div class="wrap">
-      <h2 id="look-h">Three objects beyond the Solar System.</h2>
-      <div class="look-grid">
-        {looks.map((l) => (
-          <figure class="lkf"><a class="lk" href={`/deep-sky/${l.id}`}>
-            <img src={l.src} alt={l.alt} sizes="(max-width: 760px) 80vw, 800px" loading="lazy" decoding="async" />
-            <span class="lk-t"><span class="lk-k">{l.kind.length <= 28 ? l.kind : 'Nebula'}{l.dist && ` · ${l.dist}`}</span><b>{l.name}</b><span class="lk-l">{l.lead}</span></span>
-          </a>
-          <figcaption class="cr"><b data-k={l.src.includes('hubble-and-webb') ? 'composite' : 'photograph'}>{KINDS[l.src.includes('hubble-and-webb') ? 'composite' : 'photograph']}</b> <span class="cap-credit">{l.credit}</span></figcaption></figure>
-        ))}
-      </div>
-      <p class="credits"><a href="/deep-sky">All the galaxies and nebulae</a></p>
     </div>
   </section>
 

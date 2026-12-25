@@ -41,6 +41,8 @@ body:has(.reading) { background: #0b0b0c; }
 .row.wide > .hang .more { font: 400 1.0625rem/1.4 'Spectral', 'Spectral Fallback', Georgia, serif; text-decoration: none; color: var(--accent); }
 .row.wide > .hang .more:hover { text-decoration: underline; }
 @media (min-width: 761px) { .row > .hang.sticks { position: sticky; top: calc(var(--header-h) + 1.5rem); align-self: start; } }
+/* on a small laptop the longest contents lists (Terms, Privacy) are taller than the window: they scroll on their own */
+@media (min-width: 761px) and (max-height: 920px) { .row > .hang.sticks { max-height: calc(100vh - var(--header-h) - 2.5rem); overflow-y: auto; padding-left: 4px; margin-left: -4px; } }
 
 /* running prose from Markdown */
 .prose { font: 300 var(--fs-body)/1.65 var(--r-serif); color: var(--ink-soft); }

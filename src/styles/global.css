@@ -67,8 +67,6 @@ h1 { font-size: clamp(2.6rem, 7vw, 5rem); font-weight: 300; }
 h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
 h3 { font-size: 1.15rem; }
 p { margin: 0 0 1em; max-width: 33em; } /* 33em, not 66ch: the same width in Spectral (its zero is half an em) but it does not change when the web font replaces the stand-in */
-.mono { font-family: var(--mono); font-feature-settings: 'zero'; }
-.eyebrow { font: 400 .9375rem/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 /* header */
@@ -124,7 +122,6 @@ p { margin: 0 0 1em; max-width: 33em; } /* 33em, not 66ch: the same width in Spe
 }
 .panel.open { display: block; }
 .panel h2 { font-size: 1.7rem; margin: 4px 0 6px; }
-.panel .tagline { color: var(--ink-soft); font-size: 0.92rem; }
 .panel dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 14px 0; font-size: .9375rem; }
 .panel dt { color: var(--ink-faint); }
 .panel dd { margin: 0; text-align: right; font-family: var(--mono); }
@@ -142,7 +139,6 @@ p { margin: 0 0 1em; max-width: 33em; } /* 33em, not 66ch: the same width in Spe
 .prose h2 { margin: 40px 0 14px; }
 .prose h2:first-child { margin-top: 0; }
 .prose p { color: var(--ink-soft); font-size: var(--fs-body); }
-.prose .lede p { color: var(--ink); font-size: var(--fs-lead); }
 .side h3 { font: 400 1.0625rem/1 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink-faint); margin: 36px 0 12px; }
 .side h3:first-child { margin-top: 0; }
 .bars { display: grid; gap: 10px; }
@@ -173,7 +169,6 @@ a[data-outline]::after { content: ''; display: inline-block; width: 6px; height:
 
 /* Reading measure. Running text sits in a column of at most --measure (about 65 characters a line) on every page; notes, credits and the
    footer statement are --fs-cap. Wide bands keep their width, the text inside them does not. */
-.reading .lede { max-width: var(--measure); font-size: var(--fs-lead); }
 .reading > p, .reading > ul, .reading > ol { max-width: var(--measure); }
 .reading .fine, .reading .u-credit, .reading .cat-note, .reading .ms-note, .reading .rt-note, .reading .cat-head .lead { max-width: var(--measure); }
 .reading .fine, .reading .u-credit, .reading .cat-note, .reading .ms-note, .reading .rt-note, .rt-note { font-size: var(--fs-cap) !important; line-height: 1.55; max-width: 30em !important; }
