@@ -24,15 +24,18 @@ interface Spec {
   from?: V3;
   /** its table gives places from the Earth, not from the Sun */
   nearEarth?: boolean;
+  /** the day it left the Earth: before that there is nothing to draw */
+  launched: string;
 }
 const voyager = { draw: drawVoyager, radius: 3, stand: [13, 11] as [number, number], soft: [-0.55, 0.65, -0.55] as V3 };
 const CRAFT: Record<string, Spec> = {
-  'craft:voyager-1': { name: 'Voyager 1', about: 'The farthest thing people have made. Our own drawing from published sizes, where JPL says it is', ...voyager },
-  'craft:voyager-2': { name: 'Voyager 2', about: 'The only craft to have visited Uranus and Neptune. Our own drawing from published sizes, where JPL says it is', ...voyager },
+  'craft:voyager-1': { name: 'Voyager 1', about: 'The farthest thing people have made. Our own drawing from published sizes, where JPL says it is', launched: '1977-09-05', ...voyager },
+  'craft:voyager-2': { name: 'Voyager 2', about: 'The only craft to have visited Uranus and Neptune. Our own drawing from published sizes, where JPL says it is', launched: '1977-08-20', ...voyager },
   // (Webb keeps its shield between itself and the Sun; which way round it is turned about that line changes as it works)
-  'craft:webb': { name: 'Webb', about: 'A telescope that stays in the shade of its own sunshield, to keep cold. Our own drawing from published sizes, where JPL says it is', draw: drawWebb, radius: 7, stand: [28, 35], axes: (x, y, z) => [y, scale(x, -1), z], soft: [0.3, 0.8, -0.3], from: [0.2, 0.66, -0.72], nearEarth: true },
+  'craft:webb': { name: 'Webb', about: 'A telescope that stays in the shade of its own sunshield, to keep cold. Our own drawing from published sizes, where JPL says it is', draw: drawWebb, radius: 7, stand: [28, 35], axes: (x, y, z) => [y, scale(x, -1), z], soft: [0.3, 0.8, -0.3], from: [0.2, 0.66, -0.72], nearEarth: true, launched: '2021-12-25' },
 };
 export const isCraftId = (id: string) => id.startsWith('craft:');
+const flying = (id: string, jd: number) => jd >= Date.parse(CRAFT[id].launched) / 864e5 + 2440587.5;
 const rows = table.craft as unknown as Record<string, number[][]>;
 /** its row in the table at that date, in metres in the engine's axes; a straight line between rows will do */
 function rowAt(id: string, jd: number): V3 {
@@ -116,6 +119,7 @@ export function createCraft(o: { scene: THREE.Object3D; earth: () => V3 }) {
     /** what it is, and how long sunlight takes to reach it on the date shown */
     note(id: string, jd: number): string | undefined {
       if (!(id in CRAFT)) return undefined;
+      if (!flying(id, jd)) return `${CRAFT[id].name} had not been launched on this date. It left the Earth on ${new Date(CRAFT[id].launched).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}`;
       if (CRAFT[id].nearEarth) { const d = len(sub(placeAt(id, jd), o.earth())); return `${CRAFT[id].about}. It is ${(d / 1e9).toFixed(1)} million km from the Earth, about ${Math.round(d / 299_792_458)} seconds for light`; }
       const min = Math.round((len(placeAt(id, jd)) / AU) * 8.3167);
       return `${CRAFT[id].about}. Sunlight takes ${Math.floor(min / 60)} hours ${min % 60} minutes to reach it`;
@@ -162,9 +166,9 @@ export function createCraft(o: { scene: THREE.Object3D; earth: () => V3 }) {
           g.name.center.set(0.5, 1.9);
         }
         const px = (CRAFT[id].radius / far) * pxPerRad;
-        g.model.visible = px > 1;
+        g.model.visible = px > 1 && flying(id, jd);
         g.size.value = 1 - THREE.MathUtils.smoothstep(px, 4, 24);
-        g.dot.visible = g.size.value > 0 && far < 2e11; // (from across the Solar System it is not to be seen)
+        g.dot.visible = g.size.value > 0 && far < 2e11 && flying(id, jd); // (from across the Solar System it is not to be seen)
         g.dot.scale.setScalar((14 / pxPerRad) * far);
       }
     },
