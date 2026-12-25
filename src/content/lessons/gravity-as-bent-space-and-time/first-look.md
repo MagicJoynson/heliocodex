@@ -1,7 +1,6 @@
 ---
 lastChecked: 2026-12-22
 sources:
-  - { label: "ESO, Highest resolution image of the 1919 solar eclipse", url: "https://www.eso.org/public/images/potw1926a/" }
   - { label: "Lawrence Berkeley National Laboratory, Precession of the perihelion of Mercury", url: "https://aether.lbl.gov/www/classes/p10/gr/PrecessionperihelionMercury.htm" }
   - { label: "NIST, Pair of aluminium atomic clocks reveal Einstein’s relativity at a personal scale (2010)", url: "https://www.nist.gov/news-events/news/2010/09/nist-pair-aluminum-atomic-clocks-reveal-einsteins-relativity-personal-scale" }
   - { label: "Richard Pogge, Ohio State University, Real-world relativity: the GPS navigation system", url: "https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps.html" }
@@ -31,7 +30,7 @@ His way in was a simple thought. Somebody shut in a falling lift feels no weight
 
 The new theory had to explain something the old one could not. Mercury's orbit is a stretched circle, and the whole orbit slowly turns, so that its closest point to the Sun creeps round. The pull of the other planets accounts for nearly all of that turning, but a small part was left over that nobody could explain. The turn is measured at 5,600 seconds of arc a century, and Newton's sums, counting every planet, give 5,557. A second of arc is 1/3600 of a degree. The missing 43 seconds of arc a century had puzzled astronomers for decades. Einstein's sums gave exactly the missing amount.
 
-Then came a prediction that could be tested. If space is bent near the Sun, starlight passing close to the Sun must bend too, twice as much as Newton's gravity would allow. The only time you can see stars beside the Sun is during a total eclipse. The British astronomers Frank Dyson and Arthur Eddington sent two expeditions to watch the one in 1919. Eddington went to Príncipe, an island off West Africa, and Andrew Crommelin and Charles Davidson to Sobral, in Brazil. This is a real photograph from the eclipse of 29 May 1919. The stars near the Sun had shifted, by about the amount Einstein said, and not the half that Newton's gravity would give.
+Then came a prediction that could be tested. If space is bent near the Sun, starlight passing close to the Sun must bend too, twice as much as Newton's gravity would allow. The only time you can see stars beside the Sun is during a total eclipse. The British astronomers Frank Dyson and Arthur Eddington sent two expeditions to watch the one in 1919. Eddington went to Príncipe, an island off West Africa, and Andrew Crommelin and Charles Davidson to Sobral, in Brazil. They photographed the stars beside the hidden Sun on 29 May 1919, and measured the plates against others taken at night. The stars near the Sun had shifted, by about the amount Einstein said, and not the half that Newton's gravity would give.
 
 Time is bent as well as space. A clock low down, where gravity is stronger, runs slower than one higher up. This has been measured between two clocks only a third of a metre apart in height. It matters every day: the clocks on navigation satellites, high above the Earth, run fast by 45 millionths of a second a day, and the system has to allow for it. Taking in the slowing from their speed as well, the net gain is 38 millionths of a second a day, which would otherwise pile up into a position error of about ten kilometres a day.
 

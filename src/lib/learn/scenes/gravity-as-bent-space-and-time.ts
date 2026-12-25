@@ -1,19 +1,19 @@
 /**
- * Pictures for the lesson "Gravity as bent space and time". The two photographs are real. The bent
- * sheet, the falling lift, Mercury's turning orbit and the two clocks are drawings of the idea, and
- * each exaggerates the effect enormously so that it can be seen at all.
+ * Pictures for the lesson "Gravity as bent space and time". The eclipse of 2017 and the black hole are real
+ * pictures, and the stars of 1919 are drawn from the measurements printed in 1920. The bent sheet, the falling lift,
+ * Mercury's turning orbit and the two clocks are drawings of the idea, each exaggerated so that it can be seen at all.
  */
-import { type Scene, SOFT, ACCENT, label, stars } from '../stage';
+import { type Scene, SOFT, ACCENT, ease, label, stars } from '../stage';
 import { type Step } from '../steps';
 import { TAU, photoScene, sun, dot, line } from '../kit';
+import { STARS_1919, SUN_1919, SUN_AT_1919, UNIT_1919 } from '../../../data/eclipse-1919';
 
 const backdrop = stars(130, 83);
-const ECLIPSE = 'Credit: ESO/Landessternwarte Heidelberg-Königstuhl/F. W. Dyson, A. S. Eddington and C. Davidson, CC BY 4.0.';
 
 export const lens = photoScene({
-  src: '/img/learn/eclipse-1919-eso.jpg',
-  caption: `A real photograph: the total eclipse of the Sun on 29 May 1919, restored from a copy of one of the plates used to test Einstein’s theory. The circles and names mark the stars that were measured and were added by ESO. ${ECLIPSE}`,
-  say: ['', ''], hero: true, zoom: [1, 1.08], focus: [0.46, 0.45],
+  src: '/img/learn/total-solar-eclipse-2017.jpg',
+  caption: 'A real photograph: the total eclipse of the Sun on 21 August 2017, from Madras in Oregon. In 1919 an eclipse like this one gave the first good chance to see whether the Sun bends starlight. Credit: NASA/Aubrey Gemignani.',
+  say: ['', ''], hero: true, zoom: [1, 1.06], focus: [0.5, 0.5], aside: 0.14,
 });
 
 // ---- 1. the bend
@@ -78,12 +78,27 @@ const mercuryScene: Scene = {
 };
 
 // ---- 4. the eclipse
-const eclipse = photoScene({
-  src: '/img/learn/eclipse-1919-eso.jpg',
-  caption: `A real photograph: the total eclipse of 29 May 1919, taken at Sobral in Brazil and restored from a copy of the plate. The circles and names mark the stars whose places were measured, and were added by ESO. ${ECLIPSE}`,
-  say: ['29 May 1919', 'The stars beside the Sun had moved, as Einstein said they would'],
-  zoom: [0.96, 1.06], focus: [0.5, 0.5],
-});
+const eclipse: Scene = {
+  caption: 'Seven stars round the hidden Sun on 29 May 1919, from the measurements made at Sobral in Brazil. Each ring is a star’s usual place, and each dot is where it was seen that day. The stars and the Sun are to scale, but the shifts are drawn 600 times too long.',
+  stillAt: 4,
+  draw({ ctx, w, h, t, say }) {
+    // north up and east on the left, as in the sky; the stars slide out, wait, and slide back
+    const S = Math.min(w / 2.75, (h * 0.86) / 2.75), X = (x: number) => w / 2 - (x + 0.05) * S, Y = (y: number) => h * 0.46 - (y - 0.1) * S;
+    const c = t % 9, k = c < 1 ? 0 : c < 3.4 ? ease((c - 1) / 2.4) : c < 7.4 ? 1 : 1 - ease((c - 7.4) / 1.6);
+    const cx = X(SUN_AT_1919[0]), cy = Y(SUN_AT_1919[1]), r = (SUN_1919 / UNIT_1919) * S, longer = 600 / 60 / UNIT_1919;
+    const glow = ctx.createRadialGradient(cx, cy, r, cx, cy, r * 2.1);
+    glow.addColorStop(0, 'rgba(236,231,220,.5)'); glow.addColorStop(0.25, 'rgba(236,231,220,.14)'); glow.addColorStop(1, 'rgba(236,231,220,0)');
+    ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(cx, cy, r * 2.1, 0, TAU); ctx.fill();
+    dot(ctx, cx, cy, r, '#08080a');
+    for (const s of STARS_1919) {
+      const x = X(s.at[0]), y = Y(s.at[1]), x2 = X(s.at[0] + s.seen[0] * longer * k), y2 = Y(s.at[1] + s.seen[1] * longer * k);
+      line(ctx, [x, y, x2, y2], ACCENT, 1.4);
+      ctx.strokeStyle = '#ece7dc'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(x, y, 4, 0, TAU); ctx.stroke();
+      dot(ctx, x2, y2, 3, ACCENT);
+    }
+    say('29 May 1919', 'The stars beside the Sun had moved, as Einstein said they would');
+  },
+};
 
 // ---- 5. two clocks
 const face = (ctx: CanvasRenderingContext2D, x: number, y: number, r: number, turns: number) => {
