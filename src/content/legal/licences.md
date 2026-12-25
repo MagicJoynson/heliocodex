@@ -220,6 +220,7 @@ We update this page when we add a new source, picture or tool, and change the da
 - **25 December 2026, later.** Replaced the pictures of the Moon taken from the Lunar Reconnaissance Orbiter camera website, whose terms ask for permission for commercial use, with pictures from Galileo and Apollo 16.
 - **25 December 2026.** Added the credits for the pictures now at the top of some star pages.
 - **25 December 2026.** New maps of Mimas, Tethys, Enceladus and Rhea in the 3D view, from copies labelled public domain, and a fresh copy of the Ceres map.
+- **25 December 2026.** Added a large picture to the page of each planet and the Sun, and said which two are used under Creative Commons licences.
 - **24 December 2026, evening.** The bright stars behind the planet scenes are now drawn from the HYG database in place of the Yale Bright Star Catalogue, which states no open licence. Added the Milky Way glow and two processed pictures, took out a typeface the site does not use, and noted when the licences were last read.
 - **24 December 2026, later.** Added the pages about planets round other stars: their figures from exoplanet.eu, and the picture of HR 8799 from the International Gemini Observatory.
 - **24 December 2026.** Added the Extrasolar Planets Encyclopaedia (exoplanet.eu) as the source of the stars with known planets marked in the 3D view.

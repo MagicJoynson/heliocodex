@@ -5126,7 +5126,7 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'The galaxy itself',
         paras: [
-          'This picture was made from Hubble data taken in 2003 and 2006 with its Advanced Camera for Surveys, through three filters: blue (475 nanometres), visible (606) and infrared (814). The yellow glow comes from billions of stars that are too faint to pick out one by one. The star-like dots scattered across the field include the globular clusters. The field is about 3 arcminutes wide.',
+          'This photograph was taken in 2014 from Kitt Peak in Arizona, in the observing programme of its visitor centre. The smooth glow is billions of stars that are too faint to pick out one by one. Many of the small dots round it are globular clusters, each a ball of hundreds of thousands of stars. The short pale streak at the centre is the jet. The field is about 8 arcminutes wide, a quarter of the width of the full Moon.',
         ],
       },
       {
@@ -5137,9 +5137,9 @@ export const DEEP_SKY: DeepSky[] = [
       },
     ],
     photo: {
-      src: '/img/learn/m87-elliptical-galaxy-hubble.jpg', width: 1100, height: 1089,
-      alt: 'A large, smooth, yellow-white glow of stars, brightest at the centre, scattered with tiny points of light, with a short blue jet pointing out from the core.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 87, from the Hubble Space Telescope, reduced in size. Credit: NASA, ESA, and the Hubble Heritage Team (STScI/AURA); Acknowledgment: P. Cote (Herzberg Institute of Astrophysics) and E. Baltz (Stanford University).',
+      src: '/img/learn/m87-kitt-peak.jpg', width: 1100, height: 1100,
+      alt: 'A smooth, round, yellow-white glow, brightest at the centre, where a short pale streak points out. Faint dots and two small galaxies lie round it.',
+      caption: '<b data-k="photograph">A photograph.</b> Messier 87 from Kitt Peak, cropped and reduced in size. Credit: KPNO/NOIRLab/NSF/AURA/Adam Block, CC BY 4.0.',
     },
     photo2: {
       src: '/img/learn/m87-jet-hubble.jpg', width: 1222, height: 1276, beside: 'What stands out',
@@ -5151,6 +5151,7 @@ export const DEEP_SKY: DeepSky[] = [
       { label: 'NASA, Astronomy Picture of the Day, 20 May 2010: M87', url: 'https://science.nasa.gov/image-article/apod-2010-may-20-m87-elliptical-galaxy-with-jet/' },
       { label: 'NASA, Hubble Messier catalog: M87', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-87/' },
       { label: 'ESO, Astronomers capture first image of a black hole (eso1907, 2019): the picture and the mass', url: 'https://www.eso.org/public/news/eso1907/' },
+      { label: 'NOIRLab, noao-m87block: M87', url: 'https://noirlab.edu/public/images/noao-m87block/' },
       { label: 'ESA/Hubble, heic0815f: Lord of the stars', url: 'https://esahubble.org/images/heic0815f/' },
     ],
   },

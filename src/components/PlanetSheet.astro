@@ -111,7 +111,12 @@ const km = (body(world)?.meanRadiusKm ?? (world === 'sun' ? 695700 : 0)) * 2;
   .psheet[data-world='neptune'] h2 { text-transform: uppercase; font-weight: 700; letter-spacing: .03em; font-size: clamp(1.8rem, 3vw, 2.6rem); }
   .psheet[data-world='neptune'] :global(.rec-sheet .rc) { border-top: 2px solid var(--accent); padding-top: .7rem; }
   /* the Sun: an amber glow rule under the heading */
-  .psheet[data-world='sun'] :global(.rec-sheet dd) { font-size: clamp(1.2rem, 1rem + .4vw, 1.4rem); }
+  /* six figures: two full rows of three */
+  @media (min-width: 900px) {
+    .psheet[data-world='sun'] :global(.rec-sheet) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .psheet[data-world='sun'] :global(.rec-sheet .rc) { padding-left: 1.2rem; border-left: 1px solid var(--rule); }
+    .psheet[data-world='sun'] :global(.rec-sheet .rc:nth-child(3n+1)) { padding-left: 0; border-left: 0; }
+  }
   .psheet[data-world='sun'] h2 { padding-bottom: .6rem; border-bottom: 1px solid var(--accent); box-shadow: 0 10px 22px -14px var(--accent); }
   @media (max-width: 980px) {
     .psheet :global(.rec-sheet) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
