@@ -29,7 +29,7 @@ const maps = [drawMap(name, 'narrow'), drawMap(name, 'wide')];
         </>)}
       </svg>
       <ul class="cm-names" aria-label={`Named stars on the map of ${name}`}>
-        {m.names.map((n) => <li style={`left:${n.left}%;top:${n.top}%`}><a class={n.own ? undefined : 'cm-far'} href={n.href}>{n.name}</a></li>)}
+        {m.names.map((n) => <li class={n.from ? `cm-from-${n.from}` : undefined} style={`left:${n.left}%;top:${n.top}%`}><a class={n.own ? undefined : 'cm-far'} href={n.href}>{n.name}</a></li>)}
       </ul>
     </div>
     </div>
@@ -55,7 +55,22 @@ const maps = [drawMap(name, 'narrow'), drawMap(name, 'wide')];
     .cm-words :global(a) { pointer-events: auto; }
     .cm-words :global(h1) { margin: 0; }
     .con-map figcaption { margin-inline: 0; }
-    .cm-words::before { content: ''; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; background: linear-gradient(to top, rgba(0, 0, 0, .86), rgba(0, 0, 0, .7) calc(100% - 7rem), rgba(0, 0, 0, 0)); -webkit-mask-image: linear-gradient(to right, #000 30%, transparent 62%); mask-image: linear-gradient(to right, #000 30%, transparent 62%); }
+    /* eased all the way out, so that no edge shows where the shade ends */
+    .cm-words::before { content: ''; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; background: linear-gradient(to top, rgba(0, 0, 0, .86), rgba(0, 0, 0, .74) 35%, rgba(0, 0, 0, .52) 55%, rgba(0, 0, 0, .28) 72%, rgba(0, 0, 0, .1) 87%, rgba(0, 0, 0, 0)); -webkit-mask-image: linear-gradient(to right, #000 16%, rgba(0, 0, 0, .86) 28%, rgba(0, 0, 0, .62) 40%, rgba(0, 0, 0, .36) 52%, rgba(0, 0, 0, .16) 64%, rgba(0, 0, 0, .04) 76%, transparent 88%); mask-image: linear-gradient(to right, #000 16%, rgba(0, 0, 0, .86) 28%, rgba(0, 0, 0, .62) 40%, rgba(0, 0, 0, .36) 52%, rgba(0, 0, 0, .16) 64%, rgba(0, 0, 0, .04) 76%, transparent 88%); }
+    .cm-wide { container-type: size; }
+    /* a name out towards the side shows only where the window is wide enough to hold all of it */
+    .cm-wide .cm-names li[class^='cm-from-'] { display: none; }
+    @container (min-aspect-ratio: 16/10) { .cm-wide .cm-names li.cm-from-16 { display: list-item; } }
+    @container (min-aspect-ratio: 17/10) { .cm-wide .cm-names li.cm-from-17 { display: list-item; } }
+    @container (min-aspect-ratio: 18/10) { .cm-wide .cm-names li.cm-from-18 { display: list-item; } }
+    @container (min-aspect-ratio: 19/10) { .cm-wide .cm-names li.cm-from-19 { display: list-item; } }
+    @container (min-aspect-ratio: 20/10) { .cm-wide .cm-names li.cm-from-20 { display: list-item; } }
+    @container (min-aspect-ratio: 21/10) { .cm-wide .cm-names li.cm-from-21 { display: list-item; } }
+    @container (min-aspect-ratio: 22/10) { .cm-wide .cm-names li.cm-from-22 { display: list-item; } }
+    @container (min-aspect-ratio: 23/10) { .cm-wide .cm-names li.cm-from-23 { display: list-item; } }
+    @container (min-aspect-ratio: 24/10) { .cm-wide .cm-names li.cm-from-24 { display: list-item; } }
+    @container (min-aspect-ratio: 25/10) { .cm-wide .cm-names li.cm-from-25 { display: list-item; } }
+    @container (min-aspect-ratio: 26/10) { .cm-wide .cm-names li.cm-from-26 { display: list-item; } }
   }
   .cm svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: hidden; }
   .cm-lines { fill: none; stroke: rgba(233, 196, 138, .34); stroke-width: 1px; vector-effect: non-scaling-stroke; }
