@@ -30,6 +30,22 @@ const BROWSE: [string, string, string, string][] = [
       </aside>
     </div>
   </div>
+  <style is:inline>
+  /* the first answer */
+  .search-results .best { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1.6rem; align-items: start; padding: 0 0 1.6rem; min-height: 13rem; }
+  .search-results .bm-pic { display: grid; place-items: center; width: 11rem; height: 11rem; overflow: hidden; border-radius: 2px; background: #000; }
+  .search-results .bm-pic img { width: 100%; height: 100%; object-fit: cover; }
+  .search-results .bm-pic.light::before { content: ''; width: 3.8rem; height: 3.8rem; border-radius: 50%; background: radial-gradient(circle, #fff, var(--light, #fff4dd) 62%); box-shadow: 0 0 2.6rem .9rem color-mix(in srgb, var(--light, #fff4dd) 40%, transparent); }
+  .search-results .bm-kind { margin: 0; font: 400 .9375rem/1.3 var(--r-serif); color: var(--ink-faint); }
+  .search-results .best h2 { margin: .1rem 0 .4rem; font: 300 2rem/1.15 var(--r-serif); }
+  .search-results .best h2 a.main { display: inline-block; padding: 0; border: 0; font: inherit; text-decoration: none; min-height: 44px; }
+  .search-results .bm-line { margin: 0 0 .8rem; font: 300 1.0625rem/1.5 var(--r-serif); color: var(--ink-soft, var(--ink)); }
+  .search-results .bm-figs { display: flex; flex-wrap: wrap; gap: .6rem 2.4rem; margin: 0 0 .8rem; }
+  .search-results .bm-figs dt { font: 400 .9375rem/1.3 var(--r-serif); color: var(--ink-faint); }
+  .search-results .bm-figs dd { margin: 0; font: 300 1.4rem/1.3 var(--r-serif); }
+  @media (max-width: 560px) { .search-results .best { grid-template-columns: minmax(0, 1fr); gap: 1rem; } .search-results .bm-pic { width: 100%; height: 12rem; } }
+  .search-results .best.words { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  </style>
 </Base>
 <style>
   .search-page h1 { font: 300 clamp(2rem, 4vw, 3rem)/1.1 var(--r-serif); margin: 0 0 1.6rem; }
@@ -78,6 +94,27 @@ const BROWSE: [string, string, string, string][] = [
   // a keyboard is likely to be at hand: put the cursor in the box. On a phone this would open the keyboard unasked
   if (!q && matchMedia('(pointer: fine)').matches) box.focus({ preventScroll: true });
   if (!q) cols.classList.add('bare', 'ready');
+  const fill = async (url: string) => {
+    const card = ol.querySelector<HTMLElement>('.best');
+    const r = await fetch(url).catch(() => null);
+    if (!card || !r?.ok) return;
+    const page = new DOMParser().parseFromString(await r.text(), 'text/html').querySelector('main');
+    if (!page) return;
+    const text = (e: Element | null | undefined) => e?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
+    const lead = text(page.querySelector('.rec-lead, .gt-short, .lead'));
+    card.querySelector('.bm-line')!.textContent = lead.match(/^.*?[.?!](?=\s|$)/)?.[0] ?? lead;
+    card.querySelector('.bm-figs')!.innerHTML = [...page.querySelectorAll('.rec-sheet .rc')].slice(0, 2).map((c) => `<div><dt>${esc(text(c.querySelector('dt')))}</dt><dd>${esc([text(c.querySelector('dd > b')), text(c.querySelector('dd > span'))].join(' ').trim())}</dd></div>`).join('');
+    const src = [...page.querySelectorAll('img')].map((i) => i.getAttribute('src') ?? '').find((s) => /^\/img\/(?!video)[^$]+$/.test(s));
+    const pic = card.querySelector<HTMLElement>('.bm-pic');
+    if (!pic) return;
+    if (src) pic.innerHTML = `<img src="${esc(src)}" alt="" decoding="async">`;
+    else {
+      // a star has no photograph: it is shown as a light of its own colour
+      pic.classList.add('light');
+      const colour = page.querySelector('.swatches i')?.getAttribute('style')?.match(/rgb\([\d,]+\)/)?.[0];
+      if (colour) pic.style.setProperty('--light', colour);
+    }
+  };
   loadIndex().catch((e) => { cols.classList.add('ready'); throw e; }).then((all) => {
     queueMicrotask(() => cols.classList.add('ready'));
     const hits = rank(all, q, 60);
@@ -95,7 +132,16 @@ const BROWSE: [string, string, string, string][] = [
         const more = [x.go ? `<a href="${esc(x.go)}">Fly to ${esc(x.goName ?? h[0])} in 3D</a>` : '', ...x.lessons.map((l) => `<a href="${esc(l.href)}">Lesson: ${esc(l.title)}</a>`)].join('');
         return `<li class="hit"><a class="main" href="${esc(h[2])}">${esc(h[0])}<span>${esc(h[1])}</span></a>${more ? `<p class="also">${more}</p>` : ''}</li>`;
       };
-      ol.innerHTML = GROUPS.map(([name, has]) => { const g = hits.filter((h) => has(h[1])); return g.length ? `<li class="group"><h2>${name}</h2><ol>${g.map(item).join('')}</ol></li>` : ''; }).join('');
+      // The first answer gets a card: its picture, one sentence and two figures, read from its own page so they can never disagree with it.
+      const first = hits[0] && !hits[0][2].includes('#') && hits[0][1] !== 'Page' ? hits[0] : undefined;
+      const rest = first ? hits.slice(1) : hits;
+      const best = !first ? '' : (() => {
+        const x = extras(all, first);
+        const more = [x.go ? `<a href="${esc(x.go)}">Fly to ${esc(x.goName ?? first[0])} in 3D</a>` : '', ...x.lessons.map((l) => `<a href="${esc(l.href)}">Lesson: ${esc(l.title)}</a>`)].join('');
+        return `<li class="best hit${first[1] === 'Glossary' ? ' words' : ''}">${first[1] === 'Glossary' ? '' : '<span class="bm-pic" aria-hidden="true"></span>'}<div><p class="bm-kind">${esc(first[1])}</p><h2><a class="main" href="${esc(first[2])}">${esc(first[0])}</a></h2><p class="bm-line"></p><dl class="bm-figs"></dl>${more ? `<p class="also">${more}</p>` : ''}</div></li>`;
+      })();
+      ol.innerHTML = best + GROUPS.map(([name, has]) => { const g = rest.filter((h) => has(h[1])); return g.length ? `<li class="group"><h2>${name}</h2><ol>${g.map(item).join('')}</ol></li>` : ''; }).join('');
+      if (first) fill(first[2]);
       return;
     }
     // Nothing matched: say so, then point at the places people most often want to start.
