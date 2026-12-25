@@ -1,0 +1,146 @@
+---
+// The opening of the Solar System page: the eight planets to one scale beside the edge of the Sun, each joined to its true
+// place on an even line of distance. On a phone the line comes first and each planet has a row of its own.
+import { portraits } from '../lib/portraits';
+import { FRONT, FRONT_CREDITS } from '../data/solar-front';
+interface Props { au: Record<string, number>; say: (au: number) => string }
+const { au: AUS, say } = Astro.props;
+const U = 1.5, EARTH_KM = 12742; // one Earth, as a share of the window's width
+let edge = 6.6;
+const P = portraits.filter((p) => p.slug !== 'sun').map((p) => {
+  const pic = FRONT[p.slug] ?? p, d = p.km / EARTH_KM, ar = pic.width / pic.height;
+  const wide = (d / pic.disc) * U * ar, w = Math.max(5.5, wide * (p.slug === 'saturn' ? .97 : pic.disc) + 1.4), x = edge + w / 2;
+  edge += w;
+  return { id: p.slug, name: p.slug === 'earth' ? 'Earth' : p.name, src: pic.src, w0: pic.width, h0: pic.height, img: d / pic.disc, ar, d, w, x: +x.toFixed(2), au: AUS[p.slug] };
+});
+const slack = (98 - edge) / P.length; // the room left over is shared out, so the row reaches the far side of the window
+P.forEach((p, i) => { p.x = +(p.x + slack * (i + .5)).toFixed(2); p.w += slack; });
+const wide = (au: number) => +(4.2 + au * 2.78).toFixed(3), narrow = (au: number) => +(1.5 + au * 2.95).toFixed(2);
+// the two belts, as a scatter of dots that is the same at every build
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const specks = [
+  ...Array.from({ length: 150 }, () => ({ au: 2.1 + (rnd() + rnd()) * .6, y: Math.round(-7 + rnd() * 14), o: +(.2 + rnd() * .5).toFixed(1) })),
+  ...Array.from({ length: 80 }, () => ({ au: 30.6 + rnd() * 3.6, y: Math.round(-9 + rnd() * 18), o: +(.2 + rnd() * .4).toFixed(1) })),
+];
+---
+<header class="wf">
+  <div class="wf-head">
+    <h1>The Solar System</h1>
+    <p>The eight planets, drawn to one scale. The line shows how far each one really is from the Sun.</p>
+  </div>
+  <div class="wf-line" aria-hidden="true">
+    <div class="wf-ax">
+      {specks.map((k) => <i class="wk" style={`left:${narrow(k.au)}%;top:${Math.round(k.y * .7)}px;opacity:${k.o}`} />)}
+      <b class="wf-sun" />
+      {P.map((p) => <b class="wd" style={`left:${narrow(p.au)}%`} />)}
+      {P.filter((p) => p.au > 4).map((p) => <span class={p.id} style={`left:${narrow(p.au)}%`}>{p.name}</span>)}
+      <span class="w4" style={`left:${narrow(.3)}%`}>Four rocky planets</span>
+    </div>
+  </div>
+  <div class="wf-band">
+    <div class="wf-limb" aria-hidden="true"><picture><source media="(max-width: 1200px)" srcset="/img/front/sun-edge-phone.jpg" width="1480" height="152" /><img src="/img/front/sun-edge.jpg" alt="" width="112" height="1280" /></picture></div>
+    <p class="wf-sunname">The Sun’s edge</p>
+    <ol aria-label="The eight planets, in order from the Sun">
+      {P.map((p) => (
+        <li class={p.id} style={`--x:${p.x};--w:${p.w.toFixed(2)};--d:${p.d.toFixed(3)};--img:${p.img.toFixed(3)};--ar:${p.ar.toFixed(3)}`}>
+          <a href={`/${p.id}`}>
+            <span class="wp"><img src={p.src} alt="" width={p.w0} height={p.h0} /></span>
+            <span class="wn">{p.name}</span>
+            <span class="wa">{say(p.au)} au</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <div class="wf-far" aria-hidden="true">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none">{P.map((p) => <path d={`M${p.x} 0C${p.x} 55 ${wide(p.au)} 45 ${wide(p.au)} 100`} />)}</svg>
+    <div class="wf-ax">
+      {specks.map((k) => <i class="wk" style={`left:${wide(k.au)}vw;top:${k.y}px;opacity:${k.o}`} />)}
+      <b class="wf-sun" style={`left:${wide(0)}vw`} />
+      {P.map((p) => <b class="wd" style={`left:${wide(p.au)}vw`} />)}
+      {[5, 10, 15, 20, 25, 30].map((t) => <span class="wtk" style={`left:${wide(t)}vw`}>{t}{t === 30 ? ' au' : ''}</span>)}
+      <span class="wrg" style={`left:${wide(2.7)}vw`}>Asteroid belt</span>
+      <span class="wrg" style={`left:${wide(32.5)}vw`}>Kuiper belt</span>
+    </div>
+  </div>
+  <figure class="wf-cap"><figcaption><b data-k="diagram">A diagram made with photographs.</b> The planets and the Sun’s edge are to one scale, and the distances are to another. One au is the Earth’s distance from the Sun. At the scale of these planets, the Earth would sit 107 Suns’ widths away from the Sun. The dots are not to scale.<span class="cap-credit">Drawn by Heliocodex; picture credits are below.</span></figcaption></figure>
+  <slot />
+  <div class="wf-notes">
+    <slot name="lead" />
+    <p class="wf-credits">The pictures. {FRONT_CREDITS.map((c, i) => <>{i > 0 && ' '}{c.href ? <a href={c.href}>{c.what}</a> : c.what}{c.also && <> and <a href={c.also.href}>{c.also.what}</a></>}: {c.credit}.</>)}</p>
+  </div>
+</header>
+<style is:global>
+  .wf { --U: 1.5vw; position: relative; margin: calc(-1 * var(--top-pad, 4rem)) calc(50% - 50vw) 0; width: 100vw; background: #000; overflow: hidden; padding-bottom: clamp(1.5rem, 3.4vw, 3.4rem); }
+
+  .wf-head { max-width: var(--page); margin: 0 auto; padding: clamp(1.4rem, 4.4vh, 3.4rem) var(--gutter) 0; position: relative; z-index: 2; display: flex; align-items: baseline; gap: 0 2.4rem; flex-wrap: wrap; }
+  .wf h1 { font-size: clamp(2.3rem, 3.4vw, 4rem); margin: 0; }
+  .wf-head p { margin: 0; max-width: 36em; font: 300 1.0625rem/1.5 var(--r-serif); color: var(--ink-soft); }
+  .wf-band { position: relative; height: calc(18.4vw + 4.6rem); }
+  .wf-band ol { list-style: none; margin: 0; padding: 0; }
+  .wf-band li { position: absolute; top: 0; bottom: 0; left: calc((var(--x) - var(--w) / 2) * 1vw); width: calc(var(--w) * 1vw); margin: 0; }
+  .wf-band a { position: absolute; inset: 0; display: block; text-align: center; text-decoration: none; color: var(--ink); }
+  .wp { position: absolute; left: 50%; top: 9.6vw; width: 0; height: 0; }
+  .wp img { position: absolute; height: calc(var(--img) * var(--U)); width: calc(var(--img) * var(--ar) * var(--U)); max-width: none; translate: -50% -50%; mix-blend-mode: lighten; }
+  .wn { position: absolute; left: 0; right: 0; top: calc(9.6vw + var(--d) * var(--U) / 2 + .7rem); font: 400 clamp(1rem, 1.25vw, 1.6rem)/1.2 var(--r-serif); text-decoration: underline 1px rgba(255,179,71,.55); text-underline-offset: .25em; }
+  .wa { position: absolute; left: 0; right: 0; top: calc(9.6vw + var(--d) * var(--U) / 2 + .7rem + clamp(1.5rem, 1.9vw, 2.4rem)); font: 400 clamp(.8125rem, .85vw, 1.05rem)/1.2 var(--mono); color: var(--ink-soft); }
+  .wf-band a::after { content: ''; position: absolute; left: 50%; width: 1px; top: calc(9.6vw + var(--d) * var(--U) / 2 + 4.1rem + .5vw); bottom: 0; background: rgba(236,231,220,.22); }
+  .wf-band a:hover .wn, .wf-band a:focus-visible .wn { color: var(--accent); }
+  .wf-band a:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; border-radius: 8px; }
+  .wf-limb { position: absolute; left: 0; top: -25.6vw; width: 4.61vw; height: 54.2vw; overflow: hidden; pointer-events: none; }
+  .wf-limb img { position: absolute; right: 0; top: 0; width: 4.746vw; height: 100%; max-width: none; }
+  .wf .wf-sunname { position: absolute; z-index: 1; left: 4.8vw; top: 4.4vw; margin: 0; pointer-events: none; color: var(--ink-soft); font: 400 clamp(.9375rem, 1vw, 1.2rem)/1.15 var(--r-serif); }
+  .wf-far { position: relative; height: clamp(9.6rem, 23vh, 15.4rem); }
+  .wf-far svg { position: absolute; left: 0; top: 0; width: 100vw; height: calc(100% - 5rem); }
+  .wf-far path { fill: none; stroke: rgba(236,231,220,.34); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .wf-ax { position: absolute; left: 0; right: 0; bottom: 5rem; height: 1px; background: linear-gradient(to right, rgba(236,231,220,.6) 88%, transparent); }
+  .wd { position: absolute; width: 9px; height: 9px; margin: -4px 0 0 -4.5px; border-radius: 50%; background: var(--accent); }
+  .wf-sun { position: absolute; width: 5px; height: 5px; margin: -2px 0 0 -2.5px; border-radius: 50%; background: #fff3d6; box-shadow: 0 0 14px 5px rgba(255,190,90,.75); }
+  .wk { position: absolute; width: 1.5px; height: 1.5px; background: #e9dfc8; border-radius: 50%; }
+  .wf-ax span { position: absolute; white-space: nowrap; translate: -50% 0; color: var(--ink-soft); }
+  .wtk { top: 1.05rem; font: 400 .875rem/1 var(--mono); }
+  .wrg { top: 2.4rem; font: 400 1rem/1 var(--r-serif); }
+  .wf-cap { max-width: var(--page); margin: 0 auto; padding: 0 var(--gutter); }
+  .wf .wf-cap figcaption { max-width: none !important; font-size: .9375rem; }
+  .wf-line { display: none; }
+  .wf-notes { max-width: var(--page); margin: clamp(1.4rem, 2.4vw, 2.2rem) auto 0; padding: 0 var(--gutter); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 1rem 3rem; }
+  .wf-notes p { margin: 0; font: 300 1.0625rem/1.55 var(--r-serif); color: var(--ink-soft); }
+  .wf-notes .wf-credits { font-size: .9375rem; }
+  @media (max-width: 1200px) {
+    .wf { --U: 2.6vw; }
+    .wf-head { padding: 1.1rem var(--gutter) 0; gap: .3rem 1.6rem; }
+    .wf-far { display: none; }
+    .wf-line { display: block; position: relative; height: 4.8rem; margin: 0 var(--gutter); }
+    .wf-ax { bottom: 2.2rem; }
+    .wf-line span { top: .7rem; font: 400 .875rem/1.1 var(--r-serif); }
+    .wf-line .jupiter { translate: -80% 0; } .wf-line .saturn { translate: -35% 0; }
+    .wf-line .w4 { top: -1.9rem; translate: 0 0; }
+    .wf-band { height: auto; padding-top: 3.4rem; }
+    .wf-limb { top: 0; width: 100%; height: 3.4rem; }
+    .wf-limb img { right: auto; left: 50%; translate: -50% 0; width: calc(41.8 * var(--U)); height: auto; top: calc(2.3rem - 3.954 * var(--U)); }
+    .wf .wf-sunname { left: var(--gutter); top: 2.2rem; font-size: .9375rem; }
+    .wf-band li { position: relative; left: 0; width: auto; height: max(3.3rem, calc(var(--d) * var(--U) + 1rem)); }
+    .wf-band li + li::before { content: ''; position: absolute; left: 60vw; right: var(--gutter); top: 0; height: 1px; background: rgba(236,231,220,.14); }
+    .wp { left: 30vw; top: 50%; }
+    .wn, .wa { left: 60vw; right: auto; text-align: left; top: calc(50% - 1.5rem); }
+    .wn { font-size: 1.25rem; }
+    .wa { top: calc(50% + .2rem); font-size: .875rem; }
+    .wf-band a::after { content: '›'; background: none; left: auto; right: var(--gutter); width: auto; top: calc(50% - .8rem); bottom: auto; font: 300 1.4rem/1 var(--r-serif); color: var(--accent); }
+    .wf-cap { padding-top: 1.2rem; }
+    .wf-notes { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .wf { --U: 4.1vw; }
+    li.saturn { height: calc(var(--d) * var(--U) + 4.8rem) !important; }
+    li.saturn .wn { top: .7rem; } li.saturn .wa { top: 2.4rem; }
+    li.saturn .wp { left: 46vw; top: calc(50% + 1.7rem); }
+    li.saturn a::after { top: .9rem; }
+  }
+  /* on white (a light contrast theme, or paper) the planets' blending would wash them out */
+  @media (forced-colors: active) { .wf { forced-color-adjust: none; } }
+  @media print {
+    .wp img { mix-blend-mode: normal; clip-path: circle(48.5%); max-width: none !important; max-height: none !important; height: calc(var(--img) * var(--U)) !important; width: calc(var(--img) * var(--ar) * var(--U)) !important; }
+    .saturn .wp img { clip-path: ellipse(49.5% 44% at 50% 50%); }
+    .wf-line, .wf-limb, .wf .wf-sunname { display: none; }
+  }
+</style>

@@ -9,7 +9,7 @@
   "dwarfPlanetMoons": {
    "fetched": "2026-11-10",
    "positions": "https://ssd.jpl.nasa.gov/horizons/",
-   "note": "Moons of the dwarf planets beyond Pluto are not in JPL's satellite tables. Five have orbit solutions in JPL Horizons; two are known only from the papers named on each."
+   "note": "Moons of the dwarf planets beyond Pluto are not in JPL's satellite tables. Four have orbit solutions in JPL Horizons; the other three orbits are from the papers named on each."
   },
   "countNote": "JPL's discovery list read on 22 December 2026 gives Saturn 293. One of those, S/2009 S 1, has no orbit in JPL's elements table, so it is counted here but cannot be drawn."
  },
@@ -17814,41 +17814,34 @@
     "type": "kepler",
     "frame": "ecliptic-j2000",
     "epochJd": 2458849.5,
-    "aKm": 13517.7,
-    "e": 0.2527,
-    "iDeg": 154.322,
-    "nodeDeg": 330.9958,
-    "periDeg": 36.2988,
-    "mDeg": 198.5635,
-    "periodDays": 11.6866501,
-    "periodJpl": 11.686378,
-    "retrograde": true,
+    "aKm": 13329.0,
+    "e": 0.0111,
+    "iDeg": 13.62,
+    "nodeDeg": 353.3,
+    "periDeg": 97.0,
+    "mDeg": 117.78,
+    "periodDays": 12.43099,
     "rates": {
-     "nodeDegPerDay": 6.48e-07,
-     "periDegPerDay": 1.821e-06,
-     "mDegPerDay": 30.804377873
+     "nodeDegPerDay": 0.0,
+     "periDegPerDay": 0.0,
+     "mDegPerDay": 28.959883
     },
     "fit": {
-     "medianDeg": 0.0,
-     "worstDeg": 0.0,
-     "from": 2000,
-     "to": 2030
+     "medianDeg": 0.7,
+     "worstDeg": 2.0,
+     "from": 2006,
+     "to": 2025
     }
    },
-   "ephemeris": "tnosat_v001_20050000_jpl043_20220908",
    "discovered": {
     "year": 2006,
     "by": "M. E. Brown and T.-A. Suer, Hubble Space Telescope"
    },
    "orbitSource": {
-    "label": "NASA/JPL Horizons, solution for this moon's orbit",
-    "url": "https://ssd.jpl.nasa.gov/horizons/"
+    "label": "Proudfoot and others 2025, Beyond Point Masses V: Weywot’s orbit",
+    "url": "https://arxiv.org/abs/2511.07351"
    },
-   "positionUncertainty": {
-    "year": 2025,
-    "km": 3600.0
-   },
-   "orbitNote": "The orbit is JPL Horizons' solution, which runs from 2000 to 2030. Later dates run it forward. JPL puts its solution within about 3,600 km of the truth in 2025, which is about 15° round the orbit. It rests on only a few sightings from 2006 to 2011, and JPL warns that it may be poor outside those years."
+   "orbitNote": "The orbit is from Proudfoot and others (2025), who used sightings from 2006 to 2025. They put its eccentricity below 0.02, so the path is close to a circle. Later dates run the orbit forward."
   },
   {
    "id": "xiangliu",

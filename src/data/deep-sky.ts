@@ -643,7 +643,7 @@ export const DEEP_SKY: DeepSky[] = [
     name: 'The Hercules Cluster',
     kind: 'Globular cluster',
     summary: 'The Hercules Cluster (M13) is a globular cluster of stars about 25,000 light years away in the constellation Hercules, found by Edmond Halley in 1714.',
-    lead: 'A tight ball of very old stars, seen here at its crowded centre.',
+    lead: 'The ball of stars that astronomers aimed a radio message at in 1974, from the Arecibo telescope. At 25,000 light years away, it will be a long wait for a reply.',
     constellation: 'Hercules',
     m: 13,
     ly: 25000,
@@ -691,7 +691,7 @@ export const DEEP_SKY: DeepSky[] = [
     name: 'Messier 2',
     kind: 'Globular cluster',
     summary: 'Messier 2 is a globular cluster of stars in the constellation Aquarius, 37,000 light years away by NASA’s figure and 55,000 by ESA/Hubble’s, found by Jean-Dominique Maraldi in 1746.',
-    lead: 'A tight ball of very old stars whose distance two space agencies give differently.',
+    lead: 'More than 150,000 stars in one of the largest clusters of its kind, and the first globular cluster to go into Charles Messier’s catalogue.',
     constellation: 'Aquarius',
     m: 2,
     ly: 37000,
@@ -740,7 +740,7 @@ export const DEEP_SKY: DeepSky[] = [
     name: 'The Dumbbell Nebula',
     kind: 'Planetary nebula',
     summary: 'The Dumbbell Nebula (M27) is a planetary nebula more than 1,200 light years away in the constellation Vulpecula, spotted by Charles Messier in 1764.',
-    lead: 'The glowing gas of a dying star, seen in close-up.',
+    lead: 'The first planetary nebula ever found: the glowing gas that a dying star has thrown off.',
     constellation: 'Vulpecula',
     m: 27,
     ly: 1200,
@@ -760,7 +760,7 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'What stands out',
         paras: [
-          'Hubble’s picture shows knots of gas, some finger-like and pointing at the central star, which lies outside the frame. NASA says the knots typically range from 17 to 56 billion kilometres across and each holds about three Earth masses. They form when stellar winds are strong enough to remove small particles but not a larger clump.',
+          'Hubble’s close-up, below, shows knots of gas, some finger-like and pointing at the central star, which lies outside the frame. NASA says the knots typically range from 17 to 56 billion kilometres across and each holds about three Earth masses. They form when stellar winds are strong enough to remove small particles but not a larger clump.',
         ],
       },
       {
@@ -779,6 +779,7 @@ export const DEEP_SKY: DeepSky[] = [
     sources: [
       { label: 'NASA, Hubble Messier catalog: M27, the Dumbbell Nebula', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-27/' },
       { label: 'ESA/Hubble, opo0306a: Close-up of M27, the Dumbbell Nebula', url: 'https://esahubble.org/images/opo0306a/' },
+      { label: 'NOIRLab, noao-m27-kpno-mayall-4-m: M27 Dumbbell Nebula', url: 'https://noirlab.edu/public/images/noao-m27-kpno-mayall-4-m/' },
     ],
   },
   {
@@ -884,7 +885,7 @@ export const DEEP_SKY: DeepSky[] = [
     name: 'The Trifid Nebula',
     kind: 'Star-forming nebula',
     summary: 'The Trifid Nebula (M20) is a star-forming nebula in the constellation Sagittarius, 5,000 light years away by NASA’s figure and 9,000 by ESA/Hubble’s, found by Charles Messier in 1764.',
-    lead: 'A star-forming cloud of gas and dust, seen here in close-up.',
+    lead: 'A star-forming cloud of gas and dust, split by dark lanes that meet near its middle.',
     constellation: 'Sagittarius',
     m: 20,
     ly: 5000,
@@ -906,7 +907,7 @@ export const DEEP_SKY: DeepSky[] = [
         title: 'What stands out',
         paras: [
           'NASA’s 1997 picture shows two thin, finger-like jets from a dense cloud, each about three-quarters of a light year long. NASA says the intense radiation of the bright central group blows away gas, so new star formation has stopped there. ESA says a young, very hot star buried in the cloud is the source of the jet, and that the cloud is destined to be eaten away by the glare of the massive neighbouring star.',
-          'NASA’s page sets a recent Hubble picture beside one from 1997 and follows Herbig-Haro 399, a plasma jet thrown out at intervals, across 29 years to show it expanding. The picture on this page is ESA’s, credited to Jeff Hester of Arizona State University.',
+          'NASA’s page sets a recent Hubble picture beside one from 1997 and follows Herbig-Haro 399, a plasma jet thrown out at intervals, across 29 years to show it expanding. The picture below is ESA’s, credited to Jeff Hester of Arizona State University.',
         ],
       },
       {
@@ -930,7 +931,7 @@ export const DEEP_SKY: DeepSky[] = [
   {
     id: 'messier-81',
     checked: { what: 'Distance', on: '24 December 2026' },
-    name: 'Messier 81',
+    name: 'Bode’s Galaxy',
     kind: 'Spiral galaxy',
     summary: 'Messier 81 is a spiral galaxy about 11.6 million light years away in the constellation Ursa Major, found by Johann Elert Bode in 1774.',
     lead: 'A grand design spiral galaxy, with arms winding in towards a bright core.',
@@ -947,7 +948,7 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'What it is',
         paras: [
-          'Messier 81 is a spiral galaxy in Ursa Major, 11.6 million light years away by NASA’s figure. ESA/Hubble’s text matches it but its table says 12 million. Johann Elert Bode found it in 1774. NASA counts it among the brightest galaxies in the night sky.',
+          'Messier 81, often called Bode’s Galaxy after the man who found it, is a spiral galaxy in Ursa Major, 11.6 million light years away by NASA’s figure. ESA/Hubble’s text matches it but its table says 12 million. Johann Elert Bode found it in 1774. NASA counts it among the brightest galaxies in the night sky.',
           'ESA says its picture, released in 2007, was the sharpest ever taken of this grand-design spiral. Hubble resolves individual stars, open and globular clusters, and glowing gas.',
         ],
       },
@@ -1030,7 +1031,7 @@ export const DEEP_SKY: DeepSky[] = [
     name: 'Messier 3',
     kind: 'Globular cluster',
     summary: 'Messier 3 is a globular cluster of stars in the constellation Canes Venatici, about 34,000 light years away, found by Charles Messier in 1764.',
-    lead: 'A tight ball of very old stars.',
+    lead: 'About half a million stars, at least 274 of which change in brightness. No other cluster is known to have so many that do.',
     constellation: 'Canes Venatici',
     m: 3,
     ly: 34000,
@@ -1079,7 +1080,7 @@ export const DEEP_SKY: DeepSky[] = [
     name: 'Messier 4',
     kind: 'Globular cluster',
     summary: 'Messier 4 is a globular cluster of stars in the constellation Scorpius, about 5,500 light years away, found by Jean-Philippe Loys de Chéseaux in 1746.',
-    lead: 'A tight ball of very old stars.',
+    lead: 'By NASA’s figure the nearest globular cluster to us, about 5,500 light years away, close to the bright red star Antares in the sky.',
     constellation: 'Scorpius',
     m: 4,
     ly: 5500,
@@ -1127,7 +1128,7 @@ export const DEEP_SKY: DeepSky[] = [
     name: 'Messier 5',
     kind: 'Globular cluster',
     summary: 'Messier 5 is a globular cluster of stars in the constellation Serpens, about 25,000 light years away, found by Gottfried Kirch in 1702.',
-    lead: 'A tight ball of very old stars.',
+    lead: 'One of the oldest clusters in the Milky Way. Most of its stars formed more than 12 billion years ago, long before the Sun.',
     constellation: 'Serpens',
     m: 5,
     ly: 25000,
@@ -1175,7 +1176,7 @@ export const DEEP_SKY: DeepSky[] = [
     name: 'Messier 15',
     kind: 'Globular cluster',
     summary: 'Messier 15 is a globular cluster of stars in the constellation Pegasus, about 35,000 light years away, found by Jean-Dominique Maraldi in 1746.',
-    lead: 'A tight ball of very old stars.',
+    lead: 'One of the most tightly packed clusters known, with most of its weight in the middle, and the first of its kind found to hold the glowing shell of a dying star.',
     constellation: 'Pegasus',
     m: 15,
     ly: 35000,
@@ -1224,7 +1225,7 @@ export const DEEP_SKY: DeepSky[] = [
     name: 'Messier 22',
     kind: 'Globular cluster',
     summary: 'Messier 22 is a globular cluster of stars in the constellation Sagittarius, about 10,000 light years away, found by Abraham Ihle in 1665.',
-    lead: 'A tight ball of very old stars.',
+    lead: 'One of the nearest globular clusters, about 10,000 light years away. It looks as wide as the full Moon, and was found in 1665 by a man looking for Saturn.',
     constellation: 'Sagittarius',
     m: 22,
     ly: 10000,
@@ -1417,7 +1418,7 @@ export const DEEP_SKY: DeepSky[] = [
     name: 'Messier 100',
     kind: 'Spiral galaxy',
     summary: 'Messier 100 is a spiral galaxy in the constellation Coma Berenices, about 56 million light years away, found by Pierre Méchain in 1781.',
-    lead: 'A spiral galaxy, seen here at its core.',
+    lead: 'The spiral galaxy whose before-and-after pictures showed the world that Hubble’s blurred sight had been put right.',
     constellation: 'Coma Berenices',
     m: 100,
     ly: 56000000,
@@ -1449,14 +1450,15 @@ export const DEEP_SKY: DeepSky[] = [
       },
     ],
     photo: {
-      src: '/img/learn/m100-galaxy-hubble.jpg', width: 1007, height: 1061,
-      alt: 'The core of a spiral galaxy, with a golden centre and blue-white arms with dark dust lanes winding round it.',
-      caption: '<b data-k="photograph">A photograph.</b> The core of Messier 100, from the Hubble Space Telescope. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
+      src: '/img/learn/m100-galaxy-hubble-2018.jpg', width: 1100, height: 1090,
+      alt: 'The middle of a spiral galaxy, with a small golden core and blue arms and brown dust lanes winding round it.',
+      caption: '<b data-k="photograph">A photograph.</b> The middle of Messier 100, from the Hubble Space Telescope, reduced in size. Credit: NASA, ESA. CC BY 4.0.',
     },
     lessons: ['kinds-of-galaxy'],
     sources: [
       { label: 'NASA, Hubble Messier catalog: M100', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-100/' },
       { label: 'ESA/Hubble, potw1203a: Core of Messier 100 in super high res', url: 'https://esahubble.org/images/potw1203a/' },
+      { label: 'ESA/Hubble, potw1850a: 25 years of stunning definition', url: 'https://esahubble.org/images/potw1850a/' },
     ],
   },
   {
@@ -1465,7 +1467,7 @@ export const DEEP_SKY: DeepSky[] = [
     name: 'Messier 10',
     kind: 'Globular cluster',
     summary: 'Messier 10 is a globular cluster of stars in the constellation Ophiuchus, about 15,000 light years away, found by Charles Messier in 1764.',
-    lead: 'A tight ball of very old stars.',
+    lead: 'A cluster about 80 light years wide that fades out so gently its edges are hard to find. Binoculars show it on a July night.',
     constellation: 'Ophiuchus',
     m: 10,
     ly: 15000,
@@ -1513,7 +1515,7 @@ export const DEEP_SKY: DeepSky[] = [
     name: 'Messier 12',
     kind: 'Globular cluster',
     summary: 'Messier 12 is a globular cluster of stars in the constellation Ophiuchus, about 23,000 light years away, found by Charles Messier in 1764.',
-    lead: 'A tight ball of very old stars.',
+    lead: 'A cluster that has been robbed. The Milky Way’s gravity seems to have pulled away up to a million of its lightest stars.',
     constellation: 'Ophiuchus',
     m: 12,
     ly: 23000,
@@ -1561,7 +1563,7 @@ export const DEEP_SKY: DeepSky[] = [
     name: 'Messier 30',
     kind: 'Globular cluster',
     summary: 'Messier 30 is a globular cluster of stars in the constellation Capricornus, about 27,500 light years away, found by Charles Messier in 1764.',
-    lead: 'A tight ball of very old stars.',
+    lead: 'A ball of several hundred thousand old stars that goes round our galaxy the opposite way to its spin, and may have been captured.',
     constellation: 'Capricornus',
     m: 30,
     ly: 27500,
@@ -1610,7 +1612,7 @@ export const DEEP_SKY: DeepSky[] = [
     name: 'Messier 62',
     kind: 'Globular cluster',
     summary: 'Messier 62 is a globular cluster of stars in the constellation Ophiuchus, about 22,200 light years away, found by Charles Messier in 1771.',
-    lead: 'A tight ball of very old stars.',
+    lead: 'A cluster pulled out of shape. It lies near the centre of the Milky Way, and its stars trail to one side like the tail of a comet.',
     constellation: 'Ophiuchus',
     m: 62,
     ly: 22200,
@@ -1658,7 +1660,7 @@ export const DEEP_SKY: DeepSky[] = [
     name: 'Messier 92',
     kind: 'Globular cluster',
     summary: 'Messier 92 is a globular cluster of stars in the constellation Hercules, about 27,000 light years away, found by Johann Elert Bode in 1777.',
-    lead: 'A tight ball of very old stars.',
+    lead: 'About 330,000 stars that formed when the Universe was young, made of almost nothing but hydrogen and helium.',
     constellation: 'Hercules',
     m: 92,
     ly: 27000,
@@ -1799,7 +1801,7 @@ export const DEEP_SKY: DeepSky[] = [
     name: 'Messier 77',
     kind: 'Spiral galaxy',
     summary: 'Messier 77 is a spiral galaxy in the constellation Cetus, about 45 million light years away, found in 1780 by Pierre Méchain.',
-    lead: 'A spiral galaxy seen face-on.',
+    lead: 'The Squid Galaxy, named after the filaments that curl round its disc, with a very bright core that probably hides a huge black hole.',
     constellation: 'Cetus',
     m: 77,
     ly: 45000000,
@@ -1987,17 +1989,17 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-43',
-    checked: { what: 'Distance', on: '24 December 2026' },
+    checked: { what: 'Distance', on: '25 December 2026', by: 'the 2017 paper' },
     name: 'Messier 43',
     kind: 'Star-forming nebula',
-    summary: 'Messier 43 is a star-forming nebula in the constellation Orion, 1,600 light years away by NASA’s figure, next to the Orion Nebula.',
+    summary: 'Messier 43 is a star-forming nebula in the constellation Orion, about 1,300 light years away, next to the Orion Nebula.',
     lead: 'A small star-forming nebula that sits beside the Orion Nebula.',
     constellation: 'Orion',
     m: 43,
-    ly: 1600,
+    ly: 1300,
     also: 'M43 Messier 43 De Mairan’s Nebula Orion nebula',
     cells: [
-      { key: 'distance', value: 'About 1,600', unit: 'light years', note: 'NASA’s Messier catalogue figure. ESA/Hubble gives about 1,400 for the Orion molecular cloud complex it belongs to.' },
+      { key: 'distance', value: 'About 1,300', unit: 'light years', note: 'The distance of the Orion Nebula beside it, whose stars are 388 ± 5 parsecs away, about 1,265 light years (Kounkel and others 2017). NASA’s Messier page says 1,600, and ESA/Hubble about 1,400 for the whole cloud complex.' },
       { key: 'type', value: 'Nebula', note: 'A cloud of gas and dust in which stars are forming.' },
       { key: 'found', label: 'Recognised', value: '1731', note: 'As a distinct nebula by the French astronomer Jean-Jacques d’Ortous de Mairan, NASA says.' },
     ],
@@ -2006,7 +2008,7 @@ export const DEEP_SKY: DeepSky[] = [
         title: 'What it is',
         paras: [
           'Messier 43, which ESA/Hubble calls De Mairan’s Nebula, is a star-forming nebula in Orion. It is the neighbour of the Orion Nebula (M42), separated from it only by a dark dust lane. NASA says the French astronomer Jean-Jacques d’Ortous de Mairan recognised it as a distinct nebula in 1731.',
-          'NASA gives its distance as 1,600 light years. ESA gives about 1,400 for the whole Orion molecular cloud complex, which it calls one of the closest massive star-forming regions to Earth.',
+          'It has no separate measurement here, so we give it the distance of the Orion Nebula next to it, about 1,300 light years. That comes from radio positions of young stars there, published in 2017. NASA’s Messier page says 1,600. ESA gives about 1,400 for the whole Orion molecular cloud complex, which it calls one of the closest massive star-forming regions to Earth.',
         ],
       },
       {
@@ -2030,6 +2032,7 @@ export const DEEP_SKY: DeepSky[] = [
     },
     lessons: ['nebulae-and-star-birth'],
     sources: [
+      { label: 'Kounkel and others 2017, GOBELINS survey (arXiv 1609.04041)', url: 'https://arxiv.org/abs/1609.04041' },
       { label: 'NASA, Hubble Messier catalog: M43', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-43/' },
       { label: 'ESA/Hubble, potw1109a: Orion’s lesser-known nebula takes centre stage', url: 'https://esahubble.org/images/potw1109a/' },
     ],
@@ -2304,8 +2307,8 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'What stands out',
         paras: [
-          'NASA says a central black hole of 4.5 billion Suns makes it one of the most massive black holes found. The ESA picture on this page carries an inset of M60-UCD1, a dwarf galaxy 300 light years across with about 140 million stars. ESA says a monster black hole at its centre makes up 15 per cent of its mass, much too big for a dwarf galaxy to have formed in. Both pages say it may be the stripped remnant of a larger galaxy that M60 tore apart, and NASA calls the black hole circumstantial evidence for that.',
-          'NASA’s second Hubble picture shows M60 beside the smaller spiral NGC 4647, a pair known as Arp 116. The galaxies appear to overlap but show no new star formation, which would be one of the clearest signs of interaction. NASA says recent studies suggest some tidal interaction may have begun.',
+          'NASA says a central black hole of 4.5 billion Suns makes it one of the most massive black holes found. The picture below carries an inset of M60-UCD1, a dwarf galaxy 300 light years across with about 140 million stars. ESA says a monster black hole at its centre makes up 15 per cent of its mass, much too big for a dwarf galaxy to have formed in. Both pages say it may be the stripped remnant of a larger galaxy that M60 tore apart, and NASA calls the black hole circumstantial evidence for that.',
+          'The picture at the top of this page shows M60 beside the smaller spiral NGC 4647, a pair known as Arp 116. The galaxies appear to overlap but show no new star formation, which would be one of the clearest signs of interaction. NASA says recent studies suggest some tidal interaction may have begun.',
         ],
       },
       {
@@ -2324,6 +2327,7 @@ export const DEEP_SKY: DeepSky[] = [
     sources: [
       { label: 'NASA, Hubble Messier catalog: M60', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-60/' },
       { label: 'ESA/Hubble, heic1419b: Hubble image of Messier 60 and M60-UCD1', url: 'https://esahubble.org/images/heic1419b/' },
+      { label: 'ESA/Hubble, heic1213a: Hubble image of galaxy pair Arp 116', url: 'https://esahubble.org/images/heic1213a/' },
     ],
   },
   {
@@ -2347,14 +2351,13 @@ export const DEEP_SKY: DeepSky[] = [
         title: 'What it is',
         paras: [
           'Messier 65 is a spiral galaxy in Leo and a member of the Leo Triplet, with M66 and NGC 3628. NASA gives its distance as roughly 35 million light years and ESA/Hubble as about 40 million. Charles Messier found it in 1780, together with M66, on the same night.',
-          'ESA says Messier recorded it as a faint nebula with no stars. That was wrong: it is a spiral galaxy with billions of stars. The picture shows tightly wound spiral arms, dark dust lanes and a bright centre crowded with stars.',
+          'ESA says Messier recorded it as a faint nebula with no stars. That was wrong: it is a spiral galaxy with billions of stars. Its arms are tightly wound, with dark dust lanes and a bright centre crowded with stars. We see it tilted steeply, so its round disc looks like a long oval.',
         ],
       },
       {
         title: 'What stands out',
         paras: [
-          'A star in M65 exploded as a supernova in March 2013. ESA says it briefly rivalled the whole galaxy in brightness and was fading when its page was published. The supernova is not in this picture, which ESA titled “Messier 65 through the years”.',
-          'NASA says the picture is a composite of visible and infrared Hubble exposures of the galaxy’s centre. The stair-step edge comes from the camera’s four detectors, which leave black gaps where their coverage does not overlap.',
+          'A star in M65 exploded as a supernova in March 2013. ESA says it briefly rivalled the whole galaxy in brightness and was fading when its page was published. The picture at the top of this page was published in 2011, before it exploded. It is cut from a much wider view of the whole Leo Triplet, taken with ESO’s VLT Survey Telescope in Chile.',
         ],
       },
       {
@@ -2365,14 +2368,15 @@ export const DEEP_SKY: DeepSky[] = [
       },
     ],
     photo: {
-      src: '/img/learn/m65-galaxy-hubble.jpg', width: 1100, height: 1121,
-      alt: 'The bright centre of a spiral galaxy, with brown dust lanes curling across a pale glow, and a stepped black corner at upper left where the camera detectors do not overlap.',
-      caption: '<b data-k="photograph">A photograph.</b> The centre of Messier 65, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
+      src: '/img/learn/m65-galaxy-vst.jpg', width: 1100, height: 806,
+      alt: 'A pale spiral galaxy seen steeply tilted, a long oval with a bright centre and a thin brown lane of dust along its near side, among stars.',
+      caption: '<b data-k="photograph">A photograph.</b> Messier 65, cut from a picture of the Leo Triplet by ESO’s VLT Survey Telescope, reduced in size. Credit: ESO/INAF-VST/OmegaCAM. Acknowledgement: OmegaCen/Astro-WISE/Kapteyn Institute. CC BY 4.0.',
     },
     lessons: ['kinds-of-galaxy'],
     sources: [
       { label: 'NASA, Hubble Messier catalog: M65', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-65/' },
       { label: 'ESA/Hubble, potw1352a: Messier 65 through the years', url: 'https://esahubble.org/images/potw1352a/' },
+      { label: 'ESO, eso1126a: VST’s view of the Leo Triplet and beyond', url: 'https://www.eso.org/public/images/eso1126a/' },
     ],
   },
   {
@@ -2983,7 +2987,7 @@ export const DEEP_SKY: DeepSky[] = [
         title: 'What stands out',
         paras: [
           'ESA says a bar cuts through its centre, with an inner ring that is forming new stars. NASA says its tightly wound, nearly circular arms are full of young blue stars. ESA also notes a supernova, SN 2012aw, in an outer spiral arm, whose progenitor was a red supergiant of up to 26 Suns.',
-          'NASA says its picture combines two Hubble programmes: one on links between young stars, cold gas and molecular clouds, and one on more than 50,000 gas clouds in 19 nearby galaxies. Together they aim to help astronomers understand star formation.',
+          'NASA says its close view, below, combines two Hubble programmes: one on links between young stars, cold gas and molecular clouds, and one on more than 50,000 gas clouds in 19 nearby galaxies. Together they aim to help astronomers understand star formation.',
         ],
       },
       {
@@ -3002,6 +3006,7 @@ export const DEEP_SKY: DeepSky[] = [
     sources: [
       { label: 'NASA, Hubble Messier catalog: M95', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-95/' },
       { label: 'ESA/Hubble, potw1841a: Rings upon rings', url: 'https://esahubble.org/images/potw1841a/' },
+      { label: 'ESO, potw1212a: The VLT goes lion hunting', url: 'https://www.eso.org/public/images/potw1212a/' },
     ],
   },
   {
@@ -3079,7 +3084,7 @@ export const DEEP_SKY: DeepSky[] = [
         title: 'What stands out',
         paras: [
           'NASA says it holds about a trillion stars, ESA says it is estimated to, and NASA says it is moving towards the Milky Way. NASA calls its nucleus active, meaning the centre is brighter than the rest of the galaxy. Both pages describe many star-forming regions, and ESA says the galaxy makes new stars at a high rate.',
-          'The picture is a portion near the core, taken in 1995 with Hubble’s Wide Field and Planetary Camera 2 in visible and infrared light. Both pages say it was part of a study of galaxy cores in the Virgo Cluster.',
+          'The picture shows the whole galaxy, from ESO’s New Technology Telescope in Chile. ESO says the blue patches are full of very young, very hot stars.',
         ],
       },
       {
@@ -3090,14 +3095,15 @@ export const DEEP_SKY: DeepSky[] = [
       },
     ],
     photo: {
-      src: '/img/learn/m98-galaxy-hubble.jpg', width: 1077, height: 587,
-      alt: 'A close view of the dust-streaked disc of a spiral galaxy, with a bright yellow core at upper left, brown dust lanes and blue stars, with a stepped black edge below.',
-      caption: '<b data-k="photograph">A photograph.</b> Part of Messier 98 near its core, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA, V. Rubin et al. CC BY 4.0.',
+      src: '/img/learn/m98-galaxy-ntt.jpg', width: 1020, height: 850,
+      alt: 'A whole spiral galaxy seen nearly edge-on, a long slanting disc with a golden core, brown dust and blue patches of young stars.',
+      caption: '<b data-k="photograph">A photograph.</b> Messier 98, from ESO’s New Technology Telescope. Credit: ESO. Acknowledgements: Flickr user jbarring. CC BY 4.0.',
     },
     lessons: ['kinds-of-galaxy'],
     sources: [
       { label: 'NASA, Hubble Messier catalog: M98', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-98/' },
       { label: 'ESA/Hubble, potw1925a: Trillions of stars', url: 'https://esahubble.org/images/potw1925a/' },
+      { label: 'ESO, potw1636a: Why so blue?', url: 'https://www.eso.org/public/images/potw1636a/' },
     ],
   },
   {
@@ -3126,8 +3132,8 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'What stands out',
         paras: [
-          'The yellow-orange star in the top-left corner of the picture, PTF 10fqs, was first spotted by the Palomar Transient Facility. NASA says it was found in April 2010. Both pages say it is brighter than a nova but fainter than a supernova, and that it has so far defied classification. ESA says scientists have offered a number of possible explanations, including that a giant planet fell into its star, which NASA calls an intriguing suggestion.',
-          'Both pages say Hubble’s measurements will let other telescopes locate the star later, after the afterglow of the outburst fades. The picture shows one side of the galaxy’s spiral arms in visible, infrared and ultraviolet light. ESA says it was entered in Hubble’s Hidden Treasures competition by Matej Novak.',
+          'The yellow-orange star in the top-left corner of the picture below, PTF 10fqs, was first spotted by the Palomar Transient Facility. NASA says it was found in April 2010. Both pages say it is brighter than a nova but fainter than a supernova, and that it has so far defied classification. ESA says scientists have offered a number of possible explanations, including that a giant planet fell into its star, which NASA calls an intriguing suggestion.',
+          'Both pages say Hubble’s measurements will let other telescopes locate the star later, after the afterglow of the outburst fades. That picture shows one side of the galaxy’s spiral arms in visible, infrared and ultraviolet light. ESA says it was entered in Hubble’s Hidden Treasures competition by Matej Novak.',
         ],
       },
       {
@@ -3146,6 +3152,7 @@ export const DEEP_SKY: DeepSky[] = [
     sources: [
       { label: 'NASA, Hubble Messier catalog: M99', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-99/' },
       { label: 'ESA/Hubble, potw1223a: A bright spark in a nearby spiral galaxy', url: 'https://esahubble.org/images/potw1223a/' },
+      { label: 'ESO, potw2123a: Grand designs', url: 'https://www.eso.org/public/images/potw2123a/' },
     ],
   },
   {
@@ -3272,7 +3279,7 @@ export const DEEP_SKY: DeepSky[] = [
         title: 'What stands out',
         paras: [
           'Elliptical galaxies are generally smooth, with no arms and no notable pockets of star formation, and are often called dead compared with spirals. ESA titled its picture “Not So Dead After All”: NASA says there is evidence of a population of young blue stars at the centre, and ESA that signs of young, blue stars hint it may not be so dead.',
-          'NASA’s picture, made with Hubble’s Wide Field and Planetary Camera 2 in visible and near-infrared light, shows a few dark patches. It was taken to study how globular clusters develop.',
+          'The picture shows the whole galaxy, from the 0.9-metre telescope at Kitt Peak. NOIRLab says the marks near its centre are probably clouds of dust.',
         ],
       },
       {
@@ -3283,14 +3290,15 @@ export const DEEP_SKY: DeepSky[] = [
       },
     ],
     photo: {
-      src: '/img/learn/m110-galaxy-hubble.jpg', width: 1100, height: 825,
-      alt: 'A dim, grainy field of faint stars thickening towards a bright core at the right edge, with a dark patch of dust to the left of centre.',
-      caption: '<b data-k="photograph">A photograph.</b> Part of Messier 110, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA, L.Ferrarese et al. CC BY 4.0.',
+      src: '/img/learn/m110-galaxy-noirlab.jpg', width: 1100, height: 1222,
+      alt: 'A smooth, pale oval glow with a small bright centre, standing upright among scattered stars.',
+      caption: '<b data-k="photograph">A photograph.</b> Messier 110, from a ground-based telescope, cropped and reduced in size. Credit: NOIRLab/NSF/AURA. CC BY 4.0.',
     },
     lessons: ['kinds-of-galaxy'],
     sources: [
       { label: 'NASA, Hubble Messier catalog: M110', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-110/' },
       { label: 'ESA/Hubble, potw1937a: Not So Dead After All', url: 'https://esahubble.org/images/potw1937a/' },
+      { label: 'NOIRLab, noao-m110: M110, NGC 205', url: 'https://noirlab.edu/public/images/noao-m110/' },
     ],
   },
   {
@@ -4187,32 +4195,32 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-78',
-    checked: { what: 'Distance and size', on: '24 December 2026' },
+    checked: { what: 'Distance', on: '25 December 2026', by: 'the 2017 paper' },
     name: 'Messier 78',
     kind: 'Reflection nebula',
-    summary: 'Messier 78 is the brightest diffuse reflection nebula in the sky, about 1,600 light years away and around 4 light years across, in the Orion complex.',
+    summary: 'Messier 78 is the brightest diffuse reflection nebula in the sky, about 1,300 light years away and around 3 light years across, in the Orion complex.',
     lead: 'The brightest reflection nebula in the sky, part of Orion’s star-forming region.',
     constellation: 'Orion',
     m: 78,
-    ly: 1600,
+    ly: 1300,
     also: 'M78 Messier 78 NGC 2068 reflection nebula Orion',
     cells: [
-      { key: 'distance', value: 'About 1,600', unit: 'light years' },
-      { key: 'size', value: 'Around 4', unit: 'light years across' },
+      { key: 'distance', value: 'About 1,300', unit: 'light years', note: 'Young stars in it are 388 ± 10 parsecs away, about 1,265 light years (Kounkel and others 2017, from radio positions). NASA’s and NOIRLab’s pages say about 1,600.' },
+      { key: 'size', value: 'Around 3', unit: 'light years across', note: 'NOIRLab gives around 4 at the older distance of 1,600 light years. At this distance that is a little over 3.' },
       { key: 'type', value: 'Reflection nebula', note: 'A cloud of dust that shines by reflecting the light of nearby stars.' },
     ],
     chapters: [
       {
         title: 'What it is',
         paras: [
-          'Messier 78 (NGC 2068) is a cloud of dust that shines by reflecting the light of nearby stars. It is the brightest nebula of this kind in the sky. It lies about 1,600 light years away and is around 4 light years across.',
+          'Messier 78 (NGC 2068) is a cloud of dust that shines by reflecting the light of nearby stars. It is the brightest nebula of this kind in the sky. It lies about 1,300 light years away, as far as the Orion Nebula, and is around 3 light years across.',
           'It is part of the Orion complex, a large region of gas and dust where stars are forming.',
         ],
       },
       {
         title: 'The picture',
         paras: [
-          'This picture was taken in 2006 with the Mosaic camera on the 4-metre Mayall telescope at Kitt Peak.',
+          'The picture below was taken in 2006 with the Mosaic camera on the 4-metre Mayall telescope at Kitt Peak.',
         ],
       },
     ],
@@ -4223,6 +4231,7 @@ export const DEEP_SKY: DeepSky[] = [
     },
     lessons: ['nebulae-and-star-birth'],
     sources: [
+      { label: 'Kounkel and others 2017, GOBELINS survey (arXiv 1609.04041)', url: 'https://arxiv.org/abs/1609.04041' },
       { label: 'NOIRLab, image noao-m78: M78', url: 'https://noirlab.edu/public/images/noao-m78/' },
     ],
   },
@@ -4252,18 +4261,19 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'The picture',
         paras: [
-          'This picture was made in March 1995 with the T2KA CCD camera on the 0.9-metre telescope at Kitt Peak.',
+          'This is a Hubble picture. The bright orange stars are red giants: stars about as heavy as the Sun that are near the end of their lives.',
         ],
       },
     ],
     photo: {
-      src: '/img/learn/m80-noirlab.jpg', width: 1024, height: 1024,
-      alt: 'A dense round ball of white and golden stars, packed tightly at the centre and thinning outwards.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 80, from a ground-based telescope, reduced in size. Credit: NOIRLab/NSF/AURA. CC BY 4.0.',
+      src: '/img/learn/m80-globular-cluster-hubble.jpg', width: 1100, height: 1047,
+      alt: 'A dense ball of thousands of white stars, brilliant at the centre, sprinkled with bright orange ones.',
+      caption: '<b data-k="photograph">A photograph.</b> Messier 80, from the Hubble Space Telescope, cropped and reduced in size. Credit: The Hubble Heritage Team (AURA/STScI/NASA/ESA). CC BY 4.0.',
     },
     lessons: ['star-clusters'],
     sources: [
       { label: 'NOIRLab, image noao-m80: M80', url: 'https://noirlab.edu/public/images/noao-m80/' },
+      { label: 'ESA/Hubble, opo9926a: Hubble images a swarm of ancient stars', url: 'https://esahubble.org/images/opo9926a/' },
     ],
   },
   {
@@ -4369,7 +4379,7 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'The picture',
         paras: [
-          'This picture was made in March 1995 with the T2KA CCD camera on the 0.9-metre telescope at Kitt Peak.',
+          'The picture below was made in March 1995 with the T2KA CCD camera on the 0.9-metre telescope at Kitt Peak.',
         ],
       },
     ],
@@ -4569,18 +4579,19 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'The picture',
         paras: [
-          'This picture was taken in 1975 with the 4-metre Mayall telescope at Kitt Peak.',
+          'Messier 32 is the small bright oval near the bottom, and the great glow above it is the Andromeda Galaxy. The picture was made from photographic plates taken in 1979 with the Burrell Schmidt telescope on Kitt Peak.',
         ],
       },
     ],
     photo: {
-      src: '/img/learn/m32-noirlab.jpg', width: 1100, height: 880,
-      alt: 'A smooth, round-ish glow, bright and white at the centre and fading outwards, with a few faint stars around it.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 32, from a ground-based telescope, reduced in size. Credit: NOIRLab/NSF/AURA. CC BY 4.0.',
+      src: '/img/learn/m32-beside-andromeda-noirlab.jpg', width: 1100, height: 880,
+      alt: 'The bright middle of the Andromeda Galaxy slanting across the frame, with a small bright oval galaxy below it and many stars.',
+      caption: '<b data-k="photograph">A photograph.</b> Messier 32, the small oval near the bottom, beside the Andromeda Galaxy. From a ground-based telescope, cropped and reduced in size. Credit: Bill Schoening, Vanessa Harvey/REU program/NOIRLab/NSF/AURA. CC BY 4.0.',
     },
     lessons: ['kinds-of-galaxy'],
     sources: [
       { label: 'NOIRLab, image noao-02326: M32', url: 'https://noirlab.edu/public/images/noao-02326/' },
+      { label: 'NOIRLab, noao0001a: The Andromeda Galaxy', url: 'https://noirlab.edu/public/images/noao0001a/' },
     ],
   },
   {
@@ -4805,10 +4816,10 @@ export const DEEP_SKY: DeepSky[] = [
   {
     id: 'messier-44',
     checked: { what: 'Distance and size', on: '24 December 2026', by: 'NASA’s page' },
-    name: 'Messier 44',
+    name: 'The Beehive Cluster',
     kind: 'Open cluster',
     summary: 'Messier 44, the Beehive Cluster or Praesepe, is among the closest open clusters, close to 600 light years away, and easy to see without a telescope.',
-    lead: 'The Beehive Cluster: easy to see by eye, and one of the first things Galileo looked at.',
+    lead: 'Easy to see by eye, and one of the first things Galileo looked at.',
     constellation: 'Cancer',
     m: 44,
     ly: 600,
@@ -4847,10 +4858,10 @@ export const DEEP_SKY: DeepSky[] = [
   {
     id: 'messier-45',
     checked: { what: 'Distance', on: '24 December 2026', by: 'NASA’s page' },
-    name: 'Messier 45',
+    name: 'The Pleiades',
     kind: 'Open cluster',
     summary: 'Messier 45, the Pleiades, is an open cluster in Taurus, easy to see without a telescope and wrapped in blue nebulosity.',
-    lead: 'The Pleiades, or Seven Sisters: hot, bright stars lit up in a blue haze of dust.',
+    lead: 'Also called the Seven Sisters: hot, bright stars lit up in a blue haze of dust.',
     constellation: 'Taurus',
     m: 45,
     also: 'M45 Messier 45 Pleiades Seven Sisters Subaru open cluster Taurus',
@@ -4894,7 +4905,7 @@ export const DEEP_SKY: DeepSky[] = [
   {
     id: 'messier-76',
     checked: { what: 'Distance and size', on: '24 December 2026' },
-    name: 'Messier 76',
+    name: 'The Little Dumbbell',
     kind: 'Planetary nebula',
     summary: 'Messier 76, the Little Dumbbell, is a planetary nebula in Perseus, about 2,500 light years away by a very uncertain estimate and among the faintest objects in Messier’s list.',
     lead: 'Among the faintest objects in Messier’s list, with a shape astronomers cannot yet fully explain.',
@@ -4912,7 +4923,7 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'What it is',
         paras: [
-          'Messier 76 is a planetary nebula in Perseus. It has been called the Cork, the Butterfly and the Barbell Nebula, but most often it is called the Little Dumbbell. It lies about 2,500 light years away, though that figure is very uncertain, and measures about 0.7 light years, which is also uncertain.',
+          'Messier 76 is a planetary nebula in Perseus. It has been called the Cork, the Butterfly and the Barbell Nebula, but most often it is called the Little Dumbbell. NOIRLab puts it about 2,500 light years away and about 0.7 light years across, and calls both figures very uncertain. ESA/Hubble gives the distance as 3,400 light years.',
           'Herschel thought it was two nebulae that he could not separate, so it has two NGC numbers, 650 and 651. It is among the faintest objects in Messier’s list: fainter than magnitude 12 in total light, with its glow spread thinly.',
         ],
       },
@@ -4927,32 +4938,37 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'The picture',
         paras: [
-          'The picture was made from data taken in December 1996 with the WIYN 0.9-metre telescope, and covers 4.8 arcminutes.',
+          'The Hubble Space Telescope took this picture for its 34th anniversary in April 2024. The bright bar in the middle is a ring of gas seen edge-on, ESA/Hubble says, and the two lobes are hot gas escaping from either side of it. Red is light from nitrogen and blue is light from oxygen.',
+          'ESA/Hubble says the ring was probably shaped by a companion star. No companion can be seen, so the dying star may have swallowed it.',
         ],
       },
     ],
     photo: {
-      src: '/img/learn/m76-noirlab.jpg', width: 750, height: 750,
-      alt: 'A glowing pale blue-green nebula shaped like a pinched rectangle, with pink edges and faint wisps, among bright stars.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 76, from a ground-based telescope, reduced in size. Credit: N.A.Sharp/NOIRLab/NSF/AURA. CC BY 4.0.',
+      src: '/img/learn/m76-little-dumbbell-hubble.jpg', width: 1100, height: 694,
+      alt: 'A glowing nebula with a bright pink and white bar in the middle and a round blue lobe edged with orange on each side, among stars.',
+      caption: '<b data-k="photograph">A photograph.</b> The Little Dumbbell, from the Hubble Space Telescope, reduced in size. Credit: NASA, ESA, STScI, A. Pagan (STScI). CC BY 4.0.',
     },
-    unknown: ['Both its distance and its size are very uncertain: about 2,500 light years away and about 0.7 light years across, and neither figure is firm.',
+    unknown: ['Both its distance and its size are very uncertain. The distance is given as about 2,500 light years by one source and 3,400 by another, and the size as about 0.7 light years.',
       'It is still unclear how the central star shaped the gas it shed. The candidates are a pair of rings sharing an axis, or a warped pair of rings on a cone. Neither matches the measured brightness and speeds exactly, and the cone matches slightly better.'],
     lessons: ['nebulae-and-star-birth', 'how-stars-live-and-die'],
     sources: [
       { label: 'NOIRLab, image noao-m76-kpno-0-9-meter: M76', url: 'https://noirlab.edu/public/images/noao-m76-kpno-0-9-meter/' },
+      { label: 'ESA/Hubble, heic2408a: Little Dumbbell Nebula (M76)', url: 'https://esahubble.org/images/heic2408a/' },
     ],
   },
   {
     id: 'messier-97',
-    name: 'Messier 97',
+    name: 'The Owl Nebula',
     kind: 'Planetary nebula',
     summary: 'Messier 97, the Owl Nebula, is a fairly intricate planetary nebula in Ursa Major, dimmer than most of Messier’s objects.',
-    lead: 'The Owl Nebula, a fairly intricate planetary nebula.',
+    lead: 'A round shell of gas about three light years across, thrown off by a dying star about 6,000 years ago.',
     constellation: 'Ursa Major',
     m: 97,
+    ly: 2600,
     also: 'M97 Messier 97 Owl Nebula NGC 3587 planetary nebula Ursa Major',
     cells: [
+      { key: 'distance', value: 'About 2,600', unit: 'light years', note: 'NOIRLab’s figure. Distances to nebulae like this one are hard to measure, and other published figures differ.' },
+      { key: 'size', value: 'About 3', unit: 'light years across', note: 'NOIRLab’s figure, at that distance.' },
       { key: 'type', value: 'Planetary nebula', note: 'A shell of gas thrown off by a dying star.' },
     ],
     chapters: [
@@ -4960,23 +4976,25 @@ export const DEEP_SKY: DeepSky[] = [
         title: 'What it is',
         paras: [
           'Messier 97 (NGC 3587) is the Owl Nebula, a planetary nebula in Ursa Major. It is a fairly intricate planetary nebula, and dimmer than most of Messier’s objects.',
+          'It lies about 2,600 light years away and is about three light years across. The gas has been spreading for about 6,000 years, NOIRLab says.',
         ],
       },
       {
         title: 'The picture',
         paras: [
-          'This picture was taken with the 0.9-metre telescope at Kitt Peak National Observatory.',
+          'The Gemini North telescope took the picture this page opens on, for a Canadian contest for high school students. The colours stand for the light that came through different filters, so the nebula would not look this pink to the eye.',
         ],
       },
     ],
     photo: {
-      src: '/img/learn/m97-noirlab.jpg', width: 500, height: 455,
-      alt: 'A round, pale green nebula with a darker patch at the centre and a thin reddish rim, with a few stars around it.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 97, from a ground-based telescope, reduced in size. Credit: NOIRLab/NSF/AURA. CC BY 4.0.',
+      src: '/img/learn/m97-owl-nebula-gemini.jpg', width: 1100, height: 990,
+      alt: 'A round pink ball of glowing gas with an orange rim and two darker patches near the middle, among faint stars.',
+      caption: '<b data-k="photograph">A photograph.</b> The Owl Nebula, from the Gemini North telescope, cropped and reduced in size. Credit: International Gemini Observatory/NOIRLab/NSF/AURA/Émilie Storer (Collège Charlemagne, QUE)/André-Nicolas Chené (HIA/NRC of Canada)/T. Rector (U. Alaska, Anchorage). CC BY 4.0.',
     },
     lessons: ['nebulae-and-star-birth', 'how-stars-live-and-die'],
     sources: [
       { label: 'NOIRLab, image noao-m97: M97', url: 'https://noirlab.edu/public/images/noao-m97/' },
+      { label: 'NOIRLab, geminiann10008a: Gemini North image of the planetary nebula M97', url: 'https://noirlab.edu/public/images/geminiann10008a/' },
     ],
   },
   {
@@ -5011,7 +5029,7 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'The picture',
         paras: [
-          'The picture is in full colour, made from nine images through blue, visual and red filters, taken in June 1996 with the Burrell Schmidt telescope of Case Western Reserve University, on Kitt Peak in Arizona, during the National Science Foundation’s Research Experiences for Undergraduates programme at Kitt Peak National Observatory. North is at the top and east is to the left.',
+          'The picture below is in full colour, made from nine images through blue, visual and red filters, taken in June 1996 with the Burrell Schmidt telescope of Case Western Reserve University, on Kitt Peak in Arizona, during the National Science Foundation’s Research Experiences for Undergraduates programme at Kitt Peak National Observatory. North is at the top and east is to the left.',
         ],
       },
     ],
@@ -5028,7 +5046,7 @@ export const DEEP_SKY: DeepSky[] = [
   {
     id: 'messier-24',
     checked: { what: 'Size', on: '24 December 2026' },
-    name: 'Messier 24',
+    name: 'The Sagittarius Star Cloud',
     kind: 'Star cloud',
     summary: 'Messier 24, the Sagittarius Star Cloud, is a patch of the Milky Way in Sagittarius that Messier listed as a nebulosity.',
     lead: 'A patch of the Milky Way’s Sagittarius arm, made of many stars at different distances.',

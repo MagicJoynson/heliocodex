@@ -457,7 +457,7 @@
   },
   {
    "id": "halley",
-   "name": "Halley's Comet",
+   "name": "Halley’s Comet",
    "kind": "comet",
    "parent": "sun",
    "group": "comet",

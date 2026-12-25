@@ -50,8 +50,8 @@ const woff2Only = {
   AtRule: {
     'font-face': (rule) => {
       const face = rule.toString();
-      // the Venus display face's maths and symbol sets (its headings are plain words), and the maths faces no page uses (Fraktur, script, sans, typewriter); check-weight fails if a lesson starts to
-      if (/files\/[a-z-]+-(cyrillic|vietnamese)(-ext)?-|bodoni-moda-(math|symbols)-|KaTeX_(Fraktur|Script|SansSerif|Typewriter|Caligraphic-Bold)/.test(face)) rule.remove();
+      // the Venus display face's maths and symbol sets (its headings are plain words), and the maths faces no page uses (Fraktur, script, sans, typewriter, bold and upright italic, extra symbols); check-weight fails if a lesson starts to
+      if (/files\/[a-z-]+-(cyrillic|vietnamese)(-ext)?-|bodoni-moda-(math|symbols)-|KaTeX_(Fraktur|Script|SansSerif|Typewriter|AMS|Caligraphic-Bold|Main-Bold|Main-Italic|Math-BoldItalic)/.test(face)) rule.remove();
     },
   },
   Rule: (rule) => {
@@ -67,7 +67,8 @@ const woff2Only = {
 
 export default defineConfig({
   // The picture viewer stays a file of its own: written into the page it would need one more hash in the security header, which is nearly full.
-  vite: { css: { postcss: { plugins: [woff2Only] } }, build: { assetsInlineLimit: (file) => (/OpenPhoto/.test(file) ? false : undefined) } },
+  // So does the smallest maths face: written into the stylesheet, every equation page would carry it, and few use it.
+  vite: { css: { postcss: { plugins: [woff2Only] } }, build: { assetsInlineLimit: (file) => (/OpenPhoto|KaTeX_/.test(file) ? false : undefined) } },
   site: 'https://heliocodex.com',
   output: 'static',
   trailingSlash: 'never',

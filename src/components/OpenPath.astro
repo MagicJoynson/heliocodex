@@ -1,0 +1,92 @@
+---
+// The top of a world's page when there is no photograph to open on: its own path across the whole width, to scale, with its name beside it.
+import { bylineHtml } from '../lib/byline';
+import { drawPath } from '../lib/open-path';
+import { nameOf } from '../lib/worlds';
+import type { Body } from '../lib/v2/atlas/types';
+import '../styles/crumbs.css';
+import '../styles/open-photo.css';
+interface Props { b: Body; crumbs: [string, string][]; kind: string; lead?: string; bar: string; note?: string }
+const { b, crumbs, kind, lead, bar, note } = Astro.props;
+const sun = b.parent === 'sun', mid = b.name.replace(/^The /, 'the '), of = nameOf(b.parent);
+const wide = drawPath(b, 1100, 640, 24, 19, true), tall = drawPath(b, 390, 300, 38, 14);
+const and = (l: string[]) => l.join(', ').replace(/, ([^,]*)$/, ' and $1');
+const epoch = new Date((((b.orbit as { epochJd: number }).epochJd) - 2440587.5) * 864e5).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const rings = wide.named;
+// the orbit is JPL's unless a paper is named for it
+const src = b.sources[0]?.label ?? '', paper = /^(\S+) (?:et al\.|and others) (\d{4})/.exec(src);
+const from = paper ? `the orbit in ${paper[1]} and others (${paper[2]})` : 'JPL’s orbit';
+const says = [
+  `The path of ${mid} round ${sun ? 'the Sun' : of}, drawn to scale and seen at a slant from above.`,
+  sun ? `The dot is where it was in ${epoch}.` : b.orientationUnknown ? 'The dot is the moon. Which way the path faces in space is not known.' : 'The dot is the moon.',
+  rings.length ? sun && rings.length > 3 ? `The faint rings are the paths of the planets, from ${rings[0]} out to ${rings[rings.length - 1]}.` : `The faint ${rings.length === 1 ? 'ring is the path' : 'rings are the paths'} of ${and(rings)}.` : '',
+  wide.stems ? 'The thin upright lines show how far it rises above them and dips below.' : '',
+  wide.earth ? 'The blue disc is the Earth, to the same scale.' : '',
+  note ?? '',
+].filter(Boolean).join(' ');
+---
+<header class="op op-path">
+  <figure class="op-fig">
+    <div class="op-band op-ball" style="--shape:1">
+      <div class="opp" role="img" aria-label={`A diagram of the path of ${mid} round ${sun ? 'the Sun' : of}, drawn to scale`}>
+        {[wide, tall].map((d, n) => (
+          <svg viewBox={n ? `0 ${d.y0.toFixed(1)} ${d.w} ${(d.y1 - d.y0).toFixed(1)}` : `0 0 ${d.w} ${d.h}`} class={n ? 'opp-tall' : 'opp-wide'} aria-hidden="true">
+            <defs><radialGradient id={`glow${n}`}><stop offset="0" stop-color="#ffd9a0" stop-opacity=".9" /><stop offset=".25" stop-color="#ffb347" stop-opacity=".35" /><stop offset="1" stop-color="#ffb347" stop-opacity="0" /></radialGradient></defs>
+            {d.rings.map((g) => <path d={g.d} class="opp-ring" />)}
+            {d.stems && <path d={d.stems} class="opp-stem" />}
+            <path d={d.under} class="opp-under" />
+            {d.centre.sun
+              ? <><circle cx={d.centre.x} cy={d.centre.y} r={d.centre.r * 5} fill={`url(#glow${n})`} /><circle cx={d.centre.x} cy={d.centre.y} r={d.centre.r} class="opp-sun" /></>
+              : <circle cx={d.centre.x} cy={d.centre.y} r={d.centre.r} class="opp-parent" />}
+            {d.earth && <circle cx={d.earth.x} cy={d.earth.y} r={d.earth.r} class="opp-earth" />}
+            <path d={d.over} class="opp-over" />
+            <circle cx={d.me.x} cy={d.me.y} r={d.me.r} class="opp-me" />
+            {d.labels.map((l) => <text x={l.x} y={l.y} text-anchor={l.anchor} class={l.own ? 'own' : undefined}>{l.text}</text>)}
+          </svg>
+        ))}
+      </div>
+      <div class="op-words">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol>
+          {crumbs.map(([t, h]) => <li><a href={h}>{t}</a><span class="sep" aria-hidden="true">/</span></li>)}
+          <li><span aria-current="page">{b.name}</span></li>
+        </ol></nav>
+        <h1>{b.name}</h1>
+        <p class="op-kind">{kind}</p>
+      </div>
+    </div>
+    {lead && <p class="rec-lead op-lead">{lead}</p>}
+    <figcaption><b data-k="diagram">A diagram, not a photograph.</b> {says} <span class="op-credit">Credit: drawn by Heliocodex from {from}.</span></figcaption>
+  </figure>
+  <div class="op-under">
+    <Fragment set:html={bylineHtml()} />
+    <Fragment set:html={bar} />
+  </div>
+</header>
+
+<style>
+  .opp svg { display: block; overflow: visible; }
+  .opp-wide { position: absolute; top: 0; right: max(0px, (100vw - 150rem) / 2); height: 100%; width: min(70vw, 108rem); }
+  .opp-tall { display: none !important; }
+  .opp path { fill: none; vector-effect: non-scaling-stroke; }
+  .opp-ring { stroke: rgba(170, 186, 214, .42); stroke-width: 1; }
+  .opp-stem { stroke: rgba(255, 179, 71, .26); stroke-width: 1; }
+  .opp-over { stroke: #ffb347; stroke-width: 2.4; stroke-linejoin: round; }
+  .opp-under { stroke: #a9763a; stroke-width: 1.8; stroke-linejoin: round; }
+  .opp-sun { fill: #fff0d6; }
+  .opp-parent { fill: #8d8578; }
+  .opp-earth { fill: #16233a; stroke: #6f8fbf; stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .opp-me { fill: #fff; }
+  .opp text { font: 400 17px 'Spectral', 'Spectral Fallback', Georgia, serif; fill: #b9bfcc; paint-order: stroke; stroke: #000; stroke-width: 4px; stroke-linejoin: round; }
+  .opp text.own { fill: #fff; }
+  /* on a tablet the drawing is smaller, so its lettering is larger in proportion; upright, it takes the whole width above the name */
+  @media (max-width: 1200px) { .opp-wide text { font-size: 20px; } }
+  @media (max-width: 1100px) and (orientation: portrait) { .opp-wide { width: 100vw; } .opp-wide text { font-size: 19px; } }
+  @media (min-width: 1800px) { .opp-wide text { font-size: 14px; } }
+  @media (min-width: 2300px) { .opp-wide text { font-size: 11.5px; } }
+  @media (min-width: 761px) { .op-path .op-words { pointer-events: none; } .op-path .op-words a { pointer-events: auto; } .op-path .op-words::before { display: none; } }
+  @media (max-width: 760px) {
+    .opp-wide { display: none !important; }
+    .opp-tall { display: block !important; width: 100%; height: auto; max-height: 60svh; padding: .6rem 0 .4rem; box-sizing: border-box; }
+    .opp text { font-size: 14px; }
+  }
+</style>

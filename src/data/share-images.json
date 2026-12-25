@@ -583,8 +583,8 @@
  },
  "/worlds/ariel": {
   "src": "/img/share/worlds-ariel.jpg",
-  "alt": "The curved edge of a pinkish-grey moon, with bright patches, craters and long straight valleys running across it.",
-  "from": "/img/learn/ariel-voyager2-1986.jpg",
+  "alt": "Ariel lit from the left, a grey moon speckled with craters and cut by long straight valleys, the deepest near the edge of night.",
+  "from": "/img/open/ariel.webp",
   "mode": "whole"
  },
  "/worlds/bennu": {
@@ -601,14 +601,14 @@
  },
  "/worlds/callisto": {
   "src": "/img/share/worlds-callisto.jpg",
-  "alt": "A dark brown globe peppered all over with bright white spots, the scars of craters.",
-  "from": "/img/learn/callisto-galileo.jpg",
+  "alt": "Callisto as a dark brown globe scattered all over with bright white and pale blue specks.",
+  "from": "/img/open/callisto.webp",
   "mode": "whole"
  },
  "/worlds/ceres": {
   "src": "/img/share/worlds-ceres.jpg",
-  "alt": "A grey, round, heavily cratered world, with a small cluster of brilliant white spots inside one crater near the middle.",
-  "from": "/img/learn/ceres-dawn.jpg",
+  "alt": "Ceres as a plain grey-brown globe covered in small craters, with a bright spot near its lower right edge.",
+  "from": "/img/open/ceres.webp",
   "mode": "whole"
  },
  "/worlds/charon": {
@@ -631,8 +631,8 @@
  },
  "/worlds/dione": {
   "src": "/img/share/worlds-dione.jpg",
-  "alt": "A close view of the curved edge of a grey, deeply cratered moon, with long straight cliffs and a large crater with a flat floor near the middle.",
-  "from": "/img/learn/dione-cassini-2015.jpg",
+  "alt": "Dione as a whole pale grey ball covered in craters, with thin straight cracks near the right edge and faint bright streaks at the left.",
+  "from": "/img/open/dione.webp",
   "mode": "whole"
  },
  "/worlds/enceladus": {
@@ -643,8 +643,8 @@
  },
  "/worlds/eros": {
   "src": "/img/share/worlds-eros.jpg",
-  "alt": "A grey, elongated, cratered rock with a saddle-shaped dip in the middle, lit from the right against black.",
-  "from": "/img/learn/eros-near-2000.jpg",
+  "alt": "Eros from above its north pole, a grey bent shape with a big crater at the lower left and a narrow waist.",
+  "from": "/img/open/eros.webp",
   "mode": "whole"
  },
  "/worlds/europa": {
@@ -655,8 +655,8 @@
  },
  "/worlds/ganymede": {
   "src": "/img/share/worlds-ganymede.jpg",
-  "alt": "Part of a large grey globe with dark old ground, paler grooved bands and bright craters with rays.",
-  "from": "/img/learn/ganymede-juno-2021.jpg",
+  "alt": "Ganymede as a brown and grey globe, with a dark round region at the upper right, paler bands crossing it and bright white craters.",
+  "from": "/img/open/ganymede.webp",
   "mode": "whole"
  },
  "/worlds/gaspra": {
@@ -673,8 +673,8 @@
  },
  "/worlds/hyperion": {
   "src": "/img/share/worlds-hyperion.jpg",
-  "alt": "A grey, lumpy, crescent-shaped moon pitted all over with deep craters, lit from one side against black.",
-  "from": "/img/learn/hyperion-cassini-2011.jpg",
+  "alt": "A lumpy, tan-coloured moon packed with deep, dark-floored pits like a sponge, with one huge shallow bowl facing us.",
+  "from": "/img/open/hyperion.webp",
   "mode": "whole"
  },
  "/worlds/iapetus": {
@@ -685,8 +685,8 @@
  },
  "/worlds/ida": {
   "src": "/img/share/worlds-ida.jpg",
-  "alt": "A large, elongated, cratered rock in a tawny colour with a tiny round moon to its right, and a small boxed inset showing the same rock in grey.",
-  "from": "/img/learn/ida-dactyl-galileo.jpg",
+  "alt": "A long grey asteroid pitted with craters, thick at the left and curving down to a ragged shadowed end at the right.",
+  "from": "/img/open/ida.webp",
   "mode": "whole"
  },
  "/worlds/io": {
@@ -715,14 +715,14 @@
  },
  "/worlds/miranda": {
   "src": "/img/share/worlds-miranda.jpg",
-  "alt": "A grey, round moon crossed by a patchwork of ridged and grooved ground, with a band of grooved, striped ground on the left, a bright chevron at the bottom and craters scattered over the rest.",
-  "from": "/img/learn/miranda-voyager2-1986.jpg",
+  "alt": "Miranda’s grey face, half of it cratered plains and half a patchwork of dark and pale stripes, with a pale V-shaped mark right of the middle.",
+  "from": "/img/open/miranda.webp",
   "mode": "whole"
  },
  "/worlds/moon": {
   "src": "/img/share/worlds-moon.jpg",
-  "alt": "The whole face of the Moon in strengthened colour, with dark blue-grey and greenish seas across the upper half and pale ground below, and white streaks spreading from a crater near the bottom.",
-  "from": "/img/learn/moon-galileo-1992.jpg",
+  "alt": "The Moon almost full, pale grey with dark smooth seas over its left half and brighter cratered ground on the right.",
+  "from": "/img/open/moon.webp",
   "mode": "whole"
  },
  "/worlds/oberon": {
@@ -745,9 +745,9 @@
  },
  "/worlds/phoebe": {
   "src": "/img/share/worlds-phoebe.jpg",
-  "alt": "Two grey, heavily cratered crescents of a moon facing each other against black, with bright streaks running down the wall of a large crater at the top of each.",
-  "from": "/img/learn/phoebe-cassini-2004.jpg",
-  "mode": "fill"
+  "alt": "Phoebe lit from the right, a battered grey moon with a huge bite of a crater at the top and bright streaks down the walls of others.",
+  "from": "/img/open/phoebe.webp",
+  "mode": "whole"
  },
  "/worlds/pluto": {
   "src": "/img/share/worlds-pluto.jpg",
@@ -757,8 +757,8 @@
  },
  "/worlds/rhea": {
   "src": "/img/share/worlds-rhea.jpg",
-  "alt": "A large round grey moon, covered in craters of every size, brighter at the bottom than at the top.",
-  "from": "/img/learn/rhea-cassini-2005.jpg",
+  "alt": "Rhea as a whole pale grey ball covered in craters of every size, evenly lit.",
+  "from": "/img/open/rhea.webp",
   "mode": "whole"
  },
  "/worlds/tethys": {
@@ -769,8 +769,8 @@
  },
  "/worlds/titan": {
   "src": "/img/share/worlds-titan.jpg",
-  "alt": "A smooth, hazy orange ball with a darker cap of haze at the top and a faint blue rim.",
-  "from": "/img/learn/titan-cassini-2012.jpg",
+  "alt": "Titan as a green and gold globe with dark blue-grey bands across its middle and pale ground between them.",
+  "from": "/img/open/titan.webp",
   "mode": "whole"
  },
  "/worlds/titania": {
@@ -4114,5 +4114,161 @@
   "alt": "A spiral galaxy seen face on, with two long arms lined with pink and blue, and a smaller yellow galaxy at the end of one arm.",
   "from": "/img/open/whirlpool-galaxy.webp",
   "mode": "fill"
+ },
+ "/deep-sky/dumbbell-nebula": {
+  "src": "/img/share/deep-sky-dumbbell-nebula.jpg",
+  "alt": "A bright white and pink oval of gas inside a much wider, ragged halo of blue and red, among thousands of stars.",
+  "from": "/img/open/dumbbell-nebula.webp",
+  "mode": "fill"
+ },
+ "/deep-sky/messier-76": {
+  "src": "/img/share/deep-sky-messier-76.jpg",
+  "alt": "A glowing nebula with a bright pink and white bar in the middle and a round blue lobe edged with orange on each side, among stars.",
+  "from": "/img/open/messier-76.webp",
+  "mode": "fill"
+ },
+ "/deep-sky/messier-97": {
+  "src": "/img/share/deep-sky-messier-97.jpg",
+  "alt": "A round pink ball of glowing gas with an orange rim and two darker patches near the middle, and a small spiral galaxy far off at the lower left.",
+  "from": "/img/open/messier-97.webp",
+  "mode": "fill"
+ },
+ "/deep-sky/messier-65": {
+  "src": "/img/share/deep-sky-messier-65.jpg",
+  "alt": "A pale spiral galaxy seen steeply tilted, a long oval with a bright centre and a thin brown lane of dust along its near side, among stars.",
+  "from": "/img/open/messier-65.webp",
+  "mode": "fill"
+ },
+ "/deep-sky/messier-60": {
+  "src": "/img/share/deep-sky-messier-60.jpg",
+  "alt": "A huge, smooth, pale glow with a brilliant centre, and a much smaller blue spiral galaxy at its upper right.",
+  "from": "/img/open/messier-60.webp",
+  "mode": "fill"
+ },
+ "/deep-sky/messier-95": {
+  "src": "/img/share/deep-sky-messier-95.jpg",
+  "alt": "A spiral galaxy seen nearly face-on, with a golden centre inside a bright ring and faint blue arms spreading out into the dark.",
+  "from": "/img/open/messier-95.webp",
+  "mode": "fill"
+ },
+ "/deep-sky/messier-99": {
+  "src": "/img/share/deep-sky-messier-99.jpg",
+  "alt": "A whole spiral galaxy seen face-on, with a gold core, arms dotted with pink and blue, and one arm swinging out wide on the right.",
+  "from": "/img/open/messier-99.webp",
+  "mode": "fill"
+ },
+ "/deep-sky/messier-100": {
+  "src": "/img/share/deep-sky-messier-100.jpg",
+  "alt": "The middle of a spiral galaxy filling the frame, with a small golden core and blue arms and brown dust lanes winding round it.",
+  "from": "/img/open/messier-100.webp",
+  "mode": "fill"
+ },
+ "/worlds/amalthea": {
+  "src": "/img/share/worlds-amalthea.jpg",
+  "alt": "Amalthea as a small, blurred, lumpy grey moon with a bright streak at its upper left and a big hollow at its right edge.",
+  "from": "/img/open/amalthea.webp",
+  "mode": "whole"
+ },
+ "/worlds/churyumov-gerasimenko": {
+  "src": "/img/share/worlds-churyumov-gerasimenko.jpg",
+  "alt": "A grey, rocky comet in two lumps joined by a narrow neck, the bigger one at the upper left, with cliffs and boulders and deep black shadows.",
+  "from": "/img/open/churyumov-gerasimenko.webp",
+  "mode": "whole"
+ },
+ "/worlds/encke": {
+  "src": "/img/share/worlds-encke.jpg",
+  "alt": "A bright yellow-white point with a short glowing fan on either side, crossed by a long dark red band that runs from the upper left to the lower right.",
+  "from": "/img/open/encke.webp",
+  "mode": "fill"
+ },
+ "/worlds/epimetheus": {
+  "src": "/img/share/worlds-epimetheus.jpg",
+  "alt": "Epimetheus as a rough, cratered moon in grey and pale yellow, lit from the upper right, with sharp shadows at the left.",
+  "from": "/img/open/epimetheus.webp",
+  "mode": "whole"
+ },
+ "/worlds/hale-bopp": {
+  "src": "/img/share/worlds-hale-bopp.jpg",
+  "alt": "A comet with a brilliant white head and two tails, a wide pale one and a long straight blue one, against a sky full of stars.",
+  "from": "/img/open/hale-bopp.webp",
+  "mode": "fill"
+ },
+ "/worlds/halley": {
+  "src": "/img/share/worlds-halley.jpg",
+  "alt": "A comet lying on its side, with a small yellow and pink head at the left and a long blue tail streaming to the right past scattered stars.",
+  "from": "/img/open/halley.webp",
+  "mode": "fill"
+ },
+ "/worlds/janus": {
+  "src": "/img/share/worlds-janus.jpg",
+  "alt": "Janus as a small, rugged, cratered moon, half in shadow.",
+  "from": "/img/open/janus.webp",
+  "mode": "whole"
+ },
+ "/worlds/juno": {
+  "src": "/img/share/worlds-juno.jpg",
+  "alt": "Juno as a small, pale grey, uneven rock with bright spots and a notch in its lower edge.",
+  "from": "/img/open/juno.webp",
+  "mode": "whole"
+ },
+ "/worlds/larissa": {
+  "src": "/img/share/worlds-larissa.jpg",
+  "alt": "Larissa as a small, blurred, roundish dark moon with a ragged right edge.",
+  "from": "/img/open/larissa.webp",
+  "mode": "whole"
+ },
+ "/worlds/nix": {
+  "src": "/img/share/worlds-nix.jpg",
+  "alt": "Nix as a smooth grey moon shaped like a bent wedge, with a wide crater low on its lit side and the rest in shadow.",
+  "from": "/img/open/nix.webp",
+  "mode": "whole"
+ },
+ "/worlds/pandora": {
+  "src": "/img/share/worlds-pandora.jpg",
+  "alt": "Pandora as a smooth, lumpy grey moon with one deep crater facing us, its far side lost in shadow.",
+  "from": "/img/open/pandora.webp",
+  "mode": "whole"
+ },
+ "/worlds/prometheus": {
+  "src": "/img/share/worlds-prometheus.jpg",
+  "alt": "Prometheus as a long, pale, potato-shaped moon lying at a slant, with soft dents along its length.",
+  "from": "/img/open/prometheus.webp",
+  "mode": "whole"
+ },
+ "/worlds/proteus": {
+  "src": "/img/share/worlds-proteus.jpg",
+  "alt": "Proteus as a dark, grainy, box-shaped moon, lit from the left.",
+  "from": "/img/open/proteus.webp",
+  "mode": "whole"
+ },
+ "/worlds/psyche": {
+  "src": "/img/share/worlds-psyche.jpg",
+  "alt": "Psyche as a small, soft-edged, pale grey rock, rounded, with one side in shade.",
+  "from": "/img/open/psyche.webp",
+  "mode": "whole"
+ },
+ "/worlds/puck": {
+  "src": "/img/share/worlds-puck.jpg",
+  "alt": "Puck as a small, blurred, pale grey moon with a notch in its right side.",
+  "from": "/img/open/puck.webp",
+  "mode": "whole"
+ },
+ "/worlds/tempel-1": {
+  "src": "/img/share/worlds-tempel-1.jpg",
+  "alt": "The solid heart of a comet: a grey, lumpy body with smooth patches, ridges and two round craters, soft at its left edge.",
+  "from": "/img/open/tempel-1.webp",
+  "mode": "whole"
+ },
+ "/worlds/thebe": {
+  "src": "/img/share/worlds-thebe.jpg",
+  "alt": "Thebe as a small, blurred, egg-shaped grey moon with a paler rim.",
+  "from": "/img/open/thebe.webp",
+  "mode": "whole"
+ },
+ "/worlds/arrokoth": {
+  "src": "/img/share/worlds-arrokoth.jpg",
+  "alt": "Arrokoth as two grey, lumpy lobes joined at a narrow neck, the bigger one on the right, with a bright collar where they meet and a few pale patches.",
+  "from": "/img/open/arrokoth.webp",
+  "mode": "whole"
  }
 }

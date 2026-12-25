@@ -6,7 +6,7 @@ body:has(.op) { overflow-x: clip; }
 .op-band { --tall-as: max(22rem, min(100svh - 9.9rem, 100vw / var(--shape))); grid-area: 1 / 1 / auto / -1; position: relative; margin-inline: calc(50% - 50vw); height: var(--tall-as); overflow: hidden; background: #000; isolation: isolate; }
 .op-img { display: block; margin: 0 auto; height: 100%; width: min(100%, var(--tall-as) * var(--widest)); object-fit: cover; object-position: var(--at); }
 /* the shade behind the name grows with the name, and is round, so that it reads as the dark side of the picture and not as a band across it */
-.op-words::before { content: ''; position: absolute; inset: -4rem calc(50% - 50vw) 0; opacity: var(--shade); z-index: -1; pointer-events: none; background: radial-gradient(ellipse max(54vw, 60rem) 100% at calc(50vw - min(50vw, var(--page) / 2) + 18rem) 100%, rgba(0, 0, 0, .86), rgba(0, 0, 0, .8) 45%, rgba(0, 0, 0, .64) 68%, rgba(0, 0, 0, .22) 86%, rgba(0, 0, 0, 0)), linear-gradient(to top, rgba(0, 0, 0, .5), rgba(0, 0, 0, 0) 55%); }
+.op-words::before { content: ''; position: absolute; inset: -4rem calc(50% - 50vw) 0; opacity: var(--shade); z-index: -1; pointer-events: none; background: radial-gradient(ellipse var(--reach, max(54vw, 60rem)) 100% at calc(50vw - min(50vw, var(--page) / 2) + 18rem) 100%, rgba(0, 0, 0, .86), rgba(0, 0, 0, .8) 45%, rgba(0, 0, 0, .64) 68%, rgba(0, 0, 0, .22) 86%, rgba(0, 0, 0, 0)), linear-gradient(to top, rgba(0, 0, 0, .5), rgba(0, 0, 0, 0) 55%); }
 /* where the window is wider than the picture may be cut, its sides fade out instead of ending in a line */
 @media (min-width: 761px) { .op-img { translate: min(var(--shift), (100vw - 100%) / 2 + 6vw); -webkit-mask-image: linear-gradient(to right, transparent, #000 min(9%, (100vw - 100%) * 99), #000 calc(100% - min(9%, (100vw - 100%) * 99)), transparent); mask-image: linear-gradient(to right, transparent, #000 min(9%, (100vw - 100%) * 99), #000 calc(100% - min(9%, (100vw - 100%) * 99)), transparent); } }
 .op-words { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; max-width: var(--page); margin: 0 auto; padding: 7rem var(--gutter) clamp(1.2rem, 2.6vw, 2.2rem); box-sizing: border-box; }
@@ -37,6 +37,11 @@ body:has(.op) { overflow-x: clip; }
   .op-band picture::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent calc(var(--pic) - 26%), #000 var(--pic)); }
   .op-words::before { top: 0; background: linear-gradient(to top, rgba(0, 0, 0, .86), rgba(0, 0, 0, .74) calc(100% - 4.5rem), rgba(0, 0, 0, 0)); }
   .op-words { padding: 4.5rem var(--gutter) 1rem; }
+  /* a whole globe stands above its name, with no shade across its lower edge */
+  .op-ball { aspect-ratio: auto; max-height: none; }
+  .op-ball .op-img { height: auto; max-height: max(12rem, 100svh - 17rem); }
+  .op-ball .op-words { position: relative; padding-top: .2rem; }
+  .op-ball picture::after, .op-ball .op-words::before { display: none; }
   /* the trail stops before the name, which stands right under it */
   .op-words .crumbs li:last-child, .op-words .crumbs li:nth-last-child(2) .sep { display: none; }
   /* the button sits under the picture, so nothing but the name covers the photograph */

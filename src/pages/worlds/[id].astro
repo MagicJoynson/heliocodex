@@ -20,6 +20,8 @@ import ScaleRail from '../../components/ScaleRail.astro';
 import { WORLD_SCALE } from '../../data/scale-subjects';
 import { kmAcross } from '../../lib/scale';
 import OpenPhoto from '../../components/OpenPhoto.astro';
+import OpenPath from '../../components/OpenPath.astro';
+import { NO_PHOTO } from '../../data/no-photo';
 import { OPEN_PHOTOS } from '../../data/open-photos';
 import '../../styles/record.css';
 import '../../styles/picture-view.css';
@@ -128,7 +130,8 @@ const bar = barHtml({ data: '#data', chart, go, sky: b.id === 'moon' ? '/sky?pic
 const opens = OPEN_PHOTOS[b.id]; // the photograph this page opens on, across the whole width
 const lead = page && !opens ? (page.globe ?? page.picture ?? null) : null;
 const closeup = page?.globe ? (page.picture ?? null) : null;
-const oldGlobe = opens?.oldPhotoIn ? page?.globe : null; // the picture this page used to open on, when it is a different one
+const pathTop = !opens && !lead; // nobody has a photograph we can show: the page opens on the world's own path
+const oldGlobe = opens?.oldPhotoIn ? (page?.globe ?? page?.picture) : null; // the picture this page used to open on, when it is a different one
 // a body that is not a moon is drawn beside our Moon when it is big enough to compare, and beside a named length when it is not
 const sized = !isMoon && rMe > 0;
 const bigOne = sized && rMe >= 100;
@@ -144,6 +147,7 @@ const moonR2 = MOON_KM * sk2;
   <article class="rec world-record">
     {opens
       ? <OpenPhoto id={b.id} photo={opens} crumbs={crumbs} name={b.name} kind={kindLine} lead={page?.lead} bar={bar} />
+      : pathTop ? <OpenPath b={b} crumbs={crumbs} kind={kindLine} lead={page?.lead ?? note?.why} bar={bar} note={NO_PHOTO[b.id]} />
       : <><Fragment set:html={headHtml} /><Fragment set:html={bar} /></>}
     <section class:list={['rec-top', { 'no-pic': !lead }]} id="data">
       {lead && (
@@ -164,7 +168,7 @@ const moonR2 = MOON_KM * sk2;
       </div>
     </section>
     <section class="row wide wo-draw">
-      <div class="hang"><h2>{isMoon ? 'Its path and size' : 'Its path'}</h2></div>
+      <div class="hang"><h2>{pathTop ? (isMoon || sized ? 'How it moves, and its size' : 'How it moves') : isMoon ? 'Its path and size' : 'Its path'}</h2></div>
       <div class="wo-draw-in">
       <div class:list={['draw-pair', { one: !isMoon && !sized }]}>
       <figure class="wo-orbit" data-e={o.e} data-days={periodDays} data-cx={ecx} data-cy={fy} data-rx={erx} data-ry={ery}>

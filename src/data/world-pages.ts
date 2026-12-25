@@ -18,15 +18,10 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
   titan: {
     lead: 'Saturn’s largest moon, the only moon with thick air, and the only world besides the Earth known to have rain, rivers and seas on its surface.',
     temperature: { value: '−179 °C', note: 'At the ground, measured by the Huygens probe in 2005.' },
-    globe: {
+    picture: {
       src: '/img/learn/titan-cassini-2012.jpg', width: 900, height: 900,
       alt: 'A smooth, hazy orange ball with a darker cap of haze at the top and a faint blue rim.',
       caption: '<b data-k="photograph">A photograph.</b> Titan in natural colour, from NASA’s Cassini spacecraft, released in April 2012. The haze hides the ground; the darker cap at the top is a hood of haze over the north pole. Credit: NASA/JPL-Caltech/Space Science Institute.',
-    },
-    picture: {
-      src: '/img/learn/titan-infrared-cassini-2015.jpg', width: 900, height: 900,
-      alt: 'A sea-green globe with soft dark bands across its middle, forming a sideways letter H, and a few sharper rectangular patches near its left edge.',
-      caption: '<b data-k="photograph">A photograph, in infrared light.</b> Titan seen through its haze by NASA’s Cassini spacecraft on 13 November 2015. Infrared light passes through the haze that hides the ground in ordinary light. The dark bands are fields of dunes, and the sharper patches are parts seen from closer. The colours were chosen, each standing for one wavelength of infrared. Credit: NASA/JPL/University of Arizona/University of Idaho.',
     },
     near: {
       src: '/img/learn/titan-lakes-cassini-radar-2006.jpg', width: 1100, height: 1143,
@@ -815,9 +810,9 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
   hyperion: {
     lead: 'A small moon of Saturn shaped like a battered sponge, which tumbles chaotically as it goes round and is full of holes.',
     picture: {
-      src: '/img/learn/hyperion-cassini-2011.jpg', width: 940, height: 940,
-      alt: 'A grey, lumpy, crescent-shaped moon pitted all over with deep craters, lit from one side against black.',
-      caption: '<b data-k="photograph">A photograph.</b> The sunlit southern part of Hyperion, from NASA’s Cassini spacecraft. The moon’s south pole is near the bottom of the lit ground. Credit: NASA/JPL/Space Science Institute.',
+      src: '/img/learn/hyperion-cassini-2005.jpg', width: 1024, height: 1024,
+      alt: 'A lumpy moon the shape of a potato, riddled with deep, sharp-edged holes so that it looks like a sponge, with one huge shallow crater across its face.',
+      caption: '<b data-k="photograph">A photograph, with the colours changed.</b> Hyperion from NASA’s Cassini spacecraft on 26 September 2005, from about 62,000 km. The moon’s reddish colour was toned down and small differences in colour made stronger. Credit: NASA/JPL/Space Science Institute.',
     },
     chapters: [
       { title: 'What it looks like up close', paras: [
@@ -881,9 +876,9 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
   ida: {
     lead: 'A long, battered asteroid in the main belt, and the first asteroid found to have a moon of its own.',
     picture: {
-      src: '/img/learn/ida-dactyl-galileo.jpg', width: 580, height: 400,
-      alt: 'A large, elongated, cratered rock in a tawny colour with a tiny round moon to its right, and a small boxed inset showing the same rock in grey.',
-      caption: '<b data-k="photograph">A photograph, with the colours stretched.</b> Ida and its small moon Dactyl, from NASA’s Galileo spacecraft in 1993. The colours are enhanced to show differences in the ground, and the small inset is Ida in more natural light. Credit: NASA/JPL/USGS.',
+      src: '/img/learn/ida-dactyl-galileo-colour.jpg', width: 706, height: 524,
+      alt: 'A long, lumpy, cratered rock in pale tan, with a tiny round moon to its right.',
+      caption: '<b data-k="photograph">A photograph, with the colours stretched.</b> Ida and its small moon Dactyl, the dot on the right, from NASA’s Galileo spacecraft on 28 August 1993, from about 10,500 km. To the eye Ida would look mostly grey. Credit: NASA/JPL. Cropped.',
     },
     chapters: [
       { title: 'What it looks like', paras: [
@@ -1512,11 +1507,6 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
   },
   arrokoth: {
     lead: 'A small icy world in the Kuiper belt, shaped like two joined balls, the most distant place a spacecraft has looked at closely.',
-    near: {
-      src: '/img/learn/arrokoth-new-horizons-2019.jpg', width: 1100, height: 816,
-      alt: 'A body made of two rounded lobes joined by a narrow bright neck, one smaller and one larger.',
-      caption: '<b data-k="composite">A composite.</b> Arrokoth from 6,628 km, nine pictures from NASA’s New Horizons added together, taken on 1 January 2019. Details of about 33 m can be seen. Credit: NASA/Johns Hopkins Applied Physics Laboratory/Southwest Research Institute/National Optical Astronomy Observatory.',
-    },
     chapters: [
       { title: 'What it looks like', paras: [
         'It is about 36 km long and is made of two lobes joined at a narrow neck, like a snowman or a peanut. The larger lobe is about one and a half times as long as the smaller. It is red, with brighter patches near the neck.',
@@ -2269,11 +2259,12 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
         'None. It has been seen only by telescopes.',
       ] },
       { title: 'What is still unknown', paras: [
-        'Its size, which is not well measured: the Planetary Society gave about 100 km in 2009, and other estimates differ. Its orbit is also poorly known. It goes round Quaoar in about 12 days at about 13,500 km, but it was seen only a few times from 2006 to 2011, so the position shown in the 3D view could be off by 15° of its orbit.',
+        'Its size, which is not well measured: the Planetary Society gave about 100 km in 2009, and other estimates differ. Its orbit was poorly known until 2025, when Benjamin Proudfoot and others put together sightings from 2006 to 2025. It goes round Quaoar in about 12.4 days, at about 13,300 km, on a path close to a circle. Earlier studies had disagreed about both the time and the shape.',
       ] },
     ],
     sources: [
       { label: 'The Planetary Society, Herse and Weywot', url: 'https://www.planetary.org/articles/2206' },
+      { label: 'Proudfoot and others 2025, Weywot’s orbit', url: 'https://arxiv.org/abs/2511.07351' },
     ],
   },
   xiangliu: {

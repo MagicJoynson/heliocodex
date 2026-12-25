@@ -79,6 +79,22 @@ PAPER_MOONS = [
      "note": "A first orbit from twelve Hubble sightings (Bamberger 2025), taken as a circle 22,250 km in radius, give or take 780 km. It is seen almost edge-on from Earth. Which way it faces in space has not been published, so the moon cannot be placed along it."},
 ]
 
+# Moons whose orbit in Horizons has been overtaken by a later paper. JPL's solution for Weywot (jpl043, 2022) rests on
+# sightings from 2006 to 2011 and has it going round in 11.69 days on a stretched path. Proudfoot and others (2025)
+# measured those pictures again and added sightings to 2025: 12.43 days, close to a circle. Size, shape and tilt are their
+# constrained fit (Table 2). The place along the orbit and the pace were fitted here to the 18 positions in their Table 1,
+# all of which it meets within about 2 degrees.
+PAPER_ORBITS = {
+    "weywot": {
+        "orbit": {"type": "kepler", "frame": "ecliptic-j2000", "epochJd": 2458849.5, "aKm": 13329.0, "e": 0.0111, "iDeg": 13.62,
+                  "nodeDeg": 353.3, "periDeg": 97.0, "mDeg": 117.78, "periodDays": 12.43099,
+                  "rates": {"nodeDegPerDay": 0.0, "periDegPerDay": 0.0, "mDegPerDay": 28.959883},
+                  "fit": {"medianDeg": 0.7, "worstDeg": 2.0, "from": 2006, "to": 2025}},
+        "source": ("Proudfoot and others 2025, Beyond Point Masses V: Weywot's orbit", "https://arxiv.org/abs/2511.07351"),
+        "note": "The orbit is from Proudfoot and others (2025), who used sightings from 2006 to 2025. They put its eccentricity below 0.02, so the path is close to a circle. Later dates run the orbit forward.",
+    },
+}
+
 
 def horizons(params):
     q = {"format": "text", **params}
@@ -139,6 +155,12 @@ def dwarf_moons():
             "orientationUnknown": True, "orbitNote": m["note"],
             "discovered": m["discovered"], "orbitSource": {"label": label, "url": url},
         })
+    for body in out:
+        if body["id"] in PAPER_ORBITS:
+            p = PAPER_ORBITS[body["id"]]
+            for k in ("ephemeris", "positionUncertainty"):
+                body.pop(k, None)
+            body.update(orbit=p["orbit"], orbitNote=p["note"], orbitSource={"label": p["source"][0], "url": p["source"][1]})
     return out
 
 
