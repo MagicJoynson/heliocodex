@@ -50,6 +50,7 @@ const others = [
         .lic-part > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font: 400 1.0625rem/1.4 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--accent); margin: 0 0 1.05em; }
         .lic-part > summary::after { content: '+' / ''; margin-left: .6rem; }
         .lic-part[open] > summary::after { content: '−' / ''; }
+        @media print { .lic-all, .lic-part > summary { display: none; } }
       </style>
       <noscript><style is:inline>.credit-find[hidden] { display: none !important; }</style></noscript>
     </Fragment>

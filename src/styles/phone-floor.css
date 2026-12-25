@@ -77,7 +77,7 @@
   }
   .rc-prov a { display: inline-flex !important; align-items: center; min-height: 44px !important; }
   /* a link inside a sentence wraps with its words: padding on an inline box makes the tap area taller and moves no line */
-  .plain-list span a, .prose p a, .prose li > a { padding-block: .7rem; }
+  .plain-list span a, .prose p a, .prose li > a, .byline a, .entry-body p a { padding-block: .7rem; }
   .search-results a.main { display: flex !important; }
   .search-results .also { gap: 0 1.2rem !important; }
   .ruler .mark a { position: relative; }

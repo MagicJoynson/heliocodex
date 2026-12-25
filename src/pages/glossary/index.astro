@@ -28,6 +28,33 @@ const drawings = import.meta.glob<string>(['../../../public/img/learn/charts/pla
 const drawing = (name: string, alt: string) => inline(`<img alt="${alt}">`, `/img/learn/charts/${name}.svg`, name, drawings[`../../../public/img/learn/charts/${name}.svg`]);
 ---
 <Reading title="Glossary" path="/glossary" description={`${terms.length} words used in astronomy, each explained in one plain sentence, with a little more for anyone who wants it.`}>
+  {/* above the words it styles: the page is long enough to be painted before its end has arrived */}
+  <style is:inline>
+    .topics { border: 0; border-top: 1px solid var(--rule); margin: 0 0 2rem; padding: 1.2rem 0 0; min-width: 0; }
+    .topics legend { float: left; width: 100%; padding: 0; margin: 0 0 .6rem; font: 400 1.0625rem/1.4 var(--r-serif); color: var(--ink-faint); }
+    .topics input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .topics .tp-tabs { clear: both; display: flex; flex-wrap: wrap; gap: 0 1.6rem; }
+    .topics label { display: flex; align-items: center; min-height: 44px; font: 300 1.4rem/1.2 var(--r-serif); color: var(--ink-soft); border-bottom: 2px solid transparent; cursor: pointer; }
+    .topics .tp { display: none; grid-template-columns: minmax(0, 28rem) minmax(0, 34rem); gap: 1.4rem 3.5rem; align-items: center; padding-top: 1.4rem; }
+    .topics .tp figure { margin: 0; }
+    .topics figcaption { margin-top: .4rem; font: 300 .9375rem/1.4 var(--r-serif); color: var(--ink-faint); }
+    .topics .tp figure svg { width: 100%; height: auto; display: block; }
+    .topics .temps { list-style: none; margin: 0; padding: 0; }
+    .topics .temps li { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr) auto; align-items: center; border-top: 1px solid var(--rule); }
+    .topics .temps i { width: .9rem; height: .9rem; border-radius: 50%; background: var(--c); box-shadow: 0 0 1rem .3rem color-mix(in srgb, var(--c) 40%, transparent); justify-self: center; }
+    .topics .temps span { font: 300 1.0625rem/1.3 var(--r-serif); color: var(--ink-soft); }
+    .topics ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 1.6rem; }
+    .topics li { margin: 0; }
+    .topics li::before { content: none; }
+    .topics a { display: inline-flex; align-items: center; min-height: 44px; font: 300 1.2rem/1.3 var(--r-serif); }
+    .topics p { margin: .8rem 0 0; }
+    .topics p a { font-size: 1.0625rem; color: var(--ink-soft); }
+    #topic-stars:checked ~ .tp-stars, #topic-planets:checked ~ .tp-planets, #topic-galaxies:checked ~ .tp-galaxies, #topic-sky:checked ~ .tp-sky { display: grid; }
+    #topic-stars:checked ~ .tp-tabs [for=topic-stars], #topic-planets:checked ~ .tp-tabs [for=topic-planets], #topic-galaxies:checked ~ .tp-tabs [for=topic-galaxies], #topic-sky:checked ~ .tp-tabs [for=topic-sky] { color: var(--ink); border-bottom-color: var(--accent); }
+    #topic-stars:focus-visible ~ .tp-tabs [for=topic-stars], #topic-planets:focus-visible ~ .tp-tabs [for=topic-planets], #topic-galaxies:focus-visible ~ .tp-tabs [for=topic-galaxies], #topic-sky:focus-visible ~ .tp-tabs [for=topic-sky] { outline: 2px solid var(--accent); outline-offset: 3px; }
+    @media (max-width: 760px) { .topics .tp { grid-template-columns: minmax(0, 1fr); } .topics ul { gap: 0 1.2rem; } .topics a { font-size: 1.0625rem; } }
+    @media print { .topics { display: none; } }
+  </style>
   <header class="reading-head g-head">
     <h1>Glossary</h1>
     <p class="g-lead">One plain sentence for each word. Select a word for its meaning, the words that go with it and the lesson that explains it.</p>
@@ -98,32 +125,6 @@ const drawing = (name: string, alt: string) => inline(`<img alt="${alt}">`, `/im
 </script>
 
 
-<style is:inline>
-  .topics { border: 0; border-top: 1px solid var(--rule); margin: 0 0 2rem; padding: 1.2rem 0 0; min-width: 0; }
-  .topics legend { float: left; width: 100%; padding: 0; margin: 0 0 .6rem; font: 400 1.0625rem/1.4 var(--r-serif); color: var(--ink-faint); }
-  .topics input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-  .topics .tp-tabs { clear: both; display: flex; flex-wrap: wrap; gap: 0 1.6rem; }
-  .topics label { display: flex; align-items: center; min-height: 44px; font: 300 1.4rem/1.2 var(--r-serif); color: var(--ink-soft); border-bottom: 2px solid transparent; cursor: pointer; }
-  .topics .tp { display: none; grid-template-columns: minmax(0, 28rem) minmax(0, 34rem); gap: 1.4rem 3.5rem; align-items: center; padding-top: 1.4rem; }
-  .topics .tp figure { margin: 0; }
-  .topics figcaption { margin-top: .4rem; font: 300 .9375rem/1.4 var(--r-serif); color: var(--ink-faint); }
-  .topics .tp figure svg { width: 100%; height: auto; display: block; }
-  .topics .temps { list-style: none; margin: 0; padding: 0; }
-  .topics .temps li { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr) auto; align-items: center; border-top: 1px solid var(--rule); }
-  .topics .temps i { width: .9rem; height: .9rem; border-radius: 50%; background: var(--c); box-shadow: 0 0 1rem .3rem color-mix(in srgb, var(--c) 40%, transparent); justify-self: center; }
-  .topics .temps span { font: 300 1.0625rem/1.3 var(--r-serif); color: var(--ink-soft); }
-  .topics ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 1.6rem; }
-  .topics li { margin: 0; }
-  .topics li::before { content: none; }
-  .topics a { display: inline-flex; align-items: center; min-height: 44px; font: 300 1.2rem/1.3 var(--r-serif); }
-  .topics p { margin: .8rem 0 0; }
-  .topics p a { font-size: 1.0625rem; color: var(--ink-soft); }
-  #topic-stars:checked ~ .tp-stars, #topic-planets:checked ~ .tp-planets, #topic-galaxies:checked ~ .tp-galaxies, #topic-sky:checked ~ .tp-sky { display: grid; }
-  #topic-stars:checked ~ .tp-tabs [for=topic-stars], #topic-planets:checked ~ .tp-tabs [for=topic-planets], #topic-galaxies:checked ~ .tp-tabs [for=topic-galaxies], #topic-sky:checked ~ .tp-tabs [for=topic-sky] { color: var(--ink); border-bottom-color: var(--accent); }
-  #topic-stars:focus-visible ~ .tp-tabs [for=topic-stars], #topic-planets:focus-visible ~ .tp-tabs [for=topic-planets], #topic-galaxies:focus-visible ~ .tp-tabs [for=topic-galaxies], #topic-sky:focus-visible ~ .tp-tabs [for=topic-sky] { outline: 2px solid var(--accent); outline-offset: 3px; }
-  @media (max-width: 760px) { .topics .tp { grid-template-columns: minmax(0, 1fr); } .topics ul { gap: 0 1.2rem; } .topics a { font-size: 1.0625rem; } }
-  @media print { .topics { display: none; } }
-</style>
 <style>
   .g-head { margin-bottom: .6rem; }
   .g-lead { font: 300 1.1rem/1.55 var(--r-serif); color: var(--ink-soft); margin: .8rem 0 0; max-width: 40rem; }
