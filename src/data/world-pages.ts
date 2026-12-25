@@ -1507,11 +1507,6 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
   },
   arrokoth: {
     lead: 'A small icy world in the Kuiper belt, shaped like two joined balls, the most distant place a spacecraft has looked at closely.',
-    near: {
-      src: '/img/learn/arrokoth-new-horizons-2019.jpg', width: 1100, height: 816,
-      alt: 'A body made of two rounded lobes joined by a narrow bright neck, one smaller and one larger.',
-      caption: '<b data-k="composite">A composite.</b> Arrokoth from 6,628 km, nine pictures from NASA’s New Horizons added together, taken on 1 January 2019. Details of about 33 m can be seen. Credit: NASA/Johns Hopkins Applied Physics Laboratory/Southwest Research Institute/National Optical Astronomy Observatory.',
-    },
     chapters: [
       { title: 'What it looks like', paras: [
         'It is about 36 km long and is made of two lobes joined at a narrow neck, like a snowman or a peanut. The larger lobe is about one and a half times as long as the smaller. It is red, with brighter patches near the neck.',
