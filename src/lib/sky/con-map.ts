@@ -131,7 +131,7 @@ export function drawMap(name: string, kind: keyof typeof KINDS) {
   const names: { name: string; href: string; left: number; top: number; own: boolean; from: number; pull: string }[] = [];
   let leaders = '';
   for (const d of wanted) {
-    const tw = d.s.name.length * k.font * (kind === 'wide' ? 0.64 : 0.52) * u, th = k.font * (kind === 'wide' ? 1.3 : 1.1) * u; // a small laptop draws the wide map at about three quarters of its reference, with the same size of words
+    const tw = d.s.name.length * k.font * (kind === 'wide' ? 0.64 : 0.62) * u, th = k.font * 1.3 * u; // a small phone and a small laptop draw these maps below their reference width, with the same size of words
     const around = (gap: number) => { const g = gap * 0.6; return [
       [d.x + gap, d.y - th / 2], [d.x - gap - tw, d.y - th / 2], [d.x - tw / 2, d.y + gap], [d.x - tw / 2, d.y - gap - th],
       [d.x + g, d.y - g - th], [d.x + g, d.y + g], [d.x - g - tw, d.y - g - th], [d.x - g - tw, d.y + g],
