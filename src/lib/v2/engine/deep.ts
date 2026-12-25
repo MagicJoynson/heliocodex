@@ -748,14 +748,14 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
   {
     const R = rng(11);
     const AUpc = 1 / 206_264.806;
-    const dots = (n: number, place: () => V3, gain: N1, colour: [number, number, number], bright: number) => {
+    const dots = (n: number, place: () => V3, gain: N1, colour: [number, number, number], bright: number, size = 2.2) => {
       const pos = new Float32Array(n * 4);
       for (let i = 0; i < n; i++) { const q = place(); pos[i * 4] = q[0]; pos[i * 4 + 1] = q[1]; pos[i * 4 + 2] = q[2]; pos[i * 4 + 3] = 0.5 + R.next(); }
       const mat = new THREE.PointsNodeMaterial({ transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: false });
       const P = attr4(pos);
       const rel = P.xyz.sub(camPc);
       mat.positionNode = rel.div(max(length(rel), float(1e-9))).mul(FAR);
-      mat.sizeNode = float(2.2).mul(pxr);
+      mat.sizeNode = float(size).mul(pxr);
       mat.colorNode = vec4(vec3(...colour).mul(P.w.mul(bright)).mul(gain).mul(fall), 1);
       points(n, mat, -11, gain as unknown as { value: number });
     };
@@ -766,7 +766,8 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
       return [r * Math.cos(th) * AUpc, z * AUpc, r * Math.sin(th) * AUpc];
     };
     // the classical belt, 30 to 50 au, with most bodies near 42 to 47 au and a modest spread of tilts
-    dots(Math.round(o.particles * 0.03), () => ring(R.next() < 0.6 ? 42 + R.next() * 5 : 30 + R.next() * 20, 0.17), kuiperGain, [0.75, 0.8, 0.9], 0.35);
+    // (ice, drawn a cold blue and brighter than the stars behind, or the belt is lost among them)
+    dots(Math.round(o.particles * 0.06), () => ring(R.next() < 0.75 ? 41 + R.next() * 7 : 32 + R.next() * 18, 0.1), kuiperGain, [0.55, 0.75, 1.0], 0.7, 2.6);
     // the Oort cloud: an inner, flattened Hills cloud from 2,000 to 20,000 au, and a round outer cloud to 100,000 au
     const sphere = (r: number, flat: number): V3 => {
       const ct = 2 * R.next() - 1, ph = R.next() * 2 * Math.PI, st = Math.sqrt(1 - ct * ct);
@@ -1120,6 +1121,16 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     // the Sun, once it is a star
     tag('The Sun', rel([0, 0, 0]), sunGain.value * (1 - smooth(2e4, 1e5, dS)), view, 'sun', 'sun', false, dS > 150 && view.planets ? [44, 34] : undefined); // clear of the glow of the glints round it
     bodyNames(view);
+    // the Kuiper belt by name, on the part of its ring that stands lowest on the screen, clear of the planets' names
+    if (kuiperGain.value > 0.5) {
+      const spots = Array.from({ length: 16 }, (_, i): V3 => rel([(45 * Math.cos((i * Math.PI) / 8)) / 206_264.806, 0, (45 * Math.sin((i * Math.PI) / 8)) / 206_264.806]))
+        .map((d) => ({ d, at: project(d, view) }))
+        .filter((s) => s.at && s.at[0] > view.widthPx * 0.15 && s.at[0] < view.widthPx * 0.85 && s.at[1] > view.heightPx * 0.2 && s.at[1] < view.heightPx * 0.85)
+        .sort((a, b) => b.at![1] - a.at![1]);
+      // (only from outside it, where its ring can be seen as one)
+      const out45 = smooth(40 / 206_264.806, 55 / 206_264.806, dS);
+      for (const s of spots) if (tag('The Kuiper belt', s.d, kuiperGain.value * out45, view, 'constellation')) break;
+    }
     // the Sun's neighbours by name, faint or not, while you are among them
     const neighbours = smooth(0.3, 1.5, dS) * (1 - smooth(60, 150, dS));
     const reach = Math.max(4, dS * 0.9);
