@@ -28,7 +28,7 @@ export interface OpenPhoto {
   /** the middle of the subject, as shares of the width and height: where "Zoom in" goes */
   middle: [number, number];
   alt: string;
-  kind: 'photograph' | 'composite';
+  kind: 'photograph' | 'composite' | 'measured';
   kindSays: string;
   caption: string;
   credit: string;
@@ -62,6 +62,38 @@ export const OPEN_PHOTOS: Record<string, OpenPhoto> = {
     kind: 'photograph', kindSays: 'A photograph.',
     caption: 'Europa, pieced together from pictures taken by NASA’s Galileo spacecraft in 1995 and 1998, in colours close to what the eye would see. The brown lines are cracks in the ice. The poles are at the left and right.',
     credit: 'NASA/JPL-Caltech/SETI Institute', source: 'https://science.nasa.gov/photojournal/europas-stunning-surface-2/', licenceRead: '2026-12-25',
+  },
+  'large-magellanic-cloud': {
+    width: 2100, height: 1426, tallWidth: 1170, tallHeight: 926, widest: 2.6, under: .3, at: '50% 30%', middle: [.48, .43],
+    alt: 'A ragged blue-white galaxy with a pale bar of stars across its middle and pink clouds scattered round it, the largest at the upper left.',
+    kind: 'photograph', kindSays: 'A photograph.',
+    caption: 'The galaxy as a survey called SMASH saw it, from the Blanco telescope in Chile. The pink patches are clouds where stars are being born. The biggest, at the upper left, is the Tarantula Nebula.',
+    credit: 'CTIO/NOIRLab/NSF/AURA/SMASH/D. Nidever (Montana State University). Acknowledgment: Image processing: Travis Rector (University of Alaska Anchorage), Mahdi Zamani & Davide de Martin, CC BY 4.0', source: 'https://noirlab.edu/public/images/noirlab2030a/', licenceRead: '2026-12-25',
+    changed: 'cropped at the bottom, cut down in size and its finest grain softened', oldPhotoIn: 'What it is',
+  },
+  'small-magellanic-cloud': {
+    width: 2100, height: 1575, tallWidth: 1170, tallHeight: 929, widest: 2.4, under: .3, at: '50% 42%', middle: [.5, .46],
+    alt: 'A loose blue-white cloud of countless stars with a few pink patches at its left, and a bright golden ball of stars above it at the right.',
+    kind: 'photograph', kindSays: 'A photograph.',
+    caption: 'The galaxy as a survey called SMASH saw it, from the Blanco telescope in Chile. On the whole picture, the golden ball at the upper right is the star cluster 47 Tucanae, which is much closer to us.',
+    credit: 'CTIO/NOIRLab/NSF/AURA/SMASH/D. Nidever (Montana State University). Acknowledgment: Image processing: Travis Rector (University of Alaska Anchorage), Mahdi Zamani & Davide de Martin, CC BY 4.0', source: 'https://noirlab.edu/public/images/noirlab2030b/', licenceRead: '2026-12-25',
+    changed: 'cropped a little, cut down in size and its finest grain softened', oldPhotoIn: 'What it is',
+  },
+  'messier-87': {
+    width: 2560, height: 1740, tallWidth: 1170, tallHeight: 991, widest: 1.5, under: .26, at: '50% 40%', middle: [.5, .47], shift: .13, shade: .8, reach: '38rem',
+    alt: 'A blurred orange ring, brightest along its lower edge, round a dark middle.',
+    kind: 'measured', kindSays: 'A picture made from radio signals, not a photograph.',
+    caption: 'The black hole at the centre of the galaxy, by the Event Horizon Telescope: the first picture of one ever made. Radio waves have no colour, so the orange was chosen; brighter means a stronger signal. It is as sharp as the picture gets.',
+    credit: 'EHT Collaboration, CC BY 4.0', source: 'https://www.eso.org/public/images/eso1907a/', licenceRead: '2026-12-25',
+    changed: 'cropped, cut down in size, with its edges faded into black', oldPhotoIn: 'The galaxy itself',
+  },
+  'sagittarius-a-star': {
+    width: 2560, height: 1969, tallWidth: 1170, tallHeight: 1100, widest: 1.3, under: .26, at: '50% 46%', middle: [.5, .5], shift: .13, shade: .8, reach: '38rem',
+    alt: 'A blurred orange ring with three brighter patches, round a dark red middle.',
+    kind: 'measured', kindSays: 'A picture made from radio signals, not a photograph.',
+    caption: 'The first picture of Sagittarius A*, by the Event Horizon Telescope: an average of the many pictures the team drew from its observations in 2017. Radio waves have no colour, so the orange was chosen; brighter means a stronger signal. It is as sharp as the picture gets.',
+    credit: 'EHT Collaboration, CC BY 4.0', source: 'https://www.eso.org/public/images/eso2208-eht-mwa/', licenceRead: '2026-12-25',
+    changed: 'cut down in size, with its edges faded into black',
   },
   'sombrero-galaxy': {
     width: 2560, height: 1435, tallWidth: 1170, tallHeight: 820, widest: 3, under: .5, at: '50% 44%', middle: [.49, .49],
