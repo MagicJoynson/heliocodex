@@ -1815,7 +1815,7 @@ import { groups } from '../lib/nav';
       .ride-map[hidden] { display: none; }
       /* a view is a photograph: the small map and the scale step out of it */
       body.viewing .minimap, body.viewing .scale { visibility: hidden; }
-      .view-line { position: fixed; left: 20px; right: 20px; bottom: 96px; margin: 0; text-align: center; font-size: .875rem; line-height: 1.4; color: var(--ink); text-shadow: 0 0 6px #000, 0 0 2px #000; pointer-events: none; opacity: 0; transition: opacity .6s; }
+      .view-line { position: fixed; left: 20px; right: 20px; bottom: 96px; width: fit-content; max-width: calc(100% - 40px); margin: 0 auto; padding: 8px 12px; border-radius: 10px; background: rgb(7 8 13 / .72); text-align: center; font-size: .875rem; line-height: 1.4; color: var(--ink); text-shadow: 0 0 6px #000, 0 0 2px #000; pointer-events: none; opacity: 0; transition: opacity .6s; }
       .view-line.show { opacity: 1; }
       @media (prefers-reduced-motion: reduce) { .view-line { transition: none; } }
       .ride.flight .ride-ctl .ride-rates, .ride.flight #ride-leave .ride-wide { display: none; }
