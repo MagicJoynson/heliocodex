@@ -236,13 +236,14 @@ export function createJourney(canvas: HTMLCanvasElement, haze: HTMLElement, worl
       renderer.shadowMap.enabled = false;
       // on a wide screen the planet starts clear of the words, and eases back to the middle as the fall begins
       {
-        const W = innerWidth, H = innerHeight, k = W >= 761 && W > H * 1.1 ? 1 - ease(clamp01(p / 0.12)) : 0;
+        const W = innerWidth, H = innerHeight, upright = W / H <= 10 / 11; // the same line as in World.astro
+        const k = W >= 761 && !upright ? 1 - ease(clamp01(p / 0.12)) : 0;
         let sh = 0, zm = 1, sy = 0;
         if (k > 0) { const b = placeBeside(W, H, now); sh = b.x * k; zm = 1 - (1 - b.zoom) * k; }
-        planet.setOpening?.(k);
         // on a phone or an upright tablet the planet starts as a whole disc in the space above the words, not behind them, and eases to full size as the fall begins
-        if (H > W * 1.1) {
-          const kp = 1 - ease(clamp01(p / 0.12));
+        const kp = upright ? 1 - ease(clamp01(p / 0.12)) : 0;
+        planet.setOpening?.(W >= 761 ? Math.max(k, kp) : 0); // a phone keeps the shade over the scene instead
+        if (upright) {
           if (kp > 0) {
             const first = document.querySelector<HTMLElement>('.beat[data-p="0"] .copy');
             const top = 66, bottom = (first ? first.getBoundingClientRect().top + scrollY : H * 0.4) - 12;

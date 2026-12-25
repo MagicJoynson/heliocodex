@@ -56,7 +56,8 @@ export function createRingTexture(width = 4096): THREE.DataTexture {
   // mipmaps, or the fine ringlets shimmer into moiré from far away
   tex.minFilter = THREE.LinearMipmapLinearFilter;
   tex.generateMipmaps = true;
-  tex.anisotropy = 8;
+  // no anisotropic filtering: the texture is one pixel high, so it takes too fine a mipmap and draws a mesh over the rings
+  tex.anisotropy = 1;
   tex.needsUpdate = true;
   return tex;
 }
