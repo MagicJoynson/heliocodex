@@ -29,9 +29,10 @@ const LANES = [
   ['check:charts'],
   ['check:links'],
   ['check', 'check:type', 'check:steps', 'check:questions', 'check:lesson-ld', 'check:dates', 'check:events', 'check:object-bar', 'check:budget',
-    'test:content', 'test:sky', 'test:search', 'test:atlas', 'test:keep', 'test:credit', 'test:calc', 'check:shapes', 'check:atlas-labels'],
+    'test:content', 'test:sky', 'test:search', 'test:atlas', 'test:keep', 'test:credit', 'test:calc', 'check:shapes', 'check:atlas-labels',
+    'check:corrections', 'check:star-counts', 'check:routes', 'check:tryit'],
 ];
-// these two take the address as an argument, the others read BASE
+// these two are given the address as an argument; the others read BASE where they need a server
 const WANTS_ADDRESS = new Set(['check:shapes', 'check:atlas-labels']);
 const LIMIT = 40 * 60 * 1000;
 const logs = mkdtempSync(join(tmpdir(), 'suite-'));
