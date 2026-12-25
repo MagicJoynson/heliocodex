@@ -78,7 +78,7 @@ The maps of Mimas, Tethys, Enceladus and Rhea are grey global mosaics of picture
 - [Enceladus](https://astrogeology.usgs.gov/search/map/enceladus_cassini_global_mosaic_110m): the Cassini imaging team, Jet Propulsion Laboratory, Space Science Institute. Published by USGS Astrogeology, which labels it public domain and asks that the authors be cited.
 - Mimas: the Cassini imaging team's map in NASA's archive set [Cassini Orbiter Saturn ISSNA/ISSWA MIDR V1.0](https://data.nasa.gov/dataset/cassini-orbiter-saturn-issna-isswa-5-midr-version-1-0), which NASA's data catalogue labels US public domain.
 
-We filled the areas with no picture smoothly from the ground around them, matched their brightness, blended the join where the two edges of the Tethys and Rhea maps meet, and shrank each to 2,048 pixels across (Enceladus and Rhea to about 1,000). They are loaded only when someone flies to that moon.
+We filled the areas with no picture smoothly from the ground around them, matched their brightness, blended the join where the two edges of the Tethys and Rhea maps meet, and shrank each to 2,048 pixels across. They are loaded only when someone flies to that moon.
 
 The map of Iapetus is NASA's Cassini colour map [PIA18436](https://science.nasa.gov/photojournal/color-maps-of-iapetus-2014/), credited NASA/JPL-Caltech/Space Science Institute/Lunar and Planetary Institute, and used under [NASA's media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/).
 
