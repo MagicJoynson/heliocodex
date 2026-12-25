@@ -4864,6 +4864,7 @@ export const DEEP_SKY: DeepSky[] = [
     lead: 'Also called the Seven Sisters: hot, bright stars lit up in a blue haze of dust.',
     constellation: 'Taurus',
     m: 45,
+    ly: 445,
     also: 'M45 Messier 45 Pleiades Seven Sisters Subaru open cluster Taurus',
     cells: [
       { key: 'distance', value: 'About 445', unit: 'light years', note: 'NASA’s figure, which it says is not universally agreed. Radio measurements give 136.2 ± 1.2 parsecs, about 444 light years (Melis and others 2014).' },
