@@ -46,6 +46,8 @@ Most of the photographs on the planet pages are from NASA missions and photograp
 
 **Pictures from NOIRLab.** Pictures released by [NOIRLab](https://noirlab.edu/public/copyright/), the American national observatory for astronomy at night, such as the photograph of the Andromeda Galaxy taken at Kitt Peak and many of the star clusters, are shared under CC BY 4.0. Each carries the credit its release page gives, and "CC BY 4.0" beside it. We made them smaller and cut some of them to fit the page.
 
+**Pictures from the Rubin Observatory and Gaia, on the telescope pages.** The picture of the Trifid and Lagoon nebulae is from the [Vera C. Rubin Observatory](https://rubinobservatory.org/gallery/media-policy), which shares its pictures under CC BY 4.0. We made it smaller, and on the front page of the telescopes we added a small Moon to show the scale. The map of the whole sky is by ESA/Gaia/DPAC (acknowledgement: A. Moitinho), shared under the [Creative Commons Attribution-ShareAlike 3.0 IGO licence](https://creativecommons.org/licenses/by-sa/3.0/igo/). We made it smaller, and our smaller copy is shared under the same licence.
+
 **The picture of HR 8799.** The picture of the planets of HR 8799, on the page about HR 8799 b, is from the [International Gemini Observatory](https://noirlab.edu/public/images/gemini0808a/) and is shared under CC BY 4.0. We cut off a line at the bottom and made it smaller.
 
 **Uranus and Neptune in their true colours.** On the Solar System page these two pictures are cut from figure 8 of Irwin and others, [Monthly Notices of the Royal Astronomical Society 527 (2024)](https://doi.org/10.1093/mnras/stad3761), which is shared under the [Creative Commons Attribution 4.0 International licence](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0). We cut out each globe and blackened the sky round it.
@@ -220,6 +222,7 @@ We look at every message promptly, normally within 5 working days. Where somethi
 
 We update this page when we add a new source, picture or tool, and change the date at the top.
 
+- **25 December 2026, later.** Added the pictures from the Rubin Observatory and Gaia on the telescope pages.
 - **25 December 2026, night.** The Milky Way behind the stars in the 3D view is now made from the ESO/S. Brunier panorama, not from Solar System Scope’s star map. The pages for the planets and the Sun no longer draw a glow behind the stars.
 - **25 December 2026, evening.** New map of the Moon in the 3D view and in the lessons’ drawings, made from the Clementine mosaic in NASA’s archive, in place of the Solar System Scope one.
 - **25 December 2026, later.** Replaced the scans of two pages of Galileo's book of 1610, because one library asks for permission and the other's terms were not clear, with the Smithsonian Libraries and Archives' own scans, which it gives under CC0.

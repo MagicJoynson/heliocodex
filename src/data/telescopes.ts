@@ -161,6 +161,11 @@ export const SCOPES: Scope[] = [
       { key: 'seen', label: 'Status', value: 'Switched off', note: 'On 27 March 2025 ESA’s control team switched off its systems and sent it into a retirement orbit round the Sun.' },
       { key: 'type', label: 'Measured', value: 'Position and motion', note: 'Where each star is, how far away, and how it moves.' },
     ],
+    picture: {
+      src: '/img/telescopes/gaia-sky.webp', width: 2400, height: 1200,
+      alt: 'An oval map of the whole sky, with the Milky Way a bright band across the middle and dark dust in it.',
+      caption: '<b data-k="composite">A map made from measurements, not one photograph.</b> The whole sky, from the brightness and colour of more than 1.8 billion stars in Gaia’s Early Data Release 3, cut down in size and shared under the same licence. <a href="https://www.esa.int/ESA_Multimedia/Images/2020/12/The_colour_of_the_sky_from_Gaia_s_Early_Data_Release_3">ESA/Gaia/DPAC</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/igo/">CC BY-SA 3.0 IGO</a>. Acknowledgement: A. Moitinho.',
+    },
     chapters: [
       { title: 'What it was built to do', paras: [
         'Gaia was built to make a map of the Galaxy in three dimensions: the position, distance and motion of each star it could see. It was launched on 19 December 2013 and began its science operations on 25 July 2014.',
@@ -201,6 +206,11 @@ export const SCOPES: Scope[] = [
       { key: 'seen', label: 'Status', value: 'Survey under way', note: 'The observatory announced on 30 June 2026 that its 10-year Legacy Survey of Space and Time had officially started. Its page about the survey, read on 22 December 2026, says it began in June 2026 and is taking images every night.' },
       { key: 'type', label: 'Kind', value: 'Ground telescope', note: 'On the mountain Cerro Pachón in Chile, run by NSF NOIRLab and SLAC for the US National Science Foundation and Department of Energy.' },
     ],
+    picture: {
+      src: '/img/telescopes/rubin-trifid-lagoon.webp', width: 2200, height: 1349,
+      alt: 'A dense field of stars in orange, brown and blue, with two pink clouds of gas at the bottom and a smaller pink cloud ringed with blue above them.',
+      caption: '<b data-k="composite">Many photographs joined.</b> The Trifid and Lagoon nebulae, one of the first pictures Rubin released, from 678 exposures taken from 1 to 4 May 2025, cut down in size. <a href="https://rubinobservatory.org/gallery/image-releases/rubin-first-look/trifid-lagoon">NSF–DOE Vera C. Rubin Observatory/NOIRLab/SLAC/AURA</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.',
+    },
     chapters: [
       { title: 'What it was built to do', paras: [
         'Most telescopes look at one small patch of sky at a time. Rubin is built to look at a huge patch, again and again. Its survey, the Legacy Survey of Space and Time, will observe the entire southern sky every few nights, so that each area is seen about 800 times over ten years.',
@@ -211,7 +221,7 @@ export const SCOPES: Scope[] = [
       ] },
       { title: 'What it has found', paras: [
         'In a news item of 30 June 2026 the observatory said that in about six weeks of early surveys it had discovered over 11,000 never-before-seen asteroids, including 33 near-Earth objects and 380 trans-Neptunian objects.',
-        'The observatory says its pictures are licensed under the Creative Commons Attribution 4.0 licence, with a credit line. We do not show one on this site yet.',
+        'The observatory says its pictures are licensed under the Creative Commons Attribution 4.0 licence, with a credit line.',
       ] },
     ],
     more: [['Vera Rubin, in the Discovery timeline', '/discovery'], ['Telescopes in space (lesson)', '/learn/telescopes-in-space']],
