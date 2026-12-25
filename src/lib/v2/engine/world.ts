@@ -1,4 +1,4 @@
-import { VIEWS, standAt, phaseOf, type View } from './views';
+import { VIEWS, standAt, phaseOf, type View as Composed } from './views';
 import { SHAPE_MODELS, loadShape, loadShapeMap, loadRelief, shapeRadius } from './shape-models';
 import * as THREE from 'three/webgpu';
 import { uniform, positionLocal, positionWorld, normalWorld, normalView, positionViewDirection, pow, cameraPosition, texture, uv, min, mix, vec2, vec3, vec4, float, dot, length, smoothstep, select, modelWorldMatrix, normalize } from 'three/tsl';
@@ -86,7 +86,7 @@ export function pickQuality(): Quality {
 /** metres above Mars below which the generated ground is drawn; above it the smooth globe stands in */
 const GENERATED_FROM = 1.5e6;
 
-export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r: Readout) => void; onArrive?: () => void; onLost?: () => void; onJump?: (/** hold the dark until this is true */ ready?: () => boolean) => void; /** with this set, a tap on a world selects it (the page shows a card with Fly here) instead of flying at once; null is a tap on empty sky */ onSelect?: (a: { id: string; name: string; metres: number } | null) => void; onFocus?: (id: string, name: string) => void; /** a trip has ended, by arriving, a jump or Stop */ onTripEnd?: () => void; /** the view was let go of */ onViewLeft?: () => void; forceWebGL?: boolean; quality?: Quality }) {
+export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r: Readout) => void; onArrive?: () => void; onLost?: () => void; onJump?: () => void; /** with this set, a tap on a world selects it (the page shows a card with Fly here) instead of flying at once; null is a tap on empty sky */ onSelect?: (a: { id: string; name: string; metres: number } | null) => void; onFocus?: (id: string, name: string) => void; /** a trip has ended, by arriving, a jump or Stop */ onTripEnd?: () => void; /** the view was let go of */ onViewLeft?: () => void; forceWebGL?: boolean; quality?: Quality }) {
   const quality = o.quality ?? pickQuality();
   // Reversed-z only gains precision with a float depth buffer, which three.js gives us on WebGPU.
   // On WebGL 2 the canvas depth is 24-bit integer, so there a logarithmic buffer is the better choice.
@@ -943,7 +943,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   let lastMode = flight.mode;
   let cruising = false;
   // a view worth seeing, while we stand in one (see views.ts)
-  let view: View | null = null;
+  let view: Composed | null = null;
   const where = {
     pos: (id: string): V3 => (id === 'sun' ? sunPos : system.pos(id) ?? planetPos[id] ?? sunPos),
     radius: (id: string) => radOf(id),
@@ -954,22 +954,59 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   };
   const lensFov = (deg: number) => Math.min(100, camera.aspect >= 1 ? deg : THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(deg / 2)) / camera.aspect)));
   const setLens = (fov: number) => { if (Math.abs(camera.fov - fov) < 1e-3) return; camera.fov = fov; flight.setFov(fov); camera.updateProjectionMatrix(); for (const l of layers) sizeLayer(l); };
+  /** a view asked for and still fetching its maps */
+  let pendingView: { v: Composed; asked: number; until: number } | null = null;
+  const viewReady = (v: Composed) => (v.at !== 'earth' || (earth?.ready() ?? true)) && [v.from, v.at].every((id) => [...layers].every((l) => l.ready?.(id) ?? true) && (lits.get(id)?.dim.value ?? 1) > 0.99);
+  /** finer balls for the moon under us, so its edge is a curve, and nothing drawn as a glint */
+  const compose = (from: string | null) => {
+    for (const l of layers) l.composed?.(from);
+    for (const [id, g] of globes) { const m = g.children[0] as THREE.Mesh; if (m.geometry === fineGeo && m.userData.was) m.geometry = m.userData.was; if (id === from && m.geometry === globeGeo) { m.userData.was = globeGeo; m.geometry = fineGeo; } }
+  };
+  /** whether the Sun lights the face we stand over */
+  const sunBehind = (v: Composed) => { const from = where.pos(v.from), up = standAt(v, where).up, s = sub(where.sun(), from), eye = sub(standAt(v, where).eye, from); return s[0] * eye[0] + s[1] * eye[1] + s[2] * eye[2] > 0 && s[0] * up[0] + s[1] * up[1] + s[2] * up[2] > 0; };
+  const showPending = () => {
+    const p = pendingView;
+    if (!p) return;
+    if (p.asked !== asked) { pendingView = null; return; } // something else was asked for meanwhile
+    if (performance.now() < p.until && !viewReady(p.v)) return;
+    pendingView = null;
+    const v = p.v;
+    if (view?.lift) { setDim(view.at, 1); earth?.lift(1); }
+      if (v.time) system.setTime(v.time);
+      else if (v.orbitHours) {
+        // the moment in one turn of the moon, from now, when the subject is lit from well to one side
+        const from = Date.now(), at = (k: number) => new Date(from + (k / 72) * v.orbitHours! * 3.6e6).toISOString();
+        let best = 0, off = Infinity;
+        for (let k = 0; k < 72; k++) { system.setTime(at(k)); const d = Math.abs(phaseOf(v, where) - 50) + (v.trailing && sunBehind(v) ? 0 : v.trailing ? 200 : 0); if (d < off) { off = d; best = k; } }
+        system.setTime(at(best));
+      } else system.setTime(null);
+      view = v;
+      focusId = PLANETS.includes(v.from) ? '' : v.from; focusKey = v.from; focusName = v.name; focusHold = 0;
+      entered = true;
+      holdView();
+      forceCtx = true;
+      compose(v.from);
+      earth?.lamps(v.noLamps ? 0 : 1);
+      o.onJump?.();
+      o.onFocus?.(focusKey, focusName);
+  };
   const holdView = () => { const s = standAt(view!, where); flight.standAt(s.eye, s.look, s.up); if (view!.lift && !mapFades.some((f) => f.id === view!.at)) { setDim(view!.at, view!.lift); if (view!.at === 'earth') earth?.lift(view!.lift); } // an upright pair needs height, not width
     setLens(view!.stand.kind === 'pair' && camera.aspect < 1 ? view!.lens * 1.3 : lensFov(view!.lens)); };
   /** the picture is let go of: the ordinary lens again */
   const leaveView = () => {
     if (!view) return;
     if (view.lift) { setDim(view.at, 1); earth?.lift(1); }
+    compose(null); earth?.lamps(1);
     view = null;
     setLens(THREE.MathUtils.clamp(55 / Math.min(1, camera.aspect * 1.3), 55, 78));
     forceCtx = true;
     o.onViewLeft?.();
   };
   // a drag, a pinch, the wheel or a flying key takes over from where the picture was taken
-  const takeOver = () => { if (!view) return; leaveView(); flight.setFree(); };
+  const takeOver = () => { if (pendingView) { pendingView = null; o.onViewLeft?.(); } if (!view) return; leaveView(); flight.setFree(); };
   o.canvas.addEventListener('pointerdown', takeOver, true);
   o.canvas.addEventListener('wheel', takeOver, { capture: true, passive: true });
-  addEventListener('keydown', (e) => { if (view && /^(Key[WASDQE]|Arrow)/.test(e.code) && !(e.target as HTMLElement)?.closest?.('input, button, a, [role="tab"]')) takeOver(); }, true);
+  addEventListener('keydown', (e) => { if ((view || pendingView) && /^(Key[WASDQE]|Arrow)/.test(e.code) && !(e.target as HTMLElement)?.closest?.('input, button, a, [role="tab"]')) takeOver(); }, true);
 
   // the doorway is held at half rate (30 a second is plenty for a slow turn) and, with reduced motion or
   // data saving on, drawn only for a moment and then left as a still frame until you go in or resize
@@ -1034,6 +1071,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     else if (cruising && f.mode !== 'cruise') { cruising = false; forceCtx = true; o.onFocus?.(focusKey, focusName); if (pendingFly) { pendingFly.resolve(); pendingFly = null; } o.onTripEnd?.(); }
     lastMode = f.mode;
     // still standing in the view (anything else that moves the camera ends it): the worlds move, and the frame with them
+    showPending();
     if (view) { if (flight.mode === 'idle') holdView(); else leaveView(); }
     if (entered && !arrived && f.mode !== 'cruise' && (f.mode !== 'idle' || view)) { arrived = true; o.onArrive?.(); }
     const cam = flight.pos;
@@ -1590,24 +1628,13 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       loadFar();
       riding = false; ++asked; pull = null; looking = false; afterLeg = null; cruising = false;
       if (pendingFly) { pendingFly.reject(abort('replaced by a view')); pendingFly = null; }
-      for (const w of [v.from, v.at]) { const want = lazyMaps.get(w); if (want) { lazyMaps.delete(w); want(); } layers.forEach((l) => l.want?.(w)); }
+      for (const w of [v.from, v.at]) {
+        // a dwarf planet's globe is made the first time it is wanted: make it now, so that its map can be waited for
+        if (!globes.has(w) && ['dwarf', 'asteroid', 'comet'].includes(system.body(w)?.kind ?? '') && radOf(w)) makeSmallGlobe(w);
+        const want = lazyMaps.get(w); if (want) { lazyMaps.delete(w); want(); } layers.forEach((l) => l.want?.(w));
+      }
       if (v.at === 'earth') earth?.load(); // its clouds, however small the lens makes it
-      if (v.time) system.setTime(v.time);
-      else if (v.orbitHours) {
-        // the moment in one turn of the moon, from now, when the subject is lit from well to one side
-        const from = Date.now(), at = (k: number) => new Date(from + (k / 72) * v.orbitHours! * 3.6e6).toISOString();
-        let best = 0, off = Infinity;
-        for (let k = 0; k < 72; k++) { system.setTime(at(k)); const d = Math.abs(phaseOf(v, where) - 50); if (d < off) { off = d; best = k; } }
-        system.setTime(at(best));
-      } else system.setTime(null);
-      view = v;
-      focusId = PLANETS.includes(v.from) ? '' : v.from; focusKey = v.from; focusName = v.name; focusHold = 0;
-      entered = true;
-      holdView();
-      forceCtx = true;
-      // the picture comes up only once both worlds wear their maps
-      o.onJump?.(() => (v.at !== 'earth' || (earth?.ready() ?? true)) && [v.from, v.at].every((id) => [...layers].every((l) => l.ready?.(id) ?? true) && (lits.get(id)?.dim.value ?? 1) > 0.99));
-      o.onFocus?.(focusKey, focusName);
+      pendingView = { v, asked, until: performance.now() + 8000 };
       return true;
     },
     registerLayer(layer: Layer) {

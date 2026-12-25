@@ -53,6 +53,8 @@ export interface Layer {
   want?(id: string): void;
   /** False while what was wanted for it has not arrived. */
   ready?(id: string): boolean;
+  /** A composed view from this body begins, or (null) ends. */
+  composed?(from: string | null): void;
   /** Called when the view changes size: its height in CSS pixels and vertical field of view. */
   resize?(heightPx: number, fovDeg: number): void;
 }
@@ -66,6 +68,8 @@ export interface Engine {
    * carries on. opts.secs of 0 arrives at once.
    */
   flyTo(view: View, opts?: { secs?: number }): Promise<void>;
+  /** Go to one of the composed views worth seeing. False if there is none of that name. */
+  showView(id: string): boolean;
   /** Whether flyTo can go there now, so nothing offers a link that goes nowhere. */
   canFlyTo(id: string): boolean;
   /** Add a layer. Returns a function that removes it. */

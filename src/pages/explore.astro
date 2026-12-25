@@ -630,7 +630,6 @@ import { groups } from '../lib/nav';
       const lightText = (m: number) => { const sec = m / 299_792_458; return sec < 1 ? '' : sec < 90 ? `Light takes ${Math.round(sec)} s` : sec < 5400 ? `Light takes ${Math.round(sec / 60)} min` : sec < 172800 ? `Light takes ${(sec / 3600).toFixed(1)} h` : ''; };
       const startedAt = performance.now();
       try {
-        let veilT = 0;
         world = await createWorld({
           onViewLeft() { const u = new URL(location.href); if (u.searchParams.has('view')) { u.searchParams.delete('view'); history.replaceState(history.state, '', u); } },
           canvas: $('space') as HTMLCanvasElement,
@@ -769,14 +768,10 @@ import { groups } from '../lib/nav';
             try { sessionStorage.setItem('hc-at', id); } catch {}
             const u = new URL(location.href); u.searchParams.set('go', id); u.searchParams.delete('d'); history.replaceState(history.state, '', u);
           },
-          onJump(ready) {
+          onJump() {
             // reduced motion, or a composed view: the camera has jumped; let it come up out of black instead
-            const v = $('veil'), lift = () => { v.classList.remove('hold', 'lift'); void v.offsetWidth; v.classList.add('lift'); };
-            clearInterval(veilT);
-            if (!ready) { lift(); return; }
-            const until = performance.now() + 8000;
-            v.classList.remove('lift'); v.classList.add('hold');
-            veilT = window.setInterval(() => { if (performance.now() > until || ready()) { clearInterval(veilT); lift(); } }, 150);
+            const v = $('veil');
+            v.classList.remove('lift'); void v.offsetWidth; v.classList.add('lift');
           },
           onArrive() {
             body.classList.add('in', 'arrived');
@@ -1618,7 +1613,6 @@ import { groups } from '../lib/nav';
 
       /* a black veil that lifts after a jump, for reduced motion */
       .veil { position: fixed; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 1; }
-      .veil.hold { opacity: 1; }
       .veil.lift { animation: lift .45s ease-out; }
       @keyframes lift { from { opacity: 1; } to { opacity: 0; } }
 

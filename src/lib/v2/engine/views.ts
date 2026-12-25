@@ -13,7 +13,7 @@ export interface View {
   from: string;
   at: string;
   /** degrees the shorter side of the screen takes in: small is a long lens */
-  lens: number; /** the subject is shown this much brighter, as a camera set for it would */ lift?: number;
+  lens: number; /** the subject is shown this much brighter, as a camera set for it would */ lift?: number; /** the date is before today's city lights */ noLamps?: boolean; /** stand over the side of this moon that faces back along its path, which for Iapetus is the bright one */ trailing?: boolean;
   /** a fixed moment, or the hours one orbit takes, so a time near now with the subject well lit can be picked */
   time?: string;
   orbitHours?: number;
@@ -24,10 +24,10 @@ export interface View {
 }
 
 export const VIEWS: View[] = [
-  { id: 'earthrise', name: 'Earthrise', from: 'moon', at: 'earth', lens: 13, lift: 1.8, time: '1968-12-24T16:38:00Z', why: 'The Earth on the day Apollo 8’s crew photographed it rising over the Moon', stand: { kind: 'horizon', height: 1700, above: 4, low: 1.2, aside: 1.6 } },
+  { id: 'earthrise', name: 'Earthrise', from: 'moon', at: 'earth', lens: 13, lift: 1.8, noLamps: true, time: '1968-12-24T16:38:00Z', why: 'The Earth on the day Apollo 8’s crew photographed it rising over the Moon', stand: { kind: 'horizon', height: 1700, above: 4, low: 1.2, aside: 1.6 } },
   { id: 'saturn-rings', name: 'Under Saturn’s rings', from: 'saturn', at: 'saturn', lens: 62, why: 'The rings are 270,000 km across, and mostly only about 10 m thick', stand: { kind: 'rings', radii: 2.5, lift: 7, round: 62 } },
   { id: 'jupiter-from-io', name: 'Jupiter from Io', from: 'io', at: 'jupiter', lens: 42, orbitHours: 42.5, why: 'From Io, Jupiter is nearly forty full Moons wide', stand: { kind: 'horizon', height: 1800, above: 14, low: 3 } },
-  { id: 'saturn-from-iapetus', name: 'Saturn from Iapetus', from: 'iapetus', at: 'saturn', lens: 8, orbitHours: 1904, why: 'Its tilted path gives Iapetus a view of the rings the inner moons never get', stand: { kind: 'horizon', height: 700, above: 2.6, low: 1, round: 90 } },
+  { id: 'saturn-from-iapetus', name: 'Saturn from Iapetus', from: 'iapetus', at: 'saturn', lens: 8, orbitHours: 1904, trailing: true, why: 'Its tilted path gives Iapetus a view of the rings the inner moons never get', stand: { kind: 'horizon', height: 700, above: 2.6, low: 1 } },
   { id: 'neptune-from-triton', name: 'Neptune from Triton', from: 'triton', at: 'neptune', lens: 24, orbitHours: 141, why: 'Triton is the only large moon that goes round its planet backwards', stand: { kind: 'horizon', height: 1400, above: 7, low: 1.5, round: 90 } },
   { id: 'pluto-and-charon', name: 'Pluto and Charon', from: 'pluto', at: 'charon', lens: 32, orbitHours: 153.3, why: 'Charon is half Pluto’s width, and they always show each other the same face', stand: { kind: 'pair', radii: 4.4, off: 22 } },
 ];
@@ -54,7 +54,7 @@ export function standAt(v: View, w: Where): Stand {
     // "up" is near the pole the worlds turn about, so bands and rings lie as we expect them, leaning towards the Sun so
     // that the ground under us is lit
     // `round` carries us along the edge of the moon, to stand over better mapped or brighter ground
-    const up = turned(square(add(w.north, scale(square(norm(sub(w.sun(), from)), line, w.north), 0.7)), line, w.north), line, s.round ?? 0);
+    const up = v.trailing ? square(cross(w.north, line), line, w.north) : turned(square(add(w.north, scale(square(norm(sub(w.sun(), from)), line, w.north), 0.7)), line, w.north), line, s.round ?? 0);
     const dip = Math.acos(R / (R + h));
     const a = -dip + s.above * D;
     const eye = add(from, scale(add(scale(up, Math.cos(a)), scale(line, Math.sin(a))), R + h));

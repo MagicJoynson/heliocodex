@@ -80,6 +80,8 @@ export interface MoonsLayer extends Layer {
   want(id: string): void;
   /** False while a moon's map is still on its way. */
   ready(id: string): boolean;
+  /** A composed view from this moon (null when it is over): its ball is drawn finely, and no moon is shown as a glint. */
+  composed(from: string | null): void;
   /** Stop drawing one moon here, because the engine is now drawing its real surface. */
   hide(id: string, hidden?: boolean): void;
   /** Tell the layer how tall the view is in CSS pixels and its vertical field of view, for sizing. */
@@ -139,6 +141,7 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
   // a ball drawn in latitude and longitude, turned so the map's left edge sits on +x, towards the planet
   const ballGeo = new THREE.SphereGeometry(1, 128, 64).rotateY(Math.PI);
   const balls = new Map<string, THREE.Mesh>();
+  let fineBall: THREE.SphereGeometry | null = null, plain = false;
   // a map is fetched the first time its moon shows as a disc; until it arrives the ball is plain
   const mapped = new Map<string, { mat: THREE.MeshBasicNodeMaterial; state: 'idle' | 'loading' | 'done'; tex?: THREE.Texture }>();
   function wantMap(id: string) {
@@ -292,7 +295,8 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
       if (alpha < 0.04) alpha = 0; // below what the eye would pick out among the stars
       if (markers && m.parent === near) alpha = Math.max(alpha, 0.16 * focus);
       // hand over to the ball as the disc grows past a pixel or so
-      const asBall = ball ? Math.min(1, Math.max(0, (discPx - 0.8) / 1.2)) : 0;
+      // (with no glints, a moon too small for a disc by the usual rule is still drawn as one: it may be crossing its planet)
+      const asBall = ball ? Math.min(1, Math.max(0, (discPx - (plain ? 0.3 : 0.8)) / 1.2)) : 0;
       alpha *= 1 - asBall;
       const tint = m.measured ? 1 : 0.85;
       look[q] = alpha * tint; look[q + 1] = alpha * tint; look[q + 2] = alpha;
@@ -319,6 +323,11 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
   return {
     want: wantMap,
     ready: (id) => mapped.get(id)?.state !== 'loading',
+    composed(from) {
+      points.visible = !from;
+      plain = !!from;
+      for (const [id, mesh] of balls) mesh.geometry = id === from ? (fineBall ??= new THREE.SphereGeometry(1, 512, 256).rotateY(Math.PI)) : ballGeo;
+    },
     name: 'moons',
     count: n,
     attach(parent: unknown) { (parent as THREE.Object3D).add(group); },
