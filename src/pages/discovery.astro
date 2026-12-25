@@ -207,4 +207,10 @@ const NESTS = [{ cls: 'wide', W: 760, LX: 552, ...nest(460, 62, true) }, { cls: 
   @media (min-width: 1200px) { .t-pair { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 0 clamp(2rem, 3.5vw, 4.5rem); } .t-nest.wide { width: 100%; } .t-photo { display: flex; flex-direction: column; margin: 0; max-width: none; } .t-photo img { flex: 1 1 0; height: 0; min-height: 0; object-fit: cover; object-position: 54% 50%; } }
   .t-more { max-width: 40rem; margin: 0 0 1rem; color: var(--ink-soft); }
   .t-more a { padding-block: .35rem; }
+  @media print {
+    .c-row { grid-auto-flow: row; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0 0 8mm; padding: 0; overflow: visible; }
+    .m-line { height: auto; border-top: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3mm; }
+    .m-line i { display: none; }
+    .m-item, .m-item.flip { position: static; transform: none; text-align: left; border: 0; padding: 0; white-space: normal; min-height: 0; }
+  }
 </style>
