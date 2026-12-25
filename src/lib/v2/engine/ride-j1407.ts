@@ -171,7 +171,7 @@ export function createRingCrossing(o: { sharp: boolean; still: boolean }): Ride 
 
   return {
     title: 'J1407b',
-    about: 'In spring 2007 a young star, V1400 Centauri, dimmed again and again for about eight weeks, at its deepest by more than 95%. The leading explanation is something with giant rings passing in front of it. It has not been seen since, and it may not circle that star at all. The rings and star are true to scale, the gap and tilt are from the published model, and the eight weeks run about 220,000 times faster than life. We look at their side turned away from the star, which would be dark: they are lit here so you can see them. The ring pattern, colours, path and graph are an artist’s impression.',
+    about: 'In spring 2007 a young star, V1400 Centauri, dimmed again and again for about eight weeks, at its deepest by more than 95%. The leading explanation is something with giant rings passing in front of it. It has not been seen since, and it may not circle that star at all. The rings and star are true to scale, the gap and tilt are from the published model, and the eight weeks run about 240,000 times faster than life. We look at their side turned away from the star, which would be dark: they are lit here so you can see them. The ring pattern, colours, path and graph are an artist’s impression.',
     mapLabel: 'A graph of the star’s light as the rings pass: it falls and jumps many times, comes back in the gap, and recovers',
     state(): RideState {
       const { turn, day } = stage(), share = lightAt(day);
