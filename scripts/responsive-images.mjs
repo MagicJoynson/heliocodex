@@ -55,12 +55,29 @@ async function full(src) {
   return fulls.get(src);
 }
 
+// A photograph that fills the window (`data-steps="1280 1920"` on its <img> or <source>) names the widths it needs, and the original comes last.
+const stepped = new Map();
+async function steps(src, want) {
+  if (!stepped.has(src)) {
+    const file = join(dist, src), { width } = await sharp(file).metadata(), base = src.replace(/\.webp$/, '');
+    await Promise.all(want.map((w) => sharp(file).resize({ width: w }).webp({ quality: 76, effort: 4 }).toFile(join(dist, `${base}-${w}w.webp`))));
+    stepped.set(src, [...want.map((w) => `${base}-${w}w.webp ${w}w`), `${src} ${width}w`].join(', '));
+  }
+  return stepped.get(src);
+}
+
 let pagesChanged = 0, imgs = 0;
 const IMG = /<img\b[^>]*>/g;
 for (const page of pages(dist)) {
-  const html = readFileSync(page, 'utf8');
+  const raw = readFileSync(page, 'utf8');
+  let html = raw;
+  for (const [tag] of raw.matchAll(/<(?:img|source)\b[^>]*\bdata-steps="[^>]*>/g)) {
+    const want = tag.match(/data-steps="([^"]+)"/)[1].split(' ').map(Number), src = tag.match(/\bsrc(?:set)?="([^"]+)"/)[1];
+    const set = await steps(src, want);
+    html = html.replace(tag, /\bsrcset="/.test(tag) ? tag.replace(/\bsrcset="[^"]*"/, `srcset="${set}"`).replace('<source', '<source sizes="100vw"') : tag.replace('<img', `<img srcset="${set}"`));
+  }
   const found = [...html.matchAll(IMG)].map((m) => m[0]).filter((t) => !/\bsrcset=/.test(t) && /\bsrc="(\/img\/[^"?#]+\.(?:jpe?g|png|webp))"/i.test(t));
-  if (!found.length) continue;
+  if (!found.length && html === raw) continue;
   let next = html;
   for (const tag of new Set(found)) {
     const src = tag.match(/\bsrc="([^"]+)"/)[1];
@@ -79,6 +96,6 @@ for (const page of pages(dist)) {
     next = next.split(tag).join(tag.replace(/<img\b/, `<img srcset="${set}"${own ? '' : ` sizes="${sizes}"`}`));
     imgs++;
   }
-  if (next !== html) { writeFileSync(page, next); pagesChanged++; }
+  if (next !== raw) { writeFileSync(page, next); pagesChanged++; }
 }
 console.log(`responsive images: ${made.size} pictures checked, ${[...made.values()].filter(Boolean).length} given smaller copies, ${imgs} tags on ${pagesChanged} pages`);

@@ -1,0 +1,58 @@
+/* A record that opens on its photograph (src/components/OpenPhoto.astro), and the full-window picture (src/lib/picture-view.ts). */
+body:has(.op) { overflow-x: clip; }
+.reading:has(.op) { padding-top: 0; }
+.op-fig { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 2rem; }
+/* The band is as tall as the window allows, less the site's header and a strip of what follows, and never taller than the photograph at full width. */
+.op-band { --tall-as: max(22rem, min(100svh - 8rem, 100vw / var(--shape))); grid-column: 1 / -1; position: relative; margin-inline: calc(50% - 50vw); height: var(--tall-as); overflow: hidden; background: #000; isolation: isolate; }
+.op-img { display: block; margin: 0 auto; height: 100%; width: min(100%, var(--tall-as) * var(--widest)); object-fit: cover; object-position: var(--at); }
+/* where the window is wider than the picture may be cut, its sides fade out instead of ending in a line */
+/* the shade behind the name grows with the name, and leaves the far side of the picture alone */
+.op-words::before { content: ''; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; pointer-events: none; background: linear-gradient(to top, rgba(0, 0, 0, .86), rgba(0, 0, 0, .76) calc(100% - 7rem), rgba(0, 0, 0, 0)); -webkit-mask-image: linear-gradient(to right, #000 48%, rgba(0, 0, 0, .35) 90%); mask-image: linear-gradient(to right, #000 48%, rgba(0, 0, 0, .35) 90%); }
+@media (min-width: 761px) { .op-img { -webkit-mask-image: linear-gradient(to right, transparent, #000 min(9%, (100vw - 100%) * 99), #000 calc(100% - min(9%, (100vw - 100%) * 99)), transparent); mask-image: linear-gradient(to right, transparent, #000 min(9%, (100vw - 100%) * 99), #000 calc(100% - min(9%, (100vw - 100%) * 99)), transparent); } }
+.op-words { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; max-width: var(--page); margin: 0 auto; padding: 7rem var(--gutter) clamp(1.2rem, 2.6vw, 2.2rem); box-sizing: border-box; }
+.op-words .crumbs { margin: 0 0 .3rem; }
+.op-words h1 { font: 300 clamp(2.6rem, 5.2vw, 4.7rem)/1.02 var(--r-serif); letter-spacing: -.015em; margin: 0; color: var(--ink); max-width: 13em; text-wrap: balance; }
+.op-kind { font: 400 clamp(1.05rem, 1rem + .3vw, 1.3rem)/1.35 var(--r-serif); color: var(--accent); margin: .5rem 0 0; }
+.op-open { grid-column: 2; grid-row: 2; justify-self: end; align-self: start; margin-top: .8rem; display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; box-sizing: border-box; font: 400 1.0625rem/1.2 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink); text-decoration: none; border: 1px solid rgba(235, 230, 219, .55); border-radius: 999px; }
+.op-open:hover { border-color: var(--accent); color: var(--accent); }
+.op a:focus-visible, .pic-open:focus-visible, .pv :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.op-fig figcaption, .op-second figcaption { font: 300 .9375rem/1.5 var(--r-serif); color: var(--ink-soft); margin: .8rem 0 0; max-width: 62rem !important; }
+.op-second { margin: 1.8rem 0 0; }
+.op-second img { display: block; width: 100%; height: auto; }
+.op-under { margin: clamp(1.1rem, 2vw, 1.8rem) 0 0; }
+.op-under .rec-lead { font-size: clamp(1.2rem, 1.05rem + .55vw, 1.55rem); line-height: 1.45; margin: 0; max-width: 48rem; color: var(--ink); }
+@media (max-width: 760px) {
+  .op-fig { display: block; }
+  .op-band { height: auto; aspect-ratio: var(--tall); max-height: calc(100svh - 9rem); }
+  .op-img { width: 100%; object-fit: contain; object-position: top; }
+  .op-words::before { -webkit-mask-image: none; mask-image: none; }
+  .op-words { padding-bottom: 1rem; }
+  /* the trail stops before the name, which stands right under it */
+  .op-words .crumbs li:last-child, .op-words .crumbs li:nth-last-child(2) .sep { display: none; }
+  /* the button sits under the picture, so nothing but the name covers the photograph */
+  .op-open { margin-top: .9rem; }
+}
+@media (max-width: 374px) { .op-words h1 { font-size: 2.1rem; } }
+/* the button that opens a smaller picture further down a page */
+.pic-open { display: inline-flex; align-items: center; min-height: 44px; font: 400 1.0625rem/1.2 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--accent); }
+
+.pv-on { overflow: hidden; }
+.pv { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #000; color: var(--ink, #ebe6db); }
+.pv[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.pv::backdrop { background: #000; }
+.pv-pic { position: relative; display: grid; place-items: center; min-height: 0; }
+.pv-pic img { display: block; width: 100%; height: 100%; object-fit: contain; min-height: 0; cursor: zoom-in; }
+.pv-big .pv-pic { display: block; place-items: normal; overflow: auto; }
+.pv-big .pv-pic img { width: max(200vw, var(--w) * 1px); height: auto; max-width: none; cursor: zoom-out; }
+.pv-wait { position: absolute; margin: 0; font: 300 1.0625rem/1.4 'Spectral', 'Spectral Fallback', Georgia, serif; }
+.pv-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; padding: .8rem clamp(16px, 3vw, 40px) max(1rem, env(safe-area-inset-bottom)); }
+.pv-cap { margin: 0 auto 0 0; max-width: 62rem; font: 300 .9375rem/1.5 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink-soft, #cfc9bc); }
+.pv-cap a { color: inherit; text-underline-offset: .18em; }
+.pv-cap b { font-weight: 400; color: var(--accent, #e9c48a); }
+.pv-close, .pv-zoom { flex: none; min-height: 44px; padding: 0 1.3rem; font: 400 1.0625rem/1.2 'Spectral', 'Spectral Fallback', Georgia, serif; color: inherit; background: transparent; border: 1px solid rgba(235, 230, 219, .55); border-radius: 999px; cursor: pointer; }
+.pv-close:hover, .pv-zoom:hover { border-color: var(--accent, #e9c48a); color: var(--accent, #e9c48a); }
+@media (max-width: 760px) { .pv-foot { display: grid; grid-template-columns: 1fr 1fr; } .pv-cap { grid-column: 1 / -1; max-height: 26dvh; overflow-y: auto; } }
+@media (max-height: 500px) { .pv-cap { max-height: 5.5rem; overflow-y: auto; } }
+/* the picture fades in, unless the reader has asked for less motion */
+@media (prefers-reduced-motion: no-preference) { :root:not([data-motion='reduce']) .pv[open] { animation: pv-in .22s ease-out; } @keyframes pv-in { from { opacity: 0; } } }
+@media print { .op-open, .pic-open { display: none; } .op-band { height: auto; } .op-words h1, .op-kind { color: #000; position: static; } }

@@ -1,0 +1,39 @@
+---
+// The top of a record that opens on its photograph: the picture across the whole width, the name over its dark lower part,
+// then the caption and credit straight under it. The picture opens full screen (src/lib/picture-view.ts).
+import { bylineHtml } from '../lib/byline';
+import type { OpenPhoto } from '../data/open-photos';
+import '../styles/crumbs.css';
+import '../styles/open-photo.css';
+interface Props { id: string; photo: OpenPhoto; crumbs: [string, string][]; name: string; kind: string; lead?: string; bar: string }
+const { id, photo: p, crumbs, name, kind, lead, bar } = Astro.props;
+const src = `/img/open/${id}.webp`, tall = `/img/open/${id}-tall.webp`;
+const shape = p.width / p.height;
+const cap = `<b data-k="${p.kind}">${p.kindSays}</b> ${p.caption} <span class="op-credit">Credit: <a href="${p.source}" rel="noopener">${p.credit.replace(/&/g, '&amp;')}</a>.</span>`;
+---
+<header class="op">
+  <figure class="op-fig">
+    <div class="op-band" style={`--shape:${shape.toFixed(4)};--widest:${p.widest};--at:${p.at};--tall:${p.tallWidth} / ${Math.round(p.tallHeight * (1 + (p.under ?? 0)))}`}>
+      <picture>
+        <source media="(max-width: 760px)" data-steps="480 780" srcset={tall} width={p.tallWidth} height={p.tallHeight} />
+        <img class="op-img" src={src} data-steps="1280 1920" sizes={`(max-width: 760px) 100vw, min(100vw, calc((100svh - 8rem) * ${Math.max(p.widest, shape)}))`} alt={p.alt} width={p.width} height={p.height} fetchpriority="high" />
+      </picture>
+      <div class="op-words">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol>
+          {crumbs.map(([t, h]) => <li><a href={h}>{t}</a><span class="sep" aria-hidden="true">/</span></li>)}
+          <li><span aria-current="page">{name}</span></li>
+        </ol></nav>
+        <h1>{name}</h1>
+        <p class="op-kind">{kind}</p>
+      </div>
+    </div>
+    <a class="op-open" href={src} data-picture data-w={p.width} data-h={p.height} data-middle={p.middle.join(' ')}>See it full screen</a>
+    <figcaption set:html={cap} />
+  </figure>
+  <div class="op-under">
+    {lead && <p class="rec-lead">{lead}</p>}
+    <Fragment set:html={bylineHtml()} />
+    <Fragment set:html={bar} />
+  </div>
+</header>
+<script>import '../lib/picture-view';</script>

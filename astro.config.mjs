@@ -57,7 +57,8 @@ const woff2Only = {
 };
 
 export default defineConfig({
-  vite: { css: { postcss: { plugins: [woff2Only] } } },
+  // The picture viewer stays a file of its own: written into the page it would need one more hash in the security header, which is nearly full.
+  vite: { css: { postcss: { plugins: [woff2Only] } }, build: { assetsInlineLimit: (file) => (/OpenPhoto/.test(file) ? false : undefined) } },
   site: 'https://heliocodex.com',
   output: 'static',
   trailingSlash: 'never',

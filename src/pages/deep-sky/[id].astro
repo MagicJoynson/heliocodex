@@ -9,6 +9,8 @@ import { allLessons } from '../../lib/v2/margin/content';
 import { barHtml, chartFor } from '../../lib/object-home';
 import { sheet, head, type Cell } from '../../lib/record';
 import { recordLd } from '../../lib/site';
+import OpenPhoto from '../../components/OpenPhoto.astro';
+import { OPEN_PHOTOS } from '../../data/open-photos';
 import '../../styles/record.css';
 
 export function getStaticPaths() {
@@ -37,6 +39,7 @@ const readFrom = () => {
 const crumbs: [string, string][] = [['Galaxies and nebulae', '/deep-sky']];
 const headHtml = head({ crumbs, name: d.name, kind: `${d.kind} in ${d.constellation}`, lead: d.lead });
 const wide = d.photo.width / d.photo.height > 2;
+const opens = OPEN_PHOTOS[d.id]; // the photograph this page opens on, across the whole width
 const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 // a record with several parts lists them beside its data sheet; a part still being written gets a dashed ring
 const contents = [...d.chapters.map((c) => ({ title: c.title, id: slug(c.title), done: true })), ...(d.unknown?.length && !d.chapters.some((c) => c.title === 'What is still unknown') ? [{ title: 'What is still unknown', id: 'what-is-still-unknown', done: true }] : []), ...(d.pending ?? []).map((t) => ({ title: t, id: slug(t), done: false }))];
@@ -45,10 +48,11 @@ const showContents = d.chapters.length >= 3 || (d.pending ?? []).length > 0;
 ---
 <Reading jsonld={recordLd({ path: `/deep-sky/${d.id}`, name: d.name, description: d.summary, kind: d.kind, trail: crumbs })} title={`${d.name}: ${d.kind.toLowerCase()}`} path={`/deep-sky/${d.id}`} description={d.summary}>
   <article class="rec deep-record">
-    <Fragment set:html={headHtml} />
-    <Fragment set:html={bar} />
-    <section class:list={['rec-top', { 'no-pic': wide }]} id="data">
-      {!wide && (
+    {opens
+      ? <OpenPhoto id={d.id} photo={opens} crumbs={crumbs} name={d.name} kind={`${d.kind} in ${d.constellation}`} lead={d.lead} bar={bar} />
+      : <><Fragment set:html={headHtml} /><Fragment set:html={bar} /></>}
+    <section class:list={['rec-top', { 'no-pic': wide || opens }]} id="data">
+      {!wide && !opens && (
         <figure class="rec-pic">
           <img class:list={{ feather: d.id === 'andromeda-galaxy' }} src={d.photo.src} alt={d.photo.alt} width={d.photo.width} height={d.photo.height} />
           <figcaption set:html={d.photo.caption} />
@@ -78,6 +82,7 @@ const showContents = d.chapters.length >= 3 || (d.pending ?? []).length > 0;
         <figure class="rec-pic">
           <img class:list={{ feather: d.id === 'andromeda-galaxy' }} src={d.photo.src} alt={d.photo.alt} width={d.photo.width} height={d.photo.height} />
           <figcaption set:html={d.photo.caption} />
+          {opens && <a class="pic-open" href={d.photo.src} data-picture data-w={d.photo.width} data-h={d.photo.height}>See this picture full screen</a>}
         </figure>
       </section>
     )}
@@ -93,6 +98,13 @@ const showContents = d.chapters.length >= 3 || (d.pending ?? []).length > 0;
             </figure>
           )}
           {c.paras.map((t) => <p>{t}</p>)}
+          {opens?.oldPhotoIn === c.title && (
+            <figure class="op-second">
+              <img src={d.photo.src} alt={d.photo.alt} width={d.photo.width} height={d.photo.height} loading="lazy" />
+              <figcaption set:html={d.photo.caption} />
+              <a class="pic-open" href={d.photo.src} data-picture data-w={d.photo.width} data-h={d.photo.height}>See this picture full screen</a>
+            </figure>
+          )}
         </div>
         {d.photo2 && d.photo2.beside === c.title && (
           <figure class="side-pic">
