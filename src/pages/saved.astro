@@ -5,10 +5,9 @@ import Reading from '../layouts/Reading.astro';
 import { allLessons } from '../lib/v2/margin/content';
 import { PACKS, packsOf } from '../lib/learn/packs';
 import { cover } from '../lib/learn/map';
-// the lesson's first question, where it is written as one, and otherwise its summary
-const asQuestion = (a?: string) => (a && /^(why|how|what|when|where|which|who|is|are|do|does|did|can|could|will|would)\b/i.test(a) ? `${a[0].toUpperCase()}${a.slice(1).replace(/\?$/, '')}?` : null);
+import { lessonLine } from '../lib/learn/as-question';
 const routes = PACKS.map((p) => ({ id: p.id, name: p.name, src: p.photo.src, lessons: p.stages.flatMap((st) => st.lessons) }));
-const lessons = (await allLessons()).map((l) => ({ id: l.id, title: l.data.title, next: packsOf(l.id)[0]?.after ?? l.data.next[0] ?? null, pic: cover(l)?.src ?? null, ask: asQuestion(l.data.asks[0]) ?? l.data.summary })).sort((a, b) => a.title.localeCompare(b.title));
+const lessons = (await allLessons()).map((l) => ({ id: l.id, title: l.data.title, next: packsOf(l.id)[0]?.after ?? l.data.next[0] ?? null, pic: cover(l)?.src ?? null, ask: lessonLine(l.data) })).sort((a, b) => a.title.localeCompare(b.title));
 ---
 <Reading title="Saved and read" path="/saved" description="The pages you have saved and the lessons you have marked as read, kept in your own browser and nowhere else.">
   <header class="reading-head">

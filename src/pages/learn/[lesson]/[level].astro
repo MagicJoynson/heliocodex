@@ -8,6 +8,7 @@ import Reading from '../../../layouts/Reading.astro';
 import BlackHoleSizes from '../../../components/learn/BlackHoleSizes.astro';
 import Calculator from '../../../components/learn/Calculator.astro';
 import Questions from '../../../components/learn/Questions.astro';
+import LessonEnd from '../../../components/learn/LessonEnd.astro';
 import { questionsFor } from '../../../lib/learn/questions';
 import '../../../styles/lesson.css';
 import { allLessons, STRAND_NAMES, LEVEL_NAMES, LEVEL_ORDER, levelOf, type Lesson } from '../../../lib/v2/margin/content';
@@ -119,6 +120,8 @@ const long = parts.length >= 4 && (entry.body ?? '').split(/\s+/).length >= 900;
 
     {questionsFor(lesson, entry) && <Questions questions={questionsFor(lesson, entry)!} id={`${lesson.id}/${level}`} />}
 
+    <LessonEnd id={lesson.id} />
+
     <section class="row small">
       <div class="hang"><h2>Where this comes from</h2></div>
       <div>
@@ -134,7 +137,7 @@ const long = parts.length >= 4 && (entry.body ?? '').split(/\s+/).length >= 900;
       <ul class="plain-list">
         {after && <li><span class="label">Deeper</span><a href={href(after)}>{LEVEL_NAMES[after].name}</a></li>}
         {before && <li><span class="label">Back up a level</span><a href={href(before)}>{LEVEL_NAMES[before].name}</a></li>}
-        {lesson.data.next.map((id) => <li><span class="label">Next lesson</span><a href={`/learn/${id}`}>{title(id)}</a></li>)}
+        {lesson.data.next.slice(1).map((id) => <li><span class="label">Also next</span><a href={`/learn/${id}`}>{title(id)}</a></li>)}
       </ul>
     </nav>
     {missingLine && <p class="aside small-note">{missingLine}</p>}
