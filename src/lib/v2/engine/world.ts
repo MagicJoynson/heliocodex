@@ -954,12 +954,12 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   };
   const lensFov = (deg: number) => Math.min(100, camera.aspect >= 1 ? deg : THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(deg / 2)) / camera.aspect)));
   const setLens = (fov: number) => { if (Math.abs(camera.fov - fov) < 1e-3) return; camera.fov = fov; flight.setFov(fov); camera.updateProjectionMatrix(); for (const l of layers) sizeLayer(l); };
-  const holdView = () => { const s = standAt(view!, where); flight.standAt(s.eye, s.look, s.up); if (view!.lift && !mapFades.some((f) => f.id === view!.at)) setDim(view!.at, view!.lift); // an upright pair needs height, not width
+  const holdView = () => { const s = standAt(view!, where); flight.standAt(s.eye, s.look, s.up); if (view!.lift && !mapFades.some((f) => f.id === view!.at)) { setDim(view!.at, view!.lift); if (view!.at === 'earth') earth?.lift(view!.lift); } // an upright pair needs height, not width
     setLens(view!.stand.kind === 'pair' && camera.aspect < 1 ? view!.lens * 1.3 : lensFov(view!.lens)); };
   /** the picture is let go of: the ordinary lens again */
   const leaveView = () => {
     if (!view) return;
-    if (view.lift) setDim(view.at, 1);
+    if (view.lift) { setDim(view.at, 1); earth?.lift(1); }
     view = null;
     setLens(THREE.MathUtils.clamp(55 / Math.min(1, camera.aspect * 1.3), 55, 78));
     forceCtx = true;
@@ -1591,6 +1591,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       riding = false; ++asked; pull = null; looking = false; afterLeg = null; cruising = false;
       if (pendingFly) { pendingFly.reject(abort('replaced by a view')); pendingFly = null; }
       for (const w of [v.from, v.at]) { const want = lazyMaps.get(w); if (want) { lazyMaps.delete(w); want(); } layers.forEach((l) => l.want?.(w)); }
+      if (v.at === 'earth') earth?.load(); // its clouds, however small the lens makes it
       if (v.time) system.setTime(v.time);
       else if (v.orbitHours) {
         // the moment in one turn of the moon, from now, when the subject is lit from well to one side
@@ -1605,7 +1606,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       holdView();
       forceCtx = true;
       // the picture comes up only once both worlds wear their maps
-      o.onJump?.(() => [v.from, v.at].every((id) => layers.every((l) => l.ready?.(id) ?? true) && (lits.get(id)?.dim.value ?? 1) > 0.99));
+      o.onJump?.(() => (v.at !== 'earth' || (earth?.ready() ?? true)) && [v.from, v.at].every((id) => [...layers].every((l) => l.ready?.(id) ?? true) && (lits.get(id)?.dim.value ?? 1) > 0.99));
       o.onFocus?.(focusKey, focusName);
       return true;
     },

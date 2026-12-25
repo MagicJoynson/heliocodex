@@ -776,7 +776,7 @@ import { groups } from '../lib/nav';
             if (!ready) { lift(); return; }
             const until = performance.now() + 8000;
             v.classList.remove('lift'); v.classList.add('hold');
-            veilT = window.setInterval(() => { if (ready() || performance.now() > until) { clearInterval(veilT); lift(); } }, 150);
+            veilT = window.setInterval(() => { if (performance.now() > until || ready()) { clearInterval(veilT); lift(); } }, 150);
           },
           onArrive() {
             body.classList.add('in', 'arrived');

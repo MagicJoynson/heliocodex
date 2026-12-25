@@ -24,7 +24,7 @@ export interface View {
 }
 
 export const VIEWS: View[] = [
-  { id: 'earthrise', name: 'Earthrise', from: 'moon', at: 'earth', lens: 13, lift: 1.35, time: '1968-12-24T16:38:00Z', why: 'The Earth on the day Apollo 8’s crew photographed it rising over the Moon', stand: { kind: 'horizon', height: 1700, above: 4, low: 1.2, aside: 1.6 } },
+  { id: 'earthrise', name: 'Earthrise', from: 'moon', at: 'earth', lens: 13, lift: 1.8, time: '1968-12-24T16:38:00Z', why: 'The Earth on the day Apollo 8’s crew photographed it rising over the Moon', stand: { kind: 'horizon', height: 1700, above: 4, low: 1.2, aside: 1.6 } },
   { id: 'saturn-rings', name: 'Under Saturn’s rings', from: 'saturn', at: 'saturn', lens: 62, why: 'The rings are 270,000 km across, and mostly only about 10 m thick', stand: { kind: 'rings', radii: 2.5, lift: 7, round: 62 } },
   { id: 'jupiter-from-io', name: 'Jupiter from Io', from: 'io', at: 'jupiter', lens: 42, orbitHours: 42.5, why: 'From Io, Jupiter is nearly forty full Moons wide', stand: { kind: 'horizon', height: 1800, above: 14, low: 3 } },
   { id: 'saturn-from-iapetus', name: 'Saturn from Iapetus', from: 'iapetus', at: 'saturn', lens: 8, orbitHours: 1904, why: 'Its tilted path gives Iapetus a view of the rings the inner moons never get', stand: { kind: 'horizon', height: 700, above: 2.6, low: 1, round: 90 } },
@@ -78,7 +78,7 @@ export function standAt(v: View, w: Where): Stand {
   }
   // close behind the nearer one, the other beyond its edge, seen from the Sun's side of the line between them
   const line = norm(sub(at, from)), side = square(norm(sub(w.sun(), from)), line, w.north);
-  const t = s.off * D, eye = sub(from, scale(add(scale(line, Math.cos(t)), scale(side, Math.sin(t))), w.radius(v.from) * s.radii));
+  const t = s.off * D, eye = add(from, scale(sub(scale(side, Math.sin(t)), scale(line, Math.cos(t))), w.radius(v.from) * s.radii));
   const a = norm(sub(from, eye)), b = norm(sub(at, eye));
   const look = norm(add(a, scale(sub(b, a), 0.55)));
   // on a wide screen the two lie across it, a little off level; on an upright one, one above the other

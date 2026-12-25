@@ -25,6 +25,7 @@ export function createEarth(o: { day: THREE.Texture; big: boolean; geometry: THR
   };
   const night = blank(true), water = blank(false), clouds = blank(false);
   // nothing of a map is used until it has arrived; then it comes in over about half a second
+  const gain = uniform(1); // raised while a composed view exposes for the Earth
   const hasNight = uniform(0), hasWater = uniform(0), hasClouds = uniform(0);
   const pole = uniform(o.pole.clone());
   const L = o.sun;
@@ -74,7 +75,7 @@ export function createEarth(o: { day: THREE.Texture; big: boolean; geometry: THR
     const V = normalize((positionWorld as any).negate()) as any;
     const mu = dot(N, V).abs() as any;
     const colour = mix(warm.mul(light).mul(0.92).add(0.003), vec3(0.3, 0.52, 0.95).mul(light), pow(float(1).sub(mu), 3).mul(0.6));
-    cmat.colorNode = vec4(colour, smoothstep(0.02, 0.95, cover(q)).mul(0.96));
+    cmat.colorNode = vec4(colour.mul(gain), smoothstep(0.02, 0.95, cover(q)).mul(0.96));
   }
   const shell = new THREE.Mesh(o.geometry, cmat);
   shell.scale.setScalar(1 + HIGH);
@@ -103,5 +104,10 @@ export function createEarth(o: { day: THREE.Texture; big: boolean; geometry: THR
     for (const a of arrived) a.value = Math.min(1, a.value + 0.04);
   }
 
-  return { surface, shell, load, step };
+  /** true once the clouds are fully in: a composed view waits for them */
+  const ready = () => !wanted || hasClouds.value >= 1;
+
+  const lift = (v: number) => { gain.value = v; };
+
+  return { surface, shell, load, step, ready, lift };
 }
