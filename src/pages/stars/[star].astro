@@ -1,6 +1,6 @@
 ---
 import ScaleRail from '../../components/ScaleRail.astro';
-import { kmAcross } from '../../lib/scale';
+import { kmAcross, LY_KM } from '../../lib/scale';
 // One star, introduced: what it is, how far, how bright, how hot, and where it is in your sky now.
 import Base from '../../layouts/Base.astro';
 import '../../styles/reading.css';
@@ -30,6 +30,7 @@ const ld = recordLd({ path: `/stars/${star.slug}`, name: star.name, description:
   <article class="reading star rec" data-dir={star.dir.join(',')} data-name={star.name} data-rgb={page.rgb} data-lum={star.lumSun}>
     <Fragment set:html={page.html.split('<!--rail-->')[0]} />
     {page.widthKm > 0 && <ScaleRail name={star.name} size={`${kmAcross(page.widthKm)}${page.widthMeasured ? '' : ', estimated from its colours'}`} km={page.widthKm} />}
+    {!(page.widthKm > 0) && <ScaleRail name={star.name} size={`${page.lyText} light years away`} km={page.ly * LY_KM} />}
     <Fragment set:html={page.html.split('<!--rail-->')[1] ?? ''} />
     {(canCompare || near.length > 0) && (
       <section class="row small">

@@ -17,6 +17,7 @@ import { shareFor } from '../../lib/share';
 import { sunAu } from '../../lib/worlds';
 import { craftTo } from '../../lib/endings';
 import ScaleRail from '../../components/ScaleRail.astro';
+import { WORLD_SCALE } from '../../data/scale-subjects';
 import { kmAcross } from '../../lib/scale';
 import '../../styles/record.css';
 
@@ -214,6 +215,9 @@ const moonR2 = MOON_KM * sk2;
         )}
       </div>
       {dKm && <ScaleRail name={b.name} size={dKm >= 1e6 ? kmAcross(dKm) : `${fmt(dKm)} km across`} km={dKm} say={b.id === 'titan' ? 'About two fifths of the Earth’s width, and half as wide again as our Moon.' : undefined} />}
+      {!dKm && (WORLD_SCALE[b.id]
+        ? <ScaleRail {...WORLD_SCALE[b.id]} />
+        : <ScaleRail name={b.name} size={round ? `${fmt(aAu, aAu < 10 ? 2 : 1)} au from the Sun on average` : `${fmt(o.aKm)} km from ${parentName} on average`} km={o.aKm} />)}
       </div>
     </section>
     {page ? page.chapters.map((c, i) => (

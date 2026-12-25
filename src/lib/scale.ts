@@ -28,6 +28,17 @@ export function words(x: number, digits = 2): string {
 const n = (x: number) => words(x);
 export const kmAcross = (km: number) => `about ${words(km)} km across`;
 
+/** A record's distance cell as a length ("About 31", "million light years"), or nothing when it is not in light years. */
+export function lightYearsAway(value: string, unit = ''): { size: string; km: number } | null {
+  if (!/light years/.test(unit)) return null;
+  // the million can be in the figure or in the unit
+  const by = /billion/.test(value + unit) ? 1e9 : /million/.test(value + unit) ? 1e6 : 1;
+  const found = [...value.matchAll(/\d[\d,]*(\.\d+)?/g)].map((m) => Number(m[0].replace(/,/g, '')));
+  if (!found.length) return null;
+  const ly = /\d to \d/.test(value) ? Math.sqrt(found[0] * found[1]) : found[0];
+  return { size: `${value.charAt(0).toLowerCase()}${value.slice(1)} ${unit.replace(/ away$/, '')} away`, km: ly * by * LY_KM };
+}
+
 /** A deep-sky record's size cell as a length, or nothing when it does not give one in light years. */
 export function lightYearSize(value: string, unit = ''): { size: string; km: number } | null {
   if (!/light year/.test(unit)) return null;
@@ -54,7 +65,7 @@ export function compare(km: number): string {
   }
   const times = km / below.km;
   if (below.of === 'a light year' && times >= 1.05) return `About ${n(times)} light years.`;
-  return times < 1.05 ? `About the same as ${below.of}.` : `About ${n(times)} times ${below.of}.`;
+  return times < 1.05 ? `About the same as ${below.of}.` : n(times) === '2' ? `About twice ${below.of}.` : `About ${n(times)} times ${below.of}.`;
 }
 
 // Where each name goes. Worked out at build time for the narrowest screen each layout serves, so that no name

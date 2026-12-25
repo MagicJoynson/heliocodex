@@ -1,4 +1,5 @@
 ---
+import ScaleRail from '../../components/ScaleRail.astro';
 import Crumbs from '../../components/Crumbs.astro';
 // The Solar System plates: the planets and dwarf planets on their real paths round the Sun, seen
 // from above the plane of the planets. Three drawings, because no one scale holds them all.
@@ -38,6 +39,7 @@ const data = {
   figures: spec.figures.map((f) => ({ id: f.id, spanKm: f.spanKm, view: f.view, centreKm: f.centreKm, ids: shown[f.id] })),
   orbits: Object.fromEntries([...worlds.values()].map((w) => [w.id, w.orbit])),
 };
+const widest = Math.max(...spec.figures.map((f) => f.spanKm)) * 2;
 ---
 <Reading title="The Solar System from above · Atlas" path="/atlas/solar-system" description="A chart of the eight planets and nine dwarf planets on their real orbits round the Sun, drawn to scale from above, with where each one is today.">
   <header class="reading-head">
@@ -60,6 +62,8 @@ const data = {
       </figure>
     </section>
   ))}
+
+  <ScaleRail name={spec.figures.length > 1 ? 'Widest drawing' : 'This drawing'} size={`${fmtKm(widest)} across`} km={widest} />
 
   <section class="row key-row">
     <div class="hang"><h2>How to read it</h2></div>

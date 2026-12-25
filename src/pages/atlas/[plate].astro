@@ -1,4 +1,5 @@
 ---
+import ScaleRail from '../../components/ScaleRail.astro';
 import Crumbs from '../../components/Crumbs.astro';
 import Reading from '../../layouts/Reading.astro';
 import Plate, { type Drawn } from '../../components/atlas/Plate.astro';
@@ -44,6 +45,7 @@ const data = {
   figures: spec.figures.map((f) => ({ id: f.id, spanKm: f.spanKm, view: f.view, ids: inFigure(f).map((m) => m.id), adrift: inFigure(f).every((m) => m.tiltUnknown) || undefined })),
   orbits: Object.fromEntries(moons.map((m) => { const { fit: _fit, ...o } = m.orbit; return [m.id, o]; })),
 };
+const widest = Math.max(...spec.figures.map((f) => f.spanKm)) * 2;
 ---
 <Reading title={`${spec.title} · Atlas`} path={`/atlas/${spec.parent}`} description={spec.parent === 'earth' ? `A chart of the Moon’s path round the Earth, drawn to scale from above, with where the Moon is today.` : `A chart of ${moons.length === 1 ? 'the one known moon' : moons.length === 2 ? 'the two known moons' : `the ${moons.length} moons with known orbits`} of ${parentName}, drawn to scale from above, with where each one is today.`}>
   <header class="reading-head">
@@ -66,6 +68,8 @@ const data = {
       </figure>
     </section>
   ))}
+
+  <ScaleRail name={spec.figures.length > 1 ? 'Widest drawing' : 'This drawing'} size={`${fmtKm(widest)} across`} km={widest} />
 
   <section class="row key-row">
     <div class="hang"><h2>How to read it</h2></div>

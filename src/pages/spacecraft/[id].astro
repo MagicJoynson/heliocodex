@@ -39,12 +39,14 @@ const desc = c.lead.slice(0, 158);
         </p>
       </div>
     </section>
-    {CRAFT_SCALE[c.id] && <ScaleRail {...CRAFT_SCALE[c.id]} />}
     {c.chapters.map((ch, i) => (
-      <section class="row" id={i === 0 ? 'story' : undefined}>
-        <div class="hang"><h2>{ch.title}</h2></div>
-        <div class="prose">{ch.paras.map((t) => <p>{t}</p>)}</div>
-      </section>
+      <Fragment>
+        <section class="row" id={i === 0 ? 'story' : undefined}>
+          <div class="hang"><h2>{ch.title}</h2></div>
+          <div class="prose">{ch.paras.map((t) => <p>{t}</p>)}</div>
+        </section>
+        {i === 0 && CRAFT_SCALE[c.id] && <ScaleRail {...CRAFT_SCALE[c.id]} />}
+      </Fragment>
     ))}
     <section class="row small">
       <div class="hang"><h2>Where this comes from</h2></div>

@@ -198,7 +198,7 @@ export function surfaceTemperature(star: Star) {
  * A star's whole page, as the words and marks that go inside its <article>. The pages built ahead
  * of time and the shared page for catalogue stars both use this, so every star is described the same way.
  */
-export function starPage(star: PageStar): { html: string; title: string; description: string; rgb: string; byEye: boolean; widthKm: number; widthMeasured: boolean } {
+export function starPage(star: PageStar): { html: string; title: string; description: string; rgb: string; byEye: boolean; widthKm: number; widthMeasured: boolean; ly: number; lyText: string } {
   const ly = star.distPc * LY_PER_PC;
   // the nearest star is given to the hundredth, the figure the lesson and the 3D view use
   const lyText = fmtLy(ly);
@@ -304,5 +304,5 @@ export function starPage(star: PageStar): { html: string; title: string; descrip
   const where = star.constellation && !star.name.endsWith(star.constellation) ? ` in ${star.constellation}` : '';
   // the site name is added after this, so leave room for it; where it will not fit, say less about where the star is
   const title = `${star.name}: ${what}${where}`.length > 60 ? `${star.name}: ${what}` : `${star.name}: ${what}${where}`;
-  return { html, title, description: `${lead.replace(/<[^>]+>/g, '').replace(/&#(\d+);/g, (_, c) => String.fromCharCode(Number(c)))} It is ${lyText} light years away.`, rgb, byEye, widthKm: suns * SUN_WIDTH_KM, widthMeasured: ang?.[1] === 'm' };
+  return { html, title, description: `${lead.replace(/<[^>]+>/g, '').replace(/&#(\d+);/g, (_, c) => String.fromCharCode(Number(c)))} It is ${lyText} light years away.`, rgb, byEye, widthKm: suns * SUN_WIDTH_KM, widthMeasured: ang?.[1] === 'm', ly, lyText };
 }
