@@ -29,7 +29,7 @@ const maps = [drawMap(name, 'narrow'), drawMap(name, 'wide')];
         </>)}
       </svg>
       <ul class="cm-names" aria-label={`Named stars on the map of ${name}`}>
-        {m.names.map((n) => <li class={n.from ? `cm-from-${n.from}` : undefined} style={`left:${n.left}%;top:${n.top}%`}><a class={n.own ? undefined : 'cm-far'} href={n.href}>{n.name}</a></li>)}
+        {m.names.map((n) => <li class={n.from ? `cm-from-${n.from}` : undefined} style={`left:${n.left}%;top:${n.top}%;translate:${n.pull}`}><a class={n.own ? undefined : 'cm-far'} href={n.href}>{n.name}</a></li>)}
       </ul>
     </div>
     </div>

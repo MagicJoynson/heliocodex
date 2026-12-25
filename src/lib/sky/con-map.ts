@@ -128,7 +128,7 @@ export function drawMap(name: string, kind: keyof typeof KINDS) {
   const wanted = [...own, ...neighbours].sort((a, b) => a.s.appMag - b.s.appMag);
   // on a wide window the constellation's own name stands over the foot, on the left: keep the stars' names out of it
   if (kind === 'wide') taken.push([0, height * 0.74, 215 + Math.max(170, name.length * 19), height]);
-  const names: { name: string; href: string; left: number; top: number; own: boolean; from: number }[] = [];
+  const names: { name: string; href: string; left: number; top: number; own: boolean; from: number; pull: string }[] = [];
   let leaders = '';
   for (const d of wanted) {
     const tw = d.s.name.length * k.font * 0.52 * u, th = k.font * 1.1 * u;
@@ -160,7 +160,11 @@ export function drawMap(name: string, kind: keyof typeof KINDS) {
     }
     // the width of window, against the height of the band, at which the whole name is on screen
     const need = Math.ceil((Math.max(500 - spot[0], spot[0] + tw - 500, d.own ? 0 : Math.abs(d.x - 500) + d.r) * 2 * aspect) / 100) / 10;
-    names.push({ from: kind === 'wide' && need > 1.5 ? Math.min(26, Math.round(need * 10)) : 0, name: d.s.name, href: starHref(d.s), own: d.own, left: n1(spot[0] / 10), top: n1((spot[1] / height) * 100) });
+    // Pinned at the point of its box nearest the star: the lettering keeps one size while the map grows and shrinks with
+    // the window, and the name must neither slide over its own star nor drift away from it.
+    const ax = Math.max(0, Math.min(1, (d.x - spot[0]) / tw)), ay = Math.max(0, Math.min(1, (d.y - spot[1]) / th));
+    const pull = `${n1(-ax * 100)}% ${n1(-ay * 100)}%`;
+    names.push({ pull, from: kind === 'wide' && need > 1.5 ? Math.min(26, Math.round(need * 10)) : 0, name: d.s.name, href: starHref(d.s), own: d.own, left: n1((spot[0] + ax * tw) / 10), top: n1(((spot[1] + ay * th) / height) * 100) });
   }
   return { kind, aspect: Math.round(aspect * 1000) / 1000, height, stars, lines, leaders, names };
 }
