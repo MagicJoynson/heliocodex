@@ -162,7 +162,7 @@ test('Week: local midnight survives the clocks changing (London, 26 Oct 2025, 25
 test('Week: Moon lit fraction near 0 at new Moon and near 1 at full', () => {
   near(moonLit(at('2025-11-20T06:47:00Z')).lit, 0, 0.01, 'new'); near(moonLit(at('2025-12-04T23:14:00Z')).lit, 1, 0.01, 'full');
 });
-import { glance } from './glance';
+import { glance, moonLine, planetsLine } from './glance';
 const hm = (d: Date) => d.toISOString().slice(11, 16);
 test('Glance: London on the night of the new Moon (9 Dec 2026) is dark and moonless', () => {
   const g = glance(new Date('2026-12-09T12:00:00Z'), 51.5, -0.12, hm);
@@ -175,6 +175,23 @@ test('Glance: London on the night of the full Moon (23 Dec 2026) is a Moon night
 test('Glance: Tromso at midsummer does not get dark', () => {
   const g = glance(new Date('2026-06-21T12:00:00Z'), 69.65, 18.96, hm);
   if (g.dark || g.tier !== 'light' || g.planets.length) throw new Error(JSON.stringify(g.tier));
+});
+test('Glance: London in late June never gets fully dark, and still gives the Moon and planets for that night', () => {
+  const from = at('2027-06-20T12:00:00Z'), g = glance(from, 51.5, -0.12, hm);
+  const hours = (g.morning.getTime() - g.evening.getTime()) / 3600000;
+  // the night is the coming one, not the eight hours after noon
+  if (g.dark || !g.night || g.evening.getTime() - from.getTime() < 7 * 3600000 || hours > 7) throw new Error(`${g.evening.toISOString()} ${hours.toFixed(1)} h`);
+  if (!g.planets.length || !moonLine(g, hm).includes('rises')) throw new Error(`${planetsLine(g)} | ${moonLine(g, hm)}`);
+});
+test('Glance: at Longyearbyen in June the Sun does not set, so nothing is said to rise or be up', () => {
+  const g = glance(at('2027-06-20T12:00:00Z'), 78.22, 15.65, hm);
+  if (g.night || g.dark || g.planets.length || !/^\d+% lit$/.test(moonLine(g, hm)) || planetsLine(g) !== 'Too much light to say.') throw new Error(`${planetsLine(g)} | ${moonLine(g, hm)}`);
+});
+test('Glance: planets already up are listed before those still to come', () => {
+  const g = glance(at('2026-12-25T21:30:00Z'), 51.5, -0.12, hm);
+  // Venus, brightest of all, comes last because it is not up until morning
+  const wait = g.planets.map((p) => Math.max(0, p.from!.getTime() - g.evening.getTime() - 20 * 60000));
+  if (g.planets.at(-1)?.name !== 'Venus' || wait.some((w, i) => i && w < wait[i - 1])) throw new Error(planetsLine(g));
 });
 test('Glance: Sydney just after astronomical dawn on the full Moon still gives one sensible night', () => {
   for (const t of ['2026-12-23T16:30:00Z', '2026-12-23T17:00:00Z', '2026-12-23T17:10:00Z', '2026-12-23T17:30:00Z']) {

@@ -18,6 +18,8 @@ export interface GlancePlanet { id: Naked; name: string; mag: number; text: stri
 export interface Glance {
   /** The Sun gets far enough down for a dark sky tonight. */
   dark: boolean;
+  /** The Sun gets low enough (6 degrees under) for there to be a night to speak of at all. */
+  night: boolean;
   evening: Date; morning: Date;
   moon: { name: string; lit: number; waxing: boolean; rises: Date | null; sets: Date | null; upAtDusk: boolean };
   /** Whole hours of the dark with the Moon below the horizon, or the Moon too thin to matter. */
@@ -60,7 +62,9 @@ export function glance(from: Date, lat: number, lon: number, clock: (d: Date) =>
         : `up from about ${clock(first)} to ${clock(last)}`;
       planets.push({ id: k.id, name: k.name, mag: k.mag, text, from: first, to: last });
     }
-    planets.sort((a, b) => a.mag - b.mag);
+    // those up as the night begins come first, brightest first; then the ones still to come, in the order they arrive
+    const later = (p: GlancePlanet) => (p.from!.getTime() - night.evening.getTime() < 20 * MIN ? 0 : p.from!.getTime());
+    planets.sort((a, b) => later(a) - later(b) || a.mag - b.mag);
   }
 
   const pct = Math.round(lit * 100);
@@ -70,14 +74,15 @@ export function glance(from: Date, lat: number, lon: number, clock: (d: Date) =>
   else if (moonlessHours >= 3) { tier = 'dark'; headline = `Worth going out. There are about ${moonlessHours} hours of dark sky with no Moon in the way${planets.length ? `, and ${planets.length === 1 ? 'a planet is' : 'planets are'} up` : ''}.`; }
   else if (lit < 0.5 || moonlessHours >= 1.5) { tier = 'mixed'; headline = `Worth a look. ${moonPart}, so the faintest stars are best when it is down.`; }
   else { tier = 'bright'; headline = `A night for the Moon${planets.length ? ' and the planets' : ''}, not for faint stars. ${moonPart}, so it floods the sky for most of the night.`; }
-  return { dark: edges.dark, evening, morning, moon: { name: phaseName(lit, waxing), lit, waxing, rises, sets, upAtDusk: moonAlt(evening) > 0 }, moonlessHours, planets, tier, headline };
+  return { dark: edges.dark, night: night.dark, evening, morning, moon: { name: phaseName(lit, waxing), lit, waxing, rises, sets, upAtDusk: moonAlt(evening) > 0 }, moonlessHours, planets, tier, headline };
 }
 
 /** The Moon and planets lines, in the words the sky map and the home page both use. */
 export function moonLine(g: Glance, clock: (d: Date) => string): string {
   const m = g.moon;
   const when = m.upAtDusk ? (m.sets ? `, sets about ${clock(m.sets)}` : ', up all night') : m.rises ? `, rises about ${clock(m.rises)}` : ', down all night';
-  return `${Math.round(m.lit * 100)}% lit${when}`;
+  // where the Sun never gets down there is no night to say the Moon rises or sets in
+  return `${Math.round(m.lit * 100)}% lit${g.night ? when : ''}`;
 }
 export function planetsLine(g: Glance): string {
   if (g.planets.length) return g.planets.map((p) => `${p.name} ${p.text}`).join('. ') + '.';
