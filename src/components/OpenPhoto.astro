@@ -33,6 +33,8 @@ const cap = `<b data-k="${p.kind}">${p.kindSays}</b> ${p.caption} <span class="o
     {/* before the caption, so that on a phone the first words after the name say what the object is; a wide window puts it under the caption */}
     {lead && <p class="rec-lead op-lead">{lead}</p>}
     {Astro.slots.has('default') && <div class="op-lead"><slot /></div>}
+    {/* one button, which stands on the picture beside the name on a wide window and after the first words on a phone */}
+    {Astro.slots.has('go') && <p class="op-go"><slot name="go" /></p>}
     <figcaption set:html={cap} />
   </figure>
   {bar && <div class="op-under">

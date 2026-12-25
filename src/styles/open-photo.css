@@ -3,7 +3,7 @@ body:has(.op) { overflow-x: clip; }
 .reading:has(.op) { padding-top: 0; }
 .op-fig { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 2rem; }
 /* The band is as tall as the window allows, less the site's header and a strip of what follows, and never taller than the photograph at full width. */
-.op-band { --tall-as: max(22rem, min(100svh - 9.9rem, 100vw / var(--shape))); grid-column: 1 / -1; position: relative; margin-inline: calc(50% - 50vw); height: var(--tall-as); overflow: hidden; background: #000; isolation: isolate; }
+.op-band { --tall-as: max(22rem, min(100svh - 9.9rem, 100vw / var(--shape))); grid-area: 1 / 1 / auto / -1; position: relative; margin-inline: calc(50% - 50vw); height: var(--tall-as); overflow: hidden; background: #000; isolation: isolate; }
 .op-img { display: block; margin: 0 auto; height: 100%; width: min(100%, var(--tall-as) * var(--widest)); object-fit: cover; object-position: var(--at); }
 /* the shade behind the name grows with the name, and is round, so that it reads as the dark side of the picture and not as a band across it */
 .op-words::before { content: ''; position: absolute; inset: -4rem calc(50% - 50vw) 0; opacity: var(--shade); z-index: -1; pointer-events: none; background: radial-gradient(ellipse max(54vw, 60rem) 100% at calc(50vw - min(50vw, var(--page) / 2) + 18rem) 100%, rgba(0, 0, 0, .86), rgba(0, 0, 0, .8) 45%, rgba(0, 0, 0, .64) 68%, rgba(0, 0, 0, .22) 86%, rgba(0, 0, 0, 0)), linear-gradient(to top, rgba(0, 0, 0, .5), rgba(0, 0, 0, 0) 55%); }
@@ -16,6 +16,7 @@ body:has(.op) { overflow-x: clip; }
 /* on a section's page the line names the picture and leads to it */
 .op-kind a { display: inline-flex; align-items: center; min-height: 44px; margin: -.5rem 0; color: inherit; text-underline-offset: .2em; }
 .op-lead p { margin: 0; }
+.op-go { grid-area: 1 / 2; align-self: end; z-index: 3; margin: 0 0 clamp(1.2rem, 2.6vw, 2.2rem); }
 .op-section { margin-bottom: clamp(1.8rem, 3vw, 2.8rem); }
 @media (min-width: 1100px) { .op-section h1 { max-width: none; } }
 .op-open { grid-column: 2; grid-row: 2; justify-self: end; align-self: start; margin-top: .8rem; display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; box-sizing: border-box; font: 400 1.0625rem/1.2 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink); text-decoration: none; border: 1px solid rgba(235, 230, 219, .55); border-radius: 999px; }
@@ -30,6 +31,7 @@ body:has(.op) { overflow-x: clip; }
 @media (max-width: 1100px) { .op-words::before { opacity: calc(var(--shade) * .6 + .4); } }
 @media (max-width: 760px) {
   .op-fig { display: block; }
+  .op-go { margin: 1.2rem 0; }
   .op-band { height: auto; aspect-ratio: var(--tall); max-height: calc(100svh - 9rem); }
   .op-img { width: 100%; object-fit: contain; object-position: top; }
   .op-band picture::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent calc(var(--pic) - 26%), #000 var(--pic)); }

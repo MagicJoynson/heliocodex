@@ -19,7 +19,7 @@ const parts: { name: string; scale: string; text: string; src: string; alt: stri
 <Reading title="The Universe" path="/universe" description="Every place on Heliocodex in order of distance: the Solar System, the stars, and the galaxies and nebulae beyond, each with real photographs and measured figures.">
   <OpenPhoto id="milky-way" photo={SECTION_PHOTOS['milky-way']} name="The universe" kind="The Milky Way, the whole way round the sky" kindHref="/learn/the-milky-way">
     <p>Everything here is a place, in order of distance. Start with your own neighbourhood, or fly out to the oldest light there is.</p>
-    <p class="u-go"><a class="u-btn" href="/explore?enter=1">Enter the universe in 3D</a></p>
+    <a slot="go" class="u-btn" href="/explore?enter=1">Enter the universe in 3D</a>
   </OpenPhoto>
   <ol class="u-list">
     {parts.map((p) => (
@@ -42,7 +42,6 @@ const parts: { name: string; scale: string; text: string; src: string; alt: stri
 </Reading>
 
 <style>
-  .u-go { margin: 1.4rem 0 0; }
   .u-btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; border-radius: 999px; font: 500 .9375rem/1 var(--sans); text-decoration: none; background: var(--accent); color: #1a1205; }
   .u-btn:hover { background: #ffc673; }
   .u-list { max-width: none; list-style: none; margin: 2.4rem 0 0; padding: 0; display: grid; gap: 3rem; }

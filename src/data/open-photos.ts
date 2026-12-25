@@ -198,7 +198,7 @@ export const OPEN_PHOTOS: Record<string, OpenPhoto> = {
 export const SECTION_PHOTOS: Record<string, OpenPhoto> = {
   'andromeda-galaxy': { ...OPEN_PHOTOS['andromeda-galaxy'], tall: '/img/open/andromeda-galaxy-square.webp', tallWidth: 1170, tallHeight: 1170, under: .2 },
   'milky-way': {
-    name: 'The Milky Way, the whole sky', width: 2560, height: 1109, tallWidth: 1170, tallHeight: 1040, widest: 3, shape: 2, under: .1, at: '50% 50%', middle: [.5, .5],
+    name: 'The Milky Way, the whole sky', width: 2560, height: 1109, tallWidth: 1170, tallHeight: 1040, widest: 3, shape: 2, under: .1, at: '50% 50%', shade: .4, middle: [.5, .5],
     alt: 'The whole night sky in one picture: the Milky Way as a bright band crossed by dark dust, thickest in the middle, with two small hazy patches below it.',
     kind: 'composite', kindSays: 'A photograph, joined from many.',
     caption: 'The sky all the way round the Earth, laid out flat. The band is our own galaxy, seen from inside. On the whole picture, two hazy patches below it are its small neighbours, the Magellanic Clouds.',
@@ -206,11 +206,19 @@ export const SECTION_PHOTOS: Record<string, OpenPhoto> = {
     changed: 'cropped at the top and bottom and cut down in size',
   },
   'venus-transit': {
-    name: 'Venus passing the Sun, 2012', width: 2340, height: 1400, tallWidth: 1170, tallHeight: 999, widest: 2.4, under: .16, at: '50% 0%', middle: [.3, .3],
+    name: 'Venus passing the Sun, 2012', width: 2340, height: 1400, tallWidth: 1170, tallHeight: 999, widest: 2.7, under: .16, at: '50% 0%', middle: [.3, .3],
     alt: 'The edge of the Sun in gold, with bright loops of hot gas rising from it, and Venus as a small black disc just outside the edge.',
     kind: 'photograph', kindSays: 'A photograph in ultraviolet light, coloured gold.',
     caption: 'Venus, the black disc, about to cross the Sun on 5 June 2012, seen by NASA’s Solar Dynamics Observatory. In 1761 and 1769 astronomers timed the same event to measure how far away the Sun is.',
     credit: 'NASA/SDO, AIA', source: 'https://images.nasa.gov/details/GSFC_20171208_Archive_e001745', licenceRead: '2026-12-25',
+    changed: 'brightened evenly',
+  },
+  'vlt-lasers': {
+    name: 'Lasers of the Very Large Telescope', width: 2560, height: 1704, tallWidth: 1170, tallHeight: 1123, widest: 2.7, under: .12, at: '50% 62%', middle: [.52, .55],
+    alt: 'Looking up from inside a dark telescope dome: four bright orange laser beams run from the telescope to a point in a starry sky, seen through the open roof.',
+    kind: 'photograph', kindSays: 'A photograph.',
+    caption: 'Four lasers leaving one of the telescopes of ESO’s Very Large Telescope in Chile, in 2016. They make points of light high in the air, and the telescope watches those to undo the blur of the atmosphere.',
+    credit: 'ESO/F. Kamphues, CC BY 4.0', source: 'https://www.eso.org/public/images/eso1613a/', licenceRead: '2026-12-25',
   },
   'saturn-backlit': {
     name: 'Saturn from behind', width: 3200, height: 1244, tallWidth: 1170, tallHeight: 952, widest: 2.57, shape: 2.1, under: .36, at: '50% 50%', shade: .6, middle: [.5, .54],
