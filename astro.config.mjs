@@ -4,7 +4,7 @@ import { satteri } from '@astrojs/markdown-satteri';
 import { equations } from './src/lib/maths.mjs';
 import { charts } from './src/lib/charts.mjs';
 import { execFileSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 
 // <lastmod> for the sitemap: the date of the last commit that changed the files a page is made from. Where git
 // cannot say (no history in the build), the page is listed without a date rather than with a made-up one.
@@ -42,6 +42,9 @@ function sourcesOf(url) {
 // left out too. (Something typed into the search box in them shows in the device's own face.)
 // The type packages also offer each face as WOFF and TrueType, for browsers from before 2018. Every browser that can run
 // this site reads WOFF2, so those lines are taken out: less stylesheet to download, and 80 fewer files in a release.
+// The equation styles name about 140 classes and our equations use about 40, listed in src/lib/maths-classes.json. Rules for
+// the rest are taken out too. check-weight fails, and names the class to add, if a lesson starts to use another.
+const mathsClasses = new Set(JSON.parse(readFileSync('src/lib/maths-classes.json', 'utf8')));
 const woff2Only = {
   postcssPlugin: 'woff2-only',
   AtRule: {
@@ -51,13 +54,20 @@ const woff2Only = {
       if (/files\/[a-z-]+-(cyrillic|vietnamese)(-ext)?-|bodoni-moda-(math|symbols)-|KaTeX_(Fraktur|Script|SansSerif|Typewriter|Caligraphic-Bold)/.test(face)) rule.remove();
     },
   },
+  Rule: (rule) => {
+    if (!/katex\.min\.css/.test(rule.source?.input.file ?? '')) return;
+    const kept = rule.selectors.filter((sel) => [...sel.replace(/:not\([^)]*\)/g, '').matchAll(/\.([\w-]+)/g)].every(([, name]) => mathsClasses.has(name)));
+    if (!kept.length) rule.remove();
+    else if (kept.length < rule.selectors.length) rule.selectors = kept;
+  },
   Declaration: {
     src: (d) => { d.value = d.value.replace(/,\s*url\([^)]*\.(?:woff|ttf)['"]?\)\s*format\((['"]?)(?:woff|truetype)\1\)/g, ''); },
   },
 };
 
 export default defineConfig({
-  vite: { css: { postcss: { plugins: [woff2Only] } } },
+  // The picture viewer stays a file of its own: written into the page it would need one more hash in the security header, which is nearly full.
+  vite: { css: { postcss: { plugins: [woff2Only] } }, build: { assetsInlineLimit: (file) => (/OpenPhoto/.test(file) ? false : undefined) } },
   site: 'https://heliocodex.com',
   output: 'static',
   trailingSlash: 'never',

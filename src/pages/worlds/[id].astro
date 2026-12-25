@@ -19,6 +19,8 @@ import { craftTo } from '../../lib/endings';
 import ScaleRail from '../../components/ScaleRail.astro';
 import { WORLD_SCALE } from '../../data/scale-subjects';
 import { kmAcross } from '../../lib/scale';
+import OpenPhoto from '../../components/OpenPhoto.astro';
+import { OPEN_PHOTOS } from '../../data/open-photos';
 import '../../styles/record.css';
 
 export function getStaticPaths() {
@@ -121,8 +123,10 @@ const crafts = craftTo(`/worlds/${b.id}`);
 const siblings = b.parent ? outlineWorlds.filter((w) => w.parent === b.parent && w.id !== b.id).sort((m, n) => (o.aKm - (m.orbit as { aKm: number }).aKm) ** 2 - (o.aKm - (n.orbit as { aKm: number }).aKm) ** 2).slice(0, 5) : [];
 const related = lessonsAbout(await allLessons(), b.id, b.name.replace(/^The /, ''), 2, await allFacts());
 const bar = barHtml({ data: '#data', chart, go, sky: b.id === 'moon' ? '/sky?pick=moon' : null, lessons: related, lessonsAt: '#lessons' }, b.name);
-const lead = page ? (page.globe ?? page.picture ?? null) : null;
+const opens = OPEN_PHOTOS[b.id]; // the photograph this page opens on, across the whole width
+const lead = page && !opens ? (page.globe ?? page.picture ?? null) : null;
 const closeup = page?.globe ? (page.picture ?? null) : null;
+const oldGlobe = opens?.oldPhotoIn ? page?.globe : null; // the picture this page used to open on, when it is a different one
 // a body that is not a moon is drawn beside our Moon when it is big enough to compare, and beside a named length when it is not
 const sized = !isMoon && rMe > 0;
 const bigOne = sized && rMe >= 100;
@@ -136,8 +140,9 @@ const moonR2 = MOON_KM * sk2;
 ---
 <Reading jsonld={recordLd({ path: `/worlds/${b.id}`, name: b.name, description: metaDesc, kind: metaKind, image: shareFor(`/worlds/${b.id}`, Astro.site).own ? shareFor(`/worlds/${b.id}`, Astro.site).src : undefined, trail: crumbs })} title={(b.kind === 'comet' && /comet/i.test(b.name) ? `${b.name}: orbit and facts` : `${b.name}: ${lowerKind}`).replace(/the Earth/g, 'Earth')} path={`/worlds/${b.id}`} description={metaDesc}>
   <article class="rec world-record">
-    <Fragment set:html={headHtml} />
-    <Fragment set:html={bar} />
+    {opens
+      ? <OpenPhoto id={b.id} photo={opens} crumbs={crumbs} name={b.name} kind={kindLine} lead={page?.lead} bar={bar} />
+      : <><Fragment set:html={headHtml} /><Fragment set:html={bar} /></>}
     <section class:list={['rec-top', { 'no-pic': !lead }]} id="data">
       {lead && (
         <figure class:list={['rec-pic', { tall: lead.height > lead.width * 1.25 }]}>
@@ -224,6 +229,13 @@ const moonR2 = MOON_KM * sk2;
       <section class="row">
         <div class="hang"><h2>{c.title}</h2></div>
         <div class="prose">
+          {i === 0 && oldGlobe && (
+            <figure class="closeup op-globe">
+              <img src={oldGlobe.src} alt={oldGlobe.alt} width={oldGlobe.width} height={oldGlobe.height} loading="lazy" />
+              <figcaption set:html={oldGlobe.caption} />
+              <a class="pic-open" href={oldGlobe.src} data-picture data-w={oldGlobe.width} data-h={oldGlobe.height}>See this picture full screen</a>
+            </figure>
+          )}
           {i === 0 && closeup && (
             <figure class="closeup">
               <img src={closeup.src} alt={closeup.alt} width={closeup.width} height={closeup.height} loading="lazy" />
@@ -250,7 +262,7 @@ const moonR2 = MOON_KM * sk2;
     )}
     <section class="row small">
       <div class="hang"><h2>Where this comes from</h2></div>
-      <div class="prose"><p>{[...(page?.sources ?? []), ...b.sources].map((s, i) => <>{i > 0 && '; '}<a href={s.url} rel="noopener">{s.label}</a></>)}.</p></div>
+      <div class="prose"><p>{/* the mark sits inside the link: on a phone the link is a box of its own, and a mark after it would drop to the next line alone */}{[...(page?.sources ?? []), ...b.sources].map((s, i, all) => <>{i > 0 && ' '}<a href={s.url} rel="noopener"><span>{s.label}{i < all.length - 1 ? ';' : '.'}</span></a></>)}</p></div>
     </section>
   </article>
 </Reading>

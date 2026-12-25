@@ -304,39 +304,17 @@ const ways: { name: string; text: string; href: string }[] = [
 
   .home { padding-top: 0; padding-bottom: clamp(24px, 3vw, 40px); }
   /* the breadth of the site, by name: one compact band per part */
-  .b-scale { list-style: none; margin: 0; padding: 0 0 0 22px; position: relative; display: grid; gap: 0; }
-  .b-scale::before { content: ''; position: absolute; left: 4px; top: 14px; bottom: 14px; width: 1px; background: rgba(235,230,219,.28); }
-  .b-scale li { position: relative; display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr) auto; gap: .3rem 1.4rem; align-items: baseline; padding: 11px 0; border-top: 1px solid rgba(235,230,219,.1); }
-  .b-scale li:first-child { border-top: 0; }
-  .b-scale li::before { content: ''; position: absolute; left: -22px; top: 19px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
-  @media (max-width: 760px) { .b-scale li { grid-template-columns: minmax(0, 1fr); gap: .1rem; padding: 10px 0 4px; } .b-scale li::before { top: 16px; } }
   .band { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); gap: .8rem 3rem; padding: clamp(22px, 3vw, 34px) 0; border-top: 1px solid var(--rule); }
   .band h2 { font: 400 clamp(1.35rem, 2vw, 1.7rem)/1.15 var(--r-serif); margin: 0; }
   .band h2 a { color: var(--ink); text-decoration: none; }
   .band h2 a:hover, .band h2 a:focus-visible { text-decoration: underline; text-decoration-color: rgba(233,196,138,.6); text-underline-offset: .2em; }
   .b-body { min-width: 0; }
-  .b-line { font: 300 1.08rem/1.5 var(--r-serif); color: var(--ink-soft); margin: 0 0 .8rem; }
   .b-k { font: 400 1.05rem/1.4 var(--serif, Georgia, serif); color: var(--ink-soft); margin: .9rem 0 .35rem; }
   .b-k:first-child { margin-top: 0; }
   .b-k a { color: var(--ink-soft); }
-  .b-list { font: 400 1.04rem/1.6 var(--r-serif); color: var(--ink-faint); margin: 0; }
-  .b-list a { white-space: nowrap; color: var(--ink); text-decoration-color: rgba(236,231,220,.25); text-underline-offset: .18em; }
-  .b-list a:hover { color: var(--accent); }
   .b-all { display: inline-block; padding-block: 5px 4px; margin-left: .6rem; font: 400 1.0625rem/1 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--accent) !important; }
-  .b-refs { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; margin-top: 1rem; }
   .b-more-lessons { margin: .9rem 0 0; font: 300 1.04rem/1.5 var(--r-serif); color: var(--ink-faint); }
   .b-more-lessons .b-all { margin-left: 0; }
-  .b-strands { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: .2rem 2rem; }
-  .b-strands .b-strand { display: block; padding: .3rem 0 .3rem .8rem; border-left: 1px solid var(--rule); font: 400 1.04rem/1.35 var(--r-serif); color: var(--ink); text-decoration: none; }
-  .b-strands .b-strand:hover, .b-strands .b-strand:focus-visible { color: var(--accent); border-left-color: var(--accent); }
-  .b-strand ul { list-style: none; margin: 0; padding: 0; }
-  .b-strand li { font: 400 .98rem/1.4 var(--r-serif); margin: 0 0 .3rem; }
-  .b-strand li a { color: var(--ink); text-decoration: none; }
-  .b-strand li a:hover { color: var(--accent); }
-  .b-strand .b-k { margin: 0 0 .4rem; font: 500 .98rem/1.3 var(--r-serif); letter-spacing: 0; text-transform: none; color: var(--accent); }
-  .b-strand .b-k a { color: var(--accent); text-decoration: none; }
-  .b-strand .b-k a:hover { text-decoration: underline; }
-  .b-strand li { padding-left: .8rem; border-left: 1px solid var(--rule); }
   /* Learn: one lead way in with its picture, three questions beside it, then every subject as plain links */
   .b-learn { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 1.6rem 2.6rem; margin-bottom: 1.6rem; }
   .b-lead { display: grid; align-content: start; color: var(--ink); text-decoration: none; border: 1px solid var(--rule); background: #0b0c12; }
@@ -359,8 +337,6 @@ const ways: { name: string; text: string; href: string }[] = [
   .b-picks b::after { content: ' →'; color: var(--accent); }
   .b-picks a > span > span { display: block; margin-top: .3rem; font: 300 .98rem/1.45 var(--r-serif); color: var(--ink-soft); }
   .b-picks a:hover b, .b-picks a:focus-visible b { color: var(--accent); text-decoration-color: currentColor; }
-  .b-subjects { line-height: 1.75; }
-  .b-subjects a { white-space: normal; text-decoration-color: rgba(236,231,220,.4); }
   .b-cr-lead { padding: 0 1.5rem 1.2rem; margin-top: -.6rem; }
   .b-picks a > span > .b-cr { margin-top: .35rem; }
   .b-cr { overflow-wrap: anywhere; display: block; margin-top: .3rem; font: 400 .875rem/1.35 var(--r-mono); letter-spacing: .01em; color: var(--ink-soft); }
