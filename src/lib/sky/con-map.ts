@@ -43,12 +43,16 @@ export function drawMap(name: string, kind: keyof typeof KINDS) {
   const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
   const least = 0.22; // about 12 degrees: a small figure keeps some sky round it
   let w = Math.max((x1 - x0) * 1.2, least), h = Math.max((y1 - y0) * 1.2, least);
-  let aspect = Math.min(k.max, Math.max(k.min, w / h)), left: number, top: number;
+  let aspect = Math.min(k.max, Math.max(k.min, w / h)), left = 0, top = 0;
   if (kind === 'wide') {
     // the figure's region: 1.5 as wide as the frame is tall, from 7% down to 82%, so that its foot stays clear of the fade
-    h = Math.max((y1 - y0) / 0.75, (x1 - x0) / 1.42, least / 0.75);
-    w = h * aspect;
-    left = (x0 + x1) / 2 - w / 2; top = (y0 + y1) / 2 - h * 0.445;
+    // A figure that would run into the name at the foot, on the left, is fitted higher up instead.
+    for (const [tall, mid] of [[0.75, 0.445], [0.66, 0.39]]) {
+      h = Math.max((y1 - y0) / tall, (x1 - x0) / 1.42, least / 0.75);
+      w = h * aspect;
+      left = (x0 + x1) / 2 - w / 2; top = (y0 + y1) / 2 - h * mid;
+      if (!shape.map(project).some((p) => (p.x - left) / w < 0.45 && (p.y - top) / h > 0.74)) break;
+    }
   } else {
     if (w / h < aspect) w = h * aspect; else h = w / aspect;
     left = (x0 + x1) / 2 - w / 2; top = (y0 + y1) / 2 - h / 2;
@@ -107,10 +111,12 @@ export function drawMap(name: string, kind: keyof typeof KINDS) {
   const bright = stars.filter((d) => !d.own && d.s.proper && d.s.slug && d.s.appMag <= 2 && !(kind === 'wide' && d.x < 450 && d.y > height * 0.72));
   const neighbours = [...new Set([...bright.filter((d) => d.x > minX && d.x < maxX).slice(-2), ...bright.slice(-3)])];
   // A second star of a pair adds nothing by name, and nor do the faintest on a phone.
-  const own = stars.filter((d) => d.href && !/ [B-D]$/.test(d.s.proper!) && (kind === 'wide' || d.s.appMag <= 5));
+  const own = stars.filter((d) => d.href && !/ [B-D]$/.test(d.s.proper!) && d.s.proper !== 'Toliman' && (kind === 'wide' || d.s.appMag <= 5));
+  // Two stars drawn on one spot, as Alpha Centauri's pair are, get the brighter one's name only.
+  for (const d of [...own]) if (own.some((o) => o !== d && o.s.appMag < d.s.appMag && Math.hypot(o.x - d.x, o.y - d.y) < 4 * u)) own.splice(own.indexOf(d), 1);
   // Where few stars have names of their own, the brightest are named by letter or number, so that no map is wordless.
   if (own.length < 3) {
-    const rest = stars.filter((d) => d.own && !own.includes(d)).sort((a, b) => a.s.appMag - b.s.appMag).slice(0, 3 - own.length);
+    const rest = stars.filter((d) => d.own && !own.includes(d) && !own.some((o) => Math.hypot(o.x - d.x, o.y - d.y) < 4 * u)).sort((a, b) => a.s.appMag - b.s.appMag).slice(0, 3 - own.length);
     for (const d of rest) d.href = starHref(d.s);
     own.push(...rest);
   }
