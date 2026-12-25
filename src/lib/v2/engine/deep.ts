@@ -428,9 +428,22 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     }
     starSprites.push(points(n, starMaterial(pos, col, from ? restGain : starsGain, from), -10));
   };
+  /** The Pleiades' stars are set at the cluster's one measured distance (136.2 pc, Melis et al. 2014), each on its own line from
+   * the Sun. The database gives them distances from 104 to 131 pc, which would string the cluster out 80 light years deep and
+   * pull its shape apart from close by. Their brightness as seen from the Sun stays as it was */
+  const gatherPleiades = (f: Float32Array, from: number) => {
+    const c = radecToEngine(56.75, 24.12), close = Math.cos(THREE.MathUtils.degToRad(1.2));
+    for (let i = from; i < f.length / 5; i++) {
+      const o = i * 5, x = f[o], y = f[o + 1], z = f[o + 2], d = Math.hypot(x, y, z);
+      if (d < 95 || d > 150 || x * c[0] + y * c[1] + z * c[2] < close * d) continue;
+      const k = 136.2 / d;
+      f[o] = x * k; f[o + 1] = y * k; f[o + 2] = z * k; f[o + 3] -= 5 * Math.log10(k);
+    }
+  };
   const drawn = Promise.all([starsBuf, later('/data/deep/stars.json').then((r) => r.json())]).then(([buf, names]: [ArrayBuffer, [number, string][]]) => {
     starF = new Float32Array(buf);
     namesAll = names;
+    gatherPleiades(starF, 0);
     drawStars(starF, 0);
     nameStars();
   });
@@ -453,6 +466,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     const rest = new Float32Array(x.whole ? x.buf.slice(have * REC) : x.buf);
     const all = new Float32Array(starF!.length + rest.length);
     all.set(starF!); all.set(rest, starF!.length);
+    gatherPleiades(all, have);
     starF = all;
     drawStars(all, have);
     comeUp('stars');

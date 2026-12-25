@@ -807,6 +807,37 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     const r = sub(ORION, cam), dd = len(r), k = 1e7 / dd;
     orion.position.set(r[0] * k, r[1] * k, r[2] * k); orion.scale.set(orionW * k, orionW * k, 1); orion.quaternion.copy(camera.quaternion);
   };
+  // ---- the Pleiades' blue dust: the haze of a real photograph (NOIRLab, WIYN telescope), with the stars and the telescope's
+  // cross-shaped spikes taken out, since our own stars stand in their places. Lined up on ten of the cluster's stars: the
+  // picture's right is north and its top east, 1.145 by 0.836 degrees about RA 56.582, Dec 24.101. Laid flat at the cluster's
+  // distance, so it fades as you come round to see it edge on
+  const HAZE_AT = add(sunPos, scale(radecToEngine(56.582, 24.101), 136.2 * PC));
+  const hazeW = 136.2 * PC * 2 * Math.tan(THREE.MathUtils.degToRad(1.145 / 2)), hazeH = 136.2 * PC * 2 * Math.tan(THREE.MathUtils.degToRad(0.836 / 2));
+  const hazeFront = norm(sub(sunPos, HAZE_AT)), hazeNorth = norm(sub(radecToEngine(56.582, 24.111), radecToEngine(56.582, 24.091)));
+  const hazeTurn = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(
+    new THREE.Vector3(...hazeNorth), new THREE.Vector3(...hazeFront).cross(new THREE.Vector3(...hazeNorth)), new THREE.Vector3(...hazeFront)));
+  let haze: THREE.Mesh | null = null, hazeMat: THREE.MeshBasicNodeMaterial | null = null, hazeLoading = false;
+  const hazePhoto = (cam: V3) => {
+    const LY9 = 9.4607e15, r = sub(HAZE_AT, cam), d = len(r);
+    const face = Math.abs(vdot(norm(r), hazeFront));
+    const a = (1 - smooth(100 * LY9, 350 * LY9, d)) * smooth(1.5 * LY9, 6 * LY9, d) * smooth(0.45, 0.85, face);
+    if (a <= 0.001) { if (haze) haze.visible = false; return; }
+    if (!hazeLoading) {
+      hazeLoading = true;
+      new THREE.TextureLoader().load('/textures/pleiades-haze.webp', (t) => {
+        t.colorSpace = THREE.SRGBColorSpace;
+        hazeMat = new THREE.MeshBasicNodeMaterial({ transparent: true, opacity: 0, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
+        hazeMat.colorNode = texture(t, uv());
+        haze = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), hazeMat);
+        haze.frustumCulled = false; haze.renderOrder = -2; local.add(haze);
+      });
+    }
+    if (!haze || !hazeMat) return;
+    haze.visible = true; hazeMat.opacity = a;
+    // drawn close and scaled to match, as the Orion Nebula is
+    const k = 1e7 / d;
+    haze.position.set(r[0] * k, r[1] * k, r[2] * k); haze.scale.set(hazeW * k, hazeH * k, 1); haze.quaternion.copy(hazeTurn);
+  };
   const PLANET_NAMES: Record<string, string> = { mercury: 'Mercury', venus: 'Venus', earth: 'Earth', mars: 'Mars', jupiter: 'Jupiter', saturn: 'Saturn', uranus: 'Uranus', neptune: 'Neptune' };
 
   const maxRatio = Math.min(devicePixelRatio, 2);
@@ -860,7 +891,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     'solar-system': 'The Kuiper belt is drawn from a model; its bodies are far too small to see from here',
     'oort-cloud': 'The Oort cloud is drawn from a model; nobody has seen it, only comets that come from it',
     neighbourhood: 'Real stars at their measured distances. Stars whose distance is not known are left out',
-    'night-sky': 'Real stars at their measured distances, seen from outside the sky. The Pleiades and the Orion Nebula are each placed by one measured distance',
+    'night-sky': 'Real stars at their measured distances, seen from outside the sky. The Pleiades and the Orion Nebula are each placed by one measured distance. The blue dust is from a photograph, laid flat',
     'milky-way': 'The galaxy’s shape is reconstructed from measurements made from inside it, because no one has seen it from outside. It is a model, and its points of light stand in for stars: they are not real ones',
     'local-group': 'Andromeda, Triangulum and the Magellanic Clouds are models, placed and tilted as measured',
     'cosmic-web': 'Real SDSS galaxies. Distances are approximate, worked out from redshift at 70 km/s per megaparsec. Blank sky was not surveyed. Galaxies in crowded places are drawn brighter, with a glow. Of the clusters named, only Coma stands out in this survey. The other names mark measured places, and the galaxies behind them are further off',
@@ -1212,6 +1243,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     orbitMat.opacity = (fine ? 0 : 0.22) * wide * (1 - smooth(50, 160, biggestPx)) * smooth(300, 3000, nearestR) * smooth(0.03, 0.16, tipped);
     orbits.visible = orbitMat.opacity > 0.001;
     orionPhoto(len(sub(ORION, cam)), cam);
+    hazePhoto(cam);
     if (orbits.visible) orbits.position.set(-cam[0], -cam[1], -cam[2]);
     // names: in the wide views, and for any planet that is no more than a dot from here, so there is always something to click
     const named = (p: string) => {
@@ -1494,7 +1526,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     const above = Math.max(0, len(sub(held.centre(), cam)) - held.radius - (held.radius > 0 ? held.ground?.(norm(sub(cam, held.centre()))) ?? 0 : 0));
     o.onReadout?.({
       ...(pb ? { pull: { ...pb, rings } } : {}),
-      alt: f.alt, speed: f.speed, closing: f.closing, coasting: f.coasting, gear: flight.gear, mode: f.mode, arriving: f.arriving, secsLeft: f.secsLeft,
+      // (out among the places the readout says how far you are from the Sun, whatever else happens to be nearest)
+      alt: farNow && f.mode !== 'cruise' ? len(sub(cam, sunPos)) : f.alt, speed: f.speed, closing: f.closing, coasting: f.coasting, gear: flight.gear, mode: f.mode, arriving: f.arriving, secsLeft: f.secsLeft,
       turning: f.turning, toGo: f.toGo, winding: f.winding, gone: f.gone, endFromSun: f.endFromSun,
       target: farNow ? PLACE_NAMES[farNow.id] : systems.name(nearId) ?? craft.name(nearId) ?? system.body(nearId)?.name ?? nearId,
       // measured to the surface that is drawn (hills, or a flattened globe), so it reads the same circling as flying
@@ -1599,7 +1632,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       dir: () => { const m = deep.lgCentre(); const line = m ? norm(sub(m, GAL_CENTRE)) : GAL_X; return norm(add(norm(cross(line, GAL_Z)), scale(GAL_Z, 0.6))); },
     },
     // two famous places inside the Milky Way. Each is one measured distance (see the sources page); the stars are the catalogue's own
-    pleiades: { centre: () => add(sunPos, scale(radecToEngine(56.75, 24.12), 136.2 * PC)), dist: ly(60), dir: () => norm(add(scale(radecToEngine(56.75, 24.12), -1), [0, 0.15, 0])) },
+    pleiades: { centre: () => add(sunPos, scale(radecToEngine(56.75, 24.12), 136.2 * PC)), dist: ly(20), dir: () => scale(radecToEngine(56.75, 24.12), -1) },
     'orion-nebula': { centre: () => add(sunPos, scale(radecToEngine(83.82, -5.39), 388 * PC)), dist: ly(30), dir: () => norm(add(scale(radecToEngine(83.82, -5.39), -1), [0, 0.15, 0])) },
     // 500 million light years from the Sun, looking past it into the middle of the northern part of the survey. Looking straight at the Sun
     // from above the supergalactic plane, as this did, most of the picture was sky the survey never covered
