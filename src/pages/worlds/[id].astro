@@ -364,15 +364,17 @@ const moonR2 = MOON_KM * sk2;
     .world-record .wo-size, .world-record .wo-orbit { margin: .4rem 0 2.2rem; }
     .world-record .last { order: 200; }
     .draw-pair { grid-template-columns: minmax(0, 1fr); }
-    /* a second photograph waits for the first paragraph, and a third for the second, so they never stand one on another */
+    /* the one photograph in the words waits for the first paragraph */
     .world-record .prose:has(> .closeup) { display: flex; flex-direction: column; }
     .world-record .prose > .op-globe { order: 1; margin-bottom: 1.4rem; }
     .world-record .prose > .op-globe ~ p:nth-of-type(n+2) { order: 2; }
-    .world-record .with-side .prose > .closeup:not(.op-globe) { order: 1; margin-bottom: 1.4rem; }
-    .world-record .with-side .prose > .closeup:not(.op-globe) ~ p:nth-of-type(n+2) { order: 2; }
-    .world-record .with-side .prose:has(> .closeup:not(.op-globe)) > .op-globe { order: 3; }
-    .world-record .with-side .prose > .closeup:not(.op-globe) ~ p:nth-of-type(n+3) { order: 4; }
   }
+  /* under a close view, a second photograph waits for the first paragraph, and a third for the second, so they never stand one on another */
+  .world-record .with-side .prose { display: flex; flex-direction: column; }
+  .world-record .with-side .prose > .closeup { order: 1; margin: .4rem 0 1.8rem; }
+  .world-record .with-side .prose > .closeup ~ p:nth-of-type(n+2) { order: 2; }
+  .world-record .with-side .prose:has(> .closeup:not(.op-globe)) > .op-globe { order: 3; margin-top: 1.6rem; }
+  .world-record .with-side .prose > .closeup:not(.op-globe) ~ p:nth-of-type(n+3) { order: 4; }
   .wo-data { font: 300 .9375rem/1.5 var(--r-serif); color: var(--ink-faint); margin: .75rem 0 0; }
   .wo-orbit { margin: 0; }
   .wo-rate { display: flex; align-items: center; gap: 1rem; margin: .6rem 0 0; font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); }
