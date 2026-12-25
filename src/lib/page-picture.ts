@@ -1,4 +1,4 @@
-// The page's own picture. A lesson says which is its own (much of its art is drawn by script); on other pages it is
+// For search's card, which has the best match's page open: that page's own picture. A lesson says which is its own (much of its art is drawn by script); on other pages it is
 // the first photograph, leaving out the pictures that lead on to other pages.
 export function ownImage(page: Element): string | undefined {
   const said = page.querySelector('[data-own-cover]')?.getAttribute('data-own-cover');
@@ -7,13 +7,7 @@ export function ownImage(page: Element): string | undefined {
     .map((i) => i.getAttribute('src') ?? '').find((s) => /^\/img\/(?!video)[^$]+$/.test(s));
 }
 
-// The picture a page of ours opens with, read from the page itself, so a list can show it without a second record of
-// which picture belongs where. A page with no photograph of its own (a star) gives the colour of its light instead.
-export async function pagePicture(url: string): Promise<{ src?: string; light?: string } | null> {
-  const r = await fetch(url).catch(() => null);
-  if (!r?.ok) return null;
-  const page = new DOMParser().parseFromString(await r.text(), 'text/html').querySelector('main');
-  if (!page) return null;
-  const src = ownImage(page);
-  return src ? { src } : { light: page.querySelector('.swatches i')?.getAttribute('style')?.match(/rgb\([\d,]+\)/)?.[0] ?? '#fff4dd' };
-}
+// The pictures of the pages that can be saved, from one list made when the site is built (scripts/page-pictures.mjs).
+// It is the same for every reader, so showing a list of saved pages asks for none of those pages.
+let list: Promise<Record<string, string>> | null = null;
+export const pagePictures = (): Promise<Record<string, string>> => (list ??= fetch('/pictures.json').then((r) => (r.ok ? (r.json() as Promise<Record<string, string>>) : {})).catch((): Record<string, string> => ({})));

@@ -2,7 +2,7 @@
 title: "Privacy policy"
 description: "What personal data Heliocodex handles, why, who sees it, how long it is kept and what your rights are. In short, almost none."
 lead: "Heliocodex is built so that it does not need to know who you are. This page says exactly what does reach us, what stays on your own device, and what you can do about either."
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 <div class="short-version">
@@ -13,7 +13,7 @@ updated: 2026-12-24
 - This site sets no cookies and shows no adverts of its own (a YouTube video you choose to play may show its own). It counts visits with Cloudflare Web Analytics, which uses no cookies and doesn't follow you from one visit to the next. You can switch even that off, and it respects your browser's Do Not Track and Global Privacy Control settings. Nothing you do here is profiled.
 - Our web host, Cloudflare, sees your IP address and basic technical details when your browser asks for a page. That is how every website works. We don't download, keep or look at those logs.
 - The sky map can use your position, but only if you tap "Use where I am" and your browser says yes. The position is worked out in your browser and we don't receive it, except through some older copied sky map links (see section 4). It is remembered on your device so that other pages can use it, and you can remove it with "Forget my place".
-- You can save pages and mark lessons as read. Those choices are kept in your own browser only, never sent to us, and you can remove them on the Saved and read page.
+- You can save pages and mark lessons as read. Those choices are kept in your own browser. We keep no copy of them, and you can remove them on the Saved and read page. That page loads the small pictures for them from our site, as any page does.
 - If you email us, we use what you send to reply and keep a record of the conversation.
 - We never sell personal data and we don't share it with advertisers.
 - You have rights over your data, including to see it, correct it and have it deleted. Email privacy@fallinghippo.com and a person will deal with it.
@@ -157,7 +157,7 @@ Heliocodex sets no cookies. It keeps up to eight small things in your browser, a
 - a short list in local storage of the pages you saved and the lessons you marked as read, used to offer you the next lesson and to ask you questions from ones you have read, which exists only once you press "Save this page" or "Mark this lesson as read"; and
 - a note in local storage that says you have chosen not to be counted, which exists only if you use the switch on the cookies page.
 
-None of them is used for advertising or tracking, and none is sent to us. You can remove the first with **Forget my place**, the saved pages and read lessons on the [Saved and read](/saved) page, or all of them by clearing this site's data in your browser.
+None of them is used for advertising or tracking, and we keep no copy of any of them. You can remove the first with **Forget my place**, the saved pages and read lessons on the [Saved and read](/saved) page, or all of them by clearing this site's data in your browser.
 
 The site also reads a few facts about your device inside your browser, such as the size of the screen, whether you use a touch screen, how much memory and how many processor cores it has, whether it can run WebGPU or WebGL, whether you have asked for reduced motion and the time zone it is set to. They decide how detailed to make the 3D scenes and which city to guess. They stay in your browser.
 
@@ -289,6 +289,7 @@ You also have the right to complain to the Information Commission, which regulat
 
 We review this policy at least once a year and whenever we change how the site handles personal data. If we make a change, we'll update this page before the change takes effect and change the date at the top. If a change significantly affects how we use data we already hold about you, and we have your contact details, we'll tell you directly. Earlier versions are available on request.
 
+- **25 December 2026.** Said that the Saved and read page loads small pictures for what you saved from our site, and that we keep no copy of the list.
 - **24 December 2026.** Said that an older sky map link sends the place in it to our host when it is opened, and that new links do not.
 - **23 December 2026.** Added the "Reduce motion" switch, which keeps one word in your browser.
 - **23 December 2026.** Said that your list of read lessons is also used to ask you questions from them on later lessons in a route.

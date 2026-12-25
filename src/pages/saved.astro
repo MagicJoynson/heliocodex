@@ -13,7 +13,7 @@ const lessons = (await allLessons()).map((l) => ({ id: l.id, title: l.data.title
   <header class="reading-head">
     <p class="label"><a href="/learn">Learn</a> / Saved and read</p>
     <h1>Saved and read</h1>
-    <p class="lead">The pages you have saved and the lessons you have marked as read. The list is kept in this browser on this device and never sent to us, and you can wipe it below.</p>
+    <p class="lead">The pages you have saved and the lessons you have marked as read. The list is kept in this browser on this device. We keep no copy of it, and you can wipe it below.</p>
   </header>
 
   <script id="lesson-list" type="application/json" set:html={JSON.stringify(lessons)} />
@@ -51,7 +51,7 @@ const lessons = (await allLessons()).map((l) => ({ id: l.id, title: l.data.title
   <section class="row" aria-labelledby="wipe-h">
     <div class="hang"><h2 id="wipe-h">Keeping and forgetting</h2></div>
     <div class="prose">
-      <p>This list lives in your browser’s local storage, under the name <code>heliocodex-saved</code>. It holds the addresses and titles of the pages you saved and the names of the lessons you marked, and nothing else: no dates, no account, no count of how long you read. It exists only once you press one of those buttons. To show the pictures, this page asks our site for each saved page and picture as you reach it, as your browser does when you open them. We never receive the list itself, so we cannot recover it, and it will not follow you to another browser or device. Clearing this site’s data in your browser removes it too. Details are on the <a href="/cookies">cookies and storage page</a>.</p>
+      <p>This list lives in your browser’s local storage, under the name <code>heliocodex-saved</code>. It holds the addresses and titles of the pages you saved and the names of the lessons you marked, and nothing else: no dates, no account, no count of how long you read. It exists only once you press one of those buttons. This page loads the small pictures for your saved pages, next lesson and routes from our site, as any page does. We keep no copy of the list, so we cannot recover it, and it will not follow you to another browser or device. Clearing this site’s data in your browser removes it too. Details are on the <a href="/cookies">cookies and storage page</a>.</p>
       <div class="sv-wipe">
         <button type="button" class="sv-btn" id="sv-forget" hidden>Forget everything on this page</button>
         <span class="sv-confirm" id="sv-confirm" hidden>
@@ -90,6 +90,7 @@ const lessons = (await allLessons()).map((l) => ({ id: l.id, title: l.data.title
   .sv-cards .sv-bar { margin: .5rem 0 0; }
   .sv-pics a { gap: 1.1rem; padding: .5rem 0; }
   .sv-pic { flex: none; display: grid; place-items: center; width: 4.5rem; height: 4.5rem; overflow: hidden; border-radius: 2px; background: #000; }
+  .sv-pic.none { background: rgba(236,231,220,.07); }
   .sv-pic img { width: 100%; height: 100%; object-fit: cover; }
   .sv-pic.light::before { content: ''; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: radial-gradient(circle, #fff, var(--light, #fff4dd) 62%); box-shadow: 0 0 1.2rem .4rem color-mix(in srgb, var(--light, #fff4dd) 40%, transparent); }
   .sv-next { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 1.4rem; align-items: center; max-width: 40rem; text-decoration: none; }
@@ -118,7 +119,7 @@ const lessons = (await allLessons()).map((l) => ({ id: l.id, title: l.data.title
 </style>
 
 <script>
-  import { pagePicture } from '../lib/page-picture';
+  import { pagePictures } from '../lib/page-picture';
   import { load, write, clearAll, toggleSaved, toggleRead, onChange, announce } from '../lib/keep';
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const lessons: { id: string; title: string }[] = JSON.parse($('lesson-list').textContent || '[]');
@@ -129,20 +130,15 @@ const lessons = (await allLessons()).map((l) => ({ id: l.id, title: l.data.title
 
   // Every piece of text is set as text, never as markup: what is stored is shown, not run.
   const routes: { id: string; name: string; src: string; lessons: string[] }[] = JSON.parse($('route-list').textContent || '[]');
-  const pictures = new Map<string, ReturnType<typeof pagePicture>>();
+  // the small pictures load as they come into view, as on any page; a lesson with no picture of its own keeps a plain space
   const picture = (path: string) => {
     const box = document.createElement('span'); box.className = 'sv-pic'; box.setAttribute('aria-hidden', 'true');
-    // asked for only when its row is near the window, so a long list does not fetch every page at once
-    const near = new IntersectionObserver((seen) => {
-      if (!seen.some((e) => e.isIntersecting)) return;
-      near.disconnect();
-      if (!pictures.has(path)) pictures.set(path, pagePicture(path));
-      pictures.get(path)!.then((p) => {
-        if (p?.src) { const img = document.createElement('img'); img.src = p.src; img.alt = ''; box.append(img); }
-        else if (p?.light) { box.classList.add('light'); box.style.setProperty('--light', p.light); }
-      });
-    }, { rootMargin: '300px' });
-    near.observe(box);
+    pagePictures().then((all) => {
+      const p = all[path.replace(/\/$/, '')] ?? '';
+      if (p.startsWith('rgb')) { box.classList.add('light'); box.style.setProperty('--light', p); }
+      else if (p) { const img = document.createElement('img'); img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; img.src = p; box.append(img); }
+      else box.classList.add('none');
+    });
     return box;
   };
   const row = (href: string | null, text: string, remove: () => void, what: string, pictured = false) => {
@@ -165,7 +161,7 @@ const lessons = (await allLessons()).map((l) => ({ id: l.id, title: l.data.title
     $('sv-next-row').hidden = !nx;
     if (nx) {
       $<HTMLAnchorElement>('sv-next').href = `/learn/${nx.id}`; $('sv-next-t').textContent = nx.title; $('sv-next-q').textContent = nx.ask;
-      const img = $<HTMLImageElement>('sv-next-pic'); img.hidden = !nx.pic; if (nx.pic) img.src = nx.pic;
+      const img = $<HTMLImageElement>('sv-next-pic'); img.hidden = !nx.pic; if (nx.pic) pagePictures().then((all) => { img.src = all[`/learn/${nx.id}`] || (nx.pic ?? ''); });
     }
     const started = routes.map((r) => ({ ...r, done: r.lessons.filter((id) => known.includes(id)).length })).filter((r) => r.done > 0).sort((a, b) => b.done / b.lessons.length - a.done / a.lessons.length).slice(0, 4);
     $('sv-routes-row').hidden = started.length === 0;
