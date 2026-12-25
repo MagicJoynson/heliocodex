@@ -1989,17 +1989,17 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-43',
-    checked: { what: 'Distance', on: '24 December 2026' },
+    checked: { what: 'Distance', on: '25 December 2026', by: 'the 2017 paper' },
     name: 'Messier 43',
     kind: 'Star-forming nebula',
-    summary: 'Messier 43 is a star-forming nebula in the constellation Orion, 1,600 light years away by NASA’s figure, next to the Orion Nebula.',
+    summary: 'Messier 43 is a star-forming nebula in the constellation Orion, about 1,300 light years away, next to the Orion Nebula.',
     lead: 'A small star-forming nebula that sits beside the Orion Nebula.',
     constellation: 'Orion',
     m: 43,
-    ly: 1600,
+    ly: 1300,
     also: 'M43 Messier 43 De Mairan’s Nebula Orion nebula',
     cells: [
-      { key: 'distance', value: 'About 1,600', unit: 'light years', note: 'NASA’s Messier catalogue figure. ESA/Hubble gives about 1,400 for the Orion molecular cloud complex it belongs to.' },
+      { key: 'distance', value: 'About 1,300', unit: 'light years', note: 'The distance of the Orion Nebula beside it, whose stars are 388 ± 5 parsecs away, about 1,265 light years (Kounkel and others 2017). NASA’s Messier page says 1,600, and ESA/Hubble about 1,400 for the whole cloud complex.' },
       { key: 'type', value: 'Nebula', note: 'A cloud of gas and dust in which stars are forming.' },
       { key: 'found', label: 'Recognised', value: '1731', note: 'As a distinct nebula by the French astronomer Jean-Jacques d’Ortous de Mairan, NASA says.' },
     ],
@@ -2008,7 +2008,7 @@ export const DEEP_SKY: DeepSky[] = [
         title: 'What it is',
         paras: [
           'Messier 43, which ESA/Hubble calls De Mairan’s Nebula, is a star-forming nebula in Orion. It is the neighbour of the Orion Nebula (M42), separated from it only by a dark dust lane. NASA says the French astronomer Jean-Jacques d’Ortous de Mairan recognised it as a distinct nebula in 1731.',
-          'NASA gives its distance as 1,600 light years. ESA gives about 1,400 for the whole Orion molecular cloud complex, which it calls one of the closest massive star-forming regions to Earth.',
+          'It has no separate measurement here, so we give it the distance of the Orion Nebula next to it, about 1,300 light years. That comes from radio positions of young stars there, published in 2017. NASA’s Messier page says 1,600. ESA gives about 1,400 for the whole Orion molecular cloud complex, which it calls one of the closest massive star-forming regions to Earth.',
         ],
       },
       {
@@ -2032,6 +2032,7 @@ export const DEEP_SKY: DeepSky[] = [
     },
     lessons: ['nebulae-and-star-birth'],
     sources: [
+      { label: 'Kounkel and others 2017, GOBELINS survey (arXiv 1609.04041)', url: 'https://arxiv.org/abs/1609.04041' },
       { label: 'NASA, Hubble Messier catalog: M43', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-43/' },
       { label: 'ESA/Hubble, potw1109a: Orion’s lesser-known nebula takes centre stage', url: 'https://esahubble.org/images/potw1109a/' },
     ],
@@ -4194,25 +4195,25 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-78',
-    checked: { what: 'Distance and size', on: '24 December 2026' },
+    checked: { what: 'Distance', on: '25 December 2026', by: 'the 2017 paper' },
     name: 'Messier 78',
     kind: 'Reflection nebula',
-    summary: 'Messier 78 is the brightest diffuse reflection nebula in the sky, about 1,600 light years away and around 4 light years across, in the Orion complex.',
+    summary: 'Messier 78 is the brightest diffuse reflection nebula in the sky, about 1,300 light years away and around 3 light years across, in the Orion complex.',
     lead: 'The brightest reflection nebula in the sky, part of Orion’s star-forming region.',
     constellation: 'Orion',
     m: 78,
-    ly: 1600,
+    ly: 1300,
     also: 'M78 Messier 78 NGC 2068 reflection nebula Orion',
     cells: [
-      { key: 'distance', value: 'About 1,600', unit: 'light years' },
-      { key: 'size', value: 'Around 4', unit: 'light years across' },
+      { key: 'distance', value: 'About 1,300', unit: 'light years', note: 'Young stars in it are 388 ± 10 parsecs away, about 1,265 light years (Kounkel and others 2017, from radio positions). NASA’s and NOIRLab’s pages say about 1,600.' },
+      { key: 'size', value: 'Around 3', unit: 'light years across', note: 'NOIRLab gives around 4 at the older distance of 1,600 light years. At this distance that is a little over 3.' },
       { key: 'type', value: 'Reflection nebula', note: 'A cloud of dust that shines by reflecting the light of nearby stars.' },
     ],
     chapters: [
       {
         title: 'What it is',
         paras: [
-          'Messier 78 (NGC 2068) is a cloud of dust that shines by reflecting the light of nearby stars. It is the brightest nebula of this kind in the sky. It lies about 1,600 light years away and is around 4 light years across.',
+          'Messier 78 (NGC 2068) is a cloud of dust that shines by reflecting the light of nearby stars. It is the brightest nebula of this kind in the sky. It lies about 1,300 light years away, as far as the Orion Nebula, and is around 3 light years across.',
           'It is part of the Orion complex, a large region of gas and dust where stars are forming.',
         ],
       },
@@ -4230,6 +4231,7 @@ export const DEEP_SKY: DeepSky[] = [
     },
     lessons: ['nebulae-and-star-birth'],
     sources: [
+      { label: 'Kounkel and others 2017, GOBELINS survey (arXiv 1609.04041)', url: 'https://arxiv.org/abs/1609.04041' },
       { label: 'NOIRLab, image noao-m78: M78', url: 'https://noirlab.edu/public/images/noao-m78/' },
     ],
   },
@@ -4962,8 +4964,11 @@ export const DEEP_SKY: DeepSky[] = [
     lead: 'A round shell of gas about three light years across, thrown off by a dying star about 6,000 years ago.',
     constellation: 'Ursa Major',
     m: 97,
+    ly: 2600,
     also: 'M97 Messier 97 Owl Nebula NGC 3587 planetary nebula Ursa Major',
     cells: [
+      { key: 'distance', value: 'About 2,600', unit: 'light years', note: 'NOIRLab’s figure. Distances to nebulae like this one are hard to measure, and other published figures differ.' },
+      { key: 'size', value: 'About 3', unit: 'light years across', note: 'NOIRLab’s figure, at that distance.' },
       { key: 'type', value: 'Planetary nebula', note: 'A shell of gas thrown off by a dying star.' },
     ],
     chapters: [

@@ -17,6 +17,10 @@ export interface OpenPhoto {
   at: string;
   /** how far the picture is moved to the right on a wide window, as a share of the window: for a whole globe on black, so the name stands beside it */
   shift?: number;
+  /** a whole globe on black: on a phone no shade may cut across its lower edge */
+  ball?: boolean;
+  /** how far the shade behind the name reaches on a wide window, where the usual reach would cut across the subject */
+  reach?: string;
   /** how strong the shade behind the name is on a wide window: half for a globe, whose name stands on black, and full for the rest */
   shade?: number;
   /** what we changed, for the licences that ask for it */
@@ -152,7 +156,7 @@ export const OPEN_PHOTOS: Record<string, OpenPhoto> = {
     changed: 'cut down in size, with the faint sky round the nebula faded into black',
   },
   io: {
-    width: 2560, height: 1969, tallWidth: 1170, tallHeight: 1170, widest: 1.3, under: .34, at: '50% 50%', middle: [.5, .5], shift: .13,
+    width: 2560, height: 1969, tallWidth: 1170, tallHeight: 1170, widest: 1.3, under: .34, at: '50% 50%', middle: [.5, .5], shift: .13, ball: true,
     alt: 'Io as a yellow, orange and pale green globe dotted with black spots and red rings.',
     kind: 'photograph', kindSays: 'A photograph, stitched together from many.',
     caption: 'Io, from NASA’s Galileo spacecraft on 3 July 1999, in colours close to what the eye would see. The dark spots are volcanoes.',
@@ -160,7 +164,7 @@ export const OPEN_PHOTOS: Record<string, OpenPhoto> = {
     changed: 'cut down in size, with black added round the edge',
   },
   enceladus: {
-    width: 2560, height: 1969, tallWidth: 1170, tallHeight: 1366, widest: 1.3, under: .24, at: '50% 50%', middle: [.5, .55], shift: .13,
+    width: 2560, height: 1969, tallWidth: 1170, tallHeight: 1366, widest: 1.3, under: .3, at: '50% 50%', middle: [.5, .55], shift: .13, ball: true,
     alt: 'A white, icy globe, smooth in places and cratered in others, with long blue-green cracks running down to its south pole.',
     kind: 'photograph', kindSays: 'A photograph, stitched together from many, with the colours changed.',
     caption: 'Enceladus from NASA’s Cassini spacecraft on 14 July 2005, made from 21 pictures. Ultraviolet and infrared light were added, which turns the long cracks blue: the ice there has coarser grains.',
@@ -177,7 +181,7 @@ export const OPEN_PHOTOS: Record<string, OpenPhoto> = {
     changed: 'cut down in size, with black added round the edge',
   },
   pluto: {
-    width: 2560, height: 2048, tallWidth: 1170, tallHeight: 1170, widest: 1.25, under: .32, at: '50% 50%', middle: [.52, .52], shift: .13,
+    width: 2560, height: 2048, tallWidth: 1170, tallHeight: 1170, widest: 1.25, under: .32, at: '50% 50%', middle: [.52, .52], shift: .13, ball: true,
     alt: 'The globe of Pluto: a large pale, smooth, heart-shaped plain on the right, dark reddish ground at the lower left, and cratered country round the rest.',
     kind: 'photograph', kindSays: 'A photograph, with the colours stretched.',
     caption: 'Pluto on 14 July 2015, from NASA’s New Horizons spacecraft, which combined blue, red and infrared pictures. The colours are enhanced so that the differences between one kind of ground and another show up. The pale heart is Sputnik Planitia.',
@@ -185,7 +189,7 @@ export const OPEN_PHOTOS: Record<string, OpenPhoto> = {
     changed: 'cut down in size, with black added at the sides',
   },
   charon: {
-    width: 2500, height: 2000, tallWidth: 1170, tallHeight: 1196, widest: 1.25, under: .32, at: '50% 50%', middle: [.48, .48], shift: .13,
+    width: 2500, height: 2000, tallWidth: 1170, tallHeight: 1196, widest: 1.25, under: .32, at: '50% 50%', middle: [.48, .48], shift: .13, ball: true,
     alt: 'A grey globe with a rust-red cap at the top, a broad belt of cracked ground across its middle and craters scattered below.',
     kind: 'photograph', kindSays: 'A photograph, with the colours stretched.',
     caption: 'Charon just before the closest approach of NASA’s New Horizons spacecraft on 14 July 2015. Blue, red and infrared pictures were combined, and the colours are enhanced to bring out differences in the ground.',
@@ -311,7 +315,7 @@ export const OPEN_PHOTOS: Record<string, OpenPhoto> = {
     credit: 'ESA/Hubble & NASA, M. Libralato, G. Piotto, A. Sarajedini, CC BY 4.0', source: 'https://esahubble.org/images/potm2610a/', licenceRead: '2026-12-25',
   },
   'dumbbell-nebula': {
-    width: 2100, height: 1764, tallWidth: 1170, tallHeight: 1365, widest: 3, under: .2, at: '50% 52%', middle: [.48, .47],
+    width: 2100, height: 1764, tallWidth: 1170, tallHeight: 1365, widest: 1.6, under: .2, at: '50% 28%', middle: [.48, .47], shift: .17, shade: .95, reach: '47rem',
     alt: 'A bright white and pink oval of gas inside a much wider, ragged halo of blue and red, among thousands of stars.',
     kind: 'photograph', kindSays: 'A photograph.',
     caption: 'The whole Dumbbell Nebula in light from oxygen (blue), hydrogen (red) and sulphur (green), from the Mayall telescope at Kitt Peak. The faint outer halo shows only in a long exposure.',
@@ -320,7 +324,7 @@ export const OPEN_PHOTOS: Record<string, OpenPhoto> = {
     oldPhotoIn: 'What stands out',
   },
   'messier-76': {
-    width: 2560, height: 1615, tallWidth: 1170, tallHeight: 863, widest: 2.4, under: .4, at: '50% 40%', middle: [.52, .5],
+    width: 2560, height: 1615, tallWidth: 1170, tallHeight: 863, widest: 1.62, under: .5, at: '50% 50%', middle: [.52, .5], shift: .15, shade: .45,
     alt: 'A glowing nebula with a bright pink and white bar in the middle and a round blue lobe edged with orange on each side, among stars.',
     kind: 'photograph', kindSays: 'A photograph.',
     caption: 'The Little Dumbbell from the Hubble Space Telescope. The bright bar is a ring of gas seen edge-on. Red is light from nitrogen and blue is light from oxygen.',
@@ -328,7 +332,7 @@ export const OPEN_PHOTOS: Record<string, OpenPhoto> = {
     changed: 'cut down in size',
   },
   'messier-97': {
-    width: 2257, height: 1894, tallWidth: 1170, tallHeight: 1263, widest: 1.9, under: .25, at: '50% 0%', middle: [.6, .41],
+    width: 2257, height: 1894, tallWidth: 1170, tallHeight: 1263, widest: 1.55, under: .25, at: '50% 0%', middle: [.6, .41], shift: .13, shade: .45,
     alt: 'A round pink ball of glowing gas with an orange rim and two darker patches near the middle, and a small spiral galaxy far off at the lower left.',
     kind: 'photograph', kindSays: 'A photograph.',
     caption: 'The Owl Nebula from the Gemini North telescope, with colours standing for light through different filters. The smudge at the lower left is a distant galaxy.',
@@ -377,7 +381,7 @@ export const OPEN_PHOTOS: Record<string, OpenPhoto> = {
     changed: 'cut down in size',
   },
   dione: {
-    width: 2560, height: 1969, tallWidth: 1170, tallHeight: 1134, widest: 1.3, under: .3, at: '50% 50%', middle: [.5, .5], shift: 0.13,
+    width: 2560, height: 1969, tallWidth: 1170, tallHeight: 1134, widest: 1.3, under: .3, at: '50% 50%', middle: [.5, .5], shift: 0.13, ball: true,
     alt: 'Dione as a whole pale grey ball covered in craters, with thin straight cracks near the right edge and faint bright streaks at the left.',
     kind: 'photograph', kindSays: 'A photograph, stitched together from many.',
     caption: 'Dione from NASA’s Cassini spacecraft on 11 October 2005. The thin black mark near the top is a gap between the pictures. The bright streaks at the left edge are part of its cliffs of ice.',
@@ -386,7 +390,7 @@ export const OPEN_PHOTOS: Record<string, OpenPhoto> = {
     oldPhotoIn: '*',
   },
   iapetus: {
-    width: 2560, height: 1969, tallWidth: 1170, tallHeight: 1207, widest: 1.3, under: .3, at: '50% 50%', middle: [.5, .5], shift: 0.13,
+    width: 2560, height: 1969, tallWidth: 1170, tallHeight: 1207, widest: 1.3, under: .3, at: '50% 50%', middle: [.5, .5], shift: 0.13, ball: true,
     alt: 'Iapetus as a whole ball, cream and white, with dark brown ground spreading in from the right in thousands of small patches and a huge old crater near the bottom.',
     kind: 'photograph', kindSays: 'A photograph, stitched together from many, with the colours exaggerated.',
     caption: 'The bright side of Iapetus from NASA’s Cassini spacecraft on 10 September 2007, with the dark side beginning at the right. The brown is much weaker to the eye.',
@@ -395,7 +399,7 @@ export const OPEN_PHOTOS: Record<string, OpenPhoto> = {
     oldPhotoIn: '*',
   },
   mimas: {
-    width: 2560, height: 1969, tallWidth: 1170, tallHeight: 1170, widest: 1.3, under: .32, at: '50% 50%', middle: [.53, .48], shift: 0.13,
+    width: 2560, height: 1969, tallWidth: 1170, tallHeight: 1170, widest: 1.3, under: .32, at: '50% 50%', middle: [.53, .48], shift: 0.13, ball: true,
     alt: 'A small grey moon covered in craters, with one enormous crater facing us that has steep walls and a peak in the middle.',
     kind: 'photograph', kindSays: 'A photograph, stitched together from many.',
     caption: 'Mimas from NASA’s Cassini spacecraft, released in 2010, looking straight at the crater Herschel, 130 km wide.',
@@ -404,7 +408,7 @@ export const OPEN_PHOTOS: Record<string, OpenPhoto> = {
     oldPhotoIn: '*',
   },
   tethys: {
-    width: 2560, height: 1969, tallWidth: 1170, tallHeight: 1125, widest: 1.3, under: .34, at: '50% 50%', middle: [.5, .5], shift: 0.13,
+    width: 2560, height: 1969, tallWidth: 1170, tallHeight: 1125, widest: 1.3, under: .34, at: '50% 50%', middle: [.5, .5], shift: 0.13, ball: true,
     alt: 'Tethys as a whole pale grey ball covered in craters, brightest at the lower left, with a long worn canyon down one side.',
     kind: 'photograph', kindSays: 'A photograph, stitched together from nine.',
     caption: 'Tethys from NASA’s Cassini spacecraft on 24 September 2005. The long canyon at the lower left is Ithaca Chasma.',
@@ -413,7 +417,7 @@ export const OPEN_PHOTOS: Record<string, OpenPhoto> = {
     oldPhotoIn: '*',
   },
   phobos: {
-    width: 2560, height: 1969, tallWidth: 1170, tallHeight: 1112, widest: 1.3, under: .34, at: '50% 50%', middle: [.62, .52], shift: 0.13,
+    width: 2560, height: 1969, tallWidth: 1170, tallHeight: 1112, widest: 1.3, under: .34, at: '50% 50%', middle: [.62, .52], shift: 0.13, ball: true,
     alt: 'A lumpy, reddish-brown moon with shallow grooves and small craters, and a wide crater at its right edge with paler, bluer ground beside it.',
     kind: 'photograph', kindSays: 'A photograph, with processed colour.',
     caption: 'Phobos on 23 March 2008, from the HiRISE camera on NASA’s Mars Reconnaissance Orbiter, about 6,800 km away. The big crater at the right is Stickney. The colours come from blue-green, red and near-infrared light.',
