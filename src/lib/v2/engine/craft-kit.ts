@@ -62,10 +62,10 @@ export function createKit() {
       const way: any = atan((p as any).x, (p as any).y), r: any = length((p as any).xy);
       // creases run out from the middle towards the corners: broad ones, with fine sharp ones among them
       const broad = (mx_noise_vec3 as any)(vec3(way.mul(5), r.mul(0.22), p.z.mul(3))).x;
-      const fine = float(1).sub(abs((mx_noise_vec3 as any)(vec3(way.mul(17), r.mul(0.45), p.z.mul(5))).y));
+      const fine = float(1).sub(abs((mx_noise_vec3 as any)(vec3(way.mul(11), r.mul(0.24), p.z.mul(5))).y));
       const sag = (mx_noise_vec3 as any)(p.mul(0.3)).z;
       shade = float(0.72).add(r.div(11).mul(0.3)).add(broad.mul(0.75)).add(sag.mul(0.4)).max(0.12);
-      streak = pow(fine.clamp(0, 1), float(9)).mul(smoothstep(-0.15, 0.45, (mx_noise_vec3 as any)(p.mul(0.45)).x));
+      streak = pow(fine.clamp(0, 1), float(14)).mul(smoothstep(-0.15, 0.45, (mx_noise_vec3 as any)(p.mul(0.45)).x));
     }
     if (face) {
       // the dish is made along y and then stood up, so across it is (x, -z) in the craft's own frame
@@ -97,12 +97,12 @@ export function createKit() {
     if (kind === 'mirror') {
       // a mirror shows what is round it. What it is given to show: a soft bright side of the sky, broad light and dark
       // shapes, and stars. Each segment is tipped its own way, so each shows a different piece
-      const seen: any = reflect(eye.negate(), n).add((mx_noise_vec3 as any)(p.mul(0.55)).mul(0.22));
+      const seen: any = reflect(eye.negate(), n).add((mx_noise_vec3 as any)(p.mul(0.55)).mul(0.1));
       const sweep = smoothstep(-0.1, 1, dot(seen, soft));
-      const shapes = smoothstep(-0.06, 0.1, (mx_noise_vec3 as any)(seen.mul(4.2)).x);
-      const bands = pow(float(1).sub(abs((mx_noise_vec3 as any)(seen.mul(7.5)).y)).clamp(0, 1), float(6));
+      const shapes = smoothstep(-0.05, 0.09, (mx_noise_vec3 as any)(seen.mul(2.7)).x);
+      const bands = pow(float(1).sub(abs((mx_noise_vec3 as any)(seen.mul(5)).y)).clamp(0, 1), float(10));
       const stars = smoothstep(0.66, 0.86, (mx_noise_vec3 as any)(seen.mul(46)).z);
-      const light = sweep.mul(shapes.mul(0.75).add(0.3)).add(bands.mul(0.4)).add(0.035);
+      const light = sweep.mul(shapes.mul(1.05).add(0.4)).add(pow(sweep, float(5)).mul(0.6)).add(bands.mul(0.18)).add(0.09);
       m.colorNode = base.mul(light).add(vec3(1, 0.93, 0.75).mul(stars.mul(0.9))).add(tint.mul(glint).mul(0.4)) as any;
       return m;
     }
