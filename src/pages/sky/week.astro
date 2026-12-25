@@ -177,13 +177,13 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
       if (e.kind === 'sun') { const off = offsetMin(e.at, zone) * 60000; exact = new Date(Math.round((e.at.getTime() + off) / 3600000) * 3600000 - off); }
       const moment_ = `${e.kind === 'sun' ? 'about ' : ''}${at(exact)}`;
       const time = el('time', 'when'); time.setAttribute('datetime', (look?.seen ? when : exact).toISOString());
-      time.append(el('b', undefined, dayLabel(look?.seen ? when : exact, zone)), el('span', undefined, look?.seen ? `from about ${at(when)}` : rank === 2 ? moment_ : 'not visible'));
+      time.append(el('b', undefined, dayLabel(look?.seen ? when : exact, zone)), el('span', undefined, look?.seen ? (e.kind === 'meteors' || look.until.getTime() - when.getTime() <= 3 * 3600000 ? `about ${clockIn(when, zone)} to ${at(look.until)}` : `from about ${at(when)}`) : rank === 2 ? moment_ : 'not visible'));
       const body = el('div', 'what');
       body.append(el('h3', undefined, e.title));
-      if (look?.seen) body.append(el('p', 'look', e.kind === 'meteors' ? `Look anywhere dark. The point they stream from is ${look.where}.` : `Look ${look.where}.`));
+      if (look?.seen) body.append(el('p', 'look', e.kind === 'meteors' ? `Look anywhere dark. At its best, the point they stream from is ${look.where}.` : `Look ${look.where}.`));
       else if (look) body.append(el('p', 'look', `You will not see it: ${look.why}.`));
       body.append(el('p', undefined, e.text));
-      if (rank < 2) body.append(el('p', 'exact', `${e.kind === 'meteors' ? 'Peak' : e.kind === 'moon' ? 'Exact moment' : 'Closest, or exact'}: ${dayLabel(exact, zone)}, ${moment_}`));
+      if (rank < 2) body.append(el('p', 'exact', `${e.kind === 'meteors' ? 'Peak' : 'Exact moment'}: ${dayLabel(exact, zone)}, ${moment_}`));
       const v3 = e.kind === 'planets' ? see3d(e.title, e.at) : null;
       if (v3) { const a = el('a', undefined, `See ${v3.planet} in 3D on this date`) as HTMLAnchorElement; a.href = v3.href; const sp = el('p', 'see3d'); sp.append(a); body.append(sp); }
       li.append(time, body); ol.append(li);

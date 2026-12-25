@@ -5,7 +5,7 @@ import { NAME, NAKED, SHOWERS, type Event } from './week';
 import { wayOf, heightOf } from './words';
 
 export type Look =
-  | { seen: true; from: Date; alt: number; az: number; where: string }
+  | { seen: true; from: Date; /** when daylight comes or it sinks too low */ until: Date; alt: number; az: number; where: string }
   | { seen: false; why: string };
 
 type At = (m: Moment) => { altDeg: number; azDeg: number };
@@ -41,7 +41,9 @@ export function bestLook(e: Event, lat: number, lon: number, now: Date): Look | 
   const sunMax = e.kind === 'meteors' ? -12 : /Mercury|Venus/.test(e.title) ? -4 : -6;
   type Step = { at: number; low: number; az: number };
   let darkSeen = false;
-  for (const floor of [10, 4]) {
+  // the Moon's phase shows by day too, so where no night holds it, daylight will do; a shower needs its point well up
+  const tries: [number, boolean][] = e.kind === 'meteors' ? [[10, true]] : e.kind === 'moon' ? [[10, true], [4, true], [10, false]] : [[10, true], [4, true]];
+  for (const [floor, wantsDark] of tries) {
     const windows: Step[][] = [];
     let open: Step[] | null = null;
     for (let at = Math.ceil(start / STEP) * STEP; at <= end; at += STEP) {
@@ -49,16 +51,20 @@ export function bestLook(e: Event, lat: number, lon: number, now: Date): Look | 
       const dark = toSky(sunFromEarth(m.T), m).altDeg < sunMax;
       darkSeen ||= dark;
       const pos = t.list.map((f) => f(m)), low = Math.min(...pos.map((p) => p.altDeg));
-      if (dark && low >= floor) { if (!open) windows.push((open = [])); open.push({ at, low, az: pos[0].azDeg }); }
+      if ((dark || !wantsDark) && low >= floor) { if (!open) windows.push((open = [])); open.push({ at, low, az: pos[0].azDeg }); }
       else open = null;
     }
     if (!windows.length) continue;
     // the night nearest the event's own moment
     const gap = (w: Step[]) => Math.max(0, w[0].at - e.at.getTime(), e.at.getTime() - w[w.length - 1].at);
     const night = windows.sort((a, b) => gap(a) - gap(b))[0];
-    // a shower gets better as its radiant climbs: point to the highest, others to the first good moment
-    const pick = e.kind === 'meteors' ? night.reduce((a, b) => (b.low > a.low ? b : a)) : night[0];
-    return { seen: true, from: new Date(pick.at), alt: pick.low, az: pick.az, where: `${heightOf(pick.low)} in the ${wayOf(pick.az)}` };
+    // a shower is best while its radiant is near its highest, which for most is the last hours before dawn: give those
+    // hours, not the moment of the top, which often comes minutes before daylight. The rest: from the first good moment
+    const top = night.reduce((a, b) => (b.low > a.low ? b : a)), good = Math.sin(top.low * RAD) * 0.8;
+    const span = e.kind === 'meteors' ? night.filter((s) => Math.sin(s.low * RAD) >= good) : night;
+    const pick = e.kind === 'meteors' ? top : night[0];
+    return { seen: true, from: new Date(span[0].at), until: new Date(span[span.length - 1].at + STEP), alt: pick.low, az: pick.az, where: `${heightOf(pick.low)} in the ${wayOf(pick.az)}` };
   }
-  return { seen: false, why: !darkSeen ? 'the sky does not get dark enough there just now' : `${t.name} ${t.list.length > 1 ? 'are' : 'is'} not above the horizon together with a dark enough sky` };
+  const are = t.list.length > 1 ? 'are' : 'is';
+  return { seen: false, why: e.kind === 'moon' ? 'the Moon stays too low there, or below the horizon' : !darkSeen ? 'the sky does not get dark enough there just now' : e.kind === 'meteors' ? 'the point they stream from stays too low there, or below the horizon' : `the sky is not dark at any time when ${t.name} ${are} high enough to see` };
 }
