@@ -27,11 +27,14 @@ function provTable(list: Cell[]): string {
   return `<details class="rc-all"><summary>Where these figures come from</summary><table role="table"><thead><tr><th scope="col">Figure</th><th scope="col">What it is</th><th scope="col">How it is known</th><th scope="col">Uncertainty</th><th scope="col">Source</th></tr></thead><tbody role="rowgroup">${list.filter((c) => c.prov).map((c) => row(c, c.prov!)).join('')}</tbody></table></details>`;
 }
 
+/** A note too long for half a phone screen: it would run down the page three words to a line. */
+const isLong = (note = '') => note.replace(/<[^>]+>/g, '').length > 84;
+
 /** `together`: the sources stand in one list under the sheet, not under each figure. */
 export function sheet(cells: Cell[], together = false): string {
   const have = new Map(cells.map((c) => [c.key, c]));
   const list = ORDER.filter((k) => have.has(k)).map((k) => have.get(k)!);
-  return `<dl class="rec-sheet">${list.map((c) => `<div class="rc" data-k="${c.key}"><dt>${c.label || LABEL[c.key]}</dt><dd><b>${c.value}</b>${c.unit ? ` <span>${c.unit}</span>` : ''}${c.note ? `<p>${c.note}</p>` : ''}${c.prov && !together ? provBlock(c.prov) : ''}</dd></div>`).join('')}</dl>${together ? provTable(list) : ''}`;
+  return `<dl class="rec-sheet">${list.map((c) => `<div class="rc${isLong(c.note) ? ' long' : ''}" data-k="${c.key}"><dt>${c.label || LABEL[c.key]}</dt><dd><b>${c.value}</b>${c.unit ? ` <span>${c.unit}</span>` : ''}${c.note ? `<p>${c.note}</p>` : ''}${c.prov && !together ? provBlock(c.prov) : ''}</dd></div>`).join('')}</dl>${together ? provTable(list) : ''}`;
 }
 
 /** The top of a record: where it sits, its name and kind on one line, and one sentence. */

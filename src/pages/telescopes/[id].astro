@@ -58,6 +58,9 @@ const desc = c.lead.slice(0, 158);
 </Reading>
 
 <style is:global>
+  /* the photograph comes before the figures on a phone too, whole and never past its own pixels */
+  .craft-record .rec-top > .rec-pic { order: 0; }
+  @media (max-width: 760px) { .craft-record .rec-pic img { max-width: calc(var(--w) * 1px); max-height: none; } }
   .rec-sheet dd b { white-space: normal; overflow-wrap: anywhere; }
   .rec-go a { display: inline-flex; align-items: center; min-height: 44px; padding-bottom: 0; }
 </style>
