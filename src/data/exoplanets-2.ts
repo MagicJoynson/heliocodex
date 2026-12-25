@@ -203,7 +203,7 @@ export const BATCH_2: Exoplanet[] = [
     ],
   },
   {
-    id: 'kepler-11-b', name: 'Kepler-11 b', star: 'Kepler-11', constellation: 'Cygnus',
+    id: 'kepler-11-b', go: 'sys:kepler-11.b', name: 'Kepler-11 b', star: 'Kepler-11', constellation: 'Cygnus',
     summary: 'Kepler-11 b is the innermost of six planets packed close round one star much like the Sun.',
     lead: 'The first of six planets packed close round one sun.',
     checked: { what: 'Size, mass, year and orbit', on: ON }, catalogue: from('Distance'),
@@ -265,7 +265,7 @@ export const BATCH_2: Exoplanet[] = [
     ],
   },
   {
-    id: 'kepler-90-h', name: 'Kepler-90 h', star: 'Kepler-90', constellation: 'Draco',
+    id: 'kepler-90-h', go: 'sys:kepler-90.h', name: 'Kepler-90 h', star: 'Kepler-90', constellation: 'Draco',
     summary: 'Kepler-90 h is a giant planet, the outermost of eight round a star about 2,500 light years away.',
     lead: 'The outermost of eight, a system as full as our own.',
     checked: { what: 'Distance, size and the number of planets', on: ON }, catalogue: from('Mass, year, temperature and distance from the star'),

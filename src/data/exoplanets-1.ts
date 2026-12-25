@@ -55,7 +55,7 @@ export const BATCH_1: Exoplanet[] = [
     ],
   },
   {
-    id: '55-cancri-e', name: '55 Cancri e', aliases: ['55 Cnc e', '55 Cnc Ae', 'Janssen'], star: '55 Cancri A', constellation: 'Cancer',
+    id: '55-cancri-e', go: 'sys:55-cancri.e', name: '55 Cancri e', aliases: ['55 Cnc e', '55 Cnc Ae', 'Janssen'], star: '55 Cancri A', constellation: 'Cancer',
     summary: '55 Cancri e is a rocky planet about twice as wide as the Earth that circles its star in under 18 hours, hot enough to have a sea of molten rock.',
     lead: 'A rocky world with a year shorter than a day, probably over a sea of molten rock.',
     checked: { what: 'Size, mass, year and temperature', on: ON }, catalogue: EU,
@@ -92,7 +92,7 @@ export const BATCH_1: Exoplanet[] = [
     ],
   },
   {
-    id: 'hd-189733-b', name: 'HD 189733 b', aliases: ['HD 189733 Ab'], star: 'HD 189733', constellation: 'Vulpecula',
+    id: 'hd-189733-b', go: 'sys:hd-189733.b', name: 'HD 189733 b', aliases: ['HD 189733 Ab'], star: 'HD 189733', constellation: 'Vulpecula',
     summary: 'HD 189733 b is a hot giant planet about 63 light years away that would look deep blue, probably because of clouds in its air.',
     lead: 'A giant that would look deep blue, though not because of any sea.',
     checked: { what: 'Size, mass, year, temperature and colour', on: ON }, catalogue: EU,
@@ -131,7 +131,7 @@ export const BATCH_1: Exoplanet[] = [
     ],
   },
   {
-    id: 'hd-209458-b', name: 'HD 209458 b', aliases: ['Osiris'], star: 'HD 209458', constellation: 'Pegasus',
+    id: 'hd-209458-b', go: 'sys:hd-209458.b', name: 'HD 209458 b', aliases: ['Osiris'], star: 'HD 209458', constellation: 'Pegasus',
     summary: 'HD 209458 b was the first planet seen crossing the face of its star, and the first round another star to have its air detected.',
     lead: 'The first planet seen crossing its star, and the first whose air was detected.',
     checked: { what: 'Size, mass, year and temperature', on: ON }, catalogue: EU,
@@ -170,7 +170,7 @@ export const BATCH_1: Exoplanet[] = [
     ],
   },
   {
-    id: 'beta-pictoris-b', name: 'Beta Pictoris b', aliases: ['bet Pic b', 'β Pictoris b'], star: 'Beta Pictoris', constellation: 'Pictor',
+    id: 'beta-pictoris-b', go: 'sys:beta-pictoris.b', name: 'Beta Pictoris b', aliases: ['bet Pic b', 'β Pictoris b'], star: 'Beta Pictoris', constellation: 'Pictor',
     summary: 'Beta Pictoris b is a young giant planet photographed moving round its star inside a wide disc of dust, with a day only about eight hours long.',
     lead: 'A young giant photographed on its way round its star, with a day of eight hours.',
     checked: { what: 'Mass, size and day length', on: ON }, catalogue: 'Distance, temperature and orbit from the exoplanet.eu catalogue, downloaded 23 December 2026.',
@@ -214,7 +214,7 @@ export const BATCH_1: Exoplanet[] = [
     ],
   },
   {
-    id: 'hr-8799-b', name: 'HR 8799 b', star: 'HR 8799', constellation: 'Pegasus',
+    id: 'hr-8799-b', go: 'sys:hr-8799.b', name: 'HR 8799 b', star: 'HR 8799', constellation: 'Pegasus',
     summary: 'HR 8799 b is the outermost of four giant planets photographed round a young star about 133 light years away.',
     lead: 'The outermost of four giants photographed circling one star.',
     checked: { what: 'Distance, size, mass, temperature, year and orbit', on: ON },

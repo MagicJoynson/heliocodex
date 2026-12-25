@@ -1,0 +1,24 @@
+{
+  "id": "kepler-186",
+  "name": "Kepler-186",
+  "about": "Five worlds, one where water could stay liquid",
+  "note": "Sizes and years are measured. Every look is a guess, and where each one is along its orbit is not to date",
+  "raDeg": 298.6527,
+  "decDeg": 43.955,
+  "distancePc": 172,
+  "distanceSource": "exoplanet.eu, CC BY 4.0",
+  "source": "Figures from exoplanet.eu, CC BY 4.0",
+  "sourceUrl": "https://exoplanet.eu/catalog/?query_f=Kepler-186",
+  "star": {
+    "radiusSun": 0.52,
+    "tempK": 3755
+  },
+  "incDeg": 89.96,
+  "planets": [
+    { "letter": "b", "periodDays": 3.8867907, "transitBjd": 2451545.38867907, "aAu": 0.0395, "radiusEarth": 1.06, "lightEarth": 30.8, "kind": "baked", "look": "A rocky ball", "line": "4 days a year. About as wide as the Earth." },
+    { "letter": "c", "periodDays": 7.267302, "transitBjd": 2451548.2702859, "aAu": 0.0599, "radiusEarth": 1.26, "lightEarth": 13.4, "kind": "baked", "look": "A rocky ball", "line": "7 days a year." },
+    { "letter": "d", "periodDays": 13.342996, "transitBjd": 2451554.3400972, "aAu": 0.0899, "radiusEarth": 1.4, "lightEarth": 5.94, "kind": "rocky", "look": "A rocky ball", "line": "13 days a year." },
+    { "letter": "e", "periodDays": 22.407704, "transitBjd": 2451550.601926, "aAu": 0.127, "radiusEarth": 1.27, "lightEarth": 2.98, "kind": "rocky", "look": "A rocky ball", "line": "22 days a year." },
+    { "letter": "f", "page": "kepler-186-f", "periodDays": 129.9441, "transitBjd": 2451622.96646, "aAu": 0.41, "radiusEarth": 1.17, "lightEarth": 0.286, "kind": "banded-ice", "drawnAs": {"name": "Kepler-186 f", "tempK": 200, "seed": 6}, "look": "A rocky world in the zone where water could stay liquid", "line": "130 days a year. The first Earth-sized world found where water could stay liquid." }
+  ]
+}

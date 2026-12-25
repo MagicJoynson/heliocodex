@@ -1,0 +1,21 @@
+{
+  "id": "wasp-12",
+  "name": "WASP-12",
+  "about": "A giant spiralling into its star",
+  "note": "Its size and year are measured, and the year is slowly shortening. Its look is our drawing",
+  "raDeg": 97.6375,
+  "decDeg": 29.6722,
+  "distancePc": 432.5,
+  "distanceSource": "exoplanet.eu, CC BY 4.0",
+  "source": "Figures from exoplanet.eu, CC BY 4.0",
+  "sourceUrl": "https://exoplanet.eu/catalog/?query_f=WASP-12",
+  "star": {
+    "radiusSun": 1.657,
+    "tempK": 6360
+  },
+  "incDeg": 83.4,
+  "glint": "WASP-12 A",
+  "planets": [
+    { "letter": "b", "arriveLit": 28, "page": "wasp-12-b", "periodDays": 1.09141937, "transitBjd": 2457103.2, "aAu": 0.02344, "radiusEarth": 21.3, "lightEarth": 7370.0, "kind": "dark", "drawnAs": {"name": "WASP-12 b", "tempK": 2593, "seed": 2}, "look": "A very dark giant, hot enough to glow", "say": "A giant on its way into its star: the look is our drawing. Its year is measured and slowly shortening", "line": "A year of 26 hours. Nearly twice as wide as Jupiter." }
+  ]
+}

@@ -326,7 +326,7 @@ export const BATCH_4: Exoplanet[] = [
     ],
   },
   {
-    id: 'wasp-12-b', name: 'WASP-12 b', star: 'WASP-12', constellation: 'Auriga',
+    id: 'wasp-12-b', go: 'sys:wasp-12.b', name: 'WASP-12 b', star: 'WASP-12', constellation: 'Auriga',
     summary: 'WASP-12 b is a hot giant planet whose orbit is measurably shrinking, so that it is on course to fall into its star.',
     lead: 'A giant spiralling slowly into its star.',
     checked: { what: 'The shrinking orbit', on: ON }, catalogue: from('Distance, size, mass and temperature'),

@@ -13,6 +13,6 @@
   "sourceUrl": "https://arxiv.org/abs/2011.06215",
   "star": { "radiusSun": 1.497, "tempK": 8090 },
   "planets": [
-    { "letter": "b", "periodDays": 8864, "transitBjd": 2455000, "aAu": 9.9, "radiusEarth": 16.4, "radiusEstimated": true, "lightEarth": 0.09, "kind": "young", "say": "A young giant still hot from its making: its look is our drawing. Its orbit is measured; its size is estimated", "look": "A young giant ball of gas about one and a half times as wide as Jupiter, glowing with its own heat", "line": "About 24 years to go round, about as far out as Saturn is from the Sun." }
+    { "letter": "b", "page": "beta-pictoris-b", "periodDays": 8864, "transitBjd": 2455000, "aAu": 9.9, "radiusEarth": 16.4, "radiusEstimated": true, "lightEarth": 0.09, "kind": "young", "say": "A young giant still hot from its making: its look is our drawing. Its orbit is measured; its size is estimated", "look": "A young giant ball of gas about one and a half times as wide as Jupiter, glowing with its own heat", "line": "About 24 years to go round, about as far out as Saturn is from the Sun." }
   ]
 }
