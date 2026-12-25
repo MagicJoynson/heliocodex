@@ -428,15 +428,24 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     }
     starSprites.push(points(n, starMaterial(pos, col, from ? restGain : starsGain, from), -10));
   };
-  /** The Pleiades' stars are set at the cluster's one measured distance (136.2 pc, Melis et al. 2014), each on its own line from
-   * the Sun. The database gives them distances from 104 to 131 pc, which would string the cluster out 80 light years deep and
-   * pull its shape apart from close by. Their brightness as seen from the Sun stays as it was */
+  /**
+   * The Pleiades' stars are set about the cluster's one measured distance (136.2 pc, Melis et al. 2014), each on its own line
+   * from the Sun, so their shape from the Earth is exact. How far in front of or behind the middle each one stands is drawn,
+   * not measured: the database gives 104 to 131 pc, a string 80 light years deep, while the real cluster is about as deep as
+   * it is wide. The bright stars are kept near the middle (within 0.6 pc) so that the shape still reads from close by; the
+   * fainter ones fill a ball 2.85 pc in radius, the reach of the stars gathered here. Brightness from the Sun is unchanged
+   */
   const gatherPleiades = (f: Float32Array, from: number) => {
-    const c = radecToEngine(56.75, 24.12), close = Math.cos(THREE.MathUtils.degToRad(1.2));
+    const c = radecToEngine(56.75, 24.12), REACH = THREE.MathUtils.degToRad(1.2);
     for (let i = from; i < f.length / 5; i++) {
       const o = i * 5, x = f[o], y = f[o + 1], z = f[o + 2], d = Math.hypot(x, y, z);
-      if (d < 95 || d > 150 || x * c[0] + y * c[1] + z * c[2] < close * d) continue;
-      const k = 136.2 / d;
+      if (d < 95 || d > 150) continue;
+      const off = Math.acos(Math.min(1, (x * c[0] + y * c[1] + z * c[2]) / d));
+      if (off > REACH) continue;
+      const u = (((Math.imul(i + 1, 0x9e3779b1) >>> 8) & 0xffff) / 0xffff) * 2 - 1; // the same on every visit
+      const bright = f[o + 3] + 5 * Math.log10(d / 10) < 6;
+      const at = 136.2 + u * (bright ? 0.6 : 2.85 * Math.sqrt(Math.max(0.15, 1 - (off / REACH) ** 2)));
+      const k = at / d;
       f[o] = x * k; f[o + 1] = y * k; f[o + 2] = z * k; f[o + 3] -= 5 * Math.log10(k);
     }
   };
