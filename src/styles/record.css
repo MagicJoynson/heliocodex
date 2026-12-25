@@ -48,9 +48,13 @@
 .rec .side-pic figcaption { font: 300 .95rem/1.5 var(--r-serif); color: var(--ink-soft); margin: .6rem 0 0; }
 @media (max-width: 760px) { .rec .side-pic { grid-column: 1; } }
 /* the column only opens where it is wide enough to hold the picture; the first two stay as in every other row, so the text does not move */
+/* a close view is part of the story: as wide as the words, never past its own pixels, and on wide screens half the row with the words beside it */
+.rec .row.with-side > .side-pic { max-width: min(var(--measure), var(--w)); }
+@media (min-width: 761px) { .rec .row.with-side > .prose { grid-column: 2; } }
 @media (min-width: 1800px) {
-  .rec .row.with-side { grid-template-columns: minmax(0, var(--margin-col)) minmax(0, var(--text-col)) minmax(0, 1fr); }
-  .rec .row.with-side > .side-pic { grid-column: 3; max-width: 34rem; align-self: start; }
+  .rec .row.with-side { column-gap: 3rem; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: auto 1fr; }
+  .rec .row.with-side > .hang, .rec .row.with-side > .prose { grid-column: 1; }
+  .rec .row.with-side > .side-pic { grid-column: 2; grid-row: 1 / span 2; max-width: var(--w); align-self: start; }
 }
 @media (max-width: 900px) { .rec .closeup { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 1100px) { .rec-top.no-pic .rec-sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rec-top.no-pic .rec-sheet .rc:nth-child(4n+1) { padding-left: 1.2rem; border-left: 1px solid var(--rule); } .rec-top.no-pic .rec-sheet .rc:nth-child(odd) { padding-left: 0; border-left: 0; } .rec-top.no-pic .rec-sheet .rc:last-child:nth-child(odd) { grid-column: 1 / -1; } }
