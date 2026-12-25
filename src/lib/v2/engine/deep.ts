@@ -1028,7 +1028,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
       oortGain.value *= 0.65 * (1 - smooth(0.6, 2.5, dS));
       // the model of the galaxy waits until the camera is well clear of it: from among its clouds it is a grey wall
       const clear = smooth(2800, 7500, dS) * (1 - 0.82 * smooth(1.2e5, 7e5, dS));
-      galGain.value *= clear; lgGain.value *= clear;
+      galGain.value *= clear * (1 - 0.55 * smooth(1.2e5, 7e5, dS)); lgGain.value *= clear * (1 + 1.6 * smooth(1.2e5, 7e5, dS)); // the others brought up to match ours
       // and the survey dims as it shrinks, so it does not burn to a white knot over where we are
       const small = smooth(3e8, 4e9, dS);
       webGain.value *= 1 - 0.96 * small;

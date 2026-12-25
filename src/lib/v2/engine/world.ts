@@ -1381,6 +1381,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       if (quality.tier < 2 && nearId === 'sun') target += (1 - target) * sunShown;
       exposureNow += (target - exposureNow) * (1 - Math.exp(-wall / (target < exposureNow ? 0.5 : 2.2)));
       post.exposure.value = exposureNow;
+      // on the pull back the galaxies are seen small and far: a glow would swallow their spirals in a grey halo
+      post.glow(pb ? 1 - THREE.MathUtils.smoothstep(Math.log10(pb.metres), 21.4, 22) * (1 - THREE.MathUtils.smoothstep(Math.log10(pb.metres), 26, 26.6)) : 1);
     }
     try {
       post?.begin();

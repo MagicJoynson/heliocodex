@@ -45,7 +45,7 @@ export const RINGS: Ring[] = [
   { round: 'sun', metres: 4.5e12, name: 'all the planets' },
   { round: 'sun', metres: 1.5e16, name: 'the Oort cloud' },
   { round: 'sun', metres: 3.1e19, name: 'the stars we have measured well' },
-  { round: 'galaxy', metres: 5e20, name: 'the Milky Way' },
+  { round: 'galaxy', metres: 7.5e20, name: 'the Milky Way' },
   { round: 'group', metres: 4.6e22, name: 'our nearby galaxies' },
 ];
 
