@@ -74,7 +74,7 @@ export function createIronWeather(o: { sharp: boolean; still: boolean }): Ride {
 
   // the air, looked through point by point along each line of sight: thick haze past the evening edge, lit red from
   // below by the planet's own heat, and only a thin soft rim elsewhere. A gas planet has no ground to see
-  const TOP = 1.075, STEPS = o.sharp ? 18 : 12;
+  const TOP = 1.075, STEPS = o.sharp ? 24 : 18;
   const drift = uniform(0), thickness = uniform(30), detail = uniform(1);
   const at = uniform(new THREE.Vector3()), right = uniform(new THREE.Vector3()), upward = uniform(new THREE.Vector3()), forward = uniform(new THREE.Vector3()), half = uniform(new THREE.Vector2(1, 1));
   const haze = new THREE.MeshBasicNodeMaterial({ transparent: true, depthTest: false, depthWrite: false });
@@ -89,24 +89,25 @@ export function createIronWeather(o: { sharp: boolean; still: boolean }): Ride {
     const meets = inner.greaterThan(0).and(along.lessThan(0));
     const to = select(meets, along.negate().sub(sqrt(inner.max(0))), along.negate().add(sqrt(outer.max(0)))).max(from);
     const span = to.sub(from);
-    const speck = fract(sin(dot(screenCoordinate.xy, vec2(12.9898, 78.233))).mul(43758.5453));
+    const speck = fract(fract(dot(screenCoordinate.xy, vec2(0.06711056, 0.00583715))).mul(52.9829189));
     let light: any = vec3(0, 0, 0), clear: any = float(1), last: any = from;
     for (let i = 1; i <= STEPS; i++) {
       // short steps near the eye, long ones far off
       const next = from.add(span.mul((i / STEPS) ** 1.6));
-      const t = mix(last, next, speck.mul(0.45).add(0.3)), q = (at as any).add(ray.mul(t)), r = length(q), n3 = q.div(r);
+      const t = mix(last, next, speck.mul(0.9).add(0.05)), q = (at as any).add(ray.mul(t)), r = length(q), n3 = q.div(r);
       const h = r.sub(1).div(TOP - 1).clamp(0, 1);
       const moved = q.add(vec3((drift as any).mul(-0.0012), 0, (drift as any).mul(0.0012)));
       const big = noise(vec3(moved.x, moved.y.mul(2.2), moved.z).mul(9).add(3));
       // lumps with some depth to them: two sizes, the finer put away where it would only make grain
-      const stretched = vec3(moved.x, moved.y.mul(1.5), moved.z);
+      // from farther off they are drawn out along the bands
+      const stretched = vec3(moved.x, moved.y.mul(mix(float(4), float(1.5), (detail as any).sub(0.25).div(0.75))), moved.z);
       // seen from far off the lumps blend away, and broad bands take their place
       const close = (detail as any).sub(0.25).div(0.75);
-      const lump = noise(stretched.mul(24).add(11)).mul(close.mul(0.75).add(0.25)).add(noise(stretched.mul(61).add(29)).mul(close).mul(0.3)).add(sin(n3.y.mul(13).add(big.mul(2.5))).mul(float(1).sub(close)).mul(0.22));
+      const lump = noise(stretched.mul(24).add(11)).mul(close.mul(0.9).add(0.1)).mul(big.mul(0.9).add(1)).add(noise(stretched.mul(61).add(29)).mul(close).mul(0.3)).add(sin(n3.y.mul(13).add(big.mul(2.5))).mul(float(1).sub(close)).mul(0.34)).add(noise(vec3(moved.x, moved.y.mul(5), moved.z).mul(9).add(47)).mul(float(1).sub(close)).mul(0.45));
       const round = atan(n3.z.negate(), n3.x), past = select(round.lessThan(-0.6), round.add(Math.PI * 2), round).add(big.mul(0.7)).add(lump.mul(0.12));
       const night = smoothstep(1.62, 2.5, past).mul(float(1).sub(smoothstep(2.9, 4.7, past))).mul(float(1).sub(smoothstep(0.6, 1.35, asin(n3.y).abs().add(big.mul(0.3)))));
       // two decks, with thinner air between for the flight to pass along
-      const under = float(1).sub(smoothstep(0.14, 0.42, h)), overhead = smoothstep(0.6, 0.74, h).mul(float(1).sub(smoothstep(0.84, 1, h))).mul(smoothstep(2, 2.7, past));
+      const under = float(1).sub(smoothstep(0.05, 0.55, h)), overhead = smoothstep(0.52, 0.8, h).mul(float(1).sub(smoothstep(0.84, 1, h))).mul(smoothstep(2, 2.7, past));
       const cover = smoothstep(-0.3, 0.34, lump.add(big.mul(0.35)));
       const dense = night.mul(under.mul(cover.mul(2).add(0.35)).add(overhead.mul(cover.mul(2.6).add(0.04))).add(0.1)).add(float(0.09).mul(exp(h.mul(-5))));
       // the lower deck glows with the planet's heat through its gaps; the upper one is dark at its thickest
@@ -168,7 +169,9 @@ export function createIronWeather(o: { sharp: boolean; still: boolean }): Ride {
       const k = thin * (0.2 + 0.6 * bright) * THREE.MathUtils.smoothstep(go, -15, 25) * (1 - THREE.MathUtils.smoothstep(go, 92, 120));
       over(go - 2.4, lat, r, A);
       over(go, lat, r, B);
-      set(wind, i, 0, 0.95 * k, 0.6 * k, 0.28 * k);
+      const flat = eye.subVectors(cam.position, B).normalize().dot(side.copy(B).normalize());
+      const seen = k * THREE.MathUtils.smoothstep(flat, 0.2, 0.55);
+      set(wind, i, 0, 0.95 * seen, 0.6 * seen, 0.28 * seen);
     });
     // rain only past the evening edge, and only to be seen from in among it
     const there = THREE.MathUtils.smoothstep(round, 100, 118) * (1 - THREE.MathUtils.smoothstep(far, 1.08, 1.5));
