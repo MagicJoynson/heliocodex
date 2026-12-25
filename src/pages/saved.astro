@@ -3,7 +3,12 @@
 // local storage (src/lib/keep.ts) when the page loads; the page we serve is the same for everyone and holds no one's choices.
 import Reading from '../layouts/Reading.astro';
 import { allLessons } from '../lib/v2/margin/content';
-const lessons = (await allLessons()).map((l) => ({ id: l.id, title: l.data.title })).sort((a, b) => a.title.localeCompare(b.title));
+import { PACKS, packsOf } from '../lib/learn/packs';
+import { cover } from '../lib/learn/map';
+// the lesson's first question, where it is written as one, and otherwise its summary
+const asQuestion = (a?: string) => (a && /^(why|how|what|when|where|which|who|is|are|do|does|did|can|could|will|would)\b/i.test(a) ? `${a[0].toUpperCase()}${a.slice(1).replace(/\?$/, '')}?` : null);
+const routes = PACKS.map((p) => ({ id: p.id, name: p.name, src: p.photo.src, lessons: p.stages.flatMap((st) => st.lessons) }));
+const lessons = (await allLessons()).map((l) => ({ id: l.id, title: l.data.title, next: packsOf(l.id)[0]?.after ?? l.data.next[0] ?? null, pic: cover(l)?.src ?? null, ask: asQuestion(l.data.asks[0]) ?? l.data.summary })).sort((a, b) => a.title.localeCompare(b.title));
 ---
 <Reading title="Saved and read" path="/saved" description="The pages you have saved and the lessons you have marked as read, kept in your own browser and nowhere else.">
   <header class="reading-head">
@@ -14,6 +19,26 @@ const lessons = (await allLessons()).map((l) => ({ id: l.id, title: l.data.title
 
   <script id="lesson-list" type="application/json" set:html={JSON.stringify(lessons)} />
 
+  <section class="row" aria-labelledby="next-h" id="sv-next-row" hidden>
+    <div class="hang"><h2 id="next-h">Your next lesson</h2></div>
+    <div class="prose"><a class="sv-next" id="sv-next" href="/learn"><img id="sv-next-pic" alt="" hidden /><span><span class="sv-next-t" id="sv-next-t"></span><span class="sv-next-q" id="sv-next-q"></span></span></a></div>
+  </section>
+
+  <script id="route-list" type="application/json" set:html={JSON.stringify(routes)} />
+
+  <section class="row" aria-labelledby="routes-h" id="sv-routes-row" hidden>
+    <div class="hang"><h2 id="routes-h">Routes you have started</h2></div>
+    <div class="prose"><ul class="sv-cards" id="sv-routes" aria-label="Routes you have started"></ul></div>
+  </section>
+
+  <section class="row" aria-labelledby="saved-h">
+    <div class="hang"><h2 id="saved-h">Pages you have saved</h2></div>
+    <div class="prose">
+      <ul class="sv-list sv-pics" id="sv-saved" aria-label="Pages you have saved"></ul>
+      <p class="sv-help" id="sv-saved-empty" hidden>Nothing saved yet. Lessons, worlds, planets and star pages have a “Save this page” button at the foot.</p>
+    </div>
+  </section>
+
   <section class="row" aria-labelledby="read-h">
     <div class="hang"><h2 id="read-h">Lessons you have read</h2></div>
     <div class="prose">
@@ -21,14 +46,6 @@ const lessons = (await allLessons()).map((l) => ({ id: l.id, title: l.data.title
       <div class="sv-bar" aria-hidden="true"><i id="sv-fill"></i></div>
       <ul class="sv-list" id="sv-read" aria-label="Lessons you have marked as read"></ul>
       <p class="sv-help" id="sv-read-empty" hidden>Nothing marked yet. Open any lesson and press “Mark this lesson as read” at the foot of the page.</p>
-    </div>
-  </section>
-
-  <section class="row" aria-labelledby="saved-h">
-    <div class="hang"><h2 id="saved-h">Pages you have saved</h2></div>
-    <div class="prose">
-      <ul class="sv-list" id="sv-saved" aria-label="Pages you have saved"></ul>
-      <p class="sv-help" id="sv-saved-empty" hidden>Nothing saved yet. Lessons, worlds, planets and star pages have a “Save this page” button at the foot.</p>
     </div>
   </section>
 
@@ -62,6 +79,27 @@ const lessons = (await allLessons()).map((l) => ({ id: l.id, title: l.data.title
   .sv-list a { display: flex; align-items: center; min-height: 44px; flex: 1; color: var(--ink); text-decoration-color: rgba(233,196,138,.5); text-underline-offset: .2em; }
   .sv-x { font: 400 1.0625rem/1 'Spectral', 'Spectral Fallback', Georgia, serif; min-height: 44px; min-width: 44px; padding: 0 .8rem; color: var(--ink-soft); background: none; border: 0; cursor: pointer; }
   .sv-x:hover, .sv-x:focus-visible { color: var(--accent); }
+  .sv-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr)); gap: 1.6rem 2.4rem; }
+  .sv-cards li::before { content: none; }
+  .prose .sv-cards li { padding: 0; }
+  .sv-cards li { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 1.1rem; align-items: center; margin: 0; }
+  .sv-cards img { width: 6rem; height: 6rem; object-fit: cover; border-radius: 50%; }
+  .sv-cards a { display: inline-flex; align-items: center; min-height: 44px; font: 300 1.3rem/1.25 var(--r-serif); color: var(--ink); }
+  .sv-cards p { margin: 0; font: 300 1rem/1.4 var(--r-serif); color: var(--ink-soft); }
+  .sv-cards .sv-bar { margin: .5rem 0 0; }
+  .sv-pics a { gap: 1.1rem; padding: .5rem 0; }
+  .sv-pic { flex: none; display: grid; place-items: center; width: 4.5rem; height: 4.5rem; overflow: hidden; border-radius: 2px; background: #000; }
+  .sv-pic img { width: 100%; height: 100%; object-fit: cover; }
+  .sv-pic.light::before { content: ''; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: radial-gradient(circle, #fff, var(--light, #fff4dd) 62%); box-shadow: 0 0 1.2rem .4rem color-mix(in srgb, var(--light, #fff4dd) 40%, transparent); }
+  .sv-next { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 1.4rem; align-items: center; max-width: 40rem; text-decoration: none; }
+  .sv-next img { width: 10rem; height: 10rem; object-fit: cover; border-radius: 2px; }
+  .sv-next img[hidden] { display: none; }
+  .sv-next img[hidden] + span { grid-column: 1 / -1; }
+  .sv-next-t, .sv-next-q { display: block; }
+  .sv-next-t { font: 300 1.7rem/1.2 var(--r-serif); color: var(--ink); }
+  .sv-next-q { margin-top: .4rem; font: 300 1.0625rem/1.45 var(--r-serif); color: var(--ink-soft); }
+  .sv-next:hover .sv-next-t { color: var(--accent); }
+  @media (max-width: 560px) { .sv-next { grid-template-columns: 6rem minmax(0, 1fr); gap: 1rem; } .sv-next img { width: 6rem; height: 6rem; } .sv-next-t { font-size: 1.35rem; } }
   .sv-help { color: var(--ink-soft); max-width: 40rem; }
   .sv-wipe { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin-top: 1.2rem; }
   .sv-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .8rem; }
@@ -77,17 +115,30 @@ const lessons = (await allLessons()).map((l) => ({ id: l.id, title: l.data.title
 </style>
 
 <script>
+  import { pagePicture } from '../lib/page-picture';
   import { load, write, clearAll, toggleSaved, toggleRead, onChange, announce } from '../lib/keep';
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const lessons: { id: string; title: string }[] = JSON.parse($('lesson-list').textContent || '[]');
+  const byId = new Map((JSON.parse($('lesson-list').textContent || '[]') as { id: string; title: string; next: string | null; pic: string | null; ask: string }[]).map((l) => [l.id, l]));
   const titleOf = new Map(lessons.map((l) => [l.id, l.title]));
   let usable = true;
   try { localStorage.getItem('heliocodex-saved'); } catch { usable = false; }
 
   // Every piece of text is set as text, never as markup: what is stored is shown, not run.
-  const row = (href: string | null, text: string, remove: () => void, what: string) => {
+  const routes: { id: string; name: string; src: string; lessons: string[] }[] = JSON.parse($('route-list').textContent || '[]');
+  const pictures = new Map<string, ReturnType<typeof pagePicture>>();
+  const picture = (path: string) => {
+    const box = document.createElement('span'); box.className = 'sv-pic'; box.setAttribute('aria-hidden', 'true');
+    if (!pictures.has(path)) pictures.set(path, pagePicture(path));
+    pictures.get(path)!.then((p) => {
+      if (p?.src) { const img = document.createElement('img'); img.src = p.src; img.alt = ''; box.append(img); }
+      else if (p?.light) { box.classList.add('light'); box.style.setProperty('--light', p.light); }
+    });
+    return box;
+  };
+  const row = (href: string | null, text: string, remove: () => void, what: string, pictured = false) => {
     const li = document.createElement('li');
-    if (href) { const a = document.createElement('a'); a.href = href; a.textContent = text; li.append(a); } else { const s = document.createElement('span'); s.textContent = text; li.append(s); }
+    if (href) { const a = document.createElement('a'); a.href = href; a.textContent = text; if (pictured) a.prepend(picture(href)); li.append(a); } else { const s = document.createElement('span'); s.textContent = text; li.append(s); }
     const b = document.createElement('button'); b.type = 'button'; b.className = 'sv-x'; b.textContent = 'Remove'; b.setAttribute('aria-label', `Remove ${what}: ${text}`);
     b.addEventListener('click', remove); li.append(b); return li;
   };
@@ -98,7 +149,23 @@ const lessons = (await allLessons()).map((l) => ({ id: l.id, title: l.data.title
     $('sv-count').textContent = usable ? `You have marked ${known.length} of ${lessons.length} lessons as read.` : 'This browser is not keeping anything for this site.';
     $('sv-fill').style.width = `${lessons.length ? Math.round((known.length / lessons.length) * 100) : 0}%`;
     const readList = $('sv-read'); readList.replaceChildren(...known.map((id) => row(`/learn/${id}`, titleOf.get(id)!, () => { write(toggleRead(load(), id)); announce(); draw(); $('sv-count').focus(); }, 'lesson')));
-    const savedList = $('sv-saved'); savedList.replaceChildren(...k.saved.map((s) => row(s.path, s.title, () => { write(toggleSaved(load(), s.path, s.title)); announce(); draw(); $('sv-count').focus(); }, 'page')));
+    const savedList = $('sv-saved'); savedList.replaceChildren(...k.saved.map((s) => row(s.path, s.title, () => { write(toggleSaved(load(), s.path, s.title)); announce(); draw(); $('sv-count').focus(); }, 'page', true)));
+    let next = byId.get(known[known.length - 1])?.next; const seen = new Set<string>();
+    while (next && known.includes(next) && !seen.has(next)) { seen.add(next); next = byId.get(next)?.next; }
+    const nx = next && !known.includes(next) ? byId.get(next) : undefined;
+    $('sv-next-row').hidden = !nx;
+    if (nx) {
+      $<HTMLAnchorElement>('sv-next').href = `/learn/${nx.id}`; $('sv-next-t').textContent = nx.title; $('sv-next-q').textContent = nx.ask;
+      const img = $<HTMLImageElement>('sv-next-pic'); img.hidden = !nx.pic; if (nx.pic) img.src = nx.pic;
+    }
+    const started = routes.map((r) => ({ ...r, done: r.lessons.filter((id) => known.includes(id)).length })).filter((r) => r.done > 0).sort((a, b) => b.done / b.lessons.length - a.done / a.lessons.length).slice(0, 4);
+    $('sv-routes-row').hidden = started.length === 0;
+    $('sv-routes').replaceChildren(...started.map((r) => {
+      const li = document.createElement('li'), img = document.createElement('img'), box = document.createElement('div'), a = document.createElement('a'), p = document.createElement('p'), bar = document.createElement('div'), fill = document.createElement('i');
+      img.src = r.src; img.alt = ''; a.href = `/learn/packs/${r.id}`; a.textContent = r.name; p.textContent = `${r.done} of ${r.lessons.length} read`;
+      bar.className = 'sv-bar'; bar.setAttribute('aria-hidden', 'true'); fill.style.width = `${Math.round((r.done / r.lessons.length) * 100)}%`; bar.append(fill);
+      box.append(a, p, bar); li.append(img, box); return li;
+    }));
     document.documentElement.dataset.sv = '';
     $('sv-read-empty').hidden = !usable || known.length > 0;
     $('sv-saved-empty').hidden = !usable || k.saved.length > 0;
