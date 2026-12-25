@@ -7,6 +7,8 @@ export interface WorldPage {
   temperature?: { value: string; note: string };
   /** The lead picture, where a photograph can be shown under our licence rule; a page without one leads with its drawings. Where it is a close view, `globe` (the whole world) leads and this moves into the first chapter. */
   picture?: { src: string; alt: string; caption: string; width: number; height: number };
+  /** A spacecraft close view of the ground, set beside the first chapter. */
+  near?: { src: string; alt: string; caption: string; width: number; height: number };
   globe?: { src: string; alt: string; caption: string; width: number; height: number };
   chapters: { title: string; paras: string[] }[];
   sources: { label: string; url: string }[];
@@ -65,6 +67,11 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
       src: '/img/learn/europa-galileo.jpg', width: 1100, height: 1488,
       alt: 'Half of a pale blue-white globe criss-crossed by long rust-brown lines and blotches, fading into shadow on the right.',
       caption: '<b data-k="photograph">A photograph.</b> Europa, pieced together from pictures taken by NASA’s Galileo spacecraft in 1995 and 1998, in colours close to what the eye would see. The brown lines are cracks in the ice. Credit: NASA/JPL-Caltech/SETI Institute.',
+    },
+    near: {
+      src: '/img/learn/europa-ice-rafts-galileo-1997.jpg', width: 1100, height: 849,
+      alt: 'Broken plates of ice, ribbed with fine ridges, lying at odd angles in rough, lumpy ground.',
+      caption: '<b data-k="photograph">A photograph.</b> Ice rafts in Europa’s Conamara Chaos, taken by NASA’s Galileo spacecraft on 20 February 1997. The area is about 34 by 42 km. Plates of the old surface have broken apart and frozen again in new places. Credit: NASA/JPL/ASU.',
     },
     chapters: [
       { title: 'What it looks like up close', paras: [
@@ -142,6 +149,11 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
       alt: 'Part of a large grey globe with dark old ground, paler grooved bands and bright craters with rays.',
       caption: '<b data-k="photograph">A photograph.</b> Ganymede from NASA’s Juno spacecraft on 7 June 2021. It was taken through one filter, so it is in black and white. Credit: NASA/JPL-Caltech/SwRI/MSSS.',
     },
+    near: {
+      src: '/img/learn/ganymede-marius-regio-galileo-1997.jpg', width: 797, height: 798,
+      alt: 'A wide band of close, parallel grooves winding across dark ground covered in craters.',
+      caption: '<b data-k="photograph">A photograph.</b> Marius Regio on Ganymede, taken by NASA’s Galileo spacecraft on 6 June 1997. The area is about 230 km on each side. A lane of grooved ground, Lagash Sulcus, cuts through the older, darker land. Credit: NASA/JPL/Brown University.',
+    },
     chapters: [
       { title: 'What it looks like up close', paras: [
         'Ganymede has two kinds of ground. About a third is dark and old, crowded with craters. The rest is paler and younger, cut into long bands of parallel grooves and ridges, as if the ice had been pulled apart and filled in again. Bright craters with rays of thrown-out ice are scattered over both.',
@@ -177,6 +189,11 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
       src: '/img/learn/callisto-galileo.jpg', width: 740, height: 753,
       alt: 'A dark brown globe peppered all over with bright white spots, the scars of craters.',
       caption: '<b data-k="photograph">A photograph.</b> Callisto from NASA’s Galileo spacecraft. The bright spots are craters, where impacts dug up cleaner ice. Credit: NASA/JPL/DLR.',
+    },
+    near: {
+      src: '/img/learn/callisto-har-crater-galileo-1997.jpg', width: 1100, height: 1060,
+      alt: 'Rough grey ground crowded with craters, with a large ringed crater in the middle and a sharper one on its edge.',
+      caption: '<b data-k="photograph">A photograph.</b> Har crater on Callisto, taken by NASA’s Galileo spacecraft on 25 June 1997. Har is the worn double ring in the middle, 50 km across; a younger crater has broken its edge. The picture shows about 100 km of ground from side to side. Credit: NASA/JPL/University of Arizona.',
     },
     chapters: [
       { title: 'What it looks like up close', paras: [

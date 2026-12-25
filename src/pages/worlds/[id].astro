@@ -226,7 +226,7 @@ const moonR2 = MOON_KM * sk2;
       </div>
     </section>
     {page ? page.chapters.map((c, i) => (
-      <section class="row">
+      <section class:list={['row', { 'with-side': i === 0 && page.near }]}>
         <div class="hang"><h2>{c.title}</h2></div>
         <div class="prose">
           {i === 0 && oldGlobe && (
@@ -244,6 +244,12 @@ const moonR2 = MOON_KM * sk2;
           )}
           {c.paras.map((t) => <p>{t}</p>)}
         </div>
+        {i === 0 && page.near && (
+          <figure class="side-pic">
+            <img src={page.near.src} alt={page.near.alt} width={page.near.width} height={page.near.height} loading="lazy" />
+            <figcaption set:html={page.near.caption} />
+          </figure>
+        )}
       </section>
     )) : SHOW_OUTLINES && (
       <section class="row small wo-later">
