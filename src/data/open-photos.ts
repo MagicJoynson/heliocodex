@@ -1,6 +1,6 @@
 /**
  * The photograph an object's page opens on. One entry per object, by the id in its address; a page without one keeps the ordinary record head.
- * Files in public/img/open: `<id>.webp` is the whole photograph, at most 2,560 px wide; `<id>-tall.webp` is the part shown on a phone.
+ * Files in public/img/open: `<id>.webp` is the whole photograph, at most 2,560 px wide (3,200 for a long panorama, which a tall window cuts at the ends); `<id>-tall.webp` is the part shown on a phone.
  * `widest` is the widest shape (width over height) the picture may be cut to with its subject still whole. On a wider window it stops growing and fades into the page; a globe on black has its own shape here and is never cut.
  * Every licence was read on the source page on the date given.
  */
@@ -46,11 +46,11 @@ export const OPEN_PHOTOS: Record<string, OpenPhoto> = {
     oldPhotoIn: 'What you are looking at',
   },
   'andromeda-galaxy': {
-    width: 2560, height: 1656, tallWidth: 1170, tallHeight: 1455, widest: 2.5, under: .14, at: '50% 50%', middle: [.51, .5],
-    alt: 'The whole Andromeda Galaxy as a long tilted oval with a glowing centre, among countless stars, with two small bright galaxies close to it.',
+    width: 3200, height: 1163, tallWidth: 1170, tallHeight: 1462, widest: 2.75, shape: 2.1, under: .14, at: '46% 50%', middle: [.505, .45],
+    alt: 'The Andromeda Galaxy as a long tilted oval, golden in the middle and blue-violet at the ends, wound with lanes of dark dust, with a small bright galaxy above it and stars all round.',
     kind: 'photograph', kindSays: 'A photograph.',
-    caption: 'The galaxy as the Digitized Sky Survey saw it from the ground. The two bright ovals beside it are smaller galaxies, M32 just below the centre and M110 to the upper right. The separate stars are in our own galaxy.',
-    credit: 'ESA/Hubble & Digitized Sky Survey 2. Acknowledgment: Davide De Martin (ESA/Hubble), CC BY 4.0', source: 'https://esahubble.org/images/heic1112f/', licenceRead: '2026-12-25',
+    caption: 'The galaxy from the Kitt Peak Visitor Center in Arizona. The small bright oval above it, left of the middle, is another galaxy, M32. The separate stars are in our own galaxy.',
+    credit: 'KPNO/NOIRLab/NSF/AURA/Adam Block, CC BY 4.0', source: 'https://noirlab.edu/public/images/noao-m31fsqblock/', licenceRead: '2026-12-25',
   },
   europa: {
     width: 2300, height: 1700, tallWidth: 1170, tallHeight: 865, widest: 1.62, under: .3, at: '50% 20%', middle: [.5, .38],
