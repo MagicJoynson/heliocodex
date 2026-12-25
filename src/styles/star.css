@@ -57,3 +57,9 @@
 .finder figcaption { margin-top: .8rem; max-width: 30rem; font: 300 .9375rem/1.5 var(--r-serif); color: var(--ink-faint); }
 .finder b { font-weight: 400; color: var(--ink-soft); }
 @media (forced-colors: active) { .finder .fd { forced-color-adjust: none; background: #07080d; color: #ece7dc; } }
+/* a star's picture comes first on a phone, straight after the line that says whether it is up */
+@media (max-width: 760px) { .star .rec-top > .rec-pic { order: 0; } }
+.where { display: grid; grid-template-columns: minmax(0, 30rem) minmax(14rem, 1fr); gap: 1.4rem 2.4rem; align-items: start; }
+.where-now h3 { font: 400 1.14rem/1.3 var(--r-serif); margin: 0 0 .5rem; }
+.where-now p { max-width: 24rem; margin: 0 0 .8rem; }
+@media (max-width: 960px) { .where { grid-template-columns: minmax(0, 1fr); } }
