@@ -76,7 +76,9 @@ export function createSky(opts: { catalogue?: boolean } = {}) {
   if (!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) {
     setTimeout(() => band(matchMedia('(max-width: 800px)').matches ? '2k' : '4k', (t) => { sample.value = t; glowTex.dispose(); }), 2500);
   }
-  glowMat.colorNode = mix(vec3(dot(seen, vec3(0.2126, 0.7152, 0.0722))), seen, float(0.5)).mul(0.085).add(vec3(glowGrain)).max(float(0)).mul(starGain).mul(glowGain);
+  // a third brighter towards the centre of the galaxy, so that it shows on an ordinary screen; the Orion side is as it was
+  const towardsCentre = float(1).add(smoothstep(float(-0.1), float(0.95), gx).mul(0.35));
+  glowMat.colorNode = mix(vec3(dot(seen, vec3(0.2126, 0.7152, 0.0722))), seen, float(0.5)).mul(0.085).add(vec3(glowGrain)).max(float(0)).mul(starGain).mul(glowGain).mul(towardsCentre);
   const glow = new THREE.Mesh(new THREE.SphereGeometry(FAR * 1.2, 48, 24), glowMat);
   glow.renderOrder = -20;
   scene.add(glow);
