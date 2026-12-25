@@ -1281,7 +1281,19 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     if (pb && pb.metres > 1.2e19 && pb.metres < 2.5e20) extra.push({ text: o.canvas.clientWidth < 600 ? 'Where Kepler looked' : 'Where the Kepler telescope looked', go: 'night-sky', dir: sub(add(sunPos, scale(radecToEngine(290.67, 44.5), 650 * PC)), cam), hot: false, alpha: 0.95 });
     // the photograph in the Orion Nebula says what it is
     if (orion?.visible && o.canvas.clientWidth >= 600) { const down = new THREE.Vector3(0, -1, 0).applyQuaternion(camera.quaternion); extra.push({ text: 'Hubble photograph, laid flat', go: 'orion-nebula', dir: sub(add(ORION, scale([down.x, down.y, down.z], orionW * 0.42)), cam), hot: false, alpha: 0.95 }); }
-    const faces = [...starFaces, ...(() => { const here = systems.near(cam); return here ? systems.ids().filter((q) => q.startsWith(`${here.id}.`)).map((q) => { const d = sub(posOf(q), cam); return { dir: norm(d), ang: Math.asin(Math.min(1, radOf(q) / len(d))) }; }) : []; })()] ;
+    // every world drawn large enough to hide something: the Sun, the planets, the moons of the planet you are by, and the
+    // planets of a system you are in
+    const worldFaces = (() => {
+      const here = systems.near(cam), by = system.body(nearNow);
+      const host = by?.kind === 'moon' ? by.parent : nearNow;
+      const ids = new Set(['sun', ...PLANETS, nearNow, ...allBodies.filter((b) => b.kind === 'moon' && b.parent === host).map((b) => b.id), ...(here ? systems.ids().filter((q) => q.startsWith(`${here.id}.`)) : [])]);
+      return [...ids].filter((id) => !isCraftId(id) && id !== here?.id).flatMap((id) => {
+        const rel = sub(posOf(id), cam), d = Math.max(1, len(rel));
+        const ang = Math.asin(Math.min(1, (radOf(id) * (PLANETS.includes(id) ? sizeBoost(id, d) : 1)) / d));
+        return ang * pxPerRad0 > 3 ? [{ id, d, dir: norm(rel), ang }] : [];
+      });
+    })();
+    const faces = [...starFaces, ...worldFaces];
     rings = pb ? ringsNow(cam) : [];
     deep.update({ pulling: !!pb, keep: rings.map((g) => { const half = g.name.length * 3.3 + 30, y = g.y - Math.max(1.5, g.r) - 13; return { left: g.x - half, right: g.x + half, top: y - 9, bottom: y + 9 }; }), cam, quaternion: camera.quaternion, fovDeg: camera.fov, heightPx: o.canvas.clientHeight, widthPx: o.canvas.clientWidth, starGain: sky.starGain.value, extra: view ? [] : extra.filter((x) => x.alpha > 0.01), trip: cruising ? focusKey : '', tripAt, plate: !!systems.near(cam)?.rings, behind: systems.behindRings(cam), planets: systems.near(cam) ? undefined : exo.holds, quiet: !!view || !!systems.near(cam), bare: fine, skip: systems.sights(cam).flatMap((x) => x.catalogueNames.map((n) => deep.starIndex(n))),
       // no far-off name is written across a star's face, nor across a world of the system you are in

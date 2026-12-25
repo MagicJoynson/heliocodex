@@ -81,10 +81,13 @@ export function createExo(o: {
 
   // ---- what is on screen, for pointing and stepping
   const v = new THREE.Vector3(), q = new THREE.Quaternion();
-  let view: { cam: V3; tan: number; w: number; h: number } | null = null;
+  let view: { cam: V3; tan: number; w: number; h: number; discs?: { dir: V3; ang: number }[] } | null = null;
   function screen(s: System): [number, number, number] | null {
     const c = view!.cam, rx = s[1] - c[0], ry = s[2] - c[1], rz = s[3] - c[2];
     if (Math.hypot(rx, ry, rz) < 0.05) return null; // the system you are inside
+    // a star behind a world or another star's face is not there to be named or picked
+    const l = Math.hypot(rx, ry, rz);
+    if (view!.discs?.some((f) => (rx * f.dir[0] + ry * f.dir[1] + rz * f.dir[2]) / l > Math.cos(Math.min(1.5, f.ang * 1.08)))) return null;
     v.set(rx, ry, rz).applyQuaternion(q);
     if (v.z >= 0) return null;
     const x = (v.x / -v.z / (view!.tan * (view!.w / view!.h)) + 1) / 2 * view!.w, y = (1 - v.y / -v.z / view!.tan) / 2 * view!.h;
@@ -146,7 +149,7 @@ export function createExo(o: {
     const back = u.quiet ? 0.28 : 1;
     glow.value = gain * back;
     if (sprite) sprite.visible = gain > 0.002;
-    view = { cam: c, tan: Math.tan(THREE.MathUtils.degToRad(u.fovDeg / 2)), w: u.widthPx, h: u.heightPx };
+    view = { cam: c, tan: Math.tan(THREE.MathUtils.degToRad(u.fovDeg / 2)), w: u.widthPx, h: u.heightPx, discs: u.discs };
     q.copy(u.quaternion).invert();
     used = 0;
     if (gain <= 0.3) { hover = null; choose(null); }

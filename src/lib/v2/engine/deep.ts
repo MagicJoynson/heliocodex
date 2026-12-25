@@ -268,8 +268,9 @@ export interface DeepView {
   widthPx: number;
   /** star field brightness, as the sky's (dims in daylight) */
   starGain: number;
-  /** stars drawn as discs: the way to each and half the angle it fills, so that no name is written across a face */
-  discs?: { dir: V3; ang: number }[];
+  /** stars and worlds drawn as discs: the way to each and half the angle it fills, so that no name is written across a
+   * face. A world also says which it is and how far off, so that its own name and anything in front of it still show */
+  discs?: { dir: V3; ang: number; id?: string; d?: number }[];
   /** beside another star: the model of the comet cloud round home is left out, so the Sun reads as the ordinary star it is from there */
   quiet?: boolean;
   /** leave the Kuiper belt's model out: beside a spacecraft it crowds the Sun */
@@ -829,7 +830,9 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     if (alpha <= 0.02 || shown >= 28) return false;
     const l = Math.hypot(dir[0], dir[1], dir[2]);
     if (!go.startsWith('sys:') && view.behind?.(dir)) return false;
-    if (!fixed && !go.startsWith('sys:') && view.discs?.some((f) => dir[0] * f.dir[0] + dir[1] * f.dir[1] + dir[2] * f.dir[2] > l * Math.cos(Math.min(1.5, f.ang * (go.startsWith('star:') && view.skip?.includes(Number(go.slice(5))) ? 1.02 : 1.3))))) return false;
+    // (names of worlds come with their place in metres, so one in front of a disc is kept; all else lies behind)
+    const over = (f: { id?: string; d?: number }) => !f.id || (f.id !== go && (kind !== 'body' || f.d! < l));
+    if (!fixed && !go.startsWith('sys:') && view.discs?.some((f) => over(f) && dir[0] * f.dir[0] + dir[1] * f.dir[1] + dir[2] * f.dir[2] > l * Math.cos(Math.min(1.5, f.ang * (go.startsWith('star:') && view.skip?.includes(Number(go.slice(5))) ? 1.02 : 1.3))))) return false;
     const at = fixed ?? project(dir, view);
     if (!at) return false;
     let x = at[0];
@@ -856,7 +859,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     if (!fixed && view.discs?.length && !go.startsWith('sys:') && !(go.startsWith('star:') && view.skip?.includes(Number(go.slice(5))))) {
       const focal = view.heightPx / 2 / Math.tan((view.fovDeg * Math.PI) / 360);
       if (view.discs.some((f) => {
-        const c = project(f.dir, view);
+        const c = over(f) ? project(f.dir, view) : null;
         if (!c) return false;
         const R = Math.tan(Math.min(1.4, f.ang)) * focal + 4;
         return Math.hypot(Math.max(bx, Math.min(bx + w, c[0])) - c[0], y - c[1]) < R;
