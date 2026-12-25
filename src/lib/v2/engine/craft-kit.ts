@@ -2,16 +2,20 @@
 // shapes that recur (dishes, rods, lattice booms, drums). Everything is in metres. Drawn by us from published sizes
 // and photographs: no agency's model file is used, and no agency's logo is drawn.
 import * as THREE from 'three/webgpu';
-import { uniform, vec3, float, normalWorld, positionLocal, positionWorld, dot, max, pow, mix, mx_noise_vec3, normalize, smoothstep, sin, length } from 'three/tsl';
+import { uniform, vec3, float, normalWorld, positionLocal, positionWorld, dot, max, min, pow, mix, mx_noise_vec3, normalize, smoothstep, sin, cos, abs, atan, fract, fwidth, length } from 'three/tsl';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+
+/** what is drawn on the face of a dish: where the struts that shade it stand (degrees), from and to what radius, and the small mirror's radius */
+export interface Face { struts: number[]; from: number; to: number; mirror: number }
 
 export type Stuff = 'white' | 'blanket' | 'gold' | 'silver' | 'metal' | 'dark' | 'louvre' | 'glass' | 'record';
 
 /** the colour, the sharpness and strength of the shine, and how crinkled the surface is */
 const LOOK: Record<Stuff, { c: [number, number, number]; shine: number; gloss: number; crinkle?: number }> = {
   white: { c: [0.66, 0.66, 0.63], shine: 0.08, gloss: 12 },
-  blanket: { c: [0.028, 0.028, 0.032], shine: 0.1, gloss: 9, crinkle: 0.45 },
-  gold: { c: [0.55, 0.36, 0.09], shine: 0.7, gloss: 24, crinkle: 0.5 },
-  silver: { c: [0.42, 0.43, 0.45], shine: 0.7, gloss: 30, crinkle: 0.5 },
+  blanket: { c: [0.03, 0.03, 0.036], shine: 0.22, gloss: 14, crinkle: 0.7 },
+  gold: { c: [0.55, 0.35, 0.08], shine: 0.8, gloss: 22, crinkle: 0.75 },
+  silver: { c: [0.42, 0.43, 0.45], shine: 0.75, gloss: 26, crinkle: 0.65 },
   metal: { c: [0.34, 0.34, 0.35], shine: 0.35, gloss: 40 },
   dark: { c: [0.055, 0.056, 0.06], shine: 0.2, gloss: 20 },
   louvre: { c: [0.6, 0.6, 0.6], shine: 0.2, gloss: 18 },
@@ -22,16 +26,17 @@ const LOOK: Record<Stuff, { c: [number, number, number]; shine: number; gloss: n
 export function createKit() {
   /** the way to the Sun, in the engine's frame */
   const sun = uniform(new THREE.Vector3(0, 0, 1)) as any;
+  /** a second, soft light from behind and above, so that the side away from the Sun can still be read */
+  const soft = uniform(new THREE.Vector3(0, 1, 0)) as any;
   const made = new Map<Stuff, THREE.MeshBasicNodeMaterial>();
 
-  function stuff(kind: Stuff): THREE.MeshBasicNodeMaterial {
-    let m = made.get(kind);
-    if (m) return m;
+  function build(kind: Stuff, face?: { radius: number; depth: number } & Face): THREE.MeshBasicNodeMaterial {
     const L = LOOK[kind];
-    m = new THREE.MeshBasicNodeMaterial({ side: THREE.DoubleSide });
+    const m = new THREE.MeshBasicNodeMaterial({ side: THREE.DoubleSide });
     const p = positionLocal as any;
     let n: any = normalWorld;
-    if (L.crinkle) n = normalize(n.add((mx_noise_vec3 as any)(p.mul(9)).mul(L.crinkle)));
+    // creases at two sizes, so a blanket catches the light in small uneven patches
+    if (L.crinkle) n = normalize(n.add((mx_noise_vec3 as any)(p.mul(11)).mul(L.crinkle)).add((mx_noise_vec3 as any)(p.mul(31)).mul(L.crinkle * 0.7)));
     // (the craft is a few metres off and the camera is the origin of what is drawn, so this is the way to the eye)
     const eye: any = normalize((positionWorld as any).negate());
     n = mix(n, n.negate(), smoothstep(0.02, -0.02, dot(n, eye)));
@@ -39,14 +44,40 @@ export function createKit() {
     // slats across a louvred panel, and the grooves of a record
     if (kind === 'louvre') base = base.mul(mix(float(0.16), float(1), smoothstep(-0.25, 0.25, sin(p.z.mul(95)))));
     if (kind === 'record') base = base.mul(float(0.85).add(sin(length(p.xz).mul(900)).mul(0.15)));
-    // sunlight; a little light from all round, so that the shaded side keeps its shape; and the shine
+    let shade: any = float(1);
+    if (face) {
+      // the dish is made along y and then stood up, so across it is (x, -z) in the craft's own frame
+      const x: any = p.x, y: any = p.z.negate(), r: any = length(p.xz);
+      const line = (d: any, w: number) => float(1).sub(smoothstep(float(w), float(w).add(fwidth(d)), d));
+      // the joins between its panels
+      const turn: any = atan(x, y).div(Math.PI * 2).mul(24);
+      const spoke = abs(fract(turn.add(0.5)).sub(0.5)).mul(r).mul((Math.PI * 2) / 24);
+      const ring = min(abs(r.sub(face.radius * 0.36)), abs(r.sub(face.radius * 0.68)));
+      const joins: any = max(line(spoke, 0.004).mul(smoothstep(0.3, 0.45, r)), line(ring, 0.004));
+      // the shadows of the struts and of the small mirror: the Sun stands straight out in front of the dish
+      let shadow: any = line(r, face.mirror);
+      for (const deg of face.struts) {
+        const a = (deg * Math.PI) / 180;
+        const across = abs(x.mul(cos(a)).sub(y.mul(sin(a)))), along = x.mul(sin(a)).add(y.mul(cos(a)));
+        shadow = max(shadow, line(across, 0.03).mul(smoothstep(face.from - 0.02, face.from + 0.02, along)).mul(smoothstep(face.to + 0.02, face.to - 0.02, along)));
+      }
+      // and the curve itself: one side of the bowl takes the light a little more than the other
+      const curve = x.mul(0.6).add(y.mul(0.8)).div(face.radius);
+      shade = float(0.82).sub(curve.mul(0.24)).add(r.div(face.radius).pow(2).mul(0.12)).mul(float(1).sub(joins.mul(0.2))).mul(float(1).sub(shadow.mul(0.5)));
+    }
+    // sunlight; the soft light; a little from all round, so that the shaded side keeps its shape; and the shine
     const lit = max(float(0), dot(n, sun));
-    const fill = max(float(0), dot(n, eye)).mul(0.13).add(0.05);
-    const half = normalize(sun.add(eye));
-    const glint = pow(max(float(0), dot(n, half)), float(L.gloss)).mul(L.shine).mul(smoothstep(0, 0.1, lit));
+    const back = max(float(0), dot(n, soft));
+    const fill = max(float(0), dot(n, eye)).mul(0.1).add(0.05).add(back.mul(0.42));
+    const gleam = (way: any, much: number) => pow(max(float(0), dot(n, normalize(way.add(eye)))), float(L.gloss)).mul(much);
+    const glint = gleam(sun, L.shine).mul(smoothstep(0, 0.1, lit)).add(gleam(soft, L.shine * 0.8));
     const tint: any = mix(vec3(1, 1, 1), base.mul(1.8), float(kind === 'gold' || kind === 'record' ? 1 : 0));
-    m.colorNode = base.mul(lit.mul(1.05).add(fill)).add(tint.mul(glint)) as any;
-    made.set(kind, m);
+    m.colorNode = base.mul(lit.mul(face ? 0.95 : 1.05).add(fill)).mul(shade).add(tint.mul(glint)) as any;
+    return m;
+  }
+  function stuff(kind: Stuff): THREE.MeshBasicNodeMaterial {
+    let m = made.get(kind);
+    if (!m) made.set(kind, (m = build(kind)));
     return m;
   }
 
@@ -85,12 +116,13 @@ export function createKit() {
   }
 
   /** a dish opening towards +z, its rim at `depth` above its middle */
-  function dish(radius: number, depth: number, front: Stuff = 'white', back: Stuff = 'white'): THREE.Group {
+  function dish(radius: number, depth: number, face: Face, front: Stuff = 'white', back: Stuff = 'white'): THREE.Group {
     const g = new THREE.Group();
     const shape = (lift: number) => Array.from({ length: 25 }, (_, i) => { const r = (radius * i) / 24; return new THREE.Vector2(r, depth * (r / radius) ** 2 + lift); });
     for (const [lift, kind] of [[0, back], [0.012, front]] as const) {
       const m = mesh(new THREE.LatheGeometry(shape(lift), 96), kind);
       m.rotation.x = Math.PI / 2;
+      if (lift) { m.material = build(kind, { radius, depth, ...face }); m.userData.keep = true; }
       g.add(m);
     }
     const lip = mesh(new THREE.TorusGeometry(radius, radius * 0.008, 8, 96), 'white');
@@ -99,6 +131,29 @@ export function createKit() {
     return g;
   }
 
-  return { sun, stuff, mesh, rod, drum, box, lattice, dish, V };
+  /** joins everything made of the same stuff into one shape: hundreds of struts are then drawn in a few goes */
+  function bake(g: THREE.Group): THREE.Group {
+    g.updateMatrixWorld(true);
+    const by = new Map<THREE.Material, THREE.BufferGeometry[]>(), out = new THREE.Group(), kept: THREE.Mesh[] = [];
+    g.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (!m.isMesh) return;
+      if (m.userData.keep) { kept.push(m); return; }
+      const list = by.get(m.material as THREE.Material) ?? [];
+      list.push(m.geometry.clone().applyMatrix4(m.matrixWorld));
+      by.set(m.material as THREE.Material, list);
+      m.geometry.dispose();
+    });
+    for (const [mat, list] of by) {
+      const m = new THREE.Mesh(mergeGeometries(list)!, mat);
+      m.frustumCulled = false;
+      out.add(m);
+      list.forEach((l) => l.dispose());
+    }
+    for (const m of kept) out.attach(m);
+    return out;
+  }
+
+  return { sun, soft, bake, stuff, mesh, rod, drum, box, lattice, dish, V };
 }
 export type Kit = ReturnType<typeof createKit>;

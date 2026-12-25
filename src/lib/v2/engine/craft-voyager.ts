@@ -32,15 +32,18 @@ export function drawVoyager(k: Kit): THREE.Group {
   };
   for (const i of [1, 4, 7]) onSide(i, box(V(0, 0, 0), 0.42, 0.016, 0.36, 'louvre'));
   for (const i of [2, 8]) onSide(i, box(V(0, 0, 0), 0.34, 0.03, 0.3, 'silver'));
+  // gold blankets on two of the sides, and over the top of the body between the struts
+  for (const i of [0, 5]) onSide(i, box(V(0, 0, 0), 0.4, 0.014, 0.4, 'gold'));
   // the Golden Record, on its side of the body
   const record = mesh(new THREE.CylinderGeometry(0.152, 0.152, 0.012, 64), 'record');
+  record.userData.keep = true;
   onSide(9, record, 0.02);
   const hub = drum(V(0, 0, 0), V(0, 0.012, 0), 0.022, 'silver');
   onSide(9, hub, 0.03);
 
   // ---- the dish on its struts, with the small mirror that faces into it
   const base = 0.62, depth = 0.52, radius = 1.83;
-  const bowl = k.dish(radius, depth);
+  const bowl = k.dish(radius, depth, { struts: [30, 150, 270], from: 0.2, to: 1.3, mirror: 0.22 });
   bowl.position.z = base;
   add(bowl);
   add(drum(V(0, 0, H / 2), V(0, 0, H / 2 + 0.1), 0.36, 'dark'));
@@ -99,5 +102,5 @@ export function drawVoyager(k: Kit): THREE.Group {
   add(box(foot, 0.2, 0.16, 0.16, 'metal'));
   for (const x of [1, -1]) add(rod(foot, foot.clone().addScaledVector(V(x, -0.62, -0.78).normalize(), 10), 0.011, 'silver'));
 
-  return craft;
+  return k.bake(craft);
 }
