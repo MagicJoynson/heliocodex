@@ -2017,7 +2017,7 @@ import { groups } from '../lib/nav';
       @media (min-width: 601px) { .coach { width: max-content; max-width: calc(100vw - 112px); } }
       body.tripping .coach, body.tripping .readout, body.tripping .hint { opacity: 0; pointer-events: none; }
       /* one thing at a time: the Fly here sheet, or the first-visit prompts, not both; and a sheet hides what it would cover */
-      body.picking .coach { visibility: hidden; }
+      body:is(.picking, .touring) .coach { visibility: hidden; }
       .under-sheet { visibility: hidden !important; }
       @media (min-width: 601px) and (max-width: 1180px) {
         .throttle .th { display: none; }
