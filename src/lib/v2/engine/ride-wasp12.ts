@@ -2,7 +2,7 @@
 // side with the star behind it. Sizes of planet, star and orbit are true to scale. The colours, the stretch and the
 // stream of gas are an artist's impression.
 import * as THREE from 'three/webgpu';
-import { vec3, vec2, uniform, normalView, positionLocal, positionViewDirection, pow, float, uv, length, smoothstep, mx_fractal_noise_float, mix, exp, fract, sin, dot, screenCoordinate } from 'three/tsl';
+import { vec3, vec2, uniform, normalView, positionLocal, positionViewDirection, positionWorldDirection, instancedBufferAttribute, pow, float, uv, length, smoothstep, mx_fractal_noise_float, mix, exp, fract, sin, dot, acos, screenCoordinate, texture } from 'three/tsl';
 import { planetSurface } from './planet-surface';
 import type { Ride, RideState } from './ride-80606';
 
@@ -12,7 +12,6 @@ const LOOP = 54, D2R = Math.PI / 180;
 
 export function createOnceRound(o: { sharp: boolean; still: boolean }): Ride {
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x03040a);
   const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 2e5);
   const sky = new THREE.Group();
   scene.add(sky);
@@ -43,19 +42,15 @@ export function createOnceRound(o: { sharp: boolean; still: boolean }): Ride {
   disc.matrixAutoUpdate = false;
   disc.frustumCulled = false;
   star.add(disc);
-  const halo = (size: number, colour: number[], strength: number, fall: number) => {
-    const m = new THREE.SpriteNodeMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
-    const d = length((uv() as any).sub(0.5)).mul(2);
-    m.colorNode = vec3(colour[0], colour[1], colour[2]);
+  // the star's glow is painted on the sky round the line to it, so it comes from the star's side and nowhere else
+  const starWay = uniform(new THREE.Vector3(0, 0, -1)), starSize = uniform(0.3);
+  {
+    const off = acos((positionWorldDirection as any).normalize().dot(starWay).clamp(-1, 1)).sub(starSize).max(0);
     // a grain finer than a shade, so that the long fade does not step into rings
     const speck = fract(sin(dot(screenCoordinate.xy, vec2(12.9898, 78.233))).mul(43758.5453)).sub(0.5);
-    m.opacityNode = exp(d.mul(-fall)).mul(smoothstep(1, 0.6, d)).mul(strength).add(speck.mul(0.004).mul(smoothstep(1, 0.8, d))).max(0);
-    const sprite = new THREE.Sprite(m);
-    sprite.scale.setScalar(size);
-    star.add(sprite);
-  };
-  halo(R * 5, [1, 0.9, 0.7], 0.8, 5);
-  halo(R * 11, [0.9, 0.72, 0.45], 0.2, 4.5);
+    const near = exp(off.mul(-16)).mul(0.5), wide = exp(off.mul(-4.5)).mul(0.05);
+    (scene as any).backgroundNode = vec3(0.0009, 0.0012, 0.003).add(vec3(1, 0.82, 0.55).mul(near.add(wide))).add(speck.mul(0.0015).mul(smoothstep(1.2, 0, off))).max(0);
+  }
 
   const look = planetSurface({ radiusKm: PLANET_KM, tempK: 2939, kind: 'dark', seed: 2, starK: 6360, sharp: o.sharp, name: 'WASP-12 b', locked: true, still: o.still });
   const world = new THREE.Group();
@@ -65,37 +60,54 @@ export function createOnceRound(o: { sharp: boolean; still: boolean }): Ride {
   planet.frustumCulled = false;
   world.add(planet);
 
-  // gas drawn off the side facing the star, curving ahead of the planet as it falls inwards
+  // gas leaving the planet at the point nearest its star. It sets off about 27 degrees ahead of the line to the star and
+  // curves further forward as it falls (Lai, Helling and van den Heuvel 2010, arxiv.org/abs/1005.4497). The planet
+  // moves towards -z here. It is drawn as many soft puffs, thick and bright where they leave and thinning as they go
   const stream = new THREE.Group();
   stream.matrixAutoUpdate = false;
   scene.add(stream);
-  const flow = uniform(0);
+  const path = new THREE.CatmullRomCurve3([[1.05, 0, 0], [3, 0, -0.95], [6, 0, -2.7], [10, 0, -5.4], [14, 0, -8.4], [18.5, 0, -11], [23, 0, -12.4]].map((p) => new THREE.Vector3(...p as [number, number, number])));
+  const CLUMPS = 90, EACH = 16, PUFFS = CLUMPS * EACH;
+  const puffAt = new THREE.InstancedBufferAttribute(new Float32Array(PUFFS * 3), 3), puffLook = new THREE.InstancedBufferAttribute(new Float32Array(PUFFS * 4), 4);
+  puffAt.setUsage(THREE.DynamicDrawUsage);
+  puffLook.setUsage(THREE.DynamicDrawUsage);
+  const puffs: { when: number; off: THREE.Vector3; size: number; strength: number; turn: number }[] = [];
   {
-    const path = new THREE.CatmullRomCurve3([[1.0, 0, 0], [2.6, 0, -0.25], [5.5, 0, -1.3], [9.5, 0, -3.6], [13.5, 0, -7], [17, 0, -9.5]].map((p) => new THREE.Vector3(...p as [number, number, number])));
-    for (const [wide, strength, seed] of [[0.16, 0.5, 0], [0.4, 0.2, 7]]) {
-      const g = new THREE.TubeGeometry(path, 160, 1, 24, false), at = g.getAttribute('position'), c = new THREE.Vector3(), v = new THREE.Vector3();
-      // thin where it leaves the planet, spreading as it goes
-      for (let i = 0; i <= 160; i++) {
-        path.getPointAt(i / 160, c);
-        for (let j = 0; j <= 24; j++) {
-          const n = i * 25 + j;
-          v.fromBufferAttribute(at, n).sub(c).multiplyScalar(wide * (0.6 + (i / 160) * 3)).add(c);
-          at.setXYZ(n, v.x, v.y * 0.6, v.z);
-        }
-      }
-      const m = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
-      const along = (uv() as any).x;
-      // drawn out into long threads, with gaps between them
-      const threads = mx_fractal_noise_float(vec3(along.mul(9).sub(flow).add(seed), (uv() as any).y.mul(18), float(seed)), 4);
-      const clumps = pow(threads.mul(1.3).add(0.5).clamp(0, 1.4), float(2));
-      const soft = pow((normalView as any).dot(positionViewDirection).abs(), float(2));
-      m.colorNode = mix(vec3(1, 0.5, 0.14), vec3(0.75, 0.16, 0.03), along);
-      m.opacityNode = soft.mul(clumps).mul(smoothstep(0, 0.04, along)).mul(smoothstep(1, 0.25, along)).mul(strength);
-      const tube = new THREE.Mesh(g, m);
-      tube.frustumCulled = false;
-      stream.add(tube);
+    let s = 5;
+    const rnd = () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646, spread = () => rnd() + rnd() - 1;
+    for (let c = 0; c < CLUMPS; c++) {
+      const when = (c + rnd() * 0.8) / CLUMPS, at = new THREE.Vector3(spread(), spread() * 0.6, spread()), strength = 0.35 + rnd() * rnd() * 1.3;
+      for (let i = 0; i < EACH; i++) puffs.push({ when: when + spread() * 0.025, off: new THREE.Vector3(spread(), spread() * 0.6, spread()).multiplyScalar(0.7).add(at), size: 0.6 + rnd() * 0.9, strength, turn: rnd() * 40 });
     }
   }
+  {
+    const m = new THREE.SpriteNodeMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+    const at = instancedBufferAttribute(puffAt) as any, lk = instancedBufferAttribute(puffLook) as any;
+    const p = (uv() as any).sub(0.5).mul(2), d = length(p);
+    const lumps = mx_fractal_noise_float(vec3(p.mul(1.8), lk.w), 3).mul(0.8).add(0.75).max(0);
+    m.positionNode = at;
+    m.scaleNode = lk.x;
+    m.colorNode = mix(mix(vec3(1, 0.5, 0.14), vec3(0.8, 0.2, 0.025), smoothstep(0, 0.3, lk.z)), vec3(0.34, 0.04, 0.008), smoothstep(0.3, 0.85, lk.z));
+    m.opacityNode = exp(d.mul(d).mul(-3.5)).mul(smoothstep(1, 0.7, d)).mul(lumps).mul(lk.y);
+    const cloud = new THREE.Sprite(m);
+    (cloud as any).count = PUFFS;
+    cloud.frustumCulled = false;
+    stream.add(cloud);
+  }
+  const spot = new THREE.Vector3();
+  const flowTo = (time: number) => {
+    for (let i = 0; i < PUFFS; i++) {
+      const q = puffs[i], u = (((q.when + (time * 5) / LOOP) % 1) + 1) % 1, along = Math.pow(u, 1.5), wide = 0.14 + along * 1.7;
+      path.getPointAt(along, spot).addScaledVector(q.off, wide);
+      puffAt.setXYZ(i, spot.x, spot.y, spot.z);
+      // nothing in the eye: a puff close to where we look from is left out
+      const near = Math.min(1, Math.max(0, (spot.distanceTo(eye) - 2.2) / 5));
+      const ends = Math.min(1, u / 0.03) * Math.pow(1 - u, 1.2);
+      puffLook.setXYZW(i, (0.24 + along * 2) * q.size, 0.085 * q.strength * ends * near, along, q.turn);
+    }
+    puffAt.needsUpdate = true;
+    puffLook.needsUpdate = true;
+  };
 
   /** a wide view draws a ball away from the middle as an oval: squeeze it by the same amount the other way */
   const round = (mesh: THREE.Mesh, at: THREE.Vector3, turn: THREE.Matrix4) => {
@@ -104,6 +116,8 @@ export function createOnceRound(o: { sharp: boolean; still: boolean }): Ride {
     mesh.matrixWorldNeedsUpdate = true;
   };
 
+  const size = new THREE.Vector2();
+  let smooth: THREE.RenderTarget | null = null, lay: THREE.QuadMesh | null = null;
   let t = o.still ? 17 : 0, paused = o.still, narrow = false, ready = false;
   /** how far round from the day side, in degrees: it lingers on the day side and on the night side */
   const angle = () => { const u = t / LOOP; return 30 + 360 * (u - (0.6 * Math.sin(4 * Math.PI * u)) / (4 * Math.PI)); };
@@ -112,7 +126,7 @@ export function createOnceRound(o: { sharp: boolean; still: boolean }): Ride {
   const view = new THREE.Matrix4(), turn = new THREE.Matrix4(), stretch = new THREE.Matrix4().makeScale(1.14, 0.98, 0.98);
   const place = () => {
     const a = angle() * D2R, night = (1 - Math.cos(a)) / 2;
-    const far = (narrow ? 8.6 : 5.4) + night * 0.8, high = (8 - 15 * night) * D2R;
+    const far = (narrow ? 8.6 : 5.4) + night * 0.8, high = (11 + 13 * Math.sin(a) ** 2 - 19 * night) * D2R;
     eye.set(Math.cos(a) * Math.cos(high), Math.sin(high), Math.sin(a) * Math.cos(high)).multiplyScalar(far);
     // look at the planet, turned part of the way to the star, so that both stay in the picture when they can
     aim.copy(eye).negate().normalize();
@@ -126,6 +140,9 @@ export function createOnceRound(o: { sharp: boolean; still: boolean }): Ride {
     sky.quaternion.setFromRotationMatrix(turn);
     stream.matrix.copy(view);
     stream.matrixWorldNeedsUpdate = true;
+    flowTo(t);
+    starWay.value.copy(star.position).normalize();
+    starSize.value = Math.asin(Math.min(0.99, R / star.position.length()));
     const light = star.position.clone().sub(world.position).normalize();
     look.towardsStar(light.x, light.y, light.z);
     round(planet, world.position, turn.clone().multiply(stretch));
@@ -163,6 +180,13 @@ export function createOnceRound(o: { sharp: boolean; still: boolean }): Ride {
     g.beginPath();
     g.arc(sx, sy, r, 0, 6.3);
     g.stroke();
+    // the way the planet goes round
+    g.fillStyle = '#8a90a2';
+    g.beginPath();
+    g.moveTo(px, sy - (small ? 13 : 19) - 9);
+    g.lineTo(px - 4, sy - (small ? 13 : 19) - 1);
+    g.lineTo(px + 4, sy - (small ? 13 : 19) - 1);
+    g.fill();
     g.fillStyle = '#ffe2a8';
     g.beginPath();
     g.arc(sx, sy, (r * R) / A, 0, 6.3);
@@ -186,7 +210,7 @@ export function createOnceRound(o: { sharp: boolean; still: boolean }): Ride {
 
   return {
     title: 'WASP-12 b',
-    about: 'A giant planet so close to its star that a year lasts 26 hours, and its orbit is measurably shrinking. Here you go once round it. Sizes of planet, star and orbit are true to scale, and the day side’s warmth is measured. The colours, the stretch towards the star and the stream of gas are an artist’s impression.',
+    about: 'A giant planet so close to its star that a year lasts 26 hours, and its orbit is measurably shrinking. Here you go once round it. Sizes of planet, star and orbit are true to scale, and the day side’s warmth is measured. The colours, the stretch towards the star and the look of the gas are an artist’s impression. The gas leaves ahead of the line to the star and curves forward as it falls, as calculated for this planet by Lai, Helling and van den Heuvel (2010).',
     mapLabel: 'The orbit seen from above: the star, the planet on it, and a ring on the side of the planet you are looking from',
     state,
     drawMap,
@@ -199,7 +223,6 @@ export function createOnceRound(o: { sharp: boolean; still: boolean }): Ride {
     step(dt: number) {
       if (paused) return;
       t = (t + dt) % LOOP;
-      flow.value = (flow.value + dt * 1.5) % 1000;
     },
     draw(renderer: THREE.WebGPURenderer, width: number, height: number, ms: number) {
       if (look.draw(renderer, ms) && !ready) { ready = true; look.material.needsUpdate = true; }
@@ -207,9 +230,27 @@ export function createOnceRound(o: { sharp: boolean; still: boolean }): Ride {
       const fov = narrow ? 62 : 42, aspect = width / height;
       if (camera.fov !== fov || camera.aspect !== aspect) { camera.fov = fov; camera.aspect = aspect; camera.updateProjectionMatrix(); }
       place();
-      renderer.setRenderTarget(null);
+      if ((renderer as any).samples > 1) {
+        renderer.setRenderTarget(null);
+        renderer.clear();
+        renderer.render(scene, camera);
+        return;
+      }
+      // where the screen is not smoothed (phones, sharp screens) the edges of the two globes would step: draw with
+      // four samples to the pixel first, then lay that on the screen
+      renderer.getDrawingBufferSize(size);
+      if (!smooth) {
+        smooth = new THREE.RenderTarget(size.x, size.y, { samples: 4, type: THREE.HalfFloatType });
+        const m = new THREE.MeshBasicNodeMaterial({ depthTest: false, depthWrite: false });
+        m.colorNode = texture(smooth.texture);
+        lay = new THREE.QuadMesh(m);
+      } else if (smooth.width !== size.x || smooth.height !== size.y) smooth.setSize(size.x, size.y);
+      renderer.setRenderTarget(smooth);
       renderer.clear();
       renderer.render(scene, camera);
+      renderer.setRenderTarget(null);
+      renderer.clear();
+      lay!.render(renderer);
     },
   };
 }
