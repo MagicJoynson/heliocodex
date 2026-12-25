@@ -979,8 +979,10 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     const AUpc = 1 / 206_264.806;
     // the Sun becomes a star between 1,000 and 3,000 au
     sunGain.value = smooth(1000 * AUpc, 3000 * AUpc, dS);
-    kuiperGain.value = smooth(6 / 206_264.806, 25 / 206_264.806, dS) * (1 - smooth(600 / 206_264.806, 1800 / 206_264.806, dS)) * (view.bare ? 0 : 1); // gone before it closes up into a grey ring round the Sun
-    oortGain.value = smooth(300 / 206_264.806, 3000 / 206_264.806, dS) * (1 - smooth(1.5, 6, dS)) * (view.quiet ? 0 : 1);
+      kuiperGain.value = smooth(6 / 206_264.806, 25 / 206_264.806, dS) * (1 - smooth(600 / 206_264.806, 1800 / 206_264.806, dS)) * (view.bare ? 0 : 1); // gone before it closes up into a grey ring round the Sun
+      // seen from further off than its own width the cloud's dots pile onto a few pixels, so they are dimmed as it shrinks:
+      // from another star it must never outshine the Sun at its middle
+      oortGain.value = smooth(300 / 206_264.806, 3000 / 206_264.806, dS) * Math.min(1, (0.6 / Math.max(dS, 1e-9)) ** 3) * (1 - smooth(1.5, 6, dS)) * (view.quiet ? 0 : 1);
     // the model of our galaxy, and the Local Group, take over from the painted Milky Way between 300 pc and 3 kpc out
     const out = smooth(300, 3000, dS);
     // and are put away again where the whole Local Group is no more than a pixel or two: a hundred thousand points were being worked out
