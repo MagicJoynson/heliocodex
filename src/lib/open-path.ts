@@ -108,23 +108,30 @@ function draw(b: Body, w: number, h: number, slant: number, font: number, turn: 
   const labels: PathDrawing['labels'] = [], taken: Box[] = [];
   const path = pts.filter((_, n) => n % 2 === 0).map((p) => [X(p[0]), Y(p[1])]);
   const put = (text: string, spots: [number, number, 'start' | 'middle' | 'end'][], own = false, must = false) => {
-    const tw = text.length * font * .52, clear = (q: Box) => q[0] > 2 && q[2] < w - 2 && q[1] > 2 && q[3] < h - 2 && !taken.some((t) => q[0] < t[2] && t[0] < q[2] && q[1] < t[3] && t[1] < q[3]) && !path.some(([x, y]) => x > q[0] - 2 && x < q[2] + 2 && y > q[1] && y < q[3]);
+    const tw = text.length * font * .52, free = (q: Box) => q[0] > 2 && q[2] < w - 2 && q[1] > 2 && q[3] < h - 2 && !taken.some((t) => q[0] < t[2] && t[0] < q[2] && q[1] < t[3] && t[1] < q[3]);
+    const clear = (q: Box) => free(q) && !path.some(([x, y]) => x > q[0] - 2 && x < q[2] + 2 && y > q[1] && y < q[3]);
     const box = ([x, y, a]: [number, number, string]): Box => { const l0 = a === 'start' ? x : a === 'end' ? x - tw : x - tw / 2; return [l0, y - font * .8, l0 + tw, y + font * .25]; };
-    const spot = spots.find((q) => clear(box(q))) ?? (must ? spots[0] : undefined);
+    const spot = spots.find((q) => clear(box(q))) ?? (must ? spots.find((q) => free(box(q))) ?? spots[0] : undefined);
     if (!spot) return false;
     labels.push({ x: +spot[0].toFixed(1), y: +spot[1].toFixed(1), text, own, anchor: spot[2] }); taken.push(box(spot)); return true;
   };
-  taken.push([me.x - me.r, me.y - me.r, me.x + me.r, me.y + me.r], [centre.x - centre.r, centre.y - centre.r, centre.x + centre.r, centre.y + centre.r]);
+  const halo = sun ? centre.r * 2.4 : centre.r; // the Sun's glow is kept clear too
+  taken.push([me.x - me.r, me.y - me.r, me.x + me.r, me.y + me.r], [centre.x - halo, centre.y - halo, centre.x + halo, centre.y + halo]);
   if (earth) taken.push([earth.x - earth.r, earth.y - earth.r, earth.x + earth.r, earth.y + earth.r]);
   const beside = (p: { x: number; y: number; r: number }): [number, number, 'start' | 'middle' | 'end'][] => {
     const g = p.r + font * .5, out: [number, number, 'start' | 'middle' | 'end'][] = [];
-    for (const f of [1, 1.8, 3]) out.push([p.x + g * f, p.y - g * f * .5, 'start'], [p.x, p.y - g * f, 'middle'], [p.x - g * f, p.y - g * f * .5, 'end'], [p.x, p.y + g * f + font * .7, 'middle'], [p.x + g * f, p.y + g * f * .5 + font * .5, 'start'], [p.x - g * f, p.y + g * f * .5 + font * .5, 'end']);
+    for (const f of [1, 1.4, 1.8, 2.4, 3, 4.5]) out.push([p.x + g * f, p.y - g * f * .5, 'start'], [p.x, p.y - g * f, 'middle'], [p.x - g * f, p.y - g * f * .5, 'end'], [p.x, p.y + g * f + font * .7, 'middle'], [p.x + g * f, p.y + g * f * .5 + font * .5, 'start'], [p.x - g * f, p.y + g * f * .5 + font * .5, 'end']);
     return out;
   };
-  put(b.name, beside(me), true, true);
+  // a world drawn close to the Sun has its name on the side away from it, so that the two names never meet
+  const apart = Math.hypot(me.x - centre.x, me.y - centre.y), tight = sun && apart < font * 9, pull = apart < font * 1.5 ? 0 : 1.4;
+  const away = ([x, y, a]: [number, number, string]) => { const mid = (a === 'start' ? x + font * 2 : a === 'end' ? x - font * 2 : x); return Math.hypot(mid - centre.x, y - centre.y) - pull * Math.hypot(x - me.x, y - me.y) * (a === 'middle' ? 1.6 : 1); };
+  if (tight) for (const g of around) { const rx = Math.max(...g.pts.map((p) => p[0])) * k, ry = rx * s; if (rx < apart) taken.push([centre.x - rx * .45, centre.y - ry * .8, centre.x + rx * .45, centre.y + ry * .8], [centre.x - rx, centre.y - ry * .15, centre.x + rx, centre.y + ry * .15]); }
+  put(b.name, tight ? beside(me).sort((p, q) => away(q) - away(p)) : beside(me), true, true);
   const rings = around.filter((g) => (Math.max(...g.pts.map((p) => p[0])) - Math.min(...g.pts.map((p) => p[0]))) * k > 5).map((g) => ({ name: g.name, d: line(g.pts), pts: g.pts }));
   const big = rings.length ? Math.max(...rings[rings.length - 1].pts.map((p) => p[0])) * k : 99;
-  if (big > font * 1.6) put(sun ? 'The Sun' : parent.name.replace(/^the /, 'The '), beside(centre));
+  if (sun) put('The Sun', beside({ ...centre, r: halo }), false, true);
+  else if (big > font * 1.6) put(parent.name.replace(/^the /, 'The '), beside(centre));
   const named: string[] = [];
   for (const g of [...rings].reverse()) {
     if (Math.max(...g.pts.map((p) => p[1])) * k < font * 1.5) continue; // too small to carry a name: the caption has it

@@ -92,9 +92,9 @@ export const quaoar = chart({
   title: 'The moon of Quaoar',
   lead: 'Quaoar has one known moon, Weywot, found in 2006.',
   spanKm: 21_000, names: { weywot: 40 },
-  note: 'This is JPL’s orbit for Weywot, which rests on a handful of sightings from 2006 to 2011. JPL warns it may be poor outside those years and puts it as much as 3,600 km out by 2025, about 15° round the orbit, so the dot is a rough guide.',
+  note: 'This orbit is from a 2025 study of sightings by the Hubble Space Telescope and others between 2006 and 2025. It is close to a circle. JPL’s older orbit, from sightings up to 2011, was more stretched and about 18 hours shorter.',
   caution: 'Quaoar also has rings, the first of them reported in 2023. They are not drawn here yet.',
-  sources: [{ label: 'Morgado et al. 2023, Nature 614, 239 (the first ring)', url: 'https://doi.org/10.1038/s41586-022-05629-6' }],
+  sources: [{ label: 'Proudfoot et al. 2025, Weywot’s orbit', url: 'https://arxiv.org/abs/2511.07351' }, { label: 'Morgado et al. 2023, Nature 614, 239 (the first ring)', url: 'https://doi.org/10.1038/s41586-022-05629-6' }],
 });
 
 export const orcus = chart({

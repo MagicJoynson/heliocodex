@@ -48,7 +48,7 @@ SPAN = (2451545.0, 2466154.5)  # 2000-01-01.5 to 2040-01-01
 # Moons whose JPL ephemeris stops short. Daphnis was tracked by Cassini, and Horizons carries it only
 # to January 2018. Its fit is made on those years; later dates are that orbit run forward.
 # Horizons carries its solutions for the moons of the far dwarf planets for 2000 to 2030 only.
-TNO = ("dysnomia", "hiiaka", "namaka", "vanth", "weywot")
+TNO = ("dysnomia", "hiiaka", "namaka", "vanth")
 SPANS = {"daphnis": (2451545.0, 2458134.5), **{k: (2451546.0, 2462501.5) for k in TNO}}
 YEARS = {"daphnis": (2000, 2018), **{k: (2000, 2030) for k in TNO}}
 OBLIQUITY = math.radians(23.4392911)
@@ -338,6 +338,8 @@ def main():
     for m in data["moons"]:
         if want and m["id"] not in want:
             continue
+        if not m.get("orbitSource", {}).get("label", "NASA/JPL").startswith("NASA/JPL"):
+            continue  # the orbit is from a paper, not from Horizons
         if "naifId" not in m or (m["parent"] not in CENTRE and "primaryNaifId" not in m):
             continue
         try:

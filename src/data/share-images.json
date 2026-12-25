@@ -4264,5 +4264,11 @@
   "alt": "Thebe as a small, blurred, egg-shaped grey moon with a paler rim.",
   "from": "/img/open/thebe.webp",
   "mode": "whole"
+ },
+ "/worlds/arrokoth": {
+  "src": "/img/share/worlds-arrokoth.jpg",
+  "alt": "Arrokoth as two grey, lumpy lobes joined at a narrow neck, the bigger one on the right, with a bright collar where they meet and a few pale patches.",
+  "from": "/img/open/arrokoth.webp",
+  "mode": "whole"
  }
 }

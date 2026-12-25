@@ -610,6 +610,14 @@ export const OPEN_PHOTOS: Record<string, OpenPhoto> = {
     credit: 'NASA/JPL/Space Science Institute', source: 'https://science.nasa.gov/photojournal/rugged-janus/', licenceRead: '2026-12-25',
     changed: 'with black added round the edge',
   },
+  arrokoth: {
+    width: 1962, height: 1509, tallWidth: 1170, tallHeight: 813, widest: 1.3, under: 0.75, at: '50% 50%', middle: [.5, .5], shift: 0.13, ball: true,
+    alt: 'Arrokoth as two grey, lumpy lobes joined at a narrow neck, the bigger one on the right, with a bright collar where they meet and a few pale patches.',
+    kind: 'photograph', kindSays: 'A photograph, put together from nine.',
+    caption: 'Arrokoth from NASA’s New Horizons spacecraft on 1 January 2019, about 6,600 km away and six and a half minutes before it was closest. No spacecraft has photographed anything further from the Sun up close.',
+    credit: 'NASA/Johns Hopkins Applied Physics Laboratory/Southwest Research Institute, National Optical Astronomy Observatory', source: 'https://www.nasa.gov/feature/new-horizons-spacecraft-returns-its-sharpest-views-of-ultima-thule', licenceRead: '2026-12-25',
+    changed: 'with the speckled sky taken to black and black added round the edge',
+  },
   nix: {
     width: 1067, height: 821, tallWidth: 1170, tallHeight: 1413, widest: 1.3, under: 0.2, at: '50% 50%', middle: [.5, .5], shift: 0.13, ball: true,
     alt: 'Nix as a smooth grey moon shaped like a bent wedge, with a wide crater low on its lit side and the rest in shadow.',

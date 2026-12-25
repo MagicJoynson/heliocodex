@@ -2264,11 +2264,12 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
         'None. It has been seen only by telescopes.',
       ] },
       { title: 'What is still unknown', paras: [
-        'Its size, which is not well measured: the Planetary Society gave about 100 km in 2009, and other estimates differ. Its orbit is also poorly known. It goes round Quaoar in about 12 days at about 13,500 km, but it was seen only a few times from 2006 to 2011, so the position shown in the 3D view could be off by 15° of its orbit.',
+        'Its size, which is not well measured: the Planetary Society gave about 100 km in 2009, and other estimates differ. Its orbit was poorly known until 2025, when Benjamin Proudfoot and others put together sightings from 2006 to 2025. It goes round Quaoar in about 12.4 days, at about 13,300 km, on a path close to a circle. Earlier studies had disagreed about both the time and the shape.',
       ] },
     ],
     sources: [
       { label: 'The Planetary Society, Herse and Weywot', url: 'https://www.planetary.org/articles/2206' },
+      { label: 'Proudfoot and others 2025, Weywot’s orbit', url: 'https://arxiv.org/abs/2511.07351' },
     ],
   },
   xiangliu: {

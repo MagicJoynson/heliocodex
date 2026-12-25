@@ -13,9 +13,12 @@ const wide = drawPath(b, 1100, 640, 24, 17, true), tall = drawPath(b, 390, 300, 
 const and = (l: string[]) => l.join(', ').replace(/, ([^,]*)$/, ' and $1');
 const epoch = new Date((((b.orbit as { epochJd: number }).epochJd) - 2440587.5) * 864e5).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const rings = wide.named;
+// the orbit is JPL's unless a paper is named for it
+const src = b.sources[0]?.label ?? '', paper = /^(\S+) (?:et al\.|and others) (\d{4})/.exec(src);
+const from = paper ? `the orbit in ${paper[1]} and others (${paper[2]})` : 'JPL’s orbit';
 const says = [
   `The path of ${mid} round ${sun ? 'the Sun' : of}, drawn to scale and seen at a slant from above.`,
-  sun ? `The dot is where it was in ${epoch}.` : 'The dot is the moon.',
+  sun ? `The dot is where it was in ${epoch}.` : b.orientationUnknown ? 'The dot is the moon. Which way the path faces in space is not known.' : 'The dot is the moon.',
   rings.length ? sun && rings.length > 3 ? `The faint rings are the paths of the planets, from ${rings[0]} out to ${rings[rings.length - 1]}.` : `The faint ${rings.length === 1 ? 'ring is the path' : 'rings are the paths'} of ${and(rings)}.` : '',
   wide.stems ? 'The thin upright lines show how far it rises above them and dips below.' : '',
   wide.earth ? 'The blue disc is the Earth, to the same scale.' : '',
@@ -52,7 +55,7 @@ const says = [
       </div>
     </div>
     {lead && <p class="rec-lead op-lead">{lead}</p>}
-    <figcaption><b data-k="diagram">A diagram, not a photograph.</b> {says} <span class="op-credit">Credit: drawn by Heliocodex from JPL’s orbit.</span></figcaption>
+    <figcaption><b data-k="diagram">A diagram, not a photograph.</b> {says} <span class="op-credit">Credit: drawn by Heliocodex from {from}.</span></figcaption>
   </figure>
   <div class="op-under">
     <Fragment set:html={bylineHtml()} />
