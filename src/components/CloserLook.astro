@@ -48,5 +48,11 @@ const { title, id, paras, view: v } = Astro.props;
     .look-across .look-pic img { height: 100%; }
     .look-mark { --cut: 1.8; font-size: 1.0625rem; }
   }
-  @media print { .look-pic { max-width: 14cm; margin-inline: 0 !important; } .look-mark { color: #000; text-shadow: 0 0 3px #fff, 0 0 6px #fff; } }
+  @media print {
+    .look-pic { width: 14cm; margin-inline: 0 !important; aspect-ratio: auto !important; }
+    .look-pic img { height: auto !important; }
+    .look-mark { --cut: 1; font-size: 9pt !important; padding-top: .9rem; translate: -50% -.35rem; color: #fff !important; background: none !important; text-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .look-mark::before { width: .7rem; height: .7rem; border-width: 1px; }
+    .look figcaption .pic-open { display: none; }
+  }
 </style>

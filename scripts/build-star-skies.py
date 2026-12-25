@@ -13,7 +13,7 @@ EPS = math.radians(23.4392911)
 # field: how many degrees the wide picture spans; tall: the same for a phone. x, y: where the star stands, as shares of the picture
 SKIES = {
     'vega': dict(row=4, field=57, tall=22, x=.62, y=.46, left=['Sulafat', 'Sadr']),
-    'arcturus': dict(row=2, field=60, tall=34, x=.62, y=0.62),
+    'arcturus': dict(row=2, side=-1, field=60, tall=34, x=.62, y=0.62),
     'canopus': dict(row=1, field=60, tall=34, x=.62, y=0.46),
     'capella': dict(row=5, field=55, tall=28, x=.62, y=0.42),
     'rigel': dict(row=6, field=55, tall=30, x=.62, y=0.66),
@@ -31,7 +31,7 @@ SKIES = {
     'bellatrix': dict(row=27, field=55, tall=30, x=.62, y=0.42),
     'polaris': dict(row=47, field=84, tall=44, x=.62, y=0.5),
     'algol': dict(row=61, field=55, tall=30, x=.62, y=0.55),
-    'mizar': dict(row=69, field=60, tall=32, x=.62, y=0.42),
+    'mizar': dict(row=69, side=-1, field=60, tall=32, x=.62, y=0.42),
     'albireo': dict(row=186, field=55, tall=26, x=.62, y=0.62),
 }
 WIDE, TALL = (2560, 1240), (1170, 1330)
@@ -133,8 +133,8 @@ def sky(name, size, field, x, y, row, zoom, left, side0=1):
     # names, brightest first. One that would run into the star, another star's name or a bright star goes to the other side, or is left out
     # letters are bigger on the tall picture, since a phone shows it small; its foot, and the lower left of the wide one, lie under the page's title
     letter, tallness = (24, 30) if H > W else (18, 21)
-    own = letter * len(meta['stars'][row][F['proper']])
-    names, taken = [], [(X0 - 60 * zoom, X0 + 60 * zoom, Y0 - 45, Y0 + 45), tuple(sorted((X0 + side0 * 60, X0 + side0 * (84 + own)))) + (Y0 - tallness, Y0 + tallness)]
+    own = 28 * len(meta['stars'][row][F['proper']])
+    names, taken = [], [(X0 - 60 * zoom, X0 + 60 * zoom, Y0 - 45, Y0 + 45), tuple(sorted((X0 + side0 * 60, X0 + side0 * (84 + own)))) + (Y0 - 32, Y0 + 32)]
     title = lambda a, b: b > .7 * H if H > W else a < .47 * W and b > .62 * H
     known = sorted((m for m in meta['stars'] if m[0] != row and m[F['proper']] and not m[F['proper']].endswith(' B')
                     and mag[m[0]] < (3.1 if m[F['con']] == fig['id'] else 2.3) and front[m[0]]), key=lambda m: mag[m[0]])
