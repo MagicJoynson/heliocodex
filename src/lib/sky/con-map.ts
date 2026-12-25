@@ -16,7 +16,9 @@ let byRow: Map<number, PageStar> | null = null;
 const KINDS = {
   // ref: the width in CSS pixels the names are laid out for (the narrowest this drawing is shown at)
   narrow: { ref: 350, min: 0.74, max: 1.05, font: 14 },
-  wide: { ref: 860, min: 1.45, max: 1.8, font: 17 },
+  // wide: the sky runs the full width of the window behind the name. The frame is far wider than any window is tall,
+  // the figure fits a region in its middle that every window from 900 px up shows whole, and the sides are cut to suit.
+  wide: { ref: 1800, min: 2.6, max: 2.6, font: 17 },
 };
 
 export function drawMap(name: string, kind: keyof typeof KINDS) {
@@ -41,14 +43,21 @@ export function drawMap(name: string, kind: keyof typeof KINDS) {
   const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
   const least = 0.22; // about 12 degrees: a small figure keeps some sky round it
   let w = Math.max((x1 - x0) * 1.2, least), h = Math.max((y1 - y0) * 1.2, least);
-  const aspect = Math.min(k.max, Math.max(k.min, w / h));
-  if (w / h < aspect) w = h * aspect; else h = w / aspect;
-  const left = (x0 + x1) / 2 - w / 2, top = (y0 + y1) / 2 - h / 2;
+  let aspect = Math.min(k.max, Math.max(k.min, w / h)), left: number, top: number;
+  if (kind === 'wide') {
+    // the figure's region: 1.5 as wide as the frame is tall, from 7% down to 82%, so that its foot stays clear of the fade
+    h = Math.max((y1 - y0) / 0.75, (x1 - x0) / 1.42, least / 0.75);
+    w = h * aspect;
+    left = (x0 + x1) / 2 - w / 2; top = (y0 + y1) / 2 - h * 0.445;
+  } else {
+    if (w / h < aspect) w = h * aspect; else h = w / aspect;
+    left = (x0 + x1) / 2 - w / 2; top = (y0 + y1) / 2 - h / 2;
+  }
   const height = Math.round(1000 / aspect);
   const at = (s: PageStar) => { const p = project(s); return { x: ((p.x - left) / w) * 1000, y: ((p.y - top) / h) * height, front: p.front }; };
 
   const u = 1000 / k.ref; // one CSS pixel, in drawing units, at the reference width
-  const span = (w * 180) / Math.PI;
+  const span = ((kind === 'wide' ? h * 1.6 : w) * 180) / Math.PI;
   const limit = span > 70 ? (kind === 'narrow' ? 5 : 5.6) : span > 40 ? (kind === 'narrow' ? 5.5 : 6) : 6.5;
   const n1 = (v: number) => Math.round(v * 10) / 10;
   const radius = (m: number) => Math.max(0.6, Math.min(9, 0.7 + Math.pow(Math.max(0, 6.5 - m), 1.55) * 0.34)) * (kind === 'narrow' ? 0.85 : 1);
@@ -63,7 +72,7 @@ export function drawMap(name: string, kind: keyof typeof KINDS) {
       const rgb = s.bv === null ? [236, 231, 220] : tint(s.bv);
       return {
         s, x: n1(p.x), y: n1(p.y), r: n1(r * u), own, fill: `rgb(${rgb.join(',')})`,
-        glow: own && s.appMag <= 2.6 ? n1(r * 4 * u) : 0,
+        glow: s.appMag <= (own ? 2.6 : 2.0) ? n1(r * (own ? 4 : 3) * u) : 0,
         hit: n1(Math.max(r + 4, 12) * u),
         href: own && s.proper && s.slug ? starHref(s) : '',
       };
@@ -76,18 +85,41 @@ export function drawMap(name: string, kind: keyof typeof KINDS) {
     return `M${n1(m.x)} ${n1(m.y)}L${n1(t.x)} ${n1(t.y)}`;
   }).join('');
 
-  // names, brightest first: beside the star where there is room, left out where there is none (the dot is still a link)
-  const taken = stars.filter((d) => d.s.appMag <= 4).map((d) => [d.x - d.r, d.y - d.r, d.x + d.r, d.y + d.r]);
-  const names: { name: string; href: string; left: number; top: number }[] = [];
-  for (const d of [...stars].reverse()) {
-    if (!d.href) continue;
-    const tw = d.s.name.length * k.font * 0.53 * u, th = k.font * 1.15 * u, gap = d.r + 4 * u;
-    const spots = [[d.x + gap, d.y - th / 2], [d.x - gap - tw, d.y - th / 2], [d.x - tw / 2, d.y + gap], [d.x - tw / 2, d.y - gap - th]];
-    const spot = spots.find(([x, y]) => x >= 2 && y >= 2 && x + tw <= 998 && y + th <= height - 2
-      && !taken.some(([ax, ay, bx, by]) => x < bx && x + tw > ax && y < by && y + th > ay));
+  // Names, brightest first, each beside its star where it covers no line, star or other name. Where there is no such
+  // room the name is left out (the dot is still a link). The two brightest neighbours are named too.
+  type Box = [number, number, number, number];
+  const taken: Box[] = stars.filter((d) => d.own || d.s.appMag <= 4.5).map((d) => [d.x - d.r, d.y - d.r, d.x + d.r, d.y + d.r]);
+  const segments: Box[] = figure.lines.flatMap(([a, b]) => { const p = byRow!.get(a), q = byRow!.get(b); if (!p || !q) return []; const m = at(p), t = at(q); return [[m.x, m.y, t.x, t.y] as Box]; });
+  const crosses = ([x1, y1, x2, y2]: Box, [ax, ay, bx, by]: Box) => {
+    // does the segment pass through the box (Liang and Barsky)
+    let lo = 0, hi = 1;
+    for (const [p, q] of [[x1 - x2, x1 - ax], [x2 - x1, bx - x1], [y1 - y2, y1 - ay], [y2 - y1, by - y1]]) {
+      if (p === 0) { if (q < 0) return false; continue; }
+      const t = q / p;
+      if (p < 0) lo = Math.max(lo, t); else hi = Math.min(hi, t);
+    }
+    return lo < hi;
+  };
+  // on a wide window only the middle of the frame is sure to be on screen
+  const minX = kind === 'wide' ? 1000 * (0.5 - 0.29) : 2, maxX = kind === 'wide' ? 1000 * (0.5 + 0.29) : 998;
+  const neighbours = stars.filter((d) => !d.own && d.s.proper && d.s.slug && d.s.appMag <= 2 && d.x > minX + 20 && d.x < maxX - 20).slice(-2);
+  const wanted = [...stars.filter((d) => d.href), ...neighbours].sort((a, b) => a.s.appMag - b.s.appMag);
+  const names: { name: string; href: string; left: number; top: number; own: boolean }[] = [];
+  for (const d of wanted) {
+    const tw = d.s.name.length * k.font * 0.52 * u, th = k.font * 1.1 * u, gap = d.r + 4 * u, g = gap * 0.6;
+    const spots = [
+      [d.x + gap, d.y - th / 2], [d.x - gap - tw, d.y - th / 2], [d.x - tw / 2, d.y + gap], [d.x - tw / 2, d.y - gap - th],
+      [d.x + g, d.y - g - th], [d.x + g, d.y + g], [d.x - g - tw, d.y - g - th], [d.x - g - tw, d.y + g],
+    ];
+    const spot = spots.find(([x, y]) => {
+      const box: Box = [x, y, x + tw, y + th];
+      return x >= minX && y >= 2 && x + tw <= maxX && y + th <= height - 2
+        && !taken.some(([ax, ay, bx, by]) => x < bx && x + tw > ax && y < by && y + th > ay)
+        && !segments.some((l) => crosses(l, box));
+    });
     if (!spot) continue;
     taken.push([spot[0], spot[1], spot[0] + tw, spot[1] + th]);
-    names.push({ name: d.s.name, href: d.href, left: n1(spot[0] / 10), top: n1((spot[1] / height) * 100) });
+    names.push({ name: d.s.name, href: starHref(d.s), own: d.own, left: n1(spot[0] / 10), top: n1((spot[1] / height) * 100) });
   }
   return { kind, aspect: Math.round(aspect * 1000) / 1000, height, stars, lines, names };
 }
