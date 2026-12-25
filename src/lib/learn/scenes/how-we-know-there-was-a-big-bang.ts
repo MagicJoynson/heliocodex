@@ -8,7 +8,7 @@ import { type Step, NONE } from '../steps';
 import { photoScene, dot, line } from '../kit';
 
 const backdrop = stars(90, 449);
-const HUDF = 'A real photograph: the Hubble Ultra Deep Field, a patch of sky a tenth as wide as the full Moon, built up over 11.3 days of exposure in 2003 and 2004. Nearly everything in it is a galaxy. Credit: NASA, ESA, S. Beckwith (STScI) and the HUDF Team, CC BY 4.0.';
+const HUDF = 'A real photograph: the Hubble Ultra Deep Field, a patch of sky a tenth as wide as the full Moon, built up over 11.3 days of exposure in 2003 and 2004. Nearly everything in it is a galaxy. Credit: NASA, ESA, and S. Beckwith (STScI) and the HUDF Team, CC BY 4.0.';
 
 export const lens = photoScene({ src: '/img/learn/hubble-ultra-deep-field.jpg', caption: HUDF, say: ['', ''], hero: true, cover: true, zoom: [1, 1.12], focus: [0.5, 0.5] });
 

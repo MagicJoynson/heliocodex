@@ -59,7 +59,7 @@ const detail = photoScene({
 // ---- 5. a bar
 const bar = photoScene({
   src: '/img/learn/ngc-1300-hubble.jpg',
-  caption: 'A real photograph: the barred spiral galaxy NGC 1300, about 60 million light years away, by the Hubble Space Telescope. The colour is built from pictures taken through separate filters. Credit: NASA, ESA and the Hubble Heritage Team (STScI/AURA), CC BY 4.0.',
+  caption: 'A real photograph: the barred spiral galaxy NGC 1300, about 60 million light years away, by the Hubble Space Telescope. The colour is built from pictures taken through separate filters. Credit: NASA, ESA, and The Hubble Heritage Team (STScI/AURA); Acknowledgment: P. Knezek (WIYN).',
   say: ['A bar across the middle', 'An arm starts from each end of it'], zoom: [0.95, 1.1], focus: [0.5, 0.5],
 });
 

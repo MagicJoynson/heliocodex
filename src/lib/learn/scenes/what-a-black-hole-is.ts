@@ -7,8 +7,10 @@
 import { type Scene, type Frame, INK, SOFT, FAINT, ACCENT, clamp, ease, mix, label, stars, rng, nf, phone } from '../stage';
 import { type Step, NONE } from '../steps';
 
-const TAU = Math.PI * 2;
+import { TAU, blob, dot, photo as fetched, roundPhoto, shine } from '../kit';
 const backdrop = stars(140, 7);
+const EARTH = '/img/learn/earth-blue-marble-apollo-17.jpg';
+const CROWD = (() => { const r = rng(88); return Array.from({ length: 800 }, () => ({ a: r() * TAU, d: Math.pow(r(), 1.3), b: r() })); })();
 
 // ---- the top of the page: starlight bent round a point of mass
 const field = (() => {
@@ -69,17 +71,17 @@ const throws = [5, 9, 11.2].map((speed) => {
   return { speed, pts, back: r < EARTH_KM * 9 };
 });
 const throwScene: Scene = {
-  caption: 'Three balls thrown straight up from the Earth at 5, 9 and 11.2 km/s, following Newton\'s law of gravity with the air left out. Heights are to scale. Time is speeded up about 900 times.',
+  caption: 'Three balls thrown straight up from the Earth at 5, 9 and 11.2 km/s, following Newton\'s law of gravity with the air left out. Heights are to scale. Time is speeded up about 900 times. The Earth is a real photograph (NASA, Apollo 17); the balls are drawn.',
+  kind: 'composite',
+  ready: fetched(EARTH).ready,
   stillAt: 6.5,
   draw({ ctx, w, h, t, say }) {
     backdrop(ctx, w, h, 0.7);
-    const s = Math.min(w, h), R = s * 0.15, cx = w / 2, cy = h * 0.8, loop = 10, at = (t % loop) * 900 / 4;
+    const s = Math.min(w, h), R = s * 0.27, cx = w / 2, cy = h * 0.74, loop = 10, at = (t % loop) * 900 / 4;
     const glow = ctx.createRadialGradient(cx, cy, R * 0.96, cx, cy, R * 1.12);
-    glow.addColorStop(0, 'rgba(120,160,220,.28)'); glow.addColorStop(1, 'rgba(120,160,220,0)');
+    glow.addColorStop(0, 'rgba(120,160,220,.45)'); glow.addColorStop(1, 'rgba(120,160,220,0)');
     ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(cx, cy, R * 1.12, 0, TAU); ctx.fill();
-    const globe = ctx.createRadialGradient(cx - R * 0.4, cy - R * 0.5, R * 0.1, cx, cy, R);
-    globe.addColorStop(0, '#5d7ea6'); globe.addColorStop(1, '#1b2a40');
-    ctx.fillStyle = globe; ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.fill();
+    roundPhoto(ctx, EARTH, cx, cy, R, 1.12);
     const angles = [-0.62, 0.62, 0];
     throws.forEach((th, i) => {
       const a = angles[i] - Math.PI / 2, n = Math.min(Math.floor(at), th.pts.length - 1), k = R / EARTH_KM;
@@ -89,7 +91,7 @@ const throwScene: Scene = {
       ctx.moveTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); ctx.lineTo(cx + Math.cos(a) * top * k, cy + Math.sin(a) * top * k);
       ctx.stroke();
       const r = th.pts[n] * k, landed = th.back && n === th.pts.length - 1;
-      if (!landed) { ctx.fillStyle = i === 2 ? ACCENT : INK; ctx.beginPath(); ctx.arc(cx + Math.cos(a) * r, cy + Math.sin(a) * r, 3, 0, TAU); ctx.fill(); }
+      if (!landed) { ctx.fillStyle = i === 2 ? ACCENT : INK; ctx.beginPath(); ctx.arc(cx + Math.cos(a) * r, cy + Math.sin(a) * r, 6, 0, TAU); ctx.fill(); }
       const out = i === 2 ? R + 32 : R + 16, lx = cx + Math.cos(a) * out + (i === 0 ? -10 : i === 1 ? 14 : -10), ly = cy + Math.sin(a) * out; // the straight-up ball's label sits left of its own line, higher, where the 9 km/s ball never goes
       label(ctx, `${th.speed} km/s`, lx, ly, { align: i === 1 ? 'left' : 'right', colour: i === 2 ? ACCENT : SOFT });
     });
@@ -106,22 +108,25 @@ function width(km: number): string {
   return `${nf(km * 1e6, km * 1e6 >= 100 ? 0 : 1)} mm`;
 }
 const squeezeScene: Scene = {
-  caption: 'The Earth squeezed smaller with its mass kept the same. The speed is worked out from the escape-speed formula; it reaches the speed of light when the Earth is 17.7 mm wide.',
+  caption: 'The Earth squeezed smaller with its mass kept the same. The speed is worked out from the escape-speed formula; it reaches the speed of light when the Earth is 17.7 mm wide. The Earth is a real photograph (NASA, Apollo 17), shrunk by us.',
+  kind: 'composite',
+  ready: fetched(EARTH).ready,
   stillAt: 11,
   draw({ ctx, w, h, t, say }) {
     backdrop(ctx, w, h, 0.7);
     const s = Math.min(w, h), loop = 13, p = ease(((t % loop) - 1) / 8.5);
     const radiusKm = EARTH_KM * Math.pow(RS_EARTH_KM / EARTH_KM, p);
     const speed = Math.min(LIGHT * Math.sqrt(RS_EARTH_KM / radiusKm), LIGHT);
-    const cx = w / 2, cy = h * 0.44, R = mix(s * 0.27, s * 0.02, Math.pow(p, 0.8));
+    // on a phone the gauge's names stand over its line, clear of the drawing's own button, so the Earth is drawn a little smaller
+    const tight = phone(w, h), big = s * (tight ? 0.33 : 0.4), cx = w / 2, cy = h * (tight ? 0.38 : 0.43), R = mix(big, s * 0.03, Math.pow(p, 0.8));
     const dark = ease((p - 0.82) / 0.18);
-    const globe = ctx.createRadialGradient(cx - R * 0.4, cy - R * 0.5, R * 0.1, cx, cy, R);
-    globe.addColorStop(0, `rgb(${mix(93, 0, dark)},${mix(126, 0, dark)},${mix(166, 0, dark)})`);
-    globe.addColorStop(1, `rgb(${mix(27, 0, dark)},${mix(42, 0, dark)},${mix(64, 0, dark)})`);
-    ctx.fillStyle = globe; ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.fill();
+    // the Earth as it was stays faintly behind, to measure the shrinking against
+    ctx.globalAlpha = 0.24; roundPhoto(ctx, EARTH, cx, cy, big, 1.12); ctx.globalAlpha = 1;
+    roundPhoto(ctx, EARTH, cx, cy, R, 1.12);
+    ctx.fillStyle = `rgba(0,0,0,${dark})`; ctx.beginPath(); ctx.arc(cx, cy, R + 0.5, 0, TAU); ctx.fill();
     if (dark > 0) { ctx.strokeStyle = `rgba(233,196,138,${dark})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(cx, cy, R + 3, 0, TAU); ctx.stroke(); }
     ctx.strokeStyle = 'rgba(236,231,220,.16)'; ctx.setLineDash([2, 5]);
-    ctx.beginPath(); ctx.arc(cx, cy, s * 0.27, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.arc(cx, cy, big, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
     // the gauge: escape speed on a scale where each step is ten times the last
     const x0 = w * 0.12, x1 = w * 0.88, y = h * 0.86, lo = Math.log10(11.186), hi = Math.log10(LIGHT);
     const k = clamp((Math.log10(speed) - lo) / (hi - lo));
@@ -130,7 +135,7 @@ const squeezeScene: Scene = {
     for (const [v, name] of [[11.186, '11.2 km/s'], [LIGHT, 'Light']] as const) {
       const x = mix(x0, x1, (Math.log10(v) - lo) / (hi - lo));
       ctx.strokeStyle = FAINT; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x, y - 5); ctx.lineTo(x, y + 5); ctx.stroke();
-      label(ctx, name, x, y + 18, { align: v === LIGHT ? 'right' : 'left', colour: v === LIGHT && k >= 1 ? ACCENT : FAINT });
+      label(ctx, name, x, tight ? y - 14 : y + 18, { align: v === LIGHT ? 'right' : 'left', colour: v === LIGHT && k >= 1 ? ACCENT : FAINT });
     }
     say(`Width ${width(radiusKm * 2)}`, `To escape ${speed >= LIGHT ? '299,792 km/s, the speed of light' : `${nf(speed, speed < 100 ? 1 : 0)} km/s`}`);
   },
@@ -170,7 +175,8 @@ const lightScene: Scene = {
   caption: 'A lamp lowered towards a black hole that is not spinning, sending out 24 rays in all directions. The paths are worked out from Einstein\'s equations. Amber rays fall in.',
   stillAt: 12.2,
   draw({ ctx, w, h, t, say }) {
-    const s = Math.min(w, h), unit = s * 0.075, cx = w / 2, cy = h * 0.56, each = 3.4, stages = lamps.length + 1;
+    backdrop(ctx, w, h, 0.35);
+    const s = Math.min(w, h), unit = s * 0.092, cx = w / 2, cy = h * 0.54, each = 3.4, stages = lamps.length + 1;
     const stage = Math.floor((t % (each * stages)) / each), grow = ease(((t % each) / each) * 1.5);
     ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(cx, cy, unit, 0, TAU); ctx.fill();
     ctx.strokeStyle = 'rgba(233,196,138,.55)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(cx, cy, unit, 0, TAU); ctx.stroke();
@@ -202,13 +208,15 @@ const lightScene: Scene = {
 // Kepler's third law a half-length of (4.3e6 × 16²)^(1/3) = 1,032 au, so an eccentricity of 0.884.
 const S2 = { a: 1032, e: 1 - 120 / 1032, years: 16, fastest: 7650 };
 const s2Scene: Scene = {
-  caption: 'The orbit of the star S2 round the black hole at the centre of our galaxy, seen from straight above. Its shape and speeds are worked out from its measured period, closest approach and top speed.',
+  caption: 'The orbit of the star S2 round the black hole at the centre of our galaxy, seen from straight above. Its shape and speeds are worked out from its measured period, closest approach and top speed. The crowd of stars behind is drawn, placed at random.',
   stillAt: 0.9,
   draw({ ctx, w, h, t, say }) {
     backdrop(ctx, w, h, 0.6);
     const s = Math.min(w, h), loop = 14, phase = (t % loop) / loop, M = phase * TAU;
+    blob(ctx, w / 2, h / 2, s * 0.6, '190,140,100', 0.22);
+    for (const p of CROWD) dot(ctx, w / 2 + Math.cos(p.a) * p.d * w * 0.55, h / 2 + Math.sin(p.a) * p.d * h * 0.55, 0.4 + p.b * p.b * 1.6, `rgba(255,${205 + p.b * 40},${165 + p.b * 60},${0.18 + p.b * 0.4})`);
     let E = M; for (let i = 0; i < 12; i++) E -= (E - S2.e * Math.sin(E) - M) / (1 - S2.e * Math.cos(E));
-    const scale = (s * 0.86) / (2 * S2.a), b = S2.a * Math.sqrt(1 - S2.e * S2.e), tilt = -0.62;
+    const scale = (s * 0.98) / (2 * S2.a), b = S2.a * Math.sqrt(1 - S2.e * S2.e), tilt = -0.62;
     const turn = (x: number, y: number): [number, number] => [x * Math.cos(tilt) - y * Math.sin(tilt), x * Math.sin(tilt) + y * Math.cos(tilt)];
     // the black hole sits at one focus of the ellipse, well off centre
     const [ox, oy] = turn(S2.a * S2.e * scale, 0), fx = w / 2 + ox, fy = h * 0.47 + oy;
@@ -222,7 +230,7 @@ const s2Scene: Scene = {
     // where it has just been
     for (let i = 1; i <= 26; i++) { const [x, y] = at(E - i * 0.012); ctx.fillStyle = `rgba(236,231,220,${0.5 * (1 - i / 26)})`; ctx.fillRect(x - 0.6, y - 0.6, 1.2, 1.2); }
     const [sx, sy] = at(E);
-    ctx.fillStyle = '#cfe0ff'; ctx.beginPath(); ctx.arc(sx, sy, 3, 0, TAU); ctx.fill();
+    shine(ctx, sx, sy, 4.5, 1, '159,192,255', '#e6eeff');
     label(ctx, 'S2', sx + 9, sy - 9, { colour: SOFT, plate: true });
     ctx.strokeStyle = 'rgba(138,132,120,.8)'; ctx.beginPath(); ctx.arc(fx, fy, Math.max(30 * scale, 2.5), 0, TAU); ctx.stroke();
     ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(fx, fy, 1.6, 0, TAU); ctx.fill();
@@ -279,28 +287,31 @@ const photoScene: Scene = {
 
 // ---- 6. swap the Sun for a black hole
 const swapScene: Scene = {
-  caption: 'The Earth\'s orbit with the Sun, then with a black hole of the same mass in its place. The orbit does not change. Sizes are not to scale.',
+  caption: 'The Earth\'s orbit with the Sun, then with a black hole of the same mass in its place. The orbit does not change. Sizes are not to scale. The Earth is a real photograph (NASA, Apollo 17); the rest is drawn.',
+  kind: 'composite',
+  ready: fetched(EARTH).ready,
   stillAt: 9,
   draw({ ctx, w, h, t, say }) {
     const s = Math.min(w, h), cx = w / 2, cy = h / 2, loop = 14, x = t % loop;
     const gone = x < 5 ? 0 : x < 6.5 ? ease((x - 5) / 1.5) : x < 12.5 ? 1 : 1 - ease((x - 12.5) / 1.5);
     backdrop(ctx, w, h, 0.5 + 0.5 * gone);
-    const R = s * 0.34, ang = -t * 0.55;
+    const R = s * 0.41, ang = -t * 0.55;
     ctx.strokeStyle = 'rgba(236,231,220,.2)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.stroke();
     if (gone < 1) {
-      const sun = ctx.createRadialGradient(cx, cy, 0, cx, cy, s * 0.2);
+      const sun = ctx.createRadialGradient(cx, cy, 0, cx, cy, s * 0.34);
       sun.addColorStop(0, `rgba(255,236,190,${1 - gone})`); sun.addColorStop(0.16, `rgba(255,205,120,${0.9 * (1 - gone)})`);
       sun.addColorStop(0.3, `rgba(255,170,80,${0.22 * (1 - gone)})`); sun.addColorStop(1, 'rgba(255,170,80,0)');
-      ctx.fillStyle = sun; ctx.beginPath(); ctx.arc(cx, cy, s * 0.2, 0, TAU); ctx.fill();
+      ctx.fillStyle = sun; ctx.beginPath(); ctx.arc(cx, cy, s * 0.34, 0, TAU); ctx.fill();
     }
     if (gone > 0) {
       ctx.fillStyle = `rgba(0,0,0,${gone})`; ctx.beginPath(); ctx.arc(cx, cy, 3, 0, TAU); ctx.fill();
       ctx.strokeStyle = `rgba(233,196,138,${gone})`; ctx.beginPath(); ctx.arc(cx, cy, 3, 0, TAU); ctx.stroke();
     }
     const ex = cx + Math.cos(ang) * R, ey = cy + Math.sin(ang) * R;
-    ctx.fillStyle = `rgb(${mix(110, 52, gone)},${mix(160, 60, gone)},${mix(225, 78, gone)})`;
-    ctx.beginPath(); ctx.arc(ex, ey, 4.5, 0, TAU); ctx.fill();
-    label(ctx, 'Earth', ex + 10, ey - 10, { colour: gone > 0.5 ? FAINT : SOFT });
+    const er = s * 0.045;
+    roundPhoto(ctx, EARTH, ex, ey, er, 1.12);
+    ctx.fillStyle = `rgba(0,0,0,${0.55 * gone})`; ctx.beginPath(); ctx.arc(ex, ey, er + 0.5, 0, TAU); ctx.fill();
+    label(ctx, 'Earth', ex + er + 4, ey - er, { colour: gone > 0.5 ? FAINT : SOFT });
     say(gone > 0.5 ? 'At the centre: a black hole with the Sun\'s mass' : 'At the centre: the Sun', 'One lap of the Earth: 365 days, as before');
   },
 };

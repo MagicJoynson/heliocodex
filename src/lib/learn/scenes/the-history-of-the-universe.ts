@@ -41,7 +41,7 @@ const first = photoScene({
 // ---- 3. the first galaxies
 const january = photoScene({
   src: '/img/learn/hubble-ultra-deep-field.jpg',
-  caption: 'A real photograph: the Hubble Ultra Deep Field. The smallest, reddest galaxies in it are seen as they were about 800 million years after the start. Credit: NASA, ESA, S. Beckwith (STScI) and the HUDF Team, CC BY 4.0.',
+  caption: 'A real photograph: the Hubble Ultra Deep Field. The smallest, reddest galaxies in it are seen as they were about 800 million years after the start. Credit: NASA, ESA, and S. Beckwith (STScI) and the HUDF Team, CC BY 4.0.',
   say: ['22 January', 'Small young galaxies, seen here as they were'], cover: true, zoom: [1.1, 1.4], focus: [0.5, 0.5],
 });
 

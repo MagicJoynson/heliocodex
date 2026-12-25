@@ -49,7 +49,7 @@ A supernova is not one thing. Two quite different stars can end this way, and as
 
 <figure class="photo">
   <img src="/img/learn/supernova-1987a-hubble.jpg" alt="A small bright ring like a string of pearls, with two fainter, larger loops round it, among scattered stars." width="1100" height="1100" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> What is left of Supernova 1987A, by the Hubble Space Telescope. The bright ring is about one light year across. It is gas the star threw off at least 20,000 years before it exploded, now lit up by the blast. Credit: ESA/Hubble and NASA, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> What is left of Supernova 1987A, by the Hubble Space Telescope. The bright ring is about one light year across. It is gas the star threw off at least 20,000 years before it exploded, now lit up by the blast. Credit: ESA/Hubble &amp; NASA, CC BY 4.0.</figcaption>
 </figure>
 
 **The one in 1987.** On 24 February 1987, Ian Shelton noticed a new star in the Large Magellanic Cloud, a small galaxy about 163,000 light years away. It was the first supernova bright enough to see without a telescope since 1604. At its brightest it shone with the power of 100 million Suns, and it stayed bright for months.

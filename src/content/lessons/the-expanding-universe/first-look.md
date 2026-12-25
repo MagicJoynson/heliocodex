@@ -28,7 +28,7 @@ About a hundred years ago, astronomers measuring distant galaxies found somethin
 
 <figure class="photo">
   <img src="/img/learn/hubble-ultra-deep-field.jpg" alt="A black sky crowded with small galaxies of many shapes and colours" width="1100" height="1100" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> The Hubble Ultra Deep Field. Nearly everything here is a galaxy, and nearly every one is moving away from us. The smallest, reddest smudges are the furthest. Credit: NASA, ESA, S. Beckwith (STScI) and the HUDF Team, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> The Hubble Ultra Deep Field. Nearly everything here is a galaxy, and nearly every one is moving away from us. The smallest, reddest smudges are the furthest. Credit: NASA, ESA, and S. Beckwith (STScI) and the HUDF Team, CC BY 4.0.</figcaption>
 </figure>
 
 <figure class="photo">

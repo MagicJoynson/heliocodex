@@ -67,17 +67,18 @@ const steadyScene: Scene = {
 };
 
 // ---- 4. two endings
+// The words beside these show the Ring and Crab nebulae, so this side shows another of each kind.
 const ring = photoScene({
-  src: '/img/learn/ring-nebula-hubble.jpg', caption: '', say: ['A star like the Sun ends gently: the Ring Nebula', 'Its outer layers drift away. The dot in the middle is the hot ember left behind'],
+  src: '/img/learn/helix-nebula-hubble.jpg', caption: '', say: ['A star like the Sun ends gently: the Helix Nebula', 'Its outer layers drift away. The dot in the middle is the hot ember left behind'],
   zoom: [0.94, 1.02], pointers: [{ at: [0.5, 0.5], to: [0.78, 0.2], text: 'The ember: a white dwarf' }],
 });
 const crab = photoScene({
-  src: '/img/learn/crab-nebula-hubble.jpg', caption: '', say: ['A heavy star blows itself apart: the Crab Nebula', 'The wreck of a star seen to explode in the year 1054'],
-  zoom: [0.94, 1.02],
+  src: '/img/learn/supernova-1987a-hubble.jpg', caption: '', say: ['A heavy star blows itself apart: Supernova 1987A', 'The ring is gas the star threw off long before, now lit by the blast'],
+  zoom: [1.6, 1.7],
 });
 const endsScene: Scene = {
   kind: 'composite',
-  caption: 'Two real photographs by the Hubble Space Telescope, shown in turn. The Ring Nebula, about 2,000 light years away: NASA, ESA and C. Robert O\'Dell (Vanderbilt University). The Crab Nebula, 6,500 light years away: NASA, ESA, J. Hester and A. Loll (Arizona State University). Both CC BY 4.0.',
+  caption: 'Two real photographs, shown in turn, with chosen colours. The Helix Nebula, from the Hubble Space Telescope and the 4-metre telescope at Cerro Tololo: NASA, ESA, C. R. O\'Dell (Vanderbilt University), M. Meixner, P. McCullough and G. Bacon (STScI). Supernova 1987A, by Hubble: ESA/Hubble & NASA, CC BY 4.0.',
   stillAt: 4,
   ready: Promise.all([ring.ready, crab.ready]),
   draw(f) {
@@ -87,5 +88,5 @@ const endsScene: Scene = {
   },
 };
 
-export const steps: Step[] = [nursery, birthScene, steadyScene, endsScene, NONE, nursery, steadyScene, hold('the swelling comes at the end of the Sun\'s long steady life that the bar shows'), endsScene, hold('the second photograph, the Crab Nebula, is what a violent ending leaves behind'), NONE, endsScene, NONE];
+export const steps: Step[] = [nursery, birthScene, steadyScene, endsScene, NONE, nursery, steadyScene, hold('the swelling comes at the end of the Sun\'s long steady life that the bar shows'), endsScene, hold('the second photograph, Supernova 1987A, is what a violent ending leaves behind'), NONE, endsScene, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */
