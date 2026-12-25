@@ -18,15 +18,10 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
   titan: {
     lead: 'Saturn’s largest moon, the only moon with thick air, and the only world besides the Earth known to have rain, rivers and seas on its surface.',
     temperature: { value: '−179 °C', note: 'At the ground, measured by the Huygens probe in 2005.' },
-    globe: {
+    picture: {
       src: '/img/learn/titan-cassini-2012.jpg', width: 900, height: 900,
       alt: 'A smooth, hazy orange ball with a darker cap of haze at the top and a faint blue rim.',
       caption: '<b data-k="photograph">A photograph.</b> Titan in natural colour, from NASA’s Cassini spacecraft, released in April 2012. The haze hides the ground; the darker cap at the top is a hood of haze over the north pole. Credit: NASA/JPL-Caltech/Space Science Institute.',
-    },
-    picture: {
-      src: '/img/learn/titan-infrared-cassini-2015.jpg', width: 900, height: 900,
-      alt: 'A sea-green globe with soft dark bands across its middle, forming a sideways letter H, and a few sharper rectangular patches near its left edge.',
-      caption: '<b data-k="photograph">A photograph, in infrared light.</b> Titan seen through its haze by NASA’s Cassini spacecraft on 13 November 2015. Infrared light passes through the haze that hides the ground in ordinary light. The dark bands are fields of dunes, and the sharper patches are parts seen from closer. The colours were chosen, each standing for one wavelength of infrared. Credit: NASA/JPL/University of Arizona/University of Idaho.',
     },
     near: {
       src: '/img/learn/titan-lakes-cassini-radar-2006.jpg', width: 1100, height: 1143,
