@@ -884,7 +884,7 @@ export const DEEP_SKY: DeepSky[] = [
     name: 'The Trifid Nebula',
     kind: 'Star-forming nebula',
     summary: 'The Trifid Nebula (M20) is a star-forming nebula in the constellation Sagittarius, 5,000 light years away by NASA’s figure and 9,000 by ESA/Hubble’s, found by Charles Messier in 1764.',
-    lead: 'A star-forming cloud of gas and dust, seen here in close-up.',
+    lead: 'A star-forming cloud of gas and dust, split by dark lanes that meet near its middle.',
     constellation: 'Sagittarius',
     m: 20,
     ly: 5000,
@@ -906,7 +906,7 @@ export const DEEP_SKY: DeepSky[] = [
         title: 'What stands out',
         paras: [
           'NASA’s 1997 picture shows two thin, finger-like jets from a dense cloud, each about three-quarters of a light year long. NASA says the intense radiation of the bright central group blows away gas, so new star formation has stopped there. ESA says a young, very hot star buried in the cloud is the source of the jet, and that the cloud is destined to be eaten away by the glare of the massive neighbouring star.',
-          'NASA’s page sets a recent Hubble picture beside one from 1997 and follows Herbig-Haro 399, a plasma jet thrown out at intervals, across 29 years to show it expanding. The picture on this page is ESA’s, credited to Jeff Hester of Arizona State University.',
+          'NASA’s page sets a recent Hubble picture beside one from 1997 and follows Herbig-Haro 399, a plasma jet thrown out at intervals, across 29 years to show it expanding. The picture below is ESA’s, credited to Jeff Hester of Arizona State University.',
         ],
       },
       {
@@ -4212,7 +4212,7 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'The picture',
         paras: [
-          'This picture was taken in 2006 with the Mosaic camera on the 4-metre Mayall telescope at Kitt Peak.',
+          'The picture below was taken in 2006 with the Mosaic camera on the 4-metre Mayall telescope at Kitt Peak.',
         ],
       },
     ],
@@ -4369,7 +4369,7 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'The picture',
         paras: [
-          'This picture was made in March 1995 with the T2KA CCD camera on the 0.9-metre telescope at Kitt Peak.',
+          'The picture below was made in March 1995 with the T2KA CCD camera on the 0.9-metre telescope at Kitt Peak.',
         ],
       },
     ],
@@ -5011,7 +5011,7 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'The picture',
         paras: [
-          'The picture is in full colour, made from nine images through blue, visual and red filters, taken in June 1996 with the Burrell Schmidt telescope of Case Western Reserve University, on Kitt Peak in Arizona, during the National Science Foundation’s Research Experiences for Undergraduates programme at Kitt Peak National Observatory. North is at the top and east is to the left.',
+          'The picture below is in full colour, made from nine images through blue, visual and red filters, taken in June 1996 with the Burrell Schmidt telescope of Case Western Reserve University, on Kitt Peak in Arizona, during the National Science Foundation’s Research Experiences for Undergraduates programme at Kitt Peak National Observatory. North is at the top and east is to the left.',
         ],
       },
     ],

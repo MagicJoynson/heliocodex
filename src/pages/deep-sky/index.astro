@@ -16,7 +16,6 @@ const groups = [['Galaxies', galaxies], ['Nebulae and their remains', nebulae], 
 const tileSizes = (p: { width: number; height: number }) => `(max-width: 760px) ${Math.round(42 * Math.max(1, p.width / p.height / 1.66))}vw, 1000px`;
 // an object whose page opens on a large photograph shows that one here too, because the older pictures are often a detail of it
 const tile = (d: (typeof DEEP_SKY)[number]) => {
-  if (d.id === 'trifid-nebula') return { src: '/img/open/trifid-nebula-tile.webp', width: 1100, height: 545, sizes: tileSizes({ width: 1100, height: 545 }) }; // the part above the black step that Hubble's camera leaves in a corner
   const o = OPEN_PHOTOS[d.id], p = o ? { src: `/img/open/${d.id}.webp`, width: o.width, height: o.height } : d.photo;
   return { src: p.src, width: p.width, height: p.height, sizes: tileSizes(p), style: o && `object-position: ${o.at}` };
 };
