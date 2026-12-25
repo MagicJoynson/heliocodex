@@ -7,8 +7,8 @@ sources:
   - { label: "Schiller and Przybilla, Quantitative spectroscopy of Deneb (Proceedings of Science, NIC IX): 761 ± 63 parsecs", url: "https://pos.sissa.it/028/174/pdf" }
 questions:
   - kind: recall
-    q: "How many of the 4,940 stars to magnitude 6 lie within 100 light years?"
-    a: "467, fewer than one in ten."
+    q: "Of the 4,966 stars to magnitude 6 with a usable distance, how many lie within 100 light years?"
+    a: "470, fewer than one in ten."
     why: "Most stars the eye can see are far further off, because powerful stars show up from a long way away."
   - kind: apply
     q: "Canopus looks only a little fainter than Sirius from more than thirty times further off. What does that say about Canopus?"
@@ -21,15 +21,15 @@ questions:
 ---
 What the eye can see is a sample of the galaxy, but a very unfair one. This level looks at how many stars there are to see, how far away they are, and why the sample is so lopsided.
 
-**How many.** Brightness in the sky is measured in magnitudes, where a smaller number means brighter. Sirius is −1.44, and the faintest stars the eye can pick out from a dark place are about magnitude 6. The star catalogue this site draws holds 4,940 stars of magnitude 6 or brighter, over the whole sky. Go a little fainter, to 6.5, and the count is about 8,700. Half the sky is below the horizon at any moment, and haze near the horizon hides more, so from one dark place you can see perhaps 2,500 at once.
+**How many.** Brightness in the sky is measured in magnitudes, where a smaller number means brighter. Sirius is −1.44, and the faintest stars the eye can pick out from a dark place are about magnitude 6. The star catalogue this site draws holds 5,070 stars of magnitude 6 or brighter, over the whole sky. Go a little fainter, to 6.5, and the count is about 8,900. Half the sky is below the horizon at any moment, and haze near the horizon hides more, so from one dark place you can see perhaps 2,500 at once.
 
-**How far.** These distances come from the same catalogue. They are worked out here from its positions.
+**How far.** These distances come from the same catalogue, and are worked out here from its positions. It gives no usable distance for about 100 of the stars to magnitude 6, so they are not in this table.
 
-| Of the 4,940 stars to magnitude 6 | How many, or how far |
+| Of 4,966 stars to magnitude 6 | How many, or how far |
 |---|---|
-| Within 100 light years | 467, fewer than one in ten |
+| Within 100 light years | 470, fewer than one in ten |
 | Half lie within | About 350 light years |
-| Within 1,000 light years | 4,463, nine in ten |
+| Within 1,000 light years | 4,482, nine in ten |
 | The furthest | About 3,000 light years |
 
 The further away a star is, the less sure its distance. Figures of a few hundred light years are good. Figures in the thousands can be wrong by a large part.

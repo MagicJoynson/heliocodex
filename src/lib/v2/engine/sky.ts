@@ -1,7 +1,9 @@
 import { sunHandOver } from './sun-close';
 import * as THREE from 'three/webgpu';
-import { instancedBufferAttribute, uv, vec4, vec3, float, exp, dot, sub, uniform, texture, max, pow, smoothstep, atan, asin, vec2, mix, fract, sin } from 'three/tsl';
+import { instancedBufferAttribute, uv, vec4, vec3, float, exp, dot, sub, uniform, texture, max, pow, smoothstep, atan, asin, vec2, mix, fract, sin, normalize, positionLocal } from 'three/tsl';
 import { len, norm, type V3 } from './vec';
+
+const OBLIQUITY = (23.4392911 * Math.PI) / 180;
 
 /**
  * The space layer: everything far enough away that it can never overlap the ground in front of
@@ -39,11 +41,32 @@ export function createSky(opts: { catalogue?: boolean } = {}) {
 
   // ---- the Milky Way's diffuse glow, on a sphere round the camera
   const glowMat = new THREE.MeshBasicNodeMaterial({ side: THREE.BackSide, depthTest: false, depthWrite: false });
-  const glowTex = new THREE.TextureLoader().load('/textures/2k_milky_way_glow_x8.webp');
+  const glowTex = new THREE.TextureLoader().load(matchMedia('(max-width: 800px)').matches ? '/textures/1k_milky_way_band.webp' : '/textures/4k_milky_way_band.webp'); // 52 KB, or 6 KB for a phone
   glowTex.colorSpace = THREE.SRGBColorSpace;
-  // the picture is stored 8 times brighter than it is shown, blurred smooth, so the dim glow has fine steps instead of flat bands and codec blocks; a trace of noise hides what is left
+  glowTex.wrapS = THREE.RepeatWrapping;
+  // no smaller copies: the longitude jumps from one edge to the other behind us, which they would show as a line
+  glowTex.generateMipmaps = false;
+  glowTex.minFilter = THREE.LinearFilter;
+  // a trace of noise hides the steps in so dim a glow
   const glowGrain = fract(sin(dot(uv().mul(vec2(1317.3, 641.7)), vec2(12.9898, 78.233))).mul(43758.5453)).sub(0.5).mul(0.0007);
-  glowMat.colorNode = texture(glowTex).rgb.mul(vec3(0.23, 0.215, 0.195).div(8)).add(vec3(glowGrain)).max(float(0)).mul(starGain).mul(glowGain);
+  // The picture (ESO/S. Brunier's panorama with its stars taken out, so that none is drawn twice) is laid out in galactic
+  // coordinates, north up, the centre of the galaxy in the middle and longitude growing to the left, so each direction is
+  // turned from the engine's ecliptic axes into those before it is looked up
+  const at = normalize(positionLocal);
+  const sinE = Math.sin(OBLIQUITY), cosE = Math.cos(OBLIQUITY);
+  const eq = vec3(at.x, at.y.mul(-sinE).sub(at.z.mul(cosE)), at.y.mul(cosE).sub(at.z.mul(sinE)));
+  const g = vec3(
+    dot(eq, vec3(-0.0548755604, -0.8734370902, -0.4838350155)),
+    dot(eq, vec3(0.4941094279, -0.44482963, 0.7469822445)),
+    dot(eq, vec3(-0.867666149, -0.1980763734, 0.4559837762)),
+  );
+  // the panorama sits 3.7 degrees off the true coordinates; this turn was fitted to 23 bright stars that show in it, and
+  // leaves them within about a fifth of a degree
+  const gx = dot(g, vec3(0.998038, 0.055546, -0.028905)), gy = dot(g, vec3(-0.055039, 0.998321, 0.018052)), gz = dot(g, vec3(0.029859, -0.016426, 0.999419));
+  const where = vec2(float(0.5).sub(atan(gy, gx).div(2 * Math.PI)), float(0.5).add(asin(gz.clamp(-1, 1)).div(Math.PI)));
+  // soft and nearly without colour, as the band looks to the eye on a really dark night
+  const seen = texture(glowTex, where).rgb;
+  glowMat.colorNode = mix(vec3(dot(seen, vec3(0.2126, 0.7152, 0.0722))), seen, float(0.5)).mul(0.085).add(vec3(glowGrain)).max(float(0)).mul(starGain).mul(glowGain);
   const glow = new THREE.Mesh(new THREE.SphereGeometry(FAR * 1.2, 48, 24), glowMat);
   glow.renderOrder = -20;
   scene.add(glow);

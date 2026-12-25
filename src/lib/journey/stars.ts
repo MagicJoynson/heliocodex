@@ -3,7 +3,7 @@ import * as THREE from 'three';
 /**
  * The real night sky: the stars of magnitude 6.5 or brighter in the HYG database (see
  * scripts/build-stars.py), placed by their true positions, sized by brightness and coloured by their B-V index.
- * A heavily blurred Milky Way map sits behind them for the diffuse glow only.
+ * A plain black sphere sits behind them, and fades with them on the way down into an atmosphere.
  */
 function bvToRgb(bv: number): [number, number, number] {
   const b = Math.max(-0.4, Math.min(2, bv));
@@ -24,20 +24,16 @@ export function createStars(radius = 300): { group: THREE.Group; setFade(f: numb
   const group = new THREE.Group();
   const uni = { fade: { value: 1 }, px: { value: Math.min(devicePixelRatio, 2) } };
 
-  const glow = new THREE.Mesh(
+  // the black of the sky, which fades with the stars as the view comes down into an atmosphere
+  const dark = new THREE.Mesh(
     new THREE.SphereGeometry(radius * 1.05, 48, 24),
     new THREE.MeshBasicMaterial({
-      color: 0x3a3631, side: THREE.BackSide, depthWrite: false, depthTest: false,
+      color: 0x000000, side: THREE.BackSide, depthWrite: false, depthTest: false,
       blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
     }),
   );
-  glow.renderOrder = -12;
-  new THREE.TextureLoader().load('/textures/2k_milky_way_glow.webp', (t) => {
-    t.colorSpace = THREE.SRGBColorSpace;
-    (glow.material as THREE.MeshBasicMaterial).map = t;
-    (glow.material as THREE.MeshBasicMaterial).needsUpdate = true;
-  });
-  group.add(glow);
+  dark.renderOrder = -12;
+  group.add(dark);
 
   fetch('/data/stars.bin').then((r) => r.arrayBuffer()).then((buf) => {
     const f = new Float32Array(buf);
@@ -83,7 +79,7 @@ export function createStars(radius = 300): { group: THREE.Group; setFade(f: numb
     group,
     setFade(v) {
       uni.fade.value = v;
-      (glow.material as THREE.MeshBasicMaterial).opacity = v;
+      (dark.material as THREE.MeshBasicMaterial).opacity = v;
     },
   };
 }

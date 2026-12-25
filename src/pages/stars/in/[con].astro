@@ -4,6 +4,7 @@ import ConstellationMap from '../../../components/ConstellationMap.astro';
 // Every star of one constellation that the site knows: all those the eye can see, and any fainter ones with names.
 import Reading from '../../../layouts/Reading.astro';
 import { allStars, type PageStar } from '../../../lib/sky/starlist';
+import { noDistance } from '../../../lib/sky/con-map';
 import { LY_PER_PC, tint, fmtLy, slugOf, starHref } from '../../../lib/sky/star';
 import { findingIt, type Shape } from '../../../lib/sky/finding';
 import { recordLd } from '../../../lib/site';
@@ -22,6 +23,8 @@ const photo = PHOTOS[name];
 const byEye = stars.filter((s) => s.appMag <= 6.5).length, own = stars.filter((s) => s.proper && s.appMag <= 6.5).length;
 // the list also carries fainter stars that have names, so its count can be higher than the number seen by eye
 const faint = stars.length - byEye;
+// stars with no usable distance: on the map, but with no page or place in the list
+const more = noDistance().filter((s) => s.constellation === name).length;
 // Finding it: worked out from the positions of its naked-eye stars (src/lib/sky/finding.ts). Written here for London,
 // and again in the browser for the visitor's own place, the same place every other page uses.
 const seen = stars.filter((s) => s.appMag <= 6.5);
@@ -50,7 +53,7 @@ const sight = (m: number) => (m <= 1.5 ? 'One of the brightest in the sky' : m <
     <h1>{name}</h1>
   </ConstellationMap>
   <header class="reading-head">
-    <p class="lead">{byEye} {byEye === 1 ? 'star' : 'stars'} in {name} can be seen by eye from a dark place. {own === 0 ? 'None of them has a name of its own.' : own === 1 ? 'One has a name of its own.' : `${own} have names of their own.`} The rest go by a Greek letter, a number, or their place in a catalogue. {faint === 0 ? 'All of them are listed below, brightest first.' : `The list below also has ${faint} fainter ${faint === 1 ? 'star that has a name' : 'stars that have names'}, so it holds ${stars.length}, brightest first.`}</p>
+    <p class="lead">{byEye} {byEye === 1 ? 'star' : 'stars'} in {name} can be seen by eye from a dark place. {own === 0 ? 'None of them has a name of its own.' : own === 1 ? 'One has a name of its own.' : `${own} have names of their own.`} The rest go by a Greek letter, a number, or their place in a catalogue. {faint === 0 ? 'All of them are listed below, brightest first.' : `The list below also has ${faint} fainter ${faint === 1 ? 'star that has a name' : 'stars that have names'}, so it holds ${stars.length}, brightest first.`}{more > 0 && ` ${more === 1 ? 'One more that the eye can see has' : `${more} more that the eye can see have`} no distance we can use. ${more === 1 ? 'It is on the map but not in the list.' : 'They are on the map but not in the list.'}`}</p>
   </header>
   {photo && (
     <figure class="con-photo">

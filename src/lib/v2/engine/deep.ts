@@ -333,19 +333,26 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     // apparent magnitude from absolute: m = M + 5 log10(d / 10 pc)
     const m = P.w.add(log2(d).mul(5 * 0.30103)).sub(5);
     const b = exp2(float(0.5).sub(m).mul(0.4 * 3.321928));
-    // bright stars by their light; the faint ones the eye can just see, as a dim floor that ends near magnitude 8
-    const a = vary(min(float(1), b.mul(1.4)).add(float(0.045).mul(float(1).sub(smoothstep(6.0, 8.3, m)))));
-    // points of light: a faint star is a fine, sharp dot; a bright one keeps a small hard core and gathers a soft glow round it
-    const bright = smoothstep(0.35, 1.9, sqrt(b));
-    const wide = mix(float(3.2), float(19), bright); // the sprite's width, css pixels
+    // the light is shown on a gentler scale than it arrives, as the eye takes it in: every step brighter in the catalogue
+    // is still brighter here, but middling stars are easy to see and the few bright ones stand out. The faint ones the eye
+    // can just see keep a dim floor that ends near magnitude 8
+    // magnitudes 2 to 3.5 are lifted a little more, so that figures made of them (the Plough, the tail of Scorpius) read as
+    // shapes. The ramps are slow enough that a brighter star still never gives less light than a fainter one
+    const bump = smoothstep(0.8, 2.0, m).mul(float(1).sub(smoothstep(3.3, 4.8, m)));
+    const a = vary(max(min(float(1), b.pow(0.7).mul(2.1).mul(bump.mul(0.5).add(1))), float(0.045).mul(float(1).sub(smoothstep(6.0, 8.3, m)))));
+    // points of light: a faint star is a fine, sharp dot; a brighter one has a fuller core, and the brightest a soft glow
+    const full = float(1).sub(smoothstep(0.5, 4.5, m)), bright = float(1).sub(smoothstep(-0.5, 2.8, m));
+    const wide = float(3.2).add(full.mul(5)).add(bright.mul(bright).mul(17)); // the sprite's width, css pixels
     mat.sizeNode = wide.mul(pxr);
-    const g = varying(bright), w = varying(wide);
+    const f = varying(full), g = varying(bright), w = varying(wide);
     const r = length(sub(uv(), 0.5)).mul(w); // from the middle of the star, css pixels
-    const core = exp(r.div(float(1.05).add(g.mul(0.8))).pow(2).negate()).mul(mix(float(1.45), float(1), g)); // a fine dot holds little light, so it is given more
-    const glow = exp(r.div(w.mul(0.24)).pow(2).negate()).mul(g.mul(0.2));
+    const core = exp(r.div(float(1.05).add(f.mul(1.45)).add(vary(bump).mul(0.3))).pow(2).negate()).mul(mix(float(1.45), float(1.15), g)); // a fine dot holds little light, so it is given more
+    const glow = exp(r.div(w.mul(0.26)).pow(2).negate()).mul(g.mul(0.3));
     const shape = core.add(glow).mul(max(float(0), float(1).sub(r.mul(2).div(w).pow(2))));
     const shown = from >= 0 ? float(instanceIndex).add(from).sub(hidden).abs().min(1) : float(1);
-    mat.colorNode = vec4(C.mul(a).mul(shape).mul(starGain).mul(gain).mul(vary(shown)), 1);
+    // (its total light is kept as it was, so a deep red star is not dimmed and the catalogue's order holds)
+    const lum = vec3(0.2126, 0.7152, 0.0722), deep = vary(C.mul(C).mul(dot(C, lum).div(max(dot(C.mul(C), lum), float(1e-4))))); // per star, not per pixel
+    mat.colorNode = vec4(vec3(deep).mul(a).mul(shape).mul(starGain).mul(gain).mul(vary(shown)), 1);
     return mat;
   }
 
@@ -422,6 +429,16 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     nameStars();
   });
   ready.push(drawn);
+
+  // the naked-eye stars HYG gives no usable distance for. From anywhere among the planets only a star's direction shows,
+  // so they are set in theirs, far off and as bright as they look from here, and gone before the traveller is far enough
+  // out for a distance to matter. They are not in the catalogue: never named, never flown to
+  const unplacedGain = u1(1);
+  later('/data/stars-no-distance.json').then((r) => r.json() as Promise<{ stars: [number, number, number, number, number][] }>).then(({ stars }) => {
+    const FAR_PC = 2000, pos = new Float32Array(stars.length * 4), col = new Float32Array(stars.length * 3);
+    stars.forEach(([x, y, z, mag, b], k) => { pos.set([x * FAR_PC, y * FAR_PC, z * FAR_PC, mag - 5 * Math.log10(FAR_PC / 10)], k * 4); col.set(bv(b), k * 3); });
+    points(stars.length, starMaterial(pos, col, unplacedGain), -10, unplacedGain);
+  }).catch((e) => console.warn('some of the faint stars did not load', e));
   /** fetches and draws the rest of the catalogue, once */
   const moreStars = (): Promise<void> => (restAsked ??= drawn.then(async () => {
     const have = starF!.length / 5;
@@ -962,8 +979,10 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     const AUpc = 1 / 206_264.806;
     // the Sun becomes a star between 1,000 and 3,000 au
     sunGain.value = smooth(1000 * AUpc, 3000 * AUpc, dS);
-    kuiperGain.value = smooth(6 / 206_264.806, 25 / 206_264.806, dS) * (1 - smooth(600 / 206_264.806, 1800 / 206_264.806, dS)) * (view.bare ? 0 : 1); // gone before it closes up into a grey ring round the Sun
-    oortGain.value = smooth(300 / 206_264.806, 3000 / 206_264.806, dS) * (1 - smooth(1.5, 6, dS)) * (view.quiet ? 0 : 1);
+      kuiperGain.value = smooth(6 / 206_264.806, 25 / 206_264.806, dS) * (1 - smooth(600 / 206_264.806, 1800 / 206_264.806, dS)) * (view.bare ? 0 : 1); // gone before it closes up into a grey ring round the Sun
+      // seen from further off than its own width the cloud's dots pile onto a few pixels, so they are dimmed as it shrinks:
+      // from another star it must never outshine the Sun at its middle
+      oortGain.value = smooth(300 / 206_264.806, 3000 / 206_264.806, dS) * Math.min(1, (0.6 / Math.max(dS, 1e-9)) ** 3) * (1 - smooth(1.5, 6, dS)) * (view.quiet ? 0 : 1);
     // the model of our galaxy, and the Local Group, take over from the painted Milky Way between 300 pc and 3 kpc out
     const out = smooth(300, 3000, dS);
     // and are put away again where the whole Local Group is no more than a pixel or two: a hundred thousand points were being worked out
@@ -975,6 +994,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     // the galaxy survey comes in once the Local Group is behind you
     webGain.value = smooth(1.5e6, 6e6, dS) * upTo('web');
     restGain.value = upTo('stars');
+    unplacedGain.value = 1 - smooth(0.05, 0.5, dS);
     // the oldest light shows only from far outside everything else
     const cm = smooth(5e9, 1.6e10, dS) * upTo('cmb');
     cmbGain.value = cm * 0.9;

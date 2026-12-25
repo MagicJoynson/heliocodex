@@ -13,6 +13,8 @@ export interface Figure { id: string; name: string; lines: [number, number][] }
 export interface SkyData {
   /** x, y, z in parsecs (star file frame), absolute magnitude, colour index: five numbers a star, brightest first. */
   stars: Float32Array;
+  /** From this number on a star has no usable distance: x, y, z are only its direction and the fourth number is how bright it looks. */
+  placed: number;
   names: Map<number, string>;
   figures: Figure[];
 }
@@ -60,7 +62,8 @@ function standing(data: SkyData, m: Moment) {
       const x = data.stars[i * 5], y = data.stars[i * 5 + 1], z = data.stars[i * 5 + 2];
       const s = toSky(fromEngine(x, y, z), m), ca = Math.cos(s.altDeg * RAD);
       dirs[i * 3] = Math.sin(s.azDeg * RAD) * ca; dirs[i * 3 + 1] = Math.cos(s.azDeg * RAD) * ca; dirs[i * 3 + 2] = Math.sin(s.altDeg * RAD);
-      mags[i] = seenMag(data.stars[i * 5 + 3], Math.hypot(x, y, z));
+      // a star with no usable distance is kept as a direction and how bright it looks: there is nothing to work out
+      mags[i] = i >= data.placed ? data.stars[i * 5 + 3] : seenMag(data.stars[i * 5 + 3], Math.hypot(x, y, z));
     }
     stood.set(m, (got = { dirs, mags }));
   }
@@ -179,7 +182,7 @@ export function draw(ctx: CanvasRenderingContext2D, w: number, h: number, data: 
     }
     ctx.fillStyle = `rgba(${rgb},${alpha})`;
     ctx.beginPath(); ctx.arc(p[0], p[1], size, 0, Math.PI * 2); ctx.fill();
-    if (mag < 4.8 && z > 0) marks.push({ kind: 'star', id: `star:${i}`, index: i, name: data.names.get(i) ?? '', x: p[0], y: p[1], r: size, altDeg: Math.asin(z) / RAD, azDeg: ((Math.atan2(e, no) / RAD) + 360) % 360, mag, ly: Math.hypot(data.stars[i * 5], data.stars[i * 5 + 1], data.stars[i * 5 + 2]) * LY_PER_PC, colour: data.stars[i * 5 + 4], suns: Math.pow(10, (4.83 - data.stars[i * 5 + 3]) / 2.5), hid: fade < 0.15 });
+    if (mag < 4.8 && z > 0) marks.push({ kind: 'star', id: i < data.placed ? `star:${i}` : `star:u${i - data.placed}`, index: i, name: data.names.get(i) ?? '', x: p[0], y: p[1], r: size, altDeg: Math.asin(z) / RAD, azDeg: ((Math.atan2(e, no) / RAD) + 360) % 360, mag, ...(i < data.placed && { ly: Math.hypot(data.stars[i * 5], data.stars[i * 5 + 1], data.stars[i * 5 + 2]) * LY_PER_PC, suns: Math.pow(10, (4.83 - data.stars[i * 5 + 3]) / 2.5) }), colour: data.stars[i * 5 + 4], hid: fade < 0.15 });
   }
 
   // by day, looking at the whole sky: the air round the Sun scatters its light, a wide pale glow that fades into the blue, so the dome is not one flat colour
@@ -406,8 +409,14 @@ export function draw(ctx: CanvasRenderingContext2D, w: number, h: number, data: 
   // the planets, the Moon and the Sun are named first, all together, so that no name covers another or another body. They may stand in the
   // fading edge of the sky, but never over the words on the picture: one with no room goes without its name (it can still be touched, and is in the list below)
   const bodyNames = wanted.filter((l) => l.must !== undefined), lines: Spot['line'][] = [];
+  const chosen = picked ? marks.find((k) => k.id === picked.id && !k.hid) : undefined;
   const spotsFor = placeNames(
-    bodyNames.map((l) => { ctx.font = l.font; return { x: l.x - l.must!, y: l.y, disc: l.disc!, reach: l.must!, wide: ctx.measureText(l.text).width, left: l.endAt !== undefined }; }),
+    bodyNames.map((l) => {
+      ctx.font = l.font;
+      // the one that is chosen has a ring round it, and its name stands outside the ring
+      const x = l.x - l.must!, ring = chosen && Math.hypot(x - chosen.x, l.y - chosen.y) < 1 ? chosen.r + 9 : 0;
+      return { x, y: l.y, disc: Math.max(l.disc!, ring && ring + 1), reach: Math.max(l.must!, ring && ring + 5), wide: ctx.measureText(l.text).width, left: l.endAt !== undefined };
+    }),
     (b) => (sits(b, true) && clear(b) ? 0 : sits(b, false) && !behindWords(b) && !(capBox && meets(b, capBox)) ? 1 : null),
     (b) => b.x > 0 && b.x < w && b.y > 0 && b.y < h,
   );
@@ -450,10 +459,16 @@ export const SKY_STARS = 7200;
 
 /** Fetch the stars the eye can see, their names and the constellation figures. */
 export async function load(): Promise<SkyData> {
-  const [bin, names, figures] = await Promise.all([
+  const [bin, names, figures, unplaced] = await Promise.all([
     fetch('/data/sky/stars.bin').then((r) => r.arrayBuffer()),
     fetch('/data/deep/stars.json').then((r) => r.json() as Promise<[number, string][]>),
     fetch('/data/deep/constellations.json').then((r) => r.json() as Promise<Figure[]>),
+    fetch('/data/stars-no-distance.json').then((r) => r.json() as Promise<{ stars: [number, number, number, number, number, string, string][] }>),
   ]);
-  return { stars: new Float32Array(bin.slice(0, bin.byteLength - (bin.byteLength % 20))), names: new Map(names), figures };
+  // the stars with no usable distance go after the rest, so no star's number moves
+  const known = new Float32Array(bin.slice(0, bin.byteLength - (bin.byteLength % 20))), placed = known.length / 5;
+  const stars = new Float32Array(known.length + unplaced.stars.length * 5), called = new Map(names);
+  stars.set(known);
+  unplaced.stars.forEach(([x, y, z, mag, bv, name], k) => { stars.set([x, y, z, mag, bv], known.length + k * 5); called.set(placed + k, name); });
+  return { stars, placed, names: called, figures };
 }

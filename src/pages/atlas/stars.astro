@@ -2,11 +2,12 @@
 import ScaleRail from '../../components/ScaleRail.astro';
 import { LY_KM } from '../../lib/scale';
 import Crumbs from '../../components/Crumbs.astro';
-// The chart of the stars: the ones within 20 light years, and every star you can see by eye,
-// each at its measured place. The same stars the 3D view draws, from the same file.
+// The chart of the stars: the ones within 20 light years, and the stars you can see by eye that have a usable
+// distance, each at its measured place. The same stars the 3D view draws, from the same file.
 import Reading from '../../layouts/Reading.astro';
 import DeepPlate from '../../components/atlas/DeepPlate.astro';
 import { HYG } from '../../lib/v2/atlas/places';
+import { starsToSix } from '../../lib/star-counts';
 import { R, ringLabelBox, dotPath, fmtLy, limits, nearStars, onPage, onSide, placeLabels, skyNamed, skyStars, starDot } from '../../lib/v2/atlas/deep';
 import '../../styles/atlas.css';
 
@@ -38,6 +39,9 @@ const clear = (pts: { x: number; y: number; r: number; text: string }[]) => pts.
 const ringBoxes = skyRings.map((g) => ringLabelBox(g.r, g.label));
 const planNames = placeLabels(clear(famous.map((s) => { const [x, y] = onPage(s.p, SKY_HALF); return { x, y, r: 3.5, text: s.name }; })), 18, ringBoxes);
 const sideNames = placeLabels(clear(famous.filter((s) => Math.hypot(...onSide(s.p, SKY_HALF)) > 110).map((s) => { const [x, y] = onSide(s.p, SKY_HALF); return { x, y, r: 3.5, text: s.name }; })), 18, ringBoxes);
+// the eye sees more than can be placed: some have no distance in the catalogue that can be used
+const placed = skyStars.length.toLocaleString('en-GB');
+const seen = starsToSix().toLocaleString('en-GB');
 const beyond = skyStars.length - within(SKY_HALF);
 const furthest = Math.max(...skyStars.map((p) => Math.hypot(p[0], p[1], p[2])));
 
@@ -52,11 +56,11 @@ const listName = (s: (typeof named)[number]) => {
 };
 const two = (v: number) => v.toFixed(2);
 ---
-<Reading title="The stars · Atlas" path="/atlas/stars" description={`A chart of the ${nearStars.length} stars within ${limits.nearLy} light years of the Sun, and of every star you can see by eye, each at its measured distance.`}>
+<Reading title="The stars · Atlas" path="/atlas/stars" description={`A chart of the ${nearStars.length} stars within ${limits.nearLy} light years of the Sun, and of the stars you can see by eye, each at its measured distance.`}>
   <header class="reading-head">
     <Crumbs trail={[['The Atlas', '/atlas'], ['Stars', null]]} />
     <h1>The stars round the Sun</h1>
-    <p class="lead">First the Sun’s nearest neighbours, then every star bright enough to see without a telescope. Each one is at its measured distance. Nothing on this page is a model.</p>
+    <p class="lead">First the Sun’s nearest neighbours, then the stars bright enough to see without a telescope. Each one is at its measured distance. Nothing on this page is a model.</p>
   </header>
 
   <section class="row figure-row" id="figure-near">
@@ -83,16 +87,16 @@ const two = (v: number) => v.toFixed(2);
   <section class="row figure-row" id="figure-sky">
     <div class="hang">
       <p class="label">Drawing II</p>
-      <h2>Every star you can see</h2>
-      <p class="note">All {skyStars.length.toLocaleString('en-GB')} stars of magnitude {limits.skyMag} or brighter: the ones a good eye can pick out under a dark sky, from anywhere on the Earth. Seen from above, with the Sun in the middle.</p>
+      <h2>The stars you can see</h2>
+      <p class="note">{placed} of the {seen} stars of magnitude {limits.skyMag} or brighter, the ones a good eye can pick out under a dark sky from somewhere on the Earth. The rest have no distance in the catalogue that can be used, so they cannot be placed. Seen from above, with the Sun in the middle.</p>
       <p class="note">Half of them are within {fmtLy([...skyStars].map((p) => Math.hypot(p[0], p[1], p[2])).sort((a, b) => a - b)[Math.floor(skyStars.length / 2)])}, and {pct(1000)} in every 100 are within 1,000. The few far ones are giants, thousands of times brighter than the Sun.</p>
       <p class="note">The further a star, the less sure its distance. Beyond about 1,000 light years many of these distances are rough, so a far dot may really belong some way nearer or further along its line from the Sun.</p>
       <p class="note scale">The drawing is {(SKY_HALF * 2).toLocaleString('en-GB')} light years across. {beyond} stars lie outside it, the furthest given as {fmtLy(furthest)} away.</p>
       <p class="note print-hide"><a href="/explore?go=night-sky">See this cloud of stars in 3D</a></p>
     </div>
     <figure class="plate-holder">
-      <DeepPlate id="sky" numeral="II" title="The naked-eye stars, from above" rings={skyRings} up="To the centre of the Milky Way" footLeft={`${skyStars.length.toLocaleString('en-GB')} stars of magnitude ${limits.skyMag} or brighter`} footRight="HYG star database v4.4"
-        summary={`A chart of the ${skyStars.length.toLocaleString('en-GB')} stars visible to the naked eye, seen from above the Milky Way’s disc with the Sun in the middle. They form a cloud thickest within a few hundred light years and thinning out to about 2,000.`}>
+      <DeepPlate id="sky" numeral="II" title="The naked-eye stars, from above" rings={skyRings} up="To the centre of the Milky Way" footLeft={`${placed} of ${seen} stars to magnitude ${limits.skyMag}`} footRight="HYG star database v4.4"
+        summary={`A chart of ${placed} of the ${seen} stars visible to the naked eye, those with a usable distance, seen from above the Milky Way’s disc with the Sun in the middle. They form a cloud thickest within a few hundred light years and thinning out to about 2,000.`}>
         <path class="dust" d={plan} stroke-width="1.8" />
         <g class="stars">{planNames.placed.map((l) => <circle class="star" cx={l.x.toFixed(1)} cy={l.y.toFixed(1)} r="3.5" />)}</g>
         <g class="here"><circle r="5" /></g>

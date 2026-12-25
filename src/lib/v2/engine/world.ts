@@ -1,4 +1,5 @@
 import { VIEWS, standAt, phaseOf, type View as Composed } from './views';
+import { createFrameAverage } from './governor';
 import { SHAPE_MODELS, loadShape, loadShapeMap, loadRelief, shapeRadius } from './shape-models';
 import * as THREE from 'three/webgpu';
 import { uniform, positionLocal, positionWorld, normalWorld, normalView, positionViewDirection, pow, cameraPosition, texture, uv, min, mix, vec2, vec3, vec4, float, dot, length, smoothstep, select, modelWorldMatrix, normalize } from 'three/tsl';
@@ -825,10 +826,11 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   }
   resize();
   addEventListener('resize', resize);
-  let frameAvg = quality.target;
+  const frameAvg = createFrameAverage(quality.target);
+  let rested = false; // true when pictures were skipped on purpose since the last one
   let sinceAdjust = 0, goodWindows = 0;
   let readoutAt = 0;
-  // frames actually drawn each second, every frame counted (frameAvg leaves out the slow ones, so it flatters)
+  // frames actually drawn each second, every frame counted (frameAvg leaves out one-off stalls, so it flatters)
   let fpsCount = 0, fpsAt = performance.now(), fpsShown = 0;
 
   const timer = new THREE.Timer();
@@ -1041,7 +1043,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   function frame() {
     if (!entered) {
       const t0 = performance.now();
-      if ((reduced || saveData) && t0 > stillUntil && !starClose.pending()) return;
+      if ((reduced || saveData) && t0 > stillUntil && !starClose.pending()) { rested = true; return; }
       if (t0 - lastDraw < 28) return;
       lastDraw = t0;
     }
@@ -1051,15 +1053,15 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     const wall = Math.min(timer.getDelta(), 1);
     const dt = Math.min(wall, 0.1);
     if (riding && ride) { ride.step(dt); ride.draw(renderer, o.canvas.clientWidth, o.canvas.clientHeight, wall * 1000); return; }
-    // the governor ignores one-off stalls (a tab switch, a shader compiling)
-    if (wall < 0.1) frameAvg += (wall * 1000 - frameAvg) * 0.05;
+    // the governor ignores a one-off stall (a tab switch, a shader compiling), and counts a run of slow pictures
+    frameAvg.add(wall * 1000, rested); rested = false;
     if ((sinceAdjust += dt) > 1.5) {
       sinceAdjust = 0;
       const prev = ratio;
-      if (frameAvg > quality.target * 1.25) { ratio = Math.max(Math.min(ratioFloor(), ratioCap()), ratio * 0.9); goodWindows = 0; }
+      if (frameAvg.ms > quality.target * 1.25) { ratio = Math.max(Math.min(ratioFloor(), ratioCap()), ratio * 0.9); goodWindows = 0; }
       // on time for three windows in a row (vsync keeps 60 Hz screens at 16.7 ms, so "on time" is
       // close to the target, not well under it): try a little sharper
-      else if (frameAvg < quality.target * 1.05 && ++goodWindows >= 3) { ratio = Math.min(ratioCap(), ratio * 1.06); goodWindows = 0; }
+      else if (frameAvg.ms < quality.target * 1.05 && ++goodWindows >= 3) { ratio = Math.min(ratioCap(), ratio * 1.06); goodWindows = 0; }
       if (ratio !== prev) resize();
     }
 
