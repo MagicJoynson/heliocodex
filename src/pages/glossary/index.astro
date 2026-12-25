@@ -6,6 +6,14 @@ import { supText as sup } from '../../lib/record';
 const terms = await allTerms();
 const letters = [...new Set(terms.map((t) => t.term[0].toUpperCase()))];
 const groups = letters.map((letter) => ({ letter, terms: terms.filter((t) => t.term[0].toUpperCase() === letter) }));
+// a way in for someone who does not have a word yet: a few to start from, with a drawing out of the lesson on that subject
+const TOPICS = [
+  { id: 'stars', name: 'Stars', draw: 'star-colour-and-temperature', alt: 'Stars from orange to blue, by surface temperature', words: 'star red-dwarf red-giant white-dwarf supernova neutron-star black-hole nebula binary-star main-sequence', lesson: ['What a star is', 'what-a-star-is'] },
+  { id: 'planets', name: 'Planets', draw: 'planet-sizes-to-scale', alt: 'The eight planets to scale: four of rock, two of gas, two of ice', words: 'planet dwarf-planet gas-giant ice-giant moon ring-system asteroid comet kuiper-belt exoplanet habitable-zone atmosphere', lesson: ['Rock, gas, ice: three kinds of planet', 'three-kinds-of-planet'] },
+  { id: 'galaxies', name: 'Galaxies', draw: 'two-galaxies-meet', alt: 'Two galaxies approach, pass through each other and merge', words: 'galaxy milky-way spiral-galaxy elliptical-galaxy galaxy-merger quasar dark-matter dark-energy big-bang redshift', lesson: ['Kinds of galaxy', 'kinds-of-galaxy'] },
+  { id: 'sky', name: 'The sky', draw: 'meteor-showers-year', alt: 'The big meteor showers through the year', words: 'constellation zodiac ecliptic equinox solstice solar-eclipse lunar-eclipse phase opposition conjunction meteor-shower apparent-magnitude', lesson: ['Looking up for yourself', 'looking-up-for-yourself'] },
+];
+const byId = new Map(terms.map((t) => [t.id, t]));
 ---
 <Reading title="Glossary" path="/glossary" description={`${terms.length} words used in astronomy, each explained in one plain sentence, with a little more for anyone who wants it.`}>
   <header class="reading-head g-head">
@@ -18,6 +26,20 @@ const groups = letters.map((letter) => ({ letter, terms: terms.filter((t) => t.t
     <span id="gcount" aria-live="polite"></span>
   </form>
   <p class="none" id="gnone" hidden>No word matches that. Try a shorter spelling.</p>
+  <fieldset class="topics">
+    <legend>Or start with a subject</legend>
+    {TOPICS.map((t, i) => <input type="radio" name="topic" id={`topic-${t.id}`} checked={i === 0} />)}
+    <div class="tp-tabs">{TOPICS.map((t) => <label for={`topic-${t.id}`}>{t.name}</label>)}</div>
+    {TOPICS.map((t) => (
+      <div class={`tp tp-${t.id}`}>
+        <img src={`/img/learn/charts/${t.draw}.svg`} alt={t.alt} width="800" height="500" loading="lazy" decoding="async" />
+        <div>
+          <ul>{t.words.split(' ').map((w) => byId.get(w)!).map((w) => <li><a href={`/glossary/${w.id}`}>{w.term}</a></li>)}</ul>
+          <p><a href={`/learn/${t.lesson[1]}`}>Lesson: {t.lesson[0]}</a></p>
+        </div>
+      </div>
+    ))}
+  </fieldset>
   <nav class="letters" aria-label="Jump to a letter">
     {groups.map((g) => <a href={`#letter-${g.letter}`}>{g.letter}</a>)}
   </nav>
@@ -53,12 +75,33 @@ const groups = letters.map((letter) => ({ letter, terms: terms.filter((t) => t.t
     terms.forEach((t) => { const on = !q || (t.dataset.find ?? '').includes(q); t.hidden = !on; if (on) n++; });
     letters.forEach((l) => { l.hidden = !l.querySelector('.term:not([hidden])'); });
     none.hidden = n > 0;
+    document.querySelector<HTMLElement>('.topics')!.hidden = !!q;
     letters.forEach((l) => { l.classList.toggle('finding', !!q); });
     count.textContent = q ? `${n} found` : '';
   });
 </script>
 
 
+<style is:inline>
+  .topics { border: 0; border-top: 1px solid var(--rule); margin: 0 0 2rem; padding: 1.2rem 0 0; min-width: 0; }
+  .topics legend { float: left; width: 100%; padding: 0; margin: 0 0 .6rem; font: 400 1.0625rem/1.4 var(--r-serif); color: var(--ink-faint); }
+  .topics input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .topics .tp-tabs { clear: both; display: flex; flex-wrap: wrap; gap: 0 1.6rem; }
+  .topics label { display: flex; align-items: center; min-height: 44px; font: 300 1.4rem/1.2 var(--r-serif); color: var(--ink-soft); border-bottom: 2px solid transparent; cursor: pointer; }
+  .topics .tp { display: none; grid-template-columns: minmax(0, 28rem) minmax(0, 34rem); gap: 1.4rem 3.5rem; align-items: center; padding-top: 1.4rem; }
+  .topics .tp img { width: 100%; height: auto; display: block; }
+  .topics ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 1.6rem; }
+  .topics li { margin: 0; }
+  .topics li::before { content: none; }
+  .topics a { display: inline-flex; align-items: center; min-height: 44px; font: 300 1.2rem/1.3 var(--r-serif); }
+  .topics p { margin: .8rem 0 0; }
+  .topics p a { font-size: 1.0625rem; color: var(--ink-soft); }
+  #topic-stars:checked ~ .tp-stars, #topic-planets:checked ~ .tp-planets, #topic-galaxies:checked ~ .tp-galaxies, #topic-sky:checked ~ .tp-sky { display: grid; }
+  #topic-stars:checked ~ .tp-tabs [for=topic-stars], #topic-planets:checked ~ .tp-tabs [for=topic-planets], #topic-galaxies:checked ~ .tp-tabs [for=topic-galaxies], #topic-sky:checked ~ .tp-tabs [for=topic-sky] { color: var(--ink); border-bottom-color: var(--accent); }
+  #topic-stars:focus-visible ~ .tp-tabs [for=topic-stars], #topic-planets:focus-visible ~ .tp-tabs [for=topic-planets], #topic-galaxies:focus-visible ~ .tp-tabs [for=topic-galaxies], #topic-sky:focus-visible ~ .tp-tabs [for=topic-sky] { outline: 2px solid var(--accent); outline-offset: 3px; }
+  @media (max-width: 760px) { .topics .tp { grid-template-columns: minmax(0, 1fr); } .topics ul { gap: 0 1.2rem; } .topics a { font-size: 1.0625rem; } }
+  @media print { .topics { display: none; } }
+</style>
 <style>
   .g-head { margin-bottom: .6rem; }
   .g-lead { font: 300 1.1rem/1.55 var(--r-serif); color: var(--ink-soft); margin: .8rem 0 0; max-width: 40rem; }
