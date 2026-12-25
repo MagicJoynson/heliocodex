@@ -47,7 +47,9 @@ export function createKit() {
     const p = positionLocal as any;
     let n: any = normalWorld;
     // creases at two sizes, so a blanket catches the light in small uneven patches
-    if (L.crinkle) n = normalize(n.add((mx_noise_vec3 as any)(p.mul(11)).mul(L.crinkle)).add((mx_noise_vec3 as any)(p.mul(31)).mul(L.crinkle * 0.7)));
+    // (Webb's large smooth sheets take slow ripples instead: fine creases read as static on them)
+    if (kind === 'foil' || kind === 'film' || kind === 'kapton') n = normalize(n.add((mx_noise_vec3 as any)(p.mul(1.7)).mul(L.crinkle!)));
+    else if (L.crinkle) n = normalize(n.add((mx_noise_vec3 as any)(p.mul(11)).mul(L.crinkle)).add((mx_noise_vec3 as any)(p.mul(31)).mul(L.crinkle * 0.7)));
     // (the craft is a few metres off and the camera is the origin of what is drawn, so this is the way to the eye)
     const eye: any = normalize((positionWorld as any).negate());
     n = mix(n, n.negate(), smoothstep(0.02, -0.02, dot(n, eye)));
