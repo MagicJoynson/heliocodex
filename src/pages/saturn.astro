@@ -3,6 +3,7 @@ import ObjectBar from '../components/ObjectBar.astro';
 import Byline from '../components/Byline.astro';
 import Crumbs from '../components/Crumbs.astro';import PlanetSheet from '../components/PlanetSheet.astro';
 import PlanetPhoto from '../components/PlanetPhoto.astro';
+import FallPicture from '../components/FallPicture.astro';
 import WorldGlance from '../components/WorldGlance.astro';
 import { MOONS_AS_OF_TEXT, moonCount } from '../data/moon-counts';
 import '@fontsource/italiana';
@@ -42,20 +43,22 @@ const rows: [string, string][] = [
 
   <PlanetPhoto world="saturn" />
 
-  <section class="beat" data-p="0.17">
+  <section class="beat wide" data-p="0.17">
     <div class="copy">
       <h2>Wide and very thin</h2>
       <p>The bright rings stretch about 270,000 km from edge to edge, two-thirds of the way from Earth to the Moon. Most of them are only around ten metres thick. Scale them down to the width of a football pitch and they would be far thinner than a sheet of paper.</p>
       <p>They are almost all water ice, in pieces from grains of dust up to lumps the size of a house, each one going round Saturn on its own orbit.</p>
     </div>
+    <FallPicture id="saturn-rings" />
   </section>
 
-  <section class="beat" data-p="0.4">
+  <section class="beat wide" data-p="0.4">
     <div class="copy">
       <h2>Squashed by its own spin</h2>
       <p>A day on Saturn lasts about ten and a half hours. Spinning that fast, a planet made mostly of hydrogen and helium bulges at the middle. It is about a tenth wider at the equator than from pole to pole, enough to see by eye in a photograph.</p>
       <p>The gaps in the rings are real gaps. The widest, the Cassini Division, is about 4,500 km across and is kept fairly clear by the pull of the moon Mimas.</p>
     </div>
+    <FallPicture id="saturn-squashed" />
   </section>
 
   <section class="beat sky" data-p="0.7">

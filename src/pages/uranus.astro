@@ -3,6 +3,7 @@ import ObjectBar from '../components/ObjectBar.astro';
 import Byline from '../components/Byline.astro';
 import Crumbs from '../components/Crumbs.astro';import PlanetSheet from '../components/PlanetSheet.astro';
 import PlanetPhoto from '../components/PlanetPhoto.astro';
+import FallPicture from '../components/FallPicture.astro';
 import WorldGlance from '../components/WorldGlance.astro';
 import { MOONS_AS_OF_TEXT, moonCount } from '../data/moon-counts';
 import '@fontsource/instrument-serif/400.css';
@@ -52,21 +53,23 @@ const rows: [string, string][] = [
     </div>
   </section>
 
-  <section class="beat" data-p="0.4">
+  <section class="beat wide" data-p="0.4">
     <div class="copy">
       <h2>Found by accident</h2>
       <p>On 13 March 1781 William Herschel was working through the stars from his garden in Bath when one of them turned out to be a small disc. He thought it was a comet. Within a couple of years it was clear it was a planet, the first new one since ancient times, and the solar system doubled in width overnight.</p>
       <p>Herschel wanted to call it George’s Star, after the king. Astronomers outside Britain did not, and the name Uranus, the Greek god of the sky, won in the end.</p>
     </div>
+    <FallPicture id="uranus-found" />
   </section>
 
-  <section class="beat haze" data-p="0.7">
+  <section class="beat wide haze" data-p="0.7">
     <div class="copy">
       <h2>Inside the haze</h2>
       <p>The air is mostly hydrogen and helium, with a little methane. Methane soaks up red light, so what comes back out is this pale blue-green. A layer of haze hides most of the cloud below, which is why the planet looks so smooth from outside.</p>
       <p>It is the middle of the night here, and the Sun is up. At 45° north in this season it never sets. It is behind you, 29° above the northern horizon, a hard point of light giving about a 370th of the sunshine we get at home.</p>
       <p>Ahead, to the south, the five largest moons sit along one curve across the sky, because they all orbit over Uranus’s equator. Even Titania, the biggest, is only a bright dot from here.</p>
     </div>
+    <FallPicture id="uranus-haze" />
   </section>
 
   <section class="beat wide haze" data-p="0.86">
@@ -74,7 +77,7 @@ const rows: [string, string][] = [
       <h2>One visit</h2>
       <p>Voyager 2 flew past on 24 January 1986, about 81,500 km above the cloud tops. Everyone hoped for storms like Jupiter’s. In true colour the planet was almost blank, a smooth blue-green ball, and only a handful of clouds turned up once the pictures were stretched hard on computers. Nothing has been back since.</p>
     </div>
-    <figure class="plate">
+    <figure class="plate" data-inset>
       <img src="/img/uranus/voyager-1986.jpg" width="1000" height="1000" alt="Uranus as a plain, pale blue-green sphere against black space, with almost no visible markings." loading="lazy" />
       <figcaption><b data-k="photograph">A photograph.</b> Uranus in roughly true colour, as Voyager 2 saw it in January 1986. Image: NASA/JPL-Caltech.</figcaption>
     </figure>
@@ -85,7 +88,7 @@ const rows: [string, string][] = [
       <h2>Dark rings</h2>
       <p>The rings were found from Earth before Voyager got there. In March 1977 astronomers watching Uranus pass in front of a star saw the star blink off and on several times before the planet reached it, and again after. Thirteen rings are known now. They are narrow and as dark as charcoal, nothing like Saturn’s bright ice.</p>
     </div>
-    <figure class="plate small">
+    <figure class="plate small" data-inset>
       <img src="/img/uranus/crescent.jpg" width="1000" height="1000" alt="A thin blue-white crescent of Uranus against black space, the rest of the planet in darkness." loading="lazy" />
       <figcaption><b data-k="photograph">A photograph.</b> A crescent Uranus, seen by Voyager 2 as it left. Image: NASA/JPL.</figcaption>
     </figure>
@@ -131,7 +134,7 @@ const rows: [string, string][] = [
   .plate.small { max-width: 24rem; }
   .plate:not(.small) { max-width: 28rem; }
   .plate img { display: block; width: 100%; height: auto; border-radius: 50%; }
-  .plate figcaption { font-family: var(--mono); font-size: .9375rem; letter-spacing: .02em; }
+  .plate figcaption { font-size: 1rem; }
   .haze .copy p, .haze h2 { text-shadow: 0 1px 2px rgba(6,26,30,.6), 0 2px 24px rgba(6,26,30,.7); }
   .onward { font: italic 400 1.3rem var(--display); }
   @media (min-width: 981px) { .copy { margin-right: 7rem; } .beat.wide { grid-template-columns: minmax(0, 34rem) minmax(0, 30rem); align-items: center; column-gap: 6vw; justify-content: end; } .beat.wide .plate { order: -1; } }

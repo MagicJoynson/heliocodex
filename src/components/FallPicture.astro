@@ -1,0 +1,16 @@
+---
+// A real picture beside one passage of a giant planet's fall (src/data/fall-pictures.ts).
+import { FALL_PICTURES } from '../data/fall-pictures';
+interface Props { id: string }
+const p = FALL_PICTURES[Astro.props.id];
+---
+<figure class:list={['plate', { 'as-it-is': !p.round }]} data-tall={p.height > p.width ? '' : undefined} data-inset={p.round || p.height > p.width ? '' : undefined}>
+  <img src={p.src} width={p.width} height={p.height} alt={p.alt} loading="lazy" decoding="async" />
+  <figcaption><b data-k={p.kind}>{p.says}</b> {p.text} <span>Credit: <a href={p.page} rel="noopener">{p.credit}</a>.</span></figcaption>
+</figure>
+<style>
+  .plate img { border-radius: 0; }
+  .plate:not(.as-it-is) img { border-radius: 50%; }
+  .plate[data-tall] { max-width: 100%; }
+  .plate[data-tall] img { max-width: 100%; max-height: 34rem; width: auto; height: auto; margin: 0 auto; box-shadow: none; }
+</style>

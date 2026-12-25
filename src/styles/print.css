@@ -23,6 +23,8 @@
   h1, h2, h3, h4, .hang, .label, .more-h3, .kicker, p[class*='-h'], p[class*='h3'] { break-after: avoid; }
   a img, li img { max-height: 60mm !important; }
   p, li { orphans: 3; widows: 3; }
+  .aside.aside { color: #000 !important; }
+  .scale, .scale-rule { break-inside: avoid; }
   /* photographs and their credits stay together; so do list items and cards with a picture */
   .onward, .l-rest > section:last-child, figure, .photo, .plate, svg.chart, li, .more li, a:has(img), dl > div, tr { break-inside: avoid; }
   /* the lesson's story photographs, drawn from the canvas by the page (LessonStory.astro) */

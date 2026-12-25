@@ -14,7 +14,7 @@ const km = (body(world)?.meanRadiusKm ?? (world === 'sun' ? 695700 : 0)) * 2;
 <section class="psheet together" id="sheet" data-world={world} aria-labelledby="sheet-h">
   <div class="psheet-in">
     <h2 id="sheet-h">{name} in numbers</h2>
-    <Fragment set:html={sheet(planetCells(world), true)} />
+    <Fragment set:html={sheet(planetCells(world), true).replace('</dl>', world === 'sun' ? '</dl>' : '</dl><details class="sheet-fold"><summary>All eight figures</summary></details>')} />
     <p class="psheet-src">From the NASA planetary fact sheets and JPL, last checked {SHEET_CHECKED}. <a href="#more-h">Sources, lessons and more</a></p>
     {km > 0 && <ScaleRail name={world === 'sun' ? 'The Sun' : world === 'earth' ? 'The Earth' : name} size={km >= 1e6 ? kmAcross(km) : `${Math.round(km).toLocaleString('en-GB')} km across`} km={km} say={world === 'earth' ? 'This is the first of the eight landmarks.' : undefined} />}
   </div>
@@ -83,6 +83,17 @@ const km = (body(world)?.meanRadiusKm ?? (world === 'sun' ? 695700 : 0)) * 2;
   .psheet[data-world='saturn'] h2::before, .psheet[data-world='saturn'] h2::after { content: '' !important; display: block !important; flex: 1; height: 5px; border-block: 1px solid var(--rule); transform: none; position: static; background: none; width: auto; }
   .psheet[data-world='saturn'] .psheet-src, .psheet[data-world='saturn'] :global(.rec-sheet .rc) { text-align: center; }
   .psheet[data-world='saturn'] :global(.rec-sheet .rc) { padding-right: 1.2rem; }
+  /* on a phone the opening screen has just given the distance, the size and the temperature: four others stand here, and a press shows all eight */
+  .psheet :global(.sheet-fold) { display: none; }
+  @media screen and (max-width: 760px) {
+    .psheet:has(:global(.sheet-fold:not([open]))) :global(.rec-sheet > .rc:is(:nth-child(-n+3), :nth-child(7))) { display: none; }
+    .psheet:has(:global(.sheet-fold:not([open]))) :global(.rec-sheet > .rc) { grid-column: auto !important; }
+    .psheet :global(.sheet-fold) { display: block; margin-top: .4rem; }
+    .psheet :global(.sheet-fold summary) { width: fit-content; margin-inline: auto; min-height: 44px; display: flex; align-items: center; cursor: pointer; list-style: none; font: 400 1.0625rem/1.2 var(--r-serif); color: var(--accent); }
+    .psheet :global(.sheet-fold summary::-webkit-details-marker) { display: none; }
+    .psheet :global(.sheet-fold summary::after) { content: '+'; margin-left: .5rem; }
+    .psheet :global(.sheet-fold[open] summary::after) { content: '\2212'; }
+  }
   .together :global(.rec-sheet) { row-gap: 0; }
   .together :global(.rec-sheet .rc) { padding-block: clamp(1.1rem, 2vw, 1.8rem); border-bottom: 1px solid var(--rule); }
   .together :global(.rec-sheet > .rc > dd) { font-size: clamp(1.7rem, 1.1rem + 1.5vw, 2.9rem); line-height: 1.1; }

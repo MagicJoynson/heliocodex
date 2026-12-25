@@ -268,7 +268,8 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
         const top = innerWidth < 760 ? 46 : 64;
         for (const el of fadeEls) {
           const r = el.getBoundingClientRect();
-          const edge = r.top + Math.min(r.height * 0.5, 60);
+          // a picture goes by its foot, so that it and its caption stay clear for as long as they are on the screen
+          const edge = el.tagName === 'FIGURE' ? r.bottom - 60 : r.top + Math.min(r.height * 0.5, 60);
           const o = Math.min(1, Math.max(0, (edge - top) / 80));
           el.style.opacity = o >= 0.999 ? '' : o.toFixed(3);
         }
@@ -412,7 +413,8 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
       main { position: relative; z-index: 5; overflow-x: clip; }
       /* the soft dark backing of the words after a picture must not lie over its caption */
       main .beat figure { position: relative; z-index: 1; }
-      main .beat figcaption { background: rgba(5,6,9,.68); border-radius: 3px; padding: 6px 10px; margin-inline: -10px; }
+      main .beat .plate figcaption { font: 400 1rem/1.5 'Spectral', 'Spectral Fallback', Georgia, serif; letter-spacing: 0; background: rgba(5,6,9,.68); border-radius: 3px; padding: 6px 10px; margin-inline: -10px; }
+      main .beat figcaption a { color: inherit; }
       .beat { min-height: 120svh; display: grid; align-content: center; gap: 56px; padding: 18svh var(--pad); }
       .beat:first-child { min-height: 100svh; align-content: end; padding-bottom: 12svh; }
       /* upright windows: the planet stands above the words, at least half as wide as the window (src/lib/journey/engine.ts fits it to this space) */
@@ -427,6 +429,8 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
       /* on a phone the words fill the width: only the top and bottom can fade */
       @media (max-width: 760px) { .copy::before { inset: -2.2rem -4.8rem; border-radius: 5rem; background: rgb(var(--s) / var(--back, .46)); filter: blur(1.7rem); } }
       .beat.wide .copy { max-width: 36rem; }
+      /* on a phone the picture runs from edge to edge, and the passages follow one another more closely */
+      @media (max-width: 760px) { .beat.wide { grid-template-columns: minmax(0, 1fr); min-height: 100svh; padding-block: 11svh; gap: 34px; } .beat.last { min-height: 80svh; padding-top: 12svh; } main .beat.wide .plate:not([data-inset]) { margin-inline: calc(var(--pad) * -1); } main .beat.wide .plate:not([data-inset]) figcaption { margin-inline: var(--pad); } }
       h1, h2 { font-family: var(--display); font-weight: 400; margin: 0 0 .5em; line-height: 1.04; text-wrap: balance; }
       .copy p { margin: 0 0 1em; color: var(--ink); text-shadow: var(--tshadow); text-wrap: pretty; }
       .kicker { font: 400 .9375rem/1.2 var(--mono) !important; letter-spacing: .1em; text-transform: uppercase; color: var(--accent) !important; margin-bottom: 1.2em !important; }

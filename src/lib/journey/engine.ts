@@ -93,6 +93,7 @@ export function createJourney(canvas: HTMLCanvasElement, haze: HTMLElement, worl
     let tag: HTMLDivElement | null = null;
     if (o.wide && m.name) {
       tag = document.createElement('div');
+      tag.className = 'print-hide'; // it hangs over the screen, so it would be printed at the head of every sheet
       tag.textContent = m.name;
       tag.setAttribute('aria-hidden', 'true');
       tag.style.cssText = 'position:fixed;left:0;top:0;z-index:3;pointer-events:none;opacity:0;font:500 13px/1 "IBM Plex Mono",monospace;letter-spacing:.06em;color:#efe6d4;text-shadow:0 0 6px #000,0 0 2px #000;white-space:nowrap;will-change:transform,opacity';
@@ -224,6 +225,7 @@ export function createJourney(canvas: HTMLCanvasElement, haze: HTMLElement, worl
       const wideOn = o.wide ? clamp01((h - 6) / 10) : 0;
       const ringOn = wideOn * (small ? 0.62 : 0.32);
       camA.updateMatrixWorld();
+      const named: [number, number, number][] = []; // where the names stand this frame, so that none is written over another
       for (const { m, mesh, ring, tag } of moons) {
         const a = m.phase + tSim * m.speed;
         moonPos(a, m.orbitR, mesh.position);
@@ -241,7 +243,11 @@ export function createJourney(canvas: HTMLCanvasElement, haze: HTMLElement, worl
           if (show) {
             // the name stands to the right of its moon, or to the left where the edge of the screen would cut it off
             const x = ((v.x + 1) / 2) * innerWidth, w = tag.offsetWidth;
-            tag.style.transform = `translate(${x + 8 + w > innerWidth - 8 ? x - 8 - w : x + 8}px, ${((1 - v.y) / 2) * innerHeight - 16}px)`;
+            const left = x + 8 + w > innerWidth - 8 ? x - 8 - w : x + 8;
+            let top = ((1 - v.y) / 2) * innerHeight - 16;
+            for (let i = 0; i < 4 && named.some(([l, r, t]) => left < r + 6 && left + w > l - 6 && Math.abs(top - t) < 15); i++) top += 15;
+            named.push([left, left + w, top]);
+            tag.style.transform = `translate(${left}px, ${top}px)`;
           }
         }
       }

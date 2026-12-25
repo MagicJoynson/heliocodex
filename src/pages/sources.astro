@@ -22,6 +22,7 @@ import { portraits } from '../lib/portraits';
 import { FRONT_CREDITS } from '../data/solar-front';
 import { OPEN_PHOTOS, SECTION_PHOTOS } from '../data/open-photos';
 import { PLANET_PHOTOS } from '../data/planet-photos';
+import { FALL_PICTURES } from '../data/fall-pictures';
 import { PEOPLE_PICTURES } from '../data/portraits-people';
 import { PEOPLE, idOf } from '../data/plan';
 import { deepSky } from '../data/deep-sky';
@@ -141,6 +142,7 @@ import { HYG, MCCONNACHIE, SDSS, WMAP, places, D3_CELESTIAL } from '../lib/v2/at
         <p>From NASA, in the lesson on the habitable zone: <a href="https://photojournal.jpl.nasa.gov/catalog/PIA23791">Venus from Mariner 10</a> (NASA/JPL-Caltech), the <a href="https://photojournal.jpl.nasa.gov/catalog/PIA00407">Viking mosaic of Mars</a> (NASA/JPL/USGS) and the <a href="https://photojournal.jpl.nasa.gov/catalog/PIA11688">jets of Enceladus</a> (NASA/JPL/Space Science Institute).</p>
         <p>The two pictures of the dark cloud <a href="https://www.eso.org/public/news/eso0102/">Barnard 68</a>, in visible light and with infrared added, are credited to ESO and used under CC BY 4.0.</p>
         <p>On the pages of the eight planets and the Sun, the large picture after the figures: {Object.entries(PLANET_PHOTOS).map(([w, p], i, all) => <Fragment>{w === 'sun' || w === 'earth' ? `the ${w === 'sun' ? 'Sun' : 'Earth'}` : w[0].toUpperCase() + w.slice(1)}, <a href={p.source}>{p.title}</a> ({p.credit}){i < all.length - 1 ? '; ' : '.'}</Fragment>)}</p>
+        <p>Beside the passages on the pages of Jupiter, Saturn, Uranus and Neptune: {Object.values(FALL_PICTURES).map((p, i, all) => <Fragment><a href={p.page}>{p.src.split('/').pop()!.replace('.webp', '').replaceAll('-', ' ')}</a> ({p.credit}){i < all.length - 1 ? '; ' : '.'}</Fragment>)}</p>
         <p>The portraits on the <a href="/discovery">Discovery page</a>, each cropped to the face and cut down in size: {PEOPLE.filter((p) => PEOPLE_PICTURES[idOf(p.name)]).map((p, i, all) => { const f = PEOPLE_PICTURES[idOf(p.name)]; return <><a href={f.source}>{p.name}</a> ({f.by}){i < all.length - 1 ? '; ' : '. '}</>; })}Those with no licence named are in the public domain.</p>
         <p>In the 3D view, four galaxies are made from photographs: <a href="https://noirlab.edu/public/images/noao-m31fsqblock/">Andromeda</a> (KPNO/NOIRLab/NSF/AURA/Adam Block), <a href="https://www.eso.org/public/images/eso1424a/">Triangulum</a> (ESO), the <a href="https://www.eso.org/public/images/eso1914a/">Large Magellanic Cloud</a> (ESO/VMC Survey) and the <a href="https://www.eso.org/public/images/eso1714a/">Small Magellanic Cloud</a> (ESO/VISTA VMC), all under CC BY 4.0. Changed: cut out, stars and neighbouring galaxies removed, softened or sharpened, laid on a tilted disc and reduced in size. Their thickness, their far sides and the faint galaxies behind them are drawn by us.</p>
         <p>On the page for the Large Magellanic Cloud: <a href="https://www.eso.org/public/images/eso1914a/">The Large Magellanic Cloud revealed by VISTA</a> (ESO/VMC Survey, CC BY 4.0, cut down in size).</p>
