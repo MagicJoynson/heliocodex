@@ -102,7 +102,8 @@ export function createOnceRound(o: { sharp: boolean; still: boolean }): Ride {
       puffAt.setXYZ(i, spot.x, spot.y, spot.z);
       // nothing in the eye: a puff close to where we look from is left out
       const near = Math.min(1, Math.max(0, (spot.distanceTo(eye) - 2.2) / 5));
-      const ends = Math.min(1, u / 0.03) * Math.pow(1 - u, 1.2);
+      // the far end thins to nothing: seen nearly end on, from the night side, it would otherwise pile up into a knot
+      const k = Math.min(1, Math.max(0, (along - 0.3) / 0.6)), ends = Math.min(1, u / 0.03) * Math.pow(1 - u, 1.2) * (1 - k * k * (3 - 2 * k));
       puffLook.setXYZW(i, (0.24 + along * 2) * q.size, 0.085 * q.strength * ends * near, along, q.turn);
     }
     puffAt.needsUpdate = true;
@@ -128,11 +129,14 @@ export function createOnceRound(o: { sharp: boolean; still: boolean }): Ride {
     const a = angle() * D2R, night = (1 - Math.cos(a)) / 2;
     const far = (narrow ? 8.6 : 5.4) + night * 0.8, high = (11 + 13 * Math.sin(a) ** 2 - 19 * night) * D2R;
     eye.set(Math.cos(a) * Math.cos(high), Math.sin(high), Math.sin(a) * Math.cos(high)).multiplyScalar(far);
-    // look at the planet, turned part of the way to the star, so that both stay in the picture when they can
+    // look at the planet, turned sideways part of the way to the star, so that both stay in the picture when they can.
+    // Never up or down, which would push the planet out of a wide screen; and not at all once the star is behind us
     aim.copy(eye).negate().normalize();
-    toStar.set(A, 0, 0).sub(eye).normalize();
-    const between = aim.angleTo(toStar), lean = Math.min(between * 0.5, (narrow ? 6 : 17) * D2R);
-    if (between > 1e-3) aim.applyAxisAngle(new THREE.Vector3().crossVectors(aim, toStar).normalize(), lean);
+    toStar.set(A, 0, 0).sub(eye);
+    let turnBy = Math.atan2(toStar.x, toStar.z) - Math.atan2(aim.x, aim.z);
+    turnBy = Math.atan2(Math.sin(turnBy), Math.cos(turnBy));
+    const behind = Math.min(1, Math.max(0, (150 * D2R - Math.abs(turnBy)) / (60 * D2R)));
+    aim.applyAxisAngle(up, Math.sign(turnBy) * Math.min(Math.abs(turnBy) * 0.5, (narrow ? 6 : 17) * D2R) * behind * behind * (3 - 2 * behind));
     view.lookAt(eye, eye.clone().add(aim), up).setPosition(eye).invert();
     turn.extractRotation(view);
     world.position.set(0, 0, 0).applyMatrix4(view);
