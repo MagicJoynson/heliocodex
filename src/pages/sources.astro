@@ -20,14 +20,14 @@ const plates = bodies.flatMap((b) => {
 const factSheets = bodies.map((b) => ({ name: b.slug === 'sun' ? 'The Sun' : b.name, url: `https://nssdc.gsfc.nasa.gov/planetary/factsheet/${b.slug}fact.html` }));
 import { portraits } from '../lib/portraits';
 import { FRONT_CREDITS } from '../data/solar-front';
-import { OPEN_PHOTOS, SECTION_PHOTOS } from '../data/open-photos';
+import { OPEN_PHOTOS, SECTION_PHOTOS, STAR_OPENINGS } from '../data/open-photos';
 import { PLANET_PHOTOS } from '../data/planet-photos';
 import { FALL_PICTURES } from '../data/fall-pictures';
 import { PEOPLE_PICTURES } from '../data/portraits-people';
 import { PEOPLE, idOf } from '../data/plan';
 import { deepSky } from '../data/deep-sky';
 // the photographs that fill the top of a page, read from the same list the pages use
-const opening = Object.entries({ ...SECTION_PHOTOS, ...OPEN_PHOTOS }).map(([id, p]) => {
+const opening = Object.entries({ ...SECTION_PHOTOS, ...STAR_OPENINGS, ...OPEN_PHOTOS }).map(([id, p]) => {
   const d = deepSky(id);
   return { name: p.name ?? d?.name ?? id[0].toUpperCase() + id.slice(1), source: p.source, credit: p.credit, changed: p.changed ?? (p.credit.endsWith('CC BY 4.0') ? 'cut down in size' : '') };
 }).sort((a, b) => a.name.replace(/^The /, '').localeCompare(b.name.replace(/^The /, '')));

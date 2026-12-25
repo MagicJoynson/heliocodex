@@ -5,6 +5,15 @@ body:has(.op) { overflow-x: clip; }
 /* The band is as tall as the window allows, less the site's header and a strip of what follows, and never taller than the photograph at full width. */
 .op-band { --tall-as: max(22rem, min(100svh - 9.9rem, 100vw / var(--shape))); grid-area: 1 / 1 / auto / -1; position: relative; margin-inline: calc(50% - 50vw); height: var(--tall-as); overflow: hidden; background: #000; isolation: isolate; }
 .op-img { display: block; margin: 0 auto; height: 100%; width: min(100%, var(--tall-as) * var(--widest)); object-fit: cover; object-position: var(--at); }
+/* the lines and names laid over a sky drawn from our star records; the lettering is sized for how small the drawing is shown */
+.op-sky { position: absolute; inset: 0; pointer-events: none; }
+.op-sky path { fill: none; stroke: #aab4cc; stroke-width: 1; vector-effect: non-scaling-stroke; opacity: .5; }
+.op-sky text { font: 400 30px 'Spectral', 'Spectral Fallback', Georgia, serif; fill: #c9ccd6; dominant-baseline: middle; }
+.op-sky .op-this { fill: var(--ink); }
+.op-sky-tall { display: none; }
+@media (min-width: 1600px) and (min-height: 960px) { .op-sky text { font-size: 22px; } }
+@media (max-width: 1250px), (max-height: 710px) { .op-sky text { font-size: 38px; } }
+@media (max-width: 1000px), (max-height: 580px) { .op-sky text { font-size: 48px; } }
 /* the shade behind the name grows with the name, and is round, so that it reads as the dark side of the picture and not as a band across it */
 .op-words::before { content: ''; position: absolute; inset: -4rem calc(50% - 50vw) 0; opacity: var(--shade); z-index: -1; pointer-events: none; background: radial-gradient(ellipse var(--reach, max(54vw, 60rem)) 100% at calc(50vw - min(50vw, var(--page) / 2) + 18rem) 100%, rgba(0, 0, 0, .86), rgba(0, 0, 0, .8) 45%, rgba(0, 0, 0, .64) 68%, rgba(0, 0, 0, .22) 86%, rgba(0, 0, 0, 0)), linear-gradient(to top, rgba(0, 0, 0, .5), rgba(0, 0, 0, 0) 55%); }
 /* where the window is wider than the picture may be cut, its sides fade out instead of ending in a line */
@@ -34,6 +43,9 @@ body:has(.op) { overflow-x: clip; }
   .op-go { margin: 1.2rem 0; }
   .op-band { height: auto; aspect-ratio: var(--tall); max-height: calc(100svh - 9rem); }
   .op-img { width: 100%; object-fit: contain; object-position: top; }
+  .op-sky-wide { display: none; }
+  .op-sky-tall { display: block; }
+  .op-sky text { font-size: 48px; }
   .op-band picture::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent calc(var(--pic) - 26%), #000 var(--pic)); }
   .op-words::before { top: 0; background: linear-gradient(to top, rgba(0, 0, 0, .86), rgba(0, 0, 0, .74) calc(100% - 4.5rem), rgba(0, 0, 0, 0)); }
   .op-words { padding: 4.5rem var(--gutter) 1rem; }
@@ -50,7 +62,7 @@ body:has(.op) { overflow-x: clip; }
 @media (max-width: 374px) { .op-words h1 { font-size: 2.1rem; } }
 /* on paper: the photograph, then the name under it, with no shade */
 @media print {
-  .op-open, .op-go, .op-band picture::after, .op-words::before { display: none !important; }
+  .op-open, .op-go, .op-sky, .op-band picture::after, .op-words::before { display: none !important; }
   .op-band { position: static; height: auto !important; max-height: none; aspect-ratio: auto; margin: 0; overflow: visible; }
   .op-img { margin: 0; translate: none; -webkit-mask-image: none; mask-image: none; }
   .op-words { position: static; padding: 4mm 0 0; }

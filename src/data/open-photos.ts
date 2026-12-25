@@ -28,7 +28,7 @@ export interface OpenPhoto {
   /** the middle of the subject, as shares of the width and height: where "Zoom in" goes */
   middle: [number, number];
   alt: string;
-  kind: 'photograph' | 'composite' | 'measured';
+  kind: 'photograph' | 'composite' | 'measured' | 'diagram';
   kindSays: string;
   caption: string;
   credit: string;
@@ -36,6 +36,8 @@ export interface OpenPhoto {
   licenceRead: string;
   /** what the picture shows, for the Sources page, where the id is not the name of an object */
   name?: string;
+  /** a sky drawn by scripts/build-star-skies.py: its lines and names, by id in src/data/star-skies.json, are laid over it */
+  sky?: string;
   /** the chapter that takes the picture the page used to open on, when that is a different photograph ('*' is the first chapter, on a world's page) */
   oldPhotoIn?: string;
 }
@@ -812,4 +814,25 @@ export const SECTION_PHOTOS: Record<string, OpenPhoto> = {
     caption: 'Saturn with the Sun behind it, taken by the Cassini spacecraft on 19 July 2013. It is joined from 141 pictures, in natural colour.',
     credit: 'NASA/JPL-Caltech/SSI', source: 'https://images.nasa.gov/details/PIA17172', licenceRead: '2026-12-25',
   },
+};
+
+/** Every star drawn in its own sky says the same three things; `inside` names what else a reader can find in the picture. */
+const drawnSky = (name: string, constellation: string, alt: string, inside: string): OpenPhoto => ({
+  name: `The sky round ${name}`, width: 2560, height: 1240, tallWidth: 1170, tallHeight: 1330, widest: 2.0645, under: .12, at: '50% 50%', middle: [.62, .46], shade: .8, reach: '40vw',
+  alt, kind: 'diagram', kindSays: 'A drawing of the real sky.',
+  caption: `${name} in the constellation ${constellation}, with every star in our records drawn in its true place. North is at the top. A brighter star is drawn bigger, and ${name}’s glow is made larger than the rest. ${inside}`,
+  credit: 'Drawn by Heliocodex from the HYG star database, CC BY-SA 4.0, over the Milky Way’s glow from a panorama by ESO/S. Brunier, CC BY 4.0', source: 'https://www.eso.org/public/images/eso0932a/', licenceRead: '2026-12-25',
+  sky: name.toLowerCase(),
+});
+/** Famous stars, by the id in their address. One with a real picture of its face opens on it; the others open on the sky they stand in. */
+export const STAR_OPENINGS: Record<string, OpenPhoto> = {
+  betelgeuse: {
+    name: 'The face of Betelgeuse', width: 2560, height: 1969, tallWidth: 1170, tallHeight: 1170, widest: 1.3, under: .3, at: '50% 50%', middle: [.5, .5], shift: .13, ball: true,
+    alt: 'A glowing orange ball, not quite round, with a blazing white patch at its upper left and a dim red haze round its edge, on black.',
+    kind: 'measured', kindSays: 'A picture made with radio telescopes.',
+    caption: 'The star itself, by the ALMA telescopes in Chile, released in 2017. ALMA sees millimetre waves, which the eye cannot, so the colours were chosen. It shows hot gas low in the star’s atmosphere. Some of it is hotter than the rest, which is why the ball looks lopsided.',
+    credit: 'ALMA (ESO/NAOJ/NRAO)/E. O’Gorman/P. Kervella, CC BY 4.0', source: 'https://www.eso.org/public/images/potw1726a/', licenceRead: '2026-12-25',
+    changed: 'cut down in size, with the background darkened to black',
+  },
+  vega: drawnSky('Vega', 'Lyra', 'A dark sky full of stars with Vega shining white, brighter than all the rest, and the cloudy band of the Milky Way running down the left.', 'Lyra is the small lopsided box below it. The cloudy light on the left is the Milky Way.'),
 };

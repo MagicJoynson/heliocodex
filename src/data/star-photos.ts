@@ -13,10 +13,10 @@ const ALPHA_CEN: StarPhoto = {
 
 export const STAR_PHOTOS: Record<string, StarPhoto> = {
   betelgeuse: {
-    src: '/img/learn/betelgeuse-dimming-vlt.jpg', width: 1100, height: 550,
-    alt: 'Two pictures of a blurred orange disc side by side. On the left it is round and evenly bright. On the right its lower half is much darker.',
-    kind: 'composite', what: 'A composite of two photographs.',
-    words: 'The face of Betelgeuse in January 2019 and December 2019, by the SPHERE instrument on ESO’s Very Large Telescope in Chile. Very few stars can be seen as more than a point.',
+    src: '/img/learn/betelgeuse-four-faces-vlt.webp', width: 1866, height: 878,
+    alt: 'Four pictures of a blurred orange disc side by side. The first is evenly bright. In the second and third the lower half is much darker, and in the fourth only the middle is bright.',
+    kind: 'composite', what: 'A composite of four photographs.',
+    words: 'Betelgeuse in January 2019, December 2019, January 2020 and March 2020, from left to right, by the SPHERE instrument on ESO’s Very Large Telescope in Chile. The first shows its usual brightness. Its light was back to normal in April 2020.',
     credit: 'ESO/M. Montargès et al., CC BY 4.0',
   },
   antares: {

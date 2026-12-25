@@ -2,6 +2,8 @@
 import ScaleRail from '../../components/ScaleRail.astro';
 import { kmAcross, LY_KM } from '../../lib/scale';
 // One star, introduced: what it is, how far, how bright, how hot, and where it is in your sky now.
+import OpenPhoto from '../../components/OpenPhoto.astro';
+import { STAR_OPENINGS } from '../../data/open-photos';
 import Base from '../../layouts/Base.astro';
 import '../../styles/reading.css';
 import '../../styles/star.css';
@@ -19,6 +21,7 @@ export function getStaticPaths() {
 }
 const { star } = Astro.props as { star: PageStar };
 const page = starPage(star, finderMap(star));
+const opens = STAR_OPENINGS[star.slug]; // the picture a famous star's page opens on, across the whole width
 const canCompare = compareEntries.some((e) => e.id === star.slug);
 const near = star.constellation
   ? pageStars().filter((o) => o.constellation === star.constellation && o.slug !== star.slug && o.proper && !o.companionOf).sort((a, b) => a.appMag - b.appMag).slice(0, 4)
@@ -31,6 +34,7 @@ const ld = recordLd({ path: `/stars/${star.slug}`, name: star.name, description:
 <Base title={page.title} path={`/stars/${star.slug}`} description={page.description} jsonld={ld}>
   <style is:inline set:html={finderCss}></style>
   <article class="reading star rec" data-dir={star.dir.join(',')} data-name={star.name} data-rgb={page.rgb} data-lum={star.lumSun}>
+    {opens && <OpenPhoto id={star.slug} photo={opens} crumbs={page.top.crumbs} name={star.name} kind={page.top.kind} lead={page.top.lead} bar={page.top.bar} />}
     <Fragment set:html={page.html.split('<!--rail-->')[0]} />
     {page.widthKm > 0 && <ScaleRail name={star.name} size={`${kmAcross(page.widthKm)}${page.widthMeasured ? '' : ', estimated from its colours'}`} km={page.widthKm} />}
     {!(page.widthKm > 0) && <ScaleRail name={star.name} size={`${page.lyText} light years away`} km={page.ly * LY_KM} />}
