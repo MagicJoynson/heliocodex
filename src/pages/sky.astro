@@ -177,6 +177,7 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
   // ---- drawing, at most once a frame
   let due = 0;
   const render = () => { if (!due) due = requestAnimationFrame(paint); };
+  const shown = () => ({ figures: $<HTMLInputElement>('sky-figures').checked, names: $<HTMLInputElement>('sky-names').checked, path: $<HTMLInputElement>('sky-path').checked });
   function paint(): void {
     due = 0;
     const t = when(), offset = Number(shift.value) + dayShift;
@@ -186,7 +187,7 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
     const key = `${Math.floor(t.getTime() / 20000)}|${where.lat}|${where.lon}`;
     if (key !== momKey || !mom) { mom = moment(t, where.lat, where.lon); momKey = key; upNow(mom); }
     measure();
-    marks = draw(ctx, w, h, data, mom, view, { figures: $<HTMLInputElement>('sky-figures').checked, names: $<HTMLInputElement>('sky-names').checked, path: $<HTMLInputElement>('sky-path').checked }, picked, room);
+    marks = draw(ctx, w, h, data, mom, view, shown(), picked, room);
     if (picked && !card.hidden) { const again = marks.find((k) => k.id === picked!.id); if (again) show(again, false); }
   }
   function fit(): void {
@@ -214,7 +215,7 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
     over.forEach((o, i) => { const next = over[i + 1]; if (next && next[1] > o[3] && next[1] - o[3] < 40) o[3] = next[1]; });
     // on a narrow screen the words run right across, so the round chart starts beneath them
     const head = document.querySelector<HTMLElement>('.sky-head')!.getBoundingClientRect();
-    const last = (dayNote.hidden ? line : dayNote).getBoundingClientRect();
+    const last = (dayNote.getClientRects().length ? dayNote : line).getBoundingClientRect();
     const top = head.width > b.width * 0.55 ? last.bottom - b.top - 6 : 0;
     let foot = $('sky-controls').getBoundingClientRect().top - b.top + 34;
     // and a card that runs right across the foot takes that room too, so what was touched stays in sight above it
@@ -313,7 +314,7 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
     parts.push(el('h2', called || 'A star with no common name'));
     if (k.kind === 'star' && !k.name && called && !/^An? /.test(called)) parts.push(el('p', Array.isArray(known) ? 'It has no name of its own. This is its name by constellation.' : 'It has no name of its own. This is its number in a catalogue of stars.', 'sky-card-text'));
     const lines: string[] = [first];
-    if (unplaced) lines.push('Its distance is not known well enough to give one, so the site has no page for it yet.');
+    if (unplaced) lines.push('Its distance is not known well enough to give one.');
     else if (k.kind === 'star') {
       if (newer[k.index!]) [k.ly, k.suns] = newer[k.index!];
       const year = when().getFullYear() - Math.round(k.ly!);
@@ -336,6 +337,29 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
     if (k.kind === 'sun') link('/sun', 'About the Sun');
     if (go.childElementCount) parts.push(go);
     fill(parts);
+    keepInSight(k);
+  }
+
+  /**
+   * On a narrow screen the card runs across the foot and the words across the head, so the thing chosen can end up behind
+   * either, or off the side. The view is turned until it stands in the clear sky between the two.
+   */
+  function keepInSight(k: Mark): void {
+    if (card.hidden || !mom || card.getBoundingClientRect().width <= box.getBoundingClientRect().width * 0.55) return;
+    const top = document.querySelector<HTMLElement>('.sky-head')!.getBoundingClientRect().bottom - box.getBoundingClientRect().top + 16;
+    const foot = card.getBoundingClientRect().top - box.getBoundingClientRect().top - 16;
+    const clear = (m?: Mark) => !!m && m.x > 24 && m.x < w - 24 && m.y > top && m.y < foot;
+    cancelAnimationFrame(glide);
+    if (clear(marks.find((m) => m.id === k.id))) return;
+    // try facing it from a few heights and widths, nearest what is on screen first, and take the first that shows it clear
+    const was = view;
+    for (const fovDeg of [Math.min(was.fovDeg, 100), 70, 88, 105]) {
+      for (const altDeg of [was.altDeg, 20, 30, 40, 50, 60, 70, 80, k.altDeg!]) {
+        const next = { azDeg: k.azDeg!, altDeg: Math.max(4, Math.min(90, altDeg)), fovDeg };
+        if (clear(draw(ctx, w, h, data!, mom, next, shown(), picked, room).find((m) => m.id === k.id))) { view = was; paint(); turnTo(next); return; }
+      }
+    }
+    paint();
   }
 
   /** What is above the horizon, all round, in words. Worked out from the sums, not read off the picture, so it does not depend on which way the view is turned. */
@@ -595,7 +619,7 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
       if (pk && /^(star:u?\d+|[a-z]{3,12})$/.test(pk)) {
         let m = marks.find((k) => k.id === pk);
         if (!m) { const looking = view; view = wholeSky(w, h, room); paint(); m = marks.find((k) => k.id === pk); view = looking; paint(); }
-        if (m) { if (!linkView) { view = { ...facing(m.azDeg), altDeg: Math.max(20, Math.min(80, m.altDeg)) }; paint(); } const again = marks.find((k) => k.id === pk); if (again) show(again); hint.classList.add('gone'); render(); }
+        if (m) { if (!linkView) { view = { ...facing(m.azDeg), altDeg: Math.max(20, Math.min(80, m.altDeg)) }; paint(); } const again = marks.find((k) => k.id === pk) ?? m; show(again); hint.classList.add('gone'); render(); }
         else shareNote.textContent = 'The thing in the link is below the horizon at that moment, so it is not on the map.';
       }
     }
@@ -720,6 +744,8 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
     #pop-where .pop-body { right: auto; left: 0; }
     .sky-card { top: auto; right: var(--gutter); left: var(--gutter); bottom: 11.4rem; width: auto; max-height: 46%; overflow: auto; }
     .sky-head h1 { font-size: 2rem; margin: .3rem 0 .4rem; }
+    /* while something is chosen the words make room for it */
+    .sky-view:has(.sky-card:not([hidden])) .sky-head > :is(.h-sub, #sky-note, #sky-hint, .sky-glance-link) { display: none; }
     .sky-line { font-size: .98rem; }
   }
   @media (max-width: 560px) {
