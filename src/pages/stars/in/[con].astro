@@ -41,11 +41,11 @@ const shape: Shape = {
   ra: ((Math.atan2(mean[1], mean[0]) * 12 / Math.PI) + 24) % 24,
   decs: pool.map((s) => { const d = toEq(s.dir); return Math.round(decOf(d[2] / Math.hypot(...d)) * 100) / 100; }).sort((a, b) => a - b),
 };
-// a long list is cut after the brightest; the rest open with one press and stay in the page for search
-const SHOWN = 40;
+// one line for each star, the twelve brightest first; the rest open with one press and stay in the page for search
+const SHOWN = 12;
 const londonText = findingIt(shape, 51.5, 'London');
 const dot = (s: PageStar) => `background:rgb(${(s.bv === null ? [236, 231, 220] : tint(s.bv)).join(',')})`;
-const sight = (m: number) => (m <= 1.5 ? 'One of the brightest in the sky' : m <= 3.5 ? 'Easy to see' : m <= 5 ? 'Seen away from bright lights' : m <= 6.5 ? 'Just seen from a dark place' : m <= 9.5 ? 'Needs binoculars' : 'Needs a telescope');
+const figures = (s: PageStar) => `mag ${s.appMag.toFixed(1).replace('-', '\u2212')}, ${fmtLy(s.distPc * LY_PER_PC)} ly`;
 ---
 <Reading jsonld={recordLd({ path: `/stars/in/${slugOf(name)}`, name, description: `All ${byEye} stars in the constellation ${name} that the eye can see, brightest first.`, kind: 'A constellation', trail: [['Stars', '/stars'], ['Constellations', '/stars#constellations']] })} title={`The stars of ${name}`} path={`/stars/in/${slugOf(name)}`} description={`All ${byEye} stars in the constellation ${name} that the eye can see, brightest first, each with a page of its own.`}>
   <ConstellationMap name={name}>
@@ -70,11 +70,11 @@ const sight = (m: number) => (m <= 1.5 ? 'One of the brightest in the sky' : m <
     </div>
   </section>
   <section class="row">
-    <div class="hang sticks"><h2>Its stars</h2><p class="note">{stars.length} in all{stars.length > SHOWN ? `, the ${SHOWN} brightest shown first` : ''}. The dot shows each star's colour.</p></div>
+    <div class="hang sticks"><h2>Its stars</h2><p class="note">{stars.length} in all{stars.length > SHOWN ? `, the ${SHOWN} brightest shown first` : ''}. The dot shows each star's colour. Mag is how bright it looks: the lower the figure, the brighter, and the eye reaches about 6.5. Ly is light years.</p></div>
     <div>
       <ol class="plain-list con-list">
         {stars.slice(0, SHOWN).map((s) => (
-          <li><i style={dot(s)}></i><a href={starHref(s)}>{s.name}</a><span>{sight(s.appMag)}, {fmtLy(s.distPc * LY_PER_PC)} light years</span></li>
+          <li><i style={dot(s)}></i><a href={starHref(s)}>{s.name}</a><span>{figures(s)}</span></li>
         ))}
       </ol>
       {stars.length > SHOWN && (
@@ -82,7 +82,7 @@ const sight = (m: number) => (m <= 1.5 ? 'One of the brightest in the sky' : m <
           <summary>Show the other {stars.length - SHOWN}, the fainter ones</summary>
           <ol class="plain-list con-list" start={SHOWN + 1}>
             {stars.slice(SHOWN).map((s) => (
-              <li><i style={dot(s)}></i><a href={starHref(s)}>{s.name}</a><span>{sight(s.appMag)}, {fmtLy(s.distPc * LY_PER_PC)} light years</span></li>
+              <li><i style={dot(s)}></i><a href={starHref(s)}>{s.name}</a><span>{figures(s)}</span></li>
             ))}
           </ol>
         </details>
@@ -121,9 +121,9 @@ const sight = (m: number) => (m <= 1.5 ? 'One of the brightest in the sky' : m <
   .con-more summary::after { content: '+' / ''; margin-left: .6rem; }
   .con-more[open] summary::after { content: '−' / ''; }
   .con-more summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .con-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 0 2.4rem; }
-  .con-list li { display: grid; grid-template-columns: 1rem minmax(0, 1fr); column-gap: .8rem; align-items: baseline; padding: .6rem 0; border-top: 1px solid var(--rule); }
-  .con-list i { width: .6rem; height: .6rem; border-radius: 50%; align-self: center; grid-row: 1; }
+  .con-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: 0 2.4rem; }
+  .con-list li { display: grid; grid-template-columns: 1rem minmax(0, 1fr) auto; column-gap: .8rem; align-items: center; min-height: 44px; border-top: 1px solid var(--rule); }
+  .con-list i { width: .6rem; height: .6rem; border-radius: 50%; }
   .con-list a { font: 300 1.14rem/1.25 var(--r-serif); text-decoration: none; overflow-wrap: anywhere; }
-  .con-list span { grid-column: 2; font: 300 .9375rem/1.4 var(--r-serif); color: var(--ink-faint); }
+  .con-list span { font: 300 .9375rem/1.4 var(--r-serif); color: var(--ink-faint); white-space: nowrap; font-variant-numeric: tabular-nums lining-nums; }
 </style>
