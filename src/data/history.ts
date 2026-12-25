@@ -164,6 +164,40 @@ export const EPISODES: Episode[] = [
     ],
   },
   {
+    id: 'eclipse-1919',
+    checked: { what: 'The dates, places and figures', on: '25 December 2026' },
+    name: 'The eclipse that tested Einstein, 1919',
+    kind: 'Expedition, 1919',
+    year: 1919,
+    when: '29 May 1919',
+    lead: 'Two teams photographed the stars beside the hidden Sun. The stars were out of place, by about as much as Einstein had said they would be.',
+    cells: [
+      { key: 'found', label: 'When', value: '29 May 1919', note: 'The day of the eclipse. The results were read to the Royal Society on 6 November 1919.' },
+      { key: 'size', label: 'Where', value: 'Sobral and Príncipe', note: 'A town in the north of Brazil, and an island off West Africa.' },
+      { key: 'type', label: 'Einstein’s figure', value: '1.75', unit: 'seconds of arc', note: 'For a star at the very edge of the Sun. Newton’s law of gravity gives half, 0.87.' },
+      { key: 'seen', label: 'Measured at Sobral', value: '1.98 ± 0.12', unit: 'seconds of arc', note: 'With the 4-inch lens. Príncipe gave 1.61 ± 0.30. Both are the paper’s own “probable errors”.' },
+    ],
+    chapters: [
+      { title: 'The question', paras: [
+        'Does gravity bend light? The paper sets out three possible answers. Light might not be bent at all. It might be bent as Newton’s law of gravity would bend anything with weight, which would shift a star at the Sun’s edge by 0.87 seconds of arc. Or it might follow Einstein’s new theory, which gives twice that, 1.75.',
+        'Stars beside the Sun can be photographed only while the Moon covers it. The eclipse of 29 May 1919 was a rare chance, because the Sun stood in front of an unusual number of bright stars, in Taurus.',
+      ] },
+      { title: 'Two expeditions', paras: [
+        'Andrew Crommelin and Charles Davidson went to Sobral in Brazil. Arthur Eddington and Edwin Cottingham went to the island of Príncipe. Both teams left Liverpool on the same ship on 8 March 1919.',
+        'On Príncipe there was a thunderstorm that morning, and the Sun was seen only through drifting cloud. At Sobral, seven of the eight plates taken with a 4-inch lens showed seven stars each. The same stars were photographed again when the Sun had moved away, and the two sets were compared.',
+      ] },
+      { title: 'What they found', paras: [
+        'The 4-inch plates from Sobral gave 1.98 seconds of arc at the Sun’s edge, and the plates from Príncipe gave 1.61. Both are nearer to Einstein’s figure than to Newton’s.',
+        'A third set did not agree. The larger telescope at Sobral gave 0.93, close to Newton’s figure. Its pictures were blurred, and the astronomers thought the Sun’s heat had changed its mirror, so they gave that result little weight. They said so in the paper, and people have argued about the choice since.',
+      ] },
+    ],
+    more: [['Gravity as bent space and time (lesson)', '/learn/gravity-as-bent-space-and-time'], ['Gravity as a lens (lesson)', '/learn/gravity-as-a-lens']],
+    sources: [
+      { label: 'Dyson, Eddington and Davidson, A determination of the deflection of light by the Sun’s gravitational field (Philosophical Transactions, 1920), scan at the Internet Archive', url: 'https://archive.org/details/philtrans06337895' },
+      { label: 'Kennefick, Not only because of theory: Dyson, Eddington and the competing myths of the 1919 eclipse expedition (2007)', url: 'https://arxiv.org/abs/0709.0685' },
+    ],
+  },
+  {
     id: 'hubble-1929',
     checked: { what: 'The year and the figures from the paper', on: '24 December 2026' },
     name: 'Hubble and the expanding Universe, 1929',
@@ -195,6 +229,39 @@ export const EPISODES: Episode[] = [
     sources: [
       { label: 'Hubble, A relation between distance and radial velocity among extra-galactic nebulae (PNAS, 1929), scan at the Internet Archive', url: 'https://archive.org/details/hubble736874' },
       { label: 'NASA, Edwin Hubble', url: 'https://science.nasa.gov/people/edwin-hubble/' },
+    ],
+  },
+  {
+    id: 'waves-2015',
+    checked: { what: 'The date and the figures from the paper', on: '25 December 2026' },
+    name: 'The first gravitational wave, 2015',
+    kind: 'Detection, 2015',
+    year: 2015,
+    when: '14 September 2015',
+    lead: 'Two black holes circled each other, faster and faster, and became one. Around a billion years later, the ripple in space reached the Earth and was measured.',
+    cells: [
+      { key: 'found', label: 'When', value: '14 September 2015', note: 'At 09:50:45 Universal Time. The paper was published on 11 February 2016.' },
+      { key: 'size', label: 'Where', value: 'Hanford and Livingston', note: 'The two LIGO detectors, in Washington State and Louisiana. Each has two arms 4 km long.' },
+      { key: 'type', label: 'The black holes', value: '36 and 29', unit: 'times the Sun’s mass', note: 'They left one of 62. The missing 3 Suns went out as gravitational waves.' },
+      { key: 'seen', label: 'Largest stretch', value: '1 part in 10²¹', note: 'Over an arm 4 km long, that is about 4 billion-billionths of a metre, hundreds of times less than the width of a proton.' },
+    ],
+    chapters: [
+      { title: 'What was measured', paras: [
+        'In 1916 Albert Einstein worked out that moving masses should send ripples through space. He understood that they would be remarkably small.',
+        'A gravitational wave stretches space in one direction while it squeezes it in the other. Each LIGO detector sends light down two arms at right angles, 4 km long, and compares them. On 14 September 2015 both detectors saw the same pattern. It reached Livingston first, and Hanford 6.9 thousandths of a second later.',
+      ] },
+      { title: 'What the wave says', paras: [
+        'In a fifth of a second the wave rose from 35 to 150 beats a second and grew stronger, over about eight beats. Two heavy things were circling closer and closer. At the end they were going round each other 75 times a second, which only black holes are small enough and heavy enough to do.',
+        'Then the wave died away, as one black hole settled into shape. The paper puts the distance at about 1.3 billion light years, though it could be as little as 750 million or as much as 1.9 billion.',
+      ] },
+      { title: 'Why it mattered', paras: [
+        'The paper calls it the first direct detection of gravitational waves, and the first time two black holes had been seen to merge. Chance noise would make a signal like it less than once in 203,000 years.',
+      ] },
+    ],
+    more: [['Gravitational waves (lesson)', '/learn/gravitational-waves'], ['What a black hole is (lesson)', '/learn/what-a-black-hole-is']],
+    sources: [
+      { label: 'Abbott and others, Observation of gravitational waves from a binary black hole merger (Physical Review Letters, 2016)', url: 'https://doi.org/10.1103/PhysRevLett.116.061102' },
+      { label: 'Gravitational Wave Open Science Center, data for GW150914', url: 'https://gwosc.org/eventapi/html/GWTC-1-confident/GW150914/v3/' },
     ],
   },
 ];

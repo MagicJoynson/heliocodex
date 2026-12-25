@@ -63,6 +63,8 @@ export interface PhotoOptions {
   cover?: boolean;
   /** For the top of a page: keep the picture to the right, clear of the words. */
   hero?: boolean;
+  /** At the top of a page on a wide screen: how much farther right to move it, as a share of the width, for a bright picture whose own edges are black. */
+  aside?: number;
   /** How much of the usual melting-in of the edges to keep, from 0 to 1. A picture whose own edges are clean can use less. */
   edge?: number;
   pointers?: Pointer[];
@@ -109,6 +111,7 @@ export function photoScene(o: PhotoOptions): Scene {
       if (margin !== undefined) y = Math.max(y, h * 0.05);
       // a picture that fills its room never shows a bare strip along one side
       if (o.cover || o.hero) { if (pw >= roomW) x = clamp(x, roomX + roomW - pw, roomX); if (ph >= h) y = clamp(y, h - ph, 0); }
+      if (wide && o.aside) x += w * o.aside;
       // round a whole world the file is pure black, a shade darker than the page: take the lighter of the two so no box shows
       if (margin !== undefined) { ctx.fillStyle = 'rgb(11,11,12)'; ctx.fillRect(0, 0, w, h); ctx.globalCompositeOperation = 'lighten'; }
       ctx.drawImage(img, x, y, pw, ph);

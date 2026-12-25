@@ -4,7 +4,7 @@ facts:
     about: [mercury]
     source: { label: "NASA, Mercury facts", url: "https://science.nasa.gov/mercury/facts/" }
   - id: mercury-temperature-swing
-    text: "Mercury's ground reaches about 430 °C by day and drops to about -180 °C at night, the widest swing of any planet."
+    text: "Mercury’s ground reaches about 430 °C by day and drops to about -180 °C at night, the widest swing of any planet."
     about: [mercury]
     source: { label: "NASA, Mercury facts", url: "https://science.nasa.gov/mercury/facts/" }
   - id: mercury-ice
@@ -12,7 +12,7 @@ facts:
     about: [mercury]
     source: { label: "NASA, Mercury facts", url: "https://science.nasa.gov/mercury/facts/" }
   - id: mercury-core
-    text: "Mercury is mostly core. Its metal centre fills about 85% of the planet's radius."
+    text: "Mercury is mostly core. Its metal centre fills about 85% of the planet’s radius."
     about: [mercury, three-kinds-of-planet]
     source: { label: "NASA, Mercury facts", url: "https://science.nasa.gov/mercury/facts/" }
   - id: mercury-fastest
@@ -24,7 +24,7 @@ facts:
     about: [venus]
     source: { label: "NASA NSSDC Venus fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html" }
   - id: venus-pressure
-    text: "The air pressure on the surface of Venus is 92 times the Earth's, the same as being about 900 metres down in the sea."
+    text: "The air pressure on the surface of Venus is 92 times the Earth’s, the same as being about 900 metres down in the sea."
     about: [venus]
     source: { label: "NASA NSSDC Venus fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html" }
   - id: venus-day-longer-than-year
@@ -36,7 +36,7 @@ facts:
     about: [venus]
     source: { label: "NASA NSSDC Venus fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html" }
   - id: mars-olympus-mons
-    text: "Olympus Mons on Mars is the largest volcano known on any planet. Its summit is about 21 km above the average level of Mars's surface, nearly two and a half times the height of Everest above the sea."
+    text: "Olympus Mons on Mars is the largest volcano known on any planet. Its summit is about 21 km above the average level of Mars’s surface, nearly two and a half times the height of Everest above the sea."
     about: [mars]
     source: { label: "Plescia 2004, Journal of Geophysical Research 109, E03003 (heights from the laser altimeter on Mars Global Surveyor)", url: "https://doi.org/10.1029/2002JE002031" }
   - id: mars-valles-marineris
@@ -48,12 +48,12 @@ facts:
     about: [mars]
     source: { label: "NASA NSSDC Mars fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html" }
   - id: mars-gravity
-    text: "Gravity on Mars is 3.73 m/s², 38% of the Earth's. Someone who weighs 70 kg on the bathroom scales at home would read 27 kg there."
+    text: "Gravity on Mars is 3.73 m/s², 38% of the Earth’s. Someone who weighs 70 kg on the bathroom scales at home would read 27 kg there."
     about: [mars]
     basis: worked-out
     source: { label: "NASA NSSDC Mars fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html" }
   - id: mars-thin-air
-    text: "The air on Mars is 95% carbon dioxide and its pressure at the ground is less than 1% of the Earth's."
+    text: "The air on Mars is 95% carbon dioxide and its pressure at the ground is less than 1% of the Earth’s."
     about: [mars]
     source: { label: "NASA NSSDC Mars fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html" }
   - id: mars-rust

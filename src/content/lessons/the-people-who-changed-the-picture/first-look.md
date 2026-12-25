@@ -17,7 +17,7 @@ sources:
   - { label: "AIP, Oral history: Vera Rubin, astronomer and dark-matter trailblazer (interview by Alan Lightman, 1989)", url: "https://www.aip.org/history/oral-history-vera-rubin" }
   - { label: "Rubin, Seeing dark matter in the Andromeda galaxy (Physics Today, 2006)", url: "https://physicstoday.aip.org/article/59/12/8/387114" }
   - { label: "Wikimedia Commons, Henrietta Swan Leavitt (about 1898, public domain)", url: "https://commons.wikimedia.org/wiki/File:Henrietta_Swan_Leavitt.jpg" }
-  - { label: "NOIRLab, Vera Rubin measuring spectra, 1974 (CC BY 4.0)", url: "https://noirlab.edu/public/images/VeraRubin-6-enlarged-CC/" }
+  - { label: "NOIRLab, Vera Rubin measuring spectra (CC BY 4.0)", url: "https://noirlab.edu/public/images/VeraRubin-6-enlarged-CC/" }
 questions:
   - kind: recall
     q: "What did Henrietta Leavitt find about the stars in the Small Cloud?"
@@ -71,7 +71,7 @@ For a while the team half joked that it might be a signal from someone else, and
 
 <figure class="photo">
   <img src="/img/learn/vera-rubin-measuring-spectra-1974.jpg" alt="A black and white photograph of a woman in large glasses and a patterned dress, holding a small glass plate beside a heavy metal measuring machine." width="1100" height="848" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> Vera Rubin measuring spectra at the Carnegie Institution in Washington in 1974. Credit: Carnegie Institution for Science, by way of NOIRLab, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> Vera Rubin measuring spectra at the Carnegie Institution in Washington in the early 1970s. Credit: Carnegie Institution for Science, by way of NOIRLab, CC BY 4.0.</figcaption>
 </figure>
 
 Rubin wanted to study astronomy at Princeton, which would not take women on its astronomy course. She studied elsewhere, and in the 1970s, with Kent Ford, she measured how fast stars and gas go round spiral galaxies. The outer parts should have gone round slowly, the way the outer planets go slowly round the Sun. They did not. They went round as fast as the inner parts. Something unseen, with far more mass than all the stars, must be holding them in. That is the best evidence for what is now called dark matter. A great telescope in Chile, the Vera C. Rubin Observatory, is named after her.

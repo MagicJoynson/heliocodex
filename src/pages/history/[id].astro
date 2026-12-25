@@ -7,6 +7,8 @@ import ScaleRail from '../../components/ScaleRail.astro';
 import { HISTORY_SCALE } from '../../data/scale-subjects';
 import { sheet, head } from '../../lib/record';
 import '../../styles/record.css';
+import MomentDrawing from '../../components/MomentDrawing.astro';
+import { DRAWN } from '../../data/evidence';
 import WhereNext from '../../components/WhereNext.astro';
 
 export function getStaticPaths() {
@@ -14,9 +16,10 @@ export function getStaticPaths() {
 }
 const { id } = Astro.params as { id: string };
 const c = EPISODES.find((x) => x.id === id)!;
-const crumbs: [string, string][] = [['History', '/history']];
+const crumbs: [string, string][] = [['How we found out', '/history']];
 const headHtml = head({ crumbs, name: c.name, kind: c.kind, lead: c.lead });
 const lead = c.picture;
+const drawn = lead ? undefined : DRAWN[c.id];
 const desc = c.lead.slice(0, 158);
 // onward: the discovery before this one and the one after, in date order
 const order = [...EPISODES].sort((a, b) => a.year - b.year), at = order.findIndex((x) => x.id === c.id);
@@ -40,6 +43,7 @@ const next = ([[order[at - 1], 'Before this'], [order[at + 1], 'After this']] as
         </p>
       </div>
     </section>
+    {drawn && <figure class={`h-drawn is-${drawn.shape}`}><MomentDrawing id={c.id} /><figcaption set:html={drawn.caption} /></figure>}
     {c.chapters.map((ch, i) => (
       <Fragment>
         <section class="row">
@@ -60,6 +64,9 @@ const next = ([[order[at - 1], 'Before this'], [order[at + 1], 'After this']] as
 </Reading>
 
 <style is:global>
+  .h-drawn { margin: clamp(2rem, 4vw, 4rem) 0; } .h-drawn svg { display: block; width: 100%; height: auto; } .h-drawn.is-graph svg { max-width: 46rem; }
+  .h-drawn figcaption { margin-top: 1rem; max-width: 42rem; }
+  @media (min-width: 1000px) { .h-drawn.is-graph { display: grid; grid-template-columns: minmax(0, 46rem) minmax(16rem, 1fr); gap: clamp(2rem, 4vw, 5rem); align-items: end; } }
   .rec-sheet dd b { white-space: normal; overflow-wrap: anywhere; }
   .rec-go a { display: inline-flex; align-items: center; min-height: 44px; padding-bottom: 0; }
 </style>

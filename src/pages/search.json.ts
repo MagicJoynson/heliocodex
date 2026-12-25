@@ -50,6 +50,10 @@ export const GET: APIRoute = async () => {
   const TOLD: Record<string, string> = { 'Neil Armstrong': 'the-first-journeys', 'Yuri Gagarin': 'the-first-journeys', Ptolemy: 'from-a-still-earth-to-a-moving-one', Eratosthenes: 'from-a-still-earth-to-a-moving-one', Hipparchus: 'finding-the-size-of-everything', Aristotle: 'phases-and-eclipses', binoculars: 'looking-up-for-yourself' };
   const coverOf = (id: string) => [...Object.entries(COVERS), ...Object.entries(TOLD)].filter(([, l]) => l === id).map(([m]) => m).join(' ') || undefined;
   for (const l of lessonList) out.push([l.data.title, 'Lesson', `/learn/${l.id}`, coverOf(l.id), `${l.data.asks.join('|')}||${[l.data.summary, ...facts.filter((f) => f.about.includes(l.id)).map((f) => f.text)].join(' ')}`]);
+  // A small fact that no lesson holds is found by its own words, shows its whole first sentence, and opens at its place on the facts page.
+  const lessonIds = new Set(lessonList.map((l) => l.id));
+  const opening = (t: string) => t.match(/^.*?[^.\s]{2}[.?!](?=\s+[A-Z‘“]|$)/)?.[0].replace(/\.$/, '') ?? t;
+  for (const f of facts) if (!f.about.some((id) => lessonIds.has(id))) out.push([opening(f.text), 'Fact', `/learn/facts#${f.id}`, undefined, `||${f.text}`]);
   // Words people use for what a page holds, where the page's own name does not say it.
   const PAGE_ALSO: Record<string, string> = { '/sky/events': 'eclipse eclipses opposition greatest elongation close pairing conjunction', '/sky/week': 'meteor showers Perseids Geminids Quadrantids Leonids', '/discovery': 'people missions astronomers' };
   for (const s of sections) out.push([s.label, 'Page', s.href, PAGE_ALSO[s.href]]);

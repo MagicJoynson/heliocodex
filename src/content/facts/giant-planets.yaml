@@ -9,28 +9,28 @@ facts:
     basis: worked-out
     source: { label: "NASA NSSDC planetary fact sheets", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" }
   - id: jupiter-red-spot
-    text: "Jupiter's Great Red Spot is a storm wider than the Earth that has been watched for well over a century."
+    text: "Jupiter’s Great Red Spot is a storm wider than the Earth that has been watched for well over a century."
     about: [jupiter]
     source: { label: "NASA, Jupiter facts", url: "https://science.nasa.gov/jupiter/jupiter-facts/" }
   - id: jupiter-magnetosphere
-    text: "Jupiter's magnetic field traps a bubble so large that its tail stretches past the orbit of Saturn."
+    text: "Jupiter’s magnetic field traps a bubble so large that its tail stretches past the orbit of Saturn."
     about: [jupiter]
     source: { label: "NASA, Jupiter facts", url: "https://science.nasa.gov/jupiter/jupiter-facts/" }
   - id: jupiter-sun-balance-point
-    text: "Jupiter is heavy enough that it and the Sun circle a point just outside the Sun's surface. Seen from another star, the Sun would appear to wobble once every 11.9 years."
+    text: "Jupiter is heavy enough that it and the Sun circle a point just outside the Sun’s surface. Seen from another star, the Sun would appear to wobble once every 11.9 years."
     about: [jupiter, sun, what-an-orbit-is]
     basis: worked-out
     source: { label: "NASA NSSDC Jupiter fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html" }
   - id: saturn-floats
-    text: "Saturn's average density is 687 kg per cubic metre, less than water. It is the only planet that light."
+    text: "Saturn’s average density is 687 kg per cubic metre, less than water. It is the only planet that light."
     about: [saturn, three-kinds-of-planet]
     source: { label: "NASA NSSDC Saturn fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html" }
   - id: saturn-thin-rings
-    text: "Saturn's main rings are about 270,000 km across but mostly only about 10 metres thick. A sheet of paper with the same proportions would be nearly 3 km wide."
+    text: "Saturn’s main rings are about 270,000 km across but mostly only about 10 metres thick. A sheet of paper with the same proportions would be nearly 3 km wide."
     about: [saturn]
     source: { label: "NASA, Saturn facts", url: "https://science.nasa.gov/saturn/facts/" }
   - id: saturn-hexagon
-    text: "A six-sided jet stream about 30,000 km across circles Saturn's north pole. It was first seen by Voyager in the early 1980s and was still there when Cassini left in 2017."
+    text: "A six-sided jet stream about 30,000 km across circles Saturn’s north pole. It was first seen by Voyager in the early 1980s and was still there when Cassini left in 2017."
     about: [saturn]
     source: { label: "NASA, Saturn facts", url: "https://science.nasa.gov/saturn/facts/" }
   - id: saturn-squashed
@@ -38,11 +38,11 @@ facts:
     about: [saturn]
     source: { label: "NASA NSSDC Saturn fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html" }
   - id: saturn-most-moons
-    text: "Saturn has 293 known moons in NASA's list, more than all the other planets combined."
+    text: "Saturn has 293 known moons in NASA’s list, more than all the other planets combined."
     about: [saturn]
     source: { label: "NASA/JPL, planetary satellites (list read November 2026)", url: "https://ssd.jpl.nasa.gov/sats/" }
   - id: all-giants-have-rings
-    text: "All four giant planets have rings. Saturn's are the only ones bright enough to see in a small telescope."
+    text: "All four giant planets have rings. Saturn’s are the only ones bright enough to see in a small telescope."
     about: [jupiter, saturn, uranus, neptune]
     source: { label: "NASA, Saturn facts", url: "https://science.nasa.gov/saturn/facts/" }
   - id: uranus-on-its-side

@@ -19,7 +19,7 @@ facts:
     about: [sun]
     source: { label: "NASA NSSDC Sun fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
   - id: sun-core-temperature
-    text: "The centre of the Sun is at about 15.7 million K. Nobody has measured it directly: it comes from models that are checked against the Sun's vibrations and the neutrinos it gives off."
+    text: "The centre of the Sun is at about 15.7 million K. Nobody has measured it directly: it comes from models that are checked against the Sun’s vibrations and the neutrinos it gives off."
     about: [sun, what-the-sun-is]
     basis: theory
     source: { label: "NASA NSSDC Sun fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
@@ -33,11 +33,11 @@ facts:
     about: [sun]
     source: { label: "NASA, Sun facts", url: "https://science.nasa.gov/sun/facts/" }
   - id: sun-gravity
-    text: "Gravity at the Sun's visible surface is 274 m/s², 28 times what you feel on Earth."
+    text: "Gravity at the Sun’s visible surface is 274 m/s², 28 times what you feel on Earth."
     about: [sun]
     source: { label: "NASA NSSDC Sun fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
   - id: sun-corona-heat
-    text: "The Sun's outer atmosphere, the corona, reaches about 2 million °C, hundreds of times hotter than the surface underneath. Why is still not fully explained."
+    text: "The Sun’s outer atmosphere, the corona, reaches about 2 million °C, hundreds of times hotter than the surface underneath. Why is still not fully explained."
     about: [sun]
     source: { label: "NASA, Sun facts", url: "https://science.nasa.gov/sun/facts/" }
   - id: sun-galactic-year

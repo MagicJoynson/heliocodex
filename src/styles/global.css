@@ -161,7 +161,7 @@ a[data-outline]::after { content: ''; display: inline-block; width: 6px; height:
 
 
 /* A jump bar: links to the parts of a long page. It stays under the header; on a phone it is one row you swipe along, each link a 44 px target. */
-.jump-bar { position: sticky; top: var(--header-h); z-index: 4; display: flex; gap: .2rem 1.4rem; overflow-x: auto; scrollbar-width: none; margin: 0 0 1.4rem; background: rgba(11,11,12,.94); border-block: 1px solid var(--rule, rgba(236,231,220,.14)); }
+.jump-bar { position: sticky; top: var(--header-h); z-index: 4; display: flex; gap: .2rem 1.4rem; overflow-x: auto; scrollbar-width: none; margin: 0 0 1.4rem; background: #0b0b0c; border-block: 1px solid var(--rule, rgba(236,231,220,.14)); }
 .jump-bar a { flex: none; display: flex; align-items: center; min-height: 44px; font: 400 var(--fs-cap)/1.2 var(--r-serif, var(--serif)); text-decoration: none; color: var(--ink-soft); white-space: nowrap; }
 .jump-bar a:hover, .jump-bar a:focus-visible { color: var(--accent); }
 

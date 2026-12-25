@@ -1,40 +1,97 @@
 ---
-import Onward from '../../components/Onward.astro';// The spacecraft that explored the Solar System, one page each, newest launch last. Every page is written from the
-// operator's own pages.
+// What each great telescope saw: one picture from each, in order of how much sky it takes in, each picture larger on
+// the page than the one before. The small Moon beside the first three has the picture's true size marked on it.
+import Onward from '../../components/Onward.astro';
 import Reading from '../../layouts/Reading.astro';
 import OpenPhoto from '../../components/OpenPhoto.astro';
 import { SECTION_PHOTOS } from '../../data/open-photos';
-import '../../styles/craft-list.css';
 import { SCOPES } from '../../data/telescopes';
-const list = [...SCOPES].sort((a, b) => a.launched.localeCompare(b.launched));
-const when = (iso: string) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+import { LOOKS, MOON } from '../../data/telescope-looks';
+const when = (iso: string) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const looks = LOOKS.map((l) => ({ ...l, scope: SCOPES.find((s) => s.id === l.id)! }));
 ---
-<Reading title="Telescopes" path="/telescopes" description="The great telescopes: Hubble, Webb, Chandra, Gaia and the Vera C. Rubin Observatory. What each sees, what it found and where it is now.">
-  <OpenPhoto id="vlt-lasers" photo={SECTION_PHOTOS['vlt-lasers']} name="The telescopes that went to look" kind="The Very Large Telescope at work" kindHref="/learn/telescopes">
-    <p>Most of what we know about the Universe beyond the Solar System came through a few great telescopes. Here are some: what each sees, what it found, and where it is now.</p>
+<Reading title="Telescopes" path="/telescopes" description="What the great telescopes saw: one picture each from Webb, Hubble, Chandra, the Vera C. Rubin Observatory and Gaia, from a speck of sky to the whole of it.">
+  <OpenPhoto id="vlt-lasers" photo={SECTION_PHOTOS['vlt-lasers']} name="What the telescopes see" kind="The Very Large Telescope at work" kindHref="/learn/telescopes">
+    <p>Each telescope sees a different sky. Here is one picture from each of five, starting with a patch you could hide behind a grain of sand at arm’s length, and ending with the whole sky.</p>
   </OpenPhoto>
-  <section class="row craft-row">
-    <div class="hang"><h2>In order of first light</h2></div>
-    <div class="prose">
-      <ol class="craft-list">
-        {list.map((c) => (
-          <li>
-            <div>
-            <h3><a href={`/telescopes/${c.id}`}>{c.name}</a></h3>
-            <p class="cl-meta">{c.began ?? 'Launched'} {when(c.launched)} · {c.to} · {c.status === 'active' ? `last reported ${c.asOf}` : `ended ${c.asOf}`}</p>
-            <p>{c.lead}</p>
-            </div>
-            {c.picture && (
-              <figure>
-                <img src={c.picture.src} alt={c.picture.alt} width={c.picture.width} height={c.picture.height} loading="lazy" decoding="async" />
-                <figcaption set:html={c.picture.caption} />
-              </figure>
+  <ol class="looks">
+    {looks.map((l, i) => (
+      <li class={`look look-${i + 1}`}>
+        <figure>
+          <div class="lk-pic">
+            <picture>
+              <source media="(max-width: 760px)" srcset={l.small} />
+              <img src={l.src} alt={l.alt} width={l.width} height={l.height} loading="lazy" decoding="async" />
+            </picture>
+            {l.id === 'vera-rubin-observatory' && (
+              <span class="lk-moon-on" aria-hidden="true" style={`width:${(MOON / l.sky![0] * 100).toFixed(2)}%`}><img src="/img/telescopes/moon-to-scale.webp" alt="" width="300" height="300" loading="lazy" /><i>The Moon</i></span>
             )}
-          </li>
-        ))}
-      </ol>
-      <p class="cl-note">For the spacecraft that visited other worlds, see <a href="/spacecraft">Spacecraft</a>; for how telescopes work, the lesson on <a href="/learn/telescopes-in-space">telescopes in space</a>; and for the dates and sizes, <a href="/discovery">Discovery</a>.</p>
-    </div>
-  </section>
-  <Onward links={[['Spacecraft', '/spacecraft', 'The missions that went to the worlds themselves'], ['History of astronomy', '/history', 'How the telescope changed what we knew'], ['Looking up for yourself', '/learn/looking-up-for-yourself', 'You need no telescope to begin']]} />
+          </div>
+          <figcaption set:html={l.caption} />
+        </figure>
+        <div class="lk-say">
+          <h2><a href={`/telescopes/${l.id}`}>{l.scope.name.replace(' Space Telescope', '').replace(' X-ray Observatory', '').replace(' Observatory', '')}</a></h2>
+          <p class="lk-light">{l.light}</p>
+          <p><strong>{l.head}.</strong> {l.say}</p>
+          <div class:list={['lk-size', { plain: i > 2 }]}>
+            {i < 3 && (
+              <svg viewBox="0 0 100 100" aria-hidden="true">
+                <image href="/img/telescopes/moon-to-scale.webp" width="100" height="100" />
+                <rect x={50 - l.sky![0] / MOON * 50} y={50 - l.sky![1] / MOON * 50} width={l.sky![0] / MOON * 100} height={l.sky![1] / MOON * 100} />
+              </svg>
+            )}
+            <p><b>This much sky</b>{l.size}</p>
+          </div>
+          <p class="lk-when">{l.scope.began ?? 'Launched'} {when(l.scope.launched)}. {l.scope.status === 'active' ? `Still at work, last checked ${l.scope.asOf}.` : `Switched off ${l.scope.asOf}.`}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <p class="lk-note">For the spacecraft that visited other worlds, see <a href="/spacecraft">Spacecraft</a>; for how telescopes work, the lesson on <a href="/learn/telescopes-in-space">telescopes in space</a>.</p>
+  <Onward links={[['Spacecraft', '/spacecraft', 'The missions that went to the worlds themselves'], ['How we found out', '/history', 'How the telescope changed what we knew'], ['Looking up for yourself', '/learn/looking-up-for-yourself', 'You need no telescope to begin']]} />
 </Reading>
+<style is:global>
+  .reading .looks, .reading .looks > .look { max-width: none; }
+  .looks { list-style: none; margin: clamp(2.5rem, 5vw, 5rem) 0 0; padding: 0; display: grid; gap: clamp(5rem, 9vw, 10rem); }
+  .looks > .look { margin: 0; padding: 0; display: grid; gap: 1.3rem; }
+  .looks > .look::before { content: none; }
+  .look figure { margin: 0; }
+  .lk-pic { position: relative; }
+  .lk-pic picture > img { display: block; width: 100%; height: auto; }
+  .look figcaption { margin-top: .8rem; max-width: 38rem; font: 300 1rem/1.5 var(--r-serif); color: var(--ink-faint); }
+  .look h2 { margin: 0; padding: 0; font-size: clamp(1.9rem, 1.4rem + 1.5vw, 3rem); line-height: 1.12; }
+  .look h2::after, .look h2::before { content: none; }
+  .look h2 a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: .16em; text-decoration-color: rgba(233,196,138,.55); }
+  .look p { max-width: 34rem; margin: .7rem 0 0; }
+  .look .lk-light { color: var(--accent-soft, #e9c48a); margin-top: .45rem; font-size: 1.0625rem; }
+  .lk-size { display: flex; align-items: center; gap: 1.2rem; margin-top: 1.3rem; }
+  .lk-size svg { flex: none; width: 7.5rem; height: 7.5rem; }
+  .lk-size image { opacity: .72; }
+  .lk-size rect { fill: rgba(255,179,71,.3); stroke: #ffc46e; stroke-width: 1.6; }
+  .lk-size p { margin: 0; max-width: 15rem; } .lk-size.plain p { max-width: 34rem; }
+  .lk-size b { display: block; font-weight: 500; color: var(--ink); }
+  .look .lk-when { color: var(--ink-faint); font-size: 1.0625rem; margin-top: 1.1rem; }
+  .lk-moon-on { position: absolute; right: 3%; bottom: 7%; } .lk-moon-on img { display: block; width: 100%; height: auto; }
+  .lk-moon-on i { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); padding-top: .3rem; font: 500 1.0625rem/1.2 var(--r-serif); color: #fff; white-space: nowrap; text-shadow: 0 0 5px #000, 0 0 5px #000, 0 0 9px #000; }
+  .lk-note { margin-top: clamp(3rem, 6vw, 5rem); max-width: 40rem; color: var(--ink-soft); }
+  .look-4 .lk-pic, .look-5 .lk-pic { margin-inline: calc(50% - 50vw); }
+  .look-5 .lk-pic { background: #0c0f0e; }
+  @media (max-width: 999px) {
+    .look figure { display: contents; } .lk-say { display: contents; }
+    .look h2 { order: 1; } .look .lk-light { order: 2; margin-top: -1rem; } .lk-pic { order: 3; } .look figcaption { order: 4; margin-top: -.5rem; } .look .lk-say > * { order: 5; } .look .lk-say > h2 { order: 1; } .look .lk-say > .lk-light { order: 2; }
+    .look p { margin-top: 0; } .look .lk-size { margin: 0; } .look .lk-when { margin-top: -.3rem; }
+  }
+  @media print { .lk-pic { width: fit-content; margin-inline: 0; } }
+  @media (max-width: 760px) { .lk-pic { margin-inline: calc(50% - 50vw); } .lk-moon-on { bottom: 14%; right: 6%; } }
+  @media (max-width: 350px) { .lk-moon-on { right: 9%; } }
+  @media (min-width: 1000px) {
+    .looks > .look { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 clamp(1.5rem, 2.6vw, 3.5rem); align-items: end; }
+    .look-1 figure { grid-column: 1 / span 5; } .look-1 .lk-say { grid-column: 6 / span 5; }
+    .look-2 .lk-say { grid-column: 1 / span 5; grid-row: 1; } .look-2 figure { grid-column: 6 / span 7; }
+    .look-3 figure { grid-column: 1 / span 8; } .look-3 .lk-say { grid-column: 9 / span 4; }
+    .look figcaption { min-height: 4.5rem; } .lk-say { padding-bottom: 5.3rem; }
+    .look-4, .look-5 { align-items: start; row-gap: 1.8rem !important; }
+    :is(.look-4, .look-5) figure { display: contents; } :is(.look-4, .look-5) .lk-pic { grid-column: 1 / -1; }
+    :is(.look-4, .look-5) .lk-say { grid-column: 1 / span 6; grid-row: 2; padding: 0; } :is(.look-4, .look-5) figcaption { grid-column: 8 / span 5; grid-row: 2; align-self: start; margin-top: .7rem; }
+  }
+</style>

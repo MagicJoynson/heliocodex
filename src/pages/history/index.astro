@@ -1,39 +1,90 @@
 ---
-import Onward from '../../components/Onward.astro';// Moments when astronomers found something out, one page each, in date order. Each is written only from sources we
+import Onward from '../../components/Onward.astro';
+// Moments when astronomers found something out, one page each, in date order. Each is written only from sources we
 // read, and points to further reading.
 import Reading from '../../layouts/Reading.astro';
 import OpenPhoto from '../../components/OpenPhoto.astro';
 import { SECTION_PHOTOS } from '../../data/open-photos';
-import '../../styles/craft-list.css';
 import { EPISODES } from '../../data/history';
+import { DRAWN, EVIDENCE } from '../../data/evidence';
+import MomentDrawing from '../../components/MomentDrawing.astro';
 const list = [...EPISODES].sort((a, b) => a.year - b.year);
 ---
-<Reading title="History of astronomy" path="/history" description="Moments when astronomers found something out: Galileo’s moons of Jupiter, the transits of Venus, Uranus, Neptune and the expanding Universe, each from its sources.">
-  <OpenPhoto id="venus-transit" photo={SECTION_PHOTOS['venus-transit']} name="Discoveries in astronomy" kind="Venus about to cross the Sun" kindHref="/history/transits-of-venus-1761-1769">
+<Reading title="How we found out" path="/history" description="Discoveries in astronomy, each with its evidence: Galileo’s moons of Jupiter, the transits of Venus, Uranus, Neptune, the eclipse of 1919, the expanding Universe and the first gravitational wave, each from its sources.">
+  <OpenPhoto id="venus-transit" photo={SECTION_PHOTOS['venus-transit']} name="How we found out" kind="Venus about to cross the Sun" kindHref="/history/transits-of-venus-1761-1769">
     <p>Some of what we know was found out on one night, or by one expedition, or by one paper. Here are some of those moments, each told only as far as its sources go.</p>
   </OpenPhoto>
-  <section class="row craft-row">
-    <div class="hang"><h2>In date order</h2></div>
-    <div class="prose">
-      <ol class="craft-list">
-        {list.map((c) => (
-          <li>
-            <div>
-            <h3><a href={`/history/${c.id}`}>{c.name}</a></h3>
-            <p class="cl-meta">{c.when} · {c.kind.split(',')[0]}</p>
-            <p>{c.lead}</p>
-            </div>
-            {c.picture && (
-              <figure>
-                <img src={c.picture.src} alt={c.picture.alt} width={c.picture.width} height={c.picture.height} loading="lazy" decoding="async" />
-                <figcaption set:html={c.picture.caption} />
-              </figure>
+  <ol class="moments">
+    {list.map((c) => {
+      const e = EVIDENCE[c.id];
+      return (
+        <li class:list={['moment', `is-${e?.shape ?? DRAWN[c.id].shape}`]}>
+          <div class="m-head">
+            <p class="m-when">{c.when}</p>
+            <h2><a href={`/history/${c.id}`}>{c.name.replace(/, (1|2)[\d and]+$/, '')}</a></h2>
+          </div>
+          <figure>
+            {e ? (
+              <div class="m-pic">
+                <picture>
+                  {e.tall && <source media="(max-width: 760px)" srcset={e.tall} width={e.tallSize![0]} height={e.tallSize![1]} />}
+                  <img src={e.src} alt={e.alt} width={e.width} height={e.height} loading="lazy" decoding="async" />
+                </picture>
+                {e.marks?.map((m) => <span class={`m-mark ${m.side}`} style={`--x:${m.wide[0]}%;--y:${m.wide[1]}%;--tx:${m.tall[0]}%;--ty:${m.tall[1]}%`}>{m.says}</span>)}
+              </div>
+            ) : (
+              <MomentDrawing id={c.id} />
             )}
-          </li>
-        ))}
-      </ol>
-      <p class="cl-note">For the machines we built to look, see <a href="/telescopes">Telescopes</a> and <a href="/spacecraft">Spacecraft</a>; for the dates and sizes, <a href="/discovery">Discovery</a>.</p>
-    </div>
-  </section>
+            <figcaption set:html={(e ?? DRAWN[c.id]).caption} />
+          </figure>
+          <p class="m-lead">{c.lead}</p>
+        </li>
+      );
+    })}
+  </ol>
+  <p class="m-note">For the machines we built to look, see <a href="/telescopes">Telescopes</a> and <a href="/spacecraft">Spacecraft</a>; for the people, <a href="/discovery">Who found it out</a>.</p>
   <Onward links={[['Spacecraft', '/spacecraft', 'The missions that went to see for themselves'], ['Telescopes', '/telescopes', 'The instruments that did the looking'], ['From a still Earth to a moving one', '/learn/from-a-still-earth-to-a-moving-one', 'How five people and a telescope moved the Earth']]} />
 </Reading>
+
+<style is:global>
+  .reading .moments, .reading .moments > .moment { max-width: none; }
+  .moments { list-style: none; margin: clamp(1.5rem, 4vw, 4rem) 0 0; padding: 0; max-width: none; }
+  .moment { max-width: none; margin: 0 0 clamp(4rem, 8vw, 8rem); padding: 0; display: grid; gap: 1.6rem; }
+  .moment::before { content: none !important; }
+  .moment figure { margin: 0; }
+  .moment img, .moment svg { display: block; width: 100%; height: auto; }
+  .moment figcaption { margin-top: .9rem; max-width: 42rem; font: 400 1.0625rem/1.5 var(--r-serif); color: var(--ink-soft); }
+  .moment figcaption b { font-weight: 400; color: var(--accent); margin-right: .3em; }
+  .m-when { margin: 0 0 .5rem; font: 400 1.0625rem/1.4 var(--r-serif); color: var(--accent); }
+  .moment h2 { margin: 0 0 .9rem; padding: 0; font: 300 clamp(1.8rem, 2.6vw, 2.5rem)/1.12 'Fraunces Variable', 'Fraunces Fallback', Georgia, serif; text-wrap: balance; }
+  .moment h2::after { content: none; }
+  .moment h2 a { color: var(--ink); text-decoration-thickness: 1px; text-decoration-color: rgba(233,196,138,.5); text-underline-offset: .16em; }
+  .moment .m-lead { margin: 0; font: 400 1.1875rem/1.55 var(--r-serif); color: var(--ink); max-width: 30rem; }
+  .m-note { max-width: 42rem; color: var(--ink-soft); }
+  .m-pic { position: relative; }
+  .m-mark { position: absolute; left: var(--x); top: var(--y); font: 500 1.0625rem/1 var(--r-serif); color: #6b2408; white-space: nowrap; text-shadow: 0 0 3px #d8cfae, 0 0 3px #d8cfae, 0 0 5px #d8cfae; }
+  .m-mark.right { transform: translate(1.7rem, -2.6rem); } .m-mark.left { transform: translate(calc(-100% - 1.4rem), -2.6rem); }
+  .m-mark::after { content: ''; position: absolute; top: 1.15rem; width: 1.9rem; height: 1px; background: #6b2408; }
+  .m-mark.right::after { left: -.1rem; transform-origin: 0 0; transform: rotate(142deg); } .m-mark.left::after { right: -.1rem; transform-origin: 100% 0; transform: rotate(38deg); right: -1.6rem; }
+  .is-page .m-pic, .is-page figcaption { max-width: 52rem; }
+  @media (max-width: 760px) {
+    .m-mark { left: var(--tx); top: var(--ty); }
+    .is-page .m-pic, .is-chart .m-pic { margin: 0 calc(-1 * var(--pad, 1rem)); }
+    .is-object .m-pic { max-width: 17rem; margin: 0 auto; }
+    .moment { gap: 1.1rem; }
+  }
+  @media (max-width: 350px) { .m-mark { font-size: .9375rem; } .m-mark.right { transform: translate(.7rem, -2.6rem); } }
+  @media (min-width: 1000px) {
+    .moment { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: 1fr auto; gap: 0 clamp(1.5rem, 2.4vw, 3rem); }
+    .moment figure { grid-area: 1 / 1 / span 2 / span 8; }
+    .m-head { grid-area: 1 / 9 / span 1 / span 4; padding-top: clamp(2rem, 6vw, 8rem); }
+    .m-lead { margin-top: 1rem !important; grid-area: 2 / 9 / span 1 / span 4; }
+    .moment:nth-child(2) figure { grid-column: 5 / span 8; justify-self: end; width: 100%; max-width: 52rem; } .moment:nth-child(2) :is(.m-head, .m-lead) { grid-column: 1 / span 4; }
+    .moment { grid-template-rows: auto 1fr; }
+    .is-object figure { display: grid; grid-template-columns: minmax(0, 1fr) minmax(12rem, 16rem); gap: 2rem; align-items: end; }
+    .moment.is-chart { grid-template-rows: auto auto auto; row-gap: 1.8rem; }
+    .moment.is-chart figure { display: contents; } .is-chart :is(.m-pic, .m-wave) { grid-area: 1 / 1 / span 1 / span 12; }
+    .moment.is-chart .m-head { grid-area: 2 / 1 / span 1 / span 5; padding: 0; } .moment.is-chart .m-lead { grid-area: 3 / 1 / span 1 / span 5; margin-top: -1rem !important; }
+    .moment.is-chart figcaption { grid-area: 2 / 7 / span 2 / span 6; margin: 0; }
+  }
+</style>

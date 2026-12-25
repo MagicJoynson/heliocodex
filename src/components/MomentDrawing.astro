@@ -1,0 +1,68 @@
+---
+// The moments on /history that we draw from the published figures: the eclipse of 1919, Hubble's galaxies of 1929 and the
+// first gravitational wave of 2015. Every point comes from the paper or data file named in its caption.
+import { HUBBLE_1929 } from '../data/evidence';
+import { STARS_1919, SUN_1919, SUN_AT_1919, UNIT_1919 } from '../data/eclipse-1919';
+import wave from '../data/gw150914.json';
+const { id } = Astro.props as { id: string };
+const gx = (r: number) => 70 + r * 335, gy = (v: number) => 400 - v * .32;
+// 1919: north up and east on the left, as it is in the sky. A shift of one second of arc is drawn 600 times too long.
+const S = 296, LONGER = 600, sx = (x: number) => 392 - x * S, sy = (y: number) => 442 - y * S;
+const shift = LONGER / 60 / UNIT_1919;
+const stars = STARS_1919.map((s) => ({ ...s, x: sx(s.at[0]), y: sy(s.at[1]), x2: sx(s.at[0] + s.seen[0] * shift), y2: sy(s.at[1] + s.seen[1] * shift) }));
+// 2015: one view for a wide screen, and one of the last sixth of a second, taller, for a phone
+const views = [{ cls: 'wide', w: 1600, h: 560, from: .26, tall: 205 }, { cls: 'tall', w: 800, h: 640, from: .335, tall: 225 }].map((v) => {
+  const end = wave.from + wave.step * (wave.livingston.length - 1), X = (t: number) => (t - v.from) / (end - v.from) * v.w;
+  const line = (a: number[]) => a.map((y, i) => [X(wave.from + i * wave.step), v.h * .47 - y * v.tall]).filter(([x]) => x >= -5).map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join('');
+  return { ...v, tenth: X(v.from + .05), met: X(.415), l: line(wave.livingston), h1: line(wave.hanford) };
+});
+---
+{id === 'hubble-1929' && (
+  <svg class="m-graph" viewBox="0 0 800 562" role="img" aria-label="Hubble’s 24 galaxies set out by distance and speed. The farther ones are mostly moving away faster, along a sloping line.">
+    {[0, 500, 1000].map((v) => <Fragment><line x1="70" x2="780" y1={gy(v)} y2={gy(v)} class:list={['g-rule', { zero: v === 0 }]} /><text x="60" y={gy(v) + 6} text-anchor="end">{v.toLocaleString('en-GB')}</text></Fragment>)}
+    {[0, 1, 2].map((r) => <text x={gx(r)} y="514" text-anchor="middle">{r}</text>)}
+    <text x="780" y="551" text-anchor="end" class="g-ax">Distance, in millions of parsecs</text>
+    <text x="70" y="24" class="g-ax">Speed away from us, in km a second</text>
+    <line x1={gx(0)} y1={gy(0)} x2={gx(2.1)} y2={gy(1050)} class="g-fit" />
+    {HUBBLE_1929.map(([n, r, v]) => <circle cx={gx(r)} cy={gy(v)} r="6.5" class="g-dot"><title>{n}</title></circle>)}
+    <text x={gx(.275) + 14} y={gy(-220) + 2} class="g-name">Andromeda, coming towards us</text>
+    <text x={gx(2) - 14} y={gy(1090) + 2} text-anchor="end" class="g-name">Messier 60</text>
+  </svg>
+)}
+{id === 'eclipse-1919' && (
+  <svg class="m-graph m-eclipse" viewBox="0 0 800 826" role="img" aria-label="Seven stars round the eclipsed Sun. Each one is seen a little farther out from the Sun than its usual place, and the stars nearest the Sun have moved most.">
+    <defs><radialGradient id="corona"><stop offset=".48" stop-color="#ece7dc" stop-opacity=".55" /><stop offset=".62" stop-color="#ece7dc" stop-opacity=".16" /><stop offset="1" stop-color="#ece7dc" stop-opacity="0" /></radialGradient></defs>
+    <circle cx={sx(SUN_AT_1919[0])} cy={sy(SUN_AT_1919[1])} r={SUN_1919 / UNIT_1919 * S * 2} fill="url(#corona)" />
+    <circle cx={sx(SUN_AT_1919[0])} cy={sy(SUN_AT_1919[1])} r={SUN_1919 / UNIT_1919 * S} class="e-sun" />
+    <text x={sx(SUN_AT_1919[0])} y={sy(SUN_AT_1919[1]) + 7} text-anchor="middle">The Sun</text>
+    {stars.map((s) => <line x1={s.x} y1={s.y} x2={s.x2} y2={s.y2} class="e-shift" />)}
+    {stars.map((s) => <circle cx={s.x} cy={s.y} r="6" class="e-home" />)}
+    {stars.map((s) => <circle cx={s.x2} cy={s.y2} r="6.5" class="e-seen" />)}
+    <text x={sx(.334) + 34} y={sy(.52) + 6}>Two stars, close together</text>
+    <g transform="translate(500 40)"><circle r="6" class="e-home" /><text x="20" y="8">Usual place</text><circle cy="44" r="6.5" class="e-seen" /><text x="20" y="52">Seen that day</text></g>
+  </svg>
+)}
+{id === 'waves-2015' && views.map((v) => (
+  <svg class={`m-graph m-wave ${v.cls}`} viewBox={`0 0 ${v.w} ${v.h}`} role="img" aria-label="Two wavy lines, one from each detector, lying almost on top of each other. The waves grow taller and closer together, then die away.">
+    <path d={v.l} class="w-l" /><path d={v.h1} class="w-h" />
+    <text x={v.met} y={v.h - 34} text-anchor="middle">They meet</text>
+    <g transform={`translate(0 ${v.h - 20})`}><line x1="2" x2={v.tenth} y1="0" y2="0" class="g-rule zero" /><text x="2" y="-14">A twentieth of a second</text></g>
+    <g transform="translate(0 26)"><line x1="2" x2="34" y1="0" y2="0" class="w-l" /><text x="46" y="7">Livingston, Louisiana</text><line x1="2" x2="34" y1="38" y2="38" class="w-h" /><text x="46" y="45">Hanford, Washington</text></g>
+  </svg>
+))}
+
+<style is:global>
+  .m-graph { overflow: visible; }
+  .m-graph text { font: 400 19px var(--r-serif); fill: var(--ink-soft); }
+  .m-graph .g-ax { fill: var(--ink-faint); }
+  .g-rule { stroke: rgba(236,231,220,.12); } .g-rule.zero { stroke: rgba(236,231,220,.4); }
+  .g-fit { stroke: var(--accent); stroke-width: 1.5; }
+  .g-dot { fill: var(--ink); }
+  .e-sun { fill: #08080a; } .e-shift { stroke: var(--accent); stroke-width: 2; } .e-home { fill: #0b0b0c; stroke: var(--ink); stroke-width: 1.8; } .e-seen { fill: var(--accent); }
+  .w-l, .w-h { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; } .w-l { stroke: rgb(142 174 255); } .w-h { stroke: var(--accent); }
+  .m-wave text { font-size: 25px; }
+  .m-wave.tall { display: none !important; }
+  .is-graph .m-eclipse { max-width: 46rem; }
+  @media (max-width: 760px) { .m-graph text, .m-wave text { font-size: 32px; } .m-wave.wide { display: none !important; } .m-wave.tall { display: block !important; } .e-home, .e-seen { r: 9px; } }
+  @media (max-width: 359px) { .m-graph text, .m-wave text { font-size: 37px; } }
+</style>

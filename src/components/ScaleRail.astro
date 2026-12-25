@@ -94,6 +94,8 @@ const vars = (p: { row: number }, q?: { row: number }) => `--r:${p.row};--pr:${(
     .scale ol li.pflip { transform: translateX(calc(-100% + 1px)); border-left: 0; border-right: 1px solid rgba(236,231,220,.55); text-align: right; align-items: flex-end; }
     .scale-all { display: block; font: 400 .9375rem/1.4 'Spectral', 'Spectral Fallback', serif; }
     .scale-all summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--accent, #ffb347); }
+    .scale-all summary::after { content: '+'; margin-left: .5rem; }
+    .scale-all[open] summary::after { content: '−'; }
     .scale-all ul { list-style: none; margin: 0; padding: 0; }
     .scale-all li { margin: 0; border-top: 1px solid rgba(236,231,220,.14); }
     .scale-all li::before { content: none; }
