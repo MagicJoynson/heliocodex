@@ -136,6 +136,12 @@ export function createFlight(canvas: HTMLElement) {
   let pushPeak = 0; // the fastest you went while pushing, so coasting is judged against it
   let coasting = false; // in a warp gear, letting go: still gliding
 
+  // ---- left alone, the view turns gently round what it is looking at. It holds nothing over from frame to frame but the
+  // time since you last did anything, so there is no speed to get stuck: any touch puts that back to nought and it stops
+  const DRIFT_AFTER = 10, DRIFT_EASE = 4, DRIFT_RATE = 0.009; // seconds, seconds, radians a second (half a degree)
+  let idle = 0;
+  for (const e of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'wheel', 'keydown', 'keyup', 'click', 'focusin']) addEventListener(e, () => { idle = 0; }, { capture: true, passive: true });
+
   // ---- orbit state
   let focus: Focus = { centre: () => [0, 0, 0], radius: 0 };
   let dir: V3 = [0, 0, 1]; // from the focus to the camera
@@ -448,6 +454,7 @@ export function createFlight(canvas: HTMLElement) {
    */
   function step(dt: number, wall: number, near: { centre: V3; radius: number; ground: (dir: V3) => number; /** a gas giant: how low you may fly, metres */ floor?: number; /** metres along a direction to the surface of the first body in the way (Infinity if none) */ ahead?: (dir: V3) => number }) {
     nearNow = near;
+    if (mode !== 'orbit') idle = 0; // on a trip, held or flying yourself, the wait has not begun
     // ---- keys in orbit and cruise: turn and zoom at a steady, gentle rate
     const k = (c: string) => keys.has(c);
     const fast = k('ShiftLeft') || k('ShiftRight') ? 2.5 : 1;
@@ -508,6 +515,9 @@ export function createFlight(canvas: HTMLElement) {
         }
       }
     } else if (mode === 'orbit') {
+      // nothing held and nothing still moving, and far enough off that the ground does not slide past underfoot
+      const still = !reduced && !pointers.size && !keys.size && !look.dx && !look.dy && !stick.dx && !stick.dy && !spin.az && !spin.el && zoomBy === 1 && Math.abs(distGoal - dist) <= dist * 1e-3 && !(focus.radius > 0 && dist < focus.radius * 1.5);
+      idle = still ? idle + Math.min(wall, 0.1) : 0;
       // turning: a drag or the arrows
       const turnRate = 1.1 * fast * wall; // radians a second
       let az = (k('ArrowLeft') ? 1 : 0) - (k('ArrowRight') ? 1 : 0);
@@ -548,6 +558,7 @@ export function createFlight(canvas: HTMLElement) {
         spin.az *= f; spin.el *= f;
         if (Math.abs(spin.az) + Math.abs(spin.el) < 0.01) spin = { az: 0, el: 0 };
       }
+      if (still && idle > DRIFT_AFTER) az += DRIFT_RATE * THREE.MathUtils.smoothstep(idle, DRIFT_AFTER, DRIFT_AFTER + DRIFT_EASE) * Math.min(wall, 0.1);
       if (az || el) {
         const was = dir;
         dir = turn(dir, az, el);
