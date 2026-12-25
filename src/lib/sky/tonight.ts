@@ -72,16 +72,3 @@ export function tonight(date: Date, latDeg: number, lonDeg: number): Tonight {
     planets,
   };
 }
-
-/** The one planet to look for tonight and when it is first well up in a dark sky: Jupiter before the others, and only
- *  one that can be seen by eye. `from` is the moment the evening is read at (`tonight().at`); looks ten hours ahead. */
-export function firstPlanet(from: Date, latDeg: number, lonDeg: number): { name: string; at: Date; already: boolean } | null {
-  for (const id of ['jupiter', 'venus', 'saturn', 'mars']) {
-    for (let mins = 0; mins <= 600; mins += 10) {
-      const d = new Date(from.getTime() + mins * 60000), m = moment(d, latDeg, lonDeg);
-      if (toSky(sunFromEarth(m.T), m).altDeg > -9) continue;
-      if (toSky(planetFromEarth(id as (typeof PLANETS)[number], m.T).dir, m).altDeg > 5) return { name: NAMES[id], at: d, already: mins === 0 };
-    }
-  }
-  return null;
-}

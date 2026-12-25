@@ -26,6 +26,13 @@
     box.querySelector('[data-continue-title]').textContent = lessons[next][0];
     var after = box.querySelector('[data-continue-after]');
     if (after) after.textContent = lessons[last][0];
+    var place = box.querySelector('[data-continue-place]');
+    if (place) {
+      // the route the reader was on, where the next lesson is in it too; otherwise that lesson's first route
+      var on = lessons[last][2][0], routes = lessons[next][2];
+      var r = routes.filter(function (x) { return on && x[0] === on[0]; })[0] || routes[0];
+      place.textContent = r ? 'lesson ' + r[1] + ' of ' + r[2] + ' in ' + r[0] : '';
+    }
     box.hidden = false;
   }
   draw();

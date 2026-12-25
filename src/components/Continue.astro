@@ -5,11 +5,12 @@ import { allLessons } from '../lib/v2/margin/content';
 import { packsOf } from '../lib/learn/packs';
 interface Props { variant: 'band' | 'row' }
 const { variant } = Astro.props;
-const lessons = Object.fromEntries((await allLessons()).map((l) => [l.id, [l.data.title, packsOf(l.id)[0]?.after ?? l.data.next[0] ?? null]]));
+const lessons = Object.fromEntries((await allLessons()).map((l) => [l.id, [l.data.title, packsOf(l.id)[0]?.after ?? l.data.next[0] ?? null,
+  // where it stands in each of its routes, for the home page's band
+  ...(variant === 'band' ? [packsOf(l.id).map((r) => [r.pack.name, r.place, r.of])] : [])]]));
 ---
 <div class:list={['continue', `continue-${variant}`]} data-continue hidden>
-  <a href="/learn"><span class="continue-k">{variant === 'band' ? 'Next:' : 'Continue'}</span> <span><span class="continue-t" data-continue-title></span>&nbsp;<span aria-hidden="true">→</span></span></a>
-  {variant === 'band' && <a class="continue-soon" href="/sky"><span class="continue-k">Tonight:</span> <span data-soon>see what is up</span></a>}
+  <a href="/learn"><span class="continue-k">{variant === 'band' ? 'Next:' : 'Continue'}</span> <span><span class="continue-t" data-continue-title></span>&nbsp;<span aria-hidden="true">→</span></span>{variant === 'band' && <span class="continue-place" data-continue-place></span>}</a>
   {variant === 'row' && <p>You last marked <span data-continue-after></span> as read.</p>}
 </div>
 <script is:inline type="application/json" id="continue-data" set:html={JSON.stringify(lessons)}></script>
@@ -23,10 +24,11 @@ const lessons = Object.fromEntries((await allLessons()).map((l) => [l.id, [l.dat
   .continue-k { font: 400 1.0625rem/1.4 'Spectral', 'Spectral Fallback', Georgia, serif; color: #ffb347; }
   /* on the home page: one slim band at the head of the Tonight strip, only for a reader with a lesson marked. Its height
      is kept from the first paint (the class is set in the head), so nothing moves when the words arrive */
-  .continue-band { flex-basis: 100%; align-self: stretch; margin: -12px 0 0; padding: 0 0 8px; border-bottom: 1px solid rgba(236,231,220,.12); min-height: 53px; }
-  .continue-band:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; column-gap: 44px; }
-  .continue-band a { border: 0; background: none; padding: 0; font-size: 1.125rem; }
-  @media (max-width: 760px) { .continue-band { min-height: 97px; } .continue-band a { width: 100%; } .continue-band a.continue-soon { width: auto; } }
+  .continue-band { flex-basis: 100%; align-self: stretch; margin: -8px 0 0; padding: 0 0 14px; border-bottom: 1px solid rgba(236,231,220,.12); min-height: 59px; }
+  .continue-band:not([hidden]) { display: flex; align-items: center; }
+  .continue-band a { border: 0; background: none; padding: 0; font-size: 1.125rem; align-content: center; }
+  .continue-place { font-size: 1.0625rem; color: #cfc9bc; margin-left: .6rem; }
+  @media (max-width: 760px) { .continue-band { min-height: 104px; } .continue-place { flex-basis: 100%; margin-left: 0; } }
   .continue-row { margin: 0 0 clamp(20px, 3vw, 36px); }
   .continue-row p { margin: .5rem 0 0; font: 300 .9375rem/1.5 'Spectral', 'Spectral Fallback', Georgia, serif; color: #a8a296; }
   @media print { .continue { display: none; } }

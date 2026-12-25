@@ -25,7 +25,7 @@ const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) =
 </section>
 
 <script>
-  import { tonight, firstPlanet } from '../lib/sky/tonight';
+  import { tonight } from '../lib/sky/tonight';
   import { herePlace } from '../lib/sky/remember';
   import { clockIn, clocksDiffer } from '../lib/sky/cities';
 
@@ -58,12 +58,6 @@ const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) =
       path.setAttribute('d', d);
       const flip = t.moon.waxing === (p.lat >= 0);
       path.setAttribute('transform', flip ? '' : 'scale(-1 1)');
-    }
-    // for a returning reader, one thing to look for tonight, in the band beside their next lesson
-    const soon = root.querySelector<HTMLAnchorElement>('[data-soon]');
-    if (soon) {
-      const f = t.noDark ? null : firstPlanet(t.at, p.lat, p.lon);
-      soon.textContent = f ? `${f.name} is up ${f.already && t.now ? 'now' : `from about ${at(f.at)}`}` : `the Moon, ${t.moon.name.toLowerCase()}`;
     }
     // the next event, from the list made at build time, shown in the visitor's own day
     try {

@@ -74,6 +74,7 @@ const lessons = (await allLessons()).map((l) => ({ id: l.id, title: l.data.title
   .sv-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
   .sv-list:empty { display: none; }
   .sv-list li::before { content: none; }
+  .prose .sv-list li { padding-left: 0; }
   .sv-list li { display: flex; align-items: center; justify-content: space-between; gap: .8rem; border-bottom: 1px solid var(--rule); }
   .sv-list a { display: flex; align-items: center; min-height: 44px; flex: 1; color: var(--ink); text-decoration-color: rgba(233,196,138,.5); text-underline-offset: .2em; }
   .sv-x { font: 400 1.0625rem/1 'Spectral', 'Spectral Fallback', Georgia, serif; min-height: 44px; min-width: 44px; padding: 0 .8rem; color: var(--ink-soft); background: none; border: 0; cursor: pointer; }
@@ -95,7 +96,7 @@ const lessons = (await allLessons()).map((l) => ({ id: l.id, title: l.data.title
   .sv-next img[hidden] { display: none; }
   .sv-next img[hidden] + span { grid-column: 1 / -1; }
   .sv-next-t, .sv-next-q { display: block; }
-  .sv-next-t { font: 300 1.7rem/1.2 var(--r-serif); color: var(--ink); }
+  .sv-next-t { font: 300 1.7rem/1.2 var(--r-serif); color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: rgba(233,196,138,.5); text-underline-offset: .2em; }
   .sv-next-q { margin-top: .4rem; font: 300 1.0625rem/1.45 var(--r-serif); color: var(--ink-soft); }
   .sv-next:hover .sv-next-t { color: var(--accent); }
   @media (max-width: 560px) { .sv-next { grid-template-columns: 6rem minmax(0, 1fr); gap: 1rem; } .sv-next img { width: 6rem; height: 6rem; } .sv-next-t { font-size: 1.35rem; } }
