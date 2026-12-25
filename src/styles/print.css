@@ -37,6 +37,8 @@
   .story { display: block !important; padding: 0 !important; }
   /* the screen's text-beside-drawing columns leave half of each sheet empty on paper */
   .story .run { display: block !important; }
+  .reading > .row:has(.prose):not(.onward) { display: block !important; }
+  .op-pic, .op-frame { margin-left: 0 !important; margin-right: 0 !important; width: auto !important; max-width: 100% !important; }
   .story .run .prose, .story-steps .prose { max-width: none !important; width: auto !important; }
   /* drawings wipe in as they are scrolled to; on paper each one is shown whole */
   figure svg, svg.chart { clip-path: none !important; }
