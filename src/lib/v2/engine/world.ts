@@ -699,7 +699,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   // a moon or dwarf planet with no map is a plain ball: close to, it is only a grey screen, so you are held where it still reads as a ball
   const isBare = (id: string) => { const kind = system.body(id)?.kind; return (kind === 'moon' || kind === 'dwarf') && !SHAPE_MODELS[id]; };
   // a planet round another star is a painted ball, and a pulsar a small bright one: the same limit, so neither fills the screen
-  const sysFloor = (id: string) => (!systems.has(id) ? undefined : id.includes('.') ? radOf(id) * 0.8 : systems.pulsarView(id) ? radOf(id) * 1.5 : undefined);
+  const sysFloor = (id: string) => (!systems.has(id) ? undefined : id.includes('.') ? radOf(id) * 0.8 : systems.pulsarView(id) ? radOf(id) * 2 : undefined);
   const mapFloor = (id: string) => (// (Titan's map is joined from passes that do not quite match, so you stop before a join fills the screen)
     id === 'titan' ? radOf(id) * 1.75 : SHAPE_MODELS[id] ? radOf(id) * SHAPE_MODELS[id].low : id === 'earth' ? (radOf(id) * 3000) / 6371 : isCraftId(id) ? 2 : MAPPED.has(id) ? (radOf(id) * 2 * Math.PI * 200) / (NARROW.has(id) ? 1024 : 2048) : isBare(id) ? radOf(id) * 0.8 : sysFloor(id));
   /** the radius a body is framed and circled by: for one with a true shape, out to its furthest point */
