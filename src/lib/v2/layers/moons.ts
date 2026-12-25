@@ -296,7 +296,9 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
 
   const ecl: V3 = [0, 0, 0], off: V3 = [0, 0, 0];
 
-  function update(rel: (id: string) => V3 | null, timeJd: number): boolean {
+  function update(rel: (id: string) => V3 | null, timeJd: number, at?: string): boolean {
+    // (seen from Juno the big moons would outshine Jupiter, a small disc beside them, so their glow is turned down there)
+    const hush = at === 'craft:juno';
     // how far off our Moon is: plain shading up to about a third of its radius above the ground, the whole-Moon shading from two radii
     { const at = rel('moon'), t = at ? Math.min(1, Math.max(0, (Math.hypot(at[0], at[1], at[2]) / 1_737_400 - 1.35) / 1.6)) : 1; eye.value = fromOurMoon ? 0 : t * t * (3 - 2 * t); }
     const sun = rel('sun');
@@ -379,6 +381,7 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
       b = Math.min(b, 40);
       look[q + 3] = (Math.min(8, Math.max(1.6, 1.6 + Math.sqrt(b) * 2.6)) * 2.2) / px;
       if (crisp.value) look[q + 3] = Math.min(6, Math.max(3, 3 + Math.sqrt(b))) / px;
+      if (hush) { look[q] *= 0.5; look[q + 1] *= 0.5; look[q + 2] *= 0.5; look[q + 3] *= 0.55; }
       if (ball) {
         ball.visible = asBall > 0;
         ball.userData.shade = shade;

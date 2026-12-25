@@ -48,11 +48,11 @@ export function drawJuno(k: Kit): THREE.Group {
     for (let i = 0; i < panels; i++) {
       const wide = i === 0 ? 2.0 : 2.65, x = start + long * i + long / 2;
       wing.add(box(V(x, 0, 0), long - 0.08, wide, 0.05, 'array'), box(V(x, 0, -0.05), long - 0.2, wide - 0.12, 0.04, 'dark'));
-      // the frame, and the lines between the strings of cells
-      for (const y of [-wide / 2, wide / 2]) wing.add(rod(V(x - long / 2 + 0.04, y, 0.02), V(x + long / 2 - 0.04, y, 0.02), 0.018, 'edge'));
-      for (const dx of [-long / 2 + 0.04, long / 2 - 0.04]) wing.add(rod(V(x + dx, -wide / 2, 0.02), V(x + dx, wide / 2, 0.02), 0.018, 'edge'));
-      for (let j = 1; j < 4; j++) wing.add(box(V(x, -wide / 2 + (wide * j) / 4, 0.028), long - 0.12, 0.012, 0.004, 'metal'));
-      for (let j = 1; j < 3; j++) wing.add(box(V(x - long / 2 + (long * j) / 3, 0, 0.028), 0.012, wide - 0.06, 0.004, 'metal'));
+      // a thin rim, and the fine lines between the cells
+      for (const y of [-wide / 2, wide / 2]) wing.add(rod(V(x - long / 2 + 0.04, y, 0.02), V(x + long / 2 - 0.04, y, 0.02), 0.008, 'wire'));
+      for (const dx of [-long / 2 + 0.04, long / 2 - 0.04]) wing.add(rod(V(x + dx, -wide / 2, 0.02), V(x + dx, wide / 2, 0.02), 0.008, 'wire'));
+      for (let j = 1; j < 8; j++) wing.add(box(V(x, -wide / 2 + (wide * j) / 8, 0.027), long - 0.12, 0.006, 0.003, 'wire'));
+      for (let j = 1; j < 10; j++) wing.add(box(V(x - long / 2 + (long * j) / 10, 0, 0.027), 0.006, wide - 0.06, 0.003, 'wire'));
     }
     if (boom) {
       const from = start + long * panels, to = from + 4;
@@ -68,7 +68,8 @@ export function drawJuno(k: Kit): THREE.Group {
       wing.add(plate);
       for (const x of [from + 1.75, to - 0.2]) wing.add(box(V(x, 0, 0.15), 0.35, 0.3, 0.22, 'silver'));
     }
-    wing.rotation.z = Math.PI / 2 + (w * 2 * Math.PI) / 3;
+    // (the boom's wing points to one side and a little up, the other two up and down from the other)
+    wing.rotation.z = 0.25 + (w * 2 * Math.PI) / 3;
     add(wing);
   }
   return k.bake(craft);

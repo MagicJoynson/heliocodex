@@ -8,7 +8,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 /** what is drawn on the face of a dish: where the struts that shade it stand (degrees), from and to what radius, and the small mirror's radius */
 export interface Face { struts: number[]; from: number; to: number; mirror: number }
 
-export type Stuff = 'white' | 'blanket' | 'gold' | 'silver' | 'metal' | 'dark' | 'louvre' | 'glass' | 'record' | 'backing' | 'rim' | 'mirror' | 'kapton' | 'film' | 'cells' | 'foil' | 'edge' | 'sheet' | 'array' | 'cover';
+export type Stuff = 'white' | 'blanket' | 'gold' | 'silver' | 'metal' | 'dark' | 'louvre' | 'glass' | 'record' | 'backing' | 'rim' | 'mirror' | 'kapton' | 'film' | 'cells' | 'foil' | 'edge' | 'sheet' | 'array' | 'cover' | 'wire';
 
 /** the colour, the sharpness and strength of the shine, and how crinkled the surface is */
 const LOOK: Record<Stuff, { c: [number, number, number]; shine: number; gloss: number; crinkle?: number }> = {
@@ -25,6 +25,7 @@ const LOOK: Record<Stuff, { c: [number, number, number]; shine: number; gloss: n
   film: { c: [0.34, 0.35, 0.4], shine: 0.7, gloss: 18, crinkle: 0.09 },
   cells: { c: [0.03, 0.04, 0.1], shine: 0.5, gloss: 50 },
   // Juno's wings, whose cells under their glass look a dark brown, and the thin foil stretched over its dish
+  wire: { c: [0.17, 0.14, 0.13], shine: 0.3, gloss: 20 },
   array: { c: [0.062, 0.031, 0.029], shine: 0.4, gloss: 40 },
   cover: { c: [0.5, 0.46, 0.34], shine: 0.7, gloss: 24, crinkle: 0.14 },
   white: { c: [0.66, 0.66, 0.63], shine: 0.08, gloss: 12 },

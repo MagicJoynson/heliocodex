@@ -1413,7 +1413,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       // texture longitude 0 sits on +x of the sphere and east runs towards -z, which is a turn about +y
       mesh.rotation.y = THREE.MathUtils.degToRad((w0 + rate * (jd - 2451545)) % 360);
     }
-    for (const l of layers) guarded(`layer ${l.name}`, () => l.update?.(rel, jd), () => { layers.delete(l); guarded('detach', () => l.detach?.(), () => {}); });
+    for (const l of layers) guarded(`layer ${l.name}`, () => l.update?.(rel, jd, nearId), () => { layers.delete(l); guarded('detach', () => l.detach?.(), () => {}); });
 
     // too far to be more than a point of light: let the glint stand in
     const tiny = terrain.radius / dBody < 0.0004 || sizeBoost(bodySlug, dBody) > 1.02;

@@ -38,7 +38,7 @@ const CRAFT: Record<string, Spec> = {
   // (Webb keeps its shield between itself and the Sun; which way round it is turned about that line changes as it works)
   'craft:webb': { name: 'Webb', about: 'A telescope that stays in the shade of its own sunshield, to keep cold. Our own drawing from published sizes, where JPL says it is', draw: drawWebb, radius: 7, stand: [28, 35], axes: (x, y, z) => [y, scale(x, -1), z], soft: [0.3, 0.8, -0.3], from: [0.2, 0.66, -0.72], nearEarth: true, launched: '2021-12-25' },
   // (Juno turns to keep its dish on the Earth, which from Jupiter is all but the way to the Sun)
-  'craft:juno': { name: 'Juno', about: 'Circling Jupiter since 2016, on long looping orbits. Our own drawing from published sizes, where JPL says it is', draw: drawJuno, radius: 11, stand: [34, 58], soft: [-0.5, 0.6, -0.55], launched: '2011-08-05', atJupiter: { from: '2016-07-06', to: '2028-09-01', why: 'We draw Juno only at Jupiter, from July 2016 to September 2028, the dates JPL gives its path for' } },
+  'craft:juno': { name: 'Juno', about: 'Circling Jupiter since 2016, on long looping orbits. Our own drawing from published sizes, where JPL says it is', draw: drawJuno, radius: 11, stand: [30, 40], soft: [-0.5, 0.6, -0.55], launched: '2011-08-05', atJupiter: { from: '2016-07-06', to: '2028-09-01', why: 'We draw Juno only at Jupiter, from July 2016 to September 2028, the dates JPL gives its path for' } },
 };
 export const isCraftId = (id: string) => id.startsWith('craft:');
 const jdOf = (day: string) => Date.parse(day) / 864e5 + 2440587.5;
@@ -59,6 +59,26 @@ function junoAt(jd: number): V3 {
   const cw = Math.cos(arg * rad), sw = Math.sin(arg * rad), co = Math.cos(node * rad), so = Math.sin(node * rad), ci = Math.cos(inc * rad), si = Math.sin(inc * rad);
   const at = [(co * cw - so * sw * ci) * x + (-co * sw - so * cw * ci) * y, (so * cw + co * sw * ci) * x + (-so * sw + co * cw * ci) * y, sw * si * x + cw * si * y];
   return [at[0], at[2], -at[1]]; // ecliptic to the engine's axes
+}
+/**
+ * The way to the camera from something seen with the Sun behind the viewer: of every level way of looking that puts
+ * `other` inside the box [left, right, bottom, top] of the screen (as tangents from its middle), the one nearest to
+ * looking straight away from the Sun. If there is none, straight away from the Sun.
+ */
+function towardsSunWith(other: V3, sunDir: V3, box: number[]): V3 {
+  const [l, r, b, t] = box, rad = Math.PI / 180;
+  let best: V3 = scale(sunDir, -1), most = 0;
+  for (let pitch = -80; pitch <= 80; pitch += 2) {
+    for (let yaw = 0; yaw < 360; yaw += 2) {
+      const look: V3 = [Math.cos(pitch * rad) * Math.cos(yaw * rad), Math.sin(pitch * rad), Math.cos(pitch * rad) * Math.sin(yaw * rad)];
+      const face = -dot3(look, sunDir), ahead = dot3(other, look);
+      if (face <= most || ahead <= 0) continue;
+      const right = norm(cross(look, [0, 1, 0])), x = dot3(other, right) / ahead, y = dot3(other, cross(right, look)) / ahead;
+      if (x < l || x > r || y < b || y > t) continue;
+      best = look; most = face;
+    }
+  }
+  return scale(best, -1);
 }
 const rows = table.craft as unknown as Record<string, number[][]>;
 /** its row in the table at that date, in metres in the engine's axes; a straight line between rows will do */
@@ -169,8 +189,8 @@ export function createCraft(o: { scene: THREE.Object3D; earth: () => V3; jupiter
         }
         return scale(view, -1);
       };
-      // Jupiter stands beyond Juno, above it. (Juno is often far to the south of Jupiter, where a sideways offset goes astray)
-      if (CRAFT[id].atJupiter) return framed(norm(sub(o.jupiter(), placeAt(id, jd))), tall ? 0 : -0.2, tall ? 0.4 : 0.28);
+      // Juno is seen from as near its dish's side as keeps Jupiter in the picture, high up, so that all three wings show
+      if (CRAFT[id].atJupiter) return towardsSunWith(norm(sub(o.jupiter(), placeAt(id, jd))), axes(id, jd)[2], tall ? [-0.25, 0.25, 0.45, 0.64] : [-0.1, 0.56, 0.2, 0.36]);
       const from = CRAFT[id].from;
       if (from) { const [x, y, zz] = axes(id, jd); return norm(add(add(scale(x, from[0]), scale(y, from[1])), scale(zz, from[2]))); }
       // the Sun beyond the craft: above and a little to the right on a phone, further to the right on a wide screen
