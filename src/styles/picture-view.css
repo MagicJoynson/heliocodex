@@ -21,7 +21,7 @@
 .pv-cap { margin: 0 auto 0 0; max-width: 62rem; font: 300 .9375rem/1.5 var(--serif); color: var(--ink-soft, #cfc9bc); }
 .pv-go { flex: none; display: flex; align-items: center; gap: .9rem; margin: 0; font: 300 1.0625rem/1.2 var(--serif); color: var(--ink-soft, #cfc9bc); white-space: nowrap; }
 .pv-go[hidden] { display: none; }
-.pv-cap .pv-name { display: block; font: 300 1.5rem/1.3 'Fraunces', 'Fraunces Fallback', Georgia, serif; color: var(--ink, #ebe6db); }
+.pv-cap .pv-name { display: block; font: 300 1.5rem/1.3 'Fraunces Variable', 'Fraunces Fallback', Georgia, serif; color: var(--ink, #ebe6db); }
 .pv-cap a { color: inherit; text-underline-offset: .18em; }
 .pv-cap b { font-weight: 400; color: var(--accent, #e9c48a); }
 .pv-foot button { flex: none; min-height: 44px; padding: 0 1.3rem; font: 400 1.0625rem/1.2 var(--serif); color: inherit; background: transparent; border: 1px solid rgba(235, 230, 219, .55); border-radius: 999px; cursor: pointer; }
