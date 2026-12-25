@@ -1510,7 +1510,9 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       const r = (ring.metres / len(d)) * (h / (2 * t));
       // it comes on once it is well inside the picture, and goes when it has been a dot for a while
       const size = Math.min(w, h), a = Math.min(1, Math.max(0, (0.34 * size - r) / (0.1 * size))) * Math.min(1, Math.max(0, (r - 0.9) / 2));
-      return a > 0.02 ? [{ x: (v.x / -v.z / (t * (w / h)) + 1) / 2 * w, y: (1 - v.y / -v.z / t) / 2 * h, r, a, name: ring.name }] : [];
+      const x = (v.x / -v.z / (t * (w / h)) + 1) / 2 * w, y = (1 - v.y / -v.z / t) / 2 * h;
+      // no name for a ring round something that is off the screen
+      return a > 0.02 && x > 0 && x < w && y > 0 && y < h ? [{ x, y, r, a, name: ring.name }] : [];
     });
     // one at a time where they crowd: as a bigger one comes on, the dot inside it goes
     return seen.map((x, i) => (x.r < 8 && seen[i + 1] ? { ...x, a: x.a * (1 - seen[i + 1].a) } : x));
