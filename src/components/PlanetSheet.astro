@@ -9,14 +9,12 @@ import { body } from '../data/bodies/index';
 import { kmAcross } from '../lib/scale';
 interface Props { world: string; name: string }
 const { world, name } = Astro.props;
-// a trial on Saturn alone: larger figures, and one list of sources under the sheet in place of eight
-const together = world === 'saturn';
 const km = (body(world)?.meanRadiusKm ?? (world === 'sun' ? 695700 : 0)) * 2;
 ---
-<section class:list={['psheet', { together }]} id="sheet" data-world={world} aria-labelledby="sheet-h">
+<section class="psheet together" id="sheet" data-world={world} aria-labelledby="sheet-h">
   <div class="psheet-in">
     <h2 id="sheet-h">{name} in numbers</h2>
-    <Fragment set:html={sheet(planetCells(world), together)} />
+    <Fragment set:html={sheet(planetCells(world), true)} />
     <p class="psheet-src">From the NASA planetary fact sheets and JPL, last checked {SHEET_CHECKED}. <a href="#more-h">Sources, lessons and more</a></p>
     {km > 0 && <ScaleRail name={world === 'sun' ? 'The Sun' : world === 'earth' ? 'The Earth' : name} size={km >= 1e6 ? kmAcross(km) : `${Math.round(km).toLocaleString('en-GB')} km across`} km={km} say={world === 'earth' ? 'This is the first of the eight landmarks.' : undefined} />}
   </div>
@@ -70,6 +68,11 @@ const km = (body(world)?.meanRadiusKm ?? (world === 'sun' ? 695700 : 0)) * 2;
   .psheet[data-world='jupiter'] :global(.rec-sheet .rc > dt) { grid-column: 1; grid-row: 1; }
   .psheet[data-world='jupiter'] :global(.rec-sheet .rc > dd) { grid-column: 2; grid-row: 1; margin: 0; }
   .psheet[data-world='jupiter'] :global(.rec-sheet .rc > p) { grid-column: 3; grid-row: 1; margin: 0; }
+  /* the note stands beside its figure, so a row is one belt high and the right half is not left empty */
+  @media (min-width: 900px) {
+    .psheet[data-world='jupiter'] :global(.rec-sheet .rc) { position: relative; min-height: 5.8rem; align-items: center; }
+    .psheet[data-world='jupiter'] :global(.rec-sheet .rc > dd > p) { position: absolute; left: 55%; right: 1.4rem; top: 50%; translate: 0 -50%; margin: 0; text-wrap: pretty; }
+  }
   /* an open source panel sits in the value column, which then takes the rest of the row (the note drops under it), so its words are not broken */
   @media (min-width: 701px) {
     .psheet[data-world='jupiter'] :global(.rec-sheet .rc:has(.rc-prov[open])) { grid-template-columns: minmax(8rem, .6fr) minmax(0, 3fr); }

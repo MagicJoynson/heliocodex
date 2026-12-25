@@ -3,6 +3,7 @@
  * light takes to reach us, from the ground under your feet to the oldest light there is. The
  * subjects that are ideas run through all of those places, so they stand apart.
  */
+import { FRONT } from '../../data/solar-front';
 import tones from '../../data/image-tones.json';
 import subjects from '../../data/image-subjects.json';
 import { portraits } from '../portraits';
@@ -91,7 +92,8 @@ export function worldThumb(l: Lesson, world: string, shown: string[] = []): { sr
   const found: string[] = [];
   for (const lv of l.levels) for (const m of (lv.body ?? '').matchAll(/src="(\/img\/learn\/[^"]+\.(?:jpg|png|webp))"/g)) found.push(m[1]);
   const own = found.find((s) => (lit[s] ?? 1) >= 0.08 && tagged[s]?.includes(world) && !shown.includes(s));
-  const portrait = portraits.find((p) => p.slug === world);
+  // where the portrait is on the page already, the one from the Solar System page stands in, if there is one
+  const portrait = [portraits.find((p) => p.slug === world), FRONT[world]].find((p) => p && !shown.includes(p.src));
   const pick = own ? { src: own, face: false } : portrait ? { src: portrait.src, face: true } : null;
   if (pick && !pick.face && !tagged[pick.src]?.includes(world)) throw new Error(`worldThumb: ${pick.src} is not tagged with ${world}`);
   return pick;

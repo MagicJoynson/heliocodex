@@ -2,6 +2,7 @@
 import ObjectBar from '../components/ObjectBar.astro';
 import Byline from '../components/Byline.astro';
 import Crumbs from '../components/Crumbs.astro';import PlanetSheet from '../components/PlanetSheet.astro';
+import PlanetPhoto from '../components/PlanetPhoto.astro';
 import WorldGlance from '../components/WorldGlance.astro';
 import { moonCount } from '../data/moon-counts';
 import '@fontsource/bodoni-moda/400.css';
@@ -40,6 +41,8 @@ const rows: [string, string][] = [
   </section>
 
   <PlanetSheet world="venus" name="Venus" />
+
+  <PlanetPhoto world="venus" />
 
   <section class="beat" data-p="0.17">
     <div class="copy">

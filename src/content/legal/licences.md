@@ -32,7 +32,7 @@ You may share a link to any page, quote short extracts with credit to Heliocodex
 
 ## 2. Photographs and images
 
-The photographs on the planet pages are from NASA missions and photographers. Each has its credit under it, and every one is listed with its mission on the [sources](/sources) page.
+Most of the photographs on the planet pages are from NASA missions and photographers. Two are not NASA's own: the large picture of Jupiter was made by Kevin M. Gill from pictures taken by NASA's Juno spacecraft and is used under CC BY, and the one of Uranus, from the Webb telescope, comes by way of ESA/Webb and is used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Each has its credit under it, and every one is listed with its mission on the [sources](/sources) page.
 
 **How NASA material may be used.** NASA's media guidelines say NASA content is generally not subject to copyright in the United States, and that it may be used for educational or informational purposes, including web pages, as long as NASA is acknowledged as the source. They say it must not be used to suggest that NASA endorses a product, service or organisation, and that NASA's insignia, logotype and seal are not in the public domain and need NASA's approval. JPL's policy asks for a credit such as "Courtesy NASA/JPL-Caltech" unless the caption says otherwise. We follow both: each image carries the credit that came with it, no NASA or JPL logo is used anywhere on the site, and the [terms](/terms) and the foot of every page say that Heliocodex is independent of NASA.
 

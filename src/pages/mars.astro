@@ -3,6 +3,7 @@ import { figcap } from '../lib/figcap';
 import ObjectBar from '../components/ObjectBar.astro';
 import Byline from '../components/Byline.astro';
 import Crumbs from '../components/Crumbs.astro';import PlanetSheet from '../components/PlanetSheet.astro';
+import PlanetPhoto from '../components/PlanetPhoto.astro';
 import WorldGlance from '../components/WorldGlance.astro';
 import { moonCount } from '../data/moon-counts';
 import '@fontsource/young-serif';
@@ -39,6 +40,8 @@ const rows: [string, string][] = [
       </section>
 
   <PlanetSheet world="mars" name="Mars" />
+
+  <PlanetPhoto world="mars" />
 
       <section class="beat" data-p="0.17">
         <div class="copy">
