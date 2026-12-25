@@ -20,7 +20,17 @@ questions:
 ---
 **First law: orbits are ellipses, with the Sun at one focus.** How stretched an ellipse is gets measured by its eccentricity, from 0 for a circle up towards 1 for a long thin loop. The planets' orbits are close to circles. The Earth's eccentricity is 0.017 and you could not tell its orbit from a circle by eye. Mars is more lopsided at 0.094: it swings between 206.7 and 249.3 million km from the Sun. That difference was just big enough for Kepler to catch, which is why Mars gave the game away.
 
+<figure class="photo">
+  <img src="/img/learn/charts/an-ellipse-and-its-focus.svg" alt="An oval orbit with the Sun at a point right of centre and a cross marking an empty point the same distance left of centre. Bars below measure the distance from each end of the orbit to the Sun, and the whole length." width="800" height="700" loading="lazy" />
+  <figcaption><b data-k="diagram">A diagram.</b> <b>Where the Sun sits.</b> Not at the centre, but at one of two points called foci. The other is empty. <i>a</i> is half the long length and <i>e</i> is the eccentricity, drawn here as 0.6, far more stretched than any planet's orbit. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
+</figure>
+
 **Second law: a line from the Sun to a planet sweeps out equal areas in equal times.** Near the Sun the line is short, so the planet has to cover more of its path to sweep the same area. In other words it goes faster. The Earth moves at 30.3 km/s when nearest the Sun in January and 29.3 km/s when furthest in July. For a stretched orbit the change is huge. Halley's Comet passes the Sun at about 55 km/s and creeps round the far end of its orbit, out beyond Neptune, at less than 1 km/s.
+
+<figure class="photo" data-beside="Third law:">
+  <img src="/img/learn/charts/equal-areas-in-equal-times.svg" alt="The same oval orbit with two shaded slices reaching from the Sun to the path. The slice near the Sun is short and wide and the slice at the far end is long and thin. The two have the same area." width="800" height="700" loading="lazy" />
+  <figcaption><b data-k="diagram">A diagram.</b> <b>Equal areas.</b> The planet takes the same time to cross each shaded slice, so it moves much faster on the near side. The orbit is drawn with an eccentricity of 0.6. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
+</figure>
 
 **Third law: the square of the period goes as the cube of the orbit's size.** With the period P in years and the average distance a in au, it could not be simpler:
 

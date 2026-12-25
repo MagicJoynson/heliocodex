@@ -11,6 +11,8 @@ sources:
   - { label: "Russian Space Web, Sputnik's mission", url: "http://www.russianspaceweb.com/sputnik_mission.html" }
   - { label: "ESA, The flight of Vostok 1", url: "https://www.esa.int/About_Us/ESA_history/50_years_of_humans_in_space/The_flight_of_Vostok_1" }
   - { label: "NASA History, This New Ocean: A History of Project Mercury (SP-4201), Vostok 1 chapter", url: "https://www.nasa.gov/wp-content/uploads/2023/02/sp-4201.pdf" }
+  - { label: "NASA Photojournal, the Apollo 15 laser reflector (PIA13037)", url: "https://science.nasa.gov/photojournal/the-apollo-15-lunar-laser-ranging-retroreflector-a-fundamental-point-on-the-moon/" }
+  - { label: "Percy, Common misconceptions about the universe (University of Toronto)", url: "https://www.astro.utoronto.ca/~percy/miscons2019.pdf" }
   - { label: "NASA, The Apollo Program", url: "https://www.nasa.gov/the-apollo-program/" }
   - { label: "NASA Astromaterials, Apollo lunar sample collection", url: "https://curator.jsc.nasa.gov/lunar/" }
   - { label: "NASA, Apollo 11 mission overview", url: "https://www.nasa.gov/history/apollo-11-mission-overview/" }
@@ -67,6 +69,8 @@ questions:
 
 In all, 24 people flew to the Moon between December 1968 and December 1972, three of them twice. Twelve of them walked on it.
 
+**How do we know they went?** Some people still say the landings were staged. The crews left things that can be checked today. Some of them set down mirrors that send a pulse of laser light straight back to where it came from, and the distance to them is still measured from the Earth to the nearest centimetre or better. They also brought home 382 kg of rock and soil, which is still being studied.
+
 **Apollo 11 in numbers.** The landing was at 20:17 by Greenwich time on 20 July 1969. Armstrong and Aldrin were outside for 2 hours, 31 minutes and 40 seconds, and on the Moon for more than 21 hours altogether. They brought back 21.55 kg of rock and soil. All three men landed in the Pacific on 24 July.
 
 **After Apollo.** Robots carried on. China's Chang'e 3 landed in 2013, and in 2019 Chang'e 4 made the first landing on the far side. India's Chandrayaan-3 landed near the south pole on 23 August 2023, and Japan's SLIM on 19 January 2024. On 22 February 2024 a lander called Odysseus became the first built by a private company to reach the surface in working order.
@@ -74,6 +78,6 @@ In all, 24 people flew to the Moon between December 1968 and December 1972, thre
 **Artemis II.** The crew left the Kennedy Space Center on 1 April 2026 and came down in the Pacific on 10 April by local time, after 9 days and 1 hour. They did not land or go into orbit round the Moon. They swung round its far side, coming within 6,545 km of the surface on 6 April. The old record for distance from the Earth, 400,171 km, had been set by Apollo 13 in 1970.
 
 <figure class="photo">
-  <img src="/img/learn/apollo-17-schmitt-boulder.jpg" alt="A small figure in a white spacesuit stands at the left of an enormous split grey boulder. Smooth grey hills rise behind under a black sky." width="1100" height="1140" loading="lazy" />
+  <img src="/img/learn/apollo-17-schmitt-boulder.jpg" data-beside="The six landings." alt="A small figure in a white spacesuit stands at the left of an enormous split grey boulder. Smooth grey hills rise behind under a black sky." width="1100" height="1140" loading="lazy" />
   <figcaption><b data-k="photograph">A photograph.</b> The geologist Harrison Schmitt beside a split boulder in the Taurus-Littrow valley on 13 December 1972, during the last walk on the Moon. Eugene Cernan took the picture. Credit: NASA.</figcaption>
 </figure>

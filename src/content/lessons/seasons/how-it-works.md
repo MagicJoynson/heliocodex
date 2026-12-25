@@ -27,6 +27,11 @@ The tilt does two things at once, and they add together.
 
 **It changes how high the Sun gets.** Take Manchester, at latitude 53.5° north. At noon on the June solstice the Sun stands 60° above the horizon. At noon on the December solstice it reaches only 13°. Low sunlight is spread thin: a beam arriving at 13° covers nearly four times as much ground as the same beam arriving at 60°, so each square metre gets about a quarter of the warmth.
 
+<figure class="photo">
+  <img src="/img/learn/charts/the-lean-and-the-year.svg" alt="A drawing of the Earth at four places on its path round the Sun. Its axis leans the same way at all four. In June the north end leans towards the Sun, in December away from it, and in March and September neither end leans towards it." width="800" height="764" loading="lazy" />
+  <figcaption><b data-k="diagram">A diagram.</b> <span class="cap-what">The Earth at four points on its year round the Sun, with its axis leaning 23.4° the same way at every one. The path is drawn slightly squashed because it is seen at a slant; in fact it is very nearly a circle.</span><span class="cap-scale">Not to scale: the Sun is about 109 times wider than the Earth, and the Earth is about 12,000 of its own widths from the Sun.</span><span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
+</figure>
+
 **It changes how long the Sun is up.** In Manchester the Sun is above the horizon for about 17 hours in late June and about 7½ hours in late December.
 
 Distance hardly comes into it. The Earth's orbit is so close to a circle that its distance from the Sun changes by only 3% through the year, from 147.1 million km in early January to 152.1 million km in early July. Sunlight is about 7% stronger in January than in July, which takes a little of the edge off northern winters and adds a little to southern summers.

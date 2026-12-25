@@ -292,6 +292,11 @@ terms:
     more: "The patch covers about 1/13th the diameter of the full Moon. The exposures were taken between 18 and 28 December 1995, in blue, red and infrared light. Most of the galaxies are about four billion times fainter than the human eye can see. Bluer ones could be relatively close, and redder ones could be farther away."
     see: [galaxy, look-back-time, redshift]
     lesson: telescopes-in-space
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA, Hubble Deep Fields", url: "https://science.nasa.gov/mission/hubble/science/universe-uncovered/hubble-deep-fields/" }
+        - { label: "NASA, Hubble’s deepest view of the universe (1996)", url: "https://science.nasa.gov/missions/hubble/hubbles-deepest-view-of-the-universe-unveils-bewildering-galaxies-across-billions-of-years/" }
   - id: event-horizon-telescope
     term: Event Horizon Telescope
     also: [EHT]

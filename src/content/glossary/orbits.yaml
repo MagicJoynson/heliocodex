@@ -39,6 +39,10 @@ terms:
     more: "Astronauts float because they and their spacecraft are falling together. At the height of the International Space Station gravity is still nearly 90% as strong as on the ground."
     see: [orbit, weight]
     lesson: what-an-orbit-is
+    checked:
+      on: "24 December 2026"
+      against:
+        - { label: "NASA Glenn, what is microgravity", url: "https://www.nasa.gov/centers-and-facilities/glenn/what-is-microgravity/" }
   - id: orbital-velocity
     term: Orbital velocity
     short: "The speed a body needs to stay in a given orbit."
