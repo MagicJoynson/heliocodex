@@ -108,7 +108,15 @@ export function drawMap(name: string, kind: keyof typeof KINDS) {
   const neighbours = [...new Set([...bright.filter((d) => d.x > minX && d.x < maxX).slice(-2), ...bright.slice(-3)])];
   // A second star of a pair adds nothing by name, and nor do the faintest on a phone.
   const own = stars.filter((d) => d.href && !/ [B-D]$/.test(d.s.proper!) && (kind === 'wide' || d.s.appMag <= 5));
+  // Where few stars have names of their own, the brightest are named by letter or number, so that no map is wordless.
+  if (own.length < 3) {
+    const rest = stars.filter((d) => d.own && !own.includes(d)).sort((a, b) => a.s.appMag - b.s.appMag).slice(0, 3 - own.length);
+    for (const d of rest) d.href = starHref(d.s);
+    own.push(...rest);
+  }
   const wanted = [...own, ...neighbours].sort((a, b) => a.s.appMag - b.s.appMag);
+  // on a wide window the constellation's own name stands over the foot, on the left: keep the stars' names out of it
+  if (kind === 'wide') taken.push([0, height * 0.74, 215 + Math.max(170, name.length * 19), height]);
   const names: { name: string; href: string; left: number; top: number; own: boolean; from: number }[] = [];
   let leaders = '';
   for (const d of wanted) {
