@@ -327,6 +327,18 @@ import { groups } from '../lib/nav';
     </div>
     <div class="aim" id="aim" hidden aria-hidden="true"><b id="aim-n"></b><span id="aim-d"></span><i>Click to fly there</i><button type="button" class="aim-go" id="aim-go">Fly here</button></div>
     <p class="view-line" id="view-line" aria-hidden="true"></p>
+    <svg class="pull-rings" id="pull-rings" aria-hidden="true" hidden></svg>
+    <section class="pull" id="pull" hidden aria-label="How big is it all">
+      <p class="pull-top"><span class="pull-wide" id="pull-wide"></span><span class="pull-h"><b id="pull-name"></b> <span id="pull-kind"></span></span></p>
+      <p class="pull-line" id="pull-line"></p>
+      <div class="pull-keys">
+        <button type="button" id="pull-play" class="pull-icon" data-says="Pause"></button>
+        <input type="range" id="pull-at" min="0" max="1000" step="1" aria-label="How far out, from the Earth to the oldest light" />
+        <button type="button" id="pull-in" class="pull-step">Closer</button>
+        <button type="button" id="pull-out" class="pull-step">Further</button>
+        <button type="button" id="pull-done" class="pull-icon" data-says="Done" aria-label="Done"></button>
+      </div>
+    </section>
     <p class="hint" id="hint" aria-hidden="true"><span class="fine-only">Drag to go round · Scroll to go closer · Click a world to go there · W A S D to fly</span><span class="coarse-only">Drag to go round · Spread two fingers to go closer · Tap a world, then Fly here</span><span class="brief-only">Drag to go round · Spread to zoom</span></p>
     <section class="tour" id="tour" aria-label="Guided tour" hidden>
       <p class="tour-k" id="tour-k">Stop 1 of 10</p>
@@ -378,6 +390,7 @@ import { groups } from '../lib/nav';
       import { createWorld } from '../lib/v2/engine/world';
       import { GEARS } from '../lib/v2/engine/flight';
       import { VIEWS } from '../lib/v2/engine/views';
+      import { STOPS as FAR_STOPS, stopAt, sAt, wideWords } from '../lib/v2/engine/pull-back';
       import { DRAWN, DRAWN_STAR, drawnStarDisc, DRAWN_PLAIN, DRAWN_POINT, KIND_LABEL, type DrawnKind } from '../data/drawn-from';
       import { SUN_WIDTH_KM } from '../lib/sun';
       import { mountPhoneView, type PhoneView } from '../lib/v2/phone-view';
@@ -618,6 +631,48 @@ import { groups } from '../lib/nav';
         requestAnimationFrame(draw);
       }
       let world: Awaited<ReturnType<typeof createWorld>>;
+      let pullNow: { s: number; playing: boolean; metres: number; waiting: boolean } | undefined, pullStop = -1;
+      const drawRings = (rings: { x: number; y: number; r: number; a: number; name: string }[]) => {
+        const svg = $('pull-rings') as unknown as SVGSVGElement;
+        while (svg.children.length < rings.length) { const g = document.createElementNS(svg.namespaceURI, 'g'); g.append(document.createElementNS(svg.namespaceURI, 'circle'), document.createElementNS(svg.namespaceURI, 'text')); svg.append(g); }
+        [...svg.children].forEach((g, i) => {
+          const ring = rings[i], [c, t] = g.children;
+          g.setAttribute('opacity', ring ? String(ring.a) : '0');
+          if (!ring) return;
+          c.setAttribute('cx', String(ring.x)); c.setAttribute('cy', String(ring.y)); c.setAttribute('r', String(Math.max(1.5, ring.r)));
+           t.setAttribute('y', String(ring.y - Math.max(1.5, ring.r) - 9));
+          t.textContent = `${ring.name} ${ring.r > 3 ? 'in here' : ''}`.trim();
+          // kept whole, however near the edge the ring is
+          const half = (t as SVGTextElement).getComputedTextLength() / 2 + 8;
+          t.setAttribute('x', String(Math.min(innerWidth - half, Math.max(half, ring.x))));
+        });
+      };
+      // the middle of what is clear of the panel
+      const liftPull = () => { const el = $('pull'); if (!el.hidden) world.pullLift((innerHeight - (48 + el.getBoundingClientRect().top)) / 2 / innerHeight); };
+      addEventListener('resize', liftPull);
+      const showPull = (p: typeof pullNow) => {
+        pullNow = p;
+        const el = $('pull');
+        if (el.hidden === !!p) { el.hidden = !p; $('pull-rings').toggleAttribute('hidden', !p); if (p) setTimeout(liftPull, 60); body.classList.toggle('pulling', !!p); if (!p) pullStop = -1; }
+        if (!p) return;
+        const i = stopAt(p.s), stop = FAR_STOPS[i], say = (id: string, t: string) => { if ($(id).textContent !== t) $(id).textContent = t; };
+        say('pull-wide', wideWords(p.metres, innerWidth / innerHeight));
+        say('pull-name', stop.name); say('pull-kind', stop.kind);
+        say('pull-line', p.waiting ? 'Loading what lies ahead' : stop.line);
+        const act = p.playing ? 'Pause' : p.s >= 1 ? 'Again' : 'Play', play = $('pull-play');
+        if (play.dataset.says !== act) { play.dataset.says = act; play.setAttribute('aria-label', act); }
+        drawRings(p.rings ?? []);
+        const bar = $('pull-at') as HTMLInputElement, v = String(Math.round(p.s * 1000));
+        if (bar.value !== v) bar.value = v;
+        bar.setAttribute('aria-valuetext', `${stop.name}: ${wideWords(p.metres, innerWidth / innerHeight)}`);
+        if (i !== pullStop) { pullStop = i; $('said').textContent = `${stop.name}. ${stop.line}. ${stop.kind}.`; }
+      };
+      const startPull = () => {
+        world.pullBack(true);
+        if (!reducedNow()) world.pullPlay(true);
+        const u = new URL(location.href); for (const k of ['go', 'd', 'view']) u.searchParams.delete(k); u.searchParams.set('pull', '1'); history.replaceState(history.state, '', u);
+      };
+      const endPull = () => { world.pullBack(false); showPull(undefined); const u = new URL(location.href); u.searchParams.delete('pull'); history.replaceState(history.state, '', u); };
       let moonLayer: { setOrbits(on: boolean): void } | null = null;
       // on a touch screen a tap on a world selects it and a card offers Fly here; with a mouse a click flies at once
       const coarse = matchMedia('(pointer: coarse)').matches;
@@ -693,6 +748,7 @@ import { groups } from '../lib/nav';
               const beside = here && !!world?.besidePlanet;
               if (!beside && r.mode !== 'cruise') skyView = 'day'; // not on the way round to the other view
               body.classList.toggle('viewing', !!r.viewing);
+              showPull(r.pull);
               // a phone has no room for the note: the view's one line shows as you arrive, then leaves the picture alone
               { const line = $('view-line'), text = r.viewing && narrow.matches ? r.note ?? '' : '';
                 if ((line.dataset.t ?? '') !== text) { line.dataset.t = text; clearTimeout(viewT); if (text) line.textContent = text; line.classList.toggle('show', !!text); if (text) viewT = window.setTimeout(() => line.classList.remove('show'), 9000); } }
@@ -930,6 +986,9 @@ import { groups } from '../lib/nav';
           b.addEventListener('click', () => { shutPops(); world.showView(v.id); const u = new URL(location.href); u.searchParams.delete('go'); u.searchParams.delete('d'); u.searchParams.set('view', v.id); history.replaceState(history.state, '', u); ($('space') as HTMLElement).focus({ preventScroll: true }); $('said').textContent = `${v.name}. ${v.why}.`; });
           row.appendChild(b);
         }
+        const far = document.createElement('button'); far.type = 'button'; far.textContent = 'How big is it all';
+        far.addEventListener('click', () => { shutPops(); startPull(); ($('pull-play') as HTMLElement).focus({ preventScroll: true }); });
+        row.prepend(far);
         list.prepend(h, row); }
       // search: type a name, go there. Places and the named stars of the catalogue.
       const find = document.createElement('input');
@@ -1180,6 +1239,24 @@ import { groups } from '../lib/nav';
       $('tour-back').addEventListener('click', () => tourShow(tourAt - 1));
       $('tour-stop').addEventListener('click', tourStop);
       addEventListener('keydown', (e) => { if (e.key === 'Escape' && !tourEl.hidden && world.mode !== 'free') tourStop(); });
+
+      // ---- How big is it all: the panel that drives the pull back
+      $('pull-play').addEventListener('click', () => world.pullPlay(!pullNow?.playing));
+      $('pull-at').addEventListener('input', (e) => world.pullTo(Number((e.target as HTMLInputElement).value) / 1000));
+      // one stop nearer or further: a jump, behind the same quick dip as Skip ahead
+      const pullStep = (by: number) => {
+        if (!pullNow) return;
+        const at = FAR_STOPS.map((x) => sAt(x.at)), s = pullNow.s;
+        const to = by > 0 ? at.find((x) => x > s + 0.004) : [...at].reverse().find((x) => x < s - 0.004);
+        if (to === undefined) return;
+        const v = $('veil'); v.classList.remove('lift'); void v.offsetWidth; v.classList.add('lift');
+        world.pullTo(to);
+      };
+      $('pull-in').addEventListener('click', () => pullStep(-1));
+      $('pull-out').addEventListener('click', () => pullStep(1));
+      $('pull-done').addEventListener('click', () => { endPull(); ($('space') as HTMLElement).focus({ preventScroll: true }); });
+      addEventListener('keydown', (e) => { if (e.key === 'Escape' && pullNow) { e.preventDefault(); endPull(); } });
+      $('space').addEventListener('wheel', (e) => { if (pullNow) world.pullTo(pullNow.s + (e as WheelEvent).deltaY / 4000); }, { passive: true });
       (window as unknown as { __tourStart?: () => void }).__tourStart = tourStart;
 
       // View: sizes, motion, the map, flying yourself
@@ -1566,7 +1643,7 @@ import { groups } from '../lib/nav';
         body.classList.add('in');
         if (!prefs.entered) { prefs.entered = true; save(); }
         // a link to somewhere (?go=saturn) goes straight there; the way in past Mars is for visitors who came with no destination
-        setTimeout(() => { const g = params.get('go'); wentDirect = world.enter(5, g && !g.startsWith('star:') && !params.has('d') ? g : undefined); const v = params.get('view'); if (v) wentDirect = world.showView(v) || wentDirect; }, reducedNow() ? 300 : 700);
+        setTimeout(() => { const g = params.get('go'); wentDirect = world.enter(5, g && !g.startsWith('star:') && !params.has('d') ? g : undefined); const v = params.get('view'); if (v) wentDirect = world.showView(v) || wentDirect; else if (params.has('pull')) { startPull(); wentDirect = true; } }, reducedNow() ? 300 : 700);
       }
       ap.addEventListener('click', go);
       if (document.documentElement.classList.contains('quick')) setTimeout(go, 250);
@@ -1815,6 +1892,30 @@ import { groups } from '../lib/nav';
       .ride-map[hidden] { display: none; }
       /* a view is a photograph: the small map and the scale step out of it */
       body.viewing .minimap, body.viewing .scale { visibility: hidden; }
+      /* How big is it all: only the picture and its own panel */
+      body.pulling :is(#place, .crumbs, .clock, .minimap, .back-chip, .hud, .controls, .scale, .eta, .coach, .aim, .hint, .view-line, .sys-compare, .pad, .gen, #gen, .tech, .illus, .margin-tab) { visibility: hidden; }
+      .pull { position: fixed; z-index: 30; left: 12px; right: 12px; bottom: max(8px, env(safe-area-inset-bottom)); max-width: 42rem; margin: 0 auto; padding: 8px 12px 4px; border-radius: 14px; background: rgb(7 8 13 / .72); text-align: center; color: var(--ink); }
+      .pull[hidden], .pull-rings[hidden] { display: none; }
+      .pull p { margin: 0; }
+      .pull-top { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; column-gap: 14px; }
+      .pull-wide { font-family: var(--serif); font-size: 1.25rem; line-height: 1.3; }
+      .pull-h { font-size: .875rem; } .pull-h span { color: var(--warm); margin-left: 6px; font-size: .8125rem; }
+      .pull-line { font-size: .8125rem; color: #c9c5bc; }
+      .pull-keys { display: flex; align-items: center; gap: 8px; }
+      .pull input { flex: 1; min-width: 0; accent-color: var(--warm); height: 44px; margin: 0; }
+      .pull-keys button { min-height: 36px; min-width: 44px; padding: 0 12px; border: 1px solid rgb(235 230 219 / .22); border-radius: 18px; background: none; color: var(--ink); font: inherit; font-size: .8125rem; cursor: pointer; }
+      .pull-keys .pull-icon { padding: 0; }
+      .pull-icon::before { content: ''; display: block; margin: auto; width: 12px; height: 12px; background: currentColor; }
+      #pull-play[data-says='Pause']::before { clip-path: polygon(8% 0, 38% 0, 38% 100%, 8% 100%, 8% 0, 62% 0, 92% 0, 92% 100%, 62% 100%, 62% 0); }
+      #pull-play[data-says='Play']::before, #pull-play[data-says='Again']::before { clip-path: polygon(12% 0, 100% 50%, 12% 100%); }
+      #pull-done::before { clip-path: polygon(12% 0, 50% 38%, 88% 0, 100% 12%, 62% 50%, 100% 88%, 88% 100%, 50% 62%, 12% 100%, 0 88%, 38% 50%, 0 12%); }
+      @media (max-width: 600px), (max-height: 500px) {
+        .pull-line, .pull-keys .pull-step { display: none; }
+        .pull-keys button { min-height: 44px; border: 0; }
+      }
+      .pull-rings { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; overflow: visible; }
+      .pull-rings circle { fill: none; stroke: var(--warm); stroke-width: 1.25; }
+      .pull-rings text { fill: var(--ink); font-size: 13px; text-anchor: middle; paint-order: stroke; stroke: #07080d; stroke-width: 3px; }
       .view-line { position: fixed; left: 20px; right: 20px; bottom: 96px; width: fit-content; max-width: calc(100% - 40px); margin: 0 auto; padding: 8px 12px; border-radius: 10px; background: rgb(7 8 13 / .72); text-align: center; font-size: .875rem; line-height: 1.4; color: var(--ink); text-shadow: 0 0 6px #000, 0 0 2px #000; pointer-events: none; opacity: 0; transition: opacity .6s; }
       .view-line.show { opacity: 1; }
       body.coaching .view-line { bottom: 150px; } /* above the first-visit tips, which stand in the same place */

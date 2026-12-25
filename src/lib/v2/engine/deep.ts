@@ -256,6 +256,8 @@ function discAxes(ra: number, dec: number, paDeg: number, inclDeg: number): [V3,
 }
 
 export interface DeepView {
+  /** no constellation figures or their names: a pull straight out is not a look at the night sky */
+  pulling?: boolean;
   /** the camera, metres from the Sun */
   cam: V3;
   quaternion: THREE.Quaternion;
@@ -996,7 +998,8 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     restGain.value = upTo('stars');
     unplacedGain.value = 1 - smooth(0.05, 0.5, dS);
     // the oldest light shows only from far outside everything else
-    const cm = smooth(5e9, 1.6e10, dS) * upTo('cmb');
+    // on the pull back the sphere waits until the camera is outside it: passing through, it would be a screenful of noise
+    const cm = (view.pulling ? smooth(CMB_PC * 1.5, CMB_PC * 2.25, dS) : smooth(5e9, 1.6e10, dS)) * upTo('cmb');
     cmbGain.value = cm * 0.9;
     cmb.visible = cm > 0.001;
     if (cmb.visible) {
@@ -1011,8 +1014,21 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     // the figures from beyond the planets, fading from the Oort cloud outwards (0.5 parsec) and gone by 5 parsecs, before they turn into a tangle
     figGain.value = smooth(150 * AUpc, 2000 * AUpc, dS) * (0.04 + 0.13 * (1 - smooth(1, 12, dS))) * (1 - smooth(0.5, 5, dS));
     // the patterns hold only as seen from near the Sun, so none is drawn beside another star
-    if (view.discs?.length) figGain.value = 0;
+    if (view.discs?.length || view.pulling) figGain.value = 0;
     if (figures) figures.visible = figGain.value > 0.002;
+    if (view.pulling) {
+      // one unbroken pull back (pull-back.ts) shows the same things differently, so that nothing misleads or burns out:
+      // the two drawn clouds round the Sun are faint, so neither passes for stars
+      kuiperGain.value *= 0.7;
+      oortGain.value *= 0.65 * (1 - smooth(0.6, 2.5, dS));
+      // the model of the galaxy waits until the camera is well clear of it: from among its clouds it is a grey wall
+      const clear = smooth(2800, 7500, dS) * (1 - 0.6 * smooth(2e5, 1.5e6, dS));
+      galGain.value *= clear; lgGain.value *= clear;
+      // and the survey dims as it shrinks, so it does not burn to a white knot over where we are
+      const small = smooth(3e8, 4e9, dS);
+      webGain.value *= 1 - 0.96 * small;
+      homeGain.value *= 1 - 0.75 * small;
+    }
     for (const x of gated) x.s.visible = x.g.value > 0.002;
 
     // ---- names
@@ -1061,7 +1077,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
       for (const s of scored.slice(0, 12)) if (s.i !== hidden.value && !view.skip?.includes(s.i)) tag(s.name, s.d, starsOn * (1 - smooth(0.5, 2.2, s.m)) + 0.25 * starsOn, view, view.planets?.(s.p) ? 'host' : 'star', `star:${s.i}`);
     }
     // the constellations' names, while the figures still look like themselves
-    const figOn = view.discs?.length ? 0 : smooth(150 * AUpc, 2000 * AUpc, dS) * (1 - smooth(1, 4, dS));
+    const figOn = view.discs?.length || view.pulling ? 0 : smooth(150 * AUpc, 2000 * AUpc, dS) * (1 - smooth(1, 4, dS));
     if (figOn > 0.02 && figNames.length) {
       for (const fg of figNames) {
         let x = 0, y = 0, z = 0;
