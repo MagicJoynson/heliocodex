@@ -657,7 +657,7 @@ import { groups } from '../lib/nav';
         if (!p) return;
         const i = stopAt(p.s), stop = FAR_STOPS[i], say = (id: string, t: string) => { if ($(id).textContent !== t) $(id).textContent = t; };
         say('pull-wide', wideWords(p.metres, innerWidth / innerHeight));
-        say('pull-name', stop.name); say('pull-kind', stop.kind);
+        say('pull-name', stop.name); say('pull-kind', stop.kind + (stop.key && matchMedia('(max-width: 600px)').matches ? ` · ${stop.key}` : ''));
         say('pull-line', p.waiting ? 'Loading what lies ahead' : stop.line);
         const act = p.playing ? 'Pause' : p.s >= 1 ? 'Again' : 'Play', play = $('pull-play');
         if (play.dataset.says !== act) { play.dataset.says = act; play.setAttribute('aria-label', act); }

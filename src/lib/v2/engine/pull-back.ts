@@ -11,7 +11,7 @@ export const FROM = 7.45, TO = 27.02;
 export const SECONDS = 64;
 
 /** `at` is where the step buttons stop; `from` is where the words change, which is when the thing comes into the picture */
-export interface Stop { from: number; at: number; name: string; line: string; kind: 'Measured' | 'Drawn' }
+export interface Stop { from: number; at: number; name: string; line: string; kind: 'Measured' | 'Drawn'; /** what a colour means, for a phone, which has no room for the line */ key?: string }
 export const STOPS: Stop[] = [
   { from: FROM, at: FROM, name: 'The Earth', line: '12,742 km across', kind: 'Measured' },
   { from: 8.3, at: 8.95, name: 'The Moon', line: 'About thirty Earths away', kind: 'Measured' },
@@ -19,12 +19,12 @@ export const STOPS: Stop[] = [
   { from: 12.2, at: 13.0, name: 'The planets', line: 'Neptune’s path is 9 billion km across', kind: 'Measured' },
   { from: 13.5, at: 14.0, name: 'The Kuiper belt', line: 'Icy bodies past Neptune. The dots show where they lie, not each one', kind: 'Drawn' },
   { from: 14.6, at: 15.6, name: 'The Oort cloud', line: 'Comets thought to surround the Sun. Nobody has seen the cloud', kind: 'Drawn' },
-  { from: 16.55, at: 17.2, name: 'The nearest stars', line: 'The closest is 4.2 light years off', kind: 'Measured' },
-  { from: 17.9, at: 18.6, name: 'Our night sky', line: 'Each point is a star from the catalogue', kind: 'Measured' },
+  { from: 16.55, at: 17.2, name: 'The nearest stars', line: 'The closest is 4.2 light years off. Gold stars have known planets', kind: 'Measured', key: 'gold: has planets' },
+  { from: 17.9, at: 18.6, name: 'Our night sky', line: 'Points are catalogue stars. Gold ones have known planets', kind: 'Measured', key: 'gold: has planets' },
   { from: 20.05, at: 21.15, name: 'The Milky Way', line: 'No one has seen it from outside. Its shape is worked out from within', kind: 'Drawn' },
   { from: 21.9, at: 22.52, name: 'The nearby galaxies', line: 'Their shapes are drawn, their places measured', kind: 'Drawn' },
   { from: 23.3, at: 24.68, name: 'Galaxies', line: 'Each point is a galaxy the Sloan survey measured. Black sky was not surveyed', kind: 'Measured' },
-  { from: 26.8, at: TO, name: 'The oldest light', line: 'Mapped by the WMAP spacecraft, drawn on a sphere 46 billion light years out', kind: 'Drawn' },
+  { from: 26.05, at: TO, name: 'The oldest light', line: 'Mapped by the WMAP spacecraft. Drawn on a sphere 46 billion light years out', kind: 'Measured' },
 ];
 export const logAt = (s: number) => FROM + (TO - FROM) * Math.min(1, Math.max(0, s));
 export const sAt = (log: number) => (log - FROM) / (TO - FROM);
@@ -50,7 +50,7 @@ export const RINGS: Ring[] = [
 ];
 
 export interface Way {
-  centres: { earth: () => V3; sun: () => V3; galaxy: () => V3; web: () => V3 };
+  centres: { earth: () => V3; sun: () => V3; galaxy: () => V3; group: () => V3; web: () => V3 };
   /** at each distance, the way out from what is looked at, and which way is up in the picture */
   views: { at: number; dir: () => V3; up: () => V3 }[];
 }
@@ -60,10 +60,12 @@ const quat = (dir: V3, up: V3) => new THREE.Quaternion().setFromRotationMatrix(n
 
 /** where to stand a share `s` of the way out */
 export function frameAt(way: Way, s: number): { eye: V3; look: V3; up: V3; metres: number } {
-  const log = logAt(s), metres = 10 ** log, { earth, sun, galaxy, web } = way.centres;
+  const log = logAt(s), metres = 10 ** log, { earth, sun, galaxy, group, web } = way.centres;
   const towards = (from: V3, to: V3, a: number, b: number) => add(from, scale(sub(to, from), smooth(a, b, log)));
   let centre = towards(earth(), sun(), 10.3, 12);
   centre = towards(centre, galaxy(), 19.9, 21.3);
+  // half way to Andromeda, so that the two great galaxies face each other
+  centre = towards(centre, group(), 21.6, 22.35);
   centre = towards(centre, web(), 23.9, 25.4);
   centre = towards(centre, sun(), 25.9, TO);
   const v = way.views;

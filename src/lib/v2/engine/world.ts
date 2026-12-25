@@ -1244,7 +1244,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     // the finger of planet hosts that points away from us is real: it is the one patch of sky the Kepler telescope watched
     if (pb && pb.metres > 1.2e19 && pb.metres < 2.5e20) extra.push({ text: o.canvas.clientWidth < 600 ? 'Where Kepler looked' : 'Where the Kepler telescope looked', go: 'night-sky', dir: sub(add(sunPos, scale(radecToEngine(290.67, 44.5), 650 * PC)), cam), hot: false, alpha: 0.95 });
     const faces = [...starFaces, ...(() => { const here = systems.near(cam); return here ? systems.ids().filter((q) => q.startsWith(`${here.id}.`)).map((q) => { const d = sub(posOf(q), cam); return { dir: norm(d), ang: Math.asin(Math.min(1, radOf(q) / len(d))) }; }) : []; })()] ;
-    deep.update({ pulling: !!pb, cam, quaternion: camera.quaternion, fovDeg: camera.fov, heightPx: o.canvas.clientHeight, widthPx: o.canvas.clientWidth, starGain: sky.starGain.value, extra: view ? [] : extra.filter((x) => x.alpha > 0.01), trip: cruising ? focusKey : '', tripAt, plate: !!systems.near(cam)?.rings, behind: systems.behindRings(cam), planets: systems.near(cam) ? undefined : exo.holds, quiet: !!view || !!systems.near(cam), bare: fine, skip: systems.sights(cam).flatMap((x) => x.catalogueNames.map((n) => deep.starIndex(n))),
+    rings = pb ? ringsNow(cam) : [];
+    deep.update({ pulling: !!pb, keep: rings.map((g) => { const half = g.name.length * 3.3 + 30, y = g.y - Math.max(1.5, g.r) - 13; return { left: g.x - half, right: g.x + half, top: y - 9, bottom: y + 9 }; }), cam, quaternion: camera.quaternion, fovDeg: camera.fov, heightPx: o.canvas.clientHeight, widthPx: o.canvas.clientWidth, starGain: sky.starGain.value, extra: view ? [] : extra.filter((x) => x.alpha > 0.01), trip: cruising ? focusKey : '', tripAt, plate: !!systems.near(cam)?.rings, behind: systems.behindRings(cam), planets: systems.near(cam) ? undefined : exo.holds, quiet: !!view || !!systems.near(cam), bare: fine, skip: systems.sights(cam).flatMap((x) => x.catalogueNames.map((n) => deep.starIndex(n))),
       // no far-off name is written across a star's face, nor across a world of the system you are in
       discs: faces });
     exo.update({ cam, quaternion: camera.quaternion, fovDeg: camera.fov, heightPx: o.canvas.clientHeight, widthPx: o.canvas.clientWidth, discs: faces, quiet: !!systems.near(cam) });
@@ -1438,7 +1439,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     const around = f.mode === 'free' ? circleTarget() : null, held = around?.focus ?? flight.target;
     const above = Math.max(0, len(sub(held.centre(), cam)) - held.radius - (held.radius > 0 ? held.ground?.(norm(sub(cam, held.centre()))) ?? 0 : 0));
     o.onReadout?.({
-      ...(pb ? { pull: { ...pb, rings: ringsNow(flight.pos) } } : {}),
+      ...(pb ? { pull: { ...pb, rings } } : {}),
       alt: f.alt, speed: f.speed, closing: f.closing, coasting: f.coasting, gear: flight.gear, mode: f.mode, arriving: f.arriving, secsLeft: f.secsLeft,
       turning: f.turning, toGo: f.toGo, winding: f.winding, gone: f.gone, endFromSun: f.endFromSun,
       target: farNow ? PLACE_NAMES[farNow.id] : systems.name(nearId) ?? craft.name(nearId) ?? system.body(nearId)?.name ?? nearId,
@@ -1475,7 +1476,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     const north = () => fromAbove(90), up = (): V3 => fromAbove(-55);
     const view = (at: number, id: string, u: () => V3) => ({ at, dir: () => PLACES[id].dir(), up: u });
     return {
-      centres: { earth: () => posOf('earth'), sun: () => sunPos, galaxy: () => scale(GAL_CENTRE, PC), web: () => WEB_MID },
+      centres: { earth: () => posOf('earth'), sun: () => sunPos, galaxy: () => scale(GAL_CENTRE, PC), group: () => scale(deep.lgCentre() ?? GAL_CENTRE, PC), web: () => WEB_MID },
       views: [
         { at: FROM, dir: towardsSun, up: north }, { at: 9.2, dir: towardsSun, up: north },
         view(11.4, 'solar-system', north), view(13.4, 'solar-system', north),
@@ -1488,6 +1489,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   let pb: { s: number; playing: boolean; metres: number; waiting: boolean } | null = null;
   // how far above the middle of the screen the thing looked at should sit (a share of the height), clear of the panel
   let lift = 0;
+  let rings: ReturnType<typeof ringsNow> = [];
   const holdPull = () => {
     const f = frameAt(way, pb!.s), a = Math.atan(2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * lift);
     pb!.metres = f.metres;

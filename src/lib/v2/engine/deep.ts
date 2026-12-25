@@ -258,6 +258,8 @@ function discAxes(ra: number, dec: number, paDeg: number, inclDeg: number): [V3,
 export interface DeepView {
   /** no constellation figures or their names: a pull straight out is not a look at the night sky */
   pulling?: boolean;
+  /** strips of the screen something else has written on (the pull back's ring names): no name is put across one */
+  keep?: { left: number; right: number; top: number; bottom: number }[];
   /** the camera, metres from the Sun */
   cam: V3;
   quaternion: THREE.Quaternion;
@@ -794,12 +796,13 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     for (let i = 0; i <= 12; i++) { const t = i / 12, px = l[0] + (l[2] - l[0]) * t, py = l[1] + (l[3] - l[1]) * t; if (avoid.some((r) => !r.ring && px > r.left && px < r.right && py > r.top && py < r.bottom)) return true; }
     return false;
   };
+  let keep: NonNullable<DeepView['keep']> = [];
   /** is this strip of the screen free of the names already placed, the lines to them, and the page's own panels? */
   const free = (bx: number, y: number, w: number, gap = 17) => {
     for (const r of placed) if (bx < r[0] + r[2] + 4 && bx + w + 4 > r[0] && Math.abs(y - r[1]) < gap) return false;
     // nor across a line already drawn from a world to its name
     for (const l of lines) if (crosses(l, bx, y, w)) return false;
-    for (const r of avoid) if (bx < r.right && bx + w > r.left && y + 8 > r.top && y - 8 < r.bottom) return false;
+    for (const list of [avoid, keep]) for (const r of list) if (bx < r.right && bx + w > r.left && y + 8 > r.top && y - 8 < r.bottom) return false;
     return true;
   };
   // thin lines from a world to its name, for when the name has had to be set to one side
@@ -830,7 +833,8 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     if (set && off) x += off[0];
     // how wide the name is drawn (a mono face, CH a letter), so two names never touch and none runs off the edge
     const fig = kind === 'constellation';
-    const w = text.length * (fig ? 10.7 : CH) + (fig ? 0 : 14);
+    const air = view.pulling && !set && !fig ? 7 : 0; // on the pull back a name stands a little clear of its own dot
+    const w = text.length * (fig ? 10.7 : CH) + (fig ? 0 : 14) + air;
     const limit = view.widthPx - 56 - notchR; // the Codex tab covers the right edge
     if (fig) x -= w / 2;
     // a name that would run past the right edge sits to the left of its dot instead; one that cannot fit either way is left out
@@ -871,7 +875,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     el.style.borderRadius = plate ? '999px' : '';
     el.style.pointerEvents = go && alpha > 0.35 ? 'auto' : 'none';
     el.style.cursor = go ? 'pointer' : '';
-    el.style.padding = fig ? (go ? '7px 8px' : '0') : flip ? (go ? '7px 12px 7px 8px' : '0 12px 0 0') : (go ? '7px 8px 7px 12px' : '0 0 0 12px');
+    el.style.padding = fig ? (go ? '7px 8px' : '0') : flip ? (go ? `7px ${12 + air}px 7px 8px` : `0 ${12 + air}px 0 0`) : (go ? `7px 8px 7px ${12 + air}px` : `0 0 0 ${12 + air}px`);
     el.style.display = '';
     const ink = fig ? 'rgba(160,185,215,.7)' : kind === 'host' ? '#ffd294' : kind === 'cluster' || kind === 'group' ? 'rgba(244,240,231,.96)' : 'rgba(236,231,220,.72)';
     const sig = `${kind}|${flip ? 1 : 0}|${set || nudge ? 1 : 0}`;
@@ -973,6 +977,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
 
   /** each frame, from the camera (metres from the Sun) */
   function update(view: DeepView) {
+    keep = view.keep ?? [];
     const c: V3 = [view.cam[0] / PC, view.cam[1] / PC, view.cam[2] / PC];
     camPc.value.set(c[0], c[1], c[2]);
     pxPerRad.value = view.heightPx / (2 * Math.tan(THREE.MathUtils.degToRad(view.fovDeg / 2)));
@@ -998,8 +1003,8 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     restGain.value = upTo('stars');
     unplacedGain.value = 1 - smooth(0.05, 0.5, dS);
     // the oldest light shows only from far outside everything else
-    // on the pull back the sphere waits until the camera is outside it: passing through, it would be a screenful of noise
-    const cm = (view.pulling ? smooth(CMB_PC * 1.5, CMB_PC * 2.25, dS) : smooth(5e9, 1.6e10, dS)) * upTo('cmb');
+    // on the pull back it first glows faintly all round us, and comes up in full once the camera has passed out through it
+    const cm = (view.pulling ? 0.22 * smooth(2.5e9, 6e9, dS) + 0.78 * smooth(CMB_PC * 0.95, CMB_PC * 1.8, dS) : smooth(5e9, 1.6e10, dS)) * upTo('cmb');
     cmbGain.value = cm * 0.9;
     cmb.visible = cm > 0.001;
     if (cmb.visible) {
@@ -1022,7 +1027,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
       kuiperGain.value *= 0.7;
       oortGain.value *= 0.65 * (1 - smooth(0.6, 2.5, dS));
       // the model of the galaxy waits until the camera is well clear of it: from among its clouds it is a grey wall
-      const clear = smooth(2800, 7500, dS) * (1 - 0.6 * smooth(2e5, 1.5e6, dS));
+      const clear = smooth(2800, 7500, dS) * (1 - 0.82 * smooth(1.2e5, 7e5, dS));
       galGain.value *= clear; lgGain.value *= clear;
       // and the survey dims as it shrinks, so it does not burn to a white knot over where we are
       const small = smooth(3e8, 4e9, dS);
@@ -1086,7 +1091,11 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
       }
     }
     // our galaxy and its neighbours
-    tag('The Milky Way', rel(mwCentreLabel), smooth(1.2e4, 3e4, dS) * (1 - smooth(4e6, 2e7, dS)), view, 'galaxy', 'milky-way');
+    {
+      // on the pull back its name stands above the disc, not on its bright middle
+      const R = view.pulling ? (16_000 / Math.max(1, len(rel(mwCentreLabel)))) * pxPerRad.value : 0;
+      tag('The Milky Way', rel(mwCentreLabel), smooth(1.2e4, 3e4, dS) * (1 - smooth(4e6, 2e7, dS)), view, 'galaxy', 'milky-way', false, view.pulling ? [-40, -Math.min(170, R * 0.7 + 24)] : undefined);
+    }
     if (lg.length) {
       for (const n of ['Andromeda', 'Triangulum', 'LMC', 'SMC']) {
         const g = lg.find((x) => x.name === n);
@@ -1108,8 +1117,8 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     const up = new THREE.Vector3(0, 1, 0).applyQuaternion(view.quaternion);
     const toSun = norm(scale(c, -1));
     const limbDir = norm(add(scale([up.x, up.y, up.z], 1), scale(toSun, -(up.x * toSun[0] + up.y * toSun[1] + up.z * toSun[2]))));
-    tag('The oldest light, from 46 billion light years away', rel(scale(limbDir, CMB_PC * 1.02)), cm * 0.9, view, 'cmb');
-    tag('We are here', rel([0, 0, 0]), smooth(4e9, 1.2e10, dS), view, 'here');
+    tag('The oldest light, from 46 billion light years away', rel(scale(limbDir, CMB_PC * 1.02)), view.pulling && dS < CMB_PC * 1.5 ? 0 : cm * 0.9, view, 'cmb');
+    tag('We are here', rel([0, 0, 0]), smooth(4e9, 1.2e10, dS), view, 'here', '', false, view.pulling ? [24, -28] : undefined);
     for (let i = shown; i < pool.length; i++) if (pool[i].style.display !== 'none') pool[i].style.display = 'none';
     for (let i = ledN; i < leaders.length; i++) if (leaders[i].style.display !== 'none') leaders[i].style.display = 'none';
   }
