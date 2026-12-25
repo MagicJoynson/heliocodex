@@ -62,7 +62,8 @@ function prepare(all: Entry[]): Prepared[] {
   let p = prepared.get(all);
   if (!p) {
     p = all.map((e) => {
-      const name = norm(e[0]), also = e[3] ? norm(e[3]) : '';
+      // A fact's heading is only its opening words, so typing "Venus" must not bring up every fact that begins with it: a fact is found by its text alone.
+      const name = e[1] === 'Fact' ? '' : norm(e[0]), also = e[3] ? norm(e[3]) : '';
       const nameWords = name.split(/[\s-]+/), alsoWords = also ? also.split(/\s+/) : [];
       return { name, also, nameWords, alsoWords, words: [...nameWords, ...alsoWords], joined: name.replace(/[\s-]+/g, ''), ...splitText(e[4]) };
     });

@@ -53,6 +53,10 @@ test('the 3D link of a glossary term is named for the place it flies to', () => 
   const g = all.find((e) => e[1] === 'Glossary' && e[0] === 'Andromeda Galaxy' && e[5]);
   if (g) assert.equal(extras(all, g).goName, 'the Local Group');
 });
+test('a small fact is found by its own words, and does not crowd out the world it is about', () => {
+  assert.equal(rank(all, 'rugby ball', 8)[0]?.[2], '/learn/facts#haumea-spin');
+  assert.ok(!rank(all, 'venus', 5).some((e) => e[1] === 'Fact'), rank(all, 'venus', 5).map((e) => e[0]).join(', '));
+});
 test('short words are not guessed at', () => assert.equal(rank(all, 'xyq').length, 0));
 test('catalogue numbers are matched as typed only', () => assert.ok(rank(all, 'HD 99999999').length === 0));
 test('empty query gives nothing', () => assert.equal(rank(all, '   ').length, 0));

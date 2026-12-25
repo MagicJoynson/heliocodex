@@ -50,8 +50,6 @@ body:has(.reading) { background: #0b0b0c; }
 .prose ul { margin: 0 0 1.05em; padding: 0; list-style: none; }
 .prose li { padding-left: 1.3em; position: relative; margin-bottom: .3em; }
 .prose li::before { content: ''; position: absolute; left: .15em; top: .78em; width: .5em; height: 1px; background: var(--ink-faint); }
-/* entries that open with their own title and a rule above need no dash */
-.prose .craft-list li::before { content: none; }
 .prose table { width: 100%; border-collapse: collapse; margin: 1.5em 0 1.7em; font-size: 1rem; line-height: 1.4; }
 .prose th { font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); text-align: left; padding: 0 .9rem .55rem 0; border-bottom: 1px solid var(--rule); vertical-align: bottom; }
 .prose td { padding: .55rem .9rem .55rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
