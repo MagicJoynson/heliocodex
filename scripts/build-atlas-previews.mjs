@@ -12,8 +12,8 @@ const CHARTS = [['earth', 0], ['jupiter', 0], ['solar-system', 1], ['small-bodie
 // them on the day the picture was taken. A body at the middle of its own chart has no lettering there, so it is given.
 const NAMES = {
   earth: ['The Moon', ['Earth', 50, 56]],
-  jupiter: ['Io', 'Europa', 'Ganymede', 'Callisto', ['Jupiter', 50, 56]],
-  'solar-system': ['Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto', 'Eris'],
+  jupiter: ['Io', 'Ganymede', 'Callisto', ['Jupiter', 50, 56]],
+  'solar-system': ['Jupiter', 'Saturn', 'Neptune', 'Pluto', 'Eris'],
   'small-bodies': ['Earth', 'Mars', 'Eros', 'Bennu'],
   stars: ['The Sun', 'Sirius', 'Alpha Centauri', 'Altair', 'Procyon'],
   galaxies: ['The Sun', 'The centre'],
@@ -37,9 +37,12 @@ for (const [id, n] of CHARTS) {
       return [w, pc((r.x + r.width / 2 - box.x) / box.width), pc((r.y + r.height / 2 - box.y) / box.height)];
     });
   }, NAMES[id]);
+  // lifted a little so that it does not touch the Sun's name under it
+  for (const name of placed[id]) if (name[0] === 'Alpha Centauri') name[2] = Math.round((name[2] - 3) * 10) / 10;
+  for (const name of placed[id]) if (name[0] === 'The centre') [name[1], name[2]] = [64, 47]; // beside the bright bar, not on it
   await page.addStyleTag({ content: 'main svg text { display: none !important } main svg .scale, main svg .leads { display: none }' });
   const shot = await plate.screenshot();
-  const info = await sharp(shot).resize(800, 800).webp({ quality: 80 }).toFile(`public/img/atlas/${id}.webp`);
+  const info = await sharp(shot).resize(800, 800).linear(1.7, -8).webp({ quality: 80 }).toFile(`public/img/atlas/${id}.webp`);
   console.log(id, Math.round(info.size / 1024), 'KB');
 }
 writeFileSync('src/data/atlas-preview-names.json', `${JSON.stringify(placed)}\n`);

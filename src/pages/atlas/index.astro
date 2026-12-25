@@ -85,7 +85,9 @@ const KNOWN = { theory: 'Never seen. This comes from theory.', derived: 'Worked 
     .previews a { display: block; text-decoration: none; }
     .previews img { display: block; width: 100%; height: auto; }
     .previews .pv-pic { display: block; position: relative; }
-    .previews .pv-on { display: none; }
+    .previews .pv-on { display: none; position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font: 400 .875rem/1.2 var(--r-serif); color: var(--ink); text-shadow: 0 0 4px #0b0b0c, 0 0 2px #0b0b0c, 0 0 2px #0b0b0c; }
+    /* narrower than this the drawings are too small on a wide layout for names not to crowd them */
+    @media (min-width: 1100px) { .previews .pv-on { display: block; } }
     .previews .pv-name { display: block; margin-top: .7rem; font: 300 1.4rem/1.25 var(--r-serif); color: var(--ink); }
     .previews .pv-far { display: block; font: 300 1rem/1.45 var(--r-serif); color: var(--ink-soft); }
     .previews a:hover .pv-name { color: var(--accent); }
@@ -95,7 +97,7 @@ const KNOWN = { theory: 'Never seen. This comes from theory.', derived: 'Worked 
       .previews li:nth-child(n) { grid-column: 1; width: 75%; }
       .previews li:nth-child(2) { width: 80%; } .previews li:nth-child(3) { width: 85%; } .previews li:nth-child(4) { width: 90%; }
       .previews li:nth-child(5) { width: 95%; } .previews li:nth-child(6) { width: 100%; }
-      .previews .pv-on { display: block; position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font: 400 .875rem/1.2 var(--r-serif); color: var(--ink); text-shadow: 0 0 4px #0b0b0c, 0 0 2px #0b0b0c, 0 0 2px #0b0b0c; }
+      .previews .pv-on { display: block; }
       .previews .pv-name { font-size: 1.25rem; } .previews .pv-far { font-size: 1rem; }
     }
   </style>
