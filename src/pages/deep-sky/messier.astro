@@ -13,7 +13,7 @@ const rows = DEEP_SKY.filter((d) => d.m)
     return { d, m: d.m!, ly: d.ly, dist: c ? `${c.value} ${c.unit ?? ''}`.trim() : '', family: family(d.kind), own, says: own ? d.name.replace(/^The /, '') : d.kind.replace('lenticular galaxy', 'lenticular'), shape: (SHAPES as Record<string, number>)[d.m!] };
   })
   .sort((a, b) => a.m - b.m);
-const FILTERS = [['all', 'All'], ['galaxy', 'Galaxies'], ['nebula', 'Nebulae'], ['cluster', 'Star clusters']] as const;
+const FILTERS = [['all', 'All'], ['galaxy', 'Galaxies'], ['nebula', 'Nebulae'], ['cluster', 'Clusters']] as const;
 // A phone asks for a little less than its screen could show (21vw for a 33vw picture), which keeps the first screens at about 500 KB.
 const absent = Array.from({ length: 110 }, (_, i) => i + 1).filter((n) => !rows.some((r) => r.m === n));
 ---
@@ -39,7 +39,7 @@ const absent = Array.from({ length: 110 }, (_, i) => i + 1).filter((n) => !rows.
     {rows.map((r) => (
       <li data-family={r.family} class:list={{ wide: r.shape > 1.32 }} style={`--a:${r.shape}`}>
         <a href={`/deep-sky/${r.d.id}`}>
-          <img src={`/img/thumbs/wall/m${r.m}.webp`} srcset={`/img/thumbs/wall/m${r.m}.webp ${Math.round(264 * r.shape)}w, /img/thumbs/wall/m${r.m}-l.webp ${Math.round(400 * r.shape)}w`} sizes={`(max-width: 760px) ${Math.round(21 * r.shape)}vw, ${Math.round(16 * r.shape)}vw`} width={Math.round(264 * r.shape)} height="264" alt="" loading="lazy" decoding="async" />
+          <span class="ms-pic"><img src={`/img/thumbs/wall/m${r.m}.webp`} srcset={`/img/thumbs/wall/m${r.m}.webp ${Math.round(264 * r.shape)}w, /img/thumbs/wall/m${r.m}-l.webp ${Math.round(400 * r.shape)}w`} sizes={`(max-width: 760px) ${Math.round(21 * r.shape)}vw, ${Math.round(16 * r.shape)}vw`} width={Math.round(264 * r.shape)} height="264" alt="" loading="lazy" decoding="async" /></span>
           <span class="ms-tag"><b>M{r.m}</b> <span class:list={['ms-says', { own: r.own }]}>{r.says}</span></span>
         </a>
       </li>
@@ -109,6 +109,11 @@ const absent = Array.from({ length: 110 }, (_, i) => i + 1).filter((n) => !rows.
       wall.hidden = view === 'table'; wrap.hidden = view !== 'table';
       press('[data-view]', bar.querySelector<HTMLElement>(`[data-view="${view}"]`)!);
     };
+    // a picture starts to load when it is within a screen and a quarter of the window, up or down
+    const near = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { (e.target as HTMLElement).style.contentVisibility = 'visible'; near.unobserve(e.target); }
+    }, { rootMargin: '125% 0px' });
+    wall.querySelectorAll('.ms-pic').forEach((el) => near.observe(el));
     bar.hidden = false;
     show(location.hash === '#table' ? 'table' : 'wall');
     addEventListener('hashchange', () => show(location.hash === '#table' ? 'table' : 'wall'));
@@ -134,11 +139,12 @@ const absent = Array.from({ length: 110 }, (_, i) => i + 1).filter((n) => !rows.
   .ms-bar button { font: 400 1.0625rem/1.2 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink-soft); background: none; border: 0; border-bottom: 1px solid transparent; padding: 0; min-height: 44px; min-width: 30px; cursor: pointer; }
   .ms-bar button:hover { color: var(--accent); }
   .ms-bar [aria-pressed='true'] { color: var(--ink); border-bottom-color: var(--accent); }
-  /* content-visibility holds back the pictures that are still far below the window;
-     rows of one height, each picture as wide as its own shape asks, filling the window from edge to edge */
+  /* content-visibility holds back the pictures that are still far below the window; the number and name are always there.
+     Rows of one height, each picture as wide as its own shape asks, filling the window from edge to edge */
   .ms-wall:not([hidden]) { width: 100vw; max-width: none; --h: clamp(150px, 15.4vw, 330px); list-style: none; margin: 0 calc(50% - 50vw); padding: 0; display: flex; flex-wrap: wrap; gap: 3px; background: #000; }
   .ms-wall::after { content: ''; flex: 1000 1 0; }
-  .ms-wall li { flex: var(--a) 1 calc(var(--a) * var(--h)); max-width: calc(var(--a) * var(--h) * 1.8); height: var(--h); margin: 0; padding: 0; position: relative; content-visibility: auto; }
+  .ms-wall li { flex: var(--a) 1 calc(var(--a) * var(--h)); max-width: calc(var(--a) * var(--h) * 1.8); height: var(--h); margin: 0; padding: 0; position: relative; background: #14161d; }
+  .ms-pic { display: block; height: 100%; content-visibility: auto; }
   .ms-wall li[hidden] { display: none; }
   .ms-wall a { display: block; position: relative; height: 100%; overflow: hidden; color: #f3eee3; text-decoration: none; border: 0; }
   .ms-wall img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; margin: 0; border: 0; border-radius: 0; }
@@ -161,9 +167,13 @@ const absent = Array.from({ length: 110 }, (_, i) => i + 1).filter((n) => !rows.
   .ms td { color: var(--ink-soft); }
   .ms-note { font: 300 .95rem/1.55 var(--r-serif); color: var(--ink-faint); max-width: 46rem; margin: 1.4rem 0 0; }
   @media (max-width: 760px) {
-    .ms-head { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
-    .ms-bar { margin: 8px 0 6px; }
-    .ms-bar > div { gap: 0 1.1rem; }
+    .ms-head { grid-template-columns: minmax(0, 1fr); gap: .5rem; margin-top: -1rem; }
+    .ms-head h1 { font-size: clamp(1.6rem, 8.2vw, 2.4rem); }
+    .ms-head .lead { font-size: 1.0625rem; line-height: 1.45; }
+    /* one line: the kinds, then one button that swaps between the photographs and the table */
+    .ms-bar:not([hidden]) { margin: 2px 0 4px; flex-wrap: nowrap; gap: 0 1rem; overflow-x: auto; scrollbar-width: none; }
+    .ms-bar > div { gap: 0 1rem; }
+    .ms-bar [data-view][aria-pressed='true'] { display: none; }
     .ms-wall:not([hidden]) { width: 100vw; max-width: none; --h: 32.4vw; gap: 2px; }
     .ms-tag { padding: 1.6rem 7px 5px; font-size: .9375rem; }
     /* a small square has room for its number; the kind is still read out */
