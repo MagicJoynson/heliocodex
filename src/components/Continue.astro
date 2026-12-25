@@ -19,9 +19,9 @@ const lessons = Object.fromEntries((await allLessons()).map((l) => [l.id, [l.dat
 <style>
   .continue[hidden] { display: none; }
   :global(html.has-continue) .continue[hidden] { display: block; visibility: hidden; }
-  .continue a { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .8rem; min-height: 44px; box-sizing: border-box; padding: .6rem 1rem; border: 1px solid rgba(233,196,138,.55); border-radius: 2px; background: rgba(7,8,13,.82); color: #ebe6db; text-decoration: none; font: 400 1.2rem/1.35 'Spectral', 'Spectral Fallback', Georgia, serif; }
+  .continue a { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .8rem; min-height: 44px; box-sizing: border-box; padding: .6rem 1rem; border: 1px solid rgba(233,196,138,.55); border-radius: 2px; background: rgba(7,8,13,.82); color: #ebe6db; text-decoration: none; font: 400 1.2rem/1.35 var(--serif); }
   .continue a:hover, .continue a:focus-visible { border-color: #ffb347; color: #ffb347; }
-  .continue-k { font: 400 1.0625rem/1.4 'Spectral', 'Spectral Fallback', Georgia, serif; color: #ffb347; }
+  .continue-k { font: 400 1.0625rem/1.4 var(--serif); color: #ffb347; }
   /* on the home page: one slim band at the head of the Tonight strip, only for a reader with a lesson marked. Its height
      is kept from the first paint (the class is set in the head), so nothing moves when the words arrive */
   .continue-band { flex-basis: 100%; align-self: stretch; margin: -8px 0 0; padding: 0 0 14px; border-bottom: 1px solid rgba(236,231,220,.12); min-height: 59px; }
@@ -30,6 +30,6 @@ const lessons = Object.fromEntries((await allLessons()).map((l) => [l.id, [l.dat
   .continue-place { font-size: 1.0625rem; color: #cfc9bc; margin-left: .6rem; }
   @media (max-width: 760px) { .continue-band { min-height: 104px; } .continue-place { flex-basis: 100%; margin-left: 0; } }
   .continue-row { margin: 0 0 clamp(20px, 3vw, 36px); }
-  .continue-row p { margin: .5rem 0 0; font: 300 .9375rem/1.5 'Spectral', 'Spectral Fallback', Georgia, serif; color: #a8a296; }
+  .continue-row p { margin: .5rem 0 0; font: 300 .9375rem/1.5 var(--serif); color: #a8a296; }
   @media print { .continue { display: none; } }
 </style>

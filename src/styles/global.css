@@ -25,7 +25,7 @@
   --ink-faint: #a29d92;
   --accent: #ffb347;
   --serif: 'Spectral', 'Spectral Fallback', Georgia, serif;
-  --sans: 'Spectral', 'Spectral Fallback', Georgia, serif;
+  --sans: var(--serif);
   --mono: 'IBM Plex Mono', 'Plex Fallback', ui-monospace, monospace;
   --gutter: clamp(16px, 4vw, 48px);
   --header-h: 56px;
@@ -79,8 +79,8 @@ p { margin: 0 0 1em; max-width: 33em; } /* 33em, not 66ch: the same width in Spe
 }
 .wordmark { display: flex; align-items: center; min-height: 24px; line-height: 0; text-decoration: none; }
 .wordmark img { display: block; height: 28px; width: auto; }
-.site-menu .menu-h { font: 400 1.0625rem/1 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink-faint); margin: 14px 18px 4px; }
-.site-menu-btn { display: none; font: 400 1.0625rem/1 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px; cursor: pointer; }
+.site-menu .menu-h { font: 400 1.0625rem/1 var(--serif); color: var(--ink-faint); margin: 14px 18px 4px; }
+.site-menu-btn { display: none; font: 400 1.0625rem/1 var(--serif); color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px; cursor: pointer; }
 .site-menu { position: absolute; top: calc(var(--header-h) - 4px); right: var(--gutter); width: min(22rem, calc(100vw - 2 * var(--gutter))); background: color-mix(in srgb, var(--bg-raised) 97%, transparent); border: 1px solid var(--line); padding: 6px 0; z-index: 30; max-height: calc(100dvh - var(--header-h) - 16px); overflow-y: auto; }
 .site-menu[hidden] { display: none; }
 .site-menu a { display: grid; gap: 3px; padding: 12px 18px; text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }
@@ -152,7 +152,7 @@ a[data-outline]::after { content: ''; display: inline-block; width: 6px; height:
 .foot-small { font-size: var(--fs-cap) !important; line-height: 1.55; }
 
 /* The line under a lesson or record title: who is behind the words, and a date where one is known (src/lib/byline.ts). */
-.byline { margin: .8rem 0 0; font: 400 .9375rem/1.5 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink-faint, #a59f92); }
+.byline { margin: .8rem 0 0; font: 400 .9375rem/1.5 var(--serif); color: var(--ink-faint, #a59f92); }
 .byline a { white-space: nowrap; color: inherit; text-decoration: underline; text-underline-offset: .15em; }
 .byline a:hover { color: var(--accent, #ffb347); }
 /* the date has its own line at every width: run on after the names, a wrap could leave its dot starting a line */

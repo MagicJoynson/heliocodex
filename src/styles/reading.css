@@ -17,7 +17,7 @@ body:has(.reading) { background: #0b0b0c; }
 .reading a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .reading p { max-width: none; }
 
-.label { font: 400 1.0625rem/1.5 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink-faint); margin: 0; }
+.label { font: 400 1.0625rem/1.5 var(--serif); color: var(--ink-faint); margin: 0; }
 .label a { text-decoration: none; color: inherit; }
 .label a:hover { color: var(--accent); }
 
@@ -35,7 +35,7 @@ body:has(.reading) { background: #0b0b0c; }
 .row.wide { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; padding: 2.6rem 0 3rem; }
 .row.wide > .hang { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem 2rem; }
 .row.wide > .hang .note, .row.wide > .hang .about { margin: 0; max-width: 36rem; }
-.row.wide > .hang .more { font: 400 1.0625rem/1.4 'Spectral', 'Spectral Fallback', Georgia, serif; text-decoration: none; color: var(--accent); }
+.row.wide > .hang .more { font: 400 1.0625rem/1.4 var(--serif); text-decoration: none; color: var(--accent); }
 .row.wide > .hang .more:hover { text-decoration: underline; }
 @media (min-width: 761px) { .row > .hang.sticks { position: sticky; top: calc(var(--header-h) + 1.5rem); align-self: start; } }
 /* on a small laptop the longest contents lists (Terms, Privacy) are taller than the window: they scroll on their own */

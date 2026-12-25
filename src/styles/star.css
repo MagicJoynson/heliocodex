@@ -3,12 +3,12 @@
 .star-face canvas { display: block; width: 100%; aspect-ratio: 1; max-height: 62svh; }
 .star-face figcaption { font: italic 300 .9375rem/1.45 var(--r-serif); color: var(--ink-faint); text-align: center; max-width: 24rem; margin: 0 auto; }
 .star .prose .big { font: 300 clamp(2rem, 5vw, 3.2rem)/1.05 var(--r-serif); color: var(--ink); letter-spacing: -.01em; margin: 0 0 .9rem; font-variant-numeric: lining-nums; }
-.swatches { display: flex; flex-wrap: wrap; gap: .6rem 2rem; font: 400 1.0625rem/1.4 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink-faint); }
+.swatches { display: flex; flex-wrap: wrap; gap: .6rem 2rem; font: 400 1.0625rem/1.4 var(--serif); color: var(--ink-faint); }
 .swatches span { display: inline-flex; align-items: center; gap: .6rem; }
 .swatches i { width: 1.4rem; height: 1.4rem; border-radius: 50%; display: inline-block; }
 .names { margin: 0; display: grid; gap: .7rem; }
 .names div { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); gap: 1rem; }
-.names dt { font: 400 1.0625rem/1.6 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink-faint); }
+.names dt { font: 400 1.0625rem/1.6 var(--serif); color: var(--ink-faint); }
 .names dd { margin: 0; color: var(--ink); }
 @media (max-width: 760px) {
   .star-face { order: -1; }
@@ -27,7 +27,7 @@
 .size-face .sf-halo { transform-box: fill-box; transform-origin: center; animation: sf-breathe 8s ease-in-out infinite alternate; }
 @keyframes sf-breathe { from { transform: scale(.985); } to { transform: scale(1.025); } }
 @media (prefers-reduced-motion: reduce) { .size-face .sf-halo { animation: none; } }
-.rec-now { font: 400 1.0625rem/1.5 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--accent); margin: .9rem 0 0; }
+.rec-now { font: 400 1.0625rem/1.5 var(--serif); color: var(--accent); margin: .9rem 0 0; }
 .rec-now:empty { display: none; }
 
 /* a real picture of the star: it fills its column, is never drawn wider than its own pixels, and leads on a phone */
