@@ -1,6 +1,6 @@
 import * as THREE from 'three/webgpu';
 import { instancedBufferAttribute, instanceIndex, uv, vec4, vec3, float, exp, exp2, log2, dot, sub, uniform, max, min, clamp, sqrt, smoothstep, length, mix, varying, texture, positionGeometry, positionLocal, atan, acos, fract, vec2, int } from 'three/tsl';
-import { add, cross, len, norm, scale, type V3 } from './vec';
+import { add, cross, len, norm, scale, type V3, dot as vdot } from './vec';
 
 /**
  * Everything beyond the Solar System, drawn in the space layer: the stars at their real distances,
@@ -1147,7 +1147,17 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     return { absMag: starF[n * 5 + 3], bv: starF[n * 5 + 4], rgb: [c[0] ** 3, c[1] ** 3, c[2] ** 3] };
   };
   /** a Local Group galaxy by name: where it is (parsecs from the Sun) and how far out to stand to see it */
-  const galaxyAt = (name: string): { p: V3; stand: number; label: string } | null => { const g = lg.find((x) => x.name === name); return g ? { p: g.p, stand: name === 'LMC' || name === 'SMC' ? 25_000 : 90_000, label: name === 'LMC' ? 'the Large Magellanic Cloud' : name === 'SMC' ? 'the Small Magellanic Cloud' : name } : null; };
+  /** how far out to stand from each, in parsecs, for its disc to fill a good part of the picture */
+  const STANDS: Record<string, number> = { Andromeda: 75_000, Triangulum: 24_000, LMC: 13_000, SMC: 8_000 };
+  const galaxyAt = (name: string): { p: V3; stand: number; label: string; from: V3 } | null => {
+    const g = lg.find((x) => x.name === name);
+    if (!g) return null;
+    // seen from between its own face and the way home, so that the disc shows its shape
+    const [pa, tilt] = name === 'Andromeda' ? [38, 77] : name === 'Triangulum' ? [g.pa ?? 23, (Math.acos(1 - (g.ell ?? 0.41)) * 180) / Math.PI] : name === 'LMC' ? [170, 30] : [45, 60];
+    const [ex, ey] = discAxes(g.ra, g.dec, pa, tilt), home = norm(scale(add(GAL_CENTRE, g.p), -1)), n = norm(cross(ex, ey));
+    const face = vdot(n, home) < 0 ? scale(n, -1) : n;
+    return { p: g.p, stand: STANDS[name] ?? 60_000, label: name === 'LMC' ? 'the Large Magellanic Cloud' : name === 'SMC' ? 'the Small Magellanic Cloud' : name, from: norm(add(scale(face, 0.85), scale(home, 0.45))) };
+  };
   /** takes a strip of the screen for something drawn by another layer, if no name or panel is there. After `update` */
   const reserve = (x: number, y: number, w: number) => free(x, y, w, 14) && (placed.push([x, y, w]), true);
   return { labels, update, reserve, starInfo, hideStar: (n: number) => { hidden.value = n; }, ready: settled, galaxyAt, dispose, lgCentre: lgMid, starAt, starLater, moreStars, need, /** whether what a far place is made of has yet to land, or never did */ coming: (k: 'web' | 'cmb'): 'coming' | 'lost' | null => (landed[k] ? null : lost[k] ? 'lost' : 'coming'), starName: (i: number) => starNames.find((s) => s.i === i)?.name, starIndex: (name: string) => starNames.find((s) => s.name === name)?.i ?? -1, load: () => open() };

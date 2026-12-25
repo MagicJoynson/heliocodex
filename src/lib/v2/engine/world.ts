@@ -863,6 +863,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     cmb: 'The sphere is 46 billion light years in radius: the comoving distance to where the oldest light started, in today’s stretched-out space, though the universe is only 13.8 billion years old. That light was released about 380,000 years after the Big Bang. Nothing is really this far away, and its tiny differences are shown far stronger than they are',
   };
   /** said instead, while what a place is made of has not arrived yet, so that an empty view explains itself */
+  const ORION_NOTE = 'The cloud, with the stars in it, is a Hubble photograph laid flat at the nebula’s measured distance, so it has no depth; the stars plotted round it are real. Picture: NASA, ESA, M. Robberto and the Hubble Orion Treasury Project Team, CC BY 4.0';
+  /** said instead, near enough to the Orion Nebula for its photograph to be in the picture */
   const lateNote = (id: string) => {
     const k = id === 'cosmic-web' ? 'web' : id === 'cmb' ? 'cmb' : null, state = k && deep.coming(k);
     if (!state) return undefined;
@@ -877,6 +879,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     }
     if (pc < 100) return { id: 'neighbourhood', band: 'interstellar' };
     if (pc < 3000) return { id: 'night-sky', band: 'interstellar' };
+    // standing off a neighbouring galaxy, however near its own stand is to ours
+    if (nearId.startsWith('galaxy:') && pc < 1e7) return { id: 'local-group', band: 'galactic' };
     if (pc < 3e5) return { id: 'milky-way', band: 'galactic' };
     if (pc < 1e7) return { id: 'local-group', band: 'galactic' };
     if (pc < 5e9) return { id: 'cosmic-web', band: 'cosmic' };
@@ -1243,6 +1247,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     }
     // the finger of planet hosts that points away from us is real: it is the one patch of sky the Kepler telescope watched
     if (pb && pb.metres > 1.2e19 && pb.metres < 2.5e20) extra.push({ text: o.canvas.clientWidth < 600 ? 'Where Kepler looked' : 'Where the Kepler telescope looked', go: 'night-sky', dir: sub(add(sunPos, scale(radecToEngine(290.67, 44.5), 650 * PC)), cam), hot: false, alpha: 0.95 });
+    // the photograph in the Orion Nebula says what it is
+    if (orion?.visible && o.canvas.clientWidth >= 600) { const down = new THREE.Vector3(0, -1, 0).applyQuaternion(camera.quaternion); extra.push({ text: 'Hubble photograph, laid flat', go: 'orion-nebula', dir: sub(add(ORION, scale([down.x, down.y, down.z], orionW * 0.42)), cam), hot: false, alpha: 0.95 }); }
     const faces = [...starFaces, ...(() => { const here = systems.near(cam); return here ? systems.ids().filter((q) => q.startsWith(`${here.id}.`)).map((q) => { const d = sub(posOf(q), cam); return { dir: norm(d), ang: Math.asin(Math.min(1, radOf(q) / len(d))) }; }) : []; })()] ;
     rings = pb ? ringsNow(cam) : [];
     deep.update({ pulling: !!pb, keep: rings.map((g) => { const half = g.name.length * 3.3 + 30, y = g.y - Math.max(1.5, g.r) - 13; return { left: g.x - half, right: g.x + half, top: y - 9, bottom: y + 9 }; }), cam, quaternion: camera.quaternion, fovDeg: camera.fov, heightPx: o.canvas.clientHeight, widthPx: o.canvas.clientWidth, starGain: sky.starGain.value, extra: view ? [] : extra.filter((x) => x.alpha > 0.01), trip: cruising ? focusKey : '', tripAt, plate: !!systems.near(cam)?.rings, behind: systems.behindRings(cam), planets: systems.near(cam) ? undefined : exo.holds, quiet: !!view || !!systems.near(cam), bare: fine, skip: systems.sights(cam).flatMap((x) => x.catalogueNames.map((n) => deep.starIndex(n))),
@@ -1413,7 +1419,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       // height above the ground itself where there is ground, as the readout shows
       const h = Math.max(0, id === nearId ? f.alt : d - r);
       const fromSun = len(cam);
-      const far = placeAt(fromSun, id);
+      const inside = fromSun > PC ? (['pleiades', 'orion-nebula'] as const).find((k) => len(sub(PLACES[k].centre(), cam)) < 1.6 * PLACES[k].dist) : undefined;
+      const far = inside ? { id: inside, band: 'interstellar' as const } : placeAt(fromSun, focusKey.startsWith('galaxy:') ? focusKey : id);
       // beside the star last flown to: within 0.05 pc (about 10,000 au) of it
       const sp = starAim >= 0 ? starOf(`star:${starAim}`) : null;
       const besideStar = sp && len(sub(sp, cam)) < 0.05 * PC ? starAim : -1;
@@ -1433,7 +1440,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     if (now - readoutAt < 120 && f.mode !== 'cruise') return;
     // on a trip the place is the destination from start to finish: it does not change as you pass through others on the way. Its note waits until you are there
     const inSystem = systems.near(cam);
-    const farNow = inSystem || isSystemId(focusKey) ? null : f.mode === 'cruise' && f.endFromSun !== undefined ? placeAt(f.endFromSun, 'sun') : placeAt(len(cam), nearId);
+    const farNow = inSystem || isSystemId(focusKey) ? null : f.mode === 'cruise' && f.endFromSun !== undefined ? placeAt(f.endFromSun, focusKey.startsWith('galaxy:') ? focusKey : 'sun') : placeAt(len(cam), focusKey.startsWith('galaxy:') ? focusKey : nearId);
     const simulated = ((simNear.value > 0.1 && nearId === simOn) || (sunShown > 0.5 && nearId === 'sun')) && f.mode !== 'cruise';
     const illustrative = simulated || (onTerrain && !terrain.source.resolution && f.alt < terrain.radius * 0.5);
     readoutAt = now;
@@ -1449,10 +1456,12 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       // in a view the reading is how far off the thing we came to see is
       ...(view ? { dist: Math.max(0, len(sub(where.pos(view.at), cam)) - radOf(view.at)), of: view.at === 'earth' ? 'Earth' : system.body(view.at)?.name ?? PLANET_NAMES[view.at] ?? view.name, solid: false } : { dist: above, of: around?.name, solid: held.radius > 0 && !isCraftId(nearId) }),
       viewing: !!view,
+      // out at a scale place the reading is the distance from the Sun, not the height over the nearest world, which may be another star's planet
+      ...(!inSystem && (f.mode === 'cruise' ? !!placeAt(len(cam), nearId) : !!farNow) ? { alt: len(cam) } : {}),
       starDisc, starMottled, starBy,
       far: inSystem ? false : f.mode === 'cruise' ? !!placeAt(len(cam), nearId) : !!farNow,
       illustrative,
-      note: view ? view.why : (f.mode !== 'cruise' ? shadowNote(nearId) : undefined) ?? (f.mode !== 'cruise' ? craft.note(nearId, system.jd()) : undefined) ?? (inSystem && f.mode !== 'cruise' ? ((t) => (t && systems.ids().some((q) => q.startsWith(inSystem.id) && systems.boost(q, cam, o.canvas.clientHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))), system.jd()) > 1.05) ? `${t}. Planets are drawn larger than life` : t))(systems.note(nearId)) : undefined) ?? (simulated ? (nearId === 'sun' ? (reduced || reducedMotion ? SUN_NOTE_STILL : SUN_NOTE) : isGas(simOn) ? GAS_NOTE[simOn] : undefined) : undefined) ?? (illustrative ? 'Illustrative terrain. The hills and craters here are generated to make the view feel real; they are not the measured surface of Mars' : undefined) ?? (f.mode !== 'cruise' && (!farNow || ['neighbourhood', 'night-sky', 'milky-way'].includes(farNow.id)) ? exo.note() : undefined) ?? (farNow && f.mode !== 'cruise' ? lateNote(farNow.id) ?? PLACE_NOTES[farNow.id] : undefined) ?? (() => { const y = new Date(system.timeMs).getUTCFullYear(); return y < 1800 || y > 2050 ? `Planet and moon positions are approximate in ${y}` : y < 2000 || y > 2040 ? `Moon positions are approximate in ${y}` : undefined; })() ?? (onTerrain && terrain.source.resolution ? `Detail finer than ${fmtRes(terrain.source.resolution)} is generated, not measured` : onTerrain && !terrain.source.resolution && dBody - terrain.radius <= GENERATED_FROM ? 'This ground is generated, not measured' : undefined),
+      note: view ? view.why : (f.mode !== 'cruise' && orion?.visible ? ORION_NOTE : undefined) ?? (f.mode !== 'cruise' ? shadowNote(nearId) : undefined) ?? (f.mode !== 'cruise' ? craft.note(nearId, system.jd()) : undefined) ?? (inSystem && f.mode !== 'cruise' ? ((t) => (t && systems.ids().some((q) => q.startsWith(inSystem.id) && systems.boost(q, cam, o.canvas.clientHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))), system.jd()) > 1.05) ? `${t}. Planets are drawn larger than life` : t))(systems.note(nearId)) : undefined) ?? (simulated ? (nearId === 'sun' ? (reduced || reducedMotion ? SUN_NOTE_STILL : SUN_NOTE) : isGas(simOn) ? GAS_NOTE[simOn] : undefined) : undefined) ?? (illustrative ? 'Illustrative terrain. The hills and craters here are generated to make the view feel real; they are not the measured surface of Mars' : undefined) ?? (f.mode !== 'cruise' && (!farNow || ['neighbourhood', 'night-sky', 'milky-way'].includes(farNow.id)) ? exo.note() : undefined) ?? (farNow && f.mode !== 'cruise' ? lateNote(farNow.id) ?? PLACE_NOTES[farNow.id] : undefined) ?? (() => { const y = new Date(system.timeMs).getUTCFullYear(); return y < 1800 || y > 2050 ? `Planet and moon positions are approximate in ${y}` : y < 2000 || y > 2040 ? `Moon positions are approximate in ${y}` : undefined; })() ?? (onTerrain && terrain.source.resolution ? `Detail finer than ${fmtRes(terrain.source.resolution)} is generated, not measured` : onTerrain && !terrain.source.resolution && dBody - terrain.radius <= GENERATED_FROM ? 'This ground is generated, not measured' : undefined),
       tech: `${backend} · ${depthMode} · ${stats.tiles} tiles (${stats.live} kept, ${stats.queued} coming, ${stats.built} built, ${stats.inflight} out) · level ${stats.deepest} · ${fpsShown} fps · ${ratio.toFixed(2)}x`,
     });
   }
@@ -1563,7 +1572,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   const arrive = () => (camera.aspect <= 1 && o.canvas.clientHeight < 720 ? 6 : 4);
   let looking = false; // the trip under way only turns to another view of where you are
   let asked = 0; // counts flights asked for, so that one which had to wait for the stars gives way to any asked since
-  const canFlyTo = (id: string) => id in PLACES || id === 'sun' || !!planetPos[id] || !!system.pos(id) || systems.has(id) || craft.has(id) || !!starOf(id) || starToCome(id) || !!galaxyOf(id);
+  const canFlyTo = (id: string) => id in PLACES || id === 'sun' || !!planetPos[id] || !!system.pos(id) || systems.has(id) || craft.has(id) || !!starOf(id) || starToCome(id) || !!galaxyOf(id) || /^galaxy:(Andromeda|Triangulum|LMC|SMC)$/.test(id);
   const engine: Engine = {
     canFlyTo,
     flyTo(view: View, opts): Promise<void> {
@@ -1572,6 +1581,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       if (!canFlyTo(id)) return Promise.reject(new Error(`cannot fly to ${id || 'that place yet'}`));
       riding = false;
       const mine = ++asked;
+      // the galaxies' places may not be here yet: fetch them, then set off
+      if (id.startsWith('galaxy:') && !galaxyOf(id)) { deep.load(); return deep.ready.then(() => (mine !== asked ? Promise.reject(abort('replaced by another flight')) : galaxyOf(id) ? engine.flyTo(view, opts) : Promise.reject(new Error(`cannot fly to ${id}: the galaxies did not load`)))); }
       if (starToCome(id)) return deep.moreStars().then(() => (mine !== asked ? Promise.reject(abort('replaced by another flight')) : starOf(id) ? engine.flyTo(view, opts) : Promise.reject(new Error(`cannot fly to ${id}: the stars did not load`))));
       // a star that has its planets here is flown to as that system
       { const m = /^star:(\d+)$/.exec(id), own = m && systems.ofStar(deep.starName(Number(m[1])) ?? ''); if (own) return engine.flyTo({ ...view, target: own }, opts); }
@@ -1588,7 +1599,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       const gc = ga ? scale(ga.p, PC) : null;
       // a star: stop on the side facing home, where it shows as a disc of its true size beside the Sun at the same scale
       const size = sp ? lookOf(starAim) : null;
-      const P = PLACES[id] ?? (ga && gc ? { centre: () => gc, dist: ga.stand * PC, dir: () => norm(add(norm(scale(gc, -1)), [0, 0.2, 0])) } : undefined) ?? (sp && size ? { centre: () => sp, dist: starStand(size), dir: () => norm(add(norm(scale(sp, -1)), [0, 0.15, 0])) } : undefined);
+      const P = PLACES[id] ?? (ga && gc ? { centre: () => gc, dist: ga.stand * PC, dir: () => ga.from } : undefined) ?? (sp && size ? { centre: () => sp, dist: starStand(size), dir: () => norm(add(norm(scale(sp, -1)), [0, 0.15, 0])) } : undefined);
       const secs = reduced ? 0 : opts?.secs ?? -1;
       if (systems.has(id)) {
         const star = systems.starOf(id)!, isStar = star.id === id;

@@ -13,7 +13,7 @@ import { fmtAu } from '../atlas/sun';
 import { LIGHT_YEAR_M, RULES, TOP } from '../atlas/ruler';
 import { places, placeById } from '../atlas/places';
 import { nextFor } from './next';
-import { pick, PLACE_NAMES, type MarginData, type MFact, type MLesson, type MTerm } from './pick';
+import { pick, INSIDE, PLACE_NAMES, type MarginData, type MFact, type MLesson, type MTerm } from './pick';
 
 type Kids = (Node | string | null | undefined | false)[];
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Record<string, string> | null, ...kids: Kids): HTMLElementTagNameMap[K] {
@@ -27,7 +27,7 @@ const byId = new Map(allBodies.map((b) => [b.id, b]));
 import { CRAFT } from '../../../data/spacecraft';
 const systems = Object.values(import.meta.glob<SystemFile>('../../../data/systems/*.json', { eager: true, import: 'default' }));
 const who = (id: string) => byId.get(id);
-const nameOf = (id: string) => byId.get(id)?.name ?? PLACE_NAMES[id] ?? id;
+const nameOf = (id: string) => byId.get(id)?.name ?? PLACE_NAMES[id] ?? INSIDE[id]?.name ?? id;
 const theName = (id: string) => (id === 'earth' ? 'the Earth' : nameOf(id).replace(/^The /, 'the '));
 const moonsOf = (id: string) => allBodies.filter((b) => b.parent === id && b.kind === 'moon');
 const chartFor = (b: Body) => (b.kind === 'asteroid' || b.kind === 'comet' ? `/atlas/small-bodies#${b.id}` : b.id === 'sun' || b.parent === 'sun' ? `/atlas/solar-system${b.id === 'sun' ? '' : `#${b.id}`}` : `/atlas/${b.parent}#${b.id}`);
@@ -189,6 +189,9 @@ export function mountMargin(engine: Engine): void {
       kids.push(el('p', { class: 'm-what' }, whatIs(b)));
       if (b.look.type === 'impression') kids.push(el('p', { class: 'm-drawn' }, b.look.note));
       kids.push(el('div', { class: 'm-acts' }, el('a', { class: 'm-act', href: chartFor(b), target: '_blank', rel: 'noopener' }, 'See it on the chart')));
+    } else if (INSIDE[got.subject]) {
+      const pl = INSIDE[got.subject];
+      kids.push(el('p', { class: 'm-what' }, pl.what), el('p', { class: 'm-drawn' }, pl.drawn), el('div', { class: 'm-acts' }, el('a', { class: 'm-act', href: pl.page, target: '_blank', rel: 'noopener' }, `Read about ${theName(got.subject)}`)));
     } else if (placeById.has(got.subject)) {
       const pl = placeById.get(got.subject)!;
       kids.push(el('p', { class: 'm-what' }, pl.what));

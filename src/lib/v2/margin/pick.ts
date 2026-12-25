@@ -32,8 +32,15 @@ const PLACE_STRAND: Record<string, string> = { 'solar-system': 'finding-your-way
 /** The scale places, going outwards. */
 export const LADDER = ['solar-system', 'oort-cloud', 'neighbourhood', 'night-sky', 'milky-way', 'local-group', 'cosmic-web', 'cmb'];
 
+/** Two places inside the Milky Way the view can stop at, which are not steps on the ladder. */
+export const INSIDE: Record<string, { name: string; what: string; drawn: string; page: string }> = {
+  pleiades: { name: 'The Pleiades', what: 'A young cluster of stars, about 440 light years from the Sun, born together and still travelling together.', drawn: 'The stars are the catalogue’s own, each at its measured place. The cluster is placed by one measured distance.', page: '/deep-sky/messier-45' },
+  'orion-nebula': { name: 'The Orion Nebula', what: 'A cloud of gas about 1,300 light years from the Sun where new stars are forming now.', drawn: 'The cloud is a Hubble photograph laid flat at its measured distance, so it has no depth. The stars round it are the catalogue’s. Picture: NASA, ESA, M. Robberto and the Hubble Space Telescope Orion Treasury Project Team, CC BY 4.0.', page: '/deep-sky/orion-nebula' },
+};
+
 /** The subjects that apply at a place, nearest first. Out between the worlds the nearest body comes second. */
 export function chainFor(w: Where, who: (id: string) => Who | undefined): string[] {
+  if (INSIDE[w.near]) return [w.near, 'night-sky', 'milky-way'];
   // far out the engine names a scale place itself: that place first, then the one beyond it and the one inside it
   const at = LADDER.indexOf(w.near);
   if (at >= 0) return [LADDER[at], LADDER[at + 1], LADDER[at - 1]].filter(Boolean);
