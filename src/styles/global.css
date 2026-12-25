@@ -232,7 +232,8 @@ a[data-outline]::after { content: ''; display: inline-block; width: 6px; height:
 /* Forced colours (Windows contrast themes) repaint the page but not pictures or drawings. The wordmark and the
    drawings are lettered for a dark ground, so they keep one and stay readable under a light theme. */
 @media (forced-colors: active) {
-  .wordmark img, .foot-mark img { background: #07080d; box-shadow: 0 0 0 3px #07080d; }
+  .wordmark img { forced-color-adjust: none; background: #07080d; box-shadow: 0 0 0 3px #07080d; }
   main svg[role='img'] { forced-color-adjust: none; background: #07080d; color: #ebe6db; }
+  .stage-fig:has(> canvas) { forced-color-adjust: none; background: #07080d; color: #ebe6db; } /* the moving drawings in lessons */
   input:focus-visible { outline: 2px solid Highlight !important; } /* some find boxes mark focus by a colour change, which a contrast theme takes away */
 }

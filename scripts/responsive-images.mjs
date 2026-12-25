@@ -69,9 +69,10 @@ for (const page of pages(dist)) {
     const attrW = Number(tag.match(/\bwidth="(\d+)"/)?.[1] ?? v.natural);
     // the width it is drawn at on a wide screen is at most its width attribute; on a phone, at most the screen
     const sizes = attrW < 480 ? `${attrW}px` : `(max-width: 760px) 100vw, ${Math.min(attrW, v.natural)}px`;
-    // the 320 copy is only for thumbnails: offered to anything bigger, a desktop screen takes it and looks softer
+    // the 320 copy is only for thumbnails: offered to anything bigger, a desktop screen takes it and looks softer. A picture
+    // drawn most of the width of a phone skips the 640 one too: its `sizes` understates it, and 640 falls short at 2x.
     const drawn = /\ssizes="(\d+)px"/.exec(tag)?.[1] ?? /^(\d+)px$/.exec(sizes)?.[1];
-    const widths = [...v.widths.slice(0, -1).filter(([, w]) => w > 320 || (drawn && Number(drawn) <= 106)), [await full(src), v.natural]];
+    const widths = [...v.widths.slice(0, -1).filter(([, w]) => (w > 320 || (drawn && Number(drawn) <= 106)) && (w !== 640 || !/(?:[7-9]\d|100)vw/.test(tag))), [await full(src), v.natural]];
     if (widths.length === 1 && widths[0][0] === src) continue;
     const set = widths.map(([u, w]) => `${u} ${w}w`).join(', ');
     const own = /\ssizes="/.test(tag);
