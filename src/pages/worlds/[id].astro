@@ -168,7 +168,7 @@ const moonR2 = MOON_KM * sk2;
       </div>
     </section>
     <section class="row wide wo-draw">
-      <div class="hang"><h2>{isMoon ? 'Its path and size' : 'Its path'}</h2></div>
+      <div class="hang"><h2>{pathTop ? (isMoon || sized ? 'How it moves, and its size' : 'How it moves') : isMoon ? 'Its path and size' : 'Its path'}</h2></div>
       <div class="wo-draw-in">
       <div class:list={['draw-pair', { one: !isMoon && !sized }]}>
       <figure class="wo-orbit" data-e={o.e} data-days={periodDays} data-cx={ecx} data-cy={fy} data-rx={erx} data-ry={ery}>
