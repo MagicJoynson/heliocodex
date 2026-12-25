@@ -2,18 +2,30 @@
 import Onward from '../../components/Onward.astro';import Reading from '../../layouts/Reading.astro';
 import { allTerms } from '../../lib/v2/margin/content';
 import { supText as sup } from '../../lib/record';
+import { pageStars } from '../../lib/sky/starlist';
+import { starPage } from '../../lib/sky/star';
+import { inline } from '../../lib/charts.mjs';
 
 const terms = await allTerms();
 const letters = [...new Set(terms.map((t) => t.term[0].toUpperCase()))];
 const groups = letters.map((letter) => ({ letter, terms: terms.filter((t) => t.term[0].toUpperCase() === letter) }));
 // a way in for someone who does not have a word yet: a few to start from, with a drawing out of the lesson on that subject
 const TOPICS = [
-  { id: 'stars', name: 'Stars', draw: 'star-colour-and-temperature', alt: 'Stars from orange to blue, by surface temperature', words: 'star red-dwarf red-giant white-dwarf supernova neutron-star black-hole nebula binary-star main-sequence', lesson: ['What a star is', 'what-a-star-is'] },
+  { id: 'stars', name: 'Stars', words: 'star red-dwarf red-giant white-dwarf supernova neutron-star black-hole nebula binary-star main-sequence', lesson: ['What a star is', 'what-a-star-is'] },
   { id: 'planets', name: 'Planets', draw: 'planet-sizes-to-scale', alt: 'The eight planets to scale: four of rock, two of gas, two of ice', words: 'planet dwarf-planet gas-giant ice-giant moon ring-system asteroid comet kuiper-belt exoplanet habitable-zone atmosphere', lesson: ['Rock, gas, ice: three kinds of planet', 'three-kinds-of-planet'] },
   { id: 'galaxies', name: 'Galaxies', draw: 'two-galaxies-meet', alt: 'Two galaxies approach, pass through each other and merge', words: 'galaxy milky-way spiral-galaxy elliptical-galaxy galaxy-merger quasar dark-matter dark-energy big-bang redshift', lesson: ['Kinds of galaxy', 'kinds-of-galaxy'] },
   { id: 'sky', name: 'The sky', draw: 'meteor-showers-year', alt: 'The big meteor showers through the year', words: 'constellation zodiac ecliptic equinox solstice solar-eclipse lunar-eclipse phase opposition conjunction meteor-shower apparent-magnitude', lesson: ['Looking up for yourself', 'looking-up-for-yourself'] },
 ];
 const byId = new Map(terms.map((t) => [t.id, t]));
+// six stars from cool to hot, each with the temperature its own page gives, read from that page so the two cannot differ
+const SIX = ['proxima-centauri', 'betelgeuse', 'arcturus', 'sun', 'sirius', 'rigel'].map((slug) => {
+  if (slug === 'sun') return { href: '/sun', name: 'The Sun', k: '5,772', rgb: '255,236,214' };
+  const star = pageStars().find((s) => s.slug === slug)!, page = starPage(star);
+  return { href: `/stars/${slug}`, name: star.name, k: page.html.match(/data-k="temperature"><dt>Temperature<\/dt><dd><b>([\d,]+)/)![1], rgb: page.rgb };
+});
+// the other drawings are put into the page itself, so their words are set in the site's own type
+const drawings = import.meta.glob<string>(['../../../public/img/learn/charts/planet-sizes-to-scale.svg', '../../../public/img/learn/charts/two-galaxies-meet.svg', '../../../public/img/learn/charts/meteor-showers-year.svg'], { query: '?raw', import: 'default', eager: true });
+const drawing = (name: string, alt: string) => inline(`<img alt="${alt}">`, `/img/learn/charts/${name}.svg`, name, drawings[`../../../public/img/learn/charts/${name}.svg`]);
 ---
 <Reading title="Glossary" path="/glossary" description={`${terms.length} words used in astronomy, each explained in one plain sentence, with a little more for anyone who wants it.`}>
   <header class="reading-head g-head">
@@ -32,7 +44,11 @@ const byId = new Map(terms.map((t) => [t.id, t]));
     <div class="tp-tabs">{TOPICS.map((t) => <label for={`topic-${t.id}`}>{t.name}</label>)}</div>
     {TOPICS.map((t) => (
       <div class={`tp tp-${t.id}`}>
-        <img src={`/img/learn/charts/${t.draw}.svg`} alt={t.alt} width="800" height="500" loading="lazy" decoding="async" />
+        {t.draw ? <figure><Fragment set:html={drawing(t.draw, t.alt!)} /><figcaption><b data-k="diagram">A diagram.</b> <span class="cap-credit">Drawn by Heliocodex.</span></figcaption></figure> : (
+          <ol class="temps" aria-label="Six stars by surface temperature, coolest first">
+            {SIX.map((x) => <li><i style={`--c:rgb(${x.rgb})`} aria-hidden="true" /><a href={x.href}>{x.name}</a><span>{x.k} K</span></li>)}
+          </ol>
+        )}
         <div>
           <ul>{t.words.split(' ').map((w) => byId.get(w)!).map((w) => <li><a href={`/glossary/${w.id}`}>{w.term}</a></li>)}</ul>
           <p><a href={`/learn/${t.lesson[1]}`}>Lesson: {t.lesson[0]}</a></p>
@@ -89,7 +105,13 @@ const byId = new Map(terms.map((t) => [t.id, t]));
   .topics .tp-tabs { clear: both; display: flex; flex-wrap: wrap; gap: 0 1.6rem; }
   .topics label { display: flex; align-items: center; min-height: 44px; font: 300 1.4rem/1.2 var(--r-serif); color: var(--ink-soft); border-bottom: 2px solid transparent; cursor: pointer; }
   .topics .tp { display: none; grid-template-columns: minmax(0, 28rem) minmax(0, 34rem); gap: 1.4rem 3.5rem; align-items: center; padding-top: 1.4rem; }
-  .topics .tp img { width: 100%; height: auto; display: block; }
+  .topics .tp figure { margin: 0; }
+  .topics figcaption { margin-top: .4rem; font: 300 .9375rem/1.4 var(--r-serif); color: var(--ink-faint); }
+  .topics .tp figure svg { width: 100%; height: auto; display: block; }
+  .topics .temps { list-style: none; margin: 0; padding: 0; }
+  .topics .temps li { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr) auto; align-items: center; border-top: 1px solid var(--rule); }
+  .topics .temps i { width: .9rem; height: .9rem; border-radius: 50%; background: var(--c); box-shadow: 0 0 1rem .3rem color-mix(in srgb, var(--c) 40%, transparent); justify-self: center; }
+  .topics .temps span { font: 300 1.0625rem/1.3 var(--r-serif); color: var(--ink-soft); }
   .topics ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 1.6rem; }
   .topics li { margin: 0; }
   .topics li::before { content: none; }
