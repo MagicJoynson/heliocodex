@@ -27,6 +27,16 @@ for (const it of all) {
 // a month with no planet event is left out: the Moon's line alone is not worth a heading
 const shown = months.filter((m) => m.list.length > 0);
 const built = start.toISOString();
+
+// the best event of a month, by a fixed rule: eclipses first (the Sun's before the Moon's, the fuller before the
+// less), then a planet at its brightest, then two planets close, then the rest
+const rank = (e: Item) => {
+  if (e.kind === 'eclipse') return ['Total solar', 'Hybrid solar', 'Annular solar', 'Partial solar', 'Total lunar', 'Partial lunar', 'Penumbral lunar'].findIndex((k) => e.title.startsWith(k));
+  if (e.kind === 'opposition') return 10 + ['Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune'].findIndex((n) => e.title.startsWith(n));
+  return e.kind === 'pair' ? 20 : e.kind === 'elongation' ? 30 : 40;
+};
+// "Total solar eclipse" reads better as "Total eclipse of the Sun"
+const short = (e: Item) => e.title.replace(/^(\w+) (solar|lunar) eclipse$/, (_, how, of) => `${how} eclipse of the ${of === 'solar' ? 'Sun' : 'Moon'}`);
 ---
 <Reading title="Sky events" path="/sky/events" description="Planet oppositions, greatest elongations, close pairings, eclipses and the Moon's nearest and farthest points over the next two years, worked out from real orbits and checked against NASA/JPL Horizons.">
   <header class="reading-head own-head ev-head">
@@ -34,6 +44,24 @@ const built = start.toISOString();
     <h1>Sky events</h1>
     <p class="lead">The moments worth planning a night around over the next two years: planets at their best, pairs that pass close, eclipses, and the Moon at its nearest and farthest.</p>
     <p class="ev-how">Whether you can see an event depends on where you stand: <a href="/sky">the sky map</a> and <a href="/sky/week">Sky this week</a> show your own sky.</p>
+    {/* The next great event, written by hand. Britain's figures are worked out from NASA Goddard's Besselian elements
+        for 2 August 2027 (eclipse.gsfc.nasa.gov/SEbeselm/SEbeselm2001/SE2027Aug02Tbeselm.html), at sea level. */}
+    <section class="ev-great" id="ev-great" data-until={Date.parse('2027-08-02T12:00:00Z')} aria-labelledby="h-great">
+      <figure>
+        <img src="/img/learn/total-solar-eclipse-2017.jpg" alt="A black disc surrounded by a soft white glow with faint streamers reaching outward, on a dark sky." width="1100" height="872" />
+        <figcaption><b data-k="photograph">A photograph.</b> Totality on 21 August 2017, from Madras in Oregon. Credit: NASA/Aubrey Gemignani.</figcaption>
+      </figure>
+      <div>
+        <p class="label">The next great event</p>
+        <h2 id="h-great">Total eclipse of the Sun, 2 August 2027</h2>
+        <p>The Moon hides the whole Sun along a narrow track across southern Spain, North Africa and Saudi Arabia. Near Luxor in Egypt the darkness lasts more than six minutes.</p>
+        <p><strong>From Britain it is a partial eclipse,</strong> in the morning. From London the Moon covers about 42% of the Sun. It starts about 09:05, is deepest about 10:00 and ends about 11:00, British Summer Time.</p>
+        <p>The south west sees more, about 47% from Penzance. The north sees less: about 27% from Edinburgh and 15% from Lerwick.</p>
+        <p>Never look at the Sun without proper eclipse glasses, even when part of it is covered.</p>
+        <p class="ev-links"><a href="/learn/phases-and-eclipses">How eclipses work</a> <a href="https://eclipse.gsfc.nasa.gov/SEpath/SEpath2001/SE2027Aug02Tpath.html" rel="noopener">NASA’s table of the track</a></p>
+        <p class="ev-src">British figures worked out by Heliocodex from Eclipse Predictions by Fred Espenak (NASA’s GSFC).</p>
+      </div>
+    </section>
     {first && (
       <div class="ev-next" id="ev-next">
         <p class="label">Next up</p>
@@ -48,6 +76,7 @@ const built = start.toISOString();
     )}
   </header>
 
+
   <p class="ev-gone" id="ev-gone" hidden></p>
 
   {shown.map((m) => (
@@ -59,7 +88,7 @@ const built = start.toISOString();
       {m.list.length > 0 ? (
         <ol class="evs">
           {m.list.map((e) => (
-            <li class={`evi evi-${e.kind}`} data-at={e.at.getTime()}>
+            <li class={`evi evi-${e.kind}`} data-at={e.at.getTime()} data-rank={rank(e)} data-short={short(e)}>
               <span class="ev-mark" set:html={eventMark(e)} />
               <time class="when" datetime={e.at.toISOString()}><b>{day(e.at)}</b><span>{clock(e.at)}</span></time>
               <div class="what">
@@ -139,6 +168,8 @@ const built = start.toISOString();
   document.querySelectorAll('.moonline').forEach((p) => { if (!p.querySelector('.mn:not([hidden])')) p.hidden = true; });
   // a month with no event left goes, whatever the Moon is doing
   document.querySelectorAll('.ev-month').forEach((m) => { if (!m.querySelector('.evi:not([hidden])')) m.hidden = true; });
+  const great = document.getElementById('ev-great');
+  if (great && +great.dataset.until < now) great.hidden = true;
   if (gone) { const g = document.getElementById('ev-gone'); g.textContent = 'This list was worked out when the site was last built, and what has already passed is hidden.'; g.hidden = false; }
   // on a phone the next month stays open and the rest fold: one button on each month's heading opens it
   (function () {
@@ -150,14 +181,17 @@ const built = start.toISOString();
       list.id = id; list.hidden = true;
       var b = document.createElement('button'); b.type = 'button'; b.className = 'ev-fold';
       b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', id);
-      // what is in the month, drawn, so a folded month still says something
-      var marks = document.createElement('span'); marks.className = 'ev-marks';
-      list.querySelectorAll('.evi:not([hidden]) .ev-mark').forEach(function (k) { marks.appendChild(k.cloneNode(true)); });
-      var word = document.createElement('span'), name = m.querySelector('h2').textContent.replace(/\s+/g, ' ').trim();
-      var say = function (t) { word.textContent = t; b.setAttribute('aria-label', t + ', ' + name); };
-      b.append(marks, word); say('Show ' + n);
+      // a folded month names its best event, with its mark and date, then says how many more there are
+      var evs = [].slice.call(list.querySelectorAll('.evi:not([hidden])'));
+      var best = evs.reduce(function (x, y) { return +y.dataset.rank < +x.dataset.rank ? y : x; });
+      var when = new Date(+best.dataset.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+      var said = best.dataset.short + ', ' + when + (n > 1 ? ', and ' + (n - 1) + ' more' : '');
+      var month = m.querySelector('h2').textContent.trim().split(/\s+/)[0];
+      var word = document.createElement('span'), mark = best.querySelector('.ev-mark').cloneNode(true);
+      var say = function (t) { word.textContent = t; };
+      b.append(mark, word); say(said);
       m.classList.add('ev-shut');
-      b.addEventListener('click', function () { var open = list.hidden; list.hidden = !open; b.setAttribute('aria-expanded', String(open)); say(open ? 'Hide' : 'Show ' + n); m.classList.toggle('ev-shut', !open); });
+      b.addEventListener('click', function () { var open = list.hidden; list.hidden = !open; b.setAttribute('aria-expanded', String(open)); say(open ? 'Close ' + month : said); m.classList.toggle('ev-shut', !open); });
       m.querySelector('.hang').appendChild(b);
     });
   })();
@@ -174,11 +208,25 @@ const built = start.toISOString();
   .reading .ev-month .moonline .mn[hidden] { display: none; }
   .reading .mn::before { content: ''; display: inline-block; box-sizing: border-box; width: 12px; height: 12px; margin-right: .55rem; border-radius: 50%; background: #d8d4cb; vertical-align: -1px; }
   .reading .mn[data-kind=far]::before { width: 8px; height: 8px; margin: 0 calc(.55rem + 2px) 0 2px; vertical-align: 0; }
-  .reading .ev-fold { grid-column: 1 / -1; display: flex; align-items: center; gap: .8rem; width: 100%; min-height: 44px; padding: 0; background: none; border: 0; cursor: pointer; font: 400 1.0625rem/1 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--accent); }
-  .reading .ev-marks { display: flex; flex-wrap: wrap; gap: 2px; }
-  .reading .ev-marks .ev-mark, .reading .ev-marks svg { width: 26px; height: 26px; }
-  .reading .ev-fold > span:last-child { margin-left: auto; white-space: nowrap; text-decoration: underline; text-underline-offset: .25em; }
-  .reading .ev-fold[aria-expanded=true] .ev-marks { visibility: hidden; }
+  .reading .ev-fold { grid-column: 1 / -1; display: flex; align-items: center; gap: .7rem; width: 100%; min-height: 44px; padding: 0; text-align: left; background: none; border: 0; cursor: pointer; font: 300 1.0625rem/1.4 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink-soft); }
+  .reading .ev-fold .ev-mark { flex: none; }
+  .reading .ev-fold::after { content: '+' / ''; margin-left: auto; color: var(--accent); font-size: 1.4rem; }
+  .reading .ev-fold[aria-expanded=true]::after { content: '−' / ''; }
+  .reading .ev-fold[aria-expanded=true] .ev-mark { display: none; }
+  .reading .ev-fold[aria-expanded=true] { color: var(--accent); }
+  .reading .ev-great { display: grid; gap: 1.4rem 3rem; padding: 1.6rem 0 0; border-top: 1px solid var(--rule); }
+  .reading .ev-great[hidden] { display: none; }
+  .reading .ev-great { margin: 2.2rem 0 0; }
+  @media (min-width: 1100px) { .reading .ev-head > .ev-great { grid-column: 1 / -1; grid-row: 5; margin: 0 0 1rem; } }
+  .reading .ev-great figure { margin: 0; }
+  .reading .ev-great img { display: block; width: 100%; height: auto; }
+  .reading .ev-great figcaption, .reading .ev-great .ev-src { font: 300 .9375rem/1.5 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink-faint); margin: .6rem 0 0; }
+  .reading .ev-great h2 { font: 400 clamp(1.9rem, 3.4vw, 2.6rem)/1.15 var(--r-serif); margin: .3rem 0 .8rem; }
+  .reading .ev-great p:not([class]) { font: 300 1.125rem/1.6 var(--r-serif); color: var(--ink-soft); margin: 0 0 .8rem; max-width: 34em; }
+  .reading .ev-great strong { font-weight: 400; color: var(--ink); }
+  .reading .ev-great .ev-links { display: flex; flex-wrap: wrap; gap: 0 1.6rem; margin: 0; }
+  .reading .ev-great .ev-links a { display: inline-block; padding: .6rem 0; min-height: 44px; box-sizing: border-box; font: 400 1.0625rem/1.4 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--accent); }
+  @media (min-width: 900px) { .reading .ev-great { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; } }
   @media (max-width: 760px) {
     .reading .row.ev-shut { padding-block: .7rem .35rem; row-gap: 0; }
     .reading .ev-shut .hang { row-gap: .2rem; }
