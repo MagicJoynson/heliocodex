@@ -815,9 +815,9 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
   hyperion: {
     lead: 'A small moon of Saturn shaped like a battered sponge, which tumbles chaotically as it goes round and is full of holes.',
     picture: {
-      src: '/img/learn/hyperion-cassini-2011.jpg', width: 940, height: 940,
-      alt: 'A grey, lumpy, crescent-shaped moon pitted all over with deep craters, lit from one side against black.',
-      caption: '<b data-k="photograph">A photograph.</b> The sunlit southern part of Hyperion, from NASA’s Cassini spacecraft. The moon’s south pole is near the bottom of the lit ground. Credit: NASA/JPL/Space Science Institute.',
+      src: '/img/learn/hyperion-cassini-2005.jpg', width: 1024, height: 1024,
+      alt: 'A lumpy moon the shape of a potato, riddled with deep, sharp-edged holes so that it looks like a sponge, with one huge shallow crater across its face.',
+      caption: '<b data-k="photograph">A photograph, with the colours changed.</b> Hyperion from NASA’s Cassini spacecraft on 26 September 2005, from about 62,000 km. The moon’s reddish colour was toned down and small differences in colour made stronger. Credit: NASA/JPL/Space Science Institute.',
     },
     chapters: [
       { title: 'What it looks like up close', paras: [
@@ -881,9 +881,9 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
   ida: {
     lead: 'A long, battered asteroid in the main belt, and the first asteroid found to have a moon of its own.',
     picture: {
-      src: '/img/learn/ida-dactyl-galileo.jpg', width: 580, height: 400,
-      alt: 'A large, elongated, cratered rock in a tawny colour with a tiny round moon to its right, and a small boxed inset showing the same rock in grey.',
-      caption: '<b data-k="photograph">A photograph, with the colours stretched.</b> Ida and its small moon Dactyl, from NASA’s Galileo spacecraft in 1993. The colours are enhanced to show differences in the ground, and the small inset is Ida in more natural light. Credit: NASA/JPL/USGS.',
+      src: '/img/learn/ida-dactyl-galileo-colour.jpg', width: 706, height: 524,
+      alt: 'A long, lumpy, cratered rock in pale tan, with a tiny round moon to its right.',
+      caption: '<b data-k="photograph">A photograph, with the colours stretched.</b> Ida and its small moon Dactyl, the dot on the right, from NASA’s Galileo spacecraft on 28 August 1993, from about 10,500 km. To the eye Ida would look mostly grey. Credit: NASA/JPL. Cropped.',
     },
     chapters: [
       { title: 'What it looks like', paras: [

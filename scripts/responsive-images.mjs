@@ -31,7 +31,13 @@ async function variants(src) {
       const base = src.replace(/\.(jpe?g|png|webp)$/i, '');
       const widths = [];
       const steps = meta.width >= MIN ? STEPS.filter((s) => s < meta.width - 40) : [];
-      await Promise.all(steps.map((w) => sharp(file).resize({ width: w }).webp({ quality: 78, effort: 2 }).toFile(join(dist, `${base}-${w}w.webp`))));
+      await Promise.all(steps.map(async (w) => {
+        const copy = (quality) => sharp(file).resize({ width: w }).webp({ quality, effort: 2 }).toBuffer();
+        let out = await copy(78);
+        // an opening photograph of thousands of stars packs badly, and in a small tile nobody sees the difference
+        if (src.startsWith('/img/open/') && out.length > w * 150) out = await copy(62);
+        writeFileSync(join(dist, `${base}-${w}w.webp`), out);
+      }));
       for (const w of steps) widths.push([`${base}-${w}w.webp`, w]);
       // the original itself is the largest choice, so a wide screen gets exactly what it got before
       widths.push([src, meta.width]);
@@ -57,9 +63,10 @@ async function full(src) {
 
 // A photograph that fills the window (`data-steps="1280 1920"` on its <img> or <source>) names the widths it needs, and the original comes last.
 const stepped = new Map();
-async function steps(src, want) {
+async function steps(src, wanted) {
   if (!stepped.has(src)) {
     const file = join(dist, src), { width } = await sharp(file).metadata(), base = src.replace(/\.webp$/, '');
+    const want = wanted.filter((w) => w < width); // never a copy larger than the original
     // a field of thousands of stars packs badly, so its quality comes down until the copy weighs at most 200 bytes for each pixel of width
     await Promise.all(want.map(async (w) => {
       let out;

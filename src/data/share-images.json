@@ -631,8 +631,8 @@
  },
  "/worlds/dione": {
   "src": "/img/share/worlds-dione.jpg",
-  "alt": "A close view of the curved edge of a grey, deeply cratered moon, with long straight cliffs and a large crater with a flat floor near the middle.",
-  "from": "/img/learn/dione-cassini-2015.jpg",
+  "alt": "Dione as a whole pale grey ball covered in craters, with thin straight cracks near the right edge and faint bright streaks at the left.",
+  "from": "/img/open/dione.webp",
   "mode": "whole"
  },
  "/worlds/enceladus": {
@@ -673,8 +673,8 @@
  },
  "/worlds/hyperion": {
   "src": "/img/share/worlds-hyperion.jpg",
-  "alt": "A grey, lumpy, crescent-shaped moon pitted all over with deep craters, lit from one side against black.",
-  "from": "/img/learn/hyperion-cassini-2011.jpg",
+  "alt": "A lumpy moon the shape of a potato, riddled with deep, sharp-edged holes so that it looks like a sponge, with one huge shallow crater across its face.",
+  "from": "/img/learn/hyperion-cassini-2005.jpg",
   "mode": "whole"
  },
  "/worlds/iapetus": {
@@ -685,8 +685,8 @@
  },
  "/worlds/ida": {
   "src": "/img/share/worlds-ida.jpg",
-  "alt": "A large, elongated, cratered rock in a tawny colour with a tiny round moon to its right, and a small boxed inset showing the same rock in grey.",
-  "from": "/img/learn/ida-dactyl-galileo.jpg",
+  "alt": "A long, lumpy, cratered rock in pale tan, with a tiny round moon to its right.",
+  "from": "/img/learn/ida-dactyl-galileo-colour.jpg",
   "mode": "whole"
  },
  "/worlds/io": {
@@ -4113,6 +4113,54 @@
   "src": "/img/share/deep-sky-whirlpool-galaxy.jpg",
   "alt": "A spiral galaxy seen face on, with two long arms lined with pink and blue, and a smaller yellow galaxy at the end of one arm.",
   "from": "/img/open/whirlpool-galaxy.webp",
+  "mode": "fill"
+ },
+ "/deep-sky/dumbbell-nebula": {
+  "src": "/img/share/deep-sky-dumbbell-nebula.jpg",
+  "alt": "A bright white and pink oval of gas inside a much wider, ragged halo of blue and red, among thousands of stars.",
+  "from": "/img/open/dumbbell-nebula.webp",
+  "mode": "fill"
+ },
+ "/deep-sky/messier-76": {
+  "src": "/img/share/deep-sky-messier-76.jpg",
+  "alt": "A glowing nebula with a bright pink and white bar in the middle and a round blue lobe edged with orange on each side, among stars.",
+  "from": "/img/open/messier-76.webp",
+  "mode": "fill"
+ },
+ "/deep-sky/messier-97": {
+  "src": "/img/share/deep-sky-messier-97.jpg",
+  "alt": "A round pink ball of glowing gas with an orange rim and two darker patches near the middle, and a small spiral galaxy far off at the lower left.",
+  "from": "/img/open/messier-97.webp",
+  "mode": "fill"
+ },
+ "/deep-sky/messier-65": {
+  "src": "/img/share/deep-sky-messier-65.jpg",
+  "alt": "A pale spiral galaxy seen steeply tilted, a long oval with a bright centre and a thin brown lane of dust along its near side, among stars.",
+  "from": "/img/open/messier-65.webp",
+  "mode": "fill"
+ },
+ "/deep-sky/messier-60": {
+  "src": "/img/share/deep-sky-messier-60.jpg",
+  "alt": "A huge, smooth, pale glow with a brilliant centre, and a much smaller blue spiral galaxy at its upper right.",
+  "from": "/img/open/messier-60.webp",
+  "mode": "fill"
+ },
+ "/deep-sky/messier-95": {
+  "src": "/img/share/deep-sky-messier-95.jpg",
+  "alt": "A spiral galaxy seen nearly face-on, with a golden centre inside a bright ring and faint blue arms spreading out into the dark.",
+  "from": "/img/open/messier-95.webp",
+  "mode": "fill"
+ },
+ "/deep-sky/messier-99": {
+  "src": "/img/share/deep-sky-messier-99.jpg",
+  "alt": "A whole spiral galaxy seen face-on, with a gold core, arms dotted with pink and blue, and one arm swinging out wide on the right.",
+  "from": "/img/open/messier-99.webp",
+  "mode": "fill"
+ },
+ "/deep-sky/messier-100": {
+  "src": "/img/share/deep-sky-messier-100.jpg",
+  "alt": "The middle of a spiral galaxy filling the frame, with a small golden core and blue arms and brown dust lanes winding round it.",
+  "from": "/img/open/messier-100.webp",
   "mode": "fill"
  }
 }
