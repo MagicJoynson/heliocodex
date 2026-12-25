@@ -1,0 +1,21 @@
+{
+  "id": "wasp-76",
+  "name": "WASP-76",
+  "about": "A giant where iron may rain",
+  "note": "Its size and year are measured. Its look is our drawing",
+  "raDeg": 26.6333,
+  "decDeg": 2.7006,
+  "distancePc": 195.3,
+  "distanceSource": "exoplanet.eu, CC BY 4.0",
+  "source": "Figures from exoplanet.eu, CC BY 4.0",
+  "sourceUrl": "https://exoplanet.eu/catalog/?query_f=WASP-76",
+  "star": {
+    "radiusSun": 1.73,
+    "tempK": 6250
+  },
+  "incDeg": 88,
+  "glint": "WASP-76 A",
+  "planets": [
+    { "letter": "b", "arriveLit": 28, "page": "wasp-76-b", "periodDays": 1.809886, "transitBjd": 2456107.8, "aAu": 0.033, "radiusEarth": 20.51, "lightEarth": 4100, "kind": "hotgiant", "drawnAs": {"name": "WASP-76 b", "tempK": 2160, "seed": 1}, "look": "A giant where iron may rain", "say": "Iron vapour has been measured in its air. Whether it rains is not settled; the look is ours", "line": "A year of 43 hours. Nearly twice as wide as Jupiter." }
+  ]
+}

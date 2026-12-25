@@ -368,7 +368,7 @@ export const BATCH_1: Exoplanet[] = [
     ],
   },
   {
-    id: 'wasp-76-b', name: 'WASP-76 b', aliases: ['WASP-76 Ab'], star: 'WASP-76', constellation: 'Pisces',
+    id: 'wasp-76-b', go: 'sys:wasp-76.b', name: 'WASP-76 b', aliases: ['WASP-76 Ab'], star: 'WASP-76', constellation: 'Pisces',
     summary: 'WASP-76 b is a giant planet so hot that iron drifts through its air as vapour. It may condense again on the night side.',
     lead: 'A giant so hot that its air carries iron as a gas.',
     checked: { what: 'Size, mass, year and iron', on: ON }, catalogue: 'Distance and temperature from the exoplanet.eu catalogue, downloaded 23 December 2026.',
