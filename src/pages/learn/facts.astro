@@ -71,44 +71,7 @@ const basisNote = { measured: '', 'worked-out': 'Worked out', theory: 'From a mo
   <Onward links={[['The lessons', '/learn', 'Many of these facts are explained in one'], ['The glossary', '/glossary', 'Plain meanings for the words used in them'], ['The sky this week', '/sky/week', 'Go and look at something']]} />
 </Reading>
 
-<script>
-  // The rest of each subject's facts are folded with hidden="until-found", which the browser's own "find in page" can search and will open.
-  // A browser that cannot do that is left with every fact in view, and so is a page without scripts, and paper.
-  if ('onbeforematch' in document.body) {
-    const folds = [...document.querySelectorAll<HTMLElement>('.flist[data-more]')].map((list) => {
-      const n = list.children.length, button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'fold-btn';
-      button.setAttribute('aria-controls', list.id);
-      const set = (open: boolean) => {
-        if (open) list.removeAttribute('hidden');
-        else list.setAttribute('hidden', 'until-found');
-        button.setAttribute('aria-expanded', String(open));
-        button.textContent = open ? 'Show fewer facts' : `Show ${n} more facts`;
-      };
-      button.addEventListener('click', () => {
-        const open = button.getAttribute('aria-expanded') !== 'true';
-        set(open);
-        // closing a long list would otherwise leave the reader far below it
-        if (!open) button.scrollIntoView({ block: 'center' });
-      });
-      list.addEventListener('beforematch', () => set(true));
-      list.before(button);
-      set(false);
-      return { list, set, button };
-    });
-    const openLinked = () => {
-      const to = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-      const f = to && folds.find((x) => x.list.contains(to));
-      if (f) { f.set(true); to.scrollIntoView(); }
-    };
-    openLinked();
-    addEventListener('hashchange', openLinked);
-    let shut: typeof folds = [];
-    addEventListener('beforeprint', () => { shut = folds.filter((f) => f.button.getAttribute('aria-expanded') !== 'true'); shut.forEach((f) => f.set(true)); });
-    addEventListener('afterprint', () => { shut.forEach((f) => f.set(false)); });
-  }
-</script>
+<script is:inline src="/fact-folds.js" defer></script>
 
 <style is:global>
   .fsub { margin: 0; padding: clamp(1.5rem, 3vw, 3rem) 0 clamp(3.5rem, 7vw, 7rem); scroll-margin-top: calc(var(--header-h) + 2.6rem); display: grid; gap: 1.5rem; }

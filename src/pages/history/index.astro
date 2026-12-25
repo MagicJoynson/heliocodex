@@ -10,7 +10,7 @@ import { EVIDENCE, HUBBLE_1929 } from '../../data/evidence';
 const list = [...EPISODES].sort((a, b) => a.year - b.year);
 // Hubble's figures of 1929, drawn again from the table in his paper
 const gx = (r: number) => 70 + r * 335, gy = (v: number) => 400 - v * .32;
-const GRAPH = '<b data-k="diagram">A diagram, from Hubble’s own figures.</b> The 24 galaxies in the table of his paper of 1929, and the line he settled on: 500 km a second faster for every million parsecs. A parsec is 3.26 light years. Drawn by Heliocodex.';
+const GRAPH = '<b data-k="diagram">A diagram, from Hubble’s own figures.</b> The 24 galaxies in the table of his paper of 1929, and the line he settled on: 500 km a second faster for every million parsecs. A parsec is 3.26 light years. Credit: drawn by Heliocodex.';
 ---
 <Reading title="How we found out" path="/history" description="Discoveries in astronomy, each with its evidence: Galileo’s moons of Jupiter, the transits of Venus, Uranus, Neptune and the expanding Universe, each from its sources.">
   <OpenPhoto id="venus-transit" photo={SECTION_PHOTOS['venus-transit']} name="How we found out" kind="Venus about to cross the Sun" kindHref="/history/transits-of-venus-1761-1769">

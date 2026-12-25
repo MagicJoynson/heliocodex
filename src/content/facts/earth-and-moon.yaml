@@ -8,7 +8,7 @@ facts:
     about: [moon, tides]
     source: { label: "NASA, Moon facts", url: "https://science.nasa.gov/moon/facts/" }
   - id: moon-gravity
-    text: "Gravity on the Moon is 1.62 m/s², one sixth of the Earth's."
+    text: "Gravity on the Moon is 1.62 m/s², one sixth of the Earth’s."
     about: [moon]
     source: { label: "NASA NSSDC Moon fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
   - id: moon-size-ratio
@@ -25,7 +25,7 @@ facts:
     about: [moon]
     source: { label: "NASA, Moon facts", url: "https://science.nasa.gov/moon/facts/" }
   - id: moon-temperature
-    text: "With no air to spread the heat, the Moon's surface reaches about 127 °C in full sunlight and falls to about -173 °C in the dark."
+    text: "With no air to spread the heat, the Moon’s surface reaches about 127 °C in full sunlight and falls to about -173 °C in the dark."
     about: [moon]
     source: { label: "NASA, Moon facts", url: "https://science.nasa.gov/moon/facts/" }
   - id: moon-month
@@ -55,7 +55,7 @@ facts:
     about: [earth, three-kinds-of-planet]
     source: { label: "NASA NSSDC planetary fact sheets", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" }
   - id: earth-bulge
-    text: "The Earth's spin makes it bulge. It is 43 km wider across the equator than from pole to pole."
+    text: "The Earth’s spin makes it bulge. It is 43 km wider across the equator than from pole to pole."
     about: [earth]
     basis: worked-out
     source: { label: "NASA NSSDC Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }

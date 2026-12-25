@@ -16,7 +16,7 @@ facts:
     about: [pluto, charon]
     source: { label: "NASA, New Horizons", url: "https://science.nasa.gov/mission/new-horizons/" }
   - id: pluto-and-neptune
-    text: "Pluto crosses inside Neptune's orbit but the two can never collide. Pluto goes round the Sun exactly twice for every three orbits of Neptune, which keeps them far apart."
+    text: "Pluto crosses inside Neptune’s orbit but the two can never collide. Pluto goes round the Sun exactly twice for every three orbits of Neptune, which keeps them far apart."
     about: [pluto, neptune]
     source: { label: "NASA, Pluto facts", url: "https://science.nasa.gov/dwarf-planets/pluto/facts/" }
   - id: eris-heavier-than-pluto
@@ -28,15 +28,15 @@ facts:
     about: [haumea]
     source: { label: "NASA, Haumea", url: "https://science.nasa.gov/dwarf-planets/haumea/" }
   - id: sedna-orbit
-    text: "Sedna never comes nearer the Sun than 76 au, well over twice Neptune's distance, and swings out to about 1,000 au. One orbit takes about 12,700 years."
+    text: "Sedna never comes nearer the Sun than 76 au, well over twice Neptune’s distance, and swings out to about 1,000 au. One orbit takes about 12,700 years."
     about: [sedna]
     source: { label: "NASA/JPL Small-Body Database", url: "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=90377" }
   - id: halley-return
-    text: "Halley's Comet comes back about every 76 years. It was last near the Sun in 1986 and is due again in 2061."
+    text: "Halley’s Comet comes back about every 76 years. It was last near the Sun in 1986 and is due again in 2061."
     about: [halley, keplers-laws]
-    source: { label: "NASA, Halley's Comet", url: "https://science.nasa.gov/solar-system/comets/1p-halley/" }
+    source: { label: "NASA, Halley’s Comet", url: "https://science.nasa.gov/solar-system/comets/1p-halley/" }
   - id: comet-tails-point-away
-    text: "A comet's tail does not trail behind it. It always points away from the Sun, so a comet heading outward travels tail first."
+    text: "A comet’s tail does not trail behind it. It always points away from the Sun, so a comet heading outward travels tail first."
     about: [comets, halley]
     source: { label: "NASA, comets", url: "https://science.nasa.gov/solar-system/comets/" }
   - id: comet-landing
@@ -52,7 +52,7 @@ facts:
     about: [solar-system, pluto]
     source: { label: "NASA, Arrokoth", url: "https://science.nasa.gov/solar-system/kuiper-belt/arrokoth-2014-mu69/" }
   - id: interstellar-visitors
-    text: "Three objects have been caught passing through the Solar System from other stars: 'Oumuamua in 2017, comet Borisov in 2019 and comet 3I/ATLAS in 2025. All were moving too fast for the Sun to hold."
+    text: "Three objects have been caught passing through the Solar System from other stars: ’Oumuamua in 2017, comet Borisov in 2019 and comet 3I/ATLAS in 2025. All were moving too fast for the Sun to hold."
     about: [solar-system, neighbourhood]
     source: { label: "NASA, comet 3I/ATLAS", url: "https://science.nasa.gov/solar-system/comets/3i-atlas/" }
   - id: shooting-stars-are-small
@@ -67,9 +67,9 @@ facts:
   - id: dart-moved-asteroid
     text: "On 26 September 2022 the DART spacecraft hit the small asteroid Dimorphos at about 22,500 km/h. It had taken 11 hours 55 minutes to circle its larger companion. Afterwards it took 11 hours 23 minutes: the first time people changed the path of a body in space."
     about: [things-that-hit-the-earth]
-    source: { label: "NASA, DART mission impact changed asteroid's motion in space", url: "https://www.nasa.gov/news-release/nasa-confirms-dart-mission-impact-changed-asteroids-motion-in-space/" }
+    source: { label: "NASA, DART mission impact changed asteroid’s motion in space", url: "https://www.nasa.gov/news-release/nasa-confirms-dart-mission-impact-changed-asteroids-motion-in-space/" }
   - id: chicxulub
-    text: "Under the sea off Mexico's Yucatán coast lies the buried Chicxulub crater, 180 km wide and 900 metres deep. Most scientists take it as the sign of the asteroid that wiped out more than 70% of living species, the dinosaurs among them."
+    text: "Under the sea off Mexico’s Yucatán coast lies the buried Chicxulub crater, 180 km wide and 900 metres deep. Most scientists take it as the sign of the asteroid that wiped out more than 70% of living species, the dinosaurs among them."
     about: [things-that-hit-the-earth]
     source: { label: "NASA, Asteroid facts", url: "https://science.nasa.gov/solar-system/asteroids/facts/" }
   - id: chelyabinsk

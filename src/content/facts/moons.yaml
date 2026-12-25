@@ -1,6 +1,6 @@
 facts:
   - id: moons-count
-    text: "NASA's list holds 460 moons of the planets and Pluto, not counting the Earth's. Saturn has 293, Jupiter 115, Uranus 29, Neptune 16, Pluto 5 and Mars 2. The Earth has one, and Mercury and Venus have none."
+    text: "NASA’s list holds 460 moons of the planets and Pluto, not counting the Earth’s. Saturn has 293, Jupiter 115, Uranus 29, Neptune 16, Pluto 5 and Mars 2. The Earth has one, and Mercury and Venus have none."
     about: [solar-system, saturn, jupiter]
     source: { label: "NASA/JPL, planetary satellites (list read 22 December 2026)", url: "https://ssd.jpl.nasa.gov/sats/" }
   - id: moons-found-recently
@@ -9,7 +9,7 @@ facts:
     basis: worked-out
     source: { label: "NASA/JPL, satellite discovery circumstances", url: "https://ssd.jpl.nasa.gov/sats/discovery.html" }
   - id: moons-backwards
-    text: "About two thirds of the known moons of the four giant planets go round backwards, against their planet's spin. They are captured strays, not moons that formed in place."
+    text: "About two thirds of the known moons of the four giant planets go round backwards, against their planet’s spin. They are captured strays, not moons that formed in place."
     about: [jupiter, saturn, uranus, neptune]
     basis: worked-out
     source: { label: "NASA/JPL, planetary satellite mean elements", url: "https://ssd.jpl.nasa.gov/sats/elem/" }
@@ -34,11 +34,11 @@ facts:
     about: [io, tides]
     source: { label: "NASA, Io", url: "https://science.nasa.gov/jupiter/jupiter-moons/io/" }
   - id: io-europa-ganymede-rhythm
-    text: "Io goes round Jupiter in 1.77 days, Europa in 3.55 and Ganymede in 7.16: each takes almost exactly twice as long as the one before. The regular tugs that result are what keep Io's inside molten."
+    text: "Io goes round Jupiter in 1.77 days, Europa in 3.55 and Ganymede in 7.16: each takes almost exactly twice as long as the one before. The regular tugs that result are what keep Io’s inside molten."
     about: [io, europa, ganymede, tides]
     source: { label: "NASA/JPL, planetary satellite mean elements", url: "https://ssd.jpl.nasa.gov/sats/elem/" }
   - id: europa-ocean
-    text: "Under its shell of ice Europa is thought to hold a salt-water ocean with about twice as much water as all the Earth's oceans together."
+    text: "Under its shell of ice Europa is thought to hold a salt-water ocean with about twice as much water as all the Earth’s oceans together."
     about: [europa]
     basis: theory
     source: { label: "NASA, Europa", url: "https://science.nasa.gov/jupiter/jupiter-moons/europa/" }
@@ -47,7 +47,7 @@ facts:
     about: [callisto]
     source: { label: "NASA, Callisto", url: "https://science.nasa.gov/jupiter/jupiter-moons/callisto/" }
   - id: titan-atmosphere
-    text: "Titan is the only moon with a thick atmosphere. The air is mostly nitrogen, like ours, and the pressure at the ground is about one and a half times the Earth's."
+    text: "Titan is the only moon with a thick atmosphere. The air is mostly nitrogen, like ours, and the pressure at the ground is about one and a half times the Earth’s."
     about: [titan]
     source: { label: "NASA, Titan", url: "https://science.nasa.gov/saturn/moons/titan/" }
   - id: titan-seas
@@ -79,7 +79,7 @@ facts:
     about: [triton, neptune]
     source: { label: "NASA, Triton", url: "https://science.nasa.gov/neptune/moons/triton/" }
   - id: triton-cold
-    text: "Triton's surface is at about -235 °C, among the coldest measured anywhere in the Solar System. Even so, Voyager 2 saw geysers there throwing dark plumes 8 km up."
+    text: "Triton’s surface is at about -235 °C, among the coldest measured anywhere in the Solar System. Even so, Voyager 2 saw geysers there throwing dark plumes 8 km up."
     about: [triton]
     source: { label: "NASA, Triton", url: "https://science.nasa.gov/neptune/moons/triton/" }
   - id: phobos-doomed
