@@ -352,7 +352,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     const shown = from >= 0 ? float(instanceIndex).add(from).sub(hidden).abs().min(1) : float(1);
     // (its total light is kept as it was, so a deep red star is not dimmed and the catalogue's order holds)
     const lum = vec3(0.2126, 0.7152, 0.0722), deep = vary(C.mul(C).mul(dot(C, lum).div(max(dot(C.mul(C), lum), float(1e-4))))); // per star, not per pixel
-    mat.colorNode = vec4(deep.mul(a).mul(shape).mul(starGain).mul(gain).mul(vary(shown)), 1);
+    mat.colorNode = vec4(vec3(deep).mul(a).mul(shape).mul(starGain).mul(gain).mul(vary(shown)), 1);
     return mat;
   }
 
