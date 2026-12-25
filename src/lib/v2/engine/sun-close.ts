@@ -24,12 +24,12 @@ let ready = 0;
 
 /** how much of the glare round the Sun has passed from the sky's disc to the ball, 0 to 1 */
 export function sunHandOver(height: number) {
-  return ready * (1 - THREE.MathUtils.smoothstep(Math.log(Math.max(height, 1)), Math.log(SUN_RADIUS * 0.9), Math.log(SUN_RADIUS * 6)));
+  return ready * (1 - THREE.MathUtils.smoothstep(Math.log(Math.max(height, 1)), Math.log(SUN_RADIUS * 3.5), Math.log(SUN_RADIUS * 14)));
 }
 
 /** how far the ball has taken over from the sky's disc, 0 to 1, at a height above the surface */
 export function sunNear(height: number) {
-  return ready * (1 - THREE.MathUtils.smoothstep(Math.log(Math.max(height, 1)), Math.log(SUN_RADIUS * 1.5), Math.log(SUN_RADIUS * 6)));
+  return ready * (1 - THREE.MathUtils.smoothstep(Math.log(Math.max(height, 1)), Math.log(SUN_RADIUS * 5), Math.log(SUN_RADIUS * 14)));
 }
 
 const CELLS = 32; // granules across one copy of the picture
@@ -183,7 +183,7 @@ export function createSunClose(sharp: boolean, ball: THREE.BufferGeometry) {
   col = mix(col, vec3(1.2, 0.71, 0.12), smoothstep(0.34, 0.68, h));
   col = mix(col, mix(vec3(1.22, 1.05, 0.6), vec3(1.5, 1.2, 0.6), high), smoothstep(0.66, 1.02, h)); // close in, only just past white, or the bloom hazes the sky
   // towards the edge it is dimmer and redder, as the real Sun is; less so low down, where nearly all you see is at a slant
-  const slant = float(1).sub(mu).mul(mix(float(0.55), float(1), far));
+  const slant = float(1).sub(mu).mul(mix(float(0.55), float(1.25), high));
   col = col.mul(vec3(1, 1, 1).sub(vec3(0.3, 0.46, 0.62).mul(slant)));
   // from far off it is one white glare, as the disc of the sky is; the eye's exposure comes down as you near it
   const mottle = mid.mul(0.16).add(broad.mul(0.14)).add((mx_noise_float(n.mul(70)) as any).mul(0.1)).add(1);
@@ -210,7 +210,7 @@ export function createSunClose(sharp: boolean, ball: THREE.BufferGeometry) {
     const hgt = length(c.sub(ray.mul(along))).sub(1);
     const up = hgt.max(0);
     const ragged = (read(0.9, 0.83) as any).b.sub(0.5);
-    const rim = exp(up.div(mix(float(0.0025), float(0.005), high).add(ragged.mul(0.0016))).negate()).mul(0.9);
+    const rim = exp(up.div(mix(float(0.0025), float(0.005), high).add(ragged.mul(0.0016))).negate()).mul(mix(float(0.9), float(0.4), high));
     const soft = exp(up.div(mix(float(0.0055), float(0.045), high)).negate()).mul(0.6);
     const wide = exp(up.div(mix(float(0.014), float(0.26), high)).negate()).mul(mix(float(0.07), float(0.42), high)).mul(wideGain);
     let glow: any = vec3(1.0, 0.55, 0.16).mul(rim).add(vec3(1.0, 0.68, 0.24).mul(soft)).add(vec3(1.0, 0.58, 0.16).mul(wide));
@@ -250,7 +250,8 @@ export function createSunClose(sharp: boolean, ball: THREE.BufferGeometry) {
       const v = sunNear(height);
       near.value = v;
       const l = Math.log(Math.max(height, 1));
-      far.value = THREE.MathUtils.smoothstep(l, Math.log(SUN_RADIUS * 0.4), Math.log(SUN_RADIUS * 7));
+      // (the surface and its spots are there from where one arrives, three radii up; the white glare is for further off)
+      far.value = THREE.MathUtils.smoothstep(l, Math.log(SUN_RADIUS * 3.5), Math.log(SUN_RADIUS * 12));
       wideGain.value = sunHandOver(height);
       high.value = THREE.MathUtils.smoothstep(l, Math.log(SUN_RADIUS * 0.06), Math.log(SUN_RADIUS * 1.6));
       group.visible = v > 0.001;
