@@ -58,13 +58,14 @@ import { PLANNED_LESSONS } from '../../data/plan';
 <Reading title="Meet a star" path="/stars" description={`Find the star whose light is as old as you are, and meet any of ${withPage.length.toLocaleString('en-GB')} stars: how far, how bright, how hot, and where in your sky.`}>
   <header class="starhead">
     <div class="starmap" id="starmap">
-      <canvas id="starmap-canvas" role="img" aria-label="The whole sky tonight, drawn from the star catalogue for your place. Touch a named star to meet it."></canvas>
+      <canvas id="starmap-canvas" role="img" aria-label="The whole sky, drawn from the star catalogue for your place. Touch a named star to meet it."></canvas>
       <a class="starpick" id="starpick" hidden></a>
     </div>
     <div class="sh-words" id="sh-words">
       <h1>The stars</h1>
-      <p class="lead"><span class="h-sub">Pick one and say hello.</span><span class="long">Every star you can see is a sun, with its own distance, colour and story. </span>{withPage.length.toLocaleString('en-GB')} of them have a page here, {stars.length} have a name, and this is the sky tonight with them in place.</p>
+      <p class="lead"><span class="h-sub">Pick one and say hello.</span><span class="long">Every star you can see is a sun, with its own distance, colour and story. </span>{withPage.length.toLocaleString('en-GB')} of them have a page here, {stars.length} have a name, and here is the sky tonight with them in place.</p>
       <p class="place" id="sh-place"></p>
+      <button type="button" class="sh-now" id="sh-now" hidden>Show the sky as it is now</button>
       <p class="go"><a class="btn" href="/sky">Open the sky map</a><a class="btn alt" href="/stars/table">Every star in a table</a><a class="btn alt" href="/stars/compare">Compare two stars</a></p>
     </div>
   </header>
@@ -181,6 +182,9 @@ import { PLANNED_LESSONS } from '../../data/plan';
   @media (min-width: 900px) { .sh-words { width: auto; max-width: 34rem; margin: 0 auto 0 max(var(--gutter, 24px), calc((100vw - var(--page, 76rem)) / 2 + var(--gutter, 24px))); padding: 0 0 clamp(2rem, 5vw, 4rem); background: none; } }
   .sh-words h1 { font: 300 clamp(2.5rem, 6.4vw, 4.8rem)/1 var(--r-serif); letter-spacing: -.02em; margin: 0 0 1rem; text-wrap: balance; max-width: 40rem; }
   .sh-words .place { min-height: 4.2em; margin: .5rem 0 0; font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .02em; color: var(--ink-soft); }
+  .sh-words .sh-now { display: inline-block; min-height: 44px; padding: 0; margin: 0; border: 0; background: none; cursor: pointer; font: 400 1.0625rem/1.3 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink, #ebe6db); text-decoration: underline; text-decoration-color: rgba(255,179,71,.6); text-underline-offset: .18em; }
+  .sh-words .sh-now:hover { color: var(--accent, #ffb347); }
+  .sh-words .sh-now[hidden] { display: none; }
   .sh-words .lead { font: 300 clamp(1.12rem, 1rem + .45vw, 1.3rem)/1.5 var(--r-serif); color: var(--ink-soft); margin: 0; max-width: 38rem; }
   @media (max-width: 599px) { .sh-words { padding-top: 1.5rem; } .sh-words h1 { font-size: 2.3rem; margin-bottom: .6rem; } .sh-words .lead { font-size: 1rem; } .sh-words .place { min-height: 5.6em; } .sh-words .long { display: none; } .sh-words .go { gap: 8px; margin-top: 1rem; } .sh-words .go .btn { min-height: 44px; padding: 0 1rem; font-size: .95rem; } }
   .starpick { position: absolute; z-index: 2; transform: translate(-50%, -135%); padding: .55rem .9rem; border-radius: 999px; background: rgba(9,10,14,.94); border: 1px solid rgba(255,255,255,.28); color: var(--ink); font: 400 1rem/1 var(--r-serif); text-decoration: none; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center; }
@@ -319,6 +323,7 @@ import { PLANNED_LESSONS } from '../../data/plan';
 <script>
   import { draw, load, wholeSky, type Mark, type SkyData, type Room } from '../../lib/sky/chart';
   import { moment } from '../../lib/sky/place';
+  import { evening } from '../../lib/sky/evening';
   import { CITIES, guess } from '../../lib/sky/cities';
   import { readPlace } from '../../lib/sky/remember';
   import { slugOf } from '../../lib/sky/star';
@@ -332,9 +337,29 @@ import { PLANNED_LESSONS } from '../../data/plan';
     const kept = readPlace(), g = CITIES[guess()];
     const tap = matchMedia('(pointer: coarse)').matches ? 'Touch' : 'Click';
     const hereName = kept ? (kept.name || 'your saved place') : g[0];
-    const note = document.getElementById('sh-place');
-    if (note) note.textContent = kept ? `The sky tonight from ${hereName}, the place you chose on the sky map. ${tap} a named star to meet it.` : `The sky tonight from ${hereName}, a guess from your device\u2019s clock. Choose your own place on the sky map. ${tap} a named star to meet it.`;
     const lat = kept ? kept.lat : g[1], lon = kept ? kept.lon : g[2];
+    // the page opens on a dark sky, so there are stars to see at any hour of the day; the switch goes to this moment
+    const dusk = evening(new Date(), lat, lon);
+    let showNow = false;
+    const note = document.getElementById('sh-place'), swap = document.getElementById('sh-now') as HTMLButtonElement | null;
+    const clock = () => {
+      // for a place on the far side of the world the time is read off that place's own Sun
+      const d = dusk.there ? new Date(dusk.at.getTime() + (lon / 15) * 3_600_000) : dusk.at;
+      const h = dusk.there ? d.getUTCHours() : d.getHours(), m = dusk.there ? d.getUTCMinutes() : d.getMinutes();
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}${dusk.there ? ' there' : ''}`;
+    };
+    const say = () => {
+      if (!note) return;
+      const from = kept ? `from ${hereName}, the place you chose on the sky map` : `from ${hereName}, a guess from your device\u2019s clock`;
+      const when = showNow ? `The sky now ${from}.`
+        : dusk.kind === 'nine' ? `Tonight at ${clock()} ${from}.`
+        : dusk.kind === 'later' ? `Tonight at ${clock()}, when it first gets properly dark, ${from}.`
+        : dusk.kind === 'darkest' ? `It does not get properly dark tonight. This is the darkest time, ${clock()}, ${from}.`
+        : `The Sun does not set tonight. This is ${clock()}, when it is lowest, ${from}.`;
+      note.textContent = `${when}${kept ? '' : ' Choose your own place on the sky map.'} ${tap} a named star to meet it.`;
+      if (swap) swap.textContent = showNow ? `Show tonight at ${clock()}` : 'Show the sky as it is now';
+    };
+    say();
     let data: SkyData | null = null, marks: Mark[] = [], off = 0;
     const paint = () => {
       if (!data) return;
@@ -352,7 +377,7 @@ import { PLANNED_LESSONS } from '../../data/plan';
       const fade = off ? `linear-gradient(to right, transparent ${Math.max(0, off - 40)}px, #000 ${off + 120}px)` : 'none';
       canvas.style.webkitMaskImage = fade; canvas.style.maskImage = fade;
       const room: Room = side ? { foot: h, clear: [], top: 0 } : { foot: r.top - b.top + 24, clear: [], top: 0 };
-      marks = draw(ctx, w, h, data, moment(new Date(), lat, lon), wholeSky(w, h, room), { figures: true, names: true, path: true }, null, room);
+      marks = draw(ctx, w, h, data, moment(showNow ? new Date() : dusk.at, lat, lon), wholeSky(w, h, room), { figures: true, names: true, path: true }, null, room);
     };
     const near = (x: number, y: number) => marks.filter((m) => (m.kind === 'star' && m.name) || m.kind === 'planet').map((m) => ({ m, d: Math.hypot(m.x + off - x, m.y - y) })).filter((c) => c.d <= Math.max(18, c.m.r + 12)).sort((a, b) => a.d - b.d)[0]?.m;
     canvas.addEventListener('pointermove', (e) => { const b = canvas.getBoundingClientRect(); canvas.style.cursor = near(e.clientX - b.left, e.clientY - b.top) ? 'pointer' : 'default'; });
@@ -363,7 +388,8 @@ import { PLANNED_LESSONS } from '../../data/plan';
       pick.textContent = `Meet ${m.name} \u2192`;
       pick.style.left = `${m.x + off}px`; pick.style.top = `${m.y}px`; pick.hidden = false;
     });
-    load().then((d) => { data = d; paint(); }).catch(() => {});
+    load().then((d) => { data = d; paint(); if (swap) swap.hidden = false; }).catch(() => {});
+    swap?.addEventListener('click', () => { showNow = !showNow; pick.hidden = true; say(); paint(); });
     document.fonts?.ready.then(paint);
     let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = window.setTimeout(paint, 150); });
   }

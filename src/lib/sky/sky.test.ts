@@ -3,6 +3,7 @@
 // against places read from JPL Horizons (noted beside each).
 import { cuts, lineTo, meets, placeNames } from './names';
 import { moonPlace } from './moon';
+import { evening } from './evening';
 import { moment, toSky, planetFromEarth, sunFromEarth, moonSky, type Vec } from './place';
 import { centuriesSinceJ2000 } from '../orbit';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -286,3 +287,16 @@ test('sky map: names of crowded planets keep off each other, each other’s ring
 });
 console.log(failed.length ? `\n${failed.length} failed` : '\nall passed');
 if (failed.length) throw new Error(`${failed.length} sky tests failed`);
+
+test('Stars page: it opens on a dark sky', () => {
+  const must = (ok: boolean, what: string) => { if (!ok) throw new Error(what); };
+  const sunAlt = (d: Date, lat: number, lon: number) => { const m = moment(d, lat, lon); return toSky(sunFromEarth(m.T), m).altDeg; };
+  // times are taken on the clock of whatever machine runs this, so only places near its own meridian are tried
+  const lon = (-new Date(2026, 11, 25).getTimezoneOffset() / 60) * 15;
+  const winter = evening(new Date(2026, 11, 25, 13), 51.5, lon);
+  must(winter.kind === 'nine' && winter.at.getHours() === 21, 'December in London is dark at nine');
+  const june = evening(new Date(2027, 5, 1, 13), 48, lon);
+  must(june.kind === 'later' && sunAlt(june.at, 48, lon) < -12, 'June: the first dark time after nine');
+  must(evening(new Date(2027, 5, 21, 13), 57, lon).kind === 'darkest', 'no properly dark sky in a northern June');
+  must(evening(new Date(2027, 5, 21, 13), 70, lon).kind === 'light', 'midnight Sun');
+});
