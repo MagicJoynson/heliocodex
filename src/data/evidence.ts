@@ -14,7 +14,7 @@ export const EVIDENCE: Record<string, Evidence> = {
   'transits-of-venus-1761-1769': {
     src: '/img/history/cook-appearances-of-venus.webp', width: 1500, height: 1067, shape: 'page',
     alt: 'An old engraving headed Appearances of Venus by Capt. Cook: six drawings of a black disc at the curved edge of the Sun. In two of them a dark neck joins the disc to the edge.',
-    caption: `<b data-k="photograph">What James Cook saw at Tahiti in June 1769.</b> Figure 1 is Venus just touching the Sun, at 9:21 and 50 seconds by the clock. In figure 2, at 9:39 and 20 seconds, a dark neck still joins it to the edge. By figure 3, a minute later, it is clear. That neck made the time hard to judge. Philosophical Transactions, volume 61, <a href="https://archive.org/details/philosophicaltra6117roya">Natural History Museum Library, London</a>, public domain, cropped, its yellow reduced.`,
+    caption: `<b data-k="photograph">What James Cook saw at Tahiti in June 1769.</b> Read it from the bottom up. Figure 1 is Venus just touching the Sun, at 9:21 and 50 seconds by the clock. In figure 2, at 9:39 and 20 seconds, a dark neck still joins it to the edge. By figure 3, a minute later, it is clear. That neck made the time hard to judge. Philosophical Transactions, volume 61, <a href="https://archive.org/details/philosophicaltra6117roya">Natural History Museum Library, London</a>, public domain, cropped, its yellow reduced.`,
   },
   'herschel-uranus-1781': {
     src: '/img/history/herschel-telescope.webp', width: 959, height: 1230, shape: 'object',
