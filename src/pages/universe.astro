@@ -14,6 +14,8 @@ const parts: { name: string; scale: string; text: string; src: string; alt: stri
   { name: 'Stars', scale: 'From the Sun to stars thousands of light years away', text: 'Every star you can see with the eye, and many you cannot, with how far, how bright and how hot each one is.', src: '/img/learn/proxima-centauri-hubble.jpg', alt: 'A single bright star with four thin spikes of light, among a few faint stars.', credit: 'Proxima Centauri, ESA/Hubble and NASA, CC BY 4.0', links: [['Meet a star', '/stars'], ['Compare two stars', '/stars/compare'], ['Fly to the nearest stars', '/explore?go=neighbourhood']] },
   { name: 'Other worlds', scale: 'From 4 light years to hundreds', text: 'Planets round other stars: some photographed, some hot enough to melt rock, some where water could be. Each with its figures and sources.', src: '/img/exoplanets/pds-70-b.jpg', alt: 'An orange ring of dust seen at a slant, with a young planet as a bright point inside it.', credit: 'PDS 70 b, ESO/A. Müller et al., CC BY 4.0', links: [['Choose a world', '/exoplanets']] },
   { name: 'Galaxies and nebulae', scale: 'From the Milky Way out to other galaxies', text: 'One page for each famous object beyond the stars: its distance, size and kind, a real photograph, and where each figure comes from.', src: whirl.photo.src, alt: whirl.photo.alt, credit: `${whirl.name}, ${plainCredit(whirl.photo.caption)}`, links: [['All the galaxies and nebulae', '/deep-sky'], ['Messier catalogue', '/deep-sky/messier'], ['Charts of the galaxies', '/atlas/galaxies']] },
+  { name: 'Black holes', scale: 'From 1,560 light years to 54 million', text: 'Two have had their picture taken: the one at the middle of our own galaxy, and a far heavier one in Messier 87. The lessons say what they are, and what it would be like to fall in.', src: '/img/learn/m87-black-hole-eht.jpg', alt: 'A soft orange ring of light, brighter along its lower edge, round a dark middle.', credit: 'Messier 87’s black hole, Event Horizon Telescope Collaboration, CC BY 4.0', links: [['Ours: Sagittarius A*', '/deep-sky/sagittarius-a-star'], ['Messier 87', '/deep-sky/messier-87'], ['What a black hole is', '/learn/what-a-black-hole-is'], ['Falling in', '/learn/falling-into-a-black-hole']] },
+  { name: 'As far as anyone can see', scale: 'Light that set out more than 13 billion years ago', text: 'The farthest galaxies are red smudges, seen as they were when the universe was young. Behind them, in every direction, is the oldest light there is.', src: '/img/learn/hubble-ultra-deep-field.jpg', alt: 'Hundreds of small galaxies of many shapes and colours, scattered over black.', credit: 'The Hubble Ultra Deep Field, plainly credited on Sources', links: [['The oldest light', '/learn/the-oldest-light'], ['How big is the universe?', '/learn/how-big-is-the-universe'], ['Its history so far', '/learn/the-history-of-the-universe']] },
 ];
 ---
 <Reading title="The Universe" path="/universe" description="Every place on Heliocodex in order of distance: the Solar System, the stars, and the galaxies and nebulae beyond, each with real photographs and measured figures.">
@@ -37,7 +39,9 @@ const parts: { name: string; scale: string; text: string; src: string; alt: stri
   <p class="u-credit">Pictures: {parts.map((p) => p.credit).join('; ')}.</p>
   <section class="u-more">
     <h2>How we know</h2>
-    <p><a href="/spacecraft">Spacecraft</a>, <a href="/telescopes">telescopes</a> and <a href="/history">the moments astronomers found something out</a>.</p>
+    <ul class="u-how">
+      {[['Spacecraft', '/spacecraft', '/img/learn/galileo-checkout-1989.jpg', 'What we sent there, and what it saw.'], ['Telescopes', '/telescopes', '/img/learn/hubble-in-orbit-2009.jpg', 'What we look with, on the ground and above it.'], ['How we found out', '/history', '/img/learn/galileo-moon-drawings-1610.jpg', 'The moments when someone worked it out.'], ['Who found it out', '/discovery', '/img/learn/henrietta-leavitt-1898.jpg', 'The people, by when they lived.']].map(([n, h, i, t]) => <li><a href={h}><img src={i} alt="" loading="lazy" decoding="async" /><b>{n}</b></a><span>{t}</span></li>)}
+    </ul>
   </section>
 </Reading>
 
@@ -55,7 +59,15 @@ const parts: { name: string; scale: string; text: string; src: string; alt: stri
   .u-links a { display: inline-flex; align-items: center; min-height: 44px; font: 400 1rem/1.2 var(--serif); letter-spacing: 0; text-transform: none; color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
   .u-links a:hover, .u-links a:focus-visible { border-bottom-color: var(--accent); }
   .u-credit { margin: 2rem 0 0; font: 300 .875rem/1.5 var(--serif); color: var(--ink-faint); }
-  .u-more { margin-top: 3rem; }
+  .u-more { margin-top: 4rem; }
+  .u-how { list-style: none; margin: 1.4rem 0 0; padding: 0; max-width: none; display: grid; grid-template-columns: 1.5fr 1.2fr 1fr .8fr; gap: 1.6rem clamp(1rem, 2vw, 2rem); }
+  .u-how li { margin: 0; }
+  .u-how img { display: block; width: 100%; height: clamp(180px, 19vw, 300px); object-fit: cover; margin-bottom: .8rem; }
+  .u-how a { color: var(--ink); text-decoration: none; }
+  .u-how b { font: 400 1.25rem/1.3 'Fraunces Variable', 'Fraunces Fallback', Georgia, serif; border-bottom: 1px solid var(--accent); }
+  .u-how a:is(:hover, :focus-visible) b { color: var(--accent); }
+  .u-how span { display: block; margin-top: .45rem; font: 400 1.0625rem/1.5 var(--serif); color: var(--ink-soft); }
+  @media (max-width: 760px) { .u-how { grid-template-columns: repeat(2, minmax(0, 1fr)); } .u-how img { height: 150px; } }
   @media (min-width: 1500px) { .u-part img { height: 440px; } .u-part { gap: 2rem 4.5rem; } }
   @media (max-width: 760px) { .u-part { grid-template-columns: minmax(0, 1fr); } .u-part:nth-child(even) img { order: 0; } }
 </style>
