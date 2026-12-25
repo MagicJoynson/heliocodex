@@ -1015,12 +1015,20 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     if (!view) return;
     if (view.lift) { setDim(view.at, 1); earth?.lift(1); }
     compose(null); earth?.lamps(1);
-    view = null;
-    // a view has its own date: give back the one the reader had
-    if (clockWas !== null) { system.setTime(clockWas === 'live' ? null : new Date(clockWas).toISOString()); clockWas = null; }
+    view = null; // (its date stays until you go somewhere else, or what you came to see would vanish as you touched it)
     setLens(THREE.MathUtils.clamp(55 / Math.min(1, camera.aspect * 1.3), 55, 78));
     forceCtx = true;
     o.onViewLeft?.();
+  };
+  /** a view has its own date: give back the one the reader had, and bring the camera along with the world it is beside */
+  const giveBackDate = () => {
+    if (clockWas === null) return;
+    const id = nearNow, was = posOf(id), old: V3 = [was[0], was[1], was[2]];
+    system.setTime(clockWas === 'live' ? null : new Date(clockWas).toISOString()); clockWas = null;
+    for (const p of PLANETS) { const q = system.pos(p)!; planetPos[p][0] = q[0]; planetPos[p][1] = q[1]; planetPos[p][2] = q[2]; }
+    const now = posOf(id);
+    for (const k of [0, 1, 2]) flight.pos[k] += now[k] - old[k];
+    prevNear = { id, p: [now[0], now[1], now[2]] };
   };
   // a drag, a pinch, the wheel or a flying key takes over from where the picture was taken
   const takeOver = () => { if (pendingView) { pendingView = null; o.onViewLeft?.(); } if (!view) return; leaveView(); flight.setFree(); };
@@ -1497,6 +1505,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       // a star that has its planets here is flown to as that system
       { const m = /^star:(\d+)$/.exec(id), own = m && systems.ofStar(deep.starName(Number(m[1])) ?? ''); if (own) return engine.flyTo({ ...view, target: own }, opts); }
       // only now, with somewhere to go, does the flight in progress give way
+      leaveView(); giveBackDate(); // before the way is worked out: it is worked out from where the worlds are
       pull = null;
       looking = false;
       afterLeg = null;
