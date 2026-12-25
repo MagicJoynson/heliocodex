@@ -422,6 +422,16 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     nameStars();
   });
   ready.push(drawn);
+
+  // the naked-eye stars HYG gives no usable distance for. From anywhere among the planets only a star's direction shows,
+  // so they are set in theirs, far off and as bright as they look from here, and gone before the traveller is far enough
+  // out for a distance to matter. They are not in the catalogue: never named, never flown to
+  const unplacedGain = u1(1);
+  later('/data/stars-no-distance.json').then((r) => r.json() as Promise<{ stars: [number, number, number, number, number][] }>).then(({ stars }) => {
+    const FAR_PC = 2000, pos = new Float32Array(stars.length * 4), col = new Float32Array(stars.length * 3);
+    stars.forEach(([x, y, z, mag, b], k) => { pos.set([x * FAR_PC, y * FAR_PC, z * FAR_PC, mag - 5 * Math.log10(FAR_PC / 10)], k * 4); col.set(bv(b), k * 3); });
+    points(stars.length, starMaterial(pos, col, unplacedGain), -10, unplacedGain);
+  }).catch((e) => console.warn('some of the faint stars did not load', e));
   /** fetches and draws the rest of the catalogue, once */
   const moreStars = (): Promise<void> => (restAsked ??= drawn.then(async () => {
     const have = starF!.length / 5;
@@ -975,6 +985,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     // the galaxy survey comes in once the Local Group is behind you
     webGain.value = smooth(1.5e6, 6e6, dS) * upTo('web');
     restGain.value = upTo('stars');
+    unplacedGain.value = 1 - smooth(0.05, 0.5, dS);
     // the oldest light shows only from far outside everything else
     const cm = smooth(5e9, 1.6e10, dS) * upTo('cmb');
     cmbGain.value = cm * 0.9;
