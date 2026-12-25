@@ -59,16 +59,20 @@ const lesson = lessonOf(path);
     const say = box.querySelector<HTMLElement>('[data-rt-say]')!;
     const note = (t: string) => { say.textContent = t; setTimeout(() => { if (say.textContent === t) say.textContent = ''; }, 3500); };
     const top = box.classList.contains('rt-top');
-    const share = box.querySelector<HTMLButtonElement>('[data-share]')!;
-    if (typeof navigator.share === 'function' || navigator.clipboard) share.hidden = false;
-    share.addEventListener('click', async () => {
-      if (typeof navigator.share === 'function') {
-        try { await navigator.share({ title, url }); return; } catch (e) {
-          if ((e as DOMException)?.name === 'AbortError') return; // the reader closed the menu
+    // the row's own button, and the one in the panel where a lesson ends
+    for (const share of document.querySelectorAll<HTMLButtonElement>('button[data-share]')) {
+      if (typeof navigator.share === 'function' || navigator.clipboard) share.hidden = false;
+      share.addEventListener('click', async () => {
+        if (typeof navigator.share === 'function') {
+          try { await navigator.share({ title, url }); return; } catch (e) {
+            if ((e as DOMException)?.name === 'AbortError') return; // the reader closed the menu
+          }
         }
-      }
-      try { await navigator.clipboard.writeText(url); note('Link copied'); } catch (e) { note('Could not copy. The address is ' + url); }
-    });
+        const words = share.textContent;
+        const said = (t: string) => { note(t); if (!box.contains(share)) { share.textContent = t; setTimeout(() => (share.textContent = words), 3500); } };
+        try { await navigator.clipboard.writeText(url); said('Link copied'); } catch (e) { note('Could not copy. The address is ' + url); }
+      });
+    }
     // Keeping a page or a lesson: only when the reader presses the button, and only in this browser.
     const keep = box.querySelector<HTMLElement>('[data-rt-keep]')!;
     const save = box.querySelector<HTMLButtonElement>('[data-save]')!;

@@ -22,7 +22,16 @@ const html = (entry.rendered?.html ?? '')
   .replace(/<th><\/th>/g, () => `<th><span class="vh">${(h = !h) ? 'Item' : 'Detail'}</span></th>`);
 // the short version stands beside the full text where there is room, and above it where there is not
 const short = html.match(/<div class="short-version">[\s\S]*?<\/div>/)?.[0] ?? '';
-const full = html.replace(short, '');
+// On the licences page the long parts show their first paragraph and fold the rest. Nothing is taken out: the folded
+// words are in the page, the find box reads them, a link to one of them opens its part, and so does printing.
+const fold = (part: string) => {
+  const at = part.indexOf('</p>') + 4, rest = part.slice(at);
+  if (at < 4 || rest.replace(/<[^>]+>/g, '').length < 900) return part;
+  const name = part.match(/<h2[^>]*>(?:\d+\.\s*)?([\s\S]*?)<\/h2>/)?.[1].replace(/<[^>]+>/g, '') ?? '';
+  return `${part.slice(0, at)}<details class="lic-part"><summary>Show all of “${name}”</summary>${rest}</details>`;
+};
+let full = html.replace(short, '');
+if (finds) full = full.split(/(?=<h2[ >])/).map((part) => (/^<h2[^>]*>1\./.test(part) ? part : fold(part))).join('');
 const contents = headings.filter((h) => h.depth === 2);
 const updated = entry.data.updated.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const others = [
@@ -31,6 +40,21 @@ const others = [
 ].filter(([slug]) => slug !== id);
 ---
 <Reading title={entry.data.title} path={`/${id}`} description={entry.data.description}>
+  {/* these stand above the form: the page is long enough to be painted before its end has arrived */}
+  {finds && (
+    <Fragment>
+      <style is:inline>
+        .credit-find[hidden] { display: block !important; visibility: hidden; }
+        .lic-all { margin: 0 0 1rem; min-height: 44px; }
+        .lic-all button { font: 400 1.0625rem/1 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--accent); background: none; border: 0; border-bottom: 1px solid var(--rule); min-height: 44px; padding: 0; cursor: pointer; }
+        .lic-part > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font: 400 1.0625rem/1.4 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--accent); margin: 0 0 1.05em; }
+        .lic-part > summary::after { content: '+' / ''; margin-left: .6rem; }
+        .lic-part[open] > summary::after { content: '−' / ''; }
+        @media print { .lic-all, .lic-part > summary { display: none; } }
+      </style>
+      <noscript><style is:inline>.credit-find[hidden] { display: none !important; }</style></noscript>
+    </Fragment>
+  )}
   <header class="reading-head">
     <p class="label">Legal · Last updated {updated}</p>
     <h1>{entry.data.title}</h1>
@@ -56,7 +80,10 @@ const others = [
       </nav>
     </div>
     {short && <div class="prose legal-short" set:html={short} />}
-    <div class="prose legal-full" set:html={full} />
+    <div class="prose legal-full">
+      {finds && <p class="lic-all"><button type="button" hidden>Open every part</button></p>}
+      <Fragment set:html={full} />
+    </div>
   </section>
 
   <section class="row">
@@ -134,6 +161,23 @@ const others = [
     // Enter goes to the first find, which also puts a phone's keyboard away
     form.addEventListener('submit', () => list.querySelector('a')?.focus());
     form.hidden = false;
+    // a link to a folded line opens its part first
+    const parts = [...document.querySelectorAll<HTMLDetailsElement>('.lic-part')];
+    const openTo = () => {
+      let el: Element | null = null;
+      try { el = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null; } catch { return; }
+      if (!el) return;
+      const d = el.tagName === 'H2' ? null : el.closest<HTMLDetailsElement>('details');
+      if (d && !d.open) { d.open = true; el.scrollIntoView(); }
+    };
+    openTo(); addEventListener('hashchange', openTo);
+    list.addEventListener('click', () => setTimeout(openTo));
+    addEventListener('beforeprint', () => parts.forEach((d) => { d.open = true; }));
+    const all = document.querySelector<HTMLButtonElement>('.lic-all button')!;
+    const label = () => { all.textContent = parts.every((d) => d.open) ? 'Fold the long parts' : 'Open every part'; };
+    all.addEventListener('click', () => { const open = !parts.every((d) => d.open); parts.forEach((d) => { d.open = open; }); label(); });
+    parts.forEach((d) => d.addEventListener('toggle', label));
+    all.hidden = false;
     if (input.value) show(); // coming back to the page, the browser may have kept the word
   }
 </script>

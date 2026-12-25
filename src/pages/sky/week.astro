@@ -19,7 +19,7 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
   <header class="reading-head">
     <Crumbs trail={[['Tonight’s sky', '/sky'], ['Seven days ahead', null]]} />
     <h1>Sky this week</h1>
-    <p class="lead" id="wk-lead">The Moon, the planets and anything else worth stepping outside for, worked out for your place and for the seven days from now.</p>
+    <p class="lead" id="wk-lead">The Moon, the planets and anything else worth a look in the next seven days, worked out for where you are.</p>
     <p class="more-events">Looking further ahead? <a href="/sky/events">Sky events</a> lists the next two years: oppositions, close pairings and the Moon's nearest and farthest.</p>
     <form class="wk-place" id="wk-place-form">
       <label class="label" for="wk-place">Place</label>
@@ -328,7 +328,7 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
   .ev-sun h3::before { background: transparent; border: 1.5px solid #ece7dc; }
 
   /* the first list is written by script: reserve enough room that the sections under it start below the fold and do not jump into view */
-  section[aria-labelledby='h-events'] { min-height: 640px; }
+  section[aria-labelledby='h-events'] { min-height: 640px; align-content: start; }
   @media (max-width: 760px) { section[aria-labelledby='h-events'] { min-height: 520px; } }
   .dusk { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 2rem 3rem; align-items: start; }
   .rings { display: grid; gap: 1.4rem; }

@@ -9,6 +9,9 @@ import { lightYearsAway } from '../../lib/scale';
 import { sheet, head } from '../../lib/record';
 import { recordLd } from '../../lib/site';
 import '../../styles/record.css';
+import WhereNext from '../../components/WhereNext.astro';
+import { EXO_GROUPS } from '../../data/exoplanet-groups';
+import { pageStars } from '../../lib/sky/starlist';
 
 export function getStaticPaths() {
   return EXOPLANETS.map((p) => ({ params: { id: p.id } }));
@@ -20,6 +23,18 @@ const headHtml = head({ crumbs, name: p.name, kind: p.kindLine ?? `Planet of the
 const farCell = p.cells.find((c) => c.key === 'distance');
 const far = farCell && lightYearsAway(farCell.value, farCell.unit);
 const live = (go?: string) => !!go && LIVE_FLIGHTS.has(go);
+// onward: its star, where the site has a page for it, and the next two planets of its group
+// The catalogue may know the star by another name (51 Pegasi is Helvetios): the 3D view's own files say which.
+const systems = Object.values(import.meta.glob<{ default: { name: string; catalogueName?: string } }>('../../data/systems/*.json', { eager: true }));
+const called = systems.find((s) => s.default.name === p.star)?.default.catalogueName;
+const host = pageStars().find((s) => s.name === p.star || s.name === called);
+const group = EXO_GROUPS.find((g) => g.worlds.includes(p.id));
+const at = group ? group.worlds.indexOf(p.id) : 0;
+const fellows = group ? [1, 2].map((n) => EXOPLANETS.find((x) => x.id === group.worlds[(at + n) % group.worlds.length])!).filter((x) => x.id !== p.id) : [];
+const next = [
+  ...(host ? [{ href: `/stars/${host.slug}`, label: 'Its star', name: host.name, line: `The star ${p.name} goes round, in ${p.constellation}.` }] : []),
+  ...fellows.map((x) => ({ href: `/exoplanets/${x.id}`, label: group!.title, name: x.name, line: x.lead, img: x.picture.src })),
+];
 const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 ---
 <Reading jsonld={recordLd({ path: `/exoplanets/${p.id}`, name: p.name, description: p.summary, kind: 'Planet round another star', trail: crumbs })} title={`${p.name}: a planet round another star`} path={`/exoplanets/${p.id}`} description={p.summary}>
@@ -89,6 +104,7 @@ const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
         )}
       </Fragment>
     ))}
+    {next.length > 0 && <WhereNext items={next} all={['All the other worlds', '/exoplanets']} />}
     <section class="row small">
       <div class="hang"><h2>Where this comes from</h2></div>
       <div class="prose">

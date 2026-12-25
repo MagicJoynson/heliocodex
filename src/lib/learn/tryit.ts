@@ -68,7 +68,7 @@ export function fire(v: number): Shot {
 }
 
 /** Surface temperatures marked on the lesson's diagram of six stars, kelvin. */
-export const SIX = [['Proxima', 2833], ['Betelgeuse', 3600], ['Arcturus', 4286], ['The Sun', 5772], ['Sirius', 9940], ['Rigel', 12100]] as const;
+export const SIX = [['Proxima', 2900], ['Betelgeuse', 3600], ['Arcturus', 4286], ['The Sun', 5772], ['Sirius', 9940], ['Rigel', 12100]] as const;
 export const SUN_K = 5772;
 
 /** The light a star the size of the Sun would give out at this temperature, in Suns (Stefan-Boltzmann). */

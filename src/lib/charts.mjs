@@ -12,8 +12,8 @@ const IMG = /<img\s+[^>]*src="(\/img\/learn\/charts\/([\w-]+)\.svg)"[^>]*>/g;
 const attr = (tag, name) => (new RegExp(`\\b${name}="([^"]*)"`).exec(tag) ?? [])[1] ?? '';
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
-function inline(tag, src, name) {
-  const svg = readFileSync(root + src, 'utf8').replace(/<\?xml[^>]*>\s*/, '');
+export function inline(tag, src, name, text = readFileSync(root + src, 'utf8')) {
+  const svg = text.replace(/<\?xml[^>]*>\s*/, '');
   const alt = attr(tag, 'alt');
   // ids are made unique to the chart, so two charts on one page cannot borrow each other's gradients
   const body = svg

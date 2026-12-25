@@ -48,6 +48,15 @@ const rings = [
   { name: 'The Moon’s orbit', far: '405,000 km', href: '/atlas/earth', r: rOf(4.05e8), model: false },
   ...places.map((p) => ({ name: p.name, far: reachOf[p.id]?.[1] ?? '', href: p.chart ?? `/explore?go=${p.id}`, r: rOf(reachOf[p.id]?.[0] ?? 1e10), model: p.model })),
 ];
+// the charts themselves, nearest first; the pictures are taken from them by scripts/build-atlas-previews.mjs
+const previews = [
+  { id: 'earth', name: 'The Earth and the Moon', far: 'Out to 405,000 km' },
+  { id: 'jupiter', name: 'The moons of Jupiter', far: 'Four large moons and many small ones' },
+  { id: 'solar-system', name: 'The Solar System', far: 'Planets and dwarf planets, from above' },
+  { id: 'small-bodies', name: 'Asteroids and comets', far: 'Small bodies on their real orbits' },
+  { id: 'stars', name: 'The stars round the Sun', far: 'Each at its measured distance' },
+  { id: 'galaxies', name: 'Our galaxy', far: 'The Milky Way as a model, and its neighbours' },
+];
 const bySize = [...landmarks].sort((a, b) => a.metres - b.metres);
 const KNOWN = { theory: 'Never seen. This comes from theory.', derived: 'Worked out here from a measured figure.' } as const;
 ---
@@ -57,6 +66,28 @@ const KNOWN = { theory: 'Never seen. This comes from theory.', derived: 'Worked 
     <h1>The atlas</h1>
     <p class="lead">Flat charts of everything in the 3D model, drawn to scale and good enough to print. Below them, one ruler that runs from your own height to the edge of what can be seen.</p>
   </header>
+
+  <section class="row wide previews" aria-label="Six of the charts, nearest first">
+    <ul>
+      {previews.map((c) => (
+        <li><a href={`/atlas/${c.id}`}><img src={`/img/atlas/${c.id}.webp`} alt="" width="800" height="800" loading="lazy" decoding="async" /><span class="pv-name">{c.name}</span><span class="pv-far">{c.far}</span></a></li>
+      ))}
+    </ul>
+  </section>
+
+  <style is:inline>
+    .previews ul { grid-column: 1 / -1; list-style: none; margin: 0 0 clamp(20px, 3vw, 40px); padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2rem 1.5rem; align-items: end; }
+    .previews li { grid-column: span 3; margin: 0; max-width: none; }
+    .previews li:nth-child(3n+2) { grid-column: span 4; }
+    .previews li:nth-child(3n) { grid-column: span 5; }
+    .previews li::before { content: none; }
+    .previews a { display: block; text-decoration: none; }
+    .previews img { display: block; width: 100%; height: auto; }
+    .previews .pv-name { display: block; margin-top: .7rem; font: 300 1.4rem/1.25 var(--r-serif); color: var(--ink); }
+    .previews .pv-far { display: block; font: 300 1rem/1.45 var(--r-serif); color: var(--ink-soft); }
+    .previews a:hover .pv-name { color: var(--accent); }
+    @media (max-width: 760px) { .previews ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem .9rem; align-items: start; } .previews li:nth-child(n) { grid-column: span 1; } .previews .pv-name { font-size: 1.125rem; } .previews .pv-far { font-size: .9375rem; } }
+  </style>
 
   <nav class="row atlas-toc" aria-label="On this page">
     <span>On this page</span>
@@ -98,7 +129,7 @@ const KNOWN = { theory: 'Never seen. This comes from theory.', derived: 'Worked 
     </ul>
   </section>
 
-  <p class="row atlas-more"><a href="/worlds" data-outline>The map of worlds</a> sets every moon, dwarf planet, asteroid and comet in the Atlas by its distance from the Sun. Most of their pages are outlines for now, and are being written.</p>
+  <p class="row atlas-more"><span><a href="/worlds">The map of worlds</a> sets every moon, dwarf planet, asteroid and comet in the Atlas by its distance from the Sun.</span></p>
 
   <section class="row wide ruler-sec" id="ruler">
     <header class="ruler-head">
@@ -250,5 +281,6 @@ const KNOWN = { theory: 'Never seen. This comes from theory.', derived: 'Worked 
   .moon-charts li { display: flex; align-items: baseline; gap: .5rem; }
   .moon-charts a { font: 400 1.12rem/1.3 var(--r-serif); }
   .moon-charts span { font: 400 .9375rem/1 var(--r-mono); color: var(--ink-faint); }
-  .atlas-more { font: 300 1rem/1.5 var(--r-serif); color: var(--ink-faint); display: block; padding-right: max(0px, 100% - 44rem); }
+  .atlas-more { font: 300 1rem/1.5 var(--r-serif); color: var(--ink-faint); display: block; max-width: none; }
+  .atlas-more span { display: block; max-width: 44rem; }
 </style>

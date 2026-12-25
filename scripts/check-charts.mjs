@@ -48,6 +48,10 @@ const pages = [];
 const browser = await chromium.launch();
 const failures = [];
 let charts = 0;
+// Each round has a browser context of its own. A few pages are open at once (JOBS, three by default, on a machine
+// of four cores), taken from one queue; each is loaded and measured exactly as before.
+const JOBS = Math.max(1, Number(process.env.JOBS) || 3);
+const queue = [];
 for (const { W, face } of ROUNDS) {
   const ctx = await browser.newContext({ viewport: { width: W, height: 800 }, isMobile: true, hasTouch: true });
   const at = face ? `${W} in ${face.name}` : W;
@@ -57,11 +61,15 @@ for (const { W, face } of ROUNDS) {
       document.head.append(Object.assign(document.createElement('style'), { textContent: "svg.chart, svg.chart text { font-family: 'Check Standin', serif !important; }" }));
     });
   }, face);
-  for (const url of pages) {
+  for (const url of pages) queue.push({ ctx, W, at, url });
+}
+// faults are kept by place in the queue, so the report reads the same whichever page finished first
+const found_at = queue.map(() => []);
+async function measure({ ctx, at, url }, failures) {
     const page = await ctx.newPage();
     try {
       const res = await page.goto(BASE + url, { waitUntil: 'load' });
-      if (!res || res.status() >= 400) { failures.push({ W: at, url, kind: 'page not found', chart: '', text: String(res?.status()) }); continue; }
+      if (!res || res.status() >= 400) { failures.push({ W: at, url, kind: 'page not found', chart: '', text: String(res?.status()) }); return; }
       await page.waitForTimeout(500);
       // open every fold so each drawing has a size, then let the page's sizing script run
       await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
@@ -161,10 +169,13 @@ for (const { W, face } of ROUNDS) {
     } catch (e) {
       failures.push({ W: at, url, kind: 'error', chart: '', text: String(e.message).split('\n')[0] });
     } finally { await page.close(); }
-  }
-  await ctx.close();
 }
+let next = 0;
+await Promise.all(Array.from({ length: JOBS }, async () => {
+  while (next < queue.length) { const i = next++; await measure(queue[i], found_at[i]); }
+}));
 await browser.close();
+failures.push(...found_at.flat());
 
 const key = (f) => `${f.url} | ${f.chart} | ${f.kind} | ${f.text}`;
 const merged = new Map();
