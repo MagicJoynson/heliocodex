@@ -74,4 +74,17 @@ for (const [what, bytes, limit] of checks) {
 const lessons = new URL('../src/content/', import.meta.url);
 const missing = readdirSync(lessons, { recursive: true }).filter((f) => f.endsWith('.md') && /\\(mathfrak|frak|mathscr|mathsf|textsf|mathtt|texttt)\b/.test(readFileSync(new URL(f.replaceAll('\\', '/'), lessons), 'utf8')));
 if (missing.length) { over++; console.error(`Maths face left out of the build is used in: ${missing.join(', ')}. See astro.config.mjs.`); }
+// So are the equation styles for classes no equation used (src/lib/maths-classes.json): any class a built page uses, and the full stylesheet knows, must be on that list.
+const known = new Set([...readFileSync(new URL('../node_modules/katex/dist/katex.min.css', import.meta.url), 'utf8').replace(/url\([^)]*\)/g, '').matchAll(/\.([A-Za-z_][\w-]*)/g)].map((m) => m[1]));
+const listed = new Set(JSON.parse(readFileSync(new URL('../src/lib/maths-classes.json', import.meta.url), 'utf8')));
+const built = new URL('../dist/', import.meta.url), unlisted = new Map();
+let withMaths = 0;
+for (const f of readdirSync(built, { recursive: true })) {
+  if (!f.endsWith('.html')) continue;
+  const html = readFileSync(new URL(f.replaceAll('\\', '/'), built), 'utf8');
+  if (!html.includes('class="katex')) continue;
+  withMaths++;
+  for (const [, names] of html.matchAll(/class="([^"]+)"/g)) for (const name of names.split(/\s+/)) if (known.has(name) && !listed.has(name)) unlisted.set(name, f);
+}
+if (unlisted.size || !withMaths) { over++; console.error(withMaths ? `Equation classes with no styles, add them to src/lib/maths-classes.json: ${[...unlisted].map(([n, f]) => `${n} (${f})`).join(', ')}` : 'No built page has an equation, which cannot be right.'); }
 if (over) process.exit(1);
