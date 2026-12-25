@@ -24,5 +24,8 @@ const { src, mid, tall, width, height, tallSize, alt, kind, kindSays, credit, so
   .pphoto figcaption a { color: var(--ink-soft); }
   .pphoto-open { margin-right: var(--pad, 24px); display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; border: 1px solid color-mix(in srgb, var(--ink) 55%, transparent); border-radius: 999px; font: 400 1.0625rem/1 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink); text-decoration: none; }
   .pphoto-open:is(:hover, :focus-visible) { color: var(--accent); border-color: var(--accent); }
+  /* the black under the caption lets go of the scene little by little, not in a line */
+  .pphoto + :global(.beat) { position: relative; isolation: isolate; }
+  .pphoto + :global(.beat)::before { content: ''; position: absolute; z-index: -1; inset: 0 0 auto; height: 85svh; pointer-events: none; background: linear-gradient(#000, rgb(0 0 0 / .94) 14%, rgb(0 0 0 / .8) 32%, rgb(0 0 0 / .55) 54%, rgb(0 0 0 / .26) 76%, rgb(0 0 0 / .08) 91%, transparent); }
   @media (max-width: 760px) { .pphoto { grid-template-columns: minmax(0, 1fr); } .pphoto img { max-height: none; } .pphoto figcaption { margin-right: var(--pad, 24px); } .pphoto-open { justify-self: start; margin-left: var(--pad, 24px); } }
 </style>

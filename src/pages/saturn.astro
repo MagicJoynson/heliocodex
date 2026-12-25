@@ -25,7 +25,7 @@ const rows: [string, string][] = [
   [`Known moons, ${MOONS_AS_OF_TEXT}`, `${p.moons}`],
 ];
 ---
-<World world="saturn" title="Saturn" description="Fall into the haze of Saturn and look up at the rings. Real NASA data and Cassini images." readout="Pressure">
+<World world="saturn" title="Saturn" description="Fall into the haze of Saturn and look up at the rings. Real NASA data and Cassini images." readout="Pressure" shown={["/img/learn/saturn-cassini-portrait-2004.jpg"]}>
   <section class="beat" data-p="0">
     <div class="copy">
       <Crumbs trail={[['Solar System', '/worlds'], ['Saturn', null]]} />
@@ -40,7 +40,7 @@ const rows: [string, string][] = [
 
   <PlanetSheet world="saturn" name="Saturn" />
 
-  <PlanetPhoto src="/img/saturn/portrait-2004.webp" mid="/img/saturn/portrait-2004-1920.webp" tall="/img/saturn/portrait-2004-tall.webp" width={3200} height={1294} tallSize={[1170, 1170]} kind="composite" kindSays="A photograph, joined from many." credit="NASA/JPL/Space Science Institute, cropped and cut down in size" source="https://science.nasa.gov/photojournal/the-greatest-saturn-portrait-yet/" alt="Saturn lit from the right, pale gold with a blue north, inside wide grey-brown rings. The planet’s shadow cuts the rings in two at the left.">
+  <PlanetPhoto src="/img/saturn/portrait-2004.webp" mid="/img/saturn/portrait-2004-1920.webp" tall="/img/saturn/portrait-2004-tall.webp" width={3200} height={1294} tallSize={[1280, 606]} kind="composite" kindSays="A photograph, joined from many." credit="NASA/JPL/Space Science Institute, cropped and cut down in size" source="https://science.nasa.gov/photojournal/the-greatest-saturn-portrait-yet/" alt="Saturn lit from the right, pale gold with a blue north, inside wide grey-brown rings. The planet’s shadow cuts the rings in two at the left.">
     Saturn in natural colour: 126 pictures taken by Cassini in two hours on 6 October 2004, from about 6.3 million km away. The black gap in the rings at the left is the planet’s own shadow. The rings cast shadows too, across the blue north at the top.
   </PlanetPhoto>
 

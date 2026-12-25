@@ -32,8 +32,8 @@ import caslon from '@fontsource/libre-caslon-display/files/libre-caslon-display-
  * Shared bones of a "world" page: the fixed 3D canvas, the haze, the altitude ruler and the scroll
  * driver. Everything you see (type, colour, layout, copy) belongs to the page that uses it.
  */
-interface Props { world: string; title: string; description: string; readout?: string; accent?: string }
-const { world, title, description, readout = 'Altitude' } = Astro.props;
+interface Props { world: string; title: string; description: string; readout?: string; accent?: string; shown?: string[] }
+const { world, title, description, readout = 'Altitude', shown: shownPics = [] } = Astro.props;
 const fullTitle = `${title} · Heliocodex`.length > 60 ? title : `${title} · Heliocodex`;
 const share = shareFor(`/${world}`, Astro.site);
 const ld = recordLd({ path: `/${world}`, name: title, description, kind: world === 'sun' ? 'Our star' : 'A planet of the Sun', image: share.own ? share.src : undefined, trail: [['Solar System', '/worlds']] });
@@ -41,7 +41,7 @@ const ld = recordLd({ path: `/${world}`, name: title, description, kind: world =
 const all = await allLessons();
 // the same lessons the search results offer: ranked by what they are about, not by where their 3D camera points
 const about = lessonsAbout(all, world, title, 3, await allFacts());
-const leadPic = about[0] ? worldThumb(about[0], world) : null;
+const leadPic = about[0] ? worldThumb(about[0], world, shownPics) : null;
 const who = world === 'sun' ? 'the Sun' : world === 'earth' ? 'the Earth' : title;
 const face = portraits.find((p) => p.slug === world);
 // the short "Credit: …" part of a portrait's own credit line
