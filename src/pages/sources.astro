@@ -22,7 +22,7 @@ import { portraits } from '../lib/portraits';
 import { OPEN_PHOTOS, SECTION_PHOTOS } from '../data/open-photos';
 import { deepSky } from '../data/deep-sky';
 // the photographs that fill the top of a page, read from the same list the pages use
-const opening = Object.entries({ ...OPEN_PHOTOS, ...SECTION_PHOTOS }).map(([id, p]) => {
+const opening = Object.entries({ ...SECTION_PHOTOS, ...OPEN_PHOTOS }).map(([id, p]) => {
   const d = deepSky(id);
   return { name: p.name ?? d?.name ?? id[0].toUpperCase() + id.slice(1), source: p.source, credit: p.credit, changed: p.changed ?? (p.credit.endsWith('CC BY 4.0') ? 'cut down in size' : '') };
 }).sort((a, b) => a.name.replace(/^The /, '').localeCompare(b.name.replace(/^The /, '')));

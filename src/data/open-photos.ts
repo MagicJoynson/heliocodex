@@ -6,6 +6,8 @@
  */
 export interface OpenPhoto {
   width: number; height: number; tallWidth: number; tallHeight: number;
+  /** the part shown on a phone, where it is not `<id>-tall.webp` */
+  tall?: string;
   widest: number;
   /** the shape the picture is cut to on an ordinary window, where that is taller than the photograph itself: a panorama may lose its empty ends */
   shape?: number;
@@ -192,8 +194,24 @@ export const OPEN_PHOTOS: Record<string, OpenPhoto> = {
   },
 };
 
-/** The photographs that whole sections open on, by the id of the file. Galaxies and nebulae opens on `andromeda-galaxy` above. */
+/** The photographs that whole sections open on, by the id of the file. Each opens on a picture that no other page opens on, but Galaxies and nebulae, which opens on its first galaxy, cut square on a phone so that the list is near. */
 export const SECTION_PHOTOS: Record<string, OpenPhoto> = {
+  'andromeda-galaxy': { ...OPEN_PHOTOS['andromeda-galaxy'], tall: '/img/open/andromeda-galaxy-square.webp', tallWidth: 1170, tallHeight: 1170, under: .2 },
+  'milky-way': {
+    name: 'The Milky Way, the whole sky', width: 2560, height: 1109, tallWidth: 1170, tallHeight: 1040, widest: 3, shape: 2, under: .1, at: '50% 50%', middle: [.5, .5],
+    alt: 'The whole night sky in one picture: the Milky Way as a bright band crossed by dark dust, thickest in the middle, with two small hazy patches below it.',
+    kind: 'composite', kindSays: 'A photograph, joined from many.',
+    caption: 'The sky all the way round the Earth, laid out flat. The band is our own galaxy, seen from inside. On the whole picture, two hazy patches below it are its small neighbours, the Magellanic Clouds.',
+    credit: 'ESO/S. Brunier, CC BY 4.0', source: 'https://www.eso.org/public/images/eso0932a/', licenceRead: '2026-12-25',
+    changed: 'cropped at the top and bottom and cut down in size',
+  },
+  'venus-transit': {
+    name: 'Venus passing the Sun, 2012', width: 2340, height: 1400, tallWidth: 1170, tallHeight: 999, widest: 2.4, under: .16, at: '50% 0%', middle: [.3, .3],
+    alt: 'The edge of the Sun in gold, with bright loops of hot gas rising from it, and Venus as a small black disc just outside the edge.',
+    kind: 'photograph', kindSays: 'A photograph in ultraviolet light, coloured gold.',
+    caption: 'Venus, the black disc, about to cross the Sun on 5 June 2012, seen by NASA’s Solar Dynamics Observatory. In 1761 and 1769 astronomers timed the same event to measure how far away the Sun is.',
+    credit: 'NASA/SDO, AIA', source: 'https://images.nasa.gov/details/GSFC_20171208_Archive_e001745', licenceRead: '2026-12-25',
+  },
   'saturn-backlit': {
     name: 'Saturn from behind', width: 3200, height: 1244, tallWidth: 1170, tallHeight: 952, widest: 2.57, shape: 2.1, under: .36, at: '50% 50%', shade: .6, middle: [.5, .54],
     alt: 'The dark disc of Saturn with the Sun hidden behind it, circled by golden rings and by wide, faint blue rings outside them.',

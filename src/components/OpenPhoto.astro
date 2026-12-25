@@ -9,7 +9,7 @@ import '../styles/picture-view.css';
 // An object's page has a trail, a kind and a bar of tabs. A section's page has none of them: `kind` can be a link to the object in the picture (`kindHref`), and its lead comes in the slot, since it may hold links.
 interface Props { id: string; photo: OpenPhoto; crumbs?: [string, string][]; name: string; kind?: string; kindHref?: string; lead?: string; bar?: string }
 const { id, photo: p, crumbs, name, kind, kindHref, lead, bar } = Astro.props;
-const src = `/img/open/${id}.webp`, tall = `/img/open/${id}-tall.webp`;
+const src = `/img/open/${id}.webp`, tall = p.tall ?? `/img/open/${id}-tall.webp`;
 const shape = p.shape ?? p.width / p.height;
 const cap = `<b data-k="${p.kind}">${p.kindSays}</b> ${p.caption} <span class="op-credit">Credit: <a href="${p.source}" rel="noopener">${p.credit.replace(/&/g, '&amp;')}</a>${p.changed ? `, ${p.changed}` : p.credit.endsWith('CC BY 4.0') ? ', cut down in size' : ''}.</span>`;
 ---
