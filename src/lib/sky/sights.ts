@@ -77,6 +77,8 @@ export function chooseSights(start: Date, p: { lat: number; lon: number; zone: s
 
 // one view, facing the thing: a window of sky above the horizon, heights and gaps to the same scale both ways
 let views = 0;
+/** Settles when a drawing has its stars, and fails if the star file does. */
+export const starsIn = new WeakMap<SVGSVGElement, Promise<void>>();
 export function view(e: Ev, title: string, look: { from: Date; az: number }, lat: number, lon: number): SVGSVGElement {
   const W = 360, H = 220, G = 184, m = moment(look.from, lat, lon), RAD = Math.PI / 180, uid = `wkv${++views}`;
   const moon = moonSky(m), sun = toSky(sunFromEarth(m.T), m);
@@ -163,7 +165,7 @@ export function view(e: Ev, title: string, look: { from: Date; az: number }, lat
     names.push(svg('text', { x: spot.tx, y: spot.ty, class: 'name', 'text-anchor': spot.left ? 'end' : 'start' }, b.name));
   }
   s.append(...names);
-  void stardata().then((f) => {
+  const ready = stardata().then((f) => {
     for (let i = 0; i < f.length; i += 5) {
       const mg = f[i + 3];
       // twilight hides the fainter stars
@@ -171,13 +173,16 @@ export function view(e: Ev, title: string, look: { from: Date; az: number }, lat
       const q = toSky(fromEngine(f[i], f[i + 1], f[i + 2]), m);
       if (q.altDeg < 1) continue;
       const px = x(q.azDeg), py = y(q.altDeg);
-      if (Math.abs(off(q.azDeg, mid)) < 90 && px > 0 && px < W && py > 0 && !shownBodies.some((b) => Math.hypot(x(b.az) - px, y(b.alt) - py) < 14)) stars.append(svg('circle', { cx: px.toFixed(1), cy: py.toFixed(1), r: Math.max(0.55, 2.3 - mg * 0.4).toFixed(2), opacity: Math.max(0.4, Math.min(1, 1.1 - mg * 0.15)).toFixed(2) }));
+      if (Math.abs(off(q.azDeg, mid)) < 90 && px > 0 && px < W && py > 0 && !shownBodies.some((b) => Math.hypot(x(b.az) - px, y(b.alt) - py) < 14) && !taken.some((o) => px > o[0] - 4 && px < o[2] + 4 && py > o[1] - 4 && py < o[3] + 4)) stars.append(svg('circle', { cx: px.toFixed(1), cy: py.toFixed(1), r: Math.max(0.55, 2.3 - mg * 0.4).toFixed(2), opacity: Math.max(0.4, Math.min(1, 1.1 - mg * 0.15)).toFixed(2) }));
     }
-  }).catch(() => { /* the view is true without its stars */ });
+  });
+  // the view is true without its stars, so a failure is only reported to a caller that asks
+  ready.catch(() => {});
+  starsIn.set(s, ready);
   return s;
 }
 let starFile: Promise<Float32Array> | null = null;
-const stardata = () => (starFile ??= fetch('/data/stars.bin').then((r) => { if (!r.ok) throw new Error('stars'); return r.arrayBuffer(); }).then((b) => new Float32Array(b)));
+const stardata = () => (starFile ??= fetch('/data/stars-bright.bin').then((r) => { if (!r.ok) throw new Error('stars'); return r.arrayBuffer(); }).then((b) => new Float32Array(b)));
 
 
 /** When to go out, as two parts: the day (marked when it is after midnight) and the time. */

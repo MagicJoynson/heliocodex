@@ -125,6 +125,7 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
   import { CITIES, clockIn, clocksDiffer, dayIn } from '../../lib/sky/cities';
   import { wayOf, heightOf } from '../../lib/sky/words';
   import { see3d } from '../../lib/sky/see3d';
+  import { UP } from '../../lib/sky/glance';
   import { chooseSights, view, whenWords, WAY_LONG } from '../../lib/sky/sights';
   import { day, planetsWeek, nightEdges, localMidnight, moonLit, sunAt, SHOWERS, showerActive, NAME } from '../../lib/sky/week';
 
@@ -276,7 +277,7 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
       first ||= t; last = t;
       const moon = moonSky(m);
       const up = [{ n: 'the Moon', alt: moon.altDeg, az: moon.azDeg }, ...(['venus', 'mars', 'jupiter', 'saturn'] as const).map((id) => { const a = toSky(planetFromEarth(id, m.T).dir, m); return { n: NAME[id], alt: a.altDeg, az: a.azDeg }; })];
-      for (const b of up) if (b.alt >= 8) { const s = seen.get(b.n); if (s) s.to = t; else seen.set(b.n, { from: t, to: t, az: b.az }); }
+      for (const b of up) if (b.alt >= UP) { const s = seen.get(b.n); if (s) s.to = t; else seen.set(b.n, { from: t, to: t, az: b.az }); }
     }
     if (!first) return 'Tonight the sky does not get dark here.';
     const hm = (t: number) => clockIn(new Date(t), zone);
@@ -293,7 +294,7 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
     const parts: string[] = [];
     if (going.length) parts.push(list(going));
     if (staying.length) parts.push(`${list(staying.map((x) => x.n))}${staying.every((x) => x.way === staying[0].way) ? ` in the ${staying[0].way}, ` : ', '}up for the rest of the night`);
-    if (rise.length) parts.push(`${list(rise.map((x) => x.n))} ${rise.length > 1 ? 'come' : 'comes'} up in the ${rise[0].way} from about ${hm(rise[0].from)}`);
+    if (rise.length) parts.push(`${list(rise.map((x) => x.n))} in the ${rise[0].way} from about ${hm(rise[0].from)}`);
     if (dawn.length) parts.push(`${list(dawn)} before dawn`);
     // after midnight the same line is about what is left of the night
     const lead = +hm(start.getTime()).slice(0, 2) < 12 && first - start.getTime() < step ? 'Before dawn' : 'Tonight';

@@ -11,6 +11,8 @@ import { moment, moonSky, toSky, planetFromEarth } from './place';
 import { nightEdges, planetsWeek, moonLit, phaseName, crossings, type Naked } from './week';
 
 const MIN = 60000;
+/** One rule for every page: a planet counts as up once it is at least this many degrees above the horizon. */
+export const UP = 10;
 
 export interface GlancePlanet { id: Naked; name: string; mag: number; text: string; from: Date | null; to: Date | null }
 export interface Glance {
@@ -27,7 +29,9 @@ export interface Glance {
 }
 
 export function glance(from: Date, lat: number, lon: number, clock: (d: Date) => string): Glance {
-  const edges = nightEdges(from, lat, lon, -18, 0), { evening, morning } = edges;
+  const edges = nightEdges(from, lat, lon, -18, 0);
+  // on a summer night far from the equator it never gets astronomically dark: the Moon and planets are then taken over the twilight night
+  const night = edges.dark ? edges : nightEdges(from, lat, lon, -6, 0), { evening, morning } = night;
   const moonAlt = (d: Date) => moonSky(moment(d, lat, lon)).altDeg;
   const { lit, waxing } = moonLit(new Date((evening.getTime() + morning.getTime()) / 2));
   const cr = crossings(moonAlt, evening, morning, 10 * MIN);
@@ -39,18 +43,20 @@ export function glance(from: Date, lat: number, lon: number, clock: (d: Date) =>
 
   // planets: by eye (brighter than magnitude 3), away from the Sun (15 degrees or more), and more than 10 degrees up at some point
   const planets: GlancePlanet[] = [];
-  if (edges.dark) {
-    for (const k of planetsWeek(from, lat, lon, edges)) {
+  if (night.dark) {
+    for (const k of planetsWeek(from, lat, lon, night)) {
       if (k.mag > 3 || k.elongDeg < 15) continue;
       const alt = (d: Date) => { const m = moment(d, lat, lon); return toSky(planetFromEarth(k.id, m.T).dir, m).altDeg; };
       let first: Date | null = null, last: Date | null = null;
-      for (let t = evening.getTime(); t <= morning.getTime(); t += 10 * MIN) { if (alt(new Date(t)) > 10) { first ??= new Date(t); last = new Date(t); } }
+      // looked at on the clock's ten minutes, so that two pages opened a moment apart give the same times
+      const begin = night.evening.getTime(), end = night.morning.getTime();
+      for (let t = Math.ceil(begin / (10 * MIN)) * 10 * MIN; t <= end; t += 10 * MIN) { if (alt(new Date(t)) >= UP) { first ??= new Date(t); last = new Date(t); } }
       if (!first || !last) continue;
-      const wholeNight = first.getTime() - evening.getTime() < 20 * MIN && morning.getTime() - last.getTime() < 20 * MIN;
-      const now = evening.getTime() === from.getTime();
+      const wholeNight = first.getTime() - begin < 20 * MIN && end - last.getTime() < 20 * MIN;
+      const now = begin === from.getTime();
       const text = wholeNight ? (now ? 'up for the rest of the night' : 'up all night')
-        : first.getTime() - evening.getTime() < 20 * MIN ? `in the evening sky, until about ${clock(last)}`
-        : morning.getTime() - last.getTime() < 20 * MIN ? `up from about ${clock(first)} until dawn`
+        : first.getTime() - begin < 20 * MIN ? `in the evening sky, until about ${clock(last)}`
+        : end - last.getTime() < 20 * MIN ? `up from about ${clock(first)} until dawn`
         : `up from about ${clock(first)} to ${clock(last)}`;
       planets.push({ id: k.id, name: k.name, mag: k.mag, text, from: first, to: last });
     }
@@ -65,4 +71,15 @@ export function glance(from: Date, lat: number, lon: number, clock: (d: Date) =>
   else if (lit < 0.5 || moonlessHours >= 1.5) { tier = 'mixed'; headline = `Worth a look. ${moonPart}, so the faintest stars are best when it is down.`; }
   else { tier = 'bright'; headline = `A night for the Moon${planets.length ? ' and the planets' : ''}, not for faint stars. ${moonPart}, so it floods the sky for most of the night.`; }
   return { dark: edges.dark, evening, morning, moon: { name: phaseName(lit, waxing), lit, waxing, rises, sets, upAtDusk: moonAlt(evening) > 0 }, moonlessHours, planets, tier, headline };
+}
+
+/** The Moon and planets lines, in the words the sky map and the home page both use. */
+export function moonLine(g: Glance, clock: (d: Date) => string): string {
+  const m = g.moon;
+  const when = m.upAtDusk ? (m.sets ? `, sets about ${clock(m.sets)}` : ', up all night') : m.rises ? `, rises about ${clock(m.rises)}` : ', down all night';
+  return `${Math.round(m.lit * 100)}% lit${when}`;
+}
+export function planetsLine(g: Glance): string {
+  if (g.planets.length) return g.planets.map((p) => `${p.name} ${p.text}`).join('. ') + '.';
+  return g.dark ? 'None bright enough to be easy to see by eye are well up tonight.' : 'Too much light to say.';
 }
