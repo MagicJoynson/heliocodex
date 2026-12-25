@@ -185,9 +185,14 @@ export function createCraft(o: { scene: THREE.Object3D; earth: () => V3; jupiter
     note(id: string, jd: number): string | undefined {
       if (!(id in CRAFT)) return undefined;
       const at = by(id);
+      // on the last day the clock is the craft's: it breaks up at 10:32 UTC, and the news is 83 minutes behind
+      if (CRAFT[id].atSaturn && jd >= 2458011.5 && jd < 2458012.5) {
+        const left = Math.ceil((2458011.5 + 632 / 1440 - jd) * 1440 - 0.001);
+        return left > 0
+          ? `In ${left} ${left === 1 ? 'minute' : 'minutes'} it will break up in Saturn’s air. The news will take 83 minutes to reach Earth`
+          : 'It broke up in Saturn’s air at about 10:32 UTC on 15 September 2017. The news reached Earth at 11:55, about 83 minutes later';
+      }
       if (at && !flying(id, jd)) return at.why;
-      // on the last day, the clock is the craft's: say how long the news took
-      if (CRAFT[id].atSaturn && jd >= 2458011.5) return `It broke up in Saturn’s air at about 10:32 UTC on 15 September 2017. The news reached Earth at 11:55, about 83 minutes later`;
       if (CRAFT[id].atSaturn) return `${CRAFT[id].about}. It is ${(Math.round(len(sub(placeAt(id, jd), o.saturn())) / 1e6) * 1000).toLocaleString('en-GB')} km from the middle of Saturn`;
       if (at) { const d = len(sub(placeAt(id, jd), o.jupiter())); return `${CRAFT[id].about}. It is ${d < 2e9 ? `${Math.round(d / 1e6).toLocaleString('en-GB')} thousand km` : `${(d / 1e9).toFixed(1)} million km`} from the middle of Jupiter`; }
       if (!flying(id, jd)) return `${CRAFT[id].name} had not been launched on this date. It left the Earth on ${new Date(CRAFT[id].launched).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}`;
