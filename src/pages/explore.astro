@@ -46,6 +46,8 @@ import { groups } from '../lib/nav';
           if (!quick) quick = JSON.parse(localStorage.getItem('heliocodex-view') || '{}').entered === true;
           quick = true; // the model starts at once; the ring only shows when the graphics check fails
           if (quick) document.documentElement.classList.add('quick');
+          // nowhere asked for: show a still of the opening at once, while the model loads
+          if (!/[?&](go|view|tour|pull|d|t|low)(=|&|$)/.test(location.search) && !sessionStorage.getItem('hc-at')) document.documentElement.classList.add('still');
         } catch (e) {}
       })();
     </script>
@@ -73,9 +75,21 @@ import { groups } from '../lib/nav';
     <main id="main" tabindex="-1">
     <canvas id="space" tabindex="-1" aria-label="The Solar System at its true size and distance (at the doorway the planets are drawn larger so they show). The whole journey is also available as a list at Travel the universe in a list, and the controls work from the keyboard."></canvas>
 
+    <div class="poster" aria-hidden="true"></div>
+
     <div class="loadmark" id="loadmark" aria-hidden="true">
       <svg viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="27" fill="#ffb347"/><circle class="lm-world" cx="19" cy="27.5" r="4.4" fill="#07080d"/></svg>
     </div>
+
+    <!-- the first picture for someone who named no place: Saturn, three choices, and nothing else until they begin -->
+    <section class="op" id="opening" aria-label="Saturn">
+      <p class="op-name">Saturn<span>, as it is lit today</span></p>
+      <div class="op-keys">
+        <button type="button" class="op-go" id="op-look">Look around</button>
+        <button type="button" id="op-goto">Go somewhere</button>
+        <button type="button" id="op-tour">Take the tour</button>
+      </div>
+    </section>
 
     <section class="threshold" id="threshold">
       <div class="th-top">
@@ -539,6 +553,8 @@ import { groups } from '../lib/nav';
       const linkedTo = params.has('go') || params.has('view'); // a link that names a place goes in without the click
       // coming back to the 3D view in the same tab, with nowhere asked for: carry on from where you were
       if (!params.has('go') && !params.has('view') && !params.has('tour')) { try { const at = sessionStorage.getItem('hc-at'); if (at) params.set('go', at); } catch {} }
+      // nowhere asked for, here or earlier in this tab: the opening. Nobody waits for it; a drag, scroll or key goes straight on
+      const openingAsked = !['go', 'view', 'tour', 'pull', 'd', 't', 'low'].some((k) => params.has(k));
       // coming from the lesson on how big space is: show distances again on its scale, the Sun as a football 22 cm across
       let football = false;
       // the one Back control. With places behind you it goes to the last place. With none, and a page of the site you
@@ -838,8 +854,10 @@ import { groups } from '../lib/nav';
             $('step-back').removeAttribute('inert'); refreshBack();
             $('scale').removeAttribute('inert'); $('crumbs').removeAttribute('inert'); $('place-btn').removeAttribute('inert');
             $('threshold').setAttribute('inert', '');
+            document.documentElement.classList.add('drawn'); // the still fades into the view itself
             $('said').textContent = `The 3D view is ready, at ${midLine(world.focus.name)}. The controls are at the end of the page. Press M for the guide.`;
-            if (!prefs.coached) { $('coach').hidden = false; body.classList.add('coaching'); }
+            if (body.classList.contains('opening')) $('said').textContent = 'The 3D view is ready, with Saturn as it is lit today. Choose Look around, Go somewhere or Take the tour, or press any key for all the controls.';
+            else if (!prefs.coached) { $('coach').hidden = false; body.classList.add('coaching'); }
             else if (!narrow.matches && !params.has('view')) showHint(9000);
             // ?go=<id>&d=<km>: carry on to a place once the way in has arrived (the atlas links here)
             const go = params.get('go');
@@ -896,6 +914,7 @@ import { groups } from '../lib/nav';
         if (params.get('t')) world.setTime(params.get('t'));
       } catch (e) {
         document.getElementById('loadmark')?.remove();
+        document.documentElement.classList.remove('still');
         $('status').hidden = true;
         $('enter').hidden = true;
         $('nope').hidden = false;
@@ -1650,9 +1669,38 @@ import { groups } from '../lib/nav';
         body.classList.add('in');
         if (!prefs.entered) { prefs.entered = true; save(); }
         // a link to somewhere (?go=saturn) goes straight there; the way in past Mars is for visitors who came with no destination
+        if (openingAsked) { body.classList.add('opening'); wentDirect = true; world.opening(); return; }
         setTimeout(() => { const g = params.get('go'); wentDirect = world.enter(5, g && !g.startsWith('star:') && !params.has('d') ? g : undefined); const v = params.get('view'); if (v) wentDirect = world.showView(v) || wentDirect; else if (params.has('pull')) { startPull(); wentDirect = true; } }, reducedNow() ? 300 : 700);
       }
       ap.addEventListener('click', go);
+      // ---- the opening ends at the first choice, drag, scroll or key press, and everything else appears
+      function begin() {
+        if (!body.classList.contains('opening')) return;
+        body.classList.remove('opening');
+        world.endOpening();
+        dispatchEvent(new Event('hc-panels'));
+        if (!narrow.matches) showHint(9000);
+      }
+      const onView = (e: Event) => e.target instanceof Element && !!e.target.closest('#space, .deep-labels');
+      addEventListener('pointerdown', (e) => {
+        if (!body.classList.contains('opening') || !onView(e)) return;
+        begin();
+        // on a phone a drag clears the screen; this first one should leave the controls there when the finger lifts
+        const back = () => { removeEventListener('pointerup', back); removeEventListener('pointercancel', back); setTimeout(() => phone?.clear(false), 0); };
+        addEventListener('pointerup', back); addEventListener('pointercancel', back);
+      }, true);
+      addEventListener('wheel', (e) => { if (onView(e)) begin(); }, { capture: true, passive: true });
+      addEventListener('keydown', (e) => {
+        // Tab, and the keys that press a button, must still reach the three choices
+        if (['Tab', 'Shift', 'Control', 'Alt', 'Meta'].includes(e.key) || e.ctrlKey || e.metaKey || e.altKey) return;
+        if ((e.key === 'Enter' || e.key === ' ') && (e.target as HTMLElement)?.closest?.('a, button')) return;
+        begin();
+      }, true);
+      // each choice then works the control it names, once this click is over (an open list closes on a click outside it)
+      const choose = (id: string, then: () => void) => $(id).addEventListener('click', () => { begin(); setTimeout(then, 0); });
+      choose('op-look', () => { $('mode-btn').click(); ($('space') as HTMLElement).focus({ preventScroll: true }); });
+      choose('op-goto', () => $('goto-btn').click());
+      choose('op-tour', () => $('tour-btn').click());
       if (document.documentElement.classList.contains('quick')) setTimeout(go, 250);
       addEventListener('keydown', (e) => { if (e.key === 'Enter' && !body.classList.contains('in') && !(e.target as HTMLElement)?.closest?.('a, button')) go(); });
       // Skip ahead cuts to the last moment of the trip, behind a quick dip to black so the view does not lurch
@@ -1725,6 +1773,21 @@ import { groups } from '../lib/nav';
       .menu a:hover, .menu a:focus-visible { background: rgba(241,201,142,.08); outline: none; }
       .menu a:hover b, .menu a:focus-visible b { color: var(--warm); }
       @media (max-width: 980px) { .menu-btn { display: block; } }
+
+      /* ---- the opening: the picture, its name and three choices */
+      .op { display: none; }
+      .poster { display: none; }
+      html.still .poster { display: block; position: fixed; inset: 0; z-index: 1; pointer-events: none; background: #000 url(/img/explore/opening-wide.webp) center / auto 100% no-repeat; transition: opacity .6s ease .3s, visibility 0s .9s; }
+      html.still.drawn .poster { opacity: 0; visibility: hidden; }
+      html.still.quick .loadmark { display: none; }
+      @media (max-aspect-ratio: 3/4) { html.still .poster { background-image: url(/img/explore/opening-tall.webp); background-size: 100% auto; } }
+      body.opening .op { display: flex; position: fixed; z-index: 3; left: 0; right: 0; bottom: max(18px, env(safe-area-inset-bottom)); flex-direction: column; align-items: center; gap: 12px; padding: 0 10px; pointer-events: none; }
+      body.opening :is(#controls, #hud, #clock, #minimap, #gen, #crumbs, #scale, #place, #step-back, #margin-tab, #hint) { visibility: hidden; }
+      .op-name { margin: 0; font-family: var(--serif); text-shadow: 0 0 6px #000; }
+      .op-keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; pointer-events: auto; }
+      .op-keys button { min-height: 44px; padding: 0 16px; border: 1px solid rgb(235 230 219 / .35); border-radius: 22px; background: rgb(7 8 13 / .8); color: var(--ink); font: inherit; cursor: pointer; }
+      .op-keys .op-go { background: var(--warm); border-color: var(--warm); color: #07080d; }
+      @media (max-width: 600px) { .op-name span { display: none; } .op-keys button { padding: 0 10px; font-size: .875rem; } }
 
       /* ---- threshold */
       .threshold::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 40% 34% at 50% 46%, rgba(0,0,0,.6) 0%, rgba(0,0,0,.34) 60%, rgba(0,0,0,0) 100%); transition: opacity 1s ease; }

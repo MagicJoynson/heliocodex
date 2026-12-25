@@ -924,6 +924,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   // at the doorway the planets are drawn larger so they show: the inner four a little (they sit close round the Sun),
   // the giants more. Narrow screens use less of both. Back to the visitor's own choice once they are in.
   let doorway: { inner: number; giant: number } | null = null;
+  let opened = false, openLens = false; // the first picture is still up, untouched; its own lens is still on
+  const OPENING_RATE = 120; // a moon's few days go by in the time you might look at it
   const INNER = ['mercury', 'venus', 'earth', 'mars'];
   const sizeBoost = (id: string, d: number) => {
     if (!PLANETS.includes(id)) return 1;
@@ -1584,6 +1586,13 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   let looking = false; // the trip under way only turns to another view of where you are
   let asked = 0; // counts flights asked for, so that one which had to wait for the stars gives way to any asked since
   const canFlyTo = (id: string) => id in PLACES || id === 'sun' || !!planetPos[id] || !!system.pos(id) || systems.has(id) || craft.has(id) || !!starOf(id) || starToCome(id) || !!galaxyOf(id) || /^galaxy:(Andromeda|Triangulum|LMC|SMC)$/.test(id);
+  const endOpening = () => {
+    if (!opened) return;
+    opened = false;
+    for (const l of layers) l.crisp?.(false);
+    system.setRate(1);
+    giveBackDate();
+  };
   const engine: Engine = {
     canFlyTo,
     flyTo(view: View, opts): Promise<void> {
@@ -1598,6 +1607,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       // a star that has its planets here is flown to as that system
       { const m = /^star:(\d+)$/.exec(id), own = m && systems.ofStar(deep.starName(Number(m[1])) ?? ''); if (own) return engine.flyTo({ ...view, target: own }, opts); }
       // only now, with somewhere to go, does the flight in progress give way
+      endOpening();
+      if (openLens) { openLens = false; setLens(THREE.MathUtils.clamp(55 / Math.min(1, camera.aspect * 1.3), 55, 78)); }
       leaveView(); giveBackDate(); // before the way is worked out: it is worked out from where the worlds are
       pull = null;
       looking = false;
@@ -1776,6 +1787,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     registerLayer(layer: Layer) {
       layers.add(layer);
       if (view) layer.composed?.(view.from); // a layer that arrives after the view was composed still has to be told
+      if (opened) layer.crisp?.(true);
       const holder = new THREE.Group();
       layerRoot.add(holder);
       layer.attach(holder);
@@ -1792,6 +1804,35 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   return {
     ...engine,
     /** the way in. With a place that can be reached now (a link such as ?go=saturn), go straight there; otherwise you are in at once, circling the Sun at 30 au with the whole Solar System in view, and choose where to go. Says whether it went to a place */
+    /**
+     * The first picture for someone who asked for nowhere in particular: Saturn close by, filling the view. The camera
+     * is placed by where the Sun is, so it is lit from the left every day of the year; the tilt of the rings towards
+     * the Sun is the date's own. The view can be moved at once, and the clock runs fast enough to see the moons go round.
+     */
+    opening(): void {
+      this.enter(0);
+      doorway = null;
+      const p = posOf('saturn'), R = radOf('saturn'), s = norm(scale(p, -1));
+      const n = norm(sub([0, 1, 0], scale(s, s[1]))), e = cross(n, s);
+      const dir = norm(add(add(scale(s, 0.6), scale(n, 0.32)), scale(e, 0.73)));
+      const wide = camera.aspect >= 1, lens = wide ? 40 : 55;
+      const across = Math.tan(THREE.MathUtils.degToRad(lens / 2)) * camera.aspect;
+      // on a wide screen the rings run off both edges; on a narrow one the planet all but fills it. The still shown
+      // while loading (public/img/explore/opening-*.webp) is framed by the same two numbers: re-render it if they change
+      const far = Math.max(3.2, 1.25 / across);
+      setLens(lens); openLens = true;
+      flight.orbitAt(focusOf('saturn'), far * R, dir);
+      focusKey = 'saturn'; focusId = 'saturn'; focusName = 'Saturn';
+      flight.turnNow();
+      opened = true;
+      for (const l of layers) l.crisp?.(true);
+      if (!reduced && !reducedMotion) { clockWas = 'live'; system.setRate(OPENING_RATE); }
+      forceCtx = true;
+      o.onFocus?.(focusKey, focusName);
+    },
+    /** the reader has begun: real time again, and the ordinary lens at the next trip */
+    endOpening,
+
     enter(secs = 7, to?: string): boolean {
       if (pendingFly) { pendingFly.reject(abort('replaced by the way in')); pendingFly = null; }
       entered = true;

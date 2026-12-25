@@ -836,6 +836,8 @@ export function createFlight(canvas: HTMLElement) {
     zoom(steps: number) { zoomBy *= Math.pow(0.4, steps); },
     /** let go of the held view where it is, so it can be turned and zoomed from here */
     release() { drift = 0; if (mode === 'idle') mode = 'orbit'; },
+    /** begin the slow turn without the wait, for a picture that is meant to be alive from the start */
+    turnNow() { idle = DRIFT_AFTER; },
     /** the held view turns slowly about its focus (radians a second); 0 holds it still. Off with reduced motion. */
     setDrift(v: number) { drift = v; },
     /** look at a focus from a side and distance at once, without moving there */
