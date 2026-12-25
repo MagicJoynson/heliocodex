@@ -1,0 +1,28 @@
+---
+// One great photograph of a planet, across the whole window, straight after its figures: the first real picture on the page.
+// It covers the scene behind it, and opens full screen (src/lib/picture-view.ts).
+import '../styles/picture-view.css';
+interface Props { src: string; mid: string; tall: string; width: number; height: number; tallSize: [number, number]; alt: string; kind: string; kindSays: string; credit: string; source: string; middle?: string }
+const { src, mid, tall, width, height, tallSize, alt, kind, kindSays, credit, source, middle = '0.5 0.5' } = Astro.props;
+---
+<script>import '../lib/picture-view';</script>
+<figure class="pphoto" style={`--shape:${(width / height).toFixed(4)}`}>
+  <picture>
+    <source media="(max-width: 760px)" srcset={tall} width={tallSize[0]} height={tallSize[1]} />
+    <img src={src} srcset={`${mid} 1920w, ${src} ${width}w`} sizes={`min(100vw, calc(94svh * ${(width / height).toFixed(3)}))`} {alt} {width} {height} loading="lazy" decoding="async" />
+  </picture>
+  {/* the full screen view shows a copy of the caption, so the button stands outside it */}
+  <figcaption><b data-k={kind}>{kindSays}</b> <slot /> <span>Image: <a href={source} rel="noopener">{credit}</a>.</span></figcaption>
+  <a class="pphoto-open" href={src} data-picture data-w={width} data-h={height} data-middle={middle}>See it full screen</a>
+</figure>
+<style>
+  /* covers the scene; the height gauge stands aside meanwhile (World.astro) */
+  .pphoto { position: relative; z-index: 5; margin: 0; padding-bottom: clamp(1.6rem, 3vw, 2.6rem); background: #000; color: var(--ink); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 3rem; align-items: start; }
+  .pphoto picture { grid-column: 1 / -1; }
+  .pphoto img { display: block; width: 100%; height: auto; max-height: 94svh; object-fit: contain; margin: 0 auto; }
+  .pphoto figcaption { margin: 0 0 0 var(--pad, 24px); padding: 0; width: auto; max-width: 46rem; font: 400 1rem/1.5 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink-soft); text-align: left; background: none; }
+  .pphoto figcaption a { color: var(--ink-soft); }
+  .pphoto-open { margin-right: var(--pad, 24px); display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; border: 1px solid color-mix(in srgb, var(--ink) 55%, transparent); border-radius: 999px; font: 400 1.0625rem/1 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink); text-decoration: none; }
+  .pphoto-open:is(:hover, :focus-visible) { color: var(--accent); border-color: var(--accent); }
+  @media (max-width: 760px) { .pphoto { grid-template-columns: minmax(0, 1fr); } .pphoto img { max-height: none; } .pphoto figcaption { margin-right: var(--pad, 24px); } .pphoto-open { justify-self: start; margin-left: var(--pad, 24px); } }
+</style>

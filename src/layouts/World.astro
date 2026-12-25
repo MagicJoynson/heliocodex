@@ -260,7 +260,7 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
         return 1;
       }
       // copy fades out as it reaches the header, rather than sliding underneath it
-      const fadeEls = [...document.querySelectorAll<HTMLElement>('main .copy > *, main figure, main .psheet h2, main .psheet .rc, main .psheet-src')];
+      const fadeEls = [...document.querySelectorAll<HTMLElement>('main .copy > *, main figure:not(.pphoto), main .psheet h2, main .psheet .rc, main .psheet-src')];
       function fadeCopy() {
         const top = innerWidth < 760 ? 46 : 64;
         for (const el of fadeEls) {
@@ -278,6 +278,9 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
         tick.style.top = `${p * 100}%`;
         // on the first screen the planet stands clear of the words, in the gauge's place: the gauge and the shade over the scene come in as the fall begins
         document.body.classList.toggle('opening', p < 0.01);
+        // the gauge belongs to the scene, so it stands aside while the great photograph is where the gauge would be
+        const photo = document.querySelector('.pphoto')?.getBoundingClientRect();
+        document.body.classList.toggle('on-photo', !!photo && photo.top < innerHeight * .8 && photo.bottom > innerHeight * .15);
         const txt = journey.readout();
         if (txt !== last) {
           alt.textContent = txt; last = txt;
@@ -398,7 +401,7 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
       .ruler i { position: absolute; right: -4px; width: 11px; height: 11px; margin-top: -5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px rgba(0,0,0,.4), 0 0 16px var(--accent); top: 0; transition: top .12s linear; }
       /* a soft dark cloud behind the gauge, as behind the copy, so the figures stay readable over a bright limb or cloud */
       .altitude { isolation: isolate; transition: opacity .5s; }
-      body.opening .altitude { opacity: 0; }
+      body:is(.opening, .on-photo) .altitude { opacity: 0; }
       #shade { transition: opacity .8s; }
       @media (min-width: 761px) { body.opening #shade { opacity: .25; } }
       .altitude::before { content: ''; position: absolute; inset: -1.8rem -1.8rem auto -2.4rem; height: 6.6rem; z-index: -1; pointer-events: none; background: rgba(4,7,12,.78); -webkit-mask-image: linear-gradient(to right, transparent, #000 1.8rem, #000 calc(100% - 1.8rem), transparent), linear-gradient(to bottom, transparent, #000 1.8rem, #000 calc(100% - 1.8rem), transparent); mask-image: linear-gradient(to right, transparent, #000 1.8rem, #000 calc(100% - 1.8rem), transparent), linear-gradient(to bottom, transparent, #000 1.8rem, #000 calc(100% - 1.8rem), transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }

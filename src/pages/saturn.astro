@@ -2,6 +2,7 @@
 import ObjectBar from '../components/ObjectBar.astro';
 import Byline from '../components/Byline.astro';
 import Crumbs from '../components/Crumbs.astro';import PlanetSheet from '../components/PlanetSheet.astro';
+import PlanetPhoto from '../components/PlanetPhoto.astro';
 import WorldGlance from '../components/WorldGlance.astro';
 import { MOONS_AS_OF_TEXT, moonCount } from '../data/moon-counts';
 import '@fontsource/italiana';
@@ -38,6 +39,10 @@ const rows: [string, string][] = [
   </section>
 
   <PlanetSheet world="saturn" name="Saturn" />
+
+  <PlanetPhoto src="/img/saturn/portrait-2004.webp" mid="/img/saturn/portrait-2004-1920.webp" tall="/img/saturn/portrait-2004-tall.webp" width={3200} height={1294} tallSize={[1170, 1170]} kind="composite" kindSays="A photograph, joined from many." credit="NASA/JPL/Space Science Institute, cropped and cut down in size" source="https://science.nasa.gov/photojournal/the-greatest-saturn-portrait-yet/" alt="Saturn lit from the right, pale gold with a blue north, inside wide grey-brown rings. The planet’s shadow cuts the rings in two at the left.">
+    Saturn in natural colour: 126 pictures taken by Cassini in two hours on 6 October 2004, from about 6.3 million km away. The black gap in the rings at the left is the planet’s own shadow. The rings cast shadows too, across the blue north at the top.
+  </PlanetPhoto>
 
   <section class="beat" data-p="0.17">
     <div class="copy">

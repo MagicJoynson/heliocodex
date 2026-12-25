@@ -20,10 +20,18 @@ function provBlock(p: Prov): string {
   return `<details class="rc-prov"><summary>Source details</summary><dl>${row('Measurement', esc(p.measure))}${p.frame ? row('Reference', esc(p.frame)) : ''}${row('Kind of figure', esc(p.kind))}${p.also ? row('Also given', esc(p.also)) : ''}${row('Uncertainty', esc(p.unc))}${row('Source', `<a href="${p.url}" rel="noopener">${esc(p.source)}</a>`)}${row('Source date', esc(p.updated))}${row('Checked here', esc(p.checked))}</dl></details>`;
 }
 
-export function sheet(cells: Cell[]): string {
+/** One list of where every figure on a sheet comes from, for a sheet whose cells do not carry their own. */
+function provTable(list: Cell[]): string {
+  const cell = (k: string, v: string) => `<td role="cell" data-l="${k}">${v}</td>`;
+  const row = (c: Cell, p: Prov) => `<tr role="row"><th scope="row" role="rowheader">${c.label || LABEL[c.key]}</th>${cell('What it is', [p.frame?.startsWith(p.measure) ? '' : p.measure, p.frame, p.also].filter(Boolean).map((t) => `${esc(t!).replace(/\.$/, '')}.`).join(' '))}${cell('How it is known', esc(p.kind))}${cell('Uncertainty', esc(p.unc))}${cell('Source', `<a href="${p.url}" rel="noopener">${esc(p.source)}</a>. ${esc(p.updated).replace(/\.$/, '')}. Checked here on ${esc(p.checked)}.`)}</tr>`;
+  return `<details class="rc-all"><summary>Where these figures come from</summary><table role="table"><thead><tr><th scope="col">Figure</th><th scope="col">What it is</th><th scope="col">How it is known</th><th scope="col">Uncertainty</th><th scope="col">Source</th></tr></thead><tbody role="rowgroup">${list.filter((c) => c.prov).map((c) => row(c, c.prov!)).join('')}</tbody></table></details>`;
+}
+
+/** `together`: the sources stand in one list under the sheet, not under each figure. */
+export function sheet(cells: Cell[], together = false): string {
   const have = new Map(cells.map((c) => [c.key, c]));
   const list = ORDER.filter((k) => have.has(k)).map((k) => have.get(k)!);
-  return `<dl class="rec-sheet">${list.map((c) => `<div class="rc" data-k="${c.key}"><dt>${c.label || LABEL[c.key]}</dt><dd><b>${c.value}</b>${c.unit ? ` <span>${c.unit}</span>` : ''}${c.note ? `<p>${c.note}</p>` : ''}${c.prov ? provBlock(c.prov) : ''}</dd></div>`).join('')}</dl>`;
+  return `<dl class="rec-sheet">${list.map((c) => `<div class="rc" data-k="${c.key}"><dt>${c.label || LABEL[c.key]}</dt><dd><b>${c.value}</b>${c.unit ? ` <span>${c.unit}</span>` : ''}${c.note ? `<p>${c.note}</p>` : ''}${c.prov && !together ? provBlock(c.prov) : ''}</dd></div>`).join('')}</dl>${together ? provTable(list) : ''}`;
 }
 
 /** The top of a record: where it sits, its name and kind on one line, and one sentence. */

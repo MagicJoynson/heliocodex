@@ -9,12 +9,14 @@ import { body } from '../data/bodies/index';
 import { kmAcross } from '../lib/scale';
 interface Props { world: string; name: string }
 const { world, name } = Astro.props;
+// a trial on Saturn alone: larger figures, and one list of sources under the sheet in place of eight
+const together = world === 'saturn';
 const km = (body(world)?.meanRadiusKm ?? (world === 'sun' ? 695700 : 0)) * 2;
 ---
-<section class="psheet" id="sheet" data-world={world} aria-labelledby="sheet-h">
+<section class:list={['psheet', { together }]} id="sheet" data-world={world} aria-labelledby="sheet-h">
   <div class="psheet-in">
     <h2 id="sheet-h">{name} in numbers</h2>
-    <Fragment set:html={sheet(planetCells(world))} />
+    <Fragment set:html={sheet(planetCells(world), together)} />
     <p class="psheet-src">From the NASA planetary fact sheets and JPL, last checked {SHEET_CHECKED}. <a href="#more-h">Sources, lessons and more</a></p>
     {km > 0 && <ScaleRail name={world === 'sun' ? 'The Sun' : world === 'earth' ? 'The Earth' : name} size={km >= 1e6 ? kmAcross(km) : `${Math.round(km).toLocaleString('en-GB')} km across`} km={km} say={world === 'earth' ? 'This is the first of the eight landmarks.' : undefined} />}
   </div>
@@ -23,7 +25,7 @@ const km = (body(world)?.meanRadiusKm ?? (world === 'sun' ? 695700 : 0)) * 2;
   .psheet { position: relative; z-index: 5; background: var(--night, #0b0b0c); color: var(--ink, #ece7dc); border-top: 1px solid color-mix(in srgb, var(--ink, #ece7dc) 12%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--ink, #ece7dc) 12%, transparent);
     --r-serif: 'Spectral', 'Spectral Fallback', Georgia, serif; --r-mono: 'IBM Plex Mono', 'Plex Fallback', ui-monospace, monospace; --rule: color-mix(in srgb, var(--ink, #ece7dc) 16%, transparent) }
   /* the first scene after the sheet starts close under it, not after a screen of empty sky */
-  :global(.psheet + .beat) { min-height: 100svh; padding-top: clamp(40px, 8vh, 90px); align-content: start; }
+  :global(:is(.psheet, .pphoto) + .beat) { min-height: 100svh; padding-top: clamp(40px, 8vh, 90px); align-content: start; }
   .psheet-in { padding: clamp(36px, 6vw, 72px) var(--pad, 24px); }
   .psheet h2 { font: 300 clamp(1.6rem, 2.6vw, 2.2rem)/1.15 var(--r-serif); letter-spacing: -.01em; margin: 0 0 1.2rem; color: var(--ink); text-shadow: none; }
   .psheet h2::before { display: none !important; }
@@ -78,6 +80,30 @@ const km = (body(world)?.meanRadiusKm ?? (world === 'sun' ? 695700 : 0)) * 2;
   .psheet[data-world='saturn'] h2::before, .psheet[data-world='saturn'] h2::after { content: '' !important; display: block !important; flex: 1; height: 5px; border-block: 1px solid var(--rule); transform: none; position: static; background: none; width: auto; }
   .psheet[data-world='saturn'] .psheet-src, .psheet[data-world='saturn'] :global(.rec-sheet .rc) { text-align: center; }
   .psheet[data-world='saturn'] :global(.rec-sheet .rc) { padding-right: 1.2rem; }
+  .together :global(.rec-sheet) { row-gap: 0; }
+  .together :global(.rec-sheet .rc) { padding-block: clamp(1.1rem, 2vw, 1.8rem); border-bottom: 1px solid var(--rule); }
+  .together :global(.rec-sheet > .rc > dd) { font-size: clamp(1.7rem, 1.1rem + 1.5vw, 2.9rem); line-height: 1.1; }
+  .together :global(.rec-sheet > .rc > dd > span) { font-size: max(1.0625rem, .4em); }
+  .together :global(.rec-sheet > .rc > dd > p) { text-wrap: balance; }
+  .together :global(.rc-all) { margin-top: .6rem; }
+  .together :global(.rc-all summary) { width: fit-content; margin-inline: auto; min-height: 44px; display: flex; align-items: center; cursor: pointer; list-style: none; font: 400 1.0625rem/1.2 var(--r-serif); color: var(--accent); border-bottom: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
+  .together :global(.rc-all summary::-webkit-details-marker) { display: none; }
+  .together :global(.rc-all summary::after) { content: '+'; margin-left: .5rem; }
+  .together :global(.rc-all[open] summary::after) { content: '\2212'; }
+  .together :global(.rc-all summary:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .together :global(.rc-all table) { width: 100%; border-collapse: collapse; margin-top: 1rem; font: 400 1rem/1.45 var(--r-serif); text-align: left; }
+  .together :global(.rc-all :is(th, td)) { padding: .7rem 1.4rem .7rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; font-weight: 400; color: var(--ink-soft); }
+  .together :global(.rc-all thead th) { color: var(--ink-faint); }
+  .together :global(.rc-all tbody th) { color: var(--ink); white-space: nowrap; }
+  .together :global(.rc-all a) { color: var(--accent); }
+  @media (max-width: 860px) {
+    .together :global(.rc-all thead) { display: none; }
+    .together :global(.rc-all :is(table, tbody, tr, th, td)) { display: block; }
+    .together :global(.rc-all tr) { padding: .9rem 0; border-bottom: 1px solid var(--rule); }
+    .together :global(.rc-all :is(th, td)) { padding: 0 0 .35rem; border: 0; }
+    .together :global(.rc-all tbody th) { font-size: 1.15rem; }
+    .together :global(.rc-all td::before) { content: attr(data-l) ': '; color: var(--ink-faint); }
+  }
   /* Neptune: caps, a bright blue rule on top of each cell */
   .psheet[data-world='neptune'] h2 { text-transform: uppercase; font-weight: 700; letter-spacing: .03em; font-size: clamp(1.8rem, 3vw, 2.6rem); }
   .psheet[data-world='neptune'] :global(.rec-sheet .rc) { border-top: 2px solid var(--accent); padding-top: .7rem; }
