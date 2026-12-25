@@ -12,9 +12,9 @@ export const EVIDENCE: Record<string, Evidence> = {
     caption: `<b data-k="photograph">Galileo’s own book, page 23.</b> The night of 4 February 1610, twice. The circle is Jupiter and the stars are its moons, two on each side. Five hours later, in the lower drawing, they have moved. <a href="https://library.si.edu/digital-library/book/sidereusnuncius00gali">Smithsonian Libraries and Archives</a>, CC0, cropped and darkened slightly.`,
   },
   'transits-of-venus-1761-1769': {
-    src: '/img/history/cook-transit-notes.webp', width: 922, height: 712, shape: 'page',
-    alt: 'A handwritten sheet headed Transit of Venus, Saturday June 3rd 1769, with clock times and three ink drawings of Venus, a black disc, crossing the edge of the Sun.',
-    caption: `<b data-k="photograph">James Cook’s notes, 3 June 1769.</b> By the clock at 9:21 and 50 seconds, “the first visible appearance” of Venus on the Sun’s edge, “very faint”. Eighteen and a half minutes later, wholly inside, with “a small thread of light” behind it. <a href="${C}Transit_of_Venus_Cook_SLNSW_FL3193334.jpg">Mitchell Library, State Library of New South Wales</a>, public domain, cropped and darkened slightly.`,
+    src: '/img/history/cook-appearances-of-venus.webp', width: 1500, height: 1067, shape: 'page',
+    alt: 'An old engraving headed Appearances of Venus by Capt. Cook: six drawings of a black disc at the curved edge of the Sun. In two of them a dark neck joins the disc to the edge.',
+    caption: `<b data-k="photograph">What James Cook saw at Tahiti in June 1769.</b> Figure 1 is Venus just touching the Sun, at 9:21 and 50 seconds by the clock. In figure 2, at 9:39 and 20 seconds, a dark neck still joins it to the edge. By figure 3, a minute later, it is clear. That neck made the time hard to judge. Philosophical Transactions, volume 61, <a href="https://archive.org/details/philosophicaltra6117roya">Natural History Museum Library, London</a>, public domain, cropped, its yellow reduced.`,
   },
   'herschel-uranus-1781': {
     src: '/img/history/herschel-telescope.webp', width: 959, height: 1230, shape: 'object',
