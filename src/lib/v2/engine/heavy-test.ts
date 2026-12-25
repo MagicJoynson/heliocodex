@@ -39,13 +39,32 @@ export function createHeavyTest(renderer: THREE.WebGPURenderer, camera: THREE.Pe
   const box = document.createElement('div');
   box.setAttribute('role', 'status');
   box.id = 'heavy-result';
-  Object.assign(box.style, { position: 'fixed', left: '50%', transform: 'translateX(-50%)', top: '22%', zIndex: '60', width: 'min(92vw, 26rem)', padding: '14px 18px', background: 'rgba(7,8,13,.92)', border: '1px solid rgba(233,196,138,.55)', borderRadius: '10px', color: '#ebe6db', textAlign: 'center', font: "400 1rem/1.45 Spectral, Georgia, serif", pointerEvents: 'none' });
+  Object.assign(box.style, { position: 'fixed', left: '50%', transform: 'translateX(-50%)', top: '22%', zIndex: '60', width: 'min(92vw, 26rem)', padding: '14px 18px', background: 'rgba(7,8,13,.92)', border: '1px solid rgba(233,196,138,.55)', borderRadius: '10px', color: '#ebe6db', textAlign: 'center', font: "400 1rem/1.45 Spectral, Georgia, serif", pointerEvents: 'auto' });
   const line = document.createElement('div'), detail = document.createElement('div'), note = document.createElement('div');
   line.style.fontSize = '1.35rem';
   detail.style.opacity = note.style.opacity = '.75';
   line.textContent = 'Measuring, about ten seconds';
-  box.append(line, detail, note);
+  // shown once there is a result. The reader copies it and sends it themselves: nothing is sent or stored here
+  const ask = document.createElement('div'), copy = document.createElement('button'), shownText = document.createElement('div');
+  ask.textContent = 'Please send this line to the Heliocodex team';
+  ask.style.marginTop = '10px';
+  copy.type = 'button';
+  copy.textContent = 'Copy the result';
+  Object.assign(copy.style, { marginTop: '8px', minHeight: '44px', padding: '0 20px', borderRadius: '999px', border: '1px solid rgba(233,196,138,.7)', background: 'transparent', color: 'inherit', font: 'inherit', cursor: 'pointer' });
+  shownText.style.userSelect = 'all';
+  shownText.style.marginTop = '8px';
+  shownText.hidden = ask.hidden = copy.hidden = true;
+  const toSend = () => `${line.textContent}. ${detail.textContent} Screen ${screen.width} by ${screen.height} at ${devicePixelRatio}x, window ${innerWidth} by ${innerHeight}. Drawn with ${o.engine}.`;
+  copy.addEventListener('click', () => {
+    // where copying is refused, the line is shown to be selected by hand
+    const byHand = () => { shownText.textContent = toSend(); shownText.hidden = false; };
+    if (!navigator.clipboard) return byHand();
+    navigator.clipboard.writeText(toSend()).then(() => { copy.textContent = 'Copied'; }, byHand);
+  });
+  box.append(line, detail, note, ask, copy, shownText);
   document.body.append(box);
+  // the hint and the place names step aside, so that the answer is the only thing to read
+  document.body.classList.add('heavy-test');
 
   let settled = 0, seconds = 0, pictures = 0, total = 0, level = heavy.level;
   return {
@@ -65,6 +84,8 @@ export function createHeavyTest(renderer: THREE.WebGPURenderer, camera: THREE.Pe
         line.textContent = said.line;
         detail.textContent = said.detail;
         note.textContent = heavy.off ? `This is a flat picture, not the cloud. Drawn with ${o.engine}.` : `Drawn with ${o.engine}.`;
+        ask.hidden = copy.hidden = false;
+        copy.textContent = 'Copy the result';
         seconds = pictures = 0;
       }
     },

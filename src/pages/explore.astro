@@ -1888,6 +1888,7 @@ import { groups } from '../lib/nav';
       /* hide the controls (H): only the view is left */
       body.ui-hidden .top, body.ui-hidden .menu, body.ui-hidden .controls, body.ui-hidden .hud, body.ui-hidden .scale, body.ui-hidden .back-chip, body.ui-hidden .crumbs, body.ui-hidden .gen, body.ui-hidden .hint, body.ui-hidden .pad,
       body.ui-hidden .coach, body.ui-hidden .tour, body.ui-hidden .aim, body.ui-hidden .eta, body.ui-hidden .margin, body.ui-hidden #margin-tab, body.ui-hidden .deep-labels, body.ui-hidden .tech { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+      body.heavy-test :is(.coach, .hint, .deep-labels, .aim) { visibility: hidden !important; }
       .ui-show { position: fixed; z-index: 50; right: var(--gut); bottom: var(--bot); min-height: 44px; padding: 0 16px; border: 1px solid rgba(236,231,220,.2); border-radius: 999px; background: transparent; font: 400 1.0625rem/1 var(--serif); color: var(--soft); opacity: .4; transition: opacity .4s ease; }
       .ui-show[hidden] { display: none; }
       .ui-show:hover, .ui-show:focus-visible, .ui-show.first { opacity: 1; }
