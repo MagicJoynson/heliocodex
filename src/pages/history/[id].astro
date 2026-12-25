@@ -14,7 +14,7 @@ export function getStaticPaths() {
 }
 const { id } = Astro.params as { id: string };
 const c = EPISODES.find((x) => x.id === id)!;
-const crumbs: [string, string][] = [['History', '/history']];
+const crumbs: [string, string][] = [['How we found out', '/history']];
 const headHtml = head({ crumbs, name: c.name, kind: c.kind, lead: c.lead });
 const lead = c.picture;
 const desc = c.lead.slice(0, 158);

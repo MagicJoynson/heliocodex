@@ -1,18 +1,20 @@
 // The thing itself for each moment on /history: the page, sketch, telescope, chart or figures the discovery rests on.
 // Every file's licence page was read before it was used; the credits are repeated on /sources.
-export type Evidence = { src: string; tall?: string; width: number; height: number; tallSize?: [number, number]; alt: string; caption: string; shape: 'page' | 'object' | 'chart' };
+export type Evidence = { src: string; tall?: string; width: number; height: number; tallSize?: [number, number]; alt: string; caption: string; shape: 'page' | 'object' | 'chart';
+  /** Our own labels over the picture, placed in per cent of its width and height on a wide screen and on a phone. */
+  marks?: { says: string; wide: [number, number]; tall: [number, number]; side: 'left' | 'right' }[] };
 
 const C = 'https://commons.wikimedia.org/wiki/File:';
 export const EVIDENCE: Record<string, Evidence> = {
   'galileo-1610': {
-    src: '/img/history/galileo-page-23.webp', width: 740, height: 546, shape: 'page',
+    src: '/img/history/galileo-page-23.webp', width: 1400, height: 1030, shape: 'page',
     alt: 'Part of a printed page in Latin with two small drawings. Each shows a circle for Jupiter with two stars on either side of it; in the second drawing the stars have moved.',
-    caption: `<b data-k="photograph">Galileo’s own book, page 23.</b> The night of 4 February 1610, twice. The circle is Jupiter and the stars are its moons, two on each side. Five hours later, in the lower drawing, they have moved. <a href="${C}Medicean_Stars.png">History of Science Collections, University of Oklahoma Libraries</a>, public domain, cropped.`,
+    caption: `<b data-k="photograph">Galileo’s own book, page 23.</b> The night of 4 February 1610, twice. The circle is Jupiter and the stars are its moons, two on each side. Five hours later, in the lower drawing, they have moved. <a href="https://library.si.edu/digital-library/book/sidereusnuncius00gali">Smithsonian Libraries and Archives</a>, CC0, cropped and darkened slightly.`,
   },
   'transits-of-venus-1761-1769': {
     src: '/img/history/cook-transit-notes.webp', width: 922, height: 712, shape: 'page',
     alt: 'A handwritten sheet headed Transit of Venus, Saturday June 3rd 1769, with clock times and three ink drawings of Venus, a black disc, crossing the edge of the Sun.',
-    caption: `<b data-k="photograph">James Cook’s notes, 3 June 1769.</b> By the clock at 9:21 and 50 seconds, “the first visible appearance” of Venus on the Sun’s edge, “very faint”. Eighteen and a half minutes later, wholly inside, with “a small thread of light” behind it. <a href="${C}Transit_of_Venus_Cook_SLNSW_FL3193334.jpg">State Library of New South Wales</a>, public domain, cropped.`,
+    caption: `<b data-k="photograph">James Cook’s notes, 3 June 1769.</b> By the clock at 9:21 and 50 seconds, “the first visible appearance” of Venus on the Sun’s edge, “very faint”. Eighteen and a half minutes later, wholly inside, with “a small thread of light” behind it. <a href="${C}Transit_of_Venus_Cook_SLNSW_FL3193334.jpg">Mitchell Library, State Library of New South Wales</a>, public domain, cropped and darkened slightly.`,
   },
   'herschel-uranus-1781': {
     src: '/img/history/herschel-telescope.webp', width: 959, height: 1230, shape: 'object',
@@ -20,9 +22,10 @@ export const EVIDENCE: Record<string, Evidence> = {
     caption: `<b data-k="photograph">A model of the telescope.</b> Herschel found Uranus with a telescope seven feet long, like this one in the Herschel Museum of Astronomy in Bath. The mirror sits at the bottom of the tube, and he looked in at the side, near the top. Photograph by <a href="${C}HerschelTelescope.jpg">Mike Young</a>, public domain, background removed.`,
   },
   'neptune-1846': {
-    src: '/img/history/neptune-chart.webp', tall: '/img/history/neptune-chart-tall.webp', width: 1558, height: 550, tallSize: [858, 541], shape: 'chart',
+    src: '/img/history/neptune-chart.webp', tall: '/img/history/neptune-chart-tall.webp', width: 1310, height: 448, tallSize: [487, 250], shape: 'chart',
     alt: 'Part of a printed star chart on yellowed paper. A small pencilled square and a small pencilled circle lie close together among the stars, joined by lines to German notes in the margin.',
-    caption: `<b data-k="photograph">The chart that gave Neptune away.</b> It was new in 1846, and the planet was a point of light in the sky that was not on it. Someone later pencilled in a square where Neptune was worked out to be, and a circle where it was seen. Carl Bremiker’s chart for the Berlin Academy, <a href="${C}Bremiker_Hora_XXI.jpg">AIP archive</a>, public domain, cropped.`,
+    caption: `<b data-k="photograph">The chart that gave Neptune away.</b> It was new in 1846, and the planet was a point of light in the sky that was not on it. The square is where Neptune was worked out to be, the circle where it was seen: pencilled in some time after, it is thought by Johann Galle, who found it. The two printed labels are ours. Carl Bremiker’s chart, Library of the Leibniz Institute for Astrophysics Potsdam, from <a href="https://arxiv.org/abs/2108.06305">Krajnović 2021</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, cropped and darkened slightly.`,
+    marks: [{ says: 'Worked out', wide: [41.4, 35.9], tall: [67.3, 51.5], side: 'right' }, { says: 'Seen', wide: [34.7, 38.8], tall: [49.4, 56.8], side: 'left' }],
   },
 };
 
