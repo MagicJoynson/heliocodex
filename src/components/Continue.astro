@@ -3,12 +3,13 @@
 // the lesson pages use (the first route it belongs to, else the lesson's own "next"). Shown by public/continue.js.
 import { allLessons } from '../lib/v2/margin/content';
 import { packsOf } from '../lib/learn/packs';
-interface Props { variant: 'line' | 'row' }
+interface Props { variant: 'band' | 'row' }
 const { variant } = Astro.props;
 const lessons = Object.fromEntries((await allLessons()).map((l) => [l.id, [l.data.title, packsOf(l.id)[0]?.after ?? l.data.next[0] ?? null]]));
 ---
 <div class:list={['continue', `continue-${variant}`]} data-continue hidden>
-  <a href="/learn"><span class="continue-k">{variant === 'line' ? 'Continue:' : 'Continue'}</span> <span><span class="continue-t" data-continue-title></span>&nbsp;<span aria-hidden="true">→</span></span></a>
+  <a href="/learn"><span class="continue-k">{variant === 'band' ? 'Next:' : 'Continue'}</span> <span><span class="continue-t" data-continue-title></span>&nbsp;<span aria-hidden="true">→</span></span></a>
+  {variant === 'band' && <a class="continue-soon" href="/sky"><span class="continue-k">Tonight:</span> <span data-soon>see what is up</span></a>}
   {variant === 'row' && <p>You last marked <span data-continue-after></span> as read.</p>}
 </div>
 <script is:inline type="application/json" id="continue-data" set:html={JSON.stringify(lessons)}></script>
@@ -20,17 +21,12 @@ const lessons = Object.fromEntries((await allLessons()).map((l) => [l.id, [l.dat
   .continue a { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .8rem; min-height: 44px; box-sizing: border-box; padding: .6rem 1rem; border: 1px solid rgba(233,196,138,.55); border-radius: 2px; background: rgba(7,8,13,.82); color: #ebe6db; text-decoration: none; font: 400 1.2rem/1.35 'Spectral', 'Spectral Fallback', Georgia, serif; }
   .continue a:hover, .continue a:focus-visible { border-color: #ffb347; color: #ffb347; }
   .continue-k { font: 400 1.0625rem/1.4 'Spectral', 'Spectral Fallback', Georgia, serif; color: #ffb347; }
-  /* on the home page: one quiet line under the two buttons */
-  .continue-line a { min-height: 44px; margin-top: .5rem; padding: .6rem 0 0; border: 0; background: none; font-size: 1.0625rem; color: #cfc9bc; }
-  .continue-line .continue-k { font: inherit; letter-spacing: 0; text-transform: none; color: #a8a296; }
-  .continue-line .continue-t { text-decoration: underline; text-decoration-color: rgba(255,179,71,.6); text-underline-offset: .2em; }
-  /* beside the picture it hangs below the block, so the opening does not move when it appears */
-  @media (min-width: 761px) { .continue-line { position: absolute; top: 100%; left: var(--edge); } }
-  /* on a low window the line needs room above the row of steps: the opening is a little taller and its words sit higher */
-  @media (min-width: 761px) and (max-height: 880px) {
-    :global(html.has-continue .zoom) { height: max(620px, calc(100svh - var(--header-h, 56px) - 92px)); }
-    :global(html.has-continue .zoom .zoom-text) { translate: 0 calc(-54% - 32px); }
-  }
+  /* on the home page: one slim band at the head of the Tonight strip, only for a reader with a lesson marked. Its height
+     is kept from the first paint (the class is set in the head), so nothing moves when the words arrive */
+  .continue-band { flex-basis: 100%; align-self: stretch; margin: -12px 0 0; padding: 0 0 8px; border-bottom: 1px solid rgba(236,231,220,.12); min-height: 53px; }
+  .continue-band:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; column-gap: 44px; }
+  .continue-band a { border: 0; background: none; padding: 0; font-size: 1.125rem; }
+  @media (max-width: 760px) { .continue-band { min-height: 97px; } .continue-band a { width: 100%; } .continue-band a.continue-soon { width: auto; } }
   .continue-row { margin: 0 0 clamp(20px, 3vw, 36px); }
   .continue-row p { margin: .5rem 0 0; font: 300 .9375rem/1.5 'Spectral', 'Spectral Fallback', Georgia, serif; color: #a8a296; }
   @media print { .continue { display: none; } }

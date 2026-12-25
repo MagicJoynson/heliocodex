@@ -3,12 +3,14 @@
 // (src/lib/sky/tonight.ts), for the same place every other page uses (src/lib/sky/remember.ts herePlace),
 // with times as the clocks read there. Nothing is sent anywhere.
 import { upcoming } from '../lib/sky/upcoming';
+import Continue from './Continue.astro';
 // the next few events worth looking up for, worked out when the site is built; the page picks the first one still ahead
 const t0 = new Date();
 const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) => !['sun', 'near', 'far'].includes(i.kind)).slice(0, 12)
   .map((i) => ({ at: i.at.toISOString(), title: i.title }));
 ---
 <section class="tonight" aria-labelledby="tn-h" data-tonight data-ahead={JSON.stringify(ahead)}>
+  <Continue variant="band" />
   <noscript><style>.tonight .tn-where, .tonight .tn-moon svg { display: none; }</style></noscript>
   <div class="tn-where"><h2 id="tn-h">Tonight from <span data-tn-place>London</span></h2><a class="tn-change" href="/sky#where" data-tn-change>Change place</a></div>
   <div class="tn-item tn-moon">
@@ -23,7 +25,7 @@ const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) =
 </section>
 
 <script>
-  import { tonight } from '../lib/sky/tonight';
+  import { tonight, firstPlanet } from '../lib/sky/tonight';
   import { herePlace } from '../lib/sky/remember';
   import { clockIn, clocksDiffer } from '../lib/sky/cities';
 
@@ -56,6 +58,12 @@ const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) =
       path.setAttribute('d', d);
       const flip = t.moon.waxing === (p.lat >= 0);
       path.setAttribute('transform', flip ? '' : 'scale(-1 1)');
+    }
+    // for a returning reader, one thing to look for tonight, in the band beside their next lesson
+    const soon = root.querySelector<HTMLAnchorElement>('[data-soon]');
+    if (soon) {
+      const f = t.noDark ? null : firstPlanet(t.at, p.lat, p.lon);
+      soon.textContent = f ? `${f.name} is up ${f.already && t.now ? 'now' : `from about ${at(f.at)}`}` : `the Moon, ${t.moon.name.toLowerCase()}`;
     }
     // the next event, from the list made at build time, shown in the visitor's own day
     try {
