@@ -1,8 +1,9 @@
 // The stars photographed round the eclipsed Sun at Sobral on 29 May 1919 with the 4-inch lens. From Dyson, Eddington and
 // Davidson (1920): places from Table I (units of 50 minutes of arc, x to the east, y to the north) and shifts from the table
 // on page 309 (seconds of arc). Read from the printed pages, not from the scan's own text, which has mistakes.
+// The paper prints star 11 as 66 Tauri, which is some 12 degrees away; the star at its place is 56 Tauri.
 export const STARS_1919: { no: number; name?: string; at: [number, number]; seen: [number, number]; einstein: [number, number] }[] = [
-  { no: 11, name: '66 Tauri', at: [-1.261, -.160], seen: [-.19, .16], einstein: [-.32, .02] },
+  { no: 11, name: '56 Tauri', at: [-1.261, -.160], seen: [-.19, .16], einstein: [-.32, .02] },
   { no: 5, at: [-.160, -1.107], seen: [-.29, -.46], einstein: [-.31, -.43] },
   { no: 4, name: 'Kappa¹ Tauri', at: [.334, .472], seen: [-.11, .83], einstein: [-.10, .74] },
   { no: 3, name: 'Kappa² Tauri', at: [.348, .360], seen: [-.20, 1.00], einstein: [-.12, .87] },

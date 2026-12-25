@@ -37,7 +37,7 @@ questions:
   <figcaption><b data-k="diagram">A diagram.</b> What happens to a clock on a navigation satellite each day. The 38 is the sum of the other two, and the system is built to allow for it. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
-**The 1919 expeditions.** Two teams from Britain went to watch the eclipse, one to the island of Príncipe off West Africa and one to Sobral in Brazil. The Sun was hidden for nearly seven minutes, one of the longest eclipses of the century. They photographed the stars round the darkened Sun and compared the plates with the same stars photographed at night. The original glass plates are lost. The measurements were printed in 1920, and the drawing of the seven stars in this lesson is made from them. [How we found out](/history/eclipse-1919) tells the story.
+**The 1919 expeditions.** Two teams from Britain went to watch the eclipse, one to the island of Príncipe off West Africa and one to Sobral in Brazil. The Sun was hidden for about five minutes at each place. They photographed the stars round the darkened Sun and compared the plates with the same stars photographed at night. The original glass plates are lost. The measurements were printed in 1920, and the drawing of the seven stars in this lesson is made from them. [How we found out](/history/eclipse-1919) tells the story.
 
 **What came out of it.** Black holes, the expansion of the universe, the bending of light by galaxies and waves in space itself were all found first in Einstein's equations and only later in the sky. Each has a lesson of its own.
 
