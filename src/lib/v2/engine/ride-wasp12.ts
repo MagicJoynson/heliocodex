@@ -36,7 +36,7 @@ export function createOnceRound(o: { sharp: boolean; still: boolean }): Ride {
   scene.add(star);
   const face = new THREE.MeshBasicNodeMaterial();
   const mu = (normalView as any).dot(positionViewDirection).max(0);
-  const grain = mx_fractal_noise_float((positionLocal as any).mul(11 / R), 4).mul(0.14).add(1);
+  const grain = mx_fractal_noise_float((positionLocal as any).mul(34 / R), 3).mul(0.07).add(1);
   face.colorNode = mix(vec3(1, 0.8, 0.55), vec3(1, 0.98, 0.92), pow(mu, float(0.6))).mul(grain).mul(pow(mu, float(0.35)).mul(0.4).add(0.6));
   const disc = new THREE.Mesh(new THREE.SphereGeometry(R, 128, 96), face);
   disc.matrixAutoUpdate = false;
@@ -94,7 +94,7 @@ export function createOnceRound(o: { sharp: boolean; still: boolean }): Ride {
     cloud.frustumCulled = false;
     stream.add(cloud);
   }
-  const spot = new THREE.Vector3();
+  const spot = new THREE.Vector3(), way = new THREE.Vector3(), look0 = new THREE.Vector3();
   const flowTo = (time: number) => {
     for (let i = 0; i < PUFFS; i++) {
       const q = puffs[i], u = (((q.when + (time * 5) / LOOP) % 1) + 1) % 1, along = Math.pow(u, 1.5), wide = 0.14 + along * 1.7;
@@ -104,7 +104,10 @@ export function createOnceRound(o: { sharp: boolean; still: boolean }): Ride {
       const near = Math.min(1, Math.max(0, (spot.distanceTo(eye) - 2.2) / 5));
       // the far end thins to nothing: seen nearly end on, from the night side, it would otherwise pile up into a knot
       const k = Math.min(1, Math.max(0, (along - 0.3) / 0.6)), ends = Math.min(1, u / 0.03) * Math.pow(1 - u, 1.2) * (1 - k * k * (3 - 2 * k));
-      puffLook.setXYZW(i, (0.24 + along * 2) * q.size, 0.085 * q.strength * ends * near, along, q.turn);
+      // nor where the stream points nearly at us, so that its whole length would stack into one bright blot
+      path.getTangentAt(along, way);
+      const side = way.cross(look0.copy(spot).sub(eye).normalize()).length(), thin = 1 - Math.min(1, along / 0.15) * 0.75 * (1 - side * side);
+      puffLook.setXYZW(i, (0.24 + along * 2) * q.size, 0.085 * q.strength * ends * near * thin, along, q.turn);
     }
     puffAt.needsUpdate = true;
     puffLook.needsUpdate = true;
@@ -174,6 +177,7 @@ export function createOnceRound(o: { sharp: boolean; still: boolean }): Ride {
   const drawMap = (canvas: HTMLCanvasElement) => {
     const w = canvas.clientWidth, h = canvas.clientHeight, dpr = Math.min(2, devicePixelRatio);
     if (!w) return;
+    canvas.dataset.orbit = ''; // only a small circle to show: the panel can be narrower
     if (canvas.width !== Math.round(w * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
     const g = canvas.getContext('2d')!, small = w < 200;
     g.setTransform(dpr, 0, 0, dpr, 0, 0);

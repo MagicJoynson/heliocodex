@@ -963,6 +963,7 @@ import { groups } from '../lib/nav';
       $('sys-sun').addEventListener('click', () => { if (!world) return; if ($('sys-sun').dataset.ride) { world.startRide($('sys-sun').dataset.ride!).then(rideShow).catch((e) => console.warn('the ride could not start', e)); return; } if ($('sys-sun').dataset.tail) { world.flyTo({ target: world.focus.id.split('.')[0] }).catch(() => {}); return; } if (world.ringSystem) { world.flyRings(); return; } skyView = skyView === 'sun' ? 'day' : 'sun'; world.seeSky(skyView); });
       // a ride or flight has the screen to itself: its own readouts and buttons, until you leave it
       const rideText = (el: HTMLElement, v: string) => { if (el.textContent !== v) el.textContent = v; };
+      let rideFrom = 'sys-sun';
       function rideShow() {
         const first = world?.ride;
         if (!first) return;
@@ -971,10 +972,11 @@ import { groups } from '../lib/nav';
         rideText($('ride-title'), first.title);
         rideText($('ride-text'), first.about);
         $('ride-map').setAttribute('aria-label', first.mapLabel);
+        delete $('ride-map').dataset.orbit;
         (document.querySelector('.ride-about') as HTMLDetailsElement).open = false;
         const tick = () => {
           const ride = world?.ride;
-          if (!ride) { body.classList.remove('riding'); $('ride').hidden = true; $('sys-sun').focus({ preventScroll: true }); return; }
+          if (!ride) { body.classList.remove('riding'); $('ride').hidden = true; const from = $(rideFrom); rideFrom = 'sys-sun'; (from.getClientRects().length ? from : $('more-btn')).focus({ preventScroll: true }); return; }
           const s = ride.state(narrow.matches);
           rideText($('ride-when'), s.when);
           s.rows.forEach(([label, value], i) => { const row = $(`ride-row${i}`); row.hidden = !value; rideText(row.firstElementChild as HTMLElement, label); rideText(row.lastElementChild as HTMLElement, value); });
@@ -1005,7 +1007,7 @@ import { groups } from '../lib/nav';
       // while riding, keys and wheel do not steer the map underneath
       addEventListener('keydown', (e) => { if (!world?.ride || e.ctrlKey || e.metaKey || e.altKey || /^F\d/.test(e.key) || (e.target as HTMLElement).closest?.('header, input, .menu')) return; if (e.key === 'Escape') leaveRide(); if (e.key !== 'Tab' && e.key !== 'Enter' && !(e.key === ' ' && (e.target as HTMLElement).closest?.('button, summary'))) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
       $('ride').addEventListener('wheel', (e) => e.stopPropagation());
-      $('sys-uv').addEventListener('click', () => { if (world?.ringSystem) { world.startRide('j1407b').then(rideShow).catch((e) => console.warn('the ride could not start', e)); } else if (world) { world.ultraviolet = !world.ultraviolet; $('sys-uv').setAttribute('aria-pressed', String(world.ultraviolet)); } });
+      $('sys-uv').addEventListener('click', () => { if (world?.ringSystem) { rideFrom = 'sys-uv'; world.startRide('j1407b').then(rideShow).catch((e) => console.warn('the ride could not start', e)); } else if (world) { world.ultraviolet = !world.ultraviolet; $('sys-uv').setAttribute('aria-pressed', String(world.ultraviolet)); } });
       $('sys-compare').addEventListener('click', () => {
         if (!world) return;
         if ($('sys-compare').dataset.what === 'star') { skyView = skyView === 'star' ? 'day' : 'star'; world.seeSky(skyView); }
@@ -1793,6 +1795,7 @@ import { groups } from '../lib/nav';
       .ride-map[hidden] { display: none; }
       .ride.flight .ride-ctl .ride-rates, .ride.flight #ride-leave .ride-wide { display: none; }
       .ride.flight .ride-map { top: auto; bottom: 80px; width: 340px; height: 150px; }
+      @media (min-width: 601px) { .ride.flight .ride-map[data-orbit] { width: 210px; height: 108px; } }
       @media (max-width: 1099px) { .ride-read { bottom: 80px; } }
       /* between a phone and a tablet: the words stay beside the small map, and the readings stand above the row of buttons */
       @media (min-width: 601px) and (max-width: 719px) and (min-height: 501px) {
