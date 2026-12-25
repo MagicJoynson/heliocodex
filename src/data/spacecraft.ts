@@ -72,7 +72,7 @@ export const CRAFT: Craft[] = [
         'It carries a Golden Record, a 12-inch gold-plated copper disc of sounds and pictures chosen to show the variety of life and culture on the Earth. The record is a greeting for anyone who finds it, and it will be a very long time before anyone could.',
       ] },
     ],
-    more: [['Voyager 2', '/spacecraft/voyager-2'], ['Jupiter', '/jupiter'], ['Saturn', '/saturn'], ['Robot explorers (lesson)', '/learn/robot-explorers']],
+    more: [['Voyager 2', '/spacecraft/voyager-2'], ['See it in 3D, as we draw it', '/explore?go=craft:voyager-1'], ['Jupiter', '/jupiter'], ['Saturn', '/saturn'], ['Robot explorers (lesson)', '/learn/robot-explorers']],
     sources: [
       { label: 'NASA, Voyager 1 returns science data to Earth again (22 December 2026)', url: 'https://science.nasa.gov/blogs/voyager/2026/12/22/nasas-voyager-1-returns-science-data-to-earth-again/' },
       { label: 'NASA, Voyager mission pages', url: 'https://science.nasa.gov/mission/voyager/' },
@@ -124,7 +124,7 @@ export const CRAFT: Craft[] = [
         'Voyager 2 crossed the termination shock, where the solar wind slows down, in August 2007, and left the Sun’s bubble, the heliopause, on 5 November 2018. NASA announced the crossing in December that year. NASA’s instruments page, updated on 17 April 2026, listed three instruments still switched on: the cosmic ray instrument, the magnetometer and the plasma wave instrument. It said the cosmic ray instrument was due to be switched off during 2026 to save power. NASA said on 19 November 2026 that the latest energy-saving effort should keep its science instruments running until at least the 50th anniversary of its launch next year.',
       ] },
     ],
-    more: [['Voyager 1', '/spacecraft/voyager-1'], ['Jupiter', '/jupiter'], ['Saturn', '/saturn'], ['Uranus', '/uranus'], ['Neptune', '/neptune'], ['Fly to Neptune in 3D', '/explore?go=neptune']],
+    more: [['Voyager 1', '/spacecraft/voyager-1'], ['See it in 3D, as we draw it', '/explore?go=craft:voyager-2'], ['Jupiter', '/jupiter'], ['Saturn', '/saturn'], ['Uranus', '/uranus'], ['Neptune', '/neptune'], ['Fly to Neptune in 3D', '/explore?go=neptune']],
     sources: [
       { label: 'NASA, Voyager instruments', url: 'https://science.nasa.gov/mission/voyager/instruments/' },
       { label: 'NASA space science data archive, Voyager 2', url: 'https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1977-076A' },

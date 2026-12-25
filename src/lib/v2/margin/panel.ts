@@ -24,6 +24,7 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Record<string,
 }
 
 const byId = new Map(allBodies.map((b) => [b.id, b]));
+import { CRAFT } from '../../../data/spacecraft';
 const systems = Object.values(import.meta.glob<SystemFile>('../../../data/systems/*.json', { eager: true, import: 'default' }));
 const who = (id: string) => byId.get(id);
 const nameOf = (id: string) => byId.get(id)?.name ?? PLACE_NAMES[id] ?? id;
@@ -143,9 +144,24 @@ export function mountMargin(engine: Engine): void {
     if (open && current === 'here' && !reading) { scroller.scrollTop = 0; said.textContent = `The Codex now shows ${s.name}.`; }
   }
 
+  function renderCraft(p: HTMLElement, id: string): void {
+    const c = CRAFT.find((x) => `craft:${x.id}` === id);
+    if (!c || id === shownFor) return;
+    shownFor = id;
+    p.replaceChildren(
+      el('p', { class: 'm-kicker' }, 'A spacecraft'),
+      el('h2', null, c.name),
+      el('p', { class: 'm-what' }, c.lead),
+      el('p', { class: 'm-drawn' }, 'This is our own drawing, made from published sizes and NASA photographs. The dish is 3.66 m across and the long boom 13 m.'),
+      el('p', { class: 'm-src' }, 'Where it is: ', el('a', { href: 'https://ssd.jpl.nasa.gov/horizons/', target: '_blank', rel: 'noopener' }, 'JPL Horizons'), '. Sizes: ', el('a', { href: 'https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1977-084A', target: '_blank', rel: 'noopener' }, 'NASA’s space science data archive'), '.'),
+      el('div', { class: 'm-acts' }, el('a', { class: 'm-act', href: `/spacecraft/${c.id}` }, `Read about ${c.name}`), flyButton('earth', 'Go home to the Earth')));
+    if (open && current === 'here' && !reading) { scroller.scrollTop = 0; said.textContent = `The Codex now shows ${c.name}.`; }
+  }
+
   // ---- Here
   function renderHere(): void {
     const p = pane('here');
+    if (ctx?.near.startsWith('craft:')) { renderCraft(p, ctx.near); return; }
     const at = ctx?.system, system = at ? systems.find((s) => at === `sys:${s.id}` || at.startsWith(`sys:${s.id}.`)) : undefined;
     if (at && system) { renderSystem(p, system, at); return; }
     if (!ctx || !data) { p.replaceChildren(el('p', { class: 'm-wait' }, ctx ? 'Fetching the Codex…' : 'Finding out where you are…')); return; }

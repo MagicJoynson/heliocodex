@@ -99,6 +99,8 @@ We shrank these maps, and the Iapetus and Pluto maps above, to 2,048 pixels acro
 
 The Earth-by-day and Earth-by-night maps are [Solar System Scope](https://www.solarsystemscope.com/textures/)'s, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), like the other maps at the top of this section. Solar System Scope builds them from NASA's Blue Marble and Black Marble, as the [sources](/sources) page explains.
 
+**Spacecraft in the 3D view.** Voyager 1 and 2 are our own drawings, made from sizes [NASA's space science data archive](https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1977-084A) publishes and from NASA's photographs of the craft. No agency's model file is used and no logo is drawn. Their positions, one a year, are from [JPL's Horizons service](https://ssd.jpl.nasa.gov/horizons/) (NASA/JPL-Caltech). NASA says data from its missions in its science data services is [free to use (CC0)](https://science.data.nasa.gov/about/license) unless a file is marked otherwise.
+
 Three small worlds in the 3D view have their true shapes. We made each much smaller.
 
 - Bennu: the OSIRIS-REx mission's [5 cm picture mosaic and its ground positions](https://astrogeology.usgs.gov/search/map/bennu_osiris_rex_ocams_global_pan_mosaic_5cm) (University of Arizona; Bennett et al. 2020, *Icarus*), published by USGS Astrogeology, which lists them as public domain and asks that the authors be cited. We raised the picture's brightness.
