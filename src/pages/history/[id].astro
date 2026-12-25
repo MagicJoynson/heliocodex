@@ -7,6 +7,7 @@ import ScaleRail from '../../components/ScaleRail.astro';
 import { HISTORY_SCALE } from '../../data/scale-subjects';
 import { sheet, head } from '../../lib/record';
 import '../../styles/record.css';
+import WhereNext from '../../components/WhereNext.astro';
 
 export function getStaticPaths() {
   return EPISODES.map((c) => ({ params: { id: c.id } }));
@@ -17,6 +18,10 @@ const crumbs: [string, string][] = [['History', '/history']];
 const headHtml = head({ crumbs, name: c.name, kind: c.kind, lead: c.lead });
 const lead = c.picture;
 const desc = c.lead.slice(0, 158);
+// onward: the discovery before this one and the one after, in date order
+const order = [...EPISODES].sort((a, b) => a.year - b.year), at = order.findIndex((x) => x.id === c.id);
+const next = ([[order[at - 1], 'Before this'], [order[at + 1], 'After this']] as const).filter(([x]) => x)
+  .map(([x, label]) => ({ href: `/history/${x.id}`, label: `${label}, ${x.when}`, name: x.name, line: x.lead, img: x.picture?.src, year: x.year }));
 ---
 <Reading title={c.name} path={`/history/${c.id}`} description={desc}>
   <article class="rec craft-record">
@@ -44,6 +49,7 @@ const desc = c.lead.slice(0, 158);
         {i === 0 && HISTORY_SCALE[c.id] && <ScaleRail {...HISTORY_SCALE[c.id]} />}
       </Fragment>
     ))}
+    <WhereNext items={next} all={['All the discoveries in date order', '/history']} />
     <section class="row small">
       <div class="hang"><h2>Where this comes from</h2></div>
       <div class="prose">
