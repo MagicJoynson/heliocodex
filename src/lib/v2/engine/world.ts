@@ -682,11 +682,12 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
    * 200 times the width of one map pixel, at which a pixel of the map covers four or five on the screen.
    */
   const MAPPED = new Set(['triton', 'mimas', 'tethys', 'iapetus', 'phobos', 'charon', 'pluto', 'ceres', 'vesta', 'enceladus', 'dione', 'rhea', 'moon', 'io', 'europa', 'ganymede', 'callisto', 'titan']);
-  const NARROW = new Set(['enceladus', 'dione', 'rhea', 'europa', 'ganymede', 'callisto', 'titan']); // their maps are half as wide, so they are held twice as high
+  const NARROW = new Set(['dione', 'europa', 'ganymede', 'callisto', 'titan']); // their maps are half as wide, so they are held twice as high
   // the Earth holds 3,000 km up: below that its night lights break into blocks and its cloud picture turns to mush
   // a moon or dwarf planet with no map is a plain ball: close to, it is only a grey screen, so you are held where it still reads as a ball
   const isBare = (id: string) => { const kind = system.body(id)?.kind; return (kind === 'moon' || kind === 'dwarf') && !SHAPE_MODELS[id]; };
-  const mapFloor = (id: string) => (SHAPE_MODELS[id] ? radOf(id) * SHAPE_MODELS[id].low : id === 'earth' ? (radOf(id) * 3000) / 6371 : MAPPED.has(id) ? (radOf(id) * 2 * Math.PI * 200) / (NARROW.has(id) ? 1024 : 2048) : isBare(id) ? radOf(id) * 0.8 : undefined);
+  const mapFloor = (id: string) => (// (Titan's map is joined from passes that do not quite match, so you stop before a join fills the screen)
+    id === 'titan' ? radOf(id) * 1.75 : SHAPE_MODELS[id] ? radOf(id) * SHAPE_MODELS[id].low : id === 'earth' ? (radOf(id) * 3000) / 6371 : MAPPED.has(id) ? (radOf(id) * 2 * Math.PI * 200) / (NARROW.has(id) ? 1024 : 2048) : isBare(id) ? radOf(id) * 0.8 : undefined);
   /** the radius a body is framed and circled by: for one with a true shape, out to its furthest point */
   const boundOf = (id: string) => radOf(id) * (SHAPE_MODELS[id]?.reach ?? 1);
   /** the ground under a direction from a body with a true shape, as the globe stands and turns now */
