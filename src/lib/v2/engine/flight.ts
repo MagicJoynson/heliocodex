@@ -834,6 +834,14 @@ export function createFlight(canvas: HTMLElement) {
       pos[0] = p[0]; pos[1] = p[1]; pos[2] = p[2];
       lookAlong(scale(dir, -1), UP);
     },
+    /** stand at a point looking a given way, held there, with the picture's top towards `up` */
+    standAt(eye: V3, look: V3, up: V3) {
+      const d = 1e6;
+      focus = { centre: () => add(eye, scale(look, d)), radius: 0 }; loCap = Infinity; calm = null; drift = 0; cr = null; mode = 'idle';
+      dir = norm(scale(look, -1)); dist = distGoal = d;
+      pos[0] = eye[0]; pos[1] = eye[1]; pos[2] = eye[2];
+      lookAlong(look, up);
+    },
     /** go to a new focus: slide and zoom, keeping the view's direction unless told otherwise */
     startCruise(c: Cruise) {
       // a jump (reduced motion) is hidden by the page's fade, so the view must not be left easing round: free flight, which

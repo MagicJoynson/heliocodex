@@ -233,6 +233,7 @@ export function createOnceRound(o: { sharp: boolean; still: boolean }): Ride {
       t = (t + dt) % LOOP;
     },
     draw(renderer: THREE.WebGPURenderer, width: number, height: number, ms: number) {
+      look.prime(renderer);
       if (look.draw(renderer, ms) && !ready) { ready = true; look.material.needsUpdate = true; }
       narrow = width < 600 && height > width;
       const fov = narrow ? 62 : 42, aspect = width / height;

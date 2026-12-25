@@ -1,5 +1,5 @@
 import * as THREE from 'three/webgpu';
-import { instancedBufferAttribute, uv, vec4, vec3, float, exp, dot, sub, max, uniform, normalWorld, texture, userData } from 'three/tsl';
+import { instancedBufferAttribute, uv, vec4, vec3, float, exp, dot, sub, max, uniform, normalWorld, texture, userData, min, mix } from 'three/tsl';
 import type { Body, Layer } from '../engine/index';
 import type { KeplerOrbit } from '../atlas/types';
 import { keplerPath, keplerPosition, eclToEngine } from '../atlas/kepler';
@@ -78,6 +78,10 @@ export interface MoonsLayer extends Layer {
   setOrbits(on: boolean): void;
   /** Fetch a moon's map now: a trip to it has begun. */
   want(id: string): void;
+  /** False while a moon's map is still on its way. */
+  ready(id: string): boolean;
+  /** A composed view from this moon (null when it is over): its ball is drawn finely, and no moon is shown as a glint. */
+  composed(from: string | null): void;
   /** Stop drawing one moon here, because the engine is now drawing its real surface. */
   hide(id: string, hidden?: boolean): void;
   /** Tell the layer how tall the view is in CSS pixels and its vertical field of view, for sizing. */
@@ -134,19 +138,37 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
   const lit = max(float(0), dot(normalWorld, sunDir)).mul(userData('shade', 'float') as unknown as ReturnType<typeof float>);
   // a soft edge to the lit side, and the faintest glow on the night side so the ball has a shape
   bmat.colorNode = vec3(0.56, 0.55, 0.53).mul(lit.mul(0.97).add(0.012));
+  // Our own Moon as the eye has it: the dusty ground sends light back so that the face is nearly as bright at its
+  // edge as in the middle, and the fresh craters come near white. A soft shoulder keeps the brightest from burning out.
+  // This is for the Moon seen whole. Close over the ground, and in a view from it, the plain shading keeps the
+  // craters' detail and leaves the thing in the sky the brightest, so the two are mixed by how far off you are.
+  const eye = uniform(0);
+  let fromOurMoon = false;
+  const asTheEyeSeesIt = (ground: any) => {
+    const c = ground.mul(lit.pow(0.55).mul(0.97).add(0.012)).mul(2.3), over = max(vec3(0), c.sub(0.7));
+    const whole = min(c, vec3(0.7)).add(vec3(1).sub(exp(over.div(-0.3))).mul(0.3));
+    return mix(ground.mul(lit.mul(0.97).add(0.012)), whole, eye);
+  };
   // a ball drawn in latitude and longitude, turned so the map's left edge sits on +x, towards the planet
   const ballGeo = new THREE.SphereGeometry(1, 128, 64).rotateY(Math.PI);
   const balls = new Map<string, THREE.Mesh>();
+  let fineBall: THREE.SphereGeometry | null = null, plain = false;
   // a map is fetched the first time its moon shows as a disc; until it arrives the ball is plain
   const mapped = new Map<string, { mat: THREE.MeshBasicNodeMaterial; state: 'idle' | 'loading' | 'done'; tex?: THREE.Texture }>();
   function wantMap(id: string) {
     const e = mapped.get(id);
     if (!e || e.state !== 'idle') return;
     e.state = 'loading';
-    new THREE.TextureLoader().load(MAPS[id], (t) => {
+    const loader = new THREE.TextureLoader();
+    let full = false;
+    const wear = (t: THREE.Texture) => {
       t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.wrapS = THREE.RepeatWrapping;
-      e.tex = t; e.mat.colorNode = texture(t, uv()).rgb.mul(lit.mul(0.97).add(0.012)); e.mat.needsUpdate = true; e.state = 'done';
-    }, undefined, () => { e.state = 'done'; });
+      e.tex?.dispose();
+      e.tex = t; e.mat.colorNode = id === 'moon' ? asTheEyeSeesIt(texture(t, uv()).rgb) : texture(t, uv()).rgb.mul(lit.mul(0.97).add(0.012)); e.mat.needsUpdate = true;
+    };
+    // a copy a few KB long comes first, so that there is always a surface to see; the full map then sharpens it
+    loader.load(MAPS[id].replace('/moons/', '/moons/tiny/'), (t) => { if (full) t.dispose(); else wear(t); });
+    loader.load(MAPS[id], (t) => { full = true; wear(t); e.state = 'done'; }, undefined, () => { e.state = 'done'; });
   }
   for (const m of moons) {
     if (!m.measured) continue;
@@ -218,6 +240,8 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
   const ecl: V3 = [0, 0, 0], off: V3 = [0, 0, 0];
 
   function update(rel: (id: string) => V3 | null, timeJd: number): boolean {
+    // how far off our Moon is: plain shading up to about a third of its radius above the ground, the whole-Moon shading from two radii
+    { const at = rel('moon'), t = at ? Math.min(1, Math.max(0, (Math.hypot(at[0], at[1], at[2]) / 1_737_400 - 1.35) / 1.6)) : 1; eye.value = fromOurMoon ? 0 : t * t * (3 - 2 * t); }
     const sun = rel('sun');
     if (sun) { const l = Math.hypot(sun[0], sun[1], sun[2]) || 1; sunDir.value.set(sun[0] / l, sun[1] / l, sun[2] / l); }
     const pxPerRad = viewH / (2 * Math.tan((fov * Math.PI) / 360));
@@ -290,7 +314,8 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
       if (alpha < 0.04) alpha = 0; // below what the eye would pick out among the stars
       if (markers && m.parent === near) alpha = Math.max(alpha, 0.16 * focus);
       // hand over to the ball as the disc grows past a pixel or so
-      const asBall = ball ? Math.min(1, Math.max(0, (discPx - 0.8) / 1.2)) : 0;
+      // (with no glints, a moon too small for a disc by the usual rule is still drawn as one: it may be crossing its planet)
+      const asBall = ball ? Math.min(1, Math.max(0, (discPx - (plain ? 0.3 : 0.8)) / 1.2)) : 0;
       alpha *= 1 - asBall;
       const tint = m.measured ? 1 : 0.85;
       look[q] = alpha * tint; look[q + 1] = alpha * tint; look[q + 2] = alpha;
@@ -316,6 +341,13 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
 
   return {
     want: wantMap,
+    ready: (id) => mapped.get(id)?.state !== 'loading',
+    composed(from) {
+      fromOurMoon = from === 'moon';
+      points.visible = !from;
+      plain = !!from;
+      for (const [id, mesh] of balls) mesh.geometry = id === from ? (fineBall ??= new THREE.SphereGeometry(1, 512, 256).rotateY(Math.PI)) : ballGeo;
+    },
     name: 'moons',
     count: n,
     attach(parent: unknown) { (parent as THREE.Object3D).add(group); },

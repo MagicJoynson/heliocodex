@@ -25,6 +25,8 @@ export function createEarth(o: { day: THREE.Texture; big: boolean; geometry: THR
   };
   const night = blank(true), water = blank(false), clouds = blank(false);
   // nothing of a map is used until it has arrived; then it comes in over about half a second
+  const gain = uniform(1); // raised while a composed view exposes for the Earth
+  const lamp = uniform(1); // city lights: off for a view set before they looked as they do
   const hasNight = uniform(0), hasWater = uniform(0), hasClouds = uniform(0);
   const pole = uniform(o.pole.clone());
   const L = o.sun;
@@ -60,7 +62,7 @@ export function createEarth(o: { day: THREE.Texture; big: boolean; geometry: THR
     // city lights: the map's own dark blue-grey is taken away, so only the lamps are left
     const lamps = max((texture(night) as any).rgb.dot(vec3(0.5, 0.4, 0.1)).sub(0.012), 0) as any;
     const dark = float(1).sub(smoothstep(-0.16, 0.0, mu0)) as any;
-    return col.add(vec3(1, 0.72, 0.4).mul(pow(lamps, 1.05).mul(2.0).mul(dark).mul(hasNight)));
+    return col.add(vec3(1, 0.72, 0.4).mul(pow(lamps, 1.05).mul(2.0).mul(dark).mul(hasNight).mul(lamp)));
   }
 
   // ---- the cloud layer: white by day, warm where the Sun is setting on it, and at night a dark veil over the lamps
@@ -74,7 +76,7 @@ export function createEarth(o: { day: THREE.Texture; big: boolean; geometry: THR
     const V = normalize((positionWorld as any).negate()) as any;
     const mu = dot(N, V).abs() as any;
     const colour = mix(warm.mul(light).mul(0.92).add(0.003), vec3(0.3, 0.52, 0.95).mul(light), pow(float(1).sub(mu), 3).mul(0.6));
-    cmat.colorNode = vec4(colour, smoothstep(0.02, 0.95, cover(q)).mul(0.96));
+    cmat.colorNode = vec4(colour.mul(gain), smoothstep(0.02, 0.95, cover(q)).mul(0.96));
   }
   const shell = new THREE.Mesh(o.geometry, cmat);
   shell.scale.setScalar(1 + HIGH);
@@ -103,5 +105,11 @@ export function createEarth(o: { day: THREE.Texture; big: boolean; geometry: THR
     for (const a of arrived) a.value = Math.min(1, a.value + 0.04);
   }
 
-  return { surface, shell, load, step };
+  /** true once the clouds are fully in: a composed view waits for them */
+  const ready = () => !wanted || arrived.includes(hasClouds);
+
+  const lift = (v: number) => { gain.value = v; };
+  const lamps = (v: number) => { lamp.value = v; };
+
+  return { surface, shell, load, step, ready, lift, lamps };
 }

@@ -534,6 +534,10 @@ export function planetSurface(p: { radiusKm: number; tempK: number; kind: Planet
      * Call once a frame from the moment the flight here begins, until it returns true. Each call does a little:
      * `frameMs` is how long the last frame took, and sets how much. `size` is the width of one face of the picture.
      */
+    /** paints the rough picture at once, so that the first frame shown is never a plain ball */
+    prime(renderer: THREE.WebGPURenderer, size?: number) {
+      while (stage === 'none' || stage === 'rough') this.draw(renderer, 16, size);
+    },
     draw(renderer: THREE.WebGPURenderer, frameMs = 16, size?: number) {
       holder.seen = performance.now();
       if (stage === 'done') return true;

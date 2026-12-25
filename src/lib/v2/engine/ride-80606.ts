@@ -215,6 +215,7 @@ export function createRide(o: { sharp: boolean; still: boolean }): Ride {
     },
     draw(renderer: THREE.WebGPURenderer, width: number, height: number, ms: number) {
       // the planet's surface is painted a part at a time; until then it is a plain lit ball
+      look.prime(renderer);
       if (look.draw(renderer, ms) && !ready) { ready = true; look.material.needsUpdate = true; }
       narrow = width < 600 && height > width;
       const fov = narrow ? 62 : 42, aspect = width / height;

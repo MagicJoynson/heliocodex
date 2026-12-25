@@ -244,6 +244,7 @@ export function createIronWeather(o: { sharp: boolean; still: boolean }): Ride {
     restart() { time = START; paused = o.still; },
     step(dt: number) { if (!paused) time = (time + dt) % LENGTH; },
     draw(renderer: THREE.WebGPURenderer, width: number, height: number, ms: number) {
+      look.prime(renderer);
       if (look.draw(renderer, ms) && !ready) { ready = true; look.material.needsUpdate = true; }
       narrow = width < 600 && height > width;
       const fov = narrow ? 78 : 52, aspect = width / height;
