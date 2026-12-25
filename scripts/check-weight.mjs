@@ -54,7 +54,7 @@ function explore() {
   total += br(readFileSync(at('v2/margin.json')));
   for (const f of ['stars', 'constellations', 'local-group']) total += br(readFileSync(at(`data/deep/${f}.json`)));
   total += Math.min(40_000 * 20, size('/data/deep/stars.bin'));
-  for (const f of ['2k_sun', '2k_milky_way_glow_x8', '4k_saturn_ring', ...['mercury', 'venus', 'earth', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'].map((n) => `1k_${n}`)]) total += size(`/textures/${f}.webp`);
+  for (const f of ['2k_sun', '1k_milky_way_band', '4k_saturn_ring', ...['mercury', 'venus', 'earth', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'].map((n) => `1k_${n}`)]) total += size(`/textures/${f}.webp`);
   return total;
 }
 
