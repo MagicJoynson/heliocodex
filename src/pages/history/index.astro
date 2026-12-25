@@ -90,6 +90,7 @@ const GRAPH = '<b data-k="diagram">A diagram, from Hubble’s own figures.</b> T
     .moment { gap: 1.1rem; }
     .m-graph text { font-size: 29px; }
   }
+  @media (max-width: 350px) { .m-mark { font-size: .9375rem; } .m-mark.right { transform: translate(.7rem, -2.6rem); } }
   @media (min-width: 1000px) {
     .moment { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: 1fr auto; gap: 0 clamp(1.5rem, 2.4vw, 3rem); }
     .moment figure { grid-area: 1 / 1 / span 2 / span 8; }
