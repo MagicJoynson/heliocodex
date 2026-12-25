@@ -95,9 +95,15 @@ const LOOKS: Record<Seen, string> = {
   partly: 'A spacecraft has photographed part of this body. The rest is drawn to match.',
   unresolved: 'No spacecraft has been here. Its shape and surface are a guess.',
 };
+// the ones drawn on their true shapes in the 3D view (scripts/shape-models.py) say what that is instead
+const ON_ITS_SHAPE: Record<string, string> = {
+  bennu: 'A spacecraft has photographed nearly all of this body. What you see is its measured shape with those pictures on it.',
+  eros: 'A spacecraft has photographed nearly all of this body. What you see is its measured shape and craters. The patches and speckle on them are drawn by us.',
+  arrokoth: 'A spacecraft has photographed part of this body. What you see is the shape and picture map made from that. The back is a guess, and the bright join between the two halves is drawn by us.',
+};
 const small: Body[] = (smallFile.bodies as Small[]).map((b) => ({
   id: b.id, name: b.name, kind: b.kind, parent: 'sun', orbit: b.orbit,
-  meanRadiusKm: b.meanRadiusKm, look: { type: 'impression', note: LOOKS[b.seen] }, seen: b.seen,
+  meanRadiusKm: b.meanRadiusKm, look: { type: 'impression', note: ON_ITS_SHAPE[b.id] ?? LOOKS[b.seen] }, seen: b.seen,
   orbitNote: b.kind === 'comet' ? 'A comet’s own jets push it about, so its timing drifts. Its place is run from its last closest approach to the Sun and is approximate.' : undefined,
   sources: [JPL_SBDB],
 }));

@@ -6,9 +6,9 @@ import * as THREE from 'three/webgpu';
  * view never goes inside. `radiusKm` is for a body whose sheet gives none (Arrokoth: the radius of a ball with the
  * volume of Porter's 2024 shape).
  */
-export const SHAPE_MODELS: Record<string, { reach: number; map: string; radiusKm?: number; /** how low you may go, in mean radii: lower than this the picture turns soft */ low: number; /** times the lighting is evened out between neighbouring corners */ smooth?: number; /** how far daylight is carried past the edge of day, where rough ground would break that edge into black holes */ wrap?: number }> = {
+export const SHAPE_MODELS: Record<string, { reach: number; map: string; radiusKm?: number; /** how low you may go, in mean radii: lower than this the picture turns soft */ low: number; /** times the lighting is evened out between neighbouring corners */ smooth?: number; /** which way the ground faces at every point of the picture, finer than the shape itself can show: the shape's own x, y and z, 0 to 1 */ relief?: string; /** how far daylight is carried past the edge of day, where rough ground would break that edge into black holes */ wrap?: number }> = {
   bennu: { reach: 1.177, map: '/textures/worlds/bennu.webp', low: 0.4 },
-  eros: { reach: 2.091, map: '/textures/worlds/eros.webp', low: 1.6, smooth: 4, wrap: 0.5 },
+  eros: { reach: 2.091, map: '/textures/worlds/eros.webp', relief: '/textures/worlds/eros-relief.webp', low: 1.6, smooth: 4, wrap: 0.5 },
   arrokoth: { reach: 1.89, map: '/textures/worlds/arrokoth.webp', radiusKm: 9.95, low: 1.4, smooth: 2 },
 };
 
@@ -121,5 +121,12 @@ export async function loadShape(id: string): Promise<THREE.BufferGeometry> {
 export async function loadShapeMap(url: string): Promise<THREE.Texture> {
   const t = await new THREE.TextureLoader().loadAsync(url);
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  return t;
+}
+
+/** the way its ground faces, ready for the shape above: numbers, not colours */
+export async function loadRelief(url: string): Promise<THREE.Texture> {
+  const t = await loadShapeMap(url);
+  t.colorSpace = THREE.NoColorSpace;
   return t;
 }

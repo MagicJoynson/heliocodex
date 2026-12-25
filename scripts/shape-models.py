@@ -305,9 +305,26 @@ def drawn(path, fine, colour, light, seed, out):
     coloured(light * np.clip(1 + detail[rows] + total, 0.35, 1.8)[::-1], colour, out)
 
 
+def relief(path, fine, out, lmax=256):
+    """which way the measured ground faces at every point of the picture, finer than the small shape can hold: its own x, y
+    and z as red, green and blue. North at the top"""
+    W2, H2 = fine
+    r = harmonics(path, lmax, W2, H2)
+    la = np.linspace(-np.pi / 2, np.pi / 2, H2 + 1)[:, None]
+    lo = (np.arange(W2) / W2 * 2 * np.pi)[None, :]
+    pos = np.stack([r * np.cos(la) * np.cos(lo), r * np.sin(la) * np.ones_like(lo), -r * np.cos(la) * np.sin(lo)], -1)
+    n = np.cross(np.roll(pos, -1, 1) - np.roll(pos, 1, 1), np.gradient(pos, axis=0))
+    n[0], n[-1] = n[1].mean(0), n[-2].mean(0)  # the poles are single points
+    n = (n[:-1] + n[1:]) / 2  # from the rows' edges to their middles
+    n = (n + np.roll(n, -1, 1)) / 2
+    n /= np.linalg.norm(n, axis=-1, keepdims=True)
+    Image.fromarray(np.round((n[::-1] * 0.5 + 0.5) * 255).astype(np.uint8)).save(out, quality=88, method=6)
+
+
 def eros(folder):
     write('eros', *grid(harmonics(f'{folder}/eros.bshc.gz', 64)))
     drawn(f'{folder}/eros.bshc.gz', (2048, 1024), COLOUR['eros'], 0.17, 433, 'public/textures/worlds/eros.webp')
+    relief(f'{folder}/eros.bshc.gz', (2048, 1024), 'public/textures/worlds/eros-relief.webp')
 
 
 folder, wanted = sys.argv[1], sys.argv[2:] or ['bennu', 'arrokoth', 'eros']

@@ -1,6 +1,6 @@
-import { SHAPE_MODELS, loadShape, loadShapeMap, shapeRadius } from './shape-models';
+import { SHAPE_MODELS, loadShape, loadShapeMap, loadRelief, shapeRadius } from './shape-models';
 import * as THREE from 'three/webgpu';
-import { uniform, positionLocal, positionWorld, normalWorld, normalView, positionViewDirection, pow, cameraPosition, texture, uv, min, mix, vec2, vec3, vec4, float, dot, length, smoothstep, select } from 'three/tsl';
+import { uniform, positionLocal, positionWorld, normalWorld, normalView, positionViewDirection, pow, cameraPosition, texture, uv, min, mix, vec2, vec3, vec4, float, dot, length, smoothstep, select, modelWorldMatrix, normalize } from 'three/tsl';
 import { createSky, GLINT, FAR as SKY_FAR } from './sky';
 import { createStarClose } from './star-close';
 import { createExo } from './exo';
@@ -244,6 +244,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   let simOn = '';
   interface Lit { sun: { value: THREE.Vector3 }; centre: { value: THREE.Vector3 }; sunTan: { value: number }; casters: { value: THREE.Vector4 }[]; dim: { value: number }; mat: THREE.MeshBasicNodeMaterial; close?: THREE.MeshBasicNodeMaterial; paint: (extra?: unknown) => void }
   const lits = new Map<string, Lit>();
+  // the finer ground of a true shape: which way it faces, and whether that has arrived
+  const reliefs = new Map<string, { map: THREE.Texture; on: { value: number } }>();
   let earth: ReturnType<typeof createEarth> | null = null;
   const dayIn = new Map<string, () => void>(); // told when a sharper day picture lands from somewhere else (the Earth's)
   function sunlit(id: string, map?: THREE.Texture, soft?: THREE.Texture, sharp?: { value: number }) {
@@ -251,8 +253,10 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     const casters = [0, 1, 2, 3].map(() => uniform(new THREE.Vector4(0, 0, 0, 0)) as any);
     const mat = new THREE.MeshBasicNodeMaterial();
     const close = isGas(id) ? new THREE.MeshBasicNodeMaterial() : undefined;
+    const fine = reliefs.get(id);
     const paint = (extra?: unknown) => {
-      const mu0 = dot(normalWorld as any, sun);
+      const facing: any = fine ? normalize(mix(normalWorld as any, normalize((modelWorldMatrix as any).mul(vec4((texture(fine.map) as any).rgb.mul(2).sub(1), 0)).xyz), fine.on as any)) : normalWorld;
+      const mu0 = dot(facing, sun);
       const mu = (normalView as any).dot(positionViewDirection as any).max(0);
       // (Earth's air carries the light a good way past the edge of day: about 7 degrees of dusk)
       const tw = id === 'mars' ? 0.02 : id === 'earth' ? 0.12 : AIRY.has(id) ? 0.045 : 0.004;
@@ -382,11 +386,21 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     map.colorSpace = THREE.SRGBColorSpace;
     map.anisotropy = 4;
     if (model) map.wrapS = map.wrapT = THREE.RepeatWrapping;
+    if (model?.relief) {
+      const relief = new THREE.Texture();
+      relief.anisotropy = 4; relief.wrapS = relief.wrapT = THREE.RepeatWrapping;
+      reliefs.set(id, { map: relief, on: uniform(0) as unknown as { value: number } });
+    }
     makeGlobe(id, radOf(id), map);
     setDim(id, MAP_DIM);
     // a body with a true shape takes its shape and its picture together: the picture only fits that shape
     const picture = () => (model
-      ? Promise.all([loadShape(id), loadShapeMap(src)]).then(([shape, t]) => { (globes.get(id)!.children[0] as THREE.Mesh).geometry = shape; return t; })
+      ? Promise.all([loadShape(id), loadShapeMap(src), model.relief ? loadRelief(model.relief) : null]).then(([shape, t, ground]) => {
+        (globes.get(id)!.children[0] as THREE.Mesh).geometry = shape;
+        const fine = reliefs.get(id);
+        if (ground && fine) { fine.map.image = ground.image; fine.map.needsUpdate = true; fine.on.value = 1; }
+        return t;
+      })
       : loader.loadAsync(src));
     lazyMaps.set(id, () => { picture().then((t) => { map.image = t.image; map.needsUpdate = true; if (reducedMotion || saveData) setDim(id, 1); else mapFades.push({ id, t0: performance.now() }); }).catch((e) => { setDim(id, 1); console.error(`the map of ${id} did not load`, e); }); });
   }
