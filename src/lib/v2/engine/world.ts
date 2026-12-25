@@ -25,6 +25,7 @@ import type { KeplerOrbit } from '../atlas/types';
 import { POLES } from '../atlas/kepler';
 import { positionAU, centuriesSinceJ2000 } from '../../orbit';
 import { ellipsoidRadius, ellipsoidAhead, type Ellipsoid } from './ellipsoid';
+import { ownDistance } from '../phone-line';
 import { AU, add, len, norm, scale, sub, cross, smooth, slerp, dot as vdot, type V3 } from './vec';
 import type { Context, Engine, Layer, View } from './index';
 
@@ -61,6 +62,8 @@ export interface Readout {
   illustrative?: boolean; viewing?: boolean;
   /** out beyond the planets, where the distance that matters is from the Sun */
   far?: boolean;
+  /** metres from the Sun to the star, galaxy or nebula you are at, which is not the same as how far you are from it */
+  own?: number;
   /** free flight speed: 0 is local (about your height a second), 1 and up are fixed speeds */
   gear: number;
   /** on a trip: still turning on the spot to face the way, so not yet moving */
@@ -1456,6 +1459,14 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       // in a view the reading is how far off the thing we came to see is
       ...(view ? { dist: Math.max(0, len(sub(where.pos(view.at), cam)) - radOf(view.at)), of: view.at === 'earth' ? 'Earth' : system.body(view.at)?.name ?? PLANET_NAMES[view.at] ?? view.name, solid: false } : { dist: above, of: around?.name, solid: held.radius > 0 && !isCraftId(nearId) }),
       viewing: !!view,
+      own: f.mode === 'cruise' ? undefined : (() => {
+        const ga = galaxyOf(focusKey);
+        if (ga) return ownDistance(scale(ga.p, PC), sunPos, cam, 5 * ga.stand * PC);
+        const st = focusKey.startsWith('star:') ? starOf(focusKey) : null;
+        if (st) return ownDistance(st, sunPos, cam, 0.05 * PC);
+        const k = focusKey === 'pleiades' || focusKey === 'orion-nebula' ? focusKey : null;
+        return k ? ownDistance(PLACES[k].centre(), sunPos, cam, 1.6 * PLACES[k].dist) : undefined;
+      })(),
       // out at a scale place the reading is the distance from the Sun, not the height over the nearest world, which may be another star's planet
       ...(!inSystem && (f.mode === 'cruise' ? !!placeAt(len(cam), nearId) : !!farNow) ? { alt: len(cam) } : {}),
       starDisc, starMottled, starBy,

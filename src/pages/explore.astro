@@ -386,6 +386,7 @@ import { groups } from '../lib/nav';
     </main>
 
     <script>
+      import { farLine } from '../lib/v2/phone-line';
       import { wayWords } from '../lib/v2/way';
       import { createWorld } from '../lib/v2/engine/world';
       import { GEARS } from '../lib/v2/engine/flight';
@@ -718,7 +719,7 @@ import { groups } from '../lib/nav';
               const off = tie(fmt(r.far ? shown(r.alt) : r.dist));
               // (a moon gone dark says why where its distance usually stands: the distance is still in the panel)
               const shadowed = /^In .+’s shadow now$/.test(r.note ?? '') ? r.note!.slice(0, -4) : '';
-              put('place-d', shadowed ? shadowed : r.viewing ? `${off} to ${r.of}` : r.mode === 'free' && r.speed > 0.5 ? `${fmtSpeed(r.speed)}${r.speed >= 299_792_458 ? ', simulated' : ''}` : r.far ? `${off}${innerWidth < 360 ? '' : off.startsWith('about') ? ' away' : ' from the Sun'}` : `${off}${looks ? '' : r.solid && r.dist < 1e6 ? ' up' : ' away'}`);
+              put('place-d', shadowed ? shadowed : r.viewing ? `${off} to ${r.of}` : r.mode === 'free' && r.speed > 0.5 ? `${fmtSpeed(r.speed)}${r.speed >= 299_792_458 ? ', simulated' : ''}` : r.far || r.own !== undefined ? farLine(r.own === undefined ? undefined : tie(fmt(starLy[focusId] !== undefined ? starLy[focusId]! * LY : r.own)), off, innerWidth < 360) : `${off}${looks ? '' : r.solid && r.dist < 1e6 ? ' up' : ' away'}`);
             }
             $('tech').textContent = r.tech;
             {

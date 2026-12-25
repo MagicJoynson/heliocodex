@@ -58,6 +58,7 @@ function whatIs(b: Body): string {
 function howFar(c: Context, starLy?: number): string {
   if (starLy !== undefined) return `${starLy.toLocaleString('en-GB')} light years from the Sun`;
   if (c.band === 'surface' || c.band === 'orbit') return `${fmtKm(c.km)} above ${c.near === 'sun' ? 'the surface' : ['jupiter', 'saturn', 'uranus', 'neptune'].includes(c.near) ? 'the cloud tops' : 'the ground'}`;
+  if (INSIDE[c.near]) return `about ${INSIDE[c.near].ly.toLocaleString('en-GB')} light years from the Sun`;
   const ly = (c.km * 1000) / LIGHT_YEAR_M;
   if (ly <= 0.1) return `${fmtAu(c.km)} from the Sun`;
   const big = ly >= 1e9 ? [1e9, ' billion'] as const : ly >= 1e6 ? [1e6, ' million'] as const : [1, ''] as const;
