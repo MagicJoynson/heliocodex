@@ -1,7 +1,7 @@
 // Read at build time only: the numbers for a constellation's star map (src/components/ConstellationMap.astro).
 import { readFileSync } from 'node:fs';
 import { allStars, type PageStar } from './starlist';
-import { tint, starHref } from './star';
+import { tint, starHref, slugOf } from './star';
 
 type V = [number, number, number];
 const EPS = (23.4393 * Math.PI) / 180;
@@ -167,4 +167,59 @@ export function drawMap(name: string, kind: keyof typeof KINDS) {
     names.push({ pull, from: kind === 'wide' && need > 1.5 ? Math.min(26, Math.round(need * 10)) : 0, name: d.s.name, href: starHref(d.s), own: d.own, left: n1((spot[0] + ax * tw) / 10), top: n1(((spot[1] + ay * th) / height) * 100) });
   }
   return { kind, aspect: Math.round(aspect * 1000) / 1000, height, stars, lines, leaders, names };
+}
+
+// A small chart for one star's own page: its constellation, with the star ringed. Far fewer dots than the large map,
+// because it is written into thousands of pages.
+export function finderMap(star: PageStar): string {
+  const name = star.constellation;
+  if (!name) return '';
+  figures ??= JSON.parse(readFileSync('public/data/deep/constellations.json', 'utf8'));
+  byRow ??= new Map(allStars().map((s) => [s.index, s]));
+  const figure = figures!.find((f) => f.name === name);
+  if (!figure) return '';
+  const shape = [...new Set(figure.lines.flat())].map((i) => byRow!.get(i)).filter((s): s is PageStar => !!s);
+  const frame = [...shape, star];
+  const c = unit(frame.map((s) => toEq(s.dir)).reduce((a, d) => [a[0] + d[0], a[1] + d[1], a[2] + d[2]] as V, [0, 0, 0] as V));
+  const east = unit([-c[1], c[0], 0]);
+  const north: V = [c[1] * east[2] - c[2] * east[1], c[2] * east[0] - c[0] * east[2], c[0] * east[1] - c[1] * east[0]];
+  const project = (s: PageStar) => { const d = toEq(s.dir), w = 2 / (1 + dot(d, c)); return { x: -dot(d, east) * w, y: -dot(d, north) * w, front: dot(d, c) > -0.2 }; };
+  const pts = frame.map(project), xs = pts.map((p) => p.x), ys = pts.map((p) => p.y);
+  const side = Math.max((Math.max(...xs) - Math.min(...xs)) * 1.24, (Math.max(...ys) - Math.min(...ys)) * 1.24, 0.22);
+  const left = (Math.min(...xs) + Math.max(...xs) - side) / 2, top = (Math.min(...ys) + Math.max(...ys) - side) / 2;
+  const n1 = (v: number) => Math.round(v * 10) / 10;
+  const at = (s: PageStar) => { const p = project(s); return { x: ((p.x - left) / side) * 400, y: ((p.y - top) / side) * 400, front: p.front }; };
+  const u = 400 / 300; // one CSS pixel in drawing units, at the narrowest the chart is shown
+  const limit = (side * 180) / Math.PI > 70 ? 4.6 : 5.2;
+  const radius = (m: number) => Math.max(0.9, Math.min(6.5, 0.8 + Math.pow(Math.max(0, 6 - m), 1.5) * 0.36));
+  const dots = allStars().filter((s) => s !== star && s.index !== star.index && s.appMag <= limit)
+    .map((s) => ({ s, p: at(s), r: radius(s.appMag) }))
+    .filter(({ p }) => p.front && p.x >= 0 && p.x <= 400 && p.y >= 0 && p.y <= 400);
+  const me = { p: at(star), r: Math.max(3, radius(star.appMag)) };
+  const rgb = (s: PageStar) => `rgb(${(s.bv === null ? [236, 231, 220] : tint(s.bv)).join(',')})`;
+  const lines = figure.lines.map(([a, b]) => { const p = byRow!.get(a), q = byRow!.get(b); if (!p || !q) return ''; const m = at(p), t = at(q); return `M${n1(m.x)} ${n1(m.y)}L${n1(t.x)} ${n1(t.y)}`; }).join('');
+
+  type Box = [number, number, number, number];
+  const ring = me.r + 6 * u;
+  const taken: Box[] = [[me.p.x - ring, me.p.y - ring, me.p.x + ring, me.p.y + ring], ...dots.filter((d) => d.s.appMag <= 3.6).map((d) => [d.p.x - d.r, d.p.y - d.r, d.p.x + d.r, d.p.y + d.r] as Box)];
+  const place = (text: string, x0: number, y0: number, gap: number, must: boolean) => {
+    const tw = text.length * 14 * 0.54 * u, th = 14 * 1.2 * u;
+    const spots = [[x0 + gap, y0 - th / 2], [x0 - gap - tw, y0 - th / 2], [x0 - tw / 2, y0 + gap], [x0 - tw / 2, y0 - gap - th], [x0 + gap * 0.7, y0 - gap - th], [x0 + gap * 0.7, y0 + gap], [x0 - gap * 0.7 - tw, y0 - gap - th], [x0 - gap * 0.7 - tw, y0 + gap]];
+    const inside = ([x, y]: number[]) => x >= 2 && y >= 2 && x + tw <= 398 && y + th <= 398;
+    const spot = spots.find((q) => inside(q) && !taken.some(([ax, ay, bx, by]) => q[0] < bx && q[0] + tw > ax && q[1] < by && q[1] + th > ay))
+      // the page's own star is always named
+      ?? (must ? spots.find(inside) ?? [Math.max(2, Math.min(398 - tw, x0 - tw / 2)), Math.max(2, Math.min(398 - th, y0 + gap))] : undefined);
+    if (!spot) return null;
+    taken.push([spot[0], spot[1], spot[0] + tw, spot[1] + th]);
+    return `left:${n1(spot[0] / 4)}%;top:${n1(spot[1] / 4)}%`;
+  };
+  const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const mine = place(star.name, me.p.x, me.p.y, ring + 3 * u, true)!;
+  const others = dots.filter((d) => d.s.constellation === name && d.s.proper && d.s.slug && !/ [B-D]$/.test(d.s.proper))
+    .sort((a, b) => a.s.appMag - b.s.appMag)
+    .map((d) => ({ d, style: Math.hypot(d.p.x - me.p.x, d.p.y - me.p.y) > ring ? place(d.s.name, d.p.x, d.p.y, d.r + 4 * u, false) : null }))
+    .filter((o) => o.style).slice(0, 4);
+  return `<figure class="rec-pic star-face finder"><div class="fd"><svg viewBox="0 0 400 400" aria-hidden="true" focusable="false"><path class="fd-lines" d="${lines}"/>${dots.map((d) => `<circle cx="${n1(d.p.x)}" cy="${n1(d.p.y)}" r="${n1(d.r)}" fill="${rgb(d.s)}"${d.s.constellation === name ? '' : ' opacity=".4"'}/>`).join('')}<circle cx="${n1(me.p.x)}" cy="${n1(me.p.y)}" r="${n1(me.r)}" fill="${rgb(star)}"/><circle class="fd-ring" cx="${n1(me.p.x)}" cy="${n1(me.p.y)}" r="${n1(ring)}"/></svg>`
+    + `<ul><li class="fd-me" style="${mine}">${esc(star.name)}</li>${others.map(({ d, style }) => `<li style="${style}"><a href="${starHref(d.s)}">${esc(d.s.name)}</a></li>`).join('')}</ul></div>`
+    + `<figcaption><b data-k="diagram">A star map.</b> Where ${esc(star.name)} is in ${esc(name)}, ringed. North is at the top and east is on the left. <a href="/stars/in/${slugOf(name)}">See all of ${esc(name)}</a>. Stars: <a href="https://codeberg.org/astronexus/hyg" rel="noopener">HYG 4.4</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>. Lines: <a href="/sources">d3-celestial</a>.</figcaption></figure>`;
 }

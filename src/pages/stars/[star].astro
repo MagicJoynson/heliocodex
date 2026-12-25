@@ -8,6 +8,7 @@ import '../../styles/star.css';
 import '../../styles/record.css';
 import { pageStars, type PageStar } from '../../lib/sky/starlist';
 import { starPage, slugOf, starHref } from '../../lib/sky/star';
+import { finderMap } from '../../lib/sky/con-map';
 import { compareEntries } from '../../lib/sky/compare';
 import { recordLd } from '../../lib/site';
 import { shareFor } from '../../lib/share';
@@ -16,7 +17,7 @@ export function getStaticPaths() {
   return pageStars().map((star) => ({ params: { star: star.slug }, props: { star } }));
 }
 const { star } = Astro.props as { star: PageStar };
-const page = starPage(star);
+const page = starPage(star, finderMap(star));
 const canCompare = compareEntries.some((e) => e.id === star.slug);
 const near = star.constellation
   ? pageStars().filter((o) => o.constellation === star.constellation && o.slug !== star.slug && o.proper && !o.companionOf).sort((a, b) => a.appMag - b.appMag).slice(0, 4)
