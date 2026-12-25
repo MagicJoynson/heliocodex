@@ -8,6 +8,7 @@ import { CRAFT } from '../../data/spacecraft';
 import { barHtml, chartFor } from '../../lib/object-home';
 import { sheet, head } from '../../lib/record';
 import '../../styles/record.css';
+import '../../styles/picture-view.css';
 
 export function getStaticPaths() {
   return CRAFT.map((c) => ({ params: { id: c.id } }));
@@ -29,6 +30,7 @@ const desc = c.lead.slice(0, 158);
       {lead && (
         <figure class:list={['rec-pic', { tall: lead.height > lead.width * 1.25 }]}>
           <img src={lead.src} alt={lead.alt} width={lead.width} height={lead.height} style={`--w:${lead.width};--h:${lead.height}`} />
+          <a class="craft-open" href={lead.src} data-picture data-w={lead.width} data-h={lead.height}>See it full screen</a>
           <figcaption set:html={lead.caption} />
         </figure>
       )}
@@ -43,7 +45,7 @@ const desc = c.lead.slice(0, 158);
       <Fragment>
         <section class="row" id={i === 0 ? 'story' : undefined}>
           <div class="hang"><h2>{ch.title}</h2></div>
-          <div class="prose">{ch.paras.map((t) => <p>{t}</p>)}</div>
+          <div class="prose">{ch.paras.map((t) => <p>{t}</p>)}{i === 0 && c.also && <figure class="photo"><img src={c.also.src} alt={c.also.alt} width={c.also.width} height={c.also.height} loading="lazy" /><figcaption set:html={c.also.caption} /></figure>}</div>
         </section>
         {i === 0 && CRAFT_SCALE[c.id] && <ScaleRail {...CRAFT_SCALE[c.id]} />}
       </Fragment>
@@ -57,7 +59,19 @@ const desc = c.lead.slice(0, 158);
   </article>
 </Reading>
 
+<script>import '../../lib/picture-view';</script>
+
 <style is:global>
   .rec-sheet dd b { white-space: normal; overflow-wrap: anywhere; }
+  .craft-record .rec-top > .rec-pic { order: 0; }
+  /* the photograph fills its column and is shown whole, so nothing of the craft is trimmed; never wider than its own pixels */
+  .craft-record .rec-pic img { width: 100%; max-width: calc(var(--w) * 1px); height: auto; aspect-ratio: auto; max-height: none; }
+  /* the same button as the other pages that open a picture full screen */
+  .craft-open { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; margin-top: .8rem; padding: 0 1.1rem; font: 400 1.0625rem/1.2 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink); text-decoration: none; border: 1px solid rgba(235, 230, 219, .55); border-radius: 999px; }
+  .craft-open:hover { border-color: var(--accent); color: var(--accent); }
+  @media print { .craft-open { display: none; } }
+  .craft-record .prose figure.photo { margin: 1.4rem 0 0; }
+  .craft-record .prose figure.photo img { display: block; width: 100%; height: auto; border-radius: 2px; }
+  .craft-record .prose figure.photo figcaption { font: 300 .9375rem/1.5 var(--r-serif); color: var(--ink-soft); margin-top: .6rem; }
   .rec-go a { display: inline-flex; align-items: center; min-height: 44px; padding-bottom: 0; }
 </style>

@@ -397,8 +397,8 @@
  },
  "/learn/the-moon": {
   "src": "/img/share/learn-the-moon.jpg",
-  "alt": "The whole face of the Moon in grey, with large dark smooth patches across the upper half and bright, heavily cratered ground in the lower half.",
-  "from": "/img/learn/moon-near-side-lro.jpg",
+  "alt": "The whole face of the Moon in strengthened colour, with dark blue-grey and greenish seas across the upper half and pale ground below, and white streaks spreading from a crater near the bottom.",
+  "from": "/img/learn/moon-galileo-1992.jpg",
   "mode": "whole"
  },
  "/learn/the-nearest-stars": {
@@ -721,8 +721,8 @@
  },
  "/worlds/moon": {
   "src": "/img/share/worlds-moon.jpg",
-  "alt": "The whole face of the Moon in grey, with large dark smooth patches across the upper half and bright, heavily cratered ground in the lower half.",
-  "from": "/img/learn/moon-near-side-lro.jpg",
+  "alt": "The whole face of the Moon in strengthened colour, with dark blue-grey and greenish seas across the upper half and pale ground below, and white streaks spreading from a crater near the bottom.",
+  "from": "/img/learn/moon-galileo-1992.jpg",
   "mode": "whole"
  },
  "/worlds/oberon": {

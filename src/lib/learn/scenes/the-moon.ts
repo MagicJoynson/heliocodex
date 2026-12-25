@@ -8,18 +8,18 @@ import { type Step, NONE } from '../steps';
 import { TAU, photoScene, globe, sun, dot, line, ring } from '../kit';
 
 const backdrop = stars(140, 12);
-const LRO = 'Credit: NASA/GSFC/Arizona State University.';
+const GALILEO = 'Credit: NASA/JPL/USGS.';
 
 export const lens = photoScene({
-  src: '/img/learn/moon-near-side-lro.jpg',
-  caption: `A real photograph: the side of the Moon that faces the Earth, from about 1,300 pictures by NASA’s Lunar Reconnaissance Orbiter. ${LRO}`,
+  src: '/img/learn/moon-galileo-1992.jpg',
+  caption: `A photograph by NASA’s Galileo, 1992, colours strengthened. ${GALILEO}`,
   say: ['', ''], hero: true, zoom: [1, 1.08], focus: [0.5, 0.5],
 });
 
 // ---- 1. the face we know
 const near = photoScene({
-  src: '/img/learn/moon-near-side-lro.jpg',
-  caption: `A real photograph: the near side of the Moon, by NASA’s Lunar Reconnaissance Orbiter. ${LRO} The marks were added here.`,
+  src: '/img/learn/moon-galileo-1992.jpg',
+  caption: `A real photograph, with the colours made stronger: the near side of the Moon, by NASA’s Galileo spacecraft in December 1992. ${GALILEO} The marks were added here.`,
   say: ['The face you can see from your garden', 'Dark seas of old lava, and bright ground crowded with craters'],
   zoom: [0.96, 1.04],
   pointers: [{ at: [0.3, 0.27], to: [0.14, 0.22], text: 'A sea of old lava', align: 'left' }, { at: [0.52, 0.8], to: [0.8, 0.93], text: 'Older, cratered ground' }],
@@ -90,8 +90,8 @@ const faceScene: Scene = {
 
 // ---- 5. the far side
 const far = photoScene({
-  src: '/img/learn/moon-far-side-lro.jpg',
-  caption: `A real photograph: the far side of the Moon, which cannot be seen from the Earth, by NASA’s Lunar Reconnaissance Orbiter. ${LRO}`,
+  src: '/img/learn/moon-far-side-apollo-16.jpg',
+  caption: `A real photograph: mostly the far side of the Moon, which cannot be seen from the Earth, by the mapping camera of Apollo 16 in April 1972. The dark plains on the left can be seen from the Earth. Credit: NASA.`,
   say: ['The side nobody saw until 1959', 'Hardly any seas: craters upon craters'],
   zoom: [0.96, 1.04],
 });

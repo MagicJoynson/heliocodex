@@ -48,8 +48,8 @@ The same stretching, over a very long time, slowed the Moon's own spin until it 
 
 
 <figure class="photo">
-  <img src="/img/learn/moon-near-side-lro.jpg" alt="The full face of the Moon, with its dark grey seas and bright cratered highlands." width="1100" height="1100" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> The only face of the Moon anyone saw before 1959. Tides in the Moon's own rock slowed its spin until one side was held towards us for good. From pictures by NASA's Lunar Reconnaissance Orbiter. Credit: NASA/GSFC/Arizona State University.</figcaption>
+  <img src="/img/learn/moon-galileo-1992.jpg" alt="The whole face of the Moon in strengthened colour, with dark blue-grey and greenish seas across the upper half and pale ground below, and white streaks spreading from a crater near the bottom." width="1100" height="1100" loading="lazy" />
+  <figcaption><b data-k="photograph">A photograph, with the colours made stronger.</b> The only face of the Moon anyone saw before 1959. Tides in the Moon's own rock slowed its spin until one side was held towards us for good. From NASA's Galileo spacecraft in December 1992. Credit: NASA/JPL/USGS.</figcaption>
 </figure>
 
 **Why is there a bulge on the far side?** This is the part that puzzles everyone. Think of three things in a row: the water nearest the Moon, the solid Earth, and the water furthest from the Moon. The Moon pulls hardest on the near water, a little less on the Earth, and least on the far water. So the near water is drawn ahead of the Earth, and the Earth is drawn ahead of the far water, which is left behind. Seen from the ground, being left behind looks just like bulging outward.

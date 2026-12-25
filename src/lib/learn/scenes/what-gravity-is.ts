@@ -8,7 +8,7 @@ import { type Step, NONE } from '../steps';
 import { TAU, blob, dot, globe, line, photo, photoScene, ring, rock, roundPhoto } from '../kit';
 
 const backdrop = stars(120, 17);
-const EARTH = '/img/learn/earth-blue-marble-apollo-17.jpg', MOON = '/img/learn/moon-near-side-lro.jpg';
+const EARTH = '/img/learn/earth-blue-marble-apollo-17.jpg', MOON = '/img/learn/moon-galileo-1992.jpg';
 const G_EARTH = 9.81, G_MOON = 1.62, R_EARTH = 6371, MOON_KM = 384_400;
 
 // ---- the top of the page: the Earth and the Moon, to scale
@@ -99,7 +99,7 @@ function person(ctx: CanvasRenderingContext2D, x: number, feet: number, tall: nu
   line(ctx, [x, neck, x, hip], INK, wide * 1.3); dot(ctx, x, neck - tall * 0.11, tall * 0.09, INK);
 }
 const jumpScene: Scene = {
-  caption: 'The same jump on the Earth and on the Moon, in real time. Leaving the ground at the same speed, the jumper rises 50 cm on the Earth and just over 3 m on the Moon, because the Moon’s pull is a sixth as strong. The jumpers are drawn; the Earth (NASA, Apollo 17) and the Moon (NASA/GSFC/Arizona State University) under them are real photographs, not to scale.',
+  caption: 'The same jump on the Earth and on the Moon, in real time. Leaving the ground at the same speed, the jumper rises 50 cm on the Earth and just over 3 m on the Moon, because the Moon’s pull is a sixth as strong. The jumpers are drawn; the Earth (NASA, Apollo 17) and the Moon (NASA’s Galileo, colours strengthened; NASA/JPL/USGS) under them are real photographs, not to scale.',
   kind: 'composite',
   stillAt: 1.9,
   ready: Promise.all([photo(EARTH).ready, photo(MOON).ready]),

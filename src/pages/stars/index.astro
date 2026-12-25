@@ -127,7 +127,7 @@ import { PLANNED_LESSONS } from '../../data/plan';
   </section>
 
   <section class="row wide">
-    <div class="hang"><h2>The nearest</h2><p class="note">The closest stars that have names. Most are too faint to see without a telescope.</p></div>
+    <div class="hang"><h2>The nearest</h2><p class="note">The closest stars that have names. Most are too faint to see by eye.</p></div>
     <ol class="plain-list star-list">
       {nearest.map((s) => (
         <li><i style={dot(s.bv)}></i><a href={`/stars/${s.slug}`}>{s.name}</a><span>{fmtLy(s.distPc * LY_PER_PC)} light years</span></li>

@@ -5,7 +5,7 @@ sources:
   - { label: "NASA, How the Moon formed", url: "https://science.nasa.gov/moon/formation/" }
   - { label: "NASA, Moon fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
   - { label: "NASA, Moonwalkers", url: "https://science.nasa.gov/moon/moon-walkers/" }
-  - { label: "NASA Photojournal, Nearside spectacular (PIA14011)", url: "https://science.nasa.gov/photojournal/nearside-spectacular" }
+  - { label: "NASA Photojournal, Earth’s Moon (PIA00405)", url: "https://science.nasa.gov/photojournal/earths-moon/" }
   - { label: "NASA Photojournal, Farside! And all the way around (PIA14021)", url: "https://photojournal.jpl.nasa.gov/catalog/PIA14021" }
   - { label: "NASA, Moon composition (near-side crust about two thirds as thick as the far side)", url: "https://science.nasa.gov/moon/composition/" }
 questions:
@@ -36,8 +36,8 @@ questions:
 The width is twice the mean radius in NASA’s fact sheet, and the fraction for the mass is one divided by NASA's 0.0123. Both were worked out here.
 
 <figure class="photo">
-  <img src="/img/learn/moon-near-side-lro.jpg" alt="The whole face of the Moon in grey, with large dark smooth patches across the upper half and bright, heavily cratered ground in the lower half." width="1100" height="1100" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> The side of the Moon we always see, pieced together from about 1,300 pictures taken by NASA's Lunar Reconnaissance Orbiter in December 2010. The dark plains are the seas. Credit: NASA/GSFC/Arizona State University.</figcaption>
+  <img src="/img/learn/moon-galileo-1992.jpg" alt="The whole face of the Moon in strengthened colour, with dark blue-grey and greenish seas across the upper half and pale ground below, and white streaks spreading from a crater near the bottom." width="1100" height="1100" loading="lazy" />
+  <figcaption><b data-k="photograph">A photograph, with the colours made stronger.</b> The side of the Moon we always see, from NASA's Galileo spacecraft on 7 December 1992. The dark plains are the seas. Credit: NASA/JPL/USGS.</figcaption>
 </figure>
 
 **Seas and highlands.** The seas are great hollows blasted out by impacts and later flooded with lava, which set into dark, smooth rock. That happened between about 4.2 and 1.2 billion years ago. The bright highlands are older. They are the Moon's first crust, which set from an ocean of molten rock that once covered the whole Moon, about 4.4 billion years ago. The highlands have been collecting craters ever since, which is why they are so battered.
@@ -49,8 +49,8 @@ The width is twice the mean radius in NASA’s fact sheet, and the fraction for 
 <figure class="video" data-yt="nr5Pj6GQL2o" data-title="Tour of the Moon in 4K"><figcaption><b data-k="measured">A picture made from satellite readings.</b> This is a flight, not a film from a camera. Every hill and crater here is where NASA’s Lunar Reconnaissance Orbiter measured it to be, and the surface is built from its photographs. The tour passes the great basins, the bright young crater Tycho, the south pole and the valley where Apollo 17 landed. About 5 minutes, with a spoken commentary. Credit: NASA’s Scientific Visualization Studio.</figcaption></figure>
 
 <figure class="photo">
-  <img src="/img/learn/moon-far-side-lro.jpg" alt="The other face of the Moon in grey: craters crowded edge to edge, with only two or three small dark patches." width="1100" height="1100" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> The far side of the Moon, which can never be seen from the Earth, from pictures by NASA's Lunar Reconnaissance Orbiter. Credit: NASA/GSFC/Arizona State University.</figcaption>
+  <img src="/img/learn/moon-far-side-apollo-16.jpg" alt="The Moon in black and white, mostly the side turned away from the Earth: craters crowded together, with a few dark plains towards the left-hand edge and night falling on the right." width="1012" height="1038" loading="lazy" />
+  <figcaption><b data-k="photograph">A photograph.</b> Mostly the far side of the Moon, by the mapping camera of Apollo 16 in April 1972. The ground towards the left can be seen from the Earth; the crowded craters to the right never can. Credit: NASA.</figcaption>
 </figure>
 
 **Two different faces.** The crust on the side facing the Earth is only about two thirds as thick as the crust on the far side, and lava has flooded far more of the near side. That is why the seas are mostly on the side that faces us. Why the two halves came to differ is still being worked out.
