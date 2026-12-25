@@ -49,7 +49,7 @@ export function chart(plot: HTMLElement): void {
     }
     el('.axis').forEach((e, i) => { set(e, { x: i ? W - R : left, y: H - 4 }); e.textContent = i ? 'Cooler →' : '← Hotter'; });
     // on the narrowest phones 4,000 and 3,000 would run into each other
-    if (W < 340) for (const t of el('.tick:not(.tick-y) text')) if (t.textContent!.startsWith('4,000')) t.textContent = '';
+    if (W < 420) for (const t of el('.tick:not(.tick-y) text')) if (t.textContent!.startsWith('4,000')) t.textContent = '';
     for (const e of el('.zone')) {
       const x = X(n(e, 'x')), y = Y(n(e, 'y')) + (e.textContent === 'White dwarfs' ? 16 : 0); // under its few dots, not across them
       set(e, { x, y });
