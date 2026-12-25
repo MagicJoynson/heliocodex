@@ -1,5 +1,5 @@
 import * as THREE from 'three/webgpu';
-import { instancedBufferAttribute, uv, vec4, vec3, float, exp, dot, sub, max, uniform, normalWorld, texture, userData, min } from 'three/tsl';
+import { instancedBufferAttribute, uv, vec4, vec3, float, exp, dot, sub, max, uniform, normalWorld, texture, userData, min, mix } from 'three/tsl';
 import type { Body, Layer } from '../engine/index';
 import type { KeplerOrbit } from '../atlas/types';
 import { keplerPath, keplerPosition, eclToEngine } from '../atlas/kepler';
@@ -140,9 +140,14 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
   bmat.colorNode = vec3(0.56, 0.55, 0.53).mul(lit.mul(0.97).add(0.012));
   // Our own Moon as the eye has it: the dusty ground sends light back so that the face is nearly as bright at its
   // edge as in the middle, and the fresh craters come near white. A soft shoulder keeps the brightest from burning out.
+  // This is for the Moon seen whole. Close over the ground, and in a view from it, the plain shading keeps the
+  // craters' detail and leaves the thing in the sky the brightest, so the two are mixed by how far off you are.
+  const eye = uniform(0);
+  let fromOurMoon = false;
   const asTheEyeSeesIt = (ground: any) => {
     const c = ground.mul(lit.pow(0.55).mul(0.97).add(0.012)).mul(2.3), over = max(vec3(0), c.sub(0.7));
-    return min(c, vec3(0.7)).add(vec3(1).sub(exp(over.div(-0.3))).mul(0.3));
+    const whole = min(c, vec3(0.7)).add(vec3(1).sub(exp(over.div(-0.3))).mul(0.3));
+    return mix(ground.mul(lit.mul(0.97).add(0.012)), whole, eye);
   };
   // a ball drawn in latitude and longitude, turned so the map's left edge sits on +x, towards the planet
   const ballGeo = new THREE.SphereGeometry(1, 128, 64).rotateY(Math.PI);
@@ -235,6 +240,8 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
   const ecl: V3 = [0, 0, 0], off: V3 = [0, 0, 0];
 
   function update(rel: (id: string) => V3 | null, timeJd: number): boolean {
+    // how far off our Moon is: plain shading up to about a third of its radius above the ground, the whole-Moon shading from two radii
+    { const at = rel('moon'), t = at ? Math.min(1, Math.max(0, (Math.hypot(at[0], at[1], at[2]) / 1_737_400 - 1.35) / 1.6)) : 1; eye.value = fromOurMoon ? 0 : t * t * (3 - 2 * t); }
     const sun = rel('sun');
     if (sun) { const l = Math.hypot(sun[0], sun[1], sun[2]) || 1; sunDir.value.set(sun[0] / l, sun[1] / l, sun[2] / l); }
     const pxPerRad = viewH / (2 * Math.tan((fov * Math.PI) / 360));
@@ -336,6 +343,7 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
     want: wantMap,
     ready: (id) => mapped.get(id)?.state !== 'loading',
     composed(from) {
+      fromOurMoon = from === 'moon';
       points.visible = !from;
       plain = !!from;
       for (const [id, mesh] of balls) mesh.geometry = id === from ? (fineBall ??= new THREE.SphereGeometry(1, 512, 256).rotateY(Math.PI)) : ballGeo;
