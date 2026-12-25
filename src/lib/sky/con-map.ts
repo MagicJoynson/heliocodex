@@ -13,6 +13,19 @@ const unit = (v: V): V => { const n = Math.hypot(...v); return [v[0] / n, v[1] /
 let figures: { name: string; lines: [number, number][] }[] | null = null;
 let byRow: Map<number, PageStar> | null = null;
 
+/**
+ * The stars HYG gives no usable distance for. A map needs only their direction, so they are drawn as dots like the rest;
+ * they have no page, so they are never named or linked.
+ */
+let unplaced: PageStar[] | null = null;
+export function noDistance(): PageStar[] {
+  if (unplaced) return unplaced;
+  const cons = new Map((JSON.parse(readFileSync('public/data/deep/constellations.json', 'utf8')) as { id: string; name: string }[]).map((f) => [f.id, f.name]));
+  const file = JSON.parse(readFileSync('public/data/stars-no-distance.json', 'utf8')) as { stars: [number, number, number, number, number, string, string][] };
+  // the file's frame has y to the ecliptic pole, as the star file's does: turned as starlist.ts turns it
+  return (unplaced = file.stars.map(([x, y, z, appMag, bv, , con], k) => ({ index: -1 - k, slug: '', proper: '', name: '', appMag, bv, dir: [x, -z, y] as V, constellation: cons.get(con) ?? '' }) as unknown as PageStar));
+}
+
 const KINDS = {
   // ref: the width in CSS pixels the names are laid out for (the narrowest this drawing is shown at)
   narrow: { ref: 350, min: 0.74, max: 1.05, font: 14 },
@@ -66,7 +79,7 @@ export function drawMap(name: string, kind: keyof typeof KINDS) {
   const n1 = (v: number) => Math.round(v * 10) / 10;
   const radius = (m: number) => Math.max(0.6, Math.min(9, 0.7 + Math.pow(Math.max(0, 6.5 - m), 1.55) * 0.34)) * (kind === 'narrow' ? 0.85 : 1);
 
-  const stars = allStars()
+  const stars = [...allStars(), ...noDistance()]
     .filter((s) => s.appMag <= limit || (s.constellation === name && (s.proper && s.appMag <= 6.5)))
     .map((s) => ({ s, p: at(s) }))
     .filter(({ p }) => p.front && p.x >= 0 && p.x <= 1000 && p.y >= 0 && p.y <= height)
@@ -121,7 +134,7 @@ export function drawMap(name: string, kind: keyof typeof KINDS) {
   for (const d of [...own]) if (own.some((o) => o !== d && o.s.appMag < d.s.appMag && Math.hypot(o.x - d.x, o.y - d.y) < 4 * u)) own.splice(own.indexOf(d), 1);
   // Where few stars have names of their own, the brightest are named by letter or number, so that no map is wordless.
   if (own.length < 3) {
-    const rest = stars.filter((d) => d.own && !own.includes(d) && !own.some((o) => Math.hypot(o.x - d.x, o.y - d.y) < 4 * u)).sort((a, b) => a.s.appMag - b.s.appMag).slice(0, 3 - own.length);
+    const rest = stars.filter((d) => d.own && d.s.slug + d.s.name !== '' && !own.includes(d) && !own.some((o) => Math.hypot(o.x - d.x, o.y - d.y) < 4 * u)).sort((a, b) => a.s.appMag - b.s.appMag).slice(0, 3 - own.length);
     for (const d of rest) d.href = starHref(d.s);
     own.push(...rest);
   }
@@ -192,7 +205,7 @@ export function finderMap(star: PageStar): string {
   const u = 400 / 300; // one CSS pixel in drawing units, at the narrowest the chart is shown
   const limit = (side * 180) / Math.PI > 70 ? 4.6 : 5.2;
   const radius = (m: number) => Math.max(0.9, Math.min(6.5, 0.8 + Math.pow(Math.max(0, 6 - m), 1.5) * 0.36));
-  const dots = allStars().filter((s) => s !== star && s.index !== star.index && s.appMag <= limit)
+  const dots = [...allStars(), ...noDistance()].filter((s) => s !== star && s.index !== star.index && s.appMag <= limit)
     .map((s) => ({ s, p: at(s), r: radius(s.appMag) }))
     .filter(({ p }) => p.front && p.x >= 0 && p.x <= 400 && p.y >= 0 && p.y <= 400);
   const me = { p: at(star), r: Math.max(3, radius(star.appMag)) };

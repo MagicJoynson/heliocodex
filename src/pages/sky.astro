@@ -308,11 +308,13 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
     // while the time slides, only the line that says where it is needs to change
     if (!fresh) { const old = card.querySelector('[data-now]'); if (old && old.textContent !== first) old.textContent = first; return; }
     const parts: HTMLElement[] = [el('p', k.kind === 'star' ? 'A star' : k.kind === 'planet' ? 'A planet' : k.kind === 'moon' ? 'Our moon' : 'Our star', 'label')];
-    const known = k.kind === 'star' ? every[k.index!] : undefined, called = k.name || (Array.isArray(known) ? known[0] : known) || '';
+    const unplaced = k.kind === 'star' && !!data && k.index! >= data.placed;
+    const known = k.kind === 'star' && !unplaced ? every[k.index!] : undefined, called = k.name || (Array.isArray(known) ? known[0] : known) || '';
     parts.push(el('h2', called || 'A star with no common name'));
     if (k.kind === 'star' && !k.name && called && !/^An? /.test(called)) parts.push(el('p', Array.isArray(known) ? 'It has no name of its own. This is its name by constellation.' : 'It has no name of its own. This is its number in a catalogue of stars.', 'sky-card-text'));
     const lines: string[] = [first];
-    if (k.kind === 'star') {
+    if (unplaced) lines.push('Its distance is not known well enough to give one, so the site has no page for it yet.');
+    else if (k.kind === 'star') {
       if (newer[k.index!]) [k.ly, k.suns] = newer[k.index!];
       const year = when().getFullYear() - Math.round(k.ly!);
       // a year is only given where the distance is known well enough to name one
@@ -328,7 +330,7 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
     for (const l of lines) { const p = el('p', l, 'sky-card-text'); if (l === first) p.dataset.now = ''; parts.push(p); }
     const go = document.createElement('p'); go.className = 'sky-card-links';
     const link = (href: string, text: string) => { const a = document.createElement('a'); a.href = href; a.textContent = text; go.append(a); };
-    if (k.kind === 'star') { if (called) link(Array.isArray(known) || !known ? `/stars/${Array.isArray(known) && known[1] ? known[1] : slug(called)}` : `/stars/catalogue?n=${k.index}`, called.length > 22 ? 'Meet this star' : `Meet ${called}`); link(`/explore?go=star:${k.index}`, 'Fly to it in 3D'); }
+    if (k.kind === 'star' && !unplaced) { if (called) link(Array.isArray(known) || !known ? `/stars/${Array.isArray(known) && known[1] ? known[1] : slug(called)}` : `/stars/catalogue?n=${k.index}`, called.length > 22 ? 'Meet this star' : `Meet ${called}`); link(`/explore?go=star:${k.index}`, 'Fly to it in 3D'); }
     if (k.kind === 'planet') { link(`/${k.id}`, `About ${PLANET_NAMES[k.id]}`); link(`/explore?go=${k.id}`, 'Fly to it in 3D'); }
     if (k.kind === 'moon') link('/explore?go=moon', 'Fly to it in 3D');
     if (k.kind === 'sun') link('/sun', 'About the Sun');
@@ -590,7 +592,7 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
     if (linked) {
       if (linkView) { view = linkView; paint(); }
       const pk = linkQ.get('pick');
-      if (pk && /^(star:\d+|[a-z]{3,12})$/.test(pk)) {
+      if (pk && /^(star:u?\d+|[a-z]{3,12})$/.test(pk)) {
         let m = marks.find((k) => k.id === pk);
         if (!m) { const looking = view; view = wholeSky(w, h, room); paint(); m = marks.find((k) => k.id === pk); view = looking; paint(); }
         if (m) { if (!linkView) { view = { ...facing(m.azDeg), altDeg: Math.max(20, Math.min(80, m.altDeg)) }; paint(); } const again = marks.find((k) => k.id === pk); if (again) show(again); hint.classList.add('gone'); render(); }
