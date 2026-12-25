@@ -66,8 +66,8 @@ const name = (id: string) => CRAFT.find((c) => c.id === id)!.name;
   .cr-year { fill: #0a0a0a; stroke: #ffd9a0; stroke-width: 2; }
   .cr-sun { fill: #fff3d6; } .cr-back { fill: #0a0a0a; } .cr-end { fill: #ffb347; }
   .cr text { font: 400 23px/1 var(--r-serif); fill: var(--ink); paint-order: stroke; stroke: #0a0a0a; stroke-width: 7px; stroke-linejoin: round; }
-  .cr { -webkit-mask: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent), linear-gradient(transparent, #000 3%, #000 97%, transparent); mask: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent), linear-gradient(transparent, #000 3%, #000 97%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
-  .far-map { mask: none; -webkit-mask: none; } .far-map.tall { display: none; }
+  .cr { mask: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent) intersect, linear-gradient(transparent, #000 3%, #000 97%, transparent); }
+  .far-map { mask: none; } .far-map.tall { display: none; }
   .far-map text { font-size: 24px; } .cr .cr-quiet { fill: var(--ink-faint); } .cr .cr-name { font-size: 30px; font-weight: 500; }
   .far { margin-top: clamp(2.5rem, 5vw, 5rem); }
   .far h2, .route h2 { font-size: clamp(1.9rem, 1.4rem + 1.5vw, 3rem); line-height: 1.12; margin: 0; padding: 0; }
