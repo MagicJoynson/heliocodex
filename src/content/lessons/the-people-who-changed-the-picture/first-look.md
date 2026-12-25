@@ -71,7 +71,7 @@ For a while the team half joked that it might be a signal from someone else, and
 
 <figure class="photo">
   <img src="/img/learn/vera-rubin-measuring-spectra-1974.jpg" alt="A black and white photograph of a woman in large glasses and a patterned dress, holding a small glass plate beside a heavy metal measuring machine." width="1100" height="848" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> Vera Rubin measuring spectra at the Carnegie Institution in Washington in 1974. Credit: NOIRLab/NSF/AURA, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> Vera Rubin measuring spectra at the Carnegie Institution in Washington in 1974. Credit: Carnegie Institution for Science, by way of NOIRLab, CC BY 4.0.</figcaption>
 </figure>
 
 Rubin wanted to study astronomy at Princeton, which would not take women on its astronomy course. She studied elsewhere, and in the 1970s, with Kent Ford, she measured how fast stars and gas go round spiral galaxies. The outer parts should have gone round slowly, the way the outer planets go slowly round the Sun. They did not. They went round as fast as the inner parts. Something unseen, with far more mass than all the stars, must be holding them in. That is the best evidence for what is now called dark matter. A great telescope in Chile, the Vera C. Rubin Observatory, is named after her.

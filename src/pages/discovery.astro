@@ -62,7 +62,7 @@ const NESTS = [{ cls: 'wide', W: 760, LX: 552, ...nest(460, 62, true) }, { cls: 
         </li>
       ))}
     </ul>
-    <p class="m-more p-note">The line under each face runs from {P0} to today. The bright part is that person’s lifetime. Pictures of <a href={PEOPLE_PICTURES['vera-rubin'].source}>Vera Rubin</a>: NOIRLab/NSF/AURA, CC BY 4.0; <a href={PEOPLE_PICTURES['jocelyn-bell-burnell'].source}>Jocelyn Bell Burnell</a>: Roger W Haworth, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>, both cropped.</p>
+    <p class="m-more p-note">The line under each face runs from {P0} to today. The bright part is that person’s lifetime. Pictures of <a href={PEOPLE_PICTURES['vera-rubin'].source}>Vera Rubin</a>: Carnegie Institution for Science, by way of NOIRLab, CC BY 4.0; <a href={PEOPLE_PICTURES['jocelyn-bell-burnell'].source}>Jocelyn Bell Burnell</a>: Roger W Haworth, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>, both cropped.</p>
     <details class="p-credits"><summary>Where the portraits come from</summary><ul>{people.filter((p) => PEOPLE_PICTURES[idOf(p.name)]).map((p) => { const f = PEOPLE_PICTURES[idOf(p.name)]; return <li><a href={f.source} rel="noopener">{p.name}</a>: {f.by}.</li>; })}</ul><p>Each is cropped to the face and cut down in size. Those with no licence named are in the public domain.</p></details>
   </section>
 
