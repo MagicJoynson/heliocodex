@@ -19,6 +19,7 @@ const plates = bodies.flatMap((b) => {
 });
 const factSheets = bodies.map((b) => ({ name: b.slug === 'sun' ? 'The Sun' : b.name, url: `https://nssdc.gsfc.nasa.gov/planetary/factsheet/${b.slug}fact.html` }));
 import { portraits } from '../lib/portraits';
+import { FRONT_CREDITS } from '../data/solar-front';
 import { OPEN_PHOTOS, SECTION_PHOTOS } from '../data/open-photos';
 import { deepSky } from '../data/deep-sky';
 // the photographs that fill the top of a page, read from the same list the pages use
@@ -94,6 +95,10 @@ import { HYG, MCCONNACHIE, SDSS, WMAP, places, D3_CELESTIAL } from '../lib/v2/at
         <p>The photographs of the Sun and planets on the home page and the planets page, each made smaller for the web:</p>
         <ul>
           {portraits.map((p) => <li><span>{p.name}</span> {p.credit}</li>)}
+        </ul>
+        <p>The <a href="/worlds">Solar System page</a> sets the planets in one row beside the edge of the Sun, and uses these in place of the ones above:</p>
+        <ul>
+          {FRONT_CREDITS.filter((c) => c.href).map((c) => <li><a href={c.href}>{c.what}</a>{c.also && <> and <a href={c.also.href}>{c.also.what}</a></>}: {c.credit}.</li>)}
         </ul>
       </div>
     </section>

@@ -1,5 +1,7 @@
 ---
-import Onward from '../../components/Onward.astro';// Every world the site knows, set out by distance from the Sun, one region at a time. Each region has its own
+import Onward from '../../components/Onward.astro';
+import SolarFront from '../../components/SolarFront.astro';
+// Every world the site knows, set out by distance from the Sun, one region at a time. Each region has its own
 // scale, so no two labels share a space; every figure is measured (JPL orbits and radii, the JPL satellite
 // list) or worked out from those (light travel time, length of the year). Worlds with a full page are solid dots;
 // the rest have outline pages built from the same measured data.
@@ -55,13 +57,8 @@ const ZONES: Zone[] = [
   { id: 'far', name: 'Far out', from: 100, to: 1100, min: 0, max: 1500, ticks: [250, 500, 750, 1000, 1250], rows: far,
     about: 'Past the Kuiper belt only a handful of bodies are known, on long stretched paths. Sedna and 2012 VP113 never come nearer than about 76 and 80 au. Leleākūhonua takes about 49,000 years to go round once.' },
 ];
-const SHORT: Record<string, string> = { inner: 'Inner', belt: 'Belt', giants: 'Giants', kuiper: 'Kuiper', far: 'Far out' };
 const pct = (z: Zone, au: number) => Math.min(100, Math.max(0, ((au - z.min) / (z.max - z.min)) * 100));
 
-// the overview strip: every region on one scale where each step is a multiple
-const LO = Math.log10(0.3), HI = Math.log10(1100);
-const lx = (au: number) => ((Math.log10(Math.min(1100, Math.max(0.3, au))) - LO) / (HI - LO)) * 100;
-const ovTicks = [0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000];
 const planetRows = rows.filter((r) => r.planet);
 
 // What a region's chart shows: the count of asteroid orbits by size (belt), and of the far objects (Kuiper belt)
@@ -76,25 +73,14 @@ const beltMarks = [{ t: '3:1', au: res(JUP, 3, 1), hi: 0 }, { t: '5:2', au: res(
 const kuiperMarks = [{ t: 'Plutinos', au: res(NEP, 2, 3), hi: 0 }, { t: 'Twotinos', au: res(NEP, 1, 2), hi: 0 }];
 ---
 <Reading title="The Solar System" path="/worlds" description="Every planet, moon, dwarf planet, asteroid and comet on the site, set out by its distance from the Sun, region by region, with the measured numbers for each.">
-  <header class="w-head">
-    <h1>The Solar System, by distance from the Sun</h1>
-    <p class="lead">Five regions, each drawn on its own scale so that nothing crowds. For every world: how far it is from the Sun, how long light takes to cross that gap, how long its year is and how big it is. To look for worlds by kind, size or year of discovery, use <a href="/worlds/catalogue">the table of every world</a>.</p>
-  </header>
-
-  <figure class="ov" aria-label="The five regions of the Solar System on one scale of distance from the Sun, where each step is a multiple: inner planets, asteroid belt, giant planets, Kuiper belt and far out.">
-    <div class="ov-strip" aria-hidden="true">
-      {ZONES.map((z, i) => <i class:list={['ov-z', { alt: i % 2 }]} style={`--a:${lx(z.from)};--b:${lx(z.to)}`}><span class="zn"><span class="f">{z.name}</span><span class="s">{SHORT[z.id]}</span></span></i>)}
-      {planetRows.map((p) => <b class="ov-p" style={`--x:${lx(p.a)}`} />)}
-      <u class="ov-sun" />
-    </div>
-    <div class="ov-ticks" aria-hidden="true">{ovTicks.map((t) => <i class:list={[{ odd: [0.5, 2, 20, 200].includes(t) }]} style={`--x:${lx(t)}`}><b>{t.toLocaleString('en-GB')}</b></i>)}<em>au</em></div>
-    <figcaption><b data-k="diagram">A diagram.</b> Distance from the Sun on one scale where each step is a multiple: 1 to 10 au takes as much room as 10 to 100. One au is the Earth’s distance from the Sun. The small dots are the eight planets.<span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
+  <SolarFront au={Object.fromEntries(planetRows.map((p) => [p.id, p.a]))} say={fmtAu}>
     <ol class="ov-nav">
       {ZONES.map((z) => (
         <li><a href={`#${z.id}`}><span class="n">{z.name}</span><span class="r">{z.id === 'far' ? 'beyond 100 au' : `${z.from} to ${z.to} au`}</span></a></li>
       ))}
     </ol>
-  </figure>
+    <p slot="lead">Below, each region has its own scale, so that nothing crowds, and every world has its distance, the time light takes to get there, its year and its size. To look for worlds by kind, size or year of discovery, use <a href="/worlds/catalogue">the table of every world</a>.</p>
+  </SolarFront>
 
   {ZONES.map((z) => (
     <section class="z" id={z.id} aria-labelledby={`${z.id}-h`}>
@@ -173,41 +159,26 @@ const kuiperMarks = [{ t: 'Plutinos', au: res(NEP, 2, 3), hi: 0 }, { t: 'Twotino
     </section>
   ))}
 
-  <p class="w-more">Round pictures are cut from the photograph on each world’s own page, where it is credited in full; Saturn’s is cut from NASA’s <a href="https://photojournal.jpl.nasa.gov/catalog/PIA21345">So Far from Home</a> (NASA/JPL-Caltech/Space Science Institute), also listed on <a href="/sources">Sources</a>. Orbit sizes and radii: NASA/JPL Solar System Dynamics and the JPL Small-Body Database. Moon counts: JPL’s list of planetary satellites, read on {MOONS_AS_OF_TEXT}. Light time and year length are worked out from the distance. Each line runs from a world’s nearest point to the Sun to its farthest, with the dot at its average distance; a line that runs off the edge of its chart carries on. Stars have their own pages under <a href="/stars">Stars</a>.</p>
+  <p class="w-more">Round pictures are cut from the photograph on each world’s own page, where it is credited in full; Uranus’s and Neptune’s are the true-colour pictures credited at the top of this page, and Saturn’s is cut from NASA’s <a href="https://photojournal.jpl.nasa.gov/catalog/PIA21345">So Far from Home</a> (NASA/JPL-Caltech/Space Science Institute), also listed on <a href="/sources">Sources</a>. Orbit sizes and radii: NASA/JPL Solar System Dynamics and the JPL Small-Body Database. Moon counts: JPL’s list of planetary satellites, read on {MOONS_AS_OF_TEXT}. Light time and year length are worked out from the distance. Each line runs from a world’s nearest point to the Sun to its farthest, with the dot at its average distance; a line that runs off the edge of its chart carries on. Stars have their own pages under <a href="/stars">Stars</a>.</p>
   <Onward links={[['Every world in one table', '/worlds/catalogue', 'Filter by kind, size, orbit and year found'], ['The Atlas', '/atlas', 'The same worlds drawn to scale among everything else'], ['Fly to one in 3D', '/explore', 'The planets and moons at their true size and distance']]} />
   <script is:inline src="/folds.js"></script>
 </Reading>
 
 <style>
-  .w-head { max-width: 52rem; margin-bottom: clamp(24px, 3.5vw, 40px); }
-  .w-head h1 { font: 300 clamp(1.8rem, 3.2vw, 2.6rem)/1.1 var(--r-serif); margin: 0 0 .9rem; text-wrap: balance; }
-  .w-head .lead { font: 300 clamp(1.08rem, 1rem + .3vw, 1.25rem)/1.55 var(--r-serif); color: var(--ink-soft); margin: 0; }
   .ov-nav a, .who a, .more .mo a { text-decoration: none; }
 
-  /* the overview: the whole range on one scale */
-  .ov { margin: 0 0 clamp(36px, 5vw, 64px); }
-  .ov-strip { position: relative; height: 3.4rem; border-bottom: 1px solid var(--rule); }
-  .ov-z { position: absolute; top: 0; bottom: 0; left: calc(var(--a) * 1%); width: calc((var(--b) - var(--a)) * 1%); background: rgba(233,196,138,.07); border-left: 1px solid rgba(236,231,220,.16); }
-  .ov-z.alt { background: rgba(233,196,138,.13); }
-  .ov-z .zn .s { display: none; }
-  .ov-z .zn { position: absolute; left: .6rem; top: .55rem; font: 400 .95rem/1.2 var(--r-serif); color: var(--ink-soft); white-space: nowrap; }
-  .ov-p { position: absolute; bottom: -4px; left: calc(var(--x) * 1%); width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--accent); }
-  .ov-sun { position: absolute; left: -.9rem; bottom: -.9rem; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: #f6d38e; box-shadow: 0 0 26px rgba(246,211,142,.55); }
-  .ov-ticks { position: relative; height: 1.6rem; margin-top: .5rem; }
-  .ov-ticks i { position: absolute; left: calc(var(--x) * 1%); font-style: normal; }
-  .ov-ticks b { position: absolute; transform: translateX(-50%); font: 400 .9375rem/1 var(--r-mono); color: var(--ink-faint); white-space: nowrap; }
-  .ov-ticks em { position: absolute; right: 0; top: 1.15rem; font: 400 .9375rem/1 var(--r-mono); color: var(--ink-faint); font-style: normal; }
-  .ov figcaption { font: 300 .95rem/1.5 var(--r-serif); color: var(--ink-faint); max-width: 44rem; margin: 1rem 0 1.4rem; }
-  .ov-nav { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--rule); }
+  /* the five regions, under the opening */
+  .ov-nav { list-style: none; max-width: calc(min(var(--page), 100%) - 2 * var(--gutter)); margin: 1.4rem auto 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--rule); }
   .ov-nav li { border-left: 1px solid var(--rule); }
   .ov-nav li:first-child { border-left: 0; }
   .ov-nav a { display: block; padding: .9rem 1rem .9rem 1rem; min-height: 24px; }
   .ov-nav li:first-child a { padding-left: 0; }
   .ov-nav .n { display: block; font: 400 1.1rem/1.2 var(--r-serif); color: var(--ink); }
-  .ov-nav .r { display: block; margin-top: .3rem; font: 400 .9375rem/1.3 var(--r-mono); color: var(--ink-faint); }
+  .ov-nav .r { display: block; margin-top: .3rem; }
   .ov-nav a:hover .n { color: var(--accent); }
 
   /* each region */
+  .z:first-of-type { margin-top: clamp(28px, 4vw, 56px); }
   .z { margin: 0 0 clamp(40px, 6vw, 72px); scroll-margin-top: 5rem; }
   .z-head { display: grid; grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); gap: 1rem 2.5rem; align-items: baseline; margin-bottom: 1.1rem; }
   .z-head h2 { font: 300 clamp(1.5rem, 2.4vw, 1.9rem)/1.1 var(--r-serif); margin: 0; }
@@ -223,12 +194,13 @@ const kuiperMarks = [{ t: 'Plutinos', au: res(NEP, 2, 3), hi: 0 }, { t: 'Twotino
   .zgrid i { position: absolute; top: 0; bottom: 0; left: calc(var(--x) * 1%); width: 1px; background: rgba(236,231,220,.07); }
   .zaxis { min-height: 2.2rem; border-bottom: 1px solid var(--rule); }
   .zaxis .ch { min-height: 2.2rem; }
-  .zaxis .who, .zaxis .fg-h { font: 400 .9375rem/1.3 var(--r-mono); color: var(--ink-faint); padding: 0 .75rem 0 1rem; }
+  .ov-nav .r, .who .kd, .fg dt, .zaxis .who, .zaxis .fg-h, .zhist .who span { font: 400 .9375rem/1.3 var(--r-mono); color: var(--ink-faint); }
+  .zaxis .who, .zaxis .fg-h { padding: 0 .75rem 0 1rem; }
   .zaxis .fg-h { padding-left: 1rem; }
   .zaxis .t i { position: absolute; left: calc(var(--x) * 1%); top: 0; bottom: 0; font-style: normal; }
-  .zaxis .t b { position: absolute; top: .65rem; transform: translateX(-50%); font: 400 .9375rem/1 var(--r-mono); color: var(--ink-faint); white-space: nowrap; }
+  .zaxis .t b { position: absolute; top: .65rem; text-align: center; transform: translateX(-50%); font: 400 .9375rem/1 var(--r-mono); color: var(--ink-faint); white-space: nowrap; }
   #far .zaxis, #far .zaxis .ch { min-height: 3.2rem; }
-  .zaxis .t b small { display: block; margin-top: .3rem; font: 400 .9375rem/1 var(--r-mono); color: var(--ink-faint); opacity: .85; }
+  .zaxis .t b small { display: block; margin-top: .3rem; font: inherit; opacity: .85; }
   .zaxis .t em { position: absolute; right: -.9rem; top: .15rem; font: 400 .9375rem/1 var(--r-mono); color: var(--ink-faint); font-style: normal; display: none; }
 
   .wrow { border-top: 1px solid rgba(236,231,220,.08); padding: .5rem 0 .55rem; grid-template-areas: "who ch fg" "more more more"; }
@@ -236,7 +208,6 @@ const kuiperMarks = [{ t: 'Plutinos', au: res(NEP, 2, 3), hi: 0 }, { t: 'Twotino
   .wrow > .ch { grid-area: ch; }
   .wrow > .fg { grid-area: fg; }
   .wrow > .more { grid-area: more; }
-  .zaxis + .zrows, .zaxis + .zhist { }
   .who.pic { display: flex; align-items: center; gap: .75rem; }
   .who .th { flex: none; display: block; width: 88px; height: 88px; border-radius: 50%; overflow: hidden; background: #0b0c12; box-shadow: 0 0 0 1px rgba(236,231,220,.12), 0 8px 24px rgba(0,0,0,.45); }
   .zsub { margin: 1.6rem 0 .2rem; padding-top: 1.1rem; border-top: 1px solid rgba(235,230,219,.16); }
@@ -249,14 +220,14 @@ const kuiperMarks = [{ t: 'Plutinos', au: res(NEP, 2, 3), hi: 0 }, { t: 'Twotino
   .who .wt { min-width: 0; }
   .who .nm { display: block; font: 400 1.1rem/1.25 var(--r-serif); color: var(--ink); padding-block: .1rem; }
   .who .nm:hover { color: var(--accent); }
-  .who .kd { display: block; margin-top: .15rem; font: 400 .9375rem/1.35 var(--r-mono); color: var(--ink-faint); }
+  .who .kd { display: block; margin-top: .15rem; }
   .tk { display: none; }
   .rg { position: absolute; top: 50%; height: 1px; left: calc(var(--q) * 1%); width: calc((var(--Q) - var(--q)) * 1%); background: rgba(233,196,138,.5); }
   .rg::before, .rg::after { content: ''; position: absolute; top: -3px; width: 1px; height: 7px; background: rgba(233,196,138,.5); }
   .rg::before { left: 0; } .rg::after { right: 0; }
   .cut .rg { width: calc((100 - var(--q)) * 1% + .9rem); background: linear-gradient(90deg, rgba(233,196,138,.5) 80%, transparent); }
   .cut .rg::after { display: none; }
-  .cutl .rg { left: 0; width: calc(var(--Q) * 1% + .0rem); background: linear-gradient(90deg, transparent, rgba(233,196,138,.5) 20%); }
+  .cutl .rg { left: 0; width: calc(var(--Q) * 1%); background: linear-gradient(90deg, transparent, rgba(233,196,138,.5) 20%); }
   .cutl .rg::before { display: none; }
   .cutl.cut .rg { width: 100%; background: linear-gradient(90deg, transparent, rgba(233,196,138,.5) 12%, rgba(233,196,138,.5) 85%, transparent); }
   .dt { position: absolute; top: 50%; left: calc(var(--a) * 1%); width: var(--d); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2); border-radius: 50%; border: 1px solid rgba(233,196,138,.95); background: #0b0b0c; box-sizing: border-box; }
@@ -264,19 +235,18 @@ const kuiperMarks = [{ t: 'Plutinos', au: res(NEP, 2, 3), hi: 0 }, { t: 'Twotino
   .wrow:hover .rg, .wrow:focus-within .rg { background: var(--accent); }
   .fg { display: grid; grid-template-columns: 1fr 1fr 1.1fr 1.3fr; margin: 0; padding: 0 0 0 1rem; gap: .25rem .5rem; }
   .fg div { min-width: 0; }
-  .fg dt { font: 400 .9375rem/1.2 var(--r-mono); color: var(--ink-faint); }
   .fg dd { margin: .2rem 0 0; font: 400 .9375rem/1.25 var(--r-mono); color: var(--ink); }
   .more { padding: .35rem 1rem 0; max-width: 56rem; }
   .more p { margin: .15rem 0 0; font: 300 .95rem/1.5 var(--r-serif); color: var(--ink-faint); }
   .more .mo { color: var(--ink-soft); }
-  .more .mo a { color: var(--ink-soft); font: inherit; }
+  .more .mo a { color: var(--ink-soft); }
   .more .mo a.w { color: var(--ink); }
   .more .mo a:hover { color: var(--accent); }
 
   .zhist { border-top: 1px solid rgba(236,231,220,.08); padding: .6rem 0 .5rem; align-items: stretch; grid-template-areas: "who ch fg"; }
   .zhist .who { padding: 0 .75rem 0 1rem; align-self: end; }
   .zhist .who strong { display: block; font: 400 1.05rem/1.25 var(--r-serif); color: var(--ink); }
-  .zhist .who span { display: block; margin-top: .15rem; font: 400 .9375rem/1.35 var(--r-mono); color: var(--ink-faint); }
+  .zhist .who span { display: block; margin-top: .15rem; }
   .zhist .ch { min-height: 8.2rem; }
   .zhist svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 5.4rem; overflow: visible; display: block; }
   .zhist path { fill: rgba(233,196,138,.28); stroke: rgba(233,196,138,.9); stroke-width: 1; vector-effect: non-scaling-stroke; }
@@ -290,20 +260,15 @@ const kuiperMarks = [{ t: 'Plutinos', au: res(NEP, 2, 3), hi: 0 }, { t: 'Twotino
   .w-more { font: 300 .95rem/1.55 var(--r-serif); color: var(--ink-faint); margin-top: 2rem; max-width: 52rem; border-top: 1px solid var(--rule); padding-top: 1.2rem; }
   .w-more a { color: var(--ink-soft); }
 
+  @media (max-width: 600px) { .z { margin-bottom: 28px; } }
+  @media (max-width: 1500px) { .zaxis i:nth-child(even) small { display: none !important; } }
   @media (max-width: 860px) {
     .zbox { --who: 0px; --fg: 0px; }
     .z-head { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
-    .ov-z .zn .f { display: none; }
-    .ov-z .zn .s { display: inline; }
-    .ov-z .zn { font-size: .9375rem; left: .3rem; }
-    .ov-strip { height: 3rem; }
     .ov-nav { grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--rule); }
     .ov-nav li { border-left: 0; border-bottom: 1px solid var(--rule); }
     .ov-nav a { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .7rem 0; min-height: 44px; }
     .ov-nav .r { margin: 0; }
-    .ov-ticks i.odd { display: none; }
-    .ov-ticks i:nth-child(3n+1) { display: none; }
-    .ov-ticks i:last-of-type b { transform: translateX(-100%); }
     .zgrid { display: none; }
     .zrow { display: block; }
     .zaxis { display: block; min-height: 0; padding-top: .3rem; }
@@ -312,7 +277,7 @@ const kuiperMarks = [{ t: 'Plutinos', au: res(NEP, 2, 3), hi: 0 }, { t: 'Twotino
     .zaxis .t { inset: 0 .9rem; }
     #far .zaxis, #far .zaxis .ch { min-height: 3.2rem; }
     .zaxis .t b small { display: none; }
-  .zaxis .t em { display: block; right: -.1rem; top: 1.1rem; }
+    .zaxis .t em { display: block; right: -.1rem; top: 1.1rem; }
     .zaxis .t b { top: .3rem; }
     .wrow { padding: .65rem 0; }
     .wrow:not(.np) { padding: 1rem 0 .9rem; }
@@ -329,7 +294,7 @@ const kuiperMarks = [{ t: 'Plutinos', au: res(NEP, 2, 3), hi: 0 }, { t: 'Twotino
     .tk { display: block; position: absolute; left: calc(var(--x) * 1%); top: 50%; width: 1px; height: 9px; margin-top: -4px; background: rgba(236,231,220,.22); }
     .ch .t::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(236,231,220,.07); }
     .fg { padding: 0; margin-top: .1rem; grid-template-columns: 1fr 1fr 1fr 1.2fr; gap: .5rem .5rem; }
-    .fg dd { font-size: .9375rem; margin-top: .1rem; }
+    .fg dd { margin-top: .1rem; }
     .more { padding: .6rem 0 0; }
     .zhist { display: block; padding: .9rem 0; }
     .zhist .who { padding: 0; }

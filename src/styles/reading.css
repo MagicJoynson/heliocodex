@@ -1,9 +1,6 @@
 /* The reading pages: lessons, glossary, facts. Same family as the Sources ledger:
    Spectral for prose, Plex Mono for labels and figures, hairline rules, a hanging left margin. */
-@import '@fontsource/spectral/300.css';
 @import '@fontsource/spectral/300-italic.css';
-@import '@fontsource/spectral/400.css';
-@import '@fontsource/ibm-plex-mono/400.css';
 
 .reading {
   --ink: #ece7dc; --ink-soft: #d8d2c5; --ink-faint: #a8a296; --accent: #e9c48a;

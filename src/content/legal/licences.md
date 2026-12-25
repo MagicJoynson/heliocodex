@@ -48,6 +48,8 @@ The photographs on the planet pages are from NASA missions and photographers. Ea
 
 **The picture of HR 8799.** The picture of the planets of HR 8799, on the page about HR 8799 b, is from the [International Gemini Observatory](https://noirlab.edu/public/images/gemini0808a/) and is shared under CC BY 4.0. We cut off a line at the bottom and made it smaller.
 
+**Uranus and Neptune in their true colours.** On the Solar System page these two pictures are cut from figure 8 of Irwin and others, [Monthly Notices of the Royal Astronomical Society 527 (2024)](https://doi.org/10.1093/mnras/stad3761), which is shared under the [Creative Commons Attribution 4.0 International licence](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0). We cut out each globe and blackened the sky round it.
+
 **Pictures from ESA's Rosetta mission.** The three pictures of comet 67P are from the Rosetta navigation camera and are shared by the European Space Agency under the [Creative Commons Attribution-ShareAlike 3.0 IGO licence](https://creativecommons.org/licenses/by-sa/3.0/igo/) (CC BY-SA 3.0 IGO). They are credited "ESA/Rosetta/NAVCAM". The one that opens the page is cropped, made smaller and darkened to black round the comet; the close view of its cliffs is made smaller; the third is only recompressed. Our copies are shared under the same licence. If you adapt one, you must share your version under the same licence and say what you changed. ESA does not endorse Heliocodex.
 
 **Pictures with more than one agency in the credit.** Some NASA pictures also credit a partner, such as the German Aerospace Center (DLR) on some pictures from Dawn and Galileo. We show the credit exactly as NASA gives it.

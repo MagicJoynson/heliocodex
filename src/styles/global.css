@@ -1,9 +1,5 @@
-@import './object-bar.css';
 @import '@fontsource-variable/fraunces/wght.css';
 @import '@fontsource-variable/fraunces/wght-italic.css';
-@import '@fontsource/spectral/300.css';
-@import '@fontsource/spectral/400.css';
-@import '@fontsource/ibm-plex-mono/400.css';
 
 /* Stand-in faces with the web fonts' metrics, so text does not reflow when a web font arrives (review E1, layout shift).
    Numbers: width of 6,000 characters of the site's own text in each web font (weight by weight) against Times New Roman / Courier New, measured in a browser; vertical metrics from the font files. */
