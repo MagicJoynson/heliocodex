@@ -136,4 +136,11 @@ const specks = [
     li.saturn .wp { left: 46vw; top: calc(50% + 1.7rem); }
     li.saturn a::after { top: .9rem; }
   }
+  /* on white (a light contrast theme, or paper) the planets' blending would wash them out */
+  @media (forced-colors: active) { .wf { forced-color-adjust: none; } }
+  @media print {
+    .wp img { mix-blend-mode: normal; clip-path: circle(48.5%); max-width: none !important; max-height: none !important; height: calc(var(--img) * var(--U)) !important; width: calc(var(--img) * var(--ar) * var(--U)) !important; }
+    .saturn .wp img { clip-path: ellipse(49.5% 44% at 50% 50%); }
+    .wf-line, .wf-limb, .wf .wf-sunname { display: none; }
+  }
 </style>

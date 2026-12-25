@@ -12,6 +12,8 @@
 @font-face { font-family: 'Fraunces Fallback'; font-weight: 100 324; src: local('Times New Roman'), local('Liberation Serif'), local('Tinos'), local('Times'); size-adjust: 110.54%; ascent-override: 88.5%; descent-override: 23%; line-gap-override: 0%; }
 @font-face { font-family: 'Fraunces Fallback'; font-weight: 325 374; src: local('Times New Roman'), local('Liberation Serif'), local('Tinos'), local('Times'); size-adjust: 112.35%; ascent-override: 87%; descent-override: 22.7%; line-gap-override: 0%; }
 @font-face { font-family: 'Fraunces Fallback'; font-weight: 375 900; src: local('Times New Roman'), local('Liberation Serif'), local('Tinos'), local('Times'); size-adjust: 114.15%; ascent-override: 85.7%; descent-override: 22.3%; line-gap-override: 0%; }
+/* Fraunces draws the bar of a long vowel (Leleākūhonua, Bibhā) over the letter after it, so those letters come from Spectral */
+@font-face { font-family: 'Fraunces Variable'; font-weight: 100 900; font-display: swap; src: url('@fontsource/spectral/files/spectral-latin-ext-300-normal.woff2') format('woff2'); size-adjust: 103%; unicode-range: U+100-101, U+112-113, U+12A-12B, U+14C-14D, U+16A-16B; }
 @font-face { font-family: 'Plex Fallback'; src: local('Courier New'), local('Liberation Mono'), local('Cousine'), local('Courier'); size-adjust: 100%; ascent-override: 102.5%; descent-override: 27.5%; line-gap-override: 0%; }
 
 :root {

@@ -9,7 +9,7 @@ import '../styles/open-photo.css';
 interface Props { b: Body; crumbs: [string, string][]; kind: string; lead?: string; bar: string; note?: string }
 const { b, crumbs, kind, lead, bar, note } = Astro.props;
 const sun = b.parent === 'sun', mid = b.name.replace(/^The /, 'the '), of = nameOf(b.parent);
-const wide = drawPath(b, 1100, 640, 24, 17, true), tall = drawPath(b, 390, 300, 38, 14);
+const wide = drawPath(b, 1100, 640, 24, 19, true), tall = drawPath(b, 390, 300, 38, 14);
 const and = (l: string[]) => l.join(', ').replace(/, ([^,]*)$/, ' and $1');
 const epoch = new Date((((b.orbit as { epochJd: number }).epochJd) - 2440587.5) * 864e5).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const rings = wide.named;
@@ -78,6 +78,9 @@ const says = [
   .opp-me { fill: #fff; }
   .opp text { font: 400 17px 'Spectral', 'Spectral Fallback', Georgia, serif; fill: #b9bfcc; paint-order: stroke; stroke: #000; stroke-width: 4px; stroke-linejoin: round; }
   .opp text.own { fill: #fff; }
+  /* on a tablet the drawing is smaller, so its lettering is larger in proportion; upright, it takes the whole width above the name */
+  @media (max-width: 1200px) { .opp-wide text { font-size: 20px; } }
+  @media (max-width: 1100px) and (orientation: portrait) { .opp-wide { width: 100vw; } .opp-wide text { font-size: 19px; } }
   @media (min-width: 1800px) { .opp-wide text { font-size: 14px; } }
   @media (min-width: 2300px) { .opp-wide text { font-size: 11.5px; } }
   @media (min-width: 761px) { .op-path .op-words { pointer-events: none; } .op-path .op-words a { pointer-events: auto; } .op-path .op-words::before { display: none; } }
