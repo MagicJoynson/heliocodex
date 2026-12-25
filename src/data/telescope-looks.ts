@@ -29,7 +29,7 @@ export const LOOKS: Look[] = [
     say: 'Almost every point here is a galaxy. The smallest and reddest may be seen as they were when the Universe was only about 800 million years old.',
     src: '/img/telescopes/hubble-ultra-deep-field.webp', small: '/img/telescopes/hubble-ultra-deep-field-800.webp', width: 1700, height: 1699,
     alt: 'A black sky crowded with small galaxies of many shapes and colours: spirals, smudges and red dots.',
-    caption: '<b data-k="photograph">A photograph.</b> The Hubble Ultra Deep Field, cut down in size. <a href="https://science.nasa.gov/asset/hubble/the-hubble-ultra-deep-field/">NASA, ESA, S. Beckwith (STScI) and the HUDF Team</a>.',
+    caption: '<b data-k="photograph">A photograph.</b> The Hubble Ultra Deep Field, cut down in size. Credit: <a href="https://science.nasa.gov/asset/hubble/the-hubble-ultra-deep-field/">NASA, ESA, S. Beckwith (STScI) and the HUDF Team</a>.',
     sky: [3, 3], size: 'About ten would fit side by side across the full Moon.',
   },
   {
@@ -37,7 +37,7 @@ export const LOOKS: Look[] = [
     say: 'Two clusters of galaxies have run through each other. What shows here is only the hot gas between the galaxies, and the bright bullet on the right is the gas of the smaller of the two.',
     src: '/img/telescopes/chandra-bullet-cluster.webp', small: '/img/telescopes/chandra-bullet-cluster-800.webp', width: 1700, height: 1376,
     alt: 'A deep red glow on black with a white-hot patch at its centre and a small, bright, cone-shaped bullet to the right of it.',
-    caption: '<b data-k="photograph">A photograph, in X-rays, with the colour chosen.</b> The Bullet Cluster, cut down in size. <a href="https://chandra.harvard.edu/photo/2006/1e0657/more.html">NASA/CXC/CfA/M. Markevitch et al.</a>',
+    caption: '<b data-k="photograph">A photograph, in X-rays, with the colour chosen.</b> The Bullet Cluster, cut down in size. Credit: <a href="https://chandra.harvard.edu/photo/2006/1e0657/more.html">NASA/CXC/CfA/M. Markevitch et al.</a>',
     sky: [13.5, 10.6], size: 'A little under half the width of the full Moon.',
   },
   {
