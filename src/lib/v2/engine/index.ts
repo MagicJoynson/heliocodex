@@ -55,6 +55,7 @@ export interface Layer {
   ready?(id: string): boolean;
   /** A composed view from this body begins, or (null) ends. */
   composed?(from: string | null): void;
+  crisp?(on: boolean): void;
   /** Called when the view changes size: its height in CSS pixels and vertical field of view. */
   resize?(heightPx: number, fovDeg: number): void;
 }
@@ -70,6 +71,11 @@ export interface Engine {
   flyTo(view: View, opts?: { secs?: number }): Promise<void>;
   /** Go to one of the composed views worth seeing. False if there is none of that name. */
   showView(id: string): boolean;
+  /** "How big is it all": stand at its start (or leave it where it is); then move along it, or let it run */
+  pullBack(on: boolean): void;
+  pullLift(share: number): void;
+  pullTo(s: number): void;
+  pullPlay(on: boolean): void;
   /** Whether flyTo can go there now, so nothing offers a link that goes nowhere. */
   canFlyTo(id: string): boolean;
   /** Add a layer. Returns a function that removes it. */

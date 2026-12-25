@@ -46,6 +46,8 @@ import { groups } from '../lib/nav';
           if (!quick) quick = JSON.parse(localStorage.getItem('heliocodex-view') || '{}').entered === true;
           quick = true; // the model starts at once; the ring only shows when the graphics check fails
           if (quick) document.documentElement.classList.add('quick');
+          // nowhere asked for: show a still of the opening at once, while the model loads
+          if (!/[?&](go|view|tour|pull|d|t|low)(=|&|$)/.test(location.search) && !sessionStorage.getItem('hc-at')) document.documentElement.classList.add('still');
         } catch (e) {}
       })();
     </script>
@@ -73,9 +75,21 @@ import { groups } from '../lib/nav';
     <main id="main" tabindex="-1">
     <canvas id="space" tabindex="-1" aria-label="The Solar System at its true size and distance (at the doorway the planets are drawn larger so they show). The whole journey is also available as a list at Travel the universe in a list, and the controls work from the keyboard."></canvas>
 
+    <div class="poster" aria-hidden="true"></div>
+
     <div class="loadmark" id="loadmark" aria-hidden="true">
       <svg viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="27" fill="#ffb347"/><circle class="lm-world" cx="19" cy="27.5" r="4.4" fill="#07080d"/></svg>
     </div>
+
+    <!-- the first picture for someone who named no place: Saturn, three choices, and nothing else until they begin -->
+    <section class="op" id="opening" aria-label="Saturn">
+      <p class="op-name">Saturn<span>, as it is lit today</span></p>
+      <div class="op-keys">
+        <button type="button" class="op-go" id="op-look">Look around</button>
+        <button type="button" id="op-goto">Go somewhere</button>
+        <button type="button" id="op-tour">Take the tour</button>
+      </div>
+    </section>
 
     <section class="threshold" id="threshold">
       <div class="th-top">
@@ -327,6 +341,18 @@ import { groups } from '../lib/nav';
     </div>
     <div class="aim" id="aim" hidden aria-hidden="true"><b id="aim-n"></b><span id="aim-d"></span><i>Click to fly there</i><button type="button" class="aim-go" id="aim-go">Fly here</button></div>
     <p class="view-line" id="view-line" aria-hidden="true"></p>
+    <svg class="pull-rings" id="pull-rings" aria-hidden="true" {...{ hidden: '' }}></svg>
+    <section class="pull" id="pull" hidden aria-label="How big is it all">
+      <p class="pull-top"><span class="pull-wide" id="pull-wide"></span><span class="pull-h"><b id="pull-name"></b> <span id="pull-kind"></span></span></p>
+      <p class="pull-line" id="pull-line"></p>
+      <div class="pull-keys">
+        <button type="button" id="pull-play" class="pull-icon" data-says="Pause" aria-label="Pause"></button>
+        <input type="range" id="pull-at" min="0" max="1000" step="1" aria-label="How far out, from the Earth to the oldest light" />
+        <button type="button" id="pull-in" class="pull-step">Closer</button>
+        <button type="button" id="pull-out" class="pull-step">Further</button>
+        <button type="button" id="pull-done" class="pull-icon" data-says="Done" aria-label="Done"></button>
+      </div>
+    </section>
     <p class="hint" id="hint" aria-hidden="true"><span class="fine-only">Drag to go round · Scroll to go closer · Click a world to go there · W A S D to fly</span><span class="coarse-only">Drag to go round · Spread two fingers to go closer · Tap a world, then Fly here</span><span class="brief-only">Drag to go round · Spread to zoom</span></p>
     <section class="tour" id="tour" aria-label="Guided tour" hidden>
       <p class="tour-k" id="tour-k">Stop 1 of 10</p>
@@ -374,10 +400,12 @@ import { groups } from '../lib/nav';
     </main>
 
     <script>
+      import { farLine } from '../lib/v2/phone-line';
       import { wayWords } from '../lib/v2/way';
       import { createWorld } from '../lib/v2/engine/world';
       import { GEARS } from '../lib/v2/engine/flight';
       import { VIEWS } from '../lib/v2/engine/views';
+      import { STOPS as FAR_STOPS, stopAt, sAt, wideWords } from '../lib/v2/engine/pull-back';
       import { DRAWN, DRAWN_STAR, drawnStarDisc, DRAWN_PLAIN, DRAWN_POINT, KIND_LABEL, type DrawnKind } from '../data/drawn-from';
       import { SUN_WIDTH_KM } from '../lib/sun';
       import { mountPhoneView, type PhoneView } from '../lib/v2/phone-view';
@@ -458,11 +486,13 @@ import { groups } from '../lib/nav';
       const AU = 149_597_870_700;
       const LY = 9.4607304725808e15;
       /** keeps a distance's figure on one line with the word after it, in a narrow readout */
-      const tie = (t: string) => t.replace(/^([\d.,]+) /, '$1\u00a0').replace(/ (km|au)$/, '\u00a0$1');
+      const tie = (t: string) => t.replace(/^(about )?([\d.,]+) /, (_, a, n) => `${a ? 'about\u00a0' : ''}${n}\u00a0`).replace(/ (km|au)$/, '\u00a0$1');
       const fmt = (m: number) => {
-        if (m >= 0.995e9 * LY) return `${(m / LY / 1e9).toLocaleString('en-GB', { maximumFractionDigits: 1 })} billion light years`;
-        if (m > 1e6 * LY) return `${(m / LY / 1e6).toLocaleString('en-GB', { maximumFractionDigits: 1 })} million light years`;
-        if (m > 0.05 * LY) return `${(m / LY).toLocaleString('en-GB', { maximumFractionDigits: m > 100 * LY ? 0 : 2 })} light years`;
+        if (m >= 0.995e9 * LY) return `about ${(m / LY / 1e9).toLocaleString('en-GB', { maximumFractionDigits: m < 1e11 * LY ? 1 : 0 })} billion light years`;
+        if (m > 1e6 * LY) return `about ${(m / LY / 1e6).toLocaleString('en-GB', { maximumFractionDigits: 1 })} million light years`;
+        // past the nearest stars no distance is known to the last light year, so none is given to it
+        if (m > 100 * LY) return `about ${(m / LY).toLocaleString('en-GB', { maximumSignificantDigits: 3 })} light years`;
+        if (m > 0.05 * LY) return `${(m / LY).toLocaleString('en-GB', { maximumFractionDigits: 2 })} light years`;
         if (m > 0.1 * AU) return `${(m / AU).toFixed(m > 10 * AU ? 1 : 2)} au`;
         if (m > 1e9) return `${(m / 1e9).toFixed(1)} million km`;
         if (m > 10_000) return `${Math.round(m / 1000).toLocaleString('en-GB')} km`;
@@ -523,6 +553,8 @@ import { groups } from '../lib/nav';
       const linkedTo = params.has('go') || params.has('view'); // a link that names a place goes in without the click
       // coming back to the 3D view in the same tab, with nowhere asked for: carry on from where you were
       if (!params.has('go') && !params.has('view') && !params.has('tour')) { try { const at = sessionStorage.getItem('hc-at'); if (at) params.set('go', at); } catch {} }
+      // nowhere asked for, here or earlier in this tab: the opening. Nobody waits for it; a drag, scroll or key goes straight on
+      const openingAsked = !['go', 'view', 'tour', 'pull', 'd', 't', 'low'].some((k) => params.has(k));
       // coming from the lesson on how big space is: show distances again on its scale, the Sun as a football 22 cm across
       let football = false;
       // the one Back control. With places behind you it goes to the last place. With none, and a page of the site you
@@ -618,6 +650,48 @@ import { groups } from '../lib/nav';
         requestAnimationFrame(draw);
       }
       let world: Awaited<ReturnType<typeof createWorld>>;
+      let pullNow: { s: number; playing: boolean; metres: number; waiting: boolean; rings?: { x: number; y: number; r: number; a: number; name: string }[] } | undefined, pullStop = -1;
+      const drawRings = (rings: { x: number; y: number; r: number; a: number; name: string }[]) => {
+        const svg = $('pull-rings') as unknown as SVGSVGElement;
+        while (svg.children.length < rings.length) { const g = document.createElementNS(svg.namespaceURI, 'g'); g.append(document.createElementNS(svg.namespaceURI, 'circle'), document.createElementNS(svg.namespaceURI, 'text')); svg.append(g); }
+        [...svg.children].forEach((g, i) => {
+          const ring = rings[i], [c, t] = g.children;
+          g.setAttribute('opacity', ring ? String(ring.a) : '0');
+          if (!ring) return;
+          c.setAttribute('cx', String(ring.x)); c.setAttribute('cy', String(ring.y)); c.setAttribute('r', String(Math.max(1.5, ring.r)));
+           t.setAttribute('y', String(ring.y - Math.max(1.5, ring.r) - 9));
+          t.textContent = `${ring.name} ${ring.r > 3 ? 'in here' : ''}`.trim();
+          // kept whole, however near the edge the ring is
+          const half = (t as SVGTextElement).getComputedTextLength() / 2 + 8;
+          t.setAttribute('x', String(Math.min(innerWidth - half, Math.max(half, ring.x))));
+        });
+      };
+      // the middle of what is clear of the panel
+      const liftPull = () => { const el = $('pull'); if (!el.hidden) world.pullLift((innerHeight - (48 + el.getBoundingClientRect().top)) / 2 / innerHeight); };
+      addEventListener('resize', liftPull);
+      const showPull = (p: typeof pullNow) => {
+        pullNow = p;
+        const el = $('pull');
+        if (el.hidden === !!p) { el.hidden = !p; $('pull-rings').toggleAttribute('hidden', !p); if (p) setTimeout(liftPull, 60); body.classList.toggle('pulling', !!p); if (!p) pullStop = -1; }
+        if (!p) return;
+        const i = stopAt(p.s), stop = FAR_STOPS[i], say = (id: string, t: string) => { if ($(id).textContent !== t) $(id).textContent = t; };
+        say('pull-wide', wideWords(p.metres, innerWidth / innerHeight));
+        say('pull-name', stop.name); say('pull-kind', stop.kind + (stop.key && matchMedia('(max-width: 600px)').matches ? ` · ${stop.key}` : ''));
+        say('pull-line', p.waiting ? 'Loading what lies ahead' : stop.line);
+        const act = p.playing ? 'Pause' : p.s >= 1 ? 'Again' : 'Play', play = $('pull-play');
+        if (play.dataset.says !== act) { play.dataset.says = act; play.setAttribute('aria-label', act); }
+        drawRings(p.rings ?? []);
+        const bar = $('pull-at') as HTMLInputElement, v = String(Math.round(p.s * 1000));
+        if (bar.value !== v) bar.value = v;
+        bar.setAttribute('aria-valuetext', `${stop.name}: ${wideWords(p.metres, innerWidth / innerHeight)}`);
+        if (i !== pullStop) { pullStop = i; $('said').textContent = `${stop.name}. ${stop.line}. ${stop.kind}.`; }
+      };
+      const startPull = () => {
+        world.pullBack(true);
+        if (!reducedNow()) world.pullPlay(true);
+        const u = new URL(location.href); for (const k of ['go', 'd', 'view']) u.searchParams.delete(k); u.searchParams.set('pull', '1'); history.replaceState(history.state, '', u);
+      };
+      const endPull = () => { world.pullBack(false); showPull(undefined); const u = new URL(location.href); u.searchParams.delete('pull'); history.replaceState(history.state, '', u); };
       let moonLayer: { setOrbits(on: boolean): void } | null = null;
       // on a touch screen a tap on a world selects it and a card offers Fly here; with a mouse a click flies at once
       const coarse = matchMedia('(pointer: coarse)').matches;
@@ -661,7 +735,7 @@ import { groups } from '../lib/nav';
               const off = tie(fmt(r.far ? shown(r.alt) : r.dist));
               // (a moon gone dark says why where its distance usually stands: the distance is still in the panel)
               const shadowed = /^In .+’s shadow now$/.test(r.note ?? '') ? r.note!.slice(0, -4) : '';
-              put('place-d', shadowed ? shadowed : r.viewing ? `${off} to ${r.of}` : r.mode === 'free' && r.speed > 0.5 ? `${fmtSpeed(r.speed)}${r.speed >= 299_792_458 ? ', simulated' : ''}` : r.far ? `${off}${innerWidth < 360 ? '' : ' from the Sun'}` : `${off}${looks ? '' : r.solid && r.dist < 1e6 ? ' up' : ' away'}`);
+              put('place-d', shadowed ? shadowed : r.viewing ? `${off} to ${r.of}` : r.mode === 'free' && r.speed > 0.5 ? `${fmtSpeed(r.speed)}${r.speed >= 299_792_458 ? ', simulated' : ''}` : r.far || r.own !== undefined ? farLine(r.own === undefined ? undefined : tie(fmt(starLy[focusId] !== undefined ? starLy[focusId]! * LY : r.own)), off, innerWidth < 360) : `${off}${looks ? '' : r.solid && r.dist < 1e6 ? ' up' : ' away'}`);
             }
             $('tech').textContent = r.tech;
             {
@@ -693,6 +767,7 @@ import { groups } from '../lib/nav';
               const beside = here && !!world?.besidePlanet;
               if (!beside && r.mode !== 'cruise') skyView = 'day'; // not on the way round to the other view
               body.classList.toggle('viewing', !!r.viewing);
+              showPull(r.pull);
               // a phone has no room for the note: the view's one line shows as you arrive, then leaves the picture alone
               { const line = $('view-line'), text = r.viewing && narrow.matches ? r.note ?? '' : '';
                 if ((line.dataset.t ?? '') !== text) { line.dataset.t = text; clearTimeout(viewT); if (text) line.textContent = text; line.classList.toggle('show', !!text); if (text) viewT = window.setTimeout(() => line.classList.remove('show'), 9000); } }
@@ -763,7 +838,7 @@ import { groups } from '../lib/nav';
             else if (trail.at(-1)?.[0] !== id) { trail.push([id, name]); if (trail.length > 40) trail.shift(); }
             refreshBack();
             if (stoppedHere) { stoppedHere = false; $('said').textContent = `Stopped, flying free. Nearest: ${name}.`; }
-            else if (!body.classList.contains('touring')) $('said').textContent = `Now at ${midLine(name)}.`;
+            else if (!body.classList.contains('touring')) $('said').textContent = VIEWS.some((v) => v.name === name) ? `Now showing: ${name}.` : `Now at ${midLine(name)}.`;
             // remember where you are, in the address (so a reload or a shared link comes back here) and for this tab
             try { sessionStorage.setItem('hc-at', id); } catch {}
             const u = new URL(location.href); u.searchParams.set('go', id); u.searchParams.delete('d'); history.replaceState(history.state, '', u);
@@ -779,8 +854,10 @@ import { groups } from '../lib/nav';
             $('step-back').removeAttribute('inert'); refreshBack();
             $('scale').removeAttribute('inert'); $('crumbs').removeAttribute('inert'); $('place-btn').removeAttribute('inert');
             $('threshold').setAttribute('inert', '');
+            document.documentElement.classList.add('drawn'); // the still fades into the view itself
             $('said').textContent = `The 3D view is ready, at ${midLine(world.focus.name)}. The controls are at the end of the page. Press M for the guide.`;
-            if (!prefs.coached) { $('coach').hidden = false; body.classList.add('coaching'); }
+            if (body.classList.contains('opening')) $('said').textContent = 'The 3D view is ready, with Saturn as it is lit today. Choose Look around, Go somewhere or Take the tour, or press any key for all the controls.';
+            else if (!prefs.coached) { $('coach').hidden = false; body.classList.add('coaching'); }
             else if (!narrow.matches && !params.has('view')) showHint(9000);
             // ?go=<id>&d=<km>: carry on to a place once the way in has arrived (the atlas links here)
             const go = params.get('go');
@@ -806,6 +883,7 @@ import { groups } from '../lib/nav';
             try { tried = sessionStorage.getItem('hc-gl') === '1'; sessionStorage.setItem('hc-gl', '1'); } catch {}
             if (early && !params.has('gl') && !tried) { params.set('gl', ''); location.search = params.toString(); return; }
             $('status').textContent = 'The graphics stopped. Reload the page to carry on.';
+            $('enter').hidden = true;
             body.classList.remove('in', 'arrived');
             document.documentElement.classList.remove('quick');
             $('controls').setAttribute('inert', '');
@@ -837,6 +915,7 @@ import { groups } from '../lib/nav';
         if (params.get('t')) world.setTime(params.get('t'));
       } catch (e) {
         document.getElementById('loadmark')?.remove();
+        document.documentElement.classList.remove('still');
         $('status').hidden = true;
         $('enter').hidden = true;
         $('nope').hidden = false;
@@ -930,6 +1009,9 @@ import { groups } from '../lib/nav';
           b.addEventListener('click', () => { shutPops(); world.showView(v.id); const u = new URL(location.href); u.searchParams.delete('go'); u.searchParams.delete('d'); u.searchParams.set('view', v.id); history.replaceState(history.state, '', u); ($('space') as HTMLElement).focus({ preventScroll: true }); $('said').textContent = `${v.name}. ${v.why}.`; });
           row.appendChild(b);
         }
+        const far = document.createElement('button'); far.type = 'button'; far.textContent = 'How big is it all';
+        far.addEventListener('click', () => { shutPops(); startPull(); ($('pull-play') as HTMLElement).focus({ preventScroll: true }); });
+        row.prepend(far);
         list.prepend(h, row); }
       // search: type a name, go there. Places and the named stars of the catalogue.
       const find = document.createElement('input');
@@ -940,10 +1022,11 @@ import { groups } from '../lib/nav';
       let stars: [number, string][] = [];
       fetch('/data/deep/stars.json').then((r) => r.json()).then((j: [number, string][]) => { stars = j; }).catch(() => {});
       const FAMOUS = ['Sirius', 'Proxima Centauri', 'Rigil Kentaurus', 'Betelgeuse', 'Rigel', 'Vega', 'Polaris', 'Arcturus', 'Canopus', 'Antares', 'Aldebaran'];
-      const ALIASES: [string, string, string?][] = [['pleiades', 'Seven Sisters'], ['pleiades', 'M45'], ['orion-nebula', 'M42'], ['orion-nebula', 'Orion'], ['local-group', 'Andromeda'], ['local-group', 'Triangulum'], ['local-group', 'Magellanic Clouds'], ['milky-way', 'Galactic Centre'], ['cosmic-web', 'Virgo Cluster'], ['cosmic-web', 'Great Attractor'], ['sys:trappist-1', 'TRAPPIST-1', 'trappist 1 trappist1'], ['sys:j1407b', 'J1407b and its rings', 'j1407 b v1400 centauri super saturn ringed planet'], ['sys:proxima.b', 'Proxima Centauri b', 'proxima b proxima centauri b'], ['sys:51-pegasi.b', '51 Pegasi b', '51 peg b dimidium'], ['sys:51-pegasi', '51 Pegasi', '51 peg helvetios'], ['sys:gj-436.b', 'GJ 436 b', 'gliese 436 b tail hydrogen'], ['sys:gj-436', 'GJ 436', 'gliese 436'], ['sys:hd-80606.b', 'HD 80606 b', 'eccentric comet orbit'], ['sys:hd-80606', 'HD 80606'], ['sys:wd-1856.b', 'WD 1856+534 b', 'white dwarf planet'], ['sys:wd-1856', 'WD 1856+534'], ['sys:kepler-16.b', 'Kepler-16 b', 'two suns tatooine'], ['sys:kepler-16', 'Kepler-16'], ['sys:beta-pictoris.b', 'Beta Pictoris b', 'dust disc'], ['sys:pds-70.b', 'PDS 70 b', 'forming planet'], ['sys:proxima', 'Proxima Centauri', 'proxima centauri alpha centauri c hip 70890'], ['sys:hr-8799', 'HR 8799'], ['sys:hr-8799.b', 'HR 8799 b'], ['sys:kepler-90', 'Kepler-90'], ['sys:kepler-90.h', 'Kepler-90 h'], ['sys:55-cancri', '55 Cancri'], ['sys:55-cancri.e', '55 Cancri e'], ['sys:kepler-11', 'Kepler-11'], ['sys:kepler-11.b', 'Kepler-11 b'], ['sys:hd-189733', 'HD 189733'], ['sys:hd-189733.b', 'HD 189733 b'], ['sys:hd-209458', 'HD 209458'], ['sys:hd-209458.b', 'HD 209458 b'], ['sys:wasp-12', 'WASP-12'], ['sys:wasp-12.b', 'WASP-12 b'], ['sys:kepler-186', 'Kepler-186'], ['sys:kepler-186.f', 'Kepler-186 f']];
+      const ALIASES: [string, string, string?][] = [['view:great-red-spot', 'Great Red Spot', 'great red spot storm jupiter'], ['pleiades', 'Seven Sisters'], ['pleiades', 'M45'], ['orion-nebula', 'M42'], ['orion-nebula', 'Orion'], ['galaxy:Andromeda', 'Andromeda', 'm31 andromeda galaxy'], ['galaxy:Triangulum', 'Triangulum', 'm33 triangulum galaxy'], ['galaxy:LMC', 'Large Magellanic Cloud', 'magellanic clouds lmc'], ['galaxy:SMC', 'Small Magellanic Cloud', 'magellanic clouds smc'], ['milky-way', 'Galactic Centre'], ['cosmic-web', 'Virgo Cluster'], ['cosmic-web', 'Great Attractor'], ['sys:trappist-1', 'TRAPPIST-1', 'trappist 1 trappist1'], ['sys:j1407b', 'J1407b and its rings', 'j1407 b v1400 centauri super saturn ringed planet'], ['sys:proxima.b', 'Proxima Centauri b', 'proxima b proxima centauri b'], ['sys:51-pegasi.b', '51 Pegasi b', '51 peg b dimidium'], ['sys:51-pegasi', '51 Pegasi', '51 peg helvetios'], ['sys:gj-436.b', 'GJ 436 b', 'gliese 436 b tail hydrogen'], ['sys:gj-436', 'GJ 436', 'gliese 436'], ['sys:hd-80606.b', 'HD 80606 b', 'eccentric comet orbit'], ['sys:hd-80606', 'HD 80606'], ['sys:wd-1856.b', 'WD 1856+534 b', 'white dwarf planet'], ['sys:wd-1856', 'WD 1856+534'], ['sys:kepler-16.b', 'Kepler-16 b', 'two suns tatooine'], ['sys:kepler-16', 'Kepler-16'], ['sys:beta-pictoris.b', 'Beta Pictoris b', 'dust disc'], ['sys:pds-70.b', 'PDS 70 b', 'forming planet'], ['sys:proxima', 'Proxima Centauri', 'proxima centauri alpha centauri c hip 70890'], ['sys:hr-8799', 'HR 8799'], ['sys:hr-8799.b', 'HR 8799 b'], ['sys:kepler-90', 'Kepler-90'], ['sys:kepler-90.h', 'Kepler-90 h'], ['sys:55-cancri', '55 Cancri'], ['sys:55-cancri.e', '55 Cancri e'], ['sys:kepler-11', 'Kepler-11'], ['sys:kepler-11.b', 'Kepler-11 b'], ['sys:hd-189733', 'HD 189733'], ['sys:hd-189733.b', 'HD 189733 b'], ['sys:hd-209458', 'HD 209458'], ['sys:hd-209458.b', 'HD 209458 b'], ['sys:wasp-12', 'WASP-12'], ['sys:wasp-12.b', 'WASP-12 b'], ['sys:kepler-186', 'Kepler-186'], ['sys:kepler-186.f', 'Kepler-186 f']];
       // every body we hold an orbit for (moons, dwarf planets, asteroids, comets), and every catalogue star by name, Bayer name, HD or HIP number
       let bodyList: [string, string][] = [];
       PLACES.forEach(([head, ps], gi) => { for (const [id] of ps) kinds[id] = gi === 0 ? (id === 'sun' ? 'Star' : 'Planet') : gi === 8 ? 'Place' : gi === 7 ? (id.includes('.') ? 'Planet of another star' : 'Planet system') : gi === 6 ? 'Small body' : gi === 5 ? 'Dwarf planet or moon' : /moons/.test(head) ? 'Moon' : 'Place'; });
+      kinds['view:great-red-spot'] = 'Storm on Jupiter';
       kinds['craft:voyager-1'] = kinds['craft:voyager-2'] = kinds['craft:webb'] = 'Spacecraft';
       import('../data/bodies/index').then(({ allBodies }) => {
         bodyList = allBodies.filter((b) => b.id && b.name).map((b) => [b.id, b.name] as [string, string]);
@@ -967,7 +1050,7 @@ import { groups } from '../lib/nav';
       const all = (): [string, string, string?, string?][] => {
         const seen = new Set<string>();
         const out: [string, string, string?, string?][] = [];
-        for (const e of [...ALIASES, ...PLACES.flatMap(([, ps]) => ps), ...bodyList, ...(catalogue.length ? [] : stars.map(([i, n]) => [`star:${i}`, n] as [string, string]))]) if (!seen.has(e[0] + e[1]) && world.canFlyTo(e[0])) { seen.add(e[0] + e[1]); out.push(e); }
+        for (const e of [...ALIASES, ...PLACES.flatMap(([, ps]) => ps), ...bodyList, ...(catalogue.length ? [] : stars.map(([i, n]) => [`star:${i}`, n] as [string, string]))]) if (!seen.has(e[0] + e[1]) && (e[0].startsWith('view:') || world.canFlyTo(e[0]))) { seen.add(e[0] + e[1]); out.push(e); }
         return [...out.filter((e) => !(e[0].startsWith('star:') && e[1] === 'Proxima Centauri')), ...catalogue.filter((c) => c[1] !== 'Proxima Centauri')]; // offered once, as its system
       };
       const showStars = () => {
@@ -1071,6 +1154,11 @@ import { groups } from '../lib/nav';
       });
       function goTo(id: string) {
         if (!body.classList.contains('in')) return;
+        if (id.startsWith('view:')) {
+          const v = id.slice(5); world.showView(v);
+          const u = new URL(location.href); u.searchParams.delete('go'); u.searchParams.delete('d'); u.searchParams.set('view', v); history.replaceState(history.state, '', u);
+          return;
+        }
         // a star waits for the catalogue to load, for up to 15 seconds
         const giveUp = performance.now() + 15_000;
         if (!world.canFlyTo(id)) world.flyTo({ target: id }).catch(() => {}); // starts the catalogue loading
@@ -1180,6 +1268,24 @@ import { groups } from '../lib/nav';
       $('tour-back').addEventListener('click', () => tourShow(tourAt - 1));
       $('tour-stop').addEventListener('click', tourStop);
       addEventListener('keydown', (e) => { if (e.key === 'Escape' && !tourEl.hidden && world.mode !== 'free') tourStop(); });
+
+      // ---- How big is it all: the panel that drives the pull back
+      $('pull-play').addEventListener('click', () => world.pullPlay(!pullNow?.playing));
+      $('pull-at').addEventListener('input', (e) => world.pullTo(Number((e.target as HTMLInputElement).value) / 1000));
+      // one stop nearer or further: a jump, behind the same quick dip as Skip ahead
+      const pullStep = (by: number) => {
+        if (!pullNow) return;
+        const at = FAR_STOPS.map((x) => sAt(x.at)), s = pullNow.s;
+        const to = by > 0 ? at.find((x) => x > s + 0.004) : [...at].reverse().find((x) => x < s - 0.004);
+        if (to === undefined) return;
+        const v = $('veil'); v.classList.remove('lift'); void v.offsetWidth; v.classList.add('lift');
+        world.pullTo(to);
+      };
+      $('pull-in').addEventListener('click', () => pullStep(-1));
+      $('pull-out').addEventListener('click', () => pullStep(1));
+      $('pull-done').addEventListener('click', () => { endPull(); ($('space') as HTMLElement).focus({ preventScroll: true }); });
+      addEventListener('keydown', (e) => { if (e.key === 'Escape' && pullNow) { e.preventDefault(); endPull(); } });
+      $('space').addEventListener('wheel', (e) => { if (pullNow) world.pullTo(pullNow.s + (e as WheelEvent).deltaY / 4000); }, { passive: true });
       (window as unknown as { __tourStart?: () => void }).__tourStart = tourStart;
 
       // View: sizes, motion, the map, flying yourself
@@ -1202,6 +1308,8 @@ import { groups } from '../lib/nav';
       };
       for (const i of motionIn) i.addEventListener('change', () => chooseMotion(i.value === 'reduced'));
       motionBtn.addEventListener('click', () => chooseMotion(!reducedNow()));
+      // the device's own setting can change while the page is open
+      matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => { world?.setReduced(reducedNow()); if (reducedNow()) world?.drift(0); showMotion(); });
       showMotion();
       // look sensitivity and speed lines: kept with the other view choices
       { const ls = $('look-sens') as HTMLInputElement, lv = $('look-sens-v') as HTMLOutputElement;
@@ -1505,6 +1613,10 @@ import { groups } from '../lib/nav';
           if (id.startsWith('star:') && besideDisc && !going) return [MW, [name, null]];
           if ((id.startsWith('star:') || (going && world.focus.id.startsWith('star:'))) && L < 20.5) return going ? (L < 18.7 ? [MW, [NB[0], null]] : [[MW[0], null]]) : (L < 18.7 ? [MW, NB, [name, null]] : [MW, [name, null]]);
           if (L >= 23.7) return [[UN[0], null]];
+          // out among the neighbouring galaxies we are no longer in our own
+          if (id.startsWith('galaxy:') && !going) return [UN, ['Local Group', 'local-group'], [name.replace(/^The /, ''), null]];
+          if (L >= 21.7) return [UN, ['Local Group', null]];
+          if ((id === 'pleiades' || id === 'orion-nebula') && !going) return [MW, [id === 'pleiades' ? 'The Pleiades' : 'The Orion Nebula', null]];
           if (L >= 18.7) return [UN, [MW[0], null]];
           if (L >= 14.5 || !inSystem) return id === 'local-group' ? [UN, [name, null]] : [MW, [NB[0], null]];
           if (id === 'solar-system') return [MW, [SS[0], null]];
@@ -1566,9 +1678,38 @@ import { groups } from '../lib/nav';
         body.classList.add('in');
         if (!prefs.entered) { prefs.entered = true; save(); }
         // a link to somewhere (?go=saturn) goes straight there; the way in past Mars is for visitors who came with no destination
-        setTimeout(() => { const g = params.get('go'); wentDirect = world.enter(5, g && !g.startsWith('star:') && !params.has('d') ? g : undefined); const v = params.get('view'); if (v) wentDirect = world.showView(v) || wentDirect; }, reducedNow() ? 300 : 700);
+        if (openingAsked) { body.classList.add('opening'); wentDirect = true; world.opening(); return; }
+        setTimeout(() => { const g = params.get('go'); wentDirect = world.enter(5, g && !g.startsWith('star:') && !params.has('d') ? g : undefined); const v = params.get('view'); if (v) wentDirect = world.showView(v) || wentDirect; else if (params.has('pull')) { startPull(); wentDirect = true; } }, reducedNow() ? 300 : 700);
       }
       ap.addEventListener('click', go);
+      // ---- the opening ends at the first choice, drag, scroll or key press, and everything else appears
+      function begin() {
+        if (!body.classList.contains('opening')) return;
+        body.classList.remove('opening');
+        world.endOpening();
+        dispatchEvent(new Event('hc-panels'));
+        if (!narrow.matches) showHint(9000);
+      }
+      const onView = (e: Event) => e.target instanceof Element && !!e.target.closest('#space, .deep-labels');
+      addEventListener('pointerdown', (e) => {
+        if (!body.classList.contains('opening') || !onView(e)) return;
+        begin();
+        // on a phone a drag clears the screen; this first one should leave the controls there when the finger lifts
+        const back = () => { removeEventListener('pointerup', back); removeEventListener('pointercancel', back); setTimeout(() => phone?.clear(false), 0); };
+        addEventListener('pointerup', back); addEventListener('pointercancel', back);
+      }, true);
+      addEventListener('wheel', (e) => { if (onView(e)) begin(); }, { capture: true, passive: true });
+      addEventListener('keydown', (e) => {
+        // Tab, and the keys that press a button, must still reach the three choices
+        if (['Tab', 'Shift', 'Control', 'Alt', 'Meta'].includes(e.key) || e.ctrlKey || e.metaKey || e.altKey) return;
+        if ((e.key === 'Enter' || e.key === ' ') && (e.target as HTMLElement)?.closest?.('a, button')) return;
+        begin();
+      }, true);
+      // each choice then works the control it names, once this click is over (an open list closes on a click outside it)
+      const choose = (id: string, then: () => void) => $(id).addEventListener('click', () => { begin(); setTimeout(then, 0); });
+      choose('op-look', () => { $('mode-btn').click(); ($('space') as HTMLElement).focus({ preventScroll: true }); });
+      choose('op-goto', () => $('goto-btn').click());
+      choose('op-tour', () => $('tour-btn').click());
       if (document.documentElement.classList.contains('quick')) setTimeout(go, 250);
       addEventListener('keydown', (e) => { if (e.key === 'Enter' && !body.classList.contains('in') && !(e.target as HTMLElement)?.closest?.('a, button')) go(); });
       // Skip ahead cuts to the last moment of the trip, behind a quick dip to black so the view does not lurch
@@ -1642,17 +1783,24 @@ import { groups } from '../lib/nav';
       .menu a:hover b, .menu a:focus-visible b { color: var(--warm); }
       @media (max-width: 980px) { .menu-btn { display: block; } }
 
+      /* ---- the opening: the picture, its name and three choices */
+      .op { display: none; }
+      .poster { display: none; }
+      html.still .poster { display: block; position: fixed; inset: 0; z-index: 1; pointer-events: none; background: #000 url(/img/explore/opening-wide.webp) center / auto 100% no-repeat; transition: opacity .6s ease .3s, visibility 0s .9s; }
+      html.still.drawn .poster { opacity: 0; visibility: hidden; }
+      html.still.quick .loadmark { display: none; }
+      @media (min-width: 1700px), (min-aspect-ratio: 189/100) { html.still .poster { background-image: url(/img/explore/opening-large.webp); } }
+      @media (max-width: 1699px) and (min-aspect-ratio: 189/100) { html.still .poster { background-size: auto 120%; } }
+      @media (max-aspect-ratio: 1/1) { html.still .poster { background-image: url(/img/explore/opening-tall.webp); background-size: 100% auto; } }
+      body.opening .op { display: flex; position: fixed; z-index: 3; left: 0; right: 0; bottom: max(18px, env(safe-area-inset-bottom)); flex-direction: column; align-items: center; gap: 12px; padding: 0 10px; pointer-events: none; }
+      body.opening :is(#controls, #hud, #clock, #minimap, #gen, #crumbs, #scale, #place, #step-back, #margin-tab, #hint) { visibility: hidden; }
+      .op-name { margin: 0; padding: 2px 12px; border-radius: 12px; background: rgb(7 8 13 / .8); font-family: var(--serif); }
+      .op-keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; pointer-events: auto; }
+      .op-keys button { min-height: 44px; padding: 0 16px; border: 1px solid rgb(235 230 219 / .35); border-radius: 22px; background: rgb(7 8 13 / .8); color: var(--ink); font: inherit; cursor: pointer; }
+      .op-keys .op-go { background: var(--warm); border-color: var(--warm); color: #07080d; }
+      @media (max-width: 600px) { .op-name span { display: none; } .op-keys button { padding: 0 10px; font-size: .875rem; } }
+
       /* ---- threshold */
-      .threshold::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 40% 34% at 50% 46%, rgba(0,0,0,.6) 0%, rgba(0,0,0,.34) 60%, rgba(0,0,0,0) 100%); transition: opacity 1s ease; }
-      body.in .threshold::before { opacity: 0; }
-      /* the Sun's warm glow, and the ring's slow breath */
-      .threshold::after { content: ''; position: absolute; left: var(--sx, 50%); top: var(--sy, 46%); width: min(70vmin, 520px); aspect-ratio: 1; translate: -50% -50%; z-index: -1; pointer-events: none; border-radius: 50%; background: radial-gradient(circle, rgba(255,226,170,.55) 0%, rgba(255,190,100,.28) 14%, rgba(255,150,60,.10) 38%, rgba(255,150,60,0) 68%); animation: breathe 7s ease-in-out infinite; transition: opacity .8s ease; }
-      body.in .threshold::after { opacity: 0; animation: none; }
-      @keyframes breathe { 0%, 100% { opacity: .75; scale: .96; } 50% { opacity: 1; scale: 1.04; } }
-      .aperture .ring.outer { animation: ringpulse 7s ease-in-out infinite; }
-      @keyframes ringpulse { 0%, 100% { stroke-opacity: .55; } 50% { stroke-opacity: 1; } }
-      body.calm .threshold::after, body.calm .aperture .ring.outer { animation: none; }
-      @media (prefers-reduced-motion: reduce) { .threshold::after, .aperture .ring.outer { animation: none; } }
       /* the ring sits on the exact middle of the screen, which is where the Sun is: the words above it, the small print below */
       .threshold { position: fixed; inset: 0; z-index: 2; display: grid; grid-template-rows: 1fr auto 1fr; justify-items: center; text-align: center; padding: 64px 24px 24px; transition: opacity 1s ease .2s; }
       .threshold .th-top { align-self: end; padding-bottom: clamp(20px, 4vh, 40px); display: flex; flex-direction: column; align-items: center; }
@@ -1662,19 +1810,8 @@ import { groups } from '../lib/nav';
       .line { font: italic 300 clamp(1rem, .9375rem + .5vw, 1.25rem)/1.5 var(--serif); color: var(--soft); margin: 0; max-width: 26em; }
       /* the planet labels stay off until you are in: they sat under the title, the intro and the Enter ring */
       .deep-labels { transition: opacity .6s ease; } body:not(.arrived) .deep-labels { opacity: 0; }
-      @media (max-height: 520px) { .threshold { padding-top: 62px; padding-bottom: 12px; } .name { font-size: 2.4rem; margin-bottom: .4rem; } .line { font-size: 1rem; margin-bottom: 12px; max-width: 40em; } .threshold .aperture { width: 112px; } .note { margin-top: 10px; } }
-      .aperture { position: relative; width: clamp(150px, 22vmin, 210px); aspect-ratio: 1; display: grid; place-items: center; transition: transform .8s cubic-bezier(.6,0,.3,1), opacity .5s ease .4s; }
-      .aperture svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-      .ring { fill: none; stroke: rgba(241,201,142,.7); stroke-width: .8; vector-effect: non-scaling-stroke; transition: stroke .4s, r .8s cubic-bezier(.6,0,.3,1); }
-      .ring.inner { stroke: rgba(236,231,220,.22); }
-      .ticks line { stroke: rgba(236,231,220,.35); stroke-width: .7; vector-effect: non-scaling-stroke; }
-      .word { font: 400 .9375rem/1 var(--mono); letter-spacing: .32em; text-transform: uppercase; padding-left: .32em; transition: opacity .3s; }
-      .aperture:hover .ring.outer, .aperture:focus-visible .ring.outer { stroke: var(--warm); }
-      .aperture:hover .word, .aperture:focus-visible .word { color: var(--warm); }
-      .aperture:focus-visible { outline: none; }
-      .aperture::after { content: ''; position: absolute; inset: 47%; border-radius: 50%; background: radial-gradient(circle, #fff6e6 0%, rgba(255,214,150,.6) 35%, rgba(255,180,90,0) 70%); opacity: 0; transition: opacity .5s ease .3s, inset .8s cubic-bezier(.6,0,.3,1); }
+      @media (max-height: 520px) { .threshold { padding-top: 62px; padding-bottom: 12px; } .name { font-size: 2.4rem; margin-bottom: .4rem; } .line { font-size: 1rem; margin-bottom: 12px; max-width: 40em; } .note { margin-top: 10px; } }
       .note.small { margin-top: 10px; opacity: .8; }
-      @media (max-width: 600px) { .threshold .aperture { width: 104px; } }
       body.in .note.small { opacity: 0; }
       .note.alt { margin-top: 14px; opacity: .9; } .note.alt a { color: var(--soft); display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; }
       .note { margin: clamp(28px, 5vh, 48px) 0 0; font: 400 1.0625rem/1.5 var(--serif); color: var(--faint); }
@@ -1684,14 +1821,7 @@ import { groups } from '../lib/nav';
       .nope a, .nope-ns a { color: var(--warm); }
       .nope .links a { font: 400 1.0625rem/1 var(--serif); text-decoration: none; border-bottom: 1px solid rgba(241,201,142,.4); padding-bottom: 4px; }
       body.in .name, body.in .line, body.in .note { opacity: 0; transition: opacity .4s ease; }
-      body.in .word { opacity: 0; }
-      body.in .ring.outer { r: 3; } body.in .ring.inner { r: 1; }
-      body.in .ticks { opacity: 0; transition: opacity .3s; }
-      body.in .aperture { transform: translate(var(--dx, 0), var(--dy, 0)) scale(.35); opacity: 0; }
-      body.in .aperture::after { opacity: 1; inset: 42%; }
       body.in .threshold { pointer-events: none; }
-      body.calm .aperture, body.calm .ring, body.calm .aperture::after { transition-duration: .01s !important; }
-      body.calm.in .aperture { transform: none; }
 
       /* ---- the readout and the speed pill, side by side. The full throttle opens above the pill only while you change gear */
       .hud-l { display: flex; align-items: flex-end; gap: 14px; min-width: 0; pointer-events: none; }
@@ -1815,6 +1945,30 @@ import { groups } from '../lib/nav';
       .ride-map[hidden] { display: none; }
       /* a view is a photograph: the small map and the scale step out of it */
       body.viewing .minimap, body.viewing .scale { visibility: hidden; }
+      /* How big is it all: only the picture and its own panel */
+      body.pulling :is(#place, .crumbs, .clock, .minimap, .back-chip, .hud, .controls, .scale, .eta, .coach, .aim, .hint, .view-line, .sys-compare, .pad, .gen, #gen, .tech, .illus, .margin-tab) { visibility: hidden; }
+      .pull { position: fixed; z-index: 30; left: 12px; right: 12px; bottom: max(8px, env(safe-area-inset-bottom)); max-width: 42rem; margin: 0 auto; padding: 8px 12px 4px; border-radius: 14px; background: rgb(7 8 13 / .72); text-align: center; color: var(--ink); }
+      .pull[hidden], .pull-rings[hidden] { display: none; }
+      .pull p { margin: 0; }
+      .pull-top { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; column-gap: 14px; }
+      .pull-wide { font-family: var(--serif); font-size: 1.25rem; line-height: 1.3; }
+      .pull-h { font-size: .875rem; } .pull-h span { color: var(--warm); margin-left: 6px; font-size: .8125rem; }
+      .pull-line { font-size: .8125rem; color: #c9c5bc; }
+      .pull-keys { display: flex; align-items: center; gap: 8px; }
+      .pull input { flex: 1; min-width: 0; accent-color: var(--warm); height: 44px; margin: 0; }
+      .pull-keys button { min-height: 36px; min-width: 44px; padding: 0 12px; border: 1px solid rgb(235 230 219 / .22); border-radius: 18px; background: none; color: var(--ink); font: inherit; font-size: .8125rem; cursor: pointer; }
+      .pull-keys .pull-icon { padding: 0; }
+      .pull-icon::before { content: ''; display: block; margin: auto; width: 12px; height: 12px; background: currentColor; }
+      #pull-play[data-says='Pause']::before { clip-path: polygon(8% 0, 38% 0, 38% 100%, 8% 100%, 8% 0, 62% 0, 92% 0, 92% 100%, 62% 100%, 62% 0); }
+      #pull-play[data-says='Play']::before, #pull-play[data-says='Again']::before { clip-path: polygon(12% 0, 100% 50%, 12% 100%); }
+      #pull-done::before { clip-path: polygon(12% 0, 50% 38%, 88% 0, 100% 12%, 62% 50%, 100% 88%, 88% 100%, 50% 62%, 12% 100%, 0 88%, 38% 50%, 0 12%); }
+      @media (max-width: 600px), (max-height: 500px) {
+        .pull-line, .pull-keys .pull-step { display: none; }
+        .pull-keys button { min-height: 44px; border: 0; }
+      }
+      .pull-rings { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; overflow: visible; }
+      .pull-rings circle { fill: none; stroke: var(--warm); stroke-width: 1.25; }
+      .pull-rings text { fill: var(--ink); font-size: 13px; text-anchor: middle; paint-order: stroke; stroke: #07080d; stroke-width: 3px; }
       .view-line { position: fixed; left: 20px; right: 20px; bottom: 96px; width: fit-content; max-width: calc(100% - 40px); margin: 0 auto; padding: 8px 12px; border-radius: 10px; background: rgb(7 8 13 / .72); text-align: center; font-size: .875rem; line-height: 1.4; color: var(--ink); text-shadow: 0 0 6px #000, 0 0 2px #000; pointer-events: none; opacity: 0; transition: opacity .6s; }
       .view-line.show { opacity: 1; }
       body.coaching .view-line { bottom: 150px; } /* above the first-visit tips, which stand in the same place */
@@ -2121,7 +2275,7 @@ import { groups } from '../lib/nav';
 
       @media (prefers-reduced-motion: reduce) {
         .ticks { animation: none; }
-        .aperture, .ring, .aperture::after { transition-duration: .01s !important; }
+        .aperture, .ring { transition-duration: .01s !important; }
         body.in .aperture { transform: none; }
       }
 

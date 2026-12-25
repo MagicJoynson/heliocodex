@@ -20,19 +20,23 @@ export interface View {
   stand:
     | { kind: 'horizon'; height: number /* km */; above: number /* degrees from the horizon to the subject's middle */; low: number /* degrees the middle of the picture lies under the subject */; aside?: number; round?: number }
     | { kind: 'rings'; radii: number; lift: number; round: number }
-    | { kind: 'pair'; radii: number; off: number /* times the distance between them */ };
+    | { kind: 'pair'; radii: number; off: number /* times the distance between them */ }
+    | { kind: 'spot'; height: number /* km straight above Jupiter's Great Red Spot */ }
+    | { kind: 'sunrise'; radii: number; behind: number /* degrees off the line from the Sun */; dip: number /* degrees the look lies below it */ };
 }
 
 export const VIEWS: View[] = [
   { id: 'earthrise', name: 'Earthrise', from: 'moon', at: 'earth', lens: 13, lift: 1.8, noLamps: true, time: '1968-12-24T16:38:00Z', why: 'The Earth on the day Apollo 8’s crew photographed it rising over the Moon', stand: { kind: 'horizon', height: 1700, above: 4, low: 1.2, aside: 1.6 } },
+  { id: 'earth-sunrise', name: 'Earth sunrise', from: 'earth', at: 'earth', lens: 55, why: 'The Sun coming up past the edge of the Earth, seen from about 10,000 km above it', stand: { kind: 'sunrise', radii: 2.6, behind: 23.6, dip: 9 } },
+  { id: 'great-red-spot', name: 'Great Red Spot', from: 'jupiter', at: 'jupiter', lens: 55, why: 'A storm wider than the Earth, 21 degrees south of Jupiter’s equator', stand: { kind: 'spot', height: 41_000 } },
   { id: 'saturn-rings', name: 'Under Saturn’s rings', from: 'saturn', at: 'saturn', lens: 62, why: 'The rings are 270,000 km across, and mostly only about 10 m thick', stand: { kind: 'rings', radii: 2.5, lift: 7, round: 62 } },
   { id: 'jupiter-from-io', name: 'Jupiter from Io', from: 'io', at: 'jupiter', lens: 42, orbitHours: 42.5, why: 'From Io, Jupiter is nearly forty full Moons wide', stand: { kind: 'horizon', height: 1800, above: 14, low: 3 } },
-  { id: 'saturn-from-iapetus', name: 'Saturn from Iapetus', from: 'iapetus', at: 'saturn', lens: 8, orbitHours: 1904, trailing: true, why: 'Its tilted path gives Iapetus a view of the rings the inner moons never get', stand: { kind: 'horizon', height: 700, above: 2.6, low: 1 } },
+  { id: 'saturn-from-iapetus', name: 'Saturn from Iapetus', from: 'iapetus', at: 'saturn', lens: 8, orbitHours: 1904, trailing: true, why: 'Its tilted path gives Iapetus a view of the rings the inner moons never get', stand: { kind: 'horizon', height: 3000, above: 2.6, low: 1 } },
   { id: 'neptune-from-triton', name: 'Neptune from Triton', from: 'triton', at: 'neptune', lens: 24, orbitHours: 141, why: 'Triton is the only large moon that goes round its planet backwards', stand: { kind: 'horizon', height: 1400, above: 7, low: 1.5, round: 90 } },
   { id: 'pluto-and-charon', name: 'Pluto and Charon', from: 'pluto', at: 'charon', lens: 32, orbitHours: 153.3, why: 'Charon is half Pluto’s width, and they always show each other the same face', stand: { kind: 'pair', radii: 4.4, off: 22 } },
 ];
 
-export interface Where { pos: (id: string) => V3; radius: (id: string) => number; sun: () => V3; ringPole: () => V3; north: V3; tall: () => boolean }
+export interface Where { pos: (id: string) => V3; radius: (id: string) => number; sun: () => V3; ringPole: () => V3; spot: () => V3; north: V3; tall: () => boolean }
 export interface Stand { eye: V3; look: V3; up: V3 }
 
 const turned = (v: V3, axis: V3, deg: number): V3 => {
@@ -75,6 +79,17 @@ export function standAt(v: View, w: Where): Stand {
     const up = square(turned(scale(down, -1), look, 12), look, w.north);
     look = norm(add(look, scale(up, 0.1))); // the planet sits low, the rings sweep over
     return { eye, look, up: square(up, look, w.north) };
+  }
+  if (s.kind === 'spot') {
+    const out = w.spot(), eye = add(from, scale(out, w.radius(v.from) + s.height * 1000));
+    return { eye, look: scale(out, -1), up: square(w.north, out, w.north) };
+  }
+  if (s.kind === 'sunrise') {
+    // over the night side, just far enough round that the Sun is coming past the edge
+    const sun = norm(sub(w.sun(), from)), north = square(w.north, sun, w.north), t = s.behind * D, d = s.dip * D;
+    const eye = add(from, scale(sub(scale(north, Math.sin(t)), scale(sun, Math.cos(t))), w.radius(v.from) * s.radii));
+    const look = norm(sub(scale(sun, Math.cos(d)), scale(north, Math.sin(d))));
+    return { eye, look, up: square(north, look, w.north) };
   }
   // close behind the nearer one, the other beyond its edge, seen from the Sun's side of the line between them
   const line = norm(sub(at, from)), side = square(norm(sub(w.sun(), from)), line, w.north);

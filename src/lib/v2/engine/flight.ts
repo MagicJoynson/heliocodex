@@ -136,6 +136,12 @@ export function createFlight(canvas: HTMLElement) {
   let pushPeak = 0; // the fastest you went while pushing, so coasting is judged against it
   let coasting = false; // in a warp gear, letting go: still gliding
 
+  // ---- left alone, the view turns gently round what it is looking at. It holds nothing over from frame to frame but the
+  // time since you last did anything, so there is no speed to get stuck: any touch puts that back to nought and it stops
+  const DRIFT_AFTER = 10, DRIFT_EASE = 4, DRIFT_RATE = 0.009; // seconds, seconds, radians a second (half a degree)
+  let idle = 0;
+  for (const e of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'wheel', 'keydown', 'keyup', 'click', 'focusin']) addEventListener(e, () => { idle = 0; }, { capture: true, passive: true });
+
   // ---- orbit state
   let focus: Focus = { centre: () => [0, 0, 0], radius: 0 };
   let dir: V3 = [0, 0, 1]; // from the focus to the camera
@@ -448,6 +454,8 @@ export function createFlight(canvas: HTMLElement) {
    */
   function step(dt: number, wall: number, near: { centre: V3; radius: number; ground: (dir: V3) => number; /** a gas giant: how low you may fly, metres */ floor?: number; /** metres along a direction to the surface of the first body in the way (Infinity if none) */ ahead?: (dir: V3) => number }) {
     nearNow = near;
+    // on a trip, held or flying yourself, or with Go to or the Codex open over the view, the wait has not begun
+    if (mode !== 'orbit' || ['sheet-open', 'margin-open'].some((c) => document.body.classList?.contains(c))) idle = 0;
     // ---- keys in orbit and cruise: turn and zoom at a steady, gentle rate
     const k = (c: string) => keys.has(c);
     const fast = k('ShiftLeft') || k('ShiftRight') ? 2.5 : 1;
@@ -508,6 +516,9 @@ export function createFlight(canvas: HTMLElement) {
         }
       }
     } else if (mode === 'orbit') {
+      // nothing held and nothing still moving, and far enough off that the ground does not slide past underfoot
+      const still = !reduced && !pointers.size && !keys.size && !look.dx && !look.dy && !stick.dx && !stick.dy && !spin.az && !spin.el && zoomBy === 1 && Math.abs(distGoal - dist) <= dist * 1e-3 && !(focus.radius > 0 && dist < focus.radius * 1.5);
+      idle = still ? idle + Math.min(wall, 0.1) : 0;
       // turning: a drag or the arrows
       const turnRate = 1.1 * fast * wall; // radians a second
       let az = (k('ArrowLeft') ? 1 : 0) - (k('ArrowRight') ? 1 : 0);
@@ -548,6 +559,7 @@ export function createFlight(canvas: HTMLElement) {
         spin.az *= f; spin.el *= f;
         if (Math.abs(spin.az) + Math.abs(spin.el) < 0.01) spin = { az: 0, el: 0 };
       }
+      if (still && idle > DRIFT_AFTER) az += DRIFT_RATE * THREE.MathUtils.smoothstep(idle, DRIFT_AFTER, DRIFT_AFTER + DRIFT_EASE) * Math.min(wall, 0.1);
       if (az || el) {
         const was = dir;
         dir = turn(dir, az, el);
@@ -827,12 +839,17 @@ export function createFlight(canvas: HTMLElement) {
     release() { drift = 0; if (mode === 'idle') mode = 'orbit'; },
     /** the held view turns slowly about its focus (radians a second); 0 holds it still. Off with reduced motion. */
     setDrift(v: number) { drift = v; },
+    /** what the view is about from now on, seen from where the camera already is: nothing moves or turns */
+    takeFocus(f: Focus) {
+      const r = sub(pos, f.centre());
+      focus = f; loCap = Infinity; calm = null; dir = clampEl(norm(r)); dist = distGoal = len(r);
+    },
     /** look at a focus from a side and distance at once, without moving there */
-    orbitAt(f: Focus, d: number, side: V3, hold = false) {
+    orbitAt(f: Focus, d: number, side: V3, hold = false, up: V3 = UP) {
       focus = f; loCap = Infinity; calm = null; dir = clampEl(norm(side)); dist = distGoal = d; cr = null; mode = hold ? 'idle' : 'orbit';
       const p = add(f.centre(), scale(dir, d));
       pos[0] = p[0]; pos[1] = p[1]; pos[2] = p[2];
-      lookAlong(scale(dir, -1), UP);
+      lookAlong(scale(dir, -1), up);
     },
     /** stand at a point looking a given way, held there, with the picture's top towards `up` */
     standAt(eye: V3, look: V3, up: V3) {

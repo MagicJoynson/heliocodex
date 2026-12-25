@@ -13,8 +13,13 @@ for (const name of ['vec', 'flight']) {
 }
 // the little of a browser that the controls listen to
 const deaf = () => {};
-const canvas = { addEventListener: deaf, removeEventListener: deaf, setPointerCapture: deaf, getBoundingClientRect: () => ({ left: 0, top: 0, width: 1280, height: 800 }), clientWidth: 1280, clientHeight: 800, style: {} };
-Object.assign(globalThis, { window: globalThis, self: globalThis, addEventListener: deaf, removeEventListener: deaf, innerWidth: 1280, innerHeight: 800, devicePixelRatio: 1, matchMedia: () => ({ matches: false, addEventListener: deaf }), document: { addEventListener: deaf, activeElement: null, body: {} } });
+/** what the controls listen for on the page as a whole, so that a touch can be made here */
+const heard = new Map();
+const listen = (type, f) => { if (!heard.has(type)) heard.set(type, []); heard.get(type).push(f); };
+const fire = (type, e = {}) => { for (const f of heard.get(type) ?? []) f({ type, ...e }); };
+const onCanvas = new Map();
+const canvas = { addEventListener: (type, f) => { if (!onCanvas.has(type)) onCanvas.set(type, []); onCanvas.get(type).push(f); }, hasPointerCapture: () => true, removeEventListener: deaf, setPointerCapture: deaf, getBoundingClientRect: () => ({ left: 0, top: 0, width: 1280, height: 800 }), clientWidth: 1280, clientHeight: 800, style: {} };
+Object.assign(globalThis, { window: globalThis, self: globalThis, addEventListener: listen, removeEventListener: deaf, innerWidth: 1280, innerHeight: 800, devicePixelRatio: 1, matchMedia: () => ({ matches: false, addEventListener: deaf }), document: { addEventListener: deaf, activeElement: null, body: {} } });
 
 const { createFlight } = await import(pathToFileURL(join(tmp, 'flight.mjs')).href);
 const { add, sub, scale, norm, len, dot, AU } = await import(pathToFileURL(join(tmp, 'vec.mjs')).href);
@@ -123,6 +128,91 @@ for (const from of names) {
   trips++;
   worst = { rate: Math.max(worst.rate, peak), step: Math.max(worst.step, jolt) };
   if (flight.mode !== 'orbit' || peak > MAX_RATE || jolt > MAX_STEP) bad.push(`${from} to the far distance: turned at ${peak.toFixed(0)} a second, jumped by ${jolt.toFixed(1)}, ${flight.mode}`);
+}
+// ---- left alone, the view turns gently; it must never carry on once anything is touched
+{
+  const fails = [], deg = (a, b) => (Math.acos(Math.max(-1, Math.min(1, dot(a, b)))) * 180) / Math.PI;
+  const touch = (type, e) => { for (const f of onCanvas.get(type) ?? []) f({ type, button: 0, buttons: 1, pointerId: 1, pointerType: 'mouse', preventDefault: deaf, ...e }); fire(type, e); };
+  /** a fresh view circling the Earth from `out` radii */
+  const circling = (out = 4) => {
+    heard.clear(); onCanvas.clear();
+    const flight = createFlight(canvas), p = PLACES.earth, near = { centre: p.centre(), radius: p.radius, ground: () => 0 };
+    flight.orbitAt(p, p.radius * out, lit(p.centre(), 40));
+    const run = (secs) => { for (let i = 0; i < secs * 60; i++) flight.step(1 / 60, 1 / 60, near); };
+    const side = () => norm(sub(flight.pos, p.centre()));
+    /** degrees turned over `secs` */
+    const turned = (secs) => { const a = side(); run(secs); return deg(a, side()); };
+    run(1 / 60);
+    return { flight, run, turned };
+  };
+  const want = (what, ok) => { if (!ok) fails.push(what); };
+  {
+    const v = circling();
+    want('nothing moves for ten seconds', v.turned(9.8) < 1e-3);
+    v.run(8);
+    const rate = v.turned(10) / 10;
+    want(`then it turns gently (${rate.toFixed(2)} degrees a second)`, rate > 0.2 && rate < 0.6);
+    for (const [type, e] of [['pointermove', {}], ['pointerdown', {}], ['wheel', { deltaY: 0, deltaMode: 0 }], ['keydown', { code: 'ShiftLeft', key: 'Shift', target: null }], ['click', {}], ['focusin', {}]]) {
+      v.run(20);
+      fire(type, e);
+      want(`a ${type} stops it at once and for ten seconds`, v.turned(9.8) < 1e-3);
+    }
+    v.run(600);
+    const late = v.turned(10) / 10;
+    want('ten minutes later it is no faster', late < 0.6);
+    // a tab left in the background comes back with one enormous step
+    const a = norm(sub(v.flight.pos, PLACES.earth.centre()));
+    v.flight.step(30, 30, { centre: PLACES.earth.centre(), radius: PLACES.earth.radius, ground: () => 0 });
+    want('one long step does not throw it round', deg(a, norm(sub(v.flight.pos, PLACES.earth.centre()))) < 0.1);
+  }
+  {
+    // after a drag it comes to rest, and stays at rest until the wait is over
+    const v = circling();
+    touch('pointerdown', { clientX: 600, clientY: 400 });
+    for (let i = 1; i <= 20; i++) { touch('pointermove', { clientX: 600 + i * 15, clientY: 400 }); v.run(1 / 60); }
+    touch('pointerup', { clientX: 900, clientY: 400 });
+    v.run(1.5);
+    want('a drag has come to rest after a second and a half', v.turned(7) < 1e-3);
+  }
+  {
+    // a finger held down, still
+    const v = circling();
+    touch('pointerdown', { clientX: 600, clientY: 400 });
+    v.run(1);
+    want('a finger held still is not being left alone', v.turned(40) < 1e-3);
+  }
+  {
+    const v = circling();
+    v.flight.setReduced(true);
+    want('never with less motion asked for', v.turned(60) < 1e-3);
+  }
+  {
+    const v = circling();
+    v.run(30);
+    v.flight.setReduced(true);
+    want('asking for less motion stops it there and then', v.turned(30) < 1e-3);
+  }
+  want('not low over the ground, where it would slide past underfoot', circling(1.2).turned(60) < 1e-3);
+  for (const panel of ['sheet-open', 'margin-open']) {
+    const v = circling();
+    document.body.classList = { contains: (c) => c === panel };
+    want(`no turning while a panel is open (${panel})`, v.turned(60) < 1e-3);
+    delete document.body.classList;
+  }
+  {
+    // closing How big is it all: the view takes hold of a real thing again without the camera moving
+    const v = circling();
+    const point = world(add(v.flight.pos, [1e6, 0, 0]), 0);
+    v.flight.orbitAt(point, 1e6, [-1, 0, 0]);
+    v.flight.setDrift(0);
+    const was = [...v.flight.pos];
+    v.flight.takeFocus(PLACES.earth);
+    v.run(1 / 60);
+    want('taking a new focus does not move the camera', len(sub(v.flight.pos, was)) < 1);
+    want('and distances are to that thing again', Math.abs(v.flight.dist - len(sub(was, PLACES.earth.centre()))) < 1);
+  }
+  if (fails.length) { console.error(`Drift check failed:\n  ${fails.join('\n  ')}`); process.exit(1); }
+  console.log('Drift OK: turns only when left alone, and stops at any touch.');
 }
 console.log(`Flight: ${trips} trips; fastest turn ${worst.rate.toFixed(0)} degrees a second, sharpest change ${worst.step.toFixed(1)} a frame.`);
 if (bad.length) { console.error(`Flight check failed on ${bad.length} trips:\n  ${bad.slice(0, 25).join('\n  ')}`); process.exit(1); }

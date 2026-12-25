@@ -29,8 +29,11 @@ export function createPost(renderer: THREE.WebGPURenderer, o: PostOptions) {
   pipeline.outputNode = fxaa(renderOutput(lit, THREE.NoToneMapping, THREE.SRGBColorSpace));
   let w = 0, h = 0;
   const size = new THREE.Vector2();
+  const full = strength.value;
   return {
     exposure,
+    /** how much of the glow round bright things, from none (0) to all of it (1) */
+    glow(share: number) { strength.value = full * share; },
     /** match the picture to the canvas's drawing size */
     fit() {
       renderer.getDrawingBufferSize(size);

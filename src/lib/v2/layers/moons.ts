@@ -82,6 +82,8 @@ export interface MoonsLayer extends Layer {
   ready(id: string): boolean;
   /** A composed view from this moon (null when it is over): its ball is drawn finely, and no moon is shown as a glint. */
   composed(from: string | null): void;
+  /** Draw unresolved moons as small sharp discs, not points with a glow. */
+  crisp(on: boolean): void;
   /** Stop drawing one moon here, because the engine is now drawing its real surface. */
   hide(id: string, hidden?: boolean): void;
   /** Tell the layer how tall the view is in CSS pixels and its vertical field of view, for sizing. */
@@ -124,7 +126,10 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
   const d = sub(uv(), 0.5);
   const r2 = dot(d, d).mul(4);
   const fall = exp(r2.mul(-5)).add(exp(r2.mul(-1.2)).mul(0.25)).mul(max(float(0), float(1).sub(r2)));
-  pmat.colorNode = vec4(c.xyz.mul(fall), 1);
+  // beside a great planet seen large, soft points read as blurred stars: there they are drawn as small sharp discs
+  const crisp = uniform(0);
+  const disc = max(float(0), float(1).sub(r2)).mul(3).min(1);
+  pmat.colorNode = vec4(c.xyz.mul(mix(fall, disc, crisp)), 1);
   const points = new THREE.Sprite(pmat);
   points.count = n;
   points.frustumCulled = false;
@@ -321,6 +326,7 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
       look[q] = alpha * tint; look[q + 1] = alpha * tint; look[q + 2] = alpha;
       b = Math.min(b, 40);
       look[q + 3] = (Math.min(8, Math.max(1.6, 1.6 + Math.sqrt(b) * 2.6)) * 2.2) / px;
+      if (crisp.value) look[q + 3] = Math.min(6, Math.max(3, 3 + Math.sqrt(b))) / px;
       if (ball) {
         ball.visible = asBall > 0;
         ball.userData.shade = shade;
@@ -342,6 +348,7 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
   return {
     want: wantMap,
     ready: (id) => mapped.get(id)?.state !== 'loading',
+    crisp(on) { crisp.value = on ? 1 : 0; },
     composed(from) {
       fromOurMoon = from === 'moon';
       points.visible = !from;
