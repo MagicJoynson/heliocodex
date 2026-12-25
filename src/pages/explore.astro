@@ -341,7 +341,7 @@ import { groups } from '../lib/nav';
     </div>
     <div class="aim" id="aim" hidden aria-hidden="true"><b id="aim-n"></b><span id="aim-d"></span><i>Click to fly there</i><button type="button" class="aim-go" id="aim-go">Fly here</button></div>
     <p class="view-line" id="view-line" aria-hidden="true"></p>
-    <svg class="pull-rings" id="pull-rings" aria-hidden="true" hidden></svg>
+    <svg class="pull-rings" id="pull-rings" aria-hidden="true" {...{ hidden: '' }}></svg>
     <section class="pull" id="pull" hidden aria-label="How big is it all">
       <p class="pull-top"><span class="pull-wide" id="pull-wide"></span><span class="pull-h"><b id="pull-name"></b> <span id="pull-kind"></span></span></p>
       <p class="pull-line" id="pull-line"></p>
@@ -650,7 +650,7 @@ import { groups } from '../lib/nav';
         requestAnimationFrame(draw);
       }
       let world: Awaited<ReturnType<typeof createWorld>>;
-      let pullNow: { s: number; playing: boolean; metres: number; waiting: boolean } | undefined, pullStop = -1;
+      let pullNow: { s: number; playing: boolean; metres: number; waiting: boolean; rings?: { x: number; y: number; r: number; a: number; name: string }[] } | undefined, pullStop = -1;
       const drawRings = (rings: { x: number; y: number; r: number; a: number; name: string }[]) => {
         const svg = $('pull-rings') as unknown as SVGSVGElement;
         while (svg.children.length < rings.length) { const g = document.createElementNS(svg.namespaceURI, 'g'); g.append(document.createElementNS(svg.namespaceURI, 'circle'), document.createElementNS(svg.namespaceURI, 'text')); svg.append(g); }

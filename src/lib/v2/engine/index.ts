@@ -71,10 +71,6 @@ export interface Engine {
   flyTo(view: View, opts?: { secs?: number }): Promise<void>;
   /** Go to one of the composed views worth seeing. False if there is none of that name. */
   showView(id: string): boolean;
-  /** The first picture for someone who named no place: Saturn, lit as it is now. */
-  opening(): void;
-  /** The reader has begun: the clock and the moons go back to normal. */
-  endOpening(): void;
   /** "How big is it all": stand at its start (or leave it where it is); then move along it, or let it run */
   pullBack(on: boolean): void;
   pullLift(share: number): void;
