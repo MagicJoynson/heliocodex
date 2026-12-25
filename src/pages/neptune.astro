@@ -2,6 +2,7 @@
 import ObjectBar from '../components/ObjectBar.astro';
 import Byline from '../components/Byline.astro';
 import Crumbs from '../components/Crumbs.astro';import PlanetSheet from '../components/PlanetSheet.astro';
+import PlanetPhoto from '../components/PlanetPhoto.astro';
 import WorldGlance from '../components/WorldGlance.astro';
 import { MOONS_AS_OF_TEXT, moonCount } from '../data/moon-counts';
 import '@fontsource-variable/big-shoulders-display/wght';
@@ -39,6 +40,8 @@ const rows: [string, string][] = [
   </section>
 
   <PlanetSheet world="neptune" name="Neptune" />
+
+  <PlanetPhoto world="neptune" />
 
   <section class="beat" data-p="0.17">
     <div class="copy">

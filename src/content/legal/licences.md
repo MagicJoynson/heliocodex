@@ -32,7 +32,7 @@ You may share a link to any page, quote short extracts with credit to Heliocodex
 
 ## 2. Photographs and images
 
-The photographs on the planet pages are from NASA missions and photographers. Each has its credit under it, and every one is listed with its mission on the [sources](/sources) page.
+Most of the photographs on the planet pages are from NASA missions and photographers. Two are not NASA's own: the large picture of Jupiter was made by Kevin M. Gill from pictures taken by NASA's Juno spacecraft and is used under CC BY, and the one of Uranus, from the Webb telescope, comes by way of ESA/Webb and is used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Each has its credit under it, and every one is listed with its mission on the [sources](/sources) page.
 
 **How NASA material may be used.** NASA's media guidelines say NASA content is generally not subject to copyright in the United States, and that it may be used for educational or informational purposes, including web pages, as long as NASA is acknowledged as the source. They say it must not be used to suggest that NASA endorses a product, service or organisation, and that NASA's insignia, logotype and seal are not in the public domain and need NASA's approval. JPL's policy asks for a credit such as "Courtesy NASA/JPL-Caltech" unless the caption says otherwise. We follow both: each image carries the credit that came with it, no NASA or JPL logo is used anywhere on the site, and the [terms](/terms) and the foot of every page say that Heliocodex is independent of NASA.
 
@@ -51,6 +51,8 @@ The photographs on the planet pages are from NASA missions and photographers. Ea
 **Uranus and Neptune in their true colours.** On the Solar System page these two pictures are cut from figure 8 of Irwin and others, [Monthly Notices of the Royal Astronomical Society 527 (2024)](https://doi.org/10.1093/mnras/stad3761), which is shared under the [Creative Commons Attribution 4.0 International licence](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0). We cut out each globe and blackened the sky round it.
 
 **Pictures from ESA's Rosetta mission.** The three pictures of comet 67P are from the Rosetta navigation camera and are shared by the European Space Agency under the [Creative Commons Attribution-ShareAlike 3.0 IGO licence](https://creativecommons.org/licenses/by-sa/3.0/igo/) (CC BY-SA 3.0 IGO). They are credited "ESA/Rosetta/NAVCAM". The one that opens the page is cropped, made smaller and darkened to black round the comet; the close view of its cliffs is made smaller; the third is only recompressed. Our copies are shared under the same licence. If you adapt one, you must share your version under the same licence and say what you changed. ESA does not endorse Heliocodex.
+
+**The picture of Jocelyn Bell Burnell.** The photograph on the Discovery page was taken by [Roger W Haworth](https://www.flickr.com/photos/rhaworth/5136861403) in 1967 and is shared under the [Creative Commons Attribution-ShareAlike 2.0 licence](https://creativecommons.org/licenses/by-sa/2.0/) (CC BY-SA 2.0). We cropped it to the face and made it smaller. Our copy is shared under the same licence, so if you adapt it you must share your version under that licence and say what you changed.
 
 **Pictures with more than one agency in the credit.** Some NASA pictures also credit a partner, such as the German Aerospace Center (DLR) on some pictures from Dawn and Galileo. We show the credit exactly as NASA gives it.
 
@@ -220,6 +222,8 @@ We update this page when we add a new source, picture or tool, and change the da
 - **25 December 2026, later.** Replaced the pictures of the Moon taken from the Lunar Reconnaissance Orbiter camera website, whose terms ask for permission for commercial use, with pictures from Galileo and Apollo 16.
 - **25 December 2026.** Added the credits for the pictures now at the top of some star pages.
 - **25 December 2026.** New maps of Mimas, Tethys, Enceladus and Rhea in the 3D view, from copies labelled public domain, and a fresh copy of the Ceres map.
+- **25 December 2026.** Added portraits to the Discovery page, and the licence of the one that is shared under CC BY-SA.
+- **25 December 2026.** Added a large picture to the page of each planet and the Sun, and said which two are used under Creative Commons licences.
 - **24 December 2026, evening.** The bright stars behind the planet scenes are now drawn from the HYG database in place of the Yale Bright Star Catalogue, which states no open licence. Added the Milky Way glow and two processed pictures, took out a typeface the site does not use, and noted when the licences were last read.
 - **24 December 2026, later.** Added the pages about planets round other stars: their figures from exoplanet.eu, and the picture of HR 8799 from the International Gemini Observatory.
 - **24 December 2026.** Added the Extrasolar Planets Encyclopaedia (exoplanet.eu) as the source of the stars with known planets marked in the 3D view.

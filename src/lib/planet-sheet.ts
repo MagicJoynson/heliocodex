@@ -17,8 +17,8 @@ const GIANT_DAY: Record<string, string> = {
 
 /** Temperatures, from the NSSDC fact sheets (Mercury's range from NASA Science's "Mercury facts"): for the giants, the air where its pressure is the same as at sea level here. */
 export const TEMPS: Record<string, { value: string; note: string; short: string; kind: string }> = {
-  sun: { value: 'About 5,500 °C', short: 'about 5,500 °C', note: 'At the visible surface. The core is about 15 million °C.', kind: 'visible surface' },
-  mercury: { value: '−180 to 430 °C', short: '−180 to 430 °C', note: 'Night to day at the ground. With almost no air, the heat escapes as soon as the Sun sets.', kind: 'ground, night to day' },
+  sun: { value: 'About 5,500\u00a0°C', short: 'about 5,500 °C', note: 'At the visible surface. The core is about 15 million °C.', kind: 'visible surface' },
+  mercury: { value: '−180 to 430\u00a0°C', short: '−180 to 430 °C', note: 'Night to day at the ground. With almost no air, the heat escapes as soon as the Sun sets.', kind: 'ground, night to day' },
   venus: { value: '464 °C', short: '464 °C', note: 'At the ground, day and night: hotter than Mercury, under its thick air.', kind: 'ground' },
   earth: { value: '15 °C', short: '15 °C', note: 'Averaged over the whole surface and the whole year.', kind: 'mean surface' },
   mars: { value: '−59 °C', short: '−59 °C', note: 'Averaged over the surface. A summer afternoon at the equator can pass 20 °C.', kind: 'mean surface' },

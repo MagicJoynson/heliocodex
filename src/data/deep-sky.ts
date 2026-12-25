@@ -548,7 +548,7 @@ export const DEEP_SKY: DeepSky[] = [
         title: 'What it is',
         paras: [
           'The Small Magellanic Cloud is a dwarf galaxy, the more petite twin of the Large Magellanic Cloud. The two are among our closest galaxy neighbours. Both are oddly shaped, which ESO puts down to their interactions with each other and with the Milky Way.',
-          'The picture shows millions of its stars, seen in infrared light that passes through the galaxy’s dust. Most of its stars formed more recently than those in larger neighbouring galaxies. The very bright ball at the right of the picture is the globular cluster 47 Tucanae, which is much closer to us than the galaxy itself.',
+          'The picture below shows millions of its stars, seen in infrared light that passes through the galaxy’s dust. Most of its stars formed more recently than those in larger neighbouring galaxies. The very bright ball at the right of it is the globular cluster 47 Tucanae, which is much closer to us than the galaxy itself.',
         ],
       },
     ],
@@ -4241,7 +4241,7 @@ export const DEEP_SKY: DeepSky[] = [
     name: 'Messier 80',
     kind: 'Globular cluster',
     summary: 'Messier 80 is a globular cluster in Scorpius, over 27,000 light years away and one of the densest, with several hundred thousand stars.',
-    lead: 'One of the densest globular clusters.',
+    lead: 'In 1860 a new star flared up inside this tightly packed ball of stars, and faded again. Hubble helped to find the burnt-out star that did it.',
     constellation: 'Scorpius',
     m: 80,
     ly: 27000,
@@ -4259,6 +4259,13 @@ export const DEEP_SKY: DeepSky[] = [
         ],
       },
       {
+        title: 'The star that flared in 1860',
+        paras: [
+          'In 1860 a nova was seen in Messier 80. A nova happens when a white dwarf, the burnt-out core of a star, draws hydrogen off a close companion until the hydrogen on its surface explodes. NASA says Hubble’s ultraviolet pictures helped astronomers find the hot, faint star that was left.',
+          'NASA also says it holds more than twice as many blue stragglers, stars that look too young for their cluster, as the other globular clusters Hubble has surveyed.',
+        ],
+      },
+      {
         title: 'The picture',
         paras: [
           'This is a Hubble picture. The bright orange stars are red giants: stars about as heavy as the Sun that are near the end of their lives.',
@@ -4272,6 +4279,7 @@ export const DEEP_SKY: DeepSky[] = [
     },
     lessons: ['star-clusters'],
     sources: [
+      { label: 'NASA, Hubble’s Messier catalogue: Messier 80', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-80/' },
       { label: 'NOIRLab, image noao-m80: M80', url: 'https://noirlab.edu/public/images/noao-m80/' },
       { label: 'ESA/Hubble, opo9926a: Hubble images a swarm of ancient stars', url: 'https://esahubble.org/images/opo9926a/' },
     ],
@@ -4864,6 +4872,7 @@ export const DEEP_SKY: DeepSky[] = [
     lead: 'Also called the Seven Sisters: hot, bright stars lit up in a blue haze of dust.',
     constellation: 'Taurus',
     m: 45,
+    ly: 445,
     also: 'M45 Messier 45 Pleiades Seven Sisters Subaru open cluster Taurus',
     cells: [
       { key: 'distance', value: 'About 445', unit: 'light years', note: 'NASA’s figure, which it says is not universally agreed. Radio measurements give 136.2 ± 1.2 parsecs, about 444 light years (Melis and others 2014).' },
@@ -5084,11 +5093,11 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-87',
-    checked: { what: 'Distance and size', on: '24 December 2026' },
+    checked: { what: 'Distance and size', on: '24 December 2026', by: 'NASA’s pages' },
     name: 'Messier 87',
     kind: 'Elliptical galaxy',
     summary: 'Messier 87 is a giant elliptical galaxy in the constellation Virgo, about 54 million light years away, with a black hole at its centre that fires out a jet.',
-    lead: 'The giant at the heart of the Virgo Cluster, with a blue jet shooting from its core.',
+    lead: 'The giant at the heart of the Virgo Cluster, and home of the first black hole ever pictured.',
     constellation: 'Virgo',
     m: 87,
     ly: 54000000,
@@ -5108,16 +5117,24 @@ export const DEEP_SKY: DeepSky[] = [
         ],
       },
       {
+        title: 'Its black hole',
+        paras: [
+          'On 10 April 2019 the Event Horizon Telescope team published the picture at the top of this page, the first ever made of a black hole. Radio telescopes far apart, in Hawaii, Arizona, Mexico, Chile and Spain among other places, watched the centre of M87 together in 2017, at a wavelength of 1.3 millimetres. Their signals were combined as if they came from one dish as wide as the Earth.',
+          'The dark middle is the black hole’s shadow. The glow round it comes from very hot matter close by, and its light is bent by gravity. The black hole itself is smaller than the shadow: ESO says its edge, the event horizon, is just under 40 billion kilometres across, and the shadow about two and a half times as wide. Its mass is about 6.5 billion times that of the Sun.',
+          'Seen from here, the ring is about 40 microarcseconds across. ESO compares that to the length of a credit card on the Moon.',
+        ],
+      },
+      {
         title: 'What stands out',
         paras: [
-          'At the centre of M87 sits a supermassive black hole. Gas falls towards it, and the energy released is thrown back out as a stream of subatomic particles moving at close to the speed of light. This is the jet, and in the picture it shows up as a blue streak pointing away from the core.',
+          'Gas falls towards the black hole at the centre of M87, and the energy released is thrown back out as a stream of subatomic particles moving at close to the speed of light. This is the jet, and in the Hubble pictures it shows up as a blue streak pointing away from the core.',
           'M87 also has a huge crowd of globular clusters, which are tight balls of very old stars. ESA/Hubble says there are 13,000. NASA says roughly 15,000. Either way it is far more than the Milky Way’s 150 or so, which is NASA’s figure. Both agencies say M87 may have gathered some of them by pulling them from dwarf galaxies nearby, which today seem to have none of their own.',
         ],
       },
       {
-        title: 'The picture',
+        title: 'The galaxy itself',
         paras: [
-          'The picture was made from Hubble data taken in 2003 and 2006 with its Advanced Camera for Surveys, through three filters: blue (475 nanometres), visible (606) and infrared (814). The yellow glow comes from billions of stars that are too faint to pick out one by one. The star-like dots scattered across the field include the globular clusters. The field is about 3 arcminutes wide.',
+          'This photograph was taken in 2014 from Kitt Peak in Arizona, in the observing programme of its visitor centre. The smooth glow is billions of stars that are too faint to pick out one by one. Many of the small dots round it are globular clusters, each a ball of hundreds of thousands of stars. The short pale streak at the centre is the jet. The field is about 8 arcminutes wide, a quarter of the width of the full Moon.',
         ],
       },
       {
@@ -5128,9 +5145,9 @@ export const DEEP_SKY: DeepSky[] = [
       },
     ],
     photo: {
-      src: '/img/learn/m87-elliptical-galaxy-hubble.jpg', width: 1100, height: 1089,
-      alt: 'A large, smooth, yellow-white glow of stars, brightest at the centre, scattered with tiny points of light, with a short blue jet pointing out from the core.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 87, from the Hubble Space Telescope, reduced in size. Credit: NASA, ESA, and the Hubble Heritage Team (STScI/AURA); Acknowledgment: P. Cote (Herzberg Institute of Astrophysics) and E. Baltz (Stanford University).',
+      src: '/img/learn/m87-kitt-peak.jpg', width: 1100, height: 1100,
+      alt: 'A smooth, round, yellow-white glow, brightest at the centre, where a short pale streak points out. Faint dots and two small galaxies lie round it.',
+      caption: '<b data-k="photograph">A photograph.</b> Messier 87 from Kitt Peak, cropped and reduced in size. Credit: KPNO/NOIRLab/NSF/AURA/Adam Block, CC BY 4.0.',
     },
     photo2: {
       src: '/img/learn/m87-jet-hubble.jpg', width: 1222, height: 1276, beside: 'What stands out',
@@ -5141,6 +5158,8 @@ export const DEEP_SKY: DeepSky[] = [
     sources: [
       { label: 'NASA, Astronomy Picture of the Day, 20 May 2010: M87', url: 'https://science.nasa.gov/image-article/apod-2010-may-20-m87-elliptical-galaxy-with-jet/' },
       { label: 'NASA, Hubble Messier catalog: M87', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-87/' },
+      { label: 'ESO, Astronomers capture first image of a black hole (eso1907, 2019): the picture and the mass', url: 'https://www.eso.org/public/news/eso1907/' },
+      { label: 'NOIRLab, noao-m87block: M87', url: 'https://noirlab.edu/public/images/noao-m87block/' },
       { label: 'ESA/Hubble, heic0815f: Lord of the stars', url: 'https://esahubble.org/images/heic0815f/' },
     ],
   },
@@ -5183,7 +5202,7 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'The picture',
         paras: [
-          'On 12 May 2022 the Event Horizon Telescope Collaboration published a picture of Sagittarius A*. It was made from observations in 2017 at a wavelength of 1.3 millimetres, using a global array of eight radio telescopes working as one. ESO’s ALMA and APEX in Chile were part of it.',
+          'On 12 May 2022 the Event Horizon Telescope Collaboration published the picture at the top of this page. It was made from observations in 2017 at a wavelength of 1.3 millimetres, using a global array of eight radio telescopes working as one. ESO’s ALMA and APEX in Chile were part of it.',
           'The picture shows a dark middle surrounded by a bright ring of glowing gas. The dark part is a shadow: light that passes close is bent by the gravity of the black hole. The ring measures 51.8 millionths of an arcsecond across, give or take 2.3. The team used that size to estimate the mass. ESO says the size of the ring agrees with the predictions of general relativity.',
           'ESO says Sagittarius A* is more than a thousand times smaller and less massive than the black hole in Messier 87, and that gas circles it in minutes rather than days or weeks. The picture changed while it was being taken, which made it much harder to produce than the picture of Messier 87.',
         ],

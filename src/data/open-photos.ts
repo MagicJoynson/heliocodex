@@ -28,7 +28,7 @@ export interface OpenPhoto {
   /** the middle of the subject, as shares of the width and height: where "Zoom in" goes */
   middle: [number, number];
   alt: string;
-  kind: 'photograph' | 'composite';
+  kind: 'photograph' | 'composite' | 'measured';
   kindSays: string;
   caption: string;
   credit: string;
@@ -62,6 +62,38 @@ export const OPEN_PHOTOS: Record<string, OpenPhoto> = {
     kind: 'photograph', kindSays: 'A photograph.',
     caption: 'Europa, pieced together from pictures taken by NASA’s Galileo spacecraft in 1995 and 1998, in colours close to what the eye would see. The brown lines are cracks in the ice. The poles are at the left and right.',
     credit: 'NASA/JPL-Caltech/SETI Institute', source: 'https://science.nasa.gov/photojournal/europas-stunning-surface-2/', licenceRead: '2026-12-25',
+  },
+  'large-magellanic-cloud': {
+    width: 2100, height: 1426, tallWidth: 1170, tallHeight: 926, widest: 2.6, under: .3, at: '50% 30%', middle: [.48, .43],
+    alt: 'A ragged blue-white galaxy with a pale bar of stars across its middle and pink clouds scattered round it, the largest at the upper left.',
+    kind: 'photograph', kindSays: 'A photograph.',
+    caption: 'The galaxy as a survey called SMASH saw it, from the Blanco telescope in Chile. The pink patches are clouds where stars are being born. The biggest, at the upper left, is the Tarantula Nebula.',
+    credit: 'CTIO/NOIRLab/NSF/AURA/SMASH/D. Nidever (Montana State University). Acknowledgment: Image processing: Travis Rector (University of Alaska Anchorage), Mahdi Zamani & Davide de Martin, CC BY 4.0', source: 'https://noirlab.edu/public/images/noirlab2030a/', licenceRead: '2026-12-25',
+    changed: 'cropped at the bottom, cut down in size and its finest grain softened', oldPhotoIn: 'What it is',
+  },
+  'small-magellanic-cloud': {
+    width: 2100, height: 1575, tallWidth: 1170, tallHeight: 929, widest: 2.4, under: .3, at: '50% 42%', middle: [.5, .46],
+    alt: 'A loose blue-white cloud of countless stars with a few pink patches at its left, and a bright golden ball of stars above it at the right.',
+    kind: 'photograph', kindSays: 'A photograph.',
+    caption: 'The galaxy as a survey called SMASH saw it, from the Blanco telescope in Chile. On the whole picture, the golden ball at the upper right is the star cluster 47 Tucanae, which is much closer to us.',
+    credit: 'CTIO/NOIRLab/NSF/AURA/SMASH/D. Nidever (Montana State University). Acknowledgment: Image processing: Travis Rector (University of Alaska Anchorage), Mahdi Zamani & Davide de Martin, CC BY 4.0', source: 'https://noirlab.edu/public/images/noirlab2030b/', licenceRead: '2026-12-25',
+    changed: 'cropped a little, cut down in size and its finest grain softened', oldPhotoIn: 'What it is',
+  },
+  'messier-87': {
+    width: 2560, height: 1740, tallWidth: 1170, tallHeight: 991, widest: 1.5, under: .26, at: '50% 40%', middle: [.5, .47], shift: .13, shade: .8, reach: '38rem',
+    alt: 'A blurred orange ring, brightest along its lower edge, round a dark middle.',
+    kind: 'measured', kindSays: 'A picture made from radio signals, not a photograph.',
+    caption: 'The black hole at the centre of the galaxy, by the Event Horizon Telescope: the first picture of one ever made. Radio waves have no colour, so the orange was chosen; brighter means a stronger signal. It is as sharp as the picture gets.',
+    credit: 'EHT Collaboration, CC BY 4.0', source: 'https://www.eso.org/public/images/eso1907a/', licenceRead: '2026-12-25',
+    changed: 'cropped, cut down in size, with its edges faded into black', oldPhotoIn: 'The galaxy itself',
+  },
+  'sagittarius-a-star': {
+    width: 2560, height: 1969, tallWidth: 1170, tallHeight: 1100, widest: 1.3, under: .26, at: '50% 46%', middle: [.5, .5], shift: .13, shade: .8, reach: '38rem',
+    alt: 'A blurred orange ring with three brighter patches, round a dark red middle.',
+    kind: 'measured', kindSays: 'A picture made from radio signals, not a photograph.',
+    caption: 'The first picture of Sagittarius A*, by the Event Horizon Telescope: an average of the many pictures the team drew from its observations in 2017. Radio waves have no colour, so the orange was chosen; brighter means a stronger signal. It is as sharp as the picture gets.',
+    credit: 'EHT Collaboration, CC BY 4.0', source: 'https://www.eso.org/public/images/eso2208-eht-mwa/', licenceRead: '2026-12-25',
+    changed: 'cut down in size, with its edges faded into black',
   },
   'sombrero-galaxy': {
     width: 2560, height: 1435, tallWidth: 1170, tallHeight: 820, widest: 3, under: .5, at: '50% 44%', middle: [.49, .49],
@@ -313,6 +345,62 @@ export const OPEN_PHOTOS: Record<string, OpenPhoto> = {
     kind: 'photograph', kindSays: 'A photograph.',
     caption: 'Messier 30, from the Hubble Space Telescope, in light from ultraviolet to near infrared. The bluest stars gather towards the middle.',
     credit: 'ESA/Hubble & NASA, M. Libralato, G. Piotto, A. Sarajedini, CC BY 4.0', source: 'https://esahubble.org/images/potm2610a/', licenceRead: '2026-12-25',
+  },
+  'messier-15': {
+    width: 1710, height: 1250, tallWidth: 780, tallHeight: 931, widest: 3, under: .18, at: '50% 50%', middle: [.5, .5],
+    alt: 'A ball of white and blue stars packed tightly into a bright centre, with orange stars scattered around it.',
+    kind: 'photograph', kindSays: 'A photograph.',
+    caption: 'The middle of Messier 15, from the Hubble Space Telescope, in ultraviolet, visible and infrared light. The blue stars are the hotter ones.',
+    credit: 'NASA, ESA, CC BY 4.0', source: 'https://esahubble.org/images/heic1321a/', licenceRead: '2026-12-25',
+    changed: 'cropped and cut down in size',
+  },
+  'messier-4': {
+    width: 2400, height: 2381, tallWidth: 1170, tallHeight: 1262, widest: 3, under: .18, at: '50% 50%', middle: [.5, .5],
+    alt: 'A loose crowd of white and blue stars, with bright orange ones standing out among them.',
+    kind: 'photograph', kindSays: 'A photograph.',
+    caption: 'The middle of Messier 4, from the Hubble Space Telescope. It is loose enough, and close enough, to pick out star from star.',
+    credit: 'ESA/Hubble & NASA, CC BY 4.0', source: 'https://esahubble.org/images/potw1236a/', licenceRead: '2026-12-25',
+    changed: 'cropped and cut down in size',
+  },
+  'messier-7': {
+    width: 1710, height: 1193, tallWidth: 780, tallHeight: 869, widest: 3, under: .18, at: '50% 50%', middle: [.48, .55],
+    alt: 'A knot of bright blue stars in front of thousands of faint golden ones, with dark clouds of dust below.',
+    kind: 'photograph', kindSays: 'A photograph.',
+    caption: 'Messier 7, the blue stars, in front of the crowded middle of the Milky Way. From a telescope on the ground.',
+    credit: 'N.A.Sharp, REU program/NOIRLab/NSF/AURA, CC BY 4.0', source: 'https://noirlab.edu/public/images/noao-m7/', licenceRead: '2026-12-25',
+    changed: 'cropped and cut down in size',
+  },
+  'messier-62': {
+    width: 1710, height: 1228, tallWidth: 780, tallHeight: 1006, widest: 3, under: .18, at: '50% 50%', middle: [.25, .52],
+    alt: 'A dense pale pink ball of stars at the left, thinning to scattered orange and white stars on black at the right.',
+    kind: 'photograph', kindSays: 'A photograph.',
+    caption: 'Messier 62, from the Hubble Space Telescope, off to one side so that its thinning edge shows.',
+    credit: 'ESA/Hubble & NASA, S. Anderson et al., CC BY 4.0', source: 'https://esahubble.org/images/potw1915a/', licenceRead: '2026-12-25',
+    changed: 'cropped and cut down in size',
+  },
+  'messier-80': {
+    width: 1750, height: 969, tallWidth: 1000, tallHeight: 1212, widest: 3, under: .18, at: '50% 50%', middle: [.5, .5],
+    alt: 'A dense ball of thousands of white stars, brilliant at the centre, sprinkled with bright orange ones.',
+    kind: 'photograph', kindSays: 'A photograph.',
+    caption: 'Messier 80, from the Hubble Space Telescope. The bright red stars are giants, near the end of their lives.',
+    credit: 'The Hubble Heritage Team (AURA/STScI/NASA/ESA), CC BY 4.0', source: 'https://esahubble.org/images/opo9926a/', licenceRead: '2026-12-25',
+    changed: 'cropped and cut down in size',
+  },
+  'wild-duck-cluster': {
+    width: 2400, height: 2303, tallWidth: 1170, tallHeight: 1195, widest: 3, under: .18, at: '50% 50%', middle: [.45, .45],
+    alt: 'Scattered white, blue and orange stars of many brightnesses across a black background.',
+    kind: 'photograph', kindSays: 'A photograph.',
+    caption: 'Part of the Wild Duck Cluster, from the Hubble Space Telescope.',
+    credit: 'ESA/Hubble & NASA, P. Dobbie et al., CC BY 4.0', source: 'https://esahubble.org/images/potw1912a/', licenceRead: '2026-12-25',
+    changed: 'cropped and cut down in size',
+  },
+  'messier-46': {
+    width: 2000, height: 1880, tallWidth: 1170, tallHeight: 1300, widest: 3, under: .18, at: '50% 50%', middle: [.4, .32],
+    alt: 'A rich field of white stars, with one small round nebula like a bubble among them.',
+    kind: 'photograph', kindSays: 'A photograph.',
+    caption: 'Messier 46, from a telescope on the ground. The small bubble is a planetary nebula, probably nearer to us than the cluster.',
+    credit: 'N.A.Sharp/NOIRLab/NSF/AURA, CC BY 4.0', source: 'https://noirlab.edu/public/images/noao-m46/', licenceRead: '2026-12-25',
+    changed: 'cropped and cut down in size',
   },
   'dumbbell-nebula': {
     width: 2100, height: 1764, tallWidth: 1170, tallHeight: 1365, widest: 1.6, under: .2, at: '50% 28%', middle: [.48, .47], shift: .17, shade: .95, reach: '47rem',
@@ -693,6 +781,14 @@ export const SECTION_PHOTOS: Record<string, OpenPhoto> = {
     caption: 'The sky all the way round the Earth, laid out flat. The band is our own galaxy, seen from inside. On the whole picture, two hazy patches below it are its small neighbours, the Magellanic Clouds.',
     credit: 'ESO/S. Brunier, CC BY 4.0', source: 'https://www.eso.org/public/images/eso0932a/', licenceRead: '2026-12-25',
     changed: 'cropped at the top and bottom and cut down in size',
+  },
+  'webb-mirror': {
+    name: 'The mirror of the James Webb Space Telescope', width: 2560, height: 1192, tallWidth: 1170, tallHeight: 1076, widest: 2.7, under: .14, at: '50% 0%', middle: [.5, .45],
+    alt: 'A huge mirror of eighteen gold six-sided pieces seen from below, with a black mast of three legs standing in front of it.',
+    kind: 'photograph', kindSays: 'A photograph.',
+    caption: 'The main mirror of the James Webb Space Telescope, 6.5 metres across, after its last tests at NASA’s Goddard Space Flight Center in 2017.',
+    credit: 'NASA/Goddard/Chris Gunn', source: 'https://images.nasa.gov/details/GSFC_20171208_Archive_e000079', licenceRead: '2026-12-25',
+    changed: 'cropped and cut down in size',
   },
   'venus-transit': {
     name: 'Venus passing the Sun, 2012', width: 2340, height: 1400, tallWidth: 1170, tallHeight: 999, widest: 2.7, under: .16, at: '50% 0%', middle: [.3, .3],

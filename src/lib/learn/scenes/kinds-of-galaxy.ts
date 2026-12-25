@@ -46,7 +46,7 @@ const many = photoScene({
 // ---- 3. three main shapes, each a real one
 const THREE = [
   { name: 'Spiral', src: '/img/learn/ngc-1300-hubble.jpg', zoom: 1 },
-  { name: 'Elliptical', src: '/img/learn/m87-elliptical-galaxy-hubble.jpg', zoom: 1.15 },
+  { name: 'Elliptical', src: '/img/learn/m87-kitt-peak.jpg', zoom: 1.15 },
   { name: 'Irregular', src: '/img/learn/smc-vista-eso.jpg', zoom: 1.15 },
 ];
 const shapes: Scene = {
@@ -76,8 +76,8 @@ const spirals = photoScene({
   say: ['Spirals: flat discs with bright arms', 'Like cream stirred into coffee'],
 });
 const ellipticals = photoScene({
-  src: '/img/learn/m87-elliptical-galaxy-hubble.jpg', tag: 'Photograph', cover: true, zoom: [1, 1.2], focus: [0.5, 0.5],
-  caption: 'A real photograph: M87, a giant elliptical galaxy, by the Hubble Space Telescope. Smooth, with no arms. Credit: NASA, ESA and the Hubble Heritage Team (STScI/AURA); acknowledgement P. Cote and E. Baltz.',
+  src: '/img/learn/m87-kitt-peak.jpg', tag: 'Photograph', cover: true, zoom: [1, 1.2], focus: [0.5, 0.5],
+  caption: 'A real photograph: M87, a giant elliptical galaxy, from Kitt Peak in Arizona, cropped and cut down in size. Smooth, with no arms. Credit: KPNO/NOIRLab/NSF/AURA/Adam Block, CC BY 4.0.',
   say: ['Ellipticals: smooth and egg-shaped', 'Mostly old, yellow and red stars'],
 });
 const irregulars = photoScene({
