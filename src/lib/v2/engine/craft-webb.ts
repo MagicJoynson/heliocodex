@@ -68,8 +68,8 @@ export function drawWebb(k: Kit): THREE.Group {
   for (const [x, z] of [[0, -3.3], [1.65, 2.86], [-1.65, 2.86]] as const) add(rod(V(x, (x * x + z * z) / (2 * curve), zm + z), second.clone().add(V(x * 0.06, 0.12, z * 0.06)), 0.07, 'dark'));
 
   // ---- behind the mirror: its frame, the box of instruments, and the tower down through the shield
-  add(box(V(0, -0.5, zm), 3.8, 0.45, 3.6, 'dark'), box(V(0, -1.45, zm + 0.2), 2.4, 1.5, 2.4, 'blanket'), box(V(0, -2.25, zm - 0.1), 2, 0.12, 2.8, 'silver'));
-  add(drum(V(0, -0.9, zm + 1.6), V(0, -0.3, zs - 0.6), 0.55, 'blanket', 8));
+  add(box(V(0, -0.5, zm), 3.8, 0.45, 3.6, 'dark'), box(V(0, -1.45, zm + 0.2), 2.4, 1.5, 2.4, 'dark'), box(V(0, -2.25, zm - 0.1), 2, 0.12, 2.8, 'sheet'));
+  add(drum(V(0, -0.9, zm + 1.6), V(0, -0.3, zs - 0.6), 0.55, 'dark', 8));
   for (const x of [-1.6, 1.6]) add(rod(V(x, -0.55, zm + 1.5), V(x * 0.3, -0.3, zs - 0.6), 0.07, 'dark'));
 
   // ---- on the Sun's side: the body that runs the craft, its solar panels, and the dish that talks to the Earth
