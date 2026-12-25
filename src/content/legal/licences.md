@@ -216,6 +216,7 @@ We look at every message promptly, normally within 5 working days. Where somethi
 
 We update this page when we add a new source, picture or tool, and change the date at the top.
 
+- **25 December 2026, later.** Replaced the scans of two pages of Galileo's book of 1610, because one library asks for permission and the other's terms were not clear, with the Smithsonian Libraries and Archives' own scans, which it gives under CC0.
 - **25 December 2026, later.** Replaced the pictures of the Moon taken from the Lunar Reconnaissance Orbiter camera website, whose terms ask for permission for commercial use, with pictures from Galileo and Apollo 16.
 - **25 December 2026.** Added the credits for the pictures now at the top of some star pages.
 - **25 December 2026.** New maps of Mimas, Tethys, Enceladus and Rhea in the 3D view, from copies labelled public domain, and a fresh copy of the Ceres map.

@@ -69,6 +69,6 @@ The path of Mars is squashed very little. Its nearest point to the Sun is about 
 </figure>
 
 <figure class="photo print">
-  <img src="/img/learn/galileo-moon-drawings-1610.jpg" alt="Five round drawings of the Moon at different phases, in black and white, showing craters and a ragged line between light and dark." width="937" height="1300" loading="lazy" />
-  <figcaption><b data-k="diagram">Drawings, not photographs.</b> The Moon as Galileo drew it from what he saw through his telescope, printed in his book of 1610. The ragged edge between light and dark told him that the Moon has mountains. Public domain, by way of Wikimedia Commons.</figcaption>
+  <img src="/img/learn/galileo-moon-etchings-1610.jpg" alt="Two round etchings of the Moon, one above the other on an old page, showing craters and a ragged line between light and dark." width="937" height="1300" loading="lazy" />
+  <figcaption><b data-k="diagram">Drawings, not photographs.</b> The Moon as Galileo drew it from what he saw through his telescope, on a page of his book of 1610. The ragged edge between light and dark told him that the Moon has mountains. Smithsonian Libraries and Archives, CC0, cropped.</figcaption>
 </figure>
