@@ -129,7 +129,7 @@ const KNOWN = { theory: 'Never seen. This comes from theory.', derived: 'Worked 
     </ul>
   </section>
 
-  <p class="row atlas-more"><a href="/worlds" data-outline>The map of worlds</a> sets every moon, dwarf planet, asteroid and comet in the Atlas by its distance from the Sun. Most of their pages are outlines for now, and are being written.</p>
+  <p class="row atlas-more"><span><a href="/worlds">The map of worlds</a> sets every moon, dwarf planet, asteroid and comet in the Atlas by its distance from the Sun.</span></p>
 
   <section class="row wide ruler-sec" id="ruler">
     <header class="ruler-head">
@@ -281,5 +281,6 @@ const KNOWN = { theory: 'Never seen. This comes from theory.', derived: 'Worked 
   .moon-charts li { display: flex; align-items: baseline; gap: .5rem; }
   .moon-charts a { font: 400 1.12rem/1.3 var(--r-serif); }
   .moon-charts span { font: 400 .9375rem/1 var(--r-mono); color: var(--ink-faint); }
-  .atlas-more { font: 300 1rem/1.5 var(--r-serif); color: var(--ink-faint); display: block; padding-right: max(0px, 100% - 44rem); }
+  .atlas-more { font: 300 1rem/1.5 var(--r-serif); color: var(--ink-faint); display: block; max-width: none; }
+  .atlas-more span { display: block; max-width: 44rem; }
 </style>
