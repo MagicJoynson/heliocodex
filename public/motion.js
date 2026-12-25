@@ -60,8 +60,19 @@
   }
 
   apply();
+  // the parts of a page a reader has opened (its figures, its chart) are open again when they come back with the Back button.
+  // Like the switch below, only the page's own history entry remembers it; nothing is stored
+  var FOLDS = '.sheet-fold, .scale-fold';
+  document.addEventListener('toggle', function (e) {
+    if (!e.target.matches || !e.target.matches(FOLDS)) return;
+    var open = [].map.call(document.querySelectorAll(FOLDS), function (d) { return d.open; });
+    try { history.replaceState(Object.assign({}, history.state, { hcOpen: open }), ''); } catch (err) { /* it is only a kindness */ }
+  }, true);
+
   document.addEventListener('DOMContentLoaded', function () {
     apply();
+    var was = history.state && history.state.hcOpen;
+    if (was) [].forEach.call(document.querySelectorAll(FOLDS), function (d, i) { d.open = !!was[i]; });
     // a stylesheet that arrives later, with a script loaded on demand, is brought into line too
     new MutationObserver(function (changes) {
       changes.forEach(function (c) { c.addedNodes.forEach(function (n) { if (n.nodeName === 'STYLE') apply(); else if (n.nodeName === 'LINK') n.addEventListener('load', apply); }); });
