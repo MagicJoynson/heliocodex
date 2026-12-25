@@ -62,6 +62,7 @@ const name = (id: string) => CRAFT.find((c) => c.id === id)!.name;
   .cr { display: block; width: 100%; height: auto; overflow: hidden; }
   .cr-orbits path { fill: none; stroke: rgba(236,231,220,.26); stroke-width: 1.3; vector-effect: non-scaling-stroke; }
   .cr-path { fill: none; stroke: #ffb347; stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .cr-lead { fill: none; stroke: #ffd9a0; stroke-width: 1; vector-effect: non-scaling-stroke; } .cr-lens :is(circle, path) { fill: none; stroke: rgba(236,231,220,.55); stroke-width: 1; vector-effect: non-scaling-stroke; } .cr-lens path { stroke: rgba(236,231,220,.28); } .cr-lens .cr-glass { fill: #0a0a0a; }
   .cr-year { fill: #0a0a0a; stroke: #ffd9a0; stroke-width: 2; }
   .cr-sun { fill: #fff3d6; } .cr-back { fill: #0a0a0a; } .cr-end { fill: #ffb347; }
   .cr text { font: 400 23px/1 var(--r-serif); fill: var(--ink); paint-order: stroke; stroke: #0a0a0a; stroke-width: 7px; stroke-linejoin: round; }
@@ -83,7 +84,7 @@ const name = (id: string) => CRAFT.find((c) => c.id === id)!.name;
   .r-stops ol { list-style: none; margin: 1.2rem 0 0; padding: 0; } .r-stops li { margin: 0; padding: .55rem 0 .6rem; border-top: 1px solid var(--rule); max-width: none; }
   .r-stops b { font-weight: 500; color: var(--ink); } .r-stops b::after { content: '.'; } .r-when { float: right; padding-left: 1rem; color: var(--ink-faint); font-size: 1.0625rem; }
   .r-stops > p { margin: 0; padding-top: .8rem; border-top: 1px solid var(--rule); color: var(--ink); }
-  @media (max-width: 760px) { .route .cr { margin-inline: calc(50% - 50vw); width: 100vw; } .route .cr text { font-size: 38px; } .far-map:not(.tall) { display: none; } .far-map.tall { display: block; margin: 1rem calc(50% - 50vw) 0; width: 100vw; } .far-map.tall text { font-size: 34px; } .far-map.tall .cr-name { font-size: 42px; } }
+  @media (max-width: 760px) { .route .cr { margin-inline: calc(50% - 50vw); width: 100vw; } .route .cr text { font-size: 38px; } .route .cr-year { r: 6px; } .far-map:not(.tall) { display: none; } .far-map.tall { display: block; margin: 1rem calc(50% - 50vw) 0; width: 100vw; } .far-map.tall text { font-size: 34px; } .far-map.tall .cr-name { font-size: 42px; } }
   @media (min-width: 1000px) {
     .far { position: relative; } .far-map { width: calc(100% + (100vw - 100%) / 2) !important; margin-top: -2rem; }
     .route { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto auto 1fr; column-gap: clamp(2rem, 4vw, 5rem); }
