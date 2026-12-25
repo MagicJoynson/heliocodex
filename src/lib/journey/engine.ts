@@ -238,7 +238,11 @@ export function createJourney(canvas: HTMLCanvasElement, haze: HTMLElement, worl
           const v = mesh.position.clone().project(camA);
           const show = wideOn > 0.02 && v.z < 1;
           tag.style.opacity = show ? String(wideOn) : '0';
-          if (show) tag.style.transform = `translate(${((v.x + 1) / 2) * innerWidth + 8}px, ${((1 - v.y) / 2) * innerHeight - 16}px)`;
+          if (show) {
+            // the name stands to the right of its moon, or to the left where the edge of the screen would cut it off
+            const x = ((v.x + 1) / 2) * innerWidth, w = tag.offsetWidth;
+            tag.style.transform = `translate(${x + 8 + w > innerWidth - 8 ? x - 8 - w : x + 8}px, ${((1 - v.y) / 2) * innerHeight - 16}px)`;
+          }
         }
       }
       renderer.toneMapping = THREE.NoToneMapping;
