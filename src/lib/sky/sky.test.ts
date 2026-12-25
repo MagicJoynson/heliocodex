@@ -1,6 +1,7 @@
 // Run with: npm run test:sky
 // Checks the sky sums against worked examples in Meeus, "Astronomical Algorithms" (2nd ed.), and
 // against places read from JPL Horizons (noted beside each).
+import { cuts, lineTo, meets, placeNames } from './names';
 import { moonPlace } from './moon';
 import { moment, toSky, planetFromEarth, sunFromEarth, moonSky, type Vec } from './place';
 import { centuriesSinceJ2000 } from '../orbit';
@@ -261,6 +262,27 @@ test('3D view: a system you can fly to and its gold glint are in the same spot',
     if (at.some((v, i) => Math.abs(v - (g[i + 1] as number)) > 1e-5)) throw new Error(`${s.name}: the glint is at ${g.slice(1, 4)}, the system at ${at}`);
     if (g[4] !== s.planets.length + (s.undrawn ?? 0)) throw new Error(`${s.name}: the glint counts ${g[4]} planets, the view draws ${s.planets.length}`);
   }
+});
+test('sky map: names of crowded planets keep off each other, each other’s rings and lines', () => {
+  const words = [['The Sun', 12, 22], ['The Moon', 13, 21], ['Venus', 8, 13], ['Mercury', 8, 13], ['Saturn', 8, 13], ['Neptune', 6.2, 11.2]] as const;
+  const next = chance(20270802);
+  let named = 0;
+  for (let n = 0; n < 400; n++) {
+    // six bodies within a patch far smaller than their names need
+    const bodies = words.map(([t, disc, reach]) => ({ x: 130 + next() * 130, y: 300 + next() * 60, disc, reach, wide: t.length * 7.5 }));
+    const spots = placeNames(bodies, (b) => (b[0] > 3 && b[2] < 387 && b[1] > 100 && b[3] < 480 ? 0 : null), () => true);
+    named += spots.filter(Boolean).length;
+    spots.forEach((s, i) => { if (!s) return; bodies.forEach((o, j) => {
+      if (i === j) return;
+      const near: [number, number] = [Math.max(s.box[0], Math.min(o.x, s.box[2])), Math.max(s.box[1], Math.min(o.y, s.box[3]))];
+      if (Math.hypot(near[0] - o.x, near[1] - o.y) < o.disc) throw new Error(`crowd ${n}: ${words[i][0]} is written over ${words[j][0]}`);
+      if (s.line && Math.hypot(o.x - bodies[i].x, o.y - bodies[i].y) > o.disc && lineTo(s.line, o.x, o.y) < o.disc) throw new Error(`crowd ${n}: the line to ${words[i][0]} runs through ${words[j][0]}`);
+      const t = spots[j];
+      if (t && meets(s.box, t.box)) throw new Error(`crowd ${n}: ${words[i][0]} meets ${words[j][0]}`);
+      if (t && s.line && cuts(s.line, t.box)) throw new Error(`crowd ${n}: the line to ${words[i][0]} runs through the name of ${words[j][0]}`);
+    }); });
+  }
+  if (named < 400 * 6 * 0.97) throw new Error(`only ${named} of 2,400 names were placed`);
 });
 console.log(failed.length ? `\n${failed.length} failed` : '\nall passed');
 if (failed.length) throw new Error(`${failed.length} sky tests failed`);

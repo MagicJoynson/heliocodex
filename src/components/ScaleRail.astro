@@ -3,6 +3,8 @@
 import { LANDMARKS, rule, compare, place } from '../lib/scale';
 interface Props { name: string; size: string; km: number; say?: string }
 const { name, size, km, say = compare(km) } = Astro.props;
+// a star that needs its catalogue number to tell it from its neighbour has it in the sentence; the marker keeps to the name
+const label = name.replace(/ \((HD|HIP) [^)]*\)$/, '');
 const { at, ticks } = rule(km);
 const here = at(km);
 // the landmarks either side of this one, and the far end: the only ones named on a phone
@@ -10,8 +12,8 @@ const above = LANDMARKS.findIndex((l) => l.km >= km);
 const near = above === -1 ? [6, 7] : above === 0 ? [0, 7] : [above - 1, above, 7];
 // a label near the right-hand end reads leftwards; the narrower the screen, the sooner
 // one arrangement for wide screens (every landmark) and one for narrow ones (only the neighbours and the far end)
-const wide = place(km, name, LANDMARKS.map((_, i) => i), [880]);
-const slim = place(km, name, near, [286, 480, 720, 960]);
+const wide = place(km, label, LANDMARKS.map((_, i) => i), [880]);
+const slim = place(km, label, near, [286, 480, 720, 960]);
 // only the rows in use take up height
 const rows = (l: ReturnType<typeof place>) => {
   const used = [l.me.row, ...l.marks.flatMap((m) => (m ? [m.row] : []))];
@@ -27,7 +29,7 @@ const vars = (p: { row: number }, q?: { row: number }) => `--r:${p.row};--pr:${(
 <section class="scale" aria-label="Scale">
   <p class="scale-say"><strong>{name}: {size}.</strong> {say}</p>
   <div class="scale-rule" style={`--t:${w.top};--b:${w.bottom};--pt:${s.top};--pb:${s.bottom}`}>
-    <p class:list={['scale-me', ...cls(wide.me), ...cls(slim.me, true)]} style={`--x:${here}%;${vars(wide.me, slim.me)}`} aria-hidden="true"><span>{name}</span></p>
+    <p class:list={['scale-me', ...cls(wide.me), ...cls(slim.me, true)]} style={`--x:${here}%;${vars(wide.me, slim.me)}`} aria-hidden="true"><span>{label}</span></p>
     <div class="scale-line" aria-hidden="true">
       {ticks.map((t) => <i style={`--x:${t}%`}></i>)}
     </div>
@@ -48,7 +50,7 @@ const vars = (p: { row: number }, q?: { row: number }) => `--r:${p.row};--pr:${(
 
 <style>
   .scale { margin: clamp(2rem, 5vw, 3.2rem) 0; padding: 1.3rem 0 0; border-top: 1px solid rgba(236,231,220,.18); }
-  .scale-say { margin: 0 0 1.3rem; max-width: 44rem; font: 300 1.2rem/1.45 'Spectral', 'Spectral Fallback', serif; color: var(--ink-soft, #cfc9bc); }
+  .scale-say { margin: 0 0 1.3rem; max-width: 60rem; text-wrap: balance; font: 300 1.2rem/1.45 'Spectral', 'Spectral Fallback', serif; color: var(--ink-soft, #cfc9bc); }
   .scale-say strong { font-weight: 500; color: var(--ink, #ebe6db); }
   /* rows: three above the rule and three below; the build picks them so that nothing touches */
   .scale-rule { --h: 2.85rem; --t0: var(--t); --b0: var(--b); --line: calc((3 - var(--t0)) * var(--h)); position: relative; height: calc((var(--b0) - var(--t0) + 1) * var(--h)); }
@@ -95,5 +97,6 @@ const vars = (p: { row: number }, q?: { row: number }) => `--r:${p.row};--pr:${(
     .scale-all a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 44px; color: inherit; text-decoration: none; }
     .scale-all small { font: 400 .8125rem/1.6 'IBM Plex Mono', ui-monospace, monospace; color: var(--ink-faint, #a59f92); text-align: right; }
   }
+  @media (max-width: 360px) { .scale-me span { font-size: .8125rem; } }
   @media print { .scale-rule, .scale-key, .scale-all { display: none; } }
 </style>

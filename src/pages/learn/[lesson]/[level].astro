@@ -1,5 +1,7 @@
 ---
 import Crumbs from '../../../components/Crumbs.astro';
+import ScaleRail from '../../../components/ScaleRail.astro';
+import { LESSON_SCALE } from '../../../data/scale-subjects';
 // One deeper level of a lesson, on a page of its own.
 import { render } from 'astro:content';
 import Reading from '../../../layouts/Reading.astro';
@@ -112,6 +114,8 @@ const long = parts.length >= 4 && (entry.body ?? '').split(/\s+/).length >= 900;
         </nav>
       )}
     </section>
+
+    {LESSON_SCALE[lesson.id] && <ScaleRail {...LESSON_SCALE[lesson.id]} />}
 
     {questionsFor(lesson, entry) && <Questions questions={questionsFor(lesson, entry)!} id={`${lesson.id}/${level}`} />}
 

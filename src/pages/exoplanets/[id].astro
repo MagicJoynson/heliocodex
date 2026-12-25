@@ -4,6 +4,8 @@
 import Reading from '../../layouts/Reading.astro';
 import { EXOPLANETS, LIVE_FLIGHTS } from '../../data/exoplanets';
 import { allLessons } from '../../lib/v2/margin/content';
+import ScaleRail from '../../components/ScaleRail.astro';
+import { lightYearsAway } from '../../lib/scale';
 import { sheet, head } from '../../lib/record';
 import { recordLd } from '../../lib/site';
 import '../../styles/record.css';
@@ -15,6 +17,8 @@ const p = EXOPLANETS.find((x) => x.id === Astro.params.id)!;
 const lessons = (await allLessons()).filter((l) => p.lessons.includes(l.id));
 const crumbs: [string, string][] = [['Other worlds', '/exoplanets']];
 const headHtml = head({ crumbs, name: p.name, kind: p.kindLine ?? `Planet of the star ${p.star}, in ${p.constellation}`, lead: p.lead });
+const farCell = p.cells.find((c) => c.key === 'distance');
+const far = farCell && lightYearsAway(farCell.value, farCell.unit);
 const live = (go?: string) => !!go && LIVE_FLIGHTS.has(go);
 const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 ---
@@ -41,6 +45,7 @@ const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
           <div class="hang"><h2>{c.title}</h2></div>
           <div class="prose">{c.paras.map((t) => <p>{t}</p>)}</div>
         </section>
+        {i === 0 && far && <ScaleRail name={p.name} size={far.size} km={far.km} />}
         {p.row && i === 1 && (
           <section class="row" id="to-scale">
             <div class="hang"><h2>To scale</h2></div>

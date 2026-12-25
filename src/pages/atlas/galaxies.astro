@@ -1,4 +1,6 @@
 ---
+import ScaleRail from '../../components/ScaleRail.astro';
+import { LY_KM } from '../../lib/scale';
 import Crumbs from '../../components/Crumbs.astro';
 // The chart of the galaxies: the Milky Way as a model, the small galaxies that go round it, the
 // Local Group, and the cosmic web. The same data the 3D view draws, from the same files.
@@ -162,6 +164,8 @@ const listed = groupGalaxies.filter((g) => g.name === 'Andromeda' || (g.absMag ?
       <figcaption class="plate-kind"><b data-k="diagram">A diagram.</b> <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
     </figure>
   </section>
+
+  <ScaleRail name="Widest drawing" size={`${fmtLy(lyOfMpc(WEB_HALF * 2))} across`} km={lyOfMpc(WEB_HALF * 2) * LY_KM} />
 
   <section class="row key-row">
     <div class="hang"><h2>How to read it</h2></div>

@@ -1,5 +1,8 @@
 ---
-import Crumbs from '../../components/Crumbs.astro';// One page for each glossary word, so each can be found by its own name: /glossary/accretion-disc
+import Crumbs from '../../components/Crumbs.astro';
+import ScaleRail from '../../components/ScaleRail.astro';
+import { GLOSSARY_SCALE } from '../../data/scale-subjects';
+// One page for each glossary word, so each can be found by its own name: /glossary/accretion-disc
 import Reading from '../../layouts/Reading.astro';
 import { allTerms, allLessons } from '../../lib/v2/margin/content';
 import { supText as sup } from '../../lib/record';
@@ -67,6 +70,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'DefinedTerm', name: t.t
       </aside>
     )}
   </div>
+  {GLOSSARY_SCALE[t.id] && <ScaleRail {...GLOSSARY_SCALE[t.id]} />}
 </Reading>
 
 <style>

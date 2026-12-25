@@ -1,4 +1,6 @@
 ---
+import ScaleRail from '../../components/ScaleRail.astro';
+import { LY_KM } from '../../lib/scale';
 import Crumbs from '../../components/Crumbs.astro';
 // The chart of the stars: the ones within 20 light years, and every star you can see by eye,
 // each at its measured place. The same stars the 3D view draws, from the same file.
@@ -119,6 +121,8 @@ const two = (v: number) => v.toFixed(2);
       <figcaption class="plate-kind"><b data-k="diagram">A diagram.</b> <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
     </figure>
   </section>
+
+  <ScaleRail name="Widest drawing" size={`${(SKY_HALF * 2).toLocaleString('en-GB')} light years across`} km={SKY_HALF * 2 * LY_KM} />
 
   <section class="row key-row">
     <div class="hang"><h2>How to read it</h2></div>

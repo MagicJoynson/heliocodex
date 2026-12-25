@@ -1,6 +1,6 @@
 ---
 import ScaleRail from '../../components/ScaleRail.astro';
-import { lightYearSize } from '../../lib/scale';
+import { lightYearSize, lightYearsAway } from '../../lib/scale';
 // A galaxy or nebula with a page of its own, in the record layout. The text and figures are written by hand in
 // src/data/deep-sky.ts, each from a named source, and the photograph is credited under it.
 import Reading from '../../layouts/Reading.astro';
@@ -17,7 +17,9 @@ export function getStaticPaths() {
 const { id } = Astro.params as { id: string };
 const d = deepSky(id)!;
 const sizeCell = d.cells.find((c) => c.key === 'size');
-const width = sizeCell ? lightYearSize(sizeCell.value, sizeCell.unit) : null;
+// the rail shows how wide it is, or how far away when no width in light years is given
+const farCell = d.cells.find((c) => c.key === 'distance');
+const length = (sizeCell && lightYearSize(sizeCell.value, sizeCell.unit)) || (farCell && lightYearsAway(farCell.value, farCell.unit));
 const lessons = (await allLessons()).filter((l) => d.lessons.includes(l.id));
 const cells: Cell[] = d.cells.map((c) => ({ ...c, label: c.label ?? '' }));
 // Some listed pages refuse to be opened from here. Where one is listed, the line names what was read instead of "the sources".
@@ -79,7 +81,7 @@ const showContents = d.chapters.length >= 3 || (d.pending ?? []).length > 0;
         </figure>
       </section>
     )}
-    {width && <ScaleRail name={d.name} size={width.size} km={width.km} />}
+    {length && <ScaleRail name={d.name} size={length.size} km={length.km} />}
     {d.chapters.map((c, i) => (
       <section class:list={['row', { 'with-side': d.photo2?.beside === c.title }]} id={slug(c.title)}>
         <div class="hang"><h2>{c.title}</h2></div>

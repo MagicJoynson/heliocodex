@@ -3,6 +3,7 @@
  * and the sky rises over it. Looking straight up gives the whole sky as a round chart, with the
  * horizon round the edge and east on the left, as it looks lying on your back with your head to the north.
  */
+import { cuts, meets, placeNames, type Box, type Spot } from './names';
 import { type Moment, type Vec, PLANETS, fromEngine, toSky, planetFromEarth, sunFromEarth, moonSky } from './place';
 
 const RAD = Math.PI / 180, LY_PER_PC = 3.26156;
@@ -128,7 +129,7 @@ export function draw(ctx: CanvasRenderingContext2D, w: number, h: number, data: 
   }
 
   // names are placed at the end, most important first, and one that would sit on another is left out
-  const wanted: { text: string; x: number; y: number; font: string; colour: string; centred: boolean; rank: number; endAt?: number; must?: number; back?: number }[] = [];
+  const wanted: { text: string; x: number; y: number; font: string; colour: string; centred: boolean; rank: number; endAt?: number; must?: number; disc?: number; back?: number }[] = [];
   // fainter stars come in as the view closes in, so a wide view is not a blur of dots
   const faintest = Math.max(4.6, Math.min(6.5, 2.1 + 1.7 * Math.log10(S))), grow = Math.max(0.8, Math.min(1.5, Math.sqrt(S / 300)));
   // by day the stars are all but lost in the blue: far fainter, and so are their names and lines; planets, Moon and Sun stay clear
@@ -246,7 +247,7 @@ export function draw(ctx: CanvasRenderingContext2D, w: number, h: number, data: 
       ctx.globalAlpha = 1;
       // another planet close on the right: this name goes on the left, so it does not sit on that planet's dot
       const crowded = seen.some((k) => k.id !== id && Math.abs(k.at![1] - py) < 14 && k.at![0] > px && k.at![0] - px < 90);
-      if (fade >= 0.15) wanted.push({ text: PLANET_NAMES[id], x: px + rad + 9, y: py, font: bodyFont, colour: eye ? ACCENT : 'rgba(233,196,138,.75)', centred: false, rank: eye ? 0 : 1, endAt: crowded ? px - rad - 9 : undefined, must: rad + 9 });
+      if (fade >= 0.15) wanted.push({ text: PLANET_NAMES[id], x: px + rad + 9, y: py, font: bodyFont, colour: eye ? ACCENT : 'rgba(233,196,138,.75)', centred: false, rank: eye ? 0 : 1, endAt: crowded ? px - rad - 9 : undefined, must: rad + 9, disc: rad + 4 });
       marks.push({ kind: 'planet', id, name: PLANET_NAMES[id], x: px, y: py, r: rad + 4, altDeg: s.altDeg, azDeg: s.azDeg, au: p.au, hid: fade < 0.15 });
     }
 
@@ -269,7 +270,7 @@ export function draw(ctx: CanvasRenderingContext2D, w: number, h: number, data: 
       const k = 1 - 2 * moon.lit;
       ctx.ellipse(0, 0, Math.abs(k) * rad, rad, 0, Math.PI / 2, -Math.PI / 2, k > 0);
       ctx.fill(); ctx.restore(); ctx.globalAlpha = 1;
-      if (fade >= 0.15) wanted.push({ text: 'The Moon', x: px + rad + 8, y: py, font: bodyFont, colour: `rgb(${INK})`, centred: false, rank: -1, must: rad + 8 });
+      if (fade >= 0.15) wanted.push({ text: 'The Moon', x: px + rad + 8, y: py, font: bodyFont, colour: `rgb(${INK})`, centred: false, rank: -1, must: rad + 8, disc: rad });
       marks.push({ kind: 'moon', id: 'moon', name: 'The Moon', x: px, y: py, r: rad, altDeg: moon.altDeg, azDeg: moon.azDeg, lit: moon.lit, km: moon.km, hid: fade < 0.15 });
     }
     if (sun.altDeg > -1) {
@@ -279,7 +280,7 @@ export function draw(ctx: CanvasRenderingContext2D, w: number, h: number, data: 
         ctx.globalAlpha = fade;
         glow.addColorStop(0, 'rgba(255,246,220,1)'); glow.addColorStop(0.12, 'rgba(255,226,160,.9)'); glow.addColorStop(0.4, 'rgba(255,190,110,.25)'); glow.addColorStop(1, 'rgba(255,170,80,0)');
         ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(p[0], p[1], S * 0.22, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
-        if (fade >= 0.15) wanted.push({ text: 'The Sun', x: p[0] + 22, y: p[1], font: bodyFont, colour: `rgb(${INK})`, centred: false, rank: -2, must: 22 });
+        if (fade >= 0.15) wanted.push({ text: 'The Sun', x: p[0] + 22, y: p[1], font: bodyFont, colour: `rgb(${INK})`, centred: false, rank: -2, must: 22, disc: 12 });
         marks.push({ kind: 'sun', id: 'sun', name: 'The Sun', x: p[0], y: p[1], r: 12, altDeg: sun.altDeg, azDeg: sun.azDeg, hid: fade < 0.15 });
       }
     }
@@ -399,25 +400,41 @@ export function draw(ctx: CanvasRenderingContext2D, w: number, h: number, data: 
     }
     return !inside;
   };
-  for (const l of wanted.sort((a, b) => a.rank - b.rank)) {
+  const sits = (b: Box, soft: boolean) => b[0] > 3 && b[2] < w - 3 && b[1] > 4 && b[3] < h - 4 && !below(b[0] + 3, (b[1] + b[3]) / 2, soft) && !below(b[2] - 3, (b[1] + b[3]) / 2, soft);
+  const clear = (b: Box) => !taken.some((t) => meets(b, t));
+  wanted.sort((a, b) => a.rank - b.rank);
+  // the planets, the Moon and the Sun are named first, all together, so that no name covers another or another body. They may stand in the
+  // fading edge of the sky, but never over the words on the picture: one with no room goes without its name (it can still be touched, and is in the list below)
+  const bodyNames = wanted.filter((l) => l.must !== undefined), lines: Spot['line'][] = [];
+  const spotsFor = placeNames(
+    bodyNames.map((l) => { ctx.font = l.font; return { x: l.x - l.must!, y: l.y, disc: l.disc!, reach: l.must!, wide: ctx.measureText(l.text).width, left: l.endAt !== undefined }; }),
+    (b) => (sits(b, true) && clear(b) ? 0 : sits(b, false) && !behindWords(b) && !(capBox && meets(b, capBox)) ? 1 : null),
+    (b) => b.x > 0 && b.x < w && b.y > 0 && b.y < h,
+  );
+  ctx.textAlign = 'left';
+  bodyNames.forEach((l, i) => {
+    const spot = spotsFor[i];
+    if (!spot) return;
+    if (spot.line) {
+      const [ax, ay, bx, by] = spot.line;
+      lines.push(spot.line);
+      ctx.strokeStyle = l.colour; ctx.globalAlpha = 0.7; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke(); ctx.globalAlpha = 1;
+    }
+    taken.push(spot.box);
+    ctx.font = l.font; ctx.fillStyle = l.colour; ctx.fillText(l.text, spot.x, spot.y);
+  });
+  // no star or figure is named across a planet, the Moon or the Sun, or across one of those lines
+  for (const l of bodyNames) taken.push([l.x - l.must! - l.disc!, l.y - l.disc!, l.x - l.must! + l.disc!, l.y + l.disc!]);
+  for (const l of wanted) {
+    if (l.must !== undefined) continue;
     ctx.font = l.font;
-    const wide = ctx.measureText(l.text).width, first = l.endAt !== undefined ? l.endAt - wide : l.centred ? l.x - wide / 2 : l.x;
-    // a planet or the Moon is always named: if the name will not go on the usual side it is tried on the other, then above and below
-    const dotX = l.must === undefined ? 0 : l.x - l.must, spots: [number, number][] = [[first, l.y]];
-    if (l.must !== undefined) spots.push([dotX + l.must, l.y], [dotX - l.must - wide, l.y], [dotX - wide / 2, l.y - l.must - 6], [dotX - wide / 2, l.y + l.must + 6]);
     // a star's name goes to its left when there is no room on the right
-    if (l.back !== undefined) spots.push([l.x - l.back - wide, l.y]);
-    const boxOf = ([x, y]: [number, number]): [number, number, number, number] => [x - 3, y - 8, x + wide + 3, y + 8];
-    const inside = ([x, y]: [number, number]) => x > 6 && x + wide < w - 6 && y > 12 && y < h - 12 && !below(x, y) && !below(x + wide, y);
-    // a planet, the Moon or the Sun is named even in the fading band
-    const insideLoose = ([x, y]: [number, number]) => x > 6 && x + wide < w - 6 && y > 12 && y < h - 12 && !below(x, y, false) && !below(x + wide, y, false);
-    const free = (b: [number, number, number, number]) => !taken.some((t) => b[0] < t[2] && b[2] > t[0] && b[1] < t[3] && b[3] > t[1]);
-    // it may touch another name if it has to, but never the words over the picture: a planet right behind them goes without its name (it can still be touched, and is in the list below)
-    const readable = (s: [number, number]) => !behindWords(boxOf(s));
-    const spot = spots.find((s) => inside(s) && free(boxOf(s))) ?? (l.must !== undefined ? spots.find((s) => inside(s) && readable(s)) ?? spots.find((s) => insideLoose(s) && readable(s)) : undefined);
-    if (!spot) continue;
-    taken.push(boxOf(spot));
-    ctx.textAlign = 'left'; ctx.fillStyle = l.colour; ctx.fillText(l.text, spot[0], spot[1]);
+    const wide = ctx.measureText(l.text).width, xs = [l.centred ? l.x - wide / 2 : l.x, ...(l.back !== undefined ? [l.x - l.back - wide] : [])];
+    const boxAt = (x: number): Box => [x - 3, l.y - 8, x + wide + 3, l.y + 8];
+    const x = xs.find((x) => { const b = boxAt(x); return x > 6 && x + wide < w - 6 && l.y > 12 && l.y < h - 12 && sits(b, true) && clear(b) && !lines.some((k) => cuts(k!, b)); });
+    if (x === undefined) continue;
+    taken.push(boxAt(x));
+    ctx.fillStyle = l.colour; ctx.fillText(l.text, x, l.y);
   }
   if (picked) {
     const now = marks.find((k) => k.id === picked.id);

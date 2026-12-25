@@ -3,6 +3,8 @@
 // what it found and where it is now, and the pages every statement comes from.
 import Reading from '../../layouts/Reading.astro';
 import { EPISODES } from '../../data/history';
+import ScaleRail from '../../components/ScaleRail.astro';
+import { HISTORY_SCALE } from '../../data/scale-subjects';
 import { sheet, head } from '../../lib/record';
 import '../../styles/record.css';
 
@@ -33,11 +35,14 @@ const desc = c.lead.slice(0, 158);
         </p>
       </div>
     </section>
-    {c.chapters.map((ch) => (
-      <section class="row">
-        <div class="hang"><h2>{ch.title}</h2></div>
-        <div class="prose">{ch.paras.map((t) => <p>{t}</p>)}</div>
-      </section>
+    {c.chapters.map((ch, i) => (
+      <Fragment>
+        <section class="row">
+          <div class="hang"><h2>{ch.title}</h2></div>
+          <div class="prose">{ch.paras.map((t) => <p>{t}</p>)}</div>
+        </section>
+        {i === 0 && HISTORY_SCALE[c.id] && <ScaleRail {...HISTORY_SCALE[c.id]} />}
+      </Fragment>
     ))}
     <section class="row small">
       <div class="hang"><h2>Where this comes from</h2></div>

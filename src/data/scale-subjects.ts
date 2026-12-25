@@ -1,8 +1,11 @@
-// The length each lesson and craft puts on the scale rail (HR-036). Every figure is one the page itself gives.
+// The length each lesson and craft puts on the scale rail (HR-036). Every figure is one the page itself gives,
+// except the Sun's width, which is from the Sun's own page, and the history pages, whose figures are today's.
 // A lesson or record that has no single honest length is not listed, and shows no rail.
 import { LY_KM } from '../lib/scale';
 export interface Subject { name: string; size: string; km: number; say?: string }
 const SUN = 1391400;
+const ANDROMEDA = 'This is the last of the eight landmarks.';
+const UP_400 = 'The Earth is about 32 times as wide as the station is high.';
 export const LESSON_SCALE: Record<string, Subject> = {
   'active-galaxies-and-quasars': { name: 'To the quasar 3C 273', size: '2.5 billion light years', km: 2.5e9 * LY_KM },
   'balance-points': { name: 'To the Webb telescope', size: '1.5 million km', km: 1.5e6 },
@@ -33,7 +36,7 @@ export const LESSON_SCALE: Record<string, Subject> = {
   'telescopes-in-space': { name: 'Webb’s mirror', size: '6.5 m across', km: 0.0065 },
   'how-the-sun-shines': { name: 'The Sun', size: '109 Earths across', km: SUN },
   'what-a-star-is': { name: 'The Sun', size: '109 Earths across', km: SUN },
-  'finding-neptune': { name: 'Neptune', size: '49,244 km across', km: 49244 },
+  'finding-neptune': { name: 'Neptune', size: 'about four times as wide as the Earth', km: 49244, say: 'That is 49,244 km, about an eighth of the way from the Earth to the Moon.' },
   'the-active-sun': { name: 'The Sun', size: '109 Earths across', km: SUN },
   'the-centre-of-the-galaxy': { name: 'To the galaxy’s core', size: 'about 27,000 light years', km: 27000 * LY_KM },
   'the-cosmic-web': { name: 'The Sloan Great Wall', size: 'about 1.4 billion light years long', km: 1.4e9 * LY_KM },
@@ -55,13 +58,81 @@ export const LESSON_SCALE: Record<string, Subject> = {
   'what-the-sun-is': { name: 'The Sun', size: '109 Earths across', km: SUN },
   'when-galaxies-collide': { name: 'To the Antennae galaxies', size: 'about 65 million light years', km: 6.5e7 * LY_KM },
   'white-dwarfs': { name: 'The white dwarf Sirius B', size: '11,260 km across', km: 11260 },
+  'are-we-alone': { name: 'Voyager 1’s photo', size: 'taken from 6 billion km away', km: 6e9 },
+  'back-to-the-moon-and-on-to-mars': { name: 'To Mars at its closest', size: '54.6 million km', km: 5.46e7 },
+  'colour-and-brightness': { name: 'To Sirius', size: '8.6 light years', km: 8.6 * LY_KM },
+  constellations: { name: 'To Betelgeuse', size: 'about 550 light years', km: 550 * LY_KM },
+  'dark-matter-and-dark-energy': { name: 'To the Bullet Cluster', size: 'about 3.8 billion light years', km: 3.8e9 * LY_KM },
+  'double-and-multiple-stars': { name: 'From star to star', size: 'about 24 times the Earth’s distance from the Sun', km: 24 * 1.496e8, say: 'That is the average gap between Alpha Centauri A and B. It would put the second star between Uranus and Neptune.' },
+  'finding-the-size-of-everything': { name: 'The Sun’s distance', size: '149.6 million km', km: 1.496e8, say: 'This is one of the eight landmarks, and the length the expeditions of 1769 set out to measure.' },
+  'from-a-still-earth-to-a-moving-one': { name: 'Once round the Earth', size: '40,008 km through the poles', km: 40008 },
+  'gravitational-waves': { name: 'To the first pair caught', size: 'about 1.3 billion light years', km: 1.3e9 * LY_KM },
+  'gravity-as-bent-space-and-time': { name: 'To the black hole in M87', size: '55 million light years', km: 5.5e7 * LY_KM },
+  'how-a-rocket-works': { name: 'The Saturn V', size: '111 m tall', km: 0.111 },
+  'how-big-is-space': { name: 'To the furthest light', size: 'about 46 billion light years', km: 4.6e10 * LY_KM },
+  'how-galaxies-form-and-change': { name: 'To Andromeda', size: '2.5 million light years', km: 2.5e6 * LY_KM, say: ANDROMEDA },
+  'how-it-all-ends': { name: 'To Andromeda', size: '2.5 million light years', km: 2.5e6 * LY_KM, say: ANDROMEDA },
+  'how-planets-are-found': { name: 'To Beta Pictoris', size: 'about 60 light years', km: 60 * LY_KM },
+  'how-stars-live-and-die': { name: 'To the Ring Nebula', size: 'about 2,000 light years', km: 2000 * LY_KM },
+  'how-the-planets-formed': { name: 'To HL Tauri', size: 'about 450 light years', km: 450 * LY_KM },
+  'kinds-of-galaxy': { name: 'To the Whirlpool Galaxy', size: '31 million light years', km: 3.1e7 * LY_KM },
+  'light-the-only-messenger': { name: 'One second of light', size: '299,792 km', km: 299792 },
+  'listening-for-someone-else': { name: 'To the cluster M13', size: '25,000 light years', km: 25000 * LY_KM },
+  'living-in-space': { name: 'Up to the Space Station', size: 'about 400 km', km: 400, say: UP_400 },
+  'looking-up-for-yourself': { name: 'To Andromeda', size: '2.5 million light years', km: 2.5e6 * LY_KM, say: ANDROMEDA },
+  'measuring-distance': { name: 'One light year', size: 'about 9.5 million million km', km: LY_KM, say: 'This is one of the eight landmarks: how far light goes in a year.' },
+  'messengers-other-than-light': { name: 'To the colliding stars', size: '130 million light years', km: 1.3e8 * LY_KM },
+  'phases-and-eclipses': { name: 'The Moon’s shadow', size: 'never more than about 270 km across on the ground', km: 270 },
+  seasons: { name: 'The Earth', size: '12,742 km across', km: 12742, say: 'This is the first of the eight landmarks.' },
+  'space-and-time-are-not-fixed': { name: 'The particle ring at CERN', size: 'nearly 27 km round', km: 27, say: 'The Earth is about 470 times as wide.' },
+  'the-distance-ladder': { name: 'To Polaris', size: '430 light years', km: 430 * LY_KM },
+  'the-expanding-universe': { name: 'To the oldest light', size: 'about 46 billion light years', km: 4.6e10 * LY_KM },
+  'things-that-hit-the-earth': { name: 'The Arizona crater', size: '1.2 km wide', km: 1.2 },
+  tides: { name: 'The highest tide', size: '16 m from low water to high', km: 0.016, say: 'The Earth is about 800,000 times as wide.' },
+  'what-an-orbit-is': { name: 'Once-a-day orbit', size: '35,786 km up', km: 35786 },
+  'what-counts-as-a-planet': { name: 'Pluto', size: '2,377 km across', km: 2377 },
+  'what-gravity-is': { name: 'Up to the Space Station', size: 'about 400 km', km: 400, say: UP_400 },
+  'what-life-needs': { name: 'Down to a deep-sea vent', size: '2,500 m', km: 2.5, say: 'The Earth is about 5,000 times as wide as that vent is deep.' },
+  'where-the-elements-come-from': { name: 'To the colliding stars', size: '130 million light years', km: 1.3e8 * LY_KM },
 };
 // telescopes and spacecraft: only where the record gives a length
 export const CRAFT_SCALE: Record<string, Subject> = {
+  'voyager-1': { name: 'To Voyager 1', size: 'one light day', km: 25.9e9 },
+  'new-horizons': { name: 'To New Horizons', size: 'about 9.5 billion km in June 2026', km: 9.5e9 },
+  'parker-solar-probe': { name: 'Parker’s closest pass', size: 'about 6.1 million km above the Sun', km: 6.1e6 },
+  gaia: { name: 'To where Gaia worked', size: '1.5 million km', km: 1.5e6 },
   galileo: { name: 'Galileo’s main antenna', size: '4.8 m across', km: 0.0048 },
   juno: { name: 'One of Juno’s solar arrays', size: 'about 9 m from the craft', km: 0.009 },
   hubble: { name: 'Hubble’s main mirror', size: '2.4 m across', km: 0.0024 },
   webb: { name: 'Webb’s main mirror', size: '6.5 m across', km: 0.0065 },
   chandra: { name: 'Chandra’s outer mirror', size: '1.2 m across', km: 0.0012 },
   'vera-rubin-observatory': { name: 'Rubin’s main mirror', size: '8.4 m across', km: 0.0084 },
+};
+// small worlds whose width is only in the words of their page
+export const WORLD_SCALE: Record<string, Subject> = {
+  arrokoth: { name: 'Arrokoth', size: 'about 36 km long', km: 36 },
+  puck: { name: 'Puck', size: 'about 150 km across', km: 150 },
+};
+// the history pages: the length each story is about, as it is known today
+export const HISTORY_SCALE: Record<string, Subject> = {
+  'galileo-1610': { name: 'Jupiter to Callisto', size: 'about 1.9 million km', km: 1.8827e6, say: 'Callisto is the furthest out of the four moons, nearly five times as far from Jupiter as our Moon is from the Earth.' },
+  'transits-of-venus-1761-1769': { name: 'The Sun’s distance', size: 'about 150 million km', km: 1.496e8, say: 'This is the length the expeditions set out to measure, as it is known today.' },
+  'herschel-uranus-1781': { name: 'Sun to Uranus', size: 'about 2.9 billion km on average', km: 2.87e9, say: 'Saturn, the furthest planet known before it, is half as far out.' },
+  'neptune-1846': { name: 'Sun to Neptune', size: 'about 4.5 billion km on average', km: 4.5e9, say: 'This is one of the eight landmarks.' },
+};
+// the glossary: only words that are a length themselves, or a thing with one width or one distance
+export const GLOSSARY_SCALE: Record<string, Subject> = {
+  'andromeda-galaxy': { name: 'To Andromeda', size: 'about 2.5 million light years', km: 2.5e6 * LY_KM, say: ANDROMEDA },
+  aphelion: { name: 'Aphelion', size: 'the Earth is about 152.1 million km from the Sun', km: 1.521e8 },
+  'astronomical-unit': { name: 'One au', size: '149,597,870.7 km', km: 149597870.7, say: 'This is one of the eight landmarks: the distance from the Earth to the Sun.' },
+  'galaxy-cluster': { name: 'To the Virgo Cluster', size: 'about 54 million light years', km: 5.4e7 * LY_KM },
+  'light-year': { name: 'One light year', size: 'about 63,241 au', km: LY_KM, say: 'This is one of the eight landmarks.' },
+  'local-group': { name: 'The Local Group', size: 'about 10 million light years across', km: 1e7 * LY_KM },
+  'milky-way': { name: 'The Milky Way', size: 'about 100,000 light years across', km: 1e5 * LY_KM, say: 'This is one of the eight landmarks.' },
+  'neutron-star': { name: 'A neutron star', size: 'about 20 km across', km: 20 },
+  'olympus-mons': { name: 'Olympus Mons', size: 'about 21 km high', km: 21, say: 'The Earth is about 610 times as wide as the mountain is high.' },
+  parsec: { name: 'One parsec', size: 'about 3.26 light years', km: 3.26 * LY_KM },
+  perihelion: { name: 'Perihelion', size: 'the Earth is about 147.1 million km from the Sun', km: 1.471e8 },
+  'ring-system': { name: 'Saturn’s main rings', size: 'about 270,000 km across', km: 273560, say: 'Some 21 Earths side by side.' },
+  supercluster: { name: 'Laniakea', size: 'about 520 million light years across', km: 5.2e8 * LY_KM },
 };

@@ -69,6 +69,8 @@ table.moons { width: 100%; border-collapse: collapse; font: 300 1rem/1.4 var(--r
 .moons tbody tr.on, .moons tbody tr:target { background: rgba(233, 196, 138, .07); }
 .moons tbody tr:target th .nm { color: var(--accent); }
 .moons tbody tr { scroll-margin-top: calc(var(--header-h, 4rem) + 1rem); }
+/* the star table fits the page from the width where it stops being a list */
+@media screen and (min-width: 761px) and (max-width: 860px) { .moons thead th, .moons td, .moons tbody th { padding-left: .5rem; } .moons thead th { letter-spacing: 0; white-space: normal; } .moons td[data-label='Light it gives out'] { white-space: normal; } }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* The ruler. One decade is --dec tall; the layout in ruler.ts is worked out for these same sizes. */

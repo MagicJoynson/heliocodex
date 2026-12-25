@@ -1792,6 +1792,12 @@ import { groups } from '../lib/nav';
       .ride.flight .ride-ctl .ride-rates, .ride.flight #ride-leave .ride-wide { display: none; }
       .ride.flight .ride-map { top: auto; bottom: 80px; width: 340px; height: 150px; }
       @media (max-width: 1099px) { .ride-read { bottom: 80px; } }
+      /* between a phone and a tablet: the words stay beside the small map, and the readings stand above the row of buttons */
+      @media (min-width: 601px) and (max-width: 719px) and (min-height: 501px) {
+        .ride:not(.flight) .ride-about { max-width: calc(100% - 270px - 2 * var(--gut) - 12px); }
+        .ride:not(.flight) .ride-read { bottom: 126px; }
+      }
+      @media (min-width: 601px) and (max-width: 639px) and (min-height: 501px) { .ride:not(.flight) .ride-read { bottom: 178px; } } /* the buttons take a second row */
       @media (max-width: 600px), (max-height: 500px) {
         .ride .ride-wide { display: none; }
         .ride-ctl .ride-narrow { display: inline-block; }
