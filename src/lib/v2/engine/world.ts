@@ -176,7 +176,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
 
   const local = new THREE.Scene();
   const systems = createPlanetSystems({ scene: local, sharp: quality.tier >= 2, still: matchMedia('(prefers-reduced-motion: reduce)').matches });
-  const craft = createCraft({ scene: local, earth: () => planetPos.earth });
+  const craft = createCraft({ scene: local, earth: () => planetPos.earth, jupiter: () => planetPos.jupiter });
   local.add(terrain.group);
   const sunLight = new THREE.DirectionalLight(0xfff3e6, 2.6);
   local.add(sunLight, sunLight.target);

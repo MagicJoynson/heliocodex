@@ -35,6 +35,7 @@ export const DRAWN: Record<string, Drawn> = {
   // spacecraft, drawn by us (engine/craft.ts)
   'craft:voyager-1': { kind: 'reconstructed', tag: 'Our drawing', short: 'our drawing, JPL position', line: 'Our own drawing from published sizes and NASA photographs, not a model of the real craft. Its place is from JPL’s Horizons service' },
   'craft:voyager-2': { kind: 'reconstructed', tag: 'Our drawing', short: 'our drawing, JPL position', line: 'Our own drawing from published sizes and NASA photographs, not a model of the real craft. Its place is from JPL’s Horizons service' },
+  'craft:juno': { kind: 'reconstructed', tag: 'Our drawing', short: 'our drawing, JPL position', line: 'Our own drawing from published sizes and NASA pictures, not a model of the real craft. Its place is from JPL’s Horizons service' },
   'craft:webb': { kind: 'reconstructed', tag: 'Our drawing', short: 'our drawing, JPL position', line: 'Our own drawing from published sizes and NASA photographs, not a model of the real craft. Its place is from JPL’s Horizons service' },
   // small bodies drawn on their true shapes (scripts/shape-models.py)
   bennu: { kind: 'measured', short: 'OSIRIS-REx shape and pictures', line: 'The mosaic of pictures from NASA’s OSIRIS-REx spacecraft (University of Arizona; Bennett et al. 2020), made brighter, on the shape those pictures measured. Hollows under boulders are filled' },
