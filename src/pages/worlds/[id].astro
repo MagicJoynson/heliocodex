@@ -350,7 +350,7 @@ const moonR2 = MOON_KM * sk2;
   }
 </script>
 
-<style>
+<style is:global>
   .draw-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 48px); align-items: start; }
   .draw-pair figure { margin: 0; }
   .wo-later .prose p { color: var(--ink-faint); }
@@ -375,8 +375,8 @@ const moonR2 = MOON_KM * sk2;
   }
   .wo-data { font: 300 .9375rem/1.5 var(--r-serif); color: var(--ink-faint); margin: .75rem 0 0; }
   .wo-orbit { margin: 0; }
-  :global(.wo-rate) { display: flex; align-items: center; gap: 1rem; margin: .6rem 0 0; font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); }
-  :global(.wo-rate button) { font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--accent); background: none; border: 1px solid var(--rule); border-radius: 999px; padding: .5rem 1rem; min-height: 2.5rem; cursor: pointer; }
+  .wo-rate { display: flex; align-items: center; gap: 1rem; margin: .6rem 0 0; font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); }
+  .wo-rate button { font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--accent); background: none; border: 1px solid var(--rule); border-radius: 999px; padding: .5rem 1rem; min-height: 2.5rem; cursor: pointer; }
   .wo-orbit svg { width: 100%; height: auto; display: block; }
   .wo-orbit .ring { fill: none; stroke: rgba(142,174,255,.18); }
   .wo-orbit .ring.crossed { stroke: rgba(142,174,255,.38); stroke-dasharray: 2 5; }
