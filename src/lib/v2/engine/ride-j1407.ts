@@ -11,15 +11,22 @@ import type { Ride, RideState } from './ride-80606';
 const R = RING_R / 1e9;
 const SUN = 0.6957, STAR = 0.96 * SUN, TIP = (70 * Math.PI) / 180;
 const PROFILE = 4096, SPAN = 95;
-/** the days shown either side of the middle, and the star's path across the rings as we see them: its slope and how far off their centre it passes */
-const DAYS = 28, TURN = (15 * Math.PI) / 180, OFF = 6;
-const HALF = 1 / Math.hypot(Math.cos(TURN) / R, Math.sin(TURN) / (R * Math.cos(TIP)));
+/** the star's path across the rings as we see them: its slope and how far off their centre it passes */
+const TURN = (15 * Math.PI) / 180, OFF = 6;
+/** where along that path it goes under the rings and comes out: half that length, and its middle */
+const [MID, HALF] = (() => {
+  const c = Math.cos(TIP), x = -OFF * Math.sin(TURN), y = OFF * Math.cos(TURN), dx = Math.cos(TURN), dy = Math.sin(TURN);
+  const qa = dx * dx + (dy / c) ** 2, qb = 2 * (x * dx + (y * dy) / c ** 2), qc = x * x + (y / c) ** 2 - R * R;
+  return [-qb / (2 * qa), Math.sqrt(qb * qb - 4 * qa * qc) / (2 * qa)];
+})();
+/** it is under the rings for eight weeks; a few days more are shown either side, so it starts and ends in the clear */
+const UNDER = 28, DAYS = 31, STEPS = DAYS * 40;
 /** the whole flight in seconds: face on, round to our view, then the crossing */
 const LENGTH = 33, ROUND = 3, AIM = 8, CROSSED = 30;
 
 /** where the star stands on the sheet of sky, along the rings' long way and their short, so many days from the middle */
 const starAt = (day: number) => {
-  const s = (day / DAYS) * HALF * 1.04;
+  const s = MID + (day / UNDER) * HALF;
   return { u: s * Math.cos(TURN) - OFF * Math.sin(TURN), v: s * Math.sin(TURN) + OFF * Math.cos(TURN) };
 };
 
@@ -38,7 +45,7 @@ export function createRingCrossing(o: { sharp: boolean; still: boolean }): Ride 
     return sum / n;
   };
   const curve: number[] = [];
-  for (let i = 0; i <= 1120; i++) curve.push(through(-DAYS + i / 20));
+  for (let i = 0; i <= STEPS; i++) curve.push(through(-DAYS + i / 20));
 
   const scene = new THREE.Scene(), sky = new THREE.Scene();
   const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, 4000), skyCam = new THREE.PerspectiveCamera(60, 1, 1, 2e5);
@@ -65,12 +72,12 @@ export function createRingCrossing(o: { sharp: boolean; still: boolean }): Ride 
   map.magFilter = THREE.LinearFilter;
   map.needsUpdate = true;
 
-  const slant = uniform(1);
+  const slant = uniform(1), dim = uniform(1);
   const mat = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, depthTest: false, side: THREE.DoubleSide });
   {
     const r = (positionLocal as any).xy.length();
     const s = texture(map, vec2(r.div(SPAN), 0.5)).level(log2(max(fwidth(r).div(SPAN).mul(PROFILE).mul(1.4), 1)));
-    mat.colorNode = mix(vec3(0.34, 0.22, 0.14), vec3(0.8, 0.68, 0.5), s.g).mul(s.r.mul(1.2).add(0.45).min(1));
+    mat.colorNode = mix(vec3(0.34, 0.22, 0.14), vec3(0.8, 0.68, 0.5), s.g).mul(s.r.mul(1.2).add(0.45).min(1)).mul(dim);
     mat.opacityNode = float(1).sub(exp(s.r.mul(4).div(slant).mul(-0.5)));
   }
   const rings = new THREE.Mesh(new THREE.RingGeometry(6, R, 720, 1), mat);
@@ -95,13 +102,14 @@ export function createRingCrossing(o: { sharp: boolean; still: boolean }): Ride 
     turn: ease((time - ROUND) / (AIM - ROUND)),
     day: -DAYS + 2 * DAYS * Math.max(0, Math.min(1, (time - AIM) / (CROSSED - AIM))),
   });
-  const lightAt = (day: number) => curve[Math.max(0, Math.min(1120, Math.round((day + DAYS) * 20)))];
+  const lightAt = (day: number) => curve[Math.max(0, Math.min(STEPS, Math.round((day + DAYS) * 20)))];
 
   const seen = new THREE.Vector3();
   const place = () => {
     const { turn, day } = stage(), tip = TIP * turn;
     rings.rotation.set(-tip, 0, 0);
     slant.value = Math.max(0.34, Math.cos(tip));
+    dim.value = 1 - 0.55 * turn;
     // on an upright screen the long way of the rings stands nearly upright; on a wide one it lies a little aslant
     const roll = narrow ? (-60 * Math.PI) / 180 : (-9 * Math.PI) / 180;
     // a phone keeps the rings and the star above the graph, which takes its lower part
@@ -109,7 +117,7 @@ export function createRingCrossing(o: { sharp: boolean; still: boolean }): Ride 
     cam.left = -halfH * aspect; cam.right = halfH * aspect; cam.top = halfH; cam.bottom = -halfH;
     cam.position.set(0, 0, 1000);
     cam.rotation.set(0, 0, roll);
-    cam.position.addScaledVector(new THREE.Vector3(0, 1, 0).applyEuler(cam.rotation), narrow ? -halfH * 0.21 : halfH * (0.07 - 0.17 * turn));
+    cam.position.addScaledVector(new THREE.Vector3(0, 1, 0).applyEuler(cam.rotation), narrow ? -halfH * 0.25 : halfH * (0.07 - 0.17 * turn));
     cam.updateProjectionMatrix();
     cam.updateMatrixWorld();
     const p = starAt(day);
@@ -133,12 +141,12 @@ export function createRingCrossing(o: { sharp: boolean; still: boolean }): Ride 
     const { day } = stage(), X = (d: number) => 52 + ((d + DAYS) / (2 * DAYS)) * (w - 64), Y = (v: number) => 30 + (1 - v) * (h - 56);
     g.font = `13px ${getComputedStyle(canvas).fontFamily}`;
     g.fillStyle = '#b8b2a6';
-    g.fillText('Light from the star', 10, 18);
+    g.fillText('Our drawing, not measurements', 10, 18);
     g.fillText('100%', 8, Y(1) + 4);
     g.fillText('0', 34, Y(0) + 4);
-    g.fillText('4 weeks before', X(-DAYS), h - 8);
+    g.fillText('31 days before', X(-DAYS), h - 8);
     g.textAlign = 'right';
-    g.fillText('4 after', X(DAYS), h - 8);
+    g.fillText('31 after', X(DAYS), h - 8);
     g.textAlign = 'left';
     g.strokeStyle = '#2f323c';
     g.lineWidth = 1;
@@ -152,7 +160,7 @@ export function createRingCrossing(o: { sharp: boolean; still: boolean }): Ride 
       for (let i = 0; i <= upTo; i++) (i ? g.lineTo : g.moveTo).call(g, X(-DAYS + i / 20), Y(curve[i]));
       g.stroke();
     };
-    trace(1120, '#55565e', 1);
+    trace(STEPS, '#55565e', 1);
     trace(Math.round((day + DAYS) * 20), '#ebe6db', 1.3);
     g.strokeStyle = '#ffb347';
     g.lineWidth = 2;
@@ -163,7 +171,7 @@ export function createRingCrossing(o: { sharp: boolean; still: boolean }): Ride 
 
   return {
     title: 'J1407b',
-    about: 'In spring 2007 a young star, V1400 Centauri, dimmed again and again for about eight weeks, at its deepest by more than 95%. The leading explanation is something with giant rings passing in front of it. It has not been seen since, and it may not circle that star at all. The rings and star are true to scale, the gap and tilt are from the published model, and the eight weeks run about 220,000 times faster than life. The ring pattern, colours, path and graph are an artist’s impression.',
+    about: 'In spring 2007 a young star, V1400 Centauri, dimmed again and again for about eight weeks, at its deepest by more than 95%. The leading explanation is something with giant rings passing in front of it. It has not been seen since, and it may not circle that star at all. The rings and star are true to scale, the gap and tilt are from the published model, and the eight weeks run about 220,000 times faster than life. We look at their side turned away from the star, which would be dark: they are lit here so you can see them. The ring pattern, colours, path and graph are an artist’s impression.',
     mapLabel: 'A graph of the star’s light as the rings pass: it falls and jumps many times, comes back in the gap, and recovers',
     state(): RideState {
       const { turn, day } = stage(), share = lightAt(day);
