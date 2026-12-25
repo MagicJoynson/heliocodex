@@ -1589,7 +1589,6 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   const endOpening = () => {
     if (!opened) return;
     opened = false;
-    for (const l of layers) l.crisp?.(false);
     system.setRate(1);
     giveBackDate();
   };
@@ -1608,7 +1607,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       { const m = /^star:(\d+)$/.exec(id), own = m && systems.ofStar(deep.starName(Number(m[1])) ?? ''); if (own) return engine.flyTo({ ...view, target: own }, opts); }
       // only now, with somewhere to go, does the flight in progress give way
       endOpening();
-      if (openLens) { openLens = false; setLens(THREE.MathUtils.clamp(55 / Math.min(1, camera.aspect * 1.3), 55, 78)); }
+      if (openLens) { openLens = false; for (const l of layers) l.crisp?.(false); setLens(THREE.MathUtils.clamp(55 / Math.min(1, camera.aspect * 1.3), 55, 78)); }
       leaveView(); giveBackDate(); // before the way is worked out: it is worked out from where the worlds are
       pull = null;
       looking = false;
@@ -1787,7 +1786,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     registerLayer(layer: Layer) {
       layers.add(layer);
       if (view) layer.composed?.(view.from); // a layer that arrives after the view was composed still has to be told
-      if (opened) layer.crisp?.(true);
+      if (openLens) layer.crisp?.(true);
       const holder = new THREE.Group();
       layerRoot.add(holder);
       layer.attach(holder);

@@ -1783,23 +1783,13 @@ import { groups } from '../lib/nav';
       @media (max-aspect-ratio: 3/4) { html.still .poster { background-image: url(/img/explore/opening-tall.webp); background-size: 100% auto; } }
       body.opening .op { display: flex; position: fixed; z-index: 3; left: 0; right: 0; bottom: max(18px, env(safe-area-inset-bottom)); flex-direction: column; align-items: center; gap: 12px; padding: 0 10px; pointer-events: none; }
       body.opening :is(#controls, #hud, #clock, #minimap, #gen, #crumbs, #scale, #place, #step-back, #margin-tab, #hint) { visibility: hidden; }
-      .op-name { margin: 0; font-family: var(--serif); text-shadow: 0 0 6px #000; }
+      .op-name { margin: 0; padding: 2px 12px; border-radius: 12px; background: rgb(7 8 13 / .8); font-family: var(--serif); }
       .op-keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; pointer-events: auto; }
       .op-keys button { min-height: 44px; padding: 0 16px; border: 1px solid rgb(235 230 219 / .35); border-radius: 22px; background: rgb(7 8 13 / .8); color: var(--ink); font: inherit; cursor: pointer; }
       .op-keys .op-go { background: var(--warm); border-color: var(--warm); color: #07080d; }
       @media (max-width: 600px) { .op-name span { display: none; } .op-keys button { padding: 0 10px; font-size: .875rem; } }
 
       /* ---- threshold */
-      .threshold::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 40% 34% at 50% 46%, rgba(0,0,0,.6) 0%, rgba(0,0,0,.34) 60%, rgba(0,0,0,0) 100%); transition: opacity 1s ease; }
-      body.in .threshold::before { opacity: 0; }
-      /* the Sun's warm glow, and the ring's slow breath */
-      .threshold::after { content: ''; position: absolute; left: var(--sx, 50%); top: var(--sy, 46%); width: min(70vmin, 520px); aspect-ratio: 1; translate: -50% -50%; z-index: -1; pointer-events: none; border-radius: 50%; background: radial-gradient(circle, rgba(255,226,170,.55) 0%, rgba(255,190,100,.28) 14%, rgba(255,150,60,.10) 38%, rgba(255,150,60,0) 68%); animation: breathe 7s ease-in-out infinite; transition: opacity .8s ease; }
-      body.in .threshold::after { opacity: 0; animation: none; }
-      @keyframes breathe { 0%, 100% { opacity: .75; scale: .96; } 50% { opacity: 1; scale: 1.04; } }
-      .aperture .ring.outer { animation: ringpulse 7s ease-in-out infinite; }
-      @keyframes ringpulse { 0%, 100% { stroke-opacity: .55; } 50% { stroke-opacity: 1; } }
-      body.calm .threshold::after, body.calm .aperture .ring.outer { animation: none; }
-      @media (prefers-reduced-motion: reduce) { .threshold::after, .aperture .ring.outer { animation: none; } }
       /* the ring sits on the exact middle of the screen, which is where the Sun is: the words above it, the small print below */
       .threshold { position: fixed; inset: 0; z-index: 2; display: grid; grid-template-rows: 1fr auto 1fr; justify-items: center; text-align: center; padding: 64px 24px 24px; transition: opacity 1s ease .2s; }
       .threshold .th-top { align-self: end; padding-bottom: clamp(20px, 4vh, 40px); display: flex; flex-direction: column; align-items: center; }
@@ -1816,10 +1806,7 @@ import { groups } from '../lib/nav';
       .ring.inner { stroke: rgba(236,231,220,.22); }
       .ticks line { stroke: rgba(236,231,220,.35); stroke-width: .7; vector-effect: non-scaling-stroke; }
       .word { font: 400 .9375rem/1 var(--mono); letter-spacing: .32em; text-transform: uppercase; padding-left: .32em; transition: opacity .3s; }
-      .aperture:hover .ring.outer, .aperture:focus-visible .ring.outer { stroke: var(--warm); }
-      .aperture:hover .word, .aperture:focus-visible .word { color: var(--warm); }
       .aperture:focus-visible { outline: none; }
-      .aperture::after { content: ''; position: absolute; inset: 47%; border-radius: 50%; background: radial-gradient(circle, #fff6e6 0%, rgba(255,214,150,.6) 35%, rgba(255,180,90,0) 70%); opacity: 0; transition: opacity .5s ease .3s, inset .8s cubic-bezier(.6,0,.3,1); }
       .note.small { margin-top: 10px; opacity: .8; }
       @media (max-width: 600px) { .threshold .aperture { width: 104px; } }
       body.in .note.small { opacity: 0; }
@@ -1835,9 +1822,8 @@ import { groups } from '../lib/nav';
       body.in .ring.outer { r: 3; } body.in .ring.inner { r: 1; }
       body.in .ticks { opacity: 0; transition: opacity .3s; }
       body.in .aperture { transform: translate(var(--dx, 0), var(--dy, 0)) scale(.35); opacity: 0; }
-      body.in .aperture::after { opacity: 1; inset: 42%; }
       body.in .threshold { pointer-events: none; }
-      body.calm .aperture, body.calm .ring, body.calm .aperture::after { transition-duration: .01s !important; }
+      body.calm .aperture, body.calm .ring { transition-duration: .01s !important; }
       body.calm.in .aperture { transform: none; }
 
       /* ---- the readout and the speed pill, side by side. The full throttle opens above the pill only while you change gear */
@@ -2292,7 +2278,7 @@ import { groups } from '../lib/nav';
 
       @media (prefers-reduced-motion: reduce) {
         .ticks { animation: none; }
-        .aperture, .ring, .aperture::after { transition-duration: .01s !important; }
+        .aperture, .ring { transition-duration: .01s !important; }
         body.in .aperture { transform: none; }
       }
 
