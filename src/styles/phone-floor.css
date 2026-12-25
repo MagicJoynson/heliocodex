@@ -72,10 +72,12 @@
 
 /* links added in round three: a 44 px hit area on a phone */
 @media (max-width: 760px) {
-  .named li a, .rec-contents li > a, .rec-go a, .atlas-toc a, .atlas-more a, .search-results .also a, .search-results a.main, .plain-list li > a, .prose li > a, .rc-prov a, .strip a, .strip-key a, .reach-list li > a:not(.go3d) {
+  .named li a, .rec-contents li > a, .rec-go a, .atlas-toc a, .atlas-more a, .search-results .also a, .search-results a.main, .plain-list li > a, .rc-prov a, .strip a, .strip-key a, .reach-list li > a:not(.go3d) {
     display: inline-flex !important; align-items: center; min-height: 44px !important;
   }
-  .plain-list span a, .prose p a, .rc-prov a { display: inline-flex !important; align-items: center; min-height: 44px !important; }
+  .rc-prov a { display: inline-flex !important; align-items: center; min-height: 44px !important; }
+  /* a link inside a sentence wraps with its words: padding on an inline box makes the tap area taller and moves no line */
+  .plain-list span a, .prose p a, .prose li > a { padding-block: .7rem; }
   .search-results a.main { display: flex !important; }
   .search-results .also { gap: 0 1.2rem !important; }
   .ruler .mark a { position: relative; }
