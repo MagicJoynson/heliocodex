@@ -46,16 +46,30 @@ const CRAFT: Record<string, Spec> = {
   // (Juno turns to keep its dish on the Earth, which from Jupiter is all but the way to the Sun)
   'craft:juno': { name: 'Juno', about: 'Circling Jupiter since 2016, on long looping orbits. Our own drawing from published sizes, where JPL says it is', draw: drawJuno, radius: 11, stand: [30, 40], soft: [-0.5, 0.6, -0.55], launched: '2011-08-05', atJupiter: { from: '2016-07-06', to: '2028-09-01', why: 'We draw Juno only at Jupiter, from July 2016 to September 2028, the dates JPL gives its path for' } },
   // (its last orbits: from the first dive inside the rings to the end. The dish is shown towards the Sun, as when it sent home)
-  'craft:cassini': { name: 'Cassini', about: 'Cassini spent thirteen years at Saturn, until 15 September 2017. This is our own drawing, on its real path from JPL', draw: drawCassini, radius: 9, stand: [24, 29], soft: [-0.5, 0.6, -0.55], launched: '1997-10-15', day: '2017-06-29T19:00:00Z', atSaturn: { from: '2017-04-23T00:02Z', to: '2017-09-15T10:28Z', why: 'We draw Cassini in its last 22 orbits, from 23 April to 15 September 2017, when it flew into Saturn' } },
+  'craft:cassini': { name: 'Cassini', about: 'Cassini spent thirteen years at Saturn, until 15 September 2017. This is our own drawing, on its real path from JPL, carried on by us for the last three minutes', draw: drawCassini, radius: 9, stand: [24, 29], soft: [-0.5, 0.6, -0.55], launched: '1997-10-15', day: '2017-06-29T19:00:00Z', atSaturn: { from: '2017-04-23T00:02Z', to: '2017-09-15T10:32Z', why: 'We draw Cassini in its last 22 orbits, from 23 April to 15 September 2017, when it flew into Saturn' } },
 };
 /** the dates between which a craft that stays by a planet is drawn */
 const by = (id: string) => CRAFT[id].atJupiter ?? CRAFT[id].atSaturn;
 export const isCraftId = (id: string) => id.startsWith('craft:');
 const jdOf = (day: string) => Date.parse(day) / 864e5 + 2440587.5;
 const flying = (id: string, jd: number) => { const at = by(id); return at ? jd >= jdOf(at.from) && jd < jdOf(at.to) : jd >= jdOf(CRAFT[id].launched); };
-/** where Cassini is from the middle of Saturn: a smooth curve through the two rows of JPL's path either side of the date */
-function cassiniAt(jd: number): V3 {
-  const rows = cassini.rows as number[][];
+/**
+ * JPL's path, carried on by us for the last three minutes, when the craft was entering Saturn's air: the same pull of
+ * the planet from where the table ends, every ten seconds, until the signal was lost at 10:32 UTC.
+ */
+const path = (() => {
+  const rows = [...(cassini.rows as number[][])], GM = 3.7931e7 * 86400 ** 2, h = 10 / 86400, end = 2458011.5 + 632.5 / 1440;
+  let [jd, x, y, z, vx, vy, vz] = rows[rows.length - 1];
+  while (jd < end) {
+    const g = -GM / Math.hypot(x, y, z) ** 3;
+    vx += g * x * h; vy += g * y * h; vz += g * z * h; x += vx * h; y += vy * h; z += vz * h; jd += h;
+    rows.push([jd, x, y, z, vx, vy, vz]);
+  }
+  return rows;
+})();
+/** where Cassini is from the middle of Saturn: a smooth curve through the two rows of the path either side of the date */
+export function cassiniAt(jd: number): V3 {
+  const rows = path;
   let lo = 0, hi = rows.length - 1;
   while (hi - lo > 1) { const m = (lo + hi) >> 1; if (rows[m][0] < jd) lo = m; else hi = m; }
   const a = rows[lo], b = rows[hi], h = b[0] - a[0], s = Math.min(1, Math.max(0, (jd - a[0]) / h)), s2 = s * s, s3 = s2 * s;
@@ -177,7 +191,26 @@ export function createCraft(o: { scene: THREE.Object3D; earth: () => V3; jupiter
     const up = norm(sub(north, scale(z, dot3(north, z))));
     return [z, up, cross(z, up)];
   }
+  /** how far it has turned over, how far it has faded from sight, and how strongly its path is drawn */
+  const fx = { turn: 0, fade: 0, path: 0 };
+  let line: THREE.Line | undefined;
+  /** the last two orbits round Saturn, as a fine line; only from far enough off that it is not a wire through the craft */
+  function drawPath(cam: V3, on: number) {
+    if (!line) {
+      if (!on) return;
+      const points = path.filter((r) => r[0] > 2457998).map((r) => new THREE.Vector3(r[1] * 1000, r[3] * 1000, -r[2] * 1000));
+      const curve = new THREE.CatmullRomCurve3(points);
+      line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(points.length * 8)), new THREE.LineBasicMaterial({ color: 0xffb347, transparent: true, depthWrite: false }));
+      line.frustumCulled = false;
+      o.scene.add(line);
+    }
+    const s = o.saturn();
+    line.position.set(s[0] - cam[0], s[1] - cam[1], s[2] - cam[2]);
+    (line.material as THREE.LineBasicMaterial).opacity = on * 0.75;
+    line.visible = on > 0.01;
+  }
   return {
+    fx,
     ids: () => Object.keys(CRAFT),
     has: (id: string) => id in CRAFT,
     name: (id: string): string | undefined => CRAFT[id]?.name,
@@ -189,7 +222,7 @@ export function createCraft(o: { scene: THREE.Object3D; earth: () => V3; jupiter
       if (CRAFT[id].atSaturn && jd >= 2458011.5 && jd < 2458012.5) {
         const left = Math.ceil((2458011.5 + 632 / 1440 - jd) * 1440 - 0.001);
         return left > 0
-          ? `In ${left} ${left === 1 ? 'minute' : 'minutes'} it will break up in Saturn’s air. The news will take 83 minutes to reach Earth`
+          ? `In ${left > 120 ? `about ${Math.round(left / 60)} hours` : `${left} ${left === 1 ? 'minute' : 'minutes'}`} it will break up in Saturn’s air. The news will take 83 minutes to reach Earth`
           : 'It broke up in Saturn’s air at about 10:32 UTC on 15 September 2017. The news reached Earth at 11:55, about 83 minutes later';
       }
       if (at && !flying(id, jd)) return at.why;
@@ -229,12 +262,16 @@ export function createCraft(o: { scene: THREE.Object3D; earth: () => V3; jupiter
     },
     update(cam: V3, pxPerRad: number, jd: number, focus: string) {
       if (focus && isCraftId(focus) && focus in CRAFT) draw(focus);
+      // (the path shows on the way in, and whenever the view stands well back from the craft near Saturn)
+      const off = focus === 'craft:cassini' && flying(focus, jd) ? len(sub(placeAt(focus, jd), cam)) : 0;
+      drawPath(cam, off ? Math.max(fx.path, THREE.MathUtils.smoothstep(off, 2e7, 8e7)) * (off > 2e5 ? 1 : 0) : 0);
       for (const [id, g] of made) {
         const at = placeAt(id, jd), rel = sub(at, cam), far = len(rel);
         g.holder.position.set(rel[0], rel[1], rel[2]);
         const [x, y, z] = axes(id, jd);
         g.model.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(...x), new THREE.Vector3(...y), new THREE.Vector3(...z)));
         g.kit.sun.value.set(...z);
+        if (CRAFT[id].atSaturn && fx.turn) g.model.rotateX(fx.turn).rotateZ(fx.turn * 0.4);
         const w3 = CRAFT[id].soft, [, up, right] = sunward(id, jd);
         // (a craft seen against the Sun is lit softly from above and one side of the view; the others from their own side)
         const soft = CRAFT[id].from ? add(add(scale(x, w3[0]), scale(y, w3[1])), scale(z, w3[2])) : add(add(scale(right, w3[0]), scale(up, w3[1])), scale(z, w3[2]));
@@ -252,8 +289,9 @@ export function createCraft(o: { scene: THREE.Object3D; earth: () => V3; jupiter
         const px = (CRAFT[id].radius / far) * pxPerRad;
         g.model.visible = px > 1 && flying(id, jd);
         g.size.value = 1 - THREE.MathUtils.smoothstep(px, 4, 24);
+        if (CRAFT[id].atSaturn) { g.size.value *= 1 - fx.fade; if (fx.fade > 0.6) g.model.visible = false; }
         g.dot.visible = g.size.value > 0 && far < 2e11 && flying(id, jd); // (from across the Solar System it is not to be seen)
-        g.dot.scale.setScalar((14 / pxPerRad) * far);
+        g.dot.scale.setScalar(((14 + (CRAFT[id].atSaturn ? fx.path * 16 : 0)) / pxPerRad) * far);
       }
     },
   };

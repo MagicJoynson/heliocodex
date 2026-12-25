@@ -19,7 +19,8 @@ import { createFlight, type Focus } from './flight';
 import { createPost, type Post } from './post';
 import { createSystem } from './system';
 import { createPlanetSystems, isSystemId } from './planet-systems';
-import { createCraft, isCraftId } from './craft';
+import { createCraft, isCraftId, cassiniAt } from './craft';
+import { diveDate, diveShot, DIVE_SECONDS } from './craft-dive';
 import { moonFrame } from '../layers/moons';
 import type { KeplerOrbit } from '../atlas/types';
 import { POLES } from '../atlas/kepler';
@@ -93,7 +94,7 @@ export function pickQuality(): Quality {
 /** metres above Mars below which the generated ground is drawn; above it the smooth globe stands in */
 const GENERATED_FROM = 1.5e6;
 
-export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r: Readout) => void; onArrive?: () => void; onLost?: () => void; onJump?: () => void; /** with this set, a tap on a world selects it (the page shows a card with Fly here) instead of flying at once; null is a tap on empty sky */ onSelect?: (a: { id: string; name: string; metres: number } | null) => void; onFocus?: (id: string, name: string) => void; /** a trip has ended, by arriving, a jump or Stop */ onTripEnd?: () => void; /** the view was let go of */ onViewLeft?: () => void; forceWebGL?: boolean; quality?: Quality }) {
+export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r: Readout) => void; onArrive?: () => void; onLost?: () => void; onJump?: () => void; /** with this set, a tap on a world selects it (the page shows a card with Fly here) instead of flying at once; null is a tap on empty sky */ onSelect?: (a: { id: string; name: string; metres: number } | null) => void; onFocus?: (id: string, name: string) => void; /** a trip has ended, by arriving, a jump or Stop */ onTripEnd?: () => void; /** the view was let go of */ onViewLeft?: () => void; /** Cassini's last dive has started or ended */ onDive?: (on: boolean) => void; forceWebGL?: boolean; quality?: Quality }) {
   const quality = o.quality ?? pickQuality();
   // Reversed-z only gains precision with a float depth buffer, which three.js gives us on WebGPU.
   // On WebGL 2 the canvas depth is 24-bit integer, so there a logarithmic buffer is the better choice.
@@ -1073,6 +1074,33 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     for (const k of [0, 1, 2]) flight.pos[k] += now[k] - old[k];
     prevNear = { id, p: [now[0], now[1], now[2]] };
   };
+  // Cassini's last dive, played by the clock and the camera
+  let dive: { t: number; step: number } | null = null;
+  const jdIso = (jd: number) => new Date((jd - 2440587.5) * 864e5).toISOString();
+  /** the seconds into the dive; with less motion asked for it is four still pictures */
+  const diveSecond = () => (reduced || reducedMotion ? [3, 9, 13, 20][Math.min(3, Math.floor(dive!.t / 5))] : Math.min(DIVE_SECONDS, dive!.t));
+  const holdDive = () => {
+    // (the clock keeps whole milliseconds, in which the craft goes 34 m: the camera must use the clock's own date)
+    const t = diveSecond(), jd = system.jd(), s = posOf('saturn');
+    const shot = diveShot(t, cassiniAt(jd), cassiniAt(jd - 1 / 86400), where.ringPole(), norm(scale(s, -1)), radOf('saturn'));
+    craft.fx.turn = shot.turn; craft.fx.fade = shot.fade; craft.fx.path = shot.path;
+    flight.standAt(add(s, shot.eye), shot.look, shot.up);
+  };
+  /** end it; `back` puts the reader beside the craft again, half an hour before the end */
+  const endDive = (back: boolean) => {
+    if (!dive) return;
+    dive = null; craft.fx.turn = craft.fx.fade = craft.fx.path = 0;
+    system.setRate(1);
+    o.onDive?.(false);
+    if (!back) return;
+    system.setTime(jdIso(diveDate(10)));
+    for (const p of PLANETS) { const q = system.pos(p)!; planetPos[p][0] = q[0]; planetPos[p][1] = q[1]; planetPos[p][2] = q[2]; }
+    flight.orbitAt(focusOf('craft:cassini'), craft.stand('craft:cassini', camera.aspect < 1), craft.arrival('craft:cassini', system.jd(), camera.aspect < 1));
+  };
+  const takeFromDive = () => endDive(true);
+  o.canvas.addEventListener('pointerdown', takeFromDive, true);
+  o.canvas.addEventListener('wheel', takeFromDive, { capture: true, passive: true });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') takeFromDive(); });
   const giveBackDate = () => {
     if (clockWas === null) return;
     moveDate(clockWas === 'live' ? null : new Date(clockWas).toISOString()); clockWas = null;
@@ -1126,6 +1154,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       system.setTime(k < 1 ? new Date(Date.now() + glide.lag * (1 - k * k * (3 - 2 * k))).toISOString() : null);
       if (k >= 1) glide = null;
     }
+    if (dive) { dive.t += dive.step = wall; system.setTime(jdIso(diveDate(diveSecond()))); }
     for (const p of PLANETS) { const q = system.pos(p)!; planetPos[p][0] = q[0]; planetPos[p][1] = q[1]; planetPos[p][2] = q[2]; }
     // measured against where the body was last frame, so a jump of the clock (setTime) is followed too
     const nowNear = posOf(nearId);
@@ -1146,7 +1175,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       }
       return best;
     };
-    if (opened) holdOpening(); else if (openLens) setLens(openingLens()); // (a change of picture size puts the ordinary lens back)
+    if (dive) holdDive(); else if (opened) holdOpening(); else if (openLens) setLens(openingLens()); // (a change of picture size puts the ordinary lens back)
     const f = flight.step(dt, wall, onTerrain
       ? { centre: bodyPos, radius: terrain.radius, ground: (d) => terrain.groundAt(d), ahead }
       : { centre: posOf(nearId), radius: boundOf(nearId), ground: drawnGround(nearId).ground ?? (() => 0), ...(isGas(nearId) ? { floor: GAS[nearId].floor } : nearId === 'sun' ? { floor: SUN_FLOOR } : { floor: mapFloor(nearId) }), ahead });
@@ -1678,6 +1707,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   const engine: Engine = {
     canFlyTo,
     flyTo(view: View, opts): Promise<void> {
+      endDive(false);
       loadFar();
       const id = typeof view.target === 'string' ? view.target : '';
       if (!canFlyTo(id)) return Promise.reject(new Error(`cannot fly to ${id || 'that place yet'}`));
@@ -1842,6 +1872,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     },
     /** stand in one of the views worth seeing: the screen dips to black and comes up on it */
     pullBack(on: boolean) {
+      endDive(false);
       if (!on) {
         if (!pb) return;
         // the pull back held the camera on a point just in front of it: distances and the scroll wheel need a real thing again
@@ -1864,6 +1895,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     pullTo(s: number) { if (!pb) return; pb.playing = false; pb.s = Math.min(1, Math.max(0, s)); holdPull(); forceCtx = true; },
     pullPlay(v: boolean) { if (!pb) return; if (v && pb.s >= 1) pb.s = 0; pb.playing = v; forceCtx = true; },
     showView(id: string): boolean {
+      endDive(false);
       pb = null;
       endOpening(); glide = null;
       const v = VIEWS.find((x) => x.id === id);
@@ -1917,6 +1949,10 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       o.onFocus?.(focusKey, focusName);
     },
     endOpening,
+    get diving() { return !!dive; },
+    get diveOver() { return !!dive && diveSecond() >= DIVE_SECONDS; },
+    watchDive() { endOpening(); leaveView(); clockWas = null; glide = null; dive = { t: 0, step: 0 }; o.onDive?.(true); },
+    stopDive() { endDive(true); },
 
     enter(secs = 7, to?: string): boolean {
       if (pendingFly) { pendingFly.reject(abort('replaced by the way in')); pendingFly = null; }
