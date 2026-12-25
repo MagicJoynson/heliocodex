@@ -472,6 +472,10 @@ export function planetSurface(p: { radiusKm: number; tempK: number; kind: Planet
     renderer.render(w.scene, w.camera.children[face] as THREE.Camera);
     renderer.setRenderTarget(was, wasFace, wasMip);
     renderer.autoClear = clear;
+    // the card can be left clipping to this tile, and the next view is then only partly wiped: half a planet goes
+    // black. Switch the clipping off again here, where it was switched on
+    target.scissorTest = false;
+    renderer.setScissorTest(false);
   };
   const clearAway = () => {
     if (!work) return;
