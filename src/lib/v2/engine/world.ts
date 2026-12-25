@@ -405,7 +405,19 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
         return t;
       })
       : loader.loadAsync(src));
-    lazyMaps.set(id, () => { picture().then((t) => { map.image = t.image; map.needsUpdate = true; if (reducedMotion || saveData) setDim(id, 1); else mapFades.push({ id, t0: performance.now() }); }).catch((e) => { setDim(id, 1); console.error(`the map of ${id} did not load`, e); }); });
+    let shown = false;
+    const show = () => { map.needsUpdate = true; if (shown) return; shown = true; if (reducedMotion || saveData) setDim(id, 1); else mapFades.push({ id, t0: performance.now() }); };
+    lazyMaps.set(id, () => {
+      let full = false;
+      // a copy a few KB long comes first, drawn at the full map's size, so that there is always a surface to see
+      if (!model) loader.loadAsync(src.replace('/worlds/', '/worlds/tiny/')).then((t) => {
+        if (full) return;
+        const soft = Object.assign(document.createElement('canvas'), { width: 2048, height: 1024 });
+        soft.getContext('2d')!.drawImage(t.image, 0, 0, soft.width, soft.height);
+        map.image = soft; show();
+      }).catch(() => {});
+      picture().then((t) => { full = true; map.image = t.image; show(); }).catch((e) => { setDim(id, 1); console.error(`the map of ${id} did not load`, e); });
+    });
   }
   /**
    * The face each of these worlds is known for, as [latitude, longitude east]: Pluto's pale heart, Charon's side towards

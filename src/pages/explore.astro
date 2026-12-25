@@ -832,7 +832,7 @@ import { groups } from '../lib/nav';
         // the guide: lessons, facts, glossary and atlas for wherever you are
         import('../lib/v2/margin/panel').then(({ mountMargin }) => mountMargin(world));
         // testing: ?debug exposes the engine to scripts
-        if (params.has('debug')) { (window as unknown as { __w: typeof world }).__w = world; (window as unknown as { __views: typeof VIEWS }).__views = VIEWS; body.classList.add('debug'); }
+        if (params.has('debug')) { (window as unknown as { __w: typeof world }).__w = world; body.classList.add('debug'); }
         // ?t=2027-01-01 sets the date (the Sky events links use it, with ?go=<planet>)
         if (params.get('t')) world.setTime(params.get('t'));
       } catch (e) {
