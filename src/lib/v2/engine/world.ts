@@ -924,8 +924,10 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   // at the doorway the planets are drawn larger so they show: the inner four a little (they sit close round the Sun),
   // the giants more. Narrow screens use less of both. Back to the visitor's own choice once they are in.
   let doorway: { inner: number; giant: number } | null = null;
-  let opened = false, openLens = false; // the first picture is still up, untouched; its own lens is still on
-  const OPENING_RATE = 120; // a moon's few days go by in the time you might look at it
+  const OPENING_ROLL = THREE.MathUtils.degToRad(-8); // the rings rise a little to one side
+  let opened = false, openLens = false, openedAt = 0; // the first picture is still up, untouched; its own lens is still on
+  const OPENING_RATE = 120, OPENING_FAST_FOR = 60_000; // moons move for a minute, then real time: the way back to now stays short
+  let glide: { lag: number; t0: number } | null = null; // the clock on its way back to now, so nothing jumps
   const INNER = ['mercury', 'venus', 'earth', 'mars'];
   const sizeBoost = (id: string, d: number) => {
     if (!PLANETS.includes(id)) return 1;
@@ -976,6 +978,14 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     sun: () => sunPos,
     tall: () => camera.aspect < 1,
     ringPole: (): V3 => { if (!saturnShadows) return north; const q = new THREE.Vector3(0, 1, 0).applyQuaternion(saturnShadows.holder.getWorldQuaternion(new THREE.Quaternion())); return [q.x, q.y, q.z]; },
+    // where the map puts the storm (gas-clouds.ts draws it at the same longitude and latitude), turned with the planet now
+    spot: (): V3 => {
+      const g = globes.get('jupiter'); if (!g) return north;
+      const lon = 0.1313 * 2 * Math.PI, lat = -25.75 / 71.492, [w0, rate] = SPIN.jupiter;
+      const v = new THREE.Vector3(Math.cos(lat) * Math.cos(lon), Math.sin(lat), Math.cos(lat) * Math.sin(lon))
+        .applyAxisAngle(new THREE.Vector3(0, 1, 0), THREE.MathUtils.degToRad((w0 + rate * (system.jd() - 2451545)) % 360)).applyQuaternion(g.quaternion);
+      return [v.x, v.y, v.z];
+    },
     north,
   };
   const lensFov = (deg: number) => Math.min(100, camera.aspect >= 1 ? deg : THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(deg / 2)) / camera.aspect)));
@@ -1009,7 +1019,17 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
         let best = 0, off = Infinity;
         for (let k = 0; k < 72; k++) { system.setTime(at(k)); const d = Math.abs(phaseOf(v, where) - 50) + (lit && !sunBehind(v) ? 200 : 0); if (d < off) { off = d; best = k; } }
         system.setTime(at(best));
-      } else system.setTime(null);
+      } else {
+        system.setTime(null);
+        // a storm on the night side cannot be seen: go on to the next time, within one turn of the planet, that it is in daylight
+        const lit = () => vdot(where.spot(), norm(sub(sunPos, where.pos('jupiter'))));
+        if (v.stand.kind === 'spot' && lit() < 0.8) {
+          const from = Date.now(), at = (k: number) => new Date(from + (k / 72) * 9.93 * 3.6e6).toISOString();
+          let best = 0, most = -2;
+          for (let k = 0; k < 72; k++) { system.setTime(at(k)); const d = lit(); if (d > most) { most = d; best = k; } }
+          system.setTime(at(best));
+        }
+      }
       view = v;
       focusId = PLANETS.includes(v.from) ? '' : v.from; focusKey = v.from; focusName = v.name; focusHold = 0;
       entered = true;
@@ -1083,6 +1103,12 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     // camera's; choosing it now, after a setTime, would compare the camera with the new positions
     const nearId = nearNow;
     system.advance(wall);
+    if (opened && clockWas === 'live' && performance.now() - openedAt > OPENING_FAST_FOR) system.setRate(1);
+    if (glide) {
+      const k = Math.min(1, (performance.now() - glide.t0) / 1800);
+      system.setTime(k < 1 ? new Date(Date.now() + glide.lag * (1 - k * k * (3 - 2 * k))).toISOString() : null);
+      if (k >= 1) glide = null;
+    }
     for (const p of PLANETS) { const q = system.pos(p)!; planetPos[p][0] = q[0]; planetPos[p][1] = q[1]; planetPos[p][2] = q[2]; }
     // measured against where the body was last frame, so a jump of the clock (setTime) is followed too
     const nowNear = posOf(nearId);
@@ -1103,6 +1129,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       }
       return best;
     };
+    if (opened) holdOpening(); else if (openLens) setLens(openingLens()); // (a change of picture size puts the ordinary lens back)
     const f = flight.step(dt, wall, onTerrain
       ? { centre: bodyPos, radius: terrain.radius, ground: (d) => terrain.groundAt(d), ahead }
       : { centre: posOf(nearId), radius: boundOf(nearId), ground: drawnGround(nearId).ground ?? (() => 0), ...(isGas(nearId) ? { floor: GAS[nearId].floor } : nearId === 'sun' ? { floor: SUN_FLOOR } : { floor: mapFloor(nearId) }), ahead });
@@ -1117,7 +1144,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     // anything that starts a trip takes over from the pull back
     if (pb) { if (f.mode === 'cruise') pb = null; else stepPull(Math.min(wall, 0.25)); }
     if (view) { if (flight.mode === 'idle') holdView(); else leaveView(); }
-    if (entered && !arrived && f.mode !== 'cruise' && (f.mode !== 'idle' || view || pb)) { arrived = true; o.onArrive?.(); }
+    if (entered && !arrived && f.mode !== 'cruise' && (f.mode !== 'idle' || view || pb || opened)) { arrived = true; o.onArrive?.(); }
     const cam = flight.pos;
     camera.quaternion.copy(flight.q);
     camera.position.set(0, 0, 0);
@@ -1586,11 +1613,32 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   let looking = false; // the trip under way only turns to another view of where you are
   let asked = 0; // counts flights asked for, so that one which had to wait for the stars gives way to any asked since
   const canFlyTo = (id: string) => id in PLACES || id === 'sun' || !!planetPos[id] || !!system.pos(id) || systems.has(id) || craft.has(id) || !!starOf(id) || starToCome(id) || !!galaxyOf(id) || /^galaxy:(Andromeda|Triangulum|LMC|SMC)$/.test(id);
+  // the framing: the whole globe with dark above it on a wide screen, two thirds of the width on an upright one. The
+  // still shown while loading (public/img/explore/opening-*.webp) has the same numbers: render it again if they change
+  const openingLens = () => (camera.aspect >= 1 ? 40 : 55);
+  const holdOpening = () => {
+    setLens(openingLens());
+    const R = radOf('saturn'), p = posOf('saturn'), toSun = norm(scale(p, -1)), pole = where.ringPole();
+    const a = scale(pole, vdot(pole, toSun) >= 0 ? 1 : -1); // the side of the rings the Sun is on
+    const sf = norm(sub(toSun, scale(a, vdot(toSun, a)))), e = cross(sf, a);
+    const across = Math.tan(THREE.MathUtils.degToRad(55 / 2)) * camera.aspect;
+    const far = camera.aspect < 1 ? Math.max(3.5, Math.hypot(1, 1.5 / across)) : o.canvas.clientWidth >= 1700 ? 4.2 : 3.5;
+    // a slow sway about the rings' own pole, so the shape holds and the Sun never leaves the near side
+    const turn = reduced || reducedMotion ? 0 : 0.25 * Math.sin(0.036 * (performance.now() - openedAt) / 1000);
+    const flat = new THREE.Vector3(...norm(add(scale(sf, 0.6), scale(e, 0.73)))).applyAxisAngle(new THREE.Vector3(...a), turn);
+    const lift = THREE.MathUtils.degToRad(14);
+    const out = norm(add(scale([flat.x, flat.y, flat.z], Math.cos(lift)), scale(a, Math.sin(lift))));
+    // the lit side of the rings is below us in the picture, so they sweep across the upper half of the globe
+    const up = new THREE.Vector3(...norm(sub(scale(out, vdot(a, out)), a))).applyAxisAngle(new THREE.Vector3(...out), OPENING_ROLL);
+    flight.standAt(add(p, scale(out, far * R)), scale(out, -1), [up.x, up.y, up.z]);
+  };
   const endOpening = () => {
     if (!opened) return;
     opened = false;
-    system.setRate(1);
-    giveBackDate();
+    // hand the camera over where it is: circling Saturn, and coming upright gently once it is moved
+    const at = sub(flight.pos, posOf('saturn')), up = new THREE.Vector3(0, 1, 0).applyQuaternion(flight.q);
+    flight.orbitAt(focusOf('saturn'), len(at), norm(at), false, [up.x, up.y, up.z]);
+    if (clockWas === 'live') { clockWas = null; system.setRate(1); glide = { lag: system.timeMs - Date.now(), t0: performance.now() }; }
   };
   const engine: Engine = {
     canFlyTo,
@@ -1769,6 +1817,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     pullPlay(v: boolean) { if (!pb) return; if (v && pb.s >= 1) pb.s = 0; pb.playing = v; forceCtx = true; },
     showView(id: string): boolean {
       pb = null;
+      endOpening(); glide = null;
       const v = VIEWS.find((x) => x.id === id);
       if (!v) return false;
       loadFar();
@@ -1794,8 +1843,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       return () => { layers.delete(layer); layer.detach?.(); holder.removeFromParent(); };
     },
     onContext(cb) { contextCbs.add(cb); if (lastCtx) cb(lastCtx); return () => contextCbs.delete(cb); },
-    setTime(iso) { clockWas = null; system.setTime(iso); },
-    setRate(r) { system.setRate(r); },
+    setTime(iso) { clockWas = null; glide = null; system.setTime(iso); },
+    setRate(r) { glide = null; system.setRate(r); },
     get timeMs() { return system.timeMs; },
     get rate() { return system.rate; },
   };
@@ -1804,32 +1853,21 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     ...engine,
     /** the way in. With a place that can be reached now (a link such as ?go=saturn), go straight there; otherwise you are in at once, circling the Sun at 30 au with the whole Solar System in view, and choose where to go. Says whether it went to a place */
     /**
-     * The first picture for someone who asked for nowhere in particular: Saturn close by, filling the view. The camera
-     * is placed by where the Sun is, so it is lit from the left every day of the year; the tilt of the rings towards
-     * the Sun is the date's own. The view can be moved at once, and the clock runs fast enough to see the moons go round.
+     * The first picture for someone who asked for nowhere in particular: Saturn close by, lit as it is now. The camera
+     * is placed by Saturn's rings and by where the Sun is, so the picture has the same shape on any date and the Sun is
+     * always on the left. The view can be moved at once.
      */
     opening(): void {
       this.enter(0);
       doorway = null;
-      const p = posOf('saturn'), R = radOf('saturn'), s = norm(scale(p, -1));
-      const n = norm(sub([0, 1, 0], scale(s, s[1]))), e = cross(n, s);
-      const dir = norm(add(add(scale(s, 0.6), scale(n, 0.32)), scale(e, 0.73)));
-      const wide = camera.aspect >= 1, lens = wide ? 40 : 55;
-      const across = Math.tan(THREE.MathUtils.degToRad(lens / 2)) * camera.aspect;
-      // on a wide screen the rings run off both edges; on a narrow one the planet all but fills it. The still shown
-      // while loading (public/img/explore/opening-*.webp) is framed by the same two numbers: re-render it if they change
-      const far = Math.max(3.2, 1.25 / across);
-      setLens(lens); openLens = true;
-      flight.orbitAt(focusOf('saturn'), far * R, dir);
-      focusKey = 'saturn'; focusId = 'saturn'; focusName = 'Saturn';
-      flight.turnNow();
-      opened = true;
+      opened = openLens = true; openedAt = performance.now();
       for (const l of layers) l.crisp?.(true);
       if (!reduced && !reducedMotion) { clockWas = 'live'; system.setRate(OPENING_RATE); }
+      focusKey = 'saturn'; focusId = 'saturn'; focusName = 'Saturn';
+      holdOpening();
       forceCtx = true;
       o.onFocus?.(focusKey, focusName);
     },
-    /** the reader has begun: real time again, and the ordinary lens at the next trip */
     endOpening,
 
     enter(secs = 7, to?: string): boolean {

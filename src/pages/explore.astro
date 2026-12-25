@@ -838,7 +838,7 @@ import { groups } from '../lib/nav';
             else if (trail.at(-1)?.[0] !== id) { trail.push([id, name]); if (trail.length > 40) trail.shift(); }
             refreshBack();
             if (stoppedHere) { stoppedHere = false; $('said').textContent = `Stopped, flying free. Nearest: ${name}.`; }
-            else if (!body.classList.contains('touring')) $('said').textContent = `Now at ${midLine(name)}.`;
+            else if (!body.classList.contains('touring')) $('said').textContent = VIEWS.some((v) => v.name === name) ? `Now showing: ${name}.` : `Now at ${midLine(name)}.`;
             // remember where you are, in the address (so a reload or a shared link comes back here) and for this tab
             try { sessionStorage.setItem('hc-at', id); } catch {}
             const u = new URL(location.href); u.searchParams.set('go', id); u.searchParams.delete('d'); history.replaceState(history.state, '', u);
@@ -1021,10 +1021,11 @@ import { groups } from '../lib/nav';
       let stars: [number, string][] = [];
       fetch('/data/deep/stars.json').then((r) => r.json()).then((j: [number, string][]) => { stars = j; }).catch(() => {});
       const FAMOUS = ['Sirius', 'Proxima Centauri', 'Rigil Kentaurus', 'Betelgeuse', 'Rigel', 'Vega', 'Polaris', 'Arcturus', 'Canopus', 'Antares', 'Aldebaran'];
-      const ALIASES: [string, string, string?][] = [['pleiades', 'Seven Sisters'], ['pleiades', 'M45'], ['orion-nebula', 'M42'], ['orion-nebula', 'Orion'], ['galaxy:Andromeda', 'Andromeda', 'm31 andromeda galaxy'], ['galaxy:Triangulum', 'Triangulum', 'm33 triangulum galaxy'], ['galaxy:LMC', 'Large Magellanic Cloud', 'magellanic clouds lmc'], ['galaxy:SMC', 'Small Magellanic Cloud', 'magellanic clouds smc'], ['milky-way', 'Galactic Centre'], ['cosmic-web', 'Virgo Cluster'], ['cosmic-web', 'Great Attractor'], ['sys:trappist-1', 'TRAPPIST-1', 'trappist 1 trappist1'], ['sys:j1407b', 'J1407b and its rings', 'j1407 b v1400 centauri super saturn ringed planet'], ['sys:proxima.b', 'Proxima Centauri b', 'proxima b proxima centauri b'], ['sys:51-pegasi.b', '51 Pegasi b', '51 peg b dimidium'], ['sys:51-pegasi', '51 Pegasi', '51 peg helvetios'], ['sys:gj-436.b', 'GJ 436 b', 'gliese 436 b tail hydrogen'], ['sys:gj-436', 'GJ 436', 'gliese 436'], ['sys:hd-80606.b', 'HD 80606 b', 'eccentric comet orbit'], ['sys:hd-80606', 'HD 80606'], ['sys:wd-1856.b', 'WD 1856+534 b', 'white dwarf planet'], ['sys:wd-1856', 'WD 1856+534'], ['sys:kepler-16.b', 'Kepler-16 b', 'two suns tatooine'], ['sys:kepler-16', 'Kepler-16'], ['sys:beta-pictoris.b', 'Beta Pictoris b', 'dust disc'], ['sys:pds-70.b', 'PDS 70 b', 'forming planet'], ['sys:proxima', 'Proxima Centauri', 'proxima centauri alpha centauri c hip 70890'], ['sys:hr-8799', 'HR 8799'], ['sys:hr-8799.b', 'HR 8799 b'], ['sys:kepler-90', 'Kepler-90'], ['sys:kepler-90.h', 'Kepler-90 h'], ['sys:55-cancri', '55 Cancri'], ['sys:55-cancri.e', '55 Cancri e'], ['sys:kepler-11', 'Kepler-11'], ['sys:kepler-11.b', 'Kepler-11 b'], ['sys:hd-189733', 'HD 189733'], ['sys:hd-189733.b', 'HD 189733 b'], ['sys:hd-209458', 'HD 209458'], ['sys:hd-209458.b', 'HD 209458 b'], ['sys:wasp-12', 'WASP-12'], ['sys:wasp-12.b', 'WASP-12 b'], ['sys:kepler-186', 'Kepler-186'], ['sys:kepler-186.f', 'Kepler-186 f']];
+      const ALIASES: [string, string, string?][] = [['view:great-red-spot', 'Great Red Spot', 'great red spot storm jupiter'], ['pleiades', 'Seven Sisters'], ['pleiades', 'M45'], ['orion-nebula', 'M42'], ['orion-nebula', 'Orion'], ['galaxy:Andromeda', 'Andromeda', 'm31 andromeda galaxy'], ['galaxy:Triangulum', 'Triangulum', 'm33 triangulum galaxy'], ['galaxy:LMC', 'Large Magellanic Cloud', 'magellanic clouds lmc'], ['galaxy:SMC', 'Small Magellanic Cloud', 'magellanic clouds smc'], ['milky-way', 'Galactic Centre'], ['cosmic-web', 'Virgo Cluster'], ['cosmic-web', 'Great Attractor'], ['sys:trappist-1', 'TRAPPIST-1', 'trappist 1 trappist1'], ['sys:j1407b', 'J1407b and its rings', 'j1407 b v1400 centauri super saturn ringed planet'], ['sys:proxima.b', 'Proxima Centauri b', 'proxima b proxima centauri b'], ['sys:51-pegasi.b', '51 Pegasi b', '51 peg b dimidium'], ['sys:51-pegasi', '51 Pegasi', '51 peg helvetios'], ['sys:gj-436.b', 'GJ 436 b', 'gliese 436 b tail hydrogen'], ['sys:gj-436', 'GJ 436', 'gliese 436'], ['sys:hd-80606.b', 'HD 80606 b', 'eccentric comet orbit'], ['sys:hd-80606', 'HD 80606'], ['sys:wd-1856.b', 'WD 1856+534 b', 'white dwarf planet'], ['sys:wd-1856', 'WD 1856+534'], ['sys:kepler-16.b', 'Kepler-16 b', 'two suns tatooine'], ['sys:kepler-16', 'Kepler-16'], ['sys:beta-pictoris.b', 'Beta Pictoris b', 'dust disc'], ['sys:pds-70.b', 'PDS 70 b', 'forming planet'], ['sys:proxima', 'Proxima Centauri', 'proxima centauri alpha centauri c hip 70890'], ['sys:hr-8799', 'HR 8799'], ['sys:hr-8799.b', 'HR 8799 b'], ['sys:kepler-90', 'Kepler-90'], ['sys:kepler-90.h', 'Kepler-90 h'], ['sys:55-cancri', '55 Cancri'], ['sys:55-cancri.e', '55 Cancri e'], ['sys:kepler-11', 'Kepler-11'], ['sys:kepler-11.b', 'Kepler-11 b'], ['sys:hd-189733', 'HD 189733'], ['sys:hd-189733.b', 'HD 189733 b'], ['sys:hd-209458', 'HD 209458'], ['sys:hd-209458.b', 'HD 209458 b'], ['sys:wasp-12', 'WASP-12'], ['sys:wasp-12.b', 'WASP-12 b'], ['sys:kepler-186', 'Kepler-186'], ['sys:kepler-186.f', 'Kepler-186 f']];
       // every body we hold an orbit for (moons, dwarf planets, asteroids, comets), and every catalogue star by name, Bayer name, HD or HIP number
       let bodyList: [string, string][] = [];
       PLACES.forEach(([head, ps], gi) => { for (const [id] of ps) kinds[id] = gi === 0 ? (id === 'sun' ? 'Star' : 'Planet') : gi === 8 ? 'Place' : gi === 7 ? (id.includes('.') ? 'Planet of another star' : 'Planet system') : gi === 6 ? 'Small body' : gi === 5 ? 'Dwarf planet or moon' : /moons/.test(head) ? 'Moon' : 'Place'; });
+      kinds['view:great-red-spot'] = 'Storm on Jupiter';
       kinds['craft:voyager-1'] = kinds['craft:voyager-2'] = kinds['craft:webb'] = 'Spacecraft';
       import('../data/bodies/index').then(({ allBodies }) => {
         bodyList = allBodies.filter((b) => b.id && b.name).map((b) => [b.id, b.name] as [string, string]);
@@ -1048,7 +1049,7 @@ import { groups } from '../lib/nav';
       const all = (): [string, string, string?, string?][] => {
         const seen = new Set<string>();
         const out: [string, string, string?, string?][] = [];
-        for (const e of [...ALIASES, ...PLACES.flatMap(([, ps]) => ps), ...bodyList, ...(catalogue.length ? [] : stars.map(([i, n]) => [`star:${i}`, n] as [string, string]))]) if (!seen.has(e[0] + e[1]) && world.canFlyTo(e[0])) { seen.add(e[0] + e[1]); out.push(e); }
+        for (const e of [...ALIASES, ...PLACES.flatMap(([, ps]) => ps), ...bodyList, ...(catalogue.length ? [] : stars.map(([i, n]) => [`star:${i}`, n] as [string, string]))]) if (!seen.has(e[0] + e[1]) && (e[0].startsWith('view:') || world.canFlyTo(e[0]))) { seen.add(e[0] + e[1]); out.push(e); }
         return [...out.filter((e) => !(e[0].startsWith('star:') && e[1] === 'Proxima Centauri')), ...catalogue.filter((c) => c[1] !== 'Proxima Centauri')]; // offered once, as its system
       };
       const showStars = () => {
@@ -1152,6 +1153,11 @@ import { groups } from '../lib/nav';
       });
       function goTo(id: string) {
         if (!body.classList.contains('in')) return;
+        if (id.startsWith('view:')) {
+          const v = id.slice(5); world.showView(v);
+          const u = new URL(location.href); u.searchParams.delete('go'); u.searchParams.delete('d'); u.searchParams.set('view', v); history.replaceState(history.state, '', u);
+          return;
+        }
         // a star waits for the catalogue to load, for up to 15 seconds
         const giveUp = performance.now() + 15_000;
         if (!world.canFlyTo(id)) world.flyTo({ target: id }).catch(() => {}); // starts the catalogue loading
@@ -1780,7 +1786,8 @@ import { groups } from '../lib/nav';
       html.still .poster { display: block; position: fixed; inset: 0; z-index: 1; pointer-events: none; background: #000 url(/img/explore/opening-wide.webp) center / auto 100% no-repeat; transition: opacity .6s ease .3s, visibility 0s .9s; }
       html.still.drawn .poster { opacity: 0; visibility: hidden; }
       html.still.quick .loadmark { display: none; }
-      @media (max-aspect-ratio: 3/4) { html.still .poster { background-image: url(/img/explore/opening-tall.webp); background-size: 100% auto; } }
+      @media (min-width: 1700px) { html.still .poster { background-image: url(/img/explore/opening-large.webp); } }
+      @media (max-aspect-ratio: 1/1) { html.still .poster { background-image: url(/img/explore/opening-tall.webp); background-size: 100% auto; } }
       body.opening .op { display: flex; position: fixed; z-index: 3; left: 0; right: 0; bottom: max(18px, env(safe-area-inset-bottom)); flex-direction: column; align-items: center; gap: 12px; padding: 0 10px; pointer-events: none; }
       body.opening :is(#controls, #hud, #clock, #minimap, #gen, #crumbs, #scale, #place, #step-back, #margin-tab, #hint) { visibility: hidden; }
       .op-name { margin: 0; padding: 2px 12px; border-radius: 12px; background: rgb(7 8 13 / .8); font-family: var(--serif); }

@@ -836,16 +836,14 @@ export function createFlight(canvas: HTMLElement) {
     zoom(steps: number) { zoomBy *= Math.pow(0.4, steps); },
     /** let go of the held view where it is, so it can be turned and zoomed from here */
     release() { drift = 0; if (mode === 'idle') mode = 'orbit'; },
-    /** begin the slow turn without the wait, for a picture that is meant to be alive from the start */
-    turnNow() { idle = DRIFT_AFTER; },
     /** the held view turns slowly about its focus (radians a second); 0 holds it still. Off with reduced motion. */
     setDrift(v: number) { drift = v; },
     /** look at a focus from a side and distance at once, without moving there */
-    orbitAt(f: Focus, d: number, side: V3, hold = false) {
+    orbitAt(f: Focus, d: number, side: V3, hold = false, up: V3 = UP) {
       focus = f; loCap = Infinity; calm = null; dir = clampEl(norm(side)); dist = distGoal = d; cr = null; mode = hold ? 'idle' : 'orbit';
       const p = add(f.centre(), scale(dir, d));
       pos[0] = p[0]; pos[1] = p[1]; pos[2] = p[2];
-      lookAlong(scale(dir, -1), UP);
+      lookAlong(scale(dir, -1), up);
     },
     /** stand at a point looking a given way, held there, with the picture's top towards `up` */
     standAt(eye: V3, look: V3, up: V3) {
