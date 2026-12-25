@@ -1,0 +1,19 @@
+{
+  "id": "psr-b1257-12",
+  "name": "PSR B1257+12",
+  "about": "A pulsar, the spinning core of an exploded star, with three planets",
+  "note": "The spin, the three years and the three masses are measured. Widths and looks are guesses",
+  "raDeg": 195.0149,
+  "decDeg": 12.6824,
+  "distancePc": 710,
+  "distanceSource": "exoplanet.eu (CC BY 4.0)",
+  "source": "Konacki and Wolszczan 2003 (years, masses, tilts, spin) and exoplanet.eu (distance, CC BY 4.0)",
+  "sourceUrl": "https://arxiv.org/abs/astro-ph/0305536",
+  "incDeg": 50,
+  "star": { "radiusSun": 0.0000144, "tempK": 28000, "pulsarPeriodMs": 6.2185319 },
+  "planets": [
+    { "letter": "b", "page": "psr-b1257-12-b", "periodDays": 25.262, "transitBjd": 2449765.6, "aAu": 0.19, "radiusEarth": 0.3, "radiusEstimated": true, "leastMass": "weighs about a fiftieth of the Earth", "lightEarth": 0.001, "kind": "rocky", "look": "A tiny rocky world beside a pulsar" },
+    { "letter": "c", "periodDays": 66.5419, "transitBjd": 2449768.6, "aAu": 0.36, "radiusEarth": 1.8, "radiusEstimated": true, "leastMass": "weighs about 4.3 Earths", "lightEarth": 0.001, "kind": "rocky", "look": "A rocky world beside a pulsar" },
+    { "letter": "d", "periodDays": 98.2114, "transitBjd": 2449767.0, "aAu": 0.46, "radiusEarth": 1.7, "radiusEstimated": true, "leastMass": "weighs about 3.9 Earths", "lightEarth": 0.001, "kind": "rocky", "look": "A rocky world beside a pulsar" }
+  ]
+}

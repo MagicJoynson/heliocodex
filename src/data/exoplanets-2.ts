@@ -235,7 +235,7 @@ export const BATCH_2: Exoplanet[] = [
     ],
   },
   {
-    id: 'psr-b1257-12-b', name: 'PSR B1257+12 b', aliases: ['Draugr', 'PSR B1257+12 A'], star: 'PSR B1257+12', constellation: 'Virgo',
+    id: 'psr-b1257-12-b', go: 'sys:psr-b1257-12.b', name: 'PSR B1257+12 b', aliases: ['Draugr', 'PSR B1257+12 A'], star: 'PSR B1257+12', constellation: 'Virgo',
     summary: 'PSR B1257+12 b is a tiny planet circling a pulsar, the spinning core left by an exploded star.',
     lead: 'A tiny world circling the corpse of a star.',
     checked: { what: 'The two larger planets and the discovery', on: ON }, catalogue: from('This planet’s mass, year, distance from its star and distance from us'),

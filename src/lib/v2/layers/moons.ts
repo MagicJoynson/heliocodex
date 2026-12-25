@@ -326,6 +326,11 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
       for (const e of mapped.values()) { e.tex?.dispose(); e.mat.dispose(); }
       ballGeo.dispose(); pmat.dispose(); bmat.dispose(); strongLine.dispose(); faintLine.dispose();
     },
+    /** the planet whose shadow this moon stands in just now, if it does */
+    shadow(id: string) {
+      const ball = balls.get(id);
+      return ball?.visible && ball.userData.shade < 0.5 ? moons.find((m) => m.body.id === id)?.parent : undefined;
+    },
     setMarkers(on) { markers = on; },
     setOrbits(on) { orbits = on; },
     hide(id, hidden = true) { const m = moons.find((x) => x.body.id === id); if (m) m.hidden = hidden; },
