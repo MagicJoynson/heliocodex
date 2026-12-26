@@ -3,8 +3,8 @@
 import { LANDMARKS, rule, compare, place } from '../lib/scale';
 interface Props { name: string; size: string; km: number; say?: string; fold?: boolean }
 const { name, size, km, say = compare(km), fold = false } = Astro.props;
-// at the end of a lesson the sentence stands alone and the rule opens under it
-const Box = fold ? 'details' : 'section', Say = fold ? 'summary' : 'p';
+// the rule opens under its sentence. At the end of a lesson (`fold`) it starts closed; on every other page it starts
+// open, and public/motion.js closes it on a phone. Without script and on paper it is simply there
 // a star that needs its catalogue number to tell it from its neighbour has it in the sentence; the marker keeps to the name
 const label = name.replace(/ \((HD|HIP) [^)]*\)$/, '');
 const { at, ticks } = rule(km);
@@ -28,10 +28,8 @@ const cls = (p: { row: number; flip: boolean }, narrow = false) => {
 };
 const vars = (p: { row: number }, q?: { row: number }) => `--r:${p.row};--pr:${(q ?? p).row}`;
 ---
-<Box class:list={['scale', { fold }]} aria-label={fold ? undefined : 'Scale'}>
-  <Say class="scale-say"><strong>{name}: {size}.</strong> {say}</Say>
-  {/* on a phone the chart opens on a press; everywhere else, and on paper, it is simply there */}
-  {!fold && <details class="scale-fold"><summary>See it on the scale</summary></details>}
+<details class:list={['scale', { fold }]} open={!fold} data-phone-closed={!fold}>
+  <summary class="scale-say"><strong>{name}: {size}.</strong> {say}</summary>
   <div class="scale-rule" style={`--t:${w.top};--b:${w.bottom};--pt:${s.top};--pb:${s.bottom}`}>
     <p class:list={['scale-me', ...cls(wide.me), ...cls(slim.me, true)]} style={`--x:${here}%;${vars(wide.me, slim.me)}`} aria-hidden="true"><span>{label}</span></p>
     <div class="scale-line" aria-hidden="true">
@@ -50,16 +48,16 @@ const vars = (p: { row: number }, q?: { row: number }) => `--r:${p.row};--pr:${(
     <summary>All eight landmarks</summary>
     <ul>{LANDMARKS.map((l) => <li><a href={l.href}><span>{l.name}</span> <small>{l.value}</small></a></li>)}</ul>
   </details>
-</Box>
+</details>
 
 <style>
   .scale.fold { margin: 0; padding: 0; }
-  .scale.fold > .scale-say { display: block; position: relative; margin: 0; max-width: none; padding: .9rem 2rem .9rem 0; min-height: 44px; cursor: pointer; list-style: none; text-wrap: wrap; }
-  .scale.fold > .scale-say::-webkit-details-marker { display: none; }
-  .scale.fold > .scale-say::after { content: '+'; position: absolute; right: 0; top: .9rem; color: var(--accent); }
-  .scale.fold[open] > .scale-say::after { content: '\2212'; }
-  .scale.fold[open] > .scale-rule { margin-top: .6rem; }
-  .scale { margin: clamp(2rem, 5vw, 3.2rem) 0; padding: 1.3rem 0 0; border-top: 1px solid rgba(236,231,220,.18); }
+  .scale > .scale-say { display: block; position: relative; margin: 0; max-width: none; padding: .9rem 2rem .9rem 0; min-height: 44px; cursor: pointer; list-style: none; text-wrap: wrap; }
+  .scale > .scale-say::-webkit-details-marker { display: none; }
+  .scale > .scale-say::after { content: '+'; position: absolute; right: 0; top: .9rem; color: var(--accent); }
+  .scale[open] > .scale-say::after { content: '\2212'; }
+  .scale[open] > .scale-rule { margin-top: .6rem; }
+  .scale { margin: clamp(2rem, 5vw, 3.2rem) 0; padding: 0; border-top: 1px solid rgba(236,231,220,.18); }
   .scale-say { margin: 0 0 1.3rem; max-width: 60rem; text-wrap: balance; font: 300 1.2rem/1.45 'Spectral', 'Spectral Fallback', serif; color: var(--ink-soft, #cfc9bc); }
   .scale-say strong { font-weight: 500; color: var(--ink, #ebe6db); }
   /* rows: three above the rule and three below; the build picks them so that nothing touches */
@@ -87,7 +85,7 @@ const vars = (p: { row: number }, q?: { row: number }) => `--r:${p.row};--pr:${(
   .scale ol span, .scale ol small { display: block; width: max-content; padding: 0 .5rem; }
   .scale ol small { font: 400 .8125rem/1.3 'IBM Plex Mono', ui-monospace, monospace; color: var(--ink-faint, #a59f92); }
   .scale-key { margin: 1.3rem 0 .8rem; font: 400 .8125rem/1.4 'IBM Plex Mono', ui-monospace, monospace; color: var(--ink-faint, #a59f92); }
-  .scale-all, .scale-fold { display: none; }
+  .scale-all { display: none; }
   @media (max-width: 1000px) {
     .scale-say { font-size: 1.1rem; }
     .scale ol li { display: none; }
@@ -113,15 +111,5 @@ const vars = (p: { row: number }, q?: { row: number }) => `--r:${p.row};--pr:${(
     .scale-all small { font: 400 .8125rem/1.6 'IBM Plex Mono', ui-monospace, monospace; color: var(--ink-faint, #a59f92); text-align: right; }
   }
   @media (max-width: 360px) { .scale-me span { font-size: .8125rem; } }
-  @media screen and (max-width: 47.5em) {
-    .scale-say { margin-bottom: .2rem; }
-    .scale-fold { display: block; font: 400 1.0625rem/1.4 'Spectral', 'Spectral Fallback', serif; }
-    .scale-fold summary { width: fit-content; min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--accent, #ffb347); list-style: none; }
-    .scale-fold summary::-webkit-details-marker { display: none; }
-    .scale-fold summary::after { content: '+'; margin-left: .5rem; }
-    .scale-fold[open] summary::after { content: '−'; }
-    .scale-fold:not([open]) ~ * { display: none; }
-    .scale-fold[open] { margin-bottom: .8rem; }
-  }
-  @media print { .scale-all, .scale-fold { display: none; } .scale-line, .scale-line i { border: 0 solid #777; border-width: 1px 0 0 1px; } }
+  @media print { .scale-all, .scale > .scale-say::after { display: none; } .scale-line, .scale-line i { border: 0 solid #777; border-width: 1px 0 0 1px; } }
 </style>

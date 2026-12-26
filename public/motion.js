@@ -62,7 +62,8 @@
   apply();
   // the parts of a page a reader has opened (its figures, its chart) are open again when they come back with the Back button.
   // Like the switch below, only the page's own history entry remembers it; nothing is stored
-  var FOLDS = '.sheet-fold, .scale-fold';
+  var FOLDS = '.sheet-fold, .scale';
+  var was = history.state && history.state.hcOpen;
   document.addEventListener('toggle', function (e) {
     if (!e.target.matches || !e.target.matches(FOLDS)) return;
     var open = [].map.call(document.querySelectorAll(FOLDS), function (d) { return d.open; });
@@ -71,7 +72,8 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     apply();
-    var was = history.state && history.state.hcOpen;
+    // a chart that is open on a wide screen starts closed on a phone
+    if (!was && real('(max-width: 47.5em)').matches) [].forEach.call(document.querySelectorAll('[data-phone-closed]'), function (d) { d.open = false; });
     if (was) [].forEach.call(document.querySelectorAll(FOLDS), function (d, i) { d.open = !!was[i]; });
     // a stylesheet that arrives later, with a script loaded on demand, is brought into line too
     new MutationObserver(function (changes) {
