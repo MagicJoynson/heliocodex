@@ -595,7 +595,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   };
   let farLoaded = false;
   const loadFar = () => { if (farLoaded) return; farLoaded = true; deep.load(); };
-  let saturnShadows: { holder: THREE.Group; ball: THREE.Mesh; sunH: { value: THREE.Vector3 }; sunL: { value: THREE.Vector3 }; face: { value: number }; behind: (on: boolean) => void } | null = null;
+  let saturnShadows: { holder: THREE.Group; ball: THREE.Mesh; sunH: { value: THREE.Vector3 }; sunL: { value: THREE.Vector3 }; face: { value: number }; behind: (on: boolean) => void; lit: (amount: number) => void } | null = null;
   // Saturn's rings, from the inner C ring to the F ring, mapped by distance from the centre
   {
     const IN = 74_500_000, OUT = 140_220_000;
@@ -627,12 +627,12 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       const haze = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending });
       const km = length(vec2((positionLocal as any).x, (positionLocal as any).y)) as any;
       const away = km.sub(238_000_000).div(km.sub(238_000_000).greaterThan(0).select(float(70_000_000), float(28_000_000)));
-      haze.colorNode = vec4(vec3(0.3, 0.45, 0.8).mul(away.mul(away).negate().exp().mul(0.07)).mul(smoothstep(E_IN, E_IN + 12_000_000, km)), 1);
+      haze.colorNode = vec4(vec3(0.3, 0.45, 0.8).mul(away.mul(away).negate().exp().mul(0.07)).mul(smoothstep(E_IN, E_IN + 12_000_000, km)).mul(back), 1);
       const outer = new THREE.Mesh(new THREE.RingGeometry(E_IN, E_OUT, 192, 8), haze);
       outer.rotation.x = -Math.PI / 2;
       outer.visible = false; outer.frustumCulled = false;
       holder.add(outer);
-      saturnShadows = { holder, ball, sunH, sunL, face, behind: (on) => { back.value = on ? 1 : 0; outer.visible = on; } };
+      saturnShadows = { holder, ball, sunH, sunL, face, behind: (on) => { back.value = on ? 1 : 0; outer.visible = on; }, lit: (amount) => { if (outer.visible) back.value = amount; } };
       // a point of the rings, in the holder's frame, squashed so the planet becomes a sphere of radius A
       const pl = positionLocal as any;
       const P = vec3(pl.x, float(0), pl.y.negate()).mul(vec3(1, A / C, 1));
@@ -1283,7 +1283,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       sky.plainSun(v.stand.kind === 'transit');
       for (const [id, dot] of sky.glints) dot.visible &&= v.stand.kind !== 'craft' || id === 'earth';
       view = v;
-      focusId = PLANETS.includes(v.from) ? '' : v.from; focusKey = v.from; focusName = v.name; focusHold = 0;
+      focusId = PLANETS.includes(v.from) ? '' : v.from; focusKey = v.from; focusName = craft.name(v.from) ?? v.name; focusHold = 0;
       entered = true;
       holdView();
       forceCtx = true;
@@ -1308,6 +1308,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     endSweep(); stood = null;
     if (view.lift) { setDim(view.at, 1); earth?.lift(1); }
     compose(null); earth?.lamps(1);
+    sky.plainSun(false);
     view = null; // (its date stays until you go somewhere else, or what you came to see would vanish as you touched it)
     setLens(THREE.MathUtils.clamp(55 / Math.min(1, camera.aspect * 1.3), 55, 78));
     forceCtx = true;
@@ -1352,6 +1353,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   o.canvas.addEventListener('wheel', takeFromDive, { capture: true, passive: true });
   addEventListener('keydown', (e) => { if (e.key === 'Escape') takeFromDive(); });
   const giveBackDate = () => {
+    saturnShadows?.behind(false); sky.paleEarth(false);
     if (clockWas === null) return;
     moveDate(clockWas === 'live' ? null : new Date(clockWas).toISOString()); clockWas = null;
   };
@@ -1733,6 +1735,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       const cd = camH.length() || 1;
       const same = Math.sign(saturnShadows.sunH.value.y || 1) * (camH.y / cd); // +1 same side, -1 opposite
       saturnShadows.face.value = 0.3 + 0.7 * smooth(-0.05, 0.05, same);
+      // lit from behind only while the planet is between you and the Sun: it fades as you go round to the day side
+      saturnShadows.lit(smooth(0.6, 0.93, -camH.dot(saturnShadows.sunH.value) / cd));
     }
     for (let i = mapFades.length - 1; i >= 0; i--) {
       const f = mapFades[i], k = Math.min(1, (performance.now() - f.t0) / 900);
