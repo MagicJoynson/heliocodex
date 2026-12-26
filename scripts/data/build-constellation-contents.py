@@ -1,11 +1,11 @@
 """Work out which of our deep-sky pages lie in which constellation, from each object's position.
 
-  python3 -m venv /tmp/v && /tmp/v/bin/pip install PyOngc==1.2.2 astropy==8.0.3
+  python3 -m venv /tmp/v && /tmp/v/bin/pip install PyOngc==1.2.2
   /tmp/v/bin/python scripts/data/build-constellation-contents.py /tmp/deep-sky-ids.json
 
-Positions and visual magnitudes: OpenNGC by Mattia Verga, CC BY-SA 4.0 (as packaged in PyOngc). The constellation is
-the one whose official (IAU) boundary holds that position, by astropy's get_constellation, which uses the table of
-Roman 1987 (CDS VI/42). The input lists our pages: [{"id", "m", "name", "con"}] from src/data/deep-sky.ts.
+Positions, visual magnitudes and constellations: OpenNGC by Mattia Verga, CC BY-SA 4.0 (as packaged in PyOngc).
+No boundary table is used: only tables with a named open licence go in. An object OpenNGC does not hold keeps the
+constellation its own page names. The input lists our pages: [{"id", "m", "name", "con"}] from src/data/deep-sky.ts.
 
 Also writes src/data/deep-sky-places.json: each page's position, [right ascension, declination, magnitude], degrees (ICRS), 98 or 99 where none, for the
 "tonight" times.
@@ -16,9 +16,13 @@ as our own page for it says (NEED, read from the pages' words), or failing that 
 different constellation is printed, so that the two can be read against each other.
 """
 import json, sys
-from astropy import units as u
-from astropy.coordinates import SkyCoord, get_constellation
+from math import degrees
+from pathlib import Path
 from pyongc.ongc import Dso
+
+# OpenNGC writes a constellation as its three letters (Serpens in its two halves, Se1 and Se2); the names are those of our map's list
+NAMES = {c['id']: c['name'] for c in json.loads((Path(__file__).parents[2] / 'public/data/deep/constellations.json').read_text())}
+NAMES.update(Se1='Serpens', Se2='Serpens')
 
 # pages with no Messier number: the catalogue name that is the same object
 OTHER = {'large-magellanic-cloud': 'ESO056-115', 'small-magellanic-cloud': 'NGC0292', 'helix-nebula': 'NGC7293',
@@ -26,7 +30,7 @@ OTHER = {'large-magellanic-cloud': 'ESO056-115', 'small-magellanic-cloud': 'NGC0
          # OpenNGC takes M102 to be M101 again; our page follows the usual reading, NGC 5866
          'messier-102': 'NGC5866'}
 # the black hole is in no optical catalogue: its radio position (GRAVITY Collaboration; ICRS)
-AT = {'sagittarius-a-star': ('17h45m40.04s', '-29d00m28.1s')}
+AT = {'sagittarius-a-star': (15 * (17 + 45 / 60 + 40.04 / 3600), -(29 + 0 / 60 + 28.1 / 3600))}
 
 NEED = {
     'eye': 'andromeda-galaxy orion-nebula large-magellanic-cloud hercules-cluster messier-2 lagoon-nebula messier-22 messier-92 messier-44',
@@ -40,17 +44,16 @@ pages = json.load(open(sys.argv[1]))
 found, places = {}, {}
 for p in pages:
     if p['id'] in AT:
-        where, mag = SkyCoord(*AT[p['id']], frame='icrs'), 99.0
+        (ra, dec), mag, con = AT[p['id']], 99.0, p['con']
     else:
         o = Dso(OTHER.get(p['id']) or f"M{p['m']}")
-        ra, dec = o.rad_coords
-        where = SkyCoord(ra * u.rad, dec * u.rad, frame='icrs')
+        ra, dec = (degrees(x) for x in o.rad_coords)
         b, v = (o.magnitudes[0], o.magnitudes[1])
         mag = v if v is not None else b if b is not None else 98.0
-    places[p['id']] = [round(float(where.icrs.ra.deg), 3), round(float(where.icrs.dec.deg), 3), mag]
-    con = str(get_constellation(where)).replace('Ophiucus', 'Ophiuchus')  # astropy's table has the slip
+        con = NAMES[o.constellation]
+    places[p['id']] = [round(float(ra), 3), round(float(dec), 3), mag]
     if con not in p['con']:
-        print(f"{p['id']}: position says {con}, the page says {p['con']}")
+        print(f"{p['id']}: OpenNGC says {con}, the page says {p['con']}")
     need = SAID.get(p['id']) or ('eye' if mag <= 5 else 'binoculars' if mag <= 8 else 'telescope')
     named = not p['name'].startswith('Messier ') and 'Star Cloud' not in p['name'] and need != 'radio'
     found.setdefault(con, []).append((mag, p['id'], need, named))

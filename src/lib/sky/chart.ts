@@ -3,6 +3,7 @@
  * and the sky rises over it. Looking straight up gives the whole sky as a round chart, with the
  * horizon round the edge and east on the left, as it looks lying on your back with your head to the north.
  */
+import { SKY_STARS_FILE } from '../star-files';
 import { cuts, meets, placeNames, type Box, type Spot } from './names';
 import { type Moment, type Vec, PLANETS, fromEngine, fromEquator2000, toSky, planetFromEarth, sunFromEarth, moonSky } from './place';
 
@@ -475,7 +476,7 @@ export const SKY_STARS = 7200;
 /** Fetch the stars the eye can see, their names and the constellation figures. */
 export async function load(): Promise<SkyData> {
   const [bin, names, figures, unplaced] = await Promise.all([
-    fetch('/data/sky/stars.bin').then((r) => r.arrayBuffer()),
+    fetch(SKY_STARS_FILE).then((r) => r.arrayBuffer()),
     fetch('/data/deep/stars.json').then((r) => r.json() as Promise<[number, string][]>),
     fetch('/data/deep/constellations.json').then((r) => r.json() as Promise<Figure[]>),
     fetch('/data/stars-no-distance.json').then((r) => r.json() as Promise<{ stars: [number, number, number, number, number, string, string][] }>),

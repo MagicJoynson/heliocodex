@@ -1,5 +1,6 @@
 // The true shapes of the few small bodies with an openly licensed one, made small by scripts/shape-models.py.
 import * as THREE from 'three/webgpu';
+import { modelFile } from '../../star-files';
 
 /**
  * `reach` is the furthest point of the shape from its middle, in mean radii: a body is framed and circled by it, so the
@@ -68,7 +69,7 @@ export function shapeRadius(id: string, x: number, y: number, z: number): number
 
 /** the shape, with the radius of a sphere of the same volume as 1 */
 export async function loadShape(id: string): Promise<THREE.BufferGeometry> {
-  const res = await fetch(`/models/${id}.bin`);
+  const res = await fetch(modelFile(id));
   if (!res.ok) throw new Error(`${res.status}`);
   const data = await res.arrayBuffer(), head = new DataView(data);
   const corners = head.getUint32(4, true), count = head.getUint32(8, true), reach = head.getFloat32(12, true);

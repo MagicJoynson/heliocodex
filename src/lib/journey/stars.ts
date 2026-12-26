@@ -1,3 +1,4 @@
+import { STARS, STARS_BRIGHT } from '../star-files';
 import * as THREE from 'three';
 
 /**
@@ -35,7 +36,8 @@ export function createStars(radius = 300): { group: THREE.Group; setFade(f: numb
   dark.renderOrder = -12;
   group.add(dark);
 
-  fetch('/data/stars.bin').then((r) => r.arrayBuffer()).then((buf) => {
+  let shown: THREE.Points | undefined;
+  const load = (file: string) => fetch(file).then((r) => { if (!r.ok) throw new Error(file); return r.arrayBuffer(); }).then((buf) => {
     const f = new Float32Array(buf);
     const n = f.length / 5;
     const pos = new Float32Array(n * 3), col = new Float32Array(n * 3), mag = new Float32Array(n);
@@ -72,8 +74,20 @@ export function createStars(radius = 300): { group: THREE.Group; setFade(f: numb
     }));
     pts.renderOrder = -10;
     pts.frustumCulled = false;
+    if (shown) { group.remove(shown); shown.geometry.dispose(); }
+    shown = pts;
     group.add(pts);
-  });
+  }).catch(() => {});
+
+  // A phone opens with the bright stars only (a file the page's small views use too); the rest are fetched once the
+  // reader starts down the page, so a visit that only reads the top does not carry them.
+  const phone = matchMedia('(max-width: 47.5em)').matches;
+  if (!phone || scrollY > innerHeight * 0.05) load(STARS);
+  else {
+    load(STARS_BRIGHT);
+    const more = () => { if (scrollY <= innerHeight * 0.05) return; removeEventListener('scroll', more); load(STARS); };
+    addEventListener('scroll', more, { passive: true });
+  }
 
   return {
     group,

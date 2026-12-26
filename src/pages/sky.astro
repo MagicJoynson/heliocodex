@@ -1,4 +1,5 @@
 ---
+import { SKY_STARS_FILE } from '../lib/star-files';
 import { DEEP_SKY } from '../data/deep-sky';
 import PLACES from '../data/deep-sky-places.json';
 import CONTENTS from '../data/constellation-contents.json';
@@ -18,7 +19,13 @@ const NEEDS = new Map(Object.values(CONTENTS as Record<string, { id: string; nee
 const objects = JSON.stringify(DEEP_SKY.filter((d) => NEEDS.get(d.id) !== 'radio').map((d) => [d.id, d.m ?? 0, d.name.replace(/^The /, ''), ...(PLACES as unknown as Record<string, number[]>)[d.id].slice(0, 2), d.m && (NEEDS.get(d.id) === 'eye' || NEEDS.get(d.id) === 'binoculars') ? 1 : 0]));
 ---
 <Base title="The sky tonight" path="/sky" description="The sky above you tonight: stars, planets, the Moon and constellations, worked out for where you are. Look up, and touch anything to find out what it is.">
-  <article class="sky" data-objects={objects} data-newer={JSON.stringify(newer)}>
+  {/* asked for with the page itself, not after its scripts have run */}
+  <link slot="head" rel="preload" as="fetch" href="/data/sky/names.json" crossorigin="anonymous" />
+  <link slot="head" rel="preload" as="fetch" href={SKY_STARS_FILE} crossorigin="anonymous" />
+  <link slot="head" rel="preload" as="fetch" href="/data/deep/stars.json" crossorigin="anonymous" />
+  <link slot="head" rel="preload" as="fetch" href="/data/deep/constellations.json" crossorigin="anonymous" />
+  <link slot="head" rel="preload" as="fetch" href="/data/stars-no-distance.json" crossorigin="anonymous" />
+    <article class="sky" data-objects={objects} data-newer={JSON.stringify(newer)}>
     <div class="sky-view" id="sky-view">
       <canvas id="sky-canvas" role="img" aria-label="The sky as seen from the ground. The list under the picture says what is up."></canvas>
       <p class="sky-hold" id="sky-hold">Fetching the stars…</p>

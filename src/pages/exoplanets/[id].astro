@@ -118,7 +118,7 @@ const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
 <style>
   .exo-gap { font: 400 1rem/1.5 var(--r-serif); color: var(--ink-soft); margin: 1rem 0 0; }
   .exo-checked { font: 300 .9375rem/1.5 var(--r-serif); color: var(--ink-faint); margin: .75rem 0 0; }
-  .exo-scale { margin: 0; --u: 2.1rem; }
+  .exo-scale { margin: 0; --u: min(2.1rem, 9vw); } /* the drawing grows with the text only while it fits */
   .exo-scale .pair { display: flex; align-items: flex-end; gap: 1rem; }
   .exo-scale .seven { display: flex; align-items: flex-end; justify-content: space-between; max-width: 26rem; list-style: none; margin: 0; padding: 0; }
   .exo-scale .seven li { margin: 0; padding: 0; }
@@ -128,10 +128,10 @@ const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
   .exo-scale .disc { display: block; width: calc(var(--r) * var(--u)); height: calc(var(--r) * var(--u)); border-radius: 50%; border: 1px solid var(--ink-soft); }
   .exo-scale .disc.this { background: var(--accent); border-color: var(--accent); }
   .exo-scale .disc.earth { background: var(--ink-soft); }
-  .exo-scale.giant { --u: 3rem; }
+  .exo-scale.giant { --u: min(3rem, 13vw); }
   .exo-scale .range { display: flex; align-items: center; justify-content: center; width: calc(var(--r) * var(--u)); height: calc(var(--r) * var(--u)); border-radius: 50%; border: 1px dashed var(--accent); }
   .exo-scale figcaption { margin-top: 1rem; }
-  .exo-scale.small-world { --u: 3rem; }
+  .exo-scale.small-world { --u: min(3rem, 13vw); }
   .exo-record .rec-go a { line-height: 1.8; }
   .exo-k { font: 400 .9375rem/1.4 var(--r-serif); color: var(--ink-faint); margin: 1.4rem 0 .6rem; }
   .exo-fly { margin: 1rem 0 0; }

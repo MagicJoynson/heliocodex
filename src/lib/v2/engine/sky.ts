@@ -1,3 +1,4 @@
+import { STARS } from '../../star-files';
 import { sunHandOver } from './sun-close';
 import * as THREE from 'three/webgpu';
 import { instancedBufferAttribute, uv, vec4, vec3, float, exp, dot, sub, uniform, texture, max, pow, smoothstep, atan, asin, vec2, mix, fract, sin, normalize, positionLocal } from 'three/tsl';
@@ -87,7 +88,7 @@ export function createSky(opts: { catalogue?: boolean } = {}) {
   scene.add(glow);
 
   // ---- stars: the brighter stars of the HYG database, as instanced sprites
-  if (opts.catalogue !== false) fetch('/data/stars.bin').then((r) => r.arrayBuffer()).then((buf) => {
+  if (opts.catalogue !== false) fetch(STARS).then((r) => r.arrayBuffer()).then((buf) => {
     const f = new Float32Array(buf);
     const n = f.length / 5;
     const pos = new Float32Array(n * 3), col = new Float32Array(n * 4);

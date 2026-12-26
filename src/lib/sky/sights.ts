@@ -2,6 +2,7 @@
  * The sights worth going out for in the coming days from one place, and each one drawn as you would face it.
  * Shared by Sky this week, the home page's sky band and the sky map's glance, so they never disagree.
  */
+import { STARS_BRIGHT } from '../star-files';
 import { moment, toSky, planetFromEarth, moonSky, sunFromEarth, equatorToSky, fromEngine } from './place';
 import { dayIn, clockIn, clocksDiffer } from './cities';
 import { wayOf, heightOf } from './words';
@@ -188,7 +189,7 @@ export function view(e: Ev, title: string, look: { from: Date; az: number }, lat
   return s;
 }
 let starFile: Promise<Float32Array> | null = null;
-const stardata = () => (starFile ??= fetch('/data/stars-bright.bin').then((r) => { if (!r.ok) throw new Error('stars'); return r.arrayBuffer(); }).then((b) => new Float32Array(b)));
+const stardata = () => (starFile ??= fetch(STARS_BRIGHT).then((r) => { if (!r.ok) throw new Error('stars'); return r.arrayBuffer(); }).then((b) => new Float32Array(b)));
 
 
 /** When to go out, as two parts: the day (marked when it is after midnight) and the time. */
