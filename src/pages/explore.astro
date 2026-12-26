@@ -708,7 +708,7 @@ import { groups } from '../lib/nav';
       try {
         world = await createWorld({
           // during the last dive only its words, the date and Stop stay on the picture
-          onDive(on) { for (const id of ['controls', 'hud', 'minimap', 'scale', 'margin-tab', 'hint', 'pad']) { const e = document.getElementById(id); if (e) e.style.visibility = on ? 'hidden' : ''; } $('sys-sun').style.visibility = on ? 'visible' : ''; },
+          onDive(on) { for (const id of ['controls', 'hud', 'minimap', 'scale', 'margin-tab', 'hint', 'pad']) { const e = document.getElementById(id); if (e) e.style.visibility = on ? 'hidden' : ''; } $('sys-sun').style.visibility = on ? 'visible' : ''; $('sys-sun').style.background = on ? 'rgb(7 8 13 / .7)' : ''; },
           onViewLeft() { const u = new URL(location.href); if (u.searchParams.has('view')) { u.searchParams.delete('view'); history.replaceState(history.state, '', u); } },
           canvas: $('space') as HTMLCanvasElement,
           onSelect: coarse ? (a) => {
@@ -739,7 +739,7 @@ import { groups } from '../lib/nav';
               const off = tie(fmt(r.far ? shown(r.alt) : r.dist));
               // (a moon gone dark says why where its distance usually stands: the distance is still in the panel)
               const shadowed = /^In .+’s shadow now$/.test(r.note ?? '') ? r.note!.slice(0, -4) : '';
-              put('place-d', shadowed ? shadowed : r.viewing ? `${off} to ${r.of}` : r.mode === 'free' && r.speed > 0.5 ? `${fmtSpeed(r.speed)}${r.speed >= 299_792_458 ? ', simulated' : ''}` : r.far || r.own !== undefined ? farLine(r.own === undefined ? undefined : tie(fmt(starLy[focusId] !== undefined ? starLy[focusId]! * LY : r.own)), off, innerWidth < 360) : `${off}${looks ? '' : r.solid && r.dist < 1e6 ? ' up' : ' away'}`);
+              put('place-d', world?.diving ? `${looks ? '' : 'Artist’s impression · '}${/^It broke/.test(r.note ?? '') ? 'lost 10:32 UTC' : `${/^In (?:about )?(\d+ (?:hour|minute)s?)/.exec(r.note ?? '')?.[1].replace(/minutes?/, 'min') ?? ''} left`}` : shadowed ? shadowed : r.viewing ? `${off} to ${r.of}` : r.mode === 'free' && r.speed > 0.5 ? `${fmtSpeed(r.speed)}${r.speed >= 299_792_458 ? ', simulated' : ''}` : r.far || r.own !== undefined ? farLine(r.own === undefined ? undefined : tie(fmt(starLy[focusId] !== undefined ? starLy[focusId]! * LY : r.own)), off, innerWidth < 360) : `${off}${looks ? '' : r.solid && r.dist < 1e6 ? ' up' : ' away'}`);
             }
             $('tech').textContent = r.tech;
             {
