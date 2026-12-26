@@ -91,11 +91,21 @@ const LITTLE = new Set('why how what when where which who does did can could wou
 /** A word with a plural or a verb ending trimmed, so "tides" meets "tide" and "eclipses" meets "eclipse". */
 const stem = (t: string) => (t.length > 4 ? t.replace(/(ing|ed|es|s)$/, '') : t);
 
-/** An object whose name is the typed one with its kind after it: the Andromeda Galaxy for "andromeda", the Orion Nebula for "orion". */
-export const sameName = (e: Entry, query: string) => {
-  const q = norm(query.trim()), name = norm(e[0]);
-  return !['Lesson', 'Glossary', 'Fact', 'Page'].includes(e[1]) && (name === `${q} galaxy` || name === `${q} nebula`);
-};
+const NOT_THINGS = ['Lesson', 'Glossary', 'Fact', 'Page'];
+/** Which of two things by one name most people mean. Otherwise the constellation leads. */
+const MEANT: Record<string, string> = { andromeda: 'Galaxy', triangulum: 'Galaxy', juno: 'Spacecraft' };
+
+/** The things one typed name can mean, the likeliest first: those named exactly so, and those named so with their kind
+ *  after it (the Orion Nebula for "orion"). Empty when nothing is named exactly as typed. */
+export function byThisName(all: Entry[], query: string): Entry[] {
+  const q = norm(query.trim()).replace(/\s+/g, ' ');
+  const things = all.filter((e) => !NOT_THINGS.includes(e[1]));
+  const exact = things.filter((e) => norm(e[0]) === q);
+  if (!exact.length) return [];
+  const kinds = [' galaxy', ' nebula', ' cluster', ' star cluster', ' star cloud', ' a*'].map((k) => q + k);
+  const place = (e: Entry) => (e[1] === MEANT[q] ? 0 : e[1] === 'Constellation' ? 1 : exact.includes(e) ? 2 : e[1] === 'Black hole' ? 3 : 4);
+  return [...exact, ...things.filter((e) => kinds.includes(norm(e[0])))].sort((a, b) => place(a) - place(b));
+}
 
 /** The best matches for a query: whole-name first, then start of name, start of a word, then anywhere; and, when nothing
  *  matches well as typed, names with a slip or two ("jupitor", "betelguese", "proxima centuri"). Catalogue numbers are only matched as typed. */
@@ -164,9 +174,10 @@ export function rank(all: Entry[], query: string, max = 8): Entry[] {
   }
   let out = scored.map((x) => x[1]);
   // A thing named exactly as typed always comes first, whatever kind of thing it is. Where one name means two things
-  // ("andromeda", "orion"), the other follows at once.
-  const exact = out.filter((e) => norm(e[0]) === q), twins = out.filter((e) => sameName(e, q));
-  if (exact.length) out = [...exact, ...twins, ...out.filter((e) => !exact.includes(e) && !twins.includes(e))];
+  // ("andromeda", "orion"), both are at the top.
+  const things = byThisName(all, query);
+  const lead = things.length ? things : out.filter((e) => norm(e[0]) === q);
+  if (lead.length) out = [...lead, ...out.filter((e) => !lead.includes(e))];
   // As-typed matches always come first. Near misses are offered only when the query found no name or word it begins.
   if (bestAsTyped > 25 && out.length < max) out.push(...near.sort((a, b) => a[0] - b[0]).map((x) => x[1]).slice(0, max - out.length));
   return out.slice(0, max);
