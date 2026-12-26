@@ -807,6 +807,37 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     const r = sub(ORION, cam), dd = len(r), k = 1e7 / dd;
     orion.position.set(r[0] * k, r[1] * k, r[2] * k); orion.scale.set(orionW * k, orionW * k, 1); orion.quaternion.copy(camera.quaternion);
   };
+  // ---- the Pleiades' blue dust: the haze of a real photograph (NOIRLab, WIYN telescope), with the stars and the telescope's
+  // cross-shaped spikes taken out, since our own stars stand in their places. Lined up on ten of the cluster's stars: the
+  // picture's right is north and its top east, 1.145 by 0.836 degrees about RA 56.582, Dec 24.101. Laid flat at the cluster's
+  // distance, so it fades as you come round to see it edge on
+  const HAZE_AT = add(sunPos, scale(radecToEngine(56.582, 24.101), 136.2 * PC));
+  const hazeW = 136.2 * PC * 2 * Math.tan(THREE.MathUtils.degToRad(1.145 / 2)), hazeH = 136.2 * PC * 2 * Math.tan(THREE.MathUtils.degToRad(0.836 / 2));
+  const hazeFront = norm(sub(sunPos, HAZE_AT)), hazeNorth = norm(sub(radecToEngine(56.582, 24.111), radecToEngine(56.582, 24.091)));
+  const hazeTurn = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(
+    new THREE.Vector3(...hazeNorth), new THREE.Vector3(...hazeFront).cross(new THREE.Vector3(...hazeNorth)), new THREE.Vector3(...hazeFront)));
+  let haze: THREE.Mesh | null = null, hazeMat: THREE.MeshBasicNodeMaterial | null = null, hazeLoading = false;
+  const hazePhoto = (cam: V3) => {
+    const LY9 = 9.4607e15, r = sub(HAZE_AT, cam), d = len(r);
+    const face = Math.abs(vdot(norm(r), hazeFront));
+    const a = (1 - smooth(100 * LY9, 350 * LY9, d)) * smooth(1.5 * LY9, 6 * LY9, d) * smooth(0.75, 0.97, face); // (gone before you are half way round: it has no depth)
+    if (a <= 0.001) { if (haze) haze.visible = false; return; }
+    if (!hazeLoading) {
+      hazeLoading = true;
+      new THREE.TextureLoader().load('/textures/pleiades-haze.webp', (t) => {
+        t.colorSpace = THREE.SRGBColorSpace;
+        hazeMat = new THREE.MeshBasicNodeMaterial({ transparent: true, opacity: 0, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
+        hazeMat.colorNode = texture(t, uv());
+        haze = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), hazeMat);
+        haze.frustumCulled = false; haze.renderOrder = -2; local.add(haze);
+      });
+    }
+    if (!haze || !hazeMat) return;
+    haze.visible = true; hazeMat.opacity = a;
+    // drawn close and scaled to match, as the Orion Nebula is
+    const k = 1e7 / d;
+    haze.position.set(r[0] * k, r[1] * k, r[2] * k); haze.scale.set(hazeW * k, hazeH * k, 1); haze.quaternion.copy(hazeTurn);
+  };
   const PLANET_NAMES: Record<string, string> = { mercury: 'Mercury', venus: 'Venus', earth: 'Earth', mars: 'Mars', jupiter: 'Jupiter', saturn: 'Saturn', uranus: 'Uranus', neptune: 'Neptune' };
 
   const maxRatio = Math.min(devicePixelRatio, 2);
@@ -860,7 +891,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     'solar-system': 'The Kuiper belt is drawn from a model; its bodies are far too small to see from here',
     'oort-cloud': 'The Oort cloud is drawn from a model; nobody has seen it, only comets that come from it',
     neighbourhood: 'Real stars at their measured distances. Stars whose distance is not known are left out',
-    'night-sky': 'Real stars at their measured distances, seen from outside the sky. The Pleiades and the Orion Nebula are each placed by one measured distance',
+    'night-sky': 'Real stars at their measured distances, seen from outside the sky. The Pleiades and the Orion Nebula are each placed by one measured distance, so depth within them is drawn. The blue dust is from a photograph, laid flat',
     'milky-way': 'The galaxy’s shape is reconstructed from measurements made from inside it, because no one has seen it from outside. It is a model, and its points of light stand in for stars: they are not real ones',
     'local-group': 'Andromeda, Triangulum and the Magellanic Clouds are models, placed and tilted as measured. Rings mark smaller galaxies, far too faint to make out from here',
     'cosmic-web': 'Real SDSS galaxies. Distances are approximate, worked out from redshift at 70 km/s per megaparsec. Blank sky was not surveyed. Galaxies in crowded places are drawn brighter, with a glow. Of the clusters named, only Coma stands out in this survey. The other names mark measured places, and the galaxies behind them are further off',
@@ -1212,6 +1243,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     orbitMat.opacity = (fine ? 0 : 0.22) * wide * (1 - smooth(50, 160, biggestPx)) * smooth(300, 3000, nearestR) * smooth(0.03, 0.16, tipped);
     orbits.visible = orbitMat.opacity > 0.001;
     orionPhoto(len(sub(ORION, cam)), cam);
+    hazePhoto(cam);
     if (orbits.visible) orbits.position.set(-cam[0], -cam[1], -cam[2]);
     // names: in the wide views, and for any planet that is no more than a dot from here, so there is always something to click
     const named = (p: string) => {
@@ -1517,7 +1549,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       starDisc, starMottled, starBy,
       far: inSystem ? false : f.mode === 'cruise' ? !!placeAt(len(cam), nearId) : !!farNow,
       illustrative,
-      note: view ? view.why : (f.mode !== 'cruise' && orion?.visible ? ORION_NOTE : undefined) ?? (f.mode !== 'cruise' ? shadowNote(nearId) : undefined) ?? (f.mode !== 'cruise' ? craft.note(nearId, system.jd()) : undefined) ?? (inSystem && f.mode !== 'cruise' ? ((t) => (t && systems.ids().some((q) => q.startsWith(inSystem.id) && systems.boost(q, cam, o.canvas.clientHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))), system.jd()) > 1.05) ? `${t}. Planets are drawn larger than life` : t))(systems.note(nearId)) : undefined) ?? (simulated ? (nearId === 'sun' ? (reduced || reducedMotion ? SUN_NOTE_STILL : SUN_NOTE) : isGas(simOn) ? GAS_NOTE[simOn] : undefined) : undefined) ?? (illustrative ? 'Illustrative terrain. The hills, craters and small markings here are generated to make the view feel real; they are not the measured surface of Mars' : undefined) ?? (f.mode !== 'cruise' && (!farNow || ['neighbourhood', 'night-sky', 'milky-way'].includes(farNow.id)) ? exo.note() : undefined) ?? (farNow && f.mode !== 'cruise' ? lateNote(farNow.id) ?? PLACE_NOTES[farNow.id] : undefined) ?? (() => { const y = new Date(system.timeMs).getUTCFullYear(); return y < 1800 || y > 2050 ? `Planet and moon positions are approximate in ${y}` : y < 2000 || y > 2040 ? `Moon positions are approximate in ${y}` : undefined; })() ?? (onTerrain && terrain.source.resolution ? `Detail finer than ${fmtRes(terrain.source.resolution)} is generated, not measured` : onTerrain && !terrain.source.resolution && dBody - terrain.radius <= GENERATED_FROM ? 'This ground is generated, not measured' : undefined),
+      note: view ? view.why : ((focusKey === 'pleiades' || haze?.visible) && f.mode !== 'cruise' && len(sub(HAZE_AT, cam)) < 60 * 3.0857e16 ? 'The Pleiades, about 444 light years away. Positions as seen from Earth; depth drawn. Haze drawn from a photograph, its stars and spikes removed: NOIRLab/NSF/AURA/T.A. Rector (University of Alaska Anchorage), R. Cool (University of Arizona) and WIYN, CC BY 4.0' : undefined) ?? (f.mode !== 'cruise' && orion?.visible ? ORION_NOTE : undefined) ?? (f.mode !== 'cruise' ? shadowNote(nearId) : undefined) ?? (f.mode !== 'cruise' ? craft.note(nearId, system.jd()) : undefined) ?? (inSystem && f.mode !== 'cruise' ? ((t) => (t && systems.ids().some((q) => q.startsWith(inSystem.id) && systems.boost(q, cam, o.canvas.clientHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))), system.jd()) > 1.05) ? `${t}. Planets are drawn larger than life` : t))(systems.note(nearId)) : undefined) ?? (simulated ? (nearId === 'sun' ? (reduced || reducedMotion ? SUN_NOTE_STILL : SUN_NOTE) : isGas(simOn) ? GAS_NOTE[simOn] : undefined) : undefined) ?? (illustrative ? 'Illustrative terrain. The hills, craters and small markings here are generated to make the view feel real; they are not the measured surface of Mars' : undefined) ?? (f.mode !== 'cruise' && (!farNow || ['neighbourhood', 'night-sky', 'milky-way'].includes(farNow.id)) ? exo.note() : undefined) ?? (farNow && f.mode !== 'cruise' ? lateNote(farNow.id) ?? PLACE_NOTES[farNow.id] : undefined) ?? (() => { const y = new Date(system.timeMs).getUTCFullYear(); return y < 1800 || y > 2050 ? `Planet and moon positions are approximate in ${y}` : y < 2000 || y > 2040 ? `Moon positions are approximate in ${y}` : undefined; })() ?? (onTerrain && terrain.source.resolution ? `Detail finer than ${fmtRes(terrain.source.resolution)} is generated, not measured` : onTerrain && !terrain.source.resolution && dBody - terrain.radius <= GENERATED_FROM ? 'This ground is generated, not measured' : undefined),
       tech: `${backend} · ${depthMode} · ${stats.tiles} tiles (${stats.live} kept, ${stats.queued} coming, ${stats.built} built, ${stats.inflight} out) · level ${stats.deepest} · ${fpsShown} fps · ${ratio.toFixed(2)}x`,
     });
   }
@@ -1602,7 +1634,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       dir: () => { const m = deep.lgCentre(); const line = m ? norm(sub(m, GAL_CENTRE)) : GAL_X; return norm(add(norm(cross(line, GAL_Z)), scale(GAL_Z, 0.6))); },
     },
     // two famous places inside the Milky Way. Each is one measured distance (see the sources page); the stars are the catalogue's own
-    pleiades: { centre: () => add(sunPos, scale(radecToEngine(56.75, 24.12), 136.2 * PC)), dist: ly(60), dir: () => norm(add(scale(radecToEngine(56.75, 24.12), -1), [0, 0.15, 0])) },
+    pleiades: { centre: () => add(sunPos, scale(radecToEngine(56.75, 24.12), 136.2 * PC)), dist: ly(20), dir: () => scale(radecToEngine(56.75, 24.12), -1) },
     'orion-nebula': { centre: () => add(sunPos, scale(radecToEngine(83.82, -5.39), 388 * PC)), dist: ly(30), dir: () => norm(add(scale(radecToEngine(83.82, -5.39), -1), [0, 0.15, 0])) },
     // 500 million light years from the Sun, looking past it into the middle of the northern part of the survey. Looking straight at the Sun
     // from above the supergalactic plane, as this did, most of the picture was sky the survey never covered
