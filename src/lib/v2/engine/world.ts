@@ -20,6 +20,7 @@ import { createPost, type Post } from './post';
 import { createSystem } from './system';
 import { createPlanetSystems, isSystemId } from './planet-systems';
 import { createCraft, isCraftId, cassiniAt } from './craft';
+import { viewNote } from '../view-note';
 import { diveDate, diveShot, DIVE_SECONDS } from './craft-dive';
 import { moonFrame } from '../layers/moons';
 import type { KeplerOrbit } from '../atlas/types';
@@ -59,6 +60,8 @@ export interface Readout {
   tech: string; // renderer, depth mode, tiles
   /** what on screen is generated rather than measured, when anything is */
   note?: string;
+  /** a saved view's own line, without the rest of the note */
+  why?: string;
   /** the ground in view is generated, not measured, and close enough to be mistaken for the real thing: say so loudly */
   illustrative?: boolean; viewing?: boolean;
   /** out beyond the planets, where the distance that matters is from the Sun */
@@ -1536,6 +1539,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     const farNow = inSystem || isSystemId(focusKey) ? null : f.mode === 'cruise' && f.endFromSun !== undefined ? placeAt(f.endFromSun, focusKey.startsWith('galaxy:') ? focusKey : 'sun') : placeAt(len(cam), focusKey.startsWith('galaxy:') ? focusKey : nearId);
     const simulated = ((simNear.value > 0.1 && nearId === simOn) || (sunShown > 0.5 && nearId === 'sun')) && f.mode !== 'cruise';
     const illustrative = simulated || (onTerrain && !terrain.source.resolution && f.alt < terrain.radius * 0.5);
+    const drawnNote = (simulated ? (nearId === 'sun' ? (reduced || reducedMotion ? SUN_NOTE_STILL : SUN_NOTE) : isGas(simOn) ? GAS_NOTE[simOn] : undefined) : undefined) ?? (illustrative ? 'Illustrative terrain. The hills, craters and small markings here are generated to make the view feel real; they are not the measured surface of Mars' : undefined);
     readoutAt = now;
     // the readout speaks of one thing: what you are circling, or flying yourself, what the Circle button would circle
     const around = f.mode === 'free' ? circleTarget() : null, held = around?.focus ?? flight.target;
@@ -1563,7 +1567,9 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       starDisc, starMottled, starBy,
       far: inSystem ? false : f.mode === 'cruise' ? !!placeAt(len(cam), nearId) : !!farNow,
       illustrative,
-      note: view ? view.why : (f.mode !== 'cruise' && orion?.visible ? ORION_NOTE : undefined) ?? (f.mode !== 'cruise' ? shadowNote(nearId) : undefined) ?? (f.mode !== 'cruise' ? craft.note(nearId, system.jd()) : undefined) ?? (inSystem && f.mode !== 'cruise' ? ((t) => (t && systems.ids().some((q) => q.startsWith(inSystem.id) && systems.boost(q, cam, o.canvas.clientHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))), system.jd()) > 1.05) ? `${t}. Planets are drawn larger than life` : t))(systems.note(nearId)) : undefined) ?? (simulated ? (nearId === 'sun' ? (reduced || reducedMotion ? SUN_NOTE_STILL : SUN_NOTE) : isGas(simOn) ? GAS_NOTE[simOn] : undefined) : undefined) ?? (illustrative ? 'Illustrative terrain. The hills, craters and small markings here are generated to make the view feel real; they are not the measured surface of Mars' : undefined) ?? (f.mode !== 'cruise' && (!farNow || ['neighbourhood', 'night-sky', 'milky-way'].includes(farNow.id)) ? exo.note() : undefined) ?? (farNow && f.mode !== 'cruise' ? lateNote(farNow.id) ?? PLACE_NOTES[farNow.id] : undefined) ?? (() => { const y = new Date(system.timeMs).getUTCFullYear(); return y < 1800 || y > 2050 ? `Planet and moon positions are approximate in ${y}` : y < 2000 || y > 2040 ? `Moon positions are approximate in ${y}` : undefined; })() ?? (onTerrain && terrain.source.resolution ? `Detail finer than ${fmtRes(terrain.source.resolution)} is generated, not measured` : onTerrain && !terrain.source.resolution && dBody - terrain.radius <= GENERATED_FROM ? 'This ground is generated, not measured' : undefined),
+      // a saved view says what it shows, and still owns up to what in it is drawn
+      why: view?.why,
+      note: view ? viewNote(view.why, drawnNote) : (f.mode !== 'cruise' && orion?.visible ? ORION_NOTE : undefined) ?? (f.mode !== 'cruise' ? shadowNote(nearId) : undefined) ?? (f.mode !== 'cruise' ? craft.note(nearId, system.jd()) : undefined) ?? (inSystem && f.mode !== 'cruise' ? ((t) => (t && systems.ids().some((q) => q.startsWith(inSystem.id) && systems.boost(q, cam, o.canvas.clientHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))), system.jd()) > 1.05) ? `${t}. Planets are drawn larger than life` : t))(systems.note(nearId)) : undefined) ?? drawnNote ?? (f.mode !== 'cruise' && (!farNow || ['neighbourhood', 'night-sky', 'milky-way'].includes(farNow.id)) ? exo.note() : undefined) ?? (farNow && f.mode !== 'cruise' ? lateNote(farNow.id) ?? PLACE_NOTES[farNow.id] : undefined) ?? (() => { const y = new Date(system.timeMs).getUTCFullYear(); return y < 1800 || y > 2050 ? `Planet and moon positions are approximate in ${y}` : y < 2000 || y > 2040 ? `Moon positions are approximate in ${y}` : undefined; })() ?? (onTerrain && terrain.source.resolution ? `Detail finer than ${fmtRes(terrain.source.resolution)} is generated, not measured` : onTerrain && !terrain.source.resolution && dBody - terrain.radius <= GENERATED_FROM ? 'This ground is generated, not measured' : undefined),
       tech: `${backend} · ${depthMode} · ${stats.tiles} tiles (${stats.live} kept, ${stats.queued} coming, ${stats.built} built, ${stats.inflight} out) · level ${stats.deepest} · ${fpsShown} fps · ${ratio.toFixed(2)}x`,
     });
   }
