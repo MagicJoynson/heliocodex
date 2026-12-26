@@ -2365,7 +2365,7 @@ import { groups } from '../lib/nav';
 
 
       /* ---- keeping things apart: the caption under the ribbon, the throttle clear of the pills, the pad clear of the Codex tab */
-      body:has(.back-chip:not(:disabled)) .gen { left: calc(var(--gut) + 104px); }
+      body:has(.back-chip:not(:disabled)) .gen { top: calc(var(--top) + 210px); } /* under Back, whose words ("Back to Saturn") can be any length */
       @media (min-width: 37.5625em) { .coach { width: max-content; max-width: calc(100vw - 112px); } }
       body.tripping .coach, body.tripping .readout, body.tripping .hint { opacity: 0; pointer-events: none; }
       /* one thing at a time: the Fly here sheet, or the first-visit prompts, not both; and a sheet hides what it would cover */
