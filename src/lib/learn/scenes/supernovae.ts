@@ -11,7 +11,7 @@ const backdrop = stars(140, 67);
 
 export const lens = photoScene({
   src: '/img/learn/cassiopeia-a-webb.jpg',
-  caption: 'A real photograph: Cassiopeia A, the wreck of a star that blew up in our own galaxy, in infrared light by the James Webb Space Telescope. It is about 10 light years across. Credit: NASA, ESA, CSA, STScI, D. Milisavljevic (Purdue University), T. Temim (Princeton University), I. De Looze (University of Gent), CC BY 4.0.',
+  caption: 'A real photograph in infrared light, with chosen colours: Cassiopeia A, the wreck of a star that blew up in our own galaxy, by the James Webb Space Telescope. It is about 10 light years across. Credit: NASA, ESA, CSA, STScI, D. Milisavljevic (Purdue University), T. Temim (Princeton University), I. De Looze (University of Gent), CC BY 4.0.',
   say: ['', ''], hero: true, zoom: [1, 1.1], focus: [0.5, 0.5],
 });
 
@@ -100,7 +100,7 @@ const sn1987a = photoScene({
 // ---- 5. what is left
 const crab = photoScene({
   src: '/img/learn/crab-nebula-hubble.jpg',
-  caption: 'A real photograph: the Crab Nebula, 6,500 light years away, by the Hubble Space Telescope. It is the wreck of the supernova people saw in the year 1054. Credit: NASA, ESA, J. Hester and A. Loll (Arizona State University), CC BY 4.0.',
+  caption: 'A real photograph, with chosen colours: the Crab Nebula, 6,500 light years away, by the Hubble Space Telescope. It is the wreck of the supernova people saw in the year 1054. Credit: NASA, ESA, J. Hester and A. Loll (Arizona State University), CC BY 4.0.',
   say: ['The wreck of the supernova of 1054', 'Nearly a thousand years on, it is still spreading'],
   zoom: [0.94, 1.04],
 });

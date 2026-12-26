@@ -107,7 +107,7 @@ const lighthouseScene: Scene = {
 // ---- 4. the Crab
 const crabHeart = pairScene({
   a: '/img/learn/crab-nebula-hubble.jpg', b: '/img/learn/crab-pulsar-hubble.jpg',
-  caption: 'Two real photographs by the Hubble Space Telescope. The first shows the whole Crab Nebula, the cloud of gas thrown out by the explosion seen in 1054. The second shows its heart: the neutron star is the left-hand one of the two bright stars near the middle. Credit, first picture: NASA, ESA and Allison Loll/Jeff Hester (Arizona State University). Acknowledgement: Davide De Martin (ESA/Hubble). Credit, second picture: Jeff Hester and Paul Scowen (Arizona State University), and NASA/ESA. Both are CC BY 4.0.',
+  caption: 'Two real photographs by the Hubble Space Telescope. The first shows the whole Crab Nebula, the cloud of gas thrown out by the explosion seen in 1054. The second shows its heart: the neutron star is the left-hand one of the two bright stars near the middle. The colours of both were chosen. Credit, first picture: NASA, ESA and Allison Loll/Jeff Hester (Arizona State University). Acknowledgement: Davide De Martin (ESA/Hubble). Credit, second picture: Jeff Hester and Paul Scowen (Arizona State University), and NASA/ESA. Both are CC BY 4.0.',
   say: ['What is left of the star that exploded in 1054', 'It turns 30 times every second'], tags: ['The Crab Nebula', 'Its heart'],
 });
 

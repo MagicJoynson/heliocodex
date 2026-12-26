@@ -1,16 +1,22 @@
 /**
- * Pictures for the lesson "How we know there was a Big Bang". The map of the oldest light and the
- * Hubble Ultra Deep Field are real. The rewinding dots and the line of receding galaxies are
- * drawings of the rule, not measurements. The bar of elements is to scale.
+ * Pictures for the lesson "How we know there was a Big Bang". The map of the oldest light, the antenna
+ * and the Hubble Ultra Deep Field are real. The rewinding dots are a drawing of the rule, not
+ * measurements. The bar of elements is to scale.
  */
 import { type Scene, SOFT, ACCENT, clamp, ease, label, stars, rng, phone } from '../stage';
 import { type Step, NONE } from '../steps';
-import { photoScene, dot, line } from '../kit';
+import { photoScene, dot } from '../kit';
+import { beside } from '../beside';
 
 const backdrop = stars(90, 449);
 const HUDF = 'A real photograph: the Hubble Ultra Deep Field, a patch of sky a tenth as wide as the full Moon, built up over 11.3 days of exposure in 2003 and 2004. Nearly everything in it is a galaxy. Credit: NASA, ESA, and S. Beckwith (STScI) and the HUDF Team, CC BY 4.0.';
 
-export const lens = photoScene({ src: '/img/learn/hubble-ultra-deep-field.jpg', caption: HUDF, say: ['', ''], hero: true, cover: true, zoom: [1, 1.12], focus: [0.5, 0.5] });
+const map = photoScene({
+  src: '/img/learn/cmb-wmap-9-year.jpg',
+  caption: 'A real map of the whole sky in microwaves, from nine years of measurements by NASA’s WMAP spacecraft. Microwaves have no colour: red was chosen for slightly warmer patches and blue for slightly cooler, and the glow of our own galaxy has been taken out. Credit: NASA/WMAP Science Team.',
+  say: ['', ''], hero: true, whole: true, zoom: [1, 1], focus: [0.5, 0.5],
+});
+export const lens = beside(map, '/img/learn/cmb-wmap-9-year.jpg', 'A map of the oldest light: the leftover glow of the Big Bang.');
 
 // ---- 1. run it backwards
 const DOTS = (() => { const r = rng(29); return Array.from({ length: 240 }, () => [(r() - 0.5) * 2, (r() - 0.5) * 2, r()] as [number, number, number]); })();
@@ -26,29 +32,11 @@ const rewind: Scene = {
   },
 };
 
-// ---- 2. further means faster
-const GAL = (() => { const r = rng(31); return Array.from({ length: 26 }, () => { const d = 0.06 + r() * 0.9; return [d, d + (r() - 0.5) * 0.09] as [number, number]; }); })();
-const hubble: Scene = {
-  caption: 'The rule that started it: the further away a galaxy is, the faster it is moving away, at about 21 km a second for every million light years. The line is that rule. The dots only show how real galaxies scatter round it and are not measurements.',
-  stillAt: 4,
-  draw({ ctx, w, h, t, say }) {
-    backdrop(ctx, w, h, 0.3);
-    const x0 = w > 560 ? w * 0.14 : 46, x1 = w * 0.94, y0 = h * 0.68, y1 = h * 0.08, k = clamp(t / 3, 0, 1);
-    line(ctx, [x0, y0, x1, y0], 'rgba(236,231,220,.5)'); line(ctx, [x0, y0, x0, y1], 'rgba(236,231,220,.5)');
-    line(ctx, [x0, y0, x0 + (x1 - x0) * k, y0 + (y1 - y0) * k], ACCENT, 1.8);
-    GAL.forEach(([d, v], i) => { if (i / GAL.length < k) dot(ctx, x0 + d * (x1 - x0), y0 + clamp(v, 0.02, 1) * (y1 - y0), 2.6, 'rgba(190,215,255,.9)'); });
-    label(ctx, 'Distance', x1, y0 + 18, { align: 'right', colour: SOFT }); label(ctx, 'Speed away', x0 + 6, y1 + 4, { align: 'left', colour: SOFT });
-    label(ctx, '100 million light years', x0 + (x1 - x0) * 0.5, y0 + 18, { align: 'center', nudge: true }); label(ctx, '2,100 km/s', w > 560 ? x0 - 6 : x0 + 9, y0 + (y1 - y0) * 0.5 + (w > 560 ? 4 : -6), { align: w > 560 ? 'right' : 'left' });
-    line(ctx, [x0 + (x1 - x0) * 0.5, y0, x0 + (x1 - x0) * 0.5, y0 - 5], 'rgba(236,231,220,.6)'); line(ctx, [x0, y0 + (y1 - y0) * 0.5, x0 + 5, y0 + (y1 - y0) * 0.5], 'rgba(236,231,220,.6)');
-    say('Twice as far, twice as fast', 'Just what stretching space would do');
-  },
-};
-
-// ---- 3. the oldest light
-const glow = photoScene({
-  src: '/img/learn/cmb-wmap-9-year.jpg',
-  caption: 'A real map of the whole sky in microwaves, from nine years of measurements by NASA’s WMAP spacecraft. Microwaves have no colour: red was chosen for slightly warmer patches and blue for slightly cooler, and the glow of our own galaxy has been taken out. Credit: NASA/WMAP Science Team.',
-  say: ['Predicted in 1948, found in 1964', 'The glow of the hot beginning, still arriving'], zoom: [0.95, 1.05], focus: [0.5, 0.5], tag: 'Microwave map',
+// ---- 2. the oldest light: the antenna that found it (its map opens the page)
+const horn = photoScene({
+  src: '/img/learn/holmdel-horn-antenna-1962.jpg',
+  caption: 'A real photograph: the horn antenna at Bell Telephone Laboratories in Holmdel, New Jersey, in June 1962, two years before it picked up the glow. Credit: NASA.',
+  say: ['Predicted in 1948, found in 1964', 'A hiss from every part of the sky'], zoom: [0.95, 1.08], focus: [0.55, 0.45],
 });
 
 // ---- 4. the first elements
@@ -70,23 +58,5 @@ const mix: Scene = {
 // ---- 5. a changing past
 const deep = photoScene({ src: '/img/learn/hubble-ultra-deep-field.jpg', caption: HUDF, say: ['Looking far is looking back', 'The furthest galaxies here are small, ragged and young'], cover: true, zoom: [1.1, 1.5], focus: [0.5, 0.5] });
 
-// ---- 6. four tests
-const TESTS = ['Galaxies moving apart', 'The oldest light', 'A quarter helium', 'A younger-looking past'];
-const four: Scene = {
-  caption: 'The four lines of evidence in this lesson. Each was a prediction that could have failed.',
-  stillAt: 5,
-  draw({ ctx, w, h, t, say }) {
-    backdrop(ctx, w, h, 0.4);
-    const x = w > 560 ? w * 0.28 : w * 0.14, row = h * 0.15;
-    TESTS.forEach((name, i) => {
-      const y = h * 0.12 + i * row, on = t > 0.8 + i * 0.9;
-      ctx.strokeStyle = 'rgba(236,231,220,.5)'; ctx.lineWidth = 1.2; ctx.strokeRect(x, y - 9, 16, 16);
-      if (on) { ctx.strokeStyle = ACCENT; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(x + 3, y); ctx.lineTo(x + 7, y + 4); ctx.lineTo(x + 14, y - 6); ctx.stroke(); }
-      label(ctx, name, x + 28, y + 4, { align: 'left', colour: on ? undefined : SOFT, size: w > 560 ? 13 : 11 });
-    });
-    say('Four tests it could have failed', 'No other idea passes all of them');
-  },
-};
-
-export const steps: Step[] = [rewind, hubble, glow, mix, deep, four, NONE, NONE, NONE, NONE];
+export const steps: Step[] = [rewind, horn, mix, deep, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */

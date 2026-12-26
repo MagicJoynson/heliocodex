@@ -138,6 +138,8 @@ body:has(.reading-head.with-pic) { overflow-x: clip; }
 .prose a.src { position: relative; min-height: 0; min-width: 0; padding: 0; margin: 0 .04em; text-decoration: none; border: 0; color: var(--accent); }
 .prose a.src::before, .prose .src-eg::before { content: '\00B0'; font: 600 1.55em/0 var(--r-serif); font-style: normal; vertical-align: -.12em; color: var(--accent); }
 .prose a.src::after { content: ''; position: absolute; top: 50%; left: 50%; width: 40px; height: 44px; transform: translate(-50%, -50%); }
+/* two marks side by side: a tap on a ring opens that ring's source, not its neighbour's */
+.prose a.src::before { position: relative; z-index: 1; }
 .prose a.src:is(:hover, :focus-visible)::after { background: radial-gradient(circle, color-mix(in srgb, var(--accent) 34%, transparent) 0 11px, transparent 12px); }
 .prose a.src[aria-expanded='true']::before { content: '\25CF'; font-size: .62em; vertical-align: .55em; }
 .prose p.src-hint { font: italic 300 .9375rem/1.5 var(--r-serif); color: var(--ink-soft); }

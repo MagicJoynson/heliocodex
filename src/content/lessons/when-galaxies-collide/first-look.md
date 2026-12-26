@@ -34,7 +34,7 @@ The clouds of gas inside the galaxies are a different matter. They are big enoug
 
 <figure class="photo">
   <img src="/img/learn/antennae-galaxies-hubble.jpg" alt="Two tangled galaxies, with dark dust lanes, pink glowing clouds and bright blue clumps of stars" width="1280" height="1271" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> The Antennae, two galaxies about 65 million light years away that are part way through joining, by the Hubble Space Telescope. The pink clouds are glowing gas and the blue clumps are huge numbers of newly made stars. Credit: ESA/Hubble and NASA, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph in colours built from filters, some infrared.</b> The Antennae, two galaxies about 65 million light years away that are part way through joining, by the Hubble Space Telescope. The pink clouds are glowing gas and the blue clumps are huge numbers of newly made stars. Credit: ESA/Hubble and NASA, CC BY 4.0.</figcaption>
 </figure>
 
 In the end the two can settle into one bigger galaxy. Our own galaxy grew this way. About 10 billion years ago the Milky Way swallowed a smaller galaxy, and stars from it are still circling among ours today.
@@ -42,7 +42,7 @@ In the end the two can settle into one bigger galaxy. Our own galaxy grew this w
 
 <figure class="photo">
   <img src="/img/learn/arp-273-hubble.jpg" alt="A large spiral galaxy pulled into the shape of a rose, with a smaller galaxy below it like a stem" width="1280" height="1298" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> A pair of galaxies called Arp 273, over 300 million light years away, by the Hubble Space Telescope. The smaller one below is thought to have passed right through the larger one, pulling its arms out of shape. Credit: NASA, ESA and the Hubble Heritage Team (STScI/AURA), CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph in colours built from filters, some ultraviolet.</b> A pair of galaxies called Arp 273, over 300 million light years away, by the Hubble Space Telescope. The smaller one below is thought to have passed right through the larger one, pulling its arms out of shape. Credit: NASA, ESA and the Hubble Heritage Team (STScI/AURA), CC BY 4.0.</figcaption>
 </figure>
 
 The best-known pair is the Antennae, Caldwell 60 and 61, in Corvus, about 65 million light years away. They were once sedate spirals like the Milky Way, but have spent the past few hundred million years sparring. The clash has torn stars out of both galaxies and thrown them into long streamers, which give the pair their nickname. William Herschel discovered them in 1785. Hubble has found over a thousand bright, young star clusters in them, born as gas was squeezed. This burst of star making is called a starburst. It will burn itself out, the cores will coalesce, and the pair will become one large elliptical galaxy, NASA says.

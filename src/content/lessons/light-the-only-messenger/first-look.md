@@ -43,7 +43,7 @@ So you never see the sky as it is. You see the Sun as it was 8 minutes ago. On a
 
 <figure class="photo">
   <img src="/img/learn/andromeda-hubble-mosaic.jpg" alt="A long, tilted disc of stars with a bright centre and dark lanes of dust." width="2000" height="373" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> The Andromeda galaxy as it was 2.5 million years ago, which is the only way anyone can see it. Pieced together from more than 600 pictures taken by the Hubble Space Telescope. Credit: NASA, ESA, B. Williams (University of Washington), CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph in colours built from filters, some infrared.</b> The Andromeda galaxy as it was 2.5 million years ago, which is the only way anyone can see it. Pieced together from more than 600 pictures taken by the Hubble Space Telescope. Credit: NASA, ESA, B. Williams (University of Washington), CC BY 4.0.</figcaption>
 </figure>
 
 **What the delay means.** If the Sun went dark this second, nothing would change here for 8 minutes. The sky would stay blue and the Sun would go on shining in it, because the light already on its way would keep arriving. The news that anything had happened could not reach the Earth any sooner, since nothing travels faster than light does.

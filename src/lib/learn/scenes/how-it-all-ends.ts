@@ -7,13 +7,13 @@ import { type Scene, SOFT, ACCENT, clamp, ease, mix, label, rng } from '../stage
 import { type Step } from '../steps';
 import { TAU, photoScene, dot, line } from '../kit';
 
-const M31 = 'A real photograph: the Andromeda galaxy, pieced together from more than 600 pictures taken by the Hubble Space Telescope over ten years. Credit: NASA, ESA, B. Williams (University of Washington), CC BY 4.0.';
+const M31 = 'A real photograph, in colours built from filters, some infrared: the Andromeda galaxy, pieced together from more than 600 pictures taken by the Hubble Space Telescope over ten years. Credit: NASA, ESA, B. Williams (University of Washington), CC BY 4.0.';
 
-export const lens = photoScene({ src: '/img/learn/antennae-galaxies-hubble.jpg', caption: 'A real photograph: the Antennae Galaxies, two galaxies in the middle of colliding, by the Hubble Space Telescope. Credit: ESA/Hubble and NASA, CC BY 4.0.', say: ['', ''], hero: true, cover: true, zoom: [1, 1.1], focus: [0.5, 0.5] });
+export const lens = photoScene({ src: '/img/learn/antennae-galaxies-hubble.jpg', caption: 'A real photograph, in colours built from filters, some infrared: the Antennae Galaxies, two galaxies in the middle of colliding, by the Hubble Space Telescope. Credit: ESA/Hubble and NASA, CC BY 4.0.', say: ['', ''], hero: true, cover: true, zoom: [1, 1.1], focus: [0.5, 0.5] });
 
 const sun = photoScene({
   src: '/img/learn/ring-nebula-hubble.jpg',
-  caption: 'A real photograph: the Ring Nebula, by the Hubble Space Telescope. A star like the Sun has puffed its outer layers off into space, and the dot in the middle is the ember left behind. Credit: NASA, ESA and C. Robert O’Dell (Vanderbilt University), CC BY 4.0.',
+  caption: 'A real photograph, with chosen colours: the Ring Nebula, by the Hubble Space Telescope. A star like the Sun has puffed its outer layers off into space, and the dot in the middle is the ember left behind. Credit: NASA, ESA, C. Robert O’Dell (Vanderbilt University) and the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration, CC BY 4.0.',
   say: ['The Sun’s own ending', 'More than 5 billion years from now'], zoom: [0.9, 1.05], focus: [0.5, 0.5],
 });
 

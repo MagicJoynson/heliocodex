@@ -63,7 +63,7 @@ The day before anyone saw the light, three detectors deep underground, in Japan,
 
 <figure class="photo">
   <img src="/img/learn/cassiopeia-a-webb.jpg" alt="A round shell of pink and orange threads of gas, like shattered glass, wrapped in pale smoke, among blue-white stars." width="960" height="1100" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> Cassiopeia A in infrared light, by the James Webb Space Telescope. It is the youngest known wreck of an exploded heavy star in our galaxy, and it is about 10 light years across. The pink and orange knots are sulphur, oxygen, argon and neon from inside the star. Credit: NASA, ESA, CSA, STScI, D. Milisavljevic (Purdue University), T. Temim (Princeton University), I. De Looze (University of Gent), CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph in infrared light, with chosen colours.</b> Cassiopeia A, by the James Webb Space Telescope. It is the youngest known wreck of an exploded heavy star in our galaxy, and it is about 10 light years across. The pink and orange knots are sulphur, oxygen, argon and neon from inside the star. Credit: NASA, ESA, CSA, STScI, D. Milisavljevic (Purdue University), T. Temim (Princeton University), I. De Looze (University of Gent), CC BY 4.0.</figcaption>
 </figure>
 
 **What is left.** The gas thrown out goes on spreading for thousands of years, ploughing into whatever lies round it and glowing as it goes. The Crab Nebula is the wreck of the supernova of 1054. Cassiopeia A, above, is younger still.

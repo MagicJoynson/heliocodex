@@ -131,6 +131,7 @@ export const SEEN: Record<string, string> = {
 
 /** A lesson whose first photograph will not do on a route page (too dark, missing, or of something else). `as` names the picture whose caption serves. */
 export const PICKS: Record<string, { src: string; as?: string; size?: { width: number; height: number } }> = {
+  'what-an-orbit-is': { src: 'moon-galileo-1992' },
   'active-galaxies-and-quasars': { src: 'quasar-3c-273-hubble' },
   'how-big-is-space': { src: 'pale-blue-dot-close', as: 'pale-blue-dot-voyager', size: { width: 840, height: 630 } },
   'measuring-distance': { src: 'pleiades-eso' },
@@ -160,4 +161,18 @@ export const PICKS: Record<string, { src: string; as?: string; size?: { width: n
   'planets-round-other-stars': { src: 'pds-70b-sphere-eso' },
   'the-habitable-zone': { src: 'earth-blue-marble-apollo-17' },
   'looking-for-life-in-the-solar-system': { src: 'enceladus-jets-cassini' },
+};
+
+/** The question each stop of Space in ten lessons answers, in plain words. A route shows them when every one of its lessons has one. */
+export const ASKS: Record<string, string> = {
+  'how-big-is-space': 'How far away is everything?',
+  'what-gravity-is': 'Why do things fall?',
+  'what-an-orbit-is': 'Why doesn’t the Moon fall down?',
+  'what-the-sun-is': 'What stops the Sun blowing apart?',
+  'three-kinds-of-planet': 'Why are some planets rock and others gas?',
+  'what-a-moon-is': 'Are all moons like ours?',
+  'what-a-star-is': 'Why are some stars blue and others red?',
+  'how-stars-live-and-die': 'What will happen to the Sun?',
+  'the-milky-way': 'Where are we in our galaxy?',
+  'the-expanding-universe': 'How do we know the universe is growing?',
 };

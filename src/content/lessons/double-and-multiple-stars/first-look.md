@@ -28,7 +28,7 @@ The nearest stars to the Sun are one of these families. Alpha Centauri looks lik
 
 <figure class="photo">
   <img src="/img/learn/alpha-centauri-a-b-hubble.jpg" alt="Two brilliant stars side by side on black, each with four long spikes of light." width="1100" height="718" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> Alpha Centauri A, on the left, and B, by the Hubble Space Telescope. By eye they merge into one star, the third brightest in the night sky. They circle each other once in about 80 years. The spikes are made inside the telescope. Credit: ESA/Hubble and NASA, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph in colours built from filters, some infrared.</b> Alpha Centauri A, on the left, and B, by the Hubble Space Telescope. By eye they merge into one star, the third brightest in the night sky. They circle each other once in about 80 years. The spikes are made inside the telescope. Credit: ESA/Hubble and NASA, CC BY 4.0.</figcaption>
 </figure>
 
 Sirius, the brightest star in the night sky, is a pair as well. Its partner is a white dwarf, the small, dense leftover of a star that has already died. The two go round each other once every 50 years.

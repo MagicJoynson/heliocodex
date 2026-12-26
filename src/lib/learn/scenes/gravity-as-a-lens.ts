@@ -12,7 +12,7 @@ const HUBBLE = 'The colour is built from pictures taken through separate filters
 
 export const lens = photoScene({
   src: '/img/learn/cosmic-horseshoe-hubble.jpg',
-  caption: `A real photograph by the Hubble Space Telescope: the Cosmic Horseshoe, a far blue galaxy bent into a ring by the orange galaxy in front of it. ${HUBBLE} Credit: ESA/Hubble and NASA, CC BY 4.0.`,
+  caption: `A real photograph by the Hubble Space Telescope, in colours built from filters, some infrared: the Cosmic Horseshoe, a far blue galaxy bent into a ring by the orange galaxy in front of it. Credit: ESA/Hubble and NASA, CC BY 4.0.`,
   say: ['', ''], hero: true, cover: true, zoom: [1, 1.1], focus: [0.53, 0.5],
 });
 
@@ -64,7 +64,7 @@ const bend: Scene = {
 // ---- 3. a ring
 const ringScene = photoScene({
   src: '/img/learn/cosmic-horseshoe-hubble.jpg',
-  caption: `A real photograph by the Hubble Space Telescope: the Cosmic Horseshoe, found in 2007. ${HUBBLE} Credit: ESA/Hubble and NASA, CC BY 4.0.`,
+  caption: `A real photograph by the Hubble Space Telescope, in colours built from filters, some infrared: the Cosmic Horseshoe, found in 2007. Credit: ESA/Hubble and NASA, CC BY 4.0.`,
   say: ['Lined up almost exactly', 'The far galaxy is drawn out into a ring'],
   zoom: [0.9, 1.15], focus: [0.53, 0.5],
   pointers: [{ at: [0.53, 0.5], to: [0.78, 0.24], text: 'The galaxy in front' }, { at: [0.45, 0.6], to: [0.2, 0.8], text: 'The galaxy behind' }],

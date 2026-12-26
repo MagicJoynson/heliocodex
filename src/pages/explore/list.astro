@@ -35,7 +35,7 @@ const systems = Object.values(import.meta.glob<{ id: string; name: string; about
 const OWN_NAME: Record<string, string> = { 'solar-system': 'All the orbits at once', 'milky-way': 'The galaxy from outside' };
 
 type Link = [string, string];
-interface Step { id: string; name: string; width: string; text: string; go: string; records: Link[]; places: string[]; pic?: { src: string; w: number; h: number; alt: string; what: string; credit: string } }
+interface Step { id: string; name: string; width: string; text: string; go: string; records: Link[]; places: string[]; pic?: { src: string; w: number; h: number; alt: string; what: string; credit: string; says?: string } }
 // the same six steps as the opening of the home page
 const steps: Step[] = [
   { id: 'earth', name: 'The Earth', width: '12,742 km across', go: 'earth',
@@ -45,7 +45,7 @@ const steps: Step[] = [
   { id: 'sun', name: 'The Sun', width: '1.39 million km across', go: 'sun',
     text: 'It is 109 Earths from edge to edge, and every planet in the Solar System goes round it.',
     records: [['The Sun', '/sun']], places: [],
-    pic: { src: '/img/bodies/sun-sdo.jpg', w: 1600, h: 1523, alt: 'The Sun as a glowing orange-red ball, finely mottled, with brighter patches where loops of magnetic field rise above the surface.', what: 'The Sun in ultraviolet light, which the eye cannot see; the colour was chosen.', credit: 'NASA/SDO' } },
+    pic: { src: '/img/bodies/sun-sdo.jpg', w: 1600, h: 1523, alt: 'The Sun as a glowing orange-red ball, finely mottled, with brighter patches where loops of magnetic field rise above the surface.', says: 'A photograph in ultraviolet light, with chosen colours.', what: 'The Sun in ultraviolet light, which the eye cannot see; the colour was chosen.', credit: 'NASA/SDO' } },
   { id: 'solar-system-step', name: 'The Solar System', width: `Neptune’s orbit, ${nep} billion km across`, go: 'solar-system',
     text: 'Eight planets, each on its own path round the Sun, and far beyond them a shell of comets.',
     records: [['Mercury', '/mercury'], ['Venus', '/venus'], ['Earth', '/earth'], ['Mars', '/mars'], ['Jupiter', '/jupiter'], ['Saturn', '/saturn'], ['Uranus', '/uranus'], ['Neptune', '/neptune'], ['Moons, dwarf planets and small bodies', '/worlds']],
@@ -85,7 +85,7 @@ if (places.some((p) => !steps.some((s) => s.places.includes(p.id)))) throw new E
           {s.pic ? (
             <>
               <img src={s.pic.src} alt={s.pic.alt} width={s.pic.w} height={s.pic.h} loading={s.id === 'earth' ? 'eager' : 'lazy'} />
-              <figcaption><b data-k="photograph">A photograph.</b> {s.pic.what} <span class="cap-credit">Credit: {s.pic.credit}.</span></figcaption>
+              <figcaption><b data-k="photograph">{s.pic.says ?? 'A photograph.'}</b> {s.pic.what} <span class="cap-credit">Credit: {s.pic.credit}.</span></figcaption>
             </>
           ) : (
             <>

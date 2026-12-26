@@ -1,0 +1,20 @@
+/* Space in ten lessons drawn as a trip: one trail, ten stops, the picture changing sides on wide screens.
+   Inlined into that page only, so the site's style sheets do not grow. */
+.shots.trip { position: relative; gap: 3.4rem; padding-left: 1.9rem; }
+.shots.trip::before { content: ''; position: absolute; left: .35rem; top: .5rem; bottom: -.5rem; border-left: 1px dashed rgba(233, 196, 138, .55); }
+.shots.trip li, .shots.trip li.first { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; align-items: center; }
+.shots.trip li::after { content: ''; position: absolute; left: -1.9rem; top: .4rem; width: .7rem; height: .7rem; box-sizing: border-box; border-radius: 50%; background: #07080d; border: 2px solid var(--accent); }
+.shots.trip li.read::after { background: var(--accent); }
+.shots.trip li.next::after { box-shadow: 0 0 0 5px rgba(255, 179, 71, .25); }
+.shots.trip img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.shots.trip .ask { display: block; font: 400 min(1.7rem, 9.4vw)/1.2 var(--r-serif); color: var(--ink); text-decoration: none; text-wrap: balance; margin: .2rem 0 .3rem; }
+.shots.trip .ask:hover { color: var(--accent); }
+.shots.trip .first .ask { font-size: min(2.1rem, 9.4vw); }
+@media (min-width: 47.5625em) {
+  .shots.trip li, .shots.trip li.first { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2rem; }
+  .shots.trip li:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+  .shots.trip li:nth-child(even) figure { order: 2; }
+}
+.shots.trip [data-mark] { white-space: nowrap; display: inline-block; }
+.shots.trip .disc img { object-fit: contain; background: #000; }
+.shots.trip li.read figure img { opacity: 1 !important; }

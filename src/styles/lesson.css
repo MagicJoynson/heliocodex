@@ -357,3 +357,14 @@ body:has(.lesson) { background: #0b0b0c; }
 
 /* The trail sits high over the opening picture, where the shade is thinnest, so on a phone it carries its own (HR-040). */
 @media (max-width: 47.5em) { .l-hero .crumbs ol { background: rgba(11, 11, 12, .72); box-shadow: 0 0 12px 10px rgba(11, 11, 12, .72); border-radius: 6px; } }
+/* four openings with the whole picture beside the words: the words are kept narrow to leave it room */
+@media (min-width: 47.5625em) { .lesson:is([data-lesson='how-we-know-there-was-a-big-bang'], [data-lesson='phases-and-eclipses'], [data-lesson='what-counts-as-a-planet'], [data-lesson='the-first-minutes']) .l-hero .lead { max-width: 30rem; } .lesson[data-lesson='how-we-know-there-was-a-big-bang'] .l-hero h1 { font-size: clamp(2.6rem, min(5vw, 9svh), 5.5rem); max-width: 9em; } .lesson[data-lesson='phases-and-eclipses'] .l-hero h1 { max-width: 5.6em; } .lesson[data-lesson='what-counts-as-a-planet'] .l-hero h1 { max-width: 6.2em; } .lesson[data-lesson='the-first-minutes'] .l-hero h1 { font-size: clamp(2.6rem, min(5vw, 9svh), 5.5rem); max-width: 8.5em; } }
+/* the trail sits over the bright limb of the Moon here */
+@media (min-width: 47.5625em) { .lesson[data-lesson='the-moon'] .l-hero .crumbs ol { width: fit-content; background: rgba(11, 11, 12, .72); box-shadow: 0 0 12px 10px rgba(11, 11, 12, .72); border-radius: 6px; } }
+@media (min-width: 47.5625em) { .lesson[data-lesson='the-moon'] .l-hero::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(11, 11, 12, .7) 34%, rgba(11, 11, 12, 0) 62%); } }
+/* the trail keeps clear of the header where the words are taller than the screen */
+@media (min-width: 47.5625em) { .lesson:is([data-lesson='how-we-know-there-was-a-big-bang'], [data-lesson='phases-and-eclipses'], [data-lesson='what-counts-as-a-planet'], [data-lesson='the-moon'], [data-lesson='the-first-minutes']) .l-hero-words { padding-top: 2.75rem; } }
+/* only where the reader's text is larger than usual (1rem over 17px): the row of buttons keeps out of the column the picture's caption stands in */
+@media (min-width: 73.75em) { .lesson .l-hero:has(> .cap) .reader-tools { padding-right: max(min(22rem + var(--edge) + 1rem, (1rem - 17px) * 999), calc((100% - var(--page)) / 2 + clamp(16px, 4vw, 48px))); } }
+/* on a tablet there is no room beside the words, so the picture has the space above them (src/lib/learn/beside.ts) */
+@media (min-width: 47.5625em) and (max-width: 1023px) { .lesson:is([data-lesson='how-we-know-there-was-a-big-bang'], [data-lesson='phases-and-eclipses'], [data-lesson='what-counts-as-a-planet'], [data-lesson='the-first-minutes']) .l-hero-words { padding-top: min(46vw, 46svh); } }

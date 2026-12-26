@@ -85,7 +85,7 @@ Ours was pictured too, three years after M87\*. It is about 1,500 times lighter 
 
 <figure class="photo">
   <img src="/img/learn/m87-jet-hubble.jpg" alt="A bright yellow galaxy centre with a narrow, knotted blue streak pointing away from it." width="1222" height="1276" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> The centre of the galaxy M87, taken by the Hubble Space Telescope. The blue streak is a jet of particles thrown out from just outside the black hole at nearly the speed of light.&#8288;<a class="src" href="https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-87/" aria-label="Source: NASA, Messier 87 and its jet"></a> Credit: The Hubble Heritage Team (STScI/AURA) and NASA/ESA, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph in colours built from filters, some ultraviolet and infrared.</b> The centre of the galaxy M87, taken by the Hubble Space Telescope. The blue streak is a jet of particles thrown out from just outside the black hole at nearly the speed of light.&#8288;<a class="src" href="https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-87/" aria-label="Source: NASA, Messier 87 and its jet"></a> Credit: The Hubble Heritage Team (STScI/AURA) and NASA/ESA, CC BY 4.0.</figcaption>
 </figure>
 
 A black hole this heavy changes its whole galaxy. Not everything that comes close falls in. Some of the gas is flung outwards along two narrow jets, and M87's is bright enough for Hubble to see.

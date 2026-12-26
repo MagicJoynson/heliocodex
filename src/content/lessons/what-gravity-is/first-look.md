@@ -38,7 +38,7 @@ The second is distance. The further away you go, the weaker the pull gets. But i
 
 <figure class="photo">
   <img src="/img/learn/apollo-15-hammer-feather.jpg" alt="A blurred television picture of an astronaut in a white suit standing by the lunar lander." width="1100" height="951" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> David Scott drops the hammer and the feather, 2 August 1971. It is a picture of a television transmission, so it is blurred. Credit: NASA.</figcaption>
+  <figcaption><b data-k="photograph">A frame from the television broadcast.</b> David Scott drops the hammer and the feather, 2 August 1971. It is a picture of a television transmission, so it is blurred. Credit: NASA.</figcaption>
 </figure>
 
 **Why space is full of balls.** Gravity pulls everything towards its own middle. A lump of rock or ice that is big enough is pulled into a ball by its own weight, because every part of it is drawn in towards the centre. That is why the Sun, the planets and the big moons are round, while small asteroids and comets are lumpy: they are too small for their own pull to squash them into shape.

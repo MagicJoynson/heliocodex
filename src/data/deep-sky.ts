@@ -75,7 +75,7 @@ export const DEEP_SKY: DeepSky[] = [
         view: {
           src: '/img/open/andromeda-ngc-206.webp', width: 1120, height: 840,
           alt: 'A scatter of blue stars across a brown, grainy field made of countless fainter stars, with dark dust round it.',
-          caption: '<b data-k="photograph">A photograph.</b> NGC 206, a small part of Hubble’s mosaic. Credit: <a href="https://esahubble.org/images/heic2501a/" rel="noopener">NASA, ESA, B. Williams (University of Washington), CC BY 4.0</a>, a small part of the picture.',
+          caption: '<b data-k="photograph">A photograph in colours built from filters, some infrared.</b> NGC 206, a small part of Hubble’s mosaic. Credit: <a href="https://esahubble.org/images/heic2501a/" rel="noopener">NASA, ESA, B. Williams (University of Washington), CC BY 4.0</a>, a small part of the picture.',
         },
       },
       {
@@ -84,7 +84,7 @@ export const DEEP_SKY: DeepSky[] = [
         view: {
           src: '/img/open/andromeda-m32.webp', width: 1100, height: 825, flip: true,
           alt: 'A smooth, round, cream-coloured glow, brightest in the middle, against a dark blue field of faint stars.',
-          caption: '<b data-k="photograph">A photograph.</b> M32, from the same mosaic. Credit: <a href="https://esahubble.org/images/heic2501a/" rel="noopener">NASA, ESA, B. Williams (University of Washington), CC BY 4.0</a>, a small part of the picture.',
+          caption: '<b data-k="photograph">A photograph in colours built from filters, some infrared.</b> M32, from the same mosaic. Credit: <a href="https://esahubble.org/images/heic2501a/" rel="noopener">NASA, ESA, B. Williams (University of Washington), CC BY 4.0</a>, a small part of the picture.',
         },
       },
       {
@@ -97,7 +97,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/andromeda-hubble-mosaic.jpg', width: 2000, height: 373,
       alt: 'A long, narrow picture of a tilted spiral galaxy: a bright yellow centre, lanes of dark dust and a blue outer rim crowded with stars.',
-      caption: '<b data-k="photograph">A photograph.</b> Part of the Hubble mosaic of Andromeda, cropped and cut down in size. Credit: NASA, ESA, B. Williams (University of Washington), CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters, some infrared.</b> Part of the Hubble mosaic of Andromeda, cropped and cut down in size. Credit: NASA, ESA, B. Williams (University of Washington), CC BY 4.0.',
     },
     go: 'local-group',
     atlas: '/atlas#mark-andromeda',
@@ -237,7 +237,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/orion-nebula-hubble.jpg', width: 1100, height: 1100,
       alt: 'A great glowing cloud of pink, orange and grey gas with a bright hollow near the middle.',
-      caption: '<b data-k="photograph">A photograph.</b> The Orion Nebula by the Hubble Space Telescope. Credit: NASA, ESA, M. Robberto (STScI/ESA) and the Hubble Space Telescope Orion Treasury Project Team, CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters.</b> The Orion Nebula by the Hubble Space Telescope. Credit: NASA, ESA, M. Robberto (STScI/ESA) and the Hubble Space Telescope Orion Treasury Project Team, CC BY 4.0.',
     },
     photo2: {
       src: '/img/learn/orion-disc-hubble.jpg', width: 875, height: 434, beside: 'What the Trapezium is doing',
@@ -417,14 +417,14 @@ export const DEEP_SKY: DeepSky[] = [
         view: {
           src: '/img/open/whirlpool-middle.webp', width: 1600, height: 1200,
           alt: 'The glowing cream middle of a spiral galaxy, with thin brown lanes winding out of it into two arms dotted with pink.',
-          caption: '<b data-k="photograph">A photograph.</b> The middle of the Whirlpool. Credit: <a href="https://esahubble.org/images/heic0506a/" rel="noopener">NASA, ESA, S. Beckwith (STScI) and the Hubble Heritage Team (STScI/AURA), CC BY 4.0</a>, a small part of the picture.',
+          caption: '<b data-k="photograph">A photograph in colours built from filters, some infrared.</b> The middle of the Whirlpool. Credit: <a href="https://esahubble.org/images/heic0506a/" rel="noopener">NASA, ESA, S. Beckwith (STScI) and the Hubble Heritage Team (STScI/AURA), CC BY 4.0</a>, a small part of the picture.',
         },
         then: {
           paras: ['Walk outwards across one arm and the colours change in order. Dark lanes of gas and dust lie on the inner edge. Next come pink patches, where new stars are lighting up the gas around them. Bright blue clusters of young stars sit on the outer edge.'],
           view: {
             src: '/img/open/whirlpool-arm.webp', width: 2560, height: 1220, marks: [[35, 46, 'Dust'], [56, 48, 'Gas lit by new stars'], [60, 19, 'Young blue clusters']],
             alt: 'Part of a spiral arm close up: brown dust at lower left, then a band of glowing pink patches, then hundreds of blue stars, and the dark beyond.',
-            caption: '<b data-k="photograph">A photograph.</b> One arm of the Whirlpool, with the galaxy’s middle out of sight to the lower left. Credit: <a href="https://esahubble.org/images/heic0506a/" rel="noopener">NASA, ESA, S. Beckwith (STScI) and the Hubble Heritage Team (STScI/AURA), CC BY 4.0</a>, a small part of the picture.',
+            caption: '<b data-k="photograph">A photograph in colours built from filters, some infrared.</b> One arm of the Whirlpool, with the galaxy’s middle out of sight to the lower left. Credit: <a href="https://esahubble.org/images/heic0506a/" rel="noopener">NASA, ESA, S. Beckwith (STScI) and the Hubble Heritage Team (STScI/AURA), CC BY 4.0</a>, a small part of the picture.',
           },
         },
       },
@@ -437,7 +437,7 @@ export const DEEP_SKY: DeepSky[] = [
         view: {
           src: '/img/open/whirlpool-companion.webp', width: 1600, height: 1200,
           alt: 'A glowing yellow galaxy crossed by brown threads of dust, with a dark lane dotted with pink running across its upper half.',
-          caption: '<b data-k="photograph">A photograph.</b> NGC 5195. The dark line across it is the end of the Whirlpool’s arm, which lies in front. Credit: <a href="https://esahubble.org/images/heic0506a/" rel="noopener">NASA, ESA, S. Beckwith (STScI) and the Hubble Heritage Team (STScI/AURA), CC BY 4.0</a>, a small part of the picture.',
+          caption: '<b data-k="photograph">A photograph in colours built from filters, some infrared.</b> NGC 5195. The dark line across it is the end of the Whirlpool’s arm, which lies in front. Credit: <a href="https://esahubble.org/images/heic0506a/" rel="noopener">NASA, ESA, S. Beckwith (STScI) and the Hubble Heritage Team (STScI/AURA), CC BY 4.0</a>, a small part of the picture.',
         },
       },
       {
@@ -460,7 +460,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/whirlpool-m51-hubble.jpg', width: 1100, height: 763,
       alt: 'A spiral galaxy seen face on, with two long arms lined with pink and blue, and a smaller yellow galaxy at the end of one arm.',
-      caption: '<b data-k="photograph">A photograph.</b> The Whirlpool Galaxy by the Hubble Space Telescope. Credit: NASA, ESA, S. Beckwith and the Hubble Heritage Team, CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters, some infrared.</b> The Whirlpool Galaxy by the Hubble Space Telescope. Credit: NASA, ESA, S. Beckwith and the Hubble Heritage Team, CC BY 4.0.',
     },
     lessons: ['kinds-of-galaxy', 'how-galaxies-form-and-change'],
     sources: [
@@ -515,7 +515,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/ring-nebula-hubble.jpg', width: 1100, height: 1100,
       alt: 'A glowing oval ring of blue, green and orange gas with a faint dot at its centre.',
-      caption: '<b data-k="photograph">A photograph.</b> The Ring Nebula by the Hubble Space Telescope, with the colours chosen. Credit: NASA, ESA and C. Robert O’Dell (Vanderbilt University), CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph, with chosen colours.</b> The Ring Nebula by the Hubble Space Telescope. Credit: NASA, ESA, C. Robert O’Dell (Vanderbilt University) and the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration, CC BY 4.0.',
     },
     lessons: ['how-stars-live-and-die', 'nebulae-and-star-birth'],
     sources: [
@@ -547,7 +547,7 @@ export const DEEP_SKY: DeepSky[] = [
         view: {
           src: '/img/open/triangulum-ngc-604.webp', width: 2191, height: 1044, wide: true,
           alt: 'A ragged red cloud with a white heart full of blue stars, in a dense field of faint stars, with smaller red clouds round it.',
-          caption: '<b data-k="photograph">A photograph.</b> NGC 604, the largest star-forming cloud in the Triangulum Galaxy. Credit: <a href="https://www.eso.org/public/images/eso1424a/" rel="noopener">ESO, CC BY 4.0</a>, a small part of the picture.',
+          caption: '<b data-k="photograph">A photograph in colours built from filters.</b> NGC 604, the largest star-forming cloud in the Triangulum Galaxy. Credit: <a href="https://www.eso.org/public/images/eso1424a/" rel="noopener">ESO, CC BY 4.0</a>, a small part of the picture.',
         },
       },
       {
@@ -599,7 +599,7 @@ export const DEEP_SKY: DeepSky[] = [
         view: {
           src: '/img/open/sombrero-heart.webp', width: 2560, height: 1220, marks: [[49.5, 36, 'The core', 'up'], [36, 54, 'The dust lane']],
           alt: 'A brilliant white glow with a ragged brown band of dust running across the whole picture just below it.',
-          caption: '<b data-k="photograph">A photograph.</b> The middle of the Sombrero Galaxy. Credit: <a href="https://esahubble.org/images/opo0328a/" rel="noopener">NASA/ESA and The Hubble Heritage Team (STScI/AURA), CC BY 4.0</a>, a small part of the picture.',
+          caption: '<b data-k="photograph">A photograph in colours built from filters.</b> The middle of the Sombrero Galaxy. Credit: <a href="https://esahubble.org/images/opo0328a/" rel="noopener">NASA/ESA and The Hubble Heritage Team (STScI/AURA), CC BY 4.0</a>, a small part of the picture.',
         },
       },
       {
@@ -611,7 +611,7 @@ export const DEEP_SKY: DeepSky[] = [
         view: {
           src: '/img/open/sombrero-dust.webp', width: 1600, height: 1200,
           alt: 'The left-hand end of a galaxy seen from the side: a brown lane of dust fraying into clumps, with pale starlight behind it.',
-          caption: '<b data-k="photograph">A photograph.</b> The left-hand end of the dust lane. Credit: <a href="https://esahubble.org/images/opo0328a/" rel="noopener">NASA/ESA and The Hubble Heritage Team (STScI/AURA), CC BY 4.0</a>, a small part of the picture.',
+          caption: '<b data-k="photograph">A photograph in colours built from filters.</b> The left-hand end of the dust lane. Credit: <a href="https://esahubble.org/images/opo0328a/" rel="noopener">NASA/ESA and The Hubble Heritage Team (STScI/AURA), CC BY 4.0</a>, a small part of the picture.',
         },
       },
       {
@@ -622,7 +622,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/sombrero-galaxy-hubble.jpg', width: 1100, height: 617,
       alt: 'A galaxy seen edge-on: a bright white bulge, a dark band of dust across its middle and a faint thin disc stretching to either side.',
-      caption: '<b data-k="photograph">A photograph.</b> A Hubble mosaic of the Sombrero Galaxy, cut down in size. Credit: NASA/ESA and The Hubble Heritage Team (STScI/AURA), CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters.</b> A Hubble mosaic of the Sombrero Galaxy, cut down in size. Credit: NASA/ESA and The Hubble Heritage Team (STScI/AURA), CC BY 4.0.',
     },
     lessons: ['kinds-of-galaxy'],
     sources: [
@@ -655,7 +655,7 @@ export const DEEP_SKY: DeepSky[] = [
         view: {
           src: '/img/open/helix-knots.webp', width: 1582, height: 1186,
           alt: 'Orange streaks, thick round the edge and thinning towards a dark blue middle, all pointing inwards, among scattered white stars.',
-          caption: '<b data-k="photograph">A photograph, with the colours chosen.</b> The middle of the Helix in infrared light. The dying star is the small dot a little below the centre. Credit: <a href="https://www.eso.org/public/images/eso1205a/" rel="noopener">ESO/VISTA/J. Emerson. Acknowledgment: Cambridge Astronomical Survey Unit, CC BY 4.0</a>, a small part of the picture.',
+          caption: '<b data-k="photograph">A photograph in infrared light, with the colours chosen.</b> The middle of the Helix in infrared light. The dying star is the small dot a little below the centre. Credit: <a href="https://www.eso.org/public/images/eso1205a/" rel="noopener">ESO/VISTA/J. Emerson. Acknowledgment: Cambridge Astronomical Survey Unit, CC BY 4.0</a>, a small part of the picture.',
         },
       },
       {
@@ -732,7 +732,7 @@ export const DEEP_SKY: DeepSky[] = [
         view: {
           src: '/img/open/eagle-pillars-and-spire.webp', width: 2560, height: 1220, marks: [[35, 14, 'The Spire'], [63, 52, 'Pillars of Creation', 'up']], link: ['/deep-sky/pillars-of-creation', 'See the pillars up close'],
           alt: 'Pink and violet cloud full of stars. A long dark column enters from the upper left, and a group of three shorter columns stands right of the middle.',
-          caption: '<b data-k="photograph">A photograph.</b> The middle of the Eagle Nebula. Credit: <a href="https://www.eso.org/public/images/eso0926a/" rel="noopener">ESO, CC BY 4.0</a>, a small part of the picture.',
+          caption: '<b data-k="photograph">A photograph in colours built from filters.</b> The middle of the Eagle Nebula. Credit: <a href="https://www.eso.org/public/images/eso0926a/" rel="noopener">ESO, CC BY 4.0</a>, a small part of the picture.',
         },
       },
       {
@@ -743,7 +743,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/eagle-nebula-eso.jpg', width: 1100, height: 1100,
       alt: 'A wide field of stars in a red glowing cloud, with dark columns of dust in the middle and a bright cluster of blue stars at the upper right.',
-      caption: '<b data-k="photograph">A photograph.</b> The Eagle Nebula by the Wide-Field Imager on the MPG/ESO 2.2-metre telescope at La Silla, cut down in size. Credit: ESO, CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters.</b> The Eagle Nebula by the Wide-Field Imager on the MPG/ESO 2.2-metre telescope at La Silla, cut down in size. Credit: ESO, CC BY 4.0.',
     },
     lessons: ['nebulae-and-star-birth', 'the-whole-spectrum'],
     sources: [
@@ -776,7 +776,7 @@ export const DEEP_SKY: DeepSky[] = [
         view: {
           src: '/img/open/black-eye-dust.webp', width: 880, height: 704,
           alt: 'Ragged brown and orange dust filling the view, with a knot of violet-blue stars low down and a loop of dust hanging off its right edge.',
-          caption: '<b data-k="photograph">A photograph, with the colours chosen.</b> Part of the dark band. Credit: <a href="https://esahubble.org/images/potw2108a/" rel="noopener">ESA/Hubble &amp; NASA, J. Lee and the PHANGS-HST Team; Acknowledgement: Judy Schmidt, CC BY 4.0</a>, a small part of the picture.',
+          caption: '<b data-k="photograph">A photograph in colours built from filters, some ultraviolet.</b> Part of the dark band. Credit: <a href="https://esahubble.org/images/potw2108a/" rel="noopener">ESA/Hubble &amp; NASA, J. Lee and the PHANGS-HST Team; Acknowledgement: Judy Schmidt, CC BY 4.0</a>, a small part of the picture.',
         },
       },
       {
@@ -791,7 +791,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/black-eye-galaxy-hubble.jpg', width: 1100, height: 950,
       alt: 'A spiral galaxy with a bright golden core, a dark brown band of dust across one side of it and faint blue spiral arms around it.',
-      caption: '<b data-k="photograph">A photograph.</b> The Black Eye Galaxy, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA, J. Lee and the PHANGS-HST Team; Acknowledgement: Judy Schmidt. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters, some ultraviolet.</b> The Black Eye Galaxy, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA, J. Lee and the PHANGS-HST Team; Acknowledgement: Judy Schmidt. CC BY 4.0.',
     },
     lessons: ['kinds-of-galaxy'],
     sources: [
@@ -839,7 +839,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m13-hercules-cluster-hubble.jpg', width: 1100, height: 1100,
       alt: 'A dense field of thousands of white, blue and gold stars, packed more closely towards the middle.',
-      caption: '<b data-k="photograph">A photograph.</b> The centre of the Hercules Cluster, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble and NASA, CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters, some infrared.</b> The centre of the Hercules Cluster, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble and NASA, CC BY 4.0.',
     },
     lessons: ['star-clusters'],
     sources: [
@@ -888,7 +888,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m2-globular-cluster-hubble.jpg', width: 1100, height: 1106,
       alt: 'A dense ball of white, blue and orange stars, thickest at the centre and thinning out towards the edges.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 2, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA, G. Piotto et al., CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters, some ultraviolet.</b> Messier 2, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA, G. Piotto et al., CC BY 4.0.',
     },
     lessons: ['star-clusters'],
     sources: [
@@ -935,7 +935,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/dumbbell-nebula-hubble.jpg', width: 1100, height: 654,
       alt: 'A close view of glowing gas in blue, green and orange, with a bright yellow wedge of light and a scatter of small stars.',
-      caption: '<b data-k="photograph">A photograph.</b> A close-up of part of the Dumbbell Nebula, from the Hubble Space Telescope, cut down in size. Credit: NASA/ESA and the Hubble Heritage Team (STScI/AURA).',
+      caption: '<b data-k="photograph">A photograph in colours built from filters.</b> A close-up of part of the Dumbbell Nebula, from the Hubble Space Telescope, cut down in size. Credit: NASA/ESA and the Hubble Heritage Team (STScI/AURA).',
     },
     lessons: ['how-stars-live-and-die', 'nebulae-and-star-birth'],
     sources: [
@@ -967,7 +967,7 @@ export const DEEP_SKY: DeepSky[] = [
         view: {
           src: '/img/open/lagoon-heart.webp', width: 2560, height: 1220, marks: [[34, 40, 'Star cluster', 'up']],
           alt: 'A pink glow, brightest right of the middle, with a loose cluster of white stars at the left and dark threads of dust between.',
-          caption: '<b data-k="photograph">A photograph.</b> The middle of the Lagoon Nebula. Credit: <a href="https://www.eso.org/public/images/eso0936a/" rel="noopener">ESO, CC BY 4.0</a>, a small part of the picture.',
+          caption: '<b data-k="photograph">A photograph in colours built from filters.</b> The middle of the Lagoon Nebula. Credit: <a href="https://www.eso.org/public/images/eso0936a/" rel="noopener">ESO, CC BY 4.0</a>, a small part of the picture.',
         },
       },
       {
@@ -988,7 +988,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/lagoon-nebula-hubble.jpg', width: 1100, height: 562,
       alt: 'A close view of glowing yellow and green gas in rippled layers, with a few blue stars along the top edge.',
-      caption: '<b data-k="photograph">A photograph.</b> The centre of the Lagoon Nebula, from the Hubble Space Telescope, cut down in size. Credit: NASA, ESA. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters.</b> The centre of the Lagoon Nebula, from the Hubble Space Telescope, cut down in size. Credit: NASA, ESA. CC BY 4.0.',
     },
     lessons: ['nebulae-and-star-birth'],
     sources: [
@@ -1036,7 +1036,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/omega-nebula-hubble.jpg', width: 1100, height: 893,
       alt: 'Ridges of glowing orange and gold gas rising from the lower right in front of a pale blue-green haze, with a few small stars.',
-      caption: '<b data-k="photograph">A photograph.</b> A small region of the Omega Nebula, from the Hubble Space Telescope, cut down in size. Credit: European Space Agency, NASA, and J. Hester (Arizona State University), CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters.</b> A small region of the Omega Nebula, from the Hubble Space Telescope, cut down in size. Credit: European Space Agency, NASA, and J. Hester (Arizona State University), CC BY 4.0.',
     },
     lessons: ['nebulae-and-star-birth'],
     sources: [
@@ -1067,7 +1067,7 @@ export const DEEP_SKY: DeepSky[] = [
         view: {
           src: '/img/open/trifid-lanes.webp', width: 1573, height: 1180,
           alt: 'Dark, branching lanes of dust across pink gas, meeting beside a brilliant blue-white knot of stars.',
-          caption: '<b data-k="photograph">A photograph.</b> The middle of the Trifid Nebula. Credit: <a href="https://www.eso.org/public/images/eso0930a/" rel="noopener">ESO, CC BY 4.0</a>, a small part of the picture.',
+          caption: '<b data-k="photograph">A photograph in colours built from filters.</b> The middle of the Trifid Nebula. Credit: <a href="https://www.eso.org/public/images/eso0930a/" rel="noopener">ESO, CC BY 4.0</a>, a small part of the picture.',
         },
       },
       {
@@ -1076,7 +1076,7 @@ export const DEEP_SKY: DeepSky[] = [
         view: {
           src: '/img/open/trifid-blue-and-red.webp', width: 1600, height: 1200, flip: true,
           alt: 'Soft blue haze above and pink glowing gas below, with dark cloud between them, scattered with stars.',
-          caption: '<b data-k="photograph">A photograph.</b> The edge between the pink part and the blue. Credit: <a href="https://www.eso.org/public/images/eso0930a/" rel="noopener">ESO, CC BY 4.0</a>, a small part of the picture.',
+          caption: '<b data-k="photograph">A photograph in colours built from filters.</b> The edge between the pink part and the blue. Credit: <a href="https://www.eso.org/public/images/eso0930a/" rel="noopener">ESO, CC BY 4.0</a>, a small part of the picture.',
         },
       },
       {
@@ -1091,7 +1091,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/trifid-nebula-hubble.jpg', width: 1100, height: 1084,
       alt: 'Pillars and ridges of dark and glowing orange gas against a blue-green haze, with a few bright pink stars. The lower left of the picture is a black rectangular gap.',
-      caption: '<b data-k="photograph">A photograph.</b> A view of the Trifid Nebula, from the Hubble Space Telescope, cut down in size. Credit: NASA/ESA and Jeff Hester (Arizona State University), CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters.</b> A view of the Trifid Nebula, from the Hubble Space Telescope, cut down in size. Credit: NASA/ESA and Jeff Hester (Arizona State University), CC BY 4.0.',
     },
     lessons: ['nebulae-and-star-birth'],
     sources: [
@@ -1141,7 +1141,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/bodes-galaxy-hubble.jpg', width: 1100, height: 739,
       alt: 'A spiral galaxy with a bright cream-coloured core and thin spiral arms winding round it against a dark sky.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 81, from the Hubble Space Telescope, cut down in size. Credit: NASA, ESA and the Hubble Heritage Team (STScI/AURA). Acknowledgment: A. Zezas and J. Huchra (Harvard-Smithsonian Center for Astrophysics), CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters, some infrared.</b> Messier 81, from the Hubble Space Telescope, cut down in size. Credit: NASA, ESA and the Hubble Heritage Team (STScI/AURA). Acknowledgment: A. Zezas and J. Huchra (Harvard-Smithsonian Center for Astrophysics), CC BY 4.0.',
     },
     lessons: ['kinds-of-galaxy'],
     sources: [
@@ -1172,7 +1172,7 @@ export const DEEP_SKY: DeepSky[] = [
         view: {
           src: '/img/open/cigar-core.webp', width: 1600, height: 1200,
           alt: 'A slanting blue-white band of starlight, its middle crossed by a tangle of red-brown dust.',
-          caption: '<b data-k="photograph">A photograph, with the colours chosen.</b> The middle of the Cigar Galaxy. Credit: <a href="https://esahubble.org/images/heic0604a/" rel="noopener">NASA, ESA and the Hubble Heritage Team (STScI/AURA). Acknowledgment: J. Gallagher (University of Wisconsin), M. Mountain (STScI) and P. Puxley (NSF), CC BY 4.0</a>, a small part of the picture.',
+          caption: '<b data-k="photograph">A photograph in colours built from filters.</b> The middle of the Cigar Galaxy. Credit: <a href="https://esahubble.org/images/heic0604a/" rel="noopener">NASA, ESA and the Hubble Heritage Team (STScI/AURA). Acknowledgment: J. Gallagher (University of Wisconsin), M. Mountain (STScI) and P. Puxley (NSF), CC BY 4.0</a>, a small part of the picture.',
         },
       },
       {
@@ -1181,7 +1181,7 @@ export const DEEP_SKY: DeepSky[] = [
         view: {
           src: '/img/open/cigar-plume.webp', width: 1600, height: 1200,
           alt: 'Ragged red wisps of gas trailing down and away from the glow of a galaxy at the upper left.',
-          caption: '<b data-k="photograph">A photograph, with the colours chosen.</b> One of the plumes, below the middle of the galaxy. Credit: <a href="https://esahubble.org/images/heic0604a/" rel="noopener">NASA, ESA and the Hubble Heritage Team (STScI/AURA). Acknowledgment: J. Gallagher (University of Wisconsin), M. Mountain (STScI) and P. Puxley (NSF), CC BY 4.0</a>, a small part of the picture.',
+          caption: '<b data-k="photograph">A photograph in colours built from filters.</b> One of the plumes, below the middle of the galaxy. Credit: <a href="https://esahubble.org/images/heic0604a/" rel="noopener">NASA, ESA and the Hubble Heritage Team (STScI/AURA). Acknowledgment: J. Gallagher (University of Wisconsin), M. Mountain (STScI) and P. Puxley (NSF), CC BY 4.0</a>, a small part of the picture.',
         },
       },
       {
@@ -1196,7 +1196,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/cigar-galaxy-hubble.jpg', width: 1100, height: 1080,
       alt: 'The bright centre of a galaxy seen from the side, with dark red-brown threads of dust streaming out above and below a white glowing band.',
-      caption: '<b data-k="photograph">A photograph.</b> The core of the Cigar Galaxy, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA, CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters.</b> The core of the Cigar Galaxy, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA, CC BY 4.0.',
     },
     lessons: ['kinds-of-galaxy'],
     sources: [
@@ -1245,7 +1245,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m3-globular-cluster-hubble.jpg', width: 1100, height: 962,
       alt: 'A dense ball of white, blue and orange stars, thickest and brightest at the centre and thinning out towards the edges.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 3, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA, G. Piotto et al. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters, some ultraviolet.</b> Messier 3, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA, G. Piotto et al. CC BY 4.0.',
     },
     lessons: ['star-clusters'],
     sources: [
@@ -1341,7 +1341,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m5-globular-cluster-hubble.jpg', width: 1100, height: 1100,
       alt: 'A dense ball of white, blue and gold stars, thickest at the centre and thinning out towards the edges.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 5, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters, some infrared.</b> Messier 5, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
     },
     lessons: ['star-clusters'],
     sources: [
@@ -1390,7 +1390,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m15-globular-cluster-hubble.jpg', width: 1100, height: 1182,
       alt: 'A ball of white and blue stars packed tightly into a bright centre, with orange stars scattered around it.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 15, from the Hubble Space Telescope, cut down in size. Credit: NASA, ESA. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters, some ultraviolet and infrared.</b> Messier 15, from the Hubble Space Telescope, cut down in size. Credit: NASA, ESA. CC BY 4.0.',
     },
     lessons: ['star-clusters'],
     sources: [
@@ -1439,7 +1439,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m22-globular-cluster-hubble.jpg', width: 1100, height: 1123,
       alt: 'A crowded field of white, blue and gold stars, spread fairly evenly across the picture.',
-      caption: '<b data-k="photograph">A photograph.</b> The centre of Messier 22, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters, some infrared.</b> The centre of Messier 22, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
     },
     lessons: ['star-clusters'],
     sources: [
@@ -1487,7 +1487,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/sunflower-galaxy-hubble.jpg', width: 1098, height: 1029,
       alt: 'A spiral galaxy seen at a slant, with a golden core and ragged dusty arms flecked with blue stars.',
-      caption: '<b data-k="photograph">A photograph.</b> The Sunflower Galaxy, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters.</b> The Sunflower Galaxy, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
     },
     lessons: ['kinds-of-galaxy'],
     sources: [
@@ -1518,7 +1518,7 @@ export const DEEP_SKY: DeepSky[] = [
         view: {
           src: '/img/open/pinwheel-dust-lane.webp', width: 2048, height: 976, wide: true,
           alt: 'Pink clouds and clusters of blue stars crowded along ragged lanes of dark dust.',
-          caption: '<b data-k="photograph">A photograph, with the colours chosen.</b> Part of one arm of the Southern Pinwheel. Credit: <a href="https://esahubble.org/images/heic1403a/" rel="noopener">NASA, ESA, and the Hubble Heritage Team (STScI/AURA). Acknowledgement: William Blair (Johns Hopkins University), CC BY 4.0</a>, a small part of the picture.',
+          caption: '<b data-k="photograph">A photograph in colours built from filters, some ultraviolet.</b> Part of one arm of the Southern Pinwheel. Credit: <a href="https://esahubble.org/images/heic1403a/" rel="noopener">NASA, ESA, and the Hubble Heritage Team (STScI/AURA). Acknowledgement: William Blair (Johns Hopkins University), CC BY 4.0</a>, a small part of the picture.',
         },
       },
       {
@@ -1536,7 +1536,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/southern-pinwheel-hubble.jpg', width: 1100, height: 1106,
       alt: 'Pink and red clouds of glowing gas and dark lanes of dust winding along a spiral arm, among many small blue stars.',
-      caption: '<b data-k="photograph">A photograph.</b> A close-up of the stars near the core of Messier 83, from the Hubble Space Telescope, cut down in size. Credit: NASA, ESA and the Hubble Heritage Team (STScI/AURA). CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters, some ultraviolet and infrared.</b> A close-up of the stars near the core of Messier 83, from the Hubble Space Telescope, cut down in size. Credit: NASA, ESA and the Hubble Heritage Team (STScI/AURA). CC BY 4.0.',
     },
     lessons: ['kinds-of-galaxy'],
     sources: [
@@ -1584,7 +1584,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m94-galaxy-hubble.jpg', width: 1002, height: 981,
       alt: 'A spiral galaxy seen from above, with a bright cream core, a ring of golden dust lanes and blue-white spiral arms.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 94, from the Hubble Space Telescope. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters, some ultraviolet.</b> Messier 94, from the Hubble Space Telescope. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
     },
     lessons: ['kinds-of-galaxy'],
     sources: [
@@ -1681,7 +1681,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m10-globular-cluster-hubble.jpg', width: 1100, height: 1100,
       alt: 'A rich ball of white, blue and orange stars, packed thickest at the centre and thinning out towards the edges.',
-      caption: '<b data-k="photograph">A photograph.</b> The central region of Messier 10, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters, some infrared.</b> The central region of Messier 10, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
     },
     lessons: ['star-clusters'],
     sources: [
@@ -1729,7 +1729,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m12-globular-cluster-hubble.jpg', width: 1100, height: 1046,
       alt: 'A loose ball of white, blue and orange stars scattered across a dark background, a little denser towards the middle.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 12, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters, some infrared.</b> Messier 12, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
     },
     lessons: ['star-clusters'],
     sources: [
@@ -1777,7 +1777,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m30-globular-cluster-hubble.jpg', width: 1100, height: 970,
       alt: 'A ball of gold, orange and blue stars crowded around a pale, bright centre.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 30, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA, M. Libralato, G. Piotto, A. Sarajedini. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters, some ultraviolet and infrared.</b> Messier 30, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA, M. Libralato, G. Piotto, A. Sarajedini. CC BY 4.0.',
     },
     lessons: ['star-clusters'],
     sources: [
@@ -1873,7 +1873,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m92-globular-cluster-hubble.jpg', width: 1100, height: 1079,
       alt: 'A dense ball of white and pale blue stars, packed most tightly at the centre, with a few orange stars scattered around it.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 92, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA; Acknowledgement: Gilles Chapdelaine. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters, some infrared.</b> Messier 92, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA; Acknowledgement: Gilles Chapdelaine. CC BY 4.0.',
     },
     lessons: ['star-clusters'],
     sources: [
@@ -1920,7 +1920,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m74-galaxy-hubble.jpg', width: 1100, height: 995,
       alt: 'A spiral galaxy seen face-on, with a pale gold core, winding arms threaded with dust and dotted with pink glowing clouds of gas.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 74, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA, R. Chandar. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters.</b> Messier 74, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA, R. Chandar. CC BY 4.0.',
     },
     lessons: ['kinds-of-galaxy'],
     sources: [
@@ -1967,7 +1967,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m66-galaxy-hubble.jpg', width: 1100, height: 762,
       alt: 'A close-up of a tilted spiral galaxy, its bright core at the top, dark brown lanes of dust curving through its arms and pink glowing clouds of gas.',
-      caption: '<b data-k="photograph">A photograph.</b> Part of Messier 66, from the Hubble Space Telescope, cut down in size. Credit: NASA, ESA and the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration. Acknowledgement: Davide De Martin and Robert Gendler. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters, some infrared.</b> Part of Messier 66, from the Hubble Space Telescope, cut down in size. Credit: NASA, ESA and the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration. Acknowledgement: Davide De Martin and Robert Gendler. CC BY 4.0.',
     },
     lessons: ['kinds-of-galaxy'],
     sources: [
@@ -2014,7 +2014,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m77-galaxy-hubble.jpg', width: 1100, height: 1195,
       alt: 'A face-on spiral galaxy with a bright core, arms lined with pink clouds of glowing gas and brown dust, and a bright spiked star at the lower left.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 77, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA, L. C. Ho, D. Thilker. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters, some ultraviolet.</b> Messier 77, from the Hubble Space Telescope, cut down in size. Credit: ESA/Hubble &amp; NASA, L. C. Ho, D. Thilker. CC BY 4.0.',
     },
     lessons: ['kinds-of-galaxy'],
     sources: [
@@ -2062,7 +2062,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m9-globular-cluster-hubble.jpg', width: 1100, height: 1100,
       alt: 'A round ball of white and blue stars, crowded towards the centre, with scattered orange and red stars across a dark background.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 9, from the Hubble Space Telescope, reduced in size. Credit: NASA &amp; ESA. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters, some infrared.</b> Messier 9, from the Hubble Space Telescope, reduced in size. Credit: NASA &amp; ESA. CC BY 4.0.',
     },
     lessons: ['star-clusters'],
     sources: [
@@ -2159,7 +2159,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m28-globular-cluster-hubble.jpg', width: 1100, height: 1072,
       alt: 'A round ball of white and blue stars, thickest towards the top of the frame, among orange and red stars on a dark background.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 28, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA, J. E. Grindlay et al. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters.</b> Messier 28, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA, J. E. Grindlay et al. CC BY 4.0.',
     },
     lessons: ['star-clusters'],
     sources: [
@@ -2208,7 +2208,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m43-de-mairans-nebula-hubble.jpg', width: 1100, height: 1120,
       alt: 'Curling brown and blue clouds of gas and dust with several bright white stars, one very bright with spikes.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 43, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters, some infrared.</b> Messier 43, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
     },
     lessons: ['nebulae-and-star-birth'],
     sources: [
@@ -2258,7 +2258,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m49-galaxy-hubble.jpg', width: 1100, height: 911,
       alt: 'A smooth, round glow of pale yellow light, brightest at the centre and fading outwards, on a dark background with one bright star at upper right.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 49, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA, J. Blakenslee, P Cote et al. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters, some infrared.</b> Messier 49, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA, J. Blakenslee, P Cote et al. CC BY 4.0.',
     },
     lessons: ['kinds-of-galaxy'],
     sources: [
@@ -2306,7 +2306,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m53-globular-cluster-hubble.jpg', width: 1100, height: 1132,
       alt: 'A round ball of white and blue stars, thickest at the centre and thinning outwards, with a few orange stars across a dark background.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 53, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters, some infrared.</b> Messier 53, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
     },
     lessons: ['star-clusters'],
     sources: [
@@ -2354,7 +2354,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m54-globular-cluster-hubble.jpg', width: 1100, height: 1078,
       alt: 'A round ball of white stars, very dense and bright at the centre, among blue and orange stars on a dark background.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 54, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters, some infrared.</b> Messier 54, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
     },
     lessons: ['star-clusters'],
     sources: [
@@ -2402,7 +2402,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m56-globular-cluster-hubble.jpg', width: 1100, height: 1126,
       alt: 'A loose ball of white and blue stars with a brighter centre, among scattered orange stars on a dark background.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 56, from the Hubble Space Telescope, reduced in size. Credit: NASA &amp; ESA. Acknowledgement: Gilles Chapdelaine. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters, some infrared.</b> Messier 56, from the Hubble Space Telescope, reduced in size. Credit: NASA &amp; ESA. Acknowledgement: Gilles Chapdelaine. CC BY 4.0.',
     },
     lessons: ['star-clusters'],
     sources: [
@@ -2451,7 +2451,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m59-galaxy-hubble.jpg', width: 1100, height: 877,
       alt: 'An oval, pale yellow galaxy with a bright centre, tilted across a dark background with a few small stars and faint background galaxies.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 59, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA, P. Cote. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters.</b> Messier 59, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA, P. Cote. CC BY 4.0.',
     },
     lessons: ['kinds-of-galaxy'],
     sources: [
@@ -2501,7 +2501,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m60-galaxy-hubble.jpg', width: 1100, height: 751,
       alt: 'A large, smooth, pale yellow galaxy with a bright centre, and an inset box at upper right showing a magnified small bright dot, the dwarf galaxy M60-UCD1.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 60 with an inset of the dwarf galaxy M60-UCD1, from the Hubble Space Telescope, reduced in size. Credit: NASA, ESA and A. Seth (University of Utah, USA). CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters, some infrared.</b> Messier 60 with an inset of the dwarf galaxy M60-UCD1, from the Hubble Space Telescope, reduced in size. Credit: NASA, ESA and A. Seth (University of Utah, USA). CC BY 4.0.',
     },
     lessons: ['kinds-of-galaxy'],
     sources: [
@@ -2600,7 +2600,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m68-globular-cluster-hubble.jpg', width: 1100, height: 1128,
       alt: 'A round ball of white and blue stars, thickest at the centre, among golden and red stars on a dark background.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 68, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters, some infrared.</b> Messier 68, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
     },
     lessons: ['star-clusters'],
     sources: [
@@ -2648,7 +2648,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m69-globular-cluster-hubble.jpg', width: 1100, height: 1114,
       alt: 'A round ball of white and pale violet stars, brightest at the centre, among golden and red stars on a dark background.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 69, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters, some infrared.</b> Messier 69, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
     },
     lessons: ['star-clusters'],
     sources: [
@@ -2697,7 +2697,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m70-globular-cluster-hubble.jpg', width: 1100, height: 1119,
       alt: 'A compact ball of white stars, very dense at the centre, among golden stars on a dark background.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 70, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters, some infrared.</b> Messier 70, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
     },
     lessons: ['star-clusters'],
     sources: [
@@ -2747,7 +2747,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m71-globular-cluster-hubble.jpg', width: 1100, height: 1111,
       alt: 'A loose scatter of white and blue stars, only mildly thicker at the centre, among golden stars on a dark background.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 71, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble and NASA. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters, some infrared.</b> Messier 71, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble and NASA. CC BY 4.0.',
     },
     lessons: ['star-clusters'],
     sources: [
@@ -2795,7 +2795,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m72-globular-cluster-hubble.jpg', width: 1100, height: 1111,
       alt: 'A round ball of stars with a blue core and an orange-red outer shell, with a small spiral galaxy at the lower left.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 72, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA, A. Sarajedini, G. Piotto, M. Libralato. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters, some ultraviolet.</b> Messier 72, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA, A. Sarajedini, G. Piotto, M. Libralato. CC BY 4.0.',
     },
     lessons: ['star-clusters'],
     sources: [
@@ -2843,7 +2843,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m75-globular-cluster-hubble.jpg', width: 1100, height: 799,
       alt: 'A dense, glowing ball of white stars, extremely bright and crowded at the centre, among blue and golden stars on a dark background.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 75, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA, F. Ferraro et al. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters.</b> Messier 75, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA, F. Ferraro et al. CC BY 4.0.',
     },
     lessons: ['star-clusters'],
     sources: [
@@ -2891,7 +2891,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m84-galaxy-hubble.jpg', width: 597, height: 634,
       alt: 'The bright white-yellow core of a galaxy with brown dust lanes crossing it, fading to a pale glow with a few faint stars around.',
-      caption: '<b data-k="photograph">A photograph.</b> The core of Messier 84, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters, some infrared.</b> The core of Messier 84, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
     },
     lessons: ['kinds-of-galaxy'],
     sources: [
@@ -2940,7 +2940,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m85-galaxy-hubble.jpg', width: 1100, height: 1162,
       alt: 'A round, smooth, pale yellow glow with a bright centre, fading outwards on a dark background, with one blue star at upper left.',
-      caption: '<b data-k="photograph">A photograph.</b> The centre of Messier 85, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA, R. O’Connell. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters.</b> The centre of Messier 85, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA, R. O’Connell. CC BY 4.0.',
     },
     lessons: ['kinds-of-galaxy'],
     sources: [
@@ -2988,7 +2988,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m86-galaxy-hubble.jpg', width: 1100, height: 981,
       alt: 'A round, smooth, pale glow with a bright white centre, fading outwards on a dark background, with a faint small galaxy at the left.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 86, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA, P. Cote et al. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters.</b> Messier 86, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA, P. Cote et al. CC BY 4.0.',
     },
     lessons: ['kinds-of-galaxy'],
     sources: [
@@ -3036,7 +3036,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m88-galaxy-hubble.jpg', width: 1100, height: 526,
       alt: 'A tilted spiral galaxy with tightly wound arms, a pale yellow centre, dark red dust lanes and pink dots of star formation, on a dark background.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 88, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA, D. Thilker and the MAUVE-HST Team. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters, some ultraviolet.</b> Messier 88, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA, D. Thilker and the MAUVE-HST Team. CC BY 4.0.',
     },
     lessons: ['kinds-of-galaxy'],
     sources: [
@@ -3084,7 +3084,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m89-galaxy-hubble.jpg', width: 1100, height: 825,
       alt: 'A round, smooth, pale glow with a bright white centre, fading outwards, with a small edge-on galaxy below it on a dark background.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 89, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA, S. Faber et al. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters.</b> Messier 89, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA, S. Faber et al. CC BY 4.0.',
     },
     lessons: ['kinds-of-galaxy'],
     sources: [
@@ -3132,7 +3132,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m90-galaxy-hubble.jpg', width: 1100, height: 999,
       alt: 'A tilted spiral galaxy with a bright centre, a dusty disc with red-brown lanes and blue and pink star-forming patches, and a pale halo, on a dark background.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 90, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA, D. Thilker, J. Lee and the PHANGS-HST Team. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters, some ultraviolet.</b> Messier 90, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA, D. Thilker, J. Lee and the PHANGS-HST Team. CC BY 4.0.',
     },
     lessons: ['kinds-of-galaxy'],
     sources: [
@@ -3180,7 +3180,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m95-galaxy-hubble.jpg', width: 1100, height: 1056,
       alt: 'The bright centre and inner spiral arms of a galaxy at upper left, with a pale glow, red-brown dust lanes and scattered blue stars across the rest of the frame.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 95, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters.</b> Messier 95, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
     },
     lessons: ['kinds-of-galaxy'],
     sources: [
@@ -3229,7 +3229,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m96-galaxy-hubble.jpg', width: 1100, height: 1046,
       alt: 'A nearly face-on spiral galaxy with a bright off-centre core, red-brown dust lanes, a ring of blue stars and pink gas bubbles, on a dark background.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 96, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA, F. Belfiore, D. Calzetti. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters, some ultraviolet.</b> Messier 96, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA, F. Belfiore, D. Calzetti. CC BY 4.0.',
     },
     lessons: ['kinds-of-galaxy'],
     sources: [
@@ -3277,7 +3277,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m98-galaxy-ntt.jpg', width: 1020, height: 850,
       alt: 'A whole spiral galaxy seen nearly edge-on, a long slanting disc with a golden core, brown dust and blue patches of young stars.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 98, from ESO’s New Technology Telescope. Credit: ESO. Acknowledgements: Flickr user jbarring. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters.</b> Messier 98, from ESO’s New Technology Telescope. Credit: ESO. Acknowledgements: Flickr user jbarring. CC BY 4.0.',
     },
     lessons: ['kinds-of-galaxy'],
     sources: [
@@ -3326,7 +3326,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m99-galaxy-hubble.jpg', width: 1100, height: 909,
       alt: 'Part of a spiral galaxy filling the frame, with blue and white star clusters and pale gas along curving arms, and brown dust lanes between them.',
-      caption: '<b data-k="photograph">A photograph.</b> Part of Messier 99, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA. Acknowledgement: Matej Novak. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters, some ultraviolet and infrared.</b> Part of Messier 99, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA. Acknowledgement: Matej Novak. CC BY 4.0.',
     },
     lessons: ['kinds-of-galaxy'],
     sources: [
@@ -3376,7 +3376,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m105-galaxy-hubble.jpg', width: 1100, height: 1115,
       alt: 'A round, smooth, pale glow with a bright white centre, fading outwards, on a very dark background with a few faint specks.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 105, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA, C. Sarazin et al. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters.</b> Messier 105, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA, C. Sarazin et al. CC BY 4.0.',
     },
     lessons: ['kinds-of-galaxy'],
     sources: [
@@ -3424,7 +3424,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m107-globular-cluster-hubble.jpg', width: 1100, height: 1123,
       alt: 'A loose ball of white and golden stars, denser at the centre, among scattered stars on a dark background.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 107, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters, some infrared.</b> Messier 107, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0.',
     },
     lessons: ['star-clusters'],
     sources: [
@@ -3521,7 +3521,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m61-galaxy-hubble.jpg', width: 1100, height: 1073,
       alt: 'A nearly face-on spiral galaxy with a bright yellow core, red-brown dust lanes, blue star clusters and pink star-forming patches along its arms.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 61, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA, ESO, J. Lee and the PHANGS-HST Team. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters, some ultraviolet.</b> Messier 61, from the Hubble Space Telescope, reduced in size. Credit: ESA/Hubble &amp; NASA, ESO, J. Lee and the PHANGS-HST Team. CC BY 4.0.',
     },
     lessons: ['kinds-of-galaxy'],
     sources: [
@@ -3569,7 +3569,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m79-globular-cluster-hubble.jpg', width: 1100, height: 733,
       alt: 'A round ball of white stars, thickest at the centre, among orange, red and blue stars on a dark background.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 79, from the Hubble Space Telescope, reduced in size. Credit: NASA and ESA. Acknowledgement: S. Djorgovski (Caltech) and F. Ferraro (University of Bologna). CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters.</b> Messier 79, from the Hubble Space Telescope, reduced in size. Credit: NASA and ESA. Acknowledgement: S. Djorgovski (Caltech) and F. Ferraro (University of Bologna). CC BY 4.0.',
     },
     lessons: ['star-clusters'],
     sources: [
@@ -3904,7 +3904,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m36-noirlab.jpg', width: 1100, height: 1100,
       alt: 'A compact group of bright blue-white stars, with fainter stars scattered around it on a dark background.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 36, from a ground-based telescope, reduced in size. Credit: NOIRLab/NSF/AURA. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters.</b> Messier 36, from a ground-based telescope, reduced in size. Credit: NOIRLab/NSF/AURA. CC BY 4.0.',
     },
     lessons: ['star-clusters'],
     sources: [
@@ -3944,7 +3944,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m37-noirlab.jpg', width: 1100, height: 880,
       alt: 'A dense, rich cluster of many fine white and golden stars, concentrated at the centre of the frame.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 37, from a ground-based telescope, reduced in size. Credit: NOIRLab/NSF/AURA. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters.</b> Messier 37, from a ground-based telescope, reduced in size. Credit: NOIRLab/NSF/AURA. CC BY 4.0.',
     },
     lessons: ['star-clusters'],
     sources: [
@@ -4030,7 +4030,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m39-noirlab.jpg', width: 1100, height: 1100,
       alt: 'A sparse, wide scatter of bright white and blue-white stars of varied brightness across a dark field.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 39, from a ground-based telescope, reduced in size. Credit: WIYN/KPNO/NOIRLab/NSF/AURA/H. Schweiker. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters.</b> Messier 39, from a ground-based telescope, reduced in size. Credit: WIYN/KPNO/NOIRLab/NSF/AURA/H. Schweiker. CC BY 4.0.',
     },
     lessons: ['star-clusters'],
     sources: [
@@ -4244,7 +4244,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m52-noirlab.jpg', width: 1024, height: 683,
       alt: 'A dense cluster of white and blue-white stars with one conspicuous orange-red star just right of centre.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 52, from a ground-based telescope, reduced in size. Credit: NOIRLab/NSF/AURA. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters.</b> Messier 52, from a ground-based telescope, reduced in size. Credit: NOIRLab/NSF/AURA. CC BY 4.0.',
     },
     lessons: ['star-clusters'],
     sources: [
@@ -4407,7 +4407,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m78-noirlab.jpg', width: 1100, height: 1117,
       alt: 'A bluish cloud of dust glowing around bright stars, with dark dust lanes threading across it and a rich field of stars around.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 78, from a ground-based telescope, reduced in size. Credit: T. A. Rector/University of Alaska Anchorage, H. Schweiker/WIYN and NOIRLab/NSF/AURA. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters.</b> Messier 78, from a ground-based telescope, reduced in size. Credit: T. A. Rector/University of Alaska Anchorage, H. Schweiker/WIYN and NOIRLab/NSF/AURA. CC BY 4.0.',
     },
     lessons: ['nebulae-and-star-birth'],
     sources: [
@@ -4537,7 +4537,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m93-noirlab.jpg', width: 1100, height: 756,
       alt: 'A compact group of bright white and blue-white stars in a field of fainter stars.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 93, from a ground-based telescope, reduced in size. Credit: NOIRLab/NSF/AURA. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters.</b> Messier 93, from a ground-based telescope, reduced in size. Credit: NOIRLab/NSF/AURA. CC BY 4.0.',
     },
     lessons: ['star-clusters'],
     sources: [
@@ -4952,7 +4952,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m25-noirlab.jpg', width: 1100, height: 1100,
       alt: 'A loose cluster of bright white stars near the centre of a dense field of golden and white stars.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 25, from a ground-based telescope, reduced in size. Credit: Hillary Mathis, Vanessa Harvey, REU program/NOIRLab/NSF/AURA. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters, some infrared.</b> Messier 25, from a ground-based telescope, reduced in size. Credit: Hillary Mathis, Vanessa Harvey, REU program/NOIRLab/NSF/AURA. CC BY 4.0.',
     },
     lessons: ['star-clusters'],
     sources: [
@@ -5072,7 +5072,7 @@ export const DEEP_SKY: DeepSky[] = [
         view: {
           src: '/img/open/pleiades-merope.webp', width: 1600, height: 1200,
           alt: 'A brilliant blue-white star wrapped in fine, curved, parallel wisps of blue haze that spread to the left.',
-          caption: '<b data-k="photograph">A photograph, with the colours chosen.</b> Merope and the dust round it. North is to the right and east is up. Credit: <a href="https://noirlab.edu/public/images/noao-m45/" rel="noopener">NOIRLab/NSF/AURA/T.A. Rector (University of Alaska Anchorage), R. Cool (University of Arizona) and WIYN, CC BY 4.0</a>, a small part of the picture.',
+          caption: '<b data-k="photograph">A photograph in colours built from filters.</b> Merope and the dust round it. North is to the right and east is up. Credit: <a href="https://noirlab.edu/public/images/noao-m45/" rel="noopener">NOIRLab/NSF/AURA/T.A. Rector (University of Alaska Anchorage), R. Cool (University of Arizona) and WIYN, CC BY 4.0</a>, a small part of the picture.',
         },
       },
       {
@@ -5137,7 +5137,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m76-little-dumbbell-hubble.jpg', width: 1100, height: 694,
       alt: 'A glowing nebula with a bright pink and white bar in the middle and a round blue lobe edged with orange on each side, among stars.',
-      caption: '<b data-k="photograph">A photograph.</b> The Little Dumbbell, from the Hubble Space Telescope, reduced in size. Credit: NASA, ESA, STScI, A. Pagan (STScI). CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters.</b> The Little Dumbbell, from the Hubble Space Telescope, reduced in size. Credit: NASA, ESA, STScI, A. Pagan (STScI). CC BY 4.0.',
     },
     unknown: ['Both its distance and its size are very uncertain. The distance is given as about 2,500 light years by one source and 3,400 by another, and the size as about 0.7 light years.',
       'It is still unclear how the central star shaped the gas it shed. The candidates are a pair of rings sharing an axis, or a warped pair of rings on a cone. Neither matches the measured brightness and speeds exactly, and the cone matches slightly better.'],
@@ -5180,7 +5180,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m97-owl-nebula-gemini.jpg', width: 1100, height: 990,
       alt: 'A round pink ball of glowing gas with an orange rim and two darker patches near the middle, among faint stars.',
-      caption: '<b data-k="photograph">A photograph.</b> The Owl Nebula, from the Gemini North telescope, cropped and reduced in size. Credit: International Gemini Observatory/NOIRLab/NSF/AURA/Émilie Storer (Collège Charlemagne, QUE)/André-Nicolas Chené (HIA/NRC of Canada)/T. Rector (U. Alaska, Anchorage). CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters.</b> The Owl Nebula, from the Gemini North telescope, cropped and reduced in size. Credit: International Gemini Observatory/NOIRLab/NSF/AURA/Émilie Storer (Collège Charlemagne, QUE)/André-Nicolas Chené (HIA/NRC of Canada)/T. Rector (U. Alaska, Anchorage). CC BY 4.0.',
     },
     lessons: ['nebulae-and-star-birth', 'how-stars-live-and-die'],
     sources: [
@@ -5227,7 +5227,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m106-noirlab.jpg', width: 1100, height: 1100,
       alt: 'A tilted spiral galaxy with a bright centre and dark dust lanes along its arms, with a smaller galaxy at upper right.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 106, from a ground-based telescope, reduced in size. Credit: N.A.Sharp, REU program/NOIRLab/NSF/AURA. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters, some infrared.</b> Messier 106, from a ground-based telescope, reduced in size. Credit: N.A.Sharp, REU program/NOIRLab/NSF/AURA. CC BY 4.0.',
     },
     lessons: ['kinds-of-galaxy'],
     sources: [
@@ -5266,7 +5266,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m24-noirlab.jpg', width: 1100, height: 1018,
       alt: 'A dense field of countless faint white and golden stars, with dark patches of dust at the top and a small cluster at upper left.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 24, from a ground-based telescope, reduced in size. Credit: Vanessa Harvey, REU program/NOIRLab/NSF/AURA. CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters, some infrared.</b> Messier 24, from a ground-based telescope, reduced in size. Credit: Vanessa Harvey, REU program/NOIRLab/NSF/AURA. CC BY 4.0.',
     },
     lessons: ['star-clusters'],
     sources: [
@@ -5329,12 +5329,12 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/m87-kitt-peak.jpg', width: 1100, height: 1100,
       alt: 'A smooth, round, yellow-white glow, brightest at the centre, where a short pale streak points out. Faint dots and two small galaxies lie round it.',
-      caption: '<b data-k="photograph">A photograph.</b> Messier 87 from Kitt Peak, cropped and reduced in size. Credit: KPNO/NOIRLab/NSF/AURA/Adam Block, CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters.</b> Messier 87 from Kitt Peak, cropped and reduced in size. Credit: KPNO/NOIRLab/NSF/AURA/Adam Block, CC BY 4.0.',
     },
     photo2: {
       src: '/img/learn/m87-jet-hubble.jpg', width: 1222, height: 1276, beside: 'What stands out',
       alt: 'A narrow blue streak, broken into knots, running out from the bright yellow centre of a galaxy.',
-      caption: '<b data-k="photograph">A photograph.</b> The centre of M87. The blue streak is the jet of particles thrown out from just outside the black hole. Credit: The Hubble Heritage Team (STScI/AURA) and NASA/ESA, CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters, some ultraviolet and infrared.</b> The centre of M87. The blue streak is the jet of particles thrown out from just outside the black hole. Credit: The Hubble Heritage Team (STScI/AURA) and NASA/ESA, CC BY 4.0.',
     },
     lessons: ['kinds-of-galaxy', 'active-galaxies-and-quasars'],
     sources: [

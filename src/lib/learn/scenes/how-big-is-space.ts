@@ -217,7 +217,7 @@ const paleBlueDot = photoScene({
 // ---- 6. the nearest pair of stars, and what lies further out on the same scale
 const centauri = photoScene({
   src: '/img/learn/alpha-centauri-a-b-hubble.jpg',
-  caption: 'A real photograph: Alpha Centauri A and B, the pair of stars that Proxima Centauri very probably goes round, from the Hubble Space Telescope. The four spikes on each star are made inside the telescope. Credit: ESA/Hubble and NASA, CC BY 4.0.',
+  caption: 'A real photograph, in colours built from filters, some infrared: Alpha Centauri A and B, the pair of stars that Proxima Centauri very probably goes round, from the Hubble Space Telescope. The four spikes on each star are made inside the telescope. Credit: ESA/Hubble and NASA, CC BY 4.0.',
   say: ['Alpha Centauri A and B', 'A little beyond Proxima: 4.4 light years'],
   cover: true, zoom: [1, 1.12], focus: [0.5, 0.5],
 });
@@ -227,7 +227,7 @@ const milkyWay = photoScene({
   say: ['The Milky Way: 100,000 light years across', 'On the football scale, 150 million km'],
   cover: true, zoom: [1, 1.15], focus: [0.5, 0.5],
 });
-const M31 = 'A real photograph: the Andromeda galaxy, pieced together from more than 600 pictures taken by the Hubble Space Telescope over ten years. Credit: NASA, ESA, B. Williams (University of Washington), CC BY 4.0.';
+const M31 = 'A real photograph, in colours built from filters, some infrared: the Andromeda galaxy, pieced together from more than 600 pictures taken by the Hubble Space Telescope over ten years. Credit: NASA, ESA, B. Williams (University of Washington), CC BY 4.0.';
 const andromeda = photoScene({
   src: '/img/learn/andromeda-hubble-mosaic.jpg', caption: M31,
   say: ['Andromeda: 2.5 million light years away', 'On the football scale, 3.7 billion km'], zoom: [1, 1.04], focus: [0.5, 0.5], edge: 0.3,

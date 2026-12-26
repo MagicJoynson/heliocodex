@@ -53,7 +53,7 @@ When the fuel in the middle runs low, a star swells into a giant. What happens n
 
 <figure class="photo">
   <img src="/img/learn/crab-nebula-hubble.jpg" alt="A ragged oval cloud laced with orange and green threads, glowing blue inside." width="1100" height="1100" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> The Crab Nebula, 6,500 light years away, by the Hubble Space Telescope. It is the wreck of a heavy star that was seen to explode in the year 1054, and it is still spreading. Credit: NASA, ESA, J. Hester and A. Loll (Arizona State University), CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph, with chosen colours.</b> The Crab Nebula, 6,500 light years away, by the Hubble Space Telescope. It is the wreck of a heavy star that was seen to explode in the year 1054, and it is still spreading. Credit: NASA, ESA, J. Hester and A. Loll (Arizona State University), CC BY 4.0.</figcaption>
 </figure>
 
 **Nothing is wasted.** Almost every element heavier than hydrogen and helium was made inside stars. When stars die they scatter what they have made, and it goes into new clouds and new worlds.

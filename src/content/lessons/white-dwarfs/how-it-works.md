@@ -31,7 +31,7 @@ A white dwarf is what a star with less than about 8 times the Sun's mass leaves 
 
 <figure class="photo">
   <img src="/img/learn/ring-nebula-hubble.jpg" alt="An oval ring of orange gas round a blue middle, with a small white dot at its centre." width="1100" height="1100" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> The Ring Nebula, about 2,000 light years away, by the Hubble Space Telescope. A star like the Sun has let its outer layers drift away. The small dot in the middle is what is left of it, a white dwarf. Credit: NASA, ESA and C. Robert O'Dell (Vanderbilt University), CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph, with chosen colours.</b> The Ring Nebula, about 2,000 light years away, by the Hubble Space Telescope. A star like the Sun has let its outer layers drift away. The small dot in the middle is what is left of it, a white dwarf. Credit: NASA, ESA, C. Robert O'Dell (Vanderbilt University) and the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration, CC BY 4.0.</figcaption>
 </figure>
 
 **How dense it is.** A typical white dwarf has about half the Sun's mass and is only slightly bigger than the Earth.&#8288;<a class="src" href="https://imagine.gsfc.nasa.gov/science/objects/dwarfs2.html" aria-label="Source: NASA Imagine the Universe, White dwarf stars"></a>

@@ -55,14 +55,14 @@ From here the road divides.
 
 <figure class="photo">
   <img src="/img/learn/ring-nebula-hubble.jpg" alt="An oval ring of orange gas round a blue middle, with a small white dot at its centre." width="1100" height="1100" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> The Ring Nebula, about 2,000 light years away, by the Hubble Space Telescope. A star like the Sun has let its outer layers drift away. The small dot in the middle is what is left of it, a white dwarf. Credit: NASA, ESA and C. Robert O'Dell (Vanderbilt University), CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph, with chosen colours.</b> The Ring Nebula, about 2,000 light years away, by the Hubble Space Telescope. A star like the Sun has let its outer layers drift away. The small dot in the middle is what is left of it, a white dwarf. Credit: NASA, ESA, C. Robert O'Dell (Vanderbilt University) and the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration, CC BY 4.0.</figcaption>
 </figure>
 
 **The quiet end.** A star like the Sun cannot squeeze its core hard enough to burn carbon. Its outer layers drift off into space, lit for a few thousand years by the bare core. That core is a white dwarf: about half the Sun's mass packed into a ball the size of the Earth. A teaspoon of it would weigh several tonnes.&#8288;<a class="src" href="https://imagine.gsfc.nasa.gov/science/objects/dwarfs2.html" aria-label="Source: NASA Imagine the Universe, White dwarfs"></a> It makes no new energy and simply cools.
 
 <figure class="photo">
   <img src="/img/learn/crab-nebula-hubble.jpg" alt="A ragged oval cloud laced with orange and green threads, glowing blue inside." width="1100" height="1100" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> The Crab Nebula, 6,500 light years away, by the Hubble Space Telescope. It is the wreck of a heavy star that was seen to explode in the year 1054, and it is still spreading. Credit: NASA, ESA, J. Hester and A. Loll (Arizona State University), CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph, with chosen colours.</b> The Crab Nebula, 6,500 light years away, by the Hubble Space Telescope. It is the wreck of a heavy star that was seen to explode in the year 1054, and it is still spreading. Credit: NASA, ESA, J. Hester and A. Loll (Arizona State University), CC BY 4.0.</figcaption>
 </figure>
 
 **The violent end.** A heavy star keeps finding a new fuel, each burning faster than the last, until its core is iron. Fusing iron gives no energy back. With nothing left to hold it up, the core falls in on itself, and the rest of the star is thrown outwards. For a few weeks a single supernova can outshine a whole galaxy of stars.&#8288;<a class="src" href="https://science.nasa.gov/asset/hubble/supernova-explosion-animation/" aria-label="Source: NASA, Supernova explosion animation"></a>

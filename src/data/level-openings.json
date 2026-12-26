@@ -1,4 +1,18 @@
 {
+ "the-first-minutes/how-it-works": {
+  "src": "/img/learn/holmdel-horn-antenna-1962.jpg",
+  "alt": "A huge horn-shaped metal antenna on a turning frame, with a small cabin at its narrow end.",
+  "width": 1100,
+  "height": 865,
+  "caption": "<b data-k=\"photograph\">A photograph.</b> The horn antenna at Bell Telephone Laboratories in Holmdel, New Jersey, in June 1962. Two years later Arno Penzias and Robert Wilson found the oldest light with it. Credit: NASA."
+ },
+ "phases-and-eclipses/the-physics": {
+  "src": "/img/learn/total-solar-eclipse-2017.jpg",
+  "alt": "A black disc with the Sun's white corona streaming out around it, against a black sky.",
+  "width": 1100,
+  "height": 872,
+  "caption": "<b data-k=\"photograph\">A photograph.</b> The total eclipse of the Sun of 21 August 2017, seen from Madras in Oregon. The black disc is the Moon; the white glow is the Sun’s corona. Credit: NASA/Aubrey Gemignani."
+ },
  "atoms-and-the-four-forces/how-it-works": {
   "src": "/img/learn/whirlpool-m51-hubble.jpg",
   "alt": "A spiral galaxy seen face on, with two long arms lined with pink and blue, and a smaller yellow galaxy at the end of one arm.",
@@ -39,7 +53,7 @@
   "alt": "The edge of the orange Sun with the black disc of Venus just inside it and a few small sunspots",
   "width": 1300,
   "height": 731,
-  "caption": "<b data-k=\"photograph\">A photograph</b> from NASA’s Solar Dynamics Observatory: Venus, the black disc, at the edge of the Sun on 6 June 2012. The small dark marks are sunspots. The orange colour was chosen. Credit: NASA/SDO, HMI."
+  "caption": "<b data-k=\"photograph\">A photograph, with chosen colours.</b> Taken from NASA’s Solar Dynamics Observatory: Venus, the black disc, at the edge of the Sun on 6 June 2012. The small dark marks are sunspots. The orange colour was chosen. Credit: NASA/SDO, HMI."
  },
  "from-a-still-earth-to-a-moving-one/how-it-works": {
   "src": "/img/learn/galileo-sidereus-page-23-1610.jpg",
@@ -67,14 +81,14 @@
   "alt": "An orange galaxy with a blue ring of light almost all the way round it",
   "width": 1100,
   "height": 860,
-  "caption": "<b data-k=\"photograph\">A photograph.</b> The Cosmic Horseshoe, found in 2007, by the Hubble Space Telescope. The blue ring is a far galaxy whose light has been bent right round the orange galaxy in front of it. The colour is built from pictures taken through separate filters. Credit: ESA/Hubble and NASA, CC BY 4.0."
+  "caption": "<b data-k=\"photograph\">A photograph in colours built from filters.</b> The Cosmic Horseshoe, found in 2007, by the Hubble Space Telescope. The blue ring is a far galaxy whose light has been bent right round the orange galaxy in front of it. The colour is built from pictures taken through separate filters. Credit: ESA/Hubble and NASA, CC BY 4.0."
  },
  "gravity-as-a-lens/the-physics": {
   "src": "/img/learn/einstein-cross-hubble.jpg",
   "alt": "Four bright dots in a cross round a fainter glow at the centre",
   "width": 800,
   "height": 800,
-  "caption": "<b data-k=\"photograph\">A photograph.</b> The Einstein Cross, by the Hubble Space Telescope. The four bright dots are four views of one far-off quasar. The galaxy in the middle, much nearer to us, bends its light round four ways. The colour is built from pictures taken through separate filters. Credit: ESA/Hubble and NASA, CC BY 4.0."
+  "caption": "<b data-k=\"photograph\">A photograph in colours built from filters.</b> The Einstein Cross, by the Hubble Space Telescope. The four bright dots are four views of one far-off quasar. The galaxy in the middle, much nearer to us, bends its light round four ways. The colour is built from pictures taken through separate filters. Credit: ESA/Hubble and NASA, CC BY 4.0."
  },
  "gravity-as-bent-space-and-time/how-it-works": {
   "src": "/img/learn/total-solar-eclipse-2017.jpg",
@@ -221,7 +235,7 @@
   "alt": "A bright star in a yellow and green glow with a dark oval beside it",
   "width": 925,
   "height": 925,
-  "caption": "<b data-k=\"photograph\">A photograph.</b> In infrared light from NASA’s Spitzer Space Telescope: a ring of warm dust about seven light years across round the magnetar SGR 1900+14, at least 20,000 light years away. The magnetar itself is in the middle of the ring and does not show in infrared. The bright spots are ordinary stars. Infrared has no colour, so the colours were chosen. Credit: NASA/JPL-Caltech."
+  "caption": "<b data-k=\"photograph\">A photograph in infrared light, with chosen colours.</b> In infrared light from NASA’s Spitzer Space Telescope: a ring of warm dust about seven light years across round the magnetar SGR 1900+14, at least 20,000 light years away. The magnetar itself is in the middle of the ring and does not show in infrared. The bright spots are ordinary stars. Infrared has no colour, so the colours were chosen. Credit: NASA/JPL-Caltech."
  },
  "redshift-and-the-doppler-effect/how-it-works": {
   "src": "/img/learn/jades-gs-z14-0-webb.jpg",
@@ -354,7 +368,7 @@
   "alt": "A dark cloud with many reddened stars showing through it",
   "width": 1100,
   "height": 1093,
-  "caption": "<b data-k=\"photograph\">A photograph.</b> The dark cloud Barnard 68, with infrared light, shown in red, added to two colours of visible light. The stars behind the cloud show through, reddened by the dust. The colours were chosen for the picture. Credit: ESO, CC BY 4.0."
+  "caption": "<b data-k=\"photograph\">A photograph in visible and infrared light, with chosen colours.</b> The dark cloud Barnard 68, with infrared light, shown in red, added to two colours of visible light. The stars behind the cloud show through, reddened by the dust. The colours were chosen for the picture. Credit: ESO, CC BY 4.0."
  },
  "things-that-hit-the-earth/how-it-works": {
   "src": "/img/learn/chicxulub-yucatan-heights.jpg",
@@ -417,7 +431,7 @@
   "alt": "A round shell of pink and orange threads of gas, like shattered glass, wrapped in pale smoke, among blue-white stars.",
   "width": 960,
   "height": 1100,
-  "caption": "<b data-k=\"photograph\">A photograph.</b> Cassiopeia A in infrared light, by the James Webb Space Telescope. It is the youngest known wreck of an exploded heavy star in our galaxy, and it is about 10 light years across. The pink and orange knots are sulphur, oxygen, argon and neon from inside the star. Credit: NASA, ESA, CSA, STScI, D. Milisavljevic (Purdue University), T. Temim (Princeton University), I. De Looze (University of Gent), CC BY 4.0."
+  "caption": "<b data-k=\"photograph\">A photograph in infrared light, with chosen colours.</b> Cassiopeia A in infrared light, by the James Webb Space Telescope. It is the youngest known wreck of an exploded heavy star in our galaxy, and it is about 10 light years across. The pink and orange knots are sulphur, oxygen, argon and neon from inside the star. Credit: NASA, ESA, CSA, STScI, D. Milisavljevic (Purdue University), T. Temim (Princeton University), I. De Looze (University of Gent), CC BY 4.0."
  },
  "ocean-moons/how-it-works": {
   "src": "/img/learn/ganymede-juno-2021.jpg",
@@ -438,6 +452,6 @@
   "alt": "A field of many white and blue stars, with a few bright orange stars at the lower left.",
   "width": 1100,
   "height": 1091,
-  "caption": "<b data-k=\"photograph\">A photograph.</b> The star cluster Messier 4,, cut down in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0."
+  "caption": "<b data-k=\"photograph\">A photograph.</b> The star cluster Messier 4, cut down in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0."
  }
 }

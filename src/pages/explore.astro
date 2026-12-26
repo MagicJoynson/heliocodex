@@ -2398,7 +2398,7 @@ import { groups } from '../lib/nav';
       .gen:has(.dr.more) { background: rgba(8, 8, 10, .72); padding: .3rem .9rem; }
       .gen .dr-full { display: block; padding-bottom: 6px; pointer-events: none; }
       .gen .dr-full[hidden] { display: none; }
-      .gen { position: fixed; z-index: 5; top: calc(var(--top) + 158px); left: var(--gut); right: var(--gut); max-width: min(26rem, calc(100vw - 2 * var(--gut) - 48px)); margin: 0; font: 400 .9375rem/1.45 var(--serif); font-style: normal; color: var(--ink); background: rgba(8, 8, 10, .62); border-left: 2px solid rgba(241, 201, 142, .6); padding: .4rem .7rem; text-shadow: 0 1px 8px #000; pointer-events: none; }
+      .gen { position: fixed; z-index: 5; top: calc(var(--top) + 158px); left: var(--gut); right: var(--gut); max-width: min(26rem, max(19rem, 33vw), calc(100vw - 2 * var(--gut) - 48px)); margin: 0; font: 400 .9375rem/1.45 var(--serif); font-style: normal; color: var(--ink); background: rgba(8, 8, 10, .62); border-left: 2px solid rgba(241, 201, 142, .6); padding: .4rem .7rem; text-shadow: 0 1px 8px #000; pointer-events: none; }
       .gen:empty { display: none; }
       .gen.illus { font: 400 .9375rem/1.45 var(--serif); font-style: normal; color: var(--ink, #f4efe4); background: rgba(8, 6, 4, .78); border: 1px solid rgba(241, 201, 142, .55); border-radius: 6px; padding: .45rem .65rem; text-shadow: none; }
       .gen:has(.dr) { background: none; border-left: 0; padding: 0; max-width: min(34rem, calc(100vw - 2 * var(--gut) - 48px)); }

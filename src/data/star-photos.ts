@@ -20,7 +20,7 @@ export const STAR_PHOTOS: Record<string, StarPhoto> = {
   polaris: {
     src: '/img/learn/polaris-a-ab-hubble.jpg', width: 1220, height: 938,
     alt: 'A bright star on black with a much fainter one close beside it, labelled Polaris A and Polaris Ab.',
-    kind: 'photograph', what: 'A photograph.',
+    kind: 'photograph', what: 'A photograph in ultraviolet light.',
     words: 'Polaris and its close companion, the first direct view of it, by the Hubble Space Telescope in ultraviolet light. The labels are NASA’s.',
     credit: 'NASA, ESA, N. Evans (Harvard-Smithsonian CfA), and H. Bond (STScI)',
   },
