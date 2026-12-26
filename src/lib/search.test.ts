@@ -1,6 +1,6 @@
 // Run with: npm run test:search
 import assert from 'node:assert/strict';
-import { rank, slips, extras, type Entry } from './search';
+import { rank, slips, extras, byThisName, type Entry } from './search';
 import { readFileSync } from 'node:fs';
 
 const failed: string[] = [];
@@ -43,10 +43,18 @@ test('tycho finds the astronomer first and the Moon\'s crater in the first three
 test('a name a lesson tells about finds the lesson', () => { for (const [q, want] of [['neil armstrong', 'The first journeys: Sputnik, Gagarin and the Moon'], ['ptolemy', 'From a still Earth to a moving one'], ['binoculars', 'Looking up for yourself']]) assert.ok(top(q, 3).includes(want), `${q}: got ${top(q, 3).join(', ')}`); });
 test('a name only the summaries say still finds them, after the person', () => { const t = top('einstein', 4); assert.equal(t[0], 'Albert Einstein'); assert.ok(t.includes('General relativity'), `got ${t.join(', ')}`); });
 test('Kepler the mission comes before the laws', () => assert.equal(top('kepler', 1)[0], 'Kepler'));
-test('"andromeda" puts the galaxy first, then the constellation, then the glossary term', () => {
+test('"andromeda" shows the galaxy and the constellation at the top, the galaxy first, then the glossary term', () => {
   const t = rank(all, 'andromeda', 8).map((e) => `${e[0]}|${e[1]}`);
-  assert.equal(t[0], 'Andromeda Galaxy|Galaxy');
-  assert.ok(t.indexOf('Andromeda|Constellation') > 0 && t.indexOf('Andromeda|Constellation') < t.indexOf('Andromeda Galaxy|Glossary'), t.join(', '));
+  assert.deepEqual(t.slice(0, 2), ['Andromeda Galaxy|Galaxy', 'Andromeda|Constellation']);
+  assert.ok(t.indexOf('Andromeda Galaxy|Glossary') > 1, t.join(', '));
+});
+for (const [q, want] of [['orion', 'Orion|Constellation,Orion Nebula|Nebula'], ['triangulum', 'Triangulum Galaxy|Galaxy,Triangulum|Constellation'], ['hercules', 'Hercules|Constellation,Hercules Cluster|Star cluster'], ['sagittarius', 'Sagittarius|Constellation,Sagittarius A*|Black hole,Sagittarius Star Cloud|Star cloud'], ['hydra', 'Hydra|Constellation,Hydra|Moon of Pluto'], ['juno', 'Juno|Spacecraft,Juno|Asteroid']] as const)
+  test(`one name, several things: "${q}"`, () => assert.equal(byThisName(all, q).map((e) => `${e[0]}|${e[1]}`).join(), want));
+for (const [q, want] of [['cassiopeia', 'Cassiopeia|Constellation'], ['mercury', 'Mercury|Planet'], ['pleiades', 'Pleiades|Star cluster'], ['titan', 'Titan|Moon of Saturn'], ['black hole', 'Black hole|Glossary']] as const)
+  test(`exact name: "${q}" comes first`, () => { const e = rank(all, q, 60)[0]; assert.equal(`${e?.[0]}|${e?.[1]}`, want); });
+test('kind labels: a black hole and a star cloud are not nebulae', () => {
+  assert.equal(all.find((e) => e[2] === '/deep-sky/sagittarius-a-star')?.[1], 'Black hole');
+  assert.equal(all.find((e) => e[2] === '/deep-sky/messier-24')?.[1], 'Star cloud');
 });
 test('"sun" puts the Sun first, not a galaxy whose name starts with it', () => assert.equal(top('sun', 1)[0], 'Sun'));
 test('the 3D link of a glossary term is named for the place it flies to', () => {

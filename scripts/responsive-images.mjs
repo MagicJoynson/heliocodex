@@ -65,7 +65,7 @@ async function full(src) {
 const stepped = new Map();
 async function steps(src, wanted) {
   if (!stepped.has(src)) {
-    const file = join(dist, src), { width } = await sharp(file).metadata(), base = src.replace(/\.webp$/, '');
+    const file = join(dist, src), { width } = await sharp(file).metadata(), base = src.replace(/\.(jpe?g|png|webp)$/i, '');
     const want = wanted.filter((w) => w < width); // never a copy larger than the original
     // a field of thousands of stars packs badly, so its quality comes down until the copy weighs at most 200 bytes for each pixel of width
     await Promise.all(want.map(async (w) => {

@@ -38,7 +38,7 @@ const orbitR = Object.entries(facts.planets as unknown as Record<string, { eleme
   <noscript><style>.zoom-steps { display: none; }</style></noscript>
   <div class="zoom-plates">
     {plates.map((p, i) => (
-      <figure class={`zp zp-${p.kind}`} data-i={i} data-state={i === 0 ? 'now' : 'next'}>
+      <figure class={`zp zp-${p.kind}`} data-i={i} data-state={i === 0 ? 'now' : 'next'} data-wait={i > 0 ? '' : undefined}>
         {p.kind === 'orbits' ? (
           <svg viewBox="-50 -50 100 100" role="img" aria-label="The eight planets' orbits drawn to one scale, with the Sun at the middle and Neptune's orbit outermost." preserveAspectRatio="xMidYMid meet">
             {orbitR.map((o) => <circle cx="0" cy="0" r={o.r.toFixed(3)} fill="none" stroke="#ffb347" stroke-opacity=".9" vector-effect="non-scaling-stroke" style="stroke-width:1.5px" />)}
@@ -47,7 +47,7 @@ const orbitR = Object.entries(facts.planets as unknown as Record<string, { eleme
         ) : p.kind === 'photo' ? (
           <img src={p.src} alt={p.alt} decoding="async" loading="lazy" data-full />
         ) : (
-          <span class="zd" style={`--disc:${p.disc}`}><img data-full src={p.src} alt={p.alt} width={p.w} height={p.h} decoding="async" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} /></span>
+          <span class="zd" style={`--disc:${p.disc}`}><img data-full src={p.src} sizes="(max-width: 760px) 213px, 46vw" alt={p.alt} width={p.w} height={p.h} decoding="async" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} /></span>
         )}
         <figcaption class="zp-cap"><b data-k={p.of}>{KINDS[p.of]}</b> <span class="cap-credit">{p.credit}</span></figcaption>
       </figure>
@@ -85,6 +85,7 @@ const orbitR = Object.entries(facts.planets as unknown as Record<string, { eleme
     new ResizeObserver(fit).observe(root.querySelector('.zoom-text')!);
     const panel = q('zoom-panel');
     const set = (n: number, focus = false) => {
+      ahead(n);
       plates.forEach((el, i) => { el.dataset.state = i === n ? 'now' : i < n ? 'past' : 'next'; });
       tabs.forEach((b, i) => { b.setAttribute('aria-selected', String(i === n)); b.tabIndex = i === n ? 0 : -1; });
       panel.setAttribute('aria-labelledby', `zoom-tab-${n}`);
@@ -103,10 +104,20 @@ const orbitR = Object.entries(facts.planets as unknown as Record<string, { eleme
       root.querySelectorAll<HTMLElement>('.zp-bars i').forEach((el, i) => { el.dataset.on = String(i <= n); });
     };
     let cur = 0;
+    // only the Earth is fetched with the page. A later picture is asked for when the step before it is on screen (an
+    // image with no box is not loaded), so the first one does not share the line with five others
+    const ready = (i: number) => plates[i]?.removeAttribute('data-wait');
+    const ahead = (n: number) => {
+      ready(n - 1); ready(n);
+      for (let j = n + 1; j < plates.length; j++) { ready(j); if (plates[j].querySelector('img')) break; }
+    };
+    const first = plates[0].querySelector('img')!;
+    if (first.complete) ahead(cur); else first.addEventListener('load', () => ahead(cur), { once: true });
     q('zp-prev').addEventListener('click', () => set(Math.max(0, cur - 1)));
     q('zp-next').addEventListener('click', () => set(Math.min(meta.length - 1, cur + 1)));
     tabs.forEach((b, i) => {
       b.addEventListener('click', () => set(i));
+      b.addEventListener('pointerenter', () => ready(i));
       b.addEventListener('keydown', (e) => {
         const k = e.key;
         const to = k === 'ArrowRight' || k === 'ArrowDown' ? Math.min(tabs.length - 1, i + 1) : k === 'ArrowLeft' || k === 'ArrowUp' ? Math.max(0, i - 1) : k === 'Home' ? 0 : k === 'End' ? tabs.length - 1 : -1;
@@ -125,6 +136,7 @@ const orbitR = Object.entries(facts.planets as unknown as Record<string, { eleme
   .zp[data-state=past] { opacity: 0; transform: scale(.45); visibility: hidden; }
   .zp[data-state=next] { opacity: 0; transform: scale(2.4); visibility: hidden; }
   .zp img { display: block; }
+  .zp[data-wait] img { display: none; }
   /* the object sits to the right of the headline on wide screens; the photograph's black margin is cropped so the disc fills its circle */
   .zd { position: absolute; left: var(--cx); top: var(--cy); width: min(46vw, 62svh); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; overflow: hidden; background: #000; }
   .zd img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1.012 / var(--disc))); }

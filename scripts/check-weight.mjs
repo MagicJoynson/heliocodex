@@ -21,9 +21,10 @@ function slot(sizes) {
   }
   return PHONE;
 }
-function pictures(page) {
+function pictures(page, first = Infinity, html = readFileSync(join(root, page), 'utf8')) {
   const urls = new Set();
-  for (const [tag] of readFileSync(join(root, page), 'utf8').replace(/<script\b[\s\S]*?<\/script>/g, '').matchAll(/<img\b[^>]*>/g)) {
+  for (const [tag] of html.replace(/<script\b[\s\S]*?<\/script>/g, '').matchAll(/<img\b[^>]*>/g)) {
+    if (urls.size >= first) break;
     const src = /\ssrc="(\/[^"]+)"/.exec(tag)?.[1];
     if (!src) continue;
     const set = /\ssrcset="([^"]+)"/.exec(tag)?.[1];
@@ -58,7 +59,19 @@ function explore() {
   return total;
 }
 
+// The first pictures of a page, the ones a phone asks for as it arrives. A picture held back for later (Home's later
+// steps sit in a figure with data-wait) is not one of them.
+const opening = (page, n) => { const html = readFileSync(join(root, page), 'utf8').replace(/<figure\b[^>]*\bdata-wait[\s\S]*?<\/figure>/g, ''); return pictures(page, n, html.slice(html.search(/<main\b/))); };
+const heaviest = () => readdirSync(root, { recursive: true }).filter((f) => f.endsWith('.html')).map((f) => [opening(f.replaceAll('\\', '/'), 3), f]).sort((a, b) => b[0] - a[0])[0];
+const largest = (dir, wanted) => Math.max(...readdirSync(join(root, dir), { recursive: true }).filter((f) => wanted.test(f)).map((f) => size(`/${dir}/${f}`)));
+const [worst, worstPage] = heaviest();
+
 const checks = [
+  ['Home, the first three pictures a phone asks for', opening('index.html', 3), 330],
+  ['Solar System front, the eight planets', opening('worlds.html', 9), 200],
+  [`The heaviest opening of any page (first three pictures, ${worstPage})`, worst, 900],
+  ['The largest square cut for a search result', largest('img', /-card\.webp$/), 130],
+  ['The largest still of a globe', largest('img/stills', /\.webp$/), 100],
   ['3D view, what a phone fetches to open it', explore(), 2230],
   ['Home, pictures on a phone', pictures('index.html'), 1700],
   ['Deep sky, pictures on a phone', pictures('deep-sky.html'), 1750],

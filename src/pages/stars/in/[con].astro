@@ -61,7 +61,7 @@ const figures = (s: PageStar) => `mag ${s.appMag.toFixed(1).replace('-', '\u2212
       <figcaption><b data-k="photograph">A photograph.</b> {photo.caption}</figcaption>
     </figure>
   )}
-  <section class="row">
+  <section class="row" id="finding">
     <div class="hang"><h2>Finding it</h2></div>
     <div class="prose">
       <p data-finding={JSON.stringify(shape)}><span data-finding-text>{londonText}</span> <span data-finding-how>This is worked out from the positions of its stars, for London<span data-guess>, a guess from your device's clock</span>. <a href="/sky#where">Change place</a>.</span> Times are by the Sun: where clocks go forward for summer, add an hour.</p>

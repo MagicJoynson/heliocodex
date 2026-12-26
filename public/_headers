@@ -20,6 +20,21 @@
 /css-retry.js
   Cache-Control: public, max-age=86400
 
+# Cloudflare compresses a file by its content type, and the general binary type (application/octet-stream) is not on its
+# list. These star and shape files are only ever read by our own scripts with fetch(), which takes no notice of the type,
+# so they are given one that is compressed. Not /data/deep/: the 3D view asks for parts of those files by byte range.
+/data/stars.bin
+  Content-Type: application/x-protobuf
+
+/data/stars-bright.bin
+  Content-Type: application/x-protobuf
+
+/data/sky/stars.bin
+  Content-Type: application/x-protobuf
+
+/models/*
+  Content-Type: application/x-protobuf
+
 # Built scripts, styles and fonts carry a hash in their file name, so a changed file is always a new address and can be kept for a year.
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable

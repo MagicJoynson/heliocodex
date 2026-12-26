@@ -5,6 +5,7 @@
 import { readdirSync, statSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
 
 const dist = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 function* pages(dir) {
@@ -27,7 +28,7 @@ function sceneShot(id) {
   return [320, 480].map((w) => src.replace(/\.\w+$/, `-${w}w.webp`)).find((v) => existsSync(join(dist, v))) ?? src;
 }
 
-const out = {};
+const out = {}, big = {};
 for (const file of pages(dist)) {
   const html = readFileSync(file, 'utf8');
   if (!/<button[^>]*\sdata-save[\s>=]/.test(html)) continue;
@@ -39,6 +40,7 @@ for (const file of pages(dist)) {
   if (own?.[1]) {
     const tag = images.find((t) => attr(t, 'src') === own[1]);
     out[url] = tag ? smallest(tag) : own[1];
+    big[url] = own[1];
     continue;
   }
   // otherwise the first photograph, leaving out the pictures that lead on to other pages
@@ -47,7 +49,24 @@ for (const file of pages(dist)) {
   const colour = /class="swatches[\s\S]*?<i style="[^"]*?(rgb\([\d,]+\))/.exec(main)?.[1];
   // a star whose colour we do not know is shown as a white light
   const lesson = /^\/learn\/([a-z0-9-]+)/.exec(url)?.[1];
+  if (first) big[url] = attr(first, 'src');
   out[url] = first ? smallest(first) : lesson ? sceneShot(lesson) : colour ?? (url.startsWith('/stars/') ? 'rgb(255,244,221)' : '');
 }
 writeFileSync(join(dist, 'pictures.json'), JSON.stringify(out));
+// Search shows one of these pictures in a small square (11rem, so 528 pixels on a sharp phone). A wide photograph
+// cut down by the browser would have to come whole to fill it, so a square of that size is cut here.
+const cards = {}, cut = new Map();
+for (const [url, src] of Object.entries(big)) {
+  if (!cut.has(src)) {
+    const file = join(dist, src), meta = existsSync(file) ? await sharp(file).metadata() : {};
+    let card = '';
+    if (meta.width > 640 && meta.height) {
+      card = src.replace(/\.\w+$/, '-card.webp');
+      await sharp(file).resize(528, 528, { fit: 'cover' }).webp({ quality: 72 }).toFile(join(dist, card));
+    }
+    cut.set(src, card);
+  }
+  if (cut.get(src)) cards[url] = cut.get(src);
+}
+writeFileSync(join(dist, 'card-pictures.json'), JSON.stringify(cards));
 console.log(`page-pictures: ${Object.keys(out).length} pages, ${(JSON.stringify(out).length / 1024).toFixed(0)} KB`);
