@@ -48,6 +48,8 @@ const mathsClasses = new Set(JSON.parse(readFileSync('src/lib/maths-classes.json
 const list = (...faces) => new RegExp(faces.map((f) => (f.includes(' ') || /^[A-Z]/.test(f) ? `['"]?${f}['"]?` : f)).join('\\s*,\\s*') + '(?![\\w-]|\\s*,)', 'g');
 const SERIF_LIST = list('Spectral', 'Spectral Fallback', 'Georgia', 'serif');
 const MONO_LIST = /['"]?IBM Plex Mono['"]?\s*,\s*['"]?Plex Fallback['"]?\s*,\s*ui-monospace\s*,\s*monospace(?![\w-]|\s*,)/g;
+// Shorter font lists and scope names in the built CSS. If anything looks wrong after a release, set this to false.
+const SHORT_NAMES = true;
 const SCOPE = /data-astro-cid-([a-z0-9]{5})([a-z0-9]{3})/g;
 const scopes = new Map();
 const short = (_, name, rest) => {
@@ -67,7 +69,7 @@ const woff2Only = {
   },
   Rule: (rule) => {
     // the same short names as the markup gets from shortScopes, below
-    if (rule.selector.includes('data-astro-cid-')) rule.selector = rule.selector.replace(SCOPE, short);
+    if (SHORT_NAMES && rule.selector.includes('data-astro-cid-')) rule.selector = rule.selector.replace(SCOPE, short);
     if (!/katex\.min\.css/.test(rule.source?.input.file ?? '')) return;
     const kept = rule.selectors.filter((sel) => [...sel.replace(/:not\([^)]*\)/g, '').matchAll(/\.([\w-]+)/g)].every(([, name]) => mathsClasses.has(name)));
     if (!kept.length) rule.remove();
@@ -77,7 +79,7 @@ const woff2Only = {
     // The reading face and the figures face are named in full some hundreds of times. src/styles/global.css, which every
     // page loads, holds each list once as --serif and --mono, so the built styles name those. Nothing changes on screen.
     '*': (d) => {
-      if (d.prop === '--serif' || d.prop === '--mono' || d.parent?.name === 'font-face') return;
+      if (!SHORT_NAMES || d.prop === '--serif' || d.prop === '--mono' || d.parent?.name === 'font-face') return;
       d.value = d.value.replace(SERIF_LIST, 'var(--serif)').replace(MONO_LIST, 'var(--mono)');
     },
     src: (d) => { d.value = d.value.replace(/,\s*url\([^)]*\.(?:woff|ttf)['"]?\)\s*format\((['"]?)(?:woff|truetype)\1\)/g, ''); },
@@ -89,7 +91,7 @@ const woff2Only = {
 const shortScopes = {
   name: 'short-scopes',
   enforce: 'post',
-  transform: (code) => (code.includes('data-astro-cid-') ? { code: code.replace(SCOPE, short), map: null } : null),
+  transform: (code) => (SHORT_NAMES && code.includes('data-astro-cid-') ? { code: code.replace(SCOPE, short), map: null } : null),
 };
 
 // Astro puts a style sheet under 4,096 bytes into the page itself. Judge that on the sheet as it would be with the names
