@@ -1222,7 +1222,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
       // how far the view has left our own angle on it, and how nearly edge on it is
       const off = 1 - smooth(0.55, 0.99, vdot(to, x.home)), face = smooth(0.02, 0.55, Math.abs(vdot(to, x.normal)));
       // (lifted on a phone, where the faint outer arms would be lost in daylight on a small screen)
-      x.flat.value = lgGain.value * face * (1 - 0.3 * off) * (view.widthPx < 600 ? 1.6 : 1);
+      x.flat.value = lgGain.value * face * (1 - 0.3 * off) * (view.widthPx < 600 ? 2.5 : 1);
       x.soft.value = 3.2 * off;
       x.light.value = lgGain.value * (0.16 + 0.9 * off);
       x.dust.value = lgGain.value * off;

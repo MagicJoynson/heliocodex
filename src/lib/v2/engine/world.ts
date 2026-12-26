@@ -1790,15 +1790,17 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
         const endDir = P.dir();
         // a galaxy is not circled: you stay where its photograph is good. Andromeda sways from our own angle to edge on and back
         const sway = !ga ? undefined : id === 'galaxy:Andromeda' && ga.face && !corner ? edgeOn(endDir, ga.face) : 0;
-        let roll: number | undefined;
+        let roll: number | undefined, aside: V3 | undefined;
         if (corner && ga?.long) {
           const right = norm(cross(scale(endDir, -1), [0, 1, 0])), up = cross(right, scale(endDir, -1));
           // how far the long axis rises from level, and the turn that lays it along the nearer diagonal
           let at = Math.atan2(vdot(ga.long, up), vdot(ga.long, right));
           at -= Math.PI * Math.round(at / Math.PI);
           roll = at - (at < 0 ? -1 : 1) * Math.atan(1 / camera.aspect);
+          // look a little to the right of its middle, so the bright centre and the faint far side balance across the screen
+          aside = scale(add(scale(right, Math.cos(roll)), scale(up, Math.sin(roll))), 0.045 * P.dist);
         }
-        flight.startCruise({ to, endDist: view.distanceKm ? Math.max(view.distanceKm * 1000, 2 * to.radius) : P.dist, endDir, secs, back: P.back, sway, roll });
+        flight.startCruise({ to: aside ? { centre: () => add(c, aside), radius: 0 } : to, endDist: view.distanceKm ? Math.max(view.distanceKm * 1000, 2 * to.radius) : P.dist, endDir, secs, back: P.back, sway, roll });
       } else {
         const target = (): V3 => posOf(id);
         const measured = id === 'sun' || id === bodySlug || radiusOf(id) > 0;
