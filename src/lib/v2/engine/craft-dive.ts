@@ -18,7 +18,8 @@ export function diveDate(t: number): number {
   if (t < 6) return minute(150 + (540 - 150) * (t / 6));
   if (t < 11) return minute(540 + (614 - 540) * ease((t - 6) / 5) + 0.001);
   if (t < 15) return minute(614 + (630 - 614) * ((t - 11) / 4));
-  return minute(Math.min(LOST + 0.5, 630 + (t - 15) * (2.5 / 4)));
+  if (t < 17) return minute(630 + (t - 15) / 2);
+  return minute(Math.min(LOST + 0.5, 631 + (t - 17) / 2));
 }
 
 /** Where to stand and what to look at. `craft` is where Cassini is from Saturn's middle, `was` where it was a second of its own time before. */
@@ -31,7 +32,7 @@ export function diveShot(t: number, craft: V3, was: V3, pole: V3, toSun: V3, rad
   const side = norm(cross(level, up));
   const behind = norm(add(add(scale(level, -0.78), scale(up, 0.5)), scale(side, 0.38)));
   // at the end the view holds back and the craft goes on without it, down and away
-  const gone = ease((t - 14.5) / 4);
+  const gone = ease((t - 16) / 3.5);
   const stand = 34 * Math.pow(60, gone);
   const k = ease((t - 5.5) / 5.5);
   const from = sub(wide, craft), far = len(from);
@@ -44,5 +45,10 @@ export function diveShot(t: number, craft: V3, was: V3, pole: V3, toSun: V3, rad
   let look = norm(mix(toPlanet, toCraft, ease(k * 2.2)));
   look = norm(mix(look, norm(mix(toCraft, horizon, 0.28)), ease((t - 9) / 3)));
   const top = norm(mix(north, up, ease((k - 0.5) * 2)));
-  return { eye, look, up: norm(sub(top, scale(look, dot(top, look)))), turn: Math.max(0, t - 13.5) ** 2 * 0.22, fade: ease((t - 16) / 2.5), path: 1 - ease((t - 7) / 2) };
+  // the craft is never let out of the picture: the aim strays from it by no more than a third of the frame
+  const off = Math.acos(Math.min(1, dot(look, toCraft)));
+  const most = 0.42 - 0.12 * k;
+  if (off > most) look = norm(mix(toCraft, look, most / off));
+  // (the dish holds on the Earth until the last minute, from 17 seconds in; then it tumbles and is lost to sight)
+  return { eye, look, up: norm(sub(top, scale(look, dot(top, look)))), turn: Math.max(0, t - 17) ** 2 * 0.45, fade: ease((t - 18) / 1.5), path: 1 - ease((t - 7) / 2), mark: 1 - ease((t - 9.6) / 0.8) };
 }

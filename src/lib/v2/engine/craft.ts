@@ -134,7 +134,7 @@ export function createCraft(o: { scene: THREE.Object3D; earth: () => V3; jupiter
     // (outside the table it is put where the point it circles is: 1.5 million km beyond the Earth)
     return add(earth, jd < t[0][0] || jd > t[t.length - 1][0] ? scale(norm(earth), 1.5e9) : rowAt(id, jd));
   }
-  const made = new Map<string, { holder: THREE.Group; model: THREE.Group; dot: THREE.Sprite; size: { value: number }; kit: ReturnType<typeof createKit>; sun: THREE.Group; star: THREE.Sprite; name: THREE.Sprite }>();
+  const made = new Map<string, { holder: THREE.Group; model: THREE.Group; dot: THREE.Sprite; size: { value: number }; kit: ReturnType<typeof createKit>; sun: THREE.Group; star: THREE.Sprite; name: THREE.Sprite; tag?: THREE.Sprite }>();
   /** a sharp point with a soft halo and four fine rays */
   function glow() {
     const m = new THREE.SpriteNodeMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
@@ -182,7 +182,8 @@ export function createCraft(o: { scene: THREE.Object3D; earth: () => V3; jupiter
   }
   /** the craft's own axes: z towards the Sun, x and y across */
   function axes(id: string, jd: number): [V3, V3, V3] {
-    const z = norm(scale(placeAt(id, jd), -1)), x = norm(cross([0, 1, 0], z)), y = cross(z, x);
+    // (Cassini's dish was held on the Earth to the last: from Saturn that is a few degrees from the Sun)
+    const z = norm(CRAFT[id].atSaturn ? sub(o.earth(), placeAt(id, jd)) : scale(placeAt(id, jd), -1)), x = norm(cross([0, 1, 0], z)), y = cross(z, x);
     return CRAFT[id].axes?.(x, y, z) ?? [x, y, z];
   }
   /** towards the Sun, and up and right as someone looking that way has them */
@@ -192,7 +193,7 @@ export function createCraft(o: { scene: THREE.Object3D; earth: () => V3; jupiter
     return [z, up, cross(z, up)];
   }
   /** how far it has turned over, how far it has faded from sight, and how strongly its path is drawn */
-  const fx = { turn: 0, fade: 0, path: 0 };
+  const fx = { turn: 0, fade: 0, path: 0, mark: 0 };
   let line: THREE.Line | undefined;
   /** the last two orbits round Saturn, as a fine line; only from far enough off that it is not a wire through the craft */
   function drawPath(cam: V3, on: number) {
@@ -222,7 +223,7 @@ export function createCraft(o: { scene: THREE.Object3D; earth: () => V3; jupiter
       if (CRAFT[id].atSaturn && jd >= 2458011.5 && jd < 2458012.5) {
         const left = Math.ceil((2458011.5 + 632 / 1440 - jd) * 1440 - 0.001);
         return left > 0
-          ? `In ${left > 120 ? `about ${Math.round(left / 60)} hours` : `${left} ${left === 1 ? 'minute' : 'minutes'}`} it will break up in Saturn’s air. The news will take 83 minutes to reach Earth`
+          ? `In ${left > 120 ? `about ${Math.round(left / 60)} hours` : `${left} ${left === 1 ? 'minute' : 'minutes'}`} it will break up in Saturn’s air. ${left > 1 ? 'Its dish is on Earth, sending; the' : 'The'} news will take 83 minutes to get there`
           : 'It broke up in Saturn’s air at about 10:32 UTC on 15 September 2017. The news reached Earth at 11:55, about 83 minutes later';
       }
       if (at && !flying(id, jd)) return at.why;
@@ -270,7 +271,7 @@ export function createCraft(o: { scene: THREE.Object3D; earth: () => V3; jupiter
         g.holder.position.set(rel[0], rel[1], rel[2]);
         const [x, y, z] = axes(id, jd);
         g.model.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(...x), new THREE.Vector3(...y), new THREE.Vector3(...z)));
-        g.kit.sun.value.set(...z);
+        g.kit.sun.value.set(...(CRAFT[id].atSaturn ? norm(scale(at, -1)) : z));
         if (CRAFT[id].atSaturn && fx.turn) g.model.rotateX(fx.turn).rotateZ(fx.turn * 0.4);
         const w3 = CRAFT[id].soft, [, up, right] = sunward(id, jd);
         // (a craft seen against the Sun is lit softly from above and one side of the view; the others from their own side)
@@ -291,6 +292,11 @@ export function createCraft(o: { scene: THREE.Object3D; earth: () => V3; jupiter
         g.size.value = 1 - THREE.MathUtils.smoothstep(px, 4, 24);
         if (CRAFT[id].atSaturn) { g.size.value *= 1 - fx.fade; if (fx.fade > 0.6) g.model.visible = false; }
         g.dot.visible = g.size.value > 0 && far < 2e11 && flying(id, jd); // (from across the Solar System it is not to be seen)
+        // during the dive its name rides with it while it is too small to be made out
+        if (CRAFT[id].atSaturn) {
+          if (fx.mark && !g.tag) { g.tag = label('Cassini'); g.tag.center.set(0.5, -0.1); g.holder.add(g.tag); }
+          if (g.tag) { g.tag.visible = fx.mark > 0.01; g.tag.material.opacity = fx.mark; g.tag.scale.set((110 / pxPerRad) * far, (27.5 / pxPerRad) * far, 1); }
+        }
         g.dot.scale.setScalar(((14 + (CRAFT[id].atSaturn ? fx.path * 16 : 0)) / pxPerRad) * far);
       }
     },

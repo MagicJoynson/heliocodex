@@ -1086,13 +1086,13 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     // (the clock keeps whole milliseconds, in which the craft goes 34 m: the camera must use the clock's own date)
     const t = diveSecond(), jd = system.jd(), s = posOf('saturn');
     const shot = diveShot(t, cassiniAt(jd), cassiniAt(jd - 1 / 86400), where.ringPole(), norm(scale(s, -1)), radOf('saturn'));
-    craft.fx.turn = shot.turn; craft.fx.fade = shot.fade; craft.fx.path = shot.path;
+    craft.fx.turn = shot.turn; craft.fx.fade = shot.fade; craft.fx.path = shot.path; craft.fx.mark = shot.mark;
     flight.standAt(add(s, shot.eye), shot.look, shot.up);
   };
   /** end it; `back` puts the reader beside the craft again, half an hour before the end */
   const endDive = (back: boolean) => {
     if (!dive) return;
-    dive = null; craft.fx.turn = craft.fx.fade = craft.fx.path = 0;
+    dive = null; craft.fx.turn = craft.fx.fade = craft.fx.path = craft.fx.mark = 0;
     system.setRate(1);
     o.onDive?.(false);
     if (!back) return;
@@ -1571,7 +1571,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       illustrative,
       // a saved view says what it shows, and still owns up to what in it is drawn
       why: view?.why,
-      note: dive ? viewNote(craft.note('craft:cassini', system.jd())!, drawnNote) : view ? viewNote(view.why, drawnNote) : (f.mode !== 'cruise' && orion?.visible ? ORION_NOTE : undefined) ?? (f.mode !== 'cruise' ? shadowNote(nearId) : undefined) ?? (f.mode !== 'cruise' ? craft.note(nearId, system.jd()) : undefined) ?? (inSystem && f.mode !== 'cruise' ? ((t) => (t && systems.ids().some((q) => q.startsWith(inSystem.id) && systems.boost(q, cam, o.canvas.clientHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))), system.jd()) > 1.05) ? `${t}. Planets are drawn larger than life` : t))(systems.note(nearId)) : undefined) ?? drawnNote ?? (f.mode !== 'cruise' && (!farNow || ['neighbourhood', 'night-sky', 'milky-way'].includes(farNow.id)) ? exo.note() : undefined) ?? (farNow && f.mode !== 'cruise' ? lateNote(farNow.id) ?? PLACE_NOTES[farNow.id] : undefined) ?? (() => { const y = new Date(system.timeMs).getUTCFullYear(); return y < 1800 || y > 2050 ? `Planet and moon positions are approximate in ${y}` : y < 2000 || y > 2040 ? `Moon positions are approximate in ${y}` : undefined; })() ?? (onTerrain && terrain.source.resolution ? `Detail finer than ${fmtRes(terrain.source.resolution)} is generated, not measured` : onTerrain && !terrain.source.resolution && dBody - terrain.radius <= GENERATED_FROM ? 'This ground is generated, not measured' : undefined),
+      // (from the moment the clouds are close the note about them stays, wherever the craft has got to)
+      note: dive ? viewNote(craft.note('craft:cassini', system.jd())!, diveSecond() >= 6 ? GAS_NOTE.saturn : undefined) : view ? viewNote(view.why, drawnNote) : (f.mode !== 'cruise' && orion?.visible ? ORION_NOTE : undefined) ?? (f.mode !== 'cruise' ? shadowNote(nearId) : undefined) ?? (f.mode !== 'cruise' ? craft.note(nearId, system.jd()) : undefined) ?? (inSystem && f.mode !== 'cruise' ? ((t) => (t && systems.ids().some((q) => q.startsWith(inSystem.id) && systems.boost(q, cam, o.canvas.clientHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))), system.jd()) > 1.05) ? `${t}. Planets are drawn larger than life` : t))(systems.note(nearId)) : undefined) ?? drawnNote ?? (f.mode !== 'cruise' && (!farNow || ['neighbourhood', 'night-sky', 'milky-way'].includes(farNow.id)) ? exo.note() : undefined) ?? (farNow && f.mode !== 'cruise' ? lateNote(farNow.id) ?? PLACE_NOTES[farNow.id] : undefined) ?? (() => { const y = new Date(system.timeMs).getUTCFullYear(); return y < 1800 || y > 2050 ? `Planet and moon positions are approximate in ${y}` : y < 2000 || y > 2040 ? `Moon positions are approximate in ${y}` : undefined; })() ?? (onTerrain && terrain.source.resolution ? `Detail finer than ${fmtRes(terrain.source.resolution)} is generated, not measured` : onTerrain && !terrain.source.resolution && dBody - terrain.radius <= GENERATED_FROM ? 'This ground is generated, not measured' : undefined),
       tech: `${backend} · ${depthMode} · ${stats.tiles} tiles (${stats.live} kept, ${stats.queued} coming, ${stats.built} built, ${stats.inflight} out) · level ${stats.deepest} · ${fpsShown} fps · ${ratio.toFixed(2)}x`,
     });
   }
