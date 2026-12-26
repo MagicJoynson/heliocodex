@@ -734,7 +734,7 @@ import { groups } from '../lib/nav';
               if (r.mode === 'free') $('r-k2').textContent = `${r.speed > 0.5 ? 'Flying' : 'Looking around'} · ${$('r-k2').textContent}`;
             }
             { // the phone's place line: whether the look is ours, then how far, or how fast while you fly
-              const looks = r.illustrative || world?.ringSystem || (world?.planetSystem && world.besidePlanet) ? 'Artist’s impression' : world?.planetSystem ? 'Looks are guesses' : drawnLine(r)?.quiet ? '' : drawnLine(r)?.kind === 'illustrative' ? 'Illustrative' : drawnLine(r)?.tag ? drawnLine(r)!.tag! : r.note?.includes('tilted as measured') ? 'Part drawn' : r.note?.startsWith('This ground is generated') ? 'Generated ground' : r.note?.includes('It is a model') ? 'A model' : r.note?.startsWith('The Kuiper belt is drawn from a model') ? 'Kuiper belt: a model' : '';
+              const looks = r.illustrative || world?.ringSystem || (world?.planetSystem && world.besidePlanet) ? 'Artist’s impression' : world?.planetSystem ? 'Looks are guesses' : drawnLine(r)?.quiet ? '' : drawnLine(r)?.kind === 'illustrative' ? 'Illustrative' : drawnLine(r)?.tag ? drawnLine(r)!.tag! : r.note?.includes('tilted as measured') || r.note?.startsWith('The Pleiades,') ? 'Part drawn' : r.note?.startsWith('This ground is generated') ? 'Generated ground' : r.note?.includes('It is a model') ? 'A model' : r.note?.startsWith('The Kuiper belt is drawn from a model') ? 'Kuiper belt: a model' : '';
               put('place-look', looks); $('place-look').hidden = !looks;
               const off = tie(fmt(r.far ? shown(r.alt) : r.dist));
               // (a moon gone dark says why where its distance usually stands: the distance is still in the panel)

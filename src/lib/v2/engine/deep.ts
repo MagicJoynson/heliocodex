@@ -22,7 +22,7 @@ import { add, cross, len, norm, scale, type V3, dot as vdot } from './vec';
  * - the oldest light: the WMAP nine-year map, on a sphere 14.1 Gpc (46 billion light years) away.
  */
 
-import { pleiadesOff, PLEIADES_PC, PLEIADES_REACH } from '../../sky/pleiades';
+import { pleiadesOff, PLEIADES_PC, PLEIADES_REACH, PLEIADES_DIR } from '../../sky/pleiades';
 
 export const PC = 3.0856775814913673e16; // metres
 
@@ -339,7 +339,14 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     const d = max(length(rel), float(2e-5));
     mat.positionNode = rel.div(d).mul(FAR);
     // apparent magnitude from absolute: m = M + 5 log10(d / 10 pc)
-    const m = P.w.add(log2(d).mul(5 * 0.30103)).sub(5);
+    const seen = P.w.add(log2(d).mul(5 * 0.30103)).sub(5);
+    // Close to the Pleiades even their faint members would be as bright as the brightest star here, and all would look
+    // alike. So there they keep the order the catalogue gives them as seen from the Earth, spread a little wider
+    const home = P.w.add(log2(max(length(P.xyz), float(1e-3))).mul(5 * 0.30103)).sub(5);
+    const C0 = vec3(...PLEIADES_DIR).mul(PLEIADES_PC);
+    const member = from >= 0 ? float(1).sub(smoothstep(4.2, 4.6, length(P.xyz.sub(C0)))) : float(0);
+    const there = float(1).sub(smoothstep(10, 30, length(camPc.sub(C0))));
+    const m = mix(seen, home.sub(2.85).mul(1.7).sub(0.6).clamp(-0.6, 7.5), member.mul(there));
     const b = exp2(float(0.5).sub(m).mul(0.4 * 3.321928));
     // the light is shown on a gentler scale than it arrives, as the eye takes it in: every step brighter in the catalogue
     // is still brighter here, but middling stars are easy to see and the few bright ones stand out. The faint ones the eye
@@ -353,11 +360,14 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     // on a screen with few points to the inch a dot that fine falls unevenly on them and looks like a tick or a corner, so
     // there the faint ones are drawn a little wider and softer
     const few = devicePixelRatio < 1.5;
-    const wide = float(few ? 4.2 : 3.2).add(full.mul(5)).add(bright.mul(bright).mul(17)); // the sprite's width, css pixels
+    // (in the Pleiades the dot grows with that brightness too, so Alcyone is plainly first, then Atlas and Electra)
+    const rank = float(5.2).sub(home).div(2.35).clamp(0, 1);
+    const grow = mix(float(1), rank.mul(rank).mul(2).add(0.75), member.mul(there));
+    const wide = float(few ? 4.2 : 3.2).add(full.mul(5)).add(bright.mul(bright).mul(17)).mul(grow); // the sprite's width, css pixels
     mat.sizeNode = wide.mul(pxr);
     const f = varying(full), g = varying(bright), w = varying(wide);
     const r = length(sub(uv(), 0.5)).mul(w); // from the middle of the star, css pixels
-    const core = exp(r.div(float(few ? 1.35 : 1.05).add(f.mul(1.45)).add(vary(bump).mul(0.3))).pow(2).negate()).mul(mix(float(few ? 0.95 : 1.45), float(1.15), g)); // a fine dot holds little light, so it is given more
+    const core = exp(r.div(varying(grow)).div(float(few ? 1.35 : 1.05).add(f.mul(1.45)).add(vary(bump).mul(0.3))).pow(2).negate()).mul(mix(float(few ? 0.95 : 1.45), float(1.15), g)); // a fine dot holds little light, so it is given more
     const glow = exp(r.div(w.mul(0.26)).pow(2).negate()).mul(g.mul(0.3));
     const shape = core.add(glow).mul(max(float(0), float(1).sub(r.mul(2).div(w).pow(2))));
     const shown = from >= 0 ? float(instanceIndex).add(from).sub(hidden).abs().min(1) : float(1);

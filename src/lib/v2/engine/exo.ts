@@ -140,13 +140,13 @@ export function createExo(o: {
   }
 
   /** each frame, after the other names have taken their places */
-  function update(u: { cam: V3; quaternion: THREE.Quaternion; fovDeg: number; widthPx: number; heightPx: number; /** worlds and stars drawn as discs: no ring or name is written over one */ discs?: { dir: V3; ang: number }[]; /** inside a planet system: the markers stand well back and go unnamed, so none is taken for one of its worlds */ quiet?: boolean }) {
+  function update(u: { cam: V3; quaternion: THREE.Quaternion; fovDeg: number; widthPx: number; heightPx: number; /** worlds and stars drawn as discs: no ring or name is written over one */ discs?: { dir: V3; ang: number }[]; /** inside a planet system: the markers stand well back and go unnamed, so none is taken for one of its worlds */ quiet?: boolean; /** beside something else to look at: the glints stand right back, with no rings or names of their own */ aside?: boolean }) {
     const c: V3 = [u.cam[0] / 3.0856775814913673e16, u.cam[1] / 3.0856775814913673e16, u.cam[2] / 3.0856775814913673e16];
     const dS = Math.hypot(...c);
     if (on && dS > 0.3 && dS < 2e4) load();
     gain = on && data ? smooth(0.3, 1.5, dS) * (1 - smooth(8000, 20000, dS)) : 0;
     camPc.value.set(c[0], c[1], c[2]);
-    const back = u.quiet ? 0.28 : 1;
+    const back = u.aside ? 0.2 : u.quiet ? 0.28 : 1;
     glow.value = gain * back;
     if (sprite) sprite.visible = gain > 0.002;
     view = { cam: c, tan: Math.tan(THREE.MathUtils.degToRad(u.fovDeg / 2)), w: u.widthPx, h: u.heightPx, discs: u.discs };
@@ -190,7 +190,7 @@ export function createExo(o: {
       let named = 0;
       if (chosen) show(chosen, true);
       if (hover && hover !== chosen) show(hover, true);
-      for (const s of data) if (s[5] && s !== chosen && s !== hover) show(s, false);
+      if (!u.aside) for (const s of data) if (s[5] && s !== chosen && s !== hover) show(s, false);
     }
     for (let i = used; i < marks.length; i++) if (marks[i].style.display !== 'none') marks[i].style.display = 'none';
   }
