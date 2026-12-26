@@ -1732,9 +1732,12 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       const r = sub(posOf(id), cam), d = len(r), discPx = (radOf(id) / d) * pxPerRad;
       // (from a disc 12 pixels in radius to one of 4; and not from across the Solar System, where it is a point already)
       const t = THREE.MathUtils.smoothstep(12 - discPx, 0, 8) * (1 - THREE.MathUtils.smoothstep(d / 149_597_870_700, 0.2, 0.4));
-      g.gain.value = t;
-      g.sprite.visible = t > 0.01;
-      if (g.sprite.visible) { g.sprite.position.set(r[0], r[1], r[2]); g.sprite.scale.setScalar((discPx * 5 + 9) / pxPerRad); }
+      // (it sits over the lit side, and dims with the phase, so a half-lit planet still shows its dark half)
+      const sunward = norm(sub(posOf('sun'), posOf(id))), litPart = (1 - vdot(sunward, scale(r, 1 / d))) / 2;
+      g.gain.value = t * litPart;
+      g.sprite.visible = g.gain.value > 0.01;
+      const at = add(r, scale(sunward, radOf(id) * 0.6));
+      if (g.sprite.visible) { g.sprite.position.set(at[0], at[1], at[2]); g.sprite.scale.setScalar((discPx * (2 + 3 * litPart) + 9) / pxPerRad); }
     }
     {
       const at = halleyNearSun() ? system.pos('halley') : null;
