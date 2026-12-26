@@ -41,12 +41,17 @@ export function createSky(opts: { catalogue?: boolean } = {}) {
 
   // ---- the Milky Way's diffuse glow, on a sphere round the camera
   const glowMat = new THREE.MeshBasicNodeMaterial({ side: THREE.BackSide, depthTest: false, depthWrite: false });
-  const glowTex = new THREE.TextureLoader().load(matchMedia('(max-width: 800px)').matches ? '/textures/1k_milky_way_band.webp' : '/textures/4k_milky_way_band.webp'); // 52 KB, or 6 KB for a phone
-  glowTex.colorSpace = THREE.SRGBColorSpace;
-  glowTex.wrapS = THREE.RepeatWrapping;
-  // no smaller copies: the longitude jumps from one edge to the other behind us, which they would show as a line
-  glowTex.generateMipmaps = false;
-  glowTex.minFilter = THREE.LinearFilter;
+  // a small picture first, then the sharp one once the view has arrived: 7 KB, then 190 KB on a computer, 49 KB on a phone
+  const band = (size: string, done?: (t: THREE.Texture) => void) => {
+    const t = new THREE.TextureLoader().load(`/textures/${size}_milky_way_band.webp`, done);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.wrapS = THREE.RepeatWrapping;
+    // no smaller copies: the longitude jumps from one edge to the other behind us, which they would show as a line
+    t.generateMipmaps = false;
+    t.minFilter = THREE.LinearFilter;
+    return t;
+  };
+  const glowTex = band('1k');
   // a trace of noise hides the steps in so dim a glow
   const glowGrain = fract(sin(dot(uv().mul(vec2(1317.3, 641.7)), vec2(12.9898, 78.233))).mul(43758.5453)).sub(0.5).mul(0.0007);
   // The picture (ESO/S. Brunier's panorama with its stars taken out, so that none is drawn twice) is laid out in galactic
@@ -65,8 +70,15 @@ export function createSky(opts: { catalogue?: boolean } = {}) {
   const gx = dot(g, vec3(0.998038, 0.055546, -0.028905)), gy = dot(g, vec3(-0.055039, 0.998321, 0.018052)), gz = dot(g, vec3(0.029859, -0.016426, 0.999419));
   const where = vec2(float(0.5).sub(atan(gy, gx).div(2 * Math.PI)), float(0.5).add(asin(gz.clamp(-1, 1)).div(Math.PI)));
   // soft and nearly without colour, as the band looks to the eye on a really dark night
-  const seen = texture(glowTex, where).rgb;
-  glowMat.colorNode = mix(vec3(dot(seen, vec3(0.2126, 0.7152, 0.0722))), seen, float(0.5)).mul(0.085).add(vec3(glowGrain)).max(float(0)).mul(starGain).mul(glowGain);
+  const sample = texture(glowTex, where);
+  const seen = sample.rgb;
+  // (not for a reader who has asked their browser to save data)
+  if (!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) {
+    setTimeout(() => band(matchMedia('(max-width: 800px)').matches ? '2k' : '4k', (t) => { sample.value = t; glowTex.dispose(); }), 2500);
+  }
+  // a third brighter towards the centre of the galaxy, so that it shows on an ordinary screen; the Orion side is as it was
+  const towardsCentre = float(1).add(smoothstep(float(-0.1), float(0.95), gx).mul(0.35));
+  glowMat.colorNode = mix(vec3(dot(seen, vec3(0.2126, 0.7152, 0.0722))), seen, float(0.5)).mul(0.085).add(vec3(glowGrain)).max(float(0)).mul(starGain).mul(glowGain).mul(towardsCentre);
   const glow = new THREE.Mesh(new THREE.SphereGeometry(FAR * 1.2, 48, 24), glowMat);
   glow.renderOrder = -20;
   scene.add(glow);

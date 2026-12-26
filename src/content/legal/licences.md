@@ -2,7 +2,7 @@
 title: "Licences and credits"
 description: "Who owns what on Heliocodex, the licences behind every picture, map, catalogue, font and tool we use, and how to reuse our work or tell us about a problem."
 lead: "Heliocodex stands on other people's work, most of it given freely to the public by NASA and by astronomers who put their catalogues online. This page says whose each part is, on what terms it is shared and what you may do with it."
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 <div class="short-version">
@@ -70,7 +70,7 @@ Most of the photographs on the planet pages are from NASA missions and photograp
 
 The maps wrapped round the planets and the Sun in the 3D view, and the Earth and Sun maps in some of the lessons’ “Try it” drawings, are from [Solar System Scope](https://www.solarsystemscope.com/textures/), under the [Creative Commons Attribution 4.0 International licence](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0). Solar System Scope builds them from NASA mission imagery. We changed them: we resized them, converted them to smaller formats and, for Mercury and the Earth's clouds, turned them to greyscale. We changed the colour of the Neptune map, and of Venus in the 3D view, to what the eye would see, and in the 3D view we toned the Mars map from a strong red towards tan and grey-brown. Under the licence you may share and adapt them, including commercially, if you credit Solar System Scope, link to the licence and say what has been changed. If you take them from us, please do the same, and better still get them from the source.
 
-The faint band of the Milky Way behind the stars in the 3D view is made from [the all-sky panorama by ESO/S. Brunier](https://www.eso.org/public/images/eso0932a/), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We changed it: we resized it, painted out the bright stars and the planets, smoothed away the fainter stars, took off the grey of the empty sky, dimmed it, muted its colour and turned it to sit against our star catalogue.
+The faint band of the Milky Way behind the stars in the 3D view is made from [the all-sky panorama by ESO/S. Brunier](https://www.eso.org/public/images/eso0932a/), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We changed it: we resized it, painted out the planets and the stars that our catalogue draws, softened the fainter stars into the glow, took off the grey of the empty sky, dimmed it, muted its colour and turned it to sit against our star catalogue.
 
 The maps of the moons Io, Europa, Ganymede and Callisto are global mosaics made by the [USGS Astrogeology Science Center](https://astrogeology.usgs.gov/) from Galileo and Voyager pictures. USGS's pages for [Io](https://astrogeology.usgs.gov/search/map/io_galileo_ssi_voyager_color_merged_global_mosaic_1km), [Ganymede](https://astrogeology.usgs.gov/search/map/ganymede_voyager_galileo_ssi_global_mosaic_1km) and [Callisto](https://astrogeology.usgs.gov/search/map/callisto_galileo_voyager_global_mosaic_1km) label them public domain, which is a United States label. The page for [Europa](https://astrogeology.usgs.gov/search/map/europa_voyager_galileo_ssi_global_mosaic_500m) lists no access or use constraints, and the map is USGS's own work under its [copyrights and credits policy](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits).
 

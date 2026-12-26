@@ -33,7 +33,7 @@ const hit = (a: Box, b: Box) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1
 const taken: Box[] = [
   [hx(0.65) - 70, hy(4.83) + 6, hx(0.65) + 8, hy(4.83) + 24],
   [hx(1.25) - 2, hy(-6.6) - 16, hx(1.25) + 100, hy(-6.6) + 4],
-  [hx(1.15) - 2, hy(-2.2) - 16, hx(1.15) + 50, hy(-2.2) + 4],
+  [hx(1.2) - 2, hy(2.6) - 16, hx(1.2) + 50, hy(2.6) + 4],
   [hx(-0.2) - 2, hy(12.5) - 16, hx(-0.2) + 105, hy(12.5) + 4],
 ];
 const placed = new Map<string, { x: number; y: number; anchor: string; name: string }>();
@@ -56,15 +56,31 @@ const dots = JSON.stringify(hr.map((d) => [d.s.slug, d.s.name, Math.round(d.x * 
 import { PLANNED_LESSONS } from '../../data/plan';
 ---
 <Reading title="Meet a star" path="/stars" description={`Find the star whose light is as old as you are, and meet any of ${withPage.length.toLocaleString('en-GB')} stars: how far, how bright, how hot, and where in your sky.`}>
+  {/* above what it styles, so nothing moves as the page loads */}
+  <style is:inline>
+    #map .hr svg .unit { display: none; fill: var(--ink-faint); font: 400 13px var(--r-mono); }
+    /* an upright phone: the whole chart is in sight, drawn one unit to a pixel (see hrchart.ts) */
+    @media (max-width: 600px) {
+      #map .hr-view { display: block; }
+      #map .hr .hr-scale, #map .hr-hint:not([hidden]) { display: none; }
+      #map .hr-scroll { overflow: visible; padding-bottom: 0; }
+      #map .hr-plot { min-width: 0; margin: 0; }
+      #map .hr .tick-y text, #map .hr svg .unit { display: inline; }
+      #map .hr .tick text, #map .hr .axis, #map .hr .name, #map .hr .hov, #map .hr .zone { font-size: 13px !important; }
+      #map .hr .name { stroke-width: 4px !important; }
+      #map .hr .axis { transform: none; }
+    }
+  </style>
   <header class="starhead">
     <div class="starmap" id="starmap">
-      <canvas id="starmap-canvas" role="img" aria-label="The whole sky tonight, drawn from the star catalogue for your place. Touch a named star to meet it."></canvas>
+      <canvas id="starmap-canvas" role="img" aria-label="The whole sky, drawn from the star catalogue for your place. Touch a named star to meet it."></canvas>
       <a class="starpick" id="starpick" hidden></a>
     </div>
     <div class="sh-words" id="sh-words">
       <h1>The stars</h1>
-      <p class="lead"><span class="h-sub">Pick one and say hello.</span><span class="long">Every star you can see is a sun, with its own distance, colour and story. </span>{withPage.length.toLocaleString('en-GB')} of them have a page here, {stars.length} have a name, and this is the sky tonight with them in place.</p>
+      <p class="lead"><span class="h-sub">Pick one and say hello.</span><span class="long">Every star you can see is a sun, with its own distance, colour and story. </span>{withPage.length.toLocaleString('en-GB')} of them have a page here, {stars.length} have a name, and here is the sky tonight with them in place.</p>
       <p class="place" id="sh-place"></p>
+      <button type="button" class="sh-now" id="sh-now" hidden>Show the sky as it is now</button>
       <p class="go"><a class="btn" href="/sky">Open the sky map</a><a class="btn alt" href="/stars/table">Every star in a table</a><a class="btn alt" href="/stars/compare">Compare two stars</a></p>
     </div>
   </header>
@@ -85,7 +101,7 @@ import { PLANNED_LESSONS } from '../../data/plan';
   <section class="row wide" id="map">
     <div class="hang"><h2>Every named star, by colour and true brightness</h2><p class="note">How bright each star really is, not how bright it looks from here, against how hot it is. Most stars, the Sun among them, fall on one band; the giants and the dead stars sit apart. Touch or click a dot to meet that star.</p></div>
     <p class="hr-hint" id="hr-hint">Swipe sideways to see the whole chart →</p>
-    <figure class="hr" aria-label="Hertzsprung-Russell chart of named stars. On a phone, scroll sideways.">
+    <figure class="hr" aria-label="Hertzsprung-Russell chart of named stars">
       <div class="hr-view">
       <div class="hr-scale" aria-hidden="true"><b>Suns</b>{lumTicks.map((t) => <span style={`top:${(t.y / H) * 100}%`}>{t.l.replace(/ Suns?$/, '')}</span>)}</div>
       <div class="hr-scroll">
@@ -99,11 +115,12 @@ import { PLANNED_LESSONS } from '../../data/plan';
         <text class="axis" x={PADL} y={H - 6}>Hotter and bluer</text>
         <text class="axis" x={W - 10} y={H - 6} text-anchor="end">Cooler and redder</text>
         <text class="zone" x={hx(1.25)} y={hy(-6.6)}>Supergiants</text>
-        <text class="zone" x={hx(1.15)} y={hy(-2.2)}>Giants</text>
-        <text class="zone" x={hx(0.95)} y={hy(9.5)} transform={`rotate(31 ${hx(0.95)} ${hy(9.5)})`}>The main band</text>
+        <text class="zone" x={hx(1.2)} y={hy(2.6)}>Giants</text>
+        <text class="zone" x={hx(0.7)} y={hy(7)} transform={`rotate(18 ${hx(0.7)} ${hy(7)})`}>The main band</text>
         <text class="zone" x={hx(-0.2)} y={hy(12.5)}>White dwarfs</text>
         {[...placed].map(([slug, p]) => <text data-star={slug} class="name" x={p.x.toFixed(1)} y={p.y.toFixed(1)} text-anchor={p.anchor}>{p.name}</text>)}
         <circle cx={hx(0.65)} cy={hy(4.83)} r="7" class="sun" /><text class="name sun-name" x={hx(0.65) - 11} y={hy(4.83) + 18} text-anchor="end">The Sun</text>
+        <text class="unit" x="0" y="14">Suns</text>
         <circle class="hr-touch" display="none" /><circle class="hr-ring" r="7" display="none" /><text class="name hov"></text>
       </svg>
       <a class="hr-hot" tabindex="-1" aria-hidden="true" hidden></a>
@@ -113,7 +130,7 @@ import { PLANNED_LESSONS } from '../../data/plan';
       <div class="hr-panel" hidden></div>
       <p class="vh" role="status" id="hr-said"></p>
       <noscript><p class="hr-noscript">The dots need JavaScript. Every star on the chart is in the lists of names below.</p></noscript>
-      <figcaption><b data-k="diagram">A diagram.</b> Colour from each star's measured B−V colour, turned into a surface temperature in kelvin (degrees above absolute zero) with Ballesteros's formula; true brightness from its distance and how bright it looks. The scale of brightness is in Suns, and each line is a hundred times the one below. Data: HYG database (CC BY-SA 4.0), with modern distances where they differ. With a keyboard, the arrow keys move from star to star and Enter opens one; the same stars are listed by name below.</figcaption>
+      <figcaption><b data-k="diagram">A diagram.</b> Colour from each star's measured B−V colour, turned into a surface temperature in kelvin (degrees above absolute zero) with Ballesteros's formula; true brightness from its distance and how bright it looks. The main band is what astronomers call the main sequence. The scale of brightness is in Suns, and each line is a hundred times the one below. Data: HYG database (CC BY-SA 4.0), with modern distances where they differ. With a keyboard, the arrow keys move from star to star and Enter opens one; the same stars are listed by name below.</figcaption>
     </figure>
   </section>
 
@@ -180,7 +197,10 @@ import { PLANNED_LESSONS } from '../../data/plan';
   .sh-words { position: relative; padding: clamp(3rem, 10vw, 7rem) var(--gutter, 24px) clamp(1.4rem, 3vw, 2.4rem); max-width: calc(var(--page, 76rem)); width: 100%; margin: 0 auto; background: linear-gradient(to top, rgba(5,7,12,.94) 0%, rgba(5,7,12,.82) 55%, rgba(5,7,12,0) 100%); }
   @media (min-width: 900px) { .sh-words { width: auto; max-width: 34rem; margin: 0 auto 0 max(var(--gutter, 24px), calc((100vw - var(--page, 76rem)) / 2 + var(--gutter, 24px))); padding: 0 0 clamp(2rem, 5vw, 4rem); background: none; } }
   .sh-words h1 { font: 300 clamp(2.5rem, 6.4vw, 4.8rem)/1 var(--r-serif); letter-spacing: -.02em; margin: 0 0 1rem; text-wrap: balance; max-width: 40rem; }
-  .sh-words .place { min-height: 4.2em; margin: .5rem 0 0; font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .02em; color: var(--ink-soft); }
+  .sh-words .place { min-height: 4.2em; margin: .5rem 0 0; font: 400 1rem/1.45 var(--r-serif); color: var(--ink-soft); }
+  .sh-words .sh-now { display: inline-block; min-height: 44px; padding: 0; margin: 0; border: 0; background: none; cursor: pointer; font: 400 1.0625rem/1.3 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink, #ebe6db); text-decoration: underline; text-decoration-color: rgba(255,179,71,.6); text-underline-offset: .18em; }
+  .sh-words .sh-now:hover { color: var(--accent, #ffb347); }
+  .sh-words .sh-now[hidden] { display: none; }
   .sh-words .lead { font: 300 clamp(1.12rem, 1rem + .45vw, 1.3rem)/1.5 var(--r-serif); color: var(--ink-soft); margin: 0; max-width: 38rem; }
   @media (max-width: 599px) { .sh-words { padding-top: 1.5rem; } .sh-words h1 { font-size: 2.3rem; margin-bottom: .6rem; } .sh-words .lead { font-size: 1rem; } .sh-words .place { min-height: 5.6em; } .sh-words .long { display: none; } .sh-words .go { gap: 8px; margin-top: 1rem; } .sh-words .go .btn { min-height: 44px; padding: 0 1rem; font-size: .95rem; } }
   .starpick { position: absolute; z-index: 2; transform: translate(-50%, -135%); padding: .55rem .9rem; border-radius: 999px; background: rgba(9,10,14,.94); border: 1px solid rgba(255,255,255,.28); color: var(--ink); font: 400 1rem/1 var(--r-serif); text-decoration: none; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center; }
@@ -319,6 +339,7 @@ import { PLANNED_LESSONS } from '../../data/plan';
 <script>
   import { draw, load, wholeSky, type Mark, type SkyData, type Room } from '../../lib/sky/chart';
   import { moment } from '../../lib/sky/place';
+  import { evening } from '../../lib/sky/evening';
   import { CITIES, guess } from '../../lib/sky/cities';
   import { readPlace } from '../../lib/sky/remember';
   import { slugOf } from '../../lib/sky/star';
@@ -332,9 +353,29 @@ import { PLANNED_LESSONS } from '../../data/plan';
     const kept = readPlace(), g = CITIES[guess()];
     const tap = matchMedia('(pointer: coarse)').matches ? 'Touch' : 'Click';
     const hereName = kept ? (kept.name || 'your saved place') : g[0];
-    const note = document.getElementById('sh-place');
-    if (note) note.textContent = kept ? `The sky tonight from ${hereName}, the place you chose on the sky map. ${tap} a named star to meet it.` : `The sky tonight from ${hereName}, a guess from your device\u2019s clock. Choose your own place on the sky map. ${tap} a named star to meet it.`;
     const lat = kept ? kept.lat : g[1], lon = kept ? kept.lon : g[2];
+    // the page opens on a dark sky, so there are stars to see at any hour of the day; the switch goes to this moment
+    const dusk = evening(new Date(), lat, lon);
+    let showNow = false;
+    const note = document.getElementById('sh-place'), swap = document.getElementById('sh-now') as HTMLButtonElement | null;
+    const clock = () => {
+      // for a place on the far side of the world the time is read off that place's own Sun
+      const d = dusk.there ? new Date(dusk.at.getTime() + (lon / 15) * 3_600_000) : dusk.at;
+      const h = dusk.there ? d.getUTCHours() : d.getHours(), m = dusk.there ? d.getUTCMinutes() : d.getMinutes();
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}${dusk.there ? ' there' : ''}`;
+    };
+    const say = () => {
+      if (!note) return;
+      const from = kept ? `from ${hereName}, the place you chose on the sky map` : `from ${hereName}, a guess from your device\u2019s clock`;
+      const when = showNow ? `The sky now ${from}.`
+        : dusk.kind === 'nine' ? `Tonight at ${clock()} ${from}.`
+        : dusk.kind === 'later' ? `Tonight at ${clock()}, when it first gets dark enough to look, ${from}.`
+        : dusk.kind === 'darkest' ? `It does not get dark tonight. This is the darkest time, ${clock()}, ${from}.`
+        : `The Sun does not set tonight. This is ${clock()}, when it is lowest, ${from}.`;
+      note.textContent = `${when}${kept ? '' : ' Choose your own place on the sky map.'} ${tap} a named star to meet it.`;
+      if (swap) swap.textContent = showNow ? `Show tonight at ${clock()}` : 'Show the sky as it is now';
+    };
+    say();
     let data: SkyData | null = null, marks: Mark[] = [], off = 0;
     const paint = () => {
       if (!data) return;
@@ -345,14 +386,14 @@ import { PLANNED_LESSONS } from '../../data/plan';
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
       // on a wide screen the words sit at the left and the sky is drawn in the room beside them; on a phone the words run along the foot
       const r = words.getBoundingClientRect(), side = W >= 900;
-      off = side ? Math.min(W * 0.4, r.right - b.left + 24) : 0;
+      off = side ? Math.min(W * 0.52, r.right - b.left + 16) : 0;
       const w = W - off;
       ctx.translate(off, 0);
       // the sky is drawn beside the words, so its left edge fades out rather than ending on a line
       const fade = off ? `linear-gradient(to right, transparent ${Math.max(0, off - 40)}px, #000 ${off + 120}px)` : 'none';
       canvas.style.webkitMaskImage = fade; canvas.style.maskImage = fade;
-      const room: Room = side ? { foot: h, clear: [], top: 0 } : { foot: r.top - b.top + 24, clear: [], top: 0 };
-      marks = draw(ctx, w, h, data, moment(new Date(), lat, lon), wholeSky(w, h, room), { figures: true, names: true, path: true }, null, room);
+      const room: Room = side ? { foot: h, clear: [], top: 0 } : { foot: r.top - b.top - 8, clear: [], top: 0 };
+      marks = draw(ctx, w, h, data, moment(showNow ? new Date() : dusk.at, lat, lon), wholeSky(w, h, room), { figures: true, names: true, path: true, groups: W >= 600 }, null, room);
     };
     const near = (x: number, y: number) => marks.filter((m) => (m.kind === 'star' && m.name) || m.kind === 'planet').map((m) => ({ m, d: Math.hypot(m.x + off - x, m.y - y) })).filter((c) => c.d <= Math.max(18, c.m.r + 12)).sort((a, b) => a.d - b.d)[0]?.m;
     canvas.addEventListener('pointermove', (e) => { const b = canvas.getBoundingClientRect(); canvas.style.cursor = near(e.clientX - b.left, e.clientY - b.top) ? 'pointer' : 'default'; });
@@ -363,7 +404,8 @@ import { PLANNED_LESSONS } from '../../data/plan';
       pick.textContent = `Meet ${m.name} \u2192`;
       pick.style.left = `${m.x + off}px`; pick.style.top = `${m.y}px`; pick.hidden = false;
     });
-    load().then((d) => { data = d; paint(); }).catch(() => {});
+    load().then((d) => { data = d; paint(); if (swap) swap.hidden = false; }).catch(() => {});
+    swap?.addEventListener('click', () => { showNow = !showNow; pick.hidden = true; say(); paint(); });
     document.fonts?.ready.then(paint);
     let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = window.setTimeout(paint, 150); });
   }

@@ -6,6 +6,7 @@ import Crumbs from '../../components/Crumbs.astro';
 import Reading from '../../layouts/Reading.astro';
 import { CITIES } from '../../lib/sky/cities';
 import { SHOWERS } from '../../lib/sky/week';
+import { VIEW_CSS } from '../../lib/sky/view-css';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const span = (a: [number, number], b: [number, number]) => `${a[1]} ${MONTHS[a[0] - 1]} to ${b[1]} ${MONTHS[b[0] - 1]}`;
@@ -16,11 +17,106 @@ const FULL_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'Ju
 const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { at: e.at, date: `${d.getUTCDate()} ${FULL_MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`, kind: KINDS[e.kind], time: e.at.slice(11, 16), mag: e.magnitude.toFixed(3) }; });
 ---
 <Reading title="Sky this week" path="/sky/week" description="What to look for in the sky over the next seven days from where you are: Moon phases, planets, close pairings, meteor showers and the times the Sun and Moon rise and set. Worked out from real orbits.">
+  {/* above what they style, so nothing moves as the page loads */}
+  <style is:inline set:html={VIEW_CSS}></style>
+  <style is:inline>
+    .wk-place { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-top: 1.5rem; }
+    .wk-place select { font: 400 1rem/1.3 var(--r-serif); color: var(--ink); background: #121214; border: 1px solid var(--ink-faint); border-radius: 3px; padding: .5rem .8rem; min-height: 44px; }
+    .wk-place select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .more-events { font: 300 1.02rem/1.5 var(--r-serif); color: var(--ink-soft); margin: 1rem 0 0; }
+    .more-events a { color: var(--ink); text-decoration-color: rgba(233,196,138,.5); text-underline-offset: .18em; }
+    .wk-where, .wk-nojs { font: 300 .98rem/1.45 var(--r-serif); color: var(--ink-faint); margin: 0; }
+    /* the line under the place box is filled in by script: it has its own row, held open, so the page below does not drop */
+    .wk-where { flex: 1 1 100%; min-height: 1.45em; }
+
+    .events { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.4rem; }
+    .events .wait { color: var(--ink-faint); font: 300 1.1rem/1.5 var(--r-serif); }
+    .events .ev { min-width: 0; }
+    @media (min-width: 900px) {
+      .events { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 2.4rem; align-items: start; }
+      /* the soonest runs the full width, its words beside its drawing */
+      .events .ev:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 0 2rem; }
+      .events .ev:first-child figure { grid-column: 1; grid-row: 1 / 4; }
+      .events .ev:first-child > :not(figure) { grid-column: 2; }
+    }
+    .reading-head .lead#wk-lead { font-size: 1.05rem; line-height: 1.5; }
+    .tonight { font: 400 1.3rem/1.45 var(--r-serif); color: var(--ink); margin: .6rem 0 .4rem; max-width: 46rem; min-height: 2.9em; }
+    .ev .when { display: block; font: 400 .9375rem/1.5 var(--r-mono); letter-spacing: .04em; color: var(--ink-faint); }
+    .ev .when b { font-weight: 400; color: var(--accent); }
+    .ev h3 { font: 400 1.5rem/1.25 var(--r-serif); margin: .1rem 0 .6rem; color: var(--ink); }
+    .ev figure { margin: 0 0 .7rem; }
+    .ev figcaption { font: 300 .9375rem/1.45 var(--r-serif); color: var(--ink-faint); margin-top: .5rem; }
+    .ev .words p + p { margin-top: .3rem; }
+    .ev p { font: 300 1.05rem/1.55 var(--r-serif); color: var(--ink-soft); margin: 0; max-width: 40rem; }
+    .ev p.look { color: var(--ink); font-weight: 400; margin-bottom: .2rem; }
+    .ev p.see3d { font: 400 1.0625rem/1.5 var(--r-serif); margin: .4rem 0 0; }
+    .see3d a { display: inline-block; padding: .35rem 0; color: var(--accent); text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+    section[aria-labelledby='h-events'] { min-height: 640px; align-content: start; }
+    .days { list-style: none; margin: 0; padding: 0; max-width: 52rem; }
+    .days > li.dy { display: grid !important; grid-template-columns: 4.2rem 22px minmax(0, 1fr); gap: 0 .6rem; align-items: center; padding: .55rem 0; border-top: 1px solid var(--rule); font: 300 1rem/1.4 var(--r-serif); color: var(--ink-soft); }
+    .dy b { white-space: nowrap; font: 400 .9375rem/1.4 var(--r-mono); color: var(--accent); }
+    .dy svg { width: 22px; height: 22px; }
+    .dy em { grid-column: 3; font-style: normal; color: var(--ink); }
+    svg.moon .dark { fill: #14161f; stroke: #2c3145; }
+    svg.moon .lit { fill: #ece7dc; }
+    .next { list-style: none; margin: 0; padding: 0; max-width: 52rem; }
+    .next li { padding: .65rem 0; border-top: 1px solid var(--rule); font: 300 1.05rem/1.5 var(--r-serif); color: var(--ink-soft); }
+    .next b { font-weight: 400; color: var(--ink); }
+    /* on a phone the reason comes out of the way: the drawing and where to look are what is needed */
+    @media (max-width: 760px) { .events .ev p.why, .planets .pl .sub { display: none; } .planets .pl { padding: .55rem 0 .6rem; } .ev figcaption { font-size: .9rem; } .days > li.dy { grid-template-columns: 3.7rem 18px minmax(0, 1fr); gap: 0 .4rem; font-size: .875rem; } .dy b { font-size: .875rem; } .dy svg { width: 18px; height: 18px; } .tonight { font-size: 1.15rem; } }
+    .fold > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: .5rem; font: 400 1.0625rem/1.4 var(--r-serif); color: var(--accent); }
+    .fold > summary::before { content: '+'; } .fold[open] > summary::before { content: '−'; }
+    .fold > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .fold[open] > summary { margin-bottom: .8rem; }
+    .dusk { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 2rem 3rem; align-items: start; }
+    .rings { display: grid; gap: 1.4rem; }
+    .ring { margin: 0; }
+    .ring[hidden] { display: none; }
+    .ring svg { display: block; width: 100%; height: auto; background: #0e0e10; border: 1px solid var(--rule); border-radius: 4px; }
+    .ring figcaption { font: 300 .98rem/1.45 var(--r-serif); color: var(--ink-faint); margin-top: .6rem; }
+    .ring .sky { fill: #0b0d14; }
+    .ring .grid { stroke: rgba(236, 231, 220, .1); stroke-width: 1; }
+    .ring .horizon { stroke: rgba(236, 231, 220, .45); stroke-width: 2; }
+    .ring text { font: 400 40px 'Spectral', 'Spectral Fallback', Georgia, serif; fill: #ece7dc; }
+    .ring text.ax { font: 400 38px 'IBM Plex Mono', 'Plex Fallback', monospace; fill: #a8a296; }
+    .ring .planet circle { fill: #fff2d2; }
+    .ring .moon circle { fill: #ece7dc; }
+    .pl { padding: .9rem 0 1rem; border-top: 1px solid var(--rule); }
+    .pl:first-child { border-top: 0; padding-top: 0; }
+    .pl h3 { font: 400 1.3rem/1.25 var(--r-serif); margin: 0 0 .25rem; color: var(--ink); }
+    .pl .mag { font: 400 .9375rem/1 var(--r-mono); color: var(--accent); letter-spacing: .04em; }
+    .pl p { margin: 0; font: 300 1.05rem/1.5 var(--r-serif); color: var(--ink-soft); }
+    .pl .sub { font: 400 .9375rem/1.5 var(--r-mono); letter-spacing: .03em; color: var(--ink-faint); margin-top: .2rem; }
+
+
+    table.met th, table.met td, table.ecl th, table.ecl td { text-align: left; }
+    table.met { width: 100%; border-collapse: collapse; min-width: 44rem; }
+    table.ecl { width: 100%; border-collapse: collapse; min-width: 28rem; }
+    table.met th, table.ecl th { font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); padding: 0 1rem .6rem 0; border-bottom: 1px solid var(--rule); }
+    table.met tbody th, table.ecl tbody th { font: 400 1.05rem/1.4 var(--r-serif); text-transform: none; letter-spacing: 0; color: var(--ink); border-bottom: 1px solid var(--rule); padding: .65rem 1rem .65rem 0; }
+    table.met td, table.ecl td { font: 300 1.02rem/1.4 var(--r-serif); color: var(--ink-soft); padding: .65rem 1rem .65rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+    table.met tr.on th { color: var(--accent); }
+    table.met tr.on th::after { content: ' · active now'; font: 400 .9375rem/1 var(--r-mono); letter-spacing: .04em; color: var(--accent); }
+    .swipe { display: none; font: 400 1.0625rem/1.4 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--accent); margin: 0; }
+    .table-scroll { background: linear-gradient(to right, #0b0b0c 30%, transparent), linear-gradient(to left, #0b0b0c 30%, transparent) 100% 0, radial-gradient(farthest-side at 0 50%, rgba(233,196,138,.28), transparent), radial-gradient(farthest-side at 100% 50%, rgba(233,196,138,.28), transparent) 100% 0; background-repeat: no-repeat; background-size: 2.4rem 100%, 2.4rem 100%, .9rem 100%, .9rem 100%; background-attachment: local, local, scroll, scroll; }
+    .fine { font: 300 .98rem/1.55 var(--r-serif); color: var(--ink-faint); max-width: 48rem; margin: 0; }
+    .how .prose { max-width: 44rem; }
+
+    @media (max-width: 700px) { .swipe { display: block; } }
+    @media (max-width: 760px) {
+      .ev { grid-template-columns: minmax(0, 1fr); gap: .35rem; }
+      .dusk { grid-template-columns: minmax(0, 1fr); }
+      .dy { grid-template-columns: minmax(0, 1fr); gap: .5rem; padding: 1.1rem 0; }
+      .dy .cell span:first-child { display: inline; margin-right: .6rem; }
+      .dy .moonc { grid-template-columns: 34px minmax(0, 1fr); }
+    }
+  </style>
   <header class="reading-head">
     <Crumbs trail={[['Tonight’s sky', '/sky'], ['Seven days ahead', null]]} />
     <h1>Sky this week</h1>
+    <p class="tonight" id="wk-tonight"></p>
     <p class="lead" id="wk-lead">The Moon, the planets and anything else worth a look in the next seven days, worked out for where you are.</p>
-    <p class="more-events">Looking further ahead? <a href="/sky/events">Sky events</a> lists the next two years: oppositions, close pairings and the Moon's nearest and farthest.</p>
+    <p class="more-events">Looking further ahead? <a href="/sky/events">Sky events</a> lists the next two years: oppositions, close pairings and the Moon’s nearest and farthest.</p>
     <form class="wk-place" id="wk-place-form">
       <label class="label" for="wk-place">Place</label>
       <select id="wk-place">
@@ -33,8 +129,13 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
   </header>
 
   <section class="row wide" aria-labelledby="h-events">
-    <div class="hang"><h2 id="h-events">What to look for</h2><p class="note" id="wk-events-note">What you can see comes first, with when to look, as the clocks read where you are.</p></div>
+    <div class="hang"><h2 id="h-events">What to look for</h2><p class="note" id="wk-events-note">The best things to go out for in the next fortnight, drawn as you would face them.</p></div>
     <ol class="events" id="wk-events"><li class="wait">Working it out…</li></ol>
+  </section>
+
+  <section class="row wide" aria-labelledby="h-days">
+    <div class="hang"><h2 id="h-days">Night by night</h2><p class="note">Dark means the Sun is more than 18 degrees below the horizon.</p></div>
+    <ol class="days" id="wk-days"></ol>
   </section>
 
   <section class="row wide" aria-labelledby="h-dusk">
@@ -47,24 +148,23 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
           </svg>
           <figcaption><b data-k="diagram">A diagram.</b> <span id="wk-ring-cap">The evening. The whole horizon unrolled, north at both ends. Height above the ground goes up the side.</span><span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
         </figure>
+        <details class="fold"><summary>The same before dawn</summary>
         <figure class="ring">
           <svg id="wk-ring2" viewBox="0 0 1000 440" role="img" aria-labelledby="wk-ring2-t">
             <title id="wk-ring2-t">The horizon all the way round before dawn, with the Moon and the planets that are up placed at their height and direction</title>
           </svg>
           <figcaption><b data-k="diagram">A diagram.</b> <span id="wk-ring2-cap">Before dawn, the same way round.</span><span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
         </figure>
+        </details>
       </div>
       <div class="planets" id="wk-planets"></div>
     </div>
   </section>
 
-  <section class="row wide" aria-labelledby="h-days">
-    <div class="hang"><h2 id="h-days">Day by day</h2><p class="note">When the Sun and Moon rise and set, and when the sky is fully dark: the Sun more than 18 degrees below the horizon.</p></div>
-    <div class="days" id="wk-days" role="list"></div>
-  </section>
-
   <section class="row wide" aria-labelledby="h-met">
     <div class="hang"><h2 id="h-met">Meteor showers</h2><p class="note" id="wk-met-note">The year's main showers. The rate is what a keen observer would count in an hour under a perfect dark sky, with the radiant overhead. Real skies give fewer.</p></div>
+    <ul class="next" id="wk-met-next"></ul>
+    <details class="fold"><summary>All the year’s showers</summary>
     <p class="swipe">Slide the table sideways to see every column.</p>
     <div class="table-scroll" tabindex="0" role="region" aria-label="Meteor showers, scrolls sideways">
       <table class="met">
@@ -75,10 +175,13 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
       </table>
     </div>
     <p class="fine">Active dates, rates, speeds and the solar longitude of each peak are from the International Meteor Organization's <a href="https://www.imo.net/files/meteor-shower/cal2026.pdf" rel="noopener">2026 Meteor Shower Calendar</a>, Table 5, the Working List of Visual Meteor Showers. The solar longitudes are for the equinox of 2000.0. A peak is known only to about a degree of solar longitude, which is about a day, and the IMO gives its peak dates as accurate for 2026 only: in other years they can move by a day or so. The real rate changes from year to year. The page turns each solar longitude into a date and time by finding when the Sun reaches it.</p>
+    </details>
   </section>
 
   <section class="row wide" aria-labelledby="h-ecl">
     <div class="hang"><h2 id="h-ecl">Eclipses ahead</h2><p class="note">The next eclipses of the Sun and Moon, at the moment of greatest eclipse, in Universal Time. Where each can be seen is on NASA's page for the year.</p></div>
+    <ul class="next" id="wk-ecl-next"></ul>
+    <details class="fold"><summary>Every eclipse to the end of 2030</summary>
     <p class="swipe">Slide the table sideways to see every column.</p>
     <div class="table-scroll" tabindex="0" role="region" aria-label="Eclipses, scrolls sideways">
       <table class="ecl">
@@ -87,34 +190,37 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
       </table>
     </div>
     <p class="fine" id="wk-ecl-none" hidden>No eclipse is listed after today: the list stops at the end of 2030. See NASA's eclipse site for later ones.</p>
-    <p class="fine">Predictions by Fred Espenak and Jean Meeus, from the Five Millennium Canon of Solar Eclipses and of Lunar Eclipses, as listed by NASA's Goddard Space Flight Center on its <a href="https://eclipse.gsfc.nasa.gov/OH/OH2027.html" rel="noopener">page for each year</a>. The list is kept to the end of 2030, where those pages stop. Magnitude is the fraction of the Sun's width covered (solar), of the Moon's width inside the Earth's dark shadow (partial and total lunar), or inside its pale outer shadow (penumbral lunar). A penumbral lunar eclipse is a faint dimming that is hard to see by eye.</p>
+    <p class="fine">Predictions by Fred Espenak and Jean Meeus, from the Five Millennium Canon of Solar Eclipses and of Lunar Eclipses, as listed by NASA's Goddard Space Flight Center on its <a href="https://eclipse.gsfc.nasa.gov/OH/OH2027.html" rel="noopener">page for each year</a>. The list is kept to the end of 2030, where those pages stop. Magnitude is the fraction of the Sun's width covered (solar), of the Moon’s width inside the Earth's dark shadow (partial and total lunar), or inside its pale outer shadow (penumbral lunar). A penumbral lunar eclipse is a faint dimming that is hard to see by eye.</p>
+    </details>
   </section>
 
   <section class="row wide how" aria-labelledby="h-how">
     <div class="hang"><h2 id="h-how">How it is worked out</h2></div>
+    <details class="fold"><summary>The sums and their sources</summary>
     <div class="prose">
       <p>Nothing on this page is looked up from a service. Your browser works out the week from your place and the clock on your device, with the same sums as the <a href="/sky">sky map</a>.</p>
       <p>"Up" is not the same as "easy to see". A planet is up whenever it is above the horizon, but it is hard to spot in twilight, while the sky is still lit, and low down, where the thick air dims it. Haze, cloud, hills and city lights make it harder still. The best time is when the sky is fully dark and the planet is well above the horizon.</p>
       <ul>
         <li>The Moon: the largest terms of the series in Jean Meeus, <cite>Astronomical Algorithms</cite>, chapter 47. Phases fall within a few minutes of the almanacs.</li>
-        <li>The planets and the Sun: orbits from NASA/JPL Solar System Dynamics (approximate positions of the major planets). They are good to a few arcminutes, so a planet's timing is good to a few hours, and the Moon's passes of a planet to a few minutes. The Moon's gap from a planet is measured from the centre of the Earth; from where you stand it can differ by up to a degree.</li>
+        <li>The planets and the Sun: orbits from NASA/JPL Solar System Dynamics (approximate positions of the major planets). They are good to a few arcminutes, so a planet's timing is good to a few hours, and the Moon’s passes of a planet to a few minutes. The Moon’s gap from a planet is measured from the centre of the Earth; from where you stand it can differ by up to a degree.</li>
         <li>Brightness (magnitude, where a smaller number is brighter): the formulas in the Astronomical Almanac, as set out in <cite>Astronomical Algorithms</cite>, chapter 41. Saturn's figure includes the light from its rings, which depends on their tilt.</li>
         <li>Rise and set: the top edge of the Sun or Moon on a flat horizon, with the usual bending of light by the air. Hills and buildings change what you see.</li>
         <li>Times are as the clocks read in the place you chose. The equinoxes and solstices are given to the hour, because these orbits place the Sun to a few seconds of arc and the moment can be a quarter of an hour out.</li>
       </ul>
       <p>Your place is the one chosen on the <a href="/sky">sky map</a>, kept on your device and never sent to us (see <a href="/cookies">what is kept on your device</a>). Choosing a place here changes it there too.</p>
     </div>
+    </details>
   </section>
 </Reading>
 
 <script>
   import { herePlace, keepPlace } from '../../lib/sky/remember';
   import { moment, toSky, planetFromEarth, moonSky } from '../../lib/sky/place';
-  import { CITIES, clockIn, clocksDiffer } from '../../lib/sky/cities';
-  import { wayOf, heightOf } from '../../lib/sky/words';
+  import { CITIES, clockIn, clocksDiffer, dayIn } from '../../lib/sky/cities';
   import { see3d } from '../../lib/sky/see3d';
-  import { bestLook } from '../../lib/sky/best';
-  import { events, day, planetsWeek, nightEdges, localMidnight, offsetMin, moonLit, sunAt, SHOWERS, showerActive } from '../../lib/sky/week';
+  import { glance, topLine, planetRow } from '../../lib/sky/glance';
+  import { chooseSights, view, whenWords } from '../../lib/sky/sights';
+  import { day, planetsWeek, nightEdges, localMidnight, moonLit, sunAt, SHOWERS, showerActive, NAME } from '../../lib/sky/week';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const el = (tag: string, cls?: string, text?: string) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
@@ -135,9 +241,8 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
   });
 
   const now = () => new Date();
-  const dayLabel = (d: Date, zone: string) => d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: zone });
   const longDay = (d: Date, zone: string) => d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: zone });
-  const mag = (m: number) => (m < 0 ? `−${Math.abs(m).toFixed(1)}` : m.toFixed(1));
+  const mag = (m: number) => { const t = Math.abs(m).toFixed(1); return m < 0 && t !== '0.0' ? `−${t}` : t; };
 
   function moonIcon(lit: number, waxing: boolean, north: boolean): SVGSVGElement {
     const s = svg('svg', { width: 34, height: 34, viewBox: '-17 -17 34 34', 'aria-hidden': 'true', focusable: 'false', class: 'moon' }) as SVGSVGElement;
@@ -152,88 +257,84 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
   function render(): void {
     const p = herePlace(), zone = p.zone, start = now();
     const at = (d: Date) => clockIn(d, zone) + (clocksDiffer(d, zone) ? ' local time' : '');
-    const end = new Date(start.getTime() + 7 * 86400000);
     const sel = $<HTMLSelectElement>('wk-place');
     const i = CITIES.findIndex((c) => c[0] === p.name);
     if (i >= 0) sel.value = String(i);
     $('wk-where').textContent = p.guessed ? 'A guess from your clock. Choose your own.' : '';
     $('wk-lead').textContent = `The seven days from ${longDay(start, zone)}, for ${p.from}. Every time is as the clocks read there.`;
 
-    // ---- what to look for
-    const ev = events(start, end);
     const ol = $('wk-events'); ol.replaceChildren();
-    if (!ev.length) ol.append(el('li', 'wait', 'A quiet week: no phase, pairing or peak falls in it. Look at the planets below.'));
-    // what can be seen comes first, in the order to go out and look; then what cannot be seen from here, then plain dates
-    const entries = ev.map((e) => ({ e, look: bestLook(e, p.lat, p.lon, start) }))
-      .map((x) => ({ ...x, rank: x.look ? (x.look.seen ? 0 : 1) : 2, when: x.look?.seen ? x.look.from : x.e.at }))
-      .sort((a, b) => a.rank - b.rank || a.when.getTime() - b.when.getTime());
-    if (ev.length && !entries.some((x) => x.rank === 0)) ol.append(el('li', 'wait', `Nothing in this week's list can be seen from ${p.from}. The planets further down may still be up.`));
-    let group = 0;
-    for (const { e, look, rank, when } of entries) {
-      if (rank !== group) { group = rank; ol.append(el('li', 'ev-head', rank === 1 ? `Not to be seen from ${p.from}` : 'Dates this week')); }
-      const li = el('li', `ev ev-${e.kind}${rank ? ' ev-later' : ''}`);
-      // the seasons are only timed to about a quarter of an hour by these orbits, so they are given to the hour
-      let exact = e.at;
-      if (e.kind === 'sun') { const off = offsetMin(e.at, zone) * 60000; exact = new Date(Math.round((e.at.getTime() + off) / 3600000) * 3600000 - off); }
-      const moment_ = `${e.kind === 'sun' ? 'about ' : ''}${at(exact)}`;
-      const time = el('time', 'when'); time.setAttribute('datetime', (look?.seen ? when : exact).toISOString());
-      time.append(el('b', undefined, dayLabel(look?.seen ? when : exact, zone)), el('span', undefined, look?.seen ? (e.kind === 'meteors' || look.until.getTime() - when.getTime() <= 3 * 3600000 ? `about ${clockIn(when, zone)} to ${at(look.until)}` : `from about ${at(when)}`) : rank === 2 ? moment_ : 'not visible'));
-      const body = el('div', 'what');
-      body.append(el('h3', undefined, e.title));
-      if (look?.seen) body.append(el('p', 'look', e.kind === 'meteors' ? `Look anywhere dark. At its best, the point they stream from is ${look.where}.` : `Look ${look.where}.`));
-      else if (look) body.append(el('p', 'look', `You will not see it: ${look.why}.`));
-      body.append(el('p', undefined, e.text));
-      if (rank < 2) body.append(el('p', 'exact', `${e.kind === 'meteors' ? 'Peak' : 'Exact moment'}: ${dayLabel(exact, zone)}, ${moment_}`));
-      const v3 = e.kind === 'planets' ? see3d(e.title, e.at) : null;
-      if (v3) { const a = el('a', undefined, `See ${v3.planet} in 3D on this date`) as HTMLAnchorElement; a.href = v3.href; const sp = el('p', 'see3d'); sp.append(a); body.append(sp); }
-      li.append(time, body); ol.append(li);
+    const { sights, coming } = chooseSights(start, p);
+    if (!coming.length) ol.append(el('li', 'wait', `Nothing coming can be seen from ${p.from}. The planets further down may still be up.`));
+    for (const sight of coming) {
+      const { e, title, venus: isVenus } = sight, look = sight.look!;
+      const li = el('li', `ev ev-${e.kind}`);
+      const when = el('time', 'when'); when.setAttribute('datetime', look.from.toISOString());
+      const [dayWords, timeWords] = whenWords(sight, zone);
+      when.append(el('b', undefined, dayWords), document.createTextNode(` ${timeWords}`));
+      const fig = el('figure');
+      const cap = el('figcaption');
+      const b = el('b', undefined, 'A diagram.'); b.setAttribute('data-k', 'diagram');
+      const pic = view(e, title, look, p.lat, p.lon), towards = pic.dataset.facing;
+      cap.append(b, document.createTextNode(` Facing ${towards}, from ${p.from}${p.guessed ? ' (a guess from your clock)' : ''}.${pic.querySelector('.lit') ? ' Moon drawn large.' : ''}`));
+      fig.append(pic, cap);
+      const words = el('div', 'words');
+      words.append(el('p', 'look', e.kind === 'meteors' ? `Look anywhere dark. At its best, the point they stream from is ${look.where}.` : `Look ${look.where}.`), el('p', 'why', e.text));
+      const v3 = e.kind === 'planets' && !isVenus ? see3d(e.title, e.at) : null;
+      if (v3) { const a = el('a', undefined, `See ${v3.planet} in 3D on this date`) as HTMLAnchorElement; a.href = v3.href; const sp = el('p', 'see3d'); sp.append(a); words.append(sp); }
+      li.append(when, el('h3', undefined, title), fig, words);
+      ol.append(li);
     }
+
+    const night = glance(start, p.lat, p.lon, (d) => clockIn(d, zone));
+    // after midnight the same line is about what is left of the night
+    const beforeDawn = +clockIn(start, zone).slice(0, 2) < 12 && night.evening.getTime() - start.getTime() < 60000;
+    $('wk-tonight').textContent = topLine(night, (d) => clockIn(d, zone), beforeDawn) + (clocksDiffer(start, zone) ? ` Times are ${p.from}’s.` : '');
 
     // ---- once it is dark
     const edges = nightEdges(start, p.lat, p.lon), pw = planetsWeek(start, p.lat, p.lon, edges);
-    $('wk-dusk-note').textContent = edges.dark ? `${edges.evening.getTime() - start.getTime() < 60000 ? 'Now' : `Around ${at(edges.evening)}`}, when it is dark enough to look. The planets are listed for that moment and again before dawn.` : 'The Sun does not get far enough below the horizon here this week for a dark sky.';
+    $('wk-dusk-note').textContent = edges.dark ? `${edges.evening.getTime() - start.getTime() < 60000 ? 'Now' : `Around ${at(edges.evening)}`}, when it is dark enough to look. The drawings show that moment and again before dawn. A planet is listed as up once it is ten degrees above the horizon, the same rule as the home page and the sky map.` : 'The Sun does not get far enough below the horizon here this week for a dark sky.';
     document.querySelectorAll<HTMLElement>('.ring').forEach((f) => { f.hidden = !edges.dark; });
     drawRing('wk-ring', p.lat, p.lon, edges.evening, pw);
     drawRing('wk-ring2', p.lat, p.lon, edges.morning, pw);
     $('wk-ring-cap').textContent = `The evening, about ${at(edges.evening)}: the whole horizon unrolled, north at both ends. Height above the ground goes up the side.`;
     $('wk-ring2-cap').textContent = `Before dawn, about ${at(edges.morning)}: the same way round.`;
     const box = $('wk-planets'); box.replaceChildren();
-    if (!edges.dark) box.append(el('p', 'sub', 'The sky does not get dark here this week, so the planets are not listed. The sky map shows where they stand.'));
+    if (!night.night) box.append(el('p', 'sub', 'The sky does not get dark here this week, so the planets are not listed. The sky map shows where they stand.'));
     else for (const k of pw) {
       const row = el('div', 'pl');
       const head = el('h3', undefined, k.name);
       head.append(el('span', 'mag', ` ${mag(k.mag)}`));
-      const eve = k.evening.altDeg > 5, morn = k.morning.altDeg > 5;
-      const pos = (a: { altDeg: number; azDeg: number }) => `${heightOf(a.altDeg)} in the ${wayOf(a.azDeg)}`;
-      let line: string;
-      if (eve && morn) line = `Up all night. In the evening ${pos(k.evening)}, and before dawn ${pos(k.morning)}.`;
-      else if (eve) line = `In the evening sky, ${pos(k.evening)}${k.sets ? `, setting at ${at(k.sets)}` : ''}.`;
-      else if (morn) line = `In the morning sky before dawn, ${pos(k.morning)}${k.rises ? `, rising at ${at(k.rises)}` : ''}.`;
-      else if (k.elongDeg < 20) line = 'Close to the Sun, so hard to see.';
-      else line = 'Not up in the dark hours.';
+      const line = planetRow(night, k.id, k.mag, k.elongDeg, (d) => clockIn(d, zone));
       const sub = `${Math.round(k.elongDeg)}° from the Sun, ${(k.id === 'mercury' || k.id === 'venus') ? `${(k.lit * 100).toFixed(0)}% lit, ` : ''}${k.au.toFixed(2)} au away.`;
       row.append(head, el('p', 'where', line), el('p', 'sub', sub));
       box.append(row);
     }
 
-    // ---- day by day
+    // ---- night by night: one line each
     const dbox = $('wk-days'); dbox.replaceChildren();
     for (let n = 0; n < 7; n++) {
       const d = day(localMidnight(new Date(start.getTime() + n * 86400000), zone), p.lat, p.lon);
-      const row = el('div', 'dy'); row.setAttribute('role', 'listitem');
-      row.append(el('h3', 'dname', dayLabel(d.start, zone)));
-      const cell = (label: string, text: string) => { const c = el('p', 'cell'); c.append(el('span', undefined, label), document.createTextNode(text)); return c; };
-      const hm = (t: Date | null) => (t ? clockIn(t, zone) : 'none');
-      row.append(cell('Sun', d.sunNote || [d.sunrise ? `rises ${hm(d.sunrise)}` : '', d.sunset ? `sets ${hm(d.sunset)}` : ''].filter(Boolean).join(', ') || 'no sunrise or sunset today'));
-      row.append(cell('Dark', d.darkFrom && d.darkTo ? `${hm(d.darkFrom)} to ${hm(d.darkTo)}` : d.sunNote === 'The Sun stays up all day' ? 'never' : 'not fully dark'));
-      const m = el('p', 'cell moonc'); m.append(moonIcon(d.moon.lit, d.moon.waxing, p.lat >= 0), el('span', 'mt', `${d.moon.name}, ${Math.round(d.moon.lit * 100)}% lit. ${[d.moon.rises ? `Rises ${hm(d.moon.rises)}` : '', d.moon.sets ? `${d.moon.rises ? 's' : 'S'}ets ${hm(d.moon.sets)}` : ''].filter(Boolean).join(', ') || 'No moonrise or moonset today'}.`));
-      row.append(m); dbox.append(row);
+      const row = el('li', 'dy');
+      const hm = (t: Date | null) => (t ? clockIn(t, zone) : '');
+      const moonText = `Moon ${Math.round(d.moon.lit * 100)}%${d.moon.rises ? `, rises ${hm(d.moon.rises)}` : d.moon.sets ? `, sets ${hm(d.moon.sets)}` : ''}`;
+      const dark = d.darkFrom ? `dark from ${hm(d.darkFrom)}` : d.sunNote === 'The Sun stays up all day' ? 'never dark' : 'not fully dark';
+      row.append(el('b', undefined, d.start.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', timeZone: zone }).replace(',', '')), moonIcon(d.moon.lit, d.moon.waxing, p.lat >= 0), el('span', undefined, `${moonText}, ${dark}`));
+      const on = sights.filter((x) => x.night === dayIn(d.start, zone)).map((x) => (x.look && +clockIn(x.look.from, zone).slice(0, 2) < 12 ? `${x.title}, after midnight` : x.title));
+      if (on.length) row.append(el('em', undefined, on.join(' · ')));
+      dbox.append(row);
     }
 
     const ecl = [...document.querySelectorAll<HTMLElement>('#wk-ecl tr')];
     let shownEcl = 0;
     ecl.forEach((r) => { const ahead = new Date(r.dataset.at!) >= start && shownEcl < 12; if (ahead) shownEcl++; r.hidden = !ahead; });
     $('wk-ecl-none').hidden = shownEcl > 0;
+    const nextEcl = $('wk-ecl-next'); nextEcl.replaceChildren();
+    for (const r of ecl.filter((x) => !x.hidden).slice(0, 2)) {
+      const c = r.querySelectorAll('th, td'), li = el('li');
+      li.append(el('b', undefined, c[0].textContent ?? ''), document.createTextNode(` ${c[1].textContent}, greatest at ${c[2].textContent} Universal Time`));
+      nextEcl.append(li);
+    }
     // ---- meteor showers
     const rows = new Map<string, HTMLElement>();
     document.querySelectorAll<HTMLElement>('#wk-met tr').forEach((r) => rows.set(r.dataset.shower!, r));
@@ -244,6 +345,12 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
       r.querySelector('[data-moon]')!.textContent = `${Math.round(l * 100)}% lit, ${moonLit(t).waxing ? 'waxing' : 'waning'}`;
       r.classList.toggle('on', showerActive(s, start, zone));
       r.querySelector('th')!.dataset.on = showerActive(s, start, zone) ? 'Active now' : '';
+    }
+    const nextMet = $('wk-met-next'); nextMet.replaceChildren();
+    for (const x of SHOWERS.map((sh) => ({ sh, t: sunAt(sh.peakLon, start) })).map((x) => (x.t < start ? { ...x, t: sunAt(x.sh.peakLon, new Date(start.getTime() + 200 * 86400000)) } : x)).sort((a, b) => a.t.getTime() - b.t.getTime()).slice(0, 2)) {
+      const li = el('li');
+      li.append(el('b', undefined, x.sh.name), document.createTextNode(` peaks ${longDay(x.t, zone)}. Up to ${x.sh.zhr} an hour, with the Moon ${Math.round(moonLit(x.t).lit * 100)}% lit.`));
+      nextMet.append(li);
     }
     $('wk-met-note').textContent = `The year's main showers. ${SHOWERS.filter((s) => showerActive(s, start, zone)).length ? `Active this week: ${list(SHOWERS.filter((s) => showerActive(s, start, zone)).map((s) => s.name))}. ` : 'None of them is active this week. '}The rate is what a keen observer would count in an hour under a perfect dark sky, with the radiant overhead. Real skies give fewer.`;
   }
@@ -290,95 +397,3 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
   render();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
 </script>
-
-<style is:global>
-  .wk-place { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-top: 1.5rem; }
-  .wk-place select { font: 400 1rem/1.3 var(--r-serif); color: var(--ink); background: #121214; border: 1px solid var(--ink-faint); border-radius: 3px; padding: .5rem .8rem; min-height: 44px; }
-  .wk-place select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .more-events { font: 300 1.02rem/1.5 var(--r-serif); color: var(--ink-soft); margin: 1rem 0 0; }
-  .more-events a { color: var(--ink); text-decoration-color: rgba(233,196,138,.5); text-underline-offset: .18em; }
-  .wk-where, .wk-nojs { font: 300 .98rem/1.45 var(--r-serif); color: var(--ink-faint); margin: 0; }
-  /* the line under the place box is filled in by script: it has its own row, held open, so the page below does not drop */
-  .wk-where { flex: 1 1 100%; min-height: 1.45em; }
-
-  .events { list-style: none; margin: 0; padding: 0; max-width: 52rem; }
-  .events .ev-head { grid-column: 1 / -1; font: 400 1.25rem/1.3 var(--r-serif); color: var(--ink-faint); border-top: 1px solid var(--rule); padding: 2rem 0 .6rem; }
-  .ev p.look { color: var(--ink); font-weight: 400; margin-bottom: .35rem; }
-  .ev p.exact { font: 400 .9375rem/1.5 var(--r-mono); color: var(--ink-faint); margin-top: .5rem; }
-  .ev-later h3 { color: var(--ink-soft); }
-  .events .wait { color: var(--ink-faint); font: 300 1.1rem/1.5 var(--r-serif); }
-  .ev { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: .4rem 2.2rem; padding: 1.35rem 0 1.5rem; border-top: 1px solid var(--rule); position: relative; }
-  .ev:first-child { border-top: 0; padding-top: .2rem; }
-  /* two to a line where there is room, in time order across and then down */
-  @media (min-width: 1100px) {
-    .events { max-width: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 4rem; }
-    .ev, .ev:first-child { grid-template-columns: 8rem minmax(0, 1fr); gap: .4rem 1.4rem; align-content: start; border-top: 1px solid var(--rule); padding: 1.35rem 0 1.5rem; }
-  }
-  .ev .when { display: block; font: 400 .9375rem/1.5 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); }
-  .ev .when b { display: block; font-weight: 400; color: var(--accent); }
-  .ev h3 { font: 400 1.4rem/1.25 var(--r-serif); margin: 0 0 .35rem; color: var(--ink); }
-  .ev p { font: 300 1.08rem/1.6 var(--r-serif); color: var(--ink-soft); margin: 0; max-width: 40rem; }
-  .ev p.see3d { font: 400 1.0625rem/1.5 'Spectral', 'Spectral Fallback', Georgia, serif; margin: .7rem 0 0; }
-  .see3d a { display: inline-block; padding: .35rem 0; color: var(--accent); text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; }
-  .see3d a:hover, .see3d a:focus-visible { color: var(--ink); }
-  .ev-meteors h3::before, .ev-moon h3::before, .ev-planets h3::before, .ev-sun h3::before, .ev-orbit h3::before { display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; margin-right: .6rem; vertical-align: .08em; content: ''; background: var(--ink-faint); }
-  .ev-moon h3::before { background: #ece7dc; }
-  .ev-planets h3::before { background: var(--accent); }
-  .ev-meteors h3::before { background: transparent; border: 1.5px solid var(--accent); }
-  .ev-sun h3::before { background: transparent; border: 1.5px solid #ece7dc; }
-
-  /* the first list is written by script: reserve enough room that the sections under it start below the fold and do not jump into view */
-  section[aria-labelledby='h-events'] { min-height: 640px; align-content: start; }
-  @media (max-width: 760px) { section[aria-labelledby='h-events'] { min-height: 520px; } }
-  .dusk { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 2rem 3rem; align-items: start; }
-  .rings { display: grid; gap: 1.4rem; }
-  .ring { margin: 0; }
-  .ring[hidden] { display: none; }
-  .ring svg { display: block; width: 100%; height: auto; background: #0e0e10; border: 1px solid var(--rule); border-radius: 4px; }
-  .ring figcaption { font: 300 .98rem/1.45 var(--r-serif); color: var(--ink-faint); margin-top: .6rem; }
-  .ring .sky { fill: #0b0d14; }
-  .ring .grid { stroke: rgba(236, 231, 220, .1); stroke-width: 1; }
-  .ring .horizon { stroke: rgba(236, 231, 220, .45); stroke-width: 2; }
-  .ring text { font: 400 40px 'Spectral', 'Spectral Fallback', Georgia, serif; fill: #ece7dc; }
-  .ring text.ax { font: 400 38px 'IBM Plex Mono', 'Plex Fallback', monospace; fill: #a8a296; }
-  .ring .planet circle { fill: #ffb347; }
-  .ring .moon circle { fill: #ece7dc; }
-  .pl { padding: .9rem 0 1rem; border-top: 1px solid var(--rule); }
-  .pl:first-child { border-top: 0; padding-top: 0; }
-  .pl h3 { font: 400 1.3rem/1.25 var(--r-serif); margin: 0 0 .25rem; color: var(--ink); }
-  .pl .mag { font: 400 .9375rem/1 var(--r-mono); color: var(--accent); letter-spacing: .04em; }
-  .pl p { margin: 0; font: 300 1.05rem/1.5 var(--r-serif); color: var(--ink-soft); }
-  .pl .sub { font: 400 .9375rem/1.5 var(--r-mono); letter-spacing: .03em; color: var(--ink-faint); margin-top: .2rem; }
-
-  .days { max-width: 70rem; }
-  .dy { display: grid; grid-template-columns: 8rem minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.5fr); gap: .3rem 1.6rem; padding: .95rem 0; border-top: 1px solid var(--rule); align-items: start; }
-  .dy h3 { font: 400 .9375rem/1.5 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin: .1rem 0 0; }
-  .dy .cell { margin: 0; font: 300 1.02rem/1.45 var(--r-serif); color: var(--ink-soft); }
-  .dy .cell span:first-child { display: block; font: 400 .9375rem/1.5 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
-  .dy .moonc { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: .8rem; align-items: center; }
-  .dy .moonc .mt { display: block; font: 300 1.02rem/1.45 var(--r-serif); text-transform: none; letter-spacing: 0; color: var(--ink-soft); }
-  svg.moon .dark { fill: #14161f; stroke: #2c3145; }
-  svg.moon .lit { fill: #ece7dc; }
-
-  table.met th, table.met td, table.ecl th, table.ecl td { text-align: left; }
-  table.met { width: 100%; border-collapse: collapse; min-width: 44rem; }
-  table.ecl { width: 100%; border-collapse: collapse; min-width: 28rem; }
-  table.met th, table.ecl th { font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); padding: 0 1rem .6rem 0; border-bottom: 1px solid var(--rule); }
-  table.met tbody th, table.ecl tbody th { font: 400 1.05rem/1.4 var(--r-serif); text-transform: none; letter-spacing: 0; color: var(--ink); border-bottom: 1px solid var(--rule); padding: .65rem 1rem .65rem 0; }
-  table.met td, table.ecl td { font: 300 1.02rem/1.4 var(--r-serif); color: var(--ink-soft); padding: .65rem 1rem .65rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
-  table.met tr.on th { color: var(--accent); }
-  table.met tr.on th::after { content: ' · active now'; font: 400 .9375rem/1 var(--r-mono); letter-spacing: .04em; color: var(--accent); }
-  .swipe { display: none; font: 400 1.0625rem/1.4 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--accent); margin: 0; }
-  .table-scroll { background: linear-gradient(to right, #0b0b0c 30%, transparent), linear-gradient(to left, #0b0b0c 30%, transparent) 100% 0, radial-gradient(farthest-side at 0 50%, rgba(233,196,138,.28), transparent), radial-gradient(farthest-side at 100% 50%, rgba(233,196,138,.28), transparent) 100% 0; background-repeat: no-repeat; background-size: 2.4rem 100%, 2.4rem 100%, .9rem 100%, .9rem 100%; background-attachment: local, local, scroll, scroll; }
-  .fine { font: 300 .98rem/1.55 var(--r-serif); color: var(--ink-faint); max-width: 48rem; margin: 0; }
-  .how .prose { max-width: 44rem; }
-
-  @media (max-width: 700px) { .swipe { display: block; } }
-  @media (max-width: 760px) {
-    .ev { grid-template-columns: minmax(0, 1fr); gap: .35rem; }
-    .dusk { grid-template-columns: minmax(0, 1fr); }
-    .dy { grid-template-columns: minmax(0, 1fr); gap: .5rem; padding: 1.1rem 0; }
-    .dy .cell span:first-child { display: inline; margin-right: .6rem; }
-    .dy .moonc { grid-template-columns: 34px minmax(0, 1fr); }
-  }
-</style>
