@@ -45,13 +45,13 @@
   },
   "modified": {
    "first-look": "2026-12-23",
-   "how-it-works": "2026-12-25",
+   "how-it-works": "2026-12-26",
    "lesson": "2026-12-22",
    "the-frontier": "2026-12-22"
   },
   "seal": {
    "first-look": "d99185e5b4bf",
-   "how-it-works": "701e57ffac0f",
+   "how-it-works": "ea945db16870",
    "lesson": "83c28e22e718",
    "the-frontier": "d6f731c93b60"
   }
@@ -157,12 +157,12 @@
    "lesson": "2026-11-10"
   },
   "modified": {
-   "first-look": "2026-12-23",
+   "first-look": "2026-12-26",
    "how-it-works": "2026-12-23",
    "lesson": "2026-12-22"
   },
   "seal": {
-   "first-look": "2590fa5895c1",
+   "first-look": "91a70ccbbd37",
    "how-it-works": "d9aa8cdde32d",
    "lesson": "452390c6a172"
   }
@@ -273,12 +273,12 @@
   "modified": {
    "first-look": "2026-12-23",
    "how-it-works": "2026-12-22",
-   "lesson": "2026-12-22"
+   "lesson": "2026-12-26"
   },
   "seal": {
    "first-look": "b2e81701d60a",
    "how-it-works": "5429ce96aa09",
-   "lesson": "9dbccc53947a"
+   "lesson": "ca976b1ec5c7"
   }
  },
  "finding-neptune": {
@@ -461,12 +461,12 @@
   },
   "modified": {
    "first-look": "2026-12-22",
-   "how-it-works": "2026-12-23",
+   "how-it-works": "2026-12-26",
    "lesson": "2026-12-22"
   },
   "seal": {
    "first-look": "890b88a890dd",
-   "how-it-works": "47ad0d328084",
+   "how-it-works": "d86bb0e6a102",
    "lesson": "99e60068b7e3"
   }
  },
@@ -478,12 +478,12 @@
    "lesson": "2026-11-11"
   },
   "modified": {
-   "first-look": "2026-12-22",
+   "first-look": "2026-12-26",
    "how-it-works": "2026-12-23",
    "lesson": "2026-11-15"
   },
   "seal": {
-   "first-look": "f868fb490936",
+   "first-look": "68c1a75ab140",
    "how-it-works": "bf75d7281104",
    "lesson": "1c6ef38f3264"
   }
@@ -534,13 +534,13 @@
   },
   "modified": {
    "first-look": "2026-12-22",
-   "how-it-works": "2026-12-23",
+   "how-it-works": "2026-12-26",
    "lesson": "2026-12-22",
    "the-physics": "2026-12-23"
   },
   "seal": {
    "first-look": "f9f980ac0132",
-   "how-it-works": "008bf259a576",
+   "how-it-works": "60f5700f57b2",
    "lesson": "67cbdd731092",
    "the-physics": "5b5a5b848f6b"
   }
@@ -554,13 +554,13 @@
    "the-physics": "2026-11-14"
   },
   "modified": {
-   "first-look": "2026-12-23",
+   "first-look": "2026-12-26",
    "how-it-works": "2026-12-23",
    "lesson": "2026-12-22",
    "the-physics": "2026-12-23"
   },
   "seal": {
-   "first-look": "7fac73b08aac",
+   "first-look": "a0024f3993c4",
    "how-it-works": "66e414f0cd47",
    "lesson": "6778368b3982",
    "the-physics": "bfcd627e7a16"
@@ -615,12 +615,12 @@
   "modified": {
    "first-look": "2026-12-22",
    "how-it-works": "2026-12-25",
-   "lesson": "2026-12-22"
+   "lesson": "2026-12-26"
   },
   "seal": {
    "first-look": "68670fb22f64",
    "how-it-works": "096157910876",
-   "lesson": "486ee698d58e"
+   "lesson": "2b344d349cb0"
   }
  },
  "inside-planets-and-magnetic-shields": {
@@ -670,12 +670,12 @@
    "lesson": "2026-11-10"
   },
   "modified": {
-   "first-look": "2026-12-24",
+   "first-look": "2026-12-26",
    "how-it-works": "2026-12-23",
    "lesson": "2026-11-15"
   },
   "seal": {
-   "first-look": "f074004cb969",
+   "first-look": "6c7567126bd1",
    "how-it-works": "9f976e251cef",
    "lesson": "a924b343ef1d"
   }
@@ -783,12 +783,12 @@
   "modified": {
    "first-look": "2026-12-22",
    "how-it-works": "2026-12-23",
-   "lesson": "2026-12-22"
+   "lesson": "2026-12-26"
   },
   "seal": {
    "first-look": "a978c227abc0",
    "how-it-works": "d90da36c19d0",
-   "lesson": "c27a48483126"
+   "lesson": "a30b593382e9"
   }
  },
  "magnetars-and-gamma-ray-bursts": {
@@ -858,13 +858,13 @@
   },
   "modified": {
    "first-look": "2026-12-23",
-   "how-it-works": "2026-12-22",
+   "how-it-works": "2026-12-26",
    "lesson": "2026-12-22",
    "the-physics": "2026-12-23"
   },
   "seal": {
    "first-look": "dc9d01a9fb76",
-   "how-it-works": "3a98d74a4390",
+   "how-it-works": "02c7ff2b2c5e",
    "lesson": "e010ad41ce9e",
    "the-physics": "044f0208535c"
   }
@@ -897,13 +897,13 @@
   },
   "modified": {
    "first-look": "2026-12-22",
-   "how-it-works": "2026-12-23",
+   "how-it-works": "2026-12-26",
    "lesson": "2026-12-22",
    "the-physics": "2026-12-23"
   },
   "seal": {
    "first-look": "7c1d7932d64a",
-   "how-it-works": "34d30b8915df",
+   "how-it-works": "cae02df98bf0",
    "lesson": "41d5bd96cbda",
    "the-physics": "105cdcac2a0d"
   }
@@ -1199,12 +1199,12 @@
   },
   "modified": {
    "first-look": "2026-12-23",
-   "how-it-works": "2026-12-22",
+   "how-it-works": "2026-12-26",
    "lesson": "2026-12-22"
   },
   "seal": {
    "first-look": "2fa9eb1c573a",
-   "how-it-works": "8e771321d143",
+   "how-it-works": "10164aac4b0c",
    "lesson": "b13ba1ece65e"
   }
  },
@@ -1462,14 +1462,14 @@
    "lesson": "2026-11-10"
   },
   "modified": {
-   "first-look": "2026-12-23",
+   "first-look": "2026-12-26",
    "how-it-works": "2026-12-23",
-   "lesson": "2026-12-22"
+   "lesson": "2026-12-26"
   },
   "seal": {
-   "first-look": "5d7651692c0c",
+   "first-look": "f4ba566bf49a",
    "how-it-works": "e8416c7de5c5",
-   "lesson": "54f415d46a3a"
+   "lesson": "33112a29065f"
   }
  },
  "the-moon": {
@@ -1556,12 +1556,12 @@
   },
   "modified": {
    "first-look": "2026-12-25",
-   "how-it-works": "2026-12-25",
+   "how-it-works": "2026-12-26",
    "lesson": "2026-12-25"
   },
   "seal": {
    "first-look": "c9ed08d44549",
-   "how-it-works": "fa3d66786844",
+   "how-it-works": "85ca898853e6",
    "lesson": "d3ddba8cc744"
   }
  },
@@ -1627,12 +1627,12 @@
    "lesson": "2026-11-10"
   },
   "modified": {
-   "first-look": "2026-12-23",
+   "first-look": "2026-12-26",
    "how-it-works": "2026-12-24",
    "lesson": "2026-12-22"
   },
   "seal": {
-   "first-look": "896d6bb1764e",
+   "first-look": "1965c4b60a5b",
    "how-it-works": "a19c0bedef68",
    "lesson": "36bb29a7c544"
   }
@@ -1646,12 +1646,12 @@
   },
   "modified": {
    "first-look": "2026-12-23",
-   "how-it-works": "2026-12-22",
+   "how-it-works": "2026-12-26",
    "lesson": "2026-12-22"
   },
   "seal": {
    "first-look": "726114dff20e",
-   "how-it-works": "5e67ee2a2c76",
+   "how-it-works": "52c44a23dd23",
    "lesson": "6e4189a3db98"
   }
  },
@@ -1777,12 +1777,12 @@
    "lesson": "2026-11-10"
   },
   "modified": {
-   "first-look": "2026-12-25",
+   "first-look": "2026-12-26",
    "how-it-works": "2026-12-23",
    "lesson": "2026-11-10"
   },
   "seal": {
-   "first-look": "cbea1b48d33f",
+   "first-look": "93618c7e0bee",
    "how-it-works": "69a67236a203",
    "lesson": "3b440a97a7dc"
   }
@@ -1872,12 +1872,12 @@
   "modified": {
    "first-look": "2026-12-23",
    "how-it-works": "2026-12-23",
-   "lesson": "2026-12-22"
+   "lesson": "2026-12-26"
   },
   "seal": {
    "first-look": "f6930157d990",
    "how-it-works": "060e0c00bb6c",
-   "lesson": "7446ff08ee1a"
+   "lesson": "e94a98955e44"
   }
  },
  "when-galaxies-collide": {
