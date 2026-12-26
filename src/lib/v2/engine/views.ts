@@ -26,7 +26,7 @@ export interface View {
     | { kind: 'rings'; radii: number; lift: number; round: number }
     | { kind: 'pair'; radii: number; off: number /* times the distance between them */ }
     | { kind: 'spot'; height: number /* km straight above Jupiter's Great Red Spot */ }
-    | { kind: 'shadow'; radii: number /* from the Earth's middle, straight over where the Moon's shadow falls */; run: number /* minutes before the view's time that the shadow starts running in */; out: number /* and minutes after it that it can be run on for */ }
+    | { kind: 'shadow'; moon?: string /* whose shadow, if not the Moon's */; earthward?: boolean /* stand toward the Earth, as a telescope looks, not straight over it */; radii: number /* from the planet's middle */; run: number /* minutes before the view's time that the shadow starts running in */; out: number /* and minutes after it that it can be run on for */ }
     | { kind: 'transit' /* from beside the Earth, straight at the Sun */ }
     | { kind: 'shade'; km: number /* out along the planet's shadow, looking back past it at the Sun and the Earth */ }
     | { kind: 'craft' /* where a spacecraft was, looking at the subject */ }
@@ -40,6 +40,7 @@ export const VIEWS: View[] = [
   { id: 'venus-transit', name: 'Transit of Venus', line: 'Transit of Venus, 2012', from: 'earth', at: 'sun', lens: 0.74, time: '2012-06-06T01:29:00Z', why: 'On 6 June 2012 Venus crossed the face of the Sun, and will not again until 2117. It looked this small: about a thirtieth of the Sun’s width', aside: 'The Sun is drawn plain, without the spots it had that day. Never look at the real Sun without proper eye protection', stand: { kind: 'transit' } },
   { id: 'earth-smiled', name: 'The day the Earth smiled', line: 'Earth from Saturn, 2013', from: 'saturn', at: 'earth', lens: 17, time: '2013-07-19T21:27:00Z', why: 'On 19 July 2013 Cassini looked back past Saturn at the Earth, and people on it were asked to wave', aside: 'The place we stand is ours, not Cassini’s, and the light on Saturn is our drawing', stand: { kind: 'shade', km: 1_200_000 } },
   { id: 'pale-blue-dot', name: 'Pale Blue Dot', line: 'Earth from Voyager 1, 1990', from: 'craft:voyager-1', at: 'earth', lens: 2.6, time: '1990-02-14T04:48:00Z', why: 'On 14 February 1990 Voyager 1 turned round, 6 billion km out, and photographed the Earth: a point smaller than one dot of its picture', aside: 'We draw the point large enough to see, and none of the streaks of light in the photograph. The other points are planets and the Sun', stand: { kind: 'craft' } },
+  { id: 'io-shadow', name: 'Io’s shadow on Jupiter', line: 'Io’s shadow, 27 December 2026', from: 'jupiter', at: 'jupiter', lens: 0.95, time: '2026-12-27T20:09:00Z', why: 'On 27 December 2026 Io’s shadow crosses the middle of Jupiter. From the Earth it is seen there at about 20:47 UTC, as its light takes 39 minutes to reach us', aside: 'We look from the Earth’s side, far nearer than any telescope. Jupiter’s clouds are our usual picture, not that night’s', stand: { kind: 'shadow', moon: 'io', earthward: true, radii: 150, run: 55, out: 60 } },
   { id: 'great-red-spot', line: 'The Great Red Spot', name: 'Great Red Spot', from: 'jupiter', at: 'jupiter', lens: 55, why: 'A storm wider than the Earth, 21 degrees south of Jupiter’s equator', stand: { kind: 'spot', height: 41_000 } },
   { id: 'saturn-rings', line: 'Under the rings', name: 'Under Saturn’s rings', from: 'saturn', at: 'saturn', lens: 62, why: 'The rings are 270,000 km across, and mostly only about 10 m thick', stand: { kind: 'rings', radii: 2.5, lift: 7, round: 62 } },
   { id: 'jupiter-from-io', line: 'Seen from Io', name: 'Jupiter from Io', from: 'io', at: 'jupiter', lens: 42, orbitHours: 42.5, why: 'From Io, Jupiter is nearly forty full Moons wide', stand: { kind: 'horizon', height: 1800, above: 14, low: 3 } },
@@ -98,10 +99,10 @@ export function standAt(v: View, w: Where): Stand {
   }
   if (s.kind === 'shadow') {
     // where the line from the Sun through the Moon meets the ground (or passes closest to it)
-    const moon = w.pos('moon'), d = norm(sub(moon, w.sun())), R = w.radius(v.from);
+    const moon = w.pos(s.moon ?? 'moon'), d = norm(sub(moon, w.sun())), R = w.radius(v.from);
     const t = dot(sub(from, moon), d), near = add(moon, scale(d, t)), miss = len(sub(near, from));
     const spot = miss < R ? sub(near, scale(d, Math.sqrt(R * R - miss * miss))) : near;
-    const out = norm(sub(spot, from));
+    const out = norm(sub(s.earthward ? w.pos('earth') : spot, from));
     return { eye: add(from, scale(out, R * s.radii)), look: scale(out, -1), up: square(w.north, out, w.north) };
   }
   if (s.kind === 'transit') {
