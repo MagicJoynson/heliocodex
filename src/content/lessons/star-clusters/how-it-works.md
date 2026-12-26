@@ -1,6 +1,7 @@
 ---
 lastChecked: 2026-12-22
 sources:
+  - { label: "Melis and others 2014, Science 345, 1029 (the distance of the Pleiades)", url: "https://doi.org/10.1126/science.1256101" }
   - { label: "NASA, Hubble's star clusters", url: "https://science.nasa.gov/mission/hubble/science/universe-uncovered/hubble-star-clusters/" }
   - { label: "NASA, Messier 45 (the Pleiades)", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-45/" }
   - { label: "NASA, Messier 13", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-13/" }
@@ -36,7 +37,7 @@ A star cluster is a group of stars that formed from the same cloud and are held 
 
 **Open clusters.** What is left is an open cluster: stars far enough apart to be picked out one by one. As the cluster goes round the galaxy, the pull of things it passes tugs stars loose, and in time it comes apart. That fits with open clusters being mostly young. The Sun may have begun in one and now travels alone.
 
-The Pleiades are the best known. The cluster is roughly 445 light years away, though that figure is not agreed by everyone, and it holds over a thousand stars. A handful of bright ones give it its shape in the sky. Galileo was the first to look at it through a telescope.
+The Pleiades are the best known. The cluster is about 444 light years away, as radio telescopes measured it in 2014 after years of disagreement, and it holds over a thousand stars. A handful of bright ones give it its shape in the sky. Galileo was the first to look at it through a telescope.
 
 **Globular clusters.** A globular cluster is a different thing: far more stars, far closer together, pulled into a ball by their combined gravity. That strong grip is why globular clusters do not break up. M13, in the constellation Hercules, is one that binoculars will show. It is 25,000 light years away and holds over 100,000 stars. Near its middle the stars are about a hundred times more crowded than they are round the Sun, close enough that two can sometimes collide and make a new star.
 
@@ -51,4 +52,4 @@ Old stars are mostly reddish, the hot blue ones having burnt out long ago, so a 
 
 **Still being worked out.** For a long time every star in a cluster was taken to be the same age. Hubble found clusters that hold several generations of stars. How a cluster comes to make stars more than once is still being studied.
 
-**What the 3D view shows.** Among the stars of the night sky, the bright stars of the Pleiades are drawn at their measured places in the direction of Taurus. The catalogue used here puts them between about 370 and 410 light years out, nearer than NASA's 445, which shows how unsettled that distance has been. Move the view round and the constellations change shape, but the Pleiades stay bunched, because they really are close together in space. The fainter members are below what the catalogue here holds. Globular clusters are too far away to appear in this view.
+**What the 3D view shows.** Among the stars of the night sky, the bright stars of the Pleiades are drawn in the direction of Taurus, 444 light years away. The stars are drawn around that one measured distance; how near or far each one sits within the cluster is our drawing, because the catalogue's own distances would string them out far deeper than the cluster is wide. Move the view round and the constellations change shape, but the Pleiades stay bunched, because they really are close together in space. The fainter members are below what the catalogue here holds. Globular clusters are too far away to appear in this view.

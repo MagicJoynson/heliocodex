@@ -4,7 +4,8 @@ sources:
   - { label: "HYG star database v4.4, David Nash", url: "https://codeberg.org/astronexus/hyg" }
   - { label: "NASA Space Place, What are constellations?", url: "https://spaceplace.nasa.gov/constellations/en/" }
   - { label: "Schiller and Przybilla, Quantitative spectroscopy of Deneb (Proceedings of Science, NIC IX): 761 ± 63 parsecs", url: "https://pos.sissa.it/028/174/pdf" }
-  - { label: "NASA, Messier 45, the Pleiades (about 445 light years)", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-45/" }
+  - { label: "NASA, Messier 45, the Pleiades", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-45/" }
+  - { label: "Melis and others 2014, Science 345, 1029 (the distance of the Pleiades)", url: "https://doi.org/10.1126/science.1256101" }
 questions:
   - kind: recall
     q: "How far away is Sirius, the brightest star in the night sky?"
@@ -37,7 +38,7 @@ That is why the patterns are not real groups. The three stars of Orion's Belt si
 
 <figure class="photo">
   <img src="/img/learn/pleiades-eso.jpg" alt="A tight bunch of bright blue-white stars among many fainter ones." width="1100" height="963" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> Now and then a group is real. The stars of the Pleiades, the blue bunch in the middle, were born together and travel together, about 440 light years away. Credit: ESO/S. Brunier, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> Now and then a group is real. The stars of the Pleiades, the blue bunch in the middle, were born together and travel together, about 444 light years away. Credit: ESO/S. Brunier, CC BY 4.0.</figcaption>
 </figure>
 
 Every star you can see by eye belongs to our own galaxy, the Milky Way, and almost all of them are in our own small part of it. Nine in ten are within 1,000 light years. The galaxy is 100,000 light years across.

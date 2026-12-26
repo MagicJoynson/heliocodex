@@ -1,4 +1,5 @@
 import { figcap } from '../figcap';
+import { PLEIADES_PC, PLEIADES_LY } from './pleiades';
 import { sheet, head, type Cell } from '../record';
 import { barHtml } from '../object-bar';
 import { SUN_WIDTH_KM, SUN_RADIUS_KM } from '../sun';
@@ -122,8 +123,9 @@ export function round2(n: number): string {
   return nf(r, r < 10 ? (r < 1 ? 2 : 1) : 0);
 }
 
-/** A distance in light years: two decimals under 10, so the nearest stars agree everywhere, otherwise two significant digits. */
-export const fmtLy = (n: number) => (n < 10 ? n.toFixed(2) : round2(n));
+/** A distance in light years: two decimals under 10, so the nearest stars agree everywhere, otherwise two significant digits.
+ *  The Pleiades' one measured distance is given in full, so that it reads the same here as in the lessons and the 3D view. */
+export const fmtLy = (n: number) => (Math.abs(n - PLEIADES_PC * LY_PER_PC) < 0.5 ? String(PLEIADES_LY) : n < 10 ? n.toFixed(2) : round2(n));
 
 /** How far to trust a distance measured by Hipparcos, which grows worse with distance. */
 export function distanceNote(pc: number): string {
@@ -160,6 +162,8 @@ export interface PageStar extends Star {
   slug: string;
   dir: [number, number, number];
   constellation: string;
+  /** A Pleiades star is given the cluster's distance; this is what the catalogue gives it alone, in light years. */
+  ownLy?: number;
   /** Its place among the stars by brightness in our sky, counting each star system once. */
   rank?: number;
   /** For a star listed only as the second star of a named one: that star's name and page. */
@@ -208,7 +212,9 @@ export function starPage(star: PageStar, finder = ''): { html: string; title: st
   const hasColour = star.bv !== null && star.bv !== undefined && !Number.isNaN(star.bv);
   const { kelvin, byType, typeK, reddened, fromColour } = surfaceTemperature(star), rgb = (hasColour ? tint(star.bv) : [236, 231, 220]).join(',');
   const { colour, stage, type: spect } = reading(star.spect, star.bv, star.distPc), modern = MODERN[star.slug];
-  const doubt = modern?.note ?? DISTANCE_NOTES[star.slug] ?? distanceNote(star.distPc);
+  const doubt = star.ownLy !== undefined
+    ? `It is one of the Pleiades, so it is given the cluster’s distance, measured by radio telescopes (Melis and others, 2014). The Hipparcos satellite gives this star alone ${fmtLy(star.ownLy)} light years, and it is known to have placed the cluster too near.`
+    : modern?.note ?? DISTANCE_NOTES[star.slug] ?? distanceNote(star.distPc);
   const rank = star.rank ?? star.index + 1, byEye = star.appMag <= 6.5, onChart = star.appMag < 4.5, lum = star.lumSun, n = esc(star.name);
   const unnamed = !star.proper && !star.catalogue && !star.hip && !star.hd, called = unnamed ? 'This star' : n, it = unnamed ? 'this star' : n;
   const mate = star.companionOf ? `<a href="${star.companionOf.href}">${esc(star.companionOf.name)}</a>` : '';

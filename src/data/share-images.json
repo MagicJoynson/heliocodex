@@ -1561,7 +1561,7 @@
  },
  "/stars/alcyone": {
   "src": "/img/share/stars/alcyone.jpg",
-  "alt": "Alcyone, drawn as a glow in its own colour, 400 light years away",
+  "alt": "Alcyone, drawn as a glow in its own colour, 444 light years away",
   "from": "drawn",
   "mode": "drawn"
  },
@@ -2149,7 +2149,7 @@
  },
  "/stars/atlas": {
   "src": "/img/share/stars/atlas.jpg",
-  "alt": "Atlas, drawn as a glow in its own colour, 380 light years away",
+  "alt": "Atlas, drawn as a glow in its own colour, 444 light years away",
   "from": "drawn",
   "mode": "drawn"
  },
@@ -2233,7 +2233,7 @@
  },
  "/stars/electra": {
   "src": "/img/share/stars/electra.jpg",
-  "alt": "Electra, drawn as a glow in its own colour, 400 light years away",
+  "alt": "Electra, drawn as a glow in its own colour, 444 light years away",
   "from": "drawn",
   "mode": "drawn"
  },
@@ -2389,7 +2389,7 @@
  },
  "/stars/maia": {
   "src": "/img/share/stars/maia.jpg",
-  "alt": "Maia, drawn as a glow in its own colour, 380 light years away",
+  "alt": "Maia, drawn as a glow in its own colour, 444 light years away",
   "from": "drawn",
   "mode": "drawn"
  },
@@ -2599,7 +2599,7 @@
  },
  "/stars/merope": {
   "src": "/img/share/stars/merope.jpg",
-  "alt": "Merope, drawn as a glow in its own colour, 380 light years away",
+  "alt": "Merope, drawn as a glow in its own colour, 444 light years away",
   "from": "drawn",
   "mode": "drawn"
  },
@@ -2707,7 +2707,7 @@
  },
  "/stars/taygeta": {
   "src": "/img/share/stars/taygeta.jpg",
-  "alt": "Taygeta, drawn as a glow in its own colour, 410 light years away",
+  "alt": "Taygeta, drawn as a glow in its own colour, 444 light years away",
   "from": "drawn",
   "mode": "drawn"
  },
@@ -3145,7 +3145,7 @@
  },
  "/stars/pleione": {
   "src": "/img/share/stars/pleione.jpg",
-  "alt": "Pleione, drawn as a glow in its own colour, 380 light years away",
+  "alt": "Pleione, drawn as a glow in its own colour, 444 light years away",
   "from": "drawn",
   "mode": "drawn"
  },
@@ -3241,7 +3241,7 @@
  },
  "/stars/celaeno": {
   "src": "/img/share/stars/celaeno.jpg",
-  "alt": "Celaeno, drawn as a glow in its own colour, 380 light years away",
+  "alt": "Celaeno, drawn as a glow in its own colour, 444 light years away",
   "from": "drawn",
   "mode": "drawn"
  },
@@ -3301,7 +3301,7 @@
  },
  "/stars/asterope": {
   "src": "/img/share/stars/asterope.jpg",
-  "alt": "Asterope, drawn as a glow in its own colour, 370 light years away",
+  "alt": "Asterope, drawn as a glow in its own colour, 444 light years away",
   "from": "drawn",
   "mode": "drawn"
  },

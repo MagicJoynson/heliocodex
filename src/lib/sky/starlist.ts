@@ -1,6 +1,7 @@
 // Read at build time only: every star in the star file's list, with its name, its page and where it is.
 import { readFileSync } from 'node:fs';
-import { type Star, type PageStar, slugOf, nameOf, starHref, MODERN } from './star';
+import { type Star, type PageStar, slugOf, nameOf, starHref, MODERN, LY_PER_PC } from './star';
+import { pleiadesOff, PLEIADES_PC } from './pleiades';
 
 export type { PageStar };
 
@@ -34,7 +35,14 @@ export function allStars(): PageStar[] {
     }
     // the star file's frame has y to the ecliptic pole; the sky sums want z there
     const x = bin.readFloatLE(s.index * 20), y = bin.readFloatLE(s.index * 20 + 4), z = bin.readFloatLE(s.index * 20 + 8), r = Math.hypot(x, y, z);
-    out.push({ ...s, slug, name, dir: [x / r, -z / r, y / r], constellation });
+    // a star of the Pleiades is given the cluster's one distance, as the 3D view draws it, with its own figure kept beside
+    let ownLy: number | undefined;
+    if (pleiadesOff(x, y, z) !== null) {
+      ownLy = s.distPc * LY_PER_PC;
+      const grow = (PLEIADES_PC / s.distPc) ** 2;
+      s.lumSun *= grow; s.absMag -= 2.5 * Math.log10(grow); s.distPc = PLEIADES_PC;
+    }
+    out.push({ ...s, slug, name, dir: [x / r, -z / r, y / r], constellation, ownLy });
   }
   // a star with no name or number that sits right beside a named one is that star's companion
   const titled = out.filter((s) => s.proper || s.catalogue);
