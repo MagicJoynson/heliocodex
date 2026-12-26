@@ -92,10 +92,17 @@ const shortScopes = {
   transform: (code) => (code.includes('data-astro-cid-') ? { code: code.replace(SCOPE, short), map: null } : null),
 };
 
+// Astro puts a style sheet under 4,096 bytes into the page itself. Judge that on the sheet as it would be with the names
+// written out, so the shorter names never slip one inline: that would pass the budget without making the page lighter.
+const writtenOut = (css) => Buffer.byteLength(css.toString()
+  .replace(/var\(--serif\)/g, 'Spectral,Spectral Fallback,Georgia,serif')
+  .replace(/var\(--mono\)/g, 'IBM Plex Mono,Plex Fallback,ui-monospace,monospace')
+  .replace(/data-z[a-z0-9]{5}/g, 'data-astro-cid-xxxxxxxx'));
+
 export default defineConfig({
   // The picture viewer stays a file of its own: written into the page it would need one more hash in the security header, which is nearly full.
   // So does the smallest maths face: written into the stylesheet, every equation page would carry it, and few use it.
-  vite: { plugins: [shortScopes], css: { postcss: { plugins: [woff2Only] } }, build: { assetsInlineLimit: (file) => (/OpenPhoto|KaTeX_/.test(file) ? false : undefined) } },
+  vite: { plugins: [shortScopes], css: { postcss: { plugins: [woff2Only] } }, build: { assetsInlineLimit: (file, content) => (/OpenPhoto|KaTeX_/.test(file) ? false : file.endsWith('.css') ? writtenOut(content) < 4096 : undefined) } },
   site: 'https://heliocodex.com',
   output: 'static',
   trailingSlash: 'never',
