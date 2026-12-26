@@ -262,6 +262,12 @@ export function createStarClose(scene: THREE.Scene, far: number, under: HTMLElem
       return faces;
     }
     say(words.star, tall ? `${name}\n${width}` : `${name}: ${width}`, under < foot ? [cx, under] : null);
+    // on a narrow window the distance panel at the foot can reach under the middle: the line moves clear of it
+    const panel = document.querySelector('.readout')?.getBoundingClientRect();
+    if (under < foot && panel && panel.width) {
+      const half = words.star.offsetWidth / 2, tallBy = words.star.offsetHeight;
+      if (cx - half < panel.right + 8 && under + tallBy > panel.top) say(words.star, words.star.textContent!, [panel.right + 8 + half, under]);
+    }
     const at = under + (tall ? 42 : 24);
     if (at + 44 < viewH - 48) {
       button.style.display = 'block';
