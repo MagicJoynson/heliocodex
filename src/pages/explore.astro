@@ -512,12 +512,13 @@ import { groups } from '../lib/nav';
       const kinds: Record<string, string> = {}; // what each result is, shown beside its name
       // what the place you are at is drawn from: measured, reconstructed or illustrative. Only close to a body; far out the place's own note says it
       const noSize = new Set<string>();
-      const drawnLine = (r: { far?: boolean; mode: string; alt?: number; starDisc?: 'measured' | 'estimated'; starMottled?: boolean; starBy?: string }): { kind: DrawnKind; head: string; full: string; tag?: string } | null => {
+      const drawnLine = (r: { far?: boolean; mode: string; alt?: number; starDisc?: 'measured' | 'estimated'; starMottled?: boolean; starBy?: string }): { kind: DrawnKind; head: string; full: string; tag?: string; /** said where the rest shows, not on a phone's top line */ quiet?: boolean } | null => {
         const id = focusId || world?.focus.id || '';
         const star = id.startsWith('star:');
         // a star is always "far" from the Sun, so it counts as near when you are within 50 light years of it
         if (!id || (r.mode !== 'free' && r.mode !== 'orbit') || (star ? !r.starDisc && (r.alt ?? Infinity) > 50 * LY : r.far)) return null;
         const d = star ? (r.starDisc ? drawnStarDisc(r.starDisc, !!r.starMottled, r.starBy) : DRAWN_STAR) : DRAWN[id] ?? (noSize.has(id) ? DRAWN_POINT : kinds[id] && /^(Moon of|Dwarf|Asteroid|Comet|Small)/.test(kinds[id]) ? DRAWN_PLAIN : undefined);
+        if (id === 'titan' && !world?.titanGround) return { kind: 'illustrative', quiet: true, head: `${KIND_LABEL.illustrative} · haze, after Cassini`, full: 'Illustrative: our drawing of the haze that hides Titan’s ground, coloured after Cassini’s photograph. See the ground shows the map underneath.' };
         return d ? { kind: d.kind, tag: (d as { tag?: string }).tag, head: `${KIND_LABEL[d.kind]} · ${d.short}`, full: `${KIND_LABEL[d.kind]}: ${d.line.charAt(0).toLowerCase()}${d.line.slice(1)}.` } : null;
       };
       // one unit for the whole of a trip, so the figure can be watched: light years a second between the stars, times light speed nearer home
@@ -730,7 +731,7 @@ import { groups } from '../lib/nav';
               if (r.mode === 'free') $('r-k2').textContent = `${r.speed > 0.5 ? 'Flying' : 'Looking around'} · ${$('r-k2').textContent}`;
             }
             { // the phone's place line: whether the look is ours, then how far, or how fast while you fly
-              const looks = r.illustrative || world?.ringSystem || (world?.planetSystem && world.besidePlanet) ? 'Artist’s impression' : world?.planetSystem ? 'Looks are guesses' : drawnLine(r)?.kind === 'illustrative' ? 'Illustrative' : drawnLine(r)?.tag ? drawnLine(r)!.tag! : r.note?.startsWith('This ground is generated') ? 'Generated ground' : r.note?.includes('It is a model') ? 'A model' : r.note?.startsWith('The Kuiper belt is drawn from a model') ? 'Kuiper belt: a model' : '';
+              const looks = r.illustrative || world?.ringSystem || (world?.planetSystem && world.besidePlanet) ? 'Artist’s impression' : world?.planetSystem ? 'Looks are guesses' : drawnLine(r)?.quiet ? '' : drawnLine(r)?.kind === 'illustrative' ? 'Illustrative' : drawnLine(r)?.tag ? drawnLine(r)!.tag! : r.note?.startsWith('This ground is generated') ? 'Generated ground' : r.note?.includes('It is a model') ? 'A model' : r.note?.startsWith('The Kuiper belt is drawn from a model') ? 'Kuiper belt: a model' : '';
               put('place-look', looks); $('place-look').hidden = !looks;
               const off = tie(fmt(r.far ? shown(r.alt) : r.dist));
               // (a moon gone dark says why where its distance usually stands: the distance is still in the panel)
@@ -773,7 +774,7 @@ import { groups } from '../lib/nav';
                 if ((line.dataset.t ?? '') !== text) { line.dataset.t = text; clearTimeout(viewT); if (text) line.textContent = text; line.classList.toggle('show', !!text); if (text) viewT = window.setTimeout(() => line.classList.remove('show'), 9000); } }
               b.hidden = !here || (!beside && r.dist <= 2e8);
               const on = beside ? skyView === 'star' : !!world?.compareOrbit;
-              const sun = $('sys-sun') as HTMLButtonElement; const ringed = here && !!world?.ringSystem; const tail = here && !!world?.tailHere; $('sys-uv').hidden = !tail && !ringed; body.classList.toggle('tail', tail); if (tail) $('sys-uv').setAttribute('aria-pressed', String(!!world?.ultraviolet)); else $('sys-uv').removeAttribute('aria-pressed'); $('sys-uv').textContent = tail ? 'Ultraviolet gas' : 'Star crossing'; sun.dataset.tail = beside && tail ? '1' : ''; const rideHere = here ? world?.rideHere ?? '' : ''; sun.dataset.ride = rideHere; sun.hidden = !beside && !ringed && !rideHere; sun.setAttribute('aria-pressed', String(skyView === 'sun')); sun.textContent = sun.dataset.tail ? 'Whole orbit' : rideHere === 'hd-80606' ? 'Ride past its star' : rideHere === 'kepler-16' ? 'See two suns' : rideHere === 'beta-pictoris' ? 'Through its disc' : rideHere === 'pds-70' ? 'Into the gap' : rideHere === 'wasp-12' ? 'Go round it' : rideHere === 'wasp-76' ? 'Into the dark side' : rideHere ? 'Watch it cross' : ringed ? 'Fly the rings' : skyView === 'sun' ? 'Day side' : 'See our Sun'; if (ringed) b.hidden = false; body.classList.toggle('ringed', !!world?.ringSystem); $('ring-say').hidden = !(r.mode === 'cruise' && world?.amongRings); b.dataset.what = beside ? 'star' : 'orbit'; b.setAttribute('aria-pressed', String(on));
+              const sun = $('sys-sun') as HTMLButtonElement; const ringed = here && !!world?.ringSystem; const tail = here && !!world?.tailHere; const titan = r.mode !== 'cruise' && world?.focus.id === 'titan'; if (!titan && world?.titanGround) world.titanGround = false; $('sys-uv').hidden = !tail && !ringed && !titan; body.classList.toggle('titan', titan); body.classList.toggle('tail', tail); if (tail) $('sys-uv').setAttribute('aria-pressed', String(!!world?.ultraviolet)); else $('sys-uv').removeAttribute('aria-pressed'); $('sys-uv').textContent = titan ? (world?.titanGround ? 'See the haze' : 'See the ground') : tail ? 'Ultraviolet gas' : 'Star crossing'; sun.dataset.tail = beside && tail ? '1' : ''; const rideHere = here ? world?.rideHere ?? '' : ''; sun.dataset.ride = rideHere; sun.hidden = !beside && !ringed && !rideHere; sun.setAttribute('aria-pressed', String(skyView === 'sun')); sun.textContent = sun.dataset.tail ? 'Whole orbit' : rideHere === 'hd-80606' ? 'Ride past its star' : rideHere === 'kepler-16' ? 'See two suns' : rideHere === 'beta-pictoris' ? 'Through its disc' : rideHere === 'pds-70' ? 'Into the gap' : rideHere === 'wasp-12' ? 'Go round it' : rideHere === 'wasp-76' ? 'Into the dark side' : rideHere ? 'Watch it cross' : ringed ? 'Fly the rings' : skyView === 'sun' ? 'Day side' : 'See our Sun'; if (ringed) b.hidden = false; body.classList.toggle('ringed', !!world?.ringSystem); $('ring-say').hidden = !(r.mode === 'cruise' && world?.amongRings); b.dataset.what = beside ? 'star' : 'orbit'; b.setAttribute('aria-pressed', String(on));
               b.textContent = beside ? (on ? 'Day side' : 'See its star') : ringed ? (on ? 'Hide size' : 'Show size') : 'Mercury’s orbit'; }
             body.classList.toggle('far', !!r.far);
             body.classList.toggle('free', r.mode === 'free');
@@ -981,7 +982,7 @@ import { groups } from '../lib/nav';
         ['Asteroids and comets', [['vesta', 'Vesta'], ['juno', 'Juno'], ['psyche', 'Psyche'], ['eros', 'Eros'], ['bennu', 'Bennu'], ['hektor', 'Hektor'], ['chiron', 'Chiron'], ['halley', 'Halley’s Comet'], ['encke', 'Encke']]],
         ['Another planet system', [['sys:trappist-1', 'TRAPPIST-1'], ...'bcdefgh'.split('').map((l) => [`sys:trappist-1.${l}`, `TRAPPIST-1 ${l}`] as [string, string]), ['sys:proxima.b', 'Proxima Centauri b'], ['sys:proxima.d', 'Proxima Centauri d'], ['sys:proxima', 'Proxima Centauri'], ['sys:j1407b', 'J1407b and its rings'], ['sys:51-pegasi.b', '51 Pegasi b'], ['sys:51-pegasi', '51 Pegasi'], ['sys:gj-436.b', 'GJ 436 b and its tail'], ['sys:gj-436', 'GJ 436'], ['sys:hd-80606.b', 'HD 80606 b'], ['sys:hd-80606', 'HD 80606'], ['sys:wd-1856.b', 'WD 1856+534 b'], ['sys:wd-1856', 'WD 1856+534'], ['sys:kepler-16.b', 'Kepler-16 b'], ['sys:kepler-16', 'Kepler-16'], ['sys:beta-pictoris.b', 'Beta Pictoris b'], ['sys:beta-pictoris', 'Beta Pictoris'], ['sys:pds-70.b', 'PDS 70 b'], ['sys:pds-70.c', 'PDS 70 c'], ['sys:pds-70', 'PDS 70'], ['sys:hr-8799.b', 'HR 8799 b'], ['sys:hr-8799', 'HR 8799'], ['sys:kepler-90.h', 'Kepler-90 h'], ['sys:kepler-90', 'Kepler-90'], ['sys:55-cancri.e', '55 Cancri e'], ['sys:55-cancri', '55 Cancri'], ['sys:kepler-11.b', 'Kepler-11 b'], ['sys:kepler-11', 'Kepler-11'], ['sys:hd-189733.b', 'HD 189733 b'], ['sys:hd-189733', 'HD 189733'], ['sys:hd-209458.b', 'HD 209458 b'], ['sys:hd-209458', 'HD 209458'], ['sys:wasp-12.b', 'WASP-12 b'], ['sys:wasp-12', 'WASP-12'], ['sys:wasp-76.b', 'WASP-76 b'], ['sys:wasp-76', 'WASP-76'], ['sys:kepler-186.f', 'Kepler-186 f'], ['sys:kepler-186', 'Kepler-186']]],
         ['Further out', [['solar-system', 'The whole Solar System'], ['oort-cloud', 'The Oort cloud'], ['neighbourhood', 'Our neighbour stars'], ['night-sky', 'Every star you can see'], ['pleiades', 'The Pleiades'], ['orion-nebula', 'The Orion Nebula'], ['milky-way', 'The Milky Way'], ['local-group', 'The Local Group'], ['cosmic-web', 'The cosmic web'], ['cmb', 'The oldest light']]],
-        ['Spacecraft, as we draw them', [['craft:voyager-1', 'Voyager 1'], ['craft:voyager-2', 'Voyager 2'], ['craft:webb', 'Webb']]],
+        ['Spacecraft, as we draw them', [['craft:voyager-1', 'Voyager 1'], ['craft:voyager-2', 'Voyager 2'], ['craft:juno', 'Juno'], ['craft:webb', 'Webb']]],
       ];
       const list = $('goto-list');
       for (const [head, places] of PLACES) {
@@ -1027,7 +1028,7 @@ import { groups } from '../lib/nav';
       let bodyList: [string, string][] = [];
       PLACES.forEach(([head, ps], gi) => { for (const [id] of ps) kinds[id] = gi === 0 ? (id === 'sun' ? 'Star' : 'Planet') : gi === 8 ? 'Place' : gi === 7 ? (id.includes('.') ? 'Planet of another star' : 'Planet system') : gi === 6 ? 'Small body' : gi === 5 ? 'Dwarf planet or moon' : /moons/.test(head) ? 'Moon' : 'Place'; });
       kinds['view:great-red-spot'] = 'Storm on Jupiter';
-      kinds['craft:voyager-1'] = kinds['craft:voyager-2'] = kinds['craft:webb'] = 'Spacecraft';
+      kinds['craft:voyager-1'] = kinds['craft:voyager-2'] = kinds['craft:webb'] = kinds['craft:juno'] = 'Spacecraft';
       import('../data/bodies/index').then(({ allBodies }) => {
         bodyList = allBodies.filter((b) => b.id && b.name).map((b) => [b.id, b.name] as [string, string]);
         const nameOf = new Map(allBodies.map((b) => [b.id, b.name]));
@@ -1109,7 +1110,7 @@ import { groups } from '../lib/nav';
       // while riding, keys and wheel do not steer the map underneath
       addEventListener('keydown', (e) => { if (!world?.ride || e.ctrlKey || e.metaKey || e.altKey || /^F\d/.test(e.key) || (e.target as HTMLElement).closest?.('header, input, .menu')) return; if (e.key === 'Escape') leaveRide(); if (e.key !== 'Tab' && e.key !== 'Enter' && !(e.key === ' ' && (e.target as HTMLElement).closest?.('button, summary'))) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
       $('ride').addEventListener('wheel', (e) => e.stopPropagation());
-      $('sys-uv').addEventListener('click', () => { if (world?.ringSystem) { rideFrom = 'sys-uv'; world.startRide('j1407b').then(rideShow).catch((e) => console.warn('the ride could not start', e)); } else if (world) { world.ultraviolet = !world.ultraviolet; $('sys-uv').setAttribute('aria-pressed', String(world.ultraviolet)); } });
+      $('sys-uv').addEventListener('click', () => { if (world?.focus.id === 'titan') { world.titanGround = !world.titanGround; $('sys-uv').textContent = world.titanGround ? 'See the haze' : 'See the ground'; } else if (world?.ringSystem) { rideFrom = 'sys-uv'; world.startRide('j1407b').then(rideShow).catch((e) => console.warn('the ride could not start', e)); } else if (world) { world.ultraviolet = !world.ultraviolet; $('sys-uv').setAttribute('aria-pressed', String(world.ultraviolet)); } });
       $('sys-compare').addEventListener('click', () => {
         if (!world) return;
         if ($('sys-compare').dataset.what === 'star') { skyView = skyView === 'star' ? 'day' : 'star'; world.seeSky(skyView); }
@@ -1612,6 +1613,8 @@ import { groups } from '../lib/nav';
           }
           if (id.startsWith('star:') && besideDisc && !going) return [MW, [name, null]];
           if ((id.startsWith('star:') || (going && world.focus.id.startsWith('star:'))) && L < 20.5) return going ? (L < 18.7 ? [MW, [NB[0], null]] : [[MW[0], null]]) : (L < 18.7 ? [MW, NB, [name, null]] : [MW, [name, null]]);
+          // the two famous clouds of stars are places of their own, and are named
+          if ((world.focus.id === 'pleiades' || world.focus.id === 'orion-nebula') && L >= 14.5 && L < 18.7) return [MW, [cap(world.focus.name), null]];
           if (L >= 23.7) return [[UN[0], null]];
           // out among the neighbouring galaxies we are no longer in our own
           if (id.startsWith('galaxy:') && !going) return [UN, ['Local Group', 'local-group'], [name.replace(/^The /, ''), null]];
@@ -1909,6 +1912,7 @@ import { groups } from '../lib/nav';
       @media (max-width: 1300px) { .ring-say { bottom: auto; top: calc(var(--top) + 170px); } } /* the trip card has the lower part */
       .sys-sun { top: calc(var(--top) + 164px); }
       .sys-uv { top: calc(var(--top) + 216px); }
+      body.titan #sys-uv { top: auto; bottom: 128px; }
       .sys-sun[hidden] + .sys-uv { top: calc(var(--top) + 164px); }
       .crumbs li.letter > * { text-transform: none; }
       @media (min-width: 601px) { body.sys .gen { max-width: 19rem; } } /* clear of a planet held mid-view */

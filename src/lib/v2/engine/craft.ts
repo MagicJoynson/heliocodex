@@ -5,6 +5,8 @@ import { uv, uniform, vec4, vec3, float, exp, abs, smoothstep, sub as tsub } fro
 import { createKit, type Kit } from './craft-kit';
 import { drawVoyager } from './craft-voyager';
 import { drawWebb } from './craft-webb';
+import { drawJuno } from './craft-juno';
+import juno from '../../../data/juno-orbit.json';
 import table from '../../../data/craft-positions.json';
 import { AU, add, len, norm, scale, sub, cross, dot as dot3, type V3 } from './vec';
 
@@ -26,6 +28,8 @@ interface Spec {
   nearEarth?: boolean;
   /** the day it left the Earth: before that there is nothing to draw */
   launched: string;
+  /** it circles Jupiter, and is drawn only between these days; `why` is said outside them */
+  atJupiter?: { from: string; to: string; why: string };
 }
 const voyager = { draw: drawVoyager, radius: 3, stand: [13, 11] as [number, number], soft: [-0.55, 0.65, -0.55] as V3 };
 const CRAFT: Record<string, Spec> = {
@@ -33,9 +37,49 @@ const CRAFT: Record<string, Spec> = {
   'craft:voyager-2': { name: 'Voyager 2', about: 'The only craft to have visited Uranus and Neptune. Our own drawing from published sizes, where JPL says it is', launched: '1977-08-20', ...voyager },
   // (Webb keeps its shield between itself and the Sun; which way round it is turned about that line changes as it works)
   'craft:webb': { name: 'Webb', about: 'A telescope that stays in the shade of its own sunshield, to keep cold. Our own drawing from published sizes, where JPL says it is', draw: drawWebb, radius: 7, stand: [28, 35], axes: (x, y, z) => [y, scale(x, -1), z], soft: [0.3, 0.8, -0.3], from: [0.2, 0.66, -0.72], nearEarth: true, launched: '2021-12-25' },
+  // (Juno turns to keep its dish on the Earth, which from Jupiter is all but the way to the Sun)
+  'craft:juno': { name: 'Juno', about: 'Circling Jupiter since 2016, on long looping orbits. Our own drawing from published sizes, where JPL says it is', draw: drawJuno, radius: 11, stand: [30, 40], soft: [-0.5, 0.6, -0.55], launched: '2011-08-05', atJupiter: { from: '2016-07-06', to: '2028-09-01', why: 'We draw Juno only at Jupiter, from July 2016 to September 2028, the dates JPL gives its path for' } },
 };
 export const isCraftId = (id: string) => id.startsWith('craft:');
-const flying = (id: string, jd: number) => jd >= Date.parse(CRAFT[id].launched) / 864e5 + 2440587.5;
+const jdOf = (day: string) => Date.parse(day) / 864e5 + 2440587.5;
+const flying = (id: string, jd: number) => { const at = CRAFT[id].atJupiter; return at ? jd >= jdOf(at.from) && jd < jdOf(at.to) : jd >= jdOf(CRAFT[id].launched); };
+/** where Juno is from the middle of Jupiter: round the orbit JPL gives for the nearest date in the table */
+function junoAt(jd: number): V3 {
+  const rows = juno.rows as number[][];
+  let lo = 0, hi = rows.length - 1;
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (rows[m][0] < jd) lo = m; else hi = m; }
+  const [, e, q, inc, node, arg, tp, n] = jd - rows[lo][0] < rows[hi][0] - jd ? rows[lo] : rows[hi];
+  const a = q / (1 - e), rad = Math.PI / 180;
+  let M = (n * (jd - tp) * rad) % (2 * Math.PI);
+  if (M > Math.PI) M -= 2 * Math.PI; else if (M < -Math.PI) M += 2 * Math.PI;
+  // (Newton's way, started at the far end of the orbit, settles even for one this stretched)
+  let E = M > 0 ? Math.PI : -Math.PI;
+  for (let i = 0; i < 40; i++) E -= (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E));
+  const x = a * (Math.cos(E) - e) * 1000, y = a * Math.sqrt(1 - e * e) * Math.sin(E) * 1000;
+  const cw = Math.cos(arg * rad), sw = Math.sin(arg * rad), co = Math.cos(node * rad), so = Math.sin(node * rad), ci = Math.cos(inc * rad), si = Math.sin(inc * rad);
+  const at = [(co * cw - so * sw * ci) * x + (-co * sw - so * cw * ci) * y, (so * cw + co * sw * ci) * x + (-so * sw + co * cw * ci) * y, sw * si * x + cw * si * y];
+  return [at[0], at[2], -at[1]]; // ecliptic to the engine's axes
+}
+/**
+ * The way to the camera from something seen with the Sun behind the viewer: of every level way of looking that puts
+ * `other` inside the box [left, right, bottom, top] of the screen (as tangents from its middle), the one nearest to
+ * looking straight away from the Sun. If there is none, straight away from the Sun.
+ */
+function towardsSunWith(other: V3, sunDir: V3, box: number[]): V3 {
+  const [l, r, b, t] = box, rad = Math.PI / 180;
+  let best: V3 = scale(sunDir, -1), most = 0;
+  for (let pitch = -80; pitch <= 80; pitch += 2) {
+    for (let yaw = 0; yaw < 360; yaw += 2) {
+      const look: V3 = [Math.cos(pitch * rad) * Math.cos(yaw * rad), Math.sin(pitch * rad), Math.cos(pitch * rad) * Math.sin(yaw * rad)];
+      const face = -dot3(look, sunDir), ahead = dot3(other, look);
+      if (face <= most || ahead <= 0) continue;
+      const right = norm(cross(look, [0, 1, 0])), x = dot3(other, right) / ahead, y = dot3(other, cross(right, look)) / ahead;
+      if (x < l || x > r || y < b || y > t) continue;
+      best = look; most = face;
+    }
+  }
+  return scale(best, -1);
+}
 const rows = table.craft as unknown as Record<string, number[][]>;
 /** its row in the table at that date, in metres in the engine's axes; a straight line between rows will do */
 function rowAt(id: string, jd: number): V3 {
@@ -47,9 +91,10 @@ function rowAt(id: string, jd: number): V3 {
   return [at[0], at[2], -at[1]]; // ecliptic to the engine's axes
 }
 
-export function createCraft(o: { scene: THREE.Object3D; earth: () => V3 }) {
+export function createCraft(o: { scene: THREE.Object3D; earth: () => V3; jupiter: () => V3 }) {
   /** where it is from the Sun */
   function placeAt(id: string, jd: number): V3 {
+    if (CRAFT[id].atJupiter) return add(o.jupiter(), junoAt(jd));
     if (!CRAFT[id].nearEarth) return rowAt(id, jd);
     const t = rows[id.slice(6)], earth = o.earth();
     // (outside the table it is put where the point it circles is: 1.5 million km beyond the Earth)
@@ -119,6 +164,9 @@ export function createCraft(o: { scene: THREE.Object3D; earth: () => V3 }) {
     /** what it is, and how long sunlight takes to reach it on the date shown */
     note(id: string, jd: number): string | undefined {
       if (!(id in CRAFT)) return undefined;
+      const at = CRAFT[id].atJupiter;
+      if (at && !flying(id, jd)) return at.why;
+      if (at) { const d = len(sub(placeAt(id, jd), o.jupiter())); return `${CRAFT[id].about}. It is ${d < 2e9 ? `${Math.round(d / 1e6).toLocaleString('en-GB')} thousand km` : `${(d / 1e9).toFixed(1)} million km`} from the middle of Jupiter`; }
       if (!flying(id, jd)) return `${CRAFT[id].name} had not been launched on this date. It left the Earth on ${new Date(CRAFT[id].launched).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}`;
       if (CRAFT[id].nearEarth) { const d = len(sub(placeAt(id, jd), o.earth())); return `${CRAFT[id].about}. It is ${(d / 1e9).toFixed(1)} million km from the Earth, about ${Math.round(d / 299_792_458)} seconds for light`; }
       const min = Math.round((len(placeAt(id, jd)) / AU) * 8.3167);
@@ -132,16 +180,21 @@ export function createCraft(o: { scene: THREE.Object3D; earth: () => V3 }) {
      * and a little to the right on a phone, and further to the right on a wide screen.
      */
     arrival(id: string, jd: number, tall: boolean): V3 {
+      // where something should stand on the screen (the camera keeps the ecliptic level): the way to look from, given the way to it
+      const framed = (z: V3, sx: number, sy: number) => {
+        let view = z;
+        for (let i = 0; i < 24; i++) {
+          const right = norm(cross(view, [0, 1, 0])), up = cross(right, view);
+          view = norm(sub(scale(z, Math.hypot(1, sx, sy)), add(scale(right, sx), scale(up, sy))));
+        }
+        return scale(view, -1);
+      };
+      // Juno is seen from as near its dish's side as keeps Jupiter in the picture, high up, so that all three wings show
+      if (CRAFT[id].atJupiter) return towardsSunWith(norm(sub(o.jupiter(), placeAt(id, jd))), axes(id, jd)[2], tall ? [-0.25, 0.25, 0.45, 0.64] : [-0.1, 0.56, 0.2, 0.36]);
       const from = CRAFT[id].from;
       if (from) { const [x, y, zz] = axes(id, jd); return norm(add(add(scale(x, from[0]), scale(y, from[1])), scale(zz, from[2]))); }
-      // where the Sun should stand on the screen, in the camera's own terms (the camera keeps the ecliptic level)
-      const z = axes(id, jd)[2], [sx, sy] = tall ? [0.14, 0.5] : [0.52, 0.2];
-      let view = z;
-      for (let i = 0; i < 24; i++) {
-        const right = norm(cross(view, [0, 1, 0])), up = cross(right, view);
-        view = norm(sub(scale(z, Math.hypot(1, sx, sy)), add(scale(right, sx), scale(up, sy))));
-      }
-      return scale(view, -1);
+      // the Sun beyond the craft: above and a little to the right on a phone, further to the right on a wide screen
+      return framed(axes(id, jd)[2], tall ? 0.14 : 0.52, tall ? 0.5 : 0.2);
     },
     update(cam: V3, pxPerRad: number, jd: number, focus: string) {
       if (focus && isCraftId(focus) && focus in CRAFT) draw(focus);
@@ -156,7 +209,7 @@ export function createCraft(o: { scene: THREE.Object3D; earth: () => V3 }) {
         const soft = CRAFT[id].from ? add(add(scale(x, w3[0]), scale(y, w3[1])), scale(z, w3[2])) : add(add(scale(right, w3[0]), scale(up, w3[1])), scale(z, w3[2]));
         g.kit.soft.value.set(...norm(soft));
         // the Sun, drawn a fixed distance off in its true direction, so that it is in the right place from anywhere close
-        const close = far < 2000 && !CRAFT[id].from; // (from a million miles the Sun is the Sun the view already draws)
+        const close = far < 2000 && !CRAFT[id].from && !CRAFT[id].atJupiter; // (from a million miles the Sun is the Sun the view already draws)
         g.sun.visible = close;
         if (close) {
           const D = 5e4, toSun = norm(scale(at, -1)), w = scale(toSun, D);

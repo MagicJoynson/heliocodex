@@ -45,10 +45,12 @@ export interface Layer {
    * Called each frame before drawing. `rel(id)` gives a body's position minus the camera's,
    * in metres (double precision, already in the engine frame). Return false to hide the layer.
    */
-  update?(rel: (id: string) => [number, number, number] | null, timeJd: number): boolean | void;
+  update?(rel: (id: string) => [number, number, number] | null, timeJd: number, at?: string): boolean | void;
   detach?(): void;
   /** The planet whose shadow that moon is in, if this layer draws it and it is. */
   shadow?(id: string): string | undefined;
+  /** Show Titan's ground in place of its haze, or put the haze back. */
+  setGround?(on: boolean): void;
   /** Called as a trip starts, with where it is going: fetch what the arrival will need. */
   want?(id: string): void;
   /** False while what was wanted for it has not arrived. */

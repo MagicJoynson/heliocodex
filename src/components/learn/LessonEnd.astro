@@ -46,18 +46,18 @@ const route = packsOf(id)[0];
   .le-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .le-words > p { margin: 0; max-width: 34rem; }
   .le-words > p.le-place { margin-bottom: 1.4rem; }
-  .le-place { font: 400 .9375rem/1.5 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink-faint, #a59f92); }
+  .le-place { font: 400 .9375rem/1.5 var(--serif); color: var(--ink-faint, #a59f92); }
   .le-place a { color: var(--ink-soft, #cfc9bc); }
-  .le-words > p.le-k { font: 400 .9375rem/1.4 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--accent, #ffb347); }
+  .le-words > p.le-k { font: 400 .9375rem/1.4 var(--serif); color: var(--accent, #ffb347); }
   .le-words h2 { margin: .2rem 0 .4rem; font: 300 clamp(1.7rem, 3vw, 2.4rem)/1.15 var(--r-serif, Georgia, serif); }
   .le-words h2::after { content: none; }
   .le-words h2 a { display: inline-block; min-height: 44px; color: var(--ink, #ebe6db); text-decoration: underline; text-decoration-color: rgba(255,179,71,.6); text-underline-offset: .18em; text-decoration-thickness: 1px; }
   .le-words h2 a:hover { color: var(--accent, #ffb347); }
   .le-words > p.le-q { font: 300 1.125rem/1.5 var(--r-serif, Georgia, serif); color: var(--ink-soft, #cfc9bc); }
   .le-do { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.3rem 0 .6rem; }
-  .le-do a.le-go { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.5rem; border-radius: 2px; background: var(--accent, #ffb347); color: #160f05; font: 500 1.0625rem/1.2 'Spectral', 'Spectral Fallback', Georgia, serif; text-decoration: none; }
+  .le-do a.le-go { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.5rem; border-radius: 2px; background: var(--accent, #ffb347); color: #160f05; font: 500 1.0625rem/1.2 var(--serif); text-decoration: none; }
   .le-do a.le-go:hover { background: #f3d4a2; color: #160f05; }
-  .le-do button { font: 400 1.0625rem/1.2 'Spectral', 'Spectral Fallback', Georgia, serif; min-height: 48px; padding: 0 1.2rem; border-radius: 2px; border: 1px solid var(--accent, #ffb347); background: none; color: var(--accent, #ffb347); cursor: pointer; }
+  .le-do button { font: 400 1.0625rem/1.2 var(--serif); min-height: 48px; padding: 0 1.2rem; border-radius: 2px; border: 1px solid var(--accent, #ffb347); background: none; color: var(--accent, #ffb347); cursor: pointer; }
   .le-do button[data-share] { border-color: rgba(236,231,220,.34); color: var(--ink, #ebe6db); }
   .le-do button[aria-pressed="true"] { background: rgba(255,179,71,.14); }
   .le-do button[hidden] { display: none; }

@@ -12,7 +12,7 @@ import { createGasClouds, isGas, trueColour, gasNear, GAS, HAZE, GAS_NOTE } from
 import { createSunClose, SUN_FLOOR, SUN_NOTE, SUN_NOTE_STILL } from './sun-close';
 import { createEarth, EARTH_FROM_PX } from './earth';
 import { createDeep, PC, radecToEngine, GAL_CENTRE, GAL_X, GAL_Z, SUPERGAL_POLE, pcFromLy, CMB_PC } from './deep';
-import { createTerrain } from './terrain';
+import { createTerrain, marsTone } from './terrain';
 import { loadDemSpec } from './dem';
 import type { SourceSpec } from './tilebuild';
 import { createFlight, type Focus } from './flight';
@@ -176,7 +176,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
 
   const local = new THREE.Scene();
   const systems = createPlanetSystems({ scene: local, sharp: quality.tier >= 2, still: matchMedia('(prefers-reduced-motion: reduce)').matches });
-  const craft = createCraft({ scene: local, earth: () => planetPos.earth });
+  const craft = createCraft({ scene: local, earth: () => planetPos.earth, jupiter: () => planetPos.jupiter });
   local.add(terrain.group);
   const sunLight = new THREE.DirectionalLight(0xfff3e6, 2.6);
   local.add(sunLight, sunLight.target);
@@ -296,7 +296,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       if (extra) lit = lit.mul(extra as any);
       // where there is a small copy of the map too, one crosses into the other as `sharp` goes from 0 to 1
       const pic: any = !map ? null : soft ? mix((texture(soft) as any).rgb, (texture(map) as any).rgb, sharp as any) : (texture(map) as any).rgb;
-      const base: any = map ? trueColour(id, pic) : vec3(0.54, 0.52, 0.5);
+      const base: any = map ? (id === 'mars' ? marsTone(trueColour(id, pic)) : trueColour(id, pic)) : vec3(0.54, 0.52, 0.5);
       // (a small body's steep walls would otherwise read as holes where they face away from the Sun: they are given a
       // little of the light its own ground would throw back at them)
       let seen: any = base.mul(lit.mul(0.9).add(SHAPE_MODELS[id] ? 0.035 : 0.004));
@@ -579,6 +579,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     for (const l of layers) { const p = l.shadow?.(id); if (p) return `In ${p === 'earth' ? 'the Earth' : PLANET_NAMES[p] ?? p}’s shadow now`; }
     return undefined;
   };
+  let titanBare = false; // Titan is seen as its haze shows it, unless you ask for the ground
   const layerRoot = new THREE.Group();
   local.add(layerRoot);
 
@@ -861,7 +862,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     neighbourhood: 'Real stars at their measured distances. Stars whose distance is not known are left out',
     'night-sky': 'Real stars at their measured distances, seen from outside the sky. The Pleiades and the Orion Nebula are each placed by one measured distance',
     'milky-way': 'The galaxy’s shape is reconstructed from measurements made from inside it, because no one has seen it from outside. It is a model, and its points of light stand in for stars: they are not real ones',
-    'local-group': 'Andromeda, Triangulum and the Magellanic Clouds are models, placed and tilted as measured',
+    'local-group': 'Andromeda, Triangulum and the Magellanic Clouds are models, placed and tilted as measured. Rings mark smaller galaxies, far too faint to make out from here',
     'cosmic-web': 'Real SDSS galaxies. Distances are approximate, worked out from redshift at 70 km/s per megaparsec. Blank sky was not surveyed. Galaxies in crowded places are drawn brighter, with a glow. Of the clusters named, only Coma stands out in this survey. The other names mark measured places, and the galaxies behind them are further off',
     cmb: 'The sphere is 46 billion light years in radius: the comoving distance to where the oldest light started, in today’s stretched-out space, though the universe is only 13.8 billion years old. That light was released about 380,000 years after the Big Bang. Nothing is really this far away, and its tiny differences are shown far stronger than they are',
   };
@@ -1240,10 +1241,12 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     };
     // all eight are named in the wide views (the outer ones first, so they keep their places; the inner four fan out round the Sun), and the Sun with them
     const sunPx = (695_700_000 / Math.max(1, len(sunRel))) * pxPerRad0;
+    // a planet that shows as a small disc has its name set out past its edge, not across its face
+    const edge = (p: string) => { const r = discAt(p).ang * pxPerRad0; return r > 3 ? r : 0; };
     const extra = [
-      ...['neptune', 'uranus', 'saturn', 'jupiter'].map((p) => ({ text: PLANET_NAMES[p], go: p, dir: sub(planetPos[p], cam), hot: cruising && p === focusKey, alpha: covered(p) ? 0 : Math.max(wide * apart, named(p) * 0.9) })),
+      ...['neptune', 'uranus', 'saturn', 'jupiter'].map((p) => ({ text: PLANET_NAMES[p], go: p, dir: sub(planetPos[p], cam), hot: cruising && p === focusKey, alpha: covered(p) ? 0 : Math.max(wide * apart, named(p) * 0.9), pad: edge(p) })),
       { text: 'The Sun', go: 'sun', dir: sunRel, hot: cruising && focusKey === 'sun', alpha: beside && beside.d < len(sunRel) && vdot(beside.dir, norm(sunRel)) > Math.cos(beside.ang * 1.05) ? 0 : wide * (1 - smooth(14, 40, sunPx)) * (1 - smooth(800, 1000, fromSunAU)) },
-      ...['mars', 'earth', 'venus', 'mercury'].map((p) => ({ text: PLANET_NAMES[p], go: p, dir: sub(planetPos[p], cam), hot: cruising && p === focusKey, alpha: covered(p) ? 0 : Math.max(wide * apart, named(p) * 0.9) })),
+      ...['mars', 'earth', 'venus', 'mercury'].map((p) => ({ text: PLANET_NAMES[p], go: p, dir: sub(planetPos[p], cam), hot: cruising && p === focusKey, alpha: covered(p) ? 0 : Math.max(wide * apart, named(p) * 0.9), pad: edge(p) })),
     ];
     // beside a spacecraft the sky is left bare but for the Sun, which it names itself: how far from anything it is
     if (fine) for (const x of extra) x.alpha = 0;
@@ -1281,7 +1284,19 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     if (pb && pb.metres > 1.2e19 && pb.metres < 2.5e20) extra.push({ text: o.canvas.clientWidth < 600 ? 'Where Kepler looked' : 'Where the Kepler telescope looked', go: 'night-sky', dir: sub(add(sunPos, scale(radecToEngine(290.67, 44.5), 650 * PC)), cam), hot: false, alpha: 0.95 });
     // the photograph in the Orion Nebula says what it is
     if (orion?.visible && o.canvas.clientWidth >= 600) { const down = new THREE.Vector3(0, -1, 0).applyQuaternion(camera.quaternion); extra.push({ text: 'Hubble photograph, laid flat', go: 'orion-nebula', dir: sub(add(ORION, scale([down.x, down.y, down.z], orionW * 0.42)), cam), hot: false, alpha: 0.95 }); }
-    const faces = [...starFaces, ...(() => { const here = systems.near(cam); return here ? systems.ids().filter((q) => q.startsWith(`${here.id}.`)).map((q) => { const d = sub(posOf(q), cam); return { dir: norm(d), ang: Math.asin(Math.min(1, radOf(q) / len(d))) }; }) : []; })()] ;
+    // every world drawn large enough to hide something: the Sun, the planets, the moons of the planet you are by, and the
+    // planets of a system you are in
+    const worldFaces = (() => {
+      const here = systems.near(cam), by = system.body(nearNow);
+      const host = by?.kind === 'moon' ? by.parent : nearNow;
+      const ids = new Set(['sun', ...PLANETS, nearNow, ...allBodies.filter((b) => b.kind === 'moon' && b.parent === host).map((b) => b.id), ...(here ? systems.ids().filter((q) => q.startsWith(`${here.id}.`)) : [])]);
+      return [...ids].filter((id) => !isCraftId(id) && id !== here?.id).flatMap((id) => {
+        const rel = sub(posOf(id), cam), d = Math.max(1, len(rel));
+        const ang = Math.asin(Math.min(1, (radOf(id) * (PLANETS.includes(id) ? sizeBoost(id, d) : 1)) / d));
+        return ang * pxPerRad0 > 3 ? [{ id, d, dir: norm(rel), ang }] : [];
+      });
+    })();
+    const faces = [...starFaces, ...worldFaces];
     rings = pb ? ringsNow(cam) : [];
     deep.update({ pulling: !!pb, keep: rings.map((g) => { const half = g.name.length * 3.3 + 30, y = g.y - Math.max(1.5, g.r) - 13; return { left: g.x - half, right: g.x + half, top: y - 9, bottom: y + 9 }; }), cam, quaternion: camera.quaternion, fovDeg: camera.fov, heightPx: o.canvas.clientHeight, widthPx: o.canvas.clientWidth, starGain: sky.starGain.value, extra: view ? [] : extra.filter((x) => x.alpha > 0.01), trip: cruising ? focusKey : '', tripAt, plate: !!systems.near(cam)?.rings, behind: systems.behindRings(cam), planets: systems.near(cam) ? undefined : exo.holds, quiet: !!view || !!systems.near(cam), bare: fine, skip: systems.sights(cam).flatMap((x) => x.catalogueNames.map((n) => deep.starIndex(n))),
       // no far-off name is written across a star's face, nor across a world of the system you are in
@@ -1400,7 +1415,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       // texture longitude 0 sits on +x of the sphere and east runs towards -z, which is a turn about +y
       mesh.rotation.y = THREE.MathUtils.degToRad((w0 + rate * (jd - 2451545)) % 360);
     }
-    for (const l of layers) guarded(`layer ${l.name}`, () => l.update?.(rel, jd), () => { layers.delete(l); guarded('detach', () => l.detach?.(), () => {}); });
+    for (const l of layers) guarded(`layer ${l.name}`, () => l.update?.(rel, jd, nearId), () => { layers.delete(l); guarded('detach', () => l.detach?.(), () => {}); });
 
     // too far to be more than a point of light: let the glint stand in
     const tiny = terrain.radius / dBody < 0.0004 || sizeBoost(bodySlug, dBody) > 1.02;
@@ -1481,7 +1496,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     const above = Math.max(0, len(sub(held.centre(), cam)) - held.radius - (held.radius > 0 ? held.ground?.(norm(sub(cam, held.centre()))) ?? 0 : 0));
     o.onReadout?.({
       ...(pb ? { pull: { ...pb, rings } } : {}),
-      alt: f.alt, speed: f.speed, closing: f.closing, coasting: f.coasting, gear: flight.gear, mode: f.mode, arriving: f.arriving, secsLeft: f.secsLeft,
+      // (out among the places the readout says how far you are from the Sun, whatever else happens to be nearest)
+      alt: farNow && f.mode !== 'cruise' ? len(sub(cam, sunPos)) : f.alt, speed: f.speed, closing: f.closing, coasting: f.coasting, gear: flight.gear, mode: f.mode, arriving: f.arriving, secsLeft: f.secsLeft,
       turning: f.turning, toGo: f.toGo, winding: f.winding, gone: f.gone, endFromSun: f.endFromSun,
       target: farNow ? PLACE_NAMES[farNow.id] : systems.name(nearId) ?? craft.name(nearId) ?? system.body(nearId)?.name ?? nearId,
       // measured to the surface that is drawn (hills, or a flattened globe), so it reads the same circling as flying
@@ -1501,7 +1517,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       starDisc, starMottled, starBy,
       far: inSystem ? false : f.mode === 'cruise' ? !!placeAt(len(cam), nearId) : !!farNow,
       illustrative,
-      note: view ? view.why : (f.mode !== 'cruise' && orion?.visible ? ORION_NOTE : undefined) ?? (f.mode !== 'cruise' ? shadowNote(nearId) : undefined) ?? (f.mode !== 'cruise' ? craft.note(nearId, system.jd()) : undefined) ?? (inSystem && f.mode !== 'cruise' ? ((t) => (t && systems.ids().some((q) => q.startsWith(inSystem.id) && systems.boost(q, cam, o.canvas.clientHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))), system.jd()) > 1.05) ? `${t}. Planets are drawn larger than life` : t))(systems.note(nearId)) : undefined) ?? (simulated ? (nearId === 'sun' ? (reduced || reducedMotion ? SUN_NOTE_STILL : SUN_NOTE) : isGas(simOn) ? GAS_NOTE[simOn] : undefined) : undefined) ?? (illustrative ? 'Illustrative terrain. The hills and craters here are generated to make the view feel real; they are not the measured surface of Mars' : undefined) ?? (f.mode !== 'cruise' && (!farNow || ['neighbourhood', 'night-sky', 'milky-way'].includes(farNow.id)) ? exo.note() : undefined) ?? (farNow && f.mode !== 'cruise' ? lateNote(farNow.id) ?? PLACE_NOTES[farNow.id] : undefined) ?? (() => { const y = new Date(system.timeMs).getUTCFullYear(); return y < 1800 || y > 2050 ? `Planet and moon positions are approximate in ${y}` : y < 2000 || y > 2040 ? `Moon positions are approximate in ${y}` : undefined; })() ?? (onTerrain && terrain.source.resolution ? `Detail finer than ${fmtRes(terrain.source.resolution)} is generated, not measured` : onTerrain && !terrain.source.resolution && dBody - terrain.radius <= GENERATED_FROM ? 'This ground is generated, not measured' : undefined),
+      note: view ? view.why : (f.mode !== 'cruise' && orion?.visible ? ORION_NOTE : undefined) ?? (f.mode !== 'cruise' ? shadowNote(nearId) : undefined) ?? (f.mode !== 'cruise' ? craft.note(nearId, system.jd()) : undefined) ?? (inSystem && f.mode !== 'cruise' ? ((t) => (t && systems.ids().some((q) => q.startsWith(inSystem.id) && systems.boost(q, cam, o.canvas.clientHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))), system.jd()) > 1.05) ? `${t}. Planets are drawn larger than life` : t))(systems.note(nearId)) : undefined) ?? (simulated ? (nearId === 'sun' ? (reduced || reducedMotion ? SUN_NOTE_STILL : SUN_NOTE) : isGas(simOn) ? GAS_NOTE[simOn] : undefined) : undefined) ?? (illustrative ? 'Illustrative terrain. The hills, craters and small markings here are generated to make the view feel real; they are not the measured surface of Mars' : undefined) ?? (f.mode !== 'cruise' && (!farNow || ['neighbourhood', 'night-sky', 'milky-way'].includes(farNow.id)) ? exo.note() : undefined) ?? (farNow && f.mode !== 'cruise' ? lateNote(farNow.id) ?? PLACE_NOTES[farNow.id] : undefined) ?? (() => { const y = new Date(system.timeMs).getUTCFullYear(); return y < 1800 || y > 2050 ? `Planet and moon positions are approximate in ${y}` : y < 2000 || y > 2040 ? `Moon positions are approximate in ${y}` : undefined; })() ?? (onTerrain && terrain.source.resolution ? `Detail finer than ${fmtRes(terrain.source.resolution)} is generated, not measured` : onTerrain && !terrain.source.resolution && dBody - terrain.radius <= GENERATED_FROM ? 'This ground is generated, not measured' : undefined),
       tech: `${backend} · ${depthMode} · ${stats.tiles} tiles (${stats.live} kept, ${stats.queued} coming, ${stats.built} built, ${stats.inflight} out) · level ${stats.deepest} · ${fpsShown} fps · ${ratio.toFixed(2)}x`,
     });
   }
@@ -1734,7 +1750,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
         if (id === 'earth') earth?.load();
         layers.forEach((l) => l.want?.(id)); // the moons' own maps
         // a body with no measured size: stand off 200 km, since nobody knows how big it is
-        const endDist = view.distanceKm ? view.distanceKm * 1000 : isCraftId(id) ? craft.stand(id, camera.aspect < 1) : measured ? r * (id === 'sun' ? 8 : id === 'saturn' ? 4.6 : (SHAPE_MODELS[id]?.reach ?? 1) > 1.2 ? 3.6 : 3) : 200_000; // (a long body is kept clear of the words round the edges)
+        const endDist = view.distanceKm ? view.distanceKm * 1000 : isCraftId(id) ? craft.stand(id, camera.aspect < 1) : measured ? r * (id === 'sun' ? (camera.aspect < 1 ? 4.6 : 4) : id === 'saturn' ? 4.6 : (SHAPE_MODELS[id]?.reach ?? 1) > 1.2 ? 3.6 : id === 'titan' && !titanBare && camera.aspect < 1 ? 3.4 : 3) : 200_000; // (a long body is kept clear of the words round the edges, and Titan's haze of a phone's)
         focusHold = endDist * 4;
         focusKey = id; focusName = id === 'sun' ? 'the Sun' : craft.name(id) ?? system.body(id)?.name ?? PLANET_NAMES[id] ?? id;
         // arrive from the side you are looking from, unless that side is in shadow: then turn only as far as it takes to see it lit
@@ -1748,8 +1764,10 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
           // and not the night side. Keep the direction you came in on if it already lies in that band; otherwise swing the shortest way into it,
           // straight towards or away from the Sun (the flight limits how fast it swings, so a short hop gets as far as it can)
           const a0 = Math.acos(Math.max(-1, Math.min(1, vdot(now, toS)))) * 180 / Math.PI;
-          if (a0 < 45 || a0 > 65) {
-            const goal = (a0 < 45 ? 50 : 62) * Math.PI / 180;
+          // (Titan's haze is at its most solid with a quarter to a third of the disc in shadow, so it arrives a little further round)
+          const [from, to] = id === 'titan' && !titanBare ? [72, 82] : [45, 65];
+          if (a0 < from || a0 > to) {
+            const goal = (a0 < from ? from + 5 : to - 3) * Math.PI / 180;
             let w = sub(now, scale(toS, vdot(now, toS)));
             // coming in along the Sun's line: slip to the side the old slant used, a little above the plane
             if (len(w) < 1e-3) w = norm(add(scale(norm(cross(toS, north)), 0.8), scale(north, 0.42)));
@@ -1888,7 +1906,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       setTimeout(() => { doorway = null; }, 900); // the planets settle to their true size under the fade
       loadFar();
       if (to && to !== bodySlug && engine.canFlyTo(to)) {
-        engine.flyTo({ target: to }, { secs: reduced ? 0 : secs }).catch(() => {});
+        engine.flyTo({ target: to }, { secs: reduced ? 0 : isCraftId(to) ? -1 : secs }).catch(() => {});
         return true;
       }
       // the overview: the view is already here (held), so it is simply let go of: no trip, nothing to wait for
@@ -2033,6 +2051,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     get tailHere() { return !!systems.near(flight.pos) && systems.hasTail(focusKey); },
     set ultraviolet(on: boolean) { systems.gas = on; },
     get ultraviolet() { return systems.gas; },
+    set titanGround(on: boolean) { if (on === titanBare) return; titanBare = on; for (const l of layers) l.setGround?.(on); stillUntil = performance.now() + 1500; },
+    get titanGround() { return titanBare; },
     get amongRings() { return systems.amongRings; },
     seeSky(what: 'day' | 'star' | 'sun') {
       const id = focusKey;

@@ -16,20 +16,20 @@ export const SUN_RADIUS = 695_700_000;
  * real to show any closer.
  */
 export const SUN_FLOOR = 30_000_000;
-export const SUN_NOTE = 'Simulated granules, spots and glow. They churn far faster than on the real Sun';
-export const SUN_NOTE_STILL = 'Simulated granules, spots and glow, not a picture of the Sun today';
+export const SUN_NOTE = 'Drawn: the grain, spots and glow are not today’s Sun. They churn far faster than real ones';
+export const SUN_NOTE_STILL = 'Drawn: the grain, spots and glow are not today’s Sun';
 
 /** 0 until the picture of the granules has been worked out (which starts only on the way to the Sun), then up to 1 over about half a second. Until then the sky's disc stays */
 let ready = 0;
 
 /** how much of the glare round the Sun has passed from the sky's disc to the ball, 0 to 1 */
 export function sunHandOver(height: number) {
-  return ready * (1 - THREE.MathUtils.smoothstep(Math.log(Math.max(height, 1)), Math.log(SUN_RADIUS * 0.9), Math.log(SUN_RADIUS * 6)));
+  return ready * (1 - THREE.MathUtils.smoothstep(Math.log(Math.max(height, 1)), Math.log(SUN_RADIUS * 3.5), Math.log(SUN_RADIUS * 14)));
 }
 
 /** how far the ball has taken over from the sky's disc, 0 to 1, at a height above the surface */
 export function sunNear(height: number) {
-  return ready * (1 - THREE.MathUtils.smoothstep(Math.log(Math.max(height, 1)), Math.log(SUN_RADIUS * 1.5), Math.log(SUN_RADIUS * 6)));
+  return ready * (1 - THREE.MathUtils.smoothstep(Math.log(Math.max(height, 1)), Math.log(SUN_RADIUS * 5), Math.log(SUN_RADIUS * 14)));
 }
 
 const CELLS = 32; // granules across one copy of the picture
@@ -100,8 +100,11 @@ function pictureTexture(data: Uint8Array<ArrayBuffer>, N: number, sharp: boolean
 
 /** [latitude, longitude in degrees, dark middle and whole spot, km in radius]: a few, the sizes of real large and small ones */
 const SPOTS: [number, number, number, number][] = [
-  [12, 20, 9_000, 21_000], [15, 30, 3_500, 8_000], [-16, 105, 6_000, 15_000], [-9, 195, 11_000, 24_000],
-  [-13, 207, 2_500, 5_500], [18, 285, 7_000, 16_000],
+  [12, 20, 9_000, 21_000], [15, 30, 3_500, 8_000], [10, 14, 2_000, 4_500],
+  [-16, 62, 7_000, 17_000], [-18, 71, 3_000, 6_500], [-14, 55, 2_500, 5_000],
+  [19, -28, 6_000, 14_000], [17, -37, 2_800, 6_000],
+  [-11, -5, 3_200, 8_000], [-9, 2, 1_800, 4_000],
+  [-9, 195, 11_000, 24_000], [-13, 207, 2_500, 5_500], [18, 285, 7_000, 16_000],
 ];
 
 /** where each spot is on the ball, and two directions across it */
@@ -177,14 +180,30 @@ export function createSunClose(sharp: boolean, ball: THREE.BufferGeometry) {
     const body = mix(float(-0.12).add(dots), ring, smoothstep(0.82, 1.2, inner));
     heat = mix(heat, body, smoothstep(1.2, 0.78, edge));
   }
-  // ---- heat to light: orange in the lanes, gold, nearly white in the middles of the granules
-  const h = heat.add(broad.mul(0.11)).add(mid.mul(0.07)).max(-0.15); // the wide patches, warmer and brighter, seen from higher up
+  // From higher up the granules are far too small to see: the wide patches all but go, and what is left is a fine, faint
+  // grain. Every spot shows from there, drawn simply, and brighter patches gather towards the edge
+  const fine = mx_noise_float(n.mul(210)) as any;
+  const facula = smoothstep(0.12, 0.5, mx_noise_float(n.mul(15).add(vec3(2.4, 6.6, 0.8))) as any).mul(smoothstep(0, 0.45, fine))
+    .mul(float(1).sub(mu).pow(1.6));
+  let wideView: any = float(0.66).add(fine.mul(0.085)).add(mid.mul(0.018)).add(facula.mul(0.75));
+  for (const { c, at } of PLACED) {
+    const km = length(n.sub(vec3(c.x, c.y, c.z))).mul(SUN_RADIUS / 1000).add(fine.mul(at.y * 0.22));
+    wideView = mix(wideView, float(0.27), smoothstep(at.y * 1.15, at.y * 0.8, km));
+    wideView = mix(wideView, float(-0.1), smoothstep(at.x * 1.2, at.x * 0.75, km));
+  }
+  const h = mix(heat.add(broad.mul(0.11)).add(mid.mul(0.07)), wideView, high).max(-0.15);
   let col: any = mix(vec3(0.07, 0.012, 0.0), vec3(0.92, 0.33, 0.025), smoothstep(-0.1, 0.42, h));
   col = mix(col, vec3(1.2, 0.71, 0.12), smoothstep(0.34, 0.68, h));
   col = mix(col, mix(vec3(1.22, 1.05, 0.6), vec3(1.5, 1.2, 0.6), high), smoothstep(0.66, 1.02, h)); // close in, only just past white, or the bloom hazes the sky
   // towards the edge it is dimmer and redder, as the real Sun is; less so low down, where nearly all you see is at a slant
-  const slant = float(1).sub(mu).mul(mix(float(0.55), float(1), far));
-  col = col.mul(vec3(1, 1, 1).sub(vec3(0.3, 0.46, 0.62).mul(slant)));
+  const slant = float(1).sub(mu).mul(0.55);
+  const low = col.mul(vec3(1, 1, 1).sub(vec3(0.3, 0.46, 0.62).mul(slant)));
+  // Seen whole, the darkening follows the measured curve for visible light, I(mu) = 1 - a(1 - mu) - b(1 - mu)^2: gradual
+  // from half way out, to under half as bright in red and under a third in green at the very edge. The middle is held just
+  // under white, or the curve is cut off flat
+  const q = float(1).sub(mu);
+  const limb = vec3(1, 1, 1).sub(vec3(0.35, 0.47, 0.6).mul(q)).sub(vec3(0.2, 0.23, 0.2).mul(q.mul(q)));
+  col = mix(low, col.mul(0.84).mul(limb), high);
   // from far off it is one white glare, as the disc of the sky is; the eye's exposure comes down as you near it
   const mottle = mid.mul(0.16).add(broad.mul(0.14)).add((mx_noise_float(n.mul(70)) as any).mul(0.1)).add(1);
   // a phone holds nothing above 1, so from far off it starts lower there, or the mottling is cut away
@@ -210,12 +229,12 @@ export function createSunClose(sharp: boolean, ball: THREE.BufferGeometry) {
     const hgt = length(c.sub(ray.mul(along))).sub(1);
     const up = hgt.max(0);
     const ragged = (read(0.9, 0.83) as any).b.sub(0.5);
-    const rim = exp(up.div(mix(float(0.0025), float(0.005), high).add(ragged.mul(0.0016))).negate()).mul(0.9);
-    const soft = exp(up.div(mix(float(0.0055), float(0.045), high)).negate()).mul(0.6);
-    const wide = exp(up.div(mix(float(0.014), float(0.26), high)).negate()).mul(mix(float(0.07), float(0.42), high)).mul(wideGain);
+    const rim = exp(up.div(mix(float(0.0025), float(0.005), high).add(ragged.mul(0.0016))).negate()).mul(mix(float(0.9), float(0.03), high));
+    const soft = exp(up.div(mix(float(0.0055), float(0.035), high)).negate()).mul(mix(float(0.6), float(0.09), high));
+    const wide = exp(up.div(mix(float(0.014), float(0.13), high)).negate()).mul(mix(float(0.07), float(0.1), high)).mul(wideGain);
     let glow: any = vec3(1.0, 0.55, 0.16).mul(rim).add(vec3(1.0, 0.68, 0.24).mul(soft)).add(vec3(1.0, 0.58, 0.16).mul(wide));
     if (!sharp) glow = glow.div(glow.x.max(1)); // as for the surface
-    const fade = smoothstep((top - 1) * 0.95, (top - 1) * 0.3, up);
+    const fade = smoothstep((top - 1) * 0.95, float((top - 1) * 0.05), up);
     // a trace of noise, so the slow fade does not show as bands
     const grain = fract(sin(dot(positionWorld.sub(cameraPosition).normalize(), vec3(12989.8, 7823.3, 3771.9))).mul(437.585)).sub(0.5).mul(2.2 / 255);
     rimMat.colorNode = vec4(glow.add(grain).mul(fade).mul(smoothstep(-0.0012, 0.0002, hgt)).mul(near), 1);
@@ -250,15 +269,24 @@ export function createSunClose(sharp: boolean, ball: THREE.BufferGeometry) {
       const v = sunNear(height);
       near.value = v;
       const l = Math.log(Math.max(height, 1));
-      far.value = THREE.MathUtils.smoothstep(l, Math.log(SUN_RADIUS * 0.4), Math.log(SUN_RADIUS * 7));
+      // (the surface and its spots are there from where one arrives, three radii up; the white glare is for further off)
+      far.value = THREE.MathUtils.smoothstep(l, Math.log(SUN_RADIUS * 3.5), Math.log(SUN_RADIUS * 12));
       wideGain.value = sunHandOver(height);
       high.value = THREE.MathUtils.smoothstep(l, Math.log(SUN_RADIUS * 0.06), Math.log(SUN_RADIUS * 1.6));
       group.visible = v > 0.001;
       if (!placed && group.visible) {
         placed = true;
-        // just above the point under you, so that it is still ahead of you low down
-        const to = new THREE.Vector3(-rel[0], -rel[1], -rel[2]).normalize().addScaledVector(up, 0.11).normalize();
-        group.quaternion.setFromUnitVectors(PLACED[0].c, to);
+        // Its poles are stood up and down the view, and the point facing you is a few degrees north of its equator, as the
+        // real Sun's can be, so that the two bands of spots lie level. The largest spot is a little to one side of the
+        // middle: off the middle of the disc from far off, and still ahead of you low down
+        const to = new THREE.Vector3(-rel[0], -rel[1], -rel[2]).normalize();
+        const frame = (front: THREE.Vector3, high: THREE.Vector3) => {
+          const u = high.clone().addScaledVector(front, -high.dot(front)).normalize();
+          return new THREE.Matrix4().makeBasis(new THREE.Vector3().crossVectors(u, front), u, front);
+        };
+        const lat = THREE.MathUtils.degToRad(4), lon = THREE.MathUtils.degToRad(4);
+        const facing = new THREE.Vector3(Math.cos(lat) * Math.cos(lon), Math.sin(lat), -Math.cos(lat) * Math.sin(lon));
+        group.quaternion.setFromRotationMatrix(frame(to, up).multiply(frame(facing, new THREE.Vector3(0, 1, 0)).transpose()));
       }
       // no more than three spots can be in sight at once: the three nearest the point under you
       if (group.visible) {

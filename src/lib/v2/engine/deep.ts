@@ -1,4 +1,5 @@
 import * as THREE from 'three/webgpu';
+import { canHide, onDisc, type Disc } from './hidden';
 import { instancedBufferAttribute, instanceIndex, uv, vec4, vec3, float, exp, exp2, log2, dot, sub, uniform, max, min, clamp, sqrt, smoothstep, length, mix, varying, texture, positionGeometry, positionLocal, atan, acos, fract, vec2, int } from 'three/tsl';
 import { add, cross, len, norm, scale, type V3, dot as vdot } from './vec';
 
@@ -268,8 +269,9 @@ export interface DeepView {
   widthPx: number;
   /** star field brightness, as the sky's (dims in daylight) */
   starGain: number;
-  /** stars drawn as discs: the way to each and half the angle it fills, so that no name is written across a face */
-  discs?: { dir: V3; ang: number }[];
+  /** stars and worlds drawn as discs: the way to each and half the angle it fills, so that no name is written across a
+   * face. A world also says which it is and how far off, so that its own name and anything in front of it still show */
+  discs?: { dir: V3; ang: number; id?: string; d?: number }[];
   /** beside another star: the model of the comet cloud round home is left out, so the Sun reads as the ordinary star it is from there */
   quiet?: boolean;
   /** leave the Kuiper belt's model out: beside a spacecraft it crowds the Sun */
@@ -829,7 +831,9 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     if (alpha <= 0.02 || shown >= 28) return false;
     const l = Math.hypot(dir[0], dir[1], dir[2]);
     if (!go.startsWith('sys:') && view.behind?.(dir)) return false;
-    if (!fixed && !go.startsWith('sys:') && view.discs?.some((f) => dir[0] * f.dir[0] + dir[1] * f.dir[1] + dir[2] * f.dir[2] > l * Math.cos(Math.min(1.5, f.ang * (go.startsWith('star:') && view.skip?.includes(Number(go.slice(5))) ? 1.02 : 1.3))))) return false;
+    // (names of worlds come with their place in metres, so one in front of a disc is kept; all else lies behind)
+    const over = (f: Disc) => canHide(f, go, kind === 'body' ? l : undefined);
+    if (!fixed && !go.startsWith('sys:') && view.discs?.some((f) => over(f) && onDisc(dir, f, go.startsWith('star:') && view.skip?.includes(Number(go.slice(5))) ? 1.02 : 1.3))) return false;
     const at = fixed ?? project(dir, view);
     if (!at) return false;
     let x = at[0];
@@ -856,7 +860,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     if (!fixed && view.discs?.length && !go.startsWith('sys:') && !(go.startsWith('star:') && view.skip?.includes(Number(go.slice(5))))) {
       const focal = view.heightPx / 2 / Math.tan((view.fovDeg * Math.PI) / 360);
       if (view.discs.some((f) => {
-        const c = project(f.dir, view);
+        const c = over(f) ? project(f.dir, view) : null;
         if (!c) return false;
         const R = Math.tan(Math.min(1.4, f.ang)) * focal + 4;
         return Math.hypot(Math.max(bx, Math.min(bx + w, c[0])) - c[0], y - c[1]) < R;
@@ -977,6 +981,34 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     }
   }
 
+  /**
+   * The galaxies too small and faint to make out from out here (all but the four drawn as models) each get a small open ring
+   * where they are, and a name where there is room for one, the brightest first. Nothing about them is drawn any larger:
+   * the ring is a mark on the screen, not the galaxy
+   */
+  const rings = new Map<string, HTMLElement>();
+  const BIG = ['Andromeda', 'Triangulum', 'LMC', 'SMC'];
+  function smallGalaxies(view: DeepView, rel: (p: V3) => V3, alpha: number, glow: [number, number] | null) {
+    if (alpha <= 0.02) return;
+    const most = view.widthPx < 700 ? 5 : 22; // (a phone's screen is kept near empty: rings for all, names for a few)
+    let named = 0;
+    for (const g of lg.filter((x) => !BIG.includes(x.name) && x.mv !== undefined).sort((a, b) => a.mv! - b.mv!)) {
+      const dir = rel(g.p), at = project(dir, view);
+      if (!at || !free(at[0] - 4, at[1], 8, 4)) continue;
+      let el = rings.get(g.name);
+      if (!el) {
+        el = document.createElement('i');
+        el.style.cssText = 'position:absolute;left:0;top:0;width:7px;height:7px;border:1px solid #cfc9bc;border-radius:50%;box-shadow:0 0 3px #000;pointer-events:none;';
+        labels.appendChild(el); rings.set(g.name, el);
+      }
+      el.style.display = ''; el.style.opacity = String(Math.min(0.75, alpha));
+      el.style.transform = `translate(${(at[0] - 4.5).toFixed(1)}px, ${(at[1] - 4.5).toFixed(1)}px)`;
+      if (named < most && !inGlow(at, glow, view) && tag(g.name.replace(/ \(.*\)$/, '').replace(/ (dSph|dIrr)$/, ''), dir, alpha * 0.7, view, 'galaxy', `galaxy:${g.name}`)) named++;
+    }
+  }
+
+  /** from far off our galaxy's light spreads round it on the screen, and a name laid on it cannot be read */
+  const inGlow = (at: [number, number], glow: [number, number] | null, view: DeepView) => !!glow && Math.hypot(at[0] - glow[0], at[1] - glow[1]) < view.heightPx * 0.11;
   const mwCentreLabel = GAL_CENTRE;
   const lgMid = (): V3 | null => { const m = lg.find((g) => g.name === 'Andromeda'); return m ? scale(add(GAL_CENTRE, m.p), 0.5) : null; };
 
@@ -1057,6 +1089,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     }
     shown = 0;
     ledN = 0;
+    for (const r of rings.values()) r.style.display = 'none';
     placed.length = 0;
     lines.length = 0;
     invQ.copy(view.quaternion).invert();
@@ -1102,9 +1135,12 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
       tag('The Milky Way', rel(mwCentreLabel), smooth(1.2e4, 3e4, dS) * (1 - smooth(4e6, 2e7, dS)), view, 'galaxy', 'milky-way', false, view.pulling ? [-40, -Math.min(170, R * 0.7 + 24)] : undefined);
     }
     if (lg.length) {
+      const glow = dS > 3e5 ? project(rel(mwCentreLabel), view) : null;
       for (const n of ['Andromeda', 'Triangulum', 'LMC', 'SMC']) {
         const g = lg.find((x) => x.name === n);
         if (!g) continue;
+        const seen = glow && (n === 'LMC' || n === 'SMC') ? project(rel(g.p), view) : null;
+        if (seen && inGlow(seen, glow, view)) continue;
         const name = n === 'LMC' ? 'Large Magellanic Cloud' : n === 'SMC' ? 'Small Magellanic Cloud' : n === 'Andromeda' ? 'Andromeda' : 'Triangulum';
         const small = n === 'LMC' || n === 'SMC';
         // close enough for its disc to fill much of the view, its name stands just under it, off the bright middle
@@ -1116,6 +1152,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
         }
         tag(name, at, out * (1 - smooth(small ? 4e5 : 4e6, small ? 1.5e6 : 2e7, dS)) * (small ? smooth(1e4, 2.5e4, dS) : 1), view, 'galaxy', `galaxy:${n}`);
       }
+      smallGalaxies(view, rel, out * smooth(8e4, 2.5e5, dS) * (1 - smooth(2.5e6, 5e6, dS)), glow);
       const mid = lgMid();
       if (mid) tag('The Local Group', rel(mid), smooth(6e6, 1.5e7, dS) * (1 - smooth(4e8, 1.5e9, dS)), view, 'group', 'local-group');
     }

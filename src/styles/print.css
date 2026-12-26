@@ -15,8 +15,8 @@
   body, main { position: static !important; height: auto !important; overflow: visible !important; }
   main, article, section, .reading, .prose { max-width: none !important; width: auto !important; margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
   main *, section { min-height: 0 !important; }
-  main > *, section, article, .story, .step, [data-step] { height: auto !important; padding-top: 2mm !important; padding-bottom: 2mm !important; }
-  [style*='opacity: 0'], .reveal, .rise { opacity: 1 !important; transform: none !important; }
+  main > *, section, article, .story, [data-step] { height: auto !important; padding-top: 2mm !important; padding-bottom: 2mm !important; }
+  [style*='opacity: 0'] { opacity: 1 !important; transform: none !important; }
   main, main > article, .l-rest, .reading { padding-bottom: 0 !important; margin-bottom: 0 !important; }
   main *:last-child { margin-bottom: 0 !important; padding-bottom: 0 !important; }
   html, body { height: auto !important; min-height: 0 !important; }
@@ -24,7 +24,7 @@
   a img, li img { max-height: 60mm !important; }
   p, li { orphans: 3; widows: 3; }
   /* photographs and their credits stay together; so do list items and cards with a picture */
-  .onward, .l-rest > section:last-child, figure, .photo, .plate, svg.chart, li, .card, .cards > *, .more li, a:has(img), dl > div, tr { break-inside: avoid; }
+  .onward, .l-rest > section:last-child, figure, .photo, .plate, svg.chart, li, .more li, a:has(img), dl > div, tr { break-inside: avoid; }
   /* the lesson's story photographs, drawn from the canvas by the page (LessonStory.astro) */
   .print-figs { display: block !important; margin: 0 0 5mm; }
   .print-figs:empty { display: none !important; }
