@@ -61,25 +61,27 @@ function junoAt(jd: number): V3 {
   return [at[0], at[2], -at[1]]; // ecliptic to the engine's axes
 }
 /**
- * The way to the camera from something seen with the Sun behind the viewer: of every level way of looking that puts
- * `other` inside the box [left, right, bottom, top] of the screen (as tangents from its middle), the one nearest to
- * looking straight away from the Sun. If there is none, straight away from the Sun.
+ * The way to the camera from something that is to be seen with `other` (the middle of a world) behind it: of every level
+ * way of looking that puts `other` where `fits` wants it, the one with the Sun most nearly behind the viewer, and with
+ * the most `extra` if there is any to weigh. It may have to look partly towards the Sun, when there is no other way to have both. If nothing fits, straight away from the Sun.
  */
-function towardsSunWith(other: V3, sunDir: V3, box: number[]): V3 {
-  const [l, r, b, t] = box, rad = Math.PI / 180;
-  let best: V3 = scale(sunDir, -1), most = 0;
+function towardsSunWith(other: V3, sunDir: V3, fits: (x: number, y: number, off: number) => boolean, extra?: (look: V3, up: V3) => number): V3 {
+  const rad = Math.PI / 180;
+  let best: V3 = scale(sunDir, -1), most = -Infinity;
   for (let pitch = -80; pitch <= 80; pitch += 2) {
     for (let yaw = 0; yaw < 360; yaw += 2) {
       const look: V3 = [Math.cos(pitch * rad) * Math.cos(yaw * rad), Math.sin(pitch * rad), Math.cos(pitch * rad) * Math.sin(yaw * rad)];
       const face = -dot3(look, sunDir), ahead = dot3(other, look);
-      if (face <= most || ahead <= 0) continue;
-      const right = norm(cross(look, [0, 1, 0])), x = dot3(other, right) / ahead, y = dot3(other, cross(right, look)) / ahead;
-      if (x < l || x > r || y < b || y > t) continue;
-      best = look; most = face;
+      const right = norm(cross(look, [0, 1, 0])), up = cross(right, look), x = dot3(other, right), y = dot3(other, up);
+      if (!fits(x / ahead, y / ahead, Math.acos(Math.max(-1, Math.min(1, ahead))))) continue;
+      const score = face + (extra ? extra(look, up) : 0);
+      if (score <= most) continue;
+      best = look; most = score;
     }
   }
   return scale(best, -1);
 }
+const JUPITER_M = 69_911_000;
 const rows = table.craft as unknown as Record<string, number[][]>;
 /** its row in the table at that date, in metres in the engine's axes; a straight line between rows will do */
 function rowAt(id: string, jd: number): V3 {
@@ -166,7 +168,12 @@ export function createCraft(o: { scene: THREE.Object3D; earth: () => V3; jupiter
       if (!(id in CRAFT)) return undefined;
       const at = CRAFT[id].atJupiter;
       if (at && !flying(id, jd)) return at.why;
-      if (at) { const d = len(sub(placeAt(id, jd), o.jupiter())); return `${CRAFT[id].about}. It is ${d < 2e9 ? `${Math.round(d / 1e6).toLocaleString('en-GB')} thousand km` : `${(d / 1e9).toFixed(1)} million km`} from the middle of Jupiter`; }
+      if (at) {
+        const from = sub(placeAt(id, jd), o.jupiter()), d = len(from);
+        // close in over the dark side the clouds below are in the night, and the view says why they are black
+        const night = d < 3 * JUPITER_M && dot3(from, placeAt(id, jd)) > 0;
+        return `${CRAFT[id].about}. It is ${d < 2e9 ? `${Math.round(d / 1e6).toLocaleString('en-GB')} thousand km` : `${(d / 1e9).toFixed(1)} million km`} from the middle of Jupiter${night ? ', over its night side' : ''}`;
+      }
       if (!flying(id, jd)) return `${CRAFT[id].name} had not been launched on this date. It left the Earth on ${new Date(CRAFT[id].launched).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}`;
       if (CRAFT[id].nearEarth) { const d = len(sub(placeAt(id, jd), o.earth())); return `${CRAFT[id].about}. It is ${(d / 1e9).toFixed(1)} million km from the Earth, about ${Math.round(d / 299_792_458)} seconds for light`; }
       const min = Math.round((len(placeAt(id, jd)) / AU) * 8.3167);
@@ -190,7 +197,26 @@ export function createCraft(o: { scene: THREE.Object3D; earth: () => V3; jupiter
         return scale(view, -1);
       };
       // Juno is seen from as near its dish's side as keeps Jupiter in the picture, high up, so that all three wings show
-      if (CRAFT[id].atJupiter) return towardsSunWith(norm(sub(o.jupiter(), placeAt(id, jd))), axes(id, jd)[2], tall ? [-0.25, 0.25, 0.45, 0.64] : [-0.1, 0.56, 0.2, 0.36]);
+      if (CRAFT[id].atJupiter) {
+        const to = sub(o.jupiter(), placeAt(id, jd)), size = Math.asin(Math.min(1, JUPITER_M / len(to))), deg = Math.PI / 180;
+        // From far off the whole of Jupiter stands small, high up and to one side. Close in it is too big for that: it
+        // fills the view below and behind Juno, its edge a little above the middle
+        const [l, r, b, t] = tall ? [-0.25, 0.25, 0.45, 0.64] : [-0.1, 0.56, 0.2, 0.36];
+        const fits = size < 11 * deg
+          ? (x: number, y: number, off: number) => off < Math.PI / 2 && x >= l && x <= r && y >= b && y <= t
+          : (_x: number, y: number, off: number) => off < Math.PI / 2 && y <= 0 && off <= size - 2 * deg && off >= size - 20 * deg;
+        // close in, turn to where the cloud tops behind are in daylight: by night Jupiter is black against black
+        const sun = axes(id, jd)[2], far2 = dot3(to, to) - JUPITER_M * JUPITER_M;
+        const lit = (look: V3, up: V3) => {
+          let sum = 0;
+          for (const down of [4, 12, 20]) {
+            const d = add(scale(look, Math.cos(down * deg)), scale(up, -Math.sin(down * deg))), along = dot3(d, to), q = along * along - far2;
+            if (along > 0 && q > 0) sum += Math.max(0, dot3(norm(sub(scale(d, along - Math.sqrt(q)), to)), sun));
+          }
+          return sum; // three looks at it, each 0 to 1
+        };
+        return towardsSunWith(norm(to), sun, fits, size < 11 * deg ? undefined : lit);
+      }
       const from = CRAFT[id].from;
       if (from) { const [x, y, zz] = axes(id, jd); return norm(add(add(scale(x, from[0]), scale(y, from[1])), scale(zz, from[2]))); }
       // the Sun beyond the craft: above and a little to the right on a phone, further to the right on a wide screen
