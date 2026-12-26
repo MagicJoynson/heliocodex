@@ -61,6 +61,7 @@ function crosses(l, b) { // does the segment l run through the box b (shrunk by 
 const SIZES = process.env.SIZES ? process.env.SIZES.split(',').map((x) => x.split('x').map(Number)) : [[390, 844], [1440, 900]];
 for (const [w, h] of SIZES) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
+  await ctx.route(/cloudflareinsights/, (r) => r.abort()); // test runs send nothing to the live visit counter
   if (process.env.CANVAS_H) await ctx.addInitScript((H) => { addEventListener('DOMContentLoaded', () => { const st = document.createElement('style'); st.textContent = `[data-stage] canvas, .story-stage canvas { height: ${H}px !important; }`; document.head.append(st); }); }, process.env.CANVAS_H === 'cap' ? Math.round(0.3 * h) - 1 : process.env.CANVAS_H);
   await ctx.addInitScript(() => {
     window.__moves = new Map(); window.__labelMoves = { push(o) { if (Math.abs(o.dx) > 10 || Math.abs(o.dy) > 10) { const ix = [...document.querySelectorAll('canvas')].indexOf(o.canvas); window.__moves.set(ix + '|' + o.text, `${Math.round(o.dx)},${Math.round(o.dy)}`); } } };

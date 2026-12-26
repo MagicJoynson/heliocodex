@@ -360,7 +360,7 @@ import { HYG, MCCONNACHIE, SDSS, WMAP, places, D3_CELESTIAL } from '../lib/v2/at
   .plate-img { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #000; }
   .plate-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease, filter .6s; filter: saturate(.92); }
   .plate-img:hover img { transform: scale(1.03); filter: none; }
-  .plate-world { font: 400 1.0625rem/1.4 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink-faint); margin: .85rem 0 .35rem; }
+  .plate-world { font: 400 1.0625rem/1.4 var(--serif); color: var(--ink-faint); margin: .85rem 0 .35rem; }
   .plate-cap { font: 300 .95rem/1.5 var(--s-serif); color: var(--ink-soft); margin: 0; }
 
   @media (min-width: 1100px) {
@@ -390,7 +390,7 @@ import { HYG, MCCONNACHIE, SDSS, WMAP, places, D3_CELESTIAL } from '../lib/v2/at
   .src-find[hidden] { display: grid; visibility: hidden; }
   .src-jump a { flex: none; display: flex; align-items: center; min-height: 44px; font: 400 var(--fs-cap)/1.2 var(--s-serif); text-decoration: none; color: var(--ink-soft); white-space: nowrap; }
   .src-find { display: grid; grid-template-columns: auto minmax(0, 24rem) auto; gap: .4rem 1rem; align-items: baseline; margin: 0 0 2rem; }
-  .src-find label { font: 400 1.0625rem/1.4 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink-faint); }
+  .src-find label { font: 400 1.0625rem/1.4 var(--serif); color: var(--ink-faint); }
   .src-find input { min-height: 44px; font: 300 1.2rem/1.4 var(--s-serif); color: var(--ink); background: none; border: 0; border-bottom: 1px solid var(--ink-faint); border-radius: 0; padding: .2rem 0 .3rem; width: 100%; }
   .src-find input:focus { outline: none; border-color: var(--accent); }
   .src-find #scount { font: 400 var(--fs-cap)/1.4 var(--s-serif); color: var(--ink-faint); }

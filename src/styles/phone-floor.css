@@ -11,6 +11,18 @@
   .profile svg text { font-size: 37px !important; } /* the whole drawing fits the screen, so its lettering is drawn larger */
 }
 
+/* A phone held sideways, or a small tablet: the drawings are smaller than on a computer, so their lettering is drawn larger in proportion. */
+@media (min-width: 761px) and (max-width: 1099px) {
+  .wo-size .s-t { font-size: 23px !important; }
+  .profile { padding-right: 5.5rem; } /* clear of the height scale at the screen's edge */
+  .profile svg text { font-size: 22px !important; }
+  .cr text { font-size: 25px !important; }
+  .m-wave text, .far-map text { font-size: 30px !important; }
+  .far-map .cr-name { font-size: 36px !important; }
+  .opp-wide text { font-size: 27px !important; }
+}
+@media (min-width: 761px) and (max-width: 870px) { .size-face .sf-t { font-size: 18.6px !important; } }
+
 /* Tap floor: a stand-alone link or button gets a hit area 44 px high on a phone without moving anything. Links inside a sentence are left alone. */
 @media (max-width: 760px) {
   .atlas-toc a, .go3d, .moons .go a, .more-link, .onward a, .start-link, .family figcaption a, .moon-charts li a, .reach-list li a, .ruler .more a, .landmarks dd a { position: relative; }
@@ -24,7 +36,8 @@
 .site-menu .menu-h, .wmenu-h, .rc dt, .rec-sheet dt, .label, .go-see, .go-see a, .d-time, .opener figcaption b, .prose figure.photo figcaption b, .prose table th, .alt-label, .wglance dt, .names dt, .also, .sky-hint, .bar-row button, .bar-look button, .bar-look .label, .pop summary .label, .pop summary span, .pop-body button, .more-h3, .ml-strand, .back h2, .plain-list a, .kicker, .profile figcaption, .plates figcaption, .more-btn, .more-link, .plate-world, .worlds li span, .drawn-list span { font-size: .9375rem !important; }
 /* more labels found by the audit at 960 and 1440 */
 .reading .along a, .m-item small, .m-line b, .w-track b, .w-ends span, .fit, .plate figcaption, .site-menu-btn, .wmenu-btn, .moons thead th, .ruler .more a { font-size: .9375rem !important; }
-.profile svg text, .up-ring .r-alt, .up-ring .r-dir { font-size: 13.6px !important; }
+.up-ring .r-alt, .up-ring .r-dir { font-size: 13.6px !important; }
+@media (min-width: 1100px) { .profile svg text { font-size: 13.6px !important; } }
 @media (max-width: 760px) { .profile svg text { font-size: 37px !important; } /* the whole drawing fits the screen, so its lettering is drawn larger */ }
 
 /* and the rest found at 1440 in the layout pass: Learn, Atlas, Stars, Sky and Worlds labels, buttons and counts */

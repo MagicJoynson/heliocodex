@@ -164,6 +164,40 @@ export const EPISODES: Episode[] = [
     ],
   },
   {
+    id: 'leavitt-1912',
+    checked: { what: 'The figures from the paper', on: '25 December 2026' },
+    name: 'Leavitt’s rule for measuring the sky, 1912',
+    kind: 'Discovery, 1912',
+    year: 1912,
+    when: '3 March 1912',
+    lead: 'Henrietta Leavitt found a kind of star whose slow beat gives away how bright it really is. Compare that with how bright it looks, and you know how far away it is.',
+    cells: [
+      { key: 'found', label: 'When', value: '3 March 1912', note: 'The date on Harvard College Observatory Circular 173.' },
+      { key: 'type', label: 'Stars measured', value: '25', note: 'All in the Small Magellanic Cloud.' },
+      { key: 'seen', label: 'Their periods', value: '1.25 to 127', unit: 'days', note: 'The time from one brightest moment to the next.' },
+      { key: 'size', label: 'Where', value: 'Harvard College Observatory', note: 'Leavitt measured the stars on glass photographs.' },
+    ],
+    chapters: [
+      { title: 'What she saw', paras: [
+        'Leavitt had already listed 1,777 stars that change in brightness in the two Magellanic Clouds. In the Small Cloud she noticed that the brighter ones had the longer periods, but felt that there were too few to be sure.',
+        'By 1912 she had eight more periods, making 25, and they followed the same rule. The slowest star took 127 days and the fastest just over one.',
+      ] },
+      { title: 'Why it mattered', paras: [
+        'The stars of the Small Cloud are all at nearly the same distance from us. So the ones that look brighter really are brighter, and the period of a star tells you how much light it gives out. Compare that with how bright it looks, and you have its distance.',
+        'One thing was still missing: the true distance of at least one such star, to set the scale. The paper hopes that someone will measure it.',
+      ] },
+      { title: 'Whose name is on it', paras: [
+        'The paper is signed by the observatory’s director, Edward Pickering. Its first sentence says that the statement “has been prepared by Miss Leavitt”.',
+        'In 1923 Edwin Hubble found one of these stars in Andromeda. Her rule showed that Andromeda was far outside the Milky Way, a galaxy of its own.',
+      ] },
+    ],
+    more: [['The people who changed the picture (lesson)', '/learn/the-people-who-changed-the-picture'], ['Who found it out', '/discovery']],
+    sources: [
+      { label: 'Leavitt and Pickering, Periods of 25 variable stars in the Small Magellanic Cloud (Harvard College Observatory Circular 173, 1912)', url: 'https://articles.adsabs.harvard.edu/pdf/1912HarCi.173....1L' },
+      { label: 'Carnegie Institution, 1912: Henrietta Leavitt Discovers the Distance Key', url: 'https://cosmology.carnegiescience.edu/timeline/1912.html' },
+    ],
+  },
+  {
     id: 'eclipse-1919',
     checked: { what: 'The dates, places and figures', on: '25 December 2026' },
     name: 'The eclipse that tested Einstein, 1919',

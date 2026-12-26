@@ -92,7 +92,7 @@ const kuiperMarks = [{ t: 'Plutinos', au: res(NEP, 2, 3), hi: 0 }, { t: 'Twotino
         <div class="zgrid" aria-hidden="true"><div class="t">{z.ticks.map((t) => <i style={`--x:${pct(z, t)}`} />)}</div></div>
         <div class="zrow zaxis" aria-hidden="true">
           <span class="who">World · axis in au</span>
-          <div class="ch"><div class="t">{z.ticks.map((t) => <i style={`--x:${pct(z, t)}`}><b>{t.toLocaleString('en-GB')}{z.id === 'far' && <small>{fmtLight(t)}</small>}</b></i>)}<em>au</em></div></div>
+          <div class="ch"><div class="t">{z.ticks.map((t, k) => <i style={`--x:${pct(z, t)}`}><b>{t.toLocaleString('en-GB')}{k === 0 && <em>au</em>}{z.id === 'far' && <small>{fmtLight(t)}</small>}</b></i>)}</div></div>
           <span class="fg-h">Measured, or worked out from the orbit</span>
         </div>
 
@@ -201,7 +201,7 @@ const kuiperMarks = [{ t: 'Plutinos', au: res(NEP, 2, 3), hi: 0 }, { t: 'Twotino
   .zaxis .t b { position: absolute; top: .65rem; text-align: center; transform: translateX(-50%); font: 400 .9375rem/1 var(--r-mono); color: var(--ink-faint); white-space: nowrap; }
   #far .zaxis, #far .zaxis .ch { min-height: 3.2rem; }
   .zaxis .t b small { display: block; margin-top: .3rem; font: inherit; opacity: .85; }
-  .zaxis .t em { position: absolute; right: -.9rem; top: .15rem; font: 400 .9375rem/1 var(--r-mono); color: var(--ink-faint); font-style: normal; display: none; }
+  .zaxis .t em { display: none; }
 
   .wrow { border-top: 1px solid rgba(236,231,220,.08); padding: .5rem 0 .55rem; grid-template-areas: "who ch fg" "more more more"; }
   .wrow > .who { grid-area: who; padding: 0 .75rem 0 1rem; }
@@ -277,8 +277,10 @@ const kuiperMarks = [{ t: 'Plutinos', au: res(NEP, 2, 3), hi: 0 }, { t: 'Twotino
     .zaxis .t { inset: 0 .9rem; }
     #far .zaxis, #far .zaxis .ch { min-height: 3.2rem; }
     .zaxis .t b small { display: none; }
-    .zaxis .t em { display: block; right: -.1rem; top: 1.1rem; }
+    .zaxis .t em { display: block; position: absolute; left: calc(100% + .35rem); top: 0; font: inherit; }
     .zaxis .t b { top: .3rem; }
+    /* five long numbers do not fit a narrow phone: every other one keeps its mark and loses its number */
+    @media (max-width: 380px) { #far .zaxis i:nth-child(even) b { display: none; } }
     .wrow { padding: .65rem 0; }
     .wrow:not(.np) { padding: 1rem 0 .9rem; }
     .who .th { width: 76px; height: 76px; }
