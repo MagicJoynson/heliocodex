@@ -46,9 +46,9 @@ export function upIn(id: string, from: Date, night: { evening: Date; morning: Da
   const wholeNight = first.getTime() - begin < 20 * MIN && end - last.getTime() < 20 * MIN;
   const now = begin === from.getTime();
   const text = wholeNight ? (now ? 'up for the rest of the night' : 'up all night')
-    : first.getTime() - begin < 20 * MIN ? `in the evening sky, until about ${clock(last)}`
-    : end - last.getTime() < 20 * MIN ? `up from about ${clock(first)} until dawn`
-    : `up from about ${clock(first)} to ${clock(last)}`;
+    : first.getTime() - begin < 20 * MIN ? `in the evening sky, well up until about ${clock(last)}`
+    : end - last.getTime() < 20 * MIN ? `well up from about ${clock(first)} until dawn`
+    : `well up from about ${clock(first)} to ${clock(last)}`;
   const m = moment(first, lat, lon), there = toSky(planetFromEarth(id, m.T).dir, m);
   return { text, from: first, to: last, where: `${heightOf(there.altDeg)} in the ${wayOf(there.azDeg)}` };
 }

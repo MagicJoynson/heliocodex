@@ -7,8 +7,8 @@ import type { Asked } from '../search';
 import type { Here } from './remember';
 import { clockIn } from './cities';
 import { moment, moonSky, toSky, sunFromEarth } from './place';
-import { events } from './week';
-import { upcoming, showers } from './upcoming';
+import { events, nightEdges } from './week';
+import { upcoming, showers, showerNight } from './upcoming';
 import { planetLine } from './planet-tonight';
 import type { Item } from './calendar';
 
@@ -72,11 +72,12 @@ export function answer(a: Asked, now: Date, here: Here): Answer | null {
     return { kind: 'The next eclipse', title: `${next.title}, ${day(next.at)}`, text: `${v.words}${later}${place}`, links: [['/sky/events', 'All eclipses on Sky events'], change] };
   }
   if (a.what === 'shower') {
-    const next = showers(new Date(now.getTime() - DAY), new Date(now.getTime() + 370 * DAY)).find((e) => !a.name || e.title.toLowerCase().startsWith(a.name.slice(0, 6)));
+    const next = showers(new Date(now.getTime() - 2 * DAY), new Date(now.getTime() + 370 * DAY)).find((e) => showerNight(e.at, here.zone).ends > now && (!a.name || e.title.toLowerCase().includes(a.name.slice(0, 6))));
     if (!next) return null;
-    return { kind: a.name ? 'Meteor shower' : 'The next meteor shower', title: `${next.title.replace(' meteor shower', '')}, peaking about ${day(next.at)}`, text: next.text, links: [['/sky/events', 'All showers on Sky events'], ['/sky/week', 'Sky this week']] };
+    const night = showerNight(next.at, here.zone);
+    return { kind: a.name ? 'Meteor shower' : 'The next meteor shower', title: `${next.title.replace(' meteor shower', '')}, night of ${night.words} ${night.ends.toLocaleDateString('en-GB', { timeZone: here.zone, year: 'numeric' })}`, text: `${night.best} ${next.text} The peak is known to within about a day.${nightEdges(new Date(night.ends.getTime() - 14 * HOUR), here.lat, here.lon, -12, 0).dark ? '' : ` From ${here.from} the sky stays light that night, so few will show.`}`, links: [['/sky/events', 'All showers on Sky events'], ['/sky/week', 'Sky this week']] };
   }
   const next = events(now, new Date(now.getTime() + 40 * DAY)).find((e) => e.title === a.phase);
   if (!next) return null;
-  return { kind: `The next ${a.phase.toLowerCase()}`, title: day(next.at), text: `The exact moment is about ${clockIn(next.at, here.zone)} in ${here.from === 'where you are' ? 'your time' : `${here.from}’s time`}. ${next.text}${place}`, links: [['/sky/week', 'Sky this week'], change] };
+  return { kind: `The next ${a.phase.toLowerCase()}`, title: day(next.at), text: `The exact moment is about ${clockIn(next.at, here.zone)} in ${here.from === 'where you are' ? 'your time' : here.from === 'the place you chose' ? 'that place’s time' : `${here.from}’s time`}. ${next.text}${place}`, links: [['/sky/week', 'Sky this week'], change] };
 }

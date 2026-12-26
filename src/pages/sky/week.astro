@@ -267,6 +267,7 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
 </Reading>
 
 <script>
+  import { showerNight } from '../../lib/sky/upcoming';
   import { herePlace, keepPlace } from '../../lib/sky/remember';
   import { moment, toSky, planetFromEarth, moonSky } from '../../lib/sky/place';
   import { CITIES, clockIn, clocksDiffer, dayIn } from '../../lib/sky/cities';
@@ -476,7 +477,7 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
     for (const s of SHOWERS) {
       const r = rows.get(s.name); if (!r) continue;
       const t = sunAt(s.peakLon, start), l = moonLit(t).lit;
-      r.querySelector('[data-peak]')!.textContent = `${t.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: zone })}, about ${clockIn(t, zone)}`;
+      r.querySelector('[data-peak]')!.textContent = `Night of ${showerNight(t, zone).short}`;
       r.querySelector('[data-moon]')!.textContent = `${Math.round(l * 100)}% lit, ${moonLit(t).waxing ? 'waxing' : 'waning'}`;
       r.classList.toggle('on', showerActive(s, start, zone));
       r.querySelector('th')!.dataset.on = showerActive(s, start, zone) ? 'Active now' : '';
@@ -485,7 +486,7 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
     for (const x of SHOWERS.map((sh) => ({ sh, t: sunAt(sh.peakLon, start) })).map((x) => (x.t < start ? { ...x, t: sunAt(x.sh.peakLon, new Date(start.getTime() + 200 * 86400000)) } : x)).sort((a, b) => a.t.getTime() - b.t.getTime()).slice(0, 2)) {
       const li = el('li');
       const words = el('span');
-      words.append(el('b', undefined, x.sh.name), document.createTextNode(` peaks ${longDay(x.t, zone)}. Up to ${x.sh.zhr} an hour, with the Moon ${Math.round(moonLit(x.t).lit * 100)}% lit.`));
+      words.append(el('b', undefined, x.sh.name), document.createTextNode(` peaks in the night of ${showerNight(x.t, zone).words}. Up to ${x.sh.zhr} an hour, with the Moon ${Math.round(moonLit(x.t).lit * 100)}% lit.`));
       li.append(showerMark(), words);
       nextMet.append(li);
     }

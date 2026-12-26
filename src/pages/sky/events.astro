@@ -4,7 +4,7 @@ import Crumbs from '../../components/Crumbs.astro';
 // site is built, from the same sums as the sky map and Sky this week (src/lib/sky/calendar.ts); nothing is fetched
 // and nothing is stored. The page hides what has already passed when it loads.
 import Reading from '../../layouts/Reading.astro';
-import { upcoming } from '../../lib/sky/upcoming';
+import { upcoming, showerNight } from '../../lib/sky/upcoming';
 import type { Item } from '../../lib/sky/calendar';
 import { see3d } from '../../lib/sky/see3d';
 import { eventMark } from '../../lib/sky/event-mark';
@@ -98,8 +98,8 @@ const short = (e: Item) => e.title.replace(/^(\w+) (solar|lunar) eclipse$/, (_, 
         <p class="label">Next up</p>
         <span class="ev-mark" id="ev-next-mark" set:html={eventMark(first)} />
         <h2 id="ev-next-t">{first.title}</h2>
-        <time class="ev-next-when" id="ev-next-when" datetime={first.at.toISOString()}><b>{day(first.at)}</b> <span>{first.kind === 'meteors' ? 'peak night' : clock(first.at)}</span></time>
-        <p class="ev-next-why" id="ev-next-why">{first.text}</p>
+        <time class="ev-next-when" id="ev-next-when" datetime={first.at.toISOString()}><b>{first.kind === 'meteors' ? showerNight(first.at).short : day(first.at)}</b> <span>{first.kind === 'meteors' ? 'overnight' : clock(first.at)}</span></time>
+        <p class="ev-next-why" id="ev-next-why">{first.kind === 'meteors' ? `Night of ${showerNight(first.at).words}. ${showerNight(first.at).best} ` : ''}{first.text}</p>
         {first.figure && <p class="fig" id="ev-next-fig">{first.figure}</p>}
         <p class="see3d" id="ev-next-3d" hidden><a href="/explore"></a></p>
         <p class="ev-tz" id="ev-tz">Times are in Universal Time (UT); your own clock comes first where your browser knows it.</p>
@@ -138,12 +138,12 @@ const short = (e: Item) => e.title.replace(/^(\w+) (solar|lunar) eclipse$/, (_, 
       {m.list.length > 0 ? (
         <ol class="evs">
           {m.list.map((e) => (
-            <li class={`evi evi-${e.kind}`} data-at={e.at.getTime()} data-rank={rank(e)} data-short={short(e)}>
+            <li class={`evi evi-${e.kind}`} data-at={e.kind === 'meteors' ? showerNight(e.at).ends.getTime() : e.at.getTime()} data-peak={e.kind === 'meteors' ? e.at.getTime() : undefined} data-rank={rank(e)} data-short={short(e)}>
               <span class="ev-mark" set:html={eventMark(e)} />
-              <time class="when" datetime={e.at.toISOString()}><b>{day(e.at)}</b><span>{e.kind === 'meteors' ? 'peak night' : clock(e.at)}</span></time>
+              <time class="when" datetime={e.at.toISOString()}><b>{e.kind === 'meteors' ? showerNight(e.at).short : day(e.at)}</b><span>{e.kind === 'meteors' ? 'overnight' : clock(e.at)}</span></time>
               <div class="what">
                 <h3>{e.title}</h3>
-                <p>{e.text}</p>
+                <p>{e.kind === 'meteors' && <span class="ev-night">{`Night of ${showerNight(e.at).words}. ${showerNight(e.at).best} `}</span>}{e.text}</p>
                 {e.figure && <p class="fig">{e.figure}</p>}
                 {(() => { const v = see3d(e.title, e.at); return v ? <p class="see3d"><a href={v.href}>See {v.planet} in 3D on this date</a></p> : null; })()}
               </div>
@@ -163,7 +163,7 @@ const short = (e: Item) => e.title.replace(/^(\w+) (solar|lunar) eclipse$/, (_, 
         <li>A greatest elongation is when Mercury or Venus is farthest from the Sun in the sky. The time is the least certain thing here, because the angle hardly changes for a day or two on either side.</li>
         <li>Two planets are "close" when they come within 3 degrees. The angle is measured from the centre of the Earth, and pairs lost in the Sun's glare are left out.</li>
         <li>Eclipses are Eclipse Predictions by Fred Espenak and Jean Meeus, <a href="https://eclipse.gsfc.nasa.gov/">NASA's GSFC</a>, at the moment of greatest eclipse. Penumbral lunar eclipses too faint to notice (below magnitude 0.1) are left out. More in <a href="/sources">Sources</a>.</li>
-        <li>Meteor showers are the main ones of the International Meteor Organization's list, with its rate for a perfect sky; the peak is the moment the Earth reaches the same point of its orbit as in that list.</li>
+        <li>Meteor showers are the main ones of the International Meteor Organization's list, with its rate for a perfect sky; the peak is the moment the Earth reaches the same point of its orbit as in that list, and the night named is the one whose morning is nearest the best hours after it.</li>
         <li>The Moon's nearest and farthest points are its distance from the centre of the Earth, and are given to the nearest 100 km.</li>
       </ul>
       <p>Compared with Horizons, the planet events here fall within about two and a half hours (most within an hour), and the Moon's nearest and farthest points within about fifty minutes and 130 km.</p>
@@ -191,11 +191,19 @@ const short = (e: Item) => e.title.replace(/^(\w+) (solar|lunar) eclipse$/, (_, 
     } catch { return; }
     const ut = sp.textContent, utDay = b.textContent;
     if (/\b(UTC|UT)\b/.test(clock) && day === utDay) return;
+    if (t.closest('.evi-meteors')) return; // a shower is a night, not a moment: named above
     b.textContent = day;
-    if (t.closest('.evi-meteors')) return; // a shower is a night, not a moment
     sp.textContent = clock;
     if (at.getTimezoneOffset() === 0) return; // already the same clock as UT
     const u = document.createElement('span'); u.className = 'ut'; u.textContent = (day === utDay ? '' : utDay + ' ') + ut; t.append(u);
+  });
+  // a shower is a night: named by the reader's own dates (the sum is showerNight's, in lib/sky/upcoming.ts)
+  document.querySelectorAll('.evi-meteors').forEach((li) => {
+    const morning = new Date(+li.dataset.peak + 8 * 3600000), evening = new Date(+morning - 86400000);
+    const month = (d, how) => d.toLocaleDateString('en-GB', { month: how }), a = evening.getDate(), b = morning.getDate(), one = evening.getMonth() === morning.getMonth();
+    const nth = b + (b % 100 > 10 && b % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][b % 10] || 'th');
+    li.querySelector('.when b').textContent = a + (one ? '' : ' ' + month(evening, 'short')) + '–' + b + ' ' + month(morning, 'short');
+    li.querySelector('.ev-night').textContent = 'Night of ' + a + (one ? '' : ' ' + month(evening, 'long')) + ' to ' + b + ' ' + month(morning, 'long') + '. Best before dawn on the ' + nth + '. ';
   });
   // the Moon's line: what has passed is dropped, and the days are the visitor's own
   // the next real event, up top: the first still to come that is not a Sun conjunction (those cannot be seen)
@@ -237,7 +245,7 @@ const short = (e: Item) => e.title.replace(/^(\w+) (solar|lunar) eclipse$/, (_, 
       // a folded month names its best event, with its mark and date, then says how many more there are
       var evs = [].slice.call(list.querySelectorAll('.evi:not([hidden])'));
       var best = evs.filter(function (e) { return !e.classList.contains('evi-sun'); }).sort(function (x, y) { return +x.dataset.rank - +y.dataset.rank || +x.dataset.at - +y.dataset.at; })[0];
-      var when = best && new Date(+best.dataset.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+      var when = best && (best.dataset.peak ? best.querySelector('.when b').textContent : new Date(+best.dataset.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }));
       var said = best ? best.dataset.short + ', ' + when + (n > 1 ? ', and ' + (n - 1) + ' more' : '') : 'A quiet month, ' + n + (n === 1 ? ' event' : ' events');
       var month = m.querySelector('h2').textContent.trim().split(/\s+/)[0];
       var word = document.createElement('span'), mark = best ? best.querySelector('.ev-mark').cloneNode(true) : '';

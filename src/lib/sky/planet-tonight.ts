@@ -6,7 +6,7 @@
  */
 import { moment, toSky, planetFromEarth, sunFromEarth } from './place';
 import { wayOf } from './words';
-import { nightEdges, planetLook, T_, type Naked } from './week';
+import { nightEdges, planetLook, crossings, T_, type Naked } from './week';
 import { upIn } from './glance';
 
 const MIN = 60000, DAY = 86400000, RAD = Math.PI / 180;
@@ -14,7 +14,7 @@ export const SEVEN = ['mercury', 'venus', 'mars', 'jupiter', 'saturn', 'uranus',
 export type Seven = typeof SEVEN[number];
 const inner = (id: Seven) => id === 'mercury' || id === 'venus';
 // the same on a phone's one line
-const WITH: Partial<Record<Seven, string>> = { uranus: 'binoculars, ', neptune: 'telescope, ' };
+const WITH: Partial<Record<Seven, string>> = { uranus: 'needs binoculars, ', neptune: 'needs a telescope, ' };
 const NEEDS: Partial<Record<Seven, string>> = { uranus: 'You need binoculars to pick it out.', neptune: 'You need a telescope to tell it from a star.' };
 
 /** Degrees between the planet and the Sun as seen from the Earth. */
@@ -25,11 +25,12 @@ function fromSun(id: Seven, at: Date): number {
 }
 
 export type Sight =
-  | { kind: 'up'; from: Date; to: Date; text: string; where: string; begins: boolean }
+  /** `from` and `to` are when it is well up (10 degrees); `rises` and `sets` are at the horizon, given only when that is another time */
+  | { kind: 'up'; from: Date; to: Date; where: string; begins: boolean; ends: boolean; rises: Date | null; sets: Date | null }
   /** Mercury or Venus, above the horizon only while the sky is still light */
   | { kind: 'twilight'; at: Date; where: string; evening: boolean; alt: number }
-  /** too close to the Sun, or not well up while it is dark */
-  | { kind: 'sun' | 'low' };
+  /** too close to the Sun, not well up while it is dark, or the sky does not get dark at all (a northern summer) */
+  | { kind: 'sun' | 'low' | 'light' };
 
 /** What can be seen of a planet in the night that starts at (or holds) `now`. */
 export function sight(id: Seven, now: Date, lat: number, lon: number, clock: (d: Date) => string): Sight {
@@ -37,7 +38,14 @@ export function sight(id: Seven, now: Date, lat: number, lon: number, clock: (d:
   if (fromSun(id, night.evening) < 15) return { kind: 'sun' };
   if (night.dark) {
     const w = upIn(id, now, night, lat, lon, clock);
-    if (w) return { kind: 'up', ...w, begins: w.from.getTime() - night.evening.getTime() < 20 * MIN };
+    if (w) {
+      const begins = w.from.getTime() - night.evening.getTime() < 20 * MIN, ends = night.morning.getTime() - w.to.getTime() < 20 * MIN;
+      // the same horizon as the rise and set times on Sky this week
+      const over = (d: Date) => { const m = moment(d, lat, lon); return toSky(planetFromEarth(id, m.T).dir, m).altDeg + 0.57; };
+      const rises = begins ? null : crossings(over, new Date(w.from.getTime() - 12 * 60 * MIN), w.from, 10 * MIN).filter((c) => c.up).pop()?.at ?? null;
+      const sets = ends ? null : crossings(over, w.to, new Date(w.to.getTime() + 12 * 60 * MIN), 10 * MIN).find((c) => !c.up)?.at ?? null;
+      return { kind: 'up', from: w.from, to: w.to, where: w.where, begins, ends, rises, sets };
+    }
   }
   if (inner(id)) {
     const dusk = nightEdges(now, lat, lon, -6, 0);
@@ -48,7 +56,7 @@ export function sight(id: Seven, now: Date, lat: number, lon: number, clock: (d:
       }
     }
   }
-  return { kind: 'low' };
+  return { kind: night.dark ? 'low' : 'light' };
 }
 
 /** The first night after this one when it can be looked for, up to fourteen months on. Mercury wants a fair height. */
@@ -85,9 +93,14 @@ export function planetLine(id: Seven, now: Date, here: { lat: number; lon: numbe
   const needs = NEEDS[id] ?? '';
   if (s.kind === 'up') {
     const later = s.from.getTime() - now.getTime() > 15 * MIN;
+    const a = ten(s.from), b = ten(s.to), whole = s.begins && s.ends;
+    const words = whole ? (later ? 'up all night' : 'up for the rest of the night')
+      : s.begins ? `in the evening sky, well up until about ${b}${s.sets ? `, sets about ${ten(s.sets)}` : ''}`
+      : `${s.rises ? `rises about ${ten(s.rises)}, ` : ''}well up from about ${a} ${s.ends ? 'until dawn' : `to ${b}`}`;
+    const phone = whole ? 'all night' : s.begins ? `until ${b}` : s.ends ? `from ${a}` : `${a} to ${b}`;
     return {
-      long: `${lead}${s.text}, ${s.where} ${s.begins && !later ? 'now' : s.begins ? 'as the dark begins' : 'at first'}.`,
-      short: `${short}${tool}${(tool ? '' : 'up ') + s.text.replace('in the evening sky, ', '').replace(/about /g, '').replace(/^up (from )?/, '').replace('until dawn', 'to dawn').replace(/^(for the rest of the night|all night)$/, 'all night')}`,
+      long: `${lead}${words}, ${s.where} ${s.begins && !later ? 'now' : s.begins ? 'as the dark begins' : 'at first'}.`,
+      short: `${short}${tool || (whole ? 'up ' : 'well up ')}${phone}`,
       href: at(s.from), needs,
     };
   }
@@ -99,9 +112,10 @@ export function planetLine(id: Seven, now: Date, here: { lat: number; lon: numbe
   }
   const next = nextSight(id, now, lat, lon, clock);
   const date = (d: Date) => d.toLocaleDateString('en-GB', { timeZone: here.zone, day: 'numeric', month: 'long', ...(d.getTime() - now.getTime() > 300 * DAY ? { year: 'numeric' } : {}) });
-  const why = s.kind === 'sun' ? 'too close to the Sun to see' : 'not well up while the sky is dark';
-  if (!next) return { long: `${lead}${why}.`, short: `${short}not visible`, href: at(null), needs };
+  const why = s.kind === 'sun' ? 'too close to the Sun to see' : s.kind === 'light' ? 'the sky does not get dark enough to look for it' : 'not well up while the sky is dark';
+  const held = s.kind === 'sun' ? 'too near the Sun' : s.kind === 'light' ? 'too light to see it' : 'too low to see';
+  if (!next) return { long: `${lead}${why}.`, short: `${short}${held}`, href: at(null), needs };
   const n = next.s, when = n.kind === 'twilight' ? n.at : n.kind === 'up' ? n.from : next.at;
   const side = n.kind === 'twilight' ? (n.evening ? ', in the evening twilight' : ', in the morning twilight') : '';
-  return { long: `${lead}${why}. Next from about ${date(when)}${side}.`, short: `${short}not till ${date(when)}`, href: at(when), needs };
+  return { long: `${lead}${why}. Next from about ${date(when)}${side}.`, short: `${short}${held} until ${date(when)}`, href: at(when), needs };
 }
