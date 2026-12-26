@@ -123,6 +123,9 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     try { post = createPost(renderer, { bloom: quality.tier >= 2, msaa: quality.tier >= 3, hdr: quality.tier >= 2 }); } catch (e) { console.warn('the finishing pass could not start', e); post = null; }
   }
   let exposureNow = 1;
+  // room for heavy effects (heavy.ts). Nothing uses it yet but the test address, and nothing of it is loaded without that
+  let heavyTest: ReturnType<typeof import('./heavy-test').createHeavyTest> | null = null;
+  const wantsHeavy = new URLSearchParams(location.search).get('heavy') === 'test';
   /** how far the eye has got used to the dark on a trip, 0 to 1: the stars and the Milky Way come up while nothing bright fills the view */
   let darkNow = 0;
   let lastSpeed = 0; // m/s, for tests
@@ -864,6 +867,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   }
   resize();
   addEventListener('resize', resize);
+  if (wantsHeavy) import('./heavy-test').then((m) => { heavyTest = m.createHeavyTest(renderer, camera, { tier: quality.tier, target: quality.target, engine: backend }); }).catch((e) => console.warn('the heavy test could not start', e));
   const frameAvg = createFrameAverage(quality.target);
   let rested = false; // true when pictures were skipped on purpose since the last one
   let sinceAdjust = 0, goodWindows = 0;
@@ -1116,13 +1120,16 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     { const now = performance.now(); if (now - fpsAt >= 1000) { fpsShown = Math.round((fpsCount * 1000) / (now - fpsAt)); fpsCount = 0; fpsAt = now; } }
     const wall = Math.min(timer.getDelta(), 1);
     const dt = Math.min(wall, 0.1);
+    const waited = wall * 1000, hadRested = rested;
     if (riding && ride) { ride.step(dt); ride.draw(renderer, o.canvas.clientWidth, o.canvas.clientHeight, wall * 1000); return; }
     // the governor ignores a one-off stall (a tab switch, a shader compiling), and counts a run of slow pictures
     frameAvg.add(wall * 1000, rested); rested = false;
     if ((sinceAdjust += dt) > 1.5) {
       sinceAdjust = 0;
       const prev = ratio;
-      if (frameAvg.ms > quality.target * 1.25) { ratio = Math.max(Math.min(ratioFloor(), ratioCap()), ratio * 0.9); goodWindows = 0; }
+      // a heavy effect gives up its own detail first (heavy-budget.ts), so the rest of the view holds while it can
+      if (frameAvg.ms > quality.target * 1.25 && heavyTest?.heavy.canGiveUp) goodWindows = 0;
+      else if (frameAvg.ms > quality.target * 1.25) { ratio = Math.max(Math.min(ratioFloor(), ratioCap()), ratio * 0.9); goodWindows = 0; }
       // on time for three windows in a row (vsync keeps 60 Hz screens at 16.7 ms, so "on time" is
       // close to the target, not well under it): try a little sharper
       else if (frameAvg.ms < quality.target * 1.05 && ++goodWindows >= 3) { ratio = Math.min(ratioCap(), ratio * 1.06); goodWindows = 0; }
@@ -1479,6 +1486,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       }
       systems.prepare(renderer, camera);
       renderer.render(sky.scene, sky.camera);
+      heavyTest?.draw(waited, hadRested);
       renderer.clearDepth();
       terrain.group.visible = !tiny && !marsBoosted;
       renderer.render(local, camera);

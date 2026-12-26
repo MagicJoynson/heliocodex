@@ -4,6 +4,7 @@
 // with times as the clocks read there. Nothing is sent anywhere.
 import { upcoming } from '../lib/sky/upcoming';
 import Continue from './Continue.astro';
+import { VIEW_CSS } from '../lib/sky/view-css';
 // the next few events worth looking up for, worked out when the site is built; the page picks the first one still ahead
 const t0 = new Date();
 const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) => !['sun', 'near', 'far'].includes(i.kind)).slice(0, 12)
@@ -12,51 +13,71 @@ const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) =
 <section class="tonight" aria-labelledby="tn-h" data-tonight data-ahead={JSON.stringify(ahead)}>
   <Continue variant="band" />
   <noscript><style>.tonight .tn-where, .tonight .tn-moon svg { display: none; }</style></noscript>
-  <div class="tn-where"><h2 id="tn-h">Tonight from <span data-tn-place>London</span></h2><a class="tn-change" href="/sky#where" data-tn-change>Change place</a></div>
-  <div class="tn-item tn-moon">
-    <svg width="60" height="60" viewBox="-30 -30 60 60" aria-hidden="true" focusable="false"><circle r="26" class="dark" /><path class="lit" d="" /></svg>
-    <div><b data-tn-moon>The Moon</b><span data-tn-moon-sub>Its phase tonight is on the sky map</span></div>
+  <div class="tn-info">
+    <div class="tn-where"><h2 id="tn-h">Tonight from <span data-tn-place>London</span></h2><a class="tn-change" href="/sky#where" data-tn-change>Change place</a></div>
+    <div class="tn-item tn-moon">
+      <svg width="60" height="60" viewBox="-30 -30 60 60" aria-hidden="true" focusable="false"><circle r="26" class="dark" /><path class="lit" d="" /></svg>
+      <div><b data-tn-moon>The Moon</b><span data-tn-moon-sub>Its phase tonight is on the sky map</span></div>
+    </div>
+    <div class="tn-item"><div><b data-tn-planets>The planets</b><span data-tn-planets-sub>Which are up tonight is on the sky map</span></div></div>
   </div>
-  <div class="tn-item"><div><b data-tn-planets>The planets</b><span data-tn-planets-sub>Which are up tonight is on the sky map</span></div></div>
-  <a class="tn-go" href="/sky">Open tonight’s sky</a>
-  <a class="tn-go" href="/sky/week">Sky this week</a>
-  <a class="tn-go" href="/sky/events">Sky events</a>
+  <a class="tn-view" href="/sky/week" data-tn-view>
+    <p class="tn-sight"><b data-tn-sight>Sky this week</b><span data-tn-when></span></p>
+    <figure><div class="tn-pic" data-tn-pic></div><figcaption><b data-k="diagram">A diagram.</b> <span data-tn-cap></span> <span class="cap-credit">Drawn by Heliocodex.</span></figcaption></figure>
+  </a>
+  <div class="tn-links">
+    <a class="tn-go" href="/sky">Open tonight’s sky</a>
+    <a class="tn-go" href="/sky/week">Sky this week</a>
+    <a class="tn-go" href="/sky/events">Sky events</a>
+  </div>
   <p class="tn-next" data-tn-next hidden></p>
+  {ahead[0] && <noscript><p class="tn-next">Next up: <a href="/sky/events">{ahead[0].title}</a>, {new Date(ahead[0].at).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Europe/London' })}</p></noscript>}
 </section>
+<style is:inline set:html={VIEW_CSS}></style>
+<style is:inline>
+  section.tonight[data-tonight] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); grid-template-rows: auto auto auto 1fr; gap: 18px 44px; align-items: start; }
+  .tonight[data-tonight] > * { grid-column: 1; }
+  .tonight[data-tonight] > .tn-view { grid-column: 2; grid-row: span 3; text-decoration: none; }
+  .tonight .tn-info, .tonight .tn-links { display: flex; flex-wrap: wrap; gap: 18px 44px; align-items: center; }
+  .tonight .tn-view:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .tonight[data-tonight] > .tn-view[hidden] { display: none; }
+  .tonight .tn-view figure { margin: 0; }
+  .tonight .tn-pic { aspect-ratio: 360 / 220; border-radius: 4px; background: #0a1229; }
+  .tonight .tn-sight { margin: 0 0 .4rem; font: 400 1.25rem/1.3 var(--serif); color: var(--ink); min-height: 2.9em; }
+  .tonight .tn-sight b { font-weight: 400; display: block; } .tonight .tn-sight span { display: block; font-size: .9375rem; color: var(--ink-faint); }
+  .tonight .tn-view figcaption { font: 400 .9375rem/1.45 var(--serif); color: var(--ink-faint); margin-top: .4rem; min-height: 2.9em; }
+  @media (max-width: 900px) { section.tonight[data-tonight] { display: block; } .tonight[data-tonight] > * { margin-bottom: 18px; } .tonight[data-tonight] > :last-child { margin-bottom: 0; } .tonight .tn-view { display: block; } .tonight .tn-info { flex-direction: column; align-items: flex-start; } }
+</style>
+<noscript><style is:inline>.tonight .tn-view { display: none; }</style></noscript>
 
 <script>
-  import { tonight } from '../lib/sky/tonight';
+  import { glance, moonLine, planetsHead } from '../lib/sky/glance';
   import { herePlace } from '../lib/sky/remember';
   import { clockIn, clocksDiffer } from '../lib/sky/cities';
 
   const root = document.querySelector<HTMLElement>('[data-tonight]');
   const text = (k: string, t: string) => { const e = root?.querySelector(`[data-${k}]`); if (e) e.textContent = t; };
-  const list = (a: string[]) => a.length < 2 ? a[0] ?? '' : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`;
 
   function fill(): void {
     if (!root) return;
     const p = herePlace();
-    const t = tonight(new Date(), p.lat, p.lon);
-    const at = (d: Date) => clockIn(d, p.zone) + (clocksDiffer(d, p.zone) ? ' local time' : '');
+    const clock = (d: Date) => clockIn(d, p.zone);
+    const g = glance(new Date(), p.lat, p.lon, clock);
     text('tn-place', p.from);
     const change = root.querySelector<HTMLAnchorElement>('[data-tn-change]');
     if (change) change.textContent = p.guessed ? 'Not there? Change place' : 'Change place';
-    const pct = Math.round(t.moon.lit * 100);
-    text('tn-moon', t.moon.name);
-    const sky = t.moon.up ? `${t.now ? 'up now' : 'up at dusk'}${t.moon.sets ? `, sets ${at(t.moon.sets)}` : ''}` : t.moon.rises ? `rises ${at(t.moon.rises)}` : 'below the horizon';
-    text('tn-moon-sub', `${pct} per cent lit ${t.now ? 'now' : 'at dusk'}, ${sky}`);
-    if (t.noDark) { text('tn-planets', 'It does not get fully dark here tonight'); text('tn-planets-sub', 'The Sun stays too close to the horizon'); }
-    else if (t.planets.length) {
-      text('tn-planets', `${list(t.planets.map((k) => k.name))} ${t.planets.length > 1 ? 'are' : 'is'} up ${t.now ? 'now' : `from about ${at(t.at)}`}`);
-      text('tn-planets-sub', t.planets.map((k) => `${k.name}: ${k.where}`).join('; '));
-    } else { text('tn-planets', 'No bright planet is up tonight'); text('tn-planets-sub', 'Planets you can see by eye'); }
+    text('tn-moon', g.moon.name);
+    text('tn-moon-sub', moonLine(g, clock));
+    const planets = planetsHead(g, new Date(), clock);
+    text('tn-planets', planets.head);
+    text('tn-planets-sub', planets.sub + (clocksDiffer(new Date(), p.zone) ? ` Times are ${p.from}’s.` : ''));
     // the lit part of the face: right-hand side while the Moon grows (left in the southern hemisphere), the other way as it shrinks
-    const r = 26, k = 1 - 2 * t.moon.lit;
+    const r = 26, k = 1 - 2 * g.moon.lit;
     const d = `M0 ${-r} A${r} ${r} 0 0 1 0 ${r} A${Math.abs(k) * r} ${r} 0 0 ${k > 0 ? 0 : 1} 0 ${-r}Z`;
     const path = root.querySelector('path.lit');
     if (path) {
       path.setAttribute('d', d);
-      const flip = t.moon.waxing === (p.lat >= 0);
+      const flip = g.moon.waxing === (p.lat >= 0);
       path.setAttribute('transform', flip ? '' : 'scale(-1 1)');
     }
     // the next event, from the list made at build time, shown in the visitor's own day
@@ -75,6 +96,31 @@ const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) =
       }
     } catch { /* the line is an extra: leave it out */ }
     root.setAttribute('data-ready', '');
+    // the drawing and its star file are fetched only when the band is near the screen
+    near(() => void drawSight(p).catch(() => { root.querySelector<HTMLElement>('[data-tn-view]')!.hidden = true; }));
+  }
+  let seen = false, pending: (() => void) | null = null;
+  function near(go: () => void): void {
+    if (seen || !root || !('IntersectionObserver' in window)) return go();
+    const waiting = !!pending;
+    pending = go;
+    if (waiting) return;
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); seen = true; pending!(); } }, { rootMargin: '300px' });
+    io.observe(root);
+  }
+  async function drawSight(p: ReturnType<typeof herePlace>): Promise<void> {
+    const { chooseSights, view, whenWords, starsIn } = await import('../lib/sky/sights');
+    const first = chooseSights(new Date(), p).coming[0];
+    const box = root?.querySelector('[data-tn-pic]');
+    if (!first?.look || !box) throw new Error('nothing to draw');
+    const when = whenWords(first, p.zone).join(' ');
+    text('tn-sight', first.title);
+    text('tn-when', when);
+    const drawing = view(first.e, first.title, first.look, p.lat, p.lon);
+    text('tn-cap', `Facing ${drawing.dataset.facing}.`);
+    box.replaceChildren(drawing);
+    // the picture says what is next, so the line that did is put away, but only once the picture is whole
+    await starsIn.get(drawing)!.then(() => root!.querySelector('[data-tn-next]')?.setAttribute('hidden', ''), () => {});
   }
   fill();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) fill(); });

@@ -554,7 +554,7 @@ import { groups } from '../lib/nav';
       };
 
       const params = new URLSearchParams(location.search);
-      const linkedTo = params.has('go') || params.has('view'); // a link that names a place goes in without the click
+      const linkedTo = params.has('go') || params.has('view') || params.has('heavy'); // a link that names a place goes in without the click
       // coming back to the 3D view in the same tab, with nowhere asked for: carry on from where you were
       if (!params.has('go') && !params.has('view') && !params.has('tour')) { try { const at = sessionStorage.getItem('hc-at'); if (at) params.set('go', at); } catch {} }
       // nowhere asked for, here or earlier in this tab: the opening. Nobody waits for it; a drag, scroll or key goes straight on
@@ -984,7 +984,7 @@ import { groups } from '../lib/nav';
         ['Dwarf planets and their moons', [['ceres', 'Ceres'], ['pluto', 'Pluto'], ['charon', 'Charon'], ['haumea', 'Haumea'], ['makemake', 'Makemake'], ['eris', 'Eris'], ['dysnomia', 'Dysnomia'], ['gonggong', 'Gonggong'], ['quaoar', 'Quaoar'], ['orcus', 'Orcus'], ['vanth', 'Vanth'], ['sedna', 'Sedna']]],
         ['Asteroids and comets', [['vesta', 'Vesta'], ['juno', 'Juno'], ['psyche', 'Psyche'], ['eros', 'Eros'], ['bennu', 'Bennu'], ['hektor', 'Hektor'], ['chiron', 'Chiron'], ['halley', 'Halley’s Comet'], ['encke', 'Encke']]],
         ['Another planet system', [['sys:trappist-1', 'TRAPPIST-1'], ...'bcdefgh'.split('').map((l) => [`sys:trappist-1.${l}`, `TRAPPIST-1 ${l}`] as [string, string]), ['sys:proxima.b', 'Proxima Centauri b'], ['sys:proxima.d', 'Proxima Centauri d'], ['sys:proxima', 'Proxima Centauri'], ['sys:j1407b', 'J1407b and its rings'], ['sys:51-pegasi.b', '51 Pegasi b'], ['sys:51-pegasi', '51 Pegasi'], ['sys:gj-436.b', 'GJ 436 b and its tail'], ['sys:gj-436', 'GJ 436'], ['sys:hd-80606.b', 'HD 80606 b'], ['sys:hd-80606', 'HD 80606'], ['sys:wd-1856.b', 'WD 1856+534 b'], ['sys:wd-1856', 'WD 1856+534'], ['sys:kepler-16.b', 'Kepler-16 b'], ['sys:kepler-16', 'Kepler-16'], ['sys:beta-pictoris.b', 'Beta Pictoris b'], ['sys:beta-pictoris', 'Beta Pictoris'], ['sys:pds-70.b', 'PDS 70 b'], ['sys:pds-70.c', 'PDS 70 c'], ['sys:pds-70', 'PDS 70'], ['sys:hr-8799.b', 'HR 8799 b'], ['sys:hr-8799', 'HR 8799'], ['sys:kepler-90.h', 'Kepler-90 h'], ['sys:kepler-90', 'Kepler-90'], ['sys:55-cancri.e', '55 Cancri e'], ['sys:55-cancri', '55 Cancri'], ['sys:kepler-11.b', 'Kepler-11 b'], ['sys:kepler-11', 'Kepler-11'], ['sys:hd-189733.b', 'HD 189733 b'], ['sys:hd-189733', 'HD 189733'], ['sys:hd-209458.b', 'HD 209458 b'], ['sys:hd-209458', 'HD 209458'], ['sys:wasp-12.b', 'WASP-12 b'], ['sys:wasp-12', 'WASP-12'], ['sys:wasp-76.b', 'WASP-76 b'], ['sys:wasp-76', 'WASP-76'], ['sys:kepler-186.f', 'Kepler-186 f'], ['sys:kepler-186', 'Kepler-186']]],
-        ['Further out', [['solar-system', 'The whole Solar System'], ['oort-cloud', 'The Oort cloud'], ['neighbourhood', 'Our neighbour stars'], ['night-sky', 'Every star you can see'], ['pleiades', 'The Pleiades'], ['orion-nebula', 'The Orion Nebula'], ['milky-way', 'The Milky Way'], ['local-group', 'The Local Group'], ['cosmic-web', 'The cosmic web'], ['cmb', 'The oldest light']]],
+        ['Further out', [['solar-system', 'The whole Solar System'], ['oort-cloud', 'The Oort cloud'], ['neighbourhood', 'Our neighbour stars'], ['night-sky', 'The stars you can see'], ['pleiades', 'The Pleiades'], ['orion-nebula', 'The Orion Nebula'], ['milky-way', 'The Milky Way'], ['local-group', 'The Local Group'], ['cosmic-web', 'The cosmic web'], ['cmb', 'The oldest light']]],
         ['Spacecraft, as we draw them', [['craft:voyager-1', 'Voyager 1'], ['craft:voyager-2', 'Voyager 2'], ['craft:juno', 'Juno'], ['craft:webb', 'Webb']]],
       ];
       const list = $('goto-list');
@@ -1891,6 +1891,7 @@ import { groups } from '../lib/nav';
       /* hide the controls (H): only the view is left */
       body.ui-hidden .top, body.ui-hidden .menu, body.ui-hidden .controls, body.ui-hidden .hud, body.ui-hidden .scale, body.ui-hidden .back-chip, body.ui-hidden .crumbs, body.ui-hidden .gen, body.ui-hidden .hint, body.ui-hidden .pad,
       body.ui-hidden .coach, body.ui-hidden .tour, body.ui-hidden .aim, body.ui-hidden .eta, body.ui-hidden .margin, body.ui-hidden #margin-tab, body.ui-hidden .deep-labels, body.ui-hidden .tech { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+      body.heavy-test :is(.coach, .hint, .deep-labels, .aim) { visibility: hidden !important; }
       .ui-show { position: fixed; z-index: 50; right: var(--gut); bottom: var(--bot); min-height: 44px; padding: 0 16px; border: 1px solid rgba(236,231,220,.2); border-radius: 999px; background: transparent; font: 400 1.0625rem/1 var(--serif); color: var(--soft); opacity: .4; transition: opacity .4s ease; }
       .ui-show[hidden] { display: none; }
       .ui-show:hover, .ui-show:focus-visible, .ui-show.first { opacity: 1; }

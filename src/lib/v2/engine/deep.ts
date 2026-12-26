@@ -350,11 +350,14 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     const a = vary(max(min(float(1), b.pow(0.7).mul(2.1).mul(bump.mul(0.5).add(1))), float(0.045).mul(float(1).sub(smoothstep(6.0, 8.3, m)))));
     // points of light: a faint star is a fine, sharp dot; a brighter one has a fuller core, and the brightest a soft glow
     const full = float(1).sub(smoothstep(0.5, 4.5, m)), bright = float(1).sub(smoothstep(-0.5, 2.8, m));
-    const wide = float(3.2).add(full.mul(5)).add(bright.mul(bright).mul(17)); // the sprite's width, css pixels
+    // on a screen with few points to the inch a dot that fine falls unevenly on them and looks like a tick or a corner, so
+    // there the faint ones are drawn a little wider and softer
+    const few = devicePixelRatio < 1.5;
+    const wide = float(few ? 4.2 : 3.2).add(full.mul(5)).add(bright.mul(bright).mul(17)); // the sprite's width, css pixels
     mat.sizeNode = wide.mul(pxr);
     const f = varying(full), g = varying(bright), w = varying(wide);
     const r = length(sub(uv(), 0.5)).mul(w); // from the middle of the star, css pixels
-    const core = exp(r.div(float(1.05).add(f.mul(1.45)).add(vary(bump).mul(0.3))).pow(2).negate()).mul(mix(float(1.45), float(1.15), g)); // a fine dot holds little light, so it is given more
+    const core = exp(r.div(float(few ? 1.35 : 1.05).add(f.mul(1.45)).add(vary(bump).mul(0.3))).pow(2).negate()).mul(mix(float(few ? 0.95 : 1.45), float(1.15), g)); // a fine dot holds little light, so it is given more
     const glow = exp(r.div(w.mul(0.26)).pow(2).negate()).mul(g.mul(0.3));
     const shape = core.add(glow).mul(max(float(0), float(1).sub(r.mul(2).div(w).pow(2))));
     const shown = from >= 0 ? float(instanceIndex).add(from).sub(hidden).abs().min(1) : float(1);

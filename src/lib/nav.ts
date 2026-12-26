@@ -12,7 +12,7 @@ export const sections: Section[] = [
   { href: '/sky', group: 'sky', label: 'Tonight’s sky', about: 'What is above you right now, wherever you are', match: (p) => p.startsWith('/sky') && !p.startsWith('/sky/week') && !p.startsWith('/sky/events') },
   { href: '/sky/week', group: 'sky', label: 'Sky this week', about: 'The Moon, planets and meteor showers over the next seven days, and the eclipses ahead', match: (p) => p.startsWith('/sky/week') },
   { href: '/sky/events', group: 'sky', label: 'Sky events', about: 'Oppositions, close pairings and the Moon’s nearest and farthest, over the next two years', match: (p) => p.startsWith('/sky/events') },
-  { href: '/stars', group: 'universe', label: 'Stars', about: 'Every star you can see, and how to meet one', match: (p) => p === '/stars' || (p.startsWith('/stars/') && !p.startsWith('/stars/in/') && !p.startsWith('/stars/table') && !p.startsWith('/stars/compare')) },
+  { href: '/stars', group: 'universe', label: 'Stars', about: 'The stars you can see, and how to meet one', match: (p) => p === '/stars' || (p.startsWith('/stars/') && !p.startsWith('/stars/in/') && !p.startsWith('/stars/table') && !p.startsWith('/stars/compare')) },
   { href: '/stars/table', group: 'universe', label: 'Star table', about: 'Every star in one table you can sort and filter', match: (p) => p.startsWith('/stars/table') },
   { href: '/stars/compare', group: 'universe', label: 'Compare stars', about: 'Put two stars side by side, drawn to scale', match: (p) => p.startsWith('/stars/compare') },
   { href: '/deep-sky', group: 'universe', label: 'Galaxies and nebulae', about: 'A real photograph and the measured figures for each', match: (p) => p.startsWith('/deep-sky') && !p.startsWith('/deep-sky/messier') },

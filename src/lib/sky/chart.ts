@@ -18,7 +18,7 @@ export interface SkyData {
   names: Map<number, string>;
   figures: Figure[];
 }
-export interface Shown { figures: boolean; names: boolean; path: boolean }
+export interface Shown { figures: boolean; names: boolean; path: boolean; /** false leaves the constellations' own names off a small chart */ groups?: boolean }
 /** Which way the eye is turned: bearing (north 0°, east 90°), height above the horizon, and how many degrees fit across the shorter side of the picture. */
 export interface View { azDeg: number; altDeg: number; fovDeg: number }
 export interface Mark {
@@ -228,7 +228,7 @@ export function draw(ctx: CanvasRenderingContext2D, w: number, h: number, data: 
   if (shown.names) {
     const phone = w < 600, figureFont = `italic 300 ${Math.max(phone ? 13 : 12, Math.min(17, S / 22))}px ${SERIF}`, starFont = `400 ${Math.max(phone ? 13 : 9.5, Math.min(11.5, S / 34))}px ${MONO}`;
     const named = S > 260 ? 2.7 : 2.1;
-    for (const l of labels) if (onScreen(l.x, l.y, -20)) wanted.push({ text: l.name, x: l.x, y: l.y, font: figureFont, colour: `rgba(${INK},${(0.5 * (1 - 0.8 * day)).toFixed(3)})`, centred: true, rank: 3 });
+    if (shown.groups !== false) for (const l of labels) if (onScreen(l.x, l.y, -20)) wanted.push({ text: l.name, x: l.x, y: l.y, font: figureFont, colour: `rgba(${INK},${(0.5 * (1 - 0.8 * day)).toFixed(3)})`, centred: true, rank: 3 });
     for (const s of marks) if (s.kind === 'star' && s.name && !s.hid && (s.mag ?? 9) < named) wanted.push({ text: s.name.toUpperCase(), x: s.x + s.r + 6, y: s.y + 1, font: starFont, colour: `rgba(${INK},${(0.72 * (1 - 0.8 * day)).toFixed(3)})`, centred: false, rank: 2 + (s.mag ?? 0) / 10, back: 2 * (s.r + 6) });
   }
 
@@ -430,7 +430,10 @@ export function draw(ctx: CanvasRenderingContext2D, w: number, h: number, data: 
       ctx.strokeStyle = l.colour; ctx.globalAlpha = 0.7; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke(); ctx.globalAlpha = 1;
     }
     taken.push(spot.box);
-    ctx.font = l.font; ctx.fillStyle = l.colour; ctx.fillText(l.text, spot.x, spot.y);
+    ctx.font = l.font; ctx.fillStyle = l.colour;
+    // a dark edge round the letters, so no line of a figure or of the Sun's path runs through them
+    ctx.strokeStyle = 'rgba(7,8,13,.85)'; ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.strokeText(l.text, spot.x, spot.y);
+    ctx.fillText(l.text, spot.x, spot.y);
   });
   // no star or figure is named across a planet, the Moon or the Sun, or across one of those lines
   for (const l of bodyNames) taken.push([l.x - l.must! - l.disc!, l.y - l.disc!, l.x - l.must! + l.disc!, l.y + l.disc!]);

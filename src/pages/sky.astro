@@ -86,6 +86,7 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
           <button type="button" data-sheet="face" aria-expanded="false">Face</button>
           <button type="button" data-sheet="where" aria-expanded="false">Where</button>
           <button type="button" data-sheet="show" aria-expanded="false">Show</button>
+          <a href="#glance">Guide ↓</a>
         </nav>
       </form>
     </div>
@@ -99,7 +100,7 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
           <div><dt>Moon</dt><dd>Working it out…</dd></div>
           <div><dt>Planets</dt><dd>Working it out…</dd></div>
         </dl>
-        <p class="glance-note">Worked out from the Sun, the Moon and the planets for the place you chose. It cannot see cloud, so look out of the window before you go.</p>
+        <p class="glance-note">Worked out from the Sun, the Moon and the planets for the place you chose. It counts a planet as up once it is 10 degrees above the horizon, about the width of a fist held at arm’s length: lower than that, thick air and rooftops usually hide it. It cannot see cloud, so look out of the window before you go.</p>
       </section>
 
       <section class="up" aria-labelledby="up-h">
@@ -114,17 +115,17 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
       </section>
 
       <section class="colophon">
-        <div class="col-use">
-          <p class="label">Using the picture</p>
-          <p>The picture shows the sky as you would see it standing outside, facing the way written on the ground at the foot of the view. Drag the picture to turn round or to look higher. Pinch, or roll the mouse wheel, to look closer.</p>
-          <p>Slide the bar to move through the night and watch the sky turn. Touch any bright star, a planet or the Moon to find out what it is.</p>
+        <details class="col-use fold" open>
+          <summary class="label">Using the picture</summary>
+          <p>The picture shows the sky as you would see it standing outside, facing the way written on the ground at the foot of the view. Drag the picture to turn round or to look higher. <span class="touch">Pinch with two fingers to look closer.</span><span class="mouse">Roll the mouse wheel, or pinch a trackpad, to look closer.</span></p>
+          <p>Slide the bar to move through the night and watch the sky turn. <span class="touch">Touch</span><span class="mouse">Click</span> any bright star, a planet or the Moon to find out what it is.</p>
           <p>"Whole sky" tips the view straight up, so the point overhead is in the middle and the horizon runs round the edge. East is then on the left and west on the right, the other way round from a map of the ground, because you are looking up and not down. The faint dots beyond the edge are stars below the horizon, drawn dimly in their real colours. You cannot see them from where you stand; they are there only so the picture has no hard edge.</p>
           <p>"Up" and "easy to see" are not the same thing. Something above the horizon counts as up here, but a planet or star is hard to spot in bright twilight, because the sky is still lit until the Sun is more than 18 degrees below the horizon. Close to the horizon the thick air dims what you see, and haze, cloud, hills and city lights take more of it. The higher something is, and the darker the sky, the better your chance.</p>
           <p>A bigger dot is a brighter star. The colours are real: blue-white stars are the hottest and orange ones the coolest. Things close to the ground may be hidden by houses, trees or haze.</p>
           <p><a href="/stars">Meet a star</a> has a page for every star on the map. <a href="/sky/week">Sky this week</a> says what to look for over the next seven days, and <a href="/sky/events">Sky events</a> lists the planet pairings, oppositions, widest views of Mercury and Venus, eclipses and Moon extremes worth planning for over the next two years.</p>
-        </div>
-        <div class="col-how">
-          <p class="label">How it is worked out</p>
+        </details>
+        <details class="col-how fold" open>
+          <summary class="label">How it is worked out</summary>
           <p>Nothing here is looked up from a service. The page works out the sky itself from your place and the time on your device.</p>
           <ul>
             <li>Stars: places, distances, brightness and colour from the <a href="https://codeberg.org/astronexus/hyg" rel="noopener">HYG star database</a> by David Nash (CC BY-SA 4.0), the same stars the 3D view uses.</li>
@@ -133,7 +134,7 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
             <li>Constellation figures: from d3-celestial by Olaf Frohn.</li>
           </ul>
           <p>Checked against NASA's JPL Horizons service, the planets land within a fifth of a degree and the Moon within a tenth. A fifth of a degree is less than half the width of the full Moon. The colour of the sky and the glow at dusk are drawn to give the feel of the hour, and are not measurements. If you use "where I am", your position stays on your device. See <a href="/sources">Sources</a> for the files and their licences.</p>
-        </div>
+        </details>
       </section>
     </div>
   </article>
@@ -144,7 +145,7 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
   import { moment, toSky, sunFromEarth, planetFromEarth, moonSky, PLANETS, type Moment } from '../lib/sky/place';
   import { CITIES, guess, zoneOf, clockIn, dayIn, clocksDiffer } from '../lib/sky/cities';
   import { readPlace, keepPlace, forgetPlace } from '../lib/sky/remember';
-  import { glance } from '../lib/sky/glance';
+  import { glance, moonLine, planetsLine, UP } from '../lib/sky/glance';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const root = document.querySelector<HTMLElement>('.sky')!, box = $('sky-view');
@@ -297,6 +298,13 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
   const el = (tag: string, text?: string, cls?: string) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
   const whereabouts = (k: { altDeg: number; azDeg: number }) => `${heightOf(k.altDeg)} in the ${wayOf(k.azDeg)}`;
   const from = () => (where.name === 'Where you are' ? 'where you are' : where.name);
+  /** the note over the sky: in full on a wide screen, in a few words on a phone */
+  function sayNote(long: string, short: string): void {
+    dayNote.replaceChildren(...[['long', long], ['short', short]].map(([cls, text]) => { const e = document.createElement('span'); e.className = cls; e.textContent = text; return e; }));
+    dayNote.hidden = false;
+  }
+  // on an upright phone the instructions under the map start folded
+  if (matchMedia('(max-width: 560px) and (min-height: 480px)').matches) for (const d of document.querySelectorAll<HTMLDetailsElement>('details.fold')) d.open = false;
 
   function fill(parts: HTMLElement[]): void {
     const shut = el('button', 'Close', 'sky-card-shut') as HTMLButtonElement; shut.type = 'button';
@@ -370,8 +378,10 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
     // the heading follows the hour: by day it is not 'tonight'
     $('sky-label').textContent = sun.altDeg > 0 ? (Number(shift.value) + dayShift === 0 ? 'The sky now' : 'The sky by day') : 'The sky tonight';
     if (sun.altDeg > 0) out.push(`The Sun is up, ${whereabouts(sun)}, so the stars are hidden by daylight. The picture shows what is behind the blue. Choose "Tonight" to see the sky after dark.`);
-    const eye = PLANETS.filter((id) => id !== 'uranus' && id !== 'neptune').map((id) => ({ id, ...toSky(planetFromEarth(id, m.T).dir, m) })).filter((k) => k.altDeg > 3);
-    out.push(eye.length ? `Planets you can see by eye: ${eye.map((k) => `${PLANET_NAMES[k.id]}, ${whereabouts(k)}`).join('; ')}.` : 'No planet bright enough to see by eye is above the horizon at this moment.');
+    const risen = PLANETS.filter((id) => id !== 'uranus' && id !== 'neptune').map((id) => ({ id, ...toSky(planetFromEarth(id, m.T).dir, m) })).filter((k) => k.altDeg > 0);
+    const eye = risen.filter((k) => k.altDeg >= UP), low = risen.filter((k) => k.altDeg < UP);
+    out.push(eye.length ? `Planets you can see by eye: ${eye.map((k) => `${PLANET_NAMES[k.id]}, ${whereabouts(k)}`).join('; ')}.` : 'No planet bright enough to see by eye is well up at this moment.');
+    if (low.length) out.push(`Above the horizon but too low to see well: ${low.map((k) => PLANET_NAMES[k.id]).join(', ')}.`);
     out.push(moon.altDeg > 0 ? `The Moon is up, ${whereabouts(moon)}, with ${nf(moon.lit * 100)} per cent of its face lit at this moment.` : 'The Moon is below the horizon.');
     out.push('Turn the picture, or choose "Whole sky", and touch anything bright to find out what it is.');
     list.replaceChildren(...out.map((t) => el('p', t)));
@@ -452,28 +462,27 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
     $('glance-head').textContent = g.headline;
     const rows: [string, string][] = [];
     rows.push(['Dark', g.dark ? `${g.evening.getTime() - Date.now() < 60000 ? 'Now' : `From about ${at(g.evening)}`} until about ${at(g.morning)}` : 'Not properly dark tonight']);
-    const m = g.moon;
-    const moonWhen = m.upAtDusk ? (m.sets ? `, sets about ${at(m.sets)}` : ', up all night') : m.rises ? `, rises about ${at(m.rises)}` : ', down all night';
-    rows.push(['Moon', `${m.name}, ${Math.round(m.lit * 100)}% lit${moonWhen}`]);
-    rows.push(['Planets', g.planets.length ? g.planets.map((p) => `${p.name} ${p.text}`).join('. ') + '.' : g.dark ? 'None bright enough to be easy to see by eye are well up tonight.' : 'Too much light to say.']);
+    rows.push(['Moon', `${g.moon.name}, ${moonLine(g, at)}`]);
+    rows.push(['Planets', planetsLine(g)]);
     const dds = $('glance-facts').querySelectorAll('dd');
     rows.forEach(([, v], i) => { dds[i].textContent = v; });
   }
   /** Minutes from now until it is properly dark, or 0 if it already is. Null where it does not get dark tonight. */
   function untilDark(): number | null {
     const sunAt = (mins: number) => { const m = moment(new Date(Date.now() + mins * 60000), where.lat, where.lon); return toSky(sunFromEarth(m.T), m).altDeg; };
-    if (sunAt(0) < -9) return 0;
+    // once the Sun is well down (civil dusk) it is no longer "still light": the sky is shown as it is, and no note
+    if (sunAt(0) < -6) return 0;
     for (let mins = 5; mins <= 1440; mins += 5) if (sunAt(mins) < -12) return mins;
     return null;
   }
   function tonight(auto: boolean): void {
     const wait = untilDark();
     dayShift = 0;
-    if (wait === null) { shift.value = '0'; dayNote.textContent = `It does not get fully dark in ${from()} tonight, so this is the sky as it is now.`; dayNote.hidden = false; }
+    if (wait === null) { shift.value = '0'; sayNote(`It does not get fully dark in ${from()} tonight, so this is the sky as it is now.`, 'Not fully dark tonight: this is now'); }
     else {
       const held = Math.min(720, wait); shift.value = String(held); dayShift = wait - held;
       dayNote.hidden = wait === 0;
-      if (wait > 0) dayNote.textContent = auto ? 'It is still light where you are, so this is tonight, once it is dark. "Now" shows the sky at this moment.' : 'This is tonight, once it is dark.';
+      if (wait > 0) sayNote(auto ? 'It is still light where you are, so this is tonight, once it is dark. "Now" shows the sky at this moment.' : 'This is tonight, once it is dark.', 'Tonight, once it is dark');
     }
     render();
   }
@@ -603,7 +612,7 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
     const ms = linkTime();
     if (ms !== null) {
       const mins = (ms - Date.now()) / 60000, held = Math.round(Math.max(-720, Math.min(720, mins)) / 5) * 5;
-      shift.value = String(held); dayShift = mins - held; dayNote.textContent = 'This is the moment in the link you opened. Choose Now to see the sky as it is at present.'; dayNote.hidden = false;
+      shift.value = String(held); dayShift = mins - held; sayNote('This is the moment in the link you opened. Choose Now to see the sky as it is at present.', 'The moment in your link');
     }
     const n = (k: string, lo: number, hi: number) => { const v = Number(q.get(k)); return q.has(k) && /^-?\d{1,3}$/.test(q.get(k)!) && v >= lo && v <= hi ? v : NaN; };
     const az = n('az', 0, 360), alt = n('alt', 4, 90), fov = n('fov', 30, 240);
@@ -638,6 +647,26 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
     });
   }).catch(() => { hold.textContent = 'The stars could not be fetched. Check your connection and load the page again.'; });
 </script>
+
+<style is:inline>
+  .sky-note .short { display: none; }
+  .fold > summary { list-style: none; cursor: default; }
+  .fold > summary::-webkit-details-marker { display: none; }
+  .touch { display: none; }
+  @media (pointer: coarse) { .touch { display: inline; } .mouse { display: none; } }
+
+  /* on an upright phone, two short lines over the sky at most: where and when, and whether it is tonight's */
+  @media (max-width: 560px) and (min-height: 480px) {
+    .sky-head > :is(.label, h1, .h-sub) { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .sky-head > :is(.sky-hint, .sky-glance-link) { display: none; }
+    .sky-note .long { display: none; }
+    .sky-note .short { display: inline; }
+    .fold > summary { cursor: pointer; min-height: 48px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--rule); }
+    .fold > summary::after { content: '+'; color: var(--accent); font-size: 1.3rem; }
+    .fold[open] > summary::after { content: '\2212'; }
+  }
+  @media (max-width: 560px) and (min-height: 480px) { .sky .sky-dock a { font: 400 .9375rem/1 var(--r-serif); letter-spacing: normal !important; text-decoration: none; } }
+</style>
 
 <style>
   .sky { --ink: #ece7dc; --ink-soft: #d8d2c5; --ink-faint: #a8a296; --accent: #e9c48a; --r-serif: 'Spectral', 'Spectral Fallback', Georgia, serif; --r-mono: 'IBM Plex Mono', 'Plex Fallback', ui-monospace, monospace; --rule: rgba(236, 231, 220, .16); color: var(--ink); }
@@ -766,8 +795,8 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
     .sky-bar[data-open='face'] .bar-look { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem 1rem; }
     .sky-bar .bar-look button, .sky-bar .bar-row button { min-height: 44px; text-align: left; justify-self: stretch; }
     .sky-bar .bar-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .2rem 1rem; }
-    .sky-dock { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); height: 56px; }
-    .sky .sky-dock button { height: 56px; min-height: 56px; border-radius: 0; background: none; border: 0; border-top: 2px solid transparent; padding: 0 4px; display: grid; place-items: center; font-size: .9375rem; letter-spacing: .12em; color: var(--ink); }
+    .sky-dock { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); height: 56px; }
+    .sky .sky-dock button, .sky .sky-dock a { height: 56px; min-height: 56px; border-radius: 0; background: none; border: 0; border-top: 2px solid transparent; padding: 0 4px; display: grid; place-items: center; font-size: .9375rem; letter-spacing: .12em; color: var(--ink); }
     .sky .sky-dock button[aria-expanded='true'] { color: var(--accent); border-top-color: var(--accent); }
     .sky-card { bottom: calc(56px + env(safe-area-inset-bottom, 0px) + .8rem); max-height: 40%; }
   }
