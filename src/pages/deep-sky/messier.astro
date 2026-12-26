@@ -2,6 +2,8 @@
 import Crumbs from '../../components/Crumbs.astro';
 // The objects that carry a Messier number: a wall of their photographs in number order, and the same objects in a table one press away.
 // The pictures are public/img/thumbs/wall/m<number>.webp (264 px high) and -l.webp (400), cut from the photograph each object's page opens on.
+// On a phone "sizes" says a little less than the tile's real width, on purpose: a very dense screen then takes the 264 px
+// copy, which looks the same at arm's length and is under half the bytes.
 import Reading from '../../layouts/Reading.astro';
 import { DEEP_SKY } from '../../data/deep-sky';
 import SHAPES from '../../data/messier-wall.json';
@@ -45,7 +47,7 @@ const absent = Array.from({ length: 110 }, (_, i) => i + 1).filter((n) => !rows.
     {rows.map((r) => (
       <li data-family={r.family} data-m={r.m} {...sky(r.d.id)} class:list={{ wide: r.shape > 1.32 }} style={`--a:${r.shape}`}>
         <a href={`/deep-sky/${r.d.id}`}>
-          <span class="ms-pic"><img src={`/img/thumbs/wall/m${r.m}.webp`} srcset={`/img/thumbs/wall/m${r.m}.webp ${Math.round(264 * r.shape)}w, /img/thumbs/wall/m${r.m}-l.webp ${Math.round(400 * r.shape)}w`} sizes={`(max-width: 760px) ${Math.round(33 * r.shape)}vw, ${Math.round(16 * r.shape)}vw`} width={Math.round(264 * r.shape)} height="264" alt="" loading="lazy" decoding="async" /></span>
+          <span class="ms-pic"><img src={`/img/thumbs/wall/m${r.m}.webp`} srcset={`/img/thumbs/wall/m${r.m}.webp ${Math.round(264 * r.shape)}w, /img/thumbs/wall/m${r.m}-l.webp ${Math.round(400 * r.shape)}w`} sizes={`(max-width: 760px) ${Math.round(22 * r.shape)}vw, ${Math.round(16 * r.shape)}vw`} width={Math.round(264 * r.shape)} height="264" alt="" loading="lazy" decoding="async" /></span>
           <span class="ms-tag"><b>M{r.m}</b> <span class:list={['ms-says', { own: r.own }]}>{r.says}</span></span>
         </a>
       </li>

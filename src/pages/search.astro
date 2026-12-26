@@ -12,6 +12,8 @@ const BROWSE: [string, string, string, string][] = [
 ];
 ---
 <Base title="Search" path="/search" description="Search Heliocodex: planets, moons, stars, constellations, words and lessons." noindex>
+  {/* asked for with the page itself, not after its scripts have run */}
+  <link slot="head" rel="preload" as="fetch" href="/search.json" crossorigin="anonymous" />
   <div class="reading search-page">
     <h1>Search</h1>
     <form class="search-box" action="/search" role="search">
