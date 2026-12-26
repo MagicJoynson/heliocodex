@@ -406,7 +406,7 @@ import { groups } from '../lib/nav';
       import { GEARS } from '../lib/v2/engine/flight';
       import { VIEWS } from '../lib/v2/engine/views';
       import { STOPS as FAR_STOPS, stopAt, sAt, wideWords } from '../lib/v2/engine/pull-back';
-      import { DRAWN, DRAWN_STAR, drawnStarDisc, DRAWN_PLAIN, DRAWN_POINT, KIND_LABEL, type DrawnKind } from '../data/drawn-from';
+      import { DRAWN, DRAWN_STAR, DRAWN_CLUSTER_STAR, drawnStarDisc, DRAWN_PLAIN, DRAWN_POINT, KIND_LABEL, type DrawnKind } from '../data/drawn-from';
       import { SUN_WIDTH_KM } from '../lib/sun';
       import { mountPhoneView, type PhoneView } from '../lib/v2/phone-view';
       const $ = (id: string) => document.getElementById(id)!;
@@ -517,7 +517,7 @@ import { groups } from '../lib/nav';
         const star = id.startsWith('star:');
         // a star is always "far" from the Sun, so it counts as near when you are within 50 light years of it
         if (!id || (r.mode !== 'free' && r.mode !== 'orbit') || (star ? !r.starDisc && (r.alt ?? Infinity) > 50 * LY : r.far)) return null;
-        const d = star ? (r.starDisc ? drawnStarDisc(r.starDisc, !!r.starMottled, r.starBy) : DRAWN_STAR) : DRAWN[id] ?? (noSize.has(id) ? DRAWN_POINT : kinds[id] && /^(Moon of|Dwarf|Asteroid|Comet|Small)/.test(kinds[id]) ? DRAWN_PLAIN : undefined);
+        const d = star ? (r.starDisc ? drawnStarDisc(r.starDisc, !!r.starMottled, r.starBy, inCluster.has(id)) : inCluster.has(id) ? DRAWN_CLUSTER_STAR : DRAWN_STAR) : DRAWN[id] ?? (noSize.has(id) ? DRAWN_POINT : kinds[id] && /^(Moon of|Dwarf|Asteroid|Comet|Small)/.test(kinds[id]) ? DRAWN_PLAIN : undefined);
         if (id === 'titan' && !world?.titanGround) return { kind: 'illustrative', quiet: true, head: `${KIND_LABEL.illustrative} · haze, after Cassini`, full: 'Illustrative: our drawing of the haze that hides Titan’s ground, coloured after Cassini’s photograph. See the ground shows the map underneath.' };
         return d ? { kind: d.kind, tag: (d as { tag?: string }).tag, head: `${KIND_LABEL[d.kind]} · ${d.short}`, full: `${KIND_LABEL[d.kind]}: ${d.line.charAt(0).toLowerCase()}${d.line.slice(1)}.` } : null;
       };
@@ -1232,7 +1232,7 @@ import { groups } from '../lib/nav';
         ['solar-system', 'The whole Solar System', 'The planets, out to Neptune. Neptune is 30 times further from the Sun than we are. Sunlight takes about four hours to reach it.'],
         ['oort-cloud', 'The Oort cloud', 'About 100,000 times the Earth’s distance from the Sun. Light takes about a year and a half to get here. Comets are thought to wait in a huge shell out at this distance. Nobody has seen it.'],
         ['neighbourhood', 'Our neighbouring stars', 'Now the stars, each at its measured distance. The nearest, Proxima Centauri, is 4.25 light years from the Sun, so its light is over four years old.'],
-        ['pleiades', 'The Pleiades', 'A young cluster of stars, about 444 light years away, born together and still travelling together. The distance shown is to the Sun, from a point about 20 light years short of the cluster.'],
+        ['pleiades', 'The Pleiades', 'A young cluster of stars, about 444 light years away, born together and still travelling together. Their directions are measured; their depth within the cluster is drawn. The distance shown is to the Sun, from a point about 20 light years short of the cluster.'],
         ['orion-nebula', 'The Orion Nebula', 'A cloud of gas where new stars are forming now. It is the middle of the sword, below the three stars of Orion’s belt. The cloud is a Hubble photograph, laid flat here at the nebula’s measured distance, so it has no depth. The stars around it are the catalogue’s.'],
         ['milky-way', 'The Milky Way', 'Our galaxy: roughly a hundred thousand light years across, with between 100 and 400 billion stars. The Sun is one of them.'],
         ['local-group', 'The Local Group', 'The galaxy’s neighbours. The great spiral Andromeda is about 2.5 million light years away, and is the furthest thing most people can see without a telescope.'],
