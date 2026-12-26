@@ -151,14 +151,19 @@ export function createJourney(canvas: HTMLCanvasElement, haze: HTMLElement, worl
     beside.zoom = Math.min(1, across / 2 / (discRadius(H) * (rings ? RINGS : 1)));
     return beside;
   }
+  // the lean towards the pointer waits until the still picture has faded out (public/globe-still.js), or the two would
+  // not sit in the same place
+  let handed = Infinity;
   let clock = performance.now(), tSim = 0, shifted = 0, shiftedY = 0, zoomed = 1;
   function frame(now: number) {
     const dt = Math.min((now - clock) / 1000, 0.1);
     clock = now;
     if (!reduce) tSim += dt;
-    pointer.sx += (pointer.x - pointer.sx) * 0.05;
-    pointer.sy += (pointer.y - pointer.sy) * 0.05;
     const p = progress;
+    if (p > 0.001 || now > handed + 600) {
+      pointer.sx += (pointer.x - pointer.sx) * 0.05;
+      pointer.sy += (pointer.y - pointer.sy) * 0.05;
+    }
 
     if (p < HANDOVER + 0.03) {
       const e0 = clamp01(p / HANDOVER);
@@ -265,7 +270,7 @@ export function createJourney(canvas: HTMLCanvasElement, haze: HTMLElement, worl
         }
       }
       renderer.render(A, camA);
-      if (!mapsComing && drawn < 3 && ++drawn === 3) dispatchEvent(new Event('hc-globe'));
+      if (!mapsComing && drawn < 3 && ++drawn === 3) { handed = now; dispatchEvent(new Event('hc-globe')); }
     }
     else for (const { tag } of moons) if (tag) tag.style.opacity = '0';
     const hz = p < HANDOVER ? ease(clamp01((p - (HANDOVER - 0.035)) / 0.035)) : 1 - ease(clamp01((p - HANDOVER) / 0.05));
