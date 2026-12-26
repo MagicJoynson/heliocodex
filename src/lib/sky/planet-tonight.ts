@@ -26,7 +26,7 @@ function fromSun(id: Seven, at: Date): number {
 
 export type Sight =
   /** `from` and `to` are when it is well up (10 degrees); `rises` and `sets` are at the horizon, given only when that is another time */
-  | { kind: 'up'; from: Date; to: Date; where: string; begins: boolean; ends: boolean; rises: Date | null; sets: Date | null }
+  | { kind: 'up'; from: Date; to: Date; where: string; begins: boolean; ends: boolean; rises: Date | null; sets: Date | null; riseWay: string }
   /** Mercury or Venus, above the horizon only while the sky is still light */
   | { kind: 'twilight'; at: Date; where: string; evening: boolean; alt: number }
   /** too close to the Sun, not well up while it is dark, or the sky does not get dark at all (a northern summer) */
@@ -44,7 +44,8 @@ export function sight(id: Seven, now: Date, lat: number, lon: number, clock: (d:
       const over = (d: Date) => { const m = moment(d, lat, lon); return toSky(planetFromEarth(id, m.T).dir, m).altDeg + 0.57; };
       const rises = begins ? null : crossings(over, new Date(w.from.getTime() - 12 * 60 * MIN), w.from, 10 * MIN).filter((c) => c.up).pop()?.at ?? null;
       const sets = ends ? null : crossings(over, w.to, new Date(w.to.getTime() + 12 * 60 * MIN), 10 * MIN).find((c) => !c.up)?.at ?? null;
-      return { kind: 'up', from: w.from, to: w.to, where: w.where, begins, ends, rises, sets };
+      const riseWay = rises ? wayOf(toSky(planetFromEarth(id, moment(rises, lat, lon).T).dir, moment(rises, lat, lon)).azDeg) : '';
+      return { kind: 'up', from: w.from, to: w.to, where: w.where, begins, ends, rises, sets, riseWay };
     }
   }
   if (inner(id)) {
@@ -96,10 +97,11 @@ export function planetLine(id: Seven, now: Date, here: { lat: number; lon: numbe
     const a = ten(s.from), b = ten(s.to), whole = s.begins && s.ends;
     const words = whole ? (later ? 'up all night' : 'up for the rest of the night')
       : s.begins ? `in the evening sky, well up until about ${b}${s.sets ? `, sets about ${ten(s.sets)}` : ''}`
-      : `${s.rises ? `rises about ${ten(s.rises)}, ` : ''}well up from about ${a} ${s.ends ? 'until dawn' : `to ${b}`}`;
+      : `${s.rises ? `rises about ${ten(s.rises)} in the ${s.riseWay}, ` : ''}well up from about ${a} ${s.ends ? 'until dawn' : `to ${b}`}`;
     const phone = whole ? 'all night' : s.begins ? `until ${b}` : s.ends ? `from ${a}` : `${a} to ${b}`;
     return {
-      long: `${lead}${words}, ${s.where} ${s.begins && !later ? 'now' : s.begins ? 'as the dark begins' : 'at first'}.`,
+      // (where it rises says the low end already: "well up" and "low" in one sentence would pull two ways)
+      long: `${lead}${words}${s.rises ? '' : `, ${s.where} ${s.begins && !later ? 'now' : s.begins ? 'as the dark begins' : 'at first'}`}.`,
       short: `${short}${tool || (whole ? 'up ' : 'well up ')}${phone}`,
       href: at(s.from), needs,
     };

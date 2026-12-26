@@ -7,7 +7,7 @@
  *   approximate elements (src/lib/orbit.ts). Those are good to a few arcminutes, so a timing is good to
  *   a few hours for a slow planet and better for the Moon.
  * - Meteor showers: the peak is the moment the Sun reaches the solar longitude the International Meteor
- *   Organization gives for it (2026 Meteor Shower Calendar, Table 5). Showers' peaks are not known more
+ *   Organization gives for it (2027 Meteor Shower Calendar, Table 5). Showers' peaks are not known more
  *   closely than that, which the page says.
  * - Planet brightness: the formulas in the Astronomical Almanac (Meeus, "Astronomical Algorithms", chapter 41).
  */
@@ -111,7 +111,7 @@ export function planetLook(id: Naked, d: Date): { mag: number; au: number; elong
 // ---- meteor showers ---------------------------------------------------------------------------
 
 /**
- * The year's main meteor showers: International Meteor Organization, 2026 Meteor Shower Calendar, Table 5
+ * The year's main meteor showers: International Meteor Organization, 2027 Meteor Shower Calendar, Table 5
  * (Working List of Visual Meteor Showers). `peakLon` is the solar longitude of the maximum (2000.0),
  * `zhr` the rate under a perfect sky, `kms` the speed in km/s, `ra` and `dec` the radiant in degrees. Active dates are month-day ranges.
  */
@@ -120,7 +120,7 @@ export const SHOWERS: Shower[] = [
   { name: 'Quadrantids', from: [12, 28], to: [1, 12], peakLon: 283.15, zhr: 80, kms: 41, ra: 230, dec: 49 },
   { name: 'April Lyrids', from: [4, 14], to: [4, 30], peakLon: 32.32, zhr: 18, kms: 49, ra: 271, dec: 34 },
   { name: 'Eta Aquariids', from: [4, 19], to: [5, 28], peakLon: 45.5, zhr: 50, kms: 66, ra: 338, dec: -1 },
-  { name: 'Perseids', from: [7, 17], to: [8, 24], peakLon: 140.0, zhr: 100, kms: 59, ra: 48, dec: 58 },
+  { name: 'Perseids', from: [7, 17], to: [8, 24], peakLon: 140.0, zhr: 110, kms: 59, ra: 48, dec: 58 },
   { name: 'Orionids', from: [10, 2], to: [11, 7], peakLon: 208, zhr: 20, kms: 66, ra: 95, dec: 16 },
   { name: 'Leonids', from: [11, 6], to: [11, 30], peakLon: 235.27, zhr: 15, kms: 71, ra: 152, dec: 22 },
   { name: 'Geminids', from: [12, 4], to: [12, 20], peakLon: 262.2, zhr: 150, kms: 35, ra: 112, dec: 33 },
