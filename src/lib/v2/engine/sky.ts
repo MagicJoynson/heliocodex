@@ -121,6 +121,7 @@ export function createSky(opts: { catalogue?: boolean } = {}) {
   const sunDisc = uniform(0.05); // disc radius as a fraction of the sprite's half-width
   const sunBoost = uniform(1); // lifts a Sun too small to show as a disc, so it is still the brightest thing
   const sunBig = uniform(0); // 0 while the Sun is a small glare, 1 once it is a disc you can look at
+  const plainSun = uniform(0); // 1: as a camera sees it through a proper filter, a disc with no glow round it
   const sunCore = uniform(1); // the disc stays whole while the drawn ball comes in over it, or the two half layers dim the middle
   {
     const d = sub(uv(), 0.5).mul(2);
@@ -136,7 +137,7 @@ export function createSky(opts: { catalogue?: boolean } = {}) {
     const glare = mix(vec3(1.0, 0.36, 0.12), vec3(1.0, 0.9, 0.7), pow(mu, 0.45)).mul(dark).mul(2.3);
     // as a disc it has the colours of the drawn surface that takes its place, not burnt out to white
     const plain = mix(vec3(0.6, 0.19, 0.02), vec3(1.02, 0.62, 0.11), pow(mu, 0.55));
-    const disc = mix(glare, plain, sunBig).mul(edge);
+    const disc = mix(glare, plain, sunBig).mul(edge).mul(mix(float(1), pow(mu, 0.4).mul(0.75).add(0.25), plainSun));
     // glare: a warm corona hugging the limb, and a faint wider one, both gone before the sprite's edge
     const out = max(float(0), q.sub(1));
     const corona = exp(out.mul(mix(float(-3), float(-7), sunBig))).mul(mix(float(1.1), float(0.3), sunBig)).add(exp(out.mul(-0.7)).mul(mix(float(0.05), float(0.006), sunBig))).mul(float(1).sub(edge)).mul(float(1).sub(smoothstep(0.55, 1, r)));
@@ -145,7 +146,7 @@ export function createSky(opts: { catalogue?: boolean } = {}) {
     // once it is a disc it hides what is behind it: the light is laid over the stars, and the disc takes theirs away
     const cover = edge.mul(sunBig).mul(sunCore);
     const warmth = mix(vec3(1, 0.74, 0.46), vec3(1, 0.64, 0.24), sunBig);
-    const light = disc.mul(sunCore).add(warmth.mul(corona).mul(sunFade)).add(vec3(grain).mul(smoothstep(0, 0.02, corona).mul(sunFade).max(cover)));
+    const light = disc.mul(sunCore).add(warmth.mul(corona).mul(sunFade).mul(float(1).sub(plainSun.mul(0.985)))).add(vec3(grain).mul(smoothstep(0, 0.02, corona).mul(sunFade).mul(float(1).sub(plainSun)).max(cover)));
     sunMat.colorNode = vec4(light.mul(sunBoost), cover);
   }
   const sun = new THREE.Sprite(sunMat);
@@ -157,7 +158,9 @@ export function createSky(opts: { catalogue?: boolean } = {}) {
     const m = new THREE.SpriteNodeMaterial({ transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: false });
     const d = sub(uv(), 0.5).mul(2);
     const r2 = dot(d, d);
-    m.colorNode = vec4(vec3(...tint).mul(exp(r2.mul(-9)).mul(brightness)), 1);
+    const colour = uniform(new THREE.Vector3(...tint)) as any;
+    m.userData.tint = colour;
+    m.colorNode = vec4(colour.mul(exp(r2.mul(-9)).mul(brightness)), 1);
     return m;
   };
   const glints = new Map<string, THREE.Sprite>();
@@ -214,11 +217,15 @@ export function createSky(opts: { catalogue?: boolean } = {}) {
       const fade = Math.max(0, Math.min(1, 1 - (ang - 0.0006) / 0.002));
       const own = (0.014 * fade + 0.004) * glintFade;
       s.visible = fade * glintFade > 0.01;
-      s.scale.setScalar(own);
+      // a point stays a point through a long lens: without this it swells as the view narrows
+      s.scale.setScalar(own * Math.min(1, Math.tan(THREE.MathUtils.degToRad(main.fov / 2)) / 0.52));
     }
   }
 
-  return { scene, camera, update, glint, starGain, glowGain, glints };
+  /** the Earth's point of light in its own pale blue, for the picture that is named for it */
+  const paleEarth = (on: boolean) => { (glints.get('earth')?.material.userData.tint?.value as THREE.Vector3 | undefined)?.set(...((on ? [0.62, 0.78, 1] : TINT.earth ?? [1, 0.97, 0.92]) as [number, number, number])); };
+
+  return { scene, camera, update, glint, starGain, glowGain, glints, paleEarth, plainSun: (on: boolean) => { plainSun.value = on ? 1 : 0; } };
 }
 
 function smoothN(a: number, b: number, x: number) {

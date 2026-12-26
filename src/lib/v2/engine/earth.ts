@@ -15,7 +15,7 @@ const HIGH = 0.0024;
 /** how wide the Earth must be on screen, in pixels of radius, before the extra maps are fetched */
 export const EARTH_FROM_PX = 40;
 
-export function createEarth(o: { day: THREE.Texture; big: boolean; geometry: THREE.BufferGeometry; loader: THREE.TextureLoader; /** the spin pole, in the engine frame */ pole: THREE.Vector3; sun: any; /** called once the sharper day picture is in `day` */ onDay?: () => void }) {
+export function createEarth(o: { day: THREE.Texture; big: boolean; geometry: THREE.BufferGeometry; loader: THREE.TextureLoader; /** the spin pole, in the engine frame */ pole: THREE.Vector3; sun: any; /** how much of the Sun the Moon leaves at this point: 1 but in an eclipse */ eclipsed: any; /** called once the sharper day picture is in `day` */ onDay?: () => void }) {
   const blank = (colour: boolean) => {
     const t = new THREE.Texture();
     t.colorSpace = colour ? THREE.SRGBColorSpace : THREE.NoColorSpace;
@@ -56,7 +56,7 @@ export function createEarth(o: { day: THREE.Texture; big: boolean; geometry: THR
     const fresnel = float(0.35).add(pow(float(1).sub(max(dot(V, H), 0)), 5).mul(3)) as any;
     const sheen = pow(nh, 420).mul(1.1).add(pow(nh, 60).mul(0.2)).add(pow(nh, 12).mul(0.025));
     const wet = (texture(water) as any).r.mul(hasWater);
-    col = col.add(vec3(1, 0.9, 0.72).mul(sheen.mul(fresnel).mul(wet).mul(day).mul(float(1).sub(cover(q)))));
+    col = col.add(vec3(1, 0.9, 0.72).mul(sheen.mul(fresnel).mul(wet).mul(day).mul(float(1).sub(cover(q)))).mul(o.eclipsed));
     // the air seen edge-on turns the far ground blue
     col = mix(col, vec3(0.2, 0.42, 0.86).mul(lit), pow(float(1).sub(mu), 3).mul(0.7));
     // city lights: the map's own dark blue-grey is taken away, so only the lamps are left
@@ -76,7 +76,7 @@ export function createEarth(o: { day: THREE.Texture; big: boolean; geometry: THR
     const V = normalize((positionWorld as any).negate()) as any;
     const mu = dot(N, V).abs() as any;
     const colour = mix(warm.mul(light).mul(0.92).add(0.003), vec3(0.3, 0.52, 0.95).mul(light), pow(float(1).sub(mu), 3).mul(0.6));
-    cmat.colorNode = vec4(colour.mul(gain), smoothstep(0.02, 0.95, cover(q)).mul(0.96));
+    cmat.colorNode = vec4(colour.mul(gain).mul(o.eclipsed), smoothstep(0.02, 0.95, cover(q)).mul(0.96));
   }
   const shell = new THREE.Mesh(o.geometry, cmat);
   shell.scale.setScalar(1 + HIGH);

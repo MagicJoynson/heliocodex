@@ -29,6 +29,8 @@ export interface Context {
   timeIso: string;
   /** Set while the camera is beside a catalogue star it flew to: its index in stars.bin (as in 'star:<n>'). */
   star?: number;
+  /** set while a saved view stands: its name, what it shows, and the longer word on what in it is ours */
+  view?: { name: string; why: string; more?: string };
 }
 
 /**
@@ -73,6 +75,8 @@ export interface Engine {
   flyTo(view: View, opts?: { secs?: number; /** the names have been asked for */ named?: boolean }): Promise<void>;
   /** Go to one of the composed views worth seeing. False if there is none of that name. */
   showView(id: string): boolean;
+  /** run the shadow on from where it stopped, or show it come in again */
+  runView(): void;
   /** "How big is it all": stand at its start (or leave it where it is); then move along it, or let it run */
   pullBack(on: boolean): void;
   pullLift(share: number): void;

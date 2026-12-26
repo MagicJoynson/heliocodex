@@ -67,7 +67,8 @@ export interface Readout {
   /** a saved view's own line, without the rest of the note */
   why?: string;
   /** the ground in view is generated, not measured, and close enough to be mistaken for the real thing: say so loudly */
-  illustrative?: boolean; viewing?: boolean;
+  illustrative?: boolean; viewing?: boolean; viewLine?: string; viewRun?: 'on' | 'again';
+  marks?: { name: string; x: number; y: number }[];
   /** out beyond the planets, where the distance that matters is from the Sun */
   far?: boolean;
   /** metres from the Sun to the star, galaxy or nebula you are at, which is not the same as how far you are from it */
@@ -267,7 +268,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   const cloudLow = uniform(0);
   let cloudSpared = false;
   let simOn = '';
-  interface Lit { sun: { value: THREE.Vector3 }; centre: { value: THREE.Vector3 }; sunTan: { value: number }; casters: { value: THREE.Vector4 }[]; dim: { value: number }; mat: THREE.MeshBasicNodeMaterial; close?: THREE.MeshBasicNodeMaterial; /** Jupiter's from low down, where its cloud shows height */ low?: THREE.MeshBasicNodeMaterial; paint: (extra?: unknown) => void }
+  interface Lit { sun: { value: THREE.Vector3 }; centre: { value: THREE.Vector3 }; sunTan: { value: number }; casters: { value: THREE.Vector4 }[]; dim: { value: number }; mat: THREE.MeshBasicNodeMaterial; close?: THREE.MeshBasicNodeMaterial; /** Jupiter's from low down, where its cloud shows height */ low?: THREE.MeshBasicNodeMaterial; paint: (extra?: unknown, glow?: (mu: unknown) => unknown) => void }
   const lits = new Map<string, Lit>();
   // the finer ground of a true shape: which way it faces, and whether that has arrived
   const reliefs = new Map<string, { map: THREE.Texture; on: { value: number } }>();
@@ -280,7 +281,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     const close = isGas(id) ? new THREE.MeshBasicNodeMaterial() : undefined;
     const low = id === 'jupiter' ? new THREE.MeshBasicNodeMaterial() : undefined;
     const fine = reliefs.get(id);
-    const paint = (extra?: unknown) => {
+    const paint = (extra?: unknown, glow?: (mu: unknown) => unknown) => {
       const facing: any = fine ? normalize(mix(normalWorld as any, normalize((modelWorldMatrix as any).mul(vec4((texture(fine.map) as any).rgb.mul(2).sub(1), 0)).xyz), fine.on as any)) : normalWorld;
       const mu0 = dot(facing, sun);
       const mu = (normalView as any).dot(positionViewDirection as any).max(0);
@@ -299,6 +300,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       const wrap = SHAPE_MODELS[id]?.wrap;
       if (wrap) lit = pow(mu0.add(wrap).div(1 + wrap).max(0), 1.6).mul(1.35);
       const P = (positionWorld as any).sub(centre);
+      let eclipsed: any = float(1);
       for (const c of casters) {
         const v = c.xyz.sub(P);
         const along = dot(v, sun);
@@ -306,9 +308,14 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
         const w = along.mul(sunTan).max(1);
         // how much of the Sun the moon can cover from here, at most (a small moon far off only dents the light)
         const depth = c.w.div(w).pow(2).min(1);
-        const light = float(1).sub(depth.mul(float(1).sub(smoothstep(c.w.sub(w), c.w.add(w), miss))));
-        lit = lit.mul(select(along.greaterThan(0).and(c.w.greaterThan(0)), light, float(1)));
+        // On the Earth the edge of the shadow is as wide as two discs sliding over each other make it: a dark middle where
+        // the Sun is all but gone, then a long fade. (Fitted to the overlap of two discs of one size, within 0.01.)
+        const covered = id === 'earth' ? pow(float(1).sub(miss.sub(c.w.sub(w)).div(w.mul(2)).clamp(0, 1)), 1.35) : float(1).sub(smoothstep(c.w.sub(w), c.w.add(w), miss));
+        const light = float(1).sub(depth.mul(covered));
+        // (on the Earth, set a little harder than the light alone: the bright ground otherwise swallows the long fade)
+        eclipsed = eclipsed.mul(select(along.greaterThan(0).and(c.w.greaterThan(0)), id === 'earth' ? pow(light.max(0), 1.7) : light, float(1)));
       }
+      lit = lit.mul(eclipsed);
       if (extra) lit = lit.mul(extra as any);
       // where there is a small copy of the map too, one crosses into the other as `sharp` goes from 0 to 1
       const pic: any = !map ? null : soft ? mix((texture(soft) as any).rgb, (texture(map) as any).rgb, sharp as any) : (texture(map) as any).rgb;
@@ -320,10 +327,10 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       if (id === 'saturn' && map) base = mix(base, base.mul(vec3(1.3, 1.04, 0.62)), smoothstep(0.93, 0.955, (positionLocal as any).normalize().y).mul(goldHex));
       let seen: any = base.mul(lit.mul(0.9).add(SHAPE_MODELS[id] ? 0.035 : 0.004));
       if (id === 'earth' && map) {
-        earth = createEarth({ day: map, big: quality.tier >= 2, geometry: globeGeo, loader, pole: poleOf(id), sun, onDay: () => dayIn.get(id)?.() });
+        earth = createEarth({ day: map, big: quality.tier >= 2, geometry: globeGeo, loader, pole: poleOf(id), sun, eclipsed, onDay: () => dayIn.get(id)?.() });
         seen = earth.surface(base, lit);
       }
-      mat.colorNode = vec4(seen.mul(dim), 1);
+      mat.colorNode = vec4(glow ? seen.mul(dim).add(glow(mu) as any) : seen.mul(dim), 1);
       mat.needsUpdate = true;
       if (close && isGas(id)) {
         const H = HAZE[id];
@@ -588,7 +595,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   };
   let farLoaded = false;
   const loadFar = () => { if (farLoaded) return; farLoaded = true; deep.load(); };
-  let saturnShadows: { holder: THREE.Group; ball: THREE.Mesh; sunH: { value: THREE.Vector3 }; sunL: { value: THREE.Vector3 }; face: { value: number } } | null = null;
+  let saturnShadows: { holder: THREE.Group; ball: THREE.Mesh; sunH: { value: THREE.Vector3 }; sunL: { value: THREE.Vector3 }; face: { value: number }; behind: (on: boolean) => void; lit: (amount: number) => void } | null = null;
   // Saturn's rings, from the inner C ring to the F ring, mapped by distance from the centre
   {
     const IN = 74_500_000, OUT = 140_220_000;
@@ -612,7 +619,20 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       const sunL = uniform(new THREE.Vector3(0, 1, 0)) as any;
       // 1 when you look at the face of the rings the Sun shines on; down to 0.3 from the other side, where they are seen by the light that comes through
       const face = uniform(1) as any;
-      saturnShadows = { holder, ball, sunH, sunL, face };
+      // ---- with the Sun hidden right behind the planet (one saved view): the thin parts of the rings light up with what
+      // comes through them, the thick parts stay dark, and the planet's air makes a bright line round it
+      const back = uniform(0) as any;
+      // Saturn's faintest wide ring, of ice grains from Enceladus: it shows only lit from behind, as a soft blue haze
+      const E_IN = 180_000_000, E_OUT = 420_000_000;
+      const haze = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending });
+      const km = length(vec2((positionLocal as any).x, (positionLocal as any).y)) as any;
+      const away = km.sub(238_000_000).div(km.sub(238_000_000).greaterThan(0).select(float(70_000_000), float(28_000_000)));
+      haze.colorNode = vec4(vec3(0.3, 0.45, 0.8).mul(away.mul(away).negate().exp().mul(0.07)).mul(smoothstep(E_IN, E_IN + 12_000_000, km)).mul(back), 1);
+      const outer = new THREE.Mesh(new THREE.RingGeometry(E_IN, E_OUT, 192, 8), haze);
+      outer.rotation.x = -Math.PI / 2;
+      outer.visible = false; outer.frustumCulled = false;
+      holder.add(outer);
+      saturnShadows = { holder, ball, sunH, sunL, face, behind: (on) => { back.value = on ? 1 : 0; outer.visible = on; }, lit: (amount) => { if (outer.visible) back.value = amount; } };
       // a point of the rings, in the holder's frame, squashed so the planet becomes a sphere of radius A
       const pl = positionLocal as any;
       const P = vec3(pl.x, float(0), pl.y.negate()).mul(vec3(1, A / C, 1));
@@ -621,7 +641,20 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       const miss = length(P.sub(sq.mul(along)));
       // lit unless the ray to the Sun passes through the planet, with a soft edge for the penumbra
       const litR = select(along.lessThan(0), smoothstep(A * 0.93, A * 1.07, miss), float(1));
-      ringMat.colorNode = (texture(tex) as any).mul(vec4(vec3(litR.mul(0.9).add(0.1).mul(face)), 1));
+      const grain = texture(tex) as any;
+      // lit from behind, as Cassini saw them: the dense middle ring lets little through and is dark, the thin inner ring,
+      // the gap outside the middle one and the narrow outermost ring are bright
+      const r = length(vec2(pl.x, pl.y)) as any;
+      const band = (from: number, to: number) => smoothstep(from - 600_000, from + 600_000, r).mul(float(1).sub(smoothstep(to - 600_000, to + 600_000, r)));
+      const edge = r.sub(139_300_000).div(max(fwidth(r), float(450_000))); // (kept just inside the drawn disc, and never thinner than a dot)
+      const thread = edge.mul(edge).negate().exp() as any;
+      let share: any = mix(float(0.34), float(0.07), band(92_000_000, 117_580_000));
+      share = mix(share, float(0.55), band(117_580_000, 122_170_000));
+      share = mix(share, float(0.3), band(122_170_000, 136_775_000));
+      const fine = grain.r.mul(0.9).add(0.45);
+      const through = vec3(1, 0.82, 0.58).mul(share.mul(fine)).add(vec3(0.9, 0.95, 1).mul(thread.mul(1.1))).mul(litR.mul(0.6).add(0.4));
+      const cover = max(grain.a.mul(2.2).min(1), thread);
+      ringMat.colorNode = vec4(mix(grain.rgb.mul(litR.mul(0.9).add(0.1).mul(face)), through, back), mix(grain.a, cover, back));
       // a point of the globe (unit sphere, before its scale), followed towards the Sun to the ring plane
       const gp = positionLocal as any;
       const t = gp.y.negate().div(select((sunL as any).y.abs().lessThan(1e-6), float(1e-6), (sunL as any).y));
@@ -631,7 +664,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       const inRing = t.greaterThan(0).and(u.greaterThan(0)).and(u.lessThan(1));
       const opacity = (texture(tex, vec2(u.clamp(0, 1), 0.5)) as any).a;
       const litG = select(inRing, float(1).sub(opacity.mul(0.85)), float(1));
-      lits.get('saturn')?.paint(litG);
+      // and the planet's air makes one bright line round it: on the globe itself, so that it cannot break into dashes
+      lits.get('saturn')?.paint(litG, (mu: any) => vec3(1, 0.86, 0.66).mul(pow(float(1).sub(mu), 7).mul(1.5)).mul(back));
     }
   }
 
@@ -1129,7 +1163,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   let doorway: { inner: number; giant: number } | null = null;
   const OPENING_ROLL = THREE.MathUtils.degToRad(-8); // the rings rise a little to one side
   let opened = false, openLens = false, openedAt = 0; // the first picture is still up, untouched; its own lens is still on
-  const OPENING_RATE = 120, OPENING_FAST_FOR = 60_000; // moons move for a minute, then real time: the way back to now stays short
+  const OPENING_RATE = 120, SWEEP_RATE = 300, OPENING_FAST_FOR = 60_000; // moons move for a minute, then real time: the way back to now stays short
   let glide: { lag: number; t0: number } | null = null; // the clock on its way back to now, so nothing jumps
   const INNER = ['mercury', 'venus', 'earth', 'mars'];
   const sizeBoost = (id: string, d: number) => {
@@ -1177,7 +1211,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   // a view worth seeing, while we stand in one (see views.ts)
   let view: Composed | null = null;
   const where = {
-    pos: (id: string): V3 => (id === 'sun' ? sunPos : system.pos(id) ?? planetPos[id] ?? sunPos),
+    pos: (id: string): V3 => (id === 'sun' ? sunPos : isCraftId(id) ? craft.pos(id, system.jd())! : system.pos(id) ?? planetPos[id] ?? sunPos),
     radius: (id: string) => radOf(id),
     sun: () => sunPos,
     tall: () => camera.aspect < 1,
@@ -1213,6 +1247,10 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     const v = p.v;
     if (view?.lift) { setDim(view.at, 1); earth?.lift(1); }
       clockWas ??= Math.abs(system.timeMs - Date.now()) < 60_000 ? 'live' : system.timeMs;
+      endSweep(); stood = null;
+    saturnShadows?.behind(false);
+    sky.paleEarth(false);
+    sky.plainSun(false);
       if (v.time) system.setTime(v.time);
       else if (v.orbitHours) {
         // the moment in one turn of the moon, from now, when the subject is lit from well to one side
@@ -1234,8 +1272,18 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
           system.setTime(at(best));
         }
       }
+      if (v.stand.kind === 'shadow') {
+        freshPlanets();
+        const s = standAt(v, where);
+        stood = { id: v.id, off: sub(s.eye, posOf(v.from)), look: s.look, up: s.up };
+        if (!reduced && !reducedMotion) { sweepTo = system.timeMs; system.setTime(new Date(sweepTo - v.stand.run * 60_000).toISOString()); system.setRate(SWEEP_RATE); freshPlanets(); }
+      }
+      saturnShadows?.behind(v.stand.kind === 'shade');
+      sky.paleEarth(v.stand.kind === 'craft');
+      sky.plainSun(v.stand.kind === 'transit');
+      for (const [id, dot] of sky.glints) dot.visible &&= v.stand.kind !== 'craft' || id === 'earth';
       view = v;
-      focusId = PLANETS.includes(v.from) ? '' : v.from; focusKey = v.from; focusName = v.name; focusHold = 0;
+      focusId = PLANETS.includes(v.from) ? '' : v.from; focusKey = v.from; focusName = craft.name(v.from) ?? v.name; focusHold = 0;
       entered = true;
       holdView();
       forceCtx = true;
@@ -1244,26 +1292,35 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       o.onJump?.();
       o.onFocus?.(focusKey, focusName);
   };
-  const holdView = () => { const s = standAt(view!, where); flight.standAt(s.eye, s.look, s.up); if (view!.lift && !mapFades.some((f) => f.id === view!.at)) { setDim(view!.at, view!.lift); if (view!.at === 'earth') earth?.lift(view!.lift); } // an upright pair needs height, not width
+  // The Moon's shadow: we stand still over the place it is darkest longest, and the clock runs the shadow in to there
+  let stood: { id: string; off: V3; look: V3; up: V3 } | null = null, sweepTo = 0;
+  const endSweep = () => { if (!sweepTo) return; sweepTo = 0; system.setRate(1); };
+  const holdView = () => {
+    if (sweepTo && system.rate !== SWEEP_RATE) sweepTo = 0; // (the reader has taken the clock)
+    if (sweepTo && system.timeMs >= sweepTo) { const at = sweepTo; endSweep(); system.setTime(new Date(at).toISOString()); }
+    const s = stood?.id === view!.id ? { eye: add(posOf(view!.from), stood.off), look: stood.look, up: stood.up } : standAt(view!, where); flight.standAt(s.eye, s.look, s.up); if (view!.lift && !mapFades.some((f) => f.id === view!.at)) { setDim(view!.at, view!.lift); if (view!.at === 'earth') earth?.lift(view!.lift); } // an upright pair needs height, not width
     setLens(view!.stand.kind === 'pair' && camera.aspect < 1 ? view!.lens * 1.3 : lensFov(view!.lens)); };
   /** the picture is let go of: the ordinary lens again */
   /** the date the reader had before a view set its own */
   let clockWas: number | 'live' | null = null;
   const leaveView = () => {
     if (!view) return;
+    endSweep(); stood = null;
     if (view.lift) { setDim(view.at, 1); earth?.lift(1); }
     compose(null); earth?.lamps(1);
+    sky.plainSun(false);
     view = null; // (its date stays until you go somewhere else, or what you came to see would vanish as you touched it)
     setLens(THREE.MathUtils.clamp(55 / Math.min(1, camera.aspect * 1.3), 55, 78));
     forceCtx = true;
     o.onViewLeft?.();
   };
   /** a view has its own date: give back the one the reader had, and bring the camera along with the world it is beside */
+  const freshPlanets = () => { for (const p of PLANETS) { const q = system.pos(p)!; planetPos[p][0] = q[0]; planetPos[p][1] = q[1]; planetPos[p][2] = q[2]; } };
   /** change the date under the camera, which comes along with the world it is beside */
   const moveDate = (iso: string | null) => {
     const id = nearNow, was = posOf(id), old: V3 = [was[0], was[1], was[2]];
     system.setTime(iso);
-    for (const p of PLANETS) { const q = system.pos(p)!; planetPos[p][0] = q[0]; planetPos[p][1] = q[1]; planetPos[p][2] = q[2]; }
+    freshPlanets();
     const now = posOf(id);
     for (const k of [0, 1, 2]) flight.pos[k] += now[k] - old[k];
     prevNear = { id, p: [now[0], now[1], now[2]] };
@@ -1296,6 +1353,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   o.canvas.addEventListener('wheel', takeFromDive, { capture: true, passive: true });
   addEventListener('keydown', (e) => { if (e.key === 'Escape') takeFromDive(); });
   const giveBackDate = () => {
+    saturnShadows?.behind(false); sky.paleEarth(false);
     if (clockWas === null) return;
     moveDate(clockWas === 'live' ? null : new Date(clockWas).toISOString()); clockWas = null;
   };
@@ -1407,7 +1465,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     systems.update(cam, system.jd(), o.canvas.clientHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))), renderer, wall * 1000);
     // the space layer
     const sunRel = sub(sunPos, cam);
-    sky.update(camera, sunRel, PLANETS.map((p) => ({ slug: p, rel: sub(planetPos[p], cam), radius: RADII[p] })), o.canvas.clientHeight);
+    sky.update(camera, sunRel, PLANETS.filter((p) => view?.stand.kind !== 'craft' || p === 'earth').map((p) => ({ slug: p, rel: sub(planetPos[p], cam), radius: RADII[p] })), o.canvas.clientHeight);
     const fromSunPc = len(cam) / PC;
     {
       const wide = (id: string) => (id === 'sun' ? 695_700_000 : radOf(id)) / Math.max(1, len(sub(id === 'sun' ? sunPos : posOf(id), cam)));
@@ -1452,7 +1510,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     // nor edge-on, when every path is a stripe straight across the screen
     const tipped = Math.abs(sunRel[1]) / Math.max(1, len(sunRel));
     orbitMat.opacity = (fine ? 0 : 0.22) * wide * (1 - smooth(50, 160, biggestPx)) * smooth(300, 3000, nearestR) * smooth(0.03, 0.16, tipped);
-    orbits.visible = orbitMat.opacity > 0.001;
+    orbits.visible = orbitMat.opacity > 0.001 && view?.stand.kind !== 'craft'; // (a picture of a point has no lines on it)
     orionPhoto(len(sub(ORION, cam)), cam);
     hazePhoto(cam);
     if (orbits.visible) orbits.position.set(-cam[0], -cam[1], -cam[2]);
@@ -1677,6 +1735,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       const cd = camH.length() || 1;
       const same = Math.sign(saturnShadows.sunH.value.y || 1) * (camH.y / cd); // +1 same side, -1 opposite
       saturnShadows.face.value = 0.3 + 0.7 * smooth(-0.05, 0.05, same);
+      // lit from behind only while the planet is between you and the Sun: it fades as you go round to the day side
+      saturnShadows.lit(smooth(0.6, 0.93, -camH.dot(saturnShadows.sunH.value) / cd));
     }
     for (let i = mapFades.length - 1; i >= 0; i--) {
       const f = mapFades[i], k = Math.min(1, (performance.now() - f.t0) / 900);
@@ -1756,7 +1816,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       const home = systems.near(cam), sysAt = home ? (focusKey.startsWith(home.id) && flight.mode !== 'free' ? focusKey : home.id) : undefined;
       const clockMoved = Math.abs(system.timeMs - ctxClock) > 86_400_000;
       if (forceCtx || !lastCtx || lastCtx.system !== sysAt || lastCtx.near !== (far ? far.id : id) || lastCtx.band !== band || (lastCtx.star ?? -1) !== besideStar || (t - ctxAt > 1000 && (clockMoved || Math.abs(km - lastCtx.km) > lastCtx.km * 0.05))) {
-        lastCtx = { near: far ? far.id : id, band, km, timeIso: new Date(system.timeMs).toISOString(), ...(besideStar >= 0 ? { star: besideStar } : {}), ...(sysAt ? { system: sysAt } : {}) };
+        lastCtx = { near: far ? far.id : id, band, km, timeIso: new Date(system.timeMs).toISOString(), ...(view ? { view: { name: view.name, why: view.why, more: view.aside } } : {}), ...(besideStar >= 0 ? { star: besideStar } : {}), ...(sysAt ? { system: sysAt } : {}) };
         ctxAt = t; ctxClock = system.timeMs; forceCtx = false;
         for (const cb of contextCbs) guarded('context listener', () => cb(lastCtx!), () => contextCbs.delete(cb));
       }
@@ -1789,6 +1849,14 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       // in a view the reading is how far off the thing we came to see is
       ...(view ? { dist: Math.max(0, len(sub(where.pos(view.at), cam)) - radOf(view.at)), of: view.at === 'earth' ? 'Earth' : system.body(view.at)?.name ?? PLANET_NAMES[view.at] ?? view.name, solid: false } : { dist: above, of: around?.name, solid: held.radius > 0 && !isCraftId(nearId) }),
       viewing: !!view,
+      viewLine: view?.line,
+      // where the points of light we came to see are on the screen, so that they can be named
+      marks: view?.stand.kind === 'shade' || view?.stand.kind === 'craft' ? (view.stand.kind === 'craft' ? ['earth', 'sun'] : ['earth', 'mars']).flatMap((id) => {
+        const v = new THREE.Vector3(...sub(where.pos(id), cam)).applyQuaternion(camera.quaternion.clone().invert()).applyMatrix4(camera.projectionMatrix);
+        return v.z < 1 && Math.abs(v.x) < 0.98 && Math.abs(v.y) < 0.98 ? [{ name: PLANET_NAMES[id] ?? 'The Sun', x: (v.x + 1) / 2 * o.canvas.clientWidth, y: (1 - v.y) / 2 * o.canvas.clientHeight }] : [];
+      }) : undefined,
+      // the shadow, stopped at its longest: it can be let run on, and seen again
+      viewRun: view?.stand.kind === 'shadow' && !sweepTo && !reduced && !reducedMotion ? (system.timeMs < Date.parse(view.time!) + (view.stand.out - 1) * 60_000 ? 'on' as const : 'again' as const) : undefined,
       strayed,
       own: f.mode === 'cruise' ? undefined : (() => {
         const ga = galaxyOf(focusKey);
@@ -2178,6 +2246,13 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     pullLift(share: number) { lift = share; if (pb) { holdPull(); forceCtx = true; } },
     pullTo(s: number) { if (!pb) return; pb.playing = false; pb.s = Math.min(1, Math.max(0, s)); holdPull(); forceCtx = true; },
     pullPlay(v: boolean) { if (!pb) return; if (v && pb.s >= 1) pb.s = 0; pb.playing = v; forceCtx = true; },
+    runView() {
+      if (view?.stand.kind !== 'shadow') return;
+      const peak = Date.parse(view.time!), on = system.timeMs < peak + (view.stand.out - 1) * 60_000;
+      if (!on) system.setTime(new Date(peak - view.stand.run * 60_000).toISOString());
+      sweepTo = on ? peak + view.stand.out * 60_000 : peak;
+      system.setRate(SWEEP_RATE); freshPlanets();
+    },
     showView(id: string): boolean {
       endDive(false);
       pb = null;

@@ -166,6 +166,13 @@ export function mountMargin(engine: Engine): void {
   // ---- Here
   function renderHere(): void {
     const p = pane('here');
+    if (ctx?.view) { // a saved view: what it shows, and everything we own up to in it
+      const v = ctx.view, key = `view:${v.name}`;
+      if (key === shownFor) return;
+      shownFor = key;
+      p.replaceChildren(el('p', { class: 'm-kicker' }, 'This view'), el('h2', null, v.name), el('p', { class: 'm-what' }, `${v.why}.`), v.more ? el('p', { class: 'm-what' }, `${v.more}.`) : '');
+      return;
+    }
     if (ctx?.near.startsWith('craft:')) { renderCraft(p, ctx.near); return; }
     const at = ctx?.system, system = at ? systems.find((s) => at === `sys:${s.id}` || at.startsWith(`sys:${s.id}.`)) : undefined;
     if (at && system) { renderSystem(p, system, at); return; }
