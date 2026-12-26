@@ -101,13 +101,11 @@ export function createSky(opts: { catalogue?: boolean } = {}) {
     scene.add(stars);
   });
 
-  // ---- the Sun: a disc of the right angular size, with limb darkening and surface texture, and a warm glare
+  // ---- the Sun: a disc of the right angular size, with limb darkening and a warm glare
   const sunMat = new THREE.SpriteNodeMaterial({ transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true });
   const sunDisc = uniform(0.05); // disc radius as a fraction of the sprite's half-width
   const sunBoost = uniform(1); // lifts a Sun too small to show as a disc, so it is still the brightest thing
-  const sunTex = new THREE.TextureLoader().load(matchMedia('(max-width: 800px)').matches ? '/textures/2k_sun.webp' : '/textures/4k_sun.webp'); // a phone shows the Sun in under 1,000 px, so it gets the 2K map (200 KB, not 590 KB)
-  sunTex.colorSpace = THREE.SRGBColorSpace;
-  sunTex.wrapS = sunTex.wrapT = THREE.RepeatWrapping;
+  const sunBig = uniform(0); // 0 while the Sun is a small glare, 1 once it is a disc you can look at
   {
     const d = sub(uv(), 0.5).mul(2);
     const r = d.length();
@@ -116,19 +114,16 @@ export function createSky(opts: { catalogue?: boolean } = {}) {
     // mu: how squarely this point faces us (1 at the centre, 0 at the limb)
     const mu = float(1).sub(q.mul(q)).max(0).sqrt();
     const edge = float(1).sub(smoothstep(0.97, 1.015, q));
-    // the visible hemisphere of the surface picture, for its granulation and spots (its light and dark only)
-    const lon = atan(p.x, mu), lat = asin(p.y.clamp(-1, 1));
-    const uvs = vec2(lon.div(6.2832).add(0.5), lat.div(3.1416).add(0.5));
-    const lumaAt = (c: any) => dot(texture(sunTex, c).rgb, vec3(0.3, 0.59, 0.11));
-    // fine granulation: the picture's light and dark repeated small, plus a trace of its large spots
-    const detail = float(1).add(lumaAt(uvs.mul(vec2(7, 7))).sub(0.615).mul(0.35)).add(lumaAt(uvs).sub(0.615).mul(0.12)).clamp(0.85, 1.15);
+    // plain: nothing on it, so that while the real surface is being worked out it cannot be taken for another world
     // limb darkening (about 0.6), and the limb redder than the centre, as the real one is
     const dark = float(1).sub(float(0.6).mul(float(1).sub(mu)));
-    const tint = mix(vec3(1.0, 0.36, 0.12), vec3(1.0, 0.9, 0.7), pow(mu, 0.45));
-    const disc = tint.mul(dark).mul(detail).mul(2.3).mul(edge);
+    const glare = mix(vec3(1.0, 0.36, 0.12), vec3(1.0, 0.9, 0.7), pow(mu, 0.45)).mul(dark).mul(2.3);
+    // as a disc it has the colours of the drawn surface that takes its place, not burnt out to white
+    const plain = mix(vec3(0.6, 0.19, 0.02), vec3(1.05, 0.7, 0.18), pow(mu, 0.55));
+    const disc = mix(glare, plain, sunBig).mul(edge);
     // glare: a warm corona hugging the limb, and a faint wider one, both gone before the sprite's edge
     const out = max(float(0), q.sub(1));
-    const corona = exp(out.mul(-3)).mul(1.1).add(exp(out.mul(-0.7)).mul(0.05)).mul(float(1).sub(edge)).mul(float(1).sub(smoothstep(0.55, 1, r)));
+    const corona = exp(out.mul(-3)).mul(mix(float(1.1), float(0.45), sunBig)).add(exp(out.mul(-0.7)).mul(0.05)).mul(float(1).sub(edge)).mul(float(1).sub(smoothstep(0.55, 1, r)));
     // a trace of noise on the glow, so its slow fade does not show as bands of colour
     const grain = fract(sin(dot(uv().mul(vec2(917.3, 541.7)), vec2(12.9898, 78.233))).mul(43758.5453)).sub(0.5).mul(2.2 / 255);
     sunMat.colorNode = vec4(disc.add(vec3(1, 0.74, 0.46).mul(corona)).add(vec3(grain).mul(smoothstep(0, 0.02, corona))).mul(sunBoost).mul(sunFade), 1);
@@ -184,6 +179,7 @@ export function createSky(opts: { catalogue?: boolean } = {}) {
     sunDisc.value = Math.min(0.9, Math.max(Math.tan(angR) / Math.tan(halo), 1.6 / Math.max(1, spritePx)));
 
     sunBoost.value = Math.max(1, 14 / Math.max(1, sunDisc.value * spritePx));
+    sunBig.value = smoothN(20, 80, (sunDisc.value * spritePx) / 2);
 
     for (const b of bodies) {
       const s = glints.get(b.slug);
