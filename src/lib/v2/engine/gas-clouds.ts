@@ -5,7 +5,7 @@
  * to plain grey, so detail appears as you come closer and nothing pops in.
  */
 import * as THREE from 'three/webgpu';
-import { positionLocal, texture, vec2, vec3, float, mix, fract, floor, sin, cos, dot, length, atan, select, fwidth, smoothstep, pow } from 'three/tsl';
+import { positionLocal, positionView, modelWorldMatrixInverse, texture, vec2, vec3, vec4, float, mix, fract, floor, sin, cos, dot, length, atan, select, fwidth, smoothstep, pow } from 'three/tsl';
 
 /** mean radius and the lowest you circle it, metres above the drawn cloud tops */
 export const GAS = {
@@ -103,7 +103,7 @@ export function createGasClouds(lite: boolean) {
   // the picture is worked out only for someone on the way to a cloudy world
   let work: Generator<void> | null = null, wanted = false, urgent = false, drawn = false, ready = 0, last = 0;
   /** the colour of the cloud tops: `base` from the measured map, `near` 0 far off to 1 close in */
-  function colour(id: Gas, base: any, near: any): any {
+  function colour(id: Gas, base: any, near: any, /** Jupiter close up, where cloud shows its height: the way to the Sun and how far that look has come in */ low?: { sun: any; amount: any }): any {
     const tex = (pic ??= noisePicture(!lite));
     const circ = (2 * Math.PI * GAS[id].radius) / 1e6; // thousands of kilometres round
     const p = (positionLocal as any).normalize();
@@ -113,7 +113,7 @@ export function createGasClouds(lite: boolean) {
     const y = p.y.asin().mul(GAS[id].radius / 1e6); // north, thousands of kilometres
     // the picture read at `wide` by `tall` thousand kilometres a tile; a whole number of tiles goes round the world
     const n = (u: any, v: any, wide: number, tall: number, shift = 0) => texture(tex, vec2(u.div(circ / Math.max(1, Math.round(circ / wide))).add(shift), v.div(tall).add(shift * 0.7))) as any;
-    const c = id === 'saturn' ? saturn(n, x, y, base, lite) : id === 'jupiter' ? jupiter(n, x, y, base, circ, lite) : id === 'uranus' ? uranus(n, x, y, base) : id === 'neptune' ? neptune(n, x, y, base) : venus(n, x, y, base);
+    const c = id === 'saturn' ? saturn(n, x, y, base, lite) : id === 'jupiter' ? jupiter(n, x, y, base, circ, lite, low && { cast: sunAlong(p, low.sun), amount: low.amount }) : id === 'uranus' ? uranus(n, x, y, base) : id === 'neptune' ? neptune(n, x, y, base) : venus(n, x, y, base);
     return mix(base, c, near);
   }
   return Object.assign(colour, {
@@ -137,6 +137,13 @@ export function createGasClouds(lite: boolean) {
 
 type Read = (u: any, v: any, wide: number, tall: number, shift?: number) => any;
 
+/** which way the Sun stands along the cloud tops at a point (east, north), longer the lower it is: how far a shadow is thrown */
+function sunAlong(p: any, sun: any) {
+  const s = (modelWorldMatrixInverse as any).mul(vec4(sun, 0)).xyz.normalize();
+  const east = vec3(p.z, 0, p.x.negate()).normalize(), north = p.cross(east).normalize();
+  return vec2(dot(s, east), dot(s, north)).div(dot(s, p).max(0.22));
+}
+
 /** soft, hazy and calm: long streaks along the bands, low contrast, the warm yellow kept */
 function saturn(n: Read, x: any, y: any, base: any, lite: boolean) {
   // slow waves, so the streaks are not ruled lines
@@ -159,7 +166,7 @@ function saturn(n: Read, x: any, y: any, base: any, lite: boolean) {
 }
 
 /** sharper and stormier: turbulent belts, calmer zones, more colour between them, and oval storms */
-function jupiter(n: Read, x: any, y: any, base: any, circ: number, lite: boolean) {
+function jupiter(n: Read, x: any, y: any, base: any, circ: number, lite: boolean, low?: { cast: any; amount: any }) {
   const big = n(x, y, 46, 22);
   const belt = n(float(0).add(x.mul(0.02)), y, 400, 46, 0.31).g; // which latitudes are dark belts
   const rough = smoothstep(0.38, 0.62, belt).oneMinus().mul(0.8).add(0.35);
@@ -193,7 +200,7 @@ function jupiter(n: Read, x: any, y: any, base: any, circ: number, lite: boolean
   const fold = smoothstep(0.035, 0, fine.r.sub(0.5).abs()).mul(rough);
   light = light.add(fold.mul(0.16));
   let warm = mid.a.sub(0.5).mul(2.1).add(big.b.sub(0.5));
-  if (!lite) {
+  if (!lite && !low) {
     const hair = n(u2.add(fine.r.sub(0.5).mul(0.8)), v2.add(fine.g.sub(0.5).mul(0.4)), 2.1, 0.8, 0.83);
     light = light.add(hair.b.sub(0.5).mul(0.6).mul(rough));
     warm = warm.add(hair.g.sub(0.5).mul(0.5));
@@ -216,7 +223,48 @@ function jupiter(n: Read, x: any, y: any, base: any, circ: number, lite: boolean
   col = mix(col, pale.mul(light.mul(0.3).add(1)), inside.mul(0.8));
   const collar = smoothstep(0.75, 1.0, d).mul(smoothstep(1.0, 1.4, d).oneMinus()).mul(has);
   col = col.mul(collar.mul(torn.r).mul(-0.45).add(1));
-  return redSpot(n, x, y, base, col, circ, lite);
+  if (!low) return redSpot(n, x, y, base, col, circ, lite);
+  const storm = { d, has, off, rad };
+  return standing(n, redSpot(n, x, y, base, col, circ, lite), { u2, v2, fine, mid, rough, lite, ...low, ...storm });
+}
+
+/**
+ * Cloud with height, lit by a low Sun. One height is read where you look and again a short way towards the Sun: where the
+ * cloud rises that way, this side faces away and is shaded; where it falls, this side catches the light. So every fold
+ * and tuft is bright on the same side. Shade stays warm, as the haze scatters light into it, and softens with distance.
+ */
+function standing(n: Read, col: any, c: any) {
+  const { u2, v2, fine, mid, rough, lite, cast, amount, d, has, off, rad } = c;
+  // long smooth streams lie between the broken water, so the eye has somewhere to rest
+  const stream = lite ? mid.a : n(u2.add(mid.b.sub(0.5).mul(3)), v2, 64, 2.4, 0.38).g;
+  const calm = smoothstep(0.5, 0.64, stream);
+  const busy = calm.oneMinus().mul(0.85).add(0.15);
+  const lowU = u2.add(fine.r.sub(0.5).mul(0.9)), lowV = v2.add(fine.g.sub(0.5).mul(0.45));
+  const here = n(lowU, lowV, 1.5, 0.65, 0.83), up = n(lowU.add(cast.x.mul(0.035)), lowV.add(cast.y.mul(0.035)), 1.5, 0.65, 0.83);
+  // (a phone leaves out the larger heaps' own light and shade: one reading fewer for each of its pixels)
+  const fineUp = lite ? fine : n(u2.add(cast.x.mul(0.14)), v2.add(cast.y.mul(0.14)), 7, 2.6, 0.19);
+  // small bright clouds standing above the deck
+  const tuft = (t: any) => smoothstep(0.63, 0.77, t.a);
+  const clump = smoothstep(0.5, 0.66, mid.g).mul(rough).mul(busy);
+  const top = tuft(here).mul(clump);
+  // how this point faces the Sun: the small heaps, the larger ones, and the storm's raised rim
+  let face: any = here.b.sub(up.b).mul(2.1).mul(busy).add(fine.a.sub(fineUp.a).mul(2).mul(rough)).add(top.sub(tuft(up).mul(clump)).mul(0.45));
+  const ridge = d.sub(0.95).div(0.2).pow(2).negate().exp().mul(has);
+  const out = vec2(off.x.div(1.9 * 1.9), off.y).div(rad);
+  face = face.add(d.sub(0.95).div(0.2).mul(ridge).mul(dot(out.div(length(out).max(0.001)), cast.div(length(cast).max(0.001)))).mul(0.55));
+  // shade where something higher stands between this point and the Sun
+  const shade = tuft(up).mul(clump).mul(top.oneMinus()).add(fineUp.a.sub(fine.a).sub(0.1).max(0).mul(1.6).mul(rough));
+  const soft = smoothstep(4e6, 1.6e7, length(positionView)).oneMinus().mul(0.65).add(0.35); // (in metres: full from 4,000 km, a third by 16,000 km)
+  const lit = face.mul(soft).clamp(-0.4, 0.45);
+  const dark = lit.negate().max(0).add(shade.mul(0.5).mul(soft)).min(0.45);
+  let c2: any = col.mul(here.b.sub(0.5).mul(0.16).mul(busy).add(lit.max(0).mul(0.7)).add(1));
+  c2 = c2.add(vec3(0.18, 0.165, 0.135).mul(top)).add(vec3(0.07, 0.065, 0.055).mul(ridge));
+  // towards a deep warm brown in the brown belts, blue-grey in the pale zones
+  const deep = mix(vec3(0.62, 0.48, 0.4), vec3(0.55, 0.6, 0.7), smoothstep(0.3, 0.6, dot(col, vec3(0.3, 0.59, 0.11))));
+  c2 = mix(c2, c2.mul(deep), dark);
+  c2 = mix(c2, c2.mul(stream.sub(0.5).mul(0.7).add(1)), calm);
+  // and warmer and brighter, so coming down does not feel like the lights going out
+  return mix(col, c2.mul(vec3(1.3, 1.2, 1.07)), amount);
 }
 
 /**

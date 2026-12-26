@@ -3,8 +3,8 @@ import { createFrameAverage } from './governor';
 import { frameAt, sAt, FROM, TO, type Way, onward, RINGS } from './pull-back';
 import { SHAPE_MODELS, loadShape, loadShapeMap, loadRelief, shapeRadius } from './shape-models';
 import * as THREE from 'three/webgpu';
-import { uniform, positionLocal, positionWorld, normalWorld, normalView, positionViewDirection, pow, cameraPosition, texture, uv, min, mix, vec2, vec3, vec4, float, dot, length, smoothstep, select, modelWorldMatrix, normalize, fwidth, max } from 'three/tsl';
-import { createSky, GLINT, FAR as SKY_FAR } from './sky';
+import { uniform, positionLocal, positionWorld, normalWorld, normalView, positionViewDirection, pow, cameraPosition, texture, uv, min, mix, vec2, vec3, vec4, float, dot, length, exp, max, smoothstep, select, modelWorldMatrix, normalize, fwidth } from 'three/tsl';
+import { createSky, GLINT, TINT, FAR as SKY_FAR } from './sky';
 import { createStarClose } from './star-close';
 import { createExo } from './exo';
 import { starLook, starLookOf, starRoom } from './star-size';
@@ -20,7 +20,7 @@ import { createFlight, type Focus } from './flight';
 import { createPost, type Post } from './post';
 import { createSystem } from './system';
 import { createPlanetSystems, isSystemId } from './planet-systems';
-import { createCraft, isCraftId, cassiniAt } from './craft';
+import { createCraft, isCraftId, cassiniAt, JUNO_ROLL } from './craft';
 import { viewNote } from '../view-note';
 import { diveDate, diveShot, DIVE_SECONDS } from './craft-dive';
 import { moonFrame } from '../layers/moons';
@@ -263,8 +263,11 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   const simNear = uniform(0) as any;
   const goldHex = uniform(0) as any; // 1 for 2016 and 2017, when Saturn's hexagon was golden
   const gasClouds = createGasClouds(quality.tier <= 2);
+  /** how far Jupiter's cloud has risen into relief, 0 to 1: only low down, and not while the view is holding its quality back */
+  const cloudLow = uniform(0);
+  let cloudSpared = false;
   let simOn = '';
-  interface Lit { sun: { value: THREE.Vector3 }; centre: { value: THREE.Vector3 }; sunTan: { value: number }; casters: { value: THREE.Vector4 }[]; dim: { value: number }; mat: THREE.MeshBasicNodeMaterial; close?: THREE.MeshBasicNodeMaterial; paint: (extra?: unknown) => void }
+  interface Lit { sun: { value: THREE.Vector3 }; centre: { value: THREE.Vector3 }; sunTan: { value: number }; casters: { value: THREE.Vector4 }[]; dim: { value: number }; mat: THREE.MeshBasicNodeMaterial; close?: THREE.MeshBasicNodeMaterial; /** Jupiter's from low down, where its cloud shows height */ low?: THREE.MeshBasicNodeMaterial; paint: (extra?: unknown) => void }
   const lits = new Map<string, Lit>();
   // the finer ground of a true shape: which way it faces, and whether that has arrived
   const reliefs = new Map<string, { map: THREE.Texture; on: { value: number } }>();
@@ -275,6 +278,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     const casters = [0, 1, 2, 3].map(() => uniform(new THREE.Vector4(0, 0, 0, 0)) as any);
     const mat = new THREE.MeshBasicNodeMaterial();
     const close = isGas(id) ? new THREE.MeshBasicNodeMaterial() : undefined;
+    const low = id === 'jupiter' ? new THREE.MeshBasicNodeMaterial() : undefined;
     const fine = reliefs.get(id);
     const paint = (extra?: unknown) => {
       const facing: any = fine ? normalize(mix(normalWorld as any, normalize((modelWorldMatrix as any).mul(vec4((texture(fine.map) as any).rgb.mul(2).sub(1), 0)).xyz), fine.on as any)) : normalWorld;
@@ -328,10 +332,14 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
         const col = mix(gasClouds(id, base, simNear), haze, thick.mul(simNear)).mul(lit.mul(0.9).add(0.004));
         close.colorNode = vec4(col.mul(dim), 1);
         close.needsUpdate = true;
+        if (low) {
+          low.colorNode = vec4(mix(gasClouds(id, base, simNear, { sun, amount: cloudLow }), haze, thick.mul(simNear)).mul(lit.mul(0.9).add(0.004)).mul(dim), 1);
+          low.needsUpdate = true;
+        }
       }
     };
     paint();
-    lits.set(id, { sun, centre, sunTan, casters, dim, mat, close, paint });
+    lits.set(id, { sun, centre, sunTan, casters, dim, mat, close, low, paint });
     return mat;
   }
   function makeGlobe(id: string, radius: number, map?: THREE.Texture, soft?: THREE.Texture, sharp?: { value: number }) {
@@ -712,6 +720,16 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   let titanBare = false; // Titan is seen as its haze shows it, unless you ask for the ground
   const layerRoot = new THREE.Group();
   local.add(layerRoot);
+  const smallGlows = new Map<string, { sprite: THREE.Sprite; gain: { value: number } }>();
+  for (const id of ['jupiter', 'saturn', 'uranus', 'neptune']) {
+    const gain = uniform(0), mat = new THREE.SpriteNodeMaterial({ transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: false });
+    const q = uv().sub(0.5).mul(2), r2 = dot(q, q);
+    mat.colorNode = vec4(vec3(...TINT[id]).mul(exp(r2.mul(-7)).mul(0.85).add(exp(r2.mul(-2.5)).mul(0.15)).mul(max(float(0), float(1).sub(r2)))).mul(gain), 1);
+    const sprite = new THREE.Sprite(mat);
+    sprite.renderOrder = 3; sprite.frustumCulled = false; sprite.visible = false;
+    local.add(sprite);
+    smallGlows.set(id, { sprite, gain });
+  }
 
   const camera = new THREE.PerspectiveCamera(55, 1, 1, 1e13);
 
@@ -1594,7 +1612,17 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
             if (height < GAS[p].radius * 6) gasClouds.want(shows > 0);
             const v = shows * gasReady;
             const ball = globes.get(p)?.children[0] as THREE.Mesh | undefined;
-            if (ball) ball.material = v > 0 ? L.close : L.mat;
+            if (L.low) {
+              const low = 1 - THREE.MathUtils.smoothstep(Math.log(Math.max(height, 1)), Math.log(14_000_000), Math.log(40_000_000));
+              // (on a slow device, once the sharpness has had to come down a fifth below the screen's own, the extra layers go,
+              // and stay away until the reader has climbed out again, so they do not come and go; "sharp" keeps them)
+              if (!low) cloudSpared = false;
+              else if (qMode === 'auto' && ratio < maxRatio * quality.scale * 0.8) cloudSpared = true;
+              if (qMode === 'smooth') cloudSpared = true;
+              cloudLow.value += ((cloudSpared ? 0 : low) - cloudLow.value) * 0.06;
+              if (cloudLow.value < 0.002 && (cloudSpared || !low)) cloudLow.value = 0;
+            }
+            if (ball) ball.material = v <= 0 ? L.mat : L.low && cloudLow.value > 0 ? L.low : L.close;
             const haze = hazes.get(p);
             if (haze) haze.visible = v > 0;
             const glow = shells.get(p);
@@ -1620,6 +1648,16 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       // (and not close round the world whose ground is drawn as terrain tiles: its outline is not quite this sphere's)
       sh.mesh.visible = (radOf(id) * k / d) * pxPerRad > 4 && d > R * 1.002 && !(id === bodySlug && d < radOf(id) * 40);
       if (sh.mesh.visible) { sh.mesh.position.set(r[0], r[1], r[2]); sh.mesh.scale.setScalar(R); }
+    }
+    // A giant planet shrinking among its moons is a small dim globe, no brighter than they are. A glow of its own tint is
+    // added over it, brightest in the middle, so it is plainly the brightest thing there; it comes up as the globe shrinks
+    for (const [id, g] of smallGlows) {
+      const r = sub(posOf(id), cam), d = len(r), discPx = (radOf(id) / d) * pxPerRad;
+      // (from a disc 12 pixels in radius to one of 4; and not from across the Solar System, where it is a point already)
+      const t = THREE.MathUtils.smoothstep(12 - discPx, 0, 8) * (1 - THREE.MathUtils.smoothstep(d / 149_597_870_700, 0.2, 0.4));
+      g.gain.value = t;
+      g.sprite.visible = t > 0.01;
+      if (g.sprite.visible) { g.sprite.position.set(r[0], r[1], r[2]); g.sprite.scale.setScalar((discPx * 5 + 9) / pxPerRad); }
     }
     const jd = system.jd();
     if (saturnShadows?.holder.visible) {
@@ -2109,7 +2147,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
         const swingAt = host ? Math.min(endDist * 40, len(sub(tg, posOf(host))) * 0.4) : undefined;
         const left = system.body(nearNow)?.kind === 'moon' ? system.body(nearNow)?.parent ?? '' : ''; // and nor is the planet of the moon you leave
         // (on a wide screen Juno is turned a little, and stood a little further off, so that its upper wing clears the words at the top)
-        const turned = id === 'craft:juno' && camera.aspect >= 1 ? { roll: 0.27 } : {};
+        const turned = id === 'craft:juno' && camera.aspect >= 1 ? { roll: JUNO_ROLL } : {};
         flight.startCruise({ ...turned, swingAt, ...(left && left !== id && left !== host ? { leaving: focusOf(left) } : {}), ...(host ? { host: focusOf(host) } : {}), ...(face ? { swing: 11 } : {}), to: id === bodySlug ? focusOf(id) : { centre: target, radius: measured ? r : 0, ...(measured ? drawnGround(id) : {}), hold: mapFloor(id), ...gasFocus(id) }, endDist: 'roll' in turned ? endDist * 1.12 : endDist, endDir, secs });
       }
       cruising = true;

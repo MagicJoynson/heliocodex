@@ -93,6 +93,8 @@ function junoAt(jd: number): V3 {
   const at = [(co * cw - so * sw * ci) * x + (-co * sw - so * cw * ci) * y, (so * cw + co * sw * ci) * x + (-so * sw + co * cw * ci) * y, sw * si * x + cw * si * y];
   return [at[0], at[2], -at[1]]; // ecliptic to the engine's axes
 }
+/** how far the view of Juno is turned on a wide screen, radians, so that its upper wing clears the words at the top and left */
+export const JUNO_ROLL = 0.36;
 /**
  * The way to the camera from something that is to be seen with `other` (the middle of a world) behind it: of every level
  * way of looking that puts `other` where `fits` wants it, the one with the Sun most nearly behind the viewer, and with
@@ -285,11 +287,14 @@ export function createCraft(o: { scene: THREE.Object3D; earth: () => V3; jupiter
       if (CRAFT[id].atJupiter) {
         const to = sub(o.jupiter(), placeAt(id, jd)), size = Math.asin(Math.min(1, JUPITER_M / len(to))), deg = Math.PI / 180;
         // From far off the whole of Jupiter stands small, high up and to one side. Close in it is too big for that: it
-        // fills the view below and behind Juno, its edge a little above the middle
-        const [l, r, b, t] = tall ? [-0.25, 0.25, 0.45, 0.64] : [-0.1, 0.56, 0.2, 0.36];
+        // fills the view below and behind Juno, its edge a little above the middle. The box is in screen terms (tangents
+        // from the middle): on a wide screen it keeps all of Jupiter under the scale bar at the top and short of the
+        // locator on the right, and it allows for the view being turned by JUNO_ROLL, which moves things on the screen
+        const wide = Math.tan(size), [rc, rs] = tall ? [1, 0] : [Math.cos(JUNO_ROLL), Math.sin(JUNO_ROLL)];
+        const [l, r, b, t] = tall ? [-0.25, 0.25, 0.45, 0.64] : [0.08, 0.56 - wide, 0.06, 0.31 - wide];
         const fits = size < 11 * deg
-          ? (x: number, y: number, off: number) => off < Math.PI / 2 && x >= l && x <= r && y >= b && y <= t
-          : (_x: number, y: number, off: number) => off < Math.PI / 2 && y <= 0 && off <= size - 2 * deg && off >= size - 20 * deg;
+          ? (x: number, y: number, off: number) => { const X = x * rc + y * rs, Y = y * rc - x * rs; return off < Math.PI / 2 && X >= l && X <= r && Y >= b && Y <= t; }
+          : (x: number, y: number, off: number) => off < Math.PI / 2 && y * rc - x * rs <= 0 && off <= size - 2 * deg && off >= size - 16 * deg;
         // close in, turn to where the cloud tops behind are in daylight: by night Jupiter is black against black
         const sun = axes(id, jd)[2], far2 = dot3(to, to) - JUPITER_M * JUPITER_M;
         const lit = (look: V3, up: V3) => {

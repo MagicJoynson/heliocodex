@@ -30,6 +30,7 @@
     "eclipses": "python3 -I scripts/build-eclipses.py",
     "test:sky": "rolldown src/lib/sky/sky.test.ts --file node_modules/.cache/sky-test.mjs --platform node --log-level warn && node node_modules/.cache/sky-test.mjs",
     "test:governor": "rolldown src/lib/v2/engine/governor.test.ts --file node_modules/.cache/governor-test.mjs --platform node --log-level warn && node node_modules/.cache/governor-test.mjs",
+    "test:moons": "rolldown src/lib/v2/engine/moon-glow.test.ts --file node_modules/.cache/moons-test.mjs --platform node --log-level warn && node node_modules/.cache/moons-test.mjs",
     "test:search": "rolldown src/lib/search.test.ts --file node_modules/.cache/search-test.mjs --platform node --log-level warn && node node_modules/.cache/search-test.mjs",
     "test:pick": "rolldown src/lib/v2/engine/pick.test.ts --file node_modules/.cache/pick-test.mjs --platform node --log-level warn && node node_modules/.cache/pick-test.mjs",
     "test:names": "rolldown src/lib/v2/names-and-notes.test.ts --file node_modules/.cache/names-test.mjs --platform node --log-level warn && node node_modules/.cache/names-test.mjs",

@@ -681,7 +681,9 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     };
     // faded out before the picture's own edge, which from a low angle would show as a straight cut
     const rim = float(1).sub(smoothstep(float(0.78), float(0.99), length(uv().sub(0.5).mul(2))));
-    sheet(geo, vec4(shown.rgb.mul(1.35).mul(flatGain).mul(rim), 1), flatGain);
+    // (Triangulum's small bright middle is held to the warm cream of its photograph: dimmed alone it turns a little green)
+    const warm = name === 'm33' ? mix(vec3(1.12, 0.96, 0.8), vec3(1, 1, 1), smoothstep(float(0.04), float(0.3), length(uv().sub(0.5).mul(2)))) : vec3(1, 1, 1);
+    sheet(geo, vec4(shown.rgb.mul(warm).mul(1.35).mul(flatGain).mul(rim), 1), flatGain);
     // the round middle: a soft warm glow on a card that always faces the camera, a little flattened along the disc's
     // own axis, so it keeps nearly the same shape from every side
     let glow: ((rel: V3) => void) | undefined;
@@ -749,7 +751,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
       if (D.length) points(D.length / 4, cloudMaterial(D, new Float32Array(shade), dustGain, 1, true), -12.5, dustGain);
     }
     let asked = false;
-    galDiscs.push({ g, normal, home, flat: flatGain, soft: softness, light: lightGain, dust: dustGain, glow: glow && ((to: V3) => { glowGain.value = lgGain.value; glow!(to); }), half, ex, ey, tall, sharpen: large ? () => {
+    galDiscs.push({ g, normal, home, flat: flatGain, soft: softness, light: lightGain, dust: dustGain, glow: glow && ((to: V3) => { glowGain.value = lgGain.value * (name === 'm33' ? 0.3 : 1); glow!(to); }), half, ex, ey, tall, sharpen: large ? () => {
       if (asked) return;
       asked = true;
       void farGate.then(() => load(`galaxy-${name}-large`)).then((t) => { t.colorSpace = THREE.SRGBColorSpace; picture.userData.sharp = true; shown.value = t; }).catch(failed);
@@ -1074,7 +1076,11 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     let el = pool[shown];
     if (!el) { el = document.createElement('span'); el.style.cssText = tagStyle; labels.appendChild(el); pool.push(el); }
     if (el.textContent !== text) el.textContent = text;
-    el.style.opacity = String(Math.min(1, alpha));
+    // a galaxy's name lies on or beside its own glow, so it is drawn brighter, in a firmer dark edge
+    const galaxy = kind === 'galaxy';
+    el.style.opacity = String(Math.min(1, galaxy ? alpha * 1.6 : alpha));
+    el.style.color = galaxy ? '#f6f1e6' : 'rgba(236,231,220,.72)';
+    el.style.textShadow = galaxy ? '0 0 2px #000,0 0 4px #000,0 0 8px #000' : '0 0 3px #000,0 0 6px #000';
     el.style.transform = flip ? `translate(${(x + 4).toFixed(1)}px, ${(y - (go ? 12 : 5)).toFixed(1)}px) translateX(-100%)` : `translate(${(x - 4).toFixed(1)}px, ${(y - (go ? 12 : 5)).toFixed(1)}px)`;
     el.dataset.go = go;
     // (the belt's name lies on its own dots, so it has a dark ground to stand on)
@@ -1250,7 +1256,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
       const off = 1 - smooth(0.55, 0.99, vdot(to, x.home)), face = smooth(0.02, 0.55, Math.abs(vdot(to, x.normal)));
       // (lifted on a phone, where the faint outer arms would be lost in daylight on a small screen; Triangulum less, as its
       // middle is bright already and would burn out to white)
-      x.flat.value = lgGain.value * face * (1 - 0.3 * off) * (view.widthPx < 600 ? (x.g.name === 'Triangulum' ? 1.3 : 2.5) : 1);
+      x.flat.value = lgGain.value * face * (1 - 0.3 * off) * (view.widthPx < 600 ? (x.g.name === 'Triangulum' ? 1.3 : 2.5) : x.g.name === 'Triangulum' ? 0.62 : 1);
       x.soft.value = 3.2 * off;
       x.light.value = lgGain.value * (0.16 + 0.9 * off);
       x.dust.value = lgGain.value * off;
@@ -1283,6 +1289,8 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     if (view.discs?.length || view.pulling) figGain.value = 0;
     figGain.value *= 1 - (view.hush ?? 0);
     if (figures) figures.visible = figGain.value > 0.002;
+    // from the Local Group stop ours is a few dozen pixels across, and all its light in so little room burnt white
+    if (!view.pulling) galGain.value *= 1 - 0.93 * smooth(3e5, 9e5, dS);
     if (view.pulling) {
       // one unbroken pull back (pull-back.ts) shows the same things differently, so that nothing misleads or burns out:
       // the two drawn clouds round the Sun are faint, so neither passes for stars
