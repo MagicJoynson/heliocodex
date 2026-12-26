@@ -291,7 +291,7 @@ import { groups } from '../lib/nav';
               <div><dt><span class="fine-only">Go to a world</span><span class="coarse-only">Next planet</span></dt><dd><span class="fine-only">click or tap it or its name, or </span><span class="fine-only">[ and ] for the next planet</span><span class="coarse-only">] for the next one out, [ for the one before</span></dd></div>
               <div><dt>Circle a world</dt><dd>Esc eases a trip to a stop. In free flight it stops you, and unless you are close to the ground it then circles the nearest world. F switches between circling and looking around</dd></div>
               <div><dt>Stars with planets</dt><dd>out among the stars, point at a gold glint, or press N to step through the ones in view</dd></div>
-              <div><dt>Back</dt><dd>B goes back to the last place</dd></div>
+              <div><dt>Back</dt><dd>B goes back to the last place. T turns you to a place that has gone off the screen</dd></div>
             </dl>
           </section>
           <section>
@@ -340,6 +340,7 @@ import { groups } from '../lib/nav';
       <p><b>3</b><span class="fine-only">Scroll to go closer or back. W A S D to fly</span><span class="coarse-only">Look around lets you fly</span></p>
       <button type="button" id="coach-ok">Got it</button>
     </div>
+    <button type="button" class="lost" id="lost" hidden><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 2l7 6-7 6" fill="none" stroke="currentColor" stroke-width="2"/></svg><span id="lost-n"></span></button>
     <div class="aim" id="aim" hidden aria-hidden="true"><b id="aim-n"></b><span id="aim-d"></span><i>Click to fly there</i><button type="button" class="aim-go" id="aim-go">Fly here</button></div>
     <p class="view-line" id="view-line" aria-hidden="true"></p>
     <svg class="pull-rings" id="pull-rings" aria-hidden="true" {...{ hidden: '' }}></svg>
@@ -744,7 +745,7 @@ import { groups } from '../lib/nav';
               // the same words circling and flying: how high above the surface (a place with no surface is a distance)
               cased($('r-k'), r.far ? 'Your distance from the Sun' : r.solid && !world?.ringSystem ? `Height above ${name}`.replace(/ ([a-z])$/, '\u00a0$1') : `Distance to ${name}`.replace(/ ([a-z])$/, '\u00a0$1'));
               $('r-v').textContent = tie(fmt(r.far ? shown(r.alt) : r.dist));
-              $('r-k2').textContent = r.mode === 'free' ? (r.coasting ? `${fmtSpeed(r.speed)}${accel(r.speed)} · coasting${coarse ? '' : ', X to stop'}` : `${fmtSpeed(r.speed)}${accel(r.speed)}`) : football && r.far ? `Sun as a football: ${fmt(shown(r.alt) * (0.22 / (SUN_WIDTH_KM * 1000)))}` : r.mode === 'orbit' ? 'Circling' : '';
+              $('r-k2').textContent = r.mode === 'free' ? (r.coasting ? `${fmtSpeed(r.speed)}${accel(r.speed)} · coasting${coarse ? '' : ', X to stop'}` : `${fmtSpeed(r.speed)}${accel(r.speed)}`) : football && r.far ? `Sun as a football: ${fmt(shown(r.alt) * (0.22 / (SUN_WIDTH_KM * 1000)))}` : r.mode === 'orbit' && !reducedNow() ? 'Circling' : '';
               if (r.mode === 'free') $('r-k2').textContent = `${r.speed > 0.5 ? 'Flying' : 'Looking around'} · ${$('r-k2').textContent}`;
             }
             { // the phone's place line: whether the look is ours, then how far, or how fast while you fly
@@ -1436,7 +1437,8 @@ import { groups } from '../lib/nav';
         h.querySelector('.brief-only')!.textContent = 'Drag to go round · Spread to zoom';
         showHint(6000);
       };
-      const toggleFly = () => { const on = world.mode !== 'free'; world.setFree(on, true); if (on) flyHint(); else circleHint(); $('said').textContent = on ? 'Looking around.' : `Circling ${midLine(world.focus.name)}.`; };
+      // (the first tips are done with once you take the controls: left up, they covered the button just pressed and the keyboard lost its place)
+      const toggleFly = () => { if (!$('coach').hidden) $('coach-ok').click(); const on = world.mode !== 'free'; world.setFree(on, true); if (on) flyHint(); else circleHint(); $('said').textContent = on ? 'Looking around.' : `${reducedNow() ? 'Now at' : 'Circling'} ${midLine(world.focus.name)}.`; };
       $('mode-btn').addEventListener('click', toggleFly);
       world.onPadFree(() => { if (body.classList.contains('arrived')) toggleFly(); });
       world.onGear((g) => { $('said').textContent = `Speed: ${gearName(g)}.`; if (!$('gears').hidden && !gearPanel().contains(document.activeElement)) openGear(); });
@@ -1550,7 +1552,7 @@ import { groups } from '../lib/nav';
       // fade, and the place, its distance and what is drawn stay. A move of the pointer, a key, a touch or Tab brings them
       // straight back. They are only unseen: each still takes its first press, and a screen reader still finds it
       {
-        const TOOLS = ['controls', 'scale', 'minimap', 'clock', 'margin-tab', 'mode-btn', 'gears', 'aim', 'sys-compare', 'sys-sun', 'sys-uv', 'step-back', 'pad'];
+        const TOOLS = ['lost', 'controls', 'scale', 'minimap', 'clock', 'margin-tab', 'mode-btn', 'gears', 'aim', 'sys-compare', 'sys-sun', 'sys-uv', 'step-back', 'pad'];
         const cv = $('space') as HTMLElement;
         let idle = false, idleT = 0;
         const fade = (on: boolean) => {
@@ -1573,6 +1575,60 @@ import { groups } from '../lib/nav';
         const wake = () => { fade(false); clearTimeout(idleT); idleT = window.setTimeout(() => (inUse() ? wake() : fade(true)), 8000); };
         for (const type of ['pointermove', 'pointerdown', 'keydown', 'wheel', 'touchstart', 'focusin']) addEventListener(type, wake, { capture: true, passive: true });
         wake();
+      }
+
+      // ---- the way back: when the place you were at has been off the screen for a second in free flight, one small mark
+      // at the edge nearest to it, with its name. A press, or T, turns you to it
+      {
+        const mark = $('lost') as HTMLButtonElement, icon = mark.querySelector('svg')!;
+        const COVER = ['.top', '#controls', '#hud .readout', '#hud .hud-l', '#minimap', '#scale', '#place', '#crumbs', '#gen', '#pad', '#step-back', '#clock', '#margin-tab', '#clear-show', '#view-line', '#hint', '#sys-compare', '#sys-sun', '#sys-uv', '.star-cmp', '#gears', '#mode-btn', '#gear-pill', '#aim', '#ui-show', '.pill', '#place-btn', '.menu-btn', '.back-chip'];
+        const OUT = ['tripping', 'touring', 'pulling', 'picking', 'coaching', 'margin-open', 'help-open', 'ui-hidden'];
+        let since = 0;
+        const away = () => { if (mark.hidden) return; if (document.activeElement === mark) ($('space') as HTMLElement).focus({ preventScroll: true }); mark.hidden = true; };
+        /** along the edge of the screen, the clear spot nearest to the way it lies */
+        const place = (x: number, y: number) => {
+          const w = mark.offsetWidth, h = mark.offsetHeight, m = 8;
+          const l = m, t = m, W = innerWidth - w - 2 * m, H = innerHeight - h - 2 * m, round = 2 * (W + H);
+          const k = Math.min(W / 2 / Math.max(Math.abs(x), 1e-6), H / 2 / Math.max(Math.abs(y), 1e-6));
+          const px = x * k + W / 2, py = y * k + H / 2;
+          // how far round the edge, clockwise from the top left
+          const at = py <= 0.5 ? px : px >= W - 0.5 ? W + py : py >= H - 0.5 ? W + H + (W - px) : 2 * W + H + (H - py);
+          const spot = (a: number): [number, number] => { a = ((a % round) + round) % round; return a < W ? [l + a, t] : a < W + H ? [l + W, t + a - W] : a < 2 * W + H ? [l + W - (a - W - H), t + H] : [l, t + H - (a - 2 * W - H)]; };
+          const covers = COVER.flatMap((s) => [...document.querySelectorAll<HTMLElement>(s)]).filter((e) => e.checkVisibility({ opacityProperty: true, visibilityProperty: true })).map((e) => e.getBoundingClientRect()).filter((b) => b.width > 0 && b.height > 0 && !(b.width > innerWidth * 0.9 && b.height > innerHeight * 0.9));
+          const free = ([cx, cy]: [number, number]) => covers.every((b) => cx + w + 4 < b.left || cx > b.right + 4 || cy + h + 4 < b.top || cy > b.bottom + 4);
+          // the nearest clear spot: along the edge, or a step in from it where something long lies along the edge
+          let best: [number, number] | null = null, cost = Infinity;
+          for (let d = 0; d <= round / 2 && d < cost; d += 12) for (const a of d ? [at + d, at - d] : [at]) {
+            const [ex, ey] = spot(a);
+            for (let inward = 0; inward <= 168 && d + inward < cost; inward += 56) {
+              const q: [number, number] = ey <= t + 0.5 ? [ex, ey + inward] : ey >= t + H - 0.5 ? [ex, ey - inward] : [ex <= l + 0.5 ? ex + inward : ex - inward, ey];
+              if (free(q)) { best = q; cost = d + inward; break; }
+            }
+          }
+          if (best) mark.style.transform = `translate(${Math.round(best[0])}px, ${Math.round(best[1])}px)`;
+          return !!best;
+        };
+        const tick = () => {
+          const can = !!world && body.classList.contains('arrived') && !OUT.some((c) => body.classList.contains(c)) && !pops.some((p) => !p.sheet.hidden) && gearPanel().hidden;
+          const at = can ? world.lost() : null;
+          if (!at) { since = 0; away(); return; }
+          if (!since) since = performance.now();
+          if (mark.hidden && performance.now() - since < 1000) return;
+          const fresh = mark.hidden, name = cap(at.name);
+          if ($('lost-n').textContent !== name) { $('lost-n').textContent = name; mark.setAttribute('aria-label', `Turn back to ${midLine(at.name)}`); mark.title = `Turn back to ${midLine(at.name)} (T)`; }
+          mark.hidden = false;
+          icon.style.transform = `rotate(${Math.atan2(at.y, at.x)}rad)`;
+          if (!place(at.x, at.y)) { away(); return; }
+          if (fresh) $('said').textContent = `${cap(midLine(at.name))} is out of view. ${coarse ? 'The turn back button faces it again.' : 'Press T to turn back to it.'}`;
+        };
+        setInterval(() => { if (!document.hidden) tick(); }, 100);
+        const turn = () => { if (mark.hidden) return; world.turnBack(); };
+        mark.addEventListener('click', turn);
+        addEventListener('keydown', (e) => {
+          if (e.code !== 'KeyT' || e.repeat || e.metaKey || e.ctrlKey || e.altKey || mark.hidden) return;
+          if ((e.target as HTMLElement)?.closest?.('input, textarea, select, .margin')) return;
+          e.preventDefault(); turn();
+        });
       }
 
       // ---- hide the controls (H): everything but the view goes, for a clean look or a screenshot; H or the small chip brings it back
@@ -2177,6 +2233,11 @@ import { groups } from '../lib/nav';
       .coach button { flex: none; background: none; border: 0; color: var(--warm); font: 400 1.0625rem/1 var(--serif); padding: 14px 6px; min-height: 44px; cursor: pointer; }
       .deep-labels { clip-path: inset(calc(var(--top) + 100px) 52px 0 0); }
       .aim .aim-go { display: none; }
+      .lost { position: fixed; z-index: 30; left: 0; top: 0; display: flex; align-items: center; gap: 6px; min-height: 44px; max-width: 14rem; padding: 0 14px; border-radius: 999px; background: var(--glass); border: 1px solid var(--line); color: var(--ink); font: 400 .875rem/1 var(--serif); white-space: nowrap; cursor: pointer; }
+      .lost[hidden] { display: none; }
+      .lost span { overflow: hidden; text-overflow: ellipsis; }
+      .lost svg { flex: none; color: var(--warm); }
+      .lost:focus-visible { outline: 2px solid var(--warm); outline-offset: 3px; }
       @media (pointer: coarse) { .aim { z-index: 30; background: rgba(9,9,11,.94); left: 0; right: 0; bottom: calc(var(--dock, 0px) + 8px); top: auto; width: auto; margin: 0 var(--gut); pointer-events: auto; transform: none !important; padding: 16px 18px; } .aim i { display: none; } .aim .aim-go { display: block; margin-top: 12px; padding: 16px; min-height: 52px; border: 0; border-radius: 999px; background: var(--warm); color: #111; font: 600 1.0625rem/1 var(--serif); cursor: pointer; } }
       .gear-name { margin: 0; min-width: 9.5rem; text-align: center; font: 400 1.0625rem/1.25 var(--serif); color: var(--soft); }
       .pill[aria-pressed="true"], .pill[aria-pressed="true"]:hover, .pill[aria-pressed="true"]:focus-visible { color: #111; background: var(--warm); border-color: var(--warm); }

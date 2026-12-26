@@ -2380,6 +2380,33 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     get view() { return view?.id ?? null; },
     /** what "circle" would circle from here */
     get circleName() { return circleTarget().name; },
+    /** the place you came to rest at, when it is wholly off the screen in free flight: its name and which way it lies (screen x right, y down) */
+    lost(): { name: string; x: number; y: number } | null {
+      const at = flight.mode === 'free' && !dive && !pb && homed?.key === focusKey ? homed : null;
+      if (!at) return null;
+      // (how big a thing looks from where you are: its own size, or for a galaxy or a nebula a share of the distance we framed it from)
+      const size = flight.focus.radius > 0 ? radOf(at.key) || flight.focus.radius : at.far / 25;
+      const see = (p: V3, r: number) => {
+        const v = new THREE.Vector3(...sub(p, flight.pos)), d = v.length(); v.applyQuaternion(camera.quaternion.clone().invert());
+        const ty = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), tx = ty * camera.aspect;
+        const ahead = v.z < 0, sx = ahead ? v.x / -v.z / tx : 0, sy = ahead ? v.y / -v.z / ty : 0;
+        const inside = ahead && Math.abs(sx) <= 1 && Math.abs(sy) <= 1;
+        // the ray of the screen nearest to it: if even that misses the thing, none of it is in view
+        const flat = Math.hypot(v.x / tx, v.y / ty) || 1, out = ahead ? Math.max(Math.abs(sx), Math.abs(sy)) : Math.max(Math.abs(v.x / tx), Math.abs(v.y / ty)) / flat;
+        const ex = ahead ? sx / out : v.x / tx / flat / (out || 1), ey = ahead ? sy / out : v.y / ty / flat / (out || 1);
+        const off = inside ? 0 : new THREE.Vector3(ex * tx, ey * ty, -1).angleTo(v);
+        const ang = Math.asin(Math.min(1, r / d));
+        return { seen: inside || off <= ang, ang, x: v.x, y: -v.y };
+      };
+      const home = see(at.centre(), size);
+      if (home.seen) return null;
+      // another world big in front of you is what you are looking at now: the one you left is not "lost"
+      const other = circleTarget();
+      if (other.id !== at.key) { const o2 = see(other.focus.centre(), other.focus.radius); if (o2.seen && o2.ang > 0.05) return null; }
+      const n = Math.hypot(home.x, home.y);
+      return { name: focusName, x: n > 1e-9 ? home.x / n : 0, y: n > 1e-9 ? home.y / n : 1 };
+    },
+    turnBack() { if (homed?.key === focusKey) flight.faceTo(homed.centre); },
     get mode() { return flight.mode; },
     get focus() { return { id: focusKey, name: focusName }; },
     get looking() { return looking; },

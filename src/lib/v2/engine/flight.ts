@@ -207,6 +207,8 @@ export function createFlight(canvas: HTMLElement) {
   let resting: { x: number; y: number } | null = null;
   /** what is left to do of a pinch or a turn of the wheel in free flight, as the logarithm of how many times nearer (below 0) or further */
   let pinchLeft = 0;
+  // turning back to something that has gone out of view (the arrow at the edge)
+  let facing: { at: () => V3; q0: THREE.Quaternion; t: number } | null = null;
   /** where the pointer was when the wheel last closed in; null for a pinch, and for backing out, which work from mid-view */
   let zoomAt: { x: number; y: number } | null = null;
   let onTap: ((x: number, y: number) => void) | null = null;
@@ -689,7 +691,19 @@ export function createFlight(canvas: HTMLElement) {
     const upLocal = norm(rel);
     const alt = dNear - near.radius - near.ground(upLocal);
 
+    if (mode !== 'free') facing = null;
     if (mode === 'free') {
+      // turning back: the shortest way round, eased at both ends; a drag or an arrow key takes over at once
+      if (facing) {
+        if (look.dx || look.dy || stick.dx || stick.dy || k('ArrowLeft') || k('ArrowRight')) facing = null;
+        else {
+          facing.t = reduced ? 1 : Math.min(1, facing.t + wall / 0.9);
+          const to = new THREE.Vector3(...norm(sub(facing.at(), pos))), was = new THREE.Vector3(0, 0, -1).applyQuaternion(facing.q0);
+          const q1 = new THREE.Quaternion().setFromUnitVectors(was, to).multiply(facing.q0);
+          q.copy(facing.q0).slerp(q1, smooth(0, 1, facing.t));
+          if (facing.t >= 1) facing = null;
+        }
+      }
       // looking round
       const height = dNear - near.radius;
       const ground = 1 - smooth(near.radius * 0.3, near.radius * 2, height);
@@ -1049,6 +1063,8 @@ export function createFlight(canvas: HTMLElement) {
       cr = { back: null, run, straight: !!c.back, from, to: c.to, c0: cs, d0, d1, dir0: ds, dir1: dirEnd, way: wayRound(ds, dirEnd).at, hump, secs, turn, total: turn + secs, p0: [pos[0], pos[1], pos[2]], q0, q1, t: 0 };
       mode = 'cruise';
     },
+    /** in free flight, turn to look at a place; it comes to rest there so the turn is not undone by the drift */
+    faceTo(at: () => V3) { if (mode !== 'free') return; facing = { at, q0: q.clone(), t: 0 }; vel[0] = vel[1] = vel[2] = 0; pinchLeft = 0; },
     skipCruise() { if (mode === 'cruise' && cr) cr.t = Math.max(cr.t, cr.total - 0.6); },
     /** brake at once: a trip in progress ends where the camera is, and you are flying free with no speed */
     stop() { if (mode === 'cruise') { cr = null; mode = 'free'; vel[0] = cruiseVel[0]; vel[1] = cruiseVel[1]; vel[2] = cruiseVel[2]; stopRamp = 1; } },
