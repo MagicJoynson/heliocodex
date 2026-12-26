@@ -1054,7 +1054,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
       kuiperGain.value = smooth(6 / 206_264.806, 25 / 206_264.806, dS) * (1 - smooth(600 / 206_264.806, 1800 / 206_264.806, dS)) * (view.bare ? 0 : 1); // gone before it closes up into a grey ring round the Sun
       // seen from further off than its own width the cloud's dots pile onto a few pixels, so they are dimmed as it shrinks:
       // from another star it must never outshine the Sun at its middle
-      oortGain.value = smooth(300 / 206_264.806, 3000 / 206_264.806, dS) * Math.min(1, (1.5 / Math.max(dS, 1e-9)) ** 3) * (1 - smooth(1.5, 6, dS)) * (view.quiet ? 0 : 1);
+      oortGain.value = smooth(300 / 206_264.806, 3000 / 206_264.806, dS) * Math.min(1, (1.9 / Math.max(dS, 1e-9)) ** 3) * (1 - smooth(1.9, 6, dS)) * (view.quiet ? 0 : 1);
     // the model of our galaxy, and the Local Group, take over from the painted Milky Way between 300 pc and 3 kpc out
     const out = smooth(300, 3000, dS);
     // and are put away again where the whole Local Group is no more than a pixel or two: a hundred thousand points were being worked out
@@ -1082,7 +1082,9 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     need(dS);
     for (const s of starSprites) s.visible = dS < 2e5;
     // the figures from beyond the planets, fading from the Oort cloud outwards (0.5 parsec) and gone by 5 parsecs, before they turn into a tangle
-    figGain.value = smooth(150 * AUpc, 2000 * AUpc, dS) * (0.04 + 0.13 * (1 - smooth(1, 12, dS))) * (1 - smooth(0.5, 5, dS)) * (1 - 0.75 * smooth(0.5, 0.9, dS));
+    figGain.value = smooth(150 * AUpc, 2000 * AUpc, dS) * (0.04 + 0.13 * (1 - smooth(1, 12, dS))) * (1 - smooth(0.5, 5, dS));
+    // lines across the Oort cloud's shell compete with it, so they stand down while it is on show
+    figGain.value *= 1 - Math.min(1, oortGain.value);
     // the patterns hold only as seen from near the Sun, so none is drawn beside another star
     if (view.discs?.length || view.pulling) figGain.value = 0;
     if (figures) figures.visible = figGain.value > 0.002;
@@ -1165,7 +1167,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
       for (const s of scored.slice(0, 12)) if (s.i !== hidden.value && !view.skip?.includes(s.i)) tag(s.name, s.d, starsOn * (1 - smooth(0.5, 2.2, s.m)) + 0.25 * starsOn, view, view.planets?.(s.p) ? 'host' : 'star', `star:${s.i}`);
     }
     // the constellations' names, while the figures still look like themselves
-    const figOn = view.discs?.length || view.pulling ? 0 : smooth(150 * AUpc, 2000 * AUpc, dS) * (1 - smooth(1, 4, dS));
+    const figOn = view.discs?.length || view.pulling ? 0 : smooth(150 * AUpc, 2000 * AUpc, dS) * (1 - smooth(1, 4, dS)) * (1 - Math.min(1, oortGain.value));
     if (figOn > 0.02 && figNames.length) {
       for (const fg of figNames) {
         let x = 0, y = 0, z = 0;
