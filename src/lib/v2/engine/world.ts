@@ -1977,7 +1977,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     endOpening,
     get diving() { return !!dive; },
     get diveOver() { return !!dive && diveSecond() >= DIVE_SECONDS; },
-    watchDive() { endOpening(); leaveView(); clockWas = null; glide = null; dive = { t: 0, step: 0 }; o.onDive?.(true); },
+    // (the reader's own date is kept, to be given back on the next trip, as it is without the dive)
+    watchDive() { endOpening(); leaveView(); clockWas ??= Math.abs(system.timeMs - Date.now()) < 60_000 ? 'live' : system.timeMs; glide = null; dive = { t: 0, step: 0 }; o.onDive?.(true); },
     stopDive() { endDive(true); },
 
     enter(secs = 7, to?: string): boolean {

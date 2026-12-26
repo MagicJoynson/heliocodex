@@ -3,7 +3,7 @@
 import { dot, len, scale, type V3 } from './vec';
 
 export type Ball = { id: string; to: V3; radius: number };
-/** a flat ring about a ball, from \`inner\` to \`outer\` metres from its centre */
+/** a flat ring about a ball, from `inner` to `outer` metres from its centre */
 export type Ring = { to: V3; pole: V3; inner: number; outer: number };
 
 /** metres along a direction of unit length to the face of a ball, Infinity where it is missed */
@@ -30,8 +30,8 @@ export function frontAt(ray: V3, balls: Ball[]): { id: string; far: number } {
 }
 
 /**
- * Whether a tap along \`ray\` may go to \`b\`. Not when something nearer is drawn under the finger (that is what was tapped),
- * nor when \`b\` itself is wholly behind another ball, or its middle is behind the ring.
+ * Whether a tap along `ray` may go to `b`. Not when something nearer is drawn under the finger (that is what was tapped),
+ * nor when `b` itself is wholly behind another ball, or its middle is behind the ring.
  */
 export function canPick(b: Ball, ray: V3, balls: Ball[], ring?: Ring): boolean {
   const d = len(b.to);
