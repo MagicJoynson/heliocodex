@@ -19,7 +19,9 @@ import { createFlight, type Focus } from './flight';
 import { createPost, type Post } from './post';
 import { createSystem } from './system';
 import { createPlanetSystems, isSystemId } from './planet-systems';
-import { createCraft, isCraftId } from './craft';
+import { createCraft, isCraftId, cassiniAt } from './craft';
+import { viewNote } from '../view-note';
+import { diveDate, diveShot, DIVE_SECONDS } from './craft-dive';
 import { moonFrame } from '../layers/moons';
 import type { KeplerOrbit } from '../atlas/types';
 import { POLES } from '../atlas/kepler';
@@ -27,6 +29,7 @@ import { positionAU, centuriesSinceJ2000 } from '../../orbit';
 import { ellipsoidRadius, ellipsoidAhead, type Ellipsoid } from './ellipsoid';
 import { ownDistance } from '../phone-line';
 import { AU, add, len, norm, scale, sub, cross, smooth, slerp, dot as vdot, type V3 } from './vec';
+import { canPick } from './pick';
 import type { Context, Engine, Layer, View } from './index';
 
 /**
@@ -58,6 +61,8 @@ export interface Readout {
   tech: string; // renderer, depth mode, tiles
   /** what on screen is generated rather than measured, when anything is */
   note?: string;
+  /** a saved view's own line, without the rest of the note */
+  why?: string;
   /** the ground in view is generated, not measured, and close enough to be mistaken for the real thing: say so loudly */
   illustrative?: boolean; viewing?: boolean;
   /** out beyond the planets, where the distance that matters is from the Sun */
@@ -93,7 +98,7 @@ export function pickQuality(): Quality {
 /** metres above Mars below which the generated ground is drawn; above it the smooth globe stands in */
 const GENERATED_FROM = 1.5e6;
 
-export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r: Readout) => void; onArrive?: () => void; onLost?: () => void; onJump?: () => void; /** with this set, a tap on a world selects it (the page shows a card with Fly here) instead of flying at once; null is a tap on empty sky */ onSelect?: (a: { id: string; name: string; metres: number } | null) => void; onFocus?: (id: string, name: string) => void; /** a trip has ended, by arriving, a jump or Stop */ onTripEnd?: () => void; /** the view was let go of */ onViewLeft?: () => void; forceWebGL?: boolean; quality?: Quality }) {
+export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r: Readout) => void; onArrive?: () => void; onLost?: () => void; onJump?: () => void; /** with this set, a tap on a world selects it (the page shows a card with Fly here) instead of flying at once; null is a tap on empty sky */ onSelect?: (a: { id: string; name: string; metres: number } | null) => void; onFocus?: (id: string, name: string) => void; /** a trip has ended, by arriving, a jump or Stop */ onTripEnd?: () => void; /** the view was let go of */ onViewLeft?: () => void; /** Cassini's last dive has started or ended */ onDive?: (on: boolean) => void; forceWebGL?: boolean; quality?: Quality }) {
   const quality = o.quality ?? pickQuality();
   // Reversed-z only gains precision with a float depth buffer, which three.js gives us on WebGPU.
   // On WebGL 2 the canvas depth is 24-bit integer, so there a logarithmic buffer is the better choice.
@@ -179,7 +184,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
 
   const local = new THREE.Scene();
   const systems = createPlanetSystems({ scene: local, sharp: quality.tier >= 2, still: matchMedia('(prefers-reduced-motion: reduce)').matches });
-  const craft = createCraft({ scene: local, earth: () => planetPos.earth, jupiter: () => planetPos.jupiter });
+  const craft = createCraft({ scene: local, earth: () => planetPos.earth, jupiter: () => planetPos.jupiter, saturn: () => planetPos.saturn });
   local.add(terrain.group);
   const sunLight = new THREE.DirectionalLight(0xfff3e6, 2.6);
   local.add(sunLight, sunLight.target);
@@ -253,6 +258,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   const AIRY = new Set(['venus', 'earth', 'jupiter', 'saturn', 'uranus', 'neptune']);
   // Saturn and Jupiter close in: simulated cloud detail and haze, as a second material used only once you are near
   const simNear = uniform(0) as any;
+  const goldHex = uniform(0) as any; // 1 for 2016 and 2017, when Saturn's hexagon was golden
   const gasClouds = createGasClouds(quality.tier <= 2);
   let simOn = '';
   interface Lit { sun: { value: THREE.Vector3 }; centre: { value: THREE.Vector3 }; sunTan: { value: number }; casters: { value: THREE.Vector4 }[]; dim: { value: number }; mat: THREE.MeshBasicNodeMaterial; close?: THREE.MeshBasicNodeMaterial; paint: (extra?: unknown) => void }
@@ -299,9 +305,12 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       if (extra) lit = lit.mul(extra as any);
       // where there is a small copy of the map too, one crosses into the other as `sharp` goes from 0 to 1
       const pic: any = !map ? null : soft ? mix((texture(soft) as any).rgb, (texture(map) as any).rgb, sharp as any) : (texture(map) as any).rgb;
-      const base: any = map ? (id === 'mars' ? marsTone(trueColour(id, pic)) : trueColour(id, pic)) : vec3(0.54, 0.52, 0.5);
+      let base: any = map ? (id === 'mars' ? marsTone(trueColour(id, pic)) : trueColour(id, pic)) : vec3(0.54, 0.52, 0.5);
       // (a small body's steep walls would otherwise read as holes where they face away from the Sun: they are given a
       // little of the light its own ground would throw back at them)
+      // Saturn's north polar hexagon turned from bluish to golden between 2012 and 2016 (NASA, PIA21049). The map we hold
+      // shows it blue-grey, so for the dates around Cassini's last orbits it is warmed
+      if (id === 'saturn' && map) base = mix(base, base.mul(vec3(1.3, 1.04, 0.62)), smoothstep(0.93, 0.955, (positionLocal as any).normalize().y).mul(goldHex));
       let seen: any = base.mul(lit.mul(0.9).add(SHAPE_MODELS[id] ? 0.035 : 0.004));
       if (id === 'earth' && map) {
         earth = createEarth({ day: map, big: quality.tier >= 2, geometry: globeGeo, loader, pole: poleOf(id), sun, onDay: () => dayIn.get(id)?.() });
@@ -597,27 +606,43 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   const fwdOf = (): V3 => { const v = new THREE.Vector3(0, 0, -1).applyQuaternion(flight.q); return [v.x, v.y, v.z]; };
   // a click or tap on a body (or its name) goes there
   /** the body (or moon) under a point of the screen, if any */
+  /** Saturn's A and B rings, which hide what is behind them */
+  const SATURN_RINGS = { inner: 92_000_000, outer: 137_000_000 };
   const pickAt = (x: number, y: number): string => {
     const rect = o.canvas.getBoundingClientRect();
     const pxPerRad = o.canvas.clientHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
     const inv = flight.q.clone().invert();
+    const tap = new THREE.Vector3((x - rect.left - rect.width / 2) / pxPerRad, -(y - rect.top - rect.height / 2) / pxPerRad, -1).normalize().applyQuaternion(flight.q);
+    const ray: V3 = [tap.x, tap.y, tap.z];
     let best = '', bestScore = Infinity;
     const ids = ['sun', ...PLANETS, ...allBodies.filter((b) => b.kind === 'moon' && b.meanRadiusKm && system.pos(b.id)).map((b) => b.id), ...(() => { const here = systems.near(flight.pos); return here ? systems.ids().filter((q) => q.startsWith(here.id)) : []; })()];
-    for (const id of ids) {
+    // every world as large as it is drawn, so that one in front hides those behind it
+    const balls = ids.map((id) => {
+      const to = sub(posOf(id), flight.pos);
+      return { id, to, radius: radOf(id) * (isSystemId(id) ? systems.boost(id, flight.pos, pxPerRad, system.jd()) : sizeBoost(id, len(to))) };
+    });
+    const saturn = globes.get('saturn');
+    let rings: { to: V3; pole: V3; inner: number; outer: number } | undefined;
+    if (saturn) {
+      const v = new THREE.Vector3(0, 1, 0).applyQuaternion(saturn.getWorldQuaternion(new THREE.Quaternion()));
+      rings = { to: sub(posOf('saturn'), flight.pos), pole: [v.x, v.y, v.z], ...SATURN_RINGS };
+    }
+    for (const ball of balls) {
+      const { id, to: r } = ball;
+      // the world you are at is not somewhere to go: a tap on it does nothing
       if (id === focusKey && flight.mode !== 'free') continue;
-      const r = sub(posOf(id), flight.pos);
       const d = len(r);
       const v = new THREE.Vector3(r[0], r[1], r[2]).applyQuaternion(inv);
       if (v.z >= 0) continue;
       const sx = rect.left + ((v.x / -v.z) * pxPerRad) + rect.width / 2, sy = rect.top - ((v.y / -v.z) * pxPerRad) + rect.height / 2;
-      const rpx = (radOf(id) * (isSystemId(id) ? systems.boost(id, flight.pos, pxPerRad, system.jd()) : sizeBoost(id, d)) / d) * pxPerRad;
+      const rpx = (ball.radius / d) * pxPerRad;
       // a moon is only worth picking once it is more than a speck beside its planet
       const isMoon = !PLANETS.includes(id) && id !== 'sun' && !isSystemId(id);
       if (isMoon && rpx < 2) continue;
       const off = Math.hypot(sx - x, sy - y);
       // names sit just to the right of their planet, so the hit area stretches that way for planets
       const reach = Math.max(isMoon ? 16 : 26, rpx + 8) + (!isMoon && sx < x && sx > x - 90 && Math.abs(sy - y) < 16 ? 90 : 0);
-      if (off > reach) continue;
+      if (off > reach || !canPick(ball, ray, balls, rings)) continue;
       const score = off - rpx + (isMoon ? 12 : 0);
       if (score < bestScore) { bestScore = score; best = id; }
     }
@@ -1060,14 +1085,45 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     o.onViewLeft?.();
   };
   /** a view has its own date: give back the one the reader had, and bring the camera along with the world it is beside */
-  const giveBackDate = () => {
-    if (clockWas === null) return;
+  /** change the date under the camera, which comes along with the world it is beside */
+  const moveDate = (iso: string | null) => {
     const id = nearNow, was = posOf(id), old: V3 = [was[0], was[1], was[2]];
-    system.setTime(clockWas === 'live' ? null : new Date(clockWas).toISOString()); clockWas = null;
+    system.setTime(iso);
     for (const p of PLANETS) { const q = system.pos(p)!; planetPos[p][0] = q[0]; planetPos[p][1] = q[1]; planetPos[p][2] = q[2]; }
     const now = posOf(id);
     for (const k of [0, 1, 2]) flight.pos[k] += now[k] - old[k];
     prevNear = { id, p: [now[0], now[1], now[2]] };
+  };
+  // Cassini's last dive, played by the clock and the camera
+  let dive: { t: number; step: number } | null = null;
+  const jdIso = (jd: number) => new Date((jd - 2440587.5) * 864e5).toISOString();
+  /** the seconds into the dive; with less motion asked for it is four still pictures */
+  const diveSecond = () => (reduced || reducedMotion ? [3, 9, 13, 20][Math.min(3, Math.floor(dive!.t / 5))] : Math.min(DIVE_SECONDS, dive!.t));
+  const holdDive = () => {
+    // (the clock keeps whole milliseconds, in which the craft goes 34 m: the camera must use the clock's own date)
+    const t = diveSecond(), jd = system.jd(), s = posOf('saturn');
+    const shot = diveShot(t, cassiniAt(jd), cassiniAt(jd - 1 / 86400), where.ringPole(), norm(scale(s, -1)), radOf('saturn'));
+    craft.fx.turn = shot.turn; craft.fx.fade = shot.fade; craft.fx.path = shot.path; craft.fx.mark = shot.mark;
+    flight.standAt(add(s, shot.eye), shot.look, shot.up);
+  };
+  /** end it; `back` puts the reader beside the craft again, half an hour before the end */
+  const endDive = (back: boolean) => {
+    if (!dive) return;
+    dive = null; craft.fx.turn = craft.fx.fade = craft.fx.path = craft.fx.mark = 0;
+    system.setRate(1);
+    o.onDive?.(false);
+    if (!back) return;
+    system.setTime(jdIso(diveDate(10)));
+    for (const p of PLANETS) { const q = system.pos(p)!; planetPos[p][0] = q[0]; planetPos[p][1] = q[1]; planetPos[p][2] = q[2]; }
+    flight.orbitAt(focusOf('craft:cassini'), craft.stand('craft:cassini', camera.aspect < 1), craft.arrival('craft:cassini', system.jd(), camera.aspect < 1));
+  };
+  const takeFromDive = () => endDive(true);
+  o.canvas.addEventListener('pointerdown', takeFromDive, true);
+  o.canvas.addEventListener('wheel', takeFromDive, { capture: true, passive: true });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') takeFromDive(); });
+  const giveBackDate = () => {
+    if (clockWas === null) return;
+    moveDate(clockWas === 'live' ? null : new Date(clockWas).toISOString()); clockWas = null;
   };
   // a drag, a pinch, the wheel or a flying key takes over from where the picture was taken
   const takeOver = () => { if (pendingView) { pendingView = null; o.onViewLeft?.(); } if (!view) return; leaveView(); flight.setFree(); };
@@ -1111,12 +1167,14 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     // camera's; choosing it now, after a setTime, would compare the camera with the new positions
     const nearId = nearNow;
     system.advance(wall);
+    goldHex.value = system.jd() > 2457550 && system.jd() < 2458120 ? 1 : 0;
     if (opened && clockWas === 'live' && (reduced || performance.now() - openedAt > OPENING_FAST_FOR)) system.setRate(1);
     if (glide) {
       const k = Math.min(1, (performance.now() - glide.t0) / 1800);
       system.setTime(k < 1 ? new Date(Date.now() + glide.lag * (1 - k * k * (3 - 2 * k))).toISOString() : null);
       if (k >= 1) glide = null;
     }
+    if (dive) { dive.t += dive.step = wall; system.setTime(jdIso(diveDate(diveSecond()))); }
     for (const p of PLANETS) { const q = system.pos(p)!; planetPos[p][0] = q[0]; planetPos[p][1] = q[1]; planetPos[p][2] = q[2]; }
     // measured against where the body was last frame, so a jump of the clock (setTime) is followed too
     const nowNear = posOf(nearId);
@@ -1137,7 +1195,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       }
       return best;
     };
-    if (opened) holdOpening(); else if (openLens) setLens(openingLens()); // (a change of picture size puts the ordinary lens back)
+    if (dive) holdDive(); else if (opened) holdOpening(); else if (openLens) setLens(openingLens()); // (a change of picture size puts the ordinary lens back)
     const f = flight.step(dt, wall, onTerrain
       ? { centre: bodyPos, radius: terrain.radius, ground: (d) => terrain.groundAt(d), ahead }
       : { centre: posOf(nearId), radius: boundOf(nearId), ground: drawnGround(nearId).ground ?? (() => 0), ...(isGas(nearId) ? { floor: GAS[nearId].floor } : nearId === 'sun' ? { floor: SUN_FLOOR } : { floor: mapFloor(nearId) }), ahead });
@@ -1161,6 +1219,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     const bodyRel = sub(bodyPos, cam);
     const dBody = len(bodyRel);
     camera.near = THREE.MathUtils.clamp(f.alt * 0.02, 0.05, 2e5);
+    // in the dive the camera stands by the craft, not on any ground: nothing of it may be cut off
+    if (dive) camera.near = THREE.MathUtils.clamp(len(sub(craft.pos('craft:cassini', system.jd()), cam)) * 0.2, 0.05, 2e5);
     // about 67 au, or more from far out so the orbits fit: reversed-z and log depth both keep precision across it
     camera.far = Math.max(1e13, len(cam) * 3);
     camera.updateProjectionMatrix();
@@ -1498,6 +1558,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     const farNow = inSystem || isSystemId(focusKey) ? null : f.mode === 'cruise' && f.endFromSun !== undefined ? placeAt(f.endFromSun, focusKey.startsWith('galaxy:') ? focusKey : 'sun') : placeAt(len(cam), focusKey.startsWith('galaxy:') ? focusKey : nearId);
     const simulated = ((simNear.value > 0.1 && nearId === simOn) || (sunShown > 0.5 && nearId === 'sun')) && f.mode !== 'cruise';
     const illustrative = simulated || (onTerrain && !terrain.source.resolution && f.alt < terrain.radius * 0.5);
+    const drawnNote = (simulated ? (nearId === 'sun' ? (reduced || reducedMotion ? SUN_NOTE_STILL : SUN_NOTE) : isGas(simOn) ? GAS_NOTE[simOn] : undefined) : undefined) ?? (illustrative ? 'Illustrative terrain. The hills, craters and small markings here are generated to make the view feel real; they are not the measured surface of Mars' : undefined);
     readoutAt = now;
     // the readout speaks of one thing: what you are circling, or flying yourself, what the Circle button would circle
     const around = f.mode === 'free' ? circleTarget() : null, held = around?.focus ?? flight.target;
@@ -1525,7 +1586,10 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       starDisc, starMottled, starBy,
       far: inSystem ? false : f.mode === 'cruise' ? !!placeAt(len(cam), nearId) : !!farNow,
       illustrative,
-      note: view ? view.why : (f.mode !== 'cruise' && orion?.visible ? ORION_NOTE : undefined) ?? (f.mode !== 'cruise' ? shadowNote(nearId) : undefined) ?? (f.mode !== 'cruise' ? craft.note(nearId, system.jd()) : undefined) ?? (inSystem && f.mode !== 'cruise' ? ((t) => (t && systems.ids().some((q) => q.startsWith(inSystem.id) && systems.boost(q, cam, o.canvas.clientHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))), system.jd()) > 1.05) ? `${t}. Planets are drawn larger than life` : t))(systems.note(nearId)) : undefined) ?? (simulated ? (nearId === 'sun' ? (reduced || reducedMotion ? SUN_NOTE_STILL : SUN_NOTE) : isGas(simOn) ? GAS_NOTE[simOn] : undefined) : undefined) ?? (illustrative ? 'Illustrative terrain. The hills, craters and small markings here are generated to make the view feel real; they are not the measured surface of Mars' : undefined) ?? (f.mode !== 'cruise' && (!farNow || ['neighbourhood', 'night-sky', 'milky-way'].includes(farNow.id)) ? exo.note() : undefined) ?? (farNow && f.mode !== 'cruise' ? lateNote(farNow.id) ?? PLACE_NOTES[farNow.id] : undefined) ?? (() => { const y = new Date(system.timeMs).getUTCFullYear(); return y < 1800 || y > 2050 ? `Planet and moon positions are approximate in ${y}` : y < 2000 || y > 2040 ? `Moon positions are approximate in ${y}` : undefined; })() ?? (onTerrain && terrain.source.resolution ? `Detail finer than ${fmtRes(terrain.source.resolution)} is generated, not measured` : onTerrain && !terrain.source.resolution && dBody - terrain.radius <= GENERATED_FROM ? 'This ground is generated, not measured' : undefined),
+      // a saved view says what it shows, and still owns up to what in it is drawn
+      why: view?.why,
+      // (from the moment the clouds are close the note about them stays, wherever the craft has got to)
+      note: dive ? viewNote(craft.note('craft:cassini', system.jd())!, diveSecond() >= 6 ? GAS_NOTE.saturn : undefined) : view ? viewNote(view.why, drawnNote) : (f.mode !== 'cruise' && orion?.visible ? ORION_NOTE : undefined) ?? (f.mode !== 'cruise' ? shadowNote(nearId) : undefined) ?? (f.mode !== 'cruise' ? craft.note(nearId, system.jd()) : undefined) ?? (inSystem && f.mode !== 'cruise' ? ((t) => (t && systems.ids().some((q) => q.startsWith(inSystem.id) && systems.boost(q, cam, o.canvas.clientHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))), system.jd()) > 1.05) ? `${t}. Planets are drawn larger than life` : t))(systems.note(nearId)) : undefined) ?? drawnNote ?? (f.mode !== 'cruise' && (!farNow || ['neighbourhood', 'night-sky', 'milky-way'].includes(farNow.id)) ? exo.note() : undefined) ?? (farNow && f.mode !== 'cruise' ? lateNote(farNow.id) ?? PLACE_NOTES[farNow.id] : undefined) ?? (() => { const y = new Date(system.timeMs).getUTCFullYear(); return y < 1800 || y > 2050 ? `Planet and moon positions are approximate in ${y}` : y < 2000 || y > 2040 ? `Moon positions are approximate in ${y}` : undefined; })() ?? (onTerrain && terrain.source.resolution ? `Detail finer than ${fmtRes(terrain.source.resolution)} is generated, not measured` : onTerrain && !terrain.source.resolution && dBody - terrain.radius <= GENERATED_FROM ? 'This ground is generated, not measured' : undefined),
       tech: `${backend} · ${depthMode} · ${stats.tiles} tiles (${stats.live} kept, ${stats.queued} coming, ${stats.built} built, ${stats.inflight} out) · level ${stats.deepest} · ${fpsShown} fps · ${ratio.toFixed(2)}x`,
     });
   }
@@ -1669,6 +1733,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   const engine: Engine = {
     canFlyTo,
     flyTo(view: View, opts): Promise<void> {
+      endDive(false);
       loadFar();
       const id = typeof view.target === 'string' ? view.target : '';
       if (!canFlyTo(id)) return Promise.reject(new Error(`cannot fly to ${id || 'that place yet'}`));
@@ -1688,6 +1753,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       afterLeg = null;
       if (pendingFly) { pendingFly.reject(abort('replaced by another flight')); pendingFly = null; }
       if (view.timeIso) system.setTime(view.timeIso);
+      // a craft that has gone is shown on a day when it was there, and the reader's date is given back on leaving
+      { const day = craft.day(id, system.jd()); if (day && !view.timeIso) { clockWas = Math.abs(system.timeMs - Date.now()) < 60_000 ? 'live' : system.timeMs; moveDate(day); } }
       const sp = starOf(id);
       { const m = /^star:(\d+)$/.exec(id); starAim = sp && m ? Number(m[1]) : -1; }
       const ga = galaxyOf(id);
@@ -1831,6 +1898,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     },
     /** stand in one of the views worth seeing: the screen dips to black and comes up on it */
     pullBack(on: boolean) {
+      endDive(false);
       if (!on) {
         if (!pb) return;
         // the pull back held the camera on a point just in front of it: distances and the scroll wheel need a real thing again
@@ -1853,6 +1921,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     pullTo(s: number) { if (!pb) return; pb.playing = false; pb.s = Math.min(1, Math.max(0, s)); holdPull(); forceCtx = true; },
     pullPlay(v: boolean) { if (!pb) return; if (v && pb.s >= 1) pb.s = 0; pb.playing = v; forceCtx = true; },
     showView(id: string): boolean {
+      endDive(false);
       pb = null;
       endOpening(); glide = null;
       const v = VIEWS.find((x) => x.id === id);
@@ -1906,6 +1975,11 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       o.onFocus?.(focusKey, focusName);
     },
     endOpening,
+    get diving() { return !!dive; },
+    get diveOver() { return !!dive && diveSecond() >= DIVE_SECONDS; },
+    // (the reader's own date is kept, to be given back on the next trip, as it is without the dive)
+    watchDive() { endOpening(); leaveView(); clockWas ??= Math.abs(system.timeMs - Date.now()) < 60_000 ? 'live' : system.timeMs; glide = null; dive = { t: 0, step: 0 }; o.onDive?.(true); },
+    stopDive() { endDive(true); },
 
     enter(secs = 7, to?: string): boolean {
       if (pendingFly) { pendingFly.reject(abort('replaced by the way in')); pendingFly = null; }

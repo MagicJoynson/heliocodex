@@ -147,7 +147,7 @@ export function mountMargin(engine: Engine): void {
 
   function renderCraft(p: HTMLElement, id: string): void {
     if (id === shownFor) return;
-    const c = CRAFT.find((x) => `craft:${x.id}` === id);
+    const c = CRAFT.find((x) => `craft:${x.id === 'cassini-huygens' ? 'cassini' : x.id}` === id);
     const webb = id === 'craft:webb';
     if (!c && !webb) return;
     shownFor = id;
@@ -157,8 +157,8 @@ export function mountMargin(engine: Engine): void {
       el('p', { class: 'm-kicker' }, 'A spacecraft'),
       el('h2', null, name),
       el('p', { class: 'm-what' }, c?.lead ?? 'Launched on 25 December 2021, it looks at the sky in infrared light. It circles a point about 1.5 million km beyond the Earth, which is why its distance changes.'),
-      el('p', { class: 'm-drawn' }, webb ? 'This is our own drawing, made from published sizes and NASA’s pictures. The sunshield is 21.2 m by 14.2 m and the main mirror 6.5 m across.' : id === 'craft:juno' ? 'This is our own drawing, made from published sizes and NASA’s pictures. Each of the three solar wings is 8.9 m long and 2.65 m wide, and the dish is 2.5 m across.' : 'This is our own drawing, made from published sizes and NASA photographs. The dish is 3.66 m across and the long boom 13 m.'),
-      el('p', { class: 'm-src' }, 'Where it is: ', link('https://ssd.jpl.nasa.gov/horizons/', 'JPL Horizons'), '. Sizes: ', webb ? link('https://science.nasa.gov/mission/webb/fact-sheet/', 'NASA') : id === 'craft:juno' ? link('https://www.jpl.nasa.gov/news/press_kits/juno/spacecraft/', 'NASA') : link('https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1977-084A', 'NASA’s space science data archive'), '.'),
+      el('p', { class: 'm-drawn' }, webb ? 'This is our own drawing, made from published sizes and NASA’s pictures. The sunshield is 21.2 m by 14.2 m and the main mirror 6.5 m across.' : id === 'craft:juno' ? 'This is our own drawing, made from published sizes and NASA’s pictures. Each of the three solar wings is 8.9 m long and 2.65 m wide, and the dish is 2.5 m across.' : id === 'craft:cassini' ? 'This is our own drawing, made from published sizes and NASA’s pictures. It stood 6.8 m tall, its dish 4 m across and its long boom 10.5 m. Its path here is the real one.' : 'This is our own drawing, made from published sizes and NASA photographs. The dish is 3.66 m across and the long boom 13 m.'),
+      el('p', { class: 'm-src' }, 'Where it is: ', link('https://ssd.jpl.nasa.gov/horizons/', 'JPL Horizons'), '. Sizes: ', webb ? link('https://science.nasa.gov/mission/webb/fact-sheet/', 'NASA') : id === 'craft:juno' ? link('https://www.jpl.nasa.gov/news/press_kits/juno/spacecraft/', 'NASA') : id === 'craft:cassini' ? link('https://pds-ppi.igpp.ucla.edu/volume/COMIMI_0SW/EXTRAS/CATALOG/INSTHOST.TXT', 'NASA’s Planetary Data System') : link('https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1977-084A', 'NASA’s space science data archive'), '.'),
       el('div', { class: 'm-acts' }, ...(c ? [el('a', { class: 'm-act', href: `/spacecraft/${c.id}` }, `Read about ${c.name}`)] : []), flyButton('earth', 'Go home to the Earth')));
     if (open && current === 'here' && !reading) { scroller.scrollTop = 0; said.textContent = `The Codex now shows ${name}.`; }
   }

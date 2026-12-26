@@ -29,7 +29,7 @@ const LANES = [
   ['check:charts'],
   ['check:links'],
   ['check', 'check:type', 'check:steps', 'check:questions', 'check:lesson-ld', 'check:dates', 'check:events', 'check:object-bar', 'check:budget',
-    'test:content', 'test:sky', 'test:search', 'test:governor', 'test:atlas', 'test:phone-line', 'test:keep', 'test:credit', 'test:calc', 'test:labels', 'check:shapes', 'check:atlas-labels',
+    'test:content', 'test:sky', 'test:search', 'test:governor', 'test:atlas', 'test:phone-line', 'test:names', 'test:pick', 'test:keep', 'test:credit', 'test:calc', 'test:labels', 'check:shapes', 'check:atlas-labels',
     'check:corrections', 'check:star-counts', 'check:routes', 'check:tryit'],
 ];
 // these two are given the address as an argument; the others read BASE where they need a server
