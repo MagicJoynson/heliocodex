@@ -75,7 +75,7 @@ const credit = (id: string) => by(id).picture.caption.replace(/^[\s\S]*Credit:\s
   .xw-own { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   h2 { font: 350 clamp(1.6rem, 3.2vw, 2.6rem)/1.1 'Fraunces Variable', 'Fraunces Fallback', Georgia, serif; margin: 0 0 .6rem; }
   .xw-sub { font: 400 1.1rem/1.5 var(--serif); color: var(--ink-soft); margin: 0; max-width: 40rem; }
-  .xw-note { font: 300 .9375rem/1.45 var(--serif); color: var(--ink-faint); margin: .4rem 0 0; }
+  .xw-note { font: 400 1rem/1.45 var(--serif); color: var(--ink-soft); margin: .4rem 0 0; }
   .xw-body { display: grid; grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); gap: 2rem 3rem; margin-top: 1.6rem; align-items: start; }
   .flip .xw-body { grid-template-columns: minmax(0, 1fr) minmax(0, 19rem); }
   .flip .xw-lead { order: 2; }
@@ -110,5 +110,12 @@ const credit = (id: string) => by(id).picture.caption.replace(/^[\s\S]*Credit:\s
     .shots .xw-rest { gap: 0 1rem; }
     .shots .xw-rest .xw-name a { font-size: 1.2rem; }
     .shots figcaption { font-size: .8125rem; }
+  }
+  /* large text in a narrow window: one to a row, so that every name fits */
+  @media (max-width: 19em) {
+    .xw-rest, .shots .xw-rest { grid-template-columns: minmax(0, 1fr); }
+    .xw-lead { display: block; }
+    .xw-lead img.globe { width: 8.5rem; max-width: 100%; }
+    .xw-name a { overflow-wrap: anywhere; }
   }
 </style>

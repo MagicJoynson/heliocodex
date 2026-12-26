@@ -50,7 +50,7 @@ export const BATCH_2: Exoplanet[] = [
   {
     id: 'teegardens-b', name: 'Teegarden’s Star b', aliases: ['Teegarden b', 'Teegarden’s b'], star: 'Teegarden’s Star', constellation: 'Aries',
     summary: 'Teegarden’s Star b is a planet of about the Earth’s mass or a little more, getting about as much energy from its faint star as the Earth does from the Sun.',
-    lead: 'An Earth sized mass with an Earth sized share of warmth, round a very faint star.',
+    lead: 'An Earth-sized mass with an Earth-sized share of warmth, round a very faint star.',
     checked: { what: 'Least mass, year, starlight, temperature and orbit', on: ON }, catalogue: from('Distance'),
     picture: drawing('teegarden-s-b', 'A drawn rusty brown cratered globe.'),
     cells: [
@@ -114,7 +114,7 @@ export const BATCH_2: Exoplanet[] = [
   {
     id: 'kepler-1649-c', name: 'Kepler-1649 c', aliases: ['Kepler-1649 Ac'], star: 'Kepler-1649', constellation: 'Cygnus',
     summary: 'Kepler-1649 c is a planet almost the size of the Earth in the warm zone of a small red star, first thrown out as a false alarm.',
-    lead: 'An Earth sized world that was nearly lost as a false alarm.',
+    lead: 'An Earth-sized world that was nearly lost as a false alarm.',
     checked: { what: 'Distance, size, year, starlight and temperature', on: ON },
     picture: drawing('kepler-1649-c', 'A drawn tan cratered globe with faint yellow patches.'),
     beside: { what: 'Earth', lo: 1.06, hi: 1.06 },

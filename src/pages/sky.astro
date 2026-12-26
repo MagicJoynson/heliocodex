@@ -334,7 +334,7 @@ const objects = JSON.stringify(DEEP_SKY.filter((d) => NEEDS.get(d.id) !== 'radio
   // ---- the card for whatever was touched
   const el = (tag: string, text?: string, cls?: string) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
   const whereabouts = (k: { altDeg: number; azDeg: number }) => `${heightOf(k.altDeg)} in the ${wayOf(k.azDeg)}`;
-  const from = () => (where.name === 'Where you are' ? 'where you are' : where.name);
+  const from = () => (where.name === 'Where you are' ? 'where you are' : where.name === 'The place you typed' ? 'the place you chose' : where.name);
   /** the note over the sky: in full on a wide screen, in a few words on a phone */
   function sayNote(long: string, short: string): void {
     dayNote.replaceChildren(...[['long', long], ['short', short]].map(([cls, text]) => { const e = document.createElement('span'); e.className = cls; e.textContent = text; return e; }));
@@ -517,7 +517,7 @@ const objects = JSON.stringify(DEEP_SKY.filter((d) => NEEDS.get(d.id) !== 'radio
   function tonight(auto: boolean): void {
     const wait = untilDark();
     dayShift = 0;
-    if (wait === null) { shift.value = '0'; sayNote(`It does not get fully dark in ${from()} tonight, so this is the sky as it is now.`, 'Not fully dark tonight: this is now'); }
+    if (wait === null) { shift.value = '0'; sayNote(`It does not get fully dark tonight from ${from()}, so this is the sky as it is now.`, 'Not fully dark tonight: this is now'); }
     else {
       const held = Math.min(720, wait); shift.value = String(held); dayShift = wait - held;
       dayNote.hidden = wait === 0;

@@ -19,7 +19,8 @@ body:has(.op) { overflow-x: clip; }
 /* the shade behind the name grows with the name, and is round, so that it reads as the dark side of the picture and not as a band across it */
 .op-words::before { content: ''; position: absolute; inset: -4rem calc(50% - 50vw) 0; opacity: var(--shade); z-index: -1; pointer-events: none; background: radial-gradient(ellipse var(--reach, max(54vw, 60rem)) 100% at calc(50vw - min(50vw, var(--page) / 2) + 18rem) 100%, rgba(0, 0, 0, .86), rgba(0, 0, 0, .8) 45%, rgba(0, 0, 0, .64) 68%, rgba(0, 0, 0, .22) 86%, rgba(0, 0, 0, 0)), linear-gradient(to top, rgba(0, 0, 0, .5), rgba(0, 0, 0, 0) 55%); }
 /* where the window is wider than the picture may be cut, its sides fade out instead of ending in a line */
-@media (min-width: 47.5625em) { .op-img { translate: min(var(--shift), (100vw - 100%) / 2 + 6vw); -webkit-mask-image: linear-gradient(to right, transparent, #000 min(9%, (100vw - 100%) * 99), #000 calc(100% - min(9%, (100vw - 100%) * 99)), transparent); mask-image: linear-gradient(to right, transparent, #000 min(9%, (100vw - 100%) * 99), #000 calc(100% - min(9%, (100vw - 100%) * 99)), transparent); } }
+/* by the width of the window and not the size of the text: the tall cut of the photograph is made for a phone, and in a wide window it stood as a narrow strip */
+@media (min-width: 761px) { .op-img { translate: min(var(--shift), (100vw - 100%) / 2 + 6vw); -webkit-mask-image: linear-gradient(to right, transparent, #000 min(9%, (100vw - 100%) * 99), #000 calc(100% - min(9%, (100vw - 100%) * 99)), transparent); mask-image: linear-gradient(to right, transparent, #000 min(9%, (100vw - 100%) * 99), #000 calc(100% - min(9%, (100vw - 100%) * 99)), transparent); } }
 .op-words { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; max-width: var(--page); margin: 0 auto; padding: 7rem var(--gutter) clamp(1.2rem, 2.6vw, 2.2rem); box-sizing: border-box; }
 .op-words .crumbs { margin: 0 0 .3rem; }
 .op-words h1 { font: 300 clamp(2.6rem, 5.2vw, 4.7rem)/1.02 var(--r-serif); letter-spacing: -.015em; margin: 0; color: var(--ink); max-width: 13em; text-wrap: balance; }
@@ -46,7 +47,7 @@ body:has(.op) { overflow-x: clip; }
 .op-fig .op-lead { grid-column: 1 / -1; grid-row: 3; font-size: clamp(1.2rem, 1.05rem + .55vw, 1.55rem); line-height: 1.45; margin: clamp(1.1rem, 2vw, 1.8rem) 0 0; max-width: 48rem; color: var(--ink); }
 .op-fig figcaption { grid-column: 1; grid-row: 2; }
 @media (max-width: 68.75em) { .op-words::before { opacity: calc(var(--shade) * .6 + .4); } }
-@media (max-width: 47.5em) {
+@media (max-width: 760px) {
   .op-fig { display: block; }
   .op-go { margin: 1.2rem 0; }
   .op-band { height: auto; aspect-ratio: var(--tall); max-height: calc(100svh - 9rem); }

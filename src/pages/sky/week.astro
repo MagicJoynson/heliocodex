@@ -75,6 +75,7 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
     .ring svg { display: block; width: 100%; height: auto; background: #0e0e10; border: 1px solid var(--rule); border-radius: 4px; }
     .ring figcaption { font: 300 .98rem/1.45 var(--r-serif); color: var(--ink-faint); margin-top: .6rem; }
     .ring .sky { fill: #0b0d14; }
+    @media print { .ring svg { filter: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
     .ring .grid { stroke: rgba(236, 231, 220, .1); stroke-width: 1; }
     .ring .horizon { stroke: rgba(236, 231, 220, .45); stroke-width: 2; }
     .ring text { font: 400 40px 'Spectral', 'Spectral Fallback', Georgia, serif; fill: #ece7dc; }

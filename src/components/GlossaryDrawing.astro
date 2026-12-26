@@ -300,11 +300,13 @@ const LINES = [410, 434, 486, 656].map((nm) => ({ x: at(nm), d: at(nm * 1.1) - a
   .gd-slide { transform: translateX(var(--d)); animation: gd-slide 5s ease-in-out infinite; }
   @keyframes gd-slide { 0%, 12% { transform: translateX(0); } 60%, 100% { transform: translateX(var(--d)); } }
   .gd:has(.gd-pause input:checked) svg * { animation-play-state: paused !important; }
-  @media (prefers-reduced-motion: reduce) {
+  /* less motion, and paper: the still that says the same thing */
+  @media print, (prefers-reduced-motion: reduce) {
     .gd svg * { animation: none !important; }
     .gd-pause, .gd-sight, .gd-earth, .gd-seen { display: none; }
     .gd-ghost { stroke: #ffb347; }
     .gd-still { display: inline; }
   }
-  @media print { .gd svg * { animation: none !important; } .gd-pause { display: none; } }
+  /* printed as it is on the screen: turned over, its ground prints black and its words vanish into it */
+  @media print { .gd svg { filter: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
 </style>
