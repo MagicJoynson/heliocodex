@@ -262,21 +262,8 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
         }
         return 1;
       }
-      // copy fades out as it reaches the header, rather than sliding underneath it
-      const fadeEls = [...document.querySelectorAll<HTMLElement>('main .copy > *, main figure:not(.pphoto), main .psheet h2, main .psheet .rc, main .psheet-src')];
-      function fadeCopy() {
-        const top = innerWidth < 760 ? 46 : 64;
-        for (const el of fadeEls) {
-          const r = el.getBoundingClientRect();
-          // a picture goes by its foot, so that it and its caption stay clear for as long as they are on the screen
-          const edge = el.tagName === 'FIGURE' ? r.bottom - 60 : r.top + Math.min(r.height * 0.5, 60);
-          const o = Math.min(1, Math.max(0, (edge - top) / 80));
-          el.style.opacity = o >= 0.999 ? '' : o.toFixed(3);
-        }
-      }
       let last = '';
       function update() {
-        fadeCopy();
         const p = progress();
         journey.setProgress(p);
         tick.style.top = `${p * 100}%`;

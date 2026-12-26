@@ -99,5 +99,6 @@ const tile = (d: (typeof DEEP_SKY)[number]) => {
     .ds-list li { max-width: calc(var(--a) * 68vw); }
     .ds-name { font-size: 1.1rem; }
   }
-  @media print { .ds-how { display: none; } .ds-list { --h: 4.5cm; } }
+  /* on paper there is no full screen, so each picture's own words and credit stand under it */
+  @media print { .ds-how { display: none; } .ds-list { --h: 4.5cm; } .ds-list [data-cap] { display: block; font: 300 .8rem/1.35 var(--r-serif); } .ds-list .pv-name { display: none; } }
 </style>

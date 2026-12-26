@@ -541,7 +541,7 @@ export const DEEP_SKY: DeepSky[] = [
     photo: {
       src: '/img/learn/helix-nebula-hubble.jpg', width: 900, height: 970,
       alt: 'A huge ring of blue, green and red gas with a darker centre, scattered with comet-like streaks pointing inwards.',
-      caption: '<b data-k="photograph">A photograph.</b> The Helix Nebula, from the Hubble Space Telescope and the Mosaic II camera on the 4-metre telescope at Cerro Tololo, cut down in size. Credit: NASA, ESA, C.R. O’Dell (Vanderbilt University), and M. Meixner, P. McCullough, and G. Bacon (Space Telescope Science Institute).',
+      caption: '<b data-k="photograph">A photograph, with chosen colours.</b> The Helix Nebula, from the Hubble Space Telescope and the Mosaic II camera on the 4-metre telescope at Cerro Tololo, cut down in size. Credit: NASA, ESA, C.R. O’Dell (Vanderbilt University), and M. Meixner, P. McCullough, and G. Bacon (Space Telescope Science Institute).',
     },
     lessons: ['how-stars-live-and-die', 'nebulae-and-star-birth'],
     sources: [
