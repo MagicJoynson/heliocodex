@@ -26,6 +26,9 @@ function bvToRgb(bv: number): [number, number, number] {
   return [0.36 + 0.64 * r / m, 0.36 + 0.64 * g / m, 0.36 + 0.64 * bl / m];
 }
 
+// each planet's own tint as a point of light: pale gold for Saturn, and so on
+export const TINT: Record<string, [number, number, number]> = { jupiter: [1, 0.9, 0.74], saturn: [1, 0.85, 0.55], uranus: [0.68, 0.94, 0.96], neptune: [0.56, 0.72, 1], mars: [1, 0.72, 0.52] };
+
 /** `catalogue: false` leaves the bright-star catalogue out, for when the deep layer draws the stars at their real distances */
 export function createSky(opts: { catalogue?: boolean } = {}) {
   const scene = new THREE.Scene();
@@ -150,16 +153,16 @@ export function createSky(opts: { catalogue?: boolean } = {}) {
   scene.add(sun);
 
   // ---- planets as points of light
-  const dotMat = (brightness: number) => {
+  const dotMat = (tint: [number, number, number], brightness: number) => {
     const m = new THREE.SpriteNodeMaterial({ transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: false });
     const d = sub(uv(), 0.5).mul(2);
     const r2 = dot(d, d);
-    m.colorNode = vec4(vec3(1, 0.97, 0.92).mul(exp(r2.mul(-9)).mul(brightness)), 1);
+    m.colorNode = vec4(vec3(...tint).mul(exp(r2.mul(-9)).mul(brightness)), 1);
     return m;
   };
   const glints = new Map<string, THREE.Sprite>();
   function glint(slug: string, brightness: number) {
-    const s = new THREE.Sprite(dotMat(brightness));
+    const s = new THREE.Sprite(dotMat(TINT[slug] ?? [1, 0.97, 0.92], brightness));
     s.renderOrder = 4;
     scene.add(s);
     glints.set(slug, s);
@@ -209,8 +212,9 @@ export function createSky(opts: { catalogue?: boolean } = {}) {
       const ang = b.radius / dl;
       // fades once the body's own disc is a few pixels across
       const fade = Math.max(0, Math.min(1, 1 - (ang - 0.0006) / 0.002));
+      const own = (0.014 * fade + 0.004) * glintFade;
       s.visible = fade * glintFade > 0.01;
-      s.scale.setScalar((0.014 * fade + 0.004) * glintFade);
+      s.scale.setScalar(own);
     }
   }
 

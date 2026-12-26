@@ -3,6 +3,7 @@ import { cameraPosition, instancedBufferAttribute, uv, vec4, vec3, float, exp, d
 import type { Body, Layer } from '../engine/index';
 import type { KeplerOrbit } from '../atlas/types';
 import { keplerPath, keplerPosition, eclToEngine } from '../atlas/kepler';
+import { holdMoon } from '../engine/moon-glow';
 
 /**
  * Every moon in the solar system, where it really is on the engine's clock.
@@ -424,6 +425,11 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
         look[q] *= dim; look[q + 1] *= dim; look[q + 2] *= dim; look[q + 3] = -4 / px;
       }
       if (hush) { look[q] *= 0.5; look[q + 1] *= 0.5; look[q + 2] *= 0.5; look[q + 3] *= 0.55; }
+      // and never brighter or bigger than its planet shows beside it (the planet's disc, in screen pixels)
+      const planetDist = Math.hypot(pr[0], pr[1], pr[2]) || 1;
+      const [held, wide] = holdMoon(look[q + 2], look[q + 3], ((parentR.get(m.parent) ?? 0) / planetDist) * pxPerRad);
+      const keep = look[q + 2] > 0 ? held / look[q + 2] : 1;
+      look[q] *= keep; look[q + 1] *= keep; look[q + 2] = held; look[q + 3] = wide;
       if (ball) {
         ball.visible = asBall > 0;
         ball.userData.shade = shade;
