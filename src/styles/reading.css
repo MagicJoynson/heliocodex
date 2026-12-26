@@ -222,3 +222,5 @@ body:has(.reading-head.with-pic) { overflow-x: clip; }
 .row > .prose p { orphans: 3; widows: 3; }
 .row > .prose :is(figure, table, .table-scroll, details, li) { break-inside: avoid; }
 .row > .prose :is(h3, h4) { break-after: avoid; }
+/* large text in a narrow window: a long one-word title still fits */
+@media (max-width: 19em) { .reading-head h1 { font-size: 13vw; } }
