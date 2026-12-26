@@ -19,7 +19,7 @@ export const creditOf = (caption: string) => {
   if (own) return own;
   const at = caption.indexOf('Credit:');
   if (at >= 0) return caption.slice(at).replace(/<\/?(span|b)\b[^>]*>/g, '');
-  return /(By [^.]+University of Technology, \d{4}, released into the public domain\.|Photograph by [^.]+, public domain, by way of Wikimedia Commons\.|Photographer unknown\. Public domain, by way of Wikimedia Commons\.)\s*$/.exec(caption)?.[1];
+  return /(By [^.]+University of Technology, \d{4}, released into the public domain\.|Photograph by [^.]+, public domain, by way of Wikimedia Commons\.|Photographer unknown\. Public domain, by way of Wikimedia Commons\.|Drawn from the Sloan Digital Sky Survey, [^.]+public domain\.|Public domain, by way of Wikimedia Commons\.|Smithsonian Libraries and Archives, CC0, cropped\.|By [A-Z][^.]+, released into the public domain\.)\s*$/.exec(caption)?.[1];
 };
 
 /** Pictures that are not plain photographs, by file name. A picture has the same kind wherever it is shown. */

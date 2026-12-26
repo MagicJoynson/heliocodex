@@ -161,19 +161,3 @@ export const PICKS: Record<string, { src: string; as?: string; size?: { width: n
   'the-habitable-zone': { src: 'earth-blue-marble-apollo-17' },
   'looking-for-life-in-the-solar-system': { src: 'enceladus-jets-cassini' },
 };
-
-/** What a route page says under a picture whose colours or light are not what the eye would see, by file name. */
-export const LABELS: Record<string, string> = {
-  'cmb-wmap-9-year': 'A map of measured temperatures, in false colour.',
-  'bay-of-fundy-tides-aster': 'Two satellite pictures, in false colour.',
-  'ligo-hanford-livingston-aster': 'Two satellite pictures, in false colour.',
-  'cern-lhc-ring-from-space-aster': 'A satellite picture in false colour, with the ring drawn on.',
-  'bullet-cluster-xray-chandra': 'An X-ray picture. The colour was chosen.',
-  'crab-pulsar-hubble': 'A photograph in one colour of light, shown in red.',
-  'sun-filament-sdo': 'In ultraviolet light. The colour was chosen.',
-  'solar-flare-sdo-2014': 'In ultraviolet light. The colour was added.',
-  'helix-nebula-hubble': 'A photograph with chosen colours.',
-  'webb-first-deep-field': 'A photograph in infrared light.',
-  'jades-gs-z14-0-webb': 'A photograph in infrared light.',
-  'pds-70b-sphere-eso': 'A photograph in infrared light.',
-};

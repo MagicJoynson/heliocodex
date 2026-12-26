@@ -1,8 +1,8 @@
 ---
 import { kindOf, wordsOf } from '../../../lib/figcap';
 import { cover } from '../../../lib/learn/map';
-import { oneLineCredit } from '../../../lib/learn/credit';
-import { FINDS, SEEN, PICKS, LABELS } from '../../../lib/learn/finds';
+import { recordOf } from '../../../lib/learn/credit';
+import { FINDS, SEEN, PICKS } from '../../../lib/learn/finds';
 import Crumbs from '../../../components/Crumbs.astro';
 import Reading from '../../../layouts/Reading.astro';
 import { allLessons } from '../../../lib/v2/margin/content';
@@ -37,10 +37,11 @@ const shot = (l: ReturnType<typeof find>) => {
   const f = pick && figureOf(pick.as ?? pick.src);
   const c = pick ? f && { ...f, src: `/img/learn/${pick.src}.jpg`, ...(pick.as ? pick.size : {}) } : cover(l);
   if (!c?.caption) throw new Error(`Route "${pack.id}": the lesson "${l.id}" has no captioned photograph`);
-  // the kind the lesson itself gives the picture, so the two pages never disagree
-  const kind = (!pick?.as && (/<b data-k="(\w+)"/.exec(c.caption)?.[1] as ReturnType<typeof kindOf> | undefined)) || kindOf(c.src);
+  // the kind and the credit are the lesson's own, from the same caption, so the two pages cannot differ
+  const rec = recordOf(c.caption);
+  if (!rec) throw new Error(`Route "${pack.id}": the caption for ${c.src} has no kind or no credit`);
   // what a slash joins may break after it, so a long credit never breaks inside a name
-  return { src: c.src, width: c.width, height: c.height, kind, words: LABELS[c.src.replace(/^.*\/|\.\w+$/g, '')] ?? (kind === 'photograph' ? '' : wordsOf(c.src)), credit: oneLineCredit(c.caption).split('/') };
+  return { src: c.src, width: c.width, height: c.height, kind: rec.kind, words: rec.words, credit: rec.credit.split('/') };
 };
 const titles = stages.flatMap((s) => s.lessons.map((l) => ({ id: l.id, title: l.data.title })));
 const others = PACKS.filter((p) => p.id !== pack.id);
@@ -52,7 +53,6 @@ const others = PACKS.filter((p) => p.id !== pack.id);
       <h1>{pack.name}</h1>
       <p class="lead">{pack.blurb}</p>
       <p class="count">{ids.length} lessons in {stages.length} parts. {deeper === ids.length ? 'Every one' : `${deeper} of them`} can be read again at a deeper level.</p>
-      <p class="count note">Every picture here is a photograph unless it says otherwise.</p>
       <p class="left-off" id="left-off" hidden></p>
       <p><a class="begin" id="begin" href={`/learn/${ids[0]}`}>Begin with lesson 1</a></p>
     </div>
@@ -76,7 +76,7 @@ const others = PACKS.filter((p) => p.id !== pack.id);
               <li class:list={{ first: l.number === 1 }} data-lesson={l.id}>
                 <figure>
                   <a href={`/learn/${l.id}`} tabindex="-1" aria-hidden="true"><img src={p.src} alt="" width={p.width} height={p.height} loading={l.number === 1 ? undefined : 'lazy'} decoding="async" /></a>
-                  <figcaption>{SEEN[l.id] && <span class="seen">{SEEN[l.id]}</span>}<b data-k={p.kind}>{p.words || p.kind.replace(/^./, (x) => x.toUpperCase())}</b> <span class="cap-credit">{p.credit.map((part, i) => <Fragment>{i > 0 && <Fragment>/<wbr /></Fragment>}{part}</Fragment>)}</span></figcaption>
+                  <figcaption>{SEEN[l.id] && <span class="seen">{SEEN[l.id]}</span>}<b data-k={p.kind}>{p.words}</b> <span class="cap-credit">{p.credit.map((part, i) => <Fragment>{i > 0 && <Fragment>/<wbr /></Fragment>}{part}</Fragment>)}</span></figcaption>
                 </figure>
                 <div>
                   <p class="num">Lesson {l.number}<span class="mark" data-mark hidden></span></p>
