@@ -42,6 +42,11 @@ function build(): HTMLDialogElement {
     if (Math.abs(x) > 50 && Math.abs(x) > 2 * Math.abs(y)) { if (e.cancelable) e.preventDefault(); step(x < 0 ? 1 : -1); }
   });
   d.addEventListener('close', () => { document.documentElement.classList.remove('pv-on'); d.querySelector('img')!.removeAttribute('src'); });
+  // the last line of a long caption fades while there is more below it
+  const cap = d.querySelector('.pv-cap')!, more = () => { cap.classList.toggle('pv-more', cap.scrollHeight - cap.scrollTop - cap.clientHeight > 4); };
+  cap.addEventListener('scroll', more, { passive: true });
+  new ResizeObserver(more).observe(cap);
+  new MutationObserver(more).observe(cap, { childList: true, subtree: true, attributes: true, attributeFilter: ['open'] });
   document.body.append(d);
   return d;
 }
@@ -78,6 +83,7 @@ function show(a: HTMLAnchorElement) {
   img.onerror = () => { wait.textContent = 'The picture could not be loaded.'; };
   img.src = names(fig, img, a);
   box.querySelector('.pv-cap')!.innerHTML = (fig.querySelector('[data-cap]') ?? fig.querySelector('figcaption'))?.innerHTML ?? '';
+  box.querySelector('.pv-cap')!.scrollTop = 0;
   const i = set.indexOf(a);
   box.querySelector<HTMLElement>('.pv-go')!.hidden = i < 0;
   box.querySelector('.pv-count')!.textContent = `${i + 1} of ${set.length}`;

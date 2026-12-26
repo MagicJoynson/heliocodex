@@ -13,6 +13,8 @@ import CloserLook from '../../components/CloserLook.astro';
 import OpenPhoto from '../../components/OpenPhoto.astro';
 import { OPEN_PHOTOS } from '../../data/open-photos';
 import '../../styles/record.css';
+import finderCss from '../../styles/finder.css?inline';
+import { finderAt } from '../../lib/sky/con-map';
 
 export function getStaticPaths() {
   return DEEP_SKY.map((d) => ({ params: { id: d.id } }));
@@ -50,6 +52,7 @@ const bar = barHtml({ story: d.chapters.length ? `#${slug(d.chapters[0].title)}`
 const showContents = d.chapters.length >= 3 || (d.pending ?? []).length > 0;
 ---
 <Reading jsonld={recordLd({ path: `/deep-sky/${d.id}`, name: d.name, description: d.summary, kind: d.kind, trail: crumbs })} title={`${d.name}: ${d.kind.toLowerCase()}`} path={`/deep-sky/${d.id}`} description={d.summary}>
+  {d.chapters.some((c) => c.map) && <style is:inline set:html={finderCss}></style>}
   <article class="rec deep-record">
     {opens
       ? <OpenPhoto id={d.id} photo={opens} crumbs={crumbs} name={d.name} kind={kindLine} lead={d.lead} bar={bar} />
@@ -92,6 +95,11 @@ const showContents = d.chapters.length >= 3 || (d.pending ?? []).length > 0;
     {length && <ScaleRail name={d.name} size={length.size} km={length.km} />}
     {d.chapters.map((c, i) => c.view ? (
       <><CloserLook title={c.title} id={slug(c.title)} paras={c.paras} view={c.view} />{c.then && <CloserLook paras={c.then.paras} view={c.then.view} />}</>
+    ) : c.map ? (
+      <section class="row" id={slug(c.title)}>
+        <div class="hang"><h2>{c.title}</h2></div>
+        <div class="where"><Fragment set:html={finderAt(c.map, d.name, d.constellation)} /><div class="where-now">{c.paras.map((t) => <p>{t}</p>)}</div></div>
+      </section>
     ) : (
       <section class:list={['row', { 'with-side': d.photo2?.beside === c.title }]} id={slug(c.title)}>
         <div class="hang"><h2>{c.title}</h2></div>

@@ -76,8 +76,7 @@ const tile = (d: (typeof DEEP_SKY)[number]) => {
   .ds-how + .ds-group { margin-top: 1.6rem; }
   /* a loose wall: the pictures of a row share one height, and each is as wide as its own shape makes it */
   .ds-list { --h: clamp(15rem, 21vw, 27rem); list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: clamp(28px, 3vw, 48px) clamp(16px, 2vw, 32px); }
-  .ds-list::after { content: ''; flex: 1000 1 0; }
-  .ds-list li { flex: var(--a) 1 calc(var(--a) * var(--h)); max-width: calc(var(--a) * var(--h) * 1.7); min-width: 0; }
+  .ds-list li { flex: var(--a) 1 calc(var(--a) * var(--h)); max-width: calc(var(--a) * var(--h) * 1.9); min-width: 0; }
   .ds-list figure { margin: 0; }
   .ds-pic { display: block; cursor: zoom-in; }
   .ds-pic img { display: block; width: 100%; height: auto; aspect-ratio: var(--a); }
@@ -97,7 +96,7 @@ const tile = (d: (typeof DEEP_SKY)[number]) => {
   .ds-compact a:hover .ds-cn, .ds-compact a:focus-visible .ds-cn { color: var(--accent); }
   @media (max-width: 600px) {
     .ds-list { --h: 29vw; gap: 22px 12px; }
-    .ds-list li { max-width: none; }
+    .ds-list li { max-width: calc(var(--a) * 68vw); }
     .ds-name { font-size: 1.1rem; }
   }
   @media print { .ds-how { display: none; } .ds-list { --h: 4.5cm; } }

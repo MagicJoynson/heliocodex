@@ -10,6 +10,8 @@ sources:
   - { label: "NASA, Messier 51", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-51/" }
   - { label: "NASA, Out of this whirl: the Whirlpool Galaxy", url: "https://science.nasa.gov/asset/hubble/out-of-this-whirl-the-whirlpool-galaxy-m51-and-companion-galaxy/" }
   - { label: "OpenStax Astronomy 2e, 26.2 Types of galaxies", url: "https://openstax.org/books/astronomy-2e/pages/26-2-types-of-galaxies" }
+  - { label: "McQuinn and others 2016, The distance to M51", url: "https://arxiv.org/abs/1606.04120" }
+  - { label: "Csörnyei and others 2023, Independent and precise distances to M51", url: "https://arxiv.org/abs/2305.13943" }
 questions:
   - kind: recall
     q: "What is a spiral arm, if it is not a fixed string of stars?"
@@ -24,7 +26,7 @@ questions:
     a: "No. Stars near the middle get round much sooner than stars further out."
     why: "Because inner stars lap outer ones, a fixed arm would wind up tight within a few turns."
 ---
-This is the Whirlpool Galaxy, about 31 million light years away, seen from straight above. That is NASA’s figure; the European Hubble team gives 25 million. Two bright arms wind out from its middle. Many galaxies have arms like these, and so does our own. They look like the most solid thing about a galaxy. They are the least.
+This is the Whirlpool Galaxy, about 28 million light years away, seen from straight above. The two latest studies give 28 and 24.5 million, so the figure is not settled. Two bright arms wind out from its middle. Many galaxies have arms like these, and so does our own. They look like the most solid thing about a galaxy. They are the least.
 
 Here is the puzzle. A galaxy does not turn like a wheel. Stars near the middle get round much sooner than stars further out. If an arm were a fixed string of stars, the inner end would keep lapping the outer end, and within a few turns the arm would be wound up like a watch spring. Galaxies have turned dozens of times. Their arms should be gone.
 

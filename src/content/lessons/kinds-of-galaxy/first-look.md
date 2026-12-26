@@ -31,7 +31,7 @@ They come in three main shapes.
 
 <figure class="photo">
   <img src="/img/learn/whirlpool-m51-hubble.jpg" alt="A spiral galaxy seen face on, with two long arms lined with pink and blue, and a smaller yellow galaxy at the end of one arm." width="1100" height="763" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> A spiral: the Whirlpool Galaxy, 31 million light years away, by the Hubble Space Telescope in January 2005. Credit: NASA, ESA, S. Beckwith (STScI) and the Hubble Heritage Team (STScI/AURA), CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> A spiral: the Whirlpool Galaxy, about 28 million light years away, by the Hubble Space Telescope in January 2005. Credit: NASA, ESA, S. Beckwith (STScI) and the Hubble Heritage Team (STScI/AURA), CC BY 4.0.</figcaption>
 </figure>
 
 **Ellipticals** are smooth and round or egg-shaped, with no arms. They are mostly old, yellow and red stars.

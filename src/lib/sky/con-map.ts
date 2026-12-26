@@ -182,9 +182,18 @@ export function drawMap(name: string, kind: keyof typeof KINDS) {
   return { kind, aspect: Math.round(aspect * 1000) / 1000, height, stars, lines, leaders, names };
 }
 
+/** For something that is not a star: its place, and what the map must also show to lead a reader to it. */
+export interface Place { ra: number; dec: number; label: string; near: string[]; lines?: string[] }
+export function finderAt(p: Place, name: string, constellation: string): string {
+  const a = (p.ra * Math.PI) / 180, d = (p.dec * Math.PI) / 180, [x, y, z] = [Math.cos(d) * Math.cos(a), Math.cos(d) * Math.sin(a), Math.sin(d)];
+  // from the equator to the ecliptic frame, as the stars' directions are kept
+  const dir: V = [x, y * Math.cos(EPS) + z * Math.sin(EPS), -y * Math.sin(EPS) + z * Math.cos(EPS)];
+  return finderMap({ index: -1e6, slug: '', proper: '', name: p.label, appMag: 9, bv: null, dir, constellation } as unknown as PageStar, { near: p.near, lines: p.lines, says: name.replace(/^The /, 'the ') });
+}
+
 // A small chart for one star's own page: its constellation, with the star ringed. Far fewer dots than the large map,
 // because it is written into thousands of pages.
-export function finderMap(star: PageStar): string {
+export function finderMap(star: PageStar, more?: { near: string[]; lines?: string[]; says: string }): string {
   const name = star.constellation;
   if (!name) return '';
   figures ??= JSON.parse(readFileSync('public/data/deep/constellations.json', 'utf8'));
@@ -192,7 +201,8 @@ export function finderMap(star: PageStar): string {
   const figure = figures!.find((f) => f.name === name);
   if (!figure) return '';
   const shape = [...new Set(figure.lines.flat())].map((i) => byRow!.get(i)).filter((s): s is PageStar => !!s);
-  const frame = [...shape, star];
+  const near = more ? more.near.map((n) => { const s = allStars().find((o) => o.proper === n); if (!s) throw new Error(`No star called ${n} for the map of ${star.name}`); return s; }) : [];
+  const frame = [...shape, ...near, star];
   const c = unit(frame.map((s) => toEq(s.dir)).reduce((a, d) => [a[0] + d[0], a[1] + d[1], a[2] + d[2]] as V, [0, 0, 0] as V));
   const east = unit([-c[1], c[0], 0]);
   const north: V = [c[1] * east[2] - c[2] * east[1], c[2] * east[0] - c[0] * east[2], c[0] * east[1] - c[1] * east[0]];
@@ -210,7 +220,7 @@ export function finderMap(star: PageStar): string {
     .filter(({ p }) => p.front && p.x >= 0 && p.x <= 400 && p.y >= 0 && p.y <= 400);
   const me = { p: at(star), r: Math.max(3, radius(star.appMag)) };
   const rgb = (s: PageStar) => `rgb(${(s.bv === null ? [236, 231, 220] : tint(s.bv)).join(',')})`;
-  const lines = figure.lines.map(([a, b]) => { const p = byRow!.get(a), q = byRow!.get(b); if (!p || !q) return ''; const m = at(p), t = at(q); return `M${n1(m.x)} ${n1(m.y)}L${n1(t.x)} ${n1(t.y)}`; }).join('');
+  const lines = [figure, ...figures!.filter((f) => more?.lines?.includes(f.name))].flatMap((f) => f.lines).map(([a, b]) => { const p = byRow!.get(a), q = byRow!.get(b); if (!p || !q) return ''; const m = at(p), t = at(q); return `M${n1(m.x)} ${n1(m.y)}L${n1(t.x)} ${n1(t.y)}`; }).join('');
 
   type Box = [number, number, number, number];
   const ring = me.r + 6 * u;
@@ -227,12 +237,14 @@ export function finderMap(star: PageStar): string {
     return `left:${n1(spot[0] / 4)}%;top:${n1(spot[1] / 4)}%`;
   };
   const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  // the stars the words send a reader to are named before anything else
+  const led = new Map(dots.filter((d) => near.includes(d.s)).map((d) => [d, place(d.s.name, d.p.x, d.p.y, d.r + 4 * u, false)]));
   const mine = place(star.name, me.p.x, me.p.y, ring + 3 * u, true)!;
-  const others = dots.filter((d) => d.s.constellation === name && d.s.proper && d.s.slug && !/ [B-D]$/.test(d.s.proper))
-    .sort((a, b) => a.s.appMag - b.s.appMag)
-    .map((d) => ({ d, style: Math.hypot(d.p.x - me.p.x, d.p.y - me.p.y) > ring ? place(d.s.name, d.p.x, d.p.y, d.r + 4 * u, false) : null }))
+  const others = dots.filter((d) => near.includes(d.s) || (d.s.constellation === name && d.s.proper && d.s.slug && !/ [B-D]$/.test(d.s.proper)))
+    .sort((a, b) => Number(near.includes(b.s)) - Number(near.includes(a.s)) || a.s.appMag - b.s.appMag)
+    .map((d) => ({ d, style: led.has(d) ? led.get(d)! : Math.hypot(d.p.x - me.p.x, d.p.y - me.p.y) > ring ? place(d.s.name, d.p.x, d.p.y, d.r + 4 * u, false) : null }))
     .filter((o) => o.style).slice(0, 4);
-  return `<figure class="rec-pic star-face finder"><div class="fd"><svg viewBox="0 0 400 400" aria-hidden="true" focusable="false"><path class="fd-lines" d="${lines}"/>${dots.map((d) => `<circle cx="${n1(d.p.x)}" cy="${n1(d.p.y)}" r="${n1(d.r)}" fill="${rgb(d.s)}"${d.s.constellation === name ? '' : ' opacity=".4"'}/>`).join('')}<circle cx="${n1(me.p.x)}" cy="${n1(me.p.y)}" r="${n1(me.r)}" fill="${rgb(star)}"/><circle class="fd-ring" cx="${n1(me.p.x)}" cy="${n1(me.p.y)}" r="${n1(ring)}"/></svg>`
+  return `<figure class="rec-pic star-face finder"><div class="fd"><svg viewBox="0 0 400 400" aria-hidden="true" focusable="false"><path class="fd-lines" d="${lines}"/>${dots.map((d) => `<circle cx="${n1(d.p.x)}" cy="${n1(d.p.y)}" r="${n1(d.r)}" fill="${rgb(d.s)}"${d.s.constellation === name || near.includes(d.s) ? '' : ' opacity=".4"'}/>`).join('')}<circle cx="${n1(me.p.x)}" cy="${n1(me.p.y)}" r="${n1(me.r)}" fill="${rgb(star)}"/><circle class="fd-ring" cx="${n1(me.p.x)}" cy="${n1(me.p.y)}" r="${n1(ring)}"/></svg>`
     + `<ul><li class="fd-me" style="${mine}">${esc(star.name)}</li>${others.map(({ d, style }) => `<li style="${style}"><a href="${starHref(d.s)}">${esc(d.s.name)}</a></li>`).join('')}</ul></div>`
-    + `<figcaption><b data-k="diagram">A star map.</b> Where ${esc(star.name)} is in ${esc(name)}, ringed. North is at the top and east is on the left. <a href="/stars/in/${slugOf(name)}">See all of ${esc(name)}</a>. Stars: <a href="https://codeberg.org/astronexus/hyg" rel="noopener">HYG 4.4</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>. Lines: <a href="/sources">d3-celestial</a>.</figcaption></figure>`;
+    + `<figcaption><b data-k="diagram">A star map.</b> Where ${esc(more?.says ?? star.name)} is in ${esc(name)}, ringed. North is at the top and east is on the left. <a href="/stars/in/${slugOf(name)}">See all of ${esc(name)}</a>. Stars: <a href="https://codeberg.org/astronexus/hyg" rel="noopener">HYG 4.4</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>. Lines: <a href="/sources">d3-celestial</a>.</figcaption></figure>`;
 }

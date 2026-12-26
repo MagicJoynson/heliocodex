@@ -12,9 +12,11 @@ interface Props { id: string; photo: OpenPhoto; crumbs?: [string, string][]; nam
 const { id, photo: p, crumbs, name, kind, kindHref, lead, bar } = Astro.props;
 const src = `/img/open/${id}.webp`, tall = p.tall ?? `/img/open/${id}-tall.webp`;
 const shape = p.shape ?? p.width / p.height;
-const cap = `<b data-k="${p.kind}">${p.kindSays}</b> ${p.caption} <span class="op-credit">Credit: <a href="${p.source}" rel="noopener">${p.credit.replace(/&/g, '&amp;')}</a>${p.sky ? '' : p.changed ? `, ${p.changed}` : p.credit.endsWith('CC BY 4.0') ? ', cut down in size' : ''}.</span>`;
-type Sky = { w: number; h: number; x: number; y: number; side: number; own: string; others: string; names: [string, number, number, number][] };
-const sky = p.sky ? (SKIES as unknown as Record<string, { wide: Sky; tall: Sky }>)[p.sky] : null;
+const cap = `<b data-k="${p.kind}">${p.kindSays}</b> ${p.caption} <span class="op-credit">Credit: <a href="${p.source}" rel="noopener">${p.credit.replace(/&/g, '&amp;')}</a>${p.sky ? '' : p.changed ? `, ${p.changed}` : p.credit.endsWith('CC BY 4.0') ? ', cut down in size' : ''}.</span>${p.how ? `<details class="op-how"><summary>How this was drawn</summary><p>${p.how}</p></details>` : ''}`;
+type Sky = { w: number; h: number; x: number; y: number; side: number; own: string; others: string; names: [string, number, number, number][]; mid?: boolean };
+// names over a photograph stand under their stars, with no lines
+const under = (w: number, h: number, l: [string, number, number][]): Sky => ({ w, h, x: l[0][1], y: l[0][2], side: 0, own: '', others: '', names: l.slice(1).map(([t, x, y]) => [t, x, y, 0]), mid: true });
+const sky = p.labels ? { wide: under(p.width, p.height, p.labels.wide), tall: under(p.tallWidth, p.tallHeight, p.labels.tall) } : p.sky ? (SKIES as unknown as Record<string, { wide: Sky; tall: Sky }>)[p.sky] : null;
 ---
 <header class:list={['op', { 'op-section': !bar }]}>
   <figure class="op-fig">
@@ -24,10 +26,10 @@ const sky = p.sky ? (SKIES as unknown as Record<string, { wide: Sky; tall: Sky }
         <img class="op-img" src={src} data-steps="1280 1920" sizes={`(max-width: 760px) 100vw, min(100vw, calc((100svh - 9.9rem) * ${Math.max(p.widest, shape)}))`} alt={p.alt} width={p.width} height={p.height} fetchpriority="high" />
       </picture>
       {sky && (['wide', 'tall'] as const).map((k) => { const s = sky[k]; return (
-        <svg class={`op-img op-sky op-sky-${k}`} viewBox={`0 0 ${s.w} ${s.h}`} preserveAspectRatio={k === 'wide' ? 'xMidYMid slice' : 'xMidYMin meet'} aria-hidden="true" focusable="false">
-          <path d={s.others} opacity=".45" /><path d={s.own} />
-          <text class="op-this" x={s.x + s.side * (k === 'wide' ? 74 : 84)} y={s.y} text-anchor={s.side < 0 ? 'end' : undefined}>{name}</text>
-          {s.names.map(([t, x, y, side]) => <text x={x} y={y} text-anchor={side < 0 ? 'end' : undefined}>{t}</text>)}
+        <svg class={`op-img op-sky op-sky-${k}${s.mid ? ' op-names' : ''}`} style={s.mid && k === 'wide' ? '--bigger:1.4' : undefined} viewBox={`0 0 ${s.w} ${s.h}`} preserveAspectRatio={k === 'wide' ? 'xMidYMid slice' : 'xMidYMin meet'} aria-hidden="true" focusable="false">
+          {s.own && <><path d={s.others} opacity=".45" /><path d={s.own} /></>}
+          <text class="op-this" x={s.x + s.side * (k === 'wide' ? 74 : 84)} y={s.y} text-anchor={s.mid ? 'middle' : s.side < 0 ? 'end' : undefined}>{name}</text>
+          {s.names.map(([t, x, y, side]) => <text x={x} y={y} text-anchor={s.mid ? 'middle' : side < 0 ? 'end' : undefined}>{t}</text>)}
         </svg>
       ); })}
       <div class="op-words">

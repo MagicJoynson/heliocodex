@@ -31,6 +31,8 @@ export interface OpenPhoto {
   kind: 'photograph' | 'composite' | 'measured' | 'diagram';
   kindSays: string;
   caption: string;
+  /** how a drawing was made, behind a line that opens */
+  how?: string;
   credit: string;
   source: string;
   licenceRead: string;
@@ -38,6 +40,8 @@ export interface OpenPhoto {
   name?: string;
   /** a sky drawn by scripts/build-star-skies.py: its lines and names, by id in src/data/star-skies.json, are laid over it */
   sky?: string;
+  /** names laid over a photograph: the page's own star first, each as [name, x, y] with its middle there, in the pixels of the wide and the phone picture */
+  labels?: { wide: [string, number, number][]; tall: [string, number, number][] };
   /** the chapter that takes the picture the page used to open on, when that is a different photograph ('*' is the first chapter, on a world's page) */
   oldPhotoIn?: string;
 }
@@ -816,12 +820,13 @@ export const SECTION_PHOTOS: Record<string, OpenPhoto> = {
   },
 };
 
-/** Every star drawn in its own sky says the same three things; `inside` names what else a reader can find in the picture. */
+/** `inside` says what to look for in that star's own sky. How the drawings were made is the same for all, and stands behind a line that opens. */
 const drawnSky = (name: string, constellation: string, alt: string, inside: string): OpenPhoto => ({
   name: `The sky round ${name}`, width: 2560, height: 1240, tallWidth: 1170, tallHeight: 1330, widest: 2.0645, under: .12, at: '50% 50%', middle: [.62, .46], shade: .8, reach: '40vw',
   alt, kind: 'diagram', kindSays: 'A drawing of the real sky.',
-  caption: `${name} in the constellation ${constellation}, with every star in our records drawn in its true place. North is at the top. A brighter star is drawn bigger, and ${name}’s glow is made larger than the rest. ${inside}`,
-  credit: 'Drawn by Heliocodex from the HYG star database, CC BY-SA 4.0, over the Milky Way’s glow from a panorama by ESO/S. Brunier, CC BY 4.0. The drawing is CC BY-SA 4.0', source: 'https://www.eso.org/public/images/eso0932a/', licenceRead: '2026-12-25',
+  caption: inside,
+  how: `Every star in our records in this part of ${constellation} and round it is drawn in its true place, with north at the top. A brighter star is drawn bigger, and ${name}’s glow is made larger than the rest.`,
+  credit: 'Heliocodex, from the HYG star database, CC BY-SA 4.0, and a panorama by ESO/S. Brunier, CC BY 4.0. The drawing is CC BY-SA 4.0', source: 'https://www.eso.org/public/images/eso0932a/', licenceRead: '2026-12-25',
   sky: name.toLowerCase(),
 });
 /** Famous stars, by the id in their address. One with a real picture of its face opens on it; the others open on the sky they stand in. */
@@ -867,18 +872,20 @@ export const STAR_OPENINGS: Record<string, OpenPhoto> = {
     changed: 'enlarged, with the background darkened to black',
   },
   'rigil-kentaurus': {
-    name: 'Alpha Centauri A and B', width: 2560, height: 1656, tallWidth: 1170, tallHeight: 1000, widest: 1.546, under: 0.3, at: '50% 50%', middle: [.32, .47], shift: .1, ball: true,
+    labels: { wide: [['Rigil Kentaurus', 1250, 1110], ['Toliman', 2060, 1140]], tall: [['Rigil Kentaurus', 468, 760], ['Toliman', 900, 770]] },
+    name: 'Alpha Centauri A and B, with A in the middle', width: 2560, height: 1656, tallWidth: 1170, tallHeight: 1000, widest: 1.546, under: 0.3, at: '50% 50%', middle: [.49, .48], shift: .1, ball: true,
     alt: 'Two brilliant stars side by side on black, each with four long spikes of light.',
     kind: 'photograph', kindSays: 'A photograph.',
-    caption: 'Alpha Centauri A, also called Rigil Kentaurus, on the left, and B, called Toliman, on the right, by the Hubble Space Telescope. The spikes are made inside the telescope. It was taken through a blue filter and an infrared one, so the colours are not quite what an eye would see.',
+    caption: 'Rigil Kentaurus, also called Alpha Centauri A, by the Hubble Space Telescope, with its companion Toliman to the right. The spikes are made inside the telescope. It was taken through a blue filter and an infrared one, so the colours are not quite what an eye would see.',
     credit: 'ESA/Hubble & NASA, CC BY 4.0', source: 'https://esahubble.org/images/potw1635a/', licenceRead: '2026-12-25',
     changed: 'enlarged, with the background darkened to black',
   },
   'toliman': {
-    name: 'Alpha Centauri A and B', width: 2560, height: 1656, tallWidth: 1170, tallHeight: 1000, widest: 1.546, under: 0.3, at: '50% 50%', middle: [.52, .5], shift: .1, ball: true,
+    labels: { wide: [['Toliman', 1310, 1140], ['Rigil Kentaurus', 540, 1110]], tall: [['Toliman', 702, 770], ['Rigil Kentaurus', 270, 760]] },
+    name: 'Alpha Centauri A and B, with B in the middle', width: 2560, height: 1656, tallWidth: 1170, tallHeight: 1000, widest: 1.546, under: 0.3, at: '50% 50%', middle: [.51, .5], shift: .1, ball: true,
     alt: 'Two brilliant stars side by side on black, each with four long spikes of light.',
     kind: 'photograph', kindSays: 'A photograph.',
-    caption: 'Alpha Centauri A, also called Rigil Kentaurus, on the left, and B, called Toliman, on the right, by the Hubble Space Telescope. The spikes are made inside the telescope. It was taken through a blue filter and an infrared one, so the colours are not quite what an eye would see.',
+    caption: 'Toliman, also called Alpha Centauri B, by the Hubble Space Telescope, with its larger companion Rigil Kentaurus to the left. The spikes are made inside the telescope. It was taken through a blue filter and an infrared one, so the colours are not quite what an eye would see.',
     credit: 'ESA/Hubble & NASA, CC BY 4.0', source: 'https://esahubble.org/images/potw1635a/', licenceRead: '2026-12-25',
     changed: 'enlarged, with the background darkened to black',
   },
@@ -898,25 +905,25 @@ export const STAR_OPENINGS: Record<string, OpenPhoto> = {
     credit: 'NASA/JPL-Caltech', source: 'https://images.nasa.gov/details/PIA16604', licenceRead: '2026-12-25',
     changed: 'cropped and cut down in size',
   },
-  vega: drawnSky('Vega', 'Lyra', 'A dark sky full of stars with Vega shining white, brighter than all the rest, and the cloudy band of the Milky Way running down the left.', 'Lyra is the small lopsided box below it. The cloudy light on the left is the Milky Way.'),
-  arcturus: drawnSky('Arcturus', 'Boötes', 'A dark sky full of stars with Arcturus shining brightest, its glow faintly orange.', 'Boötes is the tall kite above it, and Arcturus is the point at its foot.'),
-  canopus: drawnSky('Canopus', 'Carina', 'A dark sky full of stars with Canopus shining brightest, and the cloudy light of the Milky Way on the left.', 'Only Sirius looks brighter in the whole night sky. The cloudy light on the left is the Milky Way.'),
-  capella: drawnSky('Capella', 'Auriga', 'A dark sky full of stars with Capella shining brightest, at one corner of a ring of lines.', 'Auriga is the uneven ring of stars that Capella belongs to.'),
-  rigel: drawnSky('Rigel', 'Orion', 'A dark sky full of stars with Rigel shining brightest, below and to the right of three stars in a short row.', 'The three stars in a short row above it are Orion’s belt.'),
-  procyon: drawnSky('Procyon', 'Canis Minor', 'A dark sky full of stars with Procyon shining brightest, joined by one short line to a star beside it.', 'The whole of Canis Minor is drawn here as one line, from Procyon to Gomeisa.'),
-  achernar: drawnSky('Achernar', 'Eridanus', 'A dark sky full of stars with Achernar shining brightest, in a part of the sky with few other bright stars.', 'Eridanus is a river of stars, and Achernar is the end of it.'),
-  hadar: drawnSky('Hadar', 'Centaurus', 'A dark sky full of stars with Hadar shining brightest, with the bright pair Alpha Centauri beside it and the Milky Way behind.', 'The bright star to its left is Alpha Centauri, the nearest star system to the Sun. The cloudy light is the Milky Way.'),
-  altair: drawnSky('Altair', 'Aquila', 'A dark sky full of stars with Altair shining brightest, with a star close by on either side and the Milky Way behind.', 'The two stars close on either side of it are Tarazed and Alshain. The cloudy light is the Milky Way.'),
-  acrux: drawnSky('Acrux', 'Crux', 'A dark sky full of stars with Acrux shining brightest, at the foot of a small cross.', 'Crux is the Southern Cross, and Acrux is the star at its foot. The dark patch in the Milky Way beside it is a cloud of dust, the Coalsack.'),
-  aldebaran: drawnSky('Aldebaran', 'Taurus', 'A dark sky full of stars with Aldebaran shining brightest, its glow orange, at one end of a small V of stars.', 'The small V of stars beside it is the Hyades cluster. Aldebaran only looks like part of it: it is less than half as far away.'),
-  spica: drawnSky('Spica', 'Virgo', 'A dark sky full of stars with Spica shining brightest, at the lower end of a sprawling figure of lines.', 'Virgo is the sprawling figure above it.'),
-  pollux: drawnSky('Pollux', 'Gemini', 'A dark sky full of stars with Pollux shining brightest, with Castor, nearly as bright, above and to its right.', 'The bright star above it is Castor, the other twin of Gemini.'),
-  deneb: drawnSky('Deneb', 'Cygnus', 'A dark sky full of stars with Deneb shining brightest, at one end of a large cross, with the Milky Way running behind.', 'Cygnus is the swan, and Deneb is its tail. It flies along the Milky Way.'),
-  regulus: drawnSky('Regulus', 'Leo', 'A dark sky full of stars with Regulus shining brightest, at the foot of a hook of stars.', 'The hook of stars above it is the lion’s head and mane, often called the Sickle.'),
-  castor: drawnSky('Castor', 'Gemini', 'A dark sky full of stars with Castor shining brightest, with Pollux, a little brighter in truth, below and to its left.', 'The bright star below it is Pollux, the other twin of Gemini.'),
+  vega: drawnSky('Vega', 'Lyra', 'A dark sky full of stars with Vega shining white, brighter than all the rest, and the cloudy band of the Milky Way running down the left.', 'Lyra is the small lopsided box of stars below Vega. The cloudy light on the left is the Milky Way.'),
+  arcturus: drawnSky('Arcturus', 'Boötes', 'A dark sky full of stars with Arcturus shining brightest, its glow faintly orange.', 'Boötes is a tall kite of stars, and Arcturus is the point at its foot.'),
+  canopus: drawnSky('Canopus', 'Carina', 'A dark sky full of stars with Canopus shining brightest, and the cloudy light of the Milky Way on the left.', 'Only Sirius looks brighter than Canopus in the whole night sky. The cloudy light on the left is the Milky Way.'),
+  capella: drawnSky('Capella', 'Auriga', 'A dark sky full of stars with Capella shining brightest, at one corner of a ring of lines.', 'Capella is the brightest star in the uneven ring that makes Auriga.'),
+  rigel: drawnSky('Rigel', 'Orion', 'A dark sky full of stars with Rigel shining brightest, below and to the right of three stars in a short row.', 'Rigel is one of Orion’s feet. The three stars in a short row above it are his belt.'),
+  procyon: drawnSky('Procyon', 'Canis Minor', 'A dark sky full of stars with Procyon shining brightest, joined by one short line to a star beside it.', 'Canis Minor is hardly more than two stars: one line runs from Procyon to Gomeisa.'),
+  achernar: drawnSky('Achernar', 'Eridanus', 'A dark sky full of stars with Achernar shining brightest, in a part of the sky with few other bright stars.', 'Eridanus is a long river of stars, and Achernar marks the end of it.'),
+  hadar: drawnSky('Hadar', 'Centaurus', 'A dark sky full of stars with Hadar shining brightest, with the bright pair Alpha Centauri beside it and the Milky Way behind.', 'The bright star to the left of Hadar is Alpha Centauri, the nearest star system to the Sun. The cloudy light is the Milky Way.'),
+  altair: drawnSky('Altair', 'Aquila', 'A dark sky full of stars with Altair shining brightest, with a star close by on either side and the Milky Way behind.', 'Altair stands between two fainter stars, Tarazed and Alshain. The cloudy light is the Milky Way.'),
+  acrux: drawnSky('Acrux', 'Crux', 'A dark sky full of stars with Acrux shining brightest, at the foot of a small cross.', 'Acrux is the foot of the Southern Cross. The dark patch in the Milky Way beside it is a cloud of dust, the Coalsack.'),
+  aldebaran: drawnSky('Aldebaran', 'Taurus', 'A dark sky full of stars with Aldebaran shining brightest, its glow orange, at one end of a small V of stars.', 'The small V of stars beside Aldebaran is the Hyades cluster. Aldebaran only looks like part of it: it is less than half as far away.'),
+  spica: drawnSky('Spica', 'Virgo', 'A dark sky full of stars with Spica shining brightest, at the lower end of a sprawling figure of lines.', 'Spica is the brightest star of Virgo, the sprawling figure above it.'),
+  pollux: drawnSky('Pollux', 'Gemini', 'A dark sky full of stars with Pollux shining brightest, with Castor, nearly as bright, above and to its right.', 'Pollux is one of the twins of Gemini. The bright star above it is Castor, the other.'),
+  deneb: drawnSky('Deneb', 'Cygnus', 'A dark sky full of stars with Deneb shining brightest, at one end of a large cross, with the Milky Way running behind.', 'Deneb is the tail of Cygnus, the swan, which flies along the Milky Way.'),
+  regulus: drawnSky('Regulus', 'Leo', 'A dark sky full of stars with Regulus shining brightest, at the foot of a hook of stars.', 'The hook of stars above Regulus is the lion’s head and mane, often called the Sickle.'),
+  castor: drawnSky('Castor', 'Gemini', 'A dark sky full of stars with Castor shining brightest, with Pollux, a little brighter in truth, below and to its left.', 'Castor is one of the twins of Gemini. The bright star below it is Pollux, the other.'),
   bellatrix: drawnSky('Bellatrix', 'Orion', 'A dark sky full of stars with Bellatrix shining brightest, at one shoulder of Orion, above three stars in a short row.', 'Bellatrix marks one of Orion’s shoulders, and Betelgeuse, to its left, marks the other.'),
-  polaris: drawnSky('Polaris', 'Ursa Minor', 'A dark sky full of stars with Polaris shining brightest, at the end of a line of fainter stars.', 'Polaris stands almost over the Earth’s north pole, so the whole sky seems to turn round it. Ursa Minor is the small figure it ends.'),
+  polaris: drawnSky('Polaris', 'Ursa Minor', 'A dark sky full of stars with Polaris shining brightest, at the end of a line of fainter stars.', 'Polaris stands almost over the Earth’s north pole, so the whole sky seems to turn round it. It ends the small figure of Ursa Minor.'),
   algol: drawnSky('Algol', 'Perseus', 'A dark sky full of stars with Algol shining brightest, in the middle of a branching figure.', 'Algol fades to about a third of its usual light for a few hours every 2.87 days, when a dimmer star passes in front of it.'),
-  mizar: drawnSky('Mizar', 'Ursa Major', 'A dark sky full of stars with Mizar shining brightest, in the handle of the Plough.', 'It is the middle star of the three in the handle of the Plough.'),
-  albireo: drawnSky('Albireo', 'Cygnus', 'A dark sky full of stars with Albireo shining brightest, at the foot of a large cross, with the Milky Way running behind.', 'Cygnus is the swan, and Albireo is its beak. The cloudy light is the Milky Way.'),
+  mizar: drawnSky('Mizar', 'Ursa Major', 'A dark sky full of stars with Mizar shining brightest, in the handle of the Plough.', 'Mizar is the middle star of the three in the handle of the Plough.'),
+  albireo: drawnSky('Albireo', 'Cygnus', 'A dark sky full of stars with Albireo shining brightest, at the foot of a large cross, with the Milky Way running behind.', 'Albireo is the beak of Cygnus, the swan. The cloudy light is the Milky Way.'),
 };

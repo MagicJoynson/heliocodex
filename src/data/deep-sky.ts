@@ -22,8 +22,8 @@ export interface DeepSky {
   /** distance in light years, for sorting the Messier table; the cell holds the figure as written */
   ly?: number;
   cells: DeepSkyCell[];
-  /** `view`: a close view cut from the photograph, set beside the words. `then`: a second passage, across a second view. */
-  chapters: { title: string; paras: string[]; view?: CloseView; then?: { paras: string[]; view: CloseView } }[];
+  /** `map`: a star map with the object ringed, for `ra` and `dec` in degrees; `near` are the stars the words send the reader to, `lines` other constellations drawn for guidance. `view`: a close view cut from the photograph, set beside the words. `then`: a second passage, across a second view. */
+  chapters: { title: string; paras: string[]; view?: CloseView; then?: { paras: string[]; view: CloseView }; map?: { ra: number; dec: number; label: string; near: string[]; lines?: string[] } }[];
   /** Parts of the record that are not written yet. Each is listed on the page with a dashed ring. */
   pending?: string[];
   /** What is not settled, drawn only from what this record already says. Shown as the standard "What is still unknown" section. */
@@ -309,20 +309,20 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'whirlpool-galaxy',
-    checked: { what: 'Distance and brightness', on: '24 December 2026' },
+    checked: { what: 'Distance', on: '25 December 2026', by: 'the papers' },
     name: 'The Whirlpool Galaxy',
     kind: 'Spiral galaxy',
-    summary: 'The Whirlpool Galaxy (M51) is a spiral galaxy about 31 million light years away in Canes Venatici, seen face on, with a smaller galaxy at the end of one arm.',
+    summary: 'The Whirlpool Galaxy (M51) is a spiral galaxy about 28 million light years away in Canes Venatici, seen face on, with a smaller galaxy at the end of one arm.',
     lead: 'A spiral galaxy seen square on, so that its arms show as clearly as in a drawing.',
     constellation: 'Canes Venatici',
     m: 51,
-    ly: 25000000,
+    ly: 28000000,
     also: 'M51 Messier 51 NGC 5194 NGC 5195 spiral',
     cells: [
       {
-        key: 'distance', value: 'About 31', unit: 'million light years',
-        note: 'NASA’s figure. ESA/Hubble, which released the photograph, gives 25 million, so the two sources differ.',
-        prov: { measure: 'Distance to the galaxy', kind: 'Measured, and the sources disagree', also: 'ESA/Hubble, heic0506a: 25 million light years', unc: 'Neither page states an uncertainty', source: 'NASA, Hubble Messier catalog, Messier 51', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-51/', updated: '26 August 2026', checked: '24 December 2026' },
+        key: 'distance', value: 'About 28', unit: 'million light years',
+        note: 'Measured in 2016 from its brightest old red stars, give or take 1.4 million. A 2023 study that used pulsing stars and an exploded star makes it 24.5 million, so it is not settled.',
+        prov: { measure: 'Distance to the galaxy', kind: 'Measured, and the studies disagree', also: 'Csörnyei and others 2023: 7.50 ± 0.24 megaparsecs, about 24.5 million light years. NASA’s page says 31 million and ESA/Hubble’s 25 million, with no error given', unc: '8.58 ± 0.44 megaparsecs, as given with every source of error by the same team in 2017', source: 'McQuinn and others 2016, Astrophysical Journal 826, 21', url: 'https://arxiv.org/abs/1606.04120', updated: '2016', checked: '25 December 2026' },
       },
       { key: 'type', value: 'Spiral', note: 'A grand-design spiral seen face on, with two clear arms. A smaller galaxy, NGC 5195, sits at the end of one arm.' },
       { key: 'seen', value: 'Small telescope', note: 'Its apparent magnitude is 8.4, which is fainter than the stars you can see by eye. NASA says a small telescope shows it most easily during May.' },
@@ -338,8 +338,9 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'How far, and how we know',
         paras: [
-          'NASA puts the Whirlpool about 31 million light years away. ESA/Hubble, which released the photograph, says 25 million. Each is given as a measured distance and they differ, so this page uses NASA’s figure and says that it does.',
-          'Either way, the light in the picture set out millions of years before it reached the telescope.',
+          'About 28 million light years. A team led by Kristen McQuinn measured it with Hubble and published the result in 2016. They looked for the brightest old red stars in the galaxy. Such stars all reach nearly the same greatest brightness, so how faint they look tells you how far off they are. With every source of error counted, the figure could be out by about 1.4 million light years.',
+          'Older figures ran from 16 to 40 million, because many came from methods that suit this galaxy badly. In 2023 another team, led by Géza Csörnyei, used pulsing stars called Cepheids and a star that exploded in 2005. They got 24.5 million, give or take 0.8 million, and could not fully explain the gap. NASA’s page still says 31 million.',
+          'Whichever is right, the light in the picture set out more than 20 million years before it reached the telescope.',
         ],
       },
       {
@@ -378,18 +379,20 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'What is still unknown',
         paras: [
-          'Two things on this page are not settled. The first is the distance: NASA says 31 million light years and ESA/Hubble says 25 million.',
-          'The second is why the arms are so prominent. Both agencies say only that some astronomers think the close encounter with NGC 5195 is the reason.',
+          'Two things on this page are not settled. The first is the distance: the two most careful recent measurements give 28 and 24.5 million light years.',
+          'The second is why the arms are so prominent. NASA and ESA/Hubble say only that some astronomers think the close encounter with NGC 5195 is the reason.',
         ],
       },
       {
         title: 'Where it is in the sky',
         paras: [
-          'The Whirlpool is in Canes Venatici. The centre of the Hubble picture is at right ascension 13h 29m 52.3s and declination +47° 12′ 47″, according to ESA/Hubble’s data for the image. The picture covers a patch of sky 9.6 by 6.6 arcminutes.',
+          'Start from Alkaid, the star at the end of the Plough’s handle. The Whirlpool is about three and a half degrees from it, seven times the width of the full Moon, roughly in the direction of Cor Caroli.',
+          'It is high up on spring evenings in the north, and from Britain it never sets. NASA says a small telescope shows it best in May.',
+          'The centre of the Hubble picture is at right ascension 13h 29m 52.3s and declination +47° 12′ 47″, according to ESA/Hubble. It covers a patch of sky 9.6 by 6.6 arcminutes, about a third of the width of the full Moon.',
         ],
+        map: { ra: 202.468, dec: 47.213, label: 'The Whirlpool', near: ['Alkaid', 'Cor Caroli', 'Mizar', 'Alioth'], lines: ['Ursa Major'] },
       },
     ],
-    pending: ['Its place in your sky tonight'],
     photo: {
       src: '/img/learn/whirlpool-m51-hubble.jpg', width: 1100, height: 763,
       alt: 'A spiral galaxy seen face on, with two long arms lined with pink and blue, and a smaller yellow galaxy at the end of one arm.',
@@ -397,6 +400,8 @@ export const DEEP_SKY: DeepSky[] = [
     },
     lessons: ['kinds-of-galaxy', 'how-galaxies-form-and-change'],
     sources: [
+      { label: 'McQuinn and others 2016, The distance to M51', url: 'https://arxiv.org/abs/1606.04120' },
+      { label: 'Csörnyei and others 2023, Independent and precise distances to M51', url: 'https://arxiv.org/abs/2305.13943' },
       { label: 'ESA/Hubble, heic0506a', url: 'https://esahubble.org/images/heic0506a/' },
       { label: 'NASA, Hubble Messier catalog, Messier 51', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-51/' },
     ],
@@ -995,8 +1000,8 @@ export const DEEP_SKY: DeepSky[] = [
     id: 'cigar-galaxy',
     checked: { what: 'Distance', on: '24 December 2026' },
     name: 'The Cigar Galaxy',
-    kind: 'Galaxy',
-    summary: 'The Cigar Galaxy (M82) is a galaxy about 12 million light years away in the constellation Ursa Major, found by Johann Elert Bode in 1774.',
+    kind: 'Starburst galaxy',
+    summary: 'The Cigar Galaxy (M82) is a starburst galaxy about 12 million light years away in the constellation Ursa Major, found by Johann Elert Bode in 1774.',
     lead: 'The neighbour of Messier 81, with red plumes of glowing hydrogen streaming out of its centre.',
     constellation: 'Ursa Major',
     m: 82,
@@ -1004,7 +1009,7 @@ export const DEEP_SKY: DeepSky[] = [
     also: 'M82 Messier 82 Cigar Galaxy Ursa Major Bode',
     cells: [
       { key: 'distance', value: '12', unit: 'million light years', note: 'Both NASA and ESA/Hubble give this figure.' },
-      { key: 'type', value: 'Galaxy', note: 'NASA’s Messier catalogue lists it as a spiral galaxy.' },
+      { key: 'type', value: 'Starburst', note: 'A galaxy making stars unusually fast. NASA’s Messier catalogue lists it as a spiral seen from the side.' },
       { key: 'found', label: 'Found', value: '1774', note: 'By the German astronomer Johann Elert Bode, NASA says. He found its neighbour M81 the same year.' },
     ],
     chapters: [
@@ -5233,8 +5238,15 @@ export const DEEP_SKY: DeepSky[] = [
           'ESO’s own releases round the distance to 26,000 and to 27,000 light years, and the GRAVITY paper says a systematic error of about 30 parsecs remains. What causes the flares is not settled either.',
         ],
       },
+      {
+        title: 'Where it is in the sky',
+        paras: [
+          'No telescope for the eye will show it, but you can look towards it. It lies just off the spout of the Teapot, the best-known shape in Sagittarius, about four and a half degrees from Alnasl, the star at the tip, on the side towards Antares.',
+          'The thickest part of the Milky Way is there. From Britain it stays within about ten degrees of the southern horizon, on summer nights. From southern Africa or Australia it passes nearly overhead.',
+        ],
+        map: { ra: 266.4168, dec: -29.0078, label: 'Sagittarius A*', near: ['Alnasl', 'Antares'], lines: ['Scorpius'] },
+      },
     ],
-    pending: ['Its place in your sky tonight'],
     photo: {
       src: '/img/learn/sagittarius-a-star-eht.jpg', width: 1200, height: 1200,
       alt: 'A fuzzy orange-yellow ring of glowing gas on a black background, with a dark centre.',
@@ -5247,6 +5259,7 @@ export const DEEP_SKY: DeepSky[] = [
     },
     lessons: ['what-a-black-hole-is', 'the-centre-of-the-galaxy', 'the-event-horizon'],
     sources: [
+      { label: 'Reid and Brunthaler 2004: its place in the sky', url: 'https://arxiv.org/abs/astro-ph/0408107' },
       { label: 'GRAVITY Collaboration 2022, Astronomy & Astrophysics 657, L12: the distance and mass from four stars', url: 'https://arxiv.org/abs/2112.07478' },
       { label: 'GRAVITY Collaboration 2020, Astronomy & Astrophysics 636, L5: Schwarzschild precession of S2', url: 'https://arxiv.org/abs/2004.07187' },
       { label: 'EHT Collaboration 2022, Astrophysical Journal Letters 930, L12: the ring and the mass', url: 'https://arxiv.org/abs/2311.08680' },
