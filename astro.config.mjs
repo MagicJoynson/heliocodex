@@ -45,6 +45,17 @@ function sourcesOf(url) {
 // The equation styles name about 140 classes and our equations use about 40, listed in src/lib/maths-classes.json. Rules for
 // the rest are taken out too. check-weight fails, and names the class to add, if a lesson starts to use another.
 const mathsClasses = new Set(JSON.parse(readFileSync('src/lib/maths-classes.json', 'utf8')));
+const list = (...faces) => new RegExp(faces.map((f) => (f.includes(' ') || /^[A-Z]/.test(f) ? `['"]?${f}['"]?` : f)).join('\\s*,\\s*') + '(?![\\w-]|\\s*,)', 'g');
+const SERIF_LIST = list('Spectral', 'Spectral Fallback', 'Georgia', 'serif');
+const MONO_LIST = /['"]?IBM Plex Mono['"]?\s*,\s*['"]?Plex Fallback['"]?\s*,\s*ui-monospace\s*,\s*monospace(?![\w-]|\s*,)/g;
+const SCOPE = /data-astro-cid-([a-z0-9]{5})([a-z0-9]{3})/g;
+const scopes = new Map();
+const short = (_, name, rest) => {
+  // two components sharing a short name would share their styles: stop the build if it ever happens
+  if ((scopes.get(name) ?? rest) !== rest) throw new Error(`Two style scopes begin ${name}: lengthen the short name in astro.config.mjs`);
+  scopes.set(name, rest);
+  return `data-z${name}`;
+};
 const woff2Only = {
   postcssPlugin: 'woff2-only',
   AtRule: {
@@ -55,20 +66,36 @@ const woff2Only = {
     },
   },
   Rule: (rule) => {
+    // the same short names as the markup gets from shortScopes, below
+    if (rule.selector.includes('data-astro-cid-')) rule.selector = rule.selector.replace(SCOPE, short);
     if (!/katex\.min\.css/.test(rule.source?.input.file ?? '')) return;
     const kept = rule.selectors.filter((sel) => [...sel.replace(/:not\([^)]*\)/g, '').matchAll(/\.([\w-]+)/g)].every(([, name]) => mathsClasses.has(name)));
     if (!kept.length) rule.remove();
     else if (kept.length < rule.selectors.length) rule.selectors = kept;
   },
   Declaration: {
+    // The reading face and the figures face are named in full some hundreds of times. src/styles/global.css, which every
+    // page loads, holds each list once as --serif and --mono, so the built styles name those. Nothing changes on screen.
+    '*': (d) => {
+      if (d.prop === '--serif' || d.prop === '--mono' || d.parent?.name === 'font-face') return;
+      d.value = d.value.replace(SERIF_LIST, 'var(--serif)').replace(MONO_LIST, 'var(--mono)');
+    },
     src: (d) => { d.value = d.value.replace(/,\s*url\([^)]*\.(?:woff|ttf)['"]?\)\s*format\((['"]?)(?:woff|truetype)\1\)/g, ''); },
   },
+};
+
+// Astro ties a component's styles to its markup with an attribute 23 letters long, repeated on every selector. A short one
+// does the same work. The markup and the styles pass through here alike, so the two cannot disagree.
+const shortScopes = {
+  name: 'short-scopes',
+  enforce: 'post',
+  transform: (code) => (code.includes('data-astro-cid-') ? { code: code.replace(SCOPE, short), map: null } : null),
 };
 
 export default defineConfig({
   // The picture viewer stays a file of its own: written into the page it would need one more hash in the security header, which is nearly full.
   // So does the smallest maths face: written into the stylesheet, every equation page would carry it, and few use it.
-  vite: { css: { postcss: { plugins: [woff2Only] } }, build: { assetsInlineLimit: (file) => (/OpenPhoto|KaTeX_/.test(file) ? false : undefined) } },
+  vite: { plugins: [shortScopes], css: { postcss: { plugins: [woff2Only] } }, build: { assetsInlineLimit: (file) => (/OpenPhoto|KaTeX_/.test(file) ? false : undefined) } },
   site: 'https://heliocodex.com',
   output: 'static',
   trailingSlash: 'never',
