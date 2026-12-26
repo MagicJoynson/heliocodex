@@ -12,6 +12,9 @@ import { recordLd } from '../../lib/site';
 import CloserLook from '../../components/CloserLook.astro';
 import OpenPhoto from '../../components/OpenPhoto.astro';
 import { OPEN_PHOTOS } from '../../data/open-photos';
+import PLACES from '../../data/deep-sky-places.json';
+import CONTENTS from '../../data/constellation-contents.json';
+import { needWords, type Need, type Pos } from '../../lib/sky/tonight';
 import '../../styles/record.css';
 import finderCss from '../../styles/finder.css?inline';
 import { finderAt } from '../../lib/sky/con-map';
@@ -39,6 +42,16 @@ const readFrom = () => {
   const papers = read.filter((h) => h === 'arxiv.org').length;
   return [names.length ? `${names.join(' and ')} page${pages > 1 ? 's' : ''}` : '', papers ? `the paper${papers > 1 ? 's' : ''}` : ''].filter(Boolean).join(' and ');
 };
+// tonight's sky: where the object is, and what it takes to see it (both as the constellation pages have them)
+const pos = (PLACES as unknown as Record<string, number[]>)[d.id].slice(0, 2) as Pos;
+const need = (Object.values(CONTENTS as Record<string, { id: string; need: string }[]>).flat().find((x) => x.id === d.id)?.need ?? 'telescope') as Need;
+const seeing = d.chapters.find((c) => c.title === 'How to see it' || c.title === 'Seeing it');
+// where the page's own words already say what it takes to see it, the line about tonight does not say it again
+const said = !!seeing && /\beye|binocular|telescope/i.test(seeing.paras.join(' '));
+const tonight = JSON.stringify({ id: d.id, pos, need, said, thin: /spread thinly/.test(seeing?.paras.join(' ') ?? '') });
+// a galaxy or nebula looks nothing like its photograph to the eye: said once, unless the page already says it
+const smudge = need !== 'radio' && /galaxy|nebula/i.test(d.kind) && !/smudge/i.test(d.lead + JSON.stringify(d.chapters));
+const SMUDGE = 'Expect a soft grey smudge, not the colour and detail of our photograph.';
 const crumbs: [string, string][] = [['Galaxies and nebulae', '/deep-sky']];
 // an object known by a name says its catalogue number in the line under it
 const kindLine = `${d.m && !d.name.startsWith('Messier') ? `Messier ${d.m}, ${d.kind.charAt(0).toLowerCase()}${d.kind.slice(1)}` : d.kind} in ${d.constellation}`;
@@ -48,7 +61,7 @@ const opens = OPEN_PHOTOS[d.id]; // the photograph this page opens on, across th
 const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 // a record with several parts lists them beside its data sheet; a part still being written gets a dashed ring
 const contents = [...d.chapters.map((c) => ({ title: c.title, id: slug(c.title), done: true })), ...(d.unknown?.length && !d.chapters.some((c) => c.title === 'What is still unknown') ? [{ title: 'What is still unknown', id: 'what-is-still-unknown', done: true }] : []), ...(d.pending ?? []).map((t) => ({ title: t, id: slug(t), done: false }))];
-const bar = barHtml({ story: d.chapters.length ? `#${slug(d.chapters[0].title)}` : null, data: '#data', chart: d.atlas ?? chartFor(d.id), go: d.go, lessons, lessonsAt: '#lessons' }, d.name);
+const bar = barHtml({ story: d.chapters.length ? `#${slug(d.chapters[0].title)}` : null, data: '#data', chart: d.atlas ?? chartFor(d.id), go: d.go, sky: need === 'radio' ? null : `/sky#at=${pos[0]},${pos[1]}&pick=dso:${d.id}`, lessons, lessonsAt: '#lessons' }, d.name);
 const showContents = d.chapters.length >= 3 || (d.pending ?? []).length > 0;
 ---
 <Reading jsonld={recordLd({ path: `/deep-sky/${d.id}`, name: d.name, description: d.summary, kind: d.kind, trail: crumbs })} title={`${d.name}: ${d.kind.toLowerCase()}`} path={`/deep-sky/${d.id}`} description={d.summary}>
@@ -110,7 +123,9 @@ const showContents = d.chapters.length >= 3 || (d.pending ?? []).length > 0;
               <figcaption set:html={d.photo2.caption} />
             </figure>
           )}
+          {c === seeing && <div class="tonight" id="tonight" data-tonight={tonight}>{!said && <p>{needWords(need, d.id)}</p>}</div>}
           {c.paras.map((t) => <p>{t}</p>)}
+          {c === seeing && smudge && <p>{SMUDGE}</p>}
           {opens?.oldPhotoIn === c.title && (
             <figure class="op-second">
               <img src={d.photo.src} alt={d.photo.alt} width={d.photo.width} height={d.photo.height} loading="lazy" />
@@ -127,6 +142,15 @@ const showContents = d.chapters.length >= 3 || (d.pending ?? []).length > 0;
         )}
       </section>
     ))}
+    {!seeing && (
+      <section class="row" id="how-to-see-it">
+        <div class="hang"><h2>How to see it</h2></div>
+        <div class="prose">
+          <div class="tonight" id="tonight" data-tonight={tonight}><p>{needWords(need, d.id)}</p></div>
+          {smudge && <p>{SMUDGE}</p>}
+        </div>
+      </section>
+    )}
     {d.unknown && d.unknown.length > 0 && !d.chapters.some((c) => c.title === 'What is still unknown') && (
       <section class="row" id="what-is-still-unknown">
         <div class="hang"><h2>What is still unknown</h2></div>
@@ -149,7 +173,14 @@ const showContents = d.chapters.length >= 3 || (d.pending ?? []).length > 0;
   </article>
 </Reading>
 
+<script>
+  import { writeTonight } from '../../lib/sky/tonight-page';
+  for (const box of document.querySelectorAll<HTMLElement>('[data-tonight]')) writeTonight(box);
+</script>
+
 <style>
+  .tonight { margin-bottom: 1.2rem; scroll-margin-top: 90px; }
+  .tonight :global(.tonight-how) { font-size: .9375rem; color: var(--ink-faint); }
   /* a phone goes straight to the pictures: the list of parts took a whole screen */
   @media (max-width: 47.5em) { .rec-contents.few { display: none; } }
   .ds-checked { font: 300 .9375rem/1.5 var(--r-serif); color: var(--ink-faint); margin: .75rem 0 0; }

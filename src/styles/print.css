@@ -7,7 +7,7 @@
   html, body { background: #fff !important; color: #000 !important; }
   /* left off: furniture, canvases, motion, controls */
   .skip-to, .site-header, header.top, .site-menu, .wmenu, .site-footer, .altitude, #journey, #haze, #shade, #topfade, #arrive,
-  .story-stage, .tonight, .go3d, .go-see, .more-btn, .sky-hint, .sky-bar, .print-hide, 
+  .story-stage, .tonight:not([data-tonight]), .tonight-how, .go3d, .go-see, .more-btn, .sky-hint, .sky-bar, .print-hide, 
   button, canvas, iframe, video, nav[aria-label='Main'], .play, figure.video .play { display: none !important; }
   /* the story figures that need the canvas have a still caption; keep the words */
   *, *::before, *::after { animation: none !important; transition: none !important; text-shadow: none !important; box-shadow: none !important; }

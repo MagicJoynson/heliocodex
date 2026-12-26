@@ -71,7 +71,7 @@ export function mountMargin(engine: Engine): void {
   if (!tab || !panel) return;
   const tabs = [...panel.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
   const pane = (name: string) => $(`mp-${name}`);
-  const phone = matchMedia('(max-width: 760px)');
+  const phone = matchMedia('(max-width: 47.5em)');
 
   let open = false, current = 'here', ctx: Context | null = null, data: MarginData | null = null, loading: Promise<void> | null = null;
   let shownFor = '';

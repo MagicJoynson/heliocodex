@@ -37,9 +37,9 @@ body:has(.reading) { background: #0b0b0c; }
 .row.wide > .hang .note, .row.wide > .hang .about { margin: 0; max-width: 36rem; }
 .row.wide > .hang .more { font: 400 1.0625rem/1.4 var(--serif); text-decoration: none; color: var(--accent); }
 .row.wide > .hang .more:hover { text-decoration: underline; }
-@media (min-width: 761px) { .row > .hang.sticks { position: sticky; top: calc(var(--header-h) + 1.5rem); align-self: start; } }
+@media (min-width: 47.5625em) { .row > .hang.sticks { position: sticky; top: calc(var(--header-h) + 1.5rem); align-self: start; } }
 /* on a small laptop the longest contents lists (Terms, Privacy) are taller than the window: they scroll on their own */
-@media (min-width: 761px) and (max-height: 920px) { .row > .hang.sticks { max-height: calc(100vh - var(--header-h) - 2.5rem); overflow-y: auto; padding-left: 4px; margin-left: -4px; } }
+@media (min-width: 47.5625em) and (max-height: 57.5em) { .row > .hang.sticks { max-height: calc(100vh - var(--header-h) - 2.5rem); overflow-y: auto; padding-left: 4px; margin-left: -4px; } }
 
 /* running prose from Markdown */
 .prose { font: 300 var(--fs-body)/1.65 var(--r-serif); color: var(--ink-soft); }
@@ -61,7 +61,7 @@ body:has(.reading) { background: #0b0b0c; }
 .table-scroll table:not(:has(th:nth-child(4))) { min-width: 20rem; }
 .table-scroll table:not(:has(th:nth-child(3))) { min-width: 0; }
 /* on a phone every table fits the column: cells wrap and sit closer, so no figure is hidden off to the right */
-@media (max-width: 560px) {
+@media (max-width: 35em) {
   .prose .table-scroll > table:not(.nofit) { min-width: 0; width: 100%; }
   /* a table too wide even then shows a soft edge on the side where more waits */
   .prose .table-scroll { background: linear-gradient(to right, #0b0b0c 30%, transparent) left / 2rem 100% no-repeat local, linear-gradient(to left, #0b0b0c 30%, transparent) right / 2rem 100% no-repeat local, radial-gradient(farthest-side at 0 50%, rgba(235,230,219,.22), transparent) left / .7rem 100% no-repeat scroll, radial-gradient(farthest-side at 100% 50%, rgba(235,230,219,.22), transparent) right / .7rem 100% no-repeat scroll; }
@@ -71,7 +71,7 @@ body:has(.reading) { background: #0b0b0c; }
   .table-scroll th:first-child, .table-scroll td:first-child { padding-inline-start: 0; }
 }
 /* a table whose rows become small blocks on a phone: the name and the count, then one line for each other cell */
-@media (max-width: 640px) {
+@media (max-width: 40em) {
   .prose table.stack, .stack tbody { display: block; }
   .stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .stack tr { display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--rule); }
@@ -82,7 +82,7 @@ body:has(.reading) { background: #0b0b0c; }
 }
 /* a table of numbers with short headings (the rest of each heading is there for screen readers) stays a
    table on a phone, so its headings are set narrower */
-@media (max-width: 560px) {
+@media (max-width: 35em) {
   .prose .table-scroll th:has(.vh), .prose .table-scroll thead:has(.vh) th { font-family: inherit; text-transform: none; letter-spacing: 0; padding-inline: .25rem; }
   .prose .table-scroll thead:has(.vh) th:first-child { padding-inline-start: 0; }
 }
@@ -107,7 +107,7 @@ body:has(.reading) { background: #0b0b0c; }
 
 .plain-list { list-style: none; margin: 0; padding: 0; }
 
-@media (max-width: 760px) {
+@media (max-width: 47.5em) {
   .row { grid-template-columns: minmax(0, 1fr); gap: .9rem; padding: 1.8rem 0 2.1rem; }
   .prose > table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .prose > table th, .prose > table td { white-space: nowrap; }
@@ -123,7 +123,7 @@ body:has(.reading-head.with-pic) { overflow-x: clip; }
   -webkit-mask-image: linear-gradient(to left, #000 35%, transparent), linear-gradient(to top, transparent, #000 35%); -webkit-mask-composite: source-in;
   mask-image: linear-gradient(to left, #000 35%, transparent), linear-gradient(to top, transparent, #000 35%); mask-composite: intersect;
   opacity: .85; }
-@media (max-width: 760px) {
+@media (max-width: 47.5em) {
   .reading-head.with-pic { min-height: 0; padding-top: 9rem; }
   .reading-head.with-pic::before { width: auto; left: calc(-1 * var(--gutter)); bottom: 45%; -webkit-mask-image: linear-gradient(to top, transparent, #000 60%); mask-image: linear-gradient(to top, transparent, #000 60%); opacity: .7; }
 }
@@ -182,7 +182,7 @@ body:has(.reading-head.with-pic) { overflow-x: clip; }
 @media print { .about-lesson > .about-in { display: block; } }
 
 /* a lesson page: a wider column and larger running text on a desktop, so a screen holds more of the lesson */
-@media (min-width: 1000px) {
+@media (min-width: 62.5em) {
   .reading:has(> .opener) { --margin-col: 12rem; --text-col: 46rem; }
   .reading:has(> .opener) .row .prose { font-size: 1.375rem; line-height: 1.5; }
 }
@@ -197,7 +197,7 @@ body:has(.reading-head.with-pic) { overflow-x: clip; }
 
 /* How reading pages use a wide window (HR-022). Lesson pages keep a layout of their own and are left out by :has(> .opener).
    The opening: the title on the left and what the page is for on the right, so neither half is empty. */
-@media (min-width: 1100px) {
+@media (min-width: 68.75em) {
   .reading > .reading-head:not(.with-pic, .own-head) { max-width: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 4rem; align-items: end; }
   .reading > .reading-head:not(.with-pic, .own-head) > * { grid-column: 2; }
   .reading > .reading-head:not(.with-pic, .own-head) > :is(.label:first-child, nav:first-child) { grid-column: 1 / -1; grid-row: 1; }
@@ -213,7 +213,7 @@ body:has(.reading-head.with-pic) { overflow-x: clip; }
   .reading:not(:has(> :is(.opener, .level))) .row.wide > .prose:has(> :nth-child(2)) { max-width: none; columns: 2; column-gap: 4rem; }
 }
 /* From here a row has room for two columns of text beside its heading. A part is short, so both columns are on screen at once. */
-@media (min-width: 1700px) {
+@media (min-width: 106.25em) {
   .reading:not(:has(> :is(.opener, .level))) .row:not(.wide, .with-side, .legal, .craft-row, .log-row, .pairs > *) { grid-template-columns: minmax(0, var(--margin-col)) minmax(0, 1fr); }
   .reading:not(:has(> :is(.opener, .level))) .row:not(.wide, .with-side, .legal, .craft-row, .log-row, .pairs > *) > .prose:has(> :nth-child(2)) { max-width: none; columns: 2; column-gap: 4rem; }
 }

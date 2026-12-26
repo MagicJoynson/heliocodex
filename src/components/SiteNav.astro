@@ -12,7 +12,7 @@ import '../styles/header.css';
     return (
       <div class="nav-item">
         <a class={g.id === 'explore' ? 'nav-top nav-3d' : 'nav-top'} href={g.href} aria-current={here ? 'page' : undefined}>{g.name}</a>
-        <div class="nav-panel">
+        <div class={g.sections.length > 7 ? 'nav-panel nav-long' : 'nav-panel'}>
           {g.sections.map((x) => <a href={x.href} data-outline={x.outline ? '' : undefined}><b>{x.label}</b><span>{x.about}</span></a>)}
         </div>
       </div>

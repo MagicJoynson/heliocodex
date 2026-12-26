@@ -77,7 +77,7 @@ const orbitOptions = orbitIds.map((id) => [id, id === 'sun' ? 'The Sun' : tidy(n
     <button type="button" class="reset" data-reset>Clear</button>
   </form>
   </details>
-  <script is:inline>if (matchMedia('(max-width: 760px)').matches && !location.search) document.querySelector('[data-fold]').open = false;</script>
+  <script is:inline>if (matchMedia('(max-width: 47.5em)').matches && !location.search) document.querySelector('[data-fold]').open = false;</script>
   <noscript><style>.cat-fold { display: none; }</style></noscript>
   <p class="cat-count" data-count role="status" aria-live="polite">{rows.length} worlds</p>
 
@@ -156,7 +156,7 @@ const orbitOptions = orbitIds.map((id) => [id, id === 'sun' ? 'The Sun' : tidy(n
     const p = new URLSearchParams(location.search);
     for (const n of NAMES) { const v = p.get(n); if (v !== null) { const f = field(n); f.value = v; if (f.value !== v) f.value = ''; } }
     (field('photo') as HTMLInputElement).checked = p.get('photo') === '1';
-    if (fold) { fold.hidden = false; if (matchMedia('(max-width: 760px)').matches && !location.search) fold.open = false; }
+    if (fold) { fold.hidden = false; if (matchMedia('(max-width: 47.5em)').matches && !location.search) fold.open = false; }
     form.addEventListener('input', () => apply());
     form.addEventListener('change', () => apply());
     document.querySelectorAll('[data-reset]').forEach((b) => b.addEventListener('click', () => { form.reset(); apply(); field('q').focus(); }));
@@ -202,7 +202,7 @@ const orbitOptions = orbitIds.map((id) => [id, id === 'sun' ? 'The Sun' : tidy(n
   .cat-none .reset { padding: 0 0 2px; min-height: 0; display: inline; }
   .cat-note { font: 300 .95rem/1.55 var(--r-serif); color: var(--ink-faint); max-width: 46rem; margin: 1.4rem 0 0; }
   .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  @media (max-width: 760px) {
+  @media (max-width: 47.5em) {
     .cat thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
     .cat, .cat tbody, .cat tr, .cat tbody th, .cat td { display: block; }
     /* a phone row is two lines, about 70 px: name and distance from the Sun, then kind, what it goes round and its width. Found and the 3D link are on the world's own page. */

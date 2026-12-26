@@ -88,6 +88,21 @@ const ways: { name: string; text: string; href: string }[] = [
     </div>
   </section>
 
+  <section class="otherworld" aria-labelledby="ow-h">
+    <div class="wrap ow">
+      <figure>
+        <a href="/exoplanets/pds-70-b" tabindex="-1" aria-hidden="true"><img src="/img/home/pds-70-b-760.jpg" width="1100" height="931" alt="An orange ring of dust round a star hidden behind a black dot, with one bright point, the planet, in the gap inside the ring." loading="lazy" decoding="async" /></a>
+        <figcaption class="cr"><b data-k="photograph">A photograph, in infrared light.</b> <span class="cap-credit">ESO/A. Müller et al., CC BY 4.0. Reduced in size.</span></figcaption>
+      </figure>
+      <div class="ow-t">
+        <h2 id="ow-h">That bright dot is a planet being made.</h2>
+        <p>PDS 70 b is about 370 light years away, still forming inside the disc of gas and dust round its young star. The star in the middle is masked so the planet can be seen.</p>
+        <p class="ow-go"><a href="/exoplanets/pds-70-b">Meet PDS 70 b</a></p>
+        <p class="ow-all"><a href="/exoplanets">All the planets round other stars</a></p>
+      </div>
+    </div>
+  </section>
+
   <section class="reach" aria-labelledby="reach-h">
     <div class="wrap">
       <h2 id="reach-h">Start at home. Keep going.</h2>
@@ -134,7 +149,7 @@ const ways: { name: string; text: string; href: string }[] = [
       <figcaption>
         <span class="swipe">Swipe sideways for the outer planets →</span>
         <b data-k="composite">A composite.</b>
-        The Sun and its eight planets in real spacecraft photographs, all drawn to one scale. The distances would never fit: at this size, Neptune would be <b id="nep">about 5 kilometres</b> off to the right. <a href="/explore">See it at true size and distance</a>.
+        The Sun and its eight planets in real spacecraft photographs, all drawn to one scale. The distances would never fit: at this size, Neptune would be <b id="nep">about 5 kilometres</b> off to the right. <a href="/explore?pull=1">See it at true size and distance</a>.
         <span class="cap-credit">Credit: NASA; Jupiter also ESA, A. Simon and M. H. Wong, CC BY 4.0. Each planet’s own page gives its full credit.</span>
       </figcaption>
     </figure>
@@ -202,6 +217,16 @@ const ways: { name: string; text: string; href: string }[] = [
   .ways { padding: clamp(56px, 8vw, 96px) 0 clamp(40px, 6vw, 72px); }
   .ss-head { padding: clamp(40px, 6vw, 72px) 0 clamp(8px, 2vw, 20px); border-top: 1px solid rgba(236,231,220,.1); }
   .reach h2, .look h2, .ways h2, .ss-head h2 { font: 350 clamp(1.8rem, 3.2vw, 2.7rem)/1.1 'Fraunces Variable', 'Fraunces Fallback', Georgia, serif; letter-spacing: -.015em; margin: 0; max-width: 20ch; text-wrap: balance; }
+  .otherworld { padding: clamp(56px, 8vw, 96px) 0 0; }
+  .ow { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
+  .ow figure { margin: 0; }
+  .ow img { display: block; width: 100%; height: auto; border-radius: 4px; }
+  .ow-t h2 { font: 350 clamp(1.8rem, 3.2vw, 2.7rem)/1.1 'Fraunces Variable', 'Fraunces Fallback', Georgia, serif; letter-spacing: -.015em; margin: 0; max-width: 18ch; text-wrap: balance; }
+  .ow-t p { margin: 1rem 0 0; font: 300 1.15rem/1.6 var(--serif); color: var(--ink-soft, var(--ink-faint)); max-width: 34rem; }
+  .ow-t a { color: var(--accent); display: inline-block; padding-block: 8px; }
+  .ow-t .ow-go a { font-size: 1.3rem; color: var(--ink); }
+  .ow-t .ow-all { margin-top: .4rem; font-size: 1.0625rem; }
+  @media (max-width: 47.5em) { .ow { grid-template-columns: minmax(0, 1fr); } }
   .credits { margin: 1rem 0 0; font: 300 .875rem/1.5 var(--serif); color: var(--ink-faint); max-width: 60rem; }
   .credits a { color: var(--accent); display: inline-block; padding-block: 2px; }
 
@@ -223,7 +248,7 @@ const ways: { name: string; text: string; href: string }[] = [
   .rp:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
   .rp-more { white-space: nowrap; position: absolute; z-index: 3; top: 10px; right: 10px; padding: 6px 11px; font: 400 1.0625rem/1.2 var(--serif); color: #ffd9a0; background: rgba(7,8,13,.7); border: 1px solid rgba(255,179,71,.5); border-radius: 999px; text-decoration: none; }
   .rp-more:hover, .rp-more:focus-visible { background: rgba(255,179,71,.2); }
-  @media (max-width: 860px) {
+  @media (max-width: 53.75em) {
     .reach-row { overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .5rem; }
     .reach-row li { flex: 0 0 78% !important; scroll-snap-align: start; }
     .reach-row .rp { height: 260px; }
@@ -243,8 +268,8 @@ const ways: { name: string; text: string; href: string }[] = [
   .lk-l { font: 400 .98rem/1.45 var(--serif); color: #e6e0d4; max-width: 32rem; }
   .lk:hover img, .lk:focus-visible img { transform: scale(1.03); }
   .lk:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
-  @media (min-width: 761px) and (max-width: 1100px) { .lkf .lk { min-height: 340px; } }
-  @media (max-width: 760px) {
+  @media (min-width: 47.5625em) and (max-width: 68.75em) { .lkf .lk { min-height: 340px; } }
+  @media (max-width: 47.5em) {
     .look-grid { grid-template-columns: minmax(0, 1fr); }
     .lkf:first-child { grid-row: auto; }
     .lkf .lk { min-height: 260px; }
@@ -259,7 +284,7 @@ const ways: { name: string; text: string; href: string }[] = [
   .ways-list i { font-style: normal; color: var(--accent); }
   .ways-list a:hover b, .ways-list a:focus-visible b { color: var(--accent); }
   .ways-list a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  @media (max-width: 760px) { .ways-list a { grid-template-columns: minmax(0, 1fr) auto; gap: .3rem 1rem; } .ways-list span { grid-column: 1 / -1; order: 3; } }
+  @media (max-width: 47.5em) { .ways-list a { grid-template-columns: minmax(0, 1fr) auto; gap: .3rem 1rem; } .ways-list span { grid-column: 1 / -1; order: 3; } }
 
   .home-hero { position: relative; overflow: hidden; background: #000; border-bottom: 1px solid rgba(236,231,220,.12); font-family: var(--serif); --ink: #ece7dc; --ink-soft: #d8d2c5; --ink-faint: #a8a296; --accent: #e9c48a; }
   .home-hero .label { font: 400 1.0625rem/1.5 var(--serif); color: var(--ink-faint); margin: 0 0 1.1rem; }
@@ -278,15 +303,17 @@ const ways: { name: string; text: string; href: string }[] = [
   .worlds a:hover span, .worlds a:focus-visible span { color: var(--accent); }
   /* the small planets are drawn at their true relative size: what can be pressed is never under 24 px */
   .worlds a { min-width: 24px; min-height: 24px; align-content: center; justify-content: center; }
+  /* full width, so a ring outside it would be off the screen: draw it just inside */
+  .family:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
   .family figcaption { position: relative; z-index: 2; font: italic 300 .95rem/1.5 var(--serif); color: var(--ink-soft); max-width: none; padding: 1rem var(--edge) 0; margin-left: 0; }
   .family figcaption > * { max-width: 34em; }
   .family figcaption > * , .family figcaption { text-wrap: pretty; }
   .swipe { display: none; }
-  @media (max-width: 760px) { .swipe { display: block; margin-bottom: .4rem; font: 400 .9375rem/1.4 var(--mono); letter-spacing: .04em; font-style: normal; color: var(--accent); } }
+  @media (max-width: 47.5em) { .swipe { display: block; margin-bottom: .4rem; font: 400 .9375rem/1.4 var(--mono); letter-spacing: .04em; font-style: normal; color: var(--accent); } }
   .family figcaption b { font-weight: 400; color: var(--ink-soft); }
   .family figcaption a { color: var(--ink-soft); text-decoration-color: rgba(233,196,138,.5); text-underline-offset: .18em; }
   /* on a phone all eight fit across, still to one scale; the small rocky planets' names alternate above and below */
-  @media (max-width: 760px) {
+  @media (max-width: 47.5em) {
     .family { --j: 11vw; }
     .strip { height: calc(var(--j) * 2.2); }
     .worlds { margin-left: var(--gutter); padding-right: 6px; gap: 3px; }
@@ -349,17 +376,18 @@ const ways: { name: string; text: string; href: string }[] = [
   .b-subj a:hover, .b-subj a:focus-visible { color: var(--accent); }
   .b-subj a:hover img, .b-subj a:focus-visible img { opacity: 1; }
   /* 18 cards: three or six across fill every row; four or five would leave a ragged last row */
-  @media (min-width: 1700px) { .b-subj { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
-  @media (max-width: 600px) { .b-subj { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem .8rem; } .b-subj img { aspect-ratio: 4 / 3; } }
-  @media (max-width: 860px) { .b-learn { grid-template-columns: minmax(0, 1fr); } .b-lead img { height: 11rem; } }
+  @media (min-width: 106.25em) { .b-subj { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+  @media (max-width: 37.5em) { .b-subj { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem .8rem; } .b-subj img { aspect-ratio: 4 / 3; } }
+  @media (max-width: 53.75em) { .b-learn { grid-template-columns: minmax(0, 1fr); } .b-lead img { height: 11rem; } }
   .b-moons { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: .9rem .8rem; }
-  @media (max-width: 1100px) { .b-moons { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 68.75em) { .b-moons { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .b-moons a { display: grid; justify-items: center; gap: .45rem; text-decoration: none; color: var(--ink); font: 400 .98rem/1.2 var(--r-serif); }
   .b-moons img { width: 5.4rem; height: 5.4rem; object-fit: cover; border-radius: 50%; display: block; }
   .b-moons a:hover { color: var(--accent); }
-  @media (max-width: 760px) { .band { grid-template-columns: minmax(0, 1fr); } .b-moons { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem .5rem; } .b-moons img { width: 4.2rem; height: 4.2rem; } .b-moons a { font-size: .9375rem; } }
+  @media (max-width: 47.5em) { .band { grid-template-columns: minmax(0, 1fr); } .b-moons { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem .5rem; } .b-moons img { width: 4.2rem; height: 4.2rem; } .b-moons a { font-size: .9375rem; } }
+  @media (max-width: 19em) { .b-moons { grid-template-columns: repeat(2, minmax(0, 1fr)); } .b-moons img { max-width: 100%; height: auto; aspect-ratio: 1; } }
 
   .home h2 { font: 300 clamp(1.8rem, 3.2vw, 2.7rem)/1.1 var(--r-serif); letter-spacing: -.015em; margin: .8rem 0 0; text-wrap: balance; }
 
-  @media (max-width: 760px) { .row { grid-template-columns: 1fr; } }
+  @media (max-width: 47.5em) { .row { grid-template-columns: 1fr; } }
 </style>

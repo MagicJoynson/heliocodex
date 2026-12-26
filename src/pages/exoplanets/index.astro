@@ -1,107 +1,121 @@
 ---
-// The way into the planets round other stars: grouped by what makes a reader want to see them, one world large
-// in each group. A globe is our drawing and a square picture is a photograph; every one says which.
+// The way into the planets round other stars: grouped by what makes a reader want to meet them, one world large in
+// each group and the rest as a short index. A globe is our drawing and a square picture is a photograph; each group
+// says so once, and each photograph carries its own credit.
 import Reading from '../../layouts/Reading.astro';
 import { EXOPLANETS } from '../../data/exoplanets';
-import { EXO_GROUPS } from '../../data/exoplanet-groups';
+import { EXO_GROUPS, EXO_SHORT } from '../../data/exoplanet-groups';
 
 const by = (id: string) => EXOPLANETS.find((p) => p.id === id)!;
-const groups = EXO_GROUPS;
 const photo = (id: string) => by(id).picture.kind === 'photograph';
 // the same kind and words as on the planet's own page
 const kind = (id: string) => by(id).picture.caption.match(/data-k="(\w+)"/)![1];
-const said = (id: string) => ({ model: 'Artist’s impression.', photograph: 'A photograph.', composite: 'Photographs put together.' } as Record<string, string>)[kind(id)];
-const src = (id: string) => by(id).picture.src;
+const said = (id: string) => ({ photograph: 'A photograph.', composite: 'Photographs put together.' } as Record<string, string>)[kind(id)];
+// two of the photographs are specks when small: here they are cut close round the planet
+const CLOSE = new Set(['beta-pictoris-b', 'hr-8799-b']);
+const src = (id: string) => (CLOSE.has(id) ? `/img/exoplanets/close/${id}.jpg` : by(id).picture.src);
 const alt = (id: string) => by(id).picture.alt;
-const credit = (id: string) => (photo(id) ? by(id).picture.caption.replace(/^[\s\S]*Credit:\s*/, '').replace(/\.$/, '') : '');
+const credit = (id: string) => by(id).picture.caption.replace(/^[\s\S]*Credit:\s*/, '').replace(/\.$/, '') + (CLOSE.has(id) ? ', cropped' : '');
 ---
 <Reading title="Planets round other stars" path="/exoplanets" description="Worlds that circle other stars: photographed giants, planets hot enough to melt rock, and mild ones where water could be. Each with its figures and sources.">
   <header class="reading-head">
     <h1>Other worlds</h1>
-    <p class="lead"><span class="h-sub">Planets round other stars.</span>Choose one. A globe is our own drawing, because nobody has seen that planet’s face. A square picture is a real photograph.</p>
+    <p class="lead"><span class="h-sub">Planets round other stars.</span></p>
   </header>
   <nav class="xw-jump" aria-label="Groups of planets">
-    <ul>{groups.map((g) => <li><a href={`#${g.id}`}>{g.title}</a></li>)}</ul>
+    <ul>{EXO_GROUPS.map((g) => <li><a href={`#${g.id}`}>{g.title}</a></li>)}</ul>
   </nav>
-  {groups.map((g, gi) => (
-    <section class:list={['xw', { flip: gi % 2 }]} id={g.id}>
-      <div class="xw-lead">
-        <figure>
-          <a href={`/exoplanets/${g.worlds[0]}`} tabindex="-1" aria-hidden="true"><img class:list={[photo(g.worlds[0]) ? 'shot' : 'globe']} src={src(g.worlds[0])} alt={alt(g.worlds[0])} width="720" height="720" sizes={photo(g.worlds[0]) ? '(max-width: 760px) 100vw, 480px' : '(max-width: 760px) 208px, 480px'} loading={gi ? 'lazy' : 'eager'} fetchpriority={gi ? undefined : 'high'} decoding={gi ? 'async' : 'sync'} /></a>
-          <figcaption><b data-k={kind(g.worlds[0])}>{said(g.worlds[0])}</b> {photo(g.worlds[0]) ? `Credit: ${credit(g.worlds[0])}.` : <span class="xw-own">Credit: Heliocodex.</span>}</figcaption>
-        </figure>
-        <div class="xw-t">
-          <h2>{g.title}</h2>
-          <p class="xw-sub">{g.text}</p>
+  {EXO_GROUPS.map((g, gi) => (
+    <section class:list={['xw', { flip: gi % 2, shots: photo(g.worlds[0]) }]} id={g.id}>
+      <header class="xw-head">
+        <h2>{g.title}</h2>
+        <p class="xw-sub">{g.text}</p>
+        <p class="xw-note">{g.note}</p>
+      </header>
+      <div class="xw-body">
+        <div class="xw-lead">
+          <figure>
+            <a href={`/exoplanets/${g.worlds[0]}`} tabindex="-1" aria-hidden="true"><img class:list={[photo(g.worlds[0]) ? 'shot' : 'globe']} src={src(g.worlds[0])} alt={alt(g.worlds[0])} width="720" height="720" sizes={photo(g.worlds[0]) ? '(max-width: 760px) 100vw, 480px' : '(max-width: 760px) 136px, 300px'} loading={gi ? 'lazy' : 'eager'} fetchpriority={gi ? undefined : 'high'} decoding={gi ? 'async' : 'sync'} /></a>
+            {photo(g.worlds[0]) ? <figcaption><b data-k={kind(g.worlds[0])}>{said(g.worlds[0])}</b> Credit: {credit(g.worlds[0])}.</figcaption> : <figcaption class="xw-own"><b data-k="model">Artist’s impression.</b> Credit: Heliocodex.</figcaption>}
+          </figure>
           <p class="xw-name"><a href={`/exoplanets/${g.worlds[0]}`}>{by(g.worlds[0]).name}</a></p>
           <p class="xw-line">{by(g.worlds[0]).lead}</p>
         </div>
+        <ul class="xw-rest">
+          {g.worlds.slice(1).map((id) => (
+            <li>
+              <figure>
+                <a href={`/exoplanets/${id}`} tabindex="-1" aria-hidden="true"><img class:list={[photo(id) ? 'shot' : 'globe']} src={src(id)} alt={alt(id)} width="720" height="720" sizes={photo(id) ? '(max-width: 760px) 180px, 280px' : '(max-width: 760px) 44px, 80px'} loading="lazy" decoding="async" /></a>
+                {photo(id) ? <figcaption><b data-k={kind(id)}>{said(id)}</b> Credit: {credit(id)}.</figcaption> : <figcaption class="xw-own"><b data-k="model">Artist’s impression.</b> Credit: Heliocodex.</figcaption>}
+              </figure>
+              <div>
+                <p class="xw-name"><a href={`/exoplanets/${id}`}>{by(id).name}</a></p>
+                <p class="xw-line">{by(id).lead}</p>
+                <p class="xw-short">{EXO_SHORT[id]}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
-      <ul class="xw-rest">
-        {g.worlds.slice(1).map((id) => (
-          <li>
-            <figure>
-              <a href={`/exoplanets/${id}`} tabindex="-1" aria-hidden="true"><img class:list={[photo(id) ? 'shot' : 'globe']} src={src(id)} alt={alt(id)} width="720" height="720" sizes="(max-width: 760px) 90px, 240px" loading="lazy" decoding="async" /></a>
-              <figcaption><b data-k={kind(id)}>{said(id)}</b> {photo(id) ? `Credit: ${credit(id)}.` : <span class="xw-own">Credit: Heliocodex.</span>}</figcaption>
-            </figure>
-            <p class="xw-name"><a href={`/exoplanets/${id}`}>{by(id).name}</a></p>
-            <p class="xw-line">{by(id).lead}</p>
-          </li>
-        ))}
-      </ul>
     </section>
   ))}
 </Reading>
 
 <style>
-  .xw { margin: 4rem 0 0; scroll-margin-top: 5rem; }
+  .xw { margin: 3.5rem 0 0; scroll-margin-top: 5rem; }
   .xw-jump ul { display: flex; flex-wrap: wrap; gap: 0 1.6rem; list-style: none; margin: 1rem 0 0; padding: 0; }
   .xw-jump a { display: inline-flex; align-items: center; min-height: 44px; font: 400 1rem/1.3 var(--serif); color: var(--ink-soft); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .3em; }
   .xw-jump a:hover, .xw-jump a:focus-visible { color: var(--accent); }
   figure { margin: 0; }
-  img { display: block; width: 100%; height: auto; }
-  img.globe { aspect-ratio: 1; }
-  img.shot { aspect-ratio: 1; object-fit: cover; background: #000; }
-  figcaption { font: 300 .875rem/1.45 var(--serif); color: var(--ink-faint); margin: .5rem 0 0; }
+  img { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+  img.shot { object-fit: cover; background: #000; }
+  figcaption { font: 300 .875rem/1.45 var(--serif); color: var(--ink-faint); margin: .4rem 0 0; }
   figcaption b { font-weight: 400; }
-  /* our own drawings need no visible credit under every globe; it stays for screen readers */
+  /* the group's note says once that these are drawings; each keeps its own label and credit for screen readers */
   .xw-own { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .xw-lead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem 4rem; align-items: center; }
-  .flip .xw-lead figure { order: 2; }
-  .xw-lead figure { max-width: 30rem; width: 100%; justify-self: center; }
-  h2 { font: 350 clamp(1.8rem, 3.4vw, 2.8rem)/1.1 'Fraunces Variable', 'Fraunces Fallback', Georgia, serif; margin: 0 0 .8rem; }
-  .xw-sub { font: 400 1.15rem/1.55 var(--serif); color: var(--ink-soft); margin: 0 0 2rem; max-width: 32rem; }
+  h2 { font: 350 clamp(1.6rem, 3.2vw, 2.6rem)/1.1 'Fraunces Variable', 'Fraunces Fallback', Georgia, serif; margin: 0 0 .6rem; }
+  .xw-sub { font: 400 1.1rem/1.5 var(--serif); color: var(--ink-soft); margin: 0; max-width: 40rem; }
+  .xw-note { font: 400 1rem/1.45 var(--serif); color: var(--ink-soft); margin: .4rem 0 0; }
+  .xw-body { display: grid; grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); gap: 2rem 3rem; margin-top: 1.6rem; align-items: start; }
+  .flip .xw-body { grid-template-columns: minmax(0, 1fr) minmax(0, 19rem); }
+  .flip .xw-lead { order: 2; }
   .xw-name { margin: 0; }
-  .xw-name a { display: inline-flex; align-items: center; min-height: 44px; font: 400 1.35rem/1.2 'Fraunces Variable', 'Fraunces Fallback', Georgia, serif; color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
+  .xw-name a { display: inline-flex; align-items: center; min-height: 44px; font: 400 1.2rem/1.2 'Fraunces Variable', 'Fraunces Fallback', Georgia, serif; color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
   .xw-name a:hover, .xw-name a:focus-visible { border-bottom-color: var(--accent); }
-  .xw-lead .xw-name a { font-size: 1.9rem; }
-  .xw-line { font: 400 1rem/1.5 var(--serif); color: var(--ink-soft); margin: .1rem 0 0; max-width: 26rem; }
-  .xw-rest { list-style: none; margin: 2.5rem 0 0; padding: 0; max-width: none; display: flex; flex-wrap: wrap; gap: 2.5rem 3rem; justify-content: flex-end; }
-  .flip .xw-rest { justify-content: flex-start; }
-  .xw-rest li { margin: 0; padding: 0; width: 15rem; }
+  .xw-lead .xw-name a { font-size: 1.8rem; }
+  .xw-line { font: 400 1rem/1.45 var(--serif); color: var(--ink-soft); margin: 0; }
+  .xw-rest { list-style: none; margin: 0; padding: 0; max-width: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); gap: 0 2.5rem; }
+  .xw-rest li { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 1rem; align-items: start; margin: 0; padding: .8rem 0; border-top: 1px solid var(--rule); }
   .xw-rest li::before { content: none; }
-  .xw-rest .xw-name { margin-top: .6rem; }
-  @media (max-width: 760px) {
-    .xw { margin-top: 2.4rem; }
-    .xw-lead { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
-    /* the name goes below the picture, as it does for the other worlds */
-    .xw-lead .xw-t { display: contents; }
-    .xw-lead h2 { margin: 0; }
-    .xw-lead figure, .flip .xw-lead figure { order: 1; }
-    .xw-lead .xw-name, .xw-lead .xw-line { order: 2; }
-    .xw-sub { margin-bottom: .6rem; }
-    /* the rest of a group is a list: a small picture, with the name, what kind of picture it is and the line beside it,
-       so 47 worlds stay within twelve screens and every one can still be seen and read */
-    .xw-rest, .flip .xw-rest { display: block; margin-top: 1rem; }
-    /* the words sit beside the picture; what kind of picture it is stands at the end of the name's line, or under the name where a narrow phone has no room for both */
-    .xw-rest li { position: relative; display: flex; flex-wrap: wrap; align-items: center; align-content: flex-start; column-gap: .7rem; width: auto; min-height: calc(4.75rem + 1.1rem); padding: .55rem 0 .55rem 5.45rem; border-top: 1px solid var(--rule); }
-    .xw-rest figure { display: contents; }
-    .xw-rest figure > a { position: absolute; left: 0; top: .55rem; width: 4.75rem; }
-    .xw-rest .xw-name { order: 1; flex: 1 0 auto; max-width: 100%; margin: 0; }
-    .xw-rest .xw-name a { min-height: 32px; font-size: 1.2rem; }
-    .xw-rest figcaption { order: 2; flex: 0 0 auto; margin: 0; font-size: .8125rem; }
-    .xw-rest .xw-line { order: 3; flex: 0 0 100%; margin: 0; font-size: 1rem; line-height: 1.4; }
-    .xw-rest li:has(.shot) figcaption { order: 4; flex: 0 0 100%; margin-top: .2rem; }
-    .xw-lead figure:has(.globe) { max-width: 13rem; }
+  .xw-short { display: none; font: 400 .875rem/1.35 var(--serif); color: var(--ink-soft); margin: 0; }
+  /* the two other photographs are shown large enough to see what is in them */
+  .shots .xw-rest { grid-template-columns: repeat(2, minmax(0, 17rem)); }
+  .shots .xw-rest li { display: block; border: 0; padding: 0; }
+  @media (max-width: 47.5em) {
+    .xw { margin-top: 1.6rem; }
+    .xw-sub { font-size: 1rem; line-height: 1.45; }
+    h2 { margin-bottom: .4rem; }
+    .xw-body, .flip .xw-body { display: block; margin-top: 1rem; }
+    /* one world with its line, then the rest two to a row: a small picture and the name, so that all fit six screens */
+    .xw-lead { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); column-gap: 1rem; align-content: start; margin-bottom: .6rem; }
+    .xw-lead figure { grid-row: span 2; }
+    .xw-lead .xw-name a { font-size: 1.35rem; }
+    .xw-rest { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; }
+    .xw-rest li { grid-template-columns: 2.75rem minmax(0, 1fr); gap: .6rem; align-items: center; padding: .25rem 0; }
+    .xw-rest .xw-name a { font-size: 1rem; }
+    .xw-rest .xw-line { display: none; }
+    .xw-short { display: block; }
+    .xw-rest .xw-name a { min-height: 28px; }
+    .shots .xw-lead { display: block; }
+    .shots .xw-rest { gap: 0 1rem; }
+    .shots .xw-rest .xw-name a { font-size: 1.2rem; }
+    .shots figcaption { font-size: .8125rem; }
+  }
+  /* large text in a narrow window: one to a row, so that every name fits */
+  @media (max-width: 19em) {
+    .xw-rest, .shots .xw-rest { grid-template-columns: minmax(0, 1fr); }
+    .xw-lead { display: block; }
+    .xw-lead img.globe { width: 8.5rem; max-width: 100%; }
+    .xw-name a { overflow-wrap: anywhere; }
   }
 </style>

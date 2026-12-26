@@ -4,7 +4,7 @@
  * horizon round the edge and east on the left, as it looks lying on your back with your head to the north.
  */
 import { cuts, meets, placeNames, type Box, type Spot } from './names';
-import { type Moment, type Vec, PLANETS, fromEngine, toSky, planetFromEarth, sunFromEarth, moonSky } from './place';
+import { type Moment, type Vec, PLANETS, fromEngine, fromEquator2000, toSky, planetFromEarth, sunFromEarth, moonSky } from './place';
 
 const RAD = Math.PI / 180, LY_PER_PC = 3.26156;
 const INK = '236,231,220', ACCENT = '#e9c48a', MONO = '"IBM Plex Mono", ui-monospace, monospace', SERIF = 'Spectral, Georgia, serif';
@@ -18,11 +18,11 @@ export interface SkyData {
   names: Map<number, string>;
   figures: Figure[];
 }
-export interface Shown { figures: boolean; names: boolean; path: boolean; /** false leaves the constellations' own names off a small chart */ groups?: boolean }
+export interface Shown { figures: boolean; names: boolean; path: boolean; /** false leaves the constellations' own names off a small chart */ groups?: boolean; /** galaxies, nebulae and clusters to mark: Messier number (or 0), and where each is */ objects?: { id: string; m: number; name: string; ra: number; dec: number }[] }
 /** Which way the eye is turned: bearing (north 0°, east 90°), height above the horizon, and how many degrees fit across the shorter side of the picture. */
 export interface View { azDeg: number; altDeg: number; fovDeg: number }
 export interface Mark {
-  kind: 'star' | 'planet' | 'moon' | 'sun';
+  kind: 'star' | 'planet' | 'moon' | 'sun' | 'dso';
   id: string;
   name: string;
   x: number; y: number; r: number;
@@ -229,10 +229,22 @@ export function draw(ctx: CanvasRenderingContext2D, w: number, h: number, data: 
     const phone = w < 600, figureFont = `italic 300 ${Math.max(phone ? 13 : 12, Math.min(17, S / 22))}px ${SERIF}`, starFont = `400 ${Math.max(phone ? 13 : 9.5, Math.min(11.5, S / 34))}px ${MONO}`;
     const named = S > 260 ? 2.7 : 2.1;
     if (shown.groups !== false) for (const l of labels) if (onScreen(l.x, l.y, -20)) wanted.push({ text: l.name, x: l.x, y: l.y, font: figureFont, colour: `rgba(${INK},${(0.5 * (1 - 0.8 * day)).toFixed(3)})`, centred: true, rank: 3 });
-    for (const s of marks) if (s.kind === 'star' && s.name && !s.hid && (s.mag ?? 9) < named) wanted.push({ text: s.name.toUpperCase(), x: s.x + s.r + 6, y: s.y + 1, font: starFont, colour: `rgba(${INK},${(0.72 * (1 - 0.8 * day)).toFixed(3)})`, centred: false, rank: 2 + (s.mag ?? 0) / 10, back: 2 * (s.r + 6) });
+    for (const s of marks) if (s.kind === 'star' && s.name && !s.hid && ((s.mag ?? 9) < named || s.id === picked?.id)) wanted.push({ text: s.name.toUpperCase(), x: s.x + s.r + 6, y: s.y + 1, font: starFont, colour: `rgba(${INK},${(0.72 * (1 - 0.8 * day)).toFixed(3)})`, centred: false, rank: 2 + (s.mag ?? 0) / 10, back: 2 * (s.r + 6) });
   }
 
   // the planets, Moon and Sun are drawn over the ground when the whole sky is in view (so the dark band never veils them), and under it otherwise
+  // galaxies, nebulae and clusters: a small quiet diamond, named only where there is room after the stars
+  for (const o of shown.objects ?? []) {
+    const s = toSky(fromEquator2000(o.ra, o.dec), m);
+    if (s.altDeg < 0) continue;
+    const p = place(s.altDeg, s.azDeg);
+    if (!p || !onScreen(p[0], p[1], 0) || behindWords([p[0] - 4, p[1] - 4, p[0] + 4, p[1] + 4])) continue;
+    const [x, y] = p, r = 4.5;
+    ctx.strokeStyle = `rgba(${INK},${(0.6 * (1 - 0.8 * day)).toFixed(3)})`; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(x, y - r); ctx.lineTo(x + r, y); ctx.lineTo(x, y + r); ctx.lineTo(x - r, y); ctx.closePath(); ctx.stroke();
+    marks.push({ kind: 'dso', id: `dso:${o.id}`, name: o.name, x, y, r, altDeg: s.altDeg, azDeg: s.azDeg });
+    wanted.push({ text: o.m ? `M${o.m}` : o.name, x: x + r + 5, y: y + 1, font: `400 ${w < 600 ? 12 : 12}px ${MONO}`, colour: `rgba(${INK},${(0.6 * (1 - 0.8 * day)).toFixed(3)})`, centred: false, rank: 4, back: 2 * (r + 5) });
+  }
   const bodies = () => {
     // ---- planets
     const bodyFont = `400 ${Math.max(13, Math.min(17, S / 20))}px ${SERIF}`;

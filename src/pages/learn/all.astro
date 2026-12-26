@@ -129,11 +129,11 @@ const subjects = SUBJECT_ORDER.map((id) => ({ id, name: STRAND_NAMES[id], list: 
   .subject li a:hover .c-title { color: var(--accent); }
   li.is-read .c-title::after { content: ' · Read'; font: 400 1.0625rem/1 var(--serif); color: var(--accent); white-space: nowrap; }
   .subject a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  @media (max-width: 1000px) {
+  @media (max-width: 62.5em) {
     .filters ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .grid, .grid.one ol { columns: 1; }
   }
-  @media (max-width: 560px) {
+  @media (max-width: 35em) {
     .filters ol { gap: 0 1.2rem; }
     .dp-about { display: none; }
     .pick select { min-width: 0; flex: 1; }

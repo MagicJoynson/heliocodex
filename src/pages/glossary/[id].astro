@@ -1,8 +1,15 @@
 ---
 import Crumbs from '../../components/Crumbs.astro';
 import ScaleRail from '../../components/ScaleRail.astro';
+import GlossaryDrawing from '../../components/GlossaryDrawing.astro';
+import { SHOWS_LESSON, ELSEWHERE, type From } from '../../data/glossary-pictures';
+import { OPEN_PHOTOS } from '../../data/open-photos';
+import { deepSky } from '../../data/deep-sky';
+import { FACT_PICTURES } from '../../data/fact-pictures';
+import openings from '../../data/level-openings.json';
 import { GLOSSARY_SCALE } from '../../data/scale-subjects';
 // One page for each glossary word, so each can be found by its own name: /glossary/accretion-disc
+import { readFileSync } from 'node:fs';
 import Reading from '../../layouts/Reading.astro';
 import { allTerms, allLessons } from '../../lib/v2/margin/content';
 import { supText as sup } from '../../lib/record';
@@ -24,7 +31,31 @@ const uses = (l: (typeof lessons)[number]) => l.levels.reduce((n, lv) => n + ((l
 const best = own ? null : lessons.map((l) => ({ l, n: uses(l) })).filter((x) => x.n > 0).sort((a, b) => b.n - a.n)[0]?.l;
 const lesson = own ?? best;
 // the lesson's own opening photograph, with its caption and credit, keeps the definition company on a wide screen
-const pic = lesson ? cover(lesson) : null;
+// the picture stands there only if it shows the word; a few words borrow another lesson's picture, which does
+const figure = (file: string) => {
+  // any figure in any lesson, dark ones too: the word chose it
+  for (const l of lessons) for (const lv of l.levels) for (const m of (lv.body ?? '').matchAll(/<figure[^>]*>([\s\S]*?)<\/figure>/g)) {
+    if (!m[1].includes(`/img/learn/${file}"`)) continue;
+    const size = (k: string) => Number(new RegExp(`\\s${k}="(\\d+)"`).exec(m[1])?.[1]) || undefined;
+    return { src: `/img/learn/${file}`, width: size('width'), height: size('height'), alt: /\salt="([^"]*)"/.exec(m[1])?.[1] ?? '', caption: /<figcaption>([\s\S]*?)<\/figcaption>/.exec(m[1])?.[1].trim() ?? '' };
+  }
+  return null;
+};
+const from = (f: From) => {
+  if ('lesson' in f) return figure(f.lesson);
+  if ('own' in f) return f.own;
+  if ('deep' in f) return deepSky(f.deep)?.photo ?? null;
+  if ('fact' in f) return FACT_PICTURES[f.fact] ?? null;
+  if ('opening' in f) return (openings as Record<string, { src: string; width: number; height: number; alt: string; caption: string }>)[f.opening] ?? null;
+  const o = OPEN_PHOTOS[f.open], file = f.file ?? `${f.open}-tall`;
+  if (!o) return null;
+  const square = file.endsWith('-square');
+  return { src: `/img/open/${file}.webp`, width: o.tallWidth, height: square ? o.tallWidth : o.tallHeight, alt: o.alt, caption: `<b data-k="${o.kind}">${o.kindSays}</b> ${o.caption} Credit: <a href="${o.source}">${o.credit}</a>${o.changed ? `, ${o.changed}` : ''}.` };
+};
+const pic = ELSEWHERE[t.id] ? from(ELSEWHERE[t.id]) : lesson && SHOWS_LESSON.has(t.id) ? cover(lesson) : null;
+// a lesson's drawing stands with the definition, as our own drawings do; a photograph stands beside it
+const chart = pic?.src.includes('/charts/') ?? false;
+if (ELSEWHERE[t.id] && !pic) throw new Error(`the glossary picture for ${t.id} was not found`);
 const plain = (s: string) => s.replace(/<[^>]+>/g, '');
 const description = plain(`${t.short}${t.more ? ' ' + t.more : ''}`).slice(0, 300);
 const path = `/glossary/${t.id}`;
@@ -36,9 +67,17 @@ const ld = { '@context': 'https://schema.org', '@type': 'DefinedTerm', name: t.t
     <h1>{t.term}</h1>
     {t.also.length > 0 && <p class="gt-also">Also: {t.also.join(', ')}</p>}
   </header>
-  <div class:list={['gt-cols', { alone: !lesson }]}>
+  <div class:list={['gt-cols', { alone: !lesson && !(pic && !chart) }]}>
     <div class="gt-body">
       <p class="gt-short" set:html={sup(t.short)} />
+      <GlossaryDrawing id={t.id} />
+      {chart && pic && (
+        <figure class="gt-chart">
+          {/* drawn into the page, so its words take the site's own typeface */}
+          <div role="img" aria-label={'alt' in pic ? String(pic.alt) : ''} set:html={readFileSync(`public${pic.src}`, 'utf8')} />
+          {pic.caption && <figcaption set:html={pic.caption} />}
+        </figure>
+      )}
       {t.more && <p class="gt-more" set:html={sup(t.more)} />}
       {t.checked && (
         <p class="gt-checked">Figures last checked {t.checked.on} against {t.checked.against.map((s, i) => (
@@ -56,12 +95,12 @@ const ld = { '@context': 'https://schema.org', '@type': 'DefinedTerm', name: t.t
         </section>
       )}
     </div>
-    {lesson && (
-      <aside class="gt-side" aria-labelledby="gt-less-h">
-        <h2 id="gt-less-h">{own ? 'The lesson that explains it' : 'A lesson that uses it'}</h2>
-        <p class="gt-less"><a href={`/learn/${lesson.id}`}>{lesson.data.title}</a></p>
-        <p class="gt-sum">{lesson.data.summary}</p>
-        {pic && (
+    {(lesson || (pic && !chart)) && (
+      <aside class="gt-side" aria-label={lesson ? undefined : 'A picture'} aria-labelledby={lesson ? 'gt-less-h' : undefined}>
+        {lesson && <h2 id="gt-less-h">{own ? 'The lesson that explains it' : 'A lesson that uses it'}</h2>}
+        {lesson && <p class="gt-less"><a href={`/learn/${lesson.id}`}>{lesson.data.title}</a></p>}
+        {lesson && <p class="gt-sum">{lesson.data.summary}</p>}
+        {pic && !chart && (
           <figure>
             <img src={pic.src} width={pic.width} height={pic.height} alt="" loading="lazy" decoding="async" />
             {pic.caption && <figcaption set:html={pic.caption} />}
@@ -92,12 +131,16 @@ const ld = { '@context': 'https://schema.org', '@type': 'DefinedTerm', name: t.t
   .gt-see dd { margin: .2rem 0 0; font: 300 1.02rem/1.5 var(--r-serif); color: var(--ink-soft); }
   .gt-see dt a, .gt-less a { color: var(--accent); }
   .gt-side { min-width: 0; }
+  .gt-chart { margin: 1.6rem 0; max-width: 34rem; }
+  .gt-chart :global(svg) { display: block; width: 100%; height: auto; border-radius: 4px; }
+  .gt-chart :global(svg text) { font-family: 'Spectral', 'Spectral Fallback', Georgia, serif; }
+  .gt-chart figcaption { margin-top: .5rem; font: 300 1rem/1.5 var(--r-serif); color: var(--ink-soft); }
   .gt-side figure { margin: 1.6rem 0 0; }
   .gt-side img { display: block; width: 100%; height: auto; max-height: 34rem; object-fit: contain; object-position: left top; border-radius: 3px; }
   .gt-side figcaption { margin-top: .6rem; font: 300 .9375rem/1.5 var(--r-serif); color: var(--ink-faint); max-width: 40rem; }
   .gt-less { font: 400 1.6rem/1.3 var(--r-serif); margin: 0 0 .5rem; }
   .gt-sum { font: 300 1.08rem/1.55 var(--r-serif); color: var(--ink-soft); margin: 0; max-width: 36rem; }
-  @media (min-width: 1000px) {
+  @media (min-width: 62.5em) {
     .gt-cols { grid-template-columns: minmax(0, 40rem) minmax(0, 1fr); }
     .gt-side h2 { margin-top: 0; }
     /* a word no lesson uses: its related words take the whole width, two to a row */

@@ -20,7 +20,7 @@ const looks = LOOKS.map((l) => ({ ...l, scope: SCOPES.find((s) => s.id === l.id)
         <figure>
           <div class="lk-pic">
             <picture>
-              <source media="(max-width: 760px)" srcset={l.small} />
+              <source media="(max-width: 47.5em)" srcset={l.small} />
               <img src={l.src} alt={l.alt} width={l.width} height={l.height} loading="lazy" decoding="async" />
             </picture>
             {l.id === 'vera-rubin-observatory' && (
@@ -76,15 +76,15 @@ const looks = LOOKS.map((l) => ({ ...l, scope: SCOPES.find((s) => s.id === l.id)
   .lk-note { margin-top: clamp(3rem, 6vw, 5rem); max-width: 40rem; color: var(--ink-soft); }
   .look-4 .lk-pic, .look-5 .lk-pic { margin-inline: calc(50% - 50vw); }
   .look-5 .lk-pic { background: #0c0f0e; }
-  @media (max-width: 999px) {
+  @media (max-width: 62.4375em) {
     .look figure { display: contents; } .lk-say { display: contents; }
     .look h2 { order: 1; } .look .lk-light { order: 2; margin-top: -1rem; } .lk-pic { order: 3; } .look figcaption { order: 4; margin-top: -.5rem; } .look .lk-say > * { order: 5; } .look .lk-say > h2 { order: 1; } .look .lk-say > .lk-light { order: 2; }
     .look p { margin-top: 0; } .look .lk-size { margin: 0; } .look .lk-when { margin-top: -.3rem; }
   }
   @media print { .lk-pic { width: fit-content; margin-inline: 0; } }
-  @media (max-width: 760px) { .lk-pic { margin-inline: calc(50% - 50vw); } .lk-moon-on { bottom: 14%; right: 6%; } }
-  @media (max-width: 350px) { .lk-moon-on { right: 9%; } }
-  @media (min-width: 1000px) {
+  @media (max-width: 47.5em) { .lk-pic { margin-inline: calc(50% - 50vw); } .lk-moon-on { bottom: 14%; right: 6%; } }
+  @media (max-width: 21.875em) { .lk-moon-on { right: 9%; } }
+  @media (min-width: 62.5em) {
     .looks > .look { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 clamp(1.5rem, 2.6vw, 3.5rem); align-items: end; }
     .look-1 figure { grid-column: 1 / span 5; } .look-1 .lk-say { grid-column: 6 / span 5; }
     .look-2 .lk-say { grid-column: 1 / span 5; grid-row: 1; } .look-2 figure { grid-column: 6 / span 7; }

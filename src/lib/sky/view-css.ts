@@ -8,5 +8,5 @@ export const VIEW_CSS = `
 .skv .stars circle { fill: #dfe5f5; }
 .skv .dark { fill: #232840; stroke: #424a6a; } .skv .lit { fill: #f3efe4; }
 .skv .streak { stroke: #e9d3a4; stroke-width: 1.2; opacity: .6; } .skv .radiant { fill: #e9d3a4; }
-@media (min-width: 600px) { .skv text { font-size: 12px; } .skv text.ax, .skv text.way { font-size: 11px; } }
+@media (min-width: 37.5em) { .skv text { font-size: 12px; } .skv text.ax, .skv text.way { font-size: 11px; } }
 `;

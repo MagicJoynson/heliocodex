@@ -27,7 +27,7 @@ const list = [...EPISODES].sort((a, b) => a.year - b.year);
             {e ? (
               <div class="m-pic">
                 <picture>
-                  {e.tall && <source media="(max-width: 760px)" srcset={e.tall} width={e.tallSize![0]} height={e.tallSize![1]} />}
+                  {e.tall && <source media="(max-width: 47.5em)" srcset={e.tall} width={e.tallSize![0]} height={e.tallSize![1]} />}
                   <img src={e.src} alt={e.alt} width={e.width} height={e.height} loading="lazy" decoding="async" />
                 </picture>
                 {e.marks?.map((m) => <span class={`m-mark ${m.side}`} style={`--x:${m.wide[0]}%;--y:${m.wide[1]}%;--tx:${m.tall[0]}%;--ty:${m.tall[1]}%`}>{m.says}</span>)}
@@ -67,14 +67,14 @@ const list = [...EPISODES].sort((a, b) => a.year - b.year);
   .m-mark::after { content: ''; position: absolute; top: 1.15rem; width: 1.9rem; height: 1px; background: #6b2408; }
   .m-mark.right::after { left: -.1rem; transform-origin: 0 0; transform: rotate(142deg); } .m-mark.left::after { right: -.1rem; transform-origin: 100% 0; transform: rotate(38deg); right: -1.6rem; }
   .is-page .m-pic, .is-page figcaption { max-width: 52rem; }
-  @media (max-width: 760px) {
+  @media (max-width: 47.5em) {
     .m-mark { left: var(--tx); top: var(--ty); }
     .is-page .m-pic, .is-chart .m-pic { margin: 0 calc(-1 * var(--pad, 1rem)); }
     .is-object .m-pic { max-width: 17rem; margin: 0 auto; }
     .moment { gap: 1.1rem; }
   }
-  @media (max-width: 350px) { .m-mark { font-size: .9375rem; } .m-mark.right { transform: translate(.7rem, -2.6rem); } }
-  @media (min-width: 1000px) {
+  @media (max-width: 21.875em) { .m-mark { font-size: .9375rem; } .m-mark.right { transform: translate(.7rem, -2.6rem); } }
+  @media (min-width: 62.5em) {
     .moment { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: 1fr auto; gap: 0 clamp(1.5rem, 2.4vw, 3rem); }
     .moment figure { grid-area: 1 / 1 / span 2 / span 8; }
     .m-head { grid-area: 1 / 9 / span 1 / span 4; padding-top: clamp(2rem, 6vw, 8rem); }

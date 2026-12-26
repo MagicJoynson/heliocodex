@@ -8,6 +8,10 @@ import { noDistance } from '../../../lib/sky/con-map';
 import { LY_PER_PC, tint, fmtLy, slugOf, starHref } from '../../../lib/sky/star';
 import { findingIt, type Shape } from '../../../lib/sky/finding';
 import { recordLd } from '../../../lib/site';
+import { DEEP_SKY } from '../../../data/deep-sky';
+import contents from '../../../data/constellation-contents.json';
+import { OPEN_PHOTOS } from '../../../data/open-photos';
+import { CONSTELLATION_NAMES } from '../../../data/constellation-names';
 
 export function getStaticPaths() {
   const groups = new Map<string, PageStar[]>();
@@ -20,6 +24,20 @@ const PHOTOS: Record<string, { src: string; width: number; height: number; alt: 
   Orion: { src: '/img/learn/orion-over-alma-eso.jpg', width: 1100, height: 736, alt: 'A sky crowded with stars above three white radio dishes at night. One star in the middle is plainly orange among blue ones.', caption: 'Orion above the ALMA telescopes in Chile, seen upside down from the south. Betelgeuse is the orange star in the middle of the sky, to the left of the largest dish. Rigel is the bright blue-white star above that dish. Credit: ESO/B. Tafreshi (twanight.org), CC BY 4.0.' },
 };
 const photo = PHOTOS[name];
+// the nebulae, clusters and galaxies we have a page for that lie inside this constellation's boundary, brightest first
+const NEEDS: Record<string, string> = { eye: 'Seen by eye from a dark place', binoculars: 'Binoculars', telescope: 'A telescope', radio: 'Radio telescopes only' };
+const here = ((contents as Record<string, { id: string; need: string }[]>)[name] ?? []).map(({ id, need }) => ({ d: DEEP_SKY.find((x) => x.id === id)!, need: NEEDS[need] })).map(({ d, need }) => ({
+  need,
+  id: d.id, name: d.name.replace(/^The /, ''), kind: d.kind,
+  lead: d.lead,
+  // the picture the object's own page opens on, so the same one is seen before and after pressing
+  ...(OPEN_PHOTOS[d.id]
+    ? { src: `/img/open/${d.id}.webp`, width: OPEN_PHOTOS[d.id].width, height: OPEN_PHOTOS[d.id].height, at: OPEN_PHOTOS[d.id].at, credit: `${OPEN_PHOTOS[d.id].credit}${OPEN_PHOTOS[d.id].changed ? `, ${OPEN_PHOTOS[d.id].changed}` : ''}.` }
+    : { src: d.photo.src, width: d.photo.width, height: d.photo.height, at: undefined, credit: d.photo.caption.match(/Credit:\s*(.*)$/)?.[1].replace(/<[^>]+>/g, '').replaceAll('&amp;', '&') }),
+}));
+const named = CONSTELLATION_NAMES[name];
+const FIRST = 4;
+const COUNT = ['', 'One thing', 'Two things', 'Three things', 'Four things', 'Five things', 'Six things', 'Seven things', 'Eight things', 'Nine things', 'Ten things', 'Eleven things', 'Twelve things', 'Thirteen things', 'Fourteen things', 'Fifteen things', 'Sixteen things'];
 const byEye = stars.filter((s) => s.appMag <= 6.5).length, own = stars.filter((s) => s.proper && s.appMag <= 6.5).length;
 // the list also carries fainter stars that have names, so its count can be higher than the number seen by eye
 const faint = stars.length - byEye;
@@ -44,6 +62,7 @@ const shape: Shape = {
 // one line for each star, the twelve brightest first; the rest open with one press and stay in the page for search
 const SHOWN = 12;
 const londonText = findingIt(shape, 51.5, 'London');
+const mapAt = `/sky#at=${(shape.ra * 15).toFixed(1)},${shape.dec.toFixed(1)}&name=${encodeURIComponent(name)}`;
 const dot = (s: PageStar) => `background:rgb(${(s.bv === null ? [236, 231, 220] : tint(s.bv)).join(',')})`;
 const figures = (s: PageStar) => `mag ${s.appMag.toFixed(1).replace('-', '\u2212')}, ${fmtLy(s.distPc * LY_PER_PC)} ly`;
 ---
@@ -55,6 +74,37 @@ const figures = (s: PageStar) => `mag ${s.appMag.toFixed(1).replace('-', '\u2212
   <header class="reading-head">
     <p class="lead">{byEye} {byEye === 1 ? 'star' : 'stars'} in {name} can be seen by eye from a dark place. {own === 0 ? 'None of them has a name of its own.' : own === 1 ? 'One has a name of its own.' : `${own} have names of their own.`} The rest go by a Greek letter, a number, or their place in a catalogue. {faint === 0 ? 'All of them are listed below, brightest first.' : `The list below also has ${faint} fainter ${faint === 1 ? 'star that has a name' : 'stars that have names'}, so it holds ${stars.length}, brightest first.`}{more > 0 && ` ${more === 1 ? 'One more that the eye can see has' : `${more} more that the eye can see have`} no distance we can use. ${more === 1 ? 'It is on the map but not in the list.' : 'They are on the map but not in the list.'}`}</p>
   </header>
+  {named && (
+    <p class="con-name">{named.text} <span>(<a href={named.source.url} rel="noopener">{named.source.label}</a>)</span></p>
+  )}
+  {here.length > 0 && (
+    <section class="row con-worth">
+      <div class="hang"><h2>Worth finding here</h2><p class="note">{COUNT[here.length] ?? `${here.length} things`} to look for inside the borders of {name}.{here.length > 1 && ' The best known first, then the brightest.'}</p></div>
+      <div>
+        <ul class="cw">
+          {here.slice(0, FIRST).map((d, i) => (
+            <li class={i === 0 ? 'cw-lead' : undefined}>
+              <a href={`/deep-sky/${d.id}`}>
+                <img style={d.at && `object-position:${d.at}`} src={d.src} alt="" width={d.width} height={d.height} loading="lazy" decoding="async" sizes={i === 0 ? '(max-width: 760px) 100vw, 640px' : '96px'} />
+                <span class="cw-words"><b>{d.name}</b><span class="cw-kind">{d.kind} · {d.need}</span>{i === 0 && <span class="cw-line">{d.lead}</span>}</span>
+              </a>
+              {d.credit && <p class="cw-credit">Picture: {d.credit}</p>}
+            </li>
+          ))}
+        </ul>
+        {here.length > FIRST && (
+          <details class="con-more">
+            <summary>Show the other {here.length - FIRST}</summary>
+            <ul class="cw">
+              {here.slice(FIRST).map((d) => (
+                <li><a href={`/deep-sky/${d.id}`}><img style={d.at && `object-position:${d.at}`} src={d.src} alt="" width={d.width} height={d.height} loading="lazy" decoding="async" sizes="96px" /><span class="cw-words"><b>{d.name}</b><span class="cw-kind">{d.kind} · {d.need}</span></span></a>{d.credit && <p class="cw-credit">Picture: {d.credit}</p>}</li>
+              ))}
+            </ul>
+          </details>
+        )}
+      </div>
+    </section>
+  )}
   {photo && (
     <figure class="con-photo">
       <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" sizes="(max-width: 760px) 100vw, 1100px" />
@@ -64,9 +114,14 @@ const figures = (s: PageStar) => `mag ${s.appMag.toFixed(1).replace('-', '\u2212
   <section class="row" id="finding">
     <div class="hang"><h2>Finding it</h2></div>
     <div class="prose">
-      <p data-finding={JSON.stringify(shape)}><span data-finding-text>{londonText}</span> <span data-finding-how>This is worked out from the positions of its stars, for London<span data-guess>, a guess from your device's clock</span>. <a href="/sky#where">Change place</a>.</span> Times are by the Sun: where clocks go forward for summer, add an hour.</p>
+      <p class="con-tonight" data-con-tonight hidden></p>
+      <p data-finding={JSON.stringify(shape)}><span data-finding-text>{londonText}</span></p>
+      <p>Its brightest star is <a href={starHref(stars[0])}>{stars[0].name}</a>, {fmtLy(stars[0].distPc * LY_PER_PC)} light years away. <a href={mapAt} data-con-map>See {name} on the sky map</a>.</p>
+      <details class="con-more">
+        <summary>How this is worked out</summary>
+        <p><span data-finding-how>From the positions of its stars, for London<span data-guess>, a guess from your device's clock</span>. <a href="/sky#where">Change place</a>.</span> Times are by the Sun: where clocks go forward for summer, add an hour.</p>
+      </details>
       <noscript><style>[data-guess] { display: none; }</style></noscript>
-      <p>Its brightest star is <a href={starHref(stars[0])}>{stars[0].name}</a>, {fmtLy(stars[0].distPc * LY_PER_PC)} light years away. <a href="/sky">The sky map</a> shows what is up tonight.</p>
     </div>
   </section>
   <section class="row">
@@ -92,7 +147,7 @@ const figures = (s: PageStar) => `mag ${s.appMag.toFixed(1).replace('-', '\u2212
   <section class="row small">
     <div class="hang"><h2>Where this comes from</h2></div>
     <div class="prose">
-      <p>The stars and their measurements are from the <a href="https://codeberg.org/astronexus/hyg" rel="noopener">HYG star database, version 4.4</a>, by David Nash, shared under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">Creative Commons Attribution-ShareAlike 4.0</a> licence. Which constellation a star belongs to follows the boundaries drawn by the International Astronomical Union, as that database gives them. To see what is up tonight, open <a href="/sky">the sky map</a>.</p>
+      <p>The stars and their measurements are from the <a href="https://codeberg.org/astronexus/hyg" rel="noopener">HYG star database, version 4.4</a>, by David Nash, shared under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">Creative Commons Attribution-ShareAlike 4.0</a> licence. Which constellation a star belongs to follows the boundaries drawn by the International Astronomical Union, as that database gives them.{here.length > 0 && <> Which galaxies, nebulae and clusters lie here is worked out from their positions in <a href="https://github.com/mattiaverga/OpenNGC" rel="noopener">OpenNGC</a> by Mattia Verga (<a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>) and the same boundaries.</>} To see what is up tonight, open <a href="/sky">the sky map</a>.</p>
     </div>
   </section>
 </Reading>
@@ -101,18 +156,44 @@ const figures = (s: PageStar) => `mag ${s.appMag.toFixed(1).replace('-', '\u2212
   // the same place every other page uses: the one chosen on the sky map, or a guess from the device's clock
   import { herePlace } from '../../../lib/sky/remember';
   import { findingIt, type Shape } from '../../../lib/sky/finding';
+  import { seen, tonightAt, tonightWords } from '../../../lib/sky/tonight';
+  import { clockIn } from '../../../lib/sky/cities';
   const box = document.querySelector<HTMLElement>('[data-finding]');
   if (box) {
     const here = herePlace(), shape = JSON.parse(box.dataset.finding!) as Shape;
     box.querySelector('[data-finding-text]')!.textContent = findingIt(shape, here.lat, here.from);
-    const how = box.querySelector('[data-finding-how]')!;
+    const how = document.querySelector('[data-finding-how]')!;
     how.innerHTML = '';
-    how.append(`This is worked out from the positions of its stars, for ${here.from}${here.guessed ? ', a guess from your device\'s clock' : ''}. `);
+    how.append(`From the positions of its stars, for ${here.from}${here.guessed ? ', a guess from your device\'s clock' : ''}. `);
     const a = document.createElement('a'); a.href = '/sky#where'; a.textContent = 'Change place'; how.append(a, '.');
+    // tonight first: taken from the middle of the constellation. Where the middle never gets up, the words below already say what can be seen.
+    const night = tonightAt(new Date(), here.lat, here.lon), s = seen(night, [shape.ra * 15, shape.dec]);
+    if (s.kind !== 'never' && s.kind !== 'horizon') {
+      const line = document.querySelector<HTMLElement>('[data-con-tonight]')!;
+      line.textContent = tonightWords(night, s, here.from, (d) => clockIn(d, here.zone)).replace(/^Up /, `${shape.name} is up `).replace(' is up later', ' comes up later').replace(' is up now', ' is up now');
+      line.hidden = false;
+    }
   }
 </script>
 
 <style>
+  .con-name { max-width: 40rem; margin: 0 0 clamp(28px, 4vw, 48px); font: 300 1.15rem/1.55 var(--r-serif); }
+  .con-name span { font-size: .9375rem; color: var(--ink-faint); }
+  .cw { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr)); gap: 0 2.4rem; align-items: start; }
+  .cw li { border-top: 1px solid var(--rule); padding: .9rem 0; max-width: none; }
+  .cw a { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 1rem; align-items: center; text-decoration: none; }
+  .cw img { width: 6rem; height: 6rem; object-fit: cover; display: block; background: #000; }
+  .cw-words, .cw-words > * { display: block; }
+  .cw b { font: 300 1.35rem/1.25 var(--r-serif); }
+  .cw a:hover b { color: var(--accent); }
+  .cw-kind { font: 400 .9375rem/1.45 var(--r-serif); color: var(--ink-faint); }
+  .cw-line { margin-top: .4rem; font: 300 1.0625rem/1.5 var(--r-serif); color: var(--ink-soft); }
+  .cw-credit { margin: .4rem 0 0; font: italic 400 .8125rem/1.4 var(--r-serif); color: var(--ink-faint); }
+  .cw .cw-lead { grid-column: 1 / -1; padding-top: 0; border-top: 0; }
+  .cw .cw-lead a { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1.6rem; }
+  .cw .cw-lead img { width: 100%; height: auto; max-height: 24rem; aspect-ratio: 3 / 2; }
+  .cw .cw-lead b { font-size: 2rem; }
+  @media (max-width: 47.5em) { .cw .cw-lead a { grid-template-columns: minmax(0, 1fr); gap: .8rem; } }
   .con-photo { margin: 0 0 clamp(28px, 4vw, 48px); }
   .con-photo img { display: block; width: 100%; height: auto; max-height: 86vh; object-fit: contain; object-position: left; }
   .con-photo figcaption { margin-top: .9rem; max-width: 46rem; font: 300 .9375rem/1.5 var(--r-serif); color: var(--ink-faint); }
@@ -121,7 +202,7 @@ const figures = (s: PageStar) => `mag ${s.appMag.toFixed(1).replace('-', '\u2212
   .con-more summary::after { content: '+' / ''; margin-left: .6rem; }
   .con-more[open] summary::after { content: '−' / ''; }
   .con-more summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .con-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: 0 2.4rem; }
+  .con-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr)); gap: 0 2.4rem; }
   .con-list li { display: grid; grid-template-columns: 1rem minmax(0, 1fr) auto; column-gap: .8rem; align-items: center; min-height: 44px; border-top: 1px solid var(--rule); }
   .con-list i { width: .6rem; height: .6rem; border-radius: 50%; }
   .con-list a { font: 300 1.14rem/1.25 var(--r-serif); text-decoration: none; overflow-wrap: anywhere; }

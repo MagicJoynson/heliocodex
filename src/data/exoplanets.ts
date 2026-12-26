@@ -31,6 +31,8 @@ export interface Exoplanet {
   /** its system to one scale, the Earth beside it: radius in Earths, and where each sister flies to */
   row?: { letter: string; radius: number; go: string }[];
   cells: Cell[];
+  /** what has not been measured, and why: one sentence under the figures, which give only what is known */
+  gap?: string;
   sections: { title: string; paras: string[] }[];
   lessons: string[];
   sources: { label: string; url: string }[];

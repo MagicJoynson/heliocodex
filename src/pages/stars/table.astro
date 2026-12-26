@@ -42,7 +42,7 @@ const pages = Math.ceil(stars.length / PER_PAGE);
     <button type="button" class="reset" data-reset>Clear</button>
   </form>
   </details>
-  <script is:inline>if (matchMedia('(max-width: 760px)').matches && !location.search) document.querySelector('[data-fold]').open = false;</script>
+  <script is:inline>if (matchMedia('(max-width: 47.5em)').matches && !location.search) document.querySelector('[data-fold]').open = false;</script>
   <p class="cat-count" data-count role="status" aria-live="polite">{stars.length.toLocaleString('en-GB')} stars</p>
 
   <noscript>
@@ -146,7 +146,7 @@ const pages = Math.ceil(stars.length / PER_PAGE);
     const p = new URLSearchParams(location.search);
     for (const n of NAMES) { const v = p.get(n); if (v !== null) { const f = field(n); f.value = v; if (f.value !== v) f.value = ''; } }
     (field('named') as HTMLInputElement).checked = p.get('named') === '1';
-    if (fold) { if (matchMedia('(max-width: 760px)').matches && !location.search) fold.open = false; }
+    if (fold) { if (matchMedia('(max-width: 47.5em)').matches && !location.search) fold.open = false; }
     page = Math.floor(Number(p.get('page'))) || 1;
     let t = 0;
     form.addEventListener('input', (e) => { clearTimeout(t); page = 1; t = window.setTimeout(() => apply(), (e.target as HTMLElement).tagName === 'INPUT' && (e.target as HTMLInputElement).type === 'search' ? 120 : 0); });
@@ -194,13 +194,13 @@ const pages = Math.ceil(stars.length / PER_PAGE);
   .cat-pages button { font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--accent); background: none; border: 0; border-bottom: 1px solid rgba(255,179,71,.5); min-height: 44px; min-width: 44px; padding: 0; cursor: pointer; }
   .cat-pages button[aria-disabled='true'] { color: var(--ink-faint); border-bottom-color: transparent; cursor: default; }
   .cat-count { scroll-margin-top: calc(var(--header-h) + 8px); }
-  @media (max-width: 760px) { .cat-pages { justify-content: space-between; gap: 0 1rem; } .cat-pages span { order: -1; width: 100%; } }
+  @media (max-width: 47.5em) { .cat-pages { justify-content: space-between; gap: 0 1rem; } .cat-pages span { order: -1; width: 100%; } }
   .cat-none { font: 300 1.1rem/1.5 var(--r-serif); color: var(--ink-soft); margin: 1.2rem 0; }
   .cat-none[hidden] { display: none; }
   .cat-none .reset { padding: 0 0 2px; min-height: 0; display: inline; }
   .cat-note { font: 300 .95rem/1.55 var(--r-serif); color: var(--ink-faint); max-width: 46rem; margin: 1.4rem 0 0; }
   .cat :global(.vh) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  @media (max-width: 760px) {
+  @media (max-width: 47.5em) {
     .cat thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
     .cat, .cat tbody, .cat :global(tr), .cat :global(tbody th), .cat :global(td) { display: block; }
     /* a phone row is two lines, about 70 px: the name and the distance, then constellation, kind and brightness. The 3D and compare links are on the star's own page. */

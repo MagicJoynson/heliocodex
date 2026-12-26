@@ -19,7 +19,7 @@ export const BATCH_4: Exoplanet[] = [
     summary: 'LHS 1140 b is a planet larger than the Earth, 49 light years away, that may be rich in water or wrapped in a thin envelope of hydrogen.',
     lead: 'A nearby temperate world that may hold a great deal of water.',
     checked: { what: 'Distance, size, mass and what it may be made of', on: ON }, catalogue: from('Year and temperature'),
-    picture: drawing('lhs-1140-b', 'A drawn pale tan globe with one round patch of dark sea.'),
+    picture: drawing('lhs-1140-b', 'A drawn globe, plain and brown, lit orange from one side with the other side in shadow.'),
     beside: { what: 'Earth', lo: 1.73, hi: 1.73 },
     cells: [
       distance('49', 'From the measured distance of its star, 14.96 parsecs.'),
@@ -95,11 +95,11 @@ export const BATCH_4: Exoplanet[] = [
     cells: [
       distance('1,800'),
       cell('size', 'About 1.6', 'Earths across', 'Give or take about a seventh.'),
-      cell('mass', 'Not measured', '', 'It is too far off to weigh its star’s sway.'),
       cell('orbit', '385', 'days', 'About as far from its star as we are from ours.', 'Its year'),
       cell('light', 'About 1.1', 'of the Earth’s', 'A tenth more than we get.', 'Starlight it gets'),
       cell('type', 'Perhaps rocky', '', 'About an even chance, its discoverers said.'),
     ],
+    gap: 'It has not been weighed, because it is too far off to weigh its star’s sway.',
     sections: [
       { title: 'Why it stands out', paras: [
         'Most mild planets found so far circle small red stars. This one circles a yellow star like ours, on a year only three weeks longer.',

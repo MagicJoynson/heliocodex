@@ -32,6 +32,7 @@ function* walk(dir) {
 try {
   if (!existsSync(root)) throw new Error('no dist folder: build first');
   let css = 0;
+  const inline = new Set(); // style blocks written into pages, each counted once: reported, not limited
   for (const p of walk(root)) {
     const text = /\.(html|js|css)$/.test(p);
     const rel = p.slice(root.length + 1).replaceAll('\\', '/');
@@ -41,12 +42,15 @@ try {
     const raw = statSync(p).size;
     const limit = p.endsWith('.html') ? (HTML_EXCEPTIONS[rel] ?? BUDGET.html) : p.endsWith('.js') ? BUDGET.script : 0;
     const size = text && raw > limit - KB ? brotliCompressSync(readFileSync(p)).length : raw;
+    if (p.endsWith('.html')) for (const m of readFileSync(p, 'utf8').matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)) inline.add(m[1]);
     if (p.endsWith('.html') && size > (HTML_EXCEPTIONS[rel] ?? BUDGET.html)) warn('HTML page', size, HTML_EXCEPTIONS[rel] ?? BUDGET.html, rel);
     else if (p.endsWith('.js') && size > BUDGET.script) warn('Script', size, BUDGET.script, rel);
     else if (p.endsWith('.css')) css += size;
     else if (rel.startsWith('textures/') && size > BUDGET.texture) warn('3D texture', size, BUDGET.texture, rel);
     else if (/\.(jpe?g|png|webp|avif)$/.test(p) && !rel.startsWith('textures/') && size > BUDGET.image) warn('Picture', size, BUDGET.image, rel);
   }
+  const inlined = [...inline].reduce((sum, block) => sum + brotliCompressSync(block).length, 0);
+  console.log(`Styles: ${(css / KB).toFixed(1)} KB in files (limit ${BUDGET.styles / KB} KB), and ${(inlined / KB).toFixed(1)} KB in ${inline.size} blocks written into pages (no limit yet).`);
   if (css > BUDGET.styles) warn('All CSS together', css, BUDGET.styles, '_astro');
   for (const page of KEY_PAGES) {
     const file = join(root, page);

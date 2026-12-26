@@ -140,7 +140,7 @@ const rows: [string, string][] = [
       .profile { margin: 0; max-width: 62rem; color: var(--ink); }
       .profile svg { width: 100%; height: auto; display: block; overflow: visible; filter: drop-shadow(0 1px 8px rgba(20,8,4,.7)); }
       /* on a narrow screen the drawing stays whole and its lettering grows to about 13 px */
-      @media (max-width: 700px) {
+      @media (max-width: 43.75em) {
         .profile svg text { letter-spacing: 0; }
         .profile .everest { text-anchor: end; transform: translate(48px, -6px); }
         .profile .across { transform: translateY(22px); }
@@ -148,6 +148,6 @@ const rows: [string, string][] = [
       .plates { display: grid; gap: 40px; max-width: 64rem; }
       .plates figure { margin: 0; }
       .plates img { display: block; width: 100%; height: auto; box-shadow: 0 18px 50px rgba(8,3,2,.55); }
-      @media (min-width: 981px) { .plates { grid-template-columns: 1.5fr 1fr; align-items: start; } .plates .second { margin-top: 90px; } }
-      @media (max-width: 760px) { :root { --shade: linear-gradient(180deg, rgba(14,7,5,.2) 0%, rgba(14,7,5,.6) 55%, rgba(14,7,5,.75) 100%); } }
+      @media (min-width: 61.3125em) { .plates { grid-template-columns: 1.5fr 1fr; align-items: start; } .plates .second { margin-top: 90px; } }
+      @media (max-width: 47.5em) { :root { --shade: linear-gradient(180deg, rgba(14,7,5,.2) 0%, rgba(14,7,5,.6) 55%, rgba(14,7,5,.75) 100%); } }
     </style>

@@ -1,4 +1,7 @@
 ---
+import { DEEP_SKY } from '../data/deep-sky';
+import PLACES from '../data/deep-sky-places.json';
+import CONTENTS from '../data/constellation-contents.json';
 // The sky above the visitor: every star the eye can see, the planets, the Moon and the
 // constellation figures, worked out in the page for their place and time, and drawn the way the
 // sky is seen from the ground. The view can be turned, and tipped back to show the whole sky.
@@ -10,9 +13,12 @@ import { MODERN, LY_PER_PC } from '../lib/sky/star';
 // which of the stars on the chart have a page of their own
 // stars whose distance here is a newer one than the star file's, so the card and the star's page agree
 const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((s) => [s.index, [s.distPc * LY_PER_PC, s.lumSun]]));
+// what the map can mark beyond the planets and stars: [id, Messier number, name, right ascension, declination, seen by eye or binoculars]
+const NEEDS = new Map(Object.values(CONTENTS as Record<string, { id: string; need: string }[]>).flat().map((x) => [x.id, x.need]));
+const objects = JSON.stringify(DEEP_SKY.filter((d) => NEEDS.get(d.id) !== 'radio').map((d) => [d.id, d.m ?? 0, d.name.replace(/^The /, ''), ...(PLACES as unknown as Record<string, number[]>)[d.id].slice(0, 2), d.m && (NEEDS.get(d.id) === 'eye' || NEEDS.get(d.id) === 'binoculars') ? 1 : 0]));
 ---
 <Base title="The sky tonight" path="/sky" description="The sky above you tonight: stars, planets, the Moon and constellations, worked out for where you are. Look up, and touch anything to find out what it is.">
-  <article class="sky" data-newer={JSON.stringify(newer)}>
+  <article class="sky" data-objects={objects} data-newer={JSON.stringify(newer)}>
     <div class="sky-view" id="sky-view">
       <canvas id="sky-canvas" role="img" aria-label="The sky as seen from the ground. The list under the picture says what is up."></canvas>
       <p class="sky-hold" id="sky-hold">Fetching the stars…</p>
@@ -24,7 +30,7 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
         <p class="sky-line" id="sky-line"></p>
         <p class="sky-note" id="sky-note" hidden></p>
         <p class="sky-note sky-share-note" id="sky-share-note" role="status"></p>
-        <p class="sky-hint" id="sky-hint">Drag to look round. Touch a star.</p>
+        <p class="sky-hint" id="sky-hint" aria-live="polite">Drag to look round. Touch a star.</p>
         <a class="sky-glance-link" href="#glance">Is tonight worth going out? ↓</a>
       </header>
 
@@ -75,6 +81,7 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
             <summary><span class="label">Show</span></summary>
             <div class="pop-body">
               <label class="tick"><input type="checkbox" id="sky-figures" checked /> Constellation figures</label>
+              <label class="tick"><input type="checkbox" id="sky-objects" /> Messier objects</label>
               <label class="tick"><input type="checkbox" id="sky-names" checked /> Names</label>
               <label class="tick"><input type="checkbox" id="sky-path" checked /> The path of the Sun and planets</label>
             </div>
@@ -119,9 +126,9 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
           <summary class="label">Using the picture</summary>
           <p>The picture shows the sky as you would see it standing outside, facing the way written on the ground at the foot of the view. Drag the picture to turn round or to look higher. <span class="touch">Pinch with two fingers to look closer.</span><span class="mouse">Roll the mouse wheel, or pinch a trackpad, to look closer.</span></p>
           <p>Slide the bar to move through the night and watch the sky turn. <span class="touch">Touch</span><span class="mouse">Click</span> any bright star, a planet or the Moon to find out what it is.</p>
-          <p>"Whole sky" tips the view straight up, so the point overhead is in the middle and the horizon runs round the edge. East is then on the left and west on the right, the other way round from a map of the ground, because you are looking up and not down. The faint dots beyond the edge are stars below the horizon, drawn dimly in their real colours. You cannot see them from where you stand; they are there only so the picture has no hard edge.</p>
+          <p>"Whole sky" tips the view straight up, so the point overhead is in the middle and the horizon runs round the edge. East is then on the left and west on the right, the other way round from a map of the ground, because you are looking up and not down. The faint dots beyond the edge are stars below the horizon, drawn dimly, in colours worked out from measurements. You cannot see them from where you stand; they are there only so the picture has no hard edge.</p>
           <p>"Up" and "easy to see" are not the same thing. Something above the horizon counts as up here, but a planet or star is hard to spot in bright twilight, because the sky is still lit until the Sun is more than 18 degrees below the horizon. Close to the horizon the thick air dims what you see, and haze, cloud, hills and city lights take more of it. The higher something is, and the darker the sky, the better your chance.</p>
-          <p>A bigger dot is a brighter star. The colours are real: blue-white stars are the hottest and orange ones the coolest. Things close to the ground may be hidden by houses, trees or haze.</p>
+          <p>A bigger dot is a brighter star. The colours follow measurements of each star: blue-white stars are the hottest and orange ones the coolest. Things close to the ground may be hidden by houses, trees or haze.</p>
           <p><a href="/stars">Meet a star</a> has a page for every star on the map. <a href="/sky/week">Sky this week</a> says what to look for over the next seven days, and <a href="/sky/events">Sky events</a> lists the planet pairings, oppositions, widest views of Mercury and Venus, eclipses and Moon extremes worth planning for over the next two years.</p>
         </details>
         <details class="col-how fold" open>
@@ -146,6 +153,8 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
   import { CITIES, guess, zoneOf, clockIn, dayIn, clocksDiffer } from '../lib/sky/cities';
   import { readPlace, keepPlace, forgetPlace } from '../lib/sky/remember';
   import { glance, moonLine, planetsLine, UP } from '../lib/sky/glance';
+  import { seen, tonightAt, type Pos } from '../lib/sky/tonight';
+  import { fromEquator2000 } from '../lib/sky/place';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const root = document.querySelector<HTMLElement>('.sky')!, box = $('sky-view');
@@ -178,7 +187,12 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
   // ---- drawing, at most once a frame
   let due = 0;
   const render = () => { if (!due) due = requestAnimationFrame(paint); };
-  const shown = () => ({ figures: $<HTMLInputElement>('sky-figures').checked, names: $<HTMLInputElement>('sky-names').checked, path: $<HTMLInputElement>('sky-path').checked });
+  // galaxies, nebulae and clusters: the Messier ones seen by eye or binoculars when ticked, and whatever a link asked for
+  const dsos = (JSON.parse(root.dataset.objects!) as [string, number, string, number, number, number][]).map(([id, m, name, ra, dec, easy]) => ({ id, m, name, ra, dec, easy: !!easy }));
+  const objects = () => dsos.filter((o) => ($<HTMLInputElement>('sky-objects').checked && o.easy) || picked?.id === `dso:${o.id}` || wanted === o.id);
+  let wanted = '';
+  $<HTMLInputElement>('sky-objects').checked = !matchMedia('(max-width: 47.5em), (max-height: 31.25em)').matches;
+  const shown = () => ({ objects: objects(), figures: $<HTMLInputElement>('sky-figures').checked, names: $<HTMLInputElement>('sky-names').checked, path: $<HTMLInputElement>('sky-path').checked });
   function paint(): void {
     due = 0;
     const t = when(), offset = Number(shift.value) + dayShift;
@@ -290,21 +304,44 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
     else if (e.key === 'ArrowRight') view = { ...view, azDeg: (view.azDeg + by) % 360 };
     else if (e.key === 'ArrowUp') view = { ...view, altDeg: Math.min(90, view.altDeg + by) };
     else if (e.key === 'ArrowDown') view = { ...view, altDeg: Math.max(4, view.altDeg - by) };
+    else if (e.key === 'n' || e.key === 'N' || e.key === 'p' || e.key === 'P') { if (!e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); step(e.key.toLowerCase() === 'p' ? -1 : 1); } return; }
+    else if (e.key === 'Enter') { e.preventDefault(); const k = picked && marks.find((m) => m.id === picked!.id && !m.hid); if (k) { show(k); say(`${k.name}. Its card is open. Escape closes it.`); render(); } else step(1); return; }
+    else if (e.key === 'Escape' && !card.hidden) { card.hidden = true; picked = null; say(KEYS); render(); return; }
     else return;
     e.preventDefault(); render();
   });
 
+  // ---- by keyboard: step through the named things in view, brightest first. The words about keys show only to someone using them.
+  const KEYS = 'Arrow keys look round. N and P step through the named stars and planets. Enter opens one.';
+  const TOUCH = hint.textContent!;
+  /** roughly how bright each looks, so that the order is the order the eye would take them */
+  const SHINES: Record<string, number> = { sun: -27, moon: -12, venus: -4, jupiter: -2.2, mars: -0.5, mercury: 0, saturn: 0.6, uranus: 5.7, neptune: 7.8 };
+  const say = (words: string) => { hint.classList.remove('gone'); hint.textContent = words; };
+  function step(by: 1 | -1): void {
+    const shine = (k: Mark) => (k.kind === 'star' ? k.mag ?? 9 : SHINES[k.id] ?? 9);
+    const list = marks.filter((k) => k.name && !k.hid && k.kind !== 'dso' && k.altDeg > 0 && k.x > 0 && k.x < w && k.y > 0 && k.y < h).sort((a, b) => shine(a) - shine(b));
+    if (!list.length) { say('No named star or planet in view. The arrow keys look round.'); return; }
+    const at = list.findIndex((k) => k.id === picked?.id);
+    const i = at < 0 ? (by > 0 ? 0 : list.length - 1) : (at + by + list.length) % list.length;
+    card.hidden = true; picked = list[i];
+    say(`${list[i].name}, ${i + 1} of ${list.length}, ${whereabouts(list[i])}. Enter opens its card.`);
+    render();
+  }
+  canvas.addEventListener('focus', () => { if (canvas.matches(':focus-visible')) say(KEYS); });
+  canvas.addEventListener('blur', () => { if (hint.textContent !== TOUCH) hint.textContent = TOUCH; });
+  canvas.addEventListener('pointerdown', () => { hint.textContent = TOUCH; });
+
   // ---- the card for whatever was touched
   const el = (tag: string, text?: string, cls?: string) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
   const whereabouts = (k: { altDeg: number; azDeg: number }) => `${heightOf(k.altDeg)} in the ${wayOf(k.azDeg)}`;
-  const from = () => (where.name === 'Where you are' ? 'where you are' : where.name);
+  const from = () => (where.name === 'Where you are' ? 'where you are' : where.name === 'The place you typed' ? 'the place you chose' : where.name);
   /** the note over the sky: in full on a wide screen, in a few words on a phone */
   function sayNote(long: string, short: string): void {
     dayNote.replaceChildren(...[['long', long], ['short', short]].map(([cls, text]) => { const e = document.createElement('span'); e.className = cls; e.textContent = text; return e; }));
     dayNote.hidden = false;
   }
   // on an upright phone the instructions under the map start folded
-  if (matchMedia('(max-width: 560px) and (min-height: 480px)').matches) for (const d of document.querySelectorAll<HTMLDetailsElement>('details.fold')) d.open = false;
+  if (matchMedia('(max-width: 35em) and (min-height: 480px)').matches) for (const d of document.querySelectorAll<HTMLDetailsElement>('details.fold')) d.open = false;
 
   function fill(parts: HTMLElement[]): void {
     const shut = el('button', 'Close', 'sky-card-shut') as HTMLButtonElement; shut.type = 'button';
@@ -316,7 +353,8 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
     const first = `It is ${whereabouts(k)}, ${nf(k.altDeg)}° above the horizon.`;
     // while the time slides, only the line that says where it is needs to change
     if (!fresh) { const old = card.querySelector('[data-now]'); if (old && old.textContent !== first) old.textContent = first; return; }
-    const parts: HTMLElement[] = [el('p', k.kind === 'star' ? 'A star' : k.kind === 'planet' ? 'A planet' : k.kind === 'moon' ? 'Our moon' : 'Our star', 'label')];
+    const dso = k.kind === 'dso' ? dsos.find((o) => `dso:${o.id}` === k.id) : undefined;
+    const parts: HTMLElement[] = [el('p', dso ? (dso.m ? `Messier ${dso.m}` : 'Beyond the planets') : k.kind === 'star' ? 'A star' : k.kind === 'planet' ? 'A planet' : k.kind === 'moon' ? 'Our moon' : 'Our star', 'label')];
     const unplaced = k.kind === 'star' && !!data && k.index! >= data.placed;
     const known = k.kind === 'star' && !unplaced ? every[k.index!] : undefined, called = k.name || (Array.isArray(known) ? known[0] : known) || '';
     parts.push(el('h2', called || 'A star with no common name'));
@@ -335,7 +373,7 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
       if (k.id === 'uranus' || k.id === 'neptune') lines.push('It is too faint to see without binoculars or a telescope.');
     } else if (k.kind === 'moon') {
       lines.push(`${nf(k.lit! * 100)} per cent of its face is lit at this moment. It is ${nf(Math.round(k.km! / 100) * 100)} km from you.`);
-    } else lines.push('Never look straight at the Sun.');
+    } else if (k.kind === 'sun') lines.push('Never look straight at the Sun.');
     for (const l of lines) { const p = el('p', l, 'sky-card-text'); if (l === first) p.dataset.now = ''; parts.push(p); }
     const go = document.createElement('p'); go.className = 'sky-card-links';
     const link = (href: string, text: string) => { const a = document.createElement('a'); a.href = href; a.textContent = text; go.append(a); };
@@ -343,6 +381,7 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
     if (k.kind === 'planet') { link(`/${k.id}`, `About ${PLANET_NAMES[k.id]}`); link(`/explore?go=${k.id}`, 'Fly to it in 3D'); }
     if (k.kind === 'moon') link('/explore?go=moon', 'Fly to it in 3D');
     if (k.kind === 'sun') link('/sun', 'About the Sun');
+    if (dso) link(`/deep-sky/${dso.id}`, 'About it, and tonight');
     if (go.childElementCount) parts.push(go);
     fill(parts);
     keepInSight(k);
@@ -439,7 +478,7 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
     for (const k of marks) {
       if (k.hid) continue;
       // planets and the Moon win over a star beside them
-      const d = Math.hypot(k.x - x, k.y - y) - (k.kind === 'star' ? 0 : 8) + (k.kind === 'star' ? (k.mag ?? 5) * 1.5 : 0);
+      const d = Math.hypot(k.x - x, k.y - y) - (k.kind === 'star' ? 0 : k.kind === 'dso' ? 4 : 8) + (k.kind === 'star' ? (k.mag ?? 5) * 1.5 : 0);
       if (d < gap) { gap = d; best = k; }
     }
     if (best) { show(best); hint.classList.add('gone'); render(); }
@@ -478,7 +517,7 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
   function tonight(auto: boolean): void {
     const wait = untilDark();
     dayShift = 0;
-    if (wait === null) { shift.value = '0'; sayNote(`It does not get fully dark in ${from()} tonight, so this is the sky as it is now.`, 'Not fully dark tonight: this is now'); }
+    if (wait === null) { shift.value = '0'; sayNote(`It does not get fully dark tonight from ${from()}, so this is the sky as it is now.`, 'Not fully dark tonight: this is now'); }
     else {
       const held = Math.min(720, wait); shift.value = String(held); dayShift = wait - held;
       dayNote.hidden = wait === 0;
@@ -518,7 +557,7 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
   for (const b of document.querySelectorAll<HTMLButtonElement>('#sky-controls [data-step]')) b.addEventListener('click', () => { dayShift += Number(b.dataset.step); dayNote.hidden = true; render(); });
   for (const b of document.querySelectorAll<HTMLButtonElement>('#sky-controls [data-face]')) b.addEventListener('click', () => { hint.classList.add('gone'); turnTo(facing(Number(b.dataset.face))); });
   $('sky-whole').addEventListener('click', () => { hint.classList.add('gone'); turnTo(wholeSky(w, h, room)); });
-  for (const id of ['sky-figures', 'sky-names', 'sky-path']) $(id).addEventListener('change', render);
+  for (const id of ['sky-figures', 'sky-names', 'sky-path', 'sky-objects']) $(id).addEventListener('change', render);
   // one small panel open at a time, and a touch anywhere else shuts it
   const pops = [...document.querySelectorAll<HTMLDetailsElement>('.pop')];
   for (const p of pops) p.addEventListener('toggle', () => { if (p.open) for (const other of pops) if (other !== p) other.open = false; });
@@ -569,7 +608,7 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
   if (!linkTime()) tonight(true);
   // "Change place" on other pages links here with #where: open the place chooser straight away
   if (location.hash === '#where') {
-    if (matchMedia('(max-width: 560px) and (min-height: 480px)').matches) openSheet('where'); else ($('pop-where') as HTMLDetailsElement).open = true;
+    if (matchMedia('(max-width: 35em) and (min-height: 480px)').matches) openSheet('where'); else ($('pop-where') as HTMLDetailsElement).open = true;
     $<HTMLSelectElement>('sky-place').focus({ preventScroll: true });
   }
 
@@ -618,16 +657,38 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
     const az = n('az', 0, 360), alt = n('alt', 4, 90), fov = n('fov', 30, 240);
     if (!Number.isNaN(az) && !Number.isNaN(alt) && !Number.isNaN(fov)) linkView = { azDeg: az % 360, altDeg: alt, fovDeg: fov };
   }
-  const linked = ['lat', 'lon', 't', 'az', 'alt', 'fov', 'pick'].some((k) => linkQ.has(k));
+  /** A link from a page about something among the stars: turn to it, and where it is not well up, go to the time tonight when it is. */
+  function turnToAsked(): void {
+    const at = /^(\d{1,3}(?:\.\d{1,4})?),(-?\d{1,2}(?:\.\d{1,4})?)$/.exec(linkQ.get('at') ?? '');
+    if (!at || Number(at[1]) > 360 || Math.abs(Number(at[2])) > 90) return;
+    const pos: Pos = [Number(at[1]), Number(at[2])];
+    const pk = linkQ.get('pick') ?? '';
+    wanted = pk.startsWith('dso:') ? pk.slice(4) : '';
+    const given = linkQ.get('name') ?? '';
+    const what = /^[\p{L} ]{1,40}$/u.test(given) ? given : dsos.find((o) => o.id === wanted)?.name ?? 'It';
+    const height = () => toSky(fromEquator2000(...pos), moment(when(), where.lat, where.lon));
+    let there = height();
+    if (there.altDeg < 10 && linkTime() === null) {
+      const s = seen(tonightAt(new Date(), where.lat, where.lon), pos);
+      if (s.kind === 'up') {
+        const mins = (s.best!.at.getTime() - Date.now()) / 60000, held = Math.round(Math.max(-720, Math.min(720, mins)) / 5) * 5, at = clockIn(s.best!.at, where.zone);
+        shift.value = String(held); dayShift = mins - held;
+        sayNote(`${what} is not well up at the moment, so this is tonight at ${at}, when it is highest. "Now" shows the sky as it is.`, `${what}: tonight at ${at}`);
+        there = height();
+      } else sayNote(`${what} does not get well up in the dark from ${from()} tonight.`, `${what} is not up tonight`);
+    }
+    linkView = { ...facing(there.azDeg), altDeg: Math.max(20, Math.min(70, there.altDeg)) };
+  }
+  const linked = ['at', 'lat', 'lon', 't', 'az', 'alt', 'fov', 'pick'].some((k) => linkQ.has(k));
   if (linked) fromLink();
 
   const hold = $('sky-hold');
   load().then((d) => {
-    data = d; hold.remove(); paint();
+    data = d; hold.remove(); turnToAsked(); paint();
     if (linked) {
       if (linkView) { view = linkView; paint(); }
       const pk = linkQ.get('pick');
-      if (pk && /^(star:u?\d+|[a-z]{3,12})$/.test(pk)) {
+      if (pk && /^(star:u?\d+|dso:[a-z0-9-]{3,40}|[a-z]{3,12})$/.test(pk)) {
         let m = marks.find((k) => k.id === pk);
         if (!m) { const looking = view; view = wholeSky(w, h, room); paint(); m = marks.find((k) => k.id === pk); view = looking; paint(); }
         if (m) { if (!linkView) { view = { ...facing(m.azDeg), altDeg: Math.max(20, Math.min(80, m.altDeg)) }; paint(); } const again = marks.find((k) => k.id === pk) ?? m; show(again); hint.classList.add('gone'); render(); }
@@ -656,7 +717,7 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
   @media (pointer: coarse) { .touch { display: inline; } .mouse { display: none; } }
 
   /* on an upright phone, two short lines over the sky at most: where and when, and whether it is tonight's */
-  @media (max-width: 560px) and (min-height: 480px) {
+  @media (max-width: 35em) and (min-height: 480px) {
     .sky-head > :is(.label, h1, .h-sub) { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     .sky-head > :is(.sky-hint, .sky-glance-link) { display: none; }
     .sky-note .long { display: none; }
@@ -665,7 +726,7 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
     .fold > summary::after { content: '+'; color: var(--accent); font-size: 1.3rem; }
     .fold[open] > summary::after { content: '\2212'; }
   }
-  @media (max-width: 560px) and (min-height: 480px) { .sky .sky-dock a { font: 400 .9375rem/1 var(--r-serif); letter-spacing: normal !important; text-decoration: none; } }
+  @media (max-width: 35em) and (min-height: 480px) { .sky .sky-dock a { font: 400 .9375rem/1 var(--r-serif); letter-spacing: normal !important; text-decoration: none; } }
 </style>
 
 <style>
@@ -719,15 +780,15 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
   .sky-rest { max-width: var(--page); margin: 0 auto; padding: clamp(40px, 6vw, 80px) var(--gutter) clamp(48px, 7vw, 96px); }
   .glance { scroll-margin-top: 80px; margin: 0 0 clamp(40px, 6vw, 72px); padding-bottom: clamp(32px, 5vw, 56px); border-bottom: 1px solid var(--rule); }
   .glance-head { font: 300 clamp(1.45rem, 3.4vw, 2.1rem)/1.3 var(--r-serif); color: var(--ink); margin: .4rem 0 1.4rem; max-width: 40rem; min-height: 3.9em; }
-  @media (max-width: 560px) { .glance-head { min-height: 5.2em; } }
+  @media (max-width: 35em) { .glance-head { min-height: 5.2em; } }
   .glance-facts { margin: 0 0 1rem; display: grid; gap: .9rem; max-width: 46rem; }
   .glance-facts :global(div) { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: .3rem 1.2rem; }
   .glance-facts :global(dt) { font: 400 1.0625rem/1.9 var(--serif); color: var(--ink-faint); }
   .glance-facts :global(dd) { margin: 0; font: 300 1.12rem/1.55 var(--r-serif); color: var(--ink-soft); }
   .glance-facts :global(div:nth-child(3) dd) { min-height: 4.65em; }
-  @media (max-width: 560px) { .glance-facts :global(div:nth-child(2) dd) { min-height: 3.1em; } .glance-facts :global(div:nth-child(3) dd) { min-height: 6.2em; } }
+  @media (max-width: 35em) { .glance-facts :global(div:nth-child(2) dd) { min-height: 3.1em; } .glance-facts :global(div:nth-child(3) dd) { min-height: 6.2em; } }
   .glance-note { font: 300 .95rem/1.55 var(--r-serif); color: var(--ink-faint); max-width: 40rem; margin: 0; }
-  @media (max-width: 560px) { .glance-facts :global(div) { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+  @media (max-width: 35em) { .glance-facts :global(div) { grid-template-columns: minmax(0, 1fr); gap: 0; } }
   .sky-glance-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: .2rem; font: 400 1.0625rem/1.5 var(--serif); color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
   .sky-glance-link:hover, .sky-glance-link:focus-visible { border-bottom-color: var(--accent); }
   .up { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
@@ -754,11 +815,11 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
   .colophon ul { margin: 0 0 .8rem; padding-left: 1.1rem; }
   .colophon .label { margin-bottom: 1rem; }
   .colophon a { color: var(--ink); text-decoration-color: rgba(233,196,138,.5); text-underline-offset: .18em; }
-  @media (max-width: 760px) { .up, .colophon { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 47.5em) { .up, .colophon { grid-template-columns: minmax(0, 1fr); } }
 
 
   /* on a wide screen the controls are one bar: the time slider runs right across, and under it the time buttons, which way to face, and place and display */
-  @media (min-width: 981px) {
+  @media (min-width: 61.3125em) {
     .sky-bar { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: 'time slide slide' 'look look more'; row-gap: .6rem; padding-top: 2.6rem; }
     .bar-when { display: contents; }
     .bar-when input { grid-area: slide; align-self: center; }
@@ -766,7 +827,7 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
     .bar-look { grid-area: look; flex-wrap: nowrap; }
     .bar-more { grid-area: more; flex-wrap: nowrap; justify-content: end; }
   }
-  @media (max-width: 980px) {
+  @media (max-width: 61.25em) {
     .sky-bar { grid-template-columns: minmax(0, 1fr) auto; padding-bottom: .5rem; }
     .bar-when { grid-column: 1 / -1; }
     .bar-row { justify-content: space-between; }
@@ -779,13 +840,13 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
     .sky-view:has(.sky-card:not([hidden])) .sky-head > :is(.h-sub, #sky-note, #sky-hint, .sky-glance-link) { display: none; }
     .sky-line { font-size: .98rem; }
   }
-  @media (max-width: 560px) {
+  @media (max-width: 35em) {
     .sky :global(button), .pop summary { font-size: .9375rem; letter-spacing: .06em; }
     .bar-look, .bar-more { gap: 0 .7rem; }
   }
   /* the dock: on a phone the controls are four big slots, each opening a sheet above them */
   .sky-dock { display: none; }
-  @media (max-width: 560px) and (min-height: 480px) {
+  @media (max-width: 35em) and (min-height: 480px) {
     .sky-bar { display: block; padding: 0 0 env(safe-area-inset-bottom, 0px); background: rgba(6, 7, 11, .94); border-top: 1px solid var(--rule); }
     .sky-bar .bar-more, .sky-bar .pop { position: static; }
     .sky-bar .pop summary { display: none; }
@@ -800,4 +861,6 @@ const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((
     .sky .sky-dock button[aria-expanded='true'] { color: var(--accent); border-top-color: var(--accent); }
     .sky-card { bottom: calc(56px + env(safe-area-inset-bottom, 0px) + .8rem); max-height: 40%; }
   }
+  /* large text in a narrow window: the five controls take two rows */
+  @media (max-width: 19em) { .sky-dock { grid-template-columns: repeat(3, minmax(0, 1fr)); height: auto; } }
 </style>

@@ -87,12 +87,12 @@ const KNOWN = { theory: 'Never seen. This comes from theory.', derived: 'Worked 
     .previews .pv-pic { display: block; position: relative; }
     .previews .pv-on { display: none; position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font: 400 .875rem/1.2 var(--r-serif); color: var(--ink); text-shadow: 0 0 4px #0b0b0c, 0 0 2px #0b0b0c, 0 0 2px #0b0b0c; }
     /* narrower than this the drawings are too small on a wide layout for names not to crowd them */
-    @media (min-width: 1100px) { .previews .pv-on { display: block; } }
+    @media (min-width: 68.75em) { .previews .pv-on { display: block; } }
     .previews .pv-name { display: block; margin-top: .7rem; font: 300 1.4rem/1.25 var(--r-serif); color: var(--ink); }
     .previews .pv-far { display: block; font: 300 1rem/1.45 var(--r-serif); color: var(--ink-soft); }
     .previews a:hover .pv-name { color: var(--accent); }
     /* on a phone: one chart to a row with its main names, each wider than the one before */
-    @media (max-width: 760px) {
+    @media (max-width: 47.5em) {
       .previews ul { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
       .previews li:nth-child(n) { grid-column: 1; width: 75%; }
       .previews li:nth-child(2) { width: 80%; } .previews li:nth-child(3) { width: 85%; } .previews li:nth-child(4) { width: 90%; }
@@ -287,7 +287,7 @@ const KNOWN = { theory: 'Never seen. This comes from theory.', derived: 'Worked 
   .reach-list li { break-inside: avoid; margin: 0 0 .9rem; font: 300 .98rem/1.5 var(--r-serif); color: var(--ink-faint); }
   .reach-list li > a:first-child { font-size: 1.08rem; color: var(--ink); }
   .reach-list .go3d { font: 400 1.0625rem/1 var(--serif); margin-left: .3rem; white-space: nowrap; }
-  @media (max-width: 980px) { .reach { grid-template-columns: minmax(0, 1fr); } .reach-fig .r-far { display: none; } .reach-fig .r-name { font-size: 38px; stroke-width: 7px; } }
+  @media (max-width: 61.25em) { .reach { grid-template-columns: minmax(0, 1fr); } .reach-fig .r-far { display: none; } .reach-fig .r-name { font-size: 38px; stroke-width: 7px; } }
   .moon-charts { margin-top: .6rem; padding-top: 1.4rem; border-top: 1px solid var(--rule); }
   .moon-charts h3 { margin: 0 0 .9rem; }
   .moon-charts ul { display: flex; flex-wrap: wrap; gap: .7rem 2rem; }

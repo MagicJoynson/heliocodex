@@ -65,9 +65,9 @@ const toolsAbove = parts[1] === 'learn' && parts.length === 3 && !['facts', 'pac
 .foot-top a { color: #d8d2c5; display: inline-flex; align-items: center; min-height: 44px; }
 .foot-small { margin: 1.8rem 0 0; max-width: 46rem; padding-top: 1.2rem; border-top: 1px solid rgba(236,231,220,.12); font-size: .9375rem; max-width: 46rem !important; }
 .foot-small a { color: inherit; }
-@media (max-width: 760px) { .foot-grid { grid-template-columns: 1fr; } }
+@media (max-width: 47.5em) { .foot-grid { grid-template-columns: 1fr; } }
 /* a phone: name and address on one line, the links run on like words, and the switch stands beside the way back up */
-@media (max-width: 560px) {
+@media (max-width: 35em) {
   .site-footer { display: grid; grid-template-columns: 1fr auto; padding-block: 14px 14px; }
   .foot-grid, .foot-small { grid-column: 1 / -1; }
   .foot-grid { gap: .5rem; }
@@ -80,5 +80,8 @@ const toolsAbove = parts[1] === 'learn' && parts.length === 3 && !['facts', 'pac
   .foot-motion, .foot-top { margin: 0; }
   .foot-small { margin-top: 0; padding-top: .6rem; font-size: .8125rem !important; line-height: 1.42 !important; }
 }
+/* only where the text is large for the window: one column, and a long address may break */
+@media (max-width: 19em) { .foot-links { grid-template-columns: minmax(0, 1fr); } }
+.foot-mail { overflow-wrap: anywhere; }
   .site-footer { position: relative; z-index: 5; }
 </style>

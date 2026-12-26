@@ -46,14 +46,15 @@ const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) =
   .tonight .tn-sight { margin: 0 0 .4rem; font: 400 1.25rem/1.3 var(--serif); color: var(--ink); min-height: 2.9em; }
   .tonight .tn-sight b { font-weight: 400; display: block; } .tonight .tn-sight span { display: block; font-size: .9375rem; color: var(--ink-faint); }
   .tonight .tn-view figcaption { font: 400 .9375rem/1.45 var(--serif); color: var(--ink-faint); margin-top: .4rem; min-height: 2.9em; }
-  @media (max-width: 900px) { section.tonight[data-tonight] { display: block; } .tonight[data-tonight] > * { margin-bottom: 18px; } .tonight[data-tonight] > :last-child { margin-bottom: 0; } .tonight .tn-view { display: block; } .tonight .tn-info { flex-direction: column; align-items: flex-start; } }
+  @media (max-width: 56.25em) { section.tonight[data-tonight] { display: block; } .tonight[data-tonight] > * { margin-bottom: 18px; } .tonight[data-tonight] > :last-child { margin-bottom: 0; } .tonight .tn-view { display: block; } .tonight .tn-info { flex-direction: column; align-items: flex-start; } }
 </style>
 <noscript><style is:inline>.tonight .tn-view { display: none; }</style></noscript>
 
 <script>
-  import { glance, moonLine, planetsHead } from '../lib/sky/glance';
+  import { glance, moonLine, planetsHead, upFrom } from '../lib/sky/glance';
   import { herePlace } from '../lib/sky/remember';
   import { clockIn, clocksDiffer } from '../lib/sky/cities';
+  import { moment, toSky, planetFromEarth } from '../lib/sky/place';
 
   const root = document.querySelector<HTMLElement>('[data-tonight]');
   const text = (k: string, t: string) => { const e = root?.querySelector(`[data-${k}]`); if (e) e.textContent = t; };
@@ -112,15 +113,35 @@ const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) =
     const { chooseSights, view, whenWords, starsIn } = await import('../lib/sky/sights');
     const first = chooseSights(new Date(), p).coming[0];
     const box = root?.querySelector('[data-tn-pic]');
-    if (!first?.look || !box) throw new Error('nothing to draw');
-    const when = whenWords(first, p.zone).join(' ');
-    text('tn-sight', first.title);
-    text('tn-when', when);
-    const drawing = view(first.e, first.title, first.look, p.lat, p.lon);
+    // what is up as the dark begins (or now) is drawn first; the next thing worth going out for is said under it
+    const clock = (d: Date) => clockIn(d, p.zone), g = glance(new Date(), p.lat, p.lon, clock);
+    const up = g.planets.find((x) => x.from!.getTime() - g.evening.getTime() < 20 * 60000);
+    if ((!first?.look && !up) || !box) throw new Error('nothing to draw');
+    let drawing: SVGSVGElement;
+    if (up) {
+      const m = moment(up.from!, p.lat, p.lon), look = { from: up.from!, az: toSky(planetFromEarth(up.id, m.T).dir, m).azDeg };
+      const when = upFrom(g, new Date(), clock);
+      text('tn-sight', `${up.name} ${when === 'now' ? 'now' : 'tonight'}`);
+      text('tn-when', when === 'now' ? 'Up now' : when.replace('from', 'From'));
+      drawing = view({ at: up.from!, kind: 'planets', title: up.name, text: '' }, up.name, look, p.lat, p.lon);
+      root!.querySelector<HTMLAnchorElement>('[data-tn-view]')!.href = '/sky';
+    } else {
+      text('tn-sight', first!.title);
+      text('tn-when', whenWords(first!, p.zone).join(' '));
+      drawing = view(first!.e, first!.title, first!.look!, p.lat, p.lon);
+    }
     text('tn-cap', `Facing ${drawing.dataset.facing}.`);
     box.replaceChildren(drawing);
-    // the picture says what is next, so the line that did is put away, but only once the picture is whole
-    await starsIn.get(drawing)!.then(() => root!.querySelector('[data-tn-next]')?.setAttribute('hidden', ''), () => {});
+    const line = root!.querySelector<HTMLElement>('[data-tn-next]');
+    if (up && line && first?.look) {
+      const a = document.createElement('a');
+      a.href = '/sky/week';
+      a.textContent = first.title;
+      line.replaceChildren('Then: ', a, `. ${whenWords(first, p.zone).join(' ')}.`);
+      line.hidden = false;
+    }
+    // otherwise the picture says what is next, so the line that did is put away, but only once the picture is whole
+    else await starsIn.get(drawing)!.then(() => line?.setAttribute('hidden', ''), () => {});
   }
   fill();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) fill(); });
@@ -144,5 +165,5 @@ const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) =
   .tn-next :global(a) { display: inline-block; padding-block: 2px; }
   .tn-next a { color: var(--ink-soft); text-decoration: underline; text-decoration-color: rgba(236,231,220,.35); text-underline-offset: .2em; }
   .tn-next a:hover, .tn-next a:focus-visible { color: var(--accent); }
-  @media (max-width: 760px) { .tonight { min-height: 250px; flex-direction: column; align-items: flex-start; } }
+  @media (max-width: 47.5em) { .tonight { min-height: 250px; flex-direction: column; align-items: flex-start; } }
 </style>

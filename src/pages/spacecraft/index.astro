@@ -84,8 +84,8 @@ const name = (id: string) => CRAFT.find((c) => c.id === id)!.name;
   .r-stops ol { list-style: none; margin: 1.2rem 0 0; padding: 0; } .r-stops li { margin: 0; padding: .55rem 0 .6rem; border-top: 1px solid var(--rule); max-width: none; }
   .r-stops b { font-weight: 500; color: var(--ink); } .r-stops b::after { content: '.'; } .r-when { float: right; padding-left: 1rem; color: var(--ink-faint); font-size: 1.0625rem; }
   .r-stops > p { margin: 0; padding-top: .8rem; border-top: 1px solid var(--rule); color: var(--ink); }
-  @media (max-width: 760px) { .route .cr { margin-inline: calc(50% - 50vw); width: 100vw; } .route .cr text { font-size: 38px; } .route .cr-year { r: 6px; } .far-map:not(.tall) { display: none; } .far-map.tall { display: block; margin: 1rem calc(50% - 50vw) 0; width: 100vw; } .far-map.tall text { font-size: 34px; } .far-map.tall .cr-name { font-size: 42px; } }
-  @media (min-width: 1000px) {
+  @media (max-width: 47.5em) { .route .cr { margin-inline: calc(50% - 50vw); width: 100vw; } .route .cr text { font-size: 38px; } .route .cr-year { r: 6px; } .far-map:not(.tall) { display: none; } .far-map.tall { display: block; margin: 1rem calc(50% - 50vw) 0; width: 100vw; } .far-map.tall text { font-size: 34px; } .far-map.tall .cr-name { font-size: 42px; } }
+  @media (min-width: 62.5em) {
     .far { position: relative; } .far-map { width: calc(100% + (100vw - 100%) / 2) !important; margin-top: -2rem; }
     .route { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto auto 1fr; column-gap: clamp(2rem, 4vw, 5rem); }
     .route > .cr { grid-area: 1 / 1 / span 3 / span 7; align-self: center; } .route > :is(h2, .r-line, .r-stops) { grid-column: 8 / -1; } .route > h2 { padding-top: 1rem; }

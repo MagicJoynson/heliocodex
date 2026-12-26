@@ -5,7 +5,7 @@
 .plate-holder { margin: 0; }
 /* On a phone a 1000-unit drawing shrunk to the screen leaves its words under 6px. Keep it at a width where
    they read (about 11px at the smallest) and let the frame scroll sideways. */
-@media screen and (max-width: 760px) {
+@media screen and (max-width: 47.5em) {
   .plate-holder { overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
   .plate-holder:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .plate-holder svg.plate { width: 1000px; max-width: none; }
@@ -55,7 +55,7 @@ svg.plate { display: block; width: 100%; height: auto; font-family: var(--r-seri
 .print-button:hover, .print-button:focus-visible { border-color: var(--accent); color: var(--accent); }
 
 .family-row { grid-template-columns: minmax(0, var(--margin-col)) minmax(0, 50rem); column-gap: 2.5rem; }
-@media (max-width: 1100px) { .family-row { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 68.75em) { .family-row { grid-template-columns: minmax(0, 1fr); } }
 table.moons { width: 100%; border-collapse: collapse; font: 300 1rem/1.4 var(--r-serif); color: var(--ink-soft); align-self: start; }
 .moons thead th { font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); text-align: right; padding: 0 0 .5rem .9rem; border-bottom: 1px solid var(--rule); white-space: nowrap; }
 .moons thead th:first-child { text-align: left; padding-left: 0; }
@@ -70,7 +70,7 @@ table.moons { width: 100%; border-collapse: collapse; font: 300 1rem/1.4 var(--r
 .moons tbody tr:target th .nm { color: var(--accent); }
 .moons tbody tr { scroll-margin-top: calc(var(--header-h) + 1rem); }
 /* the star table fits the page from the width where it stops being a list */
-@media screen and (min-width: 761px) and (max-width: 860px) { .moons thead th, .moons td, .moons tbody th { padding-left: .5rem; } .moons thead th { letter-spacing: 0; white-space: normal; } .moons td[data-label='Light it gives out'] { white-space: normal; } }
+@media screen and (min-width: 47.5625em) and (max-width: 53.75em) { .moons thead th, .moons td, .moons tbody th { padding-left: .5rem; } .moons thead th { letter-spacing: 0; white-space: normal; } .moons td[data-label='Light it gives out'] { white-space: normal; } }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* The ruler. One decade is --dec tall; the layout in ruler.ts is worked out for these same sizes. */
@@ -162,7 +162,7 @@ details.stretch[open] .when-open { display: inline; }
 .ruler .rule.folded { border-top-style: dashed; }
 .ruler .rule .nothing { grid-column: 2; margin-top: .25rem; text-align: left; font: italic 300 .9375rem/1.3 var(--r-serif); color: var(--ink-faint); }
 
-@media (max-width: 900px) {
+@media (max-width: 56.25em) {
   .ruler-head { grid-template-columns: minmax(0, 1fr); }
   details.stretch > summary { grid-template-columns: minmax(0, 1fr) auto; }
   .s-blurb, .s-on, .s-line { grid-column: 1 / -1; }
@@ -170,7 +170,7 @@ details.stretch[open] .when-open { display: inline; }
   .s-line b { white-space: normal; width: 6.4rem; line-height: 1.2; text-align: center; }
   .s-open { grid-column: 2; }
 }
-@media (max-width: 760px) {
+@media (max-width: 47.5em) {
   .strip { padding: .9rem 14px 1rem; }
   .strip-row .nm, .strip-row .un { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .strip-row a { position: relative; }
@@ -193,7 +193,7 @@ details.stretch[open] .when-open { display: inline; }
 }
 @media print { details.stretch > summary .s-open { display: none; } details.stretch { display: block !important; } }
 
-@media (max-width: 760px) {
+@media (max-width: 47.5em) {
   .ruler.wide, .wide-only { display: none; }
   .ruler.narrow { display: block; --gap: 1rem; }
   .ruler.narrow .leaders { left: 0; width: 1.6rem; }
@@ -272,9 +272,11 @@ details.stretch[open] .when-open { display: inline; }
 .deep .here .eye { fill: none; stroke: var(--accent); stroke-width: 1.4; }
 
 /* The plates are drawn on a 1000-unit sheet and shown about 740 px wide, so words written at 15 units came out near 11 px; these are written larger so they land at 13 px or more. */
-@media screen and (min-width: 761px) {
+@media screen and (min-width: 47.5625em) {
   .plate .inset-mark text, .plate .numeral, .plate .sunward text, .deep .when, .deep .rings text, .deep .stamp { font-size: 18px; }
 }
 
 /* the date note sits inside the drawing, where a path can cross it (HR-040) */
 .plate .when { paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; }
+/* large text in a narrow window: more room between the decades, so a wrapped end label clears the mark below it */
+@media (max-width: 19em) { .ruler.narrow { --dec: 40rem; } }

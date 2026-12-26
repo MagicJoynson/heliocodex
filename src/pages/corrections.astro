@@ -6,6 +6,7 @@ import Reading from '../layouts/Reading.astro';
 // A dated list of changes made because something was wrong or overstated. Add a line whenever a fact is corrected;
 // a typo or a wording polish does not belong here. Newest first.
 const log: { date: string; iso: string; what: string; why: string; where: { label: string; href: string }[] }[] = [
+  { date: '26 December 2026', iso: '2026-12-26', what: 'The sky map’s help said the colours of its stars are real. We work them out from measurements of each star.', why: 'They are not photographs, and a screen cannot promise what an eye would see.', where: [{ label: 'The sky map', href: '/sky' }] },
   { date: '26 December 2026', iso: '2026-12-26', what: 'A lesson said its picture of the dark cloud Barnard 68 was taken in visible light. One of its three parts is near-infrared light, shown as red.', why: 'ESO’s release says the picture is made from frames through blue, green and near-infrared filters.', where: [{ label: 'The stuff between the stars', href: '/learn/the-stuff-between-the-stars/how-it-works' }] },
   { date: '26 December 2026', iso: '2026-12-26', what: 'We gave the distance of the Pleiades as about 440 light years on some pages and about 445 on others, and the 3D view drew each of its stars at a different distance. It is now about 444 light years everywhere, and the 3D view draws the cluster as deep as it is wide.', why: 'Radio telescopes measured 136.2 parsecs (Melis and others, 2014). The star catalogue’s own distances, one for each star, would string the cluster out 80 light years deep, which it is not, so the depth you see there is our drawing.', where: [{ label: 'Star clusters', href: '/learn/star-clusters/how-it-works' }, { label: 'The 3D view', href: '/explore?go=pleiades' }] },
   { date: '26 December 2026', iso: '2026-12-26', what: 'A lesson said the colours of nebulae in photographs are real light. In many pictures the colours are given: to light the eye cannot see, or to the light of one kind of atom.', why: 'The lesson’s own pictures include some with assigned colours.', where: [{ label: 'The stuff between the stars', href: '/learn/the-stuff-between-the-stars/how-it-works' }] },
@@ -234,7 +235,7 @@ const days = [...new Set(log.map((c) => c.iso))].map((iso) => {
   .log .log-where { font: 300 .95rem/1.5 var(--r-serif); color: var(--ink-faint); display: flex; flex-wrap: wrap; gap: 0 1.1rem; }
   .log .log-where a { display: inline-flex; align-items: center; min-height: 44px; }
   /* On a wide screen the explanation and its links sit beside the correction, so the page is half as long. */
-  @media (min-width: 1600px) {
+  @media (min-width: 100em) {
     .log-row { grid-template-columns: minmax(0, var(--margin-col)) minmax(0, 1fr); }
     .log-row > .prose { max-width: none; }
     .log-row > .prose > p { max-width: 40rem; }

@@ -1,0 +1,112 @@
+/**
+ * What can be seen tonight of something that keeps its place among the stars: a galaxy, a nebula, a cluster, a star
+ * or the middle of a constellation. The same sums as the sky map (place.ts) and the same night as Home, the map and
+ * Sky this week (week.ts, nightEdges). Nothing is fetched or stored.
+ */
+import { fromEquator2000, moment, moonSky, toSky } from './place';
+import { nightEdges, moonLit } from './week';
+import { wayOf } from './words';
+
+const MIN = 60000, STEP = 10 * MIN;
+/** Lower than this and roofs and thick air hide it: the same rule as for the planets. */
+const UP = 10;
+
+/** Right ascension and declination in degrees, for the year 2000. */
+export type Pos = [number, number];
+export type Need = 'eye' | 'binoculars' | 'telescope' | 'radio';
+
+/** Large and spread thin: the magnitude makes these sound much easier than they are. */
+export const LARGE_FAINT = new Set(['triangulum-galaxy', 'southern-pinwheel', 'messier-74', 'helix-nebula']);
+
+export interface Night {
+  now: Date; evening: Date; morning: Date;
+  /** 'dark': the Sun gets 18 degrees under. 'dim': only 12. 'light': not even that. */
+  level: 'dark' | 'dim' | 'light';
+  /** the night had already begun at the moment asked about */
+  begun: boolean;
+  lat: number; lon: number;
+  moon: number;
+}
+
+export function tonightAt(now: Date, lat: number, lon: number): Night {
+  let edges = nightEdges(now, lat, lon, -18, 0), level: Night['level'] = 'dark';
+  if (!edges.dark) { edges = nightEdges(now, lat, lon, -12, 0); level = edges.dark ? 'dim' : 'light'; }
+  if (!edges.dark) edges = nightEdges(now, lat, lon, -6, 0);
+  const { evening, morning } = edges;
+  return { now, evening, morning, level, begun: evening.getTime() === now.getTime(), lat, lon, moon: moonLit(new Date((evening.getTime() + morning.getTime()) / 2)).lit };
+}
+
+export interface Look { at: Date; alt: number; az: number }
+export interface Seen {
+  /** 'never': never rises here. 'horizon': never gets 10 degrees up here. 'light': no dark sky tonight. 'day': well up only by daylight or twilight. 'up': can be looked for. */
+  kind: 'never' | 'horizon' | 'light' | 'day' | 'up';
+  /** never goes below the horizon */
+  always: boolean;
+  first?: Look; best?: Look; last?: Look;
+  /** the Moon while the thing is up: 'no' (down, or too thin to matter), 'yes', or it rises or sets part way */
+  moon: 'no' | 'yes' | 'rises' | 'sets'; moonAt?: Date;
+}
+
+export function seen(n: Night, pos: Pos): Seen {
+  const dir = fromEquator2000(...pos), top = 90 - Math.abs(n.lat - pos[1]), always = n.lat >= 0 ? pos[1] > 90 - n.lat : pos[1] < -90 - n.lat;
+  const none = (kind: Seen['kind']): Seen => ({ kind, always, moon: 'no' });
+  if (top < 0) return none('never');
+  if (top < UP) return none('horizon');
+  if (n.level === 'light') return none('light');
+  const look = (t: number): Look => { const at = new Date(t), m = moment(at, n.lat, n.lon), s = toSky(dir, m); return { at, alt: s.altDeg, az: s.azDeg }; };
+  let first: Look | undefined, last: Look | undefined, best: Look | undefined;
+  // on the clock's ten minutes, so two pages opened a moment apart give the same times
+  const times = [n.evening.getTime()];
+  for (let t = Math.ceil((n.evening.getTime() + 1) / STEP) * STEP; t <= n.morning.getTime(); t += STEP) times.push(t);
+  for (const t of times) {
+    const l = look(t);
+    if (l.alt < UP) continue;
+    first ??= l; last = l;
+    if (!best || l.alt > best.alt) best = l;
+  }
+  if (!first || !last || !best) return none('day');
+  const moonUp = (t: Date) => n.moon >= 0.4 && moonSky(moment(t, n.lat, n.lon)).altDeg > 0;
+  let moon: Seen['moon'] = moonUp(first.at) ? 'yes' : 'no', moonAt: Date | undefined;
+  for (const t of times) {
+    if (t <= first.at.getTime() || t > last.at.getTime()) continue;
+    const up = moonUp(new Date(t));
+    if (up !== (moon === 'yes')) { moon = up ? 'rises' : 'sets'; moonAt = new Date(t); break; }
+  }
+  return { kind: 'up', always, first, best, last, moon, moonAt };
+}
+
+/** "about 3 fists up": a fist held at arm's length covers about 10 degrees. */
+export const fists = (alt: number) => (alt >= 75 ? 'almost overhead' : alt < 15 ? 'about a fist up' : `about ${Math.round(alt / 10)} fists up`);
+const where = (l: Look) => (l.alt >= 75 ? 'almost overhead' : `${fists(l.alt)} in the ${wayOf(l.az)}`);
+
+/** A time to the nearest ten minutes: the sums are not good for more, and 18:01 looks as if they were. */
+export const toTen = (d: Date) => new Date(Math.round(d.getTime() / STEP) * STEP);
+
+/** The sentences about tonight. `from` is "London" or "where you are"; `clock` writes a time there. */
+export function tonightWords(n: Night, s: Seen, from: string, write: (d: Date) => string): string {
+  const clock = (d: Date) => write(toTen(d));
+  if (s.kind === 'never') return `It never rises above the horizon from ${from}, so it cannot be seen from there.`;
+  if (s.kind === 'horizon') return `It never gets more than a fist above the horizon from ${from}, so it is not worth looking for there.`;
+  if (s.kind === 'light') return `The sky does not get dark enough tonight from ${from} to look for it.`;
+  if (s.kind === 'day') return `Not tonight from ${from}: it is only well up while the sky is light.`;
+  const first = s.first!, best = s.best!, last = s.last!, out: string[] = [];
+  const atStart = first.at.getTime() - n.evening.getTime() < 20 * MIN, toEnd = n.morning.getTime() - last.at.getTime() < 20 * MIN;
+  if (atStart) out.push(n.begun ? `Up now from ${from}: look ${where(first)}.` : `Up tonight from ${from}. As the dark begins, about ${clock(n.evening)}, look ${where(first)}.`);
+  else out.push(`Up later tonight from ${from}. From about ${clock(first.at)} look ${where(first)}.`);
+  const climbs = best.alt - first.alt >= 7 && best.at.getTime() - first.at.getTime() > 30 * MIN;
+  if (climbs) out.push(n.morning.getTime() - best.at.getTime() < 20 * MIN ? `It climbs until dawn, to ${where(best)}.` : `It is highest about ${clock(best.at)}, ${where(best)}.`);
+  if (!toEnd) out.push(`By about ${clock(new Date(last.at.getTime() + STEP))} it is too low.`);
+  if (s.always && toEnd) out.push('It never sets there.');
+  if (n.level === 'dim') out.push('The sky does not get fully dark tonight, so faint things are harder.');
+  const lit = `${Math.round(n.moon * 100)}% lit`;
+  if (s.moon === 'yes') out.push(`The Moon, ${lit}, is up too and will wash out faint things.`);
+  else if (s.moon === 'rises') out.push(s.moonAt!.getTime() - first.at.getTime() > 90 * MIN ? `Best before about ${clock(s.moonAt!)}, when the Moon rises, ${lit}.` : `The Moon, ${lit}, rises about ${clock(s.moonAt!)} and will wash out faint things after that.`);
+  else if (s.moon === 'sets') out.push(`It is better after about ${clock(s.moonAt!)}, when the Moon sets.`);
+  return out.join(' ');
+}
+
+export function needWords(need: Need, id?: string): string {
+  if (need === 'radio') return 'Only radio telescopes can see it.';
+  if (id && LARGE_FAINT.has(id)) return 'It is large and faint, much harder than its magnitude suggests: it needs a really dark sky and no Moon.';
+  return need === 'eye' ? 'You can see it by eye from a dark place.' : need === 'binoculars' ? 'You need binoculars.' : 'You need a telescope.';
+}

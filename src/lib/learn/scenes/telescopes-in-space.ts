@@ -57,7 +57,7 @@ const mirror = photoScene({
 
 const pillars = photoScene({
   src: '/img/learn/pillars-hubble-and-webb.jpg',
-  caption: 'Two real pictures of the same clouds of gas and dust, the "Pillars of Creation" in the Eagle Nebula. Left: Hubble, 2014, mostly in visible light. Right: Webb, 2022, in infrared, which passes through the dust and shows the stars inside and behind. The colours of both were chosen. Credit: NASA, ESA, Hubble Heritage Team (left); NASA, ESA, CSA, STScI (right). CC BY 4.0.',
+  caption: 'Two real pictures of the same clouds of gas and dust, the "Pillars of Creation" in the Eagle Nebula. Left: Hubble, 2014, mostly in visible light. Right: Webb, 2022, in infrared, which passes through the dust and shows the stars inside and behind. The colours of both were chosen. Credit: NASA, ESA, Hubble Heritage Team (left); NASA, ESA, CSA, STScI; J. DePasquale, A. Koekemoer, A. Pagan (right). CC BY 4.0.',
   say: ['One cloud, two kinds of light', 'Hubble on the left, Webb in infrared on the right'], tag: 'Two real pictures', zoom: [1, 1.05], focus: [0.5, 0.4],
 });
 

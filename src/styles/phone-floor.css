@@ -1,6 +1,6 @@
 /* Phone floor: no text under 13 px (.8125rem) on a phone. Page styles are scoped, so this one list of the small labels, counts and captions
    uses !important. Loaded by every layout except the 3D page. Add a selector here when a new small label turns up on a phone. */
-@media (max-width: 760px) {
+@media (max-width: 47.5em) {
   /* header, menu, footer */
   .site-menu .menu-h, .site-menu-btn, .wmenu-h, .wmenu-btn, .foot-h, .label, .start-btn, .start-link, .w-ends span, .w-track b, .l-begin, .cap, .plain-list a, .plain-list span, .w, .rc dt, .rec-sheet dt, .alt-label, .kicker, .more-btn, .more-link, .more-h3, .ml-strand, .wglance dt, .profile figcaption, .plates figcaption, .sky-hint, .sky-bar button, .pop summary span, .pop-body button, .unit, .val, .ruler .more a, .tag, .src, .moons th, .fit, .age label, .age button, .letter h3, .soon li span, .also, .m-item small, .names dt, .go-see, .go-see a, .d-time, .depths-nav a, figcaption b, .prose table th, .drawn-list span, .plate-world, .plate figcaption, .plate-holder::after { font-size: .9375rem !important; }
   /* words inside drawings that are drawn at roughly one pixel to the unit */
@@ -12,7 +12,7 @@
 }
 
 /* A phone held sideways, or a small tablet: the drawings are smaller than on a computer, so their lettering is drawn larger in proportion. */
-@media (min-width: 761px) and (max-width: 1099px) {
+@media (min-width: 47.5625em) and (max-width: 68.6875em) {
   .wo-size .s-t { font-size: 23px !important; }
   .profile { padding-right: 5.5rem; } /* clear of the height scale at the screen's edge */
   .profile svg text { font-size: 22px !important; }
@@ -21,10 +21,10 @@
   .far-map .cr-name { font-size: 36px !important; }
   .opp-wide text { font-size: 27px !important; }
 }
-@media (min-width: 761px) and (max-width: 870px) { .size-face .sf-t { font-size: 18.6px !important; } }
+@media (min-width: 47.5625em) and (max-width: 54.375em) { .size-face .sf-t { font-size: 18.6px !important; } }
 
 /* Tap floor: a stand-alone link or button gets a hit area 44 px high on a phone without moving anything. Links inside a sentence are left alone. */
-@media (max-width: 760px) {
+@media (max-width: 47.5em) {
   .atlas-toc a, .go3d, .moons .go a, .more-link, .onward a, .start-link, .family figcaption a, .moon-charts li a, .reach-list li a, .ruler .more a, .landmarks dd a { position: relative; }
   .atlas-toc a::after, .go3d::after, .moons .go a::after, .more-link::after, .onward a::after, .start-link::after, .family figcaption a::after, .moon-charts li a::after, .reach-list li a::after, .ruler .more a::after, .landmarks dd a::after {
     content: ''; position: absolute; left: -4px; right: -4px; top: 50%; height: 44px; transform: translateY(-50%);
@@ -37,14 +37,14 @@
 /* more labels found by the audit at 960 and 1440 */
 .reading .along a, .m-item small, .m-line b, .w-track b, .w-ends span, .fit, .plate figcaption, .site-menu-btn, .wmenu-btn, .moons thead th, .ruler .more a { font-size: .9375rem !important; }
 .up-ring .r-alt, .up-ring .r-dir { font-size: 13.6px !important; }
-@media (min-width: 1100px) { .profile svg text { font-size: 13.6px !important; } }
-@media (max-width: 760px) { .profile svg text { font-size: 37px !important; } /* the whole drawing fits the screen, so its lettering is drawn larger */ }
+@media (min-width: 68.75em) { .profile svg text { font-size: 13.6px !important; } }
+@media (max-width: 47.5em) { .profile svg text { font-size: 37px !important; } /* the whole drawing fits the screen, so its lettering is drawn larger */ }
 
 /* and the rest found at 1440 in the layout pass: Learn, Atlas, Stars, Sky and Worlds labels, buttons and counts */
 .start-btn, .start-link, .unit, .val, .tag, .l-begin, .cap, .age label, .age button, .letter h3, .sky-bar button, .soon li span, .src, .tn-item span, .tonight .tn-where span, .pack-head figcaption b, .depths-nav a, .moon-charts span, .lessons .tag, .lessons .num, .landmarks dt .val { font-size: .9375rem !important; }
 
 /* Maths in lessons: the small raised and lowered figures are drawn at 0.7 of the line, so the line is made big enough that they stay at 13 px or more on a phone. */
-@media (max-width: 760px) {
+@media (max-width: 47.5em) {
   .katex { font-size: max(1.21em, 18.6px) !important; }
   /* and the smallest figures (a raised figure on a lowered one) are held at the floor too */
   .katex .mord, .katex .mbin, .katex .mrel, .katex .mpunct { font-size: max(1em, .9375rem) !important; }
@@ -53,7 +53,7 @@
 }
 
 /* more stand-alone links and chips found in the 19 Dec review (touch screens and phones): same hit area, nothing moves */
-@media (max-width: 760px), (pointer: coarse) {
+@media (max-width: 47.5em), (pointer: coarse) {
   .wordmark, .foot-mark, .foot-mail, .tn-go, .tn-change, .b-all, .l-begin, .rec-go a, .wg-go a, .letters a, .label a, .all a, .tn-next a, a.tn, th > a, .depths-nav a, .credits a, .site-menu-btn, .wmenu-btn, .sheets a, .depths-nav a { position: relative; }
   .wordmark::after, .foot-mark::after, .foot-mail::after, .tn-go::after, .tn-change::after, .b-all::after, .l-begin::after, .rec-go a::after, .wg-go a::after, .letters a::after, a.tn::after, th > a::after, .label a::after, .all a::after, .tn-next a::after, .credits a::after, .sheets a::after, .depths-nav a::after {
     content: ''; position: absolute; left: -4px; right: -4px; top: 50%; height: 44px; transform: translateY(-50%);
@@ -71,7 +71,7 @@
 }
 
 /* the rest of the stand-alone links found by QA on #314: lists of links get real padding (neighbours would overlap a hidden hit area), single links and headings get the hidden one */
-@media (max-width: 760px), (pointer: coarse) {
+@media (max-width: 47.5em), (pointer: coarse) {
   .sheets a, .plain-list.sources li a, .words dt a, .plain-list > li > a, .see3d a, .go-see a { display: inline-block !important; padding-block: .95rem !important; }
   .label a { display: inline-block; padding-block: .6rem; }
   .sheets { gap: 0 1.3rem; }
@@ -80,7 +80,7 @@
 }
 
 /* links added in round three: a 44 px hit area on a phone */
-@media (max-width: 760px) {
+@media (max-width: 47.5em) {
   .named li a, .rec-contents li > a, .rec-go a, .atlas-toc a, .atlas-more a, .search-results .also a, .search-results a.main, .plain-list li > a, .rc-prov a, .strip a, .strip-key a, .reach-list li > a:not(.go3d) {
     display: inline-flex !important; align-items: center; min-height: 44px !important;
   }

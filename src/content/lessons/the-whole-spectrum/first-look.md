@@ -34,7 +34,7 @@ Beyond the red end is infrared. You cannot see it, but you can feel it: it is th
 
 <figure class="photo">
   <img src="/img/learn/pillars-hubble-and-webb.jpg" alt="Two pictures of the same tall pillars of cloud side by side: dark and solid on the left, thinner and full of stars on the right." width="1100" height="950" loading="lazy" />
-  <figcaption><b data-k="composite">A composite: two pictures side by side.</b> The same clouds in two kinds of light. Left: the Hubble telescope, mostly in light we can see. Right: the Webb telescope, in infrared, which passes through the dust and shows the stars inside. The colours of both were chosen. Credit: NASA, ESA, Hubble Heritage Team (left); NASA, ESA, CSA, STScI (right). CC BY 4.0.</figcaption>
+  <figcaption><b data-k="composite">A composite: two pictures side by side.</b> The same clouds in two kinds of light. Left: the Hubble telescope, mostly in light we can see. Right: the Webb telescope, in infrared, which passes through the dust and shows the stars inside. The colours of both were chosen. Credit: NASA, ESA, Hubble Heritage Team (left); NASA, ESA, CSA, STScI; J. DePasquale, A. Koekemoer, A. Pagan (right). CC BY 4.0.</figcaption>
 </figure>
 
 Beyond the violet end is ultraviolet, which gives you sunburn. Further still are X-rays, which doctors use to see bones.

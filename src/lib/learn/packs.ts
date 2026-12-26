@@ -57,7 +57,7 @@ export const PACKS: Pack[] = [
       { title: 'How it all moves', about: 'Orbits, the laws they follow, and how spacecraft use them.', lessons: ['what-an-orbit-is', 'keplers-laws', 'balance-points', 'leaving-and-arriving'] },
     ],
     coming: [],
-    look: [{ href: '/explore', text: 'Fly round the planets in 3D', about: 'Every planet and moon where it is today.' }, { href: '/atlas', text: 'The atlas', about: 'Maps of the worlds that have been mapped.' }],
+    look: [{ href: '/explore?go=solar-system', text: 'Fly round the planets in 3D', about: 'Every planet and moon where it is today.' }, { href: '/atlas', text: 'The atlas', about: 'Maps of the worlds that have been mapped.' }],
   },
   {
     id: 'stars',
@@ -100,7 +100,7 @@ export const PACKS: Pack[] = [
       { title: 'Einstein\u2019s picture', about: 'Why time and space depend on how you move, and what that does to gravity.', lessons: ['space-and-time-are-not-fixed', 'gravity-as-bent-space-and-time', 'gravity-as-a-lens'] },
     ],
     coming: [],
-    look: [{ href: '/explore', text: 'Watch the orbits in 3D', about: 'Every planet and moon moving under the rule these lessons describe.' }],
+    look: [{ href: '/explore?go=solar-system', text: 'Watch the orbits in 3D', about: 'Every planet and moon moving under the rule these lessons describe.' }],
   },
   {
     id: 'light',
@@ -154,7 +154,7 @@ export const PACKS: Pack[] = [
       { title: 'Going further', about: 'The plans to live on the Moon, and what it would take to reach Mars.', lessons: ['back-to-the-moon-and-on-to-mars'] },
     ],
     coming: [],
-    look: [{ href: '/explore', text: 'Fly round the planets in 3D', about: 'Every world the robot explorers have visited, where it is today.' }, { href: '/atlas', text: 'The atlas', about: 'Maps made from what the spacecraft sent back.' }],
+    look: [{ href: '/explore?go=solar-system', text: 'Fly round the planets in 3D', about: 'Every world the robot explorers have visited, where it is today.' }, { href: '/atlas', text: 'The atlas', about: 'Maps made from what the spacecraft sent back.' }],
   },
   {
     id: 'how-we-know',

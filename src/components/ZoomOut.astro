@@ -19,8 +19,8 @@ const plates = [
   { id: 'sun', of: 'photograph' as const, name: 'The Sun', km: 1391400, disc: 0.86, label: '1.39 million km across', src: '/img/bodies/sun-sdo.jpg', w: 1600, h: 1523, alt: 'The Sun as a glowing orange-red ball, finely mottled, with brighter patches where loops of magnetic field rise above the surface.', credit: 'NASA/SDO, colour chosen', kind: 'disc' },
   { id: 'system', of: 'diagram' as const, name: 'The Solar System', km: neptuneOrbit, label: `Neptune’s orbit, ${(neptuneOrbit / 1e9).toFixed(0)} billion km across`, kind: 'orbits', credit: 'Orbits drawn from JPL elements' },
   { id: 'stars', of: 'photograph' as const, name: 'The nearest stars', km: 9 * LY, label: 'Within about 9 light years', src: '/img/learn/proxima-centauri-hubble.jpg', w: 0, h: 0, alt: 'A single bright star with four thin spikes of light, among a few faint stars.', credit: 'ESA/Hubble and NASA, CC BY 4.0', kind: 'photo' },
-  { id: 'galaxy', of: 'photograph' as const, name: 'The Milky Way', km: 1e5 * LY, label: 'About 100,000 light years across', src: '/img/learn/milky-way-panorama-eso.jpg', w: 0, h: 0, alt: 'The whole sky pieced together, with the Milky Way as a bright band across the middle.', credit: 'ESO/S. Brunier, CC BY 4.0', kind: 'photo' },
-  { id: 'universe', of: 'photograph' as const, name: 'The universe we can see', km: 9.3e10 * LY, label: 'About 93 billion light years across', note: 'Edge to edge, as the distance is today: 46 billion light years each way. Not the age of the light.', src: '/img/learn/hubble-ultra-deep-field.jpg', w: 0, h: 0, alt: 'A black sky crowded with small galaxies of many shapes and colours.', credit: 'NASA, ESA, and S. Beckwith (STScI) and the HUDF Team, CC BY 4.0', kind: 'photo' },
+  { id: 'galaxy', of: 'photograph' as const, name: 'The Milky Way', km: 1e5 * LY, label: 'About 100,000 light years across', src: '/img/learn/milky-way-panorama-eso.jpg', w: 0, h: 0, alt: 'The whole sky pieced together, with the Milky Way as a bright band across the middle.', credit: 'ESO/S. Brunier, CC BY 4.0', kind: 'photo', says: 'A photograph, stitched together from many.' },
+  { id: 'universe', of: 'photograph' as const, name: 'The universe we can see', km: 9.3e10 * LY, label: 'About 93 billion light years across', note: 'Edge to edge, as the distance is today: 46 billion light years each way.', src: '/img/learn/hubble-ultra-deep-field.jpg', w: 0, h: 0, alt: 'A black sky crowded with small galaxies of many shapes and colours.', credit: 'NASA, ESA, and S. Beckwith (STScI) and the HUDF Team, CC BY 4.0', kind: 'photo' },
 ];
 // the words for each step: the headline, one sentence under it, and where "Explore in 3D" goes
 const words = [
@@ -29,12 +29,12 @@ const words = [
   { h: `Neptune’s orbit alone is ${nep} billion kilometres across.`, t: 'The eight planets, each on its own path round the Sun, drawn to one scale.', go: 'solar-system' },
   { h: 'The nearest star beyond the Sun is about 40 trillion kilometres away.', t: 'That is Proxima Centauri, as the Hubble telescope sees it. Its light takes 4.25 years to reach us, and the stars nearest the Sun all lie within about 9 light years.', go: 'neighbourhood' },
   { h: 'Every star you can see by eye belongs to this one galaxy.', t: 'It is about 100,000 light years across. Heliocodex is a codex of all of it, and of what lies beyond.', go: 'milky-way' },
-  { h: 'Everything we can see is about 93 billion light years across.', t: 'Edge to edge, as the distance is today: 46 billion light years each way. That is not the age of the light.', go: 'cosmic-web' },
+  { h: 'Everything we can see is about 93 billion light years across.', t: 'Edge to edge, as the distance is today: 46 billion light years each way. Its oldest light has travelled for about 13.8 billion years, and space stretched while it was on its way.', go: 'cosmic-web' },
 ];
 // the orbit drawing: radii to one linear scale, Neptune's at 44 of a 100-unit half-width
 const orbitR = Object.entries(facts.planets as unknown as Record<string, { elements: { a_au: number } }>).map(([k, p]) => ({ k, r: (p.elements.a_au / maxA) * 44 }));
 ---
-<section class="zoom" aria-label="From the Earth to the edge of what can be seen" data-steps={JSON.stringify(plates.map((p, i) => ({ id: p.id, name: p.name, label: p.label, credit: `${KINDS[p.of]} ${p.credit}`, ...words[i] })))}>
+<section class="zoom" aria-label="From the Earth to the edge of what can be seen" data-steps={JSON.stringify(plates.map((p, i) => ({ id: p.id, name: p.name, label: p.label, credit: `${p.says ?? KINDS[p.of]} ${p.credit}`, ...words[i] })))}>
   <noscript><style>.zoom-steps { display: none; }</style></noscript>
   <div class="zoom-plates">
     {plates.map((p, i) => (
@@ -45,11 +45,11 @@ const orbitR = Object.entries(facts.planets as unknown as Record<string, { eleme
             <circle cx="0" cy="0" r=".7" fill="#ffd18a" />
           </svg>
         ) : p.kind === 'photo' ? (
-          <img src={p.src} alt={p.alt} decoding="async" loading="lazy" data-full />
+          <img src={p.src} alt={p.alt} decoding="async" loading="lazy" data-full sizes="(max-width: 760px) 320px, 1100px" />
         ) : (
           <span class="zd" style={`--disc:${p.disc}`}><img data-full src={p.src} sizes="(max-width: 760px) 213px, 46vw" alt={p.alt} width={p.w} height={p.h} decoding="async" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} /></span>
         )}
-        <figcaption class="zp-cap"><b data-k={p.of}>{KINDS[p.of]}</b> <span class="cap-credit">{p.credit}</span></figcaption>
+        <figcaption class="zp-cap"><b data-k={p.of}>{p.says ?? KINDS[p.of]}</b> <span class="cap-credit">{p.credit}</span></figcaption>
       </figure>
     ))}
   </div>
@@ -61,7 +61,7 @@ const orbitR = Object.entries(facts.planets as unknown as Record<string, { eleme
     <p class="zoom-cta"><a class="zoom-enter" id="zs-go" href={`/explore?go=${words[0].go}`}>Explore in 3D</a><a class="zoom-browse" href="/universe">Browse the universe</a></p>
   </div>
   <div class="zoom-foot">
-    <p class="zoom-credit" id="zg-credit">{KINDS[plates[0].of]} {plates[0].credit}</p>
+    <p class="zoom-credit" id="zg-credit">{plates[0].says ?? KINDS[plates[0].of]} {plates[0].credit}</p>
     <div class="zoom-steps" role="tablist" aria-label="How far out to look">
       {plates.map((p, i) => <button type="button" role="tab" id={`zoom-tab-${i}`} aria-controls="zoom-panel" aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-i={i}><span>{p.name}</span></button>)}
     </div>
@@ -69,6 +69,7 @@ const orbitR = Object.entries(facts.planets as unknown as Record<string, { eleme
       <button type="button" class="zp-prev" id="zp-prev" aria-label="Back to the previous step" disabled><span aria-hidden="true">‹</span> Back</button>
       <span class="zp-bars" aria-hidden="true">{plates.map((_, i) => <i data-on={i === 0 ? 'true' : 'false'}></i>)}</span>
       <button type="button" class="zp-next" id="zp-next" aria-label="Next step">Next <span aria-hidden="true">›</span></button>
+      <a class="zp-far" id="zp-far" href="/explore?pull=1" hidden>How big is it all? See it in 3D</a>
     </div>
   </div>
 </section>
@@ -94,13 +95,21 @@ const orbitR = Object.entries(facts.planets as unknown as Record<string, { eleme
       q('zoom-h').textContent = meta[n].h;
       q('zs-lede').textContent = meta[n].t;
       q('zg-credit').textContent = meta[n].credit;
-      (q('zs-go') as HTMLAnchorElement).href = `/explore?go=${meta[n].go}`;
+      // the last step has nowhere further to go, so its one way on is the view that flies the whole distance
+      const last = n === meta.length - 1;
+      const go = q('zs-go') as HTMLAnchorElement, next = q('zp-next') as HTMLButtonElement, far = q('zp-far');
+      go.href = last ? '/explore?pull=1' : `/explore?go=${meta[n].go}`;
+      go.textContent = last ? 'How big is it all? See it in 3D' : 'Explore in 3D';
+      const held = document.activeElement === next;
+      root.toggleAttribute('data-last', last);
+      far.hidden = !last;
+      next.hidden = last;
+      if (last && held && far.offsetParent) far.focus({ preventScroll: true });
       const row = tabs[n].parentElement!;
       row.scrollTo({ left: Math.max(0, tabs[n].offsetLeft - 16), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       if (focus) tabs[n].focus({ preventScroll: true });
       cur = n;
       (q('zp-prev') as HTMLButtonElement).disabled = n === 0;
-      (q('zp-next') as HTMLButtonElement).disabled = n === meta.length - 1;
       root.querySelectorAll<HTMLElement>('.zp-bars i').forEach((el, i) => { el.dataset.on = String(i <= n); });
     };
     let cur = 0;
@@ -142,10 +151,10 @@ const orbitR = Object.entries(facts.planets as unknown as Record<string, { eleme
   .zd img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1.012 / var(--disc))); }
   .zp-photo img { width: 100%; height: 100%; object-fit: cover; }
   .zp-orbits svg { position: absolute; left: var(--cx); top: var(--cy); translate: -50% -50%; width: min(58vw, 64svh); height: min(58vw, 64svh); }
-  @media (min-width: 761px) { .zp { --cx: 72%; } .zp-photo { --cx: 50%; } .zp-orbits { --cx: 74%; } }
+  @media (min-width: 47.5625em) { .zp { --cx: 72%; } .zp-photo { --cx: 50%; } .zp-orbits { --cx: 74%; } }
   .zoom-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(7,8,13,.88) 0%, rgba(7,8,13,.62) 38%, rgba(7,8,13,0) 66%), linear-gradient(0deg, rgba(7,8,13,.9) 0%, rgba(7,8,13,0) 30%); }
   .zoom-text { position: absolute; z-index: 2; left: 0; right: 0; top: 50%; translate: 0 -54%; padding: 0 var(--edge); }
-  .zoom-step { margin: 0 0 1rem; font: 400 1.0625rem/1.4 var(--serif); color: var(--accent); }
+  .zoom-step { margin: 0 0 1rem; font: 400 1.0625rem/1.4 var(--serif); color: var(--accent);; text-shadow: 0 0 4px #07080d, 0 0 10px #07080d; }
   .zoom h1 { font: 350 clamp(2.2rem, 4.4vw, 3.9rem)/1.06 'Fraunces Variable', 'Fraunces Fallback', Georgia, serif; letter-spacing: -.02em; margin: 0; max-width: 15ch; text-wrap: balance; color: #f4efe4; }
   .zoom-lede { margin: 1.1rem 0 0; max-width: 31rem; font: 300 clamp(1.05rem, 1rem + .35vw, 1.25rem)/1.5 var(--serif); color: #e6e0d4; text-shadow: 0 0 12px rgba(7,8,13,.9); }
   .zoom-cta { margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: .7rem; }
@@ -158,7 +167,7 @@ const orbitR = Object.entries(facts.planets as unknown as Record<string, { eleme
   /* the foot spans the whole width: only what is in it takes the pointer, so nothing under its empty part is covered */
   .zoom-foot { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; padding: 0 var(--edge); pointer-events: none; }
   .zoom-foot > * { pointer-events: auto; }
-  .zoom-credit { width: fit-content; margin: 0 0 .7rem auto; max-width: none; text-align: right; font: italic 400 .875rem/1.4 var(--serif); color: #d8d2c5; }
+  .zoom-credit { width: fit-content; margin: 0 0 .7rem auto; max-width: none; text-align: right; font: italic 400 .875rem/1.4 var(--serif); color: #d8d2c5; text-shadow: 0 0 4px #07080d, 0 0 10px #07080d; }
   .zoom-steps { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-top: 1px solid rgba(236,231,220,.35); }
   .zoom-steps button { appearance: none; background: none; border: 0; border-top: 3px solid transparent; margin-top: -2px; padding: .9rem .4rem 1rem 0; min-height: 52px; text-align: left; font: 400 1rem/1.3 var(--serif); color: #cfc9bc; cursor: pointer; }
   .zoom-steps button:hover { color: #fff; }
@@ -166,27 +175,32 @@ const orbitR = Object.entries(facts.planets as unknown as Record<string, { eleme
   .zoom-steps button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
   .zoom-pager { display: none; }
   /* between a phone and a wide laptop the headline column and the picture share the width, so the picture is smaller and further right */
-  @media (min-width: 761px) and (max-width: 1180px) { .zp { --cx: 79%; } .zp-orbits { --cx: 79%; } .zd { width: min(36vw, 56svh); } .zp-orbits svg { width: min(50vw, 60svh); height: min(50vw, 60svh); } .zoom-lede { max-width: 24rem; } }
+  @media (min-width: 47.5625em) and (max-width: 73.75em) { .zp { --cx: 79%; } .zp-orbits { --cx: 79%; } .zd { width: min(36vw, 56svh); } .zp-orbits svg { width: min(50vw, 60svh); height: min(50vw, 60svh); } .zoom-lede { max-width: 24rem; } }
   @media (prefers-reduced-motion: reduce) { .zp, .zp[data-state=now] { transition: none; } }
-  @media (max-width: 760px) {
+  @media (max-width: 47.5em) {
     /* the text sits at the bottom in the flow and the picture takes whatever room is left above it (--room is set from the text's top edge), so the two cannot overlap at any phone size */
-    .zoom { height: auto; min-height: max(560px, calc(100svh - var(--header-h) - 120px)); padding-top: 120px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; }
+    .zoom { height: auto; min-height: max(560px, calc(100svh - var(--header-h) - 120px)); padding-top: max(120px, 13rem - 88px); box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; }
     .zp { --cy: calc((var(--room, 200px) - 26px) / 2); }
     .zd { width: min(50vw, 200px, calc(var(--room, 200px) - 56px)); }
     .zp-orbits svg { width: min(52vw, 200px, calc(var(--room, 200px) - 56px)); height: min(52vw, 200px, calc(var(--room, 200px) - 56px)); }
     .zoom-shade { background: linear-gradient(0deg, rgba(7,8,13,.95) 0%, rgba(7,8,13,.78) 45%, rgba(7,8,13,0) 70%); }
     .zoom-text { position: relative; top: auto; left: auto; right: auto; translate: none; padding: 0 var(--edge) 1rem; }
+    /* one dark ground under the words, begun above them so the step's name and the picture's credit read over stars */
+    .zoom-text::before { content: ''; position: absolute; z-index: -1; inset: -48px 0 0; background: linear-gradient(180deg, rgba(7,8,13,0), rgba(7,8,13,.86) 48px, rgba(7,8,13,.9)); pointer-events: none; }
     .zoom-foot { position: static; }
     .zoom h1 { font-size: 1.95rem; max-width: none; }
     .zoom-lede { font-size: 1rem; margin-top: .7rem; }
     .zoom-cta { margin-top: 1rem; }
     /* the credit stays with the picture: it sits at the foot of the picture's room, so the words and buttons below do not move */
-    .zoom-credit { position: absolute; z-index: 3; top: var(--room, 200px); left: var(--edge); right: var(--edge); translate: 0 -100%; width: auto; margin: 0; text-align: center; font-size: .8125rem; line-height: 1.35; text-shadow: 0 0 4px #07080d, 0 0 10px #07080d; }
+    .zoom-credit { position: absolute; z-index: 3; top: calc(var(--room, 200px) - 8px); left: var(--edge); right: var(--edge); translate: 0 -100%; width: auto; margin: 0; text-align: center; font-size: .8125rem; line-height: 1.35; text-shadow: 0 0 4px #07080d, 0 0 10px #07080d; }
     /* on a phone six names do not fit, so the tab row gives way to Back, six marks and Next */
     .zoom-steps { display: none; }
     .zoom-pager { display: flex; align-items: center; gap: .9rem; border-top: 1px solid rgba(236,231,220,.35); padding: .35rem 0 .5rem; }
     .zoom-pager button { appearance: none; background: none; border: 0; min-width: 72px; min-height: 48px; padding: 0 .2rem; font: 400 1.0625rem/1 var(--serif); color: #f4efe4; cursor: pointer; }
     .zoom-pager .zp-next { text-align: right; color: var(--accent); }
+    .zoom-pager [hidden], .zoom[data-last] .zp-bars, .zoom[data-last] .zoom-enter { display: none; }
+    .zp-far { margin-left: auto; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .3rem .9rem; border-radius: 999px; background: var(--accent); color: #14100a; font: 400 1.0625rem/1.25 var(--serif); text-align: center; text-decoration: none; }
+    .zp-far:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
     .zoom-pager button:disabled { color: #8d887d; cursor: default; }
     .zoom-pager button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
     .zp-bars { flex: 1; display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }

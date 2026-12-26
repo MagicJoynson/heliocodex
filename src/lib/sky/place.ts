@@ -47,6 +47,12 @@ export function toSky(v: Vec, m: Moment): { altDeg: number; azDeg: number } {
   return equatorToSky([x, y * ce - z * se, y * se + z * ce], m);
 }
 
+/** A right ascension and declination for the year 2000, in degrees, to the frame `toSky` takes. */
+export function fromEquator2000(raDeg: number, decDeg: number): Vec {
+  const e = 23.4392911 * RAD, x = Math.cos(decDeg * RAD) * Math.cos(raDeg * RAD), y = Math.cos(decDeg * RAD) * Math.sin(raDeg * RAD), z = Math.sin(decDeg * RAD);
+  return [x, y * Math.cos(e) + z * Math.sin(e), -y * Math.sin(e) + z * Math.cos(e)];
+}
+
 /** A direction in the equator's frame of the date to height and bearing (north 0°, east 90°). */
 export function equatorToSky(q: Vec, m: Moment): { altDeg: number; azDeg: number } {
   const r = Math.hypot(q[0], q[1], q[2]), dec = Math.asin(q[2] / r), hour = m.lst - Math.atan2(q[1], q[0]);
