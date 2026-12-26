@@ -32,7 +32,7 @@ export function sunAu(b: Body): number {
 /** The chapters each outline page will hold once written. Only headings: nothing is claimed in them yet. */
 export const CHAPTERS: Record<string, string[]> = {
   moon: ['What it looks like up close', 'What it is made of', 'How it was found', 'Spacecraft that have seen it', 'What is still unknown'],
-  dwarf: ['What it looks like', 'What it is made of', 'How it was found and named', 'Its moons, if any', 'What is still unknown'],
+  dwarf: ['What it looks like', 'What it is made of', 'How it was found and named', 'Moons', 'What is still unknown'],
   asteroid: ['What it looks like', 'What it is made of', 'How it was found', 'Spacecraft that have visited', 'Could it hit the Earth?'],
   comet: ['Its tail and its head', 'Its path round the Sun', 'How it was found', 'Spacecraft that have visited', 'When to see it'],
 };

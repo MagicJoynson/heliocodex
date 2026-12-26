@@ -48,7 +48,7 @@ facts:
     about: [solar-system]
     source: { label: "NASA, OSIRIS-REx", url: "https://science.nasa.gov/mission/osiris-rex/" }
   - id: arrokoth
-    text: "The most distant world ever seen close up is Arrokoth, a 36 km body shaped like a flattened snowman. New Horizons passed it on 1 January 2019, about 6.5 billion km from the Sun."
+    text: "The most distant world ever seen close up is Arrokoth, a 35 km body shaped like a flattened snowman. New Horizons passed it on 1 January 2019, about 6.5 billion km from the Sun."
     about: [solar-system, pluto]
     source: { label: "NASA, Arrokoth", url: "https://science.nasa.gov/solar-system/kuiper-belt/arrokoth-2014-mu69/" }
   - id: interstellar-visitors

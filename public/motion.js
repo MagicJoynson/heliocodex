@@ -72,8 +72,6 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     apply();
-    // a chart that is open on a wide screen starts closed on a phone
-    if (!was && real('(max-width: 47.5em)').matches) [].forEach.call(document.querySelectorAll('[data-phone-closed]'), function (d) { d.open = false; });
     if (was) [].forEach.call(document.querySelectorAll(FOLDS), function (d, i) { d.open = !!was[i]; });
     // a stylesheet that arrives later, with a script loaded on demand, is brought into line too
     new MutationObserver(function (changes) {

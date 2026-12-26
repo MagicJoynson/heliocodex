@@ -61,6 +61,17 @@ export function ratio(x: number, what: string): string {
   return `${sig(x, 2)} times ${what}`;
 }
 
+/** A mass as a headline figure: beside the Earth, which a reader can picture. The kilograms go in the note under it. */
+export function massBeside(x: number): { value: string; unit: string } {
+  if (x < 1e-2) {
+    const n = 1 / x;
+    const [d, w] = n >= 1e12 ? [1e12, ' million million'] : n >= 1e9 ? [1e9, ' billion'] : n >= 1e6 ? [1e6, ' million'] : [1, ''];
+    return { value: `${sig(n / d, 2)}${w}`, unit: 'times lighter than the Earth' };
+  }
+  if (x < 0.1) return { value: `${sig(x * 100, 2)} per cent`, unit: 'of the Earth’s' };
+  return { value: x < 10 ? x.toFixed(2) : sig(x), unit: 'times the Earth’s' };
+}
+
 /** Plain text made safe for HTML, with powers such as 10²⁶ or s⁻² set as real superscripts (the text face has no glyphs for most of them). */
 export function supText(t: string): string {
   const map: Record<string, string> = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '−', 'ˣ': 'x' };

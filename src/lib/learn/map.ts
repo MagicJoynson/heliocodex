@@ -30,7 +30,7 @@ export const PLACES: Place[] = [
   { strand: 'other-worlds', from: 4.24 * YEAR, to: 27000 * YEAR, reach: 'From 4.25 light years' },
   { strand: 'stellar-remnants', from: 8.6 * YEAR, to: 27000 * YEAR, reach: 'From 8.6 light years' },
   { strand: 'the-galaxy', from: 26700 * YEAR, to: 26700 * YEAR, reach: '26,700 light years to its middle' },
-  { strand: 'galaxies', from: 160000 * YEAR, to: 1e10 * YEAR, reach: 'From 160,000 light years' },
+  { strand: 'galaxies', from: 163000 * YEAR, to: 1e10 * YEAR, reach: 'From 163,000 light years' },
   { strand: 'the-universe', from: 13.8e9 * YEAR, to: 13.8e9 * YEAR, reach: 'Light 13.8 billion years old' },
 ];
 export const IDEAS = ['gravity-and-orbits', 'light', 'what-everything-is-made-of', 'life', 'exploring-space', 'how-we-found-out'];
@@ -54,14 +54,15 @@ export const SUBJECT_ORDER = [...PLACES.map((p) => p.strand), ...IDEAS];
 const lit = tones as Record<string, number>;
 /** A lesson's small picture: its first photograph that is not mostly black, else its first
  *  photograph, else a portrait of the world it is about, else its pack's photograph. */
-export function thumb(l: Lesson): { src: string; face: boolean } | null {
+export function thumb(l: Lesson, shown?: Set<string>): { src: string; face: boolean } | null {
   const found: string[] = [];
   for (const lv of l.levels) for (const m of (lv.body ?? '').matchAll(/src="(\/img\/learn\/[^"]+\.(?:jpg|png|webp))"/g)) found.push(m[1]);
-  const good = found.find((s) => (lit[s] ?? 1) >= 0.08);
+  // where pictures stand together, a lesson takes the first that is not on the page already
+  const good = found.find((s) => (lit[s] ?? 1) >= 0.08 && !shown?.has(s));
   if (good) return { src: good, face: false };
   const target = (l.data as { view?: { target?: string } }).view?.target;
   const face = portraits.find((p) => p.slug === target);
-  if (face) return { src: face.src, face: true };
+  if (face && !shown?.has(face.src)) return { src: face.src, face: true };
   if (found[0]) return { src: found[0], face: false };
   const pack = PACKS.find((p) => packLessons(p).includes(l.id));
   return pack ? { src: pack.photo.src, face: false } : null;

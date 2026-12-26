@@ -1,22 +1,25 @@
 ---
 // A part of an object's page told beside a close view cut from its photograph. `marks` puts names on the picture itself,
-// for a passage that walks the reader across it: then the picture takes the whole width and the words follow it.
+// for a passage that walks the reader across it. A picture with marks, or with `wide`, takes the whole width; `flip` puts
+// a picture to the right of its words; `whole` is for a picture that is not cut from another; `link` leads on to another page.
 import '../styles/picture-view.css';
 import type { CloseView } from '../data/deep-sky';
-interface Props { title?: string; id?: string; paras: string[]; view: CloseView }
-const { title, id, paras, view: v } = Astro.props;
+interface Props { title?: string; id?: string; paras: string[]; view: CloseView; whole?: boolean; /** its place among the parts of a page that reorders them on a phone */ order?: number }
+const { title, id, paras, view: v, whole, order } = Astro.props;
+const across = v.wide || (!!v.marks && !v.beside);
 ---
-<section class:list={['row', 'wide', 'look', { 'look-across': v.marks }]} id={id}>
+<section class:list={['row', 'wide', 'look', { 'look-across': across, 'look-first': v.wide, 'look-flip': v.flip }]} id={id} style={order && `order:${order}`}>
   <figure>
-    <div class="look-pic">
-      <img src={v.src} alt={v.alt} width={v.width} height={v.height} loading="lazy" data-steps={v.marks ? '800 1280' : '800'} sizes={v.marks ? '(max-width: 760px) 180vw, 100vw' : '(max-width: 960px) 100vw, 60vw'} />
-      {v.marks?.map(([x, y, t]) => <span class="look-mark" style={`--x:${x};--y:${y}`}>{t}</span>)}
+    <div class="look-pic" style={v.width < 900 && `max-width:${v.width * 1.5}px`}>
+      <img src={v.src} alt={v.alt} width={v.width} height={v.height} loading="lazy" class:list={[v.short && 'look-short']} style={v.short && `object-position:${v.short}`} data-steps={across ? '800 1280' : '800'} sizes={across ? '(max-width: 760px) 180vw, 100vw' : '(max-width: 960px) 100vw, 60vw'} />
+      {v.marks?.map(([x, y, t, up]) => <span class:list={['look-mark', up]} style={`--x:${x};--y:${y}`}>{t}</span>)}
     </div>
-    <figcaption><Fragment set:html={v.caption} /> <a class="pic-open" href={v.src} data-picture data-w={v.width} data-h={v.height}>See this close view full screen</a></figcaption>
+    <figcaption><Fragment set:html={v.caption} /> <a class="pic-open" href={v.src} data-picture data-w={v.width} data-h={v.height}>See this {whole ? 'picture' : 'close view'} full screen</a></figcaption>
   </figure>
   <div class="look-words">
     {title && <h2>{title}</h2>}
     {paras.map((t) => <p>{t}</p>)}
+    {v.link && <p><a href={v.link[0]}>{v.link[1]}</a></p>}
   </div>
 </section>
 
@@ -31,28 +34,37 @@ const { title, id, paras, view: v } = Astro.props;
   .look-words p { font-size: var(--fs-body); line-height: 1.65; max-width: var(--measure); margin: 0 0 1rem; }
   .look-across .look-pic { margin-inline: calc(50% - 50vw); }
   .look-across .look-pic img { max-height: calc(100svh - 8rem); object-fit: cover; }
-  .look-across .look-words { order: -1; }
+  .look-across:not(.look-first) .look-words { order: -1; }
   .look-across .look-words p { font-size: clamp(1.2rem, 1.1rem + .5vw, 1.5rem); line-height: 1.5; max-width: 46rem; margin: 0; }
-  /* a ring on the place, and its name under it; --cut is how much of the picture's width a narrow screen leaves out */
-  .look-mark { --cut: 1; position: absolute; left: calc(50% + (var(--x) - 50) * var(--cut) * 1%); top: calc(var(--y) * 1%); translate: -50% -.7rem; padding-top: 1.7rem; font: 500 1.375rem/1.3 'Spectral', 'Spectral Fallback', Georgia, serif; color: #fff; white-space: nowrap; }
-  .look-mark::before { content: ''; position: absolute; top: 0; left: 50%; width: 1.4rem; height: 1.4rem; translate: -50% 0; box-sizing: border-box; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0, 0, 0, .6), inset 0 0 0 1px rgba(0, 0, 0, .6); }
-  .look-mark::after { content: ''; position: absolute; inset: 1rem -1.4rem -.7rem; z-index: -1; background: radial-gradient(closest-side, rgba(0, 0, 0, .62), rgba(0, 0, 0, .42) 60%, transparent); }
-  .look-mark { isolation: isolate; text-shadow: 0 0 3px #000, 0 0 6px #000, 0 0 10px #000, 0 0 16px #000; }
+  .look-across .look-words p + p { margin-top: .8rem; }
+  /* a small plain label with a short line to the place; --cut is how much of the picture's width a narrow screen leaves out */
+  .look-mark { --cut: 1; --line: 1.6rem; position: absolute; left: calc(50% + (var(--x) - 50) * var(--cut) * 1%); top: calc(var(--y) * 1%); translate: -50% var(--line); padding: .15rem .6rem .2rem; background: #0b0b0c; font: 500 1.125rem/1.3 'Spectral', 'Spectral Fallback', Georgia, serif; color: #fff; white-space: nowrap; }
+  .look-mark::before { content: ''; position: absolute; bottom: 100%; left: calc(50% - 1px); width: 2px; height: var(--line); background: #0b0b0c; }
+  .look-mark.up { translate: -50% calc(-100% - var(--line)); }
+  .look-mark.up::before { bottom: auto; top: 100%; }
+  /* beside the place, not under it, where a label below would cover what it names; the pointer is pale, since such ground is dark */
+  .look-mark.left { translate: calc(-100% - var(--line)) -50%; }
+  .look-mark.right { translate: var(--line) -50%; }
+  .look-mark:is(.left, .right)::before { bottom: auto; top: calc(50% - 1px); left: 100%; width: var(--line); height: 2px; background: #fff; }
+  .look-mark.right::before { left: auto; right: 100%; }
   @media (min-width: 60.0625em) {
     .look:not(.look-across) { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
     .look:not(.look-across) .look-words { align-self: center; }
+    .look.look-flip { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+    .look-flip .look-words { order: -1; }
   }
   @media (max-width: 60em) { .look:not(.look-across) .look-words { order: -1; } .look:not(.look-across) .look-pic { margin-inline: calc(50% - 50vw); } }
   @media (max-width: 47.5em) {
+    .look .look-pic .look-short { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
     .look-across .look-pic { aspect-ratio: 7 / 6; }
     .look-across .look-pic img { height: 100%; }
-    .look-mark { --cut: 1.8; font-size: 1.0625rem; }
+    .look-mark { --line: 1.1em; padding: .15em .6em .2em; font-size: min(1rem, 5vw); }
+    .look-across .look-mark { --cut: 1.8; }
   }
   @media print {
     .look-pic { width: 14cm; margin-inline: 0 !important; aspect-ratio: auto !important; }
     .look-pic img { height: auto !important; }
-    .look-mark { --cut: 1; font-size: 9pt !important; padding-top: .9rem; translate: -50% -.35rem; color: #fff !important; background: none !important; text-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .look-mark::before { width: .7rem; height: .7rem; border-width: 1px; }
+    .look .look-mark { --cut: 1; --line: .7rem; font-size: 9pt !important; color: #fff !important; background: #0b0b0c !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .look figcaption .pic-open { display: none; }
   }
 </style>

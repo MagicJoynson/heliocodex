@@ -6,7 +6,7 @@
 import type { CellKey, Prov } from '../lib/record';
 
 /** A close view cut from an object's photograph. `marks`: names put on it, each at its share of the width and height; keep them within the middle half of the width, which is all a phone shows. */
-export interface CloseView { src: string; width: number; height: number; alt: string; caption: string; marks?: [number, number, string][] }
+export interface CloseView { /** named, but still shown beside its words and not across the whole page */ beside?: boolean; /** on a phone, show this tall picture at 4 to 3, holding on to its centre or its foot */ short?: 'center' | 'bottom'; src: string; width: number; height: number; alt: string; caption: string; marks?: [x: number, y: number, name: string, side?: 'up' | 'left' | 'right'][]; wide?: boolean; flip?: boolean; link?: [href: string, label: string] }
 export interface DeepSkyCell { key: CellKey; label?: string; value: string; unit?: string; note?: string; prov?: Prov }
 export interface DeepSky {
   id: string;
@@ -23,7 +23,7 @@ export interface DeepSky {
   ly?: number;
   cells: DeepSkyCell[];
   /** `map`: a star map with the object ringed, for `ra` and `dec` in degrees; `near` are the stars the words send the reader to, `lines` other constellations drawn for guidance. `view`: a close view cut from the photograph, set beside the words. `then`: a second passage, across a second view. */
-  chapters: { title: string; paras: string[]; view?: CloseView; then?: { paras: string[]; view: CloseView }; map?: { ra: number; dec: number; label: string; near: string[]; lines?: string[] } }[];
+  chapters: { title: string; paras: string[]; view?: CloseView; then?: { paras: string[]; view: CloseView }; /** the moving drawing of the stars round Sagittarius A* */ stars?: boolean; map?: { ra: number; dec: number; label: string; near: string[]; lines?: string[] } }[];
   /** Parts of the record that are not written yet. Each is listed on the page with a dashed ring. */
   pending?: string[];
   /** What is not settled, drawn only from what this record already says. Shown as the standard "What is still unknown" section. */
@@ -64,11 +64,28 @@ export const DEEP_SKY: DeepSky[] = [
     chapters: [
       {
         title: 'What it is',
+        paras: ['The Andromeda Galaxy is the largest galaxy near the Milky Way, and the two are the main members of the Local Group, the small family of galaxies we belong to. Its light takes about 2.5 million years to reach us.'],
+      },
+      {
+        title: 'Its stars, one by one',
         paras: [
-          'The Andromeda Galaxy is the largest galaxy near the Milky Way, and the two are the main members of the Local Group, the small family of galaxies we belong to. Its light takes about 2.5 million years to reach us.',
-          'A Hubble mosaic of part of the galaxy separates about 200 million of its stars, and still only a small part of the galaxy’s stars can be told apart one by one.',
-          'Infrared pictures from NASA’s Spitzer telescope show rings of dust in its disc. Astronomers read them as the mark of a collision with its small neighbour M32 more than 200 million years ago.',
+          'The blue patch is NGC 206, the most obvious cloud of stars in Andromeda. Every blue point in it is a star, or a few close together, and so are most of the fine grains round them. The large white points are stars of our own galaxy, far in front.',
+          'Hubble’s mosaic separates about 200 million of Andromeda’s stars. That is still only a small part of them.',
         ],
+        view: {
+          src: '/img/open/andromeda-ngc-206.webp', width: 1120, height: 840,
+          alt: 'A scatter of blue stars across a brown, grainy field made of countless fainter stars, with dark dust round it.',
+          caption: '<b data-k="photograph">A photograph.</b> NGC 206, a small part of Hubble’s mosaic. Credit: <a href="https://esahubble.org/images/heic2501a/" rel="noopener">NASA, ESA, B. Williams (University of Washington), CC BY 4.0</a>, a small part of the picture.',
+        },
+      },
+      {
+        title: 'The small galaxy beside it',
+        paras: ['This is M32, the bright oval above Andromeda in the picture at the top. Infrared pictures from NASA’s Spitzer telescope show rings of dust in Andromeda, and some astronomers think M32 made them by passing through it more than 200 million years ago. M32 may be all that is left of a larger galaxy. Neither idea is settled.'],
+        view: {
+          src: '/img/open/andromeda-m32.webp', width: 1100, height: 825, flip: true,
+          alt: 'A smooth, round, cream-coloured glow, brightest in the middle, against a dark blue field of faint stars.',
+          caption: '<b data-k="photograph">A photograph.</b> M32, from the same mosaic. Credit: <a href="https://esahubble.org/images/heic2501a/" rel="noopener">NASA, ESA, B. Williams (University of Washington), CC BY 4.0</a>, a small part of the picture.',
+        },
       },
       {
         title: 'Where it is going',
@@ -84,9 +101,9 @@ export const DEEP_SKY: DeepSky[] = [
     },
     go: 'local-group',
     atlas: '/atlas#mark-andromeda',
-    unknown: ['Whether Andromeda and the Milky Way will merge is not settled. Hubble measurements in 2012 were read as a head-on meeting in about 4 billion years. A 2025 study using Hubble and Gaia measurements found only a roughly even chance of a merger within the next 10 billion years.'],
     lessons: ['how-it-all-ends', 'how-galaxies-form-and-change', 'kinds-of-galaxy'],
     sources: [
+      { label: 'NASA, Hubble Messier catalog: M31, the Andromeda Galaxy', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-31/' },
       { label: 'NASA Science, Andromeda Galaxy', url: 'https://science.nasa.gov/universe/galaxies/andromeda/' },
       { label: 'ESA/Hubble, heic2501a', url: 'https://esahubble.org/images/heic2501a/' },
       { label: 'NASA, Hubble shows the Milky Way is destined for a head-on collision (2012)', url: 'https://science.nasa.gov/missions/hubble/nasas-hubble-shows-milky-way-is-destined-for-head-on-collision/' },
@@ -114,46 +131,53 @@ export const DEEP_SKY: DeepSky[] = [
     chapters: [
       {
         title: 'What it is',
-        paras: [
-          'The Crab Nebula is the cloud of gas left when a massive star ran out of fuel, collapsed and exploded as a supernova. The explosion was seen from Earth in 1054 and recorded by Chinese astronomers.',
-          'At its heart is a neutron star, the collapsed core of that star, turning about 30 times every second. It sends out beams of radiation that sweep past us like a lighthouse, so it seems to pulse about 30 times a second. Its radiation lights the gas around it, which is why the Crab shines.',
-        ],
+        paras: ['A massive star ran out of fuel, collapsed and exploded, and this is the gas it threw out. What was left of its middle is still there: a neutron star, turning about 30 times a second. Electrons whirling round it at nearly the speed of light give the blue glow.'],
+        view: {
+          src: '/img/open/crab-heart.webp', width: 2560, height: 1220, marks: [[49.9, 51.3, 'The spinning star'], [65, 20, 'Fast electrons'], [36, 72, 'Gas from the star']],
+          alt: 'Orange, green and white threads of gas crossing a misty blue glow.',
+          caption: '<b data-k="photograph">A photograph, with the colours chosen.</b> The middle of the Crab. We found the spinning star by matching the other stars here with those in Hubble’s closer picture below. Credit: <a href="https://esahubble.org/images/heic0515a/" rel="noopener">NASA, ESA and Allison Loll/Jeff Hester (Arizona State University). Acknowledgement: Davide De Martin (ESA/Hubble), CC BY 4.0</a>, a small part of the picture.',
+        },
       },
       {
-        title: 'What you are looking at',
+        title: 'The star at the middle',
+        paras: ['It sends out beams that sweep past us like a lighthouse, so it seems to pulse, and is called a pulsar. Glowing wisps stream away from it in a widening ring, at about half the speed of light.'],
+        view: {
+          src: '/img/open/crab-wisps.webp', width: 1100, height: 825,
+          alt: 'Red and orange gas, with brighter rippled arcs round two bright stars near the middle of the frame.',
+          caption: '<b data-k="photograph">A photograph in one colour of light, shown in red.</b> The wisps round the pulsar, which is the left-hand one of the two bright stars. The telescope recorded one colour, and the red was chosen. Credit: Jeff Hester and Paul Scowen (Arizona State University), and NASA/ESA, CC BY 4.0, cropped.',
+        },
+      },
+      {
+        title: 'The threads',
         paras: [
-          'The picture is built from 24 separate Hubble frames taken across a quarter of a year. The colours were chosen, so they are not what an eye at the telescope would see.',
-          'The long orange threads are the gas thrown off by the explosion. NASA calls them mysterious and very complex. They hold less mass than astronomers expect the star to have shed, and they are moving faster than a free explosion would leave them.',
-          'Close to the pulsar, glowing wisps stream outward in a widening ring, at about half the speed of light.',
+          'These are the remains of the star itself, still flying outwards. In the colours chosen, green marks sulphur and red marks oxygen.',
+          'NASA calls the threads mysterious and very complex. They hold less mass than the star should have thrown out, and they are moving faster than the explosion alone would leave them.',
         ],
+        view: {
+          src: '/img/open/crab-threads.webp', width: 1275, height: 956,
+          alt: 'Knotted white, green and orange threads round the edge of a clear blue space, many with small drops at their ends.',
+          caption: '<b data-k="photograph">A photograph, with the colours chosen.</b> Threads of gas to the upper right of the pulsar. Credit: <a href="https://esahubble.org/images/heic0515a/" rel="noopener">NASA, ESA and Allison Loll/Jeff Hester (Arizona State University). Acknowledgement: Davide De Martin (ESA/Hubble), CC BY 4.0</a>, a small part of the picture.',
+        },
       },
       {
         title: 'How it was found',
         paras: [
-          'In 1054 Chinese astronomers noted a “guest star” so bright that it showed in daylight, and it stayed visible like that for almost a month. The English astronomer John Bevis found the faint cloud it left behind in 1731.',
-          'Charles Messier looked at it later and took it for Halley’s Comet. NASA says that mistake is what led him to start his catalogue of things that are not comets, and the Crab is its first entry, M1.',
+          'In 1054 Chinese astronomers noted a “guest star” so bright that it showed in daylight for almost a month. The English astronomer John Bevis found the faint cloud it left behind in 1731.',
+          'Charles Messier later took it for Halley’s Comet. NASA says that mistake led him to start his catalogue of things that are not comets, and the Crab is its first entry, M1.',
         ],
       },
       {
         title: 'How to see it',
-        paras: [
-          'Its apparent magnitude is 8.4, which is too faint for the eye alone. NASA says a small telescope shows it, and that January is the best month.',
-        ],
+        paras: ['Its apparent magnitude is 8.4, which is too faint for the eye alone. NASA says a small telescope shows it, and that January is the best month.'],
       },
     ],
     unknown: [
-      'What the gas threads are and how they came to be as they are is still an open question; the section above says what is odd about them.',
-      'The size and the distance are not fixed. ESA/Hubble gives 6,500 light years for the distance. For the width, NASA’s Hubble page says about 10 light years and its Messier 1 page says six, depending on where the edge is drawn.',
+      'What the gas threads are and how they came to be as they are is still an open question; the section on them says what is odd.',
     ],
     photo: {
       src: '/img/learn/crab-nebula-hubble.jpg', width: 1100, height: 1100,
       alt: 'A ragged oval cloud laced with orange and green threads, glowing blue inside.',
-      caption: '<b data-k="photograph">A photograph.</b> The Crab Nebula by the Hubble Space Telescope, with the colours chosen. Credit: NASA, ESA and Allison Loll/Jeff Hester (Arizona State University), with acknowledgement to Davide De Martin (ESA/Hubble), CC BY 4.0.',
-    },
-    photo2: {
-      src: '/img/learn/crab-pulsar-hubble.jpg', width: 1100, height: 1083, beside: 'What you are looking at',
-      alt: 'Red and orange gas, with brighter rippled arcs round two bright stars near the middle of the frame.',
-      caption: '<b data-k="photograph">A photograph.</b> The heart of the Crab, with wisps of gas round the pulsar. The pulsar is the left-hand one of the two bright stars near the middle. Credit: Jeff Hester and Paul Scowen (Arizona State University), and NASA/ESA, CC BY 4.0.',
+      caption: '<b data-k="photograph">A photograph, with chosen colours.</b> The Crab Nebula by the Hubble Space Telescope. Credit: NASA, ESA and Allison Loll/Jeff Hester (Arizona State University), with acknowledgement to Davide De Martin (ESA/Hubble), CC BY 4.0.',
     },
     lessons: ['supernovae', 'neutron-stars-and-pulsars', 'how-stars-live-and-die'],
     sources: [
@@ -182,29 +206,32 @@ export const DEEP_SKY: DeepSky[] = [
     chapters: [
       {
         title: 'What it is',
-        paras: [
-          'The Orion Nebula is a stellar nursery: a cloud of gas and dust in which stars are forming now. More than 3,000 stars of different sizes show in the Hubble mosaic, most of them newly made.',
-          'The brightest region at its centre is home to four heavy stars called the Trapezium, after the shape they make. Their light makes the surrounding gas glow. Near them are young stars still ringed by discs of material, the discs planets may form in, which are too small to see in the picture.',
-        ],
-      },
-      {
-        title: 'What you are looking at',
-        paras: [
-          'The Hubble mosaic is put together from 520 exposures and holds over a billion pixels. In the colours chosen for it, orange is hydrogen, green is oxygen, and red is sulphur together with infrared light.',
-        ],
+        paras: ['A cloud of gas and dust where stars are forming now. More than 3,000 show in Hubble’s picture of it, most of them newly made. Four heavy young stars called the Trapezium sit in its brightest part, and their light makes the gas around them glow. Where that light meets thicker cloud, it is slowly wearing away a long ridge, the Orion Bar.'],
+        view: {
+          src: '/img/open/orion-heart.webp', width: 2560, height: 1220, marks: [[49.4, 46, 'The Trapezium'], [37, 81.5, 'The Orion Bar', 'up']],
+          alt: 'Four brilliant white stars close together in a pale hollow, with dark red dust above them on the left and a pink ridge running down to the right below.',
+          caption: '<b data-k="photograph">A photograph, with the colours chosen.</b> The bright heart of the Orion Nebula, with the four stars of the Trapezium. Credit: <a href="https://esahubble.org/images/heic0601a/" rel="noopener">NASA, ESA, M. Robberto (Space Telescope Science Institute/ESA) and the Hubble Space Telescope Orion Treasury Project Team, CC BY 4.0</a>, a small part of the picture.',
+        },
       },
       {
         title: 'What the Trapezium is doing',
         paras: [
-          'Ultraviolet light from the four Trapezium stars is carving a hollow out of the nebula. NASA says it is also holding back the growth of hundreds of smaller stars nearby.',
-          'NASA says the stars of the Trapezium were all born together. In one of Hubble’s close-ups a dark disc of material is seen edge on and hides the young star inside it, though light escaping above and below the disc shows the star is there. Our own Solar System probably formed from a disc like this one, about 4.6 billion years ago.',
+          'Ultraviolet light from the four stars is carving a hollow out of the nebula. NASA says it is also holding back the growth of hundreds of smaller stars nearby.',
+          'Some of those young stars still have discs of dust round them, which planets may form in. In this one the disc is seen edge on and hides its star, though light escaping above and below shows the star is there. Our own Solar System probably formed from a disc like this, about 4.6 billion years ago.',
         ],
       },
       {
+        title: 'The small cloud above it',
+        paras: ['Messier 43 looks like a separate cloud, but only a dark lane of dust divides it from the rest. One heavy star lights and shapes it, where the main nebula has four. The French astronomer Jean-Jacques d’Ortous de Mairan recognised it as a nebula of its own in 1731.'],
+        view: {
+          src: '/img/open/orion-m43.webp', width: 1600, height: 1200,
+          alt: 'A rounded pink and violet cloud with one brilliant white star in it, and a ragged dark lane of dust down its left side.',
+          caption: '<b data-k="photograph">A photograph, with the colours chosen.</b> Messier 43, with the star that lights it and the dark lane at its left. Credit: <a href="https://esahubble.org/images/heic0601a/" rel="noopener">NASA, ESA, M. Robberto (Space Telescope Science Institute/ESA) and the Hubble Space Telescope Orion Treasury Project Team, CC BY 4.0</a>, a small part of the picture.',
+        },
+      },
+      {
         title: 'How to see it',
-        paras: [
-          'Its apparent magnitude is 4.0, so it can be seen without a telescope from a dark site. NASA says January is the best month to look for it.',
-        ],
+        paras: ['Its apparent magnitude is 4.0, so it can be seen without a telescope from a dark site. NASA says January is the best month to look for it.'],
       },
     ],
     photo: {
@@ -220,6 +247,8 @@ export const DEEP_SKY: DeepSky[] = [
     go: 'orion-nebula',
     lessons: ['nebulae-and-star-birth', 'how-stars-live-and-die'],
     sources: [
+      { label: 'NASA, Hubble Messier catalog: M43', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-43/' },
+      { label: 'NASA, the Orion Bar by Webb', url: 'https://science.nasa.gov/asset/webb/orion-bar-collage-nircam-and-miri-images/' },
       { label: 'NASA, Astronomy Picture of the Day, 19 January 2006: the Orion Nebula', url: 'https://science.nasa.gov/image-article/apod-2006-january-19-orion-nebula-the-hubble-view/' },
       { label: 'ESA/Hubble, heic0601a', url: 'https://esahubble.org/images/heic0601a/' },
       { label: 'NASA, Hubble Messier catalog: M42, the Orion Nebula (constellation Orion)', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-42/' },
@@ -242,12 +271,33 @@ export const DEEP_SKY: DeepSky[] = [
     ],
     chapters: [
       {
-        title: 'What they are',
+        title: 'What is wearing them away',
+        paras: ['Heavy young stars, just out of the picture above, are blasting the pillars with ultraviolet light and strong winds. The blue haze is gas that has been heated until it streams off into space. One of the astronomers who took the picture called this a short-lived moment in the pillars’ lives.'],
+        view: {
+          src: '/img/open/pillar-top.webp', width: 1188, height: 891,
+          alt: 'The bent top of a brown pillar of dust, its edge glowing yellow, with blue-green haze streaming away from it.',
+          caption: '<b data-k="photograph">A photograph, with the colours chosen.</b> The top of the left-hand pillar. Credit: <a href="https://esahubble.org/images/heic1501a/" rel="noopener">NASA, ESA/Hubble and the Hubble Heritage Team, CC BY 4.0</a>, a small part of the picture.',
+        },
+      },
+      {
+        title: 'Why they are pillars',
+        paras: ['The very ends are thick knots of gas and dust. They shade the gas below them and keep it cool, so a long column is left standing behind each knot. The thinner gas between the columns went long ago.'],
+        view: {
+          src: '/img/open/pillar-middle.webp', width: 1188, height: 891,
+          alt: 'The rounded tips of two dark pillars, one much nearer the top than the other, each outlined in yellow-green light.',
+          caption: '<b data-k="photograph">A photograph, with the colours chosen.</b> The tips of the other two pillars. Credit: <a href="https://esahubble.org/images/heic1501a/" rel="noopener">NASA, ESA/Hubble and the Hubble Heritage Team, CC BY 4.0</a>, a small part of the picture.',
+        },
+      },
+      {
+        title: 'The stars inside',
         paras: [
-          'The pillars look like rock arches and spires, but they are filled with thin gas and dust, and they are changing all the time. They sit inside the much larger Eagle Nebula, a star-forming cloud in the constellation Serpens.',
-          'Where a knot of gas and dust inside a pillar grows massive enough, it collapses under its own gravity, slowly heats up and eventually becomes a star. Young stars still forming in the pillars throw out jets that run into the surrounding cloud, which shows as wavy lines at the edges of some columns.',
-          'Visible light and infrared show different things. Hubble’s picture shows the dust as dark and solid. In infrared the dust thins out and the stars inside show through. The colours in both pictures were chosen.',
+          'Where a knot grows heavy enough it collapses under its own gravity, warms up and becomes a star. Hubble’s picture shows the dust as dark and solid. In infrared the dust thins out, and the young stars within show through.',
         ],
+        view: {
+          src: '/img/learn/pillars-hubble-and-webb.jpg', width: 1100, height: 950,
+          alt: 'Two pictures of the same tall pillars of cloud side by side: dark and solid on the left, thinner and full of stars on the right.',
+          caption: '<b data-k="composite">A composite: two pictures side by side.</b> Left: the Hubble telescope, mostly in visible light. Right: the Webb telescope, in infrared. Credit: NASA, ESA, Hubble Heritage Team (left); NASA, ESA, CSA, STScI; J. DePasquale, A. Koekemoer, A. Pagan (right). CC BY 4.0.',
+        },
       },
     ],
     photo: {
@@ -257,6 +307,7 @@ export const DEEP_SKY: DeepSky[] = [
     },
     lessons: ['the-whole-spectrum', 'nebulae-and-star-birth'],
     sources: [
+      { label: 'NASA, Hubble revisits the Pillars of Creation (2015)', url: 'https://science.nasa.gov/missions/hubble/hubble-goes-high-definition-to-revisit-iconic-pillars-of-creation/' },
       { label: 'NASA, Hubble Messier catalog: M16, the Eagle Nebula (constellation Serpens)', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-16/' },
       { label: 'NASA Science, Webb’s portrait of the Pillars of Creation', url: 'https://science.nasa.gov/missions/webb/nasas-webb-takes-star-filled-portrait-of-pillars-of-creation/' },
     ],
@@ -280,10 +331,22 @@ export const DEEP_SKY: DeepSky[] = [
       {
         title: 'What it is',
         paras: [
-          'The Large Magellanic Cloud and its smaller partner, the Small Magellanic Cloud, are the two closest major galaxies to the Milky Way. They orbit each other and the Milky Way, and NASA puts them about 163,000 and 200,000 light years away.',
-          'The Large Cloud is small and irregular, and full of glowing nebulae, the plainest sign that new stars are being born. One of them, the Tarantula Nebula, is the brightest stellar nursery in our cosmic neighbourhood.',
-          'In February 1987 a star in the Large Cloud exploded. Supernova 1987A was the first supernova visible to the naked eye since 1604, and Hubble has photographed its ring of gas since.',
+          'The Large Magellanic Cloud and its partner, the Small Magellanic Cloud, are two of the nearest galaxies to our own. They orbit each other and the Milky Way.',
         ],
+      },
+      {
+        title: 'The Tarantula Nebula',
+        paras: ['This is the brightest place in our part of the universe where stars are being made. At the top of the page it is the largest pink patch, at the upper left.',
+          'Here it looks quite different, because this picture was taken in infrared light and its colours are chosen. Infrared passes through dust that blocks ordinary light, so thousands more stars show, and the gas stands out in long curved threads.'],
+        view: {
+          src: '/img/open/magellanic-tarantula.webp', width: 1280, height: 960, flip: true,
+          alt: 'Curling threads of pale orange and blue-green gas round a bright white middle, in a crowded field of stars.',
+          caption: '<b data-k="photograph">A photograph in infrared light, with the colours chosen.</b> The Tarantula Nebula, by the VISTA telescope in Chile. Credit: <a href="https://www.eso.org/public/images/eso1914a/" rel="noopener">ESO/VMC Survey, CC BY 4.0</a>, a small part of the picture.',
+        },
+      },
+      {
+        title: 'The star that exploded',
+        paras: ['In February 1987 a star in the Large Cloud blew up. Supernova 1987A was the first since 1604 that could be seen without a telescope, and Hubble has photographed its ring of gas since.'],
       },
     ],
     photo: {
@@ -292,7 +355,7 @@ export const DEEP_SKY: DeepSky[] = [
       caption: '<b data-k="photograph">A photograph, from an infrared telescope, with the colours chosen.</b> The Large Magellanic Cloud and its surroundings, seen by the VISTA survey telescope in infrared light. Credit: ESO/VMC Survey, CC BY 4.0, cut down in size.',
     },
     photo2: {
-      src: '/img/learn/supernova-1987a-hubble.jpg', width: 1100, height: 1100,
+      src: '/img/learn/supernova-1987a-hubble.jpg', width: 1100, height: 1100, beside: 'The star that exploded',
       alt: 'A small bright ring like a string of pearls, with two fainter, larger loops round it, among scattered stars.',
       caption: '<b data-k="photograph">A photograph of one small part.</b> What is left of Supernova 1987A, by the Hubble Space Telescope. Credit: ESA/Hubble &amp; NASA, CC BY 4.0.',
     },
@@ -300,6 +363,7 @@ export const DEEP_SKY: DeepSky[] = [
     atlas: '/atlas#mark-large-magellanic-cloud',
     lessons: ['supernovae', 'kinds-of-galaxy'],
     sources: [
+      { label: 'ESO, eso1914: the Large Magellanic Cloud in infrared light', url: 'https://www.eso.org/public/news/eso1914/' },
       { label: 'NASA, Swift surveys of the Magellanic Clouds', url: 'https://svs.gsfc.nasa.gov/11293' },
       { label: 'ESO, The Large Magellanic Cloud revealed by VISTA (eso1914a; lists the constellation as Mensa)', url: 'https://www.eso.org/public/images/eso1914a/' },
       { label: 'Constellation boundaries (Delporte 1930, as set by the IAU), VizieR catalogue VI/49', url: 'https://cdsarc.cds.unistra.fr/viz-bin/cat/VI/49' },
@@ -424,10 +488,28 @@ export const DEEP_SKY: DeepSky[] = [
     chapters: [
       {
         title: 'What it is',
+        paras: ['A star like the Sun, near the end of its life, puffed its outer layers off into space. The dot in the middle is what is left of it: a white dwarf. In about 5 billion years the Sun will begin to die in the same way.'],
+        view: {
+          src: '/img/open/ring-core.webp', width: 953, height: 715,
+          alt: 'A small blue-white star in the middle of a deep blue glow, with paler gas at the corners.',
+          caption: '<b data-k="photograph">A photograph, with the colours chosen.</b> The middle of the Ring Nebula. The white dwarf is the star nearest the centre. Credit: <a href="https://esahubble.org/images/heic1310a/" rel="noopener">NASA, ESA, and C. Robert O’Dell (Vanderbilt University), CC BY 4.0</a>, a small part of the picture.',
+        },
+      },
+      {
+        title: 'The shape of it',
         paras: [
-          'A star like the Sun, near the end of its life, puffs its outer layers off into space. The glowing shell of gas is the Ring Nebula, and the small dot in its middle is what is left of the star: a white dwarf.',
-          'It sits in Lyra, about 2,000 light years away. The Sun will go through the same change, many billions of years from now.',
+          'The blue middle is not empty. The gas there is shaped like a rugby ball, which we see end-on, poking through the hole of a doughnut. The deep blue is helium, the pale blue hydrogen and oxygen, and the red nitrogen and sulphur.',
+          'The dark specks round the inner rim are knots of thicker gas that the star’s wind has not yet blown away. NASA likens them and their tails to the spokes of a bicycle wheel.',
         ],
+        view: {
+          src: '/img/open/ring-rim.webp', width: 953, height: 715,
+          alt: 'A curved rim of gas, blue inside, then pale green, then orange, flecked all along with small dark knots.',
+          caption: '<b data-k="photograph">A photograph, with the colours chosen.</b> The upper rim of the ring, with its dark knots. Credit: <a href="https://esahubble.org/images/heic1310a/" rel="noopener">NASA, ESA, and C. Robert O’Dell (Vanderbilt University), CC BY 4.0</a>, a small part of the picture.',
+        },
+      },
+      {
+        title: 'How to see it',
+        paras: ['It lies about halfway between Sheliak and Sulafat, the two stars at the foot of Lyra. Its apparent magnitude is 8.8, and it takes a medium-sized telescope to show the ring.'],
       },
     ],
     photo: {
@@ -437,6 +519,7 @@ export const DEEP_SKY: DeepSky[] = [
     },
     lessons: ['how-stars-live-and-die', 'nebulae-and-star-birth'],
     sources: [
+      { label: 'NASA Imagine the Universe, White dwarfs', url: 'https://imagine.gsfc.nasa.gov/science/objects/dwarfs1.html' },
       { label: 'NASA, Hubble Messier catalog: M57, the Ring Nebula', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-57/' },
       { label: 'ESA/Hubble, heic1310a', url: 'https://esahubble.org/images/heic1310a/' },
     ],
@@ -459,11 +542,24 @@ export const DEEP_SKY: DeepSky[] = [
     ],
     chapters: [
       {
+        title: 'The great red cloud',
+        paras: ['One of the red spots in the picture at the top is NGC 604, a cloud nearly 1,500 light years across where stars are being made. More than 200 hot, heavy young stars light it. The Orion Nebula has four.'],
+        view: {
+          src: '/img/open/triangulum-ngc-604.webp', width: 2191, height: 1044, wide: true,
+          alt: 'A ragged red cloud with a white heart full of blue stars, in a dense field of faint stars, with smaller red clouds round it.',
+          caption: '<b data-k="photograph">A photograph.</b> NGC 604, the largest star-forming cloud in the Triangulum Galaxy. Credit: <a href="https://www.eso.org/public/images/eso1424a/" rel="noopener">ESO, CC BY 4.0</a>, a small part of the picture.',
+        },
+      },
+      {
         title: 'What it is',
         paras: [
-          'The Triangulum Galaxy is a spiral galaxy in the triangle-shaped constellation Triangulum, about 3 million light years away. It is about half the size of the Milky Way.',
-          'The Hubble picture here is a mosaic of about 54 separate pointings of the telescope. It shows the centre of the galaxy and its inner spiral arms, not the whole galaxy. Millions of stars, hundreds of star clusters and bright glowing clouds can be told apart in it.',
+          'The Triangulum Galaxy is the third largest in the Local Group, after Andromeda and the Milky Way, and about half the Milky Way’s size.',
+          'Hubble’s picture here is joined from 54 fields of view. It shows only the middle of the galaxy and its inner arms, and separates 25 million stars.',
         ],
+      },
+      {
+        title: 'How to see it',
+        paras: ['Its apparent magnitude is 5.7. Under a very dark, clear sky keen eyes can just see it without help, which makes it one of the most distant things anyone can. Binoculars are easier. NASA suggests November.'],
       },
     ],
     photo: {
@@ -474,6 +570,7 @@ export const DEEP_SKY: DeepSky[] = [
     go: 'local-group',
     lessons: ['kinds-of-galaxy', 'how-galaxies-form-and-change'],
     sources: [
+      { label: 'ESO, eso1424: Triangulum galaxy snapped by VST', url: 'https://www.eso.org/public/news/eso1424/' },
       { label: 'NASA, Hubble Messier catalog: M33, the Triangulum Galaxy', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-33/' },
       { label: 'ESA/Hubble, heic1901a', url: 'https://esahubble.org/images/heic1901a/' },
     ],
@@ -498,10 +595,28 @@ export const DEEP_SKY: DeepSky[] = [
     chapters: [
       {
         title: 'What it is',
+        paras: ['A spiral galaxy at the southern edge of the rich Virgo cluster. We see it so nearly edge-on that its dust makes a dark line across the light behind. The core is thought to hold a massive black hole.'],
+        view: {
+          src: '/img/open/sombrero-heart.webp', width: 2560, height: 1220, marks: [[49.5, 36, 'The core', 'up'], [36, 54, 'The dust lane']],
+          alt: 'A brilliant white glow with a ragged brown band of dust running across the whole picture just below it.',
+          caption: '<b data-k="photograph">A photograph.</b> The middle of the Sombrero Galaxy. Credit: <a href="https://esahubble.org/images/opo0328a/" rel="noopener">NASA/ESA and The Hubble Heritage Team (STScI/AURA), CC BY 4.0</a>, a small part of the picture.',
+        },
+      },
+      {
+        title: 'Where its stars are made',
         paras: [
-          'The Sombrero Galaxy is a spiral galaxy in Virgo, at the southern edge of the rich Virgo cluster of galaxies. It is tilted nearly edge-on to us. That shows a brilliant white, bulbous core ringed by thick dust lanes.',
-          'NASA notes that it holds roughly 2,000 globular clusters, which are tight balls of very old stars.',
+          'Towards its end the dark lane breaks up into clumps and threads. This is where the galaxy makes its new stars.',
+          'Far older stars circle it in tight balls called globular clusters, between 10 and 13 billion years old. The Sombrero has roughly 2,000 of them, ten times as many as the Milky Way.',
         ],
+        view: {
+          src: '/img/open/sombrero-dust.webp', width: 1600, height: 1200,
+          alt: 'The left-hand end of a galaxy seen from the side: a brown lane of dust fraying into clumps, with pale starlight behind it.',
+          caption: '<b data-k="photograph">A photograph.</b> The left-hand end of the dust lane. Credit: <a href="https://esahubble.org/images/opo0328a/" rel="noopener">NASA/ESA and The Hubble Heritage Team (STScI/AURA), CC BY 4.0</a>, a small part of the picture.',
+        },
+      },
+      {
+        title: 'How to see it',
+        paras: ['Its apparent magnitude is 8, which is too faint for the eye alone, but a small telescope shows it. NASA suggests May. The French astronomer Pierre Méchain found it in 1781.'],
       },
     ],
     photo: {
@@ -532,10 +647,20 @@ export const DEEP_SKY: DeepSky[] = [
     chapters: [
       {
         title: 'What it is',
-        paras: [
-          'The Helix is a planetary nebula: the glowing shell of gas thrown off by a dying star like the Sun. Seen from Earth it looks like a simple doughnut, but ESA/Hubble says new evidence suggests it is two gas discs, set nearly at right angles to each other.',
-          'The second picture here joins a Hubble view of the middle with a wider view from the four-metre telescope at Cerro Tololo in Chile.',
-        ],
+        paras: ['The glowing gas thrown off by a dying star like the Sun. It looks like a simple doughnut from here, but ESA/Hubble says new evidence suggests two discs of gas, set nearly at right angles to each other. This picture joins Hubble’s view of the middle to a wider one taken from Chile.'],
+      },
+      {
+        title: 'The knots round the middle',
+        paras: ['The small streaks that point in towards the star are called cometary knots. Each is about as big as our Solar System. They are cold hydrogen, clumped thickly enough to survive the fierce light of the dying star. Nobody is sure how they formed.'],
+        view: {
+          src: '/img/open/helix-knots.webp', width: 1582, height: 1186,
+          alt: 'Orange streaks, thick round the edge and thinning towards a dark blue middle, all pointing inwards, among scattered white stars.',
+          caption: '<b data-k="photograph">A photograph, with the colours chosen.</b> The middle of the Helix in infrared light. The dying star is the small dot a little below the centre. Credit: <a href="https://www.eso.org/public/images/eso1205a/" rel="noopener">ESO/VISTA/J. Emerson. Acknowledgment: Cambridge Astronomical Survey Unit, CC BY 4.0</a>, a small part of the picture.',
+        },
+      },
+      {
+        title: 'How to see it',
+        paras: ['Its magnitude is 7.3, so binoculars or a small telescope will show it under a dark sky. NASA says it is best from the Southern Hemisphere in early spring, and from the Northern Hemisphere it sits low in the autumn sky.'],
       },
     ],
     photo: {
@@ -545,6 +670,7 @@ export const DEEP_SKY: DeepSky[] = [
     },
     lessons: ['how-stars-live-and-die', 'nebulae-and-star-birth'],
     sources: [
+      { label: 'ESO, eso1205a: the Helix Nebula in infrared light', url: 'https://www.eso.org/public/news/eso1205/' },
       { label: 'NASA, Hubble Caldwell catalog: Caldwell 63, the Helix Nebula', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-63/' },
       { label: 'ESA/Hubble, opo0432d', url: 'https://esahubble.org/images/opo0432d/' },
     ],
@@ -602,10 +728,16 @@ export const DEEP_SKY: DeepSky[] = [
     chapters: [
       {
         title: 'What it is',
-        paras: [
-          'M16 is the collective name for two objects: the Eagle Nebula, an emission nebula of glowing gas, and the open star cluster inside it. NASA gives its size as 70 by 55 light years. It lies in Serpens, in the part called Serpens Cauda.',
-          'This wide picture is from the 2.2-metre telescope at La Silla in Chile. In the middle you can pick out the Pillars of Creation, with other pillars nearby in the same star-forming region and a very large number of stars. The pillars are only 4 to 5 light years tall, a small part of the whole.',
-        ],
+        paras: ['M16 is the name of two things: a glowing cloud of gas, and the star cluster inside it, whose brightest stars are at the upper right in this view. Their light is wearing away the columns of dust. The Pillars of Creation are the famous ones. The Spire is longer, at 9.5 light years, more than twice the distance from the Sun to the nearest star.'],
+        view: {
+          src: '/img/open/eagle-pillars-and-spire.webp', width: 2560, height: 1220, marks: [[35, 14, 'The Spire'], [63, 52, 'Pillars of Creation', 'up']], link: ['/deep-sky/pillars-of-creation', 'See the pillars up close'],
+          alt: 'Pink and violet cloud full of stars. A long dark column enters from the upper left, and a group of three shorter columns stands right of the middle.',
+          caption: '<b data-k="photograph">A photograph.</b> The middle of the Eagle Nebula. Credit: <a href="https://www.eso.org/public/images/eso0926a/" rel="noopener">ESO, CC BY 4.0</a>, a small part of the picture.',
+        },
+      },
+      {
+        title: 'How to see it',
+        paras: ['The cluster has a magnitude of 6 and shows in a small telescope. NASA suggests August. Seeing the pillars takes a large telescope and very good conditions.'],
       },
     ],
     photo: {
@@ -639,10 +771,21 @@ export const DEEP_SKY: DeepSky[] = [
     ],
     chapters: [
       {
-        title: 'What it is',
-        paras: [
-          'The Black Eye Galaxy is a spiral galaxy in the constellation Coma Berenices. It is named for the dark band of dust that curves across one side of its bright core, which gives it the look of a black eye. Its catalogue names are M64 and NGC 4826.',
-        ],
+        title: 'The black eye',
+        paras: ['The dark band is dust, lying in front of the bright middle, which is just out of view to the left here. Up close it comes apart into threads and knots. Young blue stars shine along it, thickest in the bright knot low down.'],
+        view: {
+          src: '/img/open/black-eye-dust.webp', width: 880, height: 704,
+          alt: 'Ragged brown and orange dust filling the view, with a knot of violet-blue stars low down and a loop of dust hanging off its right edge.',
+          caption: '<b data-k="photograph">A photograph, with the colours chosen.</b> Part of the dark band. Credit: <a href="https://esahubble.org/images/potw2108a/" rel="noopener">ESA/Hubble &amp; NASA, J. Lee and the PHANGS-HST Team; Acknowledgement: Judy Schmidt, CC BY 4.0</a>, a small part of the picture.',
+        },
+      },
+      {
+        title: 'A galaxy that turns two ways',
+        paras: ['Gas in the outer parts goes round the opposite way to the gas and stars nearer the middle. NASA says this may be left over from a merger with a small galaxy more than a billion years ago. Where the two streams of gas meet, they are squeezed together and new stars form.'],
+      },
+      {
+        title: 'How to see it',
+        paras: ['Its apparent magnitude is 9.8, so it takes a medium-sized telescope and a dark sky. NASA suggests May.'],
       },
     ],
     photo: {
@@ -820,22 +963,25 @@ export const DEEP_SKY: DeepSky[] = [
     chapters: [
       {
         title: 'What it is',
+        paras: ['A cloud of gas and dust where new stars are being made. The young stars in it give off ultraviolet light, which makes the hydrogen round them glow. One cluster of them, NGC 6530, has several thousand stars.'],
+        view: {
+          src: '/img/open/lagoon-heart.webp', width: 2560, height: 1220, marks: [[34, 40, 'Star cluster', 'up']],
+          alt: 'A pink glow, brightest right of the middle, with a loose cluster of white stars at the left and dark threads of dust between.',
+          caption: '<b data-k="photograph">A photograph.</b> The middle of the Lagoon Nebula. Credit: <a href="https://www.eso.org/public/images/eso0936a/" rel="noopener">ESO, CC BY 4.0</a>, a small part of the picture.',
+        },
+      },
+      {
+        title: 'The brightest part',
         paras: [
-          'The Lagoon Nebula, Messier 8, is an emission nebula in Sagittarius about 5,200 light years away by NASA’s figure; ESA/Hubble’s table says 5,000. Giovanni Battista Hodierna found it in 1654. NASA says he was cataloguing nebulous objects so that they would not be mistaken for comets.',
-          'It shines because young stars embedded in it give off ionising ultraviolet radiation, which makes the hydrogen around them glow.',
+          'The Hourglass is a small region beside the bright star Herschel 36, where two twisting funnels of gas are each about half a light year long.',
+          'This picture from Hubble shows the centre of the nebula. Hydrogen is red in it and nitrogen green. The blue-white flare at the upper left is scattered light from a bright star just outside the picture.',
         ],
       },
       {
-        title: 'What stands out',
+        title: 'How to see it',
         paras: [
-          'The star cluster NGC 6530 lies in the nebula. NASA says it has several thousand stars and is about 4,350 light years away. Hubble studied proplyds in it, which are protoplanetary discs lit up by nearby stars. Most known proplyds are in the Orion Nebula, according to NASA.',
-          'Hubble also imaged the hourglass region, where funnels of gas about half a light year long sit near the bright star Herschel 36. In the ESA picture, a blue-white flare at upper left is scattered light from a bright star outside the frame.',
-        ],
-      },
-      {
-        title: 'Seeing it',
-        paras: [
-          'Its apparent magnitude is 6.0. It is faintly visible to the naked eye in dark skies and easy in binoculars or a small telescope. NASA suggests August.',
+          'Its apparent magnitude is 6.0. It is faintly visible to the eye alone under a dark sky, and easy with binoculars or a small telescope. NASA suggests August.',
+          'Giovanni Battista Hodierna found it in 1654. NASA says he was listing hazy objects so that they would not be mistaken for comets.',
         ],
       },
     ],
@@ -916,24 +1062,30 @@ export const DEEP_SKY: DeepSky[] = [
     ],
     chapters: [
       {
-        title: 'What it is',
-        paras: [
-          'The Trifid Nebula, Messier 20, is a star-forming nebula in Sagittarius. Charles Messier found it in 1764. NASA gives its distance as 5,000 light years and ESA/Hubble’s page as 9,000, so the sources differ.',
-          'ESA says many thousands of newly formed stars lie in it, and that embryonic stars are forming in a cloud of dust and gas that the neighbouring massive star will eat away.',
-        ],
+        title: 'Where the dark lanes meet',
+        paras: ['Lanes of dust seem to split the nebula into three lobes, and John Herschel named it for them. The bright stars beside the meeting point are young and heavy. Their light has blown away the gas close by, so no more stars form there. In the lanes themselves, new ones are still on the way.'],
+        view: {
+          src: '/img/open/trifid-lanes.webp', width: 1573, height: 1180,
+          alt: 'Dark, branching lanes of dust across pink gas, meeting beside a brilliant blue-white knot of stars.',
+          caption: '<b data-k="photograph">A photograph.</b> The middle of the Trifid Nebula. Credit: <a href="https://www.eso.org/public/images/eso0930a/" rel="noopener">ESO, CC BY 4.0</a>, a small part of the picture.',
+        },
       },
       {
-        title: 'What stands out',
-        paras: [
-          'NASA’s 1997 picture shows two thin, finger-like jets from a dense cloud, each about three-quarters of a light year long. NASA says the intense radiation of the bright central group blows away gas, so new star formation has stopped there. ESA says a young, very hot star buried in the cloud is the source of the jet, and that the cloud is destined to be eaten away by the glare of the massive neighbouring star.',
-          'NASA’s page sets a recent Hubble picture beside one from 1997 and follows Herbig-Haro 399, a plasma jet thrown out at intervals, across 29 years to show it expanding. The picture below is ESA’s, credited to Jeff Hester of Arizona State University.',
-        ],
+        title: 'Pink gas, blue dust',
+        paras: ['The pink part is hydrogen, which glows because hot young stars heat it. The blue part makes no light of its own. It is dust that scatters the stars’ light, and it scatters blue best, as our own air does on a clear day.'],
+        view: {
+          src: '/img/open/trifid-blue-and-red.webp', width: 1600, height: 1200, flip: true,
+          alt: 'Soft blue haze above and pink glowing gas below, with dark cloud between them, scattered with stars.',
+          caption: '<b data-k="photograph">A photograph.</b> The edge between the pink part and the blue. Credit: <a href="https://www.eso.org/public/images/eso0930a/" rel="noopener">ESO, CC BY 4.0</a>, a small part of the picture.',
+        },
       },
       {
-        title: 'Seeing it',
-        paras: [
-          'Its apparent magnitude is 6.3. NASA says a small telescope can pick it out, and suggests August.',
-        ],
+        title: 'A cloud being worn away',
+        paras: ['Hubble’s 1997 picture shows a dense cloud that a heavy star out of the frame is slowly destroying. Two thin fingers stick out of its head, each about three-quarters of a light year long. Hubble photographed the nebula again in 2026, and parts of it had changed.'],
+      },
+      {
+        title: 'How to see it',
+        paras: ['Its apparent magnitude is 6.3, and a small telescope shows it. NASA suggests August.'],
       },
     ],
     photo: {
@@ -943,6 +1095,7 @@ export const DEEP_SKY: DeepSky[] = [
     },
     lessons: ['nebulae-and-star-birth'],
     sources: [
+      { label: 'ESO, eso0930: Trifid Triple Treat', url: 'https://www.eso.org/public/news/eso0930/' },
       { label: 'NASA, Hubble Messier catalog: M20, the Trifid Nebula', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-20/' },
       { label: 'ESA/Hubble, opo9942a: The Trifid Nebula: stellar sibling rivalry', url: 'https://esahubble.org/images/opo9942a/' },
     ],
@@ -1015,22 +1168,29 @@ export const DEEP_SKY: DeepSky[] = [
     chapters: [
       {
         title: 'What it is',
-        paras: [
-          'The Cigar Galaxy, Messier 82, is in Ursa Major, about 12 million light years away. Johann Elert Bode found it in 1774 along with M81. ESA calls it unusually bright.',
-        ],
+        paras: ['A galaxy seen from the side, with dark dust tangled across its bright middle. Stars are forming there about ten times faster than in the whole Milky Way. NASA puts this down to the pull of its neighbour, Messier 81.'],
+        view: {
+          src: '/img/open/cigar-core.webp', width: 1600, height: 1200,
+          alt: 'A slanting blue-white band of starlight, its middle crossed by a tangle of red-brown dust.',
+          caption: '<b data-k="photograph">A photograph, with the colours chosen.</b> The middle of the Cigar Galaxy. Credit: <a href="https://esahubble.org/images/heic0604a/" rel="noopener">NASA, ESA and the Hubble Heritage Team (STScI/AURA). Acknowledgment: J. Gallagher (University of Wisconsin), M. Mountain (STScI) and P. Puxley (NSF), CC BY 4.0</a>, a small part of the picture.',
+        },
       },
       {
-        title: 'What stands out',
-        paras: [
-          'Its centre forms stars about ten times faster than the whole Milky Way. NASA says this starburst is driven by gravitational interaction with its neighbour M81. Radiation and winds from the new stars compress gas into more stars, and the burst will probably fade in a few tens of millions of years as the gas runs out.',
-          'ESA/Hubble says its core picture isolates glowing gas and blocks most starlight, so dust lanes show in silhouette against glowing gas with the stars almost invisible. An earlier Hubble view showed the galaxy full of stars, and the difference is down to the filters.',
-        ],
+        title: 'The red plumes',
+        paras: ['The red is glowing hydrogen, together with some infrared light. The new stars drive a wind that blows gas and dust out of the middle. The rush of star making will use up or destroy the gas it needs, and will probably fade in a few tens of millions of years.'],
+        view: {
+          src: '/img/open/cigar-plume.webp', width: 1600, height: 1200,
+          alt: 'Ragged red wisps of gas trailing down and away from the glow of a galaxy at the upper left.',
+          caption: '<b data-k="photograph">A photograph, with the colours chosen.</b> One of the plumes, below the middle of the galaxy. Credit: <a href="https://esahubble.org/images/heic0604a/" rel="noopener">NASA, ESA and the Hubble Heritage Team (STScI/AURA). Acknowledgment: J. Gallagher (University of Wisconsin), M. Mountain (STScI) and P. Puxley (NSF), CC BY 4.0</a>, a small part of the picture.',
+        },
       },
       {
-        title: 'Seeing it',
-        paras: [
-          'Its apparent magnitude is 8.4. Binoculars show a patch of light in the same field as M81, and larger telescopes are needed to resolve the core. NASA suggests April.',
-        ],
+        title: 'The same middle, without the stars',
+        paras: ['For this picture Hubble let through the light of glowing gas and shut out most of the starlight. The dust lanes stand out dark against the gas, and the stars almost vanish.'],
+      },
+      {
+        title: 'How to see it',
+        paras: ['Its apparent magnitude is 8.4. Binoculars show a patch of light in the same view as Messier 81. NASA suggests April.'],
       },
     ],
     photo: {
@@ -1353,23 +1513,24 @@ export const DEEP_SKY: DeepSky[] = [
     ],
     chapters: [
       {
+        title: 'Where the stars are young',
+        paras: ['Dark dust winds along the arm, and new stars form in clusters at its edges. The youngest are only a few million years old. Their ultraviolet light makes the hydrogen round them glow pink. Slightly older clusters have blown their gas away and shine blue.'],
+        view: {
+          src: '/img/open/pinwheel-dust-lane.webp', width: 2048, height: 976, wide: true,
+          alt: 'Pink clouds and clusters of blue stars crowded along ragged lanes of dark dust.',
+          caption: '<b data-k="photograph">A photograph, with the colours chosen.</b> Part of one arm of the Southern Pinwheel. Credit: <a href="https://esahubble.org/images/heic1403a/" rel="noopener">NASA, ESA, and the Hubble Heritage Team (STScI/AURA). Acknowledgement: William Blair (Johns Hopkins University), CC BY 4.0</a>, a small part of the picture.',
+        },
+      },
+      {
         title: 'What it is',
         paras: [
-          'The Southern Pinwheel, Messier 83, is a spiral galaxy in Hydra, about 15 million light years away. The French astronomer Nicolas Louis de Lacaille found it in 1752. ESA/Hubble says it is about two times closer than the Whirlpool Galaxy.',
+          'A spiral galaxy that makes stars faster than the Milky Way does, most of all near its middle. ESA says a bar of stars across the core may drive this.',
+          'Hubble’s pictures show hundreds of thousands of its stars one by one, and thousands of clusters. They also show bubbles blown by exploding stars. NASA counts nearly 300 and ESA about 60, so the two may not be counting the same thing.',
         ],
       },
       {
-        title: 'What stands out',
-        paras: [
-          'It is forming stars faster than the Milky Way, especially in its nucleus, and ESA says a bar across the core may drive most of that. Hubble’s mosaic shows hundreds of thousands of stars, thousands of star clusters and many supernova remnants. NASA says bubbles from nearly 300 supernovae, where ESA counts about 60 remnants, which it says is five times more than were known before, so the two may not be counting the same thing.',
-          'The young clusters are only a few million years old. Their ultraviolet light makes the surrounding hydrogen glow, pinkish in NASA’s words and reddish in ESA’s, and their winds clear the gas to reveal blue clusters of about 1 to 10 million years.',
-        ],
-      },
-      {
-        title: 'Seeing it',
-        paras: [
-          'Its apparent magnitude is 7.5. NASA calls it one of the brightest spiral galaxies in the night sky, within reach of binoculars, and suggests June.',
-        ],
+        title: 'How to see it',
+        paras: ['Its apparent magnitude is 7.5, within reach of binoculars. NASA suggests June.'],
       },
     ],
     photo: {
@@ -4900,22 +5061,23 @@ export const DEEP_SKY: DeepSky[] = [
     chapters: [
       {
         title: 'What it is',
-        paras: [
-          'Messier 45 is the Pleiades, an open cluster that is easy to see without a telescope. It goes by other names too. Its other names include the Seven Sisters, and Japanese speakers call it Subaru.',
-          'Several hot, luminous, massive stars dominate the cluster.',
-        ],
+        paras: ['The Pleiades are an open cluster, easy to see without a telescope. It has over a thousand stars, but a handful of the hottest and brightest stand out. People also call it the Seven Sisters, and in Japan it is Subaru.'],
       },
       {
         title: 'The blue haze',
         paras: [
-          'The blue glow around the brightest stars is starlight scattered by dust grains in the gas between us and the stars.',
+          'This is Merope, one of the brightest stars, with fine wisps of dust combed out round it. The dust does not glow. It scatters the star’s blue light.',
+          'The stars were not born from this dust. NASA says it is a separate cloud that happens to be drifting through the cluster, at about 11 kilometres a second.',
         ],
+        view: {
+          src: '/img/open/pleiades-merope.webp', width: 1600, height: 1200,
+          alt: 'A brilliant blue-white star wrapped in fine, curved, parallel wisps of blue haze that spread to the left.',
+          caption: '<b data-k="photograph">A photograph, with the colours chosen.</b> Merope and the dust round it. North is to the right and east is up. Credit: <a href="https://noirlab.edu/public/images/noao-m45/" rel="noopener">NOIRLab/NSF/AURA/T.A. Rector (University of Alaska Anchorage), R. Cool (University of Arizona) and WIYN, CC BY 4.0</a>, a small part of the picture.',
+        },
       },
       {
-        title: 'The picture',
-        paras: [
-          'The picture was made with the wide-field Mosaic camera on the WIYN 0.9-metre telescope at Kitt Peak, in Arizona, from observations through blue, visual and infrared filters shown as blue, green and red. North is to the right and east is up.',
-        ],
+        title: 'How to see it',
+        paras: ['Its apparent magnitude is 1.6. NASA suggests December.'],
       },
     ],
     photo: {
@@ -4925,6 +5087,7 @@ export const DEEP_SKY: DeepSky[] = [
     },
     lessons: ['star-clusters', 'nebulae-and-star-birth'],
     sources: [
+      { label: 'NASA, Ghostly reflections in the Pleiades', url: 'https://science.nasa.gov/asset/hubble/ghostly-reflections-in-the-pleiades/' },
       { label: 'NASA, Hubble Messier catalog: M45', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-45/' },
       { label: 'Melis and others (2014), A VLBI resolution of the Pleiades distance controversy', url: 'https://arxiv.org/abs/1408.6544' },
       { label: 'NOIRLab, image noao-m45: M45', url: 'https://noirlab.edu/public/images/noao-m45/' },
@@ -4945,7 +5108,7 @@ export const DEEP_SKY: DeepSky[] = [
       { key: 'distance', value: 'About 2,500', unit: 'light years', note: 'Very uncertain.' },
       { key: 'size', value: 'About 0.7', unit: 'light years across', note: 'Also uncertain.' },
       { key: 'type', value: 'Planetary nebula', note: 'A shell of gas thrown off by a dying star.' },
-      { key: 'seen', label: 'Brightness', value: 'Fainter than magnitude 12', note: 'Its light is spread thinly.' },
+      { key: 'seen', label: 'Brightness', value: 'Needs a telescope', note: 'Fainter than magnitude 12, and its light is spread thinly.' },
     ],
     chapters: [
       {
@@ -5193,49 +5356,47 @@ export const DEEP_SKY: DeepSky[] = [
     also: 'Sgr A* Sgr A star Sagittarius A star Milky Way black hole galactic centre supermassive black hole Event Horizon Telescope S2 GRAVITY',
     cells: [
       { key: 'distance', value: 'About 27,000', unit: 'light years',
-        note: 'GRAVITY’s fit to the orbit of the star S2 gives 8,277 parsecs, which is just under 27,000 light years. An ESO release from 2018 rounded it down to 26,000, and its 2022 release says 27,000.',
-        prov: { measure: 'Distance to Sagittarius A*', kind: 'Measured from the orbit of a star', also: 'ESO, eso1825 (2018): 26,000 light years. ESO, eso2208 (2022): 27,000 light years.', unc: '± 9 parsecs from the fit; the paper says the systematic error is about 30 parsecs', source: 'GRAVITY Collaboration 2022, Astronomy & Astrophysics 657, L12', url: 'https://arxiv.org/abs/2112.07478', updated: '2022', checked: '19 December 2026' } },
+        note: 'Worked out from the paths of stars that circle it. Older pages say 26,000.',
+        prov: { measure: 'Distance to Sagittarius A*: 8,277 parsecs, which is just under 27,000 light years', kind: 'Measured from the orbits of stars, S2 above all', also: 'ESO, eso1825 (2018), rounded it down to 26,000 light years. ESO, eso2208 (2022): 27,000 light years.', unc: '± 9 parsecs from the fit; the paper says the systematic error is about 30 parsecs', source: 'GRAVITY Collaboration 2022, Astronomy & Astrophysics 657, L12', url: 'https://arxiv.org/abs/2112.07478', updated: '2022', checked: '19 December 2026' } },
       { key: 'mass', value: 'About 4.3 million', unit: 'times the mass of the Sun',
-        note: 'From the orbits of four stars. The Event Horizon Telescope’s own estimate, from the size of the ring, is 4.0 million, with a range from 3.4 to 5.1 million. NASA’s Chandra page says 4.5 million, an older figure.',
-        prov: { measure: 'Mass of the black hole', kind: 'Measured from stellar orbits', also: 'EHT Collaboration 2022: 4.0 (+1.1, −0.6) million, from the ring size and a separate distance', unc: '± 0.012 million, statistical, in the GRAVITY fit; statistical only', source: 'GRAVITY Collaboration 2022, Astronomy & Astrophysics 657, L12', url: 'https://arxiv.org/abs/2112.07478', updated: '2022', checked: '19 December 2026' } },
-      { key: 'size', label: 'Ring', value: '51.8', unit: 'microarcseconds',
-        note: 'The width of the bright ring in the Event Horizon Telescope’s picture, a microarcsecond being a millionth of an arcsecond. ± 2.3 at 68 per cent confidence.' },
-      { key: 'type', value: 'Supermassive black hole', note: 'It gives off almost no light of its own. What is seen is gas heated as it falls towards it.' },
+        note: 'From the paths of four stars. The ring in the picture gives about the same.',
+        prov: { measure: 'Mass of the black hole: 4.30 million Suns, from the stars S2, S29, S38 and S55 together, whose paths agree with general relativity round one central mass', kind: 'Measured from stellar orbits', also: 'EHT Collaboration 2022: 4.0 (+1.1, −0.6) million, from the ring size and a separate distance. NASA’s Chandra page says 4.5 million, an older figure.', unc: '± 0.012 million in the GRAVITY fit, or about 0.25 per cent; statistical only', source: 'GRAVITY Collaboration 2022, Astronomy & Astrophysics 657, L12', url: 'https://arxiv.org/abs/2112.07478', updated: '2022', checked: '19 December 2026' } },
+      { key: 'size', label: 'The bright ring is', value: 'About 64 million', unit: 'km wide',
+        note: 'It would fit inside Mercury’s path round the Sun. Worked out from how wide it looks and how far away it is.',
+        prov: { measure: 'Width of the bright ring in the Event Horizon Telescope’s picture: 51.8 microarcseconds, a microarcsecond being a millionth of an arcsecond. We worked out the width in kilometres from this angle and a distance of 8,277 parsecs: 0.43 times the Earth’s distance from the Sun.', kind: 'Measured from radio observations made in 2017, at a wavelength of 1.3 millimetres', unc: '± 2.3 microarcseconds, at 68 per cent confidence', source: 'EHT Collaboration 2022, Astrophysical Journal Letters 930, L12', url: 'https://arxiv.org/abs/2311.08680', updated: '2022', checked: '24 December 2026' } },
+      { key: 'orbit', label: 'The star S2 goes round in', value: 'About 16', unit: 'years', note: 'Its last close pass was in May 2018.',
+        prov: { measure: 'S2 came within 20 billion kilometres, about 120 times the distance from the Earth to the Sun, at more than 25 million kilometres an hour, almost three per cent of the speed of light', kind: 'Measured from its path and its light', also: 'GRAVITY Collaboration 2020, Astronomy & Astrophysics 636, L5: its path turns by about 12 arcminutes each time round, the first detection of Schwarzschild precession there. They found 1.10 ± 0.19 on a scale where 0 is Newton’s gravity and 1 is general relativity.', unc: 'Not given in the release; the paper gives the closest pass as 2018.379', source: 'ESO, eso1825', url: 'https://www.eso.org/public/news/eso1825/', updated: '2018', checked: '26 December 2026' } },
     ],
     chapters: [
       {
-        title: 'What it is',
+        title: 'Stars racing round nothing',
+        stars: true,
         paras: [
-          'Sagittarius A* (said “A star”) is the black hole at the centre of the Milky Way. It lies in the direction of the constellation Sagittarius, about 27,000 light years from us, and its mass is about 4.3 million times that of the Sun.',
-          'Dust hides the centre of the galaxy from ordinary light, so nothing here can be seen with the eye. The evidence for the black hole came from watching stars move and, later, from a radio picture of its edge.',
+          'At the middle of our galaxy, stars whip round a place where no star shines. The best known is S2, which goes round once in about 16 years.',
+          'In May 2018 it came within 20 billion kilometres of the centre, about four times as far as Neptune is from the Sun. It was going at more than 25 million kilometres an hour.',
+          'To hold on to stars that fast, something in that small gap must weigh as much as 4.3 million Suns. A black hole is the only thing we know of that fits.',
         ],
       },
       {
-        title: 'How its mass is measured',
+        title: 'What the telescopes see',
         paras: [
-          'Stars close to the centre move fast, and their paths give the mass of whatever they orbit. The GRAVITY instrument on the European Southern Observatory’s Very Large Telescope has followed several of them. A 2022 paper from the GRAVITY team combined four stars, S2, S29, S38 and S55, and found a single central mass of 4.30 million Suns, with a precision of about 0.25 per cent in the fit. It says the stars’ paths agree with general relativity around one central point mass.',
-          'S2 is the best known. It goes round once in about 16 years, says ESO. In May 2018 it passed within 20 billion kilometres of the black hole, about 120 times the distance from the Earth to the Sun, at more than 25 million kilometres an hour, almost three per cent of the speed of light. ESO says light from S2 was stretched to longer wavelengths by the black hole’s gravity by the amount general relativity predicts.',
-          'In 2020 the GRAVITY team reported the first detection of Schwarzschild precession in S2’s orbit. The orbit turns by about 12 arcminutes each time round. They found 1.10 ± 0.19 on a scale where 0 is Newton’s gravity and 1 is general relativity.',
+          'Dust hides the centre of the galaxy from ordinary light, so it is watched in infrared. Four big telescopes in Chile, working as one, can tell these stars apart and see them move from night to night.',
+          'S2 has also tested Einstein. As it passed the black hole its light was stretched by the strong gravity, by as much as his theory says. Its path does not quite close either. It turns a little each time round, again as he predicted.',
         ],
       },
       {
         title: 'The picture',
         paras: [
-          'On 12 May 2022 the Event Horizon Telescope Collaboration published the picture at the top of this page. It was made from observations in 2017 at a wavelength of 1.3 millimetres, using a global array of eight radio telescopes working as one. ESO’s ALMA and APEX in Chile were part of it.',
-          'The picture shows a dark middle surrounded by a bright ring of glowing gas. The dark part is a shadow: light that passes close is bent by the gravity of the black hole. The ring measures 51.8 millionths of an arcsecond across, give or take 2.3. The team used that size to estimate the mass. ESO says the size of the ring agrees with the predictions of general relativity.',
-          'ESO says Sagittarius A* is more than a thousand times smaller and less massive than the black hole in Messier 87, and that gas circles it in minutes rather than days or weeks. The picture changed while it was being taken, which made it much harder to produce than the picture of Messier 87.',
+          'On 12 May 2022 the Event Horizon Telescope Collaboration published the picture at the top of this page. It was made in 2017 from radio signals, by eight radio telescopes round the world working as one.',
+          'The bright ring is glowing gas. The dark middle is a shadow: light that passes too close is bent by the black hole’s gravity. ESO says the size of the ring is what Einstein’s theory predicts.',
+          'The gas goes round in minutes, so the picture changed while it was being taken. That made it much harder to make than the picture of the black hole in Messier 87, which is more than a thousand times bigger and heavier.',
         ],
       },
       {
         title: 'Flares',
         paras: [
-          'Sagittarius A* is faint in X-rays, but it flares. NASA’s Chandra X-ray Observatory saw a flare on 14 September 2013 that was about 400 times brighter than its usual X-ray output. A second, about 200 times brighter, came in October 2014. NASA says two explanations are offered: gravity tearing apart an asteroid, or magnetic field lines near the black hole reconnecting.',
-        ],
-      },
-      {
-        title: 'What is still unknown',
-        paras: [
-          'ESO’s own releases round the distance to 26,000 and to 27,000 light years, and the GRAVITY paper says a systematic error of about 30 parsecs remains. What causes the flares is not settled either.',
+          'The black hole gives off almost no light of its own. What we see is gas, heated as it falls in. In X-rays it is faint, but now and then it flares.',
+          'On 14 September 2013 NASA’s Chandra telescope saw it about 400 times brighter than usual, and in October 2014 about 200 times. Nobody knows why. NASA gives two ideas: gravity tearing an asteroid apart, or magnetic fields near the black hole snapping and joining again.',
         ],
       },
       {
@@ -5253,7 +5414,7 @@ export const DEEP_SKY: DeepSky[] = [
       caption: '<b data-k="measured">A picture made from radio signals.</b> The first picture of Sagittarius A*, from the Event Horizon Telescope, reduced in size. The orange is a colour chosen for the radio signal. Credit: EHT Collaboration, by way of ESO. CC BY 4.0.',
     },
     photo2: {
-      src: '/img/learn/stars-round-sagittarius-a-gravity-2021.jpg', width: 1280, height: 1280, beside: 'How its mass is measured',
+      src: '/img/learn/stars-round-sagittarius-a-gravity-2021.jpg', width: 1280, height: 1280, beside: 'What the telescopes see',
       alt: 'Five fuzzy orange dots on black, four of them close together. One of the four is at the centre of the picture.',
       caption: '<b data-k="measured">A picture made from four telescopes’ light.</b> The dot in the middle is Sagittarius A* itself: not the black hole, which gives off no light, but the glow of hot gas close round it. The other bright dots are stars circling it. It was made at the end of July 2021 with the four big telescopes of the Very Large Telescope. The colour was chosen. Credit: ESO/GRAVITY collaboration, CC BY 4.0.',
     },

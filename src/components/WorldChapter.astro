@@ -1,0 +1,36 @@
+---
+// One part of a world's story. A part with a `view` is told beside, or under, a close picture of the place it describes.
+import CloserLook from './CloserLook.astro';
+import type { WorldPage } from '../data/world-pages';
+type Pic = NonNullable<WorldPage['picture']>;
+interface Props { c: WorldPage['chapters'][number]; i: number; near?: Pic; oldGlobe?: Pic | null; closeup?: Pic | null }
+const { c, i, near, oldGlobe, closeup } = Astro.props;
+---
+{c.view ? <CloserLook title={c.title} paras={c.paras} view={c.view} whole={!c.view.marks} order={i * 10 + 10} /> : (
+  <section class:list={['row', { 'with-side': i === 0 && near }]} style={`order:${i * 10 + 10}`}>
+    <div class="hang"><h2>{c.title}</h2></div>
+    {i === 0 && near && (
+      <figure class="side-pic" style={`--w:${near.width}px`}>
+        <img src={near.src} alt={near.alt} width={near.width} height={near.height} loading="lazy" />
+        <figcaption set:html={near.caption} />
+        <a class="pic-open" href={near.src} data-picture data-w={near.width} data-h={near.height}>See it full screen</a>
+      </figure>
+    )}
+    <div class="prose">
+      {i === 0 && oldGlobe && (
+        <figure class="closeup op-globe">
+          <img src={oldGlobe.src} alt={oldGlobe.alt} width={oldGlobe.width} height={oldGlobe.height} loading="lazy" />
+          <figcaption set:html={oldGlobe.caption} />
+          <a class="pic-open" href={oldGlobe.src} data-picture data-w={oldGlobe.width} data-h={oldGlobe.height}>See this picture full screen</a>
+        </figure>
+      )}
+      {i === 0 && closeup && (
+        <figure class="closeup">
+          <img src={closeup.src} alt={closeup.alt} width={closeup.width} height={closeup.height} loading="lazy" />
+          <figcaption set:html={closeup.caption} />
+        </figure>
+      )}
+      {c.paras.map((t) => <p>{t}</p>)}
+    </div>
+  </section>
+)}

@@ -111,8 +111,8 @@ export const CRAFT_SCALE: Record<string, Subject> = {
 };
 // small worlds whose width is only in the words of their page
 export const WORLD_SCALE: Record<string, Subject> = {
-  arrokoth: { name: 'Arrokoth', size: 'about 36 km long', km: 36 },
-  puck: { name: 'Puck', size: 'about 150 km across', km: 150 },
+  arrokoth: { name: 'Arrokoth', size: 'about 35 km long', km: 35 },
+  puck: { name: 'Puck', size: 'about 162 km across', km: 162 },
 };
 // the history pages: the length each story is about, as it is known today
 export const HISTORY_SCALE: Record<string, Subject> = {

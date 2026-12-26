@@ -1,0 +1,15 @@
+/* a spacecraft's path (CraftRoute.astro) and the list of its stops, on the Spacecraft page and on each craft's own */
+.cr { display: block; width: 100%; height: auto; overflow: hidden; }
+.cr-orbits path { fill: none; stroke: rgba(236,231,220,.26); stroke-width: 1.3; vector-effect: non-scaling-stroke; }
+.cr-path { fill: none; stroke: #ffb347; stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.cr-lead { fill: none; stroke: #ffd9a0; stroke-width: 1; vector-effect: non-scaling-stroke; } .cr-lens :is(circle, path) { fill: none; stroke: rgba(236,231,220,.55); stroke-width: 1; vector-effect: non-scaling-stroke; } .cr-lens path { stroke: rgba(236,231,220,.28); } .cr-lens .cr-glass { fill: #0a0a0a; }
+.cr-year { fill: #0a0a0a; stroke: #ffd9a0; stroke-width: 2; }
+.cr-sun { fill: #fff3d6; } .cr-back { fill: #0a0a0a; } .cr-end { fill: #ffb347; }
+.cr text { font: 400 23px/1 var(--r-serif); fill: var(--ink); paint-order: stroke; stroke: #0a0a0a; stroke-width: 7px; stroke-linejoin: round; }
+.cr { mask: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent) intersect, linear-gradient(transparent, #000 3%, #000 97%, transparent); }
+.r-stops ol { list-style: none; margin: 1.2rem 0 0; padding: 0; } .r-stops li { margin: 0; padding: .55rem 0 .6rem; border-top: 1px solid var(--rule); max-width: none; }
+.r-stops b { font-weight: 500; color: var(--ink); } .r-stops b::after { content: '.'; } .r-when { float: right; padding-left: 1rem; color: var(--ink-faint); font-size: 1.0625rem; }
+.r-stops > p { margin: 0; padding-top: .8rem; border-top: 1px solid var(--rule); color: var(--ink); }
+/* on white paper the lettering and rings are dark and the sky is left out */
+/* print.css turns a drawing with no picture in it to dark on white by itself */
+@media print { .cr { max-height: 22cm; } .cr:has(image) text { fill: #000 !important; stroke: #fff !important; } .cr:has(image) :is(.cr-glass, .cr-year) { fill: #fff; } .cr:has(image) :is(.cr-orbits path, .cr-lens circle, .cr-lens path, .cr-lead) { stroke: #888; } .cr:has(image) .cr-path { stroke: #b36200; } .cr:has(image) .cr-year { stroke: #b36200; } .cr:has(image) .cr-sun { fill: #d98200; } }

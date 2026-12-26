@@ -1,53 +1,43 @@
 ---
 // Where one length sits among the eight landmarks. `name` labels the marker; `say` overrides the worked comparison.
 import { LANDMARKS, rule, compare, place } from '../lib/scale';
+import { STRETCHES } from '../lib/v2/atlas/ruler';
 interface Props { name: string; size: string; km: number; say?: string; fold?: boolean }
 const { name, size, km, say = compare(km), fold = false } = Astro.props;
-// the rule opens under its sentence. At the end of a lesson (`fold`) it starts closed; on every other page it starts
-// open, and public/motion.js closes it on a phone. Without script and on paper it is simply there
+// the rule opens under its sentence, on every page; `fold` only sets it close under the other folds at the end of a lesson
 // a star that needs its catalogue number to tell it from its neighbour has it in the sentence; the marker keeps to the name
 const label = name.replace(/ \((HD|HIP) [^)]*\)$/, '');
 const { at, ticks } = rule(km);
+// the part of the Atlas's ruler that this length falls in, where it stands among everything else on the site
+const step = Math.log10(km * 1000);
+const stretch = (STRETCHES.find((s) => step < s.to) ?? STRETCHES.at(-1)!).id;
 const here = at(km);
-// the landmarks either side of this one, and the far end: the only ones named on a phone
+// the landmarks either side of this one, and the far end: the only ones named
 const above = LANDMARKS.findIndex((l) => l.km >= km);
 const near = above === -1 ? [6, 7] : above === 0 ? [0, 7] : [above - 1, above, 7];
-// a label near the right-hand end reads leftwards; the narrower the screen, the sooner
-// one arrangement for wide screens (every landmark) and one for narrow ones (only the neighbours and the far end)
-const wide = place(km, label, LANDMARKS.map((_, i) => i), [880]);
-const slim = place(km, label, near, [286, 480, 720, 960]);
+// a label near the right-hand end reads leftwards. The two neighbours and the far end are named; the Atlas's ruler, linked beside it, has the rest
+const set = place(km, label, near, [286, 480, 720, 960]);
 // only the rows in use take up height
-const rows = (l: ReturnType<typeof place>) => {
-  const used = [l.me.row, ...l.marks.flatMap((m) => (m ? [m.row] : []))];
-  return { top: Math.min(2, ...used), bottom: Math.max(3, ...used) };
-};
-const w = rows(wide), s = rows(slim);
-const cls = (p: { row: number; flip: boolean }, narrow = false) => {
-  const pre = narrow ? 'p' : '';
-  return [p.row < 3 ? `${pre}up` : `${pre}down`, p.flip ? `${pre}flip` : ''];
-};
-const vars = (p: { row: number }, q?: { row: number }) => `--r:${p.row};--pr:${(q ?? p).row}`;
+const used = [set.me.row, ...set.marks.flatMap((m) => (m ? [m.row] : []))];
+const top = Math.min(2, ...used), bottom = Math.max(3, ...used);
+const cls = (p: { row: number; flip: boolean }) => [p.row < 3 ? 'up' : 'down', p.flip ? 'flip' : ''];
 ---
-<details class:list={['scale', { fold }]} open={!fold} data-phone-closed={!fold}>
+<details class:list={['scale', { fold }]}>
   <summary class="scale-say"><strong>{name}: {size}.</strong> {say}</summary>
-  <div class="scale-rule" style={`--t:${w.top};--b:${w.bottom};--pt:${s.top};--pb:${s.bottom}`}>
-    <p class:list={['scale-me', ...cls(wide.me), ...cls(slim.me, true)]} style={`--x:${here}%;${vars(wide.me, slim.me)}`} aria-hidden="true"><span>{label}</span></p>
+  <div class="scale-rule" style={`--t:${top};--b:${bottom}`}>
+    <p class:list={['scale-me', ...cls(set.me)]} style={`--x:${here}%;--r:${set.me.row}`} aria-hidden="true"><span>{label}</span></p>
     <div class="scale-line" aria-hidden="true">
       {ticks.map((t) => <i style={`--x:${t}%`}></i>)}
     </div>
     <ol>
-      {LANDMARKS.map((l, i) => (
-        <li class:list={[{ near: near.includes(i) }, ...cls(wide.marks[i]!), ...(slim.marks[i] ? cls(slim.marks[i]!, true) : [])]} style={`--x:${at(l.km)}%;${vars(wide.marks[i]!, slim.marks[i] ?? undefined)}`}>
+      {near.map((i) => { const l = LANDMARKS[i], m = set.marks[i]!; return (
+        <li class:list={cls(m)} style={`--x:${at(l.km)}%;--r:${m.row}`}>
           <a href={l.href}><span>{l.name}</span> <small>{l.value}</small></a>
         </li>
-      ))}
+      ); })}
     </ol>
   </div>
-  <p class="scale-key">Each small mark is ten times the one&nbsp;before&nbsp;it.</p>
-  <details class="scale-all">
-    <summary>All eight landmarks</summary>
-    <ul>{LANDMARKS.map((l) => <li><a href={l.href}><span>{l.name}</span> <small>{l.value}</small></a></li>)}</ul>
-  </details>
+  <p class="scale-key"><span>Each small mark is ten times the one&nbsp;before&nbsp;it.</span> <a class="scale-go" href={`/atlas#stretch-${stretch}`}>Find this size on the great ruler</a></p>
 </details>
 
 <style>
@@ -61,10 +51,10 @@ const vars = (p: { row: number }, q?: { row: number }) => `--r:${p.row};--pr:${(
   .scale-say { margin: 0 0 1.3rem; max-width: 60rem; text-wrap: balance; font: 300 1.2rem/1.45 'Spectral', 'Spectral Fallback', serif; color: var(--ink-soft, #cfc9bc); }
   .scale-say strong { font-weight: 500; color: var(--ink, #ebe6db); }
   /* rows: three above the rule and three below; the build picks them so that nothing touches */
-  .scale-rule { --h: 2.85rem; --t0: var(--t); --b0: var(--b); --line: calc((3 - var(--t0)) * var(--h)); position: relative; height: calc((var(--b0) - var(--t0) + 1) * var(--h)); }
-  .scale-me, .scale ol li { --row: var(--r); position: absolute; left: var(--x); margin: 0; box-sizing: border-box; display: flex; flex-direction: column; }
-  .scale-me.up, .scale ol li.up { top: calc((var(--row) - var(--t0)) * var(--h)); height: calc((3 - var(--row)) * var(--h)); justify-content: flex-start; }
-  .scale-me.down, .scale ol li.down { top: var(--line); height: calc((var(--row) - 2) * var(--h)); justify-content: flex-end; }
+  .scale-rule { --h: 2.85rem; --line: calc((3 - var(--t)) * var(--h)); position: relative; height: calc((var(--b) - var(--t) + 1) * var(--h)); }
+  .scale-me, .scale ol li { position: absolute; left: var(--x); margin: 0; box-sizing: border-box; display: flex; flex-direction: column; }
+  .scale-me.up, .scale ol li.up { top: calc((var(--r) - var(--t)) * var(--h)); height: calc((3 - var(--r)) * var(--h)); justify-content: flex-start; }
+  .scale-me.down, .scale ol li.down { top: var(--line); height: calc((var(--r) - 2) * var(--h)); justify-content: flex-end; }
   .scale-me { transform: translateX(-1px); border-left: 2px solid var(--accent, #ffb347); z-index: 0; }
   .scale-me span { width: max-content; padding: 0 0 0 .5rem; font: 400 .9375rem/1.2 'IBM Plex Mono', ui-monospace, monospace; color: var(--accent, #ffb347); }
   .scale-me.flip { transform: translateX(calc(-100% + 1px)); border-left: 0; border-right: 2px solid var(--accent, #ffb347); align-items: flex-end; }
@@ -79,37 +69,16 @@ const vars = (p: { row: number }, q?: { row: number }) => `--r:${p.row};--pr:${(
   .scale ol li a { pointer-events: auto; }
   .scale ol li.flip { transform: translateX(calc(-100% + 1px)); border-left: 0; border-right: 1px solid rgba(236,231,220,.55); text-align: right; align-items: flex-end; }
   .scale ol a { display: flex; flex-direction: column; align-items: inherit; min-height: 44px; color: inherit; text-decoration: none; }
-  .scale ol a span, .scale-all a span { text-decoration: underline; text-decoration-color: rgba(233, 196, 138, .5); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+  .scale ol a span { text-decoration: underline; text-decoration-color: rgba(233, 196, 138, .5); text-underline-offset: .18em; text-decoration-thickness: 1px; }
   .scale ol a:hover span, .scale ol a:focus-visible span { color: var(--accent, #ffb347); text-decoration-color: var(--accent, #ffb347); }
   .scale ol a:focus-visible { outline: 2px solid var(--accent, #ffb347); outline-offset: 2px; }
   .scale ol span, .scale ol small { display: block; width: max-content; padding: 0 .5rem; }
   .scale ol small { font: 400 .8125rem/1.3 'IBM Plex Mono', ui-monospace, monospace; color: var(--ink-faint, #a59f92); }
-  .scale-key { margin: 1.3rem 0 .8rem; font: 400 .8125rem/1.4 'IBM Plex Mono', ui-monospace, monospace; color: var(--ink-faint, #a59f92); }
-  .scale-all { display: none; }
+  .scale-key { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; margin: 1.3rem 0 .8rem; font: 400 .8125rem/1.4 'IBM Plex Mono', ui-monospace, monospace; color: var(--ink-faint, #a59f92); }
+  .scale-go { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink, #ebe6db); font: 400 1.0625rem/1.4 'Spectral', 'Spectral Fallback', serif; }
   @media (max-width: 62.5em) {
     .scale-say { font-size: 1.1rem; }
-    .scale ol li { display: none; }
-    .scale ol li.near { display: flex; }
-    .scale-rule { --t0: var(--pt); --b0: var(--pb); }
-    .scale-me, .scale ol li { --row: var(--pr); }
-    .scale-me.pup, .scale ol li.pup { top: calc((var(--row) - var(--t0)) * var(--h)); height: calc((3 - var(--row)) * var(--h)); justify-content: flex-start; }
-    .scale-me.pdown, .scale ol li.pdown { top: var(--line); height: calc((var(--row) - 2) * var(--h)); justify-content: flex-end; }
-    .scale-me.flip:not(.pflip) { transform: translateX(-1px); border-right: 0; border-left: 2px solid var(--accent, #ffb347); align-items: flex-start; }
-    .scale-me.flip:not(.pflip) span { padding: 0 0 0 .5rem; }
-    .scale ol li.flip:not(.pflip) { transform: none; border-right: 0; border-left: 1px solid rgba(236,231,220,.55); text-align: left; align-items: flex-start; }
-    .scale-me.pflip { transform: translateX(calc(-100% + 1px)); border-left: 0; border-right: 2px solid var(--accent, #ffb347); align-items: flex-end; }
-    .scale-me.pflip span { padding: 0 .5rem 0 0; }
-    .scale ol li.pflip { transform: translateX(calc(-100% + 1px)); border-left: 0; border-right: 1px solid rgba(236,231,220,.55); text-align: right; align-items: flex-end; }
-    .scale-all { display: block; font: 400 .9375rem/1.4 'Spectral', 'Spectral Fallback', serif; }
-    .scale-all summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--accent, #ffb347); }
-    .scale-all summary::after { content: '+'; margin-left: .5rem; }
-    .scale-all[open] summary::after { content: '−'; }
-    .scale-all ul { list-style: none; margin: 0; padding: 0; }
-    .scale-all li { margin: 0; border-top: 1px solid rgba(236,231,220,.14); }
-    .scale-all li::before { content: none; }
-    .scale-all a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 44px; color: inherit; text-decoration: none; }
-    .scale-all small { font: 400 .8125rem/1.6 'IBM Plex Mono', ui-monospace, monospace; color: var(--ink-faint, #a59f92); text-align: right; }
   }
   @media (max-width: 22.5em) { .scale-me span { font-size: .8125rem; } }
-  @media print { .scale-all, .scale > .scale-say::after { display: none; } .scale-line, .scale-line i { border: 0 solid #777; border-width: 1px 0 0 1px; } }
+  @media print { .scale::details-content { content-visibility: visible; block-size: auto; } .scale-go, .scale > .scale-say::after { display: none; } .scale-line, .scale-line i { border: 0 solid #777; border-width: 1px 0 0 1px; } }
 </style>

@@ -4,7 +4,7 @@
 import facts from '../data/facts.json';
 import { moonCount, MOONS_AS_OF_TEXT } from '../data/moon-counts';
 import { fmt, daysToYear, hoursToDay } from './format';
-import { ratio, type Cell, type Prov } from './record';
+import { ratio, massBeside, type Cell, type Prov } from './record';
 
 // the four giants have no ground, so "sunrise to sunrise" would promise a surface that is not there
 const GIANT_DAY_NOTE = 'No ground, so no sunrise as such: this is how long the planet takes to turn once, as NASA lists it.';
@@ -95,7 +95,7 @@ function planetCellsRaw(world: string): Cell[] {
       { key: 'distance', label: 'From the Earth', value: '1', unit: 'au on average', note: 'About 150 million km. Its light takes 8 minutes 19 seconds to reach us.' },
       { key: 'size', label: 'Size', value: '1,391,400', unit: 'km across', note: '109 times the Earth’s width.' },
       { key: 'temperature', label: `Temperature, ${t.kind}`, value: t.value, note: t.note },
-      { key: 'mass', label: 'Mass', value: sci(1.989e30), unit: 'kg', note: '333,000 times the Earth’s, and 99.8 per cent of everything that goes round it.' },
+      { key: 'mass', label: 'Mass', value: '333,000', unit: 'times the Earth’s', note: `${sci(1.989e30)} kg, 99.8 per cent of the whole Solar System.` },
       { key: 'day', label: 'Turns once in', value: 'About 25', unit: 'days', note: 'At its equator. Near the poles it takes about 36, because it is not solid.' },
       { key: 'density', label: 'Density', value: '1.41', unit: 'times water', note: 'Hot gas, packed tightest at the centre.' },
     ];
@@ -107,7 +107,7 @@ function planetCellsRaw(world: string): Cell[] {
     { key: 'distance', label: 'From the Sun', value: a < 10 ? a.toFixed(2) : a.toFixed(1), unit: 'au on average', note: `From ${fmt(ph.perihelion_1e6km)} to ${fmt(ph.aphelion_1e6km)} million km. The ${ORDINAL[ORDER.indexOf(world)]} planet out.` },
     { key: 'size', label: 'Size', value: fmt(km), unit: 'km across', note: isEarth ? 'The yardstick for the other planets.' : `${ratio(km / (EARTH.radius_mean_km * 2), 'the Earth’s width')}.` },
     { key: 'temperature', label: `Temperature, ${t.kind}`, value: t.value, note: t.note },
-    { key: 'mass', label: 'Mass', value: sci(kg), unit: 'kg', note: isEarth ? 'The yardstick for the other planets.' : `${ratio(ph.mass_1e24kg / EARTH.mass_1e24kg, 'the Earth’s')}.` },
+    { key: 'mass', label: 'Mass', ...(isEarth ? { value: sci(kg), unit: 'kg', note: 'The yardstick for the other planets.' } : { ...massBeside(ph.mass_1e24kg / EARTH.mass_1e24kg), note: `${sci(kg)} kg.` }) },
     { key: 'orbit', label: 'A year (sidereal)', value: daysToYear(ph.orbit_period_days).split(' ')[0], unit: daysToYear(ph.orbit_period_days).split(' ').slice(1).join(' '), note: isEarth ? 'Once round the Sun against the stars: 365.256 days. The seasons repeat a little sooner, every 365.242 days (the tropical year).' : 'Once round the Sun against the stars, in the Earth’s days or years.' },
     { key: 'day', label: 'A day', value: hoursToDay(ph.day_hours).split(' ')[0], unit: hoursToDay(ph.day_hours).split(' ').slice(1).join(' '), note: GIANT_DAY[world] ?? (ph.rotation_hours < 0 ? 'Sunrise to sunrise. It spins backwards.' : 'Sunrise to sunrise.') },
     { key: 'density', label: 'Density', value: fmt(ph.density_kgm3 / 1000, 2), unit: 'times water', note: DENSITY_SAYS[world] },
