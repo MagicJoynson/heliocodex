@@ -179,7 +179,7 @@ const orbitR = Object.entries(facts.planets as unknown as Record<string, { eleme
   @media (prefers-reduced-motion: reduce) { .zp, .zp[data-state=now] { transition: none; } }
   @media (max-width: 47.5em) {
     /* the text sits at the bottom in the flow and the picture takes whatever room is left above it (--room is set from the text's top edge), so the two cannot overlap at any phone size */
-    .zoom { height: auto; min-height: max(560px, calc(100svh - var(--header-h) - 120px)); padding-top: 120px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; }
+    .zoom { height: auto; min-height: max(560px, calc(100svh - var(--header-h) - 120px)); padding-top: max(120px, 13rem - 88px); box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; }
     .zp { --cy: calc((var(--room, 200px) - 26px) / 2); }
     .zd { width: min(50vw, 200px, calc(var(--room, 200px) - 56px)); }
     .zp-orbits svg { width: min(52vw, 200px, calc(var(--room, 200px) - 56px)); height: min(52vw, 200px, calc(var(--room, 200px) - 56px)); }

@@ -80,5 +80,8 @@ const toolsAbove = parts[1] === 'learn' && parts.length === 3 && !['facts', 'pac
   .foot-motion, .foot-top { margin: 0; }
   .foot-small { margin-top: 0; padding-top: .6rem; font-size: .8125rem !important; line-height: 1.42 !important; }
 }
+/* only where the text is large for the window: one column, and a long address may break */
+@media (max-width: 19em) { .foot-links { grid-template-columns: minmax(0, 1fr); } }
+.foot-mail { overflow-wrap: anywhere; }
   .site-footer { position: relative; z-index: 5; }
 </style>

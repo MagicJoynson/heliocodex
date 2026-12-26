@@ -278,3 +278,5 @@ details.stretch[open] .when-open { display: inline; }
 
 /* the date note sits inside the drawing, where a path can cross it (HR-040) */
 .plate .when { paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; }
+/* large text in a narrow window: more room between the decades, so a wrapped end label clears the mark below it */
+@media (max-width: 19em) { .ruler.narrow { --dec: 40rem; } }
