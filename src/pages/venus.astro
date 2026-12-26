@@ -1,6 +1,7 @@
 ---
 import ObjectBar from '../components/ObjectBar.astro';
 import Byline from '../components/Byline.astro';
+import PlanetTonight from '../components/PlanetTonight.astro';
 import Crumbs from '../components/Crumbs.astro';import PlanetSheet from '../components/PlanetSheet.astro';
 import PlanetPhoto from '../components/PlanetPhoto.astro';
 import { moonCount } from '../data/moon-counts';
@@ -35,6 +36,7 @@ const rows: [string, string][] = [
       <h1>Venus</h1>
       <ObjectBar world="venus" name="Venus" />
       <p class="lead">Nearly the same size as Earth, and the hottest planet there is. Almost everything we know about the ground comes from machines that lasted a couple of hours.</p>
+      <PlanetTonight world="venus" name="Venus" />
       <Byline />
     </div>
   </section>

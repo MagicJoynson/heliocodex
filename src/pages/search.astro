@@ -103,7 +103,8 @@ const BROWSE: [string, string, string, string][] = [
   .search-results :global(span) { font: 400 .9375rem/1.3 var(--r-mono); color: var(--ink-faint); }
 </style>
 <script>
-  import { loadIndex, rank, extras, byThisName } from '../lib/search';
+  import { loadIndex, rank, extras, byThisName, asked } from '../lib/search';
+  import { herePlace } from '../lib/sky/remember';
   import { ownImage } from '../lib/page-picture';
   const q = new URLSearchParams(location.search).get('q') ?? '';
   const ol = document.querySelector('.search-results')!;
@@ -153,9 +154,14 @@ const BROWSE: [string, string, string, string][] = [
       if (colour) pic.style.setProperty('--light', colour);
     }
   };
-  loadIndex().catch((e) => { cols.classList.add('ready'); throw e; }).then((all) => {
+  // a question with a date or a time for an answer gets it first, worked out here (lib/sky/answers.ts)
+  const question = asked(q);
+  const answered = question ? import('../lib/sky/answers').then((m) => m.answer(question, new Date(), herePlace())).catch(() => null) : Promise.resolve(null);
+  Promise.all([loadIndex(), answered]).catch((e) => { cols.classList.add('ready'); throw e; }).then(([all, a]) => {
+    const first_ = a ? `<li class="best words answer"><div><p class="bm-kind">${esc(a.kind)}</p><h2>${esc(a.title)}</h2><p class="bm-line">${esc(a.text)}</p><p class="also">${a.links.map(([href, t]) => `<a href="${esc(href)}">${esc(t)}</a>`).join('')}</p></div></li>` : '';
     queueMicrotask(() => cols.classList.add('ready'));
     const hits = rank(all, q, 60);
+    if (first_ && !hits.length) { ol.innerHTML = first_; return; }
     if (hits.length || !q) {
       // Results sit under headings: the thing itself, then its constellation, pages, lessons and glossary terms. Order within each group is the ranking.
       const GROUPS: [string, (k: string) => boolean][] = [
@@ -191,9 +197,9 @@ const BROWSE: [string, string, string, string][] = [
         const faint = g.filter((h) => h[1] === 'Star (catalogue)'), named = g.filter((h) => !faint.includes(h));
         return `<ol>${named.map(item).join('')}</ol>${faint.length ? `<details class="faint"><summary>${faint.length === 1 ? 'One star' : `${faint.length} stars`} known by a catalogue name</summary><ol>${faint.map(item).join('')}</ol></details>` : ''}`;
       };
-      ol.innerHTML = cards.map(card).join('')
+      ol.innerHTML = first_ + cards.map(card).join('')
         + GROUPS.map(([name, has]) => { const g = rest.filter((h) => has(h[1])); return g.length ? `<li class="group"><h2>${name}</h2>${list(g)}</li>` : ''; }).join('');
-      ol.querySelectorAll<HTMLElement>(':scope > .best').forEach((el, i) => { if (cards.length > 1) el.classList.add('pairing'); fill(cards[i][2], el); });
+      ol.querySelectorAll<HTMLElement>(':scope > .best:not(.answer)').forEach((el, i) => { if (cards.length > 1) el.classList.add('pairing'); fill(cards[i][2], el); });
       return;
     }
     // Nothing matched: say so, then point at the places people most often want to start.

@@ -198,6 +198,29 @@ export function extras(all: Entry[], e: Entry): { go: string | null; goName: str
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 
 /** Wires a search box to a result list. `btn` is the header's small-screen toggle; the home page's box has none. */
+/**
+ * A question the site can answer itself: the next eclipse, a planet tonight, the next meteor shower, the full or new
+ * Moon. The search page puts the date or time first (lib/sky/answers.ts). "What", "why" and "how" ask for words, not dates.
+ */
+export type Asked =
+  | { what: 'eclipse'; of?: 'solar' | 'lunar' }
+  | { what: 'planet'; id: 'mercury' | 'venus' | 'mars' | 'jupiter' | 'saturn' | 'uranus' | 'neptune' }
+  | { what: 'shower'; name?: string }
+  | { what: 'moon'; phase: 'Full Moon' | 'New Moon' };
+const SHOWER = /\b(quadrantid|lyrid|eta aquar\w*id|perseid|orionid|leonid|geminid|ursid)s?\b/;
+export function asked(query: string): Asked | null {
+  const q = query.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  if (/^(what|why|how)\b/.test(q) || /\b(19|20)\d\d\b/.test(q)) return null;
+  const when = /\b(next|when|tonight)\b/.test(q);
+  if (/\beclipses?\b/.test(q)) return when || /^((solar|lunar|sun|moon|total) )?eclipses?$/.test(q) ? { what: 'eclipse', of: /\b(solar|sun)\b/.test(q) ? 'solar' : /\b(lunar|moon)\b/.test(q) ? 'lunar' : undefined } : null;
+  const planet = /\b(mercury|venus|mars|jupiter|saturn|uranus|neptune)\b/.exec(q)?.[1] as Extract<Asked, { what: 'planet' }>['id'] | undefined;
+  if (planet) return /\btonight\b|\bvisible( now)?$|\b(can (i|you|we) see|to see) \w+( now)?$|^where is \w+( now)?$|^is \w+ (up|visible)\b|\bwhen is \w+ (up|visible)\b/.test(q) ? { what: 'planet', id: planet } : null;
+  const named = SHOWER.exec(q)?.[1];
+  if (named || /\b(meteors?|shooting stars?)\b/.test(q)) return when || /\b(peak|shower|showers)$|shooting stars?$/.test(q) || (named && q === `${named}s`) ? { what: 'shower', name: named } : null;
+  const moon = /\b(full|new) moon\b/.exec(q)?.[1];
+  return moon ? { what: 'moon', phase: moon === 'full' ? 'Full Moon' : 'New Moon' } : null;
+}
+
 export function wireSearch(form: HTMLFormElement, btn?: HTMLButtonElement) {
   const input = form.querySelector<HTMLInputElement>('input')!, list = form.querySelector<HTMLUListElement>('ul')!;
   // Tells a screen reader how many suggestions there are, since the list itself is not announced as it changes.
@@ -205,7 +228,7 @@ export function wireSearch(form: HTMLFormElement, btn?: HTMLButtonElement) {
   status.setAttribute('role', 'status');
   status.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap';
   form.append(status);
-  let hits: Entry[] = [], at = -1, asked = '';
+  let hits: Entry[] = [], at = -1, typedLast = '';
   const show = (open: boolean) => { list.hidden = !open; input.setAttribute('aria-expanded', String(open)); };
   const paint = () => {
     const typed = input.value.trim();
@@ -222,7 +245,7 @@ export function wireSearch(form: HTMLFormElement, btn?: HTMLButtonElement) {
     if (h?.[5] && location.pathname.startsWith('/explore')) {
       const flown = !window.dispatchEvent(new CustomEvent('hc-go', { detail: { go: h[5] }, cancelable: true }));
       if (flown) {
-        input.value = ''; hits = []; at = -1; asked = ''; show(false); input.blur();
+        input.value = ''; hits = []; at = -1; typedLast = ''; show(false); input.blur();
         if (btn) { document.body.classList.remove('finding'); btn.setAttribute('aria-expanded', 'false'); }
         return;
       }
@@ -232,14 +255,15 @@ export function wireSearch(form: HTMLFormElement, btn?: HTMLButtonElement) {
   list.addEventListener('click', (e) => { const li = (e.target as Element).closest<HTMLElement>('li[data-href]'); if (li) open(hits[Number(li.id.split('-').pop())], li.dataset.href!); });
   input.addEventListener('focus', () => { loadIndex(); });
   input.addEventListener('input', async () => {
-    asked = input.value;
+    typedLast = input.value;
     let all: Entry[] = [];
     try { all = await loadIndex(); } catch { /* offline: Enter still goes to the search page */ }
-    if (asked !== input.value) return; // a newer keystroke is already on its way
+    if (typedLast !== input.value) return; // a newer keystroke is already on its way
     hits = rank(all, input.value);
     // in the 3D view a place you can fly to comes before a page that would take you out of it (the order within each stays as ranked)
     if (location.pathname.startsWith('/explore')) hits = [...hits.filter((h) => h[5]), ...hits.filter((h) => !h[5])];
-    at = hits.length ? 0 : -1; paint();
+    // a question with a date for an answer goes to the search page on Enter, unless a suggestion is chosen
+    at = hits.length && !asked(input.value) ? 0 : -1; paint();
   });
   input.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowDown' && hits.length) { e.preventDefault(); if (list.hidden) show(true); else at = (at + 1) % (hits.length + 1); paint(); }

@@ -7,7 +7,7 @@ import Continue from './Continue.astro';
 import { VIEW_CSS } from '../lib/sky/view-css';
 // the next few events worth looking up for, worked out when the site is built; the page picks the first one still ahead
 const t0 = new Date();
-const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) => !['sun', 'near', 'far'].includes(i.kind)).slice(0, 12)
+const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) => !['sun', 'near', 'far', 'meteors'].includes(i.kind)).slice(0, 12)
   .map((i) => ({ at: i.at.toISOString(), title: i.title }));
 ---
 <section class="tonight" aria-labelledby="tn-h" data-tonight data-ahead={JSON.stringify(ahead)}>

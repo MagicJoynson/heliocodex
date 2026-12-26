@@ -21,6 +21,7 @@ function drawing(e: Item): string {
     const front = e.title.includes('inferior');
     return `${front ? '' : dot(25, 9, 4, tint)}<circle cx="16" cy="16" r="9.5" fill="${NIGHT}" stroke="${SUN}" stroke-width="1.8"/>${front ? dot(16, 16, 3.2, tint) : ''}`;
   }
+  if (e.kind === 'meteors') return `<path d="M5 24L17 12M12 28l9-9M15 16l11-11" stroke="${MOON}" stroke-width="1.6" stroke-linecap="round" fill="none"/>${dot(18, 11, 2, MOON)}${dot(22, 18, 1.6, MOON)}${dot(27, 4.5, 2, MOON)}`;
   if (e.kind === 'pair') return dot(11, 19, 6, tint) + dot(22, 12, 4.5, PLANET[planets[1]] ?? MOON);
   if (e.title.includes('solar')) {
     if (e.title.startsWith('Total')) return `<circle cx="16" cy="16" r="12.5" fill="none" stroke="${MOON}" stroke-opacity=".45" stroke-width="3"/><circle cx="16" cy="16" r="9.5" fill="${NIGHT}" stroke="${MOON}" stroke-width="1"/>`;

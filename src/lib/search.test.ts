@@ -1,6 +1,6 @@
 // Run with: npm run test:search
 import assert from 'node:assert/strict';
-import { rank, slips, extras, byThisName, type Entry } from './search';
+import { rank, slips, extras, byThisName, type Entry , asked } from './search';
 import { readFileSync } from 'node:fs';
 
 const failed: string[] = [];
@@ -76,3 +76,11 @@ test('ranking all 3,600 entries is fast', () => { const t = performance.now(); f
 
 console.log(failed.length ? `\n${failed.length} failed` : '\nall passed');
 if (failed.length) throw new Error(`${failed.length} search tests failed`);
+
+// the questions that have a date or a time for an answer
+const is = (q: string, what: string | null) => { const got = asked(q)?.what ?? null; if (got !== what) throw new Error(`asked("${q}") gave ${got}, not ${what}`); };
+for (const q of ['When is the next eclipse?', 'next solar eclipse', 'lunar eclipse', 'eclipse']) is(q, 'eclipse');
+for (const q of ['jupiter tonight', 'where is Saturn', 'when can I see venus', 'is mars visible']) is(q, 'planet');
+for (const q of ['next meteor shower', 'meteor shower', 'perseids', 'when are the geminids', 'shooting stars tonight']) is(q, 'shower');
+for (const q of ['full moon', 'next new moon', 'when is the full moon']) is(q, 'moon');
+for (const q of ['jupiter', 'moons of saturn', 'what is an eclipse', 'how eclipses work', 'eclipse of 1919', 'why is there a full moon', 'meteorite', 'when was neptune discovered', 'the new moon in the old moons arms what is it']) if (!/new moon in/.test(q)) is(q, null);

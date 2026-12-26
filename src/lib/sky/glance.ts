@@ -35,6 +35,24 @@ export interface Glance {
   headline: string;
 }
 
+/** When a planet is well up in one night, and the words for it. Home, Sky this week, the planet pages and search all take it from here. */
+export function upIn(id: string, from: Date, night: { evening: Date; morning: Date }, lat: number, lon: number, clock: (d: Date) => string): { text: string; from: Date; to: Date; where: string } | null {
+  const alt = (d: Date) => { const m = moment(d, lat, lon); return toSky(planetFromEarth(id, m.T).dir, m).altDeg; };
+  let first: Date | null = null, last: Date | null = null;
+  // looked at on the clock's ten minutes, so that two pages opened a moment apart give the same times
+  const begin = night.evening.getTime(), end = night.morning.getTime();
+  for (let t = Math.ceil(begin / (10 * MIN)) * 10 * MIN; t <= end; t += 10 * MIN) { if (alt(new Date(t)) >= UP) { first ??= new Date(t); last = new Date(t); } }
+  if (!first || !last) return null;
+  const wholeNight = first.getTime() - begin < 20 * MIN && end - last.getTime() < 20 * MIN;
+  const now = begin === from.getTime();
+  const text = wholeNight ? (now ? 'up for the rest of the night' : 'up all night')
+    : first.getTime() - begin < 20 * MIN ? `in the evening sky, until about ${clock(last)}`
+    : end - last.getTime() < 20 * MIN ? `up from about ${clock(first)} until dawn`
+    : `up from about ${clock(first)} to ${clock(last)}`;
+  const m = moment(first, lat, lon), there = toSky(planetFromEarth(id, m.T).dir, m);
+  return { text, from: first, to: last, where: `${heightOf(there.altDeg)} in the ${wayOf(there.azDeg)}` };
+}
+
 export function glance(from: Date, lat: number, lon: number, clock: (d: Date) => string): Glance {
   const edges = nightEdges(from, lat, lon, -18, 0);
   // on a summer night far from the equator it never gets astronomically dark: the Moon and planets are then taken over the twilight night
@@ -54,20 +72,8 @@ export function glance(from: Date, lat: number, lon: number, clock: (d: Date) =>
   if (night.dark) {
     for (const k of planetsWeek(from, lat, lon, night)) {
       if (k.mag > 3 || k.elongDeg < 15) continue;
-      const alt = (d: Date) => { const m = moment(d, lat, lon); return toSky(planetFromEarth(k.id, m.T).dir, m).altDeg; };
-      let first: Date | null = null, last: Date | null = null;
-      // looked at on the clock's ten minutes, so that two pages opened a moment apart give the same times
-      const begin = night.evening.getTime(), end = night.morning.getTime();
-      for (let t = Math.ceil(begin / (10 * MIN)) * 10 * MIN; t <= end; t += 10 * MIN) { if (alt(new Date(t)) >= UP) { first ??= new Date(t); last = new Date(t); } }
-      if (!first || !last) continue;
-      const wholeNight = first.getTime() - begin < 20 * MIN && end - last.getTime() < 20 * MIN;
-      const now = begin === from.getTime();
-      const text = wholeNight ? (now ? 'up for the rest of the night' : 'up all night')
-        : first.getTime() - begin < 20 * MIN ? `in the evening sky, until about ${clock(last)}`
-        : end - last.getTime() < 20 * MIN ? `up from about ${clock(first)} until dawn`
-        : `up from about ${clock(first)} to ${clock(last)}`;
-      const m = moment(first, lat, lon), there = toSky(planetFromEarth(k.id, m.T).dir, m);
-      planets.push({ id: k.id, name: k.name, mag: k.mag, text, from: first, to: last, where: `${heightOf(there.altDeg)} in the ${wayOf(there.azDeg)}` });
+      const w = upIn(k.id, from, night, lat, lon, clock);
+      if (w) planets.push({ id: k.id, name: k.name, mag: k.mag, ...w });
     }
     // those up as the night begins come first, brightest first; then the ones still to come, in the order they arrive
     const later = (p: GlancePlanet) => (p.from!.getTime() - night.evening.getTime() < 20 * MIN ? 0 : p.from!.getTime());

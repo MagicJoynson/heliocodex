@@ -1,6 +1,7 @@
 ---
 import ObjectBar from '../components/ObjectBar.astro';
 import Byline from '../components/Byline.astro';
+import PlanetTonight from '../components/PlanetTonight.astro';
 import Crumbs from '../components/Crumbs.astro';import PlanetSheet from '../components/PlanetSheet.astro';
 import PlanetMoons from '../components/PlanetMoons.astro';
 import PlanetPhoto from '../components/PlanetPhoto.astro';
@@ -34,6 +35,7 @@ const rows: [string, string][] = [
       <h1>Jupiter</h1>
       <ObjectBar world="jupiter" name="Jupiter" />
       <p class="lead">More than twice as heavy as everything else that orbits the Sun, put together. There is no ground to land on, so this time you will fall into the sky.</p>
+      <PlanetTonight world="jupiter" name="Jupiter" />
       <Byline />
     </div>
   </section>

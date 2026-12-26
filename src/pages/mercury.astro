@@ -1,6 +1,7 @@
 ---
 import ObjectBar from '../components/ObjectBar.astro';
 import Byline from '../components/Byline.astro';
+import PlanetTonight from '../components/PlanetTonight.astro';
 import Crumbs from '../components/Crumbs.astro';import PlanetSheet from '../components/PlanetSheet.astro';
 import PlanetPhoto from '../components/PlanetPhoto.astro';
 import { moonCount } from '../data/moon-counts';
@@ -33,6 +34,7 @@ const rows: [string, string][] = [
       <h1>Mercury</h1>
       <ObjectBar world="mercury" name="Mercury" />
       <p class="lead">The smallest planet, and the one nearest the Sun. It has almost no air, so nothing softens the light. Keep scrolling and you will land near its north pole, where the Sun barely gets off the horizon.</p>
+      <PlanetTonight world="mercury" name="Mercury" />
       <Byline />
     </div>
   </section>
