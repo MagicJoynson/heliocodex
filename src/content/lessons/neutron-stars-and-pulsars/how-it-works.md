@@ -50,7 +50,7 @@ A neutron star is one of the three things a star can leave behind when it dies. 
 
 <figure class="photo">
   <img src="/img/learn/crab-pulsar-hubble.jpg" alt="A dense field of bright knots and wisps of gas, with two bright stars close together near the middle." width="1100" height="1083" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> The heart of the Crab Nebula, by the Hubble Space Telescope. The pulsar is the left-hand one of the two bright stars near the middle. The telescope recorded one colour of light, and the red was chosen. Credit: Jeff Hester and Paul Scowen (Arizona State University), and NASA/ESA, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph in one colour of light, shown in red.</b> The heart of the Crab Nebula, by the Hubble Space Telescope. The pulsar is the left-hand one of the two bright stars near the middle. The telescope recorded one colour of light, and the red was chosen. Credit: Jeff Hester and Paul Scowen (Arizona State University), and NASA/ESA, CC BY 4.0.</figcaption>
 </figure>
 
 **The Crab.** The Crab Nebula is the cloud left by the supernova of 1054, about 6,500 light years away and about 10 light years across. The pulsar at its centre turns 30 times a second. For a ball 20 km across, that means a point on its equator is moving at nearly 1,900 km every second (a sum).

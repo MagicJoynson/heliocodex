@@ -30,7 +30,7 @@ For a long time after that, the universe was a glowing fog. Light could not get 
 
 <figure class="photo">
   <img src="/img/learn/cmb-wmap-9-year.jpg" alt="An oval map of the whole sky, mottled all over in blue, green, yellow and red" width="1280" height="640" loading="lazy" />
-  <figcaption><b data-k="diagram">A diagram: a map, not a photograph.</b> The oldest light over the whole sky, from nine years of measurements by NASA's WMAP spacecraft. Microwaves have no colour: red was chosen for slightly warmer patches and blue for slightly cooler. Credit: NASA/WMAP Science Team.</figcaption>
+  <figcaption><b data-k="diagram">A diagram: a map in chosen colours, not a photograph.</b> The oldest light over the whole sky, from nine years of measurements by NASA's WMAP spacecraft. Microwaves have no colour: red was chosen for slightly warmer patches and blue for slightly cooler. Credit: NASA/WMAP Science Team.</figcaption>
 </figure>
 
 That light has been travelling ever since, and it is still arriving, from every part of the sky. It is far too faint and stretched out to see with your eyes, but radio telescopes pick it up. It is the oldest light there is, a picture of the universe when it was very young.

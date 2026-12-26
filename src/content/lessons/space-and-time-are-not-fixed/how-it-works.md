@@ -50,7 +50,7 @@ questions:
 
 <figure class="photo">
   <img src="/img/learn/cern-lhc-ring-from-space-aster.jpg" alt="A view from above of green fields and towns beside a blue lake, with a large yellow circle drawn over the land and an airport runway beside it" width="1026" height="949" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph, from a satellite.</b> Where the ring is, seen from space. The Large Hadron Collider is in a tunnel under the fields on the border of France and Switzerland, so nothing of it shows. The yellow circle was drawn on by NASA to mark its path, nearly 27 km round. Lake Geneva is on the right, and the colours are not natural. Credit: NASA/GSFC/METI/ERSDAC/JAROS and the U.S./Japan ASTER Science Team.</figcaption>
+  <figcaption><b data-k="photograph">A photograph from a satellite, in false colour, with the ring drawn on.</b> Where the ring is, seen from space. The Large Hadron Collider is in a tunnel under the fields on the border of France and Switzerland, so nothing of it shows. The yellow circle was drawn on by NASA to mark its path, nearly 27 km round. Lake Geneva is on the right, and the colours are not natural. Credit: NASA/GSFC/METI/ERSDAC/JAROS and the U.S./Japan ASTER Science Team.</figcaption>
 </figure>
 
 **What E = mc² says.** E is energy, m is mass, and c is the speed of light. Because c is so large, and it is multiplied by itself, a very little mass is a great deal of energy. In the Sun's core about four million tonnes of matter are turned into light every second, and the Sun is big enough to go on doing that for billions of years.

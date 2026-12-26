@@ -28,7 +28,7 @@ On 14 September 2015 two machines in the United States felt one for the first ti
 
 <figure class="photo">
   <img src="/img/learn/ligo-hanford-livingston-aster.jpg" alt="Two views from above, each showing two long straight lines meeting at a corner: one in pale desert, one among forest shown in red" width="800" height="400" loading="lazy" />
-  <figcaption><b data-k="composite">A composite: two pictures from a satellite.</b> The two machines, seen from space: the one at Hanford in the desert of Washington state on the left, and the one at Livingston in Louisiana on the right. Each has two straight arms 4 km long, and each picture is 6 km across. The colours are not natural: the camera records infrared, which shows plants as red. Credit: NASA/METI/AIST/Japan Space Systems and the U.S./Japan ASTER Science Team.</figcaption>
+  <figcaption><b data-k="composite">A composite: two satellite pictures, in false colour.</b> The two machines, seen from space: the one at Hanford in the desert of Washington state on the left, and the one at Livingston in Louisiana on the right. Each has two straight arms 4 km long, and each picture is 6 km across. The colours are not natural: the camera records infrared, which shows plants as red. Credit: NASA/METI/AIST/Japan Space Systems and the U.S./Japan ASTER Science Team.</figcaption>
 </figure>
 
 Everything people knew about the stars before then came from light. Gravitational waves are a second way to find out what is out there, and they can tell us about things that give out no light at all.
