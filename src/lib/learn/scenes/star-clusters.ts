@@ -2,7 +2,7 @@
  * Pictures for the lesson "Star clusters", one to each part of its first look. The figures are the
  * lesson's: a cluster buried in its cloud for 2 to 7 million years, the Pleiades with a handful of bright
  * stars to the eye and over a thousand in all, the globular cluster M13 with several hundred thousand
- * stars. The Pleiades is about 445 light years away and M13 about 25,000. The stars, clouds and their
+ * stars. The Pleiades is about 444 light years away and M13 about 25,000. The stars, clouds and their
  * motion are drawings of the idea, with the stars placed at random.
  */
 import { type Scene, SOFT, ACCENT, FAINT, clamp, ease, label, stars, rng, phone } from '../stage';

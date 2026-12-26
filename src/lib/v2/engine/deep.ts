@@ -1239,8 +1239,9 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
       beside ||= d < 200_000;
       // how far the view has left our own angle on it, and how nearly edge on it is
       const off = 1 - smooth(0.55, 0.99, vdot(to, x.home)), face = smooth(0.02, 0.55, Math.abs(vdot(to, x.normal)));
-      // (lifted on a phone, where the faint outer arms would be lost in daylight on a small screen)
-      x.flat.value = lgGain.value * face * (1 - 0.3 * off) * (view.widthPx < 600 ? 2.5 : 1);
+      // (lifted on a phone, where the faint outer arms would be lost in daylight on a small screen; Triangulum less, as its
+      // middle is bright already and would burn out to white)
+      x.flat.value = lgGain.value * face * (1 - 0.3 * off) * (view.widthPx < 600 ? (x.g.name === 'Triangulum' ? 1.3 : 2.5) : 1);
       x.soft.value = 3.2 * off;
       x.light.value = lgGain.value * (0.16 + 0.9 * off);
       x.dust.value = lgGain.value * off;
