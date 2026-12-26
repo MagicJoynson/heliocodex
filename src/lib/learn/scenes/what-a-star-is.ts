@@ -10,7 +10,7 @@ const backdrop = stars(260, 77);
 
 export const lens = photoScene({
   src: '/img/learn/omega-centauri-hubble.jpg',
-  caption: 'A real photograph: about 100,000 stars in the heart of the cluster Omega Centauri, 16,000 light years away, by the Hubble Space Telescope in 2009. The colours are real: red giants, hot blue stars, and yellow-white stars like the Sun. Credit: NASA, ESA and the Hubble SM4 ERO Team, CC BY 4.0.',
+  caption: 'A real photograph: about 100,000 stars in the heart of the cluster Omega Centauri, 16,000 light years away, by the Hubble Space Telescope in 2009. Colours are given to ultraviolet and near-infrared light, so they are not what your eye would see. Red giants, hot blue stars and yellow-white stars like the Sun show up. Credit: NASA, ESA and the Hubble SM4 ERO Team, CC BY 4.0.',
   say: ['', ''], hero: true, zoom: [1.05, 1.3], focus: [0.5, 0.5],
 });
 

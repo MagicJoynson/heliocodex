@@ -36,11 +36,26 @@ The second is distance. The further away you go, the weaker the pull gets. But i
 
 **Heavy and light fall together.** It seems obvious that a heavy thing should fall faster than a light one. Air gets in the way of that idea: a feather drifts down because the air holds it back. On the Moon there is no air. On 2 August 1971 the astronaut David Scott stood on the Moon during the Apollo 15 mission, held out a hammer and a feather, and let go of both. They fell side by side and hit the ground together. A heavier thing is pulled harder, but it is also harder to get moving, and the two cancel out exactly.
 
+<figure class="photo">
+  <img src="/img/learn/apollo-15-hammer-feather.jpg" alt="A blurred television picture of an astronaut in a white suit standing by the lunar lander." width="1100" height="951" loading="lazy" />
+  <figcaption><b data-k="photograph">A photograph.</b> David Scott drops the hammer and the feather, 2 August 1971. It is a picture of a television transmission, so it is blurred. Credit: NASA.</figcaption>
+</figure>
+
 **Why space is full of balls.** Gravity pulls everything towards its own middle. A lump of rock or ice that is big enough is pulled into a ball by its own weight, because every part of it is drawn in towards the centre. That is why the Sun, the planets and the big moons are round, while small asteroids and comets are lumpy: they are too small for their own pull to squash them into shape.
 
-**Where it gets weaker.** Go twice as far from the middle of the Earth and the pull falls to a quarter. Three times as far and it falls to a ninth. Even so, the pull is never zero. The Space Station flies about 400 km up, which is only a little way out compared with the width of the Earth, and the pull up there is still nearly nine tenths of what it is on the ground. Astronauts float because they and the station are falling together, all the way round the Earth, and nothing presses on anything else. They do not float because the pull has gone.
+**Where it gets weaker.** The pull at the Space Station, about 400 km up, is still nearly nine tenths of what it is on the ground. Astronauts float because they and the station are falling together, all the way round the Earth. They do not float because the pull has gone.
 
-**The Moon and the tides.** The Moon pulls on the Earth too, and it pulls hardest on the side facing it. The water in the oceans can move, so it piles up into two bulges, one facing the Moon and one on the far side, and the Earth turning beneath them gives two high tides a day.
+<figure class="photo">
+  <img src="/img/learn/charts/pull-with-distance.svg" alt="The Earth, with marks at its surface and two and three Earth radii from the middle. Bars below show the whole pull, a quarter of it and a ninth of it." width="800" height="800" loading="lazy" />
+  <figcaption><b data-k="diagram">A diagram.</b> Distances from the middle of the Earth. Twice as far, a quarter of the pull. Three times as far, a ninth. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
+</figure>
+
+**The Moon and the tides.** The Moon pulls hardest on the side of the Earth facing it, less on the middle, and least on the far side. So the near water is drawn ahead of the Earth, and the Earth is drawn ahead of the far water. The sea is left with two bulges, and the Earth turning beneath them gives two high tides a day.
+
+<figure class="photo">
+  <img src="/img/learn/charts/tides-pull-and-bulges.svg" alt="A drawing of the Earth with arrows round its edge. Arrows on the sides facing towards and away from the Moon point outwards and are long; arrows at the top and bottom point inwards and are half as long. A dashed oval round the Earth is stretched along the line to the Moon." width="800" height="560" loading="lazy" />
+  <figcaption><b data-k="diagram">A diagram.</b> The arrows show how the Moon’s pull stretches and squeezes; the Moon is far off to the right. The dashed oval is the sea, drawn millions of times taller than it is. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
+</figure>
 
 <figure class="photo">
   <img src="/img/learn/earth-moon-dscovr-2015.jpg" alt="The whole sunlit Earth, blue with white cloud, with the grey Moon passing in front of it." width="900" height="900" loading="lazy" />

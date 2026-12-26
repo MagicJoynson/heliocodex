@@ -109,7 +109,7 @@ body:has(.lesson) { background: #0b0b0c; }
   .run-pic { grid-template-columns: minmax(0, min(38rem, 46%)) minmax(0, 1fr); column-gap: clamp(24px, 3vw, 64px); margin-right: min(0px, calc(var(--gutter) - (100vw - 100%) / 2)); }
   .story-stage { --stage-h: clamp(min(100svh - var(--header-h), 36rem), var(--steps-h, 36rem), 100svh - var(--header-h)); height: var(--stage-h); top: calc(var(--header-h) + (100svh - var(--header-h) - var(--stage-h)) / 2); }
   .story-stage figcaption { width: min(100%, 40rem); justify-self: center; }
-  .story-steps .prose figure.photo img { width: min(100%, var(--file, 100%), max(34rem, calc(clamp(300px, 40vw - 276px, 520px) * var(--shape, 1.5)))); max-width: none; height: auto; }
+  .story-steps .prose figure.photo img { width: min(100%, var(--file, 100%), max(34rem, min(40rem, 40rem * var(--shape, 1.5)), calc(clamp(300px, 40vw - 276px, 520px) * var(--shape, 1.5)))); max-width: none; height: auto; }
   .works { padding: 1.8rem 0 2rem; }
 }
 /* tablets and sideways phones: the drawing’s caption goes under the words, where it cannot cover the buttons */

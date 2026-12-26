@@ -35,7 +35,7 @@ Stars work the same way. Red stars are the coolest. Blue stars are the hottest. 
 
 <figure class="photo">
   <img src="/img/learn/omega-centauri-hubble.jpg" alt="A field packed with thousands of stars: many yellow-white, some bright blue, some orange and red." width="1100" height="562" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> About 100,000 stars in the cluster Omega Centauri, by the Hubble Space Telescope, in their real colours. The red ones are cool giants, the blue ones are the hottest, and the yellow-white ones are like the Sun. Credit: NASA, ESA and the Hubble SM4 ERO Team, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> About 100,000 stars in the cluster Omega Centauri, by the Hubble Space Telescope. These are not the colours your eye would see: the picture was made from ultraviolet and near-infrared light, with a colour given to each. They still help to tell stars apart: the red ones are cool giants, the blue ones are very hot, and the yellow-white ones are like the Sun. Credit: NASA, ESA and the Hubble SM4 ERO Team, CC BY 4.0.</figcaption>
 </figure>
 
 Brightness is harder. A star can look bright because it really is powerful, or just because it is near. To know which, you have to find out how far away it is.

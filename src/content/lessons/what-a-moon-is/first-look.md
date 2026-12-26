@@ -42,14 +42,19 @@ The giant planets have most of them. On 22 December 2026 the count stood at 115 
 Moons are not all alike. Ganymede and Titan are bigger than the planet Mercury. Most of the others are lumps of rock and ice only a few kilometres across, too small for their own gravity to pull them round.
 
 
+**How big is ours?** The Moon is 3,475 km across, a little over a quarter of the width of the Earth. For the size of its planet, ours is unusually large.
+
 <figure class="photo">
-  <img src="/img/learn/ganymede-juno-2021.jpg" alt="Part of a large grey globe with dark old ground, paler grooved bands and bright craters with rays." width="898" height="1050" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> Ganymede, the largest moon of all, from NASA's Juno spacecraft on 7 June 2021. It was taken through one filter, so it is in black and white. Ganymede is 5,262 km across, wider than Mercury. Credit: NASA/JPL-Caltech/SwRI/MSSS.</figcaption>
+  <img src="/img/learn/charts/big-moons-to-scale.svg" alt="Seven moons to one scale, largest first: Ganymede, Titan, Callisto, Io, our Moon, Europa and Triton." width="800" height="860" loading="lazy" />
+  <figcaption><b data-k="composite">A composite: real photographs, arranged.</b> The seven biggest moons, with their widths to one scale. Colours differ between cameras, and Titan’s edge is its haze. No spacecraft has seen the whole of Triton, so part of it is blank. Pictures from NASA’s Galileo, Cassini and Voyager 2 spacecraft. Credit: NASA/JPL, with USGS, DLR, University of Arizona and Space Science Institute. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
-**How big is ours?** The Moon is 3,475 km across, a little over a quarter of the width of the Earth. Four moons in the Solar System are bigger, but all of them belong to giant planets. For the size of its planet, ours is unusually large.
-
 **The first moons anyone found.** For most of history there was one moon, ours. In January 1610 Galileo turned a small telescope on Jupiter and saw four points of light beside it. Night by night they changed places, always staying close to the planet. They were going round it. This mattered far beyond Jupiter. Nearly everyone then believed that everything in the sky went round the Earth, and here were four things that plainly did not.
+
+<figure class="photo">
+  <img src="/img/learn/galileo-sidereus-page-23-1610.jpg" alt="A printed page with rows of small drawings: a circle for Jupiter with little stars beside it, in different places each night." width="868" height="1300" loading="lazy" />
+  <figcaption><b data-k="photograph">A photograph.</b> A page of Galileo’s book of March 1610. The circle is Jupiter and the stars are its moons, night by night. Smithsonian Libraries and Archives, CC0, cropped.</figcaption>
+</figure>
 
 **Worlds of their own.** The big moons are as varied as the planets. Io is covered in volcanoes. Europa has an ocean under its ice. Titan has thick air, clouds and rain, though the rain is liquid methane. Enceladus sprays water into space. Until spacecraft went to look, nobody guessed that moons could be like this.
 
