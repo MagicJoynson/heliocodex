@@ -90,6 +90,8 @@ export interface Engine {
   onContext(cb: (c: Context) => void): () => void;
   /** Set the clock (ISO 8601 UTC), or pass null to follow real time again. */
   setTime(iso: string | null): void;
+  /** Fly to Halley as it was near the Sun in 1986, or back to it on the reader's own date. */
+  seeHalley(then: boolean): Promise<void>;
   /**
    * Time runs this many times faster than real time (1 is real time; negative runs backwards).
    * After setTime, a rate of 1 keeps the set clock ticking; setTime(null) goes back to real time.

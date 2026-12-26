@@ -4,6 +4,7 @@ import { frameAt, sAt, FROM, TO, type Way, onward, RINGS } from './pull-back';
 import { SHAPE_MODELS, loadShape, loadShapeMap, loadRelief, shapeRadius } from './shape-models';
 import * as THREE from 'three/webgpu';
 import { uniform, positionLocal, positionWorld, normalWorld, normalView, positionViewDirection, pow, cameraPosition, texture, uv, min, mix, vec2, vec3, vec4, float, dot, length, exp, max, smoothstep, select, modelWorldMatrix, normalize, fwidth } from 'three/tsl';
+import { createComet } from './comet';
 import { createSky, GLINT, TINT, FAR as SKY_FAR } from './sky';
 import { createStarClose } from './star-close';
 import { createExo } from './exo';
@@ -25,7 +26,7 @@ import { viewNote } from '../view-note';
 import { diveDate, diveShot, DIVE_SECONDS } from './craft-dive';
 import { moonFrame } from '../layers/moons';
 import type { KeplerOrbit } from '../atlas/types';
-import { POLES } from '../atlas/kepler';
+import { POLES, keplerPosition, eclToEngine } from '../atlas/kepler';
 import { positionAU, centuriesSinceJ2000 } from '../../orbit';
 import { ellipsoidRadius, ellipsoidAhead, type Ellipsoid } from './ellipsoid';
 import { ownDistance } from '../phone-line';
@@ -430,7 +431,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     map.colorSpace = THREE.SRGBColorSpace;
     map.anisotropy = 4;
     if (model) map.wrapS = map.wrapT = THREE.RepeatWrapping;
-    if (model?.relief) {
+    if (model?.relief || model?.made) {
       const relief = new THREE.Texture();
       relief.anisotropy = 4; relief.wrapS = relief.wrapT = THREE.RepeatWrapping;
       reliefs.set(id, { map: relief, on: uniform(0) as unknown as { value: number } });
@@ -439,7 +440,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     setDim(id, MAP_DIM);
     // a body with a true shape takes its shape and its picture together: the picture only fits that shape
     const picture = () => (model
-      ? Promise.all([loadShape(id), model.made ? Promise.resolve(Object.assign(new THREE.CanvasTexture(model.made().picture), { colorSpace: THREE.SRGBColorSpace })) : loadShapeMap(src), model.relief ? loadRelief(model.relief) : null]).then(([shape, t, ground]) => {
+      ? Promise.all([loadShape(id), model.made ? Promise.resolve(Object.assign(new THREE.CanvasTexture(model.made().picture), { colorSpace: THREE.SRGBColorSpace })) : loadShapeMap(src), model.made ? { image: model.made().relief } : model.relief ? loadRelief(model.relief) : null]).then(([shape, t, ground]) => {
         (globes.get(id)!.children[0] as THREE.Mesh).geometry = shape;
         const fine = reliefs.get(id);
         if (ground && fine) { fine.map.image = ground.image; fine.map.needsUpdate = true; fine.on.value = 1; }
@@ -480,8 +481,18 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       const toS = norm(scale(at, -1));
       return ([[-25, 90], [-35, 278], [-35, 320], [-30, 40]] as const).map(([la, lo]) => onGround(id, la, lo)).reduce((a, b) => (vdot(b, toS) > vdot(a, toS) ? b : a));
     }
-    // Halley has no measured turning to follow (it tumbles), so its drawing is held still: arrive over a broad side, lit
-    if (id === 'halley') { const at = system.pos(id); return norm([0, 0.15, at && at[2] > 0 ? -1 : 1]); }
+    // Halley has no measured turning to follow (it tumbles), so its drawing is held still. Arrive with the Sun well to one
+    // side, over a broad side of it; near the Sun, square on to the line of the tails so that their whole length shows
+    if (id === 'halley') {
+      const at = system.pos(id);
+      if (!at) return null;
+      const toS = norm(sub(sunPos, at));
+      if (halleyNearSun()) { const flat = norm([toS[0], 0, toS[2]]); return norm([-flat[2] * 0.6, 0.8, flat[0] * 0.6]); }
+      let side = norm(cross(toS, [1, 0, 0]));
+      if (side[1] < 0) side = scale(side, -1);
+      const a = THREE.MathUtils.degToRad(78);
+      return norm(add(scale(toS, Math.cos(a)), scale(side, Math.sin(a))));
+    }
     const f = FACE[id];
     return f ? onGround(id, f[0], f[1]) : null;
   }
@@ -756,6 +767,12 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   let titanBare = false; // Titan is seen as its haze shows it, unless you ask for the ground
   const layerRoot = new THREE.Group();
   local.add(layerRoot);
+  const comet = createComet();
+  local.add(comet.group);
+  // the day Europe's Giotto passed close by its nucleus, on the way round in 1986
+  const HALLEY_THEN = '1986-03-14T00:00:00Z';
+  let halleyAsked = false;
+  const halleyNearSun = () => { const p = system.pos('halley'); return !!p && len(sub(p, sunPos)) < 3 * 149_597_870_700; };
   const smallGlows = new Map<string, { sprite: THREE.Sprite; gain: { value: number } }>();
   for (const id of ['jupiter', 'saturn', 'uranus', 'neptune']) {
     const gain = uniform(0), mat = new THREE.SpriteNodeMaterial({ transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: false });
@@ -1719,6 +1736,15 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       g.sprite.visible = t > 0.01;
       if (g.sprite.visible) { g.sprite.position.set(r[0], r[1], r[2]); g.sprite.scale.setScalar((discPx * 5 + 9) / pxPerRad); }
     }
+    {
+      const at = halleyNearSun() ? system.pos('halley') : null;
+      if (at) {
+        // the way it is going, from where it is a day on
+        const o = allBodies.find((b) => b.id === 'halley')!.orbit as KeplerOrbit;
+        const a = keplerPosition(o, 'sun', system.jd(), [0, 0, 0]), b = keplerPosition(o, 'sun', system.jd() + 1, [0, 0, 0]);
+        comet.update(sub(posOf('halley'), cam), sub(sunPos, cam), eclToEngine(b[0] - a[0], b[1] - a[1], b[2] - a[2], [0, 0, 0]), pxPerRad);
+      } else comet.group.visible = false;
+    }
     const jd = system.jd();
     if (saturnShadows?.holder.visible) {
       // the Sun as seen from Saturn, into the holder's frame and then into the globe's unscaled one
@@ -1876,7 +1902,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       // a saved view says what it shows, and still owns up to what in it is drawn
       why: view?.why,
       // (from the moment the clouds are close the note about them stays, wherever the craft has got to)
-      note: dive ? viewNote(craft.note('craft:cassini', system.jd())!, diveSecond() >= 6 ? GAS_NOTE.saturn : undefined) : view ? viewNote(view.why, drawnNote) : ((focusKey === 'pleiades' || haze?.visible) && f.mode !== 'cruise' && len(sub(HAZE_AT, cam)) < 60 * 3.0857e16 ? 'The Pleiades, about 444 light years away. Positions and brightness as seen from Earth; depth drawn. Haze drawn from a photograph, its stars and spikes removed: NOIRLab/NSF/AURA/T.A. Rector (University of Alaska Anchorage), R. Cool (University of Arizona) and WIYN, CC BY 4.0' : undefined) ?? (f.mode !== 'cruise' && orion?.visible ? ORION_NOTE : undefined) ?? (f.mode !== 'cruise' && nearId === 'halley' ? 'Our own drawing of the nucleus from its measured size, about 15 by 8 km and as dark as coal. The lumps and hollows are invented' : undefined) ?? (f.mode !== 'cruise' ? shadowNote(nearId) : undefined) ?? (f.mode !== 'cruise' ? craft.note(nearId, system.jd()) : undefined) ?? (inSystem && f.mode !== 'cruise' ? ((t) => (t && systems.ids().some((q) => q.startsWith(inSystem.id) && systems.boost(q, cam, o.canvas.clientHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))), system.jd()) > 1.05) ? `${t}. Planets are drawn larger than life` : t))(systems.note(nearId)) : undefined) ?? drawnNote ?? (f.mode !== 'cruise' && (!farNow || ['neighbourhood', 'night-sky', 'milky-way'].includes(farNow.id)) ? exo.note() : undefined) ?? (f.mode !== 'cruise' && farNow && /^galaxy:(Andromeda|Triangulum|LMC|SMC)$/.test(focusKey) ? 'A photograph, tilted as measured. Its thickness and other sides are our drawing' : undefined) ?? (farNow && f.mode !== 'cruise' ? lateNote(farNow.id) ?? PLACE_NOTES[farNow.id] : undefined) ?? (() => { const y = new Date(system.timeMs).getUTCFullYear(); return y < 1800 || y > 2050 ? `Planet and moon positions are approximate in ${y}` : y < 2000 || y > 2040 ? `Moon positions are approximate in ${y}` : undefined; })() ?? (onTerrain && terrain.source.resolution ? `Detail finer than ${fmtRes(terrain.source.resolution)} is generated, not measured` : onTerrain && !terrain.source.resolution && dBody - terrain.radius <= GENERATED_FROM ? 'This ground is generated, not measured' : undefined),
+      note: dive ? viewNote(craft.note('craft:cassini', system.jd())!, diveSecond() >= 6 ? GAS_NOTE.saturn : undefined) : view ? viewNote(view.why, drawnNote) : ((focusKey === 'pleiades' || haze?.visible) && f.mode !== 'cruise' && len(sub(HAZE_AT, cam)) < 60 * 3.0857e16 ? 'The Pleiades, about 444 light years away. Positions and brightness as seen from Earth; depth drawn. Haze drawn from a photograph, its stars and spikes removed: NOIRLab/NSF/AURA/T.A. Rector (University of Alaska Anchorage), R. Cool (University of Arizona) and WIYN, CC BY 4.0' : undefined) ?? (f.mode !== 'cruise' && orion?.visible ? ORION_NOTE : undefined) ?? (f.mode !== 'cruise' && nearId === 'halley' ? halleyNearSun() ? 'Halley near the Sun. The cloud round it, the blue gas tail and the pale dust tail are our drawing, as is the 15 by 8 km nucleus (size from NASA)' : 'Our drawing of the nucleus, 15 by 8 km (NASA) and darker than coal; the lumps and hollows are invented. Today it is beyond Neptune’s distance, with no tail' : undefined) ?? (f.mode !== 'cruise' ? shadowNote(nearId) : undefined) ?? (f.mode !== 'cruise' ? craft.note(nearId, system.jd()) : undefined) ?? (inSystem && f.mode !== 'cruise' ? ((t) => (t && systems.ids().some((q) => q.startsWith(inSystem.id) && systems.boost(q, cam, o.canvas.clientHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))), system.jd()) > 1.05) ? `${t}. Planets are drawn larger than life` : t))(systems.note(nearId)) : undefined) ?? drawnNote ?? (f.mode !== 'cruise' && (!farNow || ['neighbourhood', 'night-sky', 'milky-way'].includes(farNow.id)) ? exo.note() : undefined) ?? (f.mode !== 'cruise' && farNow && /^galaxy:(Andromeda|Triangulum|LMC|SMC)$/.test(focusKey) ? 'A photograph, tilted as measured. Its thickness and other sides are our drawing' : undefined) ?? (farNow && f.mode !== 'cruise' ? lateNote(farNow.id) ?? PLACE_NOTES[farNow.id] : undefined) ?? (() => { const y = new Date(system.timeMs).getUTCFullYear(); return y < 1800 || y > 2050 ? `Planet and moon positions are approximate in ${y}` : y < 2000 || y > 2040 ? `Moon positions are approximate in ${y}` : undefined; })() ?? (onTerrain && terrain.source.resolution ? `Detail finer than ${fmtRes(terrain.source.resolution)} is generated, not measured` : onTerrain && !terrain.source.resolution && dBody - terrain.radius <= GENERATED_FROM ? 'This ground is generated, not measured' : undefined),
       tech: `${backend} · ${depthMode} · ${stats.tiles} tiles (${stats.live} kept, ${stats.queued} coming, ${stats.built} built, ${stats.inflight} out) · level ${stats.deepest} · ${fpsShown} fps · ${ratio.toFixed(2)}x`,
     });
   }
@@ -2049,6 +2075,9 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       looking = false;
       if (pendingFly) { pendingFly.reject(abort('replaced by another flight')); pendingFly = null; }
       if (view.timeIso) system.setTime(view.timeIso);
+      // Halley as it was in 1986, when asked for: the reader's date is given back on leaving, as below
+      if (id === 'halley' && halleyAsked) { clockWas = Math.abs(system.timeMs - Date.now()) < 60_000 ? 'live' : system.timeMs; moveDate(HALLEY_THEN); }
+      halleyAsked = false;
       // a craft that has gone is shown on a day when it was there, and the reader's date is given back on leaving
       { const day = craft.day(id, system.jd()); if (day && !view.timeIso) { clockWas = Math.abs(system.timeMs - Date.now()) < 60_000 ? 'live' : system.timeMs; moveDate(day); } }
       const sp = starOf(id);
@@ -2182,7 +2211,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
         // a world with a face it is known for: arrive over it, turned towards the Sun as far as it takes for it to be lit,
         // and never so square to the Sun that the ground loses its shape
         const face = faceOf(id);
-        if (face && len(toS) > 0) {
+        if (face && id === 'halley') endDir = face;
+        else if (face && len(toS) > 0) {
           const off = Math.acos(Math.max(-1, Math.min(1, vdot(face, toS))));
           // (Pluto may be turned a little further from the Sun: its heart is pale enough to read in low light, and wide enough to be lost near the edge)
           const goal = THREE.MathUtils.clamp(off, THREE.MathUtils.degToRad(id === 'eros' ? 55 : 40), THREE.MathUtils.degToRad(id === 'pluto' || id === 'eros' ? 70 : 55)); // (Eros with the Sun low, so its craters throw shadows)
@@ -2218,7 +2248,9 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
         const left = system.body(nearNow)?.kind === 'moon' ? system.body(nearNow)?.parent ?? '' : ''; // and nor is the planet of the moon you leave
         // (on a wide screen Juno is turned a little, and stood a little further off, so that its upper wing clears the words at the top)
         const turned = id === 'craft:juno' && camera.aspect >= 1 ? { roll: JUNO_ROLL } : {};
-        flight.startCruise({ ...turned, swingAt, ...(left && left !== id && left !== host ? { leaving: focusOf(left) } : {}), ...(host ? { host: focusOf(host) } : {}), ...(face ? { swing: 11 } : {}), to: id === bodySlug ? focusOf(id) : { centre: target, radius: measured ? r : 0, ...(measured ? drawnGround(id) : {}), hold: mapFloor(id), ...gasFocus(id) }, endDist: 'roll' in turned ? endDist * 1.12 : endDist, endDir, secs });
+        // (on a narrow screen the tails would run off both sides: the view is turned so they lie nearly upright)
+        if (id === 'halley' && halleyNearSun() && camera.aspect < 1) Object.assign(turned, { roll: 1.25 });
+        flight.startCruise({ ...turned, swingAt, ...(left && left !== id && left !== host ? { leaving: focusOf(left) } : {}), ...(host ? { host: focusOf(host) } : {}), ...(face ? { swing: 11 } : {}), to: id === bodySlug ? focusOf(id) : { centre: target, radius: measured ? r : 0, ...(measured ? drawnGround(id) : {}), hold: mapFloor(id), ...gasFocus(id) }, endDist: id === 'craft:juno' && 'roll' in turned ? endDist * 1.12 : endDist, endDir, secs });
       }
       cruising = true;
       if (reduced) o.onJump?.();
@@ -2285,6 +2317,11 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     },
     onContext(cb) { contextCbs.add(cb); if (lastCtx) cb(lastCtx); return () => contextCbs.delete(cb); },
     setTime(iso) { clockWas = null; glide = null; system.setTime(iso); },
+    /** fly to Halley as it was near the Sun in 1986, standing far enough back for its tails, or back to it today */
+    seeHalley(then: boolean) {
+      halleyAsked = then;
+      return engine.flyTo({ target: 'halley', ...(then ? { distanceKm: camera.aspect < 1 ? 42_000_000 : 34_000_000 } : {}) });
+    },
     setRate(r) { glide = null; system.setRate(r); },
     get timeMs() { return system.timeMs; },
     get rate() { return system.rate; },
@@ -2450,6 +2487,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       cruising = true;
       if (reduced) o.onJump?.();
     },
+    /** is Halley drawn near the Sun just now, with its tails */
+    get halleyNearSun() { return halleyNearSun(); },
     get ringSystem() { return !!systems.near(flight.pos)?.rings; },
     /** at a system, or a planet, that is losing gas into a tail: the gas can be shown or put away */
     /** at a system that has a ride or a flight of its own, which one */

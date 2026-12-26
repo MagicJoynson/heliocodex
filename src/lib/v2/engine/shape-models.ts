@@ -7,12 +7,11 @@ import { modelFile } from '../../star-files';
  * view never goes inside. `radiusKm` is for a body whose sheet gives none (Arrokoth: the radius of a ball with the
  * volume of Porter's 2024 shape).
  */
-export const SHAPE_MODELS: Record<string, { reach: number; map: string; radiusKm?: number; /** how low you may go, in mean radii: lower than this the picture turns soft */ low: number; /** times the lighting is evened out between neighbouring corners */ smooth?: number; /** which way the ground faces at every point of the picture, finer than the shape itself can show: the shape's own x, y and z, 0 to 1 */ relief?: string; /** made here from published sizes, with no file to fetch: our own drawing */ made?: () => { shape: THREE.BufferGeometry; picture: HTMLCanvasElement }; /** how far daylight is carried past the edge of day, where rough ground would break that edge into black holes */ wrap?: number }> = {
+export const SHAPE_MODELS: Record<string, { reach: number; map: string; radiusKm?: number; /** how low you may go, in mean radii: lower than this the picture turns soft */ low: number; /** times the lighting is evened out between neighbouring corners */ smooth?: number; /** which way the ground faces at every point of the picture, finer than the shape itself can show: the shape's own x, y and z, 0 to 1 */ relief?: string; /** made here from published sizes, with no file to fetch: our own drawing */ made?: () => { shape: THREE.BufferGeometry; picture: HTMLCanvasElement; relief: HTMLCanvasElement }; /** how far daylight is carried past the edge of day, where rough ground would break that edge into black holes */ wrap?: number }> = {
   bennu: { reach: 1.177, map: '/textures/worlds/bennu.webp', low: 0.4 },
   eros: { reach: 2.091, map: '/textures/worlds/eros.webp', relief: '/textures/worlds/eros-relief.webp', low: 1.6, smooth: 4, wrap: 0.5 },
-  // Halley's nucleus: 15.3 by 7.2 by 7.2 km (Keller and others 1987), a peanut, as dark as coal. The waist, the lumps and
-  // the hollows are our invention. In mean radii of 5.5 km
-  halley: { reach: 1.5, map: '', low: 1.6, wrap: 0.25, made: () => halley() },
+  // Halley's nucleus, about 15 by 8 km and darker than coal (NASA): our own drawing, made below
+  halley: { reach: 1.5, map: '', low: 1.6, made: () => halley() },
   arrokoth: { reach: 1.89, map: '/textures/worlds/arrokoth.webp', radiusKm: 9.95, low: 1.4, smooth: 2 },
 };
 
@@ -135,32 +134,52 @@ function lumps(x: number, y: number, z: number): number {
   const row = (j: number, k: number) => mix(at(X, Y + j, Z + k), at(X + 1, Y + j, Z + k), u);
   return mix(mix(row(0, 0), row(1, 0), v), mix(row(0, 1), row(1, 1), v), w);
 }
+const step = (a: number, b: number, t: number) => { const k = Math.max(0, Math.min(1, (t - a) / (b - a))); return k * k * (3 - 2 * k); };
+/** a small bowl with a raised lip, in some of the cells of a grid: nothing elsewhere */
+function pit(x: number, y: number, z: number, share: number): number {
+  const X = Math.floor(x), Y = Math.floor(y), Z = Math.floor(z);
+  if (at(X + 3, Y + 5, Z + 7) > share) return 0;
+  const wide = 0.2 + 0.14 * at(X + 11, Y, Z);
+  const t = Math.hypot(x - X - 0.35 - 0.3 * at(X, Y + 13, Z), y - Y - 0.35 - 0.3 * at(X, Y, Z + 17), z - Z - 0.35 - 0.3 * at(X + 19, Y, Z + 2)) / wide;
+  return t > 1.3 ? 0 : (t < 1 ? t * t - 1 : 0) * 0.8 + 0.25 * Math.exp(-(((t - 1) / 0.16) ** 2));
+}
 
-let drawn: { shape: THREE.BufferGeometry; picture: HTMLCanvasElement } | null = null;
+/**
+ * Halley's nucleus, about 15 by 8 km (NASA), in mean radii of 5.5 km: how far its ground is from the middle in a given
+ * direction. The waist, the hollows, the ridges and the smooth patches are our invention
+ */
+const PITS = Array.from({ length: 30 }, (_, i) => {
+  const y = 2 * at(i, 1, 2) - 1, a = 2 * Math.PI * at(i, 3, 4), r = Math.sqrt(1 - y * y), wide = 0.1 + 0.32 * at(i, 5, 6) ** 3;
+  return { d: [r * Math.cos(a), y, r * Math.sin(a)], wide, deep: wide * 0.26 };
+});
+function ground(x: number, y: number, z: number, fine: boolean): { R: number; smooth: number; dip: number } {
+  // an ellipsoid pinched off centre, so one end is the larger
+  let R = 1 / Math.hypot(x / 1.364, y / 0.727, z / 0.727);
+  const along = x * R;
+  R *= 1 - 0.19 * Math.exp(-(((along - 0.25) / 0.3) ** 2)) + 0.05 * Math.exp(-(((along + 0.7) / 0.5) ** 2));
+  const smooth = step(0.55, 0.66, lumps(x * 1.9 + 4, y * 1.9 + 1, z * 1.9 + 8)), rough = 1 - 0.88 * smooth;
+  const ridge = (f: number, o: number) => (1 - Math.abs(2 * lumps(x * f + o, y * f, z * f + o) - 1)) ** 3;
+  let n = (lumps(x * 2.3 + 9, y * 2.3, z * 2.3) - 0.5) * 0.2 + ((lumps(x * 5.5, y * 5.5 + 3, z * 5.5) - 0.5) * 0.08 + (ridge(4.2, 3) - 0.3) * 0.055) * rough;
+  let dip = 0;
+  for (const p of PITS) {
+    const t = Math.acos(Math.max(-1, Math.min(1, x * p.d[0] + y * p.d[1] + z * p.d[2]))) / p.wide;
+    if (t < 1.4) dip += p.deep * (t < 1 ? Math.min(0, t * t * t * t - 1) : 0) + p.deep * 0.3 * Math.exp(-(((t - 1) / 0.16) ** 2));
+  }
+  dip += pit(x * 7, y * 7, z * 7, 0.45) * 0.035 * rough;
+  if (fine) {
+    n += ((ridge(11, 7) - 0.3) * 0.022 + (lumps(x * 23, y * 23, z * 23) - 0.5) * 0.014 + (lumps(x * 51, y * 51, z * 51) - 0.5) * 0.006) * rough;
+    dip += (pit(x * 17, y * 17, z * 17, 0.4) * 0.016 + pit(x * 39, y * 39, z * 39, 0.35) * 0.007) * rough;
+  }
+  return { R: R * (1 + n + dip), smooth, dip };
+}
+
+let drawn: { shape: THREE.BufferGeometry; picture: HTMLCanvasElement; relief: HTMLCanvasElement } | null = null;
 function halley() {
   if (drawn) return drawn;
   const g = new THREE.SphereGeometry(1, 160, 100), pos = g.getAttribute('position') as THREE.BufferAttribute;
-  // hollows: a way out, a width (as an angle) and a depth
-  const pits = Array.from({ length: 34 }, (_, i) => {
-    const y = 2 * at(i, 1, 2) - 1, a = 2 * Math.PI * at(i, 3, 4), r = Math.sqrt(1 - y * y), wide = 0.09 + 0.3 * at(i, 5, 6) ** 3;
-    return { d: [r * Math.cos(a), y, r * Math.sin(a)], wide, deep: wide * 0.22 };
-  });
-  const tone = new Float32Array(pos.count);
   for (let i = 0; i < pos.count; i++) {
-    const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
-    // an ellipsoid 2.78 by 1.31 by 1.31 mean radii, pinched off centre so one end is the larger
-    let R = 1 / Math.hypot(x / 1.39, y / 0.655, z / 0.655);
-    const along = x * R;
-    R *= 1 - 0.2 * Math.exp(-(((along - 0.25) / 0.3) ** 2)) + 0.07 * Math.exp(-(((along + 0.7) / 0.5) ** 2));
-    const n = (lumps(x * 2.3 + 9, y * 2.3, z * 2.3) - 0.5) * 0.22 + (lumps(x * 5.5, y * 5.5 + 3, z * 5.5) - 0.5) * 0.09 + (lumps(x * 13, y * 13, z * 13 + 5) - 0.5) * 0.035 + (lumps(x * 31, y * 31, z * 31) - 0.5) * 0.012;
-    let dip = 0;
-    for (const p of pits) {
-      const t = Math.acos(Math.max(-1, Math.min(1, x * p.d[0] + y * p.d[1] + z * p.d[2]))) / p.wide;
-      if (t < 1.4) dip += p.deep * (t < 1 ? t * t - 1 : 0) + p.deep * 0.3 * Math.exp(-(((t - 1) / 0.18) ** 2));
-    }
-    R *= 1 + n + dip;
+    const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i), R = ground(x, y, z, false).R;
     pos.setXYZ(i, x * R, y * R, z * R);
-    tone[i] = n * 1.4 + dip * 1.8;
   }
   g.computeVertexNormals();
   // the sphere's seam and poles are doubled corners: give each place one normal
@@ -168,18 +187,30 @@ function halley() {
   const key = (i: number) => `${pos.getX(i).toFixed(4)},${pos.getY(i).toFixed(4)},${pos.getZ(i).toFixed(4)}`;
   for (let i = 0; i < pos.count; i++) { const s = sum.get(key(i)) ?? [0, 0, 0]; s[0] += nm.getX(i); s[1] += nm.getY(i); s[2] += nm.getZ(i); sum.set(key(i), s); }
   for (let i = 0; i < pos.count; i++) { const [x, y, z] = sum.get(key(i))!, l = Math.hypot(x, y, z) || 1; nm.setXYZ(i, x / l, y / l, z / l); }
-  // its picture: near black, a little browner and paler on the rises
-  const picture = Object.assign(document.createElement('canvas'), { width: 1024, height: 512 });
-  const c = picture.getContext('2d')!, img = c.createImageData(1024, 512);
-  for (let j = 0; j < 512; j++) for (let i = 0; i < 1024; i++) {
-    const lat = (0.5 - (j + 0.5) / 512) * Math.PI, lon = ((i + 0.5) / 1024) * 2 * Math.PI;
-    const x = -Math.cos(lon) * Math.cos(lat), y = Math.sin(lat), z = Math.sin(lon) * Math.cos(lat);
-    const v = (lumps(x * 7, y * 7, z * 7) - 0.5) * 26 + (lumps(x * 24, y * 24, z * 24) - 0.5) * 30 + (lumps(x * 80, y * 80, z * 80) - 0.5) * 22;
-    const o = (j * 1024 + i) * 4;
-    img.data[o] = 84 + v * 1.05; img.data[o + 1] = 75 + v; img.data[o + 2] = 67 + v * 0.95; img.data[o + 3] = 255;
+  // its picture (near black) and the way its ground faces at every point, finer than the shape itself
+  const W = window.innerWidth < 600 ? 512 : 768, H = W / 2;
+  const sheet = () => Object.assign(document.createElement('canvas'), { width: W, height: H });
+  const picture = sheet(), relief = sheet(), c = picture.getContext('2d')!, r = relief.getContext('2d')!, img = c.createImageData(W, H), faces = r.createImageData(W, H);
+  const at3 = (lat: number, lon: number): [number, number, number, number, number] => {
+    const x = -Math.cos(lon) * Math.cos(lat), y = Math.sin(lat), z = Math.sin(lon) * Math.cos(lat), s = ground(x, y, z, true);
+    return [x * s.R, y * s.R, z * s.R, s.smooth, s.dip];
+  };
+  const e = 0.004;
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+    const lat = (0.5 - (j + 0.5) / H) * Math.PI, lon = ((i + 0.5) / W) * 2 * Math.PI;
+    const p = at3(lat, lon), q = at3(lat, lon + e / Math.max(0.05, Math.cos(lat))), s = at3(lat + e, lon);
+    const ax = q[0] - p[0], ay = q[1] - p[1], az = q[2] - p[2], bx = s[0] - p[0], by = s[1] - p[1], bz = s[2] - p[2];
+    let nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx;
+    const l = (Math.hypot(nx, ny, nz) || 1) * Math.sign(nx * p[0] + ny * p[1] + nz * p[2] || 1);
+    nx /= l; ny /= l; nz /= l;
+    const o = (j * W + i) * 4;
+    faces.data[o] = (nx * 0.5 + 0.5) * 255; faces.data[o + 1] = (ny * 0.5 + 0.5) * 255; faces.data[o + 2] = (nz * 0.5 + 0.5) * 255; faces.data[o + 3] = 255;
+    const x = p[0], y = p[1], z = p[2];
+    const v = (lumps(x * 7, y * 7, z * 7) - 0.5) * 18 + ((lumps(x * 24, y * 24, z * 24) - 0.5) * 18 + (lumps(x * 70, y * 70, z * 70) - 0.5) * 14) * (1 - 0.8 * p[3]) + p[3] * 7 + p[4] * 90;
+    img.data[o] = 66 + v; img.data[o + 1] = 60 + v * 0.95; img.data[o + 2] = 55 + v * 0.9; img.data[o + 3] = 255;
   }
-  c.putImageData(img, 0, 0);
-  return (drawn = { shape: g, picture });
+  c.putImageData(img, 0, 0); r.putImageData(faces, 0, 0);
+  return (drawn = { shape: g, picture, relief });
 }
 
 /** its picture of the ground, ready for the shape above (a place on the map may lie past one edge) */
