@@ -7,9 +7,12 @@ import { modelFile } from '../../star-files';
  * view never goes inside. `radiusKm` is for a body whose sheet gives none (Arrokoth: the radius of a ball with the
  * volume of Porter's 2024 shape).
  */
-export const SHAPE_MODELS: Record<string, { reach: number; map: string; radiusKm?: number; /** how low you may go, in mean radii: lower than this the picture turns soft */ low: number; /** times the lighting is evened out between neighbouring corners */ smooth?: number; /** which way the ground faces at every point of the picture, finer than the shape itself can show: the shape's own x, y and z, 0 to 1 */ relief?: string; /** how far daylight is carried past the edge of day, where rough ground would break that edge into black holes */ wrap?: number }> = {
+export const SHAPE_MODELS: Record<string, { reach: number; map: string; radiusKm?: number; /** how low you may go, in mean radii: lower than this the picture turns soft */ low: number; /** times the lighting is evened out between neighbouring corners */ smooth?: number; /** which way the ground faces at every point of the picture, finer than the shape itself can show: the shape's own x, y and z, 0 to 1 */ relief?: string; /** made here from published sizes, with no file to fetch: our own drawing */ made?: () => { shape: THREE.BufferGeometry; picture: HTMLCanvasElement }; /** how far daylight is carried past the edge of day, where rough ground would break that edge into black holes */ wrap?: number }> = {
   bennu: { reach: 1.177, map: '/textures/worlds/bennu.webp', low: 0.4 },
   eros: { reach: 2.091, map: '/textures/worlds/eros.webp', relief: '/textures/worlds/eros-relief.webp', low: 1.6, smooth: 4, wrap: 0.5 },
+  // Halley's nucleus: 15.3 by 7.2 by 7.2 km (Keller and others 1987), a peanut, as dark as coal. The waist, the lumps and
+  // the hollows are our invention. In mean radii of 5.5 km
+  halley: { reach: 1.5, map: '', low: 1.6, wrap: 0.25, made: () => halley() },
   arrokoth: { reach: 1.89, map: '/textures/worlds/arrokoth.webp', radiusKm: 9.95, low: 1.4, smooth: 2 },
 };
 
@@ -69,6 +72,12 @@ export function shapeRadius(id: string, x: number, y: number, z: number): number
 
 /** the shape, with the radius of a sphere of the same volume as 1 */
 export async function loadShape(id: string): Promise<THREE.BufferGeometry> {
+  const made = SHAPE_MODELS[id].made;
+  if (made) {
+    const g = made().shape;
+    grids.set(id, survey(g.getAttribute('position').array as Float32Array, g.getIndex()!.array as Uint16Array));
+    return g;
+  }
   const res = await fetch(modelFile(id));
   if (!res.ok) throw new Error(`${res.status}`);
   const data = await res.arrayBuffer(), head = new DataView(data);
@@ -116,6 +125,61 @@ export async function loadShape(id: string): Promise<THREE.BufferGeometry> {
     }
   }
   return g;
+}
+
+/** a repeatable value from 0 to 1 at a whole-number place */
+const at = (x: number, y: number, z: number) => { const v = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453; return v - Math.floor(v); };
+function lumps(x: number, y: number, z: number): number {
+  const X = Math.floor(x), Y = Math.floor(y), Z = Math.floor(z), ease = (t: number) => t * t * (3 - 2 * t);
+  const u = ease(x - X), v = ease(y - Y), w = ease(z - Z), mix = (a: number, b: number, t: number) => a + (b - a) * t;
+  const row = (j: number, k: number) => mix(at(X, Y + j, Z + k), at(X + 1, Y + j, Z + k), u);
+  return mix(mix(row(0, 0), row(1, 0), v), mix(row(0, 1), row(1, 1), v), w);
+}
+
+let drawn: { shape: THREE.BufferGeometry; picture: HTMLCanvasElement } | null = null;
+function halley() {
+  if (drawn) return drawn;
+  const g = new THREE.SphereGeometry(1, 160, 100), pos = g.getAttribute('position') as THREE.BufferAttribute;
+  // hollows: a way out, a width (as an angle) and a depth
+  const pits = Array.from({ length: 34 }, (_, i) => {
+    const y = 2 * at(i, 1, 2) - 1, a = 2 * Math.PI * at(i, 3, 4), r = Math.sqrt(1 - y * y), wide = 0.09 + 0.3 * at(i, 5, 6) ** 3;
+    return { d: [r * Math.cos(a), y, r * Math.sin(a)], wide, deep: wide * 0.22 };
+  });
+  const tone = new Float32Array(pos.count);
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+    // an ellipsoid 2.78 by 1.31 by 1.31 mean radii, pinched off centre so one end is the larger
+    let R = 1 / Math.hypot(x / 1.39, y / 0.655, z / 0.655);
+    const along = x * R;
+    R *= 1 - 0.2 * Math.exp(-(((along - 0.25) / 0.3) ** 2)) + 0.07 * Math.exp(-(((along + 0.7) / 0.5) ** 2));
+    const n = (lumps(x * 2.3 + 9, y * 2.3, z * 2.3) - 0.5) * 0.22 + (lumps(x * 5.5, y * 5.5 + 3, z * 5.5) - 0.5) * 0.09 + (lumps(x * 13, y * 13, z * 13 + 5) - 0.5) * 0.035 + (lumps(x * 31, y * 31, z * 31) - 0.5) * 0.012;
+    let dip = 0;
+    for (const p of pits) {
+      const t = Math.acos(Math.max(-1, Math.min(1, x * p.d[0] + y * p.d[1] + z * p.d[2]))) / p.wide;
+      if (t < 1.4) dip += p.deep * (t < 1 ? t * t - 1 : 0) + p.deep * 0.3 * Math.exp(-(((t - 1) / 0.18) ** 2));
+    }
+    R *= 1 + n + dip;
+    pos.setXYZ(i, x * R, y * R, z * R);
+    tone[i] = n * 1.4 + dip * 1.8;
+  }
+  g.computeVertexNormals();
+  // the sphere's seam and poles are doubled corners: give each place one normal
+  const nm = g.getAttribute('normal') as THREE.BufferAttribute, sum = new Map<string, number[]>();
+  const key = (i: number) => `${pos.getX(i).toFixed(4)},${pos.getY(i).toFixed(4)},${pos.getZ(i).toFixed(4)}`;
+  for (let i = 0; i < pos.count; i++) { const s = sum.get(key(i)) ?? [0, 0, 0]; s[0] += nm.getX(i); s[1] += nm.getY(i); s[2] += nm.getZ(i); sum.set(key(i), s); }
+  for (let i = 0; i < pos.count; i++) { const [x, y, z] = sum.get(key(i))!, l = Math.hypot(x, y, z) || 1; nm.setXYZ(i, x / l, y / l, z / l); }
+  // its picture: near black, a little browner and paler on the rises
+  const picture = Object.assign(document.createElement('canvas'), { width: 1024, height: 512 });
+  const c = picture.getContext('2d')!, img = c.createImageData(1024, 512);
+  for (let j = 0; j < 512; j++) for (let i = 0; i < 1024; i++) {
+    const lat = (0.5 - (j + 0.5) / 512) * Math.PI, lon = ((i + 0.5) / 1024) * 2 * Math.PI;
+    const x = -Math.cos(lon) * Math.cos(lat), y = Math.sin(lat), z = Math.sin(lon) * Math.cos(lat);
+    const v = (lumps(x * 7, y * 7, z * 7) - 0.5) * 26 + (lumps(x * 24, y * 24, z * 24) - 0.5) * 30 + (lumps(x * 80, y * 80, z * 80) - 0.5) * 22;
+    const o = (j * 1024 + i) * 4;
+    img.data[o] = 84 + v * 1.05; img.data[o + 1] = 75 + v; img.data[o + 2] = 67 + v * 0.95; img.data[o + 3] = 255;
+  }
+  c.putImageData(img, 0, 0);
+  return (drawn = { shape: g, picture });
 }
 
 /** its picture of the ground, ready for the shape above (a place on the map may lie past one edge) */
