@@ -48,7 +48,7 @@ export const PACKS: Pack[] = [
     id: 'the-solar-system',
     name: 'Everything about the Solar System',
     blurb: 'The Sun and all that goes round it: planets, moons, rings, comets and the cold edge, and the rules that keep them moving.',
-    photo: { src: `${P}sun-sunspots-sdo.jpg`, width: 1024, height: 990, alt: 'The whole Sun as an orange disc with a cluster of dark spots below the middle.', caption: 'The Sun in October 2014, with a group of sunspots wider than ten Earths. Credit: NASA/SDO.' },
+    photo: { src: `${P}sun-sunspots-sdo.jpg`, width: 1024, height: 990, alt: 'The whole Sun as an orange disc with a cluster of dark spots below the middle.', caption: 'The Sun in October 2014, with a group of sunspots wider than ten Earths. The orange colour is added. Credit: NASA/SDO.' },
     stages: [
       { title: 'The Sun', about: 'The star in the middle, which holds almost all of the mass.', lessons: ['what-the-sun-is', 'how-the-sun-shines', 'the-active-sun', 'the-suns-reach'] },
       { title: 'The planets', about: 'Three kinds of world, how they formed, and why their skies differ.', lessons: ['three-kinds-of-planet', 'what-counts-as-a-planet', 'the-earth-as-a-planet', 'how-the-planets-formed', 'inside-planets-and-magnetic-shields', 'air-and-the-greenhouse', 'rings'] },

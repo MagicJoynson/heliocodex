@@ -26,7 +26,7 @@ Look closely on a clear night and you will see that the stars are not all white.
 
 <figure class="photo">
   <img src="/img/learn/orion-over-alma-eso.jpg" alt="A sky crowded with stars above three white radio dishes at night. One star in the middle is plainly orange among blue ones." width="1100" height="736" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> The colours are real. This is Orion above the ALMA telescopes in Chile, seen upside down from the south. Betelgeuse is the orange star in the middle of the sky, to the left of the largest dish. Rigel is the bright blue-white star above that dish. Credit: ESO/B. Tafreshi (twanight.org), CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> This is Orion above the ALMA telescopes in Chile, seen upside down from the south. Betelgeuse is the orange star in the middle of the sky, to the left of the largest dish. Rigel is the bright blue-white star above that dish. Credit: ESO/B. Tafreshi (twanight.org), CC BY 4.0.</figcaption>
 </figure>
 
 The colour is a thermometer. Think of a piece of metal in a fire. First it glows dull red, then orange, then yellow-white. If you could make it hotter still it would turn blue.

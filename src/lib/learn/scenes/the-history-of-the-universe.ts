@@ -48,7 +48,7 @@ const january = photoScene({
 // ---- 4. the Sun
 const september = photoScene({
   src: '/img/learn/sun-sunspots-sdo.jpg',
-  caption: 'A real photograph: the Sun in ordinary light in October 2014, by NASA’s Solar Dynamics Observatory. The dark patches are sunspots. Credit: NASA/SDO. The marks and the Earth for size were added here.',
+  caption: 'A real photograph: the Sun in ordinary light in October 2014, by NASA’s Solar Dynamics Observatory. The orange colour is added. The dark patches are sunspots. Credit: NASA/SDO. The marks and the Earth for size were added here.',
   say: ['1 September', 'The Sun and its planets form, two thirds of the way through'], zoom: [0.9, 1.05], focus: [0.5, 0.5],
 });
 
