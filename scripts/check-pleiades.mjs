@@ -22,6 +22,7 @@ const read = (where, text) => { for (const w of WRONG) { const m = text.match(w)
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 for (const [width, height, phone] of [[390, 844, true], [1440, 900, false]]) {
   const context = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce', extraHTTPHeaders: { DNT: '1' }, ...(phone ? { hasTouch: true, isMobile: true } : {}) });
+  await context.route(/cloudflareinsights/, (r) => r.abort()); // test runs send nothing to the live visit counter
   const page = await context.newPage();
   page.setDefaultTimeout(150_000);
   await page.goto(`${base}/explore?go=star:147`); // Alcyone
